@@ -11,3 +11,11 @@ name = "TaxKernel"
 [[lean_exe]]
 name = "emit"
 root = "Emit"
+
+# The vocabulary and the independent specifications. Files here may import only each other (checked in Agreement/Audit.lean).
+[[lean_lib]]
+name = "Spec"
+
+# One theorem for each rule that fixes its answer, and the audit of these theorems.
+[[lean_lib]]
+name = "Agreement"
