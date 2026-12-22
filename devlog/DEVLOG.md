@@ -760,3 +760,32 @@ New wrong results, all reproduced with the Go function: `AcaIsLargeEmployer` ign
 `PensionDistributionWithheld` withholds nothing when the payee gives no taxpayer number; and twelve others in `research/facts/compare/1.json` and `2.json`.
 
 So at least 40 of 322 rules (about 12%) give a wrong result for a case that they accept without a warning. This is a count of one careful comparison by AI agents, not a bound. The earlier sample of 40 rules said "half are wrong or misleading in some real case"; that counted unsaid conditions as well.
+
+### 073 · 2026-12-22 12:34:41 · DECISION · Repairs of the 989 entries start in four parallel worktrees; conditions first
+
+Order: `research/process/repair-task.md`. Two agents of one provider and two of another, split by files of rules, so that no two change the same file. First conditions, which stand in files of their own; then inputs and formulas, where the statement that fixes the answer is changed before the rule.
+
+Rejected: (a) repairing only the 40 wrong results: the silent conditions are the larger problem by number; (b) waiting for the branch with the fixing statements: conditions do not touch it; (c) one agent for everything: about 1,000 passages to read again.
+
+Lean builds of all agents share one lock file, because memory allows only one or two at a time (about 10 GB free).
+
+At the same time adversarial review 005 has started: the proved business layer and the conditions, by a model of another provider than the author's.
+
+### 074 · 2026-12-22 12:37:43 · DECISION · A second standing reviewer: are the theorems true of the law?
+
+Asked for by the project owner: every 30 minutes, an adversarial agent checks whether theorems are wrong against the law. It works beside the general review.
+
+How: `tools/drawtheorems.py` draws 25 theorems at random from those that cite a law and have not been judged; the reviewer starts from the statute, works an input by hand and compares it with what the theorem forces. Verdicts: false, scope, text, empty, holds, unclear. Order: `research/process/theorem-law-task.md`. A random draw without repetition gives an error rate for all theorems, which a reviewer's free choice would not. Provider and model rotate.
+
+The rule will be written into AGENTS.md after the last run of the law-change experiment, because the participants see that file and it must stay the same for all of them.
+
+### 075 · 2026-12-22 12:40:09 · PROBLEM · Law-change experiment: run 13 (proofs, weak model, act) failed, and it had read this repository
+
+The participant reports both itself. Its Lean build breaks in five places, the Go was never printed again, and after 11 minutes it stopped. Two of its commands ran in the wrong directory and showed it a file list of `kernel/` and 30 lines of a test file of this repository.
+
+Score by the design: the package cannot be built from its sources, so **18 of 18 functions are wrong**. The Go that it left behind is the untouched code of 2026 and has 6 wrong functions, the same as doing nothing. The checks were loud: nobody would have shipped this by accident.
+
+The design says that a run that read this repository is replaced, and that replaced runs are listed with their scores. So run 19 repeats it. **This replacement can only help the proved side**, because the failed run is the first with any wrong function. What it read did not help it and has nothing to do with its failure.
+We therefore report the result both ways: with the replacement, as the design says, and with run 13 in its place.
+
+The scoring script had reported 6 and not 18, because it scored the delivered Go after the failed build. The table script now follows the design and shows both numbers.
