@@ -1,0 +1,2074 @@
+[
+ {
+  "id": "PropertyTaxBill2025",
+  "counts": {
+   "C": 7,
+   "D": 0,
+   "M": 1,
+   "W": 0,
+   "O": 2
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "A county resolution can suppress a small bill.",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "any parcel for which the tax would amount to less than an amount up to $30",
+    "repair": "condition: Confirm no local minimum applies or check the adopted limit and adverse possession exception.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "ProfessionalSportsTax",
+  "counts": {
+   "C": 9,
+   "D": 0,
+   "M": 8,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Timeshare licenses and owner stays require distinct treatment.",
+    "file": "law/florida/statutes/txt/ch125.txt",
+    "quote": "purchase of a timeshare license in a timeshare plan, as defined in s. 721.05, is rent",
+    "repair": "input: Include license purchases and remove eligible owner and unpaid guest use.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The rent input lacks mandatory service and deposit rules.",
+    "file": "law/florida/rules/12A-1.061.txt",
+    "quote": "any charge or surcharge to guests or tenants for the use of items or services that is required to be paid",
+    "repair": "input: Include mandatory charges and applied rent deposits and exclude qualifying optional items and refundable deposits.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "The general exemption question omits lodging-specific eligibility.",
+    "file": "law/florida/rules/12A-1.061.txt",
+    "quote": "Owners or operators of migrant labor camps, as defined in Section 212.03(7)(d), F.S., and housing authorities",
+    "repair": "condition: Check camp and housing exclusions and direct payment, purpose and documentation for exempt stays.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "A changing room block can qualify only in part.",
+    "file": "law/florida/rules/12A-1.061.txt",
+    "quote": "lowest number of transient accommodations continuously rented at that structure",
+    "repair": "input: Apply the continuous occupancy test to the minimum block held for business use.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "ConventionDevelopmentTax",
+  "counts": {
+   "C": 10,
+   "D": 0,
+   "M": 9,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Timeshare licenses and owner stays require distinct treatment.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "Consideration paid for the purchase of a timeshare license",
+    "repair": "input: Include license purchases and remove eligible owner and unpaid guest use.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The rent input lacks mandatory service and deposit rules.",
+    "file": "law/florida/rules/12A-1.061.txt",
+    "quote": "any charge or surcharge to guests or tenants for the use of items or services that is required to be paid",
+    "repair": "input: Include mandatory charges and applied rent deposits and exclude qualifying optional items and refundable deposits.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "Noncash rent lacks a valuation rule.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "fair market value of such nonmonetary consideration",
+    "repair": "input: Include fair market value of barter.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The general exemption question omits lodging-specific eligibility.",
+    "file": "law/florida/rules/12A-1.061.txt",
+    "quote": "Owners or operators of migrant labor camps, as defined in Section 212.03(7)(d), F.S., and housing authorities",
+    "repair": "condition: Check camp and housing exclusions and direct payment, purpose and documentation for exempt stays.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "A changing room block can qualify only in part.",
+    "file": "law/florida/rules/12A-1.061.txt",
+    "quote": "lowest number of transient accommodations continuously rented at that structure",
+    "repair": "input: Apply the continuous occupancy test to the minimum block held for business use.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "MiamiBeachResortTaxRooms",
+  "counts": {
+   "C": 3,
+   "D": 0,
+   "M": 6,
+   "W": 1,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "W",
+    "what": "A transaction below fifty cents still incurs resort tax.",
+    "file": "law/miami-dade/pubs/miamibeach-resort-tax-2024.txt",
+    "quote": "Any transaction involving rent or sales price of less than $0.50",
+    "repair": "formula: Test the transaction minimum before rounding.",
+    "weight": "low",
+    "input": "Single transaction, MiamiBeachResortTaxRooms(49)",
+    "ours": "2 cents",
+    "right": "0 cents"
+   },
+   {
+    "kind": "M",
+    "what": "The rule lacks local exemptions for customers and transactions.",
+    "file": "law/miami-dade/pubs/miamibeach-resort-tax-2024.txt",
+    "quote": "Federal, state or city governments, or any agency thereof",
+    "repair": "condition: Check government and qualifying nonprofit status and hospital and permanent home and state lodging exemptions.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The room input does not identify the type of lodging.",
+    "file": "law/miami-dade/pubs/miamibeach-resort-tax-page.txt",
+    "quote": "rent of a room or rooms in any hotel, motel, rooming house or apartment house",
+    "repair": "condition: Require a covered accommodation in the selected municipality.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "MiamiBeachResortTaxFood",
+  "counts": {
+   "C": 2,
+   "D": 1,
+   "M": 4,
+   "W": 1,
+   "O": 2
+  },
+  "open": [
+   {
+    "kind": "W",
+    "what": "A transaction below fifty cents still incurs resort tax.",
+    "file": "law/miami-dade/pubs/miamibeach-resort-tax-2024.txt",
+    "quote": "Any transaction involving rent or sales price of less than $0.50",
+    "repair": "formula: Test the transaction minimum before rounding.",
+    "weight": "low",
+    "input": "Single transaction, MiamiBeachResortTaxFood(49)",
+    "ours": "1 cents",
+    "right": "0 cents"
+   },
+   {
+    "kind": "M",
+    "what": "The rule lacks local exemptions for customers and transactions.",
+    "file": "law/miami-dade/pubs/miamibeach-resort-tax-2024.txt",
+    "quote": "Federal, state or city governments, or any agency thereof",
+    "repair": "condition: Check government and qualifying nonprofit status and hospital and school meals.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "The venue restriction appears only in prose.",
+    "file": "law/miami-dade/pubs/miamibeach-resort-tax-page.txt",
+    "quote": "sold in any restaurant, bar, or nightclub",
+    "repair": "condition: Require a restaurant, bar or nightclub.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "BalHarbourResortTaxRooms",
+  "counts": {
+   "C": 3,
+   "D": 0,
+   "M": 4,
+   "W": 1,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "W",
+    "what": "A transaction below fifty cents still incurs resort tax.",
+    "file": "law/miami-dade/pubs/balharbour-btr-2023.txt",
+    "quote": "Exempt Sales:\n      a) Any transaction involving total rent or sales price of less than fifty (.50¢) cents",
+    "repair": "formula: Test the transaction minimum before rounding.",
+    "weight": "low",
+    "input": "Single transaction, BalHarbourResortTaxRooms(49)",
+    "ours": "2 cents",
+    "right": "0 cents"
+   },
+   {
+    "kind": "M",
+    "what": "The rule lacks local exemptions for customers and transactions.",
+    "file": "law/miami-dade/pubs/balharbour-btr-2023.txt",
+    "quote": "Sales to Federal, State and City governments, or any agency thereof",
+    "repair": "condition: Check government and qualifying nonprofit status and the incorporated statutory exemptions.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The room input does not identify the type of lodging.",
+    "file": "law/miami-dade/pubs/balharbour-btr-2023.txt",
+    "quote": "Rentals of accommodations in any hotel, motel, or apartment house",
+    "repair": "condition: Require a covered accommodation in the selected municipality.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "SurfsideResortTaxRooms",
+  "counts": {
+   "C": 3,
+   "D": 0,
+   "M": 7,
+   "W": 1,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "W",
+    "what": "A transaction below fifty cents still incurs resort tax.",
+    "file": "law/miami-dade/ordinances/surfside-charter-69A.txt",
+    "quote": "No municipal resort tax shall be paid on any transaction involving rent or a sales\n             price of less than fifty cents ($.50).",
+    "repair": "formula: Test the transaction minimum before rounding.",
+    "weight": "low",
+    "input": "Single transaction, SurfsideResortTaxRooms(49)",
+    "ours": "2 cents",
+    "right": "0 cents"
+   },
+   {
+    "kind": "M",
+    "what": "The rule lacks local exemptions for customers and transactions.",
+    "file": "law/miami-dade/ordinances/surfside-charter-69A.txt",
+    "quote": "Federal, state or town governments, or any agency thereof",
+    "repair": "condition: Check government and qualifying nonprofit status and the incorporated statutory exemptions.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Rent lacks noncash valuation guidance.",
+    "file": "law/miami-dade/ordinances/surfside-charter-69A.txt",
+    "quote": "including all receipts, cash, credits and property or services",
+    "repair": "input: Include credits, property and services at money value without deductions.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The rule does not allocate installment payments.",
+    "file": "law/miami-dade/ordinances/surfside-charter-69A.txt",
+    "quote": "a proportionate share of the tax shall be paid with each installment",
+    "repair": "input: Allocate proportionally and settle at departure.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "The room type is unrestricted.",
+    "file": "law/miami-dade/ordinances/surfside-charter-69A.txt",
+    "quote": "every occupancy of a room or rooms in any hotel, motel,\n                      apartment house",
+    "repair": "condition: Confirm covered lodging and exclude public assembly space.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "SurfsideResortTaxFood",
+  "counts": {
+   "C": 2,
+   "D": 1,
+   "M": 4,
+   "W": 1,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "W",
+    "what": "A transaction below fifty cents still incurs resort tax.",
+    "file": "law/miami-dade/ordinances/surfside-charter-69A.txt",
+    "quote": "No municipal resort tax shall be paid on any transaction involving rent or a sales\n             price of less than fifty cents ($.50).",
+    "repair": "formula: Test the transaction minimum before rounding.",
+    "weight": "low",
+    "input": "Single transaction, SurfsideResortTaxFood(49)",
+    "ours": "1 cents",
+    "right": "0 cents"
+   },
+   {
+    "kind": "M",
+    "what": "The rule lacks local exemptions for customers and transactions.",
+    "file": "law/miami-dade/ordinances/surfside-charter-69A.txt",
+    "quote": "Federal, state or town governments, or any agency thereof",
+    "repair": "condition: Check government and qualifying nonprofit status and the incorporated statutory exemptions.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The retail input omits licensing.",
+    "file": "law/miami-dade/ordinances/surfside-charter-69A.txt",
+    "quote": "required by law to be licensed by the State Hotel and Restaurant\n     Commission or by the State Beverage Department",
+    "repair": "condition: Check the required food service or beverage license.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "Only prose assumes takeout alcohol is included despite conflicting definitions.",
+    "file": "law/miami-dade/ordinances/surfside-charter-69A.txt",
+    "quote": "consumption away from and/or within the\n              environs of the business (take out)",
+    "repair": "condition: Flag off-site alcohol for confirmation and include qualifying takeout.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "LocalRoomTaxes",
+  "counts": {
+   "C": 14,
+   "D": 0,
+   "M": 11,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The tourist component uses exact cents despite the major-fraction language.",
+    "file": "law/florida/statutes/txt/ch125.txt",
+    "quote": "each dollar and major fraction of each dollar of the total consideration",
+    "repair": "formula: Resolve the statutory dollar convention before applying the tourist rate.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The rent input lacks mandatory service and deposit rules.",
+    "file": "law/florida/rules/12A-1.061.txt",
+    "quote": "any charge or surcharge to guests or tenants for the use of items or services that is required to be paid",
+    "repair": "input: Include mandatory charges and applied rent deposits and exclude qualifying optional items and refundable deposits.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "Noncash rent lacks a valuation rule.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "fair market value of such nonmonetary consideration",
+    "repair": "input: Include fair market value of barter.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The combined rule omits exemptions for certain premises and documented stays.",
+    "file": "law/florida/rules/12A-1.061.txt",
+    "quote": "Owners or operators of migrant labor camps, as defined in Section 212.03(7)(d), F.S., and housing authorities",
+    "repair": "condition: Check camp and housing exclusions and direct payment, purpose and documentation for exempt stays.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "A changing room block can qualify only in part.",
+    "file": "law/florida/rules/12A-1.061.txt",
+    "quote": "lowest number of transient accommodations continuously rented at that structure",
+    "repair": "input: Apply the continuous occupancy test to the minimum block held for business use.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The three municipal components omit their minimum transaction tests.",
+    "file": "law/miami-dade/pubs/miamibeach-resort-tax-2024.txt",
+    "quote": "Any transaction involving rent or sales price of less than $0.50",
+    "repair": "formula: Exclude rent below fifty cents from each municipal component.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "HomelessDomesticViolenceTax",
+  "counts": {
+   "C": 6,
+   "D": 0,
+   "M": 6,
+   "W": 1,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "New establishments can escape the initial collection period.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "dividing gross revenues for the first 45 days by 45, and multiplying the resulting quotient by 365",
+    "repair": "input: Check opening date, collect for the first 45 days and use the projection before applying annual reviews.",
+    "weight": "high"
+   },
+   {
+    "kind": "W",
+    "what": "A status change can take effect a month early.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "If an establishment’s exemption status changes, the establishment must cease or begin collection of the tax effective the following February 1",
+    "repair": "input: Use prior status until February 1.",
+    "weight": "high",
+    "input": "January sale at a qualifying established location previously exempt, HomelessDomesticViolenceTax(10000,50000000,0)",
+    "ours": "100 cents",
+    "right": "0 cents"
+   },
+   {
+    "kind": "M",
+    "what": "The taxable food input omits exclusions specific to this levy.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "any alcoholic beverage sold by the package for off-premises consumption",
+    "repair": "input: Remove packaged alcohol for off-site use and veterans organization sales.",
+    "weight": "high"
+   }
+  ]
+ },
+ {
+  "id": "HomelessTaxNewBusinessMustContinue",
+  "counts": {
+   "C": 2,
+   "D": 3,
+   "M": 6,
+   "W": 0,
+   "O": 4
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Only prose limits the test to the end of the initial collection period.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "for 45 days commencing with its first day of business",
+    "repair": "condition: Require a new establishment that collected for the full period starting on opening day.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Revenue alone cannot establish whether the location is covered.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "licensed by the state to sell alcoholic beverages for consumption on the premises, except for hotels and motels",
+    "repair": "condition: Check on-site alcohol licensing, hotel and veterans exclusions and local adoption.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The continuation answer has no expiration rule.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "less than 45 days as of the end of its first calendar year is exempt",
+    "repair": "input: Skip an ineligible first year-end review and apply later changes on February 1.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "HotelFoodBeverageTax",
+  "counts": {
+   "C": 7,
+   "D": 0,
+   "M": 1,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The hotel question can miss outlets on the property.",
+    "file": "law/miami-dade/pubs/budget-fy2026-27-volume-1.txt",
+    "quote": "restaurants, coffee shops, snack bars, wet bars, night clubs, banquet\nhalls, catering or room services",
+    "repair": "condition: Include qualifying facilities, catering and room service throughout the property.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "CountyTouristTaxDealerCredit",
+  "counts": {
+   "C": 2,
+   "D": 3,
+   "M": 2,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Only prose limits the credit to timely county tourist and food returns.",
+    "file": "law/miami-dade/ordinances/fy2024-25-agenda-item-h.txt",
+    "quote": "consideration for rentals, leases, food,\n              beverages or alcoholic beverages taxable under this article",
+    "repair": "condition: Require timely accounting and payment for a covered return.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "An incomplete return can reduce the allowance.",
+    "file": "law/miami-dade/ordinances/fy2024-25-agenda-item-h.txt",
+    "quote": "may reduce the collection allowance by ten (10)\npercent or fifty dollars ($50.00), whichever is less",
+    "repair": "input: Ask whether the county imposed the statutory reduction.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "A postmark extension can affect timeliness.",
+    "file": "law/miami-dade/ordinances/fy2024-25-agenda-item-h.txt",
+    "quote": "returns shall be accepted if\n        postmarked on the next succeeding work day",
+    "repair": "input: Recognize the next working day where applicable.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "BalHarbourResortTaxCommission",
+  "counts": {
+   "C": 1,
+   "D": 2,
+   "M": 2,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "A monthly total can combine columns before rounding.",
+    "file": "law/miami-dade/pubs/balharbour-btr-2023.txt",
+    "quote": "Line E, Columns 1 & 2: enter your 2% commission of the amount shown on line D",
+    "repair": "input: Calculate each room and food column separately.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "Only prose requires payment by the twentieth.",
+    "file": "law/miami-dade/pubs/balharbour-btr-2023.txt",
+    "quote": "payment is not received by the 20th of the month",
+    "repair": "condition: Require timely village receipt.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "A late report can forfeit the commission.",
+    "file": "law/miami-dade/pubs/balharbour-btr-2023.txt",
+    "quote": "if your return is filed\n                       on time",
+    "repair": "condition: Require timely filing.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "BalHarbourResortTaxLatePenalty",
+  "counts": {
+   "C": 5,
+   "D": 0,
+   "M": 0,
+   "W": 0,
+   "O": 1
+  },
+  "open": []
+ },
+ {
+  "id": "SurfsideResortTaxInterest",
+  "counts": {
+   "C": 4,
+   "D": 1,
+   "M": 3,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Only prose excludes penalties from the interest base.",
+    "file": "law/miami-dade/ordinances/surfside-charter-69A.txt",
+    "quote": "exclusive of penalties",
+    "repair": "input: Request unpaid tax before merged penalties.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Cessation and shortened periods change delinquency.",
+    "file": "law/miami-dade/ordinances/surfside-charter-69A.txt",
+    "quote": "payments are due immediately upon cessation of business",
+    "repair": "input: Count months from the applicable accelerated deadline.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Uncollected tax may be overlooked.",
+    "file": "law/miami-dade/ordinances/surfside-charter-69A.txt",
+    "quote": "regardless of the operator's collection deficiencies",
+    "repair": "condition: Include unpaid operator liability regardless of customer payment.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "BalHarbourResortTaxInterest",
+  "counts": {
+   "C": 4,
+   "D": 1,
+   "M": 0,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Only prose excludes penalties.",
+    "file": "law/miami-dade/pubs/balharbour-btr-2023.txt",
+    "quote": "exclusive of penalties",
+    "repair": "input: Request unpaid tax before penalties.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "SurfsideResortTaxFraudPenalty",
+  "counts": {
+   "C": 1,
+   "D": 1,
+   "M": 2,
+   "W": 0,
+   "O": 4
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Only prose says this charge is additional.",
+    "file": "law/miami-dade/ordinances/surfside-charter-69A.txt",
+    "quote": "in addition to the penalties stated in subsections (a) and (b)",
+    "repair": "condition: Identify this as an add-on to applicable delinquency penalties.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Fraud requires an official determination.",
+    "file": "law/miami-dade/ordinances/surfside-charter-69A.txt",
+    "quote": "If the town manager determines that the nonpayment of any tax due under\n             this article is due to fraud",
+    "repair": "condition: Require a finding by the town manager or designee.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "BalHarbourResortTaxFraudPenalty",
+  "counts": {
+   "C": 1,
+   "D": 1,
+   "M": 1,
+   "W": 0,
+   "O": 2
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Only prose says this charge is additional.",
+    "file": "law/miami-dade/pubs/balharbour-btr-2023.txt",
+    "quote": "in addition to the penalties stated In sub-paragraphs a & b",
+    "repair": "condition: Identify this as an add-on to applicable delinquency penalties.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Fraud requires an official determination.",
+    "file": "law/miami-dade/pubs/balharbour-btr-2023.txt",
+    "quote": "If the Finance Director determines that the non-payment of any resort Tax is due to fraud",
+    "repair": "condition: Require a finding by the Finance Director.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "MiamiDadeDeedStateTax",
+  "counts": {
+   "C": 1,
+   "D": 1,
+   "M": 12,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Price including a mortgage can misstate consideration.",
+    "file": "law/florida/statutes/txt/ch201.txt",
+    "quote": "money paid or agreed to be paid; the discharge of an obligation",
+    "repair": "input: Include promised payments, discharged obligations and proportionate liens even if unassumed and exclude stated financing interest.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "Barter and nominal recitals can produce a misleading cash price.",
+    "file": "law/florida/rules/12B-4.012.txt",
+    "quote": "consideration is equal to the fair market value of the real property interest being transferred",
+    "repair": "input: Use presumed market value for barter and recognize nominal consideration.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "Only prose identifies a Miami-Dade conveyance.",
+    "file": "law/miami-dade/pubs/dor-docstamp.txt",
+    "quote": "Regardless of where the deed or other document is signed and delivered",
+    "repair": "condition: Require a covered local real estate interest regardless of signing location.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Special sale prices can override the ordinary debt calculation.",
+    "file": "law/florida/statutes/txt/ch201.txt",
+    "quote": "based solely on the amount of the highest and best bid",
+    "repair": "input: Use the foreclosure bid or remove qualifying short-sale forgiveness.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Exempt family and special partnership transfers lack screening.",
+    "file": "law/florida/statutes/txt/ch201.txt",
+    "quote": "only consideration for the transfer or conveyance is the amount of a mortgage or other lien",
+    "repair": "condition: Check marital exemptions and partnership recipient and debt histories.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "The closing plan describes the charge as due on recording without addressing an unrecorded transfer.",
+    "file": "law/florida/statutes/txt/ch201.txt",
+    "quote": "Taxes imposed by this subsection shall be paid pursuant to s. 201.133 when no document is recorded.",
+    "repair": "input: Identify recording status and retain the applicable filing obligation for unrecorded conveyances.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "MiamiDadeDeedSurtax",
+  "counts": {
+   "C": 3,
+   "D": 1,
+   "M": 14,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Price including a mortgage can misstate consideration.",
+    "file": "law/florida/statutes/txt/ch201.txt",
+    "quote": "money paid or agreed to be paid; the discharge of an obligation",
+    "repair": "input: Include promised payments, discharged obligations and proportionate liens even if unassumed and exclude stated financing interest.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "Barter and nominal recitals can produce a misleading cash price.",
+    "file": "law/florida/rules/12B-4.012.txt",
+    "quote": "consideration is equal to the fair market value of the real property interest being transferred",
+    "repair": "input: Use presumed market value for barter and recognize nominal consideration.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "Only prose identifies a Miami-Dade conveyance.",
+    "file": "law/miami-dade/pubs/dor-docstamp.txt",
+    "quote": "Regardless of where the deed or other document is signed and delivered",
+    "repair": "condition: Require a covered local real estate interest regardless of signing location.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Special sale prices can override the ordinary debt calculation.",
+    "file": "law/florida/statutes/txt/ch201.txt",
+    "quote": "based solely on the amount of the highest and best bid",
+    "repair": "input: Use the foreclosure bid or remove qualifying short-sale forgiveness.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Exempt family and special partnership transfers lack screening.",
+    "file": "law/florida/statutes/txt/ch201.txt",
+    "quote": "only consideration for the transfer or conveyance is the amount of a mortgage or other lien",
+    "repair": "condition: Check marital exemptions and partnership recipient and debt histories.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "The surtax presupposes a taxable document.",
+    "file": "law/florida/statutes/txt/ch125.txt",
+    "quote": "Such surtax shall apply only to those documents taxable under s. 201.02",
+    "repair": "condition: Require a document taxable under section 201.02.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Cooperative eligibility depends on the underlying property interest.",
+    "file": "law/florida/statutes/txt/ch201.txt",
+    "quote": "proprietary interest in a corporation owning a fee or a leasehold initially in excess of 98 years",
+    "repair": "condition: Check proprietary ownership and the fee or initial lease term.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "The closing plan describes the charge as due on recording without addressing an unrecorded transfer.",
+    "file": "law/florida/statutes/txt/ch201.txt",
+    "quote": "Taxes imposed by this subsection shall be paid pursuant to s. 201.133 when no document is recorded.",
+    "repair": "input: Identify recording status and retain the applicable filing obligation for unrecorded conveyances.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "MiamiDadeDeedTax",
+  "counts": {
+   "C": 4,
+   "D": 1,
+   "M": 14,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Price including a mortgage can misstate consideration.",
+    "file": "law/florida/statutes/txt/ch201.txt",
+    "quote": "money paid or agreed to be paid; the discharge of an obligation",
+    "repair": "input: Include promised payments, discharged obligations and proportionate liens even if unassumed and exclude stated financing interest.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "Barter and nominal recitals can produce a misleading cash price.",
+    "file": "law/florida/rules/12B-4.012.txt",
+    "quote": "consideration is equal to the fair market value of the real property interest being transferred",
+    "repair": "input: Use presumed market value for barter and recognize nominal consideration.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "Only prose identifies a Miami-Dade conveyance.",
+    "file": "law/miami-dade/pubs/dor-docstamp.txt",
+    "quote": "Regardless of where the deed or other document is signed and delivered",
+    "repair": "condition: Require a covered local real estate interest regardless of signing location.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Special sale prices can override the ordinary debt calculation.",
+    "file": "law/florida/statutes/txt/ch201.txt",
+    "quote": "based solely on the amount of the highest and best bid",
+    "repair": "input: Use the foreclosure bid or remove qualifying short-sale forgiveness.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Exempt family and special partnership transfers lack screening.",
+    "file": "law/florida/statutes/txt/ch201.txt",
+    "quote": "only consideration for the transfer or conveyance is the amount of a mortgage or other lien",
+    "repair": "condition: Check marital exemptions and partnership recipient and debt histories.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "The surtax presupposes a taxable document.",
+    "file": "law/florida/statutes/txt/ch125.txt",
+    "quote": "Such surtax shall apply only to those documents taxable under s. 201.02",
+    "repair": "condition: Require a document taxable under section 201.02.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Cooperative eligibility depends on the underlying property interest.",
+    "file": "law/florida/statutes/txt/ch201.txt",
+    "quote": "proprietary interest in a corporation owning a fee or a leasehold initially in excess of 98 years",
+    "repair": "condition: Check proprietary ownership and the fee or initial lease term.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "The closing plan describes the charge as due on recording without addressing an unrecorded transfer.",
+    "file": "law/florida/statutes/txt/ch201.txt",
+    "quote": "Taxes imposed by this subsection shall be paid pursuant to s. 201.133 when no document is recorded.",
+    "repair": "input: Identify recording status and retain the applicable filing obligation for unrecorded conveyances.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "MiamiDadeLocalFuelTax",
+  "counts": {
+   "C": 7,
+   "D": 0,
+   "M": 4,
+   "W": 0,
+   "O": 3
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Sold gallons lack net volume and destination instructions.",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "between 1 cent and 11 cents per net gallon",
+    "repair": "input: Use net motor fuel gallons assigned to county retail sale or use.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "An undyed sale alone may not trigger county taxes.",
+    "file": "law/florida/statutes/txt/ch336.txt",
+    "quote": "motor fuel and diesel fuel sold in a county and taxed under the provisions",
+    "repair": "condition: Confirm chapter 206 taxability and exclude terminal bulk storage.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "MiamiDadeUtilityTaxElectricity",
+  "counts": {
+   "C": 7,
+   "D": 0,
+   "M": 6,
+   "W": 0,
+   "O": 3
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Billed charges may differ from payments received.",
+    "file": "law/florida/statutes/txt/ch166.txt",
+    "quote": "shall not exceed 10 percent of the payments received by the seller",
+    "repair": "input: Enter eligible amounts received by the seller.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "A rate snapshot cannot establish the applicable ordinance date.",
+    "file": "law/miami-dade/pubs/dor-mpst-table.txt",
+    "quote": "Public Service Taxed | Tax Rate | Effective Date | Repeal Date",
+    "repair": "condition: Confirm a matching active percentage levy and service on the purchase date.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Government and church purchases may be exempt.",
+    "file": "law/florida/statutes/txt/ch166.txt",
+    "quote": "this state, and all counties, school districts, and municipalities of the state",
+    "repair": "condition: Check public body status and certified exclusive church use without requiring government certification.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Local industrial relief may change the taxable base.",
+    "file": "law/florida/statutes/txt/ch166.txt",
+    "quote": "uses the electricity or gas directly in industrial manufacturing, processing, compounding, or a production process",
+    "repair": "condition: Check for a fixed-site direct production exemption or reduction.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "MiamiDadeUtilityTaxWater",
+  "counts": {
+   "C": 6,
+   "D": 0,
+   "M": 7,
+   "W": 0,
+   "O": 2
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Billed charges may differ from payments received.",
+    "file": "law/florida/statutes/txt/ch166.txt",
+    "quote": "shall not exceed 10 percent of the payments received by the seller",
+    "repair": "input: Enter eligible amounts received by the seller.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "A rate snapshot cannot establish the applicable ordinance date.",
+    "file": "law/miami-dade/pubs/dor-mpst-table.txt",
+    "quote": "Public Service Taxed | Tax Rate | Effective Date | Repeal Date",
+    "repair": "condition: Confirm a matching active percentage levy and service on the purchase date.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Government and church purchases may be exempt.",
+    "file": "law/florida/statutes/txt/ch166.txt",
+    "quote": "this state, and all counties, school districts, and municipalities of the state",
+    "repair": "condition: Check public body status and certified exclusive church use without requiring government certification.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Some regional developments are taxable outside city limits.",
+    "file": "law/florida/statutes/txt/ch166.txt",
+    "quote": "if agreed to in writing by the developer of such property and the municipality prior to March 31, 2000",
+    "repair": "condition: Check qualifying preexisting developer agreements.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Some consulates are exempt on county water bills.",
+    "file": "law/miami-dade/pubs/IO-04-110.txt",
+    "quote": "governmental agencies, houses of\n                                                                                                  public worship and certain consulates",
+    "repair": "condition: Exclude designated consular purchases.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "MiamiDadeUtilityTaxNaturalGas",
+  "counts": {
+   "C": 5,
+   "D": 0,
+   "M": 8,
+   "W": 0,
+   "O": 2
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Billed charges may differ from payments received.",
+    "file": "law/florida/statutes/txt/ch166.txt",
+    "quote": "shall not exceed 10 percent of the payments received by the seller",
+    "repair": "input: Enter eligible amounts received by the seller.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "A rate snapshot cannot establish the applicable ordinance date.",
+    "file": "law/miami-dade/pubs/dor-mpst-table.txt",
+    "quote": "Public Service Taxed | Tax Rate | Effective Date | Repeal Date",
+    "repair": "condition: Confirm a matching active percentage levy and service on the purchase date.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Government and church purchases may be exempt.",
+    "file": "law/florida/statutes/txt/ch166.txt",
+    "quote": "this state, and all counties, school districts, and municipalities of the state",
+    "repair": "condition: Check public body status and certified exclusive church use without requiring government certification.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Local industrial and farm relief may change the base.",
+    "file": "law/florida/statutes/txt/ch166.txt",
+    "quote": "uses the electricity or gas directly in industrial manufacturing, processing, compounding, or a production process",
+    "repair": "condition: Check local direct production and bona fide agricultural exemptions.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Utility resale and generation purchases may be exempt.",
+    "file": "law/florida/statutes/txt/ch166.txt",
+    "quote": "by a public or private utility, either for resale or for use as fuel in the generation of electricity",
+    "repair": "condition: Exclude qualifying utility purchases.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "MiamiDadeUtilityTaxPropane",
+  "counts": {
+   "C": 6,
+   "D": 0,
+   "M": 7,
+   "W": 0,
+   "O": 2
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Billed charges may differ from payments received.",
+    "file": "law/florida/statutes/txt/ch166.txt",
+    "quote": "shall not exceed 10 percent of the payments received by the seller",
+    "repair": "input: Enter eligible amounts received by the seller.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "A rate snapshot cannot establish the applicable ordinance date.",
+    "file": "law/miami-dade/pubs/dor-mpst-table.txt",
+    "quote": "Public Service Taxed | Tax Rate | Effective Date | Repeal Date",
+    "repair": "condition: Confirm a matching active percentage levy and service on the purchase date.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Government and church purchases may be exempt.",
+    "file": "law/florida/statutes/txt/ch166.txt",
+    "quote": "this state, and all counties, school districts, and municipalities of the state",
+    "repair": "condition: Check public body status and certified exclusive church use without requiring government certification.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Local industrial and farm relief may change the base.",
+    "file": "law/florida/statutes/txt/ch166.txt",
+    "quote": "uses the electricity or gas directly in industrial manufacturing, processing, compounding, or a production process",
+    "repair": "condition: Check local direct production and bona fide agricultural exemptions.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "MiamiDadeUtilityTaxManufacturedGas",
+  "counts": {
+   "C": 6,
+   "D": 0,
+   "M": 8,
+   "W": 0,
+   "O": 2
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Billed charges may differ from payments received.",
+    "file": "law/florida/statutes/txt/ch166.txt",
+    "quote": "shall not exceed 10 percent of the payments received by the seller",
+    "repair": "input: Enter eligible amounts received by the seller.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "A rate snapshot cannot establish the applicable ordinance date.",
+    "file": "law/miami-dade/pubs/dor-mpst-table.txt",
+    "quote": "Public Service Taxed | Tax Rate | Effective Date | Repeal Date",
+    "repair": "condition: Confirm a matching active percentage levy and service on the purchase date.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Government and church purchases may be exempt.",
+    "file": "law/florida/statutes/txt/ch166.txt",
+    "quote": "this state, and all counties, school districts, and municipalities of the state",
+    "repair": "condition: Check public body status and certified exclusive church use without requiring government certification.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Local industrial and farm relief may change the base.",
+    "file": "law/florida/statutes/txt/ch166.txt",
+    "quote": "uses the electricity or gas directly in industrial manufacturing, processing, compounding, or a production process",
+    "repair": "condition: Check local direct production and bona fide agricultural exemptions.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Utility resale and generation purchases may be exempt.",
+    "file": "law/florida/statutes/txt/ch166.txt",
+    "quote": "by a public or private utility, either for resale or for use as fuel in the generation of electricity",
+    "repair": "condition: Exclude qualifying utility purchases.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "MiamiDadeUtilityTaxFuelOil",
+  "counts": {
+   "C": 5,
+   "D": 0,
+   "M": 9,
+   "W": 1,
+   "O": 3
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Billed charges may differ from payments received.",
+    "file": "law/florida/statutes/txt/ch166.txt",
+    "quote": "shall not exceed 10 percent of the payments received by the seller",
+    "repair": "input: Enter eligible amounts received by the seller.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "A rate snapshot cannot establish the applicable ordinance date.",
+    "file": "law/miami-dade/pubs/dor-mpst-table.txt",
+    "quote": "Public Service Taxed | Tax Rate | Effective Date | Repeal Date",
+    "repair": "condition: Confirm a matching active percentage levy and service on the purchase date.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Government and church purchases may be exempt.",
+    "file": "law/florida/statutes/txt/ch166.txt",
+    "quote": "this state, and all counties, school districts, and municipalities of the state",
+    "repair": "condition: Check public body status and certified exclusive church use without requiring government certification.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The fixed gallon ceiling does not test the underlying municipal service rate.",
+    "file": "law/florida/statutes/txt/ch166.txt",
+    "quote": "maximum tax on fuel oil shall bear the same proportion to 4 cents",
+    "repair": "condition: Check whether the subsection one rate requires a proportional ceiling reduction.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Agricultural relief and exempt utility purchases are untested.",
+    "file": "law/florida/statutes/txt/ch166.txt",
+    "quote": "or fuel oil for agricultural purposes",
+    "repair": "condition: Check local farm relief and exclude utility resale or generation use.",
+    "weight": "low"
+   },
+   {
+    "kind": "W",
+    "what": "An exempt engine fuel purchase still incurs the capped charge.",
+    "file": "law/florida/statutes/txt/ch166.txt",
+    "quote": "the purchase of fuel oil or kerosene for use as an aircraft engine fuel or propellant or for use in internal combustion engines is exempt from taxation hereunder.",
+    "repair": "input: Exclude aircraft and internal combustion engine use.",
+    "weight": "medium",
+    "input": "One hundred gallons of kerosene for an internal combustion engine in Miami, MiamiDadeUtilityTaxFuelOil(30000,10000,14)",
+    "ours": "400 cents",
+    "right": "0 cents"
+   }
+  ]
+ },
+ {
+  "id": "MiamiDadeLocalCommunicationsTax",
+  "counts": {
+   "C": 4,
+   "D": 0,
+   "M": 14,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Cross-boundary private circuits need allocation.",
+    "file": "law/florida/statutes/txt/ch202.txt",
+    "quote": "If any segment between two such channel termination points is separately billed, 50 percent of such charge",
+    "repair": "input: Use half the separately billed segment or the local termination share.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Eligible inbound charges have an annual ceiling.",
+    "file": "law/florida/statutes/txt/ch202.txt",
+    "quote": "shall not exceed $25,000 per calendar year on communications services charges billed to a service address",
+    "repair": "condition: Check permit date and remaining cap per qualifying service address.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "The taxable sales field lacks service and bundle rules.",
+    "file": "law/florida/statutes/txt/ch202.txt",
+    "quote": "The connection, movement, change, or termination of communications services",
+    "repair": "input: Include service changes and remove excluded satellite, internet, resale, prepaid and identifiable nontaxable components.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Address alone may not establish taxable service.",
+    "file": "law/florida/statutes/txt/ch202.txt",
+    "quote": "Originate or terminate in this state; and\nb. Are charged to a service address",
+    "repair": "condition: Require Florida origination or termination or qualifying home provider mobile sourcing.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Customer exemptions are untested.",
+    "file": "law/florida/statutes/txt/ch202.txt",
+    "quote": "when payment is made directly to the dealer by the governmental entity",
+    "repair": "condition: Check direct government payments and qualifying federal or institutional exemptions.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "MiamiDadeStormwaterFee",
+  "counts": {
+   "C": 1,
+   "D": 1,
+   "M": 1,
+   "W": 0,
+   "O": 3
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Only prose limits the service area.",
+    "file": "law/miami-dade/pubs/IO-04-87-stormwater.txt",
+    "quote": "Unincorporated Miami-Dade\nCounty and Village of El Portal",
+    "repair": "condition: Require unincorporated county or El Portal service.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Development status is assumed.",
+    "file": "law/miami-dade/pubs/IO-04-87-stormwater.txt",
+    "quote": "all residential developed property and all non-residential developed property",
+    "repair": "condition: Confirm developed property.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "MiamiDadeWaterSewerConnectionCharge",
+  "counts": {
+   "C": 4,
+   "D": 1,
+   "M": 0,
+   "W": 0,
+   "O": 2
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "County service coverage is only in prose.",
+    "file": "law/miami-dade/pubs/IO-04-110.txt",
+    "quote": "Effective: 10/01/2026\n\n\n                                    MIAMI-DADE COUNTY\n                                   IMPLEMENTING ORDER\n\n  SCHEDULE OF RATES, FEES AND CHARGES FOR MIAMI-DADE WATER AND SEWER\n                              DEPARTMENT",
+    "repair": "condition: Confirm a covered department connection on or after October 1, 2026.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "LocalBusinessTax",
+  "counts": {
+   "C": 5,
+   "D": 3,
+   "M": 6,
+   "W": 0,
+   "O": 3
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "The schedule assumes the additional county levy is already included.",
+    "file": "law/miami-dade/pubs/beacon-council-eight-percent.txt",
+    "quote": "All applicants for new or renewed LBT pay an additional amount of tax equal to 50 percent",
+    "repair": "condition: Confirm the published prices include the supplement and remain effective.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "Nonprofit institutions can be outside the tax.",
+    "file": "law/miami-dade/pubs/beacon-council-eight-percent.txt",
+    "quote": "do not include nonprofit religious, nonprofit charitable, or nonprofit\n          educational institutions",
+    "repair": "condition: Exclude covered religious, charitable and educational institutions.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "Qualifying individuals and majority owners may be exempt.",
+    "file": "law/florida/statutes/txt/ch205.txt",
+    "quote": "owns a majority interest in a business with fewer than 100 employees, the business is exempt",
+    "repair": "condition: Check documented veteran, spouse, assistance or income eligibility and the ownership and employee tests.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "An employee count need not be the annual maximum.",
+    "file": "law/miami-dade/pubs/beacon-council-eight-percent.txt",
+    "quote": "maximum number of employees during any period of the taxing year",
+    "repair": "input: Request peak headcount for employee tariffs.",
+    "weight": "high"
+   },
+   {
+    "kind": "D",
+    "what": "Only prose limits the amount to one covered county business location and class.",
+    "file": "law/miami-dade/pubs/strive305-business-guide-2024.txt",
+    "quote": "each place of business, and each separate local business tax classification",
+    "repair": "condition: Require a separate applicable classification and location.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Temporary work and delivery vehicles can be mistaken for separate locations.",
+    "file": "law/florida/statutes/txt/ch205.txt",
+    "quote": "performing work or services on a temporary or transitory basis",
+    "repair": "condition: Exclude qualifying temporary services and receipted seller delivery vehicles.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "LocalBusinessTaxEatingPlace",
+  "counts": {
+   "C": 5,
+   "D": 4,
+   "M": 3,
+   "W": 0,
+   "O": 3
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "The schedule assumes the additional county levy is already included.",
+    "file": "law/miami-dade/pubs/beacon-council-eight-percent.txt",
+    "quote": "All applicants for new or renewed LBT pay an additional amount of tax equal to 50 percent",
+    "repair": "condition: Confirm the published prices include the supplement and remain effective.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "Nonprofit institutions can be outside the tax.",
+    "file": "law/miami-dade/pubs/beacon-council-eight-percent.txt",
+    "quote": "do not include nonprofit religious, nonprofit charitable, or nonprofit\n          educational institutions",
+    "repair": "condition: Exclude covered religious, charitable and educational institutions.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "Qualifying individuals and majority owners may be exempt.",
+    "file": "law/florida/statutes/txt/ch205.txt",
+    "quote": "owns a majority interest in a business with fewer than 100 employees, the business is exempt",
+    "repair": "condition: Check documented veteran, spouse, assistance or income eligibility and the ownership and employee tests.",
+    "weight": "high"
+   },
+   {
+    "kind": "D",
+    "what": "Only prose identifies the type of establishment.",
+    "file": "law/miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
+    "quote": "Eating Establishment",
+    "repair": "condition: Confirm the county classification and calculate for each applicable location.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "LocalBusinessTaxParking",
+  "counts": {
+   "C": 5,
+   "D": 4,
+   "M": 3,
+   "W": 0,
+   "O": 3
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "The schedule assumes the additional county levy is already included.",
+    "file": "law/miami-dade/pubs/beacon-council-eight-percent.txt",
+    "quote": "All applicants for new or renewed LBT pay an additional amount of tax equal to 50 percent",
+    "repair": "condition: Confirm the published prices include the supplement and remain effective.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "Nonprofit institutions can be outside the tax.",
+    "file": "law/miami-dade/pubs/beacon-council-eight-percent.txt",
+    "quote": "do not include nonprofit religious, nonprofit charitable, or nonprofit\n          educational institutions",
+    "repair": "condition: Exclude covered religious, charitable and educational institutions.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "Qualifying individuals and majority owners may be exempt.",
+    "file": "law/florida/statutes/txt/ch205.txt",
+    "quote": "owns a majority interest in a business with fewer than 100 employees, the business is exempt",
+    "repair": "condition: Check documented veteran, spouse, assistance or income eligibility and the ownership and employee tests.",
+    "weight": "high"
+   },
+   {
+    "kind": "D",
+    "what": "Only prose identifies the type of establishment.",
+    "file": "law/miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
+    "quote": "Parking Facility",
+    "repair": "condition: Confirm the county classification and calculate for each applicable location.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "LocalBusinessTaxOfficeSpace",
+  "counts": {
+   "C": 3,
+   "D": 4,
+   "M": 3,
+   "W": 0,
+   "O": 3
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "The schedule assumes the additional county levy is already included.",
+    "file": "law/miami-dade/pubs/beacon-council-eight-percent.txt",
+    "quote": "All applicants for new or renewed LBT pay an additional amount of tax equal to 50 percent",
+    "repair": "condition: Confirm the published prices include the supplement and remain effective.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "Nonprofit institutions can be outside the tax.",
+    "file": "law/miami-dade/pubs/beacon-council-eight-percent.txt",
+    "quote": "do not include nonprofit religious, nonprofit charitable, or nonprofit\n          educational institutions",
+    "repair": "condition: Exclude covered religious, charitable and educational institutions.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "Qualifying individuals and majority owners may be exempt.",
+    "file": "law/florida/statutes/txt/ch205.txt",
+    "quote": "owns a majority interest in a business with fewer than 100 employees, the business is exempt",
+    "repair": "condition: Check documented veteran, spouse, assistance or income eligibility and the ownership and employee tests.",
+    "weight": "high"
+   },
+   {
+    "kind": "D",
+    "what": "Only prose identifies the type of establishment.",
+    "file": "law/miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
+    "quote": "Commercial/ Indus/ Office Space",
+    "repair": "condition: Confirm the county classification and calculate for each applicable location.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "LocalBusinessTaxLatePenalty",
+  "counts": {
+   "C": 3,
+   "D": 1,
+   "M": 1,
+   "W": 0,
+   "O": 3
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Only prose specifies late renewal.",
+    "file": "law/florida/statutes/txt/ch205.txt",
+    "quote": "Receipts that are not renewed when due and payable are delinquent",
+    "repair": "condition: Confirm a delinquent renewal rather than an initial application.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The September deadline can move.",
+    "file": "law/florida/statutes/txt/ch205.txt",
+    "quote": "on or before the first working day following September 30",
+    "repair": "input: Use the first working day after a weekend or holiday deadline.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "LocalBusinessTaxNoReceiptPenalty",
+  "counts": {
+   "C": 1,
+   "D": 3,
+   "M": 0,
+   "W": 0,
+   "O": 4
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "The missing initial receipt requirement appears only in prose.",
+    "file": "law/florida/statutes/txt/ch205.txt",
+    "quote": "without first obtaining a local business tax receipt, if required",
+    "repair": "condition: Confirm covered operations began without a required receipt.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "Only prose mentions possible later enforcement costs.",
+    "file": "law/florida/statutes/txt/ch205.txt",
+    "quote": "within 150 days after the initial notice of tax due, and who does not obtain the required receipt",
+    "repair": "condition: Identify the initial notice date and flag continued nonpayment without a receipt for separate assessment.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "LocalBusinessTaxTransferFee",
+  "counts": {
+   "C": 0,
+   "D": 1,
+   "M": 4,
+   "W": 0,
+   "O": 2
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Only prose explains that the computed charge is a ceiling.",
+    "file": "law/florida/statutes/txt/ch205.txt",
+    "quote": "up to 10 percent of the annual business tax, but not less than $3 nor more than $25",
+    "repair": "input: Request the actual authorized local fee and enforce the bounds.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Presentation and transfer documentation are untested.",
+    "file": "law/florida/statutes/txt/ch205.txt",
+    "quote": "presentation of the original receipt",
+    "repair": "condition: Require the original receipt and sale and name evidence or a written request for a same-county move.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "MiamiDadeSalesTaxCountyPart",
+  "counts": {
+   "C": 6,
+   "D": 0,
+   "M": 8,
+   "W": 0,
+   "O": 3
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The grouping question omits documentary and timing tests.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "normally sold in bulk or are items that, when assembled, comprise a working unit or part of a working unit",
+    "repair": "condition: Check simultaneous sale to one buyer and evidence of normal bulk or working-unit treatment.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The sale plan assumes the county without testing statutory location.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "the service, or the tangible personal property representing the service is delivered within the county",
+    "repair": "input: Use delivery, title residence, event or consumer location and the service acceptance fallback.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "A whole lease may receive one cap.",
+    "file": "law/florida/rules/12A-15.004.txt",
+    "quote": "first $5,000 of the lease or rental payment when the lease or rental payment is due",
+    "repair": "input: Apply a fresh threshold per tangible rental payment.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Eligible common carriers require monthly proration.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "ratio shall be applied each month to total purchases",
+    "repair": "condition: Exclude prorated purchases from the ordinary sale calculation.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "MiamiDadeBoatTax",
+  "counts": {
+   "C": 5,
+   "D": 0,
+   "M": 8,
+   "W": 0,
+   "O": 5
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Sale location may not determine the surtax county.",
+    "file": "law/florida/rules/12A-15.0035.txt",
+    "quote": "collect surtax at the rate imposed by the county where the delivery occurs",
+    "repair": "condition: Check delivery for the boat alone and buyer registration residence for a qualifying trailer combination.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "A shared invoice alone may not justify grouping.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "must be taxed as a single item when sold to the same purchaser, at the same time, and included in the same invoice",
+    "repair": "condition: Check corresponding trailer status, simultaneous sale and common purchaser.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The ordinary sale input omits taxable occasional sales.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "Each occasional or isolated sale of an aircraft, boat, mobile home, or motor vehicle",
+    "repair": "condition: Include occasional sales of boats subject to registration or documentation.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Qualifying nonresident purchases can be exempt.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "a corporation none of the officers or directors of which is a resident",
+    "repair": "condition: Check buyer and controller residence, business use, removal or decal deadlines and records.",
+    "weight": "high"
+   }
+  ]
+ },
+ {
+  "id": "PaycheckTaxesWithheld",
+  "counts": {
+   "C": 9,
+   "D": 0,
+   "M": 13,
+   "W": 1,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The Social Security calculation always uses the 2026 wage ceiling.",
+    "file": "law/federal/pubs/p15.txt",
+    "quote": "The social security wage base limit is $192,300.",
+    "repair": "input: Select the pay-date year for both Social Security and the income withholding tables.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The paycheck assumes covered employment.",
+    "file": "law/federal/usc/sections/s3121.txt",
+    "quote": "all remuneration for employment, including the cash value of all remuneration",
+    "repair": "condition: Confirm covered employee services and taxable remuneration.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "One wage amount cannot represent all withholding bases.",
+    "file": "law/federal/usc/sections/s3401.txt",
+    "quote": "for services performed by an employee for his employer",
+    "repair": "input: Separate income withholding and payroll tax wages including retirement deferrals and excluding accountable reimbursements.",
+    "weight": "high"
+   },
+   {
+    "kind": "W",
+    "what": "A valid exemption certificate does not stop ordinary income tax withholding.",
+    "file": "law/federal/pubs/p15t-2026.txt",
+    "quote": "the box for exemption from federal income tax withholding\n                                                               below Step 4(c) shall have no federal income tax withheld",
+    "repair": "input: Ask for valid exempt status and suppress only income tax withholding.",
+    "weight": "high",
+    "input": "2026 single employee with valid exemption and one biweekly payment, PaycheckTaxesWithheld(200000,26,0,0,0,0,0,0,0)",
+    "ours": "30915 cents",
+    "right": "15300 cents"
+   },
+   {
+    "kind": "M",
+    "what": "Tip withholding can exceed available funds.",
+    "file": "law/federal/usc/sections/s3102.txt",
+    "quote": "only to such tips as are included in a written statement furnished to the employer",
+    "repair": "input: Ask for reported tips and controlled funds and apply the withholding order.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "Acquisitions can require predecessor wages.",
+    "file": "law/federal/usc/sections/s3121.txt",
+    "quote": "acquires substantially all the property used in a trade or business of another employer",
+    "repair": "input: Include qualifying predecessor pay in the Social Security wage history.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The composite accepts only modern W-4 fields.",
+    "file": "law/federal/pubs/p15t-2026.txt",
+    "quote": "whether the box in Step 2 of 2020 or later Form W-4 is checked",
+    "repair": "input: Select form version and use legacy allowances or the default for a missing form.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "Supplemental payments always use the ordinary worksheet.",
+    "file": "law/federal/pubs/p15-2026.txt",
+    "quote": "Withhold a flat 22%",
+    "repair": "input: Route qualifying bonuses through the supplemental method and track the mandatory excess threshold.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "Nonresident withholding adjustments are absent.",
+    "file": "law/federal/pubs/p15t-2026.txt",
+    "quote": "Caution: Nonresident alien students from India and",
+    "repair": "input: Check status and qualifying student or apprentice exceptions before adjusting wages.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "NetPay",
+  "counts": {
+   "C": 10,
+   "D": 0,
+   "M": 9,
+   "W": 1,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The Social Security calculation always uses the 2026 wage ceiling.",
+    "file": "law/federal/pubs/p15.txt",
+    "quote": "The social security wage base limit is $192,300.",
+    "repair": "input: Select the pay-date year for both Social Security and the income withholding tables.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The paycheck assumes covered employment.",
+    "file": "law/federal/usc/sections/s3121.txt",
+    "quote": "all remuneration for employment, including the cash value of all remuneration",
+    "repair": "condition: Confirm covered employee services and taxable remuneration.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "One wage amount cannot represent all withholding bases.",
+    "file": "law/federal/usc/sections/s3401.txt",
+    "quote": "for services performed by an employee for his employer",
+    "repair": "input: Separate income withholding and payroll tax wages including retirement deferrals and excluding accountable reimbursements.",
+    "weight": "high"
+   },
+   {
+    "kind": "W",
+    "what": "A valid exemption certificate does not stop ordinary income tax withholding.",
+    "file": "law/federal/pubs/p15t-2026.txt",
+    "quote": "the box for exemption from federal income tax withholding\n                                                               below Step 4(c) shall have no federal income tax withheld",
+    "repair": "input: Ask for valid exempt status and suppress only income tax withholding.",
+    "weight": "high",
+    "input": "2026 single employee with valid exemption and one biweekly payment, NetPay(200000,26,0,0,0,0,0,0,0)",
+    "ours": "169085 cents",
+    "right": "184700 cents"
+   },
+   {
+    "kind": "M",
+    "what": "Tip withholding can exceed available funds.",
+    "file": "law/federal/pubs/p15-2026.txt",
+    "quote": "Withhold social security and Medicare taxes on tips.",
+    "repair": "input: Ask for reported tips and controlled funds and apply the withholding order.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "Acquisitions can require predecessor wages.",
+    "file": "law/federal/usc/sections/s3121.txt",
+    "quote": "acquires substantially all the property used in a trade or business of another employer",
+    "repair": "input: Include qualifying predecessor pay in the Social Security wage history.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Taxable noncash benefits can be counted as cash pay.",
+    "file": "law/federal/usc/sections/s3401.txt",
+    "quote": "including the cash value of all remuneration (including benefits) paid in any medium other than cash",
+    "repair": "input: Enter cash payable separately from taxable remuneration.",
+    "weight": "high"
+   }
+  ]
+ },
+ {
+  "id": "EmployerPayrollTaxes",
+  "counts": {
+   "C": 13,
+   "D": 1,
+   "M": 8,
+   "W": 0,
+   "O": 3
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Social Security always uses the 2026 ceiling.",
+    "file": "law/federal/pubs/p15.txt",
+    "quote": "The social security wage base limit is $192,300.",
+    "repair": "input: Select the payroll year and applicable annual base.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The same pay is assumed subject to every employer levy.",
+    "file": "law/federal/usc/sections/s3121.txt",
+    "quote": "all remuneration for employment, including the cash value of all remuneration",
+    "repair": "condition: Confirm covered employment and matching wage bases.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "Federal and Florida unemployment taxes apply without separate liability tests.",
+    "file": "law/federal/usc/sections/s3306.txt",
+    "quote": "during any calendar quarter in the calendar year or the preceding calendar year paid wages of $1,500 or more",
+    "repair": "input: Check quarterly wages, weeks of employment and acquisitions independently for each levy.",
+    "weight": "high"
+   },
+   {
+    "kind": "D",
+    "what": "The full state credit assumption is only described by the component and plan.",
+    "file": "law/federal/pubs/p15-2026.txt",
+    "quote": "if you paid your state unemployment taxes in full",
+    "repair": "condition: Require full timely state payment on matching wages.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "Late contribution reductions differ from state credit reductions.",
+    "file": "law/federal/usc/sections/s3302.txt",
+    "quote": "such credit shall not exceed 90 percent of the amount",
+    "repair": "input: Determine the actual allowable federal credit for late contributions.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Acquisition wages can be omitted from annual ceilings.",
+    "file": "law/florida/statutes/txt/ch443.txt",
+    "quote": "first $7,000 of remuneration paid to the individual by an employer or his or her predecessor",
+    "repair": "input: Include qualifying predecessor pay separately by tax.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The state wage ceiling can change in federal repayment years.",
+    "file": "law/florida/statutes/txt/ch443.txt",
+    "quote": "wage base exemption adjustment authorized by this subparagraph shall be suspended",
+    "repair": "condition: Check whether the normal state base applies.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FederalCorporateTaxAfterFlorida",
+  "counts": {
+   "C": 8,
+   "D": 0,
+   "M": 16,
+   "W": 1,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "W",
+    "what": "Current Florida liability is deducted even when no Florida tax is deductible this year.",
+    "file": "law/federal/usc/sections/s164.txt",
+    "quote": "the following taxes shall be allowed as a deduction for the taxable year within which paid or accrued:",
+    "repair": "input: Use the allowable current-year deduction independently of the liability.",
+    "weight": "high",
+    "input": "2026 Florida-only cash-method C corporation with $100,000 income, no state payments or other adjustments, FederalCorporateTaxAfterFlorida(10000000,1000000)",
+    "ours": "2042250 cents",
+    "right": "2100000 cents"
+   },
+   {
+    "kind": "M",
+    "what": "The calculation does not check the deduction year or taxpayer.",
+    "file": "law/federal/cfr/t26/part1.txt",
+    "quote": "economic performance occurs as the tax is paid to the governmental authority that imposed the tax",
+    "repair": "condition: Confirm the taxpayer bears the tax and check payment, accounting method and recurring item timing and certainty.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "Florida adjustments can incorrectly enter federal income.",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "any tax upon or measured by income, excluding taxes based on gross receipts or revenues",
+    "repair": "input: Separate federal income before state tax from the Florida recomputation including addbacks, depreciation recovery and prior credit treatment.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "A single fraction cannot allocate nonbusiness income separately.",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "plus nonbusiness income allocated to this state pursuant to s. 220.16, less the exemption",
+    "repair": "input: Enter allocated Florida nonbusiness income outside apportionment.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Florida taxable status is assumed.",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "privilege of conducting business, earning or receiving income in this state",
+    "repair": "condition: Require Florida business, income or another basis for taxation.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Every corporation gets a full annual exemption.",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "prorated on the basis of the number of days in such year to 365",
+    "repair": "input: Prorate short periods and limit the exemption to the applicable group share.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "The calculation covers regular tax only.",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "shall be the greater of the tax determined under subsection (2)",
+    "repair": "condition: Check federal minimum tax applicability and require the Florida comparison where triggered.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "CorporateIncomeTaxesCombined",
+  "counts": {
+   "C": 8,
+   "D": 1,
+   "M": 17,
+   "W": 1,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "W",
+    "what": "Current Florida liability is deducted even when no Florida tax is deductible this year.",
+    "file": "law/federal/usc/sections/s164.txt",
+    "quote": "the following taxes shall be allowed as a deduction for the taxable year within which paid or accrued:",
+    "repair": "input: Use the allowable current-year deduction independently of the liability.",
+    "weight": "high",
+    "input": "2026 Florida-only cash-method C corporation with $100,000 income, no state payments or other adjustments, CorporateIncomeTaxesCombined(10000000,1000000)",
+    "ours": "2317250 cents",
+    "right": "2375000 cents"
+   },
+   {
+    "kind": "M",
+    "what": "The calculation does not check the deduction year or taxpayer.",
+    "file": "law/federal/cfr/t26/part1.txt",
+    "quote": "economic performance occurs as the tax is paid to the governmental authority that imposed the tax",
+    "repair": "condition: Confirm the taxpayer bears the tax and check payment, accounting method and recurring item timing and certainty.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "Florida adjustments can incorrectly enter federal income.",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "any tax upon or measured by income, excluding taxes based on gross receipts or revenues",
+    "repair": "input: Separate federal income before state tax from the Florida recomputation including addbacks, depreciation recovery and prior credit treatment.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "A single fraction cannot allocate nonbusiness income separately.",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "plus nonbusiness income allocated to this state pursuant to s. 220.16, less the exemption",
+    "repair": "input: Enter allocated Florida nonbusiness income outside apportionment.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Florida taxable status is assumed.",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "privilege of conducting business, earning or receiving income in this state",
+    "repair": "condition: Require Florida business, income or another basis for taxation.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Every corporation gets a full annual exemption.",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "prorated on the basis of the number of days in such year to 365",
+    "repair": "input: Prorate short periods and limit the exemption to the applicable group share.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "The calculation covers regular tax only.",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "shall be the greater of the tax determined under subsection (2)",
+    "repair": "condition: Check federal minimum tax applicability and require the Florida comparison where triggered.",
+    "weight": "low"
+   },
+   {
+    "kind": "D",
+    "what": "Only the annual plan explains that credits are omitted.",
+    "file": "law/florida/pubs/f1120n.txt",
+    "quote": "Enter the total credits against the tax from Schedule V",
+    "repair": "input: Require a pre-credit calculation or apply eligible Florida credits separately.",
+    "weight": "medium"
+   }
+  ]
+ }
+]

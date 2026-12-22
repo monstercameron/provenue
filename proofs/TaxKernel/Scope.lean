@@ -1,0 +1,25 @@
+import TaxKernel.Library
+import TaxKernel.Scope.FederalPayroll
+/-!
+# When a rule applies: conditions added after the proofs
+
+A rule computes an amount from its inputs. Whether the tax applies at all often depends on facts that the rule cannot see: who the taxpayer is, what kind of goods, which election was made. Those facts are conditions, each with a passage of
+the law. The first ones stand in the rules themselves. The others were found by comparing every rule with a list of facts that somebody else had made from the law alone (`research/facts/`), and stand here, one file for each file of rules.
+
+A condition is not proved and changes no amount. The portal asks it before it shows a result, and `tools/lawcheck.py` finds its quote in the archived law. `make generate` stops if a name here belongs to no rule or if a rule has the same condition twice.
+-/
+namespace TaxKernel
+open Scope
+
+def scopes : List (String × List Condition) := federalPayroll
+
+/-- All conditions of a rule: its own, then those listed here. -/
+def Rule.allConditions (r : Rule) : List Condition := r.conditions ++ (scopes.filter (·.1 = r.fn)).flatMap (·.2)
+
+/-- Names without a rule, and conditions that a rule has twice. Must be empty. -/
+def scopeProblems : List String :=
+  let names := Rules.map (·.fn)
+  (scopes.filter fun s => !names.contains s.1).map (s!"{·.1}: no such rule") ++
+  (Rules.filter fun r => let ts := r.allConditions.map (·.text); ts.eraseDups.length ≠ ts.length).map (s!"{·.fn}: the same condition twice")
+
+end TaxKernel
