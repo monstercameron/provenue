@@ -68,7 +68,7 @@ def paycheckPlan : Plan := B.plan "Paycheck" "what happens to one paycheck: the 
   let early := "An estimate: this tax is settled on the quarterly return, for all employees together."
   -- Pub. 15 (2026), sec. 15, table 3: elective deferrals to a 401(k) plan are exempt from income tax withholding and taxable for Social Security, Medicare and FUTA. Florida: s. 443.1217(1).
   let taxed ← step (hidden "incomeTaxWages" .paycheck (.amount (w - k)) [] (some ⟨0, maxPay⟩))
-  step_ { fromPay "incomeTax" "Federal income tax" tFitw [taxed, p, st, bx, o, d, c, x] with conds := [is free 0] }
+  step_ { fromPay "incomeTax" "Federal income tax" tFitw [taxed, p, st, bx, o, d, c, x, zero] with conds := [is free 0] }
   step_ (fromPay "socialSecurity" "Social Security" tSsEmployee [w, y])
   step_ (fromPay "medicare" "Medicare" tMedEmployee [w])
   step_ (fromPay "additionalMedicare" "Additional Medicare Tax" tAddMed [w, y])
@@ -207,6 +207,7 @@ def closingPlan : Plan := B.plan "Closing" "the taxes when real property in Miam
   ask_ "leasedLand" [is home 1]
   for id in ["futureAdvances", "oldLoan"] do ask_ id [isNot debt 0]
   ask_ "oldNote" [isNot note 0]
+  ask_ "lessWithheld" [is foreign_ 1]
   let recorded := "When the document is recorded"
   let clerk := "None; the county clerk collects it"
   let onDeed := fun id label gov form t args conds => line id label gov .business form recorded .document t args conds
@@ -335,7 +336,7 @@ def corporationSteps (profit : Expr) (factors : List Expr) (multi : Expr) (corp 
     "Computed first, because the federal tax allows a deduction for it.")
   step_ (income "lessFlorida" "Florida corporate income tax" (0 - state) [corp] "Deductible for the federal tax, but not for Florida's own.")
   step_ { income "federalTaxable" "Federal taxable income" (profit - state) [corp] with shown := .result }
-  let federal ← step (line "federalCorporate" "Federal corporate income tax" .federal .business "Form 1120" "April 15, 2027" .year tFederalCorporate [profit, fraction] [corp]
+  let federal ← step (line "federalCorporate" "Federal corporate income tax" .federal .business "Form 1120" "April 15, 2027" .year tFederalCorporate [profit, fraction, zero, zero, zero, zero, zero] [corp]
     "Estimated payments are due on April 15, June 15, September 15 and December 15, 2026.")
   step_ (income "lessFederal" "Federal corporate income tax" (0 - federal) [corp])
   step_ { income "afterTaxes" "Profit after income taxes" (profit - state - federal) [corp] with shown := .result }
@@ -352,22 +353,22 @@ def ownerSteps (profit wages status other ownerWages service entity : Expr) : B 
   let gain ← step (hidden "gain" .year (.amount (.max 0 profit)) [sole] (some ⟨0, maxPay⟩))
   let se ← step (mine "ownSelfEmployment" "Self-employment tax" "Schedule SE" "Social Security and Medicare for the owner." tSelfEmployment [gain, ownerWages] [sole])
   let net ← step (hidden "netEarnings" .year (.tax tNetEarnings [gain]) [sole])
-  step_ { mine "ownAdditionalMedicare" "Additional Medicare Tax" "Form 8959" "On the owner's wages and business earnings together. Tax an employer already withheld counts as paid." tAddMedOwed [ownerWages, net, status] [owned]
+  step_ { mine "ownAdditionalMedicare" "Additional Medicare Tax" "Form 8959" "On the owner's wages and business earnings together. Tax an employer already withheld counts as paid." tAddMedOwed [ownerWages, net, status, zero] [owned]
     with shown := .taxIfDue }
   step_ (income "lessSelfEmployment" "Self-employment tax" (0 - se) [sole] "Half of it is deducted from the owner's income.")
   assume_ "sCorporation" "The S corporation pays no income tax itself. One owner holds all shares, takes a reasonable salary (included in the payroll) and reports the profit on their own return." [sCorp]
   let loss ← step { id := "lossNotAllowed", val := .tax tExcessLoss [.max 0 (0 - profit), 0, joint], per := .year, conds := [owned], shown := .incomeIfAny, label := "Loss that cannot be used this year", note := "Carried to later years." }
   let all ← step (hidden "ownerIncome" .year (.amount (profit + loss + other)) [owned] signedYear)
   step_ (income "otherOwnerIncome" "Owner's other income" other [owned])
-  let before ← step { id := "beforeDeduction", val := .tax tTaxable [all, se, 0, status], per := .year, conds := [owned], shown := .result, label := "Taxable income before the business income deduction", note := "After the standard deduction." }
-  let qualifiedSole ← step (hidden "qualifiedSole" .year (.tax tQbiIncome [profit, se]) [sole])
+  let before ← step { id := "beforeDeduction", val := .tax tTaxable [all, se, 0, status, zero, zero, zero, zero, zero], per := .year, conds := [owned], shown := .result, label := "Taxable income before the business income deduction", note := "After the standard deduction." }
+  let qualifiedSole ← step (hidden "qualifiedSole" .year (.tax tQbiIncome [profit, se, zero, zero, zero]) [sole])
   let qualifiedShare ← step (hidden "qualifiedShare" .year (.amount (.max 0 profit)) [sCorp])
-  let qualified ← step (hidden "qualified" .year (.amount (qualifiedSole + qualifiedShare)) [owned] (some ⟨0, 25000000000⟩))
+  let qualified ← step (hidden "qualified" .year (.amount (qualifiedSole + qualifiedShare)) [owned] (some ⟨-25000000000, 25000000000⟩))
   let wagesPaid ← step (hidden "wagesPaid" .year (.amount wages) [owned] (some ⟨0, 500000000000⟩))
-  let qbi ← step (hidden "businessDeduction" .year (.tax tQbi [qualified, wagesPaid, 0, before, 0, status, service, one]) [owned])
+  let qbi ← step (hidden "businessDeduction" .year (.tax tQbi [qualified, wagesPaid, 0, before, 0, status, service, one, zero, zero]) [owned])
   step_ (income "lessDeduction" "Business income deduction" (0 - qbi) [owned] "Up to 20% of qualified business income.")
-  let taxable ← step { id := "ownerTaxable", val := .tax tTaxable [all, se, qbi, status], per := .year, conds := [owned], shown := .result, label := "Owner's taxable income" }
-  let baseWithout ← step (hidden "taxableWithout" .year (.tax tTaxable [other, 0, 0, status]) [owned])
+  let taxable ← step { id := "ownerTaxable", val := .tax tTaxable [all, se, qbi, status, zero, zero, zero, zero, zero], per := .year, conds := [owned], shown := .result, label := "Owner's taxable income" }
+  let baseWithout ← step (hidden "taxableWithout" .year (.tax tTaxable [other, 0, 0, status, zero, zero, zero, zero, zero]) [owned])
   let without ← step (hidden "taxWithout" .year (.tax tIndividual [baseWithout, status]) [owned])
   let tax ← step (mine "ownIncomeTax" "Owner's income tax" "Form 1040" "On the owner's whole return, including other income." tIndividual [taxable, status] [owned])
   step_ { income "ownIncomeTaxResult" "Owner's income tax" tax [owned] with shown := .result }
@@ -387,7 +388,7 @@ def yearPlan : Plan := B.plan "BusinessYear" "the taxes of a business in Miami-D
   let revenue ← input (amt "revenue" "All income of the year, without sales taxes collected")
   let expenses ← input (amt "expenses" "Deductible costs other than wages and the taxes computed here")
   let rate ← input rateInput
-  let covered ← input (yesNo "offersCoverage" "Does the employer offer health coverage to at least 95% of its full-time employees?")
+  let covered ← input (yesNo "offersCoverage" "Does the employer offer health coverage to at least 95% of its full-time employees, or to all but five of them?")
   let goods ← input (amt "taxableGoods" "The year's taxable sales of goods and services")
   let rooms ← input (amt "roomSales" "The year's taxable room sales")
   let food ← input (amt "foodSales" "The year's taxable sales of food and drink")
@@ -609,7 +610,7 @@ def freelancerPlan : Plan := B.plan "FreelancerReturn" "the 2026 federal return 
   let agi ← step (formLine "adjustedIncome" "Adjusted gross income" "Form 1040, line 11a" "Net profit less the adjustments." (.amount (profit - adjustments)) (some ⟨0, maxPay⟩) .result)
   -- The credit is out of reach as soon as earned income or adjusted gross income is high enough. The deductions lower only the second one.
   step_ (hidden "creditPossible" .year (.tax tEic [agi, earned]) [] (some ⟨0, 0⟩))
-  let std ← step (formLine "standardAmount" "Standard deduction" "Form 1040, line 12e" "The amount for a single person under 65." (.tax tStandard [zero]))
+  let std ← step (formLine "standardAmount" "Standard deduction" "Form 1040, line 12e" "The amount for a single person under 65." (.tax tStandard [zero, zero, zero, zero, zero]))
   -- Form 8995
   let before ← step (formLine "taxableBefore" "Taxable income before the business income deduction" "Form 8995, line 13" "Adjusted gross income less the standard deduction (line 11, which can be negative), less net capital gain (line 12, zero here), not below zero." (.amount (.max 0 (agi - std))))
   step_ (hidden "simpleForm" .year (.tax tQbiSimple [before, zero]) [] (some ⟨1, 1⟩))

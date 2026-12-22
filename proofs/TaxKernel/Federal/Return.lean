@@ -65,10 +65,10 @@ def lineSeNet : Rule := returnRule "ScheduleSeNetEarnings" "Net earnings from se
    ⟨"There is no church employee income.", "Schedule SE (2026), line 4c", "federal/pubs/f1040sse-2026.raw.txt", "less than $400 and you had church employee income, enter -0- and continue"⟩]
 def lineSeSs : Rule := returnRule "ScheduleSeSocialSecurity" "Social Security part of self-employment tax, in whole dollars" "IRC 1401(a), 1402(b)(1); Schedule SE (2026), lines 7 to 10"
   "12.4% of net earnings for 2026 up to $184,500 less wages that already bore Social Security tax, in whole dollars."
-  [amt "netEarnings" "Net earnings, Schedule SE, line 6" maxProfit, amt "ssWages" "Social Security wages received as an employee in 2026"]
+  [amt "netEarnings" "Net earnings, Schedule SE, line 6; 0 if line 4c is under $400" maxProfit, amt "ssWages" "Social Security wages received as an employee in 2026"]
   (atRateWhole (.min (v 0) (.max 0 (ssWageBase - v 1))) seSsRate) seRecords "cents" [yearOfBase]
 def lineSeMed : Rule := returnRule "ScheduleSeMedicare" "Medicare part of self-employment tax, in whole dollars" "IRC 1401(b)(1); Schedule SE (2026), line 11"
-  "2.9% of all net earnings, in whole dollars." [amt "netEarnings" "Net earnings, Schedule SE, line 6" maxProfit] (atRateWhole (v 0) seMedRate) seRecords
+  "2.9% of all net earnings, in whole dollars." [amt "netEarnings" "Net earnings, Schedule SE, line 6; 0 if line 4c is under $400" maxProfit] (atRateWhole (v 0) seMedRate) seRecords
 def lineSeHalf : Rule := returnRule "ScheduleSeDeduction" "Deductible half of self-employment tax, in whole dollars" "IRC 164(f)(1); Schedule SE (2026), line 13"
   "one-half of the self-employment tax, in whole dollars; half a dollar goes up." [amt "seTax" "Self-employment tax, Schedule SE, line 12"]
   (halfUp.app [v 0, 2 * wholeDollar] * wholeDollar) seRecords
@@ -120,7 +120,7 @@ def lineQbiMin : Rule := returnRule "Form8995Minimum" "Minimum deduction for an 
   [ircIf "The person materially participates in the business. Income of other businesses is left out of the amount." "199A" "199A(i)(2)(B)" "any qualified trade or business of the taxpayer in which the taxpayer materially participates (within the meaning of section 469(h))."]
 def lineQbiSimple : Rule := returnRule "Form8995Allowed" "May Form 8995 be used?" "IRC 199A(b)(3)(A), (e)(2); Form 8995 (2026); Rev. Proc. 2025-32, sec. 4.26"
   "1 if taxable income before the business income deduction is at or below the limit up to which wages and property do not matter, otherwise 0."
-  [amt "taxableIncome" "Taxable income before this deduction, Form 8995, line 11", statusInput] (.ifLe (v 0) (qbiThreshold.app [v 1]) 1 0) ["fed-qbi-deduction"] "flag"
+  [amt "taxableIncome" "Taxable income before this deduction, Form 8995, line 11", statusSingleSurvivor] (.ifLe (v 0) (qbiThreshold.app [v 1, 0]) 1 0) ["fed-qbi-deduction"] "flag"
   [yearOfAmounts "4.26" "For taxable years beginning in 2026, the threshold",
    ⟨"The person is not a patron of an agricultural or horticultural cooperative.", "IRC 199A(b)(7), (g); Form 8995 (2026)", "federal/usc/sections/s199A.txt", "In the case of any qualified trade or business of a patron of a specified agricultural or horticultural cooperative"⟩]
 def lineEic : Rule := returnRule "EarnedIncomeCreditPossible" "Could an earned income credit without children be due for 2026?" "IRC 32(a)(2)(B), (b); Rev. Proc. 2025-32, sec. 4.06"

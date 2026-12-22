@@ -45,18 +45,37 @@ def saleSettled : List Settled :=
 def closingSettled : List Settled :=
   [⟨"made, executed, delivered, sold, transferred, or assigned in the state", true, "the text of input unsecuredNote"⟩,
    ⟨"mortgage, deed of trust, or other lien upon real property situated in this state.", true, "input mortgage and question elsewhere"⟩,
+   ⟨"the transferor’s United States taxpayer identification number and that the transferor is not a foreign person.", true, "input foreignSeller: a buyer who says yes knows that such a statement is false"⟩,
    ⟨"Repealed October 1, 2031", false, "the plan is for 2026"⟩]
 
 /-- What decides conditions of the other plans. Everything that is not here is open. -/
-def paycheckSettled : List Settled := []
-def payrollSettled : List Settled := []
+def predecessorWages : String := "If you took over a business and its workers this year, the wages already paid include what the former owner paid this employee this year"
+def paycheckSettled : List Settled := [⟨predecessorWages, true, "the text of input ytdWages"⟩]
+def payrollSettled : List Settled := [⟨predecessorWages, true, "input predecessorWages of each group"⟩]
 def propertySettled : List Settled := [⟨"against all appropriately located property", true, "input area"⟩]
 def estimateSettled : List Settled :=
   [⟨"Clause (ii) shall not apply if the preceding taxable year was not a taxable year of 12 months, or the corporation did not file a return for such preceding taxable year showing a liability for tax.", true, "input lastYearCounts and the refusal of a year without tax"⟩,
    ⟨"clause (ii) of paragraph (1)(B) shall not apply in the case of a large corporation.", true, "the input about large corporations"⟩,
    ⟨"on the basis of the facts shown on the return for, and the law applicable to, the preceding taxable year", true, "input lastYearCounts"⟩]
 def yearSettled : List Settled :=
-  [⟨"normally sold in bulk or are items that, when assembled, comprise a working unit or part of a working unit", true, "the surtax is on the whole amount, and the sentence salesOnTotal says so"⟩,
+  [⟨predecessorWages, true, "input predecessorWages of each group"⟩,
+   ⟨"Federal Income Tax Withholding Methods For use in 2026", true, "input year"⟩,
+   ⟨"$184,500 for remuneration paid in 2026", true, "input year"⟩,
+   ⟨"self-employment income earned in tax years beginning in 2026.", true, "input year"⟩,
+   ⟨"SECTION 4. 2026 ADJUSTED ITEMS .01 Tax Rate Tables. For taxable years beginning in 2026", true, "input year"⟩,
+   ⟨"employed an average of at least 50 full-time employees on business days during the preceding calendar year", true, "input averageLastYear"⟩,
+   ⟨"has been certified to the employer under section 1411 of the Patient Protection and Affordable Care Act", true, "input subsidyMonths"⟩,
+   ⟨"all but five percent (or, if greater, five) of its full-time employees", true, "input offersCoverage"⟩,
+   ⟨"not in existence on any business day in the prior calendar year", true, "the text of input averageLastYear"⟩,
+   ⟨"a proportionate share of the tax shall be paid with each installment", true, "the plan gives the tax of the whole year, and installments change only when it is paid"⟩,
+   ⟨"A mobile home that is not taxed as real property shall have a current license plate properly affixed", true, "the text of input equipment"⟩,
+   ⟨"privilege of conducting business, earning or receiving income in this state", true, "input entity; the plan is for a business in Miami-Dade County"⟩,
+   ⟨"shall be the greater of the tax determined under subsection (2)", true, "input minimumTaxGroup"⟩,
+   ⟨"In the case of a taxpayer other than a corporation", true, "input entity"⟩,
+   ⟨"individual who does not elect to itemize", true, "the sentence simpleReturn"⟩,
+   ⟨"The person is not a nonresident alien, an estate or a trust, and the return covers a full year", true, "the condition of OwnerTaxableIncome that says the same about the owner"⟩,
+   ⟨"(A) is not a capital gain dividend, as defined in section 857(b)(3)", true, "the plan has no such dividends: the owner's other income is ordinary income"⟩,
+   ⟨"normally sold in bulk or are items that, when assembled, comprise a working unit or part of a working unit", true, "the surtax is on the whole amount, and the sentence salesOnTotal says so"⟩,
    ⟨"However, charges for prepaid calling arrangements, as defined in s. 212.05(1)(e)1.a., shall be subject to the surtax.", true, "the surtax is on the whole amount"⟩,
    ⟨"first $5,000 of the lease or rental payment when the lease or rental payment is due", true, "the surtax is on the whole amount, and the sentence salesOnTotal says so"⟩,
    ⟨"against all appropriately located property", true, "input area"⟩,

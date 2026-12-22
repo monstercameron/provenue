@@ -159,7 +159,10 @@ def yearIncomeTax : Rule :=
     fn := "YearIncomeTaxWithheld", title := "Federal income tax withheld in a year"
     doc := "the federal income tax withheld from one employee in a year: every paycheck's rounded amount added up, for equal pay on every payday."
     inputs := [annualInput, periodsInput] ++ w4Inputs
-    body := overPaydays (fun w _ => federalWithholding.app [w, v 1, v 2, v 3, v 4, v 5, v 6, v 7]) 8 }
+    -- The withholding rule asks for this claim. The yearly rule has no place for the answer yet and always computes the tax of an employee who did not make it.
+    conditions := federalWithholding.conditions ++ [ircIf "The employee has not claimed to be exempt from income tax withholding for this year" "3402" "3402(n)"
+      "incurred no liability for income tax imposed under subtitle A for his preceding taxable year, and (2) anticipates that he will incur no liability"]
+    body := overPaydays (fun w _ => federalWithholding.app [w, v 1, v 2, v 3, v 4, v 5, v 6, v 7, 0]) 8 }
 
 /-! ### Health coverage -/
 
@@ -170,7 +173,7 @@ def acaYear : Rule :=
     inputs := [headcount "fullTime" "Full-time employees (30 hours a week or more) in each of these months",
       headcount "averageLastYear" "Average number of full-time employees last year, with part-time hours counted as full-time equivalents, rounded down",
       ⟨"months", "count", 0, 12, "Months of 2026 without an offer of coverage in which the Marketplace certified to the employer that a full-time employee had a subsidized plan"⟩]
-    body := .ifEq (aleTest.app [v 1 * 12, 0]) 1 (acaNoOffer.app [v 0, 0] * v 2) 0 }
+    body := .ifEq (aleTest.app [v 1 * 12, 0, 0]) 1 (acaNoOffer.app [v 0, 0] * v 2) 0 }
 
 /-! ## Theorems -/
 
@@ -511,7 +514,7 @@ payment, AcaPaymentInadequateCoverage. -/
 theorem acaYear_correct (n a m : Int) :
     acaYear.run [n, a, 0] = 0 ∧ (a < 50 → acaYear.run [n, a, m] = 0) ∧ (n ≤ 30 → acaYear.run [n, a, m] = 0) ∧ (50 ≤ a → acaYear.run [n, a, m] = m * acaNoOffer.run [n, 0]) ∧
     acaYear.run [50, 50, 0] = 0 ∧ acaYear.run [50, 50, 12] = 6680004 := by
-  have e : ∀ m, acaYear.run [n, a, m] = if (if 50 ≤ (a * 12 * 120 + 0) / (120 * 12) then (1 : Int) else 0) = 1 then acaNoOffer.run [n, 0] * m else 0 := fun _ => rfl
+  have e : ∀ m, acaYear.run [n, a, m] = if (if (0 : Int) = 1 then 0 else if 50 ≤ (a * 12 * 120 + 0) / (120 * 12) then (1 : Int) else 0) = 1 then acaNoOffer.run [n, 0] * m else 0 := fun _ => rfl
   have big : 50 ≤ a → ∀ m, acaYear.run [n, a, m] = acaNoOffer.run [n, 0] * m := fun h m => by rw [e, ite_eq_left (t := (1 : Int)) (by omega)]; rfl
   have small : a < 50 → ∀ m, acaYear.run [n, a, m] = 0 := fun h m => by rw [e, ite_eq_right (t := (1 : Int)) (by omega)]; rfl
   refine ⟨?_, fun h => small h m, fun h => ?_, fun h => by rw [big h, Int.mul_comm], by decide +kernel, by decide +kernel⟩

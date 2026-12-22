@@ -203,6 +203,14 @@ func tentativeAnnual(annual, status, box int64) int64 {
 	return withholdStdSingle(annual)
 }
 
+// withholdingForYear computes the tentative annual withholding less the credits of Form W-4 Step 3,
+// never below zero, in units of 1/100,000 cent (Pub. 15-T, Worksheet 1A, lines 1a to 3c).
+func withholdingForYear(wages, periods, status, box, otherIncome, deductions, credits int64) int64 {
+	annual := adjustedAnnualWage(wages, periods, status, box, otherIncome, deductions)
+	tentative := tentativeAnnual(annual, status, box)
+	return max(0, tentative-credits*rateScale)
+}
+
 // FederalIncomeTaxWithheld computes federal income tax to withhold from one paycheck by the percentage
 // method for automated payroll, for a 2020 or later Form W-4. The worksheet is evaluated exactly and
 // rounded once, to the nearest cent.
@@ -218,7 +226,8 @@ func tentativeAnnual(annual, status, box int64) int64 {
 //   - deductions: Form W-4 Step 4(b), deductions, per year (cents)
 //   - credits: Form W-4 Step 3, dependents and credits, per year (cents)
 //   - extra: Form W-4 Step 4(c), extra withholding each pay period (cents)
-func FederalIncomeTaxWithheld(wages, periods, status, box, otherIncome, deductions, credits, extra int64) (int64, error) {
+//   - exempt: Did the employee claim on this year's Form W-4 to be exempt from income tax withholding? (0 No, 1 Yes)
+func FederalIncomeTaxWithheld(wages, periods, status, box, otherIncome, deductions, credits, extra, exempt int64) (int64, error) {
 	if wages < 0 || wages > 10_000_000_000 {
 		return 0, &RangeError{"FederalIncomeTaxWithheld", "wages", wages, 0, 10_000_000_000}
 	}
@@ -243,14 +252,17 @@ func FederalIncomeTaxWithheld(wages, periods, status, box, otherIncome, deductio
 	if extra < 0 || extra > 10_000_000_000 {
 		return 0, &RangeError{"FederalIncomeTaxWithheld", "extra", extra, 0, 10_000_000_000}
 	}
-	return federalIncomeTaxWithheld(wages, periods, status, box, otherIncome, deductions, credits, extra), nil
+	if exempt < 0 || exempt > 1 {
+		return 0, &RangeError{"FederalIncomeTaxWithheld", "exempt", exempt, 0, 1}
+	}
+	return federalIncomeTaxWithheld(wages, periods, status, box, otherIncome, deductions, credits, extra, exempt), nil
 }
 
-func federalIncomeTaxWithheld(wages, periods, status, box, otherIncome, deductions, credits, extra int64) int64 {
-	annual := adjustedAnnualWage(wages, periods, status, box, otherIncome, deductions)
-	tentative := tentativeAnnual(annual, status, box)
-	afterCredits := max(0, tentative-credits*rateScale)
-	return halfUp(afterCredits, periods*rateScale) + extra
+func federalIncomeTaxWithheld(wages, periods, status, box, otherIncome, deductions, credits, extra, exempt int64) int64 {
+	if exempt == 1 {
+		return 0
+	}
+	return halfUp(withholdingForYear(wages, periods, status, box, otherIncome, deductions, credits), periods*rateScale) + extra
 }
 
 // FederalIncomeTaxWithheldWholeDollars computes federal income tax to withhold from one paycheck,
@@ -267,7 +279,8 @@ func federalIncomeTaxWithheld(wages, periods, status, box, otherIncome, deductio
 //   - deductions: Form W-4 Step 4(b), deductions, per year (cents)
 //   - credits: Form W-4 Step 3, dependents and credits, per year (cents)
 //   - extra: Form W-4 Step 4(c), extra withholding each pay period (cents)
-func FederalIncomeTaxWithheldWholeDollars(wages, periods, status, box, otherIncome, deductions, credits, extra int64) (int64, error) {
+//   - exempt: Did the employee claim on this year's Form W-4 to be exempt from income tax withholding? (0 No, 1 Yes)
+func FederalIncomeTaxWithheldWholeDollars(wages, periods, status, box, otherIncome, deductions, credits, extra, exempt int64) (int64, error) {
 	if wages < 0 || wages > 10_000_000_000 {
 		return 0, &RangeError{"FederalIncomeTaxWithheldWholeDollars", "wages", wages, 0, 10_000_000_000}
 	}
@@ -292,14 +305,17 @@ func FederalIncomeTaxWithheldWholeDollars(wages, periods, status, box, otherInco
 	if extra < 0 || extra > 10_000_000_000 {
 		return 0, &RangeError{"FederalIncomeTaxWithheldWholeDollars", "extra", extra, 0, 10_000_000_000}
 	}
-	return federalIncomeTaxWithheldWholeDollars(wages, periods, status, box, otherIncome, deductions, credits, extra), nil
+	if exempt < 0 || exempt > 1 {
+		return 0, &RangeError{"FederalIncomeTaxWithheldWholeDollars", "exempt", exempt, 0, 1}
+	}
+	return federalIncomeTaxWithheldWholeDollars(wages, periods, status, box, otherIncome, deductions, credits, extra, exempt), nil
 }
 
-func federalIncomeTaxWithheldWholeDollars(wages, periods, status, box, otherIncome, deductions, credits, extra int64) int64 {
-	annual := adjustedAnnualWage(wages, periods, status, box, otherIncome, deductions)
-	tentative := tentativeAnnual(annual, status, box)
-	afterCredits := max(0, tentative-credits*rateScale)
-	return halfUp(afterCredits, periods*rateScale*100)*100 + extra
+func federalIncomeTaxWithheldWholeDollars(wages, periods, status, box, otherIncome, deductions, credits, extra, exempt int64) int64 {
+	if exempt == 1 {
+		return 0
+	}
+	return halfUp(withholdingForYear(wages, periods, status, box, otherIncome, deductions, credits)+extra*(periods*rateScale), periods*rateScale*100) * 100
 }
 
 // FederalIncomeTaxWithheldOldForm computes federal income tax to withhold from one paycheck for an
@@ -479,20 +495,44 @@ func futaTax(wages, ytdWages, creditReduction int64) int64 {
 // Arguments:
 //   - payment: This supplemental payment (cents)
 //   - ytdSupplemental: Supplemental wages already paid to this employee this year (cents)
-func SupplementalWageWithheld(payment, ytdSupplemental int64) (int64, error) {
+//   - exempt: Did the employee claim on this year's Form W-4 to be exempt from income tax withholding? It stops the 22% but not the 37% (0 No, 1 Yes)
+//   - highRateOnAll: If this payment passes $1 million for the year: does the employer withhold 37% on all of it, as it may? (0 No, 1 Yes)
+func SupplementalWageWithheld(payment, ytdSupplemental, exempt, highRateOnAll int64) (int64, error) {
 	if payment < 0 || payment > 10_000_000_000 {
 		return 0, &RangeError{"SupplementalWageWithheld", "payment", payment, 0, 10_000_000_000}
 	}
 	if ytdSupplemental < 0 || ytdSupplemental > 1_000_000_000_000 {
 		return 0, &RangeError{"SupplementalWageWithheld", "ytdSupplemental", ytdSupplemental, 0, 1_000_000_000_000}
 	}
-	return supplementalWageWithheld(payment, ytdSupplemental), nil
+	if exempt < 0 || exempt > 1 {
+		return 0, &RangeError{"SupplementalWageWithheld", "exempt", exempt, 0, 1}
+	}
+	if highRateOnAll < 0 || highRateOnAll > 1 {
+		return 0, &RangeError{"SupplementalWageWithheld", "highRateOnAll", highRateOnAll, 0, 1}
+	}
+	return supplementalWageWithheld(payment, ytdSupplemental, exempt, highRateOnAll), nil
 }
 
-func supplementalWageWithheld(payment, ytdSupplemental int64) int64 {
+func supplementalWageWithheld(payment, ytdSupplemental, exempt, highRateOnAll int64) int64 {
 	under := min(payment, max(0, supplementalHighFrom-ytdSupplemental))
 	over := min(payment, max(0, payment+ytdSupplemental-supplementalHighFrom))
-	return halfUp(under*supplementalRate+over*supplementalHighRate, rateScale)
+	var lowRate int64
+	if exempt == 1 {
+		lowRate = 0
+	} else {
+		lowRate = supplementalRate
+	}
+	var rateUnder int64
+	if highRateOnAll == 1 {
+		if 1 <= over {
+			rateUnder = supplementalHighRate
+		} else {
+			rateUnder = lowRate
+		}
+	} else {
+		rateUnder = lowRate
+	}
+	return halfUp(under*rateUnder+over*supplementalHighRate, rateScale)
 }
 
 // BackupWithholding computes the 24% withheld from a reportable payment when the payee gave no valid
@@ -536,13 +576,13 @@ func selfEmploymentNetEarnings(profit int64) int64 {
 }
 
 // SelfEmploymentSocialSecurity computes the 12.4% part of self-employment tax, on net earnings up to
-// the wage base less wages that already bore Social Security tax.
+// the wage base less wages that already bore Social Security tax. Zero if net earnings are under $400.
 //
-// Law: IRC 1401(a), 1402(b)(1)
+// Law: IRC 1401(a), 1402(b)(1), (2)
 //
 // Arguments:
 //   - netEarnings: Net earnings from self-employment (cents)
-//   - ssWages: Social Security wages received as an employee this year (cents)
+//   - ssWages: Social Security wages and railroad pay under tier 1 received as an employee this year (cents)
 func SelfEmploymentSocialSecurity(netEarnings, ssWages int64) (int64, error) {
 	if netEarnings < 0 || netEarnings > 1_000_000_000_000 {
 		return 0, &RangeError{"SelfEmploymentSocialSecurity", "netEarnings", netEarnings, 0, 1_000_000_000_000}
@@ -554,13 +594,17 @@ func SelfEmploymentSocialSecurity(netEarnings, ssWages int64) (int64, error) {
 }
 
 func selfEmploymentSocialSecurity(netEarnings, ssWages int64) int64 {
-	covered := min(netEarnings, max(0, ssWageBase-ssWages))
-	return halfUp(covered*selfEmploymentSsRate, rateScale)
+	if selfEmploymentFloor <= netEarnings {
+		covered := min(netEarnings, max(0, ssWageBase-ssWages))
+		return halfUp(covered*selfEmploymentSsRate, rateScale)
+	}
+	return 0
 }
 
-// SelfEmploymentMedicare computes the 2.9% part of self-employment tax, on all net earnings.
+// SelfEmploymentMedicare computes the 2.9% part of self-employment tax, on all net earnings. Zero if
+// they are under $400.
 //
-// Law: IRC 1401(b)(1)
+// Law: IRC 1401(b)(1), 1402(b)(2)
 //
 // Arguments:
 //   - netEarnings: Net earnings from self-employment (cents)
@@ -572,7 +616,10 @@ func SelfEmploymentMedicare(netEarnings int64) (int64, error) {
 }
 
 func selfEmploymentMedicare(netEarnings int64) int64 {
-	return halfUp(netEarnings*selfEmploymentMedicareRate, rateScale)
+	if selfEmploymentFloor <= netEarnings {
+		return halfUp(netEarnings*selfEmploymentMedicareRate, rateScale)
+	}
+	return 0
 }
 
 // FederalCorporateIncomeTax computes the 21% federal income tax on a C corporation's taxable income.
@@ -593,22 +640,29 @@ func federalCorporateIncomeTax(taxableIncome int64) int64 {
 	return halfUp(max(0, taxableIncome)*corporateRate, rateScale)
 }
 
-// StockRepurchaseExcise computes the 1% excise tax on a listed corporation's net stock repurchases for
-// the year.
+// StockRepurchaseExcise computes the 1% excise tax on the stock that a listed corporation bought back
+// in the year, less the stock it issued. Nothing is owed when it bought back $1,000,000 or less.
 //
-// Law: IRC 4501(a), (c)(3)
+// Law: IRC 4501(a), (c)(3), (e)(3)
 //
 // Arguments:
-//   - repurchased: Value of stock repurchased less value issued in the year (no tax if repurchases total $1 million or less) (cents)
-func StockRepurchaseExcise(repurchased int64) (int64, error) {
+//   - repurchased: Value of the stock repurchased in the year (cents)
+//   - issued: Value of the stock issued in the year, including to employees (cents)
+func StockRepurchaseExcise(repurchased, issued int64) (int64, error) {
 	if repurchased < 0 || repurchased > 1_000_000_000_000 {
 		return 0, &RangeError{"StockRepurchaseExcise", "repurchased", repurchased, 0, 1_000_000_000_000}
 	}
-	return stockRepurchaseExcise(repurchased), nil
+	if issued < 0 || issued > 1_000_000_000_000 {
+		return 0, &RangeError{"StockRepurchaseExcise", "issued", issued, 0, 1_000_000_000_000}
+	}
+	return stockRepurchaseExcise(repurchased, issued), nil
 }
 
-func stockRepurchaseExcise(repurchased int64) int64 {
-	return halfUp(repurchased*stockRepurchaseRate, rateScale)
+func stockRepurchaseExcise(repurchased, issued int64) int64 {
+	if repurchased <= stockRepurchaseLeast {
+		return 0
+	}
+	return halfUp(max(0, repurchased-issued)*stockRepurchaseRate, rateScale)
 }
 
 // AccumulatedEarningsTax computes the 20% tax on a C corporation's income retained beyond the
@@ -653,7 +707,7 @@ func personalHoldingCompanyTax(undistributed int64) int64 {
 // Law: IRC 172(a)(2)(B)
 //
 // Arguments:
-//   - income: Taxable income before the loss deduction (cents)
+//   - income: Taxable income before this deduction and before the deductions of sections 199A (business income) and 250 (foreign income) (cents)
 //   - carryforward: Unused losses from years beginning after 2017 (cents)
 func NetOperatingLossDeduction(income, carryforward int64) (int64, error) {
 	if income < -1_000_000_000_000 || income > 1_000_000_000_000 {
@@ -670,17 +724,19 @@ func netOperatingLossDeduction(income, carryforward int64) int64 {
 }
 
 // BusinessInterestAllowed computes business interest that may be deducted this year: interest income
-// plus 30% of adjusted taxable income plus floor plan interest, at most the interest paid. Small
-// businesses under the gross receipts test are exempt from this limit.
+// plus 30% of adjusted taxable income plus floor plan interest, at most the interest paid. A business
+// with average receipts of at most $32 million a year deducts all of it, unless it is a tax shelter.
 //
-// Law: IRC 163(j)(1)
+// Law: IRC 163(j)(1), (3); Rev. Proc. 2025-32, sec. 4.30
 //
 // Arguments:
 //   - interestPaid: Business interest expense, including amounts carried from earlier years (cents)
 //   - interestIncome: Business interest income (cents)
-//   - adjustedIncome: Adjusted taxable income (before interest, losses, depreciation and amortization) (cents)
+//   - adjustedIncome: Adjusted taxable income: taxable income of the business before interest expense and interest income, loss carryovers, the business income deduction, depreciation, amortization, depletion, and foreign income that section 163(j)(8) leaves out (cents)
 //   - floorPlan: Floor plan financing interest (cents)
-func BusinessInterestAllowed(interestPaid, interestIncome, adjustedIncome, floorPlan int64) (int64, error) {
+//   - averageReceipts: Average yearly gross receipts of the last three tax years, together with companies under common control (cents)
+//   - taxShelter: Is the business a tax shelter that may not use the cash method (for example, one that passes more than 35% of its losses to owners who do not manage it)? (0 No, 1 Yes)
+func BusinessInterestAllowed(interestPaid, interestIncome, adjustedIncome, floorPlan, averageReceipts, taxShelter int64) (int64, error) {
 	if interestPaid < 0 || interestPaid > 1_000_000_000_000 {
 		return 0, &RangeError{"BusinessInterestAllowed", "interestPaid", interestPaid, 0, 1_000_000_000_000}
 	}
@@ -693,11 +749,24 @@ func BusinessInterestAllowed(interestPaid, interestIncome, adjustedIncome, floor
 	if floorPlan < 0 || floorPlan > 1_000_000_000_000 {
 		return 0, &RangeError{"BusinessInterestAllowed", "floorPlan", floorPlan, 0, 1_000_000_000_000}
 	}
-	return businessInterestAllowed(interestPaid, interestIncome, adjustedIncome, floorPlan), nil
+	if averageReceipts < 0 || averageReceipts > 1_000_000_000_000 {
+		return 0, &RangeError{"BusinessInterestAllowed", "averageReceipts", averageReceipts, 0, 1_000_000_000_000}
+	}
+	if taxShelter < 0 || taxShelter > 1 {
+		return 0, &RangeError{"BusinessInterestAllowed", "taxShelter", taxShelter, 0, 1}
+	}
+	return businessInterestAllowed(interestPaid, interestIncome, adjustedIncome, floorPlan, averageReceipts, taxShelter), nil
 }
 
-func businessInterestAllowed(interestPaid, interestIncome, adjustedIncome, floorPlan int64) int64 {
-	return min(interestPaid, interestIncome+halfUp(max(0, adjustedIncome)*interestLimitRate, rateScale)+floorPlan)
+func businessInterestAllowed(interestPaid, interestIncome, adjustedIncome, floorPlan, averageReceipts, taxShelter int64) int64 {
+	limit := interestIncome + halfUp(max(0, adjustedIncome)*interestLimitRate, rateScale) + floorPlan
+	if taxShelter == 1 {
+		return min(interestPaid, limit)
+	}
+	if averageReceipts <= smallBusinessReceipts {
+		return interestPaid
+	}
+	return min(interestPaid, limit)
 }
 
 // CorporateCharitableDeduction computes charitable gifts a corporation may deduct this year: gifts up
@@ -707,7 +776,7 @@ func businessInterestAllowed(interestPaid, interestIncome, adjustedIncome, floor
 //
 // Arguments:
 //   - gifts: Gifts made or carried forward (cents)
-//   - income: Taxable income before the charitable deduction (cents)
+//   - income: Taxable income before the charitable deduction, the dividends received deduction and similar deductions for corporations, and losses carried back from later years (cents)
 func CorporateCharitableDeduction(gifts, income int64) (int64, error) {
 	if gifts < 0 || gifts > 1_000_000_000_000 {
 		return 0, &RangeError{"CorporateCharitableDeduction", "gifts", gifts, 0, 1_000_000_000_000}
@@ -724,25 +793,46 @@ func corporateCharitableDeduction(gifts, income int64) int64 {
 
 // Section179Allowed computes the cost of equipment that may be deducted at once under section 179: at
 // most $2,560,000, reduced dollar for dollar by purchases above $4,090,000, and at most the income of
-// the business.
+// the business. Of a sport utility vehicle at most $32,000 counts. Amounts held back in earlier years
+// by the income limit may use what is left.
 //
-// Law: IRC 179(b)(1)-(3); Rev. Proc. 2025-32, sec. 4.24
+// Law: IRC 179(b)(1)-(3), (5); Rev. Proc. 2025-32, sec. 4.24
 //
 // Arguments:
-//   - cost: Cost of section 179 property placed in service in the year (cents)
+//   - cost: Cost of all section 179 property placed in service in the year (cents)
 //   - businessIncome: Taxable income from active businesses before this deduction (cents)
-func Section179Allowed(cost, businessIncome int64) (int64, error) {
+//   - notElected: Part of that cost that you choose not to deduct at once (leave out the part of a sport utility vehicle above $32,000) (cents)
+//   - suv1: Cost of a sport utility vehicle included in the cost: one built for public roads, rated at 14,000 pounds or less, and too heavy for the yearly limits on cars (cents)
+//   - suv2: Cost of a second sport utility vehicle included in the cost (cents)
+//   - suv3: Cost of a third sport utility vehicle included in the cost (cents)
+//   - carryover: Section 179 cost that the income limit held back in earlier years and that is still unused (cents)
+func Section179Allowed(cost, businessIncome, notElected, suv1, suv2, suv3, carryover int64) (int64, error) {
 	if cost < 0 || cost > 1_000_000_000_000 {
 		return 0, &RangeError{"Section179Allowed", "cost", cost, 0, 1_000_000_000_000}
 	}
 	if businessIncome < -1_000_000_000_000 || businessIncome > 1_000_000_000_000 {
 		return 0, &RangeError{"Section179Allowed", "businessIncome", businessIncome, -1_000_000_000_000, 1_000_000_000_000}
 	}
-	return section179Allowed(cost, businessIncome), nil
+	if notElected < 0 || notElected > 1_000_000_000_000 {
+		return 0, &RangeError{"Section179Allowed", "notElected", notElected, 0, 1_000_000_000_000}
+	}
+	if suv1 < 0 || suv1 > 1_000_000_000_000 {
+		return 0, &RangeError{"Section179Allowed", "suv1", suv1, 0, 1_000_000_000_000}
+	}
+	if suv2 < 0 || suv2 > 1_000_000_000_000 {
+		return 0, &RangeError{"Section179Allowed", "suv2", suv2, 0, 1_000_000_000_000}
+	}
+	if suv3 < 0 || suv3 > 1_000_000_000_000 {
+		return 0, &RangeError{"Section179Allowed", "suv3", suv3, 0, 1_000_000_000_000}
+	}
+	if carryover < 0 || carryover > 1_000_000_000_000 {
+		return 0, &RangeError{"Section179Allowed", "carryover", carryover, 0, 1_000_000_000_000}
+	}
+	return section179Allowed(cost, businessIncome, notElected, suv1, suv2, suv3, carryover), nil
 }
 
-func section179Allowed(cost, businessIncome int64) int64 {
-	return max(0, min(min(cost, businessIncome), max(0, section179Max-max(0, cost-section179PhaseOutFrom))))
+func section179Allowed(cost, businessIncome, notElected, suv1, suv2, suv3, carryover int64) int64 {
+	return max(0, min(max(0, cost-notElected-max(0, suv1-section179SuvMax)-max(0, suv2-section179SuvMax)-max(0, suv3-section179SuvMax))+carryover, min(businessIncome, max(0, section179Max-max(0, cost-section179PhaseOutFrom)))))
 }
 
 // incomeTaxMfj computes income tax from the 2026 rate table for married filing jointly, in units of
@@ -860,7 +950,7 @@ func incomeTaxMfs(taxable int64) int64 {
 //
 // Arguments:
 //   - taxableIncome: Ordinary taxable income after deductions (cents)
-//   - status: Filing status (0 Single, 1 Married filing jointly, 2 Head of household, 3 Married filing separately)
+//   - status: Filing status (0 Single, 1 Married filing jointly or surviving spouse, 2 Head of household, 3 Married filing separately)
 func IndividualIncomeTax(taxableIncome, status int64) (int64, error) {
 	if taxableIncome < 0 || taxableIncome > 1_000_000_000_000 {
 		return 0, &RangeError{"IndividualIncomeTax", "taxableIncome", taxableIncome, 0, 1_000_000_000_000}
@@ -889,21 +979,9 @@ func individualIncomeTax(taxableIncome, status int64) int64 {
 	return halfUp(max(0, scaled), rateScale)
 }
 
-// StandardDeduction computes the basic 2026 standard deduction by filing status, without the
-// additional amounts for age or blindness.
-//
-// Law: IRC 63(c)(2); Rev. Proc. 2025-32, sec. 4.14
-//
-// Arguments:
-//   - status: Filing status (0 Single, 1 Married filing jointly, 2 Head of household, 3 Married filing separately)
-func StandardDeduction(status int64) (int64, error) {
-	if status < 0 || status > 3 {
-		return 0, &RangeError{"StandardDeduction", "status", status, 0, 3}
-	}
-	return standardDeduction(status), nil
-}
-
-func standardDeduction(status int64) int64 {
+// basicStandardDeduction computes the basic 2026 standard deduction by filing status (Rev. Proc.
+// 2025-32, sec. 4.14(1)).
+func basicStandardDeduction(status int64) int64 {
 	if status == 1 {
 		return standardDeductionMfj
 	}
@@ -916,53 +994,102 @@ func standardDeduction(status int64) int64 {
 	return standardDeductionSingle
 }
 
-// QbiDeductionBelowThreshold computes the owner's 20% deduction for qualified business income when
-// taxable income is at or below the yearly threshold, so that the wage and property limits do not
-// apply: the lesser of 20% of business income and 20% of taxable income less net capital gain, but at
-// least $400 when active business income is $1,000 or more.
+// StandardDeduction computes the 2026 standard deduction: the basic amount for the filing status,
+// which is lower for a dependent, plus $1,650 or $2,050 for each addition for age or blindness. Zero
+// on separate returns when either spouse itemizes.
 //
-// Law: IRC 199A(a), (b)(3)(A), (i)
-//
-// Arguments:
-//   - businessIncome: Qualified business income from businesses in which the owner takes part (cents)
-//   - taxableIncome: Taxable income before this deduction (cents)
-//   - capitalGain: Net capital gain and qualified dividends (cents)
-func QbiDeductionBelowThreshold(businessIncome, taxableIncome, capitalGain int64) (int64, error) {
-	if businessIncome < 0 || businessIncome > 1_000_000_000_000 {
-		return 0, &RangeError{"QbiDeductionBelowThreshold", "businessIncome", businessIncome, 0, 1_000_000_000_000}
-	}
-	if taxableIncome < 0 || taxableIncome > 1_000_000_000_000 {
-		return 0, &RangeError{"QbiDeductionBelowThreshold", "taxableIncome", taxableIncome, 0, 1_000_000_000_000}
-	}
-	if capitalGain < 0 || capitalGain > 1_000_000_000_000 {
-		return 0, &RangeError{"QbiDeductionBelowThreshold", "capitalGain", capitalGain, 0, 1_000_000_000_000}
-	}
-	return qbiDeductionBelowThreshold(businessIncome, taxableIncome, capitalGain), nil
-}
-
-func qbiDeductionBelowThreshold(businessIncome, taxableIncome, capitalGain int64) int64 {
-	deduction := min(halfUp(businessIncome*qbiRate, rateScale), halfUp(max(0, taxableIncome-capitalGain)*qbiRate, rateScale))
-	if qbiMinimumFrom <= businessIncome {
-		return max(deduction, qbiMinimumDeduction)
-	}
-	return deduction
-}
-
-// QbiThreshold computes the 2026 taxable income up to which the simple qualified business income
-// deduction applies.
-//
-// Law: IRC 199A(e)(2); Rev. Proc. 2025-32, sec. 4.26
+// Law: IRC 63(c)(2), (3), (5), (6)(A), (f); Rev. Proc. 2025-32, sec. 4.14
 //
 // Arguments:
-//   - status: Filing status (0 Single, 1 Married filing jointly, 2 Head of household, 3 Married filing separately)
-func QbiThreshold(status int64) (int64, error) {
+//   - status: Filing status (0 Single, 1 Married filing jointly or surviving spouse, 2 Head of household, 3 Married filing separately)
+//   - spouseItemizes: Married filing separately: does either spouse itemize deductions? (0 No, 1 Yes)
+//   - additions: How many of these are true: you are 65 or older, you are blind, and the same two for your spouse on a joint return (whole number)
+//   - dependent: Can another taxpayer claim you as a dependent? (0 No, 1 Yes)
+//   - earnedIncome: Earned income of the year (it matters only for a dependent) (cents)
+func StandardDeduction(status, spouseItemizes, additions, dependent, earnedIncome int64) (int64, error) {
+	if status < 0 || status > 3 {
+		return 0, &RangeError{"StandardDeduction", "status", status, 0, 3}
+	}
+	if spouseItemizes < 0 || spouseItemizes > 1 {
+		return 0, &RangeError{"StandardDeduction", "spouseItemizes", spouseItemizes, 0, 1}
+	}
+	if additions < 0 || additions > 4 {
+		return 0, &RangeError{"StandardDeduction", "additions", additions, 0, 4}
+	}
+	if dependent < 0 || dependent > 1 {
+		return 0, &RangeError{"StandardDeduction", "dependent", dependent, 0, 1}
+	}
+	if earnedIncome < 0 || earnedIncome > 1_000_000_000_000 {
+		return 0, &RangeError{"StandardDeduction", "earnedIncome", earnedIncome, 0, 1_000_000_000_000}
+	}
+	return standardDeduction(status, spouseItemizes, additions, dependent, earnedIncome), nil
+}
+
+func standardDeduction(status, spouseItemizes, additions, dependent, earnedIncome int64) int64 {
+	basic := basicStandardDeduction(status)
+	var limited int64
+	if dependent == 1 {
+		limited = min(basic, max(standardDeductionDependentMin, standardDeductionDependentPlus+earnedIncome))
+	} else {
+		limited = basic
+	}
+	var forEach int64
+	if status == 1 {
+		forEach = standardDeductionAddition
+	} else {
+		if status == 2 {
+			forEach = standardDeductionAdditionUnmarried
+		} else {
+			if status == 3 {
+				forEach = standardDeductionAddition
+			} else {
+				forEach = standardDeductionAdditionUnmarried
+			}
+		}
+	}
+	var excluded int64
+	if status == 3 {
+		excluded = spouseItemizes
+	} else {
+		excluded = 0
+	}
+	if excluded == 1 {
+		return 0
+	}
+	return limited + additions*forEach
+}
+
+// QbiThreshold computes the taxable income up to which the wage and property limits and the exclusion
+// of service businesses do not touch the qualified business income deduction.
+//
+// Law: IRC 199A(e)(2); Rev. Proc. 2025-32, sec. 4.26; Rev. Proc. 2026-35, sec. 3.28
+//
+// Arguments:
+//   - status: Filing status (0 Single or surviving spouse, 1 Married filing jointly, 2 Head of household, 3 Married filing separately)
+//   - year: Year in which the tax year begins (0 2026, 1 2027)
+func QbiThreshold(status, year int64) (int64, error) {
 	if status < 0 || status > 3 {
 		return 0, &RangeError{"QbiThreshold", "status", status, 0, 3}
 	}
-	return qbiThreshold(status), nil
+	if year < 0 || year > 1 {
+		return 0, &RangeError{"QbiThreshold", "year", year, 0, 1}
+	}
+	return qbiThreshold(status, year), nil
 }
 
-func qbiThreshold(status int64) int64 {
+func qbiThreshold(status, year int64) int64 {
+	if year == 1 {
+		if status == 1 {
+			return qbiThresholdMfj2027
+		}
+		if status == 2 {
+			return qbiThresholdOther2027
+		}
+		if status == 3 {
+			return qbiThresholdMfs2027
+		}
+		return qbiThresholdOther2027
+	}
 	if status == 1 {
 		return qbiThresholdMfj
 	}
@@ -999,24 +1126,32 @@ func acaAverageEmployees(fullTimeMonths, partTimeHours int64) int64 {
 }
 
 // AcaIsLargeEmployer computes 1 if last year's average was at least 50 full-time employees and
-// equivalents, so that the employer must offer health coverage or may owe a payment; otherwise 0.
+// equivalents, so that the employer must offer health coverage or may owe a payment; otherwise 0. Also
+// 0 if only seasonal workers brought the number above 50, for 120 days or less.
 //
-// Law: IRC 4980H(c)(2)(A), (E); 26 CFR 54.4980H-2(b)(1)
+// Law: IRC 4980H(c)(2)(A), (B), (E); 26 CFR 54.4980H-2(b)(1), (2)
 //
 // Arguments:
 //   - fullTimeMonths: Full-time employees (30+ hours a week) added up over the 12 months of last year (whole number)
 //   - partTimeHours: Hours worked by all other employees over the 12 months, counting at most 120 hours per person per month (whole number)
-func AcaIsLargeEmployer(fullTimeMonths, partTimeHours int64) (int64, error) {
+//   - seasonal: Were there more than 50 full-time employees and equivalents on 120 days or fewer last year, and were those above 50 seasonal workers? (0 No, 1 Yes)
+func AcaIsLargeEmployer(fullTimeMonths, partTimeHours, seasonal int64) (int64, error) {
 	if fullTimeMonths < 0 || fullTimeMonths > 60_000_000 {
 		return 0, &RangeError{"AcaIsLargeEmployer", "fullTimeMonths", fullTimeMonths, 0, 60_000_000}
 	}
 	if partTimeHours < 0 || partTimeHours > 10_000_000_000 {
 		return 0, &RangeError{"AcaIsLargeEmployer", "partTimeHours", partTimeHours, 0, 10_000_000_000}
 	}
-	return acaIsLargeEmployer(fullTimeMonths, partTimeHours), nil
+	if seasonal < 0 || seasonal > 1 {
+		return 0, &RangeError{"AcaIsLargeEmployer", "seasonal", seasonal, 0, 1}
+	}
+	return acaIsLargeEmployer(fullTimeMonths, partTimeHours, seasonal), nil
 }
 
-func acaIsLargeEmployer(fullTimeMonths, partTimeHours int64) int64 {
+func acaIsLargeEmployer(fullTimeMonths, partTimeHours, seasonal int64) int64 {
+	if seasonal == 1 {
+		return 0
+	}
 	if acaLargeEmployerSize <= acaAverageEmployees(fullTimeMonths, partTimeHours) {
 		return 1
 	}
@@ -1086,35 +1221,52 @@ func acaPaymentInadequateCoverage(fullTime, credited, year int64) int64 {
 }
 
 // LateDepositPenalty computes the penalty for depositing payroll taxes late: 2% up to 5 days, 5% up to
-// 15 days, 10% after that. The 15% rate after an IRS demand is not included.
+// 15 days, 10% after that or when the tax was paid to the IRS without a deposit, and 15% once the IRS
+// has asked for it.
 //
-// Law: IRC 6656(a), (b)(1)(A)
+// Law: IRC 6656(a), (b)(1); IRS Pub. 15 (2026), section 11
 //
 // Arguments:
 //   - deposit: Amount deposited late (cents)
 //   - daysLate: Calendar days late (whole number)
-func LateDepositPenalty(deposit, daysLate int64) (int64, error) {
+//   - afterNotice: Was it still unpaid more than 10 days after the first IRS notice asking for it, or on the day the IRS demanded immediate payment? (0 No, 1 Yes)
+//   - paidDirectly: Was it paid directly to the IRS or with the return, although it had to be deposited? (0 No, 1 Yes)
+func LateDepositPenalty(deposit, daysLate, afterNotice, paidDirectly int64) (int64, error) {
 	if deposit < 0 || deposit > 1_000_000_000_000 {
 		return 0, &RangeError{"LateDepositPenalty", "deposit", deposit, 0, 1_000_000_000_000}
 	}
 	if daysLate < 0 || daysLate > 36_500 {
 		return 0, &RangeError{"LateDepositPenalty", "daysLate", daysLate, 0, 36_500}
 	}
-	return lateDepositPenalty(deposit, daysLate), nil
+	if afterNotice < 0 || afterNotice > 1 {
+		return 0, &RangeError{"LateDepositPenalty", "afterNotice", afterNotice, 0, 1}
+	}
+	if paidDirectly < 0 || paidDirectly > 1 {
+		return 0, &RangeError{"LateDepositPenalty", "paidDirectly", paidDirectly, 0, 1}
+	}
+	return lateDepositPenalty(deposit, daysLate, afterNotice, paidDirectly), nil
 }
 
-func lateDepositPenalty(deposit, daysLate int64) int64 {
+func lateDepositPenalty(deposit, daysLate, afterNotice, paidDirectly int64) int64 {
 	var rate int64
-	if daysLate <= 0 {
-		rate = 0
+	if afterNotice == 1 {
+		rate = lateDepositRateNotice
 	} else {
-		if daysLate <= 5 {
-			rate = lateDepositRate1
+		if paidDirectly == 1 {
+			rate = lateDepositRateDirect
 		} else {
-			if daysLate <= 15 {
-				rate = lateDepositRate2
+			if daysLate <= 0 {
+				rate = 0
 			} else {
-				rate = lateDepositRate3
+				if daysLate <= 5 {
+					rate = lateDepositRate1
+				} else {
+					if daysLate <= 15 {
+						rate = lateDepositRate2
+					} else {
+						rate = lateDepositRate3
+					}
+				}
 			}
 		}
 	}
@@ -1127,8 +1279,8 @@ func lateDepositPenalty(deposit, daysLate int64) int64 {
 // Law: IRC 1401, 1402; 26 CFR 301.6313-1
 //
 // Arguments:
-//   - profit: Net profit from the business (cents)
-//   - ssWages: Wages on which Social Security tax was already paid this year (cents)
+//   - profit: Net profit of one person from all their businesses, with their share from partnerships (cents)
+//   - ssWages: Wages, tips and railroad pay of this person on which Social Security or railroad tier 1 tax was already paid this year (cents)
 func SelfEmploymentTax(profit, ssWages int64) (int64, error) {
 	if profit < 0 || profit > 10_000_000_000 {
 		return 0, &RangeError{"SelfEmploymentTax", "profit", profit, 0, 10_000_000_000}
@@ -1149,16 +1301,22 @@ func selfEmploymentTax(profit, ssWages int64) int64 {
 }
 
 // OwnerTaxableIncome computes business and other income, less half the self-employment tax, the
-// standard deduction and the qualified business income deduction; never below zero.
+// standard deduction, the qualified business income deduction and the other deductions that do not
+// need itemizing; never below zero.
 //
 // Law: IRC 63(b), (c); 164(f)
 //
 // Arguments:
-//   - income: Business profit and other ordinary income; negative for a loss (cents)
+//   - income: Business profit and other ordinary income, less adjustments such as the owner's health insurance and retirement plan but not the self-employment tax; negative for a loss (cents)
 //   - seTax: Self-employment tax of the year (half of it is deducted) (cents)
 //   - qbiDeduction: Qualified business income deduction, or zero (cents)
-//   - status: Filing status (0 Single, 1 Married filing jointly, 2 Head of household, 3 Married filing separately)
-func OwnerTaxableIncome(income, seTax, qbiDeduction, status int64) (int64, error) {
+//   - status: Filing status (0 Single, 1 Married filing jointly or surviving spouse, 2 Head of household, 3 Married filing separately)
+//   - spouseItemizes: Married filing separately: does either spouse itemize deductions? (0 No, 1 Yes)
+//   - additions: How many of these are true: you are 65 or older, you are blind, and the same two for your spouse on a joint return (whole number)
+//   - dependent: Can another taxpayer claim you as a dependent? (0 No, 1 Yes)
+//   - earnedIncome: Earned income of the year (it matters only for a dependent) (cents)
+//   - otherDeductions: Other deductions allowed without itemizing: for people aged 65 or older, tips, overtime, car loan interest and cash gifts to charity, each after its own limits (cents)
+func OwnerTaxableIncome(income, seTax, qbiDeduction, status, spouseItemizes, additions, dependent, earnedIncome, otherDeductions int64) (int64, error) {
 	if income < -1_000_000_000_000 || income > 1_000_000_000_000 {
 		return 0, &RangeError{"OwnerTaxableIncome", "income", income, -1_000_000_000_000, 1_000_000_000_000}
 	}
@@ -1171,49 +1329,78 @@ func OwnerTaxableIncome(income, seTax, qbiDeduction, status int64) (int64, error
 	if status < 0 || status > 3 {
 		return 0, &RangeError{"OwnerTaxableIncome", "status", status, 0, 3}
 	}
-	return ownerTaxableIncome(income, seTax, qbiDeduction, status), nil
+	if spouseItemizes < 0 || spouseItemizes > 1 {
+		return 0, &RangeError{"OwnerTaxableIncome", "spouseItemizes", spouseItemizes, 0, 1}
+	}
+	if additions < 0 || additions > 4 {
+		return 0, &RangeError{"OwnerTaxableIncome", "additions", additions, 0, 4}
+	}
+	if dependent < 0 || dependent > 1 {
+		return 0, &RangeError{"OwnerTaxableIncome", "dependent", dependent, 0, 1}
+	}
+	if earnedIncome < 0 || earnedIncome > 1_000_000_000_000 {
+		return 0, &RangeError{"OwnerTaxableIncome", "earnedIncome", earnedIncome, 0, 1_000_000_000_000}
+	}
+	if otherDeductions < 0 || otherDeductions > 1_000_000_000_000 {
+		return 0, &RangeError{"OwnerTaxableIncome", "otherDeductions", otherDeductions, 0, 1_000_000_000_000}
+	}
+	return ownerTaxableIncome(income, seTax, qbiDeduction, status, spouseItemizes, additions, dependent, earnedIncome, otherDeductions), nil
 }
 
-func ownerTaxableIncome(income, seTax, qbiDeduction, status int64) int64 {
-	return max(0, income-halfUp(seTax, 2)-standardDeduction(status)-qbiDeduction)
+func ownerTaxableIncome(income, seTax, qbiDeduction, status, spouseItemizes, additions, dependent, earnedIncome, otherDeductions int64) int64 {
+	return max(0, income-halfUp(seTax, 2)-standardDeduction(status, spouseItemizes, additions, dependent, earnedIncome)-qbiDeduction-otherDeductions)
 }
 
 // QualifiedBusinessIncome computes a sole owner's business profit less the deductible half of the
-// self-employment tax; never below zero. Health insurance and retirement deductions of the owner are
-// not included. A partner or an S corporation shareholder starts from the income reported on Schedule
-// K-1 instead.
+// self-employment tax, the owner's health insurance and retirement deductions, items that do not count
+// and losses carried over. A negative result gives no deduction this year and is carried to the next.
+// A partner or an S corporation shareholder starts from the income reported on Schedule K-1 instead.
 //
-// Law: IRC 199A(c)(1), 164(f); 26 CFR 1.199A-3(b)(1)(vi)
+// Law: IRC 199A(c)(1) to (4), 164(f); 26 CFR 1.199A-3(b)(1)(vi)
 //
 // Arguments:
 //   - profit: Net profit from the business; negative for a loss (cents)
-//   - seTax: Self-employment tax of the year (cents)
-func QualifiedBusinessIncome(profit, seTax int64) (int64, error) {
+//   - seTax: Self-employment tax of the year on this profit (cents)
+//   - ownerDeductions: Deductions for the owner's own health insurance and retirement plan that belong to this business (cents)
+//   - notCounted: Part of the profit that does not count: tips that are deducted under section 224, capital gains, dividends, and interest that does not belong to the business (cents)
+//   - earlierLoss: Qualified business loss carried over from last year, as a positive amount (cents)
+func QualifiedBusinessIncome(profit, seTax, ownerDeductions, notCounted, earlierLoss int64) (int64, error) {
 	if profit < -1_000_000_000_000 || profit > 1_000_000_000_000 {
 		return 0, &RangeError{"QualifiedBusinessIncome", "profit", profit, -1_000_000_000_000, 1_000_000_000_000}
 	}
 	if seTax < 0 || seTax > 1_000_000_000_000 {
 		return 0, &RangeError{"QualifiedBusinessIncome", "seTax", seTax, 0, 1_000_000_000_000}
 	}
-	return qualifiedBusinessIncome(profit, seTax), nil
+	if ownerDeductions < 0 || ownerDeductions > 1_000_000_000_000 {
+		return 0, &RangeError{"QualifiedBusinessIncome", "ownerDeductions", ownerDeductions, 0, 1_000_000_000_000}
+	}
+	if notCounted < 0 || notCounted > 1_000_000_000_000 {
+		return 0, &RangeError{"QualifiedBusinessIncome", "notCounted", notCounted, 0, 1_000_000_000_000}
+	}
+	if earlierLoss < 0 || earlierLoss > 1_000_000_000_000 {
+		return 0, &RangeError{"QualifiedBusinessIncome", "earlierLoss", earlierLoss, 0, 1_000_000_000_000}
+	}
+	return qualifiedBusinessIncome(profit, seTax, ownerDeductions, notCounted, earlierLoss), nil
 }
 
-func qualifiedBusinessIncome(profit, seTax int64) int64 {
-	return max(0, profit-halfUp(seTax, 2))
+func qualifiedBusinessIncome(profit, seTax, ownerDeductions, notCounted, earlierLoss int64) int64 {
+	return profit - halfUp(seTax, 2) - ownerDeductions - notCounted - earlierLoss
 }
 
 // AdditionalMedicareLiability computes the 0.9% Additional Medicare Tax a person owes for the year on
 // Medicare wages and self-employment income above $250,000 (joint), $125,000 (married filing
-// separately) or $200,000 (all others, including a surviving spouse). Tax already withheld by
-// employers is credited separately.
+// separately) or $200,000 (all others, including a surviving spouse). Net earnings under $400 do not
+// count. Railroad pay has a threshold of its own of the same size. Tax already withheld by employers
+// is credited separately.
 //
-// Law: IRC 3101(b)(2), 1401(b)(2)(A), (B)
+// Law: IRC 3101(b)(2), 1401(b)(2)(A), (B), 1402(b)(2)
 //
 // Arguments:
 //   - medicareWages: Medicare wages of the year from all employers (of both spouses on a joint return) (cents)
-//   - seIncome: Net earnings from self-employment, or zero for a loss (cents)
-//   - status: Filing status (0 Single, 1 Married filing jointly, 2 Head of household, 3 Married filing separately)
-func AdditionalMedicareLiability(medicareWages, seIncome, status int64) (int64, error) {
+//   - seIncome: Net earnings from self-employment, or zero for a loss; on a joint return leave out those of a spouse who earned less than $400 (cents)
+//   - status: Filing status (0 Single or surviving spouse, 1 Married filing jointly, 2 Head of household, 3 Married filing separately)
+//   - railroadPay: Pay of the year under the Railroad Retirement Tax Act (Form W-2, box 14a) (cents)
+func AdditionalMedicareLiability(medicareWages, seIncome, status, railroadPay int64) (int64, error) {
 	if medicareWages < 0 || medicareWages > 1_000_000_000_000 {
 		return 0, &RangeError{"AdditionalMedicareLiability", "medicareWages", medicareWages, 0, 1_000_000_000_000}
 	}
@@ -1223,10 +1410,13 @@ func AdditionalMedicareLiability(medicareWages, seIncome, status int64) (int64, 
 	if status < 0 || status > 3 {
 		return 0, &RangeError{"AdditionalMedicareLiability", "status", status, 0, 3}
 	}
-	return additionalMedicareLiability(medicareWages, seIncome, status), nil
+	if railroadPay < 0 || railroadPay > 1_000_000_000_000 {
+		return 0, &RangeError{"AdditionalMedicareLiability", "railroadPay", railroadPay, 0, 1_000_000_000_000}
+	}
+	return additionalMedicareLiability(medicareWages, seIncome, status, railroadPay), nil
 }
 
-func additionalMedicareLiability(medicareWages, seIncome, status int64) int64 {
+func additionalMedicareLiability(medicareWages, seIncome, status, railroadPay int64) int64 {
 	var threshold int64
 	if status == 1 {
 		threshold = additionalMedicareFromJoint
@@ -1241,7 +1431,13 @@ func additionalMedicareLiability(medicareWages, seIncome, status int64) int64 {
 			}
 		}
 	}
-	return halfUp((max(0, medicareWages-threshold)+max(0, seIncome-max(0, threshold-medicareWages)))*additionalMedicareRate, rateScale)
+	var taxedEarnings int64
+	if selfEmploymentFloor <= seIncome {
+		taxedEarnings = seIncome
+	} else {
+		taxedEarnings = 0
+	}
+	return halfUp((max(0, medicareWages-threshold)+max(0, taxedEarnings-max(0, threshold-medicareWages))+max(0, railroadPay-threshold))*additionalMedicareRate, rateScale)
 }
 
 // NetInvestmentIncomeTax computes the 3.8% tax on net investment income, or on income above the yearly
@@ -1306,15 +1502,14 @@ func ordinaryTaxScaled(taxable, status int64) int64 {
 
 // IndividualIncomeTaxWithGains computes regular income tax when taxable income includes long-term
 // capital gain or qualified dividends: the rate tables on the rest, and 0%, 15% and 20% on the gain,
-// but never more than the rate tables on everything. Gains taxed at up to 25% (real estate
-// depreciation) or 28% (collectibles) are not covered.
+// but never more than the rate tables on everything.
 //
 // Law: IRC 1(h)(1)(A) to (D), 1(j)(5); Rev. Proc. 2025-32, sec. 4.03
 //
 // Arguments:
 //   - taxableIncome: Taxable income, including the gain (cents)
 //   - gain: Adjusted net capital gain: long-term gain plus qualified dividends, without 25% and 28% gain (cents)
-//   - status: Filing status (0 Single, 1 Married filing jointly, 2 Head of household, 3 Married filing separately)
+//   - status: Filing status (0 Single, 1 Married filing jointly or surviving spouse, 2 Head of household, 3 Married filing separately)
 func IndividualIncomeTaxWithGains(taxableIncome, gain, status int64) (int64, error) {
 	if taxableIncome < 0 || taxableIncome > 1_000_000_000_000 {
 		return 0, &RangeError{"IndividualIncomeTaxWithGains", "taxableIncome", taxableIncome, 0, 1_000_000_000_000}
@@ -1407,10 +1602,8 @@ func amtTaxableExcess(minimumIncome, status int64) int64 {
 	return max(0, minimumIncome*2+added-exemptionLeft)
 }
 
-// IndividualAlternativeMinimumTax computes the alternative minimum tax of an individual with no
-// long-term gain or qualified dividends: 26% and 28% of alternative minimum taxable income above the
-// exemption, less the regular tax. With such gains the true tax can be lower, because section 55(b)(3)
-// keeps their 0%, 15% and 20% rates.
+// IndividualAlternativeMinimumTax computes the alternative minimum tax of an individual: 26% and 28%
+// of alternative minimum taxable income above the exemption, less the regular tax.
 //
 // Law: IRC 55(a), (b)(1), (d); Rev. Proc. 2025-32, sec. 4.10
 //
@@ -1418,7 +1611,7 @@ func amtTaxableExcess(minimumIncome, status int64) int64 {
 //   - minimumIncome: Alternative minimum taxable income before the amount that married persons filing separately must add; that is added here (Form 6251, line 4, already contains it) (cents)
 //   - regularTax: Regular income tax after the foreign tax credit (cents)
 //   - foreignCredit: Alternative minimum tax foreign tax credit (cents)
-//   - status: Filing status (0 Single, 1 Married filing jointly, 2 Head of household, 3 Married filing separately)
+//   - status: Filing status (0 Single, 1 Married filing jointly or surviving spouse, 2 Head of household, 3 Married filing separately)
 func IndividualAlternativeMinimumTax(minimumIncome, regularTax, foreignCredit, status int64) (int64, error) {
 	if minimumIncome < 0 || minimumIncome > 1_000_000_000_000 {
 		return 0, &RangeError{"IndividualAlternativeMinimumTax", "minimumIncome", minimumIncome, 0, 1_000_000_000_000}
@@ -1447,26 +1640,32 @@ func individualAlternativeMinimumTax(minimumIncome, regularTax, foreignCredit, s
 	return halfUp(max(0, tentative-(regularTax+foreignCredit)*(rateScale*2)), rateScale*2)
 }
 
-// QbiDeduction computes the owner's deduction for one qualified business at any income: 20% of
-// business income, cut back to a limit based on wages and property as taxable income passes through
-// the phase-in range. A specified service business (health, law, accounting, consulting, finance and
-// similar) loses the whole deduction over the same range. Losses, several businesses, REIT dividends
-// and cooperatives are not covered.
+// QbiDeduction computes the owner's deduction for qualified business income, at any level of taxable
+// income: 20% of the income of one business, cut back to a limit based on wages and property as
+// taxable income passes through the phase-in range. A specified service business (health, law,
+// accounting, consulting, finance and similar) loses the whole deduction over the same range. 20% of
+// real estate trust dividends and publicly traded partnership income comes on top. The sum is at most
+// 20% of taxable income less net capital gain, but at least $400 for an active business with an income
+// of $1,000 or more ($415 and $1,030 in 2027). A business loss gives no deduction and counts in the
+// next year.
 //
-// Law: IRC 199A(a), (b)(2), (b)(3), (d)(3), (i); 26 CFR 1.199A-1(d); Rev. Proc. 2025-32, sec. 4.26
+// Law: IRC 199A(a), (b)(1) to (3), (d)(3), (i); 26 CFR 1.199A-1(d); Rev. Proc. 2025-32, sec. 4.26;
+// Rev. Proc. 2026-35, sec. 3.28
 //
 // Arguments:
-//   - businessIncome: Qualified business income of the business (cents)
+//   - businessIncome: Qualified business income of the business, without tips that are deducted under section 224; negative for a loss (cents)
 //   - wages: Owner's share of Form W-2 wages paid by the business (cents)
 //   - property: Owner's share of the unadjusted basis of qualified property (cents)
-//   - taxableIncome: Taxable income before this deduction (cents)
+//   - taxableIncome: Taxable income before this deduction and before the limit on itemized deductions of section 68 (cents)
 //   - capitalGain: Net capital gain and qualified dividends (cents)
-//   - status: Filing status (0 Single, 1 Married filing jointly, 2 Head of household, 3 Married filing separately)
+//   - status: Filing status (0 Single or surviving spouse, 1 Married filing jointly, 2 Head of household, 3 Married filing separately)
 //   - serviceBusiness: Is this a specified service business? (0 No, 1 Yes)
-//   - active: Does the owner materially participate? (needed for the $400 minimum) (0 No, 1 Yes)
-func QbiDeduction(businessIncome, wages, property, taxableIncome, capitalGain, status, serviceBusiness, active int64) (int64, error) {
-	if businessIncome < 0 || businessIncome > 25_000_000_000 {
-		return 0, &RangeError{"QbiDeduction", "businessIncome", businessIncome, 0, 25_000_000_000}
+//   - active: Does the owner materially participate, in general by working in the business more than 500 hours a year? (needed for the $400 minimum) (0 No, 1 Yes)
+//   - reitIncome: Qualified dividends of real estate investment trusts and income of publicly traded partnerships, less losses (cents)
+//   - year: Year in which the tax year begins (0 2026, 1 2027)
+func QbiDeduction(businessIncome, wages, property, taxableIncome, capitalGain, status, serviceBusiness, active, reitIncome, year int64) (int64, error) {
+	if businessIncome < -25_000_000_000 || businessIncome > 25_000_000_000 {
+		return 0, &RangeError{"QbiDeduction", "businessIncome", businessIncome, -25_000_000_000, 25_000_000_000}
 	}
 	if wages < 0 || wages > 500_000_000_000 {
 		return 0, &RangeError{"QbiDeduction", "wages", wages, 0, 500_000_000_000}
@@ -1489,33 +1688,51 @@ func QbiDeduction(businessIncome, wages, property, taxableIncome, capitalGain, s
 	if active < 0 || active > 1 {
 		return 0, &RangeError{"QbiDeduction", "active", active, 0, 1}
 	}
-	return qbiDeduction(businessIncome, wages, property, taxableIncome, capitalGain, status, serviceBusiness, active), nil
+	if reitIncome < -1_000_000_000_000 || reitIncome > 1_000_000_000_000 {
+		return 0, &RangeError{"QbiDeduction", "reitIncome", reitIncome, -1_000_000_000_000, 1_000_000_000_000}
+	}
+	if year < 0 || year > 1 {
+		return 0, &RangeError{"QbiDeduction", "year", year, 0, 1}
+	}
+	return qbiDeduction(businessIncome, wages, property, taxableIncome, capitalGain, status, serviceBusiness, active, reitIncome, year), nil
 }
 
-func qbiDeduction(businessIncome, wages, property, taxableIncome, capitalGain, status, serviceBusiness, active int64) int64 {
+func qbiDeduction(businessIncome, wages, property, taxableIncome, capitalGain, status, serviceBusiness, active, reitIncome, year int64) int64 {
 	var width int64
 	if status == 1 {
 		width = qbiPhaseInWidthJoint
 	} else {
 		width = qbiPhaseInWidth
 	}
-	over := min(width, max(0, taxableIncome-qbiThreshold(status)))
+	over := min(width, max(0, taxableIncome-qbiThreshold(status, year)))
 	var kept int64
 	if serviceBusiness == 1 {
 		kept = max(0, width-over)
 	} else {
 		kept = width
 	}
-	income := halfUp(businessIncome*kept, width)
+	income := halfUp(max(0, businessIncome)*kept, width)
 	wagesKept := halfUp(wages*kept, width)
 	propertyKept := halfUp(property*kept, width)
 	share := income * (qbiRate / qbiPropertyLimit)
 	limit := max(wagesKept*(qbiWageLimit/qbiPropertyLimit), wagesKept*(qbiWageLimitWithProperty/qbiPropertyLimit)+propertyKept)
 	component := halfUp(max(0, share*width-over*max(0, share-limit)), max(1, width*(rateScale/qbiPropertyLimit)))
-	deduction := min(component, halfUp(max(0, taxableIncome-capitalGain)*qbiRate, rateScale))
+	deduction := min(component+halfUp(max(0, reitIncome)*qbiRate, rateScale), halfUp(max(0, taxableIncome-capitalGain)*qbiRate, rateScale))
+	var leastIncome int64
+	if year == 1 {
+		leastIncome = qbiMinimumFrom2027
+	} else {
+		leastIncome = qbiMinimumFrom
+	}
+	var least int64
+	if year == 1 {
+		least = qbiMinimumDeduction2027
+	} else {
+		least = qbiMinimumDeduction
+	}
 	if active == 1 {
-		if qbiMinimumFrom <= income {
-			return max(deduction, qbiMinimumDeduction)
+		if leastIncome <= income {
+			return max(deduction, least)
 		}
 		return deduction
 	}
@@ -1554,25 +1771,37 @@ func builtInGainTaxed(builtInAtStart, taxedBefore, recognized, taxableIncome int
 }
 
 // BuiltInGainCarriedForward computes built-in gain that escapes tax this year only because taxable
-// income is too low, and is treated as recognized next year.
+// income is too low, and is treated as recognized next year. Nothing is carried when the gain built in
+// at conversion is used up before that.
 //
-// Law: IRC 1374(d)(2)(B)
+// Law: IRC 1374(d)(2)(B); 26 CFR 1.1374-2(c)
 //
 // Arguments:
+//   - builtInAtStart: Net unrealized built-in gain on the first day as an S corporation (cents)
+//   - taxedBefore: Net recognized built-in gain of earlier years in the recognition period (cents)
 //   - recognized: Recognized built-in gains less recognized built-in losses of the year, plus any amount carried from last year (cents)
 //   - taxableIncome: Taxable income figured as if it were a C corporation, without loss carryforwards (cents)
-func BuiltInGainCarriedForward(recognized, taxableIncome int64) (int64, error) {
+func BuiltInGainCarriedForward(builtInAtStart, taxedBefore, recognized, taxableIncome int64) (int64, error) {
+	if builtInAtStart < 0 || builtInAtStart > 1_000_000_000_000 {
+		return 0, &RangeError{"BuiltInGainCarriedForward", "builtInAtStart", builtInAtStart, 0, 1_000_000_000_000}
+	}
+	if taxedBefore < 0 || taxedBefore > 1_000_000_000_000 {
+		return 0, &RangeError{"BuiltInGainCarriedForward", "taxedBefore", taxedBefore, 0, 1_000_000_000_000}
+	}
 	if recognized < -1_000_000_000_000 || recognized > 1_000_000_000_000 {
 		return 0, &RangeError{"BuiltInGainCarriedForward", "recognized", recognized, -1_000_000_000_000, 1_000_000_000_000}
 	}
 	if taxableIncome < -1_000_000_000_000 || taxableIncome > 1_000_000_000_000 {
 		return 0, &RangeError{"BuiltInGainCarriedForward", "taxableIncome", taxableIncome, -1_000_000_000_000, 1_000_000_000_000}
 	}
-	return builtInGainCarriedForward(recognized, taxableIncome), nil
+	return builtInGainCarriedForward(builtInAtStart, taxedBefore, recognized, taxableIncome), nil
 }
 
-func builtInGainCarriedForward(recognized, taxableIncome int64) int64 {
-	return max(0, recognized-max(0, taxableIncome))
+func builtInGainCarriedForward(builtInAtStart, taxedBefore, recognized, taxableIncome int64) int64 {
+	if max(0, taxableIncome) <= max(0, builtInAtStart-taxedBefore) {
+		return max(0, recognized-max(0, taxableIncome))
+	}
+	return 0
 }
 
 // BuiltInGainsTax computes the 21% tax on an S corporation's taxed built-in gain, after losses and
@@ -1905,7 +2134,7 @@ func excessBusinessLoss(deductions, income, joint int64) int64 {
 
 // UnrelatedBusinessIncomeTax computes the 21% tax on a nonprofit corporation's income from up to three
 // businesses unrelated to its purpose, after one $1,000 deduction. A loss in one business does not
-// reduce the income of another. Trusts use other rates.
+// reduce the income of another.
 //
 // Law: IRC 511(a)(1), 512(a)(6), 512(b)(12), 11(b)
 //
@@ -2013,32 +2242,43 @@ func healthPlanResearchFee(averageLives, planYearEnd int64) int64 {
 
 // MisclassifiedWorkerTax computes what an employer owes for one worker and one year after treating an
 // employee as a contractor by mistake: a reduced share of the income tax and employee taxes that were
-// not withheld, plus the full employer share. Not available for intentional disregard.
+// not withheld, plus the full employer share. The share doubles if required Forms 1099 were not filed
+// and there was no reasonable cause.
 //
 // Law: IRC 3509(a), (b), 3111; IRS Pub. 15 (2026), sec. 2
 //
 // Arguments:
 //   - wages: Pay of the worker for the year (cents)
 //   - filed1099: Were the required Forms 1099 filed? (0 No, 1 Yes)
-func MisclassifiedWorkerTax(wages, filed1099 int64) (int64, error) {
+//   - excused: If not: was there a reasonable cause for that, and no willful neglect? (0 No, 1 Yes)
+func MisclassifiedWorkerTax(wages, filed1099, excused int64) (int64, error) {
 	if wages < 0 || wages > 10_000_000_000 {
 		return 0, &RangeError{"MisclassifiedWorkerTax", "wages", wages, 0, 10_000_000_000}
 	}
 	if filed1099 < 0 || filed1099 > 1 {
 		return 0, &RangeError{"MisclassifiedWorkerTax", "filed1099", filed1099, 0, 1}
 	}
-	return misclassifiedWorkerTax(wages, filed1099), nil
+	if excused < 0 || excused > 1 {
+		return 0, &RangeError{"MisclassifiedWorkerTax", "excused", excused, 0, 1}
+	}
+	return misclassifiedWorkerTax(wages, filed1099, excused), nil
 }
 
-func misclassifiedWorkerTax(wages, filed1099 int64) int64 {
-	var incomeRate int64
+func misclassifiedWorkerTax(wages, filed1099, excused int64) int64 {
+	var low int64
 	if filed1099 == 1 {
+		low = 1
+	} else {
+		low = excused
+	}
+	var incomeRate int64
+	if low == 1 {
 		incomeRate = misclassifiedIncomeTaxRate
 	} else {
 		incomeRate = misclassifiedIncomeTaxRateNo1099
 	}
 	var share int64
-	if filed1099 == 1 {
+	if low == 1 {
 		share = misclassifiedEmployeeShare
 	} else {
 		share = misclassifiedEmployeeShareNo1099
@@ -2281,15 +2521,16 @@ func futaTaxForYear(futaWages, stateWages, experienceRate, paidOnTime, paidLate,
 
 // FarmWagesTaxable computes whether cash wages of a farm worker count for Social Security and Medicare
 // tax this year (1 = yes): the worker got $150 or more, or the farm spent $2,500 or more on farm
-// labor. The second test does not apply to certain hand-harvest workers paid by the piece.
+// labor. A child under 18 on the farm of its parents is never covered.
 //
-// Law: IRC 3121(a)(8)(B)
+// Law: IRC 3121(a)(8)(B), (b)(3)(A)
 //
 // Arguments:
 //   - workerCash: Cash wages paid to this worker for farm work this year (cents)
 //   - farmTotal: All amounts the employer spent on farm labor this year (cents)
 //   - handHarvest: Is this a piece-rate hand-harvest worker who commutes daily and did farm work for less than 13 weeks last year? (0 No, 1 Yes)
-func FarmWagesTaxable(workerCash, farmTotal, handHarvest int64) (int64, error) {
+//   - ownChild: Is this worker under 18 and the child of the farm's only owner, or of every partner? (0 No, 1 Yes)
+func FarmWagesTaxable(workerCash, farmTotal, handHarvest, ownChild int64) (int64, error) {
 	if workerCash < 0 || workerCash > 1_000_000_000_000 {
 		return 0, &RangeError{"FarmWagesTaxable", "workerCash", workerCash, 0, 1_000_000_000_000}
 	}
@@ -2299,10 +2540,16 @@ func FarmWagesTaxable(workerCash, farmTotal, handHarvest int64) (int64, error) {
 	if handHarvest < 0 || handHarvest > 1 {
 		return 0, &RangeError{"FarmWagesTaxable", "handHarvest", handHarvest, 0, 1}
 	}
-	return farmWagesTaxable(workerCash, farmTotal, handHarvest), nil
+	if ownChild < 0 || ownChild > 1 {
+		return 0, &RangeError{"FarmWagesTaxable", "ownChild", ownChild, 0, 1}
+	}
+	return farmWagesTaxable(workerCash, farmTotal, handHarvest, ownChild), nil
 }
 
-func farmWagesTaxable(workerCash, farmTotal, handHarvest int64) int64 {
+func farmWagesTaxable(workerCash, farmTotal, handHarvest, ownChild int64) int64 {
+	if ownChild == 1 {
+		return 0
+	}
 	if farmWorkerTest <= workerCash {
 		return 1
 	}
@@ -2322,8 +2569,8 @@ func farmWagesTaxable(workerCash, farmTotal, handHarvest int64) int64 {
 // Law: 26 CFR 31.6302-1(b)(2), (3); IRS Pub. 15 (2026), sec. 11
 //
 // Arguments:
-//   - lookbackTax: Form 941 taxes reported for the lookback period (for 2026: July 1, 2024 to June 30, 2025) (cents)
-//   - largestDay: Largest amount of undeposited tax on any earlier day of this year or last year (cents)
+//   - lookbackTax: Form 941 taxes reported for the lookback period (for 2026: July 1, 2024 to June 30, 2025); 0 for quarters before the business had employees (cents)
+//   - largestDay: Largest amount of tax built up within one deposit period on any earlier day of this year or last year (cents)
 func IsSemiweeklyDepositor(lookbackTax, largestDay int64) (int64, error) {
 	if lookbackTax < 0 || lookbackTax > 1_000_000_000_000 {
 		return 0, &RangeError{"IsSemiweeklyDepositor", "lookbackTax", lookbackTax, 0, 1_000_000_000_000}
@@ -2345,12 +2592,13 @@ func isSemiweeklyDepositor(lookbackTax, largestDay int64) int64 {
 }
 
 // IsNextDayDepositDue computes whether payroll taxes must be deposited by the next business day (1 =
-// yes) because $100,000 or more has built up in the current deposit period.
+// yes) because $100,000 or more has built up since the current deposit period began, or since the last
+// day on which $100,000 was reached.
 //
 // Law: 26 CFR 31.6302-1(c)(3); IRS Pub. 15 (2026), sec. 11
 //
 // Arguments:
-//   - accumulated: Tax built up in the current monthly or semiweekly deposit period and not yet deposited (cents)
+//   - accumulated: Tax built up since the current monthly or semiweekly deposit period began, counted anew from the day after a day on which it reached $100,000 (cents)
 func IsNextDayDepositDue(accumulated int64) (int64, error) {
 	if accumulated < 0 || accumulated > 1_000_000_000_000 {
 		return 0, &RangeError{"IsNextDayDepositDue", "accumulated", accumulated, 0, 1_000_000_000_000}
@@ -2467,13 +2715,13 @@ func foreignPersonWithholding(payment, payee, treatyRate int64) int64 {
 
 // ForeignSellerWithholding computes the tax a buyer withholds from the price when the seller of U.S.
 // real estate is a foreign person: 15%; for a home the buyer will live in, nothing up to $300,000 and
-// 10% up to $1,000,000. None is due if the seller gives a certificate of non-foreign status.
+// 10% up to $1,000,000.
 //
 // Law: IRC 1445(a), (b)(5), (c)(4)
 //
 // Arguments:
 //   - amountRealized: Amount realized by the seller, usually the price (cents)
-//   - buyerHome: Will the buyer use the property as a residence? (0 No, 1 Yes)
+//   - buyerHome: Is the buyer an individual who, with family, will live there on at least half of the days it is used in each of the first two years? (0 No, 1 Yes)
 func ForeignSellerWithholding(amountRealized, buyerHome int64) (int64, error) {
 	if amountRealized < 0 || amountRealized > 1_000_000_000_000 {
 		return 0, &RangeError{"ForeignSellerWithholding", "amountRealized", amountRealized, 0, 1_000_000_000_000}
@@ -2611,7 +2859,7 @@ func scheduleSeNetEarnings(profit int64) int64 {
 // Law: IRC 1401(a), 1402(b)(1); Schedule SE (2026), lines 7 to 10
 //
 // Arguments:
-//   - netEarnings: Net earnings, Schedule SE, line 6 (cents)
+//   - netEarnings: Net earnings, Schedule SE, line 6; 0 if line 4c is under $400 (cents)
 //   - ssWages: Social Security wages received as an employee in 2026 (cents)
 //
 // Applies only if:
@@ -2635,7 +2883,7 @@ func scheduleSeSocialSecurity(netEarnings, ssWages int64) int64 {
 // Law: IRC 1401(b)(1); Schedule SE (2026), line 11
 //
 // Arguments:
-//   - netEarnings: Net earnings, Schedule SE, line 6 (cents)
+//   - netEarnings: Net earnings, Schedule SE, line 6; 0 if line 4c is under $400 (cents)
 func ScheduleSeMedicare(netEarnings int64) (int64, error) {
 	if netEarnings < 0 || netEarnings > 10_000_000_000 {
 		return 0, &RangeError{"ScheduleSeMedicare", "netEarnings", netEarnings, 0, 10_000_000_000}
@@ -2829,7 +3077,7 @@ func form8995Minimum(businessIncome int64) int64 {
 //
 // Arguments:
 //   - taxableIncome: Taxable income before this deduction, Form 8995, line 11 (cents)
-//   - status: Filing status (0 Single, 1 Married filing jointly, 2 Head of household, 3 Married filing separately)
+//   - status: Filing status (0 Single or surviving spouse, 1 Married filing jointly, 2 Head of household, 3 Married filing separately)
 //
 // Applies only if:
 //   - The year is 2026. (Rev. Proc. 2025-32, sec. 4.26)
@@ -2845,7 +3093,7 @@ func Form8995Allowed(taxableIncome, status int64) (int64, error) {
 }
 
 func form8995Allowed(taxableIncome, status int64) int64 {
-	if taxableIncome <= qbiThreshold(status) {
+	if taxableIncome <= qbiThreshold(status, 0) {
 		return 1
 	}
 	return 0
@@ -2950,7 +3198,7 @@ func form1040Tax(taxableIncome, status int64) int64 {
 // Law: IRC 6651(a)(1), (b)(1), (c)(1); Rev. Proc. 2025-32, sec. 4.52
 //
 // Arguments:
-//   - unpaidTax: Correct tax less everything paid by the due date (cents)
+//   - unpaidTax: Correct tax less credits and everything paid by the due date (cents)
 //   - unpaidShown: The part of it that the return itself shows as due (cents)
 //   - monthsLate: Months or parts of months the return is late (whole number)
 //   - monthsUnpaid: Months or parts of months the tax shown stayed unpaid (whole number)
@@ -2984,18 +3232,20 @@ func lateReturnPenalty(unpaidTax, unpaidShown, monthsLate, monthsUnpaid, over60D
 	return penalty
 }
 
-// LatePaymentPenalty computes the penalty for paying the tax shown on a return late: 0.5% for each
-// month or part of a month, 1% for months after an IRS levy notice, 0.25% for months under an
-// installment plan of an individual who filed on time; at most 25% in all.
+// LatePaymentPenalty computes the penalty for paying the tax shown on a return late, or the correct
+// tax if that is lower: 0.5% for each month or part of a month, 1% for months after an IRS levy
+// notice, 0.25% for months under an installment plan of an individual who filed on time; at most 25%
+// in all.
 //
-// Law: IRC 6651(a)(2), (d)(1), (h)
+// Law: IRC 6651(a)(2), (c)(2), (d)(1), (h)
 //
 // Arguments:
 //   - unpaid: Tax shown on the return and unpaid during all these months (cents)
 //   - monthsNormal: Months at the normal rate (whole number)
 //   - monthsAfterLevyNotice: Months beginning more than 10 days after a levy notice (whole number)
 //   - monthsInstallmentPlan: Months under an installment agreement (individuals who filed on time) (whole number)
-func LatePaymentPenalty(unpaid, monthsNormal, monthsAfterLevyNotice, monthsInstallmentPlan int64) (int64, error) {
+//   - overstated: How much too high the tax on the return was: the tax shown less the correct tax, or zero (cents)
+func LatePaymentPenalty(unpaid, monthsNormal, monthsAfterLevyNotice, monthsInstallmentPlan, overstated int64) (int64, error) {
 	if unpaid < 0 || unpaid > 1_000_000_000_000 {
 		return 0, &RangeError{"LatePaymentPenalty", "unpaid", unpaid, 0, 1_000_000_000_000}
 	}
@@ -3008,11 +3258,14 @@ func LatePaymentPenalty(unpaid, monthsNormal, monthsAfterLevyNotice, monthsInsta
 	if monthsInstallmentPlan < 0 || monthsInstallmentPlan > 600 {
 		return 0, &RangeError{"LatePaymentPenalty", "monthsInstallmentPlan", monthsInstallmentPlan, 0, 600}
 	}
-	return latePaymentPenalty(unpaid, monthsNormal, monthsAfterLevyNotice, monthsInstallmentPlan), nil
+	if overstated < 0 || overstated > 1_000_000_000_000 {
+		return 0, &RangeError{"LatePaymentPenalty", "overstated", overstated, 0, 1_000_000_000_000}
+	}
+	return latePaymentPenalty(unpaid, monthsNormal, monthsAfterLevyNotice, monthsInstallmentPlan, overstated), nil
 }
 
-func latePaymentPenalty(unpaid, monthsNormal, monthsAfterLevyNotice, monthsInstallmentPlan int64) int64 {
-	return halfUp(unpaid*min(monthsNormal*latePaymentRate+monthsAfterLevyNotice*latePaymentRateAfterLevyNotice+monthsInstallmentPlan*latePaymentRateInstallmentPlan, latePaymentMaxRate), rateScale)
+func latePaymentPenalty(unpaid, monthsNormal, monthsAfterLevyNotice, monthsInstallmentPlan, overstated int64) int64 {
+	return halfUp(max(0, unpaid-overstated)*min(monthsNormal*latePaymentRate+monthsAfterLevyNotice*latePaymentRateAfterLevyNotice+monthsInstallmentPlan*latePaymentRateInstallmentPlan, latePaymentMaxRate), rateScale)
 }
 
 // CorporateEstimatedInstallment computes what a corporation must pay by one of its four installment
@@ -3024,7 +3277,7 @@ func latePaymentPenalty(unpaid, monthsNormal, monthsAfterLevyNotice, monthsInsta
 // Law: IRC 6655(c), (d), (f), (g)(2)
 //
 // Arguments:
-//   - currentTax: Tax expected for this year (cents)
+//   - currentTax: Tax expected for this year, after credits (cents)
 //   - priorTax: Tax shown on last year's return (cents)
 //   - priorYearUsable: Did last year have 12 months, and was a return filed for it? (0 No, 1 Yes)
 //   - largestIncome: Highest taxable income in any of the last three years (cents)
@@ -3082,19 +3335,20 @@ func corporateEstimatedInstallment(currentTax, priorTax, priorYearUsable, larges
 // OwnerEstimatedTaxRequired computes the amount an individual must pay during the year, by withholding
 // and estimated tax together, to avoid a penalty: 90% of this year's tax, or all of last year's tax if
 // less (110% if last year's adjusted gross income was above $150,000, or $75,000 when married filing
-// separately). Nothing if this year's tax less withholding is under $1,000. Farmers and fishermen have
-// other rules.
+// separately). Nothing if this year's tax less withholding is under $1,000, or if there was no tax for
+// last year.
 //
 // Law: IRC 6654(d)(1), (e)(1), (e)(2)
 //
 // Arguments:
-//   - currentTax: Total tax expected for this year, including self-employment tax (cents)
+//   - currentTax: Total tax expected for this year after credits, including self-employment tax (cents)
 //   - priorTax: Total tax on last year's return (cents)
 //   - priorIncome: Adjusted gross income on last year's return (cents)
 //   - withheld: Tax withheld from wages this year (cents)
 //   - status: Filing status (0 Single, 1 Married filing jointly, 2 Head of household, 3 Married filing separately)
 //   - priorYearUsable: Did last year have 12 months, and was a return filed for it? (0 No, 1 Yes)
-func OwnerEstimatedTaxRequired(currentTax, priorTax, priorIncome, withheld, status, priorYearUsable int64) (int64, error) {
+//   - noPriorTax: Did you owe no tax at all for last year, a full year of 12 months in which you were a U.S. citizen or resident all the time? (also if you did not have to file) (0 No, 1 Yes)
+func OwnerEstimatedTaxRequired(currentTax, priorTax, priorIncome, withheld, status, priorYearUsable, noPriorTax int64) (int64, error) {
 	if currentTax < 0 || currentTax > 1_000_000_000_000 {
 		return 0, &RangeError{"OwnerEstimatedTaxRequired", "currentTax", currentTax, 0, 1_000_000_000_000}
 	}
@@ -3113,10 +3367,13 @@ func OwnerEstimatedTaxRequired(currentTax, priorTax, priorIncome, withheld, stat
 	if priorYearUsable < 0 || priorYearUsable > 1 {
 		return 0, &RangeError{"OwnerEstimatedTaxRequired", "priorYearUsable", priorYearUsable, 0, 1}
 	}
-	return ownerEstimatedTaxRequired(currentTax, priorTax, priorIncome, withheld, status, priorYearUsable), nil
+	if noPriorTax < 0 || noPriorTax > 1 {
+		return 0, &RangeError{"OwnerEstimatedTaxRequired", "noPriorTax", noPriorTax, 0, 1}
+	}
+	return ownerEstimatedTaxRequired(currentTax, priorTax, priorIncome, withheld, status, priorYearUsable, noPriorTax), nil
 }
 
-func ownerEstimatedTaxRequired(currentTax, priorTax, priorIncome, withheld, status, priorYearUsable int64) int64 {
+func ownerEstimatedTaxRequired(currentTax, priorTax, priorIncome, withheld, status, priorYearUsable, noPriorTax int64) int64 {
 	var highFrom int64
 	if status == 3 {
 		highFrom = estimatedHighIncomeFromMfs
@@ -3136,6 +3393,9 @@ func ownerEstimatedTaxRequired(currentTax, priorTax, priorIncome, withheld, stat
 	} else {
 		annual = fromCurrent
 	}
+	if noPriorTax == 1 {
+		return 0
+	}
 	if estimatedIndividualLeast <= currentTax-withheld {
 		return annual
 	}
@@ -3149,13 +3409,14 @@ func ownerEstimatedTaxRequired(currentTax, priorTax, priorIncome, withheld, stat
 // Law: IRC 6654(c), (d)(1)(A)
 //
 // Arguments:
-//   - currentTax: Total tax expected for this year, including self-employment tax (cents)
+//   - currentTax: Total tax expected for this year after credits, including self-employment tax (cents)
 //   - priorTax: Total tax on last year's return (cents)
 //   - priorIncome: Adjusted gross income on last year's return (cents)
 //   - withheld: Tax withheld from wages this year (cents)
 //   - status: Filing status (0 Single, 1 Married filing jointly, 2 Head of household, 3 Married filing separately)
 //   - priorYearUsable: Did last year have 12 months, and was a return filed for it? (0 No, 1 Yes)
-func OwnerEstimatedInstallment(currentTax, priorTax, priorIncome, withheld, status, priorYearUsable int64) (int64, error) {
+//   - noPriorTax: Did you owe no tax at all for last year, a full year of 12 months in which you were a U.S. citizen or resident all the time? (also if you did not have to file) (0 No, 1 Yes)
+func OwnerEstimatedInstallment(currentTax, priorTax, priorIncome, withheld, status, priorYearUsable, noPriorTax int64) (int64, error) {
 	if currentTax < 0 || currentTax > 1_000_000_000_000 {
 		return 0, &RangeError{"OwnerEstimatedInstallment", "currentTax", currentTax, 0, 1_000_000_000_000}
 	}
@@ -3174,11 +3435,14 @@ func OwnerEstimatedInstallment(currentTax, priorTax, priorIncome, withheld, stat
 	if priorYearUsable < 0 || priorYearUsable > 1 {
 		return 0, &RangeError{"OwnerEstimatedInstallment", "priorYearUsable", priorYearUsable, 0, 1}
 	}
-	return ownerEstimatedInstallment(currentTax, priorTax, priorIncome, withheld, status, priorYearUsable), nil
+	if noPriorTax < 0 || noPriorTax > 1 {
+		return 0, &RangeError{"OwnerEstimatedInstallment", "noPriorTax", noPriorTax, 0, 1}
+	}
+	return ownerEstimatedInstallment(currentTax, priorTax, priorIncome, withheld, status, priorYearUsable, noPriorTax), nil
 }
 
-func ownerEstimatedInstallment(currentTax, priorTax, priorIncome, withheld, status, priorYearUsable int64) int64 {
-	return halfUp(ownerEstimatedTaxRequired(currentTax, priorTax, priorIncome, withheld, status, priorYearUsable)*estimatedInstallmentShare, rateScale)
+func ownerEstimatedInstallment(currentTax, priorTax, priorIncome, withheld, status, priorYearUsable, noPriorTax int64) int64 {
+	return halfUp(ownerEstimatedTaxRequired(currentTax, priorTax, priorIncome, withheld, status, priorYearUsable, noPriorTax)*estimatedInstallmentShare, rateScale)
 }
 
 // IrsInterestRate computes the yearly interest rate, per 100,000, that the IRS charges on unpaid tax
@@ -3351,35 +3615,9 @@ func latePassThroughReturn(owners, monthsLate, business int64) int64 {
 	return owners * min(monthsLate, latePassThroughMaxMonths) * each
 }
 
-// InformationReturnPenalty computes the yearly penalty for information returns due in 2027 that are
-// missing, late or wrong: $60 each if fixed within 30 days, $130 if fixed by August 1, $340 after that
-// or never, with yearly caps that are lower for a business with average receipts of $5 million or
-// less. The same amounts apply a second time to the copies for the payees.
-//
-// Law: IRC 6721, 6722; Rev. Proc. 2025-32, secs. 4.57 and 4.58
-//
-// Arguments:
-//   - notFixed: Returns fixed after August 1 or never (whole number)
-//   - fixedByAugust: Returns fixed after 30 days but by August 1 (whole number)
-//   - fixedIn30Days: Returns fixed within 30 days (whole number)
-//   - smallBusiness: Were average yearly receipts of the last three years $5 million or less? (0 No, 1 Yes)
-func InformationReturnPenalty(notFixed, fixedByAugust, fixedIn30Days, smallBusiness int64) (int64, error) {
-	if notFixed < 0 || notFixed > 5_000_000 {
-		return 0, &RangeError{"InformationReturnPenalty", "notFixed", notFixed, 0, 5_000_000}
-	}
-	if fixedByAugust < 0 || fixedByAugust > 5_000_000 {
-		return 0, &RangeError{"InformationReturnPenalty", "fixedByAugust", fixedByAugust, 0, 5_000_000}
-	}
-	if fixedIn30Days < 0 || fixedIn30Days > 5_000_000 {
-		return 0, &RangeError{"InformationReturnPenalty", "fixedIn30Days", fixedIn30Days, 0, 5_000_000}
-	}
-	if smallBusiness < 0 || smallBusiness > 1 {
-		return 0, &RangeError{"InformationReturnPenalty", "smallBusiness", smallBusiness, 0, 1}
-	}
-	return informationReturnPenalty(notFixed, fixedByAugust, fixedIn30Days, smallBusiness), nil
-}
-
-func informationReturnPenalty(notFixed, fixedByAugust, fixedIn30Days, smallBusiness int64) int64 {
+// informationReturnPenaltyByCount computes the yearly penalty for given numbers of information returns
+// in the three price groups, with the cap of each group and the cap over all.
+func informationReturnPenaltyByCount(notFixed, fixedByAugust, fixedIn30Days, smallBusiness int64) int64 {
 	var capTotal int64
 	if smallBusiness == 1 {
 		capTotal = infoReturnCapSmall
@@ -3399,6 +3637,57 @@ func informationReturnPenalty(notFixed, fixedByAugust, fixedIn30Days, smallBusin
 		capEarly = infoReturnCapWithin30Days
 	}
 	return min(capTotal, notFixed*infoReturnFull+min(capAugust, fixedByAugust*infoReturnByAugust)+min(capEarly, fixedIn30Days*infoReturnWithin30Days))
+}
+
+// InformationReturnPenalty computes the yearly penalty for information returns due in 2027 that are
+// missing, late or wrong: $60 each if fixed within 30 days, $130 if fixed by August 1, $340 after that
+// or never, with yearly caps that are lower for a business with average receipts of $5 million or
+// less. A few returns are free if they were filed on time and only their content had to be corrected:
+// ten, or half a percent of all returns if that is more.
+//
+// Law: IRC 6721(a) to (d), 6722(a) to (d); 26 CFR 301.6721-1(d); Rev. Proc. 2025-32, secs. 4.57 and
+// 4.58
+//
+// Arguments:
+//   - notFixed: Returns fixed after August 1 or never (whole number)
+//   - fixedByAugust: Returns fixed after 30 days but by August 1 (whole number)
+//   - fixedIn30Days: Returns fixed within 30 days (whole number)
+//   - smallBusiness: Were average yearly receipts of the last three years $5 million or less? (0 No, 1 Yes)
+//   - contentByAugust: Of the returns fixed after 30 days but by August 1: those that were filed on time and had only wrong or missing content (whole number)
+//   - contentIn30Days: Of the returns fixed within 30 days: those that were filed on time and had only wrong or missing content (whole number)
+//   - allReturns: All information returns the business had to file in the year (whole number)
+func InformationReturnPenalty(notFixed, fixedByAugust, fixedIn30Days, smallBusiness, contentByAugust, contentIn30Days, allReturns int64) (int64, error) {
+	if notFixed < 0 || notFixed > 5_000_000 {
+		return 0, &RangeError{"InformationReturnPenalty", "notFixed", notFixed, 0, 5_000_000}
+	}
+	if fixedByAugust < 0 || fixedByAugust > 5_000_000 {
+		return 0, &RangeError{"InformationReturnPenalty", "fixedByAugust", fixedByAugust, 0, 5_000_000}
+	}
+	if fixedIn30Days < 0 || fixedIn30Days > 5_000_000 {
+		return 0, &RangeError{"InformationReturnPenalty", "fixedIn30Days", fixedIn30Days, 0, 5_000_000}
+	}
+	if smallBusiness < 0 || smallBusiness > 1 {
+		return 0, &RangeError{"InformationReturnPenalty", "smallBusiness", smallBusiness, 0, 1}
+	}
+	if contentByAugust < 0 || contentByAugust > 5_000_000 {
+		return 0, &RangeError{"InformationReturnPenalty", "contentByAugust", contentByAugust, 0, 5_000_000}
+	}
+	if contentIn30Days < 0 || contentIn30Days > 5_000_000 {
+		return 0, &RangeError{"InformationReturnPenalty", "contentIn30Days", contentIn30Days, 0, 5_000_000}
+	}
+	if allReturns < 0 || allReturns > 5_000_000 {
+		return 0, &RangeError{"InformationReturnPenalty", "allReturns", allReturns, 0, 5_000_000}
+	}
+	return informationReturnPenalty(notFixed, fixedByAugust, fixedIn30Days, smallBusiness, contentByAugust, contentIn30Days, allReturns), nil
+}
+
+func informationReturnPenalty(notFixed, fixedByAugust, fixedIn30Days, smallBusiness, contentByAugust, contentIn30Days, allReturns int64) int64 {
+	free := max(infoReturnSmallErrors, allReturns*infoReturnSmallErrorShare/rateScale)
+	contentAugust := min(contentByAugust, fixedByAugust)
+	contentEarly := min(contentIn30Days, fixedIn30Days)
+	augustFirst := min(contentAugust, free)
+	earlyFirst := min(contentEarly, free)
+	return min(informationReturnPenaltyByCount(notFixed, max(0, fixedByAugust-augustFirst), max(0, fixedIn30Days-min(contentEarly, max(0, free-augustFirst))), smallBusiness), informationReturnPenaltyByCount(notFixed, max(0, fixedByAugust-min(contentAugust, max(0, free-earlyFirst))), max(0, fixedIn30Days-earlyFirst), smallBusiness))
 }
 
 // IntentionalInformationReturnPenalty computes the penalty for one Form W-2 or 1099-NEC that was not
@@ -7687,6 +7976,9 @@ func yearAdditionalMedicareWithheld(annualWages, periods, predecessorWages int64
 //   - deductions: Form W-4 Step 4(b), deductions, per year (cents)
 //   - credits: Form W-4 Step 3, dependents and credits, per year (cents)
 //   - extra: Form W-4 Step 4(c), extra withholding each pay period (cents)
+//
+// Applies only if:
+//   - The employee has not claimed to be exempt from income tax withholding for this year (IRC 3402(n))
 func YearIncomeTaxWithheld(annualWages, periods, status, box, otherIncome, deductions, credits, extra int64) (int64, error) {
 	if annualWages < 0 || annualWages > 10_000_000_000 {
 		return 0, &RangeError{"YearIncomeTaxWithheld", "annualWages", annualWages, 0, 10_000_000_000}
@@ -7718,7 +8010,7 @@ func YearIncomeTaxWithheld(annualWages, periods, status, box, otherIncome, deduc
 func yearIncomeTaxWithheld(annualWages, periods, status, box, otherIncome, deductions, credits, extra int64) int64 {
 	var sum int64
 	for payday := range periods {
-		sum += federalIncomeTaxWithheld(payOf(annualWages, periods, payday), periods, status, box, otherIncome, deductions, credits, extra)
+		sum += federalIncomeTaxWithheld(payOf(annualWages, periods, payday), periods, status, box, otherIncome, deductions, credits, extra, 0)
 	}
 	return sum
 }
@@ -7748,7 +8040,7 @@ func AcaPaymentNoCoverageYear(fullTime, averageLastYear, months int64) (int64, e
 }
 
 func acaPaymentNoCoverageYear(fullTime, averageLastYear, months int64) int64 {
-	if acaIsLargeEmployer(averageLastYear*12, 0) == 1 {
+	if acaIsLargeEmployer(averageLastYear*12, 0, 0) == 1 {
 		return acaPaymentNoCoverage(fullTime, 0) * months
 	}
 	return 0

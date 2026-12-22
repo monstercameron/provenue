@@ -198,7 +198,7 @@ func (r *run) withholding(wages int64) int64 {
 			}
 		}
 	}
-	return r.call("FederalIncomeTaxWithheld", wages, n, r.w4(), r.yes("step2_checkbox"), other, r.opt("step4b_deductions_usd"), r.opt("step3_credits_usd"), r.opt("step4c_extra_usd"))
+	return r.call("FederalIncomeTaxWithheld", wages, n, r.w4(), r.yes("step2_checkbox"), other, r.opt("step4b_deductions_usd"), r.opt("step3_credits_usd"), r.opt("step4c_extra_usd"), 0)
 }
 
 // household handles the two open-source calculators: a household with wages and sometimes one sole proprietorship, for a whole year.
@@ -212,15 +212,15 @@ func (r *run) household() int64 {
 	}
 	se := func() int64 { return r.call("SelfEmploymentTax", profit, w) }
 	qbi := func() int64 {
-		before := r.call("OwnerTaxableIncome", w+sp+profit, se(), 0, st)
-		return r.call("QbiDeduction", r.call("QualifiedBusinessIncome", profit, se()), r.opt("business_w2_wages_usd"), 0, before, 0, st,
-			r.yes("specified_service_trade_or_business"), 1)
+		before := r.call("OwnerTaxableIncome", w+sp+profit, se(), 0, st, 0, 0, 0, 0, 0)
+		return r.call("QbiDeduction", r.call("QualifiedBusinessIncome", profit, se(), 0, 0, 0), r.opt("business_w2_wages_usd"), 0, before, 0, st,
+			r.yes("specified_service_trade_or_business"), 1, 0, 0)
 	}
 	taxable := func() int64 {
 		if profit == 0 {
-			return r.call("OwnerTaxableIncome", w+sp, 0, 0, st)
+			return r.call("OwnerTaxableIncome", w+sp, 0, 0, st, 0, 0, 0, 0, 0)
 		}
-		return r.call("OwnerTaxableIncome", w+sp+profit, se(), qbi(), st)
+		return r.call("OwnerTaxableIncome", w+sp+profit, se(), qbi(), st, 0, 0, 0, 0, 0)
 	}
 	switch r.c.Quantity {
 	case "social_security_tax_employee":
@@ -234,7 +234,7 @@ func (r *run) household() int64 {
 	case "fica_employee_plus_employer_all_earners":
 		return each("SocialSecurityEmployee", 0) + each("SocialSecurityEmployer", 0) + each("MedicareEmployee") + each("MedicareEmployer")
 	case "additional_medicare_tax_on_return":
-		return r.call("AdditionalMedicareLiability", w+sp, r.call("SelfEmploymentNetEarnings", profit), st)
+		return r.call("AdditionalMedicareLiability", w+sp, r.call("SelfEmploymentNetEarnings", profit), st, 0)
 	case "futa_tax_after_full_state_credit":
 		return each("FutaTax", 0, 0)
 	case "florida_reemployment_tax_at_initial_rate":
@@ -361,7 +361,7 @@ func (r *run) official() int64 {
 		if r.c.Year != 2026 {
 			return r.no(otherYear)
 		}
-		return r.call("SupplementalWageWithheld", r.usd("supplemental_wages_usd"), r.usd("prior_supplemental_wages_this_year_usd"))
+		return r.call("SupplementalWageWithheld", r.usd("supplemental_wages_usd"), r.usd("prior_supplemental_wages_this_year_usd"), 0, 0)
 	// Social Security and Medicare.
 	case "employee_social_security_tax":
 		return r.call("SocialSecurityEmployee", r.usd("wages_usd"), 0)
@@ -376,8 +376,7 @@ func (r *run) official() int64 {
 		if q == "additional_medicare_tax_base" { // the thresholds are fixed by statute and have not changed since 2013
 			r.expectScale = big.NewRat(9, 1000)
 		}
-		r.aside("rrta_compensation_usd") // railroad pay has its own threshold and is not added to wages; that is the point of examples 6 and 7
-		return r.call("AdditionalMedicareLiability", r.usd("medicare_wages_usd"), r.usd("self_employment_income_usd"), r.status())
+		return r.call("AdditionalMedicareLiability", r.usd("medicare_wages_usd"), r.usd("self_employment_income_usd"), r.status(), r.opt("rrta_compensation_usd"))
 	case "additional_medicare_withholding_base":
 		r.expectScale = big.NewRat(9, 1000)
 		r.aside("spouse_wages_usd") // the point of the example: an employer looks only at the wages it pays itself
@@ -420,7 +419,7 @@ func (r *run) official() int64 {
 	case "section_199a_deduction":
 		return r.qbiExample()
 	case "required_annual_payment":
-		return r.call("OwnerEstimatedTaxRequired", r.usd("expected_tax_usd"), r.usd("prior_year_tax_usd"), r.usd("prior_year_agi_usd"), 0, 0, 1)
+		return r.call("OwnerEstimatedTaxRequired", r.usd("expected_tax_usd"), r.usd("prior_year_tax_usd"), r.usd("prior_year_agi_usd"), 0, 0, 1, 0)
 	case "estimated_tax_installment":
 		if starts("cfr1-6655") {
 			return r.call("CorporateEstimatedInstallment", r.usd("expected_tax_usd"), r.usd("prior_year_tax_usd"), 1, 0, 1)
@@ -429,7 +428,7 @@ func (r *run) official() int64 {
 	case "section_163j_limitation", "disallowed_interest_carryforward":
 		paid := r.usd("business_interest_expense_usd")
 		allowed := func(paid int64) int64 {
-			return r.call("BusinessInterestAllowed", paid, r.usd("business_interest_income_usd"), r.usd("adjusted_taxable_income_usd"), r.usd("floor_plan_interest_usd"))
+			return r.call("BusinessInterestAllowed", paid, r.usd("business_interest_income_usd"), r.usd("adjusted_taxable_income_usd"), r.usd("floor_plan_interest_usd"), largeReceipts, 0)
 		}
 		if q == "section_163j_limitation" {
 			return allowed(1_000_000_00) // with more interest than any limit, the rule returns the limit
@@ -564,6 +563,9 @@ func (r *run) levy() int64 {
 	return t
 }
 
+// largeReceipts stands for a business that the interest limit covers, as every example of the regulations assumes: receipts far above the limit for small businesses.
+const largeReceipts = 100_000_000_00
+
 // qbiExample runs the examples of 26 CFR 1.199A-1. They use the income limits of 2018 to 2020, so an example counts only when its taxable income is on
 // the same side of the range in its own year and in 2026.
 func (r *run) qbiExample() int64 {
@@ -572,12 +574,9 @@ func (r *run) qbiExample() int64 {
 	if len(bs) != 1 {
 		return r.no("several businesses; the rule takes one")
 	}
-	if r.opt("reit_and_ptp_income_usd") != 0 {
-		return r.no("REIT or publicly traded partnership income; " + noRule)
-	}
 	st, ti := r.status(), r.usd("taxable_income_before_deduction_usd")
 	from := r.usd("threshold_usd")
-	now := r.call("QbiThreshold", st)
+	now := r.call("QbiThreshold", st, 0)
 	width := int64(75_000_00)
 	if st == 1 {
 		width = 150_000_00
@@ -589,5 +588,5 @@ func (r *run) qbiExample() int64 {
 	}
 	b, _ := bs[0].(map[string]any)
 	one := func(k string) int64 { return r.exact(fmt.Sprint(b[k]), 100) }
-	return r.call("QbiDeduction", one("qbi_usd"), one("w2_wages_usd"), one("ubia_usd"), ti, r.usd("net_capital_gain_usd"), st, r.yes("specified_service_business"), 0) // 0: the $400 minimum did not exist before 2026
+	return r.call("QbiDeduction", one("qbi_usd"), one("w2_wages_usd"), one("ubia_usd"), ti, r.usd("net_capital_gain_usd"), st, r.yes("specified_service_business"), 0, r.opt("reit_and_ptp_income_usd"), 0) // 0: the $400 minimum did not exist before 2026
 }

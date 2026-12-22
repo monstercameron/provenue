@@ -329,7 +329,7 @@ func (f *yearForm) peopleStep(ctx context.Context) h.Node {
 					f.addTeam(tax.PayrollYearInput{Employees: 1, Frequency: tax.Biweekly})
 				}})),
 				f.rate.node(ctx, "Your Florida reemployment tax rate", reemploymentHelp),
-				check(ctx, "We offer health coverage to at least 95% of our full-time employees", "Employers with 50 or more full-time employees can owe a payment if they do not.", f.coverage),
+				check(ctx, "We offer health coverage to at least 95% of our full-time employees, or to all but five", "Employers with 50 or more full-time employees can owe a payment if they do not.", f.coverage),
 				h.If(func(t *rx.Track) bool { return !f.coverage.Get(t) }, f.coverageNode))
 		}))
 }

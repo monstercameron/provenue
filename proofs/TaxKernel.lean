@@ -1,5 +1,6 @@
 import TaxKernel.Print
 import TaxKernel.Library
+import TaxKernel.FlatRates
 import TaxKernel.Scope
 import TaxKernel.Business.Questions
 import TaxKernel.Business.Correct

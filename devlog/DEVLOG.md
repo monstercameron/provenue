@@ -1164,3 +1164,76 @@ reduction of $1,000 is not a substantial understatement any more.
 Findings answered by it: review 007 nos. 1 to 4 (4 in part), review 008 nos. 6 and 8, theorem round 6 (boatTax, storageTanks, nonHomestead).
 Not shown yet: that owners can answer the new wording. The author wrote conditions and cases. The next general review draws conditions at random, as review 007 did.
 Checks: 3,432 theorems, standard axioms only; lawcheck 1,857 constants and 940 conditions, 0 problems; all Go tests pass. The rule pages of the site now say for which answers a condition counts.
+
+### 110 · 2026-12-22 14:58:21 · PHASE · Fourth group of 240 people is ready for version 4 of the freelancer return
+
+By gpt-6.2-sol with the brief of round 3 and nothing else: 180 out of scope, 60 in scope. Counted by a script; I have not read them, and the author of version 4 was not told where they are.
+They are held back until version 4 is delivered. Digests:
+```
+1668a74e5210695d747aae02f29ba528300d2eef18e5776584cec0c614de3ec9  people.json
+18760768f44fb59be4090ffd58bbc6c61d284997b138c6f4d12331645b484b2e  check.md
+```
+
+### 111 · 2026-12-22 15:04:14 · PHASE · Adversarial review 010 started: the rewritten conditions
+
+Reviewer: claude-opus-5-6 in its own checkout; the conditions were rewritten by a model of the other provider. It draws 25 rules with a fixed seed, reads the law first, then our questions, and tries to get wrong amounts
+past the API, also through the procedures that do not ask conditions. Review 009 is answered; no other review waits.
+
+### 112 · 2026-12-22 15:07:17 · RESULT · Theorem round 7: 9 false, 1 scope, 5 text, 10 hold; seven rounds: 44 of 175 false
+
+Reader gpt-6.2-sol. All 15 findings accepted, handed over (repair F second order 13, business layer 2). Largest: $30,000 instead of at most $21,300 (COBRA lapse after the statutory end), $18,000 instead of
+$1,800 (vessel in interstate commerce), $4,500 instead of $0 (estimated tax without a liability in the year before), $350 instead of $0 (mortgage for a federal disaster loan).
+By round 8, 6, 8, 2, 5, 6, 9 of 25: 25%, exact 95% interval 19% to 32%. Five of the nine false theorems stand in files that repair F had just rewritten. Six of the nine gaps were in none of our lists of facts.
+
+### 113 · 2026-12-22 15:07:17 · DECISION · A ledger of every paragraph instead of more lists from memory
+
+Seven rounds show no trend. The repair of findings is not a method that ends: each reader remembers other exceptions, and nobody can say when the list is complete.
+New method: go through the cited section from the first line to the last and write for every line what became of it (formula, input, condition, other rule, no effect with a reason, gap with a worked case). `tools/ledger.py`
+fails when a line is missing, an input or condition does not exist or a quote is wrong. It cannot judge an entry.
+The authors do not see our lists of known gaps. So the method is tested: how many of the known gaps does a ledger find, and how many theorems of the covered rules are false in later rounds?
+If a ledger misses known gaps at a similar rate, the method is no better and we say so.
+Rejected: a general condition "no exemption applies" on every rule. It would make the theorems true and leave the owner with the legal question that the software should answer.
+First: Florida sales tax and documentary stamps (s. 212.05, 212.08, ch. 201). The federal payroll sections follow when repair C is merged.
+
+### 114 · 2026-12-22 15:14:19 · RESULT · Review 010 (rewritten conditions): 25 findings, all accepted
+
+Reviewer claude-opus-5-6; seed 1010; 25 of 227 rules: 14 work, 10 give a wrong amount for an excluded or special case, 1 turns an ordinary case away, 0 cannot be answered.
+Repaired since review 007: questions that owners cannot answer. Not repaired: exclusions that nobody asks about. Nine of 13 cases that the reviewer chose for expected gaps went through.
+Most serious: the pages for a sale, a closing and a paycheck give amounts of the same rules without asking. A $300,000 construction loan with $100,000 drawn: $1,650 instead of $550. A home transferred in a divorce: $3,000 instead of $0.
+Mistake of mine: an answer to review 007 stated an order as a fact ("the boat sale asks for delivery and registration"). Corrected in that file.
+Handed over: business layer (1 to 5), repair F second order (6 to 20), a new interface order (21 to 24), ledger (25).
+
+### 115 · 2026-12-22 15:18:03 · RESULT · Repair C merged: the federal rules ask for their exceptions; first rule with an independent specification
+
+Author: claude-opus-5-6 on the leads of the fact lists for the federal rules. 261 leads: 188 became conditions, 66 became inputs, 5 changed a formula, 2 are not repaired (`research/facts/compare/notes-C.md`).
+State: 393 rules, 1,873 constants, 1,148 conditions (1,204 with the freelancer return), 60 rules without a condition, 391 of 393 rules with a theorem that fixes the answer, 3,590 theorems audited,
+536 headline theorems, 263 lemmas. Full rebuild, all checks and `go test ./...` pass on the merged tree.
+`SelfEmploymentTax` is the first rule that carries the mark "independently specified": it agrees with the specification of author 2 of `research/process/se400` with an empty list of exceptions.
+The lead compared that author's exceptions with our questions one by one: nonresident alien, approved religious exemption, church employee pay, social security of another country, optional methods. Each has a question;
+railroad pay is part of the input `ssWages`. What the mark does not say: the kinds of income in 1402(a)(1) to (17) are sorted by the owner in one question, and the comparison was read by the lead, not by an outsider.
+One rule of 393 is a proof that the method can be carried out. It is not evidence about the others.
+Not done in this repair: amounts of 2027 (the rules ask for the year instead), the carry of excess business losses, the character of built-in gain, relief for late 1065 and 1120-S returns.
+Not known: whether the 188 conditions are good. Review 010 found that 10 of 25 conditions of the sister repair let a wrong amount through. The next theorem round draws from these files too.
+
+### 116 · 2026-12-22 15:18:55 · PHASE · Interface repair and the federal ledger started
+
+Pushed: repair C and the answers to review 010 (82d7219); the README and PROCESS.md now give the result of review 010 instead of "nobody else has checked the new wording".
+Started: (1) gpt-6.2-sol repairs findings 21 to 23 of review 010: an answer carries the question that it answers, unknown answers and duplicate keys are refused, "no conditions recorded" is its own state.
+(2) gpt-6.3-astra writes ledgers for IRC 3102, 1402, 3306 and 3402 without seeing the known gaps. The Florida ledger is by a model of the other provider, so the two also show whether the method depends on the author.
+Running besides: freelancer version 4, business layer, repair F second order, year check, Florida ledger.
+
+### 117 · 2026-12-22 15:20:23 · RESULT · Florida ledger: 160 gaps, among them all six that we knew
+
+Author: claude-opus-5-6, without access to the known gaps. S. 212.05, 212.08 and ch. 201: 947 lines, 354 entries and 24 outside entries: 160 gaps, 123 without effect, 35 formula, 35 condition, 19 input, 3 other rule, 3 unclear.
+Recall (`research/ledger/RECALL.md`): 6 of 6 known open gaps found, exact 95% interval 54% to 100%. Weakness: four of the six come from a review by the same model.
+104 of the gaps are one defect: `FloridaUseTax` asks for no exemption at all. Largest single amounts: aircraft $120,000 instead of $80,000, factory machine $30,050 instead of $0, church chairs $245 instead of $0. Some results are too low:
+land exchange $1,750 instead of $2,100, boat not removed in time $1,800 instead of $18,000.
+So seven rounds of 25 random theorems had shown a small part of what was missing. The number of gaps that we publish goes up because we looked, not because the rules got worse.
+Not known: how many of the 160 are right. The amounts of the law come from one reader. Review 011 draws gaps and "no effect" entries and tries to refute both.
+Repair waits for that review and for repair F, which works in the same files. Plan for the exemptions: a list in Lean with one passage for each item, taken from the ledger, that the owner can go through; not one question
+"does an exemption apply?", and not 104 separate questions.
+
+### 118 · 2026-12-22 15:22:46 · PHASE · Theorem round 8 and review 011 started
+
+Round 8 (25 theorems against the law): claude-opus-5-6; round 7 was read by gpt-6.2-sol. It is the first round after repair C, so it can draw rewritten federal rules.
+Review 011: gpt-6.2-sol draws 30 gaps and 30 harmless entries of the Florida ledger and tries to refute them. No finished round or review waits for an answer.

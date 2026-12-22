@@ -47,9 +47,9 @@ def Own.ssWithheld (annual periods earlier : Int) : Int :=
 def Own.medicareWithheld (annual periods : Int) : Int := Spec.total (fun i => FederalPayroll.Own.medicare (Own.pay annual periods i)) periods.toNat
 def Own.additionalWithheld (annual periods earlier : Int) : Int :=
   Spec.total (fun i => FederalPayroll.Own.additionalMedicare (Own.pay annual periods i) (Own.paid annual periods i + earlier)) periods.toNat
-/-- IRC 3402(a)(1): withheld by "every employer making payment of wages", on each payment. -/
+/-- IRC 3402(a)(1): withheld by "every employer making payment of wages", on each payment. The employee has not claimed to be exempt. -/
 def Own.incomeTaxWithheld (annual periods status box otherIncome deductions credits extra : Int) : Int :=
-  Spec.total (fun i => FederalWithholding.Own.withholding (Own.pay annual periods i) periods status box otherIncome deductions credits extra) periods.toNat
+  Spec.total (fun i => FederalWithholding.Own.withholding (Own.pay annual periods i) periods status box otherIncome deductions credits extra 0) periods.toNat
 
 /-- IRC 4980H(a): a payment for each month in which a full-time employee "has been certified to the employer"; (c)(2)(A): only for an employer with "an average of at least 50 full-time employees" in "the preceding calendar year". -/
 def Own.noCoverageYear (fullTime averageLastYear months : Int) : Int := if averageLastYear ≥ 50 then months * FederalIncome.Own.noCoverage fullTime 0 else 0
@@ -126,13 +126,13 @@ theorem yearAdditional_fixed : Fixes yearAdditional Own.additionalWithheld := fi
   rw [show additionalMedicare.run [payOf.run [a, n, i], paidBefore.run [a, n, i] + b] = _ from
     FederalPayroll.additionalMedicare_fixed.at _ p1 (Int.le_trans p2 hA) _ (Int.add_nonneg p3 hb) (Int.le_trans (Int.add_le_add (Int.le_trans p4 hA) hB) (by decide)), pay_same ha hn h0 h1, paid_same ha hn h0 (Int.le_of_lt h1)]
 theorem yearIncomeTax_fixed : Fixes yearIncomeTax Own.incomeTaxWithheld := fixes fun a ha hA n hn hN s s0 s1 b b0 b1 o o0 o1 d d0 d1 c c0 c1 e e0 e1 => by
-  show sumTo (fun i => federalWithholding.run [payOf.run [a, n, i], n, s, b, o, d, c, e]) n.toNat = _
+  show sumTo (fun i => federalWithholding.run [payOf.run [a, n, i], n, s, b, o, d, c, e, 0]) n.toNat = _
   refine total_same _ fun i hi => ?_
   have h0 : (0 : Int) ≤ i := by omega
   have h1 : (i : Int) < n := by omega
   obtain ⟨p1, p2, _, _⟩ := in_range ha hn h0 h1
-  rw [show federalWithholding.run [payOf.run [a, n, i], n, s, b, o, d, c, e] = _ from
-    FederalWithholding.withholding_fixed.at _ p1 (Int.le_trans p2 hA) n hn hN s s0 s1 b b0 b1 o o0 o1 d d0 d1 c c0 c1 e e0 e1, pay_same ha hn h0 h1]
+  rw [show federalWithholding.run [payOf.run [a, n, i], n, s, b, o, d, c, e, 0] = _ from
+    FederalWithholding.withholding_fixed.at _ p1 (Int.le_trans p2 hA) n hn hN s s0 s1 b b0 b1 o o0 o1 d d0 d1 c c0 c1 e e0 e1 0 (by decide) (by decide), pay_same ha hn h0 h1]
 
 theorem acaYear_fixed : Fixes acaYear Own.noCoverageYear := by
   inputs n average months keeping aleTest acaNoOffer

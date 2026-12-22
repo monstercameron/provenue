@@ -370,6 +370,9 @@ const wholeYear = 1_000_000
 // The example belongs to no group and has a full tax year.
 const noGroup, fullYear = 0, 0
 
+// The Florida tax of a year is deducted from the federal income of the same year.
+const sameYear = 0
+
 // incomeTax is one of the two income taxes: the tax on the year so far, the size of one estimated payment, and the two debts that are left.
 type incomeTax struct {
 	// year is the tax on the profit so far, instalment the fourth estimated payment, and estimates all four together.
@@ -382,9 +385,9 @@ func (c *Company) incomeTaxes(profit Money) [2]incomeTax {
 	d, last := &c.desk, int64(c.Facts.IncomeLastYear)
 	december := iso(start(2))
 	year := "This year's profit up to the last finished month"
-	fed := d.ask(year, "corporate_order", "FederalCorporateTaxAfterFlorida", int64(profit), wholeYear)
+	fed := d.ask(year, "corporate_order", "FederalCorporateTaxAfterFlorida", int64(profit), wholeYear, noGroup, fullYear, 0, sameYear, 0)
 	fl := d.ask(year, "corporateTax_correct", "FloridaCorporateIncomeTax", int64(profit), wholeYear, noGroup, fullYear, 0)
-	fedLast := d.ask("Last year's income", "corporate_order", "FederalCorporateTaxAfterFlorida", last, wholeYear)
+	fedLast := d.ask("Last year's income", "corporate_order", "FederalCorporateTaxAfterFlorida", last, wholeYear, noGroup, fullYear, 0, sameYear, 0)
 	flLast := d.ask("Last year's income", "corporateTax_correct", "FloridaCorporateIncomeTax", last, wholeYear, noGroup, fullYear, 0)
 	// The plan takes last year's figures only, and it is proved that its payments are enough whatever this year brings. Last year was the best of three.
 	plan, err := tax.ComputeEstimates(tax.EstimateInput{FederalTaxLastYear: fedLast.Money(), FloridaIncomeLastYear: Money(last), LastYearCounts: true, LargestIncome: Money(last)})

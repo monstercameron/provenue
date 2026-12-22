@@ -166,7 +166,7 @@ type YearInput struct {
 	Expenses Money `json:"expenses"`
 	// Payroll lists groups of employees with equal pay. For an S corporation include the owner's own salary.
 	Payroll []PayrollYearInput `json:"payroll"`
-	// OffersCoverage says that the employer offers health coverage to at least 95% of its full-time employees.
+	// OffersCoverage says that the employer offers health coverage to at least 95% of its full-time employees, or to all but five of them.
 	OffersCoverage bool `json:"offersCoverage"`
 	// The next three decide the payment for not offering coverage. Nil means "not stated": then no payment is included and the assumptions say so.
 	// SubsidyMonths is the number of months without an offer in which the Marketplace certified to the employer that a full-time employee had a subsidized plan.

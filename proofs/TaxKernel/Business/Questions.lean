@@ -143,7 +143,7 @@ def closingQuestions : List Question :=
    { id := "priceWrong", group := "The price", question := "Does the price you entered leave out something that the seller gets, such as a thing given in exchange or a debt that the buyer takes over? Is it only a token price from the deed? Or, at a foreclosure sale, is it not the winning bid?"
      refusal := "Correct the price first: money, debts and the market value of what is given in exchange all count. At a foreclosure sale the winning bid alone counts."
      cite := "Fla. Admin. Code 12B-4.012", source := "florida/rules/12B-4.012.txt", quote := "consideration is equal to the fair market value of the real property interest being transferred"
-     covers := ["based solely on the amount of the highest and best bid"] },
+     covers := ["based solely on the amount of the highest and best bid", "liability assumed by the transferee"] },
    { id := "exemptDeed", group := "The property", question := "Is it the home of a married couple that one gives to the other, or that a divorce divides? Or does a nature conservation organization give the land to the state or a local government?"
      refusal := "Florida does not tax some of these deeds. This calculator does not check which."
      cite := "s. 201.02(6), (7), Fla. Stat. (2026)", source := fs201, quote := "only consideration for the transfer or conveyance is the amount of a mortgage or other lien"
@@ -163,6 +163,9 @@ def closingQuestions : List Question :=
      refusal := "The stamp tax on notes is not due on these. Enter 0 for the separate note."
      cite := "ss. 201.08(2)(b), 201.09(1), Fla. Stat. (2026)", source := fs201, quote := "credit card, charge card, or debit card shall be exempt"
      covers := ["credit card, charge card, or debit card shall be exempt",
-       "only extends or continues the identical contractual obligations of the original promissory note"] }]
+       "only extends or continues the identical contractual obligations of the original promissory note"] },
+   { id := "lessWithheld", group := "The seller", question := "Do you have a letter from the IRS that allows you to withhold less from the foreign seller, or a signed notice from the seller that the gain is not taxed now?"
+     refusal := "Then the amount to withhold is the one in the letter, or perhaps none. This calculator has only the ordinary 10% or 15% of the price."
+     cite := "IRC 1445(b)(4), (c)(1); 26 CFR 1.1445-2(d)(2)", source := "federal/usc/sections/s1445.txt", quote := "as the transferor’s maximum tax liability" }]
 
 end TaxKernel.Business

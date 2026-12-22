@@ -85,8 +85,8 @@ func (p PaycheckPlan) Run() (*PaycheckAnswer, error) {
 	}
 	var incomeTax int64
 	if claimsExempt == 0 {
-		incomeTax = federalIncomeTaxWithheld(incomeTaxWages, periods, status, box, otherIncome, deductions, credits, extra)
-		a.tax(1, incomeTax, incomeTaxWages, incomeTaxWages, periods, status, box, otherIncome, deductions, credits, extra)
+		incomeTax = federalIncomeTaxWithheld(incomeTaxWages, periods, status, box, otherIncome, deductions, credits, extra, 0)
+		a.tax(1, incomeTax, incomeTaxWages, incomeTaxWages, periods, status, box, otherIncome, deductions, credits, extra, 0)
 	}
 	var socialSecurity int64 = socialSecurityEmployee(wages, ytdWages)
 	a.tax(2, socialSecurity, wages, wages, ytdWages)
@@ -717,6 +717,10 @@ const ClosingOldLoanNotStated = 2
 // refuses it if a tax depends on the answer.
 const ClosingOldNoteNotStated = 2
 
+// ClosingLessWithheldNotStated is the value of ClosingPlan.LessWithheld when the user did not say. The
+// plan refuses it if a tax depends on the answer.
+const ClosingLessWithheldNotStated = 2
+
 // ClosingPlan holds the inputs of the plan for the taxes when real property in Miami-Dade County
 // changes hands, with or without a loan.
 type ClosingPlan struct {
@@ -733,6 +737,7 @@ type ClosingPlan struct {
 	FutureAdvances     int64 // Does the loan amount include money that the lender will pay out only later?: 0 No, 1 Yes, 2 Not stated
 	OldLoan            int64 // Is it a loan that was already on the property and that the buyer takes over, or that only moves from one lender to another?: 0 No, 1 Yes, 2 Not stated
 	OldNote            int64 // Does the separate note only renew an older note without new money, or is it the slip of a payment by card?: 0 No, 1 Yes, 2 Not stated
+	LessWithheld       int64 // Do you have a letter from the IRS that allows you to withhold less from the foreign seller, or a signed notice from the seller that the gain is not taxed now?: 0 No, 1 Yes, 2 Not stated
 }
 
 // ClosingAnswer holds the named results of ClosingPlan.
@@ -757,6 +762,7 @@ func (p ClosingPlan) Run() (*ClosingAnswer, error) {
 	futureAdvances := p.FutureAdvances
 	oldLoan := p.OldLoan
 	oldNote := p.OldNote
+	lessWithheld := p.LessWithheld
 	if price < 0 || price > 1_000_000_000_000 {
 		return nil, &RangeError{"Closing", "price", price, 0, 1_000_000_000_000}
 	}
@@ -795,6 +801,9 @@ func (p ClosingPlan) Run() (*ClosingAnswer, error) {
 	}
 	if oldNote < 0 || oldNote > 2 {
 		return nil, &RangeError{"Closing", "oldNote", oldNote, 0, 2}
+	}
+	if lessWithheld < 0 || lessWithheld > 2 {
+		return nil, &RangeError{"Closing", "lessWithheld", lessWithheld, 0, 2}
 	}
 	a := Answer{plan: closingSteps}
 	var askElsewhere int64 = elsewhere
@@ -837,36 +846,43 @@ func (p ClosingPlan) Run() (*ClosingAnswer, error) {
 			return nil, &RangeError{"Closing", "askOldNote", askOldNote, 0, 0}
 		}
 	}
+	var askLessWithheld int64
+	if foreignSeller == 1 {
+		askLessWithheld = lessWithheld
+		if askLessWithheld < 0 || askLessWithheld > 0 {
+			return nil, &RangeError{"Closing", "askLessWithheld", askLessWithheld, 0, 0}
+		}
+	}
 	var deedTax int64 = miamiDadeDeedStateTax(price)
-	a.tax(7, deedTax, price, price)
+	a.tax(8, deedTax, price, price)
 	var deedSurtax int64
 	if singleFamily == 0 {
 		deedSurtax = miamiDadeDeedSurtax(price)
-		a.tax(8, deedSurtax, price, price)
+		a.tax(9, deedSurtax, price, price)
 	}
 	var mortgageTax int64
 	if mortgage != 0 {
 		mortgageTax = floridaMortgageStampTax(mortgage, 0)
-		a.tax(9, mortgageTax, mortgage, mortgage, 0)
+		a.tax(10, mortgageTax, mortgage, mortgage, 0)
 	}
 	var intangibleTax int64
 	if mortgage != 0 {
 		intangibleTax = floridaIntangibleTax(mortgage, 0, mortgage, 0)
-		a.tax(10, intangibleTax, mortgage, mortgage, 0, mortgage, 0)
+		a.tax(11, intangibleTax, mortgage, mortgage, 0, mortgage, 0)
 	}
 	var noteTax int64
 	if unsecuredNote != 0 {
 		noteTax = floridaNoteStampTax(unsecuredNote)
-		a.tax(11, noteTax, unsecuredNote, unsecuredNote)
+		a.tax(12, noteTax, unsecuredNote, unsecuredNote)
 	}
 	var sellerTax int64
 	if foreignSeller == 1 {
 		sellerTax = foreignSellerWithholding(price, buyerWillLiveThere)
-		a.tax(12, sellerTax, price, price, buyerWillLiveThere)
+		a.tax(13, sellerTax, price, price, buyerWillLiveThere)
 	}
 	var total int64 = deedTax + deedSurtax + mortgageTax + intangibleTax + noteTax
 	var withheld int64 = sellerTax
-	a.Values = []int64{price, mortgage, singleFamily, foreignSeller, buyerWillLiveThere, unsecuredNote, elsewhere, priceWrong, exemptDeed, leasedLand, futureAdvances, oldLoan, oldNote, askElsewhere, askPriceWrong, askExemptDeed, askLeasedLand, askFutureAdvances, askOldLoan, askOldNote, deedTax, deedSurtax, mortgageTax, intangibleTax, noteTax, sellerTax, total, withheld}
+	a.Values = []int64{price, mortgage, singleFamily, foreignSeller, buyerWillLiveThere, unsecuredNote, elsewhere, priceWrong, exemptDeed, leasedLand, futureAdvances, oldLoan, oldNote, lessWithheld, askElsewhere, askPriceWrong, askExemptDeed, askLeasedLand, askFutureAdvances, askOldLoan, askOldNote, askLessWithheld, deedTax, deedSurtax, mortgageTax, intangibleTax, noteTax, sellerTax, total, withheld}
 	return &ClosingAnswer{a, total, withheld}, nil
 }
 
@@ -878,6 +894,7 @@ var closingSteps = []planStep{
 	{ID: "askFutureAdvances", Shown: "hidden", Period: "document"},
 	{ID: "askOldLoan", Shown: "hidden", Period: "document"},
 	{ID: "askOldNote", Shown: "hidden", Period: "document"},
+	{ID: "askLessWithheld", Shown: "hidden", Period: "document"},
 	{ID: "deedTax", Shown: "tax", Label: "State stamp tax on the deed", Government: "florida", PaidBy: "business", Form: "Form DR-219", Due: "When the document is recorded", Period: "document", Rule: "MiamiDadeDeedStateTax", Settles: "document", PeriodLaw: "s. 201.02(1)(a), Fla. Stat. (2026)"},
 	{ID: "deedSurtax", Shown: "tax", Label: "County surtax on the deed", Government: "miami-dade", PaidBy: "business", Form: "Form DR-219", Due: "When the document is recorded", Period: "document", Rule: "MiamiDadeDeedSurtax", Settles: "document", PeriodLaw: "s. 201.02(1)(a), Fla. Stat. (2026)"},
 	{ID: "mortgageTax", Shown: "tax", Label: "Stamp tax on the mortgage", Government: "florida", PaidBy: "business", Form: "None; the county clerk collects it", Due: "When the document is recorded", Period: "document", Rule: "FloridaMortgageStampTax", Settles: "document", PeriodLaw: "s. 201.08(1)(b), Fla. Stat. (2026)"},
@@ -1315,7 +1332,7 @@ type BusinessYearPlan struct {
 	Revenue             int64 // All income of the year, without sales taxes collected
 	Expenses            int64 // Deductible costs other than wages and the taxes computed here
 	Rate                int64 // Assigned tax rate per 100,000: 2700 (2.7%) for a new employer, otherwise from the yearly rate notice (0.1% to 5.4%, or 6.4% with a short-time compensation plan)
-	OffersCoverage      int64 // Does the employer offer health coverage to at least 95% of its full-time employees?: 0 No, 1 Yes
+	OffersCoverage      int64 // Does the employer offer health coverage to at least 95% of its full-time employees, or to all but five of them?: 0 No, 1 Yes
 	TaxableGoods        int64 // The year's taxable sales of goods and services
 	RoomSales           int64 // The year's taxable room sales
 	FoodSales           int64 // The year's taxable sales of food and drink
@@ -2108,8 +2125,8 @@ func (p BusinessYearPlan) Run() (*BusinessYearAnswer, error) {
 	}
 	var federalCorporate int64
 	if entity == 2 {
-		federalCorporate = federalCorporateTaxAfterFlorida(profit, fraction)
-		a.tax(76, federalCorporate, profit, profit, fraction)
+		federalCorporate = federalCorporateTaxAfterFlorida(profit, fraction, 0, 0, 0, 0, 0)
+		a.tax(76, federalCorporate, profit, profit, fraction, 0, 0, 0, 0, 0)
 	}
 	var lessFederal int64
 	if entity == 2 {
@@ -2158,8 +2175,8 @@ func (p BusinessYearPlan) Run() (*BusinessYearAnswer, error) {
 	}
 	var ownAdditionalMedicare int64
 	if entity <= 1 {
-		ownAdditionalMedicare = additionalMedicareLiability(ownerWages, netEarnings, ownerStatus)
-		a.tax(86, ownAdditionalMedicare, ownerWages, ownerWages, netEarnings, ownerStatus)
+		ownAdditionalMedicare = additionalMedicareLiability(ownerWages, netEarnings, ownerStatus, 0)
+		a.tax(86, ownAdditionalMedicare, ownerWages, ownerWages, netEarnings, ownerStatus, 0)
 	}
 	var lessSelfEmployment int64
 	if entity == 0 {
@@ -2190,12 +2207,12 @@ func (p BusinessYearPlan) Run() (*BusinessYearAnswer, error) {
 	}
 	var beforeDeduction int64
 	if entity <= 1 {
-		beforeDeduction = ownerTaxableIncome(ownerIncome, ownSelfEmployment, 0, ownerStatus)
+		beforeDeduction = ownerTaxableIncome(ownerIncome, ownSelfEmployment, 0, ownerStatus, 0, 0, 0, 0, 0)
 		a.income(92, beforeDeduction)
 	}
 	var qualifiedSole int64
 	if entity == 0 {
-		qualifiedSole = qualifiedBusinessIncome(profit, ownSelfEmployment)
+		qualifiedSole = qualifiedBusinessIncome(profit, ownSelfEmployment, 0, 0, 0)
 	}
 	var qualifiedShare int64
 	if entity == 1 {
@@ -2204,8 +2221,8 @@ func (p BusinessYearPlan) Run() (*BusinessYearAnswer, error) {
 	var qualified int64
 	if entity <= 1 {
 		qualified = qualifiedSole + qualifiedShare
-		if qualified < 0 || qualified > 25_000_000_000 {
-			return nil, &RangeError{"BusinessYear", "qualified", qualified, 0, 25_000_000_000}
+		if qualified < -25_000_000_000 || qualified > 25_000_000_000 {
+			return nil, &RangeError{"BusinessYear", "qualified", qualified, -25_000_000_000, 25_000_000_000}
 		}
 	}
 	var wagesPaid int64
@@ -2217,7 +2234,7 @@ func (p BusinessYearPlan) Run() (*BusinessYearAnswer, error) {
 	}
 	var businessDeduction int64
 	if entity <= 1 {
-		businessDeduction = qbiDeduction(qualified, wagesPaid, 0, beforeDeduction, 0, ownerStatus, serviceBusiness, 1)
+		businessDeduction = qbiDeduction(qualified, wagesPaid, 0, beforeDeduction, 0, ownerStatus, serviceBusiness, 1, 0, 0)
 	}
 	var lessDeduction int64
 	if entity <= 1 {
@@ -2226,12 +2243,12 @@ func (p BusinessYearPlan) Run() (*BusinessYearAnswer, error) {
 	}
 	var ownerTaxable int64
 	if entity <= 1 {
-		ownerTaxable = ownerTaxableIncome(ownerIncome, ownSelfEmployment, businessDeduction, ownerStatus)
+		ownerTaxable = ownerTaxableIncome(ownerIncome, ownSelfEmployment, businessDeduction, ownerStatus, 0, 0, 0, 0, 0)
 		a.income(99, ownerTaxable)
 	}
 	var taxableWithout int64
 	if entity <= 1 {
-		taxableWithout = ownerTaxableIncome(ownerOtherIncome, 0, 0, ownerStatus)
+		taxableWithout = ownerTaxableIncome(ownerOtherIncome, 0, 0, ownerStatus, 0, 0, 0, 0, 0)
 	}
 	var taxWithout int64
 	if entity <= 1 {
@@ -3330,7 +3347,7 @@ func (p FreelancerReturnPlan) Run() (*FreelancerReturnAnswer, error) {
 	if creditPossible < 0 || creditPossible > 0 {
 		return nil, &RangeError{"FreelancerReturn", "creditPossible", creditPossible, 0, 0}
 	}
-	var standardAmount int64 = standardDeduction(0)
+	var standardAmount int64 = standardDeduction(0, 0, 0, 0, 0)
 	a.income(73, standardAmount)
 	var taxableBefore int64 = max(0, adjustedIncome-standardAmount)
 	a.income(74, taxableBefore)

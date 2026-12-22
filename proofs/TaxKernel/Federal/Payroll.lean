@@ -97,11 +97,15 @@ def supplemental : Rule :=
   { fn := "SupplementalWageWithheld", title := "Flat-rate withholding on supplemental wages", jur := "federal", cat := "payroll"
     records := ["fed-withholding-supplemental-wages"], cite := "26 CFR 31.3402(g)-1(a); IRS Pub. 15 (2026), sec. 7"
     doc := "federal income tax withheld from a bonus or other supplemental payment under the flat-rate method: 22%, and 37% on the part above $1 million for the year."
-    inputs := [amt "payment" "This supplemental payment" 10000000000, amt "ytdSupplemental" "Supplemental wages already paid to this employee this year"]
+    inputs := [amt "payment" "This supplemental payment" 10000000000, amt "ytdSupplemental" "Supplemental wages already paid to this employee this year",
+      ⟨"exempt", "choice:No,Yes", 0, 1, "Did the employee claim on this year's Form W-4 to be exempt from income tax withholding? It stops the 22% but not the 37%"⟩,
+      ⟨"highRateOnAll", "choice:No,Yes", 0, 1, "If this payment passes $1 million for the year: does the employer withhold 37% on all of it, as it may?"⟩]
     body :=
       .letE "under" (.min (v 0) (.max 0 (suppHighFrom - v 1))) <|
       .letE "over" (.min (v 0) (.max 0 (v 0 + v 1 - suppHighFrom))) <|
-      halfUp.app [v 2 * suppRate + v 3 * suppHighRate, rateScale] }
+      .letE "lowRate" (.ifEq (v 2) 1 0 suppRate) <|
+      .letE "rateUnder" (.ifEq (v 3) 1 (.ifLe 1 (v 5) suppHighRate (v 6)) (v 6)) <|
+      halfUp.app [v 4 * v 7 + v 5 * suppHighRate, rateScale] }
 def backup : Rule :=
   { fn := "BackupWithholding", title := "Backup withholding", jur := "federal", cat := "withholding"
     records := ["fed-backup-withholding"], cite := "IRC 3406(a)(1)"
@@ -119,15 +123,15 @@ def seNet : Rule :=
       .ifLe (seFloor * (rateScale * 2)) (v 1) (halfUp.app [v 1, rateScale * 2]) 0 }
 def seSs : Rule :=
   { fn := "SelfEmploymentSocialSecurity", title := "Self-employment tax, Social Security part", jur := "federal", cat := "income"
-    records := ["fed-self-employment-tax"], cite := "IRC 1401(a), 1402(b)(1)"
-    doc := "the 12.4% part of self-employment tax, on net earnings up to the wage base less wages that already bore Social Security tax."
-    inputs := [amt "netEarnings" "Net earnings from self-employment", amt "ssWages" "Social Security wages received as an employee this year"]
-    body := cappedBody ssWageBase seSsRate }
+    records := ["fed-self-employment-tax"], cite := "IRC 1401(a), 1402(b)(1), (2)"
+    doc := "the 12.4% part of self-employment tax, on net earnings up to the wage base less wages that already bore Social Security tax. Zero if net earnings are under $400."
+    inputs := [amt "netEarnings" "Net earnings from self-employment", amt "ssWages" "Social Security wages and railroad pay under tier 1 received as an employee this year"]
+    body := .ifLe seFloor (v 0) (cappedBody ssWageBase seSsRate) 0 }
 def seMed : Rule :=
   { fn := "SelfEmploymentMedicare", title := "Self-employment tax, Medicare part", jur := "federal", cat := "income"
-    records := ["fed-self-employment-tax"], cite := "IRC 1401(b)(1)"
-    doc := "the 2.9% part of self-employment tax, on all net earnings."
-    inputs := [amt "netEarnings" "Net earnings from self-employment"], body := atRate (v 0) seMedRate }
+    records := ["fed-self-employment-tax"], cite := "IRC 1401(b)(1), 1402(b)(2)"
+    doc := "the 2.9% part of self-employment tax, on all net earnings. Zero if they are under $400."
+    inputs := [amt "netEarnings" "Net earnings from self-employment"], body := .ifLe seFloor (v 0) (atRate (v 0) seMedRate) 0 }
 
 /-! ## What the law says, as formulas -/
 
@@ -148,16 +152,19 @@ theorem ssEmployee_correct (w y : Int) (hw : 0 ≤ w) :
   show Nearest ((min w (max 0 (18450000 - y)) * 6200 + 100000 / 2) / 100000) _ _
   unfold Nearest below; omega
 
-/-- **Social Security: the employer pays exactly what the employee pays.**
+/-- **Social Security: on one paycheck the employer's share is computed as the same amount as the employee's.**
 Law: IRC 3101(a) and 3111(a), both 6.2 percent on the same wages.
-Says: the two rules return the same amount for every paycheck.
-Why: Form 941 line 5a reports the combined 12.4%; a mismatch between the halves is a common reconciliation error. -/
+Says: the two rules return the same amount for every single paycheck.
+Why: a difference between the two rates or the two wage bases would be a mistake in one of the rules.
+Limits: it says nothing about a quarter. The amounts withheld are rounded on each paycheck, and the employer's tax is settled on Form 941 from the wages of the whole quarter, so the two sums can differ by cents. Line 7 of Form 941
+(fractions of cents) is there for that difference. The theorem `estimates_listed` calls the employer amount of a paycheck an estimate for the same reason. -/
 theorem ss_shares_equal (w y : Int) : ssEmployer.run [w, y] = ssEmployee.run [w, y] := rfl
 
-/-- **Medicare: the employer pays exactly what the employee pays (before Additional Medicare Tax).**
+/-- **Medicare: on one paycheck the employer's share is computed as the same amount as the employee's, before Additional Medicare Tax.**
 Law: IRC 3101(b)(1) and 3111(b), both 1.45 percent.
-Says: the two rules agree for every paycheck.
-Why: same reconciliation purpose as for Social Security. -/
+Says: the two rules agree for every single paycheck.
+Why: as for Social Security, a difference would be a mistake in one of the rules.
+Limits: sums over a quarter can differ by cents, which line 7 of Form 941 (fractions of cents) takes up. -/
 theorem medicare_shares_equal (w : Int) : medicareEmployer.run [w] = medicareEmployee.run [w] := rfl
 
 /-- **Medicare: 1.45% of all wages, to the nearest cent.**
@@ -172,7 +179,7 @@ theorem medicare_correct (w : Int) : Nearest (medicareEmployee.run [w]) (w * 145
 Law: IRC 3101(b)(2) "0.9 percent of wages"; 3102(f)(1) the employer withholds on wages "in excess of $200,000", ignoring filing status and the spouse's wages.
 Says: the amount withheld is 0.9% of the increase in "year-to-date pay above $200,000" caused by this paycheck, to the nearest cent.
 Why: as for Social Security, the crossing paycheck is the hard case.
-Limits: this is what the employer withholds. The employee's own liability depends on filing status and is settled on Form 8959. -/
+Limits: this is what the employer withholds. The employee's own liability depends on filing status and is settled on Form 8959. Tax on tips is withheld only as far as the employer holds money of the employee (3102(c)(1)); that is a condition of the rule. -/
 theorem additionalMedicare_correct (w y : Int) (hw : 0 ≤ w) :
     Nearest (additionalMedicare.run [w, y]) ((above 20000000 (y + w) - above 20000000 y) * 900) 100000 := by
   show Nearest ((min w (max 0 (w + y - 20000000)) * 900 + 100000 / 2) / 100000) _ _
@@ -200,19 +207,38 @@ theorem futa_max (w y : Int) (hw : 0 ≤ w) (hy : 0 ≤ y) :
   omega
 
 /-- **Supplemental wages: 22% below $1 million for the year, 37% above.**
-Law: 26 CFR 31.3402(g)-1(a)(2) and (7); Pub. 15 (2026), section 7.
-Says: withholding is 22% of the part of this payment that keeps the year at or below $1 million plus 37% of the part above, rounded once to the nearest cent.
-Why: the payment that crosses $1 million must be split; applying 37% to all of it, or 22% to all of it, is the usual mistake. -/
-theorem supplemental_correct (p y : Int) (hp : 0 ≤ p) :
-    Nearest (supplemental.run [p, y])
-      ((below 100000000 (y + p) - below 100000000 y) * 22000 + (above 100000000 (y + p) - above 100000000 y) * 37000) 100000 := by
-  show Nearest ((min p (max 0 (100000000 - y)) * 22000 + min p (max 0 (p + y - 100000000)) * 37000 + 100000 / 2) / 100000) _ _
-  unfold Nearest below above; omega
+Law: 26 CFR 31.3402(g)-1(a)(2), (4)(iv) and (7); Pub. 15 (2026), section 7. The flat 22% is figured "without regard to any entries on the Form W-4 other than the entry claiming exempt status". For the payment that passes
+$1 million, "an employer may subject the entire amount of such supplemental wage payment" to the 37%.
+Says: withholding is 22% of the part of this payment that keeps the year at or below $1 million, or nothing on that part for an exempt employee, plus 37% of the part above, rounded once to the nearest cent.
+If the payment passes $1 million and the employer chooses so, it is 37% of the whole payment.
+Why: the payment that crosses $1 million must be split unless the employer chooses otherwise; applying 22% to all of it is the usual mistake.
+Limits: the flat rate is allowed only under the conditions listed with the rule; otherwise the payment is added to regular wages. -/
+theorem supplemental_correct (p y x h : Int) (hp : 0 ≤ p) :
+    Nearest (supplemental.run [p, y, x, h])
+      (if h = 1 ∧ 100000000 < y + p then p * 37000 else
+        (below 100000000 (y + p) - below 100000000 y) * (if x = 1 then 0 else 22000) + (above 100000000 (y + p) - above 100000000 y) * 37000) 100000 := by
+  have r : supplemental.run [p, y, x, h] = (min p (max 0 (100000000 - y)) * (if h = 1 then (if 1 ≤ min p (max 0 (p + y - 100000000)) then 37000 else if x = 1 then 0 else 22000) else if x = 1 then 0 else 22000) +
+    min p (max 0 (p + y - 100000000)) * 37000 + 100000 / 2) / 100000 := rfl
+  rw [r]
+  by_cases p0 : p = 0
+  · subst p0; unfold Nearest below above; repeat' split
+    all_goals omega
+  · unfold Nearest below above; repeat' split
+    all_goals omega
+
+/-- **A $300,000 bonus after $900,000: three answers.**
+Law: as above.
+Says: of the bonus, $100,000 is still under $1 million for the year and $200,000 is above it. Normally $96,000 is withheld (22% and 37%), for an exempt employee $74,000, and $111,000 if the employer takes 37% of the whole bonus.
+Why: small enough to check by hand, and each answer the employer gives changes the amount. -/
+theorem supplemental_example : supplemental.run [30000000, 90000000, 0, 0] = 9600000 ∧ supplemental.run [30000000, 90000000, 1, 0] = 7400000 ∧
+    supplemental.run [30000000, 90000000, 0, 1] = 11100000 ∧ supplemental.run [1000000, 0, 1, 1] = 0 := by decide +kernel
 
 /-- **Backup withholding: 24% to the nearest cent.**
 Law: IRC 3406(a)(1): the fourth lowest rate under section 1(c), stated as 24% in Pub. 15 (2026).
 Says: exactly that.
-Why: correctness statement. -/
+Why: correctness statement.
+Limits: whether anything must be withheld is decided by the conditions of the rule: a missing or wrong taxpayer number, a payment that must be reported, a payee that is not exempt, and no payee who has applied for a number and still has time to
+give it (26 CFR 31.3406(g)-3). -/
 theorem backup_correct (p : Int) : Nearest (backup.run [p]) (p * 24000) 100000 := by
   show Nearest ((p * 24000 + 100000 / 2) / 100000) _ _
   unfold Nearest; omega
@@ -290,7 +316,7 @@ shall not be disregarded in the computation of taxes."
 Says: the result is profit times (1 - 15.3%/2) to the nearest cent, or zero when the exact product, before rounding, is below $400.
 Why: 92.35% never appears in the statute. Deriving it from the two rates in section 1401 proves the Schedule SE factor instead of copying it. The proof also fixes where the $400 test
 applies: after the 92.35% step and before rounding. An earlier version of this rule tested the rounded amount; the control group's independent reading exposed it (see the devlog).
-Limits: optional methods, church employee income and farm income are not covered. -/
+Limits: optional methods and church employee income are not covered. -/
 theorem seNet_correct (p : Int) :
     ∃ n, Nearest n (p * 9235) 10000 ∧ seNet.run [p] = if p * 9235 < 40000 * 10000 then 0 else n := by
   refine ⟨(p * 184700 + 100000) / 200000, ?_, ?_⟩
@@ -304,41 +330,55 @@ Why: a concrete consequence that can be checked by hand.
 Limits: a filer who enters $400.00 on Schedule SE line 4c would pay $61.20 on a profit of $433.13; the statute does not require it. -/
 theorem se_floor_edge : seNet.run [43313] = 0 ∧ halfUp.run [43313 * 9235, 10000] = 40000 ∧ seNet.run [43314] = 40000 := by decide +kernel
 
-/-- **Social Security part of self-employment tax: wages use up the base first.**
-Law: IRC 1401(a) 12.4 percent; 1402(b)(1) limits self-employment income to the wage base "minus the amount of the wages paid to such individual".
-Says: the tax is 12.4% of the part of net earnings that fits under $184,500 after counting wages, to the nearest cent.
-Why: owners who also hold a job are the case most often computed wrong. -/
-theorem seSs_correct (n w : Int) (hn : 0 ≤ n) :
-    Nearest (seSs.run [n, w]) ((below 18450000 (w + n) - below 18450000 w) * 12400) 100000 := by
-  show Nearest ((min n (max 0 (18450000 - w)) * 12400 + 100000 / 2) / 100000) _ _
-  unfold Nearest below; omega
+/-- **Social Security part of self-employment tax for 2026: wages use up the base first, and nothing is owed on less than $400.**
+Law: IRC 1401(a) 12.4 percent; 1402(b)(1) limits self-employment income to the wage base "minus the amount of the wages paid to such individual"; 1402(b)(2) leaves out net earnings that "are less than $400".
+Says: for net earnings of $400 or more, the tax is 12.4% of the part of net earnings that fits under $184,500 after counting wages, to the nearest cent; below $400 it is zero.
+Why: owners who also hold a job are the case most often computed wrong.
+Limits: $184,500 is the base for tax years that begin in 2026, which is a condition of the rule; for 2027 the Social Security Administration has announced $192,300. An earlier version charged $12.40 on earnings of $100; the second check
+of theorems against the law found that. -/
+theorem seSs_correct (n w : Int) :
+    (40000 ≤ n → Nearest (seSs.run [n, w]) ((below 18450000 (w + n) - below 18450000 w) * 12400) 100000) ∧ (n < 40000 → seSs.run [n, w] = 0) := by
+  have r : seSs.run [n, w] = if 40000 ≤ n then (min n (max 0 (18450000 - w)) * 12400 + 100000 / 2) / 100000 else 0 := rfl
+  rw [r]; unfold Nearest below
+  constructor <;> intro h
+  · rw [ite_eq_left h]; omega
+  · rw [ite_eq_right (by omega)]
 
-/-- **Medicare part of self-employment tax: 2.9% of all net earnings.**
-Law: IRC 1401(b)(1).
+/-- **Medicare part of self-employment tax: 2.9% of all net earnings, and nothing on less than $400.**
+Law: IRC 1401(b)(1), 1402(b)(2).
 Says: exactly that, to the nearest cent.
 Why: correctness statement. -/
-theorem seMed_correct (n : Int) : Nearest (seMed.run [n]) (n * 2900) 100000 := by
-  show Nearest ((n * 2900 + 100000 / 2) / 100000) _ _
-  unfold Nearest; omega
+theorem seMed_correct (n : Int) : (40000 ≤ n → Nearest (seMed.run [n]) (n * 2900) 100000) ∧ (n < 40000 → seMed.run [n] = 0) := by
+  have r : seMed.run [n] = if 40000 ≤ n then (n * 2900 + 100000 / 2) / 100000 else 0 := rfl
+  rw [r]; unfold Nearest
+  constructor <;> intro h
+  · rw [ite_eq_left h]; omega
+  · rw [ite_eq_right (by omega)]
+
+/-- **Net earnings of $100 bear neither part of the tax; $400 bear both.**
+Law: IRC 1402(b)(2).
+Says: on $100 both parts are zero. On $400 they are $49.60 and $11.60.
+Why: the first version of these two rules tested the $400 only when it computed net earnings, so a user who entered $100 of net earnings got $12.40 and $2.90. -/
+theorem se_parts_floor : seSs.run [10000, 0] = 0 ∧ seMed.run [10000] = 0 ∧ seSs.run [40000, 0] = 4960 ∧ seMed.run [40000] = 1160 := by decide +kernel
 
 /-- **A self-employed person pays both halves of FICA.**
 Law: IRC 1401 compared with 3101 and 3111.
-Says: on the same base, the 12.4% and 2.9% taxes equal the employee and employer shares added together, to within one cent.
-Why: ties two separate chapters of the Code together; a wrong rate in either would break it. -/
-theorem se_equals_both_halves (n y : Int) (hn : 0 ≤ n) :
+Says: on the same base of $400 or more, the 12.4% and 2.9% taxes equal the employee and employer shares added together, to within one cent.
+Why: ties two separate chapters of the Code together; a wrong rate in either would break it.
+Limits: below $400 a self-employed person owes nothing, while an employee and an employer do. -/
+theorem se_equals_both_halves (n y : Int) (hn : 40000 ≤ n) :
     let both := ssEmployee.run [n, y] + ssEmployer.run [n, y]
     seSs.run [n, y] - 1 ≤ both ∧ both ≤ seSs.run [n, y] + 1 ∧
     seMed.run [n] - 1 ≤ medicareEmployee.run [n] + medicareEmployer.run [n] ∧
     medicareEmployee.run [n] + medicareEmployer.run [n] ≤ seMed.run [n] + 1 := by
-  show _ ∧ _ ∧ (n * 2900 + 100000 / 2) / 100000 - 1 ≤ (n * 1450 + 100000 / 2) / 100000 + (n * 1450 + 100000 / 2) / 100000 ∧ _
-  have a := ssEmployee_correct n y hn
-  have b := seSs_correct n y hn
-  rw [ss_shares_equal]
+  have a := ssEmployee_correct n y (by omega)
+  have b := (seSs_correct n y).1 hn
   have c := medicare_correct n
-  have d := seMed_correct n
+  have d := (seMed_correct n).1 hn
   have e : medicareEmployer.run [n] = medicareEmployee.run [n] := rfl
+  show _ ∧ _ ∧ _ ∧ _
+  rw [ss_shares_equal, e]
   unfold Nearest at a b c d
-  rw [e]
   omega
 
 def payrollRules : List Rule :=

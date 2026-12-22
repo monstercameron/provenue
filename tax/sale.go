@@ -44,7 +44,7 @@ func ComputeClosing(in ClosingInput) (Closing, error) {
 	var a *kernel.ClosingAnswer
 	asked, err := ask(ClosingQuestions(), in.Answers, map[string]*int64{
 		"elsewhere": &p.Elsewhere, "priceWrong": &p.PriceWrong, "exemptDeed": &p.ExemptDeed, "leasedLand": &p.LeasedLand, "futureAdvances": &p.FutureAdvances,
-		"oldLoan": &p.OldLoan, "oldNote": &p.OldNote,
+		"oldLoan": &p.OldLoan, "oldNote": &p.OldNote, "lessWithheld": &p.LessWithheld,
 	}, func() (err error) { a, err = p.Run(); return err })
 	if err != nil {
 		return Closing{}, err
