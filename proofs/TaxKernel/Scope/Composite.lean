@@ -1,0 +1,63 @@
+import TaxKernel.Common
+import TaxKernel.Scope.FederalPayroll
+import TaxKernel.Scope.FederalWithholding
+import TaxKernel.Scope.FederalIncome
+/-! Conditions of the rules in `Composite.lean` that came out of the comparison with the blind lists of facts. See `Scope.lean`. -/
+namespace TaxKernel.Scope
+open TaxKernel
+
+private def flIncome (text cite quote : String) : Condition := ⟨text, cite ++ ", Fla. Stat. (2026)", "florida/statutes/txt/ch220.txt", quote⟩
+private def flTpp (text quote : String) : Condition := ⟨text, "s. 196.183, Fla. Stat. (2026)", "florida/statutes/txt/ch196.txt", quote⟩
+
+/-! ### A paycheck -/
+private def paycheckForm : Condition :=
+  ⟨"The answers are those of a Form W-4 of 2020 or later, or of an IRS letter; for an employee hired since 2020 who gave no form, they are single and nothing else",
+    "IRS Pub. 15-T (2026)", p15tRaw, "A new employee who fails to furnish a Form W-4 will be treated as if they had checked the box for Single or Married filing separately in Step 1(c)"⟩
+private def paycheckRegular : Condition :=
+  ⟨"The payment is regular pay for one pay period, not a bonus taxed at the flat 22% or 37%", "IRS Pub. 15 (2026), sec. 7", "federal/pubs/p15-2026.txt", "Withhold a flat 22%"⟩
+private def paycheck : List Condition := [withholdingYear, paycheckForm, withholdingAlien, paycheckRegular, coveredWork, collectableTips]
+
+/-! ### A corporation's year -/
+private def corporateYear : List Condition :=
+  [⟨"The corporation itself owes the Florida tax, and it deducts the tax of a year when that tax is paid, or accrued under its method of accounting", "26 CFR 1.461-4(g)(6); IRC 164(a)", "federal/cfr/t26/part1.txt",
+     "economic performance occurs as the tax is paid to the governmental authority that imposed the tax"⟩,
+   flIncome "Income is federal taxable income before any deduction for state income tax, and Florida asks for no other adjustment, such as for depreciation" "s. 220.13(1)"
+     "any tax upon or measured by income, excluding taxes based on gross receipts or revenues",
+   flIncome "All income is business income shared among states by the one fraction entered; no nonbusiness income belongs to one state alone" "ss. 220.12, 220.16" "plus nonbusiness income allocated to this state pursuant to s. 220.16, less the exemption",
+   flIncome "The corporation does business or has income in Florida" "s. 220.11(1)" "privilege of conducting business, earning or receiving income in this state",
+   flIncome "The tax year has twelve months, and no related company uses part of the $50,000 Florida exemption" "s. 220.14(2), (4)" "prorated on the basis of the number of days in such year to 365",
+   flIncome "The corporation does not owe the federal alternative minimum tax" "s. 220.11(4)" "shall be the greater of the tax determined under subsection (2)"]
+
+def composite : List (String × List Condition) :=
+  [("PaycheckTaxesWithheld", paycheck),
+   ("NetPay", paycheck),
+   ("EmployerPayrollTaxes",
+    [coveredWork,
+     ircIf "The employer owes federal unemployment tax: it paid wages of $1,500 or more in some quarter of this or last year, or had an employee in 20 different weeks, and the work is not exempt" "3306" "3306(a), (c)"
+       "during any calendar quarter in the calendar year or the preceding calendar year paid wages of $1,500 or more",
+     ⟨"The employer owes Florida reemployment tax on this work, as it does in the same cases, and has not chosen to pay back benefits instead", "s. 443.1215(1)(a), Fla. Stat. (2026)", "florida/statutes/txt/ch443.txt",
+       "In a calendar quarter during the current or preceding calendar year paid wages of at least $1,500 for service in employment"⟩,
+     ⟨"Florida tax is due on these same wages and is paid in full and on time, so that the full credit is allowed. Tax paid late earns only 90% of the credit", "IRS Pub. 15 (2026), sec. 14; IRC 3302(a)(3)", "federal/pubs/p15-2026.txt",
+       "if you paid your state unemployment taxes in full"⟩,
+     ⟨"Florida owes the federal government no repayment of unemployment advances this year; its wage limit of $7,000 would change", "s. 443.1217(2)(a), Fla. Stat. (2026)", "florida/statutes/txt/ch443.txt",
+       "wage base exemption adjustment authorized by this subparagraph shall be suspended"⟩]),
+   ("FederalCorporateTaxAfterFlorida", corporateYear),
+   ("CorporateIncomeTaxesCombined",
+    corporateYear ++ [⟨"The corporation uses no credits; they are subtracted after this result", "Instructions for Form F-1120, line 12", "florida/pubs/f1120n.txt", "Enter the total credits against the tax from Schedule V"⟩]),
+   ("SelfEmploymentTax", selfEmployedYear),
+   ("OwnerTaxableIncome",
+    [taxYear2026,
+     ircIf "The owner takes the standard deduction and does not itemize" "63" "63(b)" "individual who does not elect to itemize",
+     ircIf "The owner is not a nonresident alien, and the return covers a full year" "63" "63(c)(6)(B), (C)"
+       "(B) a nonresident alien individual, (C) an individual making a return under section 443(a)(1) for a period of less than 12 months on account of a change in his annual accounting period"]),
+   ("QualifiedBusinessIncome",
+    [ircIf "The profit comes from a business in the United States (Puerto Rico counts if all its income is taxed on this return) and is counted in this year's taxable income" "199A" "199A(c)(3)(A), (f)(1)(C)"
+       "effectively connected with the conduct of a trade or business within the United States"]),
+   ("FloridaTangibleTaxableValue",
+    [flTpp "The return (Form DR-405) is filed on time, or the property appraiser needs no return this year because the last one stayed within the exemption" "does not apply in any year a taxpayer fails to timely file a return that is not waived",
+     flTpp "The value covers one site where the owner does business. Machines placed at many sites, and railroad property, get one exemption for the whole county"
+       "Owners of freestanding property placed at multiple sites, other than sites where the owner transacts business, must file a single return",
+     ⟨"The property is equipment used in a business, not a mobile home, which is taxed as land or by its license plate", "s. 193.075, Fla. Stat. (2026)", "florida/statutes/txt/ch193.txt",
+       "A mobile home that is not taxed as real property shall have a current license plate properly affixed"⟩])]
+
+end TaxKernel.Scope
