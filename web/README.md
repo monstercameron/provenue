@@ -35,6 +35,11 @@ not work, and it logs a warning. Built files are not committed.
 | `/rules` | Every rule in the kernel, with a search field |
 | `/rules/{name}` | One rule: a calculator made from its description, the words of the law, what is proved and what is not |
 
+A rule page submits answers by the question IDs in the [API](../api/README.md).
+It asks the questions that apply to the selected inputs. The form says when
+the rule has no recorded conditions. A successful result on a rule with
+conditions says that all applicable recorded conditions were satisfied.
+
 "Why this number?" is beside every tax. It asks the kernel again with the same arguments and shows the arguments, the result, the law and the theorems. If
 the program in the browser has not started, it is an ordinary link to the page of the rule.
 

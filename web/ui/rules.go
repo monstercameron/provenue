@@ -188,7 +188,11 @@ func rulePage(ctx context.Context, _ *router.Context, data rx.Read[ruleData]) h.
 			if a.Problem != nil {
 				return problemNode(ctx, a.Problem)
 			}
-			return h.Div(stack, resultHeading(c.heading, "Result: "+formatResult(a.Out.Unit, a.Out.Value)), argsNode(r, a.In.Args, a.Out))
+			items := []h.Item{stack, resultHeading(c.heading, "Result: "+formatResult(a.Out.Unit, a.Out.Value))}
+			if a.Out.ConditionStatus == api.ConditionsSatisfied {
+				items = append(items, h.P(para, h.T(a.Out.Notice)))
+			}
+			return h.Div(append(items, argsNode(r, a.In.Args, a.Out))...)
 		}))
 	})
 	return page(r.Title, govTitle(r.Jurisdiction)+": "+ruleDoc(r), back,
