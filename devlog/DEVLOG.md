@@ -584,3 +584,7 @@ Checksums: `bench/update2027/frozen.sha256`.
 `bench/mutation/lean.py -j 7 -max 120` over 20 files: 1,712 planted, 103 did not compile, 6 accepted without a visible difference, 68 rejected without a visible difference, 1,535 visible, all rejected. The first run missed 17 of 1,323.
 
 The theorems added since then were written because of those 17, so the second run only shows that the repairs work. A run with faults that appear in neither result file has been started (`-unseen`). That one can be compared with the first run.
+
+### 055 · 2026-12-22 11:41:38 · PROBLEM · CI failed: the lead ran the Go tests but not go vet
+
+`bench/hard20/eval/main.go`: "bufio.Scanner in is used in Scan loop without final check of in.Err()". Fixed. CI run 51111870500 failed for this reason only. `make test` runs both; the lead had called `go test` directly to leave out unfinished packages of another agent.

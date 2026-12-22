@@ -34,4 +34,7 @@ func main() {
 			fmt.Fprintln(out, v)
 		}
 	}
+	if err := in.Err(); err != nil {
+		panic(err)
+	}
 }
