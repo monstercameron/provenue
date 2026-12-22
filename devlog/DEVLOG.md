@@ -564,3 +564,23 @@ Report and answers: `research/reviews/002-design-and-claims.md`. The strongest p
 Order, versions and the subjects of the invented act were drawn by lot. The first draw was unbalanced and was replaced under a rule (`draw.py`, 10 draws).
 
 Rejected alternative: a separate project per participant so that they do not read AGENTS.md. The harness refuses it. All participants read AGENTS.md, which is listed as a weakness.
+
+### 053 · 2026-12-22 11:41:01 · RESULT · Judges of the law-change experiment agree on every point before the first run
+
+Four programs, written separately by `gpt-6.3-astra` and `claude-sonnet-5-6`, exact fractions, official documents (or the invented act) only.
+
+`python3 bench/update2027/score/points.py real|act`: 18 functions, 3,500,001 points per task. Differences between the judges: 0 for 2027, 0 for 2026, 0 for the act. Both found the same five functions that change for 2027.
+
+Untouched 2026 code is wrong on 5 of 18 functions (real) and 6 of 18 (act). This is the score of doing nothing.
+
+The act's text had one sentence with two possible readings, reported by the second judge and repaired by the author without changing a result. The lead has not read the act.
+
+Both conventional versions charged the ACA payment to employers with 31 to 49 employees. The text they were written from did not mention the limit of 50, the new `SPEC.md` does. Corrected before the start in both.
+
+Checksums: `bench/update2027/frozen.sha256`.
+
+### 054 · 2026-12-22 11:41:01 · RESULT · Planted faults after the repairs: 0 of 1,535 visible ones missed. This is not a new measurement
+
+`bench/mutation/lean.py -j 7 -max 120` over 20 files: 1,712 planted, 103 did not compile, 6 accepted without a visible difference, 68 rejected without a visible difference, 1,535 visible, all rejected. The first run missed 17 of 1,323.
+
+The theorems added since then were written because of those 17, so the second run only shows that the repairs work. A run with faults that appear in neither result file has been started (`-unseen`). That one can be compared with the first run.

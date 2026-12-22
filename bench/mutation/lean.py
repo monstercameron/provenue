@@ -176,11 +176,14 @@ def main():
     ap.add_argument("-resume", action="store_true", help="keep the files already in the result")
     ap.add_argument("-points", type=int, default=600)
     ap.add_argument("-max", type=int, default=0, help="at most this many mutants per file (0: all)")
+    ap.add_argument("-unseen", nargs="*", default=[], help="result files; leave out the faults that are in them")
     ap.add_argument("-o", default=str(ROOT / "bench/mutation/lean.json"))
     args = ap.parse_args()
     POINTS = args.points
     env = subprocess.run(["mise", "x", "--", "lake", "env"], cwd=PROOFS, capture_output=True, text=True).stdout
     ENV = dict(os.environ) | dict(l.split("=", 1) for l in env.splitlines() if "=" in l)
+    key = lambda m: (m["file"], m["rule"], m["op"], m["from"], m["to"])
+    seen = {key(m) for f in args.unseen for m in json.loads(pathlib.Path(f).read_text())}
     files = sorted(PROOFS.glob("TaxKernel/*/*.lean")) + [PROOFS / "TaxKernel/Composite.lean"]
     everything = json.loads(pathlib.Path(args.o).read_text()) if args.resume and pathlib.Path(args.o).exists() else []
     finished = {m["file"] for m in everything}
@@ -191,6 +194,9 @@ def main():
         t0 = time.time()
         src, decls, muts = mutants(path)
         muts = [m for m in muts if args.op in (None, m["op"])]
+        muts = [m for m in muts if key(m) not in seen]
+        if not muts:
+            continue
         if args.max and len(muts) > args.max:
             muts = sorted(random.Random(1).sample(muts, args.max), key=lambda x: x["a"])
         rules = rule_list(src)
