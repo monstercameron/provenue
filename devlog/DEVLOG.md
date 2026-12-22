@@ -617,3 +617,7 @@ Started now:
 Rejected: an `assumes` text field on each rule, which the lead had ordered half an hour earlier. A sentence in a description is what failed.
 
 Not possible for agents: the review by a tax professional. The package for it is ready in `research/professional-review/`.
+
+### 058 · 2026-12-22 11:52:00 · RESULT · GitHub Pages site merged
+
+`make site` writes 374 pages (4.9 MB, no Wasm) in about one second; built by a sub-agent from 11:25 to 11:51 (`research/notes-site.md`). A page for the report is kept free and fills itself when `docs/REPORT.md` exists. The home page leads with the measured cost and with review 003. The tests fail when a page states a number that the results no longer support. They cannot notice a new finding: a person has to reread the home page.
