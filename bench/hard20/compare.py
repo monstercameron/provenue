@@ -69,7 +69,8 @@ READINGS = {
 }
 
 # Inputs that a rule got after the task was written, with the value that gives the question of the task.
-LATER = {"WineProducerCredit": [0], "FloridaApportionmentFraction": [0, 0, 0], "FloridaPropertyInstallment": [0], "MiamiDadeUtilityTaxFuelOil": [0]}
+LATER = {"WineProducerCredit": [0], "FloridaApportionmentFraction": [0, 0, 0], "FloridaPropertyInstallment": [0], "MiamiDadeUtilityTaxFuelOil": [0],
+         "SmallEmployerHealthCredit": [0, 10**12, 10**12]}  # 2026, and limits by state help and payroll tax that do not bind
 
 rnd = random.Random(20261222)
 rows, lines = [], []
@@ -104,6 +105,11 @@ for n, s in stats.items():
         print(f"      differences left if read as '{READINGS[n][0]}': {s.get('differ_under_other_reading', 0)}")
     for e in s["examples"]:
         print("     ", e)
+for n, s in stats.items():
+    s["compared"] = s["points"] - s["refused"] - s["outside"]
+none = [n for n, s in stats.items() if s["compared"] == 0]
+if none:
+    sys.exit(f"nothing was compared for {none}: the rule has other inputs now, see LATER")
 # The property tax: the reference returns every levy except the schools', the kernel rule only the county's. Compare the matching sum of three kernel rules.
 pts = [(rnd.randrange(10 ** rnd.randint(1, 12)), rnd.randrange(38)) for _ in range(N)]
 ask = "\n".join(f"PropertyTaxCounty2025 {v} {a}\nPropertyTaxCity2025 {v} {a}\nPropertyTaxRegional2025 {v}" for v, a in pts)

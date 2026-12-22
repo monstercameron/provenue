@@ -38,7 +38,7 @@ func (s *Site) chain() h.Node {
 		{"research", "Notes", "One record for each tax: rate, trigger, rounding, exceptions.", "No machine check. Someone has to read the law correctly here.", "through"},
 		{"proofs", "Rule and proof", "Each number with its quote, the rule in Lean, and statements about the rule.", "Lean checks every proof, for all allowed inputs.", "stopped"},
 		{"kernel", "Go code", "Printed from the proved rule. Nobody types a tax formula in Go.", "A test reads the printed code back and compares it with the rule.", "stopped"},
-		{"tax", "Business year", "Chooses which rules apply to a paycheck, a sale or a year, and adds up.", "Ordinary tests. No proof covers this step.", "partly"},
+		{"tax", "Business year", "Chooses which rules apply to a paycheck, a sale or a year, and adds up. Six plans in Lean decide it; ordinary code reads the request and shows the lines.", "Lean checks the plans. Ordinary tests check the code around them.", "partly"},
 		{"web", "Page", "Shows the amount, the words of the law and what is proved.", "", ""},
 	}
 	items := []h.Item{cls("chain")}
