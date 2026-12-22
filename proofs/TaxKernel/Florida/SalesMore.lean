@@ -189,6 +189,12 @@ def salesLate : AtLeast :=
     records := ["fl-sales-late-penalty"], cite := stat26 "s. 212.12(2)(a)"
     doc := "the single penalty for filing or paying a sales tax return late when the return shows the tax: 10% of the tax, at least $50, even if no tax is due. Interest is separate."
     input := amt "tax" "Tax shown on the late return, or paid late", rate := latePenaltyRate, least := latePenaltyLeast }
+-- History selects the mandatory settlement questions under s. 213.21(10).
+def lateSalesPenalty : Rule :=
+  { salesLate.rule with inputs := salesLate.rule.inputs ++ [
+      choice "history" "Sales and tourist tax returns in the preceding 12 months. Count late payments and late, incomplete or inaccurate returns."
+        ["Monthly or quarterly with none", "Monthly with one", "Monthly with two or more", "Quarterly with one or more", "Other filing frequency"]] }
+
 def salesHidden : Late :=
   { fn := "FloridaUndisclosedSalesTaxPenalty", title := "Sales tax: penalty for tax not disclosed on the return", jur := "florida"
     records := ["fl-sales-late-penalty"], cite := stat26 "s. 212.12(2)(b)"
@@ -198,10 +204,11 @@ def salesHidden : Late :=
 /-- **A late sales tax return costs $50 or 10%, whichever is more; the $50 governs up to $500.04 of tax.**
 Law: s. 212.12(2)(a): "10 percent"; "may not be less than $50"; "only one penalty".
 Says: the penalty is the larger of $50 and the nearest cent to 10% of the tax, and it is exactly $50 when the tax is $500.04 or less.
-Why: the minimum applies to a return that shows no tax. A dormant business that forgets twelve monthly returns owes $600 in penalties on zero tax.
-Limits: before any reduction by the Department, which is a condition of the rule. -/
-theorem salesLate_edge (x : Int) : (∃ t, Nearest t (x * 10000) 100000 ∧ salesLate.rule.run [x] = max 5000 t) ∧
-    (salesLate.rule.run [x] = 5000 ↔ x ≤ 50004) ∧ salesLate.rule.run [0] = 5000 := by
+Why: the minimum can apply even when a late return shows no tax.
+Limits: after excluding mandatory settlements under s. 213.21(10) and any other reduction.
+Covers: FloridaSalesTaxLatePenalty -/
+theorem salesLate_edge (x history : Int) : (∃ t, Nearest t (x * 10000) 100000 ∧ lateSalesPenalty.run [x, history] = max 5000 t) ∧
+    (lateSalesPenalty.run [x, history] = 5000 ↔ x ≤ 50004) ∧ lateSalesPenalty.run [0, history] = 5000 := by
   obtain ⟨t, h1, h2, _⟩ := salesLate.correct x
   refine ⟨⟨t, h1, h2⟩, ?_, rfl⟩
   show max 5000 ((x * 10000 + 100000 / 2) / 100000) = 5000 ↔ _
@@ -211,12 +218,12 @@ theorem salesLate_edge (x : Int) : (∃ t, Nearest t (x * 10000) 100000 ∧ sale
 Law: s. 212.12(2)(a) and (b).
 Says: for undisclosed tax the penalty reaches its 50% ceiling in the fifth 30-day period and stays there; for tax of $500 or more shown on a return it stays at 10% however late it is.
 Why: the two paragraphs are often merged. The month count matters only for tax that the return did not show. -/
-theorem salesHidden_edge (x n : Int) (hx : 0 ≤ x) (hn : 5 ≤ n) :
-    Nearest (salesHidden.rule.run [x, n]) (x * 50000) 100000 ∧ salesHidden.rule.run [x, 1] ≤ salesLate.rule.run [x] ∧ salesHidden.rule.run [x, 1] ≤ salesHidden.rule.run [x, n] := by
+theorem salesHidden_edge (x n history : Int) (hx : 0 ≤ x) (hn : 5 ≤ n) :
+    Nearest (salesHidden.rule.run [x, n]) (x * 50000) 100000 ∧ salesHidden.rule.run [x, 1] ≤ lateSalesPenalty.run [x, history] ∧ salesHidden.rule.run [x, 1] ≤ salesHidden.rule.run [x, n] := by
   have e (n : Int) : salesHidden.rule.run [x, n] = (x * min (n * 10000) 50000 + 100000 / 2) / 100000 := rfl
   have h1 : min (n * 10000) 50000 = (50000 : Int) := by omega
   have h2 : min (1 * 10000) 50000 = (10000 : Int) := by decide
-  have f : salesLate.rule.run [x] = max 5000 ((x * 10000 + 100000 / 2) / 100000) := rfl
+  have f : lateSalesPenalty.run [x, history] = max 5000 ((x * 10000 + 100000 / 2) / 100000) := rfl
   refine ⟨?_, ?_, ?_⟩
   · rw [e, h1]; exact halfUp_nearest (x * 50000) 100000 (by decide)
   · rw [e, h2, f]; omega
@@ -485,7 +492,7 @@ def boatRepairCap : Param := ⟨"flBoatRepairCap", 6000000, "cents", "$60,000", 
 def boatTax : Rule :=
   { fn := "FloridaBoatTax", title := "Sales tax on a boat or a boat repair", jur := "florida", cat := "sales"
     records := ["fl-sales-boats"], cite := "ss. 212.05(5), 212.05(1)(a), 212.054(2)(b)1., Fla. Stat. (2026)"
-    doc := "sales or use tax on one boat with no credit for prior sales or use tax paid elsewhere, or on one boat repair, with the county surtax on the first $5,000. The total is limited to $18,000 for a sale or use and to $60,000 for a repair."
+    doc := "sales or use tax on one boat without carrier mileage proration or credit for prior sales or use tax paid elsewhere, or on one boat repair, with the county surtax on the first $5,000. The total is limited to $18,000 for a sale or use and to $60,000 for a repair."
     inputs := [amt "price" "Price of the boat (with a trailer on the same invoice) or of the repair", surtaxInput, choice "kind" "Sale or use of a boat, or repair" ["Sale or use", "Repair"]]
     body := .letE "limit" (.ifEq (v 2) 0 boatSaleCap boatRepairCap) <| .min (salesTax.app [v 0, v 1, 1]) (v 3) }
 
@@ -502,9 +509,9 @@ theorem boatTax_correct (p q r k : Int) (hr : 0 ≤ r) (h : p ≤ q) :
   refine ⟨⟨salesTax.run [p, r, 1], salesTax_correct p r 1, rfl⟩, ?_⟩
   rw [boatTax_eval, boatTax_eval]; split <;> omega
 
-/-- **Exactly where the boat limits start: $299,166.59 in Miami-Dade, $299,999.92 without surtax.**
+/-- **Where the boat limits start for a full-price base: $299,166.59 in Miami-Dade, $299,999.92 without surtax.**
 Law: same.
-Says: with a 1% surtax the sale limit is reached at a price of $299,166.59 and the repair limit at $999,166.59; with no surtax the sale limit is reached at $299,999.92.
+Says: on sales and repairs without mileage proration, with a 1% surtax the sale limit is reached at a price of $299,166.59 and the repair limit at $999,166.59; with no surtax the sale limit is reached at $299,999.92.
 Why: the often quoted "$300,000" is right only where there is no surtax. In Miami-Dade the $50 of surtax uses up part of the limit, so it binds $833.33 earlier. -/
 theorem boatTax_binds (p : Int) :
     (boatTax.run [p, 1000, 0] = 1800000 ↔ 29916659 ≤ p) ∧ (boatTax.run [p, 1000, 1] = 6000000 ↔ 99916659 ≤ p) ∧ (boatTax.run [p, 0, 0] = 1800000 ↔ 29999992 ≤ p) := by
@@ -626,9 +633,9 @@ theorem carSurcharge_member (m : Int) (hm : 1 ≤ m) :
   · rw [e, e1]; split <;> omega
   · decide +kernel
 
-/-- **A car-sharing member pays no surcharge at an airport; everybody else does.**
+/-- **Airport pickup cancels the member surcharge and leaves the other two schedules unchanged.**
 Law: s. 212.0606(4): "The surcharge imposed under this subsection does not apply to the lease, rental, or use of a motor vehicle from a location owned, operated, or leased by or for the benefit of an airport or airport authority."
-Says: for a member the surcharge at an airport location is zero for every length of use, for example two hours. The surcharge of a rental company and of a peer-to-peer program is the same at an airport as elsewhere.
+Says: for a member the surcharge at an airport location is zero for every length of use, for example two hours. For in-state rentals with consideration, airport pickup leaves the rental-company and peer-to-peer calculations unchanged.
 Why: the exception says "under this subsection", which is the one about car-sharing members. The earlier version charged the member $1.00. -/
 theorem carSurcharge_airport (m a : Int) : carSurcharge.run [m, 2, 1, 0, 0, 0, 0] = 0 ∧ carSurcharge.run [120, 2, 1, 0, 0, 0, 0] = 0 ∧ carSurcharge.run [m, 0, a, 0, 0, 0, 0] = carSurcharge.run [m, 0, 0, 0, 0, 0, 0] ∧
     carSurcharge.run [m, 1, a, 0, 0, 0, 0] = carSurcharge.run [m, 1, 0, 0, 0, 0, 0] := ⟨rfl, by decide +kernel, rfl, rfl⟩
@@ -901,7 +908,7 @@ Limits: the vehicle came to Florida within 6 months. After 6 months the rule pre
 theorem useTax_official : salesTax.run [750000, 500, 1] = 47500 ∧ useTax.run [750000, 500, 1, 22500] = 25000 := by decide +kernel
 
 def salesMoreRules : List Rule :=
-  [useTax, serviceTax, cashTotal, cashChange, salesLate.rule, salesHidden.rule] ++ includedAll.map (·.rule) ++
+  [useTax, serviceTax, cashTotal, cashChange, lateSalesPenalty, salesHidden.rule] ++ includedAll.map (·.rule) ++
   [packageTax.rule, mixedTax.rule, electricity, mobileHome, boatTax, commercialRent, remoteSeller, carSurcharge, tires.rule, batteries, wireless.rule, dryCleaning.rule, leaseFactor, leaseholdValue, leaseholdTax,
    leaseholdPayment]
 def salesMoreParams : List Param :=

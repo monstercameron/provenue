@@ -1,13 +1,11 @@
-import TaxKernel.Common
+import TaxKernel.Scope.FloridaDocuments
+import TaxKernel.Scope.FloridaSalesMore
 /-! Conditions for the rules in `MiamiDade/Local.lean`, from the comparison with the blind lists. -/
 namespace TaxKernel.Scope
 open TaxKernel
 
 private def timeshareRent : Condition :=
   ⟨"Any timeshare charge is for a license or rental, not buying a property interest or staying as its owner.", "s. 125.0104(3), Fla. Stat.", "florida/statutes/txt/ch125.txt", "purchase of a timeshare license in a timeshare plan, as defined in s. 721.05, is rent"⟩
-
-private def requiredCharges : Condition :=
-  ⟨"The guest ledger includes mandatory fees and occupancy deposits, without unused refundable security deposits.", "Fla. Admin. Code 12A-1.061", "florida/rules/12A-1.061.txt", "any charge or surcharge to guests or tenants for the use of items or services that is required to be paid"⟩
 
 private def lodgingExemption : Condition :=
   ⟨"The operator is neither a migrant labor camp nor a public housing authority", "F.A.C. 12A-1.061(2)(a)", "florida/rules/12A-1.061.txt", "(a) Owners or operators of migrant labor camps, as defined in Section 212.03(7)(d), F.S., and housing authorities that are specifically exempt under Section 423.02, F.S., are not exercising a taxable privilege when in the business of renting, leasing, letting, or granting licenses to others to use, occupy, or enter upon such facilities and are not required to register with the Department."⟩
@@ -27,14 +25,8 @@ private def surfExemptions : Condition :=
 private def alcoholLicense : Condition :=
   ⟨"The state license allows alcohol consumption on site outside a hotel, motel or veterans’ organization.", "s. 212.0306(1)(b), (2), Fla. Stat.", "florida/statutes/txt/ch212.txt", "licensed by the state to sell alcoholic beverages for consumption on the premises, except for hotels and motels"⟩
 
-private def deedExchange : Condition :=
-  ⟨"The closing statement uses fair market value for any property exchanged.", "Fla. Admin. Code 12B-4.012", "florida/rules/12B-4.012.txt", "consideration is equal to the fair market value of the real property interest being transferred"⟩
-
 private def deedLocation : Condition :=
   ⟨"The property is in Miami-Dade, wherever the document was signed or delivered.", "Florida Department of Revenue, Documentary Stamp Tax", "miami-dade/pubs/dor-docstamp.txt", "Regardless of where the deed or other document is signed and delivered"⟩
-
-private def foreclosureBid : Condition :=
-  ⟨"For a judicial foreclosure certificate I used the winning bid alone.", "s. 201.02(9), Fla. Stat.", "florida/statutes/txt/ch201.txt", "based solely on the amount of the highest and best bid"⟩
 
 private def deedExemptions : Condition :=
   ⟨"This is neither a divorce transfer of the marital home nor a homestead transfer between spouses solely for existing liens", "Fla. Stat. § 201.02(7)", "florida/statutes/txt/ch201.txt", "(a) A deed, transfer, or conveyance between spouses or former spouses pursuant to an action for dissolution of their marriage wherein the real property is or was their marital home or an interest therein. Taxes paid pursuant to this section shall be refunded in those cases in which a deed, transfer, or conveyance occurred 1 year before a dissolution of marriage. This paragraph applies in spite of any consideration as defined in subsection (1). This paragraph does not apply to a deed, transfer, or conveyance executed before July 1, 1997. (b) A deed or other instrument that transfers or conveys homestead property or any interest in homestead property between spouses, if the only consideration for the transfer or conveyance is the amount of a mortgage or other lien encumbering the homestead property at the time of the transfer or conveyance. This paragraph applies to transfers or conveyances from one spouse to another, from one spouse to both spouses, or from both spouses to one spouse. For the purpose of this paragraph, the term “homestead property” has the same meaning as the term “homestead” as defined in s. 192.001."⟩
@@ -69,26 +61,26 @@ private def oilCeiling : Condition :=
 def miamiDadeLocal : List (String × List Condition) :=
   [("ProfessionalSportsTax",
     [timeshareRent,
-     requiredCharges,
      lodgingExemption,
+     publicGuest,
      roomBlock]),
    ("TouristDevelopmentTax",
     [timeshareRent,
-     requiredCharges,
      lodgingExemption,
+     publicGuest,
      roomBlock]),
    ("ConventionDevelopmentTax",
     [⟨"Any timeshare charge is for a license or rental, not buying a property interest or staying as its owner.", "s. 212.0305(3), Fla. Stat.", "florida/statutes/txt/ch212.txt", "Consideration paid for the purchase of a timeshare license"⟩,
-     requiredCharges,
      lodgingExemption,
+     publicGuest,
      roomBlock]),
    ("LocalRoomTaxes",
-    [requiredCharges,
-     lodgingExemption,
+    [lodgingExemption,
+     publicGuest,
      roomBlock]),
    ("AllRoomTaxes",
-    [requiredCharges,
-     lodgingExemption,
+    [lodgingExemption,
+     publicGuest,
      roomBlock]),
    ("MiamiBeachResortTaxRooms",
     [⟨"My local return instructions or notice for this period still show 4% on rooms. The archive was checked through December 22, 2026, including the October budget change.", "City of Miami Beach, File/Pay Resort Tax (read December 2026)", "miami-dade/pubs/miamibeach-resort-tax-page.txt", "There is a 4% tax on the rent of a room or rooms in any hotel, motel, rooming house or apartment house"⟩,
@@ -164,24 +156,19 @@ def miamiDadeLocal : List (String × List Condition) :=
      ⟨"I am adding the fraud charge separately from any late penalties.", "Bal Harbour resort tax packet (2023), item 7(c)", "miami-dade/pubs/balharbour-btr-2023.txt", "in addition to the penalties stated In sub-paragraphs a & b"⟩,
      ⟨"The Finance Director determined that nonpayment was due to fraud.", "Bal Harbour resort tax packet (2023), item 7(c)", "miami-dade/pubs/balharbour-btr-2023.txt", "If the Finance Director determines that the non-payment of any resort Tax is due to fraud"⟩]),
    ("MiamiDadeDeedStateTax",
-    [deedExchange,
+    [ordinaryDeed, privateDeed, noPlan,
      deedLocation,
-     foreclosureBid,
      deedExemptions]),
    ("MiamiDadeDeedSurtax",
-    [deedExchange,
+    [ordinaryDeed, privateDeed, noPlan,
      deedLocation,
-     foreclosureBid,
      deedExemptions,
-     ⟨"The deed conveys more than just a single-family residence.", "s. 125.0167(1), Fla. Stat.", "florida/statutes/txt/ch125.txt", "Such surtax shall apply only to those documents taxable under s. 201.02"⟩,
-     cooperativeHome,
+     ⟨"The deed is not limited to one detached home, condominium or cooperative unit. A cooperative counts as a home if the corporation owns the land or holds a lease originally longer than 98 years.", "Fla. Stat. § 201.031(1)", "florida/statutes/txt/ch201.txt", "(1) Each county, as defined by s. 125.011(1), may levy, subject to the provisions of s. 125.0167, a discretionary surtax on documents taxable under the provisions of s. 201.02, except that there shall be no surtax on any document pursuant to which the interest granted, assigned, transferred, or conveyed involves only a single-family residence. The single-family residence may be a condominium unit, a unit held through stock ownership or membership representing a proprietary interest in a corporation owning a fee or a leasehold initially in excess of 98 years, or a detached dwelling."⟩,
      surtaxSunset]),
    ("MiamiDadeDeedTax",
-    [deedExchange,
+    [ordinaryDeed, privateDeed, noPlan,
      deedLocation,
-     foreclosureBid,
      deedExemptions,
-     ⟨"The home selection matches the property description in the deed and closing statement.", "s. 125.0167(1), Fla. Stat.", "florida/statutes/txt/ch125.txt", "Such surtax shall apply only to those documents taxable under s. 201.02"⟩,
      cooperativeHome,
      surtaxSunset]),
    ("MiamiDadeLocalFuelTax",
@@ -235,11 +222,13 @@ def miamiDadeLocal : List (String × List Condition) :=
    ("MiamiDadeLocalCommunicationsTax",
     [⟨"The tax is rounded once, on this charge or on the whole invoice. If the seller rounds item by item, the invoice must show at least the tax on its total.", "s. 202.16(3)(d), Fla. Stat.", "florida/statutes/txt/ch202.txt", "The aggregate tax amount for all items on the invoice must equal at least the result that would have been obtained if the rounding algorithm had been applied to the aggregate tax amount computed on all taxable items on the invoice."⟩,
      ⟨"The bill was issued between January 1 and December 22, 2026 inclusive. The January table was checked through December 22.", "TIP 25A19-02", "miami-dade/pubs/TIP_25A19-02.txt", "The new rates below are effective for all bills issued on or after January 1, 2026, regardless of the date the service is rendered, or the transaction occurs. These rates will stay in effect until further notice by the Florida Department of Revenue (Department)."⟩,
-     ⟨"I allocated cross-boundary private lines under section 202.19, splitting separately billed segments between their two endpoints.", "s. 202.19, Fla. Stat.", "florida/statutes/txt/ch202.txt", "If any segment between two such channel termination points is separately billed, 50 percent of such charge"⟩,
-     ⟨"This address is outside the direct-pay permit limit for inbound interstate service.", "s. 202.19(7), Fla. Stat.", "florida/statutes/txt/ch202.txt", "shall not exceed $25,000 per calendar year on communications services charges billed to a service address"⟩,
-     ⟨"The provider’s billing schedule includes connection and change charges and separately identifies the communications share of any bundle.", "s. 202.11, Fla. Stat.", "florida/statutes/txt/ch202.txt", "The connection, movement, change, or termination of communications services"⟩,
-     ⟨"The service begins or ends in Florida and the bill shows the selected Miami-Dade service address.", "s. 202.19, Fla. Stat.", "florida/statutes/txt/ch202.txt", "Originate or terminate in this state; and b. Are charged to a service address"⟩,
-     ⟨"The buyer is not paying directly from government funds and has supplied no exemption certificate.", "s. 202.125, Fla. Stat.", "florida/statutes/txt/ch202.txt", "when payment is made directly to the dealer by the governmental entity"⟩]),
+     ⟨"No charge is for direct-to-home satellite service.", "Fla. Stat. § 202.19(6)", "florida/statutes/txt/ch202.txt", "(6) Notwithstanding any other provision of this section, a tax imposed under this section does not apply to any direct-to-home satellite service."⟩,
+     whenInput "service" [0, 2] <| ⟨"The service starts or ends in Florida and the bill lists the selected service address, or the mobile customer uses the phone mainly there.", "Fla. Stat. § 202.19(4)", "florida/statutes/txt/ch202.txt", "a. Originate or terminate in this state; and b. Are charged to a service address in the municipality."⟩,
+     whenInput "service" [1, 3] <| ⟨"The circuit schedule assigns half of each separately billed crossing segment here and otherwise uses the share of endpoints here.", "Fla. Stat. § 202.19(4)", "florida/statutes/txt/ch202.txt", "2. With respect to private communications services, the tax shall be on the sales price of such services provided within the municipality, which shall be determined in accordance with the following provisions: a. Any charge with respect to a channel termination point located within such municipality; b. Any charge for the use of a channel between two channel termination points located in such municipality; and c. Where channel termination points are located both within and outside of the municipality: (I) If any segment between two such channel termination points is separately billed, 50 percent of such charge; and (II) If any segment of the circuit is not separately billed, an amount equal to the total charge for such circuit multiplied by a fraction, the numerator of which is the number of channel termination points within such municipality and the denominator of which is the total number of channel termination points of the circuit."⟩,
+     whenInput "service" [2, 3] <| ⟨"On the permit holder’s annual address ledger, including this charge keeps local tax on incoming interstate service at or below $25,000.", "Fla. Stat. § 202.19(7)", "florida/statutes/txt/ch202.txt", "(7) Notwithstanding any law to the contrary, a tax imposed under this section shall not exceed $25,000 per calendar year on communications services charges billed to a service address located in a municipality or county imposing a local communications services tax for interstate communications services that originate outside this state and terminate within this state. This subsection applies only to holders of a direct-pay permit issued under s. 202.12(3). A person who does not qualify for a direct-pay permit under s. 202.12(3) does not qualify for a direct-pay permit under this subsection. A refund may not be given for taxes paid before receiving a direct-pay permit. Upon application, the department shall identify the service addresses qualifying for the limitation provided by this subsection on the direct-pay permit issued under s. 202.12(3) and authorize such purchaser to pay the local communications tax on such interstate services directly to the department if the application indicates that the majority of such services used by such person and billed to a service address are for communications originating outside of this state and terminating in this state. The direct-pay permit shall also indicate the counties or municipalities to which it applies. Any dealer of communications services furnishing communications services to the holder of a valid direct-pay permit is relieved of the obligation to collect and remit the tax on such services. Tax payments and returns pursuant to a direct-pay permit shall be monthly. As used in this subsection, “person” means a single legal entity and does not mean a group or combination of affiliated entities or entities controlled by one person or group of persons."⟩,
+     ⟨"The amount includes any connection, move, change and termination fees.", "Fla. Stat. § 202.11(13)(a)", "florida/statutes/txt/ch202.txt", "(a) The sales price of communications services includes, whether or not separately stated, charges for any of the following: 1. The connection, movement, change, or termination of communications services."⟩,
+     ⟨"Any amount removed from a bundle for internet access or other separate goods or services appears separately on the bill or in the provider’s accounting records.", "Fla. Stat. § 202.11(13)(b)", "florida/statutes/txt/ch202.txt", "7. Charges for property or other services that are not part of the sale of communications services, if such charges are stated separately from the charges for communications services. 8. Charges for goods or services that are not subject to tax under this chapter, including Internet access services but excluding any item described in paragraph (a), that are not separately itemized on a customer’s bill, but that can be reasonably identified from the selling dealer’s books and records kept in the regular course of business. The dealer may support the allocation of charges with books and records kept in the regular course of business covering the dealer’s entire service area, including territories outside this state."⟩,
+     ⟨"The sale is outside federal purchases, direct state or local payments and purchases by a 501(c)(3) school, religious institution or home for older people, or sales by a 501(c)(3) place of worship.", "Fla. Stat. § 202.125", "florida/statutes/txt/ch202.txt", "(2) The sale of communications services provided to the Federal Government, any agency or instrumentality of the Federal Government, or any entity that is exempt from state taxes under federal law is exempt from the taxes imposed or administered pursuant to ss. 202.12 and 202.19. (3) The sale of communications services to the state or any county, municipality, or political subdivision of the state when payment is made directly to the dealer by the governmental entity is exempt from the taxes imposed or administered pursuant to ss. 202.12 and 202.19. This exemption does not inure to any transaction otherwise taxable under this chapter when payment is made by a government employee by any means, including, but not limited to, cash, check, or credit card even when that employee is subsequently reimbursed by the governmental entity. (4) The sale of communications services to a home for the aged, religious institution or educational institution that is exempt from federal income tax under s. 501(c)(3) of the Internal Revenue Code, or by a religious institution that is exempt from federal income tax under s. 501(c)(3) of the Internal Revenue Code having an established physical place for worship at which nonprofit religious services and activities are regularly conducted and carried on, is exempt from the taxes imposed or administered pursuant to ss. 202.12 and 202.19. As used in this subsection, the term:"⟩]),
    ("MiamiDadeStormwaterFee",
     [⟨"The service period begins between October 1, 2025 and December 22, 2026 inclusive, the last date checked for the October rate change.", "Order 4-87, effective date", "miami-dade/pubs/IO-04-87-stormwater.txt", "The Stormwater Utility Fee is $7.50 per month effective October 1, 2025, per Equivalent Residential Unit"⟩,
      ⟨"This property is in unincorporated Miami-Dade or El Portal.", "Miami-Dade Implementing Order 4-87", "miami-dade/pubs/IO-04-87-stormwater.txt", "Unincorporated Miami-Dade County and Village of El Portal"⟩,

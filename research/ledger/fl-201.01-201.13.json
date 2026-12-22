@@ -454,7 +454,7 @@
    "what": "credit, charge and debit card records",
    "fate": "condition",
    "where": "FloridaNoteStampTax",
-   "note": "The document is not a credit, charge or debit card transaction"
+   "note": "The note was made, signed, delivered, sold, transferred or assigned in Florida. It is a new unsecured promissory note, separate from any card transaction or student aid loan."
   },
   {
    "lines": [

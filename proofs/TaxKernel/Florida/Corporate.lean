@@ -92,10 +92,6 @@ theorem factor_eval (a b : Int) : factor.run [a, b] = if b = 0 then 0 else (min 
       omega
     omega
 
-/-- **An apportionment factor is a true share: between 0 and 100%.**
-Law: s. 220.15(2), (4), (5): numerator in this state, denominator everywhere.
-Says: the factor is within half a millionth of inside/everywhere when that is a proper fraction, and always between 0 and 1,000,000.
-Why: a factor above 100% would tax income twice. -/
 theorem factor_bounds (a b : Int) (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ factor.run [a, b] ∧ factor.run [a, b] ≤ 1000000 := by
   rw [factor_eval]
   split
@@ -111,6 +107,11 @@ theorem factor_bounds (a b : Int) (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ factor.r
         omega
       omega
 
+/-- **A Florida apportionment factor rounds to the nearest millionth.**
+Law: s. 220.15(2), (4), (5), Florida numerator over the corresponding amount everywhere.
+Says: when the denominator is positive and the Florida amount does not exceed it, the result differs from the exact share by at most half a millionth.
+Why: one third gives 333,333 millionths. Staying between zero and one alone would also allow zero for that share.
+Limits: the separate factor_bounds lemma bounds all nonnegative inputs, including an empty denominator. -/
 theorem factor_correct (a b : Int) (h : a ≤ b) (hb : 0 < b) : Nearest (factor.run [a, b]) (a * 1000000) b := by
   rw [factor_eval, ite_eq_right (by omega), show max 1 b = b by omega, show min a b = a by omega]
   exact halfUp_nearest (a * 1000000) b hb
