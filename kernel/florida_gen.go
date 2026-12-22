@@ -1748,13 +1748,14 @@ func floridaLeaseholdTaxPayment(tax, month, returnMonth int64) int64 {
 // Law: ss. 202.12(1), (3), 202.125, 202.16(3), 203.01(1)(b)2. and 3., Fla. Stat. (2026)
 //
 // Arguments:
-//   - charge: Sales price of the service, without internet access (cents)
+//   - charge: Sales price of one charge, or of all taxed charges on the invoice together, without internet access (cents)
 //   - service: Kind of service (0 Most services, 1 Landline phone in a private home, 2 Direct-to-home satellite)
 //
 // Applies only if:
 //   - The customer is neither the US government nor a federal agency and has presented no federal immunity certificate. (Fla. Stat. § 202.125(2))
 //   - No Florida government body pays this bill directly to the provider. A reimbursed employee pays personally. (Fla. Stat. § 202.125(3))
 //   - No section 501(c)(3) home for the aged, school or religious institution is buying, and no such place of worship is selling. (Fla. Stat. § 202.125(4))
+//   - The tax is rounded once, on this charge or on the whole invoice. If the seller rounds item by item, the invoice must show at least the tax on its total (s. 202.16(3)(d), Fla. Stat. (2026))
 //   - The customer does not pay the tax directly to the state with a direct-pay permit for calls from other states, for which the yearly tax is limited (s. 202.12(3), Fla. Stat. (2026))
 func FloridaCommunicationsTax(charge, service int64) (int64, error) {
 	if charge < 0 || charge > 1_000_000_000_000 {
@@ -1780,19 +1781,21 @@ func floridaCommunicationsTax(charge, service int64) int64 {
 	return halfUp(charge*unitRate, rateScale)
 }
 
-// FloridaLocalCommunicationsTax computes the city or county communications services tax on one charge,
-// always rounded on its own. Satellite service bears no local tax.
+// FloridaLocalCommunicationsTax computes the city or county communications services tax on one charge
+// or on a whole invoice, always rounded separately from the state tax. Satellite service bears no
+// local tax.
 //
 // Law: ss. 202.19, 202.16(3)(b), Fla. Stat. (2026)
 //
 // Arguments:
-//   - charge: Sales price of the service, with everything sold together with it that is not itemized or shown separately in the seller's records, such as internet access. For a private line that leaves the area: half of a separately billed segment, or the share of its end points in the area (cents)
+//   - charge: Sales price of one charge, or of all taxed charges on the invoice together, with everything sold together with it that is not itemized or shown separately in the seller's records, such as internet access. For a private line that leaves the area: half of a separately billed segment, or the share of its end points in the area (cents)
 //   - localRate: Total local rate per 100,000 for the service address on the date of the bill, from the Department of Revenue's address table (5.72% is 5720). Rates change every January (per 100,000: 1% is 1000)
 //
 // Applies only if:
 //   - The customer is neither the US government nor a federal agency and has presented no federal immunity certificate. (Fla. Stat. § 202.125(2))
 //   - No Florida government body pays this bill directly to the provider. A reimbursed employee pays personally. (Fla. Stat. § 202.125(3))
 //   - No section 501(c)(3) home for the aged, school or religious institution is buying, and no such place of worship is selling. (Fla. Stat. § 202.125(4))
+//   - The tax is rounded once, on this charge or on the whole invoice. If the seller rounds item by item, the invoice must show at least the tax on its total (s. 202.16(3)(d), Fla. Stat. (2026))
 func FloridaLocalCommunicationsTax(charge, localRate int64) (int64, error) {
 	if charge < 0 || charge > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaLocalCommunicationsTax", "charge", charge, 0, 1_000_000_000_000}
@@ -3327,7 +3330,7 @@ func floridaInsurancePremiumTax(premiums, line int64) int64 {
 // Law: s. 624.509(5), Fla. Stat. (2026); Form DR-908, Schedule IV
 //
 // Arguments:
-//   - salaries: Eligible Florida salaries (cents)
+//   - salaries: Salaries of Florida employees reported for Florida reemployment tax, without commissions and without pay of licensed agents and contractors (cents)
 //   - premiumTax: Premium tax before credits (cents)
 //   - cityTaxes: City and fire district premium taxes paid (cents)
 //   - incomeTax: Florida corporate income tax paid this year, counting estimates on the earlier of annual filing or its due date (cents)
@@ -3352,19 +3355,21 @@ func floridaInsurerSalaryCredit(salaries, premiumTax, cityTaxes, incomeTax int64
 }
 
 // FloridaPremiumTaxAfterCredits computes the premium tax left after workers' compensation assessments,
-// city fire and police premium taxes, corporate income tax and the salary credit. The last two
-// together may take at most 65% of what remains after the first two. Other credits, and the
-// retaliatory tax, come afterwards.
+// city fire and police premium taxes, corporate income tax and the salary credit. Income tax already
+// credited against the wet marine and transportation tax does not count again. The last two together
+// may take at most 65% of what remains after the first two. Other credits, and the retaliatory tax,
+// come afterwards.
 //
-// Law: s. 624.509(4) to (7), Fla. Stat. (2026); Form DR-908, Schedules III and V
+// Law: ss. 624.509(4) to (7), 624.510(3), Fla. Stat. (2026); Form DR-908, Schedules III and V
 //
 // Arguments:
 //   - premiumTax: Premium tax before credits (cents)
 //   - compAssessments: Workers' compensation assessment credit from DR-908 Schedule III line 1, limited to the lesser of the two amounts on the assessment schedule (cents)
-//   - cityTaxes: City and fire district premium taxes paid (cents)
-//   - incomeTax: Florida corporate income tax paid this year, counting estimates on the earlier of annual filing or its due date (cents)
-//   - salaryCredit: Salary credit (cents)
-func FloridaPremiumTaxAfterCredits(premiumTax, compAssessments, cityTaxes, incomeTax, salaryCredit int64) (int64, error) {
+//   - cityTaxes: City and fire district premium taxes paid, less any part already credited against the wet marine and transportation tax (cents)
+//   - incomeTax: Florida corporate income tax paid this year (Form F-1120, line 13), counting estimates on the earlier of annual filing or its due date. In a consolidated return only this insurer's share (cents)
+//   - salaryCredit: Salary credit (Form DR-908, Schedule IV, line 8) (cents)
+//   - usedOnMarine: Part of that income tax already credited against the wet marine and transportation tax (Form DR-908, Schedule XI, line 5). Usually 0: the insurer writes no such insurance (cents)
+func FloridaPremiumTaxAfterCredits(premiumTax, compAssessments, cityTaxes, incomeTax, salaryCredit, usedOnMarine int64) (int64, error) {
 	if premiumTax < 0 || premiumTax > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaPremiumTaxAfterCredits", "premiumTax", premiumTax, 0, 1_000_000_000_000}
 	}
@@ -3380,13 +3385,16 @@ func FloridaPremiumTaxAfterCredits(premiumTax, compAssessments, cityTaxes, incom
 	if salaryCredit < 0 || salaryCredit > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaPremiumTaxAfterCredits", "salaryCredit", salaryCredit, 0, 1_000_000_000_000}
 	}
-	return floridaPremiumTaxAfterCredits(premiumTax, compAssessments, cityTaxes, incomeTax, salaryCredit), nil
+	if usedOnMarine < 0 || usedOnMarine > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaPremiumTaxAfterCredits", "usedOnMarine", usedOnMarine, 0, 1_000_000_000_000}
+	}
+	return floridaPremiumTaxAfterCredits(premiumTax, compAssessments, cityTaxes, incomeTax, salaryCredit, usedOnMarine), nil
 }
 
-func floridaPremiumTaxAfterCredits(premiumTax, compAssessments, cityTaxes, incomeTax, salaryCredit int64) int64 {
+func floridaPremiumTaxAfterCredits(premiumTax, compAssessments, cityTaxes, incomeTax, salaryCredit, usedOnMarine int64) int64 {
 	remaining := max(0, premiumTax-compAssessments-cityTaxes)
 	ceiling := halfUp(remaining*flPremiumTaxCreditCeiling, rateScale)
-	return remaining - min(ceiling, incomeTax+salaryCredit)
+	return remaining - min(ceiling, max(0, incomeTax-usedOnMarine)+salaryCredit)
 }
 
 // FloridaFirePremiumPart computes the part of a premium that counts as fire insurance for the State

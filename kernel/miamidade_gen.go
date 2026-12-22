@@ -2485,7 +2485,7 @@ func miamiDadeUtilityTaxFuelOilPerGallon(gallons, place int64) int64 {
 // Law: ss. 202.16(3), 202.19, Fla. Stat. (2026); Dept. of Revenue, TIP 25A19-02
 //
 // Arguments:
-//   - sales: Communications charges assigned to the service address, before tax (cents)
+//   - sales: Communications charges assigned to the service address, before tax: one charge or the whole invoice (cents)
 //   - place: Municipality of the service address (0 Unincorporated Miami-Dade, 1 Aventura, 2 Bal Harbour, 3 Bay Harbor Islands, 4 Biscayne Park, 5 Coral Gables, 6 Cutler Bay, 7 Doral, 8 El Portal, 9 Florida City, 10 Golden Beach, 11 Hialeah, 12 Hialeah Gardens, 13 Homestead, 14 Indian Creek, 15 Key Biscayne, 16 Medley, 17 Miami, 18 Miami Beach, 19 Miami Gardens, 20 Miami Lakes, 21 Miami Shores, 22 Miami Springs, 23 North Bay Village, 24 North Miami, 25 North Miami Beach, 26 Opa-Locka, 27 Palmetto Bay, 28 Pinecrest, 29 South Miami, 30 Sunny Isles Beach, 31 Surfside, 32 Sweetwater, 33 Virginia Gardens, 34 West Miami)
 //   - service: Cross-boundary private circuit or inbound interstate calls at an address listed on a direct-pay permit? (0 Neither, 1 Private circuit, 2 Inbound calls on permit, 3 Both)
 func MiamiDadeLocalCommunicationsTax(sales, place, service int64) (int64, error) {

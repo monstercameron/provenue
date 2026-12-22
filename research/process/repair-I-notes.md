@@ -63,3 +63,9 @@ The theorems for `lineTax` and `qbiIncome` show the amounts, but Lean does not p
 - IRC 911 is not in the archive. The condition quotes the instructions, which are a draft of 2026.
 - `closing_total` and the plan for buying property treat every purchase as an ordinary sale with foreign sellers only. The plan does not ask about a foreclosure; its line for the seller's tax is too high there.
 - The choice about shared cars needs a professional.
+- Theorem round 09 is not part of this repair; nothing of it was started here.
+
+## 4. Checks
+
+`make verify` failed once after the merge with main. The new condition of `MiamiDadeLocalCommunicationsTax` had shifted the numbers of the questions in `server/scope_test.go`, and README.md and proofs/PROCESS.md still had the old counts of conditions. The condition now stands last, its number is added to the four cases of that test
+(the expected amounts are the same), and the counts are those of this branch: 1,261 conditions, 58 rules without one. The second run passed as a whole. A later merge changes these counts again, and the tests of the site will say so.

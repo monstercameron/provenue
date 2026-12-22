@@ -64,8 +64,8 @@ They are defined in [PROCESS.md](../proofs/PROCESS.md). They are separate facts 
 | `IndividualIncomeTax` | compound | yes | yes, [`individual_fixed`](../proofs/Agreement/Federal/Income.lean) | no | yes, 24 | no | none | 3 | 1,784 |  |
 | `StandardDeduction` | compound | yes | yes, [`standardDeduction_fixed`](../proofs/Agreement/Federal/Income.lean) | no | no | no | none | 4 | 0 |  |
 | `QbiThreshold` | compound | yes | yes, [`qbiThreshold_fixed`](../proofs/Agreement/Federal/Income.lean) | no | yes, 10 (only in sums with other rules) | no | none | 3 | 10 |  |
-| `AcaAverageEmployees` | compound | yes | yes, [`aleSize_fixed`](../proofs/Agreement/Federal/Income.lean) | no | no | no | none | 2 | 0 |  |
-| `AcaIsLargeEmployer` | compound | yes | yes, [`aleTest_fixed`](../proofs/Agreement/Federal/Income.lean) | no | no | no | none | 2 | 0 |  |
+| `AcaAverageEmployees` | compound | yes | yes, [`aleSize_fixed`](../proofs/Agreement/Federal/Income.lean) | no | no | no | none | 3 | 0 |  |
+| `AcaIsLargeEmployer` | compound | yes | yes, [`aleTest_fixed`](../proofs/Agreement/Federal/Income.lean) | no | no | no | none | 3 | 0 |  |
 | `AcaPaymentNoCoverage` | table | yes | yes, [`acaNoOffer_fixed`](../proofs/Agreement/Federal/Income.lean) | no | no | no | none | 3 | 0 |  |
 | `AcaPaymentInadequateCoverage` | compound | yes | yes, [`acaOffer_fixed`](../proofs/Agreement/Federal/Income.lean) | no | no | no | none | 2 | 0 |  |
 | `LateDepositPenalty` | compound | yes | yes, [`lateDeposit_fixed`](../proofs/Agreement/Federal/Income.lean) | no | no | no | none | 1 | 0 |  |
@@ -73,7 +73,7 @@ They are defined in [PROCESS.md](../proofs/PROCESS.md). They are separate facts 
 | `FloridaSalesTaxStatePart` | rate | yes | yes, [`salesTaxState_fixed`](../proofs/Agreement/Florida/Sales.lean) | no | yes, 1 | no | none | 0 | 3 |  |
 | `FloridaSalesTaxCountyPart` | compound | yes | yes, [`salesTaxCounty_fixed`](../proofs/Agreement/Florida/Sales.lean) | no | yes, 2 | no | none | 1 | 4 |  |
 | `FloridaCollectionAllowance` | rate | yes | yes, [`collectionAllowance_fixed`](../proofs/Agreement/Florida/Sales.lean) | no | no | no | no list | 2 | 0 |  |
-| `FloridaApportionmentFraction` | compound | yes | yes, [`apportionment_fixed`](../proofs/Agreement/Florida/Corporate.lean) | no | no | no | none | 3 | 0 | agrees |
+| `FloridaApportionmentFraction` | compound | yes | yes, [`apportionment_fixed`](../proofs/Agreement/Florida/Corporate.lean) | no | no | no | none | 4 | 0 | agrees |
 | `FloridaCorporateIncomeTax` | compound | yes | yes, [`corporateTax_fixed`](../proofs/Agreement/Florida/Corporate.lean) | no | yes, 1 | no | none | 5 | 1 |  |
 | `FloridaReemploymentTax` | compound | yes | yes, [`reemployment_fixed`](../proofs/Agreement/Florida/Employment.lean) | no | yes, 4 | no | none | 5 | 4 |  |
 | `FloridaReemploymentTaxNewEmployer` | compound | yes | yes, [`reemploymentNew_fixed`](../proofs/Agreement/Florida/Employment.lean) | no | no | no | none | 2 | 224 |  |
@@ -88,7 +88,7 @@ They are defined in [PROCESS.md](../proofs/PROCESS.md). They are separate facts 
 | `CorporateIncomeTaxesCombined` | compound | yes | yes, [`corporateBoth_fixed`](../proofs/Agreement/Composite.lean) | no | no | no | none | 3 | 0 |  |
 | `SelfEmploymentTax` | compound | yes | yes, [`seTax_fixed`](../proofs/Agreement/Composite.lean) | yes, [`seTax_agrees`](../proofs/Agreement/Independent/SelfEmployment.lean), GPT-6.2 Sol, author 2 of 5 in research/process/se400 | no | no | none | 1 | 4,524 |  |
 | `OwnerTaxableIncome` | compound | yes | yes, [`ownerTaxable_fixed`](../proofs/Agreement/Composite.lean) | no | no | no | none | 3 | 4,792 |  |
-| `QualifiedBusinessIncome` | compound | yes | yes, [`qbiIncome_fixed`](../proofs/Agreement/Composite.lean) | no | no | no | none | 1 | 3,816 |  |
+| `QualifiedBusinessIncome` | compound | yes | yes, [`qbiIncome_fixed`](../proofs/Agreement/Composite.lean) | no | no | no | none | 2 | 3,816 |  |
 | `FloridaTangibleTaxableValue` | rate | yes | yes, [`tangibleTaxable_fixed`](../proofs/Agreement/Composite.lean) | no | no | no | none | 2 | 0 |  |
 | `AdditionalMedicareLiability` | compound | yes | yes, [`additionalMedicareLiability_fixed`](../proofs/Agreement/Federal/Business.lean) | no | yes, 1 | no | none | 3 | 1,169 |  |
 | `NetInvestmentIncomeTax` | compound | yes | yes, [`netInvestment_fixed`](../proofs/Agreement/Federal/Business.lean) | no | no | no | none | 2 | 0 |  |
@@ -98,8 +98,8 @@ They are defined in [PROCESS.md](../proofs/PROCESS.md). They are separate facts 
 | `BuiltInGainTaxed` | compound | yes | yes, [`builtInRecognized_fixed`](../proofs/Agreement/Federal/Business.lean) | no | no | no | none | 4 | 0 |  |
 | `BuiltInGainCarriedForward` | compound | yes | yes, [`builtInCarry_fixed`](../proofs/Agreement/Federal/Business.lean) | no | no | no | none | 3 | 0 |  |
 | `BuiltInGainsTax` | compound | yes | yes, [`builtInTax_fixed`](../proofs/Agreement/Federal/Business.lean) | no | no | no | none | 1 | 0 |  |
-| `ExcessNetPassiveIncome` | compound | yes | yes, [`excessPassive_fixed`](../proofs/Agreement/Federal/Business.lean) | no | no | no | none | 3 | 0 |  |
-| `ExcessPassiveIncomeTax` | compound | yes | yes, [`passiveTax_fixed`](../proofs/Agreement/Federal/Business.lean) | no | no | no | none | 1 | 0 |  |
+| `ExcessNetPassiveIncome` | compound | yes | yes, [`excessPassive_fixed`](../proofs/Agreement/Federal/Business.lean) | no | no | no | none | 4 | 0 |  |
+| `ExcessPassiveIncomeTax` | compound | yes | yes, [`passiveTax_fixed`](../proofs/Agreement/Federal/Business.lean) | no | no | no | none | 2 | 0 |  |
 | `MeetsCorporateAmtIncomeTest` | compound | yes | yes, [`camtTest_fixed`](../proofs/Agreement/Federal/Business.lean) | no | no | no | none | 1 | 0 |  |
 | `CorporateAlternativeMinimumTax` | compound | yes | yes, [`camt_fixed`](../proofs/Agreement/Federal/Business.lean) | no | no | no | none | 2 | 0 |  |
 | `OwesBaseErosionTax` | compound | yes | yes, [`beatTest_fixed`](../proofs/Agreement/Federal/Business.lean) | no | no | no | none | 1 | 0 |  |
@@ -120,7 +120,7 @@ They are defined in [PROCESS.md](../proofs/PROCESS.md). They are separate facts 
 | `MayPayWithForm941` | compound | yes | yes, [`withReturn_fixed`](../proofs/Agreement/Federal/Business.lean) | no | no | no | none | 1 | 0 |  |
 | `DepositShortfallAllowed` | rate | yes | yes, [`shortfall_fixed`](../proofs/Agreement/Federal/Business.lean) | no | no | no | none | 1 | 0 |  |
 | `ForeignPersonWithholding` | table | yes | yes, [`fdap_fixed`](../proofs/Agreement/Federal/Business.lean) | no | no | no | no list | 1 | 0 |  |
-| `ForeignSellerWithholding` | compound | yes | yes, [`firpta_fixed`](../proofs/Agreement/Federal/Business.lean) | no | no | no | none | 1 | 0 |  |
+| `ForeignSellerWithholding` | compound | yes | yes, [`firpta_fixed`](../proofs/Agreement/Federal/Business.lean) | no | no | no | none | 2 | 0 |  |
 | `ForeignPartnerWithholding` | table | yes | yes, [`partner_fixed`](../proofs/Agreement/Federal/Business.lean) | no | no | no | no list | 2 | 0 |  |
 | `PartnershipInterestSaleWithholding` | rate | yes | yes, [`interestSale_fixed`](../proofs/Agreement/Federal/Business.lean) | no | no | no | no list | 1 | 0 |  |
 | `WholeDollars` | rate | yes | yes, [`lineWhole_fixed`](../proofs/Agreement/Federal/Return.lean) | no | no | no | no list | 2 | 0 |  |
@@ -137,7 +137,7 @@ They are defined in [PROCESS.md](../proofs/PROCESS.md). They are separate facts 
 | `Form8995Minimum` | compound | yes | yes, [`lineQbiMin_fixed`](../proofs/Agreement/Federal/Return.lean) | no | no | no | no list | 1 | 0 |  |
 | `Form8995Allowed` | compound | yes | yes, [`lineQbiSimple_fixed`](../proofs/Agreement/Federal/Return.lean) | no | no | no | no list | 1 | 0 |  |
 | `EarnedIncomeCreditPossible` | compound | yes | yes, [`lineEic_fixed`](../proofs/Agreement/Federal/Return.lean) | no | no | no | no list | 1 | 0 |  |
-| `Form1040Tax` | compound | yes | yes, [`lineTax_fixed`](../proofs/Agreement/Federal/Return.lean) | no | no | no | no list | 1 | 0 |  |
+| `Form1040Tax` | compound | yes | yes, [`lineTax_fixed`](../proofs/Agreement/Federal/Return.lean) | no | no | no | no list | 2 | 0 |  |
 | `LateReturnPenalty` | compound | yes | yes, [`lateReturn_fixed`](../proofs/Agreement/Federal/Penalties.lean) | no | no | no | none | 4 | 0 | agrees |
 | `LatePaymentPenalty` | compound | yes | yes, [`latePayment_fixed`](../proofs/Agreement/Federal/Penalties.lean) | no | no | no | none | 4 | 0 |  |
 | `CorporateEstimatedInstallment` | compound | yes | yes, [`corpInstallment_fixed`](../proofs/Agreement/Federal/Penalties.lean) | no | yes, 1 | no | none | 3 | 1 |  |
@@ -273,7 +273,7 @@ They are defined in [PROCESS.md](../proofs/PROCESS.md). They are separate facts 
 | `FloridaLeaseholdIntangibleTax` | compound | yes | yes, [`leaseholdTax_fixed`](../proofs/Agreement/Florida/SalesMore.lean) | no | no | no | none | 1 | 0 |  |
 | `FloridaLeaseholdTaxPayment` | table | yes | yes, [`leaseholdPayment_fixed`](../proofs/Agreement/Florida/SalesMore.lean) | no | no | no | none | 1 | 0 |  |
 | `FloridaCommunicationsTax` | table | yes | yes, [`communications_fixed`](../proofs/Agreement/Florida/Utilities.lean) | no | no | no | no list | 4 | 0 |  |
-| `FloridaLocalCommunicationsTax` | rate | yes | yes, [`localCommunications_fixed`](../proofs/Agreement/Florida/Utilities.lean) | no | no | no | none | 2 | 0 |  |
+| `FloridaLocalCommunicationsTax` | rate | yes | yes, [`localCommunications_fixed`](../proofs/Agreement/Florida/Utilities.lean) | no | no | no | none | 3 | 0 |  |
 | `FloridaGrossReceiptsTax` | rate | yes | yes, [`grossReceipts_fixed`](../proofs/Agreement/Florida/Utilities.lean) | no | no | no | no list | 2 | 0 |  |
 | `FloridaGasIndexTax` | compound | yes | yes, [`gasIndex_fixed`](../proofs/Agreement/Florida/Utilities.lean) | no | no | no | none | 2 | 0 |  |
 | `FloridaFuelTax` | table | yes | yes, [`fuel_fixed`](../proofs/Agreement/Florida/Utilities.lean) | no | no | no | none | 3 | 0 | agrees |
@@ -320,7 +320,7 @@ They are defined in [PROCESS.md](../proofs/PROCESS.md). They are separate facts 
 | `FloridaCitrusAssessmentByWeight` | compound | yes | yes, [`citrusWeight_fixed`](../proofs/Agreement/Florida/Industry.lean) | no | no | no | none | 1 | 0 |  |
 | `FloridaInsurancePremiumTax` | table | yes | yes, [`premiumTax_fixed`](../proofs/Agreement/Florida/Industry.lean) | no | no | no | none | 2 | 0 |  |
 | `FloridaInsurerSalaryCredit` | compound | yes | yes, [`salaryCredit_fixed`](../proofs/Agreement/Florida/Industry.lean) | no | no | no | none | 1 | 0 |  |
-| `FloridaPremiumTaxAfterCredits` | compound | yes | yes, [`premiumNet_fixed`](../proofs/Agreement/Florida/Industry.lean) | no | no | no | none | 1 | 0 |  |
+| `FloridaPremiumTaxAfterCredits` | compound | yes | yes, [`premiumNet_fixed`](../proofs/Agreement/Florida/Industry.lean) | no | no | no | none | 2 | 0 |  |
 | `FloridaFirePremiumPart` | table | yes | yes, [`firePart_fixed`](../proofs/Agreement/Florida/Industry.lean) | no | no | no | no list | 1 | 0 |  |
 | `FloridaFireMarshalAssessment` | rate | yes | yes, [`fireMarshal_fixed`](../proofs/Agreement/Florida/Industry.lean) | no | no | no | none | 1 | 0 |  |
 | `FloridaCommercialFireSurcharge` | rate | yes | yes, [`fireCommercial_fixed`](../proofs/Agreement/Florida/Industry.lean) | no | no | no | none | 1 | 0 |  |

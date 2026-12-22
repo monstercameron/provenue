@@ -1104,24 +1104,36 @@ func qbiThreshold(status, year int64) int64 {
 
 // AcaAverageEmployees computes the average number of full-time employees and full-time equivalents
 // over last year, rounded down as the regulation says. At 50 or more the employer must offer health
-// coverage or may owe a payment.
+// coverage or may owe a payment. An employer may round the equivalents of each month to hundredths
+// first; near 50 that can decide.
 //
 // Law: IRC 4980H(c)(2)(A), (E); 26 CFR 54.4980H-2(b)(1)
 //
 // Arguments:
 //   - fullTimeMonths: Full-time employees (30+ hours a week) added up over the 12 months of last year (whole number)
 //   - partTimeHours: Hours worked by all other employees over the 12 months, counting at most 120 hours per person per month (whole number)
-func AcaAverageEmployees(fullTimeMonths, partTimeHours int64) (int64, error) {
+//   - rounds: Does the employer round each month's equivalents (the month's hours of these other employees divided by 120) to hundredths? Usually No. It matters only for an average within a hundredth of 50 (0 No, 1 Yes)
+//   - roundedEquivalents: Only if Yes: the sum of the 12 rounded months, in hundredths, so 119.96 is entered as 11996. Otherwise 0 (whole number)
+func AcaAverageEmployees(fullTimeMonths, partTimeHours, rounds, roundedEquivalents int64) (int64, error) {
 	if fullTimeMonths < 0 || fullTimeMonths > 60_000_000 {
 		return 0, &RangeError{"AcaAverageEmployees", "fullTimeMonths", fullTimeMonths, 0, 60_000_000}
 	}
 	if partTimeHours < 0 || partTimeHours > 10_000_000_000 {
 		return 0, &RangeError{"AcaAverageEmployees", "partTimeHours", partTimeHours, 0, 10_000_000_000}
 	}
-	return acaAverageEmployees(fullTimeMonths, partTimeHours), nil
+	if rounds < 0 || rounds > 1 {
+		return 0, &RangeError{"AcaAverageEmployees", "rounds", rounds, 0, 1}
+	}
+	if roundedEquivalents < 0 || roundedEquivalents > 10_000_000_000 {
+		return 0, &RangeError{"AcaAverageEmployees", "roundedEquivalents", roundedEquivalents, 0, 10_000_000_000}
+	}
+	return acaAverageEmployees(fullTimeMonths, partTimeHours, rounds, roundedEquivalents), nil
 }
 
-func acaAverageEmployees(fullTimeMonths, partTimeHours int64) int64 {
+func acaAverageEmployees(fullTimeMonths, partTimeHours, rounds, roundedEquivalents int64) int64 {
+	if rounds == 1 {
+		return (fullTimeMonths*(acaHoursPerFte*100) + max(partTimeHours*100-acaHoursPerFte*6, min(partTimeHours*100+acaHoursPerFte*6, roundedEquivalents*acaHoursPerFte))) / (acaHoursPerFte * 1_200)
+	}
 	return (fullTimeMonths*acaHoursPerFte + partTimeHours) / (acaHoursPerFte * 12)
 }
 
@@ -1134,25 +1146,33 @@ func acaAverageEmployees(fullTimeMonths, partTimeHours int64) int64 {
 // Arguments:
 //   - fullTimeMonths: Full-time employees (30+ hours a week) added up over the 12 months of last year (whole number)
 //   - partTimeHours: Hours worked by all other employees over the 12 months, counting at most 120 hours per person per month (whole number)
+//   - rounds: Does the employer round each month's equivalents (the month's hours of these other employees divided by 120) to hundredths? Usually No. It matters only for an average within a hundredth of 50 (0 No, 1 Yes)
+//   - roundedEquivalents: Only if Yes: the sum of the 12 rounded months, in hundredths, so 119.96 is entered as 11996. Otherwise 0 (whole number)
 //   - seasonal: Were there more than 50 full-time employees and equivalents on 120 days or fewer last year, and were those above 50 seasonal workers? (0 No, 1 Yes)
-func AcaIsLargeEmployer(fullTimeMonths, partTimeHours, seasonal int64) (int64, error) {
+func AcaIsLargeEmployer(fullTimeMonths, partTimeHours, rounds, roundedEquivalents, seasonal int64) (int64, error) {
 	if fullTimeMonths < 0 || fullTimeMonths > 60_000_000 {
 		return 0, &RangeError{"AcaIsLargeEmployer", "fullTimeMonths", fullTimeMonths, 0, 60_000_000}
 	}
 	if partTimeHours < 0 || partTimeHours > 10_000_000_000 {
 		return 0, &RangeError{"AcaIsLargeEmployer", "partTimeHours", partTimeHours, 0, 10_000_000_000}
 	}
+	if rounds < 0 || rounds > 1 {
+		return 0, &RangeError{"AcaIsLargeEmployer", "rounds", rounds, 0, 1}
+	}
+	if roundedEquivalents < 0 || roundedEquivalents > 10_000_000_000 {
+		return 0, &RangeError{"AcaIsLargeEmployer", "roundedEquivalents", roundedEquivalents, 0, 10_000_000_000}
+	}
 	if seasonal < 0 || seasonal > 1 {
 		return 0, &RangeError{"AcaIsLargeEmployer", "seasonal", seasonal, 0, 1}
 	}
-	return acaIsLargeEmployer(fullTimeMonths, partTimeHours, seasonal), nil
+	return acaIsLargeEmployer(fullTimeMonths, partTimeHours, rounds, roundedEquivalents, seasonal), nil
 }
 
-func acaIsLargeEmployer(fullTimeMonths, partTimeHours, seasonal int64) int64 {
+func acaIsLargeEmployer(fullTimeMonths, partTimeHours, rounds, roundedEquivalents, seasonal int64) int64 {
 	if seasonal == 1 {
 		return 0
 	}
-	if acaLargeEmployerSize <= acaAverageEmployees(fullTimeMonths, partTimeHours) {
+	if acaLargeEmployerSize <= acaAverageEmployees(fullTimeMonths, partTimeHours, rounds, roundedEquivalents) {
 		return 1
 	}
 	return 0
@@ -1353,8 +1373,9 @@ func ownerTaxableIncome(income, seTax, qbiDeduction, status, spouseItemizes, add
 
 // QualifiedBusinessIncome computes a sole owner's business profit less the deductible half of the
 // self-employment tax, the owner's health insurance and retirement deductions, items that do not count
-// and losses carried over. A negative result gives no deduction this year and is carried to the next.
-// A partner or an S corporation shareholder starts from the income reported on Schedule K-1 instead.
+// and losses carried over. A negative result gives no deduction this year and counts in the next,
+// unless the loss comes from a service business whose owner has a high income: then it never counts. A
+// partner or an S corporation shareholder starts from the income reported on Schedule K-1 instead.
 //
 // Law: IRC 199A(c)(1) to (4), 164(f); 26 CFR 1.199A-3(b)(1)(vi)
 //
@@ -1647,7 +1668,7 @@ func individualAlternativeMinimumTax(minimumIncome, regularTax, foreignCredit, s
 // real estate trust dividends and publicly traded partnership income comes on top. The sum is at most
 // 20% of taxable income less net capital gain, but at least $400 for an active business with an income
 // of $1,000 or more ($415 and $1,030 in 2027). A business loss gives no deduction and counts in the
-// next year.
+// next year, except a loss of a service business when taxable income is above the range.
 //
 // Law: IRC 199A(a), (b)(1) to (3), (d)(3), (i); 26 CFR 1.199A-1(d); Rev. Proc. 2025-32, sec. 4.26;
 // Rev. Proc. 2026-35, sec. 3.28
@@ -1659,7 +1680,7 @@ func individualAlternativeMinimumTax(minimumIncome, regularTax, foreignCredit, s
 //   - taxableIncome: Taxable income before this deduction and before the limit on itemized deductions of section 68 (cents)
 //   - capitalGain: Net capital gain and qualified dividends (cents)
 //   - status: Filing status (0 Single or surviving spouse, 1 Married filing jointly, 2 Head of household, 3 Married filing separately)
-//   - serviceBusiness: Is this a specified service business? (0 No, 1 Yes)
+//   - serviceBusiness: Does the business work in health, law, accounting, actuarial science, performing arts, consulting, athletics, finance, brokerage, investing or trading, or does it live from the fame or skill of its people? Usually No. Also No if this work brings less than 10% of its gross receipts (5% if they are above $25 million) (0 No, 1 Yes)
 //   - active: Does the owner materially participate, in general by working in the business more than 500 hours a year? (needed for the $400 minimum) (0 No, 1 Yes)
 //   - reitIncome: Qualified dividends of real estate investment trusts and income of publicly traded partnerships, less losses (cents)
 //   - year: Year in which the tax year begins (0 2026, 1 2027)
@@ -1746,9 +1767,9 @@ func qbiDeduction(businessIncome, wages, property, taxableIncome, capitalGain, s
 // Law: IRC 1374(c)(2), (d)(2)(A)
 //
 // Arguments:
-//   - builtInAtStart: Net unrealized built-in gain on the first day as an S corporation (cents)
+//   - builtInAtStart: Net unrealized built-in gain on the first day as an S corporation, with income earned and costs owed on that day but not yet taxed or deducted (cents)
 //   - taxedBefore: Net recognized built-in gain of earlier years in the recognition period (cents)
-//   - recognized: Recognized built-in gains less recognized built-in losses of the year, plus any amount carried from last year (cents)
+//   - recognized: Recognized built-in gains less recognized built-in losses of the year, plus any amount carried from last year. Include income earned before the change to an S corporation and received this year, and deduct costs from before it that are deducted this year (cents)
 //   - taxableIncome: Taxable income figured as if it were a C corporation, without loss carryforwards (cents)
 func BuiltInGainTaxed(builtInAtStart, taxedBefore, recognized, taxableIncome int64) (int64, error) {
 	if builtInAtStart < 0 || builtInAtStart > 1_000_000_000_000 {
@@ -1777,9 +1798,9 @@ func builtInGainTaxed(builtInAtStart, taxedBefore, recognized, taxableIncome int
 // Law: IRC 1374(d)(2)(B); 26 CFR 1.1374-2(c)
 //
 // Arguments:
-//   - builtInAtStart: Net unrealized built-in gain on the first day as an S corporation (cents)
+//   - builtInAtStart: Net unrealized built-in gain on the first day as an S corporation, with income earned and costs owed on that day but not yet taxed or deducted (cents)
 //   - taxedBefore: Net recognized built-in gain of earlier years in the recognition period (cents)
-//   - recognized: Recognized built-in gains less recognized built-in losses of the year, plus any amount carried from last year (cents)
+//   - recognized: Recognized built-in gains less recognized built-in losses of the year, plus any amount carried from last year. Include income earned before the change to an S corporation and received this year, and deduct costs from before it that are deducted this year (cents)
 //   - taxableIncome: Taxable income figured as if it were a C corporation, without loss carryforwards (cents)
 func BuiltInGainCarriedForward(builtInAtStart, taxedBefore, recognized, taxableIncome int64) (int64, error) {
 	if builtInAtStart < 0 || builtInAtStart > 1_000_000_000_000 {
@@ -1810,9 +1831,9 @@ func builtInGainCarriedForward(builtInAtStart, taxedBefore, recognized, taxableI
 // Law: IRC 1374(a), (b), 11(b)
 //
 // Arguments:
-//   - builtInAtStart: Net unrealized built-in gain on the first day as an S corporation (cents)
+//   - builtInAtStart: Net unrealized built-in gain on the first day as an S corporation, with income earned and costs owed on that day but not yet taxed or deducted (cents)
 //   - taxedBefore: Net recognized built-in gain of earlier years in the recognition period (cents)
-//   - recognized: Recognized built-in gains less recognized built-in losses of the year, plus any amount carried from last year (cents)
+//   - recognized: Recognized built-in gains less recognized built-in losses of the year, plus any amount carried from last year. Include income earned before the change to an S corporation and received this year, and deduct costs from before it that are deducted this year (cents)
 //   - taxableIncome: Taxable income figured as if it were a C corporation, without loss carryforwards (cents)
 //   - lossCarryforward: Net operating losses from C corporation years (cents)
 //   - creditCarryforward: Business credits from C corporation years that may be used this year (cents)
@@ -1844,15 +1865,18 @@ func builtInGainsTax(builtInAtStart, taxedBefore, recognized, taxableIncome, los
 
 // ExcessNetPassiveIncome computes the part of net passive income that is taxed: the share of passive
 // income above 25% of gross receipts, applied to net passive income, and at most taxable income.
+// Passive income that is recognized built-in gain is left out, because the built-in gains tax covers
+// it.
 //
 // Law: IRC 1375(b)
 //
 // Arguments:
-//   - grossReceipts: Gross receipts of the year (cents)
-//   - passiveIncome: Passive investment income of the year (cents)
-//   - netPassiveIncome: Passive investment income less the deductions directly connected with it (cents)
+//   - grossReceipts: Gross receipts of the year, with all passive income (cents)
+//   - passiveIncome: Passive investment income of the year: rents, royalties, dividends, interest and annuities (cents)
+//   - netPassiveIncome: Passive investment income, without the part entered below as built-in gain, less the deductions directly connected with the rest (cents)
 //   - taxableIncome: Taxable income figured as if it were a C corporation, without loss carryforwards (cents)
-func ExcessNetPassiveIncome(grossReceipts, passiveIncome, netPassiveIncome, taxableIncome int64) (int64, error) {
+//   - builtInPart: Part of the passive income that counts as recognized built-in gain, such as rent or interest earned before the company became an S corporation and paid this year (Form 1120-S, Schedule D, Part III). Usually 0; above 0 only within five years of the change from a C corporation (cents)
+func ExcessNetPassiveIncome(grossReceipts, passiveIncome, netPassiveIncome, taxableIncome, builtInPart int64) (int64, error) {
 	if grossReceipts < 0 || grossReceipts > 1_000_000_000_000 {
 		return 0, &RangeError{"ExcessNetPassiveIncome", "grossReceipts", grossReceipts, 0, 1_000_000_000_000}
 	}
@@ -1865,11 +1889,15 @@ func ExcessNetPassiveIncome(grossReceipts, passiveIncome, netPassiveIncome, taxa
 	if taxableIncome < -1_000_000_000_000 || taxableIncome > 1_000_000_000_000 {
 		return 0, &RangeError{"ExcessNetPassiveIncome", "taxableIncome", taxableIncome, -1_000_000_000_000, 1_000_000_000_000}
 	}
-	return excessNetPassiveIncome(grossReceipts, passiveIncome, netPassiveIncome, taxableIncome), nil
+	if builtInPart < 0 || builtInPart > 1_000_000_000 {
+		return 0, &RangeError{"ExcessNetPassiveIncome", "builtInPart", builtInPart, 0, 1_000_000_000}
+	}
+	return excessNetPassiveIncome(grossReceipts, passiveIncome, netPassiveIncome, taxableIncome, builtInPart), nil
 }
 
-func excessNetPassiveIncome(grossReceipts, passiveIncome, netPassiveIncome, taxableIncome int64) int64 {
-	scaledIncome := passiveIncome * (rateScale / passiveIncomeShare)
+func excessNetPassiveIncome(grossReceipts, passiveIncome, netPassiveIncome, taxableIncome, builtInPart int64) int64 {
+	counted := max(0, passiveIncome-builtInPart)
+	scaledIncome := counted * (rateScale / passiveIncomeShare)
 	return min(max(0, taxableIncome), halfUp(netPassiveIncome*max(0, scaledIncome-grossReceipts), max(1, scaledIncome)))
 }
 
@@ -1879,12 +1907,13 @@ func excessNetPassiveIncome(grossReceipts, passiveIncome, netPassiveIncome, taxa
 // Law: IRC 1375(a), 11(b)
 //
 // Arguments:
-//   - grossReceipts: Gross receipts of the year (cents)
-//   - passiveIncome: Passive investment income of the year (cents)
-//   - netPassiveIncome: Passive investment income less the deductions directly connected with it (cents)
+//   - grossReceipts: Gross receipts of the year, with all passive income (cents)
+//   - passiveIncome: Passive investment income of the year: rents, royalties, dividends, interest and annuities (cents)
+//   - netPassiveIncome: Passive investment income, without the part entered below as built-in gain, less the deductions directly connected with the rest (cents)
 //   - taxableIncome: Taxable income figured as if it were a C corporation, without loss carryforwards (cents)
+//   - builtInPart: Part of the passive income that counts as recognized built-in gain, such as rent or interest earned before the company became an S corporation and paid this year (Form 1120-S, Schedule D, Part III). Usually 0; above 0 only within five years of the change from a C corporation (cents)
 //   - hasOldEarnings: Does it have accumulated earnings and profits from C corporation years at year end? (0 No, 1 Yes)
-func ExcessPassiveIncomeTax(grossReceipts, passiveIncome, netPassiveIncome, taxableIncome, hasOldEarnings int64) (int64, error) {
+func ExcessPassiveIncomeTax(grossReceipts, passiveIncome, netPassiveIncome, taxableIncome, builtInPart, hasOldEarnings int64) (int64, error) {
 	if grossReceipts < 0 || grossReceipts > 1_000_000_000_000 {
 		return 0, &RangeError{"ExcessPassiveIncomeTax", "grossReceipts", grossReceipts, 0, 1_000_000_000_000}
 	}
@@ -1897,15 +1926,18 @@ func ExcessPassiveIncomeTax(grossReceipts, passiveIncome, netPassiveIncome, taxa
 	if taxableIncome < -1_000_000_000_000 || taxableIncome > 1_000_000_000_000 {
 		return 0, &RangeError{"ExcessPassiveIncomeTax", "taxableIncome", taxableIncome, -1_000_000_000_000, 1_000_000_000_000}
 	}
+	if builtInPart < 0 || builtInPart > 1_000_000_000 {
+		return 0, &RangeError{"ExcessPassiveIncomeTax", "builtInPart", builtInPart, 0, 1_000_000_000}
+	}
 	if hasOldEarnings < 0 || hasOldEarnings > 1 {
 		return 0, &RangeError{"ExcessPassiveIncomeTax", "hasOldEarnings", hasOldEarnings, 0, 1}
 	}
-	return excessPassiveIncomeTax(grossReceipts, passiveIncome, netPassiveIncome, taxableIncome, hasOldEarnings), nil
+	return excessPassiveIncomeTax(grossReceipts, passiveIncome, netPassiveIncome, taxableIncome, builtInPart, hasOldEarnings), nil
 }
 
-func excessPassiveIncomeTax(grossReceipts, passiveIncome, netPassiveIncome, taxableIncome, hasOldEarnings int64) int64 {
+func excessPassiveIncomeTax(grossReceipts, passiveIncome, netPassiveIncome, taxableIncome, builtInPart, hasOldEarnings int64) int64 {
 	if hasOldEarnings == 1 {
-		return federalCorporateIncomeTax(excessNetPassiveIncome(grossReceipts, passiveIncome, netPassiveIncome, taxableIncome))
+		return federalCorporateIncomeTax(excessNetPassiveIncome(grossReceipts, passiveIncome, netPassiveIncome, taxableIncome, builtInPart))
 	}
 	return 0
 }
@@ -2715,24 +2747,38 @@ func foreignPersonWithholding(payment, payee, treatyRate int64) int64 {
 
 // ForeignSellerWithholding computes the tax a buyer withholds from the price when the seller of U.S.
 // real estate is a foreign person: 15%; for a home the buyer will live in, nothing up to $300,000 and
-// 10% up to $1,000,000.
+// 10% up to $1,000,000. The share of sellers who are not foreign is left out. In a foreclosure with
+// the notices to the court and the IRS it is at most what the former owner gets from the sale, and
+// nothing is withheld when the only secured lender takes the property and nobody gets money.
 //
-// Law: IRC 1445(a), (b)(5), (c)(4)
+// Law: IRC 1445(a), (b)(5), (c)(4); 26 CFR 1.1445-1(b), 1.1445-2(d)(3)
 //
 // Arguments:
-//   - amountRealized: Amount realized by the seller, usually the price (cents)
+//   - amountRealized: Amount realized for the whole property, usually the price (cents)
 //   - buyerHome: Is the buyer an individual who, with family, will live there on at least half of the days it is used in each of the first two years? (0 No, 1 Yes)
-func ForeignSellerWithholding(amountRealized, buyerHome int64) (int64, error) {
+//   - domesticPart: Part of that amount that belongs to sellers who are not foreign, split by what each seller paid into the property; a married couple counts half each. Usually 0: every seller is foreign (cents)
+//   - way: How does the property change hands? Usually an ordinary sale. The other two answers need notices to the IRS; without them answer: ordinary sale (0 Ordinary sale, 1 Foreclosure sale, 2 Deed to the lender in lieu of foreclosure)
+//   - toFormerOwner: Only in a foreclosure sale: the amount that the court or trustee gives to the foreign former owner. Debts that the sale pays off or ends do not count. Otherwise 0 (cents)
+func ForeignSellerWithholding(amountRealized, buyerHome, domesticPart, way, toFormerOwner int64) (int64, error) {
 	if amountRealized < 0 || amountRealized > 1_000_000_000_000 {
 		return 0, &RangeError{"ForeignSellerWithholding", "amountRealized", amountRealized, 0, 1_000_000_000_000}
 	}
 	if buyerHome < 0 || buyerHome > 1 {
 		return 0, &RangeError{"ForeignSellerWithholding", "buyerHome", buyerHome, 0, 1}
 	}
-	return foreignSellerWithholding(amountRealized, buyerHome), nil
+	if domesticPart < 0 || domesticPart > 1_000_000_000_000 {
+		return 0, &RangeError{"ForeignSellerWithholding", "domesticPart", domesticPart, 0, 1_000_000_000_000}
+	}
+	if way < 0 || way > 2 {
+		return 0, &RangeError{"ForeignSellerWithholding", "way", way, 0, 2}
+	}
+	if toFormerOwner < 0 || toFormerOwner > 1_000_000_000_000 {
+		return 0, &RangeError{"ForeignSellerWithholding", "toFormerOwner", toFormerOwner, 0, 1_000_000_000_000}
+	}
+	return foreignSellerWithholding(amountRealized, buyerHome, domesticPart, way, toFormerOwner), nil
 }
 
-func foreignSellerWithholding(amountRealized, buyerHome int64) int64 {
+func foreignSellerWithholding(amountRealized, buyerHome, domesticPart, way, toFormerOwner int64) int64 {
 	var rate int64
 	if buyerHome == 1 {
 		if amountRealized <= foreignSellerHomeExempt {
@@ -2747,7 +2793,14 @@ func foreignSellerWithholding(amountRealized, buyerHome int64) int64 {
 	} else {
 		rate = foreignSellerRate
 	}
-	return halfUp(amountRealized*rate, rateScale)
+	ordinary := halfUp(max(0, amountRealized-domesticPart)*rate, rateScale)
+	if way == 0 {
+		return ordinary
+	}
+	if way == 1 {
+		return min(ordinary, toFormerOwner)
+	}
+	return 0
 }
 
 // ForeignPartnerWithholding computes the tax a partnership pays on a foreign partner's share of its
@@ -8060,7 +8113,7 @@ func AcaPaymentNoCoverageYear(fullTime int64) (int64, error) {
 }
 
 func acaPaymentNoCoverageYear(fullTime int64) int64 {
-	if acaIsLargeEmployer(fullTime*12, 0, 0) == 1 {
+	if acaIsLargeEmployer(fullTime*12, 0, 0, 0, 0) == 1 {
 		return acaPaymentNoCoverage(fullTime, 0) * 12
 	}
 	return 0

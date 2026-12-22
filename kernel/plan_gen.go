@@ -340,8 +340,8 @@ func (p ClosingPlan) Run() (*ClosingAnswer, error) {
 	}
 	var sellerTax int64
 	if foreignSeller == 1 {
-		sellerTax = foreignSellerWithholding(price, buyerWillLiveThere)
-		a.tax(4, sellerTax, price, price, buyerWillLiveThere)
+		sellerTax = foreignSellerWithholding(price, buyerWillLiveThere, 0, 0, 0)
+		a.tax(4, sellerTax, price, price, buyerWillLiveThere, 0, 0, 0)
 	}
 	var total int64 = deedTax + deedSurtax + mortgageTax + intangibleTax
 	var withheld int64 = sellerTax
