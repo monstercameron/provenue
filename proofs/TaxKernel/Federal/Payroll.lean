@@ -179,7 +179,7 @@ theorem medicare_correct (w : Int) : Nearest (medicareEmployee.run [w]) (w * 145
 Law: IRC 3101(b)(2) "0.9 percent of wages"; 3102(f)(1) the employer withholds on wages "in excess of $200,000", ignoring filing status and the spouse's wages.
 Says: the amount withheld is 0.9% of the increase in "year-to-date pay above $200,000" caused by this paycheck, to the nearest cent.
 Why: as for Social Security, the crossing paycheck is the hard case.
-Limits: this is what the employer withholds. The employee's own liability depends on filing status and is settled on Form 8959. -/
+Limits: this is what the employer withholds. The employee's own liability depends on filing status and is settled on Form 8959. Tax on tips is withheld only as far as the employer holds money of the employee (3102(c)(1)); that is a condition of the rule. -/
 theorem additionalMedicare_correct (w y : Int) (hw : 0 ≤ w) :
     Nearest (additionalMedicare.run [w, y]) ((above 20000000 (y + w) - above 20000000 y) * 900) 100000 := by
   show Nearest ((min w (max 0 (w + y - 20000000)) * 900 + 100000 / 2) / 100000) _ _

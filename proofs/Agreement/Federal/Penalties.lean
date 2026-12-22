@@ -14,10 +14,11 @@ def Own.lateReturn (unpaidTax unpaidShown monthsLate monthsUnpaid over60Days : I
   let penalty := roundHalfUp tenthsOfPercent 1000
   if Yes over60Days then atLeast penalty (upTo unpaidTax 53500) else penalty
 
-/-- IRC 6651(a)(2): "0.5 percent" a month, (d)(1): "1 percent" after a levy notice, (h): 0.25 percent under an installment agreement; "not exceeding 25 percent in the aggregate". -/
-def Own.latePayment (unpaid monthsNormal monthsAfterLevyNotice monthsInstallmentPlan : Int) : Int :=
+/-- IRC 6651(a)(2): "0.5 percent" a month, (d)(1): "1 percent" after a levy notice, (h): 0.25 percent under an installment agreement; "not exceeding 25 percent in the aggregate".
+(c)(2): if the tax that should have been shown is less than the tax shown, on "such lower amount". -/
+def Own.latePayment (unpaid monthsNormal monthsAfterLevyNotice monthsInstallmentPlan overstated : Int) : Int :=
   let quarterPercents := 2 * monthsNormal + 4 * monthsAfterLevyNotice + monthsInstallmentPlan
-  roundHalfUp (unpaid * upTo quarterPercents 100) 400
+  roundHalfUp (excess unpaid overstated * upTo quarterPercents 100) 400
 
 /-- A quarter of a year's amount, to the cent. IRC 6655(d)(1)(A), 6654(d)(1)(A): "25 percent of the required annual payment". -/
 def Own.quarter (annual : Int) : Int := roundHalfUp annual 4
@@ -37,16 +38,18 @@ def Own.corporateInstallment (currentTax priorTax priorYearUsable largestIncome 
 
 /-- IRC 6654(d)(1)(B): the lesser of (i) "90 percent of the tax shown on the return for the taxable year" and (ii) "100 percent of the tax shown on the return ... for the preceding
 taxable year", if that was a full year with a return. (C): 110 percent if last year's adjusted gross income "exceeds $150,000", or $75,000 for a separate return (status 3).
-(e)(1): nothing if the tax, "reduced by the credit allowable under section 31, is less than $1,000". -/
-def Own.ownerAnnual (currentTax priorTax priorIncome withheld status priorYearUsable : Int) : Int :=
+(e)(1): nothing if the tax, "reduced by the credit allowable under section 31, is less than $1,000". (e)(2): nothing if there was no tax for a preceding taxable year of 12 months and the individual was a citizen or
+resident throughout it. -/
+def Own.ownerAnnual (currentTax priorTax priorIncome withheld status priorYearUsable noPriorTax : Int) : Int :=
+  if Yes noPriorTax then 0 else
   if currentTax - withheld < 100000 then 0 else
   let clause1 := roundHalfUp (90 * currentTax) 100
   if ¬ Yes priorYearUsable then clause1 else
   let highIncome := priorIncome > (if status = 3 then 7500000 else 15000000)
   let clause2 := if highIncome then roundHalfUp (110 * priorTax) 100 else priorTax
   upTo clause1 clause2
-def Own.ownerInstallment (currentTax priorTax priorIncome withheld status priorYearUsable : Int) : Int :=
-  Own.quarter (Own.ownerAnnual currentTax priorTax priorIncome withheld status priorYearUsable)
+def Own.ownerInstallment (currentTax priorTax priorIncome withheld status priorYearUsable noPriorTax : Int) : Int :=
+  Own.quarter (Own.ownerAnnual currentTax priorTax priorIncome withheld status priorYearUsable noPriorTax)
 
 /-- IRC 6621(a), (c): the federal short-term rate plus "3 percentage points (2 percentage points in the case of a corporation)" for overpayments, "0.5 percentage point" for the part of
 a corporation's overpayment above $10,000, 3 points for underpayments and 5 for large corporate underpayments. The short-term rates behind Rev. Rul. 2025-22, 2026-5, 2026-10,
@@ -68,11 +71,23 @@ def Own.passThroughLate (owners monthsLate _business : Int) : Int := 26000 * (ow
 
 /-- IRC 6721, 6722, Rev. Proc. 2025-32 secs. 4.57 and 4.58: $340 a return; $130 if corrected by August 1, together at most $2,095,500 (small business $698,500); $60 if corrected
 within 30 days, together at most $698,500 (small business $244,500); for all at most $4,191,500 (small business $1,397,000). -/
-def Own.informationReturns (notFixed fixedByAugust fixedIn30Days smallBusiness : Int) : Int :=
+def Own.informationReturnsCounted (notFixed fixedByAugust fixedIn30Days smallBusiness : Int) : Int :=
   let small := decide (Yes smallBusiness)
   let within30 := upTo (6000 * fixedIn30Days) (bif small then 24450000 else 69850000)
   let byAugust := upTo (13000 * fixedByAugust) (bif small then 69850000 else 209550000)
   upTo (34000 * notFixed + byAugust + within30) (bif small then 139700000 else 419150000)
+
+/-- IRC 6721(c), 6722(c): returns that were filed on time with an error and corrected by August 1 are treated "as if" they had been right, but not more of them than "the greater of" 10 or
+"one-half of 1 percent of the total number of information returns". 26 CFR 301.6721-1(d) says nothing on which returns are taken first when there are more. Taken here: either first those corrected by August 1
+or first those corrected within 30 days, whichever costs the business less. -/
+def Own.informationReturns (notFixed fixedByAugust fixedIn30Days smallBusiness contentByAugust contentIn30Days allReturns : Int) : Int :=
+  let free := atLeast (cutOff (5 * allReturns) 1000) 10
+  let errorsAugust := upTo contentByAugust fixedByAugust
+  let errorsEarly := upTo contentIn30Days fixedIn30Days
+  let augustFirst := upTo errorsAugust free
+  let earlyFirst := upTo errorsEarly free
+  let cost (freeAugust freeEarly : Int) := Own.informationReturnsCounted notFixed (excess fixedByAugust freeAugust) (excess fixedIn30Days freeEarly) smallBusiness
+  upTo (cost augustFirst (upTo errorsEarly (excess free augustFirst))) (cost (upTo errorsAugust (excess free earlyFirst)) earlyFirst)
 
 /-- IRC 6721(e)(2)(A), Rev. Proc. 2025-32 sec. 4.57(3): "Greater of (i) $690, or (ii) 10% of aggregate amount of items required to be reported correctly". -/
 def Own.intentional (amountNotReported : Int) : Int := atLeast (roundHalfUp amountNotReported 10) 69000
@@ -97,13 +112,13 @@ theorem lateReturn_fixed : Fixes lateReturn Own.lateReturn := fixes fun x hx _ s
   generalize upTo s x * upTo (upTo m 5) u = B at *
   clear a b c; rw [show max 0 (5000 * A - 500 * B) = 5000 * A - 500 * B by omega]; unfold roundHalfUp atLeast upTo Yes; omega
 theorem latePayment_fixed : Fixes latePayment Own.latePayment := by
-  inputs x a b c; rounding
+  inputs x a b c o; rounding
   refine round_scale (by decide) (by decide) ?_
-  rw [show min (a * 500 + b * 1000 + c * 250) 25000 = 250 * upTo (2 * a + 4 * b + c) 100 by unfold upTo; omega]; grind
+  rw [show min (a * 500 + b * 1000 + c * 250) 25000 = 250 * upTo (2 * a + 4 * b + c) 100 by unfold upTo; omega, excess_eq]; grind
 theorem corpInstallment_fixed : Fixes corpInstallment Own.corporateInstallment := by inputs c p u i n; law [Own.corporateInstallment, Own.quarter]
-theorem ownerAnnual_fixed : Fixes ownerAnnual Own.ownerAnnual := by inputs c p i w s y; law [Own.ownerAnnual]
+theorem ownerAnnual_fixed : Fixes ownerAnnual Own.ownerAnnual := by inputs c p i w s y z; law [Own.ownerAnnual]
 theorem ownerInstallment_fixed : Fixes ownerInstallment Own.ownerInstallment := by
-  inputs c p i w s y keeping ownerAnnual
+  inputs c p i w s y z keeping ownerAnnual
   known ownerAnnual_fixed; law [Own.ownerInstallment, Own.quarter]
 theorem irsRate_fixed : Fixes irsRate Own.irsRate := by inputs q k; law [Own.irsRate]
 theorem estAddition_fixed : Fixes estAddition Own.estimatedAddition := by
@@ -112,8 +127,13 @@ theorem estAddition_fixed : Fixes estAddition Own.estimatedAddition := by
 theorem passThroughLate_fixed : Fixes passThroughLate Own.passThroughLate := by
   inputs o m b
   rw [Own.passThroughLate, show upTo m 12 = min m 12 by unfold upTo; omega]; split <;> grind
+theorem infoCounted_fixed : Fixes infoCounted Own.informationReturnsCounted := by
+  inputs a b c s; each_choice s <;> law [Own.informationReturnsCounted]
 theorem infoReturns_fixed : Fixes infoReturns Own.informationReturns := by
-  inputs a b c s; each_choice s <;> law [Own.informationReturns]
+  inputs a b c s x y n keeping infoCounted
+  known infoCounted_fixed
+  rw [show max 10 (n * 500 / 100000) = atLeast (cutOff (5 * n) 1000) 10 by unfold atLeast cutOff; omega]
+  simp only [Own.informationReturns, upTo_eq, excess_eq]
 theorem infoIntentional_fixed : Fixes infoIntentional.rule Own.intentional := by inputs x; law [Own.intentional]
 
 end Agreement.FederalPenalties

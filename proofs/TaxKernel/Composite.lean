@@ -125,7 +125,7 @@ theorem paycheck_exempt : withheld.run [200000, 26, 0, 0, 0, 0, 0, 0, 0, 1, 0] =
 Law: top rates of 37% (IRC 1(j)(2)), 6.2%, 1.45% and 0.9% (IRC 3101).
 Says: for an employee with no other income and no extra amount on Form W-4, the four withheld taxes lie between zero and 46% of the wages plus two cents, and never exceed the wages.
 Why: a system-wide check over all four rules at once. Sign errors, unit errors or an overlap between the Social Security and Additional Medicare ranges would break it.
-Limits: other income (Step 4a) and extra withholding (Step 4c) can exceed a small paycheck; they are excluded here. -/
+Limits: other income (Step 4a) and extra withholding (Step 4c) can exceed a small paycheck; they are excluded here. So is a nonresident alien, for whom Pub. 15-T adds pay that was never earned; that is a condition of the rule. -/
 theorem withheld_bounds (w p st bx d c y x b : Int) (hw : 0 ≤ w) (hp : 1 ≤ p) (hd : 0 ≤ d) (hc : 0 ≤ c) (hb : 0 ≤ b) :
     0 ≤ withheld.run [w, p, st, bx, 0, d, c, 0, y, x, b] ∧ 100 * withheld.run [w, p, st, bx, 0, d, c, 0, y, x, b] ≤ 46 * w + 200 ∧
     withheld.run [w, p, st, bx, 0, d, c, 0, y, x, b] ≤ w := by

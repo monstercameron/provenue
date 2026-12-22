@@ -15,7 +15,11 @@ private def paycheckForm : Condition :=
     "IRS Pub. 15-T (2026)", p15tRaw, "A new employee who fails to furnish a Form W-4 will be treated as if they had checked the box for Single or Married filing separately in Step 1(c)"⟩
 private def paycheckRegular : Condition :=
   ⟨"The payment is regular pay for one pay period, not a bonus taxed at the flat 22% or 37%", "IRS Pub. 15 (2026), sec. 7", "federal/pubs/p15-2026.txt", "Withhold a flat 22%"⟩
-private def paycheck : List Condition := [withholdingYear, paycheckForm, withholdingAlien, paycheckRegular, coveredWork, collectableTips]
+/-- For a nonresident alien Pub. 15-T adds pay that was never earned to the wages, for income tax only. These rules have no input for it. -/
+private def paycheckAlien : Condition :=
+  ⟨"The employee is a U.S. citizen or resident, or a student or business apprentice from India", "IRS Pub. 15-T (2026), Withholding Adjustment for Nonresident Alien Employees", p15tRaw,
+    "Nonresident alien students from India and business apprentices from India aren’t subject to this procedure."⟩
+private def paycheck : List Condition := [withholdingYear, paycheckForm, paycheckAlien, paycheckRegular, coveredWork, collectableTips]
 
 /-! ### A corporation's year -/
 private def corporateYear : List Condition :=

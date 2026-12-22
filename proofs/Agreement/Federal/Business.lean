@@ -9,10 +9,12 @@ open FederalIncome (Own.schedule)
 /-! ## Owners -/
 
 /-- IRC 3101(b)(2), 1401(b)(2)(A): "0.9 percent" of wages, and of self-employment income, above $250,000 joint, half of that separate, $200,000 otherwise.
-1401(b)(2)(B): for self-employment income the threshold is "reduced (but not below zero)" by the wages. -/
-def Own.additionalMedicare (wages seIncome status : Int) : Int :=
+1401(b)(2)(B): for self-employment income the threshold is "reduced (but not below zero)" by the wages. 1402(b)(2): net earnings that "are less than $400" are no self-employment income.
+3201(a), Form 8959 Part III: railroad pay bears the same tax above the same threshold, counted on its own. -/
+def Own.additionalMedicare (wages netEarnings status railroadPay : Int) : Int :=
   let threshold := line status [20000000, 25000000, 20000000, 12500000]
-  roundHalfUp (9 * (excess wages threshold + excess seIncome (excess threshold wages))) 1000
+  let seIncome := if netEarnings < 400 * 100 then 0 else netEarnings
+  roundHalfUp (9 * (excess wages threshold + excess seIncome (excess threshold wages) + excess railroadPay threshold)) 1000
 /-- IRC 1411(a), (b): "3.8 percent of the lesser of" net investment income or modified adjusted gross income above $250,000 joint, half of that separate, $200,000 otherwise.
 Status 4 is an estate or trust: above the start of its highest bracket, $16,000. -/
 def Own.netInvestment (investmentIncome adjustedIncome status : Int) : Int :=
@@ -53,24 +55,28 @@ def Own.individualAmt (income regularTax foreignCredit status : Int) : Int :=
 (b)(3)(B): in a range of $75,000 (joint $150,000) above the threshold, the wage limit is phased in: 20 percent of the income is reduced by the same share of its excess over the limit as the
 share of the range that is used. (b)(2)(B): the limit is the greater of 50 percent of wages, or 25 percent of wages plus 2.5 percent of property.
 (d)(3): of a specified service business only "the applicable percentage" of income, wages and property counts, 100 percent less the share of the range that is used.
-(a)(2): not more than 20 percent of taxable income above net capital gain. (i): with $1,000 of income from an active business at least $400. -/
-def Own.qbiFull (income wages property taxableIncome capitalGain status service active : Int) : Int :=
+(c)(2): a loss counts in the next year, not in this one. (b)(1)(B): plus 20 percent of real estate trust dividends and publicly traded partnership income.
+(a)(2): not more than 20 percent of taxable income above net capital gain. (i): with $1,000 of income from an active business at least $400; for 2027 (year 1) $1,030 and $415. -/
+def Own.qbiFull (businessIncome wages property taxableIncome capitalGain status service active reitIncome year : Int) : Int :=
+  let income := atLeast businessIncome 0
   let range := if status = 1 then 15000000 else 7500000
-  let used := upTo range (excess taxableIncome (FederalIncome.Own.qbiThreshold status))
+  let used := upTo range (excess taxableIncome (FederalIncome.Own.qbiThreshold status year))
   let counted (x : Int) := if Yes service then roundHalfUp (x * (range - used)) range else x
   let share := 8 * counted income                                                                        -- 20 percent, in fortieths
   let limit := atLeast (20 * counted wages) (10 * counted wages + counted property)                       -- in fortieths
   let component := roundHalfUp (excess (share * range) (used * excess share limit)) (40 * range)
-  let deduction := upTo component (roundHalfUp (excess taxableIncome capitalGain) 5)
-  if Yes active ∧ counted income ≥ 100000 then atLeast deduction 40000 else deduction
+  let deduction := upTo (component + roundHalfUp (atLeast reitIncome 0) 5) (roundHalfUp (excess taxableIncome capitalGain) 5)
+  if Yes active ∧ counted income ≥ (if year = 1 then 103000 else 100000) then atLeast deduction (if year = 1 then 41500 else 40000) else deduction
 
 /-! ## S corporations that used to be C corporations -/
 
 /-- IRC 1374(d)(2)(A), (c)(2): the lesser of the recognized built-in gains less losses and the taxable income, and not more than the unrealized gain at the start less what was taxed before. -/
 def Own.builtInTaxed (atStart taxedBefore recognized taxableIncome : Int) : Int :=
   atLeast (upTo (upTo recognized taxableIncome) (excess atStart taxedBefore)) 0
-/-- IRC 1374(d)(2)(B): gain not taxed because of the taxable income limit "shall be treated as a recognized built-in gain in the succeeding taxable year". -/
-def Own.builtInCarry (recognized taxableIncome : Int) : Int := excess recognized (atLeast taxableIncome 0)
+/-- IRC 1374(d)(2)(B): gain not taxed because of the taxable income limit "shall be treated as a recognized built-in gain in the succeeding taxable year". (c)(2): if instead the unrealized gain of
+the start, less what was taxed before, is the lowest of the three, all of that gain is used up and nothing is carried. -/
+def Own.builtInCarry (atStart taxedBefore recognized taxableIncome : Int) : Int :=
+  if excess atStart taxedBefore < atLeast taxableIncome 0 then 0 else excess recognized (atLeast taxableIncome 0)
 /-- IRC 1374(b)(1): the highest rate of section 11(b), 21 percent; (b)(2): old operating losses are deducted; (b)(3): old business credits reduce the tax. -/
 def Own.builtInTax (atStart taxedBefore recognized taxableIncome losses credits : Int) : Int :=
   excess (percentOf (excess (Own.builtInTaxed atStart taxedBefore recognized taxableIncome) losses) 21000) credits
@@ -120,10 +126,10 @@ def Own.tipCredit (tips wages hours service tipsUnderBase : Int) : Int :=
 /-- IRC 4375, 4376: $3.47, $3.84 or $4.05 for each covered life, by the date on which the plan year ends. Lives in hundredths. -/
 def Own.planFee (lives yearEnd : Int) : Int := roundHalfUp (lives * line yearEnd [347, 384, 405]) 100
 /-- IRC 3509(a): "1.5 percent of the wages" and "20 percent" of the employee's share of Social Security (6.2, up to $184,500), Medicare (1.45) and Additional Medicare tax (0.9 above
-$200,000), (b): 3 and 40 percent if no Form 1099 was filed; section 3111: the employer's own 6.2 and 1.45 percent in full. In 1/10,000,000 cent. -/
-def Own.misclassified (wages filed1099 : Int) : Int :=
-  let incomeRate := if Yes filed1099 then 15 else 30
-  let share := if Yes filed1099 then 20 else 40
+$200,000), (b): 3 and 40 percent if no Form 1099 was filed, unless for "reasonable cause and not willful neglect"; section 3111: the employer's own 6.2 and 1.45 percent in full. In 1/10,000,000 cent. -/
+def Own.misclassified (wages filed1099 excused : Int) : Int :=
+  let incomeRate := if Yes filed1099 ∨ Yes excused then 15 else 30
+  let share := if Yes filed1099 ∨ Yes excused then 20 else 40
   let employee := 6200 * upTo wages 18450000 + 1450 * wages + 900 * excess wages 20000000
   let employer := 6200 * upTo wages 18450000 + 1450 * wages
   roundHalfUp (incomeRate * wages * 10000 + share * employee + 100 * employer) (100 * 100000)
@@ -148,8 +154,9 @@ def Own.futaYear (futaWages stateWages stateRate paidOnTime paidLate situation :
   roundHalfUp (6 * futaWages) 1000 +
     line situation [0, roundHalfUp (54 * futaWages) 1000, Own.futaAdjust futaWages stateWages stateRate paidOnTime paidLate]
 /-- IRC 3121(a)(8)(B): taxed if cash pay of the worker "is $150 or more" or the farm's expenditures for labor "equal or exceed $2,500"; the second test does not apply to hand harvest
-workers of the exception. -/
-def Own.farmTest (workerCash farmTotal handHarvest : Int) : Int :=
+workers of the exception. (b)(3)(A): work "performed by a child under the age of 18 in the employ of his father or mother" is no employment. -/
+def Own.farmTest (workerCash farmTotal handHarvest ownChild : Int) : Int :=
+  if Yes ownChild then 0 else
   if workerCash ≥ 15000 ∨ (¬ Yes handHarvest ∧ farmTotal ≥ 250000) then 1 else 0
 /-- 26 CFR 31.6302-1(b)(2), (3): semiweekly if the lookback period had "more than $50,000", or once $100,000 was reached on a day. -/
 def Own.semiweekly (lookbackTax largestDay : Int) : Int := if lookbackTax > 5000000 ∨ largestDay ≥ 10000000 then 1 else 0
@@ -179,7 +186,7 @@ def Own.partnershipSale (amountRealized : Int) : Int := roundHalfUp amountRealiz
 /-! ## Proofs -/
 
 theorem additionalMedicareLiability_fixed : Fixes additionalMedicareLiability Own.additionalMedicare := by
-  inputs w s st; each_choice st <;> law [Own.additionalMedicare]
+  inputs w s st r; each_choice st <;> law [Own.additionalMedicare]
 theorem netInvestment_fixed : Fixes netInvestment Own.netInvestment := by
   inputs i a st; each_choice st <;> law [Own.netInvestment]
 theorem withGains_fixed : Fixes withGains Own.withGains := by
@@ -214,20 +221,23 @@ theorem individualAmt_fixed : Fixes individualAmt Own.individualAmt := by
   have : 0 ≤ Own.amtTwiceExcess m st := by unfold Own.amtTwiceExcess; simp only [excess_eq]; omega
   generalize Own.amtTwiceExcess m st = E at *
   each_choice st <;> plain <;> (congr 1; omega)
-theorem qbiFull_fixed : Fixes qbiFull Own.qbiFull := fixes fun q _ _ w _ _ p _ _ t _ _ g _ _ st hs hs' sv hv hv' ac ha ha' => by
-  show qbiFull.run [q, w, p, t, g, st, sv, ac] = Own.qbiFull q w p t g st sv ac
+set_option maxHeartbeats 1000000 in
+theorem qbiFull_fixed : Fixes qbiFull Own.qbiFull := fixes fun q _ _ w _ _ p _ _ t _ _ g _ _ st hs hs' sv hv hv' ac ha ha' r _ _ y hy hy' => by
+  show qbiFull.run [q, w, p, t, g, st, sv, ac, r, y] = Own.qbiFull q w p t g st sv ac r y
   have hs : (0 : Int) ≤ st := hs
   have hs' : st ≤ (3 : Int) := hs'
   have hv : (0 : Int) ≤ sv := hv
   have hv' : sv ≤ (1 : Int) := hv'
-  have e : qbiThreshold.run [st] = FederalIncome.Own.qbiThreshold st := FederalIncome.qbiThreshold_fixed.at st hs hs'
+  have e : qbiThreshold.run [st, y] = FederalIncome.Own.qbiThreshold st y := FederalIncome.qbiThreshold_fixed.at st hs hs' y hy hy'
   have hW := qbiW_pos st
   rw [qbiFull_eval]
-  unfold Own.qbiFull qbiPart qbiKept qbiOver
+  unfold Own.qbiFull qbiPart qbiKept qbiOver qbiTwenty qbiFrom qbiLeast
   rw [e]
   simp only [show (if st = 1 then (15000000 : Int) else 7500000) = qbiW st from rfl, excess_eq, upTo_eq, atLeast_eq, Yes]
   generalize qbiW st = W at *
-  generalize FederalIncome.Own.qbiThreshold st = T
+  generalize FederalIncome.Own.qbiThreshold st y = T
+  rw [Int.max_comm q 0]
+  generalize max 0 q = q
   generalize hu : min W (max 0 (t - T)) = used
   have hc : ∀ x, halfUp.run [x * (if sv = 1 then max 0 (W - used) else W), W] = if sv = 1 then roundHalfUp (x * (W - used)) W else x := by
     intro x; split
@@ -237,12 +247,18 @@ theorem qbiFull_fixed : Fixes qbiFull Own.qbiFull := fixes fun q _ _ w _ _ p _ _
   generalize (if sv = 1 then roundHalfUp (q * (W - used)) W else q) = Q
   generalize (if sv = 1 then roundHalfUp (w * (W - used)) W else w) = A
   generalize (if sv = 1 then roundHalfUp (p * (W - used)) W else p) = B
-  rw [show max 1 (W * 40) = 40 * W by omega, halfUp_eq (by omega), halfUp_eq (by decide), Int.mul_comm Q 8, Int.mul_comm A 20, Int.mul_comm A 10]
+  rw [show max 1 (W * 40) = 40 * W by omega, halfUp_eq (by omega), halfUp_eq (by decide), halfUp_eq (by decide), Int.mul_comm Q 8, Int.mul_comm A 20, Int.mul_comm A 10]
+  have tw : ∀ x, roundHalfUp (x * 20000) 100000 = roundHalfUp x 5 := fun x => round_scale (by decide) (by decide) (by omega)
+  rw [tw, tw, Int.max_comm r 0]
   generalize roundHalfUp _ (40 * W) = x
-  law
+  generalize roundHalfUp _ 5 = R
+  generalize roundHalfUp _ 5 = L
+  clear hW hc hu e tw
+  repeat' split
+  all_goals omega
 
 theorem builtInRecognized_fixed : Fixes builtInRecognized Own.builtInTaxed := by inputs a b r t; law [Own.builtInTaxed]
-theorem builtInCarry_fixed : Fixes builtInCarry Own.builtInCarry := by inputs r t; law [Own.builtInCarry]
+theorem builtInCarry_fixed : Fixes builtInCarry Own.builtInCarry := by inputs a b r t; law [Own.builtInCarry]
 theorem builtInTax_fixed : Fixes builtInTax Own.builtInTax := by inputs a b r t l c; law [Own.builtInTax, Own.builtInTaxed]
 theorem excessPassive_fixed : Fixes excessPassive Own.excessPassive := fixes fun r hr _ p hp _ n hn _ t _ _ => by
   show excessPassive.run [r, p, n, t] = Own.excessPassive r p n t
@@ -279,7 +295,7 @@ theorem ubit_fixed : Fixes ubit Own.ubit := by inputs a b c; law [Own.ubit]
 
 theorem tipCredit_fixed : Fixes tipCredit Own.tipCredit := by inputs t w h s b; each_choice s <;> law [Own.tipCredit]
 theorem planFee_fixed : Fixes pcoriFee.rule Own.planFee := by inputs n y; each_choice y <;> law [Own.planFee]
-theorem misclassified_fixed : Fixes misclassified Own.misclassified := by inputs w f; each_choice f <;> law [Own.misclassified]
+theorem misclassified_fixed : Fixes misclassified Own.misclassified := by inputs w f e; each_choice f <;> each_choice e <;> law [Own.misclassified]
 theorem alienAddOn_fixed : Fixes alienAddOn Own.alienAddOn := by inputs p f d; each_choice p <;> each_choice f <;> law [Own.alienAddOn]
 theorem gambling_fixed : Fixes gambling Own.gambling := by inputs w b k; each_choice k <;> law [Own.gambling]
 theorem futaAdjust_fixed : Fixes futaAdjust Own.futaAdjust := by
@@ -291,7 +307,7 @@ theorem futaYear_fixed : Fixes futaYear Own.futaYear := by
   inputs w s r p l c keeping futaAdjust
   known futaAdjust_fixed
   each_choice c <;> law [Own.futaYear]
-theorem farmTest_fixed : Fixes farmTest Own.farmTest := by inputs w t h; each_choice h <;> law [Own.farmTest]
+theorem farmTest_fixed : Fixes farmTest Own.farmTest := by inputs w t h c; each_choice h <;> each_choice c <;> law [Own.farmTest]
 theorem semiweekly_fixed : Fixes semiweekly Own.semiweekly := by inputs l d; law [Own.semiweekly]
 theorem nextDay_fixed : Fixes nextDay Own.nextDay := by inputs a; law [Own.nextDay]
 theorem withReturn_fixed : Fixes withReturn Own.withReturn := by inputs a b n; each_choice n <;> law [Own.withReturn]

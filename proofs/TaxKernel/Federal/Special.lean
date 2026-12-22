@@ -1000,7 +1000,7 @@ Law: IRC 3302(c)(2)(A): the credits are reduced "by 5 percent of the tax imposed
 Says: `FutaTax` with a reduction r differs from `FutaTax` without one by the nearest cent to r times the wages below $7,000, give or take one cent of rounding, and never falls as r grows. One yearly step is 5% of 6%, or 0.3 percentage points, and five steps are
 California's 1.5% for 2026.
 Why: this proves that the existing rule already charges the credit reduction as the form does, on the same wages and with no second limit, so no separate rule is needed.
-Limits: the further additions of 3302(c)(2)(B) and (C) are part of the rate the Labor Department publishes. -/
+Limits: the further additions of 3302(c)(2)(B) and (C) are part of the rate the Labor Department publishes. The reduction applies only to wages that were also subject to state unemployment tax; a condition of `FutaTax` says that these wages were. -/
 theorem futa_creditReduction (w y r s : Int) (hw : 0 ≤ w) (hrs : r ≤ s) :
     (∃ e, Nearest e ((below 700000 (y + w) - below 700000 y) * r) 100000 ∧ futa.run [w, y, 0] + e - 1 ≤ futa.run [w, y, r] ∧ futa.run [w, y, r] ≤ futa.run [w, y, 0] + e + 1) ∧
     futa.run [w, y, r] ≤ futa.run [w, y, s] ∧ futaStep.value * futaRate.value = 300 * 100000 ∧ futaCalifornia.value = 5 * 300 := by

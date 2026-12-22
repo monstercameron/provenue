@@ -36,6 +36,8 @@ private def beatCorporation : Condition :=
     "other than a regulated investment company, a real estate investment trust, or an S corporation"
 
 /-! ### Unemployment tax for the year -/
+private def futaNotBankrupt : Condition :=
+  ircIf "The wages were not paid by the trustee of a bankruptcy estate who paid the state tax late without fault" "3302" "3302(a)(5)" "(5) In the case of wages paid by the trustee of an estate under title 11 of the United States Code"
 private def futaOneState : Condition :=
   ⟨"All wages fall under the unemployment law of one state, and that state is not a credit reduction state. For 2026 only California is one", "Instructions for Form 940 (2026), line 11", i940,
     "For 2026, California is the only credit reduction state."⟩
@@ -128,12 +130,13 @@ def federalBusiness : List (String × List Condition) :=
    ("FutaCreditAdjustment",
     [⟨"Some, but not all, of the FUTA wages were exempt from state unemployment tax, or some state tax was paid late", "Instructions for Form 940 (2026), lines 9 and 10", i940,
        "Some of the taxable FUTA wages you paid were excluded from state unemployment tax"⟩,
+     futaNotBankrupt,
      futaOneState,
      ircIf "The state tax entered includes no penalty, interest or special charge, and any tax first paid to the wrong state is entered by the day of that first payment" "3302" "3302(a)(4)"
        "shall, for purposes of credit against the tax, be deemed to have been made at the time of the erroneous payment",
      ircIf "The highest unemployment tax rate of the state is at least 5.4%" "3302" "3302(b)" "or to a rate of 5.4 percent, whichever rate is lower."]),
    ("FutaTaxForYear",
-    [futaOneState,
+    [futaOneState, futaNotBankrupt,
      ircIf "The employer paid wages of $1,500 or more in some quarter of this or last year, or had an employee in 20 different weeks of one of these years (farms and households have other tests)"
        "3306" "3306(a)" "during any calendar quarter in the calendar year or the preceding calendar year paid wages of $1,500 or more",
      ircIf "The employer is not a charity that is exempt from income tax, or a government" "3306" "3306(c)(7), (8)" "described in section 501(c)(3) which is exempt from income tax under section 501(a);"]),

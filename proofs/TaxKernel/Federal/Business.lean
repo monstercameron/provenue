@@ -1173,7 +1173,7 @@ Law: IRC 3302(a)(1), (a)(3) ("90 percent"), (b), (c)(1).
 Says: let R be 5.4% of FUTA wages less state tax paid on time and less the credit for a low state rate, not below zero. The amount added to the tax is the nearest cent to R less 90% of the state tax paid late (counted up to R).
 It is never negative, never more than 5.4% of wages, zero when the credit is earned in full, and smaller the more was paid.
 Why: paying the state late costs a tenth, not paying at all costs everything; employers often assume the reverse.
-Limits: one state; employers in several states add a Schedule A computation that is not covered. -/
+Limits: one state; employers in several states add a Schedule A computation that is not covered. A bankruptcy trustee who paid late without fault gets 100% instead of 90% (3302(a)(5)); a condition of the rule excludes that case. -/
 theorem futaAdjust_correct (w s r p l : Int) (hw : 0 ≤ w) (hs : 0 ≤ s) (hp : 0 ≤ p) (hl : 0 ≤ l) :
     Nearest (futaAdjust.run [w, s, r, p, l]) (futaMissing w s r p * 10 - min (futaMissing w s r p) (l * 100000) * 9) 1000000 ∧ 0 ≤ futaAdjust.run [w, s, r, p, l] ∧
     futaAdjust.run [w, s, r, p, l] ≤ halfUp.run [w * 5400, 100000] ∧ (futaMissing w s r p = 0 → futaAdjust.run [w, s, r, p, l] = 0) ∧
