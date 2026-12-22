@@ -1356,3 +1356,13 @@ Round 4 of the reader test starts now. Its 240 people were written before versio
 2548e57a04b7b91952abd2e87275c1c067b7af49f35ce94745c799355efadc49  people.json
 4427b62aa1045d18fc46b1ae7c869d72a5ebebeb0ae0abf0dee67ff6e4975134  questions.json
 The questions and the program do not change until the answers are in. Version 3 refused 174 of 180.
+
+### 133 · 2026-12-22 16:04:11 · RESULT · Freelancer version 4 with 240 new people: 177 of 180 refused, two wrong results
+
+Reader claude-sonnet-5-6 without the labels; 66 questions; people and questions had the published digests when the test was scored.
+Out of scope: 177 refused, 3 got a result (1.7%, exact 95% interval 0.3% to 4.8%). In scope: 59 got a result, 1 was refused (version 3: 51 and 9).
+Wrong results: a premium paid out of a health savings account (1), a worker paid by a staffing agency beside a SEP (99). In case 34 the author expected a refusal because the premiums exceed the limit of Form 7206;
+the engine applies this limit and its amount is right. The label was not changed: 3 by the label, 2 by the amount.
+Version 3 had 6 of 180 with other people. The difference can be chance (Fisher's exact test p = 0.50). The drop in mistaken refusals, 9 of 60 to 1 of 60, is larger, but the people differ too.
+The goal of the project owner, every case out of scope refused, is not met. Texts of the page and READMEs say so.
+Next: version 5 after review 014 (check of version 4). Its author will know these two cases; round 5 needs new people, whose author starts before version 5 is written.

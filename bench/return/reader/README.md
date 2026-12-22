@@ -62,5 +62,22 @@ None of the six would see a warning.
 6 of 180 is 3.3% (95% interval 1.2% to 7.1%). Version 2 let 2 of 180 other people through, so version 3 is not better on this test, and it may be worse: two more amounts are two more things to get wrong.
 The nine refused by mistake have a fact that turns out not to matter, such as a car loan from 2024 or a gift to a donor-advised fund.
 
-These people are now known to us and cannot test the next version. Version 4 (`us-freelancer-2026.v4`, 66 questions) was written with these six people in view. It asks what an amount consists of and whether it was really paid. No new
-people have tested it yet.
+These people are now known to us and cannot test the next version. Version 4 (`us-freelancer-2026.v4`, 66 questions) was written with these six people in view. It asks what an amount consists of and whether it was really paid.
+
+## Round 4 (version `us-freelancer-2026.v4`, 66 questions)
+
+240 new people by an author that knew neither our questions nor the earlier rounds ([its brief](round4/BRIEF-author.md), [people](round4/people.json), [cases it was least sure of](round4/check.md)). The digest of the list was
+published before version 4 was delivered, and the digest of the questions before the reader started. A fresh session of the model of round 3 answered without the labels ([its brief](round4/BRIEF-reader.md), [answers](round4/answers.json)).
+
+| | Refused | Got a result |
+|---|---:|---:|
+| 180 people out of scope | 177 | **3** |
+| 60 people in scope | 1 | 59 |
+
+- **1:** paid the insurance premium out of a health savings account. The withdrawal is taxed and bears an extra tax. "Any other income" names a retirement account and not a health account.
+- **99:** a staffing agency pays the only worker, who has worked full time for this person for three years. Such a worker can count for the SEP. Our questions name employees, and the reader did not count this one.
+- **34:** the premiums are higher than the law allows this person to deduct. The author expected a refusal. The engine applies the limit of Form 7206 and gives the right amount, so nobody gets a wrong tax here. We keep the label as it was written.
+
+3 of 180 is 1.7% (95% interval 0.3% to 4.8%); 2 of 180 got a wrong result. Version 3 let 6 of 180 through. With numbers this small the difference can be chance (Fisher's exact test, p = 0.50).
+Mistaken refusals of people in scope fell from 9 of 60 to 1 of 60. The people of the two rounds differ, so part of this can come from them.
+**The goal, every person out of scope refused, is not met.** These people are now known to us; the next version needs new ones.

@@ -49,7 +49,7 @@ seeing our questions. We compared our questions with it afterwards and changed t
 200 out of scope, 40 unusual but in scope. `reader/` tests whether the questions catch them. Version 3 had 20 new questions and dropped two.
 15 of the new ones were about the health insurance and the SEP. Version 4 has 10 more, nearly all about what an amount consists of. They follow from the third test and from review 009.
 
-**Version 4 has not been tested with new people.** Whoever wrote its questions knew the people of all three tests, so a good result with them would show nothing.
+**Version 4 was tested with 240 new people** ([round 4](reader/README.md)): of 180 whom it should refuse, 177 were refused, one got a right result, and two got a wrong one. One of 60 ordinary people was refused.
 
 ## Run it again
 

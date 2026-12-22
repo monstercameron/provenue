@@ -2,9 +2,9 @@ package freelancer
 
 import "testing"
 
-// TestPeople puts the answers that a reader gave for 240 people described in plain words (bench/return/reader/round3) through the engine and compares who
-// gets a result with the label of the author. It reports; it does not demand a perfect list of questions, because the answers belong to version 3 of the questions.
-// Version 4 asks more, and nobody has answered its questions for these people; the author of version 4 knew them.
+// TestPeople puts the answers that a reader gave for 240 people described in plain words (bench/return/reader/round4) through the engine and compares who
+// gets a result with the label of the author. It reports; it does not demand a perfect list of questions. The people and the questions of version 4 were fixed before
+// the reader answered.
 func TestPeople(t *testing.T) {
 	var people []struct {
 		N                                           int
@@ -17,8 +17,8 @@ func TestPeople(t *testing.T) {
 		Yes     []string
 		Notices []int
 	}
-	readJSON(t, "bench/return/reader/round3/people.json", &people)
-	readJSON(t, "bench/return/reader/round3/answers.json", &answers)
+	readJSON(t, "bench/return/reader/round4/people.json", &people)
+	readJSON(t, "bench/return/reader/round4/answers.json", &answers)
 	said := map[int]int{}
 	for i, a := range answers {
 		said[a.N] = i
@@ -29,12 +29,10 @@ func TestPeople(t *testing.T) {
 		in := inScope(p.Receipts*100, p.Expenses*100, p.Payments*100)
 		in.HealthPremiums, in.SepContribution = p.Premiums*100, p.Sep*100
 		for _, id := range a.Yes {
-			if id == "sepRateBelow" { // its name in version 3
-				id = "sepLowRate"
+			if _, ok := in.Answers[id]; !ok {
+				t.Fatalf("%d: no question %q", p.N, id)
 			}
-			if _, ok := in.Answers[id]; ok {
-				in.Answers[id] = true
-			}
+			in.Answers[id] = true
 		}
 		label := map[bool]string{true: "in scope", false: "out of scope"}[p.InScope]
 		out := Run(in)

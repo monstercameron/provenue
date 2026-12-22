@@ -25,7 +25,8 @@ Five invented people can be filled in with one click. Two are in scope, one of t
 - **Proved in Lean 4:** statements about the tax rules in `kernel/`. The Go code of the rules is printed from the same Lean definitions. A proof shows that the code matches the written rule. It does not
   show that the rule reads the law correctly, so "proved" does not mean "correct". See [`proofs/PROOF_NOTES.md`](../proofs/PROOF_NOTES.md).
 - **Tested, not proved:** everything in `freelancer/`: how amounts are read, which answers are sent to the engine, how the result is shown. This Go code is written by hand; only the code in `kernel/` is printed from Lean.
-- **Not done:** a review by a tax professional, and a test of version 4 with people whom its author did not know.
+- **Tested with 240 invented people that its author did not know:** 177 of 180 refused as they should be, two wrong results, 59 of 60 ordinary people served ([round 4](../bench/return/reader/README.md)).
+- **Not done:** a review by a tax professional, and a test with real people.
 
 ## How it is built
 
