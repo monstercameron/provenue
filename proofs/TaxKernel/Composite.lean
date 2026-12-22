@@ -34,7 +34,7 @@ def employerTaxes : Rule :=
     records := ["fed-social-security-employer", "fed-medicare-employer", "fed-futa", "fl-reemployment-tax"], cite := "IRC 3111, 3301; s. 443.131, Fla. Stat. (2026)"
     doc := "Social Security, Medicare, federal unemployment (FUTA) and Florida reemployment tax the employer pays on top of the wages of one paycheck."
     inputs := [⟨"wages", "cents", 0, maxWages, "Taxable wages in this paycheck"⟩, ⟨"ytdWages", "cents", 0, maxAmt, "Wages already paid to this employee this year by this employer"⟩,
-      ⟨"futaCreditReduction", "rate", 0, 5400, "FUTA credit reduction per 100,000; zero for Florida in 2026"⟩, ⟨"reemploymentRate", "rate", 0, 5400, "Florida reemployment tax rate per 100,000: 2700 for a new employer"⟩]
+      ⟨"futaCreditReduction", "rate", 0, 5400, "FUTA credit reduction per 100,000; zero for Florida in 2026"⟩, ⟨"reemploymentRate", "rate", 100, 6400, "Florida reemployment tax rate per 100,000: 2700 for a new employer"⟩]
     body := ssEmployer.app [v 0, v 1] + medicareEmployer.app [v 0] + futa.app [v 0, v 1, v 2] + Florida.reemployment.app [v 0, v 1, v 3] }
 
 /-- Florida first, then federal: Florida's tax is deductible for the federal tax and added back for its own. -/
@@ -65,8 +65,25 @@ def ownerTaxable : Rule :=
   { fn := "OwnerTaxableIncome", title := "Owner's taxable income", jur := "federal", cat := "income", records := ["fed-individual-income-tax", "fed-self-employment-tax"]
     cite := "IRC 63(b), (c); 164(f)"
     doc := "business and other income, less half the self-employment tax, the standard deduction and the qualified business income deduction; never below zero."
-    inputs := [amt "income" "Business profit and other ordinary income", amt "seTax" "Self-employment tax of the year (half of it is deducted)", amt "qbiDeduction" "Qualified business income deduction, or zero", statusInput]
+    inputs := [signed "income" "Business profit and other ordinary income; negative for a loss", amt "seTax" "Self-employment tax of the year (half of it is deducted)", amt "qbiDeduction" "Qualified business income deduction, or zero", statusInput]
     body := .max 0 (v 0 - halfUp.app [v 1, 2] - standardDeduction.app [v 3] - v 2) }
+
+/-- The step most estimates skip: the deduction is 20% of profit after the deductible half of the self-employment tax, not of profit. -/
+def qbiIncome : Rule :=
+  { fn := "QualifiedBusinessIncome", title := "Qualified business income of a sole owner", jur := "federal", cat := "income", records := ["fed-qbi-deduction", "fed-self-employment-tax"]
+    cite := "IRC 199A(c)(1), 164(f); 26 CFR 1.199A-3(b)(1)(vi)"
+    doc := "a sole owner's business profit less the deductible half of the self-employment tax; never below zero. Health insurance and retirement deductions of the owner are not included. A partner or an S corporation shareholder starts from the income reported on Schedule K-1 instead."
+    inputs := [signed "profit" "Net profit from the business; negative for a loss", amt "seTax" "Self-employment tax of the year"]
+    body := .max 0 (v 0 - halfUp.app [v 1, 2]) }
+
+def tangibleExemption : Param := ⟨"flTangibleExemption", 2500000, "cents", "$25,000", "s. 196.183(1), Fla. Stat. (2026)", "florida/statutes/txt/ch196.txt",
+  "Each tangible personal property tax return is eligible for an exemption from ad valorem taxation of up to $25,000 of assessed value."⟩
+def tangibleTaxable : Rule :=
+  { fn := "FloridaTangibleTaxableValue", title := "Taxable value of business equipment", jur := "florida", cat := "property", records := ["fl-property-tangible-personal"]
+    cite := "s. 196.183(1), Fla. Stat. (2026)"
+    doc := "the assessed value of furniture, machines and tools at one site after the $25,000 exemption. The return (Form DR-405) must be filed on time to get the exemption."
+    inputs := [amt "assessed" "Assessed value of the equipment at one site"]
+    body := .max 0 (v 0 - tangibleExemption) }
 
 /-! ## Theorems -/
 
@@ -108,12 +125,12 @@ theorem withheld_bounds (w p st bx d c y : Int) (hw : 0 ≤ w) (hp : 1 ≤ p) (h
     have t3 : additionalMedicare.run [w, y] = 0 := by rw [k]; omega
     omega
 
-/-- **The employer's payroll taxes are the sum of the four, never more than 19.05% of wages.**
-Law: 6.2% + 1.45% (IRC 3111), at most 6% FUTA (IRC 3301), at most 5.4% reemployment tax (s. 443.131).
-Says: the total is non-negative and at most 19.05% of the paycheck plus two cents, for every year-to-date position, credit reduction and Florida rate.
+/-- **The employer's payroll taxes are the sum of the four, never more than 20.05% of wages.**
+Law: 6.2% + 1.45% (IRC 3111), at most 6% FUTA (IRC 3301), at most 6.4% reemployment tax (s. 443.131: 5.4%, plus 1% with a short-time compensation plan).
+Says: the total is non-negative and at most 20.05% of the paycheck plus two cents, for every year-to-date position, credit reduction and Florida rate.
 Why: gives a business a safe upper limit for budgeting, valid for any employee. -/
-theorem employer_bounds (w y cr r : Int) (hw : 0 ≤ w) (hc : 0 ≤ cr ∧ cr ≤ 5400) (hr : 0 ≤ r ∧ r ≤ 5400) :
-    0 ≤ employerTaxes.run [w, y, cr, r] ∧ 10000 * employerTaxes.run [w, y, cr, r] ≤ 1905 * w + 20000 := by
+theorem employer_bounds (w y cr r : Int) (hw : 0 ≤ w) (hc : 0 ≤ cr ∧ cr ≤ 5400) (hr : 0 ≤ r ∧ r ≤ 6400) :
+    0 ≤ employerTaxes.run [w, y, cr, r] ∧ 10000 * employerTaxes.run [w, y, cr, r] ≤ 2005 * w + 20000 := by
   have e : employerTaxes.run [w, y, cr, r] = ssEmployer.run [w, y] + medicareEmployer.run [w] + futa.run [w, y, cr] + Florida.reemployment.run [w, y, r] := rfl
   have s : ssEmployer.run [w, y] = (min w (max 0 (18450000 - y)) * 6200 + 100000 / 2) / 100000 := rfl
   have m : medicareEmployer.run [w] = (w * 1450 + 100000 / 2) / 100000 := rfl
@@ -123,7 +140,7 @@ theorem employer_bounds (w y cr r : Int) (hw : 0 ≤ w) (hc : 0 ≤ cr ∧ cr �
   have f : futa.run [w, y, cr] = (min w (max 0 (700000 - y)) * (6000 - (5400 - cr)) + 100000 / 2) / 100000 := rfl
   have g : Florida.reemployment.run [w, y, r] = (min w (max 0 (700000 - y)) * r + 100000 / 2) / 100000 := rfl
   have h1 := hb 700000 (6000 - (5400 - cr)) 6000 (by omega) (by omega)
-  have h2 := hb 700000 r 5400 hr.1 hr.2
+  have h2 := hb 700000 r 6400 hr.1 hr.2
   rw [e, s, m, f, g]; omega
 
 /-- **Corporate year: Florida's tax is computed on income before itself, and the federal tax on income after it.**
@@ -179,6 +196,26 @@ theorem ownerTaxable_correct (i s q st : Int) :
     ∃ h, Nearest h s 2 ∧ ownerTaxable.run [i, s, q, st] = max 0 (i - h - standardDeduction.run [st] - q) :=
   ⟨halfUp.run [s, 2], halfUp_nearest s 2 (by decide), rfl⟩
 
-def compositeRules : List Rule := [withheld, netPay, employerTaxes, corporateFederal, corporateBoth, seTax, ownerTaxable]
+/-- **Qualified business income is profit after the deductible half of the self-employment tax.**
+Law: IRC 164(f)(1); 26 CFR 1.199A-3(b)(1)(vi) counts "the deductible portion of the tax on self-employment income under section 164(f)" as a deduction of the business.
+Says: the result is the larger of zero and profit - (half the self-employment tax, to the nearest cent), using the same half as the owner's taxable income.
+Why: taking 20% of the full profit overstates the deduction. Using one shared half keeps the two places on the return consistent.
+Limits: the owner's health insurance and retirement deductions also reduce this amount and are not modelled. -/
+theorem qbiIncome_correct (p s : Int) :
+    ∃ h, Nearest h s 2 ∧ qbiIncome.run [p, s] = max 0 (p - h) ∧ ∀ q st, ownerTaxable.run [p, s, q, st] = max 0 (p - h - standardDeduction.run [st] - q) :=
+  ⟨halfUp.run [s, 2], halfUp_nearest s 2 (by decide), rfl, fun _ _ => rfl⟩
+
+/-- **Equipment worth up to $25,000 is not taxed, and above that only the excess is.**
+Law: s. 196.183(1), Fla. Stat.
+Says: the taxable value is zero for assessed values up to $25,000 and exactly $25,000 less than the assessed value above it.
+Why: the exemption is an amount taken off, not a cliff: one dollar over the limit adds one dollar of taxable value.
+Limits: one return per site; the assessed value is set by the Property Appraiser and is an input. -/
+theorem tangibleTaxable_correct (a : Int) :
+    (a ≤ 2500000 → tangibleTaxable.run [a] = 0) ∧ (2500000 ≤ a → tangibleTaxable.run [a] = a - 2500000) := by
+  have r : tangibleTaxable.run [a] = max 0 (a - 2500000) := rfl
+  rw [r]; omega
+
+def compositeRules : List Rule := [withheld, netPay, employerTaxes, corporateFederal, corporateBoth, seTax, ownerTaxable, qbiIncome, tangibleTaxable]
+def compositeParams : List Param := [tangibleExemption]
 example : compositeRules.all (·.safe) = true := by decide +kernel
 end TaxKernel.Composite

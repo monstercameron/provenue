@@ -217,3 +217,33 @@ corporation that earns more always keeps at least as much, and its combined rate
 One surprise: Lean's omega decided the no-cliff theorem over both corporate taxes in a single step.
 A sub-agent found that rate tables with more than one line could not be printed as Go (a conditional inside a call argument). Neither the build nor the safety check showed it; only the emitter would have. Fixed in Tables.lean.
 proofs/PROOF_NOTES.md is now generated from the theorem comments, and `make verify` fails if a headline theorem lacks its Law/Says/Why note or a shipped rule has no headline theorem.
+
+### 026 · 2026-12-22 09:42:49 · RESULT · Differential test: 15 functions, 1 million points each, kernel against two conventional implementations
+
+Command: go run ./bench/differential -n 1000000 (1.4 s). Half the points sit within 2 cents of a threshold.
+After two corrections to the kernel, 14 of 15 functions agree with both teams on every point. The exception is Florida's apportionment fraction with no factors anywhere (kernel and team A 100%, team B 0%).
+Before the corrections: self-employment tax at a profit of $433.13 (kernel wrong, see the entry above), and Florida corporate tax, where the kernel rounded apportioned income to the cent first and was a
+cent off in 436 of 300,000 points. The law is silent there, but the kernel's own policy is to round once. The rule now computes the exact product by splitting it into whole cents and millionths; a theorem shows
+the split changes nothing.
+Uncomfortable result, recorded because it matters for the report: neither control team had a defect in its tax code that this comparison could find, while the proved kernel had one wrong rule. For tasks of this size,
+with the law already researched and quoted, careful conventional work was as accurate. What proofs add here has to be shown in other ways: detection of later changes (mutation test, planned), coverage of
+all inputs, and the audit trail. Both teams and the kernel's author are the same kind of AI model working from the same records, so their agreement is weaker evidence than agreement between unrelated people.
+
+### 027 · 2026-12-22 09:49:48 · DECISION · Business layer written: one sale, one closing, one business year
+
+`tax/sale.go`, `tax/closing` (in sale.go), `tax/year.go` and `tax/calendar.go` now exist. They hold no tax formula and no legal constant: they pick kernel rules, pass inputs, add results and label them.
+
+Writing them exposed four places where Go would have needed a formula or a number from the law. Each became a Lean rule instead:
+
+- `QualifiedBusinessIncome`: a sole owner's deduction is 20% of profit AFTER the deductible half of the self-employment tax (26 CFR 1.199A-3(b)(1)(vi)). The first draft of the year flow was about to pass the full profit.
+- `FloridaTangibleTaxableValue`: assessed value of equipment less $25,000 (s. 196.183(1)).
+- `AcaIsLargeEmployer`: the 50-employee test, with a theorem that gives the cut-off in hours (72,000 a year) without rounding.
+- `MiamiDadeSalesTaxCountyPart` and `MiamiDadeBoatTax`: to be added when the Miami-Dade files are merged. Until then sale and year return "no kernel rule named".
+
+`OwnerTaxableIncome` now accepts a negative income (a business loss). Before, a loss with no other income was rejected as out of range.
+
+Rejected: subtracting the county share in Go, or passing the 1% surtax rate from Go. Both are small, and both would have been unproved tax logic in the layer that promises to have none.
+
+Order inside a year: payroll, sales, property, then profit, then income taxes. A C corporation computes Florida first. An owner computes self-employment tax, then the business income deduction, then income tax, and the answer also shows how much of the owner's tax the business causes.
+
+Known simplifications are returned with every answer as plain sentences (`Assumptions`), not hidden in documentation.

@@ -1,0 +1,116 @@
+// Package server exposes package tax over typed RPC with GoWebFrameWire. It translates messages and errors and contains no tax logic.
+package server
+
+import (
+	"context"
+	"errors"
+	"log/slog"
+	"net/http"
+	"strings"
+	"time"
+
+	"github.com/monstercameron/GoWebFrameWerks/rpc"
+	"github.com/monstercameron/GoWebFrameWire/wire"
+	"github.com/monstercameron/provenue/api"
+	"github.com/monstercameron/provenue/explain"
+	"github.com/monstercameron/provenue/kernel"
+	"github.com/monstercameron/provenue/tax"
+)
+
+// New builds the Wire server with every procedure of package api. The procedures are public: they compute from their input alone, store nothing and
+// know no users. Put the service behind your own authentication before giving it private data in a shared environment, because access logs and
+// proxies are outside its control.
+func New(logger *slog.Logger) (*wire.Server, error) {
+	return wire.New(
+		wire.WithLogger(logger),
+		wire.WithDrainDelay(time.Second),
+		wire.WithRegistry(api.Registry),
+		wire.WithPublicProcedure(api.ListAreas, func(context.Context, api.Empty) (api.AreaList, error) { return api.AreaList{Areas: tax.Areas()}, nil }),
+		wire.WithPublicProcedure(api.ListRules, listRules),
+		wire.WithPublicProcedure(api.EvalRule, evalRule),
+		wire.WithPublicProcedure(api.ExplainRule, explainRule),
+		wire.WithPublicProcedure(api.Paycheck, compute(tax.ComputePaycheck)),
+		wire.WithPublicProcedure(api.Sale, compute(tax.ComputeSale)),
+		wire.WithPublicProcedure(api.Closing, compute(tax.ComputeClosing)),
+		wire.WithPublicProcedure(api.BusinessYear, compute(tax.ComputeYear)),
+	)
+}
+
+// Routes mounts the RPC endpoints and health checks on mux.
+func Routes(mux *http.ServeMux, s *wire.Server) {
+	mux.Handle("/_fw/rpc/", s.Binding().HTTPHandler())
+	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusNoContent) })
+	mux.HandleFunc("GET /readyz", func(w http.ResponseWriter, _ *http.Request) {
+		if !s.Status().Ready {
+			http.Error(w, "not ready", http.StatusServiceUnavailable)
+			return
+		}
+		w.WriteHeader(http.StatusNoContent)
+	})
+}
+
+// compute adapts a function of package tax to an RPC handler.
+func compute[In, Out any](f func(In) (Out, error)) func(context.Context, In) (Out, error) {
+	return func(_ context.Context, in In) (Out, error) {
+		out, err := f(in)
+		return out, asStatus(err)
+	}
+}
+
+// asStatus turns a computation error into a client error. An input outside the proved range is the caller's to fix, so the message is passed on.
+func asStatus(err error) error {
+	if err == nil {
+		return nil
+	}
+	var re *kernel.RangeError
+	if errors.As(err, &re) {
+		return rpc.Error(http.StatusUnprocessableEntity, "out_of_range", re.Error(), map[string]string{"rule": re.Rule, "input": re.Input})
+	}
+	return rpc.Error(http.StatusUnprocessableEntity, "invalid_input", err.Error())
+}
+
+func describe(r kernel.Rule) api.Rule {
+	out := api.Rule{Name: r.Name, Title: r.Title, Jurisdiction: r.Jurisdiction, Category: r.Category, Unit: r.Unit, Doc: r.Doc, Law: r.Law}
+	for _, in := range r.Inputs {
+		ri := api.RuleInput{Name: in.Name, Unit: in.Unit, Min: in.Min, Max: in.Max, Doc: in.Doc}
+		if labels, ok := strings.CutPrefix(in.Unit, "choice:"); ok {
+			ri.Unit, ri.Choices = "choice", strings.Split(labels, ",")
+		}
+		out.Inputs = append(out.Inputs, ri)
+	}
+	return out
+}
+
+func listRules(context.Context, api.Empty) (api.RuleList, error) {
+	out := api.RuleList{Rules: make([]api.Rule, len(kernel.Rules))}
+	for i, r := range kernel.Rules {
+		out.Rules[i] = describe(r)
+	}
+	return out, nil
+}
+
+func find(name string) (kernel.Rule, error) {
+	r, ok := kernel.Lookup(name)
+	if !ok {
+		return r, rpc.Error(http.StatusNotFound, "unknown_rule", "no rule has this name")
+	}
+	return r, nil
+}
+
+func evalRule(_ context.Context, in api.EvalRequest) (api.EvalResponse, error) {
+	r, err := find(in.Rule)
+	if err != nil {
+		return api.EvalResponse{}, err
+	}
+	v, err := r.Eval(in.Args...)
+	return api.EvalResponse{Value: v, Unit: r.Unit}, asStatus(err)
+}
+
+func explainRule(_ context.Context, in api.ExplainRequest) (api.ExplainResponse, error) {
+	r, err := find(in.Rule)
+	if err != nil {
+		return api.ExplainResponse{}, err
+	}
+	why, _ := explain.For(in.Rule)
+	return api.ExplainResponse{Rule: describe(r), Why: why}, nil
+}

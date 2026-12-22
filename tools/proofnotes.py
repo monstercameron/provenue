@@ -10,6 +10,7 @@ import json, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "proofs/TaxKernel"
 OUT = ROOT / "proofs/PROOF_NOTES.md"
+EXPLAIN = ROOT / "explain/explain.json"
 PARTS = ("Law", "Says", "Why", "Limits")
 FAMILIES = ("Flat", "PerUnit", "PerHundred", "Rated", "Late", "Included", "AtLeast")
 ORDER = ["Lang", "Sound", "Rule", "Common", "Families", "Tables", "Library", "Federal/", "Florida/", "MiamiDade/", "Composite"]
@@ -30,6 +31,29 @@ def statement(text, start):
         i += 1
     return text[start:i].rstrip()
 
+def explanations(shipped, fams, theorems):
+    """For each shipped rule: the headline theorems about it and every statutory constant it uses, directly or through other rules."""
+    params = {p["name"]: p for p in json.loads((ROOT / "kernel/testdata/params.json").read_text())}
+    uses, calls = {}, {}
+    for line in (ROOT / "kernel/testdata/rules.sexp").read_text().splitlines():
+        if line.count("|") < 3: continue
+        fn, _, _, body = line.split("|", 3)
+        uses[fn] = re.findall(r"\(cst (\w+)", body); calls[fn] = re.findall(r"\(call (\w+)", body)
+    def constants(fn, seen):
+        if fn in seen: return []
+        seen.add(fn)
+        out = list(uses.get(fn, []))
+        for c in calls.get(fn, []): out += constants(c, seen)
+        return out
+    result = {}
+    for fn in shipped:
+        names = [n for n in dict.fromkeys(constants(fn, set())) if n in params]
+        result[fn] = {"theorems": theorems.get(fn, []) + theorems.get("family:" + fams.get(fn, ""), []),
+                      "constants": [{k: params[n][k] for k in ("name", "shown", "cite", "source", "quote")} for n in names]}
+    return result
+
+def rel(p): return p.relative_to(ROOT)
+
 def main():
     problems, out, covered, nhead, nlemma = [], [], set(), 0, 0
     rules = {}                                   # Lean definition -> Go function
@@ -45,7 +69,7 @@ def main():
                 if m[2] in FAMILIES: fams[f[1]] = m[2]
         # rules produced by a helper function: def x := incomeRule "Name" ..., def xs := [..., helper "Name" ...]
         for m in re.finditer(r'^def (\w+)[^\n]*:=\s*\w+ "([A-Z]\w+)"', t, re.M): rules.setdefault((p, m[1]), m[2])
-    by_name = {}
+    by_name, theorems = {}, {}
     for (p, d), fn in rules.items(): by_name.setdefault(d, []).append(fn)
     for p in files:
         t = texts[p]
@@ -57,15 +81,17 @@ def main():
                 st = statement(t, m.start(2))
                 heads.append((name, doc.strip(), st))
                 # rules named in the statement, or in later theorems that belong to the same note
-                for w in re.findall(r"([\w.]+?)\.(?:rule\.)?run\b", st):
-                    for fn in by_name.get(w.split(".")[-1], []): covered.add(fn)
-                for w in re.findall(r"\b(\w+)\b", st + " " + doc):
-                    for fn in by_name.get(w, []): covered.add(fn)
+                hit = {fn for w in re.findall(r"\w+", st) for fn in by_name.get(w, [])}
+                covered |= hit
+                if p.stem in ("Families", "Tables"): hit = {"family:" + f for f in FAMILIES if name.startswith(f + ".")}
+                t1, r1 = re.match(r"\*\*(.+?)\*\*(.*)", doc.strip(), re.S).groups()
+                says = re.search(r"Says:\s*(.*?)(?=\n(?:Law|Why|Limits):|$)", r1, re.S)
+                for fn in hit:
+                    theorems.setdefault(fn, []).append({"name": name, "title": re.sub(r"\s+", " ", t1).strip().rstrip("."), "says": re.sub(r"\s+", " ", says[1]).strip(), "file": str(rel(p))})
             else: lemmas.append(name)
         if not heads and not lemmas: continue
-        rel = p.relative_to(ROOT)
         title = mod[1].strip() if mod else p.stem
-        out.append(f"\n## {title}\n\nSource: [`{rel}`]({p.relative_to(ROOT / 'proofs')})\n")
+        out.append(f"\n## {title}\n\nSource: [`{rel(p)}`]({p.relative_to(ROOT / 'proofs')})\n")
         if mod and mod[2].strip(): out.append(mod[2].strip().replace("\n## ", "\n#### ") + "\n")
         for name, doc, st in heads:
             nhead += 1
@@ -73,7 +99,7 @@ def main():
             parts = re.split(r"(?:^|\n)\s*(Law|Says|Why|Limits):\s*", rest)
             got = dict(zip(parts[1::2], (re.sub(r"\s+", " ", x).strip() for x in parts[2::2])))
             for need in PARTS[:3]:
-                if not got.get(need): problems.append(f"{rel}: theorem {name} has no '{need}:' note")
+                if not got.get(need): problems.append(f"{rel(p)}: theorem {name} has no '{need}:' note")
             out.append(f"### {title.strip().rstrip('.')}\n")
             out += [f"- **{k}:** {got[k]}" for k in PARTS if got.get(k)]
             out.append(f"\n```lean\n{st}\n```\n")
@@ -90,9 +116,11 @@ def main():
     intro = (ROOT / "proofs/STRATEGY.md").read_text()
     text = ("<!-- Written by tools/proofnotes.py from proofs/STRATEGY.md and the comments in the Lean files. Do not edit. -->\n" + intro +
             f"\n---\n\n# The theorems\n\n{nhead} headline theorems with notes, {nlemma} supporting lemmas, {len(shipped)} shipped rules.\n" + "\n".join(out + table) + "\n")
+    explain = json.dumps(explanations(shipped, fams, theorems), indent=1, ensure_ascii=False) + "\n"
     if "--check" in sys.argv:
+        if not EXPLAIN.exists() or EXPLAIN.read_text() != explain: problems.append("explain/explain.json is out of date: run tools/proofnotes.py")
         if not OUT.exists() or OUT.read_text() != text: problems.append("proofs/PROOF_NOTES.md is out of date: run tools/proofnotes.py")
-    else: OUT.write_text(text)
+    else: OUT.write_text(text); EXPLAIN.write_text(explain)
     print("\n".join(problems))
     print(f"proofnotes: {nhead} headline theorems, {nlemma} lemmas, {len(shipped)} rules, {len(problems)} problems")
     return 1 if problems else 0

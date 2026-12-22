@@ -14,7 +14,7 @@ namespace TaxKernel
 
 def Params : List Param :=
   [rateScale, ucentsPerCent, ucentsPerCentHundredths, hundredDollars] ++ Federal.withholdingParams ++ Federal.payrollParams ++ Federal.incomeParams ++
-  Florida.salesParams ++ Florida.corporateParams ++ Florida.employmentParams ++ Florida.documentParams
+  Florida.salesParams ++ Florida.corporateParams ++ Florida.employmentParams ++ Florida.documentParams ++ Composite.compositeParams
 
 def Rules : List Rule :=
   [halfUp, ceilDiv] ++ Federal.withholdingRules ++ Federal.payrollRules ++ Federal.incomeRules ++

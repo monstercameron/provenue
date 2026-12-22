@@ -96,8 +96,8 @@ func EmployerPayrollTaxes(wages, ytdWages, futaCreditReduction, reemploymentRate
 	if futaCreditReduction < 0 || futaCreditReduction > 5_400 {
 		return 0, &RangeError{"EmployerPayrollTaxes", "futaCreditReduction", futaCreditReduction, 0, 5_400}
 	}
-	if reemploymentRate < 0 || reemploymentRate > 5_400 {
-		return 0, &RangeError{"EmployerPayrollTaxes", "reemploymentRate", reemploymentRate, 0, 5_400}
+	if reemploymentRate < 100 || reemploymentRate > 6_400 {
+		return 0, &RangeError{"EmployerPayrollTaxes", "reemploymentRate", reemploymentRate, 100, 6_400}
 	}
 	return employerPayrollTaxes(wages, ytdWages, futaCreditReduction, reemploymentRate), nil
 }

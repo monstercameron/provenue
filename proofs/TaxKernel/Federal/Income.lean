@@ -186,6 +186,11 @@ def aleSize : Rule :=
     inputs := [headcount "fullTimeMonths" "Full-time employees (30+ hours a week) added up over the 12 months of last year" 60000000,
       headcount "partTimeHours" "Hours worked by all other employees over the 12 months, counting at most 120 hours per person per month" 10000000000]
     body := (v 0 * acaHours + v 1) / (acaHours * 12) }
+def aleTest : Rule :=
+  { fn := "AcaIsLargeEmployer", title := "Must the employer offer health coverage?", jur := "federal", cat := "payroll", unit := "flag", records := ["fed-aca-ale-status"], cite := aleSize.cite
+    doc := "1 if last year's average was at least 50 full-time employees and equivalents, so that the employer must offer health coverage or may owe a payment; otherwise 0."
+    inputs := aleSize.inputs
+    body := .ifLe acaSize (aleSize.app [v 0, v 1]) 1 0 }
 def acaNoOffer : Rule :=
   { fn := "AcaPaymentNoCoverage", title := "ACA payment for not offering coverage", jur := "federal", cat := "payroll", records := ["fed-aca-4980h-a"], cite := "IRC 4980H(a), (c)(1), (c)(2)(D); Rev. Proc. 2025-26"
     doc := "the payment for one month in which a large employer did not offer coverage to at least 95% of full-time employees and at least one of them got a premium tax credit: one-twelfth of $3,340 for each full-time employee after the first 30."
@@ -380,9 +385,18 @@ theorem lateDeposit_correct (d n : Int) :
     Nearest (lateDeposit.run [d, n]) (d * (if n ≤ 0 then 0 else if n ≤ 5 then 2000 else if n ≤ 15 then 5000 else 10000)) 100000 :=
   halfUp_nearest (d * (if n ≤ 0 then 0 else if n ≤ 5 then 2000 else if n ≤ 15 then 5000 else 10000)) 100000 (by decide)
 
+/-- **An employer is "large" exactly when full-time months plus part-time hours over 120 reach 600 for the year.**
+Law: IRC 4980H(c)(2)(A) ("at least 50 full-time employees"), (E) (hours divided by 120); 26 CFR 54.4980H-2(b)(1) (average over twelve months, fractions dropped).
+Says: the flag is 1 if and only if 120 x full-time months + part-time hours is at least 72,000 hours, which is 50 x 12 x 120.
+Why: the test decides whether a payment of six figures is possible. Because fractions are dropped at the end, 49.99 is not large; the theorem gives the cut-off without any rounding.
+Limits: seasonal workers and companies under common control follow further rules that are not modelled. -/
+theorem aleTest_iff (f h : Int) : aleTest.run [f, h] = 1 ↔ 72000 ≤ f * 120 + h := by
+  have r : aleTest.run [f, h] = if 50 ≤ (f * 120 + h) / (120 * 12) then 1 else 0 := rfl
+  rw [r]; split <;> omega
+
 def incomeRules : List Rule :=
   [corporate, buyback.rule, accumulated.rule, holding.rule, nol, interest, gifts, s179, incomeMfj, incomeHoh, incomeSingle, incomeMfs, individual,
-   standardDeduction, qbi, qbiThreshold, aleSize, acaNoOffer, acaOffer, lateDeposit]
+   standardDeduction, qbi, qbiThreshold, aleSize, aleTest, acaNoOffer, acaOffer, lateDeposit]
 def incomeParams : List Param :=
   [zeroFrom, corpRate, buybackRate, accumRate, phcRate, nolPercent, interestPercent, giftFloor, giftCap, s179Max, s179From, sdMfj, sdHoh, sdSingle, sdMfs,
    qbiRate, qbiMin, qbiMinFrom, qtMfj, qtMfs, qtOther, acaA, acaB, acaFree, acaSize, acaHours, late1, late2, late3] ++

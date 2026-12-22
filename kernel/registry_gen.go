@@ -314,6 +314,17 @@ var Rules = []Rule{
 		call: func(a []int64) (int64, error) { return AcaAverageEmployees(a[0], a[1]) },
 	},
 	{
+		Name: "AcaIsLargeEmployer", Title: "Must the employer offer health coverage?", Jurisdiction: "federal", Category: "payroll",
+		Unit: "flag", Doc: "1 if last year's average was at least 50 full-time employees and equivalents, so that the employer must offer health coverage or may owe a payment; otherwise 0.",
+		Law:     "IRC 4980H(c)(2)(A), (E); 26 CFR 54.4980H-2(b)(1)",
+		Records: []string{"fed-aca-ale-status"},
+		Inputs: []Input{
+			{Name: "fullTimeMonths", Unit: "count", Min: 0, Max: 60_000_000, Doc: "Full-time employees (30+ hours a week) added up over the 12 months of last year"},
+			{Name: "partTimeHours", Unit: "count", Min: 0, Max: 10_000_000_000, Doc: "Hours worked by all other employees over the 12 months, counting at most 120 hours per person per month"},
+		},
+		call: func(a []int64) (int64, error) { return AcaIsLargeEmployer(a[0], a[1]) },
+	},
+	{
 		Name: "AcaPaymentNoCoverage", Title: "ACA payment for not offering coverage", Jurisdiction: "federal", Category: "payroll",
 		Unit: "cents", Doc: "the payment for one month in which a large employer did not offer coverage to at least 95% of full-time employees and at least one of them got a premium tax credit: one-twelfth of $3,340 for each full-time employee after the first 30.",
 		Law:     "IRC 4980H(a), (c)(1), (c)(2)(D); Rev. Proc. 2025-26",
@@ -408,7 +419,7 @@ var Rules = []Rule{
 	},
 	{
 		Name: "FloridaCorporateIncomeTax", Title: "Florida corporate income tax", Jurisdiction: "florida", Category: "income",
-		Unit: "cents", Doc: "the 5.5% Florida corporate income tax on adjusted federal income apportioned to Florida, after the $50,000 exemption. Zero for a loss.",
+		Unit: "cents", Doc: "the 5.5% Florida corporate income tax on adjusted federal income apportioned to Florida, after the $50,000 exemption. Computed exactly and rounded once. Zero for a loss.",
 		Law:     "ss. 220.11(2), 220.1105(5), 220.12, 220.14, Fla. Stat. (2026)",
 		Records: []string{"fl-corporate-income-tax"},
 		Inputs: []Input{
@@ -527,7 +538,7 @@ var Rules = []Rule{
 			{Name: "wages", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "Taxable wages in this paycheck"},
 			{Name: "ytdWages", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Wages already paid to this employee this year by this employer"},
 			{Name: "futaCreditReduction", Unit: "rate", Min: 0, Max: 5_400, Doc: "FUTA credit reduction per 100,000; zero for Florida in 2026"},
-			{Name: "reemploymentRate", Unit: "rate", Min: 0, Max: 5_400, Doc: "Florida reemployment tax rate per 100,000: 2700 for a new employer"},
+			{Name: "reemploymentRate", Unit: "rate", Min: 100, Max: 6_400, Doc: "Florida reemployment tax rate per 100,000: 2700 for a new employer"},
 		},
 		call: func(a []int64) (int64, error) { return EmployerPayrollTaxes(a[0], a[1], a[2], a[3]) },
 	},
@@ -570,11 +581,32 @@ var Rules = []Rule{
 		Law:     "IRC 63(b), (c); 164(f)",
 		Records: []string{"fed-individual-income-tax", "fed-self-employment-tax"},
 		Inputs: []Input{
-			{Name: "income", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Business profit and other ordinary income"},
+			{Name: "income", Unit: "cents", Min: -1_000_000_000_000, Max: 1_000_000_000_000, Doc: "Business profit and other ordinary income; negative for a loss"},
 			{Name: "seTax", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Self-employment tax of the year (half of it is deducted)"},
 			{Name: "qbiDeduction", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Qualified business income deduction, or zero"},
 			{Name: "status", Unit: "choice:Single,Married filing jointly,Head of household,Married filing separately", Min: 0, Max: 3, Doc: "Filing status"},
 		},
 		call: func(a []int64) (int64, error) { return OwnerTaxableIncome(a[0], a[1], a[2], a[3]) },
+	},
+	{
+		Name: "QualifiedBusinessIncome", Title: "Qualified business income of a sole owner", Jurisdiction: "federal", Category: "income",
+		Unit: "cents", Doc: "a sole owner's business profit less the deductible half of the self-employment tax; never below zero. Health insurance and retirement deductions of the owner are not included. A partner or an S corporation shareholder starts from the income reported on Schedule K-1 instead.",
+		Law:     "IRC 199A(c)(1), 164(f); 26 CFR 1.199A-3(b)(1)(vi)",
+		Records: []string{"fed-qbi-deduction", "fed-self-employment-tax"},
+		Inputs: []Input{
+			{Name: "profit", Unit: "cents", Min: -1_000_000_000_000, Max: 1_000_000_000_000, Doc: "Net profit from the business; negative for a loss"},
+			{Name: "seTax", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Self-employment tax of the year"},
+		},
+		call: func(a []int64) (int64, error) { return QualifiedBusinessIncome(a[0], a[1]) },
+	},
+	{
+		Name: "FloridaTangibleTaxableValue", Title: "Taxable value of business equipment", Jurisdiction: "florida", Category: "property",
+		Unit: "cents", Doc: "the assessed value of furniture, machines and tools at one site after the $25,000 exemption. The return (Form DR-405) must be filed on time to get the exemption.",
+		Law:     "s. 196.183(1), Fla. Stat. (2026)",
+		Records: []string{"fl-property-tangible-personal"},
+		Inputs: []Input{
+			{Name: "assessed", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Assessed value of the equipment at one site"},
+		},
+		call: func(a []int64) (int64, error) { return FloridaTangibleTaxableValue(a[0]) },
 	},
 }

@@ -53,12 +53,14 @@ def apportionment : Rule :=
 def corporateTax : Rule :=
   { fn := "FloridaCorporateIncomeTax", title := "Florida corporate income tax", jur := "florida", cat := "income"
     records := ["fl-corporate-income-tax"], cite := "ss. 220.11(2), 220.1105(5), 220.12, 220.14, Fla. Stat. (2026)"
-    doc := "the 5.5% Florida corporate income tax on adjusted federal income apportioned to Florida, after the $50,000 exemption. Zero for a loss."
+    doc := "the 5.5% Florida corporate income tax on adjusted federal income apportioned to Florida, after the $50,000 exemption. Computed exactly and rounded once. Zero for a loss."
     inputs := [⟨"income", "cents", -maxAmt, maxAmt, "Adjusted federal income: federal taxable income with Florida additions (including Florida tax deducted) and subtractions"⟩,
       ⟨"fraction", "fraction", 0, 1000000, "Apportionment fraction to six decimals; 1,000,000 for a corporation doing business only in Florida"⟩]
     body :=
-      .letE "florida" (halfUp.app [.max 0 (v 0) * v 1, fractionOne]) <|
-      atRate (.max 0 (v 2 - citExemption)) citRate }
+      .letE "scaled" (.max 0 (.max 0 (v 0) * v 1 - citExemption * fractionOne)) <|
+      .letE "whole" (v 2 / fractionOne) <|
+      .letE "part" (.min fractionOne (.max 0 (v 2 - v 3 * fractionOne))) <|
+      (v 3 * citRate + (v 4 * citRate + rateScale * fractionOne / 2) / fractionOne) / rateScale }
 
 /-! ## Theorems -/
 
@@ -145,18 +147,23 @@ theorem apportionment_all_florida (b d f : Int) (hb : 0 ≤ b) (hd : 0 ≤ d) (h
   unfold fractionSpec
   by_cases x : b = 0 <;> by_cases y : d = 0 <;> by_cases z : f = 0 <;> simp_all
 
+/-- The rule splits the taxable amount into whole cents and millionths so that the exact product fits in 64 bits. This is the same number as one division. -/
 theorem corporateTax_eval (i a : Int) : corporateTax.run [i, a] =
-    (max 0 ((max 0 i * a + 1000000 / 2) / 1000000 - 5000000) * 5500 + 100000 / 2) / 100000 := rfl
+    (max 0 (max 0 i * a - 5000000 * 1000000) * 5500 + 100000000000 / 2) / 100000000000 := by
+  have r : corporateTax.run [i, a] =
+    (let n := max 0 (max 0 i * a - 5000000 * 1000000); let q := n / 1000000; let r := min 1000000 (max 0 (n - q * 1000000))
+     (q * 5500 + (r * 5500 + 100000 * 1000000 / 2) / 1000000) / 100000) := rfl
+  rw [r]; dsimp only; omega
 
-/-- **Florida corporate tax: 5.5% of apportioned income above $50,000.**
+/-- **Florida corporate tax: 5.5% of apportioned income above $50,000, rounded once.**
 Law: s. 220.12 (net income is the apportioned share "less the exemption allowed by s. 220.14"), s. 220.14(1) ($50,000), s. 220.1105(5) (5.5 percent).
-Says: apportioned income is the nearest cent to income times fraction, and the tax is 5.5% of what exceeds $50,000, to the nearest cent.
-Why: the order matters. The exemption comes off after apportionment, so a multistate taxpayer keeps the full $50,000.
-Limits: the short-year proration of the exemption and the once-per-controlled-group limit are the caller's responsibility. -/
+Says: the tax is the nearest cent to 5.5% of (income x fraction - $50,000), computed on exact fractions of a cent; zero when that is negative.
+Why: the order matters. The exemption comes off after apportionment, so a multistate taxpayer keeps the full $50,000. An earlier version rounded the apportioned income first; comparison with the
+control group showed one-cent differences in about 1 of 700 random cases, so the rule now follows the round-once policy.
+Limits: a full taxable year. The exemption is prorated for a short year, and losses carried forward, credits and nonbusiness income are not covered. -/
 theorem corporateTax_correct (i a : Int) :
-    ∃ fl, Nearest fl (max 0 i * a) 1000000 ∧ Nearest (corporateTax.run [i, a]) (max 0 (fl - 5000000) * 5500) 100000 :=
-  ⟨halfUp.run [max 0 i * a, 1000000], halfUp_nearest (max 0 i * a) 1000000 (by decide),
-    halfUp_nearest (max 0 (halfUp.run [max 0 i * a, 1000000] - 5000000) * 5500) 100000 (by decide)⟩
+    Nearest (corporateTax.run [i, a]) (max 0 (max 0 i * a - 5000000 * 1000000) * 5500) 100000000000 := by
+  rw [corporateTax_eval]; unfold Nearest; omega
 
 /-- **A Florida-only corporation earning $50,000 or less owes nothing; above that, the tax starts from zero.**
 Law: s. 220.14(1).
@@ -166,16 +173,6 @@ theorem corporateTax_exemption (i : Int) :
     (i ≤ 5000000 → corporateTax.run [i, 1000000] = 0) ∧
     (5000000 ≤ i → Nearest (corporateTax.run [i, 1000000]) ((i - 5000000) * 5500) 100000) := by
   rw [corporateTax_eval]; unfold Nearest; omega
-
-/-- **Rounding the apportioned income first moves the tax by less than three hundredths of a cent.**
-Law: silent on intermediate rounding. Form F-1120 has a line for apportioned income, which is where this rule rounds.
-Says: compared with the exact fraction 5.5% x max(0, income x fraction - $50,000), the result is off by at most 0.5275 cent, of which 0.5 is the final rounding.
-Why: a program that rounds only once (as both control teams did) can differ by a cent. This bounds the difference and shows neither is drifting.
-Limits: a case where the two differ exists only when the exact tax is within 0.0275 cent of a half cent. -/
-theorem corporateTax_near_exact (i a : Int) :
-    -(52750000000) ≤ 100000000000 * corporateTax.run [i, a] - max 0 (max 0 i * a - 5000000 * 1000000) * 5500 ∧
-    100000000000 * corporateTax.run [i, a] - max 0 (max 0 i * a - 5000000 * 1000000) * 5500 ≤ 52750000000 := by
-  rw [corporateTax_eval]; omega
 
 def corporateRules : List Rule := [factor, apportionment, corporateTax]
 def corporateParams : List Param := [fractionOne, citRate, citExemption, salesWeight, propertyWeight, payrollWeight]

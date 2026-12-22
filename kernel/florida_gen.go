@@ -148,7 +148,8 @@ func floridaApportionmentFraction(salesFl, salesAll, propertyFl, propertyAll, pa
 }
 
 // FloridaCorporateIncomeTax computes the 5.5% Florida corporate income tax on adjusted federal income
-// apportioned to Florida, after the $50,000 exemption. Zero for a loss.
+// apportioned to Florida, after the $50,000 exemption. Computed exactly and rounded once. Zero for a
+// loss.
 //
 // Law: ss. 220.11(2), 220.1105(5), 220.12, 220.14, Fla. Stat. (2026)
 func FloridaCorporateIncomeTax(income, fraction int64) (int64, error) {
@@ -162,8 +163,10 @@ func FloridaCorporateIncomeTax(income, fraction int64) (int64, error) {
 }
 
 func floridaCorporateIncomeTax(income, fraction int64) int64 {
-	florida := halfUp(max(0, income)*fraction, fractionOne)
-	return halfUp(max(0, florida-flCorporateExemption)*flCorporateRate, rateScale)
+	scaled := max(0, max(0, income)*fraction-flCorporateExemption*fractionOne)
+	whole := scaled / fractionOne
+	part := min(fractionOne, max(0, scaled-whole*fractionOne))
+	return (whole*flCorporateRate + (part*flCorporateRate+rateScale*fractionOne/2)/fractionOne) / rateScale
 }
 
 // FloridaReemploymentTax computes the employer's Florida reemployment (unemployment) tax on one
@@ -264,4 +267,19 @@ func FloridaIntangibleTax(debt int64) (int64, error) {
 
 func floridaIntangibleTax(debt int64) int64 {
 	return halfUp(debt*flIntangibleRate, rateScale)
+}
+
+// FloridaTangibleTaxableValue computes the assessed value of furniture, machines and tools at one site
+// after the $25,000 exemption. The return (Form DR-405) must be filed on time to get the exemption.
+//
+// Law: s. 196.183(1), Fla. Stat. (2026)
+func FloridaTangibleTaxableValue(assessed int64) (int64, error) {
+	if assessed < 0 || assessed > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaTangibleTaxableValue", "assessed", assessed, 0, 1_000_000_000_000}
+	}
+	return floridaTangibleTaxableValue(assessed), nil
+}
+
+func floridaTangibleTaxableValue(assessed int64) int64 {
+	return max(0, assessed-flTangibleExemption)
 }

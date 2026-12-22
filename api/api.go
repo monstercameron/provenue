@@ -1,0 +1,84 @@
+// Package api is the contract between the server and its clients: procedure names and message types, and nothing else. It is shared by the native
+// server and the WebAssembly portal. Business answers are the types of package tax.
+package api
+
+import (
+	"github.com/monstercameron/GoWebFrameWerks/rpc"
+	"github.com/monstercameron/provenue/explain"
+	"github.com/monstercameron/provenue/tax"
+)
+
+// RuleInput describes one argument of a kernel rule.
+type RuleInput struct {
+	Name string `json:"name"`
+	// Unit is cents, count, flag, rate (per 100,000), mill4 (1/10,000 mill), qty (hundredths) or choice.
+	Unit string `json:"unit"`
+	// Choices are the labels of a choice input; the argument is the position.
+	Choices []string `json:"choices,omitempty"`
+	Min     int64    `json:"min"`
+	Max     int64    `json:"max"`
+	Doc     string   `json:"doc"`
+}
+
+// Rule describes one kernel rule.
+type Rule struct {
+	Name         string      `json:"name"`
+	Title        string      `json:"title"`
+	Jurisdiction string      `json:"jurisdiction"`
+	Category     string      `json:"category"`
+	Unit         string      `json:"unit"`
+	Doc          string      `json:"doc"`
+	Law          string      `json:"law"`
+	Inputs       []RuleInput `json:"inputs"`
+}
+
+// AreaList names the places in the property tax chart, in the order of tax.YearInput.Area.
+type AreaList struct {
+	Areas []string `json:"areas"`
+}
+
+// Empty is the input of procedures that take none.
+type Empty struct{}
+
+// RuleList is every rule the kernel exports.
+type RuleList struct {
+	Rules []Rule `json:"rules"`
+}
+
+// EvalRequest asks for one rule at one point.
+type EvalRequest struct {
+	Rule string  `json:"rule"`
+	Args []int64 `json:"args"`
+}
+
+// EvalResponse is the exact result, in the rule's unit.
+type EvalResponse struct {
+	Value int64  `json:"value"`
+	Unit  string `json:"unit"`
+}
+
+// ExplainRequest asks why a rule is right.
+type ExplainRequest struct {
+	Rule string `json:"rule"`
+}
+
+// ExplainResponse carries the rule, its theorems and the constants it takes from the law.
+type ExplainResponse struct {
+	Rule Rule         `json:"rule"`
+	Why  explain.Rule `json:"why"`
+}
+
+// Registry lists all procedures.
+var Registry = rpc.NewRegistry()
+
+// The procedures. All are queries: the service computes and stores nothing.
+var (
+	ListAreas    = rpc.Query[Empty, AreaList](Registry, "areas.list")
+	ListRules    = rpc.Query[Empty, RuleList](Registry, "rules.list")
+	EvalRule     = rpc.Query[EvalRequest, EvalResponse](Registry, "rules.eval")
+	ExplainRule  = rpc.Query[ExplainRequest, ExplainResponse](Registry, "rules.explain")
+	Paycheck     = rpc.Query[tax.PaycheckInput, tax.Paycheck](Registry, "tax.paycheck")
+	Sale         = rpc.Query[tax.SaleInput, tax.Sale](Registry, "tax.sale")
+	Closing      = rpc.Query[tax.ClosingInput, tax.Closing](Registry, "tax.closing")
+	BusinessYear = rpc.Query[tax.YearInput, tax.Year](Registry, "tax.year")
+)

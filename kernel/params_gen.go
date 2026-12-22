@@ -275,4 +275,5 @@ const (
 	flNoteRate                     = 35          // 35 cents — s. 201.08(1)(a), Fla. Stat. (2026)
 	flNoteCap                      = 245_000     // $2,450 — s. 201.08(1)(a), Fla. Stat. (2026)
 	flIntangibleRate               = 200         // 2 mills — s. 199.133(1), Fla. Stat. (2026)
+	flTangibleExemption            = 2_500_000   // $25,000 — s. 196.183(1), Fla. Stat. (2026)
 )

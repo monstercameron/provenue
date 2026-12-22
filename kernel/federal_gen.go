@@ -882,6 +882,27 @@ func acaAverageEmployees(fullTimeMonths, partTimeHours int64) int64 {
 	return (fullTimeMonths*acaHoursPerFte + partTimeHours) / (acaHoursPerFte * 12)
 }
 
+// AcaIsLargeEmployer computes 1 if last year's average was at least 50 full-time employees and
+// equivalents, so that the employer must offer health coverage or may owe a payment; otherwise 0.
+//
+// Law: IRC 4980H(c)(2)(A), (E); 26 CFR 54.4980H-2(b)(1)
+func AcaIsLargeEmployer(fullTimeMonths, partTimeHours int64) (int64, error) {
+	if fullTimeMonths < 0 || fullTimeMonths > 60_000_000 {
+		return 0, &RangeError{"AcaIsLargeEmployer", "fullTimeMonths", fullTimeMonths, 0, 60_000_000}
+	}
+	if partTimeHours < 0 || partTimeHours > 10_000_000_000 {
+		return 0, &RangeError{"AcaIsLargeEmployer", "partTimeHours", partTimeHours, 0, 10_000_000_000}
+	}
+	return acaIsLargeEmployer(fullTimeMonths, partTimeHours), nil
+}
+
+func acaIsLargeEmployer(fullTimeMonths, partTimeHours int64) int64 {
+	if acaLargeEmployerSize <= acaAverageEmployees(fullTimeMonths, partTimeHours) {
+		return 1
+	}
+	return 0
+}
+
 // AcaPaymentNoCoverage computes the payment for one month in which a large employer did not offer
 // coverage to at least 95% of full-time employees and at least one of them got a premium tax credit:
 // one-twelfth of $3,340 for each full-time employee after the first 30.
@@ -977,8 +998,8 @@ func selfEmploymentTax(profit, ssWages int64) int64 {
 //
 // Law: IRC 63(b), (c); 164(f)
 func OwnerTaxableIncome(income, seTax, qbiDeduction, status int64) (int64, error) {
-	if income < 0 || income > 1_000_000_000_000 {
-		return 0, &RangeError{"OwnerTaxableIncome", "income", income, 0, 1_000_000_000_000}
+	if income < -1_000_000_000_000 || income > 1_000_000_000_000 {
+		return 0, &RangeError{"OwnerTaxableIncome", "income", income, -1_000_000_000_000, 1_000_000_000_000}
 	}
 	if seTax < 0 || seTax > 1_000_000_000_000 {
 		return 0, &RangeError{"OwnerTaxableIncome", "seTax", seTax, 0, 1_000_000_000_000}
@@ -994,4 +1015,24 @@ func OwnerTaxableIncome(income, seTax, qbiDeduction, status int64) (int64, error
 
 func ownerTaxableIncome(income, seTax, qbiDeduction, status int64) int64 {
 	return max(0, income-halfUp(seTax, 2)-standardDeduction(status)-qbiDeduction)
+}
+
+// QualifiedBusinessIncome computes a sole owner's business profit less the deductible half of the
+// self-employment tax; never below zero. Health insurance and retirement deductions of the owner are
+// not included. A partner or an S corporation shareholder starts from the income reported on Schedule
+// K-1 instead.
+//
+// Law: IRC 199A(c)(1), 164(f); 26 CFR 1.199A-3(b)(1)(vi)
+func QualifiedBusinessIncome(profit, seTax int64) (int64, error) {
+	if profit < -1_000_000_000_000 || profit > 1_000_000_000_000 {
+		return 0, &RangeError{"QualifiedBusinessIncome", "profit", profit, -1_000_000_000_000, 1_000_000_000_000}
+	}
+	if seTax < 0 || seTax > 1_000_000_000_000 {
+		return 0, &RangeError{"QualifiedBusinessIncome", "seTax", seTax, 0, 1_000_000_000_000}
+	}
+	return qualifiedBusinessIncome(profit, seTax), nil
+}
+
+func qualifiedBusinessIncome(profit, seTax int64) int64 {
+	return max(0, profit-halfUp(seTax, 2))
 }
