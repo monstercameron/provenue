@@ -1397,3 +1397,11 @@ Author: gpt-6.2-sol, on the findings of review 012. The report now separates row
 Noticed plants: 48 with the old adapters, 50 after their repair, 52 with new edge cases, 62 with a check on the exact number of matches. The author had the 75 plants in view, so 62 is not a new measurement.
 The $7.69 is settled in our favour by s. 212.05(1)(h)1: the tax of an amusement machine is taken out of the receipts. The expected value of the other project stays as it is and counts as a difference.
 Three of the reviewer's own rows were sorted wrongly (Form 2290, Form 720, tiered oil); corrected by the author and accepted.
+
+### 138 · 2026-12-22 16:14:47 · FINDING · What we called the owner's critiques were mostly texts of another AI assistant that the owner passed on
+
+Found while counting the owner's part for the report. Of about nineteen messages of the owner, five long ones speak in the voice of an assistant ("This comes from reading the repo; I still haven't built it", "I'll play it through instead of judging the first screen").
+Both critiques of today (review 001 at 11:19 and the second one at 11:48) are among them, and the proposal for the freelancer return. Below the text the owner added one or two lines, for example the order to start an adversarial reviewer every 30 minutes.
+We inferred this from the wording. Nobody told us.
+Why it matters: entries 047 and 057 and review 001 say "the project owner's critique". The owner chose the outsider, passed the text on and ordered us to act. The arguments were probably written by a model.
+For the thesis this cuts both ways: the project was not run without a person, and the turning points are no evidence that only a person can doubt.

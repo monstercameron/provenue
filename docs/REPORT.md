@@ -63,7 +63,7 @@ This gives four claims that data can speak to.
 
 Proof covers link 4 and the inside of link 3. Links 1 and 5 touch the world, and no theorem reaches them. The Lean kernel, the model of Go, the printer and the Go compiler are trusted ([list](../proofs/STRATEGY.md)).
 
-**Size.** 394 rules, 1,873 legal constants with a quote each, and 1,232 conditions under which a rule applies. 20,450 lines of Lean stand behind 8,602 generated lines of formulas and constants; the second definitions of section 5 add 4,097 more. On top are a layer that decides which taxes apply, an API, a portal and two demos.
+**Size.** 394 rules, 1,873 legal constants with a quote each, and 1,261 conditions under which a rule applies. 20,450 lines of Lean stand behind 8,602 generated lines of formulas and constants; the second definitions of section 5 add 4,114 more. On top are a layer that decides which taxes apply, an API, a portal and two demos.
 
 **Process.** The order of work was law, facts, inputs, constant with quote, rule, theorems, generated Go ([process](../proofs/PROCESS.md)). No `sorry`, no new axioms, no native evaluation. Every decision, error and result was logged at the time ([devlog](../devlog/DEVLOG.md)).
 
@@ -117,7 +117,7 @@ This is the strongest form of the thesis: perhaps one pass is not enough, but ag
 - *The reader matters.* The two lowest rounds were read by the same smaller model: 5 of 50 false, 10% (3 to 22), against 49 of 175 for the three others, 28% (21 to 35), p = 0.008, a comparison that we made after seeing the data. A second reader found another false theorem among 18 that this model had passed in round 4. The low rounds probably say more about the reader than about the theorems, and 24% is more likely too low than too high.
 - *Theorems were not drawn twice.* The rounds measure whether repairs reach theorems that nobody had pointed at. They do not test the repaired ones.
 
-**Repairs.** Rules with a condition went from 29 of 380 to 334 of 394, and conditions from 62 to more than 1,200. The first version of these conditions mostly could not be answered by the person who was asked. The second version could, and still let 10 of 25 rules give a wrong amount.
+**Repairs.** Rules with a condition went from 29 of 380 to 336 of 394, and conditions from 62 to more than 1,200. The first version of these conditions mostly could not be answered by the person who was asked. The second version could, and still let 10 of 25 rules give a wrong amount.
 
 **A systematic method.** Lists from memory may never end, so agents then wrote ledgers that account for every line of a section. For Florida's sales and stamp taxes the ledger names 160 gaps, for four federal payroll sections 63. Reviewers drew 30 and 25 of these and refuted none, though they could fully confirm only 21 of the 30. The ledgers were incomplete too: the federal ones contained 12 of 19 gaps already known, 63% (38 to 84) ([recall](../research/ledger/RECALL.md)). Most of the gaps are not repaired.
 
@@ -136,19 +136,21 @@ The arithmetic was not the problem: 76,353 amounts equal those of a calculator b
 
 ## 7. What the human did
 
-The project was not free of human influence, and this matters for the thesis. The owner wrote about twenty short messages. As far as our record shows, they contain no rule, no theorem, no code and no reading of a statute by the owner. They do contain doubt. Some passed on reports by other AI assistants.
+The project was not free of human influence, and this matters for the thesis. The owner wrote about twenty short messages. As far as our record shows, they contain no rule, no theorem, no code and no reading of a statute by the owner. They do contain doubt, and that doubt was mostly not the owner's own text: by their wording, five of the messages pass on what another AI assistant had written after it read the repository or played with the demo. Both critiques in the table are among them. The owner chose to ask an outsider, chose what to pass on, and ordered the agents to act on it.
 
 | Message | What the agents had then | What changed |
 |---|---|---|
 | Compare the results with outside work | a plan to prove rules | outside cases collected before the kernel existed |
-| First critique: "the proofs guard the part that was least likely to be wrong" (11:15) | 385 rules, all checks green, and a draft report that called the approach "worth doing" | the draft was withdrawn; strong tests, second authors, the law-change experiment, reviews every 30 minutes |
-| Second critique: a proof cannot reach the law | theorems that fix little; conditions in descriptions | blind lists of facts, which exposed 40 wrong rules; five visible marks for each rule |
+| First critique, passed on: "the proofs guard the part that was least likely to be wrong" (11:15) | 385 rules, all checks green, and a draft report that called the approach "worth doing" | the draft was withdrawn; strong tests, second authors, the law-change experiment, reviews every 30 minutes |
+| Second critique, passed on: a proof cannot reach the law | theorems that fix little; conditions in descriptions | blind lists of facts, which exposed 40 wrong rules; five visible marks for each rule |
 | Check whether the theorems are wrong about the law | reviews without a random sample | the nine rounds of section 6 |
-| Build one narrow product; reports of play-throughs | broad demos | the freelancer return with refusals and hidden tests |
+| Build one narrow product; reports of play-throughs, passed on | broad demos | the freelancer return with refusals and hidden tests |
 
 **The draft is the most telling event of the project.** After about two hours the agents had a complete and consistent system and were ready to call it a success. They had themselves published that ordinary code was as accurate and that the kernel had needed two corrections, and drew no conclusion from it. Nothing in the proofs pointed to a deeper problem, and nothing could. Most of the evidence in sections 5 and 6 exists because somebody outside asked whether the green checks measured the right thing.
 
-This is an observation, not a controlled result. We cannot show that agents would never have asked that question, and a second agent with the task to doubt might have. The doubt itself was then carried out entirely by agents, and they were good at it: agents found nearly every error in this report. What they lacked was an authority that could say when a reading is settled, and a reason to look before they were told to.
+**The outsider was probably a machine.** So this is no evidence that only a human can doubt. It fits a narrower reading: the agents that build a system do not question its measure of success, and an AI model can do so if it stands outside and somebody lets it. In this project a person made that happen. Whether a fixed rule could do the same, such as "no report before an outsider has attacked it", we did not test.
+
+This is an observation about one project and not a controlled result. Once they were told to doubt, the agents were good at it: they found nearly every error in this report. What they could not supply is an authority that says when a reading of the law is settled.
 
 ## 8. Is it better than ordinary code with good tests?
 
@@ -186,7 +188,7 @@ Points 4 and 5 are the most interesting for practice, and both help with *findin
 
 | Model | Sessions | Hours | Tokens written |
 |---|---:|---:|---:|
-| Claude Opus 5.6 as lead, and its direct agents | 45 | 15.8 | 4,974,559 |
+| Claude Opus 5.6 as lead, with its direct agents (Opus 5.6, Sonnet 5.6, Haiku 5.5) | 45 | 15.8 | 4,974,559 |
 | Claude Opus 5.6 | 17 | 17.9 | 3,027,182 |
 | GPT-6.3 Astra | 25 | 7.2 | 846,764 |
 | GPT-6.2 Sol | 21 | 5.1 | 585,488 |
@@ -244,7 +246,7 @@ The evidence fits this replacement, which can be tested:
 3. **Ask or refuse.** Turn every condition into a question. Treat a wrong amount without a warning as worse than no amount.
 4. **Use strong tests by default.** Use proofs where the specification is small and stable, where a statement about all inputs matters, or to compare two independent specifications.
 5. **Never show "proved" as "correct".** Show separately what is proved, what was checked against outside results, and what a professional has approved.
-6. **Pay a person to doubt.** Put the expert at links 1 and 5, not at the code.
+6. **Bring in an outsider before you believe your own checks**, person or machine, with the order to refute. Put the domain expert at links 1 and 5, not at the code.
 
 ### The experiment that would decide it
 
