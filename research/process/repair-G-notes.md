@@ -128,12 +128,14 @@ No rule changed; the theorems and their texts did.
 
 ## 4. After the last merge of main
 
-The numbers in section 1 are from before the merges of repairs E and F. Repair C is not merged yet. **Now: 14 open findings, 41 rules that say no year, 0 problems.** What changed:
+The numbers in section 1 are from before the merges of repairs C, E and F. **Now: 12 open findings, 17 rules that say no year, 0 problems.** What changed:
 
-- `SuperfundPetroleumTax` asks for the year and uses the rate of each year. The two rules for Bal Harbour's rooms and food say that they hold for the village's fiscal year 2027. Their three findings are closed.
-- `ScheduleSeSocialSecurity`, `Form8995Allowed`, `EarnedIncomeCreditPossible`, `FloridaLeaseholdIntangibleTax` and the same two Bal Harbour rules say their year and left the list. Of the 18 rules of review 008 the check still reports 16; two have a year. It reports 25 more.
-- The two findings with an effect are still open: `LateReturnPenalty` ($10.00) and `IntentionalInformationReturnPenalty` ($10.00 for each return).
-- The rewritten conditions contain the words "checked through December 22, 2026". The first run took this for the year of the rule. The day on which we looked into the archive is no period of a rule, so the check now leaves such words out. Without this change `BalHarbourResortTaxLatePenalty` would have left the list by mistake.
-- The check asked for the periods of two files that were new to the constants: `i720.txt` (it says only "Rev. June 2026") and the draft of Publication 560 (2026).
+- **Both findings with an effect are closed.** Repair C added the condition "The return had to be filed in 2027" to `LateReturnPenalty` and `IntentionalInformationReturnPenalty`. The $535 and $690 are right for these returns, and a return due in 2026 is refused.
+- **All 18 rules of review 008 now say their year.** Before repair C the check reported each of the 18 (and after repair F the 16 that were left). 30 lines left `law/RULES_WITHOUT_YEAR.tsv` in all; for none of the 17 that remain is a change on January 1, 2027 known. For ozone and fire premiums the document is missing.
+- `SuperfundPetroleumTax` uses the rate of each year, and the two rules for Bal Harbour's rooms and food say that they hold for the village's fiscal year 2027. Their three findings are closed.
+- Of the 12 open findings, 3 have no effect ($0: pension credit, railroad tax, estimated tax), 1 is a limit that the statute sets without a date ($0: heavy vehicles), 3 have none known (Bal Harbour), and 5 have an unknown effect (fire premiums, four rules with the fee table of 2012).
+- The rewritten conditions contain the words "checked through December 22, 2026". The first run took this for the year of the rule. The day on which somebody looked into the archive is no period of a rule, so the check now leaves such words out. Without this, `BalHarbourResortTaxLatePenalty` would have left the list by mistake.
+- The check asked for the periods of three files that were new to the constants: `i720.txt` (it says only "Rev. June 2026"), the draft of Publication 560 (2026) and the raw text of Rev. Proc. 2026-35.
 - `receipt_steps` was changed on both sides. The merged theorem keeps the comparison with the print and the new inputs: rooms or spaces, and additional employees of dealers in intangible property, which now count from the first.
 - `substantial_official` now also uses the reduction for substantial authority in the regulation's first example, because the rule has this input since the merge.
+- Plant 11 now uses `BackupWithholding`, because the rule that it used has its year. The result is the same as before: 11 of 12 plants are noticed, and the old check notices none.

@@ -75,8 +75,8 @@ All 15 findings accepted, none rejected. "Handed over" is not "repaired": this t
 | `startupCredit_correct` | false | accepted: the grace period needs a plan that was established and kept | repair F, second order |
 | `branch_correct` | false | accepted: a condition excludes the transfer of a branch to a corporation in part | repair F, second order |
 | `mortgage_correct` | false | accepted: a condition for loans that chapter 201 exempts | repair F, second order |
-| `flat_income_rates` | false | accepted: the gross repurchases of the year become an input | repair F, second order, after repair C is merged |
-| `ownerAnnual_correct`, `infoReturns_correct` | false | accepted; both gaps were in our lists of facts | repair F, second order, after repair C is merged |
+| `flat_income_rates` | false | accepted: the gross repurchases of the year become an input | repair C had repaired it before the round ended, **merged** |
+| `ownerAnnual_correct`, `infoReturns_correct` | false | accepted; both gaps were in our lists of facts | repair C had repaired it before the round ended, **merged** |
 | `paycheck_adds_up` | false | accepted; the gap was in our lists of facts. The plan asks whether the employee claims exemption on Form W-4 | business layer |
 | `sale_total_is_right` | scope | accepted: the plan asks the conditions of the rules that it uses, or refuses the mobile home | business layer |
 | `bill_near_exact`, `carSurcharge_airport`, `factor_bounds`, `beat_zero_when`, `amt_marginal_42` | text | accepted: the notes say what the statements say | repair F, second order |

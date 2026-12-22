@@ -1,0 +1,3722 @@
+{
+ "section": "s. 212.08, Fla. Stat.",
+ "source": "florida/statutes/txt/ch212.txt",
+ "first": 1022,
+ "last": 1700,
+ "rules": [
+  "FloridaSalesTax",
+  "FloridaSalesTaxStatePart",
+  "FloridaSalesTaxCountyPart",
+  "MiamiDadeSalesTax",
+  "MiamiDadeSalesTaxCountyPart",
+  "FloridaUseTax",
+  "FloridaBoatTax",
+  "MiamiDadeBoatTax",
+  "FloridaNewMobileHomeTax",
+  "FloridaCommercialElectricityTax",
+  "FloridaServiceAndRentalTax",
+  "FloridaVendingFoodTax"
+ ],
+ "entries": [
+  {
+   "lines": [
+    1022,
+    1022
+   ],
+   "what": "the listed goods are exempt from sales, rental, use and storage tax",
+   "fate": "formula",
+   "where": "FloridaSalesTax",
+   "note": "Introduction to the list. It names use and storage as well as sale, so each exemption below also binds FloridaUseTax."
+  },
+  {
+   "lines": [
+    1023,
+    1028
+   ],
+   "what": "food products for human consumption",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "An office buys $600.00 of ground coffee, sugar and canned fruit for its staff. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     60000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$42.00",
+    "law": "$0.00",
+    "quote": "Food products for human consumption are exempt from the tax imposed by this chapter."
+   }
+  },
+  {
+   "lines": [
+    1029,
+    1042
+   ],
+   "what": "food that is taxed after all: meals, hot food, sandwiches, soft drinks, candy, ice cream, food from vehicles and machines",
+   "fate": "formula",
+   "where": "FloridaSalesTax",
+   "note": "What is on this list is an ordinary taxed sale; vending machines have FloridaVendingFoodTax. The owner must know the list to use the exempt column rightly."
+  },
+  {
+   "lines": [
+    1043,
+    1047
+   ],
+   "what": "meaning of consumption off and on the premises, premises, hot prepared food",
+   "fate": "no effect",
+   "where": "",
+   "note": "Defines words of the taxed foods in lines 1030 to 1042, which have their own entry."
+  },
+  {
+   "lines": [
+    1048,
+    1048
+   ],
+   "what": "food bought with food coupons or WIC vouchers (this condition relies on the owner's own classification: it asks how the ledger lists the sale, not what is sold or to whom)",
+   "fate": "condition",
+   "where": "FloridaSalesTax",
+   "note": "The sales ledger lists this transaction under Florida general-rate sales",
+   "basis": "owner's own classification"
+  },
+  {
+   "lines": [
+    1049,
+    1050
+   ],
+   "what": "when the coupon exemption applies",
+   "fate": "no effect",
+   "where": "",
+   "note": "Ties line 1048 to federal law, which still forbids the tax; the exemption itself has its own entry."
+  },
+  {
+   "lines": [
+    1051,
+    1052
+   ],
+   "what": "package of food and other goods: more than 25 percent taxable items makes the whole package taxable",
+   "fate": "input",
+   "where": "FloridaSalesTax.price",
+   "note": "The input asks for the taxable sales price. The 25 percent test is not mentioned and relies on the owner's own classification.",
+   "basis": "owner's own classification"
+  },
+  {
+   "lines": [
+    1053,
+    1053
+   ],
+   "what": "package with 25 percent or less taxable items: package exempt, preparer pays on the cost of the taxable items",
+   "fate": "input",
+   "where": "FloridaUseTax.cost",
+   "note": "The seller's price is exempt and the preparer owes use tax on the cost of the taxable items, which this input can hold; nothing tells the preparer so.",
+   "basis": "owner's own classification"
+  },
+  {
+   "lines": [
+    1054,
+    1055
+   ],
+   "what": "medicines, prescriptions, test kits, household remedies, glasses, hearing aids, prostheses, funerals",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A medical office buys $1,000.00 of test kits for the diagnosis of human disease. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     100000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$70.00",
+    "law": "$0.00",
+    "quote": "chemical compounds and test kits used for the diagnosis or treatment of human disease, illness, or injury"
+   }
+  },
+  {
+   "lines": [
+    1056,
+    1060
+   ],
+   "what": "meaning of prosthetic appliances, cosmetics, toilet articles, prescription",
+   "fate": "no effect",
+   "where": "",
+   "note": "Defines words of the medical exemption in line 1055, which has its own entry."
+  },
+  {
+   "lines": [
+    1061,
+    1061
+   ],
+   "what": "chlorine for swimming pools is taxed",
+   "fate": "formula",
+   "where": "FloridaSalesTax",
+   "note": ""
+  },
+  {
+   "lines": [
+    1062,
+    1062
+   ],
+   "what": "lithotripters",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A clinic buys a lithotripter for $300,000.00. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     30000000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$18,050.00",
+    "law": "$0.00",
+    "quote": "Lithotripters are exempt."
+   }
+  },
+  {
+   "lines": [
+    1063,
+    1063
+   ],
+   "what": "human organs",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A clinic buys $3,000.00 of human tissue classed as a human organ for a transplant. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     300000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$210.00",
+    "law": "$0.00",
+    "quote": "Human organs are exempt."
+   }
+  },
+  {
+   "lines": [
+    1064,
+    1064
+   ],
+   "what": "drugs sold to physicians, dentists, veterinarians and hospitals for treatment",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A dentist buys $2,000.00 of anaesthetics for treating patients. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     200000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$140.00",
+    "law": "$0.00",
+    "quote": "Sales of drugs to or by physicians, dentists, veterinarians, and hospitals in connection with medical treatment are exempt."
+   }
+  },
+  {
+   "lines": [
+    1065,
+    1065
+   ],
+   "what": "medical supplies incorporated into a patient",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A dentist buys $4,000.00 of filling material and implants that go into patients. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     400000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$280.00",
+    "law": "$0.00",
+    "quote": "temporarily or permanently incorporated into a patient or client by a practitioner of the healing arts"
+   }
+  },
+  {
+   "lines": [
+    1066,
+    1066
+   ],
+   "what": "substances and supplies bought by a veterinarian",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A veterinarian buys $800.00 of gauze for bandages and worm remedies. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     80000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$56.00",
+    "law": "$0.00",
+    "quote": "Also exempt are the purchase by a veterinarian of antiseptics, absorbent cotton, gauze for bandages"
+   }
+  },
+  {
+   "lines": [
+    1067,
+    1067
+   ],
+   "what": "therapeutic veterinary diets",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A kennel buys $500.00 of a therapeutic diet that only a licensed veterinarian supplies, for a dog with a diagnosed illness. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     50000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$35.00",
+    "law": "$0.00",
+    "quote": "Sales of therapeutic veterinary diets specifically formulated"
+   }
+  },
+  {
+   "lines": [
+    1068,
+    1068
+   ],
+   "what": "X-ray opaques",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A radiology office buys $1,500.00 of barium sulphate for medical X rays. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     150000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$105.00",
+    "law": "$0.00",
+    "quote": "when used in connection with medical X rays for treatment of bodies of humans and animals, are exempt"
+   }
+  },
+  {
+   "lines": [
+    1069,
+    1069
+   ],
+   "what": "parts added so that a disabled person can use goods, on prescription",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A business owner buys hand controls for $1,200.00 for a van on an individual prescription. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     120000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$84.00",
+    "law": "$0.00",
+    "quote": "so that a handicapped person can use them are exempt"
+   }
+  },
+  {
+   "lines": [
+    1070,
+    1070
+   ],
+   "what": "medical marijuana and delivery devices",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A licensed medical centre buys $2,500.00 of marijuana delivery devices as defined in s. 381.986 for use with its patients. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     250000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$175.00",
+    "law": "$0.00",
+    "quote": "Marijuana and marijuana delivery devices, as defined in s. 381.986, are exempt"
+   }
+  },
+  {
+   "lines": [
+    1071,
+    1071
+   ],
+   "what": "medical exemptions are read strictly",
+   "fate": "no effect",
+   "where": "",
+   "note": "A rule of interpretation for lines 1055 to 1070; it names no goods and no amount."
+  },
+  {
+   "lines": [
+    1072,
+    1073
+   ],
+   "what": "power farm and irrigation equipment",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A farm buys a tractor for $80,000.00, used exclusively on the farm to grow crops, and signed the certificate. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     8000000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$4,850.00",
+    "law": "$0.00",
+    "quote": "The tax may not be imposed on the sale, rental, lease, use, consumption, repair, or storage for use in this state of power farm equipment or irrigation equipment"
+   }
+  },
+  {
+   "lines": [
+    1074,
+    1074
+   ],
+   "what": "trailers bought by a farmer",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A farmer buys a trailer for $6,000.00 for exclusive use in agricultural production and signed the certificate. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     600000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$410.00",
+    "law": "$0.00",
+    "quote": "The tax may not be imposed on the sales price for a trailer purchased by a farmer for exclusive use in agricultural production"
+   }
+  },
+  {
+   "lines": [
+    1075,
+    1075
+   ],
+   "what": "certificate of the farmer",
+   "fate": "no effect",
+   "where": "",
+   "note": "Papers that carry the exemptions of lines 1073 and 1074; the cases there have the certificate."
+  },
+  {
+   "lines": [
+    1076,
+    1078
+   ],
+   "what": "water from pipes and bottled water without carbonation or flavour",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "An office buys $500.00 of plain bottled drinking water. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     50000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$35.00",
+    "law": "$0.00",
+    "quote": "The sale of drinking water in bottles, cans, or other containers"
+   }
+  },
+  {
+   "lines": [
+    1079,
+    1079
+   ],
+   "what": "fuel of utilities; natural gas for vehicles; fuel of railroads and ships in interstate trade taxed by the share of Florida miles",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification. The mileage share for ships and railroads is a condition only of the Miami-Dade sales rules.",
+   "case": {
+    "facts": "A municipal utility buys $100,000.00 of natural gas from a seller in another state, who charged no tax, to generate electric power for sale. The county has no surtax.",
+    "rule": "FloridaUseTax",
+    "args": [
+     10000000,
+     0,
+     1,
+     0
+    ],
+    "gives": "$6,000.00",
+    "law": "$0.00",
+    "quote": "All fuels used by a public or private utility, including any municipal corporation or rural electric cooperative association, in the generation of electric power or energy for sale."
+   }
+  },
+  {
+   "lines": [
+    1080,
+    1080
+   ],
+   "what": "transmission or wheeling of electricity (this condition relies on the owner's own classification: it asks how the ledger lists the sale, not what is sold or to whom)",
+   "fate": "condition",
+   "where": "FloridaSalesTax",
+   "note": "The sales ledger lists this transaction under Florida general-rate sales",
+   "basis": "owner's own classification"
+  },
+  {
+   "lines": [
+    1081,
+    1081
+   ],
+   "what": "dyed diesel for commercial fishing and aquaculture vessels",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A commercial fisher buys $5,000.00 of dyed diesel, placed in the tank of a vessel used exclusively for commercial fishing. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     500000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$350.00",
+    "law": "$0.00",
+    "quote": "Dyed diesel fuel placed into the storage tank of a vessel used exclusively for the commercial fishing and aquacultural purposes"
+   }
+  },
+  {
+   "lines": [
+    1082,
+    1082
+   ],
+   "what": "aviation fuel",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A charter company buys $5,000.00 of aviation fuel. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     500000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$350.00",
+    "law": "$0.00",
+    "quote": "Aviation fuel, as defined in s. 206.9925."
+   }
+  },
+  {
+   "lines": [
+    1083,
+    1083
+   ],
+   "what": "alcoholic and malt beverages are taxed",
+   "fate": "formula",
+   "where": "FloridaSalesTax",
+   "note": "Bars and package stores also have rules of their own."
+  },
+  {
+   "lines": [
+    1084,
+    1085
+   ],
+   "what": "nets, fertiliser, pesticides, seeds, animal health products, fencing and other farm supplies",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A nursery buys $4,000.00 of fertiliser and pesticide for its crops and signed the certificate. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     400000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$280.00",
+    "law": "$0.00",
+    "quote": "disinfectants, fertilizers, insecticides, pesticides, herbicides, fungicides, and weed killers used for application on crops or groves"
+   }
+  },
+  {
+   "lines": [
+    1086,
+    1088
+   ],
+   "what": "machinery of new and expanding manufacturers and spaceport businesses",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A new business that will make furniture for sale buys a machine for $200,000.00 before production begins. It holds the temporary exemption permit. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     20000000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$12,050.00",
+    "law": "$0.00",
+    "quote": "Industrial machinery and equipment purchased for exclusive use by a new business in spaceport activities"
+   }
+  },
+  {
+   "lines": [
+    1089,
+    1093
+   ],
+   "what": "permit, records, recapture, refund and rules",
+   "fate": "no effect",
+   "where": "",
+   "note": "The way to claim the exemption of lines 1087 and 1088; the case there already has the permit."
+  },
+  {
+   "lines": [
+    1094,
+    1094
+   ],
+   "what": "businesses left out of the machinery exemption",
+   "fate": "no effect",
+   "where": "",
+   "note": "Narrows the exemption of lines 1087 and 1088; those left out owe the full tax that the rules compute."
+  },
+  {
+   "lines": [
+    1095,
+    1097
+   ],
+   "what": "meaning of industrial machinery and productive output",
+   "fate": "no effect",
+   "where": "",
+   "note": "Defines words of the exemption in lines 1087 and 1088, which has its own entry."
+  },
+  {
+   "lines": [
+    1098,
+    1100
+   ],
+   "what": "machinery to produce electrical or steam energy from fuels other than residual oil",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A factory buys a gas-fired steam boiler for $150,000.00; the steam is used to make goods for sale. It gave the affidavit. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     15000000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$9,050.00",
+    "law": "$0.00",
+    "quote": "resulting from the burning of hydrogen or boiler fuels other than residual oil is exempt from the tax imposed by this chapter"
+   }
+  },
+  {
+   "lines": [
+    1101,
+    1101
+   ],
+   "what": "affidavit and rules for energy machinery",
+   "fate": "no effect",
+   "where": "",
+   "note": "Papers for the exemption of line 1099; the case there has the affidavit."
+  },
+  {
+   "lines": [
+    1102,
+    1105
+   ],
+   "what": "machinery under federal procurement contracts, by refund only",
+   "fate": "no effect",
+   "where": "",
+   "note": "The tax is due at purchase and comes back through a refund after approval; no rule claims to compute the refund."
+  },
+  {
+   "lines": [
+    1106,
+    1113
+   ],
+   "what": "definitions and limits for the federal contract refund",
+   "fate": "no effect",
+   "where": "",
+   "note": "Defines words of the refund in lines 1103 to 1105, which does not lower the tax due at purchase."
+  },
+  {
+   "lines": [
+    1114,
+    1115
+   ],
+   "what": "gas used in farm equipment",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A farm buys $900.00 of propane, used only in tractors on the farm. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     90000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$63.00",
+    "law": "$0.00",
+    "quote": "are exempt from the tax imposed by this chapter if used in any tractor, vehicle, or other farm equipment which is used exclusively on a farm"
+   }
+  },
+  {
+   "lines": [
+    1116,
+    1116
+   ],
+   "what": "electricity on a farm or in a packinghouse on a separate meter",
+   "fate": "input",
+   "where": "FloridaCommercialElectricityTax.charge",
+   "note": "The input asks for the taxable charge, and the condition on business premises does not stop a farm. The exemption relies on the owner's own classification.",
+   "basis": "owner's own classification"
+  },
+  {
+   "lines": [
+    1117,
+    1118
+   ],
+   "what": "motion picture, video and sound recording equipment",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A film producer buys a camera for $40,000.00 and presents the certificate of exemption issued under s. 288.1258. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     4000000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$2,450.00",
+    "law": "$0.00",
+    "quote": "Motion picture or video equipment and sound recording equipment purchased or leased for use in this state in production activities is exempt"
+   }
+  },
+  {
+   "lines": [
+    1119,
+    1123
+   ],
+   "what": "meaning of the equipment and of production activities",
+   "fate": "no effect",
+   "where": "",
+   "note": "Defines words of the exemption in line 1118, which has its own entry."
+  },
+  {
+   "lines": [
+    1124,
+    1125
+   ],
+   "what": "building materials for rehabilitation in an enterprise zone, by refund",
+   "fate": "no effect",
+   "where": "",
+   "note": "The tax is paid at purchase and comes back only through a refund to the owner of the property; the rules compute the tax due at purchase, and no rule claims to compute the refund."
+  },
+  {
+   "lines": [
+    1126,
+    1134
+   ],
+   "what": "contents of the refund application",
+   "fate": "no effect",
+   "where": "",
+   "note": "Papers for the refund of line 1125, which does not lower the tax due at purchase."
+  },
+  {
+   "lines": [
+    1135,
+    1146
+   ],
+   "what": "refund for public bodies, review, deadlines, limits, definitions and end of the zone refund",
+   "fate": "no effect",
+   "where": "",
+   "note": "Procedure, size and words of the refund of line 1125; the tax due at purchase stays the same."
+  },
+  {
+   "lines": [
+    1147,
+    1148
+   ],
+   "what": "business property used in an enterprise zone, by refund",
+   "fate": "no effect",
+   "where": "",
+   "note": "The tax is paid at purchase and comes back only through a refund to the owner of the property; the rules compute the tax due at purchase, and no rule claims to compute the refund."
+  },
+  {
+   "lines": [
+    1149,
+    1160
+   ],
+   "what": "application, review, size of the refund and rules",
+   "fate": "no effect",
+   "where": "",
+   "note": "Procedure and size of the refund of line 1148; the tax due at purchase stays the same."
+  },
+  {
+   "lines": [
+    1161,
+    1172
+   ],
+   "what": "recapture, fishing and guide boats, definitions and end of the refund",
+   "fate": "no effect",
+   "where": "",
+   "note": "Conditions and words of the refund of line 1148; a recapture gives back a refund and does not change the tax due at purchase."
+  },
+  {
+   "lines": [
+    1173,
+    1173
+   ],
+   "what": "aircraft modification services with their parts (this condition relies on the owner's own classification: it asks how the ledger lists the sale, not what is sold or to whom)",
+   "fate": "condition",
+   "where": "FloridaSalesTax",
+   "note": "The sales ledger lists this transaction under Florida general-rate sales",
+   "basis": "owner's own classification"
+  },
+  {
+   "lines": [
+    1174,
+    1177
+   ],
+   "what": "machinery for semiconductor, defence and space technology; materials for clean rooms",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A certified semiconductor maker buys test equipment for $1,000,000.00 for making chips. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     100000000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$60,050.00",
+    "law": "$0.00",
+    "quote": "to manufacture, process, compound, or produce semiconductor technology products for sale or for use by these facilities are exempt"
+   }
+  },
+  {
+   "lines": [
+    1178,
+    1185
+   ],
+   "what": "certification by the Department of Commerce, certificates and gifts to universities",
+   "fate": "no effect",
+   "where": "",
+   "note": "Procedure for the exemption of lines 1175 to 1177; the case there has the certification."
+  },
+  {
+   "lines": [
+    1186,
+    1190
+   ],
+   "what": "meaning of semiconductor, defence and space products and clean rooms",
+   "fate": "no effect",
+   "where": "",
+   "note": "Defines words of the exemption in lines 1175 to 1177, which has its own entry."
+  },
+  {
+   "lines": [
+    1191,
+    1191
+   ],
+   "what": "samples of paint, flooring, wall covering and fabric given away",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A maker of flooring brings in floor samples that cost it $500.00. They serve only to compare colour and are given away free by dealers. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     50000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$35.00",
+    "law": "$0.00",
+    "quote": "Paint color card samples, flooring and wall samples, fabric swatch samples"
+   }
+  },
+  {
+   "lines": [
+    1192,
+    1192
+   ],
+   "what": "growth and performance enhancers for cattle",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A rancher buys $1,000.00 of a growth-enhancing product for cattle. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     100000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$70.00",
+    "law": "$0.00",
+    "quote": "the sale of performance-enhancing or growth-enhancing products for cattle"
+   }
+  },
+  {
+   "lines": [
+    1193,
+    1193
+   ],
+   "what": "educational materials of certain child care facilities",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A licensed child care facility with the Gold Seal designation, which gives all employees basic health insurance, buys $700.00 of paper, paint and books. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     70000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$49.00",
+    "law": "$0.00",
+    "quote": "purchased by a child care facility that meets the standards delineated in s. 402.305"
+   }
+  },
+  {
+   "lines": [
+    1194,
+    1199
+   ],
+   "what": "materials for an owner-built home in certain areas, by refund",
+   "fate": "no effect",
+   "where": "",
+   "note": "The tax is paid at purchase and comes back only through a refund to the owner of the property; the rules compute the tax due at purchase, and no rule claims to compute the refund."
+  },
+  {
+   "lines": [
+    1200,
+    1208
+   ],
+   "what": "application, deadlines and rules for the home refund",
+   "fate": "no effect",
+   "where": "",
+   "note": "Procedure of the refund of line 1199; the tax due at purchase stays the same."
+  },
+  {
+   "lines": [
+    1209,
+    1215
+   ],
+   "what": "materials for housing and mixed-use projects in old factories, by refund",
+   "fate": "no effect",
+   "where": "",
+   "note": "The tax is paid at purchase and comes back only through a refund to the owner of the property; the rules compute the tax due at purchase, and no rule claims to compute the refund."
+  },
+  {
+   "lines": [
+    1216,
+    1223
+   ],
+   "what": "application, deadlines and rules for the project refund",
+   "fate": "no effect",
+   "where": "",
+   "note": "Procedure of the refund of line 1215; the tax due at purchase stays the same."
+  },
+  {
+   "lines": [
+    1224,
+    1231
+   ],
+   "what": "credit of 50 percent of approved gifts to community projects, up to $200,000 a year, paid as a refund of sales tax",
+   "fate": "no effect",
+   "where": "",
+   "note": "The credit is a yearly refund against tax already reported and paid; it does not lower the tax on any sale, and no rule claims to compute it."
+  },
+  {
+   "lines": [
+    1232,
+    1243
+   ],
+   "what": "which gifts and projects count for the credit",
+   "fate": "no effect",
+   "where": "",
+   "note": "Conditions of the yearly refund of line 1227; the tax on a sale stays the same."
+  },
+  {
+   "lines": [
+    1244,
+    1259
+   ],
+   "what": "which sponsors and areas count for the credit",
+   "fate": "no effect",
+   "where": "",
+   "note": "Conditions of the yearly refund of line 1227; the tax on a sale stays the same."
+  },
+  {
+   "lines": [
+    1260,
+    1263
+   ],
+   "what": "sharing out the credit when applications exceed the yearly total",
+   "fate": "no effect",
+   "where": "",
+   "note": "Conditions of the yearly refund of line 1227; the tax on a sale stays the same."
+  },
+  {
+   "lines": [
+    1264,
+    1272
+   ],
+   "what": "application and administration of the credit",
+   "fate": "no effect",
+   "where": "",
+   "note": "Procedure of the yearly refund of line 1227; the tax on a sale stays the same."
+  },
+  {
+   "lines": [
+    1273,
+    1281
+   ],
+   "what": "materials, rentals and pest control for new construction in a rural area of opportunity, by refund",
+   "fate": "no effect",
+   "where": "",
+   "note": "The tax is paid at purchase and comes back only through a refund to the owner of the property; the rules compute the tax due at purchase, and no rule claims to compute the refund."
+  },
+  {
+   "lines": [
+    1282,
+    1294
+   ],
+   "what": "application, review, size and start of the rural refund",
+   "fate": "no effect",
+   "where": "",
+   "note": "Procedure and size of the refund of line 1281 (97.5 percent of the tax, at most $10,000 for a parcel); the tax due at purchase stays the same."
+  },
+  {
+   "lines": [
+    1295,
+    1305
+   ],
+   "what": "data center property",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification. The exemption also covers electricity, where FloridaCommercialElectricityTax asks only for the taxable charge.",
+   "case": {
+    "facts": "The owner of a data center with 100 megawatts and $150 million of investment buys servers for $10,000,000.00 and holds the exemption certificate. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     1000000000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$600,050.00",
+    "law": "$0.00",
+    "quote": "Data center property is exempt from the tax imposed by this chapter."
+   }
+  },
+  {
+   "lines": [
+    1306,
+    1317
+   ],
+   "what": "certificate, review, audit and end of new certificates in 2037",
+   "fate": "no effect",
+   "where": "",
+   "note": "Procedure for the exemption of line 1305; the case there has the certificate."
+  },
+  {
+   "lines": [
+    1318,
+    1322
+   ],
+   "what": "machinery for aquaculture",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A certified fish farm buys tanks and pumps with a life of 10 years for $60,000.00, normally sold as one working unit. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     6000000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$3,650.00",
+    "law": "$0.00",
+    "quote": "Industrial machinery and equipment purchased for use in aquacultural activities at fixed locations are exempt"
+   }
+  },
+  {
+   "lines": [
+    1323,
+    1329
+   ],
+   "what": "bed handles, bed rails, grab bars and shower seats for personal use",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification. The exemption does not cover purchases made by a business.",
+   "case": {
+    "facts": "The owner of a small business buys a shower seat for $90.00 for use at home. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     9000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$6.30",
+    "law": "$0.00",
+    "quote": "A shower seat selling for $100 or less."
+   }
+  },
+  {
+   "lines": [
+    1330,
+    1338
+   ],
+   "what": "materials for affordable housing units, by refund",
+   "fate": "no effect",
+   "where": "",
+   "note": "The tax is paid at purchase and comes back only through a refund to the owner of the property; the rules compute the tax due at purchase, and no rule claims to compute the refund."
+  },
+  {
+   "lines": [
+    1339,
+    1350
+   ],
+   "what": "application, size and start of the affordable housing refund",
+   "fate": "no effect",
+   "where": "",
+   "note": "Procedure and size of the refund of line 1338 (97.5 percent of the tax, at most $5,000 for a unit); the tax due at purchase stays the same."
+  },
+  {
+   "lines": [
+    1351,
+    1353
+   ],
+   "what": "machinery for renewable natural gas",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A business buys a compressor for $250,000.00 used only to compress renewable natural gas at a fixed location and gave the affidavit. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     25000000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$15,050.00",
+    "law": "$0.00",
+    "quote": "primarily used in the production, storage, transportation, compression, or blending of renewable natural gas"
+   }
+  },
+  {
+   "lines": [
+    1354,
+    1356
+   ],
+   "what": "affidavit, penalty and rules for renewable gas machinery",
+   "fate": "no effect",
+   "where": "",
+   "note": "Papers for the exemption of line 1353; the case there has the affidavit."
+  },
+  {
+   "lines": [
+    1357,
+    1358
+   ],
+   "what": "sales to the United States, a state, a county or a city that pays the dealer directly",
+   "fate": "gap",
+   "where": "FloridaBoatTax",
+   "note": "FloridaBoatTax asks nothing about the buyer beyond residence and FloridaNewMobileHomeTax only about resale. The other sales rules rely on the owner's own classification; MiamiDadeBoatTax asks for the taxable price.",
+   "case": {
+    "facts": "A Florida county buys a patrol boat for $100,000.00 from a Florida dealer and pays the dealer directly. No tax was paid elsewhere.",
+    "rule": "FloridaBoatTax",
+    "args": [
+     10000000,
+     1000,
+     0
+    ],
+    "gives": "$6,050.00",
+    "law": "$0.00",
+    "quote": "sales made to the United States Government, a state, or any county, municipality, or political subdivision of a state when payment is made directly to the dealer by the governmental entity"
+   },
+   "more_cases": [
+    {
+     "facts": "A Florida county buys a new mobile home for $90,000.00 as a site office and pays the dealer directly.",
+     "rule": "FloridaNewMobileHomeTax",
+     "args": [
+      9000000,
+      1000
+     ],
+     "gives": "$2,750.00",
+     "law": "$0.00",
+     "quote": "when payment is made directly to the dealer by the governmental entity"
+    }
+   ]
+  },
+  {
+   "lines": [
+    1359,
+    1359
+   ],
+   "what": "no exemption for goods that a contractor buys for public works",
+   "fate": "no effect",
+   "where": "",
+   "note": "Keeps the full tax on the contractor's purchases, which is what the rules compute."
+  },
+  {
+   "lines": [
+    1360,
+    1360
+   ],
+   "what": "rules on sales to contractors",
+   "fate": "no effect",
+   "where": "",
+   "note": "Power to make rules that tell a sale to a public body from a sale to its contractor; no amount."
+  },
+  {
+   "lines": [
+    1361,
+    1363
+   ],
+   "what": "operator of certain city golf courses treated like the city",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A company under contract to run a city's golf course in Miami-Dade, where a nonprofit gives youth courses all year, buys a mower for $30,000.00 with golf course revenue. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     3000000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$1,850.00",
+    "law": "$0.00",
+    "quote": "pays for a purchase or lease for the operation or maintenance of that golf course using the golf course revenues"
+   }
+  },
+  {
+   "lines": [
+    1364,
+    1371
+   ],
+   "what": "goods in public works of state universities and colleges, by refund",
+   "fate": "no effect",
+   "where": "",
+   "note": "The contractor pays the tax at purchase and the university gets it back by a refund; no rule claims to compute the refund."
+  },
+  {
+   "lines": [
+    1372,
+    1372
+   ],
+   "what": "exemptions of an entity need its certificate and its own payment",
+   "fate": "no effect",
+   "where": "",
+   "note": "Narrows the exemptions of subsection (7); an employee who pays with a personal card owes the full tax that the rules compute."
+  },
+  {
+   "lines": [
+    1373,
+    1373
+   ],
+   "what": "artificial flowers sold by veterans' organisations (this condition relies on the owner's own classification: it asks how the ledger lists the sale, not what is sold or to whom)",
+   "fate": "condition",
+   "where": "FloridaSalesTax",
+   "note": "The sales ledger lists this transaction under Florida general-rate sales",
+   "basis": "owner's own classification"
+  },
+  {
+   "lines": [
+    1374,
+    1374
+   ],
+   "what": "boiler fuels used in manufacturing",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A factory buys $20,000.00 of coal burned to make goods for sale and signed the certificate. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     2000000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$1,250.00",
+    "law": "$0.00",
+    "quote": "used in an industrial manufacturing, processing, compounding, or production process at a fixed location in this state are exempt"
+   }
+  },
+  {
+   "lines": [
+    1375,
+    1375
+   ],
+   "what": "bait for blue and stone crabs",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A commercial fisher buys $600.00 of bait solely for trapping stone crabs. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     60000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$42.00",
+    "law": "$0.00",
+    "quote": "the purchase by commercial fishers of bait"
+   }
+  },
+  {
+   "lines": [
+    1376,
+    1376
+   ],
+   "what": "feed for poultry, ostriches and livestock",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A stable buys $1,500.00 of feed for racehorses. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     150000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$105.00",
+    "law": "$0.00",
+    "quote": "Feeds for poultry, ostriches, and livestock, including racehorses and dairy cows, are exempt."
+   }
+  },
+  {
+   "lines": [
+    1377,
+    1377
+   ],
+   "what": "film rentals when admission is charged",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A cinema that charges admission rents films for $4,000.00. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     400000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$280.00",
+    "law": "$0.00",
+    "quote": "Film rentals are exempt when an admission is charged for viewing such film"
+   }
+  },
+  {
+   "lines": [
+    1378,
+    1378
+   ],
+   "what": "flags of the United States and Florida",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A hotel buys flags of the United States and of Florida for $400.00. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     40000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$28.00",
+    "law": "$0.00",
+    "quote": "sales of the flag of the United States and the official state flag of Florida"
+   }
+  },
+  {
+   "lines": [
+    1379,
+    1379
+   ],
+   "what": "Florida Retired Educators Association",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A local chapter of the association buys $300.00 of office supplies. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     30000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$21.00",
+    "law": "$0.00",
+    "quote": "purchases of office supplies, equipment, and publications made by the Florida Retired Educators Association"
+   }
+  },
+  {
+   "lines": [
+    1380,
+    1380
+   ],
+   "what": "guide dogs for the blind and their food",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A blind shop owner buys $200.00 of food for a guide dog and holds the certificate. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     20000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$14.00",
+    "law": "$0.00",
+    "quote": "the sale of food or other items for such guide dogs"
+   }
+  },
+  {
+   "lines": [
+    1381,
+    1382
+   ],
+   "what": "certificate for holders of guide dogs",
+   "fate": "no effect",
+   "where": "",
+   "note": "Papers for the exemption of line 1380; the case there has the certificate."
+  },
+  {
+   "lines": [
+    1383,
+    1383
+   ],
+   "what": "meals and rooms of hospital patients and residents of homes for the aged (this condition relies on the owner's own classification: it asks how the ledger lists the sale, not what is sold or to whom)",
+   "fate": "condition",
+   "where": "FloridaSalesTax",
+   "note": "The sales ledger lists this transaction under Florida general-rate sales",
+   "basis": "owner's own classification"
+  },
+  {
+   "lines": [
+    1384,
+    1384
+   ],
+   "what": "utilities and fuel for households; for fuel only the general ledger condition of FloridaSalesTax remains",
+   "fate": "condition",
+   "where": "FloridaCommercialElectricityTax",
+   "note": "The meter serves business premises, not a household or residential model"
+  },
+  {
+   "lines": [
+    1385,
+    1385
+   ],
+   "what": "meals delivered by a nonprofit to disabled, elderly or poor persons (this condition relies on the owner's own classification: it asks how the ledger lists the sale, not what is sold or to whom)",
+   "fate": "condition",
+   "where": "FloridaSalesTax",
+   "note": "The sales ledger lists this transaction under Florida general-rate sales",
+   "basis": "owner's own classification"
+  },
+  {
+   "lines": [
+    1386,
+    1386
+   ],
+   "what": "nonprofit organisations for minors",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A nonprofit youth sports league incorporated under chapter 617, with an elected executive officer, buys $2,000.00 of balls and shirts. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     200000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$140.00",
+    "law": "$0.00",
+    "quote": "the primary purpose of which is providing activities that contribute to the development of good character or good sportsmanship"
+   }
+  },
+  {
+   "lines": [
+    1387,
+    1388
+   ],
+   "what": "religious institutions",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A church buys chairs for $3,500.00 for its services and holds the certificate. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     350000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$245.00",
+    "law": "$0.00",
+    "quote": "transactions involving sales or leases directly to religious institutions when used in carrying on their customary nonprofit religious activities"
+   }
+  },
+  {
+   "lines": [
+    1389,
+    1389
+   ],
+   "what": "meaning of religious institutions",
+   "fate": "no effect",
+   "where": "",
+   "note": "Defines who has the exemption of line 1388, which has its own entry."
+  },
+  {
+   "lines": [
+    1390,
+    1391
+   ],
+   "what": "veterans' organisations",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A post of a nationally chartered veterans' organisation buys furniture for $2,500.00 for its customary activities. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     250000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$175.00",
+    "law": "$0.00",
+    "quote": "transactions involving sales or leases to qualified veterans’ organizations"
+   }
+  },
+  {
+   "lines": [
+    1392,
+    1392
+   ],
+   "what": "meaning of veterans' organisations",
+   "fate": "no effect",
+   "where": "",
+   "note": "Defines who has the exemption of line 1391, which has its own entry."
+  },
+  {
+   "lines": [
+    1393,
+    1393
+   ],
+   "what": "state tax-supported schools, colleges and universities",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A state college buys laboratory equipment for $50,000.00 and pays the seller itself. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     5000000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$3,050.00",
+    "law": "$0.00",
+    "quote": "sales or leases to state tax-supported schools, colleges, or universities"
+   }
+  },
+  {
+   "lines": [
+    1394,
+    1395
+   ],
+   "what": "organisations exempt under s. 501(c)(3)",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A charity exempt under s. 501(c)(3), with a Florida certificate, buys computers for $5,000.00 for its work. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     500000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$350.00",
+    "law": "$0.00",
+    "quote": "sales or leases to organizations determined by the Internal Revenue Service to be currently exempt from federal income tax pursuant to s. 501(c)(3)"
+   }
+  },
+  {
+   "lines": [
+    1396,
+    1396
+   ],
+   "what": "goods bought for resale and then donated to a s. 501(c)(3) organisation",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification. The first condition holds only because the goods were bought to be stored in Florida.",
+   "case": {
+    "facts": "A shop bought clothing for resale at a cost of $3,000.00, stored it in Florida, and then gave it to a charity exempt under s. 501(c)(3). The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     300000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$210.00",
+    "law": "$0.00",
+    "quote": "tangible personal property purchased for resale by a dealer and subsequently donated to an organization"
+   }
+  },
+  {
+   "lines": [
+    1397,
+    1397
+   ],
+   "what": "resource recovery equipment of a county or city",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A company buys certified resource recovery equipment for $400,000.00, owned and operated on behalf of a county. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     40000000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$24,050.00",
+    "law": "$0.00",
+    "quote": "resource recovery equipment which is owned and operated by or on behalf of any county or municipality"
+   }
+  },
+  {
+   "lines": [
+    1398,
+    1398
+   ],
+   "what": "school books, school lunches and prepaid meal plans",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A private school for grades K through 12 buys $2,000.00 of school books for prescribed courses. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     200000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$140.00",
+    "law": "$0.00",
+    "quote": "school books used in regularly prescribed courses of study"
+   }
+  },
+  {
+   "lines": [
+    1399,
+    1399
+   ],
+   "what": "wine and spirits for tastings",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A wine shop buys $300.00 of wine and serves it free at a wine tasting of the kind the paragraph describes. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     30000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$21.00",
+    "law": "$0.00",
+    "quote": "for the purpose of “wine tasting” and “spirituous beverage tasting”"
+   }
+  },
+  {
+   "lines": [
+    1400,
+    1401
+   ],
+   "what": "boat in Florida for up to 20 days a year; days in a registered repair facility do not count",
+   "fate": "gap",
+   "where": "FloridaBoatTax",
+   "note": "The condition speaks of a boat docked in Florida for up to 20 days a year. This boat was here for 55 days, so the owner truthfully answers that it was not merely docked here for up to 20 days. A stay of 20 days without repairs is caught by the condition.",
+   "case": {
+    "facts": "A Florida resident buys a boat for $300,000 in a state without boat tax and brings it to Florida one month later. In the year it is docked here for 10 days and spends 45 more days in a registered repair facility with all papers in order. Then it leaves.",
+    "rule": "FloridaBoatTax",
+    "args": [
+     30000000,
+     0,
+     0
+    ],
+    "gives": "$18,000.00",
+    "law": "$0.00",
+    "quote": "the 20-day period shall be tolled during the time the boat is physically in the care, custody, and control of the repair facility"
+   }
+  },
+  {
+   "lines": [
+    1402,
+    1403
+   ],
+   "what": "boat may be listed for sale during the stay; mere storage is no exempt use",
+   "fate": "no effect",
+   "where": "",
+   "note": "Keeps the exemption of line 1401 while the boat is for sale and taxes its sale and storage as the rules do."
+  },
+  {
+   "lines": [
+    1404,
+    1417
+   ],
+   "what": "meaning of registered repair facility",
+   "fate": "no effect",
+   "where": "",
+   "note": "Every line describes the place where the days of line 1401 stop counting."
+  },
+  {
+   "lines": [
+    1418,
+    1418
+   ],
+   "what": "volunteer fire departments",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A chartered volunteer fire department buys hoses for $4,500.00. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     450000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$315.00",
+    "law": "$0.00",
+    "quote": "firefighting and rescue service equipment and supplies purchased by volunteer fire departments"
+   }
+  },
+  {
+   "lines": [
+    1419,
+    1420
+   ],
+   "what": "professional, insurance and personal services with goods as a minor part (this condition relies on the owner's own classification: it asks how the ledger lists the sale, not what is sold or to whom)",
+   "fate": "condition",
+   "where": "FloridaSalesTax",
+   "note": "The sales ledger lists this transaction under Florida general-rate sales",
+   "basis": "owner's own classification"
+  },
+  {
+   "lines": [
+    1421,
+    1421
+   ],
+   "what": "printed information services are taxed",
+   "fate": "formula",
+   "where": "FloridaSalesTax",
+   "note": "This is the limit of the exemption in line 1420; the owner must know that a printed report is taxed."
+  },
+  {
+   "lines": [
+    1422,
+    1423
+   ],
+   "what": "no exemption for service warranties and for the services of s. 212.05(1)(i)",
+   "fate": "no effect",
+   "where": "",
+   "note": "Keeps the tax that FloridaServiceAndRentalTax computes for warranties, protection and cleaning services."
+  },
+  {
+   "lines": [
+    1424,
+    1424
+   ],
+   "what": "newspaper, magazine and newsletter subscriptions by mail; free advertising papers",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A waiting room takes magazine subscriptions for $200.00, delivered by mail. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     20000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$14.00",
+    "law": "$0.00",
+    "quote": "newspaper, magazine, and newsletter subscriptions in which the product is delivered to the customer by mail"
+   }
+  },
+  {
+   "lines": [
+    1425,
+    1425
+   ],
+   "what": "sporting equipment brought in for an event",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A cycling team buys bicycles for $25,000.00 for a series of races in Florida, keeps them here for three months and takes them away within 7 days after the last race. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     2500000,
+     1000,
+     0,
+     0
+    ],
+    "gives": "$1,750.00",
+    "law": "$0.00",
+    "quote": "for a period of not more than 4 months in any calendar year, used by an athletic team or an individual athlete in a sporting event is exempt from the use tax"
+   }
+  },
+  {
+   "lines": [
+    1426,
+    1426
+   ],
+   "what": "charter of a fishing boat with crew (this condition relies on the owner's own classification: it asks how the ledger lists the sale, not what is sold or to whom)",
+   "fate": "condition",
+   "where": "FloridaSalesTax",
+   "note": "The sales ledger lists this transaction under Florida general-rate sales",
+   "basis": "owner's own classification"
+  },
+  {
+   "lines": [
+    1427,
+    1427
+   ],
+   "what": "food at 25 cents or less from a machine sponsored by a nonprofit",
+   "fate": "condition",
+   "where": "FloridaVendingFoodTax",
+   "note": "The machine is not sponsored by a nonprofit organization with items at 25 cents or less"
+  },
+  {
+   "lines": [
+    1428,
+    1431
+   ],
+   "what": "sale or lease of qualified motor vehicles between commonly owned corporations (this condition relies on the owner's own classification: it asks how the ledger lists the sale, not what is sold or to whom)",
+   "fate": "condition",
+   "where": "FloridaSalesTax",
+   "note": "The sales ledger lists this transaction under Florida general-rate sales",
+   "basis": "owner's own classification"
+  },
+  {
+   "lines": [
+    1432,
+    1432
+   ],
+   "what": "community cemeteries",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A nonprofit cemetery corporation under s. 501(c)(13), whose land was donated to the community by deed, buys a mower for $3,000.00. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     300000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$210.00",
+    "law": "$0.00",
+    "quote": "operated for the purpose of maintaining a cemetery that was donated to the community by deed"
+   }
+  },
+  {
+   "lines": [
+    1433,
+    1435
+   ],
+   "what": "works of art for educational institutions",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A museum open to the public that counts as an educational institution buys a painting for $75,000.00 and gives the affidavit. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     7500000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$4,550.00",
+    "law": "$0.00",
+    "quote": "works of art sold to or used by an educational institution"
+   }
+  },
+  {
+   "lines": [
+    1436,
+    1438
+   ],
+   "what": "transfer of title, presumption for loans and affidavit",
+   "fate": "no effect",
+   "where": "",
+   "note": "Proof of the exemption of lines 1434 and 1435; the case there has the affidavit."
+  },
+  {
+   "lines": [
+    1439,
+    1439
+   ],
+   "what": "tax on the owner's price when a loan of art ends",
+   "fate": "formula",
+   "where": "FloridaUseTax",
+   "note": "The input for the cost can hold the price paid; nothing reminds the owner of this later due date."
+  },
+  {
+   "lines": [
+    1440,
+    1443
+   ],
+   "what": "information duties; meaning of educational institution and work of art",
+   "fate": "no effect",
+   "where": "",
+   "note": "Duties and definitions for the exemption of lines 1434 and 1435, which has its own entry."
+  },
+  {
+   "lines": [
+    1444,
+    1444
+   ],
+   "what": "lease of a taxicab to an independent driver (this condition relies on the owner's own classification: it asks how the ledger lists the sale, not what is sold or to whom)",
+   "fate": "condition",
+   "where": "FloridaSalesTax",
+   "note": "The sales ledger lists this transaction under Florida general-rate sales",
+   "basis": "owner's own classification"
+  },
+  {
+   "lines": [
+    1445,
+    1445
+   ],
+   "what": "labour for the repair of larger aircraft (this condition relies on the owner's own classification: it asks how the ledger lists the sale, not what is sold or to whom)",
+   "fate": "condition",
+   "where": "FloridaSalesTax",
+   "note": "The sales ledger lists this transaction under Florida general-rate sales",
+   "basis": "owner's own classification"
+  },
+  {
+   "lines": [
+    1446,
+    1447
+   ],
+   "what": "electricity for manufacturing: wholly exempt from 75 percent qualifying use, half from 50 percent",
+   "fate": "input",
+   "where": "FloridaCommercialElectricityTax.charge",
+   "note": "The input asks for the taxable charge, and the condition on business premises does not stop a factory. The 75 and 50 percent steps are not mentioned, so the exemption relies on the owner's own classification.",
+   "basis": "owner's own classification"
+  },
+  {
+   "lines": [
+    1448,
+    1450
+   ],
+   "what": "industries that qualify, certificate and start in 2000",
+   "fate": "no effect",
+   "where": "",
+   "note": "Limits and papers of the exemption in line 1447, which has its own entry."
+  },
+  {
+   "lines": [
+    1451,
+    1451
+   ],
+   "what": "fair associations",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A fair association buys tables for $4,000.00 for its fair. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     400000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$280.00",
+    "law": "$0.00",
+    "quote": "other transactions of a fair association which are incurred directly by the fair association"
+   }
+  },
+  {
+   "lines": [
+    1452,
+    1452
+   ],
+   "what": "solar energy systems and their parts",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A restaurant buys solar panels and an inverter for its roof for $50,000.00, sold as one working unit and on the certified list. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     5000000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$3,050.00",
+    "law": "$0.00",
+    "quote": "solar energy systems or any component thereof"
+   }
+  },
+  {
+   "lines": [
+    1453,
+    1453
+   ],
+   "what": "nonprofit cooperative hospital laundries",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "Such a laundry, whose members are all exempt under s. 501(c)(3), buys a washing machine for $20,000.00. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     2000000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$1,250.00",
+    "law": "$0.00",
+    "quote": "whose sole purpose is to offer laundry supplies and services to their members"
+   }
+  },
+  {
+   "lines": [
+    1454,
+    1454
+   ],
+   "what": "meals included in a hotel's room rate",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A hotel buys $1,000.00 of juice in cartons and sandwiches for the breakfast included in its room rate, without a separate charge. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     100000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$70.00",
+    "law": "$0.00",
+    "quote": "the person offering the accommodations is not considered to be the consumer of items purchased in furnishing such food or drinks"
+   }
+  },
+  {
+   "lines": [
+    1455,
+    1455
+   ],
+   "what": "products of the prison work programme corporation (this condition relies on the owner's own classification: it asks how the ledger lists the sale, not what is sold or to whom)",
+   "fate": "condition",
+   "where": "FloridaSalesTax",
+   "note": "The sales ledger lists this transaction under Florida general-rate sales",
+   "basis": "owner's own classification"
+  },
+  {
+   "lines": [
+    1456,
+    1457
+   ],
+   "what": "parent-teacher organisations",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A parent-teacher association of a school for grades K through 12 buys tents for $900.00 for a school fair. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     90000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$63.00",
+    "law": "$0.00",
+    "quote": "Sales or leases to parent-teacher organizations and associations"
+   }
+  },
+  {
+   "lines": [
+    1458,
+    1459
+   ],
+   "what": "schools and support groups may pay tax on their cost instead of collecting it from buyers (this condition relies on the owner's own classification: it asks how the ledger lists the sale, not what is sold or to whom)",
+   "fate": "condition",
+   "where": "FloridaSalesTax",
+   "note": "The sales ledger lists this transaction under Florida general-rate sales",
+   "basis": "owner's own classification"
+  },
+  {
+   "lines": [
+    1460,
+    1460
+   ],
+   "what": "goods bought by a developer for improvements to a mobile home lot sold for one price",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax does not ask about resale. FloridaSalesTax does; the developer must then collect tax on the lump sum.",
+   "case": {
+    "facts": "A developer buys an air conditioner for $4,000.00 for a lot that a contract requires it to improve and sell with a mobile home for one lump sum. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     400000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$280.00",
+    "law": "$0.00",
+    "quote": "may be purchased tax-exempt as a sale for resale"
+   }
+  },
+  {
+   "lines": [
+    1461,
+    1461
+   ],
+   "what": "part of the price of a vehicle, boat, aircraft or mobile home paid by the Department of Veterans Affairs",
+   "fate": "gap",
+   "where": "FloridaBoatTax",
+   "note": "The input asks for the price of the boat. Law: 6 percent of $33,000 and 1 percent of $5,000. FloridaNewMobileHomeTax has the same gap; the sales rules ask for the taxable sales price.",
+   "case": {
+    "facts": "A veteran buys a boat for $60,000.00 from a Florida dealer. The Department of Veterans Affairs pays $27,000.00 of it directly to the dealer under 38 U.S.C. s. 3902(a).",
+    "rule": "FloridaBoatTax",
+    "args": [
+     6000000,
+     1000,
+     0
+    ],
+    "gives": "$3,650.00",
+    "law": "$2,030.00",
+    "quote": "the amount that is paid directly to the dealer by the United States Department of Veterans Affairs is not taxable"
+   }
+  },
+  {
+   "lines": [
+    1462,
+    1464
+   ],
+   "what": "free samples and price-guarantee items of a food shop",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A grocery shop buys $100.00 of soft drinks and gives them to customers as free samples. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     10000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$7.00",
+    "law": "$0.00",
+    "quote": "provided without charge as a sample or for the convenience of customers by a dealer that primarily sells food product items at retail"
+   }
+  },
+  {
+   "lines": [
+    1465,
+    1465
+   ],
+   "what": "not for restaurants and bars",
+   "fate": "no effect",
+   "where": "",
+   "note": "Narrows the exemption of lines 1463 and 1464; a restaurant owes the full tax that the rules compute."
+  },
+  {
+   "lines": [
+    1466,
+    1466
+   ],
+   "what": "food and drink donated to a food bank",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification. The first condition holds only because the goods were bought to be stored in Florida.",
+   "case": {
+    "facts": "A grocery shop bought soft drinks for $800.00, stored them in Florida, and then gave them to a food bank. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     80000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$56.00",
+    "law": "$0.00",
+    "quote": "Any food or beverage donated by a dealer that sells food products at retail to a food bank"
+   }
+  },
+  {
+   "lines": [
+    1467,
+    1467
+   ],
+   "what": "racing dog sold by its breeder (this condition relies on the owner's own classification: it asks how the ledger lists the sale, not what is sold or to whom)",
+   "fate": "condition",
+   "where": "FloridaSalesTax",
+   "note": "The sales ledger lists this transaction under Florida general-rate sales",
+   "basis": "owner's own classification"
+  },
+  {
+   "lines": [
+    1468,
+    1468
+   ],
+   "what": "engines and parts for larger aircraft",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "An airline buys a replacement engine for $200,000.00, installed in Florida on an aircraft of 60,000 pounds. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     20000000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$12,050.00",
+    "law": "$0.00",
+    "quote": "Replacement engines, parts, and equipment used in the repair or maintenance of qualified aircraft"
+   }
+  },
+  {
+   "lines": [
+    1469,
+    1469
+   ],
+   "what": "aircraft of more than 15,000 pounds for a common carrier",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "An airline under part 121 buys an aircraft of 90,000 pounds for $5,000,000.00. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     500000000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$300,050.00",
+    "law": "$0.00",
+    "quote": "for use by a common carrier is exempt"
+   }
+  },
+  {
+   "lines": [
+    1470,
+    1470
+   ],
+   "what": "nonprofit water systems",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A nonprofit water company under s. 501(c)(12) buys pumps for $12,000.00, sold as one working unit. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     1200000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$770.00",
+    "law": "$0.00",
+    "quote": "to construct, maintain, or operate a water system in this state"
+   }
+  },
+  {
+   "lines": [
+    1471,
+    1471
+   ],
+   "what": "library cooperatives",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A certified library cooperative buys shelves for $3,000.00. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     300000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$210.00",
+    "law": "$0.00",
+    "quote": "Sales or leases to library cooperatives certified under s. 257.41(2)"
+   }
+  },
+  {
+   "lines": [
+    1472,
+    1473
+   ],
+   "what": "meaning of advertising agency",
+   "fate": "no effect",
+   "where": "",
+   "note": "Defines who has the exemption of lines 1474 to 1477, which has its own entry."
+  },
+  {
+   "lines": [
+    1474,
+    1477
+   ],
+   "what": "advertising services and the artwork, films and proofs made for them",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "An advertising agency, as agent for a client under contract, buys artwork for $2,500.00, created for the client's campaign. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     250000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$175.00",
+    "law": "$0.00",
+    "quote": "Sold to an advertising agency that is acting as an agent for its clients pursuant to contract"
+   }
+  },
+  {
+   "lines": [
+    1478,
+    1479
+   ],
+   "what": "film and paper bought to make such items, and promotional goods produced for distribution, are taxed",
+   "fate": "formula",
+   "where": "FloridaSalesTax",
+   "note": ""
+  },
+  {
+   "lines": [
+    1480,
+    1482
+   ],
+   "what": "certificate, past periods and rules for advertising agencies",
+   "fate": "no effect",
+   "where": "",
+   "note": "Papers for the exemption of line 1474 and a limit on refunds of tax paid before July 1999."
+  },
+  {
+   "lines": [
+    1483,
+    1483
+   ],
+   "what": "gold, silver and platinum bullion",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A jeweller buys gold bullion for $10,000.00 in a single transaction and keeps it in Florida. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     1000000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$650.00",
+    "law": "$0.00",
+    "quote": "The sale of gold, silver, or platinum bullion, or any combination thereof, in a single transaction is exempt."
+   }
+  },
+  {
+   "lines": [
+    1484,
+    1490
+   ],
+   "what": "parts and labour to repair manufacturing machines",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A furniture factory (SIC group 25) buys repair parts for $3,000.00 for a machine that makes goods for sale. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     300000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$210.00",
+    "law": "$0.00",
+    "quote": "100 percent of such charges for repair parts and labor shall be exempt"
+   }
+  },
+  {
+   "lines": [
+    1491,
+    1491
+   ],
+   "what": "film and plates of printers",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A commercial printer (SIC 275) buys lithographic plates for $1,000.00 to print matter for sale. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     100000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$70.00",
+    "law": "$0.00",
+    "quote": "film, photographic paper, dyes used for embossing and engraving, artwork, typography, lithographic plates, and negatives"
+   }
+  },
+  {
+   "lines": [
+    1492,
+    1492
+   ],
+   "what": "people-mover systems for public owners",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A contractor of the county buys parts for $2,000,000.00, one working unit, of a people-mover that becomes part of a public airport. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     200000000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$120,050.00",
+    "law": "$0.00",
+    "quote": "are exempt from the tax imposed by this chapter when the systems or parts go into or become part of publicly owned facilities"
+   }
+  },
+  {
+   "lines": [
+    1493,
+    1493
+   ],
+   "what": "Florida Fire and Emergency Services Foundation",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "The foundation buys computers for $2,000.00. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     200000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$140.00",
+    "law": "$0.00",
+    "quote": "Sales or leases to the Florida Fire and Emergency Services Foundation are exempt"
+   }
+  },
+  {
+   "lines": [
+    1494,
+    1494
+   ],
+   "what": "railroad roadway materials",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A railroad buys rails and ties for $90,000.00, normally sold in bulk, to repair its track. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     9000000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$5,450.00",
+    "law": "$0.00",
+    "quote": "railroad roadway materials used in the construction, repair, or maintenance of railways"
+   }
+  },
+  {
+   "lines": [
+    1495,
+    1495
+   ],
+   "what": "advertising mailed free in a shared envelope",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A business buys $1,500.00 of printed coupons that go free of charge by monthly mail in an envelope for 12 advertisers. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     150000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$105.00",
+    "law": "$0.00",
+    "quote": "distributed free of charge by mail in an envelope for 10 or more persons on a monthly, bimonthly, or other regular basis"
+   }
+  },
+  {
+   "lines": [
+    1496,
+    1496
+   ],
+   "what": "optional, separately stated delivery of furniture and appliances",
+   "fate": "input",
+   "where": "FloridaSalesTax.price",
+   "note": "The input asks for the taxable sales price. That such a delivery charge is left out relies on the owner's own classification.",
+   "basis": "owner's own classification"
+  },
+  {
+   "lines": [
+    1497,
+    1499
+   ],
+   "what": "aircraft of a nonresident in Florida for less than 21 days, or only for flight training or repairs",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification. A short visit under the 21-day rule may be stopped by the condition that the item has come to rest here.",
+   "case": {
+    "facts": "A flight school in Georgia, a nonresident, buys an aircraft for $800,000.00 without tax and sends it to Miami-Dade, where it stays for four months exclusively for flight training, with invoices to prove it.",
+    "rule": "FloridaUseTax",
+    "args": [
+     80000000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$48,050.00",
+    "law": "$0.00",
+    "quote": "exclusively for purposes of flight training, repairs, alterations, refitting, or modification"
+   }
+  },
+  {
+   "lines": [
+    1500,
+    1500
+   ],
+   "what": "aircraft and parts in a fractional ownership programme",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification. FloridaFractionalAircraftTax covers the sale of a share, not parts.",
+   "case": {
+    "facts": "The manager of a fractional aircraft programme buys parts for $40,000.00, one working unit, for the programme's aircraft and gave the certificate. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     4000000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$2,450.00",
+    "law": "$0.00",
+    "quote": "of any parts or labor used in the completion, maintenance, repair, or overhaul of such aircraft is exempt"
+   }
+  },
+  {
+   "lines": [
+    1501,
+    1501
+   ],
+   "what": "goods consumed in making aircraft and gas turbine engines",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A maker of gas turbine engines buys $30,000.00 of grinding wheels and solvents consumed in the work, normally sold in bulk. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     3000000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$1,850.00",
+    "law": "$0.00",
+    "quote": "used and consumed in the manufacture or fabrication of aircraft engines and gas turbine engines"
+   }
+  },
+  {
+   "lines": [
+    1502,
+    1502
+   ],
+   "what": "accessible taxicabs",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A taxi company buys a van for $60,000.00 built with a wheelchair ramp for hire with a driver. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     6000000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$3,650.00",
+    "law": "$0.00",
+    "quote": "The sale or lease of accessible taxicabs is exempt"
+   }
+  },
+  {
+   "lines": [
+    1503,
+    1504
+   ],
+   "what": "industrial machinery of manufacturers",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification. No permit is needed and the exemption is permanent, so many small factories have this case.",
+   "case": {
+    "facts": "A furniture factory (NAICS 337) buys a cutting machine for $500,000.00 and uses it at its Florida plant to make goods for sale. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     50000000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$30,050.00",
+    "law": "$0.00",
+    "quote": "Industrial machinery and equipment purchased by eligible manufacturing businesses which is used at a fixed location in this state"
+   }
+  },
+  {
+   "lines": [
+    1505,
+    1512
+   ],
+   "what": "meaning of eligible business, primary activity, machinery and postharvest activities",
+   "fate": "no effect",
+   "where": "",
+   "note": "Defines words of the exemptions in lines 1504 and 1513, which have their own entries."
+  },
+  {
+   "lines": [
+    1513,
+    1513
+   ],
+   "what": "machinery for sorting, packing and cooling crops, with its repair",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A packing business (NAICS 115114) buys a sorting line for $120,000.00 and gives the certificate. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     12000000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$7,250.00",
+    "law": "$0.00",
+    "quote": "Postharvest machinery and equipment purchased by an eligible postharvest activity business which is used at a fixed location in this state is exempt"
+   }
+  },
+  {
+   "lines": [
+    1514,
+    1514
+   ],
+   "what": "child car seats",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A car service buys child car seats for $400.00. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     40000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$28.00",
+    "law": "$0.00",
+    "quote": "The sale of a child restraint system or booster seat for use in a motor vehicle is exempt"
+   }
+  },
+  {
+   "lines": [
+    1515,
+    1515
+   ],
+   "what": "bicycle helmets",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A bicycle tour business buys helmets for $600.00. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     60000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$42.00",
+    "law": "$0.00",
+    "quote": "The sale of a bicycle helmet is exempt"
+   }
+  },
+  {
+   "lines": [
+    1516,
+    1516
+   ],
+   "what": "vehicle that an active member of the Armed Forces used abroad for 6 months or more",
+   "fate": "condition",
+   "where": "FloridaUseTax",
+   "note": "The item was not used outside Florida for six months or longer before it was brought in"
+  },
+  {
+   "lines": [
+    1517,
+    1517
+   ],
+   "what": "products to absorb menstrual flow",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A hotel buys tampons and pads for $250.00 for its washrooms. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     25000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$17.50",
+    "law": "$0.00",
+    "quote": "Products used to absorb menstrual flow are exempt"
+   }
+  },
+  {
+   "lines": [
+    1518,
+    1518
+   ],
+   "what": "roll off containers of metal recyclers",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A metal recycler (NAICS 423930) buys containers for $15,000.00 used only in that business, normally sold in bulk. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     1500000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$950.00",
+    "law": "$0.00",
+    "quote": "Recycling roll off containers purchased by a business"
+   }
+  },
+  {
+   "lines": [
+    1519,
+    1526
+   ],
+   "what": "machinery for green hydrogen",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A business buys an electrolyser for $900,000.00 used only to produce green hydrogen at a fixed location and gave the affidavit. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     90000000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$54,050.00",
+    "law": "$0.00",
+    "quote": "The purchase of machinery and equipment primarily used in the production, storage, transportation, compression, or blending of green hydrogen."
+   }
+  },
+  {
+   "lines": [
+    1527,
+    1529
+   ],
+   "what": "affidavit, penalty and rules for hydrogen machinery",
+   "fate": "no effect",
+   "where": "",
+   "note": "Papers for the exemption of lines 1523 to 1526; the case there has the affidavit."
+  },
+  {
+   "lines": [
+    1530,
+    1542
+   ],
+   "what": "baby and toddler products",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A day-care business buys cribs and changing tables for $2,000.00. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     200000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$140.00",
+    "law": "$0.00",
+    "quote": "Baby cribs, including baby playpens and baby play yards"
+   }
+  },
+  {
+   "lines": [
+    1543,
+    1543
+   ],
+   "what": "diapers and incontinence products",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A nursing home buys incontinence pads for $1,800.00. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     180000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$126.00",
+    "law": "$0.00",
+    "quote": "diapers, incontinence undergarments, incontinence pads, or incontinence liners"
+   }
+  },
+  {
+   "lines": [
+    1544,
+    1546
+   ],
+   "what": "toothbrushes, toothpaste, floss and mouthwash",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A hotel buys toothbrushes and toothpaste for guests for $700.00. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     70000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$49.00",
+    "law": "$0.00",
+    "quote": "oral hygiene products"
+   }
+  },
+  {
+   "lines": [
+    1547,
+    1549
+   ],
+   "what": "firearm safes and locks",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A security business buys a firearm safe for $1,500.00. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     150000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$105.00",
+    "law": "$0.00",
+    "quote": "A firearm safe, firearm lockbox, firearm case"
+   }
+  },
+  {
+   "lines": [
+    1550,
+    1555
+   ],
+   "what": "meaning of small private investigative agency",
+   "fate": "no effect",
+   "where": "",
+   "note": "Defines who has the exemption of line 1556, which has its own entry."
+  },
+  {
+   "lines": [
+    1556,
+    1557
+   ],
+   "what": "services of a small private investigative agency, after its first year",
+   "fate": "input",
+   "where": "FloridaServiceAndRentalTax.charge",
+   "note": "The choice of kinds names detective services as taxed, and only the word taxable before charge leaves room for this exemption. It relies on the owner's own classification.",
+   "basis": "owner's own classification"
+  },
+  {
+   "lines": [
+    1558,
+    1558
+   ],
+   "what": "AA, AAA, C, D, 6-volt and 9-volt batteries",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification. Almost every business has this case.",
+   "case": {
+    "facts": "An office buys AA and AAA batteries for $150.00. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     15000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$10.50",
+    "law": "$0.00",
+    "quote": "AA-cell, AAA-cell, C-cell, D-cell, 6-volt, or 9-volt batteries are exempt"
+   }
+  },
+  {
+   "lines": [
+    1559,
+    1559
+   ],
+   "what": "smoke detection devices",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A landlord buys smoke detectors for $1,000.00. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     100000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$70.00",
+    "law": "$0.00",
+    "quote": "Smoke detection devices as defined in s. 83.51 are exempt"
+   }
+  },
+  {
+   "lines": [
+    1560,
+    1560
+   ],
+   "what": "carbon monoxide alarms",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A small hotel buys carbon monoxide alarms for $800.00. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     80000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$56.00",
+    "law": "$0.00",
+    "quote": "Carbon monoxide alarms as defined in s. 553.885 are exempt"
+   }
+  },
+  {
+   "lines": [
+    1561,
+    1561
+   ],
+   "what": "fire extinguishers",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification. Almost every business has this case.",
+   "case": {
+    "facts": "A restaurant buys fire extinguishers for $600.00. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     60000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$42.00",
+    "law": "$0.00",
+    "quote": "Fire extinguishers as defined in s. 633.102 are exempt"
+   }
+  },
+  {
+   "lines": [
+    1562,
+    1562
+   ],
+   "what": "portable generators up to 10,000 watts",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A shop buys a portable generator of 8,000 watts for $2,000.00. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     200000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$140.00",
+    "law": "$0.00",
+    "quote": "Portable generators are exempt from the tax imposed by this chapter."
+   }
+  },
+  {
+   "lines": [
+    1563,
+    1563
+   ],
+   "what": "waterproof tarpaulins up to 1,000 square feet",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A roofer buys tarpaulins of 600 square feet for $900.00. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     90000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$63.00",
+    "law": "$0.00",
+    "quote": "that are 1,000 square feet or less are exempt"
+   }
+  },
+  {
+   "lines": [
+    1564,
+    1564
+   ],
+   "what": "ground anchors and tie-down kits",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "An event business buys tie-down kits for $500.00. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     50000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$35.00",
+    "law": "$0.00",
+    "quote": "ground anchor systems or tie-down kits are exempt"
+   }
+  },
+  {
+   "lines": [
+    1565,
+    1565
+   ],
+   "what": "gas cans up to 5 gallons and propane tanks up to 20 pounds",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A landscaper buys gas cans of 5 gallons for $200.00. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     20000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$14.00",
+    "law": "$0.00",
+    "quote": "Portable gas or diesel fuel cans with a capacity of 5 gallons or less"
+   }
+  },
+  {
+   "lines": [
+    1566,
+    1566
+   ],
+   "what": "life jackets",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A boat tour business buys approved life jackets for $1,200.00. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     120000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$84.00",
+    "law": "$0.00",
+    "quote": "Life jackets are exempt from the tax imposed by this chapter."
+   }
+  },
+  {
+   "lines": [
+    1567,
+    1567
+   ],
+   "what": "sunscreen",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A pool service buys sunscreen for its workers for $300.00. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     30000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$21.00",
+    "law": "$0.00",
+    "quote": "Sunscreen is exempt from the tax imposed by this chapter."
+   }
+  },
+  {
+   "lines": [
+    1568,
+    1568
+   ],
+   "what": "insect repellent for the skin",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A landscaper buys insect repellent for the skin of its workers for $150.00. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     15000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$10.50",
+    "law": "$0.00",
+    "quote": "Insect repellent is exempt from the tax imposed by this chapter."
+   }
+  },
+  {
+   "lines": [
+    1569,
+    1570
+   ],
+   "what": "vessels in interstate or foreign trade taxed by the share of Florida miles",
+   "fate": "gap",
+   "where": "FloridaBoatTax",
+   "note": "Only the Miami-Dade sales rules ask about a mileage share, for the surtax. FloridaBoatTax, MiamiDadeBoatTax and FloridaUseTax do not. For simplicity the share is taken as one tenth; the text speaks of the ratio of miles in the state to total miles.",
+   "case": {
+    "facts": "A carrier buys a vessel for $250,000.00 in Florida, used to carry goods between states. One tenth of its miles are in Florida, and the carrier signed the affidavit. The county has no surtax.",
+    "rule": "FloridaBoatTax",
+    "args": [
+     25000000,
+     0,
+     0
+    ],
+    "gives": "$15,000.00",
+    "law": "$1,500.00",
+    "quote": "The basis of the tax shall be the ratio of intrastate mileage to interstate or foreign mileage traveled by the carrier’s vessels"
+   }
+  },
+  {
+   "lines": [
+    1571,
+    1571
+   ],
+   "what": "affidavit for the vessel share",
+   "fate": "no effect",
+   "where": "",
+   "note": "Papers for the partial exemption of line 1570; the case there has the affidavit."
+  },
+  {
+   "lines": [
+    1572,
+    1572
+   ],
+   "what": "tax on carriers' vessels only by the share",
+   "fate": "no effect",
+   "where": "",
+   "note": "Repeats that vessels in interstate trade are taxed only by the ratio of line 1570, which has its own entry."
+  },
+  {
+   "lines": [
+    1573,
+    1575
+   ],
+   "what": "railroads, trucks and buses in interstate trade, and their parts, taxed by the share of Florida miles",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "MiamiDadeSalesTax asks whether the buyer claims a mileage share. FloridaSalesTax relies on the owner's own classification, and FloridaUseTax asks nothing.",
+   "case": {
+    "facts": "A trucking company that is a common carrier in interstate trade buys a truck part for $4,000.00 and the seller charged no tax. One tenth of its miles are in Florida. The county has no surtax.",
+    "rule": "FloridaUseTax",
+    "args": [
+     400000,
+     0,
+     1,
+     0
+    ],
+    "gives": "$240.00",
+    "law": "$24.00",
+    "quote": "This ratio shall be applied each month to the purchases in this state of such motor vehicles and parts thereof which are used in this state"
+   }
+  },
+  {
+   "lines": [
+    1576,
+    1577
+   ],
+   "what": "motor vehicle sold to a resident of another state: tax of the home state, at most Florida's",
+   "fate": "gap",
+   "where": "FloridaSalesTaxStatePart",
+   "note": "The whole price is taxable, only the rate differs, so the word taxable in the input does not help, and this rule has no condition. FloridaSalesTax asks for a general-rate sale, which relies on the owner's own classification. MiamiDadeSalesTax asks for a home address in Miami-Dade and so excludes the case.",
+   "case": {
+    "facts": "A dealer sells a car for $40,000.00, a taxable sale, to a resident of a state whose own sales tax on it would be 3 percent. The buyer signs the statement of intent to license the car at home within 45 days.",
+    "rule": "FloridaSalesTaxStatePart",
+    "args": [
+     4000000
+    ],
+    "gives": "$2,400.00",
+    "law": "$1,200.00",
+    "quote": "shall be an amount equal to the sales tax which would be imposed on such sale under the laws of the state of which the purchaser is a resident"
+   }
+  },
+  {
+   "lines": [
+    1578,
+    1581
+   ],
+   "what": "full tax when an owner of the buying company lives in Florida",
+   "fate": "formula",
+   "where": "FloridaSalesTax",
+   "note": ""
+  },
+  {
+   "lines": [
+    1582,
+    1582
+   ],
+   "what": "partial exemption returns when the vehicle leaves within 45 days for 180 days",
+   "fate": "no effect",
+   "where": "",
+   "note": "Sends the buyer back to line 1577, whose entry holds the case."
+  },
+  {
+   "lines": [
+    1583,
+    1583
+   ],
+   "what": "old assessments before July 2001",
+   "fate": "no effect",
+   "where": "",
+   "note": "Concerns tax assessed before July 1, 2001, and protested before August 1, 1999."
+  },
+  {
+   "lines": [
+    1584,
+    1585
+   ],
+   "what": "aircraft sold by its maker: tax of the state where it will be based",
+   "fate": "gap",
+   "where": "FloridaSalesTaxStatePart",
+   "note": "The rule has no condition and always applies 6 percent. FloridaSalesTax relies on the owner's own classification.",
+   "case": {
+    "facts": "An aircraft maker in Florida sells an aircraft it designed for $2,000,000.00, a taxable sale, to a resident of another state who will not use it in Florida. That state's tax on the sale would be 4 percent, and it credits Florida tax.",
+    "rule": "FloridaSalesTaxStatePart",
+    "args": [
+     200000000
+    ],
+    "gives": "$120,000.00",
+    "law": "$80,000.00",
+    "quote": "shall be an amount equal to the sales tax which would be imposed on such sale under the laws of the state in which the aircraft will be domiciled"
+   }
+  },
+  {
+   "lines": [
+    1586,
+    1586
+   ],
+   "what": "which buyers of flyable aircraft qualify",
+   "fate": "no effect",
+   "where": "",
+   "note": "States who has the partial exemption of line 1585; the case there meets it."
+  },
+  {
+   "lines": [
+    1587,
+    1587
+   ],
+   "what": "no tax when the home state gives no credit, exempts aircraft, or is abroad; at most 6 percent (this condition relies on the owner's own classification: it asks how the ledger lists the sale, not what is sold or to whom)",
+   "fate": "condition",
+   "where": "FloridaSalesTax",
+   "note": "The sales ledger lists this transaction under Florida general-rate sales",
+   "basis": "owner's own classification"
+  },
+  {
+   "lines": [
+    1588,
+    1588
+   ],
+   "what": "affidavit; full use tax and penalty when the aircraft is used here within 6 months",
+   "fate": "no effect",
+   "where": "",
+   "note": "Takes the partial exemption of line 1585 away and leaves the full tax that FloridaUseTax computes."
+  },
+  {
+   "lines": [
+    1589,
+    1590
+   ],
+   "what": "master tapes, records and films",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A record company buys a master tape for $8,000.00, not from a studio, and presents the certificate issued under s. 288.1258. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     800000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$530.00",
+    "law": "$0.00",
+    "quote": "master tapes or master records embodying sound, or master films or master video tapes"
+   }
+  },
+  {
+   "lines": [
+    1591,
+    1598
+   ],
+   "what": "meaning of tangible elements, masters, studios and industries",
+   "fate": "no effect",
+   "where": "",
+   "note": "Defines words of the exemption in line 1590, which has its own entry."
+  },
+  {
+   "lines": [
+    1599,
+    1599
+   ],
+   "what": "no exemption outside this chapter; older laws give way",
+   "fate": "no effect",
+   "where": "",
+   "note": "Closes the list: it gives no exemption and removes those of older laws, so the full tax stays."
+  },
+  {
+   "lines": [
+    1600,
+    1600
+   ],
+   "what": "technical advisory committee",
+   "fate": "no effect",
+   "where": "",
+   "note": "Sets up a committee that advises the department on lists of foods and medical goods; it changes no tax by itself."
+  },
+  {
+   "lines": [
+    1601,
+    1602
+   ],
+   "what": "half or all of the tax on electricity of a business in an enterprise zone",
+   "fate": "unclear",
+   "where": "",
+   "note": "Line 1619 ends this subsection on the date in s. 290.016, which is not in the archive. Chapter 290 would settle whether the exemption still runs. If it does, FloridaCommercialElectricityTax asks only for the taxable charge."
+  },
+  {
+   "lines": [
+    1603,
+    1614
+   ],
+   "what": "application, review, recapture and rules for the electricity exemption",
+   "fate": "no effect",
+   "where": "",
+   "note": "Procedure for the exemption of line 1602, whose entry says what is open."
+  },
+  {
+   "lines": [
+    1615,
+    1618
+   ],
+   "what": "meaning of qualified business",
+   "fate": "no effect",
+   "where": "",
+   "note": "Defines who has the exemption of line 1602, whose entry says what is open."
+  },
+  {
+   "lines": [
+    1619,
+    1621
+   ],
+   "what": "end of the enterprise zone exemption, except for businesses already granted it",
+   "fate": "unclear",
+   "where": "",
+   "note": "The end date is in s. 290.016, which is not in the archive; the text of chapter 290 would settle it. Those granted the exemption earlier keep it for at most 5 years under line 1602."
+  },
+  {
+   "lines": [
+    1622,
+    1625
+   ],
+   "what": "space vehicles, satellites and goods placed on them",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A launch company buys satellite components for $700,000.00, one working unit, installed in a satellite before launch. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     70000000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$42,050.00",
+    "law": "$0.00",
+    "quote": "satellite, or station of any kind possessing space flight capacity, including the components thereof"
+   }
+  },
+  {
+   "lines": [
+    1626,
+    1626
+   ],
+   "what": "space exemption is read strictly",
+   "fate": "no effect",
+   "where": "",
+   "note": "A rule of interpretation for lines 1624 and 1625; it names no goods and no amount."
+  },
+  {
+   "lines": [
+    1627,
+    1636
+   ],
+   "what": "overhead materials of defence and NASA contractors",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A contractor buys $10,000.00 of materials consumed in a contract with the United States Department of Defense; title passes to the government under the contract. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     1000000,
+     1000,
+     0,
+     0
+    ],
+    "gives": "$700.00",
+    "law": "$0.00",
+    "quote": "the entire sales price or cost price of such overhead materials is exempt"
+   }
+  },
+  {
+   "lines": [
+    1637,
+    1638
+   ],
+   "what": "certificate, self-accrual and scope in time",
+   "fate": "no effect",
+   "where": "",
+   "note": "Papers for the exemption of line 1635 and a statement about purchases before July 1999."
+  },
+  {
+   "lines": [
+    1639,
+    1640
+   ],
+   "what": "machinery used mainly for research and development",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A software and device company buys test equipment for $50,000.00, used 80 percent of the time to develop a new product, and gave the affidavit. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     5000000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$3,050.00",
+    "law": "$0.00",
+    "quote": "Machinery and equipment used predominantly for research and development as defined in this subsection are exempt"
+   }
+  },
+  {
+   "lines": [
+    1641,
+    1651
+   ],
+   "what": "meaning of machinery, predominantly, and research and development",
+   "fate": "no effect",
+   "where": "",
+   "note": "Defines words of the exemption in line 1640, which has its own entry."
+  },
+  {
+   "lines": [
+    1652,
+    1655
+   ],
+   "what": "rules, affidavit, direct-pay permit and records",
+   "fate": "no effect",
+   "where": "",
+   "note": "Papers for the exemption of line 1640; the case there has the affidavit."
+  },
+  {
+   "lines": [
+    1656,
+    1660
+   ],
+   "what": "farm TEAM card",
+   "fate": "no effect",
+   "where": "",
+   "note": "A card shown in place of the certificates for the farm exemptions of lines 1073 to 1085; it adds no exemption."
+  },
+  {
+   "lines": [
+    1661,
+    1670
+   ],
+   "what": "back-to-school holiday from July 20 through August 20",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaUseTax asks neither for an exemption nor for the kind of goods or buyer. The sales rules ask only whether the ledger lists the sale as general-rate and outside the exempt column, which relies on the owner's own classification. No rule asks for the date of the sale, nor for the price of each item.",
+   "case": {
+    "facts": "On August 5 a business buys 10 plain shirts for its staff at $40.00 each, $400.00 in all. The seller is in another state and charged no tax. The goods were acquired for use in Miami-Dade, are there, and were never used elsewhere.",
+    "rule": "FloridaUseTax",
+    "args": [
+     40000,
+     1000,
+     0,
+     0
+    ],
+    "gives": "$28.00",
+    "law": "$0.00",
+    "quote": "The tax imposed by this chapter may not be collected on sales made from July 20 through August 20 on the following items"
+   }
+  },
+  {
+   "lines": [
+    1671,
+    1671
+   ],
+   "what": "no holiday in theme parks, hotels and airports",
+   "fate": "no effect",
+   "where": "",
+   "note": "Narrows the holiday of line 1662; sales in those places bear the full tax that the rules compute."
+  },
+  {
+   "lines": [
+    1672,
+    1692
+   ],
+   "what": "impact-resistant doors and windows: definitions for the refund",
+   "fate": "no effect",
+   "where": "",
+   "note": "Every line defines a word of the refund in line 1693."
+  },
+  {
+   "lines": [
+    1693,
+    1693
+   ],
+   "what": "up to $500 of tax on home hardening products, by refund",
+   "fate": "no effect",
+   "where": "",
+   "note": "The homeowner pays the tax at purchase and gets up to $500 back by a refund; no rule claims to compute the refund."
+  },
+  {
+   "lines": [
+    1694,
+    1700
+   ],
+   "what": "application, deadlines, rules and end of the home hardening refund",
+   "fate": "no effect",
+   "where": "",
+   "note": "Procedure of the refund of line 1693; the tax due at purchase stays the same."
+  }
+ ],
+ "outside": [
+  {
+   "cite": "s. 212.06(8)(a), Fla. Stat.",
+   "source": "florida/statutes/txt/ch212.txt",
+   "quote": "for 6 months or longer before being imported into this state was not purchased for use in this state",
+   "fate": "gap",
+   "where": "FloridaBoatTax",
+   "note": "Named in s. 212.08(7)(t). FloridaUseTax has a condition for it; FloridaBoatTax, which also covers the use of a boat, does not.",
+   "case": {
+    "facts": "A business bought a boat for $100,000 in a state without boat tax, used it there for two years, and then moved it to Florida for good. No saltwater fishing licence is needed. The county has no surtax.",
+    "rule": "FloridaBoatTax",
+    "args": [
+     10000000,
+     0,
+     0
+    ],
+    "gives": "$6,000.00",
+    "law": "$0.00",
+    "quote": "for 6 months or longer before being imported"
+   }
+  },
+  {
+   "cite": "s. 212.06(8)(b), Fla. Stat.",
+   "source": "florida/statutes/txt/ch212.txt",
+   "quote": "a boat that is first licensed in the third year after purchase shall be subject to use tax on 80 percent of the purchase price",
+   "fate": "gap",
+   "where": "FloridaBoatTax",
+   "note": "The input asks for the price of the boat, and nothing asks for the year of the first licence.",
+   "case": {
+    "facts": "A person bought a boat for $100,000 in a state without boat tax and first licenses it for saltwater fishing in Florida in the third year after purchase. The county has no surtax.",
+    "rule": "FloridaBoatTax",
+    "args": [
+     10000000,
+     0,
+     0
+    ],
+    "gives": "$6,000.00",
+    "law": "$4,800.00",
+    "quote": "in the third year after purchase shall be subject to use tax on 80 percent"
+   }
+  },
+  {
+   "cite": "s. 212.054(2)(b)4., Fla. Stat.",
+   "source": "florida/statutes/txt/ch212.txt",
+   "quote": "the ratio shall be applied each month to total purchases in this state of property qualified for proration",
+   "fate": "condition",
+   "where": "MiamiDadeSalesTax",
+   "note": "The buyer is not claiming a mileage share"
+  },
+  {
+   "cite": "s. 212.0801, Fla. Stat.",
+   "source": "florida/statutes/txt/ch212.txt",
+   "quote": "No exemption provided in this chapter for the lease, purchase, repair, or maintenance of a qualified aircraft shall be allowed unless the purchaser or lessee furnishes the dealer with a certificate",
+   "fate": "no effect",
+   "where": "",
+   "note": "Adds a certificate to the exemptions for qualified aircraft in s. 212.08(7), whose entries hold the cases."
+  },
+  {
+   "cite": "s. 212.02(14)(a), Fla. Stat.",
+   "source": "florida/statutes/txt/ch212.txt",
+   "quote": "A sale for resale includes a sale of qualifying property.",
+   "fate": "condition",
+   "where": "FloridaSalesTax",
+   "note": "The buyer is the final customer and is not purchasing for resale"
+  }
+ ]
+}

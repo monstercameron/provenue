@@ -188,7 +188,7 @@ func (s *Site) rulePage(r source.Rule, problem string) Page {
 			for _, c := range r.Conditions {
 				conditions = append(conditions, h.Li(h.WhenItem(c.Branch != nil, h.P(cls("cite"), h.T(branch(r.Rule, c.Branch)))), h.P(h.T(c.Text)), h.Blockquote(h.T("“"+c.Quote+"”")), h.P(cls("cite"), h.T(c.Cite))))
 			}
-			body = append(body, section("conditions", "Only if all of this is true", s.md("The rule does not test these conditions, and no theorem speaks about them."), h.Ul(conditions...)))
+			body = append(body, section("conditions", "Only if all of this is true", s.md("The rule does not test these conditions, and no theorem speaks about them. They are the exclusions that we have found so far. The law may have more."), h.Ul(conditions...)))
 		} else {
 			body = append(body, section("conditions", "Conditions", s.md("None are recorded for this rule. That does not mean that the law has none.")))
 		}

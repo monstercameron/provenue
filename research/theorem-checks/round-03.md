@@ -78,9 +78,9 @@ All 18 findings accepted, none rejected. "Handed over" means that the agent who 
 
 | Theorem | Verdict | Answer | Handed over to |
 |---|---|---|---|
-| `deposit_edges` | false | accepted: the input becomes the liability since the last time the $100,000 rule reset it | repair C |
-| `passiveTax_correct`, `passThrough_correct`, `backup_correct` | false | accepted: waiver, reasonable cause, and the exemption while a taxpayer number is awaited become conditions or inputs | repair C |
-| `camt_correct`, `corpInstallment_edges`, `qbi_phase_in`, `qbi_service` | scope | accepted: conditions for the status and the annualized method, and the year for the thresholds | repair C |
+| `deposit_edges` | false | accepted: the input becomes the liability since the last time the $100,000 rule reset it | repair C, **merged** |
+| `passiveTax_correct`, `passThrough_correct`, `backup_correct` | false | accepted: waiver, reasonable cause, and the exemption while a taxpayer number is awaited become conditions or inputs | repair C, **merged** |
+| `camt_correct`, `corpInstallment_edges`, `qbi_phase_in`, `qbi_service` | scope | accepted: conditions for the status and the annualized method, and the year for the thresholds | repair C, **merged** |
 | `line8995_correct`, `lineSe_correct` | false | accepted. The freelancer return itself asks about farm income, passive business and cooperatives and refuses, so its totals are not touched; the two rules can be called alone, and there they are wrong. They get conditions | freelancer version 3 |
 | `lineEic_correct` | scope | accepted: the year goes into the rule | freelancer version 3 |
 | `delinquency_correct` | false | accepted: the question asks for months after the last day on which payment was free of interest, not for the name of the month | repair E, merged ([notes](../process/repair-E-notes.md)) |
