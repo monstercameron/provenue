@@ -108,5 +108,6 @@ func paycheckView(ctx context.Context, heading *h.ElRef, _ tax.PaycheckInput, ou
 		h.Section(stackTight, h.H3(h2Style, h.T("The paycheck costs you "+out.EmployerCost.String())),
 			h.Dl(ledger, ledgerItem("Pay before taxes", out.Gross.String(), false)),
 			linesNode(ctx, of(tax.Business), byGovernment),
-			h.Dl(ledger, ledgerItem("Your own payroll taxes", out.EmployerTax.String(), false), mainItem("Total cost", out.EmployerCost))))
+			h.Dl(ledger, ledgerItem("Your own payroll taxes", out.EmployerTax.String(), false), mainItem("Total cost", out.EmployerCost))),
+		openNode(out.Lines, out.OpenConditions))
 }

@@ -2,6 +2,7 @@ package ui
 
 import (
 	"context"
+	"slices"
 	"strings"
 
 	"github.com/monstercameron/GoWebFrameWerks/h"
@@ -69,6 +70,25 @@ func linesOf(ls []tax.Line, keep func(tax.Line) bool) []tax.Line {
 		}
 	}
 	return out
+}
+
+// openNode lists the facts that nobody checked, each with the names of the taxes that rest on it.
+func openNode(ls []tax.Line, open []tax.OpenCondition) h.Node {
+	if len(open) == 0 {
+		return h.None()
+	}
+	items := []h.Item{bullets}
+	for _, o := range open {
+		var names []string
+		for _, l := range ls {
+			if slices.Contains(o.Rules, l.Rule) && !slices.Contains(names, l.Name) {
+				names = append(names, l.Name)
+			}
+		}
+		items = append(items, h.Li(h.T(sentence(o.Text)), h.P(small, h.T("For: "+strings.Join(names, ", ")+". "+sentence(o.Cite)))))
+	}
+	return h.Section(stackTight, h.H3(h2Style, h.T("What we did not check")),
+		h.P(small, h.T("These taxes are right only if the following is true. We did not ask you about it.")), h.Ul(items...))
 }
 
 func byGovernment(l tax.Line) string { return govTitle(string(l.Government)) }

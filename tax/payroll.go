@@ -66,6 +66,8 @@ type Paycheck struct {
 	// EmployerCost is Gross and EmployerTax together. Estimate says that these two are estimates.
 	EmployerCost Money `json:"employerCost"`
 	Estimate     bool  `json:"employerTaxIsEstimate"`
+	// OpenConditions are facts that nobody checked and that must be true for some of these taxes.
+	OpenConditions []OpenCondition `json:"openConditions,omitempty"`
 }
 
 // ComputePaycheck works out withholding, take-home pay and the employer's cost for one paycheck.
@@ -77,7 +79,7 @@ func ComputePaycheck(in PaycheckInput) (Paycheck, error) {
 		return Paycheck{}, readable(err)
 	}
 	return Paycheck{Gross: in.Wages, Deferral: in.Deferral, Lines: linesOf(a.Answer), Withheld: Money(a.Withheld), Net: Money(a.Net), EmployerTax: Money(a.EmployerTax),
-		EmployerCost: Money(a.EmployerCost), Estimate: a.Estimated("employerTax")}, nil
+		EmployerCost: Money(a.EmployerCost), Estimate: a.Estimated("employerTax"), OpenConditions: openConditions("Paycheck", linesOf(a.Answer))}, nil
 }
 
 // PayrollYearInput describes a group of employees with the same pay all year.
@@ -103,6 +105,8 @@ type PayrollYear struct {
 	Net         Money  `json:"net"`
 	EmployerTax Money  `json:"employerTax"`
 	Lines       []Line `json:"lines"`
+	// OpenConditions are facts that nobody checked and that must be true for some of these taxes.
+	OpenConditions []OpenCondition `json:"openConditions,omitempty"`
 }
 
 // ErrRates reports groups of employees with different Florida rates.
@@ -138,7 +142,8 @@ func ComputePayrollYear(groups ...PayrollYearInput) (PayrollYear, error) {
 	if err != nil {
 		return PayrollYear{}, readable(err)
 	}
-	return PayrollYear{Wages: Money(a.Wages), Deferred: Money(a.Deferred), Withheld: Money(a.Withheld), Net: Money(a.Net), EmployerTax: Money(a.EmployerTax), Lines: linesOf(a.Answer)}, nil
+	return PayrollYear{Wages: Money(a.Wages), Deferred: Money(a.Deferred), Withheld: Money(a.Withheld), Net: Money(a.Net), EmployerTax: Money(a.EmployerTax), Lines: linesOf(a.Answer),
+		OpenConditions: openConditions("PayrollYear", linesOf(a.Answer))}, nil
 }
 
 // row gives the group as the kernel wants it. Both yearly plans take the same rows.

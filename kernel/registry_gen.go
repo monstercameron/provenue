@@ -6260,6 +6260,10 @@ var Rules = []Rule{
 			{Name: "quarter3", Unit: "cents", Min: 0, Max: 1_000_000_000_000_000, Doc: "Social Security wages of all employees, July to September"},
 			{Name: "quarter4", Unit: "cents", Min: 0, Max: 1_000_000_000_000_000, Doc: "Social Security wages of all employees, October to December"},
 		},
+		Conditions: []Condition{
+			{Text: "You file Form 941 every quarter. The IRS has not told you in writing to file Form 944 once a year", Cite: "26 CFR 31.6011(a)-1(a)(5)(i)",
+				Source: "federal/cfr/t26/part31.txt", Quote: "Employers notified of their qualification for the Employers' Annual Federal Tax Program (Form 944) are required to file Form 944"},
+		},
 		call: func(a []int64) (int64, error) { return SocialSecurityEmployerYear(a[0], a[1], a[2], a[3]) },
 	},
 	{
@@ -6272,6 +6276,10 @@ var Rules = []Rule{
 			{Name: "quarter2", Unit: "cents", Min: 0, Max: 1_000_000_000_000_000, Doc: "Medicare wages of all employees, April to June"},
 			{Name: "quarter3", Unit: "cents", Min: 0, Max: 1_000_000_000_000_000, Doc: "Medicare wages of all employees, July to September"},
 			{Name: "quarter4", Unit: "cents", Min: 0, Max: 1_000_000_000_000_000, Doc: "Medicare wages of all employees, October to December"},
+		},
+		Conditions: []Condition{
+			{Text: "You file Form 941 every quarter. The IRS has not told you in writing to file Form 944 once a year", Cite: "26 CFR 31.6011(a)-1(a)(5)(i)",
+				Source: "federal/cfr/t26/part31.txt", Quote: "Employers notified of their qualification for the Employers' Annual Federal Tax Program (Form 944) are required to file Form 944"},
 		},
 		call: func(a []int64) (int64, error) { return MedicareEmployerYear(a[0], a[1], a[2], a[3]) },
 	},
@@ -6367,13 +6375,15 @@ var Rules = []Rule{
 	},
 	{
 		Name: "AcaPaymentNoCoverageYear", Title: "Yearly payment for not offering health coverage", Jurisdiction: "federal", Category: "payroll",
-		Unit: "cents", Doc: "twelve monthly payments for not offering health coverage, for an employer with the same number of full-time employees in every month of 2025 and 2026; zero below 50 employees.",
+		Unit: "cents", Doc: "the payment for 2026 of an employer that did not offer health coverage: one monthly payment for each month in which a full-time employee was certified as having a subsidized plan, for the same number of full-time employees in each of these months. Zero without such a month, and zero if last year's average was below 50.",
 		Law:     "IRC 4980H(a), (c)(1), (c)(2)(D); Rev. Proc. 2025-26; Rev. Proc. 2026-22",
 		Records: []string{"fed-aca-4980h-a", "fed-aca-ale-status"},
 		Inputs: []Input{
-			{Name: "fullTime", Unit: "count", Min: 0, Max: 5_000_000, Doc: "Full-time employees, the same number in every month"},
+			{Name: "fullTime", Unit: "count", Min: 0, Max: 5_000_000, Doc: "Full-time employees (30 hours a week or more) in each of these months"},
+			{Name: "averageLastYear", Unit: "count", Min: 0, Max: 5_000_000, Doc: "Average number of full-time employees last year, with part-time hours counted as full-time equivalents, rounded down"},
+			{Name: "months", Unit: "count", Min: 0, Max: 12, Doc: "Months of 2026 without an offer of coverage in which the Marketplace certified to the employer that a full-time employee had a subsidized plan"},
 		},
-		call: func(a []int64) (int64, error) { return AcaPaymentNoCoverageYear(a[0]) },
+		call: func(a []int64) (int64, error) { return AcaPaymentNoCoverageYear(a[0], a[1], a[2]) },
 	},
 	{
 		Name: "HomelessTaxOnSale", Title: "Homeless and domestic violence tax, new and older restaurants", Jurisdiction: "miami-dade", Category: "excise",

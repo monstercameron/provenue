@@ -1,8 +1,10 @@
 import TaxKernel.Business.Taxes
+import TaxKernel.Business.Questions
 /-!
 # The plans of the business layer
 
-Seven questions, each answered by a list of steps: one paycheck, one sale, one property purchase, the yearly property tax bill, a year of payroll, a whole year of a business, and the federal return of a freelancer.
+Eight questions, each answered by a list of steps: one paycheck, one sale, one property purchase, the yearly property tax bill, a year of payroll, a whole year of a business, the estimated payments of a corporation, and the federal return of a
+freelancer.
 Which taxes apply, in which place, over which period, on which amount and in which order is decided here and nowhere else; the Go package `tax` passes the inputs on and formats the result.
 
 Points of law that decide the order and the conditions:
@@ -10,6 +12,7 @@ Points of law that decide the order and the conditions:
 * Florida is not a credit reduction state for 2026 (Instructions for Form 940 (2026): "For tax year 2026, California is the only credit reduction state."), so the credit reduction passed to the FUTA rules is 0.
 * Miami Beach, Bal Harbour and Surfside levy their own resort tax and are outside the county's tourist and food taxes; the convention development tax does apply in Miami Beach
   (s. 125.0104(3)(b), s. 212.0305(4)(b), s. 212.0306(2)(d), Fla. Stat.).
+* Conditions of the called rules are questions of the plan for a sale and for a purchase (`Questions.lean`). In the other plans they are shown with the rule and not asked.
 * Florida's corporate income tax is deductible for the federal tax (IRC 164(a)(3)) and added back for its own (s. 220.13(1)(a)1.), so it is computed first.
 -/
 namespace TaxKernel.Business
@@ -90,23 +93,23 @@ def collected (id label : String) (gov : Gov) (form due : String) (per : Period)
 def salesTaxSteps (pre what : String) (per : Period) (conds : List Cond) (price surtaxed : Expr) (note : String := "") : B Unit := do
   collected (pre ++ "StateTax") ("Florida sales tax" ++ what) .florida formSales dueSales per tSalesState [price] conds note
   collected (pre ++ "CountyTax") ("Miami-Dade sales surtax" ++ what) .miamiDade formSales dueSales per tSalesCounty [price, surtaxed] conds ("Collected by the state on the same return." ++ (if note = "" then "" else " " ++ note))
-/-- County and city taxes on lodging. -/
-def roomSteps (pre : String) (per : Period) (conds : List Cond) (rent z : Expr) : B Unit := do
-  collected (pre ++ "Tourist") "Tourist development tax" .miamiDade formTourist dueSales per tTourist [rent, z] (conds ++ [is z 0])
-  collected (pre ++ "Sports") "Professional sports facility tax" .miamiDade formTourist dueSales per tSports [rent, z] (conds ++ [is z 0])
-  collected (pre ++ "Convention") "Convention development tax" .miamiDade formTourist dueSales per tConvention [rent, z] (conds ++ [atMost z 1])
-  collected (pre ++ "MiamiBeach") "Miami Beach resort tax on rooms" .miamiDade formResort dueSales per tBeachRooms [rent] (conds ++ [is z 1])
-  collected (pre ++ "BalHarbour") "Bal Harbour resort tax on rooms" .miamiDade formResort dueSales per tBalRooms [rent] (conds ++ [is z 2])
-  collected (pre ++ "Surfside") "Surfside resort tax on rooms" .miamiDade formResort dueSurfside per tSurfRooms [rent] (conds ++ [is z 3])
+/-- County and city taxes on lodging. `place` is the input that decides which lines apply, `z` the same number after the check that it was stated; `city` holds what else must be true for a city's own tax. -/
+def roomSteps (pre : String) (per : Period) (conds : List Cond) (rent place z : Expr) (city : List Cond := []) : B Unit := do
+  collected (pre ++ "Tourist") "Tourist development tax" .miamiDade formTourist dueSales per tTourist [rent, z] (conds ++ [is place 0])
+  collected (pre ++ "Sports") "Professional sports facility tax" .miamiDade formTourist dueSales per tSports [rent, z] (conds ++ [is place 0])
+  collected (pre ++ "Convention") "Convention development tax" .miamiDade formTourist dueSales per tConvention [rent, z] (conds ++ [atMost place 1])
+  collected (pre ++ "MiamiBeach") "Miami Beach resort tax on rooms" .miamiDade formResort dueSales per tBeachRooms [rent] (conds ++ [is place 1] ++ city)
+  collected (pre ++ "BalHarbour") "Bal Harbour resort tax on rooms" .miamiDade formResort dueSales per tBalRooms [rent] (conds ++ [is place 2] ++ city)
+  collected (pre ++ "Surfside") "Surfside resort tax on rooms" .miamiDade formResort dueSurfside per tSurfRooms [rent] (conds ++ [is place 3] ++ city)
 /-- County and city taxes on prepared food and drinks. A hotel pays the hotel tax; any other place that serves alcohol may owe the homeless and domestic violence tax, whose steps are `homeless`. -/
-def foodSteps (pre : String) (per : Period) (conds : List Cond) (sales z hotel : Expr) (homeless : B Unit) : B Unit := do
-  collected (pre ++ "Hotel") "Hotel food and drink tax" .miamiDade formTourist dueSales per tHotelFood [sales, z] (conds ++ [is z 0, is hotel 1])
+def foodSteps (pre : String) (per : Period) (conds : List Cond) (sales place z hotel : Expr) (homeless : B Unit) (beach licensed : List Cond := []) : B Unit := do
+  collected (pre ++ "Hotel") "Hotel food and drink tax" .miamiDade formTourist dueSales per tHotelFood [sales, z] (conds ++ [is place 0, is hotel 1])
   homeless
-  collected (pre ++ "MiamiBeach") "Miami Beach resort tax on food and drink" .miamiDade formResort dueSales per tBeachFood [sales] (conds ++ [is z 1])
-  collected (pre ++ "BalHarbour") "Bal Harbour resort tax on food and drink" .miamiDade formResort dueSales per tBalFood [sales] (conds ++ [is z 2])
-  collected (pre ++ "Surfside") "Surfside resort tax on food and drink" .miamiDade formResort dueSurfside per tSurfFood [sales] (conds ++ [is z 3])
+  collected (pre ++ "MiamiBeach") "Miami Beach resort tax on food and drink" .miamiDade formResort dueSales per tBeachFood [sales] (conds ++ [is place 1] ++ beach)
+  collected (pre ++ "BalHarbour") "Bal Harbour resort tax on food and drink" .miamiDade formResort dueSales per tBalFood [sales] (conds ++ [is place 2] ++ licensed)
+  collected (pre ++ "Surfside") "Surfside resort tax on food and drink" .miamiDade formResort dueSurfside per tSurfFood [sales] (conds ++ [is place 3] ++ licensed)
 /-- Where the homeless and domestic violence tax can apply at all: outside the resort cities, not in a hotel, and only where alcohol is served. -/
-def homelessWhere (conds : List Cond) (z hotel alcohol : Expr) : List Cond := conds ++ [is z 0, is hotel 0, is alcohol 1]
+def homelessWhere (conds : List Cond) (place hotel alcohol : Expr) : List Cond := conds ++ [is place 0, is hotel 0, is alcohol 1]
 def homelessLine (id label : String) (per : Period) (conds : List Cond) (args : List Expr) (note : String) : B Unit :=
   step_ { line id label .miamiDade .customer formTourist dueSales per tHomeless args conds note with shown := .taxIfDue }
 def homelessOld := "Due because the place serves alcohol and had more than $400,000 in revenue last year."
@@ -133,6 +136,7 @@ def salePlan : Plan := B.plan "Sale" "the taxes to add to one sale or invoice in
   let last ← input lastYearInput
   let first ← input first45Input
   let veterans ← input veteransInput
+  let answers ← saleQuestions.mapM fun q => input q.input
   let n ← rowInput ⟨"quantity", "count", 1, 100000, "How many of this item"⟩
   let each ← rowInput (amt "itemPrice" "Taxable price of one item of goods, before taxes")
   let more ← rowSum "moreItemsPrice" "Price of the further items" maxAmt n each .sale
@@ -148,11 +152,36 @@ def salePlan : Plan := B.plan "Sale" "the taxes to add to one sale or invoice in
   let surtaxed ← step (hidden "invoiceSurtaxed" .sale (.amount (cut + whole + moreSurtaxed)) [] (some ⟨0, maxAmt⟩))
   let general ← step (hidden "general" .sale (.amount one) [atMost kind 3])
   let taxable ← step (hidden "withSalesTax" .sale (.amount (general + count)))
+  -- What the conditions of the rules ask, each where it matters.
+  let ask := askWhere .sale saleQuestions answers
+  let ask_ := fun id conds => do let _ ← ask id conds
+  let mainGoods ← step (hidden "mainIsGoods" .sale (.amount one) [is kind 0])
+  let mainWork ← step (hidden "mainIsService" .sale (.amount one) [is kind 1])
+  let mainBoat ← step (hidden "mainIsBoat" .sale (.amount one) [is kind 4])
+  let things ← step (hidden "goodsSold" .sale (.amount (mainGoods + count)))
+  let general6 ← step (hidden "goodsOrServices" .sale (.amount (things + mainWork)))
+  let movable ← step (hidden "delivered" .sale (.amount (general6 + mainBoat)))
+  let above ← step (hidden "aboveLimit" .sale (.amount (sold - surtaxed)))
+  ask_ "otherRate" [taxed, atLeast general6 1]
+  ask_ "elsewhere" [taxed, atLeast movable 1]
+  ask_ "itemsWrong" [taxed, atLeast things 1, atLeast sold (Florida.surtaxItemLimit.value + 1)]
+  ask_ "prepaid" [taxed, atLeast above 1]
+  let room := [taxed, is kind 2]
+  let meal := [taxed, is kind 3]
+  let inCity := [atLeast place 1, atMost place 3]
+  for id in ["exemptGuest", "longStay", "timeshare", "rentWrong"] do ask_ id room
+  ask_ "publicBuyer" ([taxed, atLeast kind 2, atMost kind 3] ++ inCity)
+  ask_ "packaged" (homelessWhere meal place hotel alcohol)
+  ask_ "balExempt" (meal ++ [is place 2])
+  for id in ["boatLeaves", "trailer"] do ask_ id [taxed, is kind 4]
+  let lodging ← ask "cityLodging" (room ++ inCity)
+  let restaurant ← ask "beachRestaurant" (meal ++ [is place 1])
+  let licence ← ask "stateLicence" (meal ++ [atLeast place 2, atMost place 3])
   salesTaxSteps "sales" "" .sale [taxed, atLeast taxable 1] sold surtaxed
   collected "boatTax" "Florida and Miami-Dade tax on a boat" .florida formSales dueSales .sale tBoat [price] [taxed, is kind 4] "The tax on one boat, with the county surtax, stops at $18,000."
-  roomSteps "room" .sale [taxed, is kind 2] price zone
-  let mine := homelessWhere [taxed, is kind 3] zone hotel alcohol
-  foodSteps "food" .sale [taxed, is kind 3] price zone hotel do
+  roomSteps "room" .sale room price place zone [is lodging 1]
+  let mine := homelessWhere meal place hotel alcohol
+  foodSteps "food" .sale meal price place zone hotel (beach := [is restaurant 1]) (licensed := [is licence 1]) do
     let status ← step (hidden "foodOpened" .sale (.amount opened) mine (some ⟨0, 2⟩))
     homelessLine "foodHomeless" "Homeless and domestic violence tax" .sale mine [price, status, last, first, veterans, zone]
       "Due because the place serves alcohol and is in its first 45 days, or has more than $400,000 in revenue a year: last year's, or for a new place the projection from its first 45 days."
@@ -170,6 +199,12 @@ def closingPlan : Plan := B.plan "Closing" "the taxes when real property in Miam
   let foreign_ ← input (yesNo "foreignSeller" "Is the seller a foreign person?")
   let livesThere ← input (yesNo "buyerWillLiveThere" "Will the buyer use the property as a residence?")
   let note ← input (amt "unsecuredNote" "A separate promissory note for part of the price that is not secured by the property, signed or delivered in Florida")
+  let answers ← closingQuestions.mapM fun q => input q.input
+  let ask_ := fun id conds => do let _ ← askWhere .document closingQuestions answers id conds
+  for id in ["elsewhere", "priceWrong", "exemptDeed"] do ask_ id []
+  ask_ "leasedLand" [is home 1]
+  for id in ["futureAdvances", "oldLoan"] do ask_ id [isNot debt 0]
+  ask_ "oldNote" [isNot note 0]
   let recorded := "When the document is recorded"
   let clerk := "None; the county clerk collects it"
   let onDeed := fun id label gov form t args conds => line id label gov .business form recorded .document t args conds
@@ -187,10 +222,11 @@ def closingPlan : Plan := B.plan "Closing" "the taxes when real property in Miam
 
 def billForm := "Tax bill from the Tax Collector"
 def billDue := "From November 1; late on April 1"
-/-- The four parts of a bill, all for the same taxable value and the same row of the county's chart. -/
-def billSteps (pre what : String) (conds : List Cond) (value area : Expr) : B Unit := do
+/-- The four parts of a bill, all for the same row of the county's chart. The schools' taxable value can be higher than that of the other levies: the limit of 10% on yearly increases does not count for school taxes
+(s. 193.1555(2), (3), Fla. Stat.). -/
+def billSteps (pre what : String) (conds : List Cond) (schools value area : Expr) : B Unit := do
   let part := fun id label t args => step_ (line (pre ++ id) ("Property tax on " ++ what ++ ": " ++ label) .miamiDade .business billForm billDue .bill t args conds)
-  part "Schools" "schools" tSchools [value]
+  part "Schools" "schools" tSchools [schools]
   part "County" "county" tCounty [value, area]
   part "City" "city or unincorporated area" tCity [value, area]
   part "Regional" "regional districts" tRegional [value]
@@ -198,11 +234,20 @@ def billSteps (pre what : String) (conds : List Cond) (value area : Expr) : B Un
 def areaInput : Input := choice "area" "Row of the Property Appraiser's millage chart for the property" (MiamiDade.areas ++ ["Not stated"])
 def areaStated : Option Ival := some ⟨0, 37⟩
 
-def propertyPlan : Plan := B.plan "PropertyBill" "the property tax bill for one year, before the discount for paying early." "" do
-  let value ← input (amt "value" "Taxable value of the property")
+/-- The taxable value for school taxes, or -1 if it was not given. It is often higher, so nothing is filled in. -/
+def schoolValueInput (name : String) : Input :=
+  ⟨name, "cents", -1, maxAmt, "Taxable value for school taxes, or -1 if it was not stated. The tax bill and the notice of proposed taxes show it apart from the other value, because the limit of 10% on yearly increases does not count for school taxes"⟩
+/-- The rates and dates are those of 2026, so any other year is refused. -/
+def yearInput : Input := ⟨"year", "count", 2026, 2026, "Calendar year of the taxes. Only 2026 is covered"⟩
+
+def propertyPlan : Plan := B.plan "PropertyBill" "the property tax bill for 2026, before the discount for paying early." "" do
+  let schools ← input (schoolValueInput "schoolValue")
+  let value ← input (amt "value" "Taxable value of the property for all other taxes: county, city and regional districts")
   let area ← input areaInput
+  let _ ← input yearInput
   let row ← step (hidden "row" .bill (.amount area) [] areaStated)
-  billSteps "bill" "the property" [] value row
+  let forSchools ← step (hidden "schoolsStated" .bill (.amount schools) [] (some ⟨0, maxAmt⟩))
+  billSteps "bill" "the property" [] forSchools value row
   step_ (result "total" "Total" .bill (← linesSoFar anyLine))
 
 /-! ## A year of payroll -/
@@ -265,6 +310,7 @@ def payrollSteps (t : Staff) (rate : Expr) : B Unit := do
   onTop "yearEmployerMedicare" "Medicare, employer share" .federal form941 due941 tMedYear t.quarterWages quarterly
   onTop "yearFuta" "Federal unemployment tax (FUTA)" .federal form940 due940 tFutaYear [t.futaWages, zero] ("Computed once on the wages of all employees for the year, as on Form 940. " ++ noteFuta)
   onTop "yearReemployment" "Florida reemployment tax" .florida formRt6 dueRt6 tRtYear (t.rtWages ++ [r]) quarterly
+  assume_ "quarterlyForms" "You file Form 941 every quarter. If the IRS has told you in writing to file Form 944 once a year, your own share of Social Security and Medicare is rounded once instead of four times, which can change each by up to two cents." some_
 
 def payrollPlan : Plan := B.plan "PayrollYear" "the payroll taxes of one year for groups of employees who are paid the same on every payday, as the quarterly and yearly returns settle them." "Groups" do
   let rate ← input rateInput
@@ -339,7 +385,7 @@ def yearPlan : Plan := B.plan "BusinessYear" "the taxes of a business in Miami-D
   let revenue ← input (amt "revenue" "All income of the year, without sales taxes collected")
   let expenses ← input (amt "expenses" "Deductible costs other than wages and the taxes computed here")
   let rate ← input rateInput
-  let covered ← input (yesNo "offersCoverage" "Does the employer offer affordable health coverage to its full-time employees?")
+  let covered ← input (yesNo "offersCoverage" "Does the employer offer health coverage to at least 95% of its full-time employees?")
   let goods ← input (amt "taxableGoods" "The year's taxable sales of goods and services")
   let rooms ← input (amt "roomSales" "The year's taxable room sales")
   let food ← input (amt "foodSales" "The year's taxable sales of food and drink")
@@ -353,7 +399,7 @@ def yearPlan : Plan := B.plan "BusinessYear" "the taxes of a business in Miami-D
   let firstFood ← input (amt "first45DaysFood" "The part of the year's food and drink sales made in the first 45 days of business, for a new place")
   let veterans ← input veteransInput
   let area ← input areaInput
-  let land ← input (amt "realProperty" "Taxable value of land and buildings")
+  let land ← input (amt "realProperty" "Taxable value of land and buildings for all taxes except those of the schools")
   let equipment ← input (amt "equipment" "Assessed value of furniture, machines and tools")
   let status ← input { statusInput with name := "ownerStatus", doc := "Filing status of the owner" }
   let other ← input (signed "ownerOtherIncome" "The owner's ordinary income from other sources, wages included")
@@ -362,42 +408,56 @@ def yearPlan : Plan := B.plan "BusinessYear" "the taxes of a business in Miami-D
   let multi ← input (yesNo "multiState" "Is the corporation also taxable in another state?")
   let factors ← (Florida.apportionment.inputs.take 6).mapM input
   let large ← input (choice "minimumTaxGroup" "Has the corporation, together with all companies under common control, ever averaged more than $1,000,000,000 a year of financial statement income over three years ending after 2021?" ["No", "Yes", "Not stated"])
+  let landSchools ← input (schoolValueInput "realPropertySchools")
+  let _ ← input yearInput
+  let months ← input ⟨"subsidyMonths", "count", -1, 12, "Months of 2026 without an offer of coverage in which the Marketplace certified to the employer that a full-time employee had a subsidized health plan, or -1 if this was not stated"⟩
+  let average ← input ⟨"averageLastYear", "count", -1, 5000000, "Average number of full-time employees last year (30 hours a week or more, with part-time hours counted as full-time equivalents), or -1 if this was not stated. A business that is new this year states what it expects for this year"⟩
+  let fullTime ← input ⟨"fullTimeEmployees", "count", -1, 5000000, "Full-time employees in each of these months, or -1 if this was not stated"⟩
   let t ← staff
   -- Payroll
   payrollSteps t rate
   let employerTax ← step (hidden "employerTax" .year (.amount (← linesSoFar fun s => byPayer .business s && isPayrollForm s)))
   assume_ "samePay" "Pay is the same on every payday, and each employee works for you all year. Overtime, tips, benefits and employer contributions to retirement plans are not included." [atLeast t.people 1]
   assume_ "deferrals" "Pay that employees put into a 401(k) plan before tax lowers only the income tax withheld. It stays in the wages for all other payroll taxes and in your deductible wages. Catch-up contributions from age 50 and Roth contributions are not included." [isNot t.deferred 0]
-  let noCoverage ← step { line "coveragePayment" "Payment for not offering health coverage" .federal .business "Letter 226-J" "When the IRS sends a bill" .year tAcaYear [t.people] [is covered 0]
-    "Twelve monthly payments. Due only if at least one full-time employee bought subsidised coverage. It cannot be deducted." with shown := .taxIfDue }
-  assume_ "fullTime" "All employees work at least 30 hours a week, and last year's headcount was the same as this year's." [isNot noCoverage 0]
+  -- Health coverage: an amount only from stated facts. `possible` is the payment for one month if all employees were full-time, so the sentences leave out employers that are too small for any payment.
+  let noOffer := is covered 0
+  let possible ← step (hidden "coveragePossible" .month (.tax tAcaMonth [t.people, zero]) [noOffer])
+  let payment ← step { line "coveragePayment" "Payment for not offering health coverage" .federal .business "Letter 226-J" "When the IRS sends a bill" .year tAcaYear [.max 0 fullTime, .max 0 average, .max 0 months]
+    [noOffer, atLeast months 1, atLeast average 0, atLeast fullTime 0] "One payment for each month in which a full-time employee was certified as having a subsidized health plan. It cannot be deducted." with shown := .taxIfDue }
+  assume_ "coverageMonths" "The payment for not offering health coverage is not included, because you did not say in how many months the Marketplace certified to you that a full-time employee had a subsidized health plan. It is due for such months if you averaged 50 or more full-time employees last year." [noOffer, isNot possible 0, is months (-1)]
+  assume_ "coverageAverage" "The payment for not offering health coverage is not included, because you did not state last year's average number of full-time employees. It is due if that was 50 or more." [noOffer, isNot possible 0, atLeast months 1, is average (-1)]
+  assume_ "coverageFullTime" "The payment for not offering health coverage is not included, because you did not state the number of full-time employees in the months with a subsidized plan." [noOffer, isNot possible 0, atLeast months 1, is fullTime (-1)]
+  assume_ "coverageSame" "The number of full-time employees was the same in each month with a subsidized health plan." [isNot payment 0]
+  assume_ "coverageOffered" "You offer health coverage. If it is too expensive for an employee or covers too little, and the employee has a subsidized plan instead, another payment can be due (IRC 4980H(b)). It is not included." [is covered 1, atLeast t.people 1]
   -- Sales
   let onTotal := "Computed on the year's total, so it is an estimate: the tax is due on each receipt."
   let zoneRooms ← step (hidden "zoneRooms" .year (.amount place) [isNot rooms 0] stated)
   let zoneFood ← step (hidden "zoneFood" .year (.amount place) [isNot food 0] stated)
   salesTaxSteps "goods" " on goods and services" .year [isNot goods 0] goods goods onTotal
   salesTaxSteps "rooms" " on rooms" .year [isNot rooms 0] rooms rooms onTotal
-  roomSteps "room" .year [isNot rooms 0] rooms zoneRooms
+  roomSteps "room" .year [isNot rooms 0] rooms place zoneRooms
   salesTaxSteps "food" " on food and drink" .year [isNot food 0] food food onTotal
-  let mine := homelessWhere [isNot food 0] zoneFood hotel alcohol
-  foodSteps "food" .year [isNot food 0] food zoneFood hotel do
-    let status ← step (hidden "foodOpened" .year (.amount opened) mine (some ⟨0, 1⟩))
-    let later ← step (hidden "foodLater" .year (.amount (food - firstFood)) (mine ++ [is status 1]) (some ⟨0, maxAmt⟩))
-    homelessLine "foodHomeless" "Homeless and domestic violence tax" .year (mine ++ [is status 0]) [food, zero, last, zero, veterans, zoneFood] homelessOld
-    homelessLine "foodHomelessStart" "Homeless and domestic violence tax, first 45 days" .year (mine ++ [is status 1]) [firstFood, one, zero, zero, veterans, zoneFood] homelessNew
-    homelessLine "foodHomelessLater" "Homeless and domestic violence tax, after 45 days" .year (mine ++ [is status 1]) [later, one + one, zero, first, veterans, zoneFood]
+  let mine := homelessWhere [isNot food 0] place hotel alcohol
+  foodSteps "food" .year [isNot food 0] food place zoneFood hotel do
+    step_ (hidden "foodOpened" .year (.amount opened) mine (some ⟨0, 1⟩))
+    let later ← step (hidden "foodLater" .year (.amount (food - firstFood)) (mine ++ [is opened 1]) (some ⟨0, maxAmt⟩))
+    homelessLine "foodHomeless" "Homeless and domestic violence tax" .year (mine ++ [is opened 0]) [food, zero, last, zero, veterans, zoneFood] homelessOld
+    homelessLine "foodHomelessStart" "Homeless and domestic violence tax, first 45 days" .year (mine ++ [is opened 1]) [firstFood, one, zero, zero, veterans, zoneFood] homelessNew
+    homelessLine "foodHomelessLater" "Homeless and domestic violence tax, after 45 days" .year (mine ++ [is opened 1]) [later, one + one, zero, first, veterans, zoneFood]
       "Due because the revenue of the first 45 days, divided by 45 and multiplied by 365, is more than $400,000."
-    assume_ "oneStatus" "The homeless and domestic violence tax uses one status for the whole year. If yours changed on February 1, January still follows the old one." (mine ++ [is status 0])
-    assume_ "mayStop" "A new place whose projected revenue is $400,000 or less stops collecting the homeless and domestic violence tax after 45 days and tells the county within 20 days." (mine ++ [is status 1])
+    assume_ "oneStatus" "The homeless and domestic violence tax uses one status for the whole year. If yours changed on February 1, January still follows the old one." (mine ++ [is opened 0])
+    assume_ "mayStop" "A new place whose projected revenue is $400,000 or less stops collecting the homeless and domestic violence tax after 45 days and tells the county within 20 days." (mine ++ [is opened 1])
   let sales ← step (hidden "allSales" .year (.amount (goods + rooms + food)))
   assume_ "salesOnTotal" "Sales taxes are computed on the year's total. Your returns add up tax charged on each receipt, so they can differ by some cents, and by more if you sell single items for over $5,000 (the county surtax stops there)." [isNot sales 0]
   assume_ "noAllowance" "The collection allowance for filing sales tax returns on time is not subtracted." [isNot sales 0]
   -- Property
-  let owned ← step (hidden "owned" .bill (.amount (land + equipment)))
+  let landAny ← step (hidden "landOwned" .bill (.amount (land + .max 0 landSchools)))
+  let owned ← step (hidden "owned" .bill (.amount (landAny + equipment)))
   let row ← step (hidden "row" .bill (.amount area) [isNot owned 0] areaStated)
-  billSteps "land" "land and buildings" [isNot land 0] land row
+  let schools ← step (hidden "landSchoolValue" .bill (.amount landSchools) [isNot landAny 0] (some ⟨0, maxAmt⟩))
+  billSteps "land" "land and buildings" [isNot landAny 0] schools land row
   let taxedEquipment ← step (hidden "taxedEquipment" .bill (.tax tTangible [equipment]))
-  billSteps "equipment" "equipment" [isNot taxedEquipment 0] taxedEquipment row
+  billSteps "equipment" "equipment" [isNot taxedEquipment 0] taxedEquipment taxedEquipment row
   assume_ "smallEquipment" "Equipment worth $25,000 or less is not taxed, if you file Form DR-405 on time." [isNot equipment 0, is taxedEquipment 0]
   assume_ "noDiscount" "Property tax is shown before the discount for paying early (4% in November) and without fees such as waste collection that appear on the same bill." [isNot owned 0]
   let propertyTax ← step (hidden "propertyTax" .year (.amount (← linesSoFar fun s => fromGov .miamiDade [.business] s)))
@@ -449,18 +509,6 @@ def estimatePlan : Plan := B.plan "EstimatedTax" "the four estimated income tax 
 
 /-! ## The return of a freelancer -/
 
-/-- A fact that puts a case outside a plan. It is a question to the user, and the plan refuses the answer yes as well as no answer. `tools/lawcheck` compares the quote with the archived file. -/
-structure ScopeQuestion where
-  id : String
-  group : String
-  question : String
-  /-- the sentence for the user when the answer is yes -/
-  refusal : String
-  cite : String
-  source : String
-  quote : String
-  deriving Repr, Inhabited
-
 /-- What the plan `freelancerPlan` cannot handle. Every entry changes some line of the return. -/
 def freelancerScope : List ScopeQuestion :=
   [⟨"otherPeriod", "You", "Is the return for anything other than the calendar year 2026?", "Only returns for the calendar year 2026 are supported. Rates and limits of other years are different.", "Form 1040 (2026)", "federal/pubs/f1040-2026.txt", "For the year Jan. 1–Dec. 31, 2026"⟩,
@@ -502,10 +550,8 @@ def freelancerScope : List ScopeQuestion :=
    ⟨"minimumTaxItems", "Other taxes and payments", "Did you exercise incentive stock options, or have other items for the alternative minimum tax?", "Items that enter only the alternative minimum tax are not supported.", "IRC 56, 57; Schedule 2 (2026), line 2", "federal/pubs/f1040s2-2026.txt", "Alternative minimum tax. Attach Form 6251"⟩,
    ⟨"withheld", "Other taxes and payments", "Did anyone withhold federal income tax from a payment to you?", "Withheld tax is not supported yet. Enter only estimated tax that you paid yourself.", "Form 1040 (2026), line 25", "federal/pubs/f1040-2026.txt", "Federal income tax withheld from:"⟩]
 
-/-- No, yes, or no answer. -/
-def ScopeQuestion.input (q : ScopeQuestion) : Input := ⟨q.id, "choice:No,Yes,Not stated", 0, 2, q.question⟩
 /-- The answer must be no. -/
-def ScopeQuestion.gate (q : ScopeQuestion) (e : Expr) : Step := hidden ("ask" ++ String.ofList (match q.id.toList with | c :: cs => c.toUpper :: cs | [] => [])) .year (.amount e) [] (some ⟨0, 0⟩)
+def ScopeQuestion.gate (q : ScopeQuestion) (e : Expr) : Step := hidden q.gateName .year (.amount e) [] (some ⟨0, 0⟩)
 
 /-- A line of the return. -/
 def formLine (id label form note : String) (v : Val) (guard : Option Ival := none) (shown : Shown := .income) : Step :=

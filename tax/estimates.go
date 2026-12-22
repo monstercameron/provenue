@@ -17,6 +17,8 @@ type Estimates struct {
 	Federal, Florida           []Line
 	FederalTotal, FloridaTotal Money
 	Assumptions                []string
+	// OpenConditions are facts that nobody checked and that must be true for some of these taxes.
+	OpenConditions []OpenCondition
 }
 
 // onlyFlorida is the apportionment fraction of a corporation that does business only in Florida, as the rules describe it.
@@ -30,7 +32,7 @@ func ComputeEstimates(in EstimateInput) (Estimates, error) {
 	if err != nil {
 		return Estimates{}, readable(err)
 	}
-	out := Estimates{FederalTotal: Money(a.FederalTotal), FloridaTotal: Money(a.FloridaTotal), Assumptions: a.Assumptions}
+	out := Estimates{FederalTotal: Money(a.FederalTotal), FloridaTotal: Money(a.FloridaTotal), Assumptions: a.Assumptions, OpenConditions: openConditions("EstimatedTax", linesOf(a.Answer))}
 	for _, l := range linesOf(a.Answer) {
 		if l.Government == Federal {
 			out.Federal = append(out.Federal, l)

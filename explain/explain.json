@@ -4484,11 +4484,19 @@
    },
    {
     "name": "acaYear_correct",
-    "title": "The yearly payment for not offering health coverage starts at 50 employees and is twelve monthly payments",
-    "says": "with n full-time employees in every month, nothing is due below 50; from 50 on it is twelve times the monthly payment, each month rounded to the cent.",
-    "why": "the size test looks at last year and the payment at each month of this year. This states the simple case where both are the same.",
-    "limits": "the amounts of 2026.",
+    "title": "No health coverage payment without a certified employee, and none below an average of 50 last year",
+    "says": "with n full-time employees in each of m months with a certified employee and an average of a last year, the payment is zero if m is zero, zero if a is below 50, zero if n is at most 30, and otherwise m times the payment for one month, rounded to the cent. Fifty employees and no certified employee: nothing. The same employer with twelve such months: $66,800.04.",
+    "why": "the first version asked for one headcount and charged twelve months. It took this year's payroll for last year's average and never asked whether anybody had a subsidized plan, so it charged $66,800.04 to an employer that owed nothing (review 005, finding 1).",
+    "limits": "the amounts of 2026; the same number of full-time employees in each of the months; no transition or seasonal worker relief (IRC 4980H(c)(2)(B)). An employer that offers coverage which is too expensive or too thin can owe the other payment, AcaPaymentInadequateCoverage.",
     "file": "proofs/TaxKernel/Business/Payroll.lean"
+   },
+   {
+    "name": "coverage_payment_needs_facts",
+    "title": "The payment for not offering health coverage is an amount only if its facts were stated",
+    "says": "in every answer for a business year, the payment is zero if coverage is offered, if the user stated no month with a certified employee or did not state the months, if last year's average was not stated or is below 50, or if the number of full-time employees was not stated. In every other case it is the number of months times the payment for one month.",
+    "why": "the plan used to charge $66,800.04 to an employer with 50 employees and nobody in a subsidized plan (review 005, finding 1). Here every way to an amount passes through the facts that the statute names. The answer says in a sentence what was not stated (`duties_are_the_law` lists when the line is there, and the plan's sentences say why it is not).",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Cases.lean"
    }
   ],
   "constants": [
@@ -29669,10 +29677,10 @@
    },
    {
     "name": "employer_year",
-    "title": "A year is four quarterly returns, not one yearly product",
-    "says": "the yearly employer amounts are the four quarterly taxes added up, so they lie within two cents of the rate on the year's taxable wages.",
+    "title": "For an employer that files Form 941, a year is four quarterly returns, not one yearly product",
+    "says": "the yearly employer amounts for Social Security, Medicare and Florida's reemployment tax are the four quarterly taxes added up. For Social Security the sum lies within two cents of 6.2% of the year's taxable wages.",
     "why": "the four returns are the settled amounts. The year is their sum, and this bounds what the four roundings can add.",
-    "limits": "",
+    "limits": "not for a Form 944 employer. It rounds once, so its tax can differ by up to two cents: on $1,000.25 a quarter the four returns give $248.08 and one yearly return $248.06. The two federal rules carry this as a condition, after a check of random theorems against the law found the first version, which said \"a year is four quarterly returns\" without exception, too wide (research/theorem-checks/round-02.md). The bound is stated for Social Security only.",
     "file": "proofs/TaxKernel/Business/Payroll.lean"
    },
    {
@@ -29686,9 +29694,9 @@
    {
     "name": "equal_employees",
     "title": "n equal employees owe n times the tax only where the tax is rounded per person",
-    "says": "for n employees with taxable wages t each, the employer's tax on the return differs from n times the tax on one employee by at most n half-cents plus half a cent, for Social Security, Medicare and FUTA. It is equal whenever the tax on one employee is a whole number of cents.",
-    "why": "multiplying one employee's rounded tax by the headcount is the obvious shortcut, and the business layer took it. The next theorem shows that it is wrong.",
-    "limits": "",
+    "says": "for n employees with taxable wages t each, the employer's tax on the return differs from n times the tax on one employee by at most n half-cents plus half a cent, for Social Security, Medicare and FUTA (at the basic rate of 0.6%). For each of these three, it is equal whenever the tax on one employee is a whole number of cents before rounding.",
+    "why": "multiplying one employee's rounded tax by the headcount is the obvious shortcut, and the business layer took it. The next theorem shows that it is wrong. The equality was once stated and proved for Social Security alone while the text named no limit (research/theorem-checks/round-03.md).",
+    "limits": "nothing is said about Florida's tax here.",
     "file": "proofs/TaxKernel/Business/Payroll.lean"
    },
    {
@@ -29722,10 +29730,10 @@
    },
    {
     "name": "employer_year",
-    "title": "A year is four quarterly returns, not one yearly product",
-    "says": "the yearly employer amounts are the four quarterly taxes added up, so they lie within two cents of the rate on the year's taxable wages.",
+    "title": "For an employer that files Form 941, a year is four quarterly returns, not one yearly product",
+    "says": "the yearly employer amounts for Social Security, Medicare and Florida's reemployment tax are the four quarterly taxes added up. For Social Security the sum lies within two cents of 6.2% of the year's taxable wages.",
     "why": "the four returns are the settled amounts. The year is their sum, and this bounds what the four roundings can add.",
-    "limits": "",
+    "limits": "not for a Form 944 employer. It rounds once, so its tax can differ by up to two cents: on $1,000.25 a quarter the four returns give $248.08 and one yearly return $248.06. The two federal rules carry this as a condition, after a check of random theorems against the law found the first version, which said \"a year is four quarterly returns\" without exception, too wide (research/theorem-checks/round-02.md). The bound is stated for Social Security only.",
     "file": "proofs/TaxKernel/Business/Payroll.lean"
    },
    {
@@ -29739,9 +29747,9 @@
    {
     "name": "equal_employees",
     "title": "n equal employees owe n times the tax only where the tax is rounded per person",
-    "says": "for n employees with taxable wages t each, the employer's tax on the return differs from n times the tax on one employee by at most n half-cents plus half a cent, for Social Security, Medicare and FUTA. It is equal whenever the tax on one employee is a whole number of cents.",
-    "why": "multiplying one employee's rounded tax by the headcount is the obvious shortcut, and the business layer took it. The next theorem shows that it is wrong.",
-    "limits": "",
+    "says": "for n employees with taxable wages t each, the employer's tax on the return differs from n times the tax on one employee by at most n half-cents plus half a cent, for Social Security, Medicare and FUTA (at the basic rate of 0.6%). For each of these three, it is equal whenever the tax on one employee is a whole number of cents before rounding.",
+    "why": "multiplying one employee's rounded tax by the headcount is the obvious shortcut, and the business layer took it. The next theorem shows that it is wrong. The equality was once stated and proved for Social Security alone while the text named no limit (research/theorem-checks/round-03.md).",
+    "limits": "nothing is said about Florida's tax here.",
     "file": "proofs/TaxKernel/Business/Payroll.lean"
    }
   ],
@@ -29759,10 +29767,10 @@
   "theorems": [
    {
     "name": "employer_year",
-    "title": "A year is four quarterly returns, not one yearly product",
-    "says": "the yearly employer amounts are the four quarterly taxes added up, so they lie within two cents of the rate on the year's taxable wages.",
+    "title": "For an employer that files Form 941, a year is four quarterly returns, not one yearly product",
+    "says": "the yearly employer amounts for Social Security, Medicare and Florida's reemployment tax are the four quarterly taxes added up. For Social Security the sum lies within two cents of 6.2% of the year's taxable wages.",
     "why": "the four returns are the settled amounts. The year is their sum, and this bounds what the four roundings can add.",
-    "limits": "",
+    "limits": "not for a Form 944 employer. It rounds once, so its tax can differ by up to two cents: on $1,000.25 a quarter the four returns give $248.08 and one yearly return $248.06. The two federal rules carry this as a condition, after a check of random theorems against the law found the first version, which said \"a year is four quarterly returns\" without exception, too wide (research/theorem-checks/round-02.md). The bound is stated for Social Security only.",
     "file": "proofs/TaxKernel/Business/Payroll.lean"
    },
    {
@@ -29796,10 +29804,10 @@
   "theorems": [
    {
     "name": "employer_year",
-    "title": "A year is four quarterly returns, not one yearly product",
-    "says": "the yearly employer amounts are the four quarterly taxes added up, so they lie within two cents of the rate on the year's taxable wages.",
+    "title": "For an employer that files Form 941, a year is four quarterly returns, not one yearly product",
+    "says": "the yearly employer amounts for Social Security, Medicare and Florida's reemployment tax are the four quarterly taxes added up. For Social Security the sum lies within two cents of 6.2% of the year's taxable wages.",
     "why": "the four returns are the settled amounts. The year is their sum, and this bounds what the four roundings can add.",
-    "limits": "",
+    "limits": "not for a Form 944 employer. It rounds once, so its tax can differ by up to two cents: on $1,000.25 a quarter the four returns give $248.08 and one yearly return $248.06. The two federal rules carry this as a condition, after a check of random theorems against the law found the first version, which said \"a year is four quarterly returns\" without exception, too wide (research/theorem-checks/round-02.md). The bound is stated for Social Security only.",
     "file": "proofs/TaxKernel/Business/Payroll.lean"
    },
    {
@@ -29841,10 +29849,10 @@
    },
    {
     "name": "employer_year",
-    "title": "A year is four quarterly returns, not one yearly product",
-    "says": "the yearly employer amounts are the four quarterly taxes added up, so they lie within two cents of the rate on the year's taxable wages.",
+    "title": "For an employer that files Form 941, a year is four quarterly returns, not one yearly product",
+    "says": "the yearly employer amounts for Social Security, Medicare and Florida's reemployment tax are the four quarterly taxes added up. For Social Security the sum lies within two cents of 6.2% of the year's taxable wages.",
     "why": "the four returns are the settled amounts. The year is their sum, and this bounds what the four roundings can add.",
-    "limits": "",
+    "limits": "not for a Form 944 employer. It rounds once, so its tax can differ by up to two cents: on $1,000.25 a quarter the four returns give $248.08 and one yearly return $248.06. The two federal rules carry this as a condition, after a check of random theorems against the law found the first version, which said \"a year is four quarterly returns\" without exception, too wide (research/theorem-checks/round-02.md). The bound is stated for Social Security only.",
     "file": "proofs/TaxKernel/Business/Payroll.lean"
    },
    {
@@ -29862,10 +29870,10 @@
   "theorems": [
    {
     "name": "employer_year",
-    "title": "A year is four quarterly returns, not one yearly product",
-    "says": "the yearly employer amounts are the four quarterly taxes added up, so they lie within two cents of the rate on the year's taxable wages.",
+    "title": "For an employer that files Form 941, a year is four quarterly returns, not one yearly product",
+    "says": "the yearly employer amounts for Social Security, Medicare and Florida's reemployment tax are the four quarterly taxes added up. For Social Security the sum lies within two cents of 6.2% of the year's taxable wages.",
     "why": "the four returns are the settled amounts. The year is their sum, and this bounds what the four roundings can add.",
-    "limits": "",
+    "limits": "not for a Form 944 employer. It rounds once, so its tax can differ by up to two cents: on $1,000.25 a quarter the four returns give $248.08 and one yearly return $248.06. The two federal rules carry this as a condition, after a check of random theorems against the law found the first version, which said \"a year is four quarterly returns\" without exception, too wide (research/theorem-checks/round-02.md). The bound is stated for Social Security only.",
     "file": "proofs/TaxKernel/Business/Payroll.lean"
    },
    {
@@ -29916,9 +29924,9 @@
    {
     "name": "equal_employees",
     "title": "n equal employees owe n times the tax only where the tax is rounded per person",
-    "says": "for n employees with taxable wages t each, the employer's tax on the return differs from n times the tax on one employee by at most n half-cents plus half a cent, for Social Security, Medicare and FUTA. It is equal whenever the tax on one employee is a whole number of cents.",
-    "why": "multiplying one employee's rounded tax by the headcount is the obvious shortcut, and the business layer took it. The next theorem shows that it is wrong.",
-    "limits": "",
+    "says": "for n employees with taxable wages t each, the employer's tax on the return differs from n times the tax on one employee by at most n half-cents plus half a cent, for Social Security, Medicare and FUTA (at the basic rate of 0.6%). For each of these three, it is equal whenever the tax on one employee is a whole number of cents before rounding.",
+    "why": "multiplying one employee's rounded tax by the headcount is the obvious shortcut, and the business layer took it. The next theorem shows that it is wrong. The equality was once stated and proved for Social Security alone while the text named no limit (research/theorem-checks/round-03.md).",
+    "limits": "nothing is said about Florida's tax here.",
     "file": "proofs/TaxKernel/Business/Payroll.lean"
    },
    {
@@ -30986,10 +30994,10 @@
   "theorems": [
    {
     "name": "acaYear_correct",
-    "title": "The yearly payment for not offering health coverage starts at 50 employees and is twelve monthly payments",
-    "says": "with n full-time employees in every month, nothing is due below 50; from 50 on it is twelve times the monthly payment, each month rounded to the cent.",
-    "why": "the size test looks at last year and the payment at each month of this year. This states the simple case where both are the same.",
-    "limits": "the amounts of 2026.",
+    "title": "No health coverage payment without a certified employee, and none below an average of 50 last year",
+    "says": "with n full-time employees in each of m months with a certified employee and an average of a last year, the payment is zero if m is zero, zero if a is below 50, zero if n is at most 30, and otherwise m times the payment for one month, rounded to the cent. Fifty employees and no certified employee: nothing. The same employer with twelve such months: $66,800.04.",
+    "why": "the first version asked for one headcount and charged twelve months. It took this year's payroll for last year's average and never asked whether anybody had a subsidized plan, so it charged $66,800.04 to an employer that owed nothing (review 005, finding 1).",
+    "limits": "the amounts of 2026; the same number of full-time employees in each of the months; no transition or seasonal worker relief (IRC 4980H(c)(2)(B)). An employer that offers coverage which is too expensive or too thin can owe the other payment, AcaPaymentInadequateCoverage.",
     "file": "proofs/TaxKernel/Business/Payroll.lean"
    }
   ],

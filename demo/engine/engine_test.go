@@ -337,7 +337,8 @@ func TestJobPrice(t *testing.T) {
 			if q.Piece > q.Job.PieceCost && left(q, q.Piece-1) >= wanted {
 				t.Errorf("month %d, wanted %s: a cent less than %s is enough too", month, wanted, q.Piece)
 			}
-			one, err := tax.ComputeSale(tax.SaleInput{Kind: tax.Goods, Price: q.Piece, Place: tax.Elsewhere})
+			one, err := tax.ComputeSale(tax.SaleInput{Kind: tax.Goods, Price: q.Piece, Place: tax.Elsewhere,
+				Answers: map[string]tax.Answer{"otherRate": tax.No, "elsewhere": tax.No, "itemsWrong": tax.No, "prepaid": tax.No}})
 			must(t, err)
 			if q.SalesTax != one.Tax*Money(q.Job.Pieces) || q.Total != q.Net+q.SalesTax {
 				t.Errorf("month %d, wanted %s: sales tax %s, but one piece bears %s", month, wanted, q.SalesTax, one.Tax)

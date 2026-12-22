@@ -114,6 +114,9 @@ func linesOf(a kernel.Answer) []Line {
 
 // missing gives a readable error for the values that a plan refuses because the user did not state something. The key is the name of the step.
 var missing = map[string]string{
+	"year":                "tax: say for which year; only 2026 is covered",
+	"schoolsStated":       "tax: give the taxable value for school taxes too; it is often higher than the one for the other taxes",
+	"landSchoolValue":     "tax: give the taxable value of land and buildings for school taxes too; it is often higher than the one for the other taxes",
 	"zone":                "tax: say where the sale takes place",
 	"zoneRooms":           "tax: say where the rooms are",
 	"zoneFood":            "tax: say where the food is sold",
@@ -165,6 +168,14 @@ func (p Place) zone(notStated int64) (int64, error) {
 		return notStated, nil
 	}
 	return kernel.PlaceZone(string(p))
+}
+
+// orMinus gives the number that a plan reads as "not stated" for nil.
+func orMinus[T ~int64](v *T) int64 {
+	if v == nil {
+		return -1
+	}
+	return int64(*v)
 }
 
 func flag(v bool) int64 {

@@ -35,6 +35,8 @@ func options(logger *slog.Logger) []wire.Option {
 		wire.WithPublicProcedure(api.Paycheck, compute(tax.ComputePaycheck)),
 		wire.WithPublicProcedure(api.Sale, compute(tax.ComputeSale)),
 		wire.WithPublicProcedure(api.Closing, compute(tax.ComputeClosing)),
+		wire.WithPublicProcedure(api.SaleQuestions, questions(tax.SaleQuestions)),
+		wire.WithPublicProcedure(api.ClosingQuestions, questions(tax.ClosingQuestions)),
 		wire.WithPublicProcedure(api.BusinessYear, compute(tax.ComputeYear)),
 		wire.WithPublicProcedure(api.FreelancerReturn, func(_ context.Context, in freelancer.Request) (freelancer.Response, error) {
 			return freelancer.Run(in), nil
@@ -66,10 +68,28 @@ func compute[In, Out any](f func(In) (Out, error)) func(context.Context, In) (Ou
 	}
 }
 
+// questions lists what one calculation may ask.
+func questions(f func() []tax.Question) func(context.Context, api.Empty) (api.QuestionList, error) {
+	return func(context.Context, api.Empty) (api.QuestionList, error) {
+		return api.QuestionList{Questions: f()}, nil
+	}
+}
+
 // asStatus turns a computation error into a client error. An input outside the proved range is the caller's to fix, so the message is passed on.
 func asStatus(err error) error {
 	if err == nil {
 		return nil
+	}
+	var qe *tax.QuestionsError
+	if errors.As(err, &qe) {
+		fields := map[string]string{}
+		for _, id := range qe.Asked {
+			fields[id] = api.Answered
+		}
+		for _, r := range qe.Refusals {
+			fields[r.Question.ID] = r.Code
+		}
+		return rpc.Error(http.StatusUnprocessableEntity, api.CodeQuestions, qe.Error(), fields)
 	}
 	var re *kernel.RangeError
 	if errors.As(err, &re) {

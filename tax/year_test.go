@@ -9,7 +9,7 @@ import (
 // restaurant is a made-up business used in several tests.
 func restaurant(e Entity) YearInput {
 	return YearInput{
-		Entity: e, Revenue: 1_200_000_00, Expenses: 520_000_00,
+		Year: 2026, Entity: e, Revenue: 1_200_000_00, Expenses: 520_000_00,
 		Payroll: []PayrollYearInput{
 			{Employees: 8, AnnualWages: 36_000_00, Frequency: Biweekly, ReemploymentRate: 2700},
 			{Employees: 1, AnnualWages: 70_000_00, Frequency: Biweekly, ReemploymentRate: 2700},
@@ -55,6 +55,25 @@ func TestAreas(t *testing.T) {
 	}
 }
 
+// ordinary answers every question as for an everyday case: no where a yes would put it outside the calculator, and yes where the answer decides whether a tax is due.
+func ordinary(qs []Question) map[string]Answer {
+	out := map[string]Answer{}
+	for _, q := range qs {
+		out[q.ID] = No
+		if q.Refusal == "" {
+			out[q.ID] = Yes
+		}
+	}
+	return out
+}
+
+func ordinarySale(in SaleInput) SaleInput { in.Answers = ordinary(SaleQuestions()); return in }
+
+func ordinaryClosing(in ClosingInput) ClosingInput {
+	in.Answers = ordinary(ClosingQuestions())
+	return in
+}
+
 func TestSale(t *testing.T) {
 	for _, c := range []struct {
 		name  string
@@ -82,7 +101,7 @@ func TestSale(t *testing.T) {
 		{"a boat and a jacket", SaleInput{Kind: Boat, Price: 1_000_000_00, MoreItems: []Item{{1, 100_00}}}, 18_007_00, 3},
 		{"yacht at the limit", SaleInput{Kind: Boat, Price: 1_000_000_00}, 18_000_00, 1},
 	} {
-		s, err := ComputeSale(c.in)
+		s, err := ComputeSale(ordinarySale(c.in))
 		if err != nil {
 			t.Errorf("%s: %v", c.name, err)
 			continue
@@ -91,7 +110,7 @@ func TestSale(t *testing.T) {
 			t.Errorf("%s: tax %v in %d lines, want %v in %d", c.name, s.Tax, len(s.Lines), c.tax, c.lines)
 		}
 	}
-	if _, err := ComputeSale(SaleInput{Kind: Food, Price: 100_00, Place: Elsewhere, ServesAlcohol: true}); err == nil {
+	if _, err := ComputeSale(ordinarySale(SaleInput{Kind: Food, Price: 100_00, Place: Elsewhere, ServesAlcohol: true})); err == nil {
 		t.Error("the age of a place that serves alcohol must be asked for")
 	}
 	if _, err := ComputeSale(SaleInput{Kind: "gift", Price: 1}); err == nil {
@@ -104,28 +123,28 @@ func TestSale(t *testing.T) {
 func TestPlacesAreNeverGuessed(t *testing.T) {
 	for _, k := range []SaleKind{Room, Food} {
 		for _, p := range []Place{"", "Miami Bech", "miami beach"} {
-			if s, err := ComputeSale(SaleInput{Kind: k, Price: 100_00, Place: p}); err == nil {
+			if s, err := ComputeSale(ordinarySale(SaleInput{Kind: k, Price: 100_00, Place: p})); err == nil {
 				t.Errorf("%s at place %q: got %v, want an error", k, p, s.Tax)
 			}
 		}
 	}
-	if _, err := ComputeSale(SaleInput{Kind: Goods, Price: 100_00}); err != nil {
+	if _, err := ComputeSale(ordinarySale(SaleInput{Kind: Goods, Price: 100_00})); err != nil {
 		t.Errorf("goods need no place: %v", err)
 	}
 	for _, area := range []string{"", "Miami Bech", "Miami"} {
-		if y, err := ComputeYear(YearInput{Entity: CCorporation, MinimumTaxGroup: No, RealProperty: 1_000_000_00, Area: area}); err == nil {
+		if y, err := ComputeYear(YearInput{Year: 2026, Entity: CCorporation, MinimumTaxGroup: No, RealProperty: 1_000_000_00, Area: area}); err == nil {
 			t.Errorf("property in area %q: got %v, want an error", area, y.Business)
 		}
 	}
-	if _, err := ComputeYear(YearInput{Entity: CCorporation, MinimumTaxGroup: No, Revenue: 1}); err != nil {
+	if _, err := ComputeYear(YearInput{Year: 2026, Entity: CCorporation, MinimumTaxGroup: No, Revenue: 1}); err != nil {
 		t.Errorf("a business without property or room and food sales needs no place: %v", err)
 	}
-	if _, err := ComputeYear(YearInput{Entity: CCorporation, MinimumTaxGroup: No, FoodSales: 100_00}); err == nil {
+	if _, err := ComputeYear(YearInput{Year: 2026, Entity: CCorporation, MinimumTaxGroup: No, FoodSales: 100_00}); err == nil {
 		t.Error("food sales without a place were accepted")
 	}
 	// Every label of the list that is offered to the user is accepted, and the bill is the one of that row.
 	for i, a := range Areas() {
-		b, err := ComputePropertyBill(1_000_000_00, a)
+		b, err := ComputePropertyBill(PropertyBillInput{Year: 2026, SchoolValue: new(Money(1_000_000_00)), Value: 1_000_000_00, Area: a})
 		if err != nil {
 			t.Fatalf("%s: %v", a, err)
 		}
@@ -139,22 +158,22 @@ func TestPlacesAreNeverGuessed(t *testing.T) {
 
 // The deed amounts are the official examples for Miami-Dade: $500,000 of vacant land, and a home bought at foreclosure for $225,132.75.
 func TestClosing(t *testing.T) {
-	c, err := ComputeClosing(ClosingInput{Price: 500_000_00})
+	c, err := ComputeClosing(ordinaryClosing(ClosingInput{Price: 500_000_00}))
 	if err != nil || c.Total != 5_250_00 {
 		t.Errorf("land: %v, %v", c.Total, err)
 	}
-	c, err = ComputeClosing(ClosingInput{Price: 225_132_75, SingleFamily: true})
+	c, err = ComputeClosing(ordinaryClosing(ClosingInput{Price: 225_132_75, SingleFamily: true}))
 	if err != nil || c.Total != 1_351_20 {
 		t.Errorf("home: %v, %v", c.Total, err)
 	}
 	// $6,000 on the deed, $4,500 county surtax, $2,100 and $1,200 on the mortgage. The separate note adds 35 cents for each $100, at most $2,450.
 	for note, want := range map[Money]Money{0: 13_800_00, 100_000_00: 14_150_00, 800_000_00: 16_250_00} {
-		c, err = ComputeClosing(ClosingInput{Price: 1_000_000_00, Mortgage: 600_000_00, UnsecuredNote: note})
+		c, err = ComputeClosing(ordinaryClosing(ClosingInput{Price: 1_000_000_00, Mortgage: 600_000_00, UnsecuredNote: note}))
 		if err != nil || c.Total != want {
 			t.Errorf("warehouse with a note of %v: %v, %v; want %v", note, c.Total, err, want)
 		}
 	}
-	c, err = ComputeClosing(ClosingInput{Price: 900_000_00, SingleFamily: true, ForeignSeller: true, BuyerWillLiveThere: true, Mortgage: 600_000_00})
+	c, err = ComputeClosing(ordinaryClosing(ClosingInput{Price: 900_000_00, SingleFamily: true, ForeignSeller: true, BuyerWillLiveThere: true, Mortgage: 600_000_00}))
 	if err != nil || c.Withheld != 90_000_00 || c.Total != 5_400_00+2_100_00+1_200_00 {
 		t.Errorf("foreign seller: withheld %v, total %v, %v", c.Withheld, c.Total, err)
 	}
@@ -308,11 +327,11 @@ func TestCalendarOfOwners(t *testing.T) {
 		}
 		return dates
 	}
-	corp := of(YearInput{Entity: CCorporation, MinimumTaxGroup: No, Revenue: 1})
-	small := of(YearInput{Entity: SCorporation, Revenue: 1, Equipment: 30_000_00, Area: Areas()[0]})
-	owner := of(YearInput{Entity: SoleProprietor, Revenue: 1})
+	corp := of(YearInput{Year: 2026, Entity: CCorporation, MinimumTaxGroup: No, Revenue: 1})
+	small := of(YearInput{Year: 2026, Entity: SCorporation, Revenue: 1, Equipment: 30_000_00, Area: Areas()[0]})
+	owner := of(YearInput{Year: 2026, Entity: SoleProprietor, Revenue: 1})
 	// Equipment below the $25,000 exemption is reported, but no bill comes.
-	exempt := of(YearInput{Entity: SoleProprietor, Revenue: 1, Equipment: 1, Area: Areas()[0]})
+	exempt := of(YearInput{Year: 2026, Entity: SoleProprietor, Revenue: 1, Equipment: 1, Area: Areas()[0]})
 	for _, c := range []struct {
 		dates map[string][]string
 		form  string
@@ -388,15 +407,15 @@ func TestPredecessor(t *testing.T) {
 // A C corporation is asked about the corporate minimum tax, and gets no total when it may owe it.
 func TestMinimumTax(t *testing.T) {
 	for _, a := range []Answer{"", Yes, "maybe"} {
-		if y, err := ComputeYear(YearInput{Entity: CCorporation, Revenue: 10_000_000_00, MinimumTaxGroup: a}); err == nil {
+		if y, err := ComputeYear(YearInput{Year: 2026, Entity: CCorporation, Revenue: 10_000_000_00, MinimumTaxGroup: a}); err == nil {
 			t.Errorf("answer %q: got a total of %v", a, y.Business)
 		}
 	}
-	y, err := ComputeYear(YearInput{Entity: CCorporation, Revenue: 10_000_000_00, MinimumTaxGroup: No})
+	y, err := ComputeYear(YearInput{Year: 2026, Entity: CCorporation, Revenue: 10_000_000_00, MinimumTaxGroup: No})
 	if err != nil || y.Business != 547_250_00+1_985_077_50 {
 		t.Errorf("small group: %v, %v", y.Business, err)
 	}
-	if _, err := ComputeYear(YearInput{Entity: SCorporation, Revenue: 1}); err != nil {
+	if _, err := ComputeYear(YearInput{Year: 2026, Entity: SCorporation, Revenue: 1}); err != nil {
 		t.Errorf("an S corporation need not answer: %v", err)
 	}
 }

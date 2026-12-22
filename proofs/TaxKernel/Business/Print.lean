@@ -101,8 +101,13 @@ def Plan.goTable (p : Plan) : String :=
 
 /-- The questions behind a refusal, for the user interface. -/
 def goScope (plan : String) (qs : List ScopeQuestion) : String :=
-  s!"// {plan}Scope lists the questions that {plan}Plan asks before it answers. Yes, and no answer, are refused.\nvar {plan}Scope = []ScopeQuestion\{\n" ++
+  s!"// {plan}Scope lists the questions that {plan}Plan asks before it answers. No answer is refused, and so is yes, except where Refusal is empty: there the answer decides whether one line is due.\nvar {plan}Scope = []ScopeQuestion\{\n" ++
   String.join (qs.map fun q => s!"\t\{ID: {goStr q.id}, Group: {goStr q.group},\n\t\tQuestion: {goStr q.question},\n\t\tRefusal: {goStr q.refusal},\n\t\tCite: {goStr q.cite},\n\t\tSource: {goStr q.source}, Quote: {goStr q.quote}},\n") ++ "}\n"
+
+/-- The conditions that a plan neither asks nor decides, with the rules of the lines that rest on them. -/
+def goOpen (plan : String) (cs : List (Condition × List String)) : String :=
+  s!"\t{goStr plan}: \{\n" ++ String.join (cs.map fun (c, rules) =>
+    s!"\t\t\{Rules: []string\{{", ".intercalate (rules.map goStr)}},\n\t\t\tCondition: Condition\{Text: {goStr c.text}, Cite: {goStr c.cite},\n\t\t\t\tSource: {goStr c.source}, Quote: {goStr c.quote}}},\n") ++ "\t},\n"
 
 /-! ## The second text, for the comparison -/
 

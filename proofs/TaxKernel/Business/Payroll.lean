@@ -86,6 +86,10 @@ def futaWages : Rule :=
 def total (name doc : String) : Input := amt name doc maxTotal
 def quarterTotals (what : String) : List Input :=
   ["January to March", "April to June", "July to September", "October to December"].zipIdx.map fun (q, i) => total s!"quarter{i + 1}" s!"{what} of all employees, {q}"
+/-- A small employer that the IRS has told so files one yearly Form 944 with one rounding instead of four. -/
+def files941 : Condition :=
+  ⟨"You file Form 941 every quarter. The IRS has not told you in writing to file Form 944 once a year", "26 CFR 31.6011(a)-1(a)(5)(i)", "federal/cfr/t26/part31.txt",
+   "Employers notified of their qualification for the Employers' Annual Federal Tax Program (Form 944) are required to file Form 944"⟩
 /-- Four quarterly returns added up. -/
 def fourQuarters (r : Rule) (more : List Expr := []) : Expr := r.app (v 0 :: more) + r.app (v 1 :: more) + r.app (v 2 :: more) + r.app (v 3 :: more)
 
@@ -103,12 +107,12 @@ def ssYear : Rule :=
   { ssQuarter with
     fn := "SocialSecurityEmployerYear", title := "Employer's Social Security tax for a year"
     doc := "the employer's own 6.2% Social Security tax on the four quarterly returns of a year added up. Each return is rounded once, on the wages of all employees."
-    inputs := quarterTotals "Social Security wages", body := fourQuarters ssQuarter }
+    conditions := [files941], inputs := quarterTotals "Social Security wages", body := fourQuarters ssQuarter }
 def medicareYear : Rule :=
   { medicareQuarter with
     fn := "MedicareEmployerYear", title := "Employer's Medicare tax for a year"
     doc := "the employer's own 1.45% Medicare tax on the four quarterly returns of a year added up. Each return is rounded once, on the wages of all employees."
-    inputs := quarterTotals "Medicare wages", body := fourQuarters medicareQuarter }
+    conditions := [files941], inputs := quarterTotals "Medicare wages", body := fourQuarters medicareQuarter }
 /-- The employer's rate, as in the paycheck rule. Zero stands for an employer without employees. -/
 def rateInput : Input := { (Florida.reemployment.inputs[2]?).getD default with lo := 0 }
 def rtQuarter : Rule :=
@@ -162,9 +166,11 @@ def yearIncomeTax : Rule :=
 def acaYear : Rule :=
   { fn := "AcaPaymentNoCoverageYear", title := "Yearly payment for not offering health coverage", jur := "federal", cat := "payroll", records := ["fed-aca-4980h-a", "fed-aca-ale-status"]
     cite := acaNoOffer.cite
-    doc := "twelve monthly payments for not offering health coverage, for an employer with the same number of full-time employees in every month of 2025 and 2026; zero below 50 employees."
-    inputs := [⟨"fullTime", "count", 0, 5000000, "Full-time employees, the same number in every month"⟩]
-    body := .ifEq (aleTest.app [v 0 * 12, 0]) 1 (acaNoOffer.app [v 0, 0] * 12) 0 }
+    doc := "the payment for 2026 of an employer that did not offer health coverage: one monthly payment for each month in which a full-time employee was certified as having a subsidized plan, for the same number of full-time employees in each of these months. Zero without such a month, and zero if last year's average was below 50."
+    inputs := [headcount "fullTime" "Full-time employees (30 hours a week or more) in each of these months",
+      headcount "averageLastYear" "Average number of full-time employees last year, with part-time hours counted as full-time equivalents, rounded down",
+      ⟨"months", "count", 0, 12, "Months of 2026 without an offer of coverage in which the Marketplace certified to the employer that a full-time employee had a subsidized plan"⟩]
+    body := .ifEq (aleTest.app [v 1 * 12, 0]) 1 (acaNoOffer.app [v 0, 0] * v 2) 0 }
 
 /-! ## Theorems -/
 
@@ -320,10 +326,13 @@ theorem employer_return_correct (t r : Int) :
     Nearest (futaYear.run [t, r]) (t * (6000 - (5400 - r))) 100000 :=
   ⟨halfUp_nearest (t * 6200) 100000 (by decide), halfUp_nearest (t * 1450) 100000 (by decide), halfUp_nearest (t * r) 100000 (by decide), halfUp_nearest (t * (6000 - (5400 - r))) 100000 (by decide)⟩
 
-/-- **A year is four quarterly returns, not one yearly product.**
-Law: 26 CFR 31.6011(a)-1 and s. 443.131(1), Fla. Stat.: a return for each calendar quarter.
-Says: the yearly employer amounts are the four quarterly taxes added up, so they lie within two cents of the rate on the year's taxable wages.
-Why: the four returns are the settled amounts. The year is their sum, and this bounds what the four roundings can add. -/
+/-- **For an employer that files Form 941, a year is four quarterly returns, not one yearly product.**
+Law: 26 CFR 31.6011(a)-1(a)(1) and s. 443.131(1), Fla. Stat.: a return for each calendar quarter; 26 CFR 31.6011(a)-1(a)(5)(i): employers "notified of their qualification for the Employers' Annual Federal Tax Program (Form 944) are
+required to file Form 944" once a year instead.
+Says: the yearly employer amounts for Social Security, Medicare and Florida's reemployment tax are the four quarterly taxes added up. For Social Security the sum lies within two cents of 6.2% of the year's taxable wages.
+Why: the four returns are the settled amounts. The year is their sum, and this bounds what the four roundings can add.
+Limits: not for a Form 944 employer. It rounds once, so its tax can differ by up to two cents: on $1,000.25 a quarter the four returns give $248.08 and one yearly return $248.06. The two federal rules carry this as a condition, after
+a check of random theorems against the law found the first version, which said "a year is four quarterly returns" without exception, too wide (research/theorem-checks/round-02.md). The bound is stated for Social Security only. -/
 theorem employer_year (a b c d r : Int) :
     ssYear.run [a, b, c, d] = ssQuarter.run [a] + ssQuarter.run [b] + ssQuarter.run [c] + ssQuarter.run [d] ∧
     medicareYear.run [a, b, c, d] = medicareQuarter.run [a] + medicareQuarter.run [b] + medicareQuarter.run [c] + medicareQuarter.run [d] ∧
@@ -449,15 +458,18 @@ theorem paychecks_drift :
   omega
 
 /-- **n equal employees owe n times the tax only where the tax is rounded per person.**
-Law: Forms 941, 940 and RT-6 multiply the wages of all employees together; withholding is per employee (IRC 3102(a)).
-Says: for n employees with taxable wages t each, the employer's tax on the return differs from n times the tax on one employee by at most n half-cents plus half a cent, for Social Security, Medicare and FUTA.
-It is equal whenever the tax on one employee is a whole number of cents.
-Why: multiplying one employee's rounded tax by the headcount is the obvious shortcut, and the business layer took it. The next theorem shows that it is wrong. -/
+Law: Instructions for Form 941 (2026), lines 5a and 5c, and for Form 940 (2026), line 8: the rate is multiplied by the wages of all employees together. Withholding is per employee (IRC 3102(a)).
+Says: for n employees with taxable wages t each, the employer's tax on the return differs from n times the tax on one employee by at most n half-cents plus half a cent, for Social Security, Medicare and FUTA (at the
+basic rate of 0.6%). For each of these three, it is equal whenever the tax on one employee is a whole number of cents before rounding.
+Why: multiplying one employee's rounded tax by the headcount is the obvious shortcut, and the business layer took it. The next theorem shows that it is wrong. The equality was once stated and proved for Social Security alone while the text
+named no limit (research/theorem-checks/round-03.md).
+Limits: nothing is said about Florida's tax here. -/
 theorem equal_employees (n t : Int) (hn : 0 ≤ n) :
     (200000 * (ssQuarter.run [n * t] - n * ssQuarter.run [t]) ≤ 100000 * (n + 1) ∧ -(100000 * (n + 1)) ≤ 200000 * (ssQuarter.run [n * t] - n * ssQuarter.run [t])) ∧
     (200000 * (medicareQuarter.run [n * t] - n * medicareQuarter.run [t]) ≤ 100000 * (n + 1) ∧ -(100000 * (n + 1)) ≤ 200000 * (medicareQuarter.run [n * t] - n * medicareQuarter.run [t])) ∧
     (200000 * (futaYear.run [n * t, 0] - n * futaYear.run [t, 0]) ≤ 100000 * (n + 1) ∧ -(100000 * (n + 1)) ≤ 200000 * (futaYear.run [n * t, 0] - n * futaYear.run [t, 0])) ∧
-    ∀ k, t * 6200 = 100000 * k → ssQuarter.run [n * t] = n * ssQuarter.run [t] := by
+    (∀ k, t * 6200 = 100000 * k → ssQuarter.run [n * t] = n * ssQuarter.run [t]) ∧ (∀ k, t * 1450 = 100000 * k → medicareQuarter.run [n * t] = n * medicareQuarter.run [t]) ∧
+    (∀ k, t * 600 = 100000 * k → futaYear.run [n * t, 0] = n * futaYear.run [t, 0]) := by
   have key : ∀ r x y : Int, Nearest x (n * t * r) 100000 → Nearest y (t * r) 100000 → 200000 * (x - n * y) ≤ 100000 * (n + 1) ∧ -(100000 * (n + 1)) ≤ 200000 * (x - n * y) := by
     intro r x y h1 h2
     unfold Nearest at h1 h2
@@ -469,14 +481,15 @@ theorem equal_employees (n t : Int) (hn : 0 ≤ n) :
     rw [e1, e2] at u; rw [e2, e3] at w
     omega
   have c := employer_return_correct
-  refine ⟨key 6200 _ _ (c (n * t) 0).1 (c t 0).1, key 1450 _ _ (c (n * t) 0).2.1 (c t 0).2.1, key 600 _ _ (c (n * t) 0).2.2.2 (c t 0).2.2.2, fun k hk => ?_⟩
-  have h1 := (c t 0).1
-  have h2 := (c (n * t) 0).1
-  have e : n * t * 6200 = 100000 * (n * k) := by rw [Int.mul_assoc, hk, Int.mul_left_comm]
-  rw [e] at h2; rw [hk] at h1
-  unfold Nearest at h1 h2
-  have : ssQuarter.run [t] = k := by omega
-  rw [this]; omega
+  have whole : ∀ r x y k : Int, Nearest x (n * t * r) 100000 → Nearest y (t * r) 100000 → t * r = 100000 * k → x = n * y := by
+    intro r x y k h2 h1 hk
+    have e : n * t * r = 100000 * (n * k) := by rw [Int.mul_assoc, hk, Int.mul_left_comm]
+    rw [e] at h2; rw [hk] at h1
+    unfold Nearest at h1 h2
+    have : y = k := by omega
+    rw [this]; omega
+  exact ⟨key 6200 _ _ (c (n * t) 0).1 (c t 0).1, key 1450 _ _ (c (n * t) 0).2.1 (c t 0).2.1, key 600 _ _ (c (n * t) 0).2.2.2 (c t 0).2.2.2,
+    fun k => whole 6200 _ _ k (c (n * t) 0).1 (c t 0).1, fun k => whole 1450 _ _ k (c (n * t) 0).2.1 (c t 0).2.1, fun k => whole 600 _ _ k (c (n * t) 0).2.2.2 (c t 0).2.2.2⟩
 
 /-- **Nine employees do not always owe nine times the tax of one.**
 Law: line 8 of Form 940 and line 5a of Form 941 multiply the total for all employees.
@@ -486,17 +499,28 @@ theorem headcount_counterexample :
     futaYear.run [9 * 100090, 0] = 5405 ∧ 9 * futaYear.run [100090, 0] = 5409 ∧
     ssQuarter.run [9 * 100090] = 55850 ∧ 9 * ssQuarter.run [100090] = 55854 := by decide +kernel
 
-/-- **The yearly payment for not offering health coverage starts at 50 employees and is twelve monthly payments.**
-Law: IRC 4980H(a), (c)(1), (c)(2)(A), (c)(2)(D).
-Says: with n full-time employees in every month, nothing is due below 50; from 50 on it is twelve times the monthly payment, each month rounded to the cent.
-Why: the size test looks at last year and the payment at each month of this year. This states the simple case where both are the same.
-Limits: the amounts of 2026. -/
-theorem acaYear_correct (n : Int) :
-    (n < 50 → acaYear.run [n] = 0) ∧ (50 ≤ n → acaYear.run [n] = 12 * acaNoOffer.run [n, 0]) := by
-  have e : acaYear.run [n] = if (if 50 ≤ (n * 12 * 120 + 0) / (120 * 12) then (1 : Int) else 0) = 1 then acaNoOffer.run [n, 0] * 12 else 0 := rfl
-  rw [e]; constructor <;> intro h
-  · rw [ite_eq_right (t := (1 : Int)) (by omega)]; rfl
-  · rw [ite_eq_left (t := (1 : Int)) (by omega)]; exact Int.mul_comm _ _
+/-- **No health coverage payment without a certified employee, and none below an average of 50 last year.**
+Law: IRC 4980H(a): a payment for a month in which "at least one full-time employee of the applicable large employer has been certified to the employer ... as having enrolled" in a subsidized plan, times the employees "during such month";
+(c)(1) (a twelfth of the yearly amount); (c)(2)(A) ("an average of at least 50 full-time employees on business days during the preceding calendar year"); (c)(2)(D) (less 30).
+Says: with n full-time employees in each of m months with a certified employee and an average of a last year, the payment is zero if m is zero, zero if a is below 50, zero if n is at most 30, and otherwise m times the payment for one month,
+rounded to the cent. Fifty employees and no certified employee: nothing. The same employer with twelve such months: $66,800.04.
+Why: the first version asked for one headcount and charged twelve months. It took this year's payroll for last year's average and never asked whether anybody had a subsidized plan, so it charged $66,800.04 to an employer that owed nothing
+(review 005, finding 1).
+Limits: the amounts of 2026; the same number of full-time employees in each of the months; no transition or seasonal worker relief (IRC 4980H(c)(2)(B)). An employer that offers coverage which is too expensive or too thin can owe the other
+payment, AcaPaymentInadequateCoverage. -/
+theorem acaYear_correct (n a m : Int) :
+    acaYear.run [n, a, 0] = 0 ∧ (a < 50 → acaYear.run [n, a, m] = 0) ∧ (n ≤ 30 → acaYear.run [n, a, m] = 0) ∧ (50 ≤ a → acaYear.run [n, a, m] = m * acaNoOffer.run [n, 0]) ∧
+    acaYear.run [50, 50, 0] = 0 ∧ acaYear.run [50, 50, 12] = 6680004 := by
+  have e : ∀ m, acaYear.run [n, a, m] = if (if 50 ≤ (a * 12 * 120 + 0) / (120 * 12) then (1 : Int) else 0) = 1 then acaNoOffer.run [n, 0] * m else 0 := fun _ => rfl
+  have big : 50 ≤ a → ∀ m, acaYear.run [n, a, m] = acaNoOffer.run [n, 0] * m := fun h m => by rw [e, ite_eq_left (t := (1 : Int)) (by omega)]; rfl
+  have small : a < 50 → ∀ m, acaYear.run [n, a, m] = 0 := fun h m => by rw [e, ite_eq_right (t := (1 : Int)) (by omega)]; rfl
+  refine ⟨?_, fun h => small h m, fun h => ?_, fun h => by rw [big h, Int.mul_comm], by decide +kernel, by decide +kernel⟩
+  · by_cases h : a < 50
+    · exact small h 0
+    · rw [big (by omega), Int.mul_zero]
+  · by_cases k : a < 50
+    · exact small k m
+    · rw [big (by omega), (aca_correct n 0 0).2.1 h, Int.zero_mul]
 
 def payrollPeriodRules : List Rule :=
   [paidBefore, payOf, paydaysBefore, quarterWages, quarterSsWages, quarterRtWages, futaWages, ssQuarter, medicareQuarter, ssYear, medicareYear, rtQuarter, rtYear, futaYear,

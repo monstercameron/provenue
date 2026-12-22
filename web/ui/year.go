@@ -3,6 +3,7 @@ package ui
 import (
 	"context"
 	"slices"
+	"strconv"
 
 	"github.com/monstercameron/GoWebFrameWerks/h"
 	"github.com/monstercameron/GoWebFrameWerks/router"
@@ -24,7 +25,7 @@ type yearData struct {
 
 func loadYear(ctx context.Context, rc *router.Context) (yearData, error) {
 	d := yearData{}
-	d.In = tax.YearInput{Entity: tax.SoleProprietor, Place: tax.Elsewhere}
+	d.In = tax.YearInput{Year: tax.OnlyYear, Entity: tax.SoleProprietor, Place: tax.Elsewhere}
 	// Without the list of areas the page still works for a business that owns no property.
 	if areas, err := api.ListAreas.Call(ctx, api.Empty{}); err == nil {
 		d.Areas = areas.Areas
@@ -154,7 +155,10 @@ func reviewNode(ctx context.Context, f *yearForm, step *rx.Signal[int]) h.Node {
 
 // yearView is the answer for a whole year.
 func yearView(ctx context.Context, heading *h.ElRef, in tax.YearInput, out tax.Year) h.Node {
-	total := func(title string, amount tax.Money, text string) h.Node {
+	total := func(title string, amount tax.Money, estimate bool, text string) h.Node {
+		if estimate {
+			text = "An estimate. " + text
+		}
 		return h.Div(headline, h.H3(h3Style, h.T(title)), h.P(bigFigure, h.T(amount.String())), h.P(small, h.T(text)))
 	}
 	ownerText := "On the owner's own tax return, including tax on the owner's other income."
@@ -162,9 +166,9 @@ func yearView(ctx context.Context, heading *h.ElRef, in tax.YearInput, out tax.Y
 		ownerText = "Nothing: a C corporation pays its own income tax."
 	}
 	items := []h.Item{stackWide,
-		h.Section(stack, resultHeading(heading, "Taxes for 2026"),
-			h.Div(three, total("The business pays", out.Business, "A cost of the business."), total("The owner pays", out.Owner, ownerText),
-				total("Collected and passed on", out.Collected, "Money of customers and employees that the business holds for a short time and sends to the government.")),
+		h.Section(stack, resultHeading(heading, "Taxes for "+strconv.FormatInt(out.Year, 10)),
+			h.Div(three, total("The business pays", out.Business, false, "A cost of the business."), total("The owner pays", out.Owner, false, ownerText),
+				total("Collected and passed on", out.Collected, out.CollectedIsEstimate, "Money of customers and employees that the business holds for a short time and sends to the government.")),
 			totalsTable(ctx, out))}
 	for _, g := range governments {
 		items = append(items, governmentLines(ctx, g, out))
@@ -172,7 +176,7 @@ func yearView(ctx context.Context, heading *h.ElRef, in tax.YearInput, out tax.Y
 	items = append(items, h.Section(stackTight, h.H3(h2Style, h.T("From income to taxable income")), h.Div(narrowList, incomeNode(out.Income))),
 		h.Section(stack, h.H3(h2Style, h.T("When each return is due")),
 			h.P(small, h.T("These dates cover the taxes above. A date on a weekend or a legal holiday is already moved where the law allows it. The government can change a date, for example after a storm.")), calendarNode(out.Calendar)),
-		h.Section(stackTight, h.H3(h2Style, h.T("What we assumed")), assumptionsNode(out.Assumptions)))
+		h.Section(stackTight, h.H3(h2Style, h.T("What we assumed")), assumptionsNode(out.Assumptions)), openNode(out.Lines, out.OpenConditions))
 	return h.Div(items...)
 }
 
@@ -180,14 +184,15 @@ func yearView(ctx context.Context, heading *h.ElRef, in tax.YearInput, out tax.Y
 type totalsRow struct {
 	name                       string
 	business, owner, collected tax.Money
+	estimate                   bool
 }
 
 func totalsTable(ctx context.Context, out tax.Year) h.Node {
 	var rows []totalsRow
 	for _, t := range out.Totals {
-		rows = append(rows, totalsRow{govTitle(string(t.Government)), t.Business, t.Owner, t.Collected})
+		rows = append(rows, totalsRow{govTitle(string(t.Government)), t.Business, t.Owner, t.Collected, t.CollectedIsEstimate})
 	}
-	rows = append(rows, totalsRow{"All three together", out.Business, out.Owner, out.Collected})
+	rows = append(rows, totalsRow{"All three together", out.Business, out.Owner, out.Collected, out.CollectedIsEstimate})
 	amount := func(id, title string, get func(totalsRow) tax.Money) widgets.Column[totalsRow] {
 		return widgets.Column[totalsRow]{ID: id, Title: kit.Lit(title), Numeric: true, Value: func(r totalsRow) string { return get(r).String() }}
 	}
@@ -197,7 +202,15 @@ func totalsTable(ctx context.Context, out tax.Year) h.Node {
 			{ID: "government", Title: kit.Lit("Government"), RowHeader: true, Value: func(r totalsRow) string { return r.name }},
 			amount("business", "The business pays", func(r totalsRow) tax.Money { return r.business }),
 			amount("owner", "The owner pays", func(r totalsRow) tax.Money { return r.owner }),
-			amount("collected", "Collected and passed on", func(r totalsRow) tax.Money { return r.collected })}})
+			{ID: "collected", Title: kit.Lit("Collected and passed on"), Numeric: true, Value: func(r totalsRow) string { return orEstimate(r.collected, r.estimate) }}}})
+}
+
+// orEstimate is an amount, with a word behind it when it contains an estimate.
+func orEstimate(amount tax.Money, estimate bool) string {
+	if estimate {
+		return amount.String() + " (estimate)"
+	}
+	return amount.String()
 }
 
 func governmentLines(ctx context.Context, g tax.Government, out tax.Year) h.Node {
@@ -209,13 +222,14 @@ func governmentLines(ctx context.Context, g tax.Government, out tax.Year) h.Node
 	}
 	items := []h.Item{}
 	for _, part := range []struct {
-		title  string
-		amount tax.Money
-		who    []tax.Party
+		title    string
+		amount   tax.Money
+		estimate bool
+		who      []tax.Party
 	}{
-		{"The business pays", t.Business, []tax.Party{tax.Business}},
-		{"The owner pays", t.Owner, []tax.Party{tax.Owner}},
-		{"Collected and passed on", t.Collected, []tax.Party{tax.Customer, tax.Employee}},
+		{"The business pays", t.Business, false, []tax.Party{tax.Business}},
+		{"The owner pays", t.Owner, false, []tax.Party{tax.Owner}},
+		{"Collected and passed on", t.Collected, t.CollectedIsEstimate, []tax.Party{tax.Customer, tax.Employee}},
 	} {
 		ls := linesOf(out.Lines, func(l tax.Line) bool { return l.Government == g && slices.Contains(part.who, l.PaidBy) })
 		if len(ls) == 0 {
@@ -228,7 +242,7 @@ func governmentLines(ctx context.Context, g tax.Government, out tax.Year) h.Node
 				}
 				return ""
 			}),
-			h.Dl(ledger, ledgerItem("Together", part.amount.String(), true))))
+			h.Dl(ledger, ledgerItem("Together", orEstimate(part.amount, part.estimate), true))))
 	}
 	if len(items) == 0 {
 		items = append(items, h.P(para, h.T("Nothing is owed to this government.")))

@@ -88,7 +88,7 @@ inputs. Each record in `research/` states when a tax applies; a tax professional
 
 # The theorems
 
-522 headline theorems with notes, 266 supporting lemmas, 397 shipped rules.
+532 headline theorems with notes, 282 supporting lemmas, 397 shipped rules.
 
 ## The rule language and its two meanings
 
@@ -6177,11 +6177,12 @@ theorem employer_return_correct (t r : Int) :
     Nearest (futaYear.run [t, r]) (t * (6000 - (5400 - r))) 100000
 ```
 
-### A year is four quarterly returns, not one yearly product
+### For an employer that files Form 941, a year is four quarterly returns, not one yearly product
 
-- **Law:** 26 CFR 31.6011(a)-1 and s. 443.131(1), Fla. Stat.: a return for each calendar quarter.
-- **Says:** the yearly employer amounts are the four quarterly taxes added up, so they lie within two cents of the rate on the year's taxable wages.
+- **Law:** 26 CFR 31.6011(a)-1(a)(1) and s. 443.131(1), Fla. Stat.: a return for each calendar quarter; 26 CFR 31.6011(a)-1(a)(5)(i): employers "notified of their qualification for the Employers' Annual Federal Tax Program (Form 944) are required to file Form 944" once a year instead.
+- **Says:** the yearly employer amounts for Social Security, Medicare and Florida's reemployment tax are the four quarterly taxes added up. For Social Security the sum lies within two cents of 6.2% of the year's taxable wages.
 - **Why:** the four returns are the settled amounts. The year is their sum, and this bounds what the four roundings can add.
+- **Limits:** not for a Form 944 employer. It rounds once, so its tax can differ by up to two cents: on $1,000.25 a quarter the four returns give $248.08 and one yearly return $248.06. The two federal rules carry this as a condition, after a check of random theorems against the law found the first version, which said "a year is four quarterly returns" without exception, too wide (research/theorem-checks/round-02.md). The bound is stated for Social Security only.
 
 ```lean
 theorem employer_year (a b c d r : Int) :
@@ -6250,16 +6251,18 @@ theorem paychecks_drift :
 
 ### n equal employees owe n times the tax only where the tax is rounded per person
 
-- **Law:** Forms 941, 940 and RT-6 multiply the wages of all employees together; withholding is per employee (IRC 3102(a)).
-- **Says:** for n employees with taxable wages t each, the employer's tax on the return differs from n times the tax on one employee by at most n half-cents plus half a cent, for Social Security, Medicare and FUTA. It is equal whenever the tax on one employee is a whole number of cents.
-- **Why:** multiplying one employee's rounded tax by the headcount is the obvious shortcut, and the business layer took it. The next theorem shows that it is wrong.
+- **Law:** Instructions for Form 941 (2026), lines 5a and 5c, and for Form 940 (2026), line 8: the rate is multiplied by the wages of all employees together. Withholding is per employee (IRC 3102(a)).
+- **Says:** for n employees with taxable wages t each, the employer's tax on the return differs from n times the tax on one employee by at most n half-cents plus half a cent, for Social Security, Medicare and FUTA (at the basic rate of 0.6%). For each of these three, it is equal whenever the tax on one employee is a whole number of cents before rounding.
+- **Why:** multiplying one employee's rounded tax by the headcount is the obvious shortcut, and the business layer took it. The next theorem shows that it is wrong. The equality was once stated and proved for Social Security alone while the text named no limit (research/theorem-checks/round-03.md).
+- **Limits:** nothing is said about Florida's tax here.
 
 ```lean
 theorem equal_employees (n t : Int) (hn : 0 ≤ n) :
     (200000 * (ssQuarter.run [n * t] - n * ssQuarter.run [t]) ≤ 100000 * (n + 1) ∧ -(100000 * (n + 1)) ≤ 200000 * (ssQuarter.run [n * t] - n * ssQuarter.run [t])) ∧
     (200000 * (medicareQuarter.run [n * t] - n * medicareQuarter.run [t]) ≤ 100000 * (n + 1) ∧ -(100000 * (n + 1)) ≤ 200000 * (medicareQuarter.run [n * t] - n * medicareQuarter.run [t])) ∧
     (200000 * (futaYear.run [n * t, 0] - n * futaYear.run [t, 0]) ≤ 100000 * (n + 1) ∧ -(100000 * (n + 1)) ≤ 200000 * (futaYear.run [n * t, 0] - n * futaYear.run [t, 0])) ∧
-    ∀ k, t * 6200 = 100000 * k → ssQuarter.run [n * t] = n * ssQuarter.run [t]
+    (∀ k, t * 6200 = 100000 * k → ssQuarter.run [n * t] = n * ssQuarter.run [t]) ∧ (∀ k, t * 1450 = 100000 * k → medicareQuarter.run [n * t] = n * medicareQuarter.run [t]) ∧
+    (∀ k, t * 600 = 100000 * k → futaYear.run [n * t, 0] = n * futaYear.run [t, 0])
 ```
 
 ### Nine employees do not always owe nine times the tax of one
@@ -6274,16 +6277,17 @@ theorem headcount_counterexample :
     ssQuarter.run [9 * 100090] = 55850 ∧ 9 * ssQuarter.run [100090] = 55854
 ```
 
-### The yearly payment for not offering health coverage starts at 50 employees and is twelve monthly payments
+### No health coverage payment without a certified employee, and none below an average of 50 last year
 
-- **Law:** IRC 4980H(a), (c)(1), (c)(2)(A), (c)(2)(D).
-- **Says:** with n full-time employees in every month, nothing is due below 50; from 50 on it is twelve times the monthly payment, each month rounded to the cent.
-- **Why:** the size test looks at last year and the payment at each month of this year. This states the simple case where both are the same.
-- **Limits:** the amounts of 2026.
+- **Law:** IRC 4980H(a): a payment for a month in which "at least one full-time employee of the applicable large employer has been certified to the employer ... as having enrolled" in a subsidized plan, times the employees "during such month"; (c)(1) (a twelfth of the yearly amount); (c)(2)(A) ("an average of at least 50 full-time employees on business days during the preceding calendar year"); (c)(2)(D) (less 30).
+- **Says:** with n full-time employees in each of m months with a certified employee and an average of a last year, the payment is zero if m is zero, zero if a is below 50, zero if n is at most 30, and otherwise m times the payment for one month, rounded to the cent. Fifty employees and no certified employee: nothing. The same employer with twelve such months: $66,800.04.
+- **Why:** the first version asked for one headcount and charged twelve months. It took this year's payroll for last year's average and never asked whether anybody had a subsidized plan, so it charged $66,800.04 to an employer that owed nothing (review 005, finding 1).
+- **Limits:** the amounts of 2026; the same number of full-time employees in each of the months; no transition or seasonal worker relief (IRC 4980H(c)(2)(B)). An employer that offers coverage which is too expensive or too thin can owe the other payment, AcaPaymentInadequateCoverage.
 
 ```lean
-theorem acaYear_correct (n : Int) :
-    (n < 50 → acaYear.run [n] = 0) ∧ (50 ≤ n → acaYear.run [n] = 12 * acaNoOffer.run [n, 0])
+theorem acaYear_correct (n a m : Int) :
+    acaYear.run [n, a, 0] = 0 ∧ (a < 50 → acaYear.run [n, a, m] = 0) ∧ (n ≤ 30 → acaYear.run [n, a, m] = 0) ∧ (50 ≤ a → acaYear.run [n, a, m] = m * acaNoOffer.run [n, 0]) ∧
+    acaYear.run [50, 50, 0] = 0 ∧ acaYear.run [50, 50, 12] = 6680004
 ```
 
 Supporting lemmas: `paid_eval`, `pay_eval`, `before_eval`, `split_facts`, `paid_eq`, `pay_eq`, `paid_mono`, `paid_ends`, `sumTo_telescope`, `quarter_eval`, `quarterSs_eval`, `quarterRt_eval`, `paidBy_facts`, `taxable_adds_up`, `sumTo_drift`, `yearSs_eval`, `yearMedicare_eval`, `yearAdditional_eval`.
@@ -6341,15 +6345,25 @@ theorem zones_are_the_resort_cities :
     MiamiDade.placeInput.unit = "choice:Elsewhere in the county,Miami Beach,Bal Harbour,Surfside"
 ```
 
+### Every spelling of a place gets the room and food taxes of that place
+
+- **Law:** as above.
+- **Says:** for each of the 35 places and each of its spellings, the lookup has an entry with this spelling, and every entry with this spelling has the zone of the place.
+- **Why:** a planted fault that gave zone 0 to the one spelling "miami-beach" passed all proofs, and a room there was taxed as if it stood outside the city (review 005, planted faults).
+
+```lean
+theorem spellings_share_the_zone : ∀ p ∈ Places, ∀ l ∈ p.all, (∃ f ∈ Lookup, f.label = l) ∧ ∀ f ∈ Lookup, f.label = l → f.zone = p.zone
+```
+
 ### The lookup never guesses
 
 - **Law:** none.
-- **Says:** whenever the lookup gives a row of the property tax chart for a label, some place carries that label and has that row. For the labels "Miami", "Miami Beach" and "North Miami Beach", which have two rows each, and for "elsewhere" it gives none.
-- **Why:** the Go function returns an error where this table has no row.
+- **Says:** whenever the lookup gives a row of the property tax chart for a label, some place carries that label and has that row. For the labels "Miami", "Miami Beach" and "North Miami Beach", which have two rows each, and for "elsewhere" it gives none. A label with an official code always gives the row with this code.
+- **Why:** the Go function returns an error where this table has no row. The first version compared whole labels and refused "0201 Miami Beach", the code and name exactly as the county prints them (review 005, finding 5).
 
 ```lean
 theorem lookup_is_right : (∀ f ∈ Lookup, ∀ k, f.row = some k → ∃ p ∈ Places, f.label ∈ p.all ∧ k ∈ p.rows) ∧
-    (Lookup.filter fun f => f.row.isNone).map (·.label) = ["elsewhere", "Miami", "MIAMI", "Miami Beach", "MIAMI BEACH", "0201 Miami Beach", "miami-beach", "North Miami Beach", "NORTH MIAMI BEACH", "0701 North Miami Beach"]
+    (∀ f ∈ Lookup, ∀ a ∈ MiamiDade.areas.zipIdx, codeOf f.label = codeOf a.1 → f.row = some a.2) ∧ (Lookup.filter fun f => f.row.isNone).map (·.label) = ["elsewhere", "Miami", "MIAMI", "Miami Beach", "MIAMI BEACH", "miami-beach", "North Miami Beach", "NORTH MIAMI BEACH"]
 ```
 
 
@@ -6432,17 +6446,6 @@ theorem plans_consistent : ∀ p ∈ Plans,
     (p.names ++ p.rowInputs.map (·.name) ++ (Rules.map (lowerFirst ·.fn) ++ Params.map (·.name))).Nodup
 ```
 
-### An estimate is never added up into the tax of a longer period
-
-- **Law:** the settlement periods quoted in `Taxes.lean`.
-- **Says:** in every plan, whenever a step reads a value that is an estimate, the step covers the same period as that value and is itself marked as an estimate. So a chain from a paycheck estimate can never end in a yearly amount, and an amount that is not marked depends on settled amounts only.
-- **Why:** this is the defect that started the work: a yearly tax added up from rounded paychecks looked like a settled amount.
-
-```lean
-theorem no_estimate_added_up : ∀ p ∈ Plans, ∀ (k : Nat) (s : Step), p.steps[k]? = some s → ∀ i ∈ reads s.val.expr, ∀ m, (p.marks[i]?).getD none = some m → m.estimate = true →
-    m.per = s.per ∧ ∃ n, p.markOf k = some n ∧ n.estimate = true
-```
-
 ### Which amounts are estimates
 
 - **Law:** Forms 941, 940 and RT-6 for the employer's taxes on a paycheck; ss. 212.05 and 125.0104, Fla. Stat., for sales taxes, which are due on each sale.
@@ -6454,6 +6457,19 @@ theorem estimates_listed : Plans.map (fun p => (p.name, p.estimates)) =
     [("Paycheck", ["employerSocialSecurity", "employerMedicare", "futa", "reemployment", "employerTax", "employerCost"]), ("Sale", []), ("Closing", []), ("PropertyBill", []), ("PayrollYear", []),
      ("BusinessYear", ["goodsStateTax", "goodsCountyTax", "roomsStateTax", "roomsCountyTax", "roomTourist", "roomSports", "roomConvention", "roomMiamiBeach", "roomBalHarbour", "roomSurfside",
        "foodStateTax", "foodCountyTax", "foodHotel", "foodHomeless", "foodHomelessStart", "foodHomelessLater", "foodMiamiBeach", "foodBalHarbour", "foodSurfside", "floridaCollected", "countyCollected", "allCollected"]), ("EstimatedTax", []), ("FreelancerReturn", [])]
+```
+
+### Every plan adds up settled amounts only, and a plan that adds up paychecks fails this test
+
+- **Law:** the settlement periods quoted in `Taxes.lean`, among them the Instructions for Form 941 (a quarter) and Form 940 (a year).
+- **Says:** every plan passes the period check, which means two things. A total over rows (the employees of a year) is made of taxes for a period that a return settles, or of wages, never of estimates. And a step that reads an estimate covers the same period and is marked as an estimate itself. The plan `addsPaychecks`, which adds up the unemployment tax of single paychecks over rows into a year, fails the check and the first part. The plan `usesPaycheck`, which does the same inside its steps, fails the check and the second part.
+- **Why:** a yearly tax added up from rounded paychecks looked like a settled amount, and this defect started the work. An earlier theorem, `no_estimate_added_up`, had the second part alone. It was also true of `addsPaychecks`, because totals over rows are never marked as estimates, so it did not exclude the very mistake its note named (research/theorem-checks/round-04.md).
+- **Limits:** which period a rule covers and which one the law settles is stated in `Taxes`, with a quote for the second. The theorem relies on both.
+
+```lean
+theorem only_settled_amounts_add_up :
+    (∀ p ∈ Plans, p.periodsOk Taxes Measures = true ∧ AddsSettledOnly p) ∧
+    (addsPaychecks.periodsOk Taxes Measures = false ∧ ¬ AddsSettledOnly addsPaychecks) ∧ (usesPaycheck.periodsOk Taxes Measures = false ∧ ¬ AddsSettledOnly usesPaycheck)
 ```
 
 ### The checks reject the mistakes they were made for
@@ -6489,7 +6505,42 @@ theorem year_totals_cover_all_lines (ρ : Env) (rows : List Env) (out : Env) (h 
     yearPlan.get out "allBusiness" + yearPlan.get out "allOwner" + yearPlan.get out "allCollected" = addUp out (linesAt anyLine yearPlan.first yearPlan.steps)
 ```
 
-Supporting lemmas: `plans_checked`, `plain_congr`, `plainL_congr`, `applies_congr`, `value_congr`, `stepsScoped_get`, `run_parts`, `guard_holds`, `value_of`, `guard_of`, `addUp_split`, `linesAt_congr`.
+Supporting lemmas: `plans_checked`, `plain_congr`, `plainL_congr`, `applies_congr`, `value_congr`, `stepsScoped_get`, `run_parts`, `guard_holds`, `value_of`, `guard_of`, `rows_settled`, `steps_settled`, `futa_of_a_paycheck_is_open`, `addUp_split`, `linesAt_congr`.
+
+
+## Which taxes the law asks for, and when
+
+Source: [`proofs/TaxKernel/Business/Duties.lean`](TaxKernel/Business/Duties.lean)
+
+The theorems about totals say that a plan adds up the lines it has. They cannot say that a line is missing. This file holds, for every plan but two, a table of the taxes that must be there: the rule, the government, who pays, the facts
+that make the tax due and the amount it is computed on, each with its passage of the law. The tables were typed from the law and not derived from the plans, but by the same author, so they protect against a line that is lost or changed
+later and not against a tax that the author does not know. The sale has a table of its own (`lawful` in Cases.lean), and the return of a freelancer has the lines of the official forms (Freelancer.lean).
+
+### Every tax that the law puts on the stated facts has its line, and no line is there without them
+
+- **Law:** one passage for each row of the tables in Duties.lean, for example IRC 3111(a), s. 443.131(1), s. 201.02(1) and s. 212.0305(4)(b), Fla. Stat.
+- **Says:** take a paycheck, a property purchase, a property tax bill, a year of payroll, a year of a business or the estimated payments of a corporation, and any accepted input. For each row of the plan's table whose facts hold in the answer, the answer has a line with that rule, that government and that payer, computed on that value, and the amount in the answer is what the line's own expression gives. Conversely, each tax line that applies belongs to a row whose facts hold. The plan has as many tax lines as the table has rows.
+- **Why:** the totals only add up the lines that exist. A reviewer took one county tax out of the business year and changed nothing else: every theorem still held, and only one Go test noticed (review 005, mutation table). With the table, a line that is dropped, added, or given another payer or condition breaks this proof.
+- **Limits:** the tables name taxes that the project knows, and their author also wrote the plans. The hidden values they mention (for example "landOwned" and "taxedEquipment") are computed by the plan. The arguments after the first are the subject of the theorems about each plan in Cases.lean. The sale is covered by `sale_has_exactly_the_lawful_taxes`.
+
+```lean
+theorem duties_are_the_law : ∀ x ∈ Duties, ∀ (ρ : Env) (rows : List Env) (out : Env), x.1.run ρ rows = some out →
+    (∀ d ∈ x.2, (∀ c ∈ d.due, c.holds x.1 out) → ∃ k s, x.1.steps[k]? = some s ∧ d.isLine x.1 s ∧ s.applies out = true ∧ out.getD (x.1.first + k) 0 = eval out s.val.expr) ∧
+    (∀ s ∈ x.1.steps, s.shown.isTax = true → s.applies out = true → ∃ d ∈ x.2, d.isLine x.1 s ∧ ∀ c ∈ d.due, c.holds x.1 out) ∧
+    x.1.taxLines.length = x.2.length
+```
+
+### The comparison notices a missing line
+
+- **Law:** none; this is the planted error of review 005.
+- **Says:** the business year without the convention development tax does not fit its table.
+- **Why:** a comparison that accepts every plan would prove nothing.
+
+```lean
+theorem missing_line_is_noticed : fitsAll yearPlan yearDuties yearPlan.taxLines = true ∧ fitsAll withoutConventionTax yearDuties withoutConventionTax.taxLines = false
+```
+
+Supporting lemmas: `Fact.cond_holds`, `sameConds_eq`, `applies_named`, `asked_first`, `input_low`, `Duty.fits_line`, `fitsAll_get`.
 
 
 ## Plan by plan: the right taxes, for the right place, on the right amount
@@ -6528,26 +6579,42 @@ theorem deferral_example :
 
 ### On every sale exactly the taxes that the law puts there, and never another city's
 
-- **Law:** ss. 212.05, 212.054, 125.0104(3)(b) and (l), 212.0305(4)(b), 212.0306(1) and (2)(d), Fla. Stat.; the resort tax codes of Miami Beach, Bal Harbour and Surfside.
-- **Says:** for each of the 5 kinds of sale, 4 kinds of place, exempt or not, in a hotel or not, with or without alcohol, and for every price, age and revenue of the place, the rules that apply are the ones in the table `lawful`, in this order. The table is written from the statutes, next to this theorem.
-- **Why:** this choice was made by `switch` statements in Go. Now it is compared with an independent table in all 160 cases, for all amounts.
-- **Limits:** the homeless and domestic violence tax is listed as applying wherever alcohol is served outside hotels; the tests of revenue and opening date are inside its rule (`homelessSale_correct`), and the line is left out when the tax is zero.
+- **Law:** ss. 212.05, 212.054, 125.0104(3)(b) and (l), 212.0305(4)(b), 212.0306(1) and (2)(d), Fla. Stat.; the resort tax codes of Miami Beach, Bal Harbour (Village Code s. 18-29) and Surfside (Town Code s. 70-109(b)).
+- **Says:** for each of the 5 kinds of sale, 4 kinds of place, exempt or not, in a hotel or not, with or without alcohol, and for every price, age and revenue of the place and every answer to the questions, the rules that apply are the ones in the table `lawful`, in this order. A city's own tax is there exactly if the answer to its question is yes: the room is in a hotel, motel or apartment house, the food is sold in a restaurant, bar or nightclub of Miami Beach, or the place in Bal Harbour or Surfside needs a state licence. The table is written from the statutes, next to this theorem.
+- **Why:** this choice was made by `switch` statements in Go, and later by a plan that charged a city's tax without asking whether the place is one that the city taxes (review 005, finding 2). Now it is compared with an independent table in all 160 cases, for all amounts and answers.
+- **Limits:** the homeless and domestic violence tax is listed as applying wherever alcohol is served outside hotels; the tests of revenue and opening date are inside its rule (`homelessSale_correct`), and the line is left out when the tax is zero. Whether there is an answer at all is the subject of `sale_asks_first`.
 
 ```lean
-theorem sale_has_exactly_the_lawful_taxes (kind : Fin 5) (place : Fin 4) (exempt hotel alcohol : Bool) (price status last first veterans : Int) :
-    applied ([((kind : Nat) : Int), price, ((place : Nat) : Int), bit01 exempt, bit01 hotel, bit01 alcohol, status, last, first, veterans] ++ salePlan.start) salePlan.steps = lawful kind place exempt hotel alcohol
+theorem sale_has_exactly_the_lawful_taxes (kind : Fin 5) (place : Fin 4) (exempt hotel alcohol : Bool) (f : SaleFacts) (lodging restaurant licence : Int) :
+    applied (saleInputs (kind : Nat) (place : Nat) (bit01 exempt) (bit01 hotel) (bit01 alcohol) f lodging restaurant licence ++ salePlan.start) salePlan.steps =
+      lawful kind place exempt hotel alcohol (decide (lodging = 1)) (decide (restaurant = 1)) (decide (licence = 1))
 ```
 
 ### The tax on a sale is the sum computed by the independent composite rules
 
 - **Law:** as for the lines; s. 212.12(10), Fla. Stat., for one rounding of the sales tax on a receipt.
-- **Says:** for every accepted sale that is not exempt, the total tax is: on one item, MiamiDadeSalesTax for a single item; on a service, the same without the $5,000 limit; on a room, AllRoomTaxes for that place; on food, MiamiDadeSalesTax plus the hotel tax or the homeless tax of that place plus the city's own food tax; on a boat, MiamiDadeBoatTax. The total price is the price plus this tax.
+- **Says:** for every accepted sale that is not exempt, the total tax is: on one item, MiamiDadeSalesTax for a single item; on a service, the same without the $5,000 limit; on a room, AllRoomTaxes for that place; on food, MiamiDadeSalesTax plus the hotel tax or the homeless tax of that place plus the city's own food tax; on a boat, MiamiDadeBoatTax. Where the user has said that the city does not tax this kind of place, the city's tax is left out and nothing else changes. The total price is the price plus this tax.
 - **Why:** AllRoomTaxes was proved against the published total rates (13%, 14% and 11%) before plans existed. Agreement ties the list of lines to those totals.
 
 ```lean
-theorem sale_total_is_right (place : Fin 4) (hotel alcohol : Bool) (kind : Fin 5) (price status last first veterans : Int) (out : Env)
-    (h : salePlan.run [(kind : Nat), price, (place : Nat), 0, bit01 hotel, bit01 alcohol, status, last, first, veterans] [] = some out) :
-    salePlan.get out "tax" = saleTotal kind place hotel alcohol price status last first veterans ∧ salePlan.get out "total" = price + salePlan.get out "tax"
+theorem sale_total_is_right (place : Fin 4) (hotel alcohol : Bool) (kind : Fin 5) (f : SaleFacts) (l r c : Int) (out : Env)
+    (h : salePlan.run (saleInputs (kind : Nat) (place : Nat) 0 (bit01 hotel) (bit01 alcohol) f l r c) [] = some out) :
+    salePlan.get out "tax" = saleTotal kind place hotel alcohol (decide (l = 1)) (decide (r = 1)) (decide (c = 1)) f.price f.opened f.lastYear f.first45 f.veterans ∧
+    salePlan.get out "total" = f.price + salePlan.get out "tax"
+```
+
+### A sale gets no amount before the conditions of its taxes are answered
+
+- **Law:** each question quotes its passage, for example s. 212.03(4), Fla. Stat., for the longer lease.
+- **Says:** in every answer of the plan, whatever the inputs, take a question at the moment in which it matters (the table `saleAsks`: for a room, the questions about the guest, the stay and the rent; for goods, those about other rates and other counties; and so on). If a yes would put the sale outside the calculator, the answer was no. If the question decides whether a city's tax is due, it was yes or no. "Not stated" is never accepted.
+- **Why:** the conditions of a rule used to end at the page of that rule. A sale in Bal Harbour got the village's tax without a word about the licence, and a room its tourist taxes without asking about a student or a lease of a year (review 005, finding 2). Now the refusal is part of the plan, so neither the portal nor the API can leave it out.
+- **Limits:** the answers are taken as given. Conditions that nobody asks about are listed in `saleNotAsked` (Asked.lean).
+
+```lean
+theorem sale_asks_first (ρ : Env) (rows : List Env) (out : Env) (h : salePlan.run ρ rows = some out) :
+    saleAsks.map (·.1) = saleQuestions.map (·.id) ∧
+    ∀ q ∈ saleQuestions, ∀ a ∈ saleAsks, a.1 = q.id → (∀ c ∈ a.2, c.holds salePlan out) →
+      0 ≤ salePlan.get out q.id ∧ salePlan.get out q.id ≤ (if q.switches = true then 1 else 0)
 ```
 
 ### On an invoice, the $5,000 surtax limit counts for each item, and one rounding for the whole
@@ -6558,10 +6625,10 @@ theorem sale_total_is_right (place : Fin 4) (hotel alcohol : Bool) (kind : Fin 5
 - **Limits:** which things form one item (sold in bulk or as one working unit) is for the user to say.
 
 ```lean
-theorem surtax_limit_per_item (kind price place hotel alcohol status last first veterans : Int) (hk : kind ≤ 3) (h0 : 0 ≤ kind) (items : List (Int × Int)) (out : Env)
-    (h : salePlan.run [kind, price, place, 0, hotel, alcohol, status, last, first, veterans] (itemRows items) = some out) :
+theorem surtax_limit_per_item (kind place hotel alcohol l r c : Int) (f : SaleFacts) (hk : kind ≤ 3) (h0 : 0 ≤ kind) (items : List (Int × Int)) (out : Env)
+    (h : salePlan.run (saleInputs kind place 0 hotel alcohol f l r c) (itemRows items) = some out) :
     salePlan.get out "salesStateTax" + salePlan.get out "salesCountyTax" =
-      invoiceTax.run [price + (items.map fun i => i.1 * i.2).sum, (if kind = 0 then min price 500000 else price) + (items.map fun i => i.1 * min i.2 500000).sum]
+      invoiceTax.run [f.price + (items.map fun i => i.1 * i.2).sum, (if kind = 0 then min f.price 500000 else f.price) + (items.map fun i => i.1 * min i.2 500000).sum]
 ```
 
 ### A room or food tax without a place is refused, not guessed
@@ -6571,8 +6638,21 @@ theorem surtax_limit_per_item (kind price place hotel alcohol status last first 
 - **Why:** an unknown place used to count as "elsewhere in the county", which charges the tourist taxes and leaves out the city's.
 
 ```lean
-theorem place_must_be_stated (kind : Int) (hk : kind = 2 ∨ kind = 3) (price hotel alcohol status last first veterans : Int) :
-    salePlan.run [kind, price, 4, 0, hotel, alcohol, status, last, first, veterans] [] = none
+theorem place_must_be_stated (kind : Int) (hk : kind = 2 ∨ kind = 3) (hotel alcohol : Int) (f : SaleFacts) (l r c : Int) :
+    salePlan.run (saleInputs kind 4 0 hotel alcohol f l r c) [] = none
+```
+
+### The reviewer's dinner in Bal Harbour, and a room for a student
+
+- **Law:** Bal Harbour Village Code s. 18-29 (the resort tax at a place "required by law to be licensed"); s. 212.03(7)(a), Fla. Stat. (students).
+- **Says:** food for $100 in Bal Harbour costs $9.00 of tax at a place with a state licence, $7.00 at a place that needs none, and there is no amount while the question is open. A room for $100 in the City of Miami costs $13.00 after the four questions about the stay are answered with no; if the guest is a student, or if one question is open, there is no amount.
+- **Why:** these are the cases with which review 005 showed that the plan charged a tax without its condition. The amounts are the reviewer's.
+
+```lean
+theorem unlicensed_kitchen :
+    let food := fun (licence buyer : Int) => (salePlan.run (salePlan.given [("kind", 3), ("price", 10000), ("place", 2), ("stateLicence", licence), ("publicBuyer", buyer)]) []).map fun o => (salePlan.get o "foodBalHarbour", salePlan.get o "tax")
+    let room := fun (student lease : Int) => (salePlan.run (salePlan.given [("kind", 2), ("price", 10000), ("exemptGuest", student), ("longStay", lease)]) []).map fun o => salePlan.get o "tax"
+    food 1 0 = some (200, 900) ∧ food 0 0 = some (0, 700) ∧ food 2 0 = none ∧ food 1 2 = none ∧ room 0 0 = some 1300 ∧ room 1 0 = none ∧ room 0 2 = none
 ```
 
 ### Buying property: which taxes, and what they add up to
@@ -6583,26 +6663,52 @@ theorem place_must_be_stated (kind : Int) (hk : kind = 2 ∨ kind = 3) (price ho
 - **Limits:** every party to the documents can be made to pay the stamp taxes; the plan shows them as the buyer's. One note only: the limit of $2,450 counts for each document.
 
 ```lean
-theorem closing_total (price debt home foreign_ lives note : Int) (hh : home = 0 ∨ home = 1) (hf : foreign_ = 0 ∨ foreign_ = 1) (out : Env)
-    (h : closingPlan.run [price, debt, home, foreign_, lives, note] [] = some out) :
+theorem closing_total (price debt home foreign_ lives note a1 a2 a3 a4 a5 a6 a7 : Int) (hh : home = 0 ∨ home = 1) (hf : foreign_ = 0 ∨ foreign_ = 1) (out : Env)
+    (h : closingPlan.run [price, debt, home, foreign_, lives, note, a1, a2, a3, a4, a5, a6, a7] [] = some out) :
     closingPlan.get out "total" = MiamiDade.deedTotal.run [price, home] + Florida.mortgage.run [debt, 0] + Florida.intangible.run [debt, 0, debt, 0] + Florida.note.run [note] ∧
     closingPlan.get out "withheld" = if foreign_ = 1 then firpta.run [price, lives] else 0
 ```
 
-### The four parts of a property tax bill are for the same place, and match the total rate the county prints for it
+### A purchase gets no amount before the conditions of its taxes are answered
 
-- **Law:** Property Appraiser, 2026 Adopted Millage Rates; s. 192.042, Fla. Stat.
-- **Says:** for every value and each of the 38 rows, the bill's four lines are the school, county, city and regional taxes of that one row and of the same value; their total is PropertyTaxBill2026 for that row; and it lies within seven cents (half a cent per levy, at most 14 levies) of the value times the "Total Millage" printed in the row whose quoted source carries the same place name (`table_rows_name_their_place`).
-- **Why:** an example once combined one city's name with another city's millage. With one row for all four lines and the printed total as a check, that cannot happen inside the plan.
-- **Limits:** that the property lies in the place the user chose is not checked.
+- **Law:** each question quotes its passage, for example s. 201.02(9), Fla. Stat., for the winning bid.
+- **Says:** in every answer of the plan, the questions about the place, the price and exempt deeds were answered with no; so was the one about the land under a cooperative if the unit counts as a single-family home; so were the two about the loan if there is one, and the one about the note if there is one.
+- **Why:** as for a sale. A deed that names $10 as its price would otherwise get a tax on $10.
+- **Limits:** the answers are taken as given. The end of the county surtax on October 1, 2031 is not asked; the rates are those of 2026.
 
 ```lean
-theorem bill_is_for_one_place (value : Int) (area : Fin 38) (out : Env) (h : propertyPlan.run [value, (area.val : Int)] [] = some out) :
-    propertyPlan.get out "billSchools" = MiamiDade.chart26.schoolTax.run [value] ∧ propertyPlan.get out "billCounty" = MiamiDade.chart26.countyTax.run [value, area.val] ∧
-    propertyPlan.get out "billCity" = MiamiDade.chart26.cityTax.run [value, area.val] ∧ propertyPlan.get out "billRegional" = MiamiDade.chart26.regionalTax.run [value] ∧
-    propertyPlan.get out "total" = MiamiDade.chart26.bill.run [value, value, area.val] ∧
-    2 * (value * (MiamiDade.totals26[area.val]?.getD default).value) - 140000000 ≤ 20000000 * propertyPlan.get out "total" ∧
-    20000000 * propertyPlan.get out "total" ≤ 2 * (value * (MiamiDade.totals26[area.val]?.getD default).value) + 140000000
+theorem closing_asks_first (ρ : Env) (rows : List Env) (out : Env) (h : closingPlan.run ρ rows = some out) :
+    closingAsks.map (·.1) = closingQuestions.map (·.id) ∧
+    ∀ q ∈ closingQuestions, ∀ a ∈ closingAsks, a.1 = q.id → (∀ c ∈ a.2, c.holds closingPlan out) → closingPlan.get out q.id = 0
+```
+
+### The four parts of a property tax bill are for the same place, the schools' part on the schools' value and the rest on the other
+
+- **Law:** Property Appraiser, 2026 Adopted Millage Rates; s. 193.1555(2) and (3), Fla. Stat.: "For all levies other than school district levies" the assessed value of business property may rise by at most 10 percent a year, so the two taxable values can differ.
+- **Says:** for every accepted pair of values and each of the 38 rows, the schools' line is on the first value, and the county, city and regional lines are on the second value and in that one row. The total is PropertyTaxBill2026 for the two values and that row. If both values are equal, the total lies within seven cents (half a cent per levy, at most 14 levies) of the value times the "Total Millage" printed in the row whose quoted source carries the same place name (`table_rows_name_their_place`). Without a value for the schools there is no bill.
+- **Why:** an example once combined one city's name with another city's millage. With one row for all lines and the printed total as a check, that cannot happen inside the plan. The first version of this theorem had one value for all four lines, which is not the law: the reviewer's shop in the City of Miami ($300,000 for schools, $200,000 for the rest) could not be entered at all (review 005, finding 3).
+- **Limits:** that the property lies in the place the user chose is not checked. A few exemptions differ between city and county; the plan has one value for both.
+
+```lean
+theorem bill_is_for_one_place (schools value year : Int) (area : Fin 38) (out : Env) (h : propertyPlan.run [schools, value, (area.val : Int), year] [] = some out) :
+    (propertyPlan.get out "billSchools" = MiamiDade.chart26.schoolTax.run [schools] ∧ propertyPlan.get out "billCounty" = MiamiDade.chart26.countyTax.run [value, area.val] ∧
+     propertyPlan.get out "billCity" = MiamiDade.chart26.cityTax.run [value, area.val] ∧ propertyPlan.get out "billRegional" = MiamiDade.chart26.regionalTax.run [value]) ∧
+    propertyPlan.get out "total" = MiamiDade.chart26.bill.run [schools, value, area.val] ∧
+    (schools = value → 2 * (value * (MiamiDade.totals26[area.val]?.getD default).value) - 140000000 ≤ 20000000 * propertyPlan.get out "total" ∧
+      20000000 * propertyPlan.get out "total" ≤ 2 * (value * (MiamiDade.totals26[area.val]?.getD default).value) + 140000000) ∧
+    0 ≤ schools ∧ year = 2026
+```
+
+### The reviewer's shop: $300,000 for schools and $200,000 for everything else
+
+- **Law:** as above; the chart's row "0100 Miami".
+- **Says:** schools $1,986.90, county $1,142.54, city $1,472.32, regional districts $51.42, together $4,653.18. Without the schools' value, and for the year 2027, there is no bill.
+- **Why:** the four amounts were worked out by the reviewer from the printed chart and not by this program (research/reviews/005-business-layer.md, finding 3). With one value the plan gave $3,990.88 or $5,986.32.
+
+```lean
+theorem split_value_bill :
+    (propertyPlan.run [30000000, 20000000, 0, 2026] []).map (fun o => ["billSchools", "billCounty", "billCity", "billRegional", "total"].map (propertyPlan.get o)) = some [198690, 114254, 147232, 5142, 465318] ∧
+    propertyPlan.run [-1, 20000000, 0, 2026] [] = none ∧ propertyPlan.run [30000000, 20000000, 0, 2027] [] = none
 ```
 
 ### A year of payroll for one group: withholding is per employee, the employer's taxes are per return
@@ -6669,6 +6775,46 @@ theorem restaurant_year :
 
 ```lean
 theorem minimum_tax_is_asked (ρ : Env) (rows : List Env) (out : Env) (h : yearPlan.run ρ rows = some out) (hc : isCorporation out) : yearPlan.get out "minimumTaxGroup" = 0
+```
+
+### The payment for not offering health coverage is an amount only if its facts were stated
+
+- **Law:** IRC 4980H(a)(2) (at least one full-time employee "certified to the employer ... as having enrolled" in a subsidized plan), (c)(2)(A) (the average of the preceding year).
+- **Says:** in every answer for a business year, the payment is zero if coverage is offered, if the user stated no month with a certified employee or did not state the months, if last year's average was not stated or is below 50, or if the number of full-time employees was not stated. In every other case it is the number of months times the payment for one month.
+- **Why:** the plan used to charge $66,800.04 to an employer with 50 employees and nobody in a subsidized plan (review 005, finding 1). Here every way to an amount passes through the facts that the statute names. The answer says in a sentence what was not stated (`duties_are_the_law` lists when the line is there, and the plan's sentences say why it is not).
+
+```lean
+theorem coverage_payment_needs_facts (ρ : Env) (rows : List Env) (out : Env) (h : yearPlan.run ρ rows = some out) :
+    let get := yearPlan.get out
+    (get "offersCoverage" ≠ 0 ∨ get "subsidyMonths" ≤ 0 ∨ get "averageLastYear" < 50 ∨ get "fullTimeEmployees" < 0 → get "coveragePayment" = 0) ∧
+    (get "offersCoverage" = 0 → 1 ≤ get "subsidyMonths" → 50 ≤ get "averageLastYear" → 0 ≤ get "fullTimeEmployees" → get "coveragePayment" = get "subsidyMonths" * acaNoOffer.run [get "fullTimeEmployees", 0])
+```
+
+### Fifty employees and nobody in a subsidized plan: no payment, and the plan says what it was not told
+
+- **Law:** IRC 4980H(a), (c)(1), (c)(2)(A) and (D); Rev. Proc. 2025-26: $3,340 for 2026.
+- **Says:** for a corporation with 50 employees and no coverage, whose average last year was 50: with no month stated as 0 the payment is zero; with twelve months it is $66,800.04 (12 x a twelfth of $3,340 x 20, each month rounded to the cent); with the months not stated it is zero and the sentence about the months applies; with an average of 49 it is zero.
+- **Why:** the first and the last amount are the reviewer's (review 005, finding 1).
+
+```lean
+theorem coverage_example :
+    let year := fun (months average : Int) => yearPlan.run (yearPlan.given [("entity", 2), ("rate", 2700), ("subsidyMonths", months), ("averageLastYear", average), ("fullTimeEmployees", 50)]) [[50, 1000000, 4, 0, 0, 0, 0, 0, 0, 0, 0]]
+    let says := fun (o : Env) => (yearPlan.get o "coveragePayment", (yearPlan.stepOf "coverageMonths").applies o)
+    (year 0 50).map says = some (0, false) ∧ (year 12 50).map says = some (6680004, false) ∧ (year (-1) 50).map says = some (0, true) ∧ (year 12 49).map says = some (0, false)
+```
+
+### In a business year the schools' tax on land is computed on the schools' value
+
+- **Law:** s. 193.1555(2) and (3), Fla. Stat.
+- **Says:** in every answer with land of any value, the schools' line is PropertyTaxSchools2026 on the schools' taxable value, the county's, the city's and the regional line are on the other value and in the row of the property's area, and a value for the schools was stated.
+- **Why:** this is `bill_is_for_one_place` for the same four lines inside the business year, where an error also moves the income taxes: the reviewer's shop paid $662.30 too little property tax and $167.86 too much income tax.
+
+```lean
+theorem year_land_has_two_values (ρ : Env) (rows : List Env) (out : Env) (h : yearPlan.run ρ rows = some out) :
+    let get := yearPlan.get out
+    get "realProperty" + max 0 (get "realPropertySchools") ≠ 0 →
+      0 ≤ get "realPropertySchools" ∧ get "landSchools" = MiamiDade.chart26.schoolTax.run [get "realPropertySchools"] ∧ get "landCounty" = MiamiDade.chart26.countyTax.run [get "realProperty", get "area"] ∧
+      get "landCity" = MiamiDade.chart26.cityTax.run [get "realProperty", get "area"] ∧ get "landRegional" = MiamiDade.chart26.regionalTax.run [get "realProperty"]
 ```
 
 ### A restaurant that opens during the year owes the homeless and domestic violence tax from its first day
@@ -6754,7 +6900,7 @@ theorem estimates_example :
     estimatePlan.run [5971560, 29800000, 1000000, 1, 100000000] [] = none ∧ estimatePlan.run [0, 29800000, 1000000, 1, 29800000] [] = none ∧ estimatePlan.run [5971560, 29800000, 1000000, 0, 29800000] [] = none
 ```
 
-Supporting lemmas: `fin5`, `fin4`, `sale_cases`, `county_part`, `sale_sums`, `sale_lines`, `sale_composite`, `payroll_vals`, `payroll_lines`, `payroll_group`, `group_adds`, `addRow_twice`, `year_value`.
+Supporting lemmas: `fin5`, `fin4`, `sale_cases`, `county_part`, `sale_sums0`, `sale_sums1`, `sale_sums2`, `sale_sums3`, `sale_sums4`, `sale_sums`, `sale_lines`, `sale_composite`, `invoice_parts`, `payroll_vals`, `payroll_lines`, `payroll_group`, `group_adds`, `addRow_twice`, `year_value`.
 
 
 ## What is proved about the freelancer's return

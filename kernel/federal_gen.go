@@ -7112,6 +7112,9 @@ func medicareEmployerQuarter(wages int64) int64 {
 //   - quarter2: Social Security wages of all employees, April to June (cents)
 //   - quarter3: Social Security wages of all employees, July to September (cents)
 //   - quarter4: Social Security wages of all employees, October to December (cents)
+//
+// Applies only if:
+//   - You file Form 941 every quarter. The IRS has not told you in writing to file Form 944 once a year (26 CFR 31.6011(a)-1(a)(5)(i))
 func SocialSecurityEmployerYear(quarter1, quarter2, quarter3, quarter4 int64) (int64, error) {
 	if quarter1 < 0 || quarter1 > 1_000_000_000_000_000 {
 		return 0, &RangeError{"SocialSecurityEmployerYear", "quarter1", quarter1, 0, 1_000_000_000_000_000}
@@ -7142,6 +7145,9 @@ func socialSecurityEmployerYear(quarter1, quarter2, quarter3, quarter4 int64) in
 //   - quarter2: Medicare wages of all employees, April to June (cents)
 //   - quarter3: Medicare wages of all employees, July to September (cents)
 //   - quarter4: Medicare wages of all employees, October to December (cents)
+//
+// Applies only if:
+//   - You file Form 941 every quarter. The IRS has not told you in writing to file Form 944 once a year (26 CFR 31.6011(a)-1(a)(5)(i))
 func MedicareEmployerYear(quarter1, quarter2, quarter3, quarter4 int64) (int64, error) {
 	if quarter1 < 0 || quarter1 > 1_000_000_000_000_000 {
 		return 0, &RangeError{"MedicareEmployerYear", "quarter1", quarter1, 0, 1_000_000_000_000_000}
@@ -7320,24 +7326,33 @@ func yearIncomeTaxWithheld(annualWages, periods, status, box, otherIncome, deduc
 	return sum
 }
 
-// AcaPaymentNoCoverageYear computes twelve monthly payments for not offering health coverage, for an
-// employer with the same number of full-time employees in every month of 2025 and 2026; zero below 50
-// employees.
+// AcaPaymentNoCoverageYear computes the payment for 2026 of an employer that did not offer health
+// coverage: one monthly payment for each month in which a full-time employee was certified as having a
+// subsidized plan, for the same number of full-time employees in each of these months. Zero without
+// such a month, and zero if last year's average was below 50.
 //
 // Law: IRC 4980H(a), (c)(1), (c)(2)(D); Rev. Proc. 2025-26; Rev. Proc. 2026-22
 //
 // Arguments:
-//   - fullTime: Full-time employees, the same number in every month (whole number)
-func AcaPaymentNoCoverageYear(fullTime int64) (int64, error) {
+//   - fullTime: Full-time employees (30 hours a week or more) in each of these months (whole number)
+//   - averageLastYear: Average number of full-time employees last year, with part-time hours counted as full-time equivalents, rounded down (whole number)
+//   - months: Months of 2026 without an offer of coverage in which the Marketplace certified to the employer that a full-time employee had a subsidized plan (whole number)
+func AcaPaymentNoCoverageYear(fullTime, averageLastYear, months int64) (int64, error) {
 	if fullTime < 0 || fullTime > 5_000_000 {
 		return 0, &RangeError{"AcaPaymentNoCoverageYear", "fullTime", fullTime, 0, 5_000_000}
 	}
-	return acaPaymentNoCoverageYear(fullTime), nil
+	if averageLastYear < 0 || averageLastYear > 5_000_000 {
+		return 0, &RangeError{"AcaPaymentNoCoverageYear", "averageLastYear", averageLastYear, 0, 5_000_000}
+	}
+	if months < 0 || months > 12 {
+		return 0, &RangeError{"AcaPaymentNoCoverageYear", "months", months, 0, 12}
+	}
+	return acaPaymentNoCoverageYear(fullTime, averageLastYear, months), nil
 }
 
-func acaPaymentNoCoverageYear(fullTime int64) int64 {
-	if acaIsLargeEmployer(fullTime*12, 0) == 1 {
-		return acaPaymentNoCoverage(fullTime, 0) * 12
+func acaPaymentNoCoverageYear(fullTime, averageLastYear, months int64) int64 {
+	if acaIsLargeEmployer(averageLastYear*12, 0) == 1 {
+		return acaPaymentNoCoverage(fullTime, 0) * months
 	}
 	return 0
 }

@@ -1,7 +1,10 @@
 import TaxKernel.Print
 import TaxKernel.Library
 import TaxKernel.Scope
+import TaxKernel.Business.Questions
 import TaxKernel.Business.Correct
+import TaxKernel.Business.Duties
+import TaxKernel.Business.Asked
 import TaxKernel.Business.Cases
 import TaxKernel.Business.Places
 import TaxKernel.Business.Days

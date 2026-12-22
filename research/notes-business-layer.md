@@ -182,3 +182,163 @@ One rule goes the other way. Florida's estimated payment due on June 30 is due o
 - A corporation that may not rely on last year gets no estimated payments, only the reason.
 - Federal deposits through EFTPS must be started the evening before (Pub. 15, section 11). The calendar shows returns, not deposits, and does not say this.
 - Disaster extensions are not known.
+
+---
+
+# Third step, on the same day
+
+After review 005 (`research/reviews/005-business-layer.md`) and the first mutation row of `research/theorem-checks/round-02.md`. The step repairs findings 1, 3 and 5, and finding 2 for the sale and the property purchase. Finding 4 (demo) and
+finding 6 (questionnaire) belong to other people.
+
+## Amounts that changed
+
+| Case | Before | Now |
+|---|---|---|
+| Land in the City of Miami worth $300,000 for the schools and $200,000 for all other taxes, one year | could not be entered; $3,990.88 with the lower value, $5,986.32 with the higher | $4,653.18, the reviewer's amount |
+| Corporation with 50 employees, no health coverage offered, nothing said about subsidized plans | $66,800.04 in the total | no amount, and a sentence that names the missing fact |
+| The same, 12 months with a subsidized employee, average of 50 last year | $66,800.04 | $66,800.04 |
+| The same, average of 49 last year | $66,800.04 | $0 |
+| Meal for $100 in Bal Harbour, in a place without a state licence | $9.00 | a question first; with the answer "no", $7.00 |
+| Room for $200 in Miami Beach that is not in a hotel, motel, apartment or rooming house | $28.00 | a question first; with "no", $20.00 |
+| Room for $100 let to a full-time student | $13.00 | a question first; with "yes", no amount but the reason |
+| Business year 2027 | the amounts and dates of 2026 | refused |
+| `0201 Miami Beach` as the place of a property | refused, although the county's chart prints exactly this code | the bill of that row; `Miami Beach` alone is still refused, because two rows have that name |
+
+## Questions
+
+A rule has conditions: facts that it cannot see. They used to end at the page of the single rule. A plan that called the rule answered without them.
+
+`Questions.lean` now has 16 questions for the sale and 7 for the purchase. Each has the passage behind it. An answer is no, yes or not stated. There are two kinds.
+
+- **A yes puts the case outside the calculator** (a lease of more than six months, a token price in a deed). The plan then has no answer. The API and the portal show the reason.
+- **The answer switches one line** (a state licence in Bal Harbour or Surfside; a restaurant, bar or nightclub in Miami Beach; a hotel, motel or apartment house). Both answers are fine. "Not stated" is refused.
+
+A question is asked only when it matters. A jacket for $80 raises two, a machine for $7,000 four.
+
+What is proved, and what each part guards against:
+
+- `sale_asks_first`, `closing_asks_first`: whatever the inputs, an answer of the plan means that every question that mattered was answered in a way that allows it. When a question matters is written in a table of its own (`saleAsks`,
+  `closingAsks`), not read from the plan.
+- `sale_has_exactly_the_lawful_taxes`: now for every answer to the three switching questions too.
+- `Asked.lean` compares the conditions of all called rules with the questions, by their quotes. `make generate` stops when a rule gets a new condition that nobody asks about. An entry must be a question, an input, or an item in the short list
+  of conditions that are only shown, with a reason.
+
+Two questions join several conditions, because a person can answer them together ("Is the guest a student, a soldier or somebody who lives there?"). If the answer is yes, the reason does not say which of the parts was meant.
+
+## Lines that must be there
+
+The mutation test of round 2 removed a tax line from a plan and changed the totals with it. All theorems still held: they spoke about the lines that were there.
+
+`Duties.lean` is a second list, written from the law and without looking at the plan: which rule, for which government, borne by whom, on which amount, and when. `duties_are_the_law` compares it with six plans in both directions: every duty
+has its line under the same conditions, and no tax line is without a duty. The sale has had such a table since the first step (`lawful`, in `sale_has_exactly_the_lawful_taxes`). `missing_line_is_noticed` runs the check on a copy of the
+business year without the convention development tax and shows that it fails. That is the reviewer's mutation, as a theorem.
+
+The limit is the author. The same person wrote the plans and the list, on the same day. A tax that this person does not know is missing in both.
+
+## Year, totals, unknown members
+
+- `year` is part of `YearInput` and `PropertyBillInput` and of both answers. The plan refuses every year but 2026.
+- The totals of money collected carry the mark of an estimate when a line in them is one.
+- The four inputs of package `tax` refuse JSON with a member that they do not know. The framework of the server ignores such members, so the check is in `UnmarshalJSON`.
+- Go and JSON are equally strict: nobody gets a silent year or a silent school value. The demo states both.
+
+## Form 944
+
+`employer_year` said that a year is four quarterly returns, for every employer. A small employer that the IRS has told to file Form 944 files one return for the year. Its tax is rounded once, not four times. On $1,000.25 a quarter the four
+returns give $248.08 of Social Security and the one return $248.06. The theorem now says that it is about employers that file Form 941, the two federal rules have this as a condition, and the answers for a year name it as an assumption.
+Nobody is asked, because the difference is at most two cents.
+
+## Equal employees
+
+`equal_employees` said that n equal employees owe exactly n times the tax of one when that tax is a whole number of cents. It was proved for Social Security only, and it cited a Florida form that is not in it (round 3 of the theorem checks).
+It is true for Medicare and for FUTA at 0.6% too, so the statement was extended to these. The Florida citation is gone.
+
+## A theorem that excluded nothing
+
+`no_estimate_added_up` said that a step never reads an estimate of a shorter period. The defect that started this work was a total over rows, and the marks take totals over rows as settled. So the theorem was true of `addsPaychecks` too, the
+plan with exactly that defect (round 4 of the theorem checks). The protection was in the check `periodsOk`, which had no statement of its own. `only_settled_amounts_add_up` now says what the check means for rows and for steps, for every plan,
+and that the two planted plans fail it. The old theorem is its second part and no longer stands alone.
+
+## Form W-4
+
+A planted swap of "credits" and "other income" in `tax/payroll.go` had passed every test. `TestEachFieldOfFormW4` now sets each field alone, for one paycheck and for a year, against an amount worked out by hand from Pub. 15-T.
+
+## Every condition is asked, decided or open
+
+Review 007 (finding 4) showed that a rule can get a condition after a plan was written, and the plan does not notice. `Asked.lean` now sorts the conditions of all rules that the plans call, also through other rules and through steps that are not
+shown:
+
+- **asked**: a question of the sale or the purchase, listed above. A boat for $10,000 used to give $650.00 at once. Now the sale asks where the boat is delivered or, for a boat with a trailer, registered (`elsewhere`), whether it leaves Florida
+  (`boatLeaves`) and about the trailer (`trailer`);
+- **decided**: an input or a sentence of the answer settles it, table 1;
+- **open**: everything else, table 2. An open condition is part of the answer (`openConditions` in Go and JSON, "What we did not check" in the portal), next to the taxes that rest on it. A new condition of a rule lands here by itself. For the
+  sale and the purchase it stops `make generate` instead, until somebody writes a question or a reason.
+
+The return of a freelancer has its own list and is not part of this.
+
+Table 1, decided:
+
+| Plan | Passage | Decided by |
+|---|---|---|
+| Sale | "when sold at retail in this state" | input exempt |
+| Sale | "licensed by the state to sell alcoholic beverages for consumption on the premises, except for hotels and motel…" | inputs servesAlcohol, inHotel, veterans and place |
+| Sale | "for 45 days commencing with its first day of business" | input opened |
+| Sale | "less than 45 days as of the end of its first calendar year is exempt" | input opened |
+| Sale | "the establishment must cease or begin collection of the tax effective the following February 1, in accordance …" | the text of input revenueLastYear |
+| Sale | "restaurants, coffee shops, snack bars, wet bars, night clubs, banquet halls, catering or room services" | input inHotel |
+| Closing | "made, executed, delivered, sold, transferred, or assigned in the state" | the text of input unsecuredNote |
+| Closing | "mortgage, deed of trust, or other lien upon real property situated in this state." | input mortgage and question elsewhere |
+| PropertyBill | "against all appropriately located property" | input area |
+| EstimatedTax | "Clause (ii) shall not apply if the preceding taxable year was not a taxable year of 12 months, or the corporat…" | input lastYearCounts and the refusal of a year without tax |
+| EstimatedTax | "clause (ii) of paragraph (1)(B) shall not apply in the case of a large corporation." | the input about large corporations |
+| EstimatedTax | "on the basis of the facts shown on the return for, and the law applicable to, the preceding taxable year" | input lastYearCounts |
+| BusinessYear | "against all appropriately located property" | input area |
+| BusinessYear | "taxpayers doing business within and without this state" | input multiState and the sentence onlyFlorida |
+| BusinessYear | "conducting business, earning or receiving income in this state, or being a resident or citizen of this state." | input entity; the plan is for a business in Miami-Dade County |
+| BusinessYear | "the greater of the tax determined under subsection (2)" | input minimumTaxGroup |
+| BusinessYear | "Employers notified of their qualification for the Employers' Annual Federal Tax Program (Form 944) are require…" | the sentence quarterlyForms |
+| BusinessYear | "licensed by the state to sell alcoholic beverages for consumption on the premises, except for hotels and motel…" | inputs servesAlcohol, inHotel, veterans and place |
+| BusinessYear | "for 45 days commencing with its first day of business" | input opened |
+| BusinessYear | "less than 45 days as of the end of its first calendar year is exempt" | input opened |
+| BusinessYear | "the establishment must cease or begin collection of the tax effective the following February 1, in accordance …" | the sentence oneStatus |
+| BusinessYear | "restaurants, coffee shops, snack bars, wet bars, night clubs, banquet halls, catering or room services" | input inHotel |
+
+Table 2, open:
+
+| Plan | Condition | Passage | Lines |
+|---|---|---|---|
+| Paycheck | The employer must pay Florida reemployment tax, for example after paying wages of $1,500 in a quarter or having an employee in 20 weeks of a year | Department of Revenue, Reemployment Tax; s. 443.1215, Fla. Stat. (2026) | `FloridaReemploymentTax` |
+| Paycheck | The employer pays contributions and has not chosen to reimburse the state for benefits, as some nonprofit and public employers do | s. 443.036(39), Fla. Stat. (2026) | `FloridaReemploymentTax` |
+| Sale | I am using exact rent for the tourist tax. Treating major fractions as whole dollars can change the result by a cent | s. 125.0104(3)(c), Fla. Stat. | `TouristDevelopmentTax` |
+| Sale | I need the tax on the whole rental. Any installments will carry proportionate shares of that tax | Surfside Town Code s. 70-109(c) | `SurfsideResortTaxRooms` |
+| Sale | I included takeout alcohol under the wording of the tax levy | Surfside Town Code s. 70-109(b) | `SurfsideResortTaxFood` |
+| Closing | This transfer predates the October 1, 2031 surtax repeal | s. 125.0167, Fla. Stat. | `MiamiDadeDeedSurtax` |
+| PayrollYear | You file Form 941 every quarter. The IRS has not told you in writing to file Form 944 once a year | 26 CFR 31.6011(a)-1(a)(5)(i) | `SocialSecurityEmployerYear`, `MedicareEmployerYear` |
+| BusinessYear | The state taxes this sale at its general rate of 6%: it is not electricity, a new mobile home or the use of a coin-operated amusement machine | s. 212.05(1)(e)1.c., (h), (n), Fla. Stat. (2026) | `MiamiDadeSalesTaxInvoiceCountyPart` |
+| BusinessYear | The guest is not a full-time college student or on active duty in the military | s. 212.03(7)(a), Fla. Stat. (2026) | `TouristDevelopmentTax`, `ProfessionalSportsTax`, `ConventionDevelopmentTax` |
+| BusinessYear | The building mainly serves guests who stay for a short time, and is not meant as a permanent home for its tenants | s. 212.03(7)(a), (c), Fla. Stat. (2026) | `TouristDevelopmentTax`, `ProfessionalSportsTax`, `ConventionDevelopmentTax` |
+| BusinessYear | The guest has no written lease for more than 6 months and has not already lived there, and paid the tax, for 6 months | s. 212.03(4), Fla. Stat. (2026) | `TouristDevelopmentTax`, `ProfessionalSportsTax`, `ConventionDevelopmentTax` |
+| BusinessYear | For timeshares I included taxable licenses and rentals and excluded estate purchases and exempt owner stays | s. 125.0104(3), Fla. Stat. | `TouristDevelopmentTax`, `ProfessionalSportsTax` |
+| BusinessYear | Rent includes mandatory fees and deposits guaranteeing or paying for occupancy. I excluded unused refundable security deposits | Fla. Admin. Code 12A-1.061 | `TouristDevelopmentTax`, `ProfessionalSportsTax`, `ConventionDevelopmentTax` |
+| BusinessYear | I excluded exempt migrant camps, housing authorities and other exempt stays. For changing room blocks I exempted only the minimum number continuously rented for the required term | Fla. Admin. Code 12A-1.061(2)(a), (16)(b)1.a. | `TouristDevelopmentTax`, `ProfessionalSportsTax`, `ConventionDevelopmentTax` |
+| BusinessYear | I am using exact rent for the tourist tax. Treating major fractions as whole dollars can change the result by a cent | s. 125.0104(3)(c), Fla. Stat. | `TouristDevelopmentTax` |
+| BusinessYear | For timeshares I included taxable licenses and rentals and excluded estate purchases and exempt owner stays | s. 212.0305(3), Fla. Stat. | `ConventionDevelopmentTax` |
+| BusinessYear | No government, nonprofit, permanent residence, long lease, hospital, school lunch or section 212.03 exemption applies | Miami Beach resort tax guide (2024) | `MiamiBeachResortTaxRooms`, `MiamiBeachResortTaxFood` |
+| BusinessYear | This is a Miami Beach hotel, motel, rooming house or apartment house | Miami Beach, File/Pay Resort Tax | `MiamiBeachResortTaxRooms` |
+| BusinessYear | No government, nonprofit, long lease or other item 4 exemption applies apart from the minimum tested here | Bal Harbour resort tax packet (2023) | `BalHarbourResortTaxRooms`, `BalHarbourResortTaxFood` |
+| BusinessYear | The accommodation is in a Bal Harbour hotel, motel or apartment house | Bal Harbour resort tax packet (2023) | `BalHarbourResortTaxRooms` |
+| BusinessYear | No government, nonprofit, long lease or other section 70-110 exemption applies apart from the minimum tested here | Surfside Town Code s. 70-110 | `SurfsideResortTaxRooms`, `SurfsideResortTaxFood` |
+| BusinessYear | I need the tax on the whole rental. Any installments will carry proportionate shares of that tax | Surfside Town Code s. 70-109(c) | `SurfsideResortTaxRooms` |
+| BusinessYear | The room is in a Surfside hotel, motel or apartment house | Surfside Town Code s. 70-109(b) | `SurfsideResortTaxRooms` |
+| BusinessYear | The food or drink is not alcohol sold by the package to be drunk elsewhere | s. 212.0306(1)(b), Fla. Stat. (2026) | `HomelessTaxOnSale` |
+| BusinessYear | The sale took place in a Miami Beach restaurant, bar or nightclub | Miami Beach, File/Pay Resort Tax | `MiamiBeachResortTaxFood` |
+| BusinessYear | The law requires this place of business to have a license from the Florida Department of Business and Professional Regulation | Bal Harbour Village Code s. 18-29; Village schedule of fees, fiscal year 2027 | `BalHarbourResortTaxFood` |
+| BusinessYear | I excluded off-premises alcohol and qualifying scheduled home meal deliveries under $10 | Bal Harbour resort tax packet (2023) | `BalHarbourResortTaxFood` |
+| BusinessYear | This Surfside restaurant or retail outlet must have a state restaurant or beverage license | Surfside Town Code s. 70-109(b) | `SurfsideResortTaxFood` |
+| BusinessYear | I included takeout alcohol under the wording of the tax levy | Surfside Town Code s. 70-109(b) | `SurfsideResortTaxFood` |
+| BusinessYear | The corporation is not an insurer or transport company and has no approval for a sales-only fraction or another special method | ss. 220.15(1), 220.151 to 220.153, Fla. Stat. (2026) | `FloridaCorporateIncomeTax`, `FederalCorporateTaxAfterFlorida` |
+| EstimatedTax | The corporation does business, has income or is organized in Florida, and is taxed as a corporation | s. 220.11(1), Fla. Stat. (2026) | `FloridaInstallmentFromLastYear` |
+| EstimatedTax | The corporation does not owe the federal alternative minimum tax, for which Florida has its own calculation | s. 220.11(4), Fla. Stat. (2026) | `FloridaInstallmentFromLastYear` |
+
+Most of the open ones are in the business year. It asks for the year's *taxable* sales, so the user has already left out exempt guests and customers, or has not thought of them. To ask all questions of a sale for a whole year of sales would not
+help: some sales have the answer yes and some no. The city's own taxes are different. Whether the place is one that the city taxes has one answer for the year, and it should become an input of the year.

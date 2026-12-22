@@ -2,6 +2,7 @@ package ui
 
 import (
 	"context"
+	"math"
 	"slices"
 	"strconv"
 	"strings"
@@ -54,14 +55,17 @@ type yearForm struct {
 	nextTeam  int
 	rate      *numField
 	coverage  *rx.Signal[bool]
+	// These three decide the payment for not offering coverage. Empty means "not stated", and then the answer says that the payment is left out.
+	subsidyMonths, averageLastYear, fullTime *numField
 
 	goods, rooms, food *numField
 	place              *rx.Signal[string]
 	inHotel, alcohol   *rx.Signal[bool]
 	open               *openFields
 
-	area                *choiceField
-	property, equipment *numField
+	area *choiceField
+	// property is the taxable value for all taxes but the schools' and schoolValue the one for the schools.
+	property, schoolValue, equipment *numField
 
 	ownerStatus              *choiceField
 	ownerIncome, ownerSalary *numField
@@ -76,10 +80,11 @@ func newYearForm(in tax.YearInput, areas []string) *yearForm {
 		largeGroup: newChoiceField([]string{"No", "Yes"}, int64(slices.Index(groupAnswers, in.MinimumTaxGroup))),
 		revenue:    moneyField(int64(in.Revenue)), expenses: moneyField(int64(in.Expenses)), multiState: rx.New(in.MultiState != nil),
 		hasPeople: rx.New(len(in.Payroll) > 0), teams: rx.NewEqual[[]*team](nil, nil), rate: reemploymentField(newEmployerRate), coverage: rx.New(in.OffersCoverage),
+		subsidyMonths: newOptionalField(unitCount, in.SubsidyMonths, 12), averageLastYear: newOptionalField(unitCount, in.AverageLastYear, 5_000_000), fullTime: newOptionalField(unitCount, in.FullTimeEmployees, 5_000_000),
 		goods: moneyField(int64(in.TaxableGoods)), rooms: moneyField(int64(in.RoomSales)), food: moneyField(int64(in.FoodSales)),
 		place: rx.New(string(in.Place)), inHotel: rx.New(in.InHotel), alcohol: rx.New(in.ServesAlcohol),
 		open: newOpenFields([]tax.Opened{tax.OpenBefore, tax.OpenNew}, []string{"Since last year or longer", "It opened this year"}, in.Opened, in.RevenueLastYear, in.First45Days, in.First45DaysFood, in.Veterans),
-		area: newChoiceField(areaLabels(areas), int64(slices.Index(areas, in.Area))), property: moneyField(int64(in.RealProperty)), equipment: moneyField(int64(in.Equipment)),
+		area: newChoiceField(areaLabels(areas), int64(slices.Index(areas, in.Area))), property: moneyField(int64(in.RealProperty)), schoolValue: newOptionalField(unitMoney, (*int64)(in.RealPropertySchools), math.MaxInt64), equipment: moneyField(int64(in.Equipment)),
 		ownerStatus: newChoiceField(ownerStatuses, in.OwnerStatus), ownerIncome: moneyField(int64(in.OwnerOtherIncome)), ownerSalary: moneyField(int64(in.OwnerWages))}
 	var m tax.Factors
 	if in.MultiState != nil {
@@ -174,6 +179,9 @@ func (f *yearForm) fields(step int) []*numField {
 		for _, t := range f.teams.Peek() {
 			fs = append(fs, t.people, t.wages, t.deferral, t.earlier)
 		}
+		if !f.coverage.Peek() {
+			fs = append(fs, f.averageLastYear, f.subsidyMonths, f.fullTime)
+		}
 		return append(fs, f.rate)
 	case stepSales:
 		fs := []*numField{f.goods, f.rooms, f.food}
@@ -182,6 +190,9 @@ func (f *yearForm) fields(step int) []*numField {
 		}
 		return fs
 	case stepProperty:
+		if f.property.value() != 0 {
+			return []*numField{f.property, f.schoolValue, f.equipment}
+		}
 		return []*numField{f.property, f.equipment}
 	case stepOwner:
 		if f.entity.Peek() != string(tax.CCorporation) {
@@ -196,6 +207,10 @@ func (f *yearForm) valid(step int) bool {
 	ok := readAll(f.fields(step)...)
 	switch {
 	case step == stepProperty && f.asksArea():
+		if f.property.value() != 0 && f.schoolValue.stated() == nil {
+			f.schoolValue.problem.Set("Enter the value for school taxes. If the notice shows the same value for all taxes, enter it again.")
+			ok = false
+		}
 		return f.area.read() && ok
 	case step == stepBusiness && f.entity.Peek() == string(tax.CCorporation):
 		return f.largeGroup.read() && ok
@@ -221,9 +236,12 @@ func (f *yearForm) asksAge() bool {
 // input turns the answers into the question for the service. Answers to hidden questions are left out.
 func (f *yearForm) input() tax.YearInput {
 	money := func(n *numField) tax.Money { return tax.Money(n.value()) }
-	in := tax.YearInput{Entity: tax.Entity(f.entity.Peek()), Revenue: money(f.revenue), Expenses: money(f.expenses),
+	in := tax.YearInput{Year: tax.OnlyYear, Entity: tax.Entity(f.entity.Peek()), Revenue: money(f.revenue), Expenses: money(f.expenses),
 		TaxableGoods: money(f.goods), RoomSales: money(f.rooms), FoodSales: money(f.food), Place: tax.Place(f.place.Peek()),
 		RealProperty: money(f.property), Equipment: money(f.equipment)}
+	if in.RealProperty != 0 {
+		in.RealPropertySchools = (*tax.Money)(f.schoolValue.stated())
+	}
 	if f.asksArea() {
 		in.Area = f.areas[f.area.value()]
 	}
@@ -234,6 +252,9 @@ func (f *yearForm) input() tax.YearInput {
 	}
 	if f.hasPeople.Peek() {
 		in.OffersCoverage = f.coverage.Peek()
+		if !in.OffersCoverage {
+			in.AverageLastYear, in.SubsidyMonths, in.FullTimeEmployees = f.averageLastYear.stated(), f.subsidyMonths.stated(), f.fullTime.stated()
+		}
 		for _, t := range f.teams.Peek() {
 			in.Payroll = append(in.Payroll, tax.PayrollYearInput{Employees: t.people.value(), AnnualWages: money(t.wages), Frequency: paydayCount(t.payday.Peek()),
 				W4: tax.W4{Status: tax.WithholdingStatus(t.status.value())}, Deferral: money(t.deferral), PredecessorWages: money(t.earlier), ReemploymentRate: f.rate.value()})
@@ -308,8 +329,18 @@ func (f *yearForm) peopleStep(ctx context.Context) h.Node {
 					f.addTeam(tax.PayrollYearInput{Employees: 1, Frequency: tax.Biweekly})
 				}})),
 				f.rate.node(ctx, "Your Florida reemployment tax rate", reemploymentHelp),
-				check(ctx, "We offer affordable health coverage to our full-time employees", "Employers with 50 or more full-time employees can owe a payment if they do not.", f.coverage))
+				check(ctx, "We offer health coverage to at least 95% of our full-time employees", "Employers with 50 or more full-time employees can owe a payment if they do not.", f.coverage),
+				h.If(func(t *rx.Track) bool { return !f.coverage.Get(t) }, f.coverageNode))
 		}))
+}
+
+// coverageNode asks for the facts behind the payment for not offering health coverage.
+func (f *yearForm) coverageNode(ctx context.Context) h.Node {
+	return h.Div(formStyle,
+		h.P(small, h.T("Leave a field empty if you do not know the number. The answer then says that this payment is not included.")),
+		f.averageLastYear.node(ctx, "Average number of full-time employees last year", "Full-time is 30 hours a week or more. Count part-time hours as full-time employees too: 120 hours a month are one. A new business enters what it expects for this year."),
+		f.subsidyMonths.node(ctx, "Months with a subsidized plan", "In how many months of 2026 did a full-time employee have a subsidized plan from the health insurance Marketplace? You get a notice about it. Enter zero if there was none."),
+		f.fullTime.node(ctx, "Full-time employees in each of these months", "Only people who work 30 hours a week or more."))
 }
 
 func (f *yearForm) teamNode(ctx context.Context, t *team) h.Node {
@@ -356,7 +387,10 @@ func (f *yearForm) propertyStep(ctx context.Context) h.Node {
 		area = f.area.node(ctx, "Where is the property?", "Tax rates differ between cities. Areas outside any city are called unincorporated. The number is the code printed on the tax bill.")
 	}
 	return h.Div(formStyle,
-		f.property.node(ctx, "Taxable value of land and buildings the business owns", "It is on the yearly notice from the Property Appraiser, the county office that values property. Enter zero if you rent."),
+		f.property.node(ctx, "Taxable value of land and buildings the business owns", "It is on the yearly notice from the Property Appraiser, the county office that values property. Take the value for the county, the city and the other taxes that are not for schools. Enter zero if you rent."),
+		h.If(typed(f.property), func(ctx context.Context) h.Node {
+			return f.schoolValue.node(ctx, "Taxable value for school taxes", "The notice shows it apart. It is often higher, because the limit of 10% on yearly increases does not count for school taxes.")
+		}),
 		f.equipment.node(ctx, "Value of furniture, machines and tools", "What they are worth now, not what you paid. Do not count goods you hold for sale."),
 		h.If(either(typed(f.property), typed(f.equipment)), func(context.Context) h.Node { return area }))
 }
@@ -391,6 +425,16 @@ func (f *yearForm) answers() []reviewPart {
 		people.rows = [][2]string{{"Employees", "None"}}
 	} else {
 		people.rows = append(people.rows, [2]string{"Reemployment tax rate", units["rate"].format(f.rate.value())}, [2]string{"Offers health coverage", yes(in.OffersCoverage)})
+		if !in.OffersCoverage {
+			count := func(v *int64) string {
+				if v == nil {
+					return "Not stated"
+				}
+				return unitCount.format(*v)
+			}
+			people.rows = append(people.rows, [2]string{"Full-time employees last year", count(in.AverageLastYear)}, [2]string{"Months with a subsidized plan", count(in.SubsidyMonths)},
+				[2]string{"Full-time employees in these months", count(in.FullTimeEmployees)})
+		}
 	}
 	sales := reviewPart{step: stepSales, title: "Taxable sales", rows: [][2]string{{"Goods and services", in.TaxableGoods.String()}, {"Rooms", in.RoomSales.String()}, {"Food and drinks", in.FoodSales.String()}}}
 	if in.RoomSales != 0 || in.FoodSales != 0 {
@@ -402,6 +446,9 @@ func (f *yearForm) answers() []reviewPart {
 		}
 	}
 	property := reviewPart{step: stepProperty, title: "Property", rows: [][2]string{{"Land and buildings", in.RealProperty.String()}, {"Equipment", in.Equipment.String()}}}
+	if v := in.RealPropertySchools; v != nil {
+		property.rows = slices.Insert(property.rows, 1, [2]string{"The same for school taxes", v.String()})
+	}
 	if in.RealProperty != 0 || in.Equipment != 0 {
 		property.rows = append(property.rows, [2]string{"Area", f.area.label()})
 	}

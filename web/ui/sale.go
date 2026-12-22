@@ -21,15 +21,23 @@ func places() []kit.Option {
 
 const placeHelp = "These three places have their own taxes on rooms and on food and drink."
 
-type saleResult = loaded[tax.SaleInput, tax.Sale]
+// asked is what a page starts with whose procedure asks questions.
+type asked[In, Out any] struct {
+	loaded[In, Out]
+	Questions []tax.Question `json:"questions"`
+}
+
+type saleResult = asked[tax.SaleInput, tax.Sale]
 
 func loadSale(ctx context.Context, _ *router.Context) (saleResult, error) {
-	return load(ctx, api.Sale, tax.SaleInput{Kind: tax.Goods, Price: 1_250_00, Place: tax.Elsewhere}), nil
+	return saleResult{load(ctx, api.Sale, tax.SaleInput{Kind: tax.Goods, Price: 1_250_00, Place: tax.Elsewhere}), loadQuestions(ctx, api.SaleQuestions)}, nil
 }
 
 func salePage(ctx context.Context, _ *router.Context, data rx.Read[saleResult]) h.Node {
-	in := data.Peek().In
-	c := newCalc(api.Sale, data.Peek())
+	d := data.Peek()
+	in := d.In
+	c := newCalc(api.Sale, d.loaded)
+	questions := newQuestionList(d.Questions, in.Answers, raisedBy(d.Problem, d.Out.Asked))
 	kind, price, place := rx.New(string(in.Kind)), moneyField(int64(in.Price)), rx.New(string(in.Place))
 	exempt, inHotel, alcohol := rx.New(in.Exempt), rx.New(in.InHotel), rx.New(in.ServesAlcohol)
 	open := newOpenFields([]tax.Opened{tax.OpenBefore, tax.OpenFirst45Days, tax.OpenNew}, []string{"Since last year or longer", "It is in its first 45 days", "It is new, but past its first 45 days"},
@@ -52,7 +60,12 @@ func salePage(ctx context.Context, _ *router.Context, data rx.Read[saleResult]) 
 		return f && a && !i && p == string(tax.Elsewhere)
 	}
 
-	c.watch(ctx, func(t *rx.Track) { exempt.Get(t); inHotel.Get(t); alcohol.Get(t) })
+	c.watch(ctx, func(t *rx.Track) { exempt.Get(t); inHotel.Get(t); alcohol.Get(t); questions.watch(t) })
+	done := func(ok bool) {
+		a := c.last.Peek()
+		questions.update(a.Problem, a.Out.Asked)
+		c.reveal(ok)
+	}
 	submit := func() {
 		asksAge := kind.Peek() == string(tax.Food) && alcohol.Peek() && !inHotel.Peek() && place.Peek() == string(tax.Elsewhere)
 		fields := append([]*numField{price}, more.fields()...)
@@ -63,12 +76,12 @@ func salePage(ctx context.Context, _ *router.Context, data rx.Read[saleResult]) 
 			return
 		}
 		ask := tax.SaleInput{Kind: tax.SaleKind(kind.Peek()), Price: tax.Money(price.value()), Place: tax.Place(place.Peek()), Exempt: exempt.Peek(),
-			InHotel: inHotel.Peek(), ServesAlcohol: alcohol.Peek(), MoreItems: more.items()}
+			InHotel: inHotel.Peek(), ServesAlcohol: alcohol.Peek(), MoreItems: more.items(), Answers: questions.given()}
 		if asksAge {
 			ask.Opened, ask.Veterans = open.age(), open.veterans.Peek()
 			ask.RevenueLastYear, ask.First45Days = tax.Money(open.lastYear.value()), tax.Money(open.first45.value())
 		}
-		c.run(ctx, ask, c.reveal)
+		c.run(ctx, ask, done)
 	}
 	return page("One sale", "See which taxes to add to a sale in Miami-Dade County, and what to put on the receipt.",
 		h.Div(columns,
@@ -88,6 +101,7 @@ func salePage(ctx context.Context, _ *router.Context, data rx.Read[saleResult]) 
 				h.If(needsAge, func(ctx context.Context) h.Node { return open.node(ctx, false) }),
 				more.node(ctx),
 				check(ctx, "The sale is exempt", "The buyer gave you a resale or exemption certificate, or the law exempts everything that you sell here.", exempt),
+				questions.node(ctx),
 				submitButton(ctx, "Work out the tax", c.busy)),
 			c.result(ctx, "Result", func(ctx context.Context, in tax.SaleInput, out tax.Sale) h.Node {
 				return saleView(ctx, c.heading, in, out)
@@ -106,7 +120,7 @@ func saleView(ctx context.Context, heading *h.ElRef, _ tax.SaleInput, out tax.Sa
 	return h.Section(stackTight, resultHeading(heading, "Add "+out.Tax.String()+" of tax"),
 		h.Dl(ledger, ledgerItem("Price before tax", out.Price.String(), false)), lines,
 		h.Dl(ledger, ledgerItem("Tax in total", out.Tax.String(), false), mainItem("The customer pays", out.Total)), cash,
-		h.P(small, h.T("The tax is the customer's money. You collect it and send it to the government with your return.")))
+		h.P(small, h.T("The tax is the customer's money. You collect it and send it to the government with your return.")), openNode(out.Lines, out.OpenConditions))
 }
 
 // itemList holds the further items of an invoice.
@@ -163,22 +177,29 @@ func (l *itemList) node(ctx context.Context) h.Node {
 		h.P(small, h.T("List each item by itself, because the county's surtax stops at $5,000 of each.")))
 }
 
-type closingResult = loaded[tax.ClosingInput, tax.Closing]
+type closingResult = asked[tax.ClosingInput, tax.Closing]
 
 func loadClosing(ctx context.Context, _ *router.Context) (closingResult, error) {
-	return load(ctx, api.Closing, tax.ClosingInput{Price: 850_000_00, Mortgage: 600_000_00}), nil
+	return closingResult{load(ctx, api.Closing, tax.ClosingInput{Price: 850_000_00, Mortgage: 600_000_00}), loadQuestions(ctx, api.ClosingQuestions)}, nil
 }
 
 func closingPage(ctx context.Context, _ *router.Context, data rx.Read[closingResult]) h.Node {
-	in := data.Peek().In
-	c := newCalc(api.Closing, data.Peek())
+	d := data.Peek()
+	in := d.In
+	c := newCalc(api.Closing, d.loaded)
+	questions := newQuestionList(d.Questions, in.Answers, raisedBy(d.Problem, d.Out.Asked))
 	price, mortgage, note := moneyField(int64(in.Price)), moneyField(int64(in.Mortgage)), moneyField(int64(in.UnsecuredNote))
 	home, foreign, live := rx.New(in.SingleFamily), rx.New(in.ForeignSeller), rx.New(in.BuyerWillLiveThere)
-	c.watch(ctx, func(t *rx.Track) { home.Get(t); foreign.Get(t); live.Get(t) })
+	c.watch(ctx, func(t *rx.Track) { home.Get(t); foreign.Get(t); live.Get(t); questions.watch(t) })
+	done := func(ok bool) {
+		a := c.last.Peek()
+		questions.update(a.Problem, a.Out.Asked)
+		c.reveal(ok)
+	}
 	submit := func() {
 		if readAll(price, mortgage, note) {
 			c.run(ctx, tax.ClosingInput{Price: tax.Money(price.value()), Mortgage: tax.Money(mortgage.value()), SingleFamily: home.Peek(),
-				ForeignSeller: foreign.Peek(), BuyerWillLiveThere: foreign.Peek() && live.Peek(), UnsecuredNote: tax.Money(note.value())}, c.reveal)
+				ForeignSeller: foreign.Peek(), BuyerWillLiveThere: foreign.Peek() && live.Peek(), UnsecuredNote: tax.Money(note.value()), Answers: questions.given()}, done)
 		}
 	}
 	return page("Buying property", "See the taxes that are due when a deed or a mortgage is recorded in Miami-Dade County.",
@@ -192,6 +213,7 @@ func closingPage(ctx context.Context, _ *router.Context, data rx.Read[closingRes
 				h.If(foreign.Get, func(ctx context.Context) h.Node {
 					return check(ctx, "You or your family will live there", "This can lower the part you keep back for homes up to $1,000,000.", live)
 				}),
+				questions.node(ctx),
 				submitButton(ctx, "Work out the taxes", c.busy)),
 			c.result(ctx, "Result", func(ctx context.Context, in tax.ClosingInput, out tax.Closing) h.Node {
 				return closingView(ctx, c.heading, in, out)
@@ -210,5 +232,5 @@ func closingView(ctx context.Context, heading *h.ElRef, _ tax.ClosingInput, out 
 			linesNode(ctx, linesOf(out.Lines, func(l tax.Line) bool { return !isWithheld(l) }), byGovernment),
 			h.Dl(ledger, mainItem("Taxes in total", out.Total)),
 			h.P(small, h.T("The contract decides whether the buyer or the seller pays each of these. The state can ask either of them for the stamp taxes. Recording fees and title insurance are not included."))),
-		withheld)
+		withheld, openNode(out.Lines, out.OpenConditions))
 }
