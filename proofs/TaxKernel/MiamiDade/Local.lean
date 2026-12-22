@@ -378,7 +378,7 @@ def sewerGrayCharge : Param := ⟨"mdcSewerGraywaterConnectionRate", 2800000, "u
 
 /-- 0 elsewhere, 1 Miami Beach, 2 Bal Harbour, 3 Surfside. -/
 def placeInput : Input := choice "place" "Where the property is" ["Elsewhere in the county", "Miami Beach", "Bal Harbour", "Surfside"]
-def rentInput : Input := amt "rent" "Rent for one stay of up to six months before taxes, including the fair market value of noncash payments, credits, property and services"
+def rentInput : Input := amt "rent" "Guest ledger total for one stay of up to six months before taxes, with mandatory fees, occupancy deposits and fair value of noncash payment, without unused refundable security deposits."
 
 /-- Who is exempt from the state's tax on lodging is exempt from the county's three taxes too: ss. 125.0104(3)(a)1. and 212.0305 refer to chapter 212. -/
 def lodgingIf (cite quote text : String) : Condition := ⟨text, s!"s. {cite}, Fla. Stat. (2026)", "florida/statutes/txt/ch212.txt", quote⟩
@@ -530,18 +530,22 @@ def balFraudRule : Flat :=
 
 /-! ## Rules: deeds, fuel, utilities, communications, fees -/
 
+-- The base belongs to the closing statement, not the eligibility questionnaire.
+-- Rule 12B-4.013(1), (3) and s. 201.02(9), Fla. Stat.
+private def considerationInput := amt "consideration" "Closing statement total including promises, debt discharged or assumed and fair market value for exchanges, counting each once. For a judicial foreclosure certificate, the winning bid alone."
+
 def deedState : PerHundred :=
   { fn := "MiamiDadeDeedStateTax", title := "Miami-Dade deed: state documentary stamp tax", jur := "miami-dade", cat := "transfer", records := ["mdc-documentary-surtax"], cite := "s. 201.02, Fla. Stat. (2026); Rule 12B-4.012, Fla. Admin. Code"
     doc := "the state documentary stamp tax on a deed to Miami-Dade property: 60 cents for each $100 of consideration or fraction of it (70 cents in every other county)."
-    input := amt "consideration" "Total consideration including promised payments, discharged obligations and encumbering debt, without double counting", rate := deedStateRate }
+    input := considerationInput, rate := deedStateRate }
 def deedSurtax : PerHundred :=
   { fn := "MiamiDadeDeedSurtax", title := "Miami-Dade deed: county surtax", jur := "miami-dade", cat := "transfer", records := ["mdc-documentary-surtax", "fl-doc-stamp-miami-dade-surtax"], cite := "ss. 125.0167(1), 201.031(1), Fla. Stat. (2026)"
     doc := "the county surtax of 45 cents per $100 of consideration or fraction thereof."
-    input := amt "consideration" "Total consideration including promised payments, discharged obligations and encumbering debt, without double counting", rate := deedSurtaxRate }
+    input := considerationInput, rate := deedSurtaxRate }
 def deedTotal : Rule :=
   { fn := "MiamiDadeDeedTax", title := "All stamp taxes on a Miami-Dade deed", jur := "miami-dade", cat := "transfer", records := ["mdc-documentary-surtax", "fl-doc-stamp-miami-dade-surtax"], cite := "ss. 125.0167(1), 201.02, 201.031(1), Fla. Stat. (2026); Rule 12B-4.012, Fla. Admin. Code"
     doc := "state stamp tax plus county surtax on a deed to Miami-Dade property: $1.05 for each $100 or fraction, or 60 cents if the deed transfers only a single-family residence (house, condominium or co-op unit)."
-    inputs := [amt "consideration" "Total consideration including promised payments, discharged obligations and encumbering debt, without double counting", ⟨"onlyHome", "choice:No,Yes", 0, 1, "Does the deed transfer only a single-family residence?"⟩]
+    inputs := [considerationInput, ⟨"onlyHome", "choice:No,Yes", 0, 1, "Does the deed transfer only a single-family residence?"⟩]
     body := .ifEq (v 1) 1 (deedState.rule.app [v 0]) (deedState.rule.app [v 0] + deedSurtax.rule.app [v 0]) }
 
 def localFuel : Rated :=

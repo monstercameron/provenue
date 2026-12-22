@@ -7,9 +7,6 @@ open TaxKernel
 private def timeshareRent : Condition :=
   ⟨"Any timeshare charge is for a license or rental, not buying a property interest or staying as its owner.", "s. 125.0104(3), Fla. Stat.", "florida/statutes/txt/ch125.txt", "purchase of a timeshare license in a timeshare plan, as defined in s. 721.05, is rent"⟩
 
-private def requiredCharges : Condition :=
-  ⟨"The guest ledger includes mandatory fees and occupancy deposits, without unused refundable security deposits.", "Fla. Admin. Code 12A-1.061", "florida/rules/12A-1.061.txt", "any charge or surcharge to guests or tenants for the use of items or services that is required to be paid"⟩
-
 private def lodgingExemption : Condition :=
   ⟨"The operator is neither a migrant labor camp nor a public housing authority", "F.A.C. 12A-1.061(2)(a)", "florida/rules/12A-1.061.txt", "(a) Owners or operators of migrant labor camps, as defined in Section 212.03(7)(d), F.S., and housing authorities that are specifically exempt under Section 423.02, F.S., are not exercising a taxable privilege when in the business of renting, leasing, letting, or granting licenses to others to use, occupy, or enter upon such facilities and are not required to register with the Department."⟩
 
@@ -28,14 +25,8 @@ private def surfExemptions : Condition :=
 private def alcoholLicense : Condition :=
   ⟨"The state license allows alcohol consumption on site outside a hotel, motel or veterans’ organization.", "s. 212.0306(1)(b), (2), Fla. Stat.", "florida/statutes/txt/ch212.txt", "licensed by the state to sell alcoholic beverages for consumption on the premises, except for hotels and motels"⟩
 
-private def deedExchange : Condition :=
-  ⟨"The closing statement uses fair market value for any property exchanged.", "Fla. Admin. Code 12B-4.012", "florida/rules/12B-4.012.txt", "consideration is equal to the fair market value of the real property interest being transferred"⟩
-
 private def deedLocation : Condition :=
   ⟨"The property is in Miami-Dade, wherever the document was signed or delivered.", "Florida Department of Revenue, Documentary Stamp Tax", "miami-dade/pubs/dor-docstamp.txt", "Regardless of where the deed or other document is signed and delivered"⟩
-
-private def foreclosureBid : Condition :=
-  ⟨"For a judicial foreclosure certificate I used the winning bid alone.", "s. 201.02(9), Fla. Stat.", "florida/statutes/txt/ch201.txt", "based solely on the amount of the highest and best bid"⟩
 
 private def deedExemptions : Condition :=
   ⟨"This is neither a divorce transfer of the marital home nor a homestead transfer between spouses solely for existing liens", "Fla. Stat. § 201.02(7)", "florida/statutes/txt/ch201.txt", "(a) A deed, transfer, or conveyance between spouses or former spouses pursuant to an action for dissolution of their marriage wherein the real property is or was their marital home or an interest therein. Taxes paid pursuant to this section shall be refunded in those cases in which a deed, transfer, or conveyance occurred 1 year before a dissolution of marriage. This paragraph applies in spite of any consideration as defined in subsection (1). This paragraph does not apply to a deed, transfer, or conveyance executed before July 1, 1997. (b) A deed or other instrument that transfers or conveys homestead property or any interest in homestead property between spouses, if the only consideration for the transfer or conveyance is the amount of a mortgage or other lien encumbering the homestead property at the time of the transfer or conveyance. This paragraph applies to transfers or conveyances from one spouse to another, from one spouse to both spouses, or from both spouses to one spouse. For the purpose of this paragraph, the term “homestead property” has the same meaning as the term “homestead” as defined in s. 192.001."⟩
@@ -70,30 +61,25 @@ private def oilCeiling : Condition :=
 def miamiDadeLocal : List (String × List Condition) :=
   [("ProfessionalSportsTax",
     [timeshareRent,
-     requiredCharges,
      lodgingExemption,
      publicGuest,
      roomBlock]),
    ("TouristDevelopmentTax",
     [timeshareRent,
-     requiredCharges,
      lodgingExemption,
      publicGuest,
      roomBlock]),
    ("ConventionDevelopmentTax",
     [⟨"Any timeshare charge is for a license or rental, not buying a property interest or staying as its owner.", "s. 212.0305(3), Fla. Stat.", "florida/statutes/txt/ch212.txt", "Consideration paid for the purchase of a timeshare license"⟩,
-     requiredCharges,
      lodgingExemption,
      publicGuest,
      roomBlock]),
    ("LocalRoomTaxes",
-    [requiredCharges,
-     lodgingExemption,
+    [lodgingExemption,
      publicGuest,
      roomBlock]),
    ("AllRoomTaxes",
-    [requiredCharges,
-     lodgingExemption,
+    [lodgingExemption,
      publicGuest,
      roomBlock]),
    ("MiamiBeachResortTaxRooms",
@@ -171,26 +157,18 @@ def miamiDadeLocal : List (String × List Condition) :=
      ⟨"The Finance Director determined that nonpayment was due to fraud.", "Bal Harbour resort tax packet (2023), item 7(c)", "miami-dade/pubs/balharbour-btr-2023.txt", "If the Finance Director determines that the non-payment of any resort Tax is due to fraud"⟩]),
    ("MiamiDadeDeedStateTax",
     [ordinaryDeed, privateDeed, noPlan,
-     deedExchange,
      deedLocation,
-     foreclosureBid,
      deedExemptions]),
    ("MiamiDadeDeedSurtax",
     [ordinaryDeed, privateDeed, noPlan,
-     deedExchange,
      deedLocation,
-     foreclosureBid,
      deedExemptions,
-     ⟨"The deed conveys more than just a single-family residence.", "s. 125.0167(1), Fla. Stat.", "florida/statutes/txt/ch125.txt", "Such surtax shall apply only to those documents taxable under s. 201.02"⟩,
-     cooperativeHome,
+     ⟨"The deed conveys more than a single house, condominium or cooperative home. A cooperative home includes a unit in a corporation with land ownership or a lease originally longer than 98 years.", "Fla. Stat. § 201.031(1)", "florida/statutes/txt/ch201.txt", "(1) Each county, as defined by s. 125.011(1), may levy, subject to the provisions of s. 125.0167, a discretionary surtax on documents taxable under the provisions of s. 201.02, except that there shall be no surtax on any document pursuant to which the interest granted, assigned, transferred, or conveyed involves only a single-family residence. The single-family residence may be a condominium unit, a unit held through stock ownership or membership representing a proprietary interest in a corporation owning a fee or a leasehold initially in excess of 98 years, or a detached dwelling."⟩,
      surtaxSunset]),
    ("MiamiDadeDeedTax",
     [ordinaryDeed, privateDeed, noPlan,
-     deedExchange,
      deedLocation,
-     foreclosureBid,
      deedExemptions,
-     ⟨"The home selection matches the property description in the deed and closing statement.", "s. 125.0167(1), Fla. Stat.", "florida/statutes/txt/ch125.txt", "Such surtax shall apply only to those documents taxable under s. 201.02"⟩,
      cooperativeHome,
      surtaxSunset]),
    ("MiamiDadeLocalFuelTax",
