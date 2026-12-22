@@ -1,5 +1,165 @@
 [
   {
+    "id": "LocalBusinessTax",
+    "what": "The schedule assumes the additional county levy is already included.",
+    "done": "condition"
+  },
+  {
+    "id": "LocalBusinessTax",
+    "what": "Nonprofit institutions can be outside the tax.",
+    "done": "condition"
+  },
+  {
+    "id": "LocalBusinessTax",
+    "what": "Qualifying individuals and majority owners may be exempt.",
+    "done": "condition"
+  },
+  {
+    "id": "LocalBusinessTax",
+    "what": "An employee count need not be the annual maximum.",
+    "done": "input"
+  },
+  {
+    "id": "LocalBusinessTax",
+    "what": "Only prose limits the amount to one covered county business location and class.",
+    "done": "condition"
+  },
+  {
+    "id": "LocalBusinessTax",
+    "what": "Temporary work and delivery vehicles can be mistaken for separate locations.",
+    "done": "condition"
+  },
+  {
+    "id": "LocalBusinessTaxEatingPlace",
+    "what": "The schedule assumes the additional county levy is already included.",
+    "done": "condition"
+  },
+  {
+    "id": "LocalBusinessTaxEatingPlace",
+    "what": "Nonprofit institutions can be outside the tax.",
+    "done": "condition"
+  },
+  {
+    "id": "LocalBusinessTaxEatingPlace",
+    "what": "Qualifying individuals and majority owners may be exempt.",
+    "done": "condition"
+  },
+  {
+    "id": "LocalBusinessTaxEatingPlace",
+    "what": "Only prose identifies the type of establishment.",
+    "done": "condition"
+  },
+  {
+    "id": "LocalBusinessTaxParking",
+    "what": "The schedule assumes the additional county levy is already included.",
+    "done": "condition"
+  },
+  {
+    "id": "LocalBusinessTaxParking",
+    "what": "Nonprofit institutions can be outside the tax.",
+    "done": "condition"
+  },
+  {
+    "id": "LocalBusinessTaxParking",
+    "what": "Qualifying individuals and majority owners may be exempt.",
+    "done": "condition"
+  },
+  {
+    "id": "LocalBusinessTaxParking",
+    "what": "Only prose identifies the type of establishment.",
+    "done": "condition"
+  },
+  {
+    "id": "LocalBusinessTaxOfficeSpace",
+    "what": "The schedule assumes the additional county levy is already included.",
+    "done": "condition"
+  },
+  {
+    "id": "LocalBusinessTaxOfficeSpace",
+    "what": "Nonprofit institutions can be outside the tax.",
+    "done": "condition"
+  },
+  {
+    "id": "LocalBusinessTaxOfficeSpace",
+    "what": "Qualifying individuals and majority owners may be exempt.",
+    "done": "condition"
+  },
+  {
+    "id": "LocalBusinessTaxOfficeSpace",
+    "what": "Only prose identifies the type of establishment.",
+    "done": "condition"
+  },
+  {
+    "id": "LocalBusinessTaxLatePenalty",
+    "what": "Only prose specifies late renewal.",
+    "done": "condition"
+  },
+  {
+    "id": "LocalBusinessTaxLatePenalty",
+    "what": "The September deadline can move.",
+    "done": "input"
+  },
+  {
+    "id": "LocalBusinessTaxNoReceiptPenalty",
+    "what": "The missing initial receipt requirement appears only in prose.",
+    "done": "condition"
+  },
+  {
+    "id": "LocalBusinessTaxNoReceiptPenalty",
+    "what": "Only prose mentions possible later enforcement costs.",
+    "done": "condition"
+  },
+  {
+    "id": "LocalBusinessTaxTransferFee",
+    "what": "Only prose explains that the computed charge is a ceiling.",
+    "done": "condition"
+  },
+  {
+    "id": "LocalBusinessTaxTransferFee",
+    "what": "Presentation and transfer documentation are untested.",
+    "done": "condition"
+  },
+  {
+    "id": "MiamiDadeSalesTaxCountyPart",
+    "what": "The grouping question omits documentary and timing tests.",
+    "done": "condition"
+  },
+  {
+    "id": "MiamiDadeSalesTaxCountyPart",
+    "what": "The sale plan assumes the county without testing statutory location.",
+    "done": "condition"
+  },
+  {
+    "id": "MiamiDadeSalesTaxCountyPart",
+    "what": "A whole lease may receive one cap.",
+    "done": "condition"
+  },
+  {
+    "id": "MiamiDadeSalesTaxCountyPart",
+    "what": "Eligible common carriers require monthly proration.",
+    "done": "condition"
+  },
+  {
+    "id": "MiamiDadeBoatTax",
+    "what": "Sale location may not determine the surtax county.",
+    "done": "condition"
+  },
+  {
+    "id": "MiamiDadeBoatTax",
+    "what": "A shared invoice alone may not justify grouping.",
+    "done": "condition"
+  },
+  {
+    "id": "MiamiDadeBoatTax",
+    "what": "The ordinary sale input omits taxable occasional sales.",
+    "done": "condition"
+  },
+  {
+    "id": "MiamiDadeBoatTax",
+    "what": "Qualifying nonresident purchases can be exempt.",
+    "done": "condition"
+  },
+  {
     "id": "PropertyLevy",
     "what": "The levy assumes jurisdiction.",
     "done": "condition"
