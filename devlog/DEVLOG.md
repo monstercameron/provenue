@@ -760,3 +760,13 @@ New wrong results, all reproduced with the Go function: `AcaIsLargeEmployer` ign
 `PensionDistributionWithheld` withholds nothing when the payee gives no taxpayer number; and twelve others in `research/facts/compare/1.json` and `2.json`.
 
 So at least 40 of 322 rules (about 12%) give a wrong result for a case that they accept without a warning. This is a count of one careful comparison by AI agents, not a bound. The earlier sample of 40 rules said "half are wrong or misleading in some real case"; that counted unsaid conditions as well.
+
+### 073 · 2026-12-22 12:34:41 · DECISION · Repairs of the 989 entries start in four parallel worktrees; conditions first
+
+Order: `research/process/repair-task.md`. Two agents of one provider and two of another, split by files of rules, so that no two change the same file. First conditions, which stand in files of their own; then inputs and formulas, where the statement that fixes the answer is changed before the rule.
+
+Rejected: (a) repairing only the 40 wrong results: the silent conditions are the larger problem by number; (b) waiting for the branch with the fixing statements: conditions do not touch it; (c) one agent for everything: about 1,000 passages to read again.
+
+Lean builds of all agents share one lock file, because memory allows only one or two at a time (about 10 GB free).
+
+At the same time adversarial review 005 has started: the proved business layer and the conditions, by a model of another provider than the author's.
