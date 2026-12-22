@@ -38,17 +38,12 @@ func TestBlindDeductions(t *testing.T) {
 	}
 	readJSON(t, "bench/return/blind3/cases.json", &cases)
 	names := map[string]string{"sepAboveLimit": "sep", "simpleForm": "limit", "creditPossible": "credit"}
-	compared, lines, wrong, refused, cents, noProfit := 0, 0, 0, 0, 0, 0
+	compared, lines, wrong, refused, noProfit := 0, 0, 0, 0, 0
 	for _, c := range cases {
 		in := inScope(c.Receipts, c.Expenses, c.Payments)
 		in.HealthPremiums, in.SepContribution = c.Premiums, c.Sep
 		out := Run(in)
 		got := amounts(out)
-		// Below a dollar the two differ in what they refuse. We compare the contribution with the limit in the whole dollars of the form, they in cents.
-		if above := c.Sep - min(got["earnedIncome"]/5, 72_000_00); out.Status == Calculated && slices.Equal(c.Refuse, reasons{"sep"}) && above > 0 && above < 100 {
-			cents++
-			continue
-		}
 		// A profit of one cent is a profit of zero on the form. We refuse it, they work it out.
 		if len(out.Refusals) == 1 && out.Refusals[0].Question == "netProfit" && len(c.Refuse) == 0 && c.Lines["C.31"] == 0 {
 			noProfit++
@@ -76,8 +71,8 @@ func TestBlindDeductions(t *testing.T) {
 		// Our row is line 13. Line 12 is zero, so it is their line 11 if that is not negative.
 		same("taxableBefore", max(0, c.Lines["8995.11"]))
 	}
-	t.Logf("%d returns and %d amounts compared, %d differ; %d refused by both; %d with a SEP less than a dollar above the limit, %d with a profit of a cent", compared, lines, wrong, refused, cents, noProfit)
-	if compared != 2463 || lines != 2463*31 || refused != 525 || cents != 11 || noProfit != 1 {
+	t.Logf("%d returns and %d amounts compared, %d differ; %d refused by both; %d with a profit of a cent", compared, lines, wrong, refused, noProfit)
+	if compared != 2463 || lines != 2463*31 || refused != 536 || noProfit != 1 {
 		t.Error("the counts are not those that bench/return/README.md gives")
 	}
 }

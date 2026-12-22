@@ -62,4 +62,5 @@ None of the six would see a warning.
 6 of 180 is 3.3% (95% interval 1.2% to 7.1%). Version 2 let 2 of 180 other people through, so version 3 is not better on this test, and it may be worse: two more amounts are two more things to get wrong.
 The nine refused by mistake have a fact that turns out not to matter, such as a car loan from 2024 or a gift to a donor-advised fund.
 
-These people are now known to us and cannot test the next version.
+These people are now known to us and cannot test the next version. Version 4 (`us-freelancer-2026.v4`, 66 questions) was written with these six people in view. It asks what an amount consists of and whether it was really paid. No new
+people have tested it yet.

@@ -6,10 +6,14 @@
 // the answer. It reads no clock, no file and no network, so the same request always gives the same answer.
 package freelancer
 
-import "github.com/monstercameron/provenue/kernel"
+import (
+	"slices"
+
+	"github.com/monstercameron/provenue/kernel"
+)
 
 // Version names the meaning of requests and answers. It changes when a question is added or an amount can come out differently.
-const Version = "us-freelancer-2026.v3"
+const Version = "us-freelancer-2026.v4"
 
 // TaxYear is the only year supported.
 const TaxYear = 2026
@@ -19,19 +23,22 @@ type Request struct {
 	// Version may be empty. If given, it must be the Version of this package.
 	Version string `json:"version,omitempty"`
 	TaxYear int    `json:"taxYear"`
-	// GrossReceipts and Expenses are the year's totals for the business. EstimatedPayments is what was paid for 2026 on Form 1040-ES and what was left with
+	// GrossReceipts is Schedule C, line 1. Expenses is the sum of lines 28 and 30 and cost of goods as they stand on the form: the cents inside one line are
+	// added first, then each line is rounded to whole dollars, then the lines are added. EstimatedPayments is what was paid for 2026 on Form 1040-ES and what was left with
 	// the IRS from 2025.
 	GrossReceipts     int64 `json:"grossReceiptsCents"`
 	Expenses          int64 `json:"expensesCents"`
 	EstimatedPayments int64 `json:"estimatedPaymentsCents"`
-	// HealthPremiums is what the owner paid for their own medical, dental and vision insurance, SepContribution what goes into their own SEP for 2026.
-	// Neither belongs in Expenses.
+	// HealthPremiums is what the owner really paid for their own medical, dental and vision insurance. SepContribution is the money that the business pays into
+	// the owner's own SEP IRA for 2026 under a written SEP agreement: no growth, no transfers, no personal IRA deposits. Neither belongs in Expenses.
 	HealthPremiums  int64 `json:"healthPremiumsCents"`
 	SepContribution int64 `json:"sepContributionCents"`
-	// Answers holds yes or no for every question of Questions, by its ID. A question without an answer is a reason to refuse, never a guess.
+	// Answers holds yes or no for every question of Questions, by its ID. A question without an answer is a reason to refuse, never a guess. The questions of the
+	// groups "Your health insurance" and "Your SEP" are about the amount in HealthPremiums and SepContribution. If that amount is zero, the true answer to them
+	// is no, and it must be given like any other.
 	Answers map[string]bool `json:"answers"`
 
-	// problems is what was wrong with the JSON. A request built in Go has none, so there an amount that was not set is zero.
+	// problems is what was wrong with the JSON. MarshalJSON fails when there is any. A request built in Go has none, so there an amount that was not set is zero.
 	problems []Refusal
 }
 
@@ -85,7 +92,8 @@ type Line struct {
 
 // Refusal is one reason why there is no result.
 type Refusal struct {
-	// Code is out_of_scope (an answer was yes), not_answered, amount (the amounts themselves lead out of scope) or invalid.
+	// Code is out_of_scope (an answer was yes), not_answered, amount (the amounts themselves lead out of scope), invalid, or internal (the parts of the program
+	// disagree, which is a fault to report).
 	Code string `json:"code"`
 	// Question is the ID of the question, or the ID of the line or input that led to the refusal.
 	Question string `json:"question"`
@@ -99,5 +107,5 @@ type Refusal struct {
 // Question is one yes-or-no question. Yes means that the case is not supported.
 type Question = kernel.ScopeQuestion
 
-// Questions returns the questions in the order in which they should be asked.
-func Questions() []Question { return kernel.FreelancerReturnScope }
+// Questions returns the questions in the order in which they should be asked. The caller may change the list; it is a copy.
+func Questions() []Question { return slices.Clone(kernel.FreelancerReturnScope) }

@@ -107,7 +107,7 @@ var (
 	legend   = style("padding: 0; font-size: 1.0625rem; line-height: 1.3; font-weight: 650")
 	// groupState says whether a group is answered, in words. The colour only repeats it.
 	groupState = style("margin: 0.1rem 0 0.35rem; font-size: var(--fw-text-sm); color: var(--fw-muted)",
-		css.AttrSel(`[data-state="none"]`, css.Decls("color: var(--fw-cyan)")), css.AttrSel(`[data-state="yes"]`, css.Decls("color: var(--fw-fg); font-weight: 650")))
+		css.AttrSel(`[data-state="none"]`, css.Decls("color: var(--fw-cyan)")), css.AttrSel(`[data-state="example"]`, css.Decls("color: var(--fw-fg); font-weight: 650")), css.AttrSel(`[data-state="yes"]`, css.Decls("color: var(--fw-fg); font-weight: 650")))
 	checkRow = style("display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); gap: 0.75rem; align-items: start; padding: 0.6rem 0; border-block-end: 1px solid var(--fw-border); cursor: pointer; scroll-margin-block: 1rem 6rem",
 		css.Hover(css.Decls("background: var(--fw-surface-alt)")))
 	noneRow  = style("font-weight: 650; border-block-end: 1px solid var(--fw-border-strong)")

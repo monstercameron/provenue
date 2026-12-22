@@ -302,6 +302,8 @@ input|specialIncome|0|2
 input|receiptsWrong|0|2
 input|refunds|0|2
 input|expensesWrong|0|2
+input|expensesBarred|0|2
+input|expensesMissing|0|2
 input|ownCosts|0|2
 input|paymentsWrong|0|2
 input|extensionPayment|0|2
@@ -310,15 +312,21 @@ input|investments|0|2
 input|otherIncome|0|2
 input|scheduleK1|0|2
 input|healthEmployer|0|2
+input|healthFormer|0|2
+input|healthPaid|0|2
 input|healthPolicy|0|2
 input|healthOthers|0|2
 input|healthKind|0|2
 input|longTermCare|0|2
 input|healthYear|0|2
 input|healthRefund|0|2
+input|sepAgreement|0|2
+input|sepAccount|0|2
+input|sepLowRate|0|2
+input|sepMoney|0|2
+input|sepReturned|0|2
 input|sepStaff|0|2
 input|sepRoth|0|2
-input|sepRateBelow|0|2
 input|sepSpecial|0|2
 input|sepLate|0|2
 input|sepOtherYear|0|2
@@ -326,6 +334,8 @@ input|itemizes|0|2
 input|charity|0|2
 input|marketplace|0|2
 input|retirement|0|2
+input|personalIra|0|2
+input|sepCarried|0|2
 input|otherAdjustments|0|2
 input|tips|0|2
 input|overtime|0|2
@@ -335,64 +345,74 @@ input|otherTaxes|0|2
 input|latePenalty|0|2
 input|minimumTaxItems|0|2
 input|withheld|0|2
-step|askOtherPeriod||otherPeriod|0:0|||Shown=hidden|Period=year
-step|askNotUsResident||notUsResident|0:0|||Shown=hidden|Period=year
-step|askMarried||married|0:0|||Shown=hidden|Period=year
-step|askOtherStatus||otherStatus|0:0|||Shown=hidden|Period=year
-step|askDependent||dependent|0:0|||Shown=hidden|Period=year
-step|askOwnDependents||ownDependents|0:0|||Shown=hidden|Period=year
-step|askRelative||relative|0:0|||Shown=hidden|Period=year
-step|askSenior||senior|0:0|||Shown=hidden|Period=year
-step|askBlind||blind|0:0|||Shown=hidden|Period=year
-step|askNotSoleOwner||notSoleOwner|0:0|||Shown=hidden|Period=year
-step|askOtherBusiness||otherBusiness|0:0|||Shown=hidden|Period=year
-step|askNotActive||notActive|0:0|||Shown=hidden|Period=year
-step|askOwnWork||ownWork|0:0|||Shown=hidden|Period=year
-step|askSpecialWork||specialWork|0:0|||Shown=hidden|Period=year
-step|askFormerEmployer||formerEmployer|0:0|||Shown=hidden|Period=year
-step|askCooperative||cooperative|0:0|||Shown=hidden|Period=year
-step|askLossesCarried||lossesCarried|0:0|||Shown=hidden|Period=year
-step|askForeign||foreign|0:0|||Shown=hidden|Period=year
-step|askInventory||inventory|0:0|||Shown=hidden|Period=year
-step|askSpecialIncome||specialIncome|0:0|||Shown=hidden|Period=year
-step|askReceiptsWrong||receiptsWrong|0:0|||Shown=hidden|Period=year
-step|askRefunds||refunds|0:0|||Shown=hidden|Period=year
-step|askExpensesWrong||expensesWrong|0:0|||Shown=hidden|Period=year
-step|askOwnCosts||ownCosts|0:0|||Shown=hidden|Period=year
-step|askPaymentsWrong||paymentsWrong|0:0|||Shown=hidden|Period=year
-step|askExtensionPayment||extensionPayment|0:0|||Shown=hidden|Period=year
-step|askWages||wages|0:0|||Shown=hidden|Period=year
-step|askInvestments||investments|0:0|||Shown=hidden|Period=year
-step|askOtherIncome||otherIncome|0:0|||Shown=hidden|Period=year
-step|askScheduleK1||scheduleK1|0:0|||Shown=hidden|Period=year
-step|askHealthEmployer||healthEmployer|0:0|||Shown=hidden|Period=year
-step|askHealthPolicy||healthPolicy|0:0|||Shown=hidden|Period=year
-step|askHealthOthers||healthOthers|0:0|||Shown=hidden|Period=year
-step|askHealthKind||healthKind|0:0|||Shown=hidden|Period=year
-step|askLongTermCare||longTermCare|0:0|||Shown=hidden|Period=year
-step|askHealthYear||healthYear|0:0|||Shown=hidden|Period=year
-step|askHealthRefund||healthRefund|0:0|||Shown=hidden|Period=year
-step|askSepStaff||sepStaff|0:0|||Shown=hidden|Period=year
-step|askSepRoth||sepRoth|0:0|||Shown=hidden|Period=year
-step|askSepRateBelow||sepRateBelow|0:0|||Shown=hidden|Period=year
-step|askSepSpecial||sepSpecial|0:0|||Shown=hidden|Period=year
-step|askSepLate||sepLate|0:0|||Shown=hidden|Period=year
-step|askSepOtherYear||sepOtherYear|0:0|||Shown=hidden|Period=year
-step|askItemizes||itemizes|0:0|||Shown=hidden|Period=year
-step|askCharity||charity|0:0|||Shown=hidden|Period=year
-step|askMarketplace||marketplace|0:0|||Shown=hidden|Period=year
-step|askRetirement||retirement|0:0|||Shown=hidden|Period=year
-step|askOtherAdjustments||otherAdjustments|0:0|||Shown=hidden|Period=year
-step|askTips||tips|0:0|||Shown=hidden|Period=year
-step|askOvertime||overtime|0:0|||Shown=hidden|Period=year
-step|askCarLoan||carLoan|0:0|||Shown=hidden|Period=year
-step|askCredits||credits|0:0|||Shown=hidden|Period=year
-step|askOtherTaxes||otherTaxes|0:0|||Shown=hidden|Period=year
-step|askLatePenalty||latePenalty|0:0|||Shown=hidden|Period=year
-step|askMinimumTaxItems||minimumTaxItems|0:0|||Shown=hidden|Period=year
-step|askWithheld||withheld|0:0|||Shown=hidden|Period=year
+step|askOtherPeriod||otherPeriod|1:1|||Shown=hidden|Period=year
+step|askNotUsResident||notUsResident|1:1|||Shown=hidden|Period=year
+step|askMarried||married|1:1|||Shown=hidden|Period=year
+step|askOtherStatus||otherStatus|1:1|||Shown=hidden|Period=year
+step|askDependent||dependent|1:1|||Shown=hidden|Period=year
+step|askOwnDependents||ownDependents|1:1|||Shown=hidden|Period=year
+step|askRelative||relative|1:1|||Shown=hidden|Period=year
+step|askSenior||senior|1:1|||Shown=hidden|Period=year
+step|askBlind||blind|1:1|||Shown=hidden|Period=year
+step|askNotSoleOwner||notSoleOwner|1:1|||Shown=hidden|Period=year
+step|askOtherBusiness||otherBusiness|1:1|||Shown=hidden|Period=year
+step|askNotActive||notActive|1:1|||Shown=hidden|Period=year
+step|askOwnWork||ownWork|1:1|||Shown=hidden|Period=year
+step|askSpecialWork||specialWork|1:1|||Shown=hidden|Period=year
+step|askFormerEmployer||formerEmployer|1:1|||Shown=hidden|Period=year
+step|askCooperative||cooperative|1:1|||Shown=hidden|Period=year
+step|askLossesCarried||lossesCarried|1:1|||Shown=hidden|Period=year
+step|askForeign||foreign|1:1|||Shown=hidden|Period=year
+step|askInventory||inventory|1:1|||Shown=hidden|Period=year
+step|askSpecialIncome||specialIncome|1:1|||Shown=hidden|Period=year
+step|askReceiptsWrong||receiptsWrong|1:1|||Shown=hidden|Period=year
+step|askRefunds||refunds|1:1|||Shown=hidden|Period=year
+step|askExpensesWrong||expensesWrong|1:1|||Shown=hidden|Period=year
+step|askExpensesBarred||expensesBarred|1:1|||Shown=hidden|Period=year
+step|askExpensesMissing||expensesMissing|1:1|||Shown=hidden|Period=year
+step|askOwnCosts||ownCosts|1:1|||Shown=hidden|Period=year
+step|askPaymentsWrong||paymentsWrong|1:1|||Shown=hidden|Period=year
+step|askExtensionPayment||extensionPayment|1:1|||Shown=hidden|Period=year
+step|askWages||wages|1:1|||Shown=hidden|Period=year
+step|askInvestments||investments|1:1|||Shown=hidden|Period=year
+step|askOtherIncome||otherIncome|1:1|||Shown=hidden|Period=year
+step|askScheduleK1||scheduleK1|1:1|||Shown=hidden|Period=year
+step|askHealthEmployer||healthEmployer|1:1|||Shown=hidden|Period=year
+step|askHealthFormer||healthFormer|1:1|||Shown=hidden|Period=year
+step|askHealthPaid||healthPaid|1:1|||Shown=hidden|Period=year
+step|askHealthPolicy||healthPolicy|1:1|||Shown=hidden|Period=year
+step|askHealthOthers||healthOthers|1:1|||Shown=hidden|Period=year
+step|askHealthKind||healthKind|1:1|||Shown=hidden|Period=year
+step|askLongTermCare||longTermCare|1:1|||Shown=hidden|Period=year
+step|askHealthYear||healthYear|1:1|||Shown=hidden|Period=year
+step|askHealthRefund||healthRefund|1:1|||Shown=hidden|Period=year
+step|askSepAgreement||sepAgreement|1:1|||Shown=hidden|Period=year
+step|askSepAccount||sepAccount|1:1|||Shown=hidden|Period=year
+step|askSepLowRate||sepLowRate|1:1|||Shown=hidden|Period=year
+step|askSepMoney||sepMoney|1:1|||Shown=hidden|Period=year
+step|askSepReturned||sepReturned|1:1|||Shown=hidden|Period=year
+step|askSepStaff||sepStaff|1:1|||Shown=hidden|Period=year
+step|askSepRoth||sepRoth|1:1|||Shown=hidden|Period=year
+step|askSepSpecial||sepSpecial|1:1|||Shown=hidden|Period=year
+step|askSepLate||sepLate|1:1|||Shown=hidden|Period=year
+step|askSepOtherYear||sepOtherYear|1:1|||Shown=hidden|Period=year
+step|askItemizes||itemizes|1:1|||Shown=hidden|Period=year
+step|askCharity||charity|1:1|||Shown=hidden|Period=year
+step|askMarketplace||marketplace|1:1|||Shown=hidden|Period=year
+step|askRetirement||retirement|1:1|||Shown=hidden|Period=year
+step|askPersonalIra||personalIra|1:1|||Shown=hidden|Period=year
+step|askSepCarried||sepCarried|1:1|||Shown=hidden|Period=year
+step|askOtherAdjustments||otherAdjustments|1:1|||Shown=hidden|Period=year
+step|askTips||tips|1:1|||Shown=hidden|Period=year
+step|askOvertime||overtime|1:1|||Shown=hidden|Period=year
+step|askCarLoan||carLoan|1:1|||Shown=hidden|Period=year
+step|askCredits||credits|1:1|||Shown=hidden|Period=year
+step|askOtherTaxes||otherTaxes|1:1|||Shown=hidden|Period=year
+step|askLatePenalty||latePenalty|1:1|||Shown=hidden|Period=year
+step|askMinimumTaxItems||minimumTaxItems|1:1|||Shown=hidden|Period=year
+step|askWithheld||withheld|1:1|||Shown=hidden|Period=year
 step|receiptsLine||(call WholeDollars grossReceipts)||||Shown=income|Label=Gross receipts|Form=Schedule C, line 1|Note=Your total, rounded to whole dollars.|Period=year|Rule=WholeDollars|Settles=year|PeriodLaw=IRC 441(a)
-step|expensesLine||(call WholeDollars expenses)||||Shown=income|Label=Expenses|Form=Schedule C, lines 28 and 30, and cost of goods|Note=Your total, rounded to whole dollars.|Period=year|Rule=WholeDollars|Settles=year|PeriodLaw=IRC 441(a)
+step|expensesLine||(call WholeDollars expenses)||||Shown=income|Label=Expenses, home office and cost of goods|Form=Schedule C, lines 28 and 30, and cost of goods|Note=Your total, rounded to whole dollars.|Period=year|Rule=WholeDollars|Settles=year|PeriodLaw=IRC 441(a)
 step|netProfit||(- receiptsLine expensesLine)|100:10000000000|||Shown=result|Label=Net profit|Form=Schedule C, line 31|Note=Gross receipts less expenses.|Period=year
 step|netEarnings||(call ScheduleSeNetEarnings netProfit)||||Shown=income|Label=Net earnings from self-employment|Form=Schedule SE, line 6|Note=92.35% of the net profit.|Period=year|Rule=ScheduleSeNetEarnings|Settles=year|PeriodLaw=IRC 1401(a)
 step|socialSecurityPart||(call ScheduleSeSocialSecurity netEarnings 0)||||Shown=income|Label=Social Security part|Form=Schedule SE, line 10|Note=12.4% of net earnings, up to $184,500 of them.|Period=year|Rule=ScheduleSeSocialSecurity|Settles=year|PeriodLaw=IRC 1401(a)
@@ -400,9 +420,9 @@ step|medicarePart||(call ScheduleSeMedicare netEarnings)||||Shown=income|Label=M
 step|selfEmployment||(+ socialSecurityPart medicarePart)||||Shown=result|Label=Self-employment tax|Form=Schedule SE, line 12|Note=The two parts added.|Period=year
 step|halfSelfEmployment||(call ScheduleSeDeduction selfEmployment)||||Shown=income|Label=Deductible half of self-employment tax|Form=Schedule SE, line 13; Schedule 1, line 15|Note=Half of the self-employment tax.|Period=year|Rule=ScheduleSeDeduction|Settles=year|PeriodLaw=IRC 441(a)
 step|earnedIncome||(- netProfit halfSelfEmployment)|0:10000000000|||Shown=income|Label=Earned income before the deductions|Form=Pub. 560 worksheet, step 3; Form 7206, line 8|Note=Net profit less the deductible half of self-employment tax. Self-employment tax itself does not change with a SEP or with health insurance.|Period=year
-step|sepLimit||(call SepDeductionLimit earnedIncome)||||Shown=income|Label=Most that can go into a SEP|Form=Pub. 560 worksheet, step 21|Note=20% of earned income, at most $72,000. This is the same as 25% of what is left after the contribution.|Period=year|Rule=SepDeductionLimit|Settles=year|PeriodLaw=IRC 441(a)
-step|sepLine||(call WholeDollars sepContribution)||||Shown=income|Label=SEP contribution|Form=Schedule 1, line 16; Form 7206, line 9|Note=Your total, rounded to whole dollars. More than the limit is refused.|Period=year|Rule=WholeDollars|Settles=year|PeriodLaw=IRC 441(a)
-step|sepAboveLimit||(max 0 (- sepLine sepLimit))|0:0|||Shown=hidden|Period=year
+step|sepLimit||(call SepDeductionLimit earnedIncome)||||Shown=income|Label=Most that the law allows into a SEP|Form=Pub. 560 worksheet, step 21|Note=20% of earned income, at most $72,000. This is 25% of what is left after a contribution of that size. It is the limit of the law; an agreement can set a lower one. This line is rounded, and the exact limit can be up to 50 cents lower.|Period=year|Rule=SepDeductionLimit|Settles=year|PeriodLaw=IRC 441(a)
+step|sepLine||(call WholeDollars sepContribution)||||Shown=income|Label=SEP contribution|Form=Schedule 1, line 16; Form 7206, line 9|Note=Your total, rounded to whole dollars. The limit is checked before rounding, and more than the limit is refused.|Period=year|Rule=WholeDollars|Settles=year|PeriodLaw=IRC 441(a)
+step|sepAboveLimit||(call SepExcess sepContribution earnedIncome)|0:0|||Shown=hidden|Period=year|Rule=SepExcess|Settles=year|PeriodLaw=IRC 441(a)
 step|premiumsLine||(call WholeDollars healthPremiums)||||Shown=income|Label=Health insurance premiums|Form=Form 7206, line 3|Note=Your total, rounded to whole dollars.|Period=year|Rule=WholeDollars|Settles=year|PeriodLaw=IRC 441(a)
 step|healthLine||(call Form7206Deduction premiumsLine earnedIncome sepLine)||||Shown=income|Label=Self-employed health insurance deduction|Form=Form 7206, line 14; Schedule 1, line 17|Note=The smaller of the premiums and the earned income after the SEP.|Period=year|Rule=Form7206Deduction|Settles=year|PeriodLaw=IRC 441(a)
 step|adjustments||(+ (+ halfSelfEmployment sepLine) healthLine)||||Shown=income|Label=Adjustments to income|Form=Schedule 1, line 26; Form 1040, line 10|Note=Half of self-employment tax, the SEP contribution and the health insurance deduction added.|Period=year
@@ -430,4 +450,4 @@ step|ownBusiness||0||||Shown=assumption|Label=Your customers treat you as an ind
 step|ownPayments||0||||Shown=assumption|Label=The payments are your own estimated tax for 2026, with any overpayment from 2025 that was applied to it.|Period=year
 step|noPenalty||0||||Shown=assumption|Label=The penalty for paying too little estimated tax during the year (Form 1040, line 38) is not worked out.|Period=year
 step|federalOnly||0||||Shown=assumption|Label=State and local taxes are not included.|Period=year
-step|roundedLines||0||||Shown=assumption|Label=Every line is rounded to whole dollars, as the instructions for Form 1040 allow. A return with cents can differ by a few dollars.|Period=year
+step|roundedLines||0||||Shown=assumption|Label=Every line is rounded to whole dollars. The instructions for Form 1040 allow this, but do not demand it. A return with cents can differ by a few dollars.|Period=year

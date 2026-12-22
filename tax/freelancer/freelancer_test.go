@@ -255,8 +255,20 @@ func TestDeductions(t *testing.T) {
 		health, adjusted, qbid int64
 	}{
 		{"largest SEP", 100_000_00, 0, 18_587_00, "", 0, 74_348_00, 11_650_00},
-		{"SEP rounded down to the limit", 100_000_00, 0, 18_587_49, "", 0, 74_348_00, 11_650_00},
-		{"SEP a dollar above the limit", 100_000_00, 0, 18_587_50, "sepAboveLimit", 0, 0, 0},
+		{"SEP a cent above the limit", 100_000_00, 0, 18_587_01, "sepAboveLimit", 0, 0, 0},
+		{"SEP that rounds down to the limit", 100_000_00, 0, 18_587_49, "sepAboveLimit", 0, 0, 0},
+		{"SEP that rounds up to the limit", 100_000_00, 0, 18_586_50, "", 0, 74_348_00, 11_650_00},
+		// Earned income is $26,022, and a fifth of it is $5,204.40. The worksheet shows $5,204.
+		{"SEP above the rounded limit and within the exact one", 28_000_00, 0, 5_204_40, "", 0, 20_818_00, 944_00},
+		{"SEP a cent above the exact limit", 28_000_00, 0, 5_204_41, "sepAboveLimit", 0, 0, 0},
+		// Earned income is $24,163, and a fifth of it is $4,832.60. The worksheet shows $4,833, which is 40 cents too much.
+		{"SEP at an exact limit below the rounded one", 26_000_00, 0, 4_832_60, "", 0, 19_330_00, 646_00},
+		{"SEP at a limit that was rounded up", 26_000_00, 0, 4_833_00, "sepAboveLimit", 0, 0, 0},
+		// Review 009: with $400,000 of profit the limit is $72,000, and the premiums bring taxable income under the limit of Form 8995.
+		{"the $72,000 limit", 400_000_00, 100_000_00, 72_000_00, "", 100_000_00, 211_204_00, 39_021_00},
+		{"49 cents above $72,000", 400_000_00, 100_000_00, 72_000_49, "sepAboveLimit", 0, 0, 0},
+		{"a cent above $72,000", 400_000_00, 100_000_00, 72_000_01, "sepAboveLimit", 0, 0, 0},
+		{"premiums above $70,000", 100_000_00, 70_001_00, 0, "", 70_001_00, 22_934_00, 1_367_00},
 		{"premiums only", 100_000_00, 7_200_00, 0, "", 7_200_00, 85_735_00, 13_927_00},
 		{"both", 100_000_00, 7_200_00, 18_000_00, "", 7_200_00, 67_735_00, 10_327_00},
 		{"premiums up to earned income", 28_000_00, 26_022_00, 0, "", 26_022_00, 0, 0},
@@ -286,12 +298,15 @@ func TestDeductions(t *testing.T) {
 			t.Errorf("%s: health insurance %d, adjusted gross income %d, business income deduction %d; want %d, %d, %d", c.name,
 				got["healthLine"], got["adjustedIncome"], got["businessDeduction"], c.health, c.adjusted, c.qbid)
 		}
-		if got["selfEmployment"] != plain["selfEmployment"] {
+		if len(plain) > 0 && got["selfEmployment"] != plain["selfEmployment"] {
 			t.Errorf("%s: self-employment tax changed from %d to %d", c.name, plain["selfEmployment"], got["selfEmployment"])
 		}
 	}
-	// $72,000 is the limit from $360,000 of earned income on.
 	in := inScope(400_000_00, 0, 0)
+	in.HealthPremiums, in.SepContribution = 100_000_00, 72_000_00
+	if out := Run(in); out.Result == nil || out.Result.TotalTax != 65_174_00 || amounts(out)["sepLimit"] != 72_000_00 {
+		t.Errorf("$72,000 on $400,000 with $100,000 of premiums: %+v", out.Result)
+	}
 	in.HealthPremiums, in.SepContribution = 60_000_00, 72_000_00
 	if out := Run(in); len(out.Refusals) != 1 || out.Refusals[0].Question != "simpleForm" {
 		t.Errorf("$72,000 on $400,000: %+v", out.Refusals)
@@ -299,6 +314,139 @@ func TestDeductions(t *testing.T) {
 	in.SepContribution = 72_001_00
 	if out := Run(in); len(out.Refusals) != 1 || out.Refusals[0].Question != "sepAboveLimit" {
 		t.Errorf("$72,001 on $400,000: %+v", out.Refusals)
+	}
+}
+
+// TestPlanGetsTheRequest builds the inputs of the plan a second time, by the names of its fields, and compares. The cases are those of the second calculator, so
+// an answer that is sent wrongly only for some amounts would show.
+func TestPlanGetsTheRequest(t *testing.T) {
+	var cases []struct{ Receipts, Expenses, Payments, Premiums, Sep int64 }
+	readJSON(t, "bench/return/blind3/cases.json", &cases)
+	cases = append(cases, struct{ Receipts, Expenses, Payments, Premiums, Sep int64 }{100_000_00, 0, 0, 70_001_00, 0})
+	ids := Questions()
+	for n, c := range cases {
+		in := inScope(c.Receipts, c.Expenses, c.Payments)
+		in.HealthPremiums, in.SepContribution = c.Premiums, c.Sep
+		want := map[string]int64{"grossreceipts": c.Receipts, "expenses": c.Expenses, "estimatedpayments": c.Payments, "healthpremiums": c.Premiums, "sepcontribution": c.Sep}
+		for i, q := range ids {
+			switch (n + i) % 3 {
+			case 0:
+				delete(in.Answers, q.ID)
+				want[strings.ToLower(q.ID)] = 0
+			case 1:
+				want[strings.ToLower(q.ID)] = 1
+			case 2:
+				in.Answers[q.ID] = true
+				want[strings.ToLower(q.ID)] = 2
+			}
+		}
+		p := reflect.ValueOf(plan(in))
+		if p.NumField() != len(want) {
+			t.Fatalf("the plan has %d inputs, the request %d", p.NumField(), len(want))
+		}
+		for i := range p.NumField() {
+			if name := strings.ToLower(p.Type().Field(i).Name); p.Field(i).Int() != want[name] {
+				t.Fatalf("%+v: the plan gets %d for %s, want %d", c, p.Field(i).Int(), name, want[name])
+			}
+		}
+	}
+}
+
+// TestForgottenAnswers checks that the plan itself refuses inputs that nobody filled in: zero is no answer.
+func TestForgottenAnswers(t *testing.T) {
+	if out, err := (kernel.FreelancerReturnPlan{GrossReceipts: 100_000_00}).Run(); err == nil {
+		t.Errorf("a plan without answers gives %d", out.TotalTax)
+	}
+}
+
+// TestDisagreement gives the plan other inputs than the request has. There must be a refusal, and every refusal must have a reason.
+func TestDisagreement(t *testing.T) {
+	in := inScope(100_000_00, 0, 0)
+	for _, change := range []func(*kernel.FreelancerReturnPlan){
+		func(p *kernel.FreelancerReturnPlan) { p.OwnWork = yes },
+		func(p *kernel.FreelancerReturnPlan) { p.Withheld = notStated },
+		func(p *kernel.FreelancerReturnPlan) { p.Married = 7 },
+	} {
+		p := plan(in)
+		change(&p)
+		out := run(in, p)
+		if out.Status != Refused || out.Result != nil || out.Lines != nil || len(out.Refusals) != 1 || out.Refusals[0].Code != "internal" || out.Refusals[0].Reason == "" {
+			t.Errorf("%+v", out)
+		}
+	}
+	// Another reason does not hide the fault.
+	in.Answers["wages"] = true
+	p := plan(in)
+	p.OwnWork = yes
+	if out := run(in, p); len(out.Refusals) != 2 || out.Refusals[0].Question != "wages" || out.Refusals[1].Code != "internal" {
+		t.Errorf("%+v", out.Refusals)
+	}
+}
+
+// TestJSONAgain checks what happens to a request that is read, passed on and read again, and to a response that is read over an older one.
+func TestJSONAgain(t *testing.T) {
+	good, err := json.Marshal(inScope(100_000_00, 0, 20_000_00))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var in Request
+	if err := json.Unmarshal(good, &in); err != nil {
+		t.Fatal(err)
+	}
+	if again, err := json.Marshal(in); err != nil || string(again) != string(good) {
+		t.Errorf("a good request changes on the way: %v", err)
+	}
+	for _, c := range []struct{ name, old, new string }{
+		{"payments null", `"estimatedPaymentsCents":2000000`, `"estimatedPaymentsCents":null`},
+		{"an answer twice", `"married":false`, `"married":false,"married":true`},
+		{"a decimal", `"sepContributionCents":0`, `"sepContributionCents":0.0`},
+		{"an unknown answer without a value", `"married":false`, `"married":false,"extra":null`},
+		{"an unknown answer", `"married":false`, `"married":false,"extra":false`},
+	} {
+		bad := strings.Replace(string(good), c.old, c.new, 1)
+		var in Request
+		if err := json.Unmarshal([]byte(bad), &in); err != nil || bad == string(good) {
+			t.Fatalf("%s: %v", c.name, err)
+		}
+		if out := Run(in); out.Status != Refused || len(out.Refusals) != 1 || out.Refusals[0].Code != "invalid" {
+			t.Errorf("%s: %+v", c.name, out)
+		}
+		if b, err := json.Marshal(in); err == nil {
+			t.Errorf("%s: the faulty request is written again as %.80s", c.name, b)
+		}
+	}
+	answer, _ := json.Marshal(Run(in))
+	in.Answers["married"] = true
+	refusal, _ := json.Marshal(Run(in))
+	var out Response
+	for _, b := range [][]byte{answer, refusal} {
+		if err := json.Unmarshal(b, &out); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if out.Status != Refused || out.Result != nil || out.Lines != nil || out.Assumptions != nil {
+		t.Errorf("the refusal kept parts of the earlier answer: %+v", out)
+	}
+}
+
+// TestCopies changes what the package handed out and checks that the next answer is the same.
+func TestCopies(t *testing.T) {
+	in := inScope(100_000_00, 0, 0)
+	before, _ := json.Marshal(Run(in))
+	out := Run(in)
+	for _, l := range out.Lines {
+		for i := range l.From {
+			l.From[i] = "changed"
+		}
+	}
+	for i := range out.Assumptions {
+		out.Assumptions[i] = "changed"
+	}
+	first := Questions()[0]
+	slices.Reverse(Questions())
+	Questions()[0].Question = "changed"
+	if after, _ := json.Marshal(Run(in)); string(after) != string(before) || Questions()[0] != first {
+		t.Error("a caller can change later answers")
 	}
 }
 
