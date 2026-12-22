@@ -124,6 +124,9 @@ var missing = map[string]string{
 	"incomeTaxWages":      "tax: the 401(k) deferral is more than the pay",
 	"deferredTooMuchEach": "tax: the 401(k) deferral is more than the pay",
 	"deferral":            "tax: a 401(k) deferral above $24,500 a year is not covered; catch-up contributions are not included",
+	"lastYearCheck":       "tax: estimated payments can rely on last year only if it had 12 months and its returns were filed; this corporation needs an estimate of this year's tax",
+	"taxShown":            "tax: last year's federal return showed no tax, so the payments must be based on an estimate of this year's tax",
+	"notLarge":            "tax: a corporation with $1,000,000 or more of taxable income in one of the last three years must base its payments on this year's tax",
 	"rateUsed":            "tax: give the employer's Florida reemployment tax rate, 100 (0.1%) to 6400 (6.4%)",
 }
 

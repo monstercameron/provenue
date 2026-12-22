@@ -407,3 +407,5 @@ HomelessTaxOnSale|rule|sales:0:1000000000000,opened:0:2,lastYearRevenue:0:100000
 SurtaxedPartOfItem|rule|price:0:1000000000000|(min price (cst flSurtaxItemLimit 500000))
 MiamiDadeSalesTaxInvoice|rule|price:0:1000000000000,surtaxed:0:1000000000000|(call HalfUp (+ (* price (cst flSalesTaxRate 6000)) (* (min surtaxed price) (cst mdcSalesSurtaxRate 1000))) (cst rateScale 100000))
 MiamiDadeSalesTaxInvoiceCountyPart|rule|price:0:1000000000000,surtaxed:0:1000000000000|(- (call MiamiDadeSalesTaxInvoice price surtaxed) (call FloridaSalesTaxStatePart price))
+FederalInstallmentFromLastYear|rule|priorTax:0:1000000000000|(call CeilDiv (* priorTax (cst estimatedInstallmentShare 25000)) (cst rateScale 100000))
+FloridaInstallmentFromLastYear|rule|priorTax:0:1000000000000,number:1:4|(- (call CeilDiv (* priorTax number) (cst flEstimatedTaxInstallments 4)) (call CeilDiv (* priorTax (- number 1)) (cst flEstimatedTaxInstallments 4)))

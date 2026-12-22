@@ -4579,4 +4579,35 @@ var Rules = []Rule{
 		},
 		call: func(a []int64) (int64, error) { return MiamiDadeSalesTaxInvoiceCountyPart(a[0], a[1]) },
 	},
+	{
+		Name: "FederalInstallmentFromLastYear", Title: "Federal estimated tax: one installment based on last year", Jurisdiction: "federal", Category: "income",
+		Unit: "cents", Doc: "a quarter of the tax on last year's return, rounded up to a cent. A corporation that pays this on each of the four dates owes no addition to tax for underpayment, whatever this year's tax turns out to be.",
+		Law:     "IRC 6655(c)(1), (d)(1)",
+		Records: []string{"fed-estimated-tax-corporate"},
+		Inputs: []Input{
+			{Name: "priorTax", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Total tax shown on last year's federal return"},
+		},
+		Conditions: []Condition{
+			{Text: "Last year had 12 months, and the corporation filed a return for it that showed a tax", Cite: "IRC 6655(d)(1), last sentence",
+				Source: "federal/usc/sections/s6655.txt", Quote: "Clause (ii) shall not apply if the preceding taxable year was not a taxable year of 12 months, or the corporation did not file a return for such preceding taxable year showing a liability for tax."},
+			{Text: "The corporation, with any predecessor, had less than $1,000,000 of taxable income in each of the last three years", Cite: "IRC 6655(d)(2)(A), (g)(2)",
+				Source: "federal/usc/sections/s6655.txt", Quote: "clause (ii) of paragraph (1)(B) shall not apply in the case of a large corporation."},
+		},
+		call: func(a []int64) (int64, error) { return FederalInstallmentFromLastYear(a[0]) },
+	},
+	{
+		Name: "FloridaInstallmentFromLastYear", Title: "Florida estimated tax: one instalment based on last year", Jurisdiction: "florida", Category: "income",
+		Unit: "cents", Doc: "one of four equal instalments of the tax on last year's income at this year's rate. Odd cents go into the earliest instalments. A corporation that pays them on time owes no penalty or interest for underpayment, whatever this year's tax turns out to be.",
+		Law:     "ss. 220.33(1), 220.34(2)(d)1., Fla. Stat. (2026)",
+		Records: []string{"fl-corporate-estimated-tax"},
+		Inputs: []Input{
+			{Name: "priorTax", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Tax on last year's income at this year's rate"},
+			{Name: "number", Unit: "count", Min: 1, Max: 4, Doc: "Which instalment, 1 to 4"},
+		},
+		Conditions: []Condition{
+			{Text: "The corporation filed a Florida return for last year, and that was a full tax year or was short only because the accounting period changed", Cite: "s. 220.34(2)(d)1., Fla. Stat. (2026); Form F-2220, instructions",
+				Source: "florida/statutes/txt/ch220.txt", Quote: "on the basis of the facts shown on the return for, and the law applicable to, the preceding taxable year"},
+		},
+		call: func(a []int64) (int64, error) { return FloridaInstallmentFromLastYear(a[0], a[1]) },
+	},
 }

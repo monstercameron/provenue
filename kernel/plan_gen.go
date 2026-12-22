@@ -1904,3 +1904,107 @@ var businessYearSteps = []planStep{
 	{ID: "allOwner", Shown: "hidden", Period: "year"},
 	{ID: "allCollected", Shown: "hidden", Period: "year", Estimate: true},
 }
+
+// EstimatedTaxPlan holds the inputs of the plan for the four estimated income tax payments of a
+// corporation for 2026, based on last year alone, so that no payment is short whatever this year's
+// profit is.
+type EstimatedTaxPlan struct {
+	FederalTaxLastYear int64 // Total tax shown on last year's federal return
+	IncomeLastYear     int64 // Last year's adjusted federal income on the Florida return: federal taxable income with Florida's additions, among them Florida tax deducted, and subtractions
+	Fraction           int64 // Last year's Florida apportionment fraction to six decimals; 1,000,000 for a corporation doing business only in Florida
+	LastYearCounts     int64 // Was last year a full tax year of 12 months, and did the corporation file its federal and Florida returns for it?: 0 No, 1 Yes
+	LargestIncome      int64 // Highest federal taxable income in any of the last three years, also of a business that the corporation took over
+}
+
+// EstimatedTaxAnswer holds the named results of EstimatedTaxPlan.
+type EstimatedTaxAnswer struct {
+	Answer
+	Federal1     int64
+	Federal2     int64
+	Federal3     int64
+	Federal4     int64
+	Florida1     int64
+	Florida2     int64
+	Florida3     int64
+	Florida4     int64
+	FederalTotal int64
+	FloridaTotal int64
+}
+
+// Run works out the plan. It returns a *RangeError for input outside the range covered by the proofs.
+func (p EstimatedTaxPlan) Run() (*EstimatedTaxAnswer, error) {
+	federalTaxLastYear := p.FederalTaxLastYear
+	incomeLastYear := p.IncomeLastYear
+	fraction := p.Fraction
+	lastYearCounts := p.LastYearCounts
+	largestIncome := p.LargestIncome
+	if federalTaxLastYear < 0 || federalTaxLastYear > 1_000_000_000_000 {
+		return nil, &RangeError{"EstimatedTax", "federalTaxLastYear", federalTaxLastYear, 0, 1_000_000_000_000}
+	}
+	if incomeLastYear < -1_000_000_000_000 || incomeLastYear > 1_000_000_000_000 {
+		return nil, &RangeError{"EstimatedTax", "incomeLastYear", incomeLastYear, -1_000_000_000_000, 1_000_000_000_000}
+	}
+	if fraction < 0 || fraction > 1_000_000 {
+		return nil, &RangeError{"EstimatedTax", "fraction", fraction, 0, 1_000_000}
+	}
+	if lastYearCounts < 0 || lastYearCounts > 1 {
+		return nil, &RangeError{"EstimatedTax", "lastYearCounts", lastYearCounts, 0, 1}
+	}
+	if largestIncome < 0 || largestIncome > 1_000_000_000_000 {
+		return nil, &RangeError{"EstimatedTax", "largestIncome", largestIncome, 0, 1_000_000_000_000}
+	}
+	a := Answer{plan: estimatedTaxSteps}
+	var lastYearCheck int64 = lastYearCounts
+	if lastYearCheck < 1 || lastYearCheck > 1 {
+		return nil, &RangeError{"EstimatedTax", "lastYearCheck", lastYearCheck, 1, 1}
+	}
+	var taxShown int64 = federalTaxLastYear
+	if taxShown < 1 || taxShown > 1_000_000_000_000 {
+		return nil, &RangeError{"EstimatedTax", "taxShown", taxShown, 1, 1_000_000_000_000}
+	}
+	var notLarge int64 = largestIncome
+	if notLarge < 0 || notLarge > 99_999_999 {
+		return nil, &RangeError{"EstimatedTax", "notLarge", notLarge, 0, 99_999_999}
+	}
+	var floridaTaxLastYear int64 = floridaCorporateIncomeTax(incomeLastYear, fraction)
+	var federal1 int64 = federalInstallmentFromLastYear(federalTaxLastYear)
+	a.tax(4, federal1, federalTaxLastYear, federalTaxLastYear)
+	var federal2 int64 = federalInstallmentFromLastYear(federalTaxLastYear)
+	a.tax(5, federal2, federalTaxLastYear, federalTaxLastYear)
+	var federal3 int64 = federalInstallmentFromLastYear(federalTaxLastYear)
+	a.tax(6, federal3, federalTaxLastYear, federalTaxLastYear)
+	var federal4 int64 = federalInstallmentFromLastYear(federalTaxLastYear)
+	a.tax(7, federal4, federalTaxLastYear, federalTaxLastYear)
+	var florida1 int64 = floridaInstallmentFromLastYear(floridaTaxLastYear, 1)
+	a.tax(8, florida1, floridaTaxLastYear, floridaTaxLastYear, 1)
+	var florida2 int64 = floridaInstallmentFromLastYear(floridaTaxLastYear, 1+1)
+	a.tax(9, florida2, floridaTaxLastYear, floridaTaxLastYear, 1+1)
+	var florida3 int64 = floridaInstallmentFromLastYear(floridaTaxLastYear, 1+1+1)
+	a.tax(10, florida3, floridaTaxLastYear, floridaTaxLastYear, 1+1+1)
+	var florida4 int64 = floridaInstallmentFromLastYear(floridaTaxLastYear, 1+1+1+1)
+	a.tax(11, florida4, floridaTaxLastYear, floridaTaxLastYear, 1+1+1+1)
+	var federalTotal int64 = federal1 + federal2 + federal3 + federal4
+	var floridaTotal int64 = florida1 + florida2 + florida3 + florida4
+	var safe int64 = 0
+	a.assume(14)
+	a.Values = []int64{federalTaxLastYear, incomeLastYear, fraction, lastYearCounts, largestIncome, lastYearCheck, taxShown, notLarge, floridaTaxLastYear, federal1, federal2, federal3, federal4, florida1, florida2, florida3, florida4, federalTotal, floridaTotal, safe}
+	return &EstimatedTaxAnswer{a, federal1, federal2, federal3, federal4, florida1, florida2, florida3, florida4, federalTotal, floridaTotal}, nil
+}
+
+var estimatedTaxSteps = []planStep{
+	{ID: "lastYearCheck", Shown: "hidden", Period: "year"},
+	{ID: "taxShown", Shown: "hidden", Period: "year"},
+	{ID: "notLarge", Shown: "hidden", Period: "year"},
+	{ID: "floridaTaxLastYear", Shown: "hidden", Period: "year", Rule: "FloridaCorporateIncomeTax", Settles: "year", PeriodLaw: "s. 220.11(1), Fla. Stat. (2026)"},
+	{ID: "federal1", Shown: "tax", Label: "First federal estimated payment", Government: "federal", PaidBy: "business", Form: "Estimated tax", Due: "April 15, 2026", Period: "year", Rule: "FederalInstallmentFromLastYear", Settles: "year", PeriodLaw: "IRC 6655(c)(1)"},
+	{ID: "federal2", Shown: "tax", Label: "Second federal estimated payment", Government: "federal", PaidBy: "business", Form: "Estimated tax", Due: "June 15, 2026", Period: "year", Rule: "FederalInstallmentFromLastYear", Settles: "year", PeriodLaw: "IRC 6655(c)(1)"},
+	{ID: "federal3", Shown: "tax", Label: "Third federal estimated payment", Government: "federal", PaidBy: "business", Form: "Estimated tax", Due: "September 15, 2026", Period: "year", Rule: "FederalInstallmentFromLastYear", Settles: "year", PeriodLaw: "IRC 6655(c)(1)"},
+	{ID: "federal4", Shown: "tax", Label: "Fourth federal estimated payment", Government: "federal", PaidBy: "business", Form: "Estimated tax", Due: "December 15, 2026", Period: "year", Rule: "FederalInstallmentFromLastYear", Settles: "year", PeriodLaw: "IRC 6655(c)(1)"},
+	{ID: "florida1", Shown: "tax", Label: "First Florida estimated payment", Government: "florida", PaidBy: "business", Form: "Form F-1120ES", Due: "June 1, 2026", Period: "year", Rule: "FloridaInstallmentFromLastYear", Settles: "year", PeriodLaw: "s. 220.24(1), Fla. Stat. (2026)"},
+	{ID: "florida2", Shown: "tax", Label: "Second Florida estimated payment", Government: "florida", PaidBy: "business", Form: "Form F-1120ES", Due: "June 30, 2026", Period: "year", Rule: "FloridaInstallmentFromLastYear", Settles: "year", PeriodLaw: "s. 220.24(1), Fla. Stat. (2026)"},
+	{ID: "florida3", Shown: "tax", Label: "Third Florida estimated payment", Government: "florida", PaidBy: "business", Form: "Form F-1120ES", Due: "September 30, 2026", Period: "year", Rule: "FloridaInstallmentFromLastYear", Settles: "year", PeriodLaw: "s. 220.24(1), Fla. Stat. (2026)"},
+	{ID: "florida4", Shown: "tax", Label: "Fourth Florida estimated payment", Government: "florida", PaidBy: "business", Form: "Form F-1120ES", Due: "December 31, 2026", Period: "year", Rule: "FloridaInstallmentFromLastYear", Settles: "year", PeriodLaw: "s. 220.24(1), Fla. Stat. (2026)"},
+	{ID: "federalTotal", Shown: "hidden", Period: "year"},
+	{ID: "floridaTotal", Shown: "hidden", Period: "year"},
+	{ID: "safe", Shown: "assumption", Label: "These payments avoid underpayment charges whatever this year's tax is. If this year's tax will be lower than last year's, smaller payments can be enough.", Period: "year"},
+}

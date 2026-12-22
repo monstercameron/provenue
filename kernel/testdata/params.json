@@ -1808,6 +1808,8 @@
 {"name":"settledPropertyTax","value":6,"unit":"period","shown":"January 1 of each year","cite":"s. 192.042(1), Fla. Stat. (2026)","source":"florida/statutes/txt/ch192.txt","quote":"Real property, on January 1 of each year."},
 {"name":"settledCorporateTax","value":2,"unit":"period","shown":"each taxable year","cite":"IRC 11(a)","source":"federal/usc/sections/s11.txt","quote":"imposed for each taxable year on the taxable income of every corporation"},
 {"name":"settledFloridaCorporateTax","value":2,"unit":"period","shown":"each taxable year","cite":"s. 220.11(1), Fla. Stat. (2026)","source":"florida/statutes/txt/ch220.txt","quote":"imposed on every taxpayer for each taxable year"},
+{"name":"settledEstimatedInstallment","value":2,"unit":"period","shown":"each taxable year","cite":"IRC 6655(c)(1)","source":"federal/usc/sections/s6655.txt","quote":"There shall be 4 required installments for each taxable year."},
+{"name":"settledFloridaInstallment","value":2,"unit":"period","shown":"taxable year","cite":"s. 220.24(1), Fla. Stat. (2026)","source":"florida/statutes/txt/ch220.txt","quote":"Every taxpayer shall make a declaration of estimated tax for the taxable year"},
 {"name":"settledSelfEmploymentTax","value":2,"unit":"period","shown":"each taxable year","cite":"IRC 1401(a)","source":"federal/usc/sections/s1401.txt","quote":"imposed for each taxable year, on the self-employment income"},
 {"name":"settledIncomeTax","value":2,"unit":"period","shown":"taxable year","cite":"IRC 441(a)","source":"federal/usc/sections/s441.txt","quote":"computed on the basis of the taxpayer’s taxable year"}
 ]

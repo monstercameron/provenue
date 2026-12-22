@@ -23,6 +23,7 @@ import TaxKernel.MiamiDade.BusinessTax
 import TaxKernel.MiamiDade.Combined
 import TaxKernel.Business.Payroll
 import TaxKernel.Business.Sales
+import TaxKernel.Business.Estimates
 import TaxKernel.Business.Taxes
 /-!
 # The library: every rule and constant that is shipped, and the checks that hold for all of them
@@ -42,7 +43,7 @@ def Rules : List Rule :=
   [halfUp, ceilDiv] ++ Federal.withholdingRules ++ Federal.payrollRules ++ Federal.incomeRules ++
   Florida.salesRules ++ Florida.corporateRules ++ Florida.employmentRules ++ Florida.documentRules ++ Composite.compositeRules ++
   Federal.businessRules ++ Federal.penaltyRules ++ Federal.specialRules ++ Federal.exciseRules ++ Federal.alcoholTobaccoRules ++ Florida.salesMoreRules ++ Florida.utilityRules ++ Florida.filingRules ++ Florida.industryRules ++
-  MiamiDade.propertyRules ++ MiamiDade.localRules ++ MiamiDade.businessTaxRules ++ MiamiDade.combinedRules ++ Business.payrollPeriodRules ++ Business.saleRules
+  MiamiDade.propertyRules ++ MiamiDade.localRules ++ MiamiDade.businessTaxRules ++ MiamiDade.combinedRules ++ Business.payrollPeriodRules ++ Business.saleRules ++ Business.estimateRules
 
 /-- **No rule can overflow, divide by zero or leave its declared range.**
 Law: none; this is about the machine.

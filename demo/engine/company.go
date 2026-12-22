@@ -188,7 +188,7 @@ func New(f Facts) (*Company, error) {
 	for _, t := range c.incomeTaxes(f.ProfitSoFar) {
 		quarter := t.instalment
 		c.owe(t.fourth, Opening, quarter, t.fourth.Name)
-		c.owe(t.rest, Opening, t.year-4*quarter, t.rest.Name)
+		c.owe(t.rest, Opening, t.year-t.estimates, t.rest.Name)
 	}
 	c.Month = 0
 	c.openMonth()
@@ -371,8 +371,9 @@ const wholeYear = 1_000_000
 
 // incomeTax is one of the two income taxes: the tax on the year so far, the size of one estimated payment, and the two debts that are left.
 type incomeTax struct {
-	year, instalment Money
-	fourth, rest     Due
+	// year is the tax on the profit so far, instalment the fourth estimated payment, and estimates all four together.
+	year, instalment, estimates Money
+	fourth, rest                Due
 }
 
 // incomeTaxes works out both income taxes on a profit.
@@ -384,17 +385,22 @@ func (c *Company) incomeTaxes(profit Money) [2]incomeTax {
 	fl := d.ask(year, "corporateTax_correct", "FloridaCorporateIncomeTax", int64(profit), wholeYear)
 	fedLast := d.ask("Last year's income", "corporate_order", "FederalCorporateTaxAfterFlorida", last, wholeYear)
 	flLast := d.ask("Last year's income", "corporateTax_correct", "FloridaCorporateIncomeTax", last, wholeYear)
-	fourth := "The fourth estimated payment"
-	fedPart := d.ask(fourth, "corpInstallment_sum", "CorporateEstimatedInstallment", max(fed.Value, fedLast.Value), fedLast.Value, 1, max(int64(profit), last), 4)
-	flPart := d.ask(fourth, "installment_sum", "FloridaCorporateInstallment", flLast.Value, 4, 0) // 0: a profit was expected from the start of the year
+	// The plan takes last year's figures only, and it is proved that its payments are enough whatever this year brings. Last year was the best of three.
+	plan, err := tax.ComputeEstimates(tax.EstimateInput{FederalTaxLastYear: fedLast.Money(), FloridaIncomeLastYear: Money(last), LastYearCounts: true, LargestIncome: Money(last)})
+	if err != nil {
+		c.check(err)
+		return [2]incomeTax{}
+	}
+	part := func(theorem string, l tax.Line) Ask { return d.ask("The fourth estimated payment", theorem, l.Rule, l.Args...) }
+	fedPart, flPart := part("safeInstallment_enough", plan.Federal[3]), part("floridaSafe_enough", plan.Florida[3])
 	at := func(id, name string, g tax.Government, form string, why ...Ask) Due {
 		return Due{ID: id, Name: name, Gov: g, Account: IncomeTaxOwed, Date: c.date(form, g, december), Why: why}
 	}
 	return [2]incomeTax{
-		{fed.Money(), fedPart.Money(),
+		{fed.Money(), fedPart.Money(), plan.FederalTotal,
 			at("federal estimate", "Federal income tax, fourth estimated payment", tax.Federal, "Estimated tax", fedLast, fedPart),
 			at("federal rest", "Federal income tax, rest of the year's tax", tax.Federal, "Form 1120", fed, fedPart)},
-		{fl.Money(), flPart.Money(),
+		{fl.Money(), flPart.Money(), plan.FloridaTotal,
 			at("florida estimate", "Florida income tax, fourth estimated payment", tax.Florida, "Form F-1120ES", flLast, flPart),
 			at("florida rest", "Florida income tax, rest of the year's tax", tax.Florida, "Form F-1120", fl, flPart)},
 	}

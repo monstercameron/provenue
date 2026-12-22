@@ -53,7 +53,7 @@ One line per research record. A record is a tax, a fee, a penalty or a piece of 
 | Individual charitable deduction floor (0.5%) | 26 U.S.C. § 170(b)(1)(I) | `CharitableDeductionAfterFloor` |
 | Net operating loss deduction (80% limit) | 26 U.S.C. § 172(a)(2)(A) | `NetOperatingLossDeduction` |
 | Excess business loss limit (section 461(l)) | Rev. Proc. 2025-32 (2026 amounts) section 4.31 | `ExcessBusinessLoss` |
-| Corporate estimated tax and underpayment addition | 26 U.S.C. § 6655(d)(1)(A) | `CorporateEstimatedInstallment`, `EstimatedTaxAddition` |
+| Corporate estimated tax and underpayment addition | 26 U.S.C. § 6655(d)(1)(A) | `CorporateEstimatedInstallment`, `EstimatedTaxAddition`, `FederalInstallmentFromLastYear` |
 | Individual estimated tax and underpayment addition | 26 U.S.C. § 6654(d)(1)(B)(i) | `OwnerEstimatedTaxRequired`, `OwnerEstimatedInstallment`, `EstimatedTaxAddition` |
 | Unrelated business income tax | 26 U.S.C. § 511(a)(1) | `UnrelatedBusinessIncomeTax` |
 | Small and captive insurance company alternative tax | Rev. Proc. 2025-32 (2026 amounts) section 4.37 | `SmallInsuranceCompanyTax` |
@@ -172,7 +172,7 @@ One line per research record. A record is a tax, a fee, a penalty or a piece of 
 | Administrative collection processing fee | s. 213.24(3)(c), F.S. (2026) | `FloridaCollectionFee` |
 | Corporate income/franchise tax, 5.5% | s. 220.11(2)(a), F.S. (2026) | `FloridaCorporateIncomeTax`, `FederalCorporateTaxAfterFlorida`, `CorporateIncomeTaxesCombined` |
 | Corporate income tax apportionment fraction | s. 220.15(1), F.S. (2026) | `FloridaApportionmentFraction` |
-| Corporate estimated tax | s. 220.24(1), F.S. (2026) | `FloridaCorporateInstallment`, `FloridaCorporateUnderpayment`, `FloridaEstimatedTaxPenalty`, `FloridaEstimatedTaxInterest` |
+| Corporate estimated tax | s. 220.24(1), F.S. (2026) | `FloridaCorporateInstallment`, `FloridaCorporateUnderpayment`, `FloridaEstimatedTaxPenalty`, `FloridaEstimatedTaxInterest`, `FloridaInstallmentFromLastYear` |
 | Corporate income tax late penalties | Form F-1120N, Late-Filed Return | `FloridaCorporateLatePenaltyOnTax`, `FloridaCorporateLatePenalty` |
 | Reemployment (state unemployment) tax | Form RT-89 | `FloridaReemploymentTax`, `FloridaReemploymentTaxNewEmployer`, `EmployerPayrollTaxes`, `QuarterReemploymentWages`, `FloridaReemploymentTaxQuarter`, `FloridaReemploymentTaxYear` |
 | Reemployment tax late report penalty and interest | s. 443.141(1)(b), F.S. (2026) | `FloridaReemploymentLatePenalty` |

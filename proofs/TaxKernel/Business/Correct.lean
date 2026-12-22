@@ -234,13 +234,13 @@ theorem no_estimate_added_up : ∀ p ∈ Plans, ∀ (k : Nat) (s : Step), p.step
 
 /-- **Which amounts are estimates.**
 Law: Forms 941, 940 and RT-6 for the employer's taxes on a paycheck; ss. 212.05 and 125.0104, Fla. Stat., for sales taxes, which are due on each sale.
-Says: on a paycheck the estimates are the employer's four taxes, their total and the cost that includes it. A sale, a purchase, a property tax bill and a year of payroll have none. In the business year they
+Says: on a paycheck the estimates are the employer's four taxes, their total and the cost that includes it. A sale, a purchase, a property tax bill, a year of payroll and the estimated payments of a corporation have none: a payment on account is fixed when it is due. In the business year they
 are the sales, room and food taxes, which are computed on the year's total instead of each receipt, and the totals of money collected that include them; the business's and the owner's own taxes are not among them.
 Why: the reader sees this mark. The list is written out here so that it cannot change unnoticed. -/
 theorem estimates_listed : Plans.map (fun p => (p.name, p.estimates)) =
     [("Paycheck", ["employerSocialSecurity", "employerMedicare", "futa", "reemployment", "employerTax", "employerCost"]), ("Sale", []), ("Closing", []), ("PropertyBill", []), ("PayrollYear", []),
      ("BusinessYear", ["goodsStateTax", "goodsCountyTax", "roomsStateTax", "roomsCountyTax", "roomTourist", "roomSports", "roomConvention", "roomMiamiBeach", "roomBalHarbour", "roomSurfside",
-       "foodStateTax", "foodCountyTax", "foodHotel", "foodHomeless", "foodHomelessStart", "foodHomelessLater", "foodMiamiBeach", "foodBalHarbour", "foodSurfside", "floridaCollected", "countyCollected", "allCollected"])] := by decide +kernel
+       "foodStateTax", "foodCountyTax", "foodHotel", "foodHomeless", "foodHomelessStart", "foodHomelessLater", "foodMiamiBeach", "foodBalHarbour", "foodSurfside", "floridaCollected", "countyCollected", "allCollected"]), ("EstimatedTax", [])] := by decide +kernel
 
 /-- A year of FUTA added up from paychecks, as the business layer once did it: groups of paychecks, each multiplied and added to a yearly total. -/
 def addsPaychecks : Plan := B.plan "AddsPaychecks" "" "Checks" do

@@ -6682,3 +6682,26 @@ func acaPaymentNoCoverageYear(fullTime int64) int64 {
 	}
 	return 0
 }
+
+// FederalInstallmentFromLastYear computes a quarter of the tax on last year's return, rounded up to a
+// cent. A corporation that pays this on each of the four dates owes no addition to tax for
+// underpayment, whatever this year's tax turns out to be.
+//
+// Law: IRC 6655(c)(1), (d)(1)
+//
+// Arguments:
+//   - priorTax: Total tax shown on last year's federal return (cents)
+//
+// Applies only if:
+//   - Last year had 12 months, and the corporation filed a return for it that showed a tax (IRC 6655(d)(1), last sentence)
+//   - The corporation, with any predecessor, had less than $1,000,000 of taxable income in each of the last three years (IRC 6655(d)(2)(A), (g)(2))
+func FederalInstallmentFromLastYear(priorTax int64) (int64, error) {
+	if priorTax < 0 || priorTax > 1_000_000_000_000 {
+		return 0, &RangeError{"FederalInstallmentFromLastYear", "priorTax", priorTax, 0, 1_000_000_000_000}
+	}
+	return federalInstallmentFromLastYear(priorTax), nil
+}
+
+func federalInstallmentFromLastYear(priorTax int64) int64 {
+	return ceilDiv(priorTax*estimatedInstallmentShare, rateScale)
+}

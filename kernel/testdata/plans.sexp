@@ -315,3 +315,24 @@ step|countyCollected||(+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ goodsCountyTa
 step|allBusiness||(+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ yearEmployerSocialSecurity yearEmployerMedicare) yearFuta) yearReemployment) coveragePayment) landSchools) landCounty) landCity) landRegional) equipmentSchools) equipmentCounty) equipmentCity) equipmentRegional) floridaCorporate) federalCorporate)|||Business|Shown=hidden|Period=year
 step|allOwner||(+ (+ ownSelfEmployment ownAdditionalMedicare) ownIncomeTax)|||Owner|Shown=hidden|Period=year
 step|allCollected||(+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ yearIncomeTax yearSocialSecurity) yearMedicare) yearAdditionalMedicare) goodsStateTax) goodsCountyTax) roomsStateTax) roomsCountyTax) roomTourist) roomSports) roomConvention) roomMiamiBeach) roomBalHarbour) roomSurfside) foodStateTax) foodCountyTax) foodHotel) foodHomeless) foodHomelessStart) foodHomelessLater) foodMiamiBeach) foodBalHarbour) foodSurfside)|||Collected|Shown=hidden|Period=year|Estimate=true
+plan|EstimatedTax|
+input|federalTaxLastYear|0|1000000000000
+input|incomeLastYear|-1000000000000|1000000000000
+input|fraction|0|1000000
+input|lastYearCounts|0|1
+input|largestIncome|0|1000000000000
+step|lastYearCheck||lastYearCounts|1:1|||Shown=hidden|Period=year
+step|taxShown||federalTaxLastYear|1:1000000000000|||Shown=hidden|Period=year
+step|notLarge||largestIncome|0:99999999|||Shown=hidden|Period=year
+step|floridaTaxLastYear||(call FloridaCorporateIncomeTax incomeLastYear fraction)||||Shown=hidden|Period=year|Rule=FloridaCorporateIncomeTax|Settles=year|PeriodLaw=s. 220.11(1), Fla. Stat. (2026)
+step|federal1||(call FederalInstallmentFromLastYear federalTaxLastYear)||federalTaxLastYear|Federal1|Shown=tax|Label=First federal estimated payment|Government=federal|PaidBy=business|Form=Estimated tax|Due=April 15, 2026|Period=year|Rule=FederalInstallmentFromLastYear|Settles=year|PeriodLaw=IRC 6655(c)(1)
+step|federal2||(call FederalInstallmentFromLastYear federalTaxLastYear)||federalTaxLastYear|Federal2|Shown=tax|Label=Second federal estimated payment|Government=federal|PaidBy=business|Form=Estimated tax|Due=June 15, 2026|Period=year|Rule=FederalInstallmentFromLastYear|Settles=year|PeriodLaw=IRC 6655(c)(1)
+step|federal3||(call FederalInstallmentFromLastYear federalTaxLastYear)||federalTaxLastYear|Federal3|Shown=tax|Label=Third federal estimated payment|Government=federal|PaidBy=business|Form=Estimated tax|Due=September 15, 2026|Period=year|Rule=FederalInstallmentFromLastYear|Settles=year|PeriodLaw=IRC 6655(c)(1)
+step|federal4||(call FederalInstallmentFromLastYear federalTaxLastYear)||federalTaxLastYear|Federal4|Shown=tax|Label=Fourth federal estimated payment|Government=federal|PaidBy=business|Form=Estimated tax|Due=December 15, 2026|Period=year|Rule=FederalInstallmentFromLastYear|Settles=year|PeriodLaw=IRC 6655(c)(1)
+step|florida1||(call FloridaInstallmentFromLastYear floridaTaxLastYear 1)||floridaTaxLastYear|Florida1|Shown=tax|Label=First Florida estimated payment|Government=florida|PaidBy=business|Form=Form F-1120ES|Due=June 1, 2026|Period=year|Rule=FloridaInstallmentFromLastYear|Settles=year|PeriodLaw=s. 220.24(1), Fla. Stat. (2026)
+step|florida2||(call FloridaInstallmentFromLastYear floridaTaxLastYear (+ 1 1))||floridaTaxLastYear|Florida2|Shown=tax|Label=Second Florida estimated payment|Government=florida|PaidBy=business|Form=Form F-1120ES|Due=June 30, 2026|Period=year|Rule=FloridaInstallmentFromLastYear|Settles=year|PeriodLaw=s. 220.24(1), Fla. Stat. (2026)
+step|florida3||(call FloridaInstallmentFromLastYear floridaTaxLastYear (+ (+ 1 1) 1))||floridaTaxLastYear|Florida3|Shown=tax|Label=Third Florida estimated payment|Government=florida|PaidBy=business|Form=Form F-1120ES|Due=September 30, 2026|Period=year|Rule=FloridaInstallmentFromLastYear|Settles=year|PeriodLaw=s. 220.24(1), Fla. Stat. (2026)
+step|florida4||(call FloridaInstallmentFromLastYear floridaTaxLastYear (+ (+ (+ 1 1) 1) 1))||floridaTaxLastYear|Florida4|Shown=tax|Label=Fourth Florida estimated payment|Government=florida|PaidBy=business|Form=Form F-1120ES|Due=December 31, 2026|Period=year|Rule=FloridaInstallmentFromLastYear|Settles=year|PeriodLaw=s. 220.24(1), Fla. Stat. (2026)
+step|federalTotal||(+ (+ (+ federal1 federal2) federal3) federal4)|||FederalTotal|Shown=hidden|Period=year
+step|floridaTotal||(+ (+ (+ florida1 florida2) florida3) florida4)|||FloridaTotal|Shown=hidden|Period=year
+step|safe||0||||Shown=assumption|Label=These payments avoid underpayment charges whatever this year's tax is. If this year's tax will be lower than last year's, smaller payments can be enough.|Period=year

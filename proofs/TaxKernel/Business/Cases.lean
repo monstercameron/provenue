@@ -530,4 +530,61 @@ theorem profit_takes_each_tax_once (ρ : Env) (rows : List Env) (out : Env) (h :
   rw [a]; show _ - yearPlan.get out "employerTax" - yearPlan.get out "propertyTax" = _
   rw [b, c]
 
+/-! ## Estimated income tax -/
+
+/-- **The four estimated payments of a corporation are based on last year, and no result of this year makes one of them short.**
+Law: IRC 6655(d)(1)(B)(ii), (d)(2) and (g)(2); ss. 220.33(1) and 220.34(2)(d), Fla. Stat.
+Says: for every accepted input, each federal payment is at least a quarter of the smaller of last year's tax p and this year's tax c, for every c; the Florida payments up to date n reach n quarters of the smaller of 90% of this
+year's tax t and the tax on last year's income at this year's rate, for every t, and add up to the latter. The plan refuses a corporation without a full year and its returns before this one, one whose last return showed no
+tax, and one with $1,000,000 or more of income in one of the last three years.
+Why: the choice of the year was made in ordinary code. Here it is a theorem about all possible outcomes, which this year's profit so far does not satisfy. A test may miss the wrong year; this statement would be false.
+Limits: a large corporation needs an estimate of this year's tax (`corpInstallment_sum`). -/
+theorem estimates_safe (p x f w g : Int) (out : Env) (h : estimatePlan.run [p, x, f, w, g] [] = some out) (c t : Int) :
+    (w = 1 ∧ 0 < p ∧ g < 100000000) ∧
+    (∀ k ∈ ["federal1", "federal2", "federal3", "federal4"], min c p ≤ 4 * estimatePlan.get out k ∧ 4 * estimatePlan.get out k < p + 4) ∧
+    (let y := Florida.corporateTax.run [x, f]; let paid := fun n => floridaPaid y n
+      (∀ n ≤ 4, 10 * y ≤ 9 * t → n * (10 * y) ≤ 40 * paid n) ∧ (0 ≤ y → ∀ n ≤ 4, 9 * t ≤ 10 * y → n * (9 * t) ≤ 40 * paid n) ∧
+      estimatePlan.get out "florida1" = paid 1 ∧ estimatePlan.get out "florida1" + estimatePlan.get out "florida2" = paid 2 ∧
+      estimatePlan.get out "florida1" + estimatePlan.get out "florida2" + estimatePlan.get out "florida3" = paid 3 ∧ estimatePlan.get out "floridaTotal" = y) := by
+  have e := run_vals _ _ _ h
+  have hp : estimatePlan ∈ Plans := by simp [Plans]
+  have g1 := guard_of estimatePlan hp h "lastYearCheck" (by decide +kernel)
+  have g2 := guard_of estimatePlan hp h "taxShown" (by decide +kernel)
+  have g3 := guard_of estimatePlan hp h "notLarge" (by decide +kernel)
+  have a1 : decide (1 ≤ w ∧ w ≤ 1) = true := by rw [e] at g1; refine Eq.trans ?_ g1; kernel_rfl
+  have a2 : decide (1 ≤ p ∧ p ≤ maxAmt) = true := by rw [e] at g2; refine Eq.trans ?_ g2; kernel_rfl
+  have a3 : decide (0 ≤ g ∧ g ≤ 99999999) = true := by rw [e] at g3; refine Eq.trans ?_ g3; kernel_rfl
+  simp only [decide_eq_true_eq] at a1 a2 a3
+  have fed : ∀ k ∈ ["federal1", "federal2", "federal3", "federal4"], estimatePlan.get out k = safeInstallment.run [p] := by
+    intro k hk
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hk
+    rcases hk with rfl | rfl | rfl | rfl <;> rw [e] <;> kernel_rfl
+  have enough := safeInstallment_enough p c 0 1 (by omega) (by decide)
+  refine ⟨⟨by omega, by omega, by omega⟩, fun k hk => by rw [fed k hk]; exact ⟨enough.1, enough.2.1⟩, ?_⟩
+  have f1 : estimatePlan.get out "florida1" = floridaSafeInstallment.run [Florida.corporateTax.run [x, f], 1] := by rw [e]; kernel_rfl
+  have f2 : estimatePlan.get out "florida2" = floridaSafeInstallment.run [Florida.corporateTax.run [x, f], 2] := by rw [e]; kernel_rfl
+  have f3 : estimatePlan.get out "florida3" = floridaSafeInstallment.run [Florida.corporateTax.run [x, f], 3] := by rw [e]; kernel_rfl
+  have ft : estimatePlan.get out "floridaTotal" = floridaSafeInstallment.run [Florida.corporateTax.run [x, f], 1] + floridaSafeInstallment.run [Florida.corporateTax.run [x, f], 2] +
+      floridaSafeInstallment.run [Florida.corporateTax.run [x, f], 3] + floridaSafeInstallment.run [Florida.corporateTax.run [x, f], 4] := by rw [e]; kernel_rfl
+  rw [f1, f2, f3, ft]
+  generalize Florida.corporateTax.run [x, f] = y
+  have z : ∀ n ≤ 4, _ := fun n hn => floridaSafe_enough y t n hn
+  have total := (z 0 (by decide)).2.2.2
+  have u : floridaPaid y 4 = 0 + floridaSafeInstallment.run [y, 1] + floridaSafeInstallment.run [y, 2] + floridaSafeInstallment.run [y, 3] + floridaSafeInstallment.run [y, 4] := rfl
+  have u1 : floridaPaid y 1 = 0 + floridaSafeInstallment.run [y, 1] := rfl
+  have u2 : floridaPaid y 2 = 0 + floridaSafeInstallment.run [y, 1] + floridaSafeInstallment.run [y, 2] := rfl
+  have u3 : floridaPaid y 3 = 0 + floridaSafeInstallment.run [y, 1] + floridaSafeInstallment.run [y, 2] + floridaSafeInstallment.run [y, 3] := rfl
+  show (∀ n ≤ 4, _ → n * (10 * y) ≤ 40 * floridaPaid y n) ∧ (_ → ∀ n ≤ 4, _ → n * (9 * t) ≤ 40 * floridaPaid y n) ∧ _ = floridaPaid y 1 ∧ _ = floridaPaid y 2 ∧ _ = floridaPaid y 3 ∧ _ = y
+  refine ⟨fun n hn => (z n hn).2.1, fun hy n hn => (z n hn).2.2.1 hy, by omega, by omega, by omega, by omega⟩
+
+/-- **A corporation with $298,000 of income last year pays $14,928.90 to the IRS and $3,410.00 to Florida each time.**
+Law: as above; IRC 11(b) (21%), ss. 220.11(2) and 220.14, Fla. Stat. (5.5% above $50,000).
+Says: Florida's tax on last year is 5.5% of $248,000, which is $13,640.00; the federal tax is 21% of $284,360, which is $59,715.60. The eight payments are quarters of these. With $1,000,000 of income in one of the last three years, or
+without tax last year, the plan refuses.
+Why: worked by hand. This is the invented company of the demo. -/
+theorem estimates_example :
+    (estimatePlan.run [5971560, 29800000, 1000000, 1, 29800000] []).map (fun o => ["federal1", "federal4", "federalTotal", "florida1", "florida4", "floridaTotal"].map (estimatePlan.get o)) =
+      some [1492890, 1492890, 5971560, 341000, 341000, 1364000] ∧
+    estimatePlan.run [5971560, 29800000, 1000000, 1, 100000000] [] = none ∧ estimatePlan.run [0, 29800000, 1000000, 1, 29800000] [] = none ∧ estimatePlan.run [5971560, 29800000, 1000000, 0, 29800000] [] = none := by decide +kernel
+
 end TaxKernel.Business

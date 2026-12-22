@@ -421,6 +421,32 @@ def yearPlan : Plan := B.plan "BusinessYear" "the taxes of a business in Miami-D
   for (who, whoField, qs) in bearers do
     step_ (result ("all" ++ who) whoField .year (← linesSoFar (fromAny qs)))
 
-def Plans : List Plan := [paycheckPlan, salePlan, closingPlan, propertyPlan, payrollPlan, yearPlan]
+/-! ## Estimated income tax -/
+
+/-- The ends of the four parts of a tax year, with the dates for the calendar year 2026. The numbers are written as sums of ones, because a plan holds no other numbers. -/
+def quarters : List (String × String × Expr × String × String) :=
+  [("1", "First", one, "April 15, 2026", "June 1, 2026"), ("2", "Second", one + one, "June 15, 2026", "June 30, 2026"), ("3", "Third", one + one + one, "September 15, 2026", "September 30, 2026"),
+   ("4", "Fourth", one + one + one + one, "December 15, 2026", "December 31, 2026")]
+
+/-- It asks for nothing about this year, so the wrong year cannot be entered. -/
+def estimatePlan : Plan := B.plan "EstimatedTax" "the four estimated income tax payments of a corporation for 2026, based on last year alone, so that no payment is short whatever this year's profit is." "" do
+  let prior ← input (amt "federalTaxLastYear" "Total tax shown on last year's federal return")
+  let income_ ← input ⟨"incomeLastYear", "cents", -maxAmt, maxAmt, "Last year's adjusted federal income on the Florida return: federal taxable income with Florida's additions, among them Florida tax deducted, and subtractions"⟩
+  let fraction ← input ⟨"fraction", "fraction", 0, 1000000, "Last year's Florida apportionment fraction to six decimals; 1,000,000 for a corporation doing business only in Florida"⟩
+  let full ← input (yesNo "lastYearCounts" "Was last year a full tax year of 12 months, and did the corporation file its federal and Florida returns for it?")
+  let largest ← input (amt "largestIncome" "Highest federal taxable income in any of the last three years, also of a business that the corporation took over")
+  step_ (hidden "lastYearCheck" .year (.amount full) [] (some ⟨1, 1⟩))
+  step_ (hidden "taxShown" .year (.amount prior) [] (some ⟨1, maxAmt⟩))
+  step_ (hidden "notLarge" .year (.amount largest) [] (some ⟨0, estLarge.value - 1⟩))
+  let state ← step (hidden "floridaTaxLastYear" .year (.tax tFloridaCorporate [income_, fraction]))
+  for (n, name, _, due, _) in quarters do
+    step_ { line ("federal" ++ n) (name ++ " federal estimated payment") .federal .business "Estimated tax" due .year tFederalInstallment [prior] with field := "Federal" ++ n }
+  for (n, name, e, _, due) in quarters do
+    step_ { line ("florida" ++ n) (name ++ " Florida estimated payment") .florida .business "Form F-1120ES" due .year tFloridaInstallment [state, e] with field := "Florida" ++ n }
+  step_ (result "federalTotal" "FederalTotal" .year (← linesSoFar (fromGov .federal [.business])))
+  step_ (result "floridaTotal" "FloridaTotal" .year (← linesSoFar (fromGov .florida [.business])))
+  assume_ "safe" "These payments avoid underpayment charges whatever this year's tax is. If this year's tax will be lower than last year's, smaller payments can be enough."
+
+def Plans : List Plan := [paycheckPlan, salePlan, closingPlan, propertyPlan, payrollPlan, yearPlan, estimatePlan]
 
 end TaxKernel.Business

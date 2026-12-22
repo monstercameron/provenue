@@ -86,7 +86,7 @@ inputs. Each record in `research/` states when a tax applies; a tax professional
 
 # The theorems
 
-465 headline theorems with notes, 215 supporting lemmas, 384 shipped rules.
+470 headline theorems with notes, 217 supporting lemmas, 386 shipped rules.
 
 ## The rule language and its two meanings
 
@@ -5443,6 +5443,51 @@ theorem invoice_correct (p t : Int) :
 ```
 
 
+## Estimated income tax when this year's profit is not known yet
+
+Source: [`proofs/TaxKernel/Business/Estimates.lean`](TaxKernel/Business/Estimates.lean)
+
+A corporation pays its income tax in four parts during the year, before it knows the year's profit. Both governments offer a safe way out: payments based on *last* year are never short, whatever this year brings
+(IRC 6655(d)(1)(B)(ii); s. 220.34(2)(d)1., Fla. Stat.). The two rules here give these payments. They do not ask for this year's profit, so nobody can enter the wrong year.
+`CorporateEstimatedInstallment` and `FloridaCorporateInstallment` give the parts when this year's tax is known or estimated.
+
+### Federal payments based on last year are enough for every possible tax of this year
+
+- **Law:** IRC 6655(d)(1): the required installment is "25 percent of the required annual payment", and that payment is "the lesser of" this year's tax and "100 percent of the tax shown on the return of the corporation for the preceding taxable year".
+- **Says:** for last year's tax p and every tax c of this year, four times the payment is at least the smaller of c and p. The payment is also at least what CorporateEstimatedInstallment asks on each of the four dates, if last year counts and the corporation is not large. It is never a cent more than needed: four times the payment is less than p plus four cents.
+- **Why:** the year on which a payment is based used to be chosen in ordinary code, and no test would have noticed the wrong one. "For every c" is what makes last year the right choice in December, when this year's tax is still unknown.
+- **Limits:** a corporation whose tax falls may pay less, by the other rule. The annualized and seasonal methods (6655(e)) are not covered.
+
+```lean
+theorem safeInstallment_enough (p c i n : Int) (hp : 0 < p) (hi : i < 100000000) :
+    min c p ≤ 4 * safeInstallment.run [p] ∧ 4 * safeInstallment.run [p] < p + 4 ∧ corpInstallment.run [c, p, 1, i, n] ≤ safeInstallment.run [p]
+```
+
+### Florida payments based on last year are enough for every possible tax of this year, and add up to last year's tax
+
+- **Law:** s. 220.34(2)(d), Fla. Stat.: no penalty or interest if "the total amount of all such payments made on or before the last date prescribed" reaches what would be due "if the estimated tax were the lesser amount of" the tax on last year's facts at this year's rates and "90 percent of the tax finally due"; s. 220.33(1): "four equal installments".
+- **Says:** after n of the four payments, the total paid is n quarters of last year's tax x, rounded up to a cent. So it reaches n quarters of the smaller of x and 90% of this year's tax t, whatever t is. After four payments it is exactly x.
+- **Why:** Florida tests the total paid so far, not each payment, so odd cents must go into the early ones. Rounding each quarter to the nearest cent could leave the first payment short.
+- **Limits:** the statute asks for a declaration only if the expected tax is above $2,500. Form F-2220 repeats no such limit for last year's tax, so the rule has none either; a company that expects $2,500 or less need not pay (see `installment_sum`).
+
+```lean
+theorem floridaSafe_enough (x t : Int) (n : Nat) (hn : n ≤ 4) :
+    Ceil (floridaPaid x n) (x * n) 4 ∧ (10 * x ≤ 9 * t → n * (10 * x) ≤ 40 * floridaPaid x n) ∧ (0 ≤ x → 9 * t ≤ 10 * x → n * (9 * t) ≤ 40 * floridaPaid x n) ∧ floridaPaid x 4 = x
+```
+
+### Odd cents: $100.01 a year is $25.01 to the IRS each time, and $25.01, then three times $25.00, to Florida
+
+- **Law:** as above.
+- **Says:** the four amounts for a tax of $100.01.
+- **Why:** figures that can be checked in the head. The IRS tests each payment, Florida the total so far.
+
+```lean
+theorem safe_odd_cents : safeInstallment.run [10001] = 2501 ∧ ([1, 2, 3, 4].map fun n => floridaSafeInstallment.run [10001, n]) = [2501, 2500, 2500, 2500]
+```
+
+Supporting lemmas: `safeInstallment_eval`, `floridaSafe_eval`.
+
+
 ## The period over which each tax is settled
 
 Source: [`proofs/TaxKernel/Business/Taxes.lean`](TaxKernel/Business/Taxes.lean)
@@ -5823,14 +5868,14 @@ theorem no_estimate_added_up : ∀ p ∈ Plans, ∀ (k : Nat) (s : Step), p.step
 ### Which amounts are estimates
 
 - **Law:** Forms 941, 940 and RT-6 for the employer's taxes on a paycheck; ss. 212.05 and 125.0104, Fla. Stat., for sales taxes, which are due on each sale.
-- **Says:** on a paycheck the estimates are the employer's four taxes, their total and the cost that includes it. A sale, a purchase, a property tax bill and a year of payroll have none. In the business year they are the sales, room and food taxes, which are computed on the year's total instead of each receipt, and the totals of money collected that include them; the business's and the owner's own taxes are not among them.
+- **Says:** on a paycheck the estimates are the employer's four taxes, their total and the cost that includes it. A sale, a purchase, a property tax bill, a year of payroll and the estimated payments of a corporation have none: a payment on account is fixed when it is due. In the business year they are the sales, room and food taxes, which are computed on the year's total instead of each receipt, and the totals of money collected that include them; the business's and the owner's own taxes are not among them.
 - **Why:** the reader sees this mark. The list is written out here so that it cannot change unnoticed.
 
 ```lean
 theorem estimates_listed : Plans.map (fun p => (p.name, p.estimates)) =
     [("Paycheck", ["employerSocialSecurity", "employerMedicare", "futa", "reemployment", "employerTax", "employerCost"]), ("Sale", []), ("Closing", []), ("PropertyBill", []), ("PayrollYear", []),
      ("BusinessYear", ["goodsStateTax", "goodsCountyTax", "roomsStateTax", "roomsCountyTax", "roomTourist", "roomSports", "roomConvention", "roomMiamiBeach", "roomBalHarbour", "roomSurfside",
-       "foodStateTax", "foodCountyTax", "foodHotel", "foodHomeless", "foodHomelessStart", "foodHomelessLater", "foodMiamiBeach", "foodBalHarbour", "foodSurfside", "floridaCollected", "countyCollected", "allCollected"])]
+       "foodStateTax", "foodCountyTax", "foodHotel", "foodHomeless", "foodHomelessStart", "foodHomelessLater", "foodMiamiBeach", "foodBalHarbour", "foodSurfside", "floridaCollected", "countyCollected", "allCollected"]), ("EstimatedTax", [])]
 ```
 
 ### The checks reject the mistakes they were made for
@@ -6099,6 +6144,36 @@ theorem profit_takes_each_tax_once (ρ : Env) (rows : List Env) (out : Env) (h :
     get "profit" = get "revenue" - get "expenses" - get "totalWages" -
         (get "yearEmployerSocialSecurity" + get "yearEmployerMedicare" + get "yearFuta" + get "yearReemployment") -
         (get "landSchools" + get "landCounty" + get "landCity" + get "landRegional" + get "equipmentSchools" + get "equipmentCounty" + get "equipmentCity" + get "equipmentRegional")
+```
+
+### The four estimated payments of a corporation are based on last year, and no result of this year makes one of them short
+
+- **Law:** IRC 6655(d)(1)(B)(ii), (d)(2) and (g)(2); ss. 220.33(1) and 220.34(2)(d), Fla. Stat.
+- **Says:** for every accepted input, each federal payment is at least a quarter of the smaller of last year's tax p and this year's tax c, for every c; the Florida payments up to date n reach n quarters of the smaller of 90% of this year's tax t and the tax on last year's income at this year's rate, for every t, and add up to the latter. The plan refuses a corporation without a full year and its returns before this one, one whose last return showed no tax, and one with $1,000,000 or more of income in one of the last three years.
+- **Why:** the choice of the year was made in ordinary code. Here it is a theorem about all possible outcomes, which this year's profit so far does not satisfy. A test may miss the wrong year; this statement would be false.
+- **Limits:** a large corporation needs an estimate of this year's tax (`corpInstallment_sum`).
+
+```lean
+theorem estimates_safe (p x f w g : Int) (out : Env) (h : estimatePlan.run [p, x, f, w, g] [] = some out) (c t : Int) :
+    (w = 1 ∧ 0 < p ∧ g < 100000000) ∧
+    (∀ k ∈ ["federal1", "federal2", "federal3", "federal4"], min c p ≤ 4 * estimatePlan.get out k ∧ 4 * estimatePlan.get out k < p + 4) ∧
+    (let y := Florida.corporateTax.run [x, f]; let paid := fun n => floridaPaid y n
+      (∀ n ≤ 4, 10 * y ≤ 9 * t → n * (10 * y) ≤ 40 * paid n) ∧ (0 ≤ y → ∀ n ≤ 4, 9 * t ≤ 10 * y → n * (9 * t) ≤ 40 * paid n) ∧
+      estimatePlan.get out "florida1" = paid 1 ∧ estimatePlan.get out "florida1" + estimatePlan.get out "florida2" = paid 2 ∧
+      estimatePlan.get out "florida1" + estimatePlan.get out "florida2" + estimatePlan.get out "florida3" = paid 3 ∧ estimatePlan.get out "floridaTotal" = y)
+```
+
+### A corporation with $298,000 of income last year pays $14,928.90 to the IRS and $3,410.00 to Florida each time
+
+- **Law:** as above; IRC 11(b) (21%), ss. 220.11(2) and 220.14, Fla. Stat. (5.5% above $50,000).
+- **Says:** Florida's tax on last year is 5.5% of $248,000, which is $13,640.00; the federal tax is 21% of $284,360, which is $59,715.60. The eight payments are quarters of these. With $1,000,000 of income in one of the last three years, or without tax last year, the plan refuses.
+- **Why:** worked by hand. This is the invented company of the demo.
+
+```lean
+theorem estimates_example :
+    (estimatePlan.run [5971560, 29800000, 1000000, 1, 29800000] []).map (fun o => ["federal1", "federal4", "federalTotal", "florida1", "florida4", "floridaTotal"].map (estimatePlan.get o)) =
+      some [1492890, 1492890, 5971560, 341000, 341000, 1364000] ∧
+    estimatePlan.run [5971560, 29800000, 1000000, 1, 100000000] [] = none ∧ estimatePlan.run [0, 29800000, 1000000, 1, 29800000] [] = none ∧ estimatePlan.run [5971560, 29800000, 1000000, 0, 29800000] [] = none
 ```
 
 Supporting lemmas: `fin5`, `fin4`, `sale_cases`, `county_part`, `sale_sums`, `sale_lines`, `sale_composite`, `payroll_vals`, `payroll_lines`, `payroll_group`, `group_adds`, `addRow_twice`, `year_value`.
@@ -6505,3 +6580,5 @@ Rules built from a family are covered by the family's theorems, which hold for e
 | `SurtaxedPartOfItem` | its own theorems |
 | `MiamiDadeSalesTaxInvoice` | its own theorems |
 | `MiamiDadeSalesTaxInvoiceCountyPart` | its own theorems |
+| `FederalInstallmentFromLastYear` | its own theorems |
+| `FloridaInstallmentFromLastYear` | its own theorems |

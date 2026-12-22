@@ -3173,7 +3173,7 @@
    {
     "name": "estimates_listed",
     "title": "Which amounts are estimates",
-    "says": "on a paycheck the estimates are the employer's four taxes, their total and the cost that includes it. A sale, a purchase, a property tax bill and a year of payroll have none. In the business year they are the sales, room and food taxes, which are computed on the year's total instead of each receipt, and the totals of money collected that include them; the business's and the owner's own taxes are not among them.",
+    "says": "on a paycheck the estimates are the employer's four taxes, their total and the cost that includes it. A sale, a purchase, a property tax bill, a year of payroll and the estimated payments of a corporation have none: a payment on account is fixed when it is due. In the business year they are the sales, room and food taxes, which are computed on the year's total instead of each receipt, and the totals of money collected that include them; the business's and the owner's own taxes are not among them.",
     "why": "the reader sees this mark. The list is written out here so that it cannot change unnoticed.",
     "limits": "",
     "file": "proofs/TaxKernel/Business/Correct.lean"
@@ -4884,6 +4884,14 @@
     "why": "`corporate_order` proves this for the rules. This theorem says that the plan passes them the same profit and the same fraction, so that the lines on the screen belong together.",
     "limits": "",
     "file": "proofs/TaxKernel/Business/Cases.lean"
+   },
+   {
+    "name": "estimates_safe",
+    "title": "The four estimated payments of a corporation are based on last year, and no result of this year makes one of them short",
+    "says": "for every accepted input, each federal payment is at least a quarter of the smaller of last year's tax p and this year's tax c, for every c; the Florida payments up to date n reach n quarters of the smaller of 90% of this year's tax t and the tax on last year's income at this year's rate, for every t, and add up to the latter. The plan refuses a corporation without a full year and its returns before this one, one whose last return showed no tax, and one with $1,000,000 or more of income in one of the last three years.",
+    "why": "the choice of the year was made in ordinary code. Here it is a theorem about all possible outcomes, which this year's profit so far does not satisfy. A test may miss the wrong year; this statement would be false.",
+    "limits": "a large corporation needs an estimate of this year's tax (`corpInstallment_sum`).",
+    "file": "proofs/TaxKernel/Business/Cases.lean"
    }
   ],
   "constants": [
@@ -4940,7 +4948,7 @@
    {
     "name": "estimates_listed",
     "title": "Which amounts are estimates",
-    "says": "on a paycheck the estimates are the employer's four taxes, their total and the cost that includes it. A sale, a purchase, a property tax bill and a year of payroll have none. In the business year they are the sales, room and food taxes, which are computed on the year's total instead of each receipt, and the totals of money collected that include them; the business's and the owner's own taxes are not among them.",
+    "says": "on a paycheck the estimates are the employer's four taxes, their total and the cost that includes it. A sale, a purchase, a property tax bill, a year of payroll and the estimated payments of a corporation have none: a payment on account is fixed when it is due. In the business year they are the sales, room and food taxes, which are computed on the year's total instead of each receipt, and the totals of money collected that include them; the business's and the owner's own taxes are not among them.",
     "why": "the reader sees this mark. The list is written out here so that it cannot change unnoticed.",
     "limits": "",
     "file": "proofs/TaxKernel/Business/Correct.lean"
@@ -9640,6 +9648,14 @@
     "why": "the last case is the trap in the first profitable year of a start-up. For individuals the law is the opposite; see `owner_zero_prior`.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Penalties.lean"
+   },
+   {
+    "name": "safeInstallment_enough",
+    "title": "Federal payments based on last year are enough for every possible tax of this year",
+    "says": "for last year's tax p and every tax c of this year, four times the payment is at least the smaller of c and p. The payment is also at least what CorporateEstimatedInstallment asks on each of the four dates, if last year counts and the corporation is not large. It is never a cent more than needed: four times the payment is less than p plus four cents.",
+    "why": "the year on which a payment is based used to be chosen in ordinary code, and no test would have noticed the wrong one. \"For every c\" is what makes last year the right choice in December, when this year's tax is still unknown.",
+    "limits": "a corporation whose tax falls may pay less, by the other rule. The annualized and seasonal methods (6655(e)) are not covered.",
+    "file": "proofs/TaxKernel/Business/Estimates.lean"
    }
   ],
   "constants": [
@@ -29776,6 +29792,56 @@
     "cite": "Form DR-15DSS, Discretionary Sales Surtax Information for Calendar Year 2026",
     "source": "miami-dade/pubs/dr15dss_26.txt",
     "quote": "Miami-Dade 1% (.5%) Jan 1, 1992 None"
+   }
+  ]
+ },
+ "FederalInstallmentFromLastYear": {
+  "theorems": [
+   {
+    "name": "safeInstallment_enough",
+    "title": "Federal payments based on last year are enough for every possible tax of this year",
+    "says": "for last year's tax p and every tax c of this year, four times the payment is at least the smaller of c and p. The payment is also at least what CorporateEstimatedInstallment asks on each of the four dates, if last year counts and the corporation is not large. It is never a cent more than needed: four times the payment is less than p plus four cents.",
+    "why": "the year on which a payment is based used to be chosen in ordinary code, and no test would have noticed the wrong one. \"For every c\" is what makes last year the right choice in December, when this year's tax is still unknown.",
+    "limits": "a corporation whose tax falls may pay less, by the other rule. The annualized and seasonal methods (6655(e)) are not covered.",
+    "file": "proofs/TaxKernel/Business/Estimates.lean"
+   },
+   {
+    "name": "safe_odd_cents",
+    "title": "Odd cents: $100.01 a year is $25.01 to the IRS each time, and $25.01, then three times $25.00, to Florida",
+    "says": "the four amounts for a tax of $100.01.",
+    "why": "figures that can be checked in the head. The IRS tests each payment, Florida the total so far.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Estimates.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "estimatedInstallmentShare",
+    "shown": "25 percent",
+    "cite": "IRC 6655(d)(1)(A), 6654(d)(1)(A)",
+    "source": "federal/usc/sections/s6655.txt",
+    "quote": "the amount of any required installment shall be 25 percent of the required annual payment."
+   }
+  ]
+ },
+ "FloridaInstallmentFromLastYear": {
+  "theorems": [
+   {
+    "name": "safe_odd_cents",
+    "title": "Odd cents: $100.01 a year is $25.01 to the IRS each time, and $25.01, then three times $25.00, to Florida",
+    "says": "the four amounts for a tax of $100.01.",
+    "why": "figures that can be checked in the head. The IRS tests each payment, Florida the total so far.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Estimates.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flEstimatedTaxInstallments",
+    "shown": "four",
+    "cite": "s. 220.33(1), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch220.txt",
+    "quote": "the estimated tax shall be paid in four equal installments"
    }
   ]
  }

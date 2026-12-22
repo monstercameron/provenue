@@ -269,7 +269,7 @@ func (c *Company) invoice(what string, net Money, perPiece Ask, pieces int64) {
 // reserveIncomeTax makes the reserve for the two income taxes equal to the tax on this year's profit so far, less what was paid.
 func (c *Company) reserveIncomeTax() {
 	for _, t := range c.incomeTaxes(c.Profit()) {
-		left := t.year - 4*t.instalment
+		left := t.year - t.estimates
 		have, _ := c.due(t.rest.ID)
 		c.owe(t.rest, IncomeTaxCost, left-have.Amount, "Put aside: "+t.rest.Name)
 	}
@@ -303,7 +303,7 @@ func (c *Company) bill(d Due) Money {
 		case t.fourth.ID:
 			return t.instalment
 		case t.rest.ID:
-			return t.year - 4*t.instalment
+			return t.year - t.estimates
 		}
 	}
 	return c.salesBill(d)

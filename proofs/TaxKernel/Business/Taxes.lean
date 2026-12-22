@@ -3,6 +3,7 @@ import TaxKernel.Business.Payroll
 import TaxKernel.Federal.Business
 import TaxKernel.Florida.SalesMore
 import TaxKernel.Business.Sales
+import TaxKernel.Business.Estimates
 /-!
 # The period over which each tax is settled
 
@@ -40,6 +41,8 @@ def perFirpta := settled "settledFirpta" .document "any disposition" "IRC 1445(a
 def perProperty := settled "settledPropertyTax" .bill "January 1 of each year" "s. 192.042(1), Fla. Stat. (2026)" (fla "192") "Real property, on January 1 of each year."
 def perCorporate := settled "settledCorporateTax" .year "each taxable year" "IRC 11(a)" (usc "11") "imposed for each taxable year on the taxable income of every corporation"
 def perFlorida := settled "settledFloridaCorporateTax" .year "each taxable year" "s. 220.11(1), Fla. Stat. (2026)" (fla "220") "imposed on every taxpayer for each taxable year"
+def perInstallment := settled "settledEstimatedInstallment" .year "each taxable year" "IRC 6655(c)(1)" (usc "6655") "There shall be 4 required installments for each taxable year."
+def perFloridaInstallment := settled "settledFloridaInstallment" .year "taxable year" "s. 220.24(1), Fla. Stat. (2026)" (fla "220") "Every taxpayer shall make a declaration of estimated tax for the taxable year"
 def perSelfEmployed := settled "settledSelfEmploymentTax" .year "each taxable year" "IRC 1401(a)" (usc "1401") "imposed for each taxable year, on the self-employment income"
 def perIncome := settled "settledIncomeTax" .year "taxable year" "IRC 441(a)" (usc "441") "computed on the basis of the taxpayer’s taxable year"
 
@@ -110,6 +113,8 @@ def tTangible := exactly Composite.tangibleTaxable .bill perProperty
 def tFraction := exactly Florida.apportionment .year perFlorida
 def tFloridaCorporate := exactly Florida.corporateTax .year perFlorida
 def tFederalCorporate := exactly Composite.corporateFederal .year perCorporate
+def tFederalInstallment := exactly safeInstallment .year perInstallment
+def tFloridaInstallment := exactly floridaSafeInstallment .year perFloridaInstallment
 def tSelfEmployment := exactly Composite.seTax .year perSelfEmployed
 def tNetEarnings := exactly seNet .year perSelfEmployed
 def tAddMedOwed := exactly additionalMedicareLiability .year perIncome
@@ -123,13 +128,13 @@ def tIndividual := exactly individual .year perIncome
 def Taxes : List Tax :=
   [tFitw, tSsEmployee, tMedEmployee, tAddMed, tSsEmployer, tMedEmployer, tFuta, tRt, tYearFitw, tYearSs, tYearMed, tYearAddMed, tSsQuarter, tMedQuarter, tRtQuarter, tSsYear, tMedYear, tRtYear,
    tFutaYear, tAcaMonth, tAcaYear, tSalesState, tSalesCounty, tSurtaxed, tBoat, tCash, tTourist, tSports, tConvention, tHotelFood, tHomeless, tBeachRooms, tBalRooms, tSurfRooms, tBeachFood, tBalFood, tSurfFood,
-   tDeedState, tDeedSurtax, tNote, tMortgage, tIntangible, tFirpta, tSchools, tCounty, tCity, tRegional, tTangible, tFraction, tFloridaCorporate, tFederalCorporate, tSelfEmployment, tNetEarnings, tAddMedOwed,
+   tDeedState, tDeedSurtax, tNote, tMortgage, tIntangible, tFirpta, tSchools, tCounty, tCity, tRegional, tTangible, tFraction, tFloridaCorporate, tFederalCorporate, tFederalInstallment, tFloridaInstallment, tSelfEmployment, tNetEarnings, tAddMedOwed,
    tQbiIncome, tExcessLoss, tTaxable, tQbi, tIndividual]
 /-- Rules that only measure one employee's wages for a period. They round nothing, so their results may be added up (`quarters_add_up`). -/
 def Measures : List Rule := [quarterWages, quarterSsWages, quarterRtWages, futaWages]
 
 def periodParams : List Param :=
-  [perWithholding, perFicaWithheld, per941, perRt6, perFuta, perAca, perSale, perBoat, perRoom, perDeed, perMortgage, perNote, perIntangible, perFirpta, perProperty, perCorporate, perFlorida, perSelfEmployed, perIncome]
+  [perWithholding, perFicaWithheld, per941, perRt6, perFuta, perAca, perSale, perBoat, perRoom, perDeed, perMortgage, perNote, perIntangible, perFirpta, perProperty, perCorporate, perFlorida, perInstallment, perFloridaInstallment, perSelfEmployed, perIncome]
 
 /-- The quoted word stands for the period claimed, and a rule that adds up a year calls only rules that give settled amounts for the parts. -/
 def Tax.consistent (ts : List Tax) (t : Tax) : Bool :=

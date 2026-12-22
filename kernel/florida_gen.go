@@ -4037,3 +4037,29 @@ func FloridaReemploymentTaxYear(quarter1, quarter2, quarter3, quarter4, rate int
 func floridaReemploymentTaxYear(quarter1, quarter2, quarter3, quarter4, rate int64) int64 {
 	return floridaReemploymentTaxQuarter(quarter1, rate) + floridaReemploymentTaxQuarter(quarter2, rate) + floridaReemploymentTaxQuarter(quarter3, rate) + floridaReemploymentTaxQuarter(quarter4, rate)
 }
+
+// FloridaInstallmentFromLastYear computes one of four equal instalments of the tax on last year's
+// income at this year's rate. Odd cents go into the earliest instalments. A corporation that pays them
+// on time owes no penalty or interest for underpayment, whatever this year's tax turns out to be.
+//
+// Law: ss. 220.33(1), 220.34(2)(d)1., Fla. Stat. (2026)
+//
+// Arguments:
+//   - priorTax: Tax on last year's income at this year's rate (cents)
+//   - number: Which instalment, 1 to 4 (whole number)
+//
+// Applies only if:
+//   - The corporation filed a Florida return for last year, and that was a full tax year or was short only because the accounting period changed (s. 220.34(2)(d)1., Fla. Stat. (2026); Form F-2220, instructions)
+func FloridaInstallmentFromLastYear(priorTax, number int64) (int64, error) {
+	if priorTax < 0 || priorTax > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaInstallmentFromLastYear", "priorTax", priorTax, 0, 1_000_000_000_000}
+	}
+	if number < 1 || number > 4 {
+		return 0, &RangeError{"FloridaInstallmentFromLastYear", "number", number, 1, 4}
+	}
+	return floridaInstallmentFromLastYear(priorTax, number), nil
+}
+
+func floridaInstallmentFromLastYear(priorTax, number int64) int64 {
+	return ceilDiv(priorTax*number, flEstimatedTaxInstallments) - ceilDiv(priorTax*(number-1), flEstimatedTaxInstallments)
+}
