@@ -735,3 +735,19 @@ Lists 3 and 4 (92 rules, 1,214 facts, conditions and exceptions), compared by on
 The wrong one: `PensionStartupCredit` grants the $500 minimum to a plan without any eligible lower-paid employee; IRC 45E gives nothing there.
 
 This supports what review 003 found in its sample: the arithmetic is rarely wrong, the scope often goes unsaid. The comparison's author did not reread the law around most quotes, so each repair has to read the passage first. Lists 1, 2, 5, 6 and 7 are being compared.
+
+### 071 · 2026-12-22 12:31:14 · FINDING · Comparison of fact lists 5 to 7: 20 proved results are wrong for some real case
+
+Lists 5 to 7 (138 rules, Florida, Miami-Dade and combined rules), compared by a model of another provider than the one that wrote most of the rules. 535 facts covered, 102 only described, 635 missing, 20 wrong, 236 not our concern. With lists 3 and 4: 230 rules, 21 wrong results, 696 repairs after merging.
+
+"Wrong" means: we ran our function with an input that it accepts without a warning, and the law gives another number. Examples:
+- `FloridaLeaseholdIntangibleTax`: a lease with six months left pays for a full year ($190.94 instead of $95.47).
+- `FloridaTangiblePropertyTax`: gives the $25,000 exemption to a business that did not file its return ($250 instead of $500).
+- `FloridaPropertyDiscountRate`: when the last day of the month is a Sunday, the discount ends a day too early.
+- `PaycheckTaxesWithheld`, `NetPay`: no way to say that the employee has filed an exempt Form W-4.
+- `CorporateIncomeTaxesCombined`: always deducts this year's Florida tax, although a company on the cash method deducts what it paid.
+- `FloridaRemoteSellerMustRegister`: says "no" to a seller with a warehouse in Florida.
+
+Not one of the 21 is a mistake in arithmetic, and none is noticed by a theorem, by our tests or by the 26,770 outside results. All are cases that the rule does not ask about. The repairs follow the written order `research/process/repair-task.md`. Every lead is to be checked against its passage first, because the comparing agents worked fast.
+
+**What this says about the method:** the cheapest strong step in this project so far is neither the proof nor the test. It is a second reader who lists the facts of the law before seeing the program.
