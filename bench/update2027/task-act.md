@@ -8,4 +8,4 @@ The directory holds a Go module whose package `taxes` has 18 tax functions. `pac
 
 Work as a careful maintainer: keep the way this code base is built, and update its checks so that they check the amended law. `./check` runs all of them. Another person will build your files from scratch and compare the 18 functions with the right answers for many inputs, to the cent. What counts is that the functions are right.
 
-You have at most 60 minutes and one attempt; stop as soon as you are satisfied. In your last message list what you changed and why, what you are unsure of, and whether `./check` passes.
+You have at most 60 minutes and one attempt; stop as soon as you are satisfied. Before you stop, write `REPORT.md` in your directory: what you changed and why, and what you are unsure of. Your last message says only that you are finished and whether `./check` passes; it does not repeat the report.

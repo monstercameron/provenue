@@ -5,6 +5,9 @@
 // The faults are the same kinds that bench/mutation/lean.py puts into the proved rules. A mutant the tests accept is then run against the
 // unchanged package on many inputs (bench/differential -fingerprint) to tell a missed fault from a harmless change. The source files on disk are never
 // changed; the go command reads the mutant through an overlay.
+//
+// stronga and strongb are copies of teama and teamb with other tests. bench/differential knows only the originals, so a fault in a copy is probed by
+// putting the same text into the original through the overlay. gomut stops if a copy is not the same as its original.
 package main
 
 import (
@@ -19,6 +22,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -35,8 +39,13 @@ type mutant struct {
 	To      string `json:"to"`
 	Outcome string `json:"outcome"` // invalid, tests, survived, same, timeout
 	Changed bool   `json:"changed"` // some probe gives another answer
-	a, b    int
+	// Groups are the parts of the shared suite (bench/control/strongtest) that failed; empty for the other packages.
+	Groups []string `json:"groups,omitempty"`
+	a, b   int
 }
+
+// group matches the first level of subtests of TestStrong in the output of go test.
+var group = regexp.MustCompile(`(?m)^    --- FAIL: TestStrong/(\w+) `)
 
 func swap(op token.Token) (string, string) {
 	switch op {
@@ -174,6 +183,8 @@ func main() {
 	flag.Parse()
 	root, _ := os.Getwd()
 	dir := filepath.Join(root, "bench/control", *pkg)
+	twin := strings.Replace(*pkg, "strong", "team", 1) // the package that bench/differential runs
+	asTwin := func(s string) string { return strings.ReplaceAll(s, *pkg, twin) }
 	files, _ := filepath.Glob(filepath.Join(dir, "*.go"))
 	r := rand.New(rand.NewPCG(1, 2))
 	src := map[string][]byte{}
@@ -183,11 +194,14 @@ func main() {
 			continue
 		}
 		s, m := collect(f, r)
+		if orig, err := os.ReadFile(filepath.Join(root, "bench/control", twin, filepath.Base(f))); err != nil || asTwin(string(s)) != string(orig) {
+			panic(f + " is not a copy of the file in " + twin)
+		}
 		src[filepath.Base(f)] = s
 		muts = append(muts, m...)
 	}
 	probe := func(extra ...string) (string, bool, bool) {
-		return run(root, time.Minute, slices.Concat([]string{"go", "run"}, extra, []string{"./bench/differential", "-fingerprint", *pkg, "-n", "100000"})...)
+		return run(root, time.Minute, slices.Concat([]string{"go", "run"}, extra, []string{"./bench/differential", "-fingerprint", twin, "-n", "100000"})...)
 	}
 	base, ok, _ := probe()
 	if !ok {
@@ -209,13 +223,23 @@ func main() {
 			os.WriteFile(file, []byte(text), 0o644)
 			js, _ := json.Marshal(map[string]map[string]string{"Replace": {filepath.Join(dir, m.File): file}})
 			os.WriteFile(over, js, 0o644)
+			probeOver := over
+			if twin != *pkg {
+				file, probeOver = filepath.Join(tmp, fmt.Sprint(i, "t.go")), filepath.Join(tmp, fmt.Sprint(i, "t.json"))
+				os.WriteFile(file, []byte(asTwin(text)), 0o644)
+				js, _ = json.Marshal(map[string]map[string]string{"Replace": {filepath.Join(root, "bench/control", twin, m.File): file}})
+				os.WriteFile(probeOver, js, 0o644)
+			}
 			if _, ok, _ := run(root, time.Minute, "go", "build", "-overlay", over, "./bench/control/"+*pkg); !ok {
 				m.Outcome = "invalid"
 				return
 			}
-			_, pass, late := run(root, 30*time.Second, "go", "test", "-count=1", "-vet=off", "-overlay", over, "./bench/control/"+*pkg)
-			got, ok, _ := probe("-overlay", over)
+			out, pass, late := run(root, 30*time.Second, "go", "test", "-count=1", "-vet=off", "-overlay", over, "./bench/control/"+*pkg)
+			got, ok, _ := probe("-overlay", probeOver)
 			m.Changed = !ok || got != base
+			for _, f := range group.FindAllStringSubmatch(out, -1) {
+				m.Groups = append(m.Groups, f[1])
+			}
 			switch {
 			case late:
 				m.Outcome = "timeout"

@@ -36,7 +36,7 @@ func (s *Site) home(context.Context) h.Node {
 			h.Div(cls("side"), h.H2(h.T("What it bought")), h.Dl(
 				entry("More accurate than ordinary code on the day it was written", "no"),
 				entry("Protection against a misread law", "none"),
-				entry("Better at noticing mistakes in the code", "no fair comparison yet"),
+				entry("Better at noticing mistakes in the code than strong tests", "no"),
 				entry("Fewer mistakes when the law changes", s.experiment().short))),
 			h.P(cls("total"), h.Span(h.T("Benefit for the main question")), h.Strong(h.T("not shown yet")))),
 
@@ -49,7 +49,7 @@ func (s *Site) home(context.Context) h.Node {
 			s.md("The proved code needed %s corrections to get there. One was a rule that was wrong although its proof was valid: a proof shows that the code matches "+
 				"our reading of the law, not that the reading is right. [The comparison](page:evidence/#ordinary)", fixes)),
 
-		section("faults", "Planted faults: no fair comparison yet", s.faultSummary(),
+		section("faults", "Planted faults: good tests did as well", s.faultSummary(),
 			s.md("[Results by kind of fault](page:evidence/#faults)")),
 
 		section("errors", "What went wrong",
@@ -116,15 +116,16 @@ func (s *Site) next() h.Node {
 func (s *Site) faultSummary() h.Node {
 	r := s.Repo
 	r.Rests(source.Mutation, "The rows do not compare proofs with tests.")
-	r.Rests(source.Readme, "A stronger baseline is being built.")
+	r.Rests(source.Readme, "On this measure proofs show no advantage over good tests.")
+	r.Rests(source.Mutation, "It misses none of the 410 and 459 faults")
 	first, _ := r.FirstFaults()
 	latest, _ := r.Faults()
 	proved, _ := split(first)
 	_, ordinary := split(latest)
 	return s.md("We put one small fault at a time into the code, for example a plus sign in place of a minus sign, and looked whether a check noticed. In the first run the theorems missed %s of the faults that change an answer. "+
 		"The quick tests of the two ordinary versions missed %s.\n\n"+
-		"**These numbers do not rank the two methods.** The faults were drawn from different code, and the proofs got much more attention than the tests, which an agent wrote in minutes. "+
-		"A stronger set of tests is being built for a fair comparison.", shares(proved), shares(ordinary))
+		"Both sides were then improved. The repaired theorems and [a strong set of tests](repo:bench/control/STRONG.md) for the ordinary versions miss **no** planted fault that changes an answer. "+
+		"The strong tests took an agent about ten minutes to write. Their author had seen the faults that the quick tests missed, as we had for the theorems.", shares(proved), shares(ordinary))
 }
 
 // entry is a line of the account: a description and a figure.

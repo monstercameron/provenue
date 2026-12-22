@@ -13,6 +13,8 @@ One small fault at a time is put into the code; then the checks run. A fault is 
 
 **New faults after the repairs.** 456 further faults that are in neither earlier run ([`lean-unseen.json`](lean-unseen.json)): 45 did not compile, 15 changed no probed answer, 396 were visible and 0 of them were missed. This is a new measurement of the repaired theorems.
 
+**Strong tests.** A separate agent then wrote the best conventional test suite it could for the same two versions, with 181 tests and an exact second calculation ([report](../control/STRONG.md)). It misses none of the 410 and 459 faults in versions A and B that change an answer; the quick tests missed 28 and 39 of these. Its author had seen the planted faults that the quick tests missed. **On this measure strong tests and proofs are equal.**
+
 Of the faults in the proved rules, 0 passed the theorems of their file but failed the overflow and range check. 68 changes were rejected although no probe showed a different answer. **Some of these are real faults that the probes missed**, others change nothing: we did not sort them. An example of the first kind raises the limit for a large employer from 50 to 51 employees, which matters only at an average of exactly 50. An example of the second lengthens a table by an entry that is never read. 0 checks gave no verdict (time or memory) and count as missed.
 
 ## By kind of fault (missed / visible)

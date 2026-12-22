@@ -651,3 +651,21 @@ Weakness: the lead knew the error when writing the task, and the task asks about
 `python3 bench/mutation/lean.py -j 4 -max 60 -unseen lean.json lean-first-run.json`: 456 faults that are in neither earlier run, 45 did not compile, 15 changed no probed answer, 396 were visible, 396 were rejected by a theorem. First run on the unrepaired theorems: 17 of 1,323 missed. With no miss in 396, the true share of missed faults of these kinds is below about 0.8% with 95% confidence, if the sample is seen as random (it is capped at 60 per file, so small files weigh more).
 
 This measures whether the theorems pin down the rules. It says nothing about whether the rules are the law: review 003 found problems in 20 of 40 random rules that all pass this check.
+
+### 062 · 2026-12-22 12:07:51 · RESULT · Strong conventional tests miss no planted fault; on this measure they equal the proofs
+
+One agent built `bench/control/strongtest` (181 tests, about 3.18 million comparisons, 2 to 4 s) between 11:23 and 12:03: 8 minutes of writing, 29 minutes of running faults. Planted: 435 in version A, 481 in B. Real faults 410 and 459, missed 0 and 0. The quick tests missed 28 and 39 of the same faults. 43 further faults by hand were all caught. Details: `bench/control/STRONG.md`.
+
+**This removes an advantage that earlier entries suggested for proofs.** The strong author had seen the planter and the list of missed faults; so had we when we repaired the theorems (17 of 1,323 missed at first, then none).
+
+README and site now say: on this measure proofs show no advantage over good tests. The site's own test refused the README until its text was changed too.
+
+Correction to the research record `fed-self-employment-tax`: it still says that $433.13 is the first taxed profit. It is $433.14. Both ordinary versions, the strong tests, both judges and four of five blind authors say so. To be corrected after the experiment, together with the 2027 amount of section 4980H; participants cannot see the record.
+
+### 063 · 2026-12-22 12:07:51 · DECISION · Law-change experiment: starting packages frozen, runs start
+
+Starting packages: P (Lean rules, printed Go), Sa and Sb (versions A and B with the strong tests). The strong suite was adapted to the fixed interface; details in `DESIGN.md`. All three get the same 31 documents and the same 16 extra 2026 documents that the checks need.
+
+Preflight, in a namespace without network and with this repository hidden: `./check -v` passes for all three. Scored against the frozen answers, all three have 0 wrong functions under 2026 law, the same 5 wrong for 2027 and the same 6 wrong for the invented act. So both arms start equal.
+
+Decided before the first run: at most four runs at a time, in the drawn order; participants write their report to a file, so that the lead does not learn the act from a last message; checksums of the three packages are in `frozen.sha256`. The package sources will be published after the last run.

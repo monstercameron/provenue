@@ -1,0 +1,7351 @@
+[
+ {
+  "file": "arith.go",
+  "line": 15,
+  "rule": "mulDivHalfUp",
+  "op": "wrong rounding",
+  "from": "mulDivHalfUp",
+  "to": "func(a, b, d int64) int64 { return (a*b + d - 1) / d }",
+  "outcome": "invalid",
+  "changed": false
+ },
+ {
+  "file": "arith.go",
+  "line": 16,
+  "rule": "mulDivHalfUp",
+  "op": "wrong variable",
+  "from": "a",
+  "to": "b",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "arith.go",
+  "line": 16,
+  "rule": "mulDivHalfUp",
+  "op": "wrong variable",
+  "from": "b",
+  "to": "a",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples"
+  ]
+ },
+ {
+  "file": "arith.go",
+  "line": 17,
+  "rule": "mulDivHalfUp",
+  "op": "wrong variable",
+  "from": "d",
+  "to": "a",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants"
+  ]
+ },
+ {
+  "file": "arith.go",
+  "line": 18,
+  "rule": "mulDivHalfUp",
+  "op": "boundary by one",
+  "from": "\u003e=",
+  "to": "\u003e",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "arith.go",
+  "line": 18,
+  "rule": "mulDivHalfUp",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "arith.go",
+  "line": 18,
+  "rule": "mulDivHalfUp",
+  "op": "wrong variable",
+  "from": "d",
+  "to": "a",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "arith.go",
+  "line": 27,
+  "rule": "hundreds",
+  "op": "number off by one",
+  "from": "100_00",
+  "to": "10001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "arith.go",
+  "line": 29,
+  "rule": "hundreds",
+  "op": "boundary by one",
+  "from": "\u003e",
+  "to": "\u003e=",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "arith.go",
+  "line": 29,
+  "rule": "hundreds",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "arith.go",
+  "line": 38,
+  "rule": "roomUnder",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "arith.go",
+  "line": 38,
+  "rule": "roomUnder",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "arith.go",
+  "line": 38,
+  "rule": "roomUnder",
+  "op": "min/max",
+  "from": "min",
+  "to": "max",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "arith.go",
+  "line": 38,
+  "rule": "roomUnder",
+  "op": "wrong variable",
+  "from": "amount",
+  "to": "limit",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "arith.go",
+  "line": 38,
+  "rule": "roomUnder",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "arith.go",
+  "line": 38,
+  "rule": "roomUnder",
+  "op": "wrong variable",
+  "from": "limit",
+  "to": "used",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "arith.go",
+  "line": 38,
+  "rule": "roomUnder",
+  "op": "wrong variable",
+  "from": "used",
+  "to": "amount",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "arith.go",
+  "line": 52,
+  "rule": "rowFor",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "arith.go",
+  "line": 53,
+  "rule": "rowFor",
+  "op": "number off by one",
+  "from": "1",
+  "to": "2",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "arith.go",
+  "line": 54,
+  "rule": "rowFor",
+  "op": "boundary by one",
+  "from": "\u003c",
+  "to": "\u003c=",
+  "outcome": "tests",
+  "changed": false,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 4,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "184_500_00",
+  "to": "18450001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Edges",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 5,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "200_000_00",
+  "to": "20000001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Rounding",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 6,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "1_000_000_00",
+  "to": "100000001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 7,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "7_000_00",
+  "to": "700001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Edges",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 12,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "3",
+  "to": "4",
+  "outcome": "same",
+  "changed": false
+ },
+ {
+  "file": "federal.go",
+  "line": 14,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "0",
+  "to": "1",
+  "outcome": "same",
+  "changed": false
+ },
+ {
+  "file": "federal.go",
+  "line": 14,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "0",
+  "to": "1",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 14,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "0",
+  "to": "1",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 15,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "7_500_00",
+  "to": "750001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Edges",
+   "Properties"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 15,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "0",
+  "to": "1",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 15,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "10",
+  "to": "11",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 16,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "19_900_00",
+  "to": "1990001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 16,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "1_240_00",
+  "to": "124001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 16,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "12",
+  "to": "13",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 17,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "57_900_00",
+  "to": "5790001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 17,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "5_800_00",
+  "to": "580001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 17,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "22",
+  "to": "23",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 18,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "113_200_00",
+  "to": "11320001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 18,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "17_966_00",
+  "to": "1796601",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 18,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "24",
+  "to": "25",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 19,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "209_275_00",
+  "to": "20927501",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 19,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "41_024_00",
+  "to": "4102401",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 19,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "32",
+  "to": "33",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 20,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "263_725_00",
+  "to": "26372501",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 20,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "58_448_00",
+  "to": "5844801",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 20,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "35",
+  "to": "36",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 21,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "648_100_00",
+  "to": "64810001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 21,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "192_979_25",
+  "to": "19297926",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 21,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "37",
+  "to": "38",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 24,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "0",
+  "to": "1",
+  "outcome": "same",
+  "changed": false
+ },
+ {
+  "file": "federal.go",
+  "line": 24,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "0",
+  "to": "1",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 24,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "0",
+  "to": "1",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 25,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "19_300_00",
+  "to": "1930001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Edges",
+   "Properties"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 25,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "0",
+  "to": "1",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 25,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "10",
+  "to": "11",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 26,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "44_100_00",
+  "to": "4410001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 26,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "2_480_00",
+  "to": "248001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 26,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "12",
+  "to": "13",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 27,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "120_100_00",
+  "to": "12010001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 27,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "11_600_00",
+  "to": "1160001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 27,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "22",
+  "to": "23",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 28,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "230_700_00",
+  "to": "23070001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 28,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "35_932_00",
+  "to": "3593201",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 28,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "24",
+  "to": "25",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 29,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "422_850_00",
+  "to": "42285001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 29,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "82_048_00",
+  "to": "8204801",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 29,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "32",
+  "to": "33",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 30,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "531_750_00",
+  "to": "53175001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 30,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "116_896_00",
+  "to": "11689601",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 30,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "35",
+  "to": "36",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 31,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "788_000_00",
+  "to": "78800001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 31,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "206_583_50",
+  "to": "20658351",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 31,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "37",
+  "to": "38",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 34,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "0",
+  "to": "1",
+  "outcome": "same",
+  "changed": false
+ },
+ {
+  "file": "federal.go",
+  "line": 34,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "0",
+  "to": "1",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 34,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "0",
+  "to": "1",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 35,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "15_550_00",
+  "to": "1555001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 35,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "0",
+  "to": "1",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 35,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "10",
+  "to": "11",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 36,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "33_250_00",
+  "to": "3325001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 36,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "1_770_00",
+  "to": "177001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 36,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "12",
+  "to": "13",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 37,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "83_000_00",
+  "to": "8300001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 37,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "7_740_00",
+  "to": "774001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 37,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "22",
+  "to": "23",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 38,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "121_250_00",
+  "to": "12125001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 38,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "16_155_00",
+  "to": "1615501",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 38,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "24",
+  "to": "25",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 39,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "217_300_00",
+  "to": "21730001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 39,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "39_207_00",
+  "to": "3920701",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 39,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "32",
+  "to": "33",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 40,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "271_750_00",
+  "to": "27175001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 40,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "56_631_00",
+  "to": "5663101",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 40,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "35",
+  "to": "36",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 41,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "656_150_00",
+  "to": "65615001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 41,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "191_171_00",
+  "to": "19117101",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 41,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "37",
+  "to": "38",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 47,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "3",
+  "to": "4",
+  "outcome": "same",
+  "changed": false
+ },
+ {
+  "file": "federal.go",
+  "line": 49,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "0",
+  "to": "1",
+  "outcome": "same",
+  "changed": false
+ },
+ {
+  "file": "federal.go",
+  "line": 49,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "0",
+  "to": "1",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 49,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "0",
+  "to": "1",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 50,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "8_050_00",
+  "to": "805001",
+  "outcome": "tests",
+  "changed": false,
+  "groups": [
+   "Edges"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 50,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "0",
+  "to": "1",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 50,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "10",
+  "to": "11",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 51,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "14_250_00",
+  "to": "1425001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 51,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "620_00",
+  "to": "62001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 51,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "12",
+  "to": "13",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 52,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "33_250_00",
+  "to": "3325001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 52,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "2_900_00",
+  "to": "290001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 52,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "22",
+  "to": "23",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 53,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "60_900_00",
+  "to": "6090001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 53,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "8_983_00",
+  "to": "898301",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 53,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "24",
+  "to": "25",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 54,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "108_938_00",
+  "to": "10893801",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 54,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "20_512_00",
+  "to": "2051201",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 54,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "32",
+  "to": "33",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 55,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "136_163_00",
+  "to": "13616301",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 55,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "29_224_00",
+  "to": "2922401",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 55,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "35",
+  "to": "36",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 56,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "328_350_00",
+  "to": "32835001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 56,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "96_489_63",
+  "to": "9648964",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 56,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "37",
+  "to": "38",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 59,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "0",
+  "to": "1",
+  "outcome": "same",
+  "changed": false
+ },
+ {
+  "file": "federal.go",
+  "line": 59,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "0",
+  "to": "1",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 59,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "0",
+  "to": "1",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 60,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "16_100_00",
+  "to": "1610001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Edges"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 60,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "0",
+  "to": "1",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 60,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "10",
+  "to": "11",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 61,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "28_500_00",
+  "to": "2850001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 61,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "1_240_00",
+  "to": "124001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 61,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "12",
+  "to": "13",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 62,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "66_500_00",
+  "to": "6650001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 62,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "5_800_00",
+  "to": "580001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 62,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "22",
+  "to": "23",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 63,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "121_800_00",
+  "to": "12180001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 63,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "17_966_00",
+  "to": "1796601",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 63,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "24",
+  "to": "25",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 64,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "217_875_00",
+  "to": "21787501",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 64,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "41_024_00",
+  "to": "4102401",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 64,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "32",
+  "to": "33",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 65,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "272_325_00",
+  "to": "27232501",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 65,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "58_448_00",
+  "to": "5844801",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 65,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "35",
+  "to": "36",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 66,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "400_450_00",
+  "to": "40045001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 66,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "103_291_75",
+  "to": "10329176",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 66,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "37",
+  "to": "38",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 69,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "0",
+  "to": "1",
+  "outcome": "same",
+  "changed": false
+ },
+ {
+  "file": "federal.go",
+  "line": 69,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "0",
+  "to": "1",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 69,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "0",
+  "to": "1",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 70,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "12_075_00",
+  "to": "1207501",
+  "outcome": "tests",
+  "changed": false,
+  "groups": [
+   "Edges"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 70,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "0",
+  "to": "1",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 70,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "10",
+  "to": "11",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 71,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "20_925_00",
+  "to": "2092501",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 71,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "885_00",
+  "to": "88501",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 71,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "12",
+  "to": "13",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 72,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "45_800_00",
+  "to": "4580001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 72,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "3_870_00",
+  "to": "387001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 72,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "22",
+  "to": "23",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 73,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "64_925_00",
+  "to": "6492501",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 73,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "8_077_50",
+  "to": "807751",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 73,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "24",
+  "to": "25",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 74,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "112_950_00",
+  "to": "11295001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 74,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "19_603_50",
+  "to": "1960351",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 74,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "32",
+  "to": "33",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 75,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "140_175_00",
+  "to": "14017501",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 75,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "28_315_50",
+  "to": "2831551",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 75,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "35",
+  "to": "36",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 76,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "332_375_00",
+  "to": "33237501",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 76,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "95_585_50",
+  "to": "9558551",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 76,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "37",
+  "to": "38",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 82,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "4",
+  "to": "5",
+  "outcome": "same",
+  "changed": false
+ },
+ {
+  "file": "federal.go",
+  "line": 84,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "0",
+  "to": "1",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 84,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "0",
+  "to": "1",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 84,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "10",
+  "to": "11",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 85,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "12_400_00",
+  "to": "1240001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 85,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "1_240_00",
+  "to": "124001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 85,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "12",
+  "to": "13",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 86,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "50_400_00",
+  "to": "5040001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 86,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "5_800_00",
+  "to": "580001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 86,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "22",
+  "to": "23",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 87,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "105_700_00",
+  "to": "10570001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 87,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "17_966_00",
+  "to": "1796601",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 87,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "24",
+  "to": "25",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 88,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "201_775_00",
+  "to": "20177501",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Rounding",
+   "Properties"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 88,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "41_024_00",
+  "to": "4102401",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 88,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "32",
+  "to": "33",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 89,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "256_225_00",
+  "to": "25622501",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 89,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "58_448_00",
+  "to": "5844801",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 89,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "35",
+  "to": "36",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 90,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "640_600_00",
+  "to": "64060001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 90,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "192_979_25",
+  "to": "19297926",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 90,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "37",
+  "to": "38",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 93,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "0",
+  "to": "1",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 93,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "0",
+  "to": "1",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 93,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "10",
+  "to": "11",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 94,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "24_800_00",
+  "to": "2480001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 94,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "2_480_00",
+  "to": "248001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 94,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "12",
+  "to": "13",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 95,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "100_800_00",
+  "to": "10080001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 95,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "11_600_00",
+  "to": "1160001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 95,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "22",
+  "to": "23",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 96,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "211_400_00",
+  "to": "21140001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 96,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "35_932_00",
+  "to": "3593201",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 96,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "24",
+  "to": "25",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 97,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "403_550_00",
+  "to": "40355001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 97,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "82_048_00",
+  "to": "8204801",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 97,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "32",
+  "to": "33",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 98,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "512_450_00",
+  "to": "51245001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 98,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "116_896_00",
+  "to": "11689601",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 98,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "35",
+  "to": "36",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 99,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "768_700_00",
+  "to": "76870001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 99,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "206_583_50",
+  "to": "20658351",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 99,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "37",
+  "to": "38",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 102,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "0",
+  "to": "1",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 102,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "0",
+  "to": "1",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 102,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "10",
+  "to": "11",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 103,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "17_700_00",
+  "to": "1770001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 103,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "1_770_00",
+  "to": "177001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 103,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "12",
+  "to": "13",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 104,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "67_450_00",
+  "to": "6745001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 104,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "7_740_00",
+  "to": "774001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 104,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "22",
+  "to": "23",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 105,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "105_700_00",
+  "to": "10570001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 105,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "16_155_00",
+  "to": "1615501",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 105,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "24",
+  "to": "25",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 106,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "201_750_00",
+  "to": "20175001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 106,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "39_207_00",
+  "to": "3920701",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 106,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "32",
+  "to": "33",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 107,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "256_200_00",
+  "to": "25620001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 107,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "56_631_00",
+  "to": "5663101",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 107,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "35",
+  "to": "36",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 108,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "640_600_00",
+  "to": "64060001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 108,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "191_171_00",
+  "to": "19117101",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 108,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "37",
+  "to": "38",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 111,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "0",
+  "to": "1",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 111,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "0",
+  "to": "1",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 111,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "10",
+  "to": "11",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 112,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "12_400_00",
+  "to": "1240001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 112,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "1_240_00",
+  "to": "124001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 112,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "12",
+  "to": "13",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 113,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "50_400_00",
+  "to": "5040001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 113,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "5_800_00",
+  "to": "580001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 113,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "22",
+  "to": "23",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 114,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "105_700_00",
+  "to": "10570001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 114,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "17_966_00",
+  "to": "1796601",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 114,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "24",
+  "to": "25",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 115,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "201_775_00",
+  "to": "20177501",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 115,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "41_024_00",
+  "to": "4102401",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 115,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "32",
+  "to": "33",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 116,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "256_225_00",
+  "to": "25622501",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 116,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "58_448_00",
+  "to": "5844801",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 116,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "35",
+  "to": "36",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 117,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "384_350_00",
+  "to": "38435001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 117,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "103_291_75",
+  "to": "10329176",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 117,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "37",
+  "to": "38",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 132,
+  "rule": "FederalWithholding",
+  "op": "branches swapped",
+  "from": "==",
+  "to": "!=",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 132,
+  "rule": "FederalWithholding",
+  "op": "number off by one",
+  "from": "1",
+  "to": "2",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 133,
+  "rule": "FederalWithholding",
+  "op": "number off by one",
+  "from": "12_900_00",
+  "to": "1290001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 135,
+  "rule": "FederalWithholding",
+  "op": "number off by one",
+  "from": "8_600_00",
+  "to": "860001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 137,
+  "rule": "FederalWithholding",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 137,
+  "rule": "FederalWithholding",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "outcome": "same",
+  "changed": false
+ },
+ {
+  "file": "federal.go",
+  "line": 137,
+  "rule": "FederalWithholding",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 137,
+  "rule": "FederalWithholding",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Examples",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 137,
+  "rule": "FederalWithholding",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Examples",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 137,
+  "rule": "FederalWithholding",
+  "op": "wrong variable",
+  "from": "wages",
+  "to": "otherIncome",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 137,
+  "rule": "FederalWithholding",
+  "op": "wrong variable",
+  "from": "periodsPerYear",
+  "to": "wages",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 137,
+  "rule": "FederalWithholding",
+  "op": "wrong variable",
+  "from": "otherIncome",
+  "to": "wages",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 137,
+  "rule": "FederalWithholding",
+  "op": "wrong variable",
+  "from": "deductions",
+  "to": "otherIncome",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Examples",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 142,
+  "rule": "FederalWithholding",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 142,
+  "rule": "FederalWithholding",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 142,
+  "rule": "FederalWithholding",
+  "op": "number off by one",
+  "from": "100",
+  "to": "101",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 142,
+  "rule": "FederalWithholding",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 142,
+  "rule": "FederalWithholding",
+  "op": "wrong variable",
+  "from": "dependents",
+  "to": "otherIncome",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 142,
+  "rule": "FederalWithholding",
+  "op": "number off by one",
+  "from": "100",
+  "to": "101",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Examples",
+   "Edges",
+   "Rounding",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 143,
+  "rule": "FederalWithholding",
+  "op": "boundary by one",
+  "from": "\u003c=",
+  "to": "\u003c",
+  "outcome": "same",
+  "changed": false
+ },
+ {
+  "file": "federal.go",
+  "line": 143,
+  "rule": "FederalWithholding",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "outcome": "same",
+  "changed": false
+ },
+ {
+  "file": "federal.go",
+  "line": 144,
+  "rule": "FederalWithholding",
+  "op": "wrong variable",
+  "from": "extra",
+  "to": "deductions",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Examples",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 146,
+  "rule": "FederalWithholding",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Examples",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 146,
+  "rule": "FederalWithholding",
+  "op": "wrong rounding",
+  "from": "mulDivHalfUp",
+  "to": "func(a, b, d int64) int64 { return (a*b + d - 1) / d }",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 146,
+  "rule": "FederalWithholding",
+  "op": "number off by one",
+  "from": "1",
+  "to": "2",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 146,
+  "rule": "FederalWithholding",
+  "op": "number off by one",
+  "from": "100",
+  "to": "101",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 146,
+  "rule": "FederalWithholding",
+  "op": "wrong variable",
+  "from": "periodsPerYear",
+  "to": "wages",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 146,
+  "rule": "FederalWithholding",
+  "op": "wrong variable",
+  "from": "extra",
+  "to": "periodsPerYear",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 152,
+  "rule": "SocialSecurityEmployee",
+  "op": "wrong rounding",
+  "from": "mulDivHalfUp",
+  "to": "func(a, b, d int64) int64 { return (a*b + d - 1) / d }",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 152,
+  "rule": "SocialSecurityEmployee",
+  "op": "wrong constant",
+  "from": "socialSecurityWageBase",
+  "to": "unemploymentWageBase",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 152,
+  "rule": "SocialSecurityEmployee",
+  "op": "wrong variable",
+  "from": "ytdWages",
+  "to": "wages",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 152,
+  "rule": "SocialSecurityEmployee",
+  "op": "wrong variable",
+  "from": "wages",
+  "to": "ytdWages",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 152,
+  "rule": "SocialSecurityEmployee",
+  "op": "number off by one",
+  "from": "62",
+  "to": "63",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 152,
+  "rule": "SocialSecurityEmployee",
+  "op": "number off by one",
+  "from": "1000",
+  "to": "1001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 157,
+  "rule": "MedicareEmployee",
+  "op": "wrong rounding",
+  "from": "mulDivHalfUp",
+  "to": "func(a, b, d int64) int64 { return (a*b + d - 1) / d }",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 157,
+  "rule": "MedicareEmployee",
+  "op": "number off by one",
+  "from": "145",
+  "to": "146",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 157,
+  "rule": "MedicareEmployee",
+  "op": "number off by one",
+  "from": "10_000",
+  "to": "10001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 163,
+  "rule": "AdditionalMedicareWithheld",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 163,
+  "rule": "AdditionalMedicareWithheld",
+  "op": "wrong variable",
+  "from": "wages",
+  "to": "ytdWages",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 163,
+  "rule": "AdditionalMedicareWithheld",
+  "op": "wrong constant",
+  "from": "additionalMedicareFloor",
+  "to": "socialSecurityWageBase",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 163,
+  "rule": "AdditionalMedicareWithheld",
+  "op": "wrong variable",
+  "from": "ytdWages",
+  "to": "wages",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 163,
+  "rule": "AdditionalMedicareWithheld",
+  "op": "wrong variable",
+  "from": "wages",
+  "to": "ytdWages",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 164,
+  "rule": "AdditionalMedicareWithheld",
+  "op": "wrong rounding",
+  "from": "mulDivHalfUp",
+  "to": "func(a, b, d int64) int64 { return (a*b + d - 1) / d }",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 164,
+  "rule": "AdditionalMedicareWithheld",
+  "op": "number off by one",
+  "from": "9",
+  "to": "10",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 164,
+  "rule": "AdditionalMedicareWithheld",
+  "op": "number off by one",
+  "from": "1000",
+  "to": "1001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 170,
+  "rule": "SupplementalWithheld",
+  "op": "wrong constant",
+  "from": "supplementalMandatoryOver",
+  "to": "socialSecurityWageBase",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 170,
+  "rule": "SupplementalWithheld",
+  "op": "wrong variable",
+  "from": "ytdSupplemental",
+  "to": "payment",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 170,
+  "rule": "SupplementalWithheld",
+  "op": "wrong variable",
+  "from": "payment",
+  "to": "ytdSupplemental",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 171,
+  "rule": "SupplementalWithheld",
+  "op": "wrong rounding",
+  "from": "mulDivHalfUp",
+  "to": "func(a, b, d int64) int64 { return (a*b + d - 1) / d }",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 171,
+  "rule": "SupplementalWithheld",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 171,
+  "rule": "SupplementalWithheld",
+  "op": "number off by one",
+  "from": "22",
+  "to": "23",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 171,
+  "rule": "SupplementalWithheld",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 171,
+  "rule": "SupplementalWithheld",
+  "op": "wrong variable",
+  "from": "payment",
+  "to": "ytdSupplemental",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 171,
+  "rule": "SupplementalWithheld",
+  "op": "number off by one",
+  "from": "37",
+  "to": "38",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 171,
+  "rule": "SupplementalWithheld",
+  "op": "number off by one",
+  "from": "1",
+  "to": "2",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 171,
+  "rule": "SupplementalWithheld",
+  "op": "number off by one",
+  "from": "100",
+  "to": "101",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 177,
+  "rule": "FUTAEmployer",
+  "op": "wrong rounding",
+  "from": "mulDivHalfUp",
+  "to": "func(a, b, d int64) int64 { return (a*b + d - 1) / d }",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 177,
+  "rule": "FUTAEmployer",
+  "op": "wrong constant",
+  "from": "unemploymentWageBase",
+  "to": "supplementalMandatoryOver",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 177,
+  "rule": "FUTAEmployer",
+  "op": "wrong variable",
+  "from": "ytdWages",
+  "to": "wages",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 177,
+  "rule": "FUTAEmployer",
+  "op": "wrong variable",
+  "from": "wages",
+  "to": "ytdWages",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 177,
+  "rule": "FUTAEmployer",
+  "op": "number off by one",
+  "from": "6",
+  "to": "7",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 177,
+  "rule": "FUTAEmployer",
+  "op": "number off by one",
+  "from": "1000",
+  "to": "1001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 185,
+  "rule": "SelfEmploymentTax",
+  "op": "number off by one",
+  "from": "10_000",
+  "to": "10001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 186,
+  "rule": "SelfEmploymentTax",
+  "op": "wrong variable",
+  "from": "netProfit",
+  "to": "socialSecurityWages",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 186,
+  "rule": "SelfEmploymentTax",
+  "op": "number off by one",
+  "from": "9_235",
+  "to": "9236",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 187,
+  "rule": "SelfEmploymentTax",
+  "op": "boundary by one",
+  "from": "\u003c",
+  "to": "\u003c=",
+  "outcome": "same",
+  "changed": false
+ },
+ {
+  "file": "federal.go",
+  "line": 187,
+  "rule": "SelfEmploymentTax",
+  "op": "number off by one",
+  "from": "400_00",
+  "to": "40001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 188,
+  "rule": "SelfEmploymentTax",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 190,
+  "rule": "SelfEmploymentTax",
+  "op": "wrong constant",
+  "from": "socialSecurityWageBase",
+  "to": "supplementalMandatoryOver",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 190,
+  "rule": "SelfEmploymentTax",
+  "op": "wrong variable",
+  "from": "socialSecurityWages",
+  "to": "netProfit",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 191,
+  "rule": "SelfEmploymentTax",
+  "op": "wrong rounding",
+  "from": "mulDivHalfUp",
+  "to": "func(a, b, d int64) int64 { return (a*b + d - 1) / d }",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 191,
+  "rule": "SelfEmploymentTax",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 191,
+  "rule": "SelfEmploymentTax",
+  "op": "number off by one",
+  "from": "29",
+  "to": "30",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 191,
+  "rule": "SelfEmploymentTax",
+  "op": "number off by one",
+  "from": "124",
+  "to": "125",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 191,
+  "rule": "SelfEmploymentTax",
+  "op": "number off by one",
+  "from": "1",
+  "to": "2",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 191,
+  "rule": "SelfEmploymentTax",
+  "op": "number off by one",
+  "from": "1000",
+  "to": "1001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 196,
+  "rule": "CorporateIncomeTax",
+  "op": "wrong rounding",
+  "from": "mulDivHalfUp",
+  "to": "func(a, b, d int64) int64 { return (a*b + d - 1) / d }",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 196,
+  "rule": "CorporateIncomeTax",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 196,
+  "rule": "CorporateIncomeTax",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "outcome": "same",
+  "changed": false
+ },
+ {
+  "file": "federal.go",
+  "line": 196,
+  "rule": "CorporateIncomeTax",
+  "op": "number off by one",
+  "from": "21",
+  "to": "22",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 196,
+  "rule": "CorporateIncomeTax",
+  "op": "number off by one",
+  "from": "100",
+  "to": "101",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 204,
+  "rule": "IndividualIncomeTax",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 204,
+  "rule": "IndividualIncomeTax",
+  "op": "wrong rounding",
+  "from": "mulDivHalfUp",
+  "to": "func(a, b, d int64) int64 { return (a*b + d - 1) / d }",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 204,
+  "rule": "IndividualIncomeTax",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 204,
+  "rule": "IndividualIncomeTax",
+  "op": "number off by one",
+  "from": "100",
+  "to": "101",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 211,
+  "rule": "ACAPaymentA",
+  "op": "wrong rounding",
+  "from": "mulDivHalfUp",
+  "to": "func(a, b, d int64) int64 { return (a*b + d - 1) / d }",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 211,
+  "rule": "ACAPaymentA",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 211,
+  "rule": "ACAPaymentA",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 211,
+  "rule": "ACAPaymentA",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 211,
+  "rule": "ACAPaymentA",
+  "op": "number off by one",
+  "from": "30",
+  "to": "31",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 211,
+  "rule": "ACAPaymentA",
+  "op": "number off by one",
+  "from": "3_340_00",
+  "to": "334001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "federal.go",
+  "line": 211,
+  "rule": "ACAPaymentA",
+  "op": "number off by one",
+  "from": "12",
+  "to": "13",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 3,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "1_000_000",
+  "to": "1000001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 11,
+  "rule": "FloridaSalesTax",
+  "op": "min/max",
+  "from": "min",
+  "to": "max",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 11,
+  "rule": "FloridaSalesTax",
+  "op": "wrong variable",
+  "from": "taxable",
+  "to": "items5000Base",
+  "outcome": "tests",
+  "changed": false,
+  "groups": [
+   "Examples",
+   "Properties"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 11,
+  "rule": "FloridaSalesTax",
+  "op": "number off by one",
+  "from": "5_000_00",
+  "to": "500001",
+  "outcome": "same",
+  "changed": false
+ },
+ {
+  "file": "florida.go",
+  "line": 12,
+  "rule": "FloridaSalesTax",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 12,
+  "rule": "FloridaSalesTax",
+  "op": "wrong variable",
+  "from": "taxable",
+  "to": "items5000Base",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 12,
+  "rule": "FloridaSalesTax",
+  "op": "number off by one",
+  "from": "6",
+  "to": "7",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 12,
+  "rule": "FloridaSalesTax",
+  "op": "number off by one",
+  "from": "1",
+  "to": "2",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 12,
+  "rule": "FloridaSalesTax",
+  "op": "number off by one",
+  "from": "10",
+  "to": "11",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 13,
+  "rule": "FloridaSalesTax",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 13,
+  "rule": "FloridaSalesTax",
+  "op": "number off by one",
+  "from": "5",
+  "to": "6",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 13,
+  "rule": "FloridaSalesTax",
+  "op": "number off by one",
+  "from": "10",
+  "to": "11",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 19,
+  "rule": "FloridaCorporateTax",
+  "op": "boundary by one",
+  "from": "\u003c=",
+  "to": "\u003c",
+  "outcome": "same",
+  "changed": false
+ },
+ {
+  "file": "florida.go",
+  "line": 19,
+  "rule": "FloridaCorporateTax",
+  "op": "wrong variable",
+  "from": "adjustedFederalIncome",
+  "to": "fractionMillionths",
+  "outcome": "same",
+  "changed": false
+ },
+ {
+  "file": "florida.go",
+  "line": 19,
+  "rule": "FloridaCorporateTax",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "outcome": "same",
+  "changed": false
+ },
+ {
+  "file": "florida.go",
+  "line": 20,
+  "rule": "FloridaCorporateTax",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Examples",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 22,
+  "rule": "FloridaCorporateTax",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 22,
+  "rule": "FloridaCorporateTax",
+  "op": "wrong variable",
+  "from": "adjustedFederalIncome",
+  "to": "fractionMillionths",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 22,
+  "rule": "FloridaCorporateTax",
+  "op": "wrong variable",
+  "from": "fractionMillionths",
+  "to": "adjustedFederalIncome",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 22,
+  "rule": "FloridaCorporateTax",
+  "op": "number off by one",
+  "from": "50_000_00",
+  "to": "5000001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 23,
+  "rule": "FloridaCorporateTax",
+  "op": "wrong rounding",
+  "from": "mulDivHalfUp",
+  "to": "func(a, b, d int64) int64 { return (a*b + d - 1) / d }",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 23,
+  "rule": "FloridaCorporateTax",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 23,
+  "rule": "FloridaCorporateTax",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "outcome": "same",
+  "changed": false
+ },
+ {
+  "file": "florida.go",
+  "line": 23,
+  "rule": "FloridaCorporateTax",
+  "op": "number off by one",
+  "from": "55",
+  "to": "56",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 23,
+  "rule": "FloridaCorporateTax",
+  "op": "number off by one",
+  "from": "1000",
+  "to": "1001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 33,
+  "rule": "FloridaApportionment",
+  "op": "number off by one",
+  "from": "3",
+  "to": "4",
+  "outcome": "same",
+  "changed": false
+ },
+ {
+  "file": "florida.go",
+  "line": 34,
+  "rule": "FloridaApportionment",
+  "op": "wrong variable",
+  "from": "salesFl",
+  "to": "salesAll",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 34,
+  "rule": "FloridaApportionment",
+  "op": "wrong variable",
+  "from": "salesAll",
+  "to": "propertyFl",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 34,
+  "rule": "FloridaApportionment",
+  "op": "number off by one",
+  "from": "2",
+  "to": "3",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 35,
+  "rule": "FloridaApportionment",
+  "op": "wrong variable",
+  "from": "propertyFl",
+  "to": "payrollAll",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 35,
+  "rule": "FloridaApportionment",
+  "op": "wrong variable",
+  "from": "propertyAll",
+  "to": "payrollAll",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 35,
+  "rule": "FloridaApportionment",
+  "op": "number off by one",
+  "from": "1",
+  "to": "2",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 36,
+  "rule": "FloridaApportionment",
+  "op": "wrong variable",
+  "from": "payrollFl",
+  "to": "salesAll",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 36,
+  "rule": "FloridaApportionment",
+  "op": "wrong variable",
+  "from": "payrollAll",
+  "to": "propertyAll",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 36,
+  "rule": "FloridaApportionment",
+  "op": "number off by one",
+  "from": "1",
+  "to": "2",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 42,
+  "rule": "FloridaApportionment",
+  "op": "boundary by one",
+  "from": "\u003e",
+  "to": "\u003e=",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 42,
+  "rule": "FloridaApportionment",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 46,
+  "rule": "FloridaApportionment",
+  "op": "branches swapped",
+  "from": "==",
+  "to": "!=",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 46,
+  "rule": "FloridaApportionment",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Examples",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 51,
+  "rule": "FloridaApportionment",
+  "op": "boundary by one",
+  "from": "\u003e",
+  "to": "\u003e=",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Examples"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 51,
+  "rule": "FloridaApportionment",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 52,
+  "rule": "FloridaApportionment",
+  "op": "wrong rounding",
+  "from": "mulDivHalfUp",
+  "to": "func(a, b, d int64) int64 { return (a*b + d - 1) / d }",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Examples",
+   "Edges",
+   "Rounding",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 53,
+  "rule": "FloridaApportionment",
+  "op": "wrong rounding",
+  "from": "mulDivHalfUp",
+  "to": "func(a, b, d int64) int64 { return (a*b + d - 1) / d }",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 62,
+  "rule": "FloridaReemployment",
+  "op": "wrong rounding",
+  "from": "mulDivHalfUp",
+  "to": "func(a, b, d int64) int64 { return (a*b + d - 1) / d }",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 62,
+  "rule": "FloridaReemployment",
+  "op": "wrong variable",
+  "from": "ytdWages",
+  "to": "wages",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 62,
+  "rule": "FloridaReemployment",
+  "op": "wrong variable",
+  "from": "wages",
+  "to": "ratePerHundredThousand",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 62,
+  "rule": "FloridaReemployment",
+  "op": "wrong variable",
+  "from": "ratePerHundredThousand",
+  "to": "wages",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 62,
+  "rule": "FloridaReemployment",
+  "op": "number off by one",
+  "from": "100_000",
+  "to": "100001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 69,
+  "rule": "DeedTaxMiamiDade",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 69,
+  "rule": "DeedTaxMiamiDade",
+  "op": "number off by one",
+  "from": "60",
+  "to": "61",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 69,
+  "rule": "DeedTaxMiamiDade",
+  "op": "number off by one",
+  "from": "45",
+  "to": "46",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 71,
+  "rule": "DeedTaxMiamiDade",
+  "op": "number off by one",
+  "from": "60",
+  "to": "61",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 79,
+  "rule": "FloridaNoteStampTax",
+  "op": "min/max",
+  "from": "min",
+  "to": "max",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 79,
+  "rule": "FloridaNoteStampTax",
+  "op": "number off by one",
+  "from": "35",
+  "to": "36",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "florida.go",
+  "line": 79,
+  "rule": "FloridaNoteStampTax",
+  "op": "number off by one",
+  "from": "2_450_00",
+  "to": "245001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "miamidade.go",
+  "line": 5,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "0",
+  "to": "1",
+  "outcome": "same",
+  "changed": false
+ },
+ {
+  "file": "miamidade.go",
+  "line": 6,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "1",
+  "to": "2",
+  "outcome": "invalid",
+  "changed": false
+ },
+ {
+  "file": "miamidade.go",
+  "line": 7,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "2",
+  "to": "3",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "miamidade.go",
+  "line": 16,
+  "rule": "MiamiDadeLodgingTaxes",
+  "op": "wrong rounding",
+  "from": "mulDivHalfUp",
+  "to": "func(a, b, d int64) int64 { return (a*b + d - 1) / d }",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "miamidade.go",
+  "line": 16,
+  "rule": "MiamiDadeLodgingTaxes",
+  "op": "number off by one",
+  "from": "2",
+  "to": "3",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "miamidade.go",
+  "line": 16,
+  "rule": "MiamiDadeLodgingTaxes",
+  "op": "number off by one",
+  "from": "100",
+  "to": "101",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "miamidade.go",
+  "line": 17,
+  "rule": "MiamiDadeLodgingTaxes",
+  "op": "wrong rounding",
+  "from": "mulDivHalfUp",
+  "to": "func(a, b, d int64) int64 { return (a*b + d - 1) / d }",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Examples",
+   "Edges",
+   "Rounding",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "miamidade.go",
+  "line": 17,
+  "rule": "MiamiDadeLodgingTaxes",
+  "op": "number off by one",
+  "from": "1",
+  "to": "2",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "miamidade.go",
+  "line": 17,
+  "rule": "MiamiDadeLodgingTaxes",
+  "op": "number off by one",
+  "from": "100",
+  "to": "101",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "miamidade.go",
+  "line": 18,
+  "rule": "MiamiDadeLodgingTaxes",
+  "op": "wrong rounding",
+  "from": "mulDivHalfUp",
+  "to": "func(a, b, d int64) int64 { return (a*b + d - 1) / d }",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Edges",
+   "Rounding",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "miamidade.go",
+  "line": 18,
+  "rule": "MiamiDadeLodgingTaxes",
+  "op": "number off by one",
+  "from": "3",
+  "to": "4",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "miamidade.go",
+  "line": 18,
+  "rule": "MiamiDadeLodgingTaxes",
+  "op": "number off by one",
+  "from": "100",
+  "to": "101",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "miamidade.go",
+  "line": 20,
+  "rule": "MiamiDadeLodgingTaxes",
+  "op": "wrong constant",
+  "from": "placeMiamiBeach",
+  "to": "placeBalHarbourOrSurfside",
+  "outcome": "invalid",
+  "changed": false
+ },
+ {
+  "file": "miamidade.go",
+  "line": 22,
+  "rule": "MiamiDadeLodgingTaxes",
+  "op": "wrong constant",
+  "from": "placeBalHarbourOrSurfside",
+  "to": "placeMiamiBeach",
+  "outcome": "invalid",
+  "changed": false
+ },
+ {
+  "file": "miamidade.go",
+  "line": 23,
+  "rule": "MiamiDadeLodgingTaxes",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "miamidade.go",
+  "line": 25,
+  "rule": "MiamiDadeLodgingTaxes",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "miamidade.go",
+  "line": 25,
+  "rule": "MiamiDadeLodgingTaxes",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Outside",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "miamidade.go",
+  "line": 36,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "1_9090",
+  "to": "19091",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "miamidade.go",
+  "line": 37,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "5_4990",
+  "to": "54991",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "miamidade.go",
+  "line": 38,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "1_0000",
+  "to": "10001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "miamidade.go",
+  "line": 39,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "1240",
+  "to": "1241",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "miamidade.go",
+  "line": 40,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "948",
+  "to": "949",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "miamidade.go",
+  "line": 41,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "327",
+  "to": "328",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "miamidade.go",
+  "line": 42,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "1026",
+  "to": "1027",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "miamidade.go",
+  "line": 43,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "270",
+  "to": "271",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "miamidade.go",
+  "line": 44,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "4_5740",
+  "to": "45741",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "miamidade.go",
+  "line": 45,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "3937",
+  "to": "3938",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "miamidade.go",
+  "line": 46,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "2_3965",
+  "to": "23966",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "miamidade.go",
+  "line": 47,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "2812",
+  "to": "2813",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "miamidade.go",
+  "line": 48,
+  "rule": "constants",
+  "op": "legal constant changed",
+  "from": "4638",
+  "to": "4639",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "miamidade.go",
+  "line": 57,
+  "rule": "PropertyTaxUnincorporated",
+  "op": "wrong rounding",
+  "from": "mulDivHalfUp",
+  "to": "func(a, b, d int64) int64 { return (a*b + d - 1) / d }",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "miamidade.go",
+  "line": 57,
+  "rule": "PropertyTaxUnincorporated",
+  "op": "number off by one",
+  "from": "10_000",
+  "to": "10001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ },
+ {
+  "file": "miamidade.go",
+  "line": 57,
+  "rule": "PropertyTaxUnincorporated",
+  "op": "number off by one",
+  "from": "1000",
+  "to": "1001",
+  "outcome": "tests",
+  "changed": true,
+  "groups": [
+   "Constants",
+   "Examples",
+   "Edges",
+   "Rounding",
+   "Properties",
+   "SecondCalculation"
+  ]
+ }
+]
