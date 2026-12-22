@@ -66,9 +66,6 @@ def composite : List (String × List Condition) :=
    -- Rules for one line of a form, or for a whole quarter or year, that use a yearly amount of 2026.
    ("QuarterSocialSecurityWages", [wagesIn2026]),
    ("YearSocialSecurityWithheld", [wagesIn2026]),
-   ("YearIncomeTaxWithheld", [withholdingYear]),
-   ("ScheduleSeSocialSecurity", [seYear]),
-   ("Form8995Allowed", [taxYear2026]),
-   ("EarnedIncomeCreditPossible", [taxYear2026])]
+   ("YearIncomeTaxWithheld", [withholdingYear])]
 
 end TaxKernel.Scope

@@ -30,8 +30,19 @@ def Own.twentyPercent (amount : Int) : Int := wholeDollars (20 * amount) 100
 def Own.leastDeduction (businessIncome : Int) : Int := if businessIncome < 100000 then 0 else 40000
 /-- IRC 199A(b)(3)(A): the limits by wages and property and the rule for listed services do not apply to a taxpayer "whose taxable income ... does not exceed the threshold amount". -/
 def Own.shortForm (taxableIncome status : Int) : Int := if taxableIncome > FederalIncome.Own.qbiThreshold status 0 then 0 else 1
-/-- Rev. Proc. 2025-32 sec. 4.06: without children and not on a joint return the credit is phased out completely at $19,540. -/
-def Own.creditPossible (adjustedIncome : Int) : Int := if adjustedIncome < 1954000 then 1 else 0
+/-- IRC 32(a)(2)(B): the credit falls with "the adjusted gross income (or, if greater, the earned income)". Rev. Proc. 2025-32 sec. 4.06: without children and not on a joint return it is phased out
+completely at $19,540. -/
+def Own.creditPossible (adjustedIncome earnedIncome : Int) : Int := if (if earnedIncome > adjustedIncome then earnedIncome else adjustedIncome) < 1954000 then 1 else 0
+
+/-- IRC 404(h)(1)(C): "25 percent of the compensation"; 404(a)(8)(D) and 401(c)(2)(A)(v): the compensation of an owner is what is left after the contribution. So 100 of contribution belong to 400 of
+compensation and to 500 of earned income before it: a fifth, in whole dollars as in the example of Pub. 560. 415(c)(1)(A) and Notice 2025-67: at most $72,000 for 2026. The limit of $360,000 on compensation is left out here:
+25 percent of it is $90,000, more than $72,000. -/
+def Own.sepLimit (earnedIncome : Int) : Int := upTo (wholeDollars earnedIncome 5) 7200000
+/-- IRC 162(l)(1), (2)(A): the amount paid, but not more than earned income, which 401(c)(2)(A)(v) takes after the deduction for the plan. -/
+def Own.healthInsurance (premiums earnedIncome plan : Int) : Int := upTo premiums (excess earnedIncome plan)
+/-- 26 CFR 1.199A-3(b)(1)(vi): "the deductible portion of the tax on self-employment income", "the self-employed health insurance deduction" and "the deduction for contributions to qualified retirement
+plans" belong to the business; Form 8995, line 4: "If zero or less, enter -0-". -/
+def Own.businessIncome (profit halfOfTax plan health : Int) : Int := excess profit (halfOfTax + plan + health)
 
 /-- IRC 3(a) and the Tax Table of 2026: below $100,000 the tax of a row is the tax on its middle. The rows are $0 to $5, $5 to $15, $15 to $25, then $25 wide up to $3,000, then $50 wide. "At least" the
 first amount, "but less than" the second. -/
@@ -57,7 +68,10 @@ theorem lineTwenty_fixed : Fixes lineTwenty Own.twentyPercent := by inputs a; la
 theorem lineQbiMin_fixed : Fixes lineQbiMin Own.leastDeduction := by inputs b; law [Own.leastDeduction]
 theorem lineQbiSimple_fixed : Fixes lineQbiSimple Own.shortForm := by
   inputs i s keeping qbiThreshold; known FederalIncome.qbiThreshold_fixed; law [Own.shortForm]
-theorem lineEic_fixed : Fixes lineEic Own.creditPossible := by inputs a; law [Own.creditPossible]
+theorem lineEic_fixed : Fixes lineEic Own.creditPossible := by inputs a e; law [Own.creditPossible]
+theorem lineSepLimit_fixed : Fixes lineSepLimit Own.sepLimit := by inputs e; law [Own.sepLimit, wholeDollars]
+theorem lineHealth_fixed : Fixes lineHealth Own.healthInsurance := by inputs p e s; law [Own.healthInsurance]
+theorem lineQbiIncome_fixed : Fixes lineQbiIncome Own.businessIncome := by inputs p h s x; law [Own.businessIncome]
 
 theorem middle_eq (x : Int) (h : 0 ≤ x) : tableMiddle.run [x] = Own.middleOfRow x := by
   change (if 10000000 ≤ x then x else if 300000 ≤ x then x / 5000 * 5000 + 5000 / 2 else if 2500 ≤ x then x / 2500 * 2500 + 2500 / 2

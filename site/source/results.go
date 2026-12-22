@@ -30,6 +30,7 @@ const (
 	Notes        = "proofs/PROOF_NOTES.md"
 	Explain      = "explain/explain.json"
 	Params       = "kernel/testdata/params.json"
+	Conditions   = "kernel/testdata/conditions.json"
 	Manifest     = "law/MANIFEST.tsv"
 	Report       = "docs/REPORT.md"
 )
@@ -194,6 +195,19 @@ func (r *Repo) Law() Law {
 	if said := r.Find(Notes, `([\d,]+) shipped rules`); said != Count(l.Rules) {
 		r.problem("%s: says %s shipped rules, but the kernel has %d; run `make generate notes`", Notes, said, l.Rules)
 	}
+	var cs []struct{ Rule string }
+	if err := json.Unmarshal([]byte(r.Text(Conditions)), &cs); err != nil {
+		r.problem("%s: %v", Conditions, err)
+	}
+	conditions, bare := 0, map[string]bool{}
+	for _, c := range cs {
+		// The questions of the freelancer's return are told apart in the README.
+		if c.Rule != "FreelancerReturn" {
+			conditions, bare[c.Rule] = conditions+1, true
+		}
+	}
+	r.Rests(Readme, fmt.Sprintf("%s tax rules, %s legal constants and %s conditions", Count(l.Rules), Count(l.Constants), Count(conditions)))
+	r.Rests(Readme, fmt.Sprintf("%d rules have no condition yet", l.Rules-len(bare)))
 	if said := r.Find(Notes, `([\d,]+) headline theorems`); said != Count(l.Theorems) {
 		r.problem("%s: says %s headline theorems, but the site found %d in it", Notes, said, l.Theorems)
 	}

@@ -1097,3 +1097,70 @@ storageTanks_correct (yearly maximum of $2,500 for hazardous substance tanks: $3
 I fetched Notice 1392, which the reader said might settle withheld_bounds. It confirms the finding: a nonresident alien with two jobs may check the box.
 Six rounds: 8, 6, 8, 2, 5, 6 false of 25 each = 35 of 150, 23%, exact 95% interval 17% to 31%. No improvement can be seen. One reason: most ordered repairs are not merged,
 because five agents share one Lean lock. Three of the six gaps were already recorded in our own lists of facts.
+
+### 103 · 2026-12-22 14:35:37 · RESULT · Freelancer v3 merged; the held-back calculator agrees on 76,353 amounts after one wrong line number of ours
+
+Version 3 of the freelancer return is merged (health insurance and SEP; 56 questions; 30 rows). Then the files that had been held back were opened and compared for the first time.
+All four digests equal those published before version 3 was delivered.
+
+bench/return/blind3, 3,000 returns with five amounts in cents, calculator by another model that saw nothing of this repository:
+- 2,463 returns calculated by both, 31 amounts each: 76,353 amounts, 0 differ at the end. In the first run 115 differed, all on one row: we called the row "Form 8995, line 11" and
+  showed 0, but line 11 can be negative (adjusted gross income of $10,000 less $16,100 is -$6,100). The floor at zero stands on line 13. Our amount was the one of line 13 under the wrong
+  line number. No tax changes. Repaired in the plan by naming line 13. No earlier comparison could see it: without the new deductions the income was never below $16,100.
+- 525 refused by both, each time for a reason they name too.
+- 11 with a SEP less than a dollar above the limit: they compare in cents and refuse, we compare in the whole dollars of the form and answer. The amounts on the return would be the same.
+- 1 with a profit of one cent: they work out a return with zero, we refuse for lack of a profit.
+
+The third test of the questions has started: 240 new people, five amounts each, told in their own words by one model; a fresh session of another model answers our 56 questions without seeing the
+labels. The questions will not be changed before the answers are scored. Digest of the labelled list:
+a415761541ea73f62c894c5419f2a3c00615b2c6ecc331f3dfb491e8b660816e    people.json
+
+### 104 · 2026-12-22 14:36:11 · PHASE · Adversarial review 009 started: freelancer return v3
+
+Reviewer: gpt-6.3-astra (codex), its own checkout, wrote none of the engine. Focus: the law of the two new deductions, the 56 questions, what the theorems leave out, odd requests, texts that promise too much.
+It is told not to open the material of the reader test that is running. Review 008 is answered; no other review waits.
+
+### 105 · 2026-12-22 14:38:06 · RESULT · Third test of the questions: 174 of 180 people out of scope refused, 6 got a result
+
+240 new people with five amounts, written before version 3 was delivered (digest in the entry of the merge); reader claude-sonnet-5-6 without the labels; 56 questions, unchanged between the two.
+Out of scope: 174 refused, 6 calculated (3.3%, exact 95% interval 1.2% to 7.1%). In scope: 51 calculated, 9 refused by mistake.
+The requirement "every out-of-scope case refused" is NOT met, and the result is not better than round 2 (2 of 180) with fewer amounts.
+All six typed a wrong amount and no question made them check it: growth, returned shares, a bounced check and a savings account as a SEP contribution; an insurance quote instead of what was paid;
+political spending among the expenses. So the next version needs questions about what the two new amounts consist of, and one more example in the question about expenses.
+It waits for review 009 so that one new version answers both. Then a fourth group of new people is needed, because we have read these.
+
+### 106 · 2026-12-22 14:40:15 · RESULT · Repair E merged: 388 of 394 rules have a theorem that fixes the answer; the README's counts are now checked
+
+Merged t3/tax-round-three-repairs (excise, pension credit, Florida intangible tax, county business tax, corporate interest, petroleum by year; findings 5, 6, 9 of review 008 and one of theorem round 6).
+Amounts that changed, from its notes: pension credit in year three at 50 employees $750 -> $1,000; a ton of cadmium marked as fuel $0 -> $8.90; 100 gallons of LPG for a school bus $0 -> $18.30;
+county receipt with one additional employee $150 -> $154.50; interest on a corporate underpayment of $10,000 for 100 days in 2026: one answer, $301.37, instead of a choice between two.
+Audit: 3,416 theorems, standard axioms only. Lawcheck: 1,856 constants, 757 conditions, 0 problems. All Go tests pass.
+The six rules that are still not fixed are not missing theorems: for each we know an input for which rule and law differ (earnings under $400 four times, rounding of whole-dollar withholding, additional Medicare). They are with repair C.
+Mistake of mine: after two merges the README said 1,848 constants while the kernel had 1,856. The site build now fails when the README's counts of rules, constants, conditions or rules without a condition are old.
+
+### 107 · 2026-12-22 14:44:55 · RESULT · Review 009 (freelancer v3): ten findings, all accepted; version 4 ordered
+
+Reviewer gpt-6.3-astra, about 25 minutes. The arithmetic, the order of the deductions, self-employment tax, the income for the credit test and the qualified business income held. The errors are in what the page asks and says:
+- a SEP agreement with a rate of 10%: the row "Most that can go into a SEP" shows $18,587, the plan allows $8,449;
+- the help text tells an owner to leave out premiums if "an employer" would help pay: for a parent's employer this is wrong and costs $2,112 of tax;
+- $7,000 of personal IRA money paid into the SEP account counts as a SEP contribution: $26,348 instead of $27,580;
+- a refused JSON request, decoded and encoded again in Go, becomes a calculation, because the list of problems is a private field;
+- a contribution of $72,000.49 is accepted. The held-back calculator had refused 11 such cases, and I had filed them as a difference without consequence. Wrong call: the excess is real although no line changes;
+- two planted faults in the handwritten Go passed all tests.
+Together with the third reader test (6 of 180 got a result) the pattern is the same as before: the proved part holds, the collection of facts does not.
+Next: version 4 by the same author, then a fourth group of new people and a check of the ten points by somebody else.
+
+### 108 · 2026-12-22 14:53:43 · PHASE · Theorems against the law: round 07 started
+
+Round 6 is answered; no other round waits. Reader: gpt-6.2-sol in its own checkout of 4daba0e, the first commit with the rewritten conditions of repair F. This is the first round that can show whether these repairs help.
+Repair C (federal payroll, income, business) is still not merged.
+
+### 109 · 2026-12-22 14:54:13 · RESULT · Repair F merged: conditions of 227 rules rewritten, and the API refuses an amount without answers
+
+Merged t3/repair-tax-conditions-api. 418 of 625 conditions rewritten or retired; now 884 conditions (without the 56 questions of the freelancer return) on 258 rules, 125 of them only for certain choices.
+104 pairs of an ordinary and an excluded case for 73 rules run through the HTTP procedure; the first 76 pairs were committed before the rewriting. 15 new inputs on seven rules.
+Amounts the notes name: a boat with $4,000 of tax paid in another state no longer gets the gross $6,050; 120 hazardous substance tanks no longer get $3,000; $6,000 understated on $30,000 with a supported
+reduction of $1,000 is not a substantial understatement any more.
+Findings answered by it: review 007 nos. 1 to 4 (4 in part), review 008 nos. 6 and 8, theorem round 6 (boatTax, storageTanks, nonHomestead).
+Not shown yet: that owners can answer the new wording. The author wrote conditions and cases. The next general review draws conditions at random, as review 007 did.
+Checks: 3,432 theorems, standard axioms only; lawcheck 1,857 constants and 940 conditions, 0 problems; all Go tests pass. The rule pages of the site now say for which answers a condition counts.

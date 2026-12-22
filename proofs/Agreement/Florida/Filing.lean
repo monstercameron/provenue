@@ -9,7 +9,10 @@ open TaxKernel TaxKernel.Florida Spec
 /-- Rule 12-3.0015(3): the yearly rate divided by the days of the year, to nine decimal places. Rate in 1/1000 percent, result in billionths. -/
 def Own.dailyFactor (annualRate daysInYear : Int) : Int := roundHalfUp (10000 * annualRate) daysInYear
 /-- s. 213.235; TIP 26ADM-06 prints the daily factors: 12 percent in 2025, 0.000328767; 11 percent from January 2026 to June 2027, 0.000301370. -/
-def Own.interest (tax days period : Int) : Int := roundHalfUp (tax * days * line period [328767, 301370, 301370, 301370]) 1000000000
+def Own.interest (tax days period taxKind : Int) : Int :=
+  let factor := days * line period [328767, 301370, 301370, 301370]
+  -- Section 443.141(1)(a) limits reemployment to 1% in one month.
+  roundHalfUp (tax * (if taxKind = 1 then upTo factor 10000000 else factor)) 1000000000
 /-- s. 213.24(3)(c): "10 percent of the total amount of tax, penalty, and interest which remains unpaid ... or $10 ..., whichever is greater". -/
 def Own.collectionFee (unpaid : Int) : Int := atLeast (roundHalfUp unpaid 10) 1000
 /-- s. 220.24(1): only if the tax is expected "to be more than $2,500". s. 220.33(1) to (4): four equal installments if this is first so in the first three months, three before the sixth
@@ -21,11 +24,11 @@ def Own.installment (estimate number firstExpected : Int) : Int :=
 /-- s. 220.34(2)(b)1.: the installment due "if the estimated tax were equal to 90 percent of the tax shown on the return", less what was paid by its date. s. 220.33(1) to (4): four, three or two
 equal installments or one, by the month in which the tax could first be expected to be more than $2,500. -/
 def Own.underpayment (finalTax paid firstExpected : Int) : Int := excess (roundHalfUp (90 * finalTax) (line firstExpected [4, 3, 2, 1] * 100)) paid
-/-- s. 220.34(2)(a): a penalty "at the rate of 12 percent per year"; days of a 365-day year, Rule 12-3.0015(3)(a). -/
+/-- s. 220.34(2)(a): a penalty "at the rate of 12 percent per year"; days of a 365-day year in 2025–2027. -/
 def Own.estimatePenalty (underpayment days : Int) : Int := roundHalfUp (12 * (underpayment * days)) (365 * 100)
-/-- s. 220.34(2)(a): "interest at the rate of 12 percent per year" on the same amount for the same time. Form F-2220, line 13: "the appropriate interest rate", a "floating rate"; TIP 26ADM-06:
-12 percent in 2025, 11 percent from January 2026 to June 2027. -/
-def Own.estimateInterest (underpayment days basis : Int) : Int := roundHalfUp (line basis [12, 12, 11, 11, 11] * (underpayment * days)) (365 * 100)
+/-- Rule 12C-1.034(9)(i) applies s. 220.807. Rule 12C-1.343(5) and TIP 26ADM-06 give the daily factor to nine places. -/
+def Own.estimateInterest (underpayment days period : Int) : Int :=
+  roundHalfUp (underpayment * days * line period [328767, 301370, 301370, 301370]) 1000000000
 /-- s. 220.801(1): 10 percent for the first month and "an additional 10 percent for each additional month or fraction thereof ... not exceeding 50 percent". -/
 def Own.corporateLateTax (tax months : Int) : Int := roundHalfUp (tax * upTo (10 * months) 50) 100
 /-- s. 220.801(2): if no tax is due, "$50 for each month or portion thereof ... not to exceed $300". -/
@@ -91,7 +94,7 @@ theorem interestFactor_fixed : Fixes interestFactor Own.dailyFactor := by
   obtain rfl | rfl : d = 365 ∨ d = 366 := by omega
   all_goals law [Own.dailyFactor]
 theorem interest_fixed : Fixes interest Own.interest := by
-  inputs x d p; each_choice p <;> plain [Own.interest] <;> rfl
+  inputs x d p k; each_choice p <;> plain [Own.interest] <;> rfl
 theorem collectionFee_fixed : Fixes collectionFee.rule Own.collectionFee := by inputs x; law [Own.collectionFee]
 theorem installment_fixed : Fixes installment Own.installment := by
   inputs e n f; each_choice f <;> each_choice n <;> law [Own.installment]
@@ -99,7 +102,10 @@ theorem underpayment_fixed : Fixes underpayment Own.underpayment := by
   inputs x p f; each_choice f <;> law [Own.underpayment]
 theorem estimatePenalty_fixed : Fixes estimatePenalty Own.estimatePenalty := by inputs x d; fraction [Own.estimatePenalty]
 theorem estimateInterest_fixed : Fixes estimateInterest Own.estimateInterest := by
-  inputs x d b; each_choice b <;> fraction [Own.estimateInterest]
+  inputs x d b
+  change estimateInterest.run [x, d, b] = Own.estimateInterest x d b
+  rw [estimated_interest_eval, halfUp_eq (by decide)]
+  each_choice b <;> rfl
 theorem late_eq (t p q : Int) (h : p = 1000 * q) : roundHalfUp (t * p) 100000 = roundHalfUp (t * q) 100 :=
   round_scale (by decide) (by decide) (by subst h; grind)
 theorem corpLateTax_fixed : Fixes corpLateTax.rule Own.corporateLateTax := by inputs t m; plain [Own.corporateLateTax]; exact late_eq t _ _ (by omega)

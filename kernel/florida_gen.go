@@ -363,7 +363,7 @@ func floridaNoteStampTax(debt int64) int64 {
 //
 // Arguments:
 //   - debt: Principal of the new loan (cents)
-//   - alreadyTaxed: Unpaid balance and accrued interest of a taxed loan that the same lender refinances with this one while the first borrower stays liable; 0 otherwise (cents)
+//   - alreadyTaxed: For a previously taxed loan refinanced with the original lender or its assignee, unpaid principal plus accrued unpaid interest. Enter zero if the debt increases and the original borrower is released, or for any other loan (cents)
 //   - floridaValue: Value of the Florida real property that secures the loan (cents)
 //   - otherValue: Value of all other property that secures the loan; 0 if there is none (cents)
 func FloridaIntangibleTax(debt, alreadyTaxed, floridaValue, otherValue int64) (int64, error) {
@@ -383,8 +383,16 @@ func FloridaIntangibleTax(debt, alreadyTaxed, floridaValue, otherValue int64) (i
 }
 
 func floridaIntangibleTax(debt, alreadyTaxed, floridaValue, otherValue int64) int64 {
-	portion := halfUp(max(0, debt-alreadyTaxed)*apportionmentFactor(floridaValue, floridaValue+otherValue), fractionOne)
-	return halfUp(min(portion, floridaValue)*flIntangibleRate, rateScale)
+	newDebt := max(0, debt-alreadyTaxed)
+	total := max(1, floridaValue+otherValue)
+	if newDebt <= floridaValue+otherValue {
+		high := newDebt / 1_000_000
+		low := min(999_999, max(0, newDebt-high*1_000_000))
+		whole := min(high, high*floridaValue/total)
+		carry := min(2_000_000_000_000, max(0, high*floridaValue-whole*total))
+		return whole*(1_000_000*flIntangibleRate/rateScale) + halfUp(carry*1_000_000+low*floridaValue, total*max(1, rateScale/flIntangibleRate))
+	}
+	return halfUp(floridaValue*flIntangibleRate, rateScale)
 }
 
 // FloridaTangibleTaxableValue computes the assessed value of furniture, machines and tools at one site
@@ -1071,8 +1079,9 @@ func floridaNewMobileHomeTax(price, surtaxRate int64) int64 {
 	return halfUp(price*flNewMobileHomeRate+min(price, flSurtaxItemLimit)*surtaxRate, rateScale)
 }
 
-// FloridaBoatTax computes sales or use tax on one boat, or on one boat repair, with the county surtax
-// on the first $5,000. The total is limited to $18,000 for a sale or use and to $60,000 for a repair.
+// FloridaBoatTax computes sales or use tax on one boat with no credit for prior sales or use tax paid
+// elsewhere, or on one boat repair, with the county surtax on the first $5,000. The total is limited
+// to $18,000 for a sale or use and to $60,000 for a repair.
 //
 // Law: ss. 212.05(5), 212.05(1)(a), 212.054(2)(b)1., Fla. Stat. (2026)
 //
@@ -1173,8 +1182,12 @@ func floridaRemoteSellerMustRegister(remoteSales, presence int64) int64 {
 // Arguments:
 //   - minutes: Length of the rental in minutes, up to ten years. An extension counts as part of the same rental unless it needs a new contract or some action by the rental company (whole number)
 //   - kind: Who provides the car (0 Rental company, 1 Peer-to-peer car-sharing program, 2 Car-sharing service member)
-//   - airport: For a car-sharing member: is the car taken from a place that an airport owns, operates or leases? (0 No, 1 Yes)
-func FloridaRentalCarSurcharge(minutes, kind, airport int64) (int64, error) {
+//   - airport: For a car-sharing member: is the car taken from a place that an airport owns, operates or leases, including for its benefit? (0 No, 1 Yes)
+//   - outside: Was the car rented outside Florida? (0 No, 1 Yes)
+//   - fullYear: For an outside rental, does the contract run for at least 12 months? (0 No, 1 Yes)
+//   - flTitle: For a long outside rental, is the car registered, licensed or titled in Florida? (0 No, 1 Yes)
+//   - outsideProof: Do documents show continuous use outside Florida for the first 30 days before entry? (0 No, 1 Yes)
+func FloridaRentalCarSurcharge(minutes, kind, airport, outside, fullYear, flTitle, outsideProof int64) (int64, error) {
 	if minutes < 1 || minutes > 5_270_400 {
 		return 0, &RangeError{"FloridaRentalCarSurcharge", "minutes", minutes, 1, 5_270_400}
 	}
@@ -1184,10 +1197,43 @@ func FloridaRentalCarSurcharge(minutes, kind, airport int64) (int64, error) {
 	if airport < 0 || airport > 1 {
 		return 0, &RangeError{"FloridaRentalCarSurcharge", "airport", airport, 0, 1}
 	}
-	return floridaRentalCarSurcharge(minutes, kind, airport), nil
+	if outside < 0 || outside > 1 {
+		return 0, &RangeError{"FloridaRentalCarSurcharge", "outside", outside, 0, 1}
+	}
+	if fullYear < 0 || fullYear > 1 {
+		return 0, &RangeError{"FloridaRentalCarSurcharge", "fullYear", fullYear, 0, 1}
+	}
+	if flTitle < 0 || flTitle > 1 {
+		return 0, &RangeError{"FloridaRentalCarSurcharge", "flTitle", flTitle, 0, 1}
+	}
+	if outsideProof < 0 || outsideProof > 1 {
+		return 0, &RangeError{"FloridaRentalCarSurcharge", "outsideProof", outsideProof, 0, 1}
+	}
+	return floridaRentalCarSurcharge(minutes, kind, airport, outside, fullYear, flTitle, outsideProof), nil
 }
 
-func floridaRentalCarSurcharge(minutes, kind, airport int64) int64 {
+func floridaRentalCarSurcharge(minutes, kind, airport, outside, fullYear, flTitle, outsideProof int64) int64 {
+	var collect int64
+	if outside == 1 {
+		if fullYear == 1 {
+			if flTitle == 1 {
+				if outsideProof == 1 {
+					collect = 0
+				} else {
+					collect = 1
+				}
+			} else {
+				collect = 0
+			}
+		} else {
+			collect = 0
+		}
+	} else {
+		collect = 1
+	}
+	if collect == 0 {
+		return 0
+	}
 	days := ceilDiv(minutes, flRentalCarDayHours*60)
 	if kind == 0 {
 		return flRentalCarPerDay * min(days, flRentalCarMaxDays)
@@ -1702,7 +1748,9 @@ func floridaLeaseholdTaxPayment(tax, month, returnMonth int64) int64 {
 //   - service: Kind of service (0 Most services, 1 Landline phone in a private home, 2 Direct-to-home satellite)
 //
 // Applies only if:
-//   - The customer is not a government body, an exempt religious or educational institution or an exempt home for the aged (s. 202.125(2) to (4), Fla. Stat. (2026))
+//   - The customer is neither the US government nor a federal agency and has presented no federal immunity certificate. (Fla. Stat. § 202.125(2))
+//   - No Florida government body pays this bill directly to the provider. A reimbursed employee pays personally. (Fla. Stat. § 202.125(3))
+//   - No section 501(c)(3) home for the aged, school or religious institution is buying, and no such place of worship is selling. (Fla. Stat. § 202.125(4))
 //   - The customer does not pay the tax directly to the state with a direct-pay permit for calls from other states, for which the yearly tax is limited (s. 202.12(3), Fla. Stat. (2026))
 func FloridaCommunicationsTax(charge, service int64) (int64, error) {
 	if charge < 0 || charge > 1_000_000_000_000 {
@@ -1738,7 +1786,9 @@ func floridaCommunicationsTax(charge, service int64) int64 {
 //   - localRate: Total local rate per 100,000 for the service address on the date of the bill, from the Department of Revenue's address table (5.72% is 5720). Rates change every January (per 100,000: 1% is 1000)
 //
 // Applies only if:
-//   - The customer is not a government body, an exempt religious or educational institution or an exempt home for the aged (s. 202.125(2) to (4), Fla. Stat. (2026))
+//   - The customer is neither the US government nor a federal agency and has presented no federal immunity certificate. (Fla. Stat. § 202.125(2))
+//   - No Florida government body pays this bill directly to the provider. A reimbursed employee pays personally. (Fla. Stat. § 202.125(3))
+//   - No section 501(c)(3) home for the aged, school or religious institution is buying, and no such place of worship is selling. (Fla. Stat. § 202.125(4))
 func FloridaLocalCommunicationsTax(charge, localRate int64) (int64, error) {
 	if charge < 0 || charge > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaLocalCommunicationsTax", "charge", charge, 0, 1_000_000_000_000}
@@ -1921,8 +1971,8 @@ func floridaDailyInterestFactor(annualRate, daysInYear int64) int64 {
 }
 
 // FloridaInterest computes interest the Department of Revenue charges on late tax within one rate
-// period: tax times days late times the daily factor, to the nearest cent. If the lateness spans
-// several periods, call once per period and add.
+// period: tax times days late times the daily factor, to the nearest cent. For reemployment, calculate
+// each calendar month separately with its 1% ceiling. Split other debts at rate changes.
 //
 // Law: s. 213.235, Fla. Stat. (2026); Rule 12-3.0015, F.A.C.; TIP 26ADM-06
 //
@@ -1930,7 +1980,8 @@ func floridaDailyInterestFactor(annualRate, daysInYear int64) int64 {
 //   - tax: Tax paid late (at most $100 million) (cents)
 //   - days: Days late inside the period: from the day after the late-after date to the day of payment, both included. If the Department sent a bill and it is paid within 30 days of its date, count only to the date of the bill (whole number)
 //   - period: When those days fall (0 January to December 2025, 1 January to June 2026, 2 July to December 2026, 3 January to June 2027)
-func FloridaInterest(tax, days, period int64) (int64, error) {
+//   - taxKind: Tax on the late return or notice (0 Sales or use, 1 Reemployment, 2 Documentary stamp, 3 Fuel, 4 Other tax or fee listed in TIP 26ADM-06)
+func FloridaInterest(tax, days, period, taxKind int64) (int64, error) {
 	if tax < 0 || tax > 10_000_000_000 {
 		return 0, &RangeError{"FloridaInterest", "tax", tax, 0, 10_000_000_000}
 	}
@@ -1940,10 +1991,13 @@ func FloridaInterest(tax, days, period int64) (int64, error) {
 	if period < 0 || period > 3 {
 		return 0, &RangeError{"FloridaInterest", "period", period, 0, 3}
 	}
-	return floridaInterest(tax, days, period), nil
+	if taxKind < 0 || taxKind > 4 {
+		return 0, &RangeError{"FloridaInterest", "taxKind", taxKind, 0, 4}
+	}
+	return floridaInterest(tax, days, period, taxKind), nil
 }
 
-func floridaInterest(tax, days, period int64) int64 {
+func floridaInterest(tax, days, period, taxKind int64) int64 {
 	var annualRate int64
 	if period == 0 {
 		annualRate = flInterestRate2025
@@ -1958,7 +2012,14 @@ func floridaInterest(tax, days, period int64) int64 {
 			}
 		}
 	}
-	return halfUp(tax*days*floridaDailyInterestFactor(annualRate, flInterestYearDays), flNineDecimals)
+	factor := days * floridaDailyInterestFactor(annualRate, flInterestYearDays)
+	var limited int64
+	if taxKind == 1 {
+		limited = min(factor, flReemploymentMonthlyCap*flNineDecimals/rateScale)
+	} else {
+		limited = factor
+	}
+	return halfUp(tax*limited, flNineDecimals)
 }
 
 // FloridaCollectionFee computes the fee added when a tax bill is still unpaid 90 days after the first
@@ -2095,49 +2156,47 @@ func floridaEstimatedTaxPenalty(underpayment, days int64) int64 {
 	return halfUp(underpayment*days*flEstimatedTaxPenaltyRate, rateScale*flInterestYearDays)
 }
 
-// FloridaEstimatedTaxInterest computes interest on an underpaid instalment of Florida corporate income
-// tax. The statute says 12% a year; the Department's Form F-2220 uses its floating rate, which changes
-// in January and July. With the floating rate, calculate the days of each period separately and add.
+// FloridaEstimatedTaxInterest computes interest for one rate period on an underpaid instalment.
+// Multiply by days in the period and the published daily factor. Calculate each period separately.
 //
-// Law: s. 220.34(2)(a), Fla. Stat. (2026)
+// Law: s. 220.807, Fla. Stat. (2026), Rules 12C-1.034(9)(i), 12C-1.343(5)–(6), TIP 26ADM-06
 //
 // Arguments:
 //   - underpayment: Amount underpaid during these days. A later payment first covers its own instalment; only the rest of it reduces this amount, and then the days before and after it are calculated separately (cents)
 //   - days: Days from the instalment date to payment or to the 1st day of the 5th month after the year, whichever is earlier. For a year that ends on June 30 and began before 2026, it is the 4th month (whole number)
-//   - basis: Which rate to use: the statute's, or the form's for the period in which the days fall (0 12% a year (statute), 1 Form F-2220: January to December 2025, 2 Form F-2220: January to June 2026, 3 Form F-2220: July to December 2026, 4 Form F-2220: January to June 2027)
-func FloridaEstimatedTaxInterest(underpayment, days, basis int64) (int64, error) {
+//   - period: When the days of underpayment fall (0 January to December 2025, 1 January to June 2026, 2 July to December 2026, 3 January to June 2027)
+func FloridaEstimatedTaxInterest(underpayment, days, period int64) (int64, error) {
 	if underpayment < 0 || underpayment > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaEstimatedTaxInterest", "underpayment", underpayment, 0, 1_000_000_000_000}
 	}
 	if days < 0 || days > 500 {
 		return 0, &RangeError{"FloridaEstimatedTaxInterest", "days", days, 0, 500}
 	}
-	if basis < 0 || basis > 4 {
-		return 0, &RangeError{"FloridaEstimatedTaxInterest", "basis", basis, 0, 4}
+	if period < 0 || period > 3 {
+		return 0, &RangeError{"FloridaEstimatedTaxInterest", "period", period, 0, 3}
 	}
-	return floridaEstimatedTaxInterest(underpayment, days, basis), nil
+	return floridaEstimatedTaxInterest(underpayment, days, period), nil
 }
 
-func floridaEstimatedTaxInterest(underpayment, days, basis int64) int64 {
+func floridaEstimatedTaxInterest(underpayment, days, period int64) int64 {
 	var annualRate int64
-	if basis == 0 {
-		annualRate = flEstimatedTaxInterestRate
+	if period == 0 {
+		annualRate = flInterestRate2025
 	} else {
-		if basis == 1 {
-			annualRate = flInterestRate2025
+		if period == 1 {
+			annualRate = flInterestRate2026H1
 		} else {
-			if basis == 2 {
-				annualRate = flInterestRate2026H1
+			if period == 2 {
+				annualRate = flInterestRate2026H2
 			} else {
-				if basis == 3 {
-					annualRate = flInterestRate2026H2
-				} else {
-					annualRate = flInterestRate2027H1
-				}
+				annualRate = flInterestRate2027H1
 			}
 		}
 	}
-	return halfUp(underpayment*days*annualRate, rateScale*flInterestYearDays)
+	factor := floridaDailyInterestFactor(annualRate, flInterestYearDays)
+	amountDays := underpayment * days
+	blocks := amountDays / flNineDecimals
+	return blocks*factor + halfUp(min(flNineDecimals-1, max(0, amountDays-blocks*flNineDecimals))*factor, flNineDecimals)
 }
 
 // FloridaCorporateLatePenaltyOnTax computes the penalty for a late Florida corporate return on which
@@ -2333,7 +2392,7 @@ func floridaPropertyLevy(taxableValue, millage int64) int64 {
 //   - priorAssessed: Last year's assessed value for non-school levies, less the part for anything removed or destroyed since (cents)
 //   - roll: Tax roll (0 2026, 1 2027)
 //   - added: Market value of additions and improvements completed last year, and of the gain from splitting or joining parcels. Leave out rebuilding after a disaster within the size limit of the law (cents)
-//   - reset: Did ownership or control change last year (a sale, foreclosure or transfer, or more than 50% of the owning company), or did work on commercial property or on ten or more homes raise its value by at least 25%? Answer No for the correction of an error, a transfer between legal and equitable owner, trading of a public company's shares, or a transfer between spouses of a property with up to nine homes (0 No, 1 Yes)
+//   - reset: Since the last assessment at market value, was there a sale, foreclosure, transfer of title or control, or a transfer of more than 50% of the owning entity in total across all years? Also yes for a completed improvement raising the value of commercial property or ten or more homes by at least 25%. Title corrections, legal-to-equitable transfers and public exchange trading outside a merger or acquisition do not count. Neither do spousal transfers of property with up to nine homes. (0 No, 1 Yes)
 func FloridaNonHomesteadAssessedValue(justValue, priorAssessed, roll, added, reset int64) (int64, error) {
 	if justValue < 0 || justValue > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaNonHomesteadAssessedValue", "justValue", justValue, 0, 1_000_000_000_000}
@@ -3009,9 +3068,9 @@ func miamiDadeLakeBeltFee(tons int64) int64 {
 	return halfUp(tons*flLakeBeltRate, microsPerCentHundredths)
 }
 
-// FloridaEvergladesFarmTax computes the yearly tax on farming land in the Everglades Agricultural
-// Area, per acre. A part of an acre counts as a whole one. It is on the property tax notice mailed in
-// November.
+// FloridaEvergladesFarmTax computes the gross yearly schedule per acre in the Everglades Agricultural
+// Area before incentive credits, relief or deferral. A part of an acre counts as a whole one. It is on
+// the property tax notice mailed in November.
 //
 // Law: s. 373.4592(6), Fla. Stat. (2026)
 //
@@ -3750,8 +3809,9 @@ func floridaBeerMetricContainerTax(containers, millilitres int64) int64 {
 	return containers * ceilDiv(millilitres*8*flGallonsPerLitre, 1_000*rateScale) * flBeerPintRate
 }
 
-// FloridaDistributorAllowance computes the part of the tax a distributor keeps for keeping records and
-// paying on time. The allowance is calculated on the eligible tax only.
+// FloridaDistributorAllowance computes the amount before any reduction for an incomplete report that a
+// distributor keeps for keeping records and paying on time. The allowance is calculated on the
+// eligible tax only.
 //
 // Law: ss. 210.55(7), 563.07, 564.06(7) and 565.13, Fla. Stat. (2026)
 //
@@ -3852,7 +3912,7 @@ func floridaSlotMachineTax(revenue, period int64) int64 {
 // Law: ss. 551.106(1)(a) and 551.118(3), Fla. Stat. (2026)
 //
 // Arguments:
-//   - exempt: Is the facility free of the yearly licence fee (0 No, 1 Yes)
+//   - exempt: Does the commission’s renewal notice waive the yearly licence fee (0 No, 1 Yes)
 func FloridaSlotMachineYearlyFees(exempt int64) (int64, error) {
 	if exempt < 0 || exempt > 1 {
 		return 0, &RangeError{"FloridaSlotMachineYearlyFees", "exempt", exempt, 0, 1}
@@ -4105,7 +4165,9 @@ func floridaCommunicationsAllowance(taxDue, method int64) int64 {
 	return halfUp(taxDue*unitRate, rateScale)
 }
 
-// FloridaStorageTankFee computes state registration fees for petroleum and chemical storage tanks.
+// FloridaStorageTankFee computes state registration fees for petroleum storage tanks. Aboveground
+// hazardous substance tanks and mineral acid tanks have separate schedules with a $2,500 annual
+// facility limit.
 //
 // Law: s. 376.303(1)(b)2., Fla. Stat. (2026)
 //

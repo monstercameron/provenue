@@ -19,7 +19,9 @@ def Own.accuracy (underpayment cause allMisstatements corporation : Int) : Int :
 /-- IRC 6662(d)(1)(A): substantial if it exceeds "the greater of" 10 percent of the correct tax or $5,000. (C): 5 percent for a taxpayer who claims the 199A deduction.
 (B) for a corporation "other than an S corporation or a personal holding company": if it exceeds "the lesser of" 10 percent of the correct tax (or, if greater, $10,000) or $10,000,000.
 (m): if an energy credit is disallowed, "1 percent" for "10 percent" in (A) and (B), "without regard to subparagraph (C)". -/
-def Own.substantial (understatement correctTax taxpayer energy : Int) : Int :=
+def Own.substantial (gross correctTax taxpayer energy reduction basis : Int) : Int :=
+  -- IRC 6662(d)(2)(B)-(C), once per supported portion outside shelters.
+  let understatement := if basis = 0 then gross else gross - reduction
   let exceeds (percent least : Int) : Bool := 100 * understatement > percent * correctTax ∧ understatement > least
   let ten := if Yes energy then 1 else 10
   if taxpayer = 2 then if exceeds ten 1000000 ∨ understatement > 1000000000 then 1 else 0
@@ -94,7 +96,9 @@ def Own.cobra (beneficiaries days excusedDays foundByIrs small exemptPlan : Int)
   else atLeast tax (upTo (beneficiaries * if foundByIrs = 1 then 250000 else 1500000) (days * perDay))
 /-- IRC 4980D(b)(1): $100 a day for each individual, with no family limit; (c)(1), (2) and (b)(3) as for COBRA; (b)(3)(C): "This paragraph shall not apply to any failure under a church plan";
 (c)(4): the Secretary "may waive part or all of the tax". -/
-def Own.healthPlanFailure (individuals days excusedDays foundByIrs churchPlan waived : Int) : Int :=
+def Own.healthPlanFailure (individuals days excusedDays foundByIrs churchPlan waived insured issuer staff newborn : Int) : Int :=
+  -- IRC 4980D(d) preserves the section 9811 charge.
+  if Yes insured ∧ Yes issuer ∧ Yes staff ∧ ¬ Yes newborn then 0 else
   let perDay := 10000 * individuals
   let tax := excess days excusedDays * perDay
   let least := if foundByIrs = 0 ∨ Yes churchPlan then 0 else upTo (individuals * if foundByIrs = 1 then 250000 else 1500000) (days * perDay)
@@ -191,7 +195,10 @@ def Own.healthCredit (premiumsPaid premiumLimit employees wageThousands taxExemp
   upTo credit (if Yes taxExempt then upTo netPremiums payrollTaxes else netPremiums)
 /-- IRC 45E(a): 50 percent of the startup costs of an employer with no more than 100 employees, (e)(4): 100 percent with no more than 50. (b)(1): not more than the greater of $500 or the lesser
 of $250 for each eligible lower-paid employee and $5,000. (d)(1)(B): only for a plan with "at least 1 employee eligible to participate who is not a highly compensated employee". -/
-def Own.startupCredit (costs employees lowerPaid : Int) : Int :=
+-- Notice 2024-2 B-4 and n.1. The first year controls both bands through
+-- the two following years except for transaction-driven growth.
+def Own.startupCredit (costs current lowerPaid initial transaction : Int) : Int :=
+  let employees := if transaction = 1 then max current initial else initial
   let percent := if employees ≤ 50 then 100 else if employees ≤ 100 then 50 else 0
   if lowerPaid = 0 then 0 else upTo (roundHalfUp (percent * costs) 100) (atLeast (upTo (25000 * lowerPaid) 500000) 50000)
 /-- IRC 45S(a)(2): "12.5 percent increased (but not above 25 percent) by 0.25 percentage points for each percentage point by which the rate of payment ... exceeds 50 percent";
@@ -207,11 +214,14 @@ def Own.childCareCredit (care referral averageReceipts year : Int) : Int :=
   else upTo (roundHalfUp (40 * care + 10 * referral) 100) (line year [50000000, 51594367])
 /-- IRC 45E(f)(1), (3): "the applicable percentage of employer contributions", 100, 100, 75, 50 and 25 percent in the first five years; (2)(A): "The amount determined under paragraph (1) (before the
 application of subparagraph (B)) with respect to any employee ... shall not exceed $1,000"; (B): 2 percentage points less for each employee above 50; (C) and Notice 2025-67: nothing for an
-employee who receives more than $110,000. The rule differs, see `Open.lean`: this one has no theorem. -/
-def Own.contributionCredit (contribution planYear employees wages : Int) : Int :=
-  if wages > 11000000 ∨ planYear > 5 ∨ employees > 100 then 0
-  else roundHalfUp (upTo (contribution * line (planYear - 1) [100, 100, 75, 50, 25]) (100 * 100000) * excess 100 (2 * excess employees 50)) (100 * 100)
-example : Own.contributionCredit 200000 3 50 0 = 100000 ∧ contribCredit.run [200000, 3, 50, 0] = 75000 := by decide
+employee who receives more than $110,000. Form 8881 instructions, lines 6a and 6c, count preceding-year employees and apply the limit after the percentage. -/
+-- Notice 2024-2 B-3. Later shrinkage cannot cure failure in year one.
+def Own.contributionCredit (contribution planYear employees wages initial : Int) : Int :=
+  if initial ≤ 100 then
+    if wages > 11000000 ∨ planYear > 5 ∨ employees > 100 then 0
+    else roundHalfUp (upTo (contribution * line (planYear - 1) [100, 100, 75, 50, 25]) (100 * 100000) * excess 100 (2 * excess employees 50)) (100 * 100)
+  else 0
+example : Own.contributionCredit 200000 3 50 0 50 = 100000 := by decide
 /-- IRC 45P(a), (b)(1): 20 percent of the differential pay that "does not exceed $20,000". -/
 def Own.dutyCredit (pay : Int) : Int := roundHalfUp (upTo pay 2000000) 5
 /-- IRC 41(a)(1): 20 percent of research expenses over the base amount; (c)(1): the fixed-base percentage of average gross receipts; (c)(2): not "less than 50 percent of the qualified
@@ -230,8 +240,9 @@ def Own.giftAfterFloor (gifts base : Int) : Int := roundHalfUp (excess (1000 * g
 
 theorem trustFund_fixed : Fixes trustFund Own.trustFund := by inputs i e p r; each_choice r <;> law [Own.trustFund]
 theorem accuracy_fixed : Fixes accuracy Own.accuracy := by inputs u c v k; each_choice c <;> each_choice k <;> law [Own.accuracy]
+set_option maxHeartbeats 1600000 in
 theorem substantial_fixed : Fixes substantial Own.substantial := by
-  inputs u c t e; each_choice t <;> each_choice e <;> simp only [Own.substantial, decide_eq_true_eq] <;> settle <;> omega
+  inputs u c t e r b; by_cases hb : b = 0 <;> simp only [hb, ↓reduceIte] <;> each_choice t <;> each_choice e <;> simp only [Own.substantial, decide_eq_true_eq, hb, ↓reduceIte] <;> (try settle) <;> omega
 theorem badCheck_fixed : Fixes badCheck Own.badCheck := by inputs p; law [Own.badCheck]
 theorem excessRefund_fixed : Fixes excessRefund.rule Own.excessRefund := by inputs x; law [Own.excessRefund]
 theorem prohibited_fixed : Fixes prohibited Own.prohibited := by 
@@ -296,14 +307,21 @@ theorem cobra_fixed : Fixes cobra Own.cobra := by
   generalize max 0 (d - x) * min (10000 * n) 20000 = a at *
   generalize d * min (10000 * n) 20000 = b at *
   each_choice m <;> each_choice g <;> each_choice f <;> settle <;> omega
+set_option maxHeartbeats 1500000 in
 theorem planFailure_fixed : Fixes planFailure Own.healthPlanFailure := by
-  inputs n d x f c w
+  inputs n d x f c w i r s z
   plain [Own.healthPlanFailure]
   rw [Int.mul_comm n 10000]
   have h1 : 0 ≤ max 0 (d - x) * (10000 * n) := Int.mul_nonneg (by omega) (by omega)
   have h2 : 0 ≤ d * (10000 * n) := Int.mul_nonneg (by omega) (by omega)
   generalize max 0 (d - x) * (10000 * n) = a at *
   generalize d * (10000 * n) = b at *
+  have cancel (u v : Int) (h : u = v) :
+      (if i = 1 then (if r = 1 then (if s = 1 then (if z = 1 then u else 0) else u) else u) else u) =
+      (if Yes i ∧ Yes r ∧ Yes s ∧ ¬ Yes z then 0 else v) := by
+    unfold Yes
+    grind
+  apply cancel
   each_choice c <;> each_choice f <;> settle <;> omega
 theorem failureCap_fixed : Fixes failureCap Own.failureLimit := by inputs t p l; each_choice l <;> law [Own.failureLimit]
 theorem nonconform_fixed : Fixes nonconform.rule Own.nonconforming := by inputs x; law [Own.nonconforming]
@@ -371,7 +389,9 @@ theorem healthCredit_fixed : Fixes healthCredit Own.healthCredit := by
   each_choice y <;> each_choice x <;> settle <;>
     first | rw [hundreds (r' := 50) (by decide) n_lo] | rw [hundreds (r' := 35) (by decide) n_lo]
           | rw [fourCentUnits (r' := 50) (by decide) (by decide) n_lo w_lo] | rw [fourCentUnits (r' := 35) (by decide) (by decide) n_lo w_lo]
-theorem startupCredit_fixed : Fixes startupCredit Own.startupCredit := by inputs c n l; law [Own.startupCredit]
+theorem startupCredit_fixed : Fixes startupCredit Own.startupCredit := by
+  inputs c n l b t
+  law [Own.startupCredit]
 theorem leaveCredit_fixed : Fixes leaveCredit Own.leaveCredit := by
   inputs w p n x
   unfold Own.leaveCredit; rw [halfUp_eq (by decide), upTo_eq, upTo_eq]
@@ -382,6 +402,32 @@ theorem leaveCredit_fixed : Fixes leaveCredit Own.leaveCredit := by
     exact round_scale (by decide) (by decide) (by grind)
   · rw [if_neg h, if_pos (by omega), Int.mul_zero]; rfl
 theorem careCredit_fixed : Fixes careCredit Own.childCareCredit := by inputs c r a y; each_choice y <;> law [Own.childCareCredit]
+theorem contributionCredit_fixed : Fixes contribCredit Own.contributionCredit := by
+  inputs c y n w b
+  unfold Own.contributionCredit
+  by_cases hb : b ≤ 100
+  case neg => simp only [if_neg hb]
+  simp only [if_pos hb]
+  simp only [excess_eq, upTo_eq]
+  by_cases hw : w ≤ 11000000
+  · rw [ite_eq_left hw, halfUp_eq (by decide)]
+    have share : (if y ≤ 2 then 100000 else if y = 3 then 75000 else if y = 4 then 50000 else if y = 5 then 25000 else (0 : Int)) / 1000 =
+        line (y - 1) [100, 100, 75, 50, 25] := by
+      simp only [line]
+      (repeat' split) <;> omega
+    rw [share]
+    split
+    · rename_i h
+      rcases h with h | h | h
+      · omega
+      · have hz : line (y - 1) [100, 100, 75, 50, 25] = 0 := by simp only [line]; (repeat' split) <;> omega
+        rw [hz, Int.mul_zero, show min (0:Int) (100000 * 100) = 0 by decide, Int.zero_mul]
+        rfl
+      · rw [show max 0 (100 - max 0 (n - 50) * (2000 / 1000)) = 0 by omega, Int.mul_zero]
+        rfl
+    · rw [Int.mul_comm 2]; rfl
+  · rw [ite_eq_right hw, ite_eq_left (by omega)]
+
 theorem dutyCredit_fixed : Fixes dutyCredit Own.dutyCredit := by inputs p; law [Own.dutyCredit]
 theorem research_fixed : Fixes research Own.researchCredit := by inputs e f r; fraction [Own.researchCredit]
 theorem researchSimple_fixed : Fixes researchSimple Own.researchSimple := by inputs e a b c; law [Own.researchSimple]

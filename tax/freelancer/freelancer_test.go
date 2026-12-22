@@ -1,12 +1,14 @@
 package freelancer
 
 import (
+	"crypto/sha256"
 	"encoding/json"
 	"fmt"
 	"os"
 	"path/filepath"
 	"reflect"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -87,6 +89,35 @@ func TestBlindCases(t *testing.T) {
 	t.Logf("%d returns and %d lines compared, %d differ, %d returns refused because of the earned income credit", compared, lines, wrong, refused)
 	if compared != 2527 || refused != 473 {
 		t.Errorf("%d returns compared and %d refused, want 2527 and 473", compared, refused)
+	}
+}
+
+// TestSameAsVersion2 works out the 3,000 returns without premiums and without a SEP, as version 2 did. The digest was made with version 2 (commit e925d36) over
+// each status, each refusal and all 24 lines with their amounts, 60,648 of them. The lines that version 3 added are left out here and must add nothing.
+func TestSameAsVersion2(t *testing.T) {
+	const version2 = "b276f264ee8da54ed7140d60af2e99ae1ec083e3c069bc1f89fbc06b0aaf67a1"
+	var cases []struct{ Receipts, Expenses, Payments int64 }
+	readJSON(t, "bench/return/blind/inscope.json", &cases)
+	added := []string{"earnedIncome", "sepLimit", "sepLine", "premiumsLine", "healthLine", "adjustments"}
+	h, lines := sha256.New(), 0
+	for _, c := range cases {
+		out := Run(inScope(c.Receipts*100, c.Expenses*100, c.Payments*100))
+		fmt.Fprintln(h, out.Status)
+		for _, r := range out.Refusals {
+			fmt.Fprintln(h, r.Question)
+		}
+		for _, l := range out.Lines {
+			if !slices.Contains(added, l.ID) {
+				lines++
+				fmt.Fprintln(h, l.ID, l.Amount)
+			}
+		}
+		if got := amounts(out); got["sepLine"] != 0 || got["premiumsLine"] != 0 || got["healthLine"] != 0 || got["adjustments"] != got["halfSelfEmployment"] {
+			t.Fatalf("%+v: a deduction that nobody entered: %v", c, got)
+		}
+	}
+	if got := fmt.Sprintf("%x", h.Sum(nil)); got != version2 || lines != 60648 {
+		t.Errorf("%d lines with digest %s, version 2 had 60648 with %s", lines, got, version2)
 	}
 }
 
@@ -214,6 +245,63 @@ func TestAmounts(t *testing.T) {
 	}
 }
 
+// TestDeductions looks at both sides of each limit of the two deductions. The amounts were worked out by hand from Pub. 560 and Form 7206: with $100,000 of
+// profit, half of self-employment tax is $7,065, so earned income is $92,935 and a fifth of it $18,587. With $28,000, half is $1,978 and earned income $26,022.
+func TestDeductions(t *testing.T) {
+	for _, c := range []struct {
+		name                   string
+		profit, premiums, sep  int64
+		refused                string
+		health, adjusted, qbid int64
+	}{
+		{"largest SEP", 100_000_00, 0, 18_587_00, "", 0, 74_348_00, 11_650_00},
+		{"SEP rounded down to the limit", 100_000_00, 0, 18_587_49, "", 0, 74_348_00, 11_650_00},
+		{"SEP a dollar above the limit", 100_000_00, 0, 18_587_50, "sepAboveLimit", 0, 0, 0},
+		{"premiums only", 100_000_00, 7_200_00, 0, "", 7_200_00, 85_735_00, 13_927_00},
+		{"both", 100_000_00, 7_200_00, 18_000_00, "", 7_200_00, 67_735_00, 10_327_00},
+		{"premiums up to earned income", 28_000_00, 26_022_00, 0, "", 26_022_00, 0, 0},
+		{"premiums above earned income", 28_000_00, 26_023_00, 0, "", 26_022_00, 0, 0},
+		{"premiums above what the SEP leaves", 28_000_00, 26_000_00, 5_000_00, "", 21_022_00, 0, 0},
+		// The deductions bring taxable income under the limit of the simple form.
+		{"high profit without deductions", 260_000_00, 0, 0, "simpleForm", 0, 0, 0},
+		{"low earned income is refused with deductions too", 20_000_00, 5_000_00, 0, "creditPossible", 0, 0, 0},
+		{"negative premiums", 100_000_00, -1, 0, "healthPremiumsCents", 0, 0, 0},
+		{"negative SEP", 100_000_00, 0, -1, "sepContributionCents", 0, 0, 0},
+	} {
+		in := inScope(c.profit, 0, 0)
+		in.HealthPremiums, in.SepContribution = c.premiums, c.sep
+		out := Run(in)
+		if c.refused != "" {
+			if out.Status != Refused || len(out.Refusals) != 1 || out.Refusals[0].Question != c.refused {
+				t.Errorf("%s: %s %+v", c.name, out.Status, out.Refusals)
+			}
+			continue
+		}
+		if out.Status != Calculated {
+			t.Errorf("%s: %+v", c.name, out.Refusals)
+			continue
+		}
+		got, plain := amounts(out), amounts(Run(inScope(c.profit, 0, 0)))
+		if got["healthLine"] != c.health || got["adjustedIncome"] != c.adjusted || got["businessDeduction"] != c.qbid {
+			t.Errorf("%s: health insurance %d, adjusted gross income %d, business income deduction %d; want %d, %d, %d", c.name,
+				got["healthLine"], got["adjustedIncome"], got["businessDeduction"], c.health, c.adjusted, c.qbid)
+		}
+		if got["selfEmployment"] != plain["selfEmployment"] {
+			t.Errorf("%s: self-employment tax changed from %d to %d", c.name, plain["selfEmployment"], got["selfEmployment"])
+		}
+	}
+	// $72,000 is the limit from $360,000 of earned income on.
+	in := inScope(400_000_00, 0, 0)
+	in.HealthPremiums, in.SepContribution = 60_000_00, 72_000_00
+	if out := Run(in); len(out.Refusals) != 1 || out.Refusals[0].Question != "simpleForm" {
+		t.Errorf("$72,000 on $400,000: %+v", out.Refusals)
+	}
+	in.SepContribution = 72_001_00
+	if out := Run(in); len(out.Refusals) != 1 || out.Refusals[0].Question != "sepAboveLimit" {
+		t.Errorf("$72,001 on $400,000: %+v", out.Refusals)
+	}
+}
+
 // arguments completes the amounts of From to the arguments of a rule. Status 0 is single, and "active" is 1 because the plan refuses other businesses.
 func arguments(r kernel.Rule, from []int64) []int64 {
 	args := from
@@ -232,9 +320,10 @@ func TestLinesExplainThemselves(t *testing.T) {
 	sums := map[string]func(v []int64) int64{
 		"netProfit":         func(v []int64) int64 { return v[0] - v[1] },
 		"selfEmployment":    func(v []int64) int64 { return v[0] + v[1] },
+		"earnedIncome":      func(v []int64) int64 { return v[0] - v[1] },
+		"adjustments":       func(v []int64) int64 { return v[0] + v[1] + v[2] },
 		"adjustedIncome":    func(v []int64) int64 { return v[0] - v[1] },
 		"taxableBefore":     func(v []int64) int64 { return max(0, v[0]-v[1]) },
-		"businessIncome":    func(v []int64) int64 { return v[0] - v[1] },
 		"businessDeduction": func(v []int64) int64 { return max(min(v[0], v[1]), v[2]) },
 		"taxableAmount":     func(v []int64) int64 { return max(0, v[0]-v[1]-v[2]) },
 		"otherTaxesLine":    func(v []int64) int64 { return v[0] + v[1] },
@@ -244,10 +333,12 @@ func TestLinesExplainThemselves(t *testing.T) {
 	}
 	inputs := map[string]func(Request) int64{
 		"receiptsLine": func(r Request) int64 { return r.GrossReceipts }, "expensesLine": func(r Request) int64 { return r.Expenses },
-		"paymentsLine": func(r Request) int64 { return r.EstimatedPayments },
+		"paymentsLine": func(r Request) int64 { return r.EstimatedPayments }, "premiumsLine": func(r Request) int64 { return r.HealthPremiums },
+		"sepLine": func(r Request) int64 { return r.SepContribution },
 	}
 	for receipts := int64(24_000_49); receipts < 230_000_00; receipts += 3_217_51 {
 		in := inScope(receipts, receipts/90, receipts/7)
+		in.HealthPremiums, in.SepContribution = receipts%30_000_00, receipts%7*receipts/45
 		out := Run(in)
 		if out.Status != Calculated {
 			t.Fatalf("%d: %+v", receipts, out.Refusals)
@@ -336,10 +427,14 @@ func ExampleRun() {
 	}
 	out := Run(in)
 	fmt.Println(out.Status, out.Result.TotalTax/100, out.Result.BalanceDue/100, out.Result.Overpaid/100)
-	in.Answers["spouseItemizes"] = true
+	in.HealthPremiums, in.SepContribution = 720_000, 1_500_000
+	out = Run(in)
+	fmt.Println(out.Status, out.Result.TotalTax/100, out.Result.BalanceDue/100, out.Result.Overpaid/100)
+	in.Answers["marketplace"] = true
 	out = Run(in)
 	fmt.Println(out.Status, out.Refusals[0].Reason)
 	// Output:
 	// calculated 22366 2366 0
-	// refused Your spouse itemizes, so you cannot take the standard deduction. This engine has no itemized deductions.
+	// calculated 19128 0 872
+	// refused The premium tax credit has to be settled on Form 8962. It depends on your income, and your income depends on the premiums that the credit leaves for you to deduct. This circular calculation is not supported.
 }

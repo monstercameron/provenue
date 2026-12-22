@@ -15,9 +15,10 @@ def Own.aviationFuel (gallons fuel : Int) : Int := roundHalfUp (gallons * line f
 def Own.equivalents (quantity measure : Int) : Int := roundHalfUp (1000 * quantity) (line measure [1353, 5750, 123570, 5660, 1710, 6060])
 /-- Hundredths of a cent for each equivalent. IRC 4041(a)(2)(B), (3)(A): LPG 18.3 cents, CNG 18.3, LNG 24.3; other fuels at the gasoline rate 18.3 or, for liquids from coal or biomass, 24.3;
 (m)(1)(A): alcohol from natural gas 9.15 without and 11.3 with ethanol; the last four with the 0.1 cent of (d)(1), which leaves out LPG, LNG and compressed gas. (d)(5): the exemptions for farms,
-off-highway business use, States and schools do not reach that 0.1 cent, but exports and vessels in foreign trade are free of both. -/
+off-highway business use, States and schools do not reach that 0.1 cent, but exports and vessels in foreign or possession trade are free of both. Only (a)(3)(B) exempts the bus use here. -/
 def Own.alternativeFuel (equivalents fuel use : Int) : Int :=
-  roundHalfUp (equivalents * (if use = 0 then line fuel [1830, 1830, 2430, 1840, 2440, 925, 1140] else if use = 1 then line fuel [0, 0, 0, 10, 10, 10, 10] else 0)) 100
+  roundHalfUp (equivalents * (if use = 3 ∨ (use = 2 ∧ fuel = 1) then 0 else
+    if use = 1 then line fuel [0, 0, 0, 10, 10, 10, 10] else line fuel [1830, 1830, 2430, 1840, 2440, 925, 1140])) 100
 /-- IRC 4042(b)(2): 29 cents a gallon, and 0.1 cent if the tank fund tax was not yet paid. -/
 def Own.waterway (gallons notYetPaid : Int) : Int := roundHalfUp (gallons * line notYetPaid [290, 291]) 10
 /-- IRC 4481(a): "At least 55,000 pounds, but not over 75,000 pounds": "$100 per year plus $22 for each 1,000 pounds (or fraction thereof) in excess of 55,000 pounds"; "Over 75,000 pounds": $550. -/
@@ -70,12 +71,20 @@ def Own.coal (tonHundredths price mine : Int) : Int := upTo (roundHalfUp (tonHun
 /-- IRC 4131(b)(1): "75 cents per dose of any taxable vaccine"; (2): for a combination the sum. -/
 def Own.vaccine (doses vaccines : Int) : Int := 75 * (doses * vaccines)
 /-- IRC 4611(c)(2)(A) for 2026 and 2027: 18 cents a barrel; 4612(a)(8), (9): 42 gallons, a part of a barrel in proportion; (b): not if "a prior tax imposed by such section has been imposed". -/
-def Own.petroleum (barrels gallons taxedBefore : Int) : Int := if Yes taxedBefore then 0 else roundHalfUp (18 * (42 * barrels + gallons)) 42
-/-- IRC 4661(b), the table, in cents a ton, in its order. 4662(b), (e): no tax on a chemical that qualifies as a fuel, fertilizer or feed substance, for export, as recycled metal, or otherwise. -/
-def Own.chemicals (tonHundredths chemical use : Int) : Int :=
-  if use ≠ 0 then 0 else
+def Own.petroleum (barrels gallons taxedBefore year : Int) : Int := if Yes taxedBefore then 0 else roundHalfUp (line year [18,18] * (42 * barrels + gallons)) 42
+/-- IRC 4662(b)(1)–(10), (c)(2) and (e)(1). Each use names the rows it can exempt.
+The export, coal and inventory exceptions do not specify a list of chemicals. -/
+def Own.exempt (c u : Int) : Bool :=
+  decide (u ∈ [4,6,7] ∨ (u ∈ [1,11] ∧ c ∈ [0,1,2,3,4,5,6,7,8,9,10]) ∨
+    (u ∈ [2,3] ∧ c ∈ [41,40,11,6]) ∨ (u = 5 ∧ c ∈ [20,24,32]) ∨ (u = 8 ∧ c = 40) ∨
+    (u = 9 ∧ c ∈ [16,25,26,27,30,36,37]) ∨ (u = 10 ∧ c = 10) ∨ (u = 12 ∧ c ∈ [6,2]))
+
+/-- IRC 4661(b) in cents per ton. -/
+def Own.chemicalAmount (tonHundredths chemical : Int) : Int :=
   roundHalfUp (tonHundredths * line chemical [974, 974, 974, 974, 974, 974, 688, 974, 974, 974, 974, 528, 890, 750, 890, 682, 460, 890, 890, 540, 890, 304, 338, 374, 890, 374, 718, 794, 58, 846, 828,
     890, 890, 890, 570, 424, 444, 380, 44, 56, 52, 48]) 100
+def Own.chemicals (tonHundredths chemical use : Int) : Int :=
+  if Own.exempt chemical use then 0 else Own.chemicalAmount tonHundredths chemical
 /-- IRC 4681(b)(1)(B): "$5.35 increased by 45 cents for each year after 1995", times the ozone-depletion factor of 4682(b), here in tenths. -/
 def Own.ozone (poundHundredths chemical year : Int) : Int :=
   roundHalfUp (poundHundredths * (535 + 45 * (year - 1995)) * line chemical [10, 10, 8, 10, 6, 30, 100, 60, 11, 1, 10]) (100 * 10)
@@ -100,7 +109,7 @@ def Own.nfaYear (places business : Int) : Int := places * line business [100000,
 /-! ## Transport, insurance, money, wagers -/
 
 /-- IRC 4471(a): "$3 per passenger". -/
-def Own.shipPassengers (passengers : Int) : Int := 300 * passengers
+def Own.shipPassengers (passengers _voyage : Int) : Int := 300 * passengers
 /-- IRC 4461(b): "0.125 percent of the value". -/
 def Own.harbor (value : Int) : Int := roundHalfUp value 800
 /-- IRC 4371: 4 cents (casualty), 1 cent (life, sickness, accident, annuity), 1 cent (reinsurance) "on each dollar, or fractional part thereof, of the premium". -/
@@ -119,7 +128,11 @@ def Own.wagerPersons (persons months legality : Int) : Int := persons * cutOff (
 theorem highwayFuel_fixed : Fixes highwayFuel.rule Own.highwayFuel := by inputs g f; each_choice f <;> law [Own.highwayFuel]
 theorem aviationFuel_fixed : Fixes aviationFuel.rule Own.aviationFuel := by inputs g f; each_choice f <;> law [Own.aviationFuel]
 theorem equivalents_fixed : Fixes equivalents Own.equivalents := by inputs q m; each_choice m <;> law [Own.equivalents]
-theorem alternativeFuel_fixed : Fixes alternativeTax Own.alternativeFuel := by inputs g f u; each_choice u <;> each_choice f <;> law [Own.alternativeFuel]
+theorem alternativeFuel_fixed : Fixes alternativeTax Own.alternativeFuel := by
+  inputs g f u
+  rw [Own.alternativeFuel, halfUp_eq (by decide)]
+  refine finer 100 (h := ?_)
+  each_choice u <;> each_choice f <;> decide
 theorem waterway_fixed : Fixes waterway.rule Own.waterway := by inputs g t; each_choice t <;> law [Own.waterway]
 theorem heavyAnnual_fixed : Fixes heavyAnnual Own.heavyVehicle := by inputs w; law [Own.heavyVehicle]
 theorem heavyUse_fixed : Fixes heavyUse Own.heavyVehicleUse := by
@@ -153,11 +166,29 @@ theorem tanningIncluded_fixed : Fixes tanningIncluded Own.tanningIncluded := by 
 
 theorem coal_fixed : Fixes coal Own.coal := by inputs t p m; each_choice m <;> law [Own.coal]
 theorem vaccine_fixed : Fixes vaccine Own.vaccine := by inputs d v; law [Own.vaccine]
-theorem petroleum_fixed : Fixes petroleum Own.petroleum := by inputs b g t; each_choice t <;> law [Own.petroleum]
+theorem petroleum_fixed : Fixes petroleum Own.petroleum := by inputs b g t y; each_choice y <;> each_choice t <;> law [Own.petroleum]
+private theorem uses : ∀ c ∈ List.range 42, ∀ u ∈ List.range 13,
+    chemicalRelief c u = 1 ↔ Own.exempt c u = true := by decide +kernel
+
 theorem chemicals_fixed : Fixes chemicalTax Own.chemicals := by
-  inputs t c u; unfold Own.chemicals; by_cases h : u = 0
-  · subst h; rw [halfUp_eq (by decide)]; refine finer 10000 (h := ?_); each_choice c <;> decide
-  · rw [if_neg h, if_pos h]
+  have chemical_amount : Fixes chemicals.rule Own.chemicalAmount := by
+    inputs t c
+    rw [Own.chemicalAmount, halfUp_eq (by decide)]
+    refine finer 10000 (h := ?_)
+    each_choice c <;> decide
+  apply fixes
+  intro t ht ht' c hc hc' u hu hu'
+  change chemicalTax.run [t,c,u] = Own.chemicals t c u
+  change 0 ≤ c at hc
+  change c ≤ 41 at hc'
+  change 0 ≤ u at hu
+  change u ≤ 12 at hu'
+  have h := uses c.toNat (List.mem_range.2 (by omega)) u.toNat (List.mem_range.2 (by omega))
+  rw [show (c.toNat : Int) = c by omega, show (u.toNat : Int) = u by omega] at h
+  simp only [chemicalTax_eval, Own.chemicals, h]
+  split
+  · rfl
+  · exact chemical_amount.at t ht ht' c hc hc'
 theorem ozone_fixed : Fixes ozone Own.ozone := by inputs p c y; each_choice c <;> fraction [Own.ozone]
 theorem ozoneProduct_fixed : Fixes ozoneProduct.rule Own.ozoneProduct := by inputs x; law [Own.ozoneProduct]
 theorem sport_fixed : Fixes sport.rule Own.sport := by inputs p a; each_choice a <;> law [Own.sport]
@@ -169,7 +200,7 @@ theorem guns_fixed : Fixes guns Own.guns := by inputs p a n m; each_choice m <;>
 theorem nfa_fixed : Fixes nfa.rule Own.nfa := by inputs n e; each_choice e <;> law [Own.nfa]
 theorem nfaYear_fixed : Fixes nfaYear.rule Own.nfaYear := by inputs n b; each_choice b <;> law [Own.nfaYear]
 
-theorem ship_fixed : Fixes ship.rule Own.shipPassengers := by inputs n; law [Own.shipPassengers]
+theorem ship_fixed : Fixes ship Own.shipPassengers := by inputs n v; law [Own.shipPassengers]
 theorem harbor_fixed : Fixes harbor.rule Own.harbor := by inputs x; law [Own.harbor]
 theorem foreignInsurance_fixed : Fixes foreignInsurance Own.foreignInsurance := by inputs p k; each_choice k <;> law [Own.foreignInsurance]
 theorem bearer_fixed : Fixes bearer Own.bearerBond := by inputs p y; law [Own.bearerBond]

@@ -9,7 +9,7 @@ input|credits|0|10000000000
 input|extra|0|10000000000
 input|ytdWages|0|1000000000000
 input|rate|100|6400
-step|incomeTax||(call FederalIncomeTaxWithheld wages periods status box otherIncome deductions credits extra 0)||wages||Shown=tax|Label=Federal income tax|Government=federal|PaidBy=employee|Form=Form 941|Due=Deposits monthly or semiweekly; return by the end of the month after each quarter|Period=paycheck|Rule=FederalIncomeTaxWithheld|Settles=paycheck|PeriodLaw=IRC 3402(a)(1)
+step|incomeTax||(call FederalIncomeTaxWithheld wages periods status box otherIncome deductions credits extra)||wages||Shown=tax|Label=Federal income tax|Government=federal|PaidBy=employee|Form=Form 941|Due=Deposits monthly or semiweekly; return by the end of the month after each quarter|Period=paycheck|Rule=FederalIncomeTaxWithheld|Settles=paycheck|PeriodLaw=IRC 3402(a)(1)
 step|socialSecurity||(call SocialSecurityEmployee wages ytdWages)||wages||Shown=tax|Label=Social Security|Government=federal|PaidBy=employee|Form=Form 941|Due=Deposits monthly or semiweekly; return by the end of the month after each quarter|Period=paycheck|Rule=SocialSecurityEmployee|Settles=paycheck|PeriodLaw=IRC 3102(a)
 step|medicare||(call MedicareEmployee wages)||wages||Shown=tax|Label=Medicare|Government=federal|PaidBy=employee|Form=Form 941|Due=Deposits monthly or semiweekly; return by the end of the month after each quarter|Period=paycheck|Rule=MedicareEmployee|Settles=paycheck|PeriodLaw=IRC 3102(a)
 step|additionalMedicare||(call AdditionalMedicareWithheld wages ytdWages)||wages||Shown=tax|Label=Additional Medicare Tax|Government=federal|PaidBy=employee|Form=Form 941|Due=Deposits monthly or semiweekly; return by the end of the month after each quarter|Period=paycheck|Rule=AdditionalMedicareWithheld|Settles=paycheck|PeriodLaw=IRC 3102(a)
@@ -18,7 +18,7 @@ step|employerMedicare||(call MedicareEmployer wages)||wages||Shown=tax|Label=Med
 step|futa||(call FutaTax wages ytdWages 0)||wages||Shown=tax|Label=Federal unemployment tax (FUTA)|Government=federal|PaidBy=business|Form=Form 940|Due=January 31; deposit quarterly once more than $500 is owed|Note=An estimate: this tax is settled once a year, for all employees together. Assumes Florida reemployment tax is paid on time, which gives the full credit.|Period=paycheck|Rule=FutaTax|Settles=year|PeriodLaw=IRC 3301|Estimate=true
 step|reemployment||(call FloridaReemploymentTax wages ytdWages rate)||wages||Shown=tax|Label=Florida reemployment tax|Government=florida|PaidBy=business|Form=Form RT-6|Due=The last day of the month after each quarter|Note=An estimate: this tax is settled on the quarterly return, for all employees together.|Period=paycheck|Rule=FloridaReemploymentTax|Settles=quarter|PeriodLaw=s. 443.131(1), Fla. Stat. (2026)|Estimate=true
 step|withheld||(+ (+ (+ incomeTax socialSecurity) medicare) additionalMedicare)|||Withheld|Shown=hidden|Period=paycheck
-step|net||(call NetPay wages periods status box otherIncome deductions credits extra ytdWages 0 0 0)|||Net|Shown=hidden|Period=paycheck|Rule=NetPay|Settles=paycheck|PeriodLaw=IRC 3102(a)
+step|net||(call NetPay wages periods status box otherIncome deductions credits extra ytdWages)|||Net|Shown=hidden|Period=paycheck|Rule=NetPay|Settles=paycheck|PeriodLaw=IRC 3102(a)
 step|employerTax||(+ (+ (+ employerSocialSecurity employerMedicare) futa) reemployment)|||EmployerTax|Shown=hidden|Period=paycheck|Estimate=true
 step|employerCost||(+ wages employerTax)|||EmployerCost|Shown=hidden|Period=paycheck|Estimate=true
 plan|Sale|
@@ -229,7 +229,7 @@ step|fraction|entity == 2|(call FloridaApportionmentFraction salesFl salesAll pr
 step|floridaCorporate|entity == 2|(call FloridaCorporateIncomeTax profit fraction 0 0 0)||profit||Shown=tax|Label=Florida corporate income tax|Government=florida|PaidBy=business|Form=Form F-1120|Due=May 1, 2027|Note=Computed first, because the federal tax allows a deduction for it.|Period=year|Rule=FloridaCorporateIncomeTax|Settles=year|PeriodLaw=s. 220.11(1), Fla. Stat. (2026)
 step|lessFlorida|entity == 2|(- 0 floridaCorporate)||||Shown=income|Label=Florida corporate income tax|Note=Deductible for the federal tax, but not for Florida's own.|Period=year
 step|federalTaxable|entity == 2|(- profit floridaCorporate)||||Shown=result|Label=Federal taxable income|Period=year
-step|federalCorporate|entity == 2|(call FederalCorporateTaxAfterFlorida profit fraction 0 0 0 0 0)||profit||Shown=tax|Label=Federal corporate income tax|Government=federal|PaidBy=business|Form=Form 1120|Due=April 15, 2027|Note=Estimated payments are due on April 15, June 15, September 15 and December 15, 2026.|Period=year|Rule=FederalCorporateTaxAfterFlorida|Settles=year|PeriodLaw=IRC 11(a)
+step|federalCorporate|entity == 2|(call FederalCorporateTaxAfterFlorida profit fraction)||profit||Shown=tax|Label=Federal corporate income tax|Government=federal|PaidBy=business|Form=Form 1120|Due=April 15, 2027|Note=Estimated payments are due on April 15, June 15, September 15 and December 15, 2026.|Period=year|Rule=FederalCorporateTaxAfterFlorida|Settles=year|PeriodLaw=IRC 11(a)
 step|lessFederal|entity == 2|(- 0 federalCorporate)||||Shown=income|Label=Federal corporate income tax|Period=year
 step|afterTaxes|entity == 2|(- (- profit floridaCorporate) federalCorporate)||||Shown=result|Label=Profit after income taxes|Period=year
 step|onlyFlorida|entity == 2 && multiState == 0|0||||Shown=assumption|Label=The corporation does business only in Florida.|Period=year
@@ -238,21 +238,21 @@ step|joint|ownerStatus == 1|1||||Shown=hidden|Period=year
 step|gain|entity == 0|(max 0 profit)|0:10000000000|||Shown=hidden|Period=year
 step|ownSelfEmployment|entity == 0|(call SelfEmploymentTax gain ownerWages)||gain||Shown=tax|Label=Self-employment tax|Government=federal|PaidBy=owner|Form=Schedule SE|Due=April 15, 2027|Note=Social Security and Medicare for the owner.|Period=year|Rule=SelfEmploymentTax|Settles=year|PeriodLaw=IRC 1401(a)
 step|netEarnings|entity == 0|(call SelfEmploymentNetEarnings gain)||||Shown=hidden|Period=year|Rule=SelfEmploymentNetEarnings|Settles=year|PeriodLaw=IRC 1401(a)
-step|ownAdditionalMedicare|entity <= 1|(call AdditionalMedicareLiability ownerWages netEarnings ownerStatus 0)||ownerWages||Shown=taxIfDue|Label=Additional Medicare Tax|Government=federal|PaidBy=owner|Form=Form 8959|Due=April 15, 2027|Note=On the owner's wages and business earnings together. Tax an employer already withheld counts as paid.|Period=year|Rule=AdditionalMedicareLiability|Settles=year|PeriodLaw=IRC 441(a)
+step|ownAdditionalMedicare|entity <= 1|(call AdditionalMedicareLiability ownerWages netEarnings ownerStatus)||ownerWages||Shown=taxIfDue|Label=Additional Medicare Tax|Government=federal|PaidBy=owner|Form=Form 8959|Due=April 15, 2027|Note=On the owner's wages and business earnings together. Tax an employer already withheld counts as paid.|Period=year|Rule=AdditionalMedicareLiability|Settles=year|PeriodLaw=IRC 441(a)
 step|lessSelfEmployment|entity == 0|(- 0 ownSelfEmployment)||||Shown=income|Label=Self-employment tax|Note=Half of it is deducted from the owner's income.|Period=year
 step|sCorporation|entity == 1|0||||Shown=assumption|Label=The S corporation pays no income tax itself. One owner holds all shares, takes a reasonable salary (included in the payroll) and reports the profit on their own return.|Period=year
 step|lossNotAllowed|entity <= 1|(call ExcessBusinessLoss (max 0 (- 0 profit)) 0 joint)||||Shown=incomeIfAny|Label=Loss that cannot be used this year|Note=Carried to later years.|Period=year|Rule=ExcessBusinessLoss|Settles=year|PeriodLaw=IRC 441(a)
 step|ownerIncome|entity <= 1|(+ (+ profit lossNotAllowed) ownerOtherIncome)|-1000000000000:1000000000000|||Shown=hidden|Period=year
 step|otherOwnerIncome|entity <= 1|ownerOtherIncome||||Shown=income|Label=Owner's other income|Period=year
-step|beforeDeduction|entity <= 1|(call OwnerTaxableIncome ownerIncome ownSelfEmployment 0 ownerStatus 0 0 0 0 0)||||Shown=result|Label=Taxable income before the business income deduction|Note=After the standard deduction.|Period=year|Rule=OwnerTaxableIncome|Settles=year|PeriodLaw=IRC 441(a)
-step|qualifiedSole|entity == 0|(call QualifiedBusinessIncome profit ownSelfEmployment 0 0 0)||||Shown=hidden|Period=year|Rule=QualifiedBusinessIncome|Settles=year|PeriodLaw=IRC 441(a)
+step|beforeDeduction|entity <= 1|(call OwnerTaxableIncome ownerIncome ownSelfEmployment 0 ownerStatus)||||Shown=result|Label=Taxable income before the business income deduction|Note=After the standard deduction.|Period=year|Rule=OwnerTaxableIncome|Settles=year|PeriodLaw=IRC 441(a)
+step|qualifiedSole|entity == 0|(call QualifiedBusinessIncome profit ownSelfEmployment)||||Shown=hidden|Period=year|Rule=QualifiedBusinessIncome|Settles=year|PeriodLaw=IRC 441(a)
 step|qualifiedShare|entity == 1|(max 0 profit)||||Shown=hidden|Period=year
-step|qualified|entity <= 1|(+ qualifiedSole qualifiedShare)|-25000000000:25000000000|||Shown=hidden|Period=year
+step|qualified|entity <= 1|(+ qualifiedSole qualifiedShare)|0:25000000000|||Shown=hidden|Period=year
 step|wagesPaid|entity <= 1|totalWages|0:500000000000|||Shown=hidden|Period=year
-step|businessDeduction|entity <= 1|(call QbiDeduction qualified wagesPaid 0 beforeDeduction 0 ownerStatus serviceBusiness 1 0 0)||||Shown=hidden|Period=year|Rule=QbiDeduction|Settles=year|PeriodLaw=IRC 441(a)
+step|businessDeduction|entity <= 1|(call QbiDeduction qualified wagesPaid 0 beforeDeduction 0 ownerStatus serviceBusiness 1)||||Shown=hidden|Period=year|Rule=QbiDeduction|Settles=year|PeriodLaw=IRC 441(a)
 step|lessDeduction|entity <= 1|(- 0 businessDeduction)||||Shown=income|Label=Business income deduction|Note=Up to 20% of qualified business income.|Period=year
-step|ownerTaxable|entity <= 1|(call OwnerTaxableIncome ownerIncome ownSelfEmployment businessDeduction ownerStatus 0 0 0 0 0)||||Shown=result|Label=Owner's taxable income|Period=year|Rule=OwnerTaxableIncome|Settles=year|PeriodLaw=IRC 441(a)
-step|taxableWithout|entity <= 1|(call OwnerTaxableIncome ownerOtherIncome 0 0 ownerStatus 0 0 0 0 0)||||Shown=hidden|Period=year|Rule=OwnerTaxableIncome|Settles=year|PeriodLaw=IRC 441(a)
+step|ownerTaxable|entity <= 1|(call OwnerTaxableIncome ownerIncome ownSelfEmployment businessDeduction ownerStatus)||||Shown=result|Label=Owner's taxable income|Period=year|Rule=OwnerTaxableIncome|Settles=year|PeriodLaw=IRC 441(a)
+step|taxableWithout|entity <= 1|(call OwnerTaxableIncome ownerOtherIncome 0 0 ownerStatus)||||Shown=hidden|Period=year|Rule=OwnerTaxableIncome|Settles=year|PeriodLaw=IRC 441(a)
 step|taxWithout|entity <= 1|(call IndividualIncomeTax taxableWithout ownerStatus)||||Shown=hidden|Period=year|Rule=IndividualIncomeTax|Settles=year|PeriodLaw=IRC 441(a)
 step|ownIncomeTax|entity <= 1|(call IndividualIncomeTax ownerTaxable ownerStatus)||ownerTaxable||Shown=tax|Label=Owner's income tax|Government=federal|PaidBy=owner|Form=Form 1040|Due=April 15, 2027|Note=On the owner's whole return, including other income.|Period=year|Rule=IndividualIncomeTax|Settles=year|PeriodLaw=IRC 441(a)
 step|ownIncomeTaxResult|entity <= 1|ownIncomeTax||||Shown=result|Label=Owner's income tax|Period=year
@@ -277,18 +277,21 @@ plan|FreelancerReturn|
 input|grossReceipts|0|10000000000
 input|expenses|0|10000000000
 input|estimatedPayments|0|10000000000
+input|healthPremiums|0|10000000000
+input|sepContribution|0|10000000000
 input|otherPeriod|0|2
 input|notUsResident|0|2
 input|married|0|2
-input|spouseItemizes|0|2
 input|otherStatus|0|2
 input|dependent|0|2
 input|ownDependents|0|2
+input|relative|0|2
 input|senior|0|2
 input|blind|0|2
 input|notSoleOwner|0|2
 input|otherBusiness|0|2
 input|notActive|0|2
+input|ownWork|0|2
 input|specialWork|0|2
 input|formerEmployer|0|2
 input|cooperative|0|2
@@ -297,14 +300,30 @@ input|foreign|0|2
 input|inventory|0|2
 input|specialIncome|0|2
 input|receiptsWrong|0|2
+input|refunds|0|2
 input|expensesWrong|0|2
+input|ownCosts|0|2
 input|paymentsWrong|0|2
+input|extensionPayment|0|2
 input|wages|0|2
 input|investments|0|2
 input|otherIncome|0|2
+input|scheduleK1|0|2
+input|healthEmployer|0|2
+input|healthPolicy|0|2
+input|healthOthers|0|2
+input|healthKind|0|2
+input|longTermCare|0|2
+input|healthYear|0|2
+input|healthRefund|0|2
+input|sepStaff|0|2
+input|sepRoth|0|2
+input|sepRateBelow|0|2
+input|sepSpecial|0|2
+input|sepLate|0|2
+input|sepOtherYear|0|2
 input|itemizes|0|2
 input|charity|0|2
-input|healthInsurance|0|2
 input|marketplace|0|2
 input|retirement|0|2
 input|otherAdjustments|0|2
@@ -313,20 +332,22 @@ input|overtime|0|2
 input|carLoan|0|2
 input|credits|0|2
 input|otherTaxes|0|2
+input|latePenalty|0|2
 input|minimumTaxItems|0|2
 input|withheld|0|2
 step|askOtherPeriod||otherPeriod|0:0|||Shown=hidden|Period=year
 step|askNotUsResident||notUsResident|0:0|||Shown=hidden|Period=year
 step|askMarried||married|0:0|||Shown=hidden|Period=year
-step|askSpouseItemizes||spouseItemizes|0:0|||Shown=hidden|Period=year
 step|askOtherStatus||otherStatus|0:0|||Shown=hidden|Period=year
 step|askDependent||dependent|0:0|||Shown=hidden|Period=year
 step|askOwnDependents||ownDependents|0:0|||Shown=hidden|Period=year
+step|askRelative||relative|0:0|||Shown=hidden|Period=year
 step|askSenior||senior|0:0|||Shown=hidden|Period=year
 step|askBlind||blind|0:0|||Shown=hidden|Period=year
 step|askNotSoleOwner||notSoleOwner|0:0|||Shown=hidden|Period=year
 step|askOtherBusiness||otherBusiness|0:0|||Shown=hidden|Period=year
 step|askNotActive||notActive|0:0|||Shown=hidden|Period=year
+step|askOwnWork||ownWork|0:0|||Shown=hidden|Period=year
 step|askSpecialWork||specialWork|0:0|||Shown=hidden|Period=year
 step|askFormerEmployer||formerEmployer|0:0|||Shown=hidden|Period=year
 step|askCooperative||cooperative|0:0|||Shown=hidden|Period=year
@@ -335,14 +356,30 @@ step|askForeign||foreign|0:0|||Shown=hidden|Period=year
 step|askInventory||inventory|0:0|||Shown=hidden|Period=year
 step|askSpecialIncome||specialIncome|0:0|||Shown=hidden|Period=year
 step|askReceiptsWrong||receiptsWrong|0:0|||Shown=hidden|Period=year
+step|askRefunds||refunds|0:0|||Shown=hidden|Period=year
 step|askExpensesWrong||expensesWrong|0:0|||Shown=hidden|Period=year
+step|askOwnCosts||ownCosts|0:0|||Shown=hidden|Period=year
 step|askPaymentsWrong||paymentsWrong|0:0|||Shown=hidden|Period=year
+step|askExtensionPayment||extensionPayment|0:0|||Shown=hidden|Period=year
 step|askWages||wages|0:0|||Shown=hidden|Period=year
 step|askInvestments||investments|0:0|||Shown=hidden|Period=year
 step|askOtherIncome||otherIncome|0:0|||Shown=hidden|Period=year
+step|askScheduleK1||scheduleK1|0:0|||Shown=hidden|Period=year
+step|askHealthEmployer||healthEmployer|0:0|||Shown=hidden|Period=year
+step|askHealthPolicy||healthPolicy|0:0|||Shown=hidden|Period=year
+step|askHealthOthers||healthOthers|0:0|||Shown=hidden|Period=year
+step|askHealthKind||healthKind|0:0|||Shown=hidden|Period=year
+step|askLongTermCare||longTermCare|0:0|||Shown=hidden|Period=year
+step|askHealthYear||healthYear|0:0|||Shown=hidden|Period=year
+step|askHealthRefund||healthRefund|0:0|||Shown=hidden|Period=year
+step|askSepStaff||sepStaff|0:0|||Shown=hidden|Period=year
+step|askSepRoth||sepRoth|0:0|||Shown=hidden|Period=year
+step|askSepRateBelow||sepRateBelow|0:0|||Shown=hidden|Period=year
+step|askSepSpecial||sepSpecial|0:0|||Shown=hidden|Period=year
+step|askSepLate||sepLate|0:0|||Shown=hidden|Period=year
+step|askSepOtherYear||sepOtherYear|0:0|||Shown=hidden|Period=year
 step|askItemizes||itemizes|0:0|||Shown=hidden|Period=year
 step|askCharity||charity|0:0|||Shown=hidden|Period=year
-step|askHealthInsurance||healthInsurance|0:0|||Shown=hidden|Period=year
 step|askMarketplace||marketplace|0:0|||Shown=hidden|Period=year
 step|askRetirement||retirement|0:0|||Shown=hidden|Period=year
 step|askOtherAdjustments||otherAdjustments|0:0|||Shown=hidden|Period=year
@@ -351,6 +388,7 @@ step|askOvertime||overtime|0:0|||Shown=hidden|Period=year
 step|askCarLoan||carLoan|0:0|||Shown=hidden|Period=year
 step|askCredits||credits|0:0|||Shown=hidden|Period=year
 step|askOtherTaxes||otherTaxes|0:0|||Shown=hidden|Period=year
+step|askLatePenalty||latePenalty|0:0|||Shown=hidden|Period=year
 step|askMinimumTaxItems||minimumTaxItems|0:0|||Shown=hidden|Period=year
 step|askWithheld||withheld|0:0|||Shown=hidden|Period=year
 step|receiptsLine||(call WholeDollars grossReceipts)||||Shown=income|Label=Gross receipts|Form=Schedule C, line 1|Note=Your total, rounded to whole dollars.|Period=year|Rule=WholeDollars|Settles=year|PeriodLaw=IRC 441(a)
@@ -361,12 +399,19 @@ step|socialSecurityPart||(call ScheduleSeSocialSecurity netEarnings 0)||||Shown=
 step|medicarePart||(call ScheduleSeMedicare netEarnings)||||Shown=income|Label=Medicare part|Form=Schedule SE, line 11|Note=2.9% of net earnings.|Period=year|Rule=ScheduleSeMedicare|Settles=year|PeriodLaw=IRC 1401(a)
 step|selfEmployment||(+ socialSecurityPart medicarePart)||||Shown=result|Label=Self-employment tax|Form=Schedule SE, line 12|Note=The two parts added.|Period=year
 step|halfSelfEmployment||(call ScheduleSeDeduction selfEmployment)||||Shown=income|Label=Deductible half of self-employment tax|Form=Schedule SE, line 13; Schedule 1, line 15|Note=Half of the self-employment tax.|Period=year|Rule=ScheduleSeDeduction|Settles=year|PeriodLaw=IRC 441(a)
-step|adjustedIncome||(- netProfit halfSelfEmployment)|0:10000000000|||Shown=result|Label=Adjusted gross income|Form=Form 1040, line 11a|Note=Net profit less the deductible half of self-employment tax.|Period=year
-step|creditPossible||(call EarnedIncomeCreditPossible adjustedIncome)|0:0|||Shown=hidden|Period=year|Rule=EarnedIncomeCreditPossible|Settles=year|PeriodLaw=IRC 441(a)
-step|standardAmount||(call StandardDeduction 0 0 0 0 0)||||Shown=income|Label=Standard deduction|Form=Form 1040, line 12e|Note=The amount for a single person under 65.|Period=year|Rule=StandardDeduction|Settles=year|PeriodLaw=IRC 441(a)
-step|taxableBefore||(max 0 (- adjustedIncome standardAmount))||||Shown=income|Label=Taxable income before the business income deduction|Form=Form 8995, line 11|Note=Adjusted gross income less the standard deduction, not below zero.|Period=year
+step|earnedIncome||(- netProfit halfSelfEmployment)|0:10000000000|||Shown=income|Label=Earned income before the deductions|Form=Pub. 560 worksheet, step 3; Form 7206, line 8|Note=Net profit less the deductible half of self-employment tax. Self-employment tax itself does not change with a SEP or with health insurance.|Period=year
+step|sepLimit||(call SepDeductionLimit earnedIncome)||||Shown=income|Label=Most that can go into a SEP|Form=Pub. 560 worksheet, step 21|Note=20% of earned income, at most $72,000. This is the same as 25% of what is left after the contribution.|Period=year|Rule=SepDeductionLimit|Settles=year|PeriodLaw=IRC 441(a)
+step|sepLine||(call WholeDollars sepContribution)||||Shown=income|Label=SEP contribution|Form=Schedule 1, line 16; Form 7206, line 9|Note=Your total, rounded to whole dollars. More than the limit is refused.|Period=year|Rule=WholeDollars|Settles=year|PeriodLaw=IRC 441(a)
+step|sepAboveLimit||(max 0 (- sepLine sepLimit))|0:0|||Shown=hidden|Period=year
+step|premiumsLine||(call WholeDollars healthPremiums)||||Shown=income|Label=Health insurance premiums|Form=Form 7206, line 3|Note=Your total, rounded to whole dollars.|Period=year|Rule=WholeDollars|Settles=year|PeriodLaw=IRC 441(a)
+step|healthLine||(call Form7206Deduction premiumsLine earnedIncome sepLine)||||Shown=income|Label=Self-employed health insurance deduction|Form=Form 7206, line 14; Schedule 1, line 17|Note=The smaller of the premiums and the earned income after the SEP.|Period=year|Rule=Form7206Deduction|Settles=year|PeriodLaw=IRC 441(a)
+step|adjustments||(+ (+ halfSelfEmployment sepLine) healthLine)||||Shown=income|Label=Adjustments to income|Form=Schedule 1, line 26; Form 1040, line 10|Note=Half of self-employment tax, the SEP contribution and the health insurance deduction added.|Period=year
+step|adjustedIncome||(- netProfit adjustments)|0:10000000000|||Shown=result|Label=Adjusted gross income|Form=Form 1040, line 11a|Note=Net profit less the adjustments.|Period=year
+step|creditPossible||(call EarnedIncomeCreditPossible adjustedIncome earnedIncome)|0:0|||Shown=hidden|Period=year|Rule=EarnedIncomeCreditPossible|Settles=year|PeriodLaw=IRC 441(a)
+step|standardAmount||(call StandardDeduction 0)||||Shown=income|Label=Standard deduction|Form=Form 1040, line 12e|Note=The amount for a single person under 65.|Period=year|Rule=StandardDeduction|Settles=year|PeriodLaw=IRC 441(a)
+step|taxableBefore||(max 0 (- adjustedIncome standardAmount))||||Shown=income|Label=Taxable income before the business income deduction|Form=Form 8995, line 13|Note=Adjusted gross income less the standard deduction (line 11, which can be negative), less net capital gain (line 12, zero here), not below zero.|Period=year
 step|simpleForm||(call Form8995Allowed taxableBefore 0)|1:1|||Shown=hidden|Period=year|Rule=Form8995Allowed|Settles=year|PeriodLaw=IRC 441(a)
-step|businessIncome||(max 0 (- netProfit halfSelfEmployment))||||Shown=income|Label=Qualified business income|Form=Form 8995, lines 2 and 4|Note=Net profit less the deductible half of self-employment tax.|Period=year
+step|businessIncome||(call Form8995BusinessIncome netProfit halfSelfEmployment sepLine healthLine)||||Shown=income|Label=Qualified business income|Form=Form 8995, lines 2 and 4|Note=Net profit less the deductible half of self-employment tax, the SEP contribution and the health insurance deduction. All three belong to the business.|Period=year|Rule=Form8995BusinessIncome|Settles=year|PeriodLaw=IRC 441(a)
 step|fifthOfBusiness||(call Form8995TwentyPercent businessIncome)||||Shown=income|Label=20% of business income|Form=Form 8995, line 5|Note=A fifth of qualified business income.|Period=year|Rule=Form8995TwentyPercent|Settles=year|PeriodLaw=IRC 441(a)
 step|fifthOfTaxable||(call Form8995TwentyPercent taxableBefore)||||Shown=income|Label=20% of taxable income|Form=Form 8995, line 14|Note=A fifth of taxable income before the deduction. The deduction cannot be more, except for the minimum.|Period=year|Rule=Form8995TwentyPercent|Settles=year|PeriodLaw=IRC 441(a)
 step|smallestDeduction||(call Form8995Minimum businessIncome)||||Shown=income|Label=Minimum deduction|Form=Form 8995, line 16|Note=$400 for an active business with at least $1,000 of business income.|Period=year|Rule=Form8995Minimum|Settles=year|PeriodLaw=IRC 441(a)
@@ -380,7 +425,7 @@ step|totalTax||(+ taxLine otherTaxesLine)|||TotalTax|Shown=result|Label=Total ta
 step|paymentsLine||(call WholeDollars estimatedPayments)||||Shown=income|Label=Estimated tax payments|Form=Form 1040, line 26|Note=Your total, rounded to whole dollars.|Period=year|Rule=WholeDollars|Settles=year|PeriodLaw=IRC 441(a)
 step|overpaid||(max 0 (- paymentsLine totalTax))|||Overpaid|Shown=result|Label=Overpaid|Form=Form 1040, line 34|Note=Payments less total tax, if that is more than zero.|Period=year
 step|balanceDue||(max 0 (- totalTax paymentsLine))|||BalanceDue|Shown=result|Label=Amount you owe|Form=Form 1040, line 37|Note=Total tax less payments, if that is more than zero.|Period=year
-step|expensesDeductible||0||||Shown=assumption|Label=The receipts are all of the business's income for 2026, less refunds to customers. The expenses are deductible in 2026 and within the limits for meals, vehicles, a home office and equipment.|Period=year
+step|expensesDeductible||0||||Shown=assumption|Label=The receipts are all of the business's income for 2026, and no customer got money back. The expenses are deductible in 2026 and within the limits for meals, vehicles, a home office and equipment.|Period=year
 step|ownBusiness||0||||Shown=assumption|Label=Your customers treat you as an independent business, and rightly so: you are not their employee.|Period=year
 step|ownPayments||0||||Shown=assumption|Label=The payments are your own estimated tax for 2026, with any overpayment from 2025 that was applied to it.|Period=year
 step|noPenalty||0||||Shown=assumption|Label=The penalty for paying too little estimated tax during the year (Form 1040, line 38) is not worked out.|Period=year

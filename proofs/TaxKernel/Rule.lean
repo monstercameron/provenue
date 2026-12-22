@@ -31,6 +31,15 @@ structure Input where
   doc : String
   deriving Repr, Inhabited
 
+/-- The default keeps four-field condition literals unconditional, including in independent rule files. -/
+inductive ConditionBranch where
+  | always
+  | on (input : String) (values : List Int)
+  deriving Repr, Inhabited
+
+attribute [class] ConditionBranch
+instance : ConditionBranch := .always
+
 /-- A fact that decides whether a rule applies at all and that the rule does not test. The result of the rule is the tax only
 when every condition is true. `tools/lawcheck` verifies that `quote` is in the archived file `source`. -/
 structure Condition where
@@ -39,7 +48,12 @@ structure Condition where
   cite : String
   source : String
   quote : String
+  [branch : ConditionBranch]
   deriving Repr, Inhabited
+
+/-- Ask a question only on the listed input choices. -/
+def whenInput (name : String) (values : List Int) (c : Condition) : Condition :=
+  { c with branch := .on name values }
 
 structure Rule where
   /-- Go function name. -/

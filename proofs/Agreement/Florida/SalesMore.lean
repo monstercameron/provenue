@@ -70,7 +70,9 @@ def Own.mustRegister (sales presence : Int) : Int := if Yes presence ∨ sales >
 /-- s. 212.0606(2): "$2 per day or any part of a day", "only the first 30 days"; (3) and Rule 12A-16.002(3)(b), (c): $1 per day, "$1.00 per use" under 24 hours, first 30 days;
 (4) and Rule 12A-16.002(4): "$1 per usage" under 24 hours, for 24 hours or more "$2 per day or any part of a day". "The term day means 24 consecutive hours." (4), last sentence: "The surcharge imposed under this subsection does not apply" at "a location owned, operated, or leased by or for the benefit of an
 airport"; it speaks of car-sharing members only. -/
-def Own.carSurcharge (minutes who airport : Int) : Int :=
+def Own.carSurcharge (minutes who airport outside long papers rebutted : Int) : Int :=
+  -- Rule 12A-16.002(5). An outside rental needs all three grounds for collection.
+  if Yes outside ∧ (¬ Yes long ∨ ¬ Yes papers ∨ Yes rebutted) then 0 else
   let days := roundUp minutes 1440
   if who = 0 then 200 * upTo days 30
   else if who = 1 then (if minutes < 1440 then 100 else 100 * upTo days 30)
@@ -146,7 +148,12 @@ theorem boatTax_fixed : Fixes boatTax Own.boat := by
   inputs p r k keeping salesTax; rw [salesTax_eq, Own.boat, upTo_eq]
 theorem commercialRent_fixed : Fixes commercialRent Own.rent := by inputs x r o; plain [Own.rent]
 theorem remoteSeller_fixed : Fixes remoteSeller Own.mustRegister := by inputs x p; each_choice p <;> law [Own.mustRegister]
-theorem carSurcharge_fixed : Fixes carSurcharge Own.carSurcharge := by inputs m k a; each_choice k <;> each_choice a <;> law [Own.carSurcharge]
+set_option maxHeartbeats 2000000 in
+theorem carSurcharge_fixed : Fixes carSurcharge Own.carSurcharge := by
+  inputs m k a o y f e
+  each_choice o <;> each_choice y <;> each_choice f <;> each_choice e <;>
+    simp only [Own.carSurcharge] <;> settle <;>
+    each_choice k <;> each_choice a <;> law
 theorem tires_fixed : Fixes tires.rule Own.tires := by inputs n; law [Own.tires]
 theorem batteries_fixed : Fixes batteries Own.batteries := by inputs n t; law [Own.batteries]
 theorem wireless_fixed : Fixes wireless.rule Own.wireless := by inputs n; law [Own.wireless]

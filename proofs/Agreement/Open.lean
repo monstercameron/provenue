@@ -11,8 +11,7 @@ Rules that need one more fact from the user are not listed here, because no inpu
 -/
 namespace Agreement
 
-def notFixed : List (String × String) := [
-  ("LocalBusinessTax", "the 2012 schedule prints no price for fewer than 5 rooms or spaces (3 categories) and no number of included employees for dealers in intangible property; the rule answers there too; see research/notes-fixing.md")]
+def notFixed : List (String × String) := []
 
 structure Dispute where
   fn : String
@@ -25,8 +24,6 @@ structure Dispute where
 def disputed : List Dispute := [
   -- The restatement follows the law and has no theorem.
   ⟨"ScheduleSeSocialSecurity", [39900, 0], 0, "IRC 1402(b)(2) leaves out net earnings of less than $400; ScheduleSeNetEarnings never passes such an amount on, but this rule accepts it"⟩,
-  ⟨"ScheduleSeMedicare", [39900], 0, "IRC 1402(b)(2) leaves out net earnings of less than $400; ScheduleSeNetEarnings never passes such an amount on, but this rule accepts it"⟩,
-  ⟨"PensionContributionCredit", [200000, 3, 50, 0], 100000, "IRC 45E(f)(2)(A) limits the percentage of the contributions to $1,000, the rule limits the contributions first"⟩,
-  ⟨"FloridaIntangibleTax", [10000000000, 0, 100000000000, 200000000000], 6666667, "s. 199.133(2) taxes the portion that bears the same ratio to the whole as the value in Florida; the rule rounds the ratio to six decimals"⟩]
+  ⟨"ScheduleSeMedicare", [39900], 0, "IRC 1402(b)(2) leaves out net earnings of less than $400; ScheduleSeNetEarnings never passes such an amount on, but this rule accepts it"⟩]
 
 end Agreement

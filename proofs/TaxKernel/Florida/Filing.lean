@@ -40,20 +40,48 @@ def interestFactor : Rule :=
     inputs := [⟨"annualRate", "rate", 0, 18000, "Yearly rate per 100,000 (11% is 11000)"⟩, ⟨"daysInYear", "count", 365, 366, "365, or 366 in a leap year"⟩]
     body := halfUp.app [v 0 * nineDecimals, rateScale * v 1] }
 
+def reemploymentCap : Param := ⟨"flReemploymentMonthlyCap", 1000, "rate", "1 percent", fs "s. 443.141(1)(a)",
+  "florida/statutes/txt/ch443.txt", "the rate of interest may not exceed 1 percent per month"⟩
+
+/-- Apply the statutory maximum to one calendar month's factor before rounding money. -/
+def lateFactor (days period kind : Int) : Int :=
+  let daily := if period = 0 then 328767 else 301370
+  if kind = 1 then min (days * daily) 10000000 else days * daily
+
 def interest : Rule :=
   { fn := "FloridaInterest", title := "Interest on late Florida tax", jur := "florida", cat := "penalty"
     records := ["fl-dor-interest"], cite := "s. 213.235, Fla. Stat. (2026); Rule 12-3.0015, F.A.C.; TIP 26ADM-06"
-    doc := "interest the Department of Revenue charges on late tax within one rate period: tax times days late times the daily factor, to the nearest cent. If the lateness spans several periods, call once per period and add."
+    doc := "interest the Department of Revenue charges on late tax within one rate period: tax times days late times the daily factor, to the nearest cent. For reemployment, calculate each calendar month separately with its 1% ceiling. Split other debts at rate changes."
     inputs := [amt "tax" "Tax paid late (at most $100 million)" 10000000000, ⟨"days", "count", 0, 366, "Days late inside the period: from the day after the late-after date to the day of payment, both included. If the Department sent a bill and it is paid within 30 days of its date, count only to the date of the bill"⟩,
-      choice "period" "When those days fall" ((interestFirst :: interestRest).map (·.label))]
-    body := .letE "annualRate" (pickE (v 2) 0 interestFirst interestRest) <| halfUp.app [v 0 * v 1 * interestFactor.app [v 3, interestYear], nineDecimals] }
+      choice "period" "When those days fall" ((interestFirst :: interestRest).map (·.label)),
+      choice "taxKind" "Tax on the late return or notice" ["Sales or use", "Reemployment", "Documentary stamp", "Fuel", "Other tax or fee listed in TIP 26ADM-06"]]
+    body := .letE "annualRate" (pickE (v 2) 0 interestFirst interestRest) <|
+      .letE "factor" (v 1 * interestFactor.app [v 4, interestYear]) <|
+      .letE "limited" (.ifEq (v 3) 1 (.min (v 5) (.div (reemploymentCap * nineDecimals) rateScale)) (v 5)) <|
+      halfUp.app [v 0 * v 6, nineDecimals] }
 
-theorem interest_eval (x d k : Int) : interest.run [x, d, k] = halfUp.run [x * d * (if k = 0 then 328767 else 301370), 1000000000] := by
-  have e : interest.run [x, d, k] = halfUp.run [x * d * interestFactor.run [if k = 0 then 12000 else if k = 1 then 11000 else if k = 2 then 11000 else 11000, 365], 1000000000] := rfl
-  rw [e, show (if k = 1 then (11000 : Int) else if k = 2 then 11000 else 11000) = 11000 by split <;> (try split) <;> rfl]
-  split
-  · rw [show interestFactor.run [12000, 365] = 328767 by decide +kernel]
-  · rw [show interestFactor.run [11000, 365] = 301370 by decide +kernel]
+/-- **Reemployment interest cannot exceed one percent for a calendar month.**
+Law: s. 443.141(1)(a), TIP 26ADM-06.
+Says: use the daily factor for the chosen period, capping the accumulated factor at 0.01 only for reemployment. Round to cents after applying the factor.
+Why: 31 days at the 2025 rate exceed the ceiling. In January 2026 the daily product is lower.
+Limits: treats each calendar month independently, including rounding. -/
+theorem interest_by_tax (x d k t : Int) :
+    interest.run [x,d,k,t] = halfUp.run [x * lateFactor d k t, 1000000000] := by
+  have h : interest.run [x,d,k,t] =
+      (let f := d * interestFactor.run [if k = 0 then 12000 else if k = 1 then 11000 else if k = 2 then 11000 else 11000, 365]
+       halfUp.run [x * (if t = 1 then min f 10000000 else f), 1000000000]) := rfl
+  rw [h, show (if k = 1 then (11000 : Int) else if k = 2 then 11000 else 11000) = 11000 by split <;> (try split) <;> rfl]
+  unfold lateFactor
+  by_cases hk : k = 0
+  · simp only [hk, ite_true, show interestFactor.run [12000, 365] = 328767 by decide +kernel]
+  · simp only [hk, ite_false, show interestFactor.run [11000, 365] = 301370 by decide +kernel]
+
+theorem interest_reemployment_boundary :
+    interest.run [10000000,31,0,1] = 100000 ∧ interest.run [10000000,31,1,1] = 93425 := by decide +kernel
+
+theorem interest_eval (x d k : Int) : interest.run [x, d, k, 0] = halfUp.run [x * d * (if k = 0 then 328767 else 301370), 1000000000] := by
+  rw [interest_by_tax, Int.mul_assoc]
+  rfl
 
 /-- **The kernel derives every daily interest factor the Department publishes.**
 Law: Rule 12-3.0015(3): a year "based on 365 days, and 366 days in a leap year"; the daily rate "will be carried out to nine decimal places"; factors printed in TIP 26ADM-06.
@@ -71,8 +99,8 @@ Says: the interest is the nearest cent to tax × days × 0.000328767 for 2025 an
 Why: correctness against the published factors, which are not constants of the rule but are computed inside it.
 Limits: the law does not state the rounding of each period's product; the Department's examples round it to the cent. -/
 theorem interest_correct (x d e : Int) (hx : 0 ≤ x) (hd : d ≤ e) :
-    Nearest (interest.run [x, d, 0]) (x * d * 328767) 1000000000 ∧ (∀ k, k ≠ 0 → Nearest (interest.run [x, d, k]) (x * d * 301370) 1000000000) ∧
-    (∀ k, interest.run [x, 0, k] = 0) ∧ (∀ k, interest.run [x, d, k] ≤ interest.run [x, e, k]) := by
+    Nearest (interest.run [x, d, 0, 0]) (x * d * 328767) 1000000000 ∧ (∀ k, k ≠ 0 → Nearest (interest.run [x, d, k, 0]) (x * d * 301370) 1000000000) ∧
+    (∀ k, interest.run [x, 0, k, 0] = 0) ∧ (∀ k, interest.run [x, d, k, 0] ≤ interest.run [x, e, k, 0]) := by
   refine ⟨?_, fun k hk => ?_, fun k => ?_, fun k => ?_⟩
   · rw [interest_eval, ite_eq_left rfl]; exact halfUp_nearest _ _ (by decide)
   · rw [interest_eval, ite_eq_right hk]; exact halfUp_nearest _ _ (by decide)
@@ -85,8 +113,8 @@ Law: TIP 26ADM-06, Examples 1 and 2; TIP 26ADM-02, Examples 1 and 2.
 Says: $2,000 for 21 days is $12.66; $4,000 for 11 days in 2025 and 97 days in 2026 is $14.47 + $116.93 = $131.40; $2,000 for 47 days is $28.33; $5,000 for 72 and 43 days is $118.36 + $64.79 = $183.15.
 Why: checks the day count, the factor, the change of rate at New Year and the per-period rounding against the state's own arithmetic. -/
 theorem interest_official :
-    interest.run [200000, 21, 2] = 1266 ∧ interest.run [400000, 11, 0] = 1447 ∧ interest.run [400000, 97, 1] = 11693 ∧ interest.run [400000, 11, 0] + interest.run [400000, 97, 1] = 13140 ∧
-    interest.run [200000, 47, 1] = 2833 ∧ interest.run [500000, 72, 0] = 11836 ∧ interest.run [500000, 43, 1] = 6479 ∧ interest.run [500000, 72, 0] + interest.run [500000, 43, 1] = 18315 := by
+    interest.run [200000, 21, 2, 0] = 1266 ∧ interest.run [400000, 11, 0, 0] = 1447 ∧ interest.run [400000, 97, 1, 0] = 11693 ∧ interest.run [400000, 11, 0, 0] + interest.run [400000, 97, 1, 0] = 13140 ∧
+    interest.run [200000, 47, 1, 0] = 2833 ∧ interest.run [500000, 72, 0, 0] = 11836 ∧ interest.run [500000, 43, 1, 0] = 6479 ∧ interest.run [500000, 72, 0, 0] + interest.run [500000, 43, 1, 0] = 18315 := by
   decide +kernel
 
 /-- **Splitting a period at a date where the rate does not change moves the interest by at most a cent.**
@@ -94,7 +122,7 @@ Law: Rule 12-3.0015(4): the rate can change on January 1 and July 1; it stayed a
 Says: interest for d + e days differs from interest for d days plus interest for e days by no more than one cent.
 Why: software may or may not split at July 1, 2026, since both halves have the same rate. Either is within a cent, so a one-cent difference from a Department bill is not an error. -/
 theorem interest_split (x d e k : Int) :
-    interest.run [x, d, k] + interest.run [x, e, k] - 1 ≤ interest.run [x, d + e, k] ∧ interest.run [x, d + e, k] ≤ interest.run [x, d, k] + interest.run [x, e, k] + 1 := by
+    interest.run [x, d, k, 0] + interest.run [x, e, k, 0] - 1 ≤ interest.run [x, d + e, k, 0] ∧ interest.run [x, d + e, k, 0] ≤ interest.run [x, d, k, 0] + interest.run [x, e, k, 0] + 1 := by
   rw [interest_eval, interest_eval, interest_eval, Int.mul_add, Int.add_mul]
   generalize x * d * (if k = 0 then 328767 else 301370) = a
   generalize x * e * (if k = 0 then 328767 else 301370) = b
@@ -105,8 +133,7 @@ theorem interest_split (x d e k : Int) :
 /-- **Reemployment tax: the 1% a month ceiling does not matter at 11%, but it did at 12% in every 31-day month.**
 Law: s. 443.141(1)(a): interest "calculated in accordance with s. 213.235, except that the rate of interest may not exceed 1 percent per month".
 Says: at the 2026 factor, a month of 28 to 31 days costs less than 1%. At the 2025 factor a 31-day month costs 1.0191777%, above the ceiling, while 30 days cost 0.986301%.
-Why: a finding. The Department prints one factor table and lists reemployment tax among the taxes it covers, without mentioning the ceiling. For 2026 and early 2027 `FloridaInterest` can be used for
-reemployment tax as it is; for 2025 it can overcharge by up to 0.02% of the tax for each 31-day month.
+Why: a finding. The Department prints one factor table and lists reemployment tax among the taxes it covers, without mentioning the ceiling. The reemployment branch now caps that factor.
 Limits: reads "per month" as each calendar month taken alone. -/
 theorem reemployment_interest_ceiling :
     (∀ d : Int, d ≤ 31 → d * interestFactor.run [11000, 365] < nineDecimals.value / 100) ∧
@@ -139,7 +166,6 @@ theorem collectionFee_edge (x : Int) : (∃ t, Nearest t (x * 10000) 100000 ∧ 
 def estimateThreshold : Param := ⟨"flEstimatedTaxThreshold", 250000, "cents", "$2,500", fs "s. 220.24(1)", ch220, "if the amount payable as estimated tax can reasonably be expected to be more than $2,500."⟩
 def estimateParts : Param := ⟨"flEstimatedTaxInstallments", 4, "count", "four", fs "s. 220.33(1)", ch220, "the estimated tax shall be paid in four equal installments"⟩
 def estimateShare : Param := ⟨"flEstimatedTaxRequiredShare", 90000, "rate", "90 percent", fs "s. 220.34(2)(b)1.", ch220, "if the estimated tax were equal to 90 percent of the tax shown on the return for the taxable year"⟩
-def estimateInterestRate : Param := ⟨"flEstimatedTaxInterestRate", 12000, "rate", "12 percent", fs "s. 220.34(2)(a)", ch220, "the taxpayer shall be liable for interest at the rate of 12 percent per year"⟩
 def estimatePenaltyRate : Param := ⟨"flEstimatedTaxPenaltyRate", 12000, "rate", "12 percent", fs "s. 220.34(2)(a)", ch220,
   "for a penalty in an amount determined at the rate of 12 percent per year upon the amount of any underpayment of estimated tax"⟩
 
@@ -170,10 +196,15 @@ def estimatePenalty : Rule :=
     doc := "the penalty on an underpaid instalment of Florida corporate income tax: 12% a year for the days it was short. Interest comes on top.", inputs := estimateInputs
     body := halfUp.app [v 0 * v 1 * estimatePenaltyRate, rateScale * interestYear] }
 def estimateInterest : Rule :=
-  { fn := "FloridaEstimatedTaxInterest", title := "Interest on underpaid Florida corporate estimates", jur := "florida", cat := "penalty", records := ["fl-corporate-estimated-tax"], cite := fs "s. 220.34(2)(a)"
-    doc := "interest on an underpaid instalment of Florida corporate income tax. The statute says 12% a year; the Department's Form F-2220 uses its floating rate, which changes in January and July. With the floating rate, calculate the days of each period separately and add."
-    inputs := estimateInputs ++ [choice "basis" "Which rate to use: the statute's, or the form's for the period in which the days fall" ("12% a year (statute)" :: (interestFirst :: interestRest).map fun i => "Form F-2220: " ++ i.label)]
-    body := .letE "annualRate" (.ifEq (v 2) 0 estimateInterestRate (pickE (v 2) 1 interestFirst interestRest)) <| halfUp.app [v 0 * v 1 * v 3, rateScale * interestYear] }
+  { fn := "FloridaEstimatedTaxInterest", title := "Interest on underpaid Florida corporate estimates", jur := "florida", cat := "penalty", records := ["fl-corporate-estimated-tax"], cite := "s. 220.807, Fla. Stat. (2026), Rules 12C-1.034(9)(i), 12C-1.343(5)–(6), TIP 26ADM-06"
+    doc := "interest for one rate period on an underpaid instalment. Multiply by days in the period and the published daily factor. Calculate each period separately."
+    inputs := estimateInputs ++ [choice "period" "When the days of underpayment fall" ((interestFirst :: interestRest).map (·.label))]
+    -- Split the product before applying the nine-decimal factor to keep trillion-cent inputs in range.
+    body := .letE "annualRate" (pickE (v 2) 0 interestFirst interestRest) <|
+      .letE "factor" (interestFactor.app [v 3, interestYear]) <|
+      .letE "amountDays" (v 0 * v 1) <|
+      .letE "blocks" (v 5 / nineDecimals.e) <|
+      v 6 * v 4 + halfUp.app [.min (nineDecimals.e - 1) (.max 0 (v 5 - v 6 * nineDecimals.e)) * v 4, nineDecimals] }
 
 /-- Number of instalments for each answer: month 1 to 3, 4 or 5, 6 to 8, 9 to 11. -/
 def partsFrom (k : Int) : Int := if k = 0 then 4 else if k = 1 then 3 else if k = 2 then 2 else 1
@@ -214,20 +245,31 @@ theorem underpayment_correct (x p k : Int) : (∃ q, Nearest q (x * 90000) (part
   refine ⟨⟨halfUp.run [x * 90000, partsFrom k * 100000], halfUp_nearest _ _ (by unfold partsFrom; omega), e, ?_⟩, by decide +kernel⟩
   rw [e]; omega
 
-/-- **Short estimates cost 24% a year under the statute; the Department's form charges less.**
-Law: s. 220.34(2)(a): "interest at the rate of 12 percent per year and for a penalty in an amount determined at the rate of 12 percent per year"; Form F-2220, line 13: "A floating rate of interest applies".
-Says: penalty and interest are each the nearest cent to 12% × underpayment × days / 365. On $10,000 short for 335 days each is $1,101.37, while interest at the floating 2026 rate is $1,009.59: $91.78 less.
-With the form's rate the interest is the nearest cent to 12% (days in 2025) or 11% (days from January 2026 to June 2027) × underpayment × days / 365.
-Why: a finding. Statute and form disagree about the interest rate, and s. 220.807 also points to a floating rate "applicable to this chapter" of at most 12%. The kernel asks which one to use and shows the price of the
-question.
-Limits: neither source says whether to divide by 365 or 366 days; 2025 to 2027 have 365. The form does not say whether to use the nine-decimal daily factor of `FloridaInterest`, which can differ by a cent on large amounts. -/
-theorem estimate_charges (x d : Int) :
-    Nearest (estimatePenalty.run [x, d]) (x * d * 12000) (100000 * 365) ∧ estimateInterest.run [x, d, 0] = estimatePenalty.run [x, d] ∧
-    Nearest (estimateInterest.run [x, d, 1]) (x * d * 12000) (100000 * 365) ∧ (∀ k ∈ [(2 : Int), 3, 4], Nearest (estimateInterest.run [x, d, k]) (x * d * 11000) (100000 * 365)) ∧
-    estimatePenalty.run [1000000, 335] = 110137 ∧ estimateInterest.run [1000000, 335, 2] = 100959 ∧ interest.run [1000000, 335, 1] = 100959 := by
-  refine ⟨halfUp_nearest (x * d * 12000) 36500000 (by decide), rfl, halfUp_nearest (x * d * 12000) 36500000 (by decide), fun k hk => ?_, by decide +kernel, by decide +kernel, by decide +kernel⟩
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hk
-  rcases hk with rfl | rfl | rfl <;> exact halfUp_nearest (x * d * 11000) 36500000 (by decide)
+theorem estimated_interest_eval (x d k : Int) :
+    estimateInterest.run [x, d, k] = halfUp.run [x * d * (if k = 0 then 328767 else 301370), 1000000000] := by
+  let n := x * d
+  let f := interestFactor.run [if k = 0 then 12000 else if k = 1 then 11000 else if k = 2 then 11000 else 11000, 365]
+  have rate : f = if k = 0 then 328767 else 301370 := by
+    unfold f
+    split <;> (repeat' split) <;> rfl
+  change n / 1000000000 * f + halfUp.run [min 999999999 (max 0 (n - n / 1000000000 * 1000000000)) * f, 1000000000] = _
+  rw [← rate, show min 999999999 (max 0 (n - n / 1000000000 * 1000000000)) = n - n / 1000000000 * 1000000000 by omega]
+  change n / 1000000000 * f + ((n - n / 1000000000 * 1000000000) * f + 500000000) / 1000000000 = (n * f + 500000000) / 1000000000
+  rw [Int.sub_mul, show n / 1000000000 * 1000000000 * f = n / 1000000000 * f * 1000000000 by grind]
+  omega
+
+/-- **Underpaid estimates draw a fixed penalty and floating interest.**
+Law: Rule 12C-1.034(9)(i) directs interest to s. 220.807 and the 12% penalty to s. 220.34(2)(a). Rule 12C-1.343(5) specifies nine decimals for the daily interest rate. See Form F-2220 lines 12–13.
+Says: the penalty is 12% a year. Interest uses 0.000328767 a day in 2025 and 0.000301370 from January 2026 through June 2027. Round each charge to cents.
+Why: on $10,000 for 100 days in 2026 the penalty is $328.77 and interest $301.37. The two charges differ even though s. 220.34(2)(a) names 12% for both.
+Limits: one rate period per calculation. All listed years have 365 days. -/
+theorem estimate_charges (x d k : Int) :
+    Nearest (estimatePenalty.run [x, d]) (x * d * 12000) (100000 * 365) ∧
+    Nearest (estimateInterest.run [x, d, k]) (x * d * (if k = 0 then 328767 else 301370)) 1000000000 ∧
+    estimatePenalty.run [1000000, 100] = 32877 ∧ estimateInterest.run [1000000, 100, 1] = 30137 ∧
+    estimateInterest.run [1000000000000, 100, 1] = 30137000000 := by
+  rw [estimated_interest_eval]
+  exact ⟨halfUp_nearest (x * d * 12000) 36500000 (by decide), halfUp_nearest _ _ (by decide), by decide +kernel⟩
 
 def corpLateRate : Param := ⟨"flCorporateLateRate", 10000, "rate", "10 percent", fs "s. 220.801(1)", ch220, "plus an additional 10 percent for each additional month or fraction thereof during which such failure continues"⟩
 def corpLateCeiling : Param := ⟨"flCorporateLateCeiling", 50000, "rate", "50 percent", fs "s. 220.801(1)", ch220, "during which such failure continues, not exceeding 50 percent in the aggregate."⟩
@@ -417,7 +459,7 @@ def nonHomestead : Rule :=
     doc := "the assessed value, for all levies except school levies, of real property that is not a homestead: market value, but at most last year's assessed value plus 10% (2026 roll) or 5% (2027 roll), plus the full value of what was added. After a change of ownership or, for larger and commercial property, a major improvement it is the market value."
     inputs := [amt "justValue" "Just (market) value on January 1", amt "priorAssessed" "Last year's assessed value for non-school levies, less the part for anything removed or destroyed since", choice "roll" "Tax roll" ["2026", "2027"],
       amt "added" "Market value of additions and improvements completed last year, and of the gain from splitting or joining parcels. Leave out rebuilding after a disaster within the size limit of the law",
-      choice "reset" "Did ownership or control change last year (a sale, foreclosure or transfer, or more than 50% of the owning company), or did work on commercial property or on ten or more homes raise its value by at least 25%? Answer No for the correction of an error, a transfer between legal and equitable owner, trading of a public company's shares, or a transfer between spouses of a property with up to nine homes" ["No", "Yes"]]
+      choice "reset" "Since the last assessment at market value, was there a sale, foreclosure, transfer of title or control, or a transfer of more than 50% of the owning entity in total across all years? Also yes for a completed improvement raising the value of commercial property or ten or more homes by at least 25%. Title corrections, legal-to-equitable transfers and public exchange trading outside a merger or acquisition do not count. Neither do spousal transfers of property with up to nine homes." ["No", "Yes"]]
     body := .letE "cap" (.ifEq (v 2) 0 cap26 cap27) <| .ifEq (v 4) 1 (v 0) (.min (v 0) (v 1 + atRate (v 1) (v 5) + v 3)) }
 
 theorem nonHomestead_eval (j p k a r : Int) : nonHomestead.run [j, p, k, a, r] = if r = 1 then j else min j (p + (p * (if k = 0 then 10000 else 5000) + 100000 / 2) / 100000 + a) := rfl
@@ -759,8 +801,8 @@ def filingRules : List Rule :=
 def LateLeast.params (f : LateLeast) : List Param := [f.rate, f.ceiling, f.least, f.periodDays]
 /-- `nineDecimals` and `millageScale` are scales, not law; they are listed because the generated Go code names them. -/
 def filingParams : List Param :=
-  [nineDecimals, millageScale, interestYear] ++ (interestFirst :: interestRest).flatMap Item.params ++
-  [feeRate, feeLeast, estimateThreshold, estimateParts, estimateThree, estimateTwo, estimateShare, estimateInterestRate, estimatePenaltyRate, corpLateRate, corpLateCeiling, corpNoTaxMonthly, corpNoTaxCeiling, rtLateAmount, rtLateDays,
+  [nineDecimals, millageScale, interestYear, reemploymentCap] ++ (interestFirst :: interestRest).flatMap Item.params ++
+  [feeRate, feeLeast, estimateThreshold, estimateParts, estimateThree, estimateTwo, estimateShare, estimatePenaltyRate, corpLateRate, corpLateCeiling, corpNoTaxMonthly, corpNoTaxCeiling, rtLateAmount, rtLateDays,
    leasingInitial] ++ stampLate.params ++ grossLate.params ++
   [cap26, cap27, tppNoReturnRate, tppLateRate, tppLateCeiling, tppOmittedRate, discNov, discDec, discJan, discFeb, discMar, discDays, planFirst, planSecond, planThird, lateReal, lateRealLeast,
    lateTangible, reportLlc, reportCorp, reportLp, reportNonprofit, reportSupplement, reportLate, printedLlc, printedLlcLate, printedCorp, printedCorpLate, printedLp, printedLpLate, printedNonprofit]

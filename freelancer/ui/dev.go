@@ -13,7 +13,7 @@ import (
 )
 
 // Procedure is the name under which the project's server answers the same request.
-const Procedure = "freelancer.return.v2"
+const Procedure = "freelancer.return.v3"
 
 // developers shows the request and the response of the calculation on the page.
 func (f *form) developers(ctx context.Context) h.Node {
@@ -24,7 +24,7 @@ func (f *form) developers(ctx context.Context) h.Node {
 		h.P(srOnly, h.Role("status"), h.Text(f.copied.Get)),
 		h.Key(f.version.Get, func(ctx context.Context, _ int) h.Node {
 			if !f.now.asked {
-				return h.P(para, h.T("There is no request yet. The page calls the engine as soon as it can read all three amounts."))
+				return h.P(para, h.T("There is no request yet. The page calls the engine as soon as it can read all five amounts."))
 			}
 			return h.Div(two, f.document(ctx, "Request", f.now.request), f.document(ctx, "Response", f.now.answer))
 		}))
