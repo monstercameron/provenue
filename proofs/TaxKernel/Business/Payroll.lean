@@ -147,7 +147,7 @@ def yearIncomeTax : Rule :=
     fn := "YearIncomeTaxWithheld", title := "Federal income tax withheld in a year"
     doc := "the federal income tax withheld from one employee in a year: every paycheck's rounded amount added up, for equal pay on every payday."
     inputs := [annualInput, periodsInput] ++ w4Inputs
-    body := overPaydays (fun w _ => federalWithholding.app [w, v 1, v 2, v 3, v 4, v 5, v 6, v 7]) 8 }
+    body := overPaydays (fun w _ => federalWithholding.app [w, v 1, v 2, v 3, v 4, v 5, v 6, v 7, 0]) 8 }
 
 /-! ### Health coverage -/
 
@@ -156,7 +156,7 @@ def acaYear : Rule :=
     cite := acaNoOffer.cite
     doc := "twelve monthly payments for not offering health coverage, for an employer with the same number of full-time employees in every month of 2025 and 2026; zero below 50 employees."
     inputs := [⟨"fullTime", "count", 0, 5000000, "Full-time employees, the same number in every month"⟩]
-    body := .ifEq (aleTest.app [v 0 * 12, 0]) 1 (acaNoOffer.app [v 0, 0] * 12) 0 }
+    body := .ifEq (aleTest.app [v 0 * 12, 0, 0]) 1 (acaNoOffer.app [v 0, 0] * 12) 0 }
 
 /-! ## Theorems -/
 
@@ -471,7 +471,7 @@ Why: the size test looks at last year and the payment at each month of this year
 Limits: the amounts of 2026. -/
 theorem acaYear_correct (n : Int) :
     (n < 50 → acaYear.run [n] = 0) ∧ (50 ≤ n → acaYear.run [n] = 12 * acaNoOffer.run [n, 0]) := by
-  have e : acaYear.run [n] = if (if 50 ≤ (n * 12 * 120 + 0) / (120 * 12) then (1 : Int) else 0) = 1 then acaNoOffer.run [n, 0] * 12 else 0 := rfl
+  have e : acaYear.run [n] = if (if (0 : Int) = 1 then 0 else if 50 ≤ (n * 12 * 120 + 0) / (120 * 12) then (1 : Int) else 0) = 1 then acaNoOffer.run [n, 0] * 12 else 0 := rfl
   rw [e]; constructor <;> intro h
   · rw [ite_eq_right (t := (1 : Int)) (by omega)]; rfl
   · rw [ite_eq_left (t := (1 : Int)) (by omega)]; exact Int.mul_comm _ _

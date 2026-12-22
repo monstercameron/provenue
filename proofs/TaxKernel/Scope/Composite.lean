@@ -32,7 +32,7 @@ def composite : List (String × List Condition) :=
   [("PaycheckTaxesWithheld", paycheck),
    ("NetPay", paycheck),
    ("EmployerPayrollTaxes",
-    [coveredWork,
+    [wagesIn2026, coveredWork,
      ircIf "The employer owes federal unemployment tax: it paid wages of $1,500 or more in some quarter of this or last year, or had an employee in 20 different weeks, and the work is not exempt" "3306" "3306(a), (c)"
        "during any calendar quarter in the calendar year or the preceding calendar year paid wages of $1,500 or more",
      ⟨"The employer owes Florida reemployment tax on this work, as it does in the same cases, and has not chosen to pay back benefits instead", "s. 443.1215(1)(a), Fla. Stat. (2026)", "florida/statutes/txt/ch443.txt",

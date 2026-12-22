@@ -59,6 +59,7 @@ Limits: relies on the model of Go arithmetic in `Lang.lean`, on the printer (che
 theorem go_computes_spec : ∀ r ∈ Rules, ∀ ρ, r.Dom ρ → evalGo ρ r.body = some (r.run ρ) :=
   fun r hr ρ h => r.go_correct (all_safe r hr) ρ h
 
+set_option maxHeartbeats 2000000 in
 /-- **Calls and constants mean what their names say.**
 Law: none.
 Says: whenever a rule calls another by name, the body it was proved with is the body shipped under that name; every named constant has the one value listed in `Params`; no

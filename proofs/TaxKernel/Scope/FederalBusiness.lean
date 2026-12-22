@@ -56,8 +56,8 @@ def federalBusiness : List (String × List Condition) :=
     [taxYear2026,
      ircIf "The owner has one qualified business, or groups several as one, and carries no business loss over from earlier years" "199A" "199A(b)(1), (c)(2)"
        "such amount shall be treated as a loss from a qualified trade or business in the succeeding taxable year.",
-     ircIf "The owner has no dividends from real estate investment trusts and no income from publicly traded partnerships; these earn a deduction of their own" "199A" "199A(b)(1)(B)"
-       "20 percent of the aggregate amount of the qualified REIT dividends and qualified publicly traded partnership income",
+     ircIf "Real estate trust dividends entered are ordinary ones, not capital gain dividends. Partnership income entered is not from a service business when taxable income is above the threshold" "199A" "199A(e)(3), (d)(3)"
+       "(A) is not a capital gain dividend, as defined in section 857(b)(3)",
      ircIf "The business did not sell through a farm cooperative that passes on payments to its members" "199A" "199A(b)(7)" "patron of a specified agricultural or horticultural cooperative",
      ircIf "The wages were reported on Forms W-2 filed no later than 60 days after their due date, and the property was still held and in use at the end of the year" "199A" "199A(b)(4)(C), (b)(6)(A)"
        "filed with the Social Security Administration on or before the 60th day",

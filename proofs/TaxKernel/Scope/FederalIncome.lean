@@ -34,7 +34,6 @@ private def acaAssessable : Condition :=
 def federalIncome : List (String × List Condition) :=
   [("StockRepurchaseExcise",
     [ircIf "The company is a U.S. corporation whose stock is traded on an established securities market" "4501" "4501(b)" "domestic corporation the stock of which is traded on an established securities market",
-     ircIf "It repurchased stock worth more than $1 million in the year" "4501" "4501(e)(3)" "in any case in which the total value of the stock repurchased during the taxable year does not exceed $1,000,000",
      ⟨"Stock is valued at its market price on the day it was repurchased, and purchases by affiliates are included", "26 CFR 58.4501-2(h)(1); IRC 4501(c)(2)", "federal/cfr/t26/part58.txt",
        "market price of the stock on the date the stock is repurchased or acquired"⟩,
      ircIf "The value leaves out repurchases that are exempt, such as those in a tax-free reorganization, for an employee retirement plan, or taxed as a dividend" "4501" "4501(e)"
@@ -86,12 +85,6 @@ def federalIncome : List (String × List Condition) :=
     [taxYear2026,
      ircIf "The person is not a nonresident alien, an estate or a trust, and the return covers a full year" "63" "63(c)(6)(B) to (D)"
        "(B) a nonresident alien individual, (C) an individual making a return under section 443(a)(1) for a period of less than 12 months on account of a change in his annual accounting period"]),
-   ("QbiDeductionBelowThreshold",
-    [taxYear2026,
-     ircIf "The owner is a person, estate or trust, not a corporation" "199A" "199A(a)" "In the case of a taxpayer other than a corporation",
-     ircIf "Taxable income is at or below the threshold for the filing status (see the rule QbiThreshold)" "199A" "199A(b)(3)(A), (d)(3)"
-       "In the case of any taxpayer whose taxable income for the taxable year does not exceed the threshold amount, paragraph (2) shall be applied without regard to subparagraph (B).",
-     ircIf "The business did not sell through a farm cooperative that passes on payments to its members" "199A" "199A(b)(7)" "patron of a specified agricultural or horticultural cooperative"]),
    ("QbiThreshold", [taxYear2026]),
    ("AcaAverageEmployees", acaSizeConditions),
    ("AcaIsLargeEmployer", acaSizeConditions),

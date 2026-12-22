@@ -29,7 +29,7 @@ def ftpPlan : Param := ⟨"latePaymentRateInstallmentPlan", 250, "rate", "0.25%"
 def lateReturn : Rule :=
   { fn := "LateReturnPenalty", title := "Penalty for a late tax return", jur := "federal", cat := "penalty", records := ["fed-failure-to-file"], cite := "IRC 6651(a)(1), (b)(1), (c)(1); Rev. Proc. 2025-32, sec. 4.52"
     doc := "the penalty for filing an income, payroll or excise tax return late: 5% of the unpaid tax for each month or part of a month, at most 25%, reduced by the late payment penalty for the same months. An income tax return more than 60 days late costs at least $535, or the whole tax if that is less. The late payment penalty is extra."
-    inputs := [amt "unpaidTax" "Correct tax less everything paid by the due date", amt "unpaidShown" "The part of it that the return itself shows as due", months "monthsLate" "Months or parts of months the return is late",
+    inputs := [amt "unpaidTax" "Correct tax less credits and everything paid by the due date", amt "unpaidShown" "The part of it that the return itself shows as due", months "monthsLate" "Months or parts of months the return is late",
       months "monthsUnpaid" "Months or parts of months the tax shown stayed unpaid", bizYesNo "over60Days" "Is it an income tax return more than 60 days late (counted from the extended due date)?"]
     body :=
       .letE "gross" (v 0 * .min (v 2 * ftfRate) ftfMax) <|
@@ -38,11 +38,12 @@ def lateReturn : Rule :=
       .ifEq (v 4) 1 (.max (v 7) (.min ftfLeast (v 0))) (v 7) }
 
 def latePayment : Rule :=
-  { fn := "LatePaymentPenalty", title := "Penalty for paying tax late", jur := "federal", cat := "penalty", records := ["fed-failure-to-pay"], cite := "IRC 6651(a)(2), (d)(1), (h)"
-    doc := "the penalty for paying the tax shown on a return late: 0.5% for each month or part of a month, 1% for months after an IRS levy notice, 0.25% for months under an installment plan of an individual who filed on time; at most 25% in all."
+  { fn := "LatePaymentPenalty", title := "Penalty for paying tax late", jur := "federal", cat := "penalty", records := ["fed-failure-to-pay"], cite := "IRC 6651(a)(2), (c)(2), (d)(1), (h)"
+    doc := "the penalty for paying the tax shown on a return late, or the correct tax if that is lower: 0.5% for each month or part of a month, 1% for months after an IRS levy notice, 0.25% for months under an installment plan of an individual who filed on time; at most 25% in all."
     inputs := [amt "unpaid" "Tax shown on the return and unpaid during all these months", months "monthsNormal" "Months at the normal rate", months "monthsAfterLevyNotice" "Months beginning more than 10 days after a levy notice",
-      months "monthsInstallmentPlan" "Months under an installment agreement (individuals who filed on time)"]
-    body := atRate (v 0) (.min (v 1 * ftpRate + v 2 * ftpLevy + v 3 * ftpPlan) ftpMax) }
+      months "monthsInstallmentPlan" "Months under an installment agreement (individuals who filed on time)",
+      amt "overstated" "How much too high the tax on the return was: the tax shown less the correct tax, or zero"]
+    body := atRate (.max 0 (v 0 - v 4)) (.min (v 1 * ftpRate + v 2 * ftpLevy + v 3 * ftpPlan) ftpMax) }
 
 /-! ## Estimated tax -/
 
@@ -52,7 +53,7 @@ def estLarge : Param := ⟨"estimatedLargeCorporationIncome", 100000000, "cents"
 def corpInstallment : Rule :=
   { fn := "CorporateEstimatedInstallment", title := "Corporate estimated tax: one installment", jur := "federal", cat := "income", records := ["fed-estimated-tax-corporate"], cite := "IRC 6655(c), (d), (f), (g)(2)"
     doc := "what a corporation must pay by one of its four installment dates (April, June, September and December 15) to avoid a penalty: a quarter of this year's tax, or of last year's if less. A corporation with $1,000,000 of income in any of the last three years may use last year's tax for the first installment only and makes up the difference in the second. Nothing if this year's tax is under $500."
-    inputs := [amt "currentTax" "Tax expected for this year", amt "priorTax" "Tax shown on last year's return", bizYesNo "priorYearUsable" "Did last year have 12 months, and was a return filed for it?",
+    inputs := [amt "currentTax" "Tax expected for this year, after credits", amt "priorTax" "Tax shown on last year's return", bizYesNo "priorYearUsable" "Did last year have 12 months, and was a return filed for it?",
       amt "largestIncome" "Highest taxable income in any of the last three years", ⟨"installment", "count", 1, 4, "Number of the installment, 1 to 4"⟩]
     body :=
       .letE "lesser" (.ifEq (v 2) 1 (.ifLe (v 1) 0 (v 0) (.min (v 0) (v 1))) (v 0)) <|
@@ -69,29 +70,31 @@ def estAgiMfs : Param := ⟨"estimatedHighIncomeFromMfs", 7500000, "cents", "$75
 def estLeast : Param := ⟨"estimatedIndividualLeast", 100000, "cents", "$1,000", "IRC 6654(e)(1)", usc "6654", "reduced by the credit allowable under section 31, is less than $1,000."⟩
 def ownerAnnual : Rule :=
   { fn := "OwnerEstimatedTaxRequired", title := "Owner's estimated tax: safe amount for the year", jur := "federal", cat := "income", records := ["fed-estimated-tax-individual"], cite := "IRC 6654(d)(1), (e)(1), (e)(2)"
-    doc := "the amount an individual must pay during the year, by withholding and estimated tax together, to avoid a penalty: 90% of this year's tax, or all of last year's tax if less (110% if last year's adjusted gross income was above $150,000, or $75,000 when married filing separately). Nothing if this year's tax less withholding is under $1,000. Farmers and fishermen have other rules."
-    inputs := [amt "currentTax" "Total tax expected for this year, including self-employment tax", amt "priorTax" "Total tax on last year's return", amt "priorIncome" "Adjusted gross income on last year's return",
-      amt "withheld" "Tax withheld from wages this year", statusInput, bizYesNo "priorYearUsable" "Did last year have 12 months, and was a return filed for it?"]
+    doc := "the amount an individual must pay during the year, by withholding and estimated tax together, to avoid a penalty: 90% of this year's tax, or all of last year's tax if less (110% if last year's adjusted gross income was above $150,000, or $75,000 when married filing separately). Nothing if this year's tax less withholding is under $1,000, or if there was no tax for last year."
+    inputs := [amt "currentTax" "Total tax expected for this year after credits, including self-employment tax", amt "priorTax" "Total tax on last year's return", amt "priorIncome" "Adjusted gross income on last year's return",
+      amt "withheld" "Tax withheld from wages this year", statusInput, bizYesNo "priorYearUsable" "Did last year have 12 months, and was a return filed for it?",
+      bizYesNo "noPriorTax" "Did you owe no tax at all for last year, a full year of 12 months in which you were a U.S. citizen or resident all the time? (also if you did not have to file)"]
     body :=
       .letE "highFrom" (.ifEq (v 4) 3 estAgiMfs estAgi) <|
-      .letE "priorShare" (.ifLe (v 2) (v 6) estPrior estPriorHigh) <|
+      .letE "priorShare" (.ifLe (v 2) (v 7) estPrior estPriorHigh) <|
       .letE "fromCurrent" (atRate (v 0) estCurrent) <|
-      .letE "annual" (.ifEq (v 5) 1 (.min (v 8) (atRate (v 1) (v 7))) (v 8)) <|
-      .ifLe estLeast (v 0 - v 3) (v 9) 0 }
+      .letE "annual" (.ifEq (v 5) 1 (.min (v 9) (atRate (v 1) (v 8))) (v 9)) <|
+      .ifEq (v 6) 1 0 (.ifLe estLeast (v 0 - v 3) (v 10) 0) }
 def ownerInstallment : Rule :=
   { fn := "OwnerEstimatedInstallment", title := "Owner's estimated tax: one installment", jur := "federal", cat := "income", records := ["fed-estimated-tax-individual"], cite := "IRC 6654(c), (d)(1)(A)"
     doc := "a quarter of the safe amount for the year, due April 15, June 15, September 15 and January 15. Tax withheld from wages counts as paid in four equal parts on those dates."
-    inputs := ownerAnnual.inputs, body := atRate (ownerAnnual.app [v 0, v 1, v 2, v 3, v 4, v 5]) estQuarter }
+    inputs := ownerAnnual.inputs, body := atRate (ownerAnnual.app [v 0, v 1, v 2, v 3, v 4, v 5, v 6]) estQuarter }
 
 /-- **An owner's installment is the nearest cent to a quarter of the safe amount for the year.**
 Law: IRC 6654(d)(1)(A): "the amount of any required installment shall be 25 percent of the required annual payment"; (c)(1): four installments.
-Says: whatever the six answers are, the installment is the nearest cent to 25% of the result of the annual rule for the same answers. Of an annual amount of $4,321.01 it is $1,080.25, not $1,080.26.
+Says: whatever the seven answers are, the installment is the nearest cent to 25% of the result of the annual rule for the same answers. Of an annual amount of $4,321.01 it is $1,080.25, not $1,080.26.
 Why: without this only two worked examples covered the rule, both free of cents. A planted fault that always rounded up passed them (bench/mutation). It would ask for up to three cents too much a year.
-Limits: four rounded installments can differ from the annual amount by up to two cents. -/
-theorem ownerInstallment_correct (t p a w s y : Int) :
-    Nearest (ownerInstallment.run [t, p, a, w, s, y]) (ownerAnnual.run [t, p, a, w, s, y] * 25000) 100000 ∧
-    ownerAnnual.run [1000000, 432101, 0, 0, 1, 1] = 432101 ∧ ownerInstallment.run [1000000, 432101, 0, 0, 1, 1] = 108025 :=
-  ⟨halfUp_nearest (ownerAnnual.run [t, p, a, w, s, y] * 25000) 100000 (by decide), by decide +kernel, by decide +kernel⟩
+Limits: four rounded installments can differ from the annual amount by up to two cents. The quarter is not the rule for everyone: a farmer or fisherman has one installment, due the next January 15 (6654(i)(1)), and an owner whose income
+comes late in the year may pay less at first under the annualized method (6654(d)(2)). That neither applies are conditions of the rule. -/
+theorem ownerInstallment_correct (t p a w s y z : Int) :
+    Nearest (ownerInstallment.run [t, p, a, w, s, y, z]) (ownerAnnual.run [t, p, a, w, s, y, z] * 25000) 100000 ∧
+    ownerAnnual.run [1000000, 432101, 0, 0, 1, 1, 0] = 432101 ∧ ownerInstallment.run [1000000, 432101, 0, 0, 1, 1, 0] = 108025 :=
+  ⟨halfUp_nearest (ownerAnnual.run [t, p, a, w, s, y, z] * 25000) 100000 (by decide), by decide +kernel, by decide +kernel⟩
 
 /-! ## Interest rates and the addition for late estimated tax -/
 
@@ -163,16 +166,34 @@ def capAugSmall := infoP "infoReturnCapSmallByAugust" 69850000 "$698,500" "Corre
 def infoIntent := infoP "infoReturnIntentional" 69000 "$690" "(§ 6721(e)(2)(A)) Greater of (i) $690, or (ii) No limit 10% of aggregate amount of items required to be reported correctly"
 def infoIntentRate : Param := ⟨"infoReturnIntentionalRate", 10000, "rate", "10%", infoCite, rp2532pen, "(§ 6721(e)(2)(A)) Greater of (i) $690, or (ii) No limit 10% of aggregate amount of items required to be reported correctly"⟩
 
-def infoReturns : Rule :=
-  { fn := "InformationReturnPenalty", title := "Penalty for late or wrong Forms W-2 and 1099", jur := "federal", cat := "penalty", records := ["fed-information-return-penalties"], cite := infoCite
-    doc := "the yearly penalty for information returns due in 2027 that are missing, late or wrong: $60 each if fixed within 30 days, $130 if fixed by August 1, $340 after that or never, with yearly caps that are lower for a business with average receipts of $5 million or less. The same amounts apply a second time to the copies for the payees."
-    inputs := [headcount "notFixed" "Returns fixed after August 1 or never", headcount "fixedByAugust" "Returns fixed after 30 days but by August 1", headcount "fixedIn30Days" "Returns fixed within 30 days",
-      bizYesNo "smallBusiness" "Were average yearly receipts of the last three years $5 million or less?"]
+def infoFew : Param := ⟨"infoReturnSmallErrors", 10, "count", "10", "IRC 6721(c)(2)(A)", usc "6721", "The number of information returns to which paragraph (1) applies for any calendar year shall not exceed the greater of— (A) 10, or"⟩
+def infoFewShare : Param := ⟨"infoReturnSmallErrorShare", 500, "rate", "one-half of 1 percent", "IRC 6721(c)(2)(B)", usc "6721", "(B) one-half of 1 percent of the total number of information returns required to be filed by the person during the calendar year."⟩
+
+def infoCounted : Rule :=
+  { fn := "InformationReturnPenaltyByCount", title := "Penalty for a number of late or wrong information returns", jur := "federal", cat := "helper"
+    doc := "the yearly penalty for given numbers of information returns in the three price groups, with the cap of each group and the cap over all."
+    inputs := [headcount "notFixed" "", headcount "fixedByAugust" "", headcount "fixedIn30Days" "", bizYesNo "smallBusiness" ""]
     body :=
       .letE "capTotal" (.ifEq (v 3) 1 capFullSmall capFull) <|
       .letE "capAugust" (.ifEq (v 3) 1 capAugSmall capAug) <|
       .letE "capEarly" (.ifEq (v 3) 1 capFastSmall capFast) <|
       .min (v 4) (v 0 * infoFull + .min (v 5) (v 1 * infoAug) + .min (v 6) (v 2 * infoFast)) }
+def infoReturns : Rule :=
+  { fn := "InformationReturnPenalty", title := "Penalty for late or wrong Forms W-2 and 1099", jur := "federal", cat := "penalty", records := ["fed-information-return-penalties"], cite := "IRC 6721(a) to (d), 6722(a) to (d); 26 CFR 301.6721-1(d); Rev. Proc. 2025-32, secs. 4.57 and 4.58"
+    doc := "the yearly penalty for information returns due in 2027 that are missing, late or wrong: $60 each if fixed within 30 days, $130 if fixed by August 1, $340 after that or never, with yearly caps that are lower for a business with average receipts of $5 million or less. A few returns are free if they were filed on time and only their content had to be corrected: ten, or half a percent of all returns if that is more."
+    inputs := [headcount "notFixed" "Returns fixed after August 1 or never", headcount "fixedByAugust" "Returns fixed after 30 days but by August 1", headcount "fixedIn30Days" "Returns fixed within 30 days",
+      bizYesNo "smallBusiness" "Were average yearly receipts of the last three years $5 million or less?",
+      headcount "contentByAugust" "Of the returns fixed after 30 days but by August 1: those that were filed on time and had only wrong or missing content",
+      headcount "contentIn30Days" "Of the returns fixed within 30 days: those that were filed on time and had only wrong or missing content",
+      headcount "allReturns" "All information returns the business had to file in the year"]
+    body :=
+      .letE "free" (.max infoFew (v 6 * infoFewShare / rateScale)) <|
+      .letE "contentAugust" (.min (v 4) (v 1)) <|
+      .letE "contentEarly" (.min (v 5) (v 2)) <|
+      .letE "augustFirst" (.min (v 8) (v 7)) <|
+      .letE "earlyFirst" (.min (v 9) (v 7)) <|
+      .min (infoCounted.app [v 0, .max 0 (v 1 - v 10), .max 0 (v 2 - .min (v 9) (.max 0 (v 7 - v 10))), v 3])
+        (infoCounted.app [v 0, .max 0 (v 1 - .min (v 8) (.max 0 (v 7 - v 11))), .max 0 (v 2 - v 11), v 3]) }
 def infoIntentional : AtLeast :=
   { fn := "IntentionalInformationReturnPenalty", title := "Penalty for ignoring an information return on purpose", jur := "federal", cat := "penalty", records := ["fed-information-return-penalties"], cite := "IRC 6721(e)(2)(A), 6722(e)(2)(A); Rev. Proc. 2025-32, sec. 4.57(3)"
     doc := "the penalty for one Form W-2 or 1099-NEC that was not filed on purpose: $690 or 10% of the amount that should have been reported, whichever is more, with no yearly cap. Brokers, mortgage lenders and some other filers have different percentages."
@@ -206,7 +227,7 @@ Law: 26 CFR 301.6651-1(f), examples 1 and 2.
 Says: example 1 ($300 unpaid, $100 of it shown on the return, four months late, paid in the fifth month): $58 for the late return and $2.50 for the late payment. Example 2 ($500, eight months): $112.50 and $20.
 Why: official worked examples for the overlap.
 Limits: the archived text of example 1 prints $50 in its table, but its words say "$58" and $60 less $2 is $58, so the table has a misprint. -/
-theorem late_examples : lateReturn.run [30000, 10000, 4, 5, 0] = 5800 ∧ latePayment.run [10000, 5, 0, 0] = 250 ∧ lateReturn.run [50000, 50000, 8, 8, 0] = 11250 ∧ latePayment.run [50000, 8, 0, 0] = 2000 := by
+theorem late_examples : lateReturn.run [30000, 10000, 4, 5, 0] = 5800 ∧ latePayment.run [10000, 5, 0, 0, 0] = 250 ∧ lateReturn.run [50000, 50000, 8, 8, 0] = 11250 ∧ latePayment.run [50000, 8, 0, 0, 0] = 2000 := by
   decide +kernel
 
 /-- **Late filing costs ten times as much as late payment, and both together cost 5% a month at first.**
@@ -215,9 +236,11 @@ Says: when a return and its payment are both m months late (m up to 5), the two 
 tax (plus a cent), unless the $535 minimum applies.
 Why: the practical advice that follows is to file on time even without money. 47.5% is not in the statute; it is 22.5% plus 25%. -/
 theorem late_both (x m : Int) (hx : 0 ≤ x) (hm : 0 ≤ m) :
-    (m ≤ 5 → 100000 * (lateReturn.run [x, x, m, m, 0] + latePayment.run [x, m, 0, 0]) ≤ x * (m * 5000) + 100000 ∧ x * (m * 5000) - 100000 ≤ 100000 * (lateReturn.run [x, x, m, m, 0] + latePayment.run [x, m, 0, 0])) ∧
-    100000 * (lateReturn.run [x, x, m, m, 0] + latePayment.run [x, m, 0, 0]) ≤ x * 47500 + 100000 := by
-  have e2 : latePayment.run [x, m, 0, 0] = (x * min (m * 500 + 0 * 1000 + 0 * 250) 25000 + 100000 / 2) / 100000 := rfl
+    (m ≤ 5 → 100000 * (lateReturn.run [x, x, m, m, 0] + latePayment.run [x, m, 0, 0, 0]) ≤ x * (m * 5000) + 100000 ∧ x * (m * 5000) - 100000 ≤ 100000 * (lateReturn.run [x, x, m, m, 0] + latePayment.run [x, m, 0, 0, 0])) ∧
+    100000 * (lateReturn.run [x, x, m, m, 0] + latePayment.run [x, m, 0, 0, 0]) ≤ x * 47500 + 100000 := by
+  have e2 : latePayment.run [x, m, 0, 0, 0] = (x * min (m * 500 + 0 * 1000 + 0 * 250) 25000 + 100000 / 2) / 100000 := by
+    show (max 0 (x - 0) * min (m * 500 + 0 * 1000 + 0 * 250) 25000 + 100000 / 2) / 100000 = _
+    rw [show max 0 (x - 0) = x by omega]
   have e1 : lateReturn.run [x, x, m, m, 0] = (lateReturnScaled x x m m + 100000 / 2) / 100000 := rfl
   have h5 : m = 0 ∨ m = 1 ∨ m = 2 ∨ m = 3 ∨ m = 4 ∨ 5 ≤ m := by omega
   rw [e1, e2]; unfold lateReturnScaled
@@ -249,21 +272,33 @@ theorem lateReturn_mono (x s m m' u f : Int) (hx : 0 ≤ x) (h : m ≤ m') :
   · split <;> omega
   · omega
 
-/-- **Late payment: 0.5%, 1% or 0.25% per month by situation, 25% at most.**
-Law: IRC 6651(a)(2), (d)(1), (h).
-Says: the penalty is the nearest cent to the unpaid tax times the sum of the monthly rates, capped at 25%; it is never negative, never above the cap, and the cap is reached after 50 months at the normal rate and not before.
-Why: the cap applies to the total over all three rates, not to each.
+/-- **Late payment: 0.5%, 1% or 0.25% per month of the smaller of the tax shown and the correct tax, 25% at most.**
+Law: IRC 6651(a)(2), (b)(2), (d)(1), (h); (c)(2): "If the amount required to be shown as tax on a return is less than the amount shown as tax on such return, subsections (a)(2) and (b)(2) shall be applied by substituting such lower amount."
+Says: take the smaller of the tax shown and the tax required, less what was paid. The penalty is the nearest cent to that amount times the sum of the monthly rates, capped at 25%; it is never negative, never above the cap, and the cap
+is reached after 50 months at the normal rate and not before.
+Why: the cap applies to the total over all three rates, not to each. An overstated return does not raise the penalty.
 Limits: the unpaid amount is the same in all months. If part was paid earlier, use the rule once for each part. -/
-theorem latePayment_correct (x a b c : Int) (hx : 0 ≤ x) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) :
-    Nearest (latePayment.run [x, a, b, c]) (x * min (a * 500 + b * 1000 + c * 250) 25000) 100000 ∧ 0 ≤ latePayment.run [x, a, b, c] ∧ 100000 * latePayment.run [x, a, b, c] ≤ x * 25000 + 50000 ∧
-    (min (a * 500) 25000 = 25000 ↔ 50 ≤ a) := by
-  have e : latePayment.run [x, a, b, c] = halfUp.run [x * min (a * 500 + b * 1000 + c * 250) 25000, 100000] := rfl
+theorem latePayment_correct (shown required paid a b c : Int) (hp : paid ≤ min shown required) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) :
+    let owed := min shown required - paid
+    let penalty := latePayment.run [shown - paid, a, b, c, max 0 (shown - required)]
+    Nearest penalty (owed * min (a * 500 + b * 1000 + c * 250) 25000) 100000 ∧ 0 ≤ penalty ∧ 100000 * penalty ≤ owed * 25000 + 50000 ∧ (min (a * 500) 25000 = 25000 ↔ 50 ≤ a) := by
+  intro owed penalty
+  have e : penalty = halfUp.run [owed * min (a * 500 + b * 1000 + c * 250) 25000, 100000] := by
+    show halfUp.run [max 0 (shown - paid - max 0 (shown - required)) * min (a * 500 + b * 1000 + c * 250) 25000, 100000] = _
+    rw [show max 0 (shown - paid - max 0 (shown - required)) = owed by simp only [owed]; omega]
+  have hx : 0 ≤ owed := by simp only [owed]; omega
   have h1 := Int.mul_le_mul_of_nonneg_left (show min (a * 500 + b * 1000 + c * 250) 25000 ≤ 25000 by omega) hx
-  have h0 : 0 ≤ x * min (a * 500 + b * 1000 + c * 250) 25000 := Int.mul_nonneg hx (by omega)
+  have h0 : 0 ≤ owed * min (a * 500 + b * 1000 + c * 250) 25000 := Int.mul_nonneg hx (by omega)
   rw [e]; refine ⟨halfUp_nearest _ _ (by decide), ?_, ?_, by omega⟩ <;>
-    generalize x * min (a * 500 + b * 1000 + c * 250) 25000 = y at *
+    generalize owed * min (a * 500 + b * 1000 + c * 250) 25000 = y at *
   · show 0 ≤ (y + 100000 / 2) / 100000; omega
   · show 100000 * ((y + 100000 / 2) / 100000) ≤ _; omega
+
+/-- **A return that shows too much tax: the penalty runs on the correct tax.**
+Law: IRC 6651(c)(2).
+Says: a return shows $10,000, nothing is paid for one month, and only $8,000 was required. The penalty is $40, and $50 if the return was right.
+Why: this rule once gave $50 in both cases; a check of its theorem against the law found it. -/
+theorem latePayment_overstated : latePayment.run [1000000, 1, 0, 0, 200000] = 4000 ∧ latePayment.run [1000000, 1, 0, 0, 0] = 5000 := by decide +kernel
 
 /-! ## Theorems: estimated tax -/
 
@@ -309,41 +344,49 @@ theorem corpInstallment_edges : corpInstallment.run [49999, 0, 1, 0, 1] = 0 ∧ 
     corpInstallment.run [10000000, 1, 1, 0, 1] = 0 := by decide +kernel
 
 def ownerPriorShare (agi st : Int) : Int := if agi ≤ (if st = 3 then 7500000 else 15000000) then 100000 else 110000
-theorem ownerAnnual_eval (c p a w st u : Int) : ownerAnnual.run [c, p, a, w, st, u] =
+theorem ownerAnnual_eval (c p a w st u z : Int) : ownerAnnual.run [c, p, a, w, st, u, z] = if z = 1 then 0 else
     if 100000 ≤ c - w then (if u = 1 then min (halfUp.run [c * 90000, 100000]) (halfUp.run [p * ownerPriorShare a st, 100000]) else halfUp.run [c * 90000, 100000]) else 0 := rfl
 
 /-- **Owner's safe amount: 90% of this year or 100% (110%) of last year, whichever is less.**
 Law: IRC 6654(d)(1)(B), (C), (e)(1).
 Says: if tax less withholding is $1,000 or more and last year is usable, the amount is the smaller of the two, each to the nearest cent; it is never more than 90% of this year's tax (plus half a cent), and paying either amount is enough.
-Below $1,000 nothing is required.
+Below $1,000 nothing is required. This is for a person who owed some tax for last year; `owner_zero_prior` has the other case.
 Why: the last-year figure is known on January 1, so an owner with rising income can be safe without forecasting. The 110% step is a cliff at $150,000 ($75,000 separate) of last year's income, not of this year's.
 Limits: farmers and fishermen (66 2/3 percent, one installment) and the annualized method are not covered. -/
 theorem ownerAnnual_correct (c p a w st : Int) (hc : 0 ≤ c) :
-    (100000 ≤ c - w → ∃ x y, Nearest x (c * 90000) 100000 ∧ Nearest y (p * ownerPriorShare a st) 100000 ∧ ownerAnnual.run [c, p, a, w, st, 1] = min x y ∧ ownerAnnual.run [c, p, a, w, st, 0] = x) ∧
-    (c - w < 100000 → ∀ u, ownerAnnual.run [c, p, a, w, st, u] = 0) ∧ (∀ u, 100000 * ownerAnnual.run [c, p, a, w, st, u] ≤ c * 90000 + 50000) := by
-  refine ⟨fun h => ⟨_, _, halfUp_nearest _ _ (by decide), halfUp_nearest _ _ (by decide), ?_, ?_⟩, fun h u => ?_, fun u => ?_⟩
-  · rw [ownerAnnual_eval, ite_eq_left h]; rfl
-  · rw [ownerAnnual_eval, ite_eq_left h]; rfl
-  · rw [ownerAnnual_eval, ite_eq_right (by omega)]
+    (100000 ≤ c - w → ∃ x y, Nearest x (c * 90000) 100000 ∧ Nearest y (p * ownerPriorShare a st) 100000 ∧ ownerAnnual.run [c, p, a, w, st, 1, 0] = min x y ∧ ownerAnnual.run [c, p, a, w, st, 0, 0] = x) ∧
+    (c - w < 100000 → ∀ u z, ownerAnnual.run [c, p, a, w, st, u, z] = 0) ∧ (∀ u z, 100000 * ownerAnnual.run [c, p, a, w, st, u, z] ≤ c * 90000 + 50000) := by
+  refine ⟨fun h => ⟨_, _, halfUp_nearest _ _ (by decide), halfUp_nearest _ _ (by decide), ?_, ?_⟩, fun h u z => ?_, fun u z => ?_⟩
+  · rw [ownerAnnual_eval, ite_eq_right (by decide), ite_eq_left h]; rfl
+  · rw [ownerAnnual_eval, ite_eq_right (by decide), ite_eq_left h]; rfl
+  · rw [ownerAnnual_eval]; split
+    · rfl
+    · exact ite_eq_right (by omega)
   · rw [ownerAnnual_eval, show halfUp.run [c * 90000, 100000] = (c * 90000 + 100000 / 2) / 100000 from rfl]
-    generalize halfUp.run [p * ownerPriorShare a st, 100000] = z
-    split <;> (try split) <;> omega
+    generalize halfUp.run [p * ownerPriorShare a st, 100000] = y
+    split <;> (try split) <;> (try split) <;> omega
 
 /-- **An individual who owed nothing last year needs no estimated tax this year.**
-Law: IRC 6654(e)(2): no addition if "the individual did not have any liability for tax for the preceding taxable year".
-Says: with a usable last year and zero tax in it, the required amount is zero, whatever this year brings.
-Why: the same facts give a corporation full installments (`corpInstallment_edges`). A business that changes form changes sides here.
-Limits: the person must have been a citizen or resident all last year. -/
-theorem owner_zero_prior (c a w st : Int) (hc : 0 ≤ c) : ownerAnnual.run [c, 0, a, w, st, 1] = 0 := by
+Law: IRC 6654(e)(2): no addition if "the preceding taxable year was a taxable year of 12 months", "the individual did not have any liability for tax for the preceding taxable year" and was "a citizen or resident of the United States throughout" it.
+Says: with that answer the required amount is zero, whatever this year brings and whether or not a return was filed. It is also zero if last year's return, for a full year, shows no tax.
+Why: the same facts give a corporation full installments (`corpInstallment_edges`). A business that changes form changes sides here. -/
+theorem owner_zero_prior (c a w st : Int) (hc : 0 ≤ c) : (∀ p u, ownerAnnual.run [c, p, a, w, st, u, 1] = 0) ∧ ownerAnnual.run [c, 0, a, w, st, 1, 0] = 0 := by
+  refine ⟨fun p u => by rw [ownerAnnual_eval]; rfl, ?_⟩
   rw [ownerAnnual_eval, Int.zero_mul, show halfUp.run [c * 90000, 100000] = (c * 90000 + 100000 / 2) / 100000 from rfl, show halfUp.run [0, 100000] = 0 from rfl]
-  simp only [reduceIte]; split <;> omega
+  simp only [reduceIte]; split <;> (try split) <;> omega
+
+/-- **No return filed last year because nothing was owed: no estimated tax.**
+Law: IRC 6654(e)(2).
+Says: $5,000 of tax this year needs $4,500 in advance if last year's return is missing, and nothing if there was no tax for last year.
+Why: this rule once asked only about the return and gave $4,500 in both cases. -/
+theorem owner_not_filed : ownerAnnual.run [500000, 0, 0, 0, 0, 0, 1] = 0 ∧ ownerAnnual.run [500000, 0, 0, 0, 0, 0, 0] = 450000 := by decide +kernel
 
 /-- **One dollar of last year's income can raise the safe amount by a tenth.**
 Law: IRC 6654(d)(1)(C)(i): income that "exceeds $150,000".
 Says: with $50,000 of tax last year and $100,000 this year, the safe amount is $50,000 at an income of exactly $150,000 and $55,000 one cent above; the quarterly installments are $12,500 and $13,750.
 Why: shows the cliff and that the limit itself is still on the good side. -/
-theorem owner_cliff : ownerAnnual.run [10000000, 5000000, 15000000, 0, 1, 1] = 5000000 ∧ ownerAnnual.run [10000000, 5000000, 15000001, 0, 1, 1] = 5500000 ∧
-    ownerInstallment.run [10000000, 5000000, 15000000, 0, 1, 1] = 1250000 ∧ ownerInstallment.run [10000000, 5000000, 15000001, 0, 1, 1] = 1375000 := by decide +kernel
+theorem owner_cliff : ownerAnnual.run [10000000, 5000000, 15000000, 0, 1, 1, 0] = 5000000 ∧ ownerAnnual.run [10000000, 5000000, 15000001, 0, 1, 1, 0] = 5500000 ∧
+    ownerInstallment.run [10000000, 5000000, 15000000, 0, 1, 1, 0] = 1250000 ∧ ownerInstallment.run [10000000, 5000000, 15000001, 0, 1, 1, 0] = 1375000 := by decide +kernel
 
 /-! ## Theorems: interest -/
 
@@ -437,18 +480,79 @@ Law: IRC 6721(a)(1), (b), (d); Rev. Proc. 2025-32, sec. 4.57.
 Says: the total never exceeds $4,191,500 ($1,397,000 for a small business), never exceeds $340 per return, never falls when there are more bad returns, and is never higher for a small business. Below the caps it is exactly
 $340, $130 and $60 per return.
 Why: the overall cap in (a)(1) covers "all such failures during any calendar year", so it also limits returns corrected in time.
-Limits: covers returns to the government; run it again for the copies to payees (6722). The ruling prints "August 1, 2026" for returns due in 2027, which looks like a slip for 2027. -/
-theorem infoReturns_correct (a b c a' b' c' s : Int) (h : 0 ≤ a ∧ 0 ≤ b ∧ 0 ≤ c) (h' : a ≤ a' ∧ b ≤ b' ∧ c ≤ c') :
-    infoReturns.run [a, b, c, s] ≤ (if s = 1 then 139700000 else 419150000) ∧ infoReturns.run [a, b, c, s] ≤ 34000 * (a + b + c) ∧ infoReturns.run [a, b, c, s] ≤ infoReturns.run [a', b', c', s] ∧
-    infoReturns.run [a, b, c, 1] ≤ infoReturns.run [a, b, c, 0] ∧ (a ≤ 1000 → b ≤ 5000 → c ≤ 4000 → infoReturns.run [a, b, c, 1] = 34000 * a + 13000 * b + 6000 * c) := by
-  have e : ∀ a b c s, infoReturns.run [a, b, c, s] = min (if s = 1 then 139700000 else 419150000) (a * 34000 + min (if s = 1 then 69850000 else 209550000) (b * 13000) + min (if s = 1 then 24450000 else 69850000) (c * 6000)) := fun _ _ _ _ => rfl
+Limits: before the exception for a few small errors, see `infoReturns_correct`. Covers returns to the government; run it again for the copies to payees (6722). The ruling prints "August 1, 2026" for returns due in 2027, which looks like a slip for 2027. -/
+theorem infoCounted_correct (a b c a' b' c' s : Int) (h : 0 ≤ a ∧ 0 ≤ b ∧ 0 ≤ c) (h' : a ≤ a' ∧ b ≤ b' ∧ c ≤ c') :
+    infoCounted.run [a, b, c, s] ≤ (if s = 1 then 139700000 else 419150000) ∧ infoCounted.run [a, b, c, s] ≤ 34000 * (a + b + c) ∧ infoCounted.run [a, b, c, s] ≤ infoCounted.run [a', b', c', s] ∧
+    infoCounted.run [a, b, c, 1] ≤ infoCounted.run [a, b, c, 0] ∧ (a ≤ 1000 → b ≤ 5000 → c ≤ 4000 → infoCounted.run [a, b, c, 1] = 34000 * a + 13000 * b + 6000 * c) := by
+  have e : ∀ a b c s, infoCounted.run [a, b, c, s] = min (if s = 1 then 139700000 else 419150000) (a * 34000 + min (if s = 1 then 69850000 else 209550000) (b * 13000) + min (if s = 1 then 24450000 else 69850000) (c * 6000)) := fun _ _ _ _ => rfl
   simp only [e, reduceIte, show ¬ ((0:Int) = 1) by decide]; omega
+
+/-- Two capped sums: of all ways to forgive x and y items, one of the two extreme orders is best. (p1, q1) forgives as many of the first kind as possible, (p2, q2) as many of the second. -/
+theorem two_orders (A E b c x y p1 q1 p2 q2 : Int) (h1 : x ≤ p1) (h2 : y ≤ q2) (h3 : x + y ≤ p1 + q1) (h4 : p1 + q1 = p2 + q2) (h5 : p2 ≤ p1) :
+    min (min A ((b - p1) * 13000) + min E ((c - q1) * 6000)) (min A ((b - p2) * 13000) + min E ((c - q2) * 6000)) ≤ min A ((b - x) * 13000) + min E ((c - y) * 6000) := by
+  have step : ∃ x' y', p2 ≤ x' ∧ x' ≤ p1 ∧ x' + y' = p1 + q1 ∧ x ≤ x' ∧ y ≤ y' := ⟨max x p2, p1 + q1 - max x p2, by omega, by omega, by omega, by omega, by omega⟩
+  obtain ⟨x', y', g1, g2, g3, g4, g5⟩ := step
+  have mono : min A ((b - x') * 13000) + min E ((c - y') * 6000) ≤ min A ((b - x) * 13000) + min E ((c - y) * 6000) := by omega
+  refine Int.le_trans ?_ mono
+  by_cases hA : A ≤ (b - x') * 13000
+  · refine Int.le_trans (Int.min_le_right _ _) ?_
+    rw [Int.min_eq_left hA]; omega
+  · refine Int.le_trans (Int.min_le_left _ _) ?_
+    rw [Int.min_eq_right (a := A) (b := (b - x') * 13000) (by omega)]; omega
+
+/-- How many corrected returns are free, IRC 6721(c)(2). -/
+def infoAllowance (total : Int) : Int := max 10 (total * 500 / 100000)
+
+/-- **Small errors: up to ten returns, or half a percent, are free, and the rule picks the ones that save the most.**
+Law: IRC 6721(c)(1), (2), 6722(c)(1), (2); 26 CFR 301.6721-1(d)(2): if there are more than the allowed number, the exception "applies to those returns that will afford the filer the greatest reduction in penalty."
+Says: let x of the returns fixed by August 1 and y of those fixed within 30 days be free, each at most the number that was on time and only had wrong content, and together at most the greater of 10 and half a percent of all returns. The
+rule's amount is the penalty for some such choice, and no such choice gives less.
+Why: this is the regulation's own wording. Because each price group has a cap, taking the $130 returns first is not always best; the rule compares both orders and the proof shows that nothing in between is better.
+Limits: returns that stay wrong after August 1 are never free. -/
+theorem infoReturns_correct (a b c s e f n : Int) (h : 0 ≤ a ∧ 0 ≤ b ∧ 0 ≤ c) (he : 0 ≤ e ∧ 0 ≤ f) :
+    (∃ x y, 0 ≤ x ∧ x ≤ min e b ∧ 0 ≤ y ∧ y ≤ min f c ∧ x + y ≤ infoAllowance n ∧ infoReturns.run [a, b, c, s, e, f, n] = infoCounted.run [a, b - x, c - y, s]) ∧
+    (∀ x y, 0 ≤ x → x ≤ min e b → 0 ≤ y → y ≤ min f c → x + y ≤ infoAllowance n → infoReturns.run [a, b, c, s, e, f, n] ≤ infoCounted.run [a, b - x, c - y, s]) := by
+  have hn : 10 ≤ infoAllowance n := by unfold infoAllowance; omega
+  have r : infoReturns.run [a, b, c, s, e, f, n] = min
+      (infoCounted.run [a, max 0 (b - min (min e b) (infoAllowance n)), max 0 (c - min (min f c) (max 0 (infoAllowance n - min (min e b) (infoAllowance n)))), s])
+      (infoCounted.run [a, max 0 (b - min (min e b) (max 0 (infoAllowance n - min (min f c) (infoAllowance n)))), max 0 (c - min (min f c) (infoAllowance n)), s]) := rfl
+  generalize infoAllowance n = k at *
+  have h1 : 0 ≤ min e b ∧ min e b ≤ b := by omega
+  have h2 : 0 ≤ min f c ∧ min f c ≤ c := by omega
+  generalize min e b = p at *
+  generalize min f c = q at *
+  rw [show max 0 (b - min p k) = b - min p k by omega, show max 0 (c - min q (max 0 (k - min p k))) = c - min q (max 0 (k - min p k)) by omega,
+    show max 0 (b - min p (max 0 (k - min q k))) = b - min p (max 0 (k - min q k)) by omega, show max 0 (c - min q k) = c - min q k by omega] at r
+  constructor
+  · rcases Int.le_total (infoCounted.run [a, b - min p k, c - min q (max 0 (k - min p k)), s]) (infoCounted.run [a, b - min p (max 0 (k - min q k)), c - min q k, s]) with g | g
+    · exact ⟨min p k, min q (max 0 (k - min p k)), by omega, by omega, by omega, by omega, by omega, by rw [r]; exact Int.min_eq_left g⟩
+    · exact ⟨min p (max 0 (k - min q k)), min q k, by omega, by omega, by omega, by omega, by omega, by rw [r]; exact Int.min_eq_right g⟩
+  · intro x y hx hx' hy hy' hxy
+    have ev : ∀ b c, infoCounted.run [a, b, c, s] = min (if s = 1 then 139700000 else 419150000) (a * 34000 + min (if s = 1 then 69850000 else 209550000) (b * 13000) + min (if s = 1 then 24450000 else 69850000) (c * 6000)) := fun _ _ => rfl
+    rw [r, ev, ev, ev]
+    generalize (if s = 1 then (69850000 : Int) else 209550000) = A
+    generalize (if s = 1 then (24450000 : Int) else 69850000) = E
+    generalize (if s = 1 then (139700000 : Int) else 419150000) = T
+    have key := two_orders A E b c x y (min p k) (min q (max 0 (k - min p k))) (min p (max 0 (k - min q k))) (min q k) (by omega) (by omega) (by omega) (by omega) (by omega)
+    simp only [Int.add_assoc]
+    generalize min A ((b - min p k) * 13000) + min E ((c - min q (max 0 (k - min p k))) * 6000) = u1 at *
+    generalize min A ((b - min p (max 0 (k - min q k))) * 13000) + min E ((c - min q k) * 6000) = u2 at *
+    generalize min A ((b - x) * 13000) + min E ((c - y) * 6000) = u3 at *
+    clear ev r h1 h2 hx hx' hy hy' hxy hn
+    omega
+
+/-- **Eleven small errors: ten are free.**
+Law: IRC 6721(c).
+Says: one return filed on time and corrected in July costs nothing. Of eleven such returns one costs $130. A business with 10,000 returns that corrects 70 in July pays for 20 of them (50 are half a percent), $2,600. A late return is never free.
+Why: this rule once charged $130 for the first case. The third case has the facts of Example 1 of 26 CFR 301.6721-1(d)(3), at the amount for 2027. -/
+theorem infoReturns_small_errors : infoReturns.run [0, 1, 0, 1, 1, 0, 1] = 0 ∧ infoReturns.run [0, 11, 0, 1, 11, 0, 100] = 13000 ∧
+    infoReturns.run [0, 70, 0, 0, 70, 0, 10000] = 260000 ∧ infoReturns.run [0, 1, 0, 1, 0, 0, 1] = 13000 := by decide +kernel
 
 /-- **Counterexample: correcting a return sooner can raise the total penalty.**
 Law: IRC 6721(b)(1)(B), (b)(2)(B): each correction period has its own cap.
 Says: 17,000 returns all corrected by August 1 cost $2,095,500, the cap. If one of them had been corrected within 30 days, the total would be $2,095,560.
 Why: "earlier is never worse" is false once a cap is reached, because the early return moves to a period whose cap still has room. The effect is $60 per return and matters only to very large filers. -/
-theorem infoReturns_sooner_costs_more : infoReturns.run [0, 17000, 0, 0] = 209550000 ∧ infoReturns.run [0, 16999, 1, 0] = 209556000 := by decide +kernel
+theorem infoReturns_sooner_costs_more : infoReturns.run [0, 17000, 0, 0, 0, 0, 17000] = 209550000 ∧ infoReturns.run [0, 16999, 1, 0, 0, 0, 17000] = 209556000 := by decide +kernel
 
 /-- **Ignoring a return on purpose: 10% of the amount, at least $690.**
 Law: IRC 6721(e)(2)(A), 6722(e)(2)(A); Rev. Proc. 2025-32, sec. 4.57(3).
@@ -459,11 +563,11 @@ theorem infoIntentional_correct (x : Int) : (∃ t, Nearest t (x * 10000) 100000
   exact ⟨⟨t, h1, h2⟩, fun h => by show max 69000 ((x * 10000 + 100000 / 2) / 100000) = 69000; omega, by decide +kernel⟩
 
 def penaltyRules : List Rule :=
-  [lateReturn, latePayment, corpInstallment, ownerAnnual, ownerInstallment, irsRate, estAddition, passThroughLate, infoReturns, infoIntentional.rule]
+  [lateReturn, latePayment, corpInstallment, ownerAnnual, ownerInstallment, irsRate, estAddition, passThroughLate, infoCounted, infoReturns, infoIntentional.rule]
 def penaltyParams : List Param :=
   [ftfRate, ftfMax, ftfLeast, ftpRate, ftpMax, ftpLevy, ftpPlan, estQuarter, estCorpLeast, estLarge, estCurrent, estPrior, estPriorHigh, estAgi, estAgiMfs, estLeast,
    irsQ1, irsQ2, irsQ3, irsQ4, irsQ5, estLastDay, addUnder, addLarge, addCorp, addCorpBig, daysInYear, partnerLate, sCorpLate, passLateMonths,
-   infoFull, infoFast, infoAug, capFull, capFast, capAug, capFullSmall, capFastSmall, capAugSmall, infoIntent, infoIntentRate]
+   infoFull, infoFast, infoAug, capFull, capFast, capAug, capFullSmall, capFastSmall, capAugSmall, infoFew, infoFewShare, infoIntent, infoIntentRate]
 
 example : penaltyRules.all (·.safe) = true := by decide +kernel
 

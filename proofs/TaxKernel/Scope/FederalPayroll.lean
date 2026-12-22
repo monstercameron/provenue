@@ -5,6 +5,10 @@ open TaxKernel
 
 /-! ### Social Security and Medicare on a paycheck -/
 
+/-- The wage base is announced each year; the rules hold the one of 2026. -/
+def wagesIn2026 : Condition :=
+  ⟨"The wages are paid in 2026. The limit of $184,500 holds for that year only", "Social Security Administration notice for 2026", "federal/pubs/fr-2025-19763-ssa-2026.raw.txt", "$184,500 for remuneration paid in 2026"⟩
+
 def coveredWork : Condition :=
   ircIf "The work is covered employment. It is not covered, for example, when a child under 18 works for a parent, or when another exception of section 3121(b) or a foreign social security agreement applies"
     "3121" "3121(b)" "(3) (A) service performed by a child under the age of 18 in the employ of his father or mother"
@@ -49,8 +53,8 @@ def selfEmployed : List Condition := [seCovered, seNoForeign, seNoFaith, seNoChu
 def selfEmployedYear : List Condition := seYear :: selfEmployed
 
 def federalPayroll : List (String × List Condition) :=
-  [("SocialSecurityEmployee", [coveredWork, coveredWages, collectableTips, predecessorWages]),
-   ("SocialSecurityEmployer", [coveredWork, coveredWages, predecessorWages]),
+  [("SocialSecurityEmployee", [wagesIn2026, coveredWork, coveredWages, collectableTips, predecessorWages]),
+   ("SocialSecurityEmployer", [wagesIn2026, coveredWork, coveredWages, predecessorWages]),
    ("MedicareEmployee", [coveredWork, coveredWages, collectableTips]),
    ("MedicareEmployer", [coveredWork, coveredWages]),
    ("AdditionalMedicareWithheld", [coveredWork, coveredWages, collectableTips, predecessorWages]),
