@@ -69,7 +69,7 @@ def main():
           "For **compound** rules a theorem can state something the formula does not show, such as an edge, a bound or an equality with another document.", "",
           "| Shape | Rules | with a theorem about this rule or at most two others | reached by outside cases | second specification from the law | none of the last two |", "|---|---:|---:|---:|---:|---:|"]
     md += [f"| {s} | {cell(count[s])} |" for s in order] + [f"| **All** | {cell(total)} |", "",
-           "The shape is read from the printed rule by a script (`tools/evidence.py`). \"Second specification\" means a program written from the law by an agent of another provider that saw neither the rule nor our research (`bench/hard20/`).", "",
+           "The shape is read from the printed rule by a script (`tools/evidence.py`). \"Second specification\" means a program written from the law by an agent of another provider that saw our list of inputs, but neither the rule nor our research (`bench/hard20/`).", "",
            "| Rule | Shape | Own theorems | Outside cases | Second specification |", "|---|---|---:|---:|---|"] + rows
     (ROOT / "research/EVIDENCE.md").write_text("\n".join(md) + "\n")
     print("\n".join(md[6:13]))

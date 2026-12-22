@@ -10,7 +10,7 @@ Not all proved rules are equally well supported. A theorem always gives three th
 | rate | 85 | 68 | 11 | 0 | 74 |
 | **All** | 391 | 318 | 59 | 20 | 312 |
 
-The shape is read from the printed rule by a script (`tools/evidence.py`). "Second specification" means a program written from the law by an agent of another provider that saw neither the rule nor our research (`bench/hard20/`).
+The shape is read from the printed rule by a script (`tools/evidence.py`). "Second specification" means a program written from the law by an agent of another provider that saw our list of inputs, but neither the rule nor our research (`bench/hard20/`).
 
 | Rule | Shape | Own theorems | Outside cases | Second specification |
 |---|---|---:|---:|---|

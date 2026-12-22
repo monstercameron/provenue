@@ -103,13 +103,20 @@ func (s *Site) misread() h.Node {
 		}
 		return n
 	}
-	const first, second = "research/theorem-checks/round-01.md", "research/theorem-checks/round-02.md"
-	wrong := number(first, `(\d+) of \d+ randomly drawn theorems force`) + number(second, `\*\*(\d+) false`)
-	drawn := number(first, `\d+ of (\d+) randomly drawn theorems force`) + number(second, `Reviewed (\d+) statements`)
+	const first = "research/theorem-checks/round-01.md"
+	wrong, drawn := number(first, `(\d+) of \d+ randomly drawn theorems force`), number(first, `\d+ of (\d+) randomly drawn theorems force`)
+	each := []string{strconv.Itoa(wrong)}
+	for _, p := range r.Glob("research/theorem-checks/round-*.md") {
+		if p == first {
+			continue
+		}
+		n := number(p, `\*\*(\d+) false`)
+		wrong, drawn, each = wrong+n, drawn+number(p, `Reviewed (?:the )?(\d+) statements`), append(each, strconv.Itoa(n))
+	}
 	return s.md("**At least %s of %s proved rules gave a wrong amount for some real case, without a warning.** Other AI agents had listed the facts in the law that matter for each rule, without seeing the rule. The comparison found the gaps.\n\n"+
-		"Then we drew theorems at random and tried to refute each one with a case from the statute. **%s of %s are false as statements about the law.** Example: one gives every company of a group the whole tax exemption that the group must share.\n\n"+
+		"Then we drew theorems at random and tried to refute each one with a case from the statute. **%s of %s are false as statements about the law** (round by round: %s). Example: one gives every company of a group the whole tax exemption that the group must share.\n\n"+
 		"The proofs of all these theorems are valid. A proof shows that the code does what was written down. In these cases, what was written down was not the law. Nearly always an exception or a condition was missing. The repairs are in progress.",
-		r.In(facts, `So at least (\d+) of`), r.In(facts, `So at least \d+ of (\d+) rules`), source.Count(wrong), source.Count(drawn))
+		r.In(facts, `So at least (\d+) of`), r.In(facts, `So at least \d+ of (\d+) rules`), source.Count(wrong), source.Count(drawn), strings.Join(each, ", "))
 }
 
 // sample tells what an outside reader of the law found.
@@ -117,10 +124,10 @@ func (s *Site) sample() h.Node {
 	r := s.Repo
 	r.Rests(source.Readme, "almost always because our rule or its description leaves out a condition")
 	r.Rests(source.Readme, "All of these rules have valid proofs.")
-	r.Rests(source.Readme, "The 20 rules are repaired; expect the same rate in the rules that nobody has read again.")
+	r.Rests(source.Readme, "The 20 rules were changed afterwards; what is still open is listed there.")
 	v := r.Sample()
 	return s.md("An outside reviewer, also an AI model, drew %s rules at random from those that nothing else had checked, and worked them by hand from the law. **%s were right. %s are wrong or misleading in some real case**, almost always because the rule or its description leaves out a condition. %s could not be settled.\n\n"+
-		"All of these rules have valid proofs. A theorem says nothing about a condition that nobody wrote down. These rules are repaired. Expect the same rate in the rules that nobody has read again.",
+		"All of these rules have valid proofs. A theorem says nothing about a condition that nobody wrote down. These rules were changed afterwards; the review lists what is still open. It says nothing about rules outside its sample.",
 		source.Count(v.Checked), source.Count(v.Right), source.Count(v.Wrong), capital(words(v.Unclear)))
 }
 
@@ -135,7 +142,7 @@ func (s *Site) updated() h.Node {
 	of := r.Find(source.LawChange, `the weaker model failed in \d+ of (\d+) counted runs`)
 	return s.md("Tax law changes every year. This is where proofs should pay off. We let %s pairs of AI agents bring the same functions up to a changed law, one with proofs and one with strong tests.\n\n"+
 		"- **The real new law**, mostly new numbers: every run got everything right.\n"+
-		"- **An invented act** that changes how taxes are computed: every run with strong tests got everything right. With proofs the stronger model did too, but the weaker one did not finish in %s of %s runs. Its rules were almost all right. It could not get the proofs through.\n\n"+
+		"- **An invented act** that changes how taxes are computed: every run with strong tests got everything right. With proofs the stronger model did too, but the weaker one did not finish in %s of %s runs. Its rules were almost all right: one run did not finish its proofs, the other was refused by an overflow check of ours that is too strict.\n\n"+
 		"So few pairs name no winner. They do show no sign of the benefit we had hoped for.", pairs, failed, of)
 }
 
@@ -144,7 +151,7 @@ func (s *Site) faultSummary() h.Node {
 	r := s.Repo
 	r.Rests(source.Mutation, "The rows do not compare proofs with tests.")
 	r.Rests(source.Readme, "On this measure proofs show no advantage over good tests.")
-	r.Rests(source.Mutation, "It misses none of the 410 and 459 faults")
+	r.Rests(source.Mutation, "It misses none of the faults in versions A and B that change an answer")
 	more := func(pattern string) string { return r.Find(source.Mutation, pattern) }
 	first, _ := r.FirstFaults()
 	latest, _ := r.Faults()

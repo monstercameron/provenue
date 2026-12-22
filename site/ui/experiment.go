@@ -25,7 +25,7 @@ func (s *Site) experiment() state {
 		r := s.Repo
 		r.Rests(source.LawChange, "A pilot of nine pairs names no winner.")
 		r.Rests(source.LawChange, "**No run on either side delivered a wrong function whose own checks passed.**")
-		return state{"no, in a small pilot", "No run on either side delivered a wrong function whose own checks passed, so the proofs prevented no mistake that strong tests let through.", found}
+		return state{"no, in a small pilot", "No run on either side delivered a wrong function whose own checks passed. We compared finished work and did not count mistakes that a check caught on the way.", found}
 	}
 	s.Repo.Rests(source.Design, "written before any run.")
 	if s.Repo.Section(source.Design, "Changes after the first run") != "None yet." {

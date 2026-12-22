@@ -1,4 +1,4 @@
-.PHONY: proofs generate lawcheck notes test compare portal demo freelancer site verify
+.PHONY: proofs generate committed lawcheck notes test compare portal demo freelancer site verify
 LAKE = cd proofs && lake
 proofs:            ## check every proof
 	$(LAKE) build
@@ -15,6 +15,8 @@ audit: proofs      ## fail on sorry, axioms or native_decide
 test:              ## Go tests, including the printer check
 	go vet ./...
 	go test ./...
+committed:         ## the committed kernel is exactly what the proofs print (run after generate)
+	git diff --exit-code -- kernel
 notes: generate     ## write proofs/PROOF_NOTES.md and fail if a rule or theorem is unexplained
 	python3 tools/proofnotes.py
 	python3 tools/coverage.py

@@ -992,3 +992,44 @@ Round 4 (`research/theorem-checks/round-04.md`): 2 false, 1 scope, 2 text, 2 emp
 - `no_estimate_added_up` is true of the faulty plan that it was written against. Our notes named it as the protection. The real protection is another definition, `periodsOk`, which was never stated as a theorem for all plans.
 
 The rounds before had 8, 6 and 8 false ones. This one was done by a smaller model. Before we read the drop as progress, a model of another provider judges the 18 theorems that held again, together with 25 new ones.
+
+### 095 · 2026-12-22 14:03:30 · RESULT · Repair E merged; review 007: most of our conditions cannot be answered by the person we ask
+
+**Repair E** (findings of theorem rounds 3 and 4 in the Florida, Miami-Dade and excise files) is merged. The whole chain passes: 391 rules, 1,844 constants, 679 conditions on rules and 38 questions, 3,360 theorems audited. Amounts that are different now for the same facts:
+
+- a Florida property bill due on Saturday, March 31, 2029 and paid on Monday, April 2: $0 interest instead of $30;
+- 100 fishing rods at $90.04: $900.40 instead of $900.00;
+- two cardroom admissions at 70 cents: 21 cents instead of 22, under a reading that is now in the list of open readings;
+- a flight segment of December 2026 paid in January 2027: $12.80 instead of $13.00.
+
+**Review 007** (`research/reviews/007-repairs-and-claims.md`): 9 findings, 9 accepted, 0 rejected. It drew 25 of our 742 repair entries at random.
+
+- **Most of the drawn conditions fail.** They ask the business owner for a legal conclusion ("qualifying", "exempt"), or tell them to check something, so that a person who checked and found an exception answers yes. The rental car rule shuts out an ordinary rental, because three alternatives were listed as if all had to be true. An hour ago we counted these entries as repaired. They were written from a list, quickly, and nobody had tried to answer them.
+- **A check that compared nothing reported success.** One of the 20 rules written a second time had got new inputs. All 100,000 points were refused, the script printed zero differences and stopped with success, and the evidence table still said "agrees". Now 100,000 points are compared, without a difference, and a rule with nothing compared is an error.
+- A reversed condition with a true quote passes `make verify`. No script can see that.
+- Several public sentences said more than the data, in both directions. For example, the failures in the law-change experiment were not both "could not get the proofs through": one was our own check, which is too strict.
+
+Repair F starts: branches for conditions, every condition of the finished files read again with four tests, cases from the law for 60 rules, and an API that gives no tax without the answers.
+
+### 096 · 2026-12-22 14:03:46 · RESULT · Third hidden set of 240 people is finished before freelancer version 3
+
+180 out of scope, 60 in scope; 120 with insurance premiums, 80 with a SEP. The files stay out of the repository until version 3 is delivered; the lead has not read them. SHA-256 now:
+
+```
+a415761541ea73f62c894c5419f2a3c00615b2c6ecc331f3dfb491e8b660816e  people.json
+148e36f0ba813d2fb3add967eaee68405c21809a482da335fe5b63b906bc9d9c  check.md
+```
+
+### 097 · 2026-12-22 14:04:33 · RESULT · Second part of the law-change experiment: proofs miss one planted update mistake that both test suites catch
+
+166 mistakes were listed and frozen (SHA-256 df3b30a2...) before any was planted, then each was put into one finished program with proofs and two with strong tests, in up to three ways: 1,488 runs, 42 of them left out because the listed edit was incomplete (raw results are kept). Numbers for the cases that could be run in all three programs:
+
+| | Cases | Proofs | Tests A | Tests B |
+|---|---:|---:|---:|---:|
+| mistake in the code only | 166 | 166 | 166 | 166 |
+| repeated in theorem or expected value, right quote kept | 158 | 158 | 158 | 158 |
+| repeated, with a real quote that fits the wrong number | 156 | 155 | 156 | 156 |
+
+The one that the proofs accept is the Social Security wage base of 2026 with a true quote from the notice of 2026. Both test suites hold a payroll example published for 2027 and fail. Three more mistakes passed the proofs in cases that could not be run with the tests (Medicare rate 0.9% for 1.45%; the two supplemental withholding rates exchanged).
+
+**What we learn.** A proof and a quote made by the same person do not protect from that person's misreading; we had hoped that the quote would. An official worked example does. Two consequences for the process: the quote check should compare the year of the document with the year of the rule, and every rule that has an official worked example should state it as a theorem. Both are open.
