@@ -24,10 +24,12 @@ func SelfEmploymentTax(netProfit, ssWages int64) int64
 
 func CorporateIncomeTax(taxableIncome int64) int64       // -1,000,000,000,000..1,000,000,000,000; a loss gives 0
 func IndividualIncomeTax(taxableIncome, status int64) int64 // rate schedules, ordinary income only; money; status 0 single, 1 joint or surviving spouse, 2 head of household, 3 married filing separately
+// The employer is a large employer exactly when fullTimeEmployees is 50 or more. There are no part-time employees. At least one employee got a premium tax credit.
 func ACAPaymentA(fullTimeEmployees int64) int64          // section 4980H(a), one month, one employer with no related companies that offers no coverage; 0..100,000
 
 func FloridaSalesTax(price int64) int64                  // state tax plus Miami-Dade surtax on one item of tangible personal property sold in Miami-Dade; money
 func FloridaCorporateTax(adjustedIncome, fractionMillionths int64) int64 // income may be negative, down to -1,000,000,000,000; fraction 0..1,000,000 multiplies the income before the exemption is subtracted
+// As the return form does it: each of the three factors is rounded to millionths, then multiplied by its weight and rounded to millionths again, then the three are added (half up each time; weights of 2/3 and 1/3 are exact).
 func FloridaApportionment(salesFl, salesAll, propertyFl, propertyAll, payrollFl, payrollAll int64) int64 // millionths, nearest; money; each Florida amount is at most its total
 func FloridaReemployment(wages, ytd, rate int64) int64   // rate per 100,000 of wages (2.7% is 2700), 100..6400; wages 0..10,000,000,000
 func FloridaNoteStampTax(debt int64) int64               // unsecured note; money

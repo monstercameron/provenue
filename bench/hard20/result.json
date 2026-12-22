@@ -1,0 +1,22 @@
+{
+ "FloridaApportionmentFraction": "agrees",
+ "SmallEmployerHealthCredit": "agrees",
+ "BaseErosionTax": "agrees up to one cent of rounding",
+ "BeerTax": "agrees",
+ "IndividualIncomeTaxWithGains": "agrees",
+ "MiamiDadeLocalCommunicationsTax": "agrees",
+ "FloridaFuelTax": "agrees",
+ "WineProducerCredit": "agrees once it rounds the gallons as the statute says",
+ "FloridaPropertyInstallment": "agrees",
+ "GasGuzzlerTax": "agrees",
+ "FederalIncomeTaxWithheldWholeDollars": "agrees",
+ "IndividualAlternativeMinimumTax": "agrees; our input label was ambiguous and is fixed",
+ "LateReturnPenalty": "agrees",
+ "MisclassifiedWorkerTax": "agrees",
+ "FloridaAsphaltTax": "agrees",
+ "FloridaBeverageTax": "agrees",
+ "FloridaPropertyDelinquencyInterest": "agrees",
+ "BalHarbourResortTaxLatePenalty": "agrees up to one cent of rounding",
+ "MiamiDadeUtilityTaxFuelOil": "agrees",
+ "PropertyTaxCounty2025": "agrees for the same levies; the task text was ambiguous"
+}

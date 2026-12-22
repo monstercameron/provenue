@@ -44,7 +44,36 @@
   "a new tier or bracket",
   "a changed base (only part of the amount counts, or something new counts)"
  ],
+ "draws": 10,
  "schedule": [
+  {
+   "pair": 4,
+   "task": "real",
+   "model": "weak",
+   "version": "a",
+   "first": "P"
+  },
+  {
+   "pair": 6,
+   "task": "act",
+   "model": "strong",
+   "version": "b",
+   "first": "P"
+  },
+  {
+   "pair": 2,
+   "task": "real",
+   "model": "strong",
+   "version": "a",
+   "first": "S"
+  },
+  {
+   "pair": 1,
+   "task": "real",
+   "model": "strong",
+   "version": "b",
+   "first": "P"
+  },
   {
    "pair": 3,
    "task": "real",
@@ -53,59 +82,31 @@
    "first": "S"
   },
   {
+   "pair": 8,
+   "task": "act",
+   "model": "weak",
+   "version": "a",
+   "first": "S"
+  },
+  {
    "pair": 7,
    "task": "act",
    "model": "weak",
-   "version": "b",
+   "version": "a",
    "first": "P"
   },
   {
    "pair": 9,
    "task": "act",
    "model": "weak",
-   "version": "a",
-   "first": "P"
+   "version": "b",
+   "first": "S"
   },
   {
    "pair": 5,
    "task": "real",
    "model": "weak",
    "version": "a",
-   "first": "S"
-  },
-  {
-   "pair": 1,
-   "task": "real",
-   "model": "strong",
-   "version": "a",
-   "first": "P"
-  },
-  {
-   "pair": 6,
-   "task": "act",
-   "model": "strong",
-   "version": "a",
-   "first": "S"
-  },
-  {
-   "pair": 4,
-   "task": "real",
-   "model": "weak",
-   "version": "b",
-   "first": "S"
-  },
-  {
-   "pair": 2,
-   "task": "real",
-   "model": "strong",
-   "version": "a",
-   "first": "P"
-  },
-  {
-   "pair": 8,
-   "task": "act",
-   "model": "weak",
-   "version": "b",
    "first": "P"
   }
  ]

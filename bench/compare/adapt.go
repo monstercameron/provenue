@@ -166,7 +166,7 @@ func (r *run) adapt() int64 {
 	case "policyengine-us", "tax-calculator":
 		return r.household()
 	case "sara":
-		return r.no("simplified statutes with the 2017 rate tables, not current law")
+		return r.no("simplified statutes with the unindexed 1993 brackets, not current law; 100 of the 131 are facts in plain English that nobody has turned into numbers")
 	case "lexifina-us-coverage":
 		return r.lexifina()
 	case "official-examples":
@@ -376,9 +376,7 @@ func (r *run) official() int64 {
 		if q == "additional_medicare_tax_base" { // the thresholds are fixed by statute and have not changed since 2013
 			r.expectScale = big.NewRat(9, 1000)
 		}
-		if r.opt("rrta_compensation_usd") != 0 {
-			return r.no("railroad retirement pay; " + noRule)
-		}
+		r.aside("rrta_compensation_usd") // railroad pay has its own threshold and is not added to wages; that is the point of examples 6 and 7
 		return r.call("AdditionalMedicareLiability", r.usd("medicare_wages_usd"), r.usd("self_employment_income_usd"), r.status())
 	case "additional_medicare_withholding_base":
 		r.expectScale = big.NewRat(9, 1000)
@@ -501,8 +499,16 @@ func (r *run) official() int64 {
 		return r.no(needsReading)
 	case starts("p463", "p587", "p541", "p15b", "p542", "p510-bonus", "p334", "p225", "fl-cit"), q == "fica_taxable_sick_pay", q == "grossed_up_wages":
 		return r.no(notATax)
-	case q == "golden_parachute_excise_tax", q == "fuel_excise_tax_claim", q == "utility_gross_receipts_tax", q == "oil_severance_tax", strings.HasPrefix(q, "wage_base"), q == "social_security_wage_base":
-		return r.no(noRule)
+	case q == "golden_parachute_excise_tax": // paid at once, so its present value is the amount itself; the example names no pay for services
+		return r.call("GoldenParachuteTax", r.usd("payment_usd"), r.usd("payment_usd"), r.usd("base_amount_usd"), 0, 0)
+	case q == "oil_severance_tax":
+		return r.call("FloridaTieredOilTax", r.scaled("barrels", 100), r.usd("value_per_barrel_usd"))
+	case q == "fuel_excise_tax_claim":
+		return r.no("a refund claim; the kernel has the tax on this fuel and not the claim")
+	case q == "utility_gross_receipts_tax":
+		return r.no("a tax shown on the bill is itself part of the receipts; the rule takes the full receipts, which the example does not state")
+	case strings.HasPrefix(q, "wage_base"), q == "social_security_wage_base":
+		return r.no("how the agency derives a yearly amount; the kernel takes the published amount")
 	}
 	return r.no(intermediate)
 }

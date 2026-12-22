@@ -110,7 +110,7 @@ def individualAmt : Rule :=
   { fn := "IndividualAlternativeMinimumTax", title := "Owner's alternative minimum tax", jur := "federal", cat := "income", records := ["fed-individual-amt"]
     cite := "IRC 55(a), (b)(1), (d); Rev. Proc. 2025-32, sec. 4.10"
     doc := "the alternative minimum tax of an individual with no long-term gain or qualified dividends: 26% and 28% of alternative minimum taxable income above the exemption, less the regular tax. With such gains the true tax can be lower, because section 55(b)(3) keeps their 0%, 15% and 20% rates."
-    inputs := [amt "minimumIncome" "Alternative minimum taxable income (Form 6251)", amt "regularTax" "Regular income tax after the foreign tax credit", amt "foreignCredit" "Alternative minimum tax foreign tax credit", statusInput]
+    inputs := [amt "minimumIncome" "Alternative minimum taxable income before the amount that married persons filing separately must add; that is added here (Form 6251, line 4, already contains it)", amt "regularTax" "Regular income tax after the foreign tax credit", amt "foreignCredit" "Alternative minimum tax foreign tax credit", statusInput]
     body :=
       .letE "excess" (amtExcess.app [v 0, v 3]) <|
       .letE "highFrom" (.ifEq (v 3) 3 (amtHighMfs * 2) (amtHighOther * 2)) <|

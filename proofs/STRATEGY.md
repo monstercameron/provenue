@@ -12,28 +12,28 @@ therefore has two halves, and they need different kinds of checking.
 | Does the Go code compute the formal rule, for every accepted input? | Lean, by proof | An error in Lean's kernel, in our model of Go arithmetic, in the printer or in the Go compiler |
 | Is the formal rule the law? | People, helped by checks | A misread statute, a wrong number, a missing exception, an outdated source |
 
-The first half is closed as far as mathematics can close it. For the second half we use five aids: every number carries a verbatim quote that a script compares with the archived law; every theorem names the
-passage it formalises; properties that the law must have are proved, so that a misreading is likely to break one; separately published government documents are proved to agree with each other; and results are
-compared with outside calculations collected by someone who could not see our code.
+For the first half, Lean proves equality between two meanings of a rule's *data*: exact arithmetic, and our model of Go's arithmetic. It does not reason about Go source text. The printer that writes the Go, the checked wrapper around each function and the compiler are trusted and tested.
+
+For the second half we use these aids. Each legal constant that the kernel exports carries a quote that a script finds in the archived law (spaces, quotation marks and soft hyphens are normalised first). Theorems name the passage they formalise. Some properties that we expect of the law are proved, which can expose a misreading. Some separately published government documents are proved to agree with each other. Some results are
+compared with outside calculations, collected by an agent that reports not having read our code, and twenty of the hardest rules with programs written by an agent of another provider ([bench/hard20](../bench/hard20/README.md)).
 
 ## Why these properties
 
-We did not try to prove as many things as possible. Each headline theorem belongs to one of six kinds, chosen by asking what a business loses money over.
+The headline theorems are of six kinds. We chose them by asking what a business loses money over; we did not measure how often each kind of error happens.
 
 1. **Meaning.** The result is the statutory formula in exact fractions, rounded the way the law says. "To the nearest cent" is written as `Nearest t n d`: twice the amount lies within one unit of twice the
-   result, with halves going up. Only one whole number satisfies that (`Nearest.unique`), so such a theorem fixes the tax completely. Where possible the formula in the theorem is written differently from the
+   result, with halves going up. Only one whole number satisfies that (`Nearest.unique`), so such a theorem fixes the result for the stated fraction. Whether that fraction, and that moment of rounding, are the law's is a matter of reading. Where possible the formula in the theorem is written differently from the
    program. The withholding tables, for example, are programmed as the IRS prints them (base amount plus a rate on the excess) and proved equal to a sum of slices taxed at their own rates, which is how
    Congress wrote them.
-2. **Edges.** Most tax errors sit at thresholds: "over" versus "not over", a cap applied before or after a rate, an exemption used twice. For each threshold a theorem says what happens on it and next to it.
-3. **Sanity.** A tax is not negative, does not exceed its base, and does not fall when the base grows. The published research on testing tax software (metamorphic testing) uses exactly these relations because
-   nobody has a list of right answers. Testing tries some inputs; here they hold for all. When a property turned out to be false, the counterexample is proved instead, because it is a fact about the law or
-   about an official table.
-4. **Conservation.** Money is neither lost nor created: take-home pay plus withholding equals wages, state part plus county part equals the tax collected, taxable amount plus tax equals the cash in the till.
+2. **Edges.** Thresholds are easy to get wrong: "over" versus "not over", a cap applied before or after a rate, an exemption used twice. For many thresholds a theorem says what happens on it and next to it. We have no list that shows all are covered.
+3. **Sanity.** For many rules: the tax is not negative, does not exceed its base, or does not fall when the base grows. Published research on testing tax software (metamorphic testing) uses relations of this sort, because
+   nobody has a list of right answers. Testing tries some inputs; a theorem holds for all that meet its conditions. When a property turned out to be false, the counterexample is proved instead, because it shows something about our reading of the law, or about an official table: withholding for single filers with the Step 2 box, for example, falls slightly at one point of the printed table.
+4. **Conservation.** Parts add up to the whole: take-home pay plus withholding equals wages (when withholding is not larger than the wages), state part plus county part equals the tax collected, taxable amount plus tax equals the cash in the till.
    This is what bookkeeping reconciles.
-5. **Agreement over time and between parts.** Payroll taxes are yearly but collected per paycheck. The year-long theorems show that any sequence of paychecks adds up to the annual tax within half a cent per
+5. **Agreement over time and between parts.** Payroll taxes are yearly but collected per paycheck. For Social Security and Additional Medicare withholding, year-long theorems show that any sequence of paychecks from one employer adds up to the annual amount within half a cent per
    paycheck.
-6. **Agreement between documents.** Two official publications that describe the same tax must give the same number. The strongest example: a year of withholding under IRS Publication 15-T equals the income tax
-   under Revenue Procedure 2025-32. A typing error in any of about 50 numbers would break that proof.
+6. **Agreement between documents.** Two official publications that describe the same tax must give the same number. The strongest example: the annual tables behind withholding in IRS Publication 15-T, for the standard case of one job, equal the income tax
+   schedules of Revenue Procedure 2025-32 after the standard deduction, before any rounding. The statement writes the deductions as plain numbers, so it does not check every constant that the withholding rule uses.
 
 And one property holds for every rule at once: **the Go code neither overflows, nor divides by zero, nor differs from the mathematics**, for every input in its declared range (`go_computes_spec`).
 
@@ -41,23 +41,25 @@ And one property holds for every rule at once: **the Go code neither overflows, 
 
 A rule is not Go code with a proof next to it. It is a piece of data in a small language defined in Lean (`Lang.lean`). That language has two meanings, both defined in Lean: exact integer arithmetic, and
 arithmetic as Go performs it (64-bit numbers that wrap around, division that drops the remainder and crashes on zero). One theorem, `range_sound`, shows that whenever a simple interval check succeeds the two
-meanings agree. The check is run by Lean's kernel for every rule. The tax theorems are proved about the exact meaning and therefore hold for the Go meaning.
+meanings agree. The check is run by Lean's kernel for every rule. The tax theorems are proved about the exact meaning and therefore hold for the modelled Go meaning.
 
-The same data is then printed as Go. The printer is not proved. Instead a test parses the printed Go with Go's own parser and compares the result with the rule, node by node, and also replays thousands of
-values computed inside Lean.
+The same data is then printed as Go. The printer is not proved. A test parses the printed Go with Go's own parser and compares the calculation and the range checks with the rule, node by node, and also replays about 100,000
+values computed inside Lean. The test does not look at everything: error texts, for example, are not compared.
 
 ## Rounding
 
 The law often does not say how to round. Where it does, the theorem uses its words (Florida sales tax: "carried to the third decimal place", up "when the third decimal is greater than four"; proved equal to
-ordinary half-up rounding of the exact amount). Where it is silent, the kernel uses the general federal rule of 26 U.S.C. 6313 (half a cent or more becomes a cent), and the note says so. All rules round once, at the end, unless
-an official table or example shows otherwise.
+ordinary half-up rounding of the exact amount). Where it is silent, this project rounds half a cent up, once, at the end. That is **our convention**. It follows 26 U.S.C. 6313, which binds only federal internal revenue payments and not state or county taxes. Some rules round more than once: where a form or table does so
+(the Florida apportionment form), and in places by our assumption (each levy on a property tax bill, each part of a local penalty). The note of the rule says which.
 
 ## What is trusted
 
 - Lean 4's kernel and its three standard axioms. `sorry`, extra axioms and `native_decide` are rejected by `make verify`.
 - The model of Go's integer arithmetic (about 60 lines in `Lang.lean`, taken from the Go specification).
-- The printer, apart from the parse-back test, and the Go compiler.
-- The reading of the law. This is the largest item by far.
+- The printer and the generated wrappers and registry, apart from what the tests check, and the Go compiler.
+- The conversion of official PDF and HTML documents to text.
+- The code around the kernel (`tax/`, `server/`, `web/`): what people type in and what the labels say.
+- The reading of the law. The errors we found after a proof was complete were here or in the code around the kernel.
 
 ## What is not covered
 

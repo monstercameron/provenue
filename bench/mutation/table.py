@@ -6,15 +6,18 @@ load = lambda n: json.loads((HERE / n).read_text())
 lean, a, b, consts = load("lean.json"), load("teama.json"), load("teamb.json"), load("constants.json")
 OPS = ["wrong constant", "wrong variable", "plus/minus", "min/max", "boundary by one", "branches swapped", "wrong rounding", "number off by one", "legal constant changed"]
 md = ["<!-- Written by bench/mutation/table.py. Do not edit. -->", "# Planted faults", "",
-      "One small fault at a time is put into the code; then the checks run. A fault is **real** if it changes at least one answer on many probe inputs. A real fault that no check "
-      "rejects is **missed**.", "", "| Code | Faults planted | Not compiled | Change no answer seen | Real | Caught | Missed | Missed, share |", "|---|---:|---:|---:|---:|---:|---:|---:|"]
+      "One small fault at a time is put into the code; then the checks run. A fault is **visible** if it changes at least one answer on our probe inputs (600 per Lean rule, 100,000 per Go function). A visible fault that no check "
+      "rejects is **missed**.", "",
+      "**The rows do not compare proofs with tests.** The Lean faults are a sample from the whole library, the Go faults are all we could generate for 18 functions, and the kinds of fault differ. The Go tests took about four minutes to write, the proofs far longer. "
+      "After the first run ([`lean-first-run.json`](lean-first-run.json)) we added theorems for faults that had been missed, so a later run of the same faults checks those repairs and is not a new measurement.", "",
+      "| Code | Faults planted | Not compiled | No difference seen: accepted | No difference seen: rejected | Visible | Caught | Missed | Missed, share |", "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
 
 
 def split(ms, caught):
     c = collections.Counter()
     for m in ms:
         if m["outcome"] in ("invalid",): c["invalid"] += 1
-        elif not m["changed"]: c["harmless"] += 1
+        elif not m["changed"]: c["rejected" if m["outcome"] in caught else "harmless"] += 1
         else:
             c["real"] += 1
             c["caught" if m["outcome"] in caught else "missed"] += 1
@@ -23,39 +26,38 @@ def split(ms, caught):
 
 def row(name, ms, caught):
     c = split(ms, caught)
-    md.append(f"| {name} | {len(ms):,} | {c['invalid']} | {c['harmless']} | {c['real']:,} | {c['caught']:,} | {c['missed']} | {100 * c['missed'] / max(1, c['real']):.1f}% |")
+    md.append(f"| {name} | {len(ms):,} | {c['invalid']} | {c['harmless']} | {c['rejected']} | {c['real']:,} | {c['caught']:,} | {c['missed']} | {100 * c['missed'] / max(1, c['real']):.1f}% |")
 
 
-for m in a + b:  # a failing test shows a changed answer even if the probe inputs missed it
-    m["changed"] = m["changed"] or m["outcome"] == "tests"
 PROOF, TESTS = {"proof", "safety"}, {"tests", "timeout"}
 row("Proved rules: checked by their theorems", lean, PROOF)
 row("Conventional version A: checked by its tests", a, TESTS)
 row("Conventional version B: checked by its tests", b, TESTS)
 alarms = [m for m in lean if m["outcome"] == "proof" and not m["changed"]]
 shaky = [m for m in lean if m["outcome"] in ("timeout", "killed")]
-md += ["", f"Of the faults in the proved rules, {sum(m['outcome'] == 'safety' for m in lean)} passed the theorems of their file but failed the overflow and range check. {len(alarms)} harmless changes were "
-       f"rejected as well: a false alarm costs work but hides nothing. {len(shaky)} checks gave no verdict (time or memory) and count as missed.", "",
-       "## By kind of fault (missed / real)", "", "| Fault | Proved rules | Version A | Version B |", "|---|---:|---:|---:|"]
+md += ["", f"Of the faults in the proved rules, {sum(m['outcome'] == 'safety' for m in lean)} passed the theorems of their file but failed the overflow and range check. {len(alarms)} changes were "
+       f"rejected although no probe showed a different answer. **Some of these are real faults that the probes missed**, others change nothing: we did not sort them. An example of the first kind raises the limit for a large employer from 50 to 51 "
+       f"employees, which matters only at an average of exactly 50. An example of the second lengthens a table by an entry that is never read. {len(shaky)} checks gave no verdict (time or memory) and count as missed.", "",
+       "## By kind of fault (missed / visible)", "", "| Fault | Proved rules | Version A | Version B |", "|---|---:|---:|---:|"]
 for op in OPS:
     cells = []
     for ms, caught in ((lean, PROOF), (a, TESTS), (b, TESTS)):
         c = split([m for m in ms if m["op"] == op], caught)
         cells.append(f"{c['missed']} / {c['real']}" if c["real"] else "–")
     md.append(f"| {op} | {' | '.join(cells)} |")
-md += ["", "## Wrong legal constants in the proved kernel", "", "Theorems speak about constants by name, so a wrong number is caught by `tools/lawcheck.py`, which compares each one with its quote in the archived law.", "",
+md += ["", "## Wrong legal constants in the proved kernel", "", "Many theorems use constants by name and cannot notice a wrong number. `tools/lawcheck.py` compares each number with its quote. Here one number at a time is changed in the exported list while **its quote stays the same**. This measures that comparison. It does not cover somebody who picks the wrong passage and quotes it correctly. \"Wrong row\" means the value of another constant with the same unit, possibly from another tax.", "",
        "| Fault | Planted | Caught | Missed |", "|---|---:|---:|---:|"]
 for op in ("off by one", "digits swapped", "wrong row"):
     ms = [m for m in consts if m["op"] == op]
     k = sum(m["caught"] for m in ms)
     md.append(f"| {op} | {len(ms):,} | {k:,} | {len(ms) - k} |")
-md += ["", "The missed ones quote a table line with several numbers, where the quote alone cannot say which column is meant.", "", "## By file", "", "| Lean file | Planted | Real | Missed |", "|---|---:|---:|---:|"]
+md += ["", "The missed ones quote a table line with several numbers, where the quote alone cannot say which column is meant.", "", "## By file", "", "| Lean file | Planted | Visible | Missed |", "|---|---:|---:|---:|"]
 for f in dict.fromkeys(m["file"] for m in lean):
     c = split([m for m in lean if m["file"] == f], PROOF)
     md.append(f"| {f.removeprefix('TaxKernel/')} | {sum(m['file'] == f for m in lean)} | {c['real']} | {c['missed']} |")
 bad = [m for m in lean if m["changed"] and m["outcome"] not in PROOF | {"invalid"}]
 if bad:
     md += ["", "## Missed faults in the proved rules", ""] + [f"- {m['file']}:{m['line']} `{m['rule']}`, {m['op']}: `{m['from']}` → `{m['to']}` ({m['outcome']}{'; ' + m['why'] if m.get('why') else ''})" for m in bad]
-md += ["", "Limits: the faults are small and of nine kinds; at most 120 per file were tried, chosen at random. The tests of the conventional versions are what an agent wrote in about four minutes "
-       "when asked for the usual tests; a team that aims for a high mutation score would do better.", ""]
+md += ["", "Limits: the faults are small and of nine kinds. In Lean at most 120 per file were tried, chosen at random; in Go all generated ones. Only the theorems of the changed file and the overflow check ran, not those of other files. The tests of the conventional versions are what an agent wrote in about four minutes "
+       "when asked for the usual tests.", ""]
 (HERE / "RESULTS.md").write_text("\n".join(md))

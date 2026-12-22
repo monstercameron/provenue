@@ -1,45 +1,47 @@
 <!-- Written by bench/mutation/table.py. Do not edit. -->
 # Planted faults
 
-One small fault at a time is put into the code; then the checks run. A fault is **real** if it changes at least one answer on many probe inputs. A real fault that no check rejects is **missed**.
+One small fault at a time is put into the code; then the checks run. A fault is **visible** if it changes at least one answer on our probe inputs (600 per Lean rule, 100,000 per Go function). A visible fault that no check rejects is **missed**.
 
-| Code | Faults planted | Not compiled | Change no answer seen | Real | Caught | Missed | Missed, share |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Proved rules: checked by their theorems | 1,472 | 82 | 67 | 1,323 | 1,306 | 17 | 1.3% |
-| Conventional version A: checked by its tests | 435 | 4 | 21 | 410 | 383 | 27 | 6.6% |
-| Conventional version B: checked by its tests | 481 | 5 | 20 | 456 | 420 | 36 | 7.9% |
+**The rows do not compare proofs with tests.** The Lean faults are a sample from the whole library, the Go faults are all we could generate for 18 functions, and the kinds of fault differ. The Go tests took about four minutes to write, the proofs far longer. After the first run ([`lean-first-run.json`](lean-first-run.json)) we added theorems for faults that had been missed, so a later run of the same faults checks those repairs and is not a new measurement.
 
-Of the faults in the proved rules, 0 passed the theorems of their file but failed the overflow and range check. 62 harmless changes were rejected as well: a false alarm costs work but hides nothing. 0 checks gave no verdict (time or memory) and count as missed.
+| Code | Faults planted | Not compiled | No difference seen: accepted | No difference seen: rejected | Visible | Caught | Missed | Missed, share |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Proved rules: checked by their theorems | 1,472 | 82 | 5 | 62 | 1,323 | 1,306 | 17 | 1.3% |
+| Conventional version A: checked by its tests | 435 | 4 | 21 | 4 | 406 | 379 | 27 | 6.7% |
+| Conventional version B: checked by its tests | 481 | 5 | 20 | 1 | 455 | 419 | 36 | 7.9% |
 
-## By kind of fault (missed / real)
+Of the faults in the proved rules, 0 passed the theorems of their file but failed the overflow and range check. 62 changes were rejected although no probe showed a different answer. **Some of these are real faults that the probes missed**, others change nothing: we did not sort them. An example of the first kind raises the limit for a large employer from 50 to 51 employees, which matters only at an average of exactly 50. An example of the second lengthens a table by an entry that is never read. 0 checks gave no verdict (time or memory) and count as missed.
+
+## By kind of fault (missed / visible)
 
 | Fault | Proved rules | Version A | Version B |
 |---|---:|---:|---:|
 | wrong constant | 16 / 190 | 0 / 5 | 0 / 21 |
-| wrong variable | 0 / 479 | 0 / 40 | 0 / 56 |
+| wrong variable | 0 / 479 | 0 / 39 | 0 / 56 |
 | plus/minus | 0 / 109 | 0 / 22 | 0 / 22 |
 | min/max | 0 / 110 | 0 / 8 | 0 / 13 |
-| boundary by one | 0 / 67 | 0 / 5 | 0 / 1 |
+| boundary by one | 0 / 67 | 0 / 4 | 0 / 1 |
 | branches swapped | 0 / 84 | 0 / 2 | 0 / 6 |
 | wrong rounding | 1 / 98 | 6 / 18 | 7 / 20 |
 | number off by one | 0 / 186 | 4 / 69 | 2 / 67 |
-| legal constant changed | – | 17 / 241 | 27 / 250 |
+| legal constant changed | – | 17 / 239 | 27 / 249 |
 
 ## Wrong legal constants in the proved kernel
 
-Theorems speak about constants by name, so a wrong number is caught by `tools/lawcheck.py`, which compares each one with its quote in the archived law.
+Many theorems use constants by name and cannot notice a wrong number. `tools/lawcheck.py` compares each number with its quote. Here one number at a time is changed in the exported list while **its quote stays the same**. This measures that comparison. It does not cover somebody who picks the wrong passage and quotes it correctly. "Wrong row" means the value of another constant with the same unit, possibly from another tax.
 
 | Fault | Planted | Caught | Missed |
 |---|---:|---:|---:|
-| off by one | 1,513 | 1,513 | 0 |
-| digits swapped | 1,139 | 1,139 | 0 |
-| wrong row | 1,513 | 1,487 | 26 |
+| off by one | 1,781 | 1,781 | 0 |
+| digits swapped | 1,334 | 1,334 | 0 |
+| wrong row | 1,781 | 1,760 | 21 |
 
 The missed ones quote a table line with several numbers, where the quote alone cannot say which column is meant.
 
 ## By file
 
-| Lean file | Planted | Real | Missed |
+| Lean file | Planted | Visible | Missed |
 |---|---:|---:|---:|
 | Federal/Alcohol.lean | 120 | 107 | 0 |
 | Federal/Business.lean | 120 | 102 | 0 |
@@ -81,4 +83,4 @@ The missed ones quote a table line with several numbers, where the quote alone c
 - TaxKernel/MiamiDade/Local.lean:481 `surfFraudRule`, wrong constant: `surfFraud` → `hotelFoodRate` (survived)
 - TaxKernel/MiamiDade/Local.lean:484 `balFraudRule`, wrong constant: `balFraud` → `surfLateSecond` (survived)
 
-Limits: the faults are small and of nine kinds; at most 120 per file were tried, chosen at random. The tests of the conventional versions are what an agent wrote in about four minutes when asked for the usual tests; a team that aims for a high mutation score would do better.
+Limits: the faults are small and of nine kinds. In Lean at most 120 per file were tried, chosen at random; in Go all generated ones. Only the theorems of the changed file and the overflow check ran, not those of other files. The tests of the conventional versions are what an agent wrote in about four minutes when asked for the usual tests.

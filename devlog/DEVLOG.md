@@ -531,3 +531,36 @@ New: `tools/evidence.py` writes `research/EVIDENCE.md`. It reads the shape of ea
 57 rules are reached by outside cases. For the other 306 nothing outside this project has checked the reading of the law. The README now says this next to the number of rules.
 Being done about it: second specifications of 20 hard rules by an agent of another provider, and a questionnaire for a tax professional with 20 rules drawn by a fixed recipe (`research/professional-review/`). If all 20 are right, the share of wrong rules is below about 14% with
 95% confidence; 59 rules without an error would be needed for 5%.
+
+### 050 · 2026-12-22 11:37:16 · FINDING · Twenty hard rules written a second time: no wrong calculation, one dangerous label
+
+A Codex agent (gpt-6.3-astra) wrote the 20 rules chosen by `bench/hard20/choose.py` from the law alone, in 6 min 54 s. Compared at 100,000 points per rule (`python3 bench/hard20/compare.py 100000`).
+
+- 15 rules: equal at every valid point. The first comparison also showed differences on impossible or excluded inputs (Florida sales above total sales, a plan for a tax of $100 or less, a return 60 days late by zero months, whole-dollar withholding with extra cents). These were left out **after** seeing them; `compare-first.txt` has the unfiltered output.
+- 2 rules differ by one cent of rounding that the law does not settle (base erosion tax, Bal Harbour penalty).
+- Wine credit: up to 5 cents, because the other program does not round gallons to tenths (26 U.S.C. 5041(d)). Ours does.
+- Property tax: the task text was ambiguous (county levies or all but schools). For the same levies the gap is at most 4 cents.
+- **Alternative minimum tax: a defect of ours.** The input was called "Alternative minimum taxable income (Form 6251)". Line 4 of that form already contains the addition for married persons filing separately, and our rule adds it again: up to $19,628 too much for somebody who copies line 4. The rule and its theorem are right for the input they mean. The label was wrong, and a theorem cannot see a label. Fixed in `Federal/Business.lean`.
+
+For each rule that differs, one changed reading removes every difference (checked by the script).
+
+### 051 · 2026-12-22 11:37:16 · PROBLEM · The lead confused units within minutes of writing a new caller
+
+Review 002 said that some skip reasons in the outside comparison were out of date. While adding the official oil severance example the lead passed 200 barrels to `FloridaTieredOilTax`, which takes hundredths of a barrel: 5.80 instead of 580.04. The rule was right and proved. The Go comment did not mention the unit; only the registry did.
+
+Changed: the printer writes every argument with its unit into the comment of each exported function. The type is still `int64` everywhere, so the compiler cannot help. This fits the pattern of the other errors that got through: they are at the edge of the proved part.
+
+Outside comparison now: 26,770 of 27,071 compared; 13,843 equal to the cent, 12,745 within the tolerance of the source, 13 derived from a printed tax base, 1 differs, 168 on which two outside programs contradict each other.
+
+### 052 · 2026-12-22 11:37:16 · DECISION · Review 002 answered: 41 points, 37 accepted, 4 in part, none rejected; design version 2
+
+Report and answers: `research/reviews/002-design-and-claims.md`. The strongest points:
+
+- Six runs per arm cannot decide anything. With equal arms the old rule would have declared proofs better in 19.4% of cases. Now a pilot of nine matched pairs without a winner.
+- The proved arm could have bypassed its proofs in the wrapper.
+- 62 rejected changes were called false alarms. At least three of them are real faults that our probes missed.
+- README and STRATEGY.md claimed more than was shown in about ten places.
+
+Order, versions and the subjects of the invented act were drawn by lot. The first draw was unbalanced and was replaced under a rule (`draw.py`, 10 draws).
+
+Rejected alternative: a separate project per participant so that they do not read AGENTS.md. The harness refuses it. All participants read AGENTS.md, which is listed as a weakness.

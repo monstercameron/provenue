@@ -1,0 +1,352 @@
+{
+ "FloridaApportionmentFraction": {
+  "points": 100000,
+  "refused": 0,
+  "outside": 86384,
+  "differ": 0,
+  "largest": 0,
+  "examples": []
+ },
+ "SmallEmployerHealthCredit": {
+  "points": 100000,
+  "refused": 0,
+  "outside": 0,
+  "differ": 0,
+  "largest": 0,
+  "examples": []
+ },
+ "BaseErosionTax": {
+  "points": 100000,
+  "refused": 0,
+  "outside": 0,
+  "differ": 230,
+  "largest": 1,
+  "examples": [
+   [
+    [
+     79,
+     4,
+     9,
+     4,
+     2,
+     0
+    ],
+    7,
+    8
+   ],
+   [
+    [
+     1002,
+     114,
+     50,
+     0,
+     2,
+     0
+    ],
+    39,
+    40
+   ],
+   [
+    [
+     498,
+     198,
+     399,
+     200,
+     7,
+     1
+    ],
+    52,
+    53
+   ],
+   [
+    [
+     5560,
+     103,
+     106,
+     6,
+     103,
+     0
+    ],
+    499,
+    498
+   ]
+  ]
+ },
+ "BeerTax": {
+  "points": 100000,
+  "refused": 0,
+  "outside": 0,
+  "differ": 0,
+  "largest": 0,
+  "examples": []
+ },
+ "IndividualIncomeTaxWithGains": {
+  "points": 100000,
+  "refused": 0,
+  "outside": 0,
+  "differ": 0,
+  "largest": 0,
+  "examples": []
+ },
+ "MiamiDadeLocalCommunicationsTax": {
+  "points": 100000,
+  "refused": 0,
+  "outside": 0,
+  "differ": 0,
+  "largest": 0,
+  "examples": []
+ },
+ "FloridaFuelTax": {
+  "points": 100000,
+  "refused": 0,
+  "outside": 0,
+  "differ": 0,
+  "largest": 0,
+  "examples": []
+ },
+ "WineProducerCredit": {
+  "points": 100000,
+  "refused": 0,
+  "outside": 0,
+  "differ": 38086,
+  "largest": 5,
+  "examples": [
+   [
+    [
+     1,
+     0
+    ],
+    0,
+    1
+   ],
+   [
+    [
+     1,
+     0
+    ],
+    0,
+    1
+   ],
+   [
+    [
+     1,
+     0
+    ],
+    0,
+    1
+   ],
+   [
+    [
+     1,
+     0
+    ],
+    0,
+    1
+   ]
+  ]
+ },
+ "FloridaPropertyInstallment": {
+  "points": 100000,
+  "refused": 0,
+  "outside": 59775,
+  "differ": 0,
+  "largest": 0,
+  "examples": []
+ },
+ "GasGuzzlerTax": {
+  "points": 100000,
+  "refused": 0,
+  "outside": 0,
+  "differ": 0,
+  "largest": 0,
+  "examples": []
+ },
+ "FederalIncomeTaxWithheldWholeDollars": {
+  "points": 100000,
+  "refused": 0,
+  "outside": 87004,
+  "differ": 0,
+  "largest": 0,
+  "examples": []
+ },
+ "IndividualAlternativeMinimumTax": {
+  "points": 100000,
+  "refused": 0,
+  "outside": 0,
+  "differ": 4100,
+  "largest": 1962800,
+  "examples": [
+   [
+    [
+     68735803,
+     5238,
+     55657,
+     3
+    ],
+    19600842,
+    18940630
+   ],
+   [
+    [
+     72243997,
+     999998,
+     140200,
+     3
+    ],
+    19994981,
+    18843621
+   ],
+   [
+    [
+     75037064,
+     1000002,
+     100,
+     3
+    ],
+    21308165,
+    19765776
+   ],
+   [
+    [
+     76518493,
+     140202,
+     10002,
+     3
+    ],
+    22780263,
+    21030474
+   ]
+  ]
+ },
+ "LateReturnPenalty": {
+  "points": 100000,
+  "refused": 0,
+  "outside": 3839,
+  "differ": 0,
+  "largest": 0,
+  "examples": []
+ },
+ "MisclassifiedWorkerTax": {
+  "points": 100000,
+  "refused": 0,
+  "outside": 0,
+  "differ": 0,
+  "largest": 0,
+  "examples": []
+ },
+ "FloridaAsphaltTax": {
+  "points": 100000,
+  "refused": 0,
+  "outside": 0,
+  "differ": 0,
+  "largest": 0,
+  "examples": []
+ },
+ "FloridaBeverageTax": {
+  "points": 100000,
+  "refused": 0,
+  "outside": 0,
+  "differ": 0,
+  "largest": 0,
+  "examples": []
+ },
+ "FloridaPropertyDelinquencyInterest": {
+  "points": 100000,
+  "refused": 0,
+  "outside": 0,
+  "differ": 0,
+  "largest": 0,
+  "examples": []
+ },
+ "BalHarbourResortTaxLatePenalty": {
+  "points": 100000,
+  "refused": 0,
+  "outside": 0,
+  "differ": 9404,
+  "largest": 1,
+  "examples": [
+   [
+    [
+     3,
+     2
+    ],
+    0,
+    1
+   ],
+   [
+    [
+     3,
+     2
+    ],
+    0,
+    1
+   ],
+   [
+    [
+     3,
+     2
+    ],
+    0,
+    1
+   ],
+   [
+    [
+     3,
+     2
+    ],
+    0,
+    1
+   ]
+  ]
+ },
+ "MiamiDadeUtilityTaxFuelOil": {
+  "points": 100000,
+  "refused": 0,
+  "outside": 0,
+  "differ": 0,
+  "largest": 0,
+  "examples": []
+ },
+ "PropertyTaxCounty2025": {
+  "points": 100000,
+  "refused": 0,
+  "outside": 0,
+  "differ": 93593,
+  "largest": 9557100000,
+  "examples": [
+   [
+    [
+     42,
+     2
+    ],
+    0,
+    1
+   ],
+   [
+    [
+     36,
+     25
+    ],
+    0,
+    1
+   ],
+   [
+    [
+     69,
+     14
+    ],
+    0,
+    1
+   ],
+   [
+    [
+     70,
+     16
+    ],
+    0,
+    1
+   ]
+  ],
+  "same_levies_largest_gap": 4
+ }
+}

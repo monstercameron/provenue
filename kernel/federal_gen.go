@@ -208,6 +208,16 @@ func tentativeAnnual(annual, status, box int64) int64 {
 // rounded once, to the nearest cent.
 //
 // Law: IRC 3402(a); IRS Pub. 15-T (2026), Worksheet 1A
+//
+// Arguments:
+//   - wages: Taxable wages this pay period (line 1a) (cents)
+//   - periods: Pay periods per year (line 1b): 52 weekly, 26 biweekly, 24 semimonthly, 12 monthly (whole number)
+//   - status: Filing status, Form W-4 Step 1(c) (0 Single or married filing separately, 1 Married filing jointly, 2 Head of household)
+//   - box: 1 if the box in Form W-4 Step 2 is checked (0 no, 1 yes)
+//   - otherIncome: Form W-4 Step 4(a), other income, per year (cents)
+//   - deductions: Form W-4 Step 4(b), deductions, per year (cents)
+//   - credits: Form W-4 Step 3, dependents and credits, per year (cents)
+//   - extra: Form W-4 Step 4(c), extra withholding each pay period (cents)
 func FederalIncomeTaxWithheld(wages, periods, status, box, otherIncome, deductions, credits, extra int64) (int64, error) {
 	if wages < 0 || wages > 10_000_000_000 {
 		return 0, &RangeError{"FederalIncomeTaxWithheld", "wages", wages, 0, 10_000_000_000}
@@ -247,6 +257,16 @@ func federalIncomeTaxWithheld(wages, periods, status, box, otherIncome, deductio
 // rounded to the nearest whole dollar as Pub. 15-T permits when an employer does so consistently.
 //
 // Law: IRC 3402(a); IRS Pub. 15-T (2026), Introduction (Rounding) and Worksheet 1A
+//
+// Arguments:
+//   - wages: Taxable wages this pay period (line 1a) (cents)
+//   - periods: Pay periods per year (line 1b): 52 weekly, 26 biweekly, 24 semimonthly, 12 monthly (whole number)
+//   - status: Filing status, Form W-4 Step 1(c) (0 Single or married filing separately, 1 Married filing jointly, 2 Head of household)
+//   - box: 1 if the box in Form W-4 Step 2 is checked (0 no, 1 yes)
+//   - otherIncome: Form W-4 Step 4(a), other income, per year (cents)
+//   - deductions: Form W-4 Step 4(b), deductions, per year (cents)
+//   - credits: Form W-4 Step 3, dependents and credits, per year (cents)
+//   - extra: Form W-4 Step 4(c), extra withholding each pay period (cents)
 func FederalIncomeTaxWithheldWholeDollars(wages, periods, status, box, otherIncome, deductions, credits, extra int64) (int64, error) {
 	if wages < 0 || wages > 10_000_000_000 {
 		return 0, &RangeError{"FederalIncomeTaxWithheldWholeDollars", "wages", wages, 0, 10_000_000_000}
@@ -287,6 +307,13 @@ func federalIncomeTaxWithheldWholeDollars(wages, periods, status, box, otherInco
 // rounded once, to the nearest cent.
 //
 // Law: IRC 3402(a); IRS Pub. 15-T (2026), Worksheet 1A, lines 1j to 1l
+//
+// Arguments:
+//   - wages: Taxable wages this pay period (line 1a) (cents)
+//   - periods: Pay periods per year (line 1b): 52 weekly, 26 biweekly, 24 semimonthly, 12 monthly (whole number)
+//   - married: Marital status, Form W-4 line 3 (0 Single or married withholding at the single rate, 1 Married)
+//   - allowances: Allowances claimed, Form W-4 line 5 (whole number)
+//   - extra: Extra withholding each pay period, Form W-4 line 6 (cents)
 func FederalIncomeTaxWithheldOldForm(wages, periods, married, allowances, extra int64) (int64, error) {
 	if wages < 0 || wages > 10_000_000_000 {
 		return 0, &RangeError{"FederalIncomeTaxWithheldOldForm", "wages", wages, 0, 10_000_000_000}
@@ -316,6 +343,10 @@ func federalIncomeTaxWithheldOldForm(wages, periods, married, allowances, extra 
 // to the yearly wage base.
 //
 // Law: IRC 3101(a), 3121(a)(1); 26 CFR 31.3102-1(d)
+//
+// Arguments:
+//   - wages: Social Security wages in this paycheck (cents)
+//   - ytdWages: Social Security wages already paid to this employee this year by this employer (cents)
 func SocialSecurityEmployee(wages, ytdWages int64) (int64, error) {
 	if wages < 0 || wages > 10_000_000_000 {
 		return 0, &RangeError{"SocialSecurityEmployee", "wages", wages, 0, 10_000_000_000}
@@ -335,6 +366,10 @@ func socialSecurityEmployee(wages, ytdWages int64) int64 {
 // wages up to the yearly wage base.
 //
 // Law: IRC 3111(a), 3121(a)(1)
+//
+// Arguments:
+//   - wages: Social Security wages in this paycheck (cents)
+//   - ytdWages: Social Security wages already paid to this employee this year by this employer (cents)
 func SocialSecurityEmployer(wages, ytdWages int64) (int64, error) {
 	if wages < 0 || wages > 10_000_000_000 {
 		return 0, &RangeError{"SocialSecurityEmployer", "wages", wages, 0, 10_000_000_000}
@@ -353,6 +388,9 @@ func socialSecurityEmployer(wages, ytdWages int64) int64 {
 // MedicareEmployee computes the 1.45% Medicare tax withheld from one paycheck. There is no wage limit.
 //
 // Law: IRC 3101(b)(1); 26 CFR 31.3102-1(d)
+//
+// Arguments:
+//   - wages: Medicare wages in this paycheck (cents)
 func MedicareEmployee(wages int64) (int64, error) {
 	if wages < 0 || wages > 10_000_000_000 {
 		return 0, &RangeError{"MedicareEmployee", "wages", wages, 0, 10_000_000_000}
@@ -368,6 +406,9 @@ func medicareEmployee(wages int64) int64 {
 // limit.
 //
 // Law: IRC 3111(b)
+//
+// Arguments:
+//   - wages: Medicare wages in this paycheck (cents)
 func MedicareEmployer(wages int64) (int64, error) {
 	if wages < 0 || wages > 10_000_000_000 {
 		return 0, &RangeError{"MedicareEmployer", "wages", wages, 0, 10_000_000_000}
@@ -383,6 +424,10 @@ func medicareEmployer(wages int64) int64 {
 // it has paid this employee above $200,000 this year. The employer pays no matching share.
 //
 // Law: IRC 3101(b)(2), 3102(f)(1)
+//
+// Arguments:
+//   - wages: Medicare wages in this paycheck (cents)
+//   - ytdWages: Medicare wages already paid to this employee this year by this employer (cents)
 func AdditionalMedicareWithheld(wages, ytdWages int64) (int64, error) {
 	if wages < 0 || wages > 10_000_000_000 {
 		return 0, &RangeError{"AdditionalMedicareWithheld", "wages", wages, 0, 10_000_000_000}
@@ -403,6 +448,11 @@ func additionalMedicareWithheld(wages, ytdWages int64) int64 {
 // reduction for the state (Florida: none for 2026).
 //
 // Law: IRC 3301, 3302(a)-(c), 3306(b)(1)
+//
+// Arguments:
+//   - wages: FUTA wages in this paycheck (cents)
+//   - ytdWages: FUTA wages already paid to this employee this year by this employer (cents)
+//   - creditReduction: Credit reduction rate for the state, per 100,000 of wages (0 for Florida in 2026) (per 100,000: 1% is 1000)
 func FutaTax(wages, ytdWages, creditReduction int64) (int64, error) {
 	if wages < 0 || wages > 10_000_000_000 {
 		return 0, &RangeError{"FutaTax", "wages", wages, 0, 10_000_000_000}
@@ -425,6 +475,10 @@ func futaTax(wages, ytdWages, creditReduction int64) int64 {
 // payment under the flat-rate method: 22%, and 37% on the part above $1 million for the year.
 //
 // Law: 26 CFR 31.3402(g)-1(a); IRS Pub. 15 (2026), sec. 7
+//
+// Arguments:
+//   - payment: This supplemental payment (cents)
+//   - ytdSupplemental: Supplemental wages already paid to this employee this year (cents)
 func SupplementalWageWithheld(payment, ytdSupplemental int64) (int64, error) {
 	if payment < 0 || payment > 10_000_000_000 {
 		return 0, &RangeError{"SupplementalWageWithheld", "payment", payment, 0, 10_000_000_000}
@@ -445,6 +499,9 @@ func supplementalWageWithheld(payment, ytdSupplemental int64) int64 {
 // taxpayer number.
 //
 // Law: IRC 3406(a)(1)
+//
+// Arguments:
+//   - payment: Reportable payment (cents)
 func BackupWithholding(payment int64) (int64, error) {
 	if payment < 0 || payment > 1_000_000_000_000 {
 		return 0, &RangeError{"BackupWithholding", "payment", payment, 0, 1_000_000_000_000}
@@ -460,6 +517,9 @@ func backupWithholding(payment int64) int64 {
 // of the combined 15.3% rate (so 92.35% of profit), or zero if that is under $400 before rounding.
 //
 // Law: IRC 1402(a)(12), 1402(b)(2); 26 CFR 301.6313-1
+//
+// Arguments:
+//   - profit: Net profit from the trade or business (cents)
 func SelfEmploymentNetEarnings(profit int64) (int64, error) {
 	if profit < 0 || profit > 1_000_000_000_000 {
 		return 0, &RangeError{"SelfEmploymentNetEarnings", "profit", profit, 0, 1_000_000_000_000}
@@ -479,6 +539,10 @@ func selfEmploymentNetEarnings(profit int64) int64 {
 // the wage base less wages that already bore Social Security tax.
 //
 // Law: IRC 1401(a), 1402(b)(1)
+//
+// Arguments:
+//   - netEarnings: Net earnings from self-employment (cents)
+//   - ssWages: Social Security wages received as an employee this year (cents)
 func SelfEmploymentSocialSecurity(netEarnings, ssWages int64) (int64, error) {
 	if netEarnings < 0 || netEarnings > 1_000_000_000_000 {
 		return 0, &RangeError{"SelfEmploymentSocialSecurity", "netEarnings", netEarnings, 0, 1_000_000_000_000}
@@ -497,6 +561,9 @@ func selfEmploymentSocialSecurity(netEarnings, ssWages int64) int64 {
 // SelfEmploymentMedicare computes the 2.9% part of self-employment tax, on all net earnings.
 //
 // Law: IRC 1401(b)(1)
+//
+// Arguments:
+//   - netEarnings: Net earnings from self-employment (cents)
 func SelfEmploymentMedicare(netEarnings int64) (int64, error) {
 	if netEarnings < 0 || netEarnings > 1_000_000_000_000 {
 		return 0, &RangeError{"SelfEmploymentMedicare", "netEarnings", netEarnings, 0, 1_000_000_000_000}
@@ -512,6 +579,9 @@ func selfEmploymentMedicare(netEarnings int64) int64 {
 // Zero for a loss.
 //
 // Law: IRC 11(b)
+//
+// Arguments:
+//   - taxableIncome: Taxable income after all deductions, including state income tax (cents)
 func FederalCorporateIncomeTax(taxableIncome int64) (int64, error) {
 	if taxableIncome < -1_000_000_000_000 || taxableIncome > 1_000_000_000_000 {
 		return 0, &RangeError{"FederalCorporateIncomeTax", "taxableIncome", taxableIncome, -1_000_000_000_000, 1_000_000_000_000}
@@ -527,6 +597,9 @@ func federalCorporateIncomeTax(taxableIncome int64) int64 {
 // the year.
 //
 // Law: IRC 4501(a), (c)(3)
+//
+// Arguments:
+//   - repurchased: Value of stock repurchased less value issued in the year (no tax if repurchases total $1 million or less) (cents)
 func StockRepurchaseExcise(repurchased int64) (int64, error) {
 	if repurchased < 0 || repurchased > 1_000_000_000_000 {
 		return 0, &RangeError{"StockRepurchaseExcise", "repurchased", repurchased, 0, 1_000_000_000_000}
@@ -542,6 +615,9 @@ func stockRepurchaseExcise(repurchased int64) int64 {
 // reasonable needs of the business.
 //
 // Law: IRC 531, 535
+//
+// Arguments:
+//   - accumulated: Accumulated taxable income (IRC 535) (cents)
 func AccumulatedEarningsTax(accumulated int64) (int64, error) {
 	if accumulated < 0 || accumulated > 1_000_000_000_000 {
 		return 0, &RangeError{"AccumulatedEarningsTax", "accumulated", accumulated, 0, 1_000_000_000_000}
@@ -557,6 +633,9 @@ func accumulatedEarningsTax(accumulated int64) int64 {
 // with mostly passive income.
 //
 // Law: IRC 541, 545
+//
+// Arguments:
+//   - undistributed: Undistributed personal holding company income (IRC 545) (cents)
 func PersonalHoldingCompanyTax(undistributed int64) (int64, error) {
 	if undistributed < 0 || undistributed > 1_000_000_000_000 {
 		return 0, &RangeError{"PersonalHoldingCompanyTax", "undistributed", undistributed, 0, 1_000_000_000_000}
@@ -572,6 +651,10 @@ func personalHoldingCompanyTax(undistributed int64) int64 {
 // the carryforward, limited to 80% of this year's income before the deduction.
 //
 // Law: IRC 172(a)(2)(B)
+//
+// Arguments:
+//   - income: Taxable income before the loss deduction (cents)
+//   - carryforward: Unused losses from years beginning after 2017 (cents)
 func NetOperatingLossDeduction(income, carryforward int64) (int64, error) {
 	if income < -1_000_000_000_000 || income > 1_000_000_000_000 {
 		return 0, &RangeError{"NetOperatingLossDeduction", "income", income, -1_000_000_000_000, 1_000_000_000_000}
@@ -591,6 +674,12 @@ func netOperatingLossDeduction(income, carryforward int64) int64 {
 // businesses under the gross receipts test are exempt from this limit.
 //
 // Law: IRC 163(j)(1)
+//
+// Arguments:
+//   - interestPaid: Business interest expense, including amounts carried from earlier years (cents)
+//   - interestIncome: Business interest income (cents)
+//   - adjustedIncome: Adjusted taxable income (before interest, losses, depreciation and amortization) (cents)
+//   - floorPlan: Floor plan financing interest (cents)
 func BusinessInterestAllowed(interestPaid, interestIncome, adjustedIncome, floorPlan int64) (int64, error) {
 	if interestPaid < 0 || interestPaid > 1_000_000_000_000 {
 		return 0, &RangeError{"BusinessInterestAllowed", "interestPaid", interestPaid, 0, 1_000_000_000_000}
@@ -615,6 +704,10 @@ func businessInterestAllowed(interestPaid, interestIncome, adjustedIncome, floor
 // to 10% of taxable income, less a floor of 1% of taxable income.
 //
 // Law: IRC 170(b)(2)(A)
+//
+// Arguments:
+//   - gifts: Gifts made or carried forward (cents)
+//   - income: Taxable income before the charitable deduction (cents)
 func CorporateCharitableDeduction(gifts, income int64) (int64, error) {
 	if gifts < 0 || gifts > 1_000_000_000_000 {
 		return 0, &RangeError{"CorporateCharitableDeduction", "gifts", gifts, 0, 1_000_000_000_000}
@@ -634,6 +727,10 @@ func corporateCharitableDeduction(gifts, income int64) int64 {
 // the business.
 //
 // Law: IRC 179(b)(1)-(3); Rev. Proc. 2025-32, sec. 4.24
+//
+// Arguments:
+//   - cost: Cost of section 179 property placed in service in the year (cents)
+//   - businessIncome: Taxable income from active businesses before this deduction (cents)
 func Section179Allowed(cost, businessIncome int64) (int64, error) {
 	if cost < 0 || cost > 1_000_000_000_000 {
 		return 0, &RangeError{"Section179Allowed", "cost", cost, 0, 1_000_000_000_000}
@@ -760,6 +857,10 @@ func incomeTaxMfs(taxable int64) int64 {
 // to the nearest cent.
 //
 // Law: IRC 1(j)(2); Rev. Proc. 2025-32, sec. 4.01
+//
+// Arguments:
+//   - taxableIncome: Ordinary taxable income after deductions (cents)
+//   - status: Filing status (0 Single, 1 Married filing jointly, 2 Head of household, 3 Married filing separately)
 func IndividualIncomeTax(taxableIncome, status int64) (int64, error) {
 	if taxableIncome < 0 || taxableIncome > 1_000_000_000_000 {
 		return 0, &RangeError{"IndividualIncomeTax", "taxableIncome", taxableIncome, 0, 1_000_000_000_000}
@@ -792,6 +893,9 @@ func individualIncomeTax(taxableIncome, status int64) int64 {
 // additional amounts for age or blindness.
 //
 // Law: IRC 63(c)(2); Rev. Proc. 2025-32, sec. 4.14
+//
+// Arguments:
+//   - status: Filing status (0 Single, 1 Married filing jointly, 2 Head of household, 3 Married filing separately)
 func StandardDeduction(status int64) (int64, error) {
 	if status < 0 || status > 3 {
 		return 0, &RangeError{"StandardDeduction", "status", status, 0, 3}
@@ -818,6 +922,11 @@ func standardDeduction(status int64) int64 {
 // least $400 when active business income is $1,000 or more.
 //
 // Law: IRC 199A(a), (b)(3)(A), (i)
+//
+// Arguments:
+//   - businessIncome: Qualified business income from businesses in which the owner takes part (cents)
+//   - taxableIncome: Taxable income before this deduction (cents)
+//   - capitalGain: Net capital gain and qualified dividends (cents)
 func QbiDeductionBelowThreshold(businessIncome, taxableIncome, capitalGain int64) (int64, error) {
 	if businessIncome < 0 || businessIncome > 1_000_000_000_000 {
 		return 0, &RangeError{"QbiDeductionBelowThreshold", "businessIncome", businessIncome, 0, 1_000_000_000_000}
@@ -843,6 +952,9 @@ func qbiDeductionBelowThreshold(businessIncome, taxableIncome, capitalGain int64
 // deduction applies.
 //
 // Law: IRC 199A(e)(2); Rev. Proc. 2025-32, sec. 4.26
+//
+// Arguments:
+//   - status: Filing status (0 Single, 1 Married filing jointly, 2 Head of household, 3 Married filing separately)
 func QbiThreshold(status int64) (int64, error) {
 	if status < 0 || status > 3 {
 		return 0, &RangeError{"QbiThreshold", "status", status, 0, 3}
@@ -868,6 +980,10 @@ func qbiThreshold(status int64) int64 {
 // coverage or may owe a payment.
 //
 // Law: IRC 4980H(c)(2)(A), (E); 26 CFR 54.4980H-2(b)(1)
+//
+// Arguments:
+//   - fullTimeMonths: Full-time employees (30+ hours a week) added up over the 12 months of last year (whole number)
+//   - partTimeHours: Hours worked by all other employees over the 12 months, counting at most 120 hours per person per month (whole number)
 func AcaAverageEmployees(fullTimeMonths, partTimeHours int64) (int64, error) {
 	if fullTimeMonths < 0 || fullTimeMonths > 60_000_000 {
 		return 0, &RangeError{"AcaAverageEmployees", "fullTimeMonths", fullTimeMonths, 0, 60_000_000}
@@ -886,6 +1002,10 @@ func acaAverageEmployees(fullTimeMonths, partTimeHours int64) int64 {
 // equivalents, so that the employer must offer health coverage or may owe a payment; otherwise 0.
 //
 // Law: IRC 4980H(c)(2)(A), (E); 26 CFR 54.4980H-2(b)(1)
+//
+// Arguments:
+//   - fullTimeMonths: Full-time employees (30+ hours a week) added up over the 12 months of last year (whole number)
+//   - partTimeHours: Hours worked by all other employees over the 12 months, counting at most 120 hours per person per month (whole number)
 func AcaIsLargeEmployer(fullTimeMonths, partTimeHours int64) (int64, error) {
 	if fullTimeMonths < 0 || fullTimeMonths > 60_000_000 {
 		return 0, &RangeError{"AcaIsLargeEmployer", "fullTimeMonths", fullTimeMonths, 0, 60_000_000}
@@ -908,6 +1028,9 @@ func acaIsLargeEmployer(fullTimeMonths, partTimeHours int64) int64 {
 // one-twelfth of $3,340 for each full-time employee after the first 30.
 //
 // Law: IRC 4980H(a), (c)(1), (c)(2)(D); Rev. Proc. 2025-26
+//
+// Arguments:
+//   - fullTime: Full-time employees in the month (whole number)
 func AcaPaymentNoCoverage(fullTime int64) (int64, error) {
 	if fullTime < 0 || fullTime > 5_000_000 {
 		return 0, &RangeError{"AcaPaymentNoCoverage", "fullTime", fullTime, 0, 5_000_000}
@@ -924,6 +1047,10 @@ func acaPaymentNoCoverage(fullTime int64) int64 {
 // each of them, never more than the payment for offering no coverage at all.
 //
 // Law: IRC 4980H(b); Rev. Proc. 2025-26
+//
+// Arguments:
+//   - fullTime: Full-time employees in the month (whole number)
+//   - credited: Full-time employees who received a premium tax credit that month (whole number)
 func AcaPaymentInadequateCoverage(fullTime, credited int64) (int64, error) {
 	if fullTime < 0 || fullTime > 5_000_000 {
 		return 0, &RangeError{"AcaPaymentInadequateCoverage", "fullTime", fullTime, 0, 5_000_000}
@@ -942,6 +1069,10 @@ func acaPaymentInadequateCoverage(fullTime, credited int64) int64 {
 // 15 days, 10% after that. The 15% rate after an IRS demand is not included.
 //
 // Law: IRC 6656(a), (b)(1)(A)
+//
+// Arguments:
+//   - deposit: Amount deposited late (cents)
+//   - daysLate: Calendar days late (whole number)
 func LateDepositPenalty(deposit, daysLate int64) (int64, error) {
 	if deposit < 0 || deposit > 1_000_000_000_000 {
 		return 0, &RangeError{"LateDepositPenalty", "deposit", deposit, 0, 1_000_000_000_000}
@@ -974,6 +1105,10 @@ func lateDepositPenalty(deposit, daysLate int64) int64 {
 // business profit, computed exactly and rounded once. The 0.9% Additional Medicare Tax is separate.
 //
 // Law: IRC 1401, 1402; 26 CFR 301.6313-1
+//
+// Arguments:
+//   - profit: Net profit from the business (cents)
+//   - ssWages: Wages on which Social Security tax was already paid this year (cents)
 func SelfEmploymentTax(profit, ssWages int64) (int64, error) {
 	if profit < 0 || profit > 10_000_000_000 {
 		return 0, &RangeError{"SelfEmploymentTax", "profit", profit, 0, 10_000_000_000}
@@ -997,6 +1132,12 @@ func selfEmploymentTax(profit, ssWages int64) int64 {
 // standard deduction and the qualified business income deduction; never below zero.
 //
 // Law: IRC 63(b), (c); 164(f)
+//
+// Arguments:
+//   - income: Business profit and other ordinary income; negative for a loss (cents)
+//   - seTax: Self-employment tax of the year (half of it is deducted) (cents)
+//   - qbiDeduction: Qualified business income deduction, or zero (cents)
+//   - status: Filing status (0 Single, 1 Married filing jointly, 2 Head of household, 3 Married filing separately)
 func OwnerTaxableIncome(income, seTax, qbiDeduction, status int64) (int64, error) {
 	if income < -1_000_000_000_000 || income > 1_000_000_000_000 {
 		return 0, &RangeError{"OwnerTaxableIncome", "income", income, -1_000_000_000_000, 1_000_000_000_000}
@@ -1023,6 +1164,10 @@ func ownerTaxableIncome(income, seTax, qbiDeduction, status int64) int64 {
 // K-1 instead.
 //
 // Law: IRC 199A(c)(1), 164(f); 26 CFR 1.199A-3(b)(1)(vi)
+//
+// Arguments:
+//   - profit: Net profit from the business; negative for a loss (cents)
+//   - seTax: Self-employment tax of the year (cents)
 func QualifiedBusinessIncome(profit, seTax int64) (int64, error) {
 	if profit < -1_000_000_000_000 || profit > 1_000_000_000_000 {
 		return 0, &RangeError{"QualifiedBusinessIncome", "profit", profit, -1_000_000_000_000, 1_000_000_000_000}
@@ -1043,6 +1188,11 @@ func qualifiedBusinessIncome(profit, seTax int64) int64 {
 // employers is credited separately.
 //
 // Law: IRC 3101(b)(2), 1401(b)(2)(A), (B)
+//
+// Arguments:
+//   - medicareWages: Medicare wages of the year from all employers (of both spouses on a joint return) (cents)
+//   - seIncome: Net earnings from self-employment, or zero for a loss (cents)
+//   - status: Filing status (0 Single, 1 Married filing jointly, 2 Head of household, 3 Married filing separately)
 func AdditionalMedicareLiability(medicareWages, seIncome, status int64) (int64, error) {
 	if medicareWages < 0 || medicareWages > 1_000_000_000_000 {
 		return 0, &RangeError{"AdditionalMedicareLiability", "medicareWages", medicareWages, 0, 1_000_000_000_000}
@@ -1079,6 +1229,11 @@ func additionalMedicareLiability(medicareWages, seIncome, status int64) int64 {
 // investment income.
 //
 // Law: IRC 1411(a), (b)
+//
+// Arguments:
+//   - investmentIncome: Net investment income (for an estate or trust: the undistributed part) (cents)
+//   - adjustedIncome: Modified adjusted gross income (estate or trust: adjusted gross income) (cents)
+//   - status: Filing status (0 Single, 1 Married filing jointly or surviving spouse, 2 Head of household, 3 Married filing separately, 4 Estate or trust)
 func NetInvestmentIncomeTax(investmentIncome, adjustedIncome, status int64) (int64, error) {
 	if investmentIncome < 0 || investmentIncome > 1_000_000_000_000 {
 		return 0, &RangeError{"NetInvestmentIncomeTax", "investmentIncome", investmentIncome, 0, 1_000_000_000_000}
@@ -1135,6 +1290,11 @@ func ordinaryTaxScaled(taxable, status int64) int64 {
 // depreciation) or 28% (collectibles) are not covered.
 //
 // Law: IRC 1(h)(1)(A) to (D), 1(j)(5); Rev. Proc. 2025-32, sec. 4.03
+//
+// Arguments:
+//   - taxableIncome: Taxable income, including the gain (cents)
+//   - gain: Adjusted net capital gain: long-term gain plus qualified dividends, without 25% and 28% gain (cents)
+//   - status: Filing status (0 Single, 1 Married filing jointly, 2 Head of household, 3 Married filing separately)
 func IndividualIncomeTaxWithGains(taxableIncome, gain, status int64) (int64, error) {
 	if taxableIncome < 0 || taxableIncome > 1_000_000_000_000 {
 		return 0, &RangeError{"IndividualIncomeTaxWithGains", "taxableIncome", taxableIncome, 0, 1_000_000_000_000}
@@ -1233,6 +1393,12 @@ func amtTaxableExcess(minimumIncome, status int64) int64 {
 // keeps their 0%, 15% and 20% rates.
 //
 // Law: IRC 55(a), (b)(1), (d); Rev. Proc. 2025-32, sec. 4.10
+//
+// Arguments:
+//   - minimumIncome: Alternative minimum taxable income before the amount that married persons filing separately must add; that is added here (Form 6251, line 4, already contains it) (cents)
+//   - regularTax: Regular income tax after the foreign tax credit (cents)
+//   - foreignCredit: Alternative minimum tax foreign tax credit (cents)
+//   - status: Filing status (0 Single, 1 Married filing jointly, 2 Head of household, 3 Married filing separately)
 func IndividualAlternativeMinimumTax(minimumIncome, regularTax, foreignCredit, status int64) (int64, error) {
 	if minimumIncome < 0 || minimumIncome > 1_000_000_000_000 {
 		return 0, &RangeError{"IndividualAlternativeMinimumTax", "minimumIncome", minimumIncome, 0, 1_000_000_000_000}
@@ -1268,6 +1434,16 @@ func individualAlternativeMinimumTax(minimumIncome, regularTax, foreignCredit, s
 // and cooperatives are not covered.
 //
 // Law: IRC 199A(a), (b)(2), (b)(3), (d)(3), (i); 26 CFR 1.199A-1(d); Rev. Proc. 2025-32, sec. 4.26
+//
+// Arguments:
+//   - businessIncome: Qualified business income of the business (cents)
+//   - wages: Owner's share of Form W-2 wages paid by the business (cents)
+//   - property: Owner's share of the unadjusted basis of qualified property (cents)
+//   - taxableIncome: Taxable income before this deduction (cents)
+//   - capitalGain: Net capital gain and qualified dividends (cents)
+//   - status: Filing status (0 Single, 1 Married filing jointly, 2 Head of household, 3 Married filing separately)
+//   - serviceBusiness: Is this a specified service business? (0 No, 1 Yes)
+//   - active: Does the owner materially participate? (needed for the $400 minimum) (0 No, 1 Yes)
 func QbiDeduction(businessIncome, wages, property, taxableIncome, capitalGain, status, serviceBusiness, active int64) (int64, error) {
 	if businessIncome < 0 || businessIncome > 25_000_000_000 {
 		return 0, &RangeError{"QbiDeduction", "businessIncome", businessIncome, 0, 25_000_000_000}
@@ -1331,6 +1507,12 @@ func qbiDeduction(businessIncome, wages, property, taxableIncome, capitalGain, s
 // of the gain built in at conversion that has not been taxed yet.
 //
 // Law: IRC 1374(c)(2), (d)(2)(A)
+//
+// Arguments:
+//   - builtInAtStart: Net unrealized built-in gain on the first day as an S corporation (cents)
+//   - taxedBefore: Net recognized built-in gain of earlier years in the recognition period (cents)
+//   - recognized: Recognized built-in gains less recognized built-in losses of the year, plus any amount carried from last year (cents)
+//   - taxableIncome: Taxable income figured as if it were a C corporation, without loss carryforwards (cents)
 func BuiltInGainTaxed(builtInAtStart, taxedBefore, recognized, taxableIncome int64) (int64, error) {
 	if builtInAtStart < 0 || builtInAtStart > 1_000_000_000_000 {
 		return 0, &RangeError{"BuiltInGainTaxed", "builtInAtStart", builtInAtStart, 0, 1_000_000_000_000}
@@ -1355,6 +1537,10 @@ func builtInGainTaxed(builtInAtStart, taxedBefore, recognized, taxableIncome int
 // income is too low, and is treated as recognized next year.
 //
 // Law: IRC 1374(d)(2)(B)
+//
+// Arguments:
+//   - recognized: Recognized built-in gains less recognized built-in losses of the year, plus any amount carried from last year (cents)
+//   - taxableIncome: Taxable income figured as if it were a C corporation, without loss carryforwards (cents)
 func BuiltInGainCarriedForward(recognized, taxableIncome int64) (int64, error) {
 	if recognized < -1_000_000_000_000 || recognized > 1_000_000_000_000 {
 		return 0, &RangeError{"BuiltInGainCarriedForward", "recognized", recognized, -1_000_000_000_000, 1_000_000_000_000}
@@ -1373,6 +1559,14 @@ func builtInGainCarriedForward(recognized, taxableIncome int64) int64 {
 // business credits carried forward from its years as a C corporation.
 //
 // Law: IRC 1374(a), (b), 11(b)
+//
+// Arguments:
+//   - builtInAtStart: Net unrealized built-in gain on the first day as an S corporation (cents)
+//   - taxedBefore: Net recognized built-in gain of earlier years in the recognition period (cents)
+//   - recognized: Recognized built-in gains less recognized built-in losses of the year, plus any amount carried from last year (cents)
+//   - taxableIncome: Taxable income figured as if it were a C corporation, without loss carryforwards (cents)
+//   - lossCarryforward: Net operating losses from C corporation years (cents)
+//   - creditCarryforward: Business credits from C corporation years that may be used this year (cents)
 func BuiltInGainsTax(builtInAtStart, taxedBefore, recognized, taxableIncome, lossCarryforward, creditCarryforward int64) (int64, error) {
 	if builtInAtStart < 0 || builtInAtStart > 1_000_000_000_000 {
 		return 0, &RangeError{"BuiltInGainsTax", "builtInAtStart", builtInAtStart, 0, 1_000_000_000_000}
@@ -1403,6 +1597,12 @@ func builtInGainsTax(builtInAtStart, taxedBefore, recognized, taxableIncome, los
 // income above 25% of gross receipts, applied to net passive income, and at most taxable income.
 //
 // Law: IRC 1375(b)
+//
+// Arguments:
+//   - grossReceipts: Gross receipts of the year (cents)
+//   - passiveIncome: Passive investment income of the year (cents)
+//   - netPassiveIncome: Passive investment income less the deductions directly connected with it (cents)
+//   - taxableIncome: Taxable income figured as if it were a C corporation, without loss carryforwards (cents)
 func ExcessNetPassiveIncome(grossReceipts, passiveIncome, netPassiveIncome, taxableIncome int64) (int64, error) {
 	if grossReceipts < 0 || grossReceipts > 1_000_000_000_000 {
 		return 0, &RangeError{"ExcessNetPassiveIncome", "grossReceipts", grossReceipts, 0, 1_000_000_000_000}
@@ -1428,6 +1628,13 @@ func excessNetPassiveIncome(grossReceipts, passiveIncome, netPassiveIncome, taxa
 // still has earnings from its years as a C corporation. Zero without such earnings.
 //
 // Law: IRC 1375(a), 11(b)
+//
+// Arguments:
+//   - grossReceipts: Gross receipts of the year (cents)
+//   - passiveIncome: Passive investment income of the year (cents)
+//   - netPassiveIncome: Passive investment income less the deductions directly connected with it (cents)
+//   - taxableIncome: Taxable income figured as if it were a C corporation, without loss carryforwards (cents)
+//   - hasOldEarnings: Does it have accumulated earnings and profits from C corporation years at year end? (0 No, 1 Yes)
 func ExcessPassiveIncomeTax(grossReceipts, passiveIncome, netPassiveIncome, taxableIncome, hasOldEarnings int64) (int64, error) {
 	if grossReceipts < 0 || grossReceipts > 1_000_000_000_000 {
 		return 0, &RangeError{"ExcessPassiveIncomeTax", "grossReceipts", grossReceipts, 0, 1_000_000_000_000}
@@ -1459,6 +1666,11 @@ func excessPassiveIncomeTax(grossReceipts, passiveIncome, netPassiveIncome, taxa
 // in every later year, unless the IRS agrees to release it.
 //
 // Law: IRC 59(k)(1)(A), (B)
+//
+// Arguments:
+//   - groupIncome3Years: Adjusted financial statement income of the whole group, three years ending with the test year added together (cents)
+//   - foreignParent: Is it part of a group with a foreign parent? (0 No, 1 Yes)
+//   - ownIncome3Years: Only for a foreign parent: the corporation's own income for the same three years (cents)
 func MeetsCorporateAmtIncomeTest(groupIncome3Years, foreignParent, ownIncome3Years int64) (int64, error) {
 	if groupIncome3Years < -100_000_000_000_000 || groupIncome3Years > 100_000_000_000_000 {
 		return 0, &RangeError{"MeetsCorporateAmtIncomeTest", "groupIncome3Years", groupIncome3Years, -100_000_000_000_000, 100_000_000_000_000}
@@ -1489,6 +1701,12 @@ func meetsCorporateAmtIncomeTest(groupIncome3Years, foreignParent, ownIncome3Yea
 // of an applicable corporation, less its regular tax and its base erosion tax.
 //
 // Law: IRC 55(a), (b)(2)
+//
+// Arguments:
+//   - statementIncome: Adjusted financial statement income of the year (IRC 56A) (cents)
+//   - foreignCredit: Corporate AMT foreign tax credit (cents)
+//   - regularTax: Regular tax after the foreign tax credit (cents)
+//   - baseErosionTax: Base erosion and anti-abuse tax of the year (cents)
 func CorporateAlternativeMinimumTax(statementIncome, foreignCredit, regularTax, baseErosionTax int64) (int64, error) {
 	if statementIncome < -100_000_000_000_000 || statementIncome > 100_000_000_000_000 {
 		return 0, &RangeError{"CorporateAlternativeMinimumTax", "statementIncome", statementIncome, -100_000_000_000_000, 100_000_000_000_000}
@@ -1515,6 +1733,12 @@ func corporateAlternativeMinimumTax(statementIncome, foreignCredit, regularTax, 
 // yes).
 //
 // Law: IRC 59A(e)(1), (c)(4)
+//
+// Arguments:
+//   - receipts3Years: Gross receipts of the group for the three years before this one, added together (cents)
+//   - erosionBenefits: Deductions for payments to related foreign persons (base erosion tax benefits) (cents)
+//   - deductions: All deductions counted in the base erosion percentage (cents)
+//   - bankOrDealer: Does the group include a bank or a registered securities dealer? (0 No, 1 Yes)
 func OwesBaseErosionTax(receipts3Years, erosionBenefits, deductions, bankOrDealer int64) (int64, error) {
 	if receipts3Years < 0 || receipts3Years > 100_000_000_000_000 {
 		return 0, &RangeError{"OwesBaseErosionTax", "receipts3Years", receipts3Years, 0, 100_000_000_000_000}
@@ -1552,6 +1776,14 @@ func owesBaseErosionTax(receipts3Years, erosionBenefits, deductions, bankOrDeale
 // of the housing and energy credits, do not reduce the regular tax here.
 //
 // Law: IRC 59A(b)
+//
+// Arguments:
+//   - modifiedIncome: Taxable income with payments to related foreign persons added back (cents)
+//   - regularTax: Regular tax before credits (cents)
+//   - credits: All credits allowed against the regular tax (cents)
+//   - researchCredit: The part of those credits that is the research credit (cents)
+//   - otherCredits: The part of those credits that is low-income housing, renewable electricity or energy investment credit (cents)
+//   - bankOrDealer: Does the group include a bank or a registered securities dealer? (0 No, 1 Yes)
 func BaseErosionTax(modifiedIncome, regularTax, credits, researchCredit, otherCredits, bankOrDealer int64) (int64, error) {
 	if modifiedIncome < -100_000_000_000_000 || modifiedIncome > 100_000_000_000_000 {
 		return 0, &RangeError{"BaseErosionTax", "modifiedIncome", modifiedIncome, -100_000_000_000_000, 100_000_000_000_000}
@@ -1591,6 +1823,10 @@ func baseErosionTax(modifiedIncome, regularTax, credits, researchCredit, otherCr
 // after January 19, 2025: 100% of the cost that was not already deducted under section 179.
 //
 // Law: IRC 168(k)(1)
+//
+// Arguments:
+//   - cost: Cost of the property (cents)
+//   - section179: Part of that cost deducted under section 179 (cents)
 func BonusDepreciation(cost, section179 int64) (int64, error) {
 	if cost < 0 || cost > 1_000_000_000_000 {
 		return 0, &RangeError{"BonusDepreciation", "cost", cost, 0, 1_000_000_000_000}
@@ -1610,6 +1846,11 @@ func bonusDepreciation(cost, section179 int64) int64 {
 // operating loss for later years.
 //
 // Law: IRC 461(l)(1), (3); Rev. Proc. 2025-32, sec. 4.31
+//
+// Arguments:
+//   - deductions: Deductions of all businesses of the taxpayer (cents)
+//   - income: Gross income and gains of all those businesses (cents)
+//   - joint: Is it a joint return? (0 No, 1 Yes)
 func ExcessBusinessLoss(deductions, income, joint int64) (int64, error) {
 	if deductions < 0 || deductions > 1_000_000_000_000 {
 		return 0, &RangeError{"ExcessBusinessLoss", "deductions", deductions, 0, 1_000_000_000_000}
@@ -1638,6 +1879,11 @@ func excessBusinessLoss(deductions, income, joint int64) int64 {
 // reduce the income of another. Trusts use other rates.
 //
 // Law: IRC 511(a)(1), 512(a)(6), 512(b)(12), 11(b)
+//
+// Arguments:
+//   - income1: Taxable income or loss of the first unrelated business (cents)
+//   - income2: Second unrelated business, or zero (cents)
+//   - income3: Third unrelated business, or zero (cents)
 func UnrelatedBusinessIncomeTax(income1, income2, income3 int64) (int64, error) {
 	if income1 < -1_000_000_000_000 || income1 > 1_000_000_000_000 {
 		return 0, &RangeError{"UnrelatedBusinessIncomeTax", "income1", income1, -1_000_000_000_000, 1_000_000_000_000}
@@ -1660,6 +1906,13 @@ func unrelatedBusinessIncomeTax(income1, income2, income3 int64) int64 {
 // ($5.15 an hour for food and drink, $7.25 for hair, nail, skin and body care).
 //
 // Law: IRC 45B(a), (b); 3111; Form 8846
+//
+// Arguments:
+//   - tips: Tips the employee reported for the month (cents)
+//   - wages: Wages paid for the month, without tips (cents)
+//   - hours: Hours worked in the month, in hundredths of an hour (in hundredths: 12.5 is 1250)
+//   - service: Kind of business (0 Food or drink, 1 Hair nail skin or body care)
+//   - aboveWageBase: Were the tips paid after the employee passed the yearly Social Security wage base? (0 No, 1 Yes)
 func TipCredit(tips, wages, hours, service, aboveWageBase int64) (int64, error) {
 	if tips < 0 || tips > 10_000_000_000 {
 		return 0, &RangeError{"TipCredit", "tips", tips, 0, 10_000_000_000}
@@ -1700,6 +1953,10 @@ func tipCredit(tips, wages, hours, service, aboveWageBase int64) int64 {
 // the plan year ends.
 //
 // Law: IRC 4375, 4376; Notice 2025-61; notice in IRB 2026-48
+//
+// Arguments:
+//   - averageLives: Average number of covered lives in the plan year, in hundredths (in hundredths: 12.5 is 1250)
+//   - planYearEnd: When the plan year ends (0 Oct 2024 to Sep 2025, 1 Oct 2025 to Sep 2026, 2 Oct 2026 to Sep 2027)
 func HealthPlanResearchFee(averageLives, planYearEnd int64) (int64, error) {
 	if averageLives < 0 || averageLives > 1_000_000_000 {
 		return 0, &RangeError{"HealthPlanResearchFee", "averageLives", averageLives, 0, 1_000_000_000}
@@ -1729,6 +1986,10 @@ func healthPlanResearchFee(averageLives, planYearEnd int64) int64 {
 // not withheld, plus the full employer share. Not available for intentional disregard.
 //
 // Law: IRC 3509(a), (b), 3111; IRS Pub. 15 (2026), sec. 2
+//
+// Arguments:
+//   - wages: Pay of the worker for the year (cents)
+//   - filed1099: Were the required Forms 1099 filed? (0 No, 1 Yes)
 func MisclassifiedWorkerTax(wages, filed1099 int64) (int64, error) {
 	if wages < 0 || wages > 10_000_000_000 {
 		return 0, &RangeError{"MisclassifiedWorkerTax", "wages", wages, 0, 10_000_000_000}
@@ -1763,6 +2024,11 @@ func misclassifiedWorkerTax(wages, filed1099 int64) int64 {
 // Students and apprentices from India are exempt from it.
 //
 // Law: IRS Pub. 15-T (2026), Withholding Adjustment for Nonresident Alien Employees, Tables 1 and 2
+//
+// Arguments:
+//   - payPeriod: How often the employee is paid (0 Weekly, 1 Every two weeks, 2 Twice a month, 3 Monthly, 4 Quarterly, 5 Twice a year, 6 Yearly, 7 Daily or irregular)
+//   - formW4: Which Form W-4 the employee has on file (0 2019 or earlier, 1 2020 or later)
+//   - days: Only for daily or irregular pay: days in the payroll period (whole number)
 func NonresidentAlienAddOn(payPeriod, formW4, days int64) (int64, error) {
 	if payPeriod < 0 || payPeriod > 7 {
 		return 0, &RangeError{"NonresidentAlienAddOn", "payPeriod", payPeriod, 0, 7}
@@ -1853,6 +2119,11 @@ func nonresidentAlienAddOn(payPeriod, formW4, days int64) int64 {
 // winnings are at least 300 times the bet. Slot machines, bingo and keno are exempt.
 //
 // Law: IRC 3402(q); IRC 1(j)(2)(F)
+//
+// Arguments:
+//   - winnings: Amount paid to the winner (cents)
+//   - bet: Amount of the bet (cents)
+//   - kind: Kind of bet (0 Lottery or sweepstakes or wagering pool, 1 Other bet including horse and dog races and jai alai)
 func GamblingWinningsWithheld(winnings, bet, kind int64) (int64, error) {
 	if winnings < 0 || winnings > 1_000_000_000_000 {
 		return 0, &RangeError{"GamblingWinningsWithheld", "winnings", winnings, 0, 1_000_000_000_000}
@@ -1888,6 +2159,13 @@ func gamblingWinningsWithheld(winnings, bet, kind int64) int64 {
 // Computed exactly and rounded once, as the worksheet asks.
 //
 // Law: IRC 3302(a), (b), (c)(1); Instructions for Form 940 (2026), Worksheet for line 10
+//
+// Arguments:
+//   - futaWages: Taxable FUTA wages of the year (Form 940, line 7) (cents)
+//   - stateWages: Taxable state unemployment wages of the year (cents)
+//   - experienceRate: State unemployment tax rate of the employer, per 100,000 (2.7% is 2700) (per 100,000: 1% is 1000)
+//   - paidOnTime: State unemployment tax paid by the due date of Form 940 (cents)
+//   - paidLate: State unemployment tax paid after that date (cents)
 func FutaCreditAdjustment(futaWages, stateWages, experienceRate, paidOnTime, paidLate int64) (int64, error) {
 	if futaWages < 0 || futaWages > 1_000_000_000_000 {
 		return 0, &RangeError{"FutaCreditAdjustment", "futaWages", futaWages, 0, 1_000_000_000_000}
@@ -1920,6 +2198,14 @@ func futaCreditAdjustment(futaWages, stateWages, experienceRate, paidOnTime, pai
 // tax, or plus the line 10 adjustment if only some were exempt or some state tax was paid late.
 //
 // Law: IRC 3301, 3302; Form 940 (2026), lines 8 to 12
+//
+// Arguments:
+//   - futaWages: Taxable FUTA wages of the year (Form 940, line 7) (cents)
+//   - stateWages: Taxable state unemployment wages of the year (cents)
+//   - experienceRate: State unemployment tax rate of the employer, per 100,000 (2.7% is 2700) (per 100,000: 1% is 1000)
+//   - paidOnTime: State unemployment tax paid by the due date of Form 940 (cents)
+//   - paidLate: State unemployment tax paid after that date (cents)
+//   - stateTax: State unemployment tax situation (0 All paid on time, 1 All wages exempt from state tax, 2 Some wages exempt or some tax late)
 func FutaTaxForYear(futaWages, stateWages, experienceRate, paidOnTime, paidLate, stateTax int64) (int64, error) {
 	if futaWages < 0 || futaWages > 1_000_000_000_000 {
 		return 0, &RangeError{"FutaTaxForYear", "futaWages", futaWages, 0, 1_000_000_000_000}
@@ -1961,6 +2247,11 @@ func futaTaxForYear(futaWages, stateWages, experienceRate, paidOnTime, paidLate,
 // labor. The second test does not apply to certain hand-harvest workers paid by the piece.
 //
 // Law: IRC 3121(a)(8)(B)
+//
+// Arguments:
+//   - workerCash: Cash wages paid to this worker for farm work this year (cents)
+//   - farmTotal: All amounts the employer spent on farm labor this year (cents)
+//   - handHarvest: Is this a piece-rate hand-harvest worker who commutes daily and did farm work for less than 13 weeks last year? (0 No, 1 Yes)
 func FarmWagesTaxable(workerCash, farmTotal, handHarvest int64) (int64, error) {
 	if workerCash < 0 || workerCash > 1_000_000_000_000 {
 		return 0, &RangeError{"FarmWagesTaxable", "workerCash", workerCash, 0, 1_000_000_000_000}
@@ -1992,6 +2283,10 @@ func farmWagesTaxable(workerCash, farmTotal, handHarvest int64) int64 {
 // built up on any day this year or last year. New employers have a lookback amount of zero.
 //
 // Law: 26 CFR 31.6302-1(b)(2), (3); IRS Pub. 15 (2026), sec. 11
+//
+// Arguments:
+//   - lookbackTax: Form 941 taxes reported for the lookback period (for 2026: July 1, 2024 to June 30, 2025) (cents)
+//   - largestDay: Largest amount of undeposited tax on any earlier day of this year or last year (cents)
 func IsSemiweeklyDepositor(lookbackTax, largestDay int64) (int64, error) {
 	if lookbackTax < 0 || lookbackTax > 1_000_000_000_000 {
 		return 0, &RangeError{"IsSemiweeklyDepositor", "lookbackTax", lookbackTax, 0, 1_000_000_000_000}
@@ -2016,6 +2311,9 @@ func isSemiweeklyDepositor(lookbackTax, largestDay int64) int64 {
 // yes) because $100,000 or more has built up in the current deposit period.
 //
 // Law: 26 CFR 31.6302-1(c)(3); IRS Pub. 15 (2026), sec. 11
+//
+// Arguments:
+//   - accumulated: Tax built up in the current monthly or semiweekly deposit period and not yet deposited (cents)
 func IsNextDayDepositDue(accumulated int64) (int64, error) {
 	if accumulated < 0 || accumulated > 1_000_000_000_000 {
 		return 0, &RangeError{"IsNextDayDepositDue", "accumulated", accumulated, 0, 1_000_000_000_000}
@@ -2035,6 +2333,11 @@ func isNextDayDepositDue(accumulated int64) int64 {
 // no next-day deposit was due this quarter.
 //
 // Law: 26 CFR 31.6302-1(f)(4)(i), (ii); IRS Pub. 15 (2026), sec. 11
+//
+// Arguments:
+//   - thisQuarter: Total tax for this quarter (Form 941, line 12) (cents)
+//   - lastQuarter: Total tax for the quarter before (cents)
+//   - nextDayThisQuarter: Did $100,000 or more build up on any day this quarter? (0 No, 1 Yes)
 func MayPayWithForm941(thisQuarter, lastQuarter, nextDayThisQuarter int64) (int64, error) {
 	if thisQuarter < 0 || thisQuarter > 1_000_000_000_000 {
 		return 0, &RangeError{"MayPayWithForm941", "thisQuarter", thisQuarter, 0, 1_000_000_000_000}
@@ -2062,6 +2365,9 @@ func mayPayWithForm941(thisQuarter, lastQuarter, nextDayThisQuarter int64) int64
 // $100 or 2% of the deposit due, whichever is more, if the rest is paid by the make-up date.
 //
 // Law: 26 CFR 31.6302-1(f)(1)
+//
+// Arguments:
+//   - depositDue: Payroll tax that had to be deposited (cents)
 func DepositShortfallAllowed(depositDue int64) (int64, error) {
 	if depositDue < 0 || depositDue > 1_000_000_000_000 {
 		return 0, &RangeError{"DepositShortfallAllowed", "depositDue", depositDue, 0, 1_000_000_000_000}
@@ -2079,6 +2385,11 @@ func depositShortfallAllowed(depositDue int64) int64 {
 // United States is not U.S.-source income.
 //
 // Law: IRC 1441(a), 1442(a), 1443(b)
+//
+// Arguments:
+//   - payment: Gross amount of the payment (cents)
+//   - payee: Which rate applies (0 No treaty claim, 1 Treaty claim on file, 2 Foreign private foundation)
+//   - treatyRate: Only with a treaty claim: the treaty rate per 100,000 (15% is 15000) (per 100,000: 1% is 1000)
 func ForeignPersonWithholding(payment, payee, treatyRate int64) (int64, error) {
 	if payment < 0 || payment > 1_000_000_000_000 {
 		return 0, &RangeError{"ForeignPersonWithholding", "payment", payment, 0, 1_000_000_000_000}
@@ -2111,6 +2422,10 @@ func foreignPersonWithholding(payment, payee, treatyRate int64) int64 {
 // 10% up to $1,000,000. None is due if the seller gives a certificate of non-foreign status.
 //
 // Law: IRC 1445(a), (b)(5), (c)(4)
+//
+// Arguments:
+//   - amountRealized: Amount realized by the seller, usually the price (cents)
+//   - buyerHome: Will the buyer use the property as a residence? (0 No, 1 Yes)
 func ForeignSellerWithholding(amountRealized, buyerHome int64) (int64, error) {
 	if amountRealized < 0 || amountRealized > 1_000_000_000_000 {
 		return 0, &RangeError{"ForeignSellerWithholding", "amountRealized", amountRealized, 0, 1_000_000_000_000}
@@ -2144,6 +2459,10 @@ func foreignSellerWithholding(amountRealized, buyerHome int64) int64 {
 // from the price of a foreign partner's interest.
 //
 // Law: IRC 1446(a), (b), (f)(1)
+//
+// Arguments:
+//   - amount: Partner's share of effectively connected taxable income; or, for a sale, the amount realized (cents)
+//   - payee: What is taxed (0 Income of a person or trust, 1 Income of a corporation, 2 Sale of a partnership interest)
 func ForeignPartnerWithholding(amount, payee int64) (int64, error) {
 	if amount < 0 || amount > 1_000_000_000_000 {
 		return 0, &RangeError{"ForeignPartnerWithholding", "amount", amount, 0, 1_000_000_000_000}
@@ -2174,6 +2493,13 @@ func foreignPartnerWithholding(amount, payee int64) int64 {
 // whole tax if that is less. The late payment penalty is extra.
 //
 // Law: IRC 6651(a)(1), (b)(1), (c)(1); Rev. Proc. 2025-32, sec. 4.52
+//
+// Arguments:
+//   - unpaidTax: Correct tax less everything paid by the due date (cents)
+//   - unpaidShown: The part of it that the return itself shows as due (cents)
+//   - monthsLate: Months or parts of months the return is late (whole number)
+//   - monthsUnpaid: Months or parts of months the tax shown stayed unpaid (whole number)
+//   - over60Days: Is it an income tax return more than 60 days late (counted from the extended due date)? (0 No, 1 Yes)
 func LateReturnPenalty(unpaidTax, unpaidShown, monthsLate, monthsUnpaid, over60Days int64) (int64, error) {
 	if unpaidTax < 0 || unpaidTax > 1_000_000_000_000 {
 		return 0, &RangeError{"LateReturnPenalty", "unpaidTax", unpaidTax, 0, 1_000_000_000_000}
@@ -2208,6 +2534,12 @@ func lateReturnPenalty(unpaidTax, unpaidShown, monthsLate, monthsUnpaid, over60D
 // installment plan of an individual who filed on time; at most 25% in all.
 //
 // Law: IRC 6651(a)(2), (d)(1), (h)
+//
+// Arguments:
+//   - unpaid: Tax shown on the return and unpaid during all these months (cents)
+//   - monthsNormal: Months at the normal rate (whole number)
+//   - monthsAfterLevyNotice: Months beginning more than 10 days after a levy notice (whole number)
+//   - monthsInstallmentPlan: Months under an installment agreement (individuals who filed on time) (whole number)
 func LatePaymentPenalty(unpaid, monthsNormal, monthsAfterLevyNotice, monthsInstallmentPlan int64) (int64, error) {
 	if unpaid < 0 || unpaid > 1_000_000_000_000 {
 		return 0, &RangeError{"LatePaymentPenalty", "unpaid", unpaid, 0, 1_000_000_000_000}
@@ -2235,6 +2567,13 @@ func latePaymentPenalty(unpaid, monthsNormal, monthsAfterLevyNotice, monthsInsta
 // Nothing if this year's tax is under $500.
 //
 // Law: IRC 6655(c), (d), (f), (g)(2)
+//
+// Arguments:
+//   - currentTax: Tax expected for this year (cents)
+//   - priorTax: Tax shown on last year's return (cents)
+//   - priorYearUsable: Did last year have 12 months, and was a return filed for it? (0 No, 1 Yes)
+//   - largestIncome: Highest taxable income in any of the last three years (cents)
+//   - installment: Number of the installment, 1 to 4 (whole number)
 func CorporateEstimatedInstallment(currentTax, priorTax, priorYearUsable, largestIncome, installment int64) (int64, error) {
 	if currentTax < 0 || currentTax > 1_000_000_000_000 {
 		return 0, &RangeError{"CorporateEstimatedInstallment", "currentTax", currentTax, 0, 1_000_000_000_000}
@@ -2292,6 +2631,14 @@ func corporateEstimatedInstallment(currentTax, priorTax, priorYearUsable, larges
 // other rules.
 //
 // Law: IRC 6654(d)(1), (e)(1), (e)(2)
+//
+// Arguments:
+//   - currentTax: Total tax expected for this year, including self-employment tax (cents)
+//   - priorTax: Total tax on last year's return (cents)
+//   - priorIncome: Adjusted gross income on last year's return (cents)
+//   - withheld: Tax withheld from wages this year (cents)
+//   - status: Filing status (0 Single, 1 Married filing jointly, 2 Head of household, 3 Married filing separately)
+//   - priorYearUsable: Did last year have 12 months, and was a return filed for it? (0 No, 1 Yes)
 func OwnerEstimatedTaxRequired(currentTax, priorTax, priorIncome, withheld, status, priorYearUsable int64) (int64, error) {
 	if currentTax < 0 || currentTax > 1_000_000_000_000 {
 		return 0, &RangeError{"OwnerEstimatedTaxRequired", "currentTax", currentTax, 0, 1_000_000_000_000}
@@ -2345,6 +2692,14 @@ func ownerEstimatedTaxRequired(currentTax, priorTax, priorIncome, withheld, stat
 // dates.
 //
 // Law: IRC 6654(c), (d)(1)(A)
+//
+// Arguments:
+//   - currentTax: Total tax expected for this year, including self-employment tax (cents)
+//   - priorTax: Total tax on last year's return (cents)
+//   - priorIncome: Adjusted gross income on last year's return (cents)
+//   - withheld: Tax withheld from wages this year (cents)
+//   - status: Filing status (0 Single, 1 Married filing jointly, 2 Head of household, 3 Married filing separately)
+//   - priorYearUsable: Did last year have 12 months, and was a return filed for it? (0 No, 1 Yes)
 func OwnerEstimatedInstallment(currentTax, priorTax, priorIncome, withheld, status, priorYearUsable int64) (int64, error) {
 	if currentTax < 0 || currentTax > 1_000_000_000_000 {
 		return 0, &RangeError{"OwnerEstimatedInstallment", "currentTax", currentTax, 0, 1_000_000_000_000}
@@ -2377,6 +2732,10 @@ func ownerEstimatedInstallment(currentTax, priorTax, priorIncome, withheld, stat
 // such a refund above $10,000. Interest itself is compounded daily and is not computed here.
 //
 // Law: IRC 6621(a), (c); Rev. Ruls. 2025-22, 2026-5, 2026-10, 2026-15 and 2026-25
+//
+// Arguments:
+//   - quarter: Calendar quarter (0 Jan to Mar 2026, 1 Apr to Jun 2026, 2 Jul to Sep 2026, 3 Oct to Dec 2026, 4 Jan to Mar 2027)
+//   - kind: What bears the interest (0 Unpaid tax, 1 Unpaid tax over $100000 of a corporation after an IRS letter, 2 Refund to a person, 3 Refund to a corporation up to $10000, 4 Refund to a corporation above $10000)
 func IrsInterestRate(quarter, kind int64) (int64, error) {
 	if quarter < 0 || quarter > 4 {
 		return 0, &RangeError{"IrsInterestRate", "quarter", quarter, 0, 4}
@@ -2432,6 +2791,13 @@ func irsInterestRate(quarter, kind int64) int64 {
 // Count days from the due date to the day of payment, at the latest April 15, 2027.
 //
 // Law: IRC 6654(a), (b), 6655(a), (b), 6621, 6622(b); Rev. Ruls. 2026-5, 2026-10, 2026-15 and 2026-25
+//
+// Arguments:
+//   - shortfall: Installment due less what was paid by the due date (cents)
+//   - daysAprToJun: Days unpaid in April to June 2026 (whole number)
+//   - daysJulToSep: Days unpaid in July to September 2026 (whole number)
+//   - daysOctToDec: Days unpaid in October to December 2026 (whole number)
+//   - daysJanToApr15: Days unpaid in January 2027 to April 15, 2027 (corporations: to March 31) (whole number)
 func EstimatedTaxAddition(shortfall, daysAprToJun, daysJulToSep, daysOctToDec, daysJanToApr15 int64) (int64, error) {
 	if shortfall < 0 || shortfall > 1_000_000_000_000 {
 		return 0, &RangeError{"EstimatedTaxAddition", "shortfall", shortfall, 0, 1_000_000_000_000}
@@ -2460,6 +2826,11 @@ func estimatedTaxAddition(shortfall, daysAprToJun, daysJulToSep, daysOctToDec, d
 // most 12 months.
 //
 // Law: IRC 6698(a), (b), 6699(a), (b); Rev. Proc. 2025-32, secs. 4.55 and 4.56
+//
+// Arguments:
+//   - owners: Persons who were partners or shareholders at any time in the year (whole number)
+//   - monthsLate: Months or parts of months late (whole number)
+//   - business: Kind of business (0 Partnership, 1 S corporation)
 func LatePassThroughReturn(owners, monthsLate, business int64) (int64, error) {
 	if owners < 0 || owners > 5_000_000 {
 		return 0, &RangeError{"LatePassThroughReturn", "owners", owners, 0, 5_000_000}
@@ -2489,6 +2860,12 @@ func latePassThroughReturn(owners, monthsLate, business int64) int64 {
 // less. The same amounts apply a second time to the copies for the payees.
 //
 // Law: IRC 6721, 6722; Rev. Proc. 2025-32, secs. 4.57 and 4.58
+//
+// Arguments:
+//   - notFixed: Returns fixed after August 1 or never (whole number)
+//   - fixedByAugust: Returns fixed after 30 days but by August 1 (whole number)
+//   - fixedIn30Days: Returns fixed within 30 days (whole number)
+//   - smallBusiness: Were average yearly receipts of the last three years $5 million or less? (0 No, 1 Yes)
 func InformationReturnPenalty(notFixed, fixedByAugust, fixedIn30Days, smallBusiness int64) (int64, error) {
 	if notFixed < 0 || notFixed > 5_000_000 {
 		return 0, &RangeError{"InformationReturnPenalty", "notFixed", notFixed, 0, 5_000_000}
@@ -2532,6 +2909,9 @@ func informationReturnPenalty(notFixed, fixedByAugust, fixedIn30Days, smallBusin
 // no yearly cap. Brokers, mortgage lenders and some other filers have different percentages.
 //
 // Law: IRC 6721(e)(2)(A), 6722(e)(2)(A); Rev. Proc. 2025-32, sec. 4.57(3)
+//
+// Arguments:
+//   - amountNotReported: Total that should have been reported on the return (cents)
 func IntentionalInformationReturnPenalty(amountNotReported int64) (int64, error) {
 	if amountNotReported < 0 || amountNotReported > 1_000_000_000_000 {
 		return 0, &RangeError{"IntentionalInformationReturnPenalty", "amountNotReported", amountNotReported, 0, 1_000_000_000_000}
@@ -2549,6 +2929,12 @@ func intentionalInformationReturnPenalty(amountNotReported int64) int64 {
 // is not included.
 //
 // Law: IRC 6672(a)
+//
+// Arguments:
+//   - withheldIncomeTax: Income tax withheld from employees (cents)
+//   - employeeShare: Employees' share of Social Security and Medicare taxes (cents)
+//   - paidOver: Part of these two amounts already paid to the IRS (cents)
+//   - responsible: Was the person required to pay the taxes over, and was the failure willful? (0 No, 1 Yes)
 func TrustFundRecoveryPenalty(withheldIncomeTax, employeeShare, paidOver, responsible int64) (int64, error) {
 	if withheldIncomeTax < 0 || withheldIncomeTax > 1_000_000_000_000 {
 		return 0, &RangeError{"TrustFundRecoveryPenalty", "withheldIncomeTax", withheldIncomeTax, 0, 1_000_000_000_000}
@@ -2578,6 +2964,10 @@ func trustFundRecoveryPenalty(withheldIncomeTax, employeeShare, paidOver, respon
 // never two.
 //
 // Law: IRC 6662(a), (h), (i), (j), (l), 6663(a)
+//
+// Arguments:
+//   - underpayment: Part of the underpayment with this cause (cents)
+//   - cause: Cause of this part of the underpayment (0 Negligence or substantial understatement, 1 Gross valuation misstatement, 2 Undisclosed transaction without economic substance, 3 Undisclosed foreign financial asset, 4 Overstated gift deduction of a person who does not itemize, 5 Fraud)
 func AccuracyOrFraudPenalty(underpayment, cause int64) (int64, error) {
 	if underpayment < 0 || underpayment > 1_000_000_000_000 {
 		return 0, &RangeError{"AccuracyOrFraudPenalty", "underpayment", underpayment, 0, 1_000_000_000_000}
@@ -2620,6 +3010,11 @@ func accuracyOrFraudPenalty(underpayment, cause int64) int64 {
 // the correct tax (at least $10,000), or more than $10 million.
 //
 // Law: IRC 6662(d)(1)
+//
+// Arguments:
+//   - understatement: Correct tax less tax shown, leaving out items with substantial authority or adequate disclosure (cents)
+//   - correctTax: Tax required to be shown on the return (cents)
+//   - taxpayer: Who filed the return (0 Individual or other, 1 Claims the QBI deduction, 2 C corporation)
 func IsSubstantialUnderstatement(understatement, correctTax, taxpayer int64) (int64, error) {
 	if understatement < 0 || understatement > 1_000_000_000_000 {
 		return 0, &RangeError{"IsSubstantialUnderstatement", "understatement", understatement, 0, 1_000_000_000_000}
@@ -2664,6 +3059,9 @@ func isSubstantialUnderstatement(understatement, correctTax, taxpayer int64) int
 // reasonably believed it would be paid.
 //
 // Law: IRC 6657
+//
+// Arguments:
+//   - payment: Amount of the payment that was not honored (cents)
 func BadCheckPenalty(payment int64) (int64, error) {
 	if payment < 0 || payment > 1_000_000_000_000 {
 		return 0, &RangeError{"BadCheckPenalty", "payment", payment, 0, 1_000_000_000_000}
@@ -2683,6 +3081,9 @@ func badCheckPenalty(payment int64) int64 {
 // fraud penalty.
 //
 // Law: IRC 6676(a)
+//
+// Arguments:
+//   - excessiveAmount: Refund claimed less refund allowable (cents)
 func ExcessiveRefundClaimPenalty(excessiveAmount int64) (int64, error) {
 	if excessiveAmount < 0 || excessiveAmount > 1_000_000_000_000 {
 		return 0, &RangeError{"ExcessiveRefundClaimPenalty", "excessiveAmount", excessiveAmount, 0, 1_000_000_000_000}
@@ -2699,6 +3100,11 @@ func excessiveRefundClaimPenalty(excessiveAmount int64) int64 {
 // amount involved for each year or part of a year, plus 100% if it is not corrected in time.
 //
 // Law: IRC 4975(a), (b)
+//
+// Arguments:
+//   - amountInvolved: Amount involved in the transaction (for a loan, the interest) (cents)
+//   - years: Years or parts of years in the taxable period (whole number)
+//   - notCorrected: Was it left uncorrected at the end of the taxable period? (0 No, 1 Yes)
 func ProhibitedTransactionTax(amountInvolved, years, notCorrected int64) (int64, error) {
 	if amountInvolved < 0 || amountInvolved > 1_000_000_000_000 {
 		return 0, &RangeError{"ProhibitedTransactionTax", "amountInvolved", amountInvolved, 0, 1_000_000_000_000}
@@ -2727,6 +3133,10 @@ func prohibitedTransactionTax(amountInvolved, years, notCorrected int64) int64 {
 // what went wrong, from 5% to 100%.
 //
 // Law: IRC 4971(a), (b), 4972(a), 4979(a), 4980(a), (d)
+//
+// Arguments:
+//   - amount: Amount of the failure at year end (cents)
+//   - failure: What went wrong (0 Contributions above the deductible limit, 1 Excess 401(k) contributions not returned in time, 2 Minimum contribution not paid, 3 Funding deficiency of a multiemployer plan, 4 Funding deficiency of a cooperative or charity plan, 5 Minimum contribution still unpaid at the end of the taxable period (added to the 10%), 6 Money returned to the employer with a replacement plan or benefit increases, 7 Money returned to the employer without them)
 func RetirementPlanExciseTax(amount, failure int64) (int64, error) {
 	if amount < 0 || amount > 1_000_000_000_000 {
 		return 0, &RangeError{"RetirementPlanExciseTax", "amount", amount, 0, 1_000_000_000_000}
@@ -2777,6 +3187,13 @@ func retirementPlanExciseTax(amount, failure int64) int64 {
 // one times that average (or above proven reasonable pay for past work, if that is more).
 //
 // Law: IRC 280G(b)(1), (b)(2)(A), (b)(4)(B), (b)(5); 26 CFR 1.280G-1, Q&A 30, 38 and 39
+//
+// Arguments:
+//   - payments: Payments that depend on the change of control (cents)
+//   - presentValue: Their value on the day of the change (used only for the three-times test) (cents)
+//   - baseAmount: Average yearly pay from the company in the five years before (cents)
+//   - reasonablePay: Part shown by clear and convincing evidence to be reasonable pay for work before the change (cents)
+//   - exempt: Could the company be an S corporation, or did the owners of a private company approve the payments by a vote of more than 75%? (0 No, 1 Yes)
 func ExcessParachutePayment(payments, presentValue, baseAmount, reasonablePay, exempt int64) (int64, error) {
 	if payments < 0 || payments > 1_000_000_000_000 {
 		return 0, &RangeError{"ExcessParachutePayment", "payments", payments, 0, 1_000_000_000_000}
@@ -2810,6 +3227,13 @@ func excessParachutePayment(payments, presentValue, baseAmount, reasonablePay, e
 // income tax. The company withholds it from the pay.
 //
 // Law: IRC 4999(a), 280G
+//
+// Arguments:
+//   - payments: Payments that depend on the change of control (cents)
+//   - presentValue: Their value on the day of the change (used only for the three-times test) (cents)
+//   - baseAmount: Average yearly pay from the company in the five years before (cents)
+//   - reasonablePay: Part shown by clear and convincing evidence to be reasonable pay for work before the change (cents)
+//   - exempt: Could the company be an S corporation, or did the owners of a private company approve the payments by a vote of more than 75%? (0 No, 1 Yes)
 func GoldenParachuteTax(payments, presentValue, baseAmount, reasonablePay, exempt int64) (int64, error) {
 	if payments < 0 || payments > 1_000_000_000_000 {
 		return 0, &RangeError{"GoldenParachuteTax", "payments", payments, 0, 1_000_000_000_000}
@@ -2837,6 +3261,9 @@ func goldenParachuteTax(payments, presentValue, baseAmount, reasonablePay, exemp
 // income, including capital gains.
 //
 // Law: IRC 4940(a)
+//
+// Arguments:
+//   - netInvestmentIncome: Net investment income for the year (cents)
 func FoundationInvestmentIncomeTax(netInvestmentIncome int64) (int64, error) {
 	if netInvestmentIncome < 0 || netInvestmentIncome > 1_000_000_000_000 {
 		return 0, &RangeError{"FoundationInvestmentIncomeTax", "netInvestmentIncome", netInvestmentIncome, 0, 1_000_000_000_000}
@@ -2853,6 +3280,11 @@ func foundationInvestmentIncomeTax(netInvestmentIncome int64) int64 {
 // if the act is not undone in time.
 //
 // Law: IRC 4941(a)(1), (b)(1)
+//
+// Arguments:
+//   - amountInvolved: Amount involved in the act (cents)
+//   - years: Years or parts of years in the taxable period (whole number)
+//   - notCorrected: Was it left uncorrected at the end of the taxable period? (0 No, 1 Yes)
 func SelfDealingTax(amountInvolved, years, notCorrected int64) (int64, error) {
 	if amountInvolved < 0 || amountInvolved > 1_000_000_000_000 {
 		return 0, &RangeError{"SelfDealingTax", "amountInvolved", amountInvolved, 0, 1_000_000_000_000}
@@ -2881,6 +3313,11 @@ func selfDealingTax(amountInvolved, years, notCorrected int64) int64 {
 // $20,000, for refusing to undo it.
 //
 // Law: IRC 4941(a)(2), (b)(2), (c)(2)
+//
+// Arguments:
+//   - amountInvolved: Amount involved in the act (cents)
+//   - years: Years or parts of years in the taxable period (whole number)
+//   - refused: Did the manager refuse to agree to the correction? (0 No, 1 Yes)
 func SelfDealingManagerTax(amountInvolved, years, refused int64) (int64, error) {
 	if amountInvolved < 0 || amountInvolved > 1_000_000_000_000 {
 		return 0, &RangeError{"SelfDealingManagerTax", "amountInvolved", amountInvolved, 0, 1_000_000_000_000}
@@ -2908,6 +3345,10 @@ func selfDealingManagerTax(amountInvolved, years, refused int64) int64 {
 // 25% of the excess, plus 200% if it is not paid back in time.
 //
 // Law: IRC 4958(a)(1), (b)
+//
+// Arguments:
+//   - excessBenefit: Value received above value given (cents)
+//   - notCorrected: Was it left uncorrected at the end of the taxable period? (0 No, 1 Yes)
 func ExcessBenefitTax(excessBenefit, notCorrected int64) (int64, error) {
 	if excessBenefit < 0 || excessBenefit > 1_000_000_000_000 {
 		return 0, &RangeError{"ExcessBenefitTax", "excessBenefit", excessBenefit, 0, 1_000_000_000_000}
@@ -2932,6 +3373,9 @@ func excessBenefitTax(excessBenefit, notCorrected int64) int64 {
 // a manager who knowingly approved it. All managers share one tax.
 //
 // Law: IRC 4958(a)(2), (d)(2)
+//
+// Arguments:
+//   - excessBenefit: Value received above value given (cents)
 func ExcessBenefitManagerTax(excessBenefit int64) (int64, error) {
 	if excessBenefit < 0 || excessBenefit > 1_000_000_000_000 {
 		return 0, &RangeError{"ExcessBenefitManagerTax", "excessBenefit", excessBenefit, 0, 1_000_000_000_000}
@@ -2947,6 +3391,10 @@ func excessBenefitManagerTax(excessBenefit int64) int64 {
 // employee: the corporate rate (21%) on pay above $1,000,000 and on any excess parachute payment.
 //
 // Law: IRC 4960(a), 11(b)
+//
+// Arguments:
+//   - pay: Pay for the year without any excess parachute payment (cents)
+//   - excessParachute: Excess parachute payment (cents)
 func ExemptOrganizationExecutivePayTax(pay, excessParachute int64) (int64, error) {
 	if pay < 0 || pay > 1_000_000_000_000 {
 		return 0, &RangeError{"ExemptOrganizationExecutivePayTax", "pay", pay, 0, 1_000_000_000_000}
@@ -2967,6 +3415,12 @@ func exemptOrganizationExecutivePayTax(pay, excessParachute int64) int64 {
 // on all of the income.
 //
 // Law: IRC 4968(a) to (d)
+//
+// Arguments:
+//   - netInvestmentIncome: Net investment income for the year (cents)
+//   - endowment: Value of assets not used directly for education, at the end of last year (cents)
+//   - students: Students, full-time equivalent (whole number)
+//   - tuitionPayingStudents: Tuition-paying students last year (whole number)
 func UniversityEndowmentTax(netInvestmentIncome, endowment, students, tuitionPayingStudents int64) (int64, error) {
 	if netInvestmentIncome < 0 || netInvestmentIncome > 100_000_000_000_000 {
 		return 0, &RangeError{"UniversityEndowmentTax", "netInvestmentIncome", netInvestmentIncome, 0, 100_000_000_000_000}
@@ -3010,6 +3464,10 @@ func universityEndowmentTax(netInvestmentIncome, endowment, students, tuitionPay
 // follows, which is not computed here.
 //
 // Law: IRC 4911(a), 4912(a), 4942(a), 4943(a), 4944(a), 4945(a), 4955(a), 4966(a), 4967(a)
+//
+// Arguments:
+//   - amount: Amount involved (cents)
+//   - act: What happened (0 Foundation income not paid out in time, 1 Foundation owns too much of a business, 2 Foundation investment that endangers its purpose (each year or part), 3 Foundation spending on lobbying or grants without control, 4 Lobbying above the elected limit, 5 Lobbying that cost the charity its status, 6 Political campaign spending, 7 Improper distribution from a donor-advised fund, 8 Donor or relative benefited from a donor-advised fund)
 func ExemptOrganizationExciseTax(amount, act int64) (int64, error) {
 	if amount < 0 || amount > 1_000_000_000_000 {
 		return 0, &RangeError{"ExemptOrganizationExciseTax", "amount", amount, 0, 1_000_000_000_000}
@@ -3063,6 +3521,9 @@ func exemptOrganizationExciseTax(amount, act int64) int64 {
 // around that date. Only if shareholders had to recognize gain on the move.
 //
 // Law: IRC 4985(a), 1(h)(1)(D)
+//
+// Arguments:
+//   - stockCompensation: Value of options and other stock compensation held (cents)
 func InsiderStockCompensationTax(stockCompensation int64) (int64, error) {
 	if stockCompensation < 0 || stockCompensation > 1_000_000_000_000 {
 		return 0, &RangeError{"InsiderStockCompensationTax", "stockCompensation", stockCompensation, 0, 1_000_000_000_000}
@@ -3079,6 +3540,11 @@ func insiderStockCompensationTax(stockCompensation int64) int64 {
 // price paid. None if a court approved the sale in advance.
 //
 // Law: IRC 5891(a), (b)(1), (c)(4)
+//
+// Arguments:
+//   - paymentsAcquired: Total of the future payments bought, not discounted (cents)
+//   - pricePaid: Total amount paid for them (cents)
+//   - courtApproved: Was the sale approved in advance in a qualified order? (0 No, 1 Yes)
 func StructuredSettlementFactoringTax(paymentsAcquired, pricePaid, courtApproved int64) (int64, error) {
 	if paymentsAcquired < 0 || paymentsAcquired > 1_000_000_000_000 {
 		return 0, &RangeError{"StructuredSettlementFactoringTax", "paymentsAcquired", paymentsAcquired, 0, 1_000_000_000_000}
@@ -3104,6 +3570,12 @@ func structuredSettlementFactoringTax(paymentsAcquired, pricePaid, courtApproved
 // excused days still cost up to $2,500 a person ($15,000 if the failures are more than minor).
 //
 // Law: IRC 4980B(b), (c)(1) to (c)(3)
+//
+// Arguments:
+//   - beneficiaries: People who lost coverage through the same event (whole number)
+//   - days: Days from the failure to its correction (whole number)
+//   - excusedDays: Days to leave out because nobody knew or could have known, or all days if there was reasonable cause and correction within 30 days (whole number)
+//   - foundByIrs: Was the failure still uncorrected when the IRS announced an examination? (0 No, 1 Yes and minor, 2 Yes and more than minor)
 func CobraFailureTax(beneficiaries, days, excusedDays, foundByIrs int64) (int64, error) {
 	if beneficiaries < 0 || beneficiaries > 100 {
 		return 0, &RangeError{"CobraFailureTax", "beneficiaries", beneficiaries, 0, 100}
@@ -3143,6 +3615,12 @@ func cobraFailureTax(beneficiaries, days, excusedDays, foundByIrs int64) int64 {
 // up to $2,500 a person ($15,000 if the failures are more than minor).
 //
 // Law: IRC 4980D(b), (c)(1), (c)(2)
+//
+// Arguments:
+//   - individuals: People affected (whole number)
+//   - days: Days from the failure to its correction (whole number)
+//   - excusedDays: Days to leave out because nobody knew or could have known, or all days if there was reasonable cause and correction within 30 days (whole number)
+//   - foundByIrs: Was the failure still uncorrected when the IRS announced an examination? (0 No, 1 Yes and minor, 2 Yes and more than minor)
 func HealthPlanFailureTax(individuals, days, excusedDays, foundByIrs int64) (int64, error) {
 	if individuals < 0 || individuals > 5_000_000 {
 		return 0, &RangeError{"HealthPlanFailureTax", "individuals", individuals, 0, 5_000_000}
@@ -3181,6 +3659,11 @@ func healthPlanFailureTax(individuals, days, excusedDays, foundByIrs int64) int6
 // for group health plans last year, and to $500,000.
 //
 // Law: IRC 4980B(c)(4)(A), 4980D(c)(3)(A)
+//
+// Arguments:
+//   - taxes: Taxes for all failures of the year (cents)
+//   - priorYearCost: Paid for group health plans last year (cents)
+//   - law: Which tax (0 COBRA (4980B), 1 Group health plan rules (4980D))
 func HealthPlanFailureYearLimit(taxes, priorYearCost, law int64) (int64, error) {
 	if taxes < 0 || taxes > 1_000_000_000_000 {
 		return 0, &RangeError{"HealthPlanFailureYearLimit", "taxes", taxes, 0, 1_000_000_000_000}
@@ -3214,6 +3697,9 @@ func healthPlanFailureYearLimit(taxes, priorYearCost, law int64) int64 {
 // plans if one of them ignores the rules on who pays first, the plan or Medicare.
 //
 // Law: IRC 5000(a)
+//
+// Arguments:
+//   - planExpenses: Expenses for all group health plans in the calendar year (cents)
 func NonconformingHealthPlanTax(planExpenses int64) (int64, error) {
 	if planExpenses < 0 || planExpenses > 1_000_000_000_000 {
 		return 0, &RangeError{"NonconformingHealthPlanTax", "planExpenses", planExpenses, 0, 1_000_000_000_000}
@@ -3230,6 +3716,10 @@ func nonconformingHealthPlanTax(planExpenses int64) int64 {
 // refused, when the money could have gone straight to another plan but is paid to the person.
 //
 // Law: IRC 3405(b), (c)
+//
+// Arguments:
+//   - payment: Taxable amount paid (cents)
+//   - kind: Kind of payout (0 One-time payment, 1 One-time payment and the person chose no withholding, 2 Eligible rollover distribution paid to the person, 3 Eligible rollover distribution paid straight to another plan)
 func PensionDistributionWithheld(payment, kind int64) (int64, error) {
 	if payment < 0 || payment > 1_000_000_000_000 {
 		return 0, &RangeError{"PensionDistributionWithheld", "payment", payment, 0, 1_000_000_000_000}
@@ -3258,6 +3748,10 @@ func pensionDistributionWithheld(payment, kind int64) int64 {
 // the place of Social Security and Medicare and uses the same rates and yearly limit.
 //
 // Law: IRC 3201(a), 3101(a), (b), 3231(e)(2); 26 CFR 31.3201-2
+//
+// Arguments:
+//   - wages: Social Security wages in this paycheck (cents)
+//   - ytdWages: Social Security wages already paid to this employee this year by this employer (cents)
 func RailroadTier1Employee(wages, ytdWages int64) (int64, error) {
 	if wages < 0 || wages > 10_000_000_000 {
 		return 0, &RangeError{"RailroadTier1Employee", "wages", wages, 0, 10_000_000_000}
@@ -3276,6 +3770,10 @@ func railroadTier1Employee(wages, ytdWages int64) int64 {
 // Social Security and Medicare, 6.2% up to the yearly limit and 1.45% on all pay.
 //
 // Law: IRC 3221(a), 3111(a), (b), 3231(e)(2)
+//
+// Arguments:
+//   - wages: Social Security wages in this paycheck (cents)
+//   - ytdWages: Social Security wages already paid to this employee this year by this employer (cents)
 func RailroadTier1Employer(wages, ytdWages int64) (int64, error) {
 	if wages < 0 || wages > 10_000_000_000 {
 		return 0, &RangeError{"RailroadTier1Employer", "wages", wages, 0, 10_000_000_000}
@@ -3294,6 +3792,11 @@ func railroadTier1Employer(wages, ytdWages int64) int64 {
 // year: 4.9% from the employee and 13.1% from the railroad. An employee representative pays 13.1%.
 //
 // Law: IRC 3201(b), 3211(b), 3221(b), 3241; 90 FR 53444
+//
+// Arguments:
+//   - wages: Social Security wages in this paycheck (cents)
+//   - ytdWages: Social Security wages already paid to this employee this year by this employer (cents)
+//   - payer: Who pays (0 Employee, 1 Railroad, 2 Employee representative)
 func RailroadTier2(wages, ytdWages, payer int64) (int64, error) {
 	if wages < 0 || wages > 10_000_000_000 {
 		return 0, &RangeError{"RailroadTier2", "wages", wages, 0, 10_000_000_000}
@@ -3326,6 +3829,9 @@ func railroadTier2(wages, ytdWages, payer int64) int64 {
 // that.
 //
 // Law: IRC 3121(a)(7)(B), (x); IRS Pub. 15 (2026)
+//
+// Arguments:
+//   - cashWages: Cash wages paid to this worker in the year (cents)
 func HouseholdWagesTaxable(cashWages int64) (int64, error) {
 	if cashWages < 0 || cashWages > 1_000_000_000_000 {
 		return 0, &RangeError{"HouseholdWagesTaxable", "cashWages", cashWages, 0, 1_000_000_000_000}
@@ -3345,6 +3851,10 @@ func householdWagesTaxable(cashWages int64) int64 {
 // worker's wages this year.
 //
 // Law: IRC 3306(a)(3); IRS Pub. 15 (2026), sec. 14
+//
+// Arguments:
+//   - highestQuarterThisYear: Highest total of cash wages in one quarter of 2026 (cents)
+//   - highestQuarterLastYear: Highest total of cash wages in one quarter of 2025 (cents)
 func HouseholdOwesFuta(highestQuarterThisYear, highestQuarterLastYear int64) (int64, error) {
 	if highestQuarterThisYear < 0 || highestQuarterThisYear > 1_000_000_000_000 {
 		return 0, &RangeError{"HouseholdOwesFuta", "highestQuarterThisYear", highestQuarterThisYear, 0, 1_000_000_000_000}
@@ -3367,6 +3877,12 @@ func householdOwesFuta(highestQuarterThisYear, highestQuarterLastYear int64) int
 // and elects section 831(b) pays it on investment income only.
 //
 // Law: IRC 831(a), (b), 11(b); Rev. Proc. 2025-32, sec. 4.37
+//
+// Arguments:
+//   - taxableIncome: Taxable income under the general rule (cents)
+//   - investmentIncome: Taxable investment income (cents)
+//   - premiums: Net or direct written premiums for the year, whichever is more (cents)
+//   - elected: Is an 831(b) election in effect, and is the diversification test met? (0 No, 1 Yes)
 func SmallInsuranceCompanyTax(taxableIncome, investmentIncome, premiums, elected int64) (int64, error) {
 	if taxableIncome < -1_000_000_000_000 || taxableIncome > 1_000_000_000_000 {
 		return 0, &RangeError{"SmallInsuranceCompanyTax", "taxableIncome", taxableIncome, -1_000_000_000_000, 1_000_000_000_000}
@@ -3398,6 +3914,10 @@ func smallInsuranceCompanyTax(taxableIncome, investmentIncome, premiums, elected
 // the result is negative.
 //
 // Law: IRC 6225(b)(1), 1(j)(2), 11(b); 26 CFR 301.6225-1(b)
+//
+// Arguments:
+//   - netIncrease: Total of the net positive adjustments, after netting within each group (cents)
+//   - creditChange: Net decrease in credits (a net increase in credits is negative) (cents)
 func ImputedUnderpayment(netIncrease, creditChange int64) (int64, error) {
 	if netIncrease < 0 || netIncrease > 1_000_000_000_000 {
 		return 0, &RangeError{"ImputedUnderpayment", "netIncrease", netIncrease, 0, 1_000_000_000_000}
@@ -3417,6 +3937,12 @@ func imputedUnderpayment(netIncrease, creditChange int64) int64 {
 // payments to owners that were not made during the deferral months.
 //
 // Law: IRC 7519(d)(1); 26 CFR 1.7519-1T(b)(5)
+//
+// Arguments:
+//   - netIncome: Net income of the base year (not below zero) (cents)
+//   - deferralMonths: Months from the start of the fiscal year to December 31 (whole number)
+//   - ownerPayments: Payments to owners during the base year that are income to them, such as salary (cents)
+//   - ownerPaymentsEarly: The part of them paid during the deferral months (cents)
 func NetBaseYearIncome(netIncome, deferralMonths, ownerPayments, ownerPaymentsEarly int64) (int64, error) {
 	if netIncome < 0 || netIncome > 1_000_000_000_000 {
 		return 0, &RangeError{"NetBaseYearIncome", "netIncome", netIncome, 0, 1_000_000_000_000}
@@ -3443,6 +3969,11 @@ func netBaseYearIncome(netIncome, deferralMonths, ownerPayments, ownerPaymentsEa
 // exceeds $500.
 //
 // Law: IRC 7519(a), (b), (c)(1)
+//
+// Arguments:
+//   - netBaseYearIncome: Result of NetBaseYearIncome (zero in the first year of a new business) (cents)
+//   - onDeposit: Earlier payments less earlier refunds (cents)
+//   - exceededBefore: Did the required payment exceed $500 in an earlier year? (0 No, 1 Yes)
 func FiscalYearRequiredPayment(netBaseYearIncome, onDeposit, exceededBefore int64) (int64, error) {
 	if netBaseYearIncome < 0 || netBaseYearIncome > 1_000_000_000_000 {
 		return 0, &RangeError{"FiscalYearRequiredPayment", "netBaseYearIncome", netBaseYearIncome, 0, 1_000_000_000_000}
@@ -3473,6 +4004,12 @@ func fiscalYearRequiredPayment(netBaseYearIncome, onDeposit, exceededBefore int6
 // up to earlier profits not yet taxed.
 //
 // Law: IRC 884(b); 26 CFR 1.884-1(b)
+//
+// Arguments:
+//   - earnings: Effectively connected earnings and profits of the year (cents)
+//   - equityStart: U.S. net equity at the end of last year (cents)
+//   - equityEnd: U.S. net equity at the end of this year (cents)
+//   - accumulated: Earlier effectively connected earnings and profits not yet counted as taken out (cents)
 func DividendEquivalentAmount(earnings, equityStart, equityEnd, accumulated int64) (int64, error) {
 	if earnings < -1_000_000_000_000 || earnings > 1_000_000_000_000 {
 		return 0, &RangeError{"DividendEquivalentAmount", "earnings", earnings, -1_000_000_000_000, 1_000_000_000_000}
@@ -3501,6 +4038,13 @@ func dividendEquivalentAmount(earnings, equityStart, equityEnd, accumulated int6
 // on top of the 21% corporate tax. A treaty may set a lower rate.
 //
 // Law: IRC 884(a), (e)
+//
+// Arguments:
+//   - earnings: Effectively connected earnings and profits of the year (cents)
+//   - equityStart: U.S. net equity at the end of last year (cents)
+//   - equityEnd: U.S. net equity at the end of this year (cents)
+//   - accumulated: Earlier effectively connected earnings and profits not yet counted as taken out (cents)
+//   - treatyRate: Rate in a treaty the company qualifies for (100,000 if none) (per 100,000: 1% is 1000)
 func BranchProfitsTax(earnings, equityStart, equityEnd, accumulated, treatyRate int64) (int64, error) {
 	if earnings < -1_000_000_000_000 || earnings > 1_000_000_000_000 {
 		return 0, &RangeError{"BranchProfitsTax", "earnings", earnings, -1_000_000_000_000, 1_000_000_000_000}
@@ -3529,6 +4073,9 @@ func branchProfitsTax(earnings, equityStart, equityEnd, accumulated, treatyRate 
 // exempts U.S. carriers or the income belongs to a U.S. office.
 //
 // Law: IRC 887(a)
+//
+// Arguments:
+//   - grossIncome: U.S. source gross transportation income (cents)
 func ForeignTransportationIncomeTax(grossIncome int64) (int64, error) {
 	if grossIncome < 0 || grossIncome > 1_000_000_000_000 {
 		return 0, &RangeError{"ForeignTransportationIncomeTax", "grossIncome", grossIncome, 0, 1_000_000_000_000}
@@ -3545,6 +4092,12 @@ func foreignTransportationIncomeTax(grossIncome int64) int64 {
 // year's shortfall.
 //
 // Law: IRC 4981(a), (b)
+//
+// Arguments:
+//   - ordinaryIncome: Ordinary income of the calendar year (cents)
+//   - capitalGain: Capital gain net income (cents)
+//   - priorShortfall: Last year's income not distributed by the end of last year (cents)
+//   - distributed: Dividends for the year and other amounts that count as distributed (cents)
 func ReitDistributionTax(ordinaryIncome, capitalGain, priorShortfall, distributed int64) (int64, error) {
 	if ordinaryIncome < 0 || ordinaryIncome > 1_000_000_000_000 {
 		return 0, &RangeError{"ReitDistributionTax", "ordinaryIncome", ordinaryIncome, 0, 1_000_000_000_000}
@@ -3569,6 +4122,12 @@ func reitDistributionTax(ordinaryIncome, capitalGain, priorShortfall, distribute
 // short of 98% of its ordinary income, 98.2% of its capital gains and last year's shortfall.
 //
 // Law: IRC 4982(a), (b)
+//
+// Arguments:
+//   - ordinaryIncome: Ordinary income of the calendar year (cents)
+//   - capitalGain: Capital gain net income (cents)
+//   - priorShortfall: Last year's income not distributed by the end of last year (cents)
+//   - distributed: Dividends for the year and other amounts that count as distributed (cents)
 func FundDistributionTax(ordinaryIncome, capitalGain, priorShortfall, distributed int64) (int64, error) {
 	if ordinaryIncome < 0 || ordinaryIncome > 1_000_000_000_000 {
 		return 0, &RangeError{"FundDistributionTax", "ordinaryIncome", ordinaryIncome, 0, 1_000_000_000_000}
@@ -3594,6 +4153,9 @@ func fundDistributionTax(ordinaryIncome, capitalGain, priorShortfall, distribute
 // that information the tax is the tax on those chemicals (see SuperfundChemicalTax).
 //
 // Law: IRC 4671(b)(2); IRS Instructions for Form 6627
+//
+// Arguments:
+//   - entryValue: Appraised value at entry (cents)
 func ImportedSubstanceFallbackTax(entryValue int64) (int64, error) {
 	if entryValue < 0 || entryValue > 1_000_000_000_000 {
 		return 0, &RangeError{"ImportedSubstanceFallbackTax", "entryValue", entryValue, 0, 1_000_000_000_000}
@@ -3610,6 +4172,9 @@ func importedSubstanceFallbackTax(entryValue int64) int64 {
 // agency withholds it.
 //
 // Law: IRC 5000C(a)
+//
+// Arguments:
+//   - payment: Contract payment (cents)
 func ForeignProcurementTax(payment int64) (int64, error) {
 	if payment < 0 || payment > 1_000_000_000_000 {
 		return 0, &RangeError{"ForeignProcurementTax", "payment", payment, 0, 1_000_000_000_000}
@@ -3627,6 +4192,11 @@ func foreignProcurementTax(payment int64) int64 {
 // here.
 //
 // Law: 19 U.S.C. 58c; 19 CFR 24.23(b)(1); CBP Dec. 25-10 and 26-14
+//
+// Arguments:
+//   - customsValue: Customs value of the goods (cents)
+//   - fiscalYear: Date of entry (0 October 2025 to September 2026, 1 October 2026 to September 2027)
+//   - manual: Is the entry on paper? (0 No, 1 Yes)
 func MerchandiseProcessingFee(customsValue, fiscalYear, manual int64) (int64, error) {
 	if customsValue < 0 || customsValue > 1_000_000_000_000 {
 		return 0, &RangeError{"MerchandiseProcessingFee", "customsValue", customsValue, 0, 1_000_000_000_000}
@@ -3671,6 +4241,10 @@ func merchandiseProcessingFee(customsValue, fiscalYear, manual int64) int64 {
 // 2026: $2.77, $8.30 and $12.45).
 //
 // Law: 19 U.S.C. 58c; 19 CFR 24.23(b)(2); CBP Dec. 25-10 and 26-14
+//
+// Arguments:
+//   - fiscalYear: Date of entry (0 October 2025 to September 2026, 1 October 2026 to September 2027)
+//   - how: How the entry is made (0 Electronic, 1 On paper, 2 Prepared by customs staff)
 func InformalEntryFee(fiscalYear, how int64) (int64, error) {
 	if fiscalYear < 0 || fiscalYear > 1 {
 		return 0, &RangeError{"InformalEntryFee", "fiscalYear", fiscalYear, 0, 1}
@@ -3706,6 +4280,13 @@ func informalEntryFee(fiscalYear, how int64) int64 {
 // employees or twice that pay. For two years only.
 //
 // Law: IRC 45R(b), (c), (d); Rev. Proc. 2025-32
+//
+// Arguments:
+//   - premiumsPaid: Premiums the employer paid (cents)
+//   - premiumLimit: The same premiums at the average small-group price of the area (cents)
+//   - fullTimeEmployees: Full-time equivalent employees, rounded down, without owners and family (whole number)
+//   - averageWageThousands: Average yearly wages, in whole thousands of dollars, rounded down (whole number)
+//   - taxExempt: Is the employer tax-exempt? (0 No, 1 Yes)
 func SmallEmployerHealthCredit(premiumsPaid, premiumLimit, fullTimeEmployees, averageWageThousands, taxExempt int64) (int64, error) {
 	if premiumsPaid < 0 || premiumsPaid > 1_000_000_000 {
 		return 0, &RangeError{"SmallEmployerHealthCredit", "premiumsPaid", premiumsPaid, 0, 1_000_000_000}
@@ -3750,6 +4331,11 @@ func smallEmployerHealthCredit(premiumsPaid, premiumLimit, fullTimeEmployees, av
 // limited below $500 nor allowed above $5,000.
 //
 // Law: IRC 45E(a), (b), (c), (e)(4)
+//
+// Arguments:
+//   - startupCosts: Ordinary costs to set up and run the plan this year (cents)
+//   - employees: Employees paid at least $5,000 last year (whole number)
+//   - eligibleLowerPaid: Employees who may join the plan and are not highly compensated (whole number)
 func PensionStartupCredit(startupCosts, employees, eligibleLowerPaid int64) (int64, error) {
 	if startupCosts < 0 || startupCosts > 1_000_000_000_000 {
 		return 0, &RangeError{"PensionStartupCredit", "startupCosts", startupCosts, 0, 1_000_000_000_000}
@@ -3783,6 +4369,11 @@ func pensionStartupCredit(startupCosts, employees, eligibleLowerPaid int64) int6
 // limit (first set at $100,000) do not count.
 //
 // Law: IRC 45E(f)
+//
+// Arguments:
+//   - contribution: Employer contribution for this employee, without the employee's own deferrals (cents)
+//   - planYear: Year of the plan: 1 for the year it was set up (whole number)
+//   - employees: Employees paid at least $5,000 last year (whole number)
 func PensionContributionCredit(contribution, planYear, employees int64) (int64, error) {
 	if contribution < 0 || contribution > 1_000_000_000_000 {
 		return 0, &RangeError{"PensionContributionCredit", "contribution", contribution, 0, 1_000_000_000_000}
@@ -3826,6 +4417,10 @@ func pensionContributionCredit(contribution, planYear, employees int64) int64 {
 // and only employees below a pay limit.
 //
 // Law: IRC 45S(a), (b), (c)(1)(B)
+//
+// Arguments:
+//   - leaveWages: Wages paid during leave, or premiums if elected (cents)
+//   - payPercent: Leave pay as a percent of normal wages, whole points (whole number)
 func PaidLeaveCredit(leaveWages, payPercent int64) (int64, error) {
 	if leaveWages < 0 || leaveWages > 1_000_000_000_000 {
 		return 0, &RangeError{"PaidLeaveCredit", "leaveWages", leaveWages, 0, 1_000_000_000_000}
@@ -3851,6 +4446,11 @@ func paidLeaveCredit(leaveWages, payPercent int64) int64 {
 // employees find care, at most $500,000 ($600,000 for a small business).
 //
 // Law: IRC 45F(a), (b)(1)
+//
+// Arguments:
+//   - careCosts: Child care facility costs and payments to a licensed provider (cents)
+//   - referralCosts: Costs of resource and referral services (cents)
+//   - smallBusiness: Is it an eligible small business? (0 No, 1 Yes)
 func ChildCareCredit(careCosts, referralCosts, smallBusiness int64) (int64, error) {
 	if careCosts < 0 || careCosts > 1_000_000_000_000 {
 		return 0, &RangeError{"ChildCareCredit", "careCosts", careCosts, 0, 1_000_000_000_000}
@@ -3885,6 +4485,9 @@ func childCareCredit(careCosts, referralCosts, smallBusiness int64) int64 {
 // year.
 //
 // Law: IRC 45P(a), (b)(1)
+//
+// Arguments:
+//   - differentialPay: Differential wage payments to this employee in the year (cents)
 func MilitaryDifferentialPayCredit(differentialPay int64) (int64, error) {
 	if differentialPay < 0 || differentialPay > 1_000_000_000_000 {
 		return 0, &RangeError{"MilitaryDifferentialPayCredit", "differentialPay", differentialPay, 0, 1_000_000_000_000}
@@ -3902,6 +4505,11 @@ func militaryDifferentialPayCredit(differentialPay int64) int64 {
 // companies elect under section 280C(c).
 //
 // Law: IRC 41(a)(1), (c)(1), (c)(2)
+//
+// Arguments:
+//   - researchExpenses: Qualified research expenses this year (cents)
+//   - fixedBase: Fixed-base percentage, at most 16% (per 100,000: 1% is 1000)
+//   - averageReceipts: Average gross receipts of the last four years (cents)
 func ResearchCredit(researchExpenses, fixedBase, averageReceipts int64) (int64, error) {
 	if researchExpenses < 0 || researchExpenses > 1_000_000_000_000 {
 		return 0, &RangeError{"ResearchCredit", "researchExpenses", researchExpenses, 0, 1_000_000_000_000}
@@ -3924,6 +4532,12 @@ func researchCredit(researchExpenses, fixedBase, averageReceipts int64) int64 {
 // reduction that some companies elect under section 280C(c).
 //
 // Law: IRC 41(c)(4)
+//
+// Arguments:
+//   - researchExpenses: Qualified research expenses this year (cents)
+//   - oneYearAgo: Qualified research expenses last year (cents)
+//   - twoYearsAgo: Two years ago (cents)
+//   - threeYearsAgo: Three years ago (cents)
 func ResearchCreditSimplified(researchExpenses, oneYearAgo, twoYearsAgo, threeYearsAgo int64) (int64, error) {
 	if researchExpenses < 0 || researchExpenses > 1_000_000_000_000 {
 		return 0, &RangeError{"ResearchCreditSimplified", "researchExpenses", researchExpenses, 0, 1_000_000_000_000}
@@ -3954,6 +4568,10 @@ func researchCreditSimplified(researchExpenses, oneYearAgo, twoYearsAgo, threeYe
 // a partnership or S corporation count at the owner's level.
 //
 // Law: IRC 170(b)(1)(H), (I)
+//
+// Arguments:
+//   - gifts: Charitable gifts within the percentage limits (cents)
+//   - contributionBase: Adjusted gross income without any loss carryback (cents)
 func CharitableDeductionAfterFloor(gifts, contributionBase int64) (int64, error) {
 	if gifts < 0 || gifts > 1_000_000_000_000 {
 		return 0, &RangeError{"CharitableDeductionAfterFloor", "gifts", gifts, 0, 1_000_000_000_000}
@@ -3973,6 +4591,10 @@ func charitableDeductionAfterFloor(gifts, contributionBase int64) int64 {
 // buys fuel at the pump has already paid it in the price.
 //
 // Law: IRC 4081(a)(2), 4041(a)(1)(C)(iii), 4041(d)
+//
+// Arguments:
+//   - gallons: Gallons removed, imported or sold (whole number)
+//   - fuel: Kind of fuel (0 Gasoline, 1 Diesel or kerosene, 2 Diesel-water emulsion, 3 Dyed or otherwise exempt fuel (tank fund part only), 4 Dyed diesel used in an intercity bus (tank fund part already paid))
 func HighwayFuelTax(gallons, fuel int64) (int64, error) {
 	if gallons < 0 || gallons > 1_000_000_000_000 {
 		return 0, &RangeError{"HighwayFuelTax", "gallons", gallons, 0, 1_000_000_000_000}
@@ -4009,6 +4631,10 @@ func highwayFuelTax(gallons, fuel int64) int64 {
 // program bears the surtax on top of the noncommercial rate (or the aviation gasoline rate).
 //
 // Law: IRC 4081(a)(2)(A)(ii), (B), (C); 4043(b)
+//
+// Arguments:
+//   - gallons: Gallons of fuel (whole number)
+//   - fuel: Kind of fuel and use (0 Aviation gasoline, 1 Kerosene for noncommercial aviation, 2 Kerosene for commercial aviation by a registered airline, 3 Kerosene for a nontaxable aviation use (tank fund part only), 4 Surtax on fuel used in a fractional ownership program)
 func AviationFuelTax(gallons, fuel int64) (int64, error) {
 	if gallons < 0 || gallons > 1_000_000_000_000 {
 		return 0, &RangeError{"AviationFuelTax", "gallons", gallons, 0, 1_000_000_000_000}
@@ -4045,6 +4671,10 @@ func aviationFuelTax(gallons, fuel int64) int64 {
 // equivalents, to the nearest whole equivalent as in the example of the Form 720 instructions.
 //
 // Law: IRC 4041(a)(2)(C), (D), (a)(3)(D); Instructions for Form 720 (Rev. June 2026)
+//
+// Arguments:
+//   - quantity: Quantity in the unit chosen (whole number)
+//   - measure: Fuel and unit of measure (0 LPG in gallons, 1 LPG in pounds, 2 CNG in cubic feet, 3 CNG in pounds, 4 LNG in gallons, 5 LNG in pounds)
 func AlternativeFuelEquivalents(quantity, measure int64) (int64, error) {
 	if quantity < 0 || quantity > 1_000_000_000_000 {
 		return 0, &RangeError{"AlternativeFuelEquivalents", "quantity", quantity, 0, 1_000_000_000_000}
@@ -4085,6 +4715,10 @@ func alternativeFuelEquivalents(quantity, measure int64) int64 {
 // motorboat. For LPG, CNG and LNG first convert the quantity with AlternativeFuelEquivalents.
 //
 // Law: IRC 4041(a)(2), (a)(3), (d)(1)
+//
+// Arguments:
+//   - equivalents: Gallon equivalents (LPG, CNG, LNG) or gallons (other fuels) (whole number)
+//   - fuel: Kind of fuel (0 LPG (propane): gasoline gallon equivalents, 1 Compressed natural gas: gasoline gallon equivalents, 2 Liquefied natural gas: diesel gallon equivalents, 3 P-series fuel or liquefied hydrogen, 4 Liquid fuel from coal or biomass)
 func AlternativeFuelTax(equivalents, fuel int64) (int64, error) {
 	if equivalents < 0 || equivalents > 1_000_000_000_000 {
 		return 0, &RangeError{"AlternativeFuelTax", "equivalents", equivalents, 0, 1_000_000_000_000}
@@ -4122,6 +4756,10 @@ func alternativeFuelTax(equivalents, fuel int64) int64 {
 // when the fuel left the terminal.
 //
 // Law: IRC 4042(b)(1)-(3)
+//
+// Arguments:
+//   - gallons: Gallons used on the listed waterways (whole number)
+//   - tankFund: Was the 0.1 cent tank fund tax already paid on this fuel? (0 Already paid, 1 Not yet paid (such as residual fuel oil))
 func InlandWaterwayFuelTax(gallons, tankFund int64) (int64, error) {
 	if gallons < 0 || gallons > 1_000_000_000_000 {
 		return 0, &RangeError{"InlandWaterwayFuelTax", "gallons", gallons, 0, 1_000_000_000_000}
@@ -4146,6 +4784,9 @@ func inlandWaterwayFuelTax(gallons, tankFund int64) int64 {
 // 55,000 pounds or more, before the logging reduction.
 //
 // Law: IRC 4481(a); 26 CFR 41.4481-1(c)(1)
+//
+// Arguments:
+//   - weight: Taxable gross weight in pounds: vehicle, usual trailers and maximum usual load (whole number)
 func HeavyVehicleAnnualTax(weight int64) (int64, error) {
 	if weight < 0 || weight > 1_000_000 {
 		return 0, &RangeError{"HeavyVehicleAnnualTax", "weight", weight, 0, 1_000_000}
@@ -4169,6 +4810,11 @@ func heavyVehicleAnnualTax(weight int64) int64 {
 //
 // Law: IRC 4481(a), (c), 4483(e); 26 CFR 41.4481-1(c); Instructions for Form 2290 (Rev. July 2026),
 // Tables I and II
+//
+// Arguments:
+//   - weight: Taxable gross weight in pounds: vehicle, usual trailers and maximum usual load (whole number)
+//   - months: Months from the month of first use through June: 12 for July, 1 for June (whole number)
+//   - logging: Used only to haul logs from the forest and registered for that? (0 No, 1 Yes)
 func HeavyVehicleUseTax(weight, months, logging int64) (int64, error) {
 	if weight < 0 || weight > 1_000_000 {
 		return 0, &RangeError{"HeavyVehicleUseTax", "weight", weight, 0, 1_000_000}
@@ -4195,6 +4841,10 @@ func heavyVehicleUseTax(weight, months, logging int64) int64 {
 // sold with it. Lighter vehicles are exempt.
 //
 // Law: IRC 4051(a)(1), (d)
+//
+// Arguments:
+//   - price: Sales price of the vehicle, with parts sold with it (cents)
+//   - tireTax: Federal tire tax (IRC 4071) already paid on its tires (cents)
 func HeavyTruckRetailTax(price, tireTax int64) (int64, error) {
 	if price < 0 || price > 1_000_000_000_000 {
 		return 0, &RangeError{"HeavyTruckRetailTax", "price", price, 0, 1_000_000_000_000}
@@ -4214,6 +4864,9 @@ func heavyTruckRetailTax(price, tireTax int64) int64 {
 // above that the whole total is taxed. Replacement parts do not count.
 //
 // Law: IRC 4051(b)
+//
+// Arguments:
+//   - partsAndLabor: Total price of parts and installation in the six months (cents)
 func HeavyTruckPartsTax(partsAndLabor int64) (int64, error) {
 	if partsAndLabor < 0 || partsAndLabor > 1_000_000_000_000 {
 		return 0, &RangeError{"HeavyTruckPartsTax", "partsAndLabor", partsAndLabor, 0, 1_000_000_000_000}
@@ -4233,6 +4886,11 @@ func heavyTruckPartsTax(partsAndLabor int64) int64 {
 // super single tires. A part of 10 pounds is taxed in proportion.
 //
 // Law: IRC 4071(a); Instructions for Form 720, IRS Nos. 108, 109, 113
+//
+// Arguments:
+//   - tires: Number of tires of this rating (whole number)
+//   - ratedLoad: Maximum rated load of one tire, in pounds (whole number)
+//   - kind: Kind of tire (0 Standard tire or super single for steering, 1 Bias ply or other super single)
 func HighwayTireTax(tires, ratedLoad, kind int64) (int64, error) {
 	if tires < 0 || tires > 10_000_000 {
 		return 0, &RangeError{"HighwayTireTax", "tires", tires, 0, 10_000_000}
@@ -4261,6 +4919,9 @@ func highwayTireTax(tires, ratedLoad, kind int64) int64 {
 // covered.
 //
 // Law: IRC 4064(a); 26 CFR 48.4064-1(b)(6)
+//
+// Arguments:
+//   - mpgTenths: Combined fuel economy in tenths of a mile per gallon (22.5 mpg is 225), as set by the EPA (whole number)
 func GasGuzzlerTax(mpgTenths int64) (int64, error) {
 	if mpgTenths < 0 || mpgTenths > 10_000 {
 		return 0, &RangeError{"GasGuzzlerTax", "mpgTenths", mpgTenths, 0, 10_000}
@@ -4309,6 +4970,10 @@ func gasGuzzlerTax(mpgTenths int64) int64 {
 // passenger on each takeoff-and-landing segment. Segments to or from a rural airport are not counted.
 //
 // Law: IRC 4261(a), (b); Rev. Proc. 2025-32, sec. 4.44
+//
+// Arguments:
+//   - fare: Fare or charter price before tax (cents)
+//   - passengerSegments: Domestic segments times passengers (whole number)
 func AirTicketTax(fare, passengerSegments int64) (int64, error) {
 	if fare < 0 || fare > 1_000_000_000_000 {
 		return 0, &RangeError{"AirTicketTax", "fare", fare, 0, 1_000_000_000_000}
@@ -4327,6 +4992,10 @@ func airTicketTax(fare, passengerSegments int64) int64 {
 // ($23.40), or each departure between the mainland and Alaska or Hawaii ($11.70).
 //
 // Law: IRC 4261(c); Rev. Proc. 2025-32, sec. 4.44
+//
+// Arguments:
+//   - trips: Passengers times taxable arrivals or departures (whole number)
+//   - route: Kind of trip (0 International arrival or departure, 1 Departure to or from Alaska or Hawaii)
 func InternationalAirTax(trips, route int64) (int64, error) {
 	if trips < 0 || trips > 1_000_000_000 {
 		return 0, &RangeError{"InternationalAirTax", "trips", trips, 0, 1_000_000_000}
@@ -4350,6 +5019,9 @@ func internationalAirTax(trips, route int64) int64 {
 // AirCargoTax computes the 6.25% tax on amounts paid to ship property by air within the United States.
 //
 // Law: IRC 4271(a)
+//
+// Arguments:
+//   - paid: Amount paid to the air carrier (cents)
 func AirCargoTax(paid int64) (int64, error) {
 	if paid < 0 || paid > 1_000_000_000_000 {
 		return 0, &RangeError{"AirCargoTax", "paid", paid, 0, 1_000_000_000_000}
@@ -4365,6 +5037,9 @@ func airCargoTax(paid int64) int64 {
 // exchange service. Long-distance, bundled and wireless service is not taxed.
 //
 // Law: IRC 4251
+//
+// Arguments:
+//   - billed: Amount billed for local-only service (cents)
 func LocalTelephoneTax(billed int64) (int64, error) {
 	if billed < 0 || billed > 1_000_000_000_000 {
 		return 0, &RangeError{"LocalTelephoneTax", "billed", billed, 0, 1_000_000_000_000}
@@ -4379,6 +5054,9 @@ func localTelephoneTax(billed int64) int64 {
 // IndoorTanningTax computes the 10% tax a salon adds to the price of ultraviolet tanning.
 //
 // Law: IRC 5000B(a)
+//
+// Arguments:
+//   - paid: Amount paid for tanning, not counting this tax (cents)
 func IndoorTanningTax(paid int64) (int64, error) {
 	if paid < 0 || paid > 1_000_000_000_000 {
 		return 0, &RangeError{"IndoorTanningTax", "paid", paid, 0, 1_000_000_000_000}
@@ -4394,6 +5072,9 @@ func indoorTanningTax(paid int64) int64 {
 // the tax separately: the law then presumes that the price includes it.
 //
 // Law: IRC 5000B(a); 26 CFR 49.5000B-1(d)(1)(i), (g) Example 1
+//
+// Arguments:
+//   - total: Total charged (cents)
 func IndoorTanningTaxIncluded(total int64) (int64, error) {
 	if total < 0 || total > 1_000_000_000_000 {
 		return 0, &RangeError{"IndoorTanningTaxIncluded", "total", total, 0, 1_000_000_000_000}
@@ -4410,6 +5091,11 @@ func indoorTanningTaxIncluded(total int64) int64 {
 // with different prices per ton separately.
 //
 // Law: IRC 4121(a), (b)
+//
+// Arguments:
+//   - tons: Tons of 2,000 pounds, in hundredths (in hundredths: 12.5 is 1250)
+//   - price: Sales price of this coal at the mine (cents)
+//   - mine: Kind of mine (0 Underground, 1 Surface)
 func CoalTax(tons, price, mine int64) (int64, error) {
 	if tons < 0 || tons > 100_000_000_000 {
 		return 0, &RangeError{"CoalTax", "tons", tons, 0, 100_000_000_000}
@@ -4437,6 +5123,10 @@ func coalTax(tons, price, mine int64) int64 {
 // contained in the dose (MMR contains three).
 //
 // Law: IRC 4131(b)
+//
+// Arguments:
+//   - doses: Doses sold (whole number)
+//   - vaccines: Taxable vaccines combined in one dose (whole number)
 func VaccineTax(doses, vaccines int64) (int64, error) {
 	if doses < 0 || doses > 10_000_000_000 {
 		return 0, &RangeError{"VaccineTax", "doses", doses, 0, 10_000_000_000}
@@ -4455,6 +5145,10 @@ func vaccineTax(doses, vaccines int64) int64 {
 // and on imported petroleum products. The 9-cent oil spill tax ended on December 31, 2025.
 //
 // Law: IRC 4611(a)-(c), 4612(a)(8), (9); Instructions for Form 6627 (Rev. January 2026)
+//
+// Arguments:
+//   - barrels: Whole barrels of 42 gallons (whole number)
+//   - gallons: Gallons beyond the whole barrels (whole number)
 func SuperfundPetroleumTax(barrels, gallons int64) (int64, error) {
 	if barrels < 0 || barrels > 10_000_000_000 {
 		return 0, &RangeError{"SuperfundPetroleumTax", "barrels", barrels, 0, 10_000_000_000}
@@ -4474,6 +5168,10 @@ func superfundPetroleumTax(barrels, gallons int64) int64 {
 // recycled metals are exempt (IRC 4662).
 //
 // Law: IRC 4661(b), 4662(a)(4), (5)
+//
+// Arguments:
+//   - tons: Tons of 2,000 pounds (gases: the equivalent volume), in hundredths (in hundredths: 12.5 is 1250)
+//   - chemical: Chemical (0 Acetylene, 1 Benzene, 2 Butane, 3 Butylene, 4 Butadiene, 5 Ethylene, 6 Methane, 7 Naphthalene, 8 Propylene, 9 Toluene, 10 Xylene, 11 Ammonia, 12 Antimony, 13 Antimony trioxide, 14 Arsenic, 15 Arsenic trioxide, 16 Barium sulfide, 17 Bromine, 18 Cadmium, 19 Chlorine, 20 Chromium, 21 Chromite, 22 Potassium dichromate, 23 Sodium dichromate, 24 Cobalt, 25 Cupric sulfate, 26 Cupric oxide, 27 Cuprous oxide, 28 Hydrochloric acid, 29 Hydrogen fluoride, 30 Lead oxide, 31 Mercury, 32 Nickel, 33 Phosphorus, 34 Stannous chloride, 35 Stannic chloride, 36 Zinc chloride, 37 Zinc sulfate, 38 Potassium hydroxide, 39 Sodium hydroxide, 40 Sulfuric acid, 41 Nitric acid)
 func SuperfundChemicalTax(tons, chemical int64) (int64, error) {
 	if tons < 0 || tons > 100_000_000_000 {
 		return 0, &RangeError{"SuperfundChemicalTax", "tons", tons, 0, 100_000_000_000}
@@ -4659,6 +5357,11 @@ func superfundChemicalTax(tons, chemical int64) int64 {
 // chemicals and feedstock are exempt.
 //
 // Law: IRC 4681(b)(1), 4682(b)
+//
+// Arguments:
+//   - pounds: Pounds sold or used, in hundredths (in hundredths: 12.5 is 1250)
+//   - chemical: Chemical (0 CFC-11, 1 CFC-12, 2 CFC-113, 3 CFC-114, 4 CFC-115, 5 Halon-1211, 6 Halon-1301, 7 Halon-2402, 8 Carbon tetrachloride, 9 Methyl chloroform, 10 CFC-13 or CFC-111 or CFC-112 or CFC-211 to CFC-217)
+//   - year: Calendar year of the sale or use (whole number)
 func OzoneChemicalTax(pounds, chemical, year int64) (int64, error) {
 	if pounds < 0 || pounds > 1_000_000_000 {
 		return 0, &RangeError{"OzoneChemicalTax", "pounds", pounds, 0, 1_000_000_000}
@@ -4723,6 +5426,9 @@ func ozoneChemicalTax(pounds, chemical, year int64) int64 {
 // when the weight of the chemicals cannot be determined: 1% of the entry value.
 //
 // Law: IRC 4681(b)(2); Instructions for Form 6627 (Rev. January 2026), Part V
+//
+// Arguments:
+//   - entryValue: Entry value of the products (cents)
 func OzoneImportedProductTax(entryValue int64) (int64, error) {
 	if entryValue < 0 || entryValue > 1_000_000_000_000 {
 		return 0, &RangeError{"OzoneImportedProductTax", "entryValue", entryValue, 0, 1_000_000_000_000}
@@ -4739,6 +5445,10 @@ func ozoneImportedProductTax(entryValue int64) int64 {
 // the piece: use ArrowShaftTax.
 //
 // Law: IRC 4161(a), (b)(1)
+//
+// Arguments:
+//   - price: Manufacturer's or importer's sale price (cents)
+//   - article: Kind of article (0 Fishing equipment other than rods and poles, 1 Electric outboard motor, 2 Fishing tackle box, 3 Bow with a peak draw weight of 30 pounds or more, 4 Bow part or accessory or quiver or broadhead or point)
 func SportFishingArcheryTax(price, article int64) (int64, error) {
 	if price < 0 || price > 1_000_000_000_000 {
 		return 0, &RangeError{"SportFishingArcheryTax", "price", price, 0, 1_000_000_000_000}
@@ -4775,6 +5485,10 @@ func sportFishingArcheryTax(price, article int64) int64 {
 // each, at most $10 each.
 //
 // Law: IRC 4161(a)(1)(A), (B)
+//
+// Arguments:
+//   - price: Sale price of one rod or pole (cents)
+//   - rods: Number of rods or poles at that price (whole number)
 func FishingRodTax(price, rods int64) (int64, error) {
 	if price < 0 || price > 1_000_000_000 {
 		return 0, &RangeError{"FishingRodTax", "price", price, 0, 1_000_000_000}
@@ -4792,6 +5506,9 @@ func fishingRodTax(price, rods int64) int64 {
 // ArrowShaftTax computes the 2026 tax of 65 cents on the first sale of each arrow shaft.
 //
 // Law: IRC 4161(b)(2); Rev. Proc. 2025-32, sec. 4.43
+//
+// Arguments:
+//   - shafts: Arrow shafts sold (whole number)
 func ArrowShaftTax(shafts int64) (int64, error) {
 	if shafts < 0 || shafts > 1_000_000_000 {
 		return 0, &RangeError{"ArrowShaftTax", "shafts", shafts, 0, 1_000_000_000}
@@ -4807,6 +5524,10 @@ func arrowShaftTax(shafts int64) int64 {
 // and ammunition. Makers of fewer than 50 guns a year and sales to the military are exempt.
 //
 // Law: IRC 4181
+//
+// Arguments:
+//   - price: Manufacturer's or importer's sale price (cents)
+//   - article: Kind of article (0 Pistol or revolver, 1 Other firearm or shells or cartridges)
 func FirearmsAmmunitionTax(price, article int64) (int64, error) {
 	if price < 0 || price > 1_000_000_000_000 {
 		return 0, &RangeError{"FirearmsAmmunitionTax", "price", price, 0, 1_000_000_000_000}
@@ -4832,6 +5553,10 @@ func firearmsAmmunitionTax(price, article int64) int64 {
 // silencers, short-barreled guns and others. Registration is still required.
 //
 // Law: IRC 5811(a), 5821(a), as amended by Public Law 119-21
+//
+// Arguments:
+//   - count: Number of firearms (whole number)
+//   - event: What happened (0 Machine gun or destructive device transferred, 1 Other registered firearm transferred, 2 Machine gun or destructive device made, 3 Other registered firearm made)
 func NfaTransferMakingTax(count, event int64) (int64, error) {
 	if count < 0 || count > 1_000_000_000 {
 		return 0, &RangeError{"NfaTransferMakingTax", "count", count, 0, 1_000_000_000}
@@ -4865,6 +5590,10 @@ func nfaTransferMakingTax(count, event int64) int64 {
 // year.
 //
 // Law: IRC 5801; 27 CFR 479.31, 479.32, 479.32a
+//
+// Arguments:
+//   - places: Places of business (whole number)
+//   - business: Kind of business (0 Importer or manufacturer, 1 Importer or manufacturer with gross receipts under $500000 last year, 2 Dealer)
 func NfaOccupationalTax(places, business int64) (int64, error) {
 	if places < 0 || places > 1_000_000 {
 		return 0, &RangeError{"NfaOccupationalTax", "places", places, 0, 1_000_000}
@@ -4893,6 +5622,9 @@ func nfaOccupationalTax(places, business int64) int64 {
 // berths that sail over one or more nights or offer gambling beyond U.S. waters.
 //
 // Law: IRC 4471, 4472
+//
+// Arguments:
+//   - passengers: Passengers on covered voyages (whole number)
 func ShipPassengerTax(passengers int64) (int64, error) {
 	if passengers < 0 || passengers > 1_000_000_000 {
 		return 0, &RangeError{"ShipPassengerTax", "passengers", passengers, 0, 1_000_000_000}
@@ -4908,6 +5640,9 @@ func shipPassengerTax(passengers int64) int64 {
 // between U.S. ports by ship (for passengers, on the fare). Exports are exempt.
 //
 // Law: IRC 4461(b); 19 CFR 24.24(a)
+//
+// Arguments:
+//   - value: Value of the cargo, or passenger fares (cents)
 func HarborMaintenanceTax(value int64) (int64, error) {
 	if value < 0 || value > 1_000_000_000_000 {
 		return 0, &RangeError{"HarborMaintenanceTax", "value", value, 0, 1_000_000_000_000}
@@ -4924,6 +5659,10 @@ func harborMaintenanceTax(value int64) int64 {
 // each dollar or part of a dollar. Many tax treaties waive it.
 //
 // Law: IRC 4371; 26 CFR 46.4371-3(a)
+//
+// Arguments:
+//   - premium: Premium payment (cents)
+//   - kind: Kind of policy (0 Casualty insurance or indemnity bond, 1 Life or sickness or accident insurance or annuity, 2 Reinsurance)
 func ForeignInsuranceTax(premium, kind int64) (int64, error) {
 	if premium < 0 || premium > 1_000_000_000_000 {
 		return 0, &RangeError{"ForeignInsuranceTax", "premium", premium, 0, 1_000_000_000_000}
@@ -4953,6 +5692,10 @@ func foreignInsuranceTax(premium, kind int64) int64 {
 // issue to maturity.
 //
 // Law: IRC 4701(a)
+//
+// Arguments:
+//   - principal: Principal amount (cents)
+//   - years: Calendar years touched from issue to maturity, first and last included (whole number)
 func UnregisteredObligationTax(principal, years int64) (int64, error) {
 	if principal < 0 || principal > 1_000_000_000_000 {
 		return 0, &RangeError{"UnregisteredObligationTax", "principal", principal, 0, 1_000_000_000_000}
@@ -4972,6 +5715,9 @@ func unregisteredObligationTax(principal, years int64) int64 {
 // U.S. bank account or a U.S. card are exempt.
 //
 // Law: IRC 4475
+//
+// Arguments:
+//   - transferred: Amount of the transfer (cents)
 func RemittanceTransferTax(transferred int64) (int64, error) {
 	if transferred < 0 || transferred > 1_000_000_000_000 {
 		return 0, &RangeError{"RemittanceTransferTax", "transferred", transferred, 0, 1_000_000_000_000}
@@ -4988,6 +5734,10 @@ func remittanceTransferTax(transferred int64) int64 {
 // coin-operated machines and state lotteries are exempt.
 //
 // Law: IRC 4401(a)
+//
+// Arguments:
+//   - wagers: Total wagers accepted, before paying winners (cents)
+//   - legality: Is the wager authorized under state law? (0 Authorized, 1 Not authorized)
 func WageringTax(wagers, legality int64) (int64, error) {
 	if wagers < 0 || wagers > 1_000_000_000_000 {
 		return 0, &RangeError{"WageringTax", "wagers", wagers, 0, 1_000_000_000_000}
@@ -5014,6 +5764,11 @@ func wageringTax(wagers, legality int64) int64 {
 // the table of Form 11-C.
 //
 // Law: IRC 4411, 4901(b); Form 11-C (Rev. December 2017), line 2
+//
+// Arguments:
+//   - persons: Principals and agents who accept wagers (whole number)
+//   - months: Months from the month of starting through June: 12 for July or a renewal, 1 for June (whole number)
+//   - legality: Are all wagers authorized under state law? (0 Authorized, 1 Not authorized)
 func WageringOccupationalTax(persons, months, legality int64) (int64, error) {
 	if persons < 0 || persons > 1_000_000 {
 		return 0, &RangeError{"WageringOccupationalTax", "persons", persons, 0, 1_000_000}
@@ -5043,6 +5798,10 @@ func wageringOccupationalTax(persons, months, legality int64) int64 {
 // claims the difference back.
 //
 // Law: IRC 5001(a)(1), (c)
+//
+// Arguments:
+//   - proofGallons: Proof gallons removed in the calendar year, in hundredths (in hundredths: 12.5 is 1250)
+//   - rates: Which rates apply (0 Reduced rates (domestic distiller or processor), 1 Full rate (importer at entry))
 func DistilledSpiritsTax(proofGallons, rates int64) (int64, error) {
 	if proofGallons < 0 || proofGallons > 100_000_000_000 {
 		return 0, &RangeError{"DistilledSpiritsTax", "proofGallons", proofGallons, 0, 100_000_000_000}
@@ -5068,6 +5827,10 @@ func distilledSpiritsTax(proofGallons, rates int64) int64 {
 // Wine over 24% alcohol is taxed as spirits.
 //
 // Law: IRC 5041(b), (d); 27 CFR 24.270
+//
+// Arguments:
+//   - gallons: Wine gallons (231 cubic inches) of this class removed, in hundredths (in hundredths: 12.5 is 1250)
+//   - class: Tax class (0 Still wine up to 16% alcohol, 1 Still wine over 16% up to 21%, 2 Still wine over 21% up to 24%, 3 Champagne and other sparkling wine, 4 Artificially carbonated wine, 5 Hard cider)
 func WineTax(gallons, class int64) (int64, error) {
 	if gallons < 0 || gallons > 100_000_000_000 {
 		return 0, &RangeError{"WineTax", "gallons", gallons, 0, 100_000_000_000}
@@ -5109,6 +5872,10 @@ func wineTax(gallons, class int64) int64 {
 // 620,000 (hard cider: 6.2, 5.6 and 3.3 cents). An importer claims it as a refund.
 //
 // Law: IRC 5041(c)(1)
+//
+// Arguments:
+//   - gallons: Wine gallons produced and removed in the calendar year, in hundredths (in hundredths: 12.5 is 1250)
+//   - kind: Kind of wine (0 Wine other than hard cider, 1 Hard cider)
 func WineProducerCredit(gallons, kind int64) (int64, error) {
 	if gallons < 0 || gallons > 100_000_000_000 {
 		return 0, &RangeError{"WineProducerCredit", "gallons", gallons, 0, 100_000_000_000}
@@ -5147,6 +5914,10 @@ func wineProducerCredit(gallons, kind int64) int64 {
 // year's gallons separately.
 //
 // Law: IRC 5041(b), (c), (d)
+//
+// Arguments:
+//   - gallons: Wine gallons produced and removed in the calendar year, in hundredths (in hundredths: 12.5 is 1250)
+//   - class: Tax class (0 Still wine up to 16% alcohol, 1 Still wine over 16% up to 21%, 2 Still wine over 21% up to 24%, 3 Champagne and other sparkling wine, 4 Artificially carbonated wine, 5 Hard cider)
 func WineTaxAfterCredit(gallons, class int64) (int64, error) {
 	if gallons < 0 || gallons > 100_000_000_000 {
 		return 0, &RangeError{"WineTaxAfterCredit", "gallons", gallons, 0, 100_000_000_000}
@@ -5173,6 +5944,10 @@ func wineTaxAfterCredit(gallons, class int64) int64 {
 // back. Each day's removals are rounded to hundredths of a barrel.
 //
 // Law: IRC 5051(a)(1), (2), (6); 27 CFR 25.156, 25.157, 25.163
+//
+// Arguments:
+//   - barrels: Barrels of 31 gallons removed in the calendar year, in hundredths (in hundredths: 12.5 is 1250)
+//   - brewer: Who pays (0 Domestic brewer producing 2000000 barrels or less, 1 Larger domestic brewer, 2 Importer at entry)
 func BeerTax(barrels, brewer int64) (int64, error) {
 	if barrels < 0 || barrels > 100_000_000_000 {
 		return 0, &RangeError{"BeerTax", "barrels", barrels, 0, 100_000_000_000}
@@ -5202,6 +5977,10 @@ func beerTax(barrels, brewer int64) int64 {
 // its length.
 //
 // Law: IRC 5701(a)(1), (b)
+//
+// Arguments:
+//   - sticks: Number of cigars or cigarettes removed (whole number)
+//   - kind: Kind (0 Small cigars (up to 3 pounds per thousand), 1 Small cigarettes (up to 3 pounds per thousand), 2 Large cigarettes (over 3 pounds per thousand))
 func SmallCigarCigaretteTax(sticks, kind int64) (int64, error) {
 	if sticks < 0 || sticks > 50_000_000_000 {
 		return 0, &RangeError{"SmallCigarCigaretteTax", "sticks", sticks, 0, 50_000_000_000}
@@ -5230,6 +6009,10 @@ func smallCigarCigaretteTax(sticks, kind int64) int64 {
 // manufacturer's or importer's sale price, at most 40.26 cents a cigar.
 //
 // Law: IRC 5701(a)(2); 27 CFR 40.21, 40.22
+//
+// Arguments:
+//   - cigars: Number of cigars sold at this price (whole number)
+//   - pricePerThousand: Sale price of 1,000 of these cigars (cents)
 func LargeCigarTax(cigars, pricePerThousand int64) (int64, error) {
 	if cigars < 0 || cigars > 1_000_000_000 {
 		return 0, &RangeError{"LargeCigarTax", "cigars", cigars, 0, 1_000_000_000}
@@ -5248,6 +6031,10 @@ func largeCigarTax(cigars, pricePerThousand int64) int64 {
 // each 50 or part of 50. Pieces longer than 6 1/2 inches count once for each started 2 3/4 inches.
 //
 // Law: IRC 5701(c), (d); 27 CFR 40.351, 40.352
+//
+// Arguments:
+//   - pieces: Number of papers or tubes (whole number)
+//   - kind: Papers or tubes (0 Papers, 1 Tubes)
 func CigarettePaperTubeTax(pieces, kind int64) (int64, error) {
 	if pieces < 0 || pieces > 100_000_000_000 {
 		return 0, &RangeError{"CigarettePaperTubeTax", "pieces", pieces, 0, 100_000_000_000}
@@ -5271,6 +6058,10 @@ func cigarettePaperTubeTax(pieces, kind int64) int64 {
 // TobaccoByWeightTax computes the tax on tobacco sold by weight, part pounds in proportion.
 //
 // Law: IRC 5701(e), (f), (g); 27 CFR 40.25, 40.25a
+//
+// Arguments:
+//   - pounds: Pounds removed, in hundredths (in hundredths: 12.5 is 1250)
+//   - kind: Kind of tobacco (0 Snuff, 1 Chewing tobacco, 2 Pipe tobacco, 3 Roll-your-own tobacco)
 func TobaccoByWeightTax(pounds, kind int64) (int64, error) {
 	if pounds < 0 || pounds > 100_000_000_000 {
 		return 0, &RangeError{"TobaccoByWeightTax", "pounds", pounds, 0, 100_000_000_000}
@@ -5304,6 +6095,11 @@ func tobaccoByWeightTax(pounds, kind int64) int64 {
 // In the first year only the months from the start of business through June count.
 //
 // Law: IRC 5731, 4901(b); 27 CFR 40.31, 40.32
+//
+// Arguments:
+//   - premises: Number of premises (whole number)
+//   - months: Months from the month of starting through June: 12 for July or a renewal, 1 for June (whole number)
+//   - size: Gross receipts in the last tax year (0 $500000 or more, 1 Under $500000)
 func TobaccoOccupationalTax(premises, months, size int64) (int64, error) {
 	if premises < 0 || premises > 1_000_000 {
 		return 0, &RangeError{"TobaccoOccupationalTax", "premises", premises, 0, 1_000_000}

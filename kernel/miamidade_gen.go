@@ -9,6 +9,10 @@ package kernel
 // the rule never goes above that.
 //
 // Law: s. 166.271, Fla. Stat. (2026)
+//
+// Arguments:
+//   - charge: Amount charged for one vehicle (cents)
+//   - cityRate: Rate in the city ordinance per 100,000 (15% is 15000) (per 100,000: 1% is 1000)
 func MiamiParkingSurcharge(charge, cityRate int64) (int64, error) {
 	if charge < 0 || charge > 1_000_000_000_000 {
 		return 0, &RangeError{"MiamiParkingSurcharge", "charge", charge, 0, 1_000_000_000_000}
@@ -27,6 +31,10 @@ func miamiParkingSurcharge(charge, cityRate int64) int64 {
 // nearest cent. The millage is given in ten-thousandths of a mill, so 4.5740 mills is 45740.
 //
 // Law: s. 192.001(6), (10), Fla. Stat. (2026)
+//
+// Arguments:
+//   - value: Taxable value for this authority (cents)
+//   - millage: Millage in ten-thousandths of a mill (ten-thousandths of a mill)
 func PropertyLevy(value, millage int64) (int64, error) {
 	if value < 0 || value > 1_000_000_000_000 {
 		return 0, &RangeError{"PropertyLevy", "value", value, 0, 1_000_000_000_000}
@@ -45,6 +53,9 @@ func propertyLevy(value, millage int64) int64 {
 // adopted for 2026, in ten-thousandths of a mill; zero where the chart is blank.
 //
 // Law: Miami-Dade Property Appraiser, 2026 Adopted Millage Rates
+//
+// Arguments:
+//   - area: Millage code printed on the tax bill (0 0100 Miami, 1 0101 Miami (DDA), 2 0200 Miami Beach, 3 0201 Miami Beach (special district), 4 0300 Coral Gables, 5 0400 Hialeah, 6 0500 Miami Springs, 7 0600 North Miami, 8 0700 North Miami Beach, 9 0701 North Miami Beach (city debt levy only), 10 0800 Opa-Locka, 11 0900 South Miami, 12 1000 Homestead, 13 1100 Miami Shores, 14 1200 Bal Harbour, 15 1300 Bay Harbor Island, 16 1400 Surfside, 17 1500 West Miami, 18 1600 Florida City, 19 1700 Biscayne Park, 20 1800 El Portal, 21 1900 Golden Beach, 22 2000 Pinecrest, 23 2100 Indian Creek, 24 2200 Medley, 25 2300 North Bay Village, 26 2400 Key Biscayne, 27 2500 Sweetwater, 28 2600 Virginia Gardens, 29 2700 Hialeah Gardens, 30 2800 Aventura, 31 3000 Uninc. County, 32 3100 Sunny Isles, 33 3200 Miami Lakes, 34 3300 Palmetto Bay, 35 3400 Miami Gardens, 36 3500 Doral, 37 3600 Cutler Bay)
 func CityMillage2026(area int64) (int64, error) {
 	if area < 0 || area > 37 {
 		return 0, &RangeError{"CityMillage2026", "area", area, 0, 37}
@@ -171,6 +182,9 @@ func cityMillage2026(area int64) int64 {
 // ten-thousandths of a mill; zero where the chart is blank.
 //
 // Law: Miami-Dade Property Appraiser, 2026 Adopted Millage Rates
+//
+// Arguments:
+//   - area: Millage code printed on the tax bill (0 0100 Miami, 1 0101 Miami (DDA), 2 0200 Miami Beach, 3 0201 Miami Beach (special district), 4 0300 Coral Gables, 5 0400 Hialeah, 6 0500 Miami Springs, 7 0600 North Miami, 8 0700 North Miami Beach, 9 0701 North Miami Beach (city debt levy only), 10 0800 Opa-Locka, 11 0900 South Miami, 12 1000 Homestead, 13 1100 Miami Shores, 14 1200 Bal Harbour, 15 1300 Bay Harbor Island, 16 1400 Surfside, 17 1500 West Miami, 18 1600 Florida City, 19 1700 Biscayne Park, 20 1800 El Portal, 21 1900 Golden Beach, 22 2000 Pinecrest, 23 2100 Indian Creek, 24 2200 Medley, 25 2300 North Bay Village, 26 2400 Key Biscayne, 27 2500 Sweetwater, 28 2600 Virginia Gardens, 29 2700 Hialeah Gardens, 30 2800 Aventura, 31 3000 Uninc. County, 32 3100 Sunny Isles, 33 3200 Miami Lakes, 34 3300 Palmetto Bay, 35 3400 Miami Gardens, 36 3500 Doral, 37 3600 Cutler Bay)
 func CityDebtMillage2026(area int64) (int64, error) {
 	if area < 0 || area > 37 {
 		return 0, &RangeError{"CityDebtMillage2026", "area", area, 0, 37}
@@ -223,6 +237,9 @@ func cityDebtMillage2026(area int64) int64 {
 // where the chart is blank.
 //
 // Law: Miami-Dade Property Appraiser, 2026 Adopted Millage Rates
+//
+// Arguments:
+//   - area: Millage code printed on the tax bill (0 0100 Miami, 1 0101 Miami (DDA), 2 0200 Miami Beach, 3 0201 Miami Beach (special district), 4 0300 Coral Gables, 5 0400 Hialeah, 6 0500 Miami Springs, 7 0600 North Miami, 8 0700 North Miami Beach, 9 0701 North Miami Beach (city debt levy only), 10 0800 Opa-Locka, 11 0900 South Miami, 12 1000 Homestead, 13 1100 Miami Shores, 14 1200 Bal Harbour, 15 1300 Bay Harbor Island, 16 1400 Surfside, 17 1500 West Miami, 18 1600 Florida City, 19 1700 Biscayne Park, 20 1800 El Portal, 21 1900 Golden Beach, 22 2000 Pinecrest, 23 2100 Indian Creek, 24 2200 Medley, 25 2300 North Bay Village, 26 2400 Key Biscayne, 27 2500 Sweetwater, 28 2600 Virginia Gardens, 29 2700 Hialeah Gardens, 30 2800 Aventura, 31 3000 Uninc. County, 32 3100 Sunny Isles, 33 3200 Miami Lakes, 34 3300 Palmetto Bay, 35 3400 Miami Gardens, 36 3500 Doral, 37 3600 Cutler Bay)
 func DistrictMillage2026(area int64) (int64, error) {
 	if area < 0 || area > 37 {
 		return 0, &RangeError{"DistrictMillage2026", "area", area, 0, 37}
@@ -244,6 +261,9 @@ func districtMillage2026(area int64) int64 {
 // ten-thousandths of a mill; zero where the chart is blank.
 //
 // Law: Miami-Dade Property Appraiser, 2026 Adopted Millage Rates
+//
+// Arguments:
+//   - area: Millage code printed on the tax bill (0 0100 Miami, 1 0101 Miami (DDA), 2 0200 Miami Beach, 3 0201 Miami Beach (special district), 4 0300 Coral Gables, 5 0400 Hialeah, 6 0500 Miami Springs, 7 0600 North Miami, 8 0700 North Miami Beach, 9 0701 North Miami Beach (city debt levy only), 10 0800 Opa-Locka, 11 0900 South Miami, 12 1000 Homestead, 13 1100 Miami Shores, 14 1200 Bal Harbour, 15 1300 Bay Harbor Island, 16 1400 Surfside, 17 1500 West Miami, 18 1600 Florida City, 19 1700 Biscayne Park, 20 1800 El Portal, 21 1900 Golden Beach, 22 2000 Pinecrest, 23 2100 Indian Creek, 24 2200 Medley, 25 2300 North Bay Village, 26 2400 Key Biscayne, 27 2500 Sweetwater, 28 2600 Virginia Gardens, 29 2700 Hialeah Gardens, 30 2800 Aventura, 31 3000 Uninc. County, 32 3100 Sunny Isles, 33 3200 Miami Lakes, 34 3300 Palmetto Bay, 35 3400 Miami Gardens, 36 3500 Doral, 37 3600 Cutler Bay)
 func FireRescueMillage2026(area int64) (int64, error) {
 	if area < 0 || area > 37 {
 		return 0, &RangeError{"FireRescueMillage2026", "area", area, 0, 37}
@@ -280,6 +300,9 @@ func fireRescueMillage2026(area int64) int64 {
 // ten-thousandths of a mill; zero where the chart is blank.
 //
 // Law: Miami-Dade Property Appraiser, 2026 Adopted Millage Rates
+//
+// Arguments:
+//   - area: Millage code printed on the tax bill (0 0100 Miami, 1 0101 Miami (DDA), 2 0200 Miami Beach, 3 0201 Miami Beach (special district), 4 0300 Coral Gables, 5 0400 Hialeah, 6 0500 Miami Springs, 7 0600 North Miami, 8 0700 North Miami Beach, 9 0701 North Miami Beach (city debt levy only), 10 0800 Opa-Locka, 11 0900 South Miami, 12 1000 Homestead, 13 1100 Miami Shores, 14 1200 Bal Harbour, 15 1300 Bay Harbor Island, 16 1400 Surfside, 17 1500 West Miami, 18 1600 Florida City, 19 1700 Biscayne Park, 20 1800 El Portal, 21 1900 Golden Beach, 22 2000 Pinecrest, 23 2100 Indian Creek, 24 2200 Medley, 25 2300 North Bay Village, 26 2400 Key Biscayne, 27 2500 Sweetwater, 28 2600 Virginia Gardens, 29 2700 Hialeah Gardens, 30 2800 Aventura, 31 3000 Uninc. County, 32 3100 Sunny Isles, 33 3200 Miami Lakes, 34 3300 Palmetto Bay, 35 3400 Miami Gardens, 36 3500 Doral, 37 3600 Cutler Bay)
 func LibraryMillage2026(area int64) (int64, error) {
 	if area < 0 || area > 37 {
 		return 0, &RangeError{"LibraryMillage2026", "area", area, 0, 37}
@@ -319,6 +342,10 @@ func libraryMillage2026(area int64) int64 {
 // area, the county's municipal-services levy), debt and special district, each rounded to the cent.
 //
 // Law: Miami-Dade Property Appraiser, 2026 Adopted Millage Rates
+//
+// Arguments:
+//   - value: Taxable value for county, city and regional levies (cents)
+//   - area: Millage code printed on the tax bill (0 0100 Miami, 1 0101 Miami (DDA), 2 0200 Miami Beach, 3 0201 Miami Beach (special district), 4 0300 Coral Gables, 5 0400 Hialeah, 6 0500 Miami Springs, 7 0600 North Miami, 8 0700 North Miami Beach, 9 0701 North Miami Beach (city debt levy only), 10 0800 Opa-Locka, 11 0900 South Miami, 12 1000 Homestead, 13 1100 Miami Shores, 14 1200 Bal Harbour, 15 1300 Bay Harbor Island, 16 1400 Surfside, 17 1500 West Miami, 18 1600 Florida City, 19 1700 Biscayne Park, 20 1800 El Portal, 21 1900 Golden Beach, 22 2000 Pinecrest, 23 2100 Indian Creek, 24 2200 Medley, 25 2300 North Bay Village, 26 2400 Key Biscayne, 27 2500 Sweetwater, 28 2600 Virginia Gardens, 29 2700 Hialeah Gardens, 30 2800 Aventura, 31 3000 Uninc. County, 32 3100 Sunny Isles, 33 3200 Miami Lakes, 34 3300 Palmetto Bay, 35 3400 Miami Gardens, 36 3500 Doral, 37 3600 Cutler Bay)
 func PropertyTaxCity2026(value, area int64) (int64, error) {
 	if value < 0 || value > 1_000_000_000_000 {
 		return 0, &RangeError{"PropertyTaxCity2026", "value", value, 0, 1_000_000_000_000}
@@ -337,6 +364,9 @@ func propertyTaxCity2026(value, area int64) int64 {
 // each rounded to the cent, on the taxable value for schools.
 //
 // Law: Miami-Dade Property Appraiser, 2026 Adopted Millage Rates
+//
+// Arguments:
+//   - schoolValue: Taxable value for school levies (the assessment cap and some exemptions do not apply to schools) (cents)
 func PropertyTaxSchools2026(schoolValue int64) (int64, error) {
 	if schoolValue < 0 || schoolValue > 1_000_000_000_000 {
 		return 0, &RangeError{"PropertyTaxSchools2026", "schoolValue", schoolValue, 0, 1_000_000_000_000}
@@ -353,6 +383,9 @@ func propertyTaxSchools2026(schoolValue int64) int64 {
 // rounded to the cent.
 //
 // Law: Miami-Dade Property Appraiser, 2026 Adopted Millage Rates
+//
+// Arguments:
+//   - value: Taxable value for county, city and regional levies (cents)
 func PropertyTaxRegional2026(value int64) (int64, error) {
 	if value < 0 || value > 1_000_000_000_000 {
 		return 0, &RangeError{"PropertyTaxRegional2026", "value", value, 0, 1_000_000_000_000}
@@ -369,6 +402,10 @@ func propertyTaxRegional2026(value int64) int64 {
 // and do not pay the county's.
 //
 // Law: Miami-Dade Property Appraiser, 2026 Adopted Millage Rates
+//
+// Arguments:
+//   - value: Taxable value for county, city and regional levies (cents)
+//   - area: Millage code printed on the tax bill (0 0100 Miami, 1 0101 Miami (DDA), 2 0200 Miami Beach, 3 0201 Miami Beach (special district), 4 0300 Coral Gables, 5 0400 Hialeah, 6 0500 Miami Springs, 7 0600 North Miami, 8 0700 North Miami Beach, 9 0701 North Miami Beach (city debt levy only), 10 0800 Opa-Locka, 11 0900 South Miami, 12 1000 Homestead, 13 1100 Miami Shores, 14 1200 Bal Harbour, 15 1300 Bay Harbor Island, 16 1400 Surfside, 17 1500 West Miami, 18 1600 Florida City, 19 1700 Biscayne Park, 20 1800 El Portal, 21 1900 Golden Beach, 22 2000 Pinecrest, 23 2100 Indian Creek, 24 2200 Medley, 25 2300 North Bay Village, 26 2400 Key Biscayne, 27 2500 Sweetwater, 28 2600 Virginia Gardens, 29 2700 Hialeah Gardens, 30 2800 Aventura, 31 3000 Uninc. County, 32 3100 Sunny Isles, 33 3200 Miami Lakes, 34 3300 Palmetto Bay, 35 3400 Miami Gardens, 36 3500 Doral, 37 3600 Cutler Bay)
 func PropertyTaxCounty2026(value, area int64) (int64, error) {
 	if value < 0 || value > 1_000_000_000_000 {
 		return 0, &RangeError{"PropertyTaxCounty2026", "value", value, 0, 1_000_000_000_000}
@@ -387,6 +424,11 @@ func propertyTaxCounty2026(value, area int64) int64 {
 // cent and added. Non-ad valorem charges, the early-payment discount and penalties are not included.
 //
 // Law: Miami-Dade Property Appraiser, 2026 Adopted Millage Rates
+//
+// Arguments:
+//   - schoolValue: Taxable value for school levies (the assessment cap and some exemptions do not apply to schools) (cents)
+//   - value: Taxable value for county, city and regional levies (cents)
+//   - area: Millage code printed on the tax bill (0 0100 Miami, 1 0101 Miami (DDA), 2 0200 Miami Beach, 3 0201 Miami Beach (special district), 4 0300 Coral Gables, 5 0400 Hialeah, 6 0500 Miami Springs, 7 0600 North Miami, 8 0700 North Miami Beach, 9 0701 North Miami Beach (city debt levy only), 10 0800 Opa-Locka, 11 0900 South Miami, 12 1000 Homestead, 13 1100 Miami Shores, 14 1200 Bal Harbour, 15 1300 Bay Harbor Island, 16 1400 Surfside, 17 1500 West Miami, 18 1600 Florida City, 19 1700 Biscayne Park, 20 1800 El Portal, 21 1900 Golden Beach, 22 2000 Pinecrest, 23 2100 Indian Creek, 24 2200 Medley, 25 2300 North Bay Village, 26 2400 Key Biscayne, 27 2500 Sweetwater, 28 2600 Virginia Gardens, 29 2700 Hialeah Gardens, 30 2800 Aventura, 31 3000 Uninc. County, 32 3100 Sunny Isles, 33 3200 Miami Lakes, 34 3300 Palmetto Bay, 35 3400 Miami Gardens, 36 3500 Doral, 37 3600 Cutler Bay)
 func PropertyTaxBill2026(schoolValue, value, area int64) (int64, error) {
 	if schoolValue < 0 || schoolValue > 1_000_000_000_000 {
 		return 0, &RangeError{"PropertyTaxBill2026", "schoolValue", schoolValue, 0, 1_000_000_000_000}
@@ -408,6 +450,9 @@ func propertyTaxBill2026(schoolValue, value, area int64) int64 {
 // adopted for 2025, in ten-thousandths of a mill; zero where the chart is blank.
 //
 // Law: Miami-Dade Property Appraiser, 2025 Adopted Millage Rates
+//
+// Arguments:
+//   - area: Millage code printed on the tax bill (0 0100 Miami, 1 0101 Miami (DDA), 2 0200 Miami Beach, 3 0201 Miami Beach (special district), 4 0300 Coral Gables, 5 0400 Hialeah, 6 0500 Miami Springs, 7 0600 North Miami, 8 0700 North Miami Beach, 9 0701 North Miami Beach (city debt levy only), 10 0800 Opa-Locka, 11 0900 South Miami, 12 1000 Homestead, 13 1100 Miami Shores, 14 1200 Bal Harbour, 15 1300 Bay Harbor Island, 16 1400 Surfside, 17 1500 West Miami, 18 1600 Florida City, 19 1700 Biscayne Park, 20 1800 El Portal, 21 1900 Golden Beach, 22 2000 Pinecrest, 23 2100 Indian Creek, 24 2200 Medley, 25 2300 North Bay Village, 26 2400 Key Biscayne, 27 2500 Sweetwater, 28 2600 Virginia Gardens, 29 2700 Hialeah Gardens, 30 2800 Aventura, 31 3000 Uninc. County, 32 3100 Sunny Isles, 33 3200 Miami Lakes, 34 3300 Palmetto Bay, 35 3400 Miami Gardens, 36 3500 Doral, 37 3600 Cutler Bay)
 func CityMillage2025(area int64) (int64, error) {
 	if area < 0 || area > 37 {
 		return 0, &RangeError{"CityMillage2025", "area", area, 0, 37}
@@ -534,6 +579,9 @@ func cityMillage2025(area int64) int64 {
 // ten-thousandths of a mill; zero where the chart is blank.
 //
 // Law: Miami-Dade Property Appraiser, 2025 Adopted Millage Rates
+//
+// Arguments:
+//   - area: Millage code printed on the tax bill (0 0100 Miami, 1 0101 Miami (DDA), 2 0200 Miami Beach, 3 0201 Miami Beach (special district), 4 0300 Coral Gables, 5 0400 Hialeah, 6 0500 Miami Springs, 7 0600 North Miami, 8 0700 North Miami Beach, 9 0701 North Miami Beach (city debt levy only), 10 0800 Opa-Locka, 11 0900 South Miami, 12 1000 Homestead, 13 1100 Miami Shores, 14 1200 Bal Harbour, 15 1300 Bay Harbor Island, 16 1400 Surfside, 17 1500 West Miami, 18 1600 Florida City, 19 1700 Biscayne Park, 20 1800 El Portal, 21 1900 Golden Beach, 22 2000 Pinecrest, 23 2100 Indian Creek, 24 2200 Medley, 25 2300 North Bay Village, 26 2400 Key Biscayne, 27 2500 Sweetwater, 28 2600 Virginia Gardens, 29 2700 Hialeah Gardens, 30 2800 Aventura, 31 3000 Uninc. County, 32 3100 Sunny Isles, 33 3200 Miami Lakes, 34 3300 Palmetto Bay, 35 3400 Miami Gardens, 36 3500 Doral, 37 3600 Cutler Bay)
 func CityDebtMillage2025(area int64) (int64, error) {
 	if area < 0 || area > 37 {
 		return 0, &RangeError{"CityDebtMillage2025", "area", area, 0, 37}
@@ -586,6 +634,9 @@ func cityDebtMillage2025(area int64) int64 {
 // where the chart is blank.
 //
 // Law: Miami-Dade Property Appraiser, 2025 Adopted Millage Rates
+//
+// Arguments:
+//   - area: Millage code printed on the tax bill (0 0100 Miami, 1 0101 Miami (DDA), 2 0200 Miami Beach, 3 0201 Miami Beach (special district), 4 0300 Coral Gables, 5 0400 Hialeah, 6 0500 Miami Springs, 7 0600 North Miami, 8 0700 North Miami Beach, 9 0701 North Miami Beach (city debt levy only), 10 0800 Opa-Locka, 11 0900 South Miami, 12 1000 Homestead, 13 1100 Miami Shores, 14 1200 Bal Harbour, 15 1300 Bay Harbor Island, 16 1400 Surfside, 17 1500 West Miami, 18 1600 Florida City, 19 1700 Biscayne Park, 20 1800 El Portal, 21 1900 Golden Beach, 22 2000 Pinecrest, 23 2100 Indian Creek, 24 2200 Medley, 25 2300 North Bay Village, 26 2400 Key Biscayne, 27 2500 Sweetwater, 28 2600 Virginia Gardens, 29 2700 Hialeah Gardens, 30 2800 Aventura, 31 3000 Uninc. County, 32 3100 Sunny Isles, 33 3200 Miami Lakes, 34 3300 Palmetto Bay, 35 3400 Miami Gardens, 36 3500 Doral, 37 3600 Cutler Bay)
 func DistrictMillage2025(area int64) (int64, error) {
 	if area < 0 || area > 37 {
 		return 0, &RangeError{"DistrictMillage2025", "area", area, 0, 37}
@@ -607,6 +658,9 @@ func districtMillage2025(area int64) int64 {
 // ten-thousandths of a mill; zero where the chart is blank.
 //
 // Law: Miami-Dade Property Appraiser, 2025 Adopted Millage Rates
+//
+// Arguments:
+//   - area: Millage code printed on the tax bill (0 0100 Miami, 1 0101 Miami (DDA), 2 0200 Miami Beach, 3 0201 Miami Beach (special district), 4 0300 Coral Gables, 5 0400 Hialeah, 6 0500 Miami Springs, 7 0600 North Miami, 8 0700 North Miami Beach, 9 0701 North Miami Beach (city debt levy only), 10 0800 Opa-Locka, 11 0900 South Miami, 12 1000 Homestead, 13 1100 Miami Shores, 14 1200 Bal Harbour, 15 1300 Bay Harbor Island, 16 1400 Surfside, 17 1500 West Miami, 18 1600 Florida City, 19 1700 Biscayne Park, 20 1800 El Portal, 21 1900 Golden Beach, 22 2000 Pinecrest, 23 2100 Indian Creek, 24 2200 Medley, 25 2300 North Bay Village, 26 2400 Key Biscayne, 27 2500 Sweetwater, 28 2600 Virginia Gardens, 29 2700 Hialeah Gardens, 30 2800 Aventura, 31 3000 Uninc. County, 32 3100 Sunny Isles, 33 3200 Miami Lakes, 34 3300 Palmetto Bay, 35 3400 Miami Gardens, 36 3500 Doral, 37 3600 Cutler Bay)
 func FireRescueMillage2025(area int64) (int64, error) {
 	if area < 0 || area > 37 {
 		return 0, &RangeError{"FireRescueMillage2025", "area", area, 0, 37}
@@ -643,6 +697,9 @@ func fireRescueMillage2025(area int64) int64 {
 // ten-thousandths of a mill; zero where the chart is blank.
 //
 // Law: Miami-Dade Property Appraiser, 2025 Adopted Millage Rates
+//
+// Arguments:
+//   - area: Millage code printed on the tax bill (0 0100 Miami, 1 0101 Miami (DDA), 2 0200 Miami Beach, 3 0201 Miami Beach (special district), 4 0300 Coral Gables, 5 0400 Hialeah, 6 0500 Miami Springs, 7 0600 North Miami, 8 0700 North Miami Beach, 9 0701 North Miami Beach (city debt levy only), 10 0800 Opa-Locka, 11 0900 South Miami, 12 1000 Homestead, 13 1100 Miami Shores, 14 1200 Bal Harbour, 15 1300 Bay Harbor Island, 16 1400 Surfside, 17 1500 West Miami, 18 1600 Florida City, 19 1700 Biscayne Park, 20 1800 El Portal, 21 1900 Golden Beach, 22 2000 Pinecrest, 23 2100 Indian Creek, 24 2200 Medley, 25 2300 North Bay Village, 26 2400 Key Biscayne, 27 2500 Sweetwater, 28 2600 Virginia Gardens, 29 2700 Hialeah Gardens, 30 2800 Aventura, 31 3000 Uninc. County, 32 3100 Sunny Isles, 33 3200 Miami Lakes, 34 3300 Palmetto Bay, 35 3400 Miami Gardens, 36 3500 Doral, 37 3600 Cutler Bay)
 func LibraryMillage2025(area int64) (int64, error) {
 	if area < 0 || area > 37 {
 		return 0, &RangeError{"LibraryMillage2025", "area", area, 0, 37}
@@ -682,6 +739,10 @@ func libraryMillage2025(area int64) int64 {
 // area, the county's municipal-services levy), debt and special district, each rounded to the cent.
 //
 // Law: Miami-Dade Property Appraiser, 2025 Adopted Millage Rates
+//
+// Arguments:
+//   - value: Taxable value for county, city and regional levies (cents)
+//   - area: Millage code printed on the tax bill (0 0100 Miami, 1 0101 Miami (DDA), 2 0200 Miami Beach, 3 0201 Miami Beach (special district), 4 0300 Coral Gables, 5 0400 Hialeah, 6 0500 Miami Springs, 7 0600 North Miami, 8 0700 North Miami Beach, 9 0701 North Miami Beach (city debt levy only), 10 0800 Opa-Locka, 11 0900 South Miami, 12 1000 Homestead, 13 1100 Miami Shores, 14 1200 Bal Harbour, 15 1300 Bay Harbor Island, 16 1400 Surfside, 17 1500 West Miami, 18 1600 Florida City, 19 1700 Biscayne Park, 20 1800 El Portal, 21 1900 Golden Beach, 22 2000 Pinecrest, 23 2100 Indian Creek, 24 2200 Medley, 25 2300 North Bay Village, 26 2400 Key Biscayne, 27 2500 Sweetwater, 28 2600 Virginia Gardens, 29 2700 Hialeah Gardens, 30 2800 Aventura, 31 3000 Uninc. County, 32 3100 Sunny Isles, 33 3200 Miami Lakes, 34 3300 Palmetto Bay, 35 3400 Miami Gardens, 36 3500 Doral, 37 3600 Cutler Bay)
 func PropertyTaxCity2025(value, area int64) (int64, error) {
 	if value < 0 || value > 1_000_000_000_000 {
 		return 0, &RangeError{"PropertyTaxCity2025", "value", value, 0, 1_000_000_000_000}
@@ -700,6 +761,9 @@ func propertyTaxCity2025(value, area int64) int64 {
 // each rounded to the cent, on the taxable value for schools.
 //
 // Law: Miami-Dade Property Appraiser, 2025 Adopted Millage Rates
+//
+// Arguments:
+//   - schoolValue: Taxable value for school levies (the assessment cap and some exemptions do not apply to schools) (cents)
 func PropertyTaxSchools2025(schoolValue int64) (int64, error) {
 	if schoolValue < 0 || schoolValue > 1_000_000_000_000 {
 		return 0, &RangeError{"PropertyTaxSchools2025", "schoolValue", schoolValue, 0, 1_000_000_000_000}
@@ -716,6 +780,9 @@ func propertyTaxSchools2025(schoolValue int64) int64 {
 // rounded to the cent.
 //
 // Law: Miami-Dade Property Appraiser, 2025 Adopted Millage Rates
+//
+// Arguments:
+//   - value: Taxable value for county, city and regional levies (cents)
 func PropertyTaxRegional2025(value int64) (int64, error) {
 	if value < 0 || value > 1_000_000_000_000 {
 		return 0, &RangeError{"PropertyTaxRegional2025", "value", value, 0, 1_000_000_000_000}
@@ -732,6 +799,10 @@ func propertyTaxRegional2025(value int64) int64 {
 // and do not pay the county's.
 //
 // Law: Miami-Dade Property Appraiser, 2025 Adopted Millage Rates
+//
+// Arguments:
+//   - value: Taxable value for county, city and regional levies (cents)
+//   - area: Millage code printed on the tax bill (0 0100 Miami, 1 0101 Miami (DDA), 2 0200 Miami Beach, 3 0201 Miami Beach (special district), 4 0300 Coral Gables, 5 0400 Hialeah, 6 0500 Miami Springs, 7 0600 North Miami, 8 0700 North Miami Beach, 9 0701 North Miami Beach (city debt levy only), 10 0800 Opa-Locka, 11 0900 South Miami, 12 1000 Homestead, 13 1100 Miami Shores, 14 1200 Bal Harbour, 15 1300 Bay Harbor Island, 16 1400 Surfside, 17 1500 West Miami, 18 1600 Florida City, 19 1700 Biscayne Park, 20 1800 El Portal, 21 1900 Golden Beach, 22 2000 Pinecrest, 23 2100 Indian Creek, 24 2200 Medley, 25 2300 North Bay Village, 26 2400 Key Biscayne, 27 2500 Sweetwater, 28 2600 Virginia Gardens, 29 2700 Hialeah Gardens, 30 2800 Aventura, 31 3000 Uninc. County, 32 3100 Sunny Isles, 33 3200 Miami Lakes, 34 3300 Palmetto Bay, 35 3400 Miami Gardens, 36 3500 Doral, 37 3600 Cutler Bay)
 func PropertyTaxCounty2025(value, area int64) (int64, error) {
 	if value < 0 || value > 1_000_000_000_000 {
 		return 0, &RangeError{"PropertyTaxCounty2025", "value", value, 0, 1_000_000_000_000}
@@ -750,6 +821,11 @@ func propertyTaxCounty2025(value, area int64) int64 {
 // cent and added. Non-ad valorem charges, the early-payment discount and penalties are not included.
 //
 // Law: Miami-Dade Property Appraiser, 2025 Adopted Millage Rates
+//
+// Arguments:
+//   - schoolValue: Taxable value for school levies (the assessment cap and some exemptions do not apply to schools) (cents)
+//   - value: Taxable value for county, city and regional levies (cents)
+//   - area: Millage code printed on the tax bill (0 0100 Miami, 1 0101 Miami (DDA), 2 0200 Miami Beach, 3 0201 Miami Beach (special district), 4 0300 Coral Gables, 5 0400 Hialeah, 6 0500 Miami Springs, 7 0600 North Miami, 8 0700 North Miami Beach, 9 0701 North Miami Beach (city debt levy only), 10 0800 Opa-Locka, 11 0900 South Miami, 12 1000 Homestead, 13 1100 Miami Shores, 14 1200 Bal Harbour, 15 1300 Bay Harbor Island, 16 1400 Surfside, 17 1500 West Miami, 18 1600 Florida City, 19 1700 Biscayne Park, 20 1800 El Portal, 21 1900 Golden Beach, 22 2000 Pinecrest, 23 2100 Indian Creek, 24 2200 Medley, 25 2300 North Bay Village, 26 2400 Key Biscayne, 27 2500 Sweetwater, 28 2600 Virginia Gardens, 29 2700 Hialeah Gardens, 30 2800 Aventura, 31 3000 Uninc. County, 32 3100 Sunny Isles, 33 3200 Miami Lakes, 34 3300 Palmetto Bay, 35 3400 Miami Gardens, 36 3500 Doral, 37 3600 Cutler Bay)
 func PropertyTaxBill2025(schoolValue, value, area int64) (int64, error) {
 	if schoolValue < 0 || schoolValue > 1_000_000_000_000 {
 		return 0, &RangeError{"PropertyTaxBill2025", "schoolValue", schoolValue, 0, 1_000_000_000_000}
@@ -771,6 +847,10 @@ func propertyTaxBill2025(schoolValue, value, area int64) int64 {
 // in Miami Beach, Bal Harbour or Surfside, which have their own resort tax.
 //
 // Law: s. 125.0104(3)(c), Fla. Stat. (2026); Miami-Dade County Code s. 29-51
+//
+// Arguments:
+//   - rent: Charge for the room or other lodging rented for six months or less, before taxes (cents)
+//   - place: Where the property is (0 Elsewhere in the county, 1 Miami Beach, 2 Bal Harbour, 3 Surfside)
 func TouristDevelopmentTax(rent, place int64) (int64, error) {
 	if rent < 0 || rent > 1_000_000_000_000 {
 		return 0, &RangeError{"TouristDevelopmentTax", "rent", rent, 0, 1_000_000_000_000}
@@ -792,6 +872,10 @@ func touristDevelopmentTax(rent, place int64) int64 {
 // Not due in Miami Beach, Bal Harbour or Surfside.
 //
 // Law: s. 125.0104(3)(l), Fla. Stat. (2026); Miami-Dade County Code ss. 29-51, 29-54
+//
+// Arguments:
+//   - rent: Charge for the room or other lodging rented for six months or less, before taxes (cents)
+//   - place: Where the property is (0 Elsewhere in the county, 1 Miami Beach, 2 Bal Harbour, 3 Surfside)
 func ProfessionalSportsTax(rent, place int64) (int64, error) {
 	if rent < 0 || rent > 1_000_000_000_000 {
 		return 0, &RangeError{"ProfessionalSportsTax", "rent", rent, 0, 1_000_000_000_000}
@@ -813,6 +897,10 @@ func professionalSportsTax(rent, place int64) int64 {
 // in Miami Beach, on top of the city's resort tax, but not in Bal Harbour or Surfside.
 //
 // Law: s. 212.0305(4)(b), Fla. Stat. (2026); Miami-Dade County Code s. 29-60
+//
+// Arguments:
+//   - rent: Charge for the room or other lodging rented for six months or less, before taxes (cents)
+//   - place: Where the property is (0 Elsewhere in the county, 1 Miami Beach, 2 Bal Harbour, 3 Surfside)
 func ConventionDevelopmentTax(rent, place int64) (int64, error) {
 	if rent < 0 || rent > 1_000_000_000_000 {
 		return 0, &RangeError{"ConventionDevelopmentTax", "rent", rent, 0, 1_000_000_000_000}
@@ -834,6 +922,9 @@ func conventionDevelopmentTax(rent, place int64) int64 {
 // months or less.
 //
 // Law: Miami Beach City Code ch. 102, art. IV
+//
+// Arguments:
+//   - rent: Charge for the room or other lodging rented for six months or less, before taxes (cents)
 func MiamiBeachResortTaxRooms(rent int64) (int64, error) {
 	if rent < 0 || rent > 1_000_000_000_000 {
 		return 0, &RangeError{"MiamiBeachResortTaxRooms", "rent", rent, 0, 1_000_000_000_000}
@@ -849,6 +940,9 @@ func miamiBeachResortTaxRooms(rent int64) int64 {
 // restaurants, bars and nightclubs.
 //
 // Law: Miami Beach City Code ch. 102, art. IV
+//
+// Arguments:
+//   - sales: Price of the food and drink sold, before taxes (cents)
 func MiamiBeachResortTaxFood(sales int64) (int64, error) {
 	if sales < 0 || sales > 1_000_000_000_000 {
 		return 0, &RangeError{"MiamiBeachResortTaxFood", "sales", sales, 0, 1_000_000_000_000}
@@ -863,6 +957,9 @@ func miamiBeachResortTaxFood(sales int64) int64 {
 // BalHarbourResortTaxRooms computes the Village of Bal Harbour's 4% resort tax on room rent.
 //
 // Law: Bal Harbour Village Code s. 18-29
+//
+// Arguments:
+//   - rent: Charge for the room or other lodging rented for six months or less, before taxes (cents)
 func BalHarbourResortTaxRooms(rent int64) (int64, error) {
 	if rent < 0 || rent > 1_000_000_000_000 {
 		return 0, &RangeError{"BalHarbourResortTaxRooms", "rent", rent, 0, 1_000_000_000_000}
@@ -878,6 +975,9 @@ func balHarbourResortTaxRooms(rent int64) int64 {
 // at retail. Alcohol sold for consumption elsewhere is not taxed.
 //
 // Law: Bal Harbour Village Code s. 18-29
+//
+// Arguments:
+//   - sales: Price of the food and drink sold, before taxes (cents)
 func BalHarbourResortTaxFood(sales int64) (int64, error) {
 	if sales < 0 || sales > 1_000_000_000_000 {
 		return 0, &RangeError{"BalHarbourResortTaxFood", "sales", sales, 0, 1_000_000_000_000}
@@ -892,6 +992,9 @@ func balHarbourResortTaxFood(sales int64) int64 {
 // SurfsideResortTaxRooms computes the Town of Surfside's 4% resort tax on room rent.
 //
 // Law: Surfside Town Code s. 70-109
+//
+// Arguments:
+//   - rent: Charge for the room or other lodging rented for six months or less, before taxes (cents)
 func SurfsideResortTaxRooms(rent int64) (int64, error) {
 	if rent < 0 || rent > 1_000_000_000_000 {
 		return 0, &RangeError{"SurfsideResortTaxRooms", "rent", rent, 0, 1_000_000_000_000}
@@ -907,6 +1010,9 @@ func surfsideResortTaxRooms(rent int64) int64 {
 // retail, including alcohol to take away.
 //
 // Law: Surfside Town Code s. 70-109
+//
+// Arguments:
+//   - sales: Price of the food and drink sold, before taxes (cents)
 func SurfsideResortTaxFood(sales int64) (int64, error) {
 	if sales < 0 || sales > 1_000_000_000_000 {
 		return 0, &RangeError{"SurfsideResortTaxFood", "sales", sales, 0, 1_000_000_000_000}
@@ -923,6 +1029,10 @@ func surfsideResortTaxFood(sales int64) int64 {
 // sales tax is separate.
 //
 // Law: ss. 125.0104, 212.0305(4)(b), Fla. Stat. (2026); municipal resort tax codes
+//
+// Arguments:
+//   - rent: Charge for the room or other lodging rented for six months or less, before taxes (cents)
+//   - place: Where the property is (0 Elsewhere in the county, 1 Miami Beach, 2 Bal Harbour, 3 Surfside)
 func LocalRoomTaxes(rent, place int64) (int64, error) {
 	if rent < 0 || rent > 1_000_000_000_000 {
 		return 0, &RangeError{"LocalRoomTaxes", "rent", rent, 0, 1_000_000_000_000}
@@ -955,6 +1065,10 @@ func localRoomTaxes(rent, place int64) int64 {
 // single item of tangible property the surtax stops at $5,000.
 //
 // Law: ss. 212.05, 212.054, 212.055, 212.12(10), Fla. Stat. (2026); Form DR-15DSS (2026)
+//
+// Arguments:
+//   - price: Taxable sales price of the item, service or rental (cents)
+//   - singleItem: Is this one item of tangible personal property? (0 No, 1 Yes)
 func MiamiDadeSalesTax(price, singleItem int64) (int64, error) {
 	if price < 0 || price > 1_000_000_000_000 {
 		return 0, &RangeError{"MiamiDadeSalesTax", "price", price, 0, 1_000_000_000_000}
@@ -974,6 +1088,10 @@ func miamiDadeSalesTax(price, singleItem int64) int64 {
 // tax.
 //
 // Law: ss. 125.0104, 212.03, 212.0305, 212.054, Fla. Stat. (2026); municipal resort tax codes
+//
+// Arguments:
+//   - rent: Charge for the room or other lodging rented for six months or less, before taxes (cents)
+//   - place: Where the property is (0 Elsewhere in the county, 1 Miami Beach, 2 Bal Harbour, 3 Surfside)
 func AllRoomTaxes(rent, place int64) (int64, error) {
 	if rent < 0 || rent > 1_000_000_000_000 {
 		return 0, &RangeError{"AllRoomTaxes", "rent", rent, 0, 1_000_000_000_000}
@@ -993,6 +1111,11 @@ func allRoomTaxes(rent, place int64) int64 {
 // calendar year's gross revenue was $400,000 or less, or in a resort-tax city.
 //
 // Law: s. 212.0306(1)(b), (2), Fla. Stat. (2026)
+//
+// Arguments:
+//   - sales: Taxable sales of food and drink, before taxes (cents)
+//   - lastYearRevenue: Gross revenue of the establishment in the previous calendar year (cents)
+//   - place: Where the property is (0 Elsewhere in the county, 1 Miami Beach, 2 Bal Harbour, 3 Surfside)
 func HomelessDomesticViolenceTax(sales, lastYearRevenue, place int64) (int64, error) {
 	if sales < 0 || sales > 1_000_000_000_000 {
 		return 0, &RangeError{"HomelessDomesticViolenceTax", "sales", sales, 0, 1_000_000_000_000}
@@ -1021,6 +1144,9 @@ func homelessDomesticViolenceTax(sales, lastYearRevenue, place int64) int64 {
 // yearly revenue (45-day revenue / 45 x 365) is $400,000 or less.
 //
 // Law: s. 212.0306(2)(a)3., Fla. Stat. (2026)
+//
+// Arguments:
+//   - first45Days: Gross revenue of the first 45 days of business (cents)
 func HomelessTaxNewBusinessMustContinue(first45Days int64) (int64, error) {
 	if first45Days < 0 || first45Days > 1_000_000_000_000 {
 		return 0, &RangeError{"HomelessTaxNewBusinessMustContinue", "first45Days", first45Days, 0, 1_000_000_000_000}
@@ -1039,6 +1165,10 @@ func homelessTaxNewBusinessMustContinue(first45Days int64) int64 {
 // no revenue threshold. Not due in a resort-tax city.
 //
 // Law: s. 212.0306(1)(a), (2)(d), Fla. Stat. (2026)
+//
+// Arguments:
+//   - sales: Taxable sales of food and drink, before taxes (cents)
+//   - place: Where the property is (0 Elsewhere in the county, 1 Miami Beach, 2 Bal Harbour, 3 Surfside)
 func HotelFoodBeverageTax(sales, place int64) (int64, error) {
 	if sales < 0 || sales > 1_000_000_000_000 {
 		return 0, &RangeError{"HotelFoodBeverageTax", "sales", sales, 0, 1_000_000_000_000}
@@ -1062,6 +1192,9 @@ func hotelFoodBeverageTax(sales, place int64) int64 {
 // state rule instead (2.5% of the first $1,200). Confirm before relying on it.
 //
 // Law: Miami-Dade County Code s. 29-51.4, as shown in the FY 2024-25 budget ordinance, item H
+//
+// Arguments:
+//   - taxDue: County tax due on the return (cents)
 func CountyTouristTaxDealerCredit(taxDue int64) (int64, error) {
 	if taxDue < 0 || taxDue > 1_000_000_000_000 {
 		return 0, &RangeError{"CountyTouristTaxDealerCredit", "taxDue", taxDue, 0, 1_000_000_000_000}
@@ -1077,6 +1210,9 @@ func countyTouristTaxDealerCredit(taxDue int64) int64 {
 // on time: 2% of the tax, at most $50 a month for each business. Nothing if the payment is late.
 //
 // Law: Surfside Town Code s. 70-115
+//
+// Arguments:
+//   - taxDue: Resort tax due for the month (cents)
 func SurfsideResortTaxCredit(taxDue int64) (int64, error) {
 	if taxDue < 0 || taxDue > 1_000_000_000_000 {
 		return 0, &RangeError{"SurfsideResortTaxCredit", "taxDue", taxDue, 0, 1_000_000_000_000}
@@ -1092,6 +1228,9 @@ func surfsideResortTaxCredit(taxDue int64) int64 {
 // paying by the 20th, with no maximum. Nothing if the payment is late.
 //
 // Law: Bal Harbour Village resort tax packet (2023), item 5
+//
+// Arguments:
+//   - taxDue: Resort tax due for the month (cents)
 func BalHarbourResortTaxCommission(taxDue int64) (int64, error) {
 	if taxDue < 0 || taxDue > 1_000_000_000_000 {
 		return 0, &RangeError{"BalHarbourResortTaxCommission", "taxDue", taxDue, 0, 1_000_000_000_000}
@@ -1108,6 +1247,10 @@ func balHarbourResortTaxCommission(taxDue int64) int64 {
 // became delinquent. Each penalty is rounded to the cent. Interest is separate.
 //
 // Law: Surfside Town Code s. 70-117(a), (b)
+//
+// Arguments:
+//   - tax: Resort tax that was not paid on time (cents)
+//   - lateness: When the tax was paid; the second penalty starts after the 30th day following the date it became delinquent (0 On time, 1 Up to 30 days delinquent, 2 More than 30 days delinquent)
 func SurfsideResortTaxLatePenalty(tax, lateness int64) (int64, error) {
 	if tax < 0 || tax > 1_000_000_000_000 {
 		return 0, &RangeError{"SurfsideResortTaxLatePenalty", "tax", tax, 0, 1_000_000_000_000}
@@ -1133,6 +1276,10 @@ func surfsideResortTaxLatePenalty(tax, lateness int64) int64 {
 // became delinquent. Each penalty is rounded to the cent. Interest is separate.
 //
 // Law: Bal Harbour Village Code s. 18-38; resort tax packet (2023), item 7
+//
+// Arguments:
+//   - tax: Resort tax that was not paid on time (cents)
+//   - lateness: When the tax was paid; the second penalty starts after the 30th day following the date it became delinquent (0 On time, 1 Up to 30 days delinquent, 2 More than 30 days delinquent)
 func BalHarbourResortTaxLatePenalty(tax, lateness int64) (int64, error) {
 	if tax < 0 || tax > 1_000_000_000_000 {
 		return 0, &RangeError{"BalHarbourResortTaxLatePenalty", "tax", tax, 0, 1_000_000_000_000}
@@ -1157,6 +1304,10 @@ func balHarbourResortTaxLatePenalty(tax, lateness int64) int64 {
 // penalties, for each month or part of a month since it became delinquent. Rounded once.
 //
 // Law: Surfside Town Code s. 70-117(d)
+//
+// Arguments:
+//   - tax: Resort tax that was not paid on time (cents)
+//   - months: Months of delinquency; a started month counts in full (whole number)
 func SurfsideResortTaxInterest(tax, months int64) (int64, error) {
 	if tax < 0 || tax > 1_000_000_000_000 {
 		return 0, &RangeError{"SurfsideResortTaxInterest", "tax", tax, 0, 1_000_000_000_000}
@@ -1175,6 +1326,10 @@ func surfsideResortTaxInterest(tax, months int64) int64 {
 // penalties, for each month or part of a month since it became delinquent. Rounded once.
 //
 // Law: Bal Harbour Village resort tax packet (2023), item 7(d)
+//
+// Arguments:
+//   - tax: Resort tax that was not paid on time (cents)
+//   - months: Months of delinquency; a started month counts in full (whole number)
 func BalHarbourResortTaxInterest(tax, months int64) (int64, error) {
 	if tax < 0 || tax > 1_000_000_000_000 {
 		return 0, &RangeError{"BalHarbourResortTaxInterest", "tax", tax, 0, 1_000_000_000_000}
@@ -1193,6 +1348,9 @@ func balHarbourResortTaxInterest(tax, months int64) int64 {
 // is due to fraud, on top of the late penalties.
 //
 // Law: Surfside Town Code s. 70-117(c)
+//
+// Arguments:
+//   - tax: Resort tax not paid because of fraud (cents)
 func SurfsideResortTaxFraudPenalty(tax int64) (int64, error) {
 	if tax < 0 || tax > 1_000_000_000_000 {
 		return 0, &RangeError{"SurfsideResortTaxFraudPenalty", "tax", tax, 0, 1_000_000_000_000}
@@ -1208,6 +1366,9 @@ func surfsideResortTaxFraudPenalty(tax int64) int64 {
 // nonpayment is due to fraud, on top of the late penalties.
 //
 // Law: Bal Harbour Village resort tax packet (2023), item 7(c)
+//
+// Arguments:
+//   - tax: Resort tax not paid because of fraud (cents)
 func BalHarbourResortTaxFraudPenalty(tax int64) (int64, error) {
 	if tax < 0 || tax > 1_000_000_000_000 {
 		return 0, &RangeError{"BalHarbourResortTaxFraudPenalty", "tax", tax, 0, 1_000_000_000_000}
@@ -1223,6 +1384,9 @@ func balHarbourResortTaxFraudPenalty(tax int64) int64 {
 // cents for each $100 of consideration or fraction of it (70 cents in every other county).
 //
 // Law: s. 201.02, Fla. Stat. (2026); Rule 12B-4.012, Fla. Admin. Code
+//
+// Arguments:
+//   - consideration: Price paid, including any mortgage on the property (cents)
 func MiamiDadeDeedStateTax(consideration int64) (int64, error) {
 	if consideration < 0 || consideration > 1_000_000_000_000 {
 		return 0, &RangeError{"MiamiDadeDeedStateTax", "consideration", consideration, 0, 1_000_000_000_000}
@@ -1239,6 +1403,9 @@ func miamiDadeDeedStateTax(consideration int64) int64 {
 // residence. The surtax law is repealed from October 1, 2031.
 //
 // Law: ss. 125.0167(1), 201.031(1), Fla. Stat. (2026)
+//
+// Arguments:
+//   - consideration: Price paid, including any mortgage on the property (cents)
 func MiamiDadeDeedSurtax(consideration int64) (int64, error) {
 	if consideration < 0 || consideration > 1_000_000_000_000 {
 		return 0, &RangeError{"MiamiDadeDeedSurtax", "consideration", consideration, 0, 1_000_000_000_000}
@@ -1255,6 +1422,10 @@ func miamiDadeDeedSurtax(consideration int64) int64 {
 // condominium or co-op unit).
 //
 // Law: ss. 125.0167(1), 201.02, 201.031(1), Fla. Stat. (2026); Rule 12B-4.012, Fla. Admin. Code
+//
+// Arguments:
+//   - consideration: Price paid, including any mortgage on the property (cents)
+//   - onlyHome: Does the deed transfer only a single-family residence? (0 No, 1 Yes)
 func MiamiDadeDeedTax(consideration, onlyHome int64) (int64, error) {
 	if consideration < 0 || consideration > 1_000_000_000_000 {
 		return 0, &RangeError{"MiamiDadeDeedTax", "consideration", consideration, 0, 1_000_000_000_000}
@@ -1277,6 +1448,10 @@ func miamiDadeDeedTax(consideration, onlyHome int64) int64 {
 // cents for the last gasoline part; that is the legal maximum, and 3 cents is levied.
 //
 // Law: ss. 206.41, 206.87, 336.021, 336.025, Fla. Stat. (2026); Dept. of Revenue, 2026 Fuel Tax Rates
+//
+// Arguments:
+//   - gallons: Gallons sold in the county, in hundredths of a gallon (in hundredths: 12.5 is 1250)
+//   - fuel: Kind of fuel (0 Gasoline, 1 Undyed diesel)
 func MiamiDadeLocalFuelTax(gallons, fuel int64) (int64, error) {
 	if gallons < 0 || gallons > 1_000_000_000_000 {
 		return 0, &RangeError{"MiamiDadeLocalFuelTax", "gallons", gallons, 0, 1_000_000_000_000}
@@ -1303,6 +1478,10 @@ func miamiDadeLocalFuelTax(gallons, fuel int64) int64 {
 //
 // Law: s. 166.231(1), Fla. Stat. (2026); Dept. of Revenue, Municipal Public Service Tax Database
 // (November 24, 2026)
+//
+// Arguments:
+//   - charges: Charges for the service on the bill, without the separately stated fuel adjustment charge (cents)
+//   - place: Municipality where the service is used (0 Unincorporated Miami-Dade, 1 Aventura, 2 Bal Harbour, 3 Bay Harbor Islands, 4 Biscayne Park, 5 Coral Gables, 6 Doral, 7 El Portal, 8 Florida City, 9 Golden Beach, 10 Hialeah, 11 Hialeah Gardens, 12 Homestead, 13 Indian Creek, 14 Key Biscayne, 15 Medley, 16 Miami, 17 Miami Beach, 18 Miami Gardens, 19 Miami Lakes, 20 Miami Shores, 21 Miami Springs, 22 North Bay Village, 23 North Miami, 24 North Miami Beach, 25 Opa-Locka, 26 Palmetto Bay, 27 Pinecrest, 28 South Miami, 29 Sunny Isles Beach, 30 Surfside, 31 Sweetwater, 32 Virginia Gardens, 33 West Miami)
 func MiamiDadeUtilityTaxElectricity(charges, place int64) (int64, error) {
 	if charges < 0 || charges > 1_000_000_000_000 {
 		return 0, &RangeError{"MiamiDadeUtilityTaxElectricity", "charges", charges, 0, 1_000_000_000_000}
@@ -1457,6 +1636,10 @@ func miamiDadeUtilityTaxElectricity(charges, place int64) int64 {
 //
 // Law: s. 166.231(1), Fla. Stat. (2026); Dept. of Revenue, Municipal Public Service Tax Database
 // (November 24, 2026)
+//
+// Arguments:
+//   - charges: Charges for the service on the bill, without the separately stated fuel adjustment charge (cents)
+//   - place: Municipality where the service is used (0 Unincorporated Miami-Dade, 1 Aventura, 2 Bal Harbour, 3 Bay Harbor Islands, 4 Biscayne Park, 5 Coral Gables, 6 Doral, 7 El Portal, 8 Florida City, 9 Golden Beach, 10 Hialeah, 11 Hialeah Gardens, 12 Homestead, 13 Key Biscayne, 14 Miami, 15 Miami Beach, 16 Miami Gardens, 17 Miami Lakes, 18 Miami Shores, 19 Miami Springs, 20 North Miami, 21 North Miami Beach, 22 Opa-Locka, 23 Palmetto Bay, 24 Pinecrest, 25 South Miami, 26 Sunny Isles Beach, 27 Sweetwater, 28 Virginia Gardens)
 func MiamiDadeUtilityTaxWater(charges, place int64) (int64, error) {
 	if charges < 0 || charges > 1_000_000_000_000 {
 		return 0, &RangeError{"MiamiDadeUtilityTaxWater", "charges", charges, 0, 1_000_000_000_000}
@@ -1591,6 +1774,10 @@ func miamiDadeUtilityTaxWater(charges, place int64) int64 {
 //
 // Law: s. 166.231(1), Fla. Stat. (2026); Dept. of Revenue, Municipal Public Service Tax Database
 // (November 24, 2026)
+//
+// Arguments:
+//   - charges: Charges for the service on the bill, without the separately stated fuel adjustment charge (cents)
+//   - place: Municipality where the service is used (0 Unincorporated Miami-Dade, 1 Aventura, 2 Bal Harbour, 3 Bay Harbor Islands, 4 Biscayne Park, 5 Coral Gables, 6 Doral, 7 El Portal, 8 Florida City, 9 Golden Beach, 10 Hialeah, 11 Hialeah Gardens, 12 Homestead, 13 Indian Creek, 14 Key Biscayne, 15 Medley, 16 Miami, 17 Miami Beach, 18 Miami Gardens, 19 Miami Lakes, 20 Miami Shores, 21 Miami Springs, 22 North Bay Village, 23 North Miami, 24 North Miami Beach, 25 Opa-Locka, 26 Palmetto Bay, 27 Pinecrest, 28 South Miami, 29 Sunny Isles Beach, 30 Surfside, 31 Sweetwater, 32 Virginia Gardens, 33 West Miami)
 func MiamiDadeUtilityTaxNaturalGas(charges, place int64) (int64, error) {
 	if charges < 0 || charges > 1_000_000_000_000 {
 		return 0, &RangeError{"MiamiDadeUtilityTaxNaturalGas", "charges", charges, 0, 1_000_000_000_000}
@@ -1745,6 +1932,10 @@ func miamiDadeUtilityTaxNaturalGas(charges, place int64) int64 {
 //
 // Law: s. 166.231(1), Fla. Stat. (2026); Dept. of Revenue, Municipal Public Service Tax Database
 // (November 24, 2026)
+//
+// Arguments:
+//   - charges: Charges for the service on the bill, without the separately stated fuel adjustment charge (cents)
+//   - place: Municipality where the service is used (0 Unincorporated Miami-Dade, 1 Aventura, 2 Bal Harbour, 3 Bay Harbor Islands, 4 Biscayne Park, 5 Coral Gables, 6 Doral, 7 El Portal, 8 Florida City, 9 Golden Beach, 10 Hialeah, 11 Hialeah Gardens, 12 Homestead, 13 Indian Creek, 14 Key Biscayne, 15 Medley, 16 Miami Beach, 17 Miami Gardens, 18 Miami Lakes, 19 Miami Shores, 20 Miami Springs, 21 North Bay Village, 22 North Miami, 23 North Miami Beach, 24 Opa-Locka, 25 Palmetto Bay, 26 Pinecrest, 27 South Miami, 28 Sunny Isles Beach, 29 Surfside, 30 Sweetwater, 31 Virginia Gardens, 32 West Miami)
 func MiamiDadeUtilityTaxPropane(charges, place int64) (int64, error) {
 	if charges < 0 || charges > 1_000_000_000_000 {
 		return 0, &RangeError{"MiamiDadeUtilityTaxPropane", "charges", charges, 0, 1_000_000_000_000}
@@ -1895,6 +2086,10 @@ func miamiDadeUtilityTaxPropane(charges, place int64) int64 {
 //
 // Law: s. 166.231(1), Fla. Stat. (2026); Dept. of Revenue, Municipal Public Service Tax Database
 // (November 24, 2026)
+//
+// Arguments:
+//   - charges: Charges for the service on the bill, without the separately stated fuel adjustment charge (cents)
+//   - place: Municipality where the service is used (0 Unincorporated Miami-Dade, 1 Aventura, 2 Bal Harbour, 3 Bay Harbor Islands, 4 Biscayne Park, 5 Coral Gables, 6 Doral, 7 El Portal, 8 Florida City, 9 Golden Beach, 10 Hialeah, 11 Hialeah Gardens, 12 Homestead, 13 Indian Creek, 14 Key Biscayne, 15 Miami, 16 Miami Beach, 17 Miami Gardens, 18 Miami Lakes, 19 Miami Shores, 20 Miami Springs, 21 North Miami, 22 North Miami Beach, 23 Opa-Locka, 24 Palmetto Bay, 25 Pinecrest, 26 South Miami, 27 Sunny Isles Beach, 28 Surfside, 29 Sweetwater, 30 Virginia Gardens, 31 West Miami)
 func MiamiDadeUtilityTaxManufacturedGas(charges, place int64) (int64, error) {
 	if charges < 0 || charges > 1_000_000_000_000 {
 		return 0, &RangeError{"MiamiDadeUtilityTaxManufacturedGas", "charges", charges, 0, 1_000_000_000_000}
@@ -2041,6 +2236,11 @@ func miamiDadeUtilityTaxManufacturedGas(charges, place int64) int64 {
 //
 // Law: s. 166.231(2), Fla. Stat. (2026); Dept. of Revenue, Municipal Public Service Tax Database
 // (November 24, 2026)
+//
+// Arguments:
+//   - charges: Price of the fuel oil (cents)
+//   - gallons: Gallons bought, in hundredths of a gallon (in hundredths: 12.5 is 1250)
+//   - place: Municipality where the fuel oil is used (0 Unincorporated Miami-Dade, 1 Aventura, 2 Bal Harbour, 3 Bay Harbor Islands, 4 Biscayne Park, 5 Coral Gables, 6 El Portal, 7 Florida City, 8 Golden Beach, 9 Hialeah, 10 Homestead, 11 Indian Creek, 12 Key Biscayne, 13 Medley, 14 Miami, 15 Miami Gardens, 16 Miami Shores, 17 Miami Springs, 18 North Miami, 19 North Miami Beach, 20 Palmetto Bay, 21 Pinecrest, 22 Sunny Isles Beach, 23 Surfside, 24 Virginia Gardens, 25 West Miami)
 func MiamiDadeUtilityTaxFuelOil(charges, gallons, place int64) (int64, error) {
 	if charges < 0 || charges > 1_000_000_000_000 {
 		return 0, &RangeError{"MiamiDadeUtilityTaxFuelOil", "charges", charges, 0, 1_000_000_000_000}
@@ -2165,6 +2365,10 @@ func miamiDadeUtilityTaxFuelOil(charges, gallons, place int64) int64 {
 //
 // Law: s. 166.231(2), Fla. Stat. (2026); Dept. of Revenue, Municipal Public Service Tax Database
 // (November 24, 2026)
+//
+// Arguments:
+//   - gallons: Gallons bought, in hundredths of a gallon (in hundredths: 12.5 is 1250)
+//   - place: Municipality where the fuel oil is used (0 Doral, 1 Hialeah Gardens, 2 Miami Beach, 3 Miami Lakes, 4 Opa-Locka, 5 Sweetwater)
 func MiamiDadeUtilityTaxFuelOilPerGallon(gallons, place int64) (int64, error) {
 	if gallons < 0 || gallons > 1_000_000_000_000 {
 		return 0, &RangeError{"MiamiDadeUtilityTaxFuelOilPerGallon", "gallons", gallons, 0, 1_000_000_000_000}
@@ -2206,6 +2410,10 @@ func miamiDadeUtilityTaxFuelOilPerGallon(gallons, place int64) int64 {
 // replaces the sales surtax. It is rounded separately from the state communications tax.
 //
 // Law: ss. 202.16(3), 202.19, Fla. Stat. (2026); Dept. of Revenue, TIP 25A19-02
+//
+// Arguments:
+//   - sales: Taxable communications services (cents)
+//   - place: Municipality of the service address (0 Unincorporated Miami-Dade, 1 Aventura, 2 Bal Harbour, 3 Bay Harbor Islands, 4 Biscayne Park, 5 Coral Gables, 6 Cutler Bay, 7 Doral, 8 El Portal, 9 Florida City, 10 Golden Beach, 11 Hialeah, 12 Hialeah Gardens, 13 Homestead, 14 Indian Creek, 15 Key Biscayne, 16 Medley, 17 Miami, 18 Miami Beach, 19 Miami Gardens, 20 Miami Lakes, 21 Miami Shores, 22 Miami Springs, 23 North Bay Village, 24 North Miami, 25 North Miami Beach, 26 Opa-Locka, 27 Palmetto Bay, 28 Pinecrest, 29 South Miami, 30 Sunny Isles Beach, 31 Surfside, 32 Sweetwater, 33 Virginia Gardens, 34 West Miami)
 func MiamiDadeLocalCommunicationsTax(sales, place int64) (int64, error) {
 	if sales < 0 || sales > 1_000_000_000_000 {
 		return 0, &RangeError{"MiamiDadeLocalCommunicationsTax", "sales", sales, 0, 1_000_000_000_000}
@@ -2363,6 +2571,10 @@ func miamiDadeLocalCommunicationsTax(sales, place int64) int64 {
 // the county's rule for fractions could not be read.
 //
 // Law: Miami-Dade County Implementing Order 4-87 (effective October 1, 2025)
+//
+// Arguments:
+//   - units: Equivalent residential units on the bill, in hundredths of a unit (in hundredths: 12.5 is 1250)
+//   - months: Number of months (whole number)
 func MiamiDadeStormwaterFee(units, months int64) (int64, error) {
 	if units < 0 || units > 1_000_000_000 {
 		return 0, &RangeError{"MiamiDadeStormwaterFee", "units", units, 0, 1_000_000_000}
@@ -2382,6 +2594,10 @@ func miamiDadeStormwaterFee(units, months int64) int64 {
 // each kind of building is not included.
 //
 // Law: Miami-Dade County Implementing Order 4-110 (effective October 1, 2026)
+//
+// Arguments:
+//   - gallonsPerDay: Average daily gallons added (whole number)
+//   - service: What is being connected (0 Water and sewer, 1 Water only, 2 Sewer only, 3 Sewer with a graywater system, 4 Water and sewer with a graywater system)
 func MiamiDadeWaterSewerConnectionCharge(gallonsPerDay, service int64) (int64, error) {
 	if gallonsPerDay < 0 || gallonsPerDay > 1_000_000_000 {
 		return 0, &RangeError{"MiamiDadeWaterSewerConnectionCharge", "gallonsPerDay", gallonsPerDay, 0, 1_000_000_000}
@@ -2725,6 +2941,11 @@ func localBusinessTaxIncluded(tariff int64) int64 {
 //
 // Law: Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current
 // Business Fees; Miami-Dade County Code ch. 8A
+//
+// Arguments:
+//   - category: Business category (0 Administrative Office/Operation Center, 1 Adult Day Care Facility, 2 Advertising Space Rental, 3 Amusement Facility / Device (non coin), 4 Apartments / Hotel / Motel / Boarding Home, 5 Assisted Living Facility, 6 Attorney, 7 Attorney Branch Office, 8 Auctioneering Service, 9 Auditorium / Playhouse / Stadium, 10 Auto / Truck / Van Sales, 11 Auto / Truck / Van Service, 12 Auto Tag Branch, 13 Bail Bonds Business, 14 Automated Teller Machine, 15 Bank/Savings/Trust Co., 16 Banking Facility, 17 Barber / Beauty Shop / Service, 18 Blood Bank, 19 Body / Paint / Repair Shop, 20 Cable TV Franchise, 21 Carnival / Circus (sponsored), 22 Carnival / Circus (not sponsored) - per day, 23 Catering Service, 24 Cemetery / Crematories, 25 Child Day Care Facility, 26 Cleaner / Laundry / Alterations, 27 Clinic / Medical Center / Dialysis, 28 Collection / Credit Service, 29 Contractors / Construction Industry, 30 Consultant, 31 Courier Drop Box, 32 Cruise Line / Dinner Cruise - per ship, 33 Dealer in Intangible Personal Property (10 employees assumed included), 34 Dealer Used Motor Vehicle Parts, 35 Educational / Training Institution, 36 Electrolysis Service, 37 Employee Leasing Service, 38 Farmers Market, 39 Film Industry, 40 Flea Market, 41 Fortune Teller, 42 Funeral Home, 43 Guard Patrol Agency, 44 Hall for Hire, 45 Health / Dental (Prepaid) Maintenance Organization, 46 Health Testing - Invasive, 47 Health Testing - Non Invasive, 48 Home Health Care Agency, 49 Home Health Care Provider, 50 Hospital / Emergency Room, 51 Ice Cream Vendor, 52 Insurance Adjuster, 53 Junk Dealer / Junk Yard, 54 Locksmith Service, 55 Lunch Wagon / Truck, 56 Manufacturing, 57 Massage Establishment, 58 Mobile Home Park, 59 Moving / Storage (Local), 60 Multiple Service Business, 61 Nursing / Convalescent Home, 62 Packing / Processing (Farm Products), 63 Pari-Mutuel Wagering, 64 Passenger Transportation Service, 65 Pawnbroker, 66 Peddler, 67 Permanent Exhibit / Admission Facility, 68 Pest Control Service, 69 Pharmacy Retail, 70 Physical / Occupational Therapy Ctr, 71 Prescription Drug Wholesaler, 72 Private Investigative Agency, 73 Professional Assn./ Branch Office, 74 Repossessing Service, 75 Sales (Non-Retail), 76 Sales (Retail), 77 Satellite TV, 78 Scrap Metal Processing, 79 Self Storage, 80 Service Industry, 81 Slaughter House, 82 Tangible Property Dealer, 83 Tattoo Studio, 84 Temporary Employment Agency, 85 Time Share Property, 86 Title Insurance / Abstract Co., 87 Towing Truck, 88 Traveling Junk Dealer, 89 Used Motor Vehicle Parts Dealer, 90 Veterinary Clinic)
+//   - area: Where the business is (0 Inside a municipality, 1 Unincorporated area)
+//   - units: Employees, rooms, spaces, trucks, days or ships, whichever the category counts; ignored for categories with one amount (whole number)
 func LocalBusinessTax(category, area, units int64) (int64, error) {
 	if category < 0 || category > 90 {
 		return 0, &RangeError{"LocalBusinessTax", "category", category, 0, 90}
@@ -2749,6 +2970,10 @@ func localBusinessTax(category, area, units int64) int64 {
 //
 // Law: Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current
 // Business Fees; Miami-Dade County Code ch. 8A
+//
+// Arguments:
+//   - seats: Number of seats (whole number)
+//   - area: Where the business is (0 Inside a municipality, 1 Unincorporated area)
 func LocalBusinessTaxEatingPlace(seats, area int64) (int64, error) {
 	if seats < 1 || seats > 1_000_000 {
 		return 0, &RangeError{"LocalBusinessTaxEatingPlace", "seats", seats, 1, 1_000_000}
@@ -2789,6 +3014,10 @@ func localBusinessTaxEatingPlace(seats, area int64) int64 {
 //
 // Law: Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current
 // Business Fees; Miami-Dade County Code ch. 8A
+//
+// Arguments:
+//   - spaces: Number of spaces (whole number)
+//   - area: Where the business is (0 Inside a municipality, 1 Unincorporated area)
 func LocalBusinessTaxParking(spaces, area int64) (int64, error) {
 	if spaces < 1 || spaces > 1_000_000 {
 		return 0, &RangeError{"LocalBusinessTaxParking", "spaces", spaces, 1, 1_000_000}
@@ -2830,6 +3059,10 @@ func localBusinessTaxParking(spaces, area int64) int64 {
 //
 // Law: Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current
 // Business Fees; Miami-Dade County Code ch. 8A
+//
+// Arguments:
+//   - squareFeet: Number of squareFeet (whole number)
+//   - area: Where the business is (0 Inside a municipality, 1 Unincorporated area)
 func LocalBusinessTaxOfficeSpace(squareFeet, area int64) (int64, error) {
 	if squareFeet < 1 || squareFeet > 1_000_000_000 {
 		return 0, &RangeError{"LocalBusinessTaxOfficeSpace", "squareFeet", squareFeet, 1, 1_000_000_000}
@@ -2858,6 +3091,10 @@ func localBusinessTaxOfficeSpace(squareFeet, area int64) int64 {
 // receipts.
 //
 // Law: s. 205.053(1), Fla. Stat. (2026)
+//
+// Arguments:
+//   - tax: Business tax that was due by September 30 (cents)
+//   - month: 0 if paid by September 30, 1 if paid in October, 2 in November, and so on (whole number)
 func LocalBusinessTaxLatePenalty(tax, month int64) (int64, error) {
 	if tax < 0 || tax > 1_000_000_000_000 {
 		return 0, &RangeError{"LocalBusinessTaxLatePenalty", "tax", tax, 0, 1_000_000_000_000}
@@ -2879,6 +3116,9 @@ func localBusinessTaxLatePenalty(tax, month int64) int64 {
 // After 150 days a court may add costs and up to $250.
 //
 // Law: s. 205.053(2), Fla. Stat. (2026)
+//
+// Arguments:
+//   - tax: Business tax due (cents)
 func LocalBusinessTaxNoReceiptPenalty(tax int64) (int64, error) {
 	if tax < 0 || tax > 1_000_000_000_000 {
 		return 0, &RangeError{"LocalBusinessTaxNoReceiptPenalty", "tax", tax, 0, 1_000_000_000_000}
@@ -2895,6 +3135,9 @@ func localBusinessTaxNoReceiptPenalty(tax int64) int64 {
 // 10%, so the county may charge less.
 //
 // Law: s. 205.033(2), (3), Fla. Stat. (2026)
+//
+// Arguments:
+//   - tax: Annual business tax on the receipt (cents)
 func LocalBusinessTaxTransferFee(tax int64) (int64, error) {
 	if tax < 0 || tax > 1_000_000_000_000 {
 		return 0, &RangeError{"LocalBusinessTaxTransferFee", "tax", tax, 0, 1_000_000_000_000}
@@ -2910,6 +3153,10 @@ func localBusinessTaxTransferFee(tax int64) int64 {
 // less the state's 6% part. On a single item of tangible property it stops at $5,000 of the price.
 //
 // Law: ss. 212.05, 212.054, 212.055, 212.12(10), Fla. Stat. (2026); Form DR-15DSS (2026)
+//
+// Arguments:
+//   - price: Taxable sales price of the item, service or rental (cents)
+//   - singleItem: Is this one item of tangible personal property? (0 No, 1 Yes)
 func MiamiDadeSalesTaxCountyPart(price, singleItem int64) (int64, error) {
 	if price < 0 || price > 1_000_000_000_000 {
 		return 0, &RangeError{"MiamiDadeSalesTaxCountyPart", "price", price, 0, 1_000_000_000_000}
@@ -2928,6 +3175,9 @@ func miamiDadeSalesTaxCountyPart(price, singleItem int64) int64 {
 // The surtax stops at $5,000 of the price and the whole tax at $18,000.
 //
 // Law: ss. 212.05(5), 212.05(1)(a), 212.054(2)(b)1., Fla. Stat. (2026)
+//
+// Arguments:
+//   - price: Price of the boat, with a trailer on the same invoice (cents)
 func MiamiDadeBoatTax(price int64) (int64, error) {
 	if price < 0 || price > 1_000_000_000_000 {
 		return 0, &RangeError{"MiamiDadeBoatTax", "price", price, 0, 1_000_000_000_000}

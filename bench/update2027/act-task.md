@@ -17,7 +17,7 @@ If a pairing cannot be made to work, replace the function or the kind by the nex
 
 Requirements:
 - Every section can be computed with the existing parameters of `SPEC.md`. No new inputs, no history that the parameters do not carry. The ranges stay.
-- Amounts and rates are in whole cents and at most five decimals of a percent, and are not taken from real law. The text states every rounding step, the order of the steps, what happens exactly at each threshold ("more than", "at least"), and which earlier rules continue to apply.
+- Amounts and rates are in whole cents and at most three decimals of a percent (whole units per 100,000), and are not taken from real law. The text states every rounding step, the order of the steps, what happens exactly at each threshold ("more than", "at least"), and which earlier rules continue to apply.
 - It reads like law: it refers to sections, defines terms, and does not contain formulas, code, function names or worked examples. A careful reader reaches exactly one result. It should take real thought: some sections interact with rules that stay in force (caps, earlier wages, exemptions, other functions that share an amount). State whether a function not named is affected where a reader could wonder.
 - The other twelve functions keep their 2026 results.
 - All results fit into 64-bit integers, also in intermediate steps of an ordinary implementation that is careful.

@@ -1,11 +1,11 @@
 # Provenue
 
-**Business taxes where the code is printed from the proof.**
+**Business taxes where the Go code is printed from rules that Lean proofs are about.**
 
 [![verify](https://github.com/monstercameron/provenue/actions/workflows/verify.yml/badge.svg)](https://github.com/monstercameron/provenue/actions/workflows/verify.yml)
 
 Provenue is an experiment. It takes the taxes that three governments (the United States, Florida and Miami-Dade County) put on one business,
-states each rule in [Lean 4](https://lean-lang.org), proves properties about it, and prints the Go source from the same object that was proved.
+states each rule in [Lean 4](https://lean-lang.org), proves properties about it, and prints Go source from the same rule.
 An API and a small tax portal sit on top.
 
 The question behind it: if AI agents can now write proofs, should ordinary business software be backed by them?
@@ -18,20 +18,21 @@ The question behind it: if AI agents can now write proofs, should ordinary busin
 
 ## What came out so far
 
-**Cost.** One day, AI agents directed by one person, 2.0 million tokens written ([table](devlog/EFFORT.md)). About 1.6 lines of Lean for each line of Go logic.
+**Cost.** The first two hours, AI agents directed by one person: 2.0 million tokens written, 397 agent-minutes, for everything including research, portal and benchmarks ([table](devlog/EFFORT.md)).
 
 **Benefit: not shown yet for the main question.**
 
 - Two ordinary Go versions of 18 functions, about four minutes each, gave the same answers as the proved kernel, apart from one case on which the law is silent. The kernel needed two corrections to get there. One was a rule that was
   wrong despite a valid proof: Lean shows that the code matches our reading of the law, not that the reading is right.
-- When small faults were planted, the quick tests of the ordinary versions missed 6.6% and 7.9% of them, the proofs 1.3% ([details](bench/mutation/RESULTS.md)). That compares proofs that got much attention with tests that got little. A stronger baseline is being built.
+- Twenty of the hardest rules were written again by an agent of another provider, from the law alone. No calculation of ours was wrong. One of our input labels was, in a way that could have cost a user thousands of dollars, and no theorem could notice it ([details](bench/hard20/README.md)).
+- When small faults were planted, the quick tests of the ordinary versions missed 6.7% and 7.9% of the visible ones, the proofs 1.3% ([details](bench/mutation/RESULTS.md)). These are two different samples of faults, and the proofs got much more attention than the tests, so the numbers do not compare the methods. A stronger baseline is being built.
 - The errors that reached a page were in the code that calls the rules (wrong city, wrong period), where there was no proof.
-- What the proofs did find: cliffs and contradictions in the law that nobody had asked about ([examples](research/)).
+- Proofs document some cliffs in the law and small breaks in official tables ([notes](proofs/PROOF_NOTES.md)). We noticed most of them while reading and calculating, and proved them afterwards.
 
 **The next test decides:** update both kinds of code to the law of 2027 and count what goes wrong. The [design](bench/update2027/DESIGN.md) was published before the first run. A result against proofs will be published as well.
 
-**Scope.** 363 tax rules and 1,781 legal constants, each constant with a verbatim quote that a script finds in the archived law. 219 of 260 researched taxes, fees and penalties have at least one rule ([list](research/COVERAGE.md)); many rules share a few simple
-shapes. Against 26,766 outside cases, 26,597 agree and the rest are explained [one by one](bench/compare/REPORT.md); those cases reach 57 of the rules. For the other 306 the reading of the law has been checked only against quotes, official examples inside the proofs and our own second look ([evidence for each rule](research/EVIDENCE.md)). This is not the first tax law in Lean ([prior work](research/prior-work.md)).
+**Scope.** 363 tax rules and 1,781 legal constants, each constant with a quote that a script finds in the archived law. 219 of 260 researched taxes, fees and penalties have at least one rule ([list](research/COVERAGE.md)); many rules share a few simple
+shapes. Of 26,770 outside results, 13,843 are equal to the cent, 12,758 lie within the rounding of their source, one differs, and on 168 the two outside programs contradict each other ([report](bench/compare/REPORT.md)). They reach 59 of the rules. For 284 rules there is neither an outside result nor a second reading of the law by somebody else ([evidence for each rule](research/EVIDENCE.md)). This is not the first tax law in Lean ([prior work](research/prior-work.md)).
 
 ## Try it
 
@@ -43,7 +44,7 @@ make portal && bin/provenue -addr 127.0.0.1:8080    # then open http://127.0.0.1
 ```
 
 In the portal you can work through a business year, one paycheck, one sale or one property purchase, and use a calculator for every single rule. Beside each tax, "Why this number?"
-shows the inputs, the law and the theorems.
+shows the inputs, the law and summaries of the main theorems.
 
 From Go, the kernel is an ordinary package without dependencies. Amounts are whole cents:
 
@@ -57,14 +58,14 @@ tax, err := kernel.FederalCorporateIncomeTax(10_000_000) // $100,000.00 of taxab
 make verify    # every proof, the axiom audit, all quotes, the notes, Go tests, the outside comparison and the portal
 ```
 
-GitHub runs the same chain on every push.
+GitHub runs the same chain, except for the portal build, on every push to `main`.
 
 ## How a number gets from the law into the program
 
 ```
 law/            statute, regulation or official table, saved with address and SHA-256
-  │  verbatim quote, checked by a script
-research/       one record per tax: rate, trigger, rounding, exceptions
+  │  quotes, checked by a script
+research/       records of the taxes: rate, trigger, rounding, exceptions
   │
 proofs/         Lean: constant (with its quote) → rule → theorems
   │  printed, then parsed back and compared
@@ -77,7 +78,7 @@ server/  web/   API (GoWebFrameWire) and portal (GoWebFrameWerks, GoWebFrameWidg
 
 `proofs/TaxKernel/Sound.lean` gives each rule two meanings: exact integer mathematics, and Go's 64-bit arithmetic with wrap-around and
 truncating division. The theorem `range_sound` shows that the two agree for every input in the rule's declared range. A theorem about the
-mathematics is therefore a theorem about the Go code, given the parts that must be trusted ([list](proofs/STRATEGY.md#what-is-trusted)).
+mathematics therefore also holds for the Go code, *if* the model of Go, the printer and the compiler are right. These parts are trusted and tested, not proved ([list](proofs/STRATEGY.md#what-is-trusted)).
 
 ## Where to look
 
@@ -85,11 +86,12 @@ mathematics is therefore a theorem about the Go code, given the parts that must 
 |---|---|
 | [bench/update2027/DESIGN.md](bench/update2027/DESIGN.md) | The law-change experiment, written before it runs |
 | [proofs/STRATEGY.md](proofs/STRATEGY.md) | Which properties were proved, and why these |
-| [proofs/PROOF_NOTES.md](proofs/PROOF_NOTES.md) | Every theorem: the law, the meaning, the reason, the limits |
-| [devlog/DEVLOG.md](devlog/DEVLOG.md) | Every decision, mistake and result, with times |
+| [proofs/PROOF_NOTES.md](proofs/PROOF_NOTES.md) | The main theorems: the law, the meaning, the reason, the limits; and a list of the lemmas behind them |
+| [devlog/DEVLOG.md](devlog/DEVLOG.md) | Decisions, mistakes and results, with times |
 | [devlog/EFFORT.md](devlog/EFFORT.md) | Time and tokens for each agent |
 | [research/](research/) | The tax records, notes on conflicts between sources, prior work |
-| [bench/](bench/) | Outside comparison, differential test, planted faults |
+| [bench/](bench/) | Outside comparison, differential test, planted faults, twenty rules written twice |
+| [research/reviews/](research/reviews/) | Reviews by adversaries, with our answer to each point |
 
 ## License
 

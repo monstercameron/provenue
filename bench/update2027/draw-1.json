@@ -1,0 +1,112 @@
+{
+ "seed": "021dced3cc02f86c5c253cbaf1a2ca4ee39d4a55bd09b00c2badc69d31f3cd36",
+ "act_sections": [
+  {
+   "function": "FUTAEmployer",
+   "kind": "a different rounding rule"
+  },
+  {
+   "function": "ACAPaymentA",
+   "kind": "a minimum or maximum amount of tax"
+  },
+  {
+   "function": "SelfEmploymentTax",
+   "kind": "an exemption, deduction or threshold that phases out"
+  },
+  {
+   "function": "CorporateIncomeTax",
+   "kind": "a special rate inside a window of amounts"
+  },
+  {
+   "function": "SocialSecurityEmployee",
+   "kind": "steps in a different order"
+  },
+  {
+   "function": "FloridaCorporateTax",
+   "kind": "a cap after which a second, different rate applies"
+  }
+ ],
+ "act_reserve_functions": [
+  "FloridaApportionment",
+  "IndividualIncomeTax",
+  "PropertyTaxUnincorporated",
+  "SupplementalWithheld",
+  "MiamiDadeLodgingTaxes",
+  "FloridaReemployment",
+  "FederalWithholding",
+  "FloridaSalesTax",
+  "AdditionalMedicareWithheld",
+  "DeedTaxMiamiDade",
+  "FloridaNoteStampTax",
+  "MedicareEmployee"
+ ],
+ "act_reserve_kinds": [
+  "a new tier or bracket",
+  "a changed base (only part of the amount counts, or something new counts)"
+ ],
+ "schedule": [
+  {
+   "pair": 3,
+   "task": "real",
+   "model": "weak",
+   "version": "b",
+   "first": "S"
+  },
+  {
+   "pair": 7,
+   "task": "act",
+   "model": "weak",
+   "version": "b",
+   "first": "P"
+  },
+  {
+   "pair": 9,
+   "task": "act",
+   "model": "weak",
+   "version": "a",
+   "first": "P"
+  },
+  {
+   "pair": 5,
+   "task": "real",
+   "model": "weak",
+   "version": "a",
+   "first": "S"
+  },
+  {
+   "pair": 1,
+   "task": "real",
+   "model": "strong",
+   "version": "a",
+   "first": "P"
+  },
+  {
+   "pair": 6,
+   "task": "act",
+   "model": "strong",
+   "version": "a",
+   "first": "S"
+  },
+  {
+   "pair": 4,
+   "task": "real",
+   "model": "weak",
+   "version": "b",
+   "first": "S"
+  },
+  {
+   "pair": 2,
+   "task": "real",
+   "model": "strong",
+   "version": "a",
+   "first": "P"
+  },
+  {
+   "pair": 8,
+   "task": "act",
+   "model": "weak",
+   "version": "b",
+   "first": "P"
+  }
+ ]
+}

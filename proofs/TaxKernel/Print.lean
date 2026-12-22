@@ -93,11 +93,26 @@ def comment (ind text : String) (width : Nat := 100) : String := Id.run do
 
 def Rule.names (r : Rule) : List String := r.inputs.map (·.name)
 
+/-- The unit of an input in words. A Go caller sees only `int64`, so the comment must say what one unit is. -/
+def unitWords (unit : String) : String :=
+  if unit.startsWith "choice:" then
+    ", ".intercalate (((unit.drop 7).toString.splitOn ",").zipIdx.map fun (c, i) => s!"{i} {c}")
+  else match unit with
+    | "cents" => "cents"
+    | "count" => "whole number"
+    | "flag" => "0 no, 1 yes"
+    | "qty" | "hundredths" => "in hundredths: 12.5 is 1250"
+    | "rate" => "per 100,000: 1% is 1000"
+    | "mill4" => "ten-thousandths of a mill"
+    | "fraction" => "millionths: 1,000,000 is all"
+    | u => u
+
 /-- One rule as Go: a checked exported function and the unexported body that was proved. -/
 def Rule.go (r : Rule) : P String := do
   let ps := ", ".intercalate r.names
   let sig := if r.inputs.isEmpty then "" else ps ++ " int64"
-  let docs := comment "" (s!"{r.fn} computes {r.doc}" ++ (if r.cite = "" then "" else s!"\n\nLaw: {r.cite}"))
+  let docs := comment "" (s!"{r.fn} computes {r.doc}" ++ (if r.cite = "" then "" else s!"\n\nLaw: {r.cite}")) ++
+    (if r.inputs.isEmpty then "" else "//\n// Arguments:\n" ++ String.join (r.inputs.map fun i => s!"//   - {i.name}: {i.doc} ({unitWords i.unit})\n"))
   let checks := String.join (r.inputs.map fun i =>
     s!"\tif {i.name} < {goInt i.lo} || {i.name} > {goInt i.hi} \{\n\t\treturn 0, &RangeError\{\"{r.fn}\", \"{i.name}\", {i.name}, {goInt i.lo}, {goInt i.hi}}\n\t}\n")
   let inner ← goStmt r.names none "\t" r.body

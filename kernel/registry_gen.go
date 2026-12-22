@@ -651,7 +651,7 @@ var Rules = []Rule{
 		Law:     "IRC 55(a), (b)(1), (d); Rev. Proc. 2025-32, sec. 4.10",
 		Records: []string{"fed-individual-amt"},
 		Inputs: []Input{
-			{Name: "minimumIncome", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Alternative minimum taxable income (Form 6251)"},
+			{Name: "minimumIncome", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Alternative minimum taxable income before the amount that married persons filing separately must add; that is added here (Form 6251, line 4, already contains it)"},
 			{Name: "regularTax", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Regular income tax after the foreign tax credit"},
 			{Name: "foreignCredit", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Alternative minimum tax foreign tax credit"},
 			{Name: "status", Unit: "choice:Single,Married filing jointly,Head of household,Married filing separately", Min: 0, Max: 3, Doc: "Filing status"},

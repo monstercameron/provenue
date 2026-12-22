@@ -8,6 +8,17 @@ package kernel
 // Tax withheld from one paycheck. Florida and Miami-Dade have no wage tax on employees.
 //
 // Law: IRC 3101, 3102, 3402(a)
+//
+// Arguments:
+//   - wages: Taxable wages this pay period (line 1a) (cents)
+//   - periods: Pay periods per year (line 1b): 52 weekly, 26 biweekly, 24 semimonthly, 12 monthly (whole number)
+//   - status: Filing status, Form W-4 Step 1(c) (0 Single or married filing separately, 1 Married filing jointly, 2 Head of household)
+//   - box: 1 if the box in Form W-4 Step 2 is checked (0 no, 1 yes)
+//   - otherIncome: Form W-4 Step 4(a), other income, per year (cents)
+//   - deductions: Form W-4 Step 4(b), deductions, per year (cents)
+//   - credits: Form W-4 Step 3, dependents and credits, per year (cents)
+//   - extra: Form W-4 Step 4(c), extra withholding each pay period (cents)
+//   - ytdWages: Wages already paid to this employee this year by this employer (cents)
 func PaycheckTaxesWithheld(wages, periods, status, box, otherIncome, deductions, credits, extra, ytdWages int64) (int64, error) {
 	if wages < 0 || wages > 10_000_000_000 {
 		return 0, &RangeError{"PaycheckTaxesWithheld", "wages", wages, 0, 10_000_000_000}
@@ -47,6 +58,17 @@ func paycheckTaxesWithheld(wages, periods, status, box, otherIncome, deductions,
 // (insurance, retirement) are not included.
 //
 // Law: IRC 3101, 3102, 3402(a)
+//
+// Arguments:
+//   - wages: Taxable wages this pay period (line 1a) (cents)
+//   - periods: Pay periods per year (line 1b): 52 weekly, 26 biweekly, 24 semimonthly, 12 monthly (whole number)
+//   - status: Filing status, Form W-4 Step 1(c) (0 Single or married filing separately, 1 Married filing jointly, 2 Head of household)
+//   - box: 1 if the box in Form W-4 Step 2 is checked (0 no, 1 yes)
+//   - otherIncome: Form W-4 Step 4(a), other income, per year (cents)
+//   - deductions: Form W-4 Step 4(b), deductions, per year (cents)
+//   - credits: Form W-4 Step 3, dependents and credits, per year (cents)
+//   - extra: Form W-4 Step 4(c), extra withholding each pay period (cents)
+//   - ytdWages: Wages already paid to this employee this year by this employer (cents)
 func NetPay(wages, periods, status, box, otherIncome, deductions, credits, extra, ytdWages int64) (int64, error) {
 	if wages < 0 || wages > 10_000_000_000 {
 		return 0, &RangeError{"NetPay", "wages", wages, 0, 10_000_000_000}
@@ -86,6 +108,12 @@ func netPay(wages, periods, status, box, otherIncome, deductions, credits, extra
 // reemployment tax the employer pays on top of the wages of one paycheck.
 //
 // Law: IRC 3111, 3301; s. 443.131, Fla. Stat. (2026)
+//
+// Arguments:
+//   - wages: Taxable wages in this paycheck (cents)
+//   - ytdWages: Wages already paid to this employee this year by this employer (cents)
+//   - futaCreditReduction: FUTA credit reduction per 100,000; zero for Florida in 2026 (per 100,000: 1% is 1000)
+//   - reemploymentRate: Florida reemployment tax rate per 100,000: 2700 for a new employer (per 100,000: 1% is 1000)
 func EmployerPayrollTaxes(wages, ytdWages, futaCreditReduction, reemploymentRate int64) (int64, error) {
 	if wages < 0 || wages > 10_000_000_000 {
 		return 0, &RangeError{"EmployerPayrollTaxes", "wages", wages, 0, 10_000_000_000}
@@ -110,6 +138,10 @@ func employerPayrollTaxes(wages, ytdWages, futaCreditReduction, reemploymentRate
 // deducting the Florida corporate income tax.
 //
 // Law: IRC 11(b), 164(a)(3); s. 220.13(1)(a)1., Fla. Stat. (2026)
+//
+// Arguments:
+//   - income: Adjusted federal income: federal taxable income with Florida additions (including Florida tax deducted) and subtractions (cents)
+//   - fraction: Apportionment fraction to six decimals; 1,000,000 for a corporation doing business only in Florida (millionths: 1,000,000 is all)
 func FederalCorporateTaxAfterFlorida(income, fraction int64) (int64, error) {
 	if income < -1_000_000_000_000 || income > 1_000_000_000_000 {
 		return 0, &RangeError{"FederalCorporateTaxAfterFlorida", "income", income, -1_000_000_000_000, 1_000_000_000_000}
@@ -128,6 +160,10 @@ func federalCorporateTaxAfterFlorida(income, fraction int64) int64 {
 // remains after it.
 //
 // Law: IRC 11(b), 164(a)(3); s. 220.13(1)(a)1., Fla. Stat. (2026)
+//
+// Arguments:
+//   - income: Adjusted federal income: federal taxable income with Florida additions (including Florida tax deducted) and subtractions (cents)
+//   - fraction: Apportionment fraction to six decimals; 1,000,000 for a corporation doing business only in Florida (millionths: 1,000,000 is all)
 func CorporateIncomeTaxesCombined(income, fraction int64) (int64, error) {
 	if income < -1_000_000_000_000 || income > 1_000_000_000_000 {
 		return 0, &RangeError{"CorporateIncomeTaxesCombined", "income", income, -1_000_000_000_000, 1_000_000_000_000}
