@@ -477,3 +477,444 @@ func SelfEmploymentMedicare(netEarnings int64) (int64, error) {
 func selfEmploymentMedicare(netEarnings int64) int64 {
 	return halfUp(netEarnings*selfEmploymentMedicareRate, rateScale)
 }
+
+// FederalCorporateIncomeTax computes the 21% federal income tax on a C corporation's taxable income.
+// Zero for a loss.
+//
+// Law: IRC 11(b)
+func FederalCorporateIncomeTax(taxableIncome int64) (int64, error) {
+	if taxableIncome < -1_000_000_000_000 || taxableIncome > 1_000_000_000_000 {
+		return 0, &RangeError{"FederalCorporateIncomeTax", "taxableIncome", taxableIncome, -1_000_000_000_000, 1_000_000_000_000}
+	}
+	return federalCorporateIncomeTax(taxableIncome), nil
+}
+
+func federalCorporateIncomeTax(taxableIncome int64) int64 {
+	return halfUp(max(0, taxableIncome)*corporateRate, rateScale)
+}
+
+// StockRepurchaseExcise computes the 1% excise tax on a listed corporation's net stock repurchases for
+// the year.
+//
+// Law: IRC 4501(a), (c)(3)
+func StockRepurchaseExcise(repurchased int64) (int64, error) {
+	if repurchased < 0 || repurchased > 1_000_000_000_000 {
+		return 0, &RangeError{"StockRepurchaseExcise", "repurchased", repurchased, 0, 1_000_000_000_000}
+	}
+	return stockRepurchaseExcise(repurchased), nil
+}
+
+func stockRepurchaseExcise(repurchased int64) int64 {
+	return halfUp(repurchased*stockRepurchaseRate, rateScale)
+}
+
+// AccumulatedEarningsTax computes the 20% tax on a C corporation's income retained beyond the
+// reasonable needs of the business.
+//
+// Law: IRC 531, 535
+func AccumulatedEarningsTax(accumulated int64) (int64, error) {
+	if accumulated < 0 || accumulated > 1_000_000_000_000 {
+		return 0, &RangeError{"AccumulatedEarningsTax", "accumulated", accumulated, 0, 1_000_000_000_000}
+	}
+	return accumulatedEarningsTax(accumulated), nil
+}
+
+func accumulatedEarningsTax(accumulated int64) int64 {
+	return halfUp(accumulated*accumulatedEarningsRate, rateScale)
+}
+
+// PersonalHoldingCompanyTax computes the 20% tax on undistributed income of a closely held corporation
+// with mostly passive income.
+//
+// Law: IRC 541, 545
+func PersonalHoldingCompanyTax(undistributed int64) (int64, error) {
+	if undistributed < 0 || undistributed > 1_000_000_000_000 {
+		return 0, &RangeError{"PersonalHoldingCompanyTax", "undistributed", undistributed, 0, 1_000_000_000_000}
+	}
+	return personalHoldingCompanyTax(undistributed), nil
+}
+
+func personalHoldingCompanyTax(undistributed int64) int64 {
+	return halfUp(undistributed*personalHoldingRate, rateScale)
+}
+
+// NetOperatingLossDeduction computes the deduction for losses carried forward from years after 2017:
+// the carryforward, limited to 80% of this year's income before the deduction.
+//
+// Law: IRC 172(a)(2)(B)
+func NetOperatingLossDeduction(income, carryforward int64) (int64, error) {
+	if income < -1_000_000_000_000 || income > 1_000_000_000_000 {
+		return 0, &RangeError{"NetOperatingLossDeduction", "income", income, -1_000_000_000_000, 1_000_000_000_000}
+	}
+	if carryforward < 0 || carryforward > 1_000_000_000_000 {
+		return 0, &RangeError{"NetOperatingLossDeduction", "carryforward", carryforward, 0, 1_000_000_000_000}
+	}
+	return netOperatingLossDeduction(income, carryforward), nil
+}
+
+func netOperatingLossDeduction(income, carryforward int64) int64 {
+	return min(carryforward, halfUp(max(0, income)*nolLimitRate, rateScale))
+}
+
+// BusinessInterestAllowed computes business interest that may be deducted this year: interest income
+// plus 30% of adjusted taxable income plus floor plan interest, at most the interest paid. Small
+// businesses under the gross receipts test are exempt from this limit.
+//
+// Law: IRC 163(j)(1)
+func BusinessInterestAllowed(interestPaid, interestIncome, adjustedIncome, floorPlan int64) (int64, error) {
+	if interestPaid < 0 || interestPaid > 1_000_000_000_000 {
+		return 0, &RangeError{"BusinessInterestAllowed", "interestPaid", interestPaid, 0, 1_000_000_000_000}
+	}
+	if interestIncome < 0 || interestIncome > 1_000_000_000_000 {
+		return 0, &RangeError{"BusinessInterestAllowed", "interestIncome", interestIncome, 0, 1_000_000_000_000}
+	}
+	if adjustedIncome < -1_000_000_000_000 || adjustedIncome > 1_000_000_000_000 {
+		return 0, &RangeError{"BusinessInterestAllowed", "adjustedIncome", adjustedIncome, -1_000_000_000_000, 1_000_000_000_000}
+	}
+	if floorPlan < 0 || floorPlan > 1_000_000_000_000 {
+		return 0, &RangeError{"BusinessInterestAllowed", "floorPlan", floorPlan, 0, 1_000_000_000_000}
+	}
+	return businessInterestAllowed(interestPaid, interestIncome, adjustedIncome, floorPlan), nil
+}
+
+func businessInterestAllowed(interestPaid, interestIncome, adjustedIncome, floorPlan int64) int64 {
+	return min(interestPaid, interestIncome+halfUp(max(0, adjustedIncome)*interestLimitRate, rateScale)+floorPlan)
+}
+
+// CorporateCharitableDeduction computes charitable gifts a corporation may deduct this year: gifts up
+// to 10% of taxable income, less a floor of 1% of taxable income.
+//
+// Law: IRC 170(b)(2)(A)
+func CorporateCharitableDeduction(gifts, income int64) (int64, error) {
+	if gifts < 0 || gifts > 1_000_000_000_000 {
+		return 0, &RangeError{"CorporateCharitableDeduction", "gifts", gifts, 0, 1_000_000_000_000}
+	}
+	if income < -1_000_000_000_000 || income > 1_000_000_000_000 {
+		return 0, &RangeError{"CorporateCharitableDeduction", "income", income, -1_000_000_000_000, 1_000_000_000_000}
+	}
+	return corporateCharitableDeduction(gifts, income), nil
+}
+
+func corporateCharitableDeduction(gifts, income int64) int64 {
+	return max(0, min(gifts, halfUp(max(0, income)*corporateGiftCapRate, rateScale))-halfUp(max(0, income)*corporateGiftFloorRate, rateScale))
+}
+
+// Section179Allowed computes the cost of equipment that may be deducted at once under section 179: at
+// most $2,560,000, reduced dollar for dollar by purchases above $4,090,000, and at most the income of
+// the business.
+//
+// Law: IRC 179(b)(1)-(3); Rev. Proc. 2025-32, sec. 4.24
+func Section179Allowed(cost, businessIncome int64) (int64, error) {
+	if cost < 0 || cost > 1_000_000_000_000 {
+		return 0, &RangeError{"Section179Allowed", "cost", cost, 0, 1_000_000_000_000}
+	}
+	if businessIncome < -1_000_000_000_000 || businessIncome > 1_000_000_000_000 {
+		return 0, &RangeError{"Section179Allowed", "businessIncome", businessIncome, -1_000_000_000_000, 1_000_000_000_000}
+	}
+	return section179Allowed(cost, businessIncome), nil
+}
+
+func section179Allowed(cost, businessIncome int64) int64 {
+	return max(0, min(min(cost, businessIncome), max(0, section179Max-max(0, cost-section179PhaseOutFrom))))
+}
+
+// incomeTaxMfj computes income tax from the 2026 rate table for married filing jointly, in units of
+// 1/100,000 cent.
+func incomeTaxMfj(taxable int64) int64 {
+	if inMfjFrom7 <= taxable {
+		return inMfjBase7*rateScale + (taxable-inMfjFrom7)*inMfjRate7
+	}
+	if inMfjFrom6 <= taxable {
+		return inMfjBase6*rateScale + (taxable-inMfjFrom6)*inMfjRate6
+	}
+	if inMfjFrom5 <= taxable {
+		return inMfjBase5*rateScale + (taxable-inMfjFrom5)*inMfjRate5
+	}
+	if inMfjFrom4 <= taxable {
+		return inMfjBase4*rateScale + (taxable-inMfjFrom4)*inMfjRate4
+	}
+	if inMfjFrom3 <= taxable {
+		return inMfjBase3*rateScale + (taxable-inMfjFrom3)*inMfjRate3
+	}
+	if inMfjFrom2 <= taxable {
+		return inMfjBase2*rateScale + (taxable-inMfjFrom2)*inMfjRate2
+	}
+	if zero <= taxable {
+		return zero*rateScale + (taxable-zero)*inMfjRate1
+	}
+	return 0
+}
+
+// incomeTaxHoh computes income tax from the 2026 rate table for head of household, in units of
+// 1/100,000 cent.
+func incomeTaxHoh(taxable int64) int64 {
+	if inHohFrom7 <= taxable {
+		return inHohBase7*rateScale + (taxable-inHohFrom7)*inHohRate7
+	}
+	if inHohFrom6 <= taxable {
+		return inHohBase6*rateScale + (taxable-inHohFrom6)*inHohRate6
+	}
+	if inHohFrom5 <= taxable {
+		return inHohBase5*rateScale + (taxable-inHohFrom5)*inHohRate5
+	}
+	if inHohFrom4 <= taxable {
+		return inHohBase4*rateScale + (taxable-inHohFrom4)*inHohRate4
+	}
+	if inHohFrom3 <= taxable {
+		return inHohBase3*rateScale + (taxable-inHohFrom3)*inHohRate3
+	}
+	if inHohFrom2 <= taxable {
+		return inHohBase2*rateScale + (taxable-inHohFrom2)*inHohRate2
+	}
+	if zero <= taxable {
+		return zero*rateScale + (taxable-zero)*inHohRate1
+	}
+	return 0
+}
+
+// incomeTaxSingle computes income tax from the 2026 rate table for single, in units of 1/100,000 cent.
+func incomeTaxSingle(taxable int64) int64 {
+	if inSingleFrom7 <= taxable {
+		return inSingleBase7*rateScale + (taxable-inSingleFrom7)*inSingleRate7
+	}
+	if inSingleFrom6 <= taxable {
+		return inSingleBase6*rateScale + (taxable-inSingleFrom6)*inSingleRate6
+	}
+	if inSingleFrom5 <= taxable {
+		return inSingleBase5*rateScale + (taxable-inSingleFrom5)*inSingleRate5
+	}
+	if inSingleFrom4 <= taxable {
+		return inSingleBase4*rateScale + (taxable-inSingleFrom4)*inSingleRate4
+	}
+	if inSingleFrom3 <= taxable {
+		return inSingleBase3*rateScale + (taxable-inSingleFrom3)*inSingleRate3
+	}
+	if inSingleFrom2 <= taxable {
+		return inSingleBase2*rateScale + (taxable-inSingleFrom2)*inSingleRate2
+	}
+	if zero <= taxable {
+		return zero*rateScale + (taxable-zero)*inSingleRate1
+	}
+	return 0
+}
+
+// incomeTaxMfs computes income tax from the 2026 rate table for married filing separately, in units of
+// 1/100,000 cent.
+func incomeTaxMfs(taxable int64) int64 {
+	if inMfsFrom7 <= taxable {
+		return inMfsBase7*rateScale + (taxable-inMfsFrom7)*inMfsRate7
+	}
+	if inMfsFrom6 <= taxable {
+		return inMfsBase6*rateScale + (taxable-inMfsFrom6)*inMfsRate6
+	}
+	if inMfsFrom5 <= taxable {
+		return inMfsBase5*rateScale + (taxable-inMfsFrom5)*inMfsRate5
+	}
+	if inMfsFrom4 <= taxable {
+		return inMfsBase4*rateScale + (taxable-inMfsFrom4)*inMfsRate4
+	}
+	if inMfsFrom3 <= taxable {
+		return inMfsBase3*rateScale + (taxable-inMfsFrom3)*inMfsRate3
+	}
+	if inMfsFrom2 <= taxable {
+		return inMfsBase2*rateScale + (taxable-inMfsFrom2)*inMfsRate2
+	}
+	if zero <= taxable {
+		return zero*rateScale + (taxable-zero)*inMfsRate1
+	}
+	return 0
+}
+
+// IndividualIncomeTax computes regular income tax from the 2026 rate tables on ordinary taxable
+// income, before credits. For sole proprietors, partners and S corporation shareholders. Rounded once,
+// to the nearest cent.
+//
+// Law: IRC 1(j)(2); Rev. Proc. 2025-32, sec. 4.01
+func IndividualIncomeTax(taxableIncome, status int64) (int64, error) {
+	if taxableIncome < 0 || taxableIncome > 1_000_000_000_000 {
+		return 0, &RangeError{"IndividualIncomeTax", "taxableIncome", taxableIncome, 0, 1_000_000_000_000}
+	}
+	if status < 0 || status > 3 {
+		return 0, &RangeError{"IndividualIncomeTax", "status", status, 0, 3}
+	}
+	return individualIncomeTax(taxableIncome, status), nil
+}
+
+func individualIncomeTax(taxableIncome, status int64) int64 {
+	var scaled int64
+	if status == 1 {
+		scaled = incomeTaxMfj(taxableIncome)
+	} else {
+		if status == 2 {
+			scaled = incomeTaxHoh(taxableIncome)
+		} else {
+			if status == 3 {
+				scaled = incomeTaxMfs(taxableIncome)
+			} else {
+				scaled = incomeTaxSingle(taxableIncome)
+			}
+		}
+	}
+	return halfUp(max(0, scaled), rateScale)
+}
+
+// StandardDeduction computes the basic 2026 standard deduction by filing status, without the
+// additional amounts for age or blindness.
+//
+// Law: IRC 63(c)(2); Rev. Proc. 2025-32, sec. 4.14
+func StandardDeduction(status int64) (int64, error) {
+	if status < 0 || status > 3 {
+		return 0, &RangeError{"StandardDeduction", "status", status, 0, 3}
+	}
+	return standardDeduction(status), nil
+}
+
+func standardDeduction(status int64) int64 {
+	if status == 1 {
+		return standardDeductionMfj
+	}
+	if status == 2 {
+		return standardDeductionHoh
+	}
+	if status == 3 {
+		return standardDeductionMfs
+	}
+	return standardDeductionSingle
+}
+
+// QbiDeductionBelowThreshold computes the owner's 20% deduction for qualified business income when
+// taxable income is at or below the yearly threshold, so that the wage and property limits do not
+// apply: the lesser of 20% of business income and 20% of taxable income less net capital gain, but at
+// least $400 when active business income is $1,000 or more.
+//
+// Law: IRC 199A(a), (b)(3)(A), (i)
+func QbiDeductionBelowThreshold(businessIncome, taxableIncome, capitalGain int64) (int64, error) {
+	if businessIncome < 0 || businessIncome > 1_000_000_000_000 {
+		return 0, &RangeError{"QbiDeductionBelowThreshold", "businessIncome", businessIncome, 0, 1_000_000_000_000}
+	}
+	if taxableIncome < 0 || taxableIncome > 1_000_000_000_000 {
+		return 0, &RangeError{"QbiDeductionBelowThreshold", "taxableIncome", taxableIncome, 0, 1_000_000_000_000}
+	}
+	if capitalGain < 0 || capitalGain > 1_000_000_000_000 {
+		return 0, &RangeError{"QbiDeductionBelowThreshold", "capitalGain", capitalGain, 0, 1_000_000_000_000}
+	}
+	return qbiDeductionBelowThreshold(businessIncome, taxableIncome, capitalGain), nil
+}
+
+func qbiDeductionBelowThreshold(businessIncome, taxableIncome, capitalGain int64) int64 {
+	deduction := min(halfUp(businessIncome*qbiRate, rateScale), halfUp(max(0, taxableIncome-capitalGain)*qbiRate, rateScale))
+	if qbiMinimumFrom <= businessIncome {
+		return max(deduction, qbiMinimumDeduction)
+	}
+	return deduction
+}
+
+// QbiThreshold computes the 2026 taxable income up to which the simple qualified business income
+// deduction applies.
+//
+// Law: IRC 199A(e)(2); Rev. Proc. 2025-32, sec. 4.26
+func QbiThreshold(status int64) (int64, error) {
+	if status < 0 || status > 3 {
+		return 0, &RangeError{"QbiThreshold", "status", status, 0, 3}
+	}
+	return qbiThreshold(status), nil
+}
+
+func qbiThreshold(status int64) int64 {
+	if status == 1 {
+		return qbiThresholdMfj
+	}
+	if status == 2 {
+		return qbiThresholdOther
+	}
+	if status == 3 {
+		return qbiThresholdMfs
+	}
+	return qbiThresholdOther
+}
+
+// AcaAverageEmployees computes the average number of full-time employees and full-time equivalents
+// over last year, rounded down as the regulation says. At 50 or more the employer must offer health
+// coverage or may owe a payment.
+//
+// Law: IRC 4980H(c)(2)(A), (E); 26 CFR 54.4980H-2(b)(1)
+func AcaAverageEmployees(fullTimeMonths, partTimeHours int64) (int64, error) {
+	if fullTimeMonths < 0 || fullTimeMonths > 60_000_000 {
+		return 0, &RangeError{"AcaAverageEmployees", "fullTimeMonths", fullTimeMonths, 0, 60_000_000}
+	}
+	if partTimeHours < 0 || partTimeHours > 10_000_000_000 {
+		return 0, &RangeError{"AcaAverageEmployees", "partTimeHours", partTimeHours, 0, 10_000_000_000}
+	}
+	return acaAverageEmployees(fullTimeMonths, partTimeHours), nil
+}
+
+func acaAverageEmployees(fullTimeMonths, partTimeHours int64) int64 {
+	return (fullTimeMonths*acaHoursPerFte + partTimeHours) / (acaHoursPerFte * 12)
+}
+
+// AcaPaymentNoCoverage computes the payment for one month in which a large employer did not offer
+// coverage to at least 95% of full-time employees and at least one of them got a premium tax credit:
+// one-twelfth of $3,340 for each full-time employee after the first 30.
+//
+// Law: IRC 4980H(a), (c)(1), (c)(2)(D); Rev. Proc. 2025-26
+func AcaPaymentNoCoverage(fullTime int64) (int64, error) {
+	if fullTime < 0 || fullTime > 5_000_000 {
+		return 0, &RangeError{"AcaPaymentNoCoverage", "fullTime", fullTime, 0, 5_000_000}
+	}
+	return acaPaymentNoCoverage(fullTime), nil
+}
+
+func acaPaymentNoCoverage(fullTime int64) int64 {
+	return halfUp(max(0, fullTime-acaFreeEmployees)*acaPaymentA, 12)
+}
+
+// AcaPaymentInadequateCoverage computes the payment for one month in which a large employer offered
+// coverage but some full-time employees got a premium tax credit instead: one-twelfth of $5,010 for
+// each of them, never more than the payment for offering no coverage at all.
+//
+// Law: IRC 4980H(b); Rev. Proc. 2025-26
+func AcaPaymentInadequateCoverage(fullTime, credited int64) (int64, error) {
+	if fullTime < 0 || fullTime > 5_000_000 {
+		return 0, &RangeError{"AcaPaymentInadequateCoverage", "fullTime", fullTime, 0, 5_000_000}
+	}
+	if credited < 0 || credited > 5_000_000 {
+		return 0, &RangeError{"AcaPaymentInadequateCoverage", "credited", credited, 0, 5_000_000}
+	}
+	return acaPaymentInadequateCoverage(fullTime, credited), nil
+}
+
+func acaPaymentInadequateCoverage(fullTime, credited int64) int64 {
+	return min(halfUp(credited*acaPaymentB, 12), acaPaymentNoCoverage(fullTime))
+}
+
+// LateDepositPenalty computes the penalty for depositing payroll taxes late: 2% up to 5 days, 5% up to
+// 15 days, 10% after that. The 15% rate after an IRS demand is not included.
+//
+// Law: IRC 6656(a), (b)(1)(A)
+func LateDepositPenalty(deposit, daysLate int64) (int64, error) {
+	if deposit < 0 || deposit > 1_000_000_000_000 {
+		return 0, &RangeError{"LateDepositPenalty", "deposit", deposit, 0, 1_000_000_000_000}
+	}
+	if daysLate < 0 || daysLate > 36_500 {
+		return 0, &RangeError{"LateDepositPenalty", "daysLate", daysLate, 0, 36_500}
+	}
+	return lateDepositPenalty(deposit, daysLate), nil
+}
+
+func lateDepositPenalty(deposit, daysLate int64) int64 {
+	var rate int64
+	if daysLate <= 0 {
+		rate = 0
+	} else {
+		if daysLate <= 5 {
+			rate = lateDepositRate1
+		} else {
+			if daysLate <= 15 {
+				rate = lateDepositRate2
+			} else {
+				rate = lateDepositRate3
+			}
+		}
+	}
+	return halfUp(deposit*rate, rateScale)
+}

@@ -282,8 +282,8 @@ OK	federal/pubs/p5993.html	101000	478e719970ce424c499ade7252080845c9efbe98871029
 BLOCKED	federal/pubs/irs-pcori.html	0	-	2026-12-22T14:10:19Z	https://www.irs.gov/affordable-care-act/patient-protection-and-affordable-care-act-patient-centered-outcomes-research-institute-fee
 BLOCKED	federal/pubs/ttb-tax-rates.html	0	-	2026-12-22T14:10:20Z	https://www.ttb.gov/tax-audit/tax-and-fee-rates
 OK	federal/pubs/ttb-cbma.html	54177	e20307364b570f28cb7c5f232baf213439230a710228495c06341b1729380bd4	2026-12-22T14:10:20Z	https://www.ttb.gov/alcohol/craft-beverage-modernization-and-tax-reform-cbmtra
-OK	federal/pubs/pl119-155.pdf	44172	f249f272c1eaa8cf30d6193db8fd1db6204df97dad92b8336f0f1f460cd92efb	2026-12-22T14:10:36Z	https://www.govinfo.gov/content/pkg/PLAW-119publ155/pdf/PLAW-119publ155.pdf
-OK	federal/pubs/pl119-155.htm	44172	f249f272c1eaa8cf30d6193db8fd1db6204df97dad92b8336f0f1f460cd92efb	2026-12-22T14:10:37Z	https://www.govinfo.gov/content/pkg/PLAW-119publ155/html/PLAW-119publ155.htm
+REMOVED	federal/pubs/pl119-155.pdf	44172	f249f272c1eaa8cf30d6193db8fd1db6204df97dad92b8336f0f1f460cd92efb	2026-12-22T14:10:36Z	https://www.govinfo.gov/content/pkg/PLAW-119publ155/pdf/PLAW-119publ155.pdf
+REMOVED	federal/pubs/pl119-155.htm	44172	f249f272c1eaa8cf30d6193db8fd1db6204df97dad92b8336f0f1f460cd92efb	2026-12-22T14:10:37Z	https://www.govinfo.gov/content/pkg/PLAW-119publ155/html/PLAW-119publ155.htm
 OK	federal/pubs/hr2347-enr.htm	576994	ace324f18624568bd8c58de3c79194166ac48e07961423a2d7b843068b70c5bd	2026-12-22T14:10:37Z	https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm
 OK	federal/pubs/archives-public-laws-current.html	60965	838181e87112c8dfe8d4005db73e6cdd59fe7f0edee317cd1406aeda60dbc322	2026-12-22T14:10:37Z	https://www.archives.gov/federal-register/laws/current
 OK	federal/pubs/fr-2025-19763-ssa-2026.pdf	224273	4d2754905fbbe1f1cc44b043853098c58abb163dc8cc97b7b7417bd8d9326f97	2026-12-22T14:10:38Z	https://www.govinfo.gov/content/pkg/FR-2025-11-03/pdf/2025-19763.pdf
@@ -687,5 +687,7 @@ OK	miami-dade/pubs/budget-fy2026-27-proposed-revenue.pdf	803217	ac5e5478dc2f7ce8
 OK	miami-dade/ordinances/252456.pdf	13117667	2a0a54618a326798cf574a17e9f2887d56653927049fe992ccb8cfc0e8e6d427	2026-12-22T14:19:39Z	https://www.miamidade.gov/govaction/legistarfiles/Matters/Y2025/252456.pdf
 OK	miami-dade/ordinances/261581.pdf	4616225	2db4a68332ceefaa59dfb1c6645545af1b9e7daf50a35f0d384f8c52544222d8	2026-12-22T14:19:39Z	https://www.miamidade.gov/govaction/legistarfiles/Matters/Y2026/261581.pdf
 OK	miami-dade/ordinances/261748.pdf	5210770	ba782f279220d79523e3926c8133b6a017bb0666d80b3659ec9063b2304c10d2	2026-12-22T14:19:39Z	https://www.miamidade.gov/govaction/legistarfiles/Matters/Y2026/261748.pdf
-OK	miami-dade/pubs/dor-mpst.xlsx	235906	4e997035a736ca57fae8dc8fbb97d22276fbfc6cc81488128b76f90172c6c43e	2026-12-22T14:19:50Z	https://floridarevenue.com/taxes/Documents/mpst.xlsx
+REMOVED	miami-dade/pubs/dor-mpst.xlsx	235906	4e997035a736ca57fae8dc8fbb97d22276fbfc6cc81488128b76f90172c6c43e	2026-12-22T14:19:50Z	https://floridarevenue.com/taxes/Documents/mpst.xlsx
 OK	miami-dade/pubs/dor-mpst-newlevy.xlsx	27496	a2756b41dc8546ed477ef429162614891548e686bb36c819ee092ba6d8101148	2026-12-22T14:19:51Z	https://floridarevenue.com/taxes/Documents/newlevy.xlsx
+OK	florida/rules/12A-15.0035.doc	32256	3e33af0dcb4bba275c677b0300c90885fa7a3d2633e033d679190f09c6a49522	2026-12-22T14:23:11Z	https://flrules.org/gateway/readFile.asp?sid=0&tid=29220006&type=1&file=12A-15.0035.doc
+OK	federal/cfr/t26/part51.xml	53246	3346f4de766256c43654845b00441af6a0afb25cb73bd81ce21f8fba44f8f818	2026-12-22T14:25:42Z	https://www.ecfr.gov/api/versioner/v1/full/2026-12-18/title-26.xml?part=51

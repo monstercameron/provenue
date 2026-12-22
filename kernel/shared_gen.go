@@ -4,7 +4,7 @@ package kernel
 
 // Shared helpers and totals.
 
-// halfUp computes n/d rounded to the nearest whole number, with halves rounded up. d must be even.
+// halfUp computes n/d rounded to the nearest whole number, with halves rounded up.
 func halfUp(n, d int64) int64 {
 	return (n + d/2) / d
 }

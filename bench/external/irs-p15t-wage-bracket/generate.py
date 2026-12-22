@@ -39,13 +39,14 @@ for r, st, cb, al, v in cells():
     else: inp |= {"allowances": al, "extra_withholding_usd": "0.00"}
     inp["round_result_half_up_to_usd"] = dec(u)
     col = f"{inp['filing_status']}{'/step2' if cb else ''}" if new else f"{inp['filing_status']}/{al}"
-    out.append({"id": f"p15t26-wb-{'new' if new else 'old'}-{per}-{col.replace('/', '-')}-{dec(r['lo'])}", "topic": "fed-withholding", "inputs": inp,
+    out.append({"id": f"p15t26-wb-{'new' if new else 'old'}-{per}-{col.replace('/', '-')}-{dec(r['lo'])}", "topic": "fed-withholding", "quantity": "income_tax_withheld_per_pay_period", "inputs": inp,
         "expected_usd": dec(v), "tolerance_usd": dec(u / 2),
         "tolerance_why": f"The table prints whole {'dimes' if u < 1 else 'dollars'}; the exact amount at the bracket midpoint is within half a unit, and equals the table once rounded half up to {dec(u)}.",
         "year": 2026, "source": "IRS Publication 15-T (2026), Wage Bracket Method Tables",
         "locator": f"section {2 if new else 3}, printed page {r['page']}, {per}, bracket {dec(r['lo'])}-{dec(r['hi'])}, column {col}"})
-with open(os.path.join(HERE, "cases.jsonl"), "w") as f:
-    for c in out: f.write(json.dumps(c) + "\n")
+if "P15T_PDF" not in os.environ:
+    with open(os.path.join(HERE, "cases.jsonl"), "w") as f:
+        for c in out: f.write(json.dumps(c) + "\n")
 print(f"{len(rows)} table rows, {len(out)} cases; {sum(1 for c in cells() if c[-1] > 0)} nonzero")
 for k, g in groups.items(): print("  ", k, len(g), "rows, up to", int(g[-1]["hi"]))
 # --- which point and which rounding did the IRS use? ---
@@ -68,5 +69,8 @@ print("   same, half down                                 ", misses(lambda x, u:
 print("   same, truncated                                 ", misses(lambda x, u: F(math.floor(x / u)) * u))
 print("   same, rounded to cents first, then again        ", misses(lambda x, u: up(up(x, F(1, 100)), u)))
 print("   same, daily tables to whole dollars             ", misses(lambda x, u: up(x, F(1))))
-print("   per-period tables of sections 4 and 5, midpoint ", misses(up, calc=by_period_table))
+if "P15T_PDF" not in os.environ: print("   per-period tables of sections 4 and 5, midpoint ", misses(up, calc=by_period_table))
+for r, st, cb, al, v in cells():
+    e = exact(r, st, cb, al, (r["lo"] + r["hi"]) / 2)
+    if up(e, unit(r)) != v: print("   DISAGREES:", r["form"], r["period"], st, "step2" if cb else "", "allowances", al, "bracket", float(r["lo"]), float(r["hi"]), "pdf page", r["pdfpage"], "printed", float(v), "computed", float(e))
 for at in ("0", "0.49", "0.499", "0.501", "0.51", "1"): print(f"   annual table, half up, at {at} of the bracket".ljust(51), misses(up, F(at)))

@@ -10,7 +10,7 @@ worksheet as one fraction and round once, at the end, to the nearest cent. Annua
 units of 1/100,000 cent ("scaled").
 -/
 namespace TaxKernel.Federal
-open TaxKernel Expr
+open TaxKernel
 
 def p15t : String := "federal/pubs/p15t-2026.txt"
 
@@ -390,12 +390,8 @@ Limits: the publication permits, but does not define, rounding to cents. Roundin
 theorem withholding_correct (w p st bx o d c e : Int) (hp : 1 ≤ p) :
     Nearest (federalWithholding.run [w, p, st, bx, o, d, c, e] - e) (dueSpec w p st bx o d c) (p * 100000) := by
   rw [withholding_eval]
-  have := halfUp_nearest (dueSpec w p st bx o d c) (p * 100000) (by omega) (by omega)
+  have := halfUp_nearest (dueSpec w p st bx o d c) (p * 100000) (by omega)
   rwa [Int.add_sub_cancel]
-
-theorem halfUp_mono {n m d : Int} (hd : 0 < d) (h : n ≤ m) : halfUp.run [n, d] ≤ halfUp.run [m, d] := by
-  show (n + d/2) / d ≤ (m + d/2) / d
-  exact Int.ediv_le_ediv hd (by omega)
 
 theorem tentative_mono (x y st bx : Int) (hx : ¬(st ≠ 1 ∧ st ≠ 2 ∧ bx = 1)) (h : x ≤ y) :
     tentativeSpec x st bx ≤ tentativeSpec y st bx := by
@@ -459,7 +455,7 @@ theorem withholding_bounds (w p st bx d c : Int) (hw : 0 ≤ w) (hp : 1 ≤ p) (
   constructor
   · show 0 ≤ (n + p * 100000 / 2) / (p * 100000)
     exact Int.ediv_nonneg (by omega) (by omega)
-  · obtain ⟨h1, -⟩ := halfUp_nearest n (p * 100000) (by omega) (by omega)
+  · obtain ⟨h1, -⟩ := halfUp_nearest n (p * 100000) (by omega)
     generalize halfUp.run [n, p * 100000] = t at h1
     have e1 : 2 * (p * 100000) * t = p * (200000 * t) := by grind
     have e2 : 2 * (w * p * 37000) + p * 100000 = p * (74000 * w + 100000) := by grind
@@ -487,7 +483,7 @@ Limits: rounds the exact amount once. Rounding to cents first and then to dollar
 theorem withholdingDollars_correct (w p st bx o d c e : Int) (hp : 1 ≤ p) :
     ∃ t, federalWithholdingDollars.run [w, p, st, bx, o, d, c, e] = 100 * t + e ∧
       Nearest t (dueSpec w p st bx o d c) (p * 100000 * 100) := by
-  refine ⟨halfUp.run [dueSpec w p st bx o d c, p * 100000 * 100], ?_, halfUp_nearest _ _ (by omega) (by omega)⟩
+  refine ⟨halfUp.run [dueSpec w p st bx o d c, p * 100000 * 100], ?_, halfUp_nearest _ _ (by omega)⟩
   show halfUp.run [dueSpec w p st bx o d c, p * 100000 * 100] * 100 + e = _
   rw [Int.mul_comm]
 

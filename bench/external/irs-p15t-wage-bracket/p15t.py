@@ -4,7 +4,7 @@ Only the text layer is used (`pdftotext -layout`). Nothing here comes from this 
 import os, re, subprocess
 from fractions import Fraction as F
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "../../.."))
-PDF = os.path.join(ROOT, "law/federal/pubs/p15t-2026.pdf")
+PDF = os.path.join(ROOT, os.environ.get("P15T_PDF", "law/federal/pubs/p15t-2026.pdf"))  # P15T_PDF: check the rounding rule on another year
 N = {"WEEKLY": 52, "BIWEEKLY": 26, "SEMIMONTHLY": 24, "MONTHLY": 12, "DAILY": 260, "QUARTERLY": 4, "SEMIANNUAL": 2, "ANNUAL": 1}
 MONEY = re.compile(r"\$([\d,]+(?:\.\d\d)?)")
 PERIOD = re.compile(r"\b(ANNUAL|SEMIMONTHLY|SEMIANNUAL|BIWEEKLY|WEEKLY|MONTHLY|DAILY|QUARTERLY) Payroll Period")
@@ -13,7 +13,7 @@ def pages():
     out = subprocess.run(["pdftotext", "-layout", PDF, "-"], capture_output=True, check=True).stdout.decode()
     return list(enumerate(out.split("\f"), 1))
 def printed(page_text):
-    m = re.search(r"^(?:(\d+)\s{5,}.*Publication 15-T \(2026\)|Publication 15-T \(2026\)\s{5,}(\d+))\s*$", page_text, re.M)
+    m = re.search(r"^(?:(\d+)\s{5,}.*Publication 15-T \(20\d\d\)|Publication 15-T \(20\d\d\)\s{5,}(\d+))\s*$", page_text, re.M)
     return int(m.group(1) or m.group(2)) if m else None
 def bracket_tables():
     """Yield dicts: form, period, status, page, row, lo, hi, values (tuple). Section 2 rows have 6 values, section 3 rows have 11."""

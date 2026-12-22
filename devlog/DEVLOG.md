@@ -142,3 +142,42 @@ statutory rates instead of copied; ticking the W-4 Step 2 box never lowers withh
 Surprise: most proofs needed one attempt. Lean's `omega` (linear integer arithmetic) decides bracket tables with 7 rows outright. Total check time about 18 s.
 Failures on the way: supplemental-wage rule refused by the safety check (see above); derived equality on nested types does not compute in Lean's kernel, so I wrote a
 structural equality with its own proof; audit script needed three attempts because the Lean meta-programming API differs from what I remembered.
+
+### 018 · 2026-12-22 09:30:23 · PROBLEM · Correction to entry 017: the Go round-trip test was failing when that result was logged
+
+Entry 017 says "all passing in Go". That was true of TestVectors only. In the same run TestRoundTrip failed, because the S-expression file did not record which
+functions are unexported helpers. The file format and the test were changed afterwards, and both tests were first seen passing together at 09:30, after this entry's
+predecessor was already pushed. Rule broken: "log a result only after the command that shows it has run".
+
+### 019 · 2026-12-22 09:30:23 · PROBLEM · The safety check refused two more rules: owner's income tax and Florida apportionment
+
+`all_safe` came out false after adding federal income tax and Florida. A small Lean query named the rules: IndividualIncomeTax and FloridaApportionmentFraction.
+ - IndividualIncomeTax: the rate table is base + rate x (income - threshold). The interval analysis does not know that income >= threshold inside the branch, so it saw a possible
+   negative number going into the rounding function, where Go's division and mathematical division differ. Fix: max(0, .) around the table amount, plus the theorem table_bounds, which
+   shows the table amount is never negative, so the max never changes a result.
+ - FloridaApportionmentFraction: inside/everywhere x 1,000,000, with a divisor known only to be at least 1, looks as large as 10^18, and the later products overflow. Fix: cap at 100%,
+   plus a proof (factor_eval) that the cap never binds.
+Neither was a live bug. Three of three refusals so far were limits of the checker. Cost: about 5 minutes for both, including one failed proof.
+
+### 020 · 2026-12-22 09:30:23 · RESULT · 56 rules, 269 constants, 11,894 vectors; full verification passes
+
+Lean build: 53 jobs, success. Audit: 566 theorems including compiler-generated ones, only Lean's three standard axioms. lawcheck: 264 cited constants in 28 source files, 0 problems.
+Go: vet clean, all kernel tests pass (round trip, vectors, range guards).
+Two lawcheck problems were a download of Public Law 119-155 that returned the same 44,172-byte page for the PDF and the HTML address. The researcher had deleted the files; the manifest rows are now
+marked REMOVED instead of OK.
+New proof worth reading: withholding_equals_tax. A year of payroll withholding computed from IRS Publication 15-T equals the year's income tax computed from Revenue Procedure 2025-32, for
+single, joint and head-of-household filers with one job and the standard deduction. The two documents are published separately; about 50 numbers have to agree for this to hold.
+
+### 021 · 2026-12-22 09:30:23 · RESULT · Research finished for all three governments: 260 records
+
+Federal 116 records (87 marked for the kernel), Florida 104 (59), Miami-Dade 40 (27). Each has a formula, a rounding note, a confidence grade and verbatim quotes from archived files.
+The researchers' own checks: every quote found in its archived file; all 76 Miami-Dade millage rows (2025 and 2026) add up to the printed totals.
+Findings that change the code:
+ - Miami-Dade deeds: the state rate is 60 cents per $100 there, not 70, plus a 45-cent county surtax unless only a single-family home is transferred.
+ - Room taxes differ by municipality: 14% in Miami Beach, 11% in Bal Harbour and Surfside, 13% elsewhere (state and county together).
+ - The 1% homeless tax covers all food and drink at licensed premises with prior-year revenue above $400,000, not only alcohol.
+ - Florida's sales tax on commercial rent ended for occupancy from October 1, 2025, though a state brochure still describes it as current.
+ - The assessment cap for business property drops from 10% to 5% with the 2027 roll.
+ - Mid-2026 rate changes exist, for example gas index prices on July 1, so some rules need a period input.
+Open questions for a tax professional are listed in research/florida.md, research/miami-dade.md and research/federal.md. The kernel states its choice wherever the law is silent.
+The law archive holds 543 downloads (558 MB on disk). One state spreadsheet that listed municipal officials' contact details was removed from the current tree; no rule cites it.

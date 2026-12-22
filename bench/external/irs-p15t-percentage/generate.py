@@ -21,7 +21,7 @@ for (form, per, st, cb), t in P.items():
         else:
             u = F(1, 10) if per == "DAILY" else F(1); q = u / 2 * F(37, 100) + F(4, 100); tol = d2(q + F(99, 10000))
             why = f"This per-period table rounds each threshold to the nearest {d2(u)}: at most half a unit times the 37% top rate, plus up to 4 cents of accumulated cent rounding, away from the exact annualised method."
-        out.append({"id": f"p15t26-pct-{SEC[form]}-{per.lower()}-{CODE[st]}{'-step2' if cb else ''}-{d2(a)}", "topic": "fed-withholding", "inputs": inp, "expected_usd": d2(c),
+        out.append({"id": f"p15t26-pct-{SEC[form]}-{per.lower()}-{CODE[st]}{'-step2' if cb else ''}-{d2(a)}", "topic": "fed-withholding", "quantity": "tentative_withholding_at_bracket_edge", "inputs": inp, "expected_usd": d2(c),
             "tolerance_usd": tol, "tolerance_why": why, "year": 2026, "source": "IRS Publication 15-T (2026), Percentage Method Tables", "locator": f"section {SEC[form]}, {per.lower()}, {st}{', step 2 checkbox' if cb else ''}, row starting {d2(a)}, column C"})
 with open(os.path.join(HERE, "cases.jsonl"), "w") as f:
     for c in out: f.write(json.dumps(c) + "\n")

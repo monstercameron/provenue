@@ -10,7 +10,7 @@ Every per-paycheck rule takes the wages already paid this year to the same emplo
 statute is a calendar-year limit per employer.
 -/
 namespace TaxKernel.Federal
-open TaxKernel Expr
+open TaxKernel
 
 def ssRateEmployee : Param := ⟨"ssRateEmployee", 6200, "rate", "6.2 percent", "IRC 3101(a)", "federal/usc/sections/s3101.txt",
   "on the income of every individual a tax equal to 6.2 percent of the wages"⟩
@@ -187,7 +187,7 @@ theorem futa_correct (w y r : Int) (hw : 0 ≤ w) :
     Nearest (futa.run [w, y, r]) ((below 700000 (y + w) - below 700000 y) * (6000 - (5400 - r))) 100000 := by
   have e : below 700000 (y + w) - below 700000 y = min w (max 0 (700000 - y)) := by unfold below; omega
   rw [e]
-  exact halfUp_nearest (min w (max 0 (700000 - y)) * (6000 - (5400 - r))) 100000 (by decide) (by decide)
+  exact halfUp_nearest (min w (max 0 (700000 - y)) * (6000 - (5400 - r))) 100000 (by decide)
 
 /-- **FUTA: at most $42 per employee per year in a state without credit reduction.**
 Law: 0.6% of $7,000 (IRC 3301, 3302, 3306(b)(1)).

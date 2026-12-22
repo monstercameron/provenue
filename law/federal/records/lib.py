@@ -11,7 +11,11 @@ def cut(path, start, end=None):
     """Quote from the first occurrence of start to the end of the next occurrence of end."""
     t = text(path); i = t.find(start)
     if i < 0: ERRORS.append(f"{path}: start not found: {start[:80]!r}"); return "?"
-    if end is None: q = start
+    if end is None:
+        q = start
+        if len(q) < 60:  # a bare number proves little: add up to 120 characters of what stands before it
+            k = max(0, i - 120); k = t.find(" ", k) + 1 if k else 0
+            q = t[min(k, i):i + len(start)]
     else:
         j = t.find(end, i)
         if j < 0: ERRORS.append(f"{path}: end not found: {end[:80]!r}"); return "?"
