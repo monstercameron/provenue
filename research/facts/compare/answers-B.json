@@ -1,5 +1,601 @@
 [
   {
+    "id": "FloridaPollutantsTax",
+    "what": "Barrel volume lacks the temperature standard.",
+    "done": "input"
+  },
+  {
+    "id": "FloridaPollutantsTax",
+    "what": "Florida production or import is assumed.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaPollutantsTax",
+    "what": "Product labels omit statutory exclusions.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaPollutantsTax",
+    "what": "First taxation depends on the transaction.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaPollutantsTax",
+    "what": "A blanket export instruction misses component-specific export and bunkering rules.",
+    "done": "input"
+  },
+  {
+    "id": "FloridaPollutantsTax",
+    "what": "Manufacturing solvents may be exempt.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaPollutantsTax",
+    "what": "The coastal charge assumes the ordinary schedule remains active.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaPollutantsTax",
+    "what": "The petroleum categories lack directions for reduced or excluded products.",
+    "done": "input"
+  },
+  {
+    "id": "FloridaPollutantsTax",
+    "what": "Crude oil lacks a coastal-only category.",
+    "done": "input"
+  },
+  {
+    "id": "FloridaWaterQualityTax",
+    "what": "Barrel volume lacks the temperature standard.",
+    "done": "input"
+  },
+  {
+    "id": "FloridaWaterQualityTax",
+    "what": "Florida production or import is assumed.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaWaterQualityTax",
+    "what": "Product labels omit statutory exclusions.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaWaterQualityTax",
+    "what": "First taxation depends on the transaction.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaWaterQualityTax",
+    "what": "Exports and bunkering can change the applicable components.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaWaterQualityTax",
+    "what": "Manufacturing solvents may be exempt.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaInlandProtectionTax",
+    "what": "Barrel volume lacks the temperature standard.",
+    "done": "input"
+  },
+  {
+    "id": "FloridaInlandProtectionTax",
+    "what": "Florida production or import is assumed.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaInlandProtectionTax",
+    "what": "Product labels omit statutory exclusions.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaInlandProtectionTax",
+    "what": "First taxation depends on the transaction.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaInlandProtectionTax",
+    "what": "Exports and bunkering can change the applicable components.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaInlandProtectionTax",
+    "what": "The inland barrel count may include exempt products.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaInlandProtectionTax",
+    "what": "A new balance may not yet change the rate.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaPerchloroethyleneTax",
+    "what": "Florida drycleaner sale or import appears only in prose.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaPerchloroethyleneTax",
+    "what": "Some laundries qualify while uniform and linen operations can be excluded.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaOilTax",
+    "what": "Barrels lack temperature and impurity adjustments.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaOilTax",
+    "what": "Wellhead value lacks special pricing instructions.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaOilTax",
+    "what": "Production scope and exemptions are implicit.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaOilTax",
+    "what": "Only prose specifies producing days.",
+    "done": "input"
+  },
+  {
+    "id": "FloridaOilTax",
+    "what": "The additional rate lacks the source test.",
+    "done": "input"
+  },
+  {
+    "id": "FloridaTieredOilTax",
+    "what": "Barrels lack temperature and impurity adjustments.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaTieredOilTax",
+    "what": "Wellhead value lacks special pricing instructions.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaTieredOilTax",
+    "what": "Production scope and exemptions are implicit.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaTieredOilTax",
+    "what": "Recovery qualifications appear only in prose.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaGasProductionTax",
+    "what": "Meter readings may be uncorrected.",
+    "done": "input"
+  },
+  {
+    "id": "FloridaGasProductionTax",
+    "what": "Taxable gas lacks a production definition.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaGasProductionTax",
+    "what": "Onshore exemptions are implicit.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaSulfurProductionTax",
+    "what": "Tons can be mistaken for short tons.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaSulfurProductionTax",
+    "what": "The notice and statutory base rates conflict.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaSulfurProductionTax",
+    "what": "Only prose identifies Florida well recovery.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaSulfurProductionTax",
+    "what": "Measurement and accrual dates are implicit.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaSolidMineralsTax",
+    "what": "Taxable value lacks price and measurement tests.",
+    "done": "input"
+  },
+  {
+    "id": "FloridaSolidMineralsTax",
+    "what": "Only prose specifies commercial extraction.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaSolidMineralsTax",
+    "what": "Several exclusions appear only in prose.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaSolidMineralsTax",
+    "what": "The mineral class is unspecified.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaMineralTonnageTax",
+    "what": "Dry weight lacks measurement points and units.",
+    "done": "input"
+  },
+  {
+    "id": "FloridaMineralTonnageTax",
+    "what": "Mineral labels lack the statutory definitions.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaMineralTonnageTax",
+    "what": "Gross production can include exempt output.",
+    "done": "condition"
+  },
+  {
+    "id": "MiamiDadeLakeBeltFee",
+    "what": "Area and extraction business eligibility are untested.",
+    "done": "condition"
+  },
+  {
+    "id": "MiamiDadeLakeBeltFee",
+    "what": "Processed sales can be omitted.",
+    "done": "input"
+  },
+  {
+    "id": "MiamiDadeLakeBeltFee",
+    "what": "The same-mine exception is only in prose.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaEvergladesFarmTax",
+    "what": "Area appears only in prose.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaEvergladesFarmTax",
+    "what": "Agricultural use alone may not qualify.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaEvergladesFarmTax",
+    "what": "The fixed schedule leaves unresolved older minimum provisions.",
+    "done": "none",
+    "why": "The minimum in section 373.4592(6)(c)4 limits incentive credits. The later notice schedule in subparagraph 6 sets gross tax without applying such credits."
+  },
+  {
+    "id": "FloridaEvergladesFarmTax",
+    "what": "Disaster deferrals may shift the amount due.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaBasinFarmTax",
+    "what": "Acres in use do not establish qualifying land or a covered interest.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaBasinFarmTax",
+    "what": "Vegetable deferrals affect the current notice.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaCitrusAssessmentByWeight",
+    "what": "Weight alone does not establish entry into trade.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaInsurancePremiumTax",
+    "what": "Returned premiums and accepted reinsurance are excluded only in prose.",
+    "done": "input"
+  },
+  {
+    "id": "FloridaInsurancePremiumTax",
+    "what": "Only prose identifies Florida coverage.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaInsurancePremiumTax",
+    "what": "Bail and title premiums require different retention adjustments.",
+    "done": "input"
+  },
+  {
+    "id": "FloridaInsurancePremiumTax",
+    "what": "Taxable premiums lack rules for additions and deductions.",
+    "done": "input"
+  },
+  {
+    "id": "FloridaInsurancePremiumTax",
+    "what": "Some policy receipts are exempt or taxed separately.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaInsurerSalaryCredit",
+    "what": "Eligible Florida salaries lack employment and activity tests.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaInsurerSalaryCredit",
+    "what": "Alternative group and service company calculations have special eligibility rules.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaPremiumTaxAfterCredits",
+    "what": "Eligible assessments are not defined.",
+    "done": "input"
+  },
+  {
+    "id": "FloridaPremiumTaxAfterCredits",
+    "what": "Payment alone can place estimated income tax in the wrong year.",
+    "done": "input"
+  },
+  {
+    "id": "FloridaFireMarshalAssessment",
+    "what": "The fire share lacks line-specific guidance.",
+    "done": "input"
+  },
+  {
+    "id": "FloridaFireMarshalAssessment",
+    "what": "Only prose locates the insured property.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaFireMarshalAssessment",
+    "what": "The fire base lacks deduction instructions.",
+    "done": "input"
+  },
+  {
+    "id": "FloridaCommercialFireSurcharge",
+    "what": "Policy coverage is described only in prose.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaCommercialFireSurcharge",
+    "what": "Allied coverage may qualify without a separate fire charge.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaFirefighterPremiumTax",
+    "what": "Only prose requires a participating locality.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaFirefighterPremiumTax",
+    "what": "The recipient can change in overlapping or consolidated jurisdictions.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaFirefighterPremiumTax",
+    "what": "The risk location may be assigned from an unreliable postal boundary.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaPolicePremiumTax",
+    "what": "Only prose requires a participating locality.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaPolicePremiumTax",
+    "what": "City boundaries alone can misassign consolidated coverage.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaPolicePremiumTax",
+    "what": "The risk location may be assigned from an unreliable postal boundary.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaCompAdministrationAssessment",
+    "what": "Only prose identifies covered payers.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaSpecialDisabilityAssessment",
+    "what": "Only prose identifies covered payers.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaCigaretteTax",
+    "what": "Pack counts assume a taxable Florida cigarette transaction.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaCigaretteTax",
+    "what": "Authorized manufacturer samples can be overcounted.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaCigaretteTax",
+    "what": "Some military and charitable distributions are exempt.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaCigaretteStampDiscount",
+    "what": "Only prose identifies stamp purchasers.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaCigaretteStampDiscount",
+    "what": "Certain candy sales bar the discount.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaBeverageTax",
+    "what": "The wine category lacks cooler eligibility tests.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaBeverageTax",
+    "what": "Sales omit taxable shortages.",
+    "done": "input"
+  },
+  {
+    "id": "FloridaBeverageTax",
+    "what": "Some beverage deliveries are exempt.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaBeerMetricContainerTax",
+    "what": "Alcohol content is unrestricted.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaBeerMetricContainerTax",
+    "what": "Military exchange sales can be exempt.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaDistributorAllowance",
+    "what": "Only prose identifies distributors keeping records.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaDistributorAllowance",
+    "what": "Incomplete tobacco returns may reduce the allowance.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaBreakageDeduction",
+    "what": "Eligible ordinary losses appear only in prose.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaBreakageDeduction",
+    "what": "The beer percentage assumes an annual election mentioned only in prose.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaBreakageDeduction",
+    "what": "Ownership or license changes may interrupt the election.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaSlotMachineTax",
+    "what": "The revenue input lacks prize and credit adjustments.",
+    "done": "input"
+  },
+  {
+    "id": "FloridaSlotMachineTax",
+    "what": "Only prose specifies the licensed operator.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaSlotMachineYearlyFees",
+    "what": "The calculation silently uses only the second of two consecutive license charges.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaSlotMachineYearlyFees",
+    "what": "The renewal exemption can be applied at initial application.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaSlotMachineYearlyFees",
+    "what": "The thoroughbred compliance test appears only in prose.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaSlotMachineYearlyFees",
+    "what": "The additional renewal exemption lacks eligibility details.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaSlotShortfallShare",
+    "what": "The current-year total lacks the two-county restriction.",
+    "done": "input"
+  },
+  {
+    "id": "FloridaCardroomTax",
+    "what": "Cardroom receipts can include unrelated sales.",
+    "done": "input"
+  },
+  {
+    "id": "FloridaCardroomAdmissionTax",
+    "what": "Only prose requires a separate cardroom charge.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaCardroomAdmissionTax",
+    "what": "The guest count may include permitted tax-free passes.",
+    "done": "input"
+  },
+  {
+    "id": "FloridaCardroomTableFee",
+    "what": "The table count assumes licensing prerequisites are met.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaDealerPlateTax",
+    "what": "The plate count does not distinguish required motor vehicle dealer plates.",
+    "done": "input"
+  },
+  {
+    "id": "FloridaFractionalAircraftTax",
+    "what": "Only prose identifies the fractional ownership program.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaFractionalAircraftTax",
+    "what": "Transfers without manager involvement can receive the cap.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaAsphaltTax",
+    "what": "Only prose restricts the calculation to own use.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaCommunicationsAllowance",
+    "what": "Approved methods are not identified.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaCommunicationsAllowance",
+    "what": "Timely filing and payment appear only in prose.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaCommunicationsAllowance",
+    "what": "Partial lateness or an incomplete return can reduce the allowance.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaStorageTankFee",
+    "what": "Only prose excludes bulk product facilities.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaStorageTankFee",
+    "what": "Registration counts lack regulatory and accrual limits.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaStorageTankFee",
+    "what": "Only prose excludes small stationary and agricultural tanks.",
+    "done": "condition"
+  },
+  {
+    "id": "MiamiParkingSurcharge",
+    "what": "An ordinance rate assumes voter authorization.",
+    "done": "condition"
+  },
+  {
+    "id": "MiamiParkingSurcharge",
+    "what": "Public access is only in prose.",
+    "done": "condition"
+  },
+  {
+    "id": "MiamiParkingSurcharge",
+    "what": "The facility may be excluded.",
+    "done": "condition"
+  },
+  {
+    "id": "MiamiParkingSurcharge",
+    "what": "Local bracket treatment is unverified.",
+    "done": "condition"
+  },
+  {
     "id": "LocalBusinessTax",
     "what": "The schedule assumes the additional county levy is already included.",
     "done": "condition"
