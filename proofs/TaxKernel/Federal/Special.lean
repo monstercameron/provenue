@@ -398,8 +398,8 @@ def smallPremium : Param := ⟨"smallInsurerPremiumsMost", 290000000, "cents", "
 def smallInsurer : Rule :=
   { fn := "SmallInsuranceCompanyTax", title := "Income tax of a small insurance company", jur := "federal", cat := "income", records := ["fed-small-insurance-company"], cite := "IRC 831(a), (b), 11(b); Rev. Proc. 2025-32, sec. 4.37"
     doc := "the corporate tax on all taxable income or, for a qualifying electing insurer, investment income only."
-    inputs := [signed "taxableIncome" "Taxable income under the general rule", signed "investmentIncome" "Taxable investment income", amt "premiums" "Net or direct written premiums for the year, whichever is more",
-      bizYesNo "elected" "Is an 831(b) election in effect, and is the diversification test met?", specialYear]
+    inputs := [signed "taxableIncome" "Taxable income under the general rule", signed "investmentIncome" "Taxable investment income", amt "premiums" "Greater of total net and total direct written premiums for all companies in the controlled group (more than 50% ownership test)",
+      bizYesNo "elected" "Does the election file show an active 831(b) election with a completed diversification schedule for this year?", specialYear]
     body := .letE "limit" (.ifEq (v 4) 0 smallPremium premium27) <| .ifEq (v 3) 1 (.ifLe (v 2) (v 5) (corporate.app [v 1]) (corporate.app [v 0])) (corporate.app [v 0]) }
 
 def highestRate := pct "highestIndividualRate" 37000 "37%" "1" "1(j)(2)(A)" "$161,379, plus 37% of the excess over $600,000."
@@ -414,7 +414,7 @@ def electLeast := usd "fiscalYearPaymentAbove" 50000 "$500" "7519" "7519(a)(2)" 
 def baseIncome : Rule :=
   { fn := "NetBaseYearIncome", title := "Income deferred by a fiscal year", jur := "federal", cat := "income", records := ["fed-section-444-required-payment"], cite := "IRC 7519(d)(1); 26 CFR 1.7519-1T(b)(5)"
     doc := "the part of last year's income of a partnership or S corporation whose tax is put off by its fiscal year: the income times deferral months over 12, plus the same share of payments to owners that were not made during the deferral months."
-    inputs := [amt "netIncome" "Net income of the base year (not below zero)", ⟨"deferralMonths", "count", 0, 11, "Months from the start of the fiscal year to December 31"⟩, amt "ownerPayments" "Payments to owners during the base year that are income to them, such as salary",
+    inputs := [amt "netIncome" "Base-year net income after adding back guaranteed partner payments, with a floor of zero", ⟨"deferralMonths", "count", 0, 11, "Months from the start of the fiscal year to December 31"⟩, amt "ownerPayments" "Payments to owners during the base year that are income to them, such as salary",
       amt "ownerPaymentsEarly" "The part of them paid during the deferral months"]
     body := halfUp.app [v 0 * v 1 + .max 0 (v 2 * v 1 - v 3 * 12), 12] }
 def electPay : Rule :=
@@ -461,7 +461,7 @@ def fundRate := pct "fundShortfallRate" 4000 "4 percent" "4982" "4982(a)" "a tax
 def fundOrdinary := pct "fundOrdinaryShare" 98000 "98 percent" "4982" "4982(b)(1)(A)" "98 percent of the regulated investment company’s ordinary income for such calendar year"
 def fundGain := pct "fundGainShare" 98200 "98.2 percent" "4982" "4982(b)(1)(B)" "98.2 percent of the regulated investment company’s capital gain net income for the 1-year period ending on October 31 of such calendar year."
 def payoutInputs : List Input :=
-  [amt "ordinaryIncome" "Ordinary income of the calendar year", amt "capitalGain" "Capital gain before ordinary loss (funds use October 31 or elected year end and adjust post-cutoff items)", amt "priorShortfall" "Last year's income not distributed by the end of last year", amt "distributed" "Current distributions including taxable retained amounts and net estimated-tax election adjustments",
+  [amt "ordinaryIncome" "Ordinary income of the calendar year", amt "capitalGain" "Capital gain before ordinary loss (funds use October 31 or elected year end and adjust post-cutoff items)", amt "priorShortfall" "Last year's income not distributed by the end of last year", amt "distributed" "Current distributions including taxable retained amounts and net estimated-tax election adjustments. For funds, without exempt-interest dividends or section 855 carrybacks",
    amt "ordinaryLoss" "Net ordinary loss for the year (enter zero ordinary income if a loss)", amt "priorExcess" "Prior distributions above the grossed-up required distribution"]
 def payoutBody (ordinary gain rate : Param) (gainFloor : Expr := 0) : Expr :=
   halfUp.app [.max 0 (v 0 * ordinary + .max gainFloor (v 1 - v 4) * gain + v 2 * rateScale - (v 3 + v 5) * rateScale), rateScale.e * .max 1 (rateScale / rate)]
