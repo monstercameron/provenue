@@ -1082,3 +1082,8 @@ the manifest. They are still in the Git history. Rewriting published history is 
 Done now: the day of the last download is printed in the README, the portal and the site, from the manifest; checksums for 1,055 text files made from
 downloads (law/TEXTS.tsv, tools/textcheck.py); nine addresses of editions that do not exist yet are no longer called BLOCKED.
 Checks run: lawcheck 1,844 constants, 717 conditions, 543 downloads, 0 problems; textcheck 1,055 files, 0 problems; Go tests of web, demo, site and server pass.
+
+### 101 · 2026-12-22 14:22:48 · PHASE · Theorems against the law: round 06 started
+
+Rounds 1 to 5 are answered; none was waiting. Round 6 draws 25 theorems not drawn before (tools/drawtheorems.py 6). Reader: claude-opus-5-6 in its own checkout;
+round 5 was read by a model of the other provider. The repairs of rounds 3 to 5 are still being made (repairs C, E, G), so a drawn theorem may be one whose rule is being changed: the round judges what is on main today.
