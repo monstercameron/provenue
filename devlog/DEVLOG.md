@@ -1314,3 +1314,12 @@ Not known: how complete the new questions are. The pairs come from the findings 
 The strict decoder of the API (merged with the interface repair) imports `encoding/json/v2`, which the release build for the browser leaves out. The lead had tested with an ordinary `go build` for js/wasm, which passed. Repair F found and fixed it.
 The public demos do not import that package and were not affected; the portal is not published. The portal's release build is now a step of the `verify` workflow.
 Also noticed: each push cancels the running `verify` workflow on GitHub. With pushes every few minutes the last complete run on a clean machine was `0cf7526`. The same steps ran here for each merge, but not on a clean machine.
+
+### 128 · 2026-12-22 15:47:38 · RESULT · Review 012: two thirds of our outside results came from the source of the rule itself
+
+Reviewer claude-sonnet-5-6. All nine points accepted.
+18,355 of 26,772 compared rows are IRS Pub. 15-T, from which the two withholding rules were written. Without rows of a rule's own source and the disputed ones: 8,213 rows, 55 rules, 35 rules with three rows or fewer. All rows together take about 700 different paths through the code.
+The reviewer planted 75 errors in a copy of the kernel. The comparison noticed 48; of 15 changes of rounding 4, of 3 changes of <= to < none. 30 of the 48 only through amounts that had matched to the cent.
+One difference of $7.69 (tax on amusement machines, another project) had passed under a tolerance of 0.5%. Several reasons for leaving cases out were false; none of the cases that can run disagrees.
+Held up: no official example had inputs fitted to the result; our three judgments against published examples follow from the statutes; the comparison of the freelancer return is much stronger (9 of 10 plants noticed).
+The README led with "26,770 outside results". This was misleading, and it was the lead's sentence. Rewritten today with the numbers of the review. The rest goes to repair J.

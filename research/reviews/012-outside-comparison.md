@@ -316,3 +316,19 @@ Plants 9 and 40 are equivalent programs (continuous brackets; a floor that no wh
 - Whether the collectors' statement that they did not read the code is true.
 - The Lexifina and SARA cases against their originals. No Lean was run; theorems were read, not rechecked.
 - Rule conditions, except those of the Miami-Dade deed rules.
+
+## Answers of the lead
+
+| Point | Answer | Who |
+|---|---|---|
+| 1. 18,355 rows come from the rule's own source | Accepted. The README leads with 8,213 rows and 55 rules now. The report gets a column for it, and rows of a table that a rule was copied from no longer give the mark "checked against official results" | README done, rest repair J |
+| 2. 27 of 75 planted errors are missed | Accepted. The committed report becomes a test: a lost exact match fails the build. Cases at the edges of thresholds and at half cents are added where an outside source has them | repair J |
+| 3. $7.69 counted as rounding | Accepted: listed as a difference, with both readings and the law. If the law supports the other reading, the rule changes | repair J |
+| 4. Old counts in the README | Accepted. The count was typed by hand. The site build compares it with the report | repair J |
+| 5. False reasons for leaving cases out | Accepted: the cases run, and the other reasons are read again | repair J |
+| 6. `fuel_official`, `rt89_example` say more than they check | Accepted: titles and notes | repair J |
+| 7. Old amounts that stand in a statute | Accepted: indexed amounts in statutes need a line with a year | repair J |
+| 8. Sentences on the site and in EVIDENCE.md | Accepted: the reviewer's sentences, with numbers taken from the report | repair J |
+| Freelancer return: wage base + $1 not noticed | Accepted: a case at the wage base | freelancer agent |
+
+Accepted 9 of 9. The most important one, that two thirds of the rows test a rule against its own source, was in the lead's own data from the start.
