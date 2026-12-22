@@ -32,6 +32,8 @@ type Branch struct {
 
 // Condition is a fact that must be true for the result of a rule to be the tax. The rule does not test it, so the user must be asked.
 type Condition struct {
+	// ID is the lowercase hexadecimal SHA-256 digest of Text.
+	ID   string `json:"id"`
 	Text string `json:"text"`
 	Cite string `json:"cite"`
 	// Source is the archived file and Quote its words.
@@ -87,8 +89,8 @@ type EvalRequest struct {
 	// Choices repeats every choice input by the label that Args means. The same number can stand for another city in another rule, so a number alone is
 	// refused.
 	Choices map[string]string `json:"choices,omitempty"`
-	// Answers uses zero-based positions in the full list, including skipped branches.
-	Answers map[int]bool `json:"answers,omitempty"`
+	// Answers is keyed by condition ID. Every applicable condition needs an answer for ordinary evaluation.
+	Answers map[string]bool `json:"answers,omitempty"`
 	// FormulaOnly requests arithmetic without an applicability decision.
 	FormulaOnly bool `json:"formulaOnly,omitempty"`
 }
@@ -122,12 +124,25 @@ func Eval(r Rule, args []int64) EvalRequest {
 	return in
 }
 
+// ConditionStatus states what was checked for a successful rule evaluation.
+type ConditionStatus string
+
+const (
+	// FormulaOnly skips condition checks.
+	FormulaOnly ConditionStatus = "formula_only"
+	// NoConditionsRecorded means the rule's list of conditions is empty.
+	NoConditionsRecorded ConditionStatus = "no_conditions_recorded"
+	// ConditionsSatisfied means every applicable recorded condition was answered yes.
+	ConditionsSatisfied ConditionStatus = "conditions_satisfied"
+)
+
 // EvalResponse is the exact result, in the rule's unit.
 type EvalResponse struct {
-	Value       int64  `json:"value"`
-	FormulaOnly bool   `json:"formulaOnly"`
-	Notice      string `json:"notice,omitempty"`
-	Unit        string `json:"unit"`
+	Value           int64           `json:"value"`
+	FormulaOnly     bool            `json:"formulaOnly"`
+	ConditionStatus ConditionStatus `json:"conditionStatus"`
+	Notice          string          `json:"notice"`
+	Unit            string          `json:"unit"`
 }
 
 // QuestionList is the questions of the freelancer return in the order in which they should be asked.

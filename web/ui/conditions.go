@@ -67,7 +67,7 @@ func (l *conditionList) bind(r api.Rule, f *ruleInputs) {
 
 func (l *conditionList) node(ctx context.Context) h.Node {
 	if len(l.conditions) == 0 {
-		return h.Fragment()
+		return h.P(small, h.T("No conditions recorded for this rule."))
 	}
 	items := []h.Item{formStyle, h.Aria("label", "Does this rule apply?"), h.H2(h2Style, h.T("Does this rule apply?")),
 		h.P(small, h.T("Answer each question for the choices above. A no means this rule cannot give your tax."))}
@@ -82,11 +82,11 @@ func (l *conditionList) node(ctx context.Context) h.Node {
 	return h.Section(items...)
 }
 
-func (l *conditionList) responses() map[int]bool {
-	out := map[int]bool{}
+func (l *conditionList) responses() map[string]bool {
+	out := map[string]bool{}
 	for i, a := range l.answers {
 		if l.open(nil, i) && a.Peek() != "" {
-			out[i] = a.Peek() == answerYes
+			out[l.conditions[i].ID] = a.Peek() == answerYes
 		}
 	}
 	return out
