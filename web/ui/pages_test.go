@@ -302,3 +302,44 @@ func TestBranchQuestions(t *testing.T) {
 	l.answers[2].Set(answerYes)
 	check("Ticket only", "Company only", true, map[int]bool{1: true, 2: true})
 }
+
+func TestNoExampleResultInHTML(t *testing.T) {
+	for _, path := range []string{"/", rulePath(homeRule)} {
+		status, body := get(t, path)
+		if status != http.StatusOK {
+			t.Fatalf("%s: status %d", path, status)
+		}
+		// 6.2% of the $2,000 specimen. Check both the rendered number and the
+		// loader's serialized cents, which could otherwise survive CSS hiding.
+		body = html.UnescapeString(body)
+		for _, s := range []string{"$124.00", `"value":12400,`, `"value":12400}`, `"example":`} {
+			if strings.Contains(body, s) {
+				t.Errorf("%s leaked example result %q", path, s)
+			}
+		}
+	}
+}
+
+func TestWhyPutsOpenFactsBesideAmount(t *testing.T) {
+	r := api.Rule{Title: "Sample", Inputs: []api.RuleInput{{Name: "provider", Unit: "choice", Choices: []string{"Company", "Member"}}}, Conditions: []api.Condition{
+		{Text: "Company fact", Branch: &kernel.Branch{Input: "provider", Values: []int64{0}}},
+		{Text: "Member fact", Branch: &kernel.Branch{Input: "provider", Values: []int64{1}}},
+	}}
+	dom := testkit.Mount(t, func(ctx context.Context) h.Node {
+		p := newWhyPanel(ctx)
+		p.line.Set(tax.Line{Name: "Rental", Amount: 200, Args: []int64{1}})
+		p.state.Set(whyState{why: api.ExplainResponse{Rule: r}, repeated: true, again: api.EvalResponse{Unit: "cents", Value: 200, FormulaOnly: true, Notice: "Formula value only. This does not establish the tax."}})
+		return h.Div(h.TestID("drawer"), p.body(ctx))
+	})
+	body := dom.ByTestID("drawer").Text()
+	if strings.Contains(body, "Company fact") {
+		t.Fatal("inactive branch in drawer")
+	}
+	for _, piece := range []string{"$2.00", "Member fact", "How it was computed", "Formula value only", "$2.00", "What the law says"} {
+		_, rest, ok := strings.Cut(body, piece)
+		if !ok {
+			t.Fatalf("expected %q next in %q", piece, body)
+		}
+		body = rest
+	}
+}
