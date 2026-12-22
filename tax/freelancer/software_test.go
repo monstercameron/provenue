@@ -11,6 +11,11 @@ import (
 // TestSoftware compares the returns with two open-source tax models (bench/return/software). The models carry cents and use the rate schedule at every
 // income, while a filed return has whole-dollar lines and the Tax Table. The allowed differences follow from that and were fixed before the first run:
 // two dollars on lines made of two or three rounded ones, and on the income tax below $100,000 also half a table row (25 dollars) at the 24% rate.
+//
+// credits counts the returns to which a model gives an earned income credit. Tax-Calculator simulates that some people do not claim it: with the claim made
+// certain (eitc_claim_prob_scale), review 006 got 473 there too.
+var credits = map[string]int{"tax-calculator": 245, "policyengine-us": 473}
+
 func TestSoftware(t *testing.T) {
 	for _, name := range []string{"tax-calculator", "policyengine-us"} {
 		t.Run(name, func(t *testing.T) {
@@ -21,7 +26,8 @@ func TestSoftware(t *testing.T) {
 			defer f.Close()
 			compared, outside, refused, credit := 0, 0, 0, 0
 			largest := map[string]float64{}
-			for s := bufio.NewScanner(f); s.Scan(); {
+			s := bufio.NewScanner(f)
+			for s.Scan() {
 				var c map[string]any
 				if err := json.Unmarshal(s.Bytes(), &c); err != nil {
 					t.Fatal(err)
@@ -65,8 +71,8 @@ func TestSoftware(t *testing.T) {
 			}
 			t.Logf("%d returns compared, %d amounts outside the allowed difference, %d refused, %d with an earned income credit in the model, largest differences %v",
 				compared, outside, refused, credit, largest)
-			if compared < 2000 {
-				t.Errorf("only %d returns compared", compared)
+			if s.Err() != nil || compared != 2527 || refused != 473 || credit != credits[name] {
+				t.Errorf("%d returns compared, %d refused, %d with a credit (%v); want 2527, 473 and %d", compared, refused, credit, s.Err(), credits[name])
 			}
 		})
 	}

@@ -938,3 +938,126 @@ The word "preliminary" is removed from README and results.
 Round 3 of the theorems against the law draws from the repaired state (repairs A, B and D merged) and is done by a model of another provider than round 2. Recorded conditions now count: a case that a condition excludes is not a counterexample. The share of false theorems is therefore not directly comparable with rounds 1 and 2 without this remark.
 
 Review 006 (the freelancer return) is still running, so the standing reviewer is not started again.
+
+### 090 · 2026-12-22 13:40:41 · RESULT · Second hidden test of the freelancer questions: 178 of 180 out-of-scope people refused, 2 got a result
+
+Version 2 (38 questions) against 240 new people written by a model that had not seen the questions, answered by a fresh reader without the labels, scored by the engine itself (`go test -v -run People ./tax/freelancer`). Out of scope: 178 of 180 refused, 2 got a result (round 1: 33 of 200). In scope: 44 of 60 got a result, 16 were refused although their fact changes nothing.
+
+The two misses: a penalty for underpaid estimates that the person wants to include, and a K-1 from a closed estate, which our question names in the middle of a long list. Both wordings go into version 3, which is being written.
+
+The owner's test "every out-of-scope case is refused" is therefore still not passed, only nearly. The set is spent once more: version 3 needs a third one.
+
+### 091 · 2026-12-22 13:48:02 · RESULT · Review 006 answered (9 of 9 accepted) and theorem round 3: 8 of 25 false
+
+**Review 006, the freelancer return.** Accepted 9, rejected 0. Repaired today: findings 2 and 9, and most of 6, 7 and 8. Open for version 3: 1, 3, 4, 5.
+
+- The most serious finding is not repaired yet: with all 38 questions honestly answered no, a divorce during the year in a community property state, or a spouse who died in June, gives a wrong tax without a warning. Our two hidden sets of invented people did not contain these cases.
+- JSON: a request without `estimatedPaymentsCents` was read as zero and moved the balance by $20,000. Go's decoder does that silently, and we had not thought of it. `tax/freelancer/decode.go` now refuses what is missing, null, repeated, misspelled or not a whole number (13 cases as raw bytes in `TestFreelancerJSON`).
+- Four planted faults of the page had passed all tests (a ticked wage box sent as no, payments taken from the expenses field, the total shown as the balance, the warning deleted). Two new tests catch all four, tried again one by one. The old tests asked the page to agree with itself. A swap of "overpaid" and "balance due", and "overpaid" always zero, are caught now too.
+- "50,540 lines equal" counted one row twice. It is now 22 comparisons on each of 2,527 returns, 55,594, with 21 different rows. The program that drew the 3,000 cases was not kept: our mistake, now said in `bench/return/README.md`.
+- `tools/choicecheck.py` read only half of what it claimed to. It now follows aliases, conditions and plans: 58 handovers, no problem, and six planted faults in itself.
+
+**Theorem round 3** (`research/theorem-checks/round-03.md`): 8 false, 5 scope, 2 text, 1 empty, 7 hold, 2 unclear. All 18 accepted. Six of the false ones are in files whose repair is still being written. Two, `delinquency_correct` and `rod_correct`, are in rules that had just been repaired: the repair followed a list of missing facts, and what is not on the list stays wrong. All three rounds: 22 of 75 false (29%; 95% interval 19% to 41%).
+
+### 092 · 2026-12-22 13:49:28 · DECISION · Version 3 of the freelancer return gets its outside checks before it is finished
+
+Two participants without any view of the repository start now, while version 3 (own health insurance, own SEP) is still being written, so that neither side can adapt to the other. The briefs are in `bench/return/blind3/BRIEF.md` and `bench/return/reader/round3/BRIEF-author.md`.
+
+- **A calculator** for five amounts in cents. The last set was in whole dollars, so nothing outside had ever checked the rounding of cents. This time the program that draws the cases has to be kept.
+- **240 new people**, the third hidden set: 180 out of scope, at least 40 of them because of the insurance or the SEP, at least 15 because something changed in the middle of the year. Review 006 found two such cases (divorce, death of a spouse) that our earlier sets did not contain. A set of invented people only finds what its author thinks of; that limit stays.
+
+Also started: repair E (findings of theorem round 3 in the Florida and excise files), theorem round 4, general review 007 (merged repairs, visibility of conditions, public claims, tools).
+
+### 093 · 2026-12-22 13:54:19 · RESULT · Independent calculator for freelancer version 3 is finished before the version
+
+A participant that saw no part of the repository wrote `calc3.py` for five amounts in cents, the program that draws the cases (running it again gives the same file, byte for byte) and 3,000 cases: 2,464 with 33 amounts each and 536 to be refused (383 above the limit of Form 8995, 132 with a possible earned income credit, 33 above the most for a SEP; some for two reasons).
+
+The files are held back until version 3 is delivered, so that its author cannot adapt to them. Their SHA-256 values now, to be compared with the files when they are added in `bench/return/blind3/`:
+
+```
+fcfe6664fb80ca10f740978d915566e204c0f9c7776dd1adfbbdc345bc700bc9  calc3.py
+88fbda1918ef350858031b524e18d8bc3f988aec45d7344cfd267d663e10423d  cases.py
+aa8bd5a3522df3b0431af3d5770cf3613567fccac85c050f90eebd9a0f761dec  cases.json
+28cb2cf52c8d1dc378f884550b7ee50aa4ddf25cd99508c56888d58071ceeadb  notes.md
+```
+
+It names one choice that can make a difference to us: the most for a SEP is compared in cents there, and in whole dollars in the draft of version 3.
+
+### 094 · 2026-12-22 13:55:23 · RESULT · Theorem round 4: 2 of 25 false; the reviewer may be the reason, so its 18 'holds' are judged again
+
+Round 4 (`research/theorem-checks/round-04.md`): 2 false, 1 scope, 2 text, 2 empty, 18 hold. All 7 findings accepted and handed over. Four rounds: 24 of 100 false (24%; 95% interval 16% to 34%).
+
+- `additionalMedicareLiability_correct` charges the 0.9% tax on net earnings under $400, which the law does not tax. The same floor had been found for a neighboring rule and not carried over.
+- `excise_years` uses the year of payment for a flight segment; the law uses the year of the flight unless it was paid for earlier.
+- `no_estimate_added_up` is true of the faulty plan that it was written against. Our notes named it as the protection. The real protection is another definition, `periodsOk`, which was never stated as a theorem for all plans.
+
+The rounds before had 8, 6 and 8 false ones. This one was done by a smaller model. Before we read the drop as progress, a model of another provider judges the 18 theorems that held again, together with 25 new ones.
+
+### 095 · 2026-12-22 14:03:30 · RESULT · Repair E merged; review 007: most of our conditions cannot be answered by the person we ask
+
+**Repair E** (findings of theorem rounds 3 and 4 in the Florida, Miami-Dade and excise files) is merged. The whole chain passes: 391 rules, 1,844 constants, 679 conditions on rules and 38 questions, 3,360 theorems audited. Amounts that are different now for the same facts:
+
+- a Florida property bill due on Saturday, March 31, 2029 and paid on Monday, April 2: $0 interest instead of $30;
+- 100 fishing rods at $90.04: $900.40 instead of $900.00;
+- two cardroom admissions at 70 cents: 21 cents instead of 22, under a reading that is now in the list of open readings;
+- a flight segment of December 2026 paid in January 2027: $12.80 instead of $13.00.
+
+**Review 007** (`research/reviews/007-repairs-and-claims.md`): 9 findings, 9 accepted, 0 rejected. It drew 25 of our 742 repair entries at random.
+
+- **Most of the drawn conditions fail.** They ask the business owner for a legal conclusion ("qualifying", "exempt"), or tell them to check something, so that a person who checked and found an exception answers yes. The rental car rule shuts out an ordinary rental, because three alternatives were listed as if all had to be true. An hour ago we counted these entries as repaired. They were written from a list, quickly, and nobody had tried to answer them.
+- **A check that compared nothing reported success.** One of the 20 rules written a second time had got new inputs. All 100,000 points were refused, the script printed zero differences and stopped with success, and the evidence table still said "agrees". Now 100,000 points are compared, without a difference, and a rule with nothing compared is an error.
+- A reversed condition with a true quote passes `make verify`. No script can see that.
+- Several public sentences said more than the data, in both directions. For example, the failures in the law-change experiment were not both "could not get the proofs through": one was our own check, which is too strict.
+
+Repair F starts: branches for conditions, every condition of the finished files read again with four tests, cases from the law for 60 rules, and an API that gives no tax without the answers.
+
+### 096 · 2026-12-22 14:03:46 · RESULT · Third hidden set of 240 people is finished before freelancer version 3
+
+180 out of scope, 60 in scope; 120 with insurance premiums, 80 with a SEP. The files stay out of the repository until version 3 is delivered; the lead has not read them. SHA-256 now:
+
+```
+a415761541ea73f62c894c5419f2a3c00615b2c6ecc331f3dfb491e8b660816e  people.json
+148e36f0ba813d2fb3add967eaee68405c21809a482da335fe5b63b906bc9d9c  check.md
+```
+
+### 097 · 2026-12-22 14:04:33 · RESULT · Second part of the law-change experiment: proofs miss one planted update mistake that both test suites catch
+
+166 mistakes were listed and frozen (SHA-256 df3b30a2...) before any was planted, then each was put into one finished program with proofs and two with strong tests, in up to three ways: 1,488 runs, 42 of them left out because the listed edit was incomplete (raw results are kept). Numbers for the cases that could be run in all three programs:
+
+| | Cases | Proofs | Tests A | Tests B |
+|---|---:|---:|---:|---:|
+| mistake in the code only | 166 | 166 | 166 | 166 |
+| repeated in theorem or expected value, right quote kept | 158 | 158 | 158 | 158 |
+| repeated, with a real quote that fits the wrong number | 156 | 155 | 156 | 156 |
+
+The one that the proofs accept is the Social Security wage base of 2026 with a true quote from the notice of 2026. Both test suites hold a payroll example published for 2027 and fail. Three more mistakes passed the proofs in cases that could not be run with the tests (Medicare rate 0.9% for 1.45%; the two supplemental withholding rates exchanged).
+
+**What we learn.** A proof and a quote made by the same person do not protect from that person's misreading; we had hoped that the quote would. An official worked example does. Two consequences for the process: the quote check should compare the year of the document with the year of the rule, and every rule that has an official worked example should state it as a theorem. Both are open.
+
+### 098 · 2026-12-22 14:07:22 · RESULT · Theorem round 5: 5 of 25 false; the second look at round 4 finds one more
+
+Round 5 (`research/theorem-checks/round-05.md`): 5 false, 1 scope, 2 text, 1 empty, 16 hold. All 9 findings accepted. Five rounds: 29 of 125 false (23%; 95% interval 16% to 32%).
+
+**Second look at round 4.** The 18 theorems that a smaller model had passed were judged again by a model of another provider, which wrote down its verdicts before it read the earlier reasons. 14 agree. One is false (a scholarship paid by a grantor for whom the lower withholding rate does not count), three promise more in their text than the statement says. The smaller model was a little too kind; that explains one of the five or six missing cases, not all.
+
+Four of the five false ones were already in the fact lists that repair C works from. This is the third round in a row in which a finding was known and not yet repaired. The repair of the federal files is the bottleneck now.
+
+Started: repair G. It gives the quote check the year of each source, states official worked examples as theorems, and repairs five small findings.
+
+### 099 · 2026-12-22 14:10:09 · RESULT · 382 of 391 rules have a theorem that allows one answer only; what that found and what it cannot find
+
+The branch with `proofs/Agreement/` is merged and the whole chain passes, with a new step `make agreement` in `make verify` and on GitHub: for each rule a second definition from the passage, a theorem that both agree for every accepted input, and an audit that the second definition does not reach the rule or its constants. The audit is tested itself: six worthless theorems, one partial theorem and one forbidden import are turned down.
+
+**What it found:** rules that differ from the law although all older theorems about them were valid.
+
+| Rule | Case | Law | Rule |
+|---|---|---:|---:|
+| `PensionContributionCredit` | $2,000 contribution, third year | $1,000 | $750 |
+| `FloridaIntangibleTax` | $100,000,000 of new debt, one third of the security in Florida | $66,666.67 | $66,666.60 |
+| `ScheduleSeSocialSecurity`, `ScheduleSeMedicare`, called alone | net earnings of $399 | $0 | $49 and $12 |
+
+`LocalBusinessTax` answers in four categories where the county's schedule prints no amount. The other rules without the mark were known from other checks. Nine in all; they are handed over.
+
+**What it cannot find.** The second definitions were written by the agent that had read the rules, and they repeated at least 15 mistakes that outside readers of the law found. All of those rules had the mark "answer fixed". The mark "independently specified" is held by 0 of 391 rules. That is the honest state of the main question.
+
+The site now shows the five marks on the page of each rule, "No" included.

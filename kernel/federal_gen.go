@@ -5958,31 +5958,36 @@ func gasGuzzlerTax(mpgTenths int64) int64 {
 	return gasGuzzlerTaxBelow
 }
 
-// AirTicketTax computes the fare percentage plus the per-passenger charge for each taxable domestic
-// segment.
+// AirTicketTax computes 7.5% of the taxable payment plus a charge per passenger per domestic segment
+// at the earlier of the payment and segment start years. Group segments by start year and include the
+// fare only once.
 //
-// Law: IRC 4261(a), (b); Rev. Proc. 2025-32, sec. 4.44
+// Law: IRC 4261(a), (b), (e)(4)(C)–(D) and Rev. Procs. 2025-32, 2026-35
 //
 // Arguments:
-//   - fare: Fare or charter price before tax (cents)
-//   - passengerSegments: Domestic segments times passengers (whole number)
-//   - year: Calendar year of payment (0 2026, 1 2027)
-func AirTicketTax(fare, passengerSegments, year int64) (int64, error) {
+//   - fare: Taxable fare or charter price before tax, zero if already counted for this payment (cents)
+//   - passengerSegments: Taxable domestic segments beginning in the selected year, counted per passenger (whole number)
+//   - paymentYear: Calendar year of payment (0 2026, 1 2027)
+//   - segmentYear: Calendar year the domestic segment begins (0 2026, 1 2027)
+func AirTicketTax(fare, passengerSegments, paymentYear, segmentYear int64) (int64, error) {
 	if fare < 0 || fare > 1_000_000_000_000 {
 		return 0, &RangeError{"AirTicketTax", "fare", fare, 0, 1_000_000_000_000}
 	}
 	if passengerSegments < 0 || passengerSegments > 1_000_000_000 {
 		return 0, &RangeError{"AirTicketTax", "passengerSegments", passengerSegments, 0, 1_000_000_000}
 	}
-	if year < 0 || year > 1 {
-		return 0, &RangeError{"AirTicketTax", "year", year, 0, 1}
+	if paymentYear < 0 || paymentYear > 1 {
+		return 0, &RangeError{"AirTicketTax", "paymentYear", paymentYear, 0, 1}
 	}
-	return airTicketTax(fare, passengerSegments, year), nil
+	if segmentYear < 0 || segmentYear > 1 {
+		return 0, &RangeError{"AirTicketTax", "segmentYear", segmentYear, 0, 1}
+	}
+	return airTicketTax(fare, passengerSegments, paymentYear, segmentYear), nil
 }
 
-func airTicketTax(fare, passengerSegments, year int64) int64 {
+func airTicketTax(fare, passengerSegments, paymentYear, segmentYear int64) int64 {
 	var segment int64
-	if year == 0 {
+	if min(paymentYear, segmentYear) == 0 {
 		segment = airSegmentTax
 	} else {
 		segment = airSegmentTax2027
@@ -5991,9 +5996,10 @@ func airTicketTax(fare, passengerSegments, year int64) int64 {
 }
 
 // InternationalAirTax computes the facilities tax per passenger for each qualifying arrival or
-// departure.
+// departure. This uses the payment year. The domestic segment timing rule does not specify which year
+// controls here.
 //
-// Law: IRC 4261(c); Rev. Proc. 2025-32, sec. 4.44
+// Law: IRC 4261(c), (e)(4) and Rev. Procs. 2025-32, 2026-35
 //
 // Arguments:
 //   - trips: Passengers times taxable arrivals or departures (whole number)
@@ -6506,14 +6512,14 @@ func sportFishingArcheryTax(price, article int64) int64 {
 	return halfUp(price*unitRate, rateScale)
 }
 
-// FishingRodTax computes the tax on fishing rods and poles sold at one price: 10% of the price of
-// each, at most $10 each.
+// FishingRodTax computes the tax on a sale of equally priced rods or poles. Apply 10% up to $10 per
+// article and round the sale total once.
 //
-// Law: IRC 4161(a)(1)(A), (B)
+// Law: IRC 4161(a)(1)(A), (B) and 26 CFR 48.4216(b)-2 to -4, 301.6313-1
 //
 // Arguments:
-//   - price: Sale price of one rod or pole (cents)
-//   - rods: Number of rods or poles at that price (whole number)
+//   - price: Taxable price of one rod or pole including accompanying parts and accessories. Use the IRC 4216(b) constructive price where required for retail, consignment or related sales (cents)
+//   - rods: Rods or poles in this sale, all at that price (whole number)
 func FishingRodTax(price, rods int64) (int64, error) {
 	if price < 0 || price > 1_000_000_000 {
 		return 0, &RangeError{"FishingRodTax", "price", price, 0, 1_000_000_000}
@@ -6525,7 +6531,7 @@ func FishingRodTax(price, rods int64) (int64, error) {
 }
 
 func fishingRodTax(price, rods int64) int64 {
-	return min(halfUp(price*fishingEquipmentRate, rateScale), fishingRodMaxTax) * rods
+	return halfUp(min(price*fishingEquipmentRate, fishingRodMaxTax*rateScale)*rods, rateScale)
 }
 
 // ArrowShaftTax computes the indexed tax per taxable arrow shaft.
@@ -6820,7 +6826,7 @@ func wageringTax(wagers, legality int64) int64 {
 // Law: IRC 4411, 4901(b); Form 11-C (Rev. December 2017), line 2
 //
 // Arguments:
-//   - persons: Principals and agents who accept wagers (whole number)
+//   - persons: Separate Form 11-C filers with the same starting month and rate (whole number)
 //   - months: Months from the month of starting through June: 12 for July or a renewal, 1 for June (whole number)
 //   - legality: Are all wagers authorized under state law? (0 Authorized, 1 Not authorized)
 func WageringOccupationalTax(persons, months, legality int64) (int64, error) {

@@ -11,7 +11,7 @@ An API and a small tax portal sit on top.
 The question behind it: if AI agents can now write proofs, should ordinary business software be backed by them?
 
 **[Project site](https://monstercameron.github.io/provenue/)** · **[Demo in the browser](https://monstercameron.github.io/provenue/demo/)**: run an invented company whose software asks the proved rules before it hires, buys or pays ([how it works](demo/README.md))
-**[A freelancer's federal return for 2026](https://monstercameron.github.io/provenue/freelancer/)**: three amounts and 38 questions in, every line of the return with its reasons out, or a refusal ([how it was checked](bench/return/README.md))
+**[A freelancer's federal return for 2026](https://monstercameron.github.io/provenue/freelancer/)**: three amounts and 38 questions in, the calculation row by row with its reasons out, or a refusal for the exclusions it asks about ([how it was checked](bench/return/README.md))
 
 > **Not tax advice, and not for filing.** A proof shows that code matches a written specification. It cannot show that the specification reads the
 > law the way a court or tax agency would. No tax professional has reviewed this work.
@@ -26,25 +26,26 @@ The question behind it: if AI agents can now write proofs, should ordinary busin
 
 - Two ordinary Go versions of 18 functions, about four minutes each, gave the same answers as the proved kernel, apart from one case on which the law is silent. The kernel needed two corrections to get there. One was a rule that was
   wrong despite a valid proof: Lean shows that the code matches our reading of the law, not that the reading is right.
-- Twenty of the hardest rules were written again by an agent of another provider, from the law alone. No calculation of ours was wrong. One of our input labels was, in a way that could have cost a user thousands of dollars, and no theorem could notice it ([details](bench/hard20/README.md)).
-- **The weak side is the reading of the law. At least 40 of 322 proved rules gave a wrong amount for some real case, without a warning** ([comparison with blind lists of facts](research/facts/README.md)). Of 50 theorems drawn at random, 14 are false as statements about the law, though every proof is valid ([round 1](research/theorem-checks/round-01.md), [round 2](research/theorem-checks/round-02.md)). The repairs are in progress.
+- Twenty of the hardest rules were written again by an agent of another provider, from the law and our list of inputs. The comparison found no wrong calculation of ours. One of our input labels was, in a way that could have cost a user thousands of dollars, and no theorem could notice it ([details](bench/hard20/README.md)).
+- **The weak side is the reading of the law. At least 40 of 322 proved rules gave a wrong amount for some real case, without a warning** ([comparison with blind lists of facts](research/facts/README.md)). Of 125 theorems drawn at random, 29 are false as statements about the law, though every proof is valid ([round 1](research/theorem-checks/round-01.md), [round 2](research/theorem-checks/round-02.md), [round 3](research/theorem-checks/round-03.md), [round 4](research/theorem-checks/round-04.md), [round 5](research/theorem-checks/round-05.md)). The repairs are in progress.
 - An earlier look had said the same. Another AI agent, which had not written them, drew 40 rules at random from those without other evidence and worked them by hand from the statutes. For 20 of them the result is wrong in some real case, almost always because our rule or its
-  description leaves out a condition ("only if more than half the students are in the United States"). All of these rules have valid proofs. The other 19 were right, one could not be settled ([review 003](research/reviews/003-reading-of-the-law.md)). The 20 rules are repaired; expect the same rate in the rules that nobody has read again.
+  description leaves out a condition ("only if more than half the students are in the United States"). All of these rules have valid proofs. The other 19 were right, one could not be settled ([review 003](research/reviews/003-reading-of-the-law.md)). The 20 rules were changed afterwards; what is still open is listed there.
 - When small faults were planted, the quick tests of the ordinary versions missed 6.7% and 7.9% of the visible ones, the proofs 1.3% ([first run](bench/mutation/RESULTS-first-run.md)), and none of 396 new faults after the theorems were repaired. **Then an agent that had seen the earlier misses wrote strong tests for the ordinary versions, in 40 minutes with all trial runs. They miss none either** ([details](bench/mutation/RESULTS.md)). On this measure proofs show no advantage over good tests.
   Faults of other kinds (shared state, clock, floating point, odd pay periods) did pass the strong tests, 6 of 20; the rule language cannot express some of them. The price: proofs also break on most harmless edits.
 - Some errors that reached a page were in proved rules, others in the code that calls them (wrong city, wrong period, wrong year), where there was no proof. **When those decisions were moved into Lean, more errors came out**: the employer's payroll taxes were rounded on each paycheck
   and multiplied by the headcount, but the form taxes the quarter's wages of all employees. For 1,000 people at $5,000.90 a week, Medicare was $233.07 too low for the year. A request without a city silently got Miami's rates ([notes](research/notes-business-layer.md)). The writing down of each decision with its source found them, not a failed proof.
-  Which taxes apply, over which period and in which city is now decided by proved plans; the calendar of due dates is still ordinary code.
+  Which taxes apply, over which period and in which city is now decided by plans in Lean for a paycheck, a payroll year, a sale, a closing, a property and a business year. They still leave out questions ([review 005](research/reviews/005-business-layer.md)); reading the request, the pages and the calendar of due dates are ordinary code.
 - Proofs document some cliffs in the law and small breaks in official tables ([notes](proofs/PROOF_NOTES.md)). We noticed most of them while reading and calculating, and proved them afterwards.
 
 **The test on changing law: no benefit seen.** Nine pairs of AI agents brought 18 functions up to a changed law, with proofs or with strong tests ([results](bench/update2027/RESULTS.md), [audited](bench/update2027/runs/AUDIT.md) by an outside agent; [design](bench/update2027/DESIGN.md), published before the first run).
 
 - The real law of 2027, mostly new numbers: all ten runs got everything right.
-- An invented act that changes how taxes are computed: all four runs with strong tests got everything right. With proofs the stronger model did too, but **the weaker one failed to finish in two of three runs**. Its rules were almost all right; it could not get the proofs through.
-- No run on either side delivered a wrong function whose own checks passed. In this pilot proofs prevented no mistake that strong tests let through. Nine pairs are too few to name a winner.
+- An invented act that changes how taxes are computed: all four runs with strong tests got everything right. With proofs the stronger model did too, but **the weaker one failed to finish in two of three runs**. Its rules were almost all right: one run did not finish its proofs, the other was refused by an overflow check of ours that is too strict.
+- No run on either side delivered a wrong function whose own checks passed. We compared finished work and did not count mistakes that a check caught on the way. Nine pairs are too few to name a winner.
+- Then 166 typical update mistakes were planted in finished programs. When the author repeats the mistake in the theorem or the expected value and quotes a real passage for it, the strong tests noticed all 156 comparable cases and the proofs all but one, last year's Social Security wage base ([planted mistakes](bench/update2027/planted/README.md)). The tests had an official worked example for it; the proofs did not.
 
-**Scope.** 391 tax rules, 1,844 legal constants and 711 conditions under which a rule applies, each constant and condition with a quote that a script finds in the archived law. 145 rules have no condition yet. 219 of 260 researched taxes, fees and penalties have at least one rule ([list](research/COVERAGE.md)); many rules share a few simple
-shapes. Of 26,770 outside results, 13,843 are equal to the cent, 12,745 lie within the rounding of their source, 13 are derived from a printed tax base, one differs, and on 168 the two outside programs contradict each other ([report](bench/compare/REPORT.md)). They reach 59 of the rules. For 312 rules there is neither an outside result nor a second reading of the law by somebody else ([evidence for each rule](research/EVIDENCE.md)). This is not the first tax law in Lean ([prior work](research/prior-work.md)).
+**Scope.** 391 tax rules, 1,844 legal constants and 679 conditions under which a rule applies, each constant and condition with a quote that a script finds in the archived law. 145 rules have no condition yet, and many conditions are worded so that an owner cannot answer them; they are being rewritten ([review 007](research/reviews/007-repairs-and-claims.md)). 219 of 260 researched topics (taxes, fees, penalties, due dates) have at least one rule ([list](research/COVERAGE.md)); many rules share a few simple
+shapes. Of 26,770 outside results, 13,843 are equal to the cent, 12,745 lie within the rounding of their source, 13 are derived from a printed tax base, one differs, and 168 rows stand for 84 amounts on which the two outside programs contradict each other ([report](bench/compare/REPORT.md)). They reach 59 of the rules. For 312 rules there is neither an outside result nor a second reading of the law by somebody else ([evidence for each rule](research/EVIDENCE.md)). This is not the first tax law in Lean ([prior work](research/prior-work.md)).
 
 ## Try it
 
@@ -67,10 +68,13 @@ tax, err := kernel.FederalCorporateIncomeTax(10_000_000) // $100,000.00 of taxab
 ## Check it
 
 ```sh
-make verify    # every proof, the axiom audit, all quotes, the notes, Go tests, the outside comparison and the portal
+make verify    # prints the kernel again from the proofs, then: axiom audit, all quotes, notes, Go tests, outside comparison, portal
+git diff --exit-code -- kernel    # the committed kernel is exactly what the proofs print
 ```
 
-GitHub runs the same chain, except for the portal build, on every push to `main`.
+The quote check finds the words in the saved law. It cannot see whether a condition says the same as its quote: a reviewer turned one around and everything passed ([review 007](research/reviews/007-repairs-and-claims.md)).
+
+GitHub runs both, except for the portal build, on every push to `main`.
 
 ## How a number gets from the law into the program
 

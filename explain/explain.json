@@ -5122,14 +5122,6 @@
     "why": "multiplying by a percentage instead (0.7% rather than 70 cents per started $100) is the standard mistake with stamp taxes; it undercharges by up to one unit rate.",
     "limits": "",
     "file": "proofs/TaxKernel/Families.lean"
-   },
-   {
-    "name": "PerHundred.bounds",
-    "title": "The rounding-up in \"$100 or fraction thereof\" costs less than one unit rate",
-    "says": "the tax is at least rate × amount / $100 and exceeds it by less than one unit rate.",
-    "why": "bounds the difference between the stamp-tax wording and a plain percentage.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
    }
   ],
   "constants": [
@@ -14465,7 +14457,7 @@
   "theorems": [
    {
     "name": "airTicket_correct",
-    "title": "Air ticket tax: 7.5% of the fare to the nearest cent, plus $5.30 per passenger and segment",
+    "title": "Domestic flights paid for and begun in 2026 cost 7.5% of the fare plus $5.30 per taxable passenger segment",
     "says": "after taking off the exact segment tax, what is left is the nearest cent to 7.5% of the fare; the tax is never negative.",
     "why": "the segment tax is a fixed amount and is not part of the 7.5% base.",
     "limits": "",
@@ -14482,9 +14474,9 @@
    {
     "name": "excise_years",
     "title": "Indexed travel and arrow taxes",
-    "says": "the second year raises the domestic charge from $5.30 to $5.50 per segment, international charges to $24.10 or $12.10 and shaft tax from 65 to 67 cents.",
-    "why": "the passenger charge follows the payment year, which can precede travel.",
-    "limits": "",
+    "says": "use $5.30 per taxable domestic passenger segment if either payment or segment start is in 2026, $5.50 when both are in 2027. The international charges rise from $23.40 or $11.70 to $24.10 or $12.10 and the shaft tax rises from 65 to 67 cents.",
+    "why": "segment start controls unless payment came in an earlier year. A later payment cannot raise the segment charge.",
+    "limits": "the rule uses payment year for international facilities and sale year for shafts. Section 4261(e)(4)(C)–(D) specifically addresses subsection (b), leaving the cross-year choice for subsection (c) open.",
     "file": "proofs/TaxKernel/Federal/Excise.lean"
    }
   ],
@@ -14525,9 +14517,9 @@
    {
     "name": "excise_years",
     "title": "Indexed travel and arrow taxes",
-    "says": "the second year raises the domestic charge from $5.30 to $5.50 per segment, international charges to $24.10 or $12.10 and shaft tax from 65 to 67 cents.",
-    "why": "the passenger charge follows the payment year, which can precede travel.",
-    "limits": "",
+    "says": "use $5.30 per taxable domestic passenger segment if either payment or segment start is in 2026, $5.50 when both are in 2027. The international charges rise from $23.40 or $11.70 to $24.10 or $12.10 and the shaft tax rises from 65 to 67 cents.",
+    "why": "segment start controls unless payment came in an earlier year. A later payment cannot raise the segment charge.",
+    "limits": "the rule uses payment year for international facilities and sale year for shafts. Section 4261(e)(4)(C)–(D) specifically addresses subsection (b), leaving the cross-year choice for subsection (c) open.",
     "file": "proofs/TaxKernel/Federal/Excise.lean"
    }
   ],
@@ -15416,10 +15408,10 @@
   "theorems": [
    {
     "name": "rod_correct",
-    "title": "Fishing rods: 10% of each rod's price, never more than $10 a rod",
-    "says": "the tax is the number of rods times the smaller of $10 and the nearest cent to 10% of one rod's price; the maximum is reached at a price of $99.95 after rounding, exactly $100 before.",
-    "why": "the cap is per rod. Applying it to an invoice total would cut the tax on a shipment to $10.",
-    "limits": "",
+    "title": "Fishing rods carry a $10 cap each. Round the sale once",
+    "says": "cap each exact tax at $10, multiply by the count and take the nearest cent, halves up. One rod reaches a rounded $10 at $99.95, but two at that price cost $19.99 in tax.",
+    "why": "rounding each $90.04 rod to $9 loses 40 cents on a sale of 100.",
+    "limits": "one taxable price throughout the sale. Averaging different prices can move individual rods across the cap. The rule gives a standalone sale amount, without combining sales on a return.",
     "file": "proofs/TaxKernel/Federal/Excise.lean"
    }
   ],
@@ -15453,9 +15445,9 @@
    {
     "name": "excise_years",
     "title": "Indexed travel and arrow taxes",
-    "says": "the second year raises the domestic charge from $5.30 to $5.50 per segment, international charges to $24.10 or $12.10 and shaft tax from 65 to 67 cents.",
-    "why": "the passenger charge follows the payment year, which can precede travel.",
-    "limits": "",
+    "says": "use $5.30 per taxable domestic passenger segment if either payment or segment start is in 2026, $5.50 when both are in 2027. The international charges rise from $23.40 or $11.70 to $24.10 or $12.10 and the shaft tax rises from 65 to 67 cents.",
+    "why": "segment start controls unless payment came in an earlier year. A later payment cannot raise the segment charge.",
+    "limits": "the rule uses payment year for international facilities and sale year for shafts. Section 4261(e)(4)(C)–(D) specifically addresses subsection (b), leaving the cross-year choice for subsection (c) open.",
     "file": "proofs/TaxKernel/Federal/Excise.lean"
    }
   ],
@@ -17663,10 +17655,10 @@
   "theorems": [
    {
     "name": "remoteSeller_correct",
-    "title": "The remote seller duty starts one cent above $100,000, and at once with a place in Florida",
-    "says": "the answer is 1 exactly when the seller has a physical presence or its sales are above $100,000.00, and 0 otherwise. With a warehouse in Florida and $50,000 of sales the answer is 1.",
+    "title": "Remote sellers must register with physical presence or qualifying sales above $100,000",
+    "says": "the answer is 1 exactly when the seller has a physical presence or its prior calendar year’s taxable remote sales outside the marketplace are above $100,000.00, and 0 otherwise. With a warehouse in Florida and $50,000 of sales the answer is 1.",
     "why": "\"exceeded\" and \"at least\" differ by one cent, and a threshold test is the easiest place to write the wrong comparison. The earlier version told a seller with a Florida warehouse that it need not register.",
-    "limits": "what counts as a physical presence is for the user to judge.",
+    "limits": "the user determines physical presence. Provider certification affects collection under s. 212.05965(4)(a). Actual collection does not decide which sales count toward registration.",
     "file": "proofs/TaxKernel/Florida/SalesMore.lean"
    }
   ],
@@ -20922,10 +20914,10 @@
   "theorems": [
    {
     "name": "delinquency_correct",
-    "title": "Late property tax costs 1.5% a month; the 3% minimum matters only in April",
-    "says": "for tangible property the interest is the nearest cent to 1.5% × months × tax. For real property it is the same from the second month on; in the first month it is 3% instead of 1.5%. Before April 1 it is zero.",
-    "why": "paying real property tax on April 1 instead of March 31 costs 3% at once, but waiting through May costs nothing more. For equipment the first day costs 1.5%.",
-    "limits": "ends when a tax certificate is sold; advertising costs and collector's fees are not included.",
+    "title": "Interest starts with delinquency. The first month costs 3% on real property and 1.5% on equipment",
+    "says": "zero months gives zero interest. For each positive count the personal property charge is 1.5% times months times unpaid tax, rounded once to cents. Real property costs 3% for one or two months and matches personal property thereafter.",
+    "why": "delivery to the designated office on Monday, April 2, 2029 still counts as timely after Saturday, March 31. The calendar month alone cannot decide the charge.",
+    "limits": "the caller counts the months and checks payment dates. The actual certificate sale ends this calculation even if the sale deadline moved under s. 197.402(3). Advertising costs and fees are separate.",
     "file": "proofs/TaxKernel/Florida/Filing.lean"
    }
   ],
@@ -21024,7 +21016,7 @@
     "title": "Pollutants: the parts add up to 87 cents a barrel of petroleum and $5.059 a gallon of dry-cleaning fluid",
     "says": "the rates of the seven product lines are 87, 7 and 4 cents a barrel and 5.9 cents, 2.5 cents and $5.059 a gallon, plus a coastal-only category at 2 cents per barrel for qualifying exports and bunkering under s. 206.9941(2), (6), (7). The tax is the nearest cent to quantity times that rate.",
     "why": "which of the four taxes a product bears is the hard part of the return. Adding the wrong ones is the error this rules out: solvents do not bear the barrel taxes, and dry-cleaning fluid is taxed twice.",
-    "limits": "the rates are those the Department of Revenue lists as in force; they move with the balances of three trust funds.",
+    "limits": "the rates are those the Department of Revenue lists as in force; they move with the balances of three trust funds. Form DR-904 lines 33–34 add separate columns without specifying their precision. Rounding each first can change the result.",
     "file": "proofs/TaxKernel/Florida/Industry.lean"
    },
    {
@@ -21407,7 +21399,7 @@
     "title": "Gas and sulfur: quantity times the published rate, and each published rate follows from the base and index printed beside it",
     "says": "the tax is the nearest cent to quantity times the rate; $0.203 and $0.171 are the base times the adjustment to a tenth of a cent, $6.31 and $6.38 to the nearest cent.",
     "why": "recomputing the four rates catches a misread digit, and shows that gas is rounded to a tenth of a cent and sulfur to a whole one.",
-    "limits": "",
+    "limits": "the published sulfur base of $2.43 differs from the $2.71 in s. 211.026(2). Section 211.026(4) and the Florida Tax Handbook (2026), pp. 196–197, use long tons.",
     "file": "proofs/TaxKernel/Florida/Industry.lean"
    },
    {
@@ -21451,14 +21443,14 @@
     "title": "Gas and sulfur: quantity times the published rate, and each published rate follows from the base and index printed beside it",
     "says": "the tax is the nearest cent to quantity times the rate; $0.203 and $0.171 are the base times the adjustment to a tenth of a cent, $6.31 and $6.38 to the nearest cent.",
     "why": "recomputing the four rates catches a misread digit, and shows that gas is rounded to a tenth of a cent and sulfur to a whole one.",
-    "limits": "",
+    "limits": "the published sulfur base of $2.43 differs from the $2.71 in s. 211.026(2). Section 211.026(4) and the Florida Tax Handbook (2026), pp. 196–197, use long tons.",
     "file": "proofs/TaxKernel/Florida/Industry.lean"
    },
    {
     "name": "sulfur_base_conflict",
-    "title": "The published sulfur rate does not follow from the statute's base rate, in either kind of ton",
+    "title": "The published sulfur rate differs from the indexed statutory base by 72 cents per long ton",
     "says": "with the 2026 index, $2.71 gives $7.03 per long ton, or $6.28 per ton of 2,000 pounds; the base $2.71 per long ton is $2.42 per 2,000 pounds, not $2.43. None of these is the published figure.",
-    "why": "a counterexample, and a finding: statute and notice disagree by 3 cents a short ton, or by 72 cents if the notice means long tons, as the Florida Tax Handbook says. The kernel uses the published rate, because that is what the return asks for.",
+    "why": "the Florida Tax Handbook (2026) identifies $6.31 as a rate per long ton. Even a hypothetical conversion to short tons would not explain the different bases. The rule uses the published rate.",
     "limits": "",
     "file": "proofs/TaxKernel/Florida/Industry.lean"
    },
@@ -22811,10 +22803,10 @@
   "theorems": [
    {
     "name": "cardroomAdmission_correct",
-    "title": "Cardroom admission: 15% a head, at least a dime, and nothing without a charge",
-    "says": "for any charge above zero the tax per person is the larger of 10 cents and the nearest cent to 15%; the dime decides up to a charge of 69 cents, and at 70 cents the tax is 11 cents. With no charge the tax is zero.",
-    "why": "a free cardroom owes nothing while one that charges a cent owes a dime a head. The usual max(15%, 10 cents), without that test, would bill every cardroom that lets people in free.",
-    "limits": "",
+    "title": "Cardroom admission tax has a 10-cent minimum per taxable admission",
+    "says": "zero charge gives zero. For a positive charge, multiply the greater of 15% and a dime by the number of admissions, then round once to cents. At 66 cents the minimum applies. At 67 cents the exact tax is 10.05 cents each.",
+    "why": "two 70-cent admissions total 21 cents of tax. Rounding each to 11 cents would add a cent.",
+    "limits": "one price for the group. The statute leaves the precision of collections open. This calculates a monthly amount, without rounding each collection separately. A joint ticket falls under chapter 550.",
     "file": "proofs/TaxKernel/Florida/Industry.lean"
    }
   ],
@@ -26411,10 +26403,10 @@
    },
    {
     "name": "food_tax_exclusive",
-    "title": "No sale of food or drink is taxed by both the county and a resort-tax city",
+    "title": "The county’s 2% hotel and motel food and beverage tax and 1% food and beverage tax both exclude the three resort-tax cities in 2026",
     "says": "in the three cities both county food taxes are zero, whatever the sales and revenue. Elsewhere the hotel tax is the nearest cent to 2%.",
     "why": "charging both is an overcharge of up to 2% on every meal in those cities.",
-    "limits": "a city may opt in to the 1% tax by ordinance and referendum. None was found for 2026.",
+    "limits": "a city may opt in to the 1% tax by ordinance and referendum. None was found for 2026. The separate county discretionary sales surtax under s. 212.054(2)(a) can still apply.",
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
    }
   ],
@@ -26474,10 +26466,10 @@
   "theorems": [
    {
     "name": "food_tax_exclusive",
-    "title": "No sale of food or drink is taxed by both the county and a resort-tax city",
+    "title": "The county’s 2% hotel and motel food and beverage tax and 1% food and beverage tax both exclude the three resort-tax cities in 2026",
     "says": "in the three cities both county food taxes are zero, whatever the sales and revenue. Elsewhere the hotel tax is the nearest cent to 2%.",
     "why": "charging both is an overcharge of up to 2% on every meal in those cities.",
-    "limits": "a city may opt in to the 1% tax by ordinance and referendum. None was found for 2026.",
+    "limits": "a city may opt in to the 1% tax by ordinance and referendum. None was found for 2026. The separate county discretionary sales surtax under s. 212.054(2)(a) can still apply.",
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
    }
   ],
@@ -26860,14 +26852,6 @@
     "why": "multiplying by a percentage instead (0.7% rather than 70 cents per started $100) is the standard mistake with stamp taxes; it undercharges by up to one unit rate.",
     "limits": "",
     "file": "proofs/TaxKernel/Families.lean"
-   },
-   {
-    "name": "PerHundred.bounds",
-    "title": "The rounding-up in \"$100 or fraction thereof\" costs less than one unit rate",
-    "says": "the tax is at least rate × amount / $100 and exceeds it by less than one unit rate.",
-    "why": "bounds the difference between the stamp-tax wording and a plain percentage.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
    }
   ],
   "constants": [
@@ -26911,14 +26895,6 @@
     "title": "\"On each $100 or fraction thereof\": a started hundred counts in full",
     "says": "the tax is the rate times the number of hundreds, where that number is the amount divided by $100 rounded up.",
     "why": "multiplying by a percentage instead (0.7% rather than 70 cents per started $100) is the standard mistake with stamp taxes; it undercharges by up to one unit rate.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
-   },
-   {
-    "name": "PerHundred.bounds",
-    "title": "The rounding-up in \"$100 or fraction thereof\" costs less than one unit rate",
-    "says": "the tax is at least rate × amount / $100 and exceeds it by less than one unit rate.",
-    "why": "bounds the difference between the stamp-tax wording and a plain percentage.",
     "limits": "",
     "file": "proofs/TaxKernel/Families.lean"
    }

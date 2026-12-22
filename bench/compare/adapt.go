@@ -446,7 +446,7 @@ func (r *run) official() int64 {
 		}
 		return r.call("HeavyVehicleUseTax", r.num("taxable_gross_weight_lb"), r.num("months"), 0, 0, 0, 0, 0, 0, 0)
 	case "air_transportation_excise_tax":
-		return r.call("AirTicketTax", r.usd("fare_usd"), r.num("segments")*r.num("passengers"), 0)
+		return r.call("AirTicketTax", r.usd("fare_usd"), r.num("segments")*r.num("passengers"), 0, 0)
 	case "fuel_excise_tax":
 		return r.call("AlternativeFuelTax", r.call("AlternativeFuelEquivalents", r.num("gallons_lng"), 4), 2, 0)
 	case "vaccine_excise_tax":

@@ -36,19 +36,19 @@ func (s *Site) demo(context.Context) h.Node {
 	return h.Div(items...)
 }
 
-// freelancer introduces the narrow engine: one kind of taxpayer, every line, or a refusal.
+// freelancer introduces the narrow engine: one kind of taxpayer, row by row, or a refusal.
 func (s *Site) freelancer() h.Node {
 	r := s.Repo
 	const checks = "bench/return/README.md"
 	r.Rests(checks, "No tax professional has reviewed the engine.")
-	lines, compared := r.Find(checks, `all ([\d,]+) lines equal`), r.Find(checks, `([\d,]+) returns calculated`)
+	lines, compared := r.Find(checks, `all ([\d,]+) equal`), r.Find(checks, `([\d,]+) returns calculated`)
 	return section("freelancer", "A freelancer's federal return",
-		h.Div(cls("lead"), s.md("Type three amounts and answer some questions. You get every line of the return with its place on the form, the words of the law and what is proved. If your case needs a rule that is not there, the program says so and gives no amount.")),
+		h.Div(cls("lead"), s.md("Type three amounts and answer some questions. You get the calculation row by row, with the place on the form, the words of the law and what is proved. The program refuses the cases that it asks about and does not cover. A case that no question asks about can still get a wrong amount.")),
 		h.P(cls("go"), h.A(cls("button"), h.Href(s.url("freelancer/")), h.T("Work out a return"))),
 		s.md("It covers one kind of person: a single US freelancer under sixty-five with one profitable business and nothing else that changes the tax. "+
-			"On %s returns all %s lines agreed with a calculator that another AI model wrote from the tax forms alone, and nothing contradicted two open-source tax programs or the printed Tax Table ([how it was checked](repo:bench/return/README.md)). "+
+			"On %s returns all %s compared amounts agreed with a calculator that another AI model wrote from the tax forms alone, and nothing contradicted two open-source tax programs or the printed Tax Table ([how it was checked](repo:bench/return/README.md)). "+
 			"**This is a demo of an engine. Do not use it for a real return:** no tax professional has reviewed it.", compared, lines),
-		s.picture("freelancer/screenshots/result-desktop-light.png", "The page with three amounts and the questions on the left, and the lines of the return on the right. The line for the net profit is open and shows the two amounts it uses.", "Every line opens and shows where its amount comes from."))
+		s.picture("freelancer/screenshots/result-desktop-light.png", "The page with three amounts and the questions on the left, and the lines of the return on the right. The line for the net profit is open and shows the two amounts it uses.", "Every row opens and shows where its amount comes from."))
 }
 
 func (s *Site) picture(file, alt, caption string) h.Node {

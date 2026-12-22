@@ -20,7 +20,7 @@ func (f *form) developers(ctx context.Context) h.Node {
 	return h.Section(stack, h.Aria("labelledby", "developers"),
 		h.H2(h2Style, h.ID("developers"), h.T("For developers")),
 		h.P(para, h.T("This is the exact request and response of the calculation above. The project's own server answers the same call as the Wire procedure "), h.Code(code, h.T(Procedure)),
-			h.T(". Read "), h.Code(code, h.T("status")), h.T(" first: in a refused response the three totals are 0 and mean nothing. Amounts are whole numbers of cents.")),
+			h.T(". Read "), h.Code(code, h.T("status")), h.T(" first: a refused response has no result and no lines. Amounts are whole numbers of cents.")),
 		h.P(srOnly, h.Role("status"), h.Text(f.copied.Get)),
 		h.Key(f.version.Get, func(ctx context.Context, _ int) h.Node {
 			if !f.now.asked {

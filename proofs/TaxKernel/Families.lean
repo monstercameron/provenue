@@ -121,17 +121,14 @@ theorem PerUnit.nonneg_mono (f : PerUnit) (hr : 0 ≤ f.rate.value) (x y : Int) 
   omega
 
 /-- **"On each $100 or fraction thereof": a started hundred counts in full.**
-Law: Florida s. 201.02(1)(a) and s. 201.08(1): "for each $100 or fractional part thereof".
+Law: Florida ss. 201.02(1)(a), 201.08(1) and Rule 12B-4.012(1)(a), "on each $100 or fractional part thereof".
 Says: the tax is the rate times the number of hundreds, where that number is the amount divided by $100 rounded up.
 Why: multiplying by a percentage instead (0.7% rather than 70 cents per started $100) is the standard mistake with stamp taxes; it undercharges by up to one unit rate. -/
 theorem PerHundred.correct (f : PerHundred) (x : Int) :
     ∃ k, Ceil k x 10000 ∧ f.rule.run [x] = k * f.rate.value :=
   ⟨ceilDiv.run [x, 10000], ceilDiv_ceil x 10000 (by decide), rfl⟩
 
-/-- **The rounding-up in "$100 or fraction thereof" costs less than one unit rate.**
-Law: same.
-Says: the tax is at least rate × amount / $100 and exceeds it by less than one unit rate.
-Why: bounds the difference between the stamp-tax wording and a plain percentage. -/
+-- These bounds follow from PerHundred.correct but do not determine the rounding.
 theorem PerHundred.bounds (f : PerHundred) (hr : 0 ≤ f.rate.value) (x : Int) :
     x * f.rate.value ≤ 10000 * f.rule.run [x] ∧ 10000 * f.rule.run [x] ≤ (x + 9999) * f.rate.value := by
   obtain ⟨k, hk, e⟩ := f.correct x

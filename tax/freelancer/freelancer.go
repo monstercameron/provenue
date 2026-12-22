@@ -25,6 +25,9 @@ type Request struct {
 	EstimatedPayments int64 `json:"estimatedPaymentsCents"`
 	// Answers holds yes or no for every question of Questions, by its ID. A question without an answer is a reason to refuse, never a guess.
 	Answers map[string]bool `json:"answers"`
+
+	// problems is what was wrong with the JSON. A request built in Go has none, so there an amount that was not set is zero.
+	problems []Refusal
 }
 
 // Status says whether there is a result.

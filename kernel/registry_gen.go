@@ -3283,13 +3283,14 @@ var Rules = []Rule{
 	},
 	{
 		Name: "AirTicketTax", Title: "Domestic air ticket tax", Jurisdiction: "federal", Category: "excise",
-		Unit: "cents", Doc: "the fare percentage plus the per-passenger charge for each taxable domestic segment.",
-		Law:     "IRC 4261(a), (b); Rev. Proc. 2025-32, sec. 4.44",
+		Unit: "cents", Doc: "7.5% of the taxable payment plus a charge per passenger per domestic segment at the earlier of the payment and segment start years. Group segments by start year and include the fare only once.",
+		Law:     "IRC 4261(a), (b), (e)(4)(C)–(D) and Rev. Procs. 2025-32, 2026-35",
 		Records: []string{"fed-air-passenger"},
 		Inputs: []Input{
-			{Name: "fare", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Fare or charter price before tax"},
-			{Name: "passengerSegments", Unit: "count", Min: 0, Max: 1_000_000_000, Doc: "Domestic segments times passengers"},
-			{Name: "year", Unit: "choice:2026,2027", Min: 0, Max: 1, Doc: "Calendar year of payment"},
+			{Name: "fare", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Taxable fare or charter price before tax, zero if already counted for this payment"},
+			{Name: "passengerSegments", Unit: "count", Min: 0, Max: 1_000_000_000, Doc: "Taxable domestic segments beginning in the selected year, counted per passenger"},
+			{Name: "paymentYear", Unit: "choice:2026,2027", Min: 0, Max: 1, Doc: "Calendar year of payment"},
+			{Name: "segmentYear", Unit: "choice:2026,2027", Min: 0, Max: 1, Doc: "Calendar year the domestic segment begins"},
 		},
 		Conditions: []Condition{
 			{Text: "No small aircraft, affiliated group, fractional fuel, management, skydiving, seaplane, medical or other exemption under sections 4261, 4281 or 4282 applies.", Cite: "IRC 4281",
@@ -3300,15 +3301,17 @@ var Rules = []Rule{
 				Source: "federal/usc/sections/s4261.txt", Quote: "or ending at an airport which is a rural airport for the calendar year in which such segment begins or ends (as the case may"},
 			{Text: "The route qualifies as domestic under section 4262 including the 225-mile zone. Count each takeoff and landing pair once.", Cite: "IRC 4262",
 				Source: "federal/usc/sections/s4262.txt", Quote: "by air which begins in the United States or in the 225–mile zone and ends in the United States or in the 225–mile zone; and"},
-			{Text: "Include taxable seat, booking, waiting and mileage award amounts. Count each passenger on charters, both directions and any rerouting.", Cite: "IRS Instructions for Form 720",
+			{Text: "Include taxable seat, booking, waiting and mileage award amounts. Count each passenger on charters and count both directions.", Cite: "IRS Instructions for Form 720",
 				Source: "federal/pubs/i720.raw.txt", Quote: "segment tax for each segment of taxable transportation is figured by multiplying the tax by the number of passengers transported on the aircraft."},
+			{Text: "For specified flights rerouted without a price change, I kept the original segment count.", Cite: "IRC 4261(b)(3)",
+				Source: "federal/usc/sections/s4261.txt", Quote: "the tax imposed by paragraph (1) shall be determined without regard to such change in route."},
 		},
-		call: func(a []int64) (int64, error) { return AirTicketTax(a[0], a[1], a[2]) },
+		call: func(a []int64) (int64, error) { return AirTicketTax(a[0], a[1], a[2], a[3]) },
 	},
 	{
 		Name: "InternationalAirTax", Title: "International air travel facilities tax", Jurisdiction: "federal", Category: "excise",
-		Unit: "cents", Doc: "the facilities tax per passenger for each qualifying arrival or departure.",
-		Law:     "IRC 4261(c); Rev. Proc. 2025-32, sec. 4.44",
+		Unit: "cents", Doc: "the facilities tax per passenger for each qualifying arrival or departure. This uses the payment year. The domestic segment timing rule does not specify which year controls here.",
+		Law:     "IRC 4261(c), (e)(4) and Rev. Procs. 2025-32, 2026-35",
 		Records: []string{"fed-air-passenger"},
 		Inputs: []Input{
 			{Name: "trips", Unit: "count", Min: 0, Max: 1_000_000_000, Doc: "Passengers times taxable arrivals or departures"},
@@ -3539,12 +3542,12 @@ var Rules = []Rule{
 	},
 	{
 		Name: "FishingRodTax", Title: "Fishing rod tax", Jurisdiction: "federal", Category: "excise",
-		Unit: "cents", Doc: "the tax on fishing rods and poles sold at one price: 10% of the price of each, at most $10 each.",
-		Law:     "IRC 4161(a)(1)(A), (B)",
+		Unit: "cents", Doc: "the tax on a sale of equally priced rods or poles. Apply 10% up to $10 per article and round the sale total once.",
+		Law:     "IRC 4161(a)(1)(A), (B) and 26 CFR 48.4216(b)-2 to -4, 301.6313-1",
 		Records: []string{"fed-sport-fishing-archery"},
 		Inputs: []Input{
-			{Name: "price", Unit: "cents", Min: 0, Max: 1_000_000_000, Doc: "Sale price of one rod or pole"},
-			{Name: "rods", Unit: "count", Min: 0, Max: 100_000_000, Doc: "Number of rods or poles at that price"},
+			{Name: "price", Unit: "cents", Min: 0, Max: 1_000_000_000, Doc: "Taxable price of one rod or pole including accompanying parts and accessories. Use the IRC 4216(b) constructive price where required for retail, consignment or related sales"},
+			{Name: "rods", Unit: "count", Min: 0, Max: 100_000_000, Doc: "Rods or poles in this sale, all at that price"},
 		},
 		Conditions: []Condition{
 			{Text: "No qualifying further manufacture, export, government, school or other section 4221 exemption applies.", Cite: "IRC 4221",
@@ -3553,6 +3556,10 @@ var Rules = []Rule{
 				Source: "federal/usc/sections/s4161.txt", Quote: "such article shall be treated as including any parts or accessories of such article sold on or in connection therewith or with the sale thereof."},
 			{Text: "Any related-party resale is accounted for separately with credit for prior tax.", Cite: "IRC 4162",
 				Source: "federal/usc/sections/s4162.txt", Quote: "any other person) sells such article to a related person with respect to the manufacturer, producer, or importer, then such related person shall be liable"},
+			{Text: "This is a sale taxable in full, with no partial-payment treatment for a lease, conditional sale or installment contract.", Cite: "IRS Publication 510, chapter 5, Partial payments",
+				Source: "federal/pubs/p510.raw.txt", Quote: "The tax applies to each partial payment received when taxable articles are:"},
+			{Text: "The taxable price includes packing but excludes manufacturers excise tax, qualifying delivery charges and discounts actually granted.", Cite: "IRS Publication 510, chapter 5, Manufacturers taxes based on sale price",
+				Source: "federal/pubs/p510.raw.txt", Quote: "Any charge incident to placing the article in a condition packed ready for shipment."},
 			{Text: "A manufacturer, producer or importer sells fishing rods or poles.", Cite: "IRC 4161",
 				Source: "federal/usc/sections/s4161.txt", Quote: "any article of sport fishing equipment by the manufacturer, producer, or importer a tax equal to 10 percent of the price for which so sold."},
 		},
@@ -3740,7 +3747,7 @@ var Rules = []Rule{
 		Law:     "IRC 4411, 4901(b); Form 11-C (Rev. December 2017), line 2",
 		Records: []string{"fed-wagering-occupational"},
 		Inputs: []Input{
-			{Name: "persons", Unit: "count", Min: 0, Max: 1_000_000, Doc: "Principals and agents who accept wagers"},
+			{Name: "persons", Unit: "count", Min: 0, Max: 1_000_000, Doc: "Separate Form 11-C filers with the same starting month and rate"},
 			{Name: "months", Unit: "count", Min: 1, Max: 12, Doc: "Months from the month of starting through June: 12 for July or a renewal, 1 for June"},
 			{Name: "legality", Unit: "choice:Authorized,Not authorized", Min: 0, Max: 1, Doc: "Are all wagers authorized under state law?"},
 		},
@@ -4235,11 +4242,11 @@ var Rules = []Rule{
 	},
 	{
 		Name: "FloridaRemoteSellerMustRegister", Title: "Must an out-of-state seller register?", Jurisdiction: "florida", Category: "sales",
-		Unit: "flag", Doc: "whether an out-of-state seller must collect Florida sales tax: 1 if it has a physical presence in Florida or if its taxable remote sales into Florida in the previous calendar year exceeded $100,000, otherwise 0.",
-		Law:     "ss. 212.0596(1)(b) and (2), 212.05965(4)(b), Fla. Stat. (2026)",
+		Unit: "flag", Doc: "whether an out-of-state seller must register in Florida. Physical presence or more than $100,000 in qualifying remote sales gives 1. Otherwise the answer is 0. Collection on a particular marketplace sale is a separate question.",
+		Law:     "ss. 212.02(16), 212.0596(1)-(2), 212.05965(1), (3)-(4), Fla. Stat. (2026)",
 		Records: []string{"fl-sales-remote-sellers"},
 		Inputs: []Input{
-			{Name: "remoteSales", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Taxable remote sales delivered to Florida in the previous calendar year, without sales through a marketplace that collects the tax. Count services sold with the goods, payment in kind and coupons that somebody refunds to the seller; leave out discounts and trade-ins"},
+			{Name: "remoteSales", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Previous calendar year's taxable remote sales into Florida. Exclude sales through a marketplace under your agreement with a provider that is a Florida dealer, even if it failed to collect. Use s. 212.02(16) sales prices including related services, payment in kind and full coupon value if manufacturer reimbursement is partial, full or uncertain. Exclude discounts and trade-ins taken at sale"},
 			{Name: "presence", Unit: "choice:No,Yes", Min: 0, Max: 1, Doc: "Does the seller have a physical presence in Florida, such as an office, employees or stock in a warehouse?"},
 		},
 		Conditions: []Condition{
@@ -4882,15 +4889,21 @@ var Rules = []Rule{
 	},
 	{
 		Name: "FloridaPropertyDelinquencyInterest", Title: "Interest on delinquent property tax", Jurisdiction: "florida", Category: "penalty",
-		Unit: "cents", Doc: "interest on property tax still unpaid on April 1: 18% a year, counted by calendar months from the first day of each month. For real property, before a tax certificate is sold, at least 3% of the tax.",
-		Law:     "s. 197.172(1), (3) and (4), Fla. Stat. (2026)",
+		Unit: "cents", Doc: "interest on delinquent property tax at 18% a year. Before a certificate sale, the minimum for delinquent real property is 3%. A timely postmark or electronic submission counts even if payment arrives later.",
+		Law:     "ss. 197.162(4), 197.172, 197.333, 197.402(3), Fla. Stat. (2026) and Rule 12D-13.002, F.A.C.",
 		Records: []string{"fl-property-delinquency-interest"},
 		Inputs: []Input{
 			{Name: "tax", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Unpaid property tax"},
-			{Name: "months", Unit: "count", Min: 0, Max: 240, Doc: "Calendar months started since April 1, counting the current one: 1 in April, 2 in May. If the tax notice was mailed so late that 60 days from the mailing end after April 1, count from the day after those 60 days"},
+			{Name: "months", Unit: "count", Min: 0, Max: 240, Doc: "Calendar months of delinquency. Enter 0 for payment through the last interest-free day, including any extension for office delivery or late mailing of the original bill. Otherwise count every calendar month from the first delinquent day through payment, including both partial months"},
 			{Name: "kind", Unit: "choice:Real property,Tangible personal property", Min: 0, Max: 1, Doc: "Kind of property"},
 		},
 		Conditions: []Condition{
+			{Text: "I used the later of April 1 after assessment and the day after 60 days from mailing the original bill", Cite: "s. 197.333, Fla. Stat. (2026)",
+				Source: "florida/statutes/txt/ch197.txt", Quote: "on April 1 following the year in which they are assessed or immediately after 60 days have expired from the mailing of the original tax notice, whichever is later"},
+			{Text: "For delivery to the designated office, I extended a Saturday, Sunday or legal holiday deadline through the next working day, even at zero discount", Cite: "s. 197.162(4), Fla. Stat. (2026)",
+				Source: "florida/statutes/txt/ch197.txt", Quote: "the discount period, including the zero percent period, extends to the next working day, if payment is delivered to the designated collection office of the tax collector"},
+			{Text: "I checked timeliness by the postmark for mail or submission to the collector's designated system for electronic payments", Cite: "Rule 12D-13.002(1)(a)-(b), F.A.C.",
+				Source: "florida/rules/12D-13.002.txt", Quote: "postmarked or electronically submitted to the tax collector’s designated system before the date of delinquency are not delinquent"},
 			{Text: "For real property: no tax certificate for this tax has been sold yet", Cite: "s. 197.172(1), Fla. Stat. (2026)",
 				Source: "florida/statutes/txt/ch197.txt", Quote: "18 percent per year from the date of delinquency until a certificate is sold"},
 			{Text: "For equipment and other personal property: the debt can still be collected and is not barred by age", Cite: "s. 197.172(3), Fla. Stat. (2026)",
@@ -4917,7 +4930,7 @@ var Rules = []Rule{
 	},
 	{
 		Name: "FloridaPollutantsTax", Title: "Pollutants taxes", Jurisdiction: "florida", Category: "excise",
-		Unit: "cents", Doc: "the coastal protection, water quality and inland protection taxes for one product and one combination of taxes. Use coastal only for qualifying first-storage exports and vessel bunkering exempt from both other taxes. Exclude direct producer exports of crude by pipeline, truck or rail without intermediate storage or stops.",
+		Unit: "cents", Doc: "the coastal protection, water quality and inland protection taxes for one product and one combination of taxes, rounded once on the combined rate. Use coastal only for qualifying first-storage exports and vessel bunkering exempt from both other taxes. Exclude direct producer exports of crude by pipeline, truck or rail without intermediate storage or stops.",
 		Law:     "ss. 206.9935, 206.9941 and 376.75, Fla. Stat. (2026); Form DR-904",
 		Records: []string{"fl-pollutants-tax", "fl-perchloroethylene-tax"},
 		Inputs: []Input{
@@ -5063,15 +5076,15 @@ var Rules = []Rule{
 	},
 	{
 		Name: "FloridaSulfurProductionTax", Title: "Sulfur production tax", Jurisdiction: "florida", Category: "excise",
-		Unit: "cents", Doc: "the tax on sulfur recovered from Florida oil and gas wells, per ton as printed on the Department of Revenue's rate notice, at the rate set each July 1.",
+		Unit: "cents", Doc: "the tax on sulfur recovered from Florida oil and gas wells, per long ton at the Department of Revenue’s published July 1 rate.",
 		Law:     "s. 211.026, Fla. Stat. (2026); TIPs 25B07-02 and 26B07-02",
 		Records: []string{"fl-gas-sulfur-severance-tax"},
 		Inputs: []Input{
-			{Name: "tons", Unit: "qty", Min: 0, Max: 100_000_000_000, Doc: "Tons of sulfur, measured as on Form DR-144, in hundredths"},
+			{Name: "tons", Unit: "qty", Min: 0, Max: 100_000_000_000, Doc: "Long tons of sulfur (2,240 pounds each) under s. 211.01(9), in hundredths"},
 			{Name: "period", Unit: "choice:July 2026 to June 2027,July 2025 to June 2026", Min: 0, Max: 1, Doc: "When the product was taken from the ground"},
 		},
 		Conditions: []Condition{
-			{Text: "I am using the published DR-144 ton and rate, despite the conflict with the statutory 2,240-pound long ton and base rate.", Cite: "s. 211.026(2), Fla. Stat.",
+			{Text: "I am using the Department of Revenue’s published sulfur rate despite the difference between its base rate and the statutory $2.71 per long ton.", Cite: "s. 211.026(2), Fla. Stat.",
 				Source: "florida/statutes/txt/ch211.txt", Quote: "The sulfur base rate shall be $2.71 per long ton."},
 			{Text: "I recovered sulfur from hydrogen sulfide in Florida oil or gas well production.", Cite: "s. 211.026, Fla. Stat.",
 				Source: "florida/statutes/txt/ch211.txt", Quote: "from the hydrogen sulfide gas contained in oil or gas production from a well"},
@@ -5568,12 +5581,12 @@ var Rules = []Rule{
 	},
 	{
 		Name: "FloridaCardroomAdmissionTax", Title: "Cardroom admission tax", Jurisdiction: "florida", Category: "excise",
-		Unit: "cents", Doc: "the tax on each person who enters a cardroom that charges a separate admission: 15% of the charge, at least 10 cents. Guests with free passes count at the regular charge; without a separate charge there is no tax.",
-		Law:     "s. 849.086(13)(b), Fla. Stat. (2026)",
+		Unit: "cents", Doc: "the monthly admission tax for a cardroom with a separate entrance charge. Apply the 10-cent minimum to each admission before rounding the total once.",
+		Law:     "s. 849.086(13)(b)–(c), Fla. Stat. (2026)",
 		Records: []string{"fl-cardroom-tax"},
 		Inputs: []Input{
-			{Name: "people", Unit: "count", Min: 0, Max: 100_000_000, Doc: "People admitted including free guests but excluding authorized tax-free passes for staff, working press and qualifying officials"},
-			{Name: "charge", Unit: "cents", Min: 0, Max: 10_000_000, Doc: "Regular admission charge for the cardroom"},
+			{Name: "people", Unit: "count", Min: 0, Max: 100_000_000, Doc: "Taxable admissions this month at one price, including complimentary guests at the usual charge and excluding authorized tax-free passes"},
+			{Name: "charge", Unit: "cents", Min: 0, Max: 10_000_000, Doc: "Separate cardroom admission charge per person, using the regular charge for complimentary guests"},
 		},
 		Conditions: []Condition{
 			{Text: "The cardroom charges separate admission.", Cite: "s. 849.086, Fla. Stat.",

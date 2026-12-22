@@ -1,6 +1,6 @@
 name = "taxkernel"
 version = "0.1.0"
-defaultTargets = ["TaxKernel", "emit"]
+defaultTargets = ["TaxKernel", "emit", "Spec", "Agreement"]
 
 # Stop a runaway proof at 8 GB instead of letting it take down the machine (it happened once; see the devlog).
 weakLeanArgs = ["-M", "8000"]
@@ -11,3 +11,11 @@ name = "TaxKernel"
 [[lean_exe]]
 name = "emit"
 root = "Emit"
+
+# The vocabulary and the independent specifications. Files here may import only each other (checked in Agreement/Audit.lean).
+[[lean_lib]]
+name = "Spec"
+
+# One theorem for each rule that fixes its answer, and the audit of these theorems.
+[[lean_lib]]
+name = "Agreement"
