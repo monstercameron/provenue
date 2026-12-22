@@ -333,9 +333,9 @@ def pension : Rule :=
 /-! ## Railroads and household workers -/
 
 def railNotice : String := "federal/pubs/fr-2025-21000-tier2-2026.htm"
-def railEmployee : Param := ⟨"railroadTier2Employee", 4900, "rate", "4.9 percent", "IRC 3201(b), 3241; 90 FR 53444", railNotice, "The tier 2 tax rate for 2026 under section 3201(b) on employees is 4.9 percent of compensation."⟩
-def railEmployer : Param := ⟨"railroadTier2Employer", 13100, "rate", "13.1 percent", "IRC 3221(b), 3241; 90 FR 53444", railNotice, "The tier 2 tax rate for 2026 under section 3221(b) on employers is 13.1 percent of compensation."⟩
-def railRep : Param := ⟨"railroadTier2Representative", 13100, "rate", "13.1 percent", "IRC 3211(b), 3241; 90 FR 53444", railNotice, "The tier 2 tax rate for 2026 under section 3211(b) on employee representatives is 13.1 percent of compensation."⟩
+def railEmployee : Param := ⟨"railroadTier2Employee", 4900, "rate", "4.9 percent", "IRC 3201(b), 3241; 90 FR 53444 (2026), 91 FR 73872 (2027)", railNotice, "The tier 2 tax rate for 2026 under section 3201(b) on employees is 4.9 percent of compensation."⟩
+def railEmployer : Param := ⟨"railroadTier2Employer", 13100, "rate", "13.1 percent", "IRC 3221(b), 3241; 90 FR 53444 (2026), 91 FR 73872 (2027)", railNotice, "The tier 2 tax rate for 2026 under section 3221(b) on employers is 13.1 percent of compensation."⟩
+def railRep : Param := ⟨"railroadTier2Representative", 13100, "rate", "13.1 percent", "IRC 3211(b), 3241; 90 FR 53444 (2026), 91 FR 73872 (2027)", railNotice, "The tier 2 tax rate for 2026 under section 3211(b) on employee representatives is 13.1 percent of compensation."⟩
 def railBase : Param := ⟨"railroadTier2Base", 13710000, "cents", "$137,100", "IRC 3231(e)(2)(B)(ii); SSA notice for 2026", "federal/pubs/fr-2025-19763-ssa-2026.raw.txt", "The old-law contribution and benefit base for 2026 is $137,100."⟩
 def specialYear : Input := choice "year" "Year of payment or start of tax year" ["2026", "2027"]
 def railTier1Base27 : Param := ⟨"railroadTier1Base2027", 19230000, "cents", "$192,300", "IRC 3231(e)(2)(B)(i), Social Security notice for 2027", "federal/pubs/fr-2026-21796-ssa-2027.raw.txt", "The OASDI contribution and benefit base is $192,300 for remuneration paid in 2027"⟩
@@ -362,7 +362,7 @@ def careMost27 := special27 "childCareLimit2027" 51594367 "$515,943.67" "45F" "m
 def careSmall27 := special27 "childCareSmallLimit2027" 61913240 "$619,132.40" "45F" "$619,132.40 in the case of an eligible small business"
 def contribWageLimit : Param := ⟨"planContributionWageLimit", 11000000, "cents", "$110,000", "IRC 45E(f)(2)(C), Notice 2025-67", "federal/pubs/n-25-67.txt", "credit for certain employer contributions is increased from $105,000 to $110,000."⟩
 def rail2 : Rule :=
-  { fn := "RailroadTier2", title := "Railroad retirement tax, tier 2", jur := "federal", cat := "payroll", records := ["fed-railroad-retirement"], cite := "IRC 3201(b), 3211(b), 3221(b), 3241; 90 FR 53444"
+  { fn := "RailroadTier2", title := "Railroad retirement tax, tier 2", jur := "federal", cat := "payroll", records := ["fed-railroad-retirement"], cite := "IRC 3201(b), 3211(b), 3221(b), 3241; 90 FR 53444 (2026), 91 FR 73872 (2027)"
     doc := "tier 2 tax on railroad compensation up to the annual old-law base."
     inputs := railroadPay ++ [choice "payer" "Who pays" ["Employee", "Railroad", "Employee representative"], specialYear]
     body :=
