@@ -156,3 +156,22 @@ Use an enumerated, dated set of rule branches in Lean with identifiers linking e
 The baseline checker accepted all four original ledgers, all internal ranges were contiguous under their declared bounds, and the checker rejected the three negative controls. The 30 gap arguments ran successfully and reproduced their stated kernel amounts. The refund-only entries kept the point-of-purchase charge separate from recovery. Ordinary sales rounding, the pool-chlorine result and the fully taxable foreign-borrower mortgage worked on the cases above.
 
 I did not audit undrawn ledger rows individually, discover every outside reference, or test the full search space of amounts and multi-item transactions. I used the archived text and stated dates, without validating certificate forms, agency practice or legislative changes beyond those sources. I did not run the portal or rebuild Lean. The five targeted cases and the prior-record search are checks of specific counterexamples and cannot estimate population coverage.
+
+## Answers of the lead
+
+| Point | Answer | Who |
+|---|---|---|
+| 1. A listed exemption can be wrong on the full price | Accepted. No repair may give $0 because of an item in the list. A match leads to a refusal that names the exemption and what it needs, unless the rule computes the law's amount from facts. Cases get all facts and a taxable neighbour | repair H |
+| 2. Boat above the maximum in the ordinary sale rules | Accepted: boats are refused there and sent to the boat rules | repair H |
+| 3. Penalty for a boat not removed in time | Accepted: a rule of its own for this penalty, and the facts instead of "usually 10 days" | repair H |
+| 4. Renewals without proof, and the maximum over all increases | Accepted: the proof is a condition, prior tax is an input of the note rule | repair H |
+| 5. "Our ledger lists it as a general-rate sale" | Accepted. The question asks for the owner's bookkeeping and not for the sale. It is ours, from repair F, and it stands in several sales rules | repair H |
+| 6. Inputs that ask for the result of the law | Accepted: ask for the bill and the share of qualifying use; ask whether the invoice separates the parts | repair H |
+| Part 1: nine cases without all facts | Accepted: the cases are completed in the ledger or changed to `unclear` | repair H |
+| Part 2: five misses | Accepted: they become entries with a case | repair H |
+| Targeted: contract for deed, credit unions absent; fair parking partial; converted stock with a weak case | Accepted | repair H |
+| Recall: eleven known issues, not six | Accepted. The lead had searched the reviews and rounds only. [RECALL.md](../ledger/RECALL.md) is corrected and keeps the wrong count visible | done |
+| Checker: nine wrong ledgers accepted | Accepted. `bench/mutation/ledger.py` plants the same nine: eight are noticed now. The sections are fixed in `research/ledger/SECTIONS.tsv`, and `bench/ledger` runs every open case in the kernel. Not solved: deleted `outside` entries. A list of all references in a section would be needed; **open** | done, one open |
+| The plan of one list | Accepted with a change. Each item becomes a branch with an identifier, its dates, the facts it needs and all its passages. The questions start with buyer, product and use, and show only the items that are left. "I do not know" is an answer and gives no amount. Items that change the base, the place or a later refund are kept apart from items that remove the tax | repair H |
+
+Accepted 12 of 12, one of them with an open rest.

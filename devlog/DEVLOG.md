@@ -1259,3 +1259,20 @@ Official examples: 21 theorems, every published result in them is met. Three pub
 wine credit $93,000 (ours) against $81,000, and a single imported rifle $0 against $2,200: the statute has changed since the regulation; now in `proofs/AMBIGUITIES.md`, approved by nobody.
 Sale of an interest in a company that holds Miami-Dade property: $5,625.90 against $6,161.70 on Form DR-228. The form is right, and no condition of our deed rules refuses the case. Goes into the Florida repair.
 Found on the way: the README said 312 rules have neither an outside result nor a second reading; the evidence table says 314. Corrected, and the site build now compares the two.
+
+### 121 · 2026-12-22 15:33:28 · RESULT · Review 011: the ledger is mostly right and not complete; the lead's recall count was wrong
+
+Reviewer gpt-6.2-sol. 21 of 30 drawn gaps confirmed (95% interval 51% to 85%), none refuted, 9 without a fact that the exemption needs. Behind 5 of 30 entries that were marked as settled (6% to 35%) stands a gap that the ledger does not name.
+Mistake of the lead: entry of today "160 gaps, among them all six that we knew". The search left out the answers to the blind lists of facts. At least eleven issues were known: nine found, one in part, one missed (48% to 98%).
+`research/ledger/RECALL.md` keeps the wrong count and the correction.
+Mistake in the tool: nine wrong ledgers of nine passed `tools/ledger.py`. Now eight are noticed (`bench/mutation/ledger.py`, part of `make lawcheck`): the section's lines are fixed outside the ledger, a case needs an existing rule,
+the right number of arguments and two different amounts, and `bench/ledger` runs all 166 open cases in the kernel (all agree). The ninth, deleted references to other sections, is open.
+All 12 points accepted, one with an open rest. Order for the repair: `research/process/repair-H-order.md`. It starts after repair F, in the same files.
+
+### 122 · 2026-12-22 15:33:28 · DECISION · A recognized exemption refuses; it does not give zero
+
+The reviewer's warning: an airport's people-mover parts are exempt, the wiring in them is not. A list that answers "exempt, $0" would be wrong by the full tax of $120,050 for the owner who picks the row too quickly.
+Decision: a row of the exemption table leads to a refusal with the name of the exemption and what it needs. Only laws that change the amount by a formula become inputs.
+Rejected: (1) $0 when a row matches, because our errors would then be too-low taxes, which are worse for the owner than a refusal; (2) one question "does an exemption apply?", because the owner cannot answer it;
+(3) 104 questions one after the other.
+The cost: for exempt purchases the rules stay without an answer. We count that as a gap in coverage, not as a success.

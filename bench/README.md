@@ -12,6 +12,7 @@ Planted faults (the first command takes about 40 minutes with seven workers and 
 
 ```sh
 python3 bench/mutation/lean.py -j 7 -max 120                                   # the proved rules
+python3 bench/mutation/ledger.py                                               # wrong ledgers (research/ledger/)
 python3 bench/mutation/constants.py                                            # the numbers from the law
 go run ./bench/mutation/gomut -h                                               # the two conventional versions
 python3 bench/mutation/table.py                                                # write RESULTS.md

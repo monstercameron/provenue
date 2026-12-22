@@ -14,7 +14,24 @@ the author started from. Gaps in the business layer (questions that a page does 
 | Deed under threat of condemnation | review 010, no. 12 | yes, `fl-201.01-201.13`, outside entry for Rule 12B-4.014(12) |
 | Debt of a city or county | review 010, no. 13 | yes, `fl-201.165-201.25`, lines 295–296 |
 
-Six of six (exact 95% interval 54% to 100%). The list is short, and the lead made it by searching the reviews and rounds, so a known gap can have been overlooked. The same author model wrote review 010, in another session
-and without access to it from this one; four of the six come from there. A model may find again what the same model found before.
+**Correction, December 22, 2026.** The first version of this page stopped here and said "six of six". [Review 011](../reviews/011-florida-ledger.md) searched the same records and found at least five more issues that were
+known and open at that commit. The lead had searched the reviews and the theorem rounds, but not the answers to the blind lists of facts, where the five stand.
 
-The ledger lists 160 gaps in all. Whether the others are gaps is a different question: a wrong entry costs a needless question to every owner. Review 011 draws from them.
+| Known gap that the lead left out | Known from | In the ledger |
+|---|---|---|
+| A deed paid with something else than money: the value of the land comes first | `facts/compare/4.json` | yes |
+| Reverse mortgage: tax on the principal limit | `facts/compare/4.json` | yes |
+| Rental stock taken into own use: another base and a floor | `facts/compare/4.json` | yes |
+| Electricity of factories and farms: the taxable part | `facts/compare/4.json` | partly: the law is recorded, the missing question is not |
+| Penalty for stamp tax that is late without a late return | review 010 and `facts/compare/5.json` | no |
+
+So nine of eleven (exact 95% interval 48% to 98%), one in part, one missed. The reviewer calls eleven a lower bound. The first six are also not independent of the ledger: review 010 and the ledger are by the same model, in separate sessions.
+
+## Are the listed gaps real, and what is still missing?
+
+Review 011, by a model of the other provider, drew 30 of the 160 gaps and 30 of the 204 other entries inside the sections:
+
+- 21 of 30 gaps are right as described (70%, 95% interval 51% to 85%). None was refuted. In nine the case leaves out a fact that the exemption needs, for example a certificate, so the $0 does not follow yet.
+- Behind 5 of the 30 other entries (17%, 6% to 35%) there is a gap that the ledger does not name. Two of five passages that the reviewer chose were absent.
+
+A ledger finds more than readers who remember exceptions, and it is not complete either.
