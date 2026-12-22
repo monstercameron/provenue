@@ -71,3 +71,45 @@ func TestScopeCases(t *testing.T) {
 		t.Fatal("fewer than 60 rules")
 	}
 }
+
+// These sets come from the statute, independently of Rule.Applies. Changing
+// the selector or renumbering the visible subset must break this test.
+func TestBranchAnswers(t *testing.T) {
+	call := start(t)
+	for _, tc := range []struct {
+		rule string
+		args []int64
+		open []int
+		want int64
+	}{
+		{"FloridaRentalCarSurcharge", []int64{120, 0, 0, 0, 0, 0, 0}, []int{0, 1, 2, 3}, 200},
+		{"FloridaRentalCarSurcharge", []int64{120, 1, 0, 0, 0, 0, 0}, []int{0, 1, 4, 5}, 100},
+		{"FloridaRentalCarSurcharge", []int64{120, 2, 0, 0, 0, 0, 0}, []int{0, 1, 2, 3, 6, 7}, 100},
+		{"ShipPassengerTax", []int64{10, 0}, []int{0, 1, 2, 3, 4, 6}, 3000},
+		{"ShipPassengerTax", []int64{10, 1}, []int{0, 1, 2, 5}, 3000},
+		{"ShipPassengerTax", []int64{10, 2}, []int{0, 1, 2, 5, 6}, 3000},
+		{"IsSubstantialUnderstatement", []int64{600000, 3000000, 0, 0, 10000, 0}, []int{0}, 1},
+		{"IsSubstantialUnderstatement", []int64{600000, 3000000, 0, 0, 100000, 2}, []int{0, 2, 3, 4, 5}, 0},
+	} {
+		r, err := find(tc.rule)
+		if err != nil {
+			t.Fatal(err)
+		}
+		req := api.Eval(describe(r), tc.args)
+		req.Answers = map[int]bool{}
+		for _, i := range tc.open {
+			req.Answers[i] = true
+		}
+		var res api.EvalResponse
+		if status, body := call("rules.eval", req, &res); status != 200 || res.Value != tc.want {
+			t.Fatalf("%s %v with %v: want %d, got %d %s", tc.rule, tc.args, tc.open, tc.want, status, body)
+		}
+		for _, i := range tc.open {
+			delete(req.Answers, i)
+			if status, body := call("rules.eval", req, nil); status != 422 || !strings.Contains(body, "condition_missing") {
+				t.Fatalf("%s %v missing %d: got %d %s", tc.rule, tc.args, i, status, body)
+			}
+			req.Answers[i] = true
+		}
+	}
+}
