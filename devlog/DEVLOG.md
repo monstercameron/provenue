@@ -751,3 +751,12 @@ Lists 5 to 7 (138 rules, Florida, Miami-Dade and combined rules), compared by a 
 Not one of the 21 is a mistake in arithmetic, and none is noticed by a theorem, by our tests or by the 26,770 outside results. All are cases that the rule does not ask about. The repairs follow the written order `research/process/repair-task.md`. Every lead is to be checked against its passage first, because the comparing agents worked fast.
 
 **What this says about the method:** the cheapest strong step in this project so far is neither the proof nor the test. It is a second reader who lists the facts of the law before seeing the program.
+
+### 072 · 2026-12-22 12:32:09 · RESULT · All 322 blind fact lists compared: 40 wrong results, 949 things unsaid
+
+Lists 1 and 2 (92 federal rules) complete the comparison. Totals for 322 rules and 3,761 facts, conditions and exceptions: 1,315 covered, 467 only in a description, 1,481 missing, 43 wrong, 455 not our concern. Facts that need the same repair were merged into 989 entries: 40 wrong results, 131 gaps of high weight, 534 of medium, 284 of low weight.
+
+New wrong results, all reproduced with the Go function: `AcaIsLargeEmployer` ignores the exception for seasonal workers; `StandardDeduction` gives a deduction to a married person whose spouse itemizes; `Section179Allowed` ignores the limit for heavy SUVs; `CobraFailureTax` taxes employers with fewer than 20 employees; `SelfEmploymentSocialSecurity` and `SelfEmploymentMedicare` lack the $400 floor that `SelfEmploymentTax` has;
+`PensionDistributionWithheld` withholds nothing when the payee gives no taxpayer number; and twelve others in `research/facts/compare/1.json` and `2.json`.
+
+So at least 40 of 322 rules (about 12%) give a wrong result for a case that they accept without a warning. This is a count of one careful comparison by AI agents, not a bound. The earlier sample of 40 rules said "half are wrong or misleading in some real case"; that counted unsaid conditions as well.

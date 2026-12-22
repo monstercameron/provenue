@@ -1,0 +1,1854 @@
+[
+  {
+    "id": "FederalIncomeTaxWithheld",
+    "counts": {
+      "C": 7,
+      "D": 2,
+      "M": 5,
+      "W": 1,
+      "O": 3
+    },
+    "open": [
+      {
+        "kind": "D",
+        "what": "The worksheet assumes automated payroll and a matching effective certificate.",
+        "file": "law/federal/pubs/p15t-2026.txt",
+        "quote": "Employer’s Withholding Worksheet for Percentage Method Tables for Automated Payroll Systems",
+        "repair": "condition: Require the applicable certificate or permitted default for this method.",
+        "weight": "medium"
+      },
+      {
+        "kind": "W",
+        "what": "The paycheck plan withholds even when a valid exemption applies.",
+        "file": "law/federal/pubs/p15t-2026.raw.txt",
+        "quote": "below Step 4(c) shall have no federal income tax withheld from their paychecks except in the case of certain supplemental wages.",
+        "repair": "input: Ask whether an effective exemption stops regular withholding.",
+        "weight": "high",
+        "input": "PaycheckPlan{Wages:100000, Periods:52, Rate:2700}, other fields zero, valid exempt W-4 for ordinary wages",
+        "ours": "7808 cents",
+        "right": "0 cents"
+      },
+      {
+        "kind": "M",
+        "what": "A lock-in letter can override the submitted elections.",
+        "file": "law/federal/pubs/p15t-2026.raw.txt",
+        "quote": "the requirement to withhold based on the maximum withholding allowances and filing status permitted in the lock-in letter.",
+        "repair": "input: Collect the effective elections after applying any IRS restriction.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "The worksheet lacks the nonresident adjustment and the Indian student and apprentice exception.",
+        "file": "law/federal/pubs/p15t-2026.raw.txt",
+        "quote": "Nonresident alien students from India and business apprentices from India aren’t subject to this procedure.",
+        "repair": "input: Apply the appropriate add-on only to withholding wages after checking eligibility.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "A count of annual periods does not identify irregular payments requiring day counts.",
+        "file": "law/federal/usc/sections/s3402.txt",
+        "quote": "a miscellaneous payroll period containing a number of days (including Sundays and holidays)",
+        "repair": "condition: Require a regular period or route to miscellaneous-period rules.",
+        "weight": "low"
+      },
+      {
+        "kind": "M",
+        "what": "Payroll cannot identify the default for a new hire without a valid form.",
+        "file": "law/federal/pubs/p15t-2026.raw.txt",
+        "quote": "A new employee who fails to furnish a Form W-4 will be treated as if they had checked the box for Single or Married filing separately",
+        "repair": "input: Ask about a missing certificate and select single with no adjustments.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "The gross paycheck does not separate tips excluded from income tax wages.",
+        "file": "law/federal/usc/sections/s3401.txt",
+        "quote": "unless the amount of such cash tips is $20 or more",
+        "repair": "input: Supply withholding wages after removing noncash and subthreshold tips.",
+        "weight": "high"
+      }
+    ]
+  },
+  {
+    "id": "FederalIncomeTaxWithheldWholeDollars",
+    "counts": {
+      "C": 8,
+      "D": 3,
+      "M": 5,
+      "W": 1,
+      "O": 3
+    },
+    "open": [
+      {
+        "kind": "D",
+        "what": "The worksheet assumes automated payroll and a matching effective certificate.",
+        "file": "law/federal/pubs/p15t-2026.txt",
+        "quote": "Employer’s Withholding Worksheet for Percentage Method Tables for Automated Payroll Systems",
+        "repair": "condition: Require the applicable certificate or permitted default for this method.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "An exempt employee can still be charged ordinary withholding.",
+        "file": "law/federal/usc/sections/s3402.txt",
+        "quote": "incurred no liability for income tax imposed under subtitle A for his preceding taxable year",
+        "repair": "input: Ask whether an effective exemption applies.",
+        "weight": "high"
+      },
+      {
+        "kind": "M",
+        "what": "A lock-in letter can override the submitted elections.",
+        "file": "law/federal/pubs/p15t-2026.raw.txt",
+        "quote": "the requirement to withhold based on the maximum withholding allowances and filing status permitted in the lock-in letter.",
+        "repair": "input: Collect the effective elections after applying any IRS restriction.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "The worksheet lacks the nonresident adjustment and the Indian student and apprentice exception.",
+        "file": "law/federal/pubs/p15t-2026.raw.txt",
+        "quote": "Nonresident alien students from India and business apprentices from India aren’t subject to this procedure.",
+        "repair": "input: Apply the appropriate add-on only to withholding wages after checking eligibility.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "A count of annual periods does not identify irregular payments requiring day counts.",
+        "file": "law/federal/usc/sections/s3402.txt",
+        "quote": "a miscellaneous payroll period containing a number of days (including Sundays and holidays)",
+        "repair": "condition: Require a regular period or route to miscellaneous-period rules.",
+        "weight": "low"
+      },
+      {
+        "kind": "M",
+        "what": "Payroll cannot identify the default for a new hire without a valid form.",
+        "file": "law/federal/pubs/p15t-2026.raw.txt",
+        "quote": "A new employee who fails to furnish a Form W-4 will be treated as if they had checked the box for Single or Married filing separately",
+        "repair": "input: Ask about a missing certificate and select single with no adjustments.",
+        "weight": "medium"
+      },
+      {
+        "kind": "W",
+        "what": "The whole-dollar option rounds before adding extra cents, so the final Worksheet 1A line 4b amount can still contain cents.",
+        "file": "law/federal/pubs/p15t-2026.raw.txt",
+        "quote": "Withheld tax amounts should be rounded to the nearest whole dollar by dropping amounts under 50 cents and increasing amounts from 50 to 99 cents to the next dollar.",
+        "repair": "formula: Round the final Worksheet 1A line 4b amount for this option.",
+        "weight": "medium",
+        "input": "FederalIncomeTaxWithheldWholeDollars(10000,52,0,0,0,0,0,75)",
+        "ours": "75 cents",
+        "right": "100 cents if rounding the final period tax under Pub. 15-T, Worksheet 1A line 4b"
+      },
+      {
+        "kind": "D",
+        "what": "Only the description requires consistent rounding.",
+        "file": "law/federal/pubs/p15t-2026.raw.txt",
+        "quote": "If rounding is used, it must be used consistently.",
+        "repair": "condition: Require consistent use of whole-dollar withholding.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "FederalIncomeTaxWithheldOldForm",
+    "counts": {
+      "C": 7,
+      "D": 2,
+      "M": 4,
+      "W": 0,
+      "O": 4
+    },
+    "open": [
+      {
+        "kind": "D",
+        "what": "The worksheet assumes automated payroll and a matching effective certificate.",
+        "file": "law/federal/pubs/p15t-2026.txt",
+        "quote": "Employer’s Withholding Worksheet for Percentage Method Tables for Automated Payroll Systems",
+        "repair": "condition: Require the applicable certificate or permitted default for this method.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "A lock-in letter can override the submitted elections.",
+        "file": "law/federal/pubs/p15t-2026.raw.txt",
+        "quote": "the requirement to withhold based on the maximum withholding allowances and filing status permitted in the lock-in letter.",
+        "repair": "input: Collect the effective elections after applying any IRS restriction.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "The worksheet lacks the nonresident adjustment and the Indian student and apprentice exception.",
+        "file": "law/federal/pubs/p15t-2026.raw.txt",
+        "quote": "Nonresident alien students from India and business apprentices from India aren’t subject to this procedure.",
+        "repair": "input: Apply the appropriate add-on only to withholding wages after checking eligibility.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "A count of annual periods does not identify irregular payments requiring day counts.",
+        "file": "law/federal/usc/sections/s3402.txt",
+        "quote": "a miscellaneous payroll period containing a number of days (including Sundays and holidays)",
+        "repair": "condition: Require a regular period or route to miscellaneous-period rules.",
+        "weight": "low"
+      },
+      {
+        "kind": "M",
+        "what": "Payroll does not select the continuing single zero-allowance default.",
+        "file": "law/federal/pubs/p15t-2026.raw.txt",
+        "quote": "W-4 should continue to be treated as Single and claiming zero allowances on a 2019 or earlier Form W-4.",
+        "repair": "input: Ask whether the continuing worker ever supplied a certificate.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "SocialSecurityEmployee",
+    "counts": {
+      "C": 4,
+      "D": 0,
+      "M": 9,
+      "W": 0,
+      "O": 5
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The plans reuse gross pay for workers and benefits with different coverage, including children employed by parents, tips, sick pay and treaty exclusions.",
+        "file": "law/federal/usc/sections/s3121.txt",
+        "quote": "service performed by a child under the age of 18 in the employ of his father or mother",
+        "repair": "input: Collect the covered wage base separately after employment and benefit exclusions.",
+        "weight": "high"
+      },
+      {
+        "kind": "M",
+        "what": "Reported tips can exceed the funds available for employee tax.",
+        "file": "law/federal/usc/sections/s3102.txt",
+        "quote": "only to the extent that collection can be made by the employer",
+        "repair": "input: Collect reported tips and available funds separately.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "The employer history omits predecessor and common paymaster rules.",
+        "file": "law/federal/usc/sections/s3121.txt",
+        "quote": "acquires substantially all the property used in a trade or business",
+        "repair": "input: Collect qualifying combined wage history.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "SocialSecurityEmployer",
+    "counts": {
+      "C": 4,
+      "D": 0,
+      "M": 8,
+      "W": 0,
+      "O": 5
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The plans reuse gross pay for workers and benefits with different coverage, including children employed by parents, tips, sick pay and treaty exclusions.",
+        "file": "law/federal/usc/sections/s3121.txt",
+        "quote": "service performed by a child under the age of 18 in the employ of his father or mother",
+        "repair": "input: Collect the covered wage base separately after employment and benefit exclusions.",
+        "weight": "high"
+      },
+      {
+        "kind": "M",
+        "what": "The employer history omits predecessor and common paymaster rules.",
+        "file": "law/federal/usc/sections/s3121.txt",
+        "quote": "acquires substantially all the property used in a trade or business",
+        "repair": "input: Collect qualifying combined wage history.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "MedicareEmployee",
+    "counts": {
+      "C": 3,
+      "D": 0,
+      "M": 7,
+      "W": 0,
+      "O": 4
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The plans reuse gross pay for workers and benefits with different coverage, including children employed by parents, tips, sick pay and treaty exclusions.",
+        "file": "law/federal/usc/sections/s3121.txt",
+        "quote": "service performed by a child under the age of 18 in the employ of his father or mother",
+        "repair": "input: Collect the covered wage base separately after employment and benefit exclusions.",
+        "weight": "high"
+      },
+      {
+        "kind": "M",
+        "what": "Reported tips can exceed the funds available for employee tax.",
+        "file": "law/federal/usc/sections/s3102.txt",
+        "quote": "only to the extent that collection can be made by the employer",
+        "repair": "input: Collect reported tips and available funds separately.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "MedicareEmployer",
+    "counts": {
+      "C": 3,
+      "D": 0,
+      "M": 6,
+      "W": 0,
+      "O": 4
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The plans reuse gross pay for workers and benefits with different coverage, including children employed by parents, tips, sick pay and treaty exclusions.",
+        "file": "law/federal/usc/sections/s3121.txt",
+        "quote": "service performed by a child under the age of 18 in the employ of his father or mother",
+        "repair": "input: Collect the covered wage base separately after employment and benefit exclusions.",
+        "weight": "high"
+      }
+    ]
+  },
+  {
+    "id": "AdditionalMedicareWithheld",
+    "counts": {
+      "C": 4,
+      "D": 0,
+      "M": 8,
+      "W": 0,
+      "O": 5
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The plans reuse gross pay for workers and benefits with different coverage, including children employed by parents, tips, sick pay and treaty exclusions.",
+        "file": "law/federal/usc/sections/s3121.txt",
+        "quote": "service performed by a child under the age of 18 in the employ of his father or mother",
+        "repair": "input: Collect the covered wage base separately after employment and benefit exclusions.",
+        "weight": "high"
+      },
+      {
+        "kind": "M",
+        "what": "Reported tips can exceed the funds available for employee tax.",
+        "file": "law/federal/usc/sections/s3102.txt",
+        "quote": "only to the extent that collection can be made by the employer",
+        "repair": "input: Collect reported tips and available funds separately.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "The plan only asks what the current employer paid.",
+        "file": "law/federal/usc/sections/s3121.txt",
+        "quote": "acquires substantially all the property used in a trade or business",
+        "repair": "input: Include qualifying predecessor wages in the threshold history.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "FutaTax",
+    "counts": {
+      "C": 6,
+      "D": 1,
+      "M": 5,
+      "W": 0,
+      "O": 4
+    },
+    "open": [
+      {
+        "kind": "D",
+        "what": "Full credit for timely state payments is assumed in prose.",
+        "file": "law/federal/usc/sections/s3302.txt",
+        "quote": "The credit against the tax for any taxable year shall be permitted only for contributions paid on or before the last day",
+        "repair": "condition: Require eligibility for the full credit before using the paycheck estimate.",
+        "weight": "high"
+      },
+      {
+        "kind": "M",
+        "what": "Payroll charges federal unemployment tax without testing the general or agricultural employer thresholds.",
+        "file": "law/federal/usc/sections/s3306.txt",
+        "quote": "during any calendar quarter in the calendar year or the preceding calendar year paid wages of $1,500 or more",
+        "repair": "input: Ask whether the employer meets the current or preceding year coverage test.",
+        "weight": "high"
+      },
+      {
+        "kind": "M",
+        "what": "Payroll treats excluded family and exempt organization pay as covered.",
+        "file": "law/federal/usc/sections/s3306.txt",
+        "quote": "under the age of 21 in the employ of his father or mother",
+        "repair": "input: Ask for covered unemployment wages after employer and family exclusions.",
+        "weight": "high"
+      },
+      {
+        "kind": "M",
+        "what": "The history ignores qualifying predecessor wages.",
+        "file": "law/federal/usc/sections/s3306.txt",
+        "quote": "successor employer) during any calendar year acquires substantially all the property",
+        "repair": "input: Include inherited wages in the annual cap.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "SupplementalWageWithheld",
+    "counts": {
+      "C": 5,
+      "D": 0,
+      "M": 7,
+      "W": 0,
+      "O": 1
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The annual total can omit related payers or include disregarded agents.",
+        "file": "law/federal/cfr/t26/part31.txt",
+        "quote": "single employer under subsection (a) or (b) of section 52",
+        "repair": "input: Ask for combined payments after the agent and anti-avoidance tests.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "The optional rate requires separately identified pay and regular withholding this year or last.",
+        "file": "law/federal/cfr/t26/part31.txt",
+        "quote": "not paid concurrently with regular wages or are separately stated on the payroll records of the employer",
+        "repair": "condition: Require both tests or direct the optional portion to aggregation.",
+        "weight": "high"
+      },
+      {
+        "kind": "M",
+        "what": "An exempt certificate can stop withholding below the mandatory threshold.",
+        "file": "law/federal/cfr/t26/part31.txt",
+        "quote": "other than the entry claiming exempt status on Form W-4",
+        "repair": "input: Ask whether the optional portion is exempt.",
+        "weight": "high"
+      },
+      {
+        "kind": "M",
+        "what": "Employers can elect the mandatory rate on the entire crossing payment.",
+        "file": "law/federal/cfr/t26/part31.txt",
+        "quote": "may subject the entire amount of such supplemental wage payment",
+        "repair": "input: Ask whether the employer makes that election.",
+        "weight": "low"
+      }
+    ]
+  },
+  {
+    "id": "BackupWithholding",
+    "counts": {
+      "C": 2,
+      "D": 1,
+      "M": 10,
+      "W": 0,
+      "O": 1
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The applicable reporting floor depends on payment type and prior reporting or withholding.",
+        "file": "law/federal/usc/sections/s6041.txt",
+        "quote": "$2,000 or more in any calendar year",
+        "repair": "input: Determine reportability from category, cumulative payments and prior-year status.",
+        "weight": "high"
+      },
+      {
+        "kind": "D",
+        "what": "The description mentions an invalid number without checking the statutory trigger.",
+        "file": "law/federal/usc/sections/s3406.txt",
+        "quote": "payee fails to furnish his TIN",
+        "repair": "condition: Require a qualifying missing number, notice or certification failure.",
+        "weight": "high"
+      },
+      {
+        "kind": "M",
+        "what": "Withholding depends on active notice windows, elections and payment type.",
+        "file": "law/federal/usc/sections/s3406.txt",
+        "quote": "after the close of the 30th day",
+        "repair": "input: Collect trigger dates, category and window elections.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "The rule does not exclude exempt payees or amounts already subject to required withholding.",
+        "file": "law/federal/usc/sections/s3406.txt",
+        "quote": "Subsection (a) shall not apply to any payment made to— (A) any organization or governmental unit",
+        "repair": "condition: Require both exceptions to be absent.",
+        "weight": "high"
+      },
+      {
+        "kind": "M",
+        "what": "Network settlements have separate transaction and dollar tests and a prior-year override.",
+        "file": "law/federal/usc/sections/s6050W.txt",
+        "quote": "exceeds $20,000, and (2) the aggregate number of such transactions exceeds 200",
+        "repair": "input: Collect counts, amounts and prior reportability.",
+        "weight": "low"
+      }
+    ]
+  },
+  {
+    "id": "SelfEmploymentNetEarnings",
+    "counts": {
+      "C": 3,
+      "D": 0,
+      "M": 10,
+      "W": 0,
+      "O": 1
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "A single business profit does not establish the individual's combined covered profit after exclusions.",
+        "file": "law/federal/usc/sections/s1402.txt",
+        "quote": "less the deductions allowed by this subtitle which are attributable to such trade or business",
+        "repair": "input: Collect each owner's combined covered shares after rental, partnership, capital, insurance and foreign income adjustments.",
+        "weight": "high"
+      },
+      {
+        "kind": "M",
+        "what": "Foreign residence and coverage agreements can remove liability.",
+        "file": "law/federal/usc/sections/s1402.txt",
+        "quote": "other than a nonresident alien individual, except as provided by an agreement",
+        "repair": "condition: Require coverage under United States rules and any agreement.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "An eligible business may elect a different earnings method.",
+        "file": "law/federal/usc/sections/s1402.txt",
+        "quote": "at his option, be deemed to be 66⅔ percent",
+        "repair": "condition: Require the regular method.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "SelfEmploymentSocialSecurity",
+    "counts": {
+      "C": 3,
+      "D": 0,
+      "M": 3,
+      "W": 1,
+      "O": 9
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The wage input does not mention covered railroad compensation.",
+        "file": "law/federal/usc/sections/s1402.txt",
+        "quote": "includes compensation which is subject to the tax imposed by section 3201 or 3211.",
+        "repair": "input: Include compensation taxed under sections 3201 or 3211 in the wage offset.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "The standalone rule lacks a coverage test.",
+        "file": "law/federal/usc/sections/s1402.txt",
+        "quote": "other than a nonresident alien individual, except as provided by an agreement",
+        "repair": "condition: Require domestic coverage after agreement and residence rules.",
+        "weight": "medium"
+      },
+      {
+        "kind": "W",
+        "what": "The standalone Social Security calculation taxes ordinary annual net earnings below the floor.",
+        "file": "law/federal/usc/sections/s1402.txt",
+        "quote": "if such net earnings for the taxable year are less than $400",
+        "repair": "formula: Exclude subthreshold ordinary earnings before applying the rate.",
+        "weight": "high",
+        "input": "SelfEmploymentSocialSecurity(10000,0), ordinary annual earnings",
+        "ours": "1240 cents",
+        "right": "0 cents"
+      }
+    ]
+  },
+  {
+    "id": "SelfEmploymentMedicare",
+    "counts": {
+      "C": 2,
+      "D": 0,
+      "M": 2,
+      "W": 1,
+      "O": 9
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The standalone rule lacks a coverage test.",
+        "file": "law/federal/usc/sections/s1402.txt",
+        "quote": "other than a nonresident alien individual, except as provided by an agreement",
+        "repair": "condition: Require domestic coverage after agreement and residence rules.",
+        "weight": "medium"
+      },
+      {
+        "kind": "W",
+        "what": "The standalone Medicare calculation taxes ordinary annual net earnings below the floor.",
+        "file": "law/federal/usc/sections/s1402.txt",
+        "quote": "if such net earnings for the taxable year are less than $400",
+        "repair": "formula: Exclude subthreshold ordinary earnings before applying the rate.",
+        "weight": "high",
+        "input": "SelfEmploymentMedicare(10000), ordinary annual earnings",
+        "ours": "290 cents",
+        "right": "0 cents"
+      }
+    ]
+  },
+  {
+    "id": "FederalCorporateIncomeTax",
+    "counts": {
+      "C": 4,
+      "D": 0,
+      "M": 0,
+      "W": 0,
+      "O": 3
+    },
+    "open": []
+  },
+  {
+    "id": "StockRepurchaseExcise",
+    "counts": {
+      "C": 3,
+      "D": 1,
+      "M": 9,
+      "W": 0,
+      "O": 1
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The annual net input does not define market dates, affiliate purchases, equivalent transactions or eligible issuances.",
+        "file": "law/federal/cfr/t26/part58.txt",
+        "quote": "market price of the stock on the date the stock is repurchased or acquired",
+        "repair": "input: Collect statutory repurchase and issuance values separately.",
+        "weight": "low"
+      },
+      {
+        "kind": "D",
+        "what": "Listing appears only in the description.",
+        "file": "law/federal/usc/sections/s4501.txt",
+        "quote": "domestic corporation the stock of which is traded on an established securities market",
+        "repair": "condition: Require a covered domestic issuer or route to the foreign rules.",
+        "weight": "low"
+      },
+      {
+        "kind": "M",
+        "what": "The netting instruction leaves out reorganizations, retirement contributions, dealer transactions, exempt funds and dividends.",
+        "file": "law/federal/usc/sections/s4501.txt",
+        "quote": "no gain or loss is recognized on such repurchase by the shareholder",
+        "repair": "condition: Require repurchases net of the applicable statutory exclusions.",
+        "weight": "low"
+      }
+    ]
+  },
+  {
+    "id": "AccumulatedEarningsTax",
+    "counts": {
+      "C": 8,
+      "D": 0,
+      "M": 4,
+      "W": 0,
+      "O": 0
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "Reasonable needs alone do not resolve the rebuttable shareholder tax avoidance test.",
+        "file": "law/federal/usc/sections/s532.txt",
+        "quote": "purpose of avoiding the income tax with respect to its shareholders",
+        "repair": "condition: Require an avoidance purpose after considering contrary evidence.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "Personal holding companies, exempt corporations and passive foreign investment companies are excluded.",
+        "file": "law/federal/usc/sections/s532.txt",
+        "quote": "The accumulated earnings tax imposed by section 531 shall not apply to— (1) a personal holding company",
+        "repair": "condition: Check excluded corporation status first.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "PersonalHoldingCompanyTax",
+    "counts": {
+      "C": 5,
+      "D": 2,
+      "M": 4,
+      "W": 0,
+      "O": 0
+    },
+    "open": [
+      {
+        "kind": "D",
+        "what": "Mostly passive and closely held are the only descriptions of the income and ownership tests.",
+        "file": "law/federal/usc/sections/s542.txt",
+        "quote": "At least 60 percent of its adjusted ordinary gross income (as defined in section 543(b)(2)) for the taxable year is personal holding company income",
+        "repair": "condition: Require the statutory income and last-half ownership tests.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "Exempt entities, group rules and qualifying rents and royalties can change holding company status.",
+        "file": "law/federal/usc/sections/s542.txt",
+        "quote": "a bank as defined in section 581",
+        "repair": "condition: Confirm status after entity exclusions, consolidation and income classification.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "NetOperatingLossDeduction",
+    "counts": {
+      "C": 3,
+      "D": 1,
+      "M": 2,
+      "W": 0,
+      "O": 4
+    },
+    "open": [
+      {
+        "kind": "D",
+        "what": "The proof comment excludes older losses without ensuring they have already reduced income.",
+        "file": "law/federal/usc/sections/s172.txt",
+        "quote": "beginning before January 1, 2018",
+        "repair": "condition: Require prior application of available pre-2018 losses.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "Income before loss deduction may still reflect sections 199A and 250.",
+        "file": "law/federal/usc/sections/s172.txt",
+        "quote": "without regard to the deductions under this section and sections 199A and 250",
+        "repair": "input: Ask for the modified base excluding all three deductions.",
+        "weight": "high"
+      },
+      {
+        "kind": "M",
+        "what": "An ownership change can separately limit the loss used.",
+        "file": "law/federal/usc/sections/s172.txt",
+        "quote": "For special limitation on net operating loss carryovers in case of a corporate change of ownership, see section 382.",
+        "repair": "condition: Require losses after any ownership limitation.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "BusinessInterestAllowed",
+    "counts": {
+      "C": 4,
+      "D": 1,
+      "M": 7,
+      "W": 0,
+      "O": 2
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The adjustment list omits depletion, nonbusiness items, qualified business deductions and foreign inclusions.",
+        "file": "law/federal/usc/sections/s163.txt",
+        "quote": "any deduction allowable for depreciation, amortization, or depletion",
+        "repair": "input: Require adjusted income after all statutory exclusions.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "The program treats all capacity as currently deductible without the capitalization rules.",
+        "file": "law/federal/usc/sections/s163.txt",
+        "quote": "Amount allowed applied first to capitalized interest",
+        "repair": "input: Separate excluded capitalized amounts and allocate capacity to other capitalized interest first.",
+        "weight": "medium"
+      },
+      {
+        "kind": "D",
+        "what": "The description mentions the small-business exemption without checking it.",
+        "file": "law/federal/usc/sections/s163.txt",
+        "quote": "which meets the gross receipts test of section 448(c) for any taxable year, paragraph (1) shall not apply to such taxpayer for such taxable year",
+        "repair": "condition: Require a nonexempt business or an applicable tax shelter.",
+        "weight": "high"
+      },
+      {
+        "kind": "M",
+        "what": "The exemption needs a group receipts test.",
+        "file": "law/federal/pubs/rp-25-32.txt",
+        "quote": "period ending with the taxable year which precedes such taxable year does not exceed $32,000,000",
+        "repair": "input: Collect the preceding three years of aggregated receipts.",
+        "weight": "high"
+      },
+      {
+        "kind": "M",
+        "what": "Electing real property and farm businesses and qualifying utilities escape the limit.",
+        "file": "law/federal/usc/sections/s163.txt",
+        "quote": "any electing real property trade or business",
+        "repair": "condition: Require a covered trade after elections and exclusions.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "CorporateCharitableDeduction",
+    "counts": {
+      "C": 2,
+      "D": 0,
+      "M": 10,
+      "W": 0,
+      "O": 0
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The income prompt omits statutory addbacks beyond charity.",
+        "file": "law/federal/usc/sections/s170.txt",
+        "quote": "(ii) part VIII (except section 248), (iii) any net operating loss carryback to the taxable year under section 172,",
+        "repair": "input: Collect section 170(b)(2)(D) income.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "A pooled gifts figure cannot establish the order or availability of carryovers.",
+        "file": "law/federal/usc/sections/s170.txt",
+        "quote": "following the fifth taxable year",
+        "repair": "input: Separate current gifts and eligible carryovers by year after floor and loss adjustments.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "The gifts input lacks qualification and substantiation checks.",
+        "file": "law/federal/usc/sections/s170.txt",
+        "quote": "contribution or gift to or for the use of",
+        "repair": "condition: Require qualifying gifts with any necessary contemporaneous acknowledgment.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "An accrual election can move a gift into the authorization year.",
+        "file": "law/federal/usc/sections/s170.txt",
+        "quote": "board of directors authorizes a charitable contribution",
+        "repair": "input: Ask for gifts allocated to this year after the payment election.",
+        "weight": "low"
+      },
+      {
+        "kind": "M",
+        "what": "Food inventory and certain conservation gifts have special ceilings.",
+        "file": "law/federal/usc/sections/s170.txt",
+        "quote": "in the case of a C corporation, 15 percent of taxable income",
+        "repair": "condition: Require ordinary gifts or route special gifts to separate limits.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "Section179Allowed",
+    "counts": {
+      "C": 4,
+      "D": 0,
+      "M": 7,
+      "W": 1,
+      "O": 4
+    },
+    "open": [
+      {
+        "kind": "W",
+        "what": "The general equipment limit also applies to a covered sport utility vehicle without its lower ceiling.",
+        "file": "law/federal/pubs/rp-25-32.txt",
+        "quote": "the cost of any sport utility vehicle that may be taken into account under § 179 cannot exceed $32,000.",
+        "repair": "input: Collect vehicle costs separately and cap each covered vehicle.",
+        "weight": "high",
+        "input": "Section179Allowed(5000000,10000000), one covered SUV used entirely for business in 2026",
+        "ours": "5000000 cents",
+        "right": "3200000 cents"
+      },
+      {
+        "kind": "M",
+        "what": "Income-limited carryovers cannot use spare capacity.",
+        "file": "law/federal/usc/sections/s179.txt",
+        "quote": "aggregate amount disallowed under subparagraph (A)",
+        "repair": "input: Collect unused amounts separately from new purchases.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "The full placed-in-service cost doubles as the elected amount.",
+        "file": "law/federal/usc/sections/s179.txt",
+        "quote": "specify the items of section 179 property",
+        "repair": "input: Ask for the elected portion and real property election separately.",
+        "weight": "high"
+      },
+      {
+        "kind": "M",
+        "what": "Noncorporate lessors may fail additional eligibility tests.",
+        "file": "law/federal/usc/sections/s179.txt",
+        "quote": "Section not to apply to certain noncorporate lessors",
+        "repair": "condition: Require a qualifying lease or manufacturing exception.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "Shared limits and separate entity and owner limits can reduce the deduction.",
+        "file": "law/federal/usc/sections/s179.txt",
+        "quote": "all component members of a controlled group shall be treated as one taxpayer",
+        "repair": "input: Collect the allocated remaining limit for the taxpayer.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "IndividualIncomeTax",
+    "counts": {
+      "C": 4,
+      "D": 0,
+      "M": 2,
+      "W": 0,
+      "O": 3
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The status selector omits qualifying surviving spouses.",
+        "file": "law/federal/pubs/rp-25-32.txt",
+        "quote": "Married Individuals Filing Joint Returns and Surviving Spouses If Taxable Income Is: The Tax Is: Not over $24,800",
+        "repair": "input: Route qualifying survivors to the joint schedule.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "An exact rate schedule may differ from the required tax table.",
+        "file": "law/federal/usc/sections/s3.txt",
+        "quote": "In lieu of the tax imposed by section 1",
+        "repair": "condition: Check whether the return requires section 3 tables before using the rate calculation.",
+        "weight": "high"
+      }
+    ]
+  },
+  {
+    "id": "StandardDeduction",
+    "counts": {
+      "C": 1,
+      "D": 2,
+      "M": 4,
+      "W": 1,
+      "O": 4
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The status selector omits qualifying surviving spouses.",
+        "file": "law/federal/pubs/rp-25-32.txt",
+        "quote": "Married Individuals Filing Joint Returns and Surviving Spouses $32,200",
+        "repair": "input: Map qualifying survivors to the joint basic amount.",
+        "weight": "medium"
+      },
+      {
+        "kind": "D",
+        "what": "Age and blindness additions are excluded only in the description.",
+        "file": "law/federal/usc/sections/s63.txt",
+        "quote": "attained age 65 before the close",
+        "repair": "condition: Require no additions or collect each qualifying addition.",
+        "weight": "medium"
+      },
+      {
+        "kind": "W",
+        "what": "Separate status receives the basic amount even when the other spouse itemizes.",
+        "file": "law/federal/usc/sections/s63.txt",
+        "quote": "a married individual filing a separate return where either spouse itemizes deductions",
+        "repair": "input: Ask whether either spouse itemizes and suppress the deduction when required.",
+        "weight": "high",
+        "input": "StandardDeduction(3), other spouse itemizes",
+        "ours": "1610000 cents",
+        "right": "0 cents"
+      },
+      {
+        "kind": "M",
+        "what": "Residency and accounting-period changes can bar the deduction.",
+        "file": "law/federal/usc/sections/s63.txt",
+        "quote": "a nonresident alien individual",
+        "repair": "condition: Require eligibility after residence and short-period tests.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "Claimable dependents can receive too much.",
+        "file": "law/federal/pubs/rp-25-32.txt",
+        "quote": "greater of (1) $1,350, or (2) the sum of $450",
+        "repair": "input: Collect dependency status and earned income for the cap.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "QbiDeductionBelowThreshold",
+    "counts": {
+      "C": 7,
+      "D": 2,
+      "M": 4,
+      "W": 0,
+      "O": 6
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The separate real estate trust and publicly traded partnership component is absent.",
+        "file": "law/federal/usc/sections/s199A.txt",
+        "quote": "20 percent of the aggregate amount of the qualified REIT dividends and qualified publicly traded partnership income",
+        "repair": "input: Collect the net eligible component before applying the income cap.",
+        "weight": "medium"
+      },
+      {
+        "kind": "D",
+        "what": "The description assumes a qualifying owner below the threshold.",
+        "file": "law/federal/usc/sections/s199A.txt",
+        "quote": "taxpayer other than a corporation",
+        "repair": "condition: Check owner type and the applicable filing threshold.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "The income prompt only mentions the business deduction.",
+        "file": "law/federal/usc/sections/s199A.txt",
+        "quote": "without regard to section 68 and without regard to any deduction allowable under this section",
+        "repair": "input: Require income before both sections 68 and 199A.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "Taking part does not establish material participation for the minimum.",
+        "file": "law/federal/usc/sections/s199A.txt",
+        "quote": "taxpayer materially participates (within the meaning of section 469(h))",
+        "repair": "input: Ask for the materially participating subtotal separately from total qualified income.",
+        "weight": "high"
+      },
+      {
+        "kind": "M",
+        "what": "Cooperative patrons can require a reduction.",
+        "file": "law/federal/usc/sections/s199A.txt",
+        "quote": "patron of a specified agricultural or horticultural cooperative",
+        "repair": "input: Collect the applicable patron reduction.",
+        "weight": "low"
+      }
+    ]
+  },
+  {
+    "id": "QbiThreshold",
+    "counts": {
+      "C": 3,
+      "D": 0,
+      "M": 0,
+      "W": 0,
+      "O": 8
+    },
+    "open": []
+  },
+  {
+    "id": "AcaAverageEmployees",
+    "counts": {
+      "C": 3,
+      "D": 1,
+      "M": 6,
+      "W": 0,
+      "O": 2
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "Hours worked can omit credited leave or include foreign service and the monthly equivalent is unspecified.",
+        "file": "law/federal/cfr/t26/part54.txt",
+        "quote": "no duties are performed due to vacation, holiday, illness",
+        "repair": "input: Collect qualifying service using the monthly full-time test and capped other hours.",
+        "weight": "high"
+      },
+      {
+        "kind": "D",
+        "what": "Related employers appear only in the proof limits.",
+        "file": "law/federal/usc/sections/s4980H.txt",
+        "quote": "treated as a single employer",
+        "repair": "condition: Require group and predecessor totals.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "Counting everyone can include owners, excluded workers and military or veterans coverage months.",
+        "file": "law/federal/cfr/t26/part54.txt",
+        "quote": "employee under the common-law standard",
+        "repair": "input: Collect eligible employee months after exclusions.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "AcaIsLargeEmployer",
+    "counts": {
+      "C": 3,
+      "D": 1,
+      "M": 7,
+      "W": 2,
+      "O": 0
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "Hours worked can omit credited leave or include foreign service and the monthly equivalent is unspecified.",
+        "file": "law/federal/cfr/t26/part54.txt",
+        "quote": "no duties are performed due to vacation, holiday, illness",
+        "repair": "input: Collect qualifying service using the monthly full-time test and capped other hours.",
+        "weight": "high"
+      },
+      {
+        "kind": "D",
+        "what": "Related employers appear only in the proof limits.",
+        "file": "law/federal/usc/sections/s4980H.txt",
+        "quote": "treated as a single employer",
+        "repair": "condition: Require group and predecessor totals.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "Counting everyone can include owners, excluded workers and military or veterans coverage months.",
+        "file": "law/federal/cfr/t26/part54.txt",
+        "quote": "employee under the common-law standard",
+        "repair": "input: Collect eligible employee months after exclusions.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "A new employer can lack a prior-year workforce.",
+        "file": "law/federal/cfr/t26/part54.txt",
+        "quote": "not in existence on any business day in the prior calendar year",
+        "repair": "input: Ask about prior existence and test reasonable expectations and actual employment.",
+        "weight": "medium"
+      },
+      {
+        "kind": "W",
+        "what": "The annual average alone classifies an employer with a qualifying seasonal spike as large.",
+        "file": "law/federal/cfr/t26/part54.txt",
+        "quote": "after application of the seasonal worker exception described in paragraph (b)(2) of this section Employer V is not considered to employ more than 50 full-time employees",
+        "repair": "input: Check the duration and seasonal composition of the excess workforce.",
+        "weight": "high",
+        "input": "AcaIsLargeEmployer(800,0), 40 year-round plus 80 seasonal full-time workers for four months, 26 CFR 54.4980H-2 Example 3",
+        "ours": "1",
+        "right": "0"
+      }
+    ]
+  },
+  {
+    "id": "AcaPaymentNoCoverage",
+    "counts": {
+      "C": 3,
+      "D": 2,
+      "M": 8,
+      "W": 0,
+      "O": 1
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "A group member receives all 30 disregarded employees and shared workers can be double-counted.",
+        "file": "law/federal/cfr/t26/part54.txt",
+        "quote": "30 allocated ratably among all members",
+        "repair": "input: Collect the member's monthly allocation and assigned workers.",
+        "weight": "medium"
+      },
+      {
+        "kind": "D",
+        "what": "The description assumes large-employer status and a subsidized worker for the month.",
+        "file": "law/federal/usc/sections/s4980H.txt",
+        "quote": "has been certified to the employer under section 1411 of the Patient Protection and Affordable Care Act",
+        "repair": "condition: Require both large-employer membership and a qualifying monthly certification.",
+        "weight": "high"
+      },
+      {
+        "kind": "M",
+        "what": "The plan confuses affordability with an offer and omits dependent, duration, enrollment and five-worker tests.",
+        "file": "law/federal/cfr/t26/part54.txt",
+        "quote": "all but five percent (or, if greater, five) of its full-time employees",
+        "repair": "input: Check effective monthly offers to workers and dependents against the greater permitted omission.",
+        "weight": "high"
+      },
+      {
+        "kind": "M",
+        "what": "Protected periods and first-year relief can reduce the count.",
+        "file": "law/federal/cfr/t26/part54.txt",
+        "quote": "other than employees in a limited non-assessment period for certain employees",
+        "repair": "input: Exclude protected employee months before assessment.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "AcaPaymentInadequateCoverage",
+    "counts": {
+      "C": 5,
+      "D": 2,
+      "M": 9,
+      "W": 0,
+      "O": 3
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The cap assumes one employer with the full 30-worker reduction.",
+        "file": "law/federal/cfr/t26/part54.txt",
+        "quote": "30 allocated ratably among all members",
+        "repair": "input: Collect the member allocation and assigned workers.",
+        "weight": "medium"
+      },
+      {
+        "kind": "D",
+        "what": "The description assumes a large employer offering coverage.",
+        "file": "law/federal/cfr/t26/part54.txt",
+        "quote": "offers to its full-time employees (and their dependents) the opportunity to enroll in minimum essential coverage under an eligible employer-sponsored plan",
+        "repair": "condition: Require large employer membership and covered offers to all but the greater of five employees or five percent, including dependent coverage.",
+        "weight": "high"
+      },
+      {
+        "kind": "M",
+        "what": "A credit alone does not determine liability after minimum value and affordability safe harbors.",
+        "file": "law/federal/cfr/t26/part54.txt",
+        "quote": "satisfied minimum value and met one or more of the affordability safe harbors",
+        "repair": "input: Collect only liable certified workers after offer, affordability and safe harbor tests.",
+        "weight": "high"
+      },
+      {
+        "kind": "M",
+        "what": "The count lacks protection periods, partial-month and dependent offer rules.",
+        "file": "law/federal/cfr/t26/part54.txt",
+        "quote": "other than employees in a limited non-assessment period for certain employees",
+        "repair": "input: Determine assessable worker months after transition and dependent tests.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "LateDepositPenalty",
+    "counts": {
+      "C": 5,
+      "D": 1,
+      "M": 8,
+      "W": 0,
+      "O": 0
+    },
+    "open": [
+      {
+        "kind": "D",
+        "what": "The description excludes the higher rate after notice or demand.",
+        "file": "law/federal/usc/sections/s6656.txt",
+        "quote": "the applicable percentage shall be 15 percent",
+        "repair": "input: Collect notice and demand dates to select the higher rate.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "Multiple debts can change which deposit is late.",
+        "file": "law/federal/usc/sections/s6656.txt",
+        "quote": "shall be applied to the most recent period or periods within the specified tax period",
+        "repair": "input: Collect shortfalls after allocation and any redesignation.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "Reasonable cause, timely cure, return payment and relief can remove the penalty.",
+        "file": "law/federal/usc/sections/s6656.txt",
+        "quote": "reasonable cause and not due to willful neglect",
+        "repair": "condition: Require an unexcused deposit failure after applicable exceptions and relief.",
+        "weight": "high"
+      },
+      {
+        "kind": "M",
+        "what": "An improper direct payment may incur a penalty even without delay.",
+        "file": "law/federal/pubs/p15-2026.txt",
+        "quote": "10% Amounts that should have been deposited",
+        "repair": "input: Ask about payment method.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "SelfEmploymentTax",
+    "counts": {
+      "C": 7,
+      "D": 0,
+      "M": 11,
+      "W": 0,
+      "O": 3
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "Single-business profit may differ from combined covered earnings.",
+        "file": "law/federal/usc/sections/s1402.txt",
+        "quote": "less the deductions allowed by this subtitle which are attributable to such trade or business",
+        "repair": "input: Collect combined individual business shares after exclusions and statutory adjustments.",
+        "weight": "high"
+      },
+      {
+        "kind": "M",
+        "what": "The wage history omits covered railroad compensation.",
+        "file": "law/federal/usc/sections/s1402.txt",
+        "quote": "includes compensation which is subject to the tax imposed by section 3201 or 3211.",
+        "repair": "input: Include compensation taxed under sections 3201 or 3211.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "The owner may be outside domestic coverage.",
+        "file": "law/federal/usc/sections/s1402.txt",
+        "quote": "other than a nonresident alien individual, except as provided by an agreement",
+        "repair": "condition: Require coverage after residence and agreement checks.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "An eligible owner may elect an alternative earnings method.",
+        "file": "law/federal/usc/sections/s1402.txt",
+        "quote": "at his option, be deemed to be 66⅔ percent",
+        "repair": "condition: Require the regular method.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "OwnerTaxableIncome",
+    "counts": {
+      "C": 3,
+      "D": 1,
+      "M": 9,
+      "W": 1,
+      "O": 1
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The status selector omits qualifying survivors.",
+        "file": "law/federal/pubs/rp-25-32.txt",
+        "quote": "Married Individuals Filing Joint Returns and Surviving Spouses $32,200",
+        "repair": "input: Use the joint basic amount for qualifying survivors.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "The starting income does not identify other above-the-line adjustments.",
+        "file": "law/federal/usc/sections/s63.txt",
+        "quote": "adjusted gross income, minus",
+        "repair": "input: Collect adjusted income before the deductible half-tax exactly once.",
+        "weight": "high"
+      },
+      {
+        "kind": "M",
+        "what": "Permitted nonitemizer deductions beyond business income are absent.",
+        "file": "law/federal/usc/sections/s63.txt",
+        "quote": "the deduction provided in section 224",
+        "repair": "input: Collect eligible cash gifts, tips, overtime, vehicle interest and disaster deductions.",
+        "weight": "high"
+      },
+      {
+        "kind": "M",
+        "what": "The temporary senior deduction and its income reduction are absent.",
+        "file": "law/federal/usc/sections/s151.txt",
+        "quote": "$6,000 for each qualified individual",
+        "repair": "input: Collect eligible seniors and modified income.",
+        "weight": "high"
+      },
+      {
+        "kind": "D",
+        "what": "The description assumes the standard deduction.",
+        "file": "law/federal/usc/sections/s63.txt",
+        "quote": "individual who does not elect to itemize",
+        "repair": "condition: Confirm the nonitemized method.",
+        "weight": "medium"
+      },
+      {
+        "kind": "W",
+        "what": "The owner calculation deducts a standard amount even if the other spouse itemizes.",
+        "file": "law/federal/usc/sections/s63.txt",
+        "quote": "a married individual filing a separate return where either spouse itemizes deductions",
+        "repair": "input: Ask whether either spouse itemizes before computing the deduction.",
+        "weight": "high",
+        "input": "OwnerTaxableIncome(5000000,0,0,3), spouse itemizes and owner has no itemized deductions",
+        "ours": "3390000 cents",
+        "right": "5000000 cents"
+      },
+      {
+        "kind": "M",
+        "what": "The owner always receives the ordinary basic amount.",
+        "file": "law/federal/usc/sections/s63.txt",
+        "quote": "a nonresident alien individual",
+        "repair": "input: Collect eligibility, dependency status, earned income, age and blindness.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "QualifiedBusinessIncome",
+    "counts": {
+      "C": 1,
+      "D": 2,
+      "M": 5,
+      "W": 1,
+      "O": 5
+    },
+    "open": [
+      {
+        "kind": "W",
+        "what": "The zero floor loses a fully allowable qualified loss needed for next year's income calculation.",
+        "file": "law/federal/usc/sections/s199A.txt",
+        "quote": "If the net amount of qualified income, gain, deduction, and loss with respect to qualified trades or businesses of the taxpayer for any taxable year is less than zero, such amount shall be treated as a loss from a qualified trade or business in the succeeding taxable year.",
+        "repair": "formula: Preserve signed qualified income for offset or carryforward.",
+        "weight": "medium",
+        "input": "QualifiedBusinessIncome(-100000,0), sole qualifying trade with a fully allowed ordinary domestic loss",
+        "ours": "0 cents",
+        "right": "-100000 cents of qualified income, carried forward as a loss"
+      },
+      {
+        "kind": "D",
+        "what": "The description omits attributable health and retirement deductions and assigns the full half-tax.",
+        "file": "law/federal/cfr/t26/part1.txt",
+        "quote": "on a proportionate basis to the gross income received from the trade or business",
+        "repair": "input: Collect the proportionate business deductions.",
+        "weight": "high"
+      },
+      {
+        "kind": "M",
+        "what": "Business profit need not be recognized qualifying domestic income.",
+        "file": "law/federal/usc/sections/s199A.txt",
+        "quote": "effectively connected with the conduct of a trade or business within the United States",
+        "repair": "condition: Require recognized connected items after the Puerto Rico rule.",
+        "weight": "high"
+      },
+      {
+        "kind": "M",
+        "what": "Tips eligible for deduction and nonbusiness investment items can remain in profit.",
+        "file": "law/federal/usc/sections/s199A.txt",
+        "quote": "any amount with respect to which a deduction is allowable to the taxpayer under section 224(a)",
+        "repair": "input: Collect excluded tips, capital and investment items.",
+        "weight": "high"
+      },
+      {
+        "kind": "D",
+        "what": "The year plan excludes prior losses in prose.",
+        "file": "law/federal/usc/sections/s199A.txt",
+        "quote": "treated as a loss from a qualified trade or business in the succeeding",
+        "repair": "input: Collect qualified loss carryovers before computing the deduction.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "AdditionalMedicareLiability",
+    "counts": {
+      "C": 6,
+      "D": 0,
+      "M": 2,
+      "W": 0,
+      "O": 1
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "Railroad compensation requires a second threshold independent of wages and self-employment income.",
+        "file": "law/federal/pubs/f8959-2026.txt",
+        "quote": "Additional Medicare Tax on RRTA compensation",
+        "repair": "input: Collect railroad compensation separately.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "NetInvestmentIncomeTax",
+    "counts": {
+      "C": 10,
+      "D": 0,
+      "M": 2,
+      "W": 0,
+      "O": 0
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "Nonresident aliens are generally excluded.",
+        "file": "law/federal/usc/sections/s1411.txt",
+        "quote": "This section shall not apply to— (1) a nonresident alien",
+        "repair": "condition: Confirm residency eligibility.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "The active-business exclusion in the description overlooks trading businesses.",
+        "file": "law/federal/usc/sections/s1411.txt",
+        "quote": "a trade or business of trading in financial instruments or commodities",
+        "repair": "condition: Require net investment income to include covered trading activity.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "IndividualIncomeTaxWithGains",
+    "counts": {
+      "C": 6,
+      "D": 0,
+      "M": 2,
+      "W": 0,
+      "O": 3
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The status menu lacks the survivor schedule.",
+        "file": "law/federal/pubs/rp-25-32.txt",
+        "quote": "Married Individuals Filing Joint Returns and $98,900 $613,700 Surviving Spouse",
+        "repair": "input: Map qualifying surviving spouses to joint ceilings.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "The gain explanation omits investment income elections.",
+        "file": "law/federal/usc/sections/s1.txt",
+        "quote": "Net capital gain taken into account as investment income",
+        "repair": "input: Exclude elected gain from the preferential amount.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "IndividualAlternativeMinimumTax",
+    "counts": {
+      "C": 9,
+      "D": 1,
+      "M": 2,
+      "W": 0,
+      "O": 2
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The status menu lacks the survivor exemption and phaseout.",
+        "file": "law/federal/pubs/rp-25-32.txt",
+        "quote": "Joint Returns or Surviving Spouses $140,200",
+        "repair": "input: Route qualifying survivors to joint amounts.",
+        "weight": "medium"
+      },
+      {
+        "kind": "D",
+        "what": "The gain restriction appears only in prose.",
+        "file": "law/federal/usc/sections/s55.txt",
+        "quote": "Maximum rate of tax on net capital gain",
+        "repair": "condition: Require no preferential gain or apply the gain cap.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "QbiDeduction",
+    "counts": {
+      "C": 11,
+      "D": 6,
+      "M": 3,
+      "W": 0,
+      "O": 4
+    },
+    "open": [
+      {
+        "kind": "D",
+        "what": "The single-business description leaves out other businesses, prior losses, investment components and cooperatives.",
+        "file": "law/federal/usc/sections/s199A.txt",
+        "quote": "20 percent of the aggregate amount of the qualified REIT dividends and qualified publicly traded partnership income",
+        "repair": "condition: Require one eligible business after aggregation with no separate components, loss adjustments or patron reductions.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "Taxable income may still include the section 68 adjustment.",
+        "file": "law/federal/usc/sections/s199A.txt",
+        "quote": "without regard to section 68 and without regard to any deduction allowable under this section",
+        "repair": "input: Ask for income before both statutory adjustments.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "The plan passes profit without removing deductible tips.",
+        "file": "law/federal/usc/sections/s199A.txt",
+        "quote": "any amount with respect to which a deduction is allowable to the taxpayer under section 224(a)",
+        "repair": "input: Remove eligible tips before calculating qualified income.",
+        "weight": "high"
+      },
+      {
+        "kind": "D",
+        "what": "The plan assumes participation and always sets the active flag.",
+        "file": "law/federal/usc/sections/s199A.txt",
+        "quote": "taxpayer materially participates (within the meaning of section 469(h))",
+        "repair": "input: Ask the owner about material participation.",
+        "weight": "high"
+      },
+      {
+        "kind": "M",
+        "what": "The plan passes payroll totals without testing allocability and timely reporting.",
+        "file": "law/federal/usc/sections/s199A.txt",
+        "quote": "filed with the Social Security Administration on or before the 60th day",
+        "repair": "input: Collect eligible timely reported wages.",
+        "weight": "high"
+      },
+      {
+        "kind": "D",
+        "what": "The plan sets property to zero and explains the omission only in prose.",
+        "file": "law/federal/usc/sections/s199A.txt",
+        "quote": "held by, and available for use in, the qualified trade or business at the close",
+        "repair": "input: Collect the owner's share of eligible property basis.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "BuiltInGainTaxed",
+    "counts": {
+      "C": 6,
+      "D": 2,
+      "M": 4,
+      "W": 0,
+      "O": 0
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The taxable income prompt omits special deduction adjustments.",
+        "file": "law/federal/usc/sections/s1375.txt",
+        "quote": "without regard to the deductions allowed by part VIII of subchapter B (other than the deduction allowed by section 248, relating to organization expenditures)",
+        "repair": "input: Collect the modified corporate taxable income limit.",
+        "weight": "medium"
+      },
+      {
+        "kind": "D",
+        "what": "The recognition window appears only in the description.",
+        "file": "law/federal/usc/sections/s1374.txt",
+        "quote": "5-year period beginning with the 1st day",
+        "repair": "condition: Require an eligible S corporation year in the five-year window.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "Predecessors, carryover-basis acquisitions and installment sales can change the applicable period.",
+        "file": "law/federal/usc/sections/s1374.txt",
+        "quote": "an S corporation and any predecessor corporation shall be treated as 1 corporation",
+        "repair": "condition: Identify the applicable asset pool and recognition year.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "BuiltInGainCarriedForward",
+    "counts": {
+      "C": 3,
+      "D": 0,
+      "M": 7,
+      "W": 2,
+      "O": 4
+    },
+    "open": [
+      {
+        "kind": "W",
+        "what": "The rule follows the two amounts in section 1374(d)(2)(B) even when a lower remaining gain makes the regulation's income-limit condition fail.",
+        "file": "law/federal/cfr/t26/part1.txt",
+        "quote": "If an S corporation's net recognized built-in gain for any taxable year is equal to its taxable income limitation, the amount by which its pre-limitation amount exceeds its taxable income limitation is a recognized built-in gain carryover",
+        "repair": "formula: Test recognized gain against the income limit before carrying excess forward.",
+        "weight": "medium",
+        "input": "BuiltInGainCarriedForward(1000000,700000), remaining unrealized gain 500000 cents, within recognition period",
+        "ours": "300000 cents",
+        "right": "0 cents under 26 CFR 1.1374-2(c)"
+      },
+      {
+        "kind": "M",
+        "what": "A scalar carryover loses individual item character.",
+        "file": "law/federal/cfr/t26/part1.txt",
+        "quote": "that portion of each item of income, gain, loss, and deduction",
+        "repair": "input: Track each item's unrecognized portion.",
+        "weight": "low"
+      },
+      {
+        "kind": "M",
+        "what": "The taxable income prompt omits special deduction adjustments.",
+        "file": "law/federal/usc/sections/s1375.txt",
+        "quote": "without regard to the deductions allowed by part VIII of subchapter B (other than the deduction allowed by section 248, relating to organization expenditures)",
+        "repair": "input: Collect the modified corporate taxable income limit.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "The rule does not check the recognition period for the applicable conversion, acquisition or sale.",
+        "file": "law/federal/usc/sections/s1374.txt",
+        "quote": "taxable year beginning in the recognition period",
+        "repair": "condition: Require an eligible asset pool and recognition year.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "BuiltInGainsTax",
+    "counts": {
+      "C": 9,
+      "D": 2,
+      "M": 6,
+      "W": 0,
+      "O": 1
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The taxable income prompt omits special deduction adjustments.",
+        "file": "law/federal/usc/sections/s1375.txt",
+        "quote": "without regard to the deductions allowed by part VIII of subchapter B (other than the deduction allowed by section 248, relating to organization expenditures)",
+        "repair": "input: Collect the modified corporate taxable income limit.",
+        "weight": "medium"
+      },
+      {
+        "kind": "D",
+        "what": "The recognition period is left to the caller.",
+        "file": "law/federal/usc/sections/s1374.txt",
+        "quote": "taxable year beginning in the recognition period",
+        "repair": "condition: Require a qualifying S corporation year in the five-year window.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "Predecessors, carryover-basis acquisitions and installments can change the applicable period.",
+        "file": "law/federal/usc/sections/s1374.txt",
+        "quote": "an S corporation and any predecessor corporation shall be treated as 1 corporation",
+        "repair": "condition: Identify the applicable asset pool and recognition year.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "The loss field names only operating losses and does not ask for the allowable amount after corporate restrictions.",
+        "file": "law/federal/usc/sections/s1374.txt",
+        "quote": "capital loss carryforward arising in a taxable year",
+        "repair": "input: Collect usable C-year operating and capital losses separately.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "ExcessNetPassiveIncome",
+    "counts": {
+      "C": 3,
+      "D": 0,
+      "M": 6,
+      "W": 0,
+      "O": 2
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The prompts omit statutory exclusions from connected deductions and taxable income.",
+        "file": "law/federal/usc/sections/s1375.txt",
+        "quote": "directly connected with the production of such income (other than deductions allowable under section 172 and part VIII of subchapter B).",
+        "repair": "input: Require modified passive and taxable income bases.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "Gross proceeds and excluded passive items can distort the fraction.",
+        "file": "law/federal/usc/sections/s1362.txt",
+        "quote": "only to the extent of the gains therefrom",
+        "repair": "input: Collect statutory receipts and passive income after gain, rent, interest and dividend adjustments.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "ExcessPassiveIncomeTax",
+    "counts": {
+      "C": 6,
+      "D": 0,
+      "M": 7,
+      "W": 0,
+      "O": 1
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The prompts omit statutory exclusions from connected deductions and taxable income.",
+        "file": "law/federal/usc/sections/s1375.txt",
+        "quote": "directly connected with the production of such income (other than deductions allowable under section 172 and part VIII of subchapter B).",
+        "repair": "input: Require modified passive and taxable income bases.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "Gross proceeds and excluded passive items can distort the fraction.",
+        "file": "law/federal/usc/sections/s1362.txt",
+        "quote": "only to the extent of the gains therefrom",
+        "repair": "input: Collect statutory receipts and passive income after gain, rent, interest and dividend adjustments.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "A corrective distribution can support an IRS waiver.",
+        "file": "law/federal/usc/sections/s1375.txt",
+        "quote": "the Secretary may waive the tax imposed by subsection (a) for such taxable year.",
+        "repair": "condition: Require that no waiver was granted.",
+        "weight": "low"
+      }
+    ]
+  },
+  {
+    "id": "MeetsCorporateAmtIncomeTest",
+    "counts": {
+      "C": 3,
+      "D": 1,
+      "M": 4,
+      "W": 0,
+      "O": 4
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The income test needs group adjustments without the loss deduction and the domestic subgroup can differ from the corporation alone.",
+        "file": "law/federal/usc/sections/s59.txt",
+        "quote": "determined without regard to section 56A(d)",
+        "repair": "input: Collect statutory group and domestic test totals before the loss deduction.",
+        "weight": "low"
+      },
+      {
+        "kind": "D",
+        "what": "Short years are excluded only in a proof comment.",
+        "file": "law/federal/usc/sections/s59.txt",
+        "quote": "dividing the result by the number of months",
+        "repair": "condition: Require annualized test years.",
+        "weight": "low"
+      },
+      {
+        "kind": "M",
+        "what": "Younger corporations and predecessors can require a shorter averaging period.",
+        "file": "law/federal/usc/sections/s59.txt",
+        "quote": "period during which such corporation was in existence",
+        "repair": "input: Collect years in existence including predecessors.",
+        "weight": "low"
+      }
+    ]
+  },
+  {
+    "id": "CorporateAlternativeMinimumTax",
+    "counts": {
+      "C": 6,
+      "D": 2,
+      "M": 3,
+      "W": 0,
+      "O": 4
+    },
+    "open": [
+      {
+        "kind": "D",
+        "what": "The description presumes an applicable corporation.",
+        "file": "law/federal/usc/sections/s55.txt",
+        "quote": "In the case of any corporation which is not an applicable corporation, the tentative minimum tax for the taxable year shall be zero.",
+        "repair": "condition: Require a positive applicable-corporation determination.",
+        "weight": "low"
+      },
+      {
+        "kind": "M",
+        "what": "The rule lacks entity exclusions and prior qualification or release history.",
+        "file": "law/federal/usc/sections/s59.txt",
+        "quote": "other than an S corporation, a regulated investment company, or a real estate investment trust",
+        "repair": "condition: Check entity type, prior qualifying year and any release or requalification.",
+        "weight": "low"
+      }
+    ]
+  }
+]
