@@ -164,7 +164,7 @@ func New(f Facts) (*Company, error) {
 	}
 	// The dates come from the calendar of package tax. The amounts in this question only say which taxes the company has.
 	y, err := tax.ComputeYear(tax.YearInput{Entity: tax.CCorporation, Payroll: []tax.PayrollYearInput{{Employees: 1, AnnualWages: 12_00, Frequency: tax.Monthly,
-		ReemploymentRate: f.ReemploymentRate}}, TaxableGoods: 1_00, RealProperty: 1_00, Area: f.Area})
+		ReemploymentRate: f.ReemploymentRate}}, TaxableGoods: 1_00, RealProperty: 1_00, Area: tax.Areas()[f.Area]})
 	if err != nil {
 		return nil, err
 	}
@@ -173,7 +173,7 @@ func New(f Facts) (*Company, error) {
 	c.Month = -1 // the opening entries belong to the time before October
 	asked := c.ordersTax(-1, f.Sales[0])
 	september := asked.Money()
-	invoiced, err := tax.Sum(f.Sales[0], september)
+	invoiced, err := add(f.Sales[0], september)
 	if err != nil {
 		return nil, err
 	}

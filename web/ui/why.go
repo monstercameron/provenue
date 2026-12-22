@@ -121,8 +121,8 @@ func howComputed(l tax.Line, s whyState) h.Node {
 	r := s.why.Rule
 	items := []h.Item{stack, h.P(para, h.T("The rule “"+r.Title+"” computes "+ruleDoc(r)))}
 	if len(l.Args) == 0 {
-		items = append(items, h.P(para, h.T("This line is a sum over the year. The rule was applied to each period, and the results were added.")),
-			h.Dl(ledger, ledgerItem("Yearly amount it was computed on", formatArg(firstUnit(r), nil, l.Base), false), ledgerItem("Sum of the results", l.Amount.String(), true)))
+		items = append(items, h.P(para, h.T("This line adds up all employees. The rule gives the amount for one employee and one year; the result was multiplied by the number of people in each group, and the groups were added.")),
+			h.Dl(ledger, ledgerItem("Yearly amount it was computed on", tax.Money(l.Base).String(), false), ledgerItem("Sum of the results", l.Amount.String(), true)))
 	} else {
 		items = append(items, argsNode(r, l.Args, s.again))
 		if s.repeated && s.again.Value != int64(l.Amount) {
@@ -133,13 +133,6 @@ func howComputed(l tax.Line, s whyState) h.Node {
 		items = append(items, h.P(para, h.T(l.Note)))
 	}
 	return h.Div(items...)
-}
-
-func firstUnit(r api.Rule) string {
-	if len(r.Inputs) == 0 {
-		return "cents"
-	}
-	return r.Inputs[0].Unit
 }
 
 // argsNode shows what went into a rule and what came out.
@@ -186,7 +179,7 @@ func reasons(ctx context.Context, e api.ExplainResponse) h.Node {
 		section("What the law says", lawNode(ctx, e.Rule.Law, e.Why.Constants)),
 		section("What is proved", theoremsNode(e.Why.Theorems)),
 		section("What the proof does not cover", h.Ul(bullets,
-			h.Li(h.T("Whether this tax applies to you. You, or this portal, chose the rule; the proof starts after that choice.")),
+			h.Li(h.T("Whether this tax applies to you. The proof program also checked how the portal chooses the rules, but the portal relies on your answers. If you open a rule yourself, the choice is yours.")),
 			h.Li(h.T("Whether a court or a tax office reads the law the same way. The proof shows that the program does what the written rule says. People translated the law into that rule.")),
 			h.Li(h.T("The tools that must be trusted: the Lean proof checker, the program that prints Go code from the proved rule, the Go compiler, and the web pages around the kernel.")))))...)
 }

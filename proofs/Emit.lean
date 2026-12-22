@@ -1,14 +1,11 @@
 import TaxKernel
+import TaxKernel.Business.Print
 /-!
 `lake exe emit OUT` writes the Go kernel, the round-trip file and test vectors from the proved library.
 -/
-open TaxKernel
+open TaxKernel TaxKernel.Business
 
 def header := "// Code generated from the Lean proofs by `make generate`. DO NOT EDIT.\n\npackage kernel\n\n"
-
-def goStr (s : String) : String :=
-  "\"" ++ String.join (s.toList.map fun c =>
-    if c = '"' then "\\\"" else if c = '\\' then "\\\\" else if c = '\n' then "\\n" else c.toString) ++ "\""
 
 def ok (name : String) (p : P String) : IO String := match p with
   | .ok s => pure s
@@ -74,6 +71,26 @@ def points (r : Rule) (n : Nat) : List (List Int) := Id.run do
     out := pt :: out
   return out.eraseDups
 
+/-- Input for one plan: mostly values of everyday size, sometimes the ends of a range. `seed` steps through a fixed sequence, so every run writes the same file. -/
+def planValue (i : Input) : StateM Nat Int := do
+  let next : StateM Nat Nat := do
+    set (((← get) * 6364136223846793005 + 1442695040888963407) % 18446744073709551616)
+    pure ((← get) / 4294967296)
+  let x ← next
+  let y ← next
+  let ends := [i.lo, min (i.lo + 1) i.hi, max (i.hi - 1) i.lo, i.hi]
+  if x % 16 = 0 then pure (ends[(x / 16) % 4]?.getD i.lo)
+  else if x % 16 < 4 ∧ i.hi > 100 then pure (max i.lo (min i.hi 0))
+  else pure (i.lo + (y : Int) % (min (i.hi - i.lo + 1) (10 ^ (3 + (x / 16) % 7))))
+def planPoint (p : Plan) : StateM Nat (List Int × List (List Int)) := do
+  let ρ ← p.inputs.mapM planValue
+  if p.rows = "" then return (ρ, [])
+  let n ← modifyGet fun s => ((s / 65536) % 4, s)
+  let rows ← (List.replicate n ()).mapM fun _ => p.rowInputs.mapM planValue
+  return (ρ, rows)
+
+def words (l : List Int) : String := " ".intercalate (l.map toString)
+
 def main (args : List String) : IO Unit := do
   let out := args.headD "../kernel"
   IO.FS.createDirAll s!"{out}/testdata"
@@ -96,4 +113,22 @@ def main (args : List String) : IO Unit := do
     for pt in points r 400 do
       h.putStrLn s!"{r.fn} {" ".intercalate (pt.map toString)} = {r.run pt}"
       n := n + 1
+  let mut plans := header
+  for p in Plans do plans := plans ++ (← ok p.name p.go) ++ "\n" ++ p.goTable ++ "\n"
+  IO.FS.writeFile s!"{out}/plan_gen.go" plans
+  IO.FS.writeFile s!"{out}/places_gen.go" (header ++ goPlaces)
+  IO.FS.writeFile s!"{out}/testdata/plans.sexp" (String.join (Plans.map Plan.sexpLines))
+  IO.FS.writeFile s!"{out}/testdata/places.txt" placeLines
+  let h ← IO.FS.Handle.mk s!"{out}/testdata/plan_vectors.txt" .write
+  for p in Plans do
+    let mut seed : Nat := 88172645463325252
+    let mut accepted := 0
+    for _ in [0:400] do
+      let ((ρ, rows), s) := (planPoint p).run seed
+      seed := s
+      let result ← match p.run ρ rows with
+        | some out => do accepted := accepted + 1; pure (words out)
+        | none => pure "refused"
+      h.putStrLn ("|".intercalate [p.name, words ρ, ";".intercalate (rows.map words), result])
+    IO.println s!"plan {p.name}: {p.steps.length} steps, 400 vectors, {accepted} accepted"
   IO.println s!"{Rules.length} rules, {Params.length} constants, {n} vectors"

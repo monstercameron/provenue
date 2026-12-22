@@ -32,4 +32,4 @@ result["audit"] = json.loads(a.stdout) if a.returncode == 0 else a.stderr
 shutil.rmtree(work)
 f = result["score"].get("functions", {})
 print(n, run["arm"], run["task"], run["model"], "| check passed:", result["check"]["passed"], "| rebuild:", result.get("rebuild", {}).get("ok"), "| wrong:", [k for k, v in f.items() if v["wrong"]] if f else result["score"],
-      "|", {k: result["audit"][k] for k in ("minutes", "tokens", "outside", "look")} if isinstance(result["audit"], dict) else result["audit"])
+      "|", {k: result["audit"][k] for k in ("minutes", "tokens", "outside")} | {"look": [x[0] if run["task"] == "act" else x for x in result["audit"]["look"]]} if isinstance(result["audit"], dict) else result["audit"])  # commands of act runs may quote the act

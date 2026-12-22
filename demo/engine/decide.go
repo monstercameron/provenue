@@ -2,8 +2,6 @@ package engine
 
 import (
 	"fmt"
-
-	"github.com/monstercameron/provenue/tax"
 )
 
 // play runs the company to a month with no further decisions: payroll is run, open jobs are left, and an open property tax bill waits. It is used on
@@ -259,7 +257,7 @@ func (c *Company) ConsiderJob(wanted Money) (Quote, error) {
 	perPiece := d.ask(fmt.Sprintf("One piece of the job at %s, sold as a single item. The job has %d", q.Piece, job.Pieces), "salesTaxHere_correct", "MiamiDadeSalesTax", int64(q.Piece), 1)
 	q.perPiece = perPiece
 	q.SalesTax = perPiece.Money() * Money(job.Pieces)
-	total, err := tax.Sum(q.Net, q.SalesTax)
+	total, err := add(q.Net, q.SalesTax)
 	if err != nil {
 		return q, err
 	}

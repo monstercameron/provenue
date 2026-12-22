@@ -30,12 +30,20 @@ inductive Expr where
   /-- `if a = b then t else e` -/
   | ifEq (a b t e : Expr)
   | letE (name : String) (v body : Expr)
+  /-- `sum of body for i = 0, 1, ..., count - 1`. The index is one more value in scope, after all others; `name` is what the Go code calls it. A negative count
+      gives zero. This is the only loop of the language: its length is bounded by the interval of `count`. -/
+  | sum (name : String) (count body : Expr)
   /-- Call of another rule. The callee's body is carried along so its meaning is unambiguous; `Expr.callsOk`
       checks that the body really is the library rule of that name. -/
   | call (fn : String) (body : Expr) (args : List Expr)
   deriving Repr, Inhabited
 
 abbrev Env := List Int
+
+/-- `f 0 + f 1 + ... + f (n-1)`. -/
+def sumTo (f : Nat → Int) : Nat → Int
+  | 0 => 0
+  | n + 1 => sumTo f n + f n
 
 mutual
 /-- Exact meaning. Division is floor division for a positive divisor. -/
@@ -52,6 +60,7 @@ def eval (ρ : Env) : Expr → Int
   | .ifLe a b t e => if eval ρ a ≤ eval ρ b then eval ρ t else eval ρ e
   | .ifEq a b t e => if eval ρ a = eval ρ b then eval ρ t else eval ρ e
   | .letE _ v b => eval (ρ ++ [eval ρ v]) b
+  | .sum _ n b => sumTo (fun i => eval (ρ ++ [(i : Int)]) b) (eval ρ n).toNat
   | .call _ body args => eval (evalArgs ρ args) body
 def evalArgs (ρ : Env) : List Expr → Env
   | [] => []
@@ -67,7 +76,7 @@ def same : Expr → Expr → Bool
   | .add a b, .add c d | .sub a b, .sub c d | .mul a b, .mul c d | .div a b, .div c d
   | .min a b, .min c d | .max a b, .max c d => same a c && same b d
   | .ifLe a b t e, .ifLe a' b' t' e' | .ifEq a b t e, .ifEq a' b' t' e' => same a a' && same b b' && same t t' && same e e'
-  | .letE n v b, .letE m w c => decide (n = m) && same v w && same b c
+  | .letE n v b, .letE m w c | .sum n v b, .sum m w c => decide (n = m) && same v w && same b c
   | .call f b as, .call g c bs => decide (f = g) && same b c && sameL as bs
   | _, _ => false
 def sameL : List Expr → List Expr → Bool
@@ -87,7 +96,7 @@ theorem same_eq (a b : Expr) (h : same a b = true) : a = b := by
   | .ifLe a b t e, .ifLe a' b' t' e' | .ifEq a b t e, .ifEq a' b' t' e' =>
     simp only [same, Bool.and_eq_true] at h
     rw [same_eq _ _ h.1.1.1, same_eq _ _ h.1.1.2, same_eq _ _ h.1.2, same_eq _ _ h.2]
-  | .letE n v b, .letE m w c =>
+  | .letE n v b, .letE m w c | .sum n v b, .sum m w c =>
     simp only [same, Bool.and_eq_true, decide_eq_true_eq] at h
     rw [h.1.1, same_eq _ _ h.1.2, same_eq _ _ h.2]
   | .call f b as, .call g c bs =>
@@ -113,6 +122,11 @@ def maxI64 : Int := 9223372036854775807
 theorem wrap_id {z : Int} (h1 : minI64 ≤ z) (h2 : z ≤ maxI64) : wrap z = z := by
   unfold wrap; unfold minI64 at h1; unfold maxI64 at h2; omega
 
+/-- The loop `for i := range n { total += f(i) }`: every addition wraps, and a panic in the body is a panic of the loop. -/
+def sumGo (f : Nat → Option Int) : Nat → Option Int
+  | 0 => some 0
+  | n + 1 => do return wrap ((← sumGo f n) + (← f n))
+
 mutual
 /-- Meaning as Go code. `none` is a run-time panic (division by zero). -/
 def evalGo (ρ : Env) : Expr → Option Int
@@ -137,6 +151,9 @@ def evalGo (ρ : Env) : Expr → Option Int
       let y ← evalGo ρ b
       if x = y then evalGo ρ t else evalGo ρ e
   | .letE _ v b => do evalGo (ρ ++ [← evalGo ρ v]) b
+  | .sum _ n b => do
+      let k ← evalGo ρ n
+      sumGo (fun i => evalGo (ρ ++ [(i : Int)]) b) k.toNat
   | .call _ body args => do evalGo (← evalGoArgs ρ args) body
 def evalGoArgs (ρ : Env) : List Expr → Option Env
   | [] => some []
@@ -187,6 +204,10 @@ def range (Γ : List Ival) : Expr → Option Ival
       let x ← range Γ t; let y ← range Γ e
       some (hull x y)
   | .letE _ v b => do let x ← range Γ v; range (Γ ++ [x]) b
+  | .sum _ n b => do
+      let x ← range Γ n
+      let y ← range (Γ ++ [⟨0, x.hi - 1⟩]) b
+      if 0 ≤ x.lo ∧ x.hi ≤ maxI64 then fit (min 0 (x.hi * y.lo)) (max 0 (x.hi * y.hi)) else none
   | .call _ body args => do let xs ← rangeArgs Γ args; range xs body
 def rangeArgs (Γ : List Ival) : List Expr → Option (List Ival)
   | [] => some []

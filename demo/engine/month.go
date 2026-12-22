@@ -260,7 +260,7 @@ func (c *Company) FinishMonth() error {
 // invoice books a sale of some pieces with the same sales tax each. The customer pays next month.
 func (c *Company) invoice(what string, net Money, perPiece Ask, pieces int64) {
 	salesTax := perPiece.Money() * Money(pieces)
-	total, err := tax.Sum(net, salesTax)
+	total, err := add(net, salesTax)
 	c.check(err)
 	c.post("Invoiced: "+what, Posting{Receivables, total}, Posting{Sales, -net}, Posting{SalesTaxOwed, -salesTax}, Posting{Reserve, salesTax}, Posting{Bank, -salesTax})
 	c.remember(c.salesDue(c.Month).because(perPiece), salesTax)

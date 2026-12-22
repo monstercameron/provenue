@@ -2,6 +2,7 @@ package engine
 
 import (
 	"fmt"
+	"math"
 
 	"github.com/monstercameron/provenue/tax"
 )
@@ -68,7 +69,7 @@ func (l *Ledger) post(month int, text string, ps ...Posting) error {
 			kept = append(kept, p)
 		}
 	}
-	sum, err := tax.Sum(amounts...)
+	sum, err := add(amounts...)
 	if err != nil {
 		return err
 	}
@@ -83,4 +84,17 @@ func (l *Ledger) post(month int, text string, ps ...Posting) error {
 	}
 	l.Entries = append(l.Entries, Entry{Month: month, Text: text, Postings: kept})
 	return nil
+}
+
+// add adds amounts of the company's books and reports overflow instead of wrapping around. It must not be used to make the tax of a period out of
+// the estimates of its parts; tax.AddPeriods refuses that.
+func add(ms ...Money) (Money, error) {
+	var t Money
+	for _, m := range ms {
+		if (m > 0 && t > math.MaxInt64-m) || (m < 0 && t < math.MinInt64-m) {
+			return 0, tax.ErrOverflow
+		}
+		t += m
+	}
+	return t, nil
 }

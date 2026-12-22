@@ -689,3 +689,19 @@ Cost for callers: `FloridaCorporateInstallment` got a third input. The demo call
 ### 066 · 2026-12-22 12:13:39 · PROBLEM · The temporary disk of the machine reached its quota during the first experiment runs
 
 At 12:11 a Go build of the lead failed with `disk quota exceeded` on `/tmp`. The four running participants work on the same disk. Their logs contain no such message up to 12:12, so they were not hit. The lead deleted its own old experiment copies and the not yet started run directories (they are made again from the frozen packages before each start), and moved its own builds to another disk. Every run's log is searched for this error before it is scored; a run that was hit counts as a machine fault and is replaced, as the design says.
+
+### 067 · 2026-12-22 12:18:34 · RESULT · The decisions of the business layer are proved; the move found a wrong rounding of the employer's payroll taxes
+
+Merged from one agent, 11:24 to 12:12. Which tax applies, for which period, for which place, and what a total adds up are now data in Lean (`proofs/TaxKernel/Business`, about 2,650 lines) and are printed into `kernel/plan_gen.go` and `places_gen.go`. 42 new headline theorems. After the merge: 380 rules, 458 headline theorems, 1,807 constants with quotes, 62 conditions, axioms only the standard three.
+
+**Bugs found in the old Go layer:**
+1. The employer's share of Social Security and Medicare was rounded for each paycheck and multiplied by the headcount. The Instructions for Form 941 tax the wages of all employees for the quarter. Café example: $23,807.94 became $23,808.00 and $5,567.90 became $5,568.00. 1,000 employees at $5,000.90 a week: Medicare $72,280.00 became $72,513.07.
+2. A request without `area` was read as row 0, the City of Miami.
+3. A hotel room or meal without a place was taxed as "elsewhere in the county" (13% instead of 14% for a room in Miami Beach).
+4. Groups of one employer could have different Florida unemployment rates.
+
+The outside comparison had not shown the first: it compares single paychecks. What found it was the need to write a period and a source for every tax, not a proof that failed. The agent suspected it from the lead's order, so it is not a blind finding.
+
+Merge problems: the demo called two things that changed (`YearInput.Area` is a label now; `tax.Sum` is gone, because it allowed adding up estimates). The compiler found both.
+
+Still ordinary code: the calendar of due dates (75 lines), the mapping of request names, the demo. 301 of 380 rules have neither an outside result nor a second specification.

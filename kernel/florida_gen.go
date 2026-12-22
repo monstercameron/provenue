@@ -3950,3 +3950,85 @@ func FloridaStorageTankFee(newTanks, replacedTanks, renewedTanks, lateTanks int6
 func floridaStorageTankFee(newTanks, replacedTanks, renewedTanks, lateTanks int64) int64 {
 	return newTanks*flTankRegistrationFee + replacedTanks*flTankReplacementFee + renewedTanks*flTankRenewalFee + lateTanks*flTankLateFee
 }
+
+// QuarterReemploymentWages computes the part of one quarter's pay that is still below the $7,000 a
+// year on which Florida reemployment tax is due. This is the employee's share of line 4 of Form RT-6.
+//
+// Law: s. 443.1217(2)(b)2., Fla. Stat. (2026); Form RT-6, line 4
+//
+// Arguments:
+//   - annualWages: One employee's pay for the year (cents)
+//   - periods: Pay periods in the year (26 = every two weeks) (whole number)
+//   - quarter: Quarter of the year (0 January to March, 1 April to June, 2 July to September, 3 October to December)
+func QuarterReemploymentWages(annualWages, periods, quarter int64) (int64, error) {
+	if annualWages < 0 || annualWages > 10_000_000_000 {
+		return 0, &RangeError{"QuarterReemploymentWages", "annualWages", annualWages, 0, 10_000_000_000}
+	}
+	if periods < 1 || periods > 366 {
+		return 0, &RangeError{"QuarterReemploymentWages", "periods", periods, 1, 366}
+	}
+	if quarter < 0 || quarter > 3 {
+		return 0, &RangeError{"QuarterReemploymentWages", "quarter", quarter, 0, 3}
+	}
+	return quarterReemploymentWages(annualWages, periods, quarter), nil
+}
+
+func quarterReemploymentWages(annualWages, periods, quarter int64) int64 {
+	return max(0, min(flReemploymentWageBase, paidBefore(annualWages, periods, paydaysBefore(periods, quarter+1)))-min(flReemploymentWageBase, paidBefore(annualWages, periods, paydaysBefore(periods, quarter))))
+}
+
+// FloridaReemploymentTaxQuarter computes the employer's assigned rate on the taxable wages of all
+// employees for one quarter, rounded once.
+//
+// Law: s. 443.131(1)-(3), Fla. Stat. (2026); Form RT-6, line 5
+//
+// Arguments:
+//   - taxableWages: Wages of all employees in the quarter that are below $7,000 a year each (cents)
+//   - rate: Assigned tax rate per 100,000: 2700 (2.7%) for a new employer, otherwise from the yearly rate notice (0.1% to 5.4%, or 6.4% with a short-time compensation plan) (per 100,000: 1% is 1000)
+func FloridaReemploymentTaxQuarter(taxableWages, rate int64) (int64, error) {
+	if taxableWages < 0 || taxableWages > 1_000_000_000_000_000 {
+		return 0, &RangeError{"FloridaReemploymentTaxQuarter", "taxableWages", taxableWages, 0, 1_000_000_000_000_000}
+	}
+	if rate < 0 || rate > 6_400 {
+		return 0, &RangeError{"FloridaReemploymentTaxQuarter", "rate", rate, 0, 6_400}
+	}
+	return floridaReemploymentTaxQuarter(taxableWages, rate), nil
+}
+
+func floridaReemploymentTaxQuarter(taxableWages, rate int64) int64 {
+	return halfUp(taxableWages*rate, rateScale)
+}
+
+// FloridaReemploymentTaxYear computes the four quarterly Florida reemployment taxes of a year added
+// up. Each return is rounded once, on the taxable wages of all employees.
+//
+// Law: s. 443.131(1)-(3), Fla. Stat. (2026); Form RT-6, line 5
+//
+// Arguments:
+//   - quarter1: Taxable wages of all employees, January to March (cents)
+//   - quarter2: Taxable wages of all employees, April to June (cents)
+//   - quarter3: Taxable wages of all employees, July to September (cents)
+//   - quarter4: Taxable wages of all employees, October to December (cents)
+//   - rate: Assigned tax rate per 100,000: 2700 (2.7%) for a new employer, otherwise from the yearly rate notice (0.1% to 5.4%, or 6.4% with a short-time compensation plan) (per 100,000: 1% is 1000)
+func FloridaReemploymentTaxYear(quarter1, quarter2, quarter3, quarter4, rate int64) (int64, error) {
+	if quarter1 < 0 || quarter1 > 1_000_000_000_000_000 {
+		return 0, &RangeError{"FloridaReemploymentTaxYear", "quarter1", quarter1, 0, 1_000_000_000_000_000}
+	}
+	if quarter2 < 0 || quarter2 > 1_000_000_000_000_000 {
+		return 0, &RangeError{"FloridaReemploymentTaxYear", "quarter2", quarter2, 0, 1_000_000_000_000_000}
+	}
+	if quarter3 < 0 || quarter3 > 1_000_000_000_000_000 {
+		return 0, &RangeError{"FloridaReemploymentTaxYear", "quarter3", quarter3, 0, 1_000_000_000_000_000}
+	}
+	if quarter4 < 0 || quarter4 > 1_000_000_000_000_000 {
+		return 0, &RangeError{"FloridaReemploymentTaxYear", "quarter4", quarter4, 0, 1_000_000_000_000_000}
+	}
+	if rate < 0 || rate > 6_400 {
+		return 0, &RangeError{"FloridaReemploymentTaxYear", "rate", rate, 0, 6_400}
+	}
+	return floridaReemploymentTaxYear(quarter1, quarter2, quarter3, quarter4, rate), nil
+}
+
+func floridaReemploymentTaxYear(quarter1, quarter2, quarter3, quarter4, rate int64) int64 {
+	return floridaReemploymentTaxQuarter(quarter1, rate) + floridaReemploymentTaxQuarter(quarter2, rate) + floridaReemploymentTaxQuarter(quarter3, rate) + floridaReemploymentTaxQuarter(quarter4, rate)
+}

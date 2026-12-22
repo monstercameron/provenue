@@ -1,9 +1,10 @@
 // Package tax turns the proved kernel into answers to business questions: what does this paycheck cost, what tax goes on this sale, what does this
 // company owe for the year.
 //
-// The package contains no tax formulas. Every tax amount comes from a function in package kernel. This package decides which functions apply to a
-// situation, passes them their inputs, and adds the results. Each line of an answer names the kernel rule that produced it, the law behind that rule
-// and the amount it was computed on, so that every number can be traced to a statute.
+// The package decides nothing about taxes. Which rules apply to a situation, for which period, place and amount, and how the results are added up is
+// written in Lean (proofs/TaxKernel/Business), proved there, and printed as the plans of package kernel. This package turns the names used by callers into the
+// inputs of a plan, runs it, and formats the answer. Each line of an answer names the rule that produced it, the law behind that rule, the period it
+// covers and the amount it was computed on.
 package tax
 
 import (
@@ -60,9 +61,14 @@ type Line struct {
 	Government Government `json:"government"`
 	PaidBy     Party      `json:"paidBy"`
 	Amount     Money      `json:"amount"`
-	// Base is the amount or quantity the tax was computed on, in the unit of the rule's first input.
+	// Period is what the amount covers: paycheck, quarter, year, month, sale, document or bill. Settles is the period over which the law or the return
+	// settles the tax. Estimate is true when a tax settled over one period was worked out for another; see AddPeriods.
+	Period   string `json:"period,omitempty"`
+	Settles  string `json:"settles,omitempty"`
+	Estimate bool   `json:"estimate,omitempty"`
+	// Base is the amount or quantity the tax was computed on.
 	Base int64 `json:"base"`
-	// Rule and Args identify the kernel call, so anyone can repeat it.
+	// Rule and Args identify the kernel call, so anyone can repeat it. Args is empty for an amount added up over groups of employees.
 	Rule string  `json:"rule"`
 	Args []int64 `json:"args"`
 	Law  string  `json:"law"`
@@ -75,75 +81,73 @@ type Line struct {
 // ErrOverflow reports a total that does not fit in 64 bits.
 var ErrOverflow = errors.New("tax: total is too large")
 
-// Sum adds amounts and reports overflow instead of wrapping around.
-func Sum(ms ...Money) (Money, error) {
+// ErrEstimate reports an attempt to add up estimates.
+var ErrEstimate = errors.New("tax: estimates do not add up to the tax of a longer period; compute that period instead")
+
+// AddPeriods adds amounts of the same tax for several periods. It is the only way this package offers to add up lines of different answers, and it
+// refuses estimates: 26 rounded paychecks do not give the tax of a yearly return. Totals within one answer come with the answer.
+func AddPeriods(lines ...Line) (Money, error) {
 	var t Money
-	for _, m := range ms {
-		if (m > 0 && t > math.MaxInt64-m) || (m < 0 && t < math.MinInt64-m) {
+	for _, l := range lines {
+		if l.Rule != lines[0].Rule {
+			return 0, fmt.Errorf("tax: %s and %s are different taxes", lines[0].Name, l.Name)
+		}
+		if l.Estimate {
+			return 0, fmt.Errorf("%s: %w", l.Name, ErrEstimate)
+		}
+		if (l.Amount > 0 && t > math.MaxInt64-l.Amount) || (l.Amount < 0 && t < math.MinInt64-l.Amount) {
 			return 0, ErrOverflow
 		}
-		t += m
+		t += l.Amount
 	}
 	return t, nil
 }
 
-// book collects the lines of one answer and stops at the first error.
-type book struct {
-	lines []Line
-	err   error
+func linesOf(a kernel.Answer) []Line {
+	out := make([]Line, 0, len(a.Lines))
+	for _, l := range a.Lines {
+		out = append(out, Line{Name: l.Label, Government: Government(l.Government), PaidBy: Party(l.PaidBy), Amount: Money(l.Amount), Period: l.Period,
+			Settles: l.Settles, Estimate: l.Estimate, Base: l.Base, Rule: l.Rule, Args: l.Args, Law: l.Law, Form: l.Form, Due: l.Due, Note: l.Note})
+	}
+	return out
 }
 
-// call evaluates a kernel rule by name.
-func (b *book) call(rule string, args ...int64) int64 {
-	if b.err != nil {
-		return 0
-	}
-	r, ok := kernel.Lookup(rule)
-	if !ok {
-		b.err = fmt.Errorf("tax: no kernel rule named %s", rule)
-		return 0
-	}
-	v, err := r.Eval(args...)
-	if err != nil {
-		b.err = err
-		return 0
-	}
-	return v
+// missing gives a readable error for the values that a plan refuses because the user did not state something. The key is the name of the step.
+var missing = map[string]string{
+	"zone":      "tax: say where the sale takes place",
+	"zoneRooms": "tax: say where the rooms are",
+	"zoneFood":  "tax: say where the food is sold",
+	"row":       "tax: say where the property is",
+	"rateUsed":  "tax: give the employer's Florida reemployment tax rate, 100 (0.1%) to 6400 (6.4%)",
 }
 
-// entry describes a line apart from its amount.
-type entry struct {
-	name            string
-	gov             Government
-	by              Party
-	form, due, note string
-}
-
-// add evaluates a rule and records it as a line. Zero amounts are recorded too: "nothing due" is an answer.
-func (b *book) add(e entry, rule string, args ...int64) Money {
-	v := Money(b.call(rule, args...))
-	if b.err != nil {
-		return 0
-	}
-	r, _ := kernel.Lookup(rule)
-	b.lines = append(b.lines, Line{Name: e.name, Government: e.gov, PaidBy: e.by, Amount: v, Base: args[0], Rule: rule, Args: args,
-		Law: r.Law, Form: e.form, Due: e.due, Note: e.note})
-	return v
-}
-
-// total adds the lines that satisfy keep.
-func (b *book) total(keep func(Line) bool) Money {
-	ms := make([]Money, 0, len(b.lines))
-	for _, l := range b.lines {
-		if keep(l) {
-			ms = append(ms, l.Amount)
+// readable replaces the error for a missing answer; every other error is passed on.
+func readable(err error) error {
+	var re *kernel.RangeError
+	if errors.As(err, &re) {
+		if text, ok := missing[re.Input]; ok {
+			return errors.New(text)
 		}
 	}
-	t, err := Sum(ms...)
-	if err != nil && b.err == nil {
-		b.err = err
+	return err
+}
+
+// choice finds a name in the list of an input's choices. The position is the number that the plan expects.
+func choice[T ~string](what string, name T, names ...T) (int64, error) {
+	for i, n := range names {
+		if n == name {
+			return int64(i), nil
+		}
 	}
-	return t
+	return 0, fmt.Errorf("tax: unknown %s %q", what, name)
+}
+
+// zone looks a place up in the kernel's list. An empty place is passed on as "not stated", and an unknown one is an error.
+func (p Place) zone(notStated int64) (int64, error) {
+	if p == "" {
+		return notStated, nil
+	}
+	return kernel.PlaceZone(string(p))
 }
 
 func flag(v bool) int64 {

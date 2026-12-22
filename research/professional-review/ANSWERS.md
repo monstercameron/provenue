@@ -74,7 +74,17 @@
 
 - Proved: ACA payments: the first 30 employees are free, and partial coverage never costs more than none.
 
-## 9. Penalty for a late tax return (`LateReturnPenalty`)
+## 9. One employee's FUTA wages for the year (`YearFutaWages`)
+
+| Case a | Case b | Case c |
+|---:|---:|---:|
+| $1,250.00 | $7,000.00 | $7,000.00 |
+
+- Proved: The yearly federal unemployment tax does not depend on how pay is split into paychecks.
+- Proved: Adding up rounded paychecks misses the settled tax by at most half a cent per paycheck, and it does miss.
+- Proved: A year of payroll for one group: withholding is per employee, the employer's taxes are per return.
+
+## 10. Penalty for a late tax return (`LateReturnPenalty`)
 
 | Case a | Case b | Case c |
 |---:|---:|---:|
@@ -84,7 +94,7 @@
 - Proved: The regulation's two examples come out to the cent. Limits: the archived text of example 1 prints $50 in its table, but its words say "$58" and $60 less $2 is $58, so the table has a misprint.
 - Proved: Late filing costs ten times as much as late payment, and both together cost 5% a month at first.
 
-## 10. Medicare, employer share (`MedicareEmployer`)
+## 11. Medicare, employer share (`MedicareEmployer`)
 
 | Case a | Case b | Case c |
 |---:|---:|---:|
@@ -94,7 +104,7 @@
 - Proved: A self-employed person pays both halves of FICA.
 - Proved: Personal penalty for unpaid payroll tax: everything withheld, nothing of the employer's own share. Limits: who was responsible and willful is a question of fact and an input. Several people can each be liable for the full amount, but the IRS collects it once.
 
-## 11. Inland waterways fuel tax (`InlandWaterwayFuelTax`)
+## 12. Inland waterways fuel tax (`InlandWaterwayFuelTax`)
 
 | Case a | Case b | Case c |
 |---:|---:|---:|
@@ -104,7 +114,7 @@
 - Proved: Table-rate taxes: the chosen line's rate times the amount, to the nearest cent. Limits: that the business picked the right category is outside the kernel.
 - Proved: Table-rate taxes are never negative and grow with the amount.
 
-## 12. Tax on a health plan that shifts costs to Medicare (`NonconformingHealthPlanTax`)
+## 13. Tax on a health plan that shifts costs to Medicare (`NonconformingHealthPlanTax`)
 
 | Case a | Case b | Case c |
 |---:|---:|---:|
@@ -114,7 +124,7 @@
 - Proved: What each percentage in this file comes to on $1,000.
 - Proved: Every flat-rate tax is its rate times the amount, to the nearest cent. Limits: says nothing about what belongs in the amount.
 
-## 13. Lake Belt mitigation fee (`MiamiDadeLakeBeltFee`)
+## 14. Lake Belt mitigation fee (`MiamiDadeLakeBeltFee`)
 
 | Case a | Case b | Case c |
 |---:|---:|---:|
@@ -122,7 +132,7 @@
 
 - Proved: Mining: value or tons times the rate in force, to the nearest cent, and the heavy minerals rate follows from its index. Limits: whether sales tax was paid on the stone, which removes the 8% tax, is for the business to determine.
 
-## 14. Tax on foreign insurance premiums (`ForeignInsuranceTax`)
+## 15. Tax on foreign insurance premiums (`ForeignInsuranceTax`)
 
 | Case a | Case b | Case c |
 |---:|---:|---:|
@@ -131,7 +141,7 @@
 - Proved: Foreign insurance: a started dollar of premium counts in full. Limits: the rounding applies to each premium payment; feed payments one by one, not as a quarterly total.
 - Proved: Each single-rate excise uses the rate of its own law.
 
-## 15. Florida cigarette tax and surcharge (`FloridaCigaretteTax`)
+## 16. Florida cigarette tax and surcharge (`FloridaCigaretteTax`)
 
 | Case a | Case b | Case c |
 |---:|---:|---:|
@@ -141,7 +151,7 @@
 - Proved: A pack of 11 is taxed like a pack of 20, and "other" sizes are taxed less than ordinary ones.
 - Proved: The stamp discount is 0.48 cents a pack, not 2% of the stamp.
 
-## 16. Storage tank registration fees (`FloridaStorageTankFee`)
+## 17. Storage tank registration fees (`FloridaStorageTankFee`)
 
 | Case a | Case b | Case c |
 |---:|---:|---:|
@@ -149,7 +159,7 @@
 
 - Proved: Storage tanks: $50 new, $25 replaced, $25 a year and $20 more when late.
 
-## 17. National Firearms Act occupational tax (`NfaOccupationalTax`)
+## 18. National Firearms Act occupational tax (`NfaOccupationalTax`)
 
 | Case a | Case b | Case c |
 |---:|---:|---:|
@@ -159,7 +169,7 @@
 - Proved: Table-rate taxes: the chosen line's rate times the amount, to the nearest cent. Limits: that the business picked the right category is outside the kernel.
 - Proved: Table-rate taxes are never negative and grow with the amount.
 
-## 18. Collection processing fee on old unpaid tax (`FloridaCollectionFee`)
+## 19. Collection processing fee on old unpaid tax (`FloridaCollectionFee`)
 
 | Case a | Case b | Case c |
 |---:|---:|---:|
@@ -169,7 +179,7 @@
 - Proved: Each Florida late penalty uses the percentage, ceiling and minimum of its own law.
 - Proved: Percentage with a minimum.
 
-## 19. Slot machine revenue tax (`FloridaSlotMachineTax`)
+## 20. Slot machine revenue tax (`FloridaSlotMachineTax`)
 
 | Case a | Case b | Case c |
 |---:|---:|---:|
@@ -178,13 +188,3 @@
 - Proved: Slot machines 34% and cardrooms 5% since July 1, 2026, down from 35% and 8%.
 - Proved: Table-rate taxes: the chosen line's rate times the amount, to the nearest cent. Limits: that the business picked the right category is outside the kernel.
 - Proved: Table-rate taxes are never negative and grow with the amount.
-
-## 20. Regular income tax withheld from gambling winnings (`GamblingWinningsWithheld`)
-
-| Case a | Case b | Case c |
-|---:|---:|---:|
-| $0.00 | $0.00 | $0.00 |
-
-- Proved: Gambling winnings: 24% of everything once winnings less the bet pass $5,000. Limits: slot machines, keno, bingo and winners under the withholding tax for foreign persons are conditions of the rule. Whether backup withholding applies instead is not decided here.
-- Proved: Identical bets are one bet: two tickets for $3,000 each are withheld on, two bets at 100 to 1 are not.
-- Proved: The gambling cliff at $5,000, and the bet rate is the fourth lowest rate in the tables.

@@ -8,6 +8,7 @@ import (
 	"go/token"
 	"os"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -65,11 +66,14 @@ func TestRoundTrip(t *testing.T) {
 type source struct {
 	funcs  map[string]*ast.FuncDecl
 	consts map[string]string
+	// plans holds the Run method of each plan, by the name of its receiver type; structs holds the generated types.
+	plans   map[string]*ast.FuncDecl
+	structs map[string]*ast.StructType
 }
 
 func loadGenerated(t *testing.T) *source {
 	t.Helper()
-	s := &source{funcs: map[string]*ast.FuncDecl{}, consts: map[string]string{}}
+	s := &source{funcs: map[string]*ast.FuncDecl{}, consts: map[string]string{}, plans: map[string]*ast.FuncDecl{}, structs: map[string]*ast.StructType{}}
 	files, _ := filepath.Glob("*_gen.go")
 	for _, file := range files {
 		f, err := parser.ParseFile(token.NewFileSet(), file, nil, 0)
@@ -79,8 +83,16 @@ func loadGenerated(t *testing.T) *source {
 		for _, d := range f.Decls {
 			switch d := d.(type) {
 			case *ast.FuncDecl:
+				if d.Recv != nil {
+					s.plans[d.Recv.List[0].Type.(*ast.Ident).Name] = d // checked by TestPlanRoundTrip
+					continue
+				}
 				s.funcs[d.Name.Name] = d
 			case *ast.GenDecl:
+				if d.Tok == token.TYPE {
+					ts := d.Specs[0].(*ast.TypeSpec)
+					s.structs[ts.Name.Name] = ts.Type.(*ast.StructType)
+				}
 				if d.Tok != token.CONST {
 					continue
 				}
@@ -127,8 +139,18 @@ func (s *source) body(list []ast.Stmt, dst *string) (string, error) {
 		b, err := s.body(list[1:], dst)
 		return fmt.Sprintf("(let %s %s %s)", name, v, b), err
 	case *ast.DeclStmt:
-		// var x int64, then exactly the statements that assign x: one if, optionally preceded by lets.
+		// var x int64, then exactly the statements that assign x: one if, optionally preceded by lets, or one loop that adds to x.
 		name := st.Decl.(*ast.GenDecl).Specs[0].(*ast.ValueSpec).Names[0].Name
+		if len(list) > 1 {
+			if loop, ok := list[1].(*ast.RangeStmt); ok {
+				v, err := s.loop(loop, name)
+				if err != nil {
+					return "", err
+				}
+				b, err := s.body(list[2:], dst)
+				return fmt.Sprintf("(let %s %s %s)", name, v, b), err
+			}
+		}
 		end := 1
 		for end < len(list) {
 			if _, ok := list[end].(*ast.IfStmt); ok {
@@ -180,6 +202,26 @@ func (s *source) body(list []ast.Stmt, dst *string) (string, error) {
 		return fmt.Sprintf("(%s %s %s %s %s)", op, x, y, a, b), err
 	}
 	return "", fmt.Errorf("unexpected statement %T", list[0])
+}
+
+// loop rebuilds "for i := range n { ...; x += e }", the only loop of the generated code, as a sum. Inside it only new names may be assigned.
+func (s *source) loop(st *ast.RangeStmt, dst string) (string, error) {
+	if st.Tok != token.DEFINE || st.Value != nil || len(st.Body.List) == 0 {
+		return "", fmt.Errorf("unexpected loop")
+	}
+	n, err := s.expr(st.X)
+	if err != nil {
+		return "", err
+	}
+	index := st.Key.(*ast.Ident).Name
+	list := slices.Clone(st.Body.List)
+	last, ok := list[len(list)-1].(*ast.AssignStmt)
+	if !ok || last.Tok != token.ADD_ASSIGN || last.Lhs[0].(*ast.Ident).Name != dst || len(last.Rhs) != 1 {
+		return "", fmt.Errorf("the loop does not end by adding to %s", dst)
+	}
+	list[len(list)-1] = &ast.ReturnStmt{Results: last.Rhs}
+	b, err := s.body(list, nil)
+	return fmt.Sprintf("(sum %s %s %s)", index, n, b), err
 }
 
 func intLit(e ast.Expr) (string, error) {
