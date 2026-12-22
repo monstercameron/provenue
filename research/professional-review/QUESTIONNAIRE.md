@@ -163,18 +163,21 @@ Law we rely on: IRC 5000B(a); 26 CFR 49.5000B-1(d)(1)(i), (g) Example 1
 
 ## 8. ACA payment for unaffordable or inadequate coverage
 
-Our description: the payment for one month in which a large employer offered coverage but some full-time employees got a premium tax credit instead: one-twelfth of $5,010 for each of them, never more than the payment for offering no coverage at all.
+Our description: the payment for one month in which a large employer offered coverage but some full-time employees got a premium tax credit instead: one-twelfth of $5,010 (2026) or $5,670 (2027) for each of them, never more than the payment for offering no coverage at all.
 
-Law we rely on: IRC 4980H(b); Rev. Proc. 2025-26
+Law we rely on: IRC 4980H(b); Rev. Proc. 2025-26; Rev. Proc. 2026-22
 
+- $5,670: "the adjusted $3,000 amount under § 4980H(b)(1) is $5,670" (Rev. Proc. 2026-22, sec. 2; IRC 4980H(b)(1))
 - $5,010: "the adjusted $3,000 amount under § 4980H(b)(1) is $5,010" (Rev. Proc. 2025-26, sec. 2; IRC 4980H(b)(1))
-- 30: "full-time employees during any month shall be reduced by 30 solely for purposes of calculating" (IRC 4980H(c)(2)(D)(i))
+- $3,780: "For calendar year 2027, the adjusted $2,000 amount under § 4980H(c)(1) is $3,780" (Rev. Proc. 2026-22, sec. 2; IRC 4980H(c)(1))
 - $3,340: "the adjusted $2,000 amount under § 4980H(c)(1) is $3,340" (Rev. Proc. 2025-26, sec. 2; IRC 4980H(c)(1))
+- 30: "full-time employees during any month shall be reduced by 30 solely for purposes of calculating" (IRC 4980H(c)(2)(D)(i))
 
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
 | Full-time employees in the month | 1 | 12 | 60 |
 | Full-time employees who received a premium tax credit that month | 1 | 12 | 60 |
+| Calendar year of the month without coverage | 2026 | 2026 | 2027 |
 | **Your result** | | | |
 
 1. Is the description right for an ordinary business? 
