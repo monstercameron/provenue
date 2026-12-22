@@ -74,5 +74,18 @@
 {"rule": "CoalTax", "args": [1000, 100000, 0], "want": 1100, "ordinary": "Ten underground tons at $1.10 below $44 cap", "no": "lignite", "excluded": "Lignite sale"},
 {"rule": "VaccineTax", "args": [10, 1], "want": 750, "ordinary": "Ten human doses against one disease, 75 cents each", "no": "human", "excluded": "Veterinary product"},
 {"rule": "WageringTax", "args": [100000, 0], "want": 250, "ordinary": "Licensed sportsbook, .25%", "no": "parimutuel", "excluded": "Licensed parimutuel race"},
-{"rule": "HarborMaintenanceTax", "args": [2000000], "want": 2500, "ordinary": "Domestic $20000 cargo at .125%", "no": "export", "excluded": "Foreign export"}
+{"rule": "HarborMaintenanceTax", "args": [2000000], "want": 2500, "ordinary": "Domestic $20000 cargo at .125%", "no": "export", "excluded": "Foreign export"},
+{"rule": "FloridaSalesTax", "args": [600000, 1000, 0], "want": 42000, "ordinary": "Prepaid minutes, 6% plus 1% on all $6000", "no": "resale", "excluded": "Prepaid stock purchased for resale"},
+{"rule": "FloridaSalesTax", "args": [600000, 1000, 1], "want": 41000, "ordinary": "One chair, 6% of $6000 plus 1% of $5000", "no": "prepaid", "excluded": "Prepaid minutes entered as one physical item"},
+{"rule": "ShipPassengerTax", "args": [10, 2], "want": 3000, "ordinary": "Offshore games on a 20-berth ship between US ports, exactly twelve hours, ten at $3", "no": "twelve hours", "excluded": "Eleven hours on the same vessel"},
+{"rule": "SuperfundChemicalTax", "args": [100, 6, 0], "want": 688, "ordinary": "One ton of methane first used as chemical feedstock at $6.88", "no": "actual use", "excluded": "Only sold before first use"},
+{"rule": "SuperfundChemicalTax", "args": [100, 6, 1], "want": 0, "ordinary": "One ton of methane consumed as fuel under section 4662(b)(1)", "no": "fuel is methane", "excluded": "Fuel selection for a batch used to make plastics"},
+{"rule": "SuperfundChemicalTax", "args": [100, 11, 2], "want": 0, "ordinary": "Ammonia used to make fertilizer", "no": "fertilizer production", "excluded": "Ammonia used to make cleaning fluid"},
+{"rule": "SuperfundChemicalTax", "args": [100, 0, 4], "want": 0, "ordinary": "One ton sold by producer with timely export proof", "no": "export proof", "excluded": "No proof of export by the buyer"},
+{"rule": "IsSubstantialUnderstatement", "args": [600000, 3000000, 0, 0, 100000, 2], "want": 0, "ordinary": "Disclosed item reduces $6000 to exactly $5000, strict threshold", "no": "reasonable basis", "excluded": "Disclosure without reasonable basis"},
+{"rule": "IsSubstantialUnderstatement", "args": [600001, 3000000, 0, 0, 100000, 2], "want": 1, "ordinary": "One cent above $5000 after supported disclosure", "no": "shelter", "excluded": "Disclosed shelter was included"},
+{"rule": "HealthPlanFailureTax", "args": [1, 2, 0, 0, 0, 0, 1, 1, 1, 0], "want": 0, "ordinary": "50 employees, insurance only, issuer solely responsible, no childbirth issue", "no": "two current employees", "excluded": "Only one current employee participates and no section 9826 issue"},
+{"rule": "HealthPlanFailureTax", "args": [1, 2, 0, 0, 0, 0, 1, 1, 0, 0], "want": 20000, "ordinary": "51 employees, one person for two days at $100", "no": "two current employees", "excluded": "Only one current employee participates and no section 9826 issue"},
+{"rule": "HealthPlanFailureTax", "args": [1, 2, 0, 0, 0, 0, 1, 1, 1, 1], "want": 20000, "ordinary": "Section 9811 hospital stay, two days at $100 despite 50 employees", "no": "two current employees", "excluded": "Only one current employee participates and no section 9826 issue"},
+{"rule": "HealthPlanFailureTax", "args": [1, 2, 0, 0, 0, 0, 1, 0, 1, 0], "want": 20000, "ordinary": "Employer contributed to failure, two days at $100 despite 50 employees", "no": "two current employees", "excluded": "Only one current employee participates and no section 9826 issue"}
 ]
