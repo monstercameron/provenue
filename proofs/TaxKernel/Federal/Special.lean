@@ -1362,8 +1362,8 @@ theorem contribCredit_correct (x y e w initial : Int) :
         halfUp.run [min (x * (contribShare y / 1000)) 10000000 * max 0 (100 - max 0 (e - 50) * 2), 10000] else 0) else 0 := rfl
   rw [ev]
   constructor
-  swap
-  · intro hi
+  case right =>
+    intro hi
     rw [if_neg (by omega)]
   intro hi
   rw [if_pos hi]
