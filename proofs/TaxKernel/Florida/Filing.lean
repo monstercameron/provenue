@@ -705,9 +705,9 @@ def annualReport : Rule :=
 
 /-- **Annual report fees: seven totals on the state's price list equal the sums of the statutory parts.**
 Law: s. 605.0213(5) $50, s. 607.0122(17) $61.25, s. 620.1109(7) $411.25, s. 617.0122(17) $61.25, s. 607.193(1) $88.75, s. 607.193(2)(b) $400; the Division of Corporations fee schedule.
-Says: on time $138.75 (LLC), $150.00 (corporation), $500.00 (limited partnership), $61.25 (nonprofit); after May 1 $538.75, $550.00 and $900.00, and still $61.25 for a nonprofit.
+Says: on time $138.75 (LLC), $150.00 (corporation), $500.00 (limited partnership), $61.25 (nonprofit); received after May 1, and not by a check with a postmark of May 1 or earlier, $538.75, $550.00 and $900.00, and still $61.25 for a nonprofit.
 Why: the late charge is about three times the fee and falls on every LLC that forgets, with or without income. The parts come from four chapters; the printed totals confirm that they were combined correctly.
-Limits: reinstatement fees are not covered. -/
+Limits: reinstatement is excluded by a condition of the rule; its fees are not covered. -/
 theorem annualReport_printed :
     [0, 1, 2, 3].map (fun k => annualReport.run [k, 0]) = [printedLlc.value, printedCorp.value, printedLp.value, printedNonprofit.value] ∧
     [0, 1, 2, 3].map (fun k => annualReport.run [k, 1]) = [printedLlcLate.value, printedCorpLate.value, printedLpLate.value, printedNonprofit.value] := by decide +kernel

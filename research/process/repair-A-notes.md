@@ -1,6 +1,6 @@
 # Repair of the Florida rules (letter A): notes for the devlog
 
-Files of rules: `Florida/Filing`, `SalesMore`, `Sales`, `Corporate`, `Documents`, `Employment`, `Utilities`. The 190 open entries of `research/facts/compare/1.json` to `7.json` for these rules, and three findings of `research/theorem-checks/round-01`, are answered one by one in `research/facts/compare/answers-A.json`: 123 by a condition, 70 by an input.
+Files of rules: `Florida/Filing`, `SalesMore`, `Sales`, `Corporate`, `Documents`, `Employment`, `Utilities`. The 190 open entries of `research/facts/compare/1.json` to `7.json` for these rules, three findings of `research/theorem-checks/round-01` and three of `round-02`, are answered one by one in `research/facts/compare/answers-A.json`: 123 by a condition, 73 by an input or a statement.
 
 ## Amounts that are different for the same facts
 
@@ -26,7 +26,7 @@ Other amounts change only when a new input is not at its ordinary value: a short
 - **Exemption in a short year.** Rounded to the cent. Section 220.14(2) says only that it is prorated. The Department's example in Rule 12C-1.034 rounds to whole dollars.
 - **Intangible tax.** The taxed part of the debt is rounded to the cent before the 2 mills. How the value limit works together with a refinanced balance is not said; the rule applies the limit to the new part.
 - **Estimated tax interest.** The statute says 12%, Form F-2220 the floating rate. The caller now chooses. The form gives no daily factor, so the rule uses rate × days / 365.
-- **Lease tax in a last, partial year.** The $60 test is applied to the tax for the months.
+- **Lease tax.** The $60 test is applied to the tax for the months of a last, partial year, and after rounding to the cent.
 - **All apportionment factors missing.** The answer stays 100%. The law supports that only for a business that is not taxed outside Florida; a condition says so.
 
 ## What is still open
@@ -38,7 +38,11 @@ Other amounts change only when a new input is not at its ordinary value: a short
 ## Two findings about the proofs
 
 - **A plan may contain no number except 0 and 1** (`Plan.wellFormed`). The first version of the new inputs broke this: it passed $50,000 and 365 days from the plan. The check was right and was not loosened. The inputs now have 0 for the ordinary case: exemption that other members of the group have, days of a short year, value of other security.
-- **`all_consistent` in `Library.lean` reached Lean's time limit** with the longer input lists. All five facts behind it hold. They are now five lemmas, because the limit counts per theorem; the statement and the limit are unchanged. Other branches that add rules or inputs may meet the same limit, and will conflict in this place.
+- **`all_consistent` in `Library.lean` reached Lean's time limit** with the longer input lists. All facts behind it hold. `main` had the same problem and raised the limit for this theorem; the merge keeps that version.
+
+## Round 2 of the theorem check
+
+Three findings of `research/theorem-checks/round-02` concern these files. `annualReport_printed` and `leaseholdTax_cliff` were judged on the old rules. The postmark and the months of a last year were already inputs here, so both cases now give the right amount ($138.75 and $0). The review's new point, that the $60 test uses the tax rounded to the cent, is now named as an assumption. `included_tables` now proves what its sentence said: every divisor is above 1.
 
 ## Mistakes made during this repair
 

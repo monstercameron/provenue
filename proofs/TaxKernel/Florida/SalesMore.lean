@@ -368,8 +368,8 @@ def mixedTax : Rated :=
 /-- **The general theorem applies to all six kinds of receipts.**
 Law: Rules 12A-15.010, 12A-15.011 and 12A-15.012.
 Says: every table has nine rows and every divisor is above 1, so `IncludedBy.correct` holds for each of the six rules without further conditions.
-Why: a proof about "every table with divisors of at least 1" would be empty if the printed tables did not qualify. -/
-theorem included_tables : ∀ f ∈ includedAll, (headItem f.items :: f.items.tail).length = 9 ∧ ∀ i ∈ headItem f.items :: f.items.tail, 100000 ≤ i.value := by decide +kernel
+Why: a proof about "every table with divisors above 1" would be empty if the printed tables did not qualify. -/
+theorem included_tables : ∀ f ∈ includedAll, (headItem f.items :: f.items.tail).length = 9 ∧ ∀ i ∈ headItem f.items :: f.items.tail, 100000 < i.value := by decide +kernel
 
 /-- **Amusement machine divisors are 1 + 4% + surtax; the alcohol divisors are 1 + the printed effective rate.**
 Law: s. 212.05(1)(h)1. (4 percent, and the rule that further divisors keep "the same mathematical relationship"); Rule 12A-15.012(2) and (3), which print a rate table and a divisor table.
@@ -840,18 +840,18 @@ theorem leaseholdValue_correct (x : Int) (n : Nat) (h : n < (headItem leaseFacto
 /-- **The $60 minimum is a cliff: $59.99 of tax is forgiven, $60.00 is due in full.**
 Law: Rule 12C-2.005(1)(b): "When the tax due, before discount, is less than $60 ... no tax is due."; Rule 12C-2.010(1)(a)6.: in a final period of less than a year "the tax apportioned based on the number of months during the year that the lease is in effect".
 Says: let k be the months of the lease in the year if this is its last one, and 12 otherwise. The tax is the nearest cent to 0.5 mill of the value times k / 12 if that reaches $60.00, and otherwise zero. For a whole year that happens at a value of
-$119,990.00. A rent of $400,000 with six months left bears $95.47, not $190.94.
+$119,990.00. A rent of $400,000 with six months left bears $95.47, not $190.94; a rent of $200,000 with six months left would bear $47.74, so nothing is due.
 Why: it is a threshold, not an exemption. One more dollar of rent can turn a zero bill into $60. The earlier version charged a whole year for a lease that ends in June.
-Limits: the rule applies the $60 test to the tax for the months; the text says "the tax due". -/
+Limits: two readings are assumptions. The $60 test is applied to the tax for the months, and to the tax rounded to the cent: at a value of $119,990.43 the exact tax is $59.9952, and the rule charges $60.00. The text says only "the tax due". -/
 theorem leaseholdTax_cliff (x y m k : Int) (hk : k = if y = 1 then m else 12) :
     (leaseholdTax.run [x, y, m] = 0 ∨ 6000 ≤ leaseholdTax.run [x, y, m]) ∧
     (12 * 11999000 ≤ leaseholdValue.run [x, y] * k → Nearest (leaseholdTax.run [x, y, m]) (leaseholdValue.run [x, y] * k * 50) (12 * 100000)) ∧
-    (leaseholdValue.run [x, y] * k < 12 * 11999000 → leaseholdTax.run [x, y, m] = 0) ∧ leaseholdTax.run [40000000, 1, 6] = 9547 ∧ leaseholdTax.run [40000000, 1, 12] = 19094 := by
+    (leaseholdValue.run [x, y] * k < 12 * 11999000 → leaseholdTax.run [x, y, m] = 0) ∧ leaseholdTax.run [20000000, 1, 6] = 0 ∧ leaseholdTax.run [40000000, 1, 6] = 9547 ∧ leaseholdTax.run [40000000, 1, 12] = 19094 := by
   have e : leaseholdTax.run [x, y, m] = if 6000 ≤ (leaseholdValue.run [x, y] * (if y = 1 then m else 12) * 50 + 1200000 / 2) / 1200000 then
     (leaseholdValue.run [x, y] * (if y = 1 then m else 12) * 50 + 1200000 / 2) / 1200000 else 0 := rfl
   rw [e, ← hk]; unfold Nearest
   generalize leaseholdValue.run [x, y] * k = z
-  refine ⟨by split <;> omega, fun h => ?_, fun h => ?_, by decide +kernel, by decide +kernel⟩
+  refine ⟨by split <;> omega, fun h => ?_, fun h => ?_, by decide +kernel, by decide +kernel, by decide +kernel⟩
   · rw [ite_eq_left (by omega)]; omega
   · rw [ite_eq_right (by omega)]
 
