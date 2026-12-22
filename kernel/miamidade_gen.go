@@ -1289,7 +1289,7 @@ func surfsideResortTaxCredit(taxDue int64) int64 {
 }
 
 // BalHarbourResortTaxCommission computes the Bal Harbour commission of 2% per tax column, with no
-// maximum.
+// maximum. Only the 2023 packet supports this rate.
 //
 // Law: Bal Harbour Village resort tax packet (2023), item 5
 //
@@ -1337,9 +1337,11 @@ func surfsideResortTaxLatePenalty(tax, lateness int64) int64 {
 
 // BalHarbourResortTaxLatePenalty computes the Bal Harbour penalty for paying resort tax late: 10% of
 // the tax, and a second 10% of the tax if it is still unpaid after the 30th day following the date it
-// became delinquent. Each penalty is rounded to the cent. Interest is separate.
+// became delinquent. Each penalty is rounded to the cent. Interest is separate. The 2023 packet bases
+// both penalties on tax alone ($200 total on $1,000). The FY 2027 fee schedule could include the first
+// penalty in the second base ($210 total). Confirm with the village.
 //
-// Law: Bal Harbour Village Code s. 18-38; resort tax packet (2023), item 7
+// Law: Bal Harbour Village resort tax packet (2023), item 7(a)–(b), and FY 2027 Fee Schedule, s. 18-38
 //
 // Arguments:
 //   - tax: Resort tax that was not paid on time (cents)
@@ -1387,7 +1389,8 @@ func surfsideResortTaxInterest(tax, months int64) int64 {
 }
 
 // BalHarbourResortTaxInterest computes Bal Harbour interest on late resort tax: 1% of the tax for each
-// month or part of a month since it became delinquent. Rounded once.
+// month or part of a month since it became delinquent. Rounded once. Only the 2023 packet supports
+// this rate.
 //
 // Law: Bal Harbour Village resort tax packet (2023), item 7(d)
 //
@@ -1427,7 +1430,7 @@ func surfsideResortTaxFraudPenalty(tax int64) int64 {
 }
 
 // BalHarbourResortTaxFraudPenalty computes the extra 25% of the tax charged in Bal Harbour when
-// nonpayment is due to fraud, on top of the late penalties.
+// nonpayment is due to fraud, on top of the late penalties. Only the 2023 packet supports this rate.
 //
 // Law: Bal Harbour Village resort tax packet (2023), item 7(c)
 //
@@ -2983,8 +2986,8 @@ func localBusinessTaxExtra(tariff, area int64) int64 {
 	return 0
 }
 
-// localBusinessTaxIncluded computes the number of employees, rooms or units covered by the first
-// amount of a tariff.
+// localBusinessTaxIncluded computes the number to subtract from the count before charging supplements.
+// Dealers enter additional employees directly.
 func localBusinessTaxIncluded(tariff int64) int64 {
 	if tariff == 0 {
 		return mdcLbtStandardIncluded
@@ -2998,24 +3001,23 @@ func localBusinessTaxIncluded(tariff int64) int64 {
 	if tariff == 3 {
 		return mdcLbtDeviceIncluded
 	}
-	if tariff == 4 {
-		return mdcLbtStandardIncluded
-	}
 	return 0
 }
 
 // LocalBusinessTax computes the yearly county business tax, with a supplement for each unit beyond
-// those included. The only complete published schedule that could be opened is from 2012: confirm the
-// amount.
+// those included. The fees come from Appendix E of a February 2012 draft report for Miami-Dade County
+// Citizens’ Independent Transportation Trust. Confirm the amount with the county.
 //
-// Law: Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current
-// Business Fees; Miami-Dade County Code ch. 8A
+// Law: Current Business Fees, Appendix E of the February 2012 draft transit study prepared for
+// Miami-Dade County Citizens’ Independent Transportation Trust; Miami-Dade County Code ch. 8A
 //
 // Arguments:
-//   - category: Business category (0 Administrative Office/Operation Center, 1 Adult Day Care Facility, 2 Advertising Space Rental, 3 Amusement Facility / Device (non coin), 4 Apartments / Hotel / Motel / Boarding Home, 5 Assisted Living Facility, 6 Attorney, 7 Attorney Branch Office, 8 Auctioneering Service, 9 Auditorium / Playhouse / Stadium, 10 Auto / Truck / Van Sales, 11 Auto / Truck / Van Service, 12 Auto Tag Branch, 13 Bail Bonds Business, 14 Automated Teller Machine, 15 Bank/Savings/Trust Co., 16 Banking Facility, 17 Barber / Beauty Shop / Service, 18 Blood Bank, 19 Body / Paint / Repair Shop, 20 Cable TV Franchise, 21 Carnival / Circus (sponsored), 22 Carnival / Circus (not sponsored) - per day, 23 Catering Service, 24 Cemetery / Crematories, 25 Child Day Care Facility, 26 Cleaner / Laundry / Alterations, 27 Clinic / Medical Center / Dialysis, 28 Collection / Credit Service, 29 Contractors / Construction Industry, 30 Consultant, 31 Courier Drop Box, 32 Cruise Line / Dinner Cruise - per ship, 33 Dealer in Intangible Personal Property (10 employees assumed included), 34 Dealer Used Motor Vehicle Parts, 35 Educational / Training Institution, 36 Electrolysis Service, 37 Employee Leasing Service, 38 Farmers Market, 39 Film Industry, 40 Flea Market, 41 Fortune Teller, 42 Funeral Home, 43 Guard Patrol Agency, 44 Hall for Hire, 45 Health / Dental (Prepaid) Maintenance Organization, 46 Health Testing - Invasive, 47 Health Testing - Non Invasive, 48 Home Health Care Agency, 49 Home Health Care Provider, 50 Hospital / Emergency Room, 51 Ice Cream Vendor, 52 Insurance Adjuster, 53 Junk Dealer / Junk Yard, 54 Locksmith Service, 55 Lunch Wagon / Truck, 56 Manufacturing, 57 Massage Establishment, 58 Mobile Home Park, 59 Moving / Storage (Local), 60 Multiple Service Business, 61 Nursing / Convalescent Home, 62 Packing / Processing (Farm Products), 63 Pari-Mutuel Wagering, 64 Passenger Transportation Service, 65 Pawnbroker, 66 Peddler, 67 Permanent Exhibit / Admission Facility, 68 Pest Control Service, 69 Pharmacy Retail, 70 Physical / Occupational Therapy Ctr, 71 Prescription Drug Wholesaler, 72 Private Investigative Agency, 73 Professional Assn./ Branch Office, 74 Repossessing Service, 75 Sales (Non-Retail), 76 Sales (Retail), 77 Satellite TV, 78 Scrap Metal Processing, 79 Self Storage, 80 Service Industry, 81 Slaughter House, 82 Tangible Property Dealer, 83 Tattoo Studio, 84 Temporary Employment Agency, 85 Time Share Property, 86 Title Insurance / Abstract Co., 87 Towing Truck, 88 Traveling Junk Dealer, 89 Used Motor Vehicle Parts Dealer, 90 Veterinary Clinic)
+//   - category: Business category (0 Administrative Office/Operation Center, 1 Adult Day Care Facility, 2 Advertising Space Rental, 3 Amusement Facility / Device (non coin), 4 Apartments / Hotel / Motel / Boarding Home, 5 Assisted Living Facility, 6 Attorney, 7 Attorney Branch Office, 8 Auctioneering Service, 9 Auditorium / Playhouse / Stadium, 10 Auto / Truck / Van Sales, 11 Auto / Truck / Van Service, 12 Auto Tag Branch, 13 Bail Bonds Business, 14 Automated Teller Machine, 15 Bank/Savings/Trust Co., 16 Banking Facility, 17 Barber / Beauty Shop / Service, 18 Blood Bank, 19 Body / Paint / Repair Shop, 20 Cable TV Franchise, 21 Carnival / Circus (sponsored), 22 Carnival / Circus (not sponsored) - per day, 23 Catering Service, 24 Cemetery / Crematories, 25 Child Day Care Facility, 26 Cleaner / Laundry / Alterations, 27 Clinic / Medical Center / Dialysis, 28 Collection / Credit Service, 29 Contractors / Construction Industry, 30 Consultant, 31 Courier Drop Box, 32 Cruise Line / Dinner Cruise - per ship, 33 Dealer in Intangible Personal Property (confirmed additional employees only), 34 Dealer Used Motor Vehicle Parts, 35 Educational / Training Institution, 36 Electrolysis Service, 37 Employee Leasing Service, 38 Farmers Market, 39 Film Industry, 40 Flea Market, 41 Fortune Teller, 42 Funeral Home, 43 Guard Patrol Agency, 44 Hall for Hire, 45 Health / Dental (Prepaid) Maintenance Organization, 46 Health Testing - Invasive, 47 Health Testing - Non Invasive, 48 Home Health Care Agency, 49 Home Health Care Provider, 50 Hospital / Emergency Room, 51 Ice Cream Vendor, 52 Insurance Adjuster, 53 Junk Dealer / Junk Yard, 54 Locksmith Service, 55 Lunch Wagon / Truck, 56 Manufacturing, 57 Massage Establishment, 58 Mobile Home Park, 59 Moving / Storage (Local), 60 Multiple Service Business, 61 Nursing / Convalescent Home, 62 Packing / Processing (Farm Products), 63 Pari-Mutuel Wagering, 64 Passenger Transportation Service, 65 Pawnbroker, 66 Peddler, 67 Permanent Exhibit / Admission Facility, 68 Pest Control Service, 69 Pharmacy Retail, 70 Physical / Occupational Therapy Ctr, 71 Prescription Drug Wholesaler, 72 Private Investigative Agency, 73 Professional Assn./ Branch Office, 74 Repossessing Service, 75 Sales (Non-Retail), 76 Sales (Retail), 77 Satellite TV, 78 Scrap Metal Processing, 79 Self Storage, 80 Service Industry, 81 Slaughter House, 82 Tangible Property Dealer, 83 Tattoo Studio, 84 Temporary Employment Agency, 85 Time Share Property, 86 Title Insurance / Abstract Co., 87 Towing Truck, 88 Traveling Junk Dealer, 89 Used Motor Vehicle Parts Dealer, 90 Veterinary Clinic)
 //   - area: Where the business is (0 Inside a municipality, 1 Unincorporated area)
-//   - units: Peak employees at any time during the tax year, rooms, spaces, trucks, days or ships, whichever the category counts; ignored for categories with one amount (whole number)
-func LocalBusinessTax(category, area, units int64) (int64, error) {
+//   - units: Peak employees during the tax year, trucks, days or ships. Enter 1 for flat fees, lodging, mobile home parks and dealers in intangible property (whole number)
+//   - roomsOrSpaces: Apartments, hotels, motels, boarding homes, mobile home parks or time shares only. The schedule starts at 5 units or spaces. Enter 5 for other categories (whole number)
+//   - additionalEmployees: Dealers in intangible property only. How many additional employees did the county confirm are chargeable? The schedule gives no threshold. Enter 0 for other categories (whole number)
+func LocalBusinessTax(category, area, units, roomsOrSpaces, additionalEmployees int64) (int64, error) {
 	if category < 0 || category > 90 {
 		return 0, &RangeError{"LocalBusinessTax", "category", category, 0, 90}
 	}
@@ -3025,20 +3027,44 @@ func LocalBusinessTax(category, area, units int64) (int64, error) {
 	if units < 1 || units > 1_000_000 {
 		return 0, &RangeError{"LocalBusinessTax", "units", units, 1, 1_000_000}
 	}
-	return localBusinessTax(category, area, units), nil
+	if roomsOrSpaces < 5 || roomsOrSpaces > 1_000_000 {
+		return 0, &RangeError{"LocalBusinessTax", "roomsOrSpaces", roomsOrSpaces, 5, 1_000_000}
+	}
+	if additionalEmployees < 0 || additionalEmployees > 1_000_000 {
+		return 0, &RangeError{"LocalBusinessTax", "additionalEmployees", additionalEmployees, 0, 1_000_000}
+	}
+	return localBusinessTax(category, area, units, roomsOrSpaces, additionalEmployees), nil
 }
 
-func localBusinessTax(category, area, units int64) int64 {
+func localBusinessTax(category, area, units, roomsOrSpaces, additionalEmployees int64) int64 {
 	tariff := localBusinessTaxTariff(category)
-	return localBusinessTaxBase(tariff, area) + max(0, units-localBusinessTaxIncluded(tariff))*localBusinessTaxExtra(tariff, area)
+	var size int64
+	if category == 33 {
+		size = additionalEmployees
+	} else {
+		if category == 4 {
+			size = roomsOrSpaces
+		} else {
+			if category == 58 {
+				size = roomsOrSpaces
+			} else {
+				if category == 85 {
+					size = roomsOrSpaces
+				} else {
+					size = units
+				}
+			}
+		}
+	}
+	return localBusinessTaxBase(tariff, area) + max(0, size-localBusinessTaxIncluded(tariff))*localBusinessTaxExtra(tariff, area)
 }
 
 // LocalBusinessTaxEatingPlace computes the yearly county business tax of a restaurant or other eating
-// place, by number of seats. The only complete published schedule that could be opened is from 2012:
-// confirm the amount.
+// place, by number of seats. The fees come from Appendix E of a February 2012 draft report for
+// Miami-Dade County Citizens’ Independent Transportation Trust. Confirm the amount with the county.
 //
-// Law: Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current
-// Business Fees; Miami-Dade County Code ch. 8A
+// Law: Current Business Fees, Appendix E of the February 2012 draft transit study prepared for
+// Miami-Dade County Citizens’ Independent Transportation Trust; Miami-Dade County Code ch. 8A
 //
 // Arguments:
 //   - seats: Number of seats (whole number)
@@ -3079,10 +3105,11 @@ func localBusinessTaxEatingPlace(seats, area int64) int64 {
 }
 
 // LocalBusinessTaxParking computes the yearly county business tax of a parking facility, by number of
-// spaces. The only complete published schedule that could be opened is from 2012: confirm the amount.
+// spaces. The fees come from Appendix E of a February 2012 draft report for Miami-Dade County
+// Citizens’ Independent Transportation Trust. Confirm the amount with the county.
 //
-// Law: Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current
-// Business Fees; Miami-Dade County Code ch. 8A
+// Law: Current Business Fees, Appendix E of the February 2012 draft transit study prepared for
+// Miami-Dade County Citizens’ Independent Transportation Trust; Miami-Dade County Code ch. 8A
 //
 // Arguments:
 //   - spaces: Number of spaces (whole number)
@@ -3123,11 +3150,12 @@ func localBusinessTaxParking(spaces, area int64) int64 {
 }
 
 // LocalBusinessTaxOfficeSpace computes the yearly county business tax on commercial, industrial or
-// office space, by total square feet. The only complete published schedule that could be opened is
-// from 2012: confirm the amount.
+// office space, by total square feet. The fees come from Appendix E of a February 2012 draft report
+// for Miami-Dade County Citizens’ Independent Transportation Trust. Confirm the amount with the
+// county.
 //
-// Law: Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current
-// Business Fees; Miami-Dade County Code ch. 8A
+// Law: Current Business Fees, Appendix E of the February 2012 draft transit study prepared for
+// Miami-Dade County Citizens’ Independent Transportation Trust; Miami-Dade County Code ch. 8A
 //
 // Arguments:
 //   - squareFeet: Number of squareFeet (whole number)

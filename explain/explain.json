@@ -5105,10 +5105,10 @@
   "theorems": [
    {
     "name": "intangible_correct",
-    "title": "The intangible tax follows the Florida share of the security and stops at the value of the Florida property",
-    "says": "let s be the value of the Florida real property divided by the value of all security, to six decimals, and p the nearest cent to the new debt times s. Without other security s is exactly 1. The tax is the nearest cent to 0.2% of the smaller of p and the value of the Florida property.",
-    "why": "the earlier version taxed the whole loan. The first three worked cases are the state's own: $151,250 of debt bears $300.00 if the property is worth $150,000, and $151.25 if half of the security is in Florida; $1,000,000 bears $500.00 if $250,000 of $1,000,000 of security is Florida real property. $100,000 on property worth $80,000 bears $160.00, and $100,000 that refinances $60,000 bears $80.00.",
-    "limits": "if all security is Florida real property and personal property, the owner may choose another split. How the value limit works together with an old balance is not said; the rule applies it to the new part.",
+    "title": "Only the final intangible tax is rounded",
+    "says": "if new debt is at most all security, multiply it by the Florida value and divide by 500 times all security. Above that point divide the Florida value by 500. Round to the nearest cent, halves up.",
+    "why": "the Department’s three examples all have simple fractions. A third of $100 million gives $66,666.67. At half of $4.99 the tax is still below a half cent.",
+    "limits": "ordinary apportionment, without the optional first-collateral election. The value limit applies to the new part of the debt.",
     "file": "proofs/TaxKernel/Florida/Documents.lean"
    },
    {
@@ -9747,10 +9747,10 @@
    },
    {
     "name": "taxTableBelow",
-    "shown": "$100,000",
-    "cite": "Instructions for Form 1040 (2026), line 16; IRC 3(a)(2)",
-    "source": "federal/pubs/i1040gi-2026-draft.txt",
-    "quote": "If the amount on line 5 is less than $100,000, use the Tax Table"
+    "shown": "100,000",
+    "cite": "Final 2026 Tax Table, last row, IRC 3(a)(2)",
+    "source": "federal/pubs/i1040tt-2026.raw.txt",
+    "quote": "99,950 100,000 16,707 11,501 16,707 14,896"
    },
    {
     "name": "taxTableWideRowsFrom",
@@ -13063,10 +13063,10 @@
    },
    {
     "name": "contribCredit_correct",
-    "title": "Credit for plan contributions: the yearly share, cut by 2% for each employee above 50, and exact",
-    "says": "for one employee the credit is the nearest cent to the contribution (at most $1,000) x the share of the year (100, 100, 75, 50, 25%, then nothing) x (100% less 2% for each employee above 50). The product of the two percentages is a whole number per 100,000, so no second rounding is hidden in it. At 100 employees and from the sixth year the credit is zero.",
-    "why": "the year the plan starts and the year after both count at 100%, which is easy to read as one year only.",
-    "limits": "employees paid above an indexed limit do not count, and defined benefit plans have no such credit.",
+    "title": "The $1,000 ceiling limits the credit after applying the plan-year percentage",
+    "says": "for an employee within the wage limit, take 100%, 100%, 75%, 50% or 25% of contributions by year, cap at $1,000 and reduce that credit by 2% per employee above 50. Round once. At 100 employees or from year six on the result is zero.",
+    "why": "$2,000 in year three gives a capped $1,000 at 50 employees and $980 at 51. Limiting the contribution itself would give only $750 at 50.",
+    "limits": "a single employee’s share, before adding across employees. The third-year shortcut in the instructions allows $1,334 of contributions, which at 75% exceeds the statutory ceiling by 50 cents.",
     "file": "proofs/TaxKernel/Federal/Special.lean"
    }
   ],
@@ -13107,11 +13107,18 @@
     "quote": "1st | 100% | 2nd | 75% | 3rd | 50% | 4th | 25% |"
    },
    {
-    "name": "planStartupSmallEmployees",
-    "shown": "50 employees",
-    "cite": "IRC 45E(e)(4)",
+    "name": "planContributionMostPerEmployee",
+    "shown": "$1,000",
+    "cite": "IRC 45E(f)(2)(A)",
     "source": "federal/usc/sections/s45E.txt",
-    "quote": "if section 408(p)(2)(C)(i) was applied by substituting “50 employees” for “100 employees”"
+    "quote": "with respect to any employee of the employer shall not exceed $1,000."
+   },
+   {
+    "name": "planContributionReductionAbove",
+    "shown": "50 employees",
+    "cite": "IRC 45E(f)(2)(B)(ii)",
+    "source": "federal/usc/sections/s45E.txt",
+    "quote": "for each employee of the employer for the preceding taxable year in excess of 50 employees."
    },
    {
     "name": "planContributionCutPerEmployee",
@@ -13119,13 +13126,6 @@
     "cite": "IRC 45E(f)(2)(B)(ii)",
     "source": "federal/usc/sections/s45E.txt",
     "quote": "a percentage equal to 2 percentage points for each employee of the employer for the preceding taxable year in excess of 50 employees."
-   },
-   {
-    "name": "planContributionMostPerEmployee",
-    "shown": "$1,000",
-    "cite": "IRC 45E(f)(2)(A)",
-    "source": "federal/usc/sections/s45E.txt",
-    "quote": "with respect to any employee of the employer shall not exceed $1,000."
    }
   ]
  },
@@ -13391,7 +13391,7 @@
     "title": "Fuel rates built from the Code equal the rates printed on Form 720",
     "says": "for every fuel with its own line on the form, the sum of the statutory parts used by the rules is exactly the printed rate; on inland waterways the two printed lines are the two parts.",
     "why": "the 0.1 cent sits in another paragraph than the main rate, and is easily lost or added twice. Here two official sources, read separately, agree line by line.",
-    "limits": "buses (IRC 4041(a)(1)(C)(iii)) have no printed line, so that rate rests on the statute alone.",
+    "limits": "buses (IRC 4041(a)(1)(C)(iii)) and alcohol fuel made from natural gas (IRC 4041(m)) have no separate printed rate lines. The bus rate rests on the statute. Methanol and ethanol are compared with the instructions for line 79, Other fuels.",
     "file": "proofs/TaxKernel/Federal/Excise.lean"
    },
    {
@@ -13456,13 +13456,13 @@
     "title": "Fuel rates built from the Code equal the rates printed on Form 720",
     "says": "for every fuel with its own line on the form, the sum of the statutory parts used by the rules is exactly the printed rate; on inland waterways the two printed lines are the two parts.",
     "why": "the 0.1 cent sits in another paragraph than the main rate, and is easily lost or added twice. Here two official sources, read separately, agree line by line.",
-    "limits": "buses (IRC 4041(a)(1)(C)(iii)) have no printed line, so that rate rests on the statute alone.",
+    "limits": "buses (IRC 4041(a)(1)(C)(iii)) and alcohol fuel made from natural gas (IRC 4041(m)) have no separate printed rate lines. The bus rate rests on the statute. Methanol and ethanol are compared with the instructions for line 79, Other fuels.",
     "file": "proofs/TaxKernel/Federal/Excise.lean"
    },
    {
     "name": "fuel_all",
     "title": "Aviation, alternative fuels and the tank charge",
-    "says": "the sixth aviation option charges the full kerosene rate. Alternative fuels have seven basic rates including two natural gas alcohol rates. Some exempt uses still pay the tank charge.",
+    "says": "the sixth aviation option charges the full kerosene rate. Alternative fuels have seven basic rates including two natural gas alcohol rates. Farm use still pays the tank charge on the four covered liquids. The bus exemption alone covers only CNG.",
     "why": "adding a blanket tank charge would overtax LPG, CNG and LNG.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Excise.lean"
@@ -13600,13 +13600,13 @@
     "title": "Fuel rates built from the Code equal the rates printed on Form 720",
     "says": "for every fuel with its own line on the form, the sum of the statutory parts used by the rules is exactly the printed rate; on inland waterways the two printed lines are the two parts.",
     "why": "the 0.1 cent sits in another paragraph than the main rate, and is easily lost or added twice. Here two official sources, read separately, agree line by line.",
-    "limits": "buses (IRC 4041(a)(1)(C)(iii)) have no printed line, so that rate rests on the statute alone.",
+    "limits": "buses (IRC 4041(a)(1)(C)(iii)) and alcohol fuel made from natural gas (IRC 4041(m)) have no separate printed rate lines. The bus rate rests on the statute. Methanol and ethanol are compared with the instructions for line 79, Other fuels.",
     "file": "proofs/TaxKernel/Federal/Excise.lean"
    },
    {
     "name": "fuel_all",
     "title": "Aviation, alternative fuels and the tank charge",
-    "says": "the sixth aviation option charges the full kerosene rate. Alternative fuels have seven basic rates including two natural gas alcohol rates. Some exempt uses still pay the tank charge.",
+    "says": "the sixth aviation option charges the full kerosene rate. Alternative fuels have seven basic rates including two natural gas alcohol rates. Farm use still pays the tank charge on the four covered liquids. The bus exemption alone covers only CNG.",
     "why": "adding a blanket tank charge would overtax LPG, CNG and LNG.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Excise.lean"
@@ -13629,6 +13629,13 @@
    }
   ],
   "constants": [
+   {
+    "name": "fuelLustRate",
+    "shown": "0.1 cent",
+    "cite": "IRC 4081(a)(2)(B)",
+    "source": "federal/usc/sections/s4081.txt",
+    "quote": "The rates of tax specified in subparagraph (A) shall each be increased by 0.1 cent per gallon."
+   },
    {
     "name": "fuelLpgRate",
     "shown": "18.3 cents",
@@ -13656,13 +13663,6 @@
     "cite": "IRC 4081(a)(2)(A)(i)",
     "source": "federal/usc/sections/s4081.txt",
     "quote": "in the case of gasoline other than aviation gasoline, 18.3 cents per gallon"
-   },
-   {
-    "name": "fuelLustRate",
-    "shown": "0.1 cent",
-    "cite": "IRC 4081(a)(2)(B)",
-    "source": "federal/usc/sections/s4081.txt",
-    "quote": "The rates of tax specified in subparagraph (A) shall each be increased by 0.1 cent per gallon."
    },
    {
     "name": "fuelCoalOrBiomassLiquidRate",
@@ -13694,7 +13694,7 @@
     "title": "Fuel rates built from the Code equal the rates printed on Form 720",
     "says": "for every fuel with its own line on the form, the sum of the statutory parts used by the rules is exactly the printed rate; on inland waterways the two printed lines are the two parts.",
     "why": "the 0.1 cent sits in another paragraph than the main rate, and is easily lost or added twice. Here two official sources, read separately, agree line by line.",
-    "limits": "buses (IRC 4041(a)(1)(C)(iii)) have no printed line, so that rate rests on the statute alone.",
+    "limits": "buses (IRC 4041(a)(1)(C)(iii)) and alcohol fuel made from natural gas (IRC 4041(m)) have no separate printed rate lines. The bus rate rests on the statute. Methanol and ethanol are compared with the instructions for line 79, Other fuels.",
     "file": "proofs/TaxKernel/Federal/Excise.lean"
    },
    {
@@ -14527,18 +14527,25 @@
   ],
   "constants": [
    {
-    "name": "gallonsPerOilBarrel",
-    "shown": "42",
-    "cite": "IRC 4612(a)(8)",
-    "source": "federal/usc/sections/s4612.txt",
-    "quote": "The term “barrel” means 42 United States gallons."
-   },
-   {
     "name": "petroleumSuperfundRate",
     "shown": "$0.18",
     "cite": "Instructions for Form 6627 (Rev. January 2026), Part I; IRC 4611(c)",
     "source": "federal/pubs/i6627.raw.txt",
     "quote": "For 2026, the petroleum Superfund tax rate is $0.18 per barrel."
+   },
+   {
+    "name": "petroleumSuperfundRate2027",
+    "shown": "$0.18",
+    "cite": "Rev. Proc. 2026-35, sec. 3.49, IRC 4611(c)",
+    "source": "federal/pubs/rp-26-35.txt",
+    "quote": "Hazardous Substance Superfund financing rate of $0.18 per barrel under § 4611(c)(2)(A) and the applicable Oil Spill Liability Trust Fund financing rate of $0.00 per barrel"
+   },
+   {
+    "name": "gallonsPerOilBarrel",
+    "shown": "42",
+    "cite": "IRC 4612(a)(8)",
+    "source": "federal/usc/sections/s4612.txt",
+    "quote": "The term “barrel” means 42 United States gallons."
    }
   ]
  },
@@ -14546,10 +14553,10 @@
   "theorems": [
    {
     "name": "chemicalTax_all",
-    "title": "Qualifying chemical uses are excluded before the per-ton calculation",
-    "says": "every taxable line uses the printed rate in millionths of a dollar per ton. Every exempt line returns zero.",
-    "why": "a chemical can be taxable in one process and exempt in another.",
-    "limits": "exemption eligibility, certifications and any later diversion must be checked separately.",
+    "title": "Chemical exemptions depend on both the substance and its use",
+    "says": "only the listed chemicals get relief for the selected use. Otherwise apply that chemical’s per-ton rate and round once.",
+    "why": "cadmium has no fuel exemption and chromite is distinct from recycled chromium.",
+    "limits": "the user checks the facts of the use, proof of export, registration, corrective actions and any later diversion.",
     "file": "proofs/TaxKernel/Federal/Excise.lean"
    },
    {
@@ -19620,14 +19627,6 @@
     "why": "software may or may not split at July 1, 2026, since both halves have the same rate. Either is within a cent, so a one-cent difference from a Department bill is not an error.",
     "limits": "",
     "file": "proofs/TaxKernel/Florida/Filing.lean"
-   },
-   {
-    "name": "estimate_charges",
-    "title": "Short estimates cost 24% a year under the statute; the Department's form charges less",
-    "says": "penalty and interest are each the nearest cent to 12% × underpayment × days / 365. On $10,000 short for 335 days each is $1,101.37, while interest at the floating 2026 rate is $1,009.59: $91.78 less. With the form's rate the interest is the nearest cent to 12% (days in 2025) or 11% (days from January 2026 to June 2027) × underpayment × days / 365.",
-    "why": "a finding. Statute and form disagree about the interest rate, and s. 220.807 also points to a floating rate \"applicable to this chapter\" of at most 12%. The kernel asks which one to use and shows the price of the question.",
-    "limits": "neither source says whether to divide by 365 or 366 days; 2025 to 2027 have 365. The form does not say whether to use the nine-decimal daily factor of `FloridaInterest`, which can differ by a cent on large amounts.",
-    "file": "proofs/TaxKernel/Florida/Filing.lean"
    }
   ],
   "constants": [
@@ -19808,10 +19807,10 @@
   "theorems": [
    {
     "name": "estimate_charges",
-    "title": "Short estimates cost 24% a year under the statute; the Department's form charges less",
-    "says": "penalty and interest are each the nearest cent to 12% × underpayment × days / 365. On $10,000 short for 335 days each is $1,101.37, while interest at the floating 2026 rate is $1,009.59: $91.78 less. With the form's rate the interest is the nearest cent to 12% (days in 2025) or 11% (days from January 2026 to June 2027) × underpayment × days / 365.",
-    "why": "a finding. Statute and form disagree about the interest rate, and s. 220.807 also points to a floating rate \"applicable to this chapter\" of at most 12%. The kernel asks which one to use and shows the price of the question.",
-    "limits": "neither source says whether to divide by 365 or 366 days; 2025 to 2027 have 365. The form does not say whether to use the nine-decimal daily factor of `FloridaInterest`, which can differ by a cent on large amounts.",
+    "title": "Underpaid estimates draw a fixed penalty and floating interest",
+    "says": "the penalty is 12% a year. Interest uses 0.000328767 a day in 2025 and 0.000301370 from January 2026 through June 2027. Round each charge to cents.",
+    "why": "on $10,000 for 100 days in 2026 the penalty is $328.77 and interest $301.37. The two charges differ even though s. 220.34(2)(a) names 12% for both.",
+    "limits": "one rate period per calculation. All listed years have 365 days.",
     "file": "proofs/TaxKernel/Florida/Filing.lean"
    }
   ],
@@ -19836,21 +19835,14 @@
   "theorems": [
    {
     "name": "estimate_charges",
-    "title": "Short estimates cost 24% a year under the statute; the Department's form charges less",
-    "says": "penalty and interest are each the nearest cent to 12% × underpayment × days / 365. On $10,000 short for 335 days each is $1,101.37, while interest at the floating 2026 rate is $1,009.59: $91.78 less. With the form's rate the interest is the nearest cent to 12% (days in 2025) or 11% (days from January 2026 to June 2027) × underpayment × days / 365.",
-    "why": "a finding. Statute and form disagree about the interest rate, and s. 220.807 also points to a floating rate \"applicable to this chapter\" of at most 12%. The kernel asks which one to use and shows the price of the question.",
-    "limits": "neither source says whether to divide by 365 or 366 days; 2025 to 2027 have 365. The form does not say whether to use the nine-decimal daily factor of `FloridaInterest`, which can differ by a cent on large amounts.",
+    "title": "Underpaid estimates draw a fixed penalty and floating interest",
+    "says": "the penalty is 12% a year. Interest uses 0.000328767 a day in 2025 and 0.000301370 from January 2026 through June 2027. Round each charge to cents.",
+    "why": "on $10,000 for 100 days in 2026 the penalty is $328.77 and interest $301.37. The two charges differ even though s. 220.34(2)(a) names 12% for both.",
+    "limits": "one rate period per calculation. All listed years have 365 days.",
     "file": "proofs/TaxKernel/Florida/Filing.lean"
    }
   ],
   "constants": [
-   {
-    "name": "flEstimatedTaxInterestRate",
-    "shown": "12 percent",
-    "cite": "s. 220.34(2)(a), Fla. Stat. (2026)",
-    "source": "florida/statutes/txt/ch220.txt",
-    "quote": "the taxpayer shall be liable for interest at the rate of 12 percent per year"
-   },
    {
     "name": "flInterestRate2025",
     "shown": "12%",
@@ -26309,7 +26301,7 @@
    {
     "name": "mdcBalHarbourLateSecond",
     "shown": "10%",
-    "cite": "Bal Harbour Village resort tax packet (2023), item 7(b)",
+    "cite": "Bal Harbour Village resort tax packet (2023), item 7(b), and FY 2027 Fee Schedule, s. 18-38 (ambiguous base)",
     "source": "miami-dade/pubs/balharbour-btr-2023.txt",
     "quote": "shall pay a second delinquency of 10% of the amount of the tax in addition to the full amount of the tax and the 10% penalty first imposed"
    }
@@ -26662,6 +26654,14 @@
     "says": "every rate used for electricity, water, natural, liquefied and manufactured gas and percentage-rated fuel oil is between 0 and 10%, and every per-gallon rate is at most 4 cents.",
     "why": "the database is self-reported and old; this compares it with the statute, line by line.",
     "limits": "places whose entry is blank or unusable are not in the tables. A blank is not proof that no tax is due.",
+    "file": "proofs/TaxKernel/MiamiDade/Local.lean"
+   },
+   {
+    "name": "fuelOil_electricity",
+    "title": "The full four-cent ceiling applies wherever the table charges for fuel oil",
+    "says": "every nonzero fuel oil entry in either table has an electricity entry for that place at the statutory maximum.",
+    "why": "a future cut in electricity tax must trigger review of the ceiling. Surfside’s 5% is its fuel oil rate.",
+    "limits": "",
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
    },
    {
@@ -27981,8 +27981,16 @@
  "MiamiDadeUtilityTaxFuelOil": {
   "theorems": [
    {
+    "name": "fuelOil_electricity",
+    "title": "The full four-cent ceiling applies wherever the table charges for fuel oil",
+    "says": "every nonzero fuel oil entry in either table has an electricity entry for that place at the statutory maximum.",
+    "why": "a future cut in electricity tax must trigger review of the ceiling. Surfside’s 5% is its fuel oil rate.",
+    "limits": "",
+    "file": "proofs/TaxKernel/MiamiDade/Local.lean"
+   },
+   {
     "name": "fuelOil_correct",
-    "title": "Fuel oil above 40 cents a gallon: the 10% rate never matters, the tax is 4 cents a gallon",
+    "title": "In the unincorporated area the fuel oil ceiling binds at 40 cents a gallon",
     "says": "for non-engine use the tax is the smaller of the reported percentage of the price and 4 cents a gallon, each to the nearest cent. In the unincorporated area (10%), once the price is at least 40 cents a gallon, it equals the 4-cent amount, the same as in the cities that reported \"$.04/gal\".",
     "why": "taking the database's \"10%\" at face value would overcharge fuel oil about tenfold at current prices.",
     "limits": "",
@@ -28208,8 +28216,16 @@
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
    },
    {
+    "name": "fuelOil_electricity",
+    "title": "The full four-cent ceiling applies wherever the table charges for fuel oil",
+    "says": "every nonzero fuel oil entry in either table has an electricity entry for that place at the statutory maximum.",
+    "why": "a future cut in electricity tax must trigger review of the ceiling. Surfside’s 5% is its fuel oil rate.",
+    "limits": "",
+    "file": "proofs/TaxKernel/MiamiDade/Local.lean"
+   },
+   {
     "name": "fuelOil_correct",
-    "title": "Fuel oil above 40 cents a gallon: the 10% rate never matters, the tax is 4 cents a gallon",
+    "title": "In the unincorporated area the fuel oil ceiling binds at 40 cents a gallon",
     "says": "for non-engine use the tax is the smaller of the reported percentage of the price and 4 cents a gallon, each to the nearest cent. In the unincorporated area (10%), once the price is at least 40 cents a gallon, it equals the 4-cent amount, the same as in the cities that reported \"$.04/gal\".",
     "why": "taking the database's \"10%\" at face value would overcharge fuel oil about tenfold at current prices.",
     "limits": "",
@@ -28638,7 +28654,7 @@
     "title": "The receipt costs a fixed amount up to the included size, then exactly the printed step for each further unit",
     "says": "for each of the 91 categories, in either area, one more unit changes nothing while the size is below the included number, and adds exactly the extra amount from there on.",
     "why": "the edge is the tenth employee, not the eleventh or the ninth. Charging the step on all employees instead of those beyond ten is the likely mistake.",
-    "limits": "the amounts are from 2012. For dealers in intangible property the included number is an assumption.",
+    "limits": "the 2012 lodging and mobile home rows start at five. A dealer in intangible property supplies the confirmed additional count directly.",
     "file": "proofs/TaxKernel/MiamiDade/BusinessTax.lean"
    },
    {
@@ -28668,7 +28684,7 @@
    {
     "name": "transfer_county",
     "title": "The maximum county transfer fee clears the $3 floor",
-    "says": "for every category, area and size in the schedule, the maximum transfer fee is the smaller of $25 and 10% of the tax rounded to cents.",
+    "says": "for every category, area and size of at least one in the schedule, the maximum transfer fee is the smaller of $25 and 10% of the tax rounded to cents.",
     "why": "the county schedule already puts the maximum charge above the floor. A lower local charge can still trigger the floor.",
     "limits": "relies on the 2012 amounts.",
     "file": "proofs/TaxKernel/MiamiDade/BusinessTax.lean"
@@ -28678,266 +28694,266 @@
    {
     "name": "mdcLbtStandardCity",
     "shown": "$45.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Administrative Office/Operation Center $45.00 $75.00 1 to 10 emp. $4.50 $7.50 Each add'l emp."
    },
    {
     "name": "mdcLbtContractorCity",
     "shown": "$45.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Contractors / Construction Industry $45.00 $75.00 1 to 10 emp. $3.00 $5.00 Each add'l emp."
    },
    {
     "name": "mdcLbtRoomsCity",
     "shown": "$60.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Apartments / Hotel / Motel $60.00 $100.00 5 to 10 units Boarding Home $3.00 $5.00 Each add'l unit"
    },
    {
     "name": "mdcLbtDeviceCity",
     "shown": "$37.50",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Amusement Facility / Device (non coin) $37.50 $62.50 1st unit $22.50 $37.50 Each add'l unit"
    },
    {
     "name": "mdcLbtIntangibleCity",
     "shown": "$150.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Dealer in Intangible Personal Property $150.00 $250.00 $4.50 $7.50 Each add'l emp."
    },
    {
     "name": "mdcLbtConsultantCity",
     "shown": "$60.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Consultant $60.00 $100.00"
    },
    {
     "name": "mdcLbtAttorneyCity",
     "shown": "$70.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Attorney $70.00 $110.00"
    },
    {
     "name": "mdcLbtAssistedLivingCity",
     "shown": "$150.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Assisted Living Facility $150.00 $250.00"
    },
    {
     "name": "mdcLbtBankCity",
     "shown": "$270.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Bank/Savings/Trust Co. $270.00 $450.00"
    },
    {
     "name": "mdcLbtPawnbrokerCity",
     "shown": "$450.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Pawnbroker $450.00 $750.00"
    },
    {
     "name": "mdcLbtCableCity",
     "shown": "$1,050.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Cable TV Franchise $1,050.00 $1,750.00"
    },
    {
     "name": "mdcLbtStandardCounty",
     "shown": "$75.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Administrative Office/Operation Center $45.00 $75.00 1 to 10 emp. $4.50 $7.50 Each add'l emp."
    },
    {
     "name": "mdcLbtContractorCounty",
     "shown": "$75.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Contractors / Construction Industry $45.00 $75.00 1 to 10 emp. $3.00 $5.00 Each add'l emp."
    },
    {
     "name": "mdcLbtRoomsCounty",
     "shown": "$100.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Apartments / Hotel / Motel $60.00 $100.00 5 to 10 units Boarding Home $3.00 $5.00 Each add'l unit"
    },
    {
     "name": "mdcLbtDeviceCounty",
     "shown": "$62.50",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Amusement Facility / Device (non coin) $37.50 $62.50 1st unit $22.50 $37.50 Each add'l unit"
    },
    {
     "name": "mdcLbtIntangibleCounty",
     "shown": "$250.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Dealer in Intangible Personal Property $150.00 $250.00 $4.50 $7.50 Each add'l emp."
    },
    {
     "name": "mdcLbtConsultantCounty",
     "shown": "$100.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Consultant $60.00 $100.00"
    },
    {
     "name": "mdcLbtAttorneyCounty",
     "shown": "$110.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Attorney $70.00 $110.00"
    },
    {
     "name": "mdcLbtAssistedLivingCounty",
     "shown": "$250.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Assisted Living Facility $150.00 $250.00"
    },
    {
     "name": "mdcLbtBankCounty",
     "shown": "$450.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Bank/Savings/Trust Co. $270.00 $450.00"
    },
    {
     "name": "mdcLbtPawnbrokerCounty",
     "shown": "$750.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Pawnbroker $450.00 $750.00"
    },
    {
     "name": "mdcLbtCableCounty",
     "shown": "$1,750.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Cable TV Franchise $1,050.00 $1,750.00"
    },
    {
     "name": "mdcLbtStandardIncluded",
     "shown": "10",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Administrative Office/Operation Center $45.00 $75.00 1 to 10 emp. $4.50 $7.50 Each add'l emp."
    },
    {
     "name": "mdcLbtContractorIncluded",
     "shown": "10",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Contractors / Construction Industry $45.00 $75.00 1 to 10 emp. $3.00 $5.00 Each add'l emp."
    },
    {
     "name": "mdcLbtRoomsIncluded",
     "shown": "10",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Apartments / Hotel / Motel $60.00 $100.00 5 to 10 units Boarding Home $3.00 $5.00 Each add'l unit"
    },
    {
     "name": "mdcLbtDeviceIncluded",
     "shown": "1",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Amusement Facility / Device (non coin) $37.50 $62.50 1st unit $22.50 $37.50 Each add'l unit"
    },
    {
     "name": "mdcLbtStandardExtraCity",
     "shown": "$4.50",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Administrative Office/Operation Center $45.00 $75.00 1 to 10 emp. $4.50 $7.50 Each add'l emp."
    },
    {
     "name": "mdcLbtContractorExtraCity",
     "shown": "$3.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Contractors / Construction Industry $45.00 $75.00 1 to 10 emp. $3.00 $5.00 Each add'l emp."
    },
    {
     "name": "mdcLbtRoomsExtraCity",
     "shown": "$3.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Apartments / Hotel / Motel $60.00 $100.00 5 to 10 units Boarding Home $3.00 $5.00 Each add'l unit"
    },
    {
     "name": "mdcLbtDeviceExtraCity",
     "shown": "$22.50",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Amusement Facility / Device (non coin) $37.50 $62.50 1st unit $22.50 $37.50 Each add'l unit"
    },
    {
     "name": "mdcLbtIntangibleExtraCity",
     "shown": "$4.50",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Dealer in Intangible Personal Property $150.00 $250.00 $4.50 $7.50 Each add'l emp."
    },
    {
     "name": "mdcLbtShipCity",
     "shown": "$120.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Cruise Line / Dinner Cruise $120.00 $200.00 Per ship"
    },
    {
     "name": "mdcLbtStandardExtraCounty",
     "shown": "$7.50",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Administrative Office/Operation Center $45.00 $75.00 1 to 10 emp. $4.50 $7.50 Each add'l emp."
    },
    {
     "name": "mdcLbtContractorExtraCounty",
     "shown": "$5.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Contractors / Construction Industry $45.00 $75.00 1 to 10 emp. $3.00 $5.00 Each add'l emp."
    },
    {
     "name": "mdcLbtRoomsExtraCounty",
     "shown": "$5.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Apartments / Hotel / Motel $60.00 $100.00 5 to 10 units Boarding Home $3.00 $5.00 Each add'l unit"
    },
    {
     "name": "mdcLbtDeviceExtraCounty",
     "shown": "$37.50",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Amusement Facility / Device (non coin) $37.50 $62.50 1st unit $22.50 $37.50 Each add'l unit"
    },
    {
     "name": "mdcLbtIntangibleExtraCounty",
     "shown": "$7.50",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Dealer in Intangible Personal Property $150.00 $250.00 $4.50 $7.50 Each add'l emp."
    },
    {
     "name": "mdcLbtShipCounty",
     "shown": "$200.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Cruise Line / Dinner Cruise $120.00 $200.00 Per ship"
    }
@@ -28958,77 +28974,77 @@
    {
     "name": "mdcLbtSeats4Start",
     "shown": "150",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$180.00 $300.00 150 & over"
    },
    {
     "name": "mdcLbtSeats4City",
     "shown": "$180.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$180.00 $300.00 150 & over"
    },
    {
     "name": "mdcLbtSeats3Start",
     "shown": "75",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$135.00 $225.00 75 to 149 seats"
    },
    {
     "name": "mdcLbtSeats3City",
     "shown": "$135.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$135.00 $225.00 75 to 149 seats"
    },
    {
     "name": "mdcLbtSeats2Start",
     "shown": "31",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$90.00 $150.00 31 to 74 seats"
    },
    {
     "name": "mdcLbtSeats2City",
     "shown": "$90.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$90.00 $150.00 31 to 74 seats"
    },
    {
     "name": "mdcLbtSeats1City",
     "shown": "$45.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Eating Establishment $45.00 $75.00 1 to 30 seats"
    },
    {
     "name": "mdcLbtSeats4County",
     "shown": "$300.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$180.00 $300.00 150 & over"
    },
    {
     "name": "mdcLbtSeats3County",
     "shown": "$225.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$135.00 $225.00 75 to 149 seats"
    },
    {
     "name": "mdcLbtSeats2County",
     "shown": "$150.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$90.00 $150.00 31 to 74 seats"
    },
    {
     "name": "mdcLbtSeats1County",
     "shown": "$75.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Eating Establishment $45.00 $75.00 1 to 30 seats"
    }
@@ -29049,77 +29065,77 @@
    {
     "name": "mdcLbtSpaces4Start",
     "shown": "150",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$180.00 $300.00 150 and up"
    },
    {
     "name": "mdcLbtSpaces4City",
     "shown": "$180.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$180.00 $300.00 150 and up"
    },
    {
     "name": "mdcLbtSpaces3Start",
     "shown": "75",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$135.00 $225.00 75 - 149"
    },
    {
     "name": "mdcLbtSpaces3City",
     "shown": "$135.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$135.00 $225.00 75 - 149"
    },
    {
     "name": "mdcLbtSpaces2Start",
     "shown": "31",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$90.00 $150.00 31 - 74"
    },
    {
     "name": "mdcLbtSpaces2City",
     "shown": "$90.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$90.00 $150.00 31 - 74"
    },
    {
     "name": "mdcLbtSpaces1City",
     "shown": "$45.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Parking Facility $45.00 $75.00 30-Jan"
    },
    {
     "name": "mdcLbtSpaces4County",
     "shown": "$300.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$180.00 $300.00 150 and up"
    },
    {
     "name": "mdcLbtSpaces3County",
     "shown": "$225.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$135.00 $225.00 75 - 149"
    },
    {
     "name": "mdcLbtSpaces2County",
     "shown": "$150.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$90.00 $150.00 31 - 74"
    },
    {
     "name": "mdcLbtSpaces1County",
     "shown": "$75.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Parking Facility $45.00 $75.00 30-Jan"
    }
@@ -29140,35 +29156,35 @@
    {
     "name": "mdcLbtOffice2Start",
     "shown": "250,001",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$225.00 $375.00 250,001 & up"
    },
    {
     "name": "mdcLbtOffice2City",
     "shown": "$225.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$225.00 $375.00 250,001 & up"
    },
    {
     "name": "mdcLbtOffice1City",
     "shown": "$75.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Commercial/ Indus/ Office Space $75.00 $125.00"
    },
    {
     "name": "mdcLbtOffice2County",
     "shown": "$375.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$225.00 $375.00 250,001 & up"
    },
    {
     "name": "mdcLbtOffice1County",
     "shown": "$125.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Commercial/ Indus/ Office Space $75.00 $125.00"
    }
@@ -29283,7 +29299,7 @@
    {
     "name": "transfer_county",
     "title": "The maximum county transfer fee clears the $3 floor",
-    "says": "for every category, area and size in the schedule, the maximum transfer fee is the smaller of $25 and 10% of the tax rounded to cents.",
+    "says": "for every category, area and size of at least one in the schedule, the maximum transfer fee is the smaller of $25 and 10% of the tax rounded to cents.",
     "why": "the county schedule already puts the maximum charge above the floor. A lower local charge can still trigger the floor.",
     "limits": "relies on the 2012 amounts.",
     "file": "proofs/TaxKernel/MiamiDade/BusinessTax.lean"

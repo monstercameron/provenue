@@ -20,7 +20,6 @@ var sources = map[string]string{
 	"federal/pubs/fr-2025-21000-tier2-2026.htm":         "https://www.govinfo.gov/content/pkg/FR-2025-11-25/html/2025-21000.htm",
 	"federal/pubs/fr-2026-15530-cbp-fees-2027.htm":      "https://www.govinfo.gov/content/pkg/FR-2026-07-31/html/2026-15530.htm",
 	"federal/pubs/fr-2026-21796-ssa-2027.raw.txt":       "https://www.govinfo.gov/content/pkg/FR-2026-10-26/pdf/2026-21796.pdf",
-	"federal/pubs/i1040gi-2026-draft.txt":               "https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf",
 	"federal/pubs/i1040tt-2026.raw.txt":                 "https://www.irs.gov/pub/irs-pdf/i1040tt.pdf",
 	"federal/pubs/i2210.raw.txt":                        "https://www.irs.gov/pub/irs-pdf/i2210.pdf",
 	"federal/pubs/i2290.raw.txt":                        "https://www.irs.gov/pub/irs-pdf/i2290.pdf",
