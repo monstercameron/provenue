@@ -26,6 +26,8 @@ COMPILER = re.compile(
     re.I,
 )
 
+PROOF_ERROR = re.compile(r"Tactic .+ (?:failed|proved)|omega could not prove|maximum number of heartbeats", re.I)
+
 
 def cmd(args, root, env, timeout=245):
     start = time.monotonic()
@@ -39,6 +41,9 @@ def cmd(args, root, env, timeout=245):
 
 def classify(title, output, tests):
     if title.startswith("Lean:"):
+        first_error = "\n".join(line for line in output.splitlines() if line.startswith("error:"))
+        if PROOF_ERROR.search(first_error):
+            return {"proof"}
         return {"compiler" if COMPILER.search(output) else "proof"}
     if title.startswith("audit:"):
         return {"proof"}
@@ -248,6 +253,21 @@ def apply_exclusions(data, mutations):
                 )
                 if not corrected:
                     reasons.setdefault((*key, FORMS[2]), reason)
+    # These co-edits omitted a handwritten occurrence of the same value.
+    # Keep the observed runs for inspection but exclude them from the comparison.
+    for case in ("142", "143"):
+        for form in FORMS[1:]:
+            reasons["P", case, form] = "the frozen co-edit omitted the annual amount in the premium-adjustment theorem"
+            for arm in ARMS[1:]:
+                reasons[arm, case, form] = "the frozen co-edit omitted the annual amount in the handwritten twelve-month expectation"
+    for case in ("147", "148"):
+        for arm in ARMS[1:]:
+            reasons[arm, case, FORMS[2]] = "the frozen co-edit omitted the rate in the handwritten cross-threshold expectation"
+    for form in FORMS[1:]:
+        for case in ("149", "150"):
+            reasons["P", case, form] = "the frozen co-edit omitted the combined deed rate outside the single-family exception"
+        reasons["P", "164", form] = "the frozen co-edit omitted the state rate in the Miami-Dade sales-tax theorem"
+
     for record in data["runs"]:
         key = (record["arm"], record["id"], record["form"])
         if key in reasons:
@@ -312,29 +332,52 @@ def report(data, mutations):
         mutation = by_id[record["id"]]
         if mutation["function"] == "SocialSecurityEmployee" and record["arm"] == "P":
             why = "The adjusted Lean statements and wiring expectations used the same wage base, and the quote check found the older value in the supplied Federal Register excerpt."
-        elif mutation["function"] == "ACAPaymentA" and record["arm"] == "P":
-            why = "The premium-adjustment theorem checks a fixed calculation without comparing it with the changed parameter, and the updated wiring example expects the same wrong amount."
+        elif mutation["function"] == "MedicareEmployee" and record["arm"] == "P":
+            why = "The amended proofs and wiring expectation used 0.9%, and the quote check verified the wording for the additional Medicare rate."
+        elif mutation["function"] == "SupplementalWithheld" and record["arm"] == "P":
+            why = "The amended proof and wiring expectation used the adjacent supplemental rate, which appeared verbatim in the publication for the other side of the threshold."
         elif record["arm"] == "P":
             why = "The amended proof obligations and hand-worked tests accepted the changed value, and the quoted evidence passed the numeric and text checks."
         elif "37% bracket" in mutation["quantity"] and mutation["function"] == "FederalWithholding":
             why = "The changed reference shared the top-bracket value and the remaining published comparisons did not expose the difference."
         else:
             why = "The shipped assertions and archived comparisons accepted the changed value at all their exercised inputs."
-        lines.append(f"- {record['id']}, {record['arm']}, {record['form']}, {mutation['quantity']}. {why}")
+        witness = record["witness"]
+        lines.append(
+            f"- {record['id']}, {record['arm']}, {record['form']}, {mutation['quantity']}. "
+            f"The witness returned {witness['observed']:,} cents instead of {witness['correct']:,}. {why}"
+        )
     if not missed:
         lines.append("Every eligible run triggered at least one current check.")
     if omitted:
         lines.extend(["", "## Left out or incomplete", ""])
         for record in omitted:
-            lines.append(f"- {record['id']}, {record['arm']}, {record['form']}. {record.get('reason', record['status'])}.")
+            reason = record.get("reason", record["status"])
+            lines.append(f"- {record['id']}, {record['arm']}, {record['form']}. {reason[:1].upper() + reason[1:]}.")
     lines.extend([
         "", "## Scope", "",
         "These counts describe sensitivity for three selected entrants, the frozen edits, their shared archive and their current checks. Most edits are schedule cells, so the results share mechanisms and the observations are correlated.",
+        "Replacing one threshold leaves the separately printed base amount and adjacent thresholds in place. These runs do not test copying a whole, internally consistent schedule from the wrong year.",
         "The experiment cannot estimate how often authors make these mistakes, how they would revise related specifications, or how the approaches generalize beyond these programs.",
         "A witness establishes an output change at one input. Build-rejected cases have no executable witness from the changed sources.",
         "Standard deductions are outside the input contract of ordinary income tax, which takes already-taxable income. They appear in a cross-check but cannot independently change a program answer here.", "",
     ])
     return "\n".join(lines)
+
+
+def correct_proof_classifications(data):
+    """A dependent missing declaration after a failed tactic is not a compiler detection."""
+    for record in data["runs"]:
+        info = record.get("check", {})
+        if "compiler" not in info.get("observed", ()):
+            continue
+        for step in info["steps"]:
+            if not step["name"].startswith("Lean:") or step["status"] != "FAILED":
+                continue
+            if step["categories"] == ["compiler"] and PROOF_ERROR.search("\n".join(step["diagnostics"])):
+                step["categories"] = ["proof"]
+                info["observed"] = sorted({kind for current in info["steps"] if not current.get("stale")
+                                           and not current.get("propagated") for kind in current.get("categories", ())})
 
 
 def save(data, mutations):
@@ -349,6 +392,7 @@ def save(data, mutations):
     if actual != expected or len(actual) != len(data["runs"]):
         raise ValueError("run record must contain exactly one entry for each applicable frozen recipe")
     data = scrub(data)
+    correct_proof_classifications(data)
     apply_exclusions(data, mutations)
     output = HERE / "results.json"
     output.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
