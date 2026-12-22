@@ -58,6 +58,7 @@ def jetPrivateRate : Param := ⟨"fuelNoncommercialJetRate", 218000, "ucents", "
 def jetAirlineRate : Param := ⟨"fuelCommercialJetRate", 43000, "ucents", "4.3 cents", "IRC 4081(a)(2)(C)(i)", irc "4081", "in the case of use for commercial aviation by a person registered for such use under section 4101, 4.3 cents per gallon"⟩
 def fractionalRate : Param := ⟨"fuelFractionalOwnershipSurtax", 141000, "ucents", "14.1 cents", "IRC 4043(b)", irc "4043", "The rate of tax imposed by subsection (a) is 14.1 cents per gallon."⟩
 
+def exciseFlag (name label : String) := choice name label ["No", "Yes"]
 def aviationFuel : Rated :=
   { fn := "AviationFuelTax", title := "Federal aviation fuel tax", jur := "federal", cat := "excise"
     records := ["fed-fuel-aviation"], cite := "IRC 4081(a)(2)(A)(ii), (B), (C); 4043(b)"
@@ -65,8 +66,9 @@ def aviationFuel : Rated :=
     input := whole "gallons" "Gallons of fuel" 1000000000000
     kind := ("fuel", "Kind of fuel and use")
     first := ⟨"Aviation gasoline", avgasRate, [lust]⟩
-    rest := [⟨"Kerosene for noncommercial aviation", jetPrivateRate, [lust]⟩, ⟨"Kerosene for commercial aviation by a registered airline", jetAirlineRate, [lust]⟩,
-      ⟨"Kerosene for a nontaxable aviation use (tank fund part only)", lust, []⟩, ⟨"Surtax on fuel used in a fractional ownership program", fractionalRate, []⟩]
+    rest := [⟨"Direct tank delivery for noncommercial aviation", jetPrivateRate, [lust]⟩, ⟨"Direct tank delivery for a registered commercial airline", jetAirlineRate, [lust]⟩,
+      ⟨"Kerosene for a nontaxable aviation use (tank fund part only)", lust, []⟩, ⟨"Surtax on fuel used in a fractional ownership program", fractionalRate, []⟩,
+      ⟨"Kerosene not delivered directly into the aircraft tank", dieselRate, [lust]⟩]
     per := ucentsPerCent }
 
 def lpgRate : Param := ⟨"fuelLpgRate", 183000, "ucents", "18.3 cents", "IRC 4041(a)(2)(B)(ii)", irc "4041", "in the case of liquefied petroleum gas, 18.3 cents per energy equivalent of a gallon of gasoline"⟩
@@ -75,6 +77,8 @@ def lngRate : Param := ⟨"fuelLngRate", 243000, "ucents", "24.3 cents", "IRC 40
 def coalLiquidRate : Param := ⟨"fuelCoalOrBiomassLiquidRate", 243000, "ucents", "24.3 cents", "IRC 4041(a)(2)(B)(iii)", irc "4041",
   "liquid hydrocarbons derived from biomass (as defined in section 45K(c)(3)), 24.3 cents per gallon"⟩
 
+def naturalMethanol : Param := ⟨"naturalMethanolRate", 91500, "ucents", "9.15 cents", "IRC 4041(m)(1)(A)(i)", irc "4041", "in the case of fuel none of the alcohol in which consists of ethanol, 9.15 cents per gallon"⟩
+def naturalEthanol : Param := ⟨"naturalEthanolRate", 113000, "ucents", "11.3 cents", "IRC 4041(m)(1)(A)(ii)", irc "4041", "in any other case, 11.3 cents per gallon"⟩
 def alternativeFuel : Rated :=
   { fn := "AlternativeFuelTax", title := "Federal alternative fuel tax", jur := "federal", cat := "excise"
     records := ["fed-fuel-alternative"], cite := "IRC 4041(a)(2), (a)(3), (d)(1)"
@@ -83,8 +87,17 @@ def alternativeFuel : Rated :=
     kind := ("fuel", "Kind of fuel")
     first := ⟨"LPG (propane): gasoline gallon equivalents", lpgRate, []⟩
     rest := [⟨"Compressed natural gas: gasoline gallon equivalents", cngRate, []⟩, ⟨"Liquefied natural gas: diesel gallon equivalents", lngRate, []⟩,
-      ⟨"P-series fuel or liquefied hydrogen", gasolineRate, [lust]⟩, ⟨"Liquid fuel from coal or biomass", coalLiquidRate, [lust]⟩]
+      ⟨"P-series fuel or liquefied hydrogen", gasolineRate, [lust]⟩, ⟨"Liquid fuel from coal or biomass", coalLiquidRate, [lust]⟩,
+      ⟨"Qualifying natural gas alcohol fuel without ethanol", naturalMethanol, [lust]⟩,
+      ⟨"Qualifying natural gas alcohol fuel containing ethanol", naturalEthanol, [lust]⟩]
     per := ucentsPerCent }
+
+def alternativeTax : Rule :=
+  { alternativeFuel.rule with
+    inputs := alternativeFuel.rule.inputs ++ [choice "use" "Use under section 4041"
+      ["Taxable", "Farm or off-highway business or other base exemption", "Qualifying CNG school or intracity bus or full exemption"]]
+    body := .letE "rate" (.ifEq (v 2) 0 (pickE (v 1) 0 alternativeFuel.first alternativeFuel.rest)
+      (.ifEq (v 2) 1 (.ifLe (v 1) 2 0 lust) 0)) <| halfUp.app [v 0 * v 3, ucentsPerCent] }
 
 def equiv (label go shown : String) (value : Int) (cite source quote : String) : Item := ⟨label, ⟨go, value, "rate", shown, cite, source, quote⟩, []⟩
 def equivFirst : Item := equiv "LPG in gallons" "lpgGallonsPerEquivalent" "1.353" 135300 "Instructions for Form 720 (Rev. June 2026), alternative fuel" i720 "pounds or 1.353 gallons of LPG."
@@ -139,8 +152,8 @@ Says: for every fuel with its own line on the form, the sum of the statutory par
 Why: the 0.1 cent sits in another paragraph than the main rate, and is easily lost or added twice. Here two official sources, read separately, agree line by line.
 Limits: buses (IRC 4041(a)(1)(C)(iii)) have no printed line, so that rate rests on the statute alone. -/
 theorem fuel_rates_match_form :
-    (highwayFuel.items.take 4).map Item.value = formHighway.map (·.value) ∧ aviationFuel.items.map Item.value = formAviation.map (·.value) ∧
-    alternativeFuel.items.map Item.value = formAlternative.map (·.value) ∧
+    (highwayFuel.items.take 4).map Item.value = formHighway.map (·.value) ∧ (aviationFuel.items.take 5).map Item.value = formAviation.map (·.value) ∧
+    (alternativeFuel.items.take 5).map Item.value = formAlternative.map (·.value) ∧
     waterway.items.map Item.value = [290000, 290000 + 1000] ∧ formWaterway.map (·.value) = [290000, 1000] := by decide +kernel
 
 /-- **Gas fuels are converted to the nearest whole gallon equivalent.**
@@ -163,7 +176,7 @@ theorem equivalents_nearest (q : Int) (n : Nat) (h : n < (equivFirst :: equivRes
 Law: Instructions for Form 720 (Rev. June 2026): "10,000 gallons of LNG ÷ 1.71 = 5,848 DGE x $.243 = $1,421.06 tax".
 Says: the two rules reproduce 5,848 and $1,421.06; multiplying first and rounding once would give $1,421.05.
 Why: an official example settles a rounding question that the statute leaves open. -/
-theorem lng_example : equivalents.run [10000, 4] = 5848 ∧ alternativeFuel.rule.run [5848, 2] = 142106 ∧ halfUp.run [10000 * 243000 * 100000, 171000 * 10000] = 142105 := by
+theorem lng_example : equivalents.run [10000, 4] = 5848 ∧ alternativeTax.run [5848, 2, 0] = 142106 ∧ halfUp.run [10000 * 243000 * 100000, 171000 * 10000] = 142105 := by
   decide +kernel
 
 /-! ## Heavy highway vehicles (Form 2290) -/
@@ -186,17 +199,29 @@ def heavyAnnual : Rule :=
     inputs := [hvWeight]
     body := .ifLe hvFrom (v 0) (.ifLe (v 0) hvTop (hvBase + ceilDiv.app [.max 0 (v 0 - hvFrom), hvPounds] * hvStep) hvFlat) 0 }
 
+def mileageQuote := "to be used 5,000 miles or less (7,500 miles or less for agricultural vehicles) during the period."
+def regularMiles : Param := ⟨"heavySuspensionMiles", 5000, "count", "5,000 miles", "Form 2290 instructions (July 2026)", "federal/pubs/i2290.raw.txt", mileageQuote⟩
+def farmMiles : Param := ⟨"heavyFarmSuspensionMiles", 7500, "count", "7,500 miles", "Form 2290 instructions (July 2026)", "federal/pubs/i2290.raw.txt", mileageQuote⟩
 def heavyUse : Rule :=
   { fn := "HeavyVehicleUseTax", title := "Heavy vehicle use tax (Form 2290)", jur := "federal", cat := "excise"
-    records := ["fed-heavy-highway-vehicle-use"], cite := "IRC 4481(a), (c), 4483(e); 26 CFR 41.4481-1(c); Instructions for Form 2290 (Rev. July 2026), Tables I and II"
-    doc := "the use tax on one highway vehicle for the months of the July-to-June period that remain, counting the month of first use. Logging vehicles pay 75%. Vehicles expected to be driven 5,000 miles or less (7,500 for farm vehicles) are suspended from the tax."
-    inputs := [hvWeight, ⟨"months", "count", 1, 12, "Months from the month of first use through June: 12 for July, 1 for June"⟩, choice "logging" "Used only to haul logs from the forest and registered for that?" ["No", "Yes"]]
-    body := .letE "regular" (halfUp.app [heavyAnnual.app [v 0] * v 1, 12]) <| .ifEq (v 2) 1 (v 3 * (rateScale - loggingCut) / rateScale) (v 3) }
+    records := ["fed-heavy-highway-vehicle-use"], cite := "IRC 4481(a), (c), 4483(d), (e); 26 CFR 41.4481-1(c); Instructions for Form 2290 (Rev. July 2026), Tables I and II"
+    doc := "the unpaid use tax for one vehicle in the July-to-June tax period. A negative balance requires a separate refund claim."
+    inputs := [hvWeight, ⟨"months", "count", 1, 12, "Months from the month of first use through June: 12 for July, 1 for June"⟩, choice "logging" "Used only to haul logs from the forest and registered for that?" ["No", "Yes"], whole "expectedMiles" "Expected public highway miles in the period",
+      whole "actualMiles" "Actual miles to date including earlier owners", exciseFlag "agricultural" "Registered for farm use and used primarily for farming?",
+      exciseFlag "suspension" "Was mileage suspension claimed?",
+      whole "excludedMonths" "Months after qualifying sale, destruction or theft without reuse, plus any sale month covered by the private seller" 12,
+      amt "paid" "Tax already paid for the remaining taxable months"]
+    body := .letE "monthsDue" (.ifEq (v 7) 0 (v 1) (.max 0 (v 1 - v 7))) <|
+      .letE "regular" (halfUp.app [heavyAnnual.app [v 0] * v 9, 12]) <|
+      .letE "tax" (.ifEq (v 2) 1 (v 10 * (rateScale - loggingCut) / rateScale) (v 10)) <|
+      .letE "balance" (.ifEq (v 8) 0 (v 11) (.max 0 (v 11 - v 8))) <|
+      .letE "limit" (.ifEq (v 5) 1 farmMiles regularMiles) <|
+      .ifEq (v 6) 1 (.ifLe (.max (v 3) (v 4)) (v 13) 0 (v 12)) (v 12) }
 
 theorem heavyAnnual_eval (w : Int) : heavyAnnual.run [w] =
     if 55000 ≤ w then (if w ≤ 75000 then 10000 + (max 0 (w - 55000) + (1000 - 1)) / 1000 * 2200 else 55000) else 0 := rfl
-theorem heavyUse_eval (w m : Int) : heavyUse.run [w, m, 0] = halfUp.run [heavyAnnual.run [w] * m, 12] ∧
-    heavyUse.run [w, m, 1] = halfUp.run [heavyAnnual.run [w] * m, 12] * 75000 / 100000 := ⟨rfl, rfl⟩
+theorem heavyUse_eval (w m : Int) : heavyUse.run [w, m, 0, 0, 0, 0, 0, 0, 0] = halfUp.run [heavyAnnual.run [w] * m, 12] ∧
+    heavyUse.run [w, m, 1, 0, 0, 0, 0, 0, 0] = halfUp.run [heavyAnnual.run [w] * m, 12] * 75000 / 100000 := ⟨rfl, rfl⟩
 
 /-- **Annual heavy vehicle tax: $100 plus $22 per started 1,000 pounds over 55,000, and $550 above 75,000.**
 Law: IRC 4481(a): "$100 per year plus $22 for each 1,000 pounds (or fraction thereof) in excess of 55,000 pounds", "Over 75,000 pounds | $550".
@@ -230,7 +255,7 @@ Says: for m months the regular tax R is the unique whole cent nearest to annual 
 Why: the two roundings differ and happen in this order. See `form2290_tables` for the evidence.
 Limits: neither the Code nor the instructions state the rounding; it is inferred from the printed tables. -/
 theorem heavyUse_correct (w m : Int) :
-    Nearest (heavyUse.run [w, m, 0]) (heavyAnnual.run [w] * m) 12 ∧ Floor (heavyUse.run [w, m, 1]) (heavyUse.run [w, m, 0] * 75000) 100000 := by
+    Nearest (heavyUse.run [w, m, 0, 0, 0, 0, 0, 0, 0]) (heavyAnnual.run [w] * m) 12 ∧ Floor (heavyUse.run [w, m, 1, 0, 0, 0, 0, 0, 0]) (heavyUse.run [w, m, 0, 0, 0, 0, 0, 0, 0] * 75000) 100000 := by
   rw [(heavyUse_eval w m).1, (heavyUse_eval w m).2]
   refine ⟨halfUp_nearest _ 12 (by decide), ?_⟩
   unfold Floor; omega
@@ -240,7 +265,7 @@ Law: none; sanity property.
 Says: the tax is never negative, grows with the months and with the weight, and the logging tax is at most the regular tax.
 Why: two rounding steps in a row could in principle break the order. They do not. -/
 theorem heavyUse_mono (w z m k : Int) (hw : w ≤ z) (h0 : 0 ≤ m) (hm : m ≤ k) :
-    0 ≤ heavyUse.run [w, m, 1] ∧ heavyUse.run [w, m, 1] ≤ heavyUse.run [w, m, 0] ∧ heavyUse.run [w, m, 0] ≤ heavyUse.run [z, k, 0] ∧ heavyUse.run [w, m, 1] ≤ heavyUse.run [z, k, 1] := by
+    0 ≤ heavyUse.run [w, m, 1, 0, 0, 0, 0, 0, 0] ∧ heavyUse.run [w, m, 1, 0, 0, 0, 0, 0, 0] ≤ heavyUse.run [w, m, 0, 0, 0, 0, 0, 0, 0] ∧ heavyUse.run [w, m, 0, 0, 0, 0, 0, 0, 0] ≤ heavyUse.run [z, k, 0, 0, 0, 0, 0, 0, 0] ∧ heavyUse.run [w, m, 1, 0, 0, 0, 0, 0, 0] ≤ heavyUse.run [z, k, 1, 0, 0, 0, 0, 0, 0] := by
   have hz := heavyAnnual_edges.2.2.2.2.2 w z hw
   have h1 : heavyAnnual.run [w] * m ≤ heavyAnnual.run [z] * k :=
     Int.le_trans (Int.mul_le_mul_of_nonneg_right hz.2.1 h0) (Int.mul_le_mul_of_nonneg_left hm (by omega))
@@ -305,7 +330,7 @@ def hvLoggingTable : List (List Int) :=
 def hvCategory (i : Nat) : Int := 55000 + 1000 * i
 /-- The rule evaluated on every cell of a Form 2290 table: 22 categories by 12 down to 1 months. -/
 def hvCells (logging : Int) : List (List Int) :=
-  (List.range 22).map fun (i : Nat) => (List.range 12).map fun (j : Nat) => heavyUse.run [hvCategory i, 12 - (j : Int), logging]
+  (List.range 22).map fun (i : Nat) => (List.range 12).map fun (j : Nat) => heavyUse.run [hvCategory i, 12 - (j : Int), logging, 0, 0, 0, 0, 0, 0]
 
 /-- **All 528 amounts printed by the IRS for Form 2290 are reproduced to the cent.**
 Law: Form 2290 (Rev. July 2026), page 2, and its instructions, Partial-Period Tax Tables I and II.
@@ -331,8 +356,8 @@ theorem logging_rounding_evidence :
 Law: 26 CFR 41.4481-1(d), Examples 1 to 4; Instructions for Form 2290 (over 75,000 pounds, first used in October).
 Says: 56,000 lb for a year is $122; 60,000 lb from August $192.50; 70,000 lb for 3, 9 and 2 months $107.50, $322.50 and $71.67; over 75,000 lb for 9 months $412.50.
 Why: these are the only worked examples the government publishes for this tax. Months of ownership before a sale use the same fraction. -/
-theorem heavy_examples : heavyUse.run [56000, 12, 0] = 12200 ∧ heavyUse.run [60000, 11, 0] = 19250 ∧ heavyUse.run [70000, 3, 0] = 10750 ∧ heavyUse.run [70000, 9, 0] = 32250 ∧
-    heavyUse.run [70000, 2, 0] = 7167 ∧ heavyUse.run [80000, 9, 0] = 41250 := by decide +kernel
+theorem heavy_examples : heavyUse.run [56000, 12, 0, 0, 0, 0, 0, 0, 0] = 12200 ∧ heavyUse.run [60000, 11, 0, 0, 0, 0, 0, 0, 0] = 19250 ∧ heavyUse.run [70000, 3, 0, 0, 0, 0, 0, 0, 0] = 10750 ∧ heavyUse.run [70000, 9, 0, 0, 0, 0, 0, 0, 0] = 32250 ∧
+    heavyUse.run [70000, 2, 0, 0, 0, 0, 0, 0, 0] = 7167 ∧ heavyUse.run [80000, 9, 0, 0, 0, 0, 0, 0, 0] = 41250 := by decide +kernel
 
 /-! ## Heavy truck sales, tires, gas guzzlers -/
 
@@ -340,12 +365,14 @@ def truckRate : Param := ⟨"heavyTruckSaleRate", 12000, "rate", "12 percent", "
 def truckPartsRate : Param := ⟨"heavyTruckPartsRate", 12000, "rate", "12 percent", "IRC 4051(b)(1)", irc "4051", "a tax equal to 12 percent of the price of such part or accessory and its installation"⟩
 def truckPartsFrom : Param := ⟨"heavyTruckPartsAllowance", 100000, "cents", "$1,000", "IRC 4051(b)(2)(B)", irc "4051", "described in paragraph (1) with respect to any vehicle does not exceed $1,000"⟩
 
+def truckMarkup : Param := ⟨"truckPresumedMarkup", 4000, "rate", "4%", "IRS Publication 510, IRC 4052", "federal/pubs/p510.raw.txt", "The presumed markup percentage to be used for trucks and truck-tractors is 4%."⟩
 def truckSale : Rule :=
   { fn := "HeavyTruckRetailTax", title := "Heavy truck and trailer retail tax", jur := "federal", cat := "excise"
     records := ["fed-heavy-truck-retail"], cite := "IRC 4051(a)(1), (d)"
-    doc := "the 12% tax on the first retail sale or lease of a truck over 33,000 pounds, a trailer over 26,000 pounds or a road tractor, less the tire tax already paid on the tires sold with it. Lighter vehicles are exempt."
-    inputs := [amt "price" "Sales price of the vehicle, with parts sold with it", amt "tireTax" "Federal tire tax (IRC 4071) already paid on its tires"]
-    body := .max 0 (atRate (v 0) truckRate - v 1) }
+    doc := "the 12% retail tax after any required markup, less eligible tire tax."
+    inputs := [amt "price" "Taxable price including parts and preparation before trade-in, excluding federal excise and qualifying retail taxes", amt "tireTax" "Federal tire tax (IRC 4071) already paid on its tires", exciseFlag "markup" "Does the 4% manufacturer markup apply to this truck or tractor (exclude trailers and remanufactured vehicles)?"]
+    body := .letE "rate" (.ifEq (v 2) 1 (truckRate.e * (rateScale + truckMarkup) / rateScale) truckRate) <|
+      .max 0 (atRate (v 0) (v 3) - v 1) }
 def truckParts : Rule :=
   { fn := "HeavyTruckPartsTax", title := "Tax on parts added to a new heavy truck", jur := "federal", cat := "excise"
     records := ["fed-heavy-truck-retail"], cite := "IRC 4051(b)"
@@ -358,8 +385,8 @@ Law: IRC 4051(a)(1): "12 percent of the amount for which the article is so sold"
 Says: with t the nearest cent to 12% of the price, the tax is t minus the tire tax, or zero if the tire tax is larger; a dollar of tire tax never saves more than a dollar.
 Why: the credit is taken off the tax, not off the price. Deducting it from the price would lose 88% of it. -/
 theorem truckSale_correct (p c : Int) (hp : 0 ≤ p) (hc : 0 ≤ c) :
-    ∃ t, Nearest t (p * 12000) 100000 ∧ truckSale.run [p, c] = max 0 (t - c) ∧ truckSale.run [p, 0] = t ∧ truckSale.run [p, 0] - c ≤ truckSale.run [p, c] := by
-  have e : ∀ c, truckSale.run [p, c] = max 0 ((p * 12000 + 100000 / 2) / 100000 - c) := fun _ => rfl
+    ∃ t, Nearest t (p * 12000) 100000 ∧ truckSale.run [p, c, 0] = max 0 (t - c) ∧ truckSale.run [p, 0, 0] = t ∧ truckSale.run [p, 0, 0] - c ≤ truckSale.run [p, c, 0] := by
+  have e : ∀ c, truckSale.run [p, c, 0] = max 0 ((p * 12000 + 100000 / 2) / 100000 - c) := fun _ => rfl
   refine ⟨(p * 12000 + 100000 / 2) / 100000, halfUp_nearest _ 100000 (by decide), e c, ?_, ?_⟩ <;> simp only [e] <;> omega
 
 /-- **Truck parts: the $1,000 allowance is a cliff, not a deduction.**
@@ -383,7 +410,7 @@ def tireFloor : Param := ⟨"tireUntaxedPounds", 3500, "count", "3,500 pounds", 
 def tires : Rule :=
   { fn := "HighwayTireTax", title := "Heavy tire tax", jur := "federal", cat := "excise"
     records := ["fed-tires"], cite := "IRC 4071(a); Instructions for Form 720, IRS Nos. 108, 109, 113"
-    doc := "the manufacturer's or importer's tax on highway tires rated for more than 3,500 pounds: 9.45 cents for each 10 pounds of rated load above that, or half for bias ply and most super single tires. A part of 10 pounds is taxed in proportion."
+    doc := "the manufacturer's or importer's tax on highway tires rated for more than 3,500 pounds: 9.45 cents for each 10 pounds of rated load above that, or half for bias ply and most super single tires. This estimate assumes proportional tax on partial ten-pound units."
     inputs := [whole "tires" "Number of tires of this rating" 10000000, whole "ratedLoad" "Maximum rated load of one tire, in pounds" 100000,
       choice "kind" "Kind of tire" ["Standard tire or super single for steering", "Bias ply or other super single"]]
     body := .letE "unitRate" (.ifEq (v 2) 0 tireRate tireHalfRate) <| halfUp.app [v 0 * .max 0 (v 1 - tireFloor) * v 3, tirePounds.e * ucentsPerCent.e] }
@@ -395,7 +422,7 @@ theorem tires_eval (n p : Int) : tires.run [n, p, 0] = halfUp.run [n * max 0 (p 
 Law: IRC 4071(a).
 Says: the tax is the nearest cent to tires × (rated load − 3,500) × rate ÷ 10; a tire rated 3,500 pounds or less is free.
 Why: one tire's tax is usually not a whole number of cents, so rounding per tire and then multiplying would be off by up to half a cent for every tire in the shipment.
-Limits: the Code does not say what happens to a part of 10 pounds; see `tires_part_step`. -/
+Limits: proportional treatment of a partial ten is an assumption. See `tires_part_step` and `proofs/AMBIGUITIES.md`. -/
 theorem tires_correct (n p : Int) :
     Nearest (tires.run [n, p, 0]) (n * max 0 (p - 3500) * 94500) 100000 ∧ Nearest (tires.run [n, p, 1]) (n * max 0 (p - 3500) * 47250) 100000 ∧
     (p ≤ 3500 → tires.run [n, p, 0] = 0 ∧ tires.run [n, p, 1] = 0) := by
@@ -497,22 +524,30 @@ def airCargoRate : Param := ⟨"airCargoRate", 6250, "rate", "6.25 percent", "IR
 def phoneRate : Param := ⟨"localTelephoneRate", 3000, "rate", "3 percent", "IRC 4251(b)(2)", irc "4251", "The term “applicable percentage” means 3 percent."⟩
 def tanningRate : Param := ⟨"tanningRate", 10000, "rate", "10 percent", "IRC 5000B(a)", irc "5000B", "on any indoor tanning service a tax equal to 10 percent of the amount paid for such service"⟩
 
+def excise27 (name : String) (val : Int) (unit shown cite quote : String) : Param :=
+  ⟨name, val, unit, shown, "Rev. Proc. 2026-35, IRC " ++ cite, "federal/pubs/rp-26-35.txt", quote⟩
+def segment27 := excise27 "airSegmentTax2027" 550 "cents" "$5.50" "4261(b)" "each domestic segment of taxable air transportation is $5.50."
+def intl27 := excise27 "airInternationalTax2027" 24100000 "ucents" "$24.10" "4261(c)" "if the transportation begins or ends in the United States, generally is $24.10."
+def alaska27 := excise27 "airAlaskaHawaiiTax2027" 12100000 "ucents" "$12.10" "4261(c)" "departures. For calendar year 2027, the rate of tax is $12.10."
+def arrow27 := excise27 "arrowShaftRate2027" 670000 "ucents" "$0.67" "4161(b)" "of a type used in the manufacture of certain arrows is $0.67 per shaft."
+def airYear := choice "year" "Calendar year of payment" ["2026", "2027"]
 def airTicket : Rule :=
   { fn := "AirTicketTax", title := "Domestic air ticket tax", jur := "federal", cat := "excise"
     records := ["fed-air-passenger"], cite := "IRC 4261(a), (b); Rev. Proc. 2025-32, sec. 4.44"
-    doc := "the tax on domestic air travel in 2026: 7.5% of the fare plus $5.30 for each passenger on each takeoff-and-landing segment. Segments to or from a rural airport are not counted."
-    inputs := [amt "fare" "Fare or charter price before tax", whole "passengerSegments" "Domestic segments times passengers" 1000000000]
-    body := atRate (v 0) airTicketRate + v 1 * airSegment }
-def airInternational : Rated :=
+    doc := "the fare percentage plus the per-passenger charge for each taxable domestic segment."
+    inputs := [amt "fare" "Fare or charter price before tax", whole "passengerSegments" "Domestic segments times passengers" 1000000000, airYear]
+    body := .letE "segment" (.ifEq (v 2) 0 airSegment segment27) <|
+      atRate (v 0) airTicketRate + v 1 * v 3 }
+def airInternational : Rule :=
   { fn := "InternationalAirTax", title := "International air travel facilities tax", jur := "federal", cat := "excise"
     records := ["fed-air-passenger"], cite := "IRC 4261(c); Rev. Proc. 2025-32, sec. 4.44"
-    doc := "the 2026 tax per passenger for each international arrival or departure ($23.40), or each departure between the mainland and Alaska or Hawaii ($11.70)."
-    input := whole "trips" "Passengers times taxable arrivals or departures"
-    kind := ("route", "Kind of trip")
-    first := ⟨"International arrival or departure", airIntl, []⟩, rest := [⟨"Departure to or from Alaska or Hawaii", airAlaska, []⟩]
-    per := ucentsPerCent }
+    doc := "the facilities tax per passenger for each qualifying arrival or departure."
+    inputs := [whole "trips" "Passengers times taxable arrivals or departures", choice "route" "Kind of trip"
+      ["International arrival or departure", "Departure to or from Alaska or Hawaii"], airYear]
+    body := .letE "rate" (.ifEq (v 2) 0 (.ifEq (v 1) 0 airIntl airAlaska) (.ifEq (v 1) 0 intl27 alaska27)) <|
+      halfUp.app [v 0 * v 3, ucentsPerCent] }
 def airCargo : Flat := { fn := "AirCargoTax", title := "Air freight tax", jur := "federal", cat := "excise", records := ["fed-air-cargo"], cite := "IRC 4271(a)", doc := "the 6.25% tax on amounts paid to ship property by air within the United States.", input := amt "paid" "Amount paid to the air carrier", rate := airCargoRate }
-def phone : Flat := { fn := "LocalTelephoneTax", title := "Local telephone tax", jur := "federal", cat := "excise", records := ["fed-communications"], cite := "IRC 4251", doc := "the 3% tax on bills for local-only telephone service and teletypewriter exchange service. Long-distance, bundled and wireless service is not taxed.", input := amt "billed" "Amount billed for local-only service", rate := phoneRate }
+def phone : Flat := { fn := "LocalTelephoneTax", title := "Local telephone tax", jur := "federal", cat := "excise", records := ["fed-communications"], cite := "IRC 4251", doc := "the communications excise on one taxable billing group or prepaid card.", input := amt "billed" "Taxable charges in this billing group or ungrouped item, or prepaid card face value", rate := phoneRate }
 def tanning : Flat := { fn := "IndoorTanningTax", title := "Indoor tanning tax", jur := "federal", cat := "excise", records := ["fed-indoor-tanning"], cite := "IRC 5000B(a)", doc := "the 10% tax a salon adds to the price of ultraviolet tanning.", input := amt "paid" "Amount paid for tanning, not counting this tax", rate := tanningRate }
 def tanningIncluded : Rule :=
   { fn := "IndoorTanningTaxIncluded", title := "Indoor tanning tax inside a price", jur := "federal", cat := "excise"
@@ -526,18 +561,18 @@ Law: IRC 4261(a) and (b)(1); Rev. Proc. 2025-32, sec. 4.44.
 Says: after taking off the exact segment tax, what is left is the nearest cent to 7.5% of the fare; the tax is never negative.
 Why: the segment tax is a fixed amount and is not part of the 7.5% base. -/
 theorem airTicket_correct (fare n : Int) (hf : 0 ≤ fare) (hn : 0 ≤ n) :
-    Nearest (airTicket.run [fare, n] - 530 * n) (fare * 7500) 100000 ∧ 0 ≤ airTicket.run [fare, n] := by
-  have e : airTicket.run [fare, n] = halfUp.run [fare * 7500, 100000] + n * 530 := rfl
+    Nearest (airTicket.run [fare, n, 0] - 530 * n) (fare * 7500) 100000 ∧ 0 ≤ airTicket.run [fare, n, 0] := by
+  have e : airTicket.run [fare, n, 0] = halfUp.run [fare * 7500, 100000] + n * 530 := rfl
   have h : 0 ≤ halfUp.run [fare * 7500, 100000] := by show 0 ≤ (fare * 7500 + 100000 / 2) / 100000; omega
   refine ⟨?_, by omega⟩
-  rw [show airTicket.run [fare, n] - 530 * n = halfUp.run [fare * 7500, 100000] by omega]
+  rw [show airTicket.run [fare, n, 0] - 530 * n = halfUp.run [fare * 7500, 100000] by omega]
   exact halfUp_nearest _ _ (by decide)
 
 /-- **The two air travel examples of the Form 720 instructions.**
 Law: Instructions for Form 720 (Rev. June 2026): "$28.60 excise tax [($240 × 7.5%) + (2 × $5.30)]"; "$149.20 excise tax [($1,000 × 7.5%) + (2 × $5.30 × 7 passengers)]".
 Says: the rule gives $28.60 for a $240 fare with two segments, and $149.20 for a $1,000 charter with seven passengers on two segments.
 Why: the charter example shows that segments are counted per passenger, not per aircraft. -/
-theorem airTicket_examples : airTicket.run [24000, 2] = 2860 ∧ airTicket.run [100000, 2 * 7] = 14920 := by decide +kernel
+theorem airTicket_examples : airTicket.run [24000, 2, 0] = 2860 ∧ airTicket.run [100000, 2 * 7, 0] = 14920 := by decide +kernel
 
 /-- **Tanning tax inside a price: price and tax always add up.**
 Law: 26 CFR 49.5000B-1(d)(1)(i): "The total amount paid is presumed to include the tax if the tax is not separately stated"; Example 1(ii): "$1.36 ($15.00 × 10%/110%)".
@@ -556,7 +591,7 @@ def coalCap : Param := ⟨"coalPriceCapRate", 4400, "rate", "4.4 percent", "IRC 
 def coal : Rule :=
   { fn := "CoalTax", title := "Coal tax", jur := "federal", cat := "excise"
     records := ["fed-coal"], cite := "IRC 4121(a), (b)"
-    doc := "the producer's tax on coal sold at one price per ton: $1.10 a ton from underground mines or 55 cents from surface mines, at most 4.4% of the price. Lignite is exempt. Compute lots with different prices per ton separately."
+    doc := "the producer's tax on coal sold at one price per ton: $1.10 a ton from underground mines or 55 cents from surface mines, at most 4.4% of the price. Compute lots with different prices per ton separately."
     inputs := [hundredths "tons" "Tons of 2,000 pounds", amt "price" "Sales price of this coal at the mine", choice "mine" "Kind of mine" ["Underground", "Surface"]]
     body := .letE "unitRate" (.ifEq (v 2) 0 coalDeep coalSurface) <| .min (halfUp.app [v 0 * v 3, ucentsPerCentHundredths]) (atRate (v 1) coalCap) }
 
@@ -602,27 +637,34 @@ def petroleumRate : Param := ⟨"petroleumSuperfundRate", 180000, "ucents", "$0.
 def barrelGallons : Param := ⟨"gallonsPerOilBarrel", 42, "count", "42", "IRC 4612(a)(8)", irc "4612", "The term “barrel” means 42 United States gallons."⟩
 def petroleum : Rule :=
   { fn := "SuperfundPetroleumTax", title := "Superfund tax on crude oil and petroleum products", jur := "federal", cat := "excise"
-    records := ["fed-superfund-petroleum"], cite := "IRC 4611(a)-(c), 4612(a)(8), (9); Instructions for Form 6627 (Rev. January 2026)"
-    doc := "the 2026 tax of 18 cents a barrel on crude oil received at a refinery and on imported petroleum products. The 9-cent oil spill tax ended on December 31, 2025."
-    inputs := [whole "barrels" "Whole barrels of 42 gallons" 10000000000, whole "gallons" "Gallons beyond the whole barrels" 41]
-    body := halfUp.app [(v 0 * barrelGallons + v 1) * petroleumRate, barrelGallons.e * ucentsPerCent.e] }
+    records := ["fed-superfund-petroleum"], cite := "IRC 4611(a)-(c), 4612(a)(8), (9), (b); Instructions for Form 6627 (Rev. January 2026)"
+    doc := "the Superfund tax per barrel of petroleum, including fractional barrels."
+    inputs := [whole "barrels" "Whole barrels of 42 gallons" 10000000000, whole "gallons" "Gallons beyond the whole barrels" 41,
+      exciseFlag "priorTax" "Can you establish that section 4611 tax was already imposed on this product?"]
+    body := .ifEq (v 2) 1 0 <| halfUp.app [(v 0 * barrelGallons + v 1) * petroleumRate, barrelGallons.e * ucentsPerCent.e] }
 
 /-- **Petroleum tax: 18 cents a barrel, part barrels by the gallon.**
-Law: Instructions for Form 6627: "For 2026, the petroleum Superfund tax rate is $0.18 per barrel"; IRC 4612(a)(9): a fraction of a barrel bears "the same fraction" of the tax.
-Says: the tax is the nearest cent to 18 cents × gallons ÷ 42, whole barrels cost exactly 18 cents each, and one more gallon never lowers the tax.
+Law: Instructions for Form 6627: "For 2026, the petroleum Superfund tax rate is $0.18 per barrel"; IRC 4612(b) bars double taxation. Under IRC 4612(a)(9) a fraction of a barrel bears "the same fraction" of the tax.
+Says: documented prior tax means zero additional tax. Otherwise the tax is the nearest cent to 18 cents × gallons ÷ 42, whole barrels cost exactly 18 cents each, and one more gallon never lowers the tax.
 Why: a gallon bears 0.43 cents, so rounding part barrels separately, or rounding barrels to two decimals, would drift.
-Limits: Rev. Proc. 2025-32, sec. 4.45 prints $0.27 for 2026. That figure still contains the expired 9-cent oil spill rate (IRC 4611(f)(2)); see `research/notes-excise.md`. -/
-theorem petroleum_correct (b g : Int) :
-    Nearest (petroleum.run [b, g]) ((42 * b + g) * 180000) 420000 ∧ petroleum.run [b, 0] = 18 * b ∧ petroleum.run [b, g] ≤ petroleum.run [b, g + 1] := by
-  have e : ∀ b g, petroleum.run [b, g] = ((b * 42 + g) * 180000 + 420000 / 2) / 420000 := fun _ _ => rfl
-  refine ⟨?_, by rw [e]; omega, by rw [e, e]; omega⟩
-  rw [e]; unfold Nearest; omega
+Limits: first taxable event only. Documented prior section 4611 tax removes that volume under section 4612(b). Rev. Proc. 2025-32, sec. 4.45 prints $0.27 for 2026. That figure still contains the expired 9-cent oil spill rate (IRC 4611(f)(2)); see `research/notes-excise.md`. -/
+theorem petroleum_correct (b g prior : Int) :
+    petroleum.run [b, g, prior] = (if prior = 1 then 0 else ((42 * b + g) * 180000 + 210000) / 420000) ∧
+    Nearest (petroleum.run [b, g, 0]) ((42 * b + g) * 180000) 420000 ∧ petroleum.run [b, 0, 0] = 18 * b ∧ petroleum.run [b, g, 0] ≤ petroleum.run [b, g + 1, 0] := by
+  have e : ∀ b g, petroleum.run [b, g, 0] = ((b * 42 + g) * 180000 + 420000 / 2) / 420000 := fun _ _ => rfl
+  refine ⟨?_, ?_, by rw [e]; omega, by rw [e, e]; omega⟩
+  · rw [Int.mul_comm 42 b]; rfl
+  · rw [e]; unfold Nearest; omega
+
+theorem petroleum_prior_tax :
+    petroleum.run [100, 0, 0] = 1800 ∧ petroleum.run [100, 0, 1] = 0 ∧
+    petroleum.run [1, 21, 0] = 27 := by decide +kernel
 
 def chem (label go : String) (value : Int) (shown quote : String) : Item := ⟨label, ⟨go, value, "ucents", shown, "IRC 4661(b)", irc "4661", quote⟩, []⟩
 def chemicals : Rated :=
   { fn := "SuperfundChemicalTax", title := "Superfund tax on chemicals", jur := "federal", cat := "excise"
     records := ["fed-superfund-chemicals"], cite := "IRC 4661(b), 4662(a)(4), (5)"
-    doc := "the manufacturer's or importer's tax on one of the 42 listed chemicals, per ton of 2,000 pounds, part tons in proportion. Uses as fuel or fertilizer, exports and recycled metals are exempt (IRC 4662)."
+    doc := "the manufacturer's or importer's tax on one of the 42 listed chemicals, per ton of 2,000 pounds, part tons in proportion."
     input := hundredths "tons" "Tons of 2,000 pounds (gases: the equivalent volume)"
     kind := ("chemical", "Chemical")
     first := chem "Acetylene" "chemAcetylene" 9740000 "$9.74" "Acetylene | $9.74 |"
@@ -670,6 +712,34 @@ def chemicals : Rated :=
       chem "Nitric acid" "chemNitricAcid" 480000 "0.48" "Nitric acid | 0.48."]
     per := ucentsPerCentHundredths }
 
+def chemicalTax : Rule :=
+  { chemicals.rule with
+    inputs := chemicals.rule.inputs ++ [choice "use" "Does this chemical qualify for an exemption under section 4662?"
+      ["Taxable", "Qualifying fuel", "Qualifying fertilizer", "Qualifying feed", "Exempt export", "Qualifying recycled metal", "Other exemption or deferral"]]
+    body := .ifEq (v 2) 0
+      (.letE "unitRate" (pickE (v 1) 0 chemicals.first chemicals.rest) <| halfUp.app [v 0 * v 3, ucentsPerCentHundredths]) 0 }
+
+/-- **Qualifying chemical uses are excluded before the per-ton calculation.**
+Law: IRC 4661(b) rate table and 4662(b), (c).
+Says: every taxable line uses the printed rate in millionths of a dollar per ton. Every exempt line returns zero.
+Why: a chemical can be taxable in one process and exempt in another.
+Limits: exemption eligibility, certifications and any later diversion must be checked separately.
+Covers: SuperfundChemicalTax -/
+theorem chemicalTax_all (q use : Int) (n : Nat) (hn : n < chemicals.items.length) :
+    chemicalTax.run [q,n,use] =
+      (if use = 0 then (q * (chemicals.items[n]).value + 500000) / 1000000 else 0) ∧
+    chemicals.items.map Item.value =
+      [9740000,9740000,9740000,9740000,9740000,9740000,6880000,9740000,9740000,9740000,9740000,5280000,
+       8900000,7500000,8900000,6820000,4600000,8900000,8900000,5400000,8900000,3040000,3380000,3740000,
+       8900000,3740000,7180000,7940000,580000,8460000,8280000,8900000,8900000,8900000,5700000,4240000,
+       4440000,3800000,440000,560000,520000,480000] := by
+  refine ⟨?_, by decide +kernel⟩
+  have e := eval_pick [q, (n : Int), use] (v 1) chemicals.rest 0 chemicals.first
+  show (if use = 0 then halfUp.run [q * TaxKernel.eval [q,(n : Int),use] (pickE (v 1) 0 chemicals.first chemicals.rest), 1000000] else 0) = _
+  rw [e]
+  show (if use = 0 then halfUp.run [q * pickV n 0 chemicals.first chemicals.rest, 1000000] else 0) = _
+  rw [pick_line chemicals.first chemicals.rest n hn] <;> rfl
+
 /-- **The chemicals table has 42 lines, from 44 cents to $9.74 a ton, and every line rounds correctly.**
 Law: IRC 4661(b); 4662(a)(5): a fraction of a ton bears "the same fraction" of the tax.
 Says: for each of the 42 chemicals the tax is the nearest cent to tons × the rate on its own line; all rates lie between $0.44 and $9.74; one ton costs exactly the printed rate.
@@ -703,7 +773,7 @@ def odcRest : List Item :=
 def ozone : Rule :=
   { fn := "OzoneChemicalTax", title := "Tax on ozone-depleting chemicals", jur := "federal", cat := "excise"
     records := ["fed-ozone-depleting-chemicals"], cite := "IRC 4681(b)(1), 4682(b)"
-    doc := "the manufacturer's or importer's tax on ozone-depleting chemicals: pounds × base amount of the year × ozone-depletion factor. The base amount is $19.30 in 2026. Recycled chemicals and feedstock are exempt."
+    doc := "the manufacturer's or importer's tax on ozone-depleting chemicals: pounds × base amount of the year × ozone-depletion factor. The base amount is $19.30 in 2026."
     inputs := [hundredths "pounds" "Pounds sold or used" 1000000000, choice "chemical" "Chemical" ((odcFirst :: odcRest).map (·.label)), ⟨"year", "count", 1996, 2100, "Calendar year of the sale or use"⟩]
     body := .letE "base" (ozoneBase + ozoneStep * (v 2 - ozoneYear)) <| .letE "factor" (pickE (v 1) 0 odcFirst odcRest) <| halfUp.app [v 0 * v 3 * v 4, 100 * rateScale] }
 
@@ -774,7 +844,12 @@ def rod : Rule :=
     doc := "the tax on fishing rods and poles sold at one price: 10% of the price of each, at most $10 each."
     inputs := [amt "price" "Sale price of one rod or pole" 1000000000, whole "rods" "Number of rods or poles at that price" 100000000]
     body := .min (atRate (v 0) fishingRate) rodCap * v 1 }
-def arrowShaft : PerUnit := { fn := "ArrowShaftTax", title := "Arrow shaft tax", jur := "federal", cat := "excise", records := ["fed-sport-fishing-archery"], cite := "IRC 4161(b)(2); Rev. Proc. 2025-32, sec. 4.43", doc := "the 2026 tax of 65 cents on the first sale of each arrow shaft.", input := whole "shafts" "Arrow shafts sold", rate := shaftRate }
+def arrowShaft : Rule :=
+  { fn := "ArrowShaftTax", title := "Arrow shaft tax", jur := "federal", cat := "excise"
+    records := ["fed-sport-fishing-archery"], cite := "IRC 4161(b)(2); Rev. Proc. 2025-32, sec. 4.43 and Rev. Proc. 2026-35"
+    doc := "the indexed tax per taxable arrow shaft."
+    inputs := [whole "shafts" "Arrow shafts sold", choice "year" "Calendar year of sale" ["2026", "2027"]]
+    body := .letE "rate" (.ifEq (v 1) 0 shaftRate arrow27) <| halfUp.app [v 0 * v 2, ucentsPerCent] }
 
 /-- **Fishing rods: 10% of each rod's price, never more than $10 a rod.**
 Law: IRC 4161(a)(1)(B): the tax "on any fishing rod or pole shall not exceed $10".
@@ -788,14 +863,16 @@ theorem rod_correct (p n : Int) :
 
 def pistolRate : Param := ⟨"pistolRate", 10000, "rate", "10 percent", "IRC 4181", irc "4181", "Articles taxable at 10 percent— Pistols. Revolvers."⟩
 def gunRate : Param := ⟨"otherFirearmRate", 11000, "rate", "11 percent", "IRC 4181", irc "4181", "Articles taxable at 11 percent— Firearms (other than pistols and revolvers). Shells, and cartridges."⟩
-def guns : Rated :=
+def firearmMinimum : Param := ⟨"firearmSmallProducerLimit", 50, "count", "50", "IRC 4182(c)", irc "4182", "less than an aggregate of 50 of such articles during the calendar year."⟩
+def guns : Rule :=
   { fn := "FirearmsAmmunitionTax", title := "Firearms and ammunition tax", jur := "federal", cat := "excise"
     records := ["fed-firearms-ammunition"], cite := "IRC 4181"
-    doc := "the manufacturer's or importer's tax on the first sale of firearms and ammunition. Makers of fewer than 50 guns a year and sales to the military are exempt."
-    input := amt "price" "Manufacturer's or importer's sale price"
-    kind := ("article", "Kind of article")
-    first := ⟨"Pistol or revolver", pistolRate, []⟩, rest := [⟨"Other firearm or shells or cartridges", gunRate, []⟩]
-    per := rateScale }
+    doc := "the federal manufacturers’ tax on firearms or ammunition."
+    inputs := [amt "price" "Taxable sale price", choice "article" "Kind of article" ["Pistol or revolver", "Other firearm", "Shells or cartridges"],
+      whole "produced" "Firearms made or imported by the entire controlled group this calendar year",
+      exciseFlag "military" "Purchased with funds appropriated for a military department?"]
+    body := .ifEq (v 3) 1 0 <| .ifEq (v 1) 2 (atRate (v 0) gunRate) <|
+      .ifLe firearmMinimum (v 2) (.letE "rate" (.ifEq (v 1) 0 pistolRate gunRate) <| atRate (v 0) (v 4)) 0 }
 
 def nfaTransfer : Param := ⟨"nfaTransferTax", 200000000, "ucents", "$200", "IRC 5811(a)(1)", irc "5811", "$200 for each firearm transferred in the case of a machinegun or a destructive device"⟩
 def nfaTransferOther : Param := ⟨"nfaTransferTaxOther", 0, "ucents", "$0", "IRC 5811(a)(2)", irc "5811", "$0 for any firearm transferred which is not described in paragraph (1)."⟩
@@ -828,7 +905,7 @@ Law: IRC 4261(c), 4161(b)(2), 4471, 5801, 5811, 5821.
 Says: for n pieces the tax is n times the printed amount, with no rounding: $23.40 and $11.70 a trip, $0.65 a shaft, $200 or $0 a firearm, $1,000 or $500 a place of business.
 Why: these rates are stored in millionths of a dollar like all unit rates; this shows that the shared machinery adds no rounding error. -/
 theorem piece_taxes_exact (n : Int) :
-    airInternational.rule.run [n, 0] = 2340 * n ∧ airInternational.rule.run [n, 1] = 1170 * n ∧ arrowShaft.rule.run [n] = 65 * n ∧
+    airInternational.run [n, 0, 0] = 2340 * n ∧ airInternational.run [n, 1, 0] = 1170 * n ∧ arrowShaft.run [n, 0] = 65 * n ∧
     nfa.rule.run [n, 0] = 20000 * n ∧ nfa.rule.run [n, 1] = 0 ∧ nfa.rule.run [n, 2] = 20000 * n ∧ nfa.rule.run [n, 3] = 0 ∧
     nfaYear.rule.run [n, 0] = 100000 * n ∧ nfaYear.rule.run [n, 1] = 50000 * n ∧ nfaYear.rule.run [n, 2] = 50000 * n := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -858,8 +935,8 @@ def insRest : List Item := [⟨"Life or sickness or accident insurance or annuit
 def foreignInsurance : Rule :=
   { fn := "ForeignInsuranceTax", title := "Tax on foreign insurance premiums", jur := "federal", cat := "excise"
     records := ["fed-foreign-insurance"], cite := "IRC 4371; 26 CFR 46.4371-3(a)"
-    doc := "the tax on one premium paid to a foreign insurer or reinsurer for a U.S. risk: 4 cents for casualty insurance, or 1 cent for life, health, annuities and reinsurance, on each dollar or part of a dollar. Many tax treaties waive it."
-    inputs := [amt "premium" "Premium payment", choice "kind" "Kind of policy" ((insFirst :: insRest).map (·.label))]
+    doc := "the tax on one premium paid to a foreign insurer or reinsurer for a U.S. risk: 4 cents for casualty insurance, or 1 cent for life, health, annuities and reinsurance, on each dollar or part of a dollar."
+    inputs := [amt "premium" "Premium including assessments and additional contract charges", choice "kind" "Kind of policy" ((insFirst :: insRest).map (·.label))]
     body := .letE "unitRate" (pickE (v 1) 0 insFirst insRest) <| ceilDiv.app [v 0, 100] * v 2 }
 
 /-- **Foreign insurance: a started dollar of premium counts in full.**
@@ -896,7 +973,13 @@ theorem bearer_correct (p n m : Int) (hp : 0 ≤ p) (h : n ≤ m) :
   omega
 
 def remittanceRate : Param := ⟨"remittanceTransferRate", 1000, "rate", "1 percent", "IRC 4475(a)", irc "4475", "There is hereby imposed on any remittance transfer a tax equal to 1 percent of the amount of such transfer."⟩
-def remittance : Flat := { fn := "RemittanceTransferTax", title := "Tax on cash remittances", jur := "federal", cat := "excise", records := ["fed-remittance-transfer"], cite := "IRC 4475", doc := "the 1% tax, new in 2026, on money sent abroad through a remittance provider and paid for with cash, a money order, a cashier's check or similar. Transfers paid from a U.S. bank account or a U.S. card are exempt.", input := amt "transferred" "Amount of the transfer", rate := remittanceRate }
+def remittance : Rule :=
+  { fn := "RemittanceTransferTax", title := "Tax on cash remittances", jur := "federal", cat := "excise"
+    records := ["fed-remittance-transfer"], cite := "IRC 4475"
+    doc := "the 1% federal remittance tax for transfers after 2025."
+    inputs := [amt "transferred" "Amount of the transfer", choice "funding" "How the sender funded the transfer"
+      ["Cash or money order or cashier’s check or similar physical instrument", "Qualifying financial account", "U.S.-issued debit or credit card", "Other nonphysical method"]]
+    body := .ifEq (v 1) 0 (atRate (v 0) remittanceRate) 0 }
 
 /-! ## Wagers -/
 
@@ -905,8 +988,8 @@ def wagerOther : Param := ⟨"wagerUnauthorizedRate", 2000, "rate", "2 percent",
 def wager : Rated :=
   { fn := "WageringTax", title := "Tax on wagers", jur := "federal", cat := "excise"
     records := ["fed-wagering"], cite := "IRC 4401(a)"
-    doc := "the tax on wagers accepted on sports or in pools and lotteries run for profit: 0.25% where state law allows the wager, 2% where it does not. Licensed parimutuel betting, coin-operated machines and state lotteries are exempt."
-    input := amt "wagers" "Total wagers accepted, before paying winners"
+    doc := "the wagering tax at the rate determined by state authorization."
+    input := amt "wagers" "Wagers and incident charges before payouts, excluding separately collected wagering tax"
     kind := ("legality", "Is the wager authorized under state law?")
     first := ⟨"Authorized", wagerLegal, []⟩, rest := [⟨"Not authorized", wagerOther, []⟩]
     per := rateScale }
@@ -942,23 +1025,83 @@ Why: these rules share proofs that hold for any rate. Those proofs would accept 
 The need was found by planting such faults (bench/mutation). -/
 theorem excise_rates :
     airCargo.rule.run [100000] = 6250 ∧ phone.rule.run [100000] = 3000 ∧ tanning.rule.run [100000] = 10000 ∧ ozoneProduct.rule.run [100000] = 1000 ∧
-    remittance.rule.run [100000] = 1000 ∧ harbor.rule.run [100000] = 125 ∧ ship.rule.run [100] = 30000 ∧
+    remittance.run [100000, 0] = 1000 ∧ harbor.rule.run [100000] = 125 ∧ ship.rule.run [100] = 30000 ∧
     ([0, 1, 2, 3, 4].map fun k => sport.rule.run [100000, k]) = [10000, 3000, 3000, 11000, 11000] ∧
-    ([0, 1].map fun k => guns.rule.run [100000, k]) = [10000, 11000] ∧ ([0, 1].map fun k => wager.rule.run [100000, k]) = [250, 2000] ∧
+    ([0, 1].map fun k => guns.run [100000, k, 50, 0]) = [10000, 11000] ∧ ([0, 1].map fun k => wager.rule.run [100000, k]) = [250, 2000] ∧
     ([0, 1, 2].map fun k => foreignInsurance.run [100000, k]) = [4000, 1000, 1000] := by decide +kernel
+
+/-- **Mileage suspension, proration and prior tax for heavy vehicles.**
+Law: IRC 4481(c) and (d), 4483(d), Form 2290 instructions for July 2026.
+Says: a claimed suspension lasts through the applicable mileage limit. When lost, start again at first use. Exclude months after qualifying disposition or covered by a private seller, then credit prior payments.
+Why: exceeding the limit in May does not turn a July vehicle into a two-month liability.
+Limits: use the inclusive mileage test in the form instructions. Tax here is the unpaid balance, not a refund claim. -/
+theorem heavyUse_all (w m log expected actual farm filed excluded paid : Int) :
+    heavyUse.run [w,m,log,expected,actual,farm,filed,excluded,paid] =
+      (let annual := if 55000 ≤ w then (if w ≤ 75000 then 10000 + (max 0 (w - 55000) + 999) / 1000 * 2200 else 55000) else 0
+       let months := if excluded = 0 then m else max 0 (m - excluded)
+       let regular := (annual * months + 6) / 12
+       let tax := if log = 1 then regular * 75000 / 100000 else regular
+       let balance := if paid = 0 then tax else max 0 (tax - paid)
+       if filed = 1 then (if max expected actual ≤ (if farm = 1 then 7500 else 5000) then 0 else balance) else balance) := rfl
+
+theorem heavyUse_suspension :
+    heavyUse.run [80000,12,0,4900,5000,0,1,0,0] = 0 ∧
+    heavyUse.run [80000,12,0,4900,5001,0,1,0,0] = 55000 ∧
+    heavyUse.run [80000,12,0,7499,7500,1,1,0,0] = 0 ∧
+    heavyUse.run [80000,12,0,0,0,0,0,6,1000] = 26500 := by decide +kernel
+
+/-- **Aviation, alternative fuels and the tank charge.**
+Law: IRC 4081(a), 4043, 4041(a), (d) and (m).
+Says: the sixth aviation option charges the full kerosene rate. Alternative fuels have seven basic rates including two natural gas alcohol rates. Some exempt uses still pay the tank charge.
+Why: adding a blanket tank charge would overtax LPG, CNG and LNG.
+Covers: AlternativeFuelTax -/
+theorem fuel_all (q k use : Int) :
+    aviationFuel.rule.run [q,k] =
+      (q * (if k = 0 then 194000 else if k = 1 then 219000 else if k = 2 then 44000 else if k = 3 then 1000 else if k = 4 then 141000 else 244000) + 5000) / 10000 ∧
+    alternativeTax.run [q,k,use] =
+      (let standard := if k = 0 then 183000 else if k = 1 then 183000 else if k = 2 then 243000 else if k = 3 then 184000 else if k = 4 then 244000 else if k = 5 then 92500 else 114000
+       let rate := if use = 0 then standard else if use = 1 then (if k ≤ 2 then 0 else 1000) else 0
+       (q * rate + 5000) / 10000) := ⟨rfl,rfl⟩
+
+/-- **Indexed travel and arrow taxes.**
+Law: IRC 4261 and 4161, Rev. Proc. 2025-32 and 2026-35.
+Says: the second year raises the domestic charge from $5.30 to $5.50 per segment, international charges to $24.10 or $12.10 and shaft tax from 65 to 67 cents.
+Why: the passenger charge follows the payment year, which can precede travel. -/
+theorem excise_years (p n route yr : Int) :
+    airTicket.run [p,n,yr] = (p * 7500 + 50000) / 100000 + n * (if yr = 0 then 530 else 550) ∧
+    airInternational.run [n,route,yr] =
+      (n * (if yr = 0 then (if route = 0 then 23400000 else 11700000) else if route = 0 then 24100000 else 12100000) + 5000) / 10000 ∧
+    arrowShaft.run [n,yr] = (n * (if yr = 0 then 650000 else 670000) + 5000) / 10000 := ⟨rfl,rfl,rfl⟩
+
+/-- **Retail markup, military purchases, small firearm producers and cash remittances.**
+Law: IRC 4051, 4052, 4182, 4475 and IRS Publication 510.
+Says: the presumptive markup produces a combined 12.48% before the tire credit. The annual production test excludes ammunition. A qualifying military purchase exempts both. Only physical funding incurs remittance tax.
+Why: a small gun maker can still owe tax on cartridges. -/
+theorem excise_eligibility (p credit markup k produced military funding : Int) :
+    truckSale.run [p,credit,markup] = max 0 ((p * (if markup = 1 then 12480 else 12000) + 50000) / 100000 - credit) ∧
+    guns.run [p,k,produced,military] =
+      (if military = 1 then 0 else if k = 2 then (p * 11000 + 50000) / 100000 else
+       if 50 ≤ produced then (p * (if k = 0 then 10000 else 11000) + 50000) / 100000 else 0) ∧
+    remittance.run [p,funding] = (if funding = 0 then (p * 1000 + 50000) / 100000 else 0) := ⟨rfl,rfl,rfl⟩
+
+theorem excise_examples :
+    guns.run [100000,0,49,0] = 0 ∧ guns.run [100000,0,50,0] = 10000 ∧
+    guns.run [100000,2,0,0] = 11000 ∧ guns.run [100000,2,50,1] = 0 ∧
+    remittance.run [100000,1] = 0 ∧ remittance.run [100000,2] = 0 ∧
+    tires.run [1,3501,0] = 1 := by decide +kernel
 
 /-! ## Lists for the library -/
 
 def exciseRules : List Rule :=
-  [highwayFuel.rule, aviationFuel.rule, equivalents, alternativeFuel.rule, waterway.rule, heavyAnnual, heavyUse, truckSale, truckParts, tires, guzzler,
-   airTicket, airInternational.rule, airCargo.rule, phone.rule, tanning.rule, tanningIncluded, coal, vaccine, petroleum, chemicals.rule, ozone, ozoneProduct.rule,
-   sport.rule, rod, arrowShaft.rule, guns.rule, nfa.rule, nfaYear.rule, ship.rule, harbor.rule, foreignInsurance, bearer, remittance.rule, wager.rule, betting]
+  [highwayFuel.rule, aviationFuel.rule, equivalents, alternativeTax, waterway.rule, heavyAnnual, heavyUse, truckSale, truckParts, tires, guzzler,
+   airTicket, airInternational, airCargo.rule, phone.rule, tanning.rule, tanningIncluded, coal, vaccine, petroleum, chemicalTax, ozone, ozoneProduct.rule,
+   sport.rule, rod, arrowShaft, guns, nfa.rule, nfaYear.rule, ship.rule, harbor.rule, foreignInsurance, bearer, remittance, wager.rule, betting]
 def exciseParams : List Param :=
   once (highwayFuel.params ++ aviationFuel.params ++ alternativeFuel.params ++ waterway.params) ++ (equivFirst :: equivRest).map (·.first) ++
-  [hvBase, hvStep, hvPounds, hvFrom, hvTop, hvFlat, loggingCut, truckRate, truckPartsRate, truckPartsFrom, tireRate, tireHalfRate, tirePounds, tireFloor] ++
+  [segment27, intl27, alaska27, arrow27, truckMarkup, regularMiles, farmMiles, hvBase, hvStep, hvPounds, hvFrom, hvTop, hvFlat, loggingCut, truckRate, truckPartsRate, truckPartsFrom, tireRate, tireHalfRate, tirePounds, tireFloor] ++
   guzzlerLines.flatMap (fun l => [l.1, l.2]) ++ [guzzlerWorst, airTicketRate, airSegment, airIntl, airAlaska, airCargoRate, phoneRate, tanningRate, coalDeep, coalSurface, coalCap, vaccineRate,
    petroleumRate, barrelGallons] ++ chemicals.params ++ [ozoneBase, ozoneStep, ozoneYear] ++ (odcFirst :: odcRest).map (·.first) ++ [ozoneProductRate] ++ sport.params ++ [rodCap, shaftRate] ++
-  guns.params ++ nfa.params ++ nfaYear.params ++ [shipRate, harborRate, insCasualty, insLife, insRe, bearerRate, remittanceRate] ++ wager.params ++ [bettingLegal, bettingOther]
+  [pistolRate, gunRate, firearmMinimum] ++ nfa.params ++ nfaYear.params ++ [shipRate, harborRate, insCasualty, insLife, insRe, bearerRate, remittanceRate] ++ wager.params ++ [bettingLegal, bettingOther]
 /-- Printed rates used only in the agreement theorems. They need the law check but not a place in the Go code. -/
 def exciseCrossChecks : List Param := formHighway ++ formAviation ++ formAlternative ++ formWaterway ++ printedOzone
 
