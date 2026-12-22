@@ -55,7 +55,7 @@
 {"rule": "FloridaReemploymentTax", "args": [100000, 0, 2700], "want": 2700, "ordinary": "First wages $1000 at assigned 2.7%", "no": "reimburse", "excluded": "Public employer repays benefits directly"},
 {"rule": "FloridaReemploymentTaxNewEmployer", "args": [100000, 0], "want": 2700, "ordinary": "First wages $1000 at initial 2.7%", "no": "initial", "excluded": "Experience rate notice"},
 {"rule": "FloridaDeedTax", "args": [1000000], "want": 7000, "ordinary": "Broward commercial deed, 100 x 70 cents", "no": "Miami-Dade", "excluded": "Land in Miami"},
-{"rule": "FloridaNoteStampTax", "args": [1000000], "want": 3500, "ordinary": "Florida unsecured note, 100 x 35 cents", "no": "Florida", "excluded": "Signed and delivered only in Georgia"},
+{"rule": "FloridaNoteStampTax", "args": [1000000], "want": 3500, "ordinary": "Florida unsecured note, 100 x 35 cents", "no": "note was made", "excluded": "Signed and delivered only in Georgia"},
 {"rule": "FloridaMortgageStampTax", "args": [1000000, 0], "want": 3500, "ordinary": "Florida mortgage, initial $10000 at 35 cents per $100", "no": "advance", "excluded": "Includes future draws"},
 {"rule": "FloridaCollectionFee", "args": [100000], "want": 10000, "ordinary": "Still owes $1000 on day 91, 10%", "no": "90 days", "excluded": "Paid on day 80"},
 {"rule": "FloridaReemploymentLatePenalty", "args": [31], "want": 5000, "ordinary": "Two started 30-day periods at $25", "no": "quarterly reemployment tax report", "excluded": "Only payment was late"},

@@ -26,8 +26,8 @@ def deedOther : PerHundred :=
 def mortgage : Rule :=
   { fn := "FloridaMortgageStampTax", title := "Documentary stamp tax on a recorded mortgage", jur := "florida", cat := "transfer"
     records := ["fl-doc-stamp-mortgages"], cite := "s. 201.08(1)(b), Fla. Stat. (2026)"
-    doc := "documentary stamp tax on a mortgage or other recorded lien: 35 cents for each $100 of debt or fraction of it, with no maximum. Only debt on which the tax was not paid before is taxed."
-    inputs := [amt "debt" "Amount secured", amt "alreadyTaxed" "Part of it on which stamp tax was already paid, for example on the note or on the debt that this mortgage renews; 0 if none"]
+    doc := "documentary stamp tax on ordinary debt recorded in Florida, at 35 cents for each started $100 of previously untaxed debt. Special loans, including disaster relief, require separate treatment."
+    inputs := [amt "debt" "Debt actually secured now, or the closing principal limit for a reverse mortgage", amt "alreadyTaxed" "Principal already covered by Florida stamps on the same debt, including any earlier note or lien. For an increase on a renewal use the unpaid term balance or original revolving limit. Enter zero if none."]
     body := ceilDiv.app [.max 0 (v 0 - v 1), hundredDollars] * noteRate }
 def note : Rule :=
   { fn := "FloridaNoteStampTax", title := "Documentary stamp tax on an unsecured note", jur := "florida", cat := "transfer"
@@ -58,7 +58,7 @@ def intangible : Rule :=
 Law: s. 201.08(1)(b): the tax is due on the amount that "exceeds the aggregate amount upon which tax was previously paid"; (1)(a): "35 cents on each $100 or fraction thereof".
 Says: the tax is 35 cents times the number of started hundreds of the untaxed part, and zero if everything was taxed before. A mortgage of $100,000 that renews $60,000 of taxed debt owes $140.00, not $350.00.
 Why: a business that renews or increases a loan would otherwise pay twice on the old part.
-Limits: whether the earlier tax counts for this mortgage is decided before calling the rule. -/
+Limits: ordinary recorded loans under section 201.08. The caller supplies the prior stamped principal. The schedule does not settle special modifications, warehouse collateral, international financing, other-state credits or public and disaster loans. -/
 theorem mortgage_correct (x t : Int) :
     (∃ k, Ceil k (max 0 (x - t)) 10000 ∧ mortgage.run [x, t] = k * 35) ∧ (x ≤ t → mortgage.run [x, t] = 0) ∧ mortgage.run [10000000, 6000000] = 14000 := by
   have e : mortgage.run [x, t] = (max 0 (x - t) + (10000 - 1)) / 10000 * 35 := rfl
