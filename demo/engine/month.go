@@ -225,6 +225,25 @@ func (c *Company) RunPayroll() error {
 	return c.err()
 }
 
+// regular is what the present month's regular orders bring and what their materials cost.
+func (c *Company) regular() (sales, materials Money) {
+	sales, materials = c.Facts.Sales[c.Month+1], c.Facts.Materials[c.Month]
+	if c.HireMonth != NoHire && c.HireMonth <= c.Month {
+		sales, materials = sales+c.Facts.HireSales, materials+c.Facts.HireMaterials
+	}
+	return sales, materials
+}
+
+// ToCome is what the end of this month will still book: the orders to be invoiced, without sales tax, and the materials, rent, power and insurance to be
+// paid. Both are zero when the year is closed. Until then the profit lacks them, and after the payroll it looks much too low.
+func (c *Company) ToCome() (orders, costs Money) {
+	if c.Month >= Settled {
+		return 0, 0
+	}
+	orders, materials := c.regular()
+	return orders, materials + c.Facts.Overheads
+}
+
 // FinishMonth delivers the month's orders, pays the ordinary costs and every tax that falls due, and brings the reserve for income tax up to date. After
 // December it also pays what is left.
 func (c *Company) FinishMonth() error {
@@ -232,10 +251,7 @@ func (c *Company) FinishMonth() error {
 		return ErrNotNow
 	}
 	m := c.Month
-	sales, materials := c.Facts.Sales[m+1], c.Facts.Materials[m]
-	if c.HireMonth != NoHire && c.HireMonth <= m {
-		sales, materials = sales+c.Facts.HireSales, materials+c.Facts.HireMaterials
-	}
+	sales, materials := c.regular()
 	c.post("Materials, rent, power and insurance", Posting{Materials, materials}, Posting{Overheads, c.Facts.Overheads}, Posting{Bank, -materials - c.Facts.Overheads})
 	c.invoice(short(m)+" orders", sales, c.ordersTax(m, sales), 1)
 	if m == 0 {

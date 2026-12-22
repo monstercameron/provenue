@@ -154,7 +154,7 @@ func (c *Company) ConsiderHire() (Hire, error) {
 		out.find(text, append([]Ask{last, over}, evidence...)...)
 	}
 	if flips(evidence) {
-		out.find(fmt.Sprintf("A large employer that offers no health coverage may owe %s for each month of 2027, or %s for the year. It is due only if at least one employee gets subsidised insurance, and it cannot be deducted.",
+		out.find(fmt.Sprintf("A large employer that offers no health coverage may owe %s for each month of 2027, or %s for the year. This is the amount set for 2027; the wages and taxes above are those of 2026. The payment is due only if at least one employee gets subsidised insurance, and it cannot be deducted.",
 			payment.Money(), 12*payment.Money()), payment)
 	}
 	if next := large(fmt.Sprintf("%d full-time employees in every month of 2027", c.People()+1), 12*(c.People()+1)); next.Yes() {
@@ -204,8 +204,8 @@ type Quote struct {
 	Tries           int
 }
 
-// maxWanted keeps the search far inside the range of the rules.
-const maxWanted = 1_000_000_00
+// MaxWanted is the largest amount a job may be asked to leave. It keeps the search far inside the range of the rules.
+const MaxWanted = 1_000_000_00
 
 // ConsiderJob finds the lowest price per piece that leaves at least the wanted amount after all taxes.
 //
@@ -217,8 +217,8 @@ func (c *Company) ConsiderJob(wanted Money) (Quote, error) {
 	}
 	job := c.Facts.Jobs[c.Month]
 	q := Quote{Job: job, Cost: job.PieceCost * Money(job.Pieces)}
-	if wanted < 0 || wanted > maxWanted {
-		return q, fmt.Errorf("engine: choose an amount between $0 and %s", Money(maxWanted))
+	if wanted < 0 || wanted > MaxWanted {
+		return q, fmt.Errorf("engine: choose an amount between $0 and %s", Money(MaxWanted))
 	}
 	// The job comes on top of everything else this year, so its tax is the tax of the year with the job less the tax without it.
 	base := c.Clone()

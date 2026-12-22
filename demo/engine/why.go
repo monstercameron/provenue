@@ -61,7 +61,7 @@ func (c *Company) Finish() (Outcome, error) {
 		out.NextYear = 12 * month.Money()
 		out.Verdict = Warn
 		out.Headline = "In 2027 the company counts as a large employer."
-		out.find(fmt.Sprintf("The year ended with %d full-time months. Without health coverage the company may owe %s for 2027.", months, out.NextYear), large, month)
+		out.find(fmt.Sprintf("The year ended with %d full-time months. Without health coverage the company may owe %s for 2027, at the amount set for 2027.", months, out.NextYear), large, month)
 	} else {
 		out.Headline = "In 2027 the company does not count as a large employer."
 		out.find(fmt.Sprintf("The year ended with %d full-time months.", months), large)
