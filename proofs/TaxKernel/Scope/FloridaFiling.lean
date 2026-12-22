@@ -11,13 +11,12 @@ private def declared : Condition := fla "220" "At the start of the tax year the 
   "if the amount payable as estimated tax can reasonably be expected to be more than $2,500."
 private def unamended : Condition := fla "220" "The company has not changed its declaration of estimated tax during the year" "s. 220.33(6)" "remaining installments, if any, shall be ratably increased or decreased"
 private def fullYear : Condition := fla "220" "The tax year has 12 months" "s. 220.34(2)(f)" "taxable years of less than 12 months"
-private def noException : Condition := fla "220"
-  "All payments made by that date were less than last year's income would have required at this year's rates, and less than 90% of this year's tax would have required" "s. 220.34(2)(d)"
-  "total amount of all such payments made on or before the last date"
+private def noException : Condition :=
+  ⟨"The estimated tax worksheet shows payments through this due date below the installment schedule for the smaller of 90% of final tax and prior-year tax recalculated at current rates.", "Fla. Stat. § 220.34(2)(d)", "florida/statutes/txt/ch220.txt", "(d) No penalty or interest for underpayment of any installment of estimated tax may be imposed if the total amount of all such payments made on or before the last date prescribed for the payment of such installment equals or exceeds the amount which would have been required to be paid on or before such date if the estimated tax were the lesser amount of: 1. An amount equal to the tax computed at the rates applicable to the taxable year, but otherwise on the basis of the facts shown on the return for, and the law applicable to, the preceding taxable year; or 2. An amount equal to 90 percent of the tax finally due for the taxable year. (e) For purposes of paragraphs (b) and (d), the term “tax” means the excess of the tax imposed by this code over all amounts properly credited against such tax for the taxable year."⟩
 private def corporateReturn : List Condition :=
   [fla "220" "A Florida corporate return, or a notice of a federal change, was filed after its due date, counting any extension" "s. 220.801(1) and (4)"
      "failure to file any tax return required under this chapter on the date prescribed therefor, including any extensions",
-   doc "rules/12C-1.022.txt" "The business files its own Florida corporate return: it is not a disregarded company, nor an S corporation that owes no federal income tax for the year" "Rule 12C-1.022, F.A.C."
+   doc "rules/12C-1.022.txt" "The company files its own Florida return. If it files Form 1120-S, that return shows federal income tax due." "Rule 12C-1.022, F.A.C."
      "except for taxable years when they are liable for the federal tax"]
 private def equipmentReturn : Condition := fla "193" "The equipment return deadline on the appraiser’s notice has passed, including any extension, with no filing waiver" "ss. 193.062, 196.183(3)"
   "Tangible personal property—April 1"
@@ -33,8 +32,8 @@ def floridaFiling : List (String × List Condition) :=
       doc "rules/12-3.0015.txt" "All days entered fall in the selected rate period" "Rule 12-3.0015(4), F.A.C." "subject to change on January 1st and July 1st of each year",
       whenInput "taxKind" [1] <| fla "443" "The days entered belong to one calendar month of unpaid reemployment contributions or reimbursements" "s. 443.141(1)(a)"
         "Contributions or reimbursements unpaid on the date due bear interest at the rate of 1 percent per month through December 31, 2014. Beginning January 1, 2015, the interest rate shall be calculated in accordance with s. 213.235, except that the rate of interest may not exceed 1 percent per month",
-      whenInput "taxKind" [4] <| doc "pubs/TIP_26ADM-06.txt" "The tax name on the notice appears on the last page of TIP 26ADM-06 and is not reemployment or corporate income tax" "TIP 26ADM-06"
-        "Interest applies to the following taxes and fees:"]),
+      whenInput "taxKind" [4] <| doc "pubs/TIP_26ADM-06.txt" "The notice names a tax or fee in the TIP 26ADM-06 list below other than reemployment or corporate income tax" "TIP 26ADM-06"
+        "Interest applies to the following taxes and fees: • Aviation fuel taxes • Gross receipts tax on dry-cleaning • Communications services tax facilities • Corporate income tax • Gross receipts tax on utility services • Documentary stamp tax (including • Insurance premium tax and related surtaxes) taxes and levies • Estate tax • Intangible personal property taxes • Lead-acid battery and waste tire fees • Local option convention • Motor vehicle warranty fees development taxes • Prepaid wireless fee • Local option food and beverage • Pollutants taxes taxes • Reemployment tax • Local option tourist development and • Rental car surcharge tourist impact taxes • Sales and use tax (including • Miami-Dade County Lake Belt Area discretionary sales surtax) fees • Severance taxes • Motor fuel and diesel fuel taxes"]),
    ("FloridaCollectionFee",
      [fla "213" "The debt comes from a return not filed on time, or from reported or audited tax not paid on time, for a tax the Department of Revenue administers" "s. 213.24(3)(a)" "Timely file a complete return",
       fla "213" "The full amount was not paid within 90 days after the first notice" "s. 213.24(3)(b)" "within 90 days following initial notification of the collection event",
@@ -52,8 +51,8 @@ def floridaFiling : List (String × List Condition) :=
    ("FloridaLeasedWorkerReemploymentTax",
      [fla "443" "The employer is an employee leasing company with a valid Florida licence, and the worker is supplied to a client under contract" "s. 443.1216(1)(a)2." "valid and active license under chapter 468",
       fla "443" "The leasing company reports under its own number, or it chose the client method for all clients in writing and on time" "s. 443.1216(1)(a)2." "30 days after the date the license is granted",
-      doc "pubs/rt6n.txt" "The amount is wanted for one paycheck, not for a quarterly report, which applies the rate to the quarter's total taxable wages" "Form RT-6N" "Multiply Line 4 by tax rate",
-      fla "443" "No federal law makes pay above $7,000 count for the state unemployment credit" "s. 443.1217(2)(b)2." "unless that part of the remuneration is subject to a tax, under a federal law"]),
+      doc "pubs/rt6n.txt" "This is one paycheck. The quarterly RT-6 uses the total on line 4." "Form RT-6N" "Multiply Line 4 by tax rate",
+      doc "pubs/rt6n.txt" "My annual wage ledger follows the $7,000 per employee wage base on Form RT-6N." "Form RT-6N, line 12b" "Only the first $7,000 paid to each"]),
    ("FloridaStampTaxLatePenalty",
      [fla "201" "A stamp tax return was due and was filed late, not only the payment" "s. 201.17(2)(b)" "less than $10 for failure to timely file a tax return required",
       fla "201" "The audit or penalty notice does not allege fraud" "s. 201.17(2)(b)" "200 percent of the deficiency"]),
