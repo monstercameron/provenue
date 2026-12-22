@@ -22,6 +22,8 @@ structure Entry where
   file : String
   /-- empty for our own restatement -/
   author : String
+  /-- exceptions that the specification knows and the rule does not ask for -/
+  switchedOff : List String := []
   deriving Inhabited
 
 def moduleOf (env : Environment) (n : Name) : Option Name := env.getModuleIdxFor? n |>.map (env.header.moduleNames[·]!)
@@ -48,6 +50,11 @@ partial def leak (env : Environment) (allowed : List Name) (start : Name) : Opti
         todo := todo.push (c, path)
   return none
 
+partial def stringList (e : Lean.Expr) : Option (List String) := match e.getAppFnArgs with
+  | (``List.nil, _) => some []
+  | (``List.cons, #[_, .lit (.strVal s), t]) => (s :: ·) <$> stringList t
+  | _ => none
+
 /-- Check one theorem. The error says what is wrong with it. -/
 def check (env : Environment) (thm : Name) : Except String (Option Entry) := do
   let some info := env.find? thm | throw s!"{thm}: no such theorem"
@@ -62,14 +69,15 @@ def check (env : Environment) (thm : Name) : Except String (Option Entry) := do
     let f ← name f
     if (moduleOf env f).map Name.getRoot == some `Spec then throw s!"{thm}: {f} is a definition of library Spec; state this theorem with Agrees and name the author"
     if let some path := leak env [`Agreement, `Spec] f then throw s!"{thm}: the answer is not independent of the rule: {" uses ".intercalate (path.map toString)}"
-    return some ⟨thm, f, file, ""⟩
-  | (``Agrees, #[_, f, a]) =>
+    return some ⟨thm, f, file, "", []⟩
+  | (``Agrees, #[_, f, a, l]) =>
     let f ← name f
     let .lit (.strVal author) := a | throw s!"{thm}: the author must be written out as a string"
+    let some off := stringList l | throw s!"{thm}: the exceptions must be written out as a list of strings"
     if author.trimAscii.isEmpty then throw s!"{thm}: the author of the specification is missing"
     if (moduleOf env f).map Name.getRoot != some `Spec then throw s!"{thm}: {f} is not a definition of library Spec"
     if let some path := leak env [`Spec] f then throw s!"{thm}: the specification is not independent: {" uses ".intercalate (path.map toString)}"
-    return some ⟨thm, f, file, author⟩
+    return some ⟨thm, f, file, author, off⟩
   | _ => return none
 
 /-- All theorems of the library that fix an answer. A statement with extra hypotheses is not of this form and does not count. -/
@@ -119,12 +127,11 @@ def finish (out : Option System.FilePath) (es : List (Entry × TaxKernel.Rule)) 
   let exported := TaxKernel.Rules.filter (·.cat ≠ "helper")
   let mut own : Std.HashMap String Entry := {}
   let mut other : Std.HashMap String Entry := {}
-  let mut helpers := 0
   for (e, r) in es do
     let some q := TaxKernel.Rules.find? (·.fn = r.fn) | throwError "{e.thm}: {r.fn} is not a rule of the library"
     unless TaxKernel.same q.body r.body && q.inputs.map (fun i => (i.name, i.unit, i.lo, i.hi)) == r.inputs.map (fun i => (i.name, i.unit, i.lo, i.hi)) do
       throwError "{e.thm}: this is not the rule that the library ships as {r.fn}"
-    if q.cat = "helper" then helpers := helpers + 1; continue
+    if q.cat = "helper" then continue
     if e.author = "" then
       if let some o := own[r.fn]? then throwError "{r.fn} is fixed by {o.thm} and by {e.thm}"
       own := own.insert r.fn e
@@ -136,7 +143,7 @@ def finish (out : Option System.FilePath) (es : List (Entry × TaxKernel.Rule)) 
     if own.contains fn || other.contains fn then throwError "Agreement/Open.lean lists {fn}, but its answer is fixed"
   let obj (e : Option Entry) : String := match e with
     | none => "null"
-    | some e => s!"\{\"theorem\": {str e.thm.toString}, \"definition\": {str e.answer.toString}, \"file\": {str e.file}, \"author\": {str (if e.author = "" then "this project" else e.author)}}"
+    | some e => s!"\{\"theorem\": {str e.thm.toString}, \"definition\": {str e.answer.toString}, \"file\": {str e.file}, \"author\": {str (if e.author = "" then "this project" else e.author)}, \"switchedOff\": [{", ".intercalate (e.switchedOff.map str)}]}"
   let mut lines := #[]
   for r in exported do
     let fixed := own.contains r.fn || other.contains r.fn
@@ -145,7 +152,8 @@ def finish (out : Option System.FilePath) (es : List (Entry × TaxKernel.Rule)) 
   if let some out := out then
     IO.FS.writeFile out ("{\n" ++ ",\n".intercalate lines.toList ++ "\n}\n")
   let n := (exported.filter fun r => own.contains r.fn || other.contains r.fn).length
-  logInfo m!"agreement: {exported.length} exported rules, answer fixed for {n} (own restatement {own.size}, independent specification {other.size}), not fixed {exported.length - n}; {helpers} internal functions also fixed"
+  let whole := (other.toList.filter (·.2.switchedOff.isEmpty)).length
+  logInfo m!"agreement: {exported.length} exported rules, answer fixed for {n}, not fixed {exported.length - n}. Equal to an independent specification: {whole} with all its exceptions, {other.size - whole} with exceptions switched off"
 
 /-- Theorems of the two libraries rest on Lean's three standard axioms only: no `sorry`, no axiom of ours, no compiled evaluation. -/
 def axiomsStandard (env : Environment) : CommandElabM Unit := do
@@ -170,7 +178,7 @@ def audit (out : Option System.FilePath := none) : CommandElabM Unit := do
   let es ← ok (entries env)
   let items ← es.mapM fun e => do
     let get := mkIdent (if e.author = "" then ``Fixes.rule else ``Agrees.rule)
-    `(((⟨$(quote e.thm), $(quote e.answer), $(quote e.file), $(quote e.author)⟩ : Entry), $get $(mkCIdent e.thm)))
+    `(((⟨$(quote e.thm), $(quote e.answer), $(quote e.file), $(quote e.author), $(quote e.switchedOff)⟩ : Entry), $get $(mkCIdent e.thm)))
   let mut chunks : Array (TSyntax `term) := #[]
   for i in [0:items.size:40] do
     chunks := chunks.push (← `(([$(items.extract i (i + 40)),*] : List (Entry × TaxKernel.Rule))))

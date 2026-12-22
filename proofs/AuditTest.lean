@@ -32,7 +32,7 @@ theorem t5 : Fixes intangible.rule (fun x => Spec.percentOf x 200) := by inputs 
 /-- An honest restatement, but not a specification by somebody else. -/
 def honest (debt : Int) : Int := Spec.percentOf debt 200
 theorem t6 : Fixes intangible.rule honest := by inputs x; law [honest]
-theorem t7 : Agrees intangible.rule honest "a second author" := ⟨t6⟩
+theorem t7 : Agrees intangible.rule honest "a second author" [] := ⟨t6⟩
 
 /-- Holds only for part of the accepted inputs: not of the required form, so it does not count. -/
 theorem t8 : ∀ x, 0 ≤ x → x ≤ 100 → intangible.rule.run [x] = honest x := by

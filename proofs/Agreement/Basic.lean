@@ -7,7 +7,8 @@ import Lean.Elab.Tactic
 `Fixes r f` says: for every input that rule `r` accepts, its result is `f` of that input. If `f` is an ordinary function on whole numbers that mentions neither the rule nor
 our constants, the theorem leaves exactly one possible answer and a reader can compare `f` with the law without knowing our rule language.
 
-`Agrees r f author` says the same of a function that somebody else wrote from the law alone, in the library `Spec`.
+`Agrees r f author switchedOff` says the same of a function that somebody else wrote from the law alone, in the library `Spec`. `switchedOff` names the exceptions that this specification
+knows and that our rule neither asks for nor states as a condition. While the list is not empty the rule does not have the mark "independently specified" (`PROCESS.md`, step 4).
 
 There is no list to maintain. `Agreement/Audit.lean` finds every theorem of one of these two forms, checks that `f` is really independent of the rule, and writes
 `explain/status.json`.
@@ -29,12 +30,12 @@ def Fn.on : (n : Nat) → Fn n → Env → Int
 def Fixes (r : Rule) (f : Fn r.inputs.length) : Prop := ∀ ρ, r.Dom ρ → r.run ρ = Fn.on _ f ρ
 
 /-- **The answer of `r` agrees with a specification that `author` wrote from the law alone.** `f` must be a definition of library `Spec`. -/
-structure Agrees (r : Rule) (f : Fn r.inputs.length) (author : String) : Prop where
+structure Agrees (r : Rule) (f : Fn r.inputs.length) (author : String) (switchedOff : List String) : Prop where
   fixes : Fixes r f
 
 /-- The rule a theorem is about (used by the audit). -/
 def Fixes.rule {r : Rule} {f : Fn r.inputs.length} (_ : Fixes r f) : Rule := r
-def Agrees.rule {r : Rule} {f : Fn r.inputs.length} {a : String} (_ : Agrees r f a) : Rule := r
+def Agrees.rule {r : Rule} {f : Fn r.inputs.length} {a : String} {l : List String} (_ : Agrees r f a l) : Rule := r
 
 /-- The same statement with one named variable for each input. -/
 def Each (r : Rule) : (is : List Input) → Env → Fn is.length → Prop
