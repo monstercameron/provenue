@@ -6,7 +6,7 @@
 
 Provenue is an experiment. It takes the taxes that three governments (the United States, Florida and Miami-Dade County) put on one business,
 states each rule in [Lean 4](https://lean-lang.org), proves properties about it, and prints Go source from the same rule.
-An API and a small tax portal sit on top.
+An [HTTP API](api/README.md) and a small tax portal sit on top.
 
 The question behind it: if AI agents can now write proofs, should ordinary business software be backed by them?
 
