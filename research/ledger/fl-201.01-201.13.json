@@ -1,0 +1,831 @@
+{
+ "section": "ss. 201.01 to 201.13, Fla. Stat.",
+ "source": "florida/statutes/txt/ch201.txt",
+ "first": 58,
+ "last": 165,
+ "rules": [
+  "FloridaDeedTax",
+  "MiamiDadeDeedTax",
+  "MiamiDadeDeedStateTax",
+  "MiamiDadeDeedSurtax",
+  "FloridaNoteStampTax",
+  "FloridaMortgageStampTax",
+  "FloridaIntangibleTax"
+ ],
+ "entries": [
+  {
+   "lines": [
+    58,
+    58
+   ],
+   "what": "which documents are taxed and who pays; a nonexempt party pays when the other party is a government",
+   "fate": "no effect",
+   "where": "",
+   "note": "It says who pays, not how much; the rules compute the tax on the document whoever pays it. Documents between two governments are under outside."
+  },
+  {
+   "lines": [
+    59,
+    60
+   ],
+   "what": "history of s. 201.01",
+   "fate": "no effect",
+   "where": "",
+   "note": "This is the list of session laws, or an empty line; it sets no tax."
+  },
+  {
+   "lines": [
+    61,
+    62
+   ],
+   "what": "70 cents for each $100 of consideration (this is the formula of the rule); in an exchange the consideration is presumed to be the value of the land conveyed",
+   "fate": "gap",
+   "where": "FloridaDeedTax",
+   "note": "The input asks for the fair market value of the thing given, and for that of the property only if the first is unknown. The law takes the value of the land conveyed, a presumption that other evidence could rebut; rule 12B-4.013(1) says the same for an exchange of land. The Miami-Dade rules only ask that fair market value was used.",
+   "case": {
+    "facts": "Land outside Miami-Dade worth $300,000 is conveyed in exchange for other property worth $250,000. No money is paid and there is no mortgage.",
+    "rule": "FloridaDeedTax",
+    "args": [
+     25000000
+    ],
+    "gives": "$1,750.00",
+    "law": "$2,100.00",
+    "quote": "it is presumed that the consideration is equal to the fair market value of the real property or interest therein"
+   }
+  },
+  {
+   "lines": [
+    63,
+    66
+   ],
+   "what": "shares of a company that received land without full consideration, sold within 3 years",
+   "fate": "condition",
+   "where": "FloridaDeedTax",
+   "note": "Florida land, a building or an interest in it outside Miami-Dade changes hands, or a company that received it untaxed within the last three years"
+  },
+  {
+   "lines": [
+    67,
+    67
+   ],
+   "what": "company that also owns other assets: tax only on the share of the land",
+   "fate": "gap",
+   "where": "FloridaDeedTax",
+   "note": "The input asks for the price paid. Nothing asks for the other assets of the company.",
+   "case": {
+    "facts": "All shares of a company are sold for $1,000,000. It received land outside Miami-Dade untaxed a year ago. The land is 60 percent of the value of its assets.",
+    "rule": "FloridaDeedTax",
+    "args": [
+     100000000
+    ],
+    "gives": "$7,000.00",
+    "law": "$4,200.00",
+    "quote": "the tax shall be prorated based on the percentage the value of such real property represents"
+   }
+  },
+  {
+   "lines": [
+    68,
+    68
+   ],
+   "what": "gift of shares (price 0, so the rule gives 0); shares traded on a public exchange",
+   "fate": "gap",
+   "where": "FloridaDeedTax",
+   "note": "The first condition includes a company that received land untaxed within the last three years and does not leave out traded shares.",
+   "case": {
+    "facts": "Shares of a company that received land untaxed a year ago are sold for $200,000 on a public regulated stock exchange.",
+    "rule": "FloridaDeedTax",
+    "args": [
+     20000000
+    ],
+    "gives": "$1,400.00",
+    "law": "$0.00",
+    "quote": "dealt in or traded on public, regulated security exchanges or markets is not subject to tax"
+   }
+  },
+  {
+   "lines": [
+    69,
+    69
+   ],
+   "what": "shares moved to an irrevocable grantor trust for estate planning",
+   "fate": "gap",
+   "where": "FloridaDeedTax",
+   "note": "No condition asks about a trust.",
+   "case": {
+    "facts": "A person transfers shares of a company that received land untaxed a year ago to an irrevocable grantor trust for estate planning, for $500,000.",
+    "rule": "FloridaDeedTax",
+    "args": [
+     50000000
+    ],
+    "gives": "$3,500.00",
+    "law": "$0.00",
+    "quote": "to an irrevocable grantor trust as described in subpart E"
+   }
+  },
+  {
+   "lines": [
+    70,
+    70
+   ],
+   "what": "purpose of the paragraph on conduit entities",
+   "fate": "no effect",
+   "where": "",
+   "note": "It tells how to read lines 63 to 69, which have their own entries; it sets no amount."
+  },
+  {
+   "lines": [
+    71,
+    71
+   ],
+   "what": "turning a trust into a legal entity counts as a conveyance",
+   "fate": "formula",
+   "where": "FloridaDeedTax",
+   "note": "The input asks for the price including any mortgage, which is the consideration of such a conveyance."
+  },
+  {
+   "lines": [
+    72,
+    72
+   ],
+   "what": "how the tax is paid with and without a recorded document",
+   "fate": "no effect",
+   "where": "",
+   "note": "It names the way of payment, not the amount."
+  },
+  {
+   "lines": [
+    73,
+    74
+   ],
+   "what": "right to occupy a cooperative apartment is taxed like a deed",
+   "fate": "formula",
+   "where": "FloridaDeedTax",
+   "note": ""
+  },
+  {
+   "lines": [
+    75,
+    75
+   ],
+   "what": "transfer of a beneficial interest in a land trust is taxed like a deed",
+   "fate": "formula",
+   "where": "FloridaDeedTax",
+   "note": ""
+  },
+  {
+   "lines": [
+    76,
+    77
+   ],
+   "what": "land from a partnership to a partner who did not contribute it",
+   "fate": "formula",
+   "where": "FloridaDeedTax",
+   "note": ""
+  },
+  {
+   "lines": [
+    78,
+    78
+   ],
+   "what": "land back to the partner who contributed it: taxed if that partner was not personally liable for the mortgage before",
+   "fate": "unclear",
+   "where": "",
+   "note": "The paragraph suggests that no tax is due if the partner was always personally liable, but line 62 taxes any discharged or encumbering debt. FloridaDeedTax would tax the mortgage. The archived rules do not speak of partnerships; a ruling of the Department of Revenue would settle it."
+  },
+  {
+   "lines": [
+    79,
+    79
+   ],
+   "what": "the consideration includes the mortgage debt that the partner takes over",
+   "fate": "input",
+   "where": "FloridaDeedTax.consideration",
+   "note": "The input names any mortgage on the property."
+  },
+  {
+   "lines": [
+    80,
+    80
+   ],
+   "what": "land from a conservation nonprofit to a state agency, water district or local government",
+   "fate": "gap",
+   "where": "FloridaDeedTax",
+   "note": "No condition asks who the parties are. The Miami-Dade deed rules have the same gap.",
+   "case": {
+    "facts": "A nonprofit for the preservation of natural resources, exempt under s. 501(c)(3), sells land outside Miami-Dade to a county for $1,000,000.",
+    "rule": "FloridaDeedTax",
+    "args": [
+     100000000
+    ],
+    "gives": "$7,000.00",
+    "law": "$0.00",
+    "quote": "arises out of a transfer of real property from a nonprofit organization"
+   }
+  },
+  {
+   "lines": [
+    81,
+    83
+   ],
+   "what": "divorce transfer of the marital home; homestead between spouses for existing liens only",
+   "fate": "condition",
+   "where": "FloridaDeedTax",
+   "note": "This is neither a divorce transfer of the marital home nor a homestead transfer between spouses for existing liens alone"
+  },
+  {
+   "lines": [
+    84,
+    84
+   ],
+   "what": "contract to sell the home of an employee who is moved by the employer",
+   "fate": "gap",
+   "where": "FloridaDeedTax",
+   "note": "The first condition speaks of any interest in land that changes hands. Nothing asks whether the document is such a contract.",
+   "case": {
+    "facts": "An employee who is relocated signs a contract to sell a home outside Miami-Dade to a relocation company for $400,000. No deed is made to that company.",
+    "rule": "FloridaDeedTax",
+    "args": [
+     40000000
+    ],
+    "gives": "$2,800.00",
+    "law": "$0.00",
+    "quote": "Taxes imposed by this section do not apply to a contract to sell the residence of an employee relocating at his or her employer’s direction"
+   }
+  },
+  {
+   "lines": [
+    85,
+    85
+   ],
+   "what": "foreclosure sale: tax only on the winning bid",
+   "fate": "gap",
+   "where": "FloridaDeedTax",
+   "note": "The input tells the owner to include any mortgage on the property. The Miami-Dade deed rules have a condition for the winning bid; this rule has none.",
+   "case": {
+    "facts": "A clerk issues a certificate of title after a foreclosure sale outside Miami-Dade. The best bid was $100,000 and a first mortgage of $150,000 stays on the property.",
+    "rule": "FloridaDeedTax",
+    "args": [
+     25000000
+    ],
+    "gives": "$1,750.00",
+    "law": "$700.00",
+    "quote": "based solely on the amount of the highest and best bid received for the property at the foreclosure sale"
+   }
+  },
+  {
+   "lines": [
+    86,
+    90
+   ],
+   "what": "timeshare sales by a developer: when the tax is due and how it is noted",
+   "fate": "no effect",
+   "where": "",
+   "note": "It moves the due date to recording or release of escrow and leaves the amount unchanged."
+  },
+  {
+   "lines": [
+    91,
+    95
+   ],
+   "what": "short sale: debt released by the lender is not consideration",
+   "fate": "gap",
+   "where": "MiamiDadeDeedTax",
+   "note": "The input asks for discharged obligations and encumbering debt to be included. Nothing says that the forgiven part stays out.",
+   "case": {
+    "facts": "A home in Miami-Dade with a mortgage of $250,000 is sold for $150,000. An unrelated lender accepts that sum, releases the property and forgives the rest.",
+    "rule": "MiamiDadeDeedTax",
+    "args": [
+     25000000,
+     1
+    ],
+    "gives": "$1,500.00",
+    "law": "$900.00",
+    "quote": "The taxable consideration for a short sale transfer does not include unpaid indebtedness that is forgiven or released by a mortgagee"
+   },
+   "more_cases": [
+    {
+     "facts": "The same sale of a home outside Miami-Dade.",
+     "rule": "FloridaDeedTax",
+     "args": [
+      25000000
+     ],
+     "gives": "$1,750.00",
+     "law": "$1,050.00",
+     "quote": "The taxable consideration for a short sale transfer does not include unpaid indebtedness that is forgiven or released by a mortgagee"
+    }
+   ]
+  },
+  {
+   "lines": [
+    96,
+    100
+   ],
+   "what": "history and note on two versions of the short sale paragraph",
+   "fate": "no effect",
+   "where": "",
+   "note": "The other version says purchase price for consideration; the tax of a short sale is the same under both."
+  },
+  {
+   "lines": [
+    101,
+    106
+   ],
+   "what": "findings of the Legislature on a court decision, and history",
+   "fate": "no effect",
+   "where": "",
+   "note": "They explain the aim of the conduit entity rules in lines 63 to 69 and set no amount."
+  },
+  {
+   "lines": [
+    107,
+    107
+   ],
+   "what": "the last 10 cents of the 70 do not apply in a county with a surtax",
+   "fate": "formula",
+   "where": "MiamiDadeDeedStateTax",
+   "note": "70 less 10 gives the 60 cents of this rule."
+  },
+  {
+   "lines": [
+    108,
+    109
+   ],
+   "what": "history of s. 201.0205",
+   "fate": "no effect",
+   "where": "",
+   "note": "This is the list of session laws, or an empty line; it sets no tax."
+  },
+  {
+   "lines": [
+    110,
+    111
+   ],
+   "what": "surtax on documents that convey anything other than only a single-family residence",
+   "fate": "input",
+   "where": "MiamiDadeDeedTax.onlyHome",
+   "note": "The choice asks whether the deed transfers only a single-family residence. A condition covers cooperative units."
+  },
+  {
+   "lines": [
+    112,
+    117
+   ],
+   "what": "who receives the surtax and what the county must report and plan",
+   "fate": "no effect",
+   "where": "",
+   "note": "Duties of the state and the county; the taxpayer's amount stays the same."
+  },
+  {
+   "lines": [
+    118,
+    120
+   ],
+   "what": "history; the surtax is repealed on October 1, 2031",
+   "fate": "condition",
+   "where": "MiamiDadeDeedTax",
+   "note": "This transfer predates the October 1, 2031 surtax repeal."
+  },
+  {
+   "lines": [
+    121,
+    121
+   ],
+   "what": "bonds, and corporate notes in registered form or with coupons: 35 cents for each $100 without a maximum, only for the share of property in Florida",
+   "fate": "gap",
+   "where": "FloridaNoteStampTax",
+   "note": "The maximum of $2,450 stands in s. 201.08 only. The rule asks for the face amount of the note and does not ask about registered form. The share of property in Florida is not asked either.",
+   "case": {
+    "facts": "A corporation with all its property in Florida issues a note of $1,000,000 in registered form in Florida, without a mortgage.",
+    "rule": "FloridaNoteStampTax",
+    "args": [
+     100000000
+    ],
+    "gives": "$2,450.00",
+    "law": "$3,500.00",
+    "quote": "all instruments and documents, however termed, issued by any corporation with interest coupons or in registered form"
+   }
+  },
+  {
+   "lines": [
+    122,
+    123
+   ],
+   "what": "history of s. 201.07",
+   "fate": "no effect",
+   "where": "",
+   "note": "This is the list of session laws, or an empty line; it sets no tax."
+  },
+  {
+   "lines": [
+    124,
+    125
+   ],
+   "what": "35 cents for each $100 of a note, at most $2,450, also for renewals",
+   "fate": "formula",
+   "where": "FloridaNoteStampTax",
+   "note": ""
+  },
+  {
+   "lines": [
+    126,
+    126
+   ],
+   "what": "35 cents for each $100 of a recorded mortgage; only debt not taxed before; future advances when made",
+   "fate": "formula",
+   "where": "FloridaMortgageStampTax",
+   "note": "The input alreadyTaxed and the condition on future advances take up the rest of the paragraph."
+  },
+  {
+   "lines": [
+    127,
+    127
+   ],
+   "what": "retail charge accounts: the same rate and maximum, paid each quarter",
+   "fate": "formula",
+   "where": "FloridaNoteStampTax",
+   "note": ""
+  },
+  {
+   "lines": [
+    128,
+    128
+   ],
+   "what": "credit, charge and debit card records",
+   "fate": "condition",
+   "where": "FloridaNoteStampTax",
+   "note": "The document is not a credit, charge or debit card transaction"
+  },
+  {
+   "lines": [
+    129,
+    129
+   ],
+   "what": "notes of students for federal, state or college financial aid",
+   "fate": "gap",
+   "where": "FloridaNoteStampTax",
+   "note": "No condition asks what the note is for.",
+   "case": {
+    "facts": "A student signs a note of $20,000 in Florida for a loan from the aid programme of a state university.",
+    "rule": "FloridaNoteStampTax",
+    "args": [
+     2000000
+    ],
+    "gives": "$70.00",
+    "law": "$0.00",
+    "quote": "No tax shall be required on promissory notes executed for students to receive financial aid"
+   }
+  },
+  {
+   "lines": [
+    130,
+    130
+   ],
+   "what": "second note of a federal 504 small business loan: tax only on the increase",
+   "fate": "gap",
+   "where": "FloridaNoteStampTax",
+   "note": "This rule has no input for debt already taxed. FloridaMortgageStampTax has one.",
+   "case": {
+    "facts": "The interim note of $500,000 was taxed. The same borrower signs the Small Business Administration note of $600,000, which refers to it, without a recorded mortgage.",
+    "rule": "FloridaNoteStampTax",
+    "args": [
+     60000000
+    ],
+    "gives": "$2,100.00",
+    "law": "$350.00",
+    "quote": "is subject to additional tax only on the increase above the current principal balance"
+   }
+  },
+  {
+   "lines": [
+    131,
+    131
+   ],
+   "what": "amendment of a mortgage for a new bond issue: tax only on the new issue",
+   "fate": "input",
+   "where": "FloridaMortgageStampTax.alreadyTaxed",
+   "note": "The earlier bonds are debt on which the tax was already paid."
+  },
+  {
+   "lines": [
+    132,
+    132
+   ],
+   "what": "which changes of a note count as a renewal",
+   "fate": "gap",
+   "where": "FloridaNoteStampTax",
+   "note": "The condition only stops a renewal that continues the same obligations; here the rate changes. A corrected note or a new payee is the same kind of case. For a mortgage the input for debt already taxed gives the right result.",
+   "case": {
+    "facts": "A borrower and a bank change only the interest rate of a taxed note of $500,000, because the index to which it was tied is no longer published. They sign a new note for this.",
+    "rule": "FloridaNoteStampTax",
+    "args": [
+     50000000
+    ],
+    "gives": "$1,750.00",
+    "law": "$0.00",
+    "quote": "changes only the interest rate and is made as the result of the discontinuation of an index"
+   }
+  },
+  {
+   "lines": [
+    133,
+    133
+   ],
+   "what": "reverse mortgage: tax only on the principal limit",
+   "fate": "gap",
+   "where": "FloridaMortgageStampTax",
+   "note": "The input asks for the amount secured, which is the stated mortgage amount.",
+   "case": {
+    "facts": "A home equity conversion mortgage states an amount of $600,000. The principal limit available to the borrower at closing is $200,000.",
+    "rule": "FloridaMortgageStampTax",
+    "args": [
+     60000000,
+     0
+    ],
+    "gives": "$2,100.00",
+    "law": "$700.00",
+    "quote": "only the principal limit available to the borrower is subject to the tax imposed in this section"
+   }
+  },
+  {
+   "lines": [
+    134,
+    135
+   ],
+   "what": "several documents or guarantors for one debt: tax only once",
+   "fate": "input",
+   "where": "FloridaMortgageStampTax.alreadyTaxed",
+   "note": "The input names debt on which the tax was paid before, for example on the note."
+  },
+  {
+   "lines": [
+    136,
+    141
+   ],
+   "what": "timeshare sales by a developer: when the tax on notes and mortgages is due",
+   "fate": "no effect",
+   "where": "",
+   "note": "It moves the due date to recording or release of escrow and leaves the amount unchanged."
+  },
+  {
+   "lines": [
+    142,
+    144
+   ],
+   "what": "history and note on one word of s. 201.08",
+   "fate": "no effect",
+   "where": "",
+   "note": "The note says that one act has shall and another may; the maximum of $2,450 is the same."
+  },
+  {
+   "lines": [
+    145,
+    146
+   ],
+   "what": "renewal of a note by the same borrower: no tax, or tax only on an increase",
+   "fate": "gap",
+   "where": "FloridaNoteStampTax",
+   "note": "A condition covers the renewal without an increase. With an increase that condition is met, and the input asks for the face amount of the whole note.",
+   "case": {
+    "facts": "A taxed term note with an unpaid balance of $100,000 is renewed by the same borrower for $120,000, with the old note attached.",
+    "rule": "FloridaNoteStampTax",
+    "args": [
+     12000000
+    ],
+    "gives": "$420.00",
+    "law": "$70.00",
+    "quote": "which increases the unpaid balance of the original contract and obligation but which otherwise meets the exemption criteria of this section is taxable only on the face amount of the increase"
+   }
+  },
+  {
+   "lines": [
+    147,
+    147
+   ],
+   "what": "mortgage for a renewed note that is exempt",
+   "fate": "input",
+   "where": "FloridaMortgageStampTax.alreadyTaxed",
+   "note": "The input names debt that this mortgage renews."
+  },
+  {
+   "lines": [
+    148,
+    148
+   ],
+   "what": "renewal of an adjustable-rate note: tax only on interest not yet taxed",
+   "fate": "gap",
+   "where": "FloridaNoteStampTax",
+   "note": "The note rule has no input for debt already taxed. FloridaMortgageStampTax has one.",
+   "case": {
+    "facts": "An adjustable-rate note with a first adjustment after one year is renewed for $305,000, of which $5,000 is accrued interest that was never taxed.",
+    "rule": "FloridaNoteStampTax",
+    "args": [
+     30500000
+    ],
+    "gives": "$1,067.50",
+    "law": "$17.50",
+    "quote": "shall be subject to taxation only to the extent of any accrued interest upon which taxes have not previously been paid"
+   }
+  },
+  {
+   "lines": [
+    149,
+    150
+   ],
+   "what": "history of s. 201.09",
+   "fate": "no effect",
+   "where": "",
+   "note": "This is the list of session laws, or an empty line; it sets no tax."
+  },
+  {
+   "lines": [
+    151,
+    153
+   ],
+   "what": "paying an old shortfall makes a renewal exempt; history",
+   "fate": "no effect",
+   "where": "",
+   "note": "It lets the borrower repair the old note first; after that the renewal is judged by lines 146 to 148."
+  },
+  {
+   "lines": [
+    154,
+    154
+   ],
+   "what": "certificates of deposit of banks",
+   "fate": "gap",
+   "where": "FloridaNoteStampTax",
+   "note": "The certificate is a written promise to pay, and no condition leaves it out. Only a bank has this case.",
+   "case": {
+    "facts": "A bank issues a certificate of deposit of $100,000 in Florida.",
+    "rule": "FloridaNoteStampTax",
+    "args": [
+     10000000
+    ],
+    "gives": "$350.00",
+    "law": "$0.00",
+    "quote": "All certificates of deposit issued by any bank, banking association, or trust company are exempt"
+   }
+  },
+  {
+   "lines": [
+    155,
+    156
+   ],
+   "what": "history of s. 201.10",
+   "fate": "no effect",
+   "where": "",
+   "note": "This is the list of session laws, or an empty line; it sets no tax."
+  },
+  {
+   "lines": [
+    157,
+    161
+   ],
+   "what": "powers of the Department of Revenue, its collecting agents and their 0.5 percent",
+   "fate": "no effect",
+   "where": "",
+   "note": "The agent's deduction comes out of tax already collected; the tax on the document is unchanged."
+  },
+  {
+   "lines": [
+    162,
+    164
+   ],
+   "what": "duty of the clerks of the court to report missing stamps",
+   "fate": "no effect",
+   "where": "",
+   "note": "A duty of the clerk, with a penalty for the clerk; it does not change the tax."
+  },
+  {
+   "lines": [
+    165,
+    165
+   ],
+   "what": "stamps sold until March 31, 1997",
+   "fate": "no effect",
+   "where": "",
+   "note": "A way of payment that ended in 1997; stamps still held may be used and pay the same amount."
+  }
+ ],
+ "outside": [
+  {
+   "cite": "s. 125.0167(1), Fla. Stat.",
+   "source": "florida/statutes/txt/ch125.txt",
+   "quote": "The rate of the surtax shall not exceed the rate of 45 cents for each $100 or fractional part thereof of the consideration therefor.",
+   "fate": "formula",
+   "where": "MiamiDadeDeedSurtax",
+   "note": "The county levies the highest rate."
+  },
+  {
+   "cite": "Rule 12B-4.014(7), F.A.C.",
+   "source": "florida/rules/12B-4.014.txt",
+   "quote": "Leases are not taxable when the only consideration is the lessee’s promise to pay future rent.",
+   "fate": "gap",
+   "where": "FloridaDeedTax",
+   "note": "A lease is an interest in land that changes hands, and the input asks for the price paid. Every business with a lease has this case.",
+   "case": {
+    "facts": "A business signs a lease of a shop outside Miami-Dade for five years. The only consideration is future rent of $200,000 in all.",
+    "rule": "FloridaDeedTax",
+    "args": [
+     20000000
+    ],
+    "gives": "$1,400.00",
+    "law": "$0.00",
+    "quote": "Leases are not taxable"
+   }
+  },
+  {
+   "cite": "Rule 12B-4.014(10), F.A.C.",
+   "source": "florida/rules/12B-4.014.txt",
+   "quote": "Conveyances from federal or state agencies or their instrumentalities to another agency or instrumentality of the state or federal government are not taxable.",
+   "fate": "gap",
+   "where": "FloridaDeedTax",
+   "note": "No condition asks who the parties are.",
+   "case": {
+    "facts": "A state agency sells land outside Miami-Dade to another state agency for $1,000,000.",
+    "rule": "FloridaDeedTax",
+    "args": [
+     100000000
+    ],
+    "gives": "$7,000.00",
+    "law": "$0.00",
+    "quote": "are not taxable"
+   }
+  },
+  {
+   "cite": "Rule 12B-4.014(12), F.A.C.",
+   "source": "florida/rules/12B-4.014.txt",
+   "quote": "a deed given to a governmental entity under threat of condemnation or as a part of an out-of-court settlement of condemnation proceedings is not subject to tax",
+   "fate": "gap",
+   "where": "FloridaDeedTax",
+   "note": "No condition asks about a taking of land by a government. The Miami-Dade deed rules have the same gap.",
+   "case": {
+    "facts": "A business sells a strip of land outside Miami-Dade to the county for $150,000 after a written notice that it would otherwise be condemned.",
+    "rule": "FloridaDeedTax",
+    "args": [
+     15000000
+    ],
+    "gives": "$1,050.00",
+    "law": "$0.00",
+    "quote": "under threat of condemnation"
+   }
+  },
+  {
+   "cite": "Rule 12B-4.014(14), F.A.C.",
+   "source": "florida/rules/12B-4.014.txt",
+   "quote": "pursuant to a Chapter 11 plan that was confirmed under Section 1129 of the Bankruptcy Code (Title 11 U.S.C.) prior to the date of the transfer is not taxable",
+   "fate": "gap",
+   "where": "FloridaDeedTax",
+   "note": "No condition asks about bankruptcy. The Miami-Dade deed rules have the same gap.",
+   "case": {
+    "facts": "A company sells its warehouse outside Miami-Dade for $1,000,000 under a chapter 11 plan confirmed one month before.",
+    "rule": "FloridaDeedTax",
+    "args": [
+     100000000
+    ],
+    "gives": "$7,000.00",
+    "law": "$0.00",
+    "quote": "prior to the date of the transfer is not taxable"
+   }
+  },
+  {
+   "cite": "Rule 12B-4.054(19), F.A.C.",
+   "source": "florida/rules/12B-4.054.txt",
+   "quote": "issued pursuant to a Chapter 11 plan which was confirmed under Section 1129 of the Bankruptcy Code (Title 11 U.S.C.), prior to the date of the issuance is not taxable",
+   "fate": "gap",
+   "where": "FloridaMortgageStampTax",
+   "note": "No condition asks about bankruptcy. FloridaNoteStampTax has the same gap.",
+   "case": {
+    "facts": "Under a confirmed chapter 11 plan a company gives a lender a new mortgage for $1,000,000, recorded after the confirmation.",
+    "rule": "FloridaMortgageStampTax",
+    "args": [
+     100000000,
+     0
+    ],
+    "gives": "$3,500.00",
+    "law": "$0.00",
+    "quote": "prior to the date of the issuance is not taxable"
+   }
+  },
+  {
+   "cite": "Rule 12B-4.053(23)(b), F.A.C.",
+   "source": "florida/rules/12B-4.053.txt",
+   "quote": "based upon the percentage of indebtedness which the value of the mortgaged property located in Florida bears to the total value of all the mortgaged property",
+   "fate": "gap",
+   "where": "FloridaMortgageStampTax",
+   "note": "The input asks for the whole amount secured. Nothing asks for property in other states. FloridaIntangibleTax does ask for it. Paragraph (24) has a like share for notes made in Florida above $700,000.",
+   "case": {
+    "facts": "A note of $1,000,000 made in another state is secured by one mortgage on land in several states, recorded in Florida, which states that 10 percent of the value is in Florida.",
+    "rule": "FloridaMortgageStampTax",
+    "args": [
+     100000000,
+     0
+    ],
+    "gives": "$3,500.00",
+    "law": "$350.00",
+    "quote": "the percentage of indebtedness"
+   }
+  }
+ ]
+}
