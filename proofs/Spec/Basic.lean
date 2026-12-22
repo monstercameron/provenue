@@ -41,7 +41,9 @@ def brackets (x : Int) : List (Int × Int) → Int
   | (s, r) :: (s', r') :: rest => slice x s s' * r + brackets x ((s', r') :: rest)
 
 /-- Line number `i` of a printed table, counted from 0. Zero for a line that does not exist. -/
-def line (i : Int) (table : List Int) : Int := if i < 0 then 0 else table.getD i.toNat 0
+def line (i : Int) : List Int → Int
+  | [] => 0
+  | first :: rest => if i = 0 then first else line (i - 1) rest
 
 /-- A yes-or-no fact is given as 0 (no) or 1 (yes). -/
 abbrev Yes (fact : Int) : Prop := fact = 1
@@ -66,6 +68,7 @@ example : roundHalfUp 5 10 = 1 ∧ roundHalfUp 4 10 = 0 ∧ roundHalfUp 15 10 = 
 example : roundUp 1 100 = 1 ∧ roundUp 100 100 = 1 ∧ roundUp 101 100 = 2 ∧ roundUp 0 100 = 0 := by decide
 example : cutOff 199 100 = 1 ∧ cutOff 200 100 = 2 := by decide
 example : slice 70 20 50 = 30 ∧ slice 10 20 50 = 0 ∧ slice 40 20 50 = 20 := by decide
+example : line 0 [7, 8, 9] = 7 ∧ line 2 [7, 8, 9] = 9 ∧ line 3 [7, 8, 9] = 0 := by decide
 /-- 10% up to 100, 20% from 100 to 300, 30% above: on 350 that is 10 + 40 + 15. -/
 example : brackets 350 [(0, 10), (100, 20), (300, 30)] = 6500 := by decide
 

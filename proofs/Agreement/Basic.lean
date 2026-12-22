@@ -57,6 +57,19 @@ theorem each_on (r : Rule) : ∀ (is : List Input) (ρ σ : Env) (f : Fn is.leng
 theorem fixes {r : Rule} {f : Fn r.inputs.length} (h : Each r r.inputs [] f) : Fixes r f :=
   fun ρ hρ => each_on r r.inputs [] ρ f h hρ
 
+theorem each_of (r : Rule) : ∀ (is : List Input) (ρ : Env) (f : Fn is.length),
+    (∀ σ, InRange (is.map fun i => ⟨i.lo, i.hi⟩) σ → r.run (ρ ++ σ) = Fn.on _ f σ) → Each r is ρ f
+  | [], ρ, f, h => by have := h [] ⟨rfl, fun _ _ h => by simp at h⟩; rwa [List.append_nil] at this
+  | i :: is, ρ, f, h => fun x h1 h2 => each_of r is (ρ ++ [x]) (f x) fun σ hσ => by
+    rw [List.append_assoc]
+    refine h (x :: σ) ⟨by have := hσ.1; simpa using this, fun k q hk => ?_⟩
+    match k with
+    | 0 => cases hk; exact ⟨h1, h2⟩
+    | k + 1 => exact hσ.2 k q (by simpa using hk)
+
+/-- Use a theorem `Fixes r f` for one call: `h.at a ha ha' b hb hb'` says `r.run [a, b] = f a b`. -/
+theorem Fixes.at {r : Rule} {f : Fn r.inputs.length} (h : Fixes r f) : Each r r.inputs [] f := each_of r r.inputs [] f h
+
 /-! ## From our usual theorems to an equation -/
 
 /-- A theorem `Nearest (r.run [..]) n d` fixes the result: it is `n / d` to the nearest whole, halves up. -/
@@ -204,14 +217,76 @@ syntax (name := inputsTac) "inputs" (ppSpace colGt ident)* (" keeping" (ppSpace 
 /-- Rewrite our rounding rules to the words of `Spec.Basic`, for divisors that are plain numbers. -/
 macro "rounding" : tactic => `(tactic| simp (discharger := decide) only [halfUp_eq, ceilDiv_eq])
 
+/-- `each_choice s` splits a goal about a choice `s` with a small accepted range into one goal for each of its values. It uses the range that `inputs` introduced. -/
+elab "each_choice " x:ident : tactic => withMainContext do
+  let some lo := (← getLCtx).findFromUserName? (x.getId.appendAfter "_lo") | throwError "no range known for {x}"
+  let some hi := (← getLCtx).findFromUserName? (x.getId.appendAfter "_hi") | throwError "no range known for {x}"
+  let lo ← readInt lo.type.getAppArgs[2]!
+  let hi ← readInt hi.type.getAppArgs[3]!
+  let num (n : Int) : TermElabM (TSyntax `term) := if n < 0 then `(-$(Syntax.mkNumLit (toString n.natAbs))) else `($(Syntax.mkNumLit (toString n)))
+  let vals : List Int := (List.range (hi - lo + 1).toNat).map fun k => lo + Int.ofNat k
+  let some last := vals.getLast? | throwError "empty range"
+  let mut prop ← `($x = $(← num last))
+  for v in vals.dropLast.reverse do prop ← `($x = $(← num v) ∨ $prop)
+  let pats ← vals.toArray.mapM fun _ => `(rcasesPat| $(mkIdent `rfl):ident)
+  let h := mkIdent `h_choice
+  evalTactic (← `(tactic| (have $h : $prop := (by omega); rcases $h:ident with $pats|*)))
+
+/-- `known h₁ h₂` uses theorems `hᵢ : Fixes r f`: every call `r.run [..]` in the goal is replaced by `f ..`. That the arguments lie in the accepted range is proved by `omega`. -/
+elab "known" hs:(ppSpace colGt term:max)+ : tactic => do
+  for h in hs do
+    let mut found := false
+    for _ in [0:20] do
+      let step ← withMainContext do
+        let g ← getMainGoal
+        let e ← elabTerm h none
+        let ty ← whnfR (← inferType e)
+        let (``Fixes, #[r, f]) := ty.getAppFnArgs | throwError "{h} is not of the form Fixes r f"
+        let goal ← instantiateMVars (← g.getType)
+        let some call := goal.find? fun t => t.isAppOfArity ``TaxKernel.Rule.run 2 && t.appFn!.appArg! == r | return false
+        let args ← readList call.appArg!
+        let ins ← readList (← mkAppM ``Rule.inputs #[r])
+        let mut pf ← mkAppM ``Fixes.at #[e]
+        for (a, i) in args.zip ins do
+          let side (t : Lean.Expr) : TacticM Lean.Expr := do
+            let m ← mkFreshExprSyntheticOpaqueMVar t
+            let rest ← Tactic.run m.mvarId! (evalTactic (← `(tactic| first | assumption | omega | decide | (split <;> omega))))
+            unless rest.isEmpty do throwError "argument {a} may be outside the accepted range"
+            instantiateMVars m
+          let p1 ← side (← mkAppM ``LE.le #[intLit (← readInt (← mkAppM ``Input.lo #[i])), a])
+          let p2 ← side (← mkAppM ``LE.le #[a, intLit (← readInt (← mkAppM ``Input.hi #[i]))])
+          pf := mkAppN pf #[a, p1, p2]
+        let eq ← mkEq call (mkAppN f args.toArray).headBeta
+        let r ← g.rewrite goal (← mkExpectedTypeHint pf eq)
+        replaceMainGoal [← g.replaceTargetEq r.eNew r.eqProof]
+        return true
+      if step then found := true else break
+    unless found do throwErrorAt h "no call of this rule in the goal"
+
+/-- Work out choices whose value is known: `if 2 = 1 then ..`, line 2 of a table. -/
+macro "settle" : tactic => `(tactic| simp only [Spec.line, Spec.Yes, ↓reduceIte, Int.reduceEq, Int.reduceSub, Int.reduceLE, Int.reduceLT, Int.reduceNe, ite_true, ite_false,
+  decide_true, decide_false, Bool.cond_true, Bool.cond_false, not_true, not_false_eq_true])
+
 /-- Finish an equation between the rule and its restatement by unfolding the given definitions, for rules that are linear apart from choices. -/
 syntax "law" ("[" ident,* "]")? : tactic
 macro_rules
   | `(tactic| law) => `(tactic| law [])
   | `(tactic| law [$ds,*]) => `(tactic| (
       (try rounding)
-      (try simp only [$[$ds:ident],*, Spec.percentOf, Spec.brackets, Spec.slice, Spec.excess, Spec.upTo, Spec.atLeast, Spec.line, Spec.Yes,
-        Spec.roundHalfUp, Spec.roundUp, Spec.cutOff, List.getD])
-      first | done | rfl | omega | grind))
+      (try simp only [$[$ds:ident],*, Spec.percentOf, Spec.brackets, Spec.slice, Spec.excess, Spec.upTo, Spec.atLeast])
+      (try settle)
+      (try simp only [Spec.roundHalfUp, Spec.roundUp, Spec.cutOff, Spec.brackets, Spec.slice, Spec.excess, Spec.upTo])
+      first | done | rfl | omega | ((repeat' split) <;> omega) | grind))
+
+/-- Finish an equation between two roundings whose fractions are equal but contain products of inputs. -/
+syntax "fraction" ("[" ident,* "]")? : tactic
+macro_rules
+  | `(tactic| fraction) => `(tactic| fraction [])
+  | `(tactic| fraction [$ds,*]) => `(tactic| (
+      (try rounding)
+      (try simp only [$[$ds:ident],*, Spec.percentOf])
+      (try settle)
+      refine round_scale (by decide) (by decide) ?_
+      grind))
 
 end Agreement
