@@ -158,10 +158,10 @@ Why: a worked case from the standing check of theorems against the law. It was w
 theorem apportionment_set_aside : apportionment.run [100000000, 100000000, 0, 100, 0, 10000000, 0, 1, 0] = 666667 ∧
     apportionment.run [100000000, 100000000, 0, 100, 0, 10000000, 0, 0, 0] = 500000 := by decide +kernel
 
-/-- **The fraction never exceeds 100%, and a business entirely in Florida gets exactly 100%.**
+/-- **The fraction is never below 0 and never above 100%.**
 Law: s. 220.15(1).
-Says: the fraction is between 0 and 1,000,000 millionths; if every existing factor is wholly in Florida it equals 1,000,000 despite the rounding of each part.
-Why: weights of 1/3 and 2/3 with rounding could in principle add up to 999,999 or 1,000,001. They do not. -/
+Says: for amounts that are not negative, the fraction is between 0 and 1,000,000 millionths, whatever the Department has set aside.
+Why: weights of 1/3 and 2/3 with rounding could in principle add up to 1,000,001. They do not. The bounds alone do not say that the fraction is right; `apportionment_correct` does, and `apportionment_all_florida` has the upper end. -/
 theorem apportionment_bounds (a b c d e f i j k : Int) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hd : 0 ≤ d) (he : 0 ≤ e) (hf : 0 ≤ f) :
     0 ≤ apportionment.run [a, b, c, d, e, f, i, j, k] ∧ apportionment.run [a, b, c, d, e, f, i, j, k] ≤ 1000000 := by
   rw [apportionment_correct]
@@ -171,6 +171,11 @@ theorem apportionment_bounds (a b c d e f i j k : Int) (ha : 0 ≤ a) (hb : 0 �
   generalize (if k = 0 then f else 0) = f'
   unfold fractionSpec; omega
 
+/-- **A business entirely in Florida gets exactly 100%.**
+Law: s. 220.15(1).
+Says: if the Florida amount equals the total for sales, for property and for payroll, the fraction is 1,000,000 millionths, despite the rounding of each part, whichever factors exist and whichever the Department has set aside.
+Why: weights of 1/3 and 2/3 with rounding could in principle add up to 999,999, and the business would then pay tax on a little less than all its income.
+Limits: a business with no sales, property or payroll anywhere also gets 100%. That is our choice, listed in proofs/AMBIGUITIES.md. -/
 theorem apportionment_all_florida (b d f i j k : Int) (hb : 0 ≤ b) (hd : 0 ≤ d) (hf : 0 ≤ f) :
     apportionment.run [b, b, d, d, f, f, i, j, k] = 1000000 := by
   rw [apportionment_correct]

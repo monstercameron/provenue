@@ -265,7 +265,7 @@ func TestHireForecast(t *testing.T) {
 		for _, n := range c.FullTime {
 			months += n
 		}
-		large, err := kernel.AcaIsLargeEmployer(months, 0, 0)
+		large, err := kernel.AcaIsLargeEmployer(months, 0, 0, 0, 0)
 		must(t, err)
 		if months != o.FullTimeMonths || (large == 1) != o.Large {
 			t.Errorf("%s: promised %d months and large=%t, happened %d and %d", o.Label, o.FullTimeMonths, o.Large, months, large)

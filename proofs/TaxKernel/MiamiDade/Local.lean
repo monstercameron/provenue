@@ -585,7 +585,7 @@ def communications : Rated :=
   { fn := "MiamiDadeLocalCommunicationsTax", title := "Local communications services tax", jur := "miami-dade", cat := "excise", records := ["mdc-local-communications-services-tax"]
     cite := "ss. 202.16(3), 202.19, Fla. Stat. (2026); Dept. of Revenue, TIP 25A19-02"
     doc := "the local part of the tax on telephone, cable and streaming video service for a service address in the county: the municipality's rate plus the 0.5% that replaces the sales surtax. It is rounded separately from the state communications tax."
-    input := amt "sales" "Communications charges assigned to the service address, before tax", kind := ("place", "Municipality of the service address"), first := cstItem (cstRows.headD ("", cstConversion, cstConversion)), rest := cstRows.tail.map cstItem, per := rateScale }
+    input := amt "sales" "Communications charges assigned to the service address, before tax: one charge or the whole invoice", kind := ("place", "Municipality of the service address"), first := cstItem (cstRows.headD ("", cstConversion, cstConversion)), rest := cstRows.tail.map cstItem, per := rateScale }
 
 def communicationsBill : Rule :=
   { communications.rule with

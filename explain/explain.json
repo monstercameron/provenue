@@ -4377,7 +4377,7 @@
     "title": "Qualified business income is profit after the deductible half of the self-employment tax and the owner's other business deductions, and a loss stays a loss",
     "says": "the result is profit - (half the self-employment tax, to the nearest cent) - owner's deductions - items that do not count - loss carried over, using the same half as the owner's taxable income. A loss of $1,000 gives -$1,000.",
     "why": "taking 20% of the full profit overstates the deduction. Using one shared half keeps the two places on the return consistent. A floor at zero, which this rule once had, loses the amount to carry forward.",
-    "limits": "how much of the owner's deductions belongs to which business is for the caller.",
+    "limits": "how much of the owner's deductions belongs to which business is for the caller. The loss of a service business of an owner above the income threshold is not carried, or only in part (26 CFR 1.199A-5(a)(2)); the conditions of the rule exclude it, see `qbiIncome_service_loss`.",
     "file": "proofs/TaxKernel/Composite.lean"
    }
   ],
@@ -4517,9 +4517,17 @@
    {
     "name": "ale_cliff",
     "title": "An employer is \"large\" exactly when the 12-month average reaches 50",
-    "says": "the rule returns 50 or more if and only if full-time months times 120 plus part-time hours is at least 72,000 (50 x 12 x 120).",
-    "why": "this is a cliff: one hour can decide whether the whole regime applies. The proof shows that rounding down never moves the line.",
+    "says": "without rounding by month, the rule returns 50 or more if and only if full-time months times 120 plus part-time hours is at least 72,000 (50 x 12 x 120). With rounding, it does so if and only if full-time months plus the sum of the rounded months is at least 600.00. That sum is taken as entered when it is within 0.06 of the unrounded one, and twelve roundings cannot differ by more.",
+    "why": "this is a cliff: one hour can decide whether the whole regime applies. Dropping the fraction at the end never moves the line, but the employer's rounding of each month can.",
     "limits": "this is the average alone; `aleTest_iff` has the exception for seasonal workers.",
+    "file": "proofs/TaxKernel/Federal/Income.lean"
+   },
+   {
+    "name": "ale_rounding_choice",
+    "title": "Rounding each month to hundredths can keep an employer below 50",
+    "says": "40 full-time employees all year, and other employees with 1,174 hours in each of eight months and 1,252 hours in each of four, together 14,400 hours. Without rounding the average is exactly 50 and the employer is large. Rounded, the months are 9.78 and 10.43, together 119.96; the average is 49.9967, which counts as 49, and the employer is not large.",
+    "why": "the rule gave 50 in both cases, and its theorem said that rounding never moves the line.",
+    "limits": "",
     "file": "proofs/TaxKernel/Federal/Income.lean"
    },
    {
@@ -4544,11 +4552,19 @@
  "AcaIsLargeEmployer": {
   "theorems": [
    {
+    "name": "ale_rounding_choice",
+    "title": "Rounding each month to hundredths can keep an employer below 50",
+    "says": "40 full-time employees all year, and other employees with 1,174 hours in each of eight months and 1,252 hours in each of four, together 14,400 hours. Without rounding the average is exactly 50 and the employer is large. Rounded, the months are 9.78 and 10.43, together 119.96; the average is 49.9967, which counts as 49, and the employer is not large.",
+    "why": "the rule gave 50 in both cases, and its theorem said that rounding never moves the line.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Federal/Income.lean"
+   },
+   {
     "name": "aleTest_iff",
     "title": "An employer is \"large\" exactly when full-time months plus part-time hours over 120 reach 600 for the year, unless seasonal workers explain it",
-    "says": "the flag is 1 if and only if 120 x full-time months + part-time hours is at least 72,000 hours, which is 50 x 12 x 120, and the workforce did not exceed 50 only through seasonal workers for 120 days or less.",
+    "says": "for an employer that does not round each month to hundredths, the flag is 1 if and only if 120 x full-time months + part-time hours is at least 72,000 hours, which is 50 x 12 x 120, and the workforce did not exceed 50 only through seasonal workers for 120 days or less.",
     "why": "the test decides whether a payment of six figures is possible. Because fractions are dropped at the end, 49.99 is not large; the theorem gives the cut-off without any rounding.",
-    "limits": "whether a worker is seasonal is for the caller.",
+    "limits": "whether a worker is seasonal is for the caller. An employer may round each month; `ale_cliff` has the cut-off for that.",
     "file": "proofs/TaxKernel/Federal/Income.lean"
    },
    {
@@ -4963,10 +4979,18 @@
    },
    {
     "name": "apportionment_bounds",
-    "title": "The fraction never exceeds 100%, and a business entirely in Florida gets exactly 100%",
-    "says": "the fraction is between 0 and 1,000,000 millionths; if every existing factor is wholly in Florida it equals 1,000,000 despite the rounding of each part.",
-    "why": "weights of 1/3 and 2/3 with rounding could in principle add up to 999,999 or 1,000,001. They do not.",
+    "title": "The fraction is never below 0 and never above 100%",
+    "says": "for amounts that are not negative, the fraction is between 0 and 1,000,000 millionths, whatever the Department has set aside.",
+    "why": "weights of 1/3 and 2/3 with rounding could in principle add up to 1,000,001. They do not. The bounds alone do not say that the fraction is right; `apportionment_correct` does, and `apportionment_all_florida` has the upper end.",
     "limits": "",
+    "file": "proofs/TaxKernel/Florida/Corporate.lean"
+   },
+   {
+    "name": "apportionment_all_florida",
+    "title": "A business entirely in Florida gets exactly 100%",
+    "says": "if the Florida amount equals the total for sales, for property and for payroll, the fraction is 1,000,000 millionths, despite the rounding of each part, whichever factors exist and whichever the Department has set aside.",
+    "why": "weights of 1/3 and 2/3 with rounding could in principle add up to 999,999, and the business would then pay tax on a little less than all its income.",
+    "limits": "a business with no sales, property or payroll anywhere also gets 100%. That is our choice, listed in proofs/AMBIGUITIES.md.",
     "file": "proofs/TaxKernel/Florida/Corporate.lean"
    },
    {
@@ -7535,7 +7559,7 @@
     "title": "Qualified business income is profit after the deductible half of the self-employment tax and the owner's other business deductions, and a loss stays a loss",
     "says": "the result is profit - (half the self-employment tax, to the nearest cent) - owner's deductions - items that do not count - loss carried over, using the same half as the owner's taxable income. A loss of $1,000 gives -$1,000.",
     "why": "taking 20% of the full profit overstates the deduction. Using one shared half keeps the two places on the return consistent. A floor at zero, which this rule once had, loses the amount to carry forward.",
-    "limits": "how much of the owner's deductions belongs to which business is for the caller.",
+    "limits": "how much of the owner's deductions belongs to which business is for the caller. The loss of a service business of an owner above the income threshold is not carried, or only in part (26 CFR 1.199A-5(a)(2)); the conditions of the rule exclude it, see `qbiIncome_service_loss`.",
     "file": "proofs/TaxKernel/Composite.lean"
    }
   ],
@@ -7605,7 +7629,15 @@
     "title": "Qualified business income is profit after the deductible half of the self-employment tax and the owner's other business deductions, and a loss stays a loss",
     "says": "the result is profit - (half the self-employment tax, to the nearest cent) - owner's deductions - items that do not count - loss carried over, using the same half as the owner's taxable income. A loss of $1,000 gives -$1,000.",
     "why": "taking 20% of the full profit overstates the deduction. Using one shared half keeps the two places on the return consistent. A floor at zero, which this rule once had, loses the amount to carry forward.",
-    "limits": "how much of the owner's deductions belongs to which business is for the caller.",
+    "limits": "how much of the owner's deductions belongs to which business is for the caller. The loss of a service business of an owner above the income threshold is not carried, or only in part (26 CFR 1.199A-5(a)(2)); the conditions of the rule exclude it, see `qbiIncome_service_loss`.",
+    "file": "proofs/TaxKernel/Composite.lean"
+   },
+   {
+    "name": "qbiIncome_service_loss",
+    "title": "What a carried loss does in the next year, and when it must stay out",
+    "says": "a loss of $1,000 gives -$1,000. Entered next year beside a profit of $100,000, it leaves $99,000; without it, $100,000.",
+    "why": "a baker's loss is carried, so the next year starts from $99,000. A consultant with $400,000 of taxable income had a loss that never counts, so the next year starts from $100,000. The rule gave -$1,000 to both and called it carried. A condition now asks whether the owner may use the result.",
+    "limits": "",
     "file": "proofs/TaxKernel/Composite.lean"
    }
   ],
@@ -8769,7 +8801,7 @@
    {
     "name": "excessPassive_correct",
     "title": "Excess passive income: nothing up to 25% of receipts, then the statute's fraction",
-    "says": "with passive income P > 0, receipts R and net passive income N, the amount before the income limit is the nearest cent to N x (P - R/4) / P, and at most N; it is zero when P is at most a quarter of R.",
+    "says": "let P be the passive income less the part that is recognized built-in gain, with P > 0, R the receipts and N the net passive income. The amount before the income limit is the nearest cent to N x (P - R/4) / P, and at most N; it is zero when P is at most a quarter of R.",
     "why": "only the excess share is taxed. Taxing all passive income once the 25% line is crossed is the usual misreading.",
     "limits": "passive amounts up to $10 million, so that the product fits. The fraction is computed exactly; Form 1120-S instructions let it be rounded.",
     "file": "proofs/TaxKernel/Federal/Business.lean"
@@ -8780,6 +8812,14 @@
     "says": "without such earnings the tax is zero whatever the income; with them it is the corporate rate on the excess.",
     "why": "most S corporations never were C corporations and owe nothing; the flag makes that explicit.",
     "limits": "the IRS may waive the tax when the old earnings are paid out soon after the mistake is found (1375(d)), and then nothing is owed. That there is no waiver is a condition of the rule.",
+    "file": "proofs/TaxKernel/Federal/Business.lean"
+   },
+   {
+    "name": "passive_without_builtIn",
+    "title": "Built-in gain is not taxed a second time as passive income",
+    "says": "receipts of $600,000, passive income of $300,000 without connected deductions, high taxable income. If $100,000 of it is recognized built-in gain, the excess is $50,000 and the tax $10,500. If none of it is, the excess is $150,000 and the tax $31,500.",
+    "why": "the rule gave the second answer in both cases. The built-in gain already bears the 21% tax of `BuiltInGainsTax`, so $21,000 would have been charged twice.",
+    "limits": "",
     "file": "proofs/TaxKernel/Federal/Business.lean"
    },
    {
@@ -8809,6 +8849,14 @@
     "says": "without such earnings the tax is zero whatever the income; with them it is the corporate rate on the excess.",
     "why": "most S corporations never were C corporations and owe nothing; the flag makes that explicit.",
     "limits": "the IRS may waive the tax when the old earnings are paid out soon after the mistake is found (1375(d)), and then nothing is owed. That there is no waiver is a condition of the rule.",
+    "file": "proofs/TaxKernel/Federal/Business.lean"
+   },
+   {
+    "name": "passive_without_builtIn",
+    "title": "Built-in gain is not taxed a second time as passive income",
+    "says": "receipts of $600,000, passive income of $300,000 without connected deductions, high taxable income. If $100,000 of it is recognized built-in gain, the excess is $50,000 and the tax $10,500. If none of it is, the excess is $150,000 and the tax $31,500.",
+    "why": "the rule gave the second answer in both cases. The built-in gain already bears the 21% tax of `BuiltInGainsTax`, so $21,000 would have been charged twice.",
+    "limits": "",
     "file": "proofs/TaxKernel/Federal/Business.lean"
    }
   ],
@@ -9735,9 +9783,17 @@
    {
     "name": "firpta_correct",
     "title": "Real estate bought from a foreign seller: 15%, with two cliffs for a home",
-    "says": "the tax is the nearest cent to 15% of the price; for the buyer's own home it is zero up to $300,000 and 10% up to $1,000,000. One cent above $300,000 costs $30,000, one cent above $1,000,000 raises the tax from $100,000 to $150,000.",
-    "why": "the lower rates apply to the whole price, not to a slice, and the buyer is liable for a shortfall.",
+    "says": "in an ordinary sale the tax is the nearest cent to 15% of the price, less the part of sellers who are not foreign; for the buyer's own home it is zero up to $300,000 and 10% up to $1,000,000. One cent above $300,000 costs $30,000, one cent above $1,000,000 raises the tax from $100,000 to $150,000. Which rate applies depends on the whole price, also when only a part is taxed.",
+    "why": "the lower rates apply to the whole price, not to a slice, and the buyer is liable for a shortfall. The theorem once covered every sale, although a foreclosure follows its own rule; see `firpta_foreclosure`.",
     "limits": "",
+    "file": "proofs/TaxKernel/Federal/Business.lean"
+   },
+   {
+    "name": "firpta_foreclosure",
+    "title": "In a foreclosure the buyer withholds at most what the former owner gets",
+    "says": "in a foreclosure sale the tax is the smaller of the ordinary tax and the amount for the former owner, and for a deed in lieu of foreclosure it is zero. A property sold for $500,000 in a foreclosure: nothing is withheld if the former owner gets nothing, $20,000 if they get $20,000, and $75,000 if they get $90,000. The same price in an ordinary sale: $75,000. If a foreign and a domestic seller own half each: $37,500.",
+    "why": "the rule gave $75,000 in every one of these cases. After a foreclosure the money goes to the lender, and the buyer would have paid the tax twice, once to the lender and once to the IRS.",
+    "limits": "the notices to the court and the IRS, that the lender is the only secured one, that nobody gets money, and that the sale is not a way around the tax are conditions of the rule.",
     "file": "proofs/TaxKernel/Federal/Business.lean"
    },
    {
@@ -10310,7 +10366,15 @@
     "title": "Income tax on Form 1040, line 16: below $100,000 the tax on the middle of the table row, from there on the exact tax, to the nearest dollar",
     "says": "a taxable income below $100,000 lies in its row, and the tax is the rate schedule applied to the middle of that row, to the nearest dollar with halves up; from $100,000 on it is the schedule applied to the income itself. The example printed in the table comes out: $2,543 for a couple with $25,300, and $2,791 for a single person.",
     "why": "a filer without itemized deductions must use the table, so an exact computation gives a wrong line 16, by up to $6 at 24%.",
-    "limits": "that the official table is computed this way is confirmed by comparing the first and the last whole dollar of every row and status (bench/return), not by the statute, which leaves the form of the table to the Secretary.",
+    "limits": "that the official table is computed this way is confirmed by comparing the first and the last whole dollar of every row and status (bench/return), not by the statute, which leaves the form of the table to the Secretary. Ordinary income only, and no foreign income excluded on Form 2555: these are conditions of the rule, see `lineTax_foreign_income`.",
+    "file": "proofs/TaxKernel/Federal/Return.lean"
+   },
+   {
+    "name": "lineTax_foreign_income",
+    "title": "With excluded foreign income the table alone gives too little",
+    "says": "a single person with $25,300 of taxable income pays $2,791. If that person had also excluded $100,000 of foreign earned income, the worksheet gives the tax on $125,300 less the tax on $100,000, which is $5,958.",
+    "why": "the rule gave $2,791 in both cases. It does not compute the worksheet; a condition now asks about Form 2555.",
+    "limits": "",
     "file": "proofs/TaxKernel/Federal/Return.lean"
    }
   ],
@@ -18096,7 +18160,7 @@
     "title": "Where the car is rented and evidence of the first thirty days",
     "says": "outside Florida the normal amount applies only for a term of at least twelve months with Florida papers and no documentary rebuttal. Otherwise it is zero.",
     "why": "bringing a short rental into Florida is insufficient, and collecting on all long rentals misses documented continuous use elsewhere.",
-    "limits": "the rental record supplies calendar months separately from elapsed minutes.",
+    "limits": "the rental record supplies calendar months separately from elapsed minutes. That the paragraph also covers shared cars and members of a car-sharing service is our reading; proofs/AMBIGUITIES.md has the other one.",
     "file": "proofs/TaxKernel/Florida/SalesMore.lean"
    },
    {
@@ -19840,7 +19904,7 @@
     "title": "Local tax: its own rate, its own rounding",
     "says": "the local tax is the nearest cent to charge times local rate, never negative. Rounding one combined rate would be wrong: at a local rate of 5.72%, a charge of $0.48 bears 4 cents of state tax and 3 cents of local tax, but one combined rate of 13.16% gives 6 cents.",
     "why": "a single combined percentage is what most invoicing software stores. The law forbids it here.",
-    "limits": "",
+    "limits": "a seller may round item by item, but then the invoice must show at least the tax on its total; see `localCommunications_invoice`.",
     "file": "proofs/TaxKernel/Florida/Utilities.lean"
    },
    {
@@ -19898,6 +19962,14 @@
     "title": "Local tax: its own rate, its own rounding",
     "says": "the local tax is the nearest cent to charge times local rate, never negative. Rounding one combined rate would be wrong: at a local rate of 5.72%, a charge of $0.48 bears 4 cents of state tax and 3 cents of local tax, but one combined rate of 13.16% gives 6 cents.",
     "why": "a single combined percentage is what most invoicing software stores. The law forbids it here.",
+    "limits": "a seller may round item by item, but then the invoice must show at least the tax on its total; see `localCommunications_invoice`.",
+    "file": "proofs/TaxKernel/Florida/Utilities.lean"
+   },
+   {
+    "name": "localCommunications_invoice",
+    "title": "Ten small charges cannot escape the tax by rounding each one down",
+    "says": "at a local rate of 5.72%, one charge of $0.08 gives no tax, so ten of them rounded one by one give nothing. The invoice of $0.80 bears 5 cents. Ten charges of $0.10 give 10 cents one by one, and 6 cents on the total of $1.00; there the higher amount is allowed.",
+    "why": "the rule spoke of one charge only. A seller who adds up its answers for the items would bill less than the law's minimum.",
     "limits": "",
     "file": "proofs/TaxKernel/Florida/Utilities.lean"
    },
@@ -20946,9 +21018,9 @@
    {
     "name": "nonHomestead_recapture",
     "title": "The assessed value can rise in a year when the market value falls",
-    "says": "a building assessed at $500,000 last year whose market value drops from $1,000,000 to $900,000 is assessed at $550,000 in 2026. On the 2027 roll it would be $525,000.",
+    "says": "for all levies except school levies, a building assessed at $500,000 last year whose market value drops from $1,000,000 to $900,000 is assessed at $550,000 in 2026. On the 2027 roll, with the 5% limit of the amendment, it would be $525,000.",
     "why": "a counterexample to \"my value went down, so my tax goes down\". The cap defers increases; it does not cancel them. Owners who budget from market trends are caught by this.",
-    "limits": "",
+    "limits": "the limit does not protect against school levies. For them the building is assessed at its market value, $900,000.",
     "file": "proofs/TaxKernel/Florida/Filing.lean"
    },
    {
@@ -22241,7 +22313,7 @@
     "title": "Premium tax: 1.75%, 1% on annuities, 1.6% for self-insurance funds, to the nearest cent",
     "says": "the tax on each kind of premium is the nearest cent to premiums times its rate; $1,000,000 of premiums cost $17,500, $10,000, $17,500 and $16,000.",
     "why": "the four kinds are separate lines of the return, each with its own rate.",
-    "limits": "the annuity tax is not due where the saving is passed on to the holders (s. 624.509(8)(b)).",
+    "limits": "the annuity tax is not due where the saving is passed on to the holders (s. 624.509(8)(b)); that this is not so is a condition of the rule.",
     "file": "proofs/TaxKernel/Florida/Industry.lean"
    },
    {
@@ -22307,7 +22379,7 @@
     "title": "The salary credit is 15% of salaries but never more than the tax it is set against",
     "says": "the credit is the smaller of the nearest cent to 15% of salaries and the tax left after city taxes and income tax, and never negative.",
     "why": "the 65% limit is a second, separate limit. An insurer with many employees and little premium meets this one first.",
-    "limits": "an election under s. 624.509(5)(a)2. can reduce the credit further; it is not modelled.",
+    "limits": "an election under s. 624.509(5)(a)2. can reduce the credit further; it is not modelled, and that there is none is a condition of the rule.",
     "file": "proofs/TaxKernel/Florida/Industry.lean"
    }
   ],
@@ -22326,8 +22398,16 @@
    {
     "name": "premiumNet_correct",
     "title": "Income tax and salary credits can never take more than 65% of the premium tax that remains",
-    "says": "with R the tax left after assessments and city taxes, the result is between 35% of R (to half a cent) and R, and is never negative; when the credits fit under the limit they count in full; the result is the same as on Form DR-908, Schedule V, which takes the income tax credit first (line 11) and gives the salary credit what is left (line 12).",
+    "says": "let C be the income tax paid less the part already used against the wet marine tax. With R the tax left after assessments and city taxes, the result is between 35% of R (to half a cent) and R, and is never negative; when the credits fit under the limit they count in full; the result is the same as on Form DR-908, Schedule V, which takes the income tax credit first (line 11) and gives the salary credit what is left (line 12).",
     "why": "the limit applies to the sum of two credits and to the reduced tax. Applying 65% to each credit, or to the tax before deductions, gives away money the insurer owes.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   },
+   {
+    "name": "premiumNet_marine",
+    "title": "Income tax counts once, against the wet marine tax or against the premium tax",
+    "says": "premium tax of $10,000 and income tax paid of $3,000. If $1,000 of the income tax was already used against the wet marine tax, $8,000 is left. If none was, $7,000.",
+    "why": "the rule gave $7,000 in both cases, so the same $1,000 was credited twice.",
     "limits": "",
     "file": "proofs/TaxKernel/Florida/Industry.lean"
    }

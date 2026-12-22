@@ -136,7 +136,7 @@ theorem yearIncomeTax_fixed : Fixes yearIncomeTax Own.incomeTaxWithheld := fixes
 theorem acaYear_fixed : Fixes acaYear Own.noCoverageYear := by
   inputs n keeping aleTest acaNoOffer
   known FederalIncome.aleTest_fixed FederalIncome.acaNoOffer_fixed
-  unfold Own.noCoverageYear FederalIncome.Own.isLarge
+  unfold Own.noCoverageYear FederalIncome.Own.isLarge FederalIncome.Own.employeeHours
   generalize FederalIncome.Own.noCoverage n 0 = p
   law []
 

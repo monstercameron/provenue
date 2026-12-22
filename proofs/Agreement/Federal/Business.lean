@@ -81,13 +81,14 @@ def Own.builtInCarry (atStart taxedBefore recognized taxableIncome : Int) : Int 
 def Own.builtInTax (atStart taxedBefore recognized taxableIncome losses credits : Int) : Int :=
   excess (percentOf (excess (Own.builtInTaxed atStart taxedBefore recognized taxableIncome) losses) 21000) credits
 /-- IRC 1375(b)(1)(A): the part of net passive income that "bears the same ratio" to it as the passive income above 25 percent of gross receipts bears to the passive income:
-net x (passive - receipts / 4) / passive. (b)(1)(B): not more than taxable income. -/
-def Own.excessPassive (receipts passive netPassive taxableIncome : Int) : Int :=
+net x (passive - receipts / 4) / passive. (b)(1)(B): not more than taxable income. (b)(4): recognized built-in gain is not passive income here. -/
+def Own.excessPassive (receipts allPassive netPassive taxableIncome builtIn : Int) : Int :=
+  let passive := excess allPassive builtIn
   if passive = 0 then 0
   else upTo (roundHalfUp (netPassive * excess (4 * passive) receipts) (4 * passive)) (atLeast taxableIncome 0)
 /-- IRC 1375(a): a tax at the highest rate of section 11(b) on it, only if the corporation has accumulated earnings from its years as a C corporation. -/
-def Own.passiveTax (receipts passive netPassive taxableIncome hasOldEarnings : Int) : Int :=
-  if Yes hasOldEarnings then percentOf (Own.excessPassive receipts passive netPassive taxableIncome) 21000 else 0
+def Own.passiveTax (receipts passive netPassive taxableIncome builtIn hasOldEarnings : Int) : Int :=
+  if Yes hasOldEarnings then percentOf (Own.excessPassive receipts passive netPassive taxableIncome builtIn) 21000 else 0
 
 /-! ## Large corporations and other entities -/
 
@@ -173,11 +174,15 @@ def Own.shortfall (depositDue : Int) : Int := atLeast (roundHalfUp (2 * depositD
 /-- IRC 1441(a): "30 percent"; payee 1: a treaty rate, if lower; payee 2, foreign private foundation, IRC 1443(b): "4 percent"; payee 3, certain scholarships, 1441(b): "14 percent". Treaty rate in 1/1000 percent. -/
 def Own.foreignPayment (payment payee treatyRate : Int) : Int :=
   percentOf payment (line payee [30000, upTo treatyRate 30000, 4000, 14000])
-/-- IRC 1445(a): 15 percent of the amount realized. If the buyer will live there: (b)(5) nothing up to $300,000, (c)(4) 10 percent up to $1,000,000. -/
-def Own.foreignSeller (amountRealized buyerHome : Int) : Int :=
+/-- IRC 1445(a): 15 percent of the amount realized. If the buyer will live there: (b)(5) nothing up to $300,000, (c)(4) 10 percent up to $1,000,000; both limits are for the property as a whole.
+26 CFR 1.1445-1(b)(3): of several sellers, only the amounts of the foreign ones are subject to withholding. -/
+def Own.ordinarySeller (amountRealized buyerHome domesticPart : Int) : Int :=
   if Yes buyerHome ∧ amountRealized ≤ 30000000 then 0
-  else if Yes buyerHome ∧ amountRealized ≤ 100000000 then roundHalfUp amountRealized 10
-  else roundHalfUp (15 * amountRealized) 100
+  else if Yes buyerHome ∧ amountRealized ≤ 100000000 then roundHalfUp (excess amountRealized domesticPart) 10
+  else roundHalfUp (15 * excess amountRealized domesticPart) 100
+/-- 26 CFR 1.1445-2(d)(3)(i): way 1, foreclosure: the lesser of the ordinary amount and what "accrues to the debtor/transferor"; way 2, deed in lieu of foreclosure: "no withholding is required". -/
+def Own.foreignSeller (amountRealized buyerHome domesticPart way toFormerOwner : Int) : Int :=
+  line way [Own.ordinarySeller amountRealized buyerHome domesticPart, upTo toFormerOwner (Own.ordinarySeller amountRealized buyerHome domesticPart), 0]
 /-- IRC 1446(b)(2): the highest rate, 37 percent for persons and trusts, 21 percent for corporations. -/
 def Own.foreignPartner (amount payee : Int) : Int := roundHalfUp (amount * line payee [37, 21]) 100
 /-- IRC 1446(f)(1): "10 percent of the amount realized on the disposition". -/
@@ -260,28 +265,34 @@ theorem qbiFull_fixed : Fixes qbiFull Own.qbiFull := fixes fun q _ _ w _ _ p _ _
 theorem builtInRecognized_fixed : Fixes builtInRecognized Own.builtInTaxed := by inputs a b r t; law [Own.builtInTaxed]
 theorem builtInCarry_fixed : Fixes builtInCarry Own.builtInCarry := by inputs a b r t; law [Own.builtInCarry]
 theorem builtInTax_fixed : Fixes builtInTax Own.builtInTax := by inputs a b r t l c; law [Own.builtInTax, Own.builtInTaxed]
-theorem excessPassive_fixed : Fixes excessPassive Own.excessPassive := fixes fun r hr _ p hp _ n hn _ t _ _ => by
-  show excessPassive.run [r, p, n, t] = Own.excessPassive r p n t
-  have hp : (0 : Int) ≤ p := hp
+theorem excessPassive_fixed : Fixes excessPassive Own.excessPassive := fixes fun r hr _ q _ _ n hn _ t _ _ b _ _ => by
+  show excessPassive.run [r, q, n, t, b] = Own.excessPassive r q n t b
   unfold Own.excessPassive
+  generalize hx : excess q b = p
+  rw [excess_eq] at hx
+  dsimp only
   split
   · rename_i h; subst h
-    show min (max 0 t) (halfUp.run [n * max 0 (0 * (100000 / 25000) - r), max 1 (0 * (100000 / 25000))]) = 0
+    show min (max 0 t) (halfUp.run [n * max 0 (max 0 (q - b) * (100000 / 25000) - r), max 1 (max 0 (q - b) * (100000 / 25000))]) = 0
+    rw [show max 0 (q - b) = 0 by omega]
     have hr : (0 : Int) ≤ r := hr
     rw [show max 0 (0 * (100000 / 25000) - r) = 0 by omega, Int.mul_zero, show halfUp.run [0, max 1 (0 * (100000 / 25000))] = 0 by decide]; omega
-  · obtain ⟨x, h, _, _, e, _⟩ := excessPassive_correct r p n t hr (by omega) hn
+  · obtain ⟨x, h, _, _, e, _⟩ := excessPassive_correct r q n t b p (by omega) hr (by omega) hn
     rw [e, near h (by omega), upTo_eq, atLeast_eq, excess_eq]; omega
 theorem passiveTax_fixed : Fixes passiveTax Own.passiveTax := by
-  inputs r p n t o keeping excessPassive
+  inputs r p n t b o keeping excessPassive
   known excessPassive_fixed
-  have : 0 ≤ Own.excessPassive r p n t := by
-    unfold Own.excessPassive; split
+  have : 0 ≤ Own.excessPassive r p n t b := by
+    unfold Own.excessPassive
+    have hq : 0 ≤ excess p b := by rw [excess_eq]; omega
+    generalize excess p b = q at *
+    dsimp only; split
     · omega
-    · have h := Int.mul_nonneg n_lo (show 0 ≤ max 0 (4 * p - r) by omega)
-      have := Int.ediv_nonneg (show 0 ≤ 2 * (n * max 0 (4 * p - r)) + 4 * p by omega) (show 0 ≤ 2 * (4 * p) by omega)
+    · have h := Int.mul_nonneg n_lo (show 0 ≤ max 0 (4 * q - r) by omega)
+      have := Int.ediv_nonneg (show 0 ≤ 2 * (n * max 0 (4 * q - r)) + 4 * q by omega) (show 0 ≤ 2 * (4 * q) by omega)
       rw [upTo_eq, atLeast_eq, excess_eq]; unfold roundHalfUp; omega
   unfold Own.passiveTax
-  generalize Own.excessPassive r p n t = x at *
+  generalize Own.excessPassive r p n t b = x at *
   each_choice o <;> law
 theorem camtTest_fixed : Fixes camtTest Own.camtTest := by inputs g f o; each_choice f <;> law [Own.camtTest]
 theorem camt_fixed : Fixes camt Own.camt := by inputs i c r b; law [Own.camt]
@@ -314,7 +325,7 @@ theorem withReturn_fixed : Fixes withReturn Own.withReturn := by inputs a b n; e
 theorem shortfall_fixed : Fixes shortfall.rule Own.shortfall := by inputs d; law [Own.shortfall]
 
 theorem fdap_fixed : Fixes fdap Own.foreignPayment := by inputs a p r; each_choice p <;> law [Own.foreignPayment]
-theorem firpta_fixed : Fixes firpta Own.foreignSeller := by inputs a h; each_choice h <;> law [Own.foreignSeller]
+theorem firpta_fixed : Fixes firpta Own.foreignSeller := by inputs a h d w o; each_choice h <;> each_choice w <;> law [Own.foreignSeller, Own.ordinarySeller]
 theorem partner_fixed : Fixes partner.rule Own.foreignPartner := by inputs a p; each_choice p <;> law [Own.foreignPartner]
 theorem interestSale_fixed : Fixes interestSale.rule Own.partnershipSale := by inputs a; law [Own.partnershipSale]
 

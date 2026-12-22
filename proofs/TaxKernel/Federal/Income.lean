@@ -233,15 +233,17 @@ def headcount (name doc : String) (hi : Int := 5000000) : Input := ⟨name, "cou
 
 def aleSize : Rule :=
   { fn := "AcaAverageEmployees", title := "Average employees for the ACA size test", jur := "federal", cat := "payroll", unit := "count", records := ["fed-aca-ale-status"], cite := "IRC 4980H(c)(2)(A), (E); 26 CFR 54.4980H-2(b)(1)"
-    doc := "the average number of full-time employees and full-time equivalents over last year, rounded down as the regulation says. At 50 or more the employer must offer health coverage or may owe a payment."
+    doc := "the average number of full-time employees and full-time equivalents over last year, rounded down as the regulation says. At 50 or more the employer must offer health coverage or may owe a payment. An employer may round the equivalents of each month to hundredths first; near 50 that can decide."
     inputs := [headcount "fullTimeMonths" "Full-time employees (30+ hours a week) added up over the 12 months of last year" 60000000,
-      headcount "partTimeHours" "Hours worked by all other employees over the 12 months, counting at most 120 hours per person per month" 10000000000]
-    body := (v 0 * acaHours + v 1) / (acaHours * 12) }
+      headcount "partTimeHours" "Hours worked by all other employees over the 12 months, counting at most 120 hours per person per month" 10000000000,
+      bizYesNo "rounds" "Does the employer round each month's equivalents (the month's hours of these other employees divided by 120) to hundredths? Usually No. It matters only for an average within a hundredth of 50",
+      headcount "roundedEquivalents" "Only if Yes: the sum of the 12 rounded months, in hundredths, so 119.96 is entered as 11996. Otherwise 0" 10000000000]
+    body := .ifEq (v 2) 1 ((v 0 * (acaHours * 100) + .max (v 1 * 100 - acaHours * 6) (.min (v 1 * 100 + acaHours * 6) (v 3 * acaHours))) / (acaHours * 1200)) ((v 0 * acaHours + v 1) / (acaHours * 12)) }
 def aleTest : Rule :=
   { fn := "AcaIsLargeEmployer", title := "Must the employer offer health coverage?", jur := "federal", cat := "payroll", unit := "flag", records := ["fed-aca-ale-status"], cite := "IRC 4980H(c)(2)(A), (B), (E); 26 CFR 54.4980H-2(b)(1), (2)"
     doc := "1 if last year's average was at least 50 full-time employees and equivalents, so that the employer must offer health coverage or may owe a payment; otherwise 0. Also 0 if only seasonal workers brought the number above 50, for 120 days or less."
     inputs := aleSize.inputs ++ [bizYesNo "seasonal" "Were there more than 50 full-time employees and equivalents on 120 days or fewer last year, and were those above 50 seasonal workers?"]
-    body := .ifEq (v 2) 1 0 (.ifLe acaSize (aleSize.app [v 0, v 1]) 1 0) }
+    body := .ifEq (v 4) 1 0 (.ifLe acaSize (aleSize.app [v 0, v 1, v 2, v 3]) 1 0) }
 def acaNoOffer : Rule :=
   { fn := "AcaPaymentNoCoverage", title := "ACA payment for not offering coverage", jur := "federal", cat := "payroll", records := ["fed-aca-4980h-a"], cite := "IRC 4980H(a), (c)(1), (c)(2)(D); Rev. Proc. 2025-26; Rev. Proc. 2026-22"
     doc := "the payment for one month in which a large employer did not offer coverage to at least 95% of full-time employees and at least one of them got a premium tax credit: one-twelfth of $3,340 (2026) or $3,780 (2027) for each full-time employee after the first 30."
@@ -473,13 +475,27 @@ theorem aca_amounts : acaA.value = 2000 * 16726771319 / 10000000000 / 10 * 10 * 
     acaNoOffer.run [42, 0] = 334000 ∧ acaNoOffer.run [42, 1] = 378000 ∧ acaOffer.run [1000, 12, 0] = 501000 ∧ acaOffer.run [1000, 12, 1] = 567000 := by decide +kernel
 
 /-- **An employer is "large" exactly when the 12-month average reaches 50.**
-Law: IRC 4980H(c)(2)(A) and (E); 26 CFR 54.4980H-2(b)(1): "rounded to the next lowest whole number".
-Says: the rule returns 50 or more if and only if full-time months times 120 plus part-time hours is at least 72,000 (50 x 12 x 120).
-Why: this is a cliff: one hour can decide whether the whole regime applies. The proof shows that rounding down never moves the line.
+Law: IRC 4980H(c)(2)(A) and (E); 26 CFR 54.4980H-2(b)(1): "rounded to the next lowest whole number"; (c)(2): "an employer may round the number of FTEs for each calendar month to the nearest one hundredth".
+Says: without rounding by month, the rule returns 50 or more if and only if full-time months times 120 plus part-time hours is at least 72,000 (50 x 12 x 120). With rounding, it does so if and only if full-time months plus the sum of the rounded months is at least 600.00. That sum
+is taken as entered when it is within 0.06 of the unrounded one, and twelve roundings cannot differ by more.
+Why: this is a cliff: one hour can decide whether the whole regime applies. Dropping the fraction at the end never moves the line, but the employer's rounding of each month can.
 Limits: this is the average alone; `aleTest_iff` has the exception for seasonal workers. -/
-theorem ale_cliff (ft h : Int) : 50 ≤ aleSize.run [ft, h] ↔ 72000 ≤ ft * 120 + h := by
-  show 50 ≤ (ft * 120 + h) / (120 * 12) ↔ _
-  omega
+theorem ale_cliff (ft h r : Int) : (50 ≤ aleSize.run [ft, h, 0, r] ↔ 72000 ≤ ft * 120 + h) ∧
+    (h * 100 - 720 ≤ r * 120 → r * 120 ≤ h * 100 + 720 → (50 ≤ aleSize.run [ft, h, 1, r] ↔ 60000 ≤ ft * 100 + r)) := by
+  have e : aleSize.run [ft, h, 1, r] = (ft * (120 * 100) + max (h * 100 - 120 * 6) (min (h * 100 + 120 * 6) (r * 120))) / (120 * 1200) := rfl
+  refine ⟨?_, fun h1 h2 => ?_⟩
+  · show 50 ≤ (ft * 120 + h) / (120 * 12) ↔ _
+    omega
+  · rw [e]; omega
+
+/-- **Rounding each month to hundredths can keep an employer below 50.**
+Law: 26 CFR 54.4980H-2(c)(2): "fractions are taken into account; an employer may round the number of FTEs for each calendar month to the nearest one hundredth".
+Says: 40 full-time employees all year, and other employees with 1,174 hours in each of eight months and 1,252 hours in each of four, together 14,400 hours. Without rounding the average is exactly 50 and the employer is large. Rounded, the months are 9.78 and 10.43, together
+119.96; the average is 49.9967, which counts as 49, and the employer is not large.
+Why: the rule gave 50 in both cases, and its theorem said that rounding never moves the line.
+Covers: AcaAverageEmployees, AcaIsLargeEmployer -/
+theorem ale_rounding_choice : 8 * halfUp.run [1174 * 100, 120] + 4 * halfUp.run [1252 * 100, 120] = 11996 ∧ 8 * 1174 + 4 * 1252 = 14400 ∧
+    aleSize.run [480, 14400, 1, 11996] = 49 ∧ aleTest.run [480, 14400, 1, 11996, 0] = 0 ∧ aleSize.run [480, 14400, 0, 0] = 50 ∧ aleTest.run [480, 14400, 0, 0, 0] = 1 := by decide +kernel
 
 /-- **ACA payments: the first 30 employees are free, each year has its own amount, and partial coverage never costs more than none.**
 Law: IRC 4980H(a), (b)(1), (b)(2), (c)(2)(D); Rev. Proc. 2025-26 (2026) and 2026-22 (2027).
@@ -509,11 +525,11 @@ theorem lateDeposit_correct (d n a p : Int) :
 
 /-- **An employer is "large" exactly when full-time months plus part-time hours over 120 reach 600 for the year, unless seasonal workers explain it.**
 Law: IRC 4980H(c)(2)(A) ("at least 50 full-time employees"), (B) (seasonal workers), (E) (hours divided by 120); 26 CFR 54.4980H-2(b)(1) (average over twelve months, fractions dropped) and (b)(2).
-Says: the flag is 1 if and only if 120 x full-time months + part-time hours is at least 72,000 hours, which is 50 x 12 x 120, and the workforce did not exceed 50 only through seasonal workers for 120 days or less.
+Says: for an employer that does not round each month to hundredths, the flag is 1 if and only if 120 x full-time months + part-time hours is at least 72,000 hours, which is 50 x 12 x 120, and the workforce did not exceed 50 only through seasonal workers for 120 days or less.
 Why: the test decides whether a payment of six figures is possible. Because fractions are dropped at the end, 49.99 is not large; the theorem gives the cut-off without any rounding.
-Limits: whether a worker is seasonal is for the caller. -/
-theorem aleTest_iff (f h s : Int) : aleTest.run [f, h, s] = 1 ↔ 72000 ≤ f * 120 + h ∧ s ≠ 1 := by
-  have r : aleTest.run [f, h, s] = if s = 1 then 0 else if 50 ≤ (f * 120 + h) / (120 * 12) then 1 else 0 := rfl
+Limits: whether a worker is seasonal is for the caller. An employer may round each month; `ale_cliff` has the cut-off for that. -/
+theorem aleTest_iff (f h r s : Int) : aleTest.run [f, h, 0, r, s] = 1 ↔ 72000 ≤ f * 120 + h ∧ s ≠ 1 := by
+  have r : aleTest.run [f, h, 0, r, s] = if s = 1 then 0 else if 50 ≤ (f * 120 + h) / (120 * 12) then 1 else 0 := rfl
   rw [r]; repeat' split
   all_goals omega
 
@@ -521,7 +537,7 @@ theorem aleTest_iff (f h s : Int) : aleTest.run [f, h, s] = 1 ↔ 72000 ≤ f * 
 Law: 26 CFR 54.4980H-2(d), Example 3: 40 full-time employees all year and 80 seasonal workers from September through December.
 Says: 40 x 12 + 80 x 4 = 800 full-time months, an average of 66. With the seasonal exception the answer is 0, without it 1.
 Why: this rule once gave 1, because it did not ask about seasonal workers. -/
-theorem aleTest_seasonal_example : aleTest.run [800, 0, 1] = 0 ∧ aleTest.run [800, 0, 0] = 1 ∧ aleSize.run [800, 0] = 66 := by decide +kernel
+theorem aleTest_seasonal_example : aleTest.run [800, 0, 0, 0, 1] = 0 ∧ aleTest.run [800, 0, 0, 0, 0] = 1 ∧ aleSize.run [800, 0, 0, 0] = 66 := by decide +kernel
 
 /-- **Stock buybacks: 1% of what was bought back less what was issued, and nothing up to $1,000,000.**
 Law: IRC 4501(a) "1 percent of the fair market value of any stock of the corporation which is repurchased"; (c)(3) reduced by the value of any stock issued in the year; (e)(3) no tax "in any case in which the total value of the stock repurchased

@@ -14,6 +14,8 @@ def noAutomaticRelief : Condition :=
 def taxYear2026 : Condition :=
   ⟨"The tax year begins in 2026", "Rev. Proc. 2025-32, sec. 4", p2532, "SECTION 4. 2026 ADJUSTED ITEMS .01 Tax Rate Tables. For taxable years beginning in 2026"⟩
 
+private def form1040 (text cite quote : String) : Condition := ⟨text, "Instructions for Form 1040 (2026 draft), " ++ cite, "federal/pubs/i1040gi-2026-draft.txt", quote⟩
+
 /-! ### Health coverage by larger employers -/
 private def acaGroupSize : Condition :=
   ircIf "The numbers include the employees of every company under common control and of a business taken over, if there are any" "4980H" "4980H(c)(2)(C)" "shall be treated as 1 employer."
@@ -35,6 +37,10 @@ private def acaAlone : Condition :=
 private def acaAssessable : Condition :=
   ⟨"None of the employees counted is in a waiting period for coverage, such as the first three months after being hired", "26 CFR 54.4980H-4(a)", cfr54,
     "(other than employees in a limited non-assessment period for certain employees and as adjusted in accordance with paragraph (e) of this section)"⟩
+/-- The relief for the first year as a large employer, by employee. -/
+private def acaFirstYear (value : String) : Condition :=
+  ⟨"This is not January to March of the employer's first year as a large employer, or no employee counted got an offer" ++ value ++ " by April 1 of that year", "26 CFR 54.4980H-2(b)(5)", cfr54,
+    "the employer will not be subject to an assessable payment under section 4980H by reason of its failure to offer coverage to the employee for January through March of that year"⟩
 
 def federalIncome : List (String × List Condition) :=
   [("StockRepurchaseExcise",
@@ -91,6 +97,14 @@ def federalIncome : List (String × List Condition) :=
     [taxYear2026,
      ircIf "The person is not a nonresident alien, an estate or a trust, and the return covers a full year" "63" "63(c)(6)(B) to (D)"
        "(B) a nonresident alien individual, (C) an individual making a return under section 443(a)(1) for a period of less than 12 months on account of a change in his annual accounting period"]),
+   ("Form1040Tax",
+    [taxYear2026,
+     form1040 "No foreign earned income or housing was left out of taxable income on Form 2555. With it the rates start higher" "line 16; IRC 911(f)"
+       "If you claimed the foreign earned income exclusion, housing exclusion, or housing deduction on Form 2555, you must figure your tax using the Foreign Earned Income Tax Worksheet.",
+     form1040 "The person is not under 18, or a student under 24, with more than $2,700 of interest, dividends and other unearned income" "line 16, Form 8615" "to figure the tax on your unearned income over $2,700 if you are under age 18, and in certain situations if you are older",
+     form1040 "Taxable income has no qualified dividends and no long-term capital gain" "line 16, Qualified Dividends and Capital Gain Tax Worksheet" "You reported qualified dividends on Form 1040 or 1040-SR, line 3a.",
+     form1040 "Nothing else belongs on line 16, such as a tax on a child's interest, on a lump sum from a pension plan or on an education credit that is paid back" "line 16" "Tax from Form 4972 (relating to lump-sum distributions). Check the appropriate box.",
+     form1040 "The person does not average farm or fishing income over earlier years" "line 16, Schedule J" "If you had income from farming or fishing, your tax may be less if you choose to figure it using income averaging on Schedule J."]),
    ("AcaAverageEmployees", acaSizeConditions),
    ("AcaIsLargeEmployer", acaSizeConditions),
    ("AcaPaymentNoCoverage",
@@ -99,14 +113,14 @@ def federalIncome : List (String × List Condition) :=
        "has been certified to the employer under section 1411 of the Patient Protection and Affordable Care Act",
      ⟨"In this month, more than 5% of the full-time employees, and more than five of them, had no offer of coverage for themselves and their children", "26 CFR 54.4980H-4(a)", cfr54,
        "all but five percent (or, if greater, five) of its full-time employees"⟩,
-     acaAlone, acaAssessable]),
+     acaFirstYear "", acaAlone, acaAssessable]),
    ("AcaPaymentInadequateCoverage",
     [acaLarge,
      ⟨"In this month, no more than 5% of the full-time employees, or no more than five of them, had no offer of coverage for themselves and their children", "26 CFR 54.4980H-5(a)", cfr54,
        "(including an offer of coverage to all but five percent or less (or, if greater, five or less) of its full-time employees"⟩,
      ⟨"None of the employees counted with a tax credit had been offered coverage of minimum value that passed one of the affordability tests", "26 CFR 54.4980H-5(a)", cfr54,
        "satisfied minimum value and met one or more of the affordability safe harbors"⟩,
-     acaAlone, acaAssessable]),
+     acaFirstYear " of minimum value", acaAlone, acaAssessable]),
    ("LateDepositPenalty",
     [noAutomaticRelief,
      ircIf "The lateness has no reasonable cause that the IRS accepts, and the IRS has not waived the penalty, for example for a first deposit" "6656" "6656(a), (c), (d)"

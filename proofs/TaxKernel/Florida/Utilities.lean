@@ -26,21 +26,25 @@ def callerConditions : List Condition :=
   [⟨"The customer is neither the US government nor a federal agency and has presented no federal immunity certificate.", "Fla. Stat. § 202.125(2)", "florida/statutes/txt/ch202.txt", "(2) The sale of communications services provided to the Federal Government, any agency or instrumentality of the Federal Government, or any entity that is exempt from state taxes under federal law is exempt from the taxes imposed or administered pursuant to ss. 202.12 and 202.19."⟩,
    ⟨"No Florida government body pays this bill directly to the provider. A reimbursed employee pays personally.", "Fla. Stat. § 202.125(3)", "florida/statutes/txt/ch202.txt", "(3) The sale of communications services to the state or any county, municipality, or political subdivision of the state when payment is made directly to the dealer by the governmental entity is exempt from the taxes imposed or administered pursuant to ss. 202.12 and 202.19. This exemption does not inure to any transaction otherwise taxable under this chapter when payment is made by a government employee by any means, including, but not limited to, cash, check, or credit card even when that employee is subsequently reimbursed by the governmental entity."⟩,
    ⟨"No section 501(c)(3) home for the aged, school or religious institution is buying, and no such place of worship is selling.", "Fla. Stat. § 202.125(4)", "florida/statutes/txt/ch202.txt", "(4) The sale of communications services to a home for the aged, religious institution or educational institution that is exempt from federal income tax under s. 501(c)(3) of the Internal Revenue Code, or by a religious institution that is exempt from federal income tax under s. 501(c)(3) of the Internal Revenue Code having an established physical place for worship at which nonprofit religious services and activities are regularly conducted and carried on, is exempt from the taxes imposed or administered pursuant to ss. 202.12 and 202.19. As used in this subsection, the term:"⟩]
+/-- s. 202.16(3)(d): rounding by item must not bring in less than rounding once. -/
+def invoiceRounding : Condition :=
+  ⟨"The tax is rounded once, on this charge or on the whole invoice. If the seller rounds item by item, the invoice must show at least the tax on its total", "s. 202.16(3)(d), Fla. Stat. (2026)", "florida/statutes/txt/ch202.txt",
+    "The aggregate tax amount for all items on the invoice must equal at least the result that would have been obtained if the rounding algorithm had been applied to the aggregate tax amount computed on all taxable items on the invoice."⟩
 def communications : Rated :=
   { fn := "FloridaCommunicationsTax", title := "Communications services tax, state part", jur := "florida", cat := "excise"
     records := ["fl-communications-services-tax-state", "fl-communications-services-tax-satellite"], cite := "ss. 202.12(1), (3), 202.125, 202.16(3), 203.01(1)(b)2. and 3., Fla. Stat. (2026)"
     doc := "the state's tax on an ordinary bill for phone, mobile, video or satellite service, including the gross receipts tax: 7.44% in general, 2.37% on a landline in a private home, 11.44% on satellite. Hotels and other lodging for guests do not count as a home. The local tax is separate."
-    conditions := callerConditions ++ [⟨"The customer does not pay the tax directly to the state with a direct-pay permit for calls from other states, for which the yearly tax is limited", "s. 202.12(3), Fla. Stat. (2026)", ch202,
+    conditions := callerConditions ++ [invoiceRounding, ⟨"The customer does not pay the tax directly to the state with a direct-pay permit for calls from other states, for which the yearly tax is limited", "s. 202.12(3), Fla. Stat. (2026)", ch202,
       "shall not exceed $100,000 per calendar year on charges to any person for interstate communications services that originate outside this state and terminate within this state. This subsection applies only to holders of a direct-pay permit issued under this subsection."⟩]
-    input := amt "charge" "Sales price of the service, without internet access", kind := ("service", "Kind of service")
+    input := amt "charge" "Sales price of one charge, or of all taxed charges on the invoice together, without internet access", kind := ("service", "Kind of service")
     first := ⟨"Most services", cstState, [cstExtra, cstGross]⟩, rest := [⟨"Landline phone in a private home", cstGross, []⟩, ⟨"Direct-to-home satellite", cstSatellite, [cstGross]⟩], per := rateScale }
 
 def localCommunications : Rule :=
   { fn := "FloridaLocalCommunicationsTax", title := "Communications services tax, local part", jur := "florida", cat := "excise"
     records := ["fl-communications-services-tax-local"], cite := "ss. 202.19, 202.16(3)(b), Fla. Stat. (2026)"
-    doc := "the city or county communications services tax on one charge, always rounded on its own. Satellite service bears no local tax."
-    conditions := callerConditions
-    inputs := [amt "charge" "Sales price of the service, with everything sold together with it that is not itemized or shown separately in the seller's records, such as internet access. For a private line that leaves the area: half of a separately billed segment, or the share of its end points in the area",
+    doc := "the city or county communications services tax on one charge or on a whole invoice, always rounded separately from the state tax. Satellite service bears no local tax."
+    conditions := callerConditions ++ [invoiceRounding]
+    inputs := [amt "charge" "Sales price of one charge, or of all taxed charges on the invoice together, with everything sold together with it that is not itemized or shown separately in the seller's records, such as internet access. For a private line that leaves the area: half of a separately billed segment, or the share of its end points in the area",
       ⟨"localRate", "rate", 0, 10000, "Total local rate per 100,000 for the service address on the date of the bill, from the Department of Revenue's address table (5.72% is 5720). Rates change every January"⟩], body := atRate (v 0) (v 1) }
 
 /-- **The published communications rates, 7.44% and 11.44%, are the sums of their statutory parts.**
@@ -76,12 +80,20 @@ theorem communications_methods (x : Int) :
 Law: s. 202.16(3)(b): the algorithm "must be applied to the local communications services tax ... separately".
 Says: the local tax is the nearest cent to charge times local rate, never negative. Rounding one combined rate would be wrong: at a local rate of 5.72%, a charge of $0.48 bears 4 cents of state tax and
 3 cents of local tax, but one combined rate of 13.16% gives 6 cents.
-Why: a single combined percentage is what most invoicing software stores. The law forbids it here. -/
+Why: a single combined percentage is what most invoicing software stores. The law forbids it here.
+Limits: a seller may round item by item, but then the invoice must show at least the tax on its total; see `localCommunications_invoice`. -/
 theorem localCommunications_correct (x r : Int) (hx : 0 ≤ x) (hr : 0 ≤ r) : Nearest (localCommunications.run [x, r]) (x * r) 100000 ∧ 0 ≤ localCommunications.run [x, r] ∧
     communications.rule.run [48, 0] + localCommunications.run [48, 5720] = 7 ∧ halfUp.run [48 * (7440 + 5720), 100000] = 6 := by
   refine ⟨halfUp_nearest (x * r) 100000 (by decide), ?_, by decide +kernel⟩
   show 0 ≤ (x * r + 100000 / 2) / 100000
   have := Int.mul_nonneg hx hr; omega
+
+/-- **Ten small charges cannot escape the tax by rounding each one down.**
+Law: s. 202.16(3)(d): "The aggregate tax amount for all items on the invoice must equal at least the result that would have been obtained if the rounding algorithm had been applied to the aggregate tax amount computed on all taxable items on the invoice."
+Says: at a local rate of 5.72%, one charge of $0.08 gives no tax, so ten of them rounded one by one give nothing. The invoice of $0.80 bears 5 cents. Ten charges of $0.10 give 10 cents one by one, and 6 cents on the total of $1.00; there the higher amount is allowed.
+Why: the rule spoke of one charge only. A seller who adds up its answers for the items would bill less than the law's minimum.
+Covers: FloridaLocalCommunicationsTax -/
+theorem localCommunications_invoice : 10 * localCommunications.run [8, 5720] = 0 ∧ localCommunications.run [80, 5720] = 5 ∧ 10 * localCommunications.run [10, 5720] = 10 ∧ localCommunications.run [100, 5720] = 6 := by decide +kernel
 
 /-! ## Gross receipts tax on electricity and gas -/
 

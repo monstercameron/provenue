@@ -56,7 +56,13 @@ def composite : List (String × List Condition) :=
        "(B) a nonresident alien individual, (C) an individual making a return under section 443(a)(1) for a period of less than 12 months on account of a change in his annual accounting period"]),
    ("QualifiedBusinessIncome",
     [ircIf "The profit comes from a business in the United States (Puerto Rico counts if all its income is taxed on this return) and is counted in this year's taxable income" "199A" "199A(c)(3)(A), (f)(1)(C)"
-       "effectively connected with the conduct of a trade or business within the United States"]),
+       "effectively connected with the conduct of a trade or business within the United States",
+     ⟨"The result is a profit, or the business is no service business (health, law, accounting, consulting, performing arts, athletics, finance and similar), or the owner's taxable income is at most $201,750, on a joint return $403,500 (2027: $208,300 and $416,600)",
+       "26 CFR 1.199A-5(a)(2), 1.199A-1(d)(2)(i), (iii); Rev. Proc. 2025-32, sec. 4.26", "federal/cfr/t26/part1.txt", "If a trade or business is an SSTB, no qualified business income (QBI), W-2 wages, or unadjusted basis immediately after acquisition (UBIA) of qualified property from the SSTB may be taken into account by any individual whose taxable income exceeds the phase-in range"⟩,
+     ⟨"The owner did not earn this as an employee, nor with the same work for a company that employed them within the last three years", "26 CFR 1.199A-5(a)(3), (d)(3)", "federal/cfr/t26/part1.txt",
+       "is presumed, for three years after ceasing to be treated as an employee for Federal employment tax purposes, to be in the trade or business of performing services as an employee with regard to such services"⟩,
+     ⟨"No loss of this business is held back this year, or comes back from an earlier year, because of the limits for passive owners, money at risk or large business losses", "26 CFR 1.199A-3(b)(1)(iv)", "federal/cfr/t26/part1.txt",
+       "These previously disallowed losses include, but are not limited to losses disallowed under sections 461(l), 465, 469, 704(d), and 1366(d)."⟩]),
    ("FloridaTangibleTaxableValue",
     [flTpp "The return (Form DR-405) is filed on time, or the property appraiser needs no return this year because the last one stayed within the exemption" "does not apply in any year a taxpayer fails to timely file a return that is not waived",
      flTpp "The value covers one site where the owner does business. Machines placed at many sites, and railroad property, get one exemption for the whole county"

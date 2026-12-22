@@ -154,7 +154,7 @@ def closingPlan : Plan := B.plan "Closing" "the taxes when real property in Miam
   step_ (onDeed "deedSurtax" "County surtax on the deed" .miamiDade "Form DR-219" tDeedSurtax [price] [is home 0])
   step_ (onDeed "mortgageTax" "Stamp tax on the mortgage" .florida clerk tMortgage [debt, 0] [isNot debt 0])
   step_ (onDeed "intangibleTax" "Intangible tax on the mortgage" .florida clerk tIntangible [debt, 0, debt, 0] [isNot debt 0])
-  step_ (line "sellerTax" "Withheld from the foreign seller" .federal .seller "Forms 8288 and 8288-A" "The 20th day after the transfer" .document tFirpta [price, livesThere] [is foreign_ 1]
+  step_ (line "sellerTax" "Withheld from the foreign seller" .federal .seller "Forms 8288 and 8288-A" "The 20th day after the transfer" .document tFirpta [price, livesThere, 0, 0, 0] [is foreign_ 1]
     "The buyer keeps this part of the price and pays it to the IRS. It is an advance on the seller's own tax.")
   step_ (result "total" "Total" .document (← linesSoFar (byPayer .business)))
   step_ (result "withheld" "Withheld" .document (← linesSoFar (byPayer .seller)))
