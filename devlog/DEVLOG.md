@@ -601,3 +601,19 @@ What this means for the question of the project:
 - The reviewer also counts a description that would lead a user to a wrong entry. That is stricter than "wrong calculation", and it is the right standard for a tool that people use.
 
 Next: a field `assumes` for every rule, shown in the Go comment, the API and the portal; repairs of the 20 rules; then the same check for the rules that were not in the sample. README says all this now.
+
+### 057 · 2026-12-22 11:51:00 · DECISION · Process version 2: a blind list of facts, a second specification in Lean, one theorem that fixes the answer, visible marks
+
+The project owner's second critique: a proof cannot reach the law; the code matches the specification only where a theorem allows one answer; the app around the rules is mostly unproved. Proposed: write each specification twice and let Lean prove them equal, professional review of plain-English cases, official answers, clause-by-clause structure with explicit exemptions, recorded ambiguities, visible status.
+
+Adopted, with one addition that our own data forced. The second specifications of the 20 hard rules found no missing condition, and then review 003 found missing conditions in 20 of 40 other rules. The second author had been given **our list of inputs**. Whoever gets the inputs inherits the blind spots. So step 1 is now a list of facts and conditions that the second author writes from the law with nothing but the name of the tax and the citation.
+
+Started now:
+- 7 authors of another provider (`gpt-6.3-astra`, `gpt-6.2-sol`) write blind fact lists for the 322 rules that review 003 did not touch.
+- `Condition` as a typed field of a rule with citation and quote; the portal asks before it shows an amount (review 003 repairs).
+- A registry of theorems that fix the answer. An audit follows the definitions and rejects a "specification" that reaches our rule or our constants.
+- Test case: would this have caught the $400 self-employment error? Five fresh authors specify that tax from sections 1401 and 1402 alone. They are not told what to look for, but they are asked for the smallest taxed profit, which is part of the process and a hint. The two judges of the law-change experiment also wrote this rule blind.
+
+Rejected: an `assumes` text field on each rule, which the lead had ordered half an hour earlier. A sentence in a description is what failed.
+
+Not possible for agents: the review by a tax professional. The package for it is ready in `research/professional-review/`.
