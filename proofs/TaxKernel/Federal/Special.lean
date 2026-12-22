@@ -610,7 +610,7 @@ def resNew := pct "researchNewcomerRate" 6000 "6 percent" "41" "41(c)(4)(B)(ii)"
 def research : Rule :=
   { fn := "ResearchCredit", title := "Research credit, regular method", jur := "federal", cat := "income", records := ["fed-employer-credits"], cite := "IRC 41(a)(1), (c)(1), (c)(2)"
     doc := "20% of research expenses above a base amount: the company's fixed-base percentage (3% for the first five years of a newer company) times its average receipts of the last four years, but at least half of this year's research expenses. Before the reduction that some companies elect under section 280C(c)."
-    inputs := [amt "researchExpenses" "Qualified research expenses this year", ⟨"fixedBase", "rate", 0, 16000, "Prepared Form 6765 fixed-base percentage under section 41(c)(3), at most 16%"⟩, amt "averageReceipts" "Average gross receipts of the last four years"]
+    inputs := [amt "researchExpenses" "Qualified research expenses this year", ⟨"fixedBase", "rate", 0, 16000, "Prepared research credit worksheet fixed-base percentage under section 41(c)(3), at most 16%"⟩, amt "averageReceipts" "Average gross receipts of the last four years"]
     body := halfUp.app [.max 0 (v 0 * rateScale - .max (v 2 * v 1) (v 0 * resLeast)), rateScale.e * .max 1 (rateScale / resRate)] }
 /-- Half of the average of three years is a sixth of their sum. -/
 def sixYears : Expr := 3 * .max 1 (rateScale.e / resSimpleBase.e)

@@ -147,7 +147,11 @@ func rulePage(ctx context.Context, _ *router.Context, data rx.Read[ruleData]) h.
 	}
 	r := d.Why.Rule
 	c := newCalc(api.EvalRule, loaded[api.EvalRequest, api.EvalResponse]{})
-	in := newRuleInputs(r, exampleArgs(r.Inputs))
+	args := exampleArgs(r.Inputs)
+	if r.Name == homeRule && len(args) == len(homeArgs()) {
+		args = homeArgs()
+	}
+	in := newRuleInputs(r, args)
 	conds := newConditionList(r.Conditions)
 	conds.bind(r, in)
 	c.watch(ctx, func(t *rx.Track) {

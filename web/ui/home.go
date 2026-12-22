@@ -17,7 +17,14 @@ import (
 // homeRule is the rule shown as an example on the first page: short, well known, and with one number from the law.
 const homeRule = "SocialSecurityEmployee"
 
-// homeData is the worked example of the first page.
+// homeArgs supplies only editable inputs. The public site's worked trace
+// reads the same example. The portal calculates nothing until submission.
+func homeArgs() []int64 {
+	args := []int64{2_000_00, 24_000_00}
+	return args
+}
+
+// homeData contains the example's sources.
 type homeData struct {
 	Why api.ExplainResponse `json:"why"`
 
