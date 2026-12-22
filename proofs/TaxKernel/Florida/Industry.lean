@@ -342,7 +342,7 @@ def acresInput : Input := qty100 "acres" "Acres in agricultural use" 100000000
 def evergladesFarm : Rule :=
   { fn := "FloridaEvergladesFarmTax", title := "Everglades agricultural privilege tax", jur := "florida", cat := "property"
     records := ["fl-everglades-agricultural-privilege-tax"], cite := fsa "373.4592(6)"
-    doc := "the yearly tax on farming land in the Everglades Agricultural Area, per acre. A part of an acre counts as a whole one. It is on the property tax notice mailed in November."
+    doc := "the gross yearly schedule per acre in the Everglades Agricultural Area before incentive credits, relief or deferral. A part of an acre counts as a whole one. It is on the property tax notice mailed in November."
     inputs := [acresInput, choice "notice" "When the tax notice is mailed" ((farmFirst :: farmRest).map (·.label))]
     body := .letE "perAcre" (pickE (v 1) 0 farmFirst farmRest) <| ceilDiv.app [v 0, 100] * v 2 }
 def basinFarm : Rule :=

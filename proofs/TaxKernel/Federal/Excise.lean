@@ -205,7 +205,7 @@ def farmMiles : Param := ⟨"heavyFarmSuspensionMiles", 7500, "count", "7,500 mi
 def heavyUse : Rule :=
   { fn := "HeavyVehicleUseTax", title := "Heavy vehicle use tax (Form 2290)", jur := "federal", cat := "excise"
     records := ["fed-heavy-highway-vehicle-use"], cite := "IRC 4481(a), (c), 4483(d), (e); 26 CFR 41.4481-1(c); Instructions for Form 2290 (Rev. July 2026), Tables I and II"
-    doc := "the unpaid use tax for one vehicle in the July-to-June tax period. A negative balance requires a separate refund claim."
+    doc := "the first-use amount for one vehicle in a July-to-June period, before any later increase in weight. If mileage suspension ends, use the original first-use month. A refund needs a separate claim."
     inputs := [hvWeight, ⟨"months", "count", 1, 12, "Months from the month of first use through June: 12 for July, 1 for June"⟩, choice "logging" "Used only to haul logs from the forest and registered for that?" ["No", "Yes"], whole "expectedMiles" "Expected public highway miles in the period",
       whole "actualMiles" "Actual miles to date including earlier owners", exciseFlag "agricultural" "Registered for farm use and used primarily for farming?",
       exciseFlag "suspension" "Was mileage suspension claimed?",
@@ -410,7 +410,7 @@ def tireFloor : Param := ⟨"tireUntaxedPounds", 3500, "count", "3,500 pounds", 
 def tires : Rule :=
   { fn := "HighwayTireTax", title := "Heavy tire tax", jur := "federal", cat := "excise"
     records := ["fed-tires"], cite := "IRC 4071(a); Instructions for Form 720, IRS Nos. 108, 109, 113"
-    doc := "the manufacturer's or importer's tax on highway tires rated for more than 3,500 pounds: 9.45 cents for each 10 pounds of rated load above that, or half for bias ply and most super single tires. This estimate assumes proportional tax on partial ten-pound units."
+    doc := "the manufacturer's or importer's tax on highway tires rated for more than 3,500 pounds: 9.45 cents for each 10 pounds of rated load above that, or half for bias ply and most super single tires. The sources do not settle partial ten-pound units. We prorate them. At 3,501 pounds one standard tire costs 1 cent here and zero counting only full units."
     inputs := [whole "tires" "Number of tires of this rating" 10000000, whole "ratedLoad" "Maximum rated load of one tire, in pounds" 100000,
       choice "kind" "Kind of tire" ["Standard tire or super single for steering", "Bias ply or other super single"]]
     body := .letE "unitRate" (.ifEq (v 2) 0 tireRate tireHalfRate) <| halfUp.app [v 0 * .max 0 (v 1 - tireFloor) * v 3, tirePounds.e * ucentsPerCent.e] }
@@ -621,8 +621,8 @@ def vaccineRate : Param := ⟨"vaccineTaxPerDose", 75, "cents", "75 cents", "IRC
 def vaccine : Rule :=
   { fn := "VaccineTax", title := "Vaccine tax", jur := "federal", cat := "excise"
     records := ["fed-vaccines"], cite := "IRC 4131(b)"
-    doc := "the manufacturer's or importer's tax of 75 cents a dose for each taxable vaccine contained in the dose (MMR contains three)."
-    inputs := [whole "doses" "Doses sold" 10000000000, whole "vaccines" "Taxable vaccines combined in one dose" 20 1]
+    doc := "the gross tax before credits, at 75 cents per whole dose for each listed vaccine in it (MMR contains three)."
+    inputs := [whole "doses" "Whole doses sold or used before returns or destruction credits" 10000000000, whole "vaccines" "Taxable vaccines combined in one dose" 20 1]
     body := v 0 * v 1 * vaccineRate }
 
 /-- **Vaccine tax: 75 cents per dose for each vaccine in it, with nothing to round.**
