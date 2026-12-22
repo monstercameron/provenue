@@ -67,3 +67,27 @@ I used `false` where the calculation fails within the indicated transaction or t
 | `ubit_silo` | holds | Tried netting to zero. Flooring each trade first leaves $50,000 less one $1,000 deduction. $49,000 × 21% = $10,290. |
 | `vehicleDealer_correct` | scope | Split 500 sales into 499 + 1 and 10 purchases into 4 + 6. Checked a short lease and repeat use of one plate. |
 | `withholding_equals_tax` | text | Checked zero and the three basic deductions. A blind single employee still takes the standard deduction. |
+
+## Answers of the lead
+
+All 16 findings accepted, none rejected. "Handed over" means that the agent who repairs that file of rules has the finding in its order; the round is closed when the repair is merged.
+
+| Theorem | Verdict | Answer | Handed over to |
+|---|---|---|---|
+| `golden_correct` | false | accepted: the base is allocated to each payment before anything is offset | repair D |
+| `accuracy_correct` | false | accepted: the dollar threshold of the valuation penalties becomes part of the rule | repair D |
+| `leaveCredit_correct` | false | accepted: the wage ceiling is applied apart from the rate | repair D |
+| `apportionment_correct` | false | accepted: "insignificant" is a finding of the department and becomes an input of each factor | repair A |
+| `corporateTax_correct` | false | accepted: the exemption that the filer may use becomes an input | repair A |
+| `latePayment_correct` | false | accepted: the smaller tax counts | repair C |
+| `misclassified_correct` | false | accepted: a missing form raises the rates only if it was not excused; the allowance of one cent goes into the text | repair C |
+| `quarters_add_up` | false | accepted: wages paid by a predecessor are carried in; the Florida citation is corrected | business layer |
+| `tobaccoProducts_correct`, `beverages_correct`, `vehicleDealer_correct` | scope | accepted: conditions | repair B |
+| `document_rates` | scope | accepted: condition, and the cap by the value of the Florida collateral | repair A |
+| `petroleum_correct` | scope | accepted: condition (first taxable event) | repair D |
+| `withholding_equals_tax` | text | accepted: title and limits name the basic deduction and the rate schedules | repair C |
+| `Flat.correct` | empty | accepted: every member gets a statement with its own rate in numbers | repair C |
+| `tires_correct` | unclear | stays open: goes into `proofs/AMBIGUITIES.md` as a choice that nobody has approved | repair D |
+
+**How often are the theorems wrong?** 8 of 25 randomly drawn theorems force a wrong amount for a case inside what they claim. That is 32%, with a 95% interval from 15% to 54% (exact binomial). In all of them the calculation is right for the ordinary case and the theorem says "every input" where the law makes an exception.
+
