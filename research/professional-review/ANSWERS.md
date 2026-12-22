@@ -70,9 +70,9 @@
 
 | Case a | Case b | Case c |
 |---:|---:|---:|
-| $0.00 | $0.00 | $8,350.00 |
+| $0.00 | $0.00 | $9,450.00 |
 
-- Proved: ACA payments: the first 30 employees are free, and partial coverage never costs more than none.
+- Proved: ACA payments: the first 30 employees are free, each year has its own amount, and partial coverage never costs more than none.
 
 ## 9. One employee's FUTA wages for the year (`YearFutaWages`)
 

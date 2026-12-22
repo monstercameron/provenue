@@ -5,9 +5,9 @@ Not all proved rules are equally well supported. A theorem always gives three th
 
 | Shape | Rules | with a theorem about this rule or at most two others | reached by outside cases | second specification from the law | none of the last two |
 |---|---:|---:|---:|---:|---:|
-| compound | 194 | 175 | 34 | 17 | 143 |
-| table | 91 | 58 | 14 | 3 | 74 |
-| rate | 95 | 69 | 11 | 0 | 84 |
+| compound | 201 | 176 | 34 | 18 | 149 |
+| table | 91 | 58 | 14 | 2 | 75 |
+| rate | 88 | 68 | 11 | 0 | 77 |
 | **All** | 380 | 302 | 59 | 20 | 301 |
 
 The shape is read from the printed rule by a script (`tools/evidence.py`). "Second specification" means a program written from the law by an agent of another provider that saw neither the rule nor our research (`bench/hard20/`).
@@ -42,7 +42,7 @@ The shape is read from the printed rule by a script (`tools/evidence.py`). "Seco
 | `QbiThreshold` | table | 3 | 8 |  |
 | `AcaAverageEmployees` | compound | 1 | 0 |  |
 | `AcaIsLargeEmployer` | compound | 1 | 0 |  |
-| `AcaPaymentNoCoverage` | rate | 2 | 0 |  |
+| `AcaPaymentNoCoverage` | table | 2 | 0 |  |
 | `AcaPaymentInadequateCoverage` | compound | 1 | 0 |  |
 | `LateDepositPenalty` | compound | 1 | 0 |  |
 | `FloridaSalesTax` | table | 8 | 2 |  |
@@ -334,16 +334,16 @@ The shape is read from the printed rule by a script (`tools/evidence.py`). "Seco
 | `TouristDevelopmentTax` | table | 2 | 0 |  |
 | `ProfessionalSportsTax` | table | 2 | 0 |  |
 | `ConventionDevelopmentTax` | compound | 1 | 0 |  |
-| `MiamiBeachResortTaxRooms` | rate | 0 | 0 |  |
-| `MiamiBeachResortTaxFood` | rate | 0 | 0 |  |
-| `BalHarbourResortTaxRooms` | rate | 0 | 0 |  |
-| `BalHarbourResortTaxFood` | rate | 0 | 0 |  |
-| `SurfsideResortTaxRooms` | rate | 0 | 0 |  |
-| `SurfsideResortTaxFood` | rate | 0 | 0 |  |
+| `MiamiBeachResortTaxRooms` | compound | 0 | 0 |  |
+| `MiamiBeachResortTaxFood` | compound | 0 | 0 |  |
+| `BalHarbourResortTaxRooms` | compound | 0 | 0 |  |
+| `BalHarbourResortTaxFood` | compound | 0 | 0 |  |
+| `SurfsideResortTaxRooms` | compound | 0 | 0 |  |
+| `SurfsideResortTaxFood` | compound | 0 | 0 |  |
 | `LocalRoomTaxes` | compound | 1 | 1 |  |
 | `MiamiDadeSalesTax` | compound | 2 | 0 |  |
 | `AllRoomTaxes` | compound | 2 | 0 |  |
-| `HomelessDomesticViolenceTax` | compound | 2 | 0 |  |
+| `HomelessDomesticViolenceTax` | compound | 3 | 0 |  |
 | `HomelessTaxNewBusinessMustContinue` | compound | 1 | 0 |  |
 | `HotelFoodBeverageTax` | table | 1 | 0 |  |
 | `CountyTouristTaxDealerCredit` | compound | 1 | 0 |  |
@@ -364,7 +364,7 @@ The shape is read from the printed rule by a script (`tools/evidence.py`). "Seco
 | `MiamiDadeUtilityTaxNaturalGas` | table | 0 | 0 |  |
 | `MiamiDadeUtilityTaxPropane` | table | 0 | 0 |  |
 | `MiamiDadeUtilityTaxManufacturedGas` | table | 0 | 0 |  |
-| `MiamiDadeUtilityTaxFuelOil` | table | 1 | 0 | agrees |
+| `MiamiDadeUtilityTaxFuelOil` | compound | 3 | 0 | agrees |
 | `MiamiDadeUtilityTaxFuelOilPerGallon` | table | 1 | 0 |  |
 | `MiamiDadeLocalCommunicationsTax` | table | 1 | 0 | agrees |
 | `MiamiDadeStormwaterFee` | rate | 1 | 0 |  |
@@ -375,7 +375,7 @@ The shape is read from the printed rule by a script (`tools/evidence.py`). "Seco
 | `LocalBusinessTaxOfficeSpace` | compound | 1 | 0 |  |
 | `LocalBusinessTaxLatePenalty` | compound | 1 | 0 |  |
 | `LocalBusinessTaxNoReceiptPenalty` | rate | 2 | 0 |  |
-| `LocalBusinessTaxTransferFee` | compound | 2 | 0 |  |
+| `LocalBusinessTaxTransferFee` | compound | 3 | 0 |  |
 | `MiamiDadeSalesTaxCountyPart` | compound | 0 | 0 |  |
 | `MiamiDadeBoatTax` | compound | 1 | 0 |  |
 | `QuarterWages` | compound | 1 | 0 |  |

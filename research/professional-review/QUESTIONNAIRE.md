@@ -32,6 +32,12 @@ Law we rely on: ss. 202.22(6)(b) and 202.28(1), Fla. Stat. (2026)
 - 0.75 percent: "shall be allowed to deduct 0.75 percent of the amount of the tax due and accounted for and remitted to the department." (s. 202.28(1), Fla. Stat. (2026))
 - 0.25 percent: "shall be 0.25 percent of that portion of the tax due and accounted for and remitted to the department" (s. 202.22(6)(b)1., Fla. Stat. (2026))
 
+The rule does not test these facts. Its result is the tax only if all of them are true:
+
+- I chose the full allowance only for a department database, a certified dealer or vendor database, or compliant enhanced ZIP code assignment.: "as set forth in paragraph (1)(a), paragraph (1)(b), or paragraph (1)(c)" (s. 202.22(1), (6), Fla. Stat.)
+- I filed on time and paid the tax included here on time.: "if the required tax return or tax is delinquent at the time of payment" (s. 202.28(1), Fla. Stat.)
+- I excluded the delinquent share and the department has not denied the allowance for an incomplete return.: "limited to the percentage of the total tax due which was delinquent" (s. 202.28, Fla. Stat.)
+
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
 | Tax due on the part of the return with this method | $1,250.00 | $87,654.32 | $2,400,000.00 |
@@ -132,9 +138,16 @@ Law we rely on: s. 166.231(1), Fla. Stat. (2026); Dept. of Revenue, Municipal Pu
 - 0.1: "DORAL | MIAMI-DADE | WATER | 0.1 | 37987" (Fla. Dept. of Revenue, Municipal Public Service Tax Database as of 11/24/2026)
 - 0.1: "EL PORTAL VILLAGE | MIAMI-DADE | WATER | 0.1 | 35340" (Fla. Dept. of Revenue, Municipal Public Service Tax Database as of 11/24/2026)
 
+The rule does not test these facts. Its result is the tax only if all of them are true:
+
+- I confirmed that the November 24, 2026 state table rate was in force locally on the purchase date.: "Public Service Taxed | Tax Rate | Effective Date | Repeal Date" (Florida Department of Revenue, Municipal Public Service Tax Database)
+- No government, exclusive church use or other public body exemption applies.: "this state, and all counties, school districts, and municipalities of the state" (s. 166.231(5), Fla. Stat.)
+- I selected the taxing jurisdiction after checking any pre-March 31, 2000 written agreement covering a regional development outside city limits.: "if agreed to in writing by the developer of such property and the municipality prior to March 31, 2000" (s. 166.231(1)(c), Fla. Stat.)
+- No consular exemption applies to this county water purchase.: "governmental agencies, houses of public worship and certain consulates" (Miami-Dade Implementing Order 4-110)
+
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
-| Charges for the service on the bill, without the separately stated fuel adjustment charge | $1,250.00 | $87,654.32 | $2,400,000.00 |
+| Taxable payments received by the seller, excluding separately stated fuel adjustment charges | $1,250.00 | $87,654.32 | $2,400,000.00 |
 | Municipality where the service is used | Unincorporated Miami-Dade | Miami | Virginia Gardens |
 | **Your result** | | | |
 
@@ -163,18 +176,21 @@ Law we rely on: IRC 5000B(a); 26 CFR 49.5000B-1(d)(1)(i), (g) Example 1
 
 ## 8. ACA payment for unaffordable or inadequate coverage
 
-Our description: the payment for one month in which a large employer offered coverage but some full-time employees got a premium tax credit instead: one-twelfth of $5,010 for each of them, never more than the payment for offering no coverage at all.
+Our description: the payment for one month in which a large employer offered coverage but some full-time employees got a premium tax credit instead: one-twelfth of $5,010 (2026) or $5,670 (2027) for each of them, never more than the payment for offering no coverage at all.
 
-Law we rely on: IRC 4980H(b); Rev. Proc. 2025-26
+Law we rely on: IRC 4980H(b); Rev. Proc. 2025-26; Rev. Proc. 2026-22
 
+- $5,670: "the adjusted $3,000 amount under § 4980H(b)(1) is $5,670" (Rev. Proc. 2026-22, sec. 2; IRC 4980H(b)(1))
 - $5,010: "the adjusted $3,000 amount under § 4980H(b)(1) is $5,010" (Rev. Proc. 2025-26, sec. 2; IRC 4980H(b)(1))
-- 30: "full-time employees during any month shall be reduced by 30 solely for purposes of calculating" (IRC 4980H(c)(2)(D)(i))
+- $3,780: "For calendar year 2027, the adjusted $2,000 amount under § 4980H(c)(1) is $3,780" (Rev. Proc. 2026-22, sec. 2; IRC 4980H(c)(1))
 - $3,340: "the adjusted $2,000 amount under § 4980H(c)(1) is $3,340" (Rev. Proc. 2025-26, sec. 2; IRC 4980H(c)(1))
+- 30: "full-time employees during any month shall be reduced by 30 solely for purposes of calculating" (IRC 4980H(c)(2)(D)(i))
 
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
 | Full-time employees in the month | 1 | 12 | 60 |
 | Full-time employees who received a premium tax credit that month | 1 | 12 | 60 |
+| Calendar year of the month without coverage | 2026 | 2026 | 2027 |
 | **Your result** | | | |
 
 1. Is the description right for an ordinary business? 
@@ -283,15 +299,20 @@ Law we rely on: IRC 5000(a)
 
 ## 14. Lake Belt mitigation fee
 
-Our description: the fee on limerock and sand mined in the Miami-Dade County Lake Belt area and sold, 5 cents a ton. Material used inside the same mine is exempt.
+Our description: the fee on limerock and sand mined in the Miami-Dade County Lake Belt area and sold, 5 cents a ton.
 
 Law we rely on: s. 373.41492(2), Fla. Stat. (2026); Form DR-146
 
 - 5 cents: "and 5 cents per ton beginning on January 1, 2018, and thereafter." (s. 373.41492(2), Fla. Stat. (2026))
 
+The rule does not test these facts. Its result is the tax only if all of them are true:
+
+- My business extracts this limerock or sand within the statutory Miami-Dade Lake Belt boundaries.: "east one-half of sections 24 and 25 and all of sections 35 and 36, Township 53 South, Range 39 East" (s. 373.41492, Fla. Stat.)
+- I excluded material used within the mine where it was extracted.: "used within the mine from which the limerock or sand is extracted" (s. 373.41492, Fla. Stat.)
+
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
-| Tons of limerock and sand sold, in hundredths | 100.00 | 2345.67 | 90000.00 |
+| Tons of limerock and sand sold raw, processed or manufactured, in hundredths | 100.00 | 2345.67 | 90000.00 |
 | **Your result** | | | |
 
 1. Is the description right for an ordinary business? 
@@ -335,6 +356,12 @@ Law we rely on: ss. 210.011 and 210.02, Fla. Stat. (2026)
 - 5 cents: "Upon all cigarettes weighing not more than 3 pounds per thousand, 5 cents on each cigarette." (s. 210.011(1)(a), Fla. Stat. (2026))
 - 10 cents: "Upon all cigarettes weighing more than 3 pounds per thousand and not more than 6 inches long, 10 cents on each cigarette." (s. 210.011(1)(b), Fla. Stat. (2026))
 
+The rule does not test these facts. Its result is the tax only if all of them are true:
+
+- This is a taxable Florida cigarette transaction.: "sale, receipt, purchase, possession, consumption, handling, distribution, and use of cigarettes in this state" (s. 210.02, Fla. Stat.)
+- I excluded authorized manufacturer sample packages taxed by the unit.: "The surcharge and tax on cigarettes in sample packages shall be based on a unit" (s. 210.04(9), Fla. Stat.)
+- I excluded exempt military distributions, qualifying charity distributions to veterans’ hospital patients and other exempt cigarettes.: "to bona fide patients in regularly established government veterans’ hospitals in Florida" (s. 210.04, Fla. Stat.)
+
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
 | Number of packs of this size | 1 | 12 | 60 |
@@ -349,7 +376,7 @@ Law we rely on: ss. 210.011 and 210.02, Fla. Stat. (2026)
 
 ## 17. Storage tank registration fees
 
-Our description: state registration fees for petroleum and chemical storage tanks. Tanks of 110 gallons or less away from homes and farm tanks of 550 gallons or less owe no renewal fee. Bulk product facilities have their own fee and are not covered.
+Our description: state registration fees for petroleum and chemical storage tanks.
 
 Law we rely on: s. 376.303(1)(b)2., Fla. Stat. (2026)
 
@@ -357,6 +384,12 @@ Law we rely on: s. 376.303(1)(b)2., Fla. Stat. (2026)
 - $25: "a tank replacement fee of $25 per tank is due and payable within 30 days after receipt of notification by the department." (s. 376.303(1)(b)2.b., Fla. Stat. (2026))
 - $25: "An annual renewal fee of $25 per tank is due and payable by July 1 of each year" (s. 376.303(1)(b)2.c., Fla. Stat. (2026))
 - $20: "the registrant must pay an additional fee of $20 for each tank with respect to which any payment is delinquent." (s. 376.303(1)(b)2.d., Fla. Stat. (2026))
+
+The rule does not test these facts. Its result is the tax only if all of them are true:
+
+- This is not a bulk product facility.: "not to exceed $1,000 per tank" (s. 376.303, Fla. Stat.)
+- I counted regulated tanks only, using 30 days from department notice for initial and replacement fees and July 1 for renewals.: "for all storage systems regulated under this act" (s. 376.303, Fla. Stat.)
+- I excluded from renewals nonresidential stationary tanks up to 110 gallons and agricultural tanks up to 550 gallons.: "stationary tanks of 110 gallons or less at nonresidential locations and agricultural tanks of 550 gallons or less" (s. 376.303, Fla. Stat.)
 
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
@@ -420,9 +453,13 @@ Law we rely on: s. 551.106(2)(a), Fla. Stat. (2026); ch. 2026-239, s. 36, Laws o
 - 34 percent: "The tax rate on slot machine revenues at each facility shall be 34 percent." (s. 551.106(2)(a), Fla. Stat. (2026))
 - 35 percent: "The tax rate on slot machine revenues at each facility shall be 34 35 percent." (s. 551.106(2)(a), Fla. Stat. (2025); ch. 2026-239, s. 36, Laws of Fla. (35 struck out))
 
+The rule does not test these facts. Its result is the tax only if all of them are true:
+
+- I am a licensed Florida pari-mutuel slot machine operator.: "a pari-mutuel permitholder who holds a license issued by the commission pursuant to this chapter" (s. 551.102, Fla. Stat.)
+
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
-| Slot machine revenue of the facility | $1,250.00 | $87,654.32 | $2,400,000.00 |
+| Cash and property received excluding nonredeemable credits, less cash, cash equivalents, credits and prizes paid to winners | $1,250.00 | $87,654.32 | $2,400,000.00 |
 | When the revenue was earned | From July 1 2026 | From July 1 2026 | Before July 1 2026 |
 | **Your result** | | | |
 

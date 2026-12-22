@@ -86,7 +86,7 @@ inputs. Each record in `research/` states when a tax applies; a tax professional
 
 # The theorems
 
-458 headline theorems with notes, 203 supporting lemmas, 380 shipped rules.
+463 headline theorems with notes, 206 supporting lemmas, 380 shipped rules.
 
 ## The rule language and its two meanings
 
@@ -3576,15 +3576,16 @@ the federal ones in `Federal/Alcohol.lean`. Where the law does not say how to ro
 ### Pollutants: the parts add up to 87 cents a barrel of petroleum and $5.059 a gallon of dry-cleaning fluid
 
 - **Law:** s. 206.9935(1)(b), (2)(b)2., (3)(b)1.c.; s. 206.9941(1), (5): solvents, motor oil and lubricants "are exempt from the taxes imposed by s. 206.9935(1) and (3)"; s. 376.75(1); Form DR-904, Schedules A to E.
-- **Says:** the rates of the six product lines are 87, 7 and 4 cents a barrel and 5.9 cents, 2.5 cents and $5.059 a gallon, and the tax is the nearest cent to quantity times that rate.
+- **Says:** the rates of the seven product lines are 87, 7 and 4 cents a barrel and 5.9 cents, 2.5 cents and $5.059 a gallon, plus a coastal-only category at 2 cents per barrel for qualifying exports and bunkering under s. 206.9941(2), (6), (7). The tax is the nearest cent to quantity times that rate.
 - **Why:** which of the four taxes a product bears is the hard part of the return. Adding the wrong ones is the error this rules out: solvents do not bear the barrel taxes, and dry-cleaning fluid is taxed twice.
 - **Limits:** the rates are those the Department of Revenue lists as in force; they move with the balances of three trust funds.
 
 ```lean
 theorem pollutants_correct (q : Int) :
-    pollutants.items.map Item.value = [870000, 70000, 40000, 59000, 25000, 5059000] ∧
+    pollutants.items.map Item.value = [870000, 70000, 40000, 59000, 25000, 5059000, 20000] ∧
     Nearest (pollutants.rule.run [q, 0]) (q * 870000) 1000000 ∧ Nearest (pollutants.rule.run [q, 1]) (q * 70000) 1000000 ∧ Nearest (pollutants.rule.run [q, 2]) (q * 40000) 1000000 ∧
-    Nearest (pollutants.rule.run [q, 3]) (q * 59000) 1000000 ∧ Nearest (pollutants.rule.run [q, 4]) (q * 25000) 1000000 ∧ Nearest (pollutants.rule.run [q, 5]) (q * 5059000) 1000000
+    Nearest (pollutants.rule.run [q, 3]) (q * 59000) 1000000 ∧ Nearest (pollutants.rule.run [q, 4]) (q * 25000) 1000000 ∧ Nearest (pollutants.rule.run [q, 5]) (q * 5059000) 1000000 ∧
+    pollutants.rule.run [q, 6] = (q * 2 + 50) / 100
 ```
 
 ### Dry-cleaning fluid: exactly five cents for each hundredth of a gallon, and the return's two columns agree with one calculation to a cent
@@ -3871,8 +3872,8 @@ theorem stampDiscount_correct (p : Int) :
 
 ### Other tobacco: 85% of the wholesale price, whether tax and surcharge are rounded together or apart, to a cent
 
-- **Law:** s. 210.30(1): "25 percent of the wholesale sales price"; s. 210.276(1): "60 percent of the wholesale sales price"; s. 210.25: that price includes "the federal excise tax".
-- **Says:** the total is the nearest cent to 85% of the price; tax and surcharge rounded separately differ from it by at most one cent; it never falls as the price rises.
+- **Law:** ss. 210.30(3) and 210.276(3) prohibit repeat charges. Section 210.30(1): "25 percent of the wholesale sales price"; s. 210.276(1): "60 percent of the wholesale sales price"; s. 210.25: that price includes "the federal excise tax".
+- **Says:** on first taxable distribution the total is the nearest cent to 85% of the price; tax and surcharge rounded separately differ from it by at most one cent; it never falls as the price rises.
 - **Why:** the federal tax is part of the base, so a rise of $1 in federal tax raises the Florida bill by 85 cents. Leaving it out of the price is the expensive mistake here.
 
 ```lean
@@ -3883,10 +3884,10 @@ theorem tobaccoProducts_correct (x y : Int) (h : x ≤ y) :
 
 ### Florida drinks tax: gallons times the rate for kind and strength, with each strength limit on the side the statute puts it
 
-- **Law:** s. 564.06(1) to (4): "$2.25", "17.259 percent or more" "$3.00", "$3.50", cider "not more than 7 percent" "$.89"; s. 565.12: "$6.50", and "more than 55.780 percent" "$9.53"; s. 561.50(2): "1 liter being the equivalent of 0.26417 gallons".
+- **Law:** s. 563.05 sets 48 cents per gallon on bulk beer. Section 564.06(1) to (4): "$2.25", "17.259 percent or more" "$3.00", "$3.50", cider "not more than 7 percent" "$.89"; s. 565.12: "$6.50", and "more than 55.780 percent" "$9.53"; s. 561.50(2): "1 liter being the equivalent of 0.26417 gallons".
 - **Says:** the tax is the nearest cent to quantity × rate, in gallons or in litres × 0.26417. 100 gallons of liquor cost $225.00 at 17.258%, $650.00 at 17.259%, still $650.00 at 55.780% and $953.00 at 55.781%. A nine-litre case of 40% liquor costs $15.45 and a case of table wine $5.35.
 - **Why:** three limits, two of them inclusive on opposite sides. The Florida Tax Handbook prints the last one as "55.780% or more", which the statute does not say; the theorem follows the statute.
-- **Limits:** rounding happens once, on the total entered.
+- **Limits:** rounding happens once on taxable volume. Section 565.12(3) excludes qualifying military exchange sales, so those gallons do not enter the calculation.
 
 ```lean
 theorem beverages_correct (q k s : Int) :
@@ -3951,7 +3952,7 @@ theorem gaming_correct (x : Int) (hx : 0 ≤ x) :
 - **Law:** s. 551.106(1)(a): "a nonrefundable license fee of $2 million"; s. 551.118(3): "an annual nonrefundable regulatory fee of $250,000"; s. 849.086(5)(e); s. 551.106(2)(a): the share is found "by dividing the number 1 by the number of facilities".
 - **Says:** the yearly slot fees are $2,250,000, or $250,000 when the licence fee is waived. The shortfall share is the nearest cent to shortfall ÷ facilities and zero when there is no shortfall; all shares together differ from the shortfall by at most half a cent per facility.
 - **Why:** a share is by head and not by revenue, so a small casino pays as much of the surcharge as a large one.
-- **Limits:** the statute also prints "$3 million" in the sentence before, about the first application; the $2 million follows the Florida Tax Handbook. The amount for 2008-2009 is not in the archive and is an input.
+- **Limits:** the statute also prints "$3 million" in the preceding sentence about both initial applications and renewals; the $2 million follows the Florida Tax Handbook. The amount for 2008-2009 is not in the archive and is an input.
 
 ```lean
 theorem gamingFees_correct (b y n : Int) (hn : 0 < n) :
@@ -3972,10 +3973,10 @@ theorem cardroomAdmission_correct (n c : Int) :
 
 ### Vehicle dealers: $2 a vehicle and $27 a plate, exactly
 
-- **Law:** s. 681.117(1): "A $2 fee shall be collected by a motor vehicle dealer"; s. 681.102(14): "a new vehicle ... but does not include vehicles run only upon tracks, off-road vehicles, trucks over 10,000 pounds gross vehicle weight, motorcycles, mopeds, electric bicycles, or the living facilities of recreational vehicles"; s. 212.0601(1): "an annual use tax of $27 for each dealer license plate purchased".
+- **Law:** s. 681.102(4), (10) defines consumers and qualifying lessees. Section 681.117(1): "A $2 fee shall be collected by a motor vehicle dealer"; s. 681.102(14): "a new vehicle ... but does not include vehicles run only upon tracks, off-road vehicles, trucks over 10,000 pounds gross vehicle weight, motorcycles, mopeds, electric bicycles, or the living facilities of recreational vehicles"; s. 212.0601(1): "an annual use tax of $27 for each dealer license plate purchased".
 - **Says:** 500 vehicles cost $1,000 and 10 plates $270; counts of two periods can be added before or after the calculation.
 - **Why:** both are plain counts, so what matters is the unit and that returns for parts of a year add up.
-- **Limits:** which vehicles count is decided by whoever types the number.
+- **Limits:** the counts include only covered consumers and dealer plates purchased under s. 320.08(12). An ordinary six-month lease with repair liability alone does not qualify. A lease-purchase agreement qualifies without the one-year test.
 
 ```lean
 theorem vehicleDealer_correct (n m : Int) :
@@ -4730,7 +4731,18 @@ theorem lbtLate_correct (t m : Int) :
     (4 ≤ m → Nearest (lbtLate.run [t, m]) (t * 25000) 100000 ∧ lbtLate.run [t, m] = lbtNoReceipt.rule.run [t])
 ```
 
-### Transfer fee: 10% of the tax, held between $3 and $25
+### A lower local transfer fee applies within the statutory bounds
+
+- **Law:** s. 205.033(2)–(3), “up to 10 percent” with a $3 minimum and $25 maximum.
+- **Says:** the local charge is bounded below by $3 and above by the greater of $3 and the lesser of $25 and a tenth of the tax rounded to cents.
+- **Why:** applying the maximum automatically would overcharge a transfer where the county sets a smaller fee. The next two theorems cover the maximum.
+
+```lean
+theorem transfer_amount (t fee : Int) :
+    lbtTransfer.run [t, fee] = max 300 (min fee (min 2500 ((t + 5) / 10)))
+```
+
+### Maximum transfer fee: 10% of the tax, held between $3 and $25
 
 - **Law:** s. 205.033(2), (3): "up to 10 percent of the annual business tax, but not less than $3 nor more than $25".
 - **Says:** the fee is the nearest cent to 10% of the tax, raised to $3 or cut to $25. The minimum matters only for a tax below $29.95 and the maximum from $249.95 on. A $20 tax still pays $3, which is 15% of it.
@@ -4739,21 +4751,21 @@ theorem lbtLate_correct (t m : Int) :
 
 ```lean
 theorem transfer_correct (t : Int) :
-    (∃ k, Nearest k (t * 10000) 100000 ∧ lbtTransfer.run [t] = min (max k 300) 2500) ∧ 300 ≤ lbtTransfer.run [t] ∧ (2995 ≤ t → t < 24995 → lbtTransfer.run [t] = (t + 5) / 10) ∧
-    (lbtTransfer.run [t] = 2500 ↔ 24995 ≤ t) ∧ lbtTransfer.run [2000] = 300
+    (∃ k, Nearest k (t * 10000) 100000 ∧ lbtTransfer.run [t, 2500] = min (max k 300) 2500) ∧ 300 ≤ lbtTransfer.run [t, 2500] ∧ (2995 ≤ t → t < 24995 → lbtTransfer.run [t, 2500] = (t + 5) / 10) ∧
+    (lbtTransfer.run [t, 2500] = 2500 ↔ 24995 ≤ t) ∧ lbtTransfer.run [2000, 2500] = 300
 ```
 
-### For county receipts the $3 minimum never applies
+### The maximum county transfer fee clears the $3 floor
 
 - **Law:** s. 205.033(2) against the county schedule.
-- **Says:** for every category, area and size in the schedule, the transfer fee is above the $3 minimum: the smaller of $25 and 10% of the tax.
-- **Why:** connects two rules. It shows that one branch of the transfer fee is dead for the county and exists only for other governments' receipts.
+- **Says:** for every category, area and size in the schedule, the maximum transfer fee is the smaller of $25 and 10% of the tax rounded to cents.
+- **Why:** the county schedule already puts the maximum charge above the floor. A lower local charge can still trigger the floor.
 - **Limits:** relies on the 2012 amounts.
 
 ```lean
 theorem transfer_county (c : Fin 91) (u : Int) (hu : 1 ≤ u) :
-    lbtTransfer.run [receipt.run [(c.val : Int), 0, u]] = min ((receipt.run [(c.val : Int), 0, u] + 5) / 10) 2500 ∧
-    lbtTransfer.run [receipt.run [(c.val : Int), 1, u]] = min ((receipt.run [(c.val : Int), 1, u] + 5) / 10) 2500
+    lbtTransfer.run [receipt.run [(c.val : Int), 0, u], 2500] = min ((receipt.run [(c.val : Int), 0, u] + 5) / 10) 2500 ∧
+    lbtTransfer.run [receipt.run [(c.val : Int), 1, u], 2500] = min ((receipt.run [(c.val : Int), 1, u] + 5) / 10) 2500
 ```
 
 ### Starting business without a receipt costs 25% of the tax
@@ -4824,6 +4836,21 @@ Three points of law decide most of these numbers:
 
 The county code itself is behind a bot challenge and was not read, except where budget ordinances reprint it. Rates come from the statutes, the adopted 2026-27 budget and state rate tables.
 
+### The minimum applies to each transaction before cent rounding
+
+- **Law:** Miami Beach resort tax exemptions, Bal Harbour packet item 4(a), Surfside Code s. 70-110.
+- **Says:** each of the three cities charges zero below 50 cents, then 4% on rent or 2% on food rounded to the nearest cent.
+- **Why:** at 49 cents the old rules charged two cents or one cent. The tests also guard the first taxable price.
+- **Covers:** MiamiBeachResortTaxRooms, MiamiBeachResortTaxFood, BalHarbourResortTaxRooms, BalHarbourResortTaxFood, SurfsideResortTaxRooms, SurfsideResortTaxFood
+
+```lean
+theorem resort_amount (x : Int) :
+    let rooms := if 50 ≤ x then (x * 4000 + 100000 / 2) / 100000 else 0
+    let food := if 50 ≤ x then (x * 2000 + 100000 / 2) / 100000 else 0
+    beachRooms.rule.run [x] = rooms ∧ balRooms.rule.run [x] = rooms ∧ surfRooms.rule.run [x] = rooms ∧
+    beachFood.rule.run [x] = food ∧ balFood.rule.run [x] = food ∧ surfFood.rule.run [x] = food
+```
+
 ### Each county room tax applies exactly where the law puts it
 
 - **Law:** s. 125.0104(3)(b) (no county tourist levy in cities that impose a chapter 67-930 resort tax); Appendix N of the 2026-27 budget: "Geographic area includes Miami-Dade County except Miami Beach, Bal Harbour and Surfside" for the 2% and 1% taxes and "except Bal Harbour and Surfside" for the 3% tax.
@@ -4841,15 +4868,15 @@ theorem room_tax_areas (x : Int) :
 ### All taxes on a room: 13% in most of the county, 14% in Miami Beach, 11% in Bal Harbour and Surfside
 
 - **Law:** 6% state tax (s. 212.03), 1% surtax (s. 212.054), and the local taxes above.
-- **Says:** the sum of the separately rounded taxes is within two cents of 13% of the rent in most of the county, one and a half cents of 14% in Miami Beach and one cent of 11% in Bal Harbour and Surfside.
+- **Says:** the sum of the separately rounded taxes is within two cents of 13% of the rent in most of the county, one and a half cents of 14% in Miami Beach and one cent of 11% in Bal Harbour and Surfside. Below 50 cents the city rates drop out, leaving 10% and 7% respectively.
 - **Why:** these are the rates a hotel quotes. Two of the three differ from the usual 13%.
 - **Limits:** the state tax and surtax are rounded together here, as in the state's rule for one sale.
 
 ```lean
 theorem room_total_rates (x : Int) :
     (100 * roomTaxesAll.run [x, 0] ≤ 13 * x + 200 ∧ 13 * x ≤ 100 * roomTaxesAll.run [x, 0] + 200) ∧
-    (100 * roomTaxesAll.run [x, 1] ≤ 14 * x + 150 ∧ 14 * x ≤ 100 * roomTaxesAll.run [x, 1] + 150) ∧
-    (100 * roomTaxesAll.run [x, 2] ≤ 11 * x + 100 ∧ 11 * x ≤ 100 * roomTaxesAll.run [x, 2] + 100) ∧ roomTaxesAll.run [x, 3] = roomTaxesAll.run [x, 2]
+    (100 * roomTaxesAll.run [x, 1] ≤ (10 * x + (if 50 ≤ x then 4 * x else 0)) + 150 ∧ (10 * x + (if 50 ≤ x then 4 * x else 0)) ≤ 100 * roomTaxesAll.run [x, 1] + 150) ∧
+    (100 * roomTaxesAll.run [x, 2] ≤ (7 * x + (if 50 ≤ x then 4 * x else 0)) + 100 ∧ (7 * x + (if 50 ≤ x then 4 * x else 0)) ≤ 100 * roomTaxesAll.run [x, 2] + 100) ∧ roomTaxesAll.run [x, 3] = roomTaxesAll.run [x, 2]
 ```
 
 ### Finding: three county taxes rounded separately are not one 6% tax. They differ by up to a cent, both ways
@@ -4900,16 +4927,31 @@ theorem salesTaxHere_correct (p s : Int) :
     Nearest (salesTaxHere.run [p, s]) (p * 6000 + (if s = 1 then min p 500000 else p) * 1000) 100000 ∧ salesTaxHere.run [1200000, 1] = 77000
 ```
 
+### Which food sales bear the one percent tax
+
+- **Law:** s. 212.0306(2)(a)1.–3., (d). Annual changes start February 1. New businesses collect for 45 days.
+- **Says:** the annual branch tests last year's revenue. January uses the prior status. Startups collect through day 45 and then use the projection result. Resort cities remain excluded in all periods.
+- **Why:** a formerly exempt restaurant with $500,000 last year owes zero on a $100 January sale, then $1 in February.
+
+```lean
+theorem homeless_period (x r p period : Int) :
+    homelessTax.run [x, r, p, period] =
+      if p = 0 then
+        if period = 0 then (if r ≤ 40000000 then 0 else (x * 1000 + 50000) / 100000)
+        else if period = 1 then 0 else if period = 4 then 0 else (x * 1000 + 50000) / 100000
+      else 0
+```
+
 ### The 1% tax starts one cent above $400,000 of last year's revenue, and only outside the resort-tax cities
 
 - **Law:** s. 212.0306(2)(a)1.: "gross annual revenues of $400,000 or less in the previous calendar year, are exempt"; (2)(d) for the cities.
 - **Says:** at $400,000.00 or less nothing is due; at $400,000.01 the tax is the nearest cent to 1% of the sales; in Miami Beach, Bal Harbour and Surfside it is always zero.
 - **Why:** the threshold is a cliff on revenue, not on taxable sales: crossing it by a cent makes every later sale taxable. "Less than" instead of "or less" would be wrong at the edge.
-- **Limits:** a change of status takes effect on February 1 of the next year; the caller supplies the revenue year that governs the sale.
+- **Limits:** this is the annual branch effective February 1. January and startup periods are covered by homeless_period.
 
 ```lean
 theorem homelessTax_correct (x r : Int) :
-    (r ≤ 40000000 → homelessTax.run [x, r, 0] = 0) ∧ (40000001 ≤ r → Nearest (homelessTax.run [x, r, 0]) (x * 1000) 100000) ∧ (∀ p, p ≠ 0 → homelessTax.run [x, r, p] = 0)
+    (r ≤ 40000000 → homelessTax.run [x, r, 0, 0] = 0) ∧ (40000001 ≤ r → Nearest (homelessTax.run [x, r, 0, 0]) (x * 1000) 100000) ∧ (∀ p, p ≠ 0 → homelessTax.run [x, r, p, 0] = 0)
 ```
 
 ### A new restaurant may stop collecting if its first 45 days brought in $49,315.06 or less
@@ -4931,8 +4973,8 @@ theorem homelessStart_correct (g : Int) :
 - **Limits:** a city may opt in to the 1% tax by ordinance and referendum. None was found for 2026.
 
 ```lean
-theorem food_tax_exclusive (x r p : Int) :
-    (p ≠ 0 → homelessTax.run [x, r, p] = 0 ∧ hotelFoodTax.run [x, p] = 0) ∧ Nearest (hotelFoodTax.run [x, 0]) (x * 2000) 100000
+theorem food_tax_exclusive (x r p period : Int) :
+    (p ≠ 0 → homelessTax.run [x, r, p, period] = 0 ∧ hotelFoodTax.run [x, p] = 0) ∧ Nearest (hotelFoodTax.run [x, 0]) (x * 2000) 100000
 ```
 
 ### County dealer's credit: 3% of the first $1,000 of tax and 1% of the rest, and how far the state rule is from it
@@ -5062,13 +5104,40 @@ theorem utility_rates_legal :
 ### Fuel oil above 40 cents a gallon: the 10% rate never matters, the tax is 4 cents a gallon
 
 - **Law:** s. 166.231(2): "fuel oil shall be taxed at a rate not to exceed 4 cents per gallon".
-- **Says:** the tax is the smaller of the reported percentage of the price and 4 cents a gallon, each to the nearest cent. In the unincorporated area (10%), once the price is at least 40 cents a gallon, it equals the 4-cent amount, the same as in the cities that reported "$.04/gal".
+- **Says:** for non-engine use the tax is the smaller of the reported percentage of the price and 4 cents a gallon, each to the nearest cent. In the unincorporated area (10%), once the price is at least 40 cents a gallon, it equals the 4-cent amount, the same as in the cities that reported "$.04/gal".
 - **Why:** taking the database's "10%" at face value would overcharge fuel oil about tenfold at current prices.
 
 ```lean
 theorem fuelOil_correct (c g : Int) (n : Nat) (h : n < (fuelOilRows.1 :: fuelOilRows.2).length) :
-    (∃ a b, Nearest a (c * ((fuelOilRows.1 :: fuelOilRows.2)[n]).value) 100000 ∧ Nearest b (g * 40000) 1000000 ∧ fuelOilTax.run [c, g, n] = min a b) ∧
-    (40 * g ≤ 100 * c → fuelOilTax.run [c, g, 0] = fuelOilGallons.rule.run [g, 0])
+    (∃ a b, Nearest a (c * ((fuelOilRows.1 :: fuelOilRows.2)[n]).value) 100000 ∧ Nearest b (g * 40000) 1000000 ∧ fuelOilTax.run [c, g, n, 0] = min a b) ∧
+    (40 * g ≤ 100 * c → fuelOilTax.run [c, g, 0, 0] = fuelOilGallons.rule.run [g, 0])
+```
+
+### Engine fuel is exempt before applying the gallon cap
+
+- **Law:** s. 166.231(4)(a), aircraft engine fuel, propellant and internal combustion engine use.
+- **Says:** every engine purchase owes zero. Otherwise the table percentage and four-cent cap apply.
+- **Why:** 100 gallons of kerosene costing $300 for a Miami engine formerly incurred $4.
+
+```lean
+theorem fuelOil_amount (c g s engine : Int) :
+    fuelOilTax.run [c, g, s, engine] =
+      if engine = 1 then 0 else
+        min ((c * pickV s 0 fuelOilRows.1 fuelOilRows.2 + 50000) / 100000) ((g * 40000 + 500000) / 1000000)
+```
+
+### Fuel oil across all 26 percentage locations
+
+- **Law:** Florida municipal public service tax table, November 24, 2026, and s. 166.231(2), (4)(a).
+- **Says:** engine fuel is free, five places charge zero, Surfside charges 5% and all others charge 10%, subject to the gallon ceiling.
+- **Why:** fixes the result without using the implementation’s rate table in the statement.
+
+```lean
+theorem fuelOil_by_place (c g engine : Int) (n : Fin 26) :
+    fuelOilTax.run [c, g, n.val, engine] =
+      if engine = 1 then 0 else
+        let rate : Int := if n.val ∈ [3, 6, 7, 8, 11] then 0 else if n.val = 23 then 5000 else 10000
+        min ((c * rate + 50000) / 100000) ((g * 40000 + 500000) / 1000000)
 ```
 
 ### Every row of the communications tax table adds up, and the rates run from 1.2% to 6.72%
@@ -5138,7 +5207,7 @@ theorem utility_tables :
       [[10000, 8000], [10000, 8000], [10000, 8000], [10000, 8000], [10000, 8000]]
 ```
 
-Supporting lemmas: `touristTax_eval`, `sportsTax_eval`, `conventionTax_eval`, `roomTaxesLocal_eval`, `roomTaxesAll_eval`, `homelessTax_eval`, `dealerCredit_eval`, `fuelOil_eval`.
+Supporting lemmas: `touristTax_eval`, `sportsTax_eval`, `conventionTax_eval`, `resort_edges`, `roomTaxesLocal_eval`, `roomTaxesAll_eval`, `homeless_change`, `homelessTax_eval`, `dealerCredit_eval`, `fuelOil_eval`, `fuelOil_engine_example`.
 
 
 ## Miami-Dade property tax: the adopted millage charts of 2025 and 2026
@@ -5853,13 +5922,13 @@ theorem paycheck_adds_up (w p st bx o d c x y r : Int) (out : Env) (h : paycheck
 ### On every sale exactly the taxes that the law puts there, and never another city's
 
 - **Law:** ss. 212.05, 212.054, 125.0104(3)(b) and (l), 212.0305(4)(b), 212.0306(1) and (2)(d), Fla. Stat.; the resort tax codes of Miami Beach, Bal Harbour and Surfside.
-- **Says:** for each of the 5 kinds of sale, 4 kinds of place, exempt or not, in a hotel or not, with or without alcohol, and for every price and every revenue of last year, the rules that apply are the ones in the table `lawful`, in this order. The table is written from the statutes, next to this theorem.
+- **Says:** for each of the 5 kinds of sale, 4 kinds of place, exempt or not, in a hotel or not, with or without alcohol, and for every price and every revenue and collection period, the rules that apply are the ones in the table `lawful`, in this order. The table is written from the statutes, next to this theorem.
 - **Why:** this choice was made by `switch` statements in Go. Now it is compared with an independent table in all 160 cases, for all amounts.
-- **Limits:** the homeless and domestic violence tax is listed as applying wherever alcohol is served outside hotels; the $400,000 revenue test is inside its rule (`homelessTax_correct`), and the line is left out when the tax is zero.
+- **Limits:** the homeless and domestic violence tax is listed as applying wherever alcohol is served outside hotels; the annual and startup tests are inside its rule (`homeless_period`), and the line is left out when the tax is zero.
 
 ```lean
-theorem sale_has_exactly_the_lawful_taxes (kind : Fin 5) (place : Fin 4) (exempt hotel alcohol : Bool) (price last : Int) :
-    applied [(kind : Nat), price, (place : Nat), bit01 exempt, bit01 hotel, bit01 alcohol, last] salePlan.steps = lawful kind place exempt hotel alcohol
+theorem sale_has_exactly_the_lawful_taxes (kind : Fin 5) (place : Fin 4) (exempt hotel alcohol : Bool) (price last period : Int) :
+    applied [(kind : Nat), price, (place : Nat), bit01 exempt, bit01 hotel, bit01 alcohol, last, period] salePlan.steps = lawful kind place exempt hotel alcohol
 ```
 
 ### The tax on a sale is the sum computed by the independent composite rules
@@ -5869,9 +5938,9 @@ theorem sale_has_exactly_the_lawful_taxes (kind : Fin 5) (place : Fin 4) (exempt
 - **Why:** AllRoomTaxes was proved against the published total rates (13%, 14% and 11%) before plans existed. Agreement ties the list of lines to those totals.
 
 ```lean
-theorem sale_total_is_right (place : Fin 4) (hotel alcohol : Bool) (kind : Fin 5) (price last : Int) (out : Env)
-    (h : salePlan.run [(kind : Nat), price, (place : Nat), 0, bit01 hotel, bit01 alcohol, last] [] = some out) :
-    salePlan.get out "tax" = saleTotal kind place hotel alcohol price last ∧ salePlan.get out "total" = price + salePlan.get out "tax"
+theorem sale_total_is_right (place : Fin 4) (hotel alcohol : Bool) (kind : Fin 5) (price last period : Int) (out : Env)
+    (h : salePlan.run [(kind : Nat), price, (place : Nat), 0, bit01 hotel, bit01 alcohol, last, period] [] = some out) :
+    salePlan.get out "tax" = saleTotal kind place hotel alcohol price last period ∧ salePlan.get out "total" = price + salePlan.get out "tax"
 ```
 
 ### A room or food tax without a place is refused, not guessed
@@ -5881,8 +5950,8 @@ theorem sale_total_is_right (place : Fin 4) (hotel alcohol : Bool) (kind : Fin 5
 - **Why:** an unknown place used to count as "elsewhere in the county", which charges the tourist taxes and leaves out the city's.
 
 ```lean
-theorem place_must_be_stated (kind : Int) (hk : kind = 2 ∨ kind = 3) (price hotel alcohol last : Int) :
-    salePlan.run [kind, price, 4, 0, hotel, alcohol, last] [] = none
+theorem place_must_be_stated (kind : Int) (hk : kind = 2 ∨ kind = 3) (price hotel alcohol last period : Int) :
+    salePlan.run [kind, price, 4, 0, hotel, alcohol, last, period] [] = none
 ```
 
 ### Buying property: which taxes, and what they add up to
@@ -6333,12 +6402,12 @@ Rules built from a family are covered by the family's theorems, which hold for e
 | `TouristDevelopmentTax` | its own theorems |
 | `ProfessionalSportsTax` | its own theorems |
 | `ConventionDevelopmentTax` | its own theorems |
-| `MiamiBeachResortTaxRooms` | family `Flat`, its own theorems |
-| `MiamiBeachResortTaxFood` | family `Flat`, its own theorems |
-| `BalHarbourResortTaxRooms` | family `Flat`, its own theorems |
-| `BalHarbourResortTaxFood` | family `Flat`, its own theorems |
-| `SurfsideResortTaxRooms` | family `Flat`, its own theorems |
-| `SurfsideResortTaxFood` | family `Flat`, its own theorems |
+| `MiamiBeachResortTaxRooms` | its own theorems |
+| `MiamiBeachResortTaxFood` | its own theorems |
+| `BalHarbourResortTaxRooms` | its own theorems |
+| `BalHarbourResortTaxFood` | its own theorems |
+| `SurfsideResortTaxRooms` | its own theorems |
+| `SurfsideResortTaxFood` | its own theorems |
 | `LocalRoomTaxes` | its own theorems |
 | `MiamiDadeSalesTax` | its own theorems |
 | `AllRoomTaxes` | its own theorems |

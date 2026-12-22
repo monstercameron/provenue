@@ -2460,21 +2460,22 @@ func floridaAnnualReportFee(entity, late int64) int64 {
 	return filing + flAnnualReportSupplement + late*flAnnualReportLateCharge
 }
 
-// FloridaPollutantsTax computes the coastal protection, water quality and inland protection taxes on a
-// pollutant produced in or imported into Florida, at the rates in force. Exports are left out of the
-// quantity.
+// FloridaPollutantsTax computes the coastal protection, water quality and inland protection taxes for
+// one product and one combination of taxes. Use coastal only for qualifying first-storage exports and
+// vessel bunkering exempt from both other taxes. Exclude direct producer exports of crude by pipeline,
+// truck or rail without intermediate storage or stops.
 //
 // Law: ss. 206.9935, 206.9941 and 376.75, Fla. Stat. (2026); Form DR-904
 //
 // Arguments:
-//   - quantity: Gallons (solvents and lubricants) or barrels of 42 gallons (everything else) taxed for the first time, in hundredths (in hundredths: 12.5 is 1250)
-//   - product: Kind of pollutant (0 Gasoline or diesel or other petroleum product (barrels), 1 Pesticide or chlorine or a petroleum product exempt from the inland tax (barrels), 2 Ammonia (barrels), 3 Solvent (gallons), 4 Motor oil or other lubricant (gallons), 5 Perchloroethylene for a dry-cleaning facility (gallons))
+//   - quantity: Gallons (solvents and lubricants) or barrels of 42 US gallons at 60°F (everything else) taxed for the first time, in hundredths (in hundredths: 12.5 is 1250)
+//   - product: Kind of pollutant (0 Gasoline or diesel or other petroleum product (barrels), 1 Pesticide or chlorine or inland-exempt petroleum such as grade 5 or 6 residual oil or asphalt oil (barrels), 2 Ammonia (barrels), 3 Solvent (gallons), 4 Motor oil or other lubricant (gallons), 5 Perchloroethylene for a dry-cleaning facility (gallons), 6 Coastal only including taxable crude and qualifying exports or bunkering (barrels))
 func FloridaPollutantsTax(quantity, product int64) (int64, error) {
 	if quantity < 0 || quantity > 100_000_000_000 {
 		return 0, &RangeError{"FloridaPollutantsTax", "quantity", quantity, 0, 100_000_000_000}
 	}
-	if product < 0 || product > 5 {
-		return 0, &RangeError{"FloridaPollutantsTax", "product", product, 0, 5}
+	if product < 0 || product > 6 {
+		return 0, &RangeError{"FloridaPollutantsTax", "product", product, 0, 6}
 	}
 	return floridaPollutantsTax(quantity, product), nil
 }
@@ -2496,7 +2497,11 @@ func floridaPollutantsTax(quantity, product int64) int64 {
 					if product == 4 {
 						unitRate = flPollutantWaterMotorOil
 					} else {
-						unitRate = flPollutantWaterSolvent + flPerchloroethyleneRate
+						if product == 5 {
+							unitRate = flPollutantWaterSolvent + flPerchloroethyleneRate
+						} else {
+							unitRate = flPollutantCoastal
+						}
 					}
 				}
 			}
@@ -2512,7 +2517,7 @@ func floridaPollutantsTax(quantity, product int64) int64 {
 // Law: s. 206.9935(2), Fla. Stat. (2026)
 //
 // Arguments:
-//   - quantity: Gallons or barrels taxed for the first time, in hundredths (in hundredths: 12.5 is 1250)
+//   - quantity: Gallons or barrels of 42 US gallons at 60°F taxed for the first time, in hundredths (in hundredths: 12.5 is 1250)
 //   - product: Kind of pollutant (0 Solvent (gallons), 1 Motor oil or other lubricant (gallons), 2 Petroleum product or pesticide or chlorine (barrels), 3 Ammonia (barrels))
 //   - level: Level in force (0 Higher rates (in force in 2026), 1 Lower rates, 2 Tax discontinued)
 func FloridaWaterQualityTax(quantity, product, level int64) (int64, error) {
@@ -2577,7 +2582,7 @@ func floridaWaterQualityTax(quantity, product, level int64) int64 {
 // Law: s. 206.9935(3)(b), Fla. Stat. (2026)
 //
 // Arguments:
-//   - barrels: Barrels of 42 gallons taxed for the first time, in hundredths (in hundredths: 12.5 is 1250)
+//   - barrels: Barrels of 42 US gallons at 60°F taxed for the first time, in hundredths (in hundredths: 12.5 is 1250)
 //   - fundBalance: Unobligated balance of the Inland Protection Trust Fund (cents)
 //   - discontinued: Was the tax discontinued because the fund had passed $150 million (0 No, 1 Yes)
 func FloridaInlandProtectionTax(barrels, fundBalance, discontinued int64) (int64, error) {
@@ -2639,14 +2644,13 @@ func floridaPerchloroethyleneTax(gallons int64) int64 {
 }
 
 // FloridaOilTax computes the monthly tax on oil taken from Florida wells, as a percentage of its gross
-// value at the well. A small well yields less than 100 barrels on the days it produces. Escaped oil
-// that was recovered bears its rate in addition.
+// value at the well.
 //
 // Law: ss. 211.02(1)(a), (c) and 211.04, Fla. Stat. (2026); Form DR-145, Schedules I, II and IV
 //
 // Arguments:
 //   - grossValue: Taxable barrels times the price per barrel at the well (cents)
-//   - oil: Kind of oil (0 Ordinary oil, 1 Small well oil (under 100 barrels a day), 2 Escaped oil: additional tax)
+//   - oil: Kind of oil (0 Ordinary oil, 1 Small well oil (under 100 barrels per producing day this month), 2 Recovered escaped oil with actual source undisclosed on the monthly report (additional tax))
 func FloridaOilTax(grossValue, oil int64) (int64, error) {
 	if grossValue < 0 || grossValue > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaOilTax", "grossValue", grossValue, 0, 1_000_000_000_000}
@@ -2671,9 +2675,8 @@ func floridaOilTax(grossValue, oil int64) int64 {
 	return halfUp(grossValue*unitRate, rateScale)
 }
 
-// FloridaTieredOilTax computes the monthly tax on the extra barrels won by tertiary recovery, and on
-// oil from wells begun after July 1, 2012 in fields found before 1981: 1% of the first $60 of the
-// price of a barrel, 7% of the part above $60 and below $80 (at most $19.99) and 9% of the rest.
+// FloridaTieredOilTax computes the monthly tax on qualifying recovery oil at 1% of the first $60 of
+// the price of a barrel, 7% of the part above $60 and below $80 (at most $19.99) and 9% of the rest.
 //
 // Law: s. 211.02(1)(b), Fla. Stat. (2026); Rule 12B-7.004(1)(c), F.A.C.; Form DR-145, Schedule III
 //
@@ -2700,7 +2703,7 @@ func floridaTieredOilTax(barrels, price int64) int64 {
 // Law: s. 211.025, Fla. Stat. (2026); TIPs 25B07-02 and 26B07-02
 //
 // Arguments:
-//   - mcf: Taxable gas in thousands of cubic feet, in hundredths (in hundredths: 12.5 is 1250)
+//   - mcf: Taxable gas in thousands of cubic feet at 60°F and 14.65 pounds per square inch absolute, in hundredths (in hundredths: 12.5 is 1250)
 //   - period: When the product was taken from the ground (0 July 2026 to June 2027, 1 July 2025 to June 2026)
 func FloridaGasProductionTax(mcf, period int64) (int64, error) {
 	if mcf < 0 || mcf > 100_000_000_000 {
@@ -2751,14 +2754,12 @@ func floridaSulfurProductionTax(tons, period int64) int64 {
 }
 
 // FloridaSolidMineralsTax computes the yearly tax on limestone, sand, clay and other solid minerals
-// taken for commercial use, 8% of their value where they leave the ground. Leave out sales to Florida
-// governments, minerals on which sales tax is paid, material used to improve an approved reclamation
-// site, and material spread on farm land.
+// taken for commercial use, 8% of their value where they leave the ground.
 //
 // Law: ss. 211.31(1) and 211.3108, Fla. Stat. (2026); Form DR-142, Schedule III
 //
 // Arguments:
-//   - value: Taxable value at the point of severance (cents)
+//   - value: Sales price or true market price at the point of severance, before further processing (cents)
 func FloridaSolidMineralsTax(value int64) (int64, error) {
 	if value < 0 || value > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaSolidMineralsTax", "value", value, 0, 1_000_000_000_000}
@@ -2776,7 +2777,7 @@ func floridaSolidMineralsTax(value int64) int64 {
 // Law: ss. 211.3103 and 211.3106, Fla. Stat. (2026); TIP 26B07-01
 //
 // Arguments:
-//   - tons: Bone-dry tons produced in the year, in hundredths (in hundredths: 12.5 is 1250)
+//   - tons: Bone-dry 2,000-pound tons at the wet rock bin for phosphate or dredge discharge pump for heavy minerals, in hundredths (in hundredths: 12.5 is 1250)
 //   - mineral: Mineral (0 Phosphate rock, 1 Heavy minerals)
 func FloridaMineralTonnageTax(tons, mineral int64) (int64, error) {
 	if tons < 0 || tons > 100_000_000_000 {
@@ -2799,12 +2800,12 @@ func floridaMineralTonnageTax(tons, mineral int64) int64 {
 }
 
 // MiamiDadeLakeBeltFee computes the fee on limerock and sand mined in the Miami-Dade County Lake Belt
-// area and sold, 5 cents a ton. Material used inside the same mine is exempt.
+// area and sold, 5 cents a ton.
 //
 // Law: s. 373.41492(2), Fla. Stat. (2026); Form DR-146
 //
 // Arguments:
-//   - tons: Tons of limerock and sand sold, in hundredths (in hundredths: 12.5 is 1250)
+//   - tons: Tons of limerock and sand sold raw, processed or manufactured, in hundredths (in hundredths: 12.5 is 1250)
 func MiamiDadeLakeBeltFee(tons int64) (int64, error) {
 	if tons < 0 || tons > 100_000_000_000 {
 		return 0, &RangeError{"MiamiDadeLakeBeltFee", "tons", tons, 0, 100_000_000_000}
@@ -3018,12 +3019,12 @@ func floridaCitrusAssessmentByWeight(pounds, fruit, use int64) int64 {
 }
 
 // FloridaInsurancePremiumTax computes the yearly tax an insurer pays on premiums for Florida persons
-// and property, before credits. Leave out reinsurance accepted and returned premiums.
+// and property, before credits.
 //
 // Law: s. 624.509(1), Fla. Stat. (2026); Form DR-908, Schedules I and II
 //
 // Arguments:
-//   - premiums: Taxable premiums received in the calendar year (cents)
+//   - premiums: Annual premiums including policy and membership fees and subscriber deposits, less returns and accepted reinsurance. For bail use direct written premiums. Exclude eligible agent retentions on bail and title policies. (cents)
 //   - line: Kind of premium (0 Life or health or property or casualty or other insurance, 1 Annuities, 2 Bail bonds, 3 Self-insurance fund or assessable mutual insurer)
 func FloridaInsurancePremiumTax(premiums, line int64) (int64, error) {
 	if premiums < 0 || premiums > 1_000_000_000_000 {
@@ -3063,7 +3064,7 @@ func floridaInsurancePremiumTax(premiums, line int64) int64 {
 //   - salaries: Eligible Florida salaries (cents)
 //   - premiumTax: Premium tax before credits (cents)
 //   - cityTaxes: City and fire district premium taxes paid (cents)
-//   - incomeTax: Florida corporate income tax paid (cents)
+//   - incomeTax: Florida corporate income tax paid this year, counting estimates on the earlier of annual filing or its due date (cents)
 func FloridaInsurerSalaryCredit(salaries, premiumTax, cityTaxes, incomeTax int64) (int64, error) {
 	if salaries < 0 || salaries > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaInsurerSalaryCredit", "salaries", salaries, 0, 1_000_000_000_000}
@@ -3093,9 +3094,9 @@ func floridaInsurerSalaryCredit(salaries, premiumTax, cityTaxes, incomeTax int64
 //
 // Arguments:
 //   - premiumTax: Premium tax before credits (cents)
-//   - compAssessments: Workers' compensation administration assessments allowed as a deduction (cents)
+//   - compAssessments: Workers' compensation assessment credit from DR-908 Schedule III line 1, limited to the lesser of the two amounts on the assessment schedule (cents)
 //   - cityTaxes: City and fire district premium taxes paid (cents)
-//   - incomeTax: Florida corporate income tax paid (cents)
+//   - incomeTax: Florida corporate income tax paid this year, counting estimates on the earlier of annual filing or its due date (cents)
 //   - salaryCredit: Salary credit (cents)
 func FloridaPremiumTaxAfterCredits(premiumTax, compAssessments, cityTaxes, incomeTax, salaryCredit int64) (int64, error) {
 	if premiumTax < 0 || premiumTax > 1_000_000_000_000 {
@@ -3197,7 +3198,7 @@ func floridaFirePremiumPart(premiums, line int64) int64 {
 // Law: s. 624.515(1), Fla. Stat. (2026)
 //
 // Arguments:
-//   - firePremiums: Fire part of the premiums, all lines together (cents)
+//   - firePremiums: Fire shares from DR-908 Schedule X by line after section 624.509(1) deductions, added together (cents)
 func FloridaFireMarshalAssessment(firePremiums int64) (int64, error) {
 	if firePremiums < 0 || firePremiums > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaFireMarshalAssessment", "firePremiums", firePremiums, 0, 1_000_000_000_000}
@@ -3421,10 +3422,10 @@ func floridaCigaretteStampDiscount(packs int64) int64 {
 // snuff, chewing, pipe and loose tobacco. Cigarettes and cigars are not included. The wholesale price
 // contains the federal tax.
 //
-// Law: ss. 210.276 and 210.30, Fla. Stat. (2026)
+// Law: ss. 210.25, 210.276 and 210.30, Fla. Stat. (2026)
 //
 // Arguments:
-//   - wholesalePrice: Wholesale sales price, before any discount and including federal excise tax (cents)
+//   - wholesalePrice: Wholesale price first subject to both levies, before discounts and including federal excise tax (cents)
 func FloridaTobaccoProductsTax(wholesalePrice int64) (int64, error) {
 	if wholesalePrice < 0 || wholesalePrice > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaTobaccoProductsTax", "wholesalePrice", wholesalePrice, 0, 1_000_000_000_000}
@@ -3443,7 +3444,7 @@ func floridaTobaccoProductsTax(wholesalePrice int64) int64 {
 // Law: ss. 561.50(2), 563.05, 564.06 and 565.12, Fla. Stat. (2026)
 //
 // Arguments:
-//   - quantity: Gallons or litres sold, in hundredths (in hundredths: 12.5 is 1250)
+//   - quantity: Taxable gallons or litres sold including in-state losses, theft and unexplained shortages, in hundredths (in hundredths: 12.5 is 1250)
 //   - measure: Unit of the quantity (0 Gallons, 1 Litres)
 //   - kind: Kind of drink (0 Wine or wine cooler, 1 Natural sparkling wine, 2 Apple or pear cider, 3 Liquor or other drink that is not wine or beer, 4 Beer in bulk or kegs or barrels)
 //   - strength: Alcohol by volume, per 100,000 (40% is 40000) (per 100,000: 1% is 1000)
@@ -3558,7 +3559,7 @@ func floridaBeerMetricContainerTax(containers, millilitres int64) int64 {
 }
 
 // FloridaDistributorAllowance computes the part of the tax a distributor keeps for keeping records and
-// paying on time. A late payment loses it.
+// paying on time. The allowance is calculated on the eligible tax only.
 //
 // Law: ss. 210.55(7), 563.07, 564.06(7) and 565.13, Fla. Stat. (2026)
 //
@@ -3594,8 +3595,7 @@ func floridaDistributorAllowance(taxDue, product int64) int64 {
 }
 
 // FloridaBreakageDeduction computes the flat deduction from a distributor's monthly drinks tax for
-// breakage, spoilage, evaporation and expiry. A beer distributor may choose the actual loss instead,
-// for a calendar year at a time.
+// breakage, spoilage, evaporation and expiry.
 //
 // Law: s. 561.1215, Fla. Stat. (2026)
 //
@@ -3632,7 +3632,7 @@ func floridaBreakageDeduction(grossTax, product int64) int64 {
 // Law: s. 551.106(2)(a), Fla. Stat. (2026); ch. 2026-239, s. 36, Laws of Fla.
 //
 // Arguments:
-//   - revenue: Slot machine revenue of the facility (cents)
+//   - revenue: Cash and property received excluding nonredeemable credits, less cash, cash equivalents, credits and prizes paid to winners (cents)
 //   - period: When the revenue was earned (0 From July 1 2026, 1 Before July 1 2026)
 func FloridaSlotMachineTax(revenue, period int64) (int64, error) {
 	if revenue < 0 || revenue > 1_000_000_000_000 {
@@ -3654,9 +3654,8 @@ func floridaSlotMachineTax(revenue, period int64) int64 {
 	return halfUp(revenue*unitRate, rateScale)
 }
 
-// FloridaSlotMachineYearlyFees computes the $2 million yearly licence fee of a slot machine facility
-// and the $250,000 fee for the compulsive gambling programme. Thoroughbred permitholders in
-// compliance, and some others from July 2026, are free of the licence fee.
+// FloridaSlotMachineYearlyFees computes the annual slot licence renewal fee plus the $250,000
+// compulsive gambling programme fee.
 //
 // Law: ss. 551.106(1)(a) and 551.118(3), Fla. Stat. (2026)
 //
@@ -3687,7 +3686,7 @@ func floridaSlotMachineYearlyFees(exempt int64) int64 {
 //
 // Arguments:
 //   - baseTax: Tax all licensees paid for state fiscal year 2008-2009 (cents)
-//   - yearTax: Tax all licensees paid for the fiscal year (cents)
+//   - yearTax: Tax all Broward and Miami-Dade licensees paid for the fiscal year (cents)
 //   - facilities: Facilities licensed to operate slot machines in the year (whole number)
 func FloridaSlotShortfallShare(baseTax, yearTax, facilities int64) (int64, error) {
 	if baseTax < 0 || baseTax > 1_000_000_000_000 {
@@ -3712,7 +3711,7 @@ func floridaSlotShortfallShare(baseTax, yearTax, facilities int64) int64 {
 // Law: s. 849.086(13)(a), Fla. Stat. (2026); ch. 2026-239, s. 40, Laws of Fla.
 //
 // Arguments:
-//   - receipts: Gross receipts of the cardroom for the month (cents)
+//   - receipts: Monthly receipts for participation in authorized games only (cents)
 //   - period: When the revenue was earned (0 From July 1 2026, 1 Before July 1 2026)
 func FloridaCardroomTax(receipts, period int64) (int64, error) {
 	if receipts < 0 || receipts > 1_000_000_000_000 {
@@ -3741,7 +3740,7 @@ func floridaCardroomTax(receipts, period int64) int64 {
 // Law: s. 849.086(13)(b), Fla. Stat. (2026)
 //
 // Arguments:
-//   - people: People admitted, with guests on free passes (whole number)
+//   - people: People admitted including free guests but excluding authorized tax-free passes for staff, working press and qualifying officials (whole number)
 //   - charge: Regular admission charge for the cardroom (cents)
 func FloridaCardroomAdmissionTax(people, charge int64) (int64, error) {
 	if people < 0 || people > 100_000_000 {
@@ -3781,14 +3780,12 @@ func floridaCardroomTableFee(tables int64) int64 {
 }
 
 // FloridaVehicleWarrantyFee computes the $2 fee a dealer or leasing company collects from the consumer
-// on each new motor vehicle sold or leased. Demonstrators and leased vehicles count if a
-// manufacturer's warranty came with the sale or the customer pays for repairs. Used vehicles, trucks
-// over 10,000 pounds, motorcycles, mopeds, off-road vehicles and electric bicycles do not count.
+// on each new motor vehicle sold or leased.
 //
-// Law: s. 681.102(14), 681.117(1), Fla. Stat. (2026)
+// Law: s. 681.102(4), (10), (14), 681.117(1), Fla. Stat. (2026)
 //
 // Arguments:
-//   - vehicles: New cars, light trucks and motor homes sold or leased to consumers (whole number)
+//   - vehicles: Covered new vehicles sold or leased to qualifying consumers, excluding trucks over 10,000 pounds gross vehicle weight (whole number)
 func FloridaVehicleWarrantyFee(vehicles int64) (int64, error) {
 	if vehicles < 0 || vehicles > 1_000_000_000 {
 		return 0, &RangeError{"FloridaVehicleWarrantyFee", "vehicles", vehicles, 0, 1_000_000_000}
@@ -3806,7 +3803,7 @@ func floridaVehicleWarrantyFee(vehicles int64) int64 {
 // Law: s. 212.0601(1), Fla. Stat. (2026)
 //
 // Arguments:
-//   - plates: Dealer licence plates bought in the year (whole number)
+//   - plates: Dealer licence plates purchased under section 320.08(12), excluding repeat uses (whole number)
 func FloridaDealerPlateTax(plates int64) (int64, error) {
 	if plates < 0 || plates > 1_000_000_000 {
 		return 0, &RangeError{"FloridaDealerPlateTax", "plates", plates, 0, 1_000_000_000}
@@ -3921,8 +3918,6 @@ func floridaCommunicationsAllowance(taxDue, method int64) int64 {
 }
 
 // FloridaStorageTankFee computes state registration fees for petroleum and chemical storage tanks.
-// Tanks of 110 gallons or less away from homes and farm tanks of 550 gallons or less owe no renewal
-// fee. Bulk product facilities have their own fee and are not covered.
 //
 // Law: s. 376.303(1)(b)2., Fla. Stat. (2026)
 //

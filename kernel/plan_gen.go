@@ -122,6 +122,7 @@ type SalePlan struct {
 	InHotel         int64 // Is the food sold in a hotel or motel?: 0 No, 1 Yes
 	ServesAlcohol   int64 // Is the seller licensed to serve alcohol on the premises?: 0 No, 1 Yes
 	RevenueLastYear int64 // Gross revenue of the establishment in the previous calendar year
+	FoodPeriod      int64 // Which collection period applies to this sale? Annual changes take effect February 1. Skip the first review if open fewer than 45 days at year-end.: 0 Annual test in force from February 1, 1 January with prior exemption, 2 January with prior collection, 3 First 45 days of business, 4 After day 45 and exempt under the projection, 5 After day 45 and continuing collection
 }
 
 // SaleAnswer holds the named results of SalePlan.
@@ -141,6 +142,7 @@ func (p SalePlan) Run() (*SaleAnswer, error) {
 	inHotel := p.InHotel
 	servesAlcohol := p.ServesAlcohol
 	revenueLastYear := p.RevenueLastYear
+	foodPeriod := p.FoodPeriod
 	if kind < 0 || kind > 4 {
 		return nil, &RangeError{"Sale", "kind", kind, 0, 4}
 	}
@@ -161,6 +163,9 @@ func (p SalePlan) Run() (*SaleAnswer, error) {
 	}
 	if revenueLastYear < 0 || revenueLastYear > 1_000_000_000_000 {
 		return nil, &RangeError{"Sale", "revenueLastYear", revenueLastYear, 0, 1_000_000_000_000}
+	}
+	if foodPeriod < 0 || foodPeriod > 5 {
+		return nil, &RangeError{"Sale", "foodPeriod", foodPeriod, 0, 5}
 	}
 	a := Answer{plan: saleSteps}
 	var zone int64
@@ -226,8 +231,8 @@ func (p SalePlan) Run() (*SaleAnswer, error) {
 	}
 	var foodHomeless int64
 	if exempt == 0 && kind == 3 && zone == 0 && inHotel == 0 && servesAlcohol == 1 {
-		foodHomeless = homelessDomesticViolenceTax(price, revenueLastYear, zone)
-		a.tax(12, foodHomeless, price, price, revenueLastYear, zone)
+		foodHomeless = homelessDomesticViolenceTax(price, revenueLastYear, zone, foodPeriod)
+		a.tax(12, foodHomeless, price, price, revenueLastYear, zone, foodPeriod)
 	}
 	var foodMiamiBeach int64
 	if exempt == 0 && kind == 3 && zone == 1 {
@@ -250,7 +255,7 @@ func (p SalePlan) Run() (*SaleAnswer, error) {
 		return nil, &RangeError{"Sale", "total", total, 0, 1_000_000_000_000}
 	}
 	var cash int64 = floridaCashTotal(total)
-	a.Values = []int64{kind, price, place, exempt, inHotel, servesAlcohol, revenueLastYear, zone, oneItem, salesStateTax, salesCountyTax, boatTax, roomTourist, roomSports, roomConvention, roomMiamiBeach, roomBalHarbour, roomSurfside, foodHotel, foodHomeless, foodMiamiBeach, foodBalHarbour, foodSurfside, tax, total, cash}
+	a.Values = []int64{kind, price, place, exempt, inHotel, servesAlcohol, revenueLastYear, foodPeriod, zone, oneItem, salesStateTax, salesCountyTax, boatTax, roomTourist, roomSports, roomConvention, roomMiamiBeach, roomBalHarbour, roomSurfside, foodHotel, foodHomeless, foodMiamiBeach, foodBalHarbour, foodSurfside, tax, total, cash}
 	return &SaleAnswer{a, tax, total, cash}, nil
 }
 
@@ -267,7 +272,7 @@ var saleSteps = []planStep{
 	{ID: "roomBalHarbour", Shown: "tax", Label: "Bal Harbour resort tax on rooms", Government: "miami-dade", PaidBy: "customer", Form: "City resort tax return", Due: "The 20th of the month after the sale", Period: "sale", Rule: "BalHarbourResortTaxRooms", Settles: "sale", PeriodLaw: "ss. 125.0104(3)(f), 212.0305(3)(c), Fla. Stat. (2026)"},
 	{ID: "roomSurfside", Shown: "tax", Label: "Surfside resort tax on rooms", Government: "miami-dade", PaidBy: "customer", Form: "City resort tax return", Due: "The 30th of the month after the sale", Period: "sale", Rule: "SurfsideResortTaxRooms", Settles: "sale", PeriodLaw: "ss. 125.0104(3)(f), 212.0305(3)(c), Fla. Stat. (2026)"},
 	{ID: "foodHotel", Shown: "tax", Label: "Hotel food and drink tax", Government: "miami-dade", PaidBy: "customer", Form: "County tourist and convention development tax return", Due: "The 20th of the month after the sale", Period: "sale", Rule: "HotelFoodBeverageTax", Settles: "sale", PeriodLaw: "s. 212.05, Fla. Stat. (2026)"},
-	{ID: "foodHomeless", Shown: "taxIfDue", Label: "Homeless and domestic violence tax", Government: "miami-dade", PaidBy: "customer", Form: "County tourist and convention development tax return", Due: "The 20th of the month after the sale", Note: "Due because the place serves alcohol and had more than $400,000 in revenue last year.", Period: "sale", Rule: "HomelessDomesticViolenceTax", Settles: "sale", PeriodLaw: "s. 212.05, Fla. Stat. (2026)"},
+	{ID: "foodHomeless", Shown: "taxIfDue", Label: "Homeless and domestic violence tax", Government: "miami-dade", PaidBy: "customer", Form: "County tourist and convention development tax return", Due: "The 20th of the month after the sale", Note: "The establishment serves alcohol and must collect for this period.", Period: "sale", Rule: "HomelessDomesticViolenceTax", Settles: "sale", PeriodLaw: "s. 212.05, Fla. Stat. (2026)"},
 	{ID: "foodMiamiBeach", Shown: "tax", Label: "Miami Beach resort tax on food and drink", Government: "miami-dade", PaidBy: "customer", Form: "City resort tax return", Due: "The 20th of the month after the sale", Period: "sale", Rule: "MiamiBeachResortTaxFood", Settles: "sale", PeriodLaw: "s. 212.05, Fla. Stat. (2026)"},
 	{ID: "foodBalHarbour", Shown: "tax", Label: "Bal Harbour resort tax on food and drink", Government: "miami-dade", PaidBy: "customer", Form: "City resort tax return", Due: "The 20th of the month after the sale", Period: "sale", Rule: "BalHarbourResortTaxFood", Settles: "sale", PeriodLaw: "s. 212.05, Fla. Stat. (2026)"},
 	{ID: "foodSurfside", Shown: "tax", Label: "Surfside resort tax on food and drink", Government: "miami-dade", PaidBy: "customer", Form: "City resort tax return", Due: "The 30th of the month after the sale", Period: "sale", Rule: "SurfsideResortTaxFood", Settles: "sale", PeriodLaw: "s. 212.05, Fla. Stat. (2026)"},
@@ -1211,41 +1216,46 @@ func (p BusinessYearPlan) Run() (*BusinessYearAnswer, error) {
 		foodCountyTax = miamiDadeSalesTaxCountyPart(foodSales, 0)
 		a.tax(26, foodCountyTax, foodSales, foodSales, 0)
 	}
+	var foodPeriod int64
+	if foodSales != 0 && zoneFood == 0 && inHotel == 0 && servesAlcohol == 1 {
+		foodPeriod = 0
+		a.assume(27)
+	}
 	var foodHotel int64
 	if foodSales != 0 && zoneFood == 0 && inHotel == 1 {
 		foodHotel = hotelFoodBeverageTax(foodSales, zoneFood)
-		a.tax(27, foodHotel, foodSales, foodSales, zoneFood)
+		a.tax(28, foodHotel, foodSales, foodSales, zoneFood)
 	}
 	var foodHomeless int64
 	if foodSales != 0 && zoneFood == 0 && inHotel == 0 && servesAlcohol == 1 {
-		foodHomeless = homelessDomesticViolenceTax(foodSales, revenueLastYear, zoneFood)
-		a.tax(28, foodHomeless, foodSales, foodSales, revenueLastYear, zoneFood)
+		foodHomeless = homelessDomesticViolenceTax(foodSales, revenueLastYear, zoneFood, 0)
+		a.tax(29, foodHomeless, foodSales, foodSales, revenueLastYear, zoneFood, 0)
 	}
 	var foodMiamiBeach int64
 	if foodSales != 0 && zoneFood == 1 {
 		foodMiamiBeach = miamiBeachResortTaxFood(foodSales)
-		a.tax(29, foodMiamiBeach, foodSales, foodSales)
+		a.tax(30, foodMiamiBeach, foodSales, foodSales)
 	}
 	var foodBalHarbour int64
 	if foodSales != 0 && zoneFood == 2 {
 		foodBalHarbour = balHarbourResortTaxFood(foodSales)
-		a.tax(30, foodBalHarbour, foodSales, foodSales)
+		a.tax(31, foodBalHarbour, foodSales, foodSales)
 	}
 	var foodSurfside int64
 	if foodSales != 0 && zoneFood == 3 {
 		foodSurfside = surfsideResortTaxFood(foodSales)
-		a.tax(31, foodSurfside, foodSales, foodSales)
+		a.tax(32, foodSurfside, foodSales, foodSales)
 	}
 	var allSales int64 = taxableGoods + roomSales + foodSales
 	var salesOnTotal int64
 	if allSales != 0 {
 		salesOnTotal = 0
-		a.assume(33)
+		a.assume(34)
 	}
 	var noAllowance int64
 	if allSales != 0 {
 		noAllowance = 0
-		a.assume(34)
+		a.assume(35)
 	}
 	var owned int64 = realProperty + equipment
 	var row int64
@@ -1258,81 +1268,81 @@ func (p BusinessYearPlan) Run() (*BusinessYearAnswer, error) {
 	var landSchools int64
 	if realProperty != 0 {
 		landSchools = propertyTaxSchools2026(realProperty)
-		a.tax(37, landSchools, realProperty, realProperty)
+		a.tax(38, landSchools, realProperty, realProperty)
 	}
 	var landCounty int64
 	if realProperty != 0 {
 		landCounty = propertyTaxCounty2026(realProperty, row)
-		a.tax(38, landCounty, realProperty, realProperty, row)
+		a.tax(39, landCounty, realProperty, realProperty, row)
 	}
 	var landCity int64
 	if realProperty != 0 {
 		landCity = propertyTaxCity2026(realProperty, row)
-		a.tax(39, landCity, realProperty, realProperty, row)
+		a.tax(40, landCity, realProperty, realProperty, row)
 	}
 	var landRegional int64
 	if realProperty != 0 {
 		landRegional = propertyTaxRegional2026(realProperty)
-		a.tax(40, landRegional, realProperty, realProperty)
+		a.tax(41, landRegional, realProperty, realProperty)
 	}
 	var taxedEquipment int64 = floridaTangibleTaxableValue(equipment)
 	var equipmentSchools int64
 	if taxedEquipment != 0 {
 		equipmentSchools = propertyTaxSchools2026(taxedEquipment)
-		a.tax(42, equipmentSchools, taxedEquipment, taxedEquipment)
+		a.tax(43, equipmentSchools, taxedEquipment, taxedEquipment)
 	}
 	var equipmentCounty int64
 	if taxedEquipment != 0 {
 		equipmentCounty = propertyTaxCounty2026(taxedEquipment, row)
-		a.tax(43, equipmentCounty, taxedEquipment, taxedEquipment, row)
+		a.tax(44, equipmentCounty, taxedEquipment, taxedEquipment, row)
 	}
 	var equipmentCity int64
 	if taxedEquipment != 0 {
 		equipmentCity = propertyTaxCity2026(taxedEquipment, row)
-		a.tax(44, equipmentCity, taxedEquipment, taxedEquipment, row)
+		a.tax(45, equipmentCity, taxedEquipment, taxedEquipment, row)
 	}
 	var equipmentRegional int64
 	if taxedEquipment != 0 {
 		equipmentRegional = propertyTaxRegional2026(taxedEquipment)
-		a.tax(45, equipmentRegional, taxedEquipment, taxedEquipment)
+		a.tax(46, equipmentRegional, taxedEquipment, taxedEquipment)
 	}
 	var smallEquipment int64
 	if equipment != 0 && taxedEquipment == 0 {
 		smallEquipment = 0
-		a.assume(46)
+		a.assume(47)
 	}
 	var noDiscount int64
 	if owned != 0 {
 		noDiscount = 0
-		a.assume(47)
+		a.assume(48)
 	}
 	var propertyTax int64 = landSchools + landCounty + landCity + landRegional + equipmentSchools + equipmentCounty + equipmentCity + equipmentRegional
 	var incomeRevenue int64 = revenue
-	a.income(49, incomeRevenue)
+	a.income(50, incomeRevenue)
 	var lessExpenses int64 = 0 - expenses
-	a.income(50, lessExpenses)
+	a.income(51, lessExpenses)
 	var lessWages int64
 	if totalWages != 0 {
 		lessWages = 0 - totalWages
-		a.income(51, lessWages)
+		a.income(52, lessWages)
 	}
 	var lessEmployerTax int64
 	if totalWages != 0 {
 		lessEmployerTax = 0 - employerTax
-		a.income(52, lessEmployerTax)
+		a.income(53, lessEmployerTax)
 	}
 	var lessPropertyTax int64
 	if propertyTax != 0 {
 		lessPropertyTax = 0 - propertyTax
-		a.income(53, lessPropertyTax)
+		a.income(54, lessPropertyTax)
 	}
 	var profit int64 = revenue - expenses - totalWages - employerTax - propertyTax
 	if profit < -1_000_000_000_000 || profit > 1_000_000_000_000 {
 		return nil, &RangeError{"BusinessYear", "profit", profit, -1_000_000_000_000, 1_000_000_000_000}
 	}
-	a.income(54, profit)
+	a.income(55, profit)
 	var deductible int64 = 0
-	a.assume(55)
+	a.assume(56)
 	var fraction int64
 	if entity == 2 {
 		fraction = floridaApportionmentFraction(salesFl, salesAll, propertyFl, propertyAll, payrollFl, payrollAll)
@@ -1340,42 +1350,42 @@ func (p BusinessYearPlan) Run() (*BusinessYearAnswer, error) {
 	var floridaCorporate int64
 	if entity == 2 {
 		floridaCorporate = floridaCorporateIncomeTax(profit, fraction)
-		a.tax(57, floridaCorporate, profit, profit, fraction)
+		a.tax(58, floridaCorporate, profit, profit, fraction)
 	}
 	var lessFlorida int64
 	if entity == 2 {
 		lessFlorida = 0 - floridaCorporate
-		a.income(58, lessFlorida)
+		a.income(59, lessFlorida)
 	}
 	var federalTaxable int64
 	if entity == 2 {
 		federalTaxable = profit - floridaCorporate
-		a.income(59, federalTaxable)
+		a.income(60, federalTaxable)
 	}
 	var federalCorporate int64
 	if entity == 2 {
 		federalCorporate = federalCorporateTaxAfterFlorida(profit, fraction)
-		a.tax(60, federalCorporate, profit, profit, fraction)
+		a.tax(61, federalCorporate, profit, profit, fraction)
 	}
 	var lessFederal int64
 	if entity == 2 {
 		lessFederal = 0 - federalCorporate
-		a.income(61, lessFederal)
+		a.income(62, lessFederal)
 	}
 	var afterTaxes int64
 	if entity == 2 {
 		afterTaxes = profit - floridaCorporate - federalCorporate
-		a.income(62, afterTaxes)
+		a.income(63, afterTaxes)
 	}
 	var onlyFlorida int64
 	if entity == 2 && multiState == 0 {
 		onlyFlorida = 0
-		a.assume(63)
+		a.assume(64)
 	}
 	var noDividends int64
 	if entity == 2 {
 		noDividends = 0
-		a.assume(64)
+		a.assume(65)
 	}
 	var joint int64
 	if ownerStatus == 1 {
@@ -1391,7 +1401,7 @@ func (p BusinessYearPlan) Run() (*BusinessYearAnswer, error) {
 	var ownSelfEmployment int64
 	if entity == 0 {
 		ownSelfEmployment = selfEmploymentTax(gain, ownerWages)
-		a.tax(67, ownSelfEmployment, gain, gain, ownerWages)
+		a.tax(68, ownSelfEmployment, gain, gain, ownerWages)
 	}
 	var netEarnings int64
 	if entity == 0 {
@@ -1400,22 +1410,22 @@ func (p BusinessYearPlan) Run() (*BusinessYearAnswer, error) {
 	var ownAdditionalMedicare int64
 	if entity <= 1 {
 		ownAdditionalMedicare = additionalMedicareLiability(ownerWages, netEarnings, ownerStatus)
-		a.tax(69, ownAdditionalMedicare, ownerWages, ownerWages, netEarnings, ownerStatus)
+		a.tax(70, ownAdditionalMedicare, ownerWages, ownerWages, netEarnings, ownerStatus)
 	}
 	var lessSelfEmployment int64
 	if entity == 0 {
 		lessSelfEmployment = 0 - ownSelfEmployment
-		a.income(70, lessSelfEmployment)
+		a.income(71, lessSelfEmployment)
 	}
 	var sCorporation int64
 	if entity == 1 {
 		sCorporation = 0
-		a.assume(71)
+		a.assume(72)
 	}
 	var lossNotAllowed int64
 	if entity <= 1 {
 		lossNotAllowed = excessBusinessLoss(max(0, 0-profit), 0, joint)
-		a.income(72, lossNotAllowed)
+		a.income(73, lossNotAllowed)
 	}
 	var ownerIncome int64
 	if entity <= 1 {
@@ -1427,12 +1437,12 @@ func (p BusinessYearPlan) Run() (*BusinessYearAnswer, error) {
 	var otherOwnerIncome int64
 	if entity <= 1 {
 		otherOwnerIncome = ownerOtherIncome
-		a.income(74, otherOwnerIncome)
+		a.income(75, otherOwnerIncome)
 	}
 	var beforeDeduction int64
 	if entity <= 1 {
 		beforeDeduction = ownerTaxableIncome(ownerIncome, ownSelfEmployment, 0, ownerStatus)
-		a.income(75, beforeDeduction)
+		a.income(76, beforeDeduction)
 	}
 	var qualifiedSole int64
 	if entity == 0 {
@@ -1463,12 +1473,12 @@ func (p BusinessYearPlan) Run() (*BusinessYearAnswer, error) {
 	var lessDeduction int64
 	if entity <= 1 {
 		lessDeduction = 0 - businessDeduction
-		a.income(81, lessDeduction)
+		a.income(82, lessDeduction)
 	}
 	var ownerTaxable int64
 	if entity <= 1 {
 		ownerTaxable = ownerTaxableIncome(ownerIncome, ownSelfEmployment, businessDeduction, ownerStatus)
-		a.income(82, ownerTaxable)
+		a.income(83, ownerTaxable)
 	}
 	var taxableWithout int64
 	if entity <= 1 {
@@ -1481,35 +1491,35 @@ func (p BusinessYearPlan) Run() (*BusinessYearAnswer, error) {
 	var ownIncomeTax int64
 	if entity <= 1 {
 		ownIncomeTax = individualIncomeTax(ownerTaxable, ownerStatus)
-		a.tax(85, ownIncomeTax, ownerTaxable, ownerTaxable, ownerStatus)
+		a.tax(86, ownIncomeTax, ownerTaxable, ownerTaxable, ownerStatus)
 	}
 	var ownIncomeTaxResult int64
 	if entity <= 1 {
 		ownIncomeTaxResult = ownIncomeTax
-		a.income(86, ownIncomeTaxResult)
+		a.income(87, ownIncomeTaxResult)
 	}
 	var causedByBusiness int64
 	if entity <= 1 {
 		causedByBusiness = ownIncomeTax - taxWithout
-		a.income(87, causedByBusiness)
+		a.income(88, causedByBusiness)
 	}
 	var noStateTax int64
 	if entity <= 1 {
 		noStateTax = 0
-		a.assume(88)
+		a.assume(89)
 	}
 	var simpleReturn int64
 	if entity <= 1 {
 		simpleReturn = 0
-		a.assume(89)
+		a.assume(90)
 	}
 	var wageLimit int64
 	if entity <= 1 {
 		wageLimit = 0
-		a.assume(90)
+		a.assume(91)
 	}
 	var leftOut int64 = 0
-	a.assume(91)
+	a.assume(92)
 	var federalBusiness int64 = yearEmployerSocialSecurity + yearEmployerMedicare + yearFuta + coveragePayment + federalCorporate
 	var federalOwner int64 = ownSelfEmployment + ownAdditionalMedicare + ownIncomeTax
 	var federalCollected int64 = yearIncomeTax + yearSocialSecurity + yearMedicare + yearAdditionalMedicare
@@ -1522,7 +1532,7 @@ func (p BusinessYearPlan) Run() (*BusinessYearAnswer, error) {
 	var allBusiness int64 = yearEmployerSocialSecurity + yearEmployerMedicare + yearFuta + yearReemployment + coveragePayment + landSchools + landCounty + landCity + landRegional + equipmentSchools + equipmentCounty + equipmentCity + equipmentRegional + floridaCorporate + federalCorporate
 	var allOwner int64 = ownSelfEmployment + ownAdditionalMedicare + ownIncomeTax
 	var allCollected int64 = yearIncomeTax + yearSocialSecurity + yearMedicare + yearAdditionalMedicare + goodsStateTax + goodsCountyTax + roomsStateTax + roomsCountyTax + roomTourist + roomSports + roomConvention + roomMiamiBeach + roomBalHarbour + roomSurfside + foodStateTax + foodCountyTax + foodHotel + foodHomeless + foodMiamiBeach + foodBalHarbour + foodSurfside
-	a.Values = []int64{entity, revenue, expenses, rate, offersCoverage, taxableGoods, roomSales, foodSales, place, inHotel, servesAlcohol, revenueLastYear, area, realProperty, equipment, ownerStatus, ownerOtherIncome, ownerWages, serviceBusiness, multiState, salesFl, salesAll, propertyFl, propertyAll, payrollFl, payrollAll, people, totalWages, incomeTaxTotal, socialSecurityTotal, medicareTotal, additionalMedicareTotal, ssWages1, ssWages2, ssWages3, ssWages4, wagesQuarter1, wagesQuarter2, wagesQuarter3, wagesQuarter4, futaWages, rtWages1, rtWages2, rtWages3, rtWages4, rateUsed, yearIncomeTax, yearSocialSecurity, yearMedicare, yearAdditionalMedicare, yearEmployerSocialSecurity, yearEmployerMedicare, yearFuta, yearReemployment, employerTax, samePay, coveragePayment, fullTime, zoneRooms, zoneFood, goodsStateTax, goodsCountyTax, roomsStateTax, roomsCountyTax, roomTourist, roomSports, roomConvention, roomMiamiBeach, roomBalHarbour, roomSurfside, foodStateTax, foodCountyTax, foodHotel, foodHomeless, foodMiamiBeach, foodBalHarbour, foodSurfside, allSales, salesOnTotal, noAllowance, owned, row, landSchools, landCounty, landCity, landRegional, taxedEquipment, equipmentSchools, equipmentCounty, equipmentCity, equipmentRegional, smallEquipment, noDiscount, propertyTax, incomeRevenue, lessExpenses, lessWages, lessEmployerTax, lessPropertyTax, profit, deductible, fraction, floridaCorporate, lessFlorida, federalTaxable, federalCorporate, lessFederal, afterTaxes, onlyFlorida, noDividends, joint, gain, ownSelfEmployment, netEarnings, ownAdditionalMedicare, lessSelfEmployment, sCorporation, lossNotAllowed, ownerIncome, otherOwnerIncome, beforeDeduction, qualifiedSole, qualifiedShare, qualified, wagesPaid, businessDeduction, lessDeduction, ownerTaxable, taxableWithout, taxWithout, ownIncomeTax, ownIncomeTaxResult, causedByBusiness, noStateTax, simpleReturn, wageLimit, leftOut, federalBusiness, federalOwner, federalCollected, floridaBusiness, floridaOwner, floridaCollected, countyBusiness, countyOwner, countyCollected, allBusiness, allOwner, allCollected}
+	a.Values = []int64{entity, revenue, expenses, rate, offersCoverage, taxableGoods, roomSales, foodSales, place, inHotel, servesAlcohol, revenueLastYear, area, realProperty, equipment, ownerStatus, ownerOtherIncome, ownerWages, serviceBusiness, multiState, salesFl, salesAll, propertyFl, propertyAll, payrollFl, payrollAll, people, totalWages, incomeTaxTotal, socialSecurityTotal, medicareTotal, additionalMedicareTotal, ssWages1, ssWages2, ssWages3, ssWages4, wagesQuarter1, wagesQuarter2, wagesQuarter3, wagesQuarter4, futaWages, rtWages1, rtWages2, rtWages3, rtWages4, rateUsed, yearIncomeTax, yearSocialSecurity, yearMedicare, yearAdditionalMedicare, yearEmployerSocialSecurity, yearEmployerMedicare, yearFuta, yearReemployment, employerTax, samePay, coveragePayment, fullTime, zoneRooms, zoneFood, goodsStateTax, goodsCountyTax, roomsStateTax, roomsCountyTax, roomTourist, roomSports, roomConvention, roomMiamiBeach, roomBalHarbour, roomSurfside, foodStateTax, foodCountyTax, foodPeriod, foodHotel, foodHomeless, foodMiamiBeach, foodBalHarbour, foodSurfside, allSales, salesOnTotal, noAllowance, owned, row, landSchools, landCounty, landCity, landRegional, taxedEquipment, equipmentSchools, equipmentCounty, equipmentCity, equipmentRegional, smallEquipment, noDiscount, propertyTax, incomeRevenue, lessExpenses, lessWages, lessEmployerTax, lessPropertyTax, profit, deductible, fraction, floridaCorporate, lessFlorida, federalTaxable, federalCorporate, lessFederal, afterTaxes, onlyFlorida, noDividends, joint, gain, ownSelfEmployment, netEarnings, ownAdditionalMedicare, lessSelfEmployment, sCorporation, lossNotAllowed, ownerIncome, otherOwnerIncome, beforeDeduction, qualifiedSole, qualifiedShare, qualified, wagesPaid, businessDeduction, lessDeduction, ownerTaxable, taxableWithout, taxWithout, ownIncomeTax, ownIncomeTaxResult, causedByBusiness, noStateTax, simpleReturn, wageLimit, leftOut, federalBusiness, federalOwner, federalCollected, floridaBusiness, floridaOwner, floridaCollected, countyBusiness, countyOwner, countyCollected, allBusiness, allOwner, allCollected}
 	return &BusinessYearAnswer{a, federalBusiness, federalOwner, federalCollected, floridaBusiness, floridaOwner, floridaCollected, countyBusiness, countyOwner, countyCollected, allBusiness, allOwner, allCollected}, nil
 }
 
@@ -1554,8 +1564,9 @@ var businessYearSteps = []planStep{
 	{ID: "roomSurfside", Shown: "tax", Label: "Surfside resort tax on rooms", Government: "miami-dade", PaidBy: "customer", Form: "City resort tax return", Due: "The 30th of the month after the sale", Period: "year", Rule: "SurfsideResortTaxRooms", Settles: "sale", PeriodLaw: "ss. 125.0104(3)(f), 212.0305(3)(c), Fla. Stat. (2026)", Estimate: true},
 	{ID: "foodStateTax", Shown: "tax", Label: "Florida sales tax on food and drink", Government: "florida", PaidBy: "customer", Form: "Form DR-15", Due: "The 20th of the month after the sale", Note: "Computed on the year's total, so it is an estimate: the tax is due on each receipt.", Period: "year", Rule: "FloridaSalesTaxStatePart", Settles: "sale", PeriodLaw: "s. 212.05, Fla. Stat. (2026)", Estimate: true},
 	{ID: "foodCountyTax", Shown: "tax", Label: "Miami-Dade sales surtax on food and drink", Government: "miami-dade", PaidBy: "customer", Form: "Form DR-15", Due: "The 20th of the month after the sale", Note: "Collected by the state on the same return. Computed on the year's total, so it is an estimate: the tax is due on each receipt.", Period: "year", Rule: "MiamiDadeSalesTaxCountyPart", Settles: "sale", PeriodLaw: "s. 212.05, Fla. Stat. (2026)", Estimate: true},
+	{ID: "foodPeriod", Shown: "assumption", Label: "The annual estimate assumes the February revenue test applies to all food sales. Use individual sales for January changes or new establishments.", Period: "year"},
 	{ID: "foodHotel", Shown: "tax", Label: "Hotel food and drink tax", Government: "miami-dade", PaidBy: "customer", Form: "County tourist and convention development tax return", Due: "The 20th of the month after the sale", Period: "year", Rule: "HotelFoodBeverageTax", Settles: "sale", PeriodLaw: "s. 212.05, Fla. Stat. (2026)", Estimate: true},
-	{ID: "foodHomeless", Shown: "taxIfDue", Label: "Homeless and domestic violence tax", Government: "miami-dade", PaidBy: "customer", Form: "County tourist and convention development tax return", Due: "The 20th of the month after the sale", Note: "Due because the place serves alcohol and had more than $400,000 in revenue last year.", Period: "year", Rule: "HomelessDomesticViolenceTax", Settles: "sale", PeriodLaw: "s. 212.05, Fla. Stat. (2026)", Estimate: true},
+	{ID: "foodHomeless", Shown: "taxIfDue", Label: "Homeless and domestic violence tax", Government: "miami-dade", PaidBy: "customer", Form: "County tourist and convention development tax return", Due: "The 20th of the month after the sale", Note: "The establishment serves alcohol and must collect for this period.", Period: "year", Rule: "HomelessDomesticViolenceTax", Settles: "sale", PeriodLaw: "s. 212.05, Fla. Stat. (2026)", Estimate: true},
 	{ID: "foodMiamiBeach", Shown: "tax", Label: "Miami Beach resort tax on food and drink", Government: "miami-dade", PaidBy: "customer", Form: "City resort tax return", Due: "The 20th of the month after the sale", Period: "year", Rule: "MiamiBeachResortTaxFood", Settles: "sale", PeriodLaw: "s. 212.05, Fla. Stat. (2026)", Estimate: true},
 	{ID: "foodBalHarbour", Shown: "tax", Label: "Bal Harbour resort tax on food and drink", Government: "miami-dade", PaidBy: "customer", Form: "City resort tax return", Due: "The 20th of the month after the sale", Period: "year", Rule: "BalHarbourResortTaxFood", Settles: "sale", PeriodLaw: "s. 212.05, Fla. Stat. (2026)", Estimate: true},
 	{ID: "foodSurfside", Shown: "tax", Label: "Surfside resort tax on food and drink", Government: "miami-dade", PaidBy: "customer", Form: "City resort tax return", Due: "The 30th of the month after the sale", Period: "year", Rule: "SurfsideResortTaxFood", Settles: "sale", PeriodLaw: "s. 212.05, Fla. Stat. (2026)", Estimate: true},
