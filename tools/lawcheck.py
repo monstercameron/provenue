@@ -13,6 +13,17 @@ from fractions import Fraction as F
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 WORDS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve".split())}
 
+# Words by which the law names the period over which a tax is settled, and the code of the period in proofs/TaxKernel/Business/Plan.lean.
+PERIODS = {
+    0: ("payment of wages", "as and when paid"),
+    1: ("quarterly", "each calendar quarter"),
+    2: ("each calendar year", "each taxable year", "taxable year"),
+    3: ("any month",),
+    4: ("each taxable transaction", "each sale", "at the time of payment"),
+    5: ("On deeds", "On mortgages", "one-time", "any disposition"),
+    6: ("January 1 of each year",),
+}
+
 def norm(s):
     s = s.replace("\u00ad", "").replace("\u2019", "'").replace("\u2018", "'").replace("\u201c", '"').replace("\u201d", '"')
     return re.sub(r"\s+", " ", s).strip()
@@ -43,6 +54,10 @@ def convert(shown, unit):
         return number(cents[1]) * 10000 if cents else number(s) * 1000000
     if unit == "count":
         return number(re.sub(r"[^\d.,/ ].*$", "", s) or s) if re.match(r"[\d$]", s) else number(s)
+    if unit == "period":
+        codes = [code for code, words in PERIODS.items() if s in words]
+        if codes: return codes[0]
+        raise ValueError("not a known name of a period")
     raise ValueError(f"unknown unit {unit}")
 
 def stands_in(shown, quote):

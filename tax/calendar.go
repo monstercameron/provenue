@@ -3,36 +3,44 @@ package tax
 import (
 	"cmp"
 	"slices"
+	"strings"
+)
+
+const (
+	formSales   = "Form DR-15"
+	formTourist = "County tourist and convention development tax return"
+	formResort  = "City resort tax return"
 )
 
 // calendar lists the returns that go with the taxes in lines. Dates come from the research records; a date on a weekend is moved to Monday where the
 // record says so.
 func calendar(in YearInput, lines []Line) []Deadline {
-	has := func(rules ...string) bool {
-		return slices.ContainsFunc(lines, func(l Line) bool { return slices.Contains(rules, l.Rule) })
-	}
+	// The plan names the form of every line, so a return is on the calendar exactly when the answer has a line that is reported on it.
+	has := func(form string) bool { return slices.ContainsFunc(lines, func(l Line) bool { return l.Form == form }) }
+	// Surfside's return is due on another day than those of the other two cities.
+	surfside := slices.ContainsFunc(lines, func(l Line) bool { return l.Form == formResort && strings.HasPrefix(l.Rule, "Surfside") })
 	var out []Deadline
 	add := func(g Government, form, what string, dates ...string) {
 		for _, d := range dates {
 			out = append(out, Deadline{Date: d, What: what, Form: form, Gov: g})
 		}
 	}
-	if has("SocialSecurityEmployer") {
+	if has("Form 941") {
 		add(Federal, "Form 941", "Quarterly payroll tax return", "2026-04-30", "2026-07-31", "2026-11-02", "2027-02-01")
 		add(Federal, "Form 940", "Yearly unemployment tax return", "2027-02-01")
 		add(Federal, "Form W-2", "Give employees their wage statements and send copies to the government", "2027-02-01")
 		add(Florida, "Form RT-6", "Quarterly reemployment tax report", "2026-04-30", "2026-07-31", "2026-10-31", "2027-01-31")
 	}
-	if has("FloridaSalesTaxStatePart") {
+	if has(formSales) {
 		for _, m := range []string{"2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12", "2027-01"} {
 			add(Florida, formSales, "Sales tax return for the month before", m+"-20")
-			if has("TouristDevelopmentTax", "ConventionDevelopmentTax", "HotelFoodBeverageTax", "HomelessDomesticViolenceTax") {
+			if has(formTourist) {
 				add(MiamiDade, formTourist, "County return for the month before", m+"-20")
 			}
-			if has("MiamiBeachResortTaxRooms", "MiamiBeachResortTaxFood", "BalHarbourResortTaxRooms", "BalHarbourResortTaxFood") {
+			if has(formResort) && !surfside {
 				add(MiamiDade, formResort, "City return for the month before", m+"-20")
 			}
-			if has("SurfsideResortTaxRooms", "SurfsideResortTaxFood") {
+			if surfside {
 				day := "-30"
 				if m == "2026-02" {
 					day = "-28"

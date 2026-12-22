@@ -13,16 +13,16 @@ One line per research record. A record is a tax, a fee, a penalty or a piece of 
 
 | Tax or topic | Law | Proved rules |
 |---|---|---|
-| Social Security tax, employer share (OASDI) | 26 U.S.C. § 3111(a) | `SocialSecurityEmployee`, `SocialSecurityEmployer`, `EmployerPayrollTaxes` |
-| Social Security tax, employee share (withheld) | 26 U.S.C. § 3101(a) | `SocialSecurityEmployee`, `SocialSecurityEmployer`, `PaycheckTaxesWithheld`, `NetPay` |
-| Medicare tax, employer share (HI) | 26 U.S.C. § 3111(b) | `MedicareEmployee`, `MedicareEmployer`, `EmployerPayrollTaxes` |
-| Medicare tax, employee share (withheld) | 26 U.S.C. § 3101(b)(1) | `MedicareEmployee`, `MedicareEmployer`, `PaycheckTaxesWithheld`, `NetPay` |
-| Additional Medicare Tax, employer withholding | 26 U.S.C. § 3101(b)(2) | `AdditionalMedicareWithheld`, `PaycheckTaxesWithheld`, `NetPay` |
+| Social Security tax, employer share (OASDI) | 26 U.S.C. § 3111(a) | `SocialSecurityEmployee`, `SocialSecurityEmployer`, `EmployerPayrollTaxes`, `QuarterSocialSecurityWages`, `SocialSecurityEmployerQuarter`, `SocialSecurityEmployerYear` and 1 more |
+| Social Security tax, employee share (withheld) | 26 U.S.C. § 3101(a) | `SocialSecurityEmployee`, `SocialSecurityEmployer`, `PaycheckTaxesWithheld`, `NetPay`, `YearSocialSecurityWithheld` |
+| Medicare tax, employer share (HI) | 26 U.S.C. § 3111(b) | `MedicareEmployee`, `MedicareEmployer`, `EmployerPayrollTaxes`, `QuarterWages`, `MedicareEmployerQuarter`, `MedicareEmployerYear` and 1 more |
+| Medicare tax, employee share (withheld) | 26 U.S.C. § 3101(b)(1) | `MedicareEmployee`, `MedicareEmployer`, `PaycheckTaxesWithheld`, `NetPay`, `YearMedicareWithheld` |
+| Additional Medicare Tax, employer withholding | 26 U.S.C. § 3101(b)(2) | `AdditionalMedicareWithheld`, `PaycheckTaxesWithheld`, `NetPay`, `YearAdditionalMedicareWithheld` |
 | Additional Medicare Tax, liability | 26 U.S.C. § 3101(b)(2) | `AdditionalMedicareLiability` |
 | Self-employment tax (SECA) | 26 U.S.C. § 1401(a) | `SelfEmploymentNetEarnings`, `SelfEmploymentSocialSecurity`, `SelfEmploymentMedicare`, `SelfEmploymentTax`, `OwnerTaxableIncome`, `QualifiedBusinessIncome` |
-| Federal unemployment tax (FUTA) | 26 U.S.C. § 3301 | `FutaTax`, `EmployerPayrollTaxes`, `FutaCreditAdjustment`, `FutaTaxForYear` |
-| FUTA credit reduction (states with unpaid federal loans) | 26 U.S.C. § 3302(c)(2)(A)(i) | `FutaTax` |
-| Federal income tax withholding: percentage method for automated payroll (Worksheet 1A) | IRS Pub. 15-T (2026), page 12, annual percentage method table, text line 762 | `FederalIncomeTaxWithheld`, `FederalIncomeTaxWithheldWholeDollars`, `FederalIncomeTaxWithheldOldForm`, `PaycheckTaxesWithheld`, `NetPay` |
+| Federal unemployment tax (FUTA) | 26 U.S.C. § 3301 | `FutaTax`, `EmployerPayrollTaxes`, `FutaCreditAdjustment`, `FutaTaxForYear`, `YearFutaWages`, `FutaTaxYear` |
+| FUTA credit reduction (states with unpaid federal loans) | 26 U.S.C. § 3302(c)(2)(A)(i) | `FutaTax`, `FutaTaxYear` |
+| Federal income tax withholding: percentage method for automated payroll (Worksheet 1A) | IRS Pub. 15-T (2026), page 12, annual percentage method table, text line 762 | `FederalIncomeTaxWithheld`, `FederalIncomeTaxWithheldWholeDollars`, `FederalIncomeTaxWithheldOldForm`, `PaycheckTaxesWithheld`, `NetPay`, `YearIncomeTaxWithheld` |
 | Wage add-on for nonresident alien employees | IRS Pub. 15-T (2026), Table 1 (weekly row) | `NonresidentAlienAddOn` |
 | Withholding on supplemental wages (bonus, commission, severance) | IRS Pub. 15 (2026), section 7 | `SupplementalWageWithheld` |
 | Backup withholding on reportable payments | 26 U.S.C. § 3406(a)(1) | `BackupWithholding` |
@@ -62,8 +62,8 @@ One line per research record. A record is a tax, a fee, a penalty or a piece of 
 | Branch profits tax | 26 U.S.C. § 884(a) | `DividendEquivalentAmount`, `BranchProfitsTax` |
 | Tax on US-source gross transportation income | 26 U.S.C. § 887(a) | `ForeignTransportationIncomeTax` |
 | Excise taxes on undistributed income of REITs and mutual funds | 26 U.S.C. § 4981(a) | `ReitDistributionTax`, `FundDistributionTax` |
-| ACA: applicable large employer test | 26 U.S.C. § 4980H(c)(2)(A) | `AcaAverageEmployees`, `AcaIsLargeEmployer` |
-| ACA employer payment (a): no offer of coverage | Rev. Proc. 2025-26 | `AcaPaymentNoCoverage` |
+| ACA: applicable large employer test | 26 U.S.C. § 4980H(c)(2)(A) | `AcaAverageEmployees`, `AcaIsLargeEmployer`, `AcaPaymentNoCoverageYear` |
+| ACA employer payment (a): no offer of coverage | Rev. Proc. 2025-26 | `AcaPaymentNoCoverage`, `AcaPaymentNoCoverageYear` |
 | ACA employer payment (b): coverage unaffordable or too thin | Rev. Proc. 2025-26 | `AcaPaymentInadequateCoverage` |
 | PCORI fee (health plan lives) | Notice 2025-61, IRB 2025-45 | `HealthPlanResearchFee` |
 | Excise taxes on group health plan failures (COBRA 4980B, market rules 4980D, 5000) | 26 U.S.C. § 4980B(b)(1) | `CobraFailureTax`, `HealthPlanFailureTax`, `HealthPlanFailureYearLimit`, `NonconformingHealthPlanTax` |
@@ -174,7 +174,7 @@ One line per research record. A record is a tax, a fee, a penalty or a piece of 
 | Corporate income tax apportionment fraction | s. 220.15(1), F.S. (2026) | `FloridaApportionmentFraction` |
 | Corporate estimated tax | s. 220.24(1), F.S. (2026) | `FloridaCorporateInstallment`, `FloridaCorporateUnderpayment`, `FloridaEstimatedTaxPenalty`, `FloridaEstimatedTaxInterest` |
 | Corporate income tax late penalties | Form F-1120N, Late-Filed Return | `FloridaCorporateLatePenaltyOnTax`, `FloridaCorporateLatePenalty` |
-| Reemployment (state unemployment) tax | Form RT-89 | `FloridaReemploymentTax`, `FloridaReemploymentTaxNewEmployer`, `EmployerPayrollTaxes` |
+| Reemployment (state unemployment) tax | Form RT-89 | `FloridaReemploymentTax`, `FloridaReemploymentTaxNewEmployer`, `EmployerPayrollTaxes`, `QuarterReemploymentWages`, `FloridaReemploymentTaxQuarter`, `FloridaReemploymentTaxYear` |
 | Reemployment tax late report penalty and interest | s. 443.141(1)(b), F.S. (2026) | `FloridaReemploymentLatePenalty` |
 | Reemployment tax for employee leasing companies | DOR employee leasing page | `FloridaLeasedWorkerReemploymentTax` |
 | Documentary stamp tax on deeds, Miami-Dade 60 cents per $100 | Rule 12B-4.012(1)(b), F.A.C. | `FloridaDeedTax` |

@@ -46,6 +46,21 @@ meanings agree. The check is run by Lean's kernel for every rule. The tax theore
 The same data is then printed as Go. The printer is not proved. Instead a test parses the printed Go with Go's own parser and compares the result with the rule, node by node, and also replays thousands of
 values computed inside Lean.
 
+## From rules to answers: plans
+
+A rule says how much a tax is on an amount. Someone still has to decide which rules apply, for which period, for which place, on which amount, and how the rounded results are added. That used to be hand-written
+Go, and the later bugs were all there. It is now data in Lean too (`TaxKernel/Business`), with its own theorems:
+
+- **Periods.** Each tax used in a plan carries the period over which the law or the return settles it (one payment of wages, a quarter, a year, one sale, one document, one tax bill), with a quoted passage. An
+  amount worked out for another period is marked as an estimate, and a check rejects every plan that uses an estimate for a longer period than its own.
+- **Plans.** A plan lists its inputs and its steps: a value, the condition under which it applies, who pays, to whom, on which form. Its arithmetic may only add, subtract and compare; every rate and every
+  rounding is inside a rule. The interval check of the rules covers plans as well, so a plan never calls a rule outside the range for which the rule was proved. Go methods are printed from the plans, and a test
+  reads them back.
+- **Places.** One list of places holds every spelling that the tables use. A label belongs to one place, and an unknown label is an error.
+
+What stays outside: whether the user's answers are true, whether the conditions of a plan are a correct reading of the law (they are written next to the citations, and some are proved equal to an independent table),
+and the calendar of due dates, which is still Go.
+
 ## Rounding
 
 The law often does not say how to round. Where it does, the theorem uses its words (Florida sales tax: "carried to the third decimal place", up "when the third decimal is greater than four"; proved equal to

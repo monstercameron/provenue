@@ -93,6 +93,32 @@ theorem FitsAll.snoc {Γ : List Ival} {r : Ival} (h : FitsAll Γ) (hr : minI64 �
   · exact h s h'
   · simp at h'; subst h'; exact hr
 
+/-- A partial sum of `m` out of at most `H` terms stays between the bounds the interval check uses. -/
+theorem sum_bounds {l h H m : Int} (hm : 0 ≤ m) (hH : m ≤ H) : min 0 (H * l) ≤ m * l ∧ m * h ≤ max 0 (H * h) := by
+  constructor
+  · rcases Int.le_total 0 l with c | c
+    · have := Int.mul_nonneg hm c; omega
+    · have := Int.mul_le_mul_of_nonpos_right hH c; omega
+  · rcases Int.le_total 0 h with c | c
+    · have := Int.mul_le_mul_of_nonneg_right hH c; omega
+    · have := Int.mul_nonpos_of_nonneg_of_nonpos hm c; omega
+
+/-- The loop adds up the exact values, and no partial sum leaves int64. -/
+theorem sumGo_sound {f : Nat → Int} {g : Nat → Option Int} {l h H : Int} (hlo : minI64 ≤ min 0 (H * l)) (hhi : max 0 (H * h) ≤ maxI64) :
+    ∀ m : Nat, (m : Int) ≤ H → (∀ i, i < m → l ≤ f i ∧ f i ≤ h ∧ g i = some (f i)) →
+      (m : Int) * l ≤ sumTo f m ∧ sumTo f m ≤ (m : Int) * h ∧ sumGo g m = some (sumTo f m)
+  | 0, _, _ => by simp [sumTo, sumGo]
+  | m + 1, hm, hf => by
+    obtain ⟨a, b, c⟩ := sumGo_sound hlo hhi m (by omega) fun i hi => hf i (by omega)
+    obtain ⟨p, q, r⟩ := hf m (by omega)
+    have e : ∀ z : Int, ((m + 1 : Nat) : Int) * z = (m : Int) * z + z := fun z => by rw [Int.natCast_add, Int.add_mul]; simp
+    obtain ⟨u, v⟩ := sum_bounds (l := l) (h := h) (H := H) (m := ((m + 1 : Nat) : Int)) (by omega) hm
+    rw [e] at u v
+    have lo : (m : Int) * l + l ≤ sumTo f m + f m := by omega
+    have hi : sumTo f m + f m ≤ (m : Int) * h + h := by omega
+    refine ⟨by rw [e]; exact lo, by rw [e]; exact hi, ?_⟩
+    simp [sumGo, sumTo, c, r, wrap_id (z := sumTo f m + f m) (by omega) (by omega)]
+
 mutual
 theorem range_sound (e : Expr) {Γ : List Ival} {ρ : Env} {r : Ival}
     (hΓ : InRange Γ ρ) (hF : FitsAll Γ) (h : range Γ e = some r) :
@@ -204,6 +230,22 @@ theorem range_sound (e : Expr) {Γ : List Ival} {ρ : Env} {r : Ival}
     obtain ⟨⟨vh, vg⟩, v1, v2⟩ := range_sound v hΓ hF hx
     obtain ⟨⟨bh, bg⟩, b1, b2⟩ := range_sound b (hΓ.snoc vh) (hF.snoc ⟨v1, v2⟩) h
     exact ⟨⟨by simpa only [eval] using bh, by simp [evalGo, eval, vg, bg]⟩, b1, b2⟩
+  | .sum _ n b =>
+    simp only [range, Option.bind_eq_bind, Option.bind_eq_some_iff] at h
+    obtain ⟨x, hx, y, hy, h⟩ := h
+    split at h
+    · rename_i hc
+      obtain ⟨⟨⟨n1, n2⟩, ng⟩, -⟩ := range_sound n hΓ hF hx
+      obtain ⟨rfl, h1, h2⟩ := fit_some h
+      have body : ∀ i : Nat, i < (eval ρ n).toNat → y.lo ≤ eval (ρ ++ [(i : Int)]) b ∧ eval (ρ ++ [(i : Int)]) b ≤ y.hi ∧
+          evalGo (ρ ++ [(i : Int)]) b = some (eval (ρ ++ [(i : Int)]) b) := fun i hi => by
+        obtain ⟨⟨⟨p, q⟩, g⟩, -⟩ := range_sound b (hΓ.snoc (r := ⟨0, x.hi - 1⟩) (v := i) ⟨by simp, by simp only; omega⟩)
+          (hF.snoc ⟨by simp [minI64], by simp only; omega⟩) hy
+        exact ⟨p, q, g⟩
+      obtain ⟨a, c, d⟩ := sumGo_sound (g := fun i => evalGo (ρ ++ [(i : Int)]) b) h1 h2 (eval ρ n).toNat (by omega) body
+      obtain ⟨u, w⟩ := sum_bounds (l := y.lo) (h := y.hi) (H := x.hi) (m := ((eval ρ n).toNat : Int)) (by omega) (by omega)
+      exact ⟨⟨⟨by simp only [eval]; omega, by simp only [eval]; omega⟩, by simp [evalGo, eval, ng, d]⟩, h1, h2⟩
+    · cases h
   | .call n body args =>
     simp only [range, Option.bind_eq_bind, Option.bind_eq_some_iff] at h
     obtain ⟨xs, hxs, h⟩ := h

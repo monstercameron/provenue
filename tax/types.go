@@ -1,6 +1,7 @@
 package tax
 
-// Place is where in Miami-Dade County a sale happens. Room and food taxes differ only for three municipalities.
+// Place is where in Miami-Dade County a sale happens: one of the constants below, or the name of a city as in the county's and the state's tax tables. Room
+// and food taxes differ only for three municipalities. An unknown name is an error; an empty one is an error when a tax depends on it.
 type Place string
 
 // Places with their own room and food taxes, and everywhere else.
@@ -67,6 +68,12 @@ type Closing struct {
 	Withheld Money `json:"withheld"`
 }
 
+// PropertyBill is one year's property tax bill, before the discount for paying early.
+type PropertyBill struct {
+	Lines []Line `json:"lines"`
+	Total Money  `json:"total"`
+}
+
 // Entity is the legal form of the business.
 type Entity string
 
@@ -104,8 +111,9 @@ type YearInput struct {
 	ServesAlcohol   bool  `json:"servesAlcohol"`
 	RevenueLastYear Money `json:"revenueLastYear"`
 
-	// Area is the position of the property's row in the Property Appraiser's millage chart (Areas lists them).
-	Area int64 `json:"area"`
+	// Area is the label of the property's row in the Property Appraiser's millage chart (Areas lists them), for example "0200 Miami Beach". It may be
+	// empty only if the business owns neither property nor equipment.
+	Area string `json:"area"`
 	// RealProperty is the taxable value of land and buildings the business owns. Equipment is the assessed value of its furniture, machines and tools.
 	RealProperty Money `json:"realProperty"`
 	Equipment    Money `json:"equipment"`

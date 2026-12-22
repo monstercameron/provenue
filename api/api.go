@@ -32,7 +32,7 @@ type Rule struct {
 	Inputs       []RuleInput `json:"inputs"`
 }
 
-// AreaList names the places in the property tax chart, in the order of tax.YearInput.Area.
+// AreaList names the rows of the property tax chart: the labels that tax.YearInput.Area accepts.
 type AreaList struct {
 	Areas []string `json:"areas"`
 }

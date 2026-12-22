@@ -21,6 +21,8 @@ import TaxKernel.MiamiDade.Property
 import TaxKernel.MiamiDade.Local
 import TaxKernel.MiamiDade.BusinessTax
 import TaxKernel.MiamiDade.Combined
+import TaxKernel.Business.Payroll
+import TaxKernel.Business.Taxes
 /-!
 # The library: every rule and constant that is shipped, and the checks that hold for all of them
 -/
@@ -32,14 +34,14 @@ def Params : List Param :=
   Federal.businessParams ++ Federal.penaltyParams ++ Federal.specialParams ++ Federal.exciseParams ++ Federal.alcoholTobaccoParams ++ Florida.salesMoreParams ++ Florida.utilityParams ++ Florida.filingParams ++ Florida.industryParams ++
   MiamiDade.propertyParams ++ MiamiDade.localParams ++ MiamiDade.businessTaxParams
 
-/-- Numbers printed on official forms that appear only in theorems. They are checked against the archived law like all others but are not constants of the Go code. -/
-def CrossChecks : List Param := Federal.exciseCrossChecks ++ Federal.specialCrossChecks
+/-- Numbers printed on official forms that appear only in theorems, and the words that fix the period of a tax. They are checked against the archived law like all others but are not constants of the Go code. -/
+def CrossChecks : List Param := Federal.exciseCrossChecks ++ Federal.specialCrossChecks ++ Business.payrollPeriodCrossChecks ++ Business.periodParams
 
 def Rules : List Rule :=
   [halfUp, ceilDiv] ++ Federal.withholdingRules ++ Federal.payrollRules ++ Federal.incomeRules ++
   Florida.salesRules ++ Florida.corporateRules ++ Florida.employmentRules ++ Florida.documentRules ++ Composite.compositeRules ++
   Federal.businessRules ++ Federal.penaltyRules ++ Federal.specialRules ++ Federal.exciseRules ++ Federal.alcoholTobaccoRules ++ Florida.salesMoreRules ++ Florida.utilityRules ++ Florida.filingRules ++ Florida.industryRules ++
-  MiamiDade.propertyRules ++ MiamiDade.localRules ++ MiamiDade.businessTaxRules ++ MiamiDade.combinedRules
+  MiamiDade.propertyRules ++ MiamiDade.localRules ++ MiamiDade.businessTaxRules ++ MiamiDade.combinedRules ++ Business.payrollPeriodRules
 
 /-- **No rule can overflow, divide by zero or leave its declared range.**
 Law: none; this is about the machine.
