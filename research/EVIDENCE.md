@@ -249,7 +249,7 @@ They are defined in [PROCESS.md](../proofs/PROCESS.md). They are separate facts 
 | `FloridaServiceAndRentalTax` | table | yes | yes, [`serviceTax_fixed`](../proofs/Agreement/Florida/SalesMore.lean) | no | no | no | none | 2 | 1 |  |
 | `FloridaCashTotal` | rate | yes | yes, [`cashTotal_fixed`](../proofs/Agreement/Florida/SalesMore.lean) | no | no | no | none | 5 | 0 |  |
 | `FloridaCashChange` | compound | yes | yes, [`cashChange_fixed`](../proofs/Agreement/Florida/SalesMore.lean) | no | no | no | no list | 2 | 0 |  |
-| `FloridaSalesTaxLatePenalty` | rate | yes | yes, [`salesLate_fixed`](../proofs/Agreement/Florida/SalesMore.lean) | no | no | no | none | 2 | 0 |  |
+| `FloridaSalesTaxLatePenalty` | rate | yes | yes, [`salesLate_fixed`](../proofs/Agreement/Florida/SalesMore.lean) | no | no | no | none | 1 | 0 |  |
 | `FloridaUndisclosedSalesTaxPenalty` | rate | yes | yes, [`salesHidden_fixed`](../proofs/Agreement/Florida/SalesMore.lean) | no | no | no | none | 2 | 0 |  |
 | `FloridaAmusementMachineTax` | table | yes | yes, [`amusement_fixed`](../proofs/Agreement/Florida/SalesMore.lean) | no | yes, 3 | no | none | 0 | 4 |  |
 | `FloridaVendingFoodTax` | table | yes | yes, [`vendingFood_fixed`](../proofs/Agreement/Florida/SalesMore.lean) | no | yes, 2 | no | none | 1 | 2 |  |

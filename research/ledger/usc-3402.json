@@ -1946,7 +1946,7 @@
     {
       "cite": "Publication 15-T (2026), Table 2",
       "source": "federal/pubs/p15t-2026.txt",
-      "quote": "1,341.70",
+      "quote": "1,341.70 annuity (including commercial annuities)",
       "fate": "condition",
       "where": "FederalIncomeTaxWithheld",
       "note": "The employee is a U.S. citizen or resident"
@@ -2307,7 +2307,7 @@
     {
       "cite": "Publication 15-T (2026), Table 3",
       "source": "federal/pubs/p15t-2026.txt",
-      "quote": "26 52 260",
+      "quote": "12 24 26 52 260",
       "fate": "input",
       "where": "FederalIncomeTaxWithheld.periods",
       "note": "Use 260 for daily and 52 for weekly periods."

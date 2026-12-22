@@ -809,7 +809,7 @@
         ],
         "gives": "$7,000.00",
         "law": "$0.00",
-        "quote": "crustacea"
+        "quote": "any kind of fish, shellfish, crustacea"
       }
     },
     {
@@ -1750,7 +1750,7 @@
     {
       "cite": "IRC 134(b)(4)",
       "source": "federal/usc/sections/s3306.txt",
-      "quote": "134(b)(4)",
+      "quote": "127, 129, 134(b)(4), or 134(b)(5)",
       "where": "FutaTax.wages",
       "fate": "input",
       "note": "Check qualifying military care.",
@@ -1764,7 +1764,7 @@
     {
       "cite": "IRC 134(b)(5)",
       "source": "federal/usc/sections/s3306.txt",
-      "quote": "134(b)(5)",
+      "quote": "127, 129, 134(b)(4), or 134(b)(5)",
       "where": "FutaTax.wages",
       "fate": "input",
       "note": "Check qualifying military travel.",

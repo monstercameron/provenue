@@ -4506,19 +4506,21 @@ func structuredSettlementFactoringTax(paymentsAcquired, pricePaid, courtApproved
 	return halfUp(max(0, paymentsAcquired-pricePaid)*settlementFactoringRate, rateScale)
 }
 
-// CobraFailureTax computes the daily COBRA tax for one qualifying event, subject to the family cap and
-// examination minimum.
+// CobraFailureTax computes the COBRA charge for one event before annual limits or waivers. Count
+// through the earlier of correction and six months after required coverage ends, disregarding
+// nonpayment of premiums. Both periods start on the failure date.
 //
 // Law: IRC 4980B(b), (c)(1) to (c)(3)
 //
 // Arguments:
 //   - beneficiaries: People who lost coverage through the same event (whole number)
-//   - days: Days from the failure to its correction (whole number)
-//   - excusedDays: Days excused by reasonable diligence or timely correction with reasonable cause and no willful neglect (30 days from discovery, special church plan period under 414(e)(4)(C)) (whole number)
+//   - days: Days from the first failure through retroactive correction or the calculation date, inclusive (whole number)
+//   - excusedDays: Days excused within the shorter period on the COBRA correction log (whole number)
 //   - foundByIrs: Did the failure occur or continue during the examined period and remain uncorrected when notice was sent? (0 No, 1 Yes and minor, 2 Yes and more than minor)
 //   - smallAtEvent: Did all plan employers normally have fewer than 20 employees on a typical business day in the calendar year before the qualifying event? (0 No, 1 Yes)
 //   - exemptPlan: Is this a government or church plan? (0 No, 1 Yes)
-func CobraFailureTax(beneficiaries, days, excusedDays, foundByIrs, smallAtEvent, exemptPlan int64) (int64, error) {
+//   - deadlineDays: Days from that same failure through six months after the required coverage end on the administrator’s schedule, inclusive. Ignore any earlier cutoff for unpaid premiums. Enter zero if already past that date. (whole number)
+func CobraFailureTax(beneficiaries, days, excusedDays, foundByIrs, smallAtEvent, exemptPlan, deadlineDays int64) (int64, error) {
 	if beneficiaries < 0 || beneficiaries > 100 {
 		return 0, &RangeError{"CobraFailureTax", "beneficiaries", beneficiaries, 0, 100}
 	}
@@ -4537,19 +4539,23 @@ func CobraFailureTax(beneficiaries, days, excusedDays, foundByIrs, smallAtEvent,
 	if exemptPlan < 0 || exemptPlan > 1 {
 		return 0, &RangeError{"CobraFailureTax", "exemptPlan", exemptPlan, 0, 1}
 	}
-	return cobraFailureTax(beneficiaries, days, excusedDays, foundByIrs, smallAtEvent, exemptPlan), nil
+	if deadlineDays < 0 || deadlineDays > 3_660 {
+		return 0, &RangeError{"CobraFailureTax", "deadlineDays", deadlineDays, 0, 3_660}
+	}
+	return cobraFailureTax(beneficiaries, days, excusedDays, foundByIrs, smallAtEvent, exemptPlan, deadlineDays), nil
 }
 
-func cobraFailureTax(beneficiaries, days, excusedDays, foundByIrs, smallAtEvent, exemptPlan int64) int64 {
+func cobraFailureTax(beneficiaries, days, excusedDays, foundByIrs, smallAtEvent, exemptPlan, deadlineDays int64) int64 {
 	if smallAtEvent == 1 {
 		return 0
 	}
 	if exemptPlan == 1 {
 		return 0
 	}
+	period := min(days, deadlineDays)
 	perDay := min(beneficiaries*cobraFailurePerDay, cobraFailurePerDayFamily)
-	full := days * perDay
-	counted := max(0, days-excusedDays) * perDay
+	full := period * perDay
+	counted := max(0, period-excusedDays) * perDay
 	var least int64
 	if foundByIrs == 0 {
 		least = 0
@@ -4932,8 +4938,8 @@ func householdOwesFuta(highestQuarterThisYear, highestQuarterLastYear int64) int
 // Arguments:
 //   - taxableIncome: Taxable income under the general rule (cents)
 //   - investmentIncome: Taxable investment income (cents)
-//   - premiums: Net or direct written premiums for the year, whichever is more (cents)
-//   - elected: Is an 831(b) election in effect, and is the diversification test met? (0 No, 1 Yes)
+//   - premiums: Greater of total net and total direct written premiums for all companies in the controlled group (more than 50% ownership test) (cents)
+//   - elected: Does the election file show an active 831(b) election with a completed diversification schedule for this year? (0 No, 1 Yes)
 //   - year: Year of payment or start of tax year (0 2026, 1 2027)
 func SmallInsuranceCompanyTax(taxableIncome, investmentIncome, premiums, elected, year int64) (int64, error) {
 	if taxableIncome < -1_000_000_000_000 || taxableIncome > 1_000_000_000_000 {
@@ -5000,7 +5006,7 @@ func imputedUnderpayment(netIncrease, creditChange int64) int64 {
 // Law: IRC 7519(d)(1); 26 CFR 1.7519-1T(b)(5)
 //
 // Arguments:
-//   - netIncome: Net income of the base year (not below zero) (cents)
+//   - netIncome: Base-year net income after adding back guaranteed partner payments, with a floor of zero (cents)
 //   - deferralMonths: Months from the start of the fiscal year to December 31 (whole number)
 //   - ownerPayments: Payments to owners during the base year that are income to them, such as salary (cents)
 //   - ownerPaymentsEarly: The part of them paid during the deferral months (cents)
@@ -5075,6 +5081,9 @@ func fiscalYearRequiredPayment(netBaseYearIncome, onDeposit, exceededBefore int6
 //
 // Applies only if:
 //   - The company did not end all of its U.S. business completely in this year (26 CFR 1.884-2T(a)(1))
+//   - The corporation did not transfer part or all of its US assets to a US corporation it controlled in exchange for stock or securities under section 351. (26 CFR 1.884-2T(d)(1)–(3))
+//   - The corporate tax return shows no transfer of US assets in a section 381 liquidation or reorganization. (26 CFR 1.884-2T(c)(1)–(2))
+//   - The US earnings schedule and related asset and liability figures exclude the special shipping, export, real property stock, insurance and election items listed in section 884(d)(2). (IRC 884)
 func DividendEquivalentAmount(earnings, equityStart, equityEnd, accumulated int64) (int64, error) {
 	if earnings < -1_000_000_000_000 || earnings > 1_000_000_000_000 {
 		return 0, &RangeError{"DividendEquivalentAmount", "earnings", earnings, -1_000_000_000_000, 1_000_000_000_000}
@@ -5099,8 +5108,9 @@ func dividendEquivalentAmount(earnings, equityStart, equityEnd, accumulated int6
 	return max(0, earnings+min(0-growth, max(0, accumulated)))
 }
 
-// BranchProfitsTax computes the 30% tax on profit that a foreign company takes out of its U.S. branch,
-// on top of the 21% corporate tax. A treaty may set a lower rate.
+// BranchProfitsTax computes the 30% tax on profit that a foreign company takes out of its continuing
+// U.S. branch outside incorporation, liquidation or reorganization, on top of the 21% corporate tax. A
+// treaty may set a lower rate.
 //
 // Law: IRC 884(a), (e)
 //
@@ -5113,6 +5123,9 @@ func dividendEquivalentAmount(earnings, equityStart, equityEnd, accumulated int6
 //
 // Applies only if:
 //   - The company did not end all of its U.S. business completely in this year (26 CFR 1.884-2T(a)(1))
+//   - The corporation did not transfer part or all of its US assets to a US corporation it controlled in exchange for stock or securities under section 351. (26 CFR 1.884-2T(d)(1)–(3))
+//   - The corporate tax return shows no transfer of US assets in a section 381 liquidation or reorganization. (26 CFR 1.884-2T(c)(1)–(2))
+//   - The US earnings schedule and related asset and liability figures exclude the special shipping, export, real property stock, insurance and election items listed in section 884(d)(2). (IRC 884)
 func BranchProfitsTax(earnings, equityStart, equityEnd, accumulated, treatyRate int64) (int64, error) {
 	if earnings < -1_000_000_000_000 || earnings > 1_000_000_000_000 {
 		return 0, &RangeError{"BranchProfitsTax", "earnings", earnings, -1_000_000_000_000, 1_000_000_000_000}
@@ -5163,7 +5176,7 @@ func foreignTransportationIncomeTax(grossIncome int64) int64 {
 //   - ordinaryIncome: Ordinary income of the calendar year (cents)
 //   - capitalGain: Capital gain before ordinary loss (funds use October 31 or elected year end and adjust post-cutoff items) (cents)
 //   - priorShortfall: Last year's income not distributed by the end of last year (cents)
-//   - distributed: Current distributions including taxable retained amounts and net estimated-tax election adjustments (cents)
+//   - distributed: Current distributions including taxable retained amounts and net estimated-tax election adjustments. For funds, without exempt-interest dividends or section 855 carrybacks (cents)
 //   - ordinaryLoss: Net ordinary loss for the year (enter zero ordinary income if a loss) (cents)
 //   - priorExcess: Prior distributions above the grossed-up required distribution (cents)
 func ReitDistributionTax(ordinaryIncome, capitalGain, priorShortfall, distributed, ordinaryLoss, priorExcess int64) (int64, error) {
@@ -5201,7 +5214,7 @@ func reitDistributionTax(ordinaryIncome, capitalGain, priorShortfall, distribute
 //   - ordinaryIncome: Ordinary income of the calendar year (cents)
 //   - capitalGain: Capital gain before ordinary loss (funds use October 31 or elected year end and adjust post-cutoff items) (cents)
 //   - priorShortfall: Last year's income not distributed by the end of last year (cents)
-//   - distributed: Current distributions including taxable retained amounts and net estimated-tax election adjustments (cents)
+//   - distributed: Current distributions including taxable retained amounts and net estimated-tax election adjustments. For funds, without exempt-interest dividends or section 855 carrybacks (cents)
 //   - ordinaryLoss: Net ordinary loss for the year (enter zero ordinary income if a loss) (cents)
 //   - priorExcess: Prior distributions above the grossed-up required distribution (cents)
 //   - netCapitalGain: Section 1222(11) net capital gain for the same gain period, the minimum after ordinary losses (cents)
@@ -5450,8 +5463,8 @@ func smallEmployerHealthCredit(premiumsPaid, premiumLimit, fullTimeEmployees, av
 }
 
 // PensionStartupCredit computes the annual plan startup credit in the first three credit years. The
-// first-year headcount sets the rate during the two-year growth period unless a business transaction
-// caused the increase.
+// first credit year can precede the plan. Growth relief requires an earlier year with the plan in
+// place.
 //
 // Law: IRC 45E(a), (b), (c), (e)(4), Notice 2024-2 B-4 and footnote 1
 //
@@ -5460,8 +5473,10 @@ func smallEmployerHealthCredit(premiumsPaid, premiumLimit, fullTimeEmployees, av
 //   - employees: Employees paid at least $5,000 last year (whole number)
 //   - eligibleLowerPaid: Employees who may join the plan and are not highly compensated (whole number)
 //   - initial: Employees paid at least $5,000 in the year before the first startup credit year (whole number)
-//   - transaction: Did an acquisition, disposition or similar transaction cause the increase in that count since the first credit year? (0 No, 1 Yes)
-func PensionStartupCredit(startupCosts, employees, eligibleLowerPaid, initial, transaction int64) (int64, error) {
+//   - transaction: Did an acquisition, disposition or similar transaction cause the payroll count to cross the 50 or 100 employee threshold? (0 No, 1 Yes)
+//   - maintained: Before this claim year, did the employer establish and keep the plan for at least one year? (0 No, 1 Yes)
+//   - prior: Lowest count paid at least $5,000 in the year preceding any earlier year with this plan in place during the credit period. Enter zero if there was no such year. (whole number)
+func PensionStartupCredit(startupCosts, employees, eligibleLowerPaid, initial, transaction, maintained, prior int64) (int64, error) {
 	if startupCosts < 0 || startupCosts > 1_000_000_000_000 {
 		return 0, &RangeError{"PensionStartupCredit", "startupCosts", startupCosts, 0, 1_000_000_000_000}
 	}
@@ -5477,16 +5492,27 @@ func PensionStartupCredit(startupCosts, employees, eligibleLowerPaid, initial, t
 	if transaction < 0 || transaction > 1 {
 		return 0, &RangeError{"PensionStartupCredit", "transaction", transaction, 0, 1}
 	}
-	return pensionStartupCredit(startupCosts, employees, eligibleLowerPaid, initial, transaction), nil
+	if maintained < 0 || maintained > 1 {
+		return 0, &RangeError{"PensionStartupCredit", "maintained", maintained, 0, 1}
+	}
+	if prior < 0 || prior > 5_000_000 {
+		return 0, &RangeError{"PensionStartupCredit", "prior", prior, 0, 5_000_000}
+	}
+	return pensionStartupCredit(startupCosts, employees, eligibleLowerPaid, initial, transaction, maintained, prior), nil
 }
 
-func pensionStartupCredit(startupCosts, employees, eligibleLowerPaid, initial, transaction int64) int64 {
-	var size int64
+func pensionStartupCredit(startupCosts, employees, eligibleLowerPaid, initial, transaction, maintained, prior int64) int64 {
+	var afterGrace int64
 	if transaction == 1 {
-		size = max(employees, initial)
+		afterGrace = employees
 	} else {
-		size = initial
+		if maintained == 1 {
+			afterGrace = min(employees, prior)
+		} else {
+			afterGrace = employees
+		}
 	}
+	size := max(initial, afterGrace)
 	if eligibleLowerPaid == 0 {
 		return 0
 	}
@@ -6132,7 +6158,7 @@ func heavyVehicleUseTax(weight, months, logging, expectedMiles, actualMiles, agr
 // Law: IRC 4051(a)(1), (d)
 //
 // Arguments:
-//   - price: Taxable price including parts and preparation before trade-in, excluding federal excise and qualifying retail taxes (cents)
+//   - price: Invoice price including parts and preparation before trade-in, without federal excise or separately stated state or local retail tax (cents)
 //   - tireTax: Federal tire tax (IRC 4071) already paid on its tires (cents)
 //   - markup: Does the 4% manufacturer markup apply to this truck or tractor (exclude trailers and remanufactured vehicles)? (0 No, 1 Yes)
 func HeavyTruckRetailTax(price, tireTax, markup int64) (int64, error) {
@@ -7031,7 +7057,7 @@ func arrowShaftTax(shafts, year int64) int64 {
 // Law: IRC 4181
 //
 // Arguments:
-//   - price: Taxable sale price (cents)
+//   - price: Manufacturer or importer sale price with packing, before federal excise, using wholesale comparison for retail or related sales (cents)
 //   - article: Kind of article (0 Pistol or revolver, 1 Other firearm, 2 Shells or cartridges)
 //   - produced: Firearms made or imported by the entire controlled group this calendar year (whole number)
 //   - military: Purchased with funds appropriated for a military department? (0 No, 1 Yes)

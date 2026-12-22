@@ -662,10 +662,10 @@ theorem individualAmt_correct (m m' r c st : Int) (h : m ≤ m') :
   · intro hz; rw [show max 0 (amtTentative m st - (r + c) * 200000) = 0 by omega]; rfl
   · show 0 ≤ (max 0 (amtTentative m st - (r + c) * 200000) + 200000 / 2) / 200000; omega
 
-/-- **Inside the phase-out the AMT rate is 42%, higher than any regular bracket.**
+/-- **A $10,000 increase adds $4,200 of tentative minimum tax in this joint example.**
 Law: IRC 55(b)(1)(A)(ii) and 55(d)(4)(A)(ii)(IV): 28% on a base that grows by $1.50 for each extra dollar.
-Says: for a joint return, $10,000 more income between $1,000,000 and $1,280,400 adds $4,200 of tentative minimum tax (shown at $1,100,000).
-Why: the top regular rate is 37%. An owner who exercises options or has large state tax add-backs in this band pays more on the margin than any rate table shows. The rate was 35% in 2025. -/
+Says: on a 2026 joint return with zero regular tax and foreign tax credit, increasing alternative minimum taxable income from $1,100,000 to $1,110,000 adds $4,200 of tentative minimum tax.
+Why: the exemption drops $5,000, so the 28% rate applies to $15,000 of additional base. Actual additional tax also depends on regular tax and credits. -/
 theorem amt_marginal_42 : individualAmt.run [111000000, 0, 0, 1] = individualAmt.run [110000000, 0, 0, 1] + 420000 := by decide +kernel
 
 /-! ## Theorems: business income deduction -/
@@ -986,10 +986,10 @@ theorem beat_bounds (m r c re o k : Int) (hr : 0 ≤ r) (ho : 0 ≤ o) :
   simp only [hu]
   by_cases h : k = 1 <;> simp only [h, reduceIte, show ¬ ((0:Int) = 1) by decide] <;> refine ⟨?_, ?_, ?_, ?_⟩ <;> omega
 
-/-- **Without credits the base erosion tax only bites when modified income is more than twice taxable income.**
+/-- **At the ordinary 10.5% rate, twice taxable income is a zero-tax boundary without credits.**
 Law: IRC 59A(b)(1)(A) (10.5 percent) and 11(b) (21 percent).
-Says: with no credits and modified taxable income at most twice taxable income, the tax is zero.
-Why: 10.5% is exactly half of 21%. A first screen for a company with foreign affiliates. -/
+Says: for a group with no section 581 bank or registered securities dealer, no credits and regular tax of 21%, modified taxable income at most twice taxable income gives zero base erosion tax.
+Why: 10.5% is exactly half of 21%. The additional percentage point in section 59A(b)(2) changes that comparison. -/
 theorem beat_zero_when (m i : Int) (h : m ≤ 2 * i) : beat.run [m, corporate.run [i], 0, 0, 0, 0] = 0 := by
   rw [beat_eval]; unfold beatSpec
   show max 0 ((max 0 m * 10500 + 100000 / 2) / 100000 - max 0 ((max 0 i * 21000 + 100000 / 2) / 100000 - max 0 (0 - (0 + (min 0 (max 0 ((max 0 m * 10500 + 100000 / 2) / 100000 - max 0 ((max 0 i * 21000 + 100000 / 2) / 100000 - max 0 (0 - (0 + 0))))) * 80000 + 100000 / 2) / 100000)))) = 0

@@ -52,3 +52,4 @@ NonresidentAlienAddOn	2026-01-01	2026-12-31	The wages are paid in 2026
 LateReturnPenalty	2027-01-01	2027-12-31	The return had to be filed in 2027
 IntentionalInformationReturnPenalty	2027-01-01	2027-12-31	The return had to be filed in 2027
 LatePaymentPenalty	default	default	as it does since July 2026 for most taxpayers
+HeavyTruckRetailTax	default	default	The transaction occurred before October 1, 2028.
