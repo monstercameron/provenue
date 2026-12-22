@@ -147,6 +147,17 @@ def finish (out : Option System.FilePath) (es : List (Entry × TaxKernel.Rule)) 
   let n := (exported.filter fun r => own.contains r.fn || other.contains r.fn).length
   logInfo m!"agreement: {exported.length} exported rules, answer fixed for {n} (own restatement {own.size}, independent specification {other.size}), not fixed {exported.length - n}; {helpers} internal functions also fixed"
 
+/-- Theorems of the two libraries rest on Lean's three standard axioms only: no `sorry`, no axiom of ours, no compiled evaluation. -/
+def axiomsStandard (env : Environment) : CommandElabM Unit := do
+  for i in [0:env.header.moduleNames.size] do
+    if [`Agreement, `Spec].contains (env.header.moduleNames[i]!).getRoot then
+      let md := env.header.moduleData[i]!
+      for (n, info) in md.constNames.zip md.constants do
+        if let .axiomInfo _ := info then throwError "{n} is an axiom"
+        if let .thmInfo _ := info then
+          for a in ← liftCoreM (collectAxioms n) do
+            unless [``propext, ``Classical.choice, ``Quot.sound].contains a do throwError "{n} is not proved: it uses {a}"
+
 /-- The whole audit. With a file name it also writes the result as JSON. -/
 def audit (out : Option System.FilePath := none) : CommandElabM Unit := do
   let env ← getEnv
@@ -155,6 +166,7 @@ def audit (out : Option System.FilePath := none) : CommandElabM Unit := do
     | .error e => throwError e
   ok (specIsolated (imports env))
   filesComplete env
+  axiomsStandard env
   let es ← ok (entries env)
   let items ← es.mapM fun e => do
     let get := mkIdent (if e.author = "" then ``Fixes.rule else ``Agrees.rule)

@@ -97,6 +97,11 @@ theorem floor {t n d : Int} (h : Floor t n d) (hd : 0 < d := by decide) : t = Sp
 theorem halfUp_eq {n d : Int} (h : 0 < d) : halfUp.run [n, d] = Spec.roundHalfUp n d := near (halfUp_nearest n d h) h
 theorem ceilDiv_eq {n d : Int} (h : 0 < d) : ceilDiv.run [n, d] = Spec.roundUp n d := ceil (ceilDiv_ceil n d h) h
 
+/-- The words of `Spec.Basic` as minimum and maximum. -/
+theorem excess_eq (x f : Int) : Spec.excess x f = max 0 (x - f) := by unfold Spec.excess; omega
+theorem upTo_eq (x l : Int) : Spec.upTo x l = min x l := by unfold Spec.upTo; omega
+theorem atLeast_eq (x l : Int) : Spec.atLeast x l = max x l := by unfold Spec.atLeast; omega
+
 /-- The same fraction in other units rounds to the same number. -/
 theorem round_scale {n d n' d' : Int} (h : 0 < d) (h' : 0 < d') (e : n * d' = n' * d) : Spec.roundHalfUp n d = Spec.roundHalfUp n' d' := by
   refine Nearest.unique (n := n * d') (d := d * d') (Int.mul_pos h h') ?_ ?_
@@ -270,7 +275,7 @@ macro "settle" : tactic => `(tactic| simp only [Spec.line, Spec.Yes, ↓reduceIt
 /-- Finish an equation between the rule and its restatement by unfolding the given definitions, for rules that are linear apart from choices. -/
 syntax "law" ("[" ident,* "]")? : tactic
 macro_rules
-  | `(tactic| law) => `(tactic| law [])
+  | `(tactic| law) => `(tactic| law [Spec.percentOf])
   | `(tactic| law [$ds,*]) => `(tactic| (
       (try rounding)
       (try simp only [$[$ds:ident],*, Spec.percentOf, Spec.brackets, Spec.slice, Spec.excess, Spec.upTo, Spec.atLeast])
@@ -278,10 +283,19 @@ macro_rules
       (try simp only [Spec.roundHalfUp, Spec.roundUp, Spec.cutOff, Spec.brackets, Spec.slice, Spec.excess, Spec.upTo])
       first | done | rfl | omega | ((repeat' split) <;> omega) | grind))
 
+/-- Write both sides with roundings, minimum and maximum only, and work out known choices. For rules where `law` needs help. -/
+syntax "plain" ("[" ident,* "]")? : tactic
+macro_rules
+  | `(tactic| plain) => `(tactic| plain [Spec.percentOf])
+  | `(tactic| plain [$ds,*]) => `(tactic| (
+      (try rounding)
+      (try simp only [$[$ds:ident],*, Spec.percentOf, Spec.brackets, Spec.slice, excess_eq, upTo_eq, atLeast_eq])
+      (try settle)))
+
 /-- Finish an equation between two roundings whose fractions are equal but contain products of inputs. -/
 syntax "fraction" ("[" ident,* "]")? : tactic
 macro_rules
-  | `(tactic| fraction) => `(tactic| fraction [])
+  | `(tactic| fraction) => `(tactic| fraction [Spec.percentOf])
   | `(tactic| fraction [$ds,*]) => `(tactic| (
       (try rounding)
       (try simp only [$[$ds:ident],*, Spec.percentOf])
