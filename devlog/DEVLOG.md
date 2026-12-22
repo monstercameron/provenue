@@ -1232,3 +1232,18 @@ So seven rounds of 25 random theorems had shown a small part of what was missing
 Not known: how many of the 160 are right. The amounts of the law come from one reader. Review 011 draws gaps and "no effect" entries and tries to refute both.
 Repair waits for that review and for repair F, which works in the same files. Plan for the exemptions: a list in Lean with one passage for each item, taken from the ledger, that the owner can go through; not one question
 "does an exemption apply?", and not 104 separate questions.
+
+### 118 · 2026-12-22 15:22:46 · PHASE · Theorem round 8 and review 011 started
+
+Round 8 (25 theorems against the law): claude-opus-5-6; round 7 was read by gpt-6.2-sol. It is the first round after repair C, so it can draw rewritten federal rules.
+Review 011: gpt-6.2-sol draws 30 gaps and 30 harmless entries of the Florida ledger and tries to refute them. No finished round or review waits for an answer.
+
+### 119 · 2026-12-22 15:25:02 · RESULT · An answer now carries the question that it answers (review 010, findings 21 to 23)
+
+Author: gpt-6.2-sol. The key of an answer is the SHA-256 of the question's exact text, no longer its position. If a condition is reworded, old answers are refused; if conditions are reordered, they stay valid.
+Rejected: a name for each condition in the Lean registry. A name can stay the same while the meaning of the question changes, and that is the error that we want to exclude.
+Tested against the running server by the author and by Go tests here: all answers in reverse order 200 and $6,050.00; an unknown or old key 422 `condition_unknown`; a missing answer 422 `condition_missing`;
+the same key twice 400; a field that does not exist 400. A rule without conditions answers `no_conditions_recorded`.
+The lead changed one text: "No conditions recorded for this rule" did not say what follows from it. It now says that the rule can have exceptions that nobody asks about.
+This breaks older clients of `rules.eval`. Nobody is known to use it.
+A limit: the hash ties an answer to the words of the question, not to the arguments. A client that keeps the answers of one sale and sends them with another sale is not noticed. Finding 24 covers the case of the portal.
