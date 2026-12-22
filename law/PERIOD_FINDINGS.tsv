@@ -1,0 +1,13 @@
+rule	source	constants	effect
+AllRoomTaxes	miami-dade/pubs/balharbour-fees-fy2027.txt	mdcBalHarbourRoomRate	Effect none known: the older resort tax packet of the village (balharbour-btr-2023.txt) prints the same rates, 4%, 2% and 10%, but no period.
+LocalRoomTaxes	miami-dade/pubs/balharbour-fees-fy2027.txt	mdcBalHarbourRoomRate	Effect none known: the older resort tax packet of the village (balharbour-btr-2023.txt) prints the same rates, 4%, 2% and 10%, but no period.
+BalHarbourResortTaxLatePenalty	miami-dade/pubs/balharbour-fees-fy2027.txt	mdcBalHarbourLateFirst	Effect none known: the older resort tax packet of the village (balharbour-btr-2023.txt) prints the same rates, 4%, 2% and 10%, but no period.
+LocalBusinessTax	miami-dade/pubs/citt-reo-2012-lbt-fees.txt	mdcLbt\w+	Effect unknown: no newer complete schedule could be opened. The rule says so and asks the user to confirm the amount.
+LocalBusinessTaxEatingPlace	miami-dade/pubs/citt-reo-2012-lbt-fees.txt	mdcLbt\w+	Effect unknown: no newer complete schedule could be opened. The rule says so and asks the user to confirm the amount.
+LocalBusinessTaxOfficeSpace	miami-dade/pubs/citt-reo-2012-lbt-fees.txt	mdcLbt\w+	Effect unknown: no newer complete schedule could be opened. The rule says so and asks the user to confirm the amount.
+LocalBusinessTaxParking	miami-dade/pubs/citt-reo-2012-lbt-fees.txt	mdcLbt\w+	Effect unknown: no newer complete schedule could be opened. The rule says so and asks the user to confirm the amount.
+RailroadTier2	federal/pubs/fr-2025-21000-tier2-2026.htm	railroadTier2(Employee|Employer|Representative)	$0.00: the notice for 2027 (fr-2026-23384-tier2-2027.htm) sets the same 4.9 and 13.1 percent. The rule would not have noticed a change.
+PensionContributionCredit	federal/pubs/n-25-67.txt	planContributionWageLimit	$0.00: the notice for 2027 (irb-2026-48.txt) says that the limit remains $110,000.
+EstimatedTaxAddition	federal/pubs/i2210.raw.txt	interestDaysInYear	$0.00: the worksheet for 2025 divides by 365 days, and no day from April 2026 to May 2027 falls in a leap year.
+FloridaFirePremiumPart	florida/pubs/dr908.txt	flFireShare\w+	Effect unknown: the percentages are those of the return for 2025. The Department may change them (s. 624.515(1)(b)); the return for 2026 is not in the archive.
+HeavyVehicleUseTax	federal/pubs/i2290.raw.txt	heavy(Farm)?SuspensionMiles	$0.00: IRC 4483(d) sets 5,000 and 7,500 miles without a date.
