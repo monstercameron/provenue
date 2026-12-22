@@ -45,6 +45,11 @@ def line (i : Int) : List Int → Int
   | [] => 0
   | first :: rest => if i = 0 then first else line (i - 1) rest
 
+/-- "For each": the sum of `f 0`, `f 1` and so on, `n` terms. -/
+def total (f : Int → Int) : Nat → Int
+  | 0 => 0
+  | n + 1 => total f n + f n
+
 /-- A yes-or-no fact is given as 0 (no) or 1 (yes). -/
 abbrev Yes (fact : Int) : Prop := fact = 1
 

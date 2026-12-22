@@ -54,10 +54,11 @@ def Own.qbi (businessIncome taxableIncome capitalGain : Int) : Int :=
 def Own.averageEmployees (fullTimeMonths partTimeHours : Int) : Int := cutOff (120 * fullTimeMonths + partTimeHours) (120 * 12)
 /-- IRC 4980H(c)(2)(A): "an average of at least 50 full-time employees": 50 x 12 months x 120 hours. -/
 def Own.isLarge (fullTimeMonths partTimeHours : Int) : Int := if fullTimeMonths * 120 + partTimeHours ≥ 72000 then 1 else 0
-/-- IRC 4980H(a), (c)(1): each month, one twelfth of $3,340 for each full-time employee, whose number "shall be reduced by 30". -/
-def Own.noCoverage (fullTime : Int) : Int := roundHalfUp (334000 * excess fullTime 30) 12
-/-- IRC 4980H(b)(1): one twelfth of $5,010 for each employee with a credit; (b)(2): never more than the payment under (a). -/
-def Own.inadequateCoverage (fullTime credited : Int) : Int := upTo (roundHalfUp (501000 * credited) 12) (Own.noCoverage fullTime)
+/-- IRC 4980H(a), (c)(1): each month, one twelfth of the yearly amount for each full-time employee, whose number "shall be reduced by 30". $3,340 for 2026 (year 0, Rev. Proc. 2025-26) and
+$3,780 for 2027 (year 1, Rev. Proc. 2026-22). -/
+def Own.noCoverage (fullTime year : Int) : Int := roundHalfUp (line year [334000, 378000] * excess fullTime 30) 12
+/-- IRC 4980H(b)(1): one twelfth of $5,010 (2026) or $5,670 (2027) for each employee with a credit; (b)(2): never more than the payment under (a). -/
+def Own.inadequateCoverage (fullTime credited year : Int) : Int := upTo (roundHalfUp (line year [501000, 567000] * credited) 12) (Own.noCoverage fullTime year)
 /-- IRC 6656(b)(1)(A): "2 percent if the failure is for not more than 5 days", "5 percent if ... more than 5 days but not more than 15 days", "10 percent if ... more than 15 days". -/
 def Own.lateDeposit (deposit daysLate : Int) : Int :=
   if daysLate = 0 then 0
@@ -90,8 +91,8 @@ theorem qbiThreshold_fixed : Fixes qbiThreshold Own.qbiThreshold := by inputs s;
 theorem qbi_fixed : Fixes qbi Own.qbi := by inputs q t g; law [Own.qbi]
 theorem aleSize_fixed : Fixes aleSize Own.averageEmployees := by inputs f h; law [Own.averageEmployees]
 theorem aleTest_fixed : Fixes aleTest Own.isLarge := by inputs f h; law [Own.isLarge]
-theorem acaNoOffer_fixed : Fixes acaNoOffer Own.noCoverage := by inputs n; law [Own.noCoverage]
-theorem acaOffer_fixed : Fixes acaOffer Own.inadequateCoverage := by inputs n c; law [Own.inadequateCoverage, Own.noCoverage]
+theorem acaNoOffer_fixed : Fixes acaNoOffer Own.noCoverage := by inputs n y; each_choice y <;> law [Own.noCoverage]
+theorem acaOffer_fixed : Fixes acaOffer Own.inadequateCoverage := by inputs n c y; each_choice y <;> law [Own.inadequateCoverage, Own.noCoverage]
 theorem lateDeposit_fixed : Fixes lateDeposit Own.lateDeposit := by inputs d n; law [Own.lateDeposit]
 
 end Agreement.FederalIncome
