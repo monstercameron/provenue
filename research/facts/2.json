@@ -1,0 +1,2877 @@
+[
+  {
+    "id": "OwesBaseErosionTax",
+    "amount": [
+      {
+        "fact": "The numerator is aggregate base erosion tax benefits, and the denominator includes chapter deductions and specified reinsurance and expatriated-entity benefits.",
+        "cite": "IRC §59A(c)(4)(A)",
+        "file": "law/federal/usc/sections/s59A.txt",
+        "quote": "the aggregate amount of base erosion tax benefits of the taxpayer for the taxable year"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The taxpayer is a corporation other than a RIC, REIT, or S corporation.",
+        "cite": "IRC §59A(e)(1)(A)",
+        "file": "law/federal/usc/sections/s59A.txt",
+        "quote": "other than a regulated investment company, a real estate investment trust, or an S corporation"
+      },
+      {
+        "statement": "The three-year average of annual gross receipts is at least $500 million.",
+        "cite": "IRC §59A(e)(1)(B)",
+        "file": "law/federal/usc/sections/s59A.txt",
+        "quote": "are at least $500,000,000"
+      },
+      {
+        "statement": "The base erosion percentage is at least 3%, or at least 2% for a taxpayer in the specified affiliated group with a bank or registered securities dealer.",
+        "cite": "IRC §59A(e)(1)(C)",
+        "file": "law/federal/usc/sections/s59A.txt",
+        "quote": "3 percent (2 percent in the case of a taxpayer described in subsection (b)(2)(B)) or higher"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Aggregate persons treated as one employer under §52(a), disregarding the specified foreign corporation exclusion.",
+        "cite": "IRC §59A(e)(3)",
+        "file": "law/federal/usc/sections/s59A.txt",
+        "quote": "All persons treated as a single employer under subsection (a) of section 52 shall be treated as 1 person"
+      },
+      {
+        "statement": "For foreign persons generally count only effectively connected receipts, but include aggregated US persons' receipts regardless of this screen.",
+        "cite": "IRC §59A(e)(2)",
+        "file": "law/federal/usc/sections/s59A.txt",
+        "quote": "which is effectively connected with the conduct of a trade or business within the United States"
+      },
+      {
+        "statement": "The denominator excludes §§172, 245A and 250 deductions as well as qualifying services and qualified derivative deductions.",
+        "cite": "IRC §59A(c)(4)(B)",
+        "file": "law/federal/usc/sections/s59A.txt",
+        "quote": "any deduction allowed under section 172, 245A, or 250 for the taxable year"
+      },
+      {
+        "statement": "Eligible services supplied at cost without markup can be excluded.",
+        "cite": "IRC §59A(d)(5)",
+        "file": "law/federal/usc/sections/s59A.txt",
+        "quote": "the total services cost with no markup component"
+      },
+      {
+        "statement": "Certain taxable payments actually withheld under §§1441 or 1442 are excluded from tax benefits, with an adjustment under the treaty-rate rules.",
+        "cite": "IRC §59A(c)(2)(B)",
+        "file": "law/federal/usc/sections/s59A.txt",
+        "quote": "with respect to which tax has been deducted and withheld under section 1441 or 1442"
+      },
+      {
+        "statement": "Apply similar §448 rules for short years, aggregation over available years and predecessor receipts where applicable.",
+        "cite": "IRC §59A(e)(2)(B)",
+        "file": "law/federal/usc/sections/s59A.txt",
+        "quote": "Rules similar to the rules of subparagraphs (B), (C), and (D) of section 448(c)(3) shall apply"
+      },
+      {
+        "statement": "A corporation in existence for fewer than the full three years uses the available period, including current-year receipts under the instructions.",
+        "cite": "Form 8991 instructions, line 1f",
+        "file": "law/federal/pubs/i8991.txt",
+        "quote": "period that it was in existence (which includes the current"
+      }
+    ],
+    "payer": "Applicable corporation, applying the aggregation rules where relevant.",
+    "period": "Current-year base erosion share and average annual gross receipts over the three preceding tax years.",
+    "dates": "Applies in 2026 and 2027.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "BaseErosionTax",
+    "amount": [
+      {
+        "fact": "The current general rate on modified taxable income is 10.5%.",
+        "cite": "IRC §59A(b)(1)(A)",
+        "file": "law/federal/usc/sections/s59A.txt",
+        "quote": "an amount equal to 10.5 percent"
+      },
+      {
+        "fact": "The rate is one percentage point higher for a member of a qualifying group with a bank or registered securities dealer.",
+        "cite": "IRC §59A(b)(2)",
+        "file": "law/federal/usc/sections/s59A.txt",
+        "quote": "shall be increased by one percentage point"
+      },
+      {
+        "fact": "Modified income ignores base erosion tax benefits and the base erosion percentage of the §172 deduction.",
+        "cite": "IRC §59A(c)(1)",
+        "file": "law/federal/usc/sections/s59A.txt",
+        "quote": "the base erosion percentage of any net operating loss deduction allowed under section 172 for the taxable year"
+      },
+      {
+        "fact": "Regular tax liability is reduced to no less than zero by credits in excess of the protected research and limited housing and energy credits.",
+        "cite": "IRC §59A(b)(1)(B)",
+        "file": "law/federal/usc/sections/s59A.txt",
+        "quote": "reduced (but not below zero) by the excess (if any) of"
+      },
+      {
+        "fact": "For the listed section 38 credits, protect up to 80% of the lesser of those credits or BEAT calculated without that protection.",
+        "cite": "IRC §59A(b)(1)(B)(ii)(II)",
+        "file": "law/federal/usc/sections/s59A.txt",
+        "quote": "80 percent of the lesser of the amount of such credits or the base erosion minimum tax amount"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The corporation must qualify as an applicable taxpayer under §59A(e).",
+        "cite": "IRC §59A(a)",
+        "file": "law/federal/usc/sections/s59A.txt",
+        "quote": "on each applicable taxpayer for any taxable year"
+      },
+      {
+        "statement": "The product of the applicable rate and modified taxable income must exceed adjusted regular tax liability for there to be tax.",
+        "cite": "IRC §59A(b)(1)",
+        "file": "law/federal/usc/sections/s59A.txt",
+        "quote": "the excess (if any) of"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "For §163(j) taxpayers allocate the interest deduction reduction to unrelated parties first.",
+        "cite": "IRC §59A(c)(3)",
+        "file": "law/federal/usc/sections/s59A.txt",
+        "quote": "allocable first to interest paid or accrued to persons who are not related parties"
+      },
+      {
+        "statement": "Properly reported qualifying derivative payments are generally excluded, but ordinary payments in disguise and nonderivative components remain in scope.",
+        "cite": "IRC §59A(h)(1)–(3)",
+        "file": "law/federal/usc/sections/s59A.txt",
+        "quote": "any qualified derivative payment shall not be treated as a base erosion payment"
+      }
+    ],
+    "payer": "Applicable corporation pays the additional federal tax.",
+    "period": "One calculation per taxable year, based on that year's taxable income, tax benefits, net operating loss deduction and credits.",
+    "dates": "The 10.5% rate and revised credit rules apply to taxable years beginning after December 31, 2025.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "ExcessBusinessLoss",
+    "amount": [
+      {
+        "fact": "The 2026 threshold is $256,000, or $512,000 on a joint return.",
+        "cite": "Rev. Proc. 2025-32 §4.31",
+        "file": "law/federal/pubs/rp-25-32.raw.txt",
+        "quote": "$256,000 ($512,000 for joint returns)."
+      },
+      {
+        "fact": "The 2027 threshold is $264,000, or $528,000 on a joint return.",
+        "cite": "Rev. Proc. 2026-35 §4.33",
+        "file": "law/federal/pubs/rp-26-35.raw.txt",
+        "quote": "$264,000 ($528,000 for joint returns)."
+      },
+      {
+        "fact": "A loss disallowed by this rule becomes an NOL for determining carryovers to later years.",
+        "cite": "IRC §461(l)(2)",
+        "file": "law/federal/usc/sections/s461.txt",
+        "quote": "shall be treated as a net operating loss for the taxable year"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The taxpayer is noncorporate.",
+        "cite": "IRC §461(l)(1)",
+        "file": "law/federal/usc/sections/s461.txt",
+        "quote": "a taxpayer other than a corporation"
+      },
+      {
+        "statement": "For a partnership or S corporation the test applies to each owner using allocable items.",
+        "cite": "IRC §461(l)(4)",
+        "file": "law/federal/usc/sections/s461.txt",
+        "quote": "this subsection shall be applied at the partner or shareholder level"
+      },
+      {
+        "statement": "Apply the passive activity loss rules before the excess business loss test.",
+        "cite": "IRC §461(l)(6)",
+        "file": "law/federal/usc/sections/s461.txt",
+        "quote": "This subsection shall be applied after the application of section 469."
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Exclude employee-service amounts and disregard §§172 and 199A deductions.",
+        "cite": "IRC §461(l)(3)(A)",
+        "file": "law/federal/usc/sections/s461.txt",
+        "quote": "attributable to any trade or business of performing services as an employee"
+      },
+      {
+        "statement": "Exclude capital loss deductions and cap included capital gains at the lesser of business-only and overall capital gain net income.",
+        "cite": "IRC §461(l)(3)(B)",
+        "file": "law/federal/usc/sections/s461.txt",
+        "quote": "Deductions for losses from sales or exchanges of capital assets shall not be taken into account"
+      }
+    ],
+    "payer": "Noncorporate taxpayer, including a partner or S corporation shareholder on the owner's return.",
+    "period": "Aggregate qualifying trades and businesses for the taxpayer's taxable year.",
+    "dates": "Inflation base reset starts with years beginning in 2026. The old sunset printed in the body of §461(l)(1) is removed for years beginning after 2026 under the archived amendment note.",
+    "rounding": "Statutory inflation-adjusted threshold rounds to the nearest $1,000 under §461(l)(3)(C).",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "UnrelatedBusinessIncomeTax",
+    "amount": [
+      {
+        "fact": "The §511(a) corporate rate is 21% of unrelated business taxable income.",
+        "cite": "IRC §11(b)",
+        "file": "law/federal/usc/sections/s11.txt",
+        "quote": "21 percent of taxable income."
+      },
+      {
+        "fact": "Compute each business separately, including NOLs, and floor each at zero before adding them together.",
+        "cite": "IRC §512(a)(6)",
+        "file": "law/federal/usc/sections/s512.txt",
+        "quote": "with respect to any such trade or business shall not be less than zero"
+      },
+      {
+        "fact": "Generally take a single $1,000 specific deduction, excluding it from NOL computations.",
+        "cite": "IRC §512(b)(12)",
+        "file": "law/federal/usc/sections/s512.txt",
+        "quote": "there shall be allowed a specific deduction of $1,000"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The organization is a covered exempt entity or state college or university or its wholly owned corporation.",
+        "cite": "IRC §511(a)(2)",
+        "file": "law/federal/usc/sections/s511.txt",
+        "quote": "which is exempt, except as provided in this part or part II"
+      },
+      {
+        "statement": "The organization has gross income from an unrelated business regularly carried on.",
+        "cite": "IRC §512(a)(1)",
+        "file": "law/federal/usc/sections/s512.txt",
+        "quote": "from any unrelated trade or business (as defined in section 513) regularly carried on by it"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Covered exempt trusts use §1(e) trust rates.",
+        "cite": "IRC §511(b)(1)",
+        "file": "law/federal/usc/sections/s511.txt",
+        "quote": "a tax computed as provided in section 1(e)"
+      },
+      {
+        "statement": "Passive sources such as dividends, interest, royalties and qualifying rents generally are excluded, with exceptions including debt-financed income.",
+        "cite": "IRC §512(b)(1)–(4)",
+        "file": "law/federal/usc/sections/s512.txt",
+        "quote": "There shall be excluded all dividends, interest"
+      },
+      {
+        "statement": "Businesses run mostly by unpaid workers, certain convenience businesses and sales of substantially donated merchandise are excluded.",
+        "cite": "IRC §513(a)(1)–(3)",
+        "file": "law/federal/usc/sections/s513.txt",
+        "quote": "substantially all the work in carrying on such trade or business is performed for the organization without compensation"
+      }
+    ],
+    "payer": "The exempt organization or trust pays the tax.",
+    "period": "Taxable year, with separate business computations before aggregation and the specific deduction.",
+    "dates": "Applies in 2026 and 2027.",
+    "rounding": "Form 990-T permits whole-dollar reporting if used for all amounts. Drop amounts under 50 cents and increase amounts from 50 to 99 cents to the next dollar. Add the underlying amounts before rounding a line total.",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "HealthPlanResearchFee",
+    "amount": [
+      {
+        "fact": "Multiply average covered lives by $3.84 when the year ends from October 1, 2025 through September 30, 2026.",
+        "cite": "Notice 2025-61, as recited in Notice 2026-69 II",
+        "file": "law/federal/pubs/irb-2026-48.txt",
+        "quote": "on or after October 1, 2025, and before October 1, 2026, is $3.84."
+      },
+      {
+        "fact": "Multiply average covered lives by $4.05 when the year ends from October 1, 2026 through September 30, 2027.",
+        "cite": "Notice 2026-69 III",
+        "file": "law/federal/pubs/irb-2026-48.txt",
+        "quote": "on or after October 1, 2026, and before October 1, 2027, is $4.05."
+      },
+      {
+        "fact": "A sponsor can use the actual count, snapshot or qualifying Form 5500 method.",
+        "cite": "26 CFR 46.4376-1(c)(2)",
+        "file": "law/federal/cfr/t26/part46.txt",
+        "quote": "The actual count method (described in paragraph (c)(2)(iii) of this section)"
+      },
+      {
+        "fact": "Apply the correct end-date rate and pay annually on the second-quarter Form 720 by July 31 of the next calendar year.",
+        "cite": "Form 720 instructions, IRS No. 133",
+        "file": "law/federal/pubs/i720.raw.txt",
+        "quote": "no later than July 31 of the calendar year immediately following the last day of the policy year or plan year"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "An insured policy covers US residents, including residents of US possessions under §4377.",
+        "cite": "IRC §4375(c)(1)",
+        "file": "law/federal/usc/sections/s4375.txt",
+        "quote": "issued with respect to individuals residing in the United States"
+      },
+      {
+        "statement": "A self-insured plan is maintained by a listed sponsor and provides some accident or health coverage other than through insurance.",
+        "cite": "IRC §4376(c)(1)–(2)",
+        "file": "law/federal/usc/sections/s4376.txt",
+        "quote": "any portion of such coverage is provided other than through an insurance policy"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Insurance substantially all of whose coverage consists of excepted benefits is excluded.",
+        "cite": "IRC §4375(c)(2)",
+        "file": "law/federal/usc/sections/s4375.txt",
+        "quote": "substantially all of its coverage is of excepted benefits described in section 9832(c)"
+      },
+      {
+        "statement": "Lives covered under exempt government programs such as Medicare and Medicaid are excluded.",
+        "cite": "IRC §4377(b)(2)",
+        "file": "law/federal/usc/sections/s4377.txt",
+        "quote": "no fee shall be imposed under section 4375 or section 4376 on any covered life under such program"
+      },
+      {
+        "statement": "A sponsor of a mixed plan can exclude lives covered solely by the fully insured options when counting for the self-insured fee.",
+        "cite": "26 CFR 46.4376-1(c)(2)(vii)",
+        "file": "law/federal/cfr/t26/part46.txt",
+        "quote": "lives covered solely by the fully-insured options"
+      },
+      {
+        "statement": "A qualifying FSA or HRA can count only the participant as one life, with separate conditions when there is another applicable self-insured plan.",
+        "cite": "26 CFR 46.4376-1(c)(2)(vi)",
+        "file": "law/federal/cfr/t26/part46.txt",
+        "quote": "may treat each participant's health FSA or HRA as covering a single life"
+      }
+    ],
+    "payer": "The insurance issuer pays for specified policies. The plan sponsor pays for applicable self-insured plans.",
+    "period": "Average covered lives during each policy or plan year. Report on Form 720 by July 31 of the following calendar year.",
+    "dates": "Rate changes October 1 by year-end date. The statute ends the fee for policy and plan years ending after September 30, 2029.",
+    "rounding": "silent",
+    "two_readings": [
+      "The printed regulations retain the pre-extension 2019 sunset. Read together with the later 2029 statutory sunset and Notice 2026-69, the 2019 date is superseded, and the regulations still supply the counting methods."
+    ],
+    "missing_from_archive": [
+      "The indexed rate for policy and plan years ending October 1, 2027 through September 30, 2028 is unavailable."
+    ]
+  },
+  {
+    "id": "MisclassifiedWorkerTax",
+    "amount": [
+      {
+        "fact": "The ordinary income withholding liability is 1.5% of §3401 wages.",
+        "cite": "IRC §3509(a)(1)",
+        "file": "law/federal/usc/sections/s3509.txt",
+        "quote": "1.5 percent of the wages (as defined in section 3401)"
+      },
+      {
+        "fact": "The ordinary employee FICA liability is 20% of the normal employee amount.",
+        "cite": "IRC §3509(a)(2)",
+        "file": "law/federal/usc/sections/s3509.txt",
+        "quote": "20 percent of the amount imposed under such subchapter"
+      },
+      {
+        "fact": "Reporting failure increases the rates to 3% of wages and 40% of employee FICA unless due to reasonable cause without willful neglect.",
+        "cite": "IRC §3509(b)(1)",
+        "file": "law/federal/usc/sections/s3509.txt",
+        "quote": "unless such failure is due to reasonable cause and not willful neglect"
+      },
+      {
+        "fact": "The full employer share of Social Security and Medicare remains due.",
+        "cite": "IRS Pub. 15 (2026) §2",
+        "file": "law/federal/pubs/p15-2026.raw.txt",
+        "quote": "You continue to owe the full employer share of social security and Medicare taxes."
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "An employer failed to withhold federal income tax or employee FICA because it treated an employee as a nonemployee.",
+        "cite": "IRC §3509(a)",
+        "file": "law/federal/usc/sections/s3509.txt",
+        "quote": "by reason of treating such employee as not being an employee"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "The reduced liability is unavailable for intentional disregard.",
+        "cite": "IRC §3509(c)",
+        "file": "law/federal/usc/sections/s3509.txt",
+        "quote": "intentional disregard of the requirement to deduct and withhold such tax"
+      },
+      {
+        "statement": "The rule is unavailable if the employer withheld federal income tax on the wages but failed to withhold employee FICA.",
+        "cite": "IRC §3509(d)(2)",
+        "file": "law/federal/usc/sections/s3509.txt",
+        "quote": "the employer deducted and withheld any amount of the tax imposed by chapter 24 on such wages"
+      },
+      {
+        "statement": "The rule does not determine FICA for specified statutory employees under §3121(d)(3).",
+        "cite": "IRC §3509(d)(3)",
+        "file": "law/federal/usc/sections/s3509.txt",
+        "quote": "an individual described in subsection (d)(3) of section 3121"
+      }
+    ],
+    "payer": "The employer pays the computed liability and cannot recover it from the worker. The worker's own tax liability is unchanged.",
+    "period": "Compute for each affected worker using wages for the year and applicable employment tax bases.",
+    "dates": "Applies in 2026 and 2027.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "NonresidentAlienAddOn",
+    "amount": [
+      {
+        "fact": "The 2026 Table 1 add-ons are $226.90 weekly, $453.80 biweekly, $491.70 semimonthly, $983.30 monthly, $2,950 quarterly, $5,900 semiannually, $11,800 annually and $45.40 daily.",
+        "cite": "Pub. 15-T (2026), Table 1",
+        "file": "law/federal/pubs/p15t-2026.raw.txt",
+        "quote": "$226.90 453.80 491.70 983.30 2,950.00 5,900.00 11,800.00 45.40"
+      },
+      {
+        "fact": "The 2026 Table 2 add-ons in the same payroll-period order are $309.60, $619.20, $670.80, $1,341.70, $4,025, $8,050, $16,100 and $61.90.",
+        "cite": "Pub. 15-T (2026), Table 2",
+        "file": "law/federal/pubs/p15t-2026.raw.txt",
+        "quote": "$309.60 619.20 670.80 1,341.70 4,025.00 8,050.00 16,100.00 61.90"
+      },
+      {
+        "fact": "The 2027 Table 1 add-ons in the same payroll-period order are $236.50, $473.10, $512.50, $1,025, $3,075, $6,150, $12,300 and $47.30.",
+        "cite": "Pub. 15-T (2027), Table 1",
+        "file": "law/federal/pubs/p15t.raw.txt",
+        "quote": "$236.50 473.10 512.50 1,025.00 3,075.00 6,150.00 12,300.00 47.30"
+      },
+      {
+        "fact": "The 2027 Table 2 add-ons in the same payroll-period order are $319.20, $638.50, $691.70, $1,383.30, $4,150, $8,300, $16,600 and $63.80.",
+        "cite": "Pub. 15-T (2027), Table 2",
+        "file": "law/federal/pubs/p15t.raw.txt",
+        "quote": "$319.20 638.50 691.70 1,383.30 4,150.00 8,300.00 16,600.00 63.80"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The nonresident alien employee performs services within the US and has wages subject to federal income tax withholding.",
+        "cite": "Pub. 15-T (2026), NRA instructions",
+        "file": "law/federal/pubs/p15t-2026.raw.txt",
+        "quote": "who have wages subject to income tax withholding"
+      },
+      {
+        "statement": "Use Table 1 only for first wages before 2020 and no 2020-or-later Form W-4.",
+        "cite": "Pub. 15-T (2026), Step 1, Table 1",
+        "file": "law/federal/pubs/p15t-2026.raw.txt",
+        "quote": "before 2020 and has not submitted a Form W-4 for 2020 or later"
+      },
+      {
+        "statement": "Use Table 2 if a 2020-or-later W-4 was submitted or the employee first received wages in 2020 or later.",
+        "cite": "Pub. 15-T (2026), Step 1, Table 2",
+        "file": "law/federal/pubs/p15t-2026.raw.txt",
+        "quote": "has submitted a Form W-4 for 2020 or later or was first paid wages in 2020 or later"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Exclude nonresident alien students and business apprentices from India.",
+        "cite": "Pub. 15-T (2026), NRA caution",
+        "file": "law/federal/pubs/p15t-2026.raw.txt",
+        "quote": "Nonresident alien students from India and business apprentices from India aren’t subject to this procedure."
+      },
+      {
+        "statement": "Exclude supplemental payments subject to mandatory 37% withholding or where optional flat 22% withholding is used.",
+        "cite": "Pub. 15-T (2026), supplemental wages",
+        "file": "law/federal/pubs/p15t-2026.raw.txt",
+        "quote": "37% mandatory flat rate withholding applies or if the 22% optional flat rate withholding is being used"
+      },
+      {
+        "statement": "The add-on affects income withholding alone and is omitted from Form W-2, FICA, FUTA and income tax liability.",
+        "cite": "Pub. 15-T (2026), Step 2",
+        "file": "law/federal/pubs/p15t-2026.raw.txt",
+        "quote": "solely for calculating income tax withholding on the wages of the nonresident alien employee"
+      },
+      {
+        "statement": "If an employer uses the optional bridge to convert the older W-4, it uses Table 2 and enters $4,300 for the second adjustment.",
+        "cite": "Pub. 15-T (2027), Optional Computational Bridge",
+        "file": "law/federal/pubs/p15t.raw.txt",
+        "quote": "use Table 2 when adding an amount to their wages"
+      }
+    ],
+    "payer": "Employer computes and withholds federal income tax from the employee's wages.",
+    "period": "Add to wages for the payroll period, or per day for daily or miscellaneous periods.",
+    "dates": "Use the Pub. 15-T table for the withholding year, with separate published 2026 and 2027 values.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "FutaCreditAdjustment",
+    "amount": [
+      {
+        "fact": "Total ordinary credits are capped at 90% of federal gross tax, equivalent to 5.4% of the federal wage base.",
+        "cite": "IRC §3302(c)(1)",
+        "file": "law/federal/usc/sections/s3302.txt",
+        "quote": "shall not exceed 90 percent of the tax"
+      },
+      {
+        "fact": "Add eligible timely contributions and an experience-rate credit on eligible state taxable wages at the difference between 5.4% and the lower assigned rate.",
+        "cite": "2026 Form 940 instructions, line 10 worksheet lines 2–4",
+        "file": "law/federal/pubs/i940-2026.raw.txt",
+        "quote": "The difference between 5.4% (0.054) and your assigned experience rate"
+      },
+      {
+        "fact": "Credit 90% of the lesser of eligible late payments or remaining credit capacity, then add the still-unused credit capacity to Form 940.",
+        "cite": "2026 Form 940 instructions, line 10 worksheet lines 5–7",
+        "file": "law/federal/pubs/i940-2026.raw.txt",
+        "quote": "line 5c x 0.900 = line 5d"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "Some taxable FUTA wages were excluded by the state or the employer paid state unemployment tax after the Form 940 deadline.",
+        "cite": "2026 Form 940 instructions, line 10",
+        "file": "law/federal/pubs/i940-2026.raw.txt",
+        "quote": "Some of the taxable FUTA wages you paid were excluded from state unemployment tax"
+      },
+      {
+        "statement": "Line 9 does not apply.",
+        "cite": "2026 Form 940 instructions, line 9",
+        "file": "law/federal/pubs/i940-2026.raw.txt",
+        "quote": "If line 9 applies to you, lines 10 and 11 don’t apply to you."
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Contributions sent to the wrong state fund may count as paid earlier when corrected.",
+        "cite": "IRC §3302(a)(4)",
+        "file": "law/federal/usc/sections/s3302.txt",
+        "quote": "shall, for purposes of credit against the tax, be deemed to have been made at the time of the erroneous payment"
+      },
+      {
+        "statement": "A bankruptcy estate trustee without fault may get 100% of the otherwise allowable late-payment credit.",
+        "cite": "IRC §3302(a)(5)",
+        "file": "law/federal/usc/sections/s3302.txt",
+        "quote": "if the failure to pay contributions on time was without fault by the trustee"
+      },
+      {
+        "statement": "Exclude interest, penalties, employee contributions, administrative charges and voluntary contributions to reduce the assigned rate.",
+        "cite": "2026 Form 940 instructions, line 10",
+        "file": "law/federal/pubs/i940-2026.raw.txt",
+        "quote": "Don’t include any penalties, interest, or unemployment taxes deducted from your employees’ pay"
+      },
+      {
+        "statement": "The statutory additional-credit comparison uses the lower of 5.4% and the highest applicable state rate, even though the worksheet normally presents the calculation with 5.4%.",
+        "cite": "IRC §3302(b)",
+        "file": "law/federal/usc/sections/s3302.txt",
+        "quote": "or to a rate of 5.4 percent, whichever rate is lower."
+      }
+    ],
+    "payer": "An employer calculates the credit and any line 10 increase on Form 940.",
+    "period": "Calendar year. Classify payments by their timing relative to the Form 940 filing deadline.",
+    "dates": "Worksheet as printed for 2026. Statutory credit rules also apply in 2027.",
+    "rounding": "The 2026 line 10 worksheet says not to round figures.",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "FutaTaxForYear",
+    "amount": [
+      {
+        "fact": "The gross tax is 6% of taxable FUTA wages.",
+        "cite": "IRC §3301",
+        "file": "law/federal/usc/sections/s3301.txt",
+        "quote": "equal to 6 percent of the total wages"
+      },
+      {
+        "fact": "The base includes the first $7,000 of includible wages per employee, with qualifying predecessor wages counting toward the cap.",
+        "cite": "IRC §3306(b)(1)",
+        "file": "law/federal/usc/sections/s3306.txt",
+        "quote": "equal to $7,000 with respect to employment has been paid to an individual"
+      },
+      {
+        "fact": "Start with 0.6% on line 8 assuming full credit, then add applicable lines 9, 10 and 11.",
+        "cite": "2026 Form 940 instructions, lines 8–12",
+        "file": "law/federal/pubs/i940-2026.raw.txt",
+        "quote": "line 7 by 0.006 and then enter the result on line 8."
+      },
+      {
+        "fact": "California has a 1.5% credit reduction in 2026, and the archived Schedule A lists no reduction for Florida.",
+        "cite": "2026 Schedule A (Form 940), Step 2",
+        "file": "law/federal/pubs/f940sa-2026.raw.txt",
+        "quote": "California is 0.015 (1.5%)."
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "Generally the business paid $1,500 or more in a quarter or employed at least one worker on days in 20 distinct weeks, measured over the current or preceding calendar year.",
+        "cite": "IRC §3306(a)(1)",
+        "file": "law/federal/usc/sections/s3306.txt",
+        "quote": "during any calendar quarter in the calendar year or the preceding calendar year paid wages of $1,500 or more"
+      },
+      {
+        "statement": "Farm and household employment use separate coverage tests.",
+        "cite": "IRC §3306(a)(2)–(3)",
+        "file": "law/federal/usc/sections/s3306.txt",
+        "quote": "paid wages of $20,000 or more for agricultural labor"
+      },
+      {
+        "statement": "Household employer coverage applies to at least $1,000 of cash wages for covered domestic services in a calendar quarter of the current or preceding year.",
+        "cite": "IRC §3306(a)(3)",
+        "file": "law/federal/usc/sections/s3306.txt",
+        "quote": "paid wages in cash of $1,000 or more for such service."
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "For all wages excluded from state unemployment, add 5.4% and skip lines 10 and 11. An assigned 0% state rate alone is different.",
+        "cite": "2026 Form 940 instructions, line 9",
+        "file": "law/federal/pubs/i940-2026.raw.txt",
+        "quote": "the state assigned you a tax rate of 0%."
+      },
+      {
+        "statement": "A federal advance to a state may reduce the credit for wages attributable to that state.",
+        "cite": "IRC §3302(c)(2)(A)",
+        "file": "law/federal/usc/sections/s3302.txt",
+        "quote": "the wages paid by such taxpayer during such taxable year which are attributable to such State"
+      },
+      {
+        "statement": "Employment by qualifying §501(c)(3) organizations is excluded.",
+        "cite": "IRC §3306(c)(8)",
+        "file": "law/federal/usc/sections/s3306.txt",
+        "quote": "organization described in section 501(c)(3) which is exempt from income tax under section 501(a)"
+      },
+      {
+        "statement": "Exclude wages not subject to state unemployment tax when measuring federal credit-reduction wages on Schedule A.",
+        "cite": "2026 Schedule A (Form 940), Step 2",
+        "file": "law/federal/pubs/f940sa-2026.raw.txt",
+        "quote": "wages that were excluded from state unemployment tax."
+      }
+    ],
+    "payer": "The employer pays FUTA.",
+    "period": "Calendar year, applying a separate wage cap per employee and adding all Form 940 adjustments.",
+    "dates": "2026 Form 940 instructions and Schedule A are archived. Statutory rates apply in 2027, but verify the year's state reductions.",
+    "rounding": "Form 940 permits rounding all form entries to whole dollars, adding cents before rounding the line total. The line 10 worksheet itself is unrounded.",
+    "two_readings": [],
+    "missing_from_archive": [
+      "2027 final state-by-state credit reduction determinations and final Form 940 instructions."
+    ]
+  },
+  {
+    "id": "FarmWagesTaxable",
+    "amount": [
+      {
+        "fact": "Cash agricultural wages reach the employee test when paid wages total at least $150 in the year.",
+        "cite": "IRC §3121(a)(8)(B)(i)",
+        "file": "law/federal/usc/sections/s3121.txt",
+        "quote": "the cash remuneration paid in such year by the employer to the employee for such labor is $150 or more"
+      },
+      {
+        "fact": "The alternative employer-wide test is at least $2,500 of agricultural labor expenditures in the year.",
+        "cite": "IRC §3121(a)(8)(B)(ii)",
+        "file": "law/federal/usc/sections/s3121.txt",
+        "quote": "the employer’s expenditures for agricultural labor in such year equal or exceed $2,500"
+      },
+      {
+        "fact": "The employer-wide test counts cash and noncash farmwork pay, and meeting either applicable test brings in all cash farm wages for the worker.",
+        "cite": "Pub. 15 (2026) §9, farmwork tests",
+        "file": "law/federal/pubs/p15-2026.raw.txt",
+        "quote": "cash wages that you pay to an employee during the year for farmwork"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The payment is cash for agricultural labor within the statutory definition.",
+        "cite": "IRC §3121(a)(8)(A)–(B)",
+        "file": "law/federal/usc/sections/s3121.txt",
+        "quote": "cash remuneration paid by an employer in any calendar year to an employee for agricultural labor"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "The $2,500 employer test cannot bring in a qualifying customary piece-rate hand harvest worker who commutes daily from a permanent home and worked in agriculture fewer than 13 weeks the prior calendar year.",
+        "cite": "IRC §3121(a)(8)(B)",
+        "file": "law/federal/usc/sections/s3121.txt",
+        "quote": "has been employed in agriculture less than 13 weeks during the preceding calendar year"
+      },
+      {
+        "statement": "Agricultural labor by certain admitted temporary foreign workers is excluded from employment.",
+        "cite": "IRC §3121(b)(1)",
+        "file": "law/federal/usc/sections/s3121.txt",
+        "quote": "on a temporary basis to perform agricultural labor"
+      },
+      {
+        "statement": "In-home domestic service on a for-profit farm instead uses the indexed domestic-service threshold.",
+        "cite": "IRC §3121(a)(7)(B)",
+        "file": "law/federal/usc/sections/s3121.txt",
+        "quote": "including domestic service on a farm operated for profit"
+      },
+      {
+        "statement": "Exclude wages of a child under 18 working for a parent’s sole proprietorship or a partnership consisting solely of the child’s parents, but count them for the employer test.",
+        "cite": "Pub. 15 (2026) §9, farmwork exceptions",
+        "file": "law/federal/pubs/p15-2026.raw.txt",
+        "quote": "these wages count toward the $2,500 test for determining whether other farmworkers’ wages are subject to social security and Medicare taxes."
+      }
+    ],
+    "payer": "Employer pays employer FICA and generally withholds employee FICA on covered wages.",
+    "period": "Per employer and employee calendar year, with an employer-wide annual threshold as an alternative.",
+    "dates": "Thresholds apply in 2026 and 2027.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "IsSemiweeklyDepositor",
+    "amount": [
+      {
+        "fact": "Use the originally reported liability and disregard amendments filed after the original due date.",
+        "cite": "26 CFR 31.6302-1(b)(4)(ii)",
+        "file": "law/federal/cfr/t26/part31.txt",
+        "quote": "The employment tax liability reported on the original return"
+      },
+      {
+        "fact": "A new employer enters zero for the period before starting or acquiring the business.",
+        "cite": "26 CFR 31.6302-1(b)(4)(i)",
+        "file": "law/federal/cfr/t26/part31.txt",
+        "quote": "New employers shall be treated as having employment tax liabilities of zero"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The lookback aggregate must exceed $50,000 for ordinary semiweekly status.",
+        "cite": "26 CFR 31.6302-1(b)(2)–(3)",
+        "file": "law/federal/cfr/t26/part31.txt",
+        "quote": "the aggregate amount of employment taxes reported for the lookback period exceeds $50,000."
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "A monthly depositor subject to the $100,000 rule switches the next day and remains semiweekly through the next calendar year.",
+        "cite": "26 CFR 31.6302-1(b)(2)(ii)",
+        "file": "law/federal/cfr/t26/part31.txt",
+        "quote": "for the remainder of the calendar year and for the following calendar year"
+      },
+      {
+        "statement": "Form 944 filers, recent Form 944 filers and Form 943 agricultural filers use the second preceding calendar year for their applicable lookback.",
+        "cite": "26 CFR 31.6302-1(b)(4)(i), (g)(4)",
+        "file": "law/federal/cfr/t26/part31.txt",
+        "quote": "the second calendar year preceding the current calendar year"
+      }
+    ],
+    "payer": "The employer deposits the employment taxes.",
+    "period": "Determine status annually. Form 941 lookback normally spans four quarters ending June 30 of the preceding calendar year.",
+    "dates": "Ordinary Form 941 lookback is July 1, 2024 to June 30, 2025 for 2026 and July 1, 2025 to June 30, 2026 for 2027.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "IsNextDayDepositDue",
+    "amount": [
+      {
+        "fact": "Accumulate only within the calendar month for a monthly depositor or the applicable Wednesday–Friday or Saturday–Tuesday period for a semiweekly depositor.",
+        "cite": "26 CFR 31.6302-1(c)(3)(i)–(ii)",
+        "file": "law/federal/cfr/t26/part31.txt",
+        "quote": "only those employment taxes accumulated in the Wednesday-Friday or Saturday-Tuesday semi-weekly period"
+      },
+      {
+        "fact": "Once the threshold triggers, stop accumulating after that day and start again on the next day.",
+        "cite": "Pub. 15 (2026) §11",
+        "file": "law/federal/pubs/p15-2026.raw.txt",
+        "quote": "stop accumulating at the end of that day and begin to accumulate anew on the next day."
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "Employment taxes reach $100,000 or more on a day within the relevant deposit period.",
+        "cite": "26 CFR 31.6302-1(c)(3)",
+        "file": "law/federal/cfr/t26/part31.txt",
+        "quote": "$100,000 or more of employment taxes"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "The deadline skips Saturday, Sunday and District of Columbia legal holidays.",
+        "cite": "26 CFR 31.6302-1(c)(3)–(4)",
+        "file": "law/federal/cfr/t26/part31.txt",
+        "quote": "If the next day is a Saturday, Sunday, or legal holiday in the District of Columbia"
+      }
+    ],
+    "payer": "Employer must deposit by EFT.",
+    "period": "Accumulate within the month's or semiweekly period's applicable boundaries, and restart after the trigger day.",
+    "dates": "Applies in 2026 and 2027.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "MayPayWithForm941",
+    "amount": [],
+    "conditions": [
+      {
+        "statement": "The current or immediately preceding quarter has accumulated employment tax below $2,500.",
+        "cite": "26 CFR 31.6302-1(f)(4)(i)–(ii)",
+        "file": "law/federal/cfr/t26/part31.txt",
+        "quote": "if the total amount of accumulated employment taxes for the immediately preceding quarter was less than $2,500"
+      },
+      {
+        "statement": "The full amount is paid by deposit or with a timely filed return.",
+        "cite": "26 CFR 31.6302-1(f)(4)(i)",
+        "file": "law/federal/cfr/t26/part31.txt",
+        "quote": "fully deposited or remitted with a timely filed return for the return period"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "The prior-quarter safe harbor cannot override a current next-day deposit obligation.",
+        "cite": "26 CFR 31.6302-1(f)(4)(ii)",
+        "file": "law/federal/cfr/t26/part31.txt",
+        "quote": "unless § 31.6302-1(c)(3) applies to require a deposit at the close of the next day"
+      },
+      {
+        "statement": "Use total taxes after adjustments and nonrefundable credits to test the line 12 threshold.",
+        "cite": "2026 Form 941 instructions, line 12",
+        "file": "law/federal/pubs/i941-2026.raw.txt",
+        "quote": "nonrefundable credits (line 12) are less than $2,500"
+      }
+    ],
+    "payer": "Employer may remit with a timely Form 941 or deposit the full balance.",
+    "period": "Current quarterly return using the current or immediately preceding quarter's employment taxes.",
+    "dates": "Applies in 2026 and 2027.",
+    "rounding": "Form 941 instructions use dollars and cents and prohibit whole-dollar rounding of return entries.",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "DepositShortfallAllowed",
+    "amount": [
+      {
+        "fact": "The largest permitted shortfall is the greater of $100 or 2% of the deposit required.",
+        "cite": "26 CFR 31.6302-1(f)(1)(i)",
+        "file": "law/federal/cfr/t26/part31.txt",
+        "quote": "the greater of $100 or 2 percent of the amount of employment taxes required to be deposited"
+      },
+      {
+        "fact": "The shortfall is the required deposit less what was deposited for that period.",
+        "cite": "26 CFR 31.6302-1(f)(2)",
+        "file": "law/federal/cfr/t26/part31.txt",
+        "quote": "over the amount deposited for the period"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The employer pays the shortfall by the applicable make-up date.",
+        "cite": "26 CFR 31.6302-1(f)(1)(ii)",
+        "file": "law/federal/cfr/t26/part31.txt",
+        "quote": "on or before the shortfall make-up date"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "A monthly depositor makes up the shortfall by the quarterly return due date.",
+        "cite": "26 CFR 31.6302-1(f)(3)(i)",
+        "file": "law/federal/cfr/t26/part31.txt",
+        "quote": "no later than the due date for the quarterly return"
+      },
+      {
+        "statement": "For a semiweekly or one-day deposit, the deadline is the earlier of the return due date or the first Wednesday or Friday on or after the 15th of the month following the month the deposit was due.",
+        "cite": "26 CFR 31.6302-1(f)(3)(ii)",
+        "file": "law/federal/cfr/t26/part31.txt",
+        "quote": "on or before the first Wednesday or Friday (whichever is earlier)"
+      }
+    ],
+    "payer": "Employer deposits the shortfall, or remits it with the return where authorized.",
+    "period": "One deposit obligation for the monthly, semiweekly or next-day deposit period.",
+    "dates": "Applies in 2026 and 2027.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "ForeignSellerWithholding",
+    "amount": [
+      {
+        "fact": "The general rate is 15% of amount realized.",
+        "cite": "IRC §1445(a)",
+        "file": "law/federal/usc/sections/s1445.txt",
+        "quote": "15 percent of the amount realized on the disposition"
+      },
+      {
+        "fact": "Withhold 10% on a buyer residence if amount realized is over $300,000 and at most $1 million.",
+        "cite": "IRC §1445(c)(4)",
+        "file": "law/federal/usc/sections/s1445.txt",
+        "quote": "subsection (a) shall be applied by substituting “10 percent” for “15 percent”."
+      },
+      {
+        "fact": "The gross amount realized can include noncash property and liabilities assumed, as well as cash.",
+        "cite": "Pub. 515 (2026), Amount realized",
+        "file": "law/federal/pubs/p515-2026.raw.txt",
+        "quote": "liability assumed by the transferee"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "A foreign person disposes of a US real property interest as defined by §897(c).",
+        "cite": "IRC §1445(a)",
+        "file": "law/federal/usc/sections/s1445.txt",
+        "quote": "a United States real property interest (as defined in section 897(c)) by a foreign person"
+      },
+      {
+        "statement": "For the $300,000 exception an individual buyer or family member must have definite plans to occupy the property at least half the days used by anyone in each of the first two 12-month periods, ignoring vacancy.",
+        "cite": "26 CFR 1.1445-2(d)(1)",
+        "file": "law/federal/cfr/t26/part1.txt",
+        "quote": "at least 50 percent of the number of days that the property is used by any person"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "A property acquired for the buyer's residential use is exempt when amount realized does not exceed $300,000.",
+        "cite": "IRC §1445(b)(5)",
+        "file": "law/federal/usc/sections/s1445.txt",
+        "quote": "the amount realized for the property does not exceed $300,000."
+      },
+      {
+        "statement": "A proper nonforeign certification (possibly through a qualified substitute) removes withholding unless known false or otherwise disqualified.",
+        "cite": "IRC §1445(b)(2), (7), (9)",
+        "file": "law/federal/usc/sections/s1445.txt",
+        "quote": "the transferor’s United States taxpayer identification number and that the transferor is not a foreign person."
+      },
+      {
+        "statement": "Certain domestic corporation affidavits, qualifying IRS statements and sales of regularly traded stock can remove withholding.",
+        "cite": "IRC §1445(b)(3)–(6)",
+        "file": "law/federal/usc/sections/s1445.txt",
+        "quote": "regularly traded on an established securities market"
+      },
+      {
+        "statement": "A determination of the seller's maximum tax liability or an IRS reduced-withholding determination can limit the required amount.",
+        "cite": "IRC §1445(c)(1)–(2)",
+        "file": "law/federal/usc/sections/s1445.txt",
+        "quote": "as the transferor’s maximum tax liability"
+      },
+      {
+        "statement": "An eligible nonrecognition transaction can avoid withholding if the prescribed notice is given.",
+        "cite": "26 CFR 1.1445-2(d)(2)",
+        "file": "law/federal/cfr/t26/part1.txt",
+        "quote": "the transferor is not required to recognize any gain or loss with respect to the transfer"
+      }
+    ],
+    "payer": "Buyer withholds and remits against the foreign seller's tax.",
+    "period": "Each disposition, based on the amount realized.",
+    "dates": "Applies in 2026 and 2027.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "LateReturnPenalty",
+    "amount": [
+      {
+        "fact": "Ordinary rate is 5% per month or part of a month, capped at 25%.",
+        "cite": "IRC §6651(a)(1)",
+        "file": "law/federal/usc/sections/s6651.txt",
+        "quote": "with an additional 5 percent for each additional month or fraction thereof"
+      },
+      {
+        "fact": "Compute on the tax required to be shown less timely payments and allowable credits.",
+        "cite": "IRC §6651(b)(1)",
+        "file": "law/federal/usc/sections/s6651.txt",
+        "quote": "by the amount of any part of the tax which is paid on or before the date prescribed for payment"
+      },
+      {
+        "fact": "For an income tax return required in 2027 that is more than 60 days late, the floor is the lesser of $535 or 100% of tax required after applicable reductions.",
+        "cite": "Rev. Proc. 2025-32 §4.52",
+        "file": "law/federal/pubs/rp-25-32.raw.txt",
+        "quote": "less than the lesser of $535 or 100 percent"
+      },
+      {
+        "fact": "The instructions for the 2025 S corporation return show the $525 adjusted minimum, limited by tax due.",
+        "cite": "2025 Form 1120-S instructions, late filing",
+        "file": "law/federal/pubs/i1120s.txt",
+        "quote": "the smaller of the tax due or $525."
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "A covered return was filed after its prescribed filing date including extensions.",
+        "cite": "IRC §6651(a)(1)",
+        "file": "law/federal/usc/sections/s6651.txt",
+        "quote": "determined with regard to any extension of time for filing"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Subtract the late payment penalty for overlapping months without taking the filing penalty below the applicable minimum.",
+        "cite": "IRC §6651(c)(1)",
+        "file": "law/federal/usc/sections/s6651.txt",
+        "quote": "shall be reduced by the amount of the addition under paragraph (2) of subsection (a)"
+      },
+      {
+        "statement": "Reasonable cause without willful neglect excuses the failure.",
+        "cite": "IRC §6651(a)(1)",
+        "file": "law/federal/usc/sections/s6651.txt",
+        "quote": "reasonable cause and not due to willful neglect"
+      },
+      {
+        "statement": "Fraudulent late filing substitutes 15% monthly and a 75% ceiling.",
+        "cite": "IRC §6651(f)",
+        "file": "law/federal/usc/sections/s6651.txt",
+        "quote": "by substituting “75 percent” for “25 percent”."
+      }
+    ],
+    "payer": "The taxpayer whose covered return is late.",
+    "period": "Per return, counting every month or fraction of a month of lateness.",
+    "dates": "Use required filing calendar year. The archived 2025 Form 1120-S instructions show the $525 minimum for the 2026 filing cycle, and Rev. Proc. 2025-32 gives $535 for 2027.",
+    "rounding": "The statutory inflation adjustment rounds down to the next $5 multiple.",
+    "two_readings": [],
+    "missing_from_archive": [
+      "Rev. Proc. 2024-40 with the 2026 minimum adjustment is referenced but not included as a standalone primary text. The 2025 Form 1120-S instructions corroborate the figure for that filing cycle."
+    ]
+  },
+  {
+    "id": "LatePaymentPenalty",
+    "amount": [
+      {
+        "fact": "The ordinary rate is 0.5% per month or part, up to 25%.",
+        "cite": "IRC §6651(a)(2)",
+        "file": "law/federal/usc/sections/s6651.txt",
+        "quote": "with an additional 0.5 percent for each additional month or fraction thereof"
+      },
+      {
+        "fact": "Reduce monthly tax by eligible credits and amounts paid by the beginning of that month, and use required tax if it is lower than what is shown.",
+        "cite": "IRC §6651(b)(2), (c)(2)",
+        "file": "law/federal/usc/sections/s6651.txt",
+        "quote": "paid on or before the beginning of such month"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "Tax shown on a covered return remains unpaid after the payment deadline including any extension to pay.",
+        "cite": "IRC §6651(a)(2)",
+        "file": "law/federal/usc/sections/s6651.txt",
+        "quote": "determined with regard to any extension of time for payment"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "The rate rises to 1% for months beginning after the earlier of ten days after levy notice or demand for immediate payment.",
+        "cite": "IRC §6651(d)(1)–(2)",
+        "file": "law/federal/usc/sections/s6651.txt",
+        "quote": "by substituting “1 percent” for “0.5 percent”"
+      },
+      {
+        "statement": "A timely filing individual gets a 0.25% monthly rate during months when a §6159 installment agreement for that tax is in effect.",
+        "cite": "IRC §6651(h)",
+        "file": "law/federal/usc/sections/s6651.txt",
+        "quote": "during which an installment agreement under section 6159 is in effect"
+      },
+      {
+        "statement": "Reasonable cause without willful neglect excuses the penalty, and estimated taxes are outside this section.",
+        "cite": "IRC §6651(a)(2), (e)",
+        "file": "law/federal/usc/sections/s6651.txt",
+        "quote": "This section shall not apply to any failure to pay any estimated tax"
+      },
+      {
+        "statement": "Tax required but not shown uses the separate notice-and-demand rule, with 21 calendar days to pay, or ten business days for demands of at least $100,000.",
+        "cite": "IRC §6651(a)(3)",
+        "file": "law/federal/usc/sections/s6651.txt",
+        "quote": "10 business days if the amount for which such notice and demand is made equals or exceeds $100,000"
+      }
+    ],
+    "payer": "The taxpayer owing the tax or treated as owing an imputed underpayment under §6651(i).",
+    "period": "Per return, recalculating unpaid balance for each month or fractional month.",
+    "dates": "Applies in 2026 and 2027.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "CorporateEstimatedInstallment",
+    "amount": [
+      {
+        "fact": "Ordinarily each installment is 25% of the required annual payment.",
+        "cite": "IRC §6655(d)(1)(A)",
+        "file": "law/federal/usc/sections/s6655.txt",
+        "quote": "25 percent of the required annual payment"
+      },
+      {
+        "fact": "The annual base is the lesser of 100% current tax and 100% eligible prior tax. Prior tax requires a 12-month year with a return showing liability.",
+        "cite": "IRC §6655(d)(1)(B)",
+        "file": "law/federal/usc/sections/s6655.txt",
+        "quote": "100 percent of the tax shown on the return of the corporation for the preceding taxable year"
+      },
+      {
+        "fact": "A corporation is large if it or a predecessor had at least $1 million taxable income in any of the preceding three years, adjusted for controlled groups and without certain carryovers.",
+        "cite": "IRC §6655(g)(2)",
+        "file": "law/federal/usc/sections/s6655.txt",
+        "quote": "had taxable income of $1,000,000 or more for any taxable year during the testing period"
+      },
+      {
+        "fact": "Regular corporate, specified insurance, alternative minimum, BEAT and §887 taxes enter the computation as applicable, less the designated credits.",
+        "cite": "IRC §6655(g)(1)",
+        "file": "law/federal/usc/sections/s6655.txt",
+        "quote": "the credits against tax provided by part IV of subchapter A of chapter 1."
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "Current-year tax must reach $500 before the ordinary estimated underpayment addition can apply.",
+        "cite": "IRC §6655(f)",
+        "file": "law/federal/usc/sections/s6655.txt",
+        "quote": "the tax shown on the return for such taxable year (or, if no return is filed, the tax) is less than $500"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "A large corporation can use prior tax only for its first installment and catches up with the next installment.",
+        "cite": "IRC §6655(d)(2)(B)",
+        "file": "law/federal/usc/sections/s6655.txt",
+        "quote": "shall be recaptured by increasing the amount of the next required installment"
+      },
+      {
+        "statement": "A properly established lower annualized or qualifying seasonal installment may be used, with recapture in later installments.",
+        "cite": "IRC §6655(e)(1)",
+        "file": "law/federal/usc/sections/s6655.txt",
+        "quote": "the annualized income installment (or, if lesser, the adjusted seasonal installment)"
+      },
+      {
+        "statement": "Private foundations substitute May 15 for the normal April date, and S corporation entity-level tax has special rules.",
+        "cite": "IRC §6655(g)(3)–(4)",
+        "file": "law/federal/usc/sections/s6655.txt",
+        "quote": "“May 15” for “April 15”"
+      }
+    ],
+    "payer": "The corporation or organization treated as one for §6655.",
+    "period": "Four installments per taxable year, generally due on the 15th of months 4, 6, 9 and 12. Fiscal years shift corresponding months.",
+    "dates": "Applies in 2026 and 2027. Any applicable weekend, legal holiday, or relief postponement affects the actual due date.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": [
+      "The archived Form 2220 instructions state CAMT penalty relief for 2025. Authoritative instructions or notices governing any analogous 2026 and 2027 relief need confirmation."
+    ]
+  },
+  {
+    "id": "OwnerEstimatedTaxRequired",
+    "amount": [
+      {
+        "fact": "The annual safe amount generally is the lesser of 90% of current tax and 100% of prior return tax for a 12-month filed year.",
+        "cite": "IRC §6654(d)(1)(B)",
+        "file": "law/federal/usc/sections/s6654.txt",
+        "quote": "90 percent of the tax shown on the return for the taxable year"
+      },
+      {
+        "fact": "Use 110% of prior tax if prior AGI exceeds $150,000, or $75,000 if married filing separately for the current year.",
+        "cite": "IRC §6654(d)(1)(C)",
+        "file": "law/federal/usc/sections/s6654.txt",
+        "quote": "by substituting “110 percent” for “100 percent”"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "Current tax after federal withholding must be at least $1,000 for the underpayment addition to apply.",
+        "cite": "IRC §6654(e)(1)",
+        "file": "law/federal/usc/sections/s6654.txt",
+        "quote": "reduced by the credit allowable under section 31, is less than $1,000"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "No addition applies when the prior year lasted 12 months, there was no prior liability, and the person was a US citizen or resident throughout that year.",
+        "cite": "IRC §6654(e)(2)",
+        "file": "law/federal/usc/sections/s6654.txt",
+        "quote": "the individual was a citizen or resident of the United States throughout the preceding taxable year"
+      },
+      {
+        "statement": "Qualifying farmers and fishers substitute 66⅔% for the 90% current-year percentage and disregard the higher-AGI adjustment.",
+        "cite": "IRC §6654(i)",
+        "file": "law/federal/usc/sections/s6654.txt",
+        "quote": "by substituting “66⅔ percent” for “90 percent”"
+      },
+      {
+        "statement": "Withholding generally counts in equal installments unless the taxpayer establishes actual withholding dates.",
+        "cite": "IRC §6654(g)(1)",
+        "file": "law/federal/usc/sections/s6654.txt",
+        "quote": "an equal part of such amount shall be deemed paid on each due date"
+      }
+    ],
+    "payer": "Individual owner pays, taking personal tax and withholding into account.",
+    "period": "Required annual payment for the owner's taxable year, with underpayment tested at each installment.",
+    "dates": "Applies in 2026 and 2027.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "OwnerEstimatedInstallment",
+    "amount": [
+      {
+        "fact": "Each regular installment is 25% of the annual required payment.",
+        "cite": "IRC §6654(d)(1)(A)",
+        "file": "law/federal/usc/sections/s6654.txt",
+        "quote": "25 percent of the required annual payment"
+      },
+      {
+        "fact": "Uneven income can allow a lower amount using the annualized method, with recapture of reductions in later installments.",
+        "cite": "IRC §6654(d)(2)(A)",
+        "file": "law/federal/usc/sections/s6654.txt",
+        "quote": "the amount of such required installment shall be the annualized income installment"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The ordinary owner has four required installments per taxable year.",
+        "cite": "IRC §6654(c)(1)",
+        "file": "law/federal/usc/sections/s6654.txt",
+        "quote": "There shall be 4 required installments for each taxable year."
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "The fourth-installment penalty may be avoided by filing and paying in full by January 31, subject to the applicable due-date rules.",
+        "cite": "IRC §6654(h)",
+        "file": "law/federal/usc/sections/s6654.txt",
+        "quote": "on or before January 31 of the following taxable year"
+      },
+      {
+        "statement": "A qualifying farmer or fisher has only one installment, ordinarily due January 15, with a separate March 1 filing-and-payment rule.",
+        "cite": "IRC §6654(i)(1)",
+        "file": "law/federal/usc/sections/s6654.txt",
+        "quote": "there shall be only 1 required installment for the taxable year"
+      },
+      {
+        "statement": "A §6072(c) nonresident alien has three installments, generally starting with a 50% June installment.",
+        "cite": "IRC §6654(j)(1)–(3)",
+        "file": "law/federal/usc/sections/s6654.txt",
+        "quote": "There shall be 3 required installments for the taxable year."
+      }
+    ],
+    "payer": "Individual owner pays the estimated installment.",
+    "period": "For a calendar year installments ordinarily fall April 15, June 15, September 15 and January 15 of the following taxable year.",
+    "dates": "Applies to 2026 and 2027 with weekend and legal holiday adjustments to actual due dates.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "IrsInterestRate",
+    "amount": [
+      {
+        "fact": "In Q1 2026 the ordinary underpayment and noncorporate overpayment rates are both 7%, the corporate overpayment rate is 6%, the rate on corporate overpayment above $10,000 is 4.5%, and the large corporate underpayment rate is 9%.",
+        "cite": "Rev. Rul. 2025-22",
+        "file": "law/federal/pubs/rr-25-22.txt",
+        "quote": "the calendar quarter beginning January 1, 2026, is 4.5 percent."
+      },
+      {
+        "fact": "In Q2 2026 the corresponding rates are 6%, 5%, 3.5%, and 8%.",
+        "cite": "Rev. Rul. 2026-5",
+        "file": "law/federal/pubs/irb-2026-08.txt",
+        "quote": "6 percent for underpayments, and 8 percent for large corporate underpayments"
+      },
+      {
+        "fact": "In Q3 2026 the corresponding rates are 7%, 6%, 4.5%, and 9%.",
+        "cite": "Rev. Rul. 2026-10",
+        "file": "law/federal/pubs/irb-2026-22.txt",
+        "quote": "7 percent for underpayments, and 9 percent for large corporate underpayments"
+      },
+      {
+        "fact": "In Q4 2026 the corresponding rates are 7%, 6%, 4.5%, and 9%.",
+        "cite": "Rev. Rul. 2026-15",
+        "file": "law/federal/pubs/rr-26-15.txt",
+        "quote": "underpayments for the calendar quarter beginning October 1, 2026, is 9 percent."
+      },
+      {
+        "fact": "In Q1 2027 the corresponding rates are 8%, 7%, 5.5%, and 10%.",
+        "cite": "Rev. Rul. 2026-25",
+        "file": "law/federal/pubs/rr-26-25.txt",
+        "quote": "the calendar quarter beginning January 1, 2027, is 5.5 percent."
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The large corporate rate requires C corporation underpayment above $100,000 for a taxable period.",
+        "cite": "IRC §6621(c)(3)(A)",
+        "file": "law/federal/usc/sections/s6621.txt",
+        "quote": "if the amount of such underpayment for such period exceeds $100,000"
+      },
+      {
+        "statement": "The enhanced rate starts only for periods after the applicable date, ordinarily the 30th day after the earlier qualifying IRS letter or notice.",
+        "cite": "IRC §6621(c)(1)–(2)",
+        "file": "law/federal/usc/sections/s6621.txt",
+        "quote": "The applicable date is the 30th day after the earlier of"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "The lower corporate overpayment spread applies only to the slice over $10,000 per taxable period.",
+        "cite": "IRC §6621(a)(1)",
+        "file": "law/federal/usc/sections/s6621.txt",
+        "quote": "substituting “0.5 percentage point” for “2 percentage points”"
+      },
+      {
+        "statement": "For individual estimated tax the rate for the third post-year month continues through the first 15 days of the fourth month.",
+        "cite": "IRC §6621(b)(2)(B)",
+        "file": "law/federal/usc/sections/s6621.txt",
+        "quote": "shall also apply during the first 15 days of the 4th month following such taxable year"
+      },
+      {
+        "statement": "Disregard a qualifying letter or notice if fully paid within its 30-day window, or if its principal is no more than $100,000.",
+        "cite": "IRC §6621(c)(2)(B)",
+        "file": "law/federal/usc/sections/s6621.txt",
+        "quote": "set forth in such letter or notice is not greater than $100,000"
+      }
+    ],
+    "payer": "The taxpayer pays interest on a qualifying underpayment, or the IRS pays on a qualifying overpayment.",
+    "period": "Annual rates change by calendar quarter, and underlying interest generally compounds daily.",
+    "dates": "Primary rulings cover all of 2026 and Q1 2027.",
+    "rounding": "The underlying federal short-term rate is rounded to the nearest whole percent with exact half percent rounded up.",
+    "two_readings": [],
+    "missing_from_archive": [
+      "Quarter-specific revenue rulings for 2027 Q2 through Q4."
+    ]
+  },
+  {
+    "id": "LatePassThroughReturn",
+    "amount": [
+      {
+        "fact": "Count full and partial months up to 12.",
+        "cite": "IRC §6698(a)",
+        "file": "law/federal/usc/sections/s6698.txt",
+        "quote": "for each month (or fraction thereof) during which such failure continues (but not to exceed 12 months)"
+      },
+      {
+        "fact": "Count partners who held an interest at any time during the year.",
+        "cite": "IRC §6698(b)(2)",
+        "file": "law/federal/usc/sections/s6698.txt",
+        "quote": "the number of persons who were partners in the partnership during any part of the taxable year"
+      },
+      {
+        "fact": "Count shareholders who held shares at any time during the year.",
+        "cite": "IRC §6699(b)(2)",
+        "file": "law/federal/usc/sections/s6699.txt",
+        "quote": "the number of persons who were shareholders in the S corporation during any part of the taxable year"
+      },
+      {
+        "fact": "The instructions show a $255 per-person monthly amount for the 2026 filing cycle.",
+        "cite": "2025 Form 1120-S instructions, late filing",
+        "file": "law/federal/pubs/i1120s.txt",
+        "quote": "the penalty is $255 for each month or part of"
+      },
+      {
+        "fact": "For returns required to be filed in 2027, the per-owner per-month amount is $260 for both entities.",
+        "cite": "Rev. Proc. 2025-32 §§4.55–4.56",
+        "file": "law/federal/pubs/rp-25-32.raw.txt",
+        "quote": "§ 6698(b)(1) is $260."
+      },
+      {
+        "fact": "For returns required to be filed in 2028, the per-owner per-month amount is $265 for both entities.",
+        "cite": "Rev. Proc. 2026-35 §§4.60–4.61",
+        "file": "law/federal/pubs/rp-26-35.raw.txt",
+        "quote": "§ 6699(b)(1) is $265."
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "A required partnership return or adjustment tracking report is late after extensions or lacks required information.",
+        "cite": "IRC §6698(a)",
+        "file": "law/federal/usc/sections/s6698.txt",
+        "quote": "or a partnership adjustment tracking report under section 6226(b)(4)(A)"
+      },
+      {
+        "statement": "A required S corporation return is late after extensions or lacks required information.",
+        "cite": "IRC §6699(a)",
+        "file": "law/federal/usc/sections/s6699.txt",
+        "quote": "files a return which fails to show the information required under section 6037"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "A failure due to reasonable cause is exempt.",
+        "cite": "IRC §6698(a)",
+        "file": "law/federal/usc/sections/s6698.txt",
+        "quote": "unless it is shown that such failure is due to reasonable cause"
+      }
+    ],
+    "payer": "The partnership or S corporation pays the entity-level penalty.",
+    "period": "Count each full or partial month of failure, up to 12, multiplied by the persons who held interests at any time during the tax year.",
+    "dates": "Use required filing year. The 2025 S corporation instructions give $255 for the 2026 filing cycle. Rev. Proc. 2025-32 gives $260 for due dates in 2027, and Rev. Proc. 2026-35 gives $265 for due dates in 2028.",
+    "rounding": "The indexed per-owner amount rounds down to a $5 multiple.",
+    "two_readings": [],
+    "missing_from_archive": [
+      "Rev. Proc. 2024-40 for the 2026 due-year amounts, including direct confirmation of the partnership-specific amount."
+    ]
+  },
+  {
+    "id": "InformationReturnPenalty",
+    "amount": [
+      {
+        "fact": "For 2027 required forms, the default, within-30-day and later-through-August-1 tiers are $340, $60 and $130 per return or statement. Large-filer caps in that order are $4,191,500, $698,500 and $2,095,500.",
+        "cite": "Rev. Proc. 2025-32 §§4.57–4.58",
+        "file": "law/federal/pubs/irb-2025-45.txt",
+        "quote": "$340 | $4,191,500"
+      },
+      {
+        "fact": "The 2027 small-filer caps in the same order are $1,397,000, $244,500 and $698,500, with the same per-item rates.",
+        "cite": "Rev. Proc. 2025-32 §§4.57–4.58",
+        "file": "law/federal/pubs/irb-2025-45.txt",
+        "quote": "$340 | $1,397,000"
+      },
+      {
+        "fact": "The 2028 per-item tiers are $360, $70 and $140, with respective caps of $4,327,500, $721,000 and $2,163,500 for large filers and $1,442,500, $252,000 and $721,000 for small filers.",
+        "cite": "Rev. Proc. 2026-35 §§4.62–4.63",
+        "file": "law/federal/pubs/irb-2026-48.txt",
+        "quote": "$360 | $4,327,500"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The required return is not filed by the deadline or is missing information or contains errors.",
+        "cite": "IRC §6721(a)(2)",
+        "file": "law/federal/usc/sections/s6721.txt",
+        "quote": "any failure to include all of the information required to be shown on the return or the inclusion of incorrect information"
+      },
+      {
+        "statement": "A separate failure occurs if the payee statement is not furnished on time or correctly.",
+        "cite": "IRC §6722(a)(2)",
+        "file": "law/federal/usc/sections/s6722.txt",
+        "quote": "the inclusion of incorrect information"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Small-filer caps use average annual gross receipts of $5 million or less over the most recent three tax years ending before the calendar year.",
+        "cite": "IRC §6721(d)(2)",
+        "file": "law/federal/usc/sections/s6721.txt",
+        "quote": "do not exceed $5,000,000."
+      },
+      {
+        "statement": "Timely originally filed returns with missing or wrong items corrected by August 1 may escape penalty up to the greater of 10 or 0.5% of required returns.",
+        "cite": "IRC §6721(c)(1)–(2)",
+        "file": "law/federal/usc/sections/s6721.txt",
+        "quote": "one-half of 1 percent of the total number of information returns required to be filed"
+      },
+      {
+        "statement": "A dollar error up to $100 per amount and $25 for withholding is generally excused unless the payee elects out, which can also defeat the return safe harbor.",
+        "cite": "IRC §6722(c)(3)",
+        "file": "law/federal/usc/sections/s6722.txt",
+        "quote": "no single amount reported for tax withheld on the payee statement differs from the correct amount by more than $25"
+      },
+      {
+        "statement": "Reasonable cause without willful neglect removes the penalty.",
+        "cite": "IRC §6724(a)",
+        "file": "law/federal/usc/sections/s6724.txt",
+        "quote": "such failure is due to reasonable cause and not to willful neglect"
+      }
+    ],
+    "payer": "The required filer and/or the person obligated to furnish the payee statement pays the respective penalty.",
+    "period": "Per return and per payee statement, separately subject to correction-band calendar-year limits.",
+    "dates": "Rev. Proc. 2025-32 figures are for filing and furnishing required in 2027. Rev. Proc. 2026-35 figures are for 2028, including many reports about 2027 payments.",
+    "rounding": "Sections 6721(f) and 6722(f) prescribe downward inflation rounding to a $10 multiple below $75,000, or to a $500 multiple from $75,000.",
+    "two_readings": [
+      "Rev. Proc. 2025-32 headings specify forms required in 2027, yet the middle-tier rows print August 1, 2026. A literal table reading makes the correction deadline precede the relevant filing period. §§6721(b)(2) and 6722(b)(2) instead require August 1 of the calendar year of the applicable due date."
+    ],
+    "missing_from_archive": [
+      "Rev. Proc. 2024-40 or equivalent official 2026 filing and furnishing penalty schedules."
+    ]
+  },
+  {
+    "id": "IntentionalInformationReturnPenalty",
+    "amount": [
+      {
+        "fact": "For ordinary forms due in 2027, levy the greater of $690 or 10% of correctly reportable items, for each filing or furnishing failure.",
+        "cite": "Rev. Proc. 2025-32 §§4.57(3), 4.58(3)",
+        "file": "law/federal/pubs/rp-25-32.raw.txt",
+        "quote": "Greater of (i) $690, or (ii) No limit 10% of aggregate"
+      },
+      {
+        "fact": "For ordinary forms due in 2028, the indexed per-item minimum is $720.",
+        "cite": "Rev. Proc. 2026-35 §§4.62(3), 4.63(3)",
+        "file": "law/federal/pubs/rp-26-35.raw.txt",
+        "quote": "Greater of (i) $720"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The return failure was due to intentional disregard of the filing requirement or correct reporting requirement.",
+        "cite": "IRC §6721(e)(1)",
+        "file": "law/federal/usc/sections/s6721.txt",
+        "quote": "due to intentional disregard of the filing requirement (or the correct information reporting requirement)"
+      },
+      {
+        "statement": "The corresponding payee statement penalty requires intentional disregard of furnishing or correct reporting.",
+        "cite": "IRC §6722(e)(1)",
+        "file": "law/federal/usc/sections/s6722.txt",
+        "quote": "due to intentional disregard of the requirement to furnish a payee statement"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Special return types can use a 5% measure or other formula such as large cash transactions or life insurance contracts.",
+        "cite": "IRC §6721(e)(2)(B)–(D)",
+        "file": "law/federal/usc/sections/s6721.txt",
+        "quote": "5 percent of the aggregate amount of the items required to be reported correctly"
+      },
+      {
+        "statement": "Specified payee statements, including broker statements under §6045(b), substitute 5%.",
+        "cite": "IRC §6722(e)(2)(B)",
+        "file": "law/federal/usc/sections/s6722.txt",
+        "quote": "in the case of a payee statement required under section 6045(b)"
+      },
+      {
+        "statement": "The usual maximum is disregarded for intentional failure.",
+        "cite": "IRC §6721(e)(3)",
+        "file": "law/federal/usc/sections/s6721.txt",
+        "quote": "the $3,000,000 limitation under subsection (a) shall not apply"
+      }
+    ],
+    "payer": "The person obliged to file the return and/or furnish the recipient's statement.",
+    "period": "Per affected return or statement with no annual cap.",
+    "dates": "The 2027 due-year indexed minimum is $690. The 2028 due-year minimum for ordinary forms is $720.",
+    "rounding": "The ordinary indexed per-item minimum rounds down to a $10 multiple. Amounts of at least $75,000 round down to a $500 multiple.",
+    "two_readings": [],
+    "missing_from_archive": [
+      "Rev. Proc. 2024-40 or equivalent official 2026 due-year intentional-disregard schedule."
+    ]
+  },
+  {
+    "id": "TrustFundRecoveryPenalty",
+    "amount": [
+      {
+        "fact": "The penalty is the full trust fund tax at issue, such as income tax withheld and employee FICA, excluding the employer's own FICA share.",
+        "cite": "IRC §6672(a)",
+        "file": "law/federal/usc/sections/s6672.txt",
+        "quote": "a penalty equal to the total amount of the tax"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The person is responsible for collecting, truthfully accounting for, and paying over the tax.",
+        "cite": "IRC §6672(a)",
+        "file": "law/federal/usc/sections/s6672.txt",
+        "quote": "required to collect, truthfully account for, and pay over any tax imposed by this title"
+      },
+      {
+        "statement": "The person willfully failed in that duty or willfully attempted to evade or defeat the tax or its payment.",
+        "cite": "IRC §6672(a)",
+        "file": "law/federal/usc/sections/s6672.txt",
+        "quote": "who willfully fails to collect such tax"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "The IRS ordinarily must give advance written notice at least 60 days before notice and demand, unless collection is in jeopardy.",
+        "cite": "IRC §6672(b)(1)–(4)",
+        "file": "law/federal/usc/sections/s6672.txt",
+        "quote": "shall precede any notice and demand of any penalty under subsection (a) by at least 60 days"
+      },
+      {
+        "statement": "An unpaid honorary nonprofit board member without operational participation or actual knowledge is excepted if someone else remains liable.",
+        "cite": "IRC §6672(e)",
+        "file": "law/federal/usc/sections/s6672.txt",
+        "quote": "is solely serving in an honorary capacity"
+      },
+      {
+        "statement": "A person who pays more than their proportionate share may seek contribution from other liable persons in a separate proceeding meeting the statutory conditions.",
+        "cite": "IRC §6672(d)",
+        "file": "law/federal/usc/sections/s6672.txt",
+        "quote": "the excess of the amount paid by such person over such person’s proportionate share of the penalty."
+      }
+    ],
+    "payer": "The responsible person is personally liable. Multiple responsible persons may have rights of contribution.",
+    "period": "Measure the unpaid trust fund tax for the affected liabilities and periods.",
+    "dates": "Applies in 2026 and 2027.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "AccuracyOrFraudPenalty",
+    "amount": [
+      {
+        "fact": "The ordinary accuracy-related rate is 20% of the affected portion.",
+        "cite": "IRC §6662(a)",
+        "file": "law/federal/usc/sections/s6662.txt",
+        "quote": "20 percent of the portion of the underpayment to which this section applies"
+      },
+      {
+        "fact": "Use 40% for affected portions involving gross valuation misstatements, nondisclosed noneconomic substance transactions or undisclosed foreign financial asset understatements.",
+        "cite": "IRC §6662(h)–(j)",
+        "file": "law/federal/usc/sections/s6662.txt",
+        "quote": "by substituting “40 percent” for “20 percent”."
+      },
+      {
+        "fact": "Use 50% for an overstatement of the §170(p) qualified charitable contribution deduction.",
+        "cite": "IRC §6662(l)",
+        "file": "law/federal/usc/sections/s6662.txt",
+        "quote": "by substituting “50 percent” for “20 percent”."
+      },
+      {
+        "fact": "Fraud is 75% of the fraud portion. Once the IRS proves any fraud, treat the entire underpayment as fraudulent except portions the taxpayer disproves by a preponderance.",
+        "cite": "IRC §6663(a)–(b)",
+        "file": "law/federal/usc/sections/s6663.txt",
+        "quote": "75 percent of the portion of the underpayment which is attributable to fraud"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "A portion of underpayment is attributable to a listed ground such as negligence, substantial understatement, valuation or economic substance.",
+        "cite": "IRC §6662(b)",
+        "file": "law/federal/usc/sections/s6662.txt",
+        "quote": "attributable to 1 or more of the following"
+      },
+      {
+        "statement": "For the fraud penalty, part of the underpayment is due to fraud.",
+        "cite": "IRC §6663(a)",
+        "file": "law/federal/usc/sections/s6663.txt",
+        "quote": "If any part of any underpayment of tax required to be shown on a return is due to fraud"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Accuracy and fraud penalties cannot apply to the same underpayment portion, and a §6662A penalty can also preclude §6662 subject to specified exceptions.",
+        "cite": "IRC §6662(b)",
+        "file": "law/federal/usc/sections/s6662.txt",
+        "quote": "shall not apply to any portion of an underpayment on which a penalty is imposed under section 6663"
+      },
+      {
+        "statement": "Reasonable cause and good faith can excuse certain accuracy portions, but explicit statutory exclusions limit this defense.",
+        "cite": "IRC §6664(c)",
+        "file": "law/federal/usc/sections/s6664.txt",
+        "quote": "reasonable cause for such portion and that the taxpayer acted in good faith"
+      },
+      {
+        "statement": "A nonfraudulent spouse is not liable for the joint-return fraud penalty solely because the other spouse committed fraud.",
+        "cite": "IRC §6663(c)",
+        "file": "law/federal/usc/sections/s6663.txt",
+        "quote": "unless some part of the underpayment is due to the fraud of such spouse"
+      }
+    ],
+    "payer": "The taxpayer with the affected underpayment, subject to separate fraud liability for each spouse on a joint return.",
+    "period": "Compute each rate against only the qualifying portion of the underpayment on the return.",
+    "dates": "Applies in 2026 and 2027. See the separate §6662(m) substantial understatement rules for applicable energy credit disallowance.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "IsSubstantialUnderstatement",
+    "amount": [
+      {
+        "fact": "Start with required tax minus reported tax as reduced by rebates, ignoring §6662A items.",
+        "cite": "IRC §6662(d)(2)(A)",
+        "file": "law/federal/usc/sections/s6662.txt",
+        "quote": "reduced by any rebate (within the meaning of section 6211(b)(2))"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "Under the general test, the adjusted understatement must strictly exceed the greater of 10% of required tax or $5,000.",
+        "cite": "IRC §6662(d)(1)(A)",
+        "file": "law/federal/usc/sections/s6662.txt",
+        "quote": "the amount of the understatement for the taxable year exceeds the greater of"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "For corporations other than S corporations and personal holding companies, strictly exceed the lesser of $10 million or the greater of 10% of required tax and $10,000.",
+        "cite": "IRC §6662(d)(1)(B)",
+        "file": "law/federal/usc/sections/s6662.txt",
+        "quote": "other than an S corporation or a personal holding company"
+      },
+      {
+        "statement": "A taxpayer claiming §199A uses 5% under the general rule.",
+        "cite": "IRC §6662(d)(1)(C)",
+        "file": "law/federal/usc/sections/s6662.txt",
+        "quote": "by substituting “5 percent” for “10 percent”."
+      },
+      {
+        "statement": "For specified §45X, §45Y or §48E credit disallowance for overstating the material assistance ratio, use 1% in the general or corporate rule and disregard the §199A substitution.",
+        "cite": "IRC §6662(m)(1)–(2)",
+        "file": "law/federal/usc/sections/s6662.txt",
+        "quote": "by substituting “1 percent” for “10 percent” each place it appears"
+      },
+      {
+        "statement": "Reduce for substantial authority or adequately disclosed items with reasonable basis, subject to limits for shelters and certain financing transactions.",
+        "cite": "IRC §6662(d)(2)(B)–(C)",
+        "file": "law/federal/usc/sections/s6662.txt",
+        "quote": "if there is or was substantial authority for such treatment"
+      }
+    ],
+    "payer": "Classification affects the taxpayer's accuracy-related penalty exposure.",
+    "period": "One threshold test per taxable year, using tax required on the return and the adjusted understatement.",
+    "dates": "The general rule applies in 2026 and 2027. The special energy credit test applies to tax years beginning after July 4, 2025.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "BadCheckPenalty",
+    "amount": [
+      {
+        "fact": "If the amount is at least $1,250, the penalty is 2% of the instrument.",
+        "cite": "IRC §6657",
+        "file": "law/federal/usc/sections/s6657.txt",
+        "quote": "2 percent of the amount of such instrument"
+      },
+      {
+        "fact": "If under $1,250, the penalty is the lesser of $25 or the instrument amount.",
+        "cite": "IRC §6657",
+        "file": "law/federal/usc/sections/s6657.txt",
+        "quote": "the penalty under this section shall be $25 or the amount of such instrument, whichever is the lesser"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "A tax payment instrument by a commercially acceptable means is dishonored.",
+        "cite": "IRC §6657",
+        "file": "law/federal/usc/sections/s6657.txt",
+        "quote": "by any commercially acceptable means, of any amount receivable under this title is not duly paid"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "The penalty does not apply when the payment was tendered in good faith and with reasonable cause to expect it would be honored.",
+        "cite": "IRC §6657",
+        "file": "law/federal/usc/sections/s6657.txt",
+        "quote": "in good faith and with reasonable cause to believe that it would be duly paid."
+      }
+    ],
+    "payer": "The person who tendered the instrument pays on IRS notice and demand.",
+    "period": "Per dishonored payment instrument.",
+    "dates": "Applies in 2026 and 2027.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "ExcessiveRefundClaimPenalty",
+    "amount": [
+      {
+        "fact": "Pay 20% of the claimed amount in excess of the allowable amount.",
+        "cite": "IRC §6676(a)–(b)",
+        "file": "law/federal/usc/sections/s6676.txt",
+        "quote": "20 percent of the excessive amount"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "A claimant seeks an excessive refund or credit of income or employment tax.",
+        "cite": "IRC §6676(a)",
+        "file": "law/federal/usc/sections/s6676.txt",
+        "quote": "a claim for refund or credit with respect to income or employment tax"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Reasonable cause excuses the excessive claim except to the extent it stems from a transaction described in §6662(b)(6).",
+        "cite": "IRC §6676(a), (c)",
+        "file": "law/federal/usc/sections/s6676.txt",
+        "quote": "shall not be treated as due to reasonable cause."
+      },
+      {
+        "statement": "Exclude the portion already subject to a penalty under the specified accuracy and fraud penalty provisions.",
+        "cite": "IRC §6676(d)",
+        "file": "law/federal/usc/sections/s6676.txt",
+        "quote": "which is subject to a penalty imposed under part II of subchapter A of chapter 68"
+      }
+    ],
+    "payer": "The person making the excessive claim.",
+    "period": "Per claim for a taxable year, measured against the amount allowable for that year.",
+    "dates": "The 2025 amendment extending this penalty to employment tax applies to claims after July 4, 2025, including 2026 and 2027 claims.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "RetirementPlanExciseTax",
+    "amount": [
+      {
+        "fact": "Initial minimum-funding tax is 10% for a single-employer or CSEC plan, or 5% for a multiemployer plan, on each applicable deficiency base.",
+        "cite": "IRC §4971(a)",
+        "file": "law/federal/usc/sections/s4971.txt",
+        "quote": "5 percent of the accumulated funding deficiency determined under section 431"
+      },
+      {
+        "fact": "An additional 100% applies to the funding shortfall remaining unpaid or uncorrected by the close of the taxable period.",
+        "cite": "IRC §4971(b)",
+        "file": "law/federal/usc/sections/s4971.txt",
+        "quote": "to the extent not so paid or corrected"
+      },
+      {
+        "fact": "Apply 10% to nondeductible contributions, including remaining prior-year carryovers net of eligible returns and deductions.",
+        "cite": "IRC §4972(a)–(c)",
+        "file": "law/federal/usc/sections/s4972.txt",
+        "quote": "10 percent of the nondeductible contributions under the plan"
+      },
+      {
+        "fact": "Apply 10% to the sum of excess contributions and excess aggregate contributions.",
+        "cite": "IRC §4979(a)",
+        "file": "law/federal/usc/sections/s4979.txt",
+        "quote": "10 percent of the sum of"
+      },
+      {
+        "fact": "Tax an employer reversion at 50%, reduced to 20% for a qualifying replacement plan or qualifying participant benefit increases.",
+        "cite": "IRC §4980(a), (d)(1)",
+        "file": "law/federal/usc/sections/s4980.txt",
+        "quote": "by substituting “50 percent” for “20 percent”"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The employer maintains a plan to which §412 applies and has unpaid required funding or an accumulated funding deficiency.",
+        "cite": "IRC §4971(a)",
+        "file": "law/federal/usc/sections/s4971.txt",
+        "quote": "an employer maintains a plan to which section 412 applies"
+      },
+      {
+        "statement": "A qualified employer plan has contributions nondeductible after applying §404 and applicable carryover rules.",
+        "cite": "IRC §4972(a)",
+        "file": "law/federal/usc/sections/s4972.txt",
+        "quote": "of the nondeductible contributions under the plan"
+      },
+      {
+        "statement": "The employer receives cash or property directly or indirectly from a qualified plan.",
+        "cite": "IRC §4980(c)(2)(A)",
+        "file": "law/federal/usc/sections/s4980.txt",
+        "quote": "the amount of cash and the fair market value of other property received"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Timely distribution or forfeiture, including allocated earnings, exempts corrected excesses generally within 2½ months, or six months for an eligible automatic contribution arrangement.",
+        "cite": "IRC §4979(f)",
+        "file": "law/federal/usc/sections/s4979.txt",
+        "quote": "before the close of the first 2½ months (6 months"
+      },
+      {
+        "statement": "Exclude timely eligible returned contributions and take account of the optional defined-benefit exclusion, subject to its multiemployer limit.",
+        "cite": "IRC §4972(c)(3), (7)",
+        "file": "law/federal/usc/sections/s4972.txt",
+        "quote": "an employer may elect for such year not to take into account any contributions to a defined benefit plan"
+      },
+      {
+        "statement": "The 50% enhancement does not apply if the employer is in bankruptcy liquidation at plan termination.",
+        "cite": "IRC §4980(d)(6)",
+        "file": "law/federal/usc/sections/s4980.txt",
+        "quote": "is in bankruptcy liquidation under chapter 7 of title 11"
+      },
+      {
+        "statement": "A replacement plan normally must include at least 95% of active terminated-plan participants who remain employed.",
+        "cite": "IRC §4980(d)(2)(A)",
+        "file": "law/federal/usc/sections/s4980.txt",
+        "quote": "At least 95 percent of the active participants in the terminated plan"
+      }
+    ],
+    "payer": "The employer responsible for funding, making contributions, or maintaining the plan, subject to employer-group and multiemployer rules.",
+    "period": "Funding measured at plan-year close within the taxable year, nondeductible contributions at employer-year close, excess contributions for the plan year ending in the taxable year, and reversions by transaction.",
+    "dates": "Applies in 2026 and 2027.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "ExcessParachutePayment",
+    "amount": [
+      {
+        "fact": "Allocate average annual includible compensation, generally looking back up to five taxable years, in proportion to each payment's share of aggregate present value.",
+        "cite": "IRC §280G(b)(3), (d)(1)–(2)",
+        "file": "law/federal/usc/sections/s280G.txt",
+        "quote": "the individual’s annualized includible compensation for the base period."
+      },
+      {
+        "fact": "Subtract allocated base from the actual payment amount, using present value to allocate the base.",
+        "cite": "26 CFR 1.280G-1 Q&A 38",
+        "file": "law/federal/cfr/t26/part1.txt",
+        "quote": "the excess of the amount of any parachute payment over the portion"
+      },
+      {
+        "fact": "Value transferred property at fair market value and generally discount using 120% of the applicable federal rate compounded semiannually.",
+        "cite": "IRC §280G(d)(3)–(4)",
+        "file": "law/federal/usc/sections/s280G.txt",
+        "quote": "discount rate equal to 120 percent of the applicable Federal rate"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "Compensation to or for a disqualified service provider is contingent on a qualifying corporate ownership, control, or asset change.",
+        "cite": "IRC §280G(b)(2)(A), (c)",
+        "file": "law/federal/usc/sections/s280G.txt",
+        "quote": "in the ownership of a substantial portion of the assets of the corporation"
+      },
+      {
+        "statement": "The same individual's aggregate present value of covered change-contingent payments equals or exceeds three times their base.",
+        "cite": "26 CFR 1.280G-1 Q&A 30",
+        "file": "law/federal/cfr/t26/part1.txt",
+        "quote": "equals or exceeds the amount equal to 3 times the individual's base amount"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Exclude reasonable post-change services compensation supported by clear and convincing evidence from the parachute payment definition.",
+        "cite": "IRC §280G(b)(4)(A)",
+        "file": "law/federal/usc/sections/s280G.txt",
+        "quote": "reasonable compensation for personal services to be rendered on or after the date of the change"
+      },
+      {
+        "statement": "Qualifying proven pre-change compensation first offsets allocated base, with the remainder reducing excess, subject to the securities and acceleration exceptions.",
+        "cite": "26 CFR 1.280G-1 Q&A 39",
+        "file": "law/federal/cfr/t26/part1.txt",
+        "quote": "the portion of the parachute payment that is established as reasonable compensation"
+      },
+      {
+        "statement": "Exclude qualifying small business corporation payments, or qualifying private company payments with disclosure and approval by holders of more than 75% of voting power under the regulation.",
+        "cite": "IRC §280G(b)(5)",
+        "file": "law/federal/usc/sections/s280G.txt",
+        "quote": "more than 75 percent of the voting power of all outstanding stock of the corporation"
+      },
+      {
+        "statement": "Exclude payments to or from the enumerated qualified retirement plans.",
+        "cite": "IRC §280G(b)(6)",
+        "file": "law/federal/usc/sections/s280G.txt",
+        "quote": "Exemption for payments under qualified plans"
+      },
+      {
+        "statement": "A securities-law violation can independently create a parachute payment, and agreements or amendments within one year of the change are presumed contingent unless rebutted.",
+        "cite": "IRC §280G(b)(2)(B)–(C)",
+        "file": "law/federal/usc/sections/s280G.txt",
+        "quote": "unless the contrary is established by clear and convincing evidence."
+      }
+    ],
+    "payer": "The payer loses a deduction under §280G. The recipient may owe §4999 excise tax.",
+    "period": "Test aggregate present value per individual and qualifying change, then compute the excess for each payment.",
+    "dates": "Applies in 2026 and 2027.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "GoldenParachuteTax",
+    "amount": [
+      {
+        "fact": "The federal excise tax is 20% of the excess payment.",
+        "cite": "IRC §4999(a)",
+        "file": "law/federal/usc/sections/s4999.txt",
+        "quote": "20 percent of the amount of such payment"
+      },
+      {
+        "fact": "The tax base starts with the parachute payment less its allocated base amount.",
+        "cite": "IRC §280G(b)(1)",
+        "file": "law/federal/usc/sections/s280G.txt",
+        "quote": "the excess of any parachute payment over the portion of the base amount allocated to such payment"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The person receives an excess parachute payment under §280G(b).",
+        "cite": "IRC §4999(a)–(b)",
+        "file": "law/federal/usc/sections/s4999.txt",
+        "quote": "any person who receives an excess parachute payment"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Add the excise tax to income withholding only when the excess payment is wages.",
+        "cite": "IRC §4999(c)(1)",
+        "file": "law/federal/usc/sections/s4999.txt",
+        "quote": "any excess parachute payment which is wages (within the meaning of section 3401)"
+      },
+      {
+        "statement": "Reasonable compensation, qualifying small or approved private companies and qualified-plan payments can reduce or eliminate the tax base.",
+        "cite": "IRC §280G(b)(4)–(6)",
+        "file": "law/federal/usc/sections/s280G.txt",
+        "quote": "the term “parachute payment” does not include"
+      }
+    ],
+    "payer": "The recipient owes the tax, and the payer withholds the excise tax when the payment is wages.",
+    "period": "Per excess parachute payment received, after applying §280G's individual and transaction aggregation rules.",
+    "dates": "Applies in 2026 and 2027.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "FoundationInvestmentIncomeTax",
+    "amount": [
+      {
+        "fact": "The rate is 1.39% of net investment income.",
+        "cite": "IRC §4940(a)",
+        "file": "law/federal/usc/sections/s4940.txt",
+        "quote": "1.39 percent of the net investment income"
+      },
+      {
+        "fact": "Net investment income combines gross investment income and net capital gain less allowable investment expenses, using straight-line depreciation.",
+        "cite": "IRC §4940(c)(1)–(3)",
+        "file": "law/federal/usc/sections/s4940.txt",
+        "quote": "only on the basis of the straight line method of depreciation"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The taxpayer is an exempt private foundation for the taxable year.",
+        "cite": "IRC §4940(a)",
+        "file": "law/federal/usc/sections/s4940.txt",
+        "quote": "each private foundation which is exempt from taxation under section 501(a)"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Exclude investment income and gain already counted for §511, and allow capital losses only up to capital gains with no carrying to other years.",
+        "cite": "IRC §4940(c)(2), (4)",
+        "file": "law/federal/usc/sections/s4940.txt",
+        "quote": "there shall be no capital loss carryovers or carrybacks."
+      },
+      {
+        "statement": "An exempt operating foundation owes no tax under this section.",
+        "cite": "IRC §4940(d)(1)",
+        "file": "law/federal/usc/sections/s4940.txt",
+        "quote": "which is an exempt operating foundation for the taxable year."
+      },
+      {
+        "statement": "Taxable private foundations use the excess of hypothetical foundation excise plus hypothetical UBIT over actual subtitle A tax.",
+        "cite": "IRC §4940(b)",
+        "file": "law/federal/usc/sections/s4940.txt",
+        "quote": "the amount of the tax which would have been imposed under section 511"
+      }
+    ],
+    "payer": "The private foundation pays.",
+    "period": "Net investment income over the foundation's taxable year.",
+    "dates": "Applies in 2026 and 2027.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "SelfDealingTax",
+    "amount": [
+      {
+        "fact": "The first-tier dealer tax is 10% of the amount involved for each year or part.",
+        "cite": "IRC §4941(a)(1)",
+        "file": "law/federal/usc/sections/s4941.txt",
+        "quote": "for each year (or part thereof) in the taxable period"
+      },
+      {
+        "fact": "If the act is not corrected by the end of the taxable period, an additional 200% applies.",
+        "cite": "IRC §4941(b)(1)",
+        "file": "law/federal/usc/sections/s4941.txt",
+        "quote": "200 percent of the amount involved"
+      },
+      {
+        "fact": "The amount involved generally uses the greater value given or received, but only excess compensation for covered services. Use act-date market value for first-tier tax and highest value in the period for second-tier tax.",
+        "cite": "IRC §4941(e)(1)–(2)",
+        "file": "law/federal/usc/sections/s4941.txt",
+        "quote": "shall be the highest fair market value during the taxable period"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "A disqualified person participates in a direct or indirect self-dealing transaction with a private foundation.",
+        "cite": "IRC §4941(a)(1), (d)(1)",
+        "file": "law/federal/usc/sections/s4941.txt",
+        "quote": "each act of self-dealing between a disqualified person and a private foundation"
+      },
+      {
+        "statement": "Disqualified persons include substantial contributors, managers, specified owners, family and certain controlled entities.",
+        "cite": "IRC §4946(a)(1), (d)",
+        "file": "law/federal/usc/usc26.zip",
+        "quote": "the spouses of children, grandchildren, and great grandchildren"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "A foundation manager acting solely as manager is excluded from the dealer tax. Government officials must know the act is self-dealing.",
+        "cite": "IRC §4941(a)(1)",
+        "file": "law/federal/usc/sections/s4941.txt",
+        "quote": "other than a foundation manager acting only as such"
+      },
+      {
+        "statement": "Exceptions include interest-free charitable-use loans to the foundation, no-charge charitable-use supplies, public-equivalent access, and certain reasonable necessary nonexcessive services compensation.",
+        "cite": "IRC §4941(d)(2)(B)–(E)",
+        "file": "law/federal/usc/sections/s4941.txt",
+        "quote": "without interest or other charge"
+      },
+      {
+        "statement": "Managers can separately owe 5% for knowing participation or 50% for refusing correction, each subject to the $20,000 per-act cap and the applicable participation defense.",
+        "cite": "IRC §4941(a)(2), (b)(2), (c)(2)",
+        "file": "law/federal/usc/sections/s4941.txt",
+        "quote": "the maximum amount of the tax imposed by subsection (a)(2) shall not exceed $20,000"
+      }
+    ],
+    "payer": "The participating disqualified person pays the dealer tax and a knowing manager may owe separate manager tax. Same-act liabilities within each paragraph are joint and several.",
+    "period": "Initial dealer tax applies per act for each year or part from the act through the earliest of notice of deficiency, assessment or completion of correction. Second-tier tax applies once if the act remains uncorrected at period close.",
+    "dates": "Applies in 2026 and 2027.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "ExcessBenefitTax",
+    "amount": [
+      {
+        "fact": "The first-tier tax is 25% of the excess benefit.",
+        "cite": "IRC §4958(a)(1)",
+        "file": "law/federal/usc/sections/s4958.txt",
+        "quote": "25 percent of the excess benefit"
+      },
+      {
+        "fact": "The additional tax is 200% of the excess benefit if uncorrected within the taxable period.",
+        "cite": "IRC §4958(b)",
+        "file": "law/federal/usc/sections/s4958.txt",
+        "quote": "200 percent of the excess benefit involved"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The organization gave a disqualified person a direct or indirect economic benefit exceeding consideration received, counting services only where compensation intent was clearly indicated.",
+        "cite": "IRC §4958(c)(1)",
+        "file": "law/federal/usc/sections/s4958.txt",
+        "quote": "unless such organization clearly indicated its intent to so treat such benefit"
+      },
+      {
+        "statement": "A covered organization is a current or recent §501(c)(3), (4) or (29) organization. Disqualified persons include those with substantial influence within five years, their families and controlled entities.",
+        "cite": "IRC §4958(e)–(f)",
+        "file": "law/federal/usc/sections/s4958.txt",
+        "quote": "in a position to exercise substantial influence over the affairs of the organization"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "A private foundation is outside the rule.",
+        "cite": "IRC §4958(e)",
+        "file": "law/federal/usc/sections/s4958.txt",
+        "quote": "Such term shall not include a private foundation"
+      },
+      {
+        "statement": "Certain donor-advised fund and supporting organization grants, loans and similar payments count in full.",
+        "cite": "IRC §4958(c)(2)–(3)",
+        "file": "law/federal/usc/sections/s4958.txt",
+        "quote": "the amount of any such grant, loan, compensation, or other similar payment"
+      }
+    ],
+    "payer": "Disqualified recipient or beneficiary owes the tax, with joint and several liability for multiple liable persons.",
+    "period": "Per transaction, with an additional tax if correction is not completed within the taxable period, which ends at the earlier of deficiency notice or assessment.",
+    "dates": "Applies in 2026 and 2027.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "ExcessBenefitManagerTax",
+    "amount": [
+      {
+        "fact": "The rate is 10% of excess benefit.",
+        "cite": "IRC §4958(a)(2)",
+        "file": "law/federal/usc/sections/s4958.txt",
+        "quote": "a tax equal to 10 percent of the excess benefit"
+      },
+      {
+        "fact": "The aggregate manager tax is capped at $20,000 per transaction.",
+        "cite": "IRC §4958(d)(2)",
+        "file": "law/federal/usc/sections/s4958.txt",
+        "quote": "the maximum amount of the tax imposed by subsection (a)(2) shall not exceed $20,000"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The first-tier tax must be imposed on a disqualified person for the transaction.",
+        "cite": "IRC §4958(a)(2)",
+        "file": "law/federal/usc/sections/s4958.txt",
+        "quote": "In any case in which a tax is imposed by paragraph (1)"
+      },
+      {
+        "statement": "An officer, director, trustee or equivalent manager participates knowing it is an excess benefit transaction.",
+        "cite": "IRC §4958(a)(2), (f)(2)",
+        "file": "law/federal/usc/sections/s4958.txt",
+        "quote": "knowing that it is such a transaction"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Participation that is both nonwillful and due to reasonable cause is exempt.",
+        "cite": "IRC §4958(a)(2)",
+        "file": "law/federal/usc/sections/s4958.txt",
+        "quote": "unless such participation is not willful and is due to reasonable cause"
+      }
+    ],
+    "payer": "Participating organization managers pay, jointly and severally if several are liable.",
+    "period": "Per excess benefit transaction.",
+    "dates": "Applies in 2026 and 2027.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "ExemptOrganizationExecutivePayTax",
+    "amount": [
+      {
+        "fact": "The current reference rate is 21%.",
+        "cite": "IRC §11(b)",
+        "file": "law/federal/usc/sections/s11.txt",
+        "quote": "21 percent of taxable income"
+      },
+      {
+        "fact": "Measure excess remuneration at vesting and aggregate pay from related persons or governmental entities.",
+        "cite": "IRC §4960(a), (c)(4)",
+        "file": "law/federal/usc/sections/s4960.txt",
+        "quote": "remuneration shall be treated as paid when there is no substantial risk of forfeiture"
+      },
+      {
+        "fact": "A separation-contingent payment can qualify when aggregate present value reaches three times base, and the tax applies to the payment less its allocated base.",
+        "cite": "IRC §4960(c)(5)(A)–(B)",
+        "file": "law/federal/usc/sections/s4960.txt",
+        "quote": "equals or exceeds an amount equal to 3 times the base amount"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The organization is a covered exempt, cooperative, governmental-income or political organization, and the worker is current or was employed in a tax year beginning after 2016, including predecessor service.",
+        "cite": "IRC §4960(c)(1)–(2)",
+        "file": "law/federal/usc/sections/s4960.txt",
+        "quote": "any employee of an applicable tax-exempt organization (or any predecessor of such an organization)"
+      },
+      {
+        "statement": "There is annual covered remuneration over $1 million or an excess parachute payment.",
+        "cite": "IRC §4960(a)",
+        "file": "law/federal/usc/sections/s4960.txt",
+        "quote": "in excess of $1,000,000"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Medical and veterinary service compensation is excluded, as are designated Roth amounts from remuneration and specified retirement payments from parachutes.",
+        "cite": "IRC §4960(c)(3), (5)(C)",
+        "file": "law/federal/usc/sections/s4960.txt",
+        "quote": "for the performance of medical or veterinary services by such professional"
+      },
+      {
+        "statement": "Separation payments to individuals outside the §414(q) highly compensated group are excluded from parachutes.",
+        "cite": "IRC §4960(c)(5)(C)(iv)",
+        "file": "law/federal/usc/sections/s4960.txt",
+        "quote": "to an individual who is not a highly compensated employee"
+      },
+      {
+        "statement": "Pay whose deduction §162(m) bars is not included for §4960.",
+        "cite": "IRC §4960(c)(6)",
+        "file": "law/federal/usc/sections/s4960.txt",
+        "quote": "shall not be taken into account for purposes of this section."
+      }
+    ],
+    "payer": "Employer pays. Related employers split the tax in proportion to the covered remuneration each paid.",
+    "period": "Per covered employee for the taxable year, with separation payments tested in aggregate and remuneration treated as paid at vesting.",
+    "dates": "For taxable years beginning after December 31, 2025 the expanded definition applies to all current employees and qualifying former employees, including predecessor employees.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "ExemptOrganizationExciseTax",
+    "amount": [
+      {
+        "fact": "The electing organization pays 25% of the greater of its total or grassroots excess. The general limit uses scaled exempt-purpose spending up to $1 million, and the grassroots limit is 25% of that general limit.",
+        "cite": "IRC §4911(a)–(c)",
+        "file": "law/federal/usc/sections/s4911.txt",
+        "quote": "25 percent of the amount of the excess lobbying expenditures"
+      },
+      {
+        "fact": "The disqualified organization pays 5% on lobbying expenditures for the year lost.",
+        "cite": "IRC §4912(a)",
+        "file": "law/federal/usc/sections/s4912.txt",
+        "quote": "equal to 5 percent of the amount of such expenditures"
+      },
+      {
+        "fact": "A private foundation pays 30% of undistributed income remaining at the start of its second or a succeeding tax year within the taxable period.",
+        "cite": "IRC §4942(a), (c)–(e)",
+        "file": "law/federal/usc/sections/s4942.txt",
+        "quote": "30 percent of the amount of such income remaining undistributed"
+      },
+      {
+        "fact": "A private foundation pays 10% on its greatest excess business holdings during the covered year, generally measured against a 20% voting stock ceiling reduced by holdings of disqualified persons.",
+        "cite": "IRC §4943(a), (c)",
+        "file": "law/federal/usc/sections/s4943.txt",
+        "quote": "when the foundation’s excess holdings in such enterprise were the greatest"
+      },
+      {
+        "fact": "A foundation pays 10% of a jeopardizing investment per year or part during the taxable period, with a potential separate 10% management tax capped at $10,000.",
+        "cite": "IRC §4944(a)",
+        "file": "law/federal/usc/sections/s4944.txt",
+        "quote": "10 percent of the amount so invested for each year (or part thereof)"
+      },
+      {
+        "fact": "A foundation pays 20% per taxable expenditure and a knowing consenting manager can owe 5%, capped at $10,000.",
+        "cite": "IRC §4945(a), (c)(2)",
+        "file": "law/federal/usc/sections/s4945.txt",
+        "quote": "20 percent of the amount thereof"
+      },
+      {
+        "fact": "A §501(c)(3) organization pays 10% per political campaign expenditure and a knowing consenting manager can owe 2½%, capped at $5,000.",
+        "cite": "IRC §4955(a), (c)(2)",
+        "file": "law/federal/usc/sections/s4955.txt",
+        "quote": "2½ percent of the amount thereof"
+      },
+      {
+        "fact": "A donor-advised fund sponsoring organization pays 20% per taxable distribution. Knowing consenting fund managers can owe 5% capped at $10,000.",
+        "cite": "IRC §4966(a)–(c)",
+        "file": "law/federal/usc/sections/s4966.txt",
+        "quote": "on each taxable distribution a tax equal to 20 percent of the amount thereof"
+      },
+      {
+        "fact": "Covered advice resulting in a more than incidental benefit triggers 125% of the benefit, and knowing fund managers can owe 10%, capped at $10,000.",
+        "cite": "IRC §4967(a), (c)(2)",
+        "file": "law/federal/usc/sections/s4967.txt",
+        "quote": "a tax equal to 125 percent of such benefit"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "A §501(h) election is in effect and annual lobbying or grassroots lobbying exceeds its respective nontaxable limit.",
+        "cite": "IRC §4911(a)–(c)",
+        "file": "law/federal/usc/sections/s4911.txt",
+        "quote": "an election under section 501(h) (relating to lobbying expenditures by public charities) is in effect"
+      },
+      {
+        "statement": "A covered charity loses §501(c)(3) status due to lobbying and is not a §501(h) electing, disqualified or private foundation organization.",
+        "cite": "IRC §4912(a), (c)",
+        "file": "law/federal/usc/sections/s4912.txt",
+        "quote": "not described in section 501(c)(3) for any taxable year by reason of making lobbying expenditures"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Operating foundations and qualifying corrected nonwillful valuation mistakes escape the undistributed income tax.",
+        "cite": "IRC §4942(a)(1)–(2)",
+        "file": "law/federal/usc/sections/s4942.txt",
+        "quote": "for any taxable year for which it is an operating foundation"
+      },
+      {
+        "statement": "There are a two-percent voting-and-value safe harbor, conditional 35% ceiling and disposal periods for some holdings received by gift or bequest.",
+        "cite": "IRC §4943(c)(2), (6)–(7)",
+        "file": "law/federal/usc/sections/s4943.txt",
+        "quote": "not more than 2 percent of the voting stock and not more than 2 percent in value"
+      },
+      {
+        "statement": "Program-related charitable investments with no significant income or appreciation purpose are exempt.",
+        "cite": "IRC §4944(c)",
+        "file": "law/federal/usc/sections/s4944.txt",
+        "quote": "no significant purpose of which is the production of income or the appreciation of property"
+      },
+      {
+        "statement": "Qualifying grants to individuals or organizations, or grants with proper expenditure responsibility where permitted, may be excluded.",
+        "cite": "IRC §4945(d)(3)–(4)",
+        "file": "law/federal/usc/sections/s4945.txt",
+        "quote": "the private foundation exercises expenditure responsibility with respect to such grant"
+      },
+      {
+        "statement": "A political expenditure taxed under §4955 is not also taxed as a §4945 expenditure or §4958 excess benefit.",
+        "cite": "IRC §4955(e)",
+        "file": "law/federal/usc/sections/s4955.txt",
+        "quote": "such expenditure shall not be treated as a taxable expenditure for purposes of section 4945 or an excess benefit for purposes of section 4958."
+      },
+      {
+        "statement": "Donor-advised fund distributions to individuals are taxable, but qualifying public charities, the sponsoring organization and other donor-advised funds are excepted.",
+        "cite": "IRC §4966(c)",
+        "file": "law/federal/usc/sections/s4966.txt",
+        "quote": "to any other donor advised fund."
+      },
+      {
+        "statement": "Do not impose the prohibited-benefit tax when §4958 tax was already imposed on that distribution.",
+        "cite": "IRC §4967(b)",
+        "file": "law/federal/usc/sections/s4967.txt",
+        "quote": "if a tax has been imposed with respect to such distribution under section 4958."
+      }
+    ],
+    "payer": "The electing or disqualified charity, private foundation or donor-advised fund sponsoring organization for the applicable organizational tax. Separate provisions impose liability on participating managers or a donor, advisor or related party.",
+    "period": "Lobbying is measured per tax year, excess holdings on the highest-holdings day of a covered year, undistributed income at the start of the second or later tax year, and other triggers by investment, expenditure or distribution.",
+    "dates": "Applies in 2026 and 2027.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "InsiderStockCompensationTax",
+    "amount": [
+      {
+        "fact": "The rate imported by §4985 is 20%.",
+        "cite": "IRC §1(h)(1)(D)",
+        "file": "law/federal/usc/sections/s1.txt",
+        "quote": "20 percent of the adjusted net capital gain"
+      },
+      {
+        "fact": "Use fair value for options and appreciation rights and fair market value for other compensation.",
+        "cite": "IRC §4985(b)",
+        "file": "law/federal/usc/sections/s4985.txt",
+        "quote": "in any other case, the fair market value of such compensation."
+      },
+      {
+        "fact": "Include a company-paid tax reimbursement as compensation and disregard restrictions that will lapse.",
+        "cite": "IRC §4985(f)(2)–(3)",
+        "file": "law/federal/usc/sections/s4985.txt",
+        "quote": "without regard to any restriction other than a restriction which by its terms will never lapse"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The person is within, or would be within if securities were covered, Exchange Act §16(a) insider reporting for the expatriated corporation or group member.",
+        "cite": "IRC §4985(e)(1)",
+        "file": "law/federal/usc/sections/s4985.txt",
+        "quote": "would be subject to such requirements if such corporation or member were an issuer of equity securities"
+      },
+      {
+        "statement": "Shareholder gain, if any, is recognized in whole or in part by reason of the §7874 acquisition.",
+        "cite": "IRC §4985(c)",
+        "file": "law/federal/usc/sections/s4985.txt",
+        "quote": "recognized in whole or part by any shareholder"
+      },
+      {
+        "statement": "Specified stock compensation is held directly or indirectly by or for the insider or a family member within the statutory window.",
+        "cite": "IRC §4985(a)(2)",
+        "file": "law/federal/usc/sections/s4985.txt",
+        "quote": "at any time during the 12-month period beginning on the date which is 6 months before the expatriation date"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Exclude qualifying exercises when §83 income is recognized by expatriation and other specified compensation disposed of in the window with full recognition.",
+        "cite": "IRC §4985(d)",
+        "file": "law/federal/usc/sections/s4985.txt",
+        "quote": "in a transaction in which income, gain, or loss is recognized in full."
+      },
+      {
+        "statement": "The definition excludes statutory options in the cited part and listed qualified retirement plan payments.",
+        "cite": "IRC §4985(e)(3)",
+        "file": "law/federal/usc/sections/s4985.txt",
+        "quote": "any payment or right to payment from a plan referred to in section 280G(b)(6)."
+      }
+    ],
+    "payer": "Disqualified individual owes the tax, including on qualifying compensation held through or for family. Corporate payment or reimbursement can itself count.",
+    "period": "Look at holdings during the 12-month period beginning six months before the expatriation date. Value on that date, the day before an earlier cancellation, or on a later grant date, as applicable.",
+    "dates": "The §1(h)(1)(D) reference applies to corporations first expatriating after December 22, 2017, including qualifying 2026 and 2027 transactions.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "StructuredSettlementFactoringTax",
+    "amount": [
+      {
+        "fact": "The tax is 40% of the factoring discount.",
+        "cite": "IRC §5891(a)",
+        "file": "law/federal/usc/sections/s5891.txt",
+        "quote": "40 percent of the factoring discount"
+      },
+      {
+        "fact": "Subtract what the acquirer pays the seller from the aggregate undiscounted value of the acquired scheduled payments.",
+        "cite": "IRC §5891(c)(4)",
+        "file": "law/federal/usc/sections/s5891.txt",
+        "quote": "the total amount actually paid by the acquirer"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The acquirer obtains rights to periodic payments of qualifying excluded damages or workers' compensation through a transfer for consideration.",
+        "cite": "IRC §5891(c)(1)–(3)",
+        "file": "law/federal/usc/sections/s5891.txt",
+        "quote": "a transfer of structured settlement payment rights (including portions of structured settlement payments) made for consideration"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Advance approval by a qualified court or administrative order finding the transfer lawful and in the payee's best interest removes the tax.",
+        "cite": "IRC §5891(b)(1)–(2)",
+        "file": "law/federal/usc/sections/s5891.txt",
+        "quote": "approved in advance in a qualified order"
+      },
+      {
+        "statement": "A stand-alone blanket security interest at an insured depository institution is excluded absent redirection or enforcement.",
+        "cite": "IRC §5891(c)(3)(B)(i)",
+        "file": "law/federal/usc/sections/s5891.txt",
+        "quote": "in the absence of any action to redirect the structured settlement payments"
+      },
+      {
+        "statement": "A later transfer of rights already acquired in a factoring transaction is excluded.",
+        "cite": "IRC §5891(c)(3)(B)(ii)",
+        "file": "law/federal/usc/sections/s5891.txt",
+        "quote": "a subsequent transfer of structured settlement payment rights acquired in a structured settlement factoring transaction"
+      }
+    ],
+    "payer": "The direct or indirect acquirer pays.",
+    "period": "One qualifying factoring transaction, based on all acquired payments.",
+    "dates": "Applies in 2026 and 2027.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "CobraFailureTax",
+    "amount": [
+      {
+        "fact": "The normal daily amount and single beneficiary cap are $100, with a $200 cap for beneficiaries affected by the same qualifying event.",
+        "cite": "IRC §4980B(b)(1), (c)(3)",
+        "file": "law/federal/usc/sections/s4980B.txt",
+        "quote": "with respect to the same qualifying event"
+      },
+      {
+        "fact": "For an examined period and a failure not corrected before notice, a minimum can apply equal to the lesser of the otherwise unrelieved tax or $2,500, increased to $15,000 for more than de minimis violations.",
+        "cite": "IRC §4980B(b)(3)",
+        "file": "law/federal/usc/sections/s4980B.txt",
+        "quote": "by substituting “$15,000” for “$2,500”"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "A group plan fails a continuation coverage requirement for a qualified beneficiary who would lose coverage as a result of a qualifying event.",
+        "cite": "IRC §4980B(a), (f)(1)",
+        "file": "law/federal/usc/sections/s4980B.txt",
+        "quote": "who would lose coverage under the plan as a result of a qualifying event"
+      },
+      {
+        "statement": "A qualified beneficiary generally was covered as an employee, spouse or dependent child on the day before the qualifying event, with an exception for a child born to or placed for adoption with the covered employee during COBRA.",
+        "cite": "26 CFR 54.4980B-3 Q&A 1",
+        "file": "law/federal/cfr/t26/part54.txt",
+        "quote": "on the day before a qualifying event, is covered under a group health plan"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Subject to the examination minimum, no tax applies during periods of qualifying ignorance despite reasonable diligence or when a reasonable-cause nonwillful issue is corrected in 30 days of actual or constructive discovery.",
+        "cite": "IRC §4980B(c)(1)–(2)",
+        "file": "law/federal/usc/sections/s4980B.txt",
+        "quote": "corrected during the 30-day period beginning on the 1st date"
+      },
+      {
+        "statement": "Governmental plans and church plans are excluded, as are plans whose maintaining employers normally had fewer than 20 employees on a typical business day in the preceding calendar year.",
+        "cite": "IRC §4980B(d)",
+        "file": "law/federal/usc/sections/s4980B.txt",
+        "quote": "normally employed fewer than 20 employees on a typical business day"
+      },
+      {
+        "statement": "A gross-misconduct termination is excluded from the ordinary employment termination qualifying event.",
+        "cite": "IRC §4980B(f)(3)(B)",
+        "file": "law/federal/usc/sections/s4980B.txt",
+        "quote": "other than by reason of such employee’s gross misconduct"
+      },
+      {
+        "statement": "For the provider liable through specified written request, noncompliance cannot begin before day 45 after request.",
+        "cite": "IRC §4980B(b)(2), (e)(2)(B)",
+        "file": "law/federal/usc/sections/s4980B.txt",
+        "quote": "shall not begin before the 45th day after the written request"
+      },
+      {
+        "statement": "For the small employer exception, count part-time common-law employees fractionally and test fewer than 20 on at least half of typical prior-year business days. Existing COBRA rights survive later qualification for the exception.",
+        "cite": "26 CFR 54.4980B-2 Q&A 5(b)–(g)",
+        "file": "law/federal/cfr/t26/part54.txt",
+        "quote": "fewer than 20 employees on at least 50 percent of its typical business days during that year."
+      }
+    ],
+    "payer": "The employer or multiemployer plan pays. Some administrators or benefits providers also pay when they cause or are deemed to cause failure under §4980B(e).",
+    "period": "Per day of noncompliance and beneficiary. Start on first failure, stop at correction or six months after the statutory coverage period ends, whichever comes first.",
+    "dates": "Applies in 2026 and 2027.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "HealthPlanFailureTax",
+    "amount": [
+      {
+        "fact": "Charge $100 per day per affected person for the failure until correction.",
+        "cite": "IRC §4980D(b)(1)–(2)",
+        "file": "law/federal/usc/sections/s4980D.txt",
+        "quote": "$100 for each day in the noncompliance period with respect to each individual"
+      },
+      {
+        "fact": "An uncorrected failure during the examined period may carry an exam minimum equal to the lesser of ordinary unrelieved tax or $2,500, increased to $15,000 for more than de minimis violations, except for church plans.",
+        "cite": "IRC §4980D(b)(3)",
+        "file": "law/federal/usc/sections/s4980D.txt",
+        "quote": "shall not be less than the lesser of $2,500"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "A group health plan fails an applicable chapter 100 requirement.",
+        "cite": "IRC §4980D(a)",
+        "file": "law/federal/usc/sections/s4980D.txt",
+        "quote": "failure of a group health plan to meet the requirements of chapter 100"
+      },
+      {
+        "statement": "Correction requires retroactive remediation to the extent possible and restoring the affected person's financial position.",
+        "cite": "IRC §4980D(f)(3)",
+        "file": "law/federal/usc/sections/s4980D.txt",
+        "quote": "the person to whom the failure relates is placed in a financial position which is as good"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Subject to the exam minimum, exclude periods of reasonable-diligence ignorance and reasonable-cause nonwillful failures corrected within 30 days of actual or constructive discovery or the separate church correction period.",
+        "cite": "IRC §4980D(c)(1)–(2)",
+        "file": "law/federal/usc/sections/s4980D.txt",
+        "quote": "such failure is corrected during the 30-day period"
+      },
+      {
+        "statement": "Employer exemption for fully insured small employer coverage can apply for failures solely from issuer coverage, other than §9811, for employers averaging 2 to 50 employees previously and with at least two at plan-year start.",
+        "cite": "IRC §4980D(d)",
+        "file": "law/federal/usc/sections/s4980D.txt",
+        "quote": "solely because of the health insurance coverage offered by such issuer"
+      },
+      {
+        "statement": "The Secretary may waive excessive amounts for reasonable-cause nonwillful failures.",
+        "cite": "IRC §4980D(c)(4)",
+        "file": "law/federal/usc/sections/s4980D.txt",
+        "quote": "to the extent that the payment of such tax would be excessive relative to the failure involved"
+      },
+      {
+        "statement": "Chapter 100 includes a small-plan exception for plans with fewer than two current employee participants on the first plan-year day and limits for excepted benefits.",
+        "cite": "26 CFR 54.9831-1(a)–(c)",
+        "file": "law/federal/cfr/t26/part54.txt",
+        "quote": "fewer than two participants who are current employees"
+      }
+    ],
+    "payer": "Generally the employer, except for multiemployer plans and the specified guaranteed-renewability exception where the plan is liable.",
+    "period": "Per failure, person and day from first occurrence through correction, subject to unintentional annual cap and exam rules.",
+    "dates": "Applies in 2026 and 2027.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "HealthPlanFailureYearLimit",
+    "amount": [
+      {
+        "fact": "For a single employer COBRA plan, cap the year's tax at the lesser of $500,000 or 10% of preceding-year group health plan expenditure by employer or predecessor.",
+        "cite": "IRC §4980B(c)(4)(A)",
+        "file": "law/federal/usc/sections/s4980B.txt",
+        "quote": "during the preceding taxable year for group health plans"
+      },
+      {
+        "fact": "For a plan other than a specified multiple employer plan, cap the chapter 100 tax at the lesser of $500,000 or 10% of the employer or predecessor's preceding-year group health plan costs.",
+        "cite": "IRC §4980D(c)(3)(A)",
+        "file": "law/federal/usc/sections/s4980D.txt",
+        "quote": "10 percent of the aggregate amount paid or incurred by the employer (or predecessor employer)"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The COBRA failures were due to reasonable cause without willful neglect.",
+        "cite": "IRC §4980B(c)(4)",
+        "file": "law/federal/usc/sections/s4980B.txt",
+        "quote": "In the case of failures which are due to reasonable cause and not to willful neglect"
+      },
+      {
+        "statement": "The chapter 100 failures were due to reasonable cause without willful neglect.",
+        "cite": "IRC §4980D(c)(3)",
+        "file": "law/federal/usc/sections/s4980D.txt",
+        "quote": "In the case of failures which are due to reasonable cause and not to willful neglect"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "For a specified multiemployer plan or multiple employer welfare arrangement, generally use that trust year's medical care costs and the same $500,000 ceiling, aggregating plans with the same trust.",
+        "cite": "IRC §4980D(c)(3)(B), (f)(2)",
+        "file": "law/federal/usc/sections/s4980D.txt",
+        "quote": "all plans of which the same trust forms a part shall be treated as one plan"
+      },
+      {
+        "statement": "For a COBRA multiemployer plan cap at the lesser of 10% of current trust medical care costs or $500,000, except an assessed employer uses the employer limitation.",
+        "cite": "IRC §4980B(c)(4)(B)",
+        "file": "law/federal/usc/sections/s4980B.txt",
+        "quote": "during such taxable year to provide medical care"
+      },
+      {
+        "statement": "Specified benefits providers outside the employer or plan category have a $2 million aggregate cap for failures across all plans in the year.",
+        "cite": "IRC §4980B(c)(4)(C)",
+        "file": "law/federal/usc/sections/s4980B.txt",
+        "quote": "with respect to all plans shall not exceed $2,000,000."
+      }
+    ],
+    "payer": "Employer pays for ordinarily employer-liable plans, trust-based plans may use their separate cap, and certain COBRA providers have a separate limit.",
+    "period": "Aggregate failures during the employer's taxable year using prior employer-year expense, or during the trust year using that year's qualifying expense for separately capped trust-based plans.",
+    "dates": "Applies in 2026 and 2027.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "PensionDistributionWithheld",
+    "amount": [
+      {
+        "fact": "The default nonperiodic rate is 10% of the taxable distribution subject to this section.",
+        "cite": "IRC §3405(b)(1)",
+        "file": "law/federal/usc/sections/s3405.txt",
+        "quote": "an amount equal to 10 percent of such distribution"
+      },
+      {
+        "fact": "An eligible rollover distribution paid to the recipient requires at least 20% withholding, overriding the periodic and nonperiodic rules.",
+        "cite": "IRC §3405(c)(1)",
+        "file": "law/federal/usc/sections/s3405.txt",
+        "quote": "an amount equal to 20 percent of such distribution"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The payment is a designated distribution from an employer deferred compensation plan, individual retirement plan or commercial annuity.",
+        "cite": "IRC §3405(e)(1)",
+        "file": "law/federal/usc/sections/s3405.txt",
+        "quote": "any distribution or payment from or under"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "A direct rollover elected under §401(a)(31)(A) is exempt from mandatory rollover withholding.",
+        "cite": "IRC §3405(c)(2)",
+        "file": "law/federal/usc/sections/s3405.txt",
+        "quote": "paid directly to an eligible retirement plan."
+      },
+      {
+        "statement": "Form W-4R generally permits a nonperiodic rate from 0% to 100%, but a rate below 10% cannot be used without a correct SSN or for covered payments delivered abroad.",
+        "cite": "Pub. 15-A (2026) §8",
+        "file": "law/federal/pubs/p15a-2026.txt",
+        "quote": "between 0% and 100%"
+      },
+      {
+        "statement": "A qualified hardship distribution or required minimum distribution is not subject to mandatory 20% withholding, and Form W-4R can elect above 20% for a qualifying rollover distribution.",
+        "cite": "Pub. 15-A (2026) §8",
+        "file": "law/federal/pubs/p15a-2026.txt",
+        "quote": "required minimum distributions"
+      },
+      {
+        "statement": "Exclude portions reasonably believed nontaxable, except the non-Roth IRA presumption, and payments under the foreign-person withholding regime. Withholding cannot exceed cash plus fair market value of property other than the employer corporation’s securities.",
+        "cite": "IRC §3405(e)(1)(B), (8)",
+        "file": "law/federal/usc/sections/s3405.txt",
+        "quote": "the portion of a distribution or payment which it is reasonable to believe is not includible in gross income"
+      },
+      {
+        "statement": "A designated periodic distribution normally uses payroll-style withholding unless it is an eligible rollover or a no-withholding election applies.",
+        "cite": "IRC §3405(a)(1)",
+        "file": "law/federal/usc/sections/s3405.txt",
+        "quote": "if such payment were a payment of wages by an employer to an employee"
+      },
+      {
+        "statement": "A no-withholding election is ineffective for missing or IRS-flagged TINs. A payment outside the US and possessions generally bars the election unless the non-US recipient certifies eligibility.",
+        "cite": "IRC §3405(e)(12)–(13)",
+        "file": "law/federal/usc/sections/s3405.txt",
+        "quote": "no election under subsection (a)(2) or (b)(2) shall be treated as in effect"
+      }
+    ],
+    "payer": "Generally the payer withholds and remits. For certain plans the plan administrator is liable unless it directs the payer and provides required information.",
+    "period": "Per distribution. Consider each separate arrangement separately and periodic payments under the periodic rules.",
+    "dates": "Applies in 2026 and 2027. The archive contains 2026 IRS instructions.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "RailroadTier1Employee",
+    "amount": [
+      {
+        "fact": "The OASDI component is 6.2% up to the annual railroad Tier 1 OASDI cap.",
+        "cite": "IRC §3101(a)",
+        "file": "law/federal/usc/sections/s3101.txt",
+        "quote": "6.2 percent of the wages"
+      },
+      {
+        "fact": "The Medicare component is 1.45% without the OASDI cap.",
+        "cite": "IRC §3101(b)(1)",
+        "file": "law/federal/usc/sections/s3101.txt",
+        "quote": "1.45 percent of the wages"
+      },
+      {
+        "fact": "The OASDI cap is $184,500 in 2026.",
+        "cite": "SSA 2026 determination, contribution and benefit base",
+        "file": "law/federal/pubs/fr-2025-19763-ssa-2026.raw.txt",
+        "quote": "$184,500 for remuneration paid in 2026"
+      },
+      {
+        "fact": "The OASDI cap is $192,300 in 2027.",
+        "cite": "SSA 2027 determination, contribution and benefit base",
+        "file": "law/federal/pubs/fr-2026-21796-ssa-2027.raw.txt",
+        "quote": "$192,300 for remuneration paid in 2027"
+      },
+      {
+        "fact": "The employee's Additional Medicare component is 0.9% above $250,000 joint, $125,000 married separate or $200,000 otherwise.",
+        "cite": "IRC §3101(b)(2)",
+        "file": "law/federal/usc/sections/s3101.txt",
+        "quote": "a tax equal to 0.9 percent of wages"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The worker receives includible compensation for service as a covered railroad employee.",
+        "cite": "IRC §3201(a)",
+        "file": "law/federal/usc/sections/s3201.txt",
+        "quote": "by such employee for services rendered by such employee"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "A railroad employer withholds the 0.9% add-on once its payments alone exceed $200,000, irrespective of the employee's filing status or other employers' payments.",
+        "cite": "2026 Form 8959 instructions",
+        "file": "law/federal/pubs/i8959-2026.txt",
+        "quote": "on compensation it pays to you in excess of $200,000"
+      },
+      {
+        "statement": "Apply the rate in effect at receipt, even if service was performed earlier.",
+        "cite": "26 CFR 31.3201-2(b)(1)",
+        "file": "law/federal/cfr/t26/part31.txt",
+        "quote": "The applicable rate is the rate in effect when the compensation is received by the employee."
+      },
+      {
+        "statement": "Successor employer and common-paymaster rules can change which payments count against the cap.",
+        "cite": "IRC §3231(e)(2)(C), (i)",
+        "file": "law/federal/usc/usc26.zip",
+        "quote": "compensate such individual through a common paymaster"
+      }
+    ],
+    "payer": "Employee owes the tax. The railroad employer deducts it on payment, and is liable whether or not collected.",
+    "period": "Each payment using compensation received in the calendar year, with a cumulative cap for the OASDI component.",
+    "dates": "The OASDI base is $184,500 in 2026 and $192,300 in 2027. Medicare rates apply both years.",
+    "rounding": "26 CFR 31.3202-1(d) rounds the employee tax to the nearest cent, half a cent upward, when collected.",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "RailroadTier1Employer",
+    "amount": [
+      {
+        "fact": "The employer OASDI component is 6.2% up to the annual railroad Tier 1 OASDI cap.",
+        "cite": "IRC §3111(a)",
+        "file": "law/federal/usc/sections/s3111.txt",
+        "quote": "6.2 percent of the wages"
+      },
+      {
+        "fact": "The employer Medicare component is 1.45% and has no OASDI cap or additional 0.9% employer component.",
+        "cite": "IRC §3111(b)",
+        "file": "law/federal/usc/sections/s3111.txt",
+        "quote": "1.45 percent of the wages"
+      },
+      {
+        "fact": "The OASDI cap is $184,500 in 2026.",
+        "cite": "SSA 2026 determination, contribution and benefit base",
+        "file": "law/federal/pubs/fr-2025-19763-ssa-2026.raw.txt",
+        "quote": "$184,500 for remuneration paid in 2026"
+      },
+      {
+        "fact": "The OASDI cap is $192,300 in 2027.",
+        "cite": "SSA 2027 determination, contribution and benefit base",
+        "file": "law/federal/pubs/fr-2026-21796-ssa-2027.raw.txt",
+        "quote": "$192,300 for remuneration paid in 2027"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "A covered railroad employer pays includible compensation for the employee's services.",
+        "cite": "IRC §3221(a)",
+        "file": "law/federal/usc/sections/s3221.txt",
+        "quote": "paid during any calendar year by such employer for services rendered to such employer"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Use the rate in effect at payment, even if the service year differs.",
+        "cite": "26 CFR 31.3221-2(b)(1)",
+        "file": "law/federal/cfr/t26/part31.txt",
+        "quote": "The applicable rate is the rate in effect at the time the compensation is paid."
+      },
+      {
+        "statement": "Successor employer and common-paymaster rules can change which payments count against the cap.",
+        "cite": "IRC §3231(e)(2)(C), (i)",
+        "file": "law/federal/usc/usc26.zip",
+        "quote": "compensate such individual through a common paymaster"
+      }
+    ],
+    "payer": "The employer owes this excise tax on its own account.",
+    "period": "Each payment in the calendar year, tracking covered compensation by employee for the annual OASDI cap.",
+    "dates": "The OASDI cap is $184,500 in 2026 and $192,300 in 2027.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  }
+]
