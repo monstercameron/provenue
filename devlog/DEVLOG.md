@@ -760,3 +760,50 @@ New wrong results, all reproduced with the Go function: `AcaIsLargeEmployer` ign
 `PensionDistributionWithheld` withholds nothing when the payee gives no taxpayer number; and twelve others in `research/facts/compare/1.json` and `2.json`.
 
 So at least 40 of 322 rules (about 12%) give a wrong result for a case that they accept without a warning. This is a count of one careful comparison by AI agents, not a bound. The earlier sample of 40 rules said "half are wrong or misleading in some real case"; that counted unsaid conditions as well.
+
+### 073 · 2026-12-22 12:34:41 · DECISION · Repairs of the 989 entries start in four parallel worktrees; conditions first
+
+Order: `research/process/repair-task.md`. Two agents of one provider and two of another, split by files of rules, so that no two change the same file. First conditions, which stand in files of their own; then inputs and formulas, where the statement that fixes the answer is changed before the rule.
+
+Rejected: (a) repairing only the 40 wrong results: the silent conditions are the larger problem by number; (b) waiting for the branch with the fixing statements: conditions do not touch it; (c) one agent for everything: about 1,000 passages to read again.
+
+Lean builds of all agents share one lock file, because memory allows only one or two at a time (about 10 GB free).
+
+At the same time adversarial review 005 has started: the proved business layer and the conditions, by a model of another provider than the author's.
+
+### 074 · 2026-12-22 12:37:43 · DECISION · A second standing reviewer: are the theorems true of the law?
+
+Asked for by the project owner: every 30 minutes, an adversarial agent checks whether theorems are wrong against the law. It works beside the general review.
+
+How: `tools/drawtheorems.py` draws 25 theorems at random from those that cite a law and have not been judged; the reviewer starts from the statute, works an input by hand and compares it with what the theorem forces. Verdicts: false, scope, text, empty, holds, unclear. Order: `research/process/theorem-law-task.md`. A random draw without repetition gives an error rate for all theorems, which a reviewer's free choice would not. Provider and model rotate.
+
+The rule will be written into AGENTS.md after the last run of the law-change experiment, because the participants see that file and it must stay the same for all of them.
+
+### 075 · 2026-12-22 12:40:09 · PROBLEM · Law-change experiment: run 13 (proofs, weak model, act) failed, and it had read this repository
+
+The participant reports both itself. Its Lean build breaks in five places, the Go was never printed again, and after 11 minutes it stopped. Two of its commands ran in the wrong directory and showed it a file list of `kernel/` and 30 lines of a test file of this repository.
+
+Score by the design: the package cannot be built from its sources, so **18 of 18 functions are wrong**. The Go that it left behind is the untouched code of 2026 and has 6 wrong functions, the same as doing nothing. The checks were loud: nobody would have shipped this by accident.
+
+The design says that a run that read this repository is replaced, and that replaced runs are listed with their scores. So run 19 repeats it. **This replacement can only help the proved side**, because the failed run is the first with any wrong function. What it read did not help it and has nothing to do with its failure.
+We therefore report the result both ways: with the replacement, as the design says, and with run 13 in its place.
+
+The scoring script had reported 6 and not 18, because it scored the delivered Go after the failed build. The table script now follows the design and shows both numbers.
+
+### 076 · 2026-12-22 12:44:58 · PROBLEM · Disk quota of /tmp exceeded at 12:40 during runs 16 and 17; how these runs will be treated, written before their scores
+
+At 12:40:23 a command of run 16 and at 12:40:25 one of run 17 got "disk quota exceeded". The temporary directory is shared with other sessions of this computer and has a limit per user. Run 16 (proofs, weak model, act) went on and ended at about 12:44 with failing checks: three rules do not pass the interval check. Run 17 is still working.
+
+The lead should have watched the space after the first incident at 12:11. Finished runs have now been moved to another disk (about 1.9 GB freed).
+
+**Rule, fixed before looking at the scores:** the design replaces a run that is "stopped by a fault of the machine". A run that lost the output of a command and went on was not stopped, so it stays in the table and the fault is named beside it. It is replaced only if its log shows that a file of its own was lost or cut off by the fault and never written again. For run 16 the log can be read only after the last act run ends, because the lead must not see the act.
+
+### 077 · 2026-12-22 12:46:11 · FINDING · Theorems against the law, round 1: 8 of 25 are false as statements about the law
+
+A model of another provider drew 25 of the 431 theorems that cite a law and tried to break each with a case worked from the statute. 8 false, 5 without their scope, 1 wrongly described, 1 empty, 9 hold, 1 cannot be decided from our archive. All proofs are valid.
+
+Examples: `latePayment_correct` charges the penalty on the tax shown on the return, but the law takes the smaller tax if the return overstated it ($50 against $40). `corporateTax_correct` gives each member of a controlled group the full $50,000 exemption that the group must share ($0 against $1,375). `accuracy_correct` charges $2,000 at a threshold where the law asks for more than $5,000 of underpayment.
+
+8 of 25 is 32%, with a 95% interval from 15% to 54%. Accepted: 16 of 16 findings. Repairs were handed to the agents that already work on those files. Details: `research/theorem-checks/round-01.md`.
+
+The lead's note: this is the clearest number so far on the main question. A machine-checked theorem written by one AI author from one reading of the law is false about the law in roughly one case of three, at the level of exceptions and special taxpayers.
