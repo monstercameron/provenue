@@ -15,6 +15,7 @@ The question behind it: if AI agents can now write proofs, should ordinary busin
 
 > **Not tax advice, and not for filing.** A proof shows that code matches a written specification. It cannot show that the specification reads the
 > law the way a court or tax agency would. No tax professional has reviewed this work.
+> The law is the law as downloaded on December 22, 2026. Later changes are not included.
 
 ![The portal showing why a number is what it is: the inputs, the result, the words of the law and what is proved](web/screenshots/why-this-number.png)
 
@@ -27,7 +28,7 @@ The question behind it: if AI agents can now write proofs, should ordinary busin
 - Two ordinary Go versions of 18 functions, about four minutes each, gave the same answers as the proved kernel, apart from one case on which the law is silent. The kernel needed two corrections to get there. One was a rule that was
   wrong despite a valid proof: Lean shows that the code matches our reading of the law, not that the reading is right.
 - Twenty of the hardest rules were written again by an agent of another provider, from the law and our list of inputs. The comparison found no wrong calculation of ours. One of our input labels was, in a way that could have cost a user thousands of dollars, and no theorem could notice it ([details](bench/hard20/README.md)).
-- **The weak side is the reading of the law. At least 40 of 322 proved rules gave a wrong amount for some real case, without a warning** ([comparison with blind lists of facts](research/facts/README.md)). Of 100 theorems drawn at random, 24 are false as statements about the law, though every proof is valid ([round 1](research/theorem-checks/round-01.md), [round 2](research/theorem-checks/round-02.md), [round 3](research/theorem-checks/round-03.md), [round 4](research/theorem-checks/round-04.md)). The repairs are in progress.
+- **The weak side is the reading of the law. At least 40 of 322 proved rules gave a wrong amount for some real case, without a warning** ([comparison with blind lists of facts](research/facts/README.md)). Of 125 theorems drawn at random, 29 are false as statements about the law, though every proof is valid ([round 1](research/theorem-checks/round-01.md), [round 2](research/theorem-checks/round-02.md), [round 3](research/theorem-checks/round-03.md), [round 4](research/theorem-checks/round-04.md), [round 5](research/theorem-checks/round-05.md)). The repairs are in progress.
 - An earlier look had said the same. Another AI agent, which had not written them, drew 40 rules at random from those without other evidence and worked them by hand from the statutes. For 20 of them the result is wrong in some real case, almost always because our rule or its
   description leaves out a condition ("only if more than half the students are in the United States"). All of these rules have valid proofs. The other 19 were right, one could not be settled ([review 003](research/reviews/003-reading-of-the-law.md)). The 20 rules were changed afterwards; what is still open is listed there.
 - When small faults were planted, the quick tests of the ordinary versions missed 6.7% and 7.9% of the visible ones, the proofs 1.3% ([first run](bench/mutation/RESULTS-first-run.md)), and none of 396 new faults after the theorems were repaired. **Then an agent that had seen the earlier misses wrote strong tests for the ordinary versions, in 40 minutes with all trial runs. They miss none either** ([details](bench/mutation/RESULTS.md)). On this measure proofs show no advantage over good tests.
@@ -111,5 +112,5 @@ mathematics therefore also holds for the Go code, *if* the model of Go, the prin
 
 ## License
 
-Code is under the [MIT License](LICENSE). Files in `law/` are government documents collected from the public sources listed in
-[`law/MANIFEST.tsv`](law/MANIFEST.tsv); no rights are claimed in them.
+Code is under the [MIT License](LICENSE). Files in `law/` were published by governments and collected from the addresses listed in
+[`law/MANIFEST.tsv`](law/MANIFEST.tsv). Some contain material of others, whose rights remain. No rights are claimed in any of them.

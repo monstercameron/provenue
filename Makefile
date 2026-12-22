@@ -1,4 +1,4 @@
-.PHONY: proofs generate committed lawcheck notes test compare portal demo freelancer site verify
+.PHONY: proofs generate committed agreement lawcheck notes test compare portal demo freelancer site verify
 LAKE = cd proofs && lake
 proofs:            ## check every proof
 	$(LAKE) build
@@ -7,11 +7,16 @@ generate: proofs   ## print the Go kernel from the proved rules
 	gofmt -w kernel/*_gen.go
 lawcheck:          ## compare every constant, and every quote in the blind fact lists, with the archived law
 	python3 tools/lawcheck.py
+	python3 tools/textcheck.py
 	python3 tools/factcheck.py
 	python3 tools/choicecheck.py
 audit: proofs      ## fail on sorry, axioms or native_decide
 	! grep -rnE '\b(sorry|native_decide|unsafe|axiom)\b' proofs/TaxKernel proofs/TaxKernel.lean
 	$(LAKE) env lean Audit.lean
+agreement: generate ## fail if a theorem that fixes an answer leans on the rule itself, and write explain/status.json
+	! grep -rnE '\b(sorry|native_decide|unsafe|axiom)\b' proofs/Spec proofs/Spec.lean proofs/Agreement proofs/Agreement.lean --include='*.lean' --exclude=Audit.lean
+	$(LAKE) env lean AuditTest.lean
+	$(LAKE) env lean Status.lean
 test:              ## Go tests, including the printer check
 	go vet ./...
 	go test ./...
@@ -43,4 +48,4 @@ freelancer:         ## build the page for a freelancer's 2026 return into freela
 	go run github.com/monstercameron/GoWebFrameWerks/cmd/fw@v1.20.0 build --config freelancer/fw.json --profile release --out freelancer/build
 	go run github.com/monstercameron/GoWebFrameWerks/cmd/fw@v1.20.0 export --config freelancer/fw.json --target static --ssr --out freelancer/dist
 	go run ./demo/pack -dir freelancer/dist
-verify: generate audit lawcheck notes test compare portal   ## everything
+verify: generate audit agreement lawcheck notes test compare portal   ## everything

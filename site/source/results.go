@@ -30,6 +30,7 @@ const (
 	Notes        = "proofs/PROOF_NOTES.md"
 	Explain      = "explain/explain.json"
 	Params       = "kernel/testdata/params.json"
+	Manifest     = "law/MANIFEST.tsv"
 	Report       = "docs/REPORT.md"
 )
 
@@ -199,6 +200,23 @@ func (r *Repo) Law() Law {
 	return l
 }
 
+// LawRead is the day of the last download in the archive of the law, in words. The README has to say the same day.
+func (r *Repo) LawRead() string {
+	last := ""
+	for line := range strings.Lines(r.Text(Manifest)) {
+		if f := strings.Split(line, "\t"); f[0] == "OK" {
+			last = max(last, f[4][:10])
+		}
+	}
+	t, err := time.Parse(time.DateOnly, last)
+	if err != nil {
+		r.problem("%s: no day of download: %v", Manifest, err)
+	}
+	day := t.Format("January 2, 2006")
+	r.Rests(Readme, "The law is the law as downloaded on "+day)
+	return day
+}
+
 // Support counts what stands behind the rules apart from their theorems.
 type Support struct {
 	// Rate, Table and Compound count the shapes of the rules.
@@ -250,4 +268,21 @@ func (r *Repo) Sample() Sample {
 		r.problem("%s: %d right, %d wrong and %d unclear rules do not fit %d checked ones and %d named ones", Reading, s.Right, s.Wrong, s.Unclear, s.Checked, len(s.Findings))
 	}
 	return s
+}
+
+// Judged counts the theorems of one round of checks against the law, and those that the reviewer found false.
+func (r *Repo) Judged(p string) (wrong, drawn int) {
+	var round []struct{ Theorem, Verdict string }
+	if err := json.Unmarshal([]byte(r.Text(p)), &round); err != nil {
+		r.problem("%s: %v", p, err)
+	}
+	for _, t := range round {
+		if t.Verdict == "false" {
+			wrong++
+		}
+	}
+	if len(round) == 0 {
+		r.problem("%s: no theorem was judged", p)
+	}
+	return wrong, len(round)
 }

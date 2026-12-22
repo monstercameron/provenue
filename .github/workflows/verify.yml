@@ -23,6 +23,8 @@ jobs:
         run: make generate
       - name: The committed kernel is exactly what the proofs print
         run: make committed
+      - name: The theorems that fix an answer do not lean on the rule itself
+        run: make agreement
       - name: Every constant matches its quote in the archived law
         run: make lawcheck
       - name: Every rule and theorem is explained
