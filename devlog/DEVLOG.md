@@ -1337,3 +1337,22 @@ What we learned about the method: two authors with the same order gave the words
 
 Reader: gpt-6.3-astra; round 8 was read by claude-opus-5-6. All eight earlier rounds are answered. The draw is from main at 1,228 conditions, with repair F's second order and before repairs H, I and K.
 So the share of this round says something about repair F and nothing about the ledgers yet. Some findings may repeat gaps that the ledgers already list; the answer will say which.
+
+### 131 · 2026-12-22 15:57:42 · DECISION · GPT-6.3 Astra is not used any more
+
+The project owner excluded this model. Two running tasks were stopped: repair H (Florida ledger) and theorem round 9. Both start again from main with other models: repair H with gpt-6.2-sol, round 9 with claude-sonnet-5-6.
+The unfinished edits of the stopped repair H are not used. They were not committed, built or reviewed.
+What stays: finished work of this model that is merged (both orders of repair F, the federal ledgers, reviews and some theorem rounds). It went through the same checks as all other work, and reviewers of other models have drawn from repair F's first order and from the ledgers.
+The second order of repair F has had no reviewer yet; theorem round 9 is the first that can draw from it.
+Consequence for the experiment: only one model of the second provider is left for repairs and reviews, so independence between author and reviewer now comes from Claude against gpt-6.2-sol, or from two Claude models.
+
+### 132 · 2026-12-22 16:00:34 · RESULT · Freelancer return version 4 merged: 66 questions, SEP limit to the cent
+
+Author: claude-opus-5-6. All ten findings of review 009 and the six people of round 3 were in view. Rebuild and all checks pass on the merged tree: 394 rules (new: SepExcess), 1,232 conditions and 66 questions, 392 of 394 rules fixed, 3,732 theorems audited.
+A forgotten answer is refused by the plan itself (0 not stated, 1 no, 2 yes; theorem `freelancer_answers`). Against the blind calculators: 76,353 amounts equal, 536 cases refused by both.
+The author disagrees with review 009, finding 5: the worksheet of Pub. 560 rounds a contribution of $14,539.51 up and deducts it. We refuse the cents above the limit; this is stricter than the law may ask, and stands in `proofs/AMBIGUITIES.md`.
+Known and not changed: accrual owners with open bills, gifts, alimony and notaries are refused although some of them would be in scope.
+Round 4 of the reader test starts now. Its 240 people were written before version 4 was finished; their digest was published on the same day (entry of review 009's answer) and is unchanged. Digests of what the reader gets, without the labels:
+2548e57a04b7b91952abd2e87275c1c067b7af49f35ce94745c799355efadc49  people.json
+4427b62aa1045d18fc46b1ae7c869d72a5ebebeb0ae0abf0dee67ff6e4975134  questions.json
+The questions and the program do not change until the answers are in. Version 3 refused 174 of 180.
