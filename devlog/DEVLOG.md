@@ -1276,3 +1276,12 @@ Decision: a row of the exemption table leads to a refusal with the name of the e
 Rejected: (1) $0 when a row matches, because our errors would then be too-low taxes, which are worse for the owner than a refusal; (2) one question "does an exemption apply?", because the owner cannot answer it;
 (3) 104 questions one after the other.
 The cost: for exempt purchases the rules stay without an answer. We count that as a gap in coverage, not as a success.
+
+### 123 · 2026-12-22 15:34:19 · RESULT · Theorem round 8: 7 false, 1 scope, 2 text, 1 unclear, 14 hold; eight rounds: 51 of 200 false
+
+Reader claude-opus-5-6. All 11 findings accepted. Handed over: ten to repair I (claude-opus-5-6, the author of repair G), one to the business layer.
+Largest: $75,000 withheld where the law asks for $0 (foreclosure on a foreign owner), $150,000 instead of $50,000 (S corporation with built-in gain), $2,791 instead of $5,958 (income tax with excluded foreign income; the tax is too low).
+By round 8, 6, 8, 2, 5, 6, 9, 7 of 25: 26%, exact 95% interval 20% to 32%.
+First round after repair C. Four of the seven stand on rules for which repair C or an earlier repair had written questions: the questions were there and incomplete. So a list of facts, written from memory and repaired once, does not close a rule.
+What this means for repair I: the author reads each cited section from the first to the last line again, not only the finding. For these rules we can compare later whether that helps.
+Positive results of the same round: the reader wrote the withholding method again from the tables and found no difference in 60,000 random inputs, and none in 16,456 points of the printed Tax Table. The arithmetic holds; the scope does not.

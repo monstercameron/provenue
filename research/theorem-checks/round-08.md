@@ -55,3 +55,25 @@ The draw on `0804753` selected 25 theorems from 334 eligible entries. I found **
 | `sale_has_exactly_the_lawful_taxes` | false | Compared the table with the statutes for rooms, food and goods in all four places. Miami Beach’s own resort tax excludes the county’s 1% tax: the archived notice of December 11, 2024 proposes to repeal the ordinance that would have allowed it. Then ran the sale plan for a veterans’ organization and for a new tire. |
 | `supplemental_correct` | holds | Tried a payment that ends exactly at $1 million, one that crosses it with and without the employer’s choice, an exempt employee, and an employee without regular withholding (excluded by a condition). The option for agents who pay less than $100,000 is left to the employer’s count of earlier payments. |
 | `withholding_correct` | holds | Wrote Worksheet 1A again from the 2026 tables and compared it with the kernel on 60,000 random inputs: no difference. Tried an exempt employee with extra withholding. The conditions cover nonresident aliens, missing W-4 forms, pay periods and tips. |
+
+## Answers of the lead
+
+All 11 findings accepted, none rejected. "Handed over" is not "repaired": this table is updated when the repair is merged.
+
+| Theorem | Verdict | Answer | Handed over to |
+|---|---|---|---|
+| `firpta_correct` | false | accepted: a question about a foreclosure or a deed in lieu of it | repair I |
+| `excessPassive_correct` | false | accepted: recognized built-in gain is taken out of passive income, by the input's words and a condition | repair I |
+| `premiumNet_correct` | false | accepted: the input asks for income tax not yet credited against the wet marine tax | repair I |
+| `ale_cliff` | false | accepted: the rounding of each month to hundredths is the employer's choice, so it becomes an input | repair I |
+| `lineTax_correct` | false | accepted: a condition about excluded foreign income. The freelancer return asks this already; the rule alone does not | repair I |
+| `qbiIncome_correct` | false | accepted: a loss of a specified service business above the range is not carried | repair I |
+| `sale_has_exactly_the_lawful_taxes` | false | accepted: the sale plan asks the question that the rule asks; the $1 for a new tire is a question or a stated limit, and the title of the theorem says less | business layer |
+| `localCommunications_correct` | scope | accepted: the input says one charge or a whole invoice, and a condition covers rounding by item | repair I |
+| `apportionment_bounds` | text | accepted: the note goes with the theorem that proves the other half | repair I |
+| `nonHomestead_recapture` | text | accepted: the note names the 5% cap and its source, and says that school levies are outside it | repair I |
+| `carSurcharge_location` | unclear | accepted: shared cars picked up outside Florida go into the list of open choices | repair I |
+
+**Eight rounds together:** 51 of 200 theorems drawn at random were false as statements about the law when they were first judged (26%; 95% interval 20% to 32%, exact binomial). By round: 8, 6, 8, 2, 5, 6, 9, 7.
+
+This was the first round after repair C had written questions for the federal rules. Four of the seven false theorems stand on rules that have such questions (`firpta_correct`, `excessPassive_correct`, `ale_cliff`, `qbiIncome_correct`), so the questions were incomplete. `lineTax_correct` and `premiumNet_correct` stand on rules without any. The share is the same as before.
