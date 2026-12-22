@@ -13068,7 +13068,7 @@
    {
     "name": "startupCredit_correct",
     "title": "Credit for starting a retirement plan: all of the cost up to 50 employees, half up to 100, within a band",
-    "says": "with no eligible lower-paid employee the credit is zero. Otherwise the credit is the smaller of the cost share (100%, 50% or nothing, to the nearest cent) and a limit that is $250 for each eligible lower-paid employee, but at least $500 and at most $5,000. The limit is $500 up to two such employees and $5,000 from twenty.",
+    "says": "use the initial count, or the higher of the initial and current counts for transaction-driven growth. With no eligible lower-paid employee the credit is zero. Otherwise the credit is the smaller of the cost share (100%, 50% or nothing, to the nearest cent) and a limit that is $250 for each eligible lower-paid employee, but at least $500 and at most $5,000. The limit is $500 up to two such employees and $5,000 from twenty.",
     "why": "the band has a floor and a ceiling for the limit, not for the credit: costs of $300 give $300, not $500.",
     "limits": "first credit year and the two after it. An owner alone, without other employees, does not qualify.",
     "file": "proofs/TaxKernel/Federal/Special.lean"
@@ -13139,13 +13139,20 @@
    {
     "name": "contribCredit_correct",
     "title": "The $1,000 ceiling limits the credit after applying the plan-year percentage",
-    "says": "for an employee within the wage limit, take 100%, 100%, 75%, 50% or 25% of contributions by year, cap at $1,000 and reduce that credit by 2% per employee above 50. Round once. At 100 employees or from year six on the result is zero.",
+    "says": "no credit if more than 100 employees met the pay threshold before the first plan year. Otherwise for an employee within the wage limit, take 100%, 100%, 75%, 50% or 25% of contributions by year, cap at $1,000 and reduce that credit by 2% per employee above 50. Round once. At 100 employees or from year six on the result is zero.",
     "why": "$2,000 in year three gives a capped $1,000 at 50 employees and $980 at 51. Limiting the contribution itself would give only $750 at 50.",
     "limits": "a single employee’s share, before adding across employees. The third-year shortcut in the instructions allows $1,334 of contributions, which at 75% exceeds the statutory ceiling by 50 cents.",
     "file": "proofs/TaxKernel/Federal/Special.lean"
    }
   ],
   "constants": [
+   {
+    "name": "planStartupMostEmployees",
+    "shown": "100 employees",
+    "cite": "IRC 45E(c), (e)(4); 408(p)(2)(C)(i)",
+    "source": "federal/usc/sections/s45E.txt",
+    "quote": "if section 408(p)(2)(C)(i) was applied by substituting “50 employees” for “100 employees”"
+   },
    {
     "name": "planContributionWageLimit",
     "shown": "$110,000",
@@ -17361,7 +17368,7 @@
     "title": "The boat limits: tax follows the ordinary rule until it reaches $18,000 (sale) or $60,000 (repair)",
     "says": "the tax is the smaller of the ordinary tax on one item and the limit, and it never falls when the price rises.",
     "why": "the limit covers \"tax imposed under this chapter\", which includes the county surtax, so the surtax is not added on top of $18,000.",
-    "limits": "for a repair the surtax is taken on the first $5,000, as the research record reads the law; no official example was found. The two readings differ only below the limit.",
+    "limits": "the sale or use amount assumes no like tax was paid elsewhere under s. 212.06(7). For a repair the surtax is taken on the first $5,000, as the research record reads the law; no official example was found. The two readings differ only below the limit.",
     "file": "proofs/TaxKernel/Florida/SalesMore.lean"
    },
    {
@@ -22750,10 +22757,10 @@
   "theorems": [
    {
     "name": "storageTanks_correct",
-    "title": "Storage tanks: $50 new, $25 replaced, $25 a year and $20 more when late",
+    "title": "Petroleum storage tanks: $50 new, $25 replaced, $25 a year and $20 more when late",
     "says": "the total is the exact sum of the four; a station with four tanks pays $200 to register and $100 a year, or $180 if the renewal is late.",
     "why": "being late costs 80% of the yearly fee, a flat sum per tank and not interest.",
-    "limits": "",
+    "limits": "petroleum only. The facility ceilings in ss. 376.303(1)(c) and 376.323 concern separate schedules.",
     "file": "proofs/TaxKernel/Florida/Industry.lean"
    }
   ],

@@ -1079,8 +1079,9 @@ func floridaNewMobileHomeTax(price, surtaxRate int64) int64 {
 	return halfUp(price*flNewMobileHomeRate+min(price, flSurtaxItemLimit)*surtaxRate, rateScale)
 }
 
-// FloridaBoatTax computes sales or use tax on one boat, or on one boat repair, with the county surtax
-// on the first $5,000. The total is limited to $18,000 for a sale or use and to $60,000 for a repair.
+// FloridaBoatTax computes sales or use tax on one boat with no credit for prior sales or use tax paid
+// elsewhere, or on one boat repair, with the county surtax on the first $5,000. The total is limited
+// to $18,000 for a sale or use and to $60,000 for a repair.
 //
 // Law: ss. 212.05(5), 212.05(1)(a), 212.054(2)(b)1., Fla. Stat. (2026)
 //
@@ -2391,7 +2392,7 @@ func floridaPropertyLevy(taxableValue, millage int64) int64 {
 //   - priorAssessed: Last year's assessed value for non-school levies, less the part for anything removed or destroyed since (cents)
 //   - roll: Tax roll (0 2026, 1 2027)
 //   - added: Market value of additions and improvements completed last year, and of the gain from splitting or joining parcels. Leave out rebuilding after a disaster within the size limit of the law (cents)
-//   - reset: Did ownership or control change last year (a sale, foreclosure or transfer, or more than 50% of the owning company), or did work on commercial property or on ten or more homes raise its value by at least 25%? Answer No for the correction of an error, a transfer between legal and equitable owner, trading of a public company's shares, or a transfer between spouses of a property with up to nine homes (0 No, 1 Yes)
+//   - reset: Since the last assessment at market value, was there a sale, foreclosure, transfer of title or control, or a transfer of more than 50% of the owning entity in total across all years? Also yes for a completed improvement raising the value of commercial property or ten or more homes by at least 25%. Title corrections, legal-to-equitable transfers and public exchange trading outside a merger or acquisition do not count. Neither do spousal transfers of property with up to nine homes. (0 No, 1 Yes)
 func FloridaNonHomesteadAssessedValue(justValue, priorAssessed, roll, added, reset int64) (int64, error) {
 	if justValue < 0 || justValue > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaNonHomesteadAssessedValue", "justValue", justValue, 0, 1_000_000_000_000}
@@ -4164,7 +4165,9 @@ func floridaCommunicationsAllowance(taxDue, method int64) int64 {
 	return halfUp(taxDue*unitRate, rateScale)
 }
 
-// FloridaStorageTankFee computes state registration fees for petroleum and chemical storage tanks.
+// FloridaStorageTankFee computes state registration fees for petroleum storage tanks. Aboveground
+// hazardous substance tanks and mineral acid tanks have separate schedules with a $2,500 annual
+// facility limit.
 //
 // Law: s. 376.303(1)(b)2., Fla. Stat. (2026)
 //

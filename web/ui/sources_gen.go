@@ -34,6 +34,7 @@ var sources = map[string]string{
 	"federal/pubs/irb-2026-08.txt":                      "https://www.irs.gov/irb/2026-08_IRB",
 	"federal/pubs/irb-2026-22.txt":                      "https://www.irs.gov/irb/2026-22_IRB",
 	"federal/pubs/irb-2026-48.txt":                      "https://www.irs.gov/irb/2026-48_IRB",
+	"federal/pubs/n-24-02.txt":                          "https://www.irs.gov/pub/irs-drop/n-24-02.pdf",
 	"federal/pubs/n-25-67.txt":                          "https://www.irs.gov/pub/irs-drop/n-25-67.pdf",
 	"federal/pubs/p15-2026.raw.txt":                     "https://www.irs.gov/pub/irs-prior/p15--2026.pdf",
 	"federal/pubs/p15b-2026.raw.txt":                    "https://www.irs.gov/pub/irs-prior/p15b--2026.pdf",
