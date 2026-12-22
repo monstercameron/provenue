@@ -15,7 +15,9 @@ private def posted (yes : Bool) : Condition :=
 private def noMixed : Condition := doc "rules/12A-15.012.txt" "The store sells packaged alcohol and no mixed drinks" "Rule 12A-15.012(2), F.A.C." "who sells package goods but does not sell mixed drinks"
 private def mixed : Condition := doc "rules/12A-15.012.txt" "The dealer sells mixed drinks, with or without packaged alcohol" "Rule 12A-15.012(3), F.A.C." "sells mixed drinks or both mixed drinks and package goods"
 private def governmentLease : List Condition :=
-  [doc "rules/12C-2.005.txt" "A business or person leases Florida property from a government body, wherever the tenant is based" "Rule 12C-2.005(1), F.A.C." "regardless of domicile, who leases property from a governmental entity in this state",
+  [doc "pubs/TIP_26C02-01.txt" "This is the 2026 Form DR-601G return, for January 1 through December 31, 2026." "TIP 26C02-01"
+     "The valuation factor table for the 2026 Governmental Leasehold Intangible Personal Property Tax Return (Form DR-601G) is provided below.",
+   doc "rules/12C-2.005.txt" "A business or person leases Florida property from a government body, wherever the tenant is based" "Rule 12C-2.005(1), F.A.C." "regardless of domicile, who leases property from a governmental entity in this state",
    doc "pubs/TIP_26C02-01.txt" "Rent is due, and the property is undeveloped or used mainly as homes or for business" "TIP 26C02-01"
      "undeveloped or predominantly used for a residential or commercial purpose and rental payments are due",
    fla "196" "The tenant does not use the property for a public purpose, nor only for religious, charitable, scientific or literary work" "s. 196.199(2)(a)"
