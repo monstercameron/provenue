@@ -141,7 +141,7 @@ func main() {
 		}
 		defer f.Close()
 		out = io.MultiWriter(os.Stdout, f)
-		if err := writeUses("bench/compare/rules.json", vs); err != nil {
+		if err := errors.Join(writeUses("bench/compare/rules.json", vs), writeOfficial("bench/compare/official.json", vs)); err != nil {
 			fmt.Fprintln(os.Stderr, err)
 			os.Exit(2)
 		}
@@ -162,6 +162,49 @@ func writeUses(path string, vs []verdict) error {
 		}
 	}
 	data, err := json.MarshalIndent(uses, "", " ")
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(path, append(data, '\n'), 0o644)
+}
+
+// officialResults are the folders with amounts that an authority worked out and printed. The IRS percentage method tables are left out: the rule was written from the same tables, so agreeing with them says only that they were copied well.
+var officialResults = []string{"irs-p15t-wage-bracket", "official-examples"}
+
+// writeOfficial stores how many printed amounts of an authority each rule was compared with, for the mark "checked against official results". A case whose tax was multiplied out by us from a printed base does not count.
+func writeOfficial(path string, vs []verdict) error {
+	type count struct {
+		Agree  int `json:"agree"`
+		Differ int `json:"differ"`
+		// Alone counts the agreeing cases that only this rule computes. In the others the printed amount is a sum of several rules.
+		Alone int `json:"alone"`
+	}
+	official := map[string]*count{}
+	for _, v := range vs {
+		if v.skip != "" || v.derived || !slices.Contains(officialResults, v.c.dir) {
+			continue
+		}
+		rules := strings.Split(v.rule, " + ")
+		slices.Sort(rules)
+		rules = slices.Compact(rules)
+		for _, r := range rules {
+			c := official[r]
+			if c == nil {
+				c = &count{}
+				official[r] = c
+			}
+			switch {
+			case !v.ok:
+				c.Differ++
+			case len(rules) == 1:
+				c.Alone++
+				c.Agree++
+			default:
+				c.Agree++
+			}
+		}
+	}
+	data, err := json.MarshalIndent(official, "", " ")
 	if err != nil {
 		return err
 	}
