@@ -49,6 +49,7 @@ var sources = map[string]string{
 	"federal/pubs/rp-25-26.txt":                         "https://www.irs.gov/pub/irs-drop/rp-25-26.pdf",
 	"federal/pubs/rp-25-32.raw.txt":                     "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
 	"federal/pubs/rp-25-32.txt":                         "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+	"federal/pubs/rp-26-35.raw.txt":                     "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
 	"federal/pubs/rp-26-35.txt":                         "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
 	"federal/pubs/rr-25-22.raw.txt":                     "https://www.irs.gov/pub/irs-drop/rr-25-22.pdf",
 	"federal/pubs/rr-26-15.raw.txt":                     "https://www.irs.gov/pub/irs-drop/rr-26-15.pdf",

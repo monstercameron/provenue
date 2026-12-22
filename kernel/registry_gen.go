@@ -421,6 +421,8 @@ var Rules = []Rule{
 			{Name: "taxShelter", Unit: "choice:No,Yes", Min: 0, Max: 1, Doc: "Is the business a tax shelter that may not use the cash method (for example, one that passes more than 35% of its losses to owners who do not manage it)?"},
 		},
 		Conditions: []Condition{
+			{Text: "The tax year begins in 2026", Cite: "Rev. Proc. 2025-32, sec. 4",
+				Source: "federal/pubs/rp-25-32.txt", Quote: "SECTION 4. 2026 ADJUSTED ITEMS .01 Tax Rate Tables. For taxable years beginning in 2026"},
 			{Text: "The business is not an electing real estate or farming business, or a utility with regulated rates; those are outside the limit", Cite: "IRC 163(j)(7)(A)",
 				Source: "federal/usc/sections/s163.txt", Quote: "any electing real property trade or business, (iii) any electing farming business"},
 			{Text: "None of the interest entered has to be added to the cost of property or inventory", Cite: "IRC 163(j)(10)(B)",
@@ -629,6 +631,8 @@ var Rules = []Rule{
 			{Name: "paidDirectly", Unit: "choice:No,Yes", Min: 0, Max: 1, Doc: "Was it paid directly to the IRS or with the return, although it had to be deposited?"},
 		},
 		Conditions: []Condition{
+			{Text: "The IRS did not drop the penalty by itself, as it does since July 2026 for most taxpayers who filed and paid on time in the three years (for quarterly returns, twelve quarters) before", Cite: "IRS Pub. 15 (2027), New automatic penalty relief",
+				Source: "federal/pubs/p15.raw.txt", Quote: "When taxpayers qualify, penalties are not assessed during processing for:"},
 			{Text: "The lateness has no reasonable cause that the IRS accepts, and the IRS has not waived the penalty, for example for a first deposit", Cite: "IRC 6656(a), (c), (d)",
 				Source: "federal/usc/sections/s6656.txt", Quote: "unless it is shown that such failure is due to reasonable cause and not due to willful neglect"},
 			{Text: "The amount entered is what was still missing after the deposits that the employer did make were counted, the most recent period first or as the employer chose", Cite: "IRC 6656(e)",
@@ -872,7 +876,7 @@ var Rules = []Rule{
 				Source: "federal/pubs/p15t-2026.raw.txt", Quote: "Federal Income Tax Withholding Methods For use in 2026"},
 			{Text: "The answers are those of a Form W-4 of 2020 or later, or of an IRS letter; for an employee hired since 2020 who gave no form, they are single and nothing else", Cite: "IRS Pub. 15-T (2026)",
 				Source: "federal/pubs/p15t-2026.raw.txt", Quote: "A new employee who fails to furnish a Form W-4 will be treated as if they had checked the box for Single or Married filing separately in Step 1(c)"},
-			{Text: "The employee is a U.S. citizen or resident, or a student or business apprentice from India; for any other nonresident alien, the wages entered already include the extra amount of Pub. 15-T", Cite: "IRS Pub. 15-T (2026), Withholding Adjustment for Nonresident Alien Employees",
+			{Text: "The employee is a U.S. citizen or resident, or a student or business apprentice from India", Cite: "IRS Pub. 15-T (2026), Withholding Adjustment for Nonresident Alien Employees",
 				Source: "federal/pubs/p15t-2026.raw.txt", Quote: "Nonresident alien students from India and business apprentices from India aren’t subject to this procedure."},
 			{Text: "The payment is regular pay for one pay period, not a bonus taxed at the flat 22% or 37%", Cite: "IRS Pub. 15 (2026), sec. 7",
 				Source: "federal/pubs/p15-2026.txt", Quote: "Withhold a flat 22%"},
@@ -909,7 +913,7 @@ var Rules = []Rule{
 				Source: "federal/pubs/p15t-2026.raw.txt", Quote: "Federal Income Tax Withholding Methods For use in 2026"},
 			{Text: "The answers are those of a Form W-4 of 2020 or later, or of an IRS letter; for an employee hired since 2020 who gave no form, they are single and nothing else", Cite: "IRS Pub. 15-T (2026)",
 				Source: "federal/pubs/p15t-2026.raw.txt", Quote: "A new employee who fails to furnish a Form W-4 will be treated as if they had checked the box for Single or Married filing separately in Step 1(c)"},
-			{Text: "The employee is a U.S. citizen or resident, or a student or business apprentice from India; for any other nonresident alien, the wages entered already include the extra amount of Pub. 15-T", Cite: "IRS Pub. 15-T (2026), Withholding Adjustment for Nonresident Alien Employees",
+			{Text: "The employee is a U.S. citizen or resident, or a student or business apprentice from India", Cite: "IRS Pub. 15-T (2026), Withholding Adjustment for Nonresident Alien Employees",
 				Source: "federal/pubs/p15t-2026.raw.txt", Quote: "Nonresident alien students from India and business apprentices from India aren’t subject to this procedure."},
 			{Text: "The payment is regular pay for one pay period, not a bonus taxed at the flat 22% or 37%", Cite: "IRS Pub. 15 (2026), sec. 7",
 				Source: "federal/pubs/p15-2026.txt", Quote: "Withhold a flat 22%"},
@@ -1124,6 +1128,8 @@ var Rules = []Rule{
 			{Name: "status", Unit: "choice:Single,Married filing jointly or surviving spouse,Head of household,Married filing separately,Estate or trust", Min: 0, Max: 4, Doc: "Filing status"},
 		},
 		Conditions: []Condition{
+			{Text: "If an estate or trust is chosen, its tax year begins in 2026. The limit of $16,000 holds for that year only", Cite: "Rev. Proc. 2025-32, sec. 4.01, Table 5; IRC 1411(a)(2)(B)",
+				Source: "federal/pubs/rp-25-32.txt", Quote: "For taxable years beginning in 2026"},
 			{Text: "The taxpayer is not a nonresident alien, and not a trust devoted entirely to charity", Cite: "IRC 1411(e)",
 				Source: "federal/usc/sections/s1411.txt", Quote: "This section shall not apply to— (1) a nonresident alien"},
 			{Text: "If the owner has a business that trades in financial instruments or commodities, its income is part of the net investment income entered", Cite: "IRC 1411(c)(2)(B)",
@@ -1519,6 +1525,8 @@ var Rules = []Rule{
 			{Name: "excused", Unit: "choice:No,Yes", Min: 0, Max: 1, Doc: "If not: was there a reasonable cause for that, and no willful neglect?"},
 		},
 		Conditions: []Condition{
+			{Text: "The wages are paid in 2026. The limit of $184,500 holds for that year only", Cite: "Social Security Administration notice for 2026",
+				Source: "federal/pubs/fr-2025-19763-ssa-2026.raw.txt", Quote: "$184,500 for remuneration paid in 2026"},
 			{Text: "The tax was not withheld because the employer took the worker for a contractor, and the employer did not ignore the duty to withhold on purpose", Cite: "IRC 3509(a), (c)",
 				Source: "federal/usc/sections/s3509.txt", Quote: "by reason of treating such employee as not being an employee"},
 			{Text: "The employer withheld no income tax from this pay, or it also withheld Social Security and Medicare tax", Cite: "IRC 3509(d)(2)",
@@ -1539,6 +1547,8 @@ var Rules = []Rule{
 			{Name: "days", Unit: "count", Min: 1, Max: 366, Doc: "Only for daily or irregular pay: days in the payroll period"},
 		},
 		Conditions: []Condition{
+			{Text: "The wages are paid in 2026", Cite: "IRS Pub. 15-T (2026)",
+				Source: "federal/pubs/p15t-2026.raw.txt", Quote: "Federal Income Tax Withholding Methods For use in 2026"},
 			{Text: "The wages are for work in the United States and bear income tax withholding by the ordinary tables, not by the flat rate for bonuses", Cite: "IRS Pub. 15-T (2026)",
 				Source: "federal/pubs/p15t-2026.raw.txt", Quote: "who have wages subject to income tax withholding"},
 			{Text: "The employee is not a student or business apprentice from India", Cite: "IRS Pub. 15-T (2026)",
@@ -1583,6 +1593,8 @@ var Rules = []Rule{
 		Conditions: []Condition{
 			{Text: "Some, but not all, of the FUTA wages were exempt from state unemployment tax, or some state tax was paid late", Cite: "Instructions for Form 940 (2026), lines 9 and 10",
 				Source: "federal/pubs/i940-2026.raw.txt", Quote: "Some of the taxable FUTA wages you paid were excluded from state unemployment tax"},
+			{Text: "The wages were not paid by the trustee of a bankruptcy estate who paid the state tax late without fault", Cite: "IRC 3302(a)(5)",
+				Source: "federal/usc/sections/s3302.txt", Quote: "(5) In the case of wages paid by the trustee of an estate under title 11 of the United States Code"},
 			{Text: "All wages fall under the unemployment law of one state, and that state is not a credit reduction state. For 2026 only California is one", Cite: "Instructions for Form 940 (2026), line 11",
 				Source: "federal/pubs/i940-2026.raw.txt", Quote: "For 2026, California is the only credit reduction state."},
 			{Text: "The state tax entered includes no penalty, interest or special charge, and any tax first paid to the wrong state is entered by the day of that first payment", Cite: "IRC 3302(a)(4)",
@@ -1608,6 +1620,8 @@ var Rules = []Rule{
 		Conditions: []Condition{
 			{Text: "All wages fall under the unemployment law of one state, and that state is not a credit reduction state. For 2026 only California is one", Cite: "Instructions for Form 940 (2026), line 11",
 				Source: "federal/pubs/i940-2026.raw.txt", Quote: "For 2026, California is the only credit reduction state."},
+			{Text: "The wages were not paid by the trustee of a bankruptcy estate who paid the state tax late without fault", Cite: "IRC 3302(a)(5)",
+				Source: "federal/usc/sections/s3302.txt", Quote: "(5) In the case of wages paid by the trustee of an estate under title 11 of the United States Code"},
 			{Text: "The employer paid wages of $1,500 or more in some quarter of this or last year, or had an employee in 20 different weeks of one of these years (farms and households have other tests)", Cite: "IRC 3306(a)",
 				Source: "federal/usc/sections/s3306.txt", Quote: "during any calendar quarter in the calendar year or the preceding calendar year paid wages of $1,500 or more"},
 			{Text: "The employer is not a charity that is exempt from income tax, or a government", Cite: "IRC 3306(c)(7), (8)",
@@ -1800,6 +1814,10 @@ var Rules = []Rule{
 			{Name: "netEarnings", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "Net earnings, Schedule SE, line 6; 0 if line 4c is under $400"},
 			{Name: "ssWages", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Social Security wages received as an employee this year"},
 		},
+		Conditions: []Condition{
+			{Text: "The income is earned in a tax year that begins in 2026", Cite: "SSA notice for 2026",
+				Source: "federal/pubs/fr-2025-19763-ssa-2026.raw.txt", Quote: "self-employment income earned in tax years beginning in 2026."},
+		},
 		call: func(a []int64) (int64, error) { return ScheduleSeSocialSecurity(a[0], a[1]) },
 	},
 	{
@@ -1861,6 +1879,10 @@ var Rules = []Rule{
 			{Name: "taxableIncome", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Taxable income before this deduction, Form 8995, line 11"},
 			{Name: "status", Unit: "choice:Single or surviving spouse,Married filing jointly,Head of household,Married filing separately", Min: 0, Max: 3, Doc: "Filing status"},
 		},
+		Conditions: []Condition{
+			{Text: "The tax year begins in 2026", Cite: "Rev. Proc. 2025-32, sec. 4",
+				Source: "federal/pubs/rp-25-32.txt", Quote: "SECTION 4. 2026 ADJUSTED ITEMS .01 Tax Rate Tables. For taxable years beginning in 2026"},
+		},
 		call: func(a []int64) (int64, error) { return Form8995Allowed(a[0], a[1]) },
 	},
 	{
@@ -1870,6 +1892,10 @@ var Rules = []Rule{
 		Records: []string{"fed-individual-income-tax"},
 		Inputs: []Input{
 			{Name: "adjustedIncome", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Adjusted gross income; for a business owner without other income also the earned income"},
+		},
+		Conditions: []Condition{
+			{Text: "The tax year begins in 2026", Cite: "Rev. Proc. 2025-32, sec. 4",
+				Source: "federal/pubs/rp-25-32.txt", Quote: "SECTION 4. 2026 ADJUSTED ITEMS .01 Tax Rate Tables. For taxable years beginning in 2026"},
 		},
 		call: func(a []int64) (int64, error) { return EarnedIncomeCreditPossible(a[0]) },
 	},
@@ -1901,6 +1927,8 @@ var Rules = []Rule{
 				Source: "federal/pubs/rp-25-32.raw.txt", Quote: "In the case of any return required to be filed in 2027,"},
 			{Text: "The IRS has not accepted a reasonable cause for the failure", Cite: "IRC 6651(a)",
 				Source: "federal/usc/sections/s6651.txt", Quote: "unless it is shown that such failure is due to reasonable cause and not due to willful neglect"},
+			{Text: "The IRS did not drop the penalty by itself, as it does since July 2026 for most taxpayers who filed and paid on time in the three years (for quarterly returns, twelve quarters) before", Cite: "IRS Pub. 15 (2027), New automatic penalty relief",
+				Source: "federal/pubs/p15.raw.txt", Quote: "When taxpayers qualify, penalties are not assessed during processing for:"},
 			{Text: "The IRS does not claim that the return was left unfiled in order to cheat", Cite: "IRC 6651(f)",
 				Source: "federal/usc/sections/s6651.txt", Quote: "If any failure to file any return is fraudulent"},
 			{Text: "In the first five months after the due date there was no installment agreement with the IRS and no notice of intent to levy", Cite: "IRC 6651(c)(1), (d), (h)",
@@ -1923,6 +1951,8 @@ var Rules = []Rule{
 		Conditions: []Condition{
 			{Text: "The IRS has not accepted a reasonable cause for the failure", Cite: "IRC 6651(a)",
 				Source: "federal/usc/sections/s6651.txt", Quote: "unless it is shown that such failure is due to reasonable cause and not due to willful neglect"},
+			{Text: "The IRS did not drop the penalty by itself, as it does since July 2026 for most taxpayers who filed and paid on time in the three years (for quarterly returns, twelve quarters) before", Cite: "IRS Pub. 15 (2027), New automatic penalty relief",
+				Source: "federal/pubs/p15.raw.txt", Quote: "When taxpayers qualify, penalties are not assessed during processing for:"},
 			{Text: "The unpaid tax entered is the amount after credits, and no part of it was paid during the months entered", Cite: "IRC 6651(b)(2), (c)(2)",
 				Source: "federal/usc/sections/s6651.txt", Quote: "paid on or before the beginning of such month"},
 			{Text: "Any months entered at the higher rate begin 10 days or more after the IRS notice of intent to levy, or after a demand for immediate payment", Cite: "IRC 6651(d)(2)",
@@ -6910,6 +6940,10 @@ var Rules = []Rule{
 			{Name: "periods", Unit: "count", Min: 1, Max: 366, Doc: "Pay periods in the year (26 = every two weeks)"},
 			{Name: "quarter", Unit: "choice:January to March,April to June,July to September,October to December", Min: 0, Max: 3, Doc: "Quarter of the year"},
 		},
+		Conditions: []Condition{
+			{Text: "The wages are paid in 2026. The limit of $184,500 holds for that year only", Cite: "Social Security Administration notice for 2026",
+				Source: "federal/pubs/fr-2025-19763-ssa-2026.raw.txt", Quote: "$184,500 for remuneration paid in 2026"},
+		},
 		call: func(a []int64) (int64, error) { return QuarterSocialSecurityWages(a[0], a[1], a[2]) },
 	},
 	{
@@ -7025,6 +7059,10 @@ var Rules = []Rule{
 			{Name: "annualWages", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "One employee's pay for the year"},
 			{Name: "periods", Unit: "count", Min: 1, Max: 366, Doc: "Pay periods in the year (26 = every two weeks)"},
 		},
+		Conditions: []Condition{
+			{Text: "The wages are paid in 2026. The limit of $184,500 holds for that year only", Cite: "Social Security Administration notice for 2026",
+				Source: "federal/pubs/fr-2025-19763-ssa-2026.raw.txt", Quote: "$184,500 for remuneration paid in 2026"},
+		},
 		call: func(a []int64) (int64, error) { return YearSocialSecurityWithheld(a[0], a[1]) },
 	},
 	{
@@ -7063,6 +7101,10 @@ var Rules = []Rule{
 			{Name: "deductions", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "Form W-4 Step 4(b), deductions, per year"},
 			{Name: "credits", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "Form W-4 Step 3, dependents and credits, per year"},
 			{Name: "extra", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "Form W-4 Step 4(c), extra withholding each pay period"},
+		},
+		Conditions: []Condition{
+			{Text: "The wages are paid in 2026", Cite: "IRS Pub. 15-T (2026)",
+				Source: "federal/pubs/p15t-2026.raw.txt", Quote: "Federal Income Tax Withholding Methods For use in 2026"},
 		},
 		call: func(a []int64) (int64, error) {
 			return YearIncomeTaxWithheld(a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7])

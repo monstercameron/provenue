@@ -3059,7 +3059,7 @@
     "title": "Additional Medicare Tax: 0.9% of pay above $200,000 for the year",
     "says": "the amount withheld is 0.9% of the increase in \"year-to-date pay above $200,000\" caused by this paycheck, to the nearest cent.",
     "why": "as for Social Security, the crossing paycheck is the hard case.",
-    "limits": "this is what the employer withholds. The employee's own liability depends on filing status and is settled on Form 8959.",
+    "limits": "this is what the employer withholds. The employee's own liability depends on filing status and is settled on Form 8959. Tax on tips is withheld only as far as the employer holds money of the employee (3102(c)(1)); that is a condition of the rule.",
     "file": "proofs/TaxKernel/Federal/Payroll.lean"
    },
    {
@@ -3151,7 +3151,7 @@
     "title": "FUTA credit reduction: the extra tax is the reduction rate times the same first $7,000",
     "says": "`FutaTax` with a reduction r differs from `FutaTax` without one by the nearest cent to r times the wages below $7,000, give or take one cent of rounding, and never falls as r grows. One yearly step is 5% of 6%, or 0.3 percentage points, and five steps are California's 1.5% for 2026.",
     "why": "this proves that the existing rule already charges the credit reduction as the form does, on the same wages and with no second limit, so no separate rule is needed.",
-    "limits": "the further additions of 3302(c)(2)(B) and (C) are part of the rate the Labor Department publishes.",
+    "limits": "the further additions of 3302(c)(2)(B) and (C) are part of the rate the Labor Department publishes. The reduction applies only to wages that were also subject to state unemployment tax; a condition of `FutaTax` says that these wages were.",
     "file": "proofs/TaxKernel/Federal/Special.lean"
    },
    {
@@ -3245,7 +3245,7 @@
     "title": "Backup withholding: 24% to the nearest cent",
     "says": "exactly that.",
     "why": "correctness statement.",
-    "limits": "",
+    "limits": "whether anything must be withheld is decided by the conditions of the rule: a missing or wrong taxpayer number, a payment that must be reported, a payee that is not exempt, and no payee who has applied for a number and still has time to give it (26 CFR 31.3406(g)-3).",
     "file": "proofs/TaxKernel/Federal/Payroll.lean"
    }
   ],
@@ -3428,15 +3428,15 @@
     "title": "The passive income tax is 21% of the excess, and only for a company with old C corporation earnings",
     "says": "without such earnings the tax is zero whatever the income; with them it is the corporate rate on the excess.",
     "why": "most S corporations never were C corporations and owe nothing; the flag makes that explicit.",
-    "limits": "",
+    "limits": "the IRS may waive the tax when the old earnings are paid out soon after the mistake is found (1375(d)), and then nothing is owed. That there is no waiver is a condition of the rule.",
     "file": "proofs/TaxKernel/Federal/Business.lean"
    },
    {
     "name": "camt_zero_when",
     "title": "No corporate minimum tax unless book income is more than 1.4 times taxable income",
     "says": "if 15 x statement income is at most 21 x taxable income, and no foreign credit is claimed, the minimum tax is zero.",
-    "why": "a quick screen for whether the tax can matter, proved including both roundings. General business credits lower the regular tax and are not part of this statement.",
-    "limits": "",
+    "why": "a quick screen for whether the tax can matter, proved including both roundings.",
+    "limits": "the regular tax is the tax before general business credits. Those credits are not subtracted first: section 38(c) limits them by the regular tax and the minimum tax together.",
     "file": "proofs/TaxKernel/Federal/Business.lean"
    },
    {
@@ -4421,7 +4421,7 @@
    {
     "name": "qbi_at_threshold",
     "title": "Up to the threshold the deduction is the simple one: wages, property and the kind of business do not matter",
-    "says": "when taxable income is at or below the threshold for the filing status, `QbiDeduction` equals the simple formula for every amount of wages and property and every kind of business. The formula: 20% of business income plus 20% of real estate trust and partnership income, a loss in either counting as zero, at most 20% of taxable income less capital gain, and at least $400 if the owner takes part and the business income is $1,000 or more.",
+    "says": "when taxable income is at or below the threshold for the filing status, `QbiDeduction` equals the simple formula for every amount of wages and property and every kind of business. The formula: 20% of business income plus 20% of real estate trust and partnership income, a loss in either counting as zero, at most 20% of taxable income less capital gain, and at least $400 ($415 in 2027) if the owner takes part and the business income is $1,000 or more ($1,030 in 2027).",
     "why": "the simple formula used to be an exported rule with the threshold as a sentence beside it. With $200,000 of business income and $300,000 of taxable income it gave $40,000, although without wages and property the law allows $400. It is now only a specification, and this theorem says exactly where it holds.",
     "limits": "the statute's minimum can exceed taxable income; the caller must not let the deduction create a loss.",
     "file": "proofs/TaxKernel/Federal/Business.lean"
@@ -4430,20 +4430,41 @@
     "name": "qbi_at_top",
     "title": "At the top of the range the full wage and property limit applies, and a service business gets nothing",
     "says": "from threshold plus range on, the deduction of an ordinary business is the nearest cent to the smaller of 20% of income and the wage and property limit (before the overall limit); the deduction for a service business is zero, so that only the part for real estate trust and partnership income is left.",
-    "why": "this is the second edge of the phase-in, and agreement there shows that the fraction is not off by one dollar. The derived tops are for 2026, when the range was widened from $50,000 and $100,000.",
+    "why": "this is the second edge of the phase-in, and agreement there shows that the fraction is not off by one dollar. The range was widened from $50,000 and $100,000 in 2026; the widths are fixed in the statute.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Business.lean"
    },
    {
     "name": "qbiThreshold_values",
-    "title": "The business income threshold for each filing status, and the joint threshold is twice the single one",
-    "says": "status 0 (single) and 2 (head of household) use $201,750, 1 (joint) $403,500, 3 (married separately) $201,775.",
-    "why": "the odd $25 for separate filers is easily lost by \"halving the joint amount\" ($201,750).",
+    "title": "The income up to which the business income deduction has no wage limit, for 2026 and 2027",
+    "says": "2026: $201,750 for single persons and heads of household, $403,500 for a joint return, $201,775 for a married person filing separately. 2027: $208,300, $416,600 and $208,325.",
+    "why": "the odd $25 for separate filers is easily lost by \"halving the joint amount\".",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Income.lean"
    }
   ],
   "constants": [
+   {
+    "name": "qbiThresholdMfj2027",
+    "shown": "$416,600",
+    "cite": "Rev. Proc. 2026-35, sec. 3.28; IRC 199A(e)(2), (i)(3)",
+    "source": "federal/pubs/rp-26-35.raw.txt",
+    "quote": "Married Individuals Filing Joint Returns $416,600"
+   },
+   {
+    "name": "qbiThresholdOther2027",
+    "shown": "$208,300",
+    "cite": "Rev. Proc. 2026-35, sec. 3.28; IRC 199A(e)(2), (i)(3)",
+    "source": "federal/pubs/rp-26-35.raw.txt",
+    "quote": "All Other Returns $208,300"
+   },
+   {
+    "name": "qbiThresholdMfs2027",
+    "shown": "$208,325",
+    "cite": "Rev. Proc. 2026-35, sec. 3.28; IRC 199A(e)(2), (i)(3)",
+    "source": "federal/pubs/rp-26-35.raw.txt",
+    "quote": "Married Individuals Filing Separate Returns $208,325"
+   },
    {
     "name": "qbiThresholdMfj",
     "shown": "$403,500",
@@ -4535,6 +4556,14 @@
  "AcaPaymentNoCoverage": {
   "theorems": [
    {
+    "name": "aca_amounts",
+    "title": "The ACA amounts of 2026 and 2027 follow from the statute's formula",
+    "says": "the four constants that the payment rules use equal $2,000 and $3,000 times the factor of the year, rounded down to a multiple of $10: $3,340 and $5,010 for 2026, $3,780 and $5,670 for 2027. One month without coverage costs the first amount for 42 full-time employees (twelve above the first 30, one-twelfth each); one month with twelve employees who got a tax credit costs the second.",
+    "why": "checks the four published amounts against their legal derivation, and that the rules charge them in the right year. An earlier version compared only written numbers with each other.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Federal/Income.lean"
+   },
+   {
     "name": "aca_correct",
     "title": "ACA payments: the first 30 employees are free, each year has its own amount, and partial coverage never costs more than none",
     "says": "the no-coverage payment is one-twelfth of $3,340 (2026) or $3,780 (2027) for each full-time employee above 30, to the nearest cent, and zero at 30 or fewer. The other payment is one-twelfth of $5,010 or $5,670 per credited employee and is never larger.",
@@ -4577,6 +4606,14 @@
  },
  "AcaPaymentInadequateCoverage": {
   "theorems": [
+   {
+    "name": "aca_amounts",
+    "title": "The ACA amounts of 2026 and 2027 follow from the statute's formula",
+    "says": "the four constants that the payment rules use equal $2,000 and $3,000 times the factor of the year, rounded down to a multiple of $10: $3,340 and $5,010 for 2026, $3,780 and $5,670 for 2027. One month without coverage costs the first amount for 42 full-time employees (twelve above the first 30, one-twelfth each); one month with twelve employees who got a tax credit costs the second.",
+    "why": "checks the four published amounts against their legal derivation, and that the rules charge them in the right year. An earlier version compared only written numbers with each other.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Federal/Income.lean"
+   },
    {
     "name": "aca_correct",
     "title": "ACA payments: the first 30 employees are free, each year has its own amount, and partial coverage never costs more than none",
@@ -5283,7 +5320,7 @@
     "title": "Required taxes never exceed 46% of a paycheck (plus two cents of rounding), so take-home pay is never negative",
     "says": "for an employee with no other income and no extra amount on Form W-4, the four withheld taxes lie between zero and 46% of the wages plus two cents, and never exceed the wages.",
     "why": "a system-wide check over all four rules at once. Sign errors, unit errors or an overlap between the Social Security and Additional Medicare ranges would break it.",
-    "limits": "other income (Step 4a) and extra withholding (Step 4c) can exceed a small paycheck; they are excluded here.",
+    "limits": "other income (Step 4a) and extra withholding (Step 4c) can exceed a small paycheck; they are excluded here. So is a nonresident alien, for whom Pub. 15-T adds pay that was never earned; that is a condition of the rule.",
     "file": "proofs/TaxKernel/Composite.lean"
    },
    {
@@ -7197,7 +7234,7 @@
     "title": "The employer's payroll taxes are the sum of the four, never more than 20.05% of wages",
     "says": "the total is non-negative and at most 20.05% of the paycheck plus two cents, for every year-to-date position, credit reduction and Florida rate.",
     "why": "gives a business a safe upper limit for budgeting, valid for any employee.",
-    "limits": "",
+    "limits": "an employer who is already at the highest rate and broke the rules on moving employees to another employer's record pays 2% more (s. 443.131(3)(g)3.a.). The rule accepts no such rate, and that there is none is a condition.",
     "file": "proofs/TaxKernel/Composite.lean"
    },
    {
@@ -7552,9 +7589,9 @@
    {
     "name": "additionalMedicareLiability_correct",
     "title": "Additional Medicare Tax for the year: 0.9% of wages and self-employment income together above one threshold, and of railroad pay above its own",
-    "says": "the statute's two separate taxes, one on wages and one on self-employment income with a threshold lowered by wages, always add up to 0.9% of (wages + self-employment income - threshold), and railroad pay adds 0.9% of what it exceeds the full threshold by; the total is to the nearest cent. The threshold is $250,000 for a joint return, $125,000 for married filing separately and $200,000 for all others.",
-    "why": "people with both a job and a business are the ones who get this wrong, by using the full threshold twice or by letting a business loss reduce wages.",
-    "limits": "a self-employment loss must be entered as zero, as the law requires. A surviving spouse uses $200,000 here (but $250,000 for the net investment income tax). Form 8959 rounds each part; this rule rounds once.",
+    "says": "net earnings under $400 count as zero. The statute's two separate taxes, one on wages and one on self-employment income with a threshold lowered by wages, always add up to 0.9% of (wages + self-employment income - threshold), and railroad pay adds 0.9% of what it exceeds the full threshold by; the total is to the nearest cent. The threshold is $250,000 for a joint return, $125,000 for married filing separately and $200,000 for all others. On wages of $300,000 and net earnings of $399.99 the tax is $900.00.",
+    "why": "people with both a job and a business are the ones who get this wrong, by using the full threshold twice or by letting a business loss reduce wages. The floor of $400 was missing here until the fourth check of theorems against the law.",
+    "limits": "the floor belongs to each person, so on a joint return the earnings of a spouse under $400 are left out before they are added. Pay from a church that opted out has a floor of its own ($100). A surviving spouse uses $200,000 here (but $250,000 for the net investment income tax). Form 8959 rounds each part; this rule rounds once.",
     "file": "proofs/TaxKernel/Federal/Business.lean"
    },
    {
@@ -7588,6 +7625,13 @@
     "cite": "IRC 3101(b)(2)(C), 1401(b)(2)(A)(iii)",
     "source": "federal/usc/sections/s3101.txt",
     "quote": "(C) in any other case, $200,000."
+   },
+   {
+    "name": "selfEmploymentFloor",
+    "shown": "$400",
+    "cite": "IRC 1402(b)(2)",
+    "source": "federal/usc/sections/s1402.txt",
+    "quote": "the net earnings from self-employment, if such net earnings for the taxable year are less than $400."
    },
    {
     "name": "additionalMedicareRate",
@@ -8392,7 +8436,7 @@
    {
     "name": "qbi_at_threshold",
     "title": "Up to the threshold the deduction is the simple one: wages, property and the kind of business do not matter",
-    "says": "when taxable income is at or below the threshold for the filing status, `QbiDeduction` equals the simple formula for every amount of wages and property and every kind of business. The formula: 20% of business income plus 20% of real estate trust and partnership income, a loss in either counting as zero, at most 20% of taxable income less capital gain, and at least $400 if the owner takes part and the business income is $1,000 or more.",
+    "says": "when taxable income is at or below the threshold for the filing status, `QbiDeduction` equals the simple formula for every amount of wages and property and every kind of business. The formula: 20% of business income plus 20% of real estate trust and partnership income, a loss in either counting as zero, at most 20% of taxable income less capital gain, and at least $400 ($415 in 2027) if the owner takes part and the business income is $1,000 or more ($1,030 in 2027).",
     "why": "the simple formula used to be an exported rule with the threshold as a sentence beside it. With $200,000 of business income and $300,000 of taxable income it gave $40,000, although without wages and property the law allows $400. It is now only a specification, and this theorem says exactly where it holds.",
     "limits": "the statute's minimum can exceed taxable income; the caller must not let the deduction create a loss.",
     "file": "proofs/TaxKernel/Federal/Business.lean"
@@ -8417,7 +8461,7 @@
     "name": "qbi_at_top",
     "title": "At the top of the range the full wage and property limit applies, and a service business gets nothing",
     "says": "from threshold plus range on, the deduction of an ordinary business is the nearest cent to the smaller of 20% of income and the wage and property limit (before the overall limit); the deduction for a service business is zero, so that only the part for real estate trust and partnership income is left.",
-    "why": "this is the second edge of the phase-in, and agreement there shows that the fraction is not off by one dollar. The derived tops are for 2026, when the range was widened from $50,000 and $100,000.",
+    "why": "this is the second edge of the phase-in, and agreement there shows that the fraction is not off by one dollar. The range was widened from $50,000 and $100,000 in 2026; the widths are fixed in the statute.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Business.lean"
    },
@@ -8434,6 +8478,14 @@
     "title": "Three amounts that a rule of this project had wrong or did not ask about",
     "says": "a single owner with $200,000 of business income, $300,000 of taxable income, no wages and no property gets $400, not $40,000. $1,500 of business income gives $400 if the owner takes part and $300 if not. A business loss of $5,000 beside $1,000 of real estate trust dividends gives $200.",
     "why": "the first case came from an outside check, the other two from the comparison with the blind lists of facts.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Federal/Business.lean"
+   },
+   {
+    "name": "qbi_year_examples",
+    "title": "The year decides the threshold: an income that is above it in 2026 is below it in 2027",
+    "says": "a single owner with $50,000 of business income, $205,000 of taxable income, no wages and no property may deduct $9,566.67 in 2026 ($9,152.11 for a service business) and $10,000 in 2027 for either kind. The smallest deduction of an active business rises from $400 to $415, and the income it needs from $1,000 to $1,030.",
+    "why": "the rule once used the amounts of 2026 for every year without saying so. The third check of theorems against the law found these cases.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Business.lean"
    },
@@ -8490,6 +8542,13 @@
     "quote": "the sum of 25 percent of the W–2 wages with respect to the qualified trade or business"
    },
    {
+    "name": "qbiMinimumFrom2027",
+    "shown": "$1,030",
+    "cite": "Rev. Proc. 2026-35, sec. 3.28; IRC 199A(e)(2), (i)(3)",
+    "source": "federal/pubs/rp-26-35.raw.txt",
+    "quote": "necessary for a taxpayer to be an \"applicable taxpayer\" under § 199A(i)(2)(A) is $1,030."
+   },
+   {
     "name": "qbiMinimumFrom",
     "shown": "$1,000",
     "cite": "IRC 199A(i)(2)(A)",
@@ -8497,11 +8556,39 @@
     "quote": "all active qualified trades or businesses of the taxpayer for such taxable year is at least $1,000"
    },
    {
+    "name": "qbiMinimumDeduction2027",
+    "shown": "$415",
+    "cite": "Rev. Proc. 2026-35, sec. 3.28; IRC 199A(e)(2), (i)(3)",
+    "source": "federal/pubs/rp-26-35.raw.txt",
+    "quote": "amount provided in § 199A(i)(1)(B) for active qualified business income is $415."
+   },
+   {
     "name": "qbiMinimumDeduction",
     "shown": "$400",
     "cite": "IRC 199A(i)(1)(B)",
     "source": "federal/usc/sections/s199A.txt",
     "quote": "(A) the amount of such deduction determined without regard to this subsection, or (B) $400."
+   },
+   {
+    "name": "qbiThresholdMfj2027",
+    "shown": "$416,600",
+    "cite": "Rev. Proc. 2026-35, sec. 3.28; IRC 199A(e)(2), (i)(3)",
+    "source": "federal/pubs/rp-26-35.raw.txt",
+    "quote": "Married Individuals Filing Joint Returns $416,600"
+   },
+   {
+    "name": "qbiThresholdOther2027",
+    "shown": "$208,300",
+    "cite": "Rev. Proc. 2026-35, sec. 3.28; IRC 199A(e)(2), (i)(3)",
+    "source": "federal/pubs/rp-26-35.raw.txt",
+    "quote": "All Other Returns $208,300"
+   },
+   {
+    "name": "qbiThresholdMfs2027",
+    "shown": "$208,325",
+    "cite": "Rev. Proc. 2026-35, sec. 3.28; IRC 199A(e)(2), (i)(3)",
+    "source": "federal/pubs/rp-26-35.raw.txt",
+    "quote": "Married Individuals Filing Separate Returns $208,325"
    },
    {
     "name": "qbiThresholdMfj",
@@ -8612,7 +8699,7 @@
     "title": "The passive income tax is 21% of the excess, and only for a company with old C corporation earnings",
     "says": "without such earnings the tax is zero whatever the income; with them it is the corporate rate on the excess.",
     "why": "most S corporations never were C corporations and owe nothing; the flag makes that explicit.",
-    "limits": "",
+    "limits": "the IRS may waive the tax when the old earnings are paid out soon after the mistake is found (1375(d)), and then nothing is owed. That there is no waiver is a condition of the rule.",
     "file": "proofs/TaxKernel/Federal/Business.lean"
    }
   ],
@@ -8633,7 +8720,7 @@
     "title": "The passive income tax is 21% of the excess, and only for a company with old C corporation earnings",
     "says": "without such earnings the tax is zero whatever the income; with them it is the corporate rate on the excess.",
     "why": "most S corporations never were C corporations and owe nothing; the flag makes that explicit.",
-    "limits": "",
+    "limits": "the IRS may waive the tax when the old earnings are paid out soon after the mistake is found (1375(d)), and then nothing is owed. That there is no waiver is a condition of the rule.",
     "file": "proofs/TaxKernel/Federal/Business.lean"
    }
   ],
@@ -8689,15 +8776,15 @@
     "title": "Corporate minimum tax: 15% of statement income, less regular tax, never below zero",
     "says": "the tax is max(0, X - foreign credit - regular tax - base erosion tax), with X the nearest cent to 15% of positive statement income. It is zero in a loss year.",
     "why": "like the individual tax, it only fills the gap up to a minimum.",
-    "limits": "",
+    "limits": "only an \"applicable corporation\" has a tentative minimum tax at all (55(b)(2)(B)). A corporation that never met the test of `MeetsCorporateAmtIncomeTest` owes nothing; that it met the test is a condition of this rule.",
     "file": "proofs/TaxKernel/Federal/Business.lean"
    },
    {
     "name": "camt_zero_when",
     "title": "No corporate minimum tax unless book income is more than 1.4 times taxable income",
     "says": "if 15 x statement income is at most 21 x taxable income, and no foreign credit is claimed, the minimum tax is zero.",
-    "why": "a quick screen for whether the tax can matter, proved including both roundings. General business credits lower the regular tax and are not part of this statement.",
-    "limits": "",
+    "why": "a quick screen for whether the tax can matter, proved including both roundings.",
+    "limits": "the regular tax is the tax before general business credits. Those credits are not subtracted first: section 38(c) limits them by the regular tax and the minimum tax together.",
     "file": "proofs/TaxKernel/Federal/Business.lean"
    }
   ],
@@ -9274,7 +9361,7 @@
     "title": "FUTA line 10: the state credit shrinks by tax not paid, and by only a tenth of tax paid late",
     "says": "let R be 5.4% of FUTA wages less state tax paid on time and less the credit for a low state rate, not below zero. The amount added to the tax is the nearest cent to R less 90% of the state tax paid late (counted up to R). It is never negative, never more than 5.4% of wages, zero when the credit is earned in full, and smaller the more was paid.",
     "why": "paying the state late costs a tenth, not paying at all costs everything; employers often assume the reverse.",
-    "limits": "one state; employers in several states add a Schedule A computation that is not covered.",
+    "limits": "one state; employers in several states add a Schedule A computation that is not covered. A bankruptcy trustee who paid late without fault gets 100% instead of 90% (3302(a)(5)); a condition of the rule excludes that case.",
     "file": "proofs/TaxKernel/Federal/Business.lean"
    },
    {
@@ -9415,8 +9502,8 @@
    {
     "name": "deposit_edges",
     "title": "Next-day deposits and small quarters",
-    "says": "a next-day deposit is due exactly from $100,000. Tax may be paid with the return exactly when this quarter's or last quarter's tax is under $2,500 and no next-day deposit arose.",
-    "why": "the $2,500 test looks at either of two quarters, so one good quarter protects the next.",
+    "says": "a next-day deposit is due exactly from $100,000 of tax built up since the deposit period began or, if later, since the day after the last day on which $100,000 was reached. The regulation's example: $115,000 on Monday is due the next business day; $30,000 more on Tuesday is not, even if Monday's tax is still unpaid. Tax may be paid with the return exactly when this quarter's or last quarter's tax is under $2,500 and no next-day deposit arose.",
+    "why": "the $2,500 test looks at either of two quarters, so one good quarter protects the next. The first input used to ask for all undeposited tax of the period, which made Tuesday's $30,000 due at once; the third check of theorems against the law found that.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Business.lean"
    }
@@ -9436,8 +9523,8 @@
    {
     "name": "deposit_edges",
     "title": "Next-day deposits and small quarters",
-    "says": "a next-day deposit is due exactly from $100,000. Tax may be paid with the return exactly when this quarter's or last quarter's tax is under $2,500 and no next-day deposit arose.",
-    "why": "the $2,500 test looks at either of two quarters, so one good quarter protects the next.",
+    "says": "a next-day deposit is due exactly from $100,000 of tax built up since the deposit period began or, if later, since the day after the last day on which $100,000 was reached. The regulation's example: $115,000 on Monday is due the next business day; $30,000 more on Tuesday is not, even if Monday's tax is still unpaid. Tax may be paid with the return exactly when this quarter's or last quarter's tax is under $2,500 and no next-day deposit arose.",
+    "why": "the $2,500 test looks at either of two quarters, so one good quarter protects the next. The first input used to ask for all undeposited tax of the period, which made Tuesday's $30,000 due at once; the third check of theorems against the law found that.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Business.lean"
    }
@@ -9495,7 +9582,7 @@
     "title": "Payments abroad: 30%, or the treaty rate if lower, 14% of a scholarship, or 4% for a foreign foundation",
     "says": "the tax is the nearest cent to the payment times the rate that applies, and never more than 30%; a treaty rate typed too high has no effect, and a treaty rate has no effect unless a claim is on file.",
     "why": "the payer is liable for tax not withheld, so the default must be the full 30%.",
-    "limits": "the source of the income and the exceptions of 1441(c), such as portfolio interest and income of a U.S. business, are conditions of the rule. Whether a treaty claim is valid is decided outside the kernel.",
+    "limits": "the source of the income and the exceptions of 1441(c), such as portfolio interest and income of a U.S. business, are conditions of the rule. Whether a treaty claim is valid is decided outside the kernel. The 14% for a scholarship depends on who pays it (1441(b)(2)); a business that gives one to a student who is not working for a degree withholds 30%. That is a condition too.",
     "file": "proofs/TaxKernel/Federal/Business.lean"
    }
   ],
@@ -9912,6 +9999,27 @@
    }
   ],
   "constants": [
+   {
+    "name": "qbiThresholdMfj2027",
+    "shown": "$416,600",
+    "cite": "Rev. Proc. 2026-35, sec. 3.28; IRC 199A(e)(2), (i)(3)",
+    "source": "federal/pubs/rp-26-35.raw.txt",
+    "quote": "Married Individuals Filing Joint Returns $416,600"
+   },
+   {
+    "name": "qbiThresholdOther2027",
+    "shown": "$208,300",
+    "cite": "Rev. Proc. 2026-35, sec. 3.28; IRC 199A(e)(2), (i)(3)",
+    "source": "federal/pubs/rp-26-35.raw.txt",
+    "quote": "All Other Returns $208,300"
+   },
+   {
+    "name": "qbiThresholdMfs2027",
+    "shown": "$208,325",
+    "cite": "Rev. Proc. 2026-35, sec. 3.28; IRC 199A(e)(2), (i)(3)",
+    "source": "federal/pubs/rp-26-35.raw.txt",
+    "quote": "Married Individuals Filing Separate Returns $208,325"
+   },
    {
     "name": "qbiThresholdMfj",
     "shown": "$403,500",
@@ -10698,7 +10806,7 @@
     "title": "Corporate estimated tax edges: $500, and a year without tax gives no shelter",
     "says": "tax of $499.99 needs no installment; at $500 the first is $125. A corporation with $100,000 of tax now and zero last year must pay $25,000 each time, not zero.",
     "why": "the last case is the trap in the first profitable year of a start-up. For individuals the law is the opposite; see `owner_zero_prior`.",
-    "limits": "",
+    "limits": "the ordinary method. A corporation whose income comes late in the year may pay less at first under the annualized income method of 6655(e), even nothing in April; that it does not use this method is a condition of the rule.",
     "file": "proofs/TaxKernel/Federal/Penalties.lean"
    }
   ],
@@ -11033,7 +11141,7 @@
     "title": "Late partnership or S corporation return: $260 per owner and month, twelve months at most, tax or no tax",
     "says": "the penalty is exactly 260 dollars x owners x months, the same for both kinds of business, and stays at $3,120 per owner from month 12 on.",
     "why": "owners expect no penalty when the business itself owes no tax. A two-member company one day late owes $520.",
-    "limits": "",
+    "limits": "nothing is owed if the business shows reasonable cause for the delay (6698(a), 6699(a)); that it did not is a condition of the rule.",
     "file": "proofs/TaxKernel/Federal/Penalties.lean"
    }
   ],
@@ -11175,7 +11283,7 @@
     "title": "Ignoring a return on purpose: 10% of the amount, at least $690",
     "says": "the penalty is the larger of $690 and the nearest cent to 10% of the unreported amount; it is $690 up to an amount of $6,900.",
     "why": "for a contractor paid $50,000 without a Form 1099 this is $5,000, against $340 for a mere oversight.",
-    "limits": "",
+    "limits": "returns required to be filed in 2027, and only kinds of return for which the law takes 10%. Broker, partnership interest and donated property returns have 5%, cash reports a floor of $25,000, and mortgage interest returns no percentage at all (6721(e)(2)(A) to (C)). Both are conditions of the rule.",
     "file": "proofs/TaxKernel/Federal/Penalties.lean"
    },
    {
