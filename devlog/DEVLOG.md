@@ -1301,3 +1301,16 @@ limited partner, tribal fishing: $1,412.96 instead of $0; unpaid state contribut
 Checked with the new tool: 5 quotes were too short to prove anything (one word or one number); the lead lengthened them. The bounds of the sections were set by the lead from the archived files.
 Doubt: 250 of 554 entries say `input`, in Florida 19 of 378. The federal author counts "FUTA wages in this paycheck" as asked, although the owner would have to know the 21 exceptions in 3306(c) and more in (b). Florida's author called such
 places gaps. So the number of gaps depends on the author, and 63 against 160 must not be compared. Review 013 (claude-opus-5-6) draws 40 of the `input` entries, and writes the list of known gaps before it opens the ledgers.
+
+### 126 · 2026-12-22 15:43:26 · RESULT · Repair F, second order, merged: 42 rules ask more, 172 pairs of cases
+
+Author: gpt-6.3-astra. Findings of theorem round 7 and findings 6 to 20 of review 010. 1,228 conditions on 333 rules (before: 1,148), six new inputs in five rules, 172 pairs of an ordinary and an excluded case on 94 rules, tested through the API.
+Rebuild and all checks pass on the merged tree: 3,649 theorems audited, 558 headline theorems, 391 of 393 rules fixed. Section 212.08 was surveyed by category and not read line by line; the ledger has that part.
+Cost: up to eight questions for a boat, a tire of the second class and a retail receipt.
+Not known: how complete the new questions are. The pairs come from the findings and from the author.
+
+### 127 · 2026-12-22 15:43:26 · PROBLEM · The portal did not build for the browser for about an hour
+
+The strict decoder of the API (merged with the interface repair) imports `encoding/json/v2`, which the release build for the browser leaves out. The lead had tested with an ordinary `go build` for js/wasm, which passed. Repair F found and fixed it.
+The public demos do not import that package and were not affected; the portal is not published. The portal's release build is now a step of the `verify` workflow.
+Also noticed: each push cancels the running `verify` workflow on GitHub. With pushes every few minutes the last complete run on a clean machine was `0cf7526`. The same steps ran here for each merge, but not on a clean machine.
