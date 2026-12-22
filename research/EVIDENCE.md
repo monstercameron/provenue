@@ -5,10 +5,10 @@ Not all proved rules are equally well supported. A theorem always gives three th
 
 | Shape | Rules | with a theorem about this rule or at most two others | reached by outside cases | second specification from the law | none of the last two |
 |---|---:|---:|---:|---:|---:|
-| compound | 223 | 197 | 35 | 18 | 170 |
+| compound | 226 | 200 | 35 | 18 | 173 |
 | table | 83 | 53 | 13 | 2 | 68 |
 | rate | 85 | 68 | 11 | 0 | 74 |
-| **All** | 391 | 318 | 59 | 20 | 312 |
+| **All** | 394 | 321 | 59 | 20 | 315 |
 
 The shape is read from the printed rule by a script (`tools/evidence.py`). "Second specification" means a program written from the law by an agent of another provider that saw neither the rule nor our research (`bench/hard20/`).
 
@@ -105,6 +105,9 @@ The shape is read from the printed rule by a script (`tools/evidence.py`). "Seco
 | `ScheduleSeMedicare` | compound | 0 | 0 |  |
 | `ScheduleSeDeduction` | rate | 0 | 0 |  |
 | `Form8959SelfEmployment` | compound | 1 | 0 |  |
+| `SepDeductionLimit` | compound | 1 | 0 |  |
+| `Form7206Deduction` | compound | 1 | 0 |  |
+| `Form8995BusinessIncome` | compound | 1 | 0 |  |
 | `Form8995TwentyPercent` | compound | 1 | 0 |  |
 | `Form8995Minimum` | compound | 1 | 0 |  |
 | `Form8995Allowed` | compound | 1 | 0 |  |
