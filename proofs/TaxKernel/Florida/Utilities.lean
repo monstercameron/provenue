@@ -246,6 +246,22 @@ Says: worked amounts, written from the words of the law and not from the constan
 Why: both rules share a proof that holds for any rate. It would accept the electricity tax at 9.07%, the state rate for satellite television. The need was found by planting that fault (bench/mutation). -/
 theorem utility_flat_rates : grossReceipts.rule.run [100000] = 2500 ∧ surplusLines.rule.run [100000] = 4940 := by decide +kernel
 
+/-- **Official example: fuel tax on 50,000 gallons in 2026 and 2027.**
+Law: Department of Revenue, 2026 Fuel Tax Rates, Exhibit I (florida/pubs/fuel_2026_chart.txt), and the same exhibit for 2027 in TIP 26B05-04 (florida/pubs/TIP_26B05-04.txt): "Gallons 50,000 50,000", "State Fuel Tax Rate $0.38025 $0.220", "Fuel Tax Paid $19,012.50 $11,000.00"; for 2027 "$0.39025 $0.226" and "$19,512.50 $11,300.00".
+Says: for 50,000 gallons our tax is the printed amount plus exactly the parts that the printed rate leaves out. For gasoline in Miami-Dade those are the ninth cent and the additional local option tax, 1 + 3 cents a gallon. For diesel they are the ninth cent, the local option tax and
+the enhanced transportation tax: 16.9 cents in 2026 and 17.3 cents in 2027.
+Why: the state prints the product of gallons and rate for a large delivery, so this checks the unit (hundredths of a gallon, millionths of a dollar) against an outside amount.
+Limits: the example is about the state's part and says so ("Total does not include local option taxes above the statewide minimum"). The other parts are added here from the columns of Exhibits A and B. -/
+theorem fuel_official :
+    fuel.rule.run [5000000, 0] = 1901250 + 50000 * (1 + 3) ∧ fuel.rule.run [5000000, 1] = 1100000 + 50000 * (10 + 60 + 99) / 10 ∧
+    fuel.rule.run [5000000, 2] = 1951250 + 50000 * (1 + 3) ∧ fuel.rule.run [5000000, 3] = 1130000 + 50000 * (10 + 60 + 103) / 10 := by decide +kernel
+
+/-- **Official example: $1,113.09 of local communications tax at 1.10% and at 2.10%.**
+Law: Instructions for Form DR-700016 (miami-dade/pubs/DR-700016N_2027.txt), Examples 1 and 2: "$1,113.09 divided by 0.0110 = $101,190.00" and "$1,113.09 divided by 0.0210 = $53,004.29".
+Says: the rule gives $1,113.09 on sales of $101,190.00 at 1.10%, and the same $1,113.09 on sales of $53,004.29 at 2.10%.
+Why: the state computes the sales from the tax. Running the rule on these sales must lead back to the tax, to the cent. -/
+theorem localCommunications_official : localCommunications.run [10119000, 1100] = 111309 ∧ localCommunications.run [5300429, 2100] = 111309 := by decide +kernel
+
 def utilityRules : List Rule := [communications.rule, localCommunications, grossReceipts.rule, gasIndex, fuel.rule, surplusLines.rule, surplusFee]
 def utilityParams : List Param :=
   [cstState, cstExtra, cstGross, cstSatellite, cstPrinted, cstSatellitePrinted, grossReceiptsRate, gasUnit] ++ (gasBefore ++ gasAfter).flatMap Item.params ++ fuel.params ++

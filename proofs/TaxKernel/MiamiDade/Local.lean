@@ -991,6 +991,15 @@ theorem utility_tables :
     ([electricTax, waterTax, naturalGasTax, lpGasTax, madeGasTax].map fun f => [f.rule.run [100000, 0], f.rule.run [100000, 9]]) =
       [[10000, 8000], [10000, 8000], [10000, 8000], [10000, 8000], [10000, 8000]] := by decide +kernel
 
+/-- **Official example: the Miami-Dade deed of Form DR-228, $3,214.80 of state tax and $2,411.10 of surtax.**
+Law: worksheet of Form DR-228 (florida/pubs/dr228.txt): "Miami-Dade County is delivered for consideration of $535,750", "5,358 (taxable $100 units) x $.60 = $3,214.80"; for land that is not a single-family dwelling "5,358 (taxable $100 units) x $.45 = $2,411.10".
+Says: the state rule gives $3,214.80, the surtax rule $2,411.10, and the rule for the whole deed their sum, or the first alone for a home.
+Why: the price is not a whole number of hundreds, unlike the $500,000 lot of the department's web page, so the rounding up to 5,358 units is tested for both parts.
+Limits: the form taxes the sale of an interest in a conduit entity (s. 201.02(1)(b), Fla. Stat.) at 70 cents and not 60 cents in this county too. These rules are for deeds and do not cover such a sale. -/
+theorem deed_form_official :
+    deedState.rule.run [53575000] = 321480 ∧ deedSurtax.rule.run [53575000] = 241110 ∧
+    deedTotal.run [53575000, 0] = 321480 + 241110 ∧ deedTotal.run [53575000, 1] = 321480 := by decide +kernel
+
 def localRules : List Rule :=
   [touristTax, sportsTax, conventionTax, beachRooms.rule, beachFood.rule, balRooms.rule, balFood.rule, surfRooms.rule, surfFood.rule, roomTaxesLocal, salesTaxHere, roomTaxesAll,
    homelessTax, homelessStart, hotelFoodTax, dealerCredit, surfCredit, balCredit.rule, surfPenalty, balPenalty, surfInterestRule, balInterestRule, surfFraudRule.rule, balFraudRule.rule,

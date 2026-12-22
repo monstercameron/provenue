@@ -867,6 +867,13 @@ theorem salesMore_rates :
     packageIncluded.rule.run [100000, 4] = 6803 ∧ mixedIncluded.rule.run [100000, 4] = 6985 ∧ packageTax.rule.run [100000, 4] = 7300 ∧ mixedTax.rule.run [100000, 4] = 7510 ∧ dryCleaning.rule.run [100000] = 2000 ∧
     ([1, 7].map fun p => salesHidden.rule.run [100000, p]) = [10000, 50000] := by decide +kernel
 
+/-- **Official example: a $7,500 vehicle bought in Alabama and brought to Florida owes $250.**
+Law: Rule 12A-15.0035(5)(d)2., Fla. Admin. Code (florida/rules/12A-15.0035.txt): "The amount of tax due prior to deducting the like tax paid in Alabama is $475 [($7,500 x .06) + ($5,000 x .005)]", "A credit of $225 tax paid in Alabama will be allowed", "The purchaser is required to pay $250 in tax and surtax due".
+Says: with a price of $7,500, a county surtax of one half percent and $225 paid to Alabama, the tax before the credit is $475 and the use tax is $250.
+Why: the inputs and both results are copied from the rule. The example shows two things at once: the surtax stops at $5,000, and Alabama's local tax counts toward the credit although it is larger than the Florida surtax.
+Limits: the vehicle came to Florida within 6 months. After 6 months the rule presumes that it was not bought for use here. -/
+theorem useTax_official : salesTax.run [750000, 500, 1] = 47500 ∧ useTax.run [750000, 500, 1, 22500] = 25000 := by decide +kernel
+
 def salesMoreRules : List Rule :=
   [useTax, serviceTax, cashTotal, cashChange, salesLate.rule, salesHidden.rule] ++ includedAll.map (·.rule) ++
   [packageTax.rule, mixedTax.rule, electricity, mobileHome, boatTax, commercialRent, remoteSeller, carSurcharge, tires.rule, batteries, wireless.rule, dryCleaning.rule, leaseFactor, leaseholdValue, leaseholdTax,

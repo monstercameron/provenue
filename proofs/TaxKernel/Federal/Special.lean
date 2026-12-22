@@ -1520,6 +1520,31 @@ theorem leaveCredit_all (w p normal premium : Int) :
 
 theorem leaveCredit_example : leaveCredit.run [120000,120,100000,0] = 25000 ∧ leaveCredit.run [120000,120,100000,1] = 30000 := by decide +kernel
 
+/-- **Official example: understatements of $8,163 and $5,775 are substantial.**
+Law: 26 CFR 1.6662-4(b)(6), Example 1, and (c)(5), Example 3 (federal/cfr/t26/part1.txt): "Because the $8,163 understatement exceeds the greater of 10 percent of the tax required to be shown on the return for the year, i.e., $1,234 ($12,339 × .10) or $5,000, A has a substantial understatement"; an
+understatement of "$5,775" with a correct tax of "$7,279" is substantial too.
+Says: the rule answers yes for both individuals.
+Why: the inputs and answers are copied from the regulation. In both cases the $5,000 floor decides and not the 10 percent.
+Limits: the regulation prints no example with the answer no, so the examples alone would accept a rule that always says yes. The theorems above fix the limit from both sides. -/
+theorem substantial_official : substantial.run [816300, 1233900, 0, 0] = 1 ∧ substantial.run [577500, 727900, 0, 0] = 1 := by decide +kernel
+
+/-- **Official example: 2% of a $50 million federal purchase, and of the taxed part of two payments of $5 million.**
+Law: 26 CFR 1.5000C-6, Examples 3, 4 and 5 (federal/cfr/t26/part1.txt): "Agency M must withhold $1 million (2 percent of $50 million) on the payment"; with a contract price of $10 million of which $3 million is not exempt, "Agency N withholds $30,000 on each payment"; the tax on both payments together
+"is $60,000".
+Says: the rule gives $1,000,000 on $50,000,000. Of each payment of $5,000,000 the part 3/10 is taxed, which is $1,500,000, and gives $30,000; the $3,000,000 of both payments give $60,000.
+Why: the inputs and results are copied from the regulation. The second example shows what the input means: the part of the payment that is not exempt, and not the whole payment. -/
+theorem procurement_official :
+    procurement.rule.run [5000000000] = 100000000 ∧ procurement.rule.run [500000000 * 3 / 10] = 3000000 ∧ procurement.rule.run [300000000] = 6000000 := by decide +kernel
+
+/-- **Official example: income deferred by a fiscal year, $40,000, $137,500 and $150,000.**
+Law: 26 CFR 1.7519-1T(b)(5)(vi), Examples 3 and 4, and (d), Example 1 (federal/cfr/t26/part1.txt): "D has net base year income of $40,000"; "E's net base year income is $137,500"; "G's net base year income is $150,000 ($300,000 × 6/12)".
+Says: income of $140,000 with $60,000 of owner pay, $10,000 of it in the three deferral months, gives $40,000. Income of $120,000 with $90,000 of owner pay, $55,000 of it in eleven deferral months, gives $137,500. Income of $300,000 with six months and no owner pay gives $150,000.
+Why: these are the examples of the regulation that the theorem on this rule above does not use. The second has a bonus paid after the deferral months, which makes the deferred income larger than the income itself.
+Limits: the deposit printed in the last example ($13,500) uses the rates of 1987. Another example has a base year of two months; the rule is for twelve months and does not cover it. -/
+theorem baseIncome_official :
+    baseIncome.run [14000000, 3, 6000000, 1000000] = 4000000 ∧ baseIncome.run [12000000, 11, 9000000, 5500000] = 13750000 ∧
+    baseIncome.run [30000000, 6, 0, 0] = 15000000 := by decide +kernel
+
 def specialRules : List Rule :=
   [trustFund, accuracy, substantial, badCheck, excessRefund.rule, prohibited, planExcise.rule, parachute, golden, foundation.rule, selfDeal, selfDealManager, excessBenefit, excessBenefitManager, execPay, endowment, exemptExcise.rule,
    insider.rule, factoring, cobra, planFailure, failureCap, nonconform.rule, pension, rail1Employee, rail1Employer, rail2, houseWages, houseFuta, smallInsurer, imputed, baseIncome, electPay, branchAmount, branch, shipping.rule, reit, fund,

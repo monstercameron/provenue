@@ -64,3 +64,50 @@ the amount "in 2025" again, with a quote that ends before the words "in 2025".
 
 **Limits.** Statutes are archived in one edition and are not dated here. Which year a plan or a Go caller hands to a rule is not checked. The tables were filled by one reader; the check compares only the years of each day with the words, not the day and month.
 
+
+## 2. Official worked examples as theorems
+
+Searched: all text files in `law/` for "example", "worksheet" and printed tables with a result; every hit for a tax with a rule was compared with the theorems and with the 318 cases of `bench/external/official-examples/cases.jsonl`. **21 theorems were added**, each titled "Official example: ...". The inputs and results are copied from the documents.
+A script looked up all 77 quoted passages in the named files; none is missing. **In all 21 our rule gives the published amount.** Twelve stand next to their rule, nine in the new `proofs/TaxKernel/OfficialExamples.lean`, because the files of their rules were being changed by others.
+
+| Theorem | Source | Published result |
+|---|---|---|
+| `useTax_official` | Rule 12A-15.0035(5)(d)2., F.A.C. | $225, together $475; $250 |
+| `fuel_official` | Florida fuel tax charts for 2026 and 2027 | state amount for 50,000 gallons |
+| `localCommunications_official` | Instructions for Form DR-700016, Ex. 1 and 2 | $1,113.09 of tax on $101,190.00 at 1.10% and on $53,004.29 at 2.10% |
+| `documents_official` | Form DR-228 | $882.70, $350.00, $2,829.40, $3,750.60 |
+| `reemployment_handbook` | RT-800002 | $2,000 taxable |
+| `deed_form_official` | Form DR-228, Miami-Dade | $3,214.80 and $2,411.10 |
+| `phone_official` | 26 CFR 49.4251-4(e), Ex. 3 | $0.27 |
+| `guns_official` | 27 CFR 53.159(k), Ex. 2 to 4 | $3,750, $6,930, $2,805 |
+| `substantial_official` | 26 CFR 1.6662-4(b)(6), Ex. 1, and (c)(5), Ex. 3 | an understatement of $8,163 is substantial |
+| `procurement_official` | 26 CFR 1.5000C-6, Ex. 3 to 5 | $1,000,000, $30,000, $60,000 |
+| `baseIncome_official` | 26 CFR 1.7519-1T(b)(5)(vi) and (d) | $40,000, $137,500, $150,000 |
+| `s179_official` | 26 CFR 1.179-3(g)(4) | $6,000 deducted, $4,000 carried over |
+| `builtIn_official` | 26 CFR 1.1374-2(e) | $9,600 taxed, $10,400 carried over |
+| `passive_official` | 26 CFR 1.1375-1(f), Ex. 1 and 2 | excess net passive income $45,000 and $150 |
+| `netInvestment_official` | 26 CFR 1.1411-2(b)(2) | $0 and $760 |
+| `bonus_official` | 26 CFR 1.168(k)-2(b)(5)(viii)(E), Ex. 5 | $4,600,000 deducted |
+| `gambling_official` | 26 CFR 31.3402(q)-1(f), Ex. 1, 11 to 13 | no tax withheld in three cases, tax withheld in the fourth |
+| `deposits_official` | 26 CFR 31.6302-1(d), Ex. 1 to 4 | monthly, semiweekly and next-day depositors |
+| `installments_official` | 26 CFR 1.6655-1(j), Ex. 2, and 1.6655-3(e) | four times $17,500; $163,200, $413,100, twice $288,150 |
+| `partner_official` | 26 CFR 1.1446-3(e)(4)(i), Ex. 1 | $37, in four parts of $9.25 |
+| `planExcise_official` | 26 CFR 54.4971(c)-1(g), Ex. 5(vi) | $8,592 |
+
+### Where a published example and our rule differ
+
+1. **Wine producer's credit.** 27 CFR 24.278(d)(2) (`law/federal/cfr/t27/part24.txt`): a producer of 160,500 gallons gets "a net credit against the tax of $0.81 per gallon for wine or $0.0504 for hard cider". Our rule gives $1.00 (cider 6.2 cents) on the first 30,000 gallons and 90 cents (5.6 cents) on the next 100,000, whatever the producer's size.
+   On 100,000 gallons of wine that is $93,000 against $81,000. Judgment: **our rule is right**. IRC 5041(c)(1) as in force has these rates and no reduction above 150,000 gallons; the regulation still describes the credit as it was before.
+2. **A single imported rifle.** 27 CFR 53.159(k), Example 1 (`law/federal/cfr/t27/part53.txt`): a rifle worth $20,000, tax $2,200. Our rule gives $0 below 50 firearms a year and $2,200 from 50 on. Judgment: **our rule is right**. IRC 4182(c) frees small makers and importers and is younger than the example. `guns_official` shows both amounts.
+3. **Sale of an interest in a conduit entity in Miami-Dade: a gap in scope.** Form DR-228 (`law/florida/pubs/dr228.txt`) and s. 201.02(1)(b), Fla. Stat. tax it at 70 cents per $100 in this county too: $3,750.60 on $535,750, with the surtax of $2,411.10 together $6,161.70. Our county rules (60 cents, together $5,625.90) are for deeds and do not
+   mention such a sale. Judgment: **the form is right, and our rules do not cover the case**. Whoever used them for it would pay $535.80 too little. The state rule at 70 cents gives the published amount. No rule was changed.
+
+### Examples that cannot be compared
+
+- Older rates or amounts: 26 CFR 31.3402(q)-1 (20% and 25% on gambling winnings), 1.7519-1T (rates of 1987; its short base year of $77,500 is also outside our rule for twelve months), 1.170A-11 (5% limit), 301.6721-1 (amounts before indexing), 301.6225-1 (40%), 1.1374-4, -6 and -8 (35%), the section 179 examples in Publication 946 (limits of 2025), 1.1.41 and 1.1402(a)-15.
+- The result is not printed as text: 27 CFR 19.246 and 26.79a (formula as an image).
+- No tax or penalty amount is stated: 26 CFR 44.4401-1, 49.4261-10, 1.6664-3, the remaining examples of 54.4971.
+- The gas tax index in Form DR-133: marked "Index price not actual".
+- Already used by the comparison or by older theorems: Publications 15, 15-A, 505, 510 and 542, the instructions of Forms 8959 and 940, DR-15N, DR-145, the GT-8000 series.
+
+**Limits.** The search was done by one reader with text searches; an example that uses neither the word nor a table heading can have been missed. An example checks one point of a rule, not the rule.

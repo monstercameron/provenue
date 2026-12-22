@@ -1106,6 +1106,22 @@ theorem excise_examples :
 
 /-! ## Lists for the library -/
 
+/-- **Official example: a $9 prepaid telephone card bears 27 cents of tax.**
+Law: 26 CFR 49.4251-4(e), Example 3 (federal/cfr/t26/part49.txt): "The amount of the tax is $0.27 (3% × the $9 face amount). Thus, the total paid by P is $9.27".
+Says: the rule gives $0.27 on $9.00, and price and tax together are $9.27.
+Why: the inputs and the result are copied from the regulation. The card is taxed when it is sold, on its face value. -/
+theorem phone_official : phone.rule.run [900] = 27 ∧ 900 + phone.rule.run [900] = 927 := by decide +kernel
+
+/-- **Official example: 75 pistols, 300 shotguns and a lot of cartridges.**
+Law: 27 CFR 53.159(k), Examples 2, 3 and 4 (federal/cfr/t27/part53.txt): "B sells 75 pistols which have a taxable sale price of $500 each" and the tax "is $3,750, 10 percent"; "D sold 300 shotguns which had a taxable sales price of $210 each" and the tax "is $6,930, 11 percent"; taxable sales of shells or
+cartridges "amounting to $25,500.00, incurring a tax liability of $2805".
+Says: the rule gives $3,750, $6,930 and $2,805.
+Why: one published amount for each of the three kinds of article, with its rate.
+Limits: Example 1 of the same regulation is not reproduced. There one imported rifle worth $20,000 bears $2,200. The example is from 1995; since then IRC 4182(c) frees makers and importers of fewer than 50 firearms a year, and the rule gives nothing for a single rifle. With 50 or more it gives the $2,200. -/
+theorem guns_official :
+    guns.run [75 * 50000, 0, 75, 0] = 375000 ∧ guns.run [300 * 21000, 1, 300, 0] = 693000 ∧ guns.run [2550000, 2, 0, 0] = 280500 ∧
+    guns.run [2000000, 1, 1, 0] = 0 ∧ guns.run [2000000, 1, 50, 0] = 220000 := by decide +kernel
+
 def exciseRules : List Rule :=
   [highwayFuel.rule, aviationFuel.rule, equivalents, alternativeTax, waterway.rule, heavyAnnual, heavyUse, truckSale, truckParts, tires, guzzler,
    airTicket, airInternational, airCargo.rule, phone.rule, tanning.rule, tanningIncluded, coal, vaccine, petroleum, chemicalTax, ozone, ozoneProduct.rule,

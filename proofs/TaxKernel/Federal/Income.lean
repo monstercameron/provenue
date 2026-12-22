@@ -412,6 +412,12 @@ Says: worked amounts, written from the words of the law and not from the constan
 Why: these rules share a proof that holds for any rate. It would accept a buyback tax of 20%. These amounts tie each tax to its own rate. The need was found by planting such faults (bench/mutation). -/
 theorem flat_income_rates : buyback.rule.run [100000] = 1000 ∧ accumulated.rule.run [100000] = 20000 ∧ holding.rule.run [100000] = 20000 := by decide +kernel
 
+/-- **Official example: $10,000 of equipment, but only $6,000 of income, so $6,000 is deducted.**
+Law: 26 CFR 1.179-3(g)(4) (federal/cfr/t26/part1.txt): "a cash register costing $4,000 and office furniture costing $6,000", "ABC has $6,000 of taxable income derived from the active conduct of its restaurant business. Therefore, ABC may deduct only $6,000 of section 179 expenses and must carry forward the remaining $4,000".
+Says: with $10,000 of property and $6,000 of income the rule allows $6,000, and $4,000 is left to carry forward.
+Why: the inputs and results are copied from the regulation. The example is from 1992, when the dollar limits were far lower. It can be compared because the income limit decides, and that limit has not changed. -/
+theorem s179_official : s179.run [400000 + 600000, 600000] = 600000 ∧ (400000 + 600000) - s179.run [400000 + 600000, 600000] = 400000 := by decide +kernel
+
 def incomeRules : List Rule :=
   [corporate, buyback.rule, accumulated.rule, holding.rule, nol, interest, gifts, s179, incomeMfj, incomeHoh, incomeSingle, incomeMfs, individual,
    standardDeduction, qbi, qbiThreshold, aleSize, aleTest, acaNoOffer, acaOffer, lateDeposit]
