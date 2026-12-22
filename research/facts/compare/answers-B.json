@@ -1366,5 +1366,20 @@
     "id": "PropertyTaxBill2025",
     "what": "A county resolution can suppress a small bill.",
     "done": "condition"
+  },
+  {
+    "id": "FloridaTobaccoProductsTax",
+    "what": "Round 01, tobaccoProducts_correct. Restrict the wholesale base to products first subject to each levy and exclude exempt transactions.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaBeverageTax",
+    "what": "Round 01, beverages_correct. Require taxable quantities. Add §563.05 for the 48¢ bulk beer branch to the theorem note.",
+    "done": "condition"
+  },
+  {
+    "id": "FloridaVehicleWarrantyFee",
+    "what": "Round 01, vehicleDealer_correct. State the one-year written lease or lease-purchase test and qualify the plate count by the purchase statute.",
+    "done": "condition"
   }
 ]

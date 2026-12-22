@@ -678,13 +678,13 @@ def tobTax : Param := ⟨"flTobaccoProductsRate", 25000, "rate", "25 percent", f
 def tobSurcharge : Param := ⟨"flTobaccoProductsSurcharge", 60000, "rate", "60 percent", fsa "210.276(1)", stat "210", "upon any person engaged in business as a distributor of tobacco products at the rate of 60 percent of the wholesale sales price."⟩
 def tobaccoProducts : Rule :=
   { fn := "FloridaTobaccoProductsTax", title := "Tax and surcharge on other tobacco products", jur := "florida", cat := "excise"
-    records := ["fl-other-tobacco-tax"], cite := "ss. 210.276 and 210.30, Fla. Stat. (2026)"
+    records := ["fl-other-tobacco-tax"], cite := "ss. 210.25, 210.276 and 210.30, Fla. Stat. (2026)"
     doc := "the Florida tax (25%) and surcharge (60%) a distributor pays on snuff, chewing, pipe and loose tobacco. Cigarettes and cigars are not included. The wholesale price contains the federal tax."
-    inputs := [amt "wholesalePrice" "Wholesale sales price, before any discount and including federal excise tax"], body := halfUp.app [v 0 * (tobTax.e + tobSurcharge.e), rateScale] }
+    inputs := [amt "wholesalePrice" "Wholesale price first subject to both levies, before discounts and including federal excise tax"], body := halfUp.app [v 0 * (tobTax.e + tobSurcharge.e), rateScale] }
 
 /-- **Other tobacco: 85% of the wholesale price, whether tax and surcharge are rounded together or apart, to a cent.**
-Law: s. 210.30(1): "25 percent of the wholesale sales price"; s. 210.276(1): "60 percent of the wholesale sales price"; s. 210.25: that price includes "the federal excise tax".
-Says: the total is the nearest cent to 85% of the price; tax and surcharge rounded separately differ from it by at most one cent; it never falls as the price rises.
+Law: ss. 210.30(3) and 210.276(3) prohibit repeat charges. Section 210.30(1): "25 percent of the wholesale sales price"; s. 210.276(1): "60 percent of the wholesale sales price"; s. 210.25: that price includes "the federal excise tax".
+Says: on first taxable distribution the total is the nearest cent to 85% of the price; tax and surcharge rounded separately differ from it by at most one cent; it never falls as the price rises.
 Why: the federal tax is part of the base, so a rise of $1 in federal tax raises the Florida bill by 85 cents. Leaving it out of the price is the expensive mistake here. -/
 theorem tobaccoProducts_correct (x y : Int) (h : x ≤ y) :
     Nearest (tobaccoProducts.run [x]) (x * 85000) 100000 ∧ tobaccoProducts.run [x] - 1 ≤ halfUp.run [x * 25000, 100000] + halfUp.run [x * 60000, 100000] ∧
@@ -712,7 +712,7 @@ def beverages : Rule :=
   { fn := "FloridaBeverageTax", title := "Florida wine, liquor and bulk beer tax", jur := "florida", cat := "excise"
     records := ["fl-alcohol-excise"], cite := "ss. 561.50(2), 563.05, 564.06 and 565.12, Fla. Stat. (2026)"
     doc := "the Florida tax a distributor pays per gallon on wine, cider, liquor and beer in kegs. Litres are turned into gallons with the factor the statute fixes. The federal tax is separate."
-    inputs := [qty100 "quantity" "Gallons or litres sold including in-state losses, theft and unexplained shortages" 10000000000, choice "measure" "Unit of the quantity" ["Gallons", "Litres"],
+    inputs := [qty100 "quantity" "Taxable gallons or litres sold including in-state losses, theft and unexplained shortages" 10000000000, choice "measure" "Unit of the quantity" ["Gallons", "Litres"],
       choice "kind" "Kind of drink" ["Wine or wine cooler", "Natural sparkling wine", "Apple or pear cider", "Liquor or other drink that is not wine or beer", "Beer in bulk or kegs or barrels"],
       ⟨"strength", "rate", 500, 100000, "Alcohol by volume, per 100,000 (40% is 40000)"⟩]
     body := .letE "wine" (.ifLe strengthWine (v 3) wineStrong wineStill) <| .letE "cider" (.ifLe (v 3) strengthCider ciderRate (v 4)) <|
@@ -732,11 +732,11 @@ theorem beverages_eval (q m k s : Int) : beverages.run [q, m, k, s] = halfUp.run
   (repeat' split) <;> omega
 
 /-- **Florida drinks tax: gallons times the rate for kind and strength, with each strength limit on the side the statute puts it.**
-Law: s. 564.06(1) to (4): "$2.25", "17.259 percent or more" "$3.00", "$3.50", cider "not more than 7 percent" "$.89"; s. 565.12: "$6.50", and "more than 55.780 percent" "$9.53"; s. 561.50(2): "1 liter being the equivalent of 0.26417 gallons".
+Law: s. 563.05 sets 48 cents per gallon on bulk beer. Section 564.06(1) to (4): "$2.25", "17.259 percent or more" "$3.00", "$3.50", cider "not more than 7 percent" "$.89"; s. 565.12: "$6.50", and "more than 55.780 percent" "$9.53"; s. 561.50(2): "1 liter being the equivalent of 0.26417 gallons".
 Says: the tax is the nearest cent to quantity × rate, in gallons or in litres × 0.26417. 100 gallons of liquor cost $225.00 at 17.258%, $650.00 at 17.259%, still $650.00 at 55.780% and $953.00 at 55.781%. A nine-litre case of 40% liquor costs
 $15.45 and a case of table wine $5.35.
 Why: three limits, two of them inclusive on opposite sides. The Florida Tax Handbook prints the last one as "55.780% or more", which the statute does not say; the theorem follows the statute.
-Limits: rounding happens once, on the total entered. -/
+Limits: rounding happens once on taxable volume. Section 565.12(3) excludes qualifying military exchange sales, so those gallons do not enter the calculation. -/
 theorem beverages_correct (q k s : Int) :
     Nearest (beverages.run [q, 0, k, s]) (q * drinkRate k s * 100000) 10000000 ∧ Nearest (beverages.run [q, 1, k, s]) (q * drinkRate k s * 26417) 10000000 ∧
     beverages.run [10000, 0, 3, 17258] = 22500 ∧ beverages.run [10000, 0, 3, 17259] = 65000 ∧ beverages.run [10000, 0, 3, 55780] = 65000 ∧ beverages.run [10000, 0, 3, 55781] = 95300 ∧
@@ -934,19 +934,19 @@ def warrantyFee : Param := ⟨"flVehicleWarrantyFee", 200, "cents", "$2", fsa "6
 def plateTax : Param := ⟨"flDealerPlateTax", 2700, "cents", "$27", fsa "212.0601(1)", ch212, "shall pay an annual use tax of $27 for each dealer license plate purchased under that subsection"⟩
 def vehicleWarranty : Rule :=
   { fn := "FloridaVehicleWarrantyFee", title := "Motor vehicle warranty (lemon law) fee", jur := "florida", cat := "fee"
-    records := ["fl-lemon-law-fee"], cite := fsa "681.102(14), 681.117(1)", doc := "the $2 fee a dealer or leasing company collects from the consumer on each new motor vehicle sold or leased. Demonstrators and leased vehicles count if a manufacturer's warranty came with the sale or the customer pays for repairs. Used vehicles, trucks over 10,000 pounds, motorcycles, mopeds, off-road vehicles and electric bicycles do not count."
-    inputs := [number "vehicles" "New cars, light trucks and motor homes sold or leased to consumers"], body := v 0 * warrantyFee }
+    records := ["fl-lemon-law-fee"], cite := fsa "681.102(4), (10), (14), 681.117(1)", doc := "the $2 fee a dealer or leasing company collects from the consumer on each new motor vehicle sold or leased."
+    inputs := [number "vehicles" "Covered new vehicles sold or leased to qualifying consumers, excluding trucks over 10,000 pounds gross vehicle weight"], body := v 0 * warrantyFee }
 def dealerPlates : Rule :=
   { fn := "FloridaDealerPlateTax", title := "Use tax on dealer licence plates", jur := "florida", cat := "sales"
     records := ["fl-sales-dealer-plates"], cite := fsa "212.0601(1)", doc := "the yearly $27 use tax a motor vehicle dealer pays for each dealer licence plate, on top of the licence tax."
-    inputs := [number "plates" "Dealer licence plates purchased by a motor vehicle dealer required to buy plates under section 320.08(12)"], body := v 0 * plateTax }
+    inputs := [number "plates" "Dealer licence plates purchased under section 320.08(12), excluding repeat uses"], body := v 0 * plateTax }
 
 /-- **Vehicle dealers: $2 a vehicle and $27 a plate, exactly.**
-Law: s. 681.117(1): "A $2 fee shall be collected by a motor vehicle dealer"; s. 681.102(14): "a new vehicle ... but does not include vehicles run only upon tracks, off-road vehicles, trucks over 10,000 pounds gross vehicle weight, motorcycles, mopeds,
+Law: s. 681.102(4), (10) defines consumers and qualifying lessees. Section 681.117(1): "A $2 fee shall be collected by a motor vehicle dealer"; s. 681.102(14): "a new vehicle ... but does not include vehicles run only upon tracks, off-road vehicles, trucks over 10,000 pounds gross vehicle weight, motorcycles, mopeds,
 electric bicycles, or the living facilities of recreational vehicles"; s. 212.0601(1): "an annual use tax of $27 for each dealer license plate purchased".
 Says: 500 vehicles cost $1,000 and 10 plates $270; counts of two periods can be added before or after the calculation.
 Why: both are plain counts, so what matters is the unit and that returns for parts of a year add up.
-Limits: which vehicles count is decided by whoever types the number. -/
+Limits: the counts include only covered consumers and dealer plates purchased under s. 320.08(12). An ordinary six-month lease with repair liability alone does not qualify. A lease-purchase agreement qualifies without the one-year test. -/
 theorem vehicleDealer_correct (n m : Int) :
     vehicleWarranty.run [n] = 200 * n ∧ dealerPlates.run [n] = 2700 * n ∧ vehicleWarranty.run [500] = 100000 ∧ dealerPlates.run [10] = 27000 ∧
     vehicleWarranty.run [n + m] = vehicleWarranty.run [n] + vehicleWarranty.run [m] ∧ dealerPlates.run [n + m] = dealerPlates.run [n] + dealerPlates.run [m] :=
