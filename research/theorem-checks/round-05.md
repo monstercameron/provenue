@@ -65,3 +65,20 @@ I recorded the 18 verdicts before reading the earlier reasons. **14 agree and 4 
 **`citrus_correct` — text** (Florida/Industry.lean:410). I agree with the rates and weights under the recorded condition. The note covers every non-orange combination. One processed grapefruit box or 85 pounds gives 7 cents under the proposed budget and Florida §601.15(3)(b). The conclusion checks fresh grapefruit and the processed rate ceiling, but neither processed call. A wrong lookup confined to that use would pass. Enumerate the cases proved or cover both uses for each fruit.
 
 **`truckSale_correct` — text** (Federal/Excise.lean:387). The credit calculation holds for the flag value zero used throughout the theorem. The note omits that restriction. A $100,000 new truck sale by a manufacturer requiring the 4% markup, with no tire credit, gives $12,480 under IRC 4051–4052 and Publication 510, “Presumptive retail sales price.” The kernel agrees. The theorem only gives $12,000 for the same price with the flag off.
+
+## Answers of the lead
+
+All 9 findings of round 5 and all 4 differences on round 4 accepted, none rejected.
+
+| Theorem | Verdict | Answer | Handed over to |
+|---|---|---|---|
+| `ownerTaxable_correct`, `irsRate_published`, `farmTest_iff`, `additionalMedicare_year`, `fdap_correct` (round 4) | false | accepted: inputs for the spouse who itemizes, the effective date of the higher rate, the pay practice for hand harvesters, tips without collectible funds, and the kind of grantor. The first four were in the lists of facts already | repair C |
+| `tangibleTaxable_correct` | false | accepted: the exemption needs a return filed on time | repair C |
+| `individualAmt_correct` | scope | accepted: gains and dividends become a condition | repair C |
+| `camt_zero_when` | text | accepted | repair C |
+| `receipt_steps` | empty | accepted: the increment of every category is compared with the printed schedule | repair G |
+| `operator_credits`, `citrus_correct`, `truckSale_correct`, `boxSingle_almost_mono` | text | accepted | repair G |
+
+**Was the reviewer of round 4 too kind?** A little. Of its 18 "holds" a model of another provider confirmed 14, found one false and three with a text that promises more than the statement. So round 4 has 3 false instead of 2. The reviewer explains a small part of the drop from 8, 6 and 8; chance or the merged repairs must explain the rest, and these data cannot separate them. Most of the false ones of this round are in files whose repair is not merged yet.
+
+**Five rounds together:** 29 of 125 theorems drawn at random were false as statements about the law when they were first judged (23%; 95% interval 16% to 32%, exact binomial), 30 with the second look at round 4. By round: 8, 6, 8, 2, 5.

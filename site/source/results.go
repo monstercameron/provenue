@@ -251,3 +251,20 @@ func (r *Repo) Sample() Sample {
 	}
 	return s
 }
+
+// Judged counts the theorems of one round of checks against the law, and those that the reviewer found false.
+func (r *Repo) Judged(p string) (wrong, drawn int) {
+	var round []struct{ Theorem, Verdict string }
+	if err := json.Unmarshal([]byte(r.Text(p)), &round); err != nil {
+		r.problem("%s: %v", p, err)
+	}
+	for _, t := range round {
+		if t.Verdict == "false" {
+			wrong++
+		}
+	}
+	if len(round) == 0 {
+		r.problem("%s: no theorem was judged", p)
+	}
+	return wrong, len(round)
+}

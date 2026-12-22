@@ -1033,3 +1033,13 @@ a415761541ea73f62c894c5419f2a3c00615b2c6ecc331f3dfb491e8b660816e  people.json
 The one that the proofs accept is the Social Security wage base of 2026 with a true quote from the notice of 2026. Both test suites hold a payroll example published for 2027 and fail. Three more mistakes passed the proofs in cases that could not be run with the tests (Medicare rate 0.9% for 1.45%; the two supplemental withholding rates exchanged).
 
 **What we learn.** A proof and a quote made by the same person do not protect from that person's misreading; we had hoped that the quote would. An official worked example does. Two consequences for the process: the quote check should compare the year of the document with the year of the rule, and every rule that has an official worked example should state it as a theorem. Both are open.
+
+### 098 · 2026-12-22 14:07:22 · RESULT · Theorem round 5: 5 of 25 false; the second look at round 4 finds one more
+
+Round 5 (`research/theorem-checks/round-05.md`): 5 false, 1 scope, 2 text, 1 empty, 16 hold. All 9 findings accepted. Five rounds: 29 of 125 false (23%; 95% interval 16% to 32%).
+
+**Second look at round 4.** The 18 theorems that a smaller model had passed were judged again by a model of another provider, which wrote down its verdicts before it read the earlier reasons. 14 agree. One is false (a scholarship paid by a grantor for whom the lower withholding rate does not count), three promise more in their text than the statement says. The smaller model was a little too kind; that explains one of the five or six missing cases, not all.
+
+Four of the five false ones were already in the fact lists that repair C works from. This is the third round in a row in which a finding was known and not yet repaired. The repair of the federal files is the bottleneck now.
+
+Started: repair G. It gives the quote check the year of each source, states official worked examples as theorems, and repairs five small findings.
