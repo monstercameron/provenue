@@ -63,21 +63,24 @@ def Own.boat (price surtaxRate kind : Int) : Int := upTo (Own.salesTax price sur
 /-- Chapter 2025-208: no tax on rent for occupancy from October 1, 2025. TIP 25A01-04: before, "2% plus any applicable discretionary sales surtax". -/
 def Own.rent (rent surtaxRate occupancy : Int) : Int := if occupancy = 0 then 0 else percentOf rent (2000 + surtaxRate)
 
-/-- s. 212.0596(1)(b): sales prices that "exceeded $100,000". -/
-def Own.mustRegister (sales : Int) : Int := if sales > 10000000 then 1 else 0
+/-- s. 212.0596(1)(b), (2): a dealer is who makes remote sales whose prices "exceeded $100,000" in the previous year; s. 212.05965(4)(b): "A marketplace seller who has a physical presence in this
+state shall register". -/
+def Own.mustRegister (sales presence : Int) : Int := if Yes presence ∨ sales > 10000000 then 1 else 0
 
 /-- s. 212.0606(2): "$2 per day or any part of a day", "only the first 30 days"; (3) and Rule 12A-16.002(3)(b), (c): $1 per day, "$1.00 per use" under 24 hours, first 30 days;
-(4) and Rule 12A-16.002(4): "$1 per usage" under 24 hours, for 24 hours or more "$2 per day or any part of a day". "The term day means 24 consecutive hours." -/
-def Own.carSurcharge (minutes who : Int) : Int :=
+(4) and Rule 12A-16.002(4): "$1 per usage" under 24 hours, for 24 hours or more "$2 per day or any part of a day". "The term day means 24 consecutive hours." (4), last sentence: "The surcharge imposed under this subsection does not apply" at "a location owned, operated, or leased by or for the benefit of an
+airport"; it speaks of car-sharing members only. -/
+def Own.carSurcharge (minutes who airport : Int) : Int :=
   let days := roundUp minutes 1440
   if who = 0 then 200 * upTo days 30
   else if who = 1 then (if minutes < 1440 then 100 else 100 * upTo days 30)
+  else if Yes airport then 0
   else if minutes < 1440 then 100 else 200 * days
 
 /-- s. 403.718(1): "$1 for each new tire sold". -/
 def Own.tires (n : Int) : Int := 100 * n
-/-- s. 403.7185(1): "$1.50 for each new or remanufactured lead-acid battery sold". -/
-def Own.batteries (n : Int) : Int := 150 * n
+/-- s. 403.7185(1): "$1.50 for each new or remanufactured lead-acid battery sold", but not "on any battery which has previously been taxed pursuant to s. 206.9935(2)". -/
+def Own.batteries (n alreadyTaxed : Int) : Int := 150 * excess n alreadyTaxed
 /-- s. 365.172(8)(f), (9)(a): 40 cents for each retail sale. -/
 def Own.wireless (n : Int) : Int := 40 * n
 /-- s. 376.70(1): "2 percent of all charges". -/
@@ -95,13 +98,16 @@ def Own.leaseTable : List Int :=
 /-- Rule 12C-2.010(1)(a): the yearly rent times the factor for the years left. -/
 def Own.leaseValue (rent years : Int) : Int := roundHalfUp (rent * line (years - 1) Own.leaseTable) 10000
 
-/-- "An annual 0.5 mill tax"; Rule 12C-2.005(1)(b): "When the tax due, before discount, is less than $60, ... no tax is due." -/
-def Own.leaseTax (rent years : Int) : Int :=
-  let tax := roundHalfUp (5 * Own.leaseValue rent years) 10000
+/-- "An annual 0.5 mill tax". Rule 12C-2.010(1)(a)6.: "If the final period ... is less than a year, the lease payment is to be valued using the 1 year value factor and the tax apportioned based on
+the number of months during the year that the lease is in effect." Rule 12C-2.005(1)(b): "When the tax due, before discount, is less than $60, ... no tax is due." -/
+def Own.leaseTax (rent years months : Int) : Int :=
+  let inEffect := if years = 1 then months else 12
+  let tax := roundHalfUp (5 * Own.leaseValue rent years * inEffect) (10000 * 12)
   if tax < 6000 then 0 else tax
 
-/-- Rule 12C-2.005(1)(a)3.: "4% during January and February", "3% during March", "2% during April", "1% during May". -/
-def Own.leasePayment (tax month : Int) : Int := tax - percentOf tax (line month [4000, 3000, 2000, 1000, 0])
+/-- Rule 12C-2.005(1)(a)3.: "4% during January and February", "3% during March", "2% during April", "1% during May",
+"when the return and payment are postmarked or delivered": the later of the two decides. -/
+def Own.leasePayment (tax paid returned : Int) : Int := tax - percentOf tax (line (atLeast paid returned) [4000, 3000, 2000, 1000, 0])
 
 theorem useTax_fixed : Fixes useTax Own.useTax := by
   inputs c r s p keeping salesTax; rw [salesTax_eq]; unfold Own.useTax; dsimp only; omega
@@ -139,10 +145,10 @@ theorem mobileHome_fixed : Fixes mobileHome Own.mobileHome := by
 theorem boatTax_fixed : Fixes boatTax Own.boat := by
   inputs p r k keeping salesTax; rw [salesTax_eq, Own.boat, upTo_eq]
 theorem commercialRent_fixed : Fixes commercialRent Own.rent := by inputs x r o; plain [Own.rent]
-theorem remoteSeller_fixed : Fixes remoteSeller Own.mustRegister := by inputs x; law [Own.mustRegister]
-theorem carSurcharge_fixed : Fixes carSurcharge Own.carSurcharge := by inputs m k; each_choice k <;> law [Own.carSurcharge]
+theorem remoteSeller_fixed : Fixes remoteSeller Own.mustRegister := by inputs x p; each_choice p <;> law [Own.mustRegister]
+theorem carSurcharge_fixed : Fixes carSurcharge Own.carSurcharge := by inputs m k a; each_choice k <;> each_choice a <;> law [Own.carSurcharge]
 theorem tires_fixed : Fixes tires.rule Own.tires := by inputs n; law [Own.tires]
-theorem batteries_fixed : Fixes batteries.rule Own.batteries := by inputs n; law [Own.batteries]
+theorem batteries_fixed : Fixes batteries Own.batteries := by inputs n t; law [Own.batteries]
 theorem wireless_fixed : Fixes wireless.rule Own.wireless := by inputs n; law [Own.wireless]
 theorem dryCleaning_fixed : Fixes dryCleaning.rule Own.dryCleaning := by inputs x; law [Own.dryCleaning]
 
@@ -158,10 +164,13 @@ theorem leaseValue_eq (x y : Int) (h1 : 1 ≤ y) (h2 : y ≤ 100) : leaseholdVal
   exact finer 10 (h := rfl)
 theorem leaseholdValue_fixed : Fixes leaseholdValue Own.leaseValue := fixes fun x _ _ y h1 h2 => leaseValue_eq x y h1 h2
 theorem leaseholdTax_fixed : Fixes leaseholdTax Own.leaseTax := by
-  refine fixes fun x _ _ y h1 h2 => ?_
-  show (let t := halfUp.run [leaseholdValue.run [x, y] * 50, 100000]; if 6000 ≤ t then t else 0) = _
-  rw [leaseValue_eq x y h1 h2]; unfold Own.leaseTax; generalize Own.leaseValue x y = q
-  law []
-theorem leaseholdPayment_fixed : Fixes leaseholdPayment Own.leasePayment := by inputs t m; each_choice m <;> law [Own.leasePayment]
+  refine fixes fun x _ _ y h1 h2 m _ _ => ?_
+  show (let t := halfUp.run [leaseholdValue.run [x, y] * (if y = 1 then m else 12) * 50, 12 * 100000]; if 6000 ≤ t then t else 0) = _
+  rw [leaseValue_eq x y h1 h2, halfUp_eq (by decide)]; unfold Own.leaseTax; generalize Own.leaseValue x y = q; dsimp only
+  generalize (if y = 1 then m else 12) = k
+  rw [round_scale (n := q * k * 50) (n' := 5 * q * k) (d := 12 * 100000) (d' := 10000 * 12) (by decide) (by decide) (by grind)]
+  generalize roundHalfUp (5 * q * k) (10000 * 12) = t
+  split <;> split <;> omega
+theorem leaseholdPayment_fixed : Fixes leaseholdPayment Own.leasePayment := by inputs t m r; each_choice m <;> each_choice r <;> law [Own.leasePayment, Spec.atLeast]
 
 end Agreement.FloridaSalesMore

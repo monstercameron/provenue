@@ -19,9 +19,10 @@ def Own.netPay (wages periods status box otherIncome deductions credits extra yt
 def Own.employerTaxes (wages ytdWages futaCreditReduction reemploymentRate : Int) : Int :=
   FederalPayroll.Own.socialSecurity wages ytdWages + FederalPayroll.Own.medicare wages + FederalPayroll.Own.futa wages ytdWages futaCreditReduction
   + FloridaEmployment.Own.reemployment wages ytdWages reemploymentRate
-/-- IRC 164(a)(3): the state tax is deductible, so the 21 percent of IRC 11(b) apply to what is left after it. s. 220.13(1)(a)1. adds it back for Florida: no circle. -/
-def Own.corporateFederal (income fraction : Int) : Int := FederalIncome.Own.corporate (income - FloridaCorporate.Own.corporateTax income fraction)
-def Own.corporateBoth (income fraction : Int) : Int := FloridaCorporate.Own.corporateTax income fraction + Own.corporateFederal income fraction
+/-- IRC 164(a)(3): the state tax is deductible, so the 21 percent of IRC 11(b) apply to what is left after it. s. 220.13(1)(a)1. adds it back for Florida: no circle.
+A full year, no group, no nonbusiness income. -/
+def Own.corporateFederal (income fraction : Int) : Int := FederalIncome.Own.corporate (income - FloridaCorporate.Own.corporateTax income fraction 0 0 0)
+def Own.corporateBoth (income fraction : Int) : Int := FloridaCorporate.Own.corporateTax income fraction 0 0 0 + Own.corporateFederal income fraction
 /-- IRC 1402(a)(12): net earnings are 92.35 percent of profit; (b)(2): nothing below $400. 1401(a): 12.4 percent, up to the base of $184,500 less wages; 1401(b)(1): 2.9 percent of
 all. 26 CFR 301.6313-1: fractions of a cent are kept until the end. Amounts here are in 1/10,000 cent. -/
 def Own.selfEmploymentTax (profit ssWages : Int) : Int :=

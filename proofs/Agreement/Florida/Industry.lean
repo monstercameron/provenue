@@ -7,8 +7,8 @@ open TaxKernel TaxKernel.Florida Spec
 /-! ## Pollutants and minerals -/
 
 /-- Tenths of a cent, ss. 206.9935, 376.75, rates in force: petroleum 2 + 5 + 80 cents a barrel (coastal, water quality, inland); pesticides, chlorine 2 + 5; ammonia 2 + 2; solvents 5.9 a gallon;
-lubricants 2.5; perchloroethylene 5.9 and $5. -/
-def Own.pollutants (hundredths product : Int) : Int := roundHalfUp (hundredths * line product [870, 70, 40, 59, 25, 5059]) 1000
+lubricants 2.5; perchloroethylene 5.9 and $5. s. 206.9941(2), (7): products exported from the first storage, or bunkered into ships, are exempt from the second and third tax, so 2 cents are left. -/
+def Own.pollutants (hundredths product : Int) : Int := roundHalfUp (hundredths * line product [870, 70, 40, 59, 25, 5059, 20]) 1000
 /-- s. 206.9935(2), in 1/100 cent. Higher rates: solvents 5.9 cents, lubricants 2.5, petroleum and pesticides 5, ammonia 2. (b)1. lower rates: 2.36, 1, 2, 2. Level 2: discontinued. -/
 def Own.waterQuality (hundredths product level : Int) : Int :=
   roundHalfUp (hundredths * if level = 0 then line product [590, 250, 500, 200] else if level = 1 then line product [236, 100, 200, 200] else 0) 10000

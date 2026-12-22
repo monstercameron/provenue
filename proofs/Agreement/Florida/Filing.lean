@@ -18,12 +18,14 @@ def Own.installment (estimate number firstExpected : Int) : Int :=
   let parts := line firstExpected [4, 3, 2, 1]
   if estimate ≤ 250000 ∨ number > parts then 0
   else roundHalfUp (estimate * number) parts - roundHalfUp (estimate * (number - 1)) parts
-/-- s. 220.34(2)(b)1.: the installment due "if the estimated tax were equal to 90 percent of the tax shown on the return", less what was paid by its date. -/
-def Own.underpayment (finalTax paid : Int) : Int := excess (roundHalfUp (90 * finalTax) (4 * 100)) paid
+/-- s. 220.34(2)(b)1.: the installment due "if the estimated tax were equal to 90 percent of the tax shown on the return", less what was paid by its date. s. 220.33(1) to (4): four, three or two
+equal installments or one, by the month in which the tax could first be expected to be more than $2,500. -/
+def Own.underpayment (finalTax paid firstExpected : Int) : Int := excess (roundHalfUp (90 * finalTax) (line firstExpected [4, 3, 2, 1] * 100)) paid
 /-- s. 220.34(2)(a): a penalty "at the rate of 12 percent per year"; days of a 365-day year, Rule 12-3.0015(3)(a). -/
 def Own.estimatePenalty (underpayment days : Int) : Int := roundHalfUp (12 * (underpayment * days)) (365 * 100)
-/-- s. 220.34(2)(a): "interest at the rate of 12 percent per year" on the same amount for the same time. -/
-def Own.estimateInterest (underpayment days : Int) : Int := roundHalfUp (12 * (underpayment * days)) (365 * 100)
+/-- s. 220.34(2)(a): "interest at the rate of 12 percent per year" on the same amount for the same time. Form F-2220, line 13: "the appropriate interest rate", a "floating rate"; TIP 26ADM-06:
+12 percent in 2025, 11 percent from January 2026 to June 2027. -/
+def Own.estimateInterest (underpayment days basis : Int) : Int := roundHalfUp (line basis [12, 12, 11, 11, 11] * (underpayment * days)) (365 * 100)
 /-- s. 220.801(1): 10 percent for the first month and "an additional 10 percent for each additional month or fraction thereof ... not exceeding 50 percent". -/
 def Own.corporateLateTax (tax months : Int) : Int := roundHalfUp (tax * upTo (10 * months) 50) 100
 /-- s. 220.801(2): if no tax is due, "$50 for each month or portion thereof ... not to exceed $300". -/
@@ -41,11 +43,13 @@ def Own.grossLate (tax days : Int) : Int := if days = 0 then 0 else atLeast (rou
 
 /-- s. 192.001(6), (10): a millage is a rate for each $1,000 of taxable value. Millage in 1/10,000. -/
 def Own.levy (taxableValue millage : Int) : Int := roundHalfUp (taxableValue * millage) (1000 * 10000)
-/-- ss. 193.1554(3), 193.1555(3): a yearly change "may not exceed 10 percent of the assessed value ... for the prior year"; art. VII, s. 4, as amended, from January 1, 2027: 5 percent. -/
-def Own.nonHomestead (justValue priorAssessed roll : Int) : Int :=
-  upTo justValue (priorAssessed + roundHalfUp (priorAssessed * if roll = 0 then 10 else 5) 100)
-/-- s. 196.183(1): the levy on the assessed value over $25,000. -/
-def Own.tangibleTax (assessed millage : Int) : Int := Own.levy (excess assessed 2500000) millage
+/-- ss. 193.1554(3), 193.1555(3): a yearly change "may not exceed 10 percent of the assessed value ... for the prior year"; art. VII, s. 4, as amended, from January 1, 2027: 5 percent. (4): lowered to just value if above it. (5): "at just value" in the year after a change of ownership or, s. 193.1555(5)(a), an improvement that adds
+at least 25 percent. (6)(a), (7): additions, improvements and the gain from splitting or joining parcels count at just value, on top of the limit. -/
+def Own.nonHomestead (justValue priorAssessed roll added reset : Int) : Int :=
+  if Yes reset then justValue
+  else upTo justValue (priorAssessed + roundHalfUp (priorAssessed * if roll = 0 then 10 else 5) 100 + added)
+/-- s. 196.183(1): the levy on the assessed value over $25,000. (5): the exemption "does not apply in any year a taxpayer fails to timely file a return that is not waived". -/
+def Own.tangibleTax (assessed millage filedOrWaived : Int) : Int := Own.levy (if Yes filedOrWaived then excess assessed 2500000 else assessed) millage
 /-- s. 193.072(1)(a): "25 percent of the total tax levied". -/
 def Own.noReturn (tax : Int) : Int := roundHalfUp tax 4
 /-- s. 193.072(1)(b): 5 percent for each month or portion of it, "not to exceed 25 percent of the total tax". -/
@@ -53,17 +57,19 @@ def Own.tangibleLate (tax months : Int) : Int := roundHalfUp (tax * upTo (5 * mo
 /-- s. 193.072(1)(c): "15 percent of the tax attributable to the omitted property". -/
 def Own.omitted (tax : Int) : Int := roundHalfUp (15 * tax) 100
 /-- s. 197.162(1): 4 percent "in the month of November or at any time within 30 days after the sending of the original tax notice", then December 3, January 2, February 1, March 0. Days are counted
-from November 1. The day of sending is the first of the thirty: Rule 12D-13.002(4)(c) lets the discount for a notice of November 6 run through December 5. Result in 1/1000 percent. -/
-def Own.discountRate (noticeDay payDay : Int) : Int :=
-  if payDay ≤ 30 ∨ payDay < noticeDay + 30 then 4000
-  else if payDay ≤ 30 + 31 then 3000
-  else if payDay ≤ 30 + 31 + 31 then 2000
-  else if payDay ≤ 30 + 31 + 31 + 28 then 1000 else 0
-def Own.discounted (tax noticeDay payDay : Int) : Int := tax - percentOf tax (Own.discountRate noticeDay payDay)
+from November 1. The day of sending is the first of the thirty: Rule 12D-13.002(4)(c) lets the discount for a notice of November 6 run through December 5. (4): a period that ends on a Saturday, Sunday or holiday "extends to the next working day": a payment then counts as made on the last day of
+the period, `daysClosed` days before. Result in 1/1000 percent. -/
+def Own.discountRate (noticeDay payDay daysClosed : Int) : Int :=
+  let day := payDay - daysClosed
+  if day ≤ 30 ∨ day < noticeDay + 30 then 4000
+  else if day ≤ 30 + 31 then 3000
+  else if day ≤ 30 + 31 + 31 then 2000
+  else if day ≤ 30 + 31 + 31 + 28 then 1000 else 0
+def Own.discounted (tax noticeDay payDay daysClosed : Int) : Int := tax - percentOf tax (Own.discountRate noticeDay payDay daysClosed)
 /-- s. 197.222(1): (a), (b) one quarter of the estimated tax, last year's, less 6 and 4.5 percent; (c), (d) one quarter "plus one-half of any adjustment" to the actual tax, less 3 percent and
-less nothing. Not below zero. -/
-def Own.installmentPlan (priorTax actualTax number : Int) : Int :=
-  if number = 1 then roundHalfUp (priorTax * 940) (4 * 1000)
+less nothing. Not below zero. (2): after a missed payment the next one also includes "any installment amount due but unpaid", "without allowance for any discount". -/
+def Own.installmentPlan (priorTax actualTax number arrears : Int) : Int :=
+  arrears + if number = 1 then roundHalfUp (priorTax * 940) (4 * 1000)
   else if number = 2 then roundHalfUp (priorTax * 955) (4 * 1000)
   else
     let quarterPlusHalf := excess (priorTax + 2 * (actualTax - priorTax)) 0       -- times four
@@ -73,7 +79,8 @@ def Own.delinquency (tax months kind : Int) : Int :=
   let interest := roundHalfUp (18 * (tax * months)) (12 * 100)
   if months = 0 then 0 else if kind = 0 then atLeast interest (roundHalfUp (3 * tax) 100) else interest
 /-- Annual report: s. 605.0213(5) limited liability company $50, s. 607.0122(17) corporation $61.25, s. 620.1109(7) limited partnership $411.25, each and the supplemental fee of $88.75
-(s. 607.193(1)) and after May 1 a late charge of $400 ((2)(b)); s. 617.0122(17) nonprofit corporation $61.25 only. -/
+(s. 607.193(1)) and after May 1 a late charge of $400 ((2)(b)); s. 617.0122(17) nonprofit corporation $61.25 only. ss. 605.0213, 607.0122,
+620.1109: a mailed check "shall be deemed to have been received ... as of the postmark date", so an answer of 2 (late, but postmarked in time) costs nothing more. -/
 def Own.annualReport (entity late : Int) : Int :=
   line entity [5000, 6125, 41125, 6125] + if entity = 3 then 0 else 8875 + if Yes late then 40000 else 0
 
@@ -88,9 +95,11 @@ theorem interest_fixed : Fixes interest Own.interest := by
 theorem collectionFee_fixed : Fixes collectionFee.rule Own.collectionFee := by inputs x; law [Own.collectionFee]
 theorem installment_fixed : Fixes installment Own.installment := by
   inputs e n f; each_choice f <;> each_choice n <;> law [Own.installment]
-theorem underpayment_fixed : Fixes underpayment Own.underpayment := by inputs x p; law [Own.underpayment]
+theorem underpayment_fixed : Fixes underpayment Own.underpayment := by
+  inputs x p f; each_choice f <;> law [Own.underpayment]
 theorem estimatePenalty_fixed : Fixes estimatePenalty Own.estimatePenalty := by inputs x d; fraction [Own.estimatePenalty]
-theorem estimateInterest_fixed : Fixes estimateInterest Own.estimateInterest := by inputs x d; fraction [Own.estimateInterest]
+theorem estimateInterest_fixed : Fixes estimateInterest Own.estimateInterest := by
+  inputs x d b; each_choice b <;> fraction [Own.estimateInterest]
 theorem late_eq (t p q : Int) (h : p = 1000 * q) : roundHalfUp (t * p) 100000 = roundHalfUp (t * q) 100 :=
   round_scale (by decide) (by decide) (by subst h; grind)
 theorem corpLateTax_fixed : Fixes corpLateTax.rule Own.corporateLateTax := by inputs t m; plain [Own.corporateLateTax]; exact late_eq t _ _ (by omega)
@@ -112,15 +121,17 @@ theorem grossLate_fixed : Fixes grossLate.rule Own.grossLate := by
   split <;> omega
 
 theorem levy_fixed : Fixes levy Own.levy := by inputs v m; rounding; rfl
-theorem nonHomestead_fixed : Fixes nonHomestead Own.nonHomestead := by inputs j p r; each_choice r <;> law [Own.nonHomestead]
-theorem tppTax_fixed : Fixes tppTax Own.tangibleTax := by inputs a m; plain [Own.tangibleTax, Own.levy]; rfl
+theorem nonHomestead_fixed : Fixes nonHomestead Own.nonHomestead := by
+  inputs j p r a s; each_choice r <;> each_choice s <;> law [Own.nonHomestead]
+theorem tppTax_fixed : Fixes tppTax Own.tangibleTax := by
+  inputs a m e; each_choice e <;> plain [Own.tangibleTax, Own.levy] <;> rfl
 theorem tppNoReturn_fixed : Fixes tppNoReturn.rule Own.noReturn := by inputs t; law [Own.noReturn]
 theorem tppLate_fixed : Fixes tppLate.rule Own.tangibleLate := by inputs t m; plain [Own.tangibleLate]; exact late_eq t _ _ (by omega)
 theorem tppOmitted_fixed : Fixes tppOmitted.rule Own.omitted := by inputs t; law [Own.omitted]
-theorem discountRate_fixed : Fixes discountRate Own.discountRate := by inputs n p; law [Own.discountRate]
+theorem discountRate_fixed : Fixes discountRate Own.discountRate := by inputs n p c; law [Own.discountRate]
 theorem discounted_fixed : Fixes discounted Own.discounted := by
-  inputs t n p keeping discountRate; known discountRate_fixed; rounding; rfl
-theorem plan_fixed : Fixes plan Own.installmentPlan := by inputs a b n; each_choice n <;> law [Own.installmentPlan]
+  inputs t n p c keeping discountRate; known discountRate_fixed; rounding; rfl
+theorem plan_fixed : Fixes plan Own.installmentPlan := by inputs a b n r; each_choice n <;> law [Own.installmentPlan]
 theorem delinquency_fixed : Fixes delinquency Own.delinquency := by
   inputs t m k
   plain [Own.delinquency]
