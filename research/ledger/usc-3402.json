@@ -1,0 +1,2324 @@
+{
+  "section": "IRC 3402",
+  "source": "federal/usc/sections/s3402.txt",
+  "first": 1,
+  "last": 227,
+  "rules": [
+    "FederalIncomeTaxWithheld",
+    "FederalIncomeTaxWithheldWholeDollars",
+    "FederalIncomeTaxWithheldOldForm",
+    "SupplementalWageWithheld",
+    "PaycheckTaxesWithheld",
+    "NetPay",
+    "GamblingWinningsWithheld",
+    "YearIncomeTaxWithheld"
+  ],
+  "entries": [
+    {
+      "lines": [
+        1,
+        6
+      ],
+      "what": "Employer uses prescribed tables or procedures for wages each period",
+      "fate": "formula",
+      "where": "FederalIncomeTaxWithheld",
+      "note": "Automated percentage method. Old-form and whole-dollar variants use separate rounding or allowance treatment. Combined rules call the modern component."
+    },
+    {
+      "lines": [
+        7,
+        8
+      ],
+      "what": "Prorate allowance against wages",
+      "fate": "formula",
+      "where": "FederalIncomeTaxWithheldOldForm",
+      "note": "Subtract annual allowance value after annualizing pay. Modern forms use adjustments and credits."
+    },
+    {
+      "lines": [
+        9,
+        10
+      ],
+      "what": "Miscellaneous period counts all days",
+      "fate": "condition",
+      "where": "FederalIncomeTaxWithheld",
+      "note": "The employee is paid at regular intervals"
+    },
+    {
+      "lines": [
+        11,
+        11
+      ],
+      "what": "No stated period counts elapsed days from latest anchor",
+      "fate": "condition",
+      "where": "FederalIncomeTaxWithheld",
+      "note": "The employee is paid at regular intervals"
+    },
+    {
+      "lines": [
+        12,
+        12
+      ],
+      "what": "Weekly aggregation for shorter payments",
+      "fate": "gap",
+      "where": "FederalIncomeTaxWithheld",
+      "note": "A signed sole-employer statement changes the period used even for regular daily pay.",
+      "case": {
+        "facts": "US citizen on regular daily payroll, valid 2026 single W-4 with no adjustments. One $200 daily check for the only day worked that week, no pretax items, tips or other employer. Employee signs the required sole-employer statement under penalties of perjury. Employer uses weekly treatment. $200 annualized weekly is below the zero-tax ceiling.",
+        "rule": "FederalIncomeTaxWithheld",
+        "args": [
+          20000,
+          260,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gives": "$15.62",
+        "law": "$0.00",
+        "quote": "aggregate of the wages paid"
+      }
+    },
+    {
+      "lines": [
+        13,
+        13
+      ],
+      "what": "Optional wage rounding",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.wages",
+      "note": "Supply consistently rounded wages if elected. The whole-dollar variant rounds tax separately."
+    },
+    {
+      "lines": [
+        14,
+        15
+      ],
+      "what": "Employer may elect wage brackets instead",
+      "fate": "gap",
+      "where": "YearIncomeTaxWithheld",
+      "note": "Annual rule does not specify a method or ask for the election. The automated percentage method itself is a permitted alternative.",
+      "case": {
+        "facts": "Twelve equal monthly payments in 2026. Single, modern W-4, no adjustments. The employer elected the manual wage bracket method. Each $2,000 payment falls in the $1,975 to under $2,005 bracket for $65 withholding in Publication 15-T, page 23.",
+        "rule": "YearIncomeTaxWithheld",
+        "args": [
+          2400000,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gives": "$789.96",
+        "law": "$780.00",
+        "quote": "At the election of the employer"
+      }
+    },
+    {
+      "lines": [
+        16,
+        16
+      ],
+      "what": "Bracket tables for payments outside payroll periods",
+      "fate": "condition",
+      "where": "FederalIncomeTaxWithheld",
+      "note": "The employee is paid at regular intervals"
+    },
+    {
+      "lines": [
+        17,
+        17
+      ],
+      "what": "Elapsed-day brackets for undated work",
+      "fate": "condition",
+      "where": "FederalIncomeTaxWithheld",
+      "note": "The employee is paid at regular intervals"
+    },
+    {
+      "lines": [
+        18,
+        18
+      ],
+      "what": "Short periods may be grouped by week",
+      "fate": "unclear",
+      "where": "",
+      "note": "Need weekly election and aggregated wages to apply the bracket alternative. The kernel has no manual table selector."
+    },
+    {
+      "lines": [
+        19,
+        19
+      ],
+      "what": "Above last bracket optional wage rounding",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.wages",
+      "note": "Use percentage tables above the bracket range and enter wages after any consistent rounding."
+    },
+    {
+      "lines": [
+        20,
+        20
+      ],
+      "what": "Annual basis of prescribed bracket tables",
+      "fate": "no effect",
+      "where": "",
+      "note": "The annual derivation directs table construction and creates no second adjustment once the elected table is used."
+    },
+    {
+      "lines": [
+        21,
+        22
+      ],
+      "what": "Recipient’s tax payment bars duplicate recovery but penalties survive",
+      "fate": "no effect",
+      "where": "",
+      "note": "Recovery after failure does not change the deduction originally due."
+    },
+    {
+      "lines": [
+        23,
+        24
+      ],
+      "what": "Covered services for at least half of a period up to 31 days cover the whole period",
+      "fate": "gap",
+      "where": "YearIncomeTaxWithheld",
+      "note": "The annual function asks for pay and has no mixed-service test.",
+      "case": {
+        "facts": "Twelve equal monthly payments in 2026. Single, modern W-4, no adjustments. One sole proprietor pays one employee $2,000 per month for four equal days per week of domestic work in the proprietor’s private home and one in the store. All periods are at most 31 days. No voluntary agreement. Domestic service under 3401(a)(3) predominates.",
+        "rule": "YearIncomeTaxWithheld",
+        "args": [
+          2400000,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gives": "$789.96",
+        "law": "$0.00",
+        "quote": "none of the remuneration"
+      }
+    },
+    {
+      "lines": [
+        25,
+        28
+      ],
+      "what": "Allowance considers dependent status",
+      "fate": "condition",
+      "where": "FederalIncomeTaxWithheld",
+      "note": "The Form W-4 answers are the ones in force"
+    },
+    {
+      "lines": [
+        29,
+        29
+      ],
+      "what": "Spousal allowance cannot duplicate spouse’s certificate",
+      "fate": "condition",
+      "where": "FederalIncomeTaxWithheld",
+      "note": "The Form W-4 answers are the ones in force"
+    },
+    {
+      "lines": [
+        30,
+        30
+      ],
+      "what": "Expected child credit after reconciliation",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.credits",
+      "note": ""
+    },
+    {
+      "lines": [
+        31,
+        31
+      ],
+      "what": "Additional election not duplicated by spouse",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.deductions",
+      "note": "Use the operative certificate after coordination."
+    },
+    {
+      "lines": [
+        32,
+        32
+      ],
+      "what": "Standard deduction and working spouse adjustment",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.box",
+      "note": "Status and multiple-job selection determine which annual tables apply."
+    },
+    {
+      "lines": [
+        33,
+        33
+      ],
+      "what": "Multiple certificates",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.box",
+      "note": "Follow the employee’s chosen W-4 adjustment for multiple jobs."
+    },
+    {
+      "lines": [
+        34,
+        36
+      ],
+      "what": "Signed certificate at hiring within entitlement",
+      "fate": "condition",
+      "where": "FederalIncomeTaxWithheld",
+      "note": "The Form W-4 answers are the ones in force"
+    },
+    {
+      "lines": [
+        37,
+        38
+      ],
+      "what": "Replace excessive allowance within ten days, optional increase",
+      "fate": "condition",
+      "where": "FederalIncomeTaxWithheld",
+      "note": "The Form W-4 answers are the ones in force"
+    },
+    {
+      "lines": [
+        39,
+        40
+      ],
+      "what": "Next-year status changes",
+      "fate": "condition",
+      "where": "FederalIncomeTaxWithheld",
+      "note": "The Form W-4 answers are the ones in force"
+    },
+    {
+      "lines": [
+        41,
+        43
+      ],
+      "what": "First certificate effective for first ending period or payment on or after receipt",
+      "fate": "condition",
+      "where": "FederalIncomeTaxWithheld",
+      "note": "The Form W-4 answers are the ones in force"
+    },
+    {
+      "lines": [
+        44,
+        46
+      ],
+      "what": "Replacement effective with first ending period or payment on or after day 30",
+      "fate": "condition",
+      "where": "FederalIncomeTaxWithheld",
+      "note": "The Form W-4 answers are the ones in force"
+    },
+    {
+      "lines": [
+        47,
+        48
+      ],
+      "what": "Employer can accelerate replacement",
+      "fate": "condition",
+      "where": "FederalIncomeTaxWithheld",
+      "note": "The Form W-4 answers are the ones in force"
+    },
+    {
+      "lines": [
+        49,
+        50
+      ],
+      "what": "Do not accelerate next-year certificate",
+      "fate": "condition",
+      "where": "FederalIncomeTaxWithheld",
+      "note": "The Form W-4 answers are the ones in force"
+    },
+    {
+      "lines": [
+        51,
+        52
+      ],
+      "what": "Existing certificate continues to replacement",
+      "fate": "condition",
+      "where": "FederalIncomeTaxWithheldOldForm",
+      "note": "The employee was first paid before 2020"
+    },
+    {
+      "lines": [
+        53,
+        54
+      ],
+      "what": "Required form and contents",
+      "fate": "condition",
+      "where": "FederalIncomeTaxWithheld",
+      "note": "The Form W-4 answers are the ones in force"
+    },
+    {
+      "lines": [
+        55,
+        57
+      ],
+      "what": "Nonresident allowance restriction",
+      "fate": "gap",
+      "where": "YearIncomeTaxWithheld",
+      "note": "The paycheck condition calls for adjusted wages. The annual rule only asks for pay and lacks that condition.",
+      "case": {
+        "facts": "Twelve equal monthly payments in 2026. Single, modern W-4, no adjustments. A nonresident alien temporarily working in the US has $1,000 per month in taxable cash salary, no treaty relief, no student or apprentice exception and a 2026 W-4. Publication 15-T Table 2 adds $1,341.70 monthly for calculation only. Worksheet 1A gives $100 per month.",
+        "rule": "YearIncomeTaxWithheld",
+        "args": [
+          1200000,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gives": "$0.00",
+        "law": "$1,200.00",
+        "quote": "nonresident alien individual"
+      }
+    },
+    {
+      "lines": [
+        58,
+        59
+      ],
+      "what": "No duplicate allowance across employers",
+      "fate": "condition",
+      "where": "FederalIncomeTaxWithheld",
+      "note": "The Form W-4 answers are the ones in force"
+    },
+    {
+      "lines": [
+        60,
+        62
+      ],
+      "what": "Overlapping periods",
+      "fate": "other",
+      "where": "SupplementalWageWithheld",
+      "note": "Only separately eligible flat supplemental amounts. Otherwise use the aggregate procedure in the regulation."
+    },
+    {
+      "lines": [
+        63,
+        63
+      ],
+      "what": "Unperiodized payment before regular period closes",
+      "fate": "other",
+      "where": "SupplementalWageWithheld",
+      "note": "Test separate payment and prior withholding before using the optional rate."
+    },
+    {
+      "lines": [
+        64,
+        64
+      ],
+      "what": "Period spanning calendar years",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.periods",
+      "note": "Use the ordinary payroll frequency and payment date. See regulation for exceptionally long periods."
+    },
+    {
+      "lines": [
+        65,
+        66
+      ],
+      "what": "Common agent pays multiple employers’ wages",
+      "fate": "gap",
+      "where": "FederalIncomeTaxWithheld",
+      "note": "The regulation aggregates and prorates even when the agent issues separate checks.",
+      "case": {
+        "facts": "US citizen, monthly 2026 payroll for one regular period, valid current single W-4 with no adjustments except as stated. No pretax deductions or small tips. The same paying agent controls separate simultaneous $1,000.05 checks for two employers for this worker. On $2,000.10 aggregate, Worksheet 1A gives $65.84. Each employer bears half.",
+        "rule": "FederalIncomeTaxWithheld",
+        "args": [
+          100005,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gives": "$0.00",
+        "law": "$32.92",
+        "quote": "through an agent"
+      }
+    },
+    {
+      "lines": [
+        67,
+        73
+      ],
+      "what": "Estimated average quarterly wages with later reconciliation",
+      "fate": "gap",
+      "where": "FederalIncomeTaxWithheld",
+      "note": "Regular pay can vary within a quarter. No election or estimate input.",
+      "case": {
+        "facts": "US citizen, monthly 2026 payroll for one regular period, valid current single W-4 with no adjustments except as stated. No pretax deductions or small tips. January hourly earnings $2,000. Employer elects the authorized quarterly average method with reasonable $1,000 monthly estimate based on $500 expected for each later month. Withhold on $1,000 this month, reconcile later.",
+        "rule": "FederalIncomeTaxWithheld",
+        "args": [
+          200000,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gives": "$65.83",
+        "law": "$0.00",
+        "quote": "appropriate average"
+      }
+    },
+    {
+      "lines": [
+        74,
+        78
+      ],
+      "what": "Annualize, compute annual tax and divide by frequency",
+      "fate": "formula",
+      "where": "FederalIncomeTaxWithheld",
+      "note": ""
+    },
+    {
+      "lines": [
+        79,
+        85
+      ],
+      "what": "Requested cumulative average less tax already withheld",
+      "fate": "gap",
+      "where": "FederalIncomeTaxWithheld",
+      "note": "The employee’s written request and prior payroll history are absent.",
+      "case": {
+        "facts": "US citizen, monthly 2026 payroll for one regular period, valid current single W-4 with no adjustments except as stated. No pretax deductions or small tips. January wages $500, no withholding. Employer accepts written cumulative request effective for February’s $2,000. Two monthly periods averaging $1,250 yield no tax.",
+        "rule": "FederalIncomeTaxWithheld",
+        "args": [
+          200000,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gives": "$65.83",
+        "law": "$0.00",
+        "quote": "his cumulative wages"
+      }
+    },
+    {
+      "lines": [
+        86,
+        87
+      ],
+      "what": "Other substantially equivalent methods",
+      "fate": "unclear",
+      "where": "",
+      "note": "Need the selected method and its deviation from prescribed withholding to establish authorization."
+    },
+    {
+      "lines": [
+        88,
+        90
+      ],
+      "what": "Requested increase",
+      "fate": "gap",
+      "where": "FederalIncomeTaxWithheld",
+      "note": "The regulation limits additional withholding to money left after mandatory deductions.",
+      "case": {
+        "facts": "US citizen, monthly 2026 payroll for one regular period, valid current single W-4 with no adjustments except as stated. No pretax deductions or small tips. First check $100 cash in Florida, fully covered ordinary employment. Effective Step 4(c) requests $200. After $6.20 Social Security and $1.45 Medicare, no other mandatory deductions, only $92.35 remains.",
+        "rule": "FederalIncomeTaxWithheld",
+        "args": [
+          10000,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          20000,
+          0
+        ],
+        "gives": "$200.00",
+        "law": "$92.35",
+        "quote": "employee requests such changes"
+      }
+    },
+    {
+      "lines": [
+        91,
+        92
+      ],
+      "what": "Increase treated as required withholding",
+      "fate": "formula",
+      "where": "PaycheckTaxesWithheld",
+      "note": "Adds the requested amount through its income tax component, subject to the missing limit above."
+    },
+    {
+      "lines": [
+        93,
+        94
+      ],
+      "what": "Retail cash commission seller’s exceptional noncash pay",
+      "fate": "gap",
+      "where": "YearIncomeTaxWithheld",
+      "note": "The annual rule has no employer election or noncash breakdown.",
+      "case": {
+        "facts": "Twelve equal monthly payments in 2026. Single, modern W-4, no adjustments. A retail employee normally paid solely by cash commissions from end-consumer merchandise sales earns $2,000 each month. The same employer has a regular monthly commission period. One month consists of $1,000 cash and an exceptional $1,000 in goods for retail selling. All reporting completed, employer elects disregard, uses monthly aggregate percentage withholding. Eleven payments at $65.83 and one at zero.",
+        "rule": "YearIncomeTaxWithheld",
+        "args": [
+          2400000,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gives": "$789.96",
+        "law": "$724.13",
+        "quote": "solely by way of cash commission"
+      }
+    },
+    {
+      "lines": [
+        95,
+        96
+      ],
+      "what": "Only reported tips collectible by year end from non-tip funds after payroll taxes, with optional early collection",
+      "fate": "gap",
+      "where": "FederalIncomeTaxWithheld",
+      "note": "The standalone income tax function does not ask about funds. The combined rule expressly requires sufficient other pay.",
+      "case": {
+        "facts": "US citizen, monthly 2026 payroll for one regular period, valid current single W-4 with no adjustments except as stated. No pretax deductions or small tips. Final December payroll includes $100 covered cash earnings and $1,900 timely reported customer tips treated as regular wages by election. No other funds or later wages. Employee Social Security and Medicare alone require $153, exhausting the cash.",
+        "rule": "FederalIncomeTaxWithheld",
+        "args": [
+          200000,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gives": "$65.83",
+        "law": "$0.00",
+        "quote": "minus any tax required by section 3102(a)"
+      }
+    },
+    {
+      "lines": [
+        97,
+        99
+      ],
+      "what": "Default single absent operative marital claim",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.status",
+      "note": ""
+    },
+    {
+      "lines": [
+        100,
+        101
+      ],
+      "what": "Employee discloses qualifying status and changes",
+      "fate": "condition",
+      "where": "FederalIncomeTaxWithheld",
+      "note": "The Form W-4 answers are the ones in force"
+    },
+    {
+      "lines": [
+        102,
+        104
+      ],
+      "what": "Separation and nonresident spouse rules",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.status",
+      "note": "Use certificate after applying the resident election exception in the regulation."
+    },
+    {
+      "lines": [
+        105,
+        105
+      ],
+      "what": "Death-year and qualifying surviving spouse extensions",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.status",
+      "note": "Apply death-year rule or anticipated qualifying surviving spouse treatment under 2(a)."
+    },
+    {
+      "lines": [
+        106,
+        108
+      ],
+      "what": "Estimated itemized and qualified business deductions with personal and adjusted gross income exclusions",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.deductions",
+      "note": ""
+    },
+    {
+      "lines": [
+        109,
+        109
+      ],
+      "what": "Estimated credits",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.credits",
+      "note": ""
+    },
+    {
+      "lines": [
+        110,
+        110
+      ],
+      "what": "Additional deductions including age and blindness",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.deductions",
+      "note": ""
+    },
+    {
+      "lines": [
+        111,
+        114
+      ],
+      "what": "Effective certificate of zero prior and expected current liability",
+      "fate": "gap",
+      "where": "YearIncomeTaxWithheld",
+      "note": "Modern paycheck rules ask. Old-form rule excludes the claim. Annual code always passes zero for exempt.",
+      "case": {
+        "facts": "Twelve equal monthly payments in 2026. Single, modern W-4, no numeric adjustments. Salary $2,000 monthly. An effective exemption certificate covers every payment. No prior tax and sufficient nonrefundable credits to expect no current liability. No mandatory supplemental withholding.",
+        "rule": "YearIncomeTaxWithheld",
+        "args": [
+          2400000,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gives": "$789.96",
+        "law": "$0.00",
+        "quote": "incurred no liability"
+      }
+    },
+    {
+      "lines": [
+        115,
+        115
+      ],
+      "what": "Coordinate exemption with certificate rules",
+      "fate": "condition",
+      "where": "FederalIncomeTaxWithheld",
+      "note": "The Form W-4 answers are the ones in force"
+    },
+    {
+      "lines": [
+        116,
+        119
+      ],
+      "what": "Supplemental unemployment compensation deemed wages",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.wages",
+      "note": "Include eligible payments, subject to the applicable method."
+    },
+    {
+      "lines": [
+        120,
+        120
+      ],
+      "what": "Annuity with operative request",
+      "fate": "unclear",
+      "where": "",
+      "note": "Need to distinguish non-designated payments and determine the applicable request. No annuity request input in these wage rules."
+    },
+    {
+      "lines": [
+        121,
+        122
+      ],
+      "what": "Otherwise nonwage sick pay on request",
+      "fate": "unclear",
+      "where": "",
+      "note": "Need the payor and W-4S election to determine whether this separate stream enters withholding."
+    },
+    {
+      "lines": [
+        123,
+        125
+      ],
+      "what": "Taxable plan payment for involuntary separation after workforce reduction or closure",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.wages",
+      "note": "Limit deemed pay to taxable plan benefits meeting the separation test."
+    },
+    {
+      "lines": [
+        126,
+        127
+      ],
+      "what": "Annuity includes pensions",
+      "fate": "unclear",
+      "where": "",
+      "note": "Need plan and distribution type to decide whether 3405 supersedes the request."
+    },
+    {
+      "lines": [
+        128,
+        131
+      ],
+      "what": "Employer plan for temporary sickness or injury absence",
+      "fate": "unclear",
+      "where": "",
+      "note": "Need plan, payor and absence facts to distinguish requested withholding from ordinary payroll."
+    },
+    {
+      "lines": [
+        132,
+        133
+      ],
+      "what": "Requested minimum and proportional partial payments",
+      "fate": "unclear",
+      "where": "",
+      "note": "The W-4 extra field is not a sick pay or annuity request. Need the full payment and applicable request."
+    },
+    {
+      "lines": [
+        134,
+        137
+      ],
+      "what": "Written request with identifier and specified amount",
+      "fate": "unclear",
+      "where": "",
+      "note": "Need the separate payee request to establish the elected amount."
+    },
+    {
+      "lines": [
+        138,
+        140
+      ],
+      "what": "Sick pay more than seven days after request",
+      "fate": "unclear",
+      "where": "",
+      "note": "Need request receipt and payment dates to establish effectiveness."
+    },
+    {
+      "lines": [
+        141,
+        141
+      ],
+      "what": "Annuity request regulatory start",
+      "fate": "unclear",
+      "where": "",
+      "note": "Need request date and previous request status under the annuity regulation."
+    },
+    {
+      "lines": [
+        142,
+        142
+      ],
+      "what": "Written change, revocation and accelerated start",
+      "fate": "unclear",
+      "where": "",
+      "note": "Need the latest notice and any earlier date adopted by the payor."
+    },
+    {
+      "lines": [
+        143,
+        146
+      ],
+      "what": "Collective bargaining provision substitutes agreed sick pay deduction subject to exemption",
+      "fate": "unclear",
+      "where": "",
+      "note": "Need agreement terms selecting this paragraph and setting the amount."
+    },
+    {
+      "lines": [
+        147,
+        147
+      ],
+      "what": "Identification and supporting information required",
+      "fate": "unclear",
+      "where": "",
+      "note": "Need confirmation the payor received the information before applying the collective agreement."
+    },
+    {
+      "lines": [
+        148,
+        149
+      ],
+      "what": "Designated distributions diverted to 3405",
+      "fate": "other",
+      "where": "PensionDistributionWithheld",
+      "note": "Covers nonperiodic payments and eligible rollovers. Periodic distributions require a separate determination."
+    },
+    {
+      "lines": [
+        150,
+        153
+      ],
+      "what": "Specified federal payment treated as wages on request",
+      "fate": "unclear",
+      "where": "",
+      "note": "Need a federal payment category and operative voluntary request. Regular W-4 inputs do not establish either."
+    },
+    {
+      "lines": [
+        154,
+        155
+      ],
+      "what": "Chosen 7 percent, low bracket or authorized rate",
+      "fate": "unclear",
+      "where": "",
+      "note": "Need the elected percentage and any permitted alternative rate for this payment."
+    },
+    {
+      "lines": [
+        156,
+        158
+      ],
+      "what": "Social Security benefit",
+      "fate": "unclear",
+      "where": "",
+      "note": "Title II monthly benefits and specified railroad equivalents qualify. Need the voluntary percentage request effective at payment."
+    },
+    {
+      "lines": [
+        159,
+        159
+      ],
+      "what": "Certain insurance proceeds",
+      "fate": "unclear",
+      "where": "",
+      "note": "The reference was renumbered to 451(f). Need qualifying crop disaster proceeds and an effective request."
+    },
+    {
+      "lines": [
+        160,
+        160
+      ],
+      "what": "Certain inclusions under 77(a)",
+      "fate": "unclear",
+      "where": "",
+      "note": "Need the election including Commodity Credit Corporation loans in income and the withholding request."
+    },
+    {
+      "lines": [
+        161,
+        161
+      ],
+      "what": "Other specified federal payments",
+      "fate": "unclear",
+      "where": "",
+      "note": "Need the Secretary’s designation for the payment in question."
+    },
+    {
+      "lines": [
+        162,
+        163
+      ],
+      "what": "Request procedure follows annuities",
+      "fate": "unclear",
+      "where": "",
+      "note": "Need date and validity of the specific request, separate from the wage certificate."
+    },
+    {
+      "lines": [
+        164,
+        165
+      ],
+      "what": "Voluntary ten percent withholding on unemployment compensation",
+      "fate": "unclear",
+      "where": "",
+      "note": "Federal or state unemployment compensation qualifies. Need an effective benefit withholding request, which the wage rules do not ask for."
+    },
+    {
+      "lines": [
+        166,
+        170
+      ],
+      "what": "Other authorized voluntary agreements effective only during agreed period",
+      "fate": "unclear",
+      "where": "",
+      "note": "Need applicable authorization and agreed dates before treating otherwise excluded pay as wages."
+    },
+    {
+      "lines": [
+        171,
+        173
+      ],
+      "what": "Withhold designated rate on qualifying gambling proceeds",
+      "fate": "formula",
+      "where": "GamblingWinningsWithheld",
+      "note": "Section 1 redirects to the fourth bracket."
+    },
+    {
+      "lines": [
+        174,
+        175
+      ],
+      "what": "Foreign withholding takes precedence",
+      "fate": "gap",
+      "where": "GamblingWinningsWithheld",
+      "note": "Condition refers to winners bearing 30 percent. Treaty relief to zero still displaces gambling withholding.",
+      "case": {
+        "facts": "A nonresident individual treaty resident of France wins $10,001 on a $1 US lottery ticket in 2026. Nonbusiness income, valid W-8BEN with tax number and full treaty eligibility. No slot, keno or bingo. The winner bears zero, so truthfully does not bear 30 percent. Regulation 31.3402(q)-1(c)(4) still applies the foreign withholding exception.",
+        "rule": "GamblingWinningsWithheld",
+        "args": [
+          1000100,
+          100,
+          0
+        ],
+        "gives": "$2,400.00",
+        "law": "$0.00",
+        "quote": "subject to tax under section 1441(a)"
+      }
+    },
+    {
+      "lines": [
+        176,
+        179
+      ],
+      "what": "Other wagers exceed $5,000 net and meet 300 times threshold",
+      "fate": "formula",
+      "where": "GamblingWinningsWithheld",
+      "note": ""
+    },
+    {
+      "lines": [
+        180,
+        181
+      ],
+      "what": "Authorized state lottery exceeds $5,000",
+      "fate": "input",
+      "where": "GamblingWinningsWithheld.kind",
+      "note": ""
+    },
+    {
+      "lines": [
+        182,
+        184
+      ],
+      "what": "Sweepstakes, pools and other lotteries exceed $5,000",
+      "fate": "input",
+      "where": "GamblingWinningsWithheld.kind",
+      "note": ""
+    },
+    {
+      "lines": [
+        185,
+        185
+      ],
+      "what": "Horse, dog and jai alai pools also need 300 times wager",
+      "fate": "gap",
+      "where": "GamblingWinningsWithheld",
+      "note": "The prompt combines identical bets only. A single ticket may include different bets in one pool.",
+      "case": {
+        "facts": "A US bettor has one horse race exacta-pool ticket with $1 on each of 25 different finishing orders in a large field. Only one wins $6,001. No identical bets, slot, keno, bingo or foreign withholding. Input follows the identical-bet prompt for the winning order. The ticket cost $25. Net $5,976 falls below 300 times $25.",
+        "rule": "GamblingWinningsWithheld",
+        "args": [
+          600100,
+          100,
+          1
+        ],
+        "gives": "$1,440.00",
+        "law": "$0.00",
+        "quote": "at least 300 times as large"
+      }
+    },
+    {
+      "lines": [
+        186,
+        188
+      ],
+      "what": "Subtract wager from amount received",
+      "fate": "formula",
+      "where": "GamblingWinningsWithheld",
+      "note": ""
+    },
+    {
+      "lines": [
+        189,
+        189
+      ],
+      "what": "Noncash proceeds at fair market value",
+      "fate": "input",
+      "where": "GamblingWinningsWithheld.winnings",
+      "note": ""
+    },
+    {
+      "lines": [
+        190,
+        191
+      ],
+      "what": "Slot, keno and bingo excluded",
+      "fate": "condition",
+      "where": "GamblingWinningsWithheld",
+      "note": "The winnings are not from a slot machine"
+    },
+    {
+      "lines": [
+        192,
+        193
+      ],
+      "what": "Statement identifying all recipients",
+      "fate": "no effect",
+      "where": "",
+      "note": "The statement reports interests and identification without changing regular withholding on a single qualifying wager."
+    },
+    {
+      "lines": [
+        194,
+        195
+      ],
+      "what": "Employer treatment for liability and administration",
+      "fate": "no effect",
+      "where": "",
+      "note": "This extends remittance and return duties without substituting ordinary payroll rates."
+    },
+    {
+      "lines": [
+        196,
+        198
+      ],
+      "what": "Tribal net gaming revenue distributions subject to annualized share",
+      "fate": "unclear",
+      "where": "",
+      "note": "No covered function describes member distributions. Need gaming classification, distribution schedule and method to select the special table."
+    },
+    {
+      "lines": [
+        199,
+        202
+      ],
+      "what": "Single basic deduction and exemption threshold",
+      "fate": "unclear",
+      "where": "",
+      "note": "Published threshold is available but no gaming distribution period or classification is asked for by these rules."
+    },
+    {
+      "lines": [
+        203,
+        206
+      ],
+      "what": "Annualized excess taxed through fourth bracket",
+      "fate": "unclear",
+      "where": "",
+      "note": "Need payment frequency and whether an alternate tribal procedure applies. These are distributions, not the bettor’s prize."
+    },
+    {
+      "lines": [
+        207,
+        208
+      ],
+      "what": "Gaming classes fixed by referenced act",
+      "fate": "unclear",
+      "where": "",
+      "note": "Missing enactment-date section 4 of the Indian Gaming Regulatory Act."
+    },
+    {
+      "lines": [
+        209,
+        210
+      ],
+      "what": "Annualize under regulations",
+      "fate": "unclear",
+      "where": "",
+      "note": "Need the number of gaming payments in the calendar year to apply the multiplier."
+    },
+    {
+      "lines": [
+        211,
+        212
+      ],
+      "what": "Tribe may elect alternative procedure",
+      "fate": "unclear",
+      "where": "",
+      "note": "Need the tribe’s chosen method and evidence of substantial equivalence."
+    },
+    {
+      "lines": [
+        213,
+        214
+      ],
+      "what": "Treat subject payments as wages for administration",
+      "fate": "no effect",
+      "where": "",
+      "note": "The wage characterization leaves the special distribution tax amount intact."
+    },
+    {
+      "lines": [
+        215,
+        217
+      ],
+      "what": "Election to omit highway vehicle fringe with notice and timely reporting",
+      "fate": "gap",
+      "where": "YearIncomeTaxWithheld",
+      "note": "The benefit remains taxable wages but the annual function lacks the election.",
+      "case": {
+        "facts": "Twelve equal monthly payments in 2026. Single, modern W-4, no adjustments. Monthly $1,000 cash plus $1,000 taxable personal use of employer highway vehicle. Employer timely gives the required written notice, elects no income withholding on the benefit and timely reports all amounts on W-2. Cash alone produces zero.",
+        "rule": "YearIncomeTaxWithheld",
+        "args": [
+          2400000,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gives": "$789.96",
+        "law": "$0.00",
+        "quote": "may elect not to deduct"
+      }
+    },
+    {
+      "lines": [
+        218,
+        219
+      ],
+      "what": "Retain wage reporting despite election",
+      "fate": "no effect",
+      "where": "",
+      "note": "Statement treatment preserves reporting without reinstating the waived withholding."
+    },
+    {
+      "lines": [
+        220,
+        223
+      ],
+      "what": "Benefit must be wages for employee use of highway vehicle",
+      "fate": "input",
+      "where": "NetPay.notCash",
+      "note": "Noncash value reduces spendable pay. The separate election at lines 215–217 affects withholding."
+    },
+    {
+      "lines": [
+        224,
+        226
+      ],
+      "what": "Qualified stock election forces at least the top rate",
+      "fate": "gap",
+      "where": "SupplementalWageWithheld",
+      "note": "The separately stated supplemental payment passes both conditions. Publication 15-B confirms 37 percent at inclusion.",
+      "case": {
+        "facts": "In 2026 a qualified employee who has never been an executive, major owner or excluded employee of an eligible private corporation has $10,000 of separately recorded nonregular wages from qualified restricted stock units under a timely valid 83(i) election. The employee revokes the election in 2026 before any other recognition event. Tax was withheld from regular pay this year. No exemption, earlier supplements, related companies or agents.",
+        "rule": "SupplementalWageWithheld",
+        "args": [
+          1000000,
+          0,
+          0,
+          0
+        ],
+        "gives": "$2,200.00",
+        "law": "$3,700.00",
+        "quote": "shall not be less than the maximum rate"
+      }
+    },
+    {
+      "lines": [
+        227,
+        227
+      ],
+      "what": "Collect like noncash fringe benefits",
+      "fate": "unclear",
+      "where": "",
+      "note": "The inclusion trigger is in 83(i)(1)(B). Need the employer’s actual noncash collection procedure and payment date."
+    }
+  ],
+  "outside": [
+    {
+      "cite": "IRC 3401(a)",
+      "source": "federal/usc/sections/s3401.txt",
+      "quote": "all remuneration (other than fees paid to a public official)",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.wages",
+      "note": "Use chapter 24 taxable pay including taxable noncash value."
+    },
+    {
+      "cite": "IRC 3401(a)(1)",
+      "source": "federal/usc/sections/s3401.txt",
+      "quote": "combat zone compensation",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.wages",
+      "note": "Remove qualifying combat compensation to the extent of the statutory exclusion."
+    },
+    {
+      "cite": "IRC 3401(a)(2)",
+      "source": "federal/usc/sections/s3401.txt",
+      "quote": "unless the remuneration paid for such labor is wages",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.wages",
+      "note": "Apply agricultural coverage under 3121."
+    },
+    {
+      "cite": "IRC 3121(g), (a)(8)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "the employer’s expenditures for agricultural labor",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.wages",
+      "note": "Check farm services, cash thresholds and harvest worker exception."
+    },
+    {
+      "cite": "IRC 3401(a)(3)",
+      "source": "federal/usc/sections/s3401.txt",
+      "quote": "for domestic service in a private home",
+      "fate": "gap",
+      "where": "YearIncomeTaxWithheld",
+      "note": "The yearly rule does not ask about service type.",
+      "case": {
+        "facts": "Twelve equal monthly payments in 2026. Single, modern W-4, no adjustments. An unrelated household employee receives $2,000 per month solely for domestic work in a private home, without voluntary withholding.",
+        "rule": "YearIncomeTaxWithheld",
+        "args": [
+          2400000,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gives": "$789.96",
+        "law": "$0.00",
+        "quote": "for domestic service in a private home"
+      }
+    },
+    {
+      "cite": "IRC 3401(a)(4), (11)",
+      "source": "federal/usc/sections/s3401.txt",
+      "quote": "on each of some 24 days",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.wages",
+      "note": "For nonbusiness services test cash amount and regular service this or previous quarter."
+    },
+    {
+      "cite": "IRC 3401(a)(5)",
+      "source": "federal/usc/sections/s3401.txt",
+      "quote": "for a foreign government or an international organization",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.wages",
+      "note": "Remove qualifying citizen or resident service."
+    },
+    {
+      "cite": "IRC 3401(a)(6)",
+      "source": "federal/usc/sections/s3401.txt",
+      "quote": "as may be designated by regulations",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.wages",
+      "note": "Determine taxable service before the separate nonresident adjustment."
+    },
+    {
+      "cite": "IRC 3401(a)(8)",
+      "source": "federal/usc/sections/s3401.txt",
+      "quote": "excluded from gross income under section 911",
+      "fate": "unclear",
+      "where": "",
+      "note": "Check reasonable expectation of foreign exclusion, foreign withholding obligations and territorial rules. Need applicable overseas law for a particular payroll."
+    },
+    {
+      "cite": "IRC 3401(a)(9)",
+      "source": "federal/usc/sections/s3401.txt",
+      "quote": "in the exercise of his ministry",
+      "fate": "gap",
+      "where": "YearIncomeTaxWithheld",
+      "note": "The annual rule does not ask about ministerial duties.",
+      "case": {
+        "facts": "Twelve equal monthly payments in 2026. Single, modern W-4, no adjustments. An ordained minister earns $2,000 per month solely for ministerial duties. No voluntary agreement.",
+        "rule": "YearIncomeTaxWithheld",
+        "args": [
+          2400000,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gives": "$789.96",
+        "law": "$0.00",
+        "quote": "in the exercise of his ministry"
+      }
+    },
+    {
+      "cite": "IRC 3401(a)(10)",
+      "source": "federal/usc/sections/s3401.txt",
+      "quote": "newspapers or shopping news",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.wages",
+      "note": "Check age and final delivery or retained retail margin."
+    },
+    {
+      "cite": "IRC 3401(a)(12)",
+      "source": "federal/usc/sections/s3401.txt",
+      "quote": "from or to a trust described in section 401(a)",
+      "fate": "condition",
+      "where": "FederalIncomeTaxWithheld",
+      "note": "None of the wages entered are retirement contributions"
+    },
+    {
+      "cite": "IRC 3401(a)(13)",
+      "source": "federal/usc/sections/s3401.txt",
+      "quote": "Peace Corps Act",
+      "fate": "unclear",
+      "where": "",
+      "note": "Sections 5(c) and 6(1) of the Peace Corps Act are missing."
+    },
+    {
+      "cite": "IRC 3401(a)(14)",
+      "source": "federal/usc/sections/s3401.txt",
+      "quote": "in the form of group-term life insurance",
+      "fate": "input",
+      "where": "PaycheckTaxesWithheld.beforeTax",
+      "note": "Remove the income withholding portion even where Medicare applies."
+    },
+    {
+      "cite": "IRC 3401(a)(15)",
+      "source": "federal/usc/sections/s3401.txt",
+      "quote": "a corresponding deduction is allowable under section 217",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.wages",
+      "note": "Test qualifying military and intelligence moves, disregarding the meal limitation."
+    },
+    {
+      "cite": "IRC 3401(a)(16)",
+      "source": "federal/usc/sections/s3401.txt",
+      "quote": "unless the amount of such cash tips is $20 or more",
+      "fate": "condition",
+      "where": "FederalIncomeTaxWithheld",
+      "note": "None of the wages entered are retirement contributions"
+    },
+    {
+      "cite": "IRC 3401(a)(17)",
+      "source": "federal/usc/sections/s3401.txt",
+      "quote": "for service described in section 3121(b)(20)",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.wages",
+      "note": "Remove qualifying fishing crew pay."
+    },
+    {
+      "cite": "IRC 3121(b)(20)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "normally made up of fewer than 10 individuals",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.wages",
+      "note": "Test crew size, catch share and incidental cash."
+    },
+    {
+      "cite": "IRC 3401(a)(18)–(22)",
+      "source": "federal/usc/sections/s3401.txt",
+      "quote": "under a self-insured medical reimbursement plan",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.wages",
+      "note": "Apply applicable fringe, educational, dependent care, medical and savings exclusions before entry."
+    },
+    {
+      "cite": "IRC 3401(a)(23) and closing text",
+      "source": "federal/usc/sections/s3401.txt",
+      "quote": "any amount includible in gross income of an employee under section 409A",
+      "fate": "unclear",
+      "where": "",
+      "note": "The closing sentence includes 409A amounts in the recognition year. The volunteer cross-reference points to 139B(b), while the exclusion is in (a)."
+    },
+    {
+      "cite": "IRC 3401(b)",
+      "source": "federal/usc/sections/s3401.txt",
+      "quote": "a period for which a payment of wages is ordinarily made",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.periods",
+      "note": ""
+    },
+    {
+      "cite": "IRC 3401(c)",
+      "source": "federal/usc/sections/s3401.txt",
+      "quote": "also includes an officer of a corporation",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.wages",
+      "note": "Includes public and corporate officers."
+    },
+    {
+      "cite": "IRC 3401(d)",
+      "source": "federal/usc/sections/s3401.txt",
+      "quote": "person having control of the payment",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.wages",
+      "note": "Determine the responsible payer including the foreign principal exception."
+    },
+    {
+      "cite": "IRC 3401(f)",
+      "source": "federal/usc/sections/s3401.txt",
+      "quote": "at the time a written statement including such tips is furnished",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.wages",
+      "note": "Use the report date, or receipt absent a report, subject to 3402(k)."
+    },
+    {
+      "cite": "IRC 3401(g)",
+      "source": "federal/usc/sections/s3401.txt",
+      "quote": "Rules similar to the rules of section 3121(o)",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.wages",
+      "note": "Allocate crew payroll to the statutory employer."
+    },
+    {
+      "cite": "IRC 3121(o)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "crew leader",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.wages",
+      "note": "Check supply and payment of agricultural workers and any written designation."
+    },
+    {
+      "cite": "IRC 3401(h)",
+      "source": "federal/usc/sections/s3401.txt",
+      "quote": "any differential wage payment",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.wages",
+      "note": "Include qualifying active-duty wage replacement."
+    },
+    {
+      "cite": "IRC 3401(i)",
+      "source": "federal/usc/sections/s3401.txt",
+      "quote": "received on the earliest date described in section 83(i)(1)(B)",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.wages",
+      "note": "Recognize wages on the earliest statutory trigger at the section 83 inclusion amount."
+    },
+    {
+      "cite": "IRC 3501(b)",
+      "source": "federal/usc/sections/s3501.txt",
+      "quote": "at the time and in the manner prescribed",
+      "fate": "unclear",
+      "where": "",
+      "note": "Need applicable noncash timing rule and the elected stock inclusion date."
+    },
+    {
+      "cite": "IRC 6053(a)",
+      "source": "federal/usc/sections/s6053.txt",
+      "quote": "on or before the 10th day following such month",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.wages",
+      "note": "Identify written reports before testing funds."
+    },
+    {
+      "cite": "IRC 3102(a), (c)",
+      "source": "federal/usc/sections/s3102.txt",
+      "quote": "including funds turned over by the employee",
+      "fate": "other",
+      "where": "MedicareEmployee",
+      "note": "Employee payroll taxes take priority. Funds may supplement non-tip wages."
+    },
+    {
+      "cite": "IRC 151(d)(5)",
+      "source": "federal/usc/sections/s151.txt",
+      "quote": "The term “exemption amount” means zero",
+      "fate": "no effect",
+      "where": "",
+      "note": "Zero reduces no gaming threshold but dependency status still matters for the certificate."
+    },
+    {
+      "cite": "IRC 24(a), (j)",
+      "source": "federal/usc/sections/s24.txt",
+      "quote": "reduced (but not below zero) by the aggregate amount",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.credits",
+      "note": "Enter expected credit after advance reconciliation."
+    },
+    {
+      "cite": "IRC 63(c)",
+      "source": "federal/usc/sections/s63.txt",
+      "quote": "the basic standard deduction",
+      "fate": "formula",
+      "where": "FederalIncomeTaxWithheld",
+      "note": "Regular standard deduction is reflected through the prescribed schedule and wage adjustment."
+    },
+    {
+      "cite": "IRC 63(c)(3)",
+      "source": "federal/usc/sections/s63.txt",
+      "quote": "Additional standard deduction for aged and blind",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.deductions",
+      "note": ""
+    },
+    {
+      "cite": "IRC 62(a)",
+      "source": "federal/usc/sections/s62.txt",
+      "quote": "gross income minus the following deductions",
+      "fate": "no effect",
+      "where": "",
+      "note": "Items used to arrive at adjusted gross income are excluded from the separate 3402(m)(1) deduction estimate."
+    },
+    {
+      "cite": "IRC 199A(a)",
+      "source": "federal/usc/sections/s199A.txt",
+      "quote": "combined qualified business income amount",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.deductions",
+      "note": ""
+    },
+    {
+      "cite": "IRC 3405(e)(1)",
+      "source": "federal/usc/sections/s3405.txt",
+      "quote": "an employer deferred compensation plan",
+      "fate": "other",
+      "where": "PensionDistributionWithheld",
+      "note": "Separate designated distributions including individual plans and commercial annuities, subject to exceptions."
+    },
+    {
+      "cite": "IRC 3405(a)",
+      "source": "federal/usc/sections/s3405.txt",
+      "quote": "payment of wages by an employer to an employee",
+      "fate": "unclear",
+      "where": "",
+      "note": "Need periodic distribution election and Form W-4P entries. The nonperiodic rule does not settle these."
+    },
+    {
+      "cite": "IRC 1(j)(2)(F)",
+      "source": "federal/usc/sections/s1.txt",
+      "quote": "reference to the fourth lowest rate",
+      "fate": "formula",
+      "where": "GamblingWinningsWithheld",
+      "note": "The 3402(q) special cross-reference substitutes the fourth rate for the third."
+    },
+    {
+      "cite": "IRC 1(j)(2)(C)",
+      "source": "federal/usc/sections/s1.txt",
+      "quote": "plus 24% of the excess over $82,500",
+      "fate": "formula",
+      "where": "GamblingWinningsWithheld",
+      "note": "Fourth rate, independent of bracket inflation. Highest rate for qualified stock and mandatory supplemental pay is 37 percent."
+    },
+    {
+      "cite": "IRC 1441(a)",
+      "source": "federal/usc/sections/s1441.txt",
+      "quote": "a tax equal to 30 percent thereof",
+      "fate": "condition",
+      "where": "GamblingWinningsWithheld",
+      "note": "The winner is not a foreign person"
+    },
+    {
+      "cite": "IRC 1442(a)",
+      "source": "federal/usc/sections/s1442.txt",
+      "quote": "in the same manner and on the same items",
+      "fate": "condition",
+      "where": "GamblingWinningsWithheld",
+      "note": "The winner is not a foreign person"
+    },
+    {
+      "cite": "IRC 3403",
+      "source": "federal/usc/sections/s3403.txt",
+      "quote": "liable for the payment of the tax",
+      "fate": "no effect",
+      "where": "",
+      "note": "Remittance liability does not change required gambling withholding."
+    },
+    {
+      "cite": "IRC 3404",
+      "source": "federal/usc/sections/s3404.txt",
+      "quote": "having control of the payment of such wages",
+      "fate": "no effect",
+      "where": "",
+      "note": "Identifies government return filers without altering prize tax."
+    },
+    {
+      "cite": "IRC 6051(a)",
+      "source": "federal/usc/sections/s6051.txt",
+      "quote": "a written statement showing the following",
+      "fate": "no effect",
+      "where": "",
+      "note": "Timely reporting is a prerequisite already included in the vehicle election case."
+    },
+    {
+      "cite": "26 CFR 31.3402(a)-1(b)",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "as and when paid, either actually or constructively",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.wages",
+      "note": "Include unrestricted amounts available for draw in the period."
+    },
+    {
+      "cite": "26 CFR 31.3402(c)-1",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "aggregate of the wages paid to the employee during the calendar week",
+      "fate": "unclear",
+      "where": "",
+      "note": "Weekly treatment requires the prescribed conditions and election. Need actual daily payroll and election."
+    },
+    {
+      "cite": "26 CFR 31.3402(e)-1(e)",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "exceeds 31 consecutive days",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.wages",
+      "note": "For a longer period or no payroll period, use only the covered portion."
+    },
+    {
+      "cite": "26 CFR 31.3402(f)(2)-1",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "must disregard it",
+      "fate": "condition",
+      "where": "FederalIncomeTaxWithheld",
+      "note": "The Form W-4 answers are the ones in force"
+    },
+    {
+      "cite": "26 CFR 31.3402(f)(3)-1",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "on or after the 30th day",
+      "fate": "condition",
+      "where": "FederalIncomeTaxWithheld",
+      "note": "The Form W-4 answers are the ones in force"
+    },
+    {
+      "cite": "26 CFR 31.3402(f)(4)-1(b)",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "after February 15 of the calendar year following the estimation year",
+      "fate": "gap",
+      "where": "FederalIncomeTaxWithheld",
+      "note": "The form in force can be last year’s exemption while the question asks only about this year’s form.",
+      "case": {
+        "facts": "US citizen, calendar year, January 2026 regular monthly $2,000 cash wages, no pretax deductions or tips. A valid single 2025 W-4 claiming exemption with no adjustments remains in force. No 2026 form or change of eligibility. The answer to whether exemption was claimed on this year’s form is no.",
+        "rule": "FederalIncomeTaxWithheld",
+        "args": [
+          200000,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gives": "$65.83",
+        "law": "$0.00",
+        "quote": "after February 15 of the calendar year following the estimation year"
+      }
+    },
+    {
+      "cite": "26 CFR 31.3402(g)-1(a)(2)",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "without regard to any entries on Form W-4",
+      "fate": "formula",
+      "where": "SupplementalWageWithheld",
+      "note": "Mandatory highest rate above $1 million overrides exemption."
+    },
+    {
+      "cite": "26 CFR 31.3402(g)-1(a)(3)",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "all persons treated as a single employer",
+      "fate": "condition",
+      "where": "SupplementalWageWithheld",
+      "note": "The payments already made this year include"
+    },
+    {
+      "cite": "26 CFR 31.3402(g)-1(a)(4)(iv)",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "may subject the entire amount",
+      "fate": "input",
+      "where": "SupplementalWageWithheld.highRateOnAll",
+      "note": ""
+    },
+    {
+      "cite": "26 CFR 31.3402(g)-1(a)(6)",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "aggregated with the wages paid for such payroll period",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.wages",
+      "note": "Combine concurrent amounts for aggregate treatment. Account separately for prior deductions."
+    },
+    {
+      "cite": "26 CFR 31.3402(g)-1(a)(7)",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "Income tax has been withheld from regular wages",
+      "fate": "condition",
+      "where": "SupplementalWageWithheld",
+      "note": "Up to $1 million for the year"
+    },
+    {
+      "cite": "26 CFR 31.3402(g)-2",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "as if such payroll period constituted an annual payroll period",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.periods",
+      "note": "Special percentage treatment for periods over one year."
+    },
+    {
+      "cite": "26 CFR 31.3402(g)-3",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "a pro rata portion of the tax",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.wages",
+      "note": "Compute on aggregate before allocation. The per-check omission is tested at 3402(g)."
+    },
+    {
+      "cite": "26 CFR 31.3402(h)(1)-1",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "average estimated wages, with necessary adjustments",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.wages",
+      "note": "The statutory election case requires substituting the estimate for actual wages."
+    },
+    {
+      "cite": "26 CFR 31.3402(h)(3)-1",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "same category of payroll period",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.periods",
+      "note": "Require consistent periods for cumulative calculation, plus request and prior amounts as above."
+    },
+    {
+      "cite": "26 CFR 31.3402(h)(4)-1",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "maximum permissible deviation",
+      "fate": "unclear",
+      "where": "",
+      "note": "Need the alternative procedure to compare annual deviations."
+    },
+    {
+      "cite": "26 CFR 31.3402(i)-1(a)(1)",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "does not exceed the amount that remains",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.extra",
+      "note": "Request is entered at face value. Missing residual pay limit is tested under 3402(i)."
+    },
+    {
+      "cite": "26 CFR 31.3402(j)-1",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "solicitation of orders at retail",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.wages",
+      "note": "Exclude elected noncash amount only for eligible retail commissions outside mandatory high-rate withholding."
+    },
+    {
+      "cite": "26 CFR 31.3402(k)-1",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "ending at the close of the calendar year",
+      "fate": "condition",
+      "where": "PaycheckTaxesWithheld",
+      "note": "If the wages include tips"
+    },
+    {
+      "cite": "26 CFR 31.3402(l)-1",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "reasonably expects to make an election under section 6013(g)",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.status",
+      "note": "Use operative certificate including eligible resident election."
+    },
+    {
+      "cite": "26 CFR 31.3402(n)-1",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "regardless of whether a withholding allowance certificate",
+      "fate": "formula",
+      "where": "SupplementalWageWithheld",
+      "note": ""
+    },
+    {
+      "cite": "26 CFR 31.3402(o)-2(c)",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "3 calendar months after the date",
+      "fate": "unclear",
+      "where": "",
+      "note": "Need prior annuity request and submission date to choose the start rule."
+    },
+    {
+      "cite": "26 CFR 31.3402(o)-3(c)",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "at least $20 per weekly payment",
+      "fate": "unclear",
+      "where": "",
+      "note": "Need the W-4S amount, frequency and at least $10 residual payment to apply the minimum."
+    },
+    {
+      "cite": "26 CFR 31.3402(p)-1",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "shall constitute a request for withholding",
+      "fate": "unclear",
+      "where": "",
+      "note": "Need the voluntary agreement and effective period for otherwise excluded remuneration."
+    },
+    {
+      "cite": "26 CFR 31.3402(q)-1(c)(1)(ii)",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "all wagers placed in a single parimutuel pool and represented on a single ticket",
+      "fate": "input",
+      "where": "GamblingWinningsWithheld.bet",
+      "note": "The ticket rule overrides the narrower identical-bet wording as tested at 3402(q)(3)(C)."
+    },
+    {
+      "cite": "26 CFR 31.3402(q)-1(c)(1)(iii)(A)",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "winning depends on the occurrence",
+      "fate": "input",
+      "where": "GamblingWinningsWithheld.winnings",
+      "note": "Aggregate identical bets with same event, payer and applicable pool."
+    },
+    {
+      "cite": "26 CFR 31.3402(q)-1(c)(1)(iii)(C)",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "the first periodic payment must be reduced by the amount of the wager",
+      "fate": "unclear",
+      "where": "",
+      "note": "The rule describes total installments. Need schedule and life expectancy for payment-by-payment withholding."
+    },
+    {
+      "cite": "26 CFR 31.3402(q)-1(c)(4)",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "reduced (even to zero)",
+      "fate": "no effect",
+      "where": "",
+      "note": "This confirms foreign withholding priority in the treaty case above without a second gambling levy."
+    },
+    {
+      "cite": "26 CFR 31.3402(r)-1",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "total number of payments to be made in a calendar year",
+      "fate": "unclear",
+      "where": "",
+      "note": "Need payment count to annualize. Alternative procedures must give substantially the same amount."
+    },
+    {
+      "cite": "Publication 15 (2026), supplemental wages",
+      "source": "federal/pubs/p15-2026.txt",
+      "quote": "rate on supplemental wages remains 22%",
+      "fate": "formula",
+      "where": "SupplementalWageWithheld",
+      "note": ""
+    },
+    {
+      "cite": "Publication 15-T (2026), Worksheet 1A",
+      "source": "federal/pubs/p15t-2026.txt",
+      "quote": "Enter the employee’s total taxable wages this payroll period",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.wages",
+      "note": ""
+    },
+    {
+      "cite": "Publication 15-T (2026), line 1k",
+      "source": "federal/pubs/p15t-2026.txt",
+      "quote": "Multiply line 1j by $4,300",
+      "fate": "formula",
+      "where": "FederalIncomeTaxWithheldOldForm",
+      "note": ""
+    },
+    {
+      "cite": "Publication 15-T (2026), rounding",
+      "source": "federal/pubs/p15t-2026.txt",
+      "quote": "nearest dollar. You may also round the tax",
+      "fate": "formula",
+      "where": "FederalIncomeTaxWithheldWholeDollars",
+      "note": ""
+    },
+    {
+      "cite": "Publication 15-T (2026), single percentage table",
+      "source": "federal/pubs/p15t-2026.txt",
+      "quote": "$7,500 $19,900 $0.00 10% $7,500",
+      "fate": "formula",
+      "where": "FederalIncomeTaxWithheld",
+      "note": ""
+    },
+    {
+      "cite": "Publication 15-T (2026), monthly brackets",
+      "source": "federal/pubs/p15t-2026.txt",
+      "quote": "$1,975 $2,005 $0 $65 $0 $103 $65 $148",
+      "fate": "input",
+      "where": "YearIncomeTaxWithheld.annualWages",
+      "note": "For the method comparison, divide annual pay by twelve and look up the resulting $2,000 under single, standard. The annual function omits this election."
+    },
+    {
+      "cite": "Publication 15-T (2026), Table 2",
+      "source": "federal/pubs/p15t-2026.txt",
+      "quote": "1,341.70 annuity (including commercial annuities)",
+      "fate": "condition",
+      "where": "FederalIncomeTaxWithheld",
+      "note": "The employee is a U.S. citizen or resident"
+    },
+    {
+      "cite": "Publication 15-T (2026), gaming",
+      "source": "federal/pubs/p15t-2026.txt",
+      "quote": "the year is over $16,100",
+      "fate": "unclear",
+      "where": "",
+      "note": "The table supplies the threshold. No member distribution rule was found among the cited functions."
+    },
+    {
+      "cite": "Publication 15-B (2026), vehicles",
+      "source": "federal/pubs/p15b-2026.txt",
+      "quote": "choose not to withhold income tax on the value",
+      "fate": "input",
+      "where": "PaycheckTaxesWithheld.beforeTax",
+      "note": "The combined rule can separate this income-only relief from payroll tax."
+    },
+    {
+      "cite": "Publication 515 (2026), gambling",
+      "source": "federal/pubs/p515-2026.txt",
+      "quote": "Czech Republic, Denmark, Finland, France, Germany",
+      "fate": "no effect",
+      "where": "",
+      "note": "The treaty list substantiates the zero rate in the foreign exception case. Documentation is stipulated."
+    },
+    {
+      "cite": "26 CFR 31.3402(g)-1(a)(4)(iii)",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "less than $100,000 to an individual",
+      "fate": "gap",
+      "where": "SupplementalWageWithheld",
+      "note": "The employer can disregard the small agent’s payments even though the condition requires entering them.",
+      "case": {
+        "facts": "In 2026 the employer paid $950,000 supplemental wages directly and its only agent paid $50,000 supplemental wages and nothing else all year. The prior total includes both. No related pay. Tax was withheld from regular wages this year. No exemption. Employer elects the small-agent exception and optional flat method on a separate $10,000 bonus. Counted total is $960,000.",
+        "rule": "SupplementalWageWithheld",
+        "args": [
+          1000000,
+          100000000,
+          0,
+          0
+        ],
+        "gives": "$3,700.00",
+        "law": "$2,200.00",
+        "quote": "less than $100,000 to an individual"
+      }
+    },
+    {
+      "cite": "26 CFR 31.3402(g)-1(a)(1)",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "Supplemental wages are all wages paid by an employer that are not regular wages",
+      "fate": "input",
+      "where": "SupplementalWageWithheld.payment",
+      "note": "Includes nonregular equity wages. Overtime and tips have optional regular treatment."
+    },
+    {
+      "cite": "Publication 15-B (2026), equity grants",
+      "source": "federal/pubs/p15b-2026.txt",
+      "quote": "37% in the tax year that the amount deferred is included",
+      "fate": "input",
+      "where": "SupplementalWageWithheld.payment",
+      "note": "The deferred stock case tests the missing rate override at 3402(t)."
+    },
+    {
+      "cite": "Publication 15 (2026), periods under a week",
+      "source": "federal/pubs/p15-2026.txt",
+      "quote": "the employee signs a statement under penalties of perjury",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.periods",
+      "note": "Use weekly treatment for the qualifying statement in the case at 3402(b)(3)."
+    },
+    {
+      "cite": "IRC 7703",
+      "source": "federal/usc/sections/s3402.txt",
+      "quote": "section 7703",
+      "where": "FederalIncomeTaxWithheld.status",
+      "fate": "input",
+      "note": "Determine status subject to the specific payroll rules.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s7703",
+        "quote": "determination of whether an individual is married"
+      }
+    },
+    {
+      "cite": "IRC 2(a)",
+      "source": "federal/usc/sections/s3402.txt",
+      "quote": "section 2(a)",
+      "where": "FederalIncomeTaxWithheld.status",
+      "fate": "input",
+      "note": "Check household maintenance, death timing and other surviving spouse conditions.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s2/a",
+        "quote": "whose spouse died during either of his two taxable years"
+      }
+    },
+    {
+      "cite": "IRC 6013(g)",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "an election under section 6013(g)",
+      "where": "FederalIncomeTaxWithheld.status",
+      "fate": "input",
+      "note": "Apply resident treatment for eligible electing spouses.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s6013/g",
+        "quote": "for purposes of chapter 24"
+      }
+    },
+    {
+      "cite": "IRC 3202(a)",
+      "source": "federal/usc/sections/s3402.txt",
+      "quote": "section 3202(a)",
+      "where": "",
+      "fate": "unclear",
+      "note": "Railroad collection takes priority over tip withholding. Need compensation and funds controlled.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s3202/a",
+        "quote": "from the compensation of the employee"
+      }
+    },
+    {
+      "cite": "IRC 86(d)",
+      "source": "federal/usc/sections/s3402.txt",
+      "quote": "section 86(d)",
+      "where": "",
+      "fate": "unclear",
+      "note": "Need valid federal benefit request and rate.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s86/d",
+        "quote": "a monthly benefit under title II"
+      }
+    },
+    {
+      "cite": "IRC 451(f)",
+      "source": "federal/usc/sections/s3402.txt",
+      "quote": "section 451(d)",
+      "where": "",
+      "fate": "unclear",
+      "note": "Need the specified disaster payment and request. See 3402 reference note on renumbering.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s451/f",
+        "quote": "payments received under the Agricultural Act of 1949"
+      }
+    },
+    {
+      "cite": "IRC 77(a)",
+      "source": "federal/usc/sections/s3402.txt",
+      "quote": "section 77(a)",
+      "where": "",
+      "fate": "unclear",
+      "note": "Need taxpayer election and request.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s77/a",
+        "quote": "loans from the Commodity Credit Corporation"
+      }
+    },
+    {
+      "cite": "IRC 85(b)",
+      "source": "federal/usc/sections/s3402.txt",
+      "quote": "section 85(b)",
+      "where": "",
+      "fate": "unclear",
+      "note": "Need an effective benefit withholding request.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s85/b",
+        "quote": "in the nature of unemployment compensation"
+      }
+    },
+    {
+      "cite": "IRC 83(i)(1)(B)",
+      "source": "federal/usc/sections/s3402.txt",
+      "quote": "section 83(i)",
+      "where": "FederalIncomeTaxWithheld.wages",
+      "fate": "input",
+      "note": "Check earliest trigger, including revocation.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s83/i/1/B",
+        "quote": "qualified stock becomes transferable"
+      }
+    },
+    {
+      "cite": "IRC 83(i)(2)(A)",
+      "source": "federal/usc/sections/s3402.txt",
+      "quote": "section 83(i)(2)",
+      "where": "FederalIncomeTaxWithheld.wages",
+      "fate": "input",
+      "note": "Check option or unit grant by eligible corporation.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s83/i/2/A",
+        "quote": "in settlement of a restricted stock unit"
+      }
+    },
+    {
+      "cite": "IRC 83(i)(3)",
+      "source": "federal/usc/sections/s3402.txt",
+      "quote": "section 83(i)",
+      "where": "FederalIncomeTaxWithheld.wages",
+      "fate": "input",
+      "note": "Test employee status and withholding undertaking.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s83/i/3",
+        "quote": "is not an excluded employee"
+      }
+    },
+    {
+      "cite": "IRC 83(i)(4)",
+      "source": "federal/usc/sections/s3402.txt",
+      "quote": "section 83(i)",
+      "where": "FederalIncomeTaxWithheld.wages",
+      "fate": "input",
+      "note": "Check timely election and limitations.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s83/i/4",
+        "quote": "no later than 30 days"
+      }
+    },
+    {
+      "cite": "IRC 52(a)",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "section 52",
+      "where": "SupplementalWageWithheld.ytdSupplemental",
+      "fate": "input",
+      "note": "Group prior supplemental payments.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s52/a",
+        "quote": "same controlled group of corporations"
+      }
+    },
+    {
+      "cite": "IRC 52(b)",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "section 52",
+      "where": "SupplementalWageWithheld.ytdSupplemental",
+      "fate": "input",
+      "note": "Include unincorporated businesses under common control.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s52/b",
+        "quote": "under common control"
+      }
+    },
+    {
+      "cite": "IRC 112",
+      "source": "federal/usc/sections/s3401.txt",
+      "quote": "section 112",
+      "where": "FederalIncomeTaxWithheld.wages",
+      "fate": "input",
+      "note": "Check combat zone status, period and officer limit.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s112",
+        "quote": "active service as a member"
+      }
+    },
+    {
+      "cite": "IRC 217(k)",
+      "source": "federal/usc/sections/s3401.txt",
+      "quote": "section 217",
+      "where": "FederalIncomeTaxWithheld.wages",
+      "fate": "input",
+      "note": "Check the exceptions to the general suspension.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s217/k",
+        "quote": "Members of the intelligence community"
+      }
+    },
+    {
+      "cite": "IRC 409A(a)(1)(A)",
+      "source": "federal/usc/sections/s3401.txt",
+      "quote": "section 409A",
+      "where": "FederalIncomeTaxWithheld.wages",
+      "fate": "input",
+      "note": "Include vested, previously untaxed amounts upon applicable plan failure.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s409A/a/1/A",
+        "quote": "not subject to a substantial risk of forfeiture"
+      }
+    },
+    {
+      "cite": "IRC 139B(b)",
+      "source": "federal/usc/sections/s3401.txt",
+      "quote": "section 139B(b)",
+      "where": "",
+      "fate": "unclear",
+      "note": "Need clarification of the mismatch with the exclusion in subsection (a).",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s139B/b",
+        "quote": "Denial of double benefits"
+      }
+    },
+    {
+      "cite": "26 CFR 31.3402(g)-1(a)(1)(v)",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "Employers may treat tips as regular wages",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.wages",
+      "note": "The tip case assumes this regular wage election."
+    },
+    {
+      "cite": "26 CFR 31.3402(g)-1(a)(4)(ii)",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "actually being deferred",
+      "fate": "input",
+      "where": "SupplementalWageWithheld.ytdSupplemental",
+      "note": "Allocate reductions to the compensation type actually deferred."
+    },
+    {
+      "cite": "26 CFR 31.3402(g)-1(a)(4)(i)",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "amounts includible in income but not subject to withholding",
+      "fate": "input",
+      "where": "SupplementalWageWithheld.ytdSupplemental",
+      "note": "Include qualifying reported amounts if this threshold election is made."
+    },
+    {
+      "cite": "26 CFR 31.3402(i)-1(a)(2)",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "only to the extent that the amount that the employee requests",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.otherIncome",
+      "note": "The residual-pay cap also applies to increases through Step 4(a) and higher tables. The direct request case tests this limit under 3402(i)."
+    },
+    {
+      "cite": "Publication 15-T (2026), Table 3",
+      "source": "federal/pubs/p15t-2026.txt",
+      "quote": "12 24 26 52 260",
+      "fate": "input",
+      "where": "FederalIncomeTaxWithheld.periods",
+      "note": "Use 260 for daily and 52 for weekly periods."
+    },
+    {
+      "cite": "IRC 3402 reference note on 451",
+      "source": "federal/usc/sections/s3402.txt",
+      "quote": "was redesignated section 451(f)",
+      "fate": "no effect",
+      "where": "",
+      "note": "The note identifies the current cross-reference without changing the crop payment amount."
+    }
+  ]
+}
