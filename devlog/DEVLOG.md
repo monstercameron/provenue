@@ -705,3 +705,10 @@ The outside comparison had not shown the first: it compares single paychecks. Wh
 Merge problems: the demo called two things that changed (`YearInput.Area` is a label now; `tax.Sum` is gone, because it allowed adding up estimates). The compiler found both.
 
 Still ordinary code: the calendar of due dates (75 lines), the mapping of request names, the demo. 301 of 380 rules have neither an outside result nor a second specification.
+
+### 068 · 2026-12-22 12:21:25 · FINDING · Two wrong statements in our own research records corrected
+
+Both are in `research/federal.json` and were made on the first morning, before any proof.
+1. The note on the $400 test for self-employment tax said that $433.13 is the first profit that is taxed. 0.9235 x 433.13 = 399.995555, so it is $433.14. The rule had already been corrected (`research/process/se400/`); the record from which the error came had not.
+2. The record on the ACA employer payment said that no 2027 amount was to be found. It is $3,780, in the Internal Revenue Bulletin 2026-22, which is archived. The preparation of the law-change experiment found it.
+The old statements stay visible in the correction.
