@@ -67,7 +67,27 @@ func TestEvalEqualsKernel(t *testing.T) {
 			t.Fatal(err)
 		}
 		var got api.EvalResponse
-		req := api.Eval(describe(r), args)
+		rule := describe(r)
+		req := api.Eval(rule, args)
+		// Exercise the default contract even for rules without individual
+		// fixtures. A false answer on a closed branch must have no effect.
+		answers := make(map[int]bool)
+		open := false
+		for i, c := range rule.Conditions {
+			answers[i] = rule.Applies(c, args)
+			open = open || answers[i]
+		}
+		if open {
+			if code, raw := call("rules.eval", req, nil); code != 422 || !strings.Contains(raw, "condition_missing") || strings.Contains(raw, `"value":`) {
+				t.Errorf("%s without answers: got %d %.200s", r.Name, code, raw)
+			}
+		}
+		req.Answers = answers
+		if code, raw := call("rules.eval", req, &got); code != 200 || got.FormulaOnly || got.Notice != "" || got.Value != want || got.Unit != r.Unit {
+			t.Errorf("%s with answers: got %d %.200s, want %d %s", r.Name, code, raw, want, r.Unit)
+		}
+		req.Answers = nil
+		got = api.EvalResponse{}
 		req.FormulaOnly = true
 		if code, raw := call("rules.eval", req, &got); !got.FormulaOnly || got.Notice == "" || code != http.StatusOK || got.Value != want || got.Unit != r.Unit {
 			t.Errorf("%s%v: got %d %.200s, want %d %s", r.Name, args, code, raw, want, r.Unit)
