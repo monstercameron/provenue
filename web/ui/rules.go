@@ -84,9 +84,9 @@ func rulesPage(ctx context.Context, _ *router.Context, data rx.Read[rulesData]) 
 
 // ruleData is everything the page of one rule starts with.
 type ruleData struct {
-	Why     api.ExplainResponse                          `json:"why"`
+	Why     api.ExplainResponse                       `json:"why"`
 	Example loaded[api.EvalRequest, api.EvalResponse] `json:"example"`
-	Problem *problem                                     `json:"problem,omitempty"`
+	Problem *problem                                  `json:"problem,omitempty"`
 }
 
 func loadRule(ctx context.Context, rc *router.Context) (ruleData, error) {

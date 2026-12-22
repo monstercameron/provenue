@@ -60,7 +60,9 @@ func salePage(ctx context.Context, _ *router.Context, data rx.Read[saleResult]) 
 					option(string(tax.Room), "A hotel room or other stay of six months or less"), option(string(tax.Food), "Prepared food or drinks"),
 					option(string(tax.Boat), "A boat")}}),
 				price.node(ctx, "Price before tax", ""),
-				h.If(isKind(tax.Room, tax.Food), func(ctx context.Context) h.Node { return pickOne(ctx, "Where is it sold?", placeHelp, place, places()...) }),
+				h.If(isKind(tax.Room, tax.Food), func(ctx context.Context) h.Node {
+					return pickOne(ctx, "Where is it sold?", placeHelp, place, places()...)
+				}),
 				h.If(food, func(ctx context.Context) h.Node {
 					return h.Div(formStyle, check(ctx, "It is sold in a hotel or motel", "", inHotel),
 						check(ctx, "The place serves alcohol", "It has a state licence for alcohol that is drunk there.", alcohol))
@@ -70,7 +72,9 @@ func salePage(ctx context.Context, _ *router.Context, data rx.Read[saleResult]) 
 				}),
 				check(ctx, "The sale is exempt", "The buyer gave you a resale or exemption certificate, or the law exempts the item.", exempt),
 				submitButton(ctx, "Work out the tax", c.busy)),
-			c.result(ctx, "Result", func(ctx context.Context, in tax.SaleInput, out tax.Sale) h.Node { return saleView(ctx, c.heading, in, out) })))
+			c.result(ctx, "Result", func(ctx context.Context, in tax.SaleInput, out tax.Sale) h.Node {
+				return saleView(ctx, c.heading, in, out)
+			})))
 }
 
 func saleView(ctx context.Context, heading *h.ElRef, in tax.SaleInput, out tax.Sale) h.Node {
@@ -116,7 +120,9 @@ func closingPage(ctx context.Context, _ *router.Context, data rx.Read[closingRes
 					return check(ctx, "You or your family will live there", "This can lower the part you keep back for homes up to $1,000,000.", live)
 				}),
 				submitButton(ctx, "Work out the taxes", c.busy)),
-			c.result(ctx, "Result", func(ctx context.Context, in tax.ClosingInput, out tax.Closing) h.Node { return closingView(ctx, c.heading, in, out) })))
+			c.result(ctx, "Result", func(ctx context.Context, in tax.ClosingInput, out tax.Closing) h.Node {
+				return closingView(ctx, c.heading, in, out)
+			})))
 }
 
 func closingView(ctx context.Context, heading *h.ElRef, _ tax.ClosingInput, out tax.Closing) h.Node {
@@ -130,6 +136,6 @@ func closingView(ctx context.Context, heading *h.ElRef, _ tax.ClosingInput, out 
 		h.Section(stackTight, resultHeading(heading, "Taxes at closing: "+out.Total.String()),
 			linesNode(ctx, linesOf(out.Lines, func(l tax.Line) bool { return !isWithheld(l) }), byGovernment),
 			h.Dl(ledger, mainItem("Taxes in total", out.Total)),
-			h.P(small, h.T("By custom the seller often pays the tax on the deed and the buyer the taxes on the loan. The contract decides. Recording fees and title insurance are not included."))),
+			h.P(small, h.T("The contract decides whether the buyer or the seller pays each of these. Recording fees and title insurance are not included."))),
 		withheld)
 }

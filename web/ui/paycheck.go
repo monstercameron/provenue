@@ -84,11 +84,15 @@ func paycheckPage(ctx context.Context, _ *router.Context, data rx.Read[paycheckR
 				}}),
 				rate.node(ctx, "Your Florida reemployment tax rate", reemploymentHelp),
 				submitButton(ctx, "Work out this paycheck", c.busy)),
-			c.result(ctx, "Result", func(ctx context.Context, in tax.PaycheckInput, out tax.Paycheck) h.Node { return paycheckView(ctx, c.heading, in, out) })))
+			c.result(ctx, "Result", func(ctx context.Context, in tax.PaycheckInput, out tax.Paycheck) h.Node {
+				return paycheckView(ctx, c.heading, in, out)
+			})))
 }
 
 func paycheckView(ctx context.Context, heading *h.ElRef, _ tax.PaycheckInput, out tax.Paycheck) h.Node {
-	of := func(p tax.Party) []tax.Line { return linesOf(out.Lines, func(l tax.Line) bool { return l.PaidBy == p }) }
+	of := func(p tax.Party) []tax.Line {
+		return linesOf(out.Lines, func(l tax.Line) bool { return l.PaidBy == p })
+	}
 	return h.Div(stackWide,
 		h.Section(stackTight, resultHeading(heading, "The employee receives "+out.Net.String()),
 			h.Dl(ledger, ledgerItem("Pay before taxes", out.Gross.String(), false)),

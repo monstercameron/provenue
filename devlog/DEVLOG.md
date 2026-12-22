@@ -303,3 +303,55 @@ Errors in our own research records, found because a proof or a quotation check f
 Errors the authors made and Lean rejected: $708.22 for an estimated tax example worked out by hand (correct: $707.95); input ranges that would overflow int64 in the cigarette rule and in the first business income deduction.
 
 Errors Lean could not reject: a misquoted statute in a comment (caught by its author), and two claims copied from the research records without reading the source.
+
+### 031 · 2026-12-22 10:03:40 · RESULT · Kernel against 27,071 outside cases: 26,597 of 26,766 agree, none unexplained
+
+Command: `go run ./bench/compare -write`. Full table: `bench/compare/REPORT.md`.
+
+- IRS Publication 15-T withholding tables: 18,355 of 18,355 agree.
+- Worked examples printed by the IRS, the Code of Federal Regulations, Florida and the county: 170 of the 171 that apply.
+- PolicyEngine: 4,588 of 4,672. Tax-Calculator: 3,468 of 3,552. Every one of the 168 differences between these two and an expected value is a
+  household for which the two programs disagree with each other (the qualified business income deduction for service businesses). The kernel
+  gives PolicyEngine's answer in all 84 pairs. That does not prove PolicyEngine right; it means two independent readings of the law match.
+- 305 cases do not apply. Each has a printed reason. 131 of them are the SARA set, which uses simplified statutes and 2017 rates.
+- "Agree" means within the tolerance stored with the case when it was collected, before the kernel existed. 13,852 are equal to the cent. Most
+  of the others are wage-bracket table cells, where the IRS prints the tax for the middle of a bracket in whole dollars.
+
+The one difference left is the county's own example (`mdc-example-total`): it prints $2,533 on $150,000 at 16.8983 mills. The county's own rates
+give $2,534.75. The printed lines drop fractions of a dollar (2.3965 mills on $150,000 is $359.48; the page prints $359) and the page itself says
+totals may not sum. The expected value and the tolerance were left alone, so this still counts as a disagreement.
+
+### 032 · 2026-12-22 10:03:40 · PROBLEM · The first comparison run had wrong adapters, and two of the faults could have hidden real errors
+
+The first run at 09:58 reported 148 differences. 147 were mistakes in the comparison program (the adapters that turn an outside case into a call),
+not in the kernel. Two of the mistakes matter for anyone who builds such a harness:
+
+1. A missing input was read as zero. One case called its price `salesPrice`, the adapter asked for `sale_usd`, and the kernel was asked for the
+   tax on $0.
+2. An input that no adapter read was ignored without notice. A regulation example with a loss carried over from an earlier year was run without
+   the loss. Here the answers differed, so it showed. With an input that rarely matters it would have been counted as "agrees".
+
+Both are now errors: a missing input stops the case, and a case with an unread input is not counted as compared. That strictness removed 11 cases
+that had been passing; each was looked at and then either given an explicit reason in the code or left out.
+
+The other wrong adapters: per-person amounts from PolicyEngine cover the first earner only (144 cases with a spouse); a 2019 regulation example
+was run with the $400 minimum deduction that starts in 2026; estates and trusts were run as individuals.
+
+### 033 · 2026-12-22 10:03:40 · FINDING · Correction to the entry 'All rule files merged': the constant count
+
+That entry says 1,513 constants, 19 of them used only in theorems. The right numbers: 1,486 constants cited by rules plus 27 that exist only to
+cross-check a printed table against the statute make 1,513. The generated Go holds 1,494 names, because the helper tables count separately.
+
+### 034 · 2026-12-22 10:09:12 · RESULT · Differential test complete: 18 functions, one million points each, against two conventionally written versions
+
+Command: `go run ./bench/differential -n 1000000 -md bench/differential/RESULTS.md` (2.7 s).
+
+- Kernel against team A: 0 differences in 18,000,000 points.
+- Kernel against team B: 28,032 differences, all in `FloridaApportionment`, and all where the business has no sales, property or payroll
+  anywhere. The kernel and team A return 100% Florida, team B returns 0%. The law gives no rule for that case; team A's notes list it as an
+  ambiguity with two defensible answers. The Lean rule fixes the choice and a theorem states it.
+
+What this says about the main question: on these 18 functions, ordinary code written in about four minutes from the same research records is as
+correct as the proved kernel. The proofs did not find a defect in it. Two limits on that reading: all three were written by the same kind of
+language model from the same records, so a shared misreading of the law would not show; and the task was narrow and precisely specified.
+The benefit of proofs has to be shown elsewhere: in what happens when code is changed later (the mutation benchmark, next).

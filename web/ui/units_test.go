@@ -143,12 +143,13 @@ func TestFormatArg(t *testing.T) {
 	}
 }
 
-func TestFormatDate(t *testing.T) {
-	for in, want := range map[string]string{
-		"2026-04-30": "April 30, 2026", "2027-02-01": "February 1, 2027", "": "", "monthly": "monthly", "2026-13-01": "2026-13-01", "2026-04-xx": "2026-04-xx",
+func TestDates(t *testing.T) {
+	for _, c := range []struct{ iso, month, day string }{
+		{"2026-04-30", "April 2026", "30"}, {"2027-02-01", "February 2027", "1"}, {"", "", ""}, {"monthly", "monthly", ""},
+		{"2026-13-01", "2026-13-01", ""}, {"2026-04-xx", "2026-04-xx", ""},
 	} {
-		if got := formatDate(in); got != want {
-			t.Errorf("formatDate(%q) = %q, want %q", in, got, want)
+		if month, day := monthOf(c.iso), dayOf(c.iso); month != c.month || day != c.day {
+			t.Errorf("%q: got %q and %q, want %q and %q", c.iso, month, day, c.month, c.day)
 		}
 	}
 }

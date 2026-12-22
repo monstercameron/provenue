@@ -149,3 +149,19 @@ var (
 	searchBox    = style("display: grid; gap: var(--fw-space-xs); max-inline-size: 32rem")
 	readingWidth = style("max-inline-size: 48rem; min-width: 0")
 )
+
+// The year page.
+var (
+	wizardStyle  = style("display: grid; gap: var(--fw-space-lg); max-inline-size: 48rem; min-width: 0; grid-template-columns: minmax(0, 1fr)", css.Focus(css.Decls("outline: none")))
+	stepBody     = style("display: grid; gap: var(--fw-space-lg); padding-block: var(--fw-space-md); min-width: 0; grid-template-columns: minmax(0, 1fr)")
+	reviewGrid   = style("display: grid; gap: 1.75rem 2.5rem; min-width: 0; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr))")
+	reviewHead   = style("display: flex; align-items: center; justify-content: space-between; gap: var(--fw-space-md)")
+	partStyle    = style("display: grid; gap: 0; padding-block-start: var(--fw-space-md); min-width: 0; grid-template-columns: minmax(0, 1fr)")
+	stepNote     = style("display: block; font-size: var(--fw-text-sm); font-weight: 400; color: var(--fw-muted)")
+	calendarGrid = style("display: grid; gap: 1.75rem 2.5rem; min-width: 0; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); align-items: start")
+	calendarRow  = style("display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: var(--fw-space-xs); padding: 0.55rem 0; border-block-end: 1px solid var(--fw-border)")
+	calendarDay  = style("font-variant-numeric: tabular-nums; font-weight: 650")
+)
+
+// noScripts shows a text only in a browser with scripts turned off.
+var noScripts = style("display: none", css.Media("(scripting: none)", css.Decls("display: block")))

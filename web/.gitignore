@@ -1,0 +1,3 @@
+# The built browser program. Only the placeholder is kept, so that the server compiles in a fresh copy.
+/dist/*
+!/dist/PLACEHOLDER

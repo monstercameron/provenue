@@ -61,7 +61,7 @@ func homePage(ctx context.Context, _ *router.Context, data rx.Read[homeData]) h.
 				step("The rule", "The words become a rule in Lean 4, a language for exact mathematics."),
 				step("The proof", "Lean checks statements about the rule for every allowed input, for example that a tax is never more than the pay."),
 				step("The program", "The program that answers you is printed from the proved rule. Nobody types tax formulas into it by hand."))),
-		widgets.Callout(ctx, widgets.CalloutOpts{Title: kit.Lit("What a proof cannot do"), Variant: widgets.CalloutNote, HideIcon: true,
+		widgets.Callout(ctx, widgets.CalloutOpts{Title: kit.Lit("What a proof cannot do"), Variant: widgets.CalloutQuiet, HideIcon: true,
 			Text: kit.Lit("A proof shows that the program follows the written rule. It cannot show that we read the law correctly, or that a rule applies to you. That is why the words of the law are beside every number, and why you should check with a professional.")}))
 }
 

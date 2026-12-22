@@ -32,9 +32,10 @@ func New(opts ...app.Option) *app.App {
 		r.Handle("/property", router.Loaded(loadClosing, closingPage))
 		r.Handle("/rules", router.Loaded(loadRules, rulesPage))
 		r.Handle("/rules/{name}", router.Loaded(loadRule, rulePage))
-		r.NotFound(notFound)
 	})
-	bundle := i18n.NewBundle()
+	// The router does not put its layout around this page.
+	mux.NotFound(func(ctx context.Context, rc *router.Context) h.Node { return layout(ctx, rc, notFound(ctx, rc)) })
+	bundle := i18n.NewBundle("en")
 	messages, plurals := kit.CatalogEN(), kit.PluralsEN()
 	maps.Copy(messages, widgets.CatalogEN())
 	maps.Copy(plurals, widgets.Plurals("en"))

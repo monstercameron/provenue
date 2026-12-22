@@ -160,7 +160,7 @@ func submitButton(ctx context.Context, label string, busy *rx.Signal[bool]) h.No
 				}
 				return "Starting the calculator…"
 			})}),
-		h.Noscript(h.P(small, h.T("The form needs scripts to be on in your browser. The example on this page works without them."))))
+		h.P(small, noScripts, h.T("The form needs scripts, which are turned off in your browser. Everything else on this page works without them.")))
 }
 
 // reveal moves to the answer after a computation. On a phone the answer is below the form.

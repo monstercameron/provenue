@@ -20,7 +20,7 @@ import (
 	"github.com/monstercameron/provenue/explain"
 )
 
-var usc = regexp.MustCompile(`^federal/usc/sections/s([0-9]+[A-Za-z]*(?:-[0-9]+)?)\.txt$`)
+var usc = regexp.MustCompile(`^federal/usc/sections(29)?/s([0-9]+[A-Za-z]*(?:-[0-9]+)?)\.txt$`)
 
 func main() {
 	manifest, err := os.ReadFile("law/MANIFEST.tsv")
@@ -51,8 +51,12 @@ func main() {
 		for _, c := range r.Constants {
 			switch m := usc.FindStringSubmatch(c.Source); {
 			case m != nil:
-				// The archive holds title 26 as one zip file. The same government site shows single sections as pages, which a reader can open.
-				found[c.Source] = "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section" + m[1] + "&num=0&edition=prelim"
+				// The archive holds a whole title as one zip file. The same government site shows single sections as pages, which a reader can open.
+				title := "26"
+				if m[1] != "" {
+					title = m[1]
+				}
+				found[c.Source] = "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title" + title + "-section" + m[2] + "&num=0&edition=prelim"
 			case byPath[c.Source] != "":
 				found[c.Source] = byPath[c.Source]
 			case byStem[stem(c.Source)] != "":
@@ -82,14 +86,14 @@ func main() {
 	fmt.Printf("%d sources, %d without an address\n", len(found), len(missing))
 }
 
-// stem removes the extensions and a "txt" directory from a path.
+// stem removes the extensions, a "txt" directory and the "-table" mark of an extracted table from a path.
 func stem(p string) string {
 	base := path.Base(p)
-	for _, ext := range []string{".raw.txt", ".txt", ".pdf", ".html", ".htm", ".xlsx", ".xml"} {
+	for _, ext := range []string{".raw.txt", ".txt", ".pdf", ".doc", ".html", ".htm", ".xlsx", ".xml"} {
 		if s, ok := strings.CutSuffix(base, ext); ok {
 			base = s
 			break
 		}
 	}
-	return strings.TrimSuffix(path.Dir(p), "/txt") + "/" + base
+	return strings.TrimSuffix(path.Dir(p), "/txt") + "/" + strings.TrimSuffix(base, "-table")
 }

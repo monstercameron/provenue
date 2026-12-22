@@ -1,4 +1,4 @@
-.PHONY: proofs generate lawcheck notes test verify
+.PHONY: proofs generate lawcheck notes test compare verify
 LAKE = cd proofs && lake
 proofs:            ## check every proof
 	$(LAKE) build
@@ -15,4 +15,6 @@ test:              ## Go tests, including the printer check
 	go test ./...
 notes: generate     ## write proofs/PROOF_NOTES.md and fail if a rule or theorem is unexplained
 	python3 tools/proofnotes.py
-verify: generate audit lawcheck notes test   ## everything
+compare:            ## run 27,071 outside cases (IRS tables, official examples, two open-source calculators)
+	go run ./bench/compare -write
+verify: generate audit lawcheck notes test compare   ## everything

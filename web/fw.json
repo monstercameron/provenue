@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "app": {
+    "serverPkg": "./cmd/provenue",
+    "clientPkg": "./web/client",
+    "outDir": "./web/dist"
+  },
+  "build": {
+    "compiler": "go",
+    "wasmOpt": "auto",
+    "compress": ["br", "gz"]
+  },
+  "security": {
+    "strictCSP": true
+  }
+}

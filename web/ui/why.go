@@ -74,7 +74,7 @@ func (p *whyPanel) link(l tax.Line) h.Node {
 			if e.CtrlKey() || e.MetaKey() || e.ShiftKey() || e.AltKey() || e.Button() != 0 {
 				return
 			}
-			e.Prevent()
+			e.PreventDefault()
 			p.show(l)
 		}), h.T("Why this number?"))
 }

@@ -153,15 +153,29 @@ func formatArg(unitName string, choices []string, v int64) string {
 // months in the order of the calendar, for formatDate.
 var months = [...]string{"January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"}
 
-// formatDate turns 2026-04-30 into "April 30, 2026". Text in another form is returned unchanged.
-func formatDate(iso string) string {
+// dateParts splits 2026-04-30 into the month's name, the day and the year.
+func dateParts(iso string) (month, day, year string, ok bool) {
 	if len(iso) != 10 || iso[4] != '-' || iso[7] != '-' {
-		return iso
+		return "", "", "", false
 	}
 	m, errM := strconv.Atoi(iso[5:7])
 	d, errD := strconv.Atoi(iso[8:])
 	if errM != nil || errD != nil || m < 1 || m > 12 || d < 1 || d > 31 {
-		return iso
+		return "", "", "", false
 	}
-	return months[m-1] + " " + strconv.Itoa(d) + ", " + iso[:4]
+	return months[m-1], strconv.Itoa(d), iso[:4], true
+}
+
+// monthOf turns 2026-04-30 into "April 2026". Text in another form is returned unchanged.
+func monthOf(iso string) string {
+	if m, _, y, ok := dateParts(iso); ok {
+		return m + " " + y
+	}
+	return iso
+}
+
+// dayOf turns 2026-04-30 into "30". Text in another form has no day.
+func dayOf(iso string) string {
+	_, d, _, _ := dateParts(iso)
+	return d
 }
