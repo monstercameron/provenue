@@ -45,6 +45,7 @@ func salePage(ctx context.Context, _ *router.Context, data rx.Read[saleResult]) 
 	food := isKind(tax.Food)
 	needsRevenue := func(t *rx.Track) bool { return food(t) && alcohol.Get(t) && !inHotel.Get(t) }
 
+	c.watch(ctx, func(t *rx.Track) { exempt.Get(t); inHotel.Get(t); alcohol.Get(t) })
 	submit := func() {
 		if !readAll(price, lastYear) {
 			return
@@ -54,7 +55,7 @@ func salePage(ctx context.Context, _ *router.Context, data rx.Read[saleResult]) 
 	}
 	return page("One sale", "See which taxes to add to a sale in Miami-Dade County, and what to put on the receipt.",
 		h.Div(columns,
-			h.Form(formStyle, h.Submit(submit), h.Aria("label", "The sale"),
+			c.form("The sale", submit,
 				kit.RadioGroup(ctx, kit.RadioGroupOpts{Legend: kit.Lit("What are you selling?"), Value: kind, Options: []kit.Option{
 					option(string(tax.Goods), "One item of goods"), option(string(tax.Service), "A taxable service, an admission or parking"),
 					option(string(tax.Room), "A hotel room or other stay of six months or less"), option(string(tax.Food), "Prepared food or drinks"),
@@ -103,6 +104,7 @@ func closingPage(ctx context.Context, _ *router.Context, data rx.Read[closingRes
 	c := newCalc(api.Closing, data.Peek())
 	price, mortgage := moneyField(int64(in.Price)), moneyField(int64(in.Mortgage))
 	home, foreign, live := rx.New(in.SingleFamily), rx.New(in.ForeignSeller), rx.New(in.BuyerWillLiveThere)
+	c.watch(ctx, func(t *rx.Track) { home.Get(t); foreign.Get(t); live.Get(t) })
 	submit := func() {
 		if readAll(price, mortgage) {
 			c.run(ctx, tax.ClosingInput{Price: tax.Money(price.value()), Mortgage: tax.Money(mortgage.value()), SingleFamily: home.Peek(),
@@ -111,7 +113,7 @@ func closingPage(ctx context.Context, _ *router.Context, data rx.Read[closingRes
 	}
 	return page("Buying property", "See the taxes that are due when a deed or a mortgage is recorded in Miami-Dade County.",
 		h.Div(columns,
-			h.Form(formStyle, h.Submit(submit), h.Aria("label", "The purchase"),
+			c.form("The purchase", submit,
 				price.node(ctx, "Price of the property", ""),
 				mortgage.node(ctx, "Amount of the loan", "The debt secured by the property (the mortgage). Leave it empty if there is no loan."),
 				check(ctx, "It is a single-family home and nothing else", "A house, a condominium or a cooperative unit. The county surtax does not apply to these.", home),

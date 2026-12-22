@@ -50,7 +50,7 @@ func New(opts ...app.Option) *app.App {
 }
 
 // layout puts the navigation, the notice and the explanation panel around every page.
-func layout(ctx context.Context, _ *router.Context, outlet h.Node) h.Node {
+func layout(ctx context.Context, rc *router.Context, outlet h.Node) h.Node {
 	mode := widgets.NewModeToggle(ctx, widgets.ModeToggleOpts{Common: kit.Common{Size: kit.SizeSm}, Modes: Modes, Cookie: ModeCookie, Bar: true})
 	link := func(label, href string) widgets.NavLink { return widgets.NavLink{Label: kit.Lit(label), Href: href} }
 	return mode.Root(
@@ -67,6 +67,7 @@ func layout(ctx context.Context, _ *router.Context, outlet h.Node) h.Node {
 			Main:   func(context.Context) h.Node { return outlet },
 			Footer: footer,
 		}),
+		h.Div(h.Role("status"), h.If(rc.IsNavigating, func(context.Context) h.Node { return h.P(opening, h.T("Opening the page…")) })),
 		rx.MustUse(ctx, whyKey).node(ctx),
 		h.Div(h.ID("modal-root")))
 }

@@ -81,15 +81,17 @@ type answer[In, Out any] struct {
 
 // calc runs one procedure for a form and holds its latest answer.
 type calc[In, Out any] struct {
-	query   *rpc.QueryDef[In, Out]
-	busy    *rx.Signal[bool]
+	query *rpc.QueryDef[In, Out]
+	busy  *rx.Signal[bool]
+	// changed is true while the form says something else than the answer beside it.
+	changed *rx.Signal[bool]
 	last    *rx.Signal[answer[In, Out]]
 	heading *h.ElRef
 	started int
 }
 
 func newCalc[In, Out any](q *rpc.QueryDef[In, Out], first loaded[In, Out]) *calc[In, Out] {
-	return &calc[In, Out]{query: q, busy: rx.New(false), last: rx.NewEqual(answer[In, Out]{loaded: first}, nil), heading: &h.ElRef{}}
+	return &calc[In, Out]{query: q, busy: rx.New(false), changed: rx.New(false), last: rx.NewEqual(answer[In, Out]{loaded: first}, nil), heading: &h.ElRef{}}
 }
 
 // run asks the service and calls done, if given, when the answer is on the page. An answer that arrives after a newer question is dropped.
@@ -97,6 +99,7 @@ func (c *calc[In, Out]) run(ctx context.Context, in In, done func(ok bool)) {
 	c.started++
 	seq := c.started
 	c.busy.Set(true)
+	c.changed.Set(false)
 	app.Go(ctx, func(ctx context.Context) {
 		l := load(ctx, c.query, in)
 		if seq != c.started {
@@ -110,15 +113,37 @@ func (c *calc[In, Out]) run(ctx context.Context, in In, done func(ok bool)) {
 	})
 }
 
+// form is the form whose answer c holds. Typing or choosing marks the answer as out of date until the form is sent again.
+func (c *calc[In, Out]) form(label string, submit func(), body ...h.Item) h.Node {
+	mark := func(h.Event) { c.changed.Set(true) }
+	return h.Form(append([]h.Item{formStyle, h.Aria("label", label), h.Submit(submit), h.On("input", mark), h.On("change", mark)}, body...)...)
+}
+
+// watch marks the answer as out of date when a signal that read uses changes. It is for the check boxes and searchable lists, which are not native
+// fields and send no input event.
+func (c *calc[In, Out]) watch(ctx context.Context, read func(t *rx.Track)) {
+	first := true
+	rx.Effect(ctx, func(_ context.Context, t *rx.Track) {
+		read(t)
+		if !first {
+			c.changed.Set(true)
+		}
+		first = false
+	})
+}
+
 // result draws the latest answer, or what went wrong, and says out loud when it changes.
 func (c *calc[In, Out]) result(ctx context.Context, title string, draw func(ctx context.Context, in In, out Out) h.Node) h.Node {
-	return h.Section(stack, waiting, h.Aria("label", title), h.BindAttr("data-stale", func(t *rx.Track) string {
+	return h.Section(stack, waiting, h.Aria("label", title), h.BindAttr("data-busy", func(t *rx.Track) string {
 		if c.busy.Get(t) {
 			return "true"
 		}
 		return ""
 	}),
 		c.status(),
+		h.If(c.changed.Get, func(context.Context) h.Node {
+			return h.P(outOfDate, h.T("You changed the form. This result is for the earlier answers. Send the form to update it."))
+		}),
 		h.Key(func(t *rx.Track) int { return c.last.Get(t).Seq }, func(ctx context.Context, _ int) h.Node {
 			a := c.last.Peek()
 			if a.Problem != nil {

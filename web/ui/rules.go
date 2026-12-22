@@ -140,6 +140,7 @@ func rulePage(ctx context.Context, _ *router.Context, data rx.Read[ruleData]) h.
 	r := d.Why.Rule
 	c := newCalc(api.EvalRule, d.Example)
 	in := newRuleInputs(r, d.Example.In.Args)
+	c.watch(ctx, in.track)
 	submit := func() {
 		if args, ok := in.read(); ok {
 			c.run(ctx, api.EvalRequest{Rule: r.Name, Args: args}, c.reveal)
@@ -147,7 +148,7 @@ func rulePage(ctx context.Context, _ *router.Context, data rx.Read[ruleData]) h.
 	}
 	return page(r.Title, govTitle(r.Jurisdiction)+": "+ruleDoc(r), back,
 		h.Div(columns,
-			h.Form(formStyle, h.Submit(submit), h.Aria("label", "Try this rule"), h.H2(h2Style, h.T("Try this rule")), in.node(ctx), submitButton(ctx, "Work it out", c.busy)),
+			c.form("Try this rule", submit, h.H2(h2Style, h.T("Try this rule")), in.node(ctx), submitButton(ctx, "Work it out", c.busy)),
 			c.result(ctx, "Result", func(_ context.Context, in api.EvalRequest, out api.EvalResponse) h.Node {
 				return h.Div(stack, resultHeading(c.heading, "Result: "+formatResult(out.Unit, out.Value)), argsNode(r, in.Args, out))
 			})),
@@ -175,6 +176,16 @@ func newRuleInputs(r api.Rule, args []int64) *ruleInputs {
 		}
 	}
 	return f
+}
+
+// track reads every choice and check box of the form.
+func (f *ruleInputs) track(t *rx.Track) {
+	for _, p := range f.picks {
+		p.pick.Get(t)
+	}
+	for _, b := range f.flags {
+		b.Get(t)
+	}
 }
 
 func (f *ruleInputs) node(ctx context.Context) h.Node {

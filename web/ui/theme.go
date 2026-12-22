@@ -101,7 +101,7 @@ var (
 	narrowList  = style("max-inline-size: 48rem; min-width: 0")
 	sectionHead = style("margin: 0; font-size: 1.1875rem; line-height: 1.3; font-weight: 650")
 	// government carries the colour of one of the three governments as a rule in the margin. The heading beside it always says the name too.
-	government = style("--gov: var(--fw-border-strong); display: grid; gap: var(--fw-space-xs); min-width: 0; padding-inline-start: var(--fw-space-md); border-inline-start: 3px solid var(--gov); grid-template-columns: minmax(0, 1fr)",
+	government = style("--gov: var(--fw-muted); display: grid; gap: var(--fw-space-xs); min-width: 0; padding-inline-start: var(--fw-space-md); border-inline-start: 3px solid var(--gov); grid-template-columns: minmax(0, 1fr)",
 		css.AttrSel(`[data-gov="federal"]`, css.Decls("--gov: var(--gov-federal)")),
 		css.AttrSel(`[data-gov="florida"]`, css.Decls("--gov: var(--gov-florida)")),
 		css.AttrSel(`[data-gov="miami-dade"]`, css.Decls("--gov: var(--gov-miami-dade)")))
@@ -136,7 +136,9 @@ var (
 		css.Media("(min-width: 48rem)", css.Decls("grid-template-columns: repeat(3, minmax(0, 1fr))")))
 	headline = style("display: grid; gap: 0.3rem; align-content: start; border-block-start: 2px solid var(--fw-fg); padding-block-start: 0.7rem; min-width: 0")
 
-	waiting = style("transition: opacity 120ms", css.AttrSel(`[data-stale="true"]`, css.Decls("opacity: 0.55")))
+	waiting = style("transition: opacity 120ms", css.AttrSel(`[data-busy="true"]`, css.Decls("opacity: 0.55")))
+	// outOfDate marks an answer that no longer belongs to the form.
+	outOfDate = style("margin: 0; padding: 0.6rem var(--fw-space-md); border-inline-start: 3px solid var(--gov-florida); background: var(--fw-surface-alt); font-size: var(--fw-text-sm); color: var(--fw-fg)")
 )
 
 var (
@@ -173,3 +175,6 @@ var (
 
 // noScripts shows a text only in a browser with scripts turned off.
 var noScripts = style("display: none", css.Media("(scripting: none)", css.Decls("display: block")))
+
+// opening tells the reader that the next page is on its way. It waits a moment, so that it does not flash on a fast connection.
+var opening = style("position: fixed; inset-block-end: 1rem; inset-inline: 0; margin-inline: auto; inline-size: fit-content; padding: 0.5rem 1rem; border: 1px solid var(--fw-border-strong); border-radius: var(--fw-radius-lg); background: var(--fw-surface-elev); color: var(--fw-fg); font-size: var(--fw-text-sm); z-index: 5; animation: fw-fade 200ms 400ms both")

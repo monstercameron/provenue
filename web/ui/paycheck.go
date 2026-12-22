@@ -55,6 +55,7 @@ func paycheckPage(ctx context.Context, _ *router.Context, data rx.Read[paycheckR
 	credits, other, deductions, extra := moneyField(0), moneyField(0), moneyField(0), moneyField(0)
 	rate := reemploymentField(in.ReemploymentRate)
 	more := rx.New(false)
+	c.watch(ctx, func(t *rx.Track) { twoJobs.Get(t) })
 
 	submit := func() {
 		if !readAll(wages, ytd, credits, other, deductions, extra, rate) {
@@ -69,7 +70,7 @@ func paycheckPage(ctx context.Context, _ *router.Context, data rx.Read[paycheckR
 	}
 	return page("One paycheck", "See what is taken out of an employee's pay, what the employee receives, and what the paycheck costs you.",
 		h.Div(columns,
-			h.Form(formStyle, h.Submit(submit), h.Aria("label", "The paycheck"),
+			c.form("The paycheck", submit,
 				wages.node(ctx, "Pay before taxes", "Everything earned in this paycheck."),
 				ytd.node(ctx, "Already paid this year", "What you paid this employee earlier this year, before taxes. Some taxes stop once a yearly limit is reached."),
 				pickOne(ctx, "How often you pay", "", payday, paydays()...),

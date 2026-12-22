@@ -378,3 +378,22 @@ Rejected: listing them as "out of scope" in the final table. It would have been 
 ### 037 · 2026-12-22 10:16:39 · FINDING · Correction to 'A second round of rules': the start time
 
 That entry says the two rule writers were started at 10:21. They were started at 10:16. The time was written from memory instead of from the clock.
+
+### 038 · 2026-12-22 10:19:35 · RESULT · Speed: proved code costs nothing extra at run time
+
+Command: `go test -run xxx -bench Speed ./bench/differential`. Nanoseconds per call, kernel (with its range checks) / team A / team B:
+withholding 16.6 / 16.0 / 11.9; individual income tax 11.0 / 14.1 / 10.5; self-employment tax 9.7 / 10.6 / 9.9.
+One run on a busy laptop, so differences of a few nanoseconds mean nothing. The point is only that there is no penalty.
+
+### 039 · 2026-12-22 10:19:35 · RESULT · Planted faults in the conventional code: its own tests miss 27 of 410 (team A) and 36 of 456 (team B)
+
+Command: `go run ./bench/mutation/gomut -pkg teama` (and teamb). Each mutant is one small change: a sign, a comparison, a rounding function, a wrong
+constant or variable, a number off by one. A fault counts as real if it changes at least one of 100,000 answers per function.
+
+- Team A: 435 mutants, 4 do not compile, 21 change nothing, 383 caught by its tests, 27 missed (6.6% of the real ones).
+- Team B: 481 mutants, 5 do not compile, 20 change nothing, 420 caught, 36 missed (7.9%).
+- What gets missed: most often rounding up instead of to the nearest cent, and the top row of a rate table (37% changed to 38%), because no test used
+  an income that high.
+
+The same kinds of faults in the Lean rules are running now. First file finished (alcohol taxes): 109 valid faults, all 109 rejected by a theorem.
+A first attempt at that run hit its 11 GB memory limit after one file and was killed; the tool now retries a killed check instead of scoring it.
