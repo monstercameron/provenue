@@ -834,6 +834,16 @@ theorem leaseholdTax_cliff (x y : Int) :
 
 /-! ## Library lists -/
 
+/-- **Each table of divisors and rates belongs to its own kind of business, and dry-cleaning is taxed at 2%.**
+Law: Rules 12A-15.010(1)(b), 12A-15.011(1)(b) and (2)(b), 12A-15.012(2) and (3), F.A.C., rows "1%"; s. 212.12(2)(b); s. 376.70(1) ("2 percent").
+Says: worked amounts on $1,000.00, written from the printed 1% rows and not from the constants. Tax contained in the receipts: $47.62 for amusement machines (divisor 1.050), $67.69 for vended food (1.0726), $69.68 for other vended goods (1.0749),
+$69.85 for concession stands (1.0751), $68.03 for package stores (1.0730) and $69.85 for bars (1.0751). Tax added to the receipts: $73.00 for package stores and $75.10 for bars. Dry-cleaning tax: $20.00. Undisclosed sales tax: $100 for one period, $500 for seven.
+Why: these rules share proofs that hold for any table. They would accept a snack machine computed with the divisor of a slot machine. The need was found by planting such faults (bench/mutation). -/
+theorem salesMore_rates :
+    amusement.rule.run [100000, 4] = 4762 ∧ vendingFood.rule.run [100000, 4] = 6769 ∧ vendingOther.rule.run [100000, 4] = 6968 ∧ concession.rule.run [100000, 4] = 6985 ∧
+    packageIncluded.rule.run [100000, 4] = 6803 ∧ mixedIncluded.rule.run [100000, 4] = 6985 ∧ packageTax.rule.run [100000, 4] = 7300 ∧ mixedTax.rule.run [100000, 4] = 7510 ∧ dryCleaning.rule.run [100000] = 2000 ∧
+    ([1, 7].map fun p => salesHidden.rule.run [100000, p]) = [10000, 50000] := by decide +kernel
+
 def salesMoreRules : List Rule :=
   [useTax, serviceTax, cashTotal, cashChange, salesLate.rule, salesHidden.rule] ++ includedAll.map (·.rule) ++
   [packageTax.rule, mixedTax.rule, electricity, mobileHome, boatTax, commercialRent, remoteSeller, carSurcharge, tires.rule, batteries.rule, wireless.rule, dryCleaning.rule, leaseFactor, leaseholdValue, leaseholdTax,

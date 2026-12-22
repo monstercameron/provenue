@@ -5,9 +5,9 @@ One line per research record. A record is a tax, a fee, a penalty or a piece of 
 
 | Government | Records | With proved rules | Without |
 |---|---:|---:|---:|
-| United States | 116 | 86 | 30 |
-| State of Florida | 104 | 81 | 23 |
-| Miami-Dade County and its cities | 40 | 24 | 16 |
+| United States | 116 | 109 | 7 |
+| State of Florida | 104 | 82 | 22 |
+| Miami-Dade County and its cities | 40 | 28 | 12 |
 
 ## United States
 
@@ -21,14 +21,19 @@ One line per research record. A record is a tax, a fee, a penalty or a piece of 
 | Additional Medicare Tax, liability | 26 U.S.C. § 3101(b)(2) | `AdditionalMedicareLiability` |
 | Self-employment tax (SECA) | 26 U.S.C. § 1401(a) | `SelfEmploymentNetEarnings`, `SelfEmploymentSocialSecurity`, `SelfEmploymentMedicare`, `SelfEmploymentTax`, `OwnerTaxableIncome`, `QualifiedBusinessIncome` |
 | Federal unemployment tax (FUTA) | 26 U.S.C. § 3301 | `FutaTax`, `EmployerPayrollTaxes`, `FutaCreditAdjustment`, `FutaTaxForYear` |
+| FUTA credit reduction (states with unpaid federal loans) | 26 U.S.C. § 3302(c)(2)(A)(i) | `FutaTax` |
 | Federal income tax withholding: percentage method for automated payroll (Worksheet 1A) | IRS Pub. 15-T (2026), page 12, annual percentage method table, text line 762 | `FederalIncomeTaxWithheld`, `FederalIncomeTaxWithheldWholeDollars`, `FederalIncomeTaxWithheldOldForm`, `PaycheckTaxesWithheld`, `NetPay` |
 | Wage add-on for nonresident alien employees | IRS Pub. 15-T (2026), Table 1 (weekly row) | `NonresidentAlienAddOn` |
 | Withholding on supplemental wages (bonus, commission, severance) | IRS Pub. 15 (2026), section 7 | `SupplementalWageWithheld` |
 | Backup withholding on reportable payments | 26 U.S.C. § 3406(a)(1) | `BackupWithholding` |
 | Withholding on gambling winnings | 26 U.S.C. § 3402(q)(1) | `GamblingWinningsWithheld` |
+| Withholding on pensions, annuities and plan distributions | 26 U.S.C. § 3405(b)(1) | `PensionDistributionWithheld` |
 | Deposit schedule for payroll taxes | IRS Pub. 15 (2026), section 11 | `IsSemiweeklyDepositor`, `IsNextDayDepositDue`, `MayPayWithForm941`, `DepositShortfallAllowed` |
 | Reduced employment tax rates for misclassified workers | 26 U.S.C. § 3509(a)(1) | `MisclassifiedWorkerTax` |
+| Trust fund recovery penalty | 26 U.S.C. § 6672(a) | `TrustFundRecoveryPenalty` |
+| Household employer taxes ('nanny tax') | IRS Pub. 15 (2026) | `HouseholdWagesTaxable`, `HouseholdOwesFuta` |
 | Farm employer payroll taxes | 26 U.S.C. § 3121(a)(8)(B) | `FarmWagesTaxable` |
+| Railroad Retirement Tax Act taxes | 26 U.S.C. § 3221(a) | `RailroadTier1Employee`, `RailroadTier1Employer`, `RailroadTier2` |
 | Corporate income tax | 26 U.S.C. § 11(b) | `FederalCorporateIncomeTax`, `FederalCorporateTaxAfterFlorida`, `CorporateIncomeTaxesCombined` |
 | Individual income tax on business income (sole proprietors, partners, S corporation owners) | Form 1040-ES (2026), 2026 Tax Rate Schedules, text line 581 | `IndividualIncomeTax`, `StandardDeduction`, `OwnerTaxableIncome`, `IndividualIncomeTaxWithGains` |
 | Individual net capital gain rates (0/15/20/25/28%) | Rev. Proc. 2025-32 (2026 amounts) section 4.03 | `IndividualIncomeTaxWithGains` |
@@ -45,25 +50,41 @@ One line per research record. A record is a tax, a fee, a penalty or a piece of 
 | Bonus depreciation (section 168(k)) and qualified production property (168(n)) | 26 U.S.C. § 168(k)(1)(A) | `BonusDepreciation` |
 | Business interest limitation (section 163(j)) | 26 U.S.C. § 163(j)(1)(B) | `BusinessInterestAllowed` |
 | Corporate charitable deduction: 1% floor and 10% ceiling | 26 U.S.C. § 170(b)(2)(A)(i) | `CorporateCharitableDeduction` |
+| Individual charitable deduction floor (0.5%) | 26 U.S.C. § 170(b)(1)(I) | `CharitableDeductionAfterFloor` |
 | Net operating loss deduction (80% limit) | 26 U.S.C. § 172(a)(2)(A) | `NetOperatingLossDeduction` |
 | Excess business loss limit (section 461(l)) | Rev. Proc. 2025-32 (2026 amounts) section 4.31 | `ExcessBusinessLoss` |
 | Corporate estimated tax and underpayment addition | 26 U.S.C. § 6655(d)(1)(A) | `CorporateEstimatedInstallment`, `EstimatedTaxAddition` |
 | Individual estimated tax and underpayment addition | 26 U.S.C. § 6654(d)(1)(B)(i) | `OwnerEstimatedTaxRequired`, `OwnerEstimatedInstallment`, `EstimatedTaxAddition` |
 | Unrelated business income tax | 26 U.S.C. § 511(a)(1) | `UnrelatedBusinessIncomeTax` |
+| Small and captive insurance company alternative tax | Rev. Proc. 2025-32 (2026 amounts) section 4.37 | `SmallInsuranceCompanyTax` |
+| Partnership audit tax (imputed underpayment) | 26 U.S.C. § 6225(b)(1)(B) | `ImputedUnderpayment` |
+| Required payment for partnerships and S corporations with a non-calendar year | 26 U.S.C. § 7519(b) | `NetBaseYearIncome`, `FiscalYearRequiredPayment` |
+| Branch profits tax | 26 U.S.C. § 884(a) | `DividendEquivalentAmount`, `BranchProfitsTax` |
+| Tax on US-source gross transportation income | 26 U.S.C. § 887(a) | `ForeignTransportationIncomeTax` |
+| Excise taxes on undistributed income of REITs and mutual funds | 26 U.S.C. § 4981(a) | `ReitDistributionTax`, `FundDistributionTax` |
 | ACA: applicable large employer test | 26 U.S.C. § 4980H(c)(2)(A) | `AcaAverageEmployees`, `AcaIsLargeEmployer` |
 | ACA employer payment (a): no offer of coverage | Rev. Proc. 2025-26 | `AcaPaymentNoCoverage` |
 | ACA employer payment (b): coverage unaffordable or too thin | Rev. Proc. 2025-26 | `AcaPaymentInadequateCoverage` |
 | PCORI fee (health plan lives) | Notice 2025-61, IRB 2025-45 | `HealthPlanResearchFee` |
+| Excise taxes on group health plan failures (COBRA 4980B, market rules 4980D, 5000) | 26 U.S.C. § 4980B(b)(1) | `CobraFailureTax`, `HealthPlanFailureTax`, `HealthPlanFailureYearLimit`, `NonconformingHealthPlanTax` |
 | Employer credit for FICA on tips (section 45B) | Form 8846 (Rev. December 2026) line 4 | `TipCredit` |
+| Business credits: catalog | 26 U.S.C. § 45R(b) | `SmallEmployerHealthCredit`, `PensionStartupCredit`, `PensionContributionCredit`, `PaidLeaveCredit`, `ChildCareCredit`, `MilitaryDifferentialPayCredit` and 2 more |
 | Failure to file penalty | 26 U.S.C. § 6651(a)(1) | `LateReturnPenalty` |
 | Failure to pay penalty | 26 U.S.C. § 6651(a)(2) | `LatePaymentPenalty` |
 | Failure to deposit penalty | 26 U.S.C. § 6656(b)(1)(A)(i) | `LateDepositPenalty` |
 | IRS interest rates, 2026 by quarter | IRS, Quarterly interest rates (2026 table) | `IrsInterestRate`, `EstimatedTaxAddition` |
 | Late partnership or S corporation return | Rev. Proc. 2025-32 (2026 amounts) section 4.55 | `LatePassThroughReturn` |
 | Information return penalties (W-2, 1099) | Rev. Proc. 2025-32 (2026 amounts) section 4.57 | `InformationReturnPenalty`, `IntentionalInformationReturnPenalty` |
+| Accuracy-related, fraud, bad check and erroneous refund penalties | 26 U.S.C. § 6662(a) | `AccuracyOrFraudPenalty`, `IsSubstantialUnderstatement`, `BadCheckPenalty`, `ExcessiveRefundClaimPenalty` |
 | Withholding on US income paid to foreign persons (sections 1441, 1442) | 26 U.S.C. § 1442(a) | `ForeignPersonWithholding` |
 | Withholding on real estate bought from a foreign seller (FIRPTA) | 26 U.S.C. § 1445(a) | `ForeignSellerWithholding` |
 | Partnership withholding on foreign partners (section 1446) | 26 U.S.C. § 1446(b)(2)(A) | `ForeignPartnerWithholding` |
+| Excise taxes on retirement and benefit plans | 26 U.S.C. § 4975(a) | `ProhibitedTransactionTax`, `RetirementPlanExciseTax` |
+| Excise tax on golden parachute payments | 26 U.S.C. § 4999(a) | `ExcessParachutePayment`, `GoldenParachuteTax` |
+| Excise taxes on exempt organizations and foundations | 26 U.S.C. § 4940(a) | `FoundationInvestmentIncomeTax`, `SelfDealingTax`, `SelfDealingManagerTax`, `ExcessBenefitTax`, `ExcessBenefitManagerTax`, `ExemptOrganizationExecutivePayTax` and 2 more |
+| Excise on insiders' stock compensation in an expatriated corporation | 26 U.S.C. § 4985(a) | `InsiderStockCompensationTax` |
+| Excise on structured settlement factoring | 26 U.S.C. § 5891(a) | `StructuredSettlementFactoringTax` |
+| Customs duties, merchandise processing fee | 19 U.S.C. § 58c(a)(9)(A) | `MerchandiseProcessingFee`, `InformalEntryFee` |
 | Federal gasoline tax | Form 720 (Rev. June 2026), text line 60 | `HighwayFuelTax` |
 | Federal diesel and kerosene tax | Form 720 (Rev. June 2026), text line 41 | `HighwayFuelTax` |
 | Federal aviation fuel taxes | Form 720 (Rev. June 2026), text line 53 | `AviationFuelTax` |
@@ -81,6 +102,7 @@ One line per research record. A record is a tax, a fee, a penalty or a piece of 
 | Vaccine tax | 26 U.S.C. § 4131(b)(1) | `VaccineTax` |
 | Superfund tax on crude oil and petroleum products | Instructions for Form 6627 (Rev. January 2026) | `SuperfundPetroleumTax` |
 | Superfund tax on chemicals | 26 U.S.C. § 4661(b) | `SuperfundChemicalTax` |
+| Superfund tax on imported chemical substances | Instructions for Form 6627 (Rev. January 2026) | `ImportedSubstanceFallbackTax` |
 | Tax on ozone-depleting chemicals | 26 U.S.C. § 4681(b)(1)(B) | `OzoneChemicalTax`, `OzoneImportedProductTax` |
 | Sport fishing and archery equipment | 26 U.S.C. § 4161(a)(1)(A) | `SportFishingArcheryTax`, `FishingRodTax`, `ArrowShaftTax` |
 | Firearms and ammunition excise | 26 U.S.C. § 4181 | `FirearmsAmmunitionTax` |
@@ -99,39 +121,17 @@ One line per research record. A record is a tax, a fee, a penalty or a piece of 
 | Tobacco products tax | 26 U.S.C. § 5701(a)(1) | `SmallCigarCigaretteTax`, `LargeCigarTax`, `CigarettePaperTubeTax`, `TobaccoByWeightTax` |
 | Tobacco occupational tax | 26 U.S.C. § 5731(a) | `TobaccoOccupationalTax` |
 | Stock repurchase excise tax | 26 U.S.C. § 4501(a) | `StockRepurchaseExcise` |
+| Tax on federal procurement payments to foreign persons | 26 U.S.C. § 5000C(a) | `ForeignProcurementTax` |
 
 ### Without a rule
 
 | Tax or topic | Why |
 |---|---|
 | General federal rounding rules | Used by every rule in the kernel. |
-| FUTA credit reduction (states with unpaid federal loans) | Exact arithmetic on stated inputs. |
 | Federal income tax withholding: wage bracket tables (manual payroll) | A lookup table that restates the percentage method. Its best use is as the external test oracle for fed-income-tax-withholding-automated. |
-| Withholding on pensions, annuities and plan distributions | Paid by plan trustees and annuity payers, not by an ordinary operating business. |
-| Trust fund recovery penalty | Turns on who is responsible and on willfulness. |
-| Household employer taxes ('nanny tax') | Not a business employer; the rates are covered by the other payroll records. |
-| Railroad Retirement Tax Act taxes | Railroads only; replaces FICA for them. |
-| Individual charitable deduction floor (0.5%) | Personal deduction with several percentage tiers by type of charity. |
-| Small and captive insurance company alternative tax | Insurance companies only, with an audit-sensitive election. |
-| Partnership audit tax (imputed underpayment) | Arises only in an IRS examination. |
-| Required payment for partnerships and S corporations with a non-calendar year | A refundable deposit, not a tax, and rare. |
 | No deductions for trafficking in controlled substances | A legal classification, not a computation; the DEA schedule of marijuana was not researched. |
-| Branch profits tax | Foreign corporations only; treaties usually change the rate. |
-| Tax on US-source gross transportation income | Relevant to foreign lines calling at PortMiami, but most are exempt by treaty or reciprocity. |
-| Excise taxes on undistributed income of REITs and mutual funds | Investment vehicles only. |
-| Excise taxes on group health plan failures (COBRA 4980B, market rules 4980D, 5000) | The number of days and reasonable-cause relief need judgement. |
 | Deductions for tips and overtime (sections 224 and 225): employer effects | Employee's income tax; the employer only reports it. |
-| Business credits: catalog | Each credit rests on eligibility facts; candidates for a later phase. |
 | Work Opportunity Tax Credit (ended) | Expired in the code text current through 2026-12-17; Congress has often renewed it after the fact. |
-| Accuracy-related, fraud, bad check and erroneous refund penalties | Needs a finding of fault. |
-| Excise taxes on retirement and benefit plans | Fault-based and calculated by plan administrators. |
-| Excise tax on golden parachute payments | Needs valuation of contingent payments. |
-| Excise taxes on exempt organizations and foundations | Not ordinary businesses. |
-| Excise on insiders' stock compensation in an expatriated corporation | Extremely rare. |
-| Excise on structured settlement factoring | A single industry, and avoided by a court order. |
-| Customs duties, merchandise processing fee | Catalog only: thousands of tariff lines and fast-changing special duties. The current minimum and maximum fee were not researched. |
-| Superfund tax on imported chemical substances | The list of substances and rates changes through the year; needs a maintained table. |
-| Tax on federal procurement payments to foreign persons | Foreign government contractors only. |
 | Tax on designated drugs not under a Medicare price agreement | A handful of drug makers. |
 | Branded prescription drug fee | The IRS computes and bills it from data the company does not have. |
 
@@ -178,6 +178,7 @@ One line per research record. A record is a tax, a fee, a penalty or a piece of 
 | Reemployment tax late report penalty and interest | s. 443.141(1)(b), F.S. (2026) | `FloridaReemploymentLatePenalty` |
 | Reemployment tax for employee leasing companies | DOR employee leasing page | `FloridaLeasedWorkerReemploymentTax` |
 | Documentary stamp tax on deeds, Miami-Dade 60 cents per $100 | Rule 12B-4.012(1)(b), F.A.C. | `FloridaDeedTax` |
+| Miami-Dade discretionary surtax on deeds | Rule 12B-4.012(3), F.A.C. | `MiamiDadeDeedSurtax`, `MiamiDadeDeedTax` |
 | Documentary stamp tax on unsecured notes | s. 201.08(1)(a), F.S. (2026) | `FloridaNoteStampTax` |
 | Documentary stamp tax on recorded mortgages and liens | s. 201.08(1)(b), F.S. (2026) | `FloridaMortgageStampTax` |
 | Documentary stamp tax late penalty | s. 201.17(2)(b), F.S. (2026) | `FloridaStampTaxLatePenalty` |
@@ -232,7 +233,6 @@ One line per research record. A record is a tax, a fee, a penalty or a piece of 
 | Time limits for assessment | Procedure, not a tax amount. |
 | Florida net operating loss carryover | Needs a loss history by year and federal figures. |
 | Florida differences from federal taxable income for 2026 | Needs a second federal computation and asset records. |
-| Miami-Dade discretionary surtax on deeds | Same function with another constant and one yes/no input. |
 | Aviation fuel tax: repealed January 1, 2026 | No tax to compute. |
 | Natural gas fuel tax: deferred to 2030 | No tax to compute in 2026. |
 | Annual alcoholic beverage licence fees, large counties | Licence classification. |
@@ -265,6 +265,10 @@ One line per research record. A record is a tax, a fee, a penalty or a piece of 
 | Bal Harbour Village Resort Tax: 4% rooms, 2% food and beverage | Bal Harbour Village Fee Schedule FY 2027 (Code s. 18-29) | `BalHarbourResortTaxRooms`, `BalHarbourResortTaxFood`, `LocalRoomTaxes`, `AllRoomTaxes`, `BalHarbourResortTaxCommission`, `BalHarbourResortTaxLatePenalty` and 2 more |
 | Ad valorem property tax (real and tangible personal property), 2026 adopted millage, all authorities and municipalities | Miami-Dade Property Appraiser, 2026 Adopted Millage Rates | `PropertyLevy`, `CityMillage2026`, `CityDebtMillage2026`, `DistrictMillage2026`, `FireRescueMillage2026`, `LibraryMillage2026` and 5 more |
 | Ad valorem property tax (real and tangible personal property), 2025 adopted millage, all authorities and municipalities | Miami-Dade Property Appraiser, 2025 Adopted Millage Rates | `PropertyLevy`, `CityMillage2025`, `CityDebtMillage2025`, `DistrictMillage2025`, `FireRescueMillage2025`, `LibraryMillage2025` and 5 more |
+| Business tangible personal property: return and $25,000 exemption | Fla. Stat. s. 196.183(1) (2026) | `FloridaTangiblePropertyTax` |
+| Tangible personal property return: late, missing and omitted-property penalties | Fla. Stat. s. 193.072(1)(a) (2026) | `FloridaTangibleNoReturnPenalty`, `FloridaTangibleLatePenalty`, `FloridaTangibleOmittedPenalty` |
+| Early payment discount on property tax bills | Fla. Stat. s. 197.162(1) (2026) | `FloridaPropertyDiscountRate`, `FloridaPropertyTaxPayment` |
+| Cap on yearly assessment increases for business and other non-homestead real property (10% for 2026, 5% from 2027) | Fla. Stat. s. 193.1555(3) (2026) | `FloridaNonHomesteadAssessedValue` |
 | Documentary stamp tax on deeds in Miami-Dade: 60 cents state plus 45 cents county surtax per $100 | Fla. Dept. of Revenue, Documentary Stamp Tax page | `MiamiDadeDeedStateTax`, `MiamiDadeDeedSurtax`, `MiamiDadeDeedTax` |
 | Miami-Dade County Local Business Tax receipt | Miami-Dade County CITT, Operating Revenue Enhancement study (2012), Appendix E: Current Business Fees | `LocalBusinessTax`, `LocalBusinessTaxEatingPlace`, `LocalBusinessTaxParking`, `LocalBusinessTaxOfficeSpace` |
 | Local business tax: late and no-receipt penalties | Fla. Stat. s. 205.053(1) (2026) | `LocalBusinessTaxLatePenalty`, `LocalBusinessTaxNoReceiptPenalty` |
@@ -283,10 +287,6 @@ One line per research record. A record is a tax, a fee, a penalty or a piece of 
 | Tax or topic | Why |
 |---|---|
 | Effective lodging tax by location (derived table) | Derived from other records; useful as a cross-check of them, not as a separate rule. |
-| Business tangible personal property: return and $25,000 exemption | Exemption is a simple cap per return. |
-| Tangible personal property return: late, missing and omitted-property penalties | Stated percentages of the tax. |
-| Early payment discount on property tax bills | Percentage by payment month. |
-| Cap on yearly assessment increases for business and other non-homestead real property (10% for 2026, 5% from 2027) | A minimum of two numbers. It decides the taxable value fed to the non-school millage. |
 | Non-ad valorem assessments: special taxing districts, community development districts, PACE, business improvement districts | Amounts are set district by district, by lot, front foot or unit; there is no countywide rate. |
 | Municipal business tax receipts | Thirty-four separate city schedules with different categories; only Bal Harbour's was archived, as an example. |
 | Certificate of Use (zoning permit) and yearly renewals | One-time or yearly permit fee by use type; belongs in a checklist, not a tax formula. |

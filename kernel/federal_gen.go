@@ -2543,6 +2543,1431 @@ func intentionalInformationReturnPenalty(amountNotReported int64) int64 {
 	return max(infoReturnIntentional, halfUp(amountNotReported*infoReturnIntentionalRate, rateScale))
 }
 
+// TrustFundRecoveryPenalty computes what an owner, officer or bookkeeper owes personally when the
+// business withheld payroll taxes and did not pay them over: the whole of the withheld income tax and
+// the employees' share of Social Security and Medicare that is still unpaid. The employer's own share
+// is not included.
+//
+// Law: IRC 6672(a)
+func TrustFundRecoveryPenalty(withheldIncomeTax, employeeShare, paidOver, responsible int64) (int64, error) {
+	if withheldIncomeTax < 0 || withheldIncomeTax > 1_000_000_000_000 {
+		return 0, &RangeError{"TrustFundRecoveryPenalty", "withheldIncomeTax", withheldIncomeTax, 0, 1_000_000_000_000}
+	}
+	if employeeShare < 0 || employeeShare > 1_000_000_000_000 {
+		return 0, &RangeError{"TrustFundRecoveryPenalty", "employeeShare", employeeShare, 0, 1_000_000_000_000}
+	}
+	if paidOver < 0 || paidOver > 1_000_000_000_000 {
+		return 0, &RangeError{"TrustFundRecoveryPenalty", "paidOver", paidOver, 0, 1_000_000_000_000}
+	}
+	if responsible < 0 || responsible > 1 {
+		return 0, &RangeError{"TrustFundRecoveryPenalty", "responsible", responsible, 0, 1}
+	}
+	return trustFundRecoveryPenalty(withheldIncomeTax, employeeShare, paidOver, responsible), nil
+}
+
+func trustFundRecoveryPenalty(withheldIncomeTax, employeeShare, paidOver, responsible int64) int64 {
+	if responsible == 1 {
+		return max(0, withheldIncomeTax+employeeShare-paidOver)
+	}
+	return 0
+}
+
+// AccuracyOrFraudPenalty computes the penalty on the part of an income or payroll tax underpayment
+// that has one of these causes: 20% for negligence or a substantial understatement, 40% or 50% for the
+// graver cases the law lists, 75% for fraud. One part of an underpayment bears one of these rates,
+// never two.
+//
+// Law: IRC 6662(a), (h), (i), (j), (l), 6663(a)
+func AccuracyOrFraudPenalty(underpayment, cause int64) (int64, error) {
+	if underpayment < 0 || underpayment > 1_000_000_000_000 {
+		return 0, &RangeError{"AccuracyOrFraudPenalty", "underpayment", underpayment, 0, 1_000_000_000_000}
+	}
+	if cause < 0 || cause > 5 {
+		return 0, &RangeError{"AccuracyOrFraudPenalty", "cause", cause, 0, 5}
+	}
+	return accuracyOrFraudPenalty(underpayment, cause), nil
+}
+
+func accuracyOrFraudPenalty(underpayment, cause int64) int64 {
+	var unitRate int64
+	if cause == 0 {
+		unitRate = accuracyPenaltyRate
+	} else {
+		if cause == 1 {
+			unitRate = accuracyPenaltyRateGrossValuation
+		} else {
+			if cause == 2 {
+				unitRate = accuracyPenaltyRateNoSubstance
+			} else {
+				if cause == 3 {
+					unitRate = accuracyPenaltyRateForeignAsset
+				} else {
+					if cause == 4 {
+						unitRate = accuracyPenaltyRateNonItemizerGift
+					} else {
+						unitRate = fraudPenaltyRate
+					}
+				}
+			}
+		}
+	}
+	return halfUp(underpayment*unitRate, rateScale)
+}
+
+// IsSubstantialUnderstatement computes 1 if tax was understated by enough for the 20% penalty without
+// any proof of negligence: more than 10% of the correct tax and more than $5,000. For someone who
+// claims the business income (QBI) deduction 5% replaces 10%. For a C corporation: more than 10% of
+// the correct tax (at least $10,000), or more than $10 million.
+//
+// Law: IRC 6662(d)(1)
+func IsSubstantialUnderstatement(understatement, correctTax, taxpayer int64) (int64, error) {
+	if understatement < 0 || understatement > 1_000_000_000_000 {
+		return 0, &RangeError{"IsSubstantialUnderstatement", "understatement", understatement, 0, 1_000_000_000_000}
+	}
+	if correctTax < 0 || correctTax > 1_000_000_000_000 {
+		return 0, &RangeError{"IsSubstantialUnderstatement", "correctTax", correctTax, 0, 1_000_000_000_000}
+	}
+	if taxpayer < 0 || taxpayer > 2 {
+		return 0, &RangeError{"IsSubstantialUnderstatement", "taxpayer", taxpayer, 0, 2}
+	}
+	return isSubstantialUnderstatement(understatement, correctTax, taxpayer), nil
+}
+
+func isSubstantialUnderstatement(understatement, correctTax, taxpayer int64) int64 {
+	var share int64
+	if taxpayer == 1 {
+		share = understatementShareQbi
+	} else {
+		share = understatementShare
+	}
+	var least int64
+	if taxpayer == 2 {
+		least = understatementLeastCorporation
+	} else {
+		least = understatementLeast
+	}
+	general := max(correctTax*share, least*rateScale)
+	var limit int64
+	if taxpayer == 2 {
+		limit = min(general, understatementMostCorporation*rateScale)
+	} else {
+		limit = general
+	}
+	if understatement*rateScale <= limit {
+		return 0
+	}
+	return 1
+}
+
+// BadCheckPenalty computes the penalty when a check or electronic payment to the IRS is not honored:
+// 2% of it, or for a payment under $1,250 the smaller of $25 and the payment. None if the payer
+// reasonably believed it would be paid.
+//
+// Law: IRC 6657
+func BadCheckPenalty(payment int64) (int64, error) {
+	if payment < 0 || payment > 1_000_000_000_000 {
+		return 0, &RangeError{"BadCheckPenalty", "payment", payment, 0, 1_000_000_000_000}
+	}
+	return badCheckPenalty(payment), nil
+}
+
+func badCheckPenalty(payment int64) int64 {
+	if badCheckRateFrom <= payment {
+		return halfUp(payment*badCheckRate, rateScale)
+	}
+	return min(badCheckFlat, payment)
+}
+
+// ExcessiveRefundClaimPenalty computes 20% of the part of an income tax refund claim that was not
+// allowable, without reasonable cause. It does not apply to a part that already bears an accuracy or
+// fraud penalty.
+//
+// Law: IRC 6676(a)
+func ExcessiveRefundClaimPenalty(excessiveAmount int64) (int64, error) {
+	if excessiveAmount < 0 || excessiveAmount > 1_000_000_000_000 {
+		return 0, &RangeError{"ExcessiveRefundClaimPenalty", "excessiveAmount", excessiveAmount, 0, 1_000_000_000_000}
+	}
+	return excessiveRefundClaimPenalty(excessiveAmount), nil
+}
+
+func excessiveRefundClaimPenalty(excessiveAmount int64) int64 {
+	return halfUp(excessiveAmount*excessiveRefundRate, rateScale)
+}
+
+// ProhibitedTransactionTax computes the tax when a retirement plan lends to, buys from or otherwise
+// deals with its sponsor or another insider, or when employee deferrals are deposited late: 15% of the
+// amount involved for each year or part of a year, plus 100% if it is not corrected in time.
+//
+// Law: IRC 4975(a), (b)
+func ProhibitedTransactionTax(amountInvolved, years, notCorrected int64) (int64, error) {
+	if amountInvolved < 0 || amountInvolved > 1_000_000_000_000 {
+		return 0, &RangeError{"ProhibitedTransactionTax", "amountInvolved", amountInvolved, 0, 1_000_000_000_000}
+	}
+	if years < 0 || years > 100 {
+		return 0, &RangeError{"ProhibitedTransactionTax", "years", years, 0, 100}
+	}
+	if notCorrected < 0 || notCorrected > 1 {
+		return 0, &RangeError{"ProhibitedTransactionTax", "notCorrected", notCorrected, 0, 1}
+	}
+	return prohibitedTransactionTax(amountInvolved, years, notCorrected), nil
+}
+
+func prohibitedTransactionTax(amountInvolved, years, notCorrected int64) int64 {
+	var second int64
+	if notCorrected == 1 {
+		second = prohibitedTransactionRateUncorrected
+	} else {
+		second = 0
+	}
+	return halfUp(amountInvolved*(years*prohibitedTransactionRate+second), rateScale)
+}
+
+// RetirementPlanExciseTax computes one year's excise tax on an employer whose retirement plan has too
+// much or too little money in it, or that takes money back when the plan ends. The rate depends on
+// what went wrong, from 5% to 100%.
+//
+// Law: IRC 4971(a), (b), 4972(a), 4979(a), 4980(a), (d)
+func RetirementPlanExciseTax(amount, failure int64) (int64, error) {
+	if amount < 0 || amount > 1_000_000_000_000 {
+		return 0, &RangeError{"RetirementPlanExciseTax", "amount", amount, 0, 1_000_000_000_000}
+	}
+	if failure < 0 || failure > 7 {
+		return 0, &RangeError{"RetirementPlanExciseTax", "failure", failure, 0, 7}
+	}
+	return retirementPlanExciseTax(amount, failure), nil
+}
+
+func retirementPlanExciseTax(amount, failure int64) int64 {
+	var unitRate int64
+	if failure == 0 {
+		unitRate = planNondeductibleRate
+	} else {
+		if failure == 1 {
+			unitRate = planExcessContributionRate
+		} else {
+			if failure == 2 {
+				unitRate = planUnpaidMinimumRate
+			} else {
+				if failure == 3 {
+					unitRate = planDeficiencyRateMultiemployer
+				} else {
+					if failure == 4 {
+						unitRate = planDeficiencyRateCsec
+					} else {
+						if failure == 5 {
+							unitRate = planStillUnpaidRate
+						} else {
+							if failure == 6 {
+								unitRate = planReversionRate
+							} else {
+								unitRate = planReversionRateNoReplacement
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	return halfUp(amount*unitRate, rateScale)
+}
+
+// ExcessParachutePayment computes the part of an executive's change-of-control payments that the
+// company cannot deduct and on which the executive owes a 20% tax. Nothing if the payments are worth
+// less than three times the executive's average pay of the last five years; otherwise everything above
+// one times that average (or above proven reasonable pay for past work, if that is more).
+//
+// Law: IRC 280G(b)(1), (b)(2)(A), (b)(4)(B), (b)(5); 26 CFR 1.280G-1, Q&A 30, 38 and 39
+func ExcessParachutePayment(payments, presentValue, baseAmount, reasonablePay, exempt int64) (int64, error) {
+	if payments < 0 || payments > 1_000_000_000_000 {
+		return 0, &RangeError{"ExcessParachutePayment", "payments", payments, 0, 1_000_000_000_000}
+	}
+	if presentValue < 0 || presentValue > 1_000_000_000_000 {
+		return 0, &RangeError{"ExcessParachutePayment", "presentValue", presentValue, 0, 1_000_000_000_000}
+	}
+	if baseAmount < 0 || baseAmount > 1_000_000_000_000 {
+		return 0, &RangeError{"ExcessParachutePayment", "baseAmount", baseAmount, 0, 1_000_000_000_000}
+	}
+	if reasonablePay < 0 || reasonablePay > 1_000_000_000_000 {
+		return 0, &RangeError{"ExcessParachutePayment", "reasonablePay", reasonablePay, 0, 1_000_000_000_000}
+	}
+	if exempt < 0 || exempt > 1 {
+		return 0, &RangeError{"ExcessParachutePayment", "exempt", exempt, 0, 1}
+	}
+	return excessParachutePayment(payments, presentValue, baseAmount, reasonablePay, exempt), nil
+}
+
+func excessParachutePayment(payments, presentValue, baseAmount, reasonablePay, exempt int64) int64 {
+	if exempt == 1 {
+		return 0
+	}
+	if baseAmount*parachuteMultiple <= presentValue {
+		return max(0, payments-max(baseAmount, reasonablePay))
+	}
+	return 0
+}
+
+// GoldenParachuteTax computes the 20% tax an executive owes on the excess parachute payment, on top of
+// income tax. The company withholds it from the pay.
+//
+// Law: IRC 4999(a), 280G
+func GoldenParachuteTax(payments, presentValue, baseAmount, reasonablePay, exempt int64) (int64, error) {
+	if payments < 0 || payments > 1_000_000_000_000 {
+		return 0, &RangeError{"GoldenParachuteTax", "payments", payments, 0, 1_000_000_000_000}
+	}
+	if presentValue < 0 || presentValue > 1_000_000_000_000 {
+		return 0, &RangeError{"GoldenParachuteTax", "presentValue", presentValue, 0, 1_000_000_000_000}
+	}
+	if baseAmount < 0 || baseAmount > 1_000_000_000_000 {
+		return 0, &RangeError{"GoldenParachuteTax", "baseAmount", baseAmount, 0, 1_000_000_000_000}
+	}
+	if reasonablePay < 0 || reasonablePay > 1_000_000_000_000 {
+		return 0, &RangeError{"GoldenParachuteTax", "reasonablePay", reasonablePay, 0, 1_000_000_000_000}
+	}
+	if exempt < 0 || exempt > 1 {
+		return 0, &RangeError{"GoldenParachuteTax", "exempt", exempt, 0, 1}
+	}
+	return goldenParachuteTax(payments, presentValue, baseAmount, reasonablePay, exempt), nil
+}
+
+func goldenParachuteTax(payments, presentValue, baseAmount, reasonablePay, exempt int64) int64 {
+	return halfUp(excessParachutePayment(payments, presentValue, baseAmount, reasonablePay, exempt)*goldenParachuteRate, rateScale)
+}
+
+// FoundationInvestmentIncomeTax computes the 1.39% yearly tax on a private foundation's net investment
+// income, including capital gains.
+//
+// Law: IRC 4940(a)
+func FoundationInvestmentIncomeTax(netInvestmentIncome int64) (int64, error) {
+	if netInvestmentIncome < 0 || netInvestmentIncome > 1_000_000_000_000 {
+		return 0, &RangeError{"FoundationInvestmentIncomeTax", "netInvestmentIncome", netInvestmentIncome, 0, 1_000_000_000_000}
+	}
+	return foundationInvestmentIncomeTax(netInvestmentIncome), nil
+}
+
+func foundationInvestmentIncomeTax(netInvestmentIncome int64) int64 {
+	return halfUp(netInvestmentIncome*foundationInvestmentRate, rateScale)
+}
+
+// SelfDealingTax computes the tax on a founder, relative or business that deals with a private
+// foundation it is connected to: 10% of the amount involved for each year or part of a year, plus 200%
+// if the act is not undone in time.
+//
+// Law: IRC 4941(a)(1), (b)(1)
+func SelfDealingTax(amountInvolved, years, notCorrected int64) (int64, error) {
+	if amountInvolved < 0 || amountInvolved > 1_000_000_000_000 {
+		return 0, &RangeError{"SelfDealingTax", "amountInvolved", amountInvolved, 0, 1_000_000_000_000}
+	}
+	if years < 0 || years > 100 {
+		return 0, &RangeError{"SelfDealingTax", "years", years, 0, 100}
+	}
+	if notCorrected < 0 || notCorrected > 1 {
+		return 0, &RangeError{"SelfDealingTax", "notCorrected", notCorrected, 0, 1}
+	}
+	return selfDealingTax(amountInvolved, years, notCorrected), nil
+}
+
+func selfDealingTax(amountInvolved, years, notCorrected int64) int64 {
+	var second int64
+	if notCorrected == 1 {
+		second = selfDealingRateUncorrected
+	} else {
+		second = 0
+	}
+	return halfUp(amountInvolved*(years*selfDealingRate+second), rateScale)
+}
+
+// SelfDealingManagerTax computes the tax on a manager who knowingly took part: 5% of the amount
+// involved for each year or part of a year, at most $20,000 for each act, plus 50%, again at most
+// $20,000, for refusing to undo it.
+//
+// Law: IRC 4941(a)(2), (b)(2), (c)(2)
+func SelfDealingManagerTax(amountInvolved, years, refused int64) (int64, error) {
+	if amountInvolved < 0 || amountInvolved > 1_000_000_000_000 {
+		return 0, &RangeError{"SelfDealingManagerTax", "amountInvolved", amountInvolved, 0, 1_000_000_000_000}
+	}
+	if years < 0 || years > 100 {
+		return 0, &RangeError{"SelfDealingManagerTax", "years", years, 0, 100}
+	}
+	if refused < 0 || refused > 1 {
+		return 0, &RangeError{"SelfDealingManagerTax", "refused", refused, 0, 1}
+	}
+	return selfDealingManagerTax(amountInvolved, years, refused), nil
+}
+
+func selfDealingManagerTax(amountInvolved, years, refused int64) int64 {
+	var second int64
+	if refused == 1 {
+		second = min(halfUp(amountInvolved*selfDealingManagerRateRefusal, rateScale), selfDealingManagerMost)
+	} else {
+		second = 0
+	}
+	return min(halfUp(amountInvolved*(years*selfDealingManagerRate), rateScale), selfDealingManagerMost) + second
+}
+
+// ExcessBenefitTax computes the tax on an insider of a public charity who got more than fair value:
+// 25% of the excess, plus 200% if it is not paid back in time.
+//
+// Law: IRC 4958(a)(1), (b)
+func ExcessBenefitTax(excessBenefit, notCorrected int64) (int64, error) {
+	if excessBenefit < 0 || excessBenefit > 1_000_000_000_000 {
+		return 0, &RangeError{"ExcessBenefitTax", "excessBenefit", excessBenefit, 0, 1_000_000_000_000}
+	}
+	if notCorrected < 0 || notCorrected > 1 {
+		return 0, &RangeError{"ExcessBenefitTax", "notCorrected", notCorrected, 0, 1}
+	}
+	return excessBenefitTax(excessBenefit, notCorrected), nil
+}
+
+func excessBenefitTax(excessBenefit, notCorrected int64) int64 {
+	var second int64
+	if notCorrected == 1 {
+		second = excessBenefitRateUncorrected
+	} else {
+		second = 0
+	}
+	return halfUp(excessBenefit*(excessBenefitRate+second), rateScale)
+}
+
+// ExcessBenefitManagerTax computes 10% of the excess benefit, at most $20,000 for one transaction, for
+// a manager who knowingly approved it. All managers share one tax.
+//
+// Law: IRC 4958(a)(2), (d)(2)
+func ExcessBenefitManagerTax(excessBenefit int64) (int64, error) {
+	if excessBenefit < 0 || excessBenefit > 1_000_000_000_000 {
+		return 0, &RangeError{"ExcessBenefitManagerTax", "excessBenefit", excessBenefit, 0, 1_000_000_000_000}
+	}
+	return excessBenefitManagerTax(excessBenefit), nil
+}
+
+func excessBenefitManagerTax(excessBenefit int64) int64 {
+	return min(halfUp(excessBenefit*excessBenefitManagerRate, rateScale), excessBenefitManagerMost)
+}
+
+// ExemptOrganizationExecutivePayTax computes the tax a tax-exempt employer owes for one covered
+// employee: the corporate rate (21%) on pay above $1,000,000 and on any excess parachute payment.
+//
+// Law: IRC 4960(a), 11(b)
+func ExemptOrganizationExecutivePayTax(pay, excessParachute int64) (int64, error) {
+	if pay < 0 || pay > 1_000_000_000_000 {
+		return 0, &RangeError{"ExemptOrganizationExecutivePayTax", "pay", pay, 0, 1_000_000_000_000}
+	}
+	if excessParachute < 0 || excessParachute > 1_000_000_000_000 {
+		return 0, &RangeError{"ExemptOrganizationExecutivePayTax", "excessParachute", excessParachute, 0, 1_000_000_000_000}
+	}
+	return exemptOrganizationExecutivePayTax(pay, excessParachute), nil
+}
+
+func exemptOrganizationExecutivePayTax(pay, excessParachute int64) int64 {
+	return halfUp((max(0, pay-exemptExecutivePayFrom)+excessParachute)*corporateRate, rateScale)
+}
+
+// UniversityEndowmentTax computes the yearly tax on the net investment income of a private university
+// with at least 3,000 tuition-paying students, more than half of them in the United States. The rate
+// depends on endowment per student: 1.4% from $500,000, 4% above $750,000, 8% above $2,000,000, each
+// on all of the income.
+//
+// Law: IRC 4968(a) to (d)
+func UniversityEndowmentTax(netInvestmentIncome, endowment, students, tuitionPayingStudents int64) (int64, error) {
+	if netInvestmentIncome < 0 || netInvestmentIncome > 100_000_000_000_000 {
+		return 0, &RangeError{"UniversityEndowmentTax", "netInvestmentIncome", netInvestmentIncome, 0, 100_000_000_000_000}
+	}
+	if endowment < 0 || endowment > 100_000_000_000_000 {
+		return 0, &RangeError{"UniversityEndowmentTax", "endowment", endowment, 0, 100_000_000_000_000}
+	}
+	if students < 1 || students > 5_000_000 {
+		return 0, &RangeError{"UniversityEndowmentTax", "students", students, 1, 5_000_000}
+	}
+	if tuitionPayingStudents < 0 || tuitionPayingStudents > 5_000_000 {
+		return 0, &RangeError{"UniversityEndowmentTax", "tuitionPayingStudents", tuitionPayingStudents, 0, 5_000_000}
+	}
+	return universityEndowmentTax(netInvestmentIncome, endowment, students, tuitionPayingStudents), nil
+}
+
+func universityEndowmentTax(netInvestmentIncome, endowment, students, tuitionPayingStudents int64) int64 {
+	var rate int64
+	if endowmentStudentsFrom <= tuitionPayingStudents {
+		if students*endowmentLowFrom <= endowment {
+			if endowment <= students*endowmentMiddleAbove {
+				rate = endowmentRateLow
+			} else {
+				if endowment <= students*endowmentHighAbove {
+					rate = endowmentRateMiddle
+				} else {
+					rate = endowmentRateHigh
+				}
+			}
+		} else {
+			rate = 0
+		}
+	} else {
+		rate = 0
+	}
+	return halfUp(netInvestmentIncome*rate, rateScale)
+}
+
+// ExemptOrganizationExciseTax computes the first tax on a charity or private foundation for one
+// forbidden act or omission in one year. If it is not corrected in time, a second and much higher tax
+// follows, which is not computed here.
+//
+// Law: IRC 4911(a), 4912(a), 4942(a), 4943(a), 4944(a), 4945(a), 4955(a), 4966(a), 4967(a)
+func ExemptOrganizationExciseTax(amount, act int64) (int64, error) {
+	if amount < 0 || amount > 1_000_000_000_000 {
+		return 0, &RangeError{"ExemptOrganizationExciseTax", "amount", amount, 0, 1_000_000_000_000}
+	}
+	if act < 0 || act > 8 {
+		return 0, &RangeError{"ExemptOrganizationExciseTax", "act", act, 0, 8}
+	}
+	return exemptOrganizationExciseTax(amount, act), nil
+}
+
+func exemptOrganizationExciseTax(amount, act int64) int64 {
+	var unitRate int64
+	if act == 0 {
+		unitRate = foundationUndistributedRate
+	} else {
+		if act == 1 {
+			unitRate = foundationHoldingsRate
+		} else {
+			if act == 2 {
+				unitRate = foundationRiskyInvestmentRate
+			} else {
+				if act == 3 {
+					unitRate = foundationTaxableExpenditureRate
+				} else {
+					if act == 4 {
+						unitRate = charityExcessLobbyingRate
+					} else {
+						if act == 5 {
+							unitRate = charityLobbyingStatusLostRate
+						} else {
+							if act == 6 {
+								unitRate = charityPoliticalRate
+							} else {
+								if act == 7 {
+									unitRate = donorAdvisedDistributionRate
+								} else {
+									unitRate = donorAdvisedBenefitRate
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	return halfUp(amount*unitRate, rateScale)
+}
+
+// InsiderStockCompensationTax computes the tax on an officer, director or 10% owner of a company that
+// moves its tax home abroad: the highest capital gains rate (20%) on the value of stock pay held
+// around that date. Only if shareholders had to recognize gain on the move.
+//
+// Law: IRC 4985(a), 1(h)(1)(D)
+func InsiderStockCompensationTax(stockCompensation int64) (int64, error) {
+	if stockCompensation < 0 || stockCompensation > 1_000_000_000_000 {
+		return 0, &RangeError{"InsiderStockCompensationTax", "stockCompensation", stockCompensation, 0, 1_000_000_000_000}
+	}
+	return insiderStockCompensationTax(stockCompensation), nil
+}
+
+func insiderStockCompensationTax(stockCompensation int64) int64 {
+	return halfUp(stockCompensation*capitalGainRateHigh, rateScale)
+}
+
+// StructuredSettlementFactoringTax computes the tax on a business that buys an injured person's right
+// to future settlement payments: 40% of the difference between those payments, not discounted, and the
+// price paid. None if a court approved the sale in advance.
+//
+// Law: IRC 5891(a), (b)(1), (c)(4)
+func StructuredSettlementFactoringTax(paymentsAcquired, pricePaid, courtApproved int64) (int64, error) {
+	if paymentsAcquired < 0 || paymentsAcquired > 1_000_000_000_000 {
+		return 0, &RangeError{"StructuredSettlementFactoringTax", "paymentsAcquired", paymentsAcquired, 0, 1_000_000_000_000}
+	}
+	if pricePaid < 0 || pricePaid > 1_000_000_000_000 {
+		return 0, &RangeError{"StructuredSettlementFactoringTax", "pricePaid", pricePaid, 0, 1_000_000_000_000}
+	}
+	if courtApproved < 0 || courtApproved > 1 {
+		return 0, &RangeError{"StructuredSettlementFactoringTax", "courtApproved", courtApproved, 0, 1}
+	}
+	return structuredSettlementFactoringTax(paymentsAcquired, pricePaid, courtApproved), nil
+}
+
+func structuredSettlementFactoringTax(paymentsAcquired, pricePaid, courtApproved int64) int64 {
+	if courtApproved == 1 {
+		return 0
+	}
+	return halfUp(max(0, paymentsAcquired-pricePaid)*settlementFactoringRate, rateScale)
+}
+
+// CobraFailureTax computes the tax for failing to offer continued health coverage after one event such
+// as a dismissal: $100 a day for one person, $200 a day for a family. If the IRS finds it first,
+// excused days still cost up to $2,500 a person ($15,000 if the failures are more than minor).
+//
+// Law: IRC 4980B(b), (c)(1) to (c)(3)
+func CobraFailureTax(beneficiaries, days, excusedDays, foundByIrs int64) (int64, error) {
+	if beneficiaries < 0 || beneficiaries > 100 {
+		return 0, &RangeError{"CobraFailureTax", "beneficiaries", beneficiaries, 0, 100}
+	}
+	if days < 0 || days > 3_660 {
+		return 0, &RangeError{"CobraFailureTax", "days", days, 0, 3_660}
+	}
+	if excusedDays < 0 || excusedDays > 3_660 {
+		return 0, &RangeError{"CobraFailureTax", "excusedDays", excusedDays, 0, 3_660}
+	}
+	if foundByIrs < 0 || foundByIrs > 2 {
+		return 0, &RangeError{"CobraFailureTax", "foundByIrs", foundByIrs, 0, 2}
+	}
+	return cobraFailureTax(beneficiaries, days, excusedDays, foundByIrs), nil
+}
+
+func cobraFailureTax(beneficiaries, days, excusedDays, foundByIrs int64) int64 {
+	perDay := min(beneficiaries*cobraFailurePerDay, cobraFailurePerDayFamily)
+	full := days * perDay
+	counted := max(0, days-excusedDays) * perDay
+	var least int64
+	if foundByIrs == 0 {
+		least = 0
+	} else {
+		if foundByIrs == 1 {
+			least = cobraFailureLeast
+		} else {
+			least = cobraFailureLeastSerious
+		}
+	}
+	return max(counted, min(beneficiaries*least, full))
+}
+
+// HealthPlanFailureTax computes the tax when a group health plan breaks portability, nondiscrimination
+// or coverage rules, or when an employer reimburses individual policies outside a permitted
+// arrangement: $100 a day for each person affected. If the IRS finds it first, excused days still cost
+// up to $2,500 a person ($15,000 if the failures are more than minor).
+//
+// Law: IRC 4980D(b), (c)(1), (c)(2)
+func HealthPlanFailureTax(individuals, days, excusedDays, foundByIrs int64) (int64, error) {
+	if individuals < 0 || individuals > 5_000_000 {
+		return 0, &RangeError{"HealthPlanFailureTax", "individuals", individuals, 0, 5_000_000}
+	}
+	if days < 0 || days > 3_660 {
+		return 0, &RangeError{"HealthPlanFailureTax", "days", days, 0, 3_660}
+	}
+	if excusedDays < 0 || excusedDays > 3_660 {
+		return 0, &RangeError{"HealthPlanFailureTax", "excusedDays", excusedDays, 0, 3_660}
+	}
+	if foundByIrs < 0 || foundByIrs > 2 {
+		return 0, &RangeError{"HealthPlanFailureTax", "foundByIrs", foundByIrs, 0, 2}
+	}
+	return healthPlanFailureTax(individuals, days, excusedDays, foundByIrs), nil
+}
+
+func healthPlanFailureTax(individuals, days, excusedDays, foundByIrs int64) int64 {
+	perDay := individuals * healthPlanFailurePerDay
+	full := days * perDay
+	counted := max(0, days-excusedDays) * perDay
+	var least int64
+	if foundByIrs == 0 {
+		least = 0
+	} else {
+		if foundByIrs == 1 {
+			least = healthPlanFailureLeast
+		} else {
+			least = healthPlanFailureLeastSerious
+		}
+	}
+	return max(counted, min(individuals*least, full))
+}
+
+// HealthPlanFailureYearLimit computes the most a single employer pays for a year's failures that had
+// reasonable cause and were not willful neglect: the taxes themselves, limited to 10% of what it paid
+// for group health plans last year, and to $500,000.
+//
+// Law: IRC 4980B(c)(4)(A), 4980D(c)(3)(A)
+func HealthPlanFailureYearLimit(taxes, priorYearCost, law int64) (int64, error) {
+	if taxes < 0 || taxes > 1_000_000_000_000 {
+		return 0, &RangeError{"HealthPlanFailureYearLimit", "taxes", taxes, 0, 1_000_000_000_000}
+	}
+	if priorYearCost < 0 || priorYearCost > 1_000_000_000_000 {
+		return 0, &RangeError{"HealthPlanFailureYearLimit", "priorYearCost", priorYearCost, 0, 1_000_000_000_000}
+	}
+	if law < 0 || law > 1 {
+		return 0, &RangeError{"HealthPlanFailureYearLimit", "law", law, 0, 1}
+	}
+	return healthPlanFailureYearLimit(taxes, priorYearCost, law), nil
+}
+
+func healthPlanFailureYearLimit(taxes, priorYearCost, law int64) int64 {
+	var share int64
+	if law == 0 {
+		share = cobraFailureCapShare
+	} else {
+		share = healthPlanFailureCapShare
+	}
+	var most int64
+	if law == 0 {
+		most = cobraFailureCapMost
+	} else {
+		most = healthPlanFailureCapMost
+	}
+	return min(taxes, min(halfUp(priorYearCost*share, rateScale), most))
+}
+
+// NonconformingHealthPlanTax computes 25% of an employer's yearly spending on all its group health
+// plans if one of them ignores the rules on who pays first, the plan or Medicare.
+//
+// Law: IRC 5000(a)
+func NonconformingHealthPlanTax(planExpenses int64) (int64, error) {
+	if planExpenses < 0 || planExpenses > 1_000_000_000_000 {
+		return 0, &RangeError{"NonconformingHealthPlanTax", "planExpenses", planExpenses, 0, 1_000_000_000_000}
+	}
+	return nonconformingHealthPlanTax(planExpenses), nil
+}
+
+func nonconformingHealthPlanTax(planExpenses int64) int64 {
+	return halfUp(planExpenses*nonconformingPlanRate, rateScale)
+}
+
+// PensionDistributionWithheld computes the income tax a plan withholds from a payout that is not a
+// regular pension: 10% unless the person chooses otherwise on Form W-4R, and 20%, which cannot be
+// refused, when the money could have gone straight to another plan but is paid to the person.
+//
+// Law: IRC 3405(b), (c)
+func PensionDistributionWithheld(payment, kind int64) (int64, error) {
+	if payment < 0 || payment > 1_000_000_000_000 {
+		return 0, &RangeError{"PensionDistributionWithheld", "payment", payment, 0, 1_000_000_000_000}
+	}
+	if kind < 0 || kind > 3 {
+		return 0, &RangeError{"PensionDistributionWithheld", "kind", kind, 0, 3}
+	}
+	return pensionDistributionWithheld(payment, kind), nil
+}
+
+func pensionDistributionWithheld(payment, kind int64) int64 {
+	var rate int64
+	if kind == 0 {
+		rate = pensionLumpWithholdRate
+	} else {
+		if kind == 2 {
+			rate = pensionRolloverWithholdRate
+		} else {
+			rate = 0
+		}
+	}
+	return halfUp(payment*rate, rateScale)
+}
+
+// RailroadTier1Employee computes the tier 1 tax withheld from a railroad employee's paycheck. It takes
+// the place of Social Security and Medicare and uses the same rates and yearly limit.
+//
+// Law: IRC 3201(a), 3101(a), (b), 3231(e)(2); 26 CFR 31.3201-2
+func RailroadTier1Employee(wages, ytdWages int64) (int64, error) {
+	if wages < 0 || wages > 10_000_000_000 {
+		return 0, &RangeError{"RailroadTier1Employee", "wages", wages, 0, 10_000_000_000}
+	}
+	if ytdWages < 0 || ytdWages > 1_000_000_000_000 {
+		return 0, &RangeError{"RailroadTier1Employee", "ytdWages", ytdWages, 0, 1_000_000_000_000}
+	}
+	return railroadTier1Employee(wages, ytdWages), nil
+}
+
+func railroadTier1Employee(wages, ytdWages int64) int64 {
+	return halfUp(min(wages, max(0, ssWageBase-ytdWages))*ssRateEmployee+wages*medicareRateEmployee+min(wages, max(0, wages+ytdWages-additionalMedicareWithholdFrom))*additionalMedicareRate, rateScale)
+}
+
+// RailroadTier1Employer computes the tier 1 tax a railroad pays on a paycheck: the employer rates of
+// Social Security and Medicare, 6.2% up to the yearly limit and 1.45% on all pay.
+//
+// Law: IRC 3221(a), 3111(a), (b), 3231(e)(2)
+func RailroadTier1Employer(wages, ytdWages int64) (int64, error) {
+	if wages < 0 || wages > 10_000_000_000 {
+		return 0, &RangeError{"RailroadTier1Employer", "wages", wages, 0, 10_000_000_000}
+	}
+	if ytdWages < 0 || ytdWages > 1_000_000_000_000 {
+		return 0, &RangeError{"RailroadTier1Employer", "ytdWages", ytdWages, 0, 1_000_000_000_000}
+	}
+	return railroadTier1Employer(wages, ytdWages), nil
+}
+
+func railroadTier1Employer(wages, ytdWages int64) int64 {
+	return halfUp(min(wages, max(0, ssWageBase-ytdWages))*ssRateEmployer+wages*medicareRateEmployer, rateScale)
+}
+
+// RailroadTier2 computes the tier 2 railroad pension tax on a 2026 paycheck, on pay up to $137,100 a
+// year: 4.9% from the employee and 13.1% from the railroad. An employee representative pays 13.1%.
+//
+// Law: IRC 3201(b), 3211(b), 3221(b), 3241; 90 FR 53444
+func RailroadTier2(wages, ytdWages, payer int64) (int64, error) {
+	if wages < 0 || wages > 10_000_000_000 {
+		return 0, &RangeError{"RailroadTier2", "wages", wages, 0, 10_000_000_000}
+	}
+	if ytdWages < 0 || ytdWages > 1_000_000_000_000 {
+		return 0, &RangeError{"RailroadTier2", "ytdWages", ytdWages, 0, 1_000_000_000_000}
+	}
+	if payer < 0 || payer > 2 {
+		return 0, &RangeError{"RailroadTier2", "payer", payer, 0, 2}
+	}
+	return railroadTier2(wages, ytdWages, payer), nil
+}
+
+func railroadTier2(wages, ytdWages, payer int64) int64 {
+	var rate int64
+	if payer == 0 {
+		rate = railroadTier2Employee
+	} else {
+		if payer == 1 {
+			rate = railroadTier2Employer
+		} else {
+			rate = railroadTier2Representative
+		}
+	}
+	return halfUp(min(wages, max(0, railroadTier2Base-ytdWages))*rate, rateScale)
+}
+
+// HouseholdWagesTaxable computes the cash wages of one nanny, housekeeper or gardener that bear Social
+// Security and Medicare taxes in 2026: all of them once they reach $3,000 for the year, and none below
+// that.
+//
+// Law: IRC 3121(a)(7)(B), (x); IRS Pub. 15 (2026)
+func HouseholdWagesTaxable(cashWages int64) (int64, error) {
+	if cashWages < 0 || cashWages > 1_000_000_000_000 {
+		return 0, &RangeError{"HouseholdWagesTaxable", "cashWages", cashWages, 0, 1_000_000_000_000}
+	}
+	return householdWagesTaxable(cashWages), nil
+}
+
+func householdWagesTaxable(cashWages int64) int64 {
+	if householdWagesFrom <= cashWages {
+		return cashWages
+	}
+	return 0
+}
+
+// HouseholdOwesFuta computes 1 if cash wages to all household workers together reached $1,000 in any
+// calendar quarter of this year or last year. Then FUTA tax is due on the first $7,000 of each
+// worker's wages this year.
+//
+// Law: IRC 3306(a)(3); IRS Pub. 15 (2026), sec. 14
+func HouseholdOwesFuta(highestQuarterThisYear, highestQuarterLastYear int64) (int64, error) {
+	if highestQuarterThisYear < 0 || highestQuarterThisYear > 1_000_000_000_000 {
+		return 0, &RangeError{"HouseholdOwesFuta", "highestQuarterThisYear", highestQuarterThisYear, 0, 1_000_000_000_000}
+	}
+	if highestQuarterLastYear < 0 || highestQuarterLastYear > 1_000_000_000_000 {
+		return 0, &RangeError{"HouseholdOwesFuta", "highestQuarterLastYear", highestQuarterLastYear, 0, 1_000_000_000_000}
+	}
+	return householdOwesFuta(highestQuarterThisYear, highestQuarterLastYear), nil
+}
+
+func householdOwesFuta(highestQuarterThisYear, highestQuarterLastYear int64) int64 {
+	if householdFutaQuarterFrom <= max(highestQuarterThisYear, highestQuarterLastYear) {
+		return 1
+	}
+	return 0
+}
+
+// SmallInsuranceCompanyTax computes the 21% tax of a property and casualty insurer. A company,
+// including a captive, with premiums of at most $2,900,000 in 2026 that meets the diversification test
+// and elects section 831(b) pays it on investment income only.
+//
+// Law: IRC 831(a), (b), 11(b); Rev. Proc. 2025-32, sec. 4.37
+func SmallInsuranceCompanyTax(taxableIncome, investmentIncome, premiums, elected int64) (int64, error) {
+	if taxableIncome < -1_000_000_000_000 || taxableIncome > 1_000_000_000_000 {
+		return 0, &RangeError{"SmallInsuranceCompanyTax", "taxableIncome", taxableIncome, -1_000_000_000_000, 1_000_000_000_000}
+	}
+	if investmentIncome < -1_000_000_000_000 || investmentIncome > 1_000_000_000_000 {
+		return 0, &RangeError{"SmallInsuranceCompanyTax", "investmentIncome", investmentIncome, -1_000_000_000_000, 1_000_000_000_000}
+	}
+	if premiums < 0 || premiums > 1_000_000_000_000 {
+		return 0, &RangeError{"SmallInsuranceCompanyTax", "premiums", premiums, 0, 1_000_000_000_000}
+	}
+	if elected < 0 || elected > 1 {
+		return 0, &RangeError{"SmallInsuranceCompanyTax", "elected", elected, 0, 1}
+	}
+	return smallInsuranceCompanyTax(taxableIncome, investmentIncome, premiums, elected), nil
+}
+
+func smallInsuranceCompanyTax(taxableIncome, investmentIncome, premiums, elected int64) int64 {
+	if elected == 1 {
+		if premiums <= smallInsurerPremiumsMost {
+			return federalCorporateIncomeTax(investmentIncome)
+		}
+		return federalCorporateIncomeTax(taxableIncome)
+	}
+	return federalCorporateIncomeTax(taxableIncome)
+}
+
+// ImputedUnderpayment computes what a partnership itself pays when an audit raises its income: the
+// highest individual rate (37%) on the net increase, plus or minus changes in credits. No refund if
+// the result is negative.
+//
+// Law: IRC 6225(b)(1), 1(j)(2), 11(b); 26 CFR 301.6225-1(b)
+func ImputedUnderpayment(netIncrease, creditChange int64) (int64, error) {
+	if netIncrease < 0 || netIncrease > 1_000_000_000_000 {
+		return 0, &RangeError{"ImputedUnderpayment", "netIncrease", netIncrease, 0, 1_000_000_000_000}
+	}
+	if creditChange < -1_000_000_000_000 || creditChange > 1_000_000_000_000 {
+		return 0, &RangeError{"ImputedUnderpayment", "creditChange", creditChange, -1_000_000_000_000, 1_000_000_000_000}
+	}
+	return imputedUnderpayment(netIncrease, creditChange), nil
+}
+
+func imputedUnderpayment(netIncrease, creditChange int64) int64 {
+	return halfUp(max(0, netIncrease*highestIndividualRate+creditChange*rateScale), rateScale)
+}
+
+// NetBaseYearIncome computes the part of last year's income of a partnership or S corporation whose
+// tax is put off by its fiscal year: the income times deferral months over 12, plus the same share of
+// payments to owners that were not made during the deferral months.
+//
+// Law: IRC 7519(d)(1); 26 CFR 1.7519-1T(b)(5)
+func NetBaseYearIncome(netIncome, deferralMonths, ownerPayments, ownerPaymentsEarly int64) (int64, error) {
+	if netIncome < 0 || netIncome > 1_000_000_000_000 {
+		return 0, &RangeError{"NetBaseYearIncome", "netIncome", netIncome, 0, 1_000_000_000_000}
+	}
+	if deferralMonths < 0 || deferralMonths > 11 {
+		return 0, &RangeError{"NetBaseYearIncome", "deferralMonths", deferralMonths, 0, 11}
+	}
+	if ownerPayments < 0 || ownerPayments > 1_000_000_000_000 {
+		return 0, &RangeError{"NetBaseYearIncome", "ownerPayments", ownerPayments, 0, 1_000_000_000_000}
+	}
+	if ownerPaymentsEarly < 0 || ownerPaymentsEarly > 1_000_000_000_000 {
+		return 0, &RangeError{"NetBaseYearIncome", "ownerPaymentsEarly", ownerPaymentsEarly, 0, 1_000_000_000_000}
+	}
+	return netBaseYearIncome(netIncome, deferralMonths, ownerPayments, ownerPaymentsEarly), nil
+}
+
+func netBaseYearIncome(netIncome, deferralMonths, ownerPayments, ownerPaymentsEarly int64) int64 {
+	return halfUp(netIncome*deferralMonths+max(0, ownerPayments*deferralMonths-ownerPaymentsEarly*12), 12)
+}
+
+// FiscalYearRequiredPayment computes the deposit a partnership or S corporation makes for a section
+// 444 election, due May 15: 38% (the highest individual rate plus one point) of the deferred income,
+// less what is already on deposit. A negative result is refunded. Nothing until the amount first
+// exceeds $500.
+//
+// Law: IRC 7519(a), (b), (c)(1)
+func FiscalYearRequiredPayment(netBaseYearIncome, onDeposit, exceededBefore int64) (int64, error) {
+	if netBaseYearIncome < 0 || netBaseYearIncome > 1_000_000_000_000 {
+		return 0, &RangeError{"FiscalYearRequiredPayment", "netBaseYearIncome", netBaseYearIncome, 0, 1_000_000_000_000}
+	}
+	if onDeposit < 0 || onDeposit > 1_000_000_000_000 {
+		return 0, &RangeError{"FiscalYearRequiredPayment", "onDeposit", onDeposit, 0, 1_000_000_000_000}
+	}
+	if exceededBefore < 0 || exceededBefore > 1 {
+		return 0, &RangeError{"FiscalYearRequiredPayment", "exceededBefore", exceededBefore, 0, 1}
+	}
+	return fiscalYearRequiredPayment(netBaseYearIncome, onDeposit, exceededBefore), nil
+}
+
+func fiscalYearRequiredPayment(netBaseYearIncome, onDeposit, exceededBefore int64) int64 {
+	amount := halfUp(netBaseYearIncome*(highestIndividualRate+fiscalYearRateAdd), rateScale)
+	due := amount - onDeposit
+	if exceededBefore == 1 {
+		return due
+	}
+	if due <= fiscalYearPaymentAbove {
+		return min(0, due)
+	}
+	return due
+}
+
+// DividendEquivalentAmount computes U.S. business profits after tax, less any growth of the branch's
+// net equity (profit left in the business), plus any fall in it (earlier profit taken out), the latter
+// up to earlier profits not yet taxed.
+//
+// Law: IRC 884(b); 26 CFR 1.884-1(b)
+func DividendEquivalentAmount(earnings, equityStart, equityEnd, accumulated int64) (int64, error) {
+	if earnings < -1_000_000_000_000 || earnings > 1_000_000_000_000 {
+		return 0, &RangeError{"DividendEquivalentAmount", "earnings", earnings, -1_000_000_000_000, 1_000_000_000_000}
+	}
+	if equityStart < -1_000_000_000_000 || equityStart > 1_000_000_000_000 {
+		return 0, &RangeError{"DividendEquivalentAmount", "equityStart", equityStart, -1_000_000_000_000, 1_000_000_000_000}
+	}
+	if equityEnd < -1_000_000_000_000 || equityEnd > 1_000_000_000_000 {
+		return 0, &RangeError{"DividendEquivalentAmount", "equityEnd", equityEnd, -1_000_000_000_000, 1_000_000_000_000}
+	}
+	if accumulated < 0 || accumulated > 1_000_000_000_000 {
+		return 0, &RangeError{"DividendEquivalentAmount", "accumulated", accumulated, 0, 1_000_000_000_000}
+	}
+	return dividendEquivalentAmount(earnings, equityStart, equityEnd, accumulated), nil
+}
+
+func dividendEquivalentAmount(earnings, equityStart, equityEnd, accumulated int64) int64 {
+	growth := equityEnd - equityStart
+	if 0 <= growth {
+		return max(0, earnings-growth)
+	}
+	return max(0, earnings+min(0-growth, accumulated))
+}
+
+// BranchProfitsTax computes the 30% tax on profit that a foreign company takes out of its U.S. branch,
+// on top of the 21% corporate tax. A treaty may set a lower rate.
+//
+// Law: IRC 884(a), (e)
+func BranchProfitsTax(earnings, equityStart, equityEnd, accumulated, treatyRate int64) (int64, error) {
+	if earnings < -1_000_000_000_000 || earnings > 1_000_000_000_000 {
+		return 0, &RangeError{"BranchProfitsTax", "earnings", earnings, -1_000_000_000_000, 1_000_000_000_000}
+	}
+	if equityStart < -1_000_000_000_000 || equityStart > 1_000_000_000_000 {
+		return 0, &RangeError{"BranchProfitsTax", "equityStart", equityStart, -1_000_000_000_000, 1_000_000_000_000}
+	}
+	if equityEnd < -1_000_000_000_000 || equityEnd > 1_000_000_000_000 {
+		return 0, &RangeError{"BranchProfitsTax", "equityEnd", equityEnd, -1_000_000_000_000, 1_000_000_000_000}
+	}
+	if accumulated < 0 || accumulated > 1_000_000_000_000 {
+		return 0, &RangeError{"BranchProfitsTax", "accumulated", accumulated, 0, 1_000_000_000_000}
+	}
+	if treatyRate < 0 || treatyRate > 100_000 {
+		return 0, &RangeError{"BranchProfitsTax", "treatyRate", treatyRate, 0, 100_000}
+	}
+	return branchProfitsTax(earnings, equityStart, equityEnd, accumulated, treatyRate), nil
+}
+
+func branchProfitsTax(earnings, equityStart, equityEnd, accumulated, treatyRate int64) int64 {
+	return halfUp(dividendEquivalentAmount(earnings, equityStart, equityEnd, accumulated)*min(treatyRate, branchProfitsRate), rateScale)
+}
+
+// ForeignTransportationIncomeTax computes 4% of a foreign carrier's gross U.S. transportation income
+// (half of the income from voyages that start or end in the United States), unless its home country
+// exempts U.S. carriers or the income belongs to a U.S. office.
+//
+// Law: IRC 887(a)
+func ForeignTransportationIncomeTax(grossIncome int64) (int64, error) {
+	if grossIncome < 0 || grossIncome > 1_000_000_000_000 {
+		return 0, &RangeError{"ForeignTransportationIncomeTax", "grossIncome", grossIncome, 0, 1_000_000_000_000}
+	}
+	return foreignTransportationIncomeTax(grossIncome), nil
+}
+
+func foreignTransportationIncomeTax(grossIncome int64) int64 {
+	return halfUp(grossIncome*foreignTransportRate, rateScale)
+}
+
+// ReitDistributionTax computes 4% of the amount by which a real estate investment trust's
+// distributions for a year fall short of 85% of its ordinary income, 95% of its capital gains and last
+// year's shortfall.
+//
+// Law: IRC 4981(a), (b)
+func ReitDistributionTax(ordinaryIncome, capitalGain, priorShortfall, distributed int64) (int64, error) {
+	if ordinaryIncome < 0 || ordinaryIncome > 1_000_000_000_000 {
+		return 0, &RangeError{"ReitDistributionTax", "ordinaryIncome", ordinaryIncome, 0, 1_000_000_000_000}
+	}
+	if capitalGain < 0 || capitalGain > 1_000_000_000_000 {
+		return 0, &RangeError{"ReitDistributionTax", "capitalGain", capitalGain, 0, 1_000_000_000_000}
+	}
+	if priorShortfall < 0 || priorShortfall > 1_000_000_000_000 {
+		return 0, &RangeError{"ReitDistributionTax", "priorShortfall", priorShortfall, 0, 1_000_000_000_000}
+	}
+	if distributed < 0 || distributed > 1_000_000_000_000 {
+		return 0, &RangeError{"ReitDistributionTax", "distributed", distributed, 0, 1_000_000_000_000}
+	}
+	return reitDistributionTax(ordinaryIncome, capitalGain, priorShortfall, distributed), nil
+}
+
+func reitDistributionTax(ordinaryIncome, capitalGain, priorShortfall, distributed int64) int64 {
+	return halfUp(max(0, ordinaryIncome*reitOrdinaryShare+capitalGain*reitGainShare+priorShortfall*rateScale-distributed*rateScale), rateScale*max(1, rateScale/reitShortfallRate))
+}
+
+// FundDistributionTax computes 4% of the amount by which a mutual fund's distributions for a year fall
+// short of 98% of its ordinary income, 98.2% of its capital gains and last year's shortfall.
+//
+// Law: IRC 4982(a), (b)
+func FundDistributionTax(ordinaryIncome, capitalGain, priorShortfall, distributed int64) (int64, error) {
+	if ordinaryIncome < 0 || ordinaryIncome > 1_000_000_000_000 {
+		return 0, &RangeError{"FundDistributionTax", "ordinaryIncome", ordinaryIncome, 0, 1_000_000_000_000}
+	}
+	if capitalGain < 0 || capitalGain > 1_000_000_000_000 {
+		return 0, &RangeError{"FundDistributionTax", "capitalGain", capitalGain, 0, 1_000_000_000_000}
+	}
+	if priorShortfall < 0 || priorShortfall > 1_000_000_000_000 {
+		return 0, &RangeError{"FundDistributionTax", "priorShortfall", priorShortfall, 0, 1_000_000_000_000}
+	}
+	if distributed < 0 || distributed > 1_000_000_000_000 {
+		return 0, &RangeError{"FundDistributionTax", "distributed", distributed, 0, 1_000_000_000_000}
+	}
+	return fundDistributionTax(ordinaryIncome, capitalGain, priorShortfall, distributed), nil
+}
+
+func fundDistributionTax(ordinaryIncome, capitalGain, priorShortfall, distributed int64) int64 {
+	return halfUp(max(0, ordinaryIncome*fundOrdinaryShare+capitalGain*fundGainShare+priorShortfall*rateScale-distributed*rateScale), rateScale*max(1, rateScale/fundShortfallRate))
+}
+
+// ImportedSubstanceFallbackTax computes 10% of the customs value of an imported chemical substance
+// when the importer cannot show which taxed chemicals went into it and the IRS has set no rate. With
+// that information the tax is the tax on those chemicals (see SuperfundChemicalTax).
+//
+// Law: IRC 4671(b)(2); IRS Instructions for Form 6627
+func ImportedSubstanceFallbackTax(entryValue int64) (int64, error) {
+	if entryValue < 0 || entryValue > 1_000_000_000_000 {
+		return 0, &RangeError{"ImportedSubstanceFallbackTax", "entryValue", entryValue, 0, 1_000_000_000_000}
+	}
+	return importedSubstanceFallbackTax(entryValue), nil
+}
+
+func importedSubstanceFallbackTax(entryValue int64) int64 {
+	return halfUp(entryValue*importedSubstanceFallbackRate, rateScale)
+}
+
+// ForeignProcurementTax computes 2% of a federal contract payment to a foreign person for goods made
+// or services performed in a country without a procurement agreement with the United States. The
+// agency withholds it.
+//
+// Law: IRC 5000C(a)
+func ForeignProcurementTax(payment int64) (int64, error) {
+	if payment < 0 || payment > 1_000_000_000_000 {
+		return 0, &RangeError{"ForeignProcurementTax", "payment", payment, 0, 1_000_000_000_000}
+	}
+	return foreignProcurementTax(payment), nil
+}
+
+func foreignProcurementTax(payment int64) int64 {
+	return halfUp(payment*foreignProcurementRate, rateScale)
+}
+
+// MerchandiseProcessingFee computes the fee for a formal customs entry (in general, goods worth more
+// than $2,500): 0.3464% of the customs value, at least $33.58 and at most $651.50 (from October 2026:
+// $34.58 and $670.86), plus a surcharge for a paper entry. Customs duty is separate and not computed
+// here.
+//
+// Law: 19 U.S.C. 58c; 19 CFR 24.23(b)(1); CBP Dec. 25-10 and 26-14
+func MerchandiseProcessingFee(customsValue, fiscalYear, manual int64) (int64, error) {
+	if customsValue < 0 || customsValue > 1_000_000_000_000 {
+		return 0, &RangeError{"MerchandiseProcessingFee", "customsValue", customsValue, 0, 1_000_000_000_000}
+	}
+	if fiscalYear < 0 || fiscalYear > 1 {
+		return 0, &RangeError{"MerchandiseProcessingFee", "fiscalYear", fiscalYear, 0, 1}
+	}
+	if manual < 0 || manual > 1 {
+		return 0, &RangeError{"MerchandiseProcessingFee", "manual", manual, 0, 1}
+	}
+	return merchandiseProcessingFee(customsValue, fiscalYear, manual), nil
+}
+
+func merchandiseProcessingFee(customsValue, fiscalYear, manual int64) int64 {
+	var least int64
+	if fiscalYear == 0 {
+		least = customsProcessingLeast2026
+	} else {
+		least = customsProcessingLeast2027
+	}
+	var most int64
+	if fiscalYear == 0 {
+		most = customsProcessingMost2026
+	} else {
+		most = customsProcessingMost2027
+	}
+	var surcharge int64
+	if manual == 1 {
+		if fiscalYear == 0 {
+			surcharge = customsManualSurcharge2026
+		} else {
+			surcharge = customsManualSurcharge2027
+		}
+	} else {
+		surcharge = 0
+	}
+	return min(most, max(least, halfUp(customsValue*customsProcessingPer100, hundredDollars*microsPerCent))) + surcharge
+}
+
+// InformalEntryFee computes the flat fee for an informal customs entry (in general, goods worth up to
+// $2,500): $2.69 electronic, $8.06 on paper, $12.09 when a customs officer prepares it (from October
+// 2026: $2.77, $8.30 and $12.45).
+//
+// Law: 19 U.S.C. 58c; 19 CFR 24.23(b)(2); CBP Dec. 25-10 and 26-14
+func InformalEntryFee(fiscalYear, how int64) (int64, error) {
+	if fiscalYear < 0 || fiscalYear > 1 {
+		return 0, &RangeError{"InformalEntryFee", "fiscalYear", fiscalYear, 0, 1}
+	}
+	if how < 0 || how > 2 {
+		return 0, &RangeError{"InformalEntryFee", "how", how, 0, 2}
+	}
+	return informalEntryFee(fiscalYear, how), nil
+}
+
+func informalEntryFee(fiscalYear, how int64) int64 {
+	if fiscalYear == 0 {
+		if how == 0 {
+			return customsInformalAutomated2026
+		}
+		if how == 1 {
+			return customsInformalManual2026
+		}
+		return customsInformalByCbp2026
+	}
+	if how == 0 {
+		return customsInformalAutomated2027
+	}
+	if how == 1 {
+		return customsInformalManual2027
+	}
+	return customsInformalByCbp2027
+}
+
+// SmallEmployerHealthCredit computes the income tax credit for a small employer that pays at least
+// half of its employees' premiums through the SHOP marketplace: 50% (35% for a tax-exempt employer)
+// with up to 10 full-time employees and average pay up to $34,100, shrinking to nothing at 25
+// employees or twice that pay. For two years only.
+//
+// Law: IRC 45R(b), (c), (d); Rev. Proc. 2025-32
+func SmallEmployerHealthCredit(premiumsPaid, premiumLimit, fullTimeEmployees, averageWageThousands, taxExempt int64) (int64, error) {
+	if premiumsPaid < 0 || premiumsPaid > 1_000_000_000 {
+		return 0, &RangeError{"SmallEmployerHealthCredit", "premiumsPaid", premiumsPaid, 0, 1_000_000_000}
+	}
+	if premiumLimit < 0 || premiumLimit > 1_000_000_000 {
+		return 0, &RangeError{"SmallEmployerHealthCredit", "premiumLimit", premiumLimit, 0, 1_000_000_000}
+	}
+	if fullTimeEmployees < 0 || fullTimeEmployees > 5_000_000 {
+		return 0, &RangeError{"SmallEmployerHealthCredit", "fullTimeEmployees", fullTimeEmployees, 0, 5_000_000}
+	}
+	if averageWageThousands < 0 || averageWageThousands > 100_000 {
+		return 0, &RangeError{"SmallEmployerHealthCredit", "averageWageThousands", averageWageThousands, 0, 100_000}
+	}
+	if taxExempt < 0 || taxExempt > 1 {
+		return 0, &RangeError{"SmallEmployerHealthCredit", "taxExempt", taxExempt, 0, 1}
+	}
+	return smallEmployerHealthCredit(premiumsPaid, premiumLimit, fullTimeEmployees, averageWageThousands, taxExempt), nil
+}
+
+func smallEmployerHealthCredit(premiumsPaid, premiumLimit, fullTimeEmployees, averageWageThousands, taxExempt int64) int64 {
+	var rate int64
+	if taxExempt == 1 {
+		rate = smallHealthCreditRateExempt
+	} else {
+		rate = smallHealthCreditRate
+	}
+	wage := averageWageThousands * 10
+	left := max(0, smallHealthCreditSpan*(smallHealthCreditWage/hundredDollars)-max(0, fullTimeEmployees-smallHealthCreditFullUpTo)*(smallHealthCreditWage/hundredDollars)-smallHealthCreditSpan*max(0, wage-smallHealthCreditWage/hundredDollars))
+	credit := halfUp(min(premiumsPaid, premiumLimit)*rate*left, rateScale*(smallHealthCreditSpan*max(1, smallHealthCreditWage/hundredDollars)))
+	if fullTimeEmployees <= smallHealthCreditMostEmployees {
+		if wage <= smallHealthCreditWage/hundredDollars*2 {
+			return credit
+		}
+		return 0
+	}
+	return 0
+}
+
+// PensionStartupCredit computes the yearly credit, for three years, for the cost of setting up a first
+// retirement plan and teaching employees about it: all of the cost for an employer with up to 50
+// employees, half with 51 to 100. At most $250 for each eligible lower-paid employee, but never
+// limited below $500 nor allowed above $5,000.
+//
+// Law: IRC 45E(a), (b), (c), (e)(4)
+func PensionStartupCredit(startupCosts, employees, eligibleLowerPaid int64) (int64, error) {
+	if startupCosts < 0 || startupCosts > 1_000_000_000_000 {
+		return 0, &RangeError{"PensionStartupCredit", "startupCosts", startupCosts, 0, 1_000_000_000_000}
+	}
+	if employees < 0 || employees > 5_000_000 {
+		return 0, &RangeError{"PensionStartupCredit", "employees", employees, 0, 5_000_000}
+	}
+	if eligibleLowerPaid < 0 || eligibleLowerPaid > 5_000_000 {
+		return 0, &RangeError{"PensionStartupCredit", "eligibleLowerPaid", eligibleLowerPaid, 0, 5_000_000}
+	}
+	return pensionStartupCredit(startupCosts, employees, eligibleLowerPaid), nil
+}
+
+func pensionStartupCredit(startupCosts, employees, eligibleLowerPaid int64) int64 {
+	var rate int64
+	if employees <= planStartupSmallEmployees {
+		rate = planStartupCreditRateSmall
+	} else {
+		if employees <= planStartupMostEmployees {
+			rate = planStartupCreditRate
+		} else {
+			rate = 0
+		}
+	}
+	return min(halfUp(startupCosts*rate, rateScale), max(planStartupCreditFloor, min(eligibleLowerPaid*planStartupCreditPerEmployee, planStartupCreditMost)))
+}
+
+// PensionContributionCredit computes the extra credit for what a small employer pays into a new plan
+// for one employee, up to $1,000: all of it in the first two years, then 75%, 50%, 25% and nothing.
+// Above 50 employees it shrinks by 2% for each further employee. Employees paid more than an indexed
+// limit (first set at $100,000) do not count.
+//
+// Law: IRC 45E(f)
+func PensionContributionCredit(contribution, planYear, employees int64) (int64, error) {
+	if contribution < 0 || contribution > 1_000_000_000_000 {
+		return 0, &RangeError{"PensionContributionCredit", "contribution", contribution, 0, 1_000_000_000_000}
+	}
+	if planYear < 1 || planYear > 100 {
+		return 0, &RangeError{"PensionContributionCredit", "planYear", planYear, 1, 100}
+	}
+	if employees < 0 || employees > 5_000_000 {
+		return 0, &RangeError{"PensionContributionCredit", "employees", employees, 0, 5_000_000}
+	}
+	return pensionContributionCredit(contribution, planYear, employees), nil
+}
+
+func pensionContributionCredit(contribution, planYear, employees int64) int64 {
+	var share int64
+	if planYear <= 2 {
+		share = planContributionShareFirst
+	} else {
+		if planYear == 3 {
+			share = planContributionShareYear3
+		} else {
+			if planYear == 4 {
+				share = planContributionShareYear4
+			} else {
+				if planYear == 5 {
+					share = planContributionShareYear5
+				} else {
+					share = 0
+				}
+			}
+		}
+	}
+	left := max(0, rateScale-max(0, employees-planStartupSmallEmployees)*planContributionCutPerEmployee)
+	rate := share * left / rateScale
+	return halfUp(min(contribution, planContributionMostPerEmployee)*rate, rateScale)
+}
+
+// PaidLeaveCredit computes the income tax credit for wages paid during family or medical leave (or, by
+// election, for premiums of a policy that pays them): 12.5% when leave is paid at half of normal
+// wages, rising to 25% at full pay. Nothing below half pay. At most 12 weeks a year for each employee,
+// and only employees below a pay limit.
+//
+// Law: IRC 45S(a), (b), (c)(1)(B)
+func PaidLeaveCredit(leaveWages, payPercent int64) (int64, error) {
+	if leaveWages < 0 || leaveWages > 1_000_000_000_000 {
+		return 0, &RangeError{"PaidLeaveCredit", "leaveWages", leaveWages, 0, 1_000_000_000_000}
+	}
+	if payPercent < 0 || payPercent > 1_000 {
+		return 0, &RangeError{"PaidLeaveCredit", "payPercent", payPercent, 0, 1_000}
+	}
+	return paidLeaveCredit(leaveWages, payPercent), nil
+}
+
+func paidLeaveCredit(leaveWages, payPercent int64) int64 {
+	var rate int64
+	if paidLeaveLeastPercent <= payPercent {
+		rate = min(paidLeaveCreditRate+(payPercent-paidLeaveLeastPercent)*paidLeaveCreditStep, paidLeaveCreditRateMost)
+	} else {
+		rate = 0
+	}
+	return halfUp(leaveWages*rate, rateScale)
+}
+
+// ChildCareCredit computes the 2026 credit for an employer that builds, runs or pays for child care
+// for its employees: 40% of the cost (50% for a small business) plus 10% of the cost of helping
+// employees find care, at most $500,000 ($600,000 for a small business).
+//
+// Law: IRC 45F(a), (b)(1)
+func ChildCareCredit(careCosts, referralCosts, smallBusiness int64) (int64, error) {
+	if careCosts < 0 || careCosts > 1_000_000_000_000 {
+		return 0, &RangeError{"ChildCareCredit", "careCosts", careCosts, 0, 1_000_000_000_000}
+	}
+	if referralCosts < 0 || referralCosts > 1_000_000_000_000 {
+		return 0, &RangeError{"ChildCareCredit", "referralCosts", referralCosts, 0, 1_000_000_000_000}
+	}
+	if smallBusiness < 0 || smallBusiness > 1 {
+		return 0, &RangeError{"ChildCareCredit", "smallBusiness", smallBusiness, 0, 1}
+	}
+	return childCareCredit(careCosts, referralCosts, smallBusiness), nil
+}
+
+func childCareCredit(careCosts, referralCosts, smallBusiness int64) int64 {
+	var rate int64
+	if smallBusiness == 1 {
+		rate = childCareCreditRateSmall
+	} else {
+		rate = childCareCreditRate
+	}
+	var most int64
+	if smallBusiness == 1 {
+		most = childCareCreditMostSmall
+	} else {
+		most = childCareCreditMost
+	}
+	return min(halfUp(careCosts*rate+referralCosts*childCareReferralRate, rateScale), most)
+}
+
+// MilitaryDifferentialPayCredit computes 20% of what an employer pays one employee on active duty for
+// more than 30 days to make up the difference between military pay and wages, on at most $20,000 a
+// year.
+//
+// Law: IRC 45P(a), (b)(1)
+func MilitaryDifferentialPayCredit(differentialPay int64) (int64, error) {
+	if differentialPay < 0 || differentialPay > 1_000_000_000_000 {
+		return 0, &RangeError{"MilitaryDifferentialPayCredit", "differentialPay", differentialPay, 0, 1_000_000_000_000}
+	}
+	return militaryDifferentialPayCredit(differentialPay), nil
+}
+
+func militaryDifferentialPayCredit(differentialPay int64) int64 {
+	return halfUp(min(differentialPay, militaryPayCreditWages)*militaryPayCreditRate, rateScale)
+}
+
+// ResearchCredit computes 20% of research expenses above a base amount: the company's fixed-base
+// percentage (3% for the first five years of a newer company) times its average receipts of the last
+// four years, but at least half of this year's research expenses. Before the reduction that some
+// companies elect under section 280C(c).
+//
+// Law: IRC 41(a)(1), (c)(1), (c)(2)
+func ResearchCredit(researchExpenses, fixedBase, averageReceipts int64) (int64, error) {
+	if researchExpenses < 0 || researchExpenses > 1_000_000_000_000 {
+		return 0, &RangeError{"ResearchCredit", "researchExpenses", researchExpenses, 0, 1_000_000_000_000}
+	}
+	if fixedBase < 0 || fixedBase > 16_000 {
+		return 0, &RangeError{"ResearchCredit", "fixedBase", fixedBase, 0, 16_000}
+	}
+	if averageReceipts < 0 || averageReceipts > 1_000_000_000_000 {
+		return 0, &RangeError{"ResearchCredit", "averageReceipts", averageReceipts, 0, 1_000_000_000_000}
+	}
+	return researchCredit(researchExpenses, fixedBase, averageReceipts), nil
+}
+
+func researchCredit(researchExpenses, fixedBase, averageReceipts int64) int64 {
+	return halfUp(max(0, researchExpenses*rateScale-max(averageReceipts*fixedBase, researchExpenses*researchBaseLeast)), rateScale*max(1, rateScale/researchCreditRate))
+}
+
+// ResearchCreditSimplified computes 14% of research expenses above half of their average over the last
+// three years, or 6% of this year's expenses if any of those three years had none. Before the
+// reduction that some companies elect under section 280C(c).
+//
+// Law: IRC 41(c)(4)
+func ResearchCreditSimplified(researchExpenses, oneYearAgo, twoYearsAgo, threeYearsAgo int64) (int64, error) {
+	if researchExpenses < 0 || researchExpenses > 1_000_000_000_000 {
+		return 0, &RangeError{"ResearchCreditSimplified", "researchExpenses", researchExpenses, 0, 1_000_000_000_000}
+	}
+	if oneYearAgo < 0 || oneYearAgo > 1_000_000_000_000 {
+		return 0, &RangeError{"ResearchCreditSimplified", "oneYearAgo", oneYearAgo, 0, 1_000_000_000_000}
+	}
+	if twoYearsAgo < 0 || twoYearsAgo > 1_000_000_000_000 {
+		return 0, &RangeError{"ResearchCreditSimplified", "twoYearsAgo", twoYearsAgo, 0, 1_000_000_000_000}
+	}
+	if threeYearsAgo < 0 || threeYearsAgo > 1_000_000_000_000 {
+		return 0, &RangeError{"ResearchCreditSimplified", "threeYearsAgo", threeYearsAgo, 0, 1_000_000_000_000}
+	}
+	return researchCreditSimplified(researchExpenses, oneYearAgo, twoYearsAgo, threeYearsAgo), nil
+}
+
+func researchCreditSimplified(researchExpenses, oneYearAgo, twoYearsAgo, threeYearsAgo int64) int64 {
+	smallest := min(oneYearAgo, min(twoYearsAgo, threeYearsAgo))
+	simplified := halfUp(max(0, researchExpenses*(3*max(1, rateScale/researchSimplifiedBase))-(oneYearAgo+twoYearsAgo+threeYearsAgo))*researchSimplifiedRate, 3*max(1, rateScale/researchSimplifiedBase)*rateScale)
+	if smallest <= 0 {
+		return halfUp(researchExpenses*researchNewcomerRate, rateScale)
+	}
+	return simplified
+}
+
+// CharitableDeductionAfterFloor computes the part of an individual's itemized charitable gifts that
+// can be deducted from 2026: only what exceeds half a percent of adjusted gross income. Gifts made by
+// a partnership or S corporation count at the owner's level.
+//
+// Law: IRC 170(b)(1)(H), (I)
+func CharitableDeductionAfterFloor(gifts, contributionBase int64) (int64, error) {
+	if gifts < 0 || gifts > 1_000_000_000_000 {
+		return 0, &RangeError{"CharitableDeductionAfterFloor", "gifts", gifts, 0, 1_000_000_000_000}
+	}
+	if contributionBase < 0 || contributionBase > 1_000_000_000_000 {
+		return 0, &RangeError{"CharitableDeductionAfterFloor", "contributionBase", contributionBase, 0, 1_000_000_000_000}
+	}
+	return charitableDeductionAfterFloor(gifts, contributionBase), nil
+}
+
+func charitableDeductionAfterFloor(gifts, contributionBase int64) int64 {
+	return halfUp(max(0, gifts*rateScale-contributionBase*individualGiftFloor), rateScale)
+}
+
 // HighwayFuelTax computes the federal tax on gasoline, diesel and kerosene, including the 0.1 cent for
 // the leaking tank fund. Owed by the terminal position holder, refiner or importer; a business that
 // buys fuel at the pump has already paid it in the price.

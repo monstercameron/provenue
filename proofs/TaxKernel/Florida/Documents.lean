@@ -57,6 +57,13 @@ theorem note_le_mortgage (x : Int) : note.run [x] ≤ mortgage.rule.run [x] ∧ 
     (x ≤ 70000000 → min ((x + (10000 - 1)) / 10000 * 35) 245000 = (x + (10000 - 1)) / 10000 * 35)
   omega
 
+/-- **Each document tax uses the rate of its own law.**
+Law: ss. 201.02(1)(a) (70 cents per $100 on deeds), 201.08(1)(b) (35 cents per $100 on mortgages), 199.133(1) (2 mills on secured debt), quoted at the constants.
+Says: worked amounts, written from the words of the law and not from the constants: a $100,000.00 deed owes $700.00, and one cent more of price owes $700.70; a $100,000.00 mortgage owes $350.00 stamp tax and $200.00 intangible tax.
+Why: deed and mortgage share a proof that holds for any rate per $100. It would accept a deed taxed at the mortgage rate, half of what is owed. The need was found by planting that fault (bench/mutation). -/
+theorem document_rates :
+    deedOther.rule.run [10000000] = 70000 ∧ deedOther.rule.run [10000001] = 70070 ∧ mortgage.rule.run [10000000] = 35000 ∧ intangible.rule.run [10000000] = 20000 := by decide +kernel
+
 def documentRules : List Rule := [deedOther.rule, mortgage.rule, note, intangible.rule]
 def documentParams : List Param := [deedRate, noteRate, noteCap, intangibleRate]
 end TaxKernel.Florida

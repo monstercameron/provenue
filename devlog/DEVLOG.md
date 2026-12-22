@@ -456,3 +456,47 @@ round because the plain text of the act loses its strike-out marks.
 Mistakes on merging (lead): two Lean names already existed in another file, and the first rename hit a third. The notes tool reported one rule as unexplained because it stopped reading a theorem
 at the first ":=" of a `let`. While fixing that, a real weakness showed: when two files use the same Lean name (`interest`, `tires`), a theorem about one counted as an explanation of the
 other. No rule had slipped through that way; the tool now prefers the name in the same file.
+
+### 044 · 2026-12-22 11:07:35 · RESULT · 51 federal special-case rules merged: 385 rules, 1,760 constants, 106,546 test values
+
+`TaxKernel/Federal/Special.lean`: trust fund penalty, accuracy and fraud penalties, retirement plan and parachute taxes, excise taxes on exempt organizations, health plan failures, railroad taxes, household wages, small insurers, partnership audits, REIT and fund
+payouts, customs processing fees, and employer credits (health, pension, paid leave, child care, military pay, research). 22 research records that had no rule now have one, some only in part (customs duties, for example, need the tariff schedule, which is not archived).
+The author worked from 10:16:34 to 10:37:11.
+
+After the merge `make verify` ran in one go in 36 s with warm caches: 385 rules, 363 of them exported; 1,781 constants compared with 230 source files, 0 problems; 2,337 theorems (compiler-generated ones included) on the three standard axioms;
+412 headline theorems with notes, 136 lemmas; all Go tests pass; outside comparison unchanged. Coverage: 219 of 260 research records have at least one proved rule (109 of 116 federal, 82 of 104 Florida, 28 of 40 Miami-Dade).
+
+Found by the author while proving:
+- Golden parachutes: $299,999.99 on a $100,000 base owes nothing, $300,000 owes $40,000.
+- A university endowment one cent past a limit goes from $1.4 million to $4 million, or from $4 million to $8 million (income of $100 million, 3,000 students).
+- An insurer electing the small company tax: one cent of premium past $2,900,000 moves the example from $21,000 to $336,000.
+- A household worker paid $2,999.99 costs no payroll tax, $3,000 costs $459.
+- Eighteen employees at an average wage of $51,000 meet both limits of the small employer health credit and get a credit of zero.
+- The "minimum" health plan penalty of $2,500 can end up as $1,000, because the yearly maximum is applied after it.
+- One dollar of research in each of the last three years raises the simplified research credit on $100,000 from $6,000 to $13,999.93.
+
+Sources that disagree: our record gave the customs processing fee as 0.21%, the regulation says 0.3464%; the customs notice for fiscal 2027 prints its inflation factor once as 38.222% and twice as 38.322%, and only the second fits its fees; 26 CFR 301.6657-1 still prints
+the bad check penalty as it was before the statute changed.
+
+Errors on the way (author's report): a named value made only of constants printed as a Go `int` and did not compile, which no Lean check sees; five rules first refused by the safety check because a divisor was itself a quotient; three name clashes with files not imported; one
+theorem first stated as "A or B"; one wrong comment; three wrong paragraph numbers in citations; about five failed builds.
+
+### 045 · 2026-12-22 11:07:35 · FINDING · Complete wrong-constant pass: 11 of 318 real faults missed, all in rules built from shared proofs; theorems with worked amounts added
+
+Command: `bench/mutation/lean.py -op 'wrong constant'` over every rule file, no limit per file. 509 planted, 190 did not compile, 1 changed no answer, 318 real, 307 rejected by a theorem, 11 missed. (The excise file already had its new theorem, so its six gaps are not in this count.)
+
+Missed: the stock buyback tax and personal holding company tax; the deed tax; the penalty for equipment left off a return; dry-cleaning; gross receipts tax; food tax in Miami Beach, Bal Harbour and Surfside; the fraud penalty in Surfside and Bal Harbour.
+Every one is a rule whose only theorem is the shared one ("nearest cent to amount times rate, for any rate"). In the two files written after this gap was known (Florida industries, federal special cases) nothing was missed.
+
+What was done: nine new theorems (`flat_income_rates`, `document_rates`, `filing_rates`, `salesMore_rates`, `utility_flat_rates`, `city_rates`, `utility_tables`, `noReceipt_rate`, `ownerInstallment_correct`). Eight state worked amounts written from the words of the law, not from the constants.
+The ninth closes the one missed rounding fault: an owner's installment is the nearest cent to a quarter of the yearly amount for all inputs; before, two examples without cents were all there was. All nine were accepted on the first run.
+The table theorem for utility taxes says in its note what it cannot see: the electricity and natural gas tables hold the same rates, so exchanging them changes no amount.
+
+The complete planted-fault run is now being repeated with the same faults. Both results will be published: the first run in `bench/mutation/RESULTS-first-run.md`, the new one in `RESULTS.md`.
+
+### 046 · 2026-12-22 11:07:35 · PROBLEM · The public build failed twice; both times the lead had pushed before running everything
+
+GitHub's run of the whole chain failed on two pushed commits.
+1. The commit that added the 46 Florida industry rules: `TestPlainLabels` rejected the label "Alcohol by volume in thousandths of a percent". The label had been corrected in the working copy minutes later, but the push came first.
+2. The commit with the first planted-fault results: research record ids had been added to some Lean rules without printing the Go again. The step "the committed kernel is exactly what the proofs print" caught it.
+No tax amount was wrong in either case. The lesson: a 30-minute commit rhythm and a checked main branch pull against each other. The second gate did what it is for: it makes it impossible to change a rule and forget the code without anyone noticing.

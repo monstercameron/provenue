@@ -650,6 +650,17 @@ theorem florida_official_examples :
 
 /-! ## Library lists -/
 
+/-- **Each Florida late penalty uses the percentage, ceiling and minimum of its own law.**
+Law: ss. 213.24(3)(c), 220.801(1), 201.17(2)(b), 203.01(2)(a), 193.072(1)(a) to (c), quoted at the constants.
+Says: worked amounts on $1,000.00, written from the words of the law and not from the constants. Collection fee: $100. Corporate return with tax due: $100 one month late, $500 at seven months. Stamp tax and gross receipts tax: $100 up to
+30 days late, $200 on day 31, $500 at 200 days; on $1.00 of tax, $10. Equipment tax: $250 with no return, $50 one month late, $250 at seven months, $150 for property left off the return.
+Why: these rules share proofs that hold for any percentage. They would accept 25% for property left off, where the law says 15%. The need was found by planting such faults (bench/mutation). -/
+theorem filing_rates :
+    collectionFee.rule.run [100000] = 10000 ∧ ([1, 7].map fun m => corpLateTax.rule.run [100000, m]) = [10000, 50000] ∧
+    ([1, 30, 31, 200].map fun d => stampLate.rule.run [100000, d]) = [10000, 10000, 20000, 50000] ∧ stampLate.rule.run [100, 1] = 1000 ∧
+    ([1, 30, 31, 200].map fun d => grossLate.rule.run [100000, d]) = [10000, 10000, 20000, 50000] ∧ grossLate.rule.run [100, 1] = 1000 ∧
+    tppNoReturn.rule.run [100000] = 25000 ∧ ([1, 7].map fun m => tppLate.rule.run [100000, m]) = [5000, 25000] ∧ tppOmitted.rule.run [100000] = 15000 := by decide +kernel
+
 def filingRules : List Rule :=
   [interestFactor, interest, collectionFee.rule, installment, underpayment, estimatePenalty, estimateInterest, corpLateTax.rule, corpLate, rtLate, leased, stampLate.rule, grossLate.rule, levy, nonHomestead,
    tppTax, tppNoReturn.rule, tppLate.rule, tppOmitted.rule, discountRate, discounted, plan, delinquency, annualReport]

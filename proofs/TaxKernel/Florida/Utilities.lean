@@ -231,6 +231,12 @@ theorem surplusFee_correct (x r : Int) (hx : 0 ≤ x) :
 
 /-! ## Library lists -/
 
+/-- **The gross receipts tax is 2.5% and the surplus lines tax 4.94%.**
+Law: s. 203.01(1)(b)1. ("2.5 percent"); s. 626.932(1) ("4.94 percent"), quoted at the constants.
+Says: worked amounts, written from the words of the law and not from the constants: on $1,000.00 the taxes are $25.00 and $49.40.
+Why: both rules share a proof that holds for any rate. It would accept the electricity tax at 9.07%, the state rate for satellite television. The need was found by planting that fault (bench/mutation). -/
+theorem utility_flat_rates : grossReceipts.rule.run [100000] = 2500 ∧ surplusLines.rule.run [100000] = 4940 := by decide +kernel
+
 def utilityRules : List Rule := [communications.rule, localCommunications, grossReceipts.rule, gasIndex, fuel.rule, surplusLines.rule, surplusFee]
 def utilityParams : List Param :=
   [cstState, cstExtra, cstGross, cstSatellite, cstPrinted, cstSatellitePrinted, grossReceiptsRate, gasUnit] ++ (gasBefore ++ gasAfter).flatMap Item.params ++ fuel.params ++

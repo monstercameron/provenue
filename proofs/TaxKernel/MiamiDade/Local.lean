@@ -864,6 +864,32 @@ theorem connection_exact (g : Int) :
   have e : connection.rule.run [g, 4] = (g * 4190000 + 10000 / 2) / 10000 := rfl
   omega
 
+/-- **Each city's resort tax, credit and fraud penalty uses the rate of its own code.**
+Law: City of Miami Beach, File/Pay Resort Tax; Bal Harbour Village Code s. 18-29 and resort tax packet; Surfside Town Code ss. 70-109 and 70-117; Rule 12B-4.012 and s. 125.0167(1) for deeds; all quoted at the constants.
+Says: worked amounts on $1,000.00, written from the words of the codes and not from the constants: $40.00 on rooms and $20.00 on food and drink in each of the three cities; $20.00 kept by a Bal Harbour operator who pays on time; $250.00 for fraud
+in Surfside and in Bal Harbour. A deed for $1,000.00 owes $6.00 state tax and $4.50 surtax.
+Why: these rules share proofs that hold for any rate. They would accept 4% on a restaurant meal, twice the tax. The need was found by planting such faults (bench/mutation). -/
+theorem city_rates :
+    ([beachRooms, balRooms, surfRooms].map fun f => f.rule.run [100000]) = [4000, 4000, 4000] ∧ ([beachFood, balFood, surfFood].map fun f => f.rule.run [100000]) = [2000, 2000, 2000] ∧
+    balCredit.rule.run [100000] = 2000 ∧ surfFraudRule.rule.run [100000] = 25000 ∧ balFraudRule.rule.run [100000] = 25000 ∧
+    deedState.rule.run [100000] = 600 ∧ deedSurtax.rule.run [100000] = 450 := by decide +kernel
+
+/-- **Each utility tax reads its own table, for the county and for a city.**
+Law: s. 166.231(1)(a); the rows of the Department of Revenue's Municipal Public Service Tax Database, quoted at the constants.
+Says: how many places each table has and which of them report a rate other than 10%, read from the state's file by hand. Golden Beach reports 8% for everything except fuel oil, Indian Creek 0% except water (no entry). Water is also at 0% in Bal
+Harbour, Bay Harbor Islands, Florida City, Miami Beach and North Miami; propane in El Portal; manufactured gas in El Portal, North Miami Beach and Virginia Gardens. On $1,000.00 in Golden Beach the tax is $80.00, in the unincorporated area $100.00.
+Why: five rules share one proof that holds for any table. It would accept water taxed from the table of electricity.
+Limits: the tables of electricity and natural gas report the same rates for the same places, so exchanging those two changes no amount. -/
+theorem utility_tables :
+    ([electricTax, waterTax, naturalGasTax, lpGasTax, madeGasTax].map fun f => (f.items.length, (f.items.filter fun i => i.value ≠ 10000).map fun i => (i.label, i.value))) =
+      [(34, [("Golden Beach", 8000), ("Indian Creek", 0)]),
+       (29, [("Bal Harbour", 0), ("Bay Harbor Islands", 0), ("Florida City", 0), ("Golden Beach", 8000), ("Miami Beach", 0), ("North Miami", 0)]),
+       (34, [("Golden Beach", 8000), ("Indian Creek", 0)]),
+       (33, [("El Portal", 0), ("Golden Beach", 8000), ("Indian Creek", 0)]),
+       (32, [("El Portal", 0), ("Golden Beach", 8000), ("Indian Creek", 0), ("North Miami Beach", 0), ("Virginia Gardens", 0)])] ∧
+    ([electricTax, waterTax, naturalGasTax, lpGasTax, madeGasTax].map fun f => [f.rule.run [100000, 0], f.rule.run [100000, 9]]) =
+      [[10000, 8000], [10000, 8000], [10000, 8000], [10000, 8000], [10000, 8000]] := by decide +kernel
+
 def localRules : List Rule :=
   [touristTax, sportsTax, conventionTax, beachRooms.rule, beachFood.rule, balRooms.rule, balFood.rule, surfRooms.rule, surfFood.rule, roomTaxesLocal, salesTaxHere, roomTaxesAll,
    homelessTax, homelessStart, hotelFoodTax, dealerCredit, surfCredit, balCredit.rule, surfPenalty, balPenalty, surfInterestRule, balInterestRule, surfFraudRule.rule, balFraudRule.rule,

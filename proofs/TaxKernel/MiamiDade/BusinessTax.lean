@@ -389,6 +389,12 @@ theorem transfer_county (c : Fin 91) (u : Int) (hu : 1 ≤ u) :
   have e : ∀ t : Int, lbtTransfer.run [t] = min (max ((t * 10000 + 100000 / 2) / 100000) 300) 2500 := fun _ => rfl
   rw [e, e]; omega
 
+/-- **Starting business without a receipt costs 25% of the tax.**
+Law: s. 205.053(2): "a penalty of 25 percent of the tax due".
+Says: a worked amount, written from the words of the law: on $45.00 of tax the penalty is $11.25.
+Why: the shared proof holds for any rate; this ties the penalty to its own. -/
+theorem noReceipt_rate : lbtNoReceipt.rule.run [4500] = 1125 := by decide +kernel
+
 def businessTaxRules : List Rule :=
   [lbtTariff, lbtBase, lbtExtra, lbtIncluded, receipt, eatingReceipt, parkingReceipt, officeReceipt, lbtLate, lbtNoReceipt.rule, lbtTransfer]
 def bandParams (first : Param × Param) (bands : List Band) : List Param := [first.1, first.2] ++ bands.flatMap fun b => [b.start, b.city, b.county]

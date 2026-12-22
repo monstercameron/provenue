@@ -69,7 +69,7 @@ inputs. Each record in `research/` states when a tax applies; a tax professional
 
 # The theorems
 
-403 headline theorems with notes, 136 supporting lemmas, 312 shipped rules.
+412 headline theorems with notes, 136 supporting lemmas, 363 shipped rules.
 
 ## The rule language and its two meanings
 
@@ -1646,6 +1646,16 @@ theorem lateDeposit_correct (d n : Int) :
 theorem aleTest_iff (f h : Int) : aleTest.run [f, h] = 1 ↔ 72000 ≤ f * 120 + h
 ```
 
+### Each of the three flat corporate penalty and excise taxes uses the rate of its own law
+
+- **Law:** IRC 4501(a) ("1 percent"), 531 ("20 percent"), 541 ("20 percent"), quoted at the constants.
+- **Says:** worked amounts, written from the words of the law and not from the constants: on $1,000.00 the tax is $10.00 for a stock buyback, $200.00 on accumulated earnings and $200.00 on undistributed personal holding company income.
+- **Why:** these rules share a proof that holds for any rate. It would accept a buyback tax of 20%. These amounts tie each tax to its own rate. The need was found by planting such faults (bench/mutation).
+
+```lean
+theorem flat_income_rates : buyback.rule.run [100000] = 1000 ∧ accumulated.rule.run [100000] = 20000 ∧ holding.rule.run [100000] = 20000
+```
+
 Supporting lemmas: `income_hoh`, `income_single`, `income_mfs`, `table_bounds`, `individual_bounds`.
 
 
@@ -1868,6 +1878,19 @@ Law: IRC 6651 (late return, late payment), 6654 and 6655 (estimated tax), 6698 a
 What is left out, and why: interest on unpaid tax is "compounded daily" (IRC 6622(a)). The rule language has no loops, and the size of the daily rounding step is set by factor tables
 (Rev. Proc. 95-17) that are not in the archive, so no rule here claims to give that amount. The additions for estimated tax are simple interest by law (IRC 6622(b)) and are covered.
 `compound_ge_simple` and `year_at_seven` say how far simple interest falls short.
+
+### An owner's installment is the nearest cent to a quarter of the safe amount for the year
+
+- **Law:** IRC 6654(d)(1)(A): "the amount of any required installment shall be 25 percent of the required annual payment"; (c)(1): four installments.
+- **Says:** whatever the six answers are, the installment is the nearest cent to 25% of the result of the annual rule for the same answers. Of an annual amount of $4,321.01 it is $1,080.25, not $1,080.26.
+- **Why:** without this only two worked examples covered the rule, both free of cents. A planted fault that always rounded up passed them (bench/mutation). It would ask for up to three cents too much a year.
+- **Limits:** four rounded installments can differ from the annual amount by up to two cents.
+
+```lean
+theorem ownerInstallment_correct (t p a w s y : Int) :
+    Nearest (ownerInstallment.run [t, p, a, w, s, y]) (ownerAnnual.run [t, p, a, w, s, y] * 25000) 100000 ∧
+    ownerAnnual.run [1000000, 432101, 0, 0, 1, 1] = 432101 ∧ ownerInstallment.run [1000000, 432101, 0, 0, 1, 1] = 108025
+```
 
 ### Late return: 5% a month up to 25%, less the late payment penalty of the same months, with a floor after 60 days
 
@@ -3058,6 +3081,17 @@ theorem note_correct (x : Int) :
 theorem note_le_mortgage (x : Int) : note.run [x] ≤ mortgage.rule.run [x] ∧ (x ≤ 70000000 → note.run [x] = mortgage.rule.run [x])
 ```
 
+### Each document tax uses the rate of its own law
+
+- **Law:** ss. 201.02(1)(a) (70 cents per $100 on deeds), 201.08(1)(b) (35 cents per $100 on mortgages), 199.133(1) (2 mills on secured debt), quoted at the constants.
+- **Says:** worked amounts, written from the words of the law and not from the constants: a $100,000.00 deed owes $700.00, and one cent more of price owes $700.70; a $100,000.00 mortgage owes $350.00 stamp tax and $200.00 intangible tax.
+- **Why:** deed and mortgage share a proof that holds for any rate per $100. It would accept a deed taxed at the mortgage rate, half of what is owed. The need was found by planting that fault (bench/mutation).
+
+```lean
+theorem document_rates :
+    deedOther.rule.run [10000000] = 70000 ∧ deedOther.rule.run [10000001] = 70070 ∧ mortgage.rule.run [10000000] = 35000 ∧ intangible.rule.run [10000000] = 20000
+```
+
 
 ## Florida reemployment tax
 
@@ -3429,6 +3463,20 @@ theorem florida_official_examples :
     apportionment.run [500000000, 800000000, 0, 27500000, 7500000, 12500000] = 462500 ∧
     [0, 300000, 600000, 900000].map (fun y => reemployment.run [300000, y, 2700]) = [300000, 300000, 100000, 0].map (fun w => halfUp.run [w * 2700, 100000]) ∧
     [reemployment.run [900000, 0, 2700], reemployment.run [900000, 900000, 2700], reemployment.run [600000, 1800000, 2700]] = [halfUp.run [700000 * 2700, 100000], 0, 0]
+```
+
+### Each Florida late penalty uses the percentage, ceiling and minimum of its own law
+
+- **Law:** ss. 213.24(3)(c), 220.801(1), 201.17(2)(b), 203.01(2)(a), 193.072(1)(a) to (c), quoted at the constants.
+- **Says:** worked amounts on $1,000.00, written from the words of the law and not from the constants. Collection fee: $100. Corporate return with tax due: $100 one month late, $500 at seven months. Stamp tax and gross receipts tax: $100 up to 30 days late, $200 on day 31, $500 at 200 days; on $1.00 of tax, $10. Equipment tax: $250 with no return, $50 one month late, $250 at seven months, $150 for property left off the return.
+- **Why:** these rules share proofs that hold for any percentage. They would accept 25% for property left off, where the law says 15%. The need was found by planting such faults (bench/mutation).
+
+```lean
+theorem filing_rates :
+    collectionFee.rule.run [100000] = 10000 ∧ ([1, 7].map fun m => corpLateTax.rule.run [100000, m]) = [10000, 50000] ∧
+    ([1, 30, 31, 200].map fun d => stampLate.rule.run [100000, d]) = [10000, 10000, 20000, 50000] ∧ stampLate.rule.run [100, 1] = 1000 ∧
+    ([1, 30, 31, 200].map fun d => grossLate.rule.run [100000, d]) = [10000, 10000, 20000, 50000] ∧ grossLate.rule.run [100, 1] = 1000 ∧
+    tppNoReturn.rule.run [100000] = 25000 ∧ ([1, 7].map fun m => tppLate.rule.run [100000, m]) = [5000, 25000] ∧ tppOmitted.rule.run [100000] = 15000
 ```
 
 Supporting lemmas: `interest_eval`, `nonHomestead_eval`, `discountRate_eval`, `planTotal_eval`.
@@ -4342,6 +4390,19 @@ theorem leaseholdTax_cliff (x y : Int) :
     (leaseholdValue.run [x, y] < 11999000 → leaseholdTax.run [x, y] = 0)
 ```
 
+### Each table of divisors and rates belongs to its own kind of business, and dry-cleaning is taxed at 2%
+
+- **Law:** Rules 12A-15.010(1)(b), 12A-15.011(1)(b) and (2)(b), 12A-15.012(2) and (3), F.A.C., rows "1%"; s. 212.12(2)(b); s. 376.70(1) ("2 percent").
+- **Says:** worked amounts on $1,000.00, written from the printed 1% rows and not from the constants. Tax contained in the receipts: $47.62 for amusement machines (divisor 1.050), $67.69 for vended food (1.0726), $69.68 for other vended goods (1.0749), $69.85 for concession stands (1.0751), $68.03 for package stores (1.0730) and $69.85 for bars (1.0751). Tax added to the receipts: $73.00 for package stores and $75.10 for bars. Dry-cleaning tax: $20.00. Undisclosed sales tax: $100 for one period, $500 for seven.
+- **Why:** these rules share proofs that hold for any table. They would accept a snack machine computed with the divisor of a slot machine. The need was found by planting such faults (bench/mutation).
+
+```lean
+theorem salesMore_rates :
+    amusement.rule.run [100000, 4] = 4762 ∧ vendingFood.rule.run [100000, 4] = 6769 ∧ vendingOther.rule.run [100000, 4] = 6968 ∧ concession.rule.run [100000, 4] = 6985 ∧
+    packageIncluded.rule.run [100000, 4] = 6803 ∧ mixedIncluded.rule.run [100000, 4] = 6985 ∧ packageTax.rule.run [100000, 4] = 7300 ∧ mixedTax.rule.run [100000, 4] = 7510 ∧ dryCleaning.rule.run [100000] = 2000 ∧
+    ([1, 7].map fun p => salesHidden.rule.run [100000, p]) = [10000, 50000]
+```
+
 Supporting lemmas: `serviceTax_eval`, `IncludedBy.eval`, `included_le`, `electricity_eval`, `boatTax_eval`, `leaseholdValue_eval`.
 
 
@@ -4469,6 +4530,16 @@ theorem fuel_change : gasoline27.value = gasoline26.value + 10000 ∧ diesel27.v
 theorem surplusFee_correct (x r : Int) (hx : 0 ≤ x) :
     (r ≤ 300 → Nearest (surplusFee.run [x, r]) (x * r) 100000) ∧ (300 ≤ r → surplusFee.run [x, r] = surplusFee.run [x, 300]) ∧
     100000 * (surplusLines.rule.run [x] + surplusFee.run [x, r]) ≤ x * 5240 + 100000 ∧ surplusLines.rule.run [5000000] + surplusFee.run [5000000, 300] = 262000
+```
+
+### The gross receipts tax is 2.5% and the surplus lines tax 4.94%
+
+- **Law:** s. 203.01(1)(b)1. ("2.5 percent"); s. 626.932(1) ("4.94 percent"), quoted at the constants.
+- **Says:** worked amounts, written from the words of the law and not from the constants: on $1,000.00 the taxes are $25.00 and $49.40.
+- **Why:** both rules share a proof that holds for any rate. It would accept the electricity tax at 9.07%, the state rate for satellite television. The need was found by planting that fault (bench/mutation).
+
+```lean
+theorem utility_flat_rates : grossReceipts.rule.run [100000] = 2500 ∧ surplusLines.rule.run [100000] = 4940
 ```
 
 Supporting lemmas: `gasIndex_eval`.
@@ -4603,6 +4674,16 @@ theorem transfer_correct (t : Int) :
 theorem transfer_county (c : Fin 91) (u : Int) (hu : 1 ≤ u) :
     lbtTransfer.run [receipt.run [(c.val : Int), 0, u]] = min ((receipt.run [(c.val : Int), 0, u] + 5) / 10) 2500 ∧
     lbtTransfer.run [receipt.run [(c.val : Int), 1, u]] = min ((receipt.run [(c.val : Int), 1, u] + 5) / 10) 2500
+```
+
+### Starting business without a receipt costs 25% of the tax
+
+- **Law:** s. 205.053(2): "a penalty of 25 percent of the tax due".
+- **Says:** a worked amount, written from the words of the law: on $45.00 of tax the penalty is $11.25.
+- **Why:** the shared proof holds for any rate; this ties the penalty to its own.
+
+```lean
+theorem noReceipt_rate : lbtNoReceipt.rule.run [4500] = 1125
 ```
 
 Supporting lemmas: `receipt_eval`, `tariff_facts`, `eating_eval`.
@@ -4945,6 +5026,38 @@ theorem connection_exact (g : Int) :
     2 * connection.rule.run [g, 3] = connection.rule.run [g, 2] ∧ connection.rule.run [g, 4] = connection.rule.run [g, 1] + connection.rule.run [g, 3]
 ```
 
+### Each city's resort tax, credit and fraud penalty uses the rate of its own code
+
+- **Law:** City of Miami Beach, File/Pay Resort Tax; Bal Harbour Village Code s. 18-29 and resort tax packet; Surfside Town Code ss. 70-109 and 70-117; Rule 12B-4.012 and s. 125.0167(1) for deeds; all quoted at the constants.
+- **Says:** worked amounts on $1,000.00, written from the words of the codes and not from the constants: $40.00 on rooms and $20.00 on food and drink in each of the three cities; $20.00 kept by a Bal Harbour operator who pays on time; $250.00 for fraud in Surfside and in Bal Harbour. A deed for $1,000.00 owes $6.00 state tax and $4.50 surtax.
+- **Why:** these rules share proofs that hold for any rate. They would accept 4% on a restaurant meal, twice the tax. The need was found by planting such faults (bench/mutation).
+
+```lean
+theorem city_rates :
+    ([beachRooms, balRooms, surfRooms].map fun f => f.rule.run [100000]) = [4000, 4000, 4000] ∧ ([beachFood, balFood, surfFood].map fun f => f.rule.run [100000]) = [2000, 2000, 2000] ∧
+    balCredit.rule.run [100000] = 2000 ∧ surfFraudRule.rule.run [100000] = 25000 ∧ balFraudRule.rule.run [100000] = 25000 ∧
+    deedState.rule.run [100000] = 600 ∧ deedSurtax.rule.run [100000] = 450
+```
+
+### Each utility tax reads its own table, for the county and for a city
+
+- **Law:** s. 166.231(1)(a); the rows of the Department of Revenue's Municipal Public Service Tax Database, quoted at the constants.
+- **Says:** how many places each table has and which of them report a rate other than 10%, read from the state's file by hand. Golden Beach reports 8% for everything except fuel oil, Indian Creek 0% except water (no entry). Water is also at 0% in Bal Harbour, Bay Harbor Islands, Florida City, Miami Beach and North Miami; propane in El Portal; manufactured gas in El Portal, North Miami Beach and Virginia Gardens. On $1,000.00 in Golden Beach the tax is $80.00, in the unincorporated area $100.00.
+- **Why:** five rules share one proof that holds for any table. It would accept water taxed from the table of electricity.
+- **Limits:** the tables of electricity and natural gas report the same rates for the same places, so exchanging those two changes no amount.
+
+```lean
+theorem utility_tables :
+    ([electricTax, waterTax, naturalGasTax, lpGasTax, madeGasTax].map fun f => (f.items.length, (f.items.filter fun i => i.value ≠ 10000).map fun i => (i.label, i.value))) =
+      [(34, [("Golden Beach", 8000), ("Indian Creek", 0)]),
+       (29, [("Bal Harbour", 0), ("Bay Harbor Islands", 0), ("Florida City", 0), ("Golden Beach", 8000), ("Miami Beach", 0), ("North Miami", 0)]),
+       (34, [("Golden Beach", 8000), ("Indian Creek", 0)]),
+       (33, [("El Portal", 0), ("Golden Beach", 8000), ("Indian Creek", 0)]),
+       (32, [("El Portal", 0), ("Golden Beach", 8000), ("Indian Creek", 0), ("North Miami Beach", 0), ("Virginia Gardens", 0)])] ∧
+    ([electricTax, waterTax, naturalGasTax, lpGasTax, madeGasTax].map fun f => [f.rule.run [100000, 0], f.rule.run [100000, 9]]) =
+      [[10000, 8000], [10000, 8000], [10000, 8000], [10000, 8000], [10000, 8000]]
+```
+
 Supporting lemmas: `touristTax_eval`, `sportsTax_eval`, `conventionTax_eval`, `roomTaxesLocal_eval`, `roomTaxesAll_eval`, `homelessTax_eval`, `dealerCredit_eval`, `fuelOil_eval`.
 
 
@@ -5245,9 +5358,9 @@ Rules built from a family are covered by the family's theorems, which hold for e
 | `SelfEmploymentSocialSecurity` | its own theorems |
 | `SelfEmploymentMedicare` | its own theorems |
 | `FederalCorporateIncomeTax` | its own theorems |
-| `StockRepurchaseExcise` | family `Flat` |
-| `AccumulatedEarningsTax` | family `Flat` |
-| `PersonalHoldingCompanyTax` | family `Flat` |
+| `StockRepurchaseExcise` | family `Flat`, its own theorems |
+| `AccumulatedEarningsTax` | family `Flat`, its own theorems |
+| `PersonalHoldingCompanyTax` | family `Flat`, its own theorems |
 | `NetOperatingLossDeduction` | its own theorems |
 | `BusinessInterestAllowed` | its own theorems |
 | `CorporateCharitableDeduction` | its own theorems |
@@ -5324,6 +5437,57 @@ Rules built from a family are covered by the family's theorems, which hold for e
 | `LatePassThroughReturn` | its own theorems |
 | `InformationReturnPenalty` | its own theorems |
 | `IntentionalInformationReturnPenalty` | family `AtLeast`, its own theorems |
+| `TrustFundRecoveryPenalty` | its own theorems |
+| `AccuracyOrFraudPenalty` | family `Rated`, its own theorems |
+| `IsSubstantialUnderstatement` | its own theorems |
+| `BadCheckPenalty` | its own theorems |
+| `ExcessiveRefundClaimPenalty` | family `Flat`, its own theorems |
+| `ProhibitedTransactionTax` | its own theorems |
+| `RetirementPlanExciseTax` | family `Rated`, its own theorems |
+| `ExcessParachutePayment` | its own theorems |
+| `GoldenParachuteTax` | its own theorems |
+| `FoundationInvestmentIncomeTax` | family `Flat`, its own theorems |
+| `SelfDealingTax` | its own theorems |
+| `SelfDealingManagerTax` | its own theorems |
+| `ExcessBenefitTax` | its own theorems |
+| `ExcessBenefitManagerTax` | its own theorems |
+| `ExemptOrganizationExecutivePayTax` | its own theorems |
+| `UniversityEndowmentTax` | its own theorems |
+| `ExemptOrganizationExciseTax` | family `Rated`, its own theorems |
+| `InsiderStockCompensationTax` | family `Flat`, its own theorems |
+| `StructuredSettlementFactoringTax` | its own theorems |
+| `CobraFailureTax` | its own theorems |
+| `HealthPlanFailureTax` | its own theorems |
+| `HealthPlanFailureYearLimit` | its own theorems |
+| `NonconformingHealthPlanTax` | family `Flat`, its own theorems |
+| `PensionDistributionWithheld` | its own theorems |
+| `RailroadTier1Employee` | its own theorems |
+| `RailroadTier1Employer` | its own theorems |
+| `RailroadTier2` | its own theorems |
+| `HouseholdWagesTaxable` | its own theorems |
+| `HouseholdOwesFuta` | its own theorems |
+| `SmallInsuranceCompanyTax` | its own theorems |
+| `ImputedUnderpayment` | its own theorems |
+| `NetBaseYearIncome` | its own theorems |
+| `FiscalYearRequiredPayment` | its own theorems |
+| `DividendEquivalentAmount` | its own theorems |
+| `BranchProfitsTax` | its own theorems |
+| `ForeignTransportationIncomeTax` | family `Flat`, its own theorems |
+| `ReitDistributionTax` | its own theorems |
+| `FundDistributionTax` | its own theorems |
+| `ImportedSubstanceFallbackTax` | family `Flat`, its own theorems |
+| `ForeignProcurementTax` | family `Flat`, its own theorems |
+| `MerchandiseProcessingFee` | its own theorems |
+| `InformalEntryFee` | its own theorems |
+| `SmallEmployerHealthCredit` | its own theorems |
+| `PensionStartupCredit` | its own theorems |
+| `PensionContributionCredit` | its own theorems |
+| `PaidLeaveCredit` | its own theorems |
+| `ChildCareCredit` | its own theorems |
+| `MilitaryDifferentialPayCredit` | its own theorems |
+| `ResearchCredit` | its own theorems |
+| `ResearchCreditSimplified` | its own theorems |
+| `CharitableDeductionAfterFloor` | its own theorems |
 | `HighwayFuelTax` | family `Rated`, its own theorems |
 | `AviationFuelTax` | family `Rated`, its own theorems |
 | `AlternativeFuelEquivalents` | its own theorems |
@@ -5379,7 +5543,7 @@ Rules built from a family are covered by the family's theorems, which hold for e
 | `FloridaAmusementMachineTax` | family `IncludedBy`, its own theorems |
 | `FloridaVendingFoodTax` | family `IncludedBy`, its own theorems |
 | `FloridaVendingOtherTax` | family `IncludedBy`, its own theorems |
-| `FloridaConcessionStandTax` | family `IncludedBy` |
+| `FloridaConcessionStandTax` | family `IncludedBy`, its own theorems |
 | `FloridaPackageStoreTaxIncluded` | family `IncludedBy`, its own theorems |
 | `FloridaMixedDrinksTaxIncluded` | family `IncludedBy`, its own theorems |
 | `FloridaPackageStoreTax` | family `Rated`, its own theorems |
@@ -5393,13 +5557,13 @@ Rules built from a family are covered by the family's theorems, which hold for e
 | `FloridaNewTireFee` | family `PerUnit`, its own theorems |
 | `FloridaBatteryFee` | family `PerUnit`, its own theorems |
 | `FloridaPrepaidWirelessFee` | family `PerUnit`, its own theorems |
-| `FloridaDryCleaningTax` | family `Flat` |
+| `FloridaDryCleaningTax` | family `Flat`, its own theorems |
 | `FloridaLeaseholdValue` | its own theorems |
 | `FloridaLeaseholdIntangibleTax` | its own theorems |
 | `FloridaLeaseholdTaxPayment` | its own theorems |
 | `FloridaCommunicationsTax` | family `Rated`, its own theorems |
 | `FloridaLocalCommunicationsTax` | its own theorems |
-| `FloridaGrossReceiptsTax` | family `Flat` |
+| `FloridaGrossReceiptsTax` | family `Flat`, its own theorems |
 | `FloridaGasIndexTax` | its own theorems |
 | `FloridaFuelTax` | family `Rated`, its own theorems |
 | `FloridaSurplusLinesTax` | family `Flat`, its own theorems |
@@ -5411,7 +5575,7 @@ Rules built from a family are covered by the family's theorems, which hold for e
 | `FloridaCorporateUnderpayment` | its own theorems |
 | `FloridaEstimatedTaxPenalty` | its own theorems |
 | `FloridaEstimatedTaxInterest` | its own theorems |
-| `FloridaCorporateLatePenaltyOnTax` | family `Late` |
+| `FloridaCorporateLatePenaltyOnTax` | family `Late`, its own theorems |
 | `FloridaCorporateLatePenalty` | its own theorems |
 | `FloridaReemploymentLatePenalty` | its own theorems |
 | `FloridaLeasedWorkerReemploymentTax` | its own theorems |
@@ -5422,7 +5586,7 @@ Rules built from a family are covered by the family's theorems, which hold for e
 | `FloridaTangiblePropertyTax` | its own theorems |
 | `FloridaTangibleNoReturnPenalty` | family `Flat`, its own theorems |
 | `FloridaTangibleLatePenalty` | family `Late`, its own theorems |
-| `FloridaTangibleOmittedPenalty` | family `Flat` |
+| `FloridaTangibleOmittedPenalty` | family `Flat`, its own theorems |
 | `FloridaPropertyDiscountRate` | its own theorems |
 | `FloridaPropertyTaxPayment` | its own theorems |
 | `FloridaPropertyInstallment` | its own theorems |
@@ -5498,12 +5662,12 @@ Rules built from a family are covered by the family's theorems, which hold for e
 | `TouristDevelopmentTax` | its own theorems |
 | `ProfessionalSportsTax` | its own theorems |
 | `ConventionDevelopmentTax` | its own theorems |
-| `MiamiBeachResortTaxRooms` | family `Flat` |
-| `MiamiBeachResortTaxFood` | family `Flat` |
-| `BalHarbourResortTaxRooms` | family `Flat` |
-| `BalHarbourResortTaxFood` | family `Flat` |
-| `SurfsideResortTaxRooms` | family `Flat` |
-| `SurfsideResortTaxFood` | family `Flat` |
+| `MiamiBeachResortTaxRooms` | family `Flat`, its own theorems |
+| `MiamiBeachResortTaxFood` | family `Flat`, its own theorems |
+| `BalHarbourResortTaxRooms` | family `Flat`, its own theorems |
+| `BalHarbourResortTaxFood` | family `Flat`, its own theorems |
+| `SurfsideResortTaxRooms` | family `Flat`, its own theorems |
+| `SurfsideResortTaxFood` | family `Flat`, its own theorems |
 | `LocalRoomTaxes` | its own theorems |
 | `MiamiDadeSalesTax` | its own theorems |
 | `AllRoomTaxes` | its own theorems |
@@ -5517,8 +5681,8 @@ Rules built from a family are covered by the family's theorems, which hold for e
 | `BalHarbourResortTaxLatePenalty` | its own theorems |
 | `SurfsideResortTaxInterest` | its own theorems |
 | `BalHarbourResortTaxInterest` | its own theorems |
-| `SurfsideResortTaxFraudPenalty` | family `Flat` |
-| `BalHarbourResortTaxFraudPenalty` | family `Flat` |
+| `SurfsideResortTaxFraudPenalty` | family `Flat`, its own theorems |
+| `BalHarbourResortTaxFraudPenalty` | family `Flat`, its own theorems |
 | `MiamiDadeDeedStateTax` | family `PerHundred`, its own theorems |
 | `MiamiDadeDeedSurtax` | family `PerHundred`, its own theorems |
 | `MiamiDadeDeedTax` | its own theorems |

@@ -394,6 +394,12 @@ theorem aleTest_iff (f h : Int) : aleTest.run [f, h] = 1 ↔ 72000 ≤ f * 120 +
   have r : aleTest.run [f, h] = if 50 ≤ (f * 120 + h) / (120 * 12) then 1 else 0 := rfl
   rw [r]; split <;> omega
 
+/-- **Each of the three flat corporate penalty and excise taxes uses the rate of its own law.**
+Law: IRC 4501(a) ("1 percent"), 531 ("20 percent"), 541 ("20 percent"), quoted at the constants.
+Says: worked amounts, written from the words of the law and not from the constants: on $1,000.00 the tax is $10.00 for a stock buyback, $200.00 on accumulated earnings and $200.00 on undistributed personal holding company income.
+Why: these rules share a proof that holds for any rate. It would accept a buyback tax of 20%. These amounts tie each tax to its own rate. The need was found by planting such faults (bench/mutation). -/
+theorem flat_income_rates : buyback.rule.run [100000] = 1000 ∧ accumulated.rule.run [100000] = 20000 ∧ holding.rule.run [100000] = 20000 := by decide +kernel
+
 def incomeRules : List Rule :=
   [corporate, buyback.rule, accumulated.rule, holding.rule, nol, interest, gifts, s179, incomeMfj, incomeHoh, incomeSingle, incomeMfs, individual,
    standardDeduction, qbi, qbiThreshold, aleSize, aleTest, acaNoOffer, acaOffer, lateDeposit]

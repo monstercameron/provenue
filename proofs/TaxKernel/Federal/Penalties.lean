@@ -83,6 +83,16 @@ def ownerInstallment : Rule :=
     doc := "a quarter of the safe amount for the year, due April 15, June 15, September 15 and January 15. Tax withheld from wages counts as paid in four equal parts on those dates."
     inputs := ownerAnnual.inputs, body := atRate (ownerAnnual.app [v 0, v 1, v 2, v 3, v 4, v 5]) estQuarter }
 
+/-- **An owner's installment is the nearest cent to a quarter of the safe amount for the year.**
+Law: IRC 6654(d)(1)(A): "the amount of any required installment shall be 25 percent of the required annual payment"; (c)(1): four installments.
+Says: whatever the six answers are, the installment is the nearest cent to 25% of the result of the annual rule for the same answers. Of an annual amount of $4,321.01 it is $1,080.25, not $1,080.26.
+Why: without this only two worked examples covered the rule, both free of cents. A planted fault that always rounded up passed them (bench/mutation). It would ask for up to three cents too much a year.
+Limits: four rounded installments can differ from the annual amount by up to two cents. -/
+theorem ownerInstallment_correct (t p a w s y : Int) :
+    Nearest (ownerInstallment.run [t, p, a, w, s, y]) (ownerAnnual.run [t, p, a, w, s, y] * 25000) 100000 ∧
+    ownerAnnual.run [1000000, 432101, 0, 0, 1, 1] = 432101 ∧ ownerInstallment.run [1000000, 432101, 0, 0, 1, 1] = 108025 :=
+  ⟨halfUp_nearest (ownerAnnual.run [t, p, a, w, s, y] * 25000) 100000 (by decide), by decide +kernel, by decide +kernel⟩
+
 /-! ## Interest rates and the addition for late estimated tax -/
 
 def irb2608 : String := "federal/pubs/irb-2026-08.txt"
