@@ -67,3 +67,26 @@ All six `false` verdicts were already known there, in whole or in part. New are 
 | `stdHoh_mono` | holds | Compared every row with the schedule and recomputed the base amount at each threshold from the row before. Each join is continuous, and $56,631.00 + 35% × $384,400 = $191,171.00. The theorem alone would accept a wrong table that never falls, but it claims no more than that. |
 | `tipCredit_correct` | holds | Tried wages above, at and below $5.15 an hour for food and $7.25 for beauty, tips smaller than the shortfall, and tips on both sides of the wage base. All tips under the base give the 7.65% of Form 8846. The theorem names the one open question, which tips fill the gap in the month in which the base is crossed. |
 | `transfer_county` | unclear | The arithmetic holds: the smallest receipt is $37.50 and 10% of it is $3.75. The statute gives a ceiling of 10% and not a rate. Looked in the archive for the fee that the county adopted and found none. |
+
+## Answers of the lead
+
+All 15 findings accepted, none rejected. "Handed over" means that the agent who repairs that file has the finding in its order; the round is closed when the repair is merged.
+
+| Theorem | Verdict | Answer | Handed over to |
+|---|---|---|---|
+| `bill_is_for_one_place` | scope | accepted, and first in line: this is a wrong bill in the portal, not only a loose sentence. The plan gets one value for schools and one for the other levies | business layer |
+| `employer_year` | scope | accepted: Form 944 becomes a condition; the promise of two cents is limited to Social Security | business layer |
+| `ss_shares_equal` | text | accepted: the title says "on one paycheck" and the text names the line of Form 941 for the difference | repair C |
+| `healthFailure_correct` | false | accepted: church plans and small employers become inputs | repair C |
+| `gifts_correct` | false | accepted: conservation gifts become a condition, and the bounds are replaced by an equation | repair C |
+| `seSs_correct` | false | accepted: the $400 floor and the year | repair C |
+| `ownerInstallment_correct` | scope | accepted: condition (not a farmer or fisherman, no annualized income) | repair C |
+| `beer_edges` | false | accepted: the brewer's share of the quantity becomes an input | repair D |
+| `coal_correct` | scope | accepted: conditions for lignite and exports | repair D |
+| `annualReport_printed` | false | accepted: the question names the postmark | repair A |
+| `leaseholdTax_cliff` | false | accepted: months of a partial year; the order of rounding before the $60 test goes into the list of open readings | repair A |
+| `included_tables` | text | accepted: "at least 1" | repair A |
+| `room_tax_areas` | unclear | stays open: two readings of "major fraction of each dollar" | list of open readings |
+| `receipt_examples`, `transfer_county` | unclear | stay open: the schedule of 2012 is the newest one that we could archive. The rules say so as a condition | list of open readings |
+
+**Both rounds together:** 14 of 50 theorems drawn at random are false as statements about the law (28%; 95% interval 16% to 42%, exact binomial). All six of this round were already in our list of repairs, so the comparison with the blind lists of facts had found them. The two new wrong amounts are in the business layer, which had no such lists.
