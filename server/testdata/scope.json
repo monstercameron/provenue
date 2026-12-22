@@ -1,4 +1,9 @@
 [
+{"rule": "AlternativeFuelTax", "args": [100, 0, 2], "want": 1830, "ordinary": "100 LPG equivalents for a private school bus at 18.3 cents, the bus exclusion covers CNG only", "no": "school bus", "excluded": "Private charter service on a cross-country trip"},
+{"rule": "AlternativeFuelTax", "args": [100, 3, 3], "want": 0, "ordinary": "100 gallons of P-series fuel sold for export and shipped abroad, including relief from the trust fund charge", "no": "shipping", "excluded": "Order diverted to domestic use"},
+{"rule": "SuperfundChemicalTax", "args": [100, 18, 1], "want": 890, "ordinary": "One ton of cadmium for motor fuel production, outside the list in section 4662(b)(5)(D), at $8.90", "no": "motor, diesel", "excluded": "Plant order for batteries only"},
+{"rule": "SuperfundChemicalTax", "args": [100, 0, 7], "want": 0, "ordinary": "Registered acetylene inventory exchange with timely notice under section 4662(c)(2)", "no": "registration number", "excluded": "Recipient sent no registration number"},
+{"rule": "SuperfundChemicalTax", "args": [100, 0, 6], "want": 0, "ordinary": "A single ton derived entirely from coal under section 4662(b)(4)", "no": "derived from coal", "excluded": "The lot includes acetylene made from natural gas"},
 {"rule": "FloridaRentalCarSurcharge", "args": [1440, 0, 0, 0, 0, 0, 0], "want": 200, "ordinary": "Company, one day at $2", "no": "licensed for hire", "excluded": "Private car without hire license"},
 {"rule": "FloridaRentalCarSurcharge", "args": [525600, 0, 0, 1, 1, 1, 0], "want": 6000, "ordinary": "Twelve months outside, Florida title, used here on day one, 30 x $2", "no": "nine passengers", "excluded": "Bus seats twelve"},
 {"rule": "FloridaRentalCarSurcharge", "args": [480000, 0, 0, 1, 0, 1, 0], "want": 0, "ordinary": "Eleven months outside despite Florida title", "no": "licensed for hire", "excluded": "Unlicensed company car"},
@@ -79,7 +84,7 @@
 {"rule": "FloridaSalesTax", "args": [600000, 1000, 1], "want": 41000, "ordinary": "One chair, 6% of $6000 plus 1% of $5000", "no": "prepaid", "excluded": "Prepaid minutes entered as one physical item"},
 {"rule": "ShipPassengerTax", "args": [10, 2], "want": 3000, "ordinary": "Offshore games on a 20-berth ship between US ports, exactly twelve hours, ten at $3", "no": "twelve hours", "excluded": "Eleven hours on the same vessel"},
 {"rule": "SuperfundChemicalTax", "args": [100, 6, 0], "want": 688, "ordinary": "One ton of methane first used as chemical feedstock at $6.88", "no": "actual use", "excluded": "Only sold before first use"},
-{"rule": "SuperfundChemicalTax", "args": [100, 6, 1], "want": 0, "ordinary": "One ton of methane consumed as fuel under section 4662(b)(1)", "no": "fuel is methane", "excluded": "Fuel selection for a batch used to make plastics"},
+{"rule": "SuperfundChemicalTax", "args": [100, 6, 12], "want": 0, "ordinary": "One ton of methane consumed as fuel under section 4662(b)(1)", "no": "other fuel", "excluded": "Fuel selection for a batch used to make plastics"},
 {"rule": "SuperfundChemicalTax", "args": [100, 11, 2], "want": 0, "ordinary": "Ammonia used to make fertilizer", "no": "fertilizer production", "excluded": "Ammonia used to make cleaning fluid"},
 {"rule": "SuperfundChemicalTax", "args": [100, 0, 4], "want": 0, "ordinary": "One ton sold by producer with timely export proof", "no": "export proof", "excluded": "No proof of export by the buyer"},
 {"rule": "IsSubstantialUnderstatement", "args": [600000, 3000000, 0, 0, 100000, 2], "want": 0, "ordinary": "Disclosed item reduces $6000 to exactly $5000, strict threshold", "no": "reasonable basis", "excluded": "Disclosure without reasonable basis"},
