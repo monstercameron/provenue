@@ -1374,3 +1374,12 @@ Largest: $105,000 of federal corporate tax missing when a corporation has income
 a repair that adds a question has to follow it through every formula that the question touches.
 By round 8, 6, 8, 2, 5, 6, 9, 7, 3 of 25: 24%, exact 95% interval 19% to 30%. With a true share of 25%, three or fewer happen in about one round of ten, so this is no evidence of progress.
 First draw from the tree after repair F's second order; two of the three false theorems stand in Florida rules.
+
+### 135 · 2026-12-22 16:05:49 · DECISION · The work on the rules ends; the report follows
+
+The project owner asked to finish and to write the report. Its question: can proof-based coding do without a human, and is it better?
+Both half-hourly jobs (adversarial review, theorems against the law) are switched off after 13 reviews (a 14th is being finished) and nine rounds.
+Stopped before a result: repair H (160 gaps of the Florida ledger), repair K (federal payroll and self-employment gaps), 240 people for a version 5 of the freelancer return. Their unfinished edits are not used.
+Mistake: the lead cancelled the second order of repair I and with it the first, which was in its last merge. Restarted for the hand-in.
+Finished and merged before the report: repair I (first order), business layer (current hand-in), repair J (outside comparison), review 014 (freelancer version 4).
+What stays open is known and listed: the gaps in `research/ledger/`, the findings of round 9, the ten repairs of review 013. They are results of the experiment and stay visible.
