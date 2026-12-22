@@ -19,28 +19,41 @@ They are defined in [PROCESS.md](../proofs/PROCESS.md). They are separate facts 
 | Mark | compound | table | rate | All rules |
 |---|---:|---:|---:|---:|
 | Go matches the rule | 194 | 92 | 94 | 380 of 380 |
-| Answer fixed | 192 | 92 | 94 | 378 of 380 |
+| Answer fixed | 187 | 91 | 87 | 365 of 380 |
 | Independently specified | 0 | 0 | 0 | 0 of 380 |
 | Checked against official results | 26 | 12 | 9 | 47 of 380 |
 | Professionally reviewed | 0 | 0 | 0 | 0 of 380 |
 
 - **Go matches the rule**: `make verify` checks it for every rule.
-- **Answer fixed**: a theorem in `proofs/Agreement/` says that the rule equals a second definition for every accepted input, and Lean checks that this definition does not reach the rule or its constants. The definitions were written by the agent that had read the rules. So the mark finds a wrong step in a calculation; it does not find a fact that the rule forgot to ask for or a passage that was misread.
+- **Answer fixed**: a theorem in `proofs/Agreement/` says that the rule equals a second definition for every accepted input, and Lean checks that this definition does not reach the rule or its constants. The definitions were written by the agent that had read the rules. So the mark finds a wrong step in a calculation; it does not find a fact that the rule forgot to ask for or a passage that was misread. A rule for which somebody else found such a misreading loses the mark (`proofs/Agreement/Open.lean`).
 - **Independently specified**: the second definition comes from an author who saw only the law, and it leaves out none of the exceptions that this author found. 1 more: `SelfEmploymentTax`. The agreement is proved only with exceptions switched off; `explain/status.json` lists them.
 - **Checked against official results**: cells of the printed IRS wage bracket tables and worked examples of the authorities (`bench/external/`), collected by an agent that had not seen the rules. The number is how many printed amounts agree; one amount can be enough for the mark. The IRS percentage method tables and the open-source calculators do not count here, because the rule was written from the first and the second are not official.
 - **Professionally reviewed**: nobody yet.
 
-**Known doubts.** Blind lists of facts exist for 322 rules. For 40 of them the comparison says that some taxpayer may get a wrong amount and no repair is recorded yet; 40 of these 40 have the mark "answer fixed". The column "open leads" counts them for each rule. They were written quickly and some may be mistaken.
+**Known doubts.** Blind lists of facts exist for 322 rules. For 40 of them the comparison says that some taxpayer may get a wrong amount and no repair is recorded yet; 31 of these 40 have the mark "answer fixed". The column "open leads" counts them for each rule. They were written quickly and some may be mistaken.
 
 **Not fixed:**
 
+- `FederalIncomeTaxWithheldWholeDollars`: rule and restatement differ from the law: for [0, 52, 0, 0, 0, 0, 0, 10050] the law gives 10100, the rule 10050. Pub. 15-T rounds the withheld amount to whole dollars, the rule rounds before it adds the extra amount of Form W-4 line 4(c)
+- `SelfEmploymentSocialSecurity`: rule and restatement differ from the law: for [39999, 0] the law gives 0, the rule 4960. IRC 1402(b)(2) leaves out net earnings of less than $400; only SelfEmploymentTax applies this limit
+- `SelfEmploymentMedicare`: rule and restatement differ from the law: for [39999] the law gives 0, the rule 1160. IRC 1402(b)(2) leaves out net earnings of less than $400; only SelfEmploymentTax applies this limit
+- `AccuracyOrFraudPenalty`: rule and restatement differ from the law: for [500000, 1] the law gives 0, the rule 200000. IRC 6662(e)(2), (h)(2)(A): no penalty for a valuation misstatement unless the underpayment from it exceeds $5,000 ($10,000 for most corporations)
+- `PensionStartupCredit`: rule and restatement differ from the law: for [100000, 10, 0] the law gives 0, the rule 50000. IRC 45E(d)(1)(B): no credit without at least one eligible employee who is not highly compensated; the rule grants the minimum of $500
 - `PensionContributionCredit`: the rule and the words of IRC 45E(f)(2)(A) differ; see research/notes-fixing.md
+- `PaidLeaveCredit`: rule and restatement differ from the law: for [120000, 120] the law gives 25000, the rule 30000. IRC 45S(b)(1) counts wages only up to the normal hourly pay; the rule counts all of a leave pay above 100 percent
+- `MiamiBeachResortTaxRooms`: rule and restatement differ from the law: for [49] the law gives 0, the rule 2. a sale of less than 50 cents is exempt (Miami Beach resort tax notice) and the rule taxes it
+- `MiamiBeachResortTaxFood`: rule and restatement differ from the law: for [49] the law gives 0, the rule 1. a sale of less than 50 cents is exempt (Miami Beach resort tax notice) and the rule taxes it
+- `BalHarbourResortTaxRooms`: rule and restatement differ from the law: for [49] the law gives 0, the rule 2. a sale of less than 50 cents is exempt (Bal Harbour resort tax packet) and the rule taxes it
+- `BalHarbourResortTaxFood`: rule and restatement differ from the law: for [49] the law gives 0, the rule 1. a sale of less than 50 cents is exempt (Bal Harbour resort tax packet) and the rule taxes it
+- `SurfsideResortTaxRooms`: rule and restatement differ from the law: for [49] the law gives 0, the rule 2. a sale of less than 50 cents is exempt (Surfside Charter art. 69-A) and the rule taxes it
+- `SurfsideResortTaxFood`: rule and restatement differ from the law: for [49] the law gives 0, the rule 1. a sale of less than 50 cents is exempt (Surfside Charter art. 69-A) and the rule taxes it
+- `LocalRoomTaxes`: rule and restatement differ from the law: for [49, 1] the law gives 1, the rule 3. a sale of less than 50 cents is exempt (resort tax of Miami Beach, Bal Harbour and Surfside) and the rule taxes it
 - `LocalBusinessTax`: the 2012 schedule prints no price for fewer than 5 rooms or spaces (3 categories) and no number of included employees for dealers in intangible property; the rule answers there too; see research/notes-fixing.md
 
 | Rule | Shape | Go matches the rule | Answer fixed | Independently specified | Checked against official results | Professionally reviewed | Open leads | Own theorems | Outside cases | Second specification with our inputs |
 |---|---|---|---|---|---|---|---|---:|---:|---|
 | `FederalIncomeTaxWithheld` | compound | yes | yes, [`withholding_fixed`](../proofs/Agreement/Federal/Withholding.lean) | no | yes, 4,799 | no | **1 wrong**, 6 gaps | 5 | 5,087 |  |
-| `FederalIncomeTaxWithheldWholeDollars` | compound | yes | yes, [`withholdingDollars_fixed`](../proofs/Agreement/Federal/Withholding.lean) | no | no | no | **1 wrong**, 7 gaps | 1 | 0 | agrees |
+| `FederalIncomeTaxWithheldWholeDollars` | compound | yes | **no** | no | no | no | **1 wrong**, 7 gaps | 1 | 0 | agrees |
 | `FederalIncomeTaxWithheldOldForm` | compound | yes | yes, [`oldForm_fixed`](../proofs/Agreement/Federal/Withholding.lean) | no | yes, 13,147 | no | 5 gaps | 2 | 13,275 |  |
 | `SocialSecurityEmployee` | compound | yes | yes, [`ssEmployee_fixed`](../proofs/Agreement/Federal/Payroll.lean) | no | yes, 4 | no | 3 gaps | 4 | 452 |  |
 | `SocialSecurityEmployer` | compound | yes | yes, [`ssEmployer_fixed`](../proofs/Agreement/Federal/Payroll.lean) | no | yes, 1 (only in sums with other rules) | no | 2 gaps | 1 | 449 |  |
@@ -51,8 +64,8 @@ They are defined in [PROCESS.md](../proofs/PROCESS.md). They are separate facts 
 | `SupplementalWageWithheld` | compound | yes | yes, [`supplemental_fixed`](../proofs/Agreement/Federal/Payroll.lean) | no | yes, 1 | no | 4 gaps | 1 | 1 |  |
 | `BackupWithholding` | rate | yes | yes, [`backup_fixed`](../proofs/Agreement/Federal/Payroll.lean) | no | no | no | 5 gaps | 1 | 0 |  |
 | `SelfEmploymentNetEarnings` | compound | yes | yes, [`seNet_fixed`](../proofs/Agreement/Federal/Payroll.lean) | no | yes, 2 | no | 3 gaps | 2 | 1,158 |  |
-| `SelfEmploymentSocialSecurity` | compound | yes | yes, [`seSs_fixed`](../proofs/Agreement/Federal/Payroll.lean) | no | no | no | **1 wrong**, 2 gaps | 1 | 0 |  |
-| `SelfEmploymentMedicare` | rate | yes | yes, [`seMed_fixed`](../proofs/Agreement/Federal/Payroll.lean) | no | no | no | **1 wrong**, 1 gaps | 1 | 0 |  |
+| `SelfEmploymentSocialSecurity` | compound | yes | **no** | no | no | no | **1 wrong**, 2 gaps | 1 | 0 |  |
+| `SelfEmploymentMedicare` | rate | yes | **no** | no | no | no | **1 wrong**, 1 gaps | 1 | 0 |  |
 | `FederalCorporateIncomeTax` | rate | yes | yes, [`corporate_fixed`](../proofs/Agreement/Federal/Income.lean) | no | no | no | none | 7 | 0 |  |
 | `StockRepurchaseExcise` | rate | yes | yes, [`buyback_fixed`](../proofs/Agreement/Federal/Income.lean) | no | no | no | 3 gaps | 1 | 0 |  |
 | `AccumulatedEarningsTax` | rate | yes | yes, [`accumulated_fixed`](../proofs/Agreement/Federal/Income.lean) | no | no | no | 2 gaps | 1 | 0 |  |
@@ -135,7 +148,7 @@ They are defined in [PROCESS.md](../proofs/PROCESS.md). They are separate facts 
 | `InformationReturnPenalty` | compound | yes | yes, [`infoReturns_fixed`](../proofs/Agreement/Federal/Penalties.lean) | no | no | no | **1 wrong**, 3 gaps | 2 | 0 |  |
 | `IntentionalInformationReturnPenalty` | rate | yes | yes, [`infoIntentional_fixed`](../proofs/Agreement/Federal/Penalties.lean) | no | no | no | 1 gaps | 1 | 0 |  |
 | `TrustFundRecoveryPenalty` | table | yes | yes, [`trustFund_fixed`](../proofs/Agreement/Federal/Special.lean) | no | no | no | 1 gaps | 0 | 0 |  |
-| `AccuracyOrFraudPenalty` | table | yes | yes, [`accuracy_fixed`](../proofs/Agreement/Federal/Special.lean) | no | no | no | 3 gaps | 1 | 0 |  |
+| `AccuracyOrFraudPenalty` | table | yes | **no** | no | no | no | 3 gaps | 1 | 0 |  |
 | `IsSubstantialUnderstatement` | compound | yes | yes, [`substantial_fixed`](../proofs/Agreement/Federal/Special.lean) | no | no | no | **1 wrong**, 3 gaps | 2 | 0 |  |
 | `BadCheckPenalty` | compound | yes | yes, [`badCheck_fixed`](../proofs/Agreement/Federal/Special.lean) | no | no | no | 1 gaps | 1 | 0 |  |
 | `ExcessiveRefundClaimPenalty` | rate | yes | yes, [`excessRefund_fixed`](../proofs/Agreement/Federal/Special.lean) | no | no | no | 3 gaps | 0 | 0 |  |
@@ -177,9 +190,9 @@ They are defined in [PROCESS.md](../proofs/PROCESS.md). They are separate facts 
 | `MerchandiseProcessingFee` | compound | yes | yes, [`mpf_fixed`](../proofs/Agreement/Federal/Special.lean) | no | no | no | 3 gaps | 2 | 0 |  |
 | `InformalEntryFee` | compound | yes | yes, [`informal_fixed`](../proofs/Agreement/Federal/Special.lean) | no | no | no | 3 gaps | 1 | 0 |  |
 | `SmallEmployerHealthCredit` | compound | yes | yes, [`healthCredit_fixed`](../proofs/Agreement/Federal/Special.lean) | no | no | no | 5 gaps | 2 | 0 | agrees |
-| `PensionStartupCredit` | compound | yes | yes, [`startupCredit_fixed`](../proofs/Agreement/Federal/Special.lean) | no | no | no | **1 wrong**, 4 gaps | 1 | 0 |  |
+| `PensionStartupCredit` | compound | yes | **no** | no | no | no | **1 wrong**, 4 gaps | 1 | 0 |  |
 | `PensionContributionCredit` | compound | yes | **no** | no | no | no | 4 gaps | 1 | 0 |  |
-| `PaidLeaveCredit` | compound | yes | yes, [`leaveCredit_fixed`](../proofs/Agreement/Federal/Special.lean) | no | no | no | 5 gaps | 1 | 0 |  |
+| `PaidLeaveCredit` | compound | yes | **no** | no | no | no | 5 gaps | 1 | 0 |  |
 | `ChildCareCredit` | table | yes | yes, [`careCredit_fixed`](../proofs/Agreement/Federal/Special.lean) | no | no | no | 4 gaps | 1 | 0 |  |
 | `MilitaryDifferentialPayCredit` | rate | yes | yes, [`dutyCredit_fixed`](../proofs/Agreement/Federal/Special.lean) | no | no | no | 3 gaps | 1 | 0 |  |
 | `ResearchCredit` | compound | yes | yes, [`research_fixed`](../proofs/Agreement/Federal/Special.lean) | no | no | no | 5 gaps | 1 | 0 |  |
@@ -359,13 +372,13 @@ They are defined in [PROCESS.md](../proofs/PROCESS.md). They are separate facts 
 | `TouristDevelopmentTax` | table | yes | yes, [`touristTax_fixed`](../proofs/Agreement/MiamiDade/Local.lean) | no | no | no | no list | 2 | 0 |  |
 | `ProfessionalSportsTax` | table | yes | yes, [`sportsTax_fixed`](../proofs/Agreement/MiamiDade/Local.lean) | no | no | no | 4 gaps | 2 | 0 |  |
 | `ConventionDevelopmentTax` | compound | yes | yes, [`conventionTax_fixed`](../proofs/Agreement/MiamiDade/Local.lean) | no | no | no | 5 gaps | 1 | 0 |  |
-| `MiamiBeachResortTaxRooms` | rate | yes | yes, [`beachRooms_fixed`](../proofs/Agreement/MiamiDade/Local.lean) | no | no | no | **1 wrong**, 2 gaps | 0 | 0 |  |
-| `MiamiBeachResortTaxFood` | rate | yes | yes, [`beachFood_fixed`](../proofs/Agreement/MiamiDade/Local.lean) | no | no | no | **1 wrong**, 2 gaps | 0 | 0 |  |
-| `BalHarbourResortTaxRooms` | rate | yes | yes, [`balRooms_fixed`](../proofs/Agreement/MiamiDade/Local.lean) | no | no | no | **1 wrong**, 2 gaps | 0 | 0 |  |
-| `BalHarbourResortTaxFood` | rate | yes | yes, [`balFood_fixed`](../proofs/Agreement/MiamiDade/Local.lean) | no | no | no | no list | 0 | 0 |  |
-| `SurfsideResortTaxRooms` | rate | yes | yes, [`surfRooms_fixed`](../proofs/Agreement/MiamiDade/Local.lean) | no | no | no | **1 wrong**, 4 gaps | 0 | 0 |  |
-| `SurfsideResortTaxFood` | rate | yes | yes, [`surfFood_fixed`](../proofs/Agreement/MiamiDade/Local.lean) | no | no | no | **1 wrong**, 3 gaps | 0 | 0 |  |
-| `LocalRoomTaxes` | compound | yes | yes, [`roomTaxesLocal_fixed`](../proofs/Agreement/MiamiDade/Local.lean) | no | no | no | 6 gaps | 1 | 1 |  |
+| `MiamiBeachResortTaxRooms` | rate | yes | **no** | no | no | no | **1 wrong**, 2 gaps | 0 | 0 |  |
+| `MiamiBeachResortTaxFood` | rate | yes | **no** | no | no | no | **1 wrong**, 2 gaps | 0 | 0 |  |
+| `BalHarbourResortTaxRooms` | rate | yes | **no** | no | no | no | **1 wrong**, 2 gaps | 0 | 0 |  |
+| `BalHarbourResortTaxFood` | rate | yes | **no** | no | no | no | no list | 0 | 0 |  |
+| `SurfsideResortTaxRooms` | rate | yes | **no** | no | no | no | **1 wrong**, 4 gaps | 0 | 0 |  |
+| `SurfsideResortTaxFood` | rate | yes | **no** | no | no | no | **1 wrong**, 3 gaps | 0 | 0 |  |
+| `LocalRoomTaxes` | compound | yes | **no** | no | no | no | 6 gaps | 1 | 1 |  |
 | `MiamiDadeSalesTax` | compound | yes | yes, [`salesTaxHere_fixed`](../proofs/Agreement/MiamiDade/Local.lean) | no | no | no | no list | 2 | 0 |  |
 | `AllRoomTaxes` | compound | yes | yes, [`roomTaxesAll_fixed`](../proofs/Agreement/MiamiDade/Local.lean) | no | no | no | no list | 2 | 0 |  |
 | `HomelessDomesticViolenceTax` | compound | yes | yes, [`homelessTax_fixed`](../proofs/Agreement/MiamiDade/Local.lean) | no | no | no | **1 wrong**, 2 gaps | 2 | 0 |  |

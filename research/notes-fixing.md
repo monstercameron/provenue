@@ -36,9 +36,29 @@ Here the theorem holds, but only because both sides read the law the same way. A
 | Rules for a quarter or a year of payroll (`TaxKernel/Business/Payroll.lean`) | The year's pay is split evenly over the paydays and leftover cents go to the first ones. This is an assumption of the model. No law says it. | the real pay of each payday |
 | Property levies | each authority's levy is rounded to the cent | the sum is rounded once (also in [AMBIGUITIES](../proofs/AMBIGUITIES.md)) |
 
-# What the mark "answer fixed" does not find
+# Mistakes that our restatement repeated
 
-The blind fact lists were compared with our rules while this work was going on ([compare](facts/compare)). The comparison names **40 rules** that may give some taxpayer a wrong amount: an exempt employee, a sale below fifty cents, a deadline that falls on a Sunday, a spouse who itemizes. **All 40 have the mark "answer fixed".**
+After the restatements were written, two comparisons that did not come from us were merged: the [blind fact lists](facts/compare) (40 rules that may give some taxpayer a wrong amount) and the [check of 25 theorems against the law](theorem-checks/round-01.md) (8 of 25 claim too much). **Every one of these rules had the mark "answer fixed".** They fall into two groups.
 
-This is no contradiction. The restatement takes the same inputs as the rule, so a fact that the rule does not ask for is missing on both sides, and the restatements were written by an agent that had read the rules. In 378 rules this work found one calculation that differs from the words of the law and four categories of one schedule without a printed answer. It would be wrong
-to read that as "the other rules are right". The theorems protect the calculation from now on: a change to a rule breaks the build until somebody writes down what the law says about the new input. That already happened once, when the health coverage payments got the year as an input.
+**The input is there, and rule and restatement are both wrong.** These 13 rules lost the mark. `proofs/Agreement/Open.lean` holds the input for each, and the audit evaluates the rule there: the build fails as soon as the rule gives the amount of the law, until the entry is removed.
+
+| Rule | Input | The law | The rule |
+|---|---|---:|---:|
+| `FederalIncomeTaxWithheldWholeDollars` | no wages, $100.50 extra withholding | $101 | $100.50 |
+| `SelfEmploymentSocialSecurity` | net earnings $399.99 | $0 | $49.60 |
+| `SelfEmploymentMedicare` | net earnings $399.99 | $0 | $11.60 |
+| `PensionStartupCredit` | costs $1,000, 10 employees, no eligible lower-paid employee | $0 | $500 |
+| `PaidLeaveCredit` | $1,200 of leave pay at 120 percent of normal pay | $250 | $300 |
+| `AccuracyOrFraudPenalty` | $5,000 from a gross valuation misstatement | $0 | $2,000 |
+| `MiamiBeachResortTaxRooms`, `...Food`, `BalHarbourResortTaxRooms`, `...Food`, `SurfsideResortTaxRooms`, `...Food`, `LocalRoomTaxes` | a sale of $0.49 | no resort tax | 1 or 2 cents |
+
+`BalHarbourResortTaxFood` and `LocalRoomTaxes` are in neither comparison. The same passage applies to them. The passages were read again for this table.
+
+**A fact is missing.** The other rules on the two lists do not ask for something that matters: an exemption certificate, a deadline that falls on a Sunday, a spouse who itemizes, wages paid by a predecessor. The restatement takes the same inputs as the rule, so the theorem cannot show it. These rules keep the mark, and [EVIDENCE.md](EVIDENCE.md) shows the open lead next to it. Three cases are matters of
+definition: `BuiltInGainCarriedForward` follows the statute where a regulation adds a limit, `QualifiedBusinessIncome` returns zero where the law speaks of a loss for the next year, and `GoldenParachuteTax` and others treat several payments as one.
+
+# What to conclude
+
+- The restatements were written by an agent that had read the rules, and that shows. It found one rule that differs from the law and four categories of one schedule without a printed answer. It repeated at least 13 mistakes that readers of the law without our rules then found. Only an independent specification can earn trust in the reading.
+- What the theorems do give: a wrong step in the arithmetic is excluded, and a change to a rule breaks the build until somebody writes down what the law says. That already happened once, when the health coverage payments got the year as an input.
+- The 365 rules with the mark have not been shown to be right. Of 25 theorems drawn at random, 8 claimed too much.

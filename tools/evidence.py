@@ -118,7 +118,7 @@ def main():
     md += ["",
            "- **Go matches the rule**: `make verify` checks it for every rule.",
            "- **Answer fixed**: a theorem in `proofs/Agreement/` says that the rule equals a second definition for every accepted input, and Lean checks that this definition does not reach the rule or its constants. The definitions were written by the agent that had read the rules. "
-           "So the mark finds a wrong step in a calculation; it does not find a fact that the rule forgot to ask for or a passage that was misread.",
+           "So the mark finds a wrong step in a calculation; it does not find a fact that the rule forgot to ask for or a passage that was misread. A rule for which somebody else found such a misreading loses the mark (`proofs/Agreement/Open.lean`).",
            f"- **Independently specified**: the second definition comes from an author who saw only the law, and it leaves out none of the exceptions that this author found. {len(partly)} more: "
            + (", ".join(f"`{n}`" for n in partly) + ". The agreement is proved only with exceptions switched off; `explain/status.json` lists them." if partly else "none."),
            "- **Checked against official results**: cells of the printed IRS wage bracket tables and worked examples of the authorities (`bench/external/`), collected by an agent that had not seen the rules. The number is how many printed amounts agree; one amount can be enough for the mark. "

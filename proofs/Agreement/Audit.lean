@@ -141,17 +141,26 @@ def finish (out : Option System.FilePath) (es : List (Entry × TaxKernel.Rule)) 
   for (fn, _) in notFixed do
     unless exported.any (·.fn = fn) do throwError "Agreement/Open.lean lists {fn}, which is not an exported rule"
     if own.contains fn || other.contains fn then throwError "Agreement/Open.lean lists {fn}, but its answer is fixed"
+  for d in disputed do
+    let some r := exported.find? (·.fn = d.fn) | throwError "Agreement/Open.lean disputes {d.fn}, which is not an exported rule"
+    unless own.contains d.fn do throwError "Agreement/Open.lean disputes {d.fn}, but no theorem fixes its answer; list it in notFixed"
+    if other.contains d.fn then throwError "Agreement/Open.lean disputes {d.fn}, but it agrees with an independent specification; settle that first"
+    unless d.input.length = r.inputs.length && (d.input.zip r.inputs).all (fun (x, i) => decide (i.lo ≤ x ∧ x ≤ i.hi)) do throwError "Agreement/Open.lean: {d.input} is not an input that {d.fn} accepts"
+    if r.run d.input = d.law then throwError "{d.fn} now gives {d.law} for {d.input}, as the law does. Check the restatement and remove the entry from Agreement/Open.lean"
   let obj (e : Option Entry) : String := match e with
     | none => "null"
     | some e => s!"\{\"theorem\": {str e.thm.toString}, \"definition\": {str e.answer.toString}, \"file\": {str e.file}, \"author\": {str (if e.author = "" then "this project" else e.author)}, \"switchedOff\": [{", ".intercalate (e.switchedOff.map str)}]}"
   let mut lines := #[]
   for r in exported do
-    let fixed := own.contains r.fn || other.contains r.fn
-    let why := if fixed then "" else (notFixed.lookup r.fn).getD "no theorem yet"
+    let dispute := disputed.find? (·.fn = r.fn)
+    let fixed := (own.contains r.fn || other.contains r.fn) && dispute.isNone
+    let why := if fixed then "" else match dispute with
+      | some d => s!"rule and restatement differ from the law: for {d.input} the law gives {d.law}, the rule {r.run d.input}. {d.why}"
+      | none => (notFixed.lookup r.fn).getD "no theorem yet"
     lines := lines.push s!" {str r.fn}: \{\"fixed\": {fixed}, \"fixedBy\": {obj own[r.fn]?}, \"agreesWith\": {obj other[r.fn]?}, \"open\": {str why}}"
   if let some out := out then
     IO.FS.writeFile out ("{\n" ++ ",\n".intercalate lines.toList ++ "\n}\n")
-  let n := (exported.filter fun r => own.contains r.fn || other.contains r.fn).length
+  let n := (exported.filter fun r => (own.contains r.fn || other.contains r.fn) && !disputed.any (·.fn = r.fn)).length
   let whole := (other.toList.filter (·.2.switchedOff.isEmpty)).length
   logInfo m!"agreement: {exported.length} exported rules, answer fixed for {n}, not fixed {exported.length - n}. Equal to an independent specification: {whole} with all its exceptions, {other.size - whole} with exceptions switched off"
 
