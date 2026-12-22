@@ -136,5 +136,6 @@ func (s *Site) frame(ctx context.Context, p Page) h.Node {
 		h.Main(h.ID("main"), h.Attr("tabindex", "-1"), h.H1(h.T(p.Title)), p.body(ctx)),
 		h.Footer(
 			s.md("This is a research project and not tax advice; do not file or pay from these numbers. The work was done by AI agents directed by one person. "+
-				"[Source code, proofs and records](%s) are public. This site loads nothing from other servers and counts no visitors.", source.GitHub)))
+				"The rules follow the law as downloaded on %s; later changes are not included. "+
+				"[Source code, proofs and records](%s) are public. This site loads nothing from other servers and counts no visitors.", s.Repo.LawRead(), source.GitHub)))
 }

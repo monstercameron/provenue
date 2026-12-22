@@ -15,6 +15,7 @@ The question behind it: if AI agents can now write proofs, should ordinary busin
 
 > **Not tax advice, and not for filing.** A proof shows that code matches a written specification. It cannot show that the specification reads the
 > law the way a court or tax agency would. No tax professional has reviewed this work.
+> The law is the law as downloaded on December 22, 2026. Later changes are not included.
 
 ![The portal showing why a number is what it is: the inputs, the result, the words of the law and what is proved](web/screenshots/why-this-number.png)
 
@@ -111,5 +112,5 @@ mathematics therefore also holds for the Go code, *if* the model of Go, the prin
 
 ## License
 
-Code is under the [MIT License](LICENSE). Files in `law/` are government documents collected from the public sources listed in
-[`law/MANIFEST.tsv`](law/MANIFEST.tsv); no rights are claimed in them.
+Code is under the [MIT License](LICENSE). Files in `law/` were published by governments and collected from the addresses listed in
+[`law/MANIFEST.tsv`](law/MANIFEST.tsv). Some contain material of others, whose rights remain. No rights are claimed in any of them.

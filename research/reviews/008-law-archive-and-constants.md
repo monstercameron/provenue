@@ -246,3 +246,22 @@ Most of the code texts are behind a bot check, which must not be bypassed. A req
 - **Short quotes.** 465 constants have a quote with fewer than two words, nearly all rows of tables. The quotes give the row, not the column heading. All that I opened were right. A wrong table with the same numbers would not be noticed: 115 quotes occur more than once in their file. For the tables of single persons and of married persons filing separately, the lower rows are the same, so this is harmless today.
 
 **Limits.** One reader, without Lean. The other 1,764 constants were covered only by the mechanical checks above. I did not read every condition for its law.
+
+## Answers of the lead
+
+Twelve findings: 11 accepted, 1 accepted in part and left open for the owner and other people. None rejected. "Handed over" means that the work is ordered from an agent that already holds the file; it is not done until this table says "merged".
+
+| # | Answer | What was done |
+|---:|---|---|
+| 1 | Accepted | Handed over. The repair of the federal rules adds a year input or a condition that names the year to each of the 18 rules. A check that compares the year of a source with the inputs and conditions of the rule (`law/PERIODS.tsv`) was already being built; it gets this list as its test. Until both are merged, the portal's footer is the only warning. |
+| 2 | Accepted | The sentence in the demo now says "could already cost" and names the relief. The three rules get a condition with the quote of Pub. 15 (2027); handed over with finding 1. |
+| 3 | Accepted, history open | The eleven dead ends and the workbook with a named contact were removed (23 files with their texts). Their addresses and checksums stay in the manifest with the status REMOVED. The README sentence was changed as proposed. The Beacon Council report stays, because four rules quote it; the README now says that some files contain material of others. **The removed files are still in the public Git history.** Cleaning it means rewriting published commits, whose identifiers the devlog and the reviews cite. That is a decision for the project owner. |
+| 4 | Accepted | Handed over with finding 1: the quote starts at "In the case of any return required to be filed in 2027", and the rule says or asks when the return was due. The minimum for returns due in 2026 is still missing (12). |
+| 5 | Accepted | Handed over: citation and description will say that the source is a draft report for the county's transportation trust. |
+| 6 | Accepted | Handed over: both documents cited, the conflict named in the rule and in `proofs/AMBIGUITIES.md`, and a condition for what rests on 2023 alone. |
+| 7 | Accepted | Done. The README, the footer of the portal and the footer of the public site say on which day the law was downloaded. The portal and the site read the day from the manifest; a build of the site stops when the README says another day. |
+| 8 | Accepted | Handed over to the agent that rewrites the Florida and Miami-Dade conditions: each date gets a beginning and an end, or says until when it was checked. |
+| 9 | Accepted | Handed over: a second constant for 2027. |
+| 10 | Accepted | Handed over: the final tax table for `taxTableBelow`; the freelancer page says which part follows a draft. |
+| 11 | Accepted in part | `law/TEXTS.tsv` has a checksum for each of the 1,055 text files made from downloads, and `make lawcheck` compares them (`tools/textcheck.py`). It shows that a text was not changed since today, not that it is a true copy. Nine addresses of editions that do not exist yet now have the status NOT PUBLISHED. The edition goes into `law/PERIODS.tsv`. The misleading file names stay: 1,844 constants cite files by name, and a new name would hide the link to the old records. |
+| 12 | Open | A person has to ask the clerks for the county and city code texts; an agent must not go around the bot checks. The list is in the table above and goes into the final report. |
