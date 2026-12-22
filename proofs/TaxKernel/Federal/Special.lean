@@ -565,9 +565,10 @@ def startupCredit : Rule :=
       bizYesNo "transaction" "Did an acquisition, disposition or similar transaction cause the payroll count to cross the 50 or 100 employee threshold?",
       bizYesNo "maintained" "Before this claim year, did the employer establish and keep the plan for at least one year?",
       headcount "prior" "Lowest count paid at least $5,000 in the year preceding any earlier year with this plan in place during the credit period. Enter zero if there was no such year."]
-    body := .letE "size" (.max (v 3) (.ifEq (v 4) 1 (v 1) (.ifEq (v 5) 1 (.min (v 1) (v 6)) (v 1)))) <|
-      .ifEq (v 2) 0 0 (.letE "rate" (.ifLe (v 7) startSmall startRateSmall (.ifLe (v 7) startMost startRate 0)) <|
-      .min (atRate (v 0) (v 8)) (.max startLeast (.min (v 2 * startEach) startCap))) }
+    body := .letE "afterGrace" (.ifEq (v 4) 1 (v 1) (.ifEq (v 5) 1 (.min (v 1) (v 6)) (v 1))) <|
+      .letE "size" (.max (v 3) (v 7)) <|
+      .ifEq (v 2) 0 0 (.letE "rate" (.ifLe (v 8) startSmall startRateSmall (.ifLe (v 8) startMost startRate 0)) <|
+      .min (atRate (v 0) (v 9)) (.max startLeast (.min (v 2 * startEach) startCap))) }
 
 def contribQuote : String := "1st | 100% | 2nd | 75% | 3rd | 50% | 4th | 25% |"
 def contribFull := pct "planContributionShareFirst" 100000 "100%" "45E" "45E(f)(3)" contribQuote

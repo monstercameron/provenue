@@ -400,8 +400,8 @@ def stampPenalty : Rule :=
   { stampLate.rule with
     inputs := stampLate.rule.inputs ++ [choice "lateReturn" "Was a required stamp tax return late or still missing after its due date?" ["No", "Yes"]]
     body := .ifLe (v 1) 0 0 <|
-      .max (.ifEq (v 2) 1 stampLate.least 0)
-        (atRate (v 0) (.min (ceilDiv.app [v 1, .max 1 stampLate.periodDays] * stampLate.rate) stampLate.ceiling)) }
+      .letE "minimum" (.ifEq (v 2) 1 stampLate.least 0) <|
+      .max (v 3) (atRate (v 0) (.min (ceilDiv.app [v 1, .max 1 stampLate.periodDays] * stampLate.rate) stampLate.ceiling)) }
 
 /-- **Only a late required return turns on the $10 stamp penalty minimum.**
 Law: s. 201.17(2)(b), "for failure to timely file a tax return required".
