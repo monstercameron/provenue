@@ -10,10 +10,7 @@ private def requiredCharges : Condition :=
   ⟨"Rent includes mandatory fees and deposits guaranteeing or paying for occupancy. I excluded unused refundable security deposits.", "Fla. Admin. Code 12A-1.061", "florida/rules/12A-1.061.txt", "any charge or surcharge to guests or tenants for the use of items or services that is required to be paid"⟩
 
 private def lodgingExemption : Condition :=
-  ⟨"No migrant labor camp, housing authority or other lodging exemption applies.", "Fla. Admin. Code 12A-1.061", "florida/rules/12A-1.061.txt", "Owners or operators of migrant labor camps, as defined in Section 212.03(7)(d), F.S., and housing authorities"⟩
-
-private def roomBlocks : Condition :=
-  ⟨"For changing room blocks I applied the long-stay exemption only to the lowest continuously rented number of rooms.", "Fla. Admin. Code 12A-1.061", "florida/rules/12A-1.061.txt", "lowest number of transient accommodations continuously rented at that structure"⟩
+  ⟨"I excluded exempt migrant camps, housing authorities and other exempt stays. For changing room blocks I exempted only the minimum number continuously rented for the required term.", "Fla. Admin. Code 12A-1.061(2)(a), (16)(b)1.a.", "florida/rules/12A-1.061.txt", "lowest number of transient accommodations continuously rented at that structure"⟩
 
 private def exactRent : Condition :=
   ⟨"I am using exact rent for the tourist tax. Treating major fractions as whole dollars can change the result by a cent.", "s. 125.0104(3)(c), Fla. Stat.", "florida/statutes/txt/ch125.txt", "each dollar and major fraction of each dollar of the total consideration"⟩
@@ -70,28 +67,23 @@ def miamiDadeLocal : List (String × List Condition) :=
   [("ProfessionalSportsTax",
     [timeshareRent,
      requiredCharges,
-     lodgingExemption,
-     roomBlocks]),
+     lodgingExemption]),
    ("TouristDevelopmentTax",
     [timeshareRent,
      requiredCharges,
      lodgingExemption,
-     roomBlocks,
      exactRent]),
    ("ConventionDevelopmentTax",
     [⟨"For timeshares I included taxable licenses and rentals and excluded estate purchases and exempt owner stays.", "s. 212.0305(3), Fla. Stat.", "florida/statutes/txt/ch212.txt", "Consideration paid for the purchase of a timeshare license"⟩,
      requiredCharges,
-     lodgingExemption,
-     roomBlocks]),
+     lodgingExemption]),
    ("LocalRoomTaxes",
     [requiredCharges,
      lodgingExemption,
-     roomBlocks,
      exactRent]),
    ("AllRoomTaxes",
     [requiredCharges,
      lodgingExemption,
-     roomBlocks,
      exactRent]),
    ("MiamiBeachResortTaxRooms",
     [beachExemptions,
@@ -145,16 +137,14 @@ def miamiDadeLocal : List (String × List Condition) :=
     [deedExchange,
      deedLocation,
      foreclosureBid,
-     deedExemptions,
-     ⟨"This document is taxable under section 201.02 and does not transfer only a single-family residence.", "s. 125.0167(1), Fla. Stat.", "florida/statutes/txt/ch125.txt", "Such surtax shall apply only to those documents taxable under s. 201.02"⟩,
+     ⟨"This deed qualifies for no spousal, partnership or other section 201.02 exemption and does not transfer only a single-family residence.", "s. 125.0167(1), Fla. Stat.", "florida/statutes/txt/ch125.txt", "Such surtax shall apply only to those documents taxable under s. 201.02"⟩,
      cooperativeHome,
      surtaxSunset]),
    ("MiamiDadeDeedTax",
     [deedExchange,
      deedLocation,
      foreclosureBid,
-     deedExemptions,
-     ⟨"This document is taxable under section 201.02 and I have checked whether only a single-family residence transfers.", "s. 125.0167(1), Fla. Stat.", "florida/statutes/txt/ch125.txt", "Such surtax shall apply only to those documents taxable under s. 201.02"⟩,
+     ⟨"No spousal, partnership or other section 201.02 exemption applies. I checked whether only a single-family residence transfers.", "s. 125.0167(1), Fla. Stat.", "florida/statutes/txt/ch125.txt", "Such surtax shall apply only to those documents taxable under s. 201.02"⟩,
      cooperativeHome,
      surtaxSunset]),
    ("MiamiDadeLocalFuelTax",

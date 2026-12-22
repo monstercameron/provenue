@@ -387,10 +387,10 @@ theorem transfer_correct (t : Int) :
   have e : lbtTransfer.run [t, 2500] = min (max ((t * 10000 + 100000 / 2) / 100000) 300) 2500 := by rw [transfer_amount]; omega
   exact ⟨⟨_, halfUp_nearest (t * 10000) 100000 (by decide), e⟩, by rw [e]; omega, by rw [e]; omega, by rw [e]; omega, by decide +kernel⟩
 
-/-- **For county receipts the $3 minimum never applies.**
+/-- **The maximum county transfer fee clears the $3 floor.**
 Law: s. 205.033(2) against the county schedule.
-Says: for every category, area and size in the schedule, the transfer fee is above the $3 minimum: the smaller of $25 and 10% of the tax.
-Why: connects two rules. It shows that one branch of the transfer fee is dead for the county and exists only for other governments' receipts.
+Says: for every category, area and size in the schedule, the maximum transfer fee is the smaller of $25 and 10% of the tax rounded to cents.
+Why: the county schedule already puts the maximum charge above the floor. A lower local charge can still trigger the floor.
 Limits: relies on the 2012 amounts. -/
 theorem transfer_county (c : Fin 91) (u : Int) (hu : 1 ≤ u) :
     lbtTransfer.run [receipt.run [(c.val : Int), 0, u], 2500] = min ((receipt.run [(c.val : Int), 0, u] + 5) / 10) 2500 ∧
