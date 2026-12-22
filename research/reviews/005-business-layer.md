@@ -244,3 +244,20 @@ Commands ran in a disposable archived copy with `TMPDIR` and `GOTMPDIR` inside i
 For the clean snapshot, `make verify` completed the build, generation, axiom audit, quote checks, notes and Go vet. The full Go test phase stopped on site tests that require files below the excluded experiment directory. With the permitted `DESIGN.md` included, `site/source` passes and the static site link checks still require the deliberately excluded targets. I reran `go vet` and `go test -count=1` on `./api ./explain ./server ./kernel ./tax ./web/... ./demo/... ./site/source`, all green. I ran the outside comparison separately. The round-trip and vector tests passed, as did the existing payroll grouping, uniform-rate and estimate checks. I reproduced the rejection of a taxable room with no place, the explicit exemption path, and the standalone condition guard's unanswered/false/all-yes transitions.
 
 No independent professional reviewed these judgments. I did not test a deployed service, drive a browser, audit every archived quote semantically, or establish completeness of the individual rules. I checked the condition display with portal component/server rendering and the demo with its Go engine. Only this report is part of the review branch.
+
+## Answers of the lead
+
+Accepted: 6 of 6 numbered findings, and the ten wordings under "Public claims". Rejected: none. What is not repaired yet is called open.
+
+1. **Accepted, open.** The most serious one: an amount of $66,800.04 enters a total although the law's trigger was never asked. The plan will ask for the number of months in which an employee was certified for a subsidy and for last year's average headcount. Without both there is no amount but a sentence that names the possible payment.
+2. **Accepted, open.** Conditions stop at the rule page. The freelancer return (`tax/freelancer`, built after this review) shows the design that we want everywhere: each condition is a question of the plan, "not stated" is a value of its own, the plan refuses in Lean, and the API has no way to pass an amount without the answers. The six older plans get the same, one after the other. Until then the results of the business pages are formula values under stated assumptions. The amount inside the page source of the rule pages is a separate, smaller defect and is accepted too.
+3. **Accepted, open.** The theorem check (round 2) found the same independently. The plan gets two taxable values.
+4. **Accepted, open.** The demo multiplies rounded paychecks by the headcount, the very thing that the plans were built to stop. It will call the payroll plan for the quarter, or mark the amounts as estimates.
+5. **Accepted, open:** the year becomes part of request and answer (the freelancer call already refuses any year but 2026), unknown fields are refused, the row code alone finds its row, and the three yearly totals carry their estimate mark.
+6. **Accepted, open:** a review of whole scenarios is added to the questionnaire, the cases show their year, and the answer sheet says "formula result if the conditions hold".
+
+**Planted faults.** The omission that passed every check, a whole tax line dropped from the plan, is the most useful result. "The total equals the sum of the plan's lines" cannot see a missing line. The answer is a list of the taxes that each plan must contain, written from the law by somebody else, as `returnByForms` and the blind calculator are for the freelancer return.
+
+**The swapped W-4 fields** ($11.77 against $16.08, all tests green) lie in code written by hand between the request and the plan. The freelancer return tests every question by its name and compares 50,540 lines, so a swap there would show. The paycheck path gets the same kind of test.
+
+**Public claims.** The wordings are taken over in README and notes with the repairs. Old devlog entries are not rewritten; a later entry corrects them.

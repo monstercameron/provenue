@@ -3,6 +3,7 @@ package ui
 import (
 	"context"
 	"fmt"
+	"strconv"
 	"strings"
 
 	"github.com/monstercameron/GoWebFrameWerks/h"
@@ -40,7 +41,7 @@ func (s *Site) home(context.Context) h.Node {
 				entry("Fewer mistakes when the law changes", s.experiment().short))),
 			h.P(cls("total"), h.Span(h.T("Benefit for the main question")), h.Strong(h.T("not shown yet")))),
 
-		section("reading", "The weak side is the reading of the law", s.sample(), s.md("[What was found](page:evidence/#reading)")),
+		section("reading", "Many proved rules were wrong about the law", s.misread(), s.md("[How the rules were checked](page:evidence/#reading)")),
 
 		section("accuracy", "Ordinary code was as accurate",
 			s.md("Two AI agents wrote %s of the tax functions as ordinary Go code with ordinary tests, in about %s minutes each, without seeing the proofs. "+
@@ -89,6 +90,26 @@ func (s *Site) home(context.Context) h.Node {
 			s.findings(true),
 			s.md("[All of them](page:proofs/#findings)")))
 
+}
+
+// misread gives the strongest finding of the project: how often a proved rule was false as a statement about the law.
+func (s *Site) misread() h.Node {
+	r := s.Repo
+	facts := r.Entry("All 322 blind fact lists compared")
+	number := func(p, pattern string) int {
+		n, err := strconv.Atoi(r.Find(p, pattern))
+		if err != nil {
+			return 0
+		}
+		return n
+	}
+	const first, second = "research/theorem-checks/round-01.md", "research/theorem-checks/round-02.md"
+	wrong := number(first, `(\d+) of \d+ randomly drawn theorems force`) + number(second, `\*\*(\d+) false`)
+	drawn := number(first, `\d+ of (\d+) randomly drawn theorems force`) + number(second, `Reviewed (\d+) statements`)
+	return s.md("**At least %s of %s proved rules gave a wrong amount for some real case, without a warning.** Other AI agents had listed the facts in the law that matter for each rule, without seeing the rule. The comparison found the gaps.\n\n"+
+		"Then we drew theorems at random and tried to refute each one with a case from the statute. **%s of %s are false as statements about the law.** Example: one gives every company of a group the whole tax exemption that the group must share.\n\n"+
+		"The proofs of all these theorems are valid. A proof shows that the code does what was written down. In these cases, what was written down was not the law. Nearly always an exception or a condition was missing. The repairs are in progress.",
+		r.In(facts, `So at least (\d+) of`), r.In(facts, `So at least \d+ of (\d+) rules`), source.Count(wrong), source.Count(drawn))
 }
 
 // sample tells what an outside reader of the law found.

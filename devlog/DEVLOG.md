@@ -857,3 +857,30 @@ closed an equation between two forms of the rate schedule by `rfl`, so that the 
 branches with `ite_eq_right (by decide)` solved it. Time lost: about an hour, most of it because build output was filtered with grep and the line number of
 the error was not looked at first. Also found by the first test run: the vectors for this plan accepted 0 of 400 random points, since random answers to 33
 questions are never all "no". Every second point now answers no.
+
+### 083 · 2026-12-22 13:22:21 · RESULT · Page for a freelancer's return is built; the home page now leads with the wrong rules
+
+`freelancer/` (written by one agent against the contract of `tax/freelancer` before the engine existed) works with the real engine. Published at `/provenue/freelancer/` by the pages workflow; the site's Demos page leads to it and to the company game.
+
+Changed after its author's report: a refusal used to carry `totalTaxCents: 0` in the JSON, which a careless caller could read as a tax of zero. The three totals now stand in `result`, which is absent in a refusal.
+
+Following the owner's review of the site: the home page and README now say first that at least 40 of 322 proved rules gave a wrong amount for some real case, and that 14 of 50 randomly drawn theorems (two rounds) are false as statements about the law. Before, the home page showed the older sample of 40 rules, and the stronger finding stood only in the devlog.
+
+The five findings of the owner's play-through of the company demo are fixed (`research/notes-demo.md`): stale price after a wrong entry, no saved game, no undo, the profit that seems to collapse on payday, and the year of the health coverage amount.
+
+Not done: review by a tax professional; Firefox, Safari and a real phone; the test whether the 33 questions catch 200 out-of-scope people is running.
+
+### 084 · 2026-12-22 13:23:06 · FINDING · Review 005 and theorem round 2 answered: all accepted, two wrong amounts in the business layer
+
+Theorem round 2 (`research/theorem-checks/round-02.md`): 25 theorems, 6 false, 4 without scope, 2 texts, 3 undecided, 10 hold. 15 of 15 findings accepted. The six false ones were already in the list of repairs. New: the property plan puts one taxable value into all four levies, although the cap on commercial assessments does not count for schools; and the yearly payroll assumes four quarterly returns, which a small employer on Form 944 does not file. Both rounds: 14 of 50 false (28%, 95% interval 16% to 42%).
+
+Review 005 of the proved business layer, by a model of another provider: 6 numbered findings and 10 wordings, all accepted, 0 rejected, all still open in code:
+1. A business year charges $66,800.04 for missing health coverage without asking whether any employee got a subsidy, which is what triggers the payment.
+2. The conditions of a rule stop at the rule page. The business pages, the API, Go callers and the company demo give amounts without them.
+3. The same single property value: $662.30 too little tax on a possible Miami building.
+4. The company demo multiplies rounded paychecks by the headcount.
+5. A request for the year 2027 is answered with 2026 amounts without a word.
+6. The review packet for a professional has no whole scenario.
+Of seven faults planted in the plans, Lean caught five and the Go tests four. One passed everything: a whole tax line removed from the plan. The theorem "the total is the sum of all lines" cannot see a missing line.
+
+What this says about the method: moving decisions into proved plans did not make them right. The two findings with wrong amounts are again questions that nobody asked.
