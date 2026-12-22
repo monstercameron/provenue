@@ -49,3 +49,22 @@ The condition of `FloridaUndisclosedSalesTaxPenalty` reads "Tax was left off a r
 | `ubit_correct` | holds | Tried a loss beside a gain and sums at 1,000. Pre-2018 operating losses reduce the total (Pub. L. 115-97, sec. 13702(b)(2)) and have no input, but the same amount results if the user deducts them from the positive businesses. Trusts and investment income are excluded by conditions. |
 | `utility_flat_rates` | holds | Checked the other rates in 203.01: the 2.6% on electricity is a separate added tax, and gas is taxed by volume under (e); the rule says it covers electricity sold with delivery, although its input says "utility service". |
 | `utility_tables` | holds | Listed every Miami-Dade row of the archived database, including superseded rows. The zero-rate and 8% places match. Indian Creek water reads "S/A", which the theorem calls no entry. |
+
+## Answers of the lead
+
+All 6 findings and the note accepted, none rejected. "Handed over" is not "repaired": this table is updated when the repair is merged.
+
+| Theorem | Verdict | Answer | Handed over to |
+|---|---|---|---|
+| `corporate_order` | false | accepted: the federal tax needs the nonbusiness income too. The input for it was added by a repair and reached only half of the rule | repair I, second order |
+| `asphalt_correct` | false | accepted: an input asks whether a written contract names the project; the note's reason was wrong | repair H |
+| `evergladesFarm_correct` | false | accepted: the rates by the year of the notice, also for C-139 | repair H |
+| `fuel_all` | scope | accepted: a condition with the last day, as for tires and trucks | repair I, second order |
+| `beat_bounds` | empty | accepted: the theorem gets the exact rate of each group | repair I, second order |
+| `city_rates` | text | accepted: the title names what is checked, or the statement covers each city | repair H |
+| condition of `FloridaUndisclosedSalesTaxPenalty` (note) | | accepted: a late return belongs to the other rule | repair H |
+
+**Nine rounds together:** 54 of 225 theorems drawn at random were false as statements about the law when they were first judged (24%; 95% interval 19% to 30%, exact binomial). By round: 8, 6, 8, 2, 5, 6, 9, 7, 3.
+
+Three of 25 is the second lowest count, but one round says little: with a true share of 25%, a round has three or fewer false theorems about one time in ten. The reader was also another model than before.
+An earlier round 9 by another model was stopped before it had a result; nothing of it was read or used.

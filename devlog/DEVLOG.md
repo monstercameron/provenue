@@ -1366,3 +1366,11 @@ the engine applies this limit and its amount is right. The label was not changed
 Version 3 had 6 of 180 with other people. The difference can be chance (Fisher's exact test p = 0.50). The drop in mistaken refusals, 9 of 60 to 1 of 60, is larger, but the people differ too.
 The goal of the project owner, every case out of scope refused, is not met. Texts of the page and READMEs say so.
 Next: version 5 after review 014 (check of version 4). Its author will know these two cases; round 5 needs new people, whose author starts before version 5 is written.
+
+### 134 · 2026-12-22 16:05:09 · RESULT · Theorem round 9: 3 false, 1 scope, 1 text, 1 empty, 19 hold; nine rounds: 54 of 225 false
+
+Reader claude-sonnet-5-6. All findings accepted. Handed over: three to repair I (second order), three and a note to repair H.
+Largest: $105,000 of federal corporate tax missing when a corporation has income that Florida allocates and does not apportion. The input for this income came with an earlier repair and reached only the Florida half of the rule:
+a repair that adds a question has to follow it through every formula that the question touches.
+By round 8, 6, 8, 2, 5, 6, 9, 7, 3 of 25: 24%, exact 95% interval 19% to 30%. With a true share of 25%, three or fewer happen in about one round of ten, so this is no evidence of progress.
+First draw from the tree after repair F's second order; two of the three false theorems stand in Florida rules.
