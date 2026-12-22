@@ -494,7 +494,6 @@ help: some sales have the answer yes and some no. The city's own taxes are diffe
   entry is shown by construction, and nothing else checks this.
 - The yearly plans have no input for a claim to be exempt on Form W-4, for contributions before tax other than a 401(k), for the old Form W-4, for nonresident employees, for the owner's children, for tips, or for an employer below the FUTA tests. These
   facts are only shown (review 013, list A). The plan for one paycheck asks for the claim and for the 401(k) and shows the others.
-- The business year does not ask whether a spouse itemizes, whether the owner takes part in the business, how old the owner is or whether they are a dependent. It assumes the ordinary answers. The sentence `simpleReturn` in the answer says that the
-  owner takes part and uses the standard deduction; it does not say that no spouse itemizes or that nobody is 65 or older.
+- The business year does not ask whether a spouse itemizes, whether the owner takes part in the business, how old the owner is or whether they are a dependent. It assumes the ordinary answers, and the sentence `simpleReturn` in the answer says so.
 - Theorem round 08: `sale_has_exactly_the_lawful_taxes` says too much. The plan does ask whether the seller is a veterans' organization, and then the 1% tax is not due, but the table of the theorem still lists the line. The $1 fee on a new tire
   (s. 403.718(1), Fla. Stat.) is neither asked nor named. Until it is repaired, the theorem must not be shown as an example.

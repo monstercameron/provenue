@@ -375,7 +375,7 @@ def ownerSteps (profit wages status other ownerWages service entity : Expr) : B 
   step_ { income "ownIncomeTaxResult" "Owner's income tax" tax [owned] with shown := .result }
   step_ (income "causedByBusiness" "Part caused by this business" (tax - without) [owned] "The tax above less the tax the owner would pay without the business.")
   assume_ "noStateTax" "Florida has no personal income tax." [owned]
-  assume_ "simpleReturn" "The owner takes part in the business, uses the standard deduction, and has no capital gains, dependents or credits. The alternative minimum tax is not checked." [owned]
+  assume_ "simpleReturn" "The owner takes part in the business, uses the standard deduction, is under 65 and not blind, and is nobody's dependent. For a married owner who files separately, the spouse does not itemize. There are no capital gains, dependents or credits, and the alternative minimum tax is not checked." [owned]
   assume_ "wageLimit" "The deduction limit for higher incomes counts the wages paid but not the cost of buildings and equipment, which can only raise it." [owned]
 
 def governments : List (String × String × Gov) := [("federal", "Federal", .federal), ("florida", "Florida", .florida), ("county", "County", .miamiDade)]

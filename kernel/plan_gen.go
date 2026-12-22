@@ -2426,7 +2426,7 @@ var businessYearSteps = []planStep{
 	{ID: "ownIncomeTaxResult", Shown: "result", Label: "Owner's income tax", Period: "year"},
 	{ID: "causedByBusiness", Shown: "income", Label: "Part caused by this business", Note: "The tax above less the tax the owner would pay without the business.", Period: "year"},
 	{ID: "noStateTax", Shown: "assumption", Label: "Florida has no personal income tax.", Period: "year"},
-	{ID: "simpleReturn", Shown: "assumption", Label: "The owner takes part in the business, uses the standard deduction, and has no capital gains, dependents or credits. The alternative minimum tax is not checked.", Period: "year"},
+	{ID: "simpleReturn", Shown: "assumption", Label: "The owner takes part in the business, uses the standard deduction, is under 65 and not blind, and is nobody's dependent. For a married owner who files separately, the spouse does not itemize. There are no capital gains, dependents or credits, and the alternative minimum tax is not checked.", Period: "year"},
 	{ID: "wageLimit", Shown: "assumption", Label: "The deduction limit for higher incomes counts the wages paid but not the cost of buildings and equipment, which can only raise it.", Period: "year"},
 	{ID: "leftOut", Shown: "assumption", Label: "Not included: the local business tax, licence fees, the base erosion tax of groups with $500,000,000 or more in receipts, and taxes on particular products such as fuel, alcohol and tobacco. The portal's rule list has calculators for many of them.", Period: "year"},
 	{ID: "federalBusiness", Shown: "hidden", Period: "year"},
