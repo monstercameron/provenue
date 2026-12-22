@@ -98,6 +98,7 @@ definition: `BuiltInGainCarriedForward` follows the statute where a regulation a
 
 # What to conclude
 
-- The restatements were written by an agent that had read the rules, and that shows. It found one rule that differs from the law and four categories of one schedule without a printed answer. It repeated at least 13 mistakes that readers of the law without our rules then found. Only an independent specification can earn trust in the reading.
+- The restatements were written by an agent that had read the rules, and that shows. It found two rules that differ from the law and four categories of one schedule without a printed answer. It repeated at least 14 mistakes that readers of the law without our rules then found. Only an independent specification can earn trust in the reading.
 - What the theorems do give: a wrong step in the arithmetic is excluded, and a change to a rule breaks the build until somebody writes down what the law says. That already happened once, when the health coverage payments got the year as an input.
-- The 365 rules with the mark have not been shown to be right. Of 25 theorems drawn at random, 8 claimed too much.
+- The 382 rules with the mark have not been shown to be right. Of 75 theorems drawn at random in [three rounds](theorem-checks), 22 were false as statements about the law, most often because the rule does not ask for a fact that matters. No restatement of a rule can show that.
+- The third round drew after the repairs and found one more mistake that rule and restatement shared (`FishingRodTax`).
