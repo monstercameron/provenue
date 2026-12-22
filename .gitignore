@@ -6,3 +6,4 @@ bin/
 *.tmp
 .venv/
 /bench/external/cache/
+.claude/
