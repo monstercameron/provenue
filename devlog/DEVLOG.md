@@ -247,3 +247,59 @@ Rejected: subtracting the county share in Go, or passing the 1% surtax rate from
 Order inside a year: payroll, sales, property, then profit, then income taxes. A C corporation computes Florida first. An owner computes self-employment tax, then the business income deduction, then income tax, and the answer also shows how much of the owner's tax the business causes.
 
 Known simplifications are returned with every answer as plain sentences (`Assumptions`), not hidden in documentation.
+
+### 028 · 2026-12-22 09:59:02 · PROBLEM · The machine ran out of memory: a consistency proof that did not scale
+
+At 09:52:20 the kernel killed a Lean process that held 17.4 GB. The Miami-Dade rule writer was timing the library-wide theorem `all_consistent` with its 1,000 extra constants; its session died with it.
+
+Cause: the theorem compared every name with every other name, as strings, inside Lean's proof checker. With 272 constants that took 17 s; the cost grows with the square of the count, and each comparison unpacks both strings.
+
+Lost: nothing. All three files were finished; the agent was resumed only to write its report. About 5 minutes of lead time.
+
+Fixes:
+1. `proofs/lakefile.toml` now stops any Lean process at 8 GB.
+2. `TaxKernel/Names.lean` (new): a name becomes one number (its bytes in base 256), proved injective, and both lists are split by bits of that number before anything is compared. The slow and the fast check prove the same statement.
+
+Measured: all checks over 242 rules and 1,364 constants took 15 s, against more than 17 GB and no result.
+
+Lesson for the report: a proof technique that is fine for 60 rules failed at 200. Proofs have a performance budget like any program, and nothing warned us before the crash.
+
+### 029 · 2026-12-22 09:59:02 · RESULT · All rule files merged: 288 rules, 1,494 constants, 0 citation problems
+
+Four rule writers worked in parallel from about 09:33. Their own reports give these times: excise 09:32:41 to 09:53:25 (46 rules), Florida 09:33:01 to 09:53:34 (59 rules), Miami-Dade 09:33:11 to 09:55:52 (70 rules, one crash), federal business and penalties 09:32:50 to 09:57:12 (44 rules). Merged by 09:58.
+
+Commands and results after the merge:
+- `make generate`: 288 rules, 1,494 constants, 76,729 test vectors.
+- `tools/lawcheck.py`: 1,513 constants (19 of them appear only in theorems), 155 source files, 0 problems.
+- `tools/proofnotes.py`: 319 headline theorems, 116 supporting lemmas, 266 exported rules, 0 without a theorem.
+- `go test ./tax ./kernel`: pass.
+
+What the merge itself caught, after every file had passed its author's checks:
+- 14 excise rules could not be printed as Go (a conditional inside an argument). Each value got a name; all proofs passed unchanged.
+- 3 constants had the same Go name as an internal function, so the Go did not compile. The consistency theorem covered constants and functions separately. It now covers both together, so this cannot recur.
+- 34 rules looked unproved because the notes tool could not see through rules built by a helper. The tool now reads two more rule families and an explicit `Covers:` line.
+- Two authors wrote the property levy separately. `levies_agree` proves both are the same function.
+
+### 030 · 2026-12-22 09:59:02 · FINDING · What the rule writers found while proving
+
+Collected from their reports; details in `research/notes-*.md`. None of these came from testing. They came from trying to prove a general statement and failing, or from the bound a proof needed.
+
+Law and official documents that disagree or mislead:
+- Florida's instalment plan for property tax costs more than one payment in November ($3,865 against $3,840 on $4,000), unless the tax falls by more than a quarter.
+- A late Florida corporate return costs $300 with no tax due but 50 cents with $1 due.
+- The $18,000 boat limit starts at $299,166.59 in Miami-Dade, not at $300,000.
+- A brewer who passes 2,000,000 barrels pays exactly $750,000 more: a cliff.
+- For a joint return with $200,000 of taxable income, raising the long-term gain part from $99,200 to $101,100 raises the tax by $57.
+- Correcting an information return sooner can raise the total penalty by $60.
+- Two spouses paid exactly $200,000 each have no Additional Medicare Tax withheld but owe $1,350.
+- Value times total millage is not the property tax bill: up to seven cents apart, with examples on both sides.
+- County room taxes of 2%, 1% and 3%, rounded separately, are not 6%: up to one cent apart, both ways.
+- Rev. Proc. 2025-32 prints a petroleum rate of $0.27 that includes an expired 9 cents; the statute gives $0.18.
+- The IRS prints ozone rates of 21.225 and 1.925; the statute's rounding gives 21.23 and 1.93.
+
+Errors in our own research records, found because a proof or a quotation check failed:
+- the Form 2290 rounding count, the tanning tax fraction, missing interest and fraud charges for two resort cities, the start of the second resort penalty, the section number of the $535 minimum, and several omissions in the corporate minimum tax records.
+
+Errors the authors made and Lean rejected: $708.22 for an estimated tax example worked out by hand (correct: $707.95); input ranges that would overflow int64 in the cigarette rule and in the first business income deduction.
+
+Errors Lean could not reject: a misquoted statute in a comment (caught by its author), and two claims copied from the research records without reading the source.

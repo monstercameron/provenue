@@ -1,0 +1,204 @@
+package ui
+
+import (
+	"context"
+	"strconv"
+	"strings"
+
+	"github.com/monstercameron/GoWebFrameWerks/h"
+	"github.com/monstercameron/GoWebFrameWerks/router"
+	"github.com/monstercameron/GoWebFrameWerks/rx"
+	"github.com/monstercameron/GoWebFrameWidgets/kit"
+
+	"github.com/monstercameron/provenue/api"
+)
+
+type rulesData = loaded[api.Empty, api.RuleList]
+
+func loadRules(ctx context.Context, _ *router.Context) (rulesData, error) {
+	return load(ctx, api.ListRules, api.Empty{}), nil
+}
+
+// matches reports whether every word of the query is somewhere in the rule's texts.
+func matches(r api.Rule, query string) bool {
+	text := strings.ToLower(strings.Join([]string{r.Name, r.Title, r.Doc, r.Law, r.Category, govTitle(r.Jurisdiction)}, " "))
+	for _, word := range strings.Fields(strings.ToLower(query)) {
+		if !strings.Contains(text, word) {
+			return false
+		}
+	}
+	return true
+}
+
+func countMatches(rs []api.Rule, query string) int {
+	n := 0
+	for _, r := range rs {
+		if matches(r, query) {
+			n++
+		}
+	}
+	return n
+}
+
+func rulesPage(ctx context.Context, _ *router.Context, data rx.Read[rulesData]) h.Node {
+	const title, intro = "All rules", "Every number in this portal comes from one of these rules. Open a rule to try it, to read the law behind it and to see what has been proved about it."
+	d := data.Peek()
+	if d.Problem != nil {
+		return page(title, intro, problemNode(ctx, d.Problem))
+	}
+	query := rx.New("")
+	items := []h.Item{stackWide}
+	for _, g := range []string{"federal", "florida", "miami-dade", "combined"} {
+		var rs []api.Rule
+		for _, r := range d.Out.Rules {
+			if r.Jurisdiction == g {
+				rs = append(rs, r)
+			}
+		}
+		if len(rs) == 0 {
+			continue
+		}
+		list := []h.Item{plainList}
+		for _, r := range rs {
+			list = append(list, h.Li(ruleRow, h.BindBoolAttr("hidden", func(t *rx.Track) bool { return !matches(r, query.Get(t)) }),
+				h.P(term, router.Link(rulePath(r.Name), ruleLink, h.T(r.Title))), h.P(small, h.T(capital(sentence(r.Doc))))))
+		}
+		items = append(items, h.Section(government, h.Data("gov", g), h.BindBoolAttr("hidden", func(t *rx.Track) bool { return countMatches(rs, query.Get(t)) == 0 }),
+			h.H2(h2Style, govName, h.T(govTitle(g))), h.Ul(list...)))
+	}
+	return page(title, intro,
+		h.Div(searchBox, kit.SearchField(ctx, kit.SearchFieldOpts{Label: kit.Lit("Find a rule"), Value: query, Clearable: true,
+			Placeholder: kit.Lit("For example: payroll, rooms, stamp")}),
+			h.P(small, h.Role("status"), h.Text(func(t *rx.Track) string {
+				switch n := countMatches(d.Out.Rules, query.Get(t)); n {
+				case 0:
+					return "No rule contains these words. Try a shorter word."
+				case 1:
+					return "1 rule"
+				default:
+					return strconv.Itoa(n) + " rules"
+				}
+			}))),
+		h.Div(items...))
+}
+
+// ruleData is everything the page of one rule starts with.
+type ruleData struct {
+	Why     api.ExplainResponse                          `json:"why"`
+	Example loaded[api.EvalRequest, api.EvalResponse] `json:"example"`
+	Problem *problem                                     `json:"problem,omitempty"`
+}
+
+func loadRule(ctx context.Context, rc *router.Context) (ruleData, error) {
+	name := rc.PeekPathValue("name")
+	why, err := api.ExplainRule.Call(ctx, api.ExplainRequest{Rule: name})
+	if err != nil {
+		return ruleData{Problem: explainProblem(ctx, err)}, nil
+	}
+	args := make([]int64, len(why.Rule.Inputs))
+	for i, in := range why.Rule.Inputs {
+		args[i] = exampleArg(in)
+	}
+	return ruleData{Why: why, Example: load(ctx, api.EvalRule, api.EvalRequest{Rule: name, Args: args})}, nil
+}
+
+// exampleArg is a small round number in the range of an input, so that the page of a rule starts with an answer.
+func exampleArg(in api.RuleInput) int64 {
+	v := map[string]int64{"cents": 1_000_00, "count": 1, "rate": newEmployerRate, "fraction": 1_000_000, "mill4": 10_000, "qty": 100}[in.Unit]
+	return min(max(v, in.Min), in.Max)
+}
+
+func rulePage(ctx context.Context, _ *router.Context, data rx.Read[ruleData]) h.Node {
+	d := data.Peek()
+	back := h.P(term, router.Link("/rules", ruleLink, h.T("All rules")))
+	if d.Problem != nil {
+		return page("Rule not found", "We have no page for this rule.", problemNode(ctx, d.Problem), back)
+	}
+	r := d.Why.Rule
+	c := newCalc(api.EvalRule, d.Example)
+	in := newRuleInputs(r, d.Example.In.Args)
+	submit := func() {
+		if args, ok := in.read(); ok {
+			c.run(ctx, api.EvalRequest{Rule: r.Name, Args: args}, c.reveal)
+		}
+	}
+	return page(r.Title, govTitle(r.Jurisdiction)+": "+sentence(r.Doc), back,
+		h.Div(columns,
+			h.Form(formStyle, h.Submit(submit), h.Aria("label", "Try this rule"), h.H2(h2Style, h.T("Try this rule")), in.node(ctx), submitButton(ctx, "Work it out", c.busy)),
+			c.result(ctx, "Result", func(_ context.Context, in api.EvalRequest, out api.EvalResponse) h.Node {
+				unitName, choices := unitChoices(out.Unit)
+				return h.Div(stack, resultHeading(c.heading, "Result: "+formatArg(unitName, choices, out.Value)), argsNode(r, in.Args, out))
+			})),
+		h.H2(h2Style, h.T("Why it is right")), h.Div(readingWidth, reasons(ctx, d.Why)))
+}
+
+// ruleInputs is a form made from the description of a rule.
+type ruleInputs struct {
+	inputs  []api.RuleInput
+	numbers map[int]*numField
+	picks   map[int]*choiceField
+	flags   map[int]*rx.Signal[bool]
+}
+
+func newRuleInputs(r api.Rule, args []int64) *ruleInputs {
+	f := &ruleInputs{inputs: r.Inputs, numbers: map[int]*numField{}, picks: map[int]*choiceField{}, flags: map[int]*rx.Signal[bool]{}}
+	for i, in := range r.Inputs {
+		switch in.Unit {
+		case "flag":
+			f.flags[i] = rx.New(args[i] != 0)
+		case "choice":
+			f.picks[i] = newChoiceField(in.Choices, args[i])
+		default:
+			f.numbers[i] = newNumField(unitOf(in.Unit), args[i], in.Min, in.Max)
+		}
+	}
+	return f
+}
+
+func (f *ruleInputs) node(ctx context.Context) h.Node {
+	items := []h.Item{formStyle}
+	if len(f.inputs) == 0 {
+		items = append(items, h.P(para, h.T("This rule takes no input.")))
+	}
+	for i, in := range f.inputs {
+		label := capital(inputLabel(in))
+		switch in.Unit {
+		case "flag":
+			items = append(items, check(ctx, label, "", f.flags[i]))
+		case "choice":
+			items = append(items, f.picks[i].node(ctx, label, ""))
+		default:
+			help := "From " + formatArg(in.Unit, nil, in.Min) + " to " + formatArg(in.Unit, nil, in.Max) + "."
+			if hint := unitOf(in.Unit).hint; hint != "" {
+				help = hint + " " + help
+			}
+			items = append(items, f.numbers[i].node(ctx, label, help))
+		}
+	}
+	return h.Div(items...)
+}
+
+// read returns the arguments in the order of the rule, or shows what is wrong.
+func (f *ruleInputs) read() ([]int64, bool) {
+	var fields []*numField
+	for i := range f.inputs {
+		if n := f.numbers[i]; n != nil {
+			fields = append(fields, n)
+		}
+	}
+	if !readAll(fields...) {
+		return nil, false
+	}
+	args := make([]int64, len(f.inputs))
+	for i := range f.inputs {
+		switch {
+		case f.numbers[i] != nil:
+			args[i] = f.numbers[i].value()
+		case f.picks[i] != nil:
+			args[i] = f.picks[i].value()
+		case f.flags[i].Peek():
+			args[i] = 1
+		}
+	}
+	return args, true
+}

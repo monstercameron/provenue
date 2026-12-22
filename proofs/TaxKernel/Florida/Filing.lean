@@ -3,6 +3,7 @@ import TaxKernel.Florida.Sales
 import TaxKernel.Florida.Corporate
 import TaxKernel.Florida.Employment
 import TaxKernel.Florida.Documents
+import TaxKernel.Composite
 /-!
 # Florida: paying late, paying early, property tax under state law, and yearly filing fees
 
@@ -390,7 +391,8 @@ theorem nonHomestead_eval (j p k : Int) : nonHomestead.run [j, p, k] = min j (p 
 Law: s. 193.1555(3) ("may not exceed 10 percent of the assessed value of the property for the prior year"), (4) (never above just value); HJR 1-F: "Beginning January 1, 2027, five percent (5%)".
 Says: for a prior value in whole dollars, the assessed value is exactly the smaller of market value and 110% (2026) or 105% (2027) of the prior value. The 2027 result is never above the 2026 one.
 Why: the voters halved the cap in November 2026, but the 2026 bills now being paid still use 10%, and the statute book still says 10%. The roll year must be an input.
-Limits: school levies use market value. A change of ownership or control, or an improvement adding 25% or more, removes the cap; that decision is made before calling the rule. -/
+Limits: school levies use market value. A change of ownership or control, or an improvement adding 25% or more, removes the cap; that decision is made before calling the rule. A Department bulletin treats the amendment as adopted;
+certified vote totals were not archived. -/
 theorem nonHomestead_correct (j d k : Int) (hd : 0 ≤ d) :
     10 * nonHomestead.run [j, 100 * d, 0] = min (10 * j) (11 * (100 * d)) ∧ 20 * nonHomestead.run [j, 100 * d, 1] = min (20 * j) (21 * (100 * d)) ∧
     nonHomestead.run [j, 100 * d, k] ≤ j ∧ nonHomestead.run [j, 100 * d, 1] ≤ nonHomestead.run [j, 100 * d, 0] := by
@@ -403,27 +405,24 @@ Says: a building assessed at $500,000 last year whose market value drops from $1
 Why: a counterexample to "my value went down, so my tax goes down". The cap defers increases; it does not cancel them. Owners who budget from market trends are caught by this. -/
 theorem nonHomestead_recapture : nonHomestead.run [90000000, 50000000, 0] = 55000000 ∧ nonHomestead.run [90000000, 50000000, 1] = 52500000 := by decide +kernel
 
-def tppExemption : Param := ⟨"flTangibleExemption", 2500000, "cents", "$25,000", fs "s. 196.183(1)", "florida/statutes/txt/ch196.txt",
-  "Each tangible personal property tax return is eligible for an exemption from ad valorem taxation of up to $25,000 of assessed value."⟩
-def tppTaxable : Rule :=
-  { fn := "FloridaTangibleTaxableValue", title := "Taxable value of business equipment", jur := "florida", cat := "property", records := ["fl-property-tangible-personal"], cite := fs "s. 196.183(1)"
-    doc := "the taxable value of the equipment, furniture and other movable property on one return: assessed value less the $25,000 exemption. One return is filed for each site where the business operates."
-    inputs := [amt "assessedValue" "Value set by the property appraiser for the site"], body := .max 0 (v 0 - tppExemption) }
+/-! `FloridaTangibleTaxableValue` (assessed value less $25,000) is defined in `Composite.lean`. -/
+
 def tppTax : Rule :=
   { fn := "FloridaTangiblePropertyTax", title := "Tax on business equipment, one authority", jur := "florida", cat := "property", records := ["fl-property-tangible-personal", "fl-property-tax-computation"]
     cite := fs "ss. 192.001(6), 196.183(1)", doc := "the property tax one authority levies on the business equipment at one site, after the $25,000 exemption."
-    inputs := [amt "assessedValue" "Value set by the property appraiser for the site", ⟨"millage", "mill4", 0, 1000000, "Millage in ten-thousandths of a mill"⟩], body := levy.app [tppTaxable.app [v 0], v 1] }
+    inputs := [amt "assessedValue" "Value set by the property appraiser for the site", ⟨"millage", "mill4", 0, 1000000, "Millage in ten-thousandths of a mill"⟩], body := levy.app [Composite.tangibleTaxable.app [v 0], v 1] }
 
 /-- **Equipment worth $25,000 or less bears no tax, and the exemption counts once per site.**
 Law: s. 196.183(1): "Each tangible personal property tax return is eligible for an exemption ... of up to $25,000"; "A single return must be filed for each site".
 Says: the tax is zero up to $25,000.00 and otherwise is the levy on the excess only. Two sites filed separately never have a larger taxable value than one return for both, and at most $25,000 less.
 Why: a business with several shops loses up to $25,000 of exemption per shop if it files one return for all of them. The theorem prices the mistake.
-Limits: vending machines, leased equipment and similar items spread over many places share one exemption. -/
+Limits: vending machines, leased equipment and similar items spread over many places share one exemption. An exemption not claimed on the return is waived for the year; the rule assumes
+it was claimed. -/
 theorem tpp_exemption (a b m : Int) (ha : 0 ≤ a) (hb : 0 ≤ b) :
     (a ≤ 2500000 → tppTax.run [a, m] = 0) ∧ (2500000 ≤ a → tppTax.run [a, m] = levy.run [a - 2500000, m]) ∧
-    tppTaxable.run [a] + tppTaxable.run [b] ≤ tppTaxable.run [a + b] ∧ tppTaxable.run [a + b] ≤ tppTaxable.run [a] + tppTaxable.run [b] + 2500000 := by
+    Composite.tangibleTaxable.run [a] + Composite.tangibleTaxable.run [b] ≤ Composite.tangibleTaxable.run [a + b] ∧ Composite.tangibleTaxable.run [a + b] ≤ Composite.tangibleTaxable.run [a] + Composite.tangibleTaxable.run [b] + 2500000 := by
   have e : tppTax.run [a, m] = levy.run [max 0 (a - 2500000), m] := rfl
-  have e2 (x : Int) : tppTaxable.run [x] = max 0 (x - 2500000) := rfl
+  have e2 (x : Int) : Composite.tangibleTaxable.run [x] = max 0 (x - 2500000) := rfl
   refine ⟨fun h => ?_, fun h => ?_, ?_, ?_⟩
   · rw [e, show max 0 (a - 2500000) = 0 by omega]
     show (0 * m + 10000000 / 2) / 10000000 = 0
@@ -653,14 +652,14 @@ theorem florida_official_examples :
 
 def filingRules : List Rule :=
   [interestFactor, interest, collectionFee.rule, installment, underpayment, estimatePenalty, estimateInterest, corpLateTax.rule, corpLate, rtLate, leased, stampLate.rule, grossLate.rule, levy, nonHomestead,
-   tppTaxable, tppTax, tppNoReturn.rule, tppLate.rule, tppOmitted.rule, discountRate, discounted, plan, delinquency, annualReport]
+   tppTax, tppNoReturn.rule, tppLate.rule, tppOmitted.rule, discountRate, discounted, plan, delinquency, annualReport]
 def LateLeast.params (f : LateLeast) : List Param := [f.rate, f.ceiling, f.least, f.periodDays]
 /-- `nineDecimals` and `millageScale` are scales, not law; they are listed because the generated Go code names them. -/
 def filingParams : List Param :=
   [nineDecimals, millageScale, interestYear] ++ (interestFirst :: interestRest).flatMap Item.params ++
   [feeRate, feeLeast, estimateThreshold, estimateParts, estimateShare, estimateInterestRate, estimatePenaltyRate, corpLateRate, corpLateCeiling, corpNoTaxMonthly, corpNoTaxCeiling, rtLateAmount, rtLateDays,
    leasingInitial] ++ stampLate.params ++ grossLate.params ++
-  [cap26, cap27, tppExemption, tppNoReturnRate, tppLateRate, tppLateCeiling, tppOmittedRate, discNov, discDec, discJan, discFeb, discMar, discDays, planFirst, planSecond, planThird, lateReal, lateRealLeast,
+  [cap26, cap27, tppNoReturnRate, tppLateRate, tppLateCeiling, tppOmittedRate, discNov, discDec, discJan, discFeb, discMar, discDays, planFirst, planSecond, planThird, lateReal, lateRealLeast,
    lateTangible, reportLlc, reportCorp, reportLp, reportNonprofit, reportSupplement, reportLate, printedLlc, printedLlcLate, printedCorp, printedCorpLate, printedLp, printedLpLate, printedNonprofit]
 
 example : filingRules.all (·.safe) = true := by decide +kernel

@@ -29,10 +29,10 @@ def spirits : Rule :=
     records := ["fed-distilled-spirits"], cite := "IRC 5001(a)(1), (c)"
     doc := "the tax on spirits removed for sale in a calendar year, per proof gallon (gallons × proof ÷ 100). A distiller or processor pays $2.70 on the first 100,000 proof gallons, $13.34 on the next 22,130,000 and $13.50 above. An importer pays the full rate at entry and claims the difference back."
     inputs := [hundredths "proofGallons" "Proof gallons removed in the calendar year", choice "rates" "Which rates apply" ["Reduced rates (domestic distiller or processor)", "Full rate (importer at entry)"]]
-    body := halfUp.app [.ifEq (v 1) 0
+    body := .letE "scaled" (.ifEq (v 1) 0
       (.min (v 0) (100 * spiritsLow.e) * spiritsLowRate + .min (.max 0 (v 0 - 100 * spiritsLow.e)) (100 * spiritsNext.e) * spiritsNextRate +
         .max 0 (v 0 - 100 * spiritsLow.e - 100 * spiritsNext.e) * spiritsFull)
-      (v 0 * spiritsFull), ucentsPerCentHundredths] }
+      (v 0 * spiritsFull)) <| halfUp.app [v 2, ucentsPerCentHundredths] }
 
 /-- Rate on hundredth-gallon number `k` of the year, in millionths of a dollar per proof gallon. -/
 def spiritsRateAt (k : Nat) : Int := if k < 100 * 100000 then 2700000 else if k < 100 * (100000 + 22130000) then 13340000 else 13500000
@@ -101,21 +101,22 @@ def wine : Rule :=
     records := ["fed-wine"], cite := "IRC 5041(b), (d); 27 CFR 24.270"
     doc := "the tax on wine or hard cider removed for sale, before the producer's credit. The quantity is first rounded to a tenth of a gallon, five hundredths going up, as the law requires. Wine over 24% alcohol is taxed as spirits."
     inputs := [wineGallons "Wine gallons (231 cubic inches) of this class removed", choice "class" "Tax class" (wineItems.map (·.label))]
-    body := halfUp.app [halfUp.app [v 0, 10] * pickE (v 1) 0 wineFirst wineRest, 10 * ucentsPerCent.e] }
+    body := .letE "unitRate" (pickE (v 1) 0 wineFirst wineRest) <| halfUp.app [halfUp.app [v 0, 10] * v 2, 10 * ucentsPerCent.e] }
 def wineCredit : Rule :=
   { fn := "WineProducerCredit", title := "Wine producer's credit", jur := "federal", cat := "excise"
     records := ["fed-wine"], cite := "IRC 5041(c)(1)"
     doc := "the credit for wine a producer made and removed in the calendar year: $1.00 a gallon on the first 30,000 gallons, 90 cents on the next 100,000 and 53.5 cents on the next 620,000 (hard cider: 6.2, 5.6 and 3.3 cents). An importer claims it as a refund."
     inputs := [wineGallons "Wine gallons produced and removed in the calendar year", choice "kind" "Kind of wine" ["Wine other than hard cider", "Hard cider"]]
-    body := .letE "tenths" (halfUp.app [v 0, 10]) <| halfUp.app [
-      .min (v 2) (10 * creditA.e) * .ifEq (v 1) 0 creditFirst ciderFirst + .min (.max 0 (v 2 - 10 * creditA.e)) (10 * creditB.e) * .ifEq (v 1) 0 creditSecond ciderSecond +
-      .min (.max 0 (v 2 - 10 * creditA.e - 10 * creditB.e)) (10 * creditC.e) * .ifEq (v 1) 0 creditThird ciderThird, 10 * ucentsPerCent.e] }
+    body := .letE "tenths" (halfUp.app [v 0, 10]) <|
+      .letE "first" (.ifEq (v 1) 0 creditFirst ciderFirst) <| .letE "second" (.ifEq (v 1) 0 creditSecond ciderSecond) <| .letE "third" (.ifEq (v 1) 0 creditThird ciderThird) <|
+      halfUp.app [.min (v 2) (10 * creditA.e) * v 3 + .min (.max 0 (v 2 - 10 * creditA.e)) (10 * creditB.e) * v 4 +
+      .min (.max 0 (v 2 - 10 * creditA.e - 10 * creditB.e)) (10 * creditC.e) * v 5, 10 * ucentsPerCent.e] }
 def wineAfter : Rule :=
   { fn := "WineTaxAfterCredit", title := "Wine tax after the producer's credit", jur := "federal", cat := "excise"
     records := ["fed-wine"], cite := "IRC 5041(b), (c), (d)"
     doc := "the year's tax on wine of one class for a producer who makes only that class, after the credit. With several classes, compute the tax of each class and the credit on the year's gallons separately."
     inputs := [wineGallons "Wine gallons produced and removed in the calendar year", choice "class" "Tax class" (wineItems.map (·.label))]
-    body := wine.app [v 0, v 1] - wineCredit.app [v 0, .ifEq (v 1) 5 1 0] }
+    body := .letE "kind" (.ifEq (v 1) 5 1 0) <| wine.app [v 0, v 1] - wineCredit.app [v 0, v 2] }
 
 /-- Credit on tenth-gallon number `k` of the year, in millionths of a dollar per gallon. -/
 def wineCreditAt (k : Nat) : Int := if k < 10 * 30000 then 1000000 else if k < 10 * (30000 + 100000) then 900000 else if k < 10 * (30000 + 100000 + 620000) then 535000 else 0
@@ -266,9 +267,9 @@ def beer : Rule :=
     records := ["fed-beer"], cite := "IRC 5051(a)(1), (2), (6); 27 CFR 25.156, 25.157, 25.163"
     doc := "the tax on beer removed for sale in a calendar year, per barrel of 31 gallons. A brewer pays $16 on the first 6,000,000 barrels and $18 above; one who produces 2,000,000 barrels or less pays only $3.50 on the first 60,000. An importer pays $18 at entry and claims the difference back. Each day's removals are rounded to hundredths of a barrel."
     inputs := [hundredths "barrels" "Barrels of 31 gallons removed in the calendar year", choice "brewer" "Who pays" ["Domestic brewer producing 2000000 barrels or less", "Larger domestic brewer", "Importer at entry"]]
-    body := halfUp.app [.ifEq (v 1) 0
+    body := .letE "scaled" (.ifEq (v 1) 0
       (.min (v 0) (100 * beerSmall.e) * beerSmallRate + .min (.max 0 (v 0 - 100 * beerSmall.e)) (100 * (beerFirst.e - beerSmall.e)) * beerFirstRate + .max 0 (v 0 - 100 * beerFirst.e) * beerFull)
-      (.ifEq (v 1) 1 (.min (v 0) (100 * beerFirst.e) * beerFirstRate + .max 0 (v 0 - 100 * beerFirst.e) * beerFull) (v 0 * beerFull)), ucentsPerCentHundredths] }
+      (.ifEq (v 1) 1 (.min (v 0) (100 * beerFirst.e) * beerFirstRate + .max 0 (v 0 - 100 * beerFirst.e) * beerFull) (v 0 * beerFull))) <| halfUp.app [v 2, ucentsPerCentHundredths] }
 
 /-- Rate on hundredth-barrel number `k` of the year, in millionths of a dollar per barrel. -/
 def beerSmallAt (k : Nat) : Int := if k < 100 * 60000 then 3500000 else if k < 100 * 6000000 then 16000000 else 18000000
@@ -327,7 +328,7 @@ def sticks : Rule :=
     records := ["fed-tobacco"], cite := "IRC 5701(a)(1), (b)"
     doc := "the tax per thousand on cigarettes and small cigars. A large cigarette longer than 6 1/2 inches counts as one small cigarette for each started 2 3/4 inches of its length."
     inputs := [whole "sticks" "Number of cigars or cigarettes removed" 50000000000, choice "kind" "Kind" ((stickFirst :: stickRest).map (·.label))]
-    body := halfUp.app [v 0 * pickE (v 1) 0 stickFirst stickRest, 1000 * ucentsPerCent.e] }
+    body := .letE "unitRate" (pickE (v 1) 0 stickFirst stickRest) <| halfUp.app [v 0 * v 2, 1000 * ucentsPerCent.e] }
 
 /-- **Cigarettes and small cigars: the rate per thousand, prorated to the single piece.**
 Law: IRC 5701(a)(1), (b).
@@ -371,7 +372,7 @@ def papers : Rule :=
     records := ["fed-tobacco"], cite := "IRC 5701(c), (d); 27 CFR 40.351, 40.352"
     doc := "the tax on cigarette papers (3.15 cents) or tubes (6.30 cents) for each 50 or part of 50. Pieces longer than 6 1/2 inches count once for each started 2 3/4 inches."
     inputs := [whole "pieces" "Number of papers or tubes" 100000000000, choice "kind" "Papers or tubes" ["Papers", "Tubes"]]
-    body := halfUp.app [.ifEq (v 1) 0 (ceilDiv.app [v 0, paperStep] * paperRate) (ceilDiv.app [v 0, tubeStep] * tubeRate), ucentsPerCent] }
+    body := .letE "scaled" (.ifEq (v 1) 0 (ceilDiv.app [v 0, paperStep] * paperRate) (ceilDiv.app [v 0, tubeStep] * tubeRate)) <| halfUp.app [v 2, ucentsPerCent] }
 
 /-- **Papers and tubes: a started fifty counts in full.**
 Law: IRC 5701(c), (d): "for each 50 papers or fractional part thereof"; 27 CFR 40.351: "Tax rate for less than 50 papers is the same. The tax is not prorated."
@@ -393,7 +394,7 @@ def tobaccoWeight : Rated :=
       ⟨"Roll-your-own tobacco", tob "rollYourOwnRate" "$24.78" 24780000 "IRC 5701(g)" "there shall be imposed a tax of $24.78 per pound", []⟩]
     per := ucentsPerCentHundredths }
 
-def tobaccoYearFull : Param := ⟨"tobaccoOccupationalTax", 100000, "cents", "$1,000", "IRC 5731(a)", irc "5731", "shall pay a tax of $1,000 per year in respect of each premises at which such business is carried on."⟩
+def tobaccoYearFull : Param := ⟨"tobaccoOccupationalRate", 100000, "cents", "$1,000", "IRC 5731(a)", irc "5731", "shall pay a tax of $1,000 per year in respect of each premises at which such business is carried on."⟩
 def tobaccoYearSmall : Param := ⟨"tobaccoOccupationalSmallTax", 50000, "cents", "$500", "IRC 5731(b)(1)", irc "5731", "Subsection (a) shall be applied by substituting “$500” for “$1,000”"⟩
 def tobaccoYear : Rule :=
   { fn := "TobaccoOccupationalTax", title := "Tobacco occupational tax", jur := "federal", cat := "excise"
@@ -401,7 +402,7 @@ def tobaccoYear : Rule :=
     doc := "the yearly tax (July to June) on each premises of a tobacco manufacturer or export warehouse: $1,000, or $500 if last year's gross receipts were under $500,000. In the first year only the months from the start of business through June count."
     inputs := [whole "premises" "Number of premises" 1000000, ⟨"months", "count", 1, 12, "Months from the month of starting through June: 12 for July or a renewal, 1 for June"⟩,
       choice "size" "Gross receipts in the last tax year" ["$500000 or more", "Under $500000"]]
-    body := halfUp.app [v 0 * .ifEq (v 2) 0 tobaccoYearFull tobaccoYearSmall * v 1, 12] }
+    body := .letE "yearly" (.ifEq (v 2) 0 tobaccoYearFull tobaccoYearSmall) <| halfUp.app [v 0 * v 3 * v 1, 12] }
 
 /-- **Tobacco occupational tax: per premises, prorated by the month in the first year.**
 Law: IRC 5731(a); IRC 4901(b): "it shall be reckoned proportionately, from the first day of the month in which the liability to a special tax commenced"; 27 CFR 40.31(a).

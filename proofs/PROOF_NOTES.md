@@ -69,7 +69,7 @@ inputs. Each record in `research/` states when a tax applies; a tax professional
 
 # The theorems
 
-296 headline theorems with notes, 104 supporting lemmas, 52 shipped rules.
+319 headline theorems with notes, 116 supporting lemmas, 266 shipped rules.
 
 ## The rule language and its two meanings
 
@@ -295,15 +295,14 @@ theorem go_computes_spec : ∀ r ∈ Rules, ∀ ρ, r.Dom ρ → evalGo ρ r.bod
 ### Calls and constants mean what their names say
 
 - **Law:** none.
-- **Says:** whenever a rule calls another by name, the body it was proved with is the body shipped under that name; every named constant has the one value listed in `Params`; no variable is out of scope; rule and constant names are unique.
+- **Says:** whenever a rule calls another by name, the body it was proved with is the body shipped under that name; every named constant has the one value listed in `Params`; no variable is out of scope; exported functions, internal functions and constants all have different names.
 - **Why:** the Go code refers to functions and constants by name, while the proofs refer to their contents. This closes the gap between the two.
 
 ```lean
 theorem all_consistent :
-    Rules.all (fun r => r.body.scoped r.inputs.length &&
-      r.body.calls.all (fun c => Rules.any fun q => q.fn == c.1 && same q.body c.2) &&
-      r.body.csts.all (fun c => Params.any fun p => p.name == c.1 && p.value == c.2)) = true ∧
-    (Rules.map (·.fn)).Nodup ∧ (Params.map (·.name)).Nodup
+    (∀ r ∈ Rules, r.body.scoped r.inputs.length = true ∧ (∀ c ∈ r.body.calls, ∃ q ∈ Rules, q.fn = c.1 ∧ q.body = c.2) ∧
+      (∀ c ∈ r.body.csts, ∃ p ∈ Params, p.name = c.1 ∧ p.value = c.2)) ∧
+    (Rules.map (·.fn)).Nodup ∧ (Rules.map (lowerFirst ·.fn) ++ Params.map (·.name)).Nodup
 ```
 
 
@@ -664,6 +663,20 @@ theorem qbi_phase_in (q w p t g st : Int) :
       qbiFull.run [q, w, p, t, g, st, 0, 0] = min part (halfUp.run [max 0 (t - g) * 20000, 100000])
 ```
 
+### Inside the range a service business counts only the part of its income, wages and property that is left, and then the same formula applies
+
+- **Law:** IRC 199A(d)(3)(B); 26 CFR 1.199A-1(d)(2)(i): the "applicable percentage" of each item is used first.
+- **Says:** with k the part of the range not yet passed, income, wages and property are each multiplied by k / range and rounded to the cent; the formula of `qbi_phase_in` is then used on the three results.
+- **Why:** the reduction works twice for a service business. Applying it only once overstates the deduction of a doctor or consultant inside the range.
+- **Limits:** rounding the three items to the cent first follows the order of the regulation, but is a choice of this kernel: neither source fixes the rounding. It can move the result by about one cent.
+
+```lean
+theorem qbi_service (q w p t g st : Int) :
+    ∃ i a b part, Nearest i (q * max 0 (qbiW st - qbiOver t st)) (qbiW st) ∧ Nearest a (w * max 0 (qbiW st - qbiOver t st)) (qbiW st) ∧ Nearest b (p * max 0 (qbiW st - qbiOver t st)) (qbiW st) ∧
+      Nearest part (max 0 (i * 8 * qbiW st - qbiOver t st * max 0 (i * 8 - max (a * 20) (a * 10 + b)))) (qbiW st * 40) ∧
+      qbiFull.run [q, w, p, t, g, st, 1, 0] = min part (halfUp.run [max 0 (t - g) * 20000, 100000])
+```
+
 ### At the top of the range the full wage and property limit applies, and a service business gets nothing
 
 - **Law:** IRC 199A(b)(2), (d)(3); Rev. Proc. 2025-32 with the $75,000 and $150,000 range: $553,500 joint, $276,775 separate, $276,750 other.
@@ -834,7 +847,8 @@ theorem bonus_correct (c s : Int) (h : s ≤ c) : bonus.run [c, s] + s = c
 
 ```lean
 theorem excessLoss_correct (d i j : Int) :
-    let limit
+    0 ≤ excessLoss.run [d, i, j] ∧ (i ≤ d → d - i - excessLoss.run [d, i, j] ≤ lossLimit j) ∧ (d - i ≤ lossLimit j → excessLoss.run [d, i, j] = 0) ∧
+    (lossLimit j ≤ d - i → excessLoss.run [d, i, j] = d - i - lossLimit j)
 ```
 
 ### Nonprofit business tax: each business counted separately, one $1,000 deduction, 21%
@@ -939,7 +953,7 @@ theorem alien_days (p f d d' : Int) : (p ≠ 7 → alienAddOn.run [p, f, d] = al
 - **Limits:** slot machines, keno and bingo are exempt and must not be entered. Whether backup withholding applies instead is not decided here.
 
 ```lean
-theorem gambling_correct (w b k : Int) (hb : 0 ≤ b) :
+theorem gambling_correct (w b k : Int) (_ : 0 ≤ b) :
     Nearest (gambling.run [w, b, k]) (if 500000 < w - b ∧ (k = 0 ∨ 300 * b ≤ w - b) then (w - b) * 24000 else 0) 100000
 ```
 
@@ -963,7 +977,9 @@ theorem gambling_edges : gambling.run [500200, 200, 0] = 0 ∧ gambling.run [500
 
 ```lean
 theorem futaAdjust_correct (w s r p l : Int) (hw : 0 ≤ w) (hs : 0 ≤ s) (hp : 0 ≤ p) (hl : 0 ≤ l) :
-    let R
+    Nearest (futaAdjust.run [w, s, r, p, l]) (futaMissing w s r p * 10 - min (futaMissing w s r p) (l * 100000) * 9) 1000000 ∧ 0 ≤ futaAdjust.run [w, s, r, p, l] ∧
+    futaAdjust.run [w, s, r, p, l] ≤ halfUp.run [w * 5400, 100000] ∧ (futaMissing w s r p = 0 → futaAdjust.run [w, s, r, p, l] = 0) ∧
+    futaAdjust.run [w, s, r, p + l, 0] ≤ futaAdjust.run [w, s, r, p, l] ∧ futaAdjust.run [w, s, r, p, l] ≤ futaAdjust.run [w, s, r, p, 0]
 ```
 
 ### The IRS worksheet example for line 10 comes out to the cent
@@ -1823,6 +1839,236 @@ theorem se_equals_both_halves (n y : Int) (hn : 0 ≤ n) :
 Supporting lemmas: `overYear_drift`, `seNet_eval`.
 
 
+## Federal penalties, estimated tax and interest, 2026
+
+Source: [`proofs/TaxKernel/Federal/Penalties.lean`](TaxKernel/Federal/Penalties.lean)
+
+Law: IRC 6651 (late return, late payment), 6654 and 6655 (estimated tax), 6698 and 6699 (late partnership and S corporation returns), 6721 and 6722 (information returns), 6621 and 6622
+(interest rates and compounding), with the 2026 and 2027 amounts of Rev. Proc. 2025-32 and the quarterly revenue rulings. The late deposit penalty (IRC 6656) is in `Income.lean`.
+
+What is left out, and why: interest on unpaid tax is "compounded daily" (IRC 6622(a)). The rule language has no loops, and the size of the daily rounding step is set by factor tables
+(Rev. Proc. 95-17) that are not in the archive, so no rule here claims to give that amount. The additions for estimated tax are simple interest by law (IRC 6622(b)) and are covered.
+`compound_ge_simple` and `year_at_seven` say how far simple interest falls short.
+
+### Late return: 5% a month up to 25%, less the late payment penalty of the same months, with a floor after 60 days
+
+- **Law:** IRC 6651(a)(1); (c)(1): the addition "shall be reduced by the amount of the addition under paragraph (2) ... for any month ... to which an addition to tax applies under both", but not below the minimum.
+- **Says:** before the minimum, the penalty is the nearest cent to unpaid tax times 5% per started month (at most 25%) less 0.5% of the unpaid tax shown on the return for each of the first five months in which both penalties run. For an income tax return over 60 days late it is at least the smaller of $535 and the unpaid tax. It is never negative and never more than 25% of the unpaid tax or that minimum.
+- **Why:** the two penalties overlap only while the late return penalty is still running, which is five months; subtracting all months of late payment gives too little.
+- **Limits:** no fraud (15% a month), no reasonable cause. The overlap assumes the normal 0.5% rate, since a levy notice within five months of the due date is not realistic. The statute writes the minimum against the tax on the return; the unpaid part is used here, as subsection (b)(1) provides for paragraph (1).
+
+```lean
+theorem lateReturn_correct (x s m u f : Int) (hx : 0 ≤ x) (hs : 0 ≤ s) (hm : 0 ≤ m) (hu : 0 ≤ u) :
+    ∃ p, Nearest p (lateReturnScaled x s m u) 100000 ∧ 0 ≤ p ∧ 100000 * p ≤ x * 25000 + 50000 ∧ lateReturn.run [x, s, m, u, f] = (if f = 1 then max p (min 53500 x) else p)
+```
+
+### The regulation's two examples come out to the cent
+
+- **Law:** 26 CFR 301.6651-1(f), examples 1 and 2.
+- **Says:** example 1 ($300 unpaid, $100 of it shown on the return, four months late, paid in the fifth month): $58 for the late return and $2.50 for the late payment. Example 2 ($500, eight months): $112.50 and $20.
+- **Why:** official worked examples for the overlap.
+- **Limits:** the archived text of example 1 prints $50 in its table, but its words say "$58" and $60 less $2 is $58, so the table has a misprint.
+
+```lean
+theorem late_examples : lateReturn.run [30000, 10000, 4, 5, 0] = 5800 ∧ latePayment.run [10000, 5, 0, 0] = 250 ∧ lateReturn.run [50000, 50000, 8, 8, 0] = 11250 ∧ latePayment.run [50000, 8, 0, 0] = 2000
+```
+
+### Late filing costs ten times as much as late payment, and both together cost 5% a month at first
+
+- **Law:** IRC 6651(a)(1), (a)(2), (c)(1).
+- **Says:** when a return and its payment are both m months late (m up to 5), the two penalties add up to 5% of the tax per month, to within one cent of separate rounding. However long it lasts, the two together stay at or below 47.5% of the tax (plus a cent), unless the $535 minimum applies.
+- **Why:** the practical advice that follows is to file on time even without money. 47.5% is not in the statute; it is 22.5% plus 25%.
+
+```lean
+theorem late_both (x m : Int) (hx : 0 ≤ x) (hm : 0 ≤ m) :
+    (m ≤ 5 → 100000 * (lateReturn.run [x, x, m, m, 0] + latePayment.run [x, m, 0, 0]) ≤ x * (m * 5000) + 100000 ∧ x * (m * 5000) - 100000 ≤ 100000 * (lateReturn.run [x, x, m, m, 0] + latePayment.run [x, m, 0, 0])) ∧
+    100000 * (lateReturn.run [x, x, m, m, 0] + latePayment.run [x, m, 0, 0]) ≤ x * 47500 + 100000
+```
+
+### A longer delay never lowers the late return penalty
+
+- **Law:** IRC 6651(a)(1), (c)(1).
+- **Says:** with everything else fixed, the penalty does not fall as the number of months late grows; crossing the 60-day line never lowers it either.
+- **Why:** the subtraction of the other penalty grows with time too, so this is not obvious; it holds because 5% per month always outweighs 0.5%.
+
+```lean
+theorem lateReturn_mono (x s m m' u f : Int) (hx : 0 ≤ x) (h : m ≤ m') :
+    lateReturn.run [x, s, m, u, f] ≤ lateReturn.run [x, s, m', u, f] ∧ lateReturn.run [x, s, m, u, 0] ≤ lateReturn.run [x, s, m, u, 1]
+```
+
+### Late payment: 0.5%, 1% or 0.25% per month by situation, 25% at most
+
+- **Law:** IRC 6651(a)(2), (d)(1), (h).
+- **Says:** the penalty is the nearest cent to the unpaid tax times the sum of the monthly rates, capped at 25%; it is never negative, never above the cap, and the cap is reached after 50 months at the normal rate and not before.
+- **Why:** the cap applies to the total over all three rates, not to each.
+- **Limits:** the unpaid amount is the same in all months. If part was paid earlier, use the rule once for each part.
+
+```lean
+theorem latePayment_correct (x a b c : Int) (hx : 0 ≤ x) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) :
+    Nearest (latePayment.run [x, a, b, c]) (x * min (a * 500 + b * 1000 + c * 250) 25000) 100000 ∧ 0 ≤ latePayment.run [x, a, b, c] ∧ 100000 * latePayment.run [x, a, b, c] ≤ x * 25000 + 50000 ∧
+    (min (a * 500) 25000 = 25000 ↔ 50 ≤ a)
+```
+
+### Corporate estimated tax: the four installments add up to the required annual payment, also when the first is lowered
+
+- **Law:** IRC 6655(d)(1), (d)(2)(B): the reduction of the first installment "shall be recaptured by increasing the amount of the next required installment".
+- **Says:** for tax of $500 or more, the four installments together are the required annual payment to within two cents of quarter rounding. That payment is this year's tax for a large corporation, and the smaller of this year's and last year's tax for others. For a large corporation the first two installments together are always two quarters of this year's tax.
+- **Why:** the catch-up in June is what large corporations miss. A rule that only lowers the first installment would leave a penalty from June on.
+- **Limits:** the annualized and seasonal methods (6655(e)) can lower installments and are not covered; the grouping of related corporations for the $1,000,000 test is for the caller.
+
+```lean
+theorem corpInstallment_sum (c p u i : Int) (h : 50000 ≤ c) :
+    corpAnnual c p u i - 2 ≤ corpTotal c p u i ∧ corpTotal c p u i ≤ corpAnnual c p u i + 2 ∧
+    (100000000 ≤ i → corpInstallment.run [c, p, u, i, 1] + corpInstallment.run [c, p, u, i, 2] = 2 * quarter c)
+```
+
+### Corporate estimated tax edges: $500, and a year without tax gives no shelter
+
+- **Law:** IRC 6655(f); (d)(1)(B), last sentence: last year counts only if its return showed "a liability for tax".
+- **Says:** tax of $499.99 needs no installment; at $500 the first is $125. A corporation with $100,000 of tax now and zero last year must pay $25,000 each time, not zero.
+- **Why:** the last case is the trap in the first profitable year of a start-up. For individuals the law is the opposite; see `owner_zero_prior`.
+
+```lean
+theorem corpInstallment_edges : corpInstallment.run [49999, 0, 1, 0, 1] = 0 ∧ corpInstallment.run [50000, 0, 1, 0, 1] = 12500 ∧ corpInstallment.run [10000000, 0, 1, 0, 1] = 2500000 ∧
+    corpInstallment.run [10000000, 1, 1, 0, 1] = 0
+```
+
+### Owner's safe amount: 90% of this year or 100% (110%) of last year, whichever is less
+
+- **Law:** IRC 6654(d)(1)(B), (C), (e)(1).
+- **Says:** if tax less withholding is $1,000 or more and last year is usable, the amount is the smaller of the two, each to the nearest cent; it is never more than 90% of this year's tax (plus half a cent), and paying either amount is enough. Below $1,000 nothing is required.
+- **Why:** the last-year figure is known on January 1, so an owner with rising income can be safe without forecasting. The 110% step is a cliff at $150,000 ($75,000 separate) of last year's income, not of this year's.
+- **Limits:** farmers and fishermen (66 2/3 percent, one installment) and the annualized method are not covered.
+
+```lean
+theorem ownerAnnual_correct (c p a w st : Int) (hc : 0 ≤ c) :
+    (100000 ≤ c - w → ∃ x y, Nearest x (c * 90000) 100000 ∧ Nearest y (p * ownerPriorShare a st) 100000 ∧ ownerAnnual.run [c, p, a, w, st, 1] = min x y ∧ ownerAnnual.run [c, p, a, w, st, 0] = x) ∧
+    (c - w < 100000 → ∀ u, ownerAnnual.run [c, p, a, w, st, u] = 0) ∧ (∀ u, 100000 * ownerAnnual.run [c, p, a, w, st, u] ≤ c * 90000 + 50000)
+```
+
+### An individual who owed nothing last year needs no estimated tax this year
+
+- **Law:** IRC 6654(e)(2): no addition if "the individual did not have any liability for tax for the preceding taxable year".
+- **Says:** with a usable last year and zero tax in it, the required amount is zero, whatever this year brings.
+- **Why:** the same facts give a corporation full installments (`corpInstallment_edges`). A business that changes form changes sides here.
+- **Limits:** the person must have been a citizen or resident all last year.
+
+```lean
+theorem owner_zero_prior (c a w st : Int) (hc : 0 ≤ c) : ownerAnnual.run [c, 0, a, w, st, 1] = 0
+```
+
+### One dollar of last year's income can raise the safe amount by a tenth
+
+- **Law:** IRC 6654(d)(1)(C)(i): income that "exceeds $150,000".
+- **Says:** with $50,000 of tax last year and $100,000 this year, the safe amount is $50,000 at an income of exactly $150,000 and $55,000 one cent above; the quarterly installments are $12,500 and $13,750.
+- **Why:** shows the cliff and that the limit itself is still on the good side.
+
+```lean
+theorem owner_cliff : ownerAnnual.run [10000000, 5000000, 15000000, 0, 1, 1] = 5000000 ∧ ownerAnnual.run [10000000, 5000000, 15000001, 0, 1, 1] = 5500000 ∧
+    ownerInstallment.run [10000000, 5000000, 15000000, 0, 1, 1] = 1250000 ∧ ownerInstallment.run [10000000, 5000000, 15000001, 0, 1, 1] = 1375000
+```
+
+### All 25 published interest rates follow from one federal short-term rate per quarter
+
+- **Law:** IRC 6621(a)(1), (a)(2), (c)(1); Rev. Ruls. 2025-22, 2026-5, 2026-10, 2026-15 and 2026-25; the IRS table of quarterly rates.
+- **Says:** the rule takes only the published underpayment rate of each quarter and the statute's points. It returns 7, 6, 7, 7 and 8% for unpaid tax; 9, 8, 9, 9 and 10% for large corporations; the first series again for refunds to persons; 6, 5, 6, 6 and 7% for refunds to corporations; and 4.5, 3.5, 4.5, 4.5 and 5.5% above $10,000.
+- **Why:** the last four series are printed in the rulings and were not used as inputs, so their agreement checks the rulings against the statute.
+
+```lean
+theorem irsRate_published : ([0, 1, 2, 3, 4].map fun k => [0, 1, 2, 3, 4].map fun q => irsRate.run [q, k]) =
+    [[7000, 6000, 7000, 7000, 8000], [9000, 8000, 9000, 9000, 10000], [7000, 6000, 7000, 7000, 8000], [6000, 5000, 6000, 6000, 7000], [4500, 3500, 4500, 4500, 5500]]
+```
+
+### Addition for a short installment: simple interest by days, each quarter at its own rate, rounded once
+
+- **Law:** IRC 6654(a), (b)(2), 6655(a), (b)(2); 6622(b): daily compounding "shall not apply" here.
+- **Says:** the addition is the nearest cent to the shortfall times the sum over quarters of days times rate, divided by 365. It is zero for no shortfall or no days, and grows with both.
+- **Why:** rounding each quarter separately, or applying one rate to the whole period, gives a different amount; the 2026 rate changes three times.
+- **Limits:** 2026 installments. For days in April 2027 the first-quarter rate is right for individuals (6621(b)(2)(B)); a corporation uses the second-quarter 2027 rate, which was not published when this was written, so its days stop at March 31. Payments are applied to the oldest installment first; the caller does that.
+
+```lean
+theorem estAddition_correct (x a b c d a' b' c' d' : Int) (hx : 0 ≤ x) (h : 0 ≤ a ∧ 0 ≤ b ∧ 0 ≤ c ∧ 0 ≤ d) (h' : a ≤ a' ∧ b ≤ b' ∧ c ≤ c' ∧ d ≤ d') :
+    Nearest (estAddition.run [x, a, b, c, d]) (x * (a * 6000 + b * 7000 + c * 7000 + d * 8000)) 36500000 ∧ 0 ≤ estAddition.run [x, a, b, c, d] ∧
+    estAddition.run [x, a, b, c, d] ≤ estAddition.run [x, a', b', c', d'] ∧ estAddition.run [x, 0, 0, 0, 0] = 0
+```
+
+### Skipping all of 2026's first installment costs about 7%
+
+- **Law:** as above; April 15, 2026 to April 15, 2027 is 365 days (76 + 92 + 92 + 105).
+- **Says:** $10,000 due April 15, 2026 and paid April 15, 2027 costs $707.95.
+- **Why:** a concrete figure for the price of not paying estimated tax, to compare with a loan.
+
+```lean
+theorem estAddition_year : (76 + 92 + 92 + 105 : Int) = 365 ∧ estAddition.run [1000000, 76, 92, 92, 105] = 70795
+```
+
+### Simple interest never overstates compound interest
+
+- **Law:** IRC 6622(a): interest on unpaid tax is "compounded daily".
+- **Says:** for a daily rate of r/D, growth over n days with daily compounding, ((D + r)/D)^n, is at least 1 + n x r/D. Written without fractions.
+- **Why:** this is why the kernel offers no rule for interest on unpaid tax: a simple-interest figure would always be too low or equal, never too high, and must not be shown as the amount due.
+- **Limits:** exact arithmetic; the official daily rounding is not archived.
+
+```lean
+theorem compound_ge_simple (D r : Int) (hD : 0 ≤ D) (hr : 0 ≤ r) (n : Nat) : (D + n * r) * D ^ n ≤ (D + r) ^ n * D
+```
+
+### One year at 7% compounded daily is 7.25%, not 7%
+
+- **Law:** IRC 6622(a).
+- **Says:** (1 + 0.07/365)^365 lies between 1.0725 and 1.0726.
+- **Why:** puts a number on the gap: about $25 a year on $10,000 of unpaid tax.
+
+```lean
+theorem year_at_seven : 10725 * (36500000 : Nat) ^ 365 < 10000 * (36500000 + 7000) ^ 365 ∧ 10000 * (36500000 + 7000) ^ 365 < 10726 * (36500000 : Nat) ^ 365
+```
+
+### Late partnership or S corporation return: $260 per owner and month, twelve months at most, tax or no tax
+
+- **Law:** IRC 6698, 6699; Rev. Proc. 2025-32, secs. 4.55 and 4.56.
+- **Says:** the penalty is exactly 260 dollars x owners x months, the same for both kinds of business, and stays at $3,120 per owner from month 12 on.
+- **Why:** owners expect no penalty when the business itself owes no tax. A two-member company one day late owes $520.
+
+```lean
+theorem passThrough_correct (n m k : Int) : passThroughLate.run [n, m, k] = n * min m 12 * 26000 ∧ (12 ≤ m → passThroughLate.run [n, m, k] = n * 312000) ∧ passThroughLate.run [2, 1, 0] = 52000
+```
+
+### Information returns: three prices, three caps, and one cap over everything
+
+- **Law:** IRC 6721(a)(1), (b), (d); Rev. Proc. 2025-32, sec. 4.57.
+- **Says:** the total never exceeds $4,191,500 ($1,397,000 for a small business), never exceeds $340 per return, never falls when there are more bad returns, and is never higher for a small business. Below the caps it is exactly $340, $130 and $60 per return.
+- **Why:** the overall cap in (a)(1) covers "all such failures during any calendar year", so it also limits returns corrected in time.
+- **Limits:** covers returns to the government; run it again for the copies to payees (6722). The ruling prints "August 1, 2026" for returns due in 2027, which looks like a slip for 2027.
+
+```lean
+theorem infoReturns_correct (a b c a' b' c' s : Int) (h : 0 ≤ a ∧ 0 ≤ b ∧ 0 ≤ c) (h' : a ≤ a' ∧ b ≤ b' ∧ c ≤ c') :
+    infoReturns.run [a, b, c, s] ≤ (if s = 1 then 139700000 else 419150000) ∧ infoReturns.run [a, b, c, s] ≤ 34000 * (a + b + c) ∧ infoReturns.run [a, b, c, s] ≤ infoReturns.run [a', b', c', s] ∧
+    infoReturns.run [a, b, c, 1] ≤ infoReturns.run [a, b, c, 0] ∧ (a ≤ 1000 → b ≤ 5000 → c ≤ 4000 → infoReturns.run [a, b, c, 1] = 34000 * a + 13000 * b + 6000 * c)
+```
+
+### Counterexample: correcting a return sooner can raise the total penalty
+
+- **Law:** IRC 6721(b)(1)(B), (b)(2)(B): each correction period has its own cap.
+- **Says:** 17,000 returns all corrected by August 1 cost $2,095,500, the cap. If one of them had been corrected within 30 days, the total would be $2,095,560.
+- **Why:** "earlier is never worse" is false once a cap is reached, because the early return moves to a period whose cap still has room. The effect is $60 per return and matters only to very large filers.
+
+```lean
+theorem infoReturns_sooner_costs_more : infoReturns.run [0, 17000, 0, 0] = 209550000 ∧ infoReturns.run [0, 16999, 1, 0] = 209556000
+```
+
+### Ignoring a return on purpose: 10% of the amount, at least $690
+
+- **Law:** IRC 6721(e)(2)(A), 6722(e)(2)(A); Rev. Proc. 2025-32, sec. 4.57(3).
+- **Says:** the penalty is the larger of $690 and the nearest cent to 10% of the unreported amount; it is $690 up to an amount of $6,900.
+- **Why:** for a contractor paid $50,000 without a Form 1099 this is $5,000, against $340 for a mere oversight.
+
+```lean
+theorem infoIntentional_correct (x : Int) : (∃ t, Nearest t (x * 10000) 100000 ∧ infoIntentional.rule.run [x] = max 69000 t) ∧ (x ≤ 690000 → infoIntentional.rule.run [x] = 69000) ∧ infoIntentional.rule.run [5000000] = 500000
+```
+
+Supporting lemmas: `lateReturn_eval`, `corpInstallment_eval`, `ownerAnnual_eval`.
+
+
 ## Federal income tax withholding, 2026
 
 Source: [`proofs/TaxKernel/Federal/Withholding.lean`](TaxKernel/Federal/Withholding.lean)
@@ -2444,7 +2690,7 @@ theorem levy_split (x a b : Int) :
 - **Law:** s. 193.1555(3) ("may not exceed 10 percent of the assessed value of the property for the prior year"), (4) (never above just value); HJR 1-F: "Beginning January 1, 2027, five percent (5%)".
 - **Says:** for a prior value in whole dollars, the assessed value is exactly the smaller of market value and 110% (2026) or 105% (2027) of the prior value. The 2027 result is never above the 2026 one.
 - **Why:** the voters halved the cap in November 2026, but the 2026 bills now being paid still use 10%, and the statute book still says 10%. The roll year must be an input.
-- **Limits:** school levies use market value. A change of ownership or control, or an improvement adding 25% or more, removes the cap; that decision is made before calling the rule.
+- **Limits:** school levies use market value. A change of ownership or control, or an improvement adding 25% or more, removes the cap; that decision is made before calling the rule. A Department bulletin treats the amendment as adopted; certified vote totals were not archived.
 
 ```lean
 theorem nonHomestead_correct (j d k : Int) (hd : 0 ≤ d) :
@@ -2467,12 +2713,12 @@ theorem nonHomestead_recapture : nonHomestead.run [90000000, 50000000, 0] = 5500
 - **Law:** s. 196.183(1): "Each tangible personal property tax return is eligible for an exemption ... of up to $25,000"; "A single return must be filed for each site".
 - **Says:** the tax is zero up to $25,000.00 and otherwise is the levy on the excess only. Two sites filed separately never have a larger taxable value than one return for both, and at most $25,000 less.
 - **Why:** a business with several shops loses up to $25,000 of exemption per shop if it files one return for all of them. The theorem prices the mistake.
-- **Limits:** vending machines, leased equipment and similar items spread over many places share one exemption.
+- **Limits:** vending machines, leased equipment and similar items spread over many places share one exemption. An exemption not claimed on the return is waived for the year; the rule assumes it was claimed.
 
 ```lean
 theorem tpp_exemption (a b m : Int) (ha : 0 ≤ a) (hb : 0 ≤ b) :
     (a ≤ 2500000 → tppTax.run [a, m] = 0) ∧ (2500000 ≤ a → tppTax.run [a, m] = levy.run [a - 2500000, m]) ∧
-    tppTaxable.run [a] + tppTaxable.run [b] ≤ tppTaxable.run [a + b] ∧ tppTaxable.run [a + b] ≤ tppTaxable.run [a] + tppTaxable.run [b] + 2500000
+    Composite.tangibleTaxable.run [a] + Composite.tangibleTaxable.run [b] ≤ Composite.tangibleTaxable.run [a + b] ∧ Composite.tangibleTaxable.run [a + b] ≤ Composite.tangibleTaxable.run [a] + Composite.tangibleTaxable.run [b] + 2500000
 ```
 
 ### Filing an equipment return late is never worse than not filing, and equals it from the fifth month
@@ -3267,6 +3513,46 @@ theorem transfer_county (c : Fin 91) (u : Int) (hu : 1 ≤ u) :
 Supporting lemmas: `receipt_eval`, `tariff_facts`, `eating_eval`.
 
 
+## Miami-Dade results that need both state and county rules
+
+Source: [`proofs/TaxKernel/MiamiDade/Combined.lean`](TaxKernel/MiamiDade/Combined.lean)
+
+The state collects the county's sales surtax on its own return, but the money is the county's. These rules split the tax without losing a cent.
+
+### The state's part and the county's part add up to the tax on the receipt, and the county's part is never negative
+
+- **Law:** ss. 212.05(1)(a), 212.054, 212.12(10), Fla. Stat.: one rounding for the whole tax.
+- **Says:** for every price, state part + county part = tax collected; the county part is within half a cent of 1% of the price (at most $50 for a single item), plus the half cent of the state part.
+- **Why:** rounding the two parts separately can differ from the tax on the receipt by a cent, and the difference would sit in the books unexplained.
+
+```lean
+theorem salesTax_split (p s : Int) (hp : 0 ≤ p) :
+    Florida.salesTaxState.run [p] + salesTaxCountyPart.run [p, s] = salesTaxHere.run [p, s] ∧ 0 ≤ salesTaxCountyPart.run [p, s] ∧
+    100 * salesTaxCountyPart.run [p, s] ≤ (if s = 1 then min p 500000 else p) + 100
+```
+
+### A boat in Miami-Dade reaches the $18,000 limit at $299,166.59
+
+- **Law:** ss. 212.05(5), 212.054(2)(b)1., Fla. Stat.
+- **Says:** the tax is the smaller of $18,000 and the ordinary tax on one item, and it is $18,000 exactly from a price of $299,166.59.
+- **Why:** sellers often quote $300,000, which is the point for the state's 6% alone.
+
+```lean
+theorem boatHere_limit (p : Int) (hp : 0 ≤ p) :
+    boatHere.run [p] = min (salesTaxHere.run [p, 1]) 1800000 ∧ (boatHere.run [p] = 1800000 ↔ 29916659 ≤ p)
+```
+
+### The state's and the county's description of a property levy are the same function
+
+- **Law:** s. 192.001(6), (10), Fla. Stat.
+- **Says:** `FloridaPropertyLevy` and `PropertyLevy` give the same tax for every value and millage.
+- **Why:** two authors wrote this rule separately, one from the state statutes and one from the county's chart. The theorem shows that they read the law alike.
+
+```lean
+theorem levies_agree (x m : Int) : Florida.levy.run [x, m] = levy.run [x, m]
+```
+
+
 ## Miami-Dade local taxes and charges, except property tax and the business tax receipt
 
 Source: [`proofs/TaxKernel/MiamiDade/Local.lean`](TaxKernel/MiamiDade/Local.lean)
@@ -3597,6 +3883,7 @@ theorem levy_correct (x y r s : Int) (hx : 0 ≤ x) (hr : 0 ≤ r) (h : x ≤ y)
 - **Says:** for each of the 38 areas and both years, the rates the rules use (municipal, school, regional and county) sum to the "Total Millage" printed at the end of that row, exactly, to the fourth decimal of a mill.
 - **Why:** this checks about 1,000 printed numbers at once. A misread digit, a rate in the wrong row, or a city wrongly given the county fire or library levy would break the sum.
 - **Limits:** two mistakes that cancel, or two columns exchanged, would not be seen by the sum. The column of each number was decided by its position on the page.
+- **Covers:** CityMillage2026, CityDebtMillage2026, DistrictMillage2026, FireRescueMillage2026, LibraryMillage2026, CityMillage2025, CityDebtMillage2025, DistrictMillage2025, FireRescueMillage2025, LibraryMillage2025
 
 ```lean
 theorem chart_adds_up : ∀ n : Fin 38,
@@ -3610,6 +3897,7 @@ theorem chart_adds_up : ∀ n : Fin 38,
 - **Says:** for any chart, any school value, any other value and any area, the sum of separately rounded levies differs from (school value x school rates + other value x other rates) by at most half a cent for each levy that exists in that area.
 - **Why:** the most a business can gain or lose from the unsettled rounding question is about seven cents a year. It also proves that no levy is left out or counted twice.
 - **Limits:** city and county levies share one taxable value here. That is right for ordinary business property; a few exemptions differ between city and county.
+- **Covers:** PropertyTaxCity2026, PropertyTaxSchools2026, PropertyTaxRegional2026, PropertyTaxCounty2026, PropertyTaxBill2026, PropertyTaxCity2025, PropertyTaxSchools2025, PropertyTaxRegional2025, PropertyTaxCounty2025, PropertyTaxBill2025
 
 ```lean
 theorem bill_near_exact (c : Chart) (s x n : Int) :
@@ -3827,6 +4115,17 @@ theorem tangibleTaxable_correct (a : Int) :
 Supporting lemmas: `seTax_eval`.
 
 
+## Fast name checks
+
+Source: [`proofs/TaxKernel/Names.lean`](TaxKernel/Names.lean)
+
+The library check compares about two thousand names. Comparing strings two by two inside Lean's proof checker took more than 17 GB of memory and never
+finished, so names are first turned into numbers, which the checker compares quickly, and the lists are split by the bits of those numbers before anything
+is compared. The theorems here say that the fast checks prove the same facts as the slow ones.
+
+Supporting lemmas: `bytesKey_inj`, `fold_bounds`, `bytesKey_injective`, `key_injective`, `covers_mem`, `apart_nodup`, `nodup_split`, `distinct_nodup`, `nodup_of_keys`.
+
+
 ## Which theorems cover which rule
 
 Rules built from a family are covered by the family's theorems, which hold for every member.
@@ -3885,3 +4184,217 @@ Rules built from a family are covered by the family's theorems, which hold for e
 | `OwnerTaxableIncome` | its own theorems |
 | `QualifiedBusinessIncome` | its own theorems |
 | `FloridaTangibleTaxableValue` | its own theorems |
+| `AdditionalMedicareLiability` | its own theorems |
+| `NetInvestmentIncomeTax` | its own theorems |
+| `IndividualIncomeTaxWithGains` | its own theorems |
+| `IndividualAlternativeMinimumTax` | its own theorems |
+| `QbiDeduction` | its own theorems |
+| `BuiltInGainTaxed` | its own theorems |
+| `BuiltInGainCarriedForward` | its own theorems |
+| `BuiltInGainsTax` | its own theorems |
+| `ExcessNetPassiveIncome` | its own theorems |
+| `ExcessPassiveIncomeTax` | its own theorems |
+| `MeetsCorporateAmtIncomeTest` | its own theorems |
+| `CorporateAlternativeMinimumTax` | its own theorems |
+| `OwesBaseErosionTax` | its own theorems |
+| `BaseErosionTax` | its own theorems |
+| `BonusDepreciation` | its own theorems |
+| `ExcessBusinessLoss` | its own theorems |
+| `UnrelatedBusinessIncomeTax` | its own theorems |
+| `TipCredit` | its own theorems |
+| `HealthPlanResearchFee` | family `Rated`, its own theorems |
+| `MisclassifiedWorkerTax` | its own theorems |
+| `NonresidentAlienAddOn` | its own theorems |
+| `GamblingWinningsWithheld` | its own theorems |
+| `FutaCreditAdjustment` | its own theorems |
+| `FutaTaxForYear` | its own theorems |
+| `FarmWagesTaxable` | its own theorems |
+| `IsSemiweeklyDepositor` | its own theorems |
+| `IsNextDayDepositDue` | its own theorems |
+| `MayPayWithForm941` | its own theorems |
+| `DepositShortfallAllowed` | family `AtLeast`, its own theorems |
+| `ForeignPersonWithholding` | its own theorems |
+| `ForeignSellerWithholding` | its own theorems |
+| `ForeignPartnerWithholding` | family `Rated`, its own theorems |
+| `LateReturnPenalty` | its own theorems |
+| `LatePaymentPenalty` | its own theorems |
+| `CorporateEstimatedInstallment` | its own theorems |
+| `OwnerEstimatedTaxRequired` | its own theorems |
+| `OwnerEstimatedInstallment` | its own theorems |
+| `IrsInterestRate` | its own theorems |
+| `EstimatedTaxAddition` | its own theorems |
+| `LatePassThroughReturn` | its own theorems |
+| `InformationReturnPenalty` | its own theorems |
+| `IntentionalInformationReturnPenalty` | family `AtLeast`, its own theorems |
+| `HighwayFuelTax` | family `Rated`, its own theorems |
+| `AviationFuelTax` | family `Rated`, its own theorems |
+| `AlternativeFuelEquivalents` | its own theorems |
+| `AlternativeFuelTax` | family `Rated`, its own theorems |
+| `InlandWaterwayFuelTax` | family `Rated`, its own theorems |
+| `HeavyVehicleAnnualTax` | its own theorems |
+| `HeavyVehicleUseTax` | its own theorems |
+| `HeavyTruckRetailTax` | its own theorems |
+| `HeavyTruckPartsTax` | its own theorems |
+| `HighwayTireTax` | its own theorems |
+| `GasGuzzlerTax` | its own theorems |
+| `AirTicketTax` | its own theorems |
+| `InternationalAirTax` | family `Rated`, its own theorems |
+| `AirCargoTax` | family `Flat` |
+| `LocalTelephoneTax` | family `Flat` |
+| `IndoorTanningTax` | family `Flat`, its own theorems |
+| `IndoorTanningTaxIncluded` | its own theorems |
+| `CoalTax` | its own theorems |
+| `VaccineTax` | its own theorems |
+| `SuperfundPetroleumTax` | its own theorems |
+| `SuperfundChemicalTax` | family `Rated`, its own theorems |
+| `OzoneChemicalTax` | its own theorems |
+| `OzoneImportedProductTax` | family `Flat` |
+| `SportFishingArcheryTax` | family `Rated` |
+| `FishingRodTax` | its own theorems |
+| `ArrowShaftTax` | family `PerUnit`, its own theorems |
+| `FirearmsAmmunitionTax` | family `Rated` |
+| `NfaTransferMakingTax` | family `Rated`, its own theorems |
+| `NfaOccupationalTax` | family `Rated`, its own theorems |
+| `ShipPassengerTax` | family `PerUnit` |
+| `HarborMaintenanceTax` | family `Flat` |
+| `ForeignInsuranceTax` | its own theorems |
+| `UnregisteredObligationTax` | its own theorems |
+| `RemittanceTransferTax` | family `Flat` |
+| `WageringTax` | family `Rated` |
+| `WageringOccupationalTax` | its own theorems |
+| `DistilledSpiritsTax` | its own theorems |
+| `WineTax` | its own theorems |
+| `WineProducerCredit` | its own theorems |
+| `WineTaxAfterCredit` | its own theorems |
+| `BeerTax` | its own theorems |
+| `SmallCigarCigaretteTax` | its own theorems |
+| `LargeCigarTax` | its own theorems |
+| `CigarettePaperTubeTax` | its own theorems |
+| `TobaccoByWeightTax` | family `Rated` |
+| `TobaccoOccupationalTax` | its own theorems |
+| `FloridaUseTax` | its own theorems |
+| `FloridaServiceAndRentalTax` | its own theorems |
+| `FloridaCashTotal` | its own theorems |
+| `FloridaCashChange` | its own theorems |
+| `FloridaSalesTaxLatePenalty` | family `AtLeast`, its own theorems |
+| `FloridaUndisclosedSalesTaxPenalty` | family `Late`, its own theorems |
+| `FloridaAmusementMachineTax` | family `IncludedBy`, its own theorems |
+| `FloridaVendingFoodTax` | family `IncludedBy`, its own theorems |
+| `FloridaVendingOtherTax` | family `IncludedBy`, its own theorems |
+| `FloridaConcessionStandTax` | family `IncludedBy` |
+| `FloridaPackageStoreTaxIncluded` | family `IncludedBy`, its own theorems |
+| `FloridaMixedDrinksTaxIncluded` | family `IncludedBy`, its own theorems |
+| `FloridaPackageStoreTax` | family `Rated`, its own theorems |
+| `FloridaMixedDrinksTax` | family `Rated`, its own theorems |
+| `FloridaCommercialElectricityTax` | its own theorems |
+| `FloridaNewMobileHomeTax` | its own theorems |
+| `FloridaBoatTax` | its own theorems |
+| `FloridaCommercialRentTax` | its own theorems |
+| `FloridaRemoteSellerMustRegister` | its own theorems |
+| `FloridaRentalCarSurcharge` | its own theorems |
+| `FloridaNewTireFee` | family `PerUnit`, its own theorems |
+| `FloridaBatteryFee` | family `PerUnit`, its own theorems |
+| `FloridaPrepaidWirelessFee` | family `PerUnit`, its own theorems |
+| `FloridaDryCleaningTax` | family `Flat` |
+| `FloridaLeaseholdValue` | its own theorems |
+| `FloridaLeaseholdIntangibleTax` | its own theorems |
+| `FloridaLeaseholdTaxPayment` | its own theorems |
+| `FloridaCommunicationsTax` | family `Rated`, its own theorems |
+| `FloridaLocalCommunicationsTax` | its own theorems |
+| `FloridaGrossReceiptsTax` | family `Flat` |
+| `FloridaGasIndexTax` | its own theorems |
+| `FloridaFuelTax` | family `Rated`, its own theorems |
+| `FloridaSurplusLinesTax` | family `Flat`, its own theorems |
+| `FloridaSurplusLinesServiceFee` | its own theorems |
+| `FloridaDailyInterestFactor` | its own theorems |
+| `FloridaInterest` | its own theorems |
+| `FloridaCollectionFee` | family `AtLeast`, its own theorems |
+| `FloridaCorporateInstallment` | its own theorems |
+| `FloridaCorporateUnderpayment` | its own theorems |
+| `FloridaEstimatedTaxPenalty` | its own theorems |
+| `FloridaEstimatedTaxInterest` | its own theorems |
+| `FloridaCorporateLatePenaltyOnTax` | family `Late` |
+| `FloridaCorporateLatePenalty` | its own theorems |
+| `FloridaReemploymentLatePenalty` | its own theorems |
+| `FloridaLeasedWorkerReemploymentTax` | its own theorems |
+| `FloridaStampTaxLatePenalty` | family `LateLeast`, its own theorems |
+| `FloridaGrossReceiptsLatePenalty` | family `LateLeast`, its own theorems |
+| `FloridaPropertyLevy` | its own theorems |
+| `FloridaNonHomesteadAssessedValue` | its own theorems |
+| `FloridaTangiblePropertyTax` | its own theorems |
+| `FloridaTangibleNoReturnPenalty` | family `Flat`, its own theorems |
+| `FloridaTangibleLatePenalty` | family `Late`, its own theorems |
+| `FloridaTangibleOmittedPenalty` | family `Flat` |
+| `FloridaPropertyDiscountRate` | its own theorems |
+| `FloridaPropertyTaxPayment` | its own theorems |
+| `FloridaPropertyInstallment` | its own theorems |
+| `FloridaPropertyDelinquencyInterest` | its own theorems |
+| `FloridaAnnualReportFee` | its own theorems |
+| `PropertyLevy` | its own theorems |
+| `CityMillage2026` | its own theorems |
+| `CityDebtMillage2026` | its own theorems |
+| `DistrictMillage2026` | its own theorems |
+| `FireRescueMillage2026` | its own theorems |
+| `LibraryMillage2026` | its own theorems |
+| `PropertyTaxCity2026` | its own theorems |
+| `PropertyTaxSchools2026` | its own theorems |
+| `PropertyTaxRegional2026` | its own theorems |
+| `PropertyTaxCounty2026` | its own theorems |
+| `PropertyTaxBill2026` | its own theorems |
+| `CityMillage2025` | its own theorems |
+| `CityDebtMillage2025` | its own theorems |
+| `DistrictMillage2025` | its own theorems |
+| `FireRescueMillage2025` | its own theorems |
+| `LibraryMillage2025` | its own theorems |
+| `PropertyTaxCity2025` | its own theorems |
+| `PropertyTaxSchools2025` | its own theorems |
+| `PropertyTaxRegional2025` | its own theorems |
+| `PropertyTaxCounty2025` | its own theorems |
+| `PropertyTaxBill2025` | its own theorems |
+| `TouristDevelopmentTax` | its own theorems |
+| `ProfessionalSportsTax` | its own theorems |
+| `ConventionDevelopmentTax` | its own theorems |
+| `MiamiBeachResortTaxRooms` | family `Flat` |
+| `MiamiBeachResortTaxFood` | family `Flat` |
+| `BalHarbourResortTaxRooms` | family `Flat` |
+| `BalHarbourResortTaxFood` | family `Flat` |
+| `SurfsideResortTaxRooms` | family `Flat` |
+| `SurfsideResortTaxFood` | family `Flat` |
+| `LocalRoomTaxes` | its own theorems |
+| `MiamiDadeSalesTax` | its own theorems |
+| `AllRoomTaxes` | its own theorems |
+| `HomelessDomesticViolenceTax` | its own theorems |
+| `HomelessTaxNewBusinessMustContinue` | its own theorems |
+| `HotelFoodBeverageTax` | its own theorems |
+| `CountyTouristTaxDealerCredit` | its own theorems |
+| `SurfsideResortTaxCredit` | its own theorems |
+| `BalHarbourResortTaxCommission` | family `Flat`, its own theorems |
+| `SurfsideResortTaxLatePenalty` | its own theorems |
+| `BalHarbourResortTaxLatePenalty` | its own theorems |
+| `SurfsideResortTaxInterest` | its own theorems |
+| `BalHarbourResortTaxInterest` | its own theorems |
+| `SurfsideResortTaxFraudPenalty` | family `Flat` |
+| `BalHarbourResortTaxFraudPenalty` | family `Flat` |
+| `MiamiDadeDeedStateTax` | family `PerHundred`, its own theorems |
+| `MiamiDadeDeedSurtax` | family `PerHundred`, its own theorems |
+| `MiamiDadeDeedTax` | its own theorems |
+| `MiamiDadeLocalFuelTax` | family `Rated`, its own theorems |
+| `MiamiDadeUtilityTaxElectricity` | family `Rated`, its own theorems |
+| `MiamiDadeUtilityTaxWater` | family `Rated`, its own theorems |
+| `MiamiDadeUtilityTaxNaturalGas` | family `Rated`, its own theorems |
+| `MiamiDadeUtilityTaxPropane` | family `Rated`, its own theorems |
+| `MiamiDadeUtilityTaxManufacturedGas` | family `Rated`, its own theorems |
+| `MiamiDadeUtilityTaxFuelOil` | its own theorems |
+| `MiamiDadeUtilityTaxFuelOilPerGallon` | family `Rated`, its own theorems |
+| `MiamiDadeLocalCommunicationsTax` | family `Rated`, its own theorems |
+| `MiamiDadeStormwaterFee` | its own theorems |
+| `MiamiDadeWaterSewerConnectionCharge` | family `Rated`, its own theorems |
+| `LocalBusinessTax` | its own theorems |
+| `LocalBusinessTaxEatingPlace` | its own theorems |
+| `LocalBusinessTaxParking` | its own theorems |
+| `LocalBusinessTaxOfficeSpace` | its own theorems |
+| `LocalBusinessTaxLatePenalty` | its own theorems |
+| `LocalBusinessTaxNoReceiptPenalty` | family `Flat`, its own theorems |
+| `LocalBusinessTaxTransferFee` | its own theorems |
+| `MiamiDadeSalesTaxCountyPart` | its own theorems |
+| `MiamiDadeBoatTax` | its own theorems |

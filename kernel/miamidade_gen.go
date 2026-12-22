@@ -3,3 +3,2919 @@
 package kernel
 
 // Miami-Dade County taxes.
+
+// PropertyLevy computes one authority's property tax: taxable value times its millage, rounded to the
+// nearest cent. The millage is given in ten-thousandths of a mill, so 4.5740 mills is 45740.
+//
+// Law: s. 192.001(6), (10), Fla. Stat. (2026)
+func PropertyLevy(value, millage int64) (int64, error) {
+	if value < 0 || value > 1_000_000_000_000 {
+		return 0, &RangeError{"PropertyLevy", "value", value, 0, 1_000_000_000_000}
+	}
+	if millage < 0 || millage > 300_000 {
+		return 0, &RangeError{"PropertyLevy", "millage", millage, 0, 300_000}
+	}
+	return propertyLevy(value, millage), nil
+}
+
+func propertyLevy(value, millage int64) int64 {
+	return halfUp(value*millage, rateScale*100)
+}
+
+// CityMillage2026 computes the operating millage of the municipality, or of the unincorporated area,
+// adopted for 2026, in ten-thousandths of a mill; zero where the chart is blank.
+//
+// Law: Miami-Dade Property Appraiser, 2026 Adopted Millage Rates
+func CityMillage2026(area int64) (int64, error) {
+	if area < 0 || area > 37 {
+		return 0, &RangeError{"CityMillage2026", "area", area, 0, 37}
+	}
+	return cityMillage2026(area), nil
+}
+
+func cityMillage2026(area int64) int64 {
+	if area == 0 {
+		return mdcMill26City0100
+	}
+	if area == 1 {
+		return mdcMill26City0101
+	}
+	if area == 2 {
+		return mdcMill26City0200
+	}
+	if area == 3 {
+		return mdcMill26City0201
+	}
+	if area == 4 {
+		return mdcMill26City0300
+	}
+	if area == 5 {
+		return mdcMill26City0400
+	}
+	if area == 6 {
+		return mdcMill26City0500
+	}
+	if area == 7 {
+		return mdcMill26City0600
+	}
+	if area == 8 {
+		return mdcMill26City0700
+	}
+	if area == 10 {
+		return mdcMill26City0800
+	}
+	if area == 11 {
+		return mdcMill26City0900
+	}
+	if area == 12 {
+		return mdcMill26City1000
+	}
+	if area == 13 {
+		return mdcMill26City1100
+	}
+	if area == 14 {
+		return mdcMill26City1200
+	}
+	if area == 15 {
+		return mdcMill26City1300
+	}
+	if area == 16 {
+		return mdcMill26City1400
+	}
+	if area == 17 {
+		return mdcMill26City1500
+	}
+	if area == 18 {
+		return mdcMill26City1600
+	}
+	if area == 19 {
+		return mdcMill26City1700
+	}
+	if area == 20 {
+		return mdcMill26City1800
+	}
+	if area == 21 {
+		return mdcMill26City1900
+	}
+	if area == 22 {
+		return mdcMill26City2000
+	}
+	if area == 23 {
+		return mdcMill26City2100
+	}
+	if area == 24 {
+		return mdcMill26City2200
+	}
+	if area == 25 {
+		return mdcMill26City2300
+	}
+	if area == 26 {
+		return mdcMill26City2400
+	}
+	if area == 27 {
+		return mdcMill26City2500
+	}
+	if area == 28 {
+		return mdcMill26City2600
+	}
+	if area == 29 {
+		return mdcMill26City2700
+	}
+	if area == 30 {
+		return mdcMill26City2800
+	}
+	if area == 31 {
+		return mdcMill26City3000
+	}
+	if area == 32 {
+		return mdcMill26City3100
+	}
+	if area == 33 {
+		return mdcMill26City3200
+	}
+	if area == 34 {
+		return mdcMill26City3300
+	}
+	if area == 35 {
+		return mdcMill26City3400
+	}
+	if area == 36 {
+		return mdcMill26City3500
+	}
+	if area == 37 {
+		return mdcMill26City3600
+	}
+	return 0
+}
+
+// CityDebtMillage2026 computes the millage for the municipality's voted debt, adopted for 2026, in
+// ten-thousandths of a mill; zero where the chart is blank.
+//
+// Law: Miami-Dade Property Appraiser, 2026 Adopted Millage Rates
+func CityDebtMillage2026(area int64) (int64, error) {
+	if area < 0 || area > 37 {
+		return 0, &RangeError{"CityDebtMillage2026", "area", area, 0, 37}
+	}
+	return cityDebtMillage2026(area), nil
+}
+
+func cityDebtMillage2026(area int64) int64 {
+	if area == 0 {
+		return mdcMill26CityDebt0100
+	}
+	if area == 1 {
+		return mdcMill26CityDebt0101
+	}
+	if area == 2 {
+		return mdcMill26CityDebt0200
+	}
+	if area == 3 {
+		return mdcMill26CityDebt0201
+	}
+	if area == 8 {
+		return mdcMill26CityDebt0700
+	}
+	if area == 9 {
+		return mdcMill26CityDebt0701
+	}
+	if area == 12 {
+		return mdcMill26CityDebt1000
+	}
+	if area == 13 {
+		return mdcMill26CityDebt1100
+	}
+	if area == 21 {
+		return mdcMill26CityDebt1900
+	}
+	if area == 25 {
+		return mdcMill26CityDebt2300
+	}
+	if area == 35 {
+		return mdcMill26CityDebt3400
+	}
+	if area == 36 {
+		return mdcMill26CityDebt3500
+	}
+	return 0
+}
+
+// DistrictMillage2026 computes the extra millage of a special district inside a city (Miami Downtown
+// Development Authority, Miami Beach code 0201), adopted for 2026, in ten-thousandths of a mill; zero
+// where the chart is blank.
+//
+// Law: Miami-Dade Property Appraiser, 2026 Adopted Millage Rates
+func DistrictMillage2026(area int64) (int64, error) {
+	if area < 0 || area > 37 {
+		return 0, &RangeError{"DistrictMillage2026", "area", area, 0, 37}
+	}
+	return districtMillage2026(area), nil
+}
+
+func districtMillage2026(area int64) int64 {
+	if area == 1 {
+		return mdcMill26District0101
+	}
+	if area == 3 {
+		return mdcMill26District0201
+	}
+	return 0
+}
+
+// FireRescueMillage2026 computes the county fire and rescue district's millage, adopted for 2026, in
+// ten-thousandths of a mill; zero where the chart is blank.
+//
+// Law: Miami-Dade Property Appraiser, 2026 Adopted Millage Rates
+func FireRescueMillage2026(area int64) (int64, error) {
+	if area < 0 || area > 37 {
+		return 0, &RangeError{"FireRescueMillage2026", "area", area, 0, 37}
+	}
+	return fireRescueMillage2026(area), nil
+}
+
+func fireRescueMillage2026(area int64) int64 {
+	if area == 0 {
+		return 0
+	}
+	if area == 1 {
+		return 0
+	}
+	if area == 2 {
+		return 0
+	}
+	if area == 3 {
+		return 0
+	}
+	if area == 4 {
+		return 0
+	}
+	if area == 5 {
+		return 0
+	}
+	if area == 26 {
+		return 0
+	}
+	return mdcMill26Fire
+}
+
+// LibraryMillage2026 computes the county library district's millage, adopted for 2026, in
+// ten-thousandths of a mill; zero where the chart is blank.
+//
+// Law: Miami-Dade Property Appraiser, 2026 Adopted Millage Rates
+func LibraryMillage2026(area int64) (int64, error) {
+	if area < 0 || area > 37 {
+		return 0, &RangeError{"LibraryMillage2026", "area", area, 0, 37}
+	}
+	return libraryMillage2026(area), nil
+}
+
+func libraryMillage2026(area int64) int64 {
+	if area == 5 {
+		return 0
+	}
+	if area == 7 {
+		return 0
+	}
+	if area == 8 {
+		return 0
+	}
+	if area == 9 {
+		return 0
+	}
+	if area == 12 {
+		return 0
+	}
+	if area == 13 {
+		return 0
+	}
+	if area == 14 {
+		return 0
+	}
+	if area == 16 {
+		return 0
+	}
+	return mdcMill26Library
+}
+
+// PropertyTaxCity2026 computes the municipality's property taxes: operating (in the unincorporated
+// area, the county's municipal-services levy), debt and special district, each rounded to the cent.
+//
+// Law: Miami-Dade Property Appraiser, 2026 Adopted Millage Rates
+func PropertyTaxCity2026(value, area int64) (int64, error) {
+	if value < 0 || value > 1_000_000_000_000 {
+		return 0, &RangeError{"PropertyTaxCity2026", "value", value, 0, 1_000_000_000_000}
+	}
+	if area < 0 || area > 37 {
+		return 0, &RangeError{"PropertyTaxCity2026", "area", area, 0, 37}
+	}
+	return propertyTaxCity2026(value, area), nil
+}
+
+func propertyTaxCity2026(value, area int64) int64 {
+	return propertyLevy(value, cityMillage2026(area)) + propertyLevy(value, cityDebtMillage2026(area)) + propertyLevy(value, districtMillage2026(area))
+}
+
+// PropertyTaxSchools2026 computes the School Board's three levies (operating, voted operating, debt),
+// each rounded to the cent, on the taxable value for schools.
+//
+// Law: Miami-Dade Property Appraiser, 2026 Adopted Millage Rates
+func PropertyTaxSchools2026(schoolValue int64) (int64, error) {
+	if schoolValue < 0 || schoolValue > 1_000_000_000_000 {
+		return 0, &RangeError{"PropertyTaxSchools2026", "schoolValue", schoolValue, 0, 1_000_000_000_000}
+	}
+	return propertyTaxSchools2026(schoolValue), nil
+}
+
+func propertyTaxSchools2026(schoolValue int64) int64 {
+	return propertyLevy(schoolValue, mdcMill26SchoolOperating) + propertyLevy(schoolValue, mdcMill26SchoolVoted) + propertyLevy(schoolValue, mdcMill26SchoolDebt)
+}
+
+// PropertyTaxRegional2026 computes the levies of the South Florida Water Management District
+// (district, Okeechobee Basin, Everglades projects) and the Florida Inland Navigation District, each
+// rounded to the cent.
+//
+// Law: Miami-Dade Property Appraiser, 2026 Adopted Millage Rates
+func PropertyTaxRegional2026(value int64) (int64, error) {
+	if value < 0 || value > 1_000_000_000_000 {
+		return 0, &RangeError{"PropertyTaxRegional2026", "value", value, 0, 1_000_000_000_000}
+	}
+	return propertyTaxRegional2026(value), nil
+}
+
+func propertyTaxRegional2026(value int64) int64 {
+	return propertyLevy(value, mdcMill26WaterDistrict) + propertyLevy(value, mdcMill26Everglades) + propertyLevy(value, mdcMill26OkeechobeeBasin) + propertyLevy(value, mdcMill26InlandNavigation)
+}
+
+// PropertyTaxCounty2026 computes the county-wide levies: operating, debt, fire and rescue, library and
+// The Children's Trust, each rounded to the cent. Some cities run their own fire department or library
+// and do not pay the county's.
+//
+// Law: Miami-Dade Property Appraiser, 2026 Adopted Millage Rates
+func PropertyTaxCounty2026(value, area int64) (int64, error) {
+	if value < 0 || value > 1_000_000_000_000 {
+		return 0, &RangeError{"PropertyTaxCounty2026", "value", value, 0, 1_000_000_000_000}
+	}
+	if area < 0 || area > 37 {
+		return 0, &RangeError{"PropertyTaxCounty2026", "area", area, 0, 37}
+	}
+	return propertyTaxCounty2026(value, area), nil
+}
+
+func propertyTaxCounty2026(value, area int64) int64 {
+	return propertyLevy(value, mdcMill26County) + propertyLevy(value, mdcMill26CountyDebt) + propertyLevy(value, fireRescueMillage2026(area)) + propertyLevy(value, libraryMillage2026(area)) + propertyLevy(value, mdcMill26ChildrensTrust)
+}
+
+// PropertyTaxBill2026 computes the property taxes on one bill: every authority's levy rounded to the
+// cent and added. Non-ad valorem charges, the early-payment discount and penalties are not included.
+//
+// Law: Miami-Dade Property Appraiser, 2026 Adopted Millage Rates
+func PropertyTaxBill2026(schoolValue, value, area int64) (int64, error) {
+	if schoolValue < 0 || schoolValue > 1_000_000_000_000 {
+		return 0, &RangeError{"PropertyTaxBill2026", "schoolValue", schoolValue, 0, 1_000_000_000_000}
+	}
+	if value < 0 || value > 1_000_000_000_000 {
+		return 0, &RangeError{"PropertyTaxBill2026", "value", value, 0, 1_000_000_000_000}
+	}
+	if area < 0 || area > 37 {
+		return 0, &RangeError{"PropertyTaxBill2026", "area", area, 0, 37}
+	}
+	return propertyTaxBill2026(schoolValue, value, area), nil
+}
+
+func propertyTaxBill2026(schoolValue, value, area int64) int64 {
+	return propertyTaxSchools2026(schoolValue) + propertyTaxCity2026(value, area) + propertyTaxRegional2026(value) + propertyTaxCounty2026(value, area)
+}
+
+// CityMillage2025 computes the operating millage of the municipality, or of the unincorporated area,
+// adopted for 2025, in ten-thousandths of a mill; zero where the chart is blank.
+//
+// Law: Miami-Dade Property Appraiser, 2025 Adopted Millage Rates
+func CityMillage2025(area int64) (int64, error) {
+	if area < 0 || area > 37 {
+		return 0, &RangeError{"CityMillage2025", "area", area, 0, 37}
+	}
+	return cityMillage2025(area), nil
+}
+
+func cityMillage2025(area int64) int64 {
+	if area == 0 {
+		return mdcMill25City0100
+	}
+	if area == 1 {
+		return mdcMill25City0101
+	}
+	if area == 2 {
+		return mdcMill25City0200
+	}
+	if area == 3 {
+		return mdcMill25City0201
+	}
+	if area == 4 {
+		return mdcMill25City0300
+	}
+	if area == 5 {
+		return mdcMill25City0400
+	}
+	if area == 6 {
+		return mdcMill25City0500
+	}
+	if area == 7 {
+		return mdcMill25City0600
+	}
+	if area == 8 {
+		return mdcMill25City0700
+	}
+	if area == 10 {
+		return mdcMill25City0800
+	}
+	if area == 11 {
+		return mdcMill25City0900
+	}
+	if area == 12 {
+		return mdcMill25City1000
+	}
+	if area == 13 {
+		return mdcMill25City1100
+	}
+	if area == 14 {
+		return mdcMill25City1200
+	}
+	if area == 15 {
+		return mdcMill25City1300
+	}
+	if area == 16 {
+		return mdcMill25City1400
+	}
+	if area == 17 {
+		return mdcMill25City1500
+	}
+	if area == 18 {
+		return mdcMill25City1600
+	}
+	if area == 19 {
+		return mdcMill25City1700
+	}
+	if area == 20 {
+		return mdcMill25City1800
+	}
+	if area == 21 {
+		return mdcMill25City1900
+	}
+	if area == 22 {
+		return mdcMill25City2000
+	}
+	if area == 23 {
+		return mdcMill25City2100
+	}
+	if area == 24 {
+		return mdcMill25City2200
+	}
+	if area == 25 {
+		return mdcMill25City2300
+	}
+	if area == 26 {
+		return mdcMill25City2400
+	}
+	if area == 27 {
+		return mdcMill25City2500
+	}
+	if area == 28 {
+		return mdcMill25City2600
+	}
+	if area == 29 {
+		return mdcMill25City2700
+	}
+	if area == 30 {
+		return mdcMill25City2800
+	}
+	if area == 31 {
+		return mdcMill25City3000
+	}
+	if area == 32 {
+		return mdcMill25City3100
+	}
+	if area == 33 {
+		return mdcMill25City3200
+	}
+	if area == 34 {
+		return mdcMill25City3300
+	}
+	if area == 35 {
+		return mdcMill25City3400
+	}
+	if area == 36 {
+		return mdcMill25City3500
+	}
+	if area == 37 {
+		return mdcMill25City3600
+	}
+	return 0
+}
+
+// CityDebtMillage2025 computes the millage for the municipality's voted debt, adopted for 2025, in
+// ten-thousandths of a mill; zero where the chart is blank.
+//
+// Law: Miami-Dade Property Appraiser, 2025 Adopted Millage Rates
+func CityDebtMillage2025(area int64) (int64, error) {
+	if area < 0 || area > 37 {
+		return 0, &RangeError{"CityDebtMillage2025", "area", area, 0, 37}
+	}
+	return cityDebtMillage2025(area), nil
+}
+
+func cityDebtMillage2025(area int64) int64 {
+	if area == 0 {
+		return mdcMill25CityDebt0100
+	}
+	if area == 1 {
+		return mdcMill25CityDebt0101
+	}
+	if area == 2 {
+		return mdcMill25CityDebt0200
+	}
+	if area == 3 {
+		return mdcMill25CityDebt0201
+	}
+	if area == 8 {
+		return mdcMill25CityDebt0700
+	}
+	if area == 9 {
+		return mdcMill25CityDebt0701
+	}
+	if area == 12 {
+		return mdcMill25CityDebt1000
+	}
+	if area == 13 {
+		return mdcMill25CityDebt1100
+	}
+	if area == 21 {
+		return mdcMill25CityDebt1900
+	}
+	if area == 25 {
+		return mdcMill25CityDebt2300
+	}
+	if area == 35 {
+		return mdcMill25CityDebt3400
+	}
+	if area == 36 {
+		return mdcMill25CityDebt3500
+	}
+	return 0
+}
+
+// DistrictMillage2025 computes the extra millage of a special district inside a city (Miami Downtown
+// Development Authority, Miami Beach code 0201), adopted for 2025, in ten-thousandths of a mill; zero
+// where the chart is blank.
+//
+// Law: Miami-Dade Property Appraiser, 2025 Adopted Millage Rates
+func DistrictMillage2025(area int64) (int64, error) {
+	if area < 0 || area > 37 {
+		return 0, &RangeError{"DistrictMillage2025", "area", area, 0, 37}
+	}
+	return districtMillage2025(area), nil
+}
+
+func districtMillage2025(area int64) int64 {
+	if area == 1 {
+		return mdcMill25District0101
+	}
+	if area == 3 {
+		return mdcMill25District0201
+	}
+	return 0
+}
+
+// FireRescueMillage2025 computes the county fire and rescue district's millage, adopted for 2025, in
+// ten-thousandths of a mill; zero where the chart is blank.
+//
+// Law: Miami-Dade Property Appraiser, 2025 Adopted Millage Rates
+func FireRescueMillage2025(area int64) (int64, error) {
+	if area < 0 || area > 37 {
+		return 0, &RangeError{"FireRescueMillage2025", "area", area, 0, 37}
+	}
+	return fireRescueMillage2025(area), nil
+}
+
+func fireRescueMillage2025(area int64) int64 {
+	if area == 0 {
+		return 0
+	}
+	if area == 1 {
+		return 0
+	}
+	if area == 2 {
+		return 0
+	}
+	if area == 3 {
+		return 0
+	}
+	if area == 4 {
+		return 0
+	}
+	if area == 5 {
+		return 0
+	}
+	if area == 26 {
+		return 0
+	}
+	return mdcMill25Fire
+}
+
+// LibraryMillage2025 computes the county library district's millage, adopted for 2025, in
+// ten-thousandths of a mill; zero where the chart is blank.
+//
+// Law: Miami-Dade Property Appraiser, 2025 Adopted Millage Rates
+func LibraryMillage2025(area int64) (int64, error) {
+	if area < 0 || area > 37 {
+		return 0, &RangeError{"LibraryMillage2025", "area", area, 0, 37}
+	}
+	return libraryMillage2025(area), nil
+}
+
+func libraryMillage2025(area int64) int64 {
+	if area == 5 {
+		return 0
+	}
+	if area == 7 {
+		return 0
+	}
+	if area == 8 {
+		return 0
+	}
+	if area == 9 {
+		return 0
+	}
+	if area == 12 {
+		return 0
+	}
+	if area == 13 {
+		return 0
+	}
+	if area == 14 {
+		return 0
+	}
+	if area == 16 {
+		return 0
+	}
+	return mdcMill25Library
+}
+
+// PropertyTaxCity2025 computes the municipality's property taxes: operating (in the unincorporated
+// area, the county's municipal-services levy), debt and special district, each rounded to the cent.
+//
+// Law: Miami-Dade Property Appraiser, 2025 Adopted Millage Rates
+func PropertyTaxCity2025(value, area int64) (int64, error) {
+	if value < 0 || value > 1_000_000_000_000 {
+		return 0, &RangeError{"PropertyTaxCity2025", "value", value, 0, 1_000_000_000_000}
+	}
+	if area < 0 || area > 37 {
+		return 0, &RangeError{"PropertyTaxCity2025", "area", area, 0, 37}
+	}
+	return propertyTaxCity2025(value, area), nil
+}
+
+func propertyTaxCity2025(value, area int64) int64 {
+	return propertyLevy(value, cityMillage2025(area)) + propertyLevy(value, cityDebtMillage2025(area)) + propertyLevy(value, districtMillage2025(area))
+}
+
+// PropertyTaxSchools2025 computes the School Board's three levies (operating, voted operating, debt),
+// each rounded to the cent, on the taxable value for schools.
+//
+// Law: Miami-Dade Property Appraiser, 2025 Adopted Millage Rates
+func PropertyTaxSchools2025(schoolValue int64) (int64, error) {
+	if schoolValue < 0 || schoolValue > 1_000_000_000_000 {
+		return 0, &RangeError{"PropertyTaxSchools2025", "schoolValue", schoolValue, 0, 1_000_000_000_000}
+	}
+	return propertyTaxSchools2025(schoolValue), nil
+}
+
+func propertyTaxSchools2025(schoolValue int64) int64 {
+	return propertyLevy(schoolValue, mdcMill25SchoolOperating) + propertyLevy(schoolValue, mdcMill25SchoolVoted) + propertyLevy(schoolValue, mdcMill25SchoolDebt)
+}
+
+// PropertyTaxRegional2025 computes the levies of the South Florida Water Management District
+// (district, Okeechobee Basin, Everglades projects) and the Florida Inland Navigation District, each
+// rounded to the cent.
+//
+// Law: Miami-Dade Property Appraiser, 2025 Adopted Millage Rates
+func PropertyTaxRegional2025(value int64) (int64, error) {
+	if value < 0 || value > 1_000_000_000_000 {
+		return 0, &RangeError{"PropertyTaxRegional2025", "value", value, 0, 1_000_000_000_000}
+	}
+	return propertyTaxRegional2025(value), nil
+}
+
+func propertyTaxRegional2025(value int64) int64 {
+	return propertyLevy(value, mdcMill25WaterDistrict) + propertyLevy(value, mdcMill25Everglades) + propertyLevy(value, mdcMill25OkeechobeeBasin) + propertyLevy(value, mdcMill25InlandNavigation)
+}
+
+// PropertyTaxCounty2025 computes the county-wide levies: operating, debt, fire and rescue, library and
+// The Children's Trust, each rounded to the cent. Some cities run their own fire department or library
+// and do not pay the county's.
+//
+// Law: Miami-Dade Property Appraiser, 2025 Adopted Millage Rates
+func PropertyTaxCounty2025(value, area int64) (int64, error) {
+	if value < 0 || value > 1_000_000_000_000 {
+		return 0, &RangeError{"PropertyTaxCounty2025", "value", value, 0, 1_000_000_000_000}
+	}
+	if area < 0 || area > 37 {
+		return 0, &RangeError{"PropertyTaxCounty2025", "area", area, 0, 37}
+	}
+	return propertyTaxCounty2025(value, area), nil
+}
+
+func propertyTaxCounty2025(value, area int64) int64 {
+	return propertyLevy(value, mdcMill25County) + propertyLevy(value, mdcMill25CountyDebt) + propertyLevy(value, fireRescueMillage2025(area)) + propertyLevy(value, libraryMillage2025(area)) + propertyLevy(value, mdcMill25ChildrensTrust)
+}
+
+// PropertyTaxBill2025 computes the property taxes on one bill: every authority's levy rounded to the
+// cent and added. Non-ad valorem charges, the early-payment discount and penalties are not included.
+//
+// Law: Miami-Dade Property Appraiser, 2025 Adopted Millage Rates
+func PropertyTaxBill2025(schoolValue, value, area int64) (int64, error) {
+	if schoolValue < 0 || schoolValue > 1_000_000_000_000 {
+		return 0, &RangeError{"PropertyTaxBill2025", "schoolValue", schoolValue, 0, 1_000_000_000_000}
+	}
+	if value < 0 || value > 1_000_000_000_000 {
+		return 0, &RangeError{"PropertyTaxBill2025", "value", value, 0, 1_000_000_000_000}
+	}
+	if area < 0 || area > 37 {
+		return 0, &RangeError{"PropertyTaxBill2025", "area", area, 0, 37}
+	}
+	return propertyTaxBill2025(schoolValue, value, area), nil
+}
+
+func propertyTaxBill2025(schoolValue, value, area int64) int64 {
+	return propertyTaxSchools2025(schoolValue) + propertyTaxCity2025(value, area) + propertyTaxRegional2025(value) + propertyTaxCounty2025(value, area)
+}
+
+// TouristDevelopmentTax computes the county's 2% tax on lodging rented for six months or less. Not due
+// in Miami Beach, Bal Harbour or Surfside, which have their own resort tax.
+//
+// Law: s. 125.0104(3)(c), Fla. Stat. (2026); Miami-Dade County Code s. 29-51
+func TouristDevelopmentTax(rent, place int64) (int64, error) {
+	if rent < 0 || rent > 1_000_000_000_000 {
+		return 0, &RangeError{"TouristDevelopmentTax", "rent", rent, 0, 1_000_000_000_000}
+	}
+	if place < 0 || place > 3 {
+		return 0, &RangeError{"TouristDevelopmentTax", "place", place, 0, 3}
+	}
+	return touristDevelopmentTax(rent, place), nil
+}
+
+func touristDevelopmentTax(rent, place int64) int64 {
+	if place == 0 {
+		return halfUp(rent*mdcTouristDevelopmentRate, rateScale)
+	}
+	return 0
+}
+
+// ProfessionalSportsTax computes the county's 1% tax on lodging for the professional sports facility.
+// Not due in Miami Beach, Bal Harbour or Surfside.
+//
+// Law: s. 125.0104(3)(l), Fla. Stat. (2026); Miami-Dade County Code ss. 29-51, 29-54
+func ProfessionalSportsTax(rent, place int64) (int64, error) {
+	if rent < 0 || rent > 1_000_000_000_000 {
+		return 0, &RangeError{"ProfessionalSportsTax", "rent", rent, 0, 1_000_000_000_000}
+	}
+	if place < 0 || place > 3 {
+		return 0, &RangeError{"ProfessionalSportsTax", "place", place, 0, 3}
+	}
+	return professionalSportsTax(rent, place), nil
+}
+
+func professionalSportsTax(rent, place int64) int64 {
+	if place == 0 {
+		return halfUp(rent*mdcProfessionalSportsRate, rateScale)
+	}
+	return 0
+}
+
+// ConventionDevelopmentTax computes the county's 3% convention development tax on lodging. It is due
+// in Miami Beach, on top of the city's resort tax, but not in Bal Harbour or Surfside.
+//
+// Law: s. 212.0305(4)(b), Fla. Stat. (2026); Miami-Dade County Code s. 29-60
+func ConventionDevelopmentTax(rent, place int64) (int64, error) {
+	if rent < 0 || rent > 1_000_000_000_000 {
+		return 0, &RangeError{"ConventionDevelopmentTax", "rent", rent, 0, 1_000_000_000_000}
+	}
+	if place < 0 || place > 3 {
+		return 0, &RangeError{"ConventionDevelopmentTax", "place", place, 0, 3}
+	}
+	return conventionDevelopmentTax(rent, place), nil
+}
+
+func conventionDevelopmentTax(rent, place int64) int64 {
+	if place <= 1 {
+		return halfUp(rent*mdcConventionDevelopmentRate, rateScale)
+	}
+	return 0
+}
+
+// MiamiBeachResortTaxRooms computes the City of Miami Beach's 4% resort tax on room rent for six
+// months or less.
+//
+// Law: Miami Beach City Code ch. 102, art. IV
+func MiamiBeachResortTaxRooms(rent int64) (int64, error) {
+	if rent < 0 || rent > 1_000_000_000_000 {
+		return 0, &RangeError{"MiamiBeachResortTaxRooms", "rent", rent, 0, 1_000_000_000_000}
+	}
+	return miamiBeachResortTaxRooms(rent), nil
+}
+
+func miamiBeachResortTaxRooms(rent int64) int64 {
+	return halfUp(rent*mdcMiamiBeachRoomRate, rateScale)
+}
+
+// MiamiBeachResortTaxFood computes the City of Miami Beach's 2% resort tax on food and drink sold in
+// restaurants, bars and nightclubs.
+//
+// Law: Miami Beach City Code ch. 102, art. IV
+func MiamiBeachResortTaxFood(sales int64) (int64, error) {
+	if sales < 0 || sales > 1_000_000_000_000 {
+		return 0, &RangeError{"MiamiBeachResortTaxFood", "sales", sales, 0, 1_000_000_000_000}
+	}
+	return miamiBeachResortTaxFood(sales), nil
+}
+
+func miamiBeachResortTaxFood(sales int64) int64 {
+	return halfUp(sales*mdcMiamiBeachFoodRate, rateScale)
+}
+
+// BalHarbourResortTaxRooms computes the Village of Bal Harbour's 4% resort tax on room rent.
+//
+// Law: Bal Harbour Village Code s. 18-29
+func BalHarbourResortTaxRooms(rent int64) (int64, error) {
+	if rent < 0 || rent > 1_000_000_000_000 {
+		return 0, &RangeError{"BalHarbourResortTaxRooms", "rent", rent, 0, 1_000_000_000_000}
+	}
+	return balHarbourResortTaxRooms(rent), nil
+}
+
+func balHarbourResortTaxRooms(rent int64) int64 {
+	return halfUp(rent*mdcBalHarbourRoomRate, rateScale)
+}
+
+// BalHarbourResortTaxFood computes the Village of Bal Harbour's 2% resort tax on food and drink sold
+// at retail. Alcohol sold for consumption elsewhere is not taxed.
+//
+// Law: Bal Harbour Village Code s. 18-29
+func BalHarbourResortTaxFood(sales int64) (int64, error) {
+	if sales < 0 || sales > 1_000_000_000_000 {
+		return 0, &RangeError{"BalHarbourResortTaxFood", "sales", sales, 0, 1_000_000_000_000}
+	}
+	return balHarbourResortTaxFood(sales), nil
+}
+
+func balHarbourResortTaxFood(sales int64) int64 {
+	return halfUp(sales*mdcBalHarbourFoodRate, rateScale)
+}
+
+// SurfsideResortTaxRooms computes the Town of Surfside's 4% resort tax on room rent.
+//
+// Law: Surfside Town Code s. 70-109
+func SurfsideResortTaxRooms(rent int64) (int64, error) {
+	if rent < 0 || rent > 1_000_000_000_000 {
+		return 0, &RangeError{"SurfsideResortTaxRooms", "rent", rent, 0, 1_000_000_000_000}
+	}
+	return surfsideResortTaxRooms(rent), nil
+}
+
+func surfsideResortTaxRooms(rent int64) int64 {
+	return halfUp(rent*mdcSurfsideRoomRate, rateScale)
+}
+
+// SurfsideResortTaxFood computes the Town of Surfside's 2% resort tax on food and drink sold at
+// retail, including alcohol to take away.
+//
+// Law: Surfside Town Code s. 70-109
+func SurfsideResortTaxFood(sales int64) (int64, error) {
+	if sales < 0 || sales > 1_000_000_000_000 {
+		return 0, &RangeError{"SurfsideResortTaxFood", "sales", sales, 0, 1_000_000_000_000}
+	}
+	return surfsideResortTaxFood(sales), nil
+}
+
+func surfsideResortTaxFood(sales int64) int64 {
+	return halfUp(sales*mdcSurfsideFoodRate, rateScale)
+}
+
+// LocalRoomTaxes computes the local taxes on lodging at one place: tourist development, professional
+// sports and convention development taxes or the city resort tax, each rounded to the cent. State
+// sales tax is separate.
+//
+// Law: ss. 125.0104, 212.0305(4)(b), Fla. Stat. (2026); municipal resort tax codes
+func LocalRoomTaxes(rent, place int64) (int64, error) {
+	if rent < 0 || rent > 1_000_000_000_000 {
+		return 0, &RangeError{"LocalRoomTaxes", "rent", rent, 0, 1_000_000_000_000}
+	}
+	if place < 0 || place > 3 {
+		return 0, &RangeError{"LocalRoomTaxes", "place", place, 0, 3}
+	}
+	return localRoomTaxes(rent, place), nil
+}
+
+func localRoomTaxes(rent, place int64) int64 {
+	var resort int64
+	if place == 1 {
+		resort = miamiBeachResortTaxRooms(rent)
+	} else {
+		if place == 2 {
+			resort = balHarbourResortTaxRooms(rent)
+		} else {
+			if place == 3 {
+				resort = surfsideResortTaxRooms(rent)
+			} else {
+				resort = 0
+			}
+		}
+	}
+	return touristDevelopmentTax(rent, place) + professionalSportsTax(rent, place) + conventionDevelopmentTax(rent, place) + resort
+}
+
+// MiamiDadeSalesTax computes state sales tax of 6% plus Miami-Dade's 1% surtax on one sale. On a
+// single item of tangible property the surtax stops at $5,000.
+//
+// Law: ss. 212.05, 212.054, 212.055, 212.12(10), Fla. Stat. (2026); Form DR-15DSS (2026)
+func MiamiDadeSalesTax(price, singleItem int64) (int64, error) {
+	if price < 0 || price > 1_000_000_000_000 {
+		return 0, &RangeError{"MiamiDadeSalesTax", "price", price, 0, 1_000_000_000_000}
+	}
+	if singleItem < 0 || singleItem > 1 {
+		return 0, &RangeError{"MiamiDadeSalesTax", "singleItem", singleItem, 0, 1}
+	}
+	return miamiDadeSalesTax(price, singleItem), nil
+}
+
+func miamiDadeSalesTax(price, singleItem int64) int64 {
+	return floridaSalesTax(price, mdcSalesSurtaxRate, singleItem)
+}
+
+// AllRoomTaxes computes every tax a guest pays on lodging: state sales tax with the county surtax
+// (rounded together), plus each local lodging tax rounded separately. No tax is charged on another
+// tax.
+//
+// Law: ss. 125.0104, 212.03, 212.0305, 212.054, Fla. Stat. (2026); municipal resort tax codes
+func AllRoomTaxes(rent, place int64) (int64, error) {
+	if rent < 0 || rent > 1_000_000_000_000 {
+		return 0, &RangeError{"AllRoomTaxes", "rent", rent, 0, 1_000_000_000_000}
+	}
+	if place < 0 || place > 3 {
+		return 0, &RangeError{"AllRoomTaxes", "place", place, 0, 3}
+	}
+	return allRoomTaxes(rent, place), nil
+}
+
+func allRoomTaxes(rent, place int64) int64 {
+	return miamiDadeSalesTax(rent, 0) + localRoomTaxes(rent, place)
+}
+
+// HomelessDomesticViolenceTax computes the county's 1% tax on all food and drink sold by a place
+// licensed to serve alcohol on the premises, other than a hotel or motel. Nothing is due if last
+// calendar year's gross revenue was $400,000 or less, or in a resort-tax city.
+//
+// Law: s. 212.0306(1)(b), (2), Fla. Stat. (2026)
+func HomelessDomesticViolenceTax(sales, lastYearRevenue, place int64) (int64, error) {
+	if sales < 0 || sales > 1_000_000_000_000 {
+		return 0, &RangeError{"HomelessDomesticViolenceTax", "sales", sales, 0, 1_000_000_000_000}
+	}
+	if lastYearRevenue < 0 || lastYearRevenue > 1_000_000_000_000 {
+		return 0, &RangeError{"HomelessDomesticViolenceTax", "lastYearRevenue", lastYearRevenue, 0, 1_000_000_000_000}
+	}
+	if place < 0 || place > 3 {
+		return 0, &RangeError{"HomelessDomesticViolenceTax", "place", place, 0, 3}
+	}
+	return homelessDomesticViolenceTax(sales, lastYearRevenue, place), nil
+}
+
+func homelessDomesticViolenceTax(sales, lastYearRevenue, place int64) int64 {
+	if place == 0 {
+		if lastYearRevenue <= mdcHomelessTaxRevenueLimit {
+			return 0
+		}
+		return halfUp(sales*mdcHomelessTaxRate, rateScale)
+	}
+	return 0
+}
+
+// HomelessTaxNewBusinessMustContinue computes the start-up test for the 1% tax: 1 if a new
+// establishment must keep collecting after its first 45 days, 0 if it may stop because its projected
+// yearly revenue (45-day revenue / 45 x 365) is $400,000 or less.
+//
+// Law: s. 212.0306(2)(a)3., Fla. Stat. (2026)
+func HomelessTaxNewBusinessMustContinue(first45Days int64) (int64, error) {
+	if first45Days < 0 || first45Days > 1_000_000_000_000 {
+		return 0, &RangeError{"HomelessTaxNewBusinessMustContinue", "first45Days", first45Days, 0, 1_000_000_000_000}
+	}
+	return homelessTaxNewBusinessMustContinue(first45Days), nil
+}
+
+func homelessTaxNewBusinessMustContinue(first45Days int64) int64 {
+	if first45Days*mdcHomelessTaxYearDays <= mdcHomelessTaxRevenueLimit*mdcHomelessTaxStartDays {
+		return 0
+	}
+	return 1
+}
+
+// HotelFoodBeverageTax computes the county's 2% tax on food and drink sold in a hotel or motel, with
+// no revenue threshold. Not due in a resort-tax city.
+//
+// Law: s. 212.0306(1)(a), (2)(d), Fla. Stat. (2026)
+func HotelFoodBeverageTax(sales, place int64) (int64, error) {
+	if sales < 0 || sales > 1_000_000_000_000 {
+		return 0, &RangeError{"HotelFoodBeverageTax", "sales", sales, 0, 1_000_000_000_000}
+	}
+	if place < 0 || place > 3 {
+		return 0, &RangeError{"HotelFoodBeverageTax", "place", place, 0, 3}
+	}
+	return hotelFoodBeverageTax(sales, place), nil
+}
+
+func hotelFoodBeverageTax(sales, place int64) int64 {
+	if place == 0 {
+		return halfUp(sales*mdcHotelFoodRate, rateScale)
+	}
+	return 0
+}
+
+// CountyTouristTaxDealerCredit computes the amount a dealer may keep for filing the county tourist tax
+// return on time: 3% of the first $1,000 of tax and 1% of the rest. LOW CONFIDENCE: this is the code
+// text printed in a 2024 ordinance; a county page that could not be opened is reported to apply the
+// state rule instead (2.5% of the first $1,200). Confirm before relying on it.
+//
+// Law: Miami-Dade County Code s. 29-51.4, as shown in the FY 2024-25 budget ordinance, item H
+func CountyTouristTaxDealerCredit(taxDue int64) (int64, error) {
+	if taxDue < 0 || taxDue > 1_000_000_000_000 {
+		return 0, &RangeError{"CountyTouristTaxDealerCredit", "taxDue", taxDue, 0, 1_000_000_000_000}
+	}
+	return countyTouristTaxDealerCredit(taxDue), nil
+}
+
+func countyTouristTaxDealerCredit(taxDue int64) int64 {
+	return halfUp(min(taxDue, mdcDealerCreditLimit)*(mdcDealerCreditFirstPercent*(rateScale/100))+max(0, taxDue-mdcDealerCreditLimit)*mdcDealerCreditSecondRate, rateScale)
+}
+
+// SurfsideResortTaxCredit computes the part of the resort tax a Surfside operator may keep for filing
+// on time: 2% of the tax, at most $50 a month for each business. Nothing if the payment is late.
+//
+// Law: Surfside Town Code s. 70-115
+func SurfsideResortTaxCredit(taxDue int64) (int64, error) {
+	if taxDue < 0 || taxDue > 1_000_000_000_000 {
+		return 0, &RangeError{"SurfsideResortTaxCredit", "taxDue", taxDue, 0, 1_000_000_000_000}
+	}
+	return surfsideResortTaxCredit(taxDue), nil
+}
+
+func surfsideResortTaxCredit(taxDue int64) int64 {
+	return min(halfUp(taxDue*mdcSurfsideCreditRate, rateScale), mdcSurfsideCreditCap)
+}
+
+// BalHarbourResortTaxCommission computes the 2% of resort tax a Bal Harbour operator may keep for
+// paying by the 20th, with no maximum. Nothing if the payment is late.
+//
+// Law: Bal Harbour Village resort tax packet (2023), item 5
+func BalHarbourResortTaxCommission(taxDue int64) (int64, error) {
+	if taxDue < 0 || taxDue > 1_000_000_000_000 {
+		return 0, &RangeError{"BalHarbourResortTaxCommission", "taxDue", taxDue, 0, 1_000_000_000_000}
+	}
+	return balHarbourResortTaxCommission(taxDue), nil
+}
+
+func balHarbourResortTaxCommission(taxDue int64) int64 {
+	return halfUp(taxDue*mdcBalHarbourCommissionRate, rateScale)
+}
+
+// SurfsideResortTaxLatePenalty computes the Surfside penalty for paying resort tax late: 10% of the
+// tax, and a second 10% of the tax if it is still unpaid after the 30th day following the date it
+// became delinquent. Each penalty is rounded to the cent. Interest is separate.
+//
+// Law: Surfside Town Code s. 70-117(a), (b)
+func SurfsideResortTaxLatePenalty(tax, lateness int64) (int64, error) {
+	if tax < 0 || tax > 1_000_000_000_000 {
+		return 0, &RangeError{"SurfsideResortTaxLatePenalty", "tax", tax, 0, 1_000_000_000_000}
+	}
+	if lateness < 0 || lateness > 2 {
+		return 0, &RangeError{"SurfsideResortTaxLatePenalty", "lateness", lateness, 0, 2}
+	}
+	return surfsideResortTaxLatePenalty(tax, lateness), nil
+}
+
+func surfsideResortTaxLatePenalty(tax, lateness int64) int64 {
+	if lateness == 0 {
+		return 0
+	}
+	if lateness == 1 {
+		return halfUp(tax*mdcSurfsideLateFirst, rateScale)
+	}
+	return halfUp(tax*mdcSurfsideLateFirst, rateScale) + halfUp(tax*mdcSurfsideLateSecond, rateScale)
+}
+
+// BalHarbourResortTaxLatePenalty computes the Bal Harbour penalty for paying resort tax late: 10% of
+// the tax, and a second 10% of the tax if it is still unpaid after the 30th day following the date it
+// became delinquent. Each penalty is rounded to the cent. Interest is separate.
+//
+// Law: Bal Harbour Village Code s. 18-38; resort tax packet (2023), item 7
+func BalHarbourResortTaxLatePenalty(tax, lateness int64) (int64, error) {
+	if tax < 0 || tax > 1_000_000_000_000 {
+		return 0, &RangeError{"BalHarbourResortTaxLatePenalty", "tax", tax, 0, 1_000_000_000_000}
+	}
+	if lateness < 0 || lateness > 2 {
+		return 0, &RangeError{"BalHarbourResortTaxLatePenalty", "lateness", lateness, 0, 2}
+	}
+	return balHarbourResortTaxLatePenalty(tax, lateness), nil
+}
+
+func balHarbourResortTaxLatePenalty(tax, lateness int64) int64 {
+	if lateness == 0 {
+		return 0
+	}
+	if lateness == 1 {
+		return halfUp(tax*mdcBalHarbourLateFirst, rateScale)
+	}
+	return halfUp(tax*mdcBalHarbourLateFirst, rateScale) + halfUp(tax*mdcBalHarbourLateSecond, rateScale)
+}
+
+// SurfsideResortTaxInterest computes Surfside interest on late resort tax: 1% of the tax, without
+// penalties, for each month or part of a month since it became delinquent. Rounded once.
+//
+// Law: Surfside Town Code s. 70-117(d)
+func SurfsideResortTaxInterest(tax, months int64) (int64, error) {
+	if tax < 0 || tax > 1_000_000_000_000 {
+		return 0, &RangeError{"SurfsideResortTaxInterest", "tax", tax, 0, 1_000_000_000_000}
+	}
+	if months < 0 || months > 600 {
+		return 0, &RangeError{"SurfsideResortTaxInterest", "months", months, 0, 600}
+	}
+	return surfsideResortTaxInterest(tax, months), nil
+}
+
+func surfsideResortTaxInterest(tax, months int64) int64 {
+	return halfUp(tax*(months*mdcSurfsideInterestRate), rateScale)
+}
+
+// BalHarbourResortTaxInterest computes Bal Harbour interest on late resort tax: 1% of the tax, without
+// penalties, for each month or part of a month since it became delinquent. Rounded once.
+//
+// Law: Bal Harbour Village resort tax packet (2023), item 7(d)
+func BalHarbourResortTaxInterest(tax, months int64) (int64, error) {
+	if tax < 0 || tax > 1_000_000_000_000 {
+		return 0, &RangeError{"BalHarbourResortTaxInterest", "tax", tax, 0, 1_000_000_000_000}
+	}
+	if months < 0 || months > 600 {
+		return 0, &RangeError{"BalHarbourResortTaxInterest", "months", months, 0, 600}
+	}
+	return balHarbourResortTaxInterest(tax, months), nil
+}
+
+func balHarbourResortTaxInterest(tax, months int64) int64 {
+	return halfUp(tax*(months*mdcBalHarbourInterestRate), rateScale)
+}
+
+// SurfsideResortTaxFraudPenalty computes the extra 25% of the tax charged in Surfside when nonpayment
+// is due to fraud, on top of the late penalties.
+//
+// Law: Surfside Town Code s. 70-117(c)
+func SurfsideResortTaxFraudPenalty(tax int64) (int64, error) {
+	if tax < 0 || tax > 1_000_000_000_000 {
+		return 0, &RangeError{"SurfsideResortTaxFraudPenalty", "tax", tax, 0, 1_000_000_000_000}
+	}
+	return surfsideResortTaxFraudPenalty(tax), nil
+}
+
+func surfsideResortTaxFraudPenalty(tax int64) int64 {
+	return halfUp(tax*mdcSurfsideFraudRate, rateScale)
+}
+
+// BalHarbourResortTaxFraudPenalty computes the extra 25% of the tax charged in Bal Harbour when
+// nonpayment is due to fraud, on top of the late penalties.
+//
+// Law: Bal Harbour Village resort tax packet (2023), item 7(c)
+func BalHarbourResortTaxFraudPenalty(tax int64) (int64, error) {
+	if tax < 0 || tax > 1_000_000_000_000 {
+		return 0, &RangeError{"BalHarbourResortTaxFraudPenalty", "tax", tax, 0, 1_000_000_000_000}
+	}
+	return balHarbourResortTaxFraudPenalty(tax), nil
+}
+
+func balHarbourResortTaxFraudPenalty(tax int64) int64 {
+	return halfUp(tax*mdcBalHarbourFraudRate, rateScale)
+}
+
+// MiamiDadeDeedStateTax computes the state documentary stamp tax on a deed to Miami-Dade property: 60
+// cents for each $100 of consideration or fraction of it (70 cents in every other county).
+//
+// Law: s. 201.02, Fla. Stat. (2026); Rule 12B-4.012, Fla. Admin. Code
+func MiamiDadeDeedStateTax(consideration int64) (int64, error) {
+	if consideration < 0 || consideration > 1_000_000_000_000 {
+		return 0, &RangeError{"MiamiDadeDeedStateTax", "consideration", consideration, 0, 1_000_000_000_000}
+	}
+	return miamiDadeDeedStateTax(consideration), nil
+}
+
+func miamiDadeDeedStateTax(consideration int64) int64 {
+	return ceilDiv(consideration, hundredDollars) * mdcDeedStateRate
+}
+
+// MiamiDadeDeedSurtax computes the county surtax on a deed to Miami-Dade property: 45 cents for each
+// $100 of consideration or fraction of it. Not due if the deed transfers only a single-family
+// residence. The surtax law is repealed from October 1, 2031.
+//
+// Law: ss. 125.0167(1), 201.031(1), Fla. Stat. (2026)
+func MiamiDadeDeedSurtax(consideration int64) (int64, error) {
+	if consideration < 0 || consideration > 1_000_000_000_000 {
+		return 0, &RangeError{"MiamiDadeDeedSurtax", "consideration", consideration, 0, 1_000_000_000_000}
+	}
+	return miamiDadeDeedSurtax(consideration), nil
+}
+
+func miamiDadeDeedSurtax(consideration int64) int64 {
+	return ceilDiv(consideration, hundredDollars) * mdcDeedSurtaxRate
+}
+
+// MiamiDadeDeedTax computes state stamp tax plus county surtax on a deed to Miami-Dade property: $1.05
+// for each $100 or fraction, or 60 cents if the deed transfers only a single-family residence (house,
+// condominium or co-op unit).
+//
+// Law: ss. 125.0167(1), 201.02, 201.031(1), Fla. Stat. (2026); Rule 12B-4.012, Fla. Admin. Code
+func MiamiDadeDeedTax(consideration, onlyHome int64) (int64, error) {
+	if consideration < 0 || consideration > 1_000_000_000_000 {
+		return 0, &RangeError{"MiamiDadeDeedTax", "consideration", consideration, 0, 1_000_000_000_000}
+	}
+	if onlyHome < 0 || onlyHome > 1 {
+		return 0, &RangeError{"MiamiDadeDeedTax", "onlyHome", onlyHome, 0, 1}
+	}
+	return miamiDadeDeedTax(consideration, onlyHome), nil
+}
+
+func miamiDadeDeedTax(consideration, onlyHome int64) int64 {
+	if onlyHome == 1 {
+		return miamiDadeDeedStateTax(consideration)
+	}
+	return miamiDadeDeedStateTax(consideration) + miamiDadeDeedSurtax(consideration)
+}
+
+// MiamiDadeLocalFuelTax computes the county's local option taxes inside the pump price: 10 cents a
+// gallon on gasoline (1 + 6 + 3) and 7 cents on undyed diesel (1 + 6). The county budget prints 5
+// cents for the last gasoline part; that is the legal maximum, and 3 cents is levied.
+//
+// Law: ss. 206.41, 206.87, 336.021, 336.025, Fla. Stat. (2026); Dept. of Revenue, 2026 Fuel Tax Rates
+func MiamiDadeLocalFuelTax(gallons, fuel int64) (int64, error) {
+	if gallons < 0 || gallons > 1_000_000_000_000 {
+		return 0, &RangeError{"MiamiDadeLocalFuelTax", "gallons", gallons, 0, 1_000_000_000_000}
+	}
+	if fuel < 0 || fuel > 1 {
+		return 0, &RangeError{"MiamiDadeLocalFuelTax", "fuel", fuel, 0, 1}
+	}
+	return miamiDadeLocalFuelTax(gallons, fuel), nil
+}
+
+func miamiDadeLocalFuelTax(gallons, fuel int64) int64 {
+	var unitRate int64
+	if fuel == 0 {
+		unitRate = mdcGasNinthCent + mdcGasLocalOption + mdcGasAdditionalOption
+	} else {
+		unitRate = mdcDieselNinthCent + mdcDieselLocalOption
+	}
+	return halfUp(gallons*unitRate, microsPerCentHundredths)
+}
+
+// MiamiDadeUtilityTaxElectricity computes the public service tax on electricity at the rate the
+// municipality, or the county for the unincorporated area, reported to the state. Cutler Bay is not in
+// the database.
+//
+// Law: s. 166.231(1), Fla. Stat. (2026); Dept. of Revenue, Municipal Public Service Tax Database
+// (November 24, 2026)
+func MiamiDadeUtilityTaxElectricity(charges, place int64) (int64, error) {
+	if charges < 0 || charges > 1_000_000_000_000 {
+		return 0, &RangeError{"MiamiDadeUtilityTaxElectricity", "charges", charges, 0, 1_000_000_000_000}
+	}
+	if place < 0 || place > 33 {
+		return 0, &RangeError{"MiamiDadeUtilityTaxElectricity", "place", place, 0, 33}
+	}
+	return miamiDadeUtilityTaxElectricity(charges, place), nil
+}
+
+func miamiDadeUtilityTaxElectricity(charges, place int64) int64 {
+	var unitRate int64
+	if place == 0 {
+		unitRate = mdcElectricUnincorporated
+	} else {
+		if place == 1 {
+			unitRate = mdcElectricAventura
+		} else {
+			if place == 2 {
+				unitRate = mdcElectricBalHarbour
+			} else {
+				if place == 3 {
+					unitRate = mdcElectricBayHarborIslands
+				} else {
+					if place == 4 {
+						unitRate = mdcElectricBiscaynePark
+					} else {
+						if place == 5 {
+							unitRate = mdcElectricCoralGables
+						} else {
+							if place == 6 {
+								unitRate = mdcElectricDoral
+							} else {
+								if place == 7 {
+									unitRate = mdcElectricElPortal
+								} else {
+									if place == 8 {
+										unitRate = mdcElectricFloridaCity
+									} else {
+										if place == 9 {
+											unitRate = mdcElectricGoldenBeach
+										} else {
+											if place == 10 {
+												unitRate = mdcElectricHialeah
+											} else {
+												if place == 11 {
+													unitRate = mdcElectricHialeahGardens
+												} else {
+													if place == 12 {
+														unitRate = mdcElectricHomestead
+													} else {
+														if place == 13 {
+															unitRate = mdcElectricIndianCreek
+														} else {
+															if place == 14 {
+																unitRate = mdcElectricKeyBiscayne
+															} else {
+																if place == 15 {
+																	unitRate = mdcElectricMedley
+																} else {
+																	if place == 16 {
+																		unitRate = mdcElectricMiami
+																	} else {
+																		if place == 17 {
+																			unitRate = mdcElectricMiamiBeach
+																		} else {
+																			if place == 18 {
+																				unitRate = mdcElectricMiamiGardens
+																			} else {
+																				if place == 19 {
+																					unitRate = mdcElectricMiamiLakes
+																				} else {
+																					if place == 20 {
+																						unitRate = mdcElectricMiamiShores
+																					} else {
+																						if place == 21 {
+																							unitRate = mdcElectricMiamiSprings
+																						} else {
+																							if place == 22 {
+																								unitRate = mdcElectricNorthBayVillage
+																							} else {
+																								if place == 23 {
+																									unitRate = mdcElectricNorthMiami
+																								} else {
+																									if place == 24 {
+																										unitRate = mdcElectricNorthMiamiBeach
+																									} else {
+																										if place == 25 {
+																											unitRate = mdcElectricOpaLocka
+																										} else {
+																											if place == 26 {
+																												unitRate = mdcElectricPalmettoBay
+																											} else {
+																												if place == 27 {
+																													unitRate = mdcElectricPinecrest
+																												} else {
+																													if place == 28 {
+																														unitRate = mdcElectricSouthMiami
+																													} else {
+																														if place == 29 {
+																															unitRate = mdcElectricSunnyIslesBeach
+																														} else {
+																															if place == 30 {
+																																unitRate = mdcElectricSurfside
+																															} else {
+																																if place == 31 {
+																																	unitRate = mdcElectricSweetwater
+																																} else {
+																																	if place == 32 {
+																																		unitRate = mdcElectricVirginiaGardens
+																																	} else {
+																																		unitRate = mdcElectricWestMiami
+																																	}
+																																}
+																															}
+																														}
+																													}
+																												}
+																											}
+																										}
+																									}
+																								}
+																							}
+																						}
+																					}
+																				}
+																			}
+																		}
+																	}
+																}
+															}
+														}
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	return halfUp(charges*unitRate, rateScale)
+}
+
+// MiamiDadeUtilityTaxWater computes the public service tax on water service at the rate the
+// municipality, or the county for the unincorporated area, reported to the state. Cutler Bay, Indian
+// Creek, Medley, North Bay Village, Surfside and West Miami have no usable entry and are left out.
+//
+// Law: s. 166.231(1), Fla. Stat. (2026); Dept. of Revenue, Municipal Public Service Tax Database
+// (November 24, 2026)
+func MiamiDadeUtilityTaxWater(charges, place int64) (int64, error) {
+	if charges < 0 || charges > 1_000_000_000_000 {
+		return 0, &RangeError{"MiamiDadeUtilityTaxWater", "charges", charges, 0, 1_000_000_000_000}
+	}
+	if place < 0 || place > 28 {
+		return 0, &RangeError{"MiamiDadeUtilityTaxWater", "place", place, 0, 28}
+	}
+	return miamiDadeUtilityTaxWater(charges, place), nil
+}
+
+func miamiDadeUtilityTaxWater(charges, place int64) int64 {
+	var unitRate int64
+	if place == 0 {
+		unitRate = mdcWaterUnincorporated
+	} else {
+		if place == 1 {
+			unitRate = mdcWaterAventura
+		} else {
+			if place == 2 {
+				unitRate = mdcWaterBalHarbour
+			} else {
+				if place == 3 {
+					unitRate = mdcWaterBayHarborIslands
+				} else {
+					if place == 4 {
+						unitRate = mdcWaterBiscaynePark
+					} else {
+						if place == 5 {
+							unitRate = mdcWaterCoralGables
+						} else {
+							if place == 6 {
+								unitRate = mdcWaterDoral
+							} else {
+								if place == 7 {
+									unitRate = mdcWaterElPortal
+								} else {
+									if place == 8 {
+										unitRate = mdcWaterFloridaCity
+									} else {
+										if place == 9 {
+											unitRate = mdcWaterGoldenBeach
+										} else {
+											if place == 10 {
+												unitRate = mdcWaterHialeah
+											} else {
+												if place == 11 {
+													unitRate = mdcWaterHialeahGardens
+												} else {
+													if place == 12 {
+														unitRate = mdcWaterHomestead
+													} else {
+														if place == 13 {
+															unitRate = mdcWaterKeyBiscayne
+														} else {
+															if place == 14 {
+																unitRate = mdcWaterMiami
+															} else {
+																if place == 15 {
+																	unitRate = mdcWaterMiamiBeach
+																} else {
+																	if place == 16 {
+																		unitRate = mdcWaterMiamiGardens
+																	} else {
+																		if place == 17 {
+																			unitRate = mdcWaterMiamiLakes
+																		} else {
+																			if place == 18 {
+																				unitRate = mdcWaterMiamiShores
+																			} else {
+																				if place == 19 {
+																					unitRate = mdcWaterMiamiSprings
+																				} else {
+																					if place == 20 {
+																						unitRate = mdcWaterNorthMiami
+																					} else {
+																						if place == 21 {
+																							unitRate = mdcWaterNorthMiamiBeach
+																						} else {
+																							if place == 22 {
+																								unitRate = mdcWaterOpaLocka
+																							} else {
+																								if place == 23 {
+																									unitRate = mdcWaterPalmettoBay
+																								} else {
+																									if place == 24 {
+																										unitRate = mdcWaterPinecrest
+																									} else {
+																										if place == 25 {
+																											unitRate = mdcWaterSouthMiami
+																										} else {
+																											if place == 26 {
+																												unitRate = mdcWaterSunnyIslesBeach
+																											} else {
+																												if place == 27 {
+																													unitRate = mdcWaterSweetwater
+																												} else {
+																													unitRate = mdcWaterVirginiaGardens
+																												}
+																											}
+																										}
+																									}
+																								}
+																							}
+																						}
+																					}
+																				}
+																			}
+																		}
+																	}
+																}
+															}
+														}
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	return halfUp(charges*unitRate, rateScale)
+}
+
+// MiamiDadeUtilityTaxNaturalGas computes the public service tax on metered natural gas at the rate the
+// municipality, or the county for the unincorporated area, reported to the state. Cutler Bay is not in
+// the database.
+//
+// Law: s. 166.231(1), Fla. Stat. (2026); Dept. of Revenue, Municipal Public Service Tax Database
+// (November 24, 2026)
+func MiamiDadeUtilityTaxNaturalGas(charges, place int64) (int64, error) {
+	if charges < 0 || charges > 1_000_000_000_000 {
+		return 0, &RangeError{"MiamiDadeUtilityTaxNaturalGas", "charges", charges, 0, 1_000_000_000_000}
+	}
+	if place < 0 || place > 33 {
+		return 0, &RangeError{"MiamiDadeUtilityTaxNaturalGas", "place", place, 0, 33}
+	}
+	return miamiDadeUtilityTaxNaturalGas(charges, place), nil
+}
+
+func miamiDadeUtilityTaxNaturalGas(charges, place int64) int64 {
+	var unitRate int64
+	if place == 0 {
+		unitRate = mdcNaturalGasUnincorporated
+	} else {
+		if place == 1 {
+			unitRate = mdcNaturalGasAventura
+		} else {
+			if place == 2 {
+				unitRate = mdcNaturalGasBalHarbour
+			} else {
+				if place == 3 {
+					unitRate = mdcNaturalGasBayHarborIslands
+				} else {
+					if place == 4 {
+						unitRate = mdcNaturalGasBiscaynePark
+					} else {
+						if place == 5 {
+							unitRate = mdcNaturalGasCoralGables
+						} else {
+							if place == 6 {
+								unitRate = mdcNaturalGasDoral
+							} else {
+								if place == 7 {
+									unitRate = mdcNaturalGasElPortal
+								} else {
+									if place == 8 {
+										unitRate = mdcNaturalGasFloridaCity
+									} else {
+										if place == 9 {
+											unitRate = mdcNaturalGasGoldenBeach
+										} else {
+											if place == 10 {
+												unitRate = mdcNaturalGasHialeah
+											} else {
+												if place == 11 {
+													unitRate = mdcNaturalGasHialeahGardens
+												} else {
+													if place == 12 {
+														unitRate = mdcNaturalGasHomestead
+													} else {
+														if place == 13 {
+															unitRate = mdcNaturalGasIndianCreek
+														} else {
+															if place == 14 {
+																unitRate = mdcNaturalGasKeyBiscayne
+															} else {
+																if place == 15 {
+																	unitRate = mdcNaturalGasMedley
+																} else {
+																	if place == 16 {
+																		unitRate = mdcNaturalGasMiami
+																	} else {
+																		if place == 17 {
+																			unitRate = mdcNaturalGasMiamiBeach
+																		} else {
+																			if place == 18 {
+																				unitRate = mdcNaturalGasMiamiGardens
+																			} else {
+																				if place == 19 {
+																					unitRate = mdcNaturalGasMiamiLakes
+																				} else {
+																					if place == 20 {
+																						unitRate = mdcNaturalGasMiamiShores
+																					} else {
+																						if place == 21 {
+																							unitRate = mdcNaturalGasMiamiSprings
+																						} else {
+																							if place == 22 {
+																								unitRate = mdcNaturalGasNorthBayVillage
+																							} else {
+																								if place == 23 {
+																									unitRate = mdcNaturalGasNorthMiami
+																								} else {
+																									if place == 24 {
+																										unitRate = mdcNaturalGasNorthMiamiBeach
+																									} else {
+																										if place == 25 {
+																											unitRate = mdcNaturalGasOpaLocka
+																										} else {
+																											if place == 26 {
+																												unitRate = mdcNaturalGasPalmettoBay
+																											} else {
+																												if place == 27 {
+																													unitRate = mdcNaturalGasPinecrest
+																												} else {
+																													if place == 28 {
+																														unitRate = mdcNaturalGasSouthMiami
+																													} else {
+																														if place == 29 {
+																															unitRate = mdcNaturalGasSunnyIslesBeach
+																														} else {
+																															if place == 30 {
+																																unitRate = mdcNaturalGasSurfside
+																															} else {
+																																if place == 31 {
+																																	unitRate = mdcNaturalGasSweetwater
+																																} else {
+																																	if place == 32 {
+																																		unitRate = mdcNaturalGasVirginiaGardens
+																																	} else {
+																																		unitRate = mdcNaturalGasWestMiami
+																																	}
+																																}
+																															}
+																														}
+																													}
+																												}
+																											}
+																										}
+																									}
+																								}
+																							}
+																						}
+																					}
+																				}
+																			}
+																		}
+																	}
+																}
+															}
+														}
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	return halfUp(charges*unitRate, rateScale)
+}
+
+// MiamiDadeUtilityTaxPropane computes the public service tax on liquefied petroleum gas at the rate
+// the municipality, or the county for the unincorporated area, reported to the state. Cutler Bay and
+// the City of Miami have no usable entry and are left out.
+//
+// Law: s. 166.231(1), Fla. Stat. (2026); Dept. of Revenue, Municipal Public Service Tax Database
+// (November 24, 2026)
+func MiamiDadeUtilityTaxPropane(charges, place int64) (int64, error) {
+	if charges < 0 || charges > 1_000_000_000_000 {
+		return 0, &RangeError{"MiamiDadeUtilityTaxPropane", "charges", charges, 0, 1_000_000_000_000}
+	}
+	if place < 0 || place > 32 {
+		return 0, &RangeError{"MiamiDadeUtilityTaxPropane", "place", place, 0, 32}
+	}
+	return miamiDadeUtilityTaxPropane(charges, place), nil
+}
+
+func miamiDadeUtilityTaxPropane(charges, place int64) int64 {
+	var unitRate int64
+	if place == 0 {
+		unitRate = mdcLpGasUnincorporated
+	} else {
+		if place == 1 {
+			unitRate = mdcLpGasAventura
+		} else {
+			if place == 2 {
+				unitRate = mdcLpGasBalHarbour
+			} else {
+				if place == 3 {
+					unitRate = mdcLpGasBayHarborIslands
+				} else {
+					if place == 4 {
+						unitRate = mdcLpGasBiscaynePark
+					} else {
+						if place == 5 {
+							unitRate = mdcLpGasCoralGables
+						} else {
+							if place == 6 {
+								unitRate = mdcLpGasDoral
+							} else {
+								if place == 7 {
+									unitRate = mdcLpGasElPortal
+								} else {
+									if place == 8 {
+										unitRate = mdcLpGasFloridaCity
+									} else {
+										if place == 9 {
+											unitRate = mdcLpGasGoldenBeach
+										} else {
+											if place == 10 {
+												unitRate = mdcLpGasHialeah
+											} else {
+												if place == 11 {
+													unitRate = mdcLpGasHialeahGardens
+												} else {
+													if place == 12 {
+														unitRate = mdcLpGasHomestead
+													} else {
+														if place == 13 {
+															unitRate = mdcLpGasIndianCreek
+														} else {
+															if place == 14 {
+																unitRate = mdcLpGasKeyBiscayne
+															} else {
+																if place == 15 {
+																	unitRate = mdcLpGasMedley
+																} else {
+																	if place == 16 {
+																		unitRate = mdcLpGasMiamiBeach
+																	} else {
+																		if place == 17 {
+																			unitRate = mdcLpGasMiamiGardens
+																		} else {
+																			if place == 18 {
+																				unitRate = mdcLpGasMiamiLakes
+																			} else {
+																				if place == 19 {
+																					unitRate = mdcLpGasMiamiShores
+																				} else {
+																					if place == 20 {
+																						unitRate = mdcLpGasMiamiSprings
+																					} else {
+																						if place == 21 {
+																							unitRate = mdcLpGasNorthBayVillage
+																						} else {
+																							if place == 22 {
+																								unitRate = mdcLpGasNorthMiami
+																							} else {
+																								if place == 23 {
+																									unitRate = mdcLpGasNorthMiamiBeach
+																								} else {
+																									if place == 24 {
+																										unitRate = mdcLpGasOpaLocka
+																									} else {
+																										if place == 25 {
+																											unitRate = mdcLpGasPalmettoBay
+																										} else {
+																											if place == 26 {
+																												unitRate = mdcLpGasPinecrest
+																											} else {
+																												if place == 27 {
+																													unitRate = mdcLpGasSouthMiami
+																												} else {
+																													if place == 28 {
+																														unitRate = mdcLpGasSunnyIslesBeach
+																													} else {
+																														if place == 29 {
+																															unitRate = mdcLpGasSurfside
+																														} else {
+																															if place == 30 {
+																																unitRate = mdcLpGasSweetwater
+																															} else {
+																																if place == 31 {
+																																	unitRate = mdcLpGasVirginiaGardens
+																																} else {
+																																	unitRate = mdcLpGasWestMiami
+																																}
+																															}
+																														}
+																													}
+																												}
+																											}
+																										}
+																									}
+																								}
+																							}
+																						}
+																					}
+																				}
+																			}
+																		}
+																	}
+																}
+															}
+														}
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	return halfUp(charges*unitRate, rateScale)
+}
+
+// MiamiDadeUtilityTaxManufacturedGas computes the public service tax on manufactured gas at the rate
+// the municipality, or the county for the unincorporated area, reported to the state. Cutler Bay,
+// Medley and North Bay Village have no usable entry and are left out.
+//
+// Law: s. 166.231(1), Fla. Stat. (2026); Dept. of Revenue, Municipal Public Service Tax Database
+// (November 24, 2026)
+func MiamiDadeUtilityTaxManufacturedGas(charges, place int64) (int64, error) {
+	if charges < 0 || charges > 1_000_000_000_000 {
+		return 0, &RangeError{"MiamiDadeUtilityTaxManufacturedGas", "charges", charges, 0, 1_000_000_000_000}
+	}
+	if place < 0 || place > 31 {
+		return 0, &RangeError{"MiamiDadeUtilityTaxManufacturedGas", "place", place, 0, 31}
+	}
+	return miamiDadeUtilityTaxManufacturedGas(charges, place), nil
+}
+
+func miamiDadeUtilityTaxManufacturedGas(charges, place int64) int64 {
+	var unitRate int64
+	if place == 0 {
+		unitRate = mdcMadeGasUnincorporated
+	} else {
+		if place == 1 {
+			unitRate = mdcMadeGasAventura
+		} else {
+			if place == 2 {
+				unitRate = mdcMadeGasBalHarbour
+			} else {
+				if place == 3 {
+					unitRate = mdcMadeGasBayHarborIslands
+				} else {
+					if place == 4 {
+						unitRate = mdcMadeGasBiscaynePark
+					} else {
+						if place == 5 {
+							unitRate = mdcMadeGasCoralGables
+						} else {
+							if place == 6 {
+								unitRate = mdcMadeGasDoral
+							} else {
+								if place == 7 {
+									unitRate = mdcMadeGasElPortal
+								} else {
+									if place == 8 {
+										unitRate = mdcMadeGasFloridaCity
+									} else {
+										if place == 9 {
+											unitRate = mdcMadeGasGoldenBeach
+										} else {
+											if place == 10 {
+												unitRate = mdcMadeGasHialeah
+											} else {
+												if place == 11 {
+													unitRate = mdcMadeGasHialeahGardens
+												} else {
+													if place == 12 {
+														unitRate = mdcMadeGasHomestead
+													} else {
+														if place == 13 {
+															unitRate = mdcMadeGasIndianCreek
+														} else {
+															if place == 14 {
+																unitRate = mdcMadeGasKeyBiscayne
+															} else {
+																if place == 15 {
+																	unitRate = mdcMadeGasMiami
+																} else {
+																	if place == 16 {
+																		unitRate = mdcMadeGasMiamiBeach
+																	} else {
+																		if place == 17 {
+																			unitRate = mdcMadeGasMiamiGardens
+																		} else {
+																			if place == 18 {
+																				unitRate = mdcMadeGasMiamiLakes
+																			} else {
+																				if place == 19 {
+																					unitRate = mdcMadeGasMiamiShores
+																				} else {
+																					if place == 20 {
+																						unitRate = mdcMadeGasMiamiSprings
+																					} else {
+																						if place == 21 {
+																							unitRate = mdcMadeGasNorthMiami
+																						} else {
+																							if place == 22 {
+																								unitRate = mdcMadeGasNorthMiamiBeach
+																							} else {
+																								if place == 23 {
+																									unitRate = mdcMadeGasOpaLocka
+																								} else {
+																									if place == 24 {
+																										unitRate = mdcMadeGasPalmettoBay
+																									} else {
+																										if place == 25 {
+																											unitRate = mdcMadeGasPinecrest
+																										} else {
+																											if place == 26 {
+																												unitRate = mdcMadeGasSouthMiami
+																											} else {
+																												if place == 27 {
+																													unitRate = mdcMadeGasSunnyIslesBeach
+																												} else {
+																													if place == 28 {
+																														unitRate = mdcMadeGasSurfside
+																													} else {
+																														if place == 29 {
+																															unitRate = mdcMadeGasSweetwater
+																														} else {
+																															if place == 30 {
+																																unitRate = mdcMadeGasVirginiaGardens
+																															} else {
+																																unitRate = mdcMadeGasWestMiami
+																															}
+																														}
+																													}
+																												}
+																											}
+																										}
+																									}
+																								}
+																							}
+																						}
+																					}
+																				}
+																			}
+																		}
+																	}
+																}
+															}
+														}
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	return halfUp(charges*unitRate, rateScale)
+}
+
+// MiamiDadeUtilityTaxFuelOil computes the public service tax on fuel oil or kerosene where the
+// reported rate is a percentage: that percentage of the price, but never more than 4 cents a gallon.
+// North Bay Village and South Miami have no entry and are left out.
+//
+// Law: s. 166.231(2), Fla. Stat. (2026); Dept. of Revenue, Municipal Public Service Tax Database
+// (November 24, 2026)
+func MiamiDadeUtilityTaxFuelOil(charges, gallons, place int64) (int64, error) {
+	if charges < 0 || charges > 1_000_000_000_000 {
+		return 0, &RangeError{"MiamiDadeUtilityTaxFuelOil", "charges", charges, 0, 1_000_000_000_000}
+	}
+	if gallons < 0 || gallons > 1_000_000_000_000 {
+		return 0, &RangeError{"MiamiDadeUtilityTaxFuelOil", "gallons", gallons, 0, 1_000_000_000_000}
+	}
+	if place < 0 || place > 25 {
+		return 0, &RangeError{"MiamiDadeUtilityTaxFuelOil", "place", place, 0, 25}
+	}
+	return miamiDadeUtilityTaxFuelOil(charges, gallons, place), nil
+}
+
+func miamiDadeUtilityTaxFuelOil(charges, gallons, place int64) int64 {
+	var unitRate int64
+	if place == 0 {
+		unitRate = mdcFuelOilUnincorporated
+	} else {
+		if place == 1 {
+			unitRate = mdcFuelOilAventura
+		} else {
+			if place == 2 {
+				unitRate = mdcFuelOilBalHarbour
+			} else {
+				if place == 3 {
+					unitRate = mdcFuelOilBayHarborIslands
+				} else {
+					if place == 4 {
+						unitRate = mdcFuelOilBiscaynePark
+					} else {
+						if place == 5 {
+							unitRate = mdcFuelOilCoralGables
+						} else {
+							if place == 6 {
+								unitRate = mdcFuelOilElPortal
+							} else {
+								if place == 7 {
+									unitRate = mdcFuelOilFloridaCity
+								} else {
+									if place == 8 {
+										unitRate = mdcFuelOilGoldenBeach
+									} else {
+										if place == 9 {
+											unitRate = mdcFuelOilHialeah
+										} else {
+											if place == 10 {
+												unitRate = mdcFuelOilHomestead
+											} else {
+												if place == 11 {
+													unitRate = mdcFuelOilIndianCreek
+												} else {
+													if place == 12 {
+														unitRate = mdcFuelOilKeyBiscayne
+													} else {
+														if place == 13 {
+															unitRate = mdcFuelOilMedley
+														} else {
+															if place == 14 {
+																unitRate = mdcFuelOilMiami
+															} else {
+																if place == 15 {
+																	unitRate = mdcFuelOilMiamiGardens
+																} else {
+																	if place == 16 {
+																		unitRate = mdcFuelOilMiamiShores
+																	} else {
+																		if place == 17 {
+																			unitRate = mdcFuelOilMiamiSprings
+																		} else {
+																			if place == 18 {
+																				unitRate = mdcFuelOilNorthMiami
+																			} else {
+																				if place == 19 {
+																					unitRate = mdcFuelOilNorthMiamiBeach
+																				} else {
+																					if place == 20 {
+																						unitRate = mdcFuelOilPalmettoBay
+																					} else {
+																						if place == 21 {
+																							unitRate = mdcFuelOilPinecrest
+																						} else {
+																							if place == 22 {
+																								unitRate = mdcFuelOilSunnyIslesBeach
+																							} else {
+																								if place == 23 {
+																									unitRate = mdcFuelOilSurfside
+																								} else {
+																									if place == 24 {
+																										unitRate = mdcFuelOilVirginiaGardens
+																									} else {
+																										unitRate = mdcFuelOilWestMiami
+																									}
+																								}
+																							}
+																						}
+																					}
+																				}
+																			}
+																		}
+																	}
+																}
+															}
+														}
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	return min(halfUp(charges*unitRate, rateScale), halfUp(gallons*mdcFuelOilCap, microsPerCentHundredths))
+}
+
+// MiamiDadeUtilityTaxFuelOilPerGallon computes the public service tax on fuel oil or kerosene in the
+// municipalities that reported 4 cents a gallon.
+//
+// Law: s. 166.231(2), Fla. Stat. (2026); Dept. of Revenue, Municipal Public Service Tax Database
+// (November 24, 2026)
+func MiamiDadeUtilityTaxFuelOilPerGallon(gallons, place int64) (int64, error) {
+	if gallons < 0 || gallons > 1_000_000_000_000 {
+		return 0, &RangeError{"MiamiDadeUtilityTaxFuelOilPerGallon", "gallons", gallons, 0, 1_000_000_000_000}
+	}
+	if place < 0 || place > 5 {
+		return 0, &RangeError{"MiamiDadeUtilityTaxFuelOilPerGallon", "place", place, 0, 5}
+	}
+	return miamiDadeUtilityTaxFuelOilPerGallon(gallons, place), nil
+}
+
+func miamiDadeUtilityTaxFuelOilPerGallon(gallons, place int64) int64 {
+	var unitRate int64
+	if place == 0 {
+		unitRate = mdcFuelOilDoral
+	} else {
+		if place == 1 {
+			unitRate = mdcFuelOilHialeahGardens
+		} else {
+			if place == 2 {
+				unitRate = mdcFuelOilMiamiBeach
+			} else {
+				if place == 3 {
+					unitRate = mdcFuelOilMiamiLakes
+				} else {
+					if place == 4 {
+						unitRate = mdcFuelOilOpaLocka
+					} else {
+						unitRate = mdcFuelOilSweetwater
+					}
+				}
+			}
+		}
+	}
+	return halfUp(gallons*unitRate, microsPerCentHundredths)
+}
+
+// MiamiDadeLocalCommunicationsTax computes the local part of the tax on telephone, cable and streaming
+// video service for a service address in the county: the municipality's rate plus the 0.5% that
+// replaces the sales surtax. It is rounded separately from the state communications tax.
+//
+// Law: ss. 202.16(3), 202.19, Fla. Stat. (2026); Dept. of Revenue, TIP 25A19-02
+func MiamiDadeLocalCommunicationsTax(sales, place int64) (int64, error) {
+	if sales < 0 || sales > 1_000_000_000_000 {
+		return 0, &RangeError{"MiamiDadeLocalCommunicationsTax", "sales", sales, 0, 1_000_000_000_000}
+	}
+	if place < 0 || place > 34 {
+		return 0, &RangeError{"MiamiDadeLocalCommunicationsTax", "place", place, 0, 34}
+	}
+	return miamiDadeLocalCommunicationsTax(sales, place), nil
+}
+
+func miamiDadeLocalCommunicationsTax(sales, place int64) int64 {
+	var unitRate int64
+	if place == 0 {
+		unitRate = mdcCommUnincorporatedMiamiDade + mdcCommSurtaxConversion
+	} else {
+		if place == 1 {
+			unitRate = mdcCommAventura + mdcCommSurtaxConversion
+		} else {
+			if place == 2 {
+				unitRate = mdcCommBalHarbour + mdcCommSurtaxConversion
+			} else {
+				if place == 3 {
+					unitRate = mdcCommBayHarborIslands + mdcCommSurtaxConversion
+				} else {
+					if place == 4 {
+						unitRate = mdcCommBiscaynePark + mdcCommSurtaxConversion
+					} else {
+						if place == 5 {
+							unitRate = mdcCommCoralGables + mdcCommSurtaxConversion
+						} else {
+							if place == 6 {
+								unitRate = mdcCommCutlerBay + mdcCommSurtaxConversion
+							} else {
+								if place == 7 {
+									unitRate = mdcCommDoral + mdcCommSurtaxConversion
+								} else {
+									if place == 8 {
+										unitRate = mdcCommElPortal + mdcCommSurtaxConversion
+									} else {
+										if place == 9 {
+											unitRate = mdcCommFloridaCity + mdcCommSurtaxConversion
+										} else {
+											if place == 10 {
+												unitRate = mdcCommGoldenBeach + mdcCommSurtaxConversion
+											} else {
+												if place == 11 {
+													unitRate = mdcCommHialeah + mdcCommSurtaxConversion
+												} else {
+													if place == 12 {
+														unitRate = mdcCommHialeahGardens + mdcCommSurtaxConversion
+													} else {
+														if place == 13 {
+															unitRate = mdcCommHomestead + mdcCommSurtaxConversion
+														} else {
+															if place == 14 {
+																unitRate = mdcCommIndianCreek + mdcCommSurtaxConversion
+															} else {
+																if place == 15 {
+																	unitRate = mdcCommKeyBiscayne + mdcCommSurtaxConversion
+																} else {
+																	if place == 16 {
+																		unitRate = mdcCommMedley + mdcCommSurtaxConversion
+																	} else {
+																		if place == 17 {
+																			unitRate = mdcCommMiami + mdcCommSurtaxConversion
+																		} else {
+																			if place == 18 {
+																				unitRate = mdcCommMiamiBeach + mdcCommSurtaxConversion
+																			} else {
+																				if place == 19 {
+																					unitRate = mdcCommMiamiGardens + mdcCommSurtaxConversion
+																				} else {
+																					if place == 20 {
+																						unitRate = mdcCommMiamiLakes + mdcCommSurtaxConversion
+																					} else {
+																						if place == 21 {
+																							unitRate = mdcCommMiamiShores + mdcCommSurtaxConversion
+																						} else {
+																							if place == 22 {
+																								unitRate = mdcCommMiamiSprings + mdcCommSurtaxConversion
+																							} else {
+																								if place == 23 {
+																									unitRate = mdcCommNorthBayVillage + mdcCommSurtaxConversion
+																								} else {
+																									if place == 24 {
+																										unitRate = mdcCommNorthMiami + mdcCommSurtaxConversion
+																									} else {
+																										if place == 25 {
+																											unitRate = mdcCommNorthMiamiBeach + mdcCommSurtaxConversion
+																										} else {
+																											if place == 26 {
+																												unitRate = mdcCommOpaLocka + mdcCommSurtaxConversion
+																											} else {
+																												if place == 27 {
+																													unitRate = mdcCommPalmettoBay + mdcCommSurtaxConversion
+																												} else {
+																													if place == 28 {
+																														unitRate = mdcCommPinecrest + mdcCommSurtaxConversion
+																													} else {
+																														if place == 29 {
+																															unitRate = mdcCommSouthMiami + mdcCommSurtaxConversion
+																														} else {
+																															if place == 30 {
+																																unitRate = mdcCommSunnyIslesBeach + mdcCommSurtaxConversion
+																															} else {
+																																if place == 31 {
+																																	unitRate = mdcCommSurfside + mdcCommSurtaxConversion
+																																} else {
+																																	if place == 32 {
+																																		unitRate = mdcCommSweetwater + mdcCommSurtaxConversion
+																																	} else {
+																																		if place == 33 {
+																																			unitRate = mdcCommVirginiaGardens + mdcCommSurtaxConversion
+																																		} else {
+																																			unitRate = mdcCommWestMiami + mdcCommSurtaxConversion
+																																		}
+																																	}
+																																}
+																															}
+																														}
+																													}
+																												}
+																											}
+																										}
+																									}
+																								}
+																							}
+																						}
+																					}
+																				}
+																			}
+																		}
+																	}
+																}
+															}
+														}
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	return halfUp(sales*unitRate, rateScale)
+}
+
+// MiamiDadeStormwaterFee computes the county stormwater fee in the unincorporated area and El Portal:
+// $7.50 a month for each equivalent residential unit (ERU). Take the number of units from the bill;
+// the county's rule for fractions could not be read.
+//
+// Law: Miami-Dade County Implementing Order 4-87 (effective October 1, 2025)
+func MiamiDadeStormwaterFee(units, months int64) (int64, error) {
+	if units < 0 || units > 1_000_000_000 {
+		return 0, &RangeError{"MiamiDadeStormwaterFee", "units", units, 0, 1_000_000_000}
+	}
+	if months < 0 || months > 12 {
+		return 0, &RangeError{"MiamiDadeStormwaterFee", "months", months, 0, 12}
+	}
+	return miamiDadeStormwaterFee(units, months), nil
+}
+
+func miamiDadeStormwaterFee(units, months int64) int64 {
+	return halfUp(units*months*mdcStormwaterRate, 100)
+}
+
+// MiamiDadeWaterSewerConnectionCharge computes the one-time county charge for new or increased water
+// and sewer use, for each gallon of average daily use added. The county's table of gallons per day for
+// each kind of building is not included.
+//
+// Law: Miami-Dade County Implementing Order 4-110 (effective October 1, 2026)
+func MiamiDadeWaterSewerConnectionCharge(gallonsPerDay, service int64) (int64, error) {
+	if gallonsPerDay < 0 || gallonsPerDay > 1_000_000_000 {
+		return 0, &RangeError{"MiamiDadeWaterSewerConnectionCharge", "gallonsPerDay", gallonsPerDay, 0, 1_000_000_000}
+	}
+	if service < 0 || service > 4 {
+		return 0, &RangeError{"MiamiDadeWaterSewerConnectionCharge", "service", service, 0, 4}
+	}
+	return miamiDadeWaterSewerConnectionCharge(gallonsPerDay, service), nil
+}
+
+func miamiDadeWaterSewerConnectionCharge(gallonsPerDay, service int64) int64 {
+	var unitRate int64
+	if service == 0 {
+		unitRate = mdcWaterConnectionRate + mdcSewerConnectionRate
+	} else {
+		if service == 1 {
+			unitRate = mdcWaterConnectionRate
+		} else {
+			if service == 2 {
+				unitRate = mdcSewerConnectionRate
+			} else {
+				if service == 3 {
+					unitRate = mdcSewerGraywaterConnectionRate
+				} else {
+					unitRate = mdcWaterConnectionRate + mdcSewerGraywaterConnectionRate
+				}
+			}
+		}
+	}
+	return halfUp(gallonsPerDay*unitRate, microsPerCent)
+}
+
+// localBusinessTaxTariff computes the position of a category's tariff; 0 is the standard one ($45 or
+// $75 for up to 10 employees).
+func localBusinessTaxTariff(category int64) int64 {
+	if category == 3 {
+		return 3
+	}
+	if category == 4 {
+		return 2
+	}
+	if category == 5 {
+		return 8
+	}
+	if category == 6 {
+		return 6
+	}
+	if category == 9 {
+		return 10
+	}
+	if category == 12 {
+		return 8
+	}
+	if category == 13 {
+		return 8
+	}
+	if category == 14 {
+		return 5
+	}
+	if category == 15 {
+		return 9
+	}
+	if category == 16 {
+		return 8
+	}
+	if category == 18 {
+		return 5
+	}
+	if category == 20 {
+		return 11
+	}
+	if category == 21 {
+		return 3
+	}
+	if category == 22 {
+		return 7
+	}
+	if category == 24 {
+		return 9
+	}
+	if category == 27 {
+		return 8
+	}
+	if category == 29 {
+		return 1
+	}
+	if category == 30 {
+		return 5
+	}
+	if category == 31 {
+		return 3
+	}
+	if category == 32 {
+		return 7
+	}
+	if category == 33 {
+		return 4
+	}
+	if category == 34 {
+		return 8
+	}
+	if category == 37 {
+		return 8
+	}
+	if category == 38 {
+		return 9
+	}
+	if category == 39 {
+		return 9
+	}
+	if category == 40 {
+		return 9
+	}
+	if category == 41 {
+		return 10
+	}
+	if category == 44 {
+		return 9
+	}
+	if category == 45 {
+		return 9
+	}
+	if category == 48 {
+		return 8
+	}
+	if category == 49 {
+		return 5
+	}
+	if category == 50 {
+		return 2
+	}
+	if category == 51 {
+		return 5
+	}
+	if category == 52 {
+		return 5
+	}
+	if category == 53 {
+		return 8
+	}
+	if category == 55 {
+		return 5
+	}
+	if category == 58 {
+		return 2
+	}
+	if category == 60 {
+		return 8
+	}
+	if category == 61 {
+		return 9
+	}
+	if category == 63 {
+		return 11
+	}
+	if category == 65 {
+		return 10
+	}
+	if category == 66 {
+		return 5
+	}
+	if category == 67 {
+		return 9
+	}
+	if category == 77 {
+		return 11
+	}
+	if category == 78 {
+		return 8
+	}
+	if category == 79 {
+		return 8
+	}
+	if category == 84 {
+		return 8
+	}
+	if category == 85 {
+		return 2
+	}
+	if category == 86 {
+		return 8
+	}
+	if category == 87 {
+		return 2
+	}
+	if category == 88 {
+		return 5
+	}
+	if category == 89 {
+		return 8
+	}
+	if category == 90 {
+		return 5
+	}
+	return 0
+}
+
+// localBusinessTaxBase computes the first amount of a tariff, in cents.
+func localBusinessTaxBase(tariff, area int64) int64 {
+	if area == 0 {
+		if tariff == 0 {
+			return mdcLbtStandardCity
+		}
+		if tariff == 1 {
+			return mdcLbtContractorCity
+		}
+		if tariff == 2 {
+			return mdcLbtRoomsCity
+		}
+		if tariff == 3 {
+			return mdcLbtDeviceCity
+		}
+		if tariff == 4 {
+			return mdcLbtIntangibleCity
+		}
+		if tariff == 5 {
+			return mdcLbtConsultantCity
+		}
+		if tariff == 6 {
+			return mdcLbtAttorneyCity
+		}
+		if tariff == 8 {
+			return mdcLbtAssistedLivingCity
+		}
+		if tariff == 9 {
+			return mdcLbtBankCity
+		}
+		if tariff == 10 {
+			return mdcLbtPawnbrokerCity
+		}
+		if tariff == 11 {
+			return mdcLbtCableCity
+		}
+		return 0
+	}
+	if tariff == 0 {
+		return mdcLbtStandardCounty
+	}
+	if tariff == 1 {
+		return mdcLbtContractorCounty
+	}
+	if tariff == 2 {
+		return mdcLbtRoomsCounty
+	}
+	if tariff == 3 {
+		return mdcLbtDeviceCounty
+	}
+	if tariff == 4 {
+		return mdcLbtIntangibleCounty
+	}
+	if tariff == 5 {
+		return mdcLbtConsultantCounty
+	}
+	if tariff == 6 {
+		return mdcLbtAttorneyCounty
+	}
+	if tariff == 8 {
+		return mdcLbtAssistedLivingCounty
+	}
+	if tariff == 9 {
+		return mdcLbtBankCounty
+	}
+	if tariff == 10 {
+		return mdcLbtPawnbrokerCounty
+	}
+	if tariff == 11 {
+		return mdcLbtCableCounty
+	}
+	return 0
+}
+
+// localBusinessTaxExtra computes the amount for each unit beyond the included ones, in cents.
+func localBusinessTaxExtra(tariff, area int64) int64 {
+	if area == 0 {
+		if tariff == 0 {
+			return mdcLbtStandardExtraCity
+		}
+		if tariff == 1 {
+			return mdcLbtContractorExtraCity
+		}
+		if tariff == 2 {
+			return mdcLbtRoomsExtraCity
+		}
+		if tariff == 3 {
+			return mdcLbtDeviceExtraCity
+		}
+		if tariff == 4 {
+			return mdcLbtIntangibleExtraCity
+		}
+		if tariff == 7 {
+			return mdcLbtShipCity
+		}
+		return 0
+	}
+	if tariff == 0 {
+		return mdcLbtStandardExtraCounty
+	}
+	if tariff == 1 {
+		return mdcLbtContractorExtraCounty
+	}
+	if tariff == 2 {
+		return mdcLbtRoomsExtraCounty
+	}
+	if tariff == 3 {
+		return mdcLbtDeviceExtraCounty
+	}
+	if tariff == 4 {
+		return mdcLbtIntangibleExtraCounty
+	}
+	if tariff == 7 {
+		return mdcLbtShipCounty
+	}
+	return 0
+}
+
+// localBusinessTaxIncluded computes the number of employees, rooms or units covered by the first
+// amount of a tariff.
+func localBusinessTaxIncluded(tariff int64) int64 {
+	if tariff == 0 {
+		return mdcLbtStandardIncluded
+	}
+	if tariff == 1 {
+		return mdcLbtContractorIncluded
+	}
+	if tariff == 2 {
+		return mdcLbtRoomsIncluded
+	}
+	if tariff == 3 {
+		return mdcLbtDeviceIncluded
+	}
+	if tariff == 4 {
+		return mdcLbtStandardIncluded
+	}
+	return 0
+}
+
+// LocalBusinessTax computes the yearly county business tax for one category at one location: a first
+// amount, plus an amount for each employee, room or unit beyond those included. The additional 50% tax
+// is already in the amounts. The only complete published schedule that could be opened is from 2012:
+// confirm the amount.
+//
+// Law: Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current
+// Business Fees; Miami-Dade County Code ch. 8A
+func LocalBusinessTax(category, area, units int64) (int64, error) {
+	if category < 0 || category > 90 {
+		return 0, &RangeError{"LocalBusinessTax", "category", category, 0, 90}
+	}
+	if area < 0 || area > 1 {
+		return 0, &RangeError{"LocalBusinessTax", "area", area, 0, 1}
+	}
+	if units < 1 || units > 1_000_000 {
+		return 0, &RangeError{"LocalBusinessTax", "units", units, 1, 1_000_000}
+	}
+	return localBusinessTax(category, area, units), nil
+}
+
+func localBusinessTax(category, area, units int64) int64 {
+	tariff := localBusinessTaxTariff(category)
+	return localBusinessTaxBase(tariff, area) + max(0, units-localBusinessTaxIncluded(tariff))*localBusinessTaxExtra(tariff, area)
+}
+
+// LocalBusinessTaxEatingPlace computes the yearly county business tax of a restaurant or other eating
+// place, by number of seats. The only complete published schedule that could be opened is from 2012:
+// confirm the amount.
+//
+// Law: Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current
+// Business Fees; Miami-Dade County Code ch. 8A
+func LocalBusinessTaxEatingPlace(seats, area int64) (int64, error) {
+	if seats < 1 || seats > 1_000_000 {
+		return 0, &RangeError{"LocalBusinessTaxEatingPlace", "seats", seats, 1, 1_000_000}
+	}
+	if area < 0 || area > 1 {
+		return 0, &RangeError{"LocalBusinessTaxEatingPlace", "area", area, 0, 1}
+	}
+	return localBusinessTaxEatingPlace(seats, area), nil
+}
+
+func localBusinessTaxEatingPlace(seats, area int64) int64 {
+	if area == 0 {
+		if mdcLbtSeats4Start <= seats {
+			return mdcLbtSeats4City
+		}
+		if mdcLbtSeats3Start <= seats {
+			return mdcLbtSeats3City
+		}
+		if mdcLbtSeats2Start <= seats {
+			return mdcLbtSeats2City
+		}
+		return mdcLbtSeats1City
+	}
+	if mdcLbtSeats4Start <= seats {
+		return mdcLbtSeats4County
+	}
+	if mdcLbtSeats3Start <= seats {
+		return mdcLbtSeats3County
+	}
+	if mdcLbtSeats2Start <= seats {
+		return mdcLbtSeats2County
+	}
+	return mdcLbtSeats1County
+}
+
+// LocalBusinessTaxParking computes the yearly county business tax of a parking facility, by number of
+// spaces. The only complete published schedule that could be opened is from 2012: confirm the amount.
+//
+// Law: Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current
+// Business Fees; Miami-Dade County Code ch. 8A
+func LocalBusinessTaxParking(spaces, area int64) (int64, error) {
+	if spaces < 1 || spaces > 1_000_000 {
+		return 0, &RangeError{"LocalBusinessTaxParking", "spaces", spaces, 1, 1_000_000}
+	}
+	if area < 0 || area > 1 {
+		return 0, &RangeError{"LocalBusinessTaxParking", "area", area, 0, 1}
+	}
+	return localBusinessTaxParking(spaces, area), nil
+}
+
+func localBusinessTaxParking(spaces, area int64) int64 {
+	if area == 0 {
+		if mdcLbtSpaces4Start <= spaces {
+			return mdcLbtSpaces4City
+		}
+		if mdcLbtSpaces3Start <= spaces {
+			return mdcLbtSpaces3City
+		}
+		if mdcLbtSpaces2Start <= spaces {
+			return mdcLbtSpaces2City
+		}
+		return mdcLbtSpaces1City
+	}
+	if mdcLbtSpaces4Start <= spaces {
+		return mdcLbtSpaces4County
+	}
+	if mdcLbtSpaces3Start <= spaces {
+		return mdcLbtSpaces3County
+	}
+	if mdcLbtSpaces2Start <= spaces {
+		return mdcLbtSpaces2County
+	}
+	return mdcLbtSpaces1County
+}
+
+// LocalBusinessTaxOfficeSpace computes the yearly county business tax on commercial, industrial or
+// office space, by total square feet. The only complete published schedule that could be opened is
+// from 2012: confirm the amount.
+//
+// Law: Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current
+// Business Fees; Miami-Dade County Code ch. 8A
+func LocalBusinessTaxOfficeSpace(squareFeet, area int64) (int64, error) {
+	if squareFeet < 1 || squareFeet > 1_000_000_000 {
+		return 0, &RangeError{"LocalBusinessTaxOfficeSpace", "squareFeet", squareFeet, 1, 1_000_000_000}
+	}
+	if area < 0 || area > 1 {
+		return 0, &RangeError{"LocalBusinessTaxOfficeSpace", "area", area, 0, 1}
+	}
+	return localBusinessTaxOfficeSpace(squareFeet, area), nil
+}
+
+func localBusinessTaxOfficeSpace(squareFeet, area int64) int64 {
+	if area == 0 {
+		if mdcLbtOffice2Start <= squareFeet {
+			return mdcLbtOffice2City
+		}
+		return mdcLbtOffice1City
+	}
+	if mdcLbtOffice2Start <= squareFeet {
+		return mdcLbtOffice2County
+	}
+	return mdcLbtOffice1County
+}
+
+// LocalBusinessTaxLatePenalty computes the penalty for renewing a business tax receipt late: 10% of
+// the tax in October and 5% more for each later month, at most 25%. It applies to county and municipal
+// receipts.
+//
+// Law: s. 205.053(1), Fla. Stat. (2026)
+func LocalBusinessTaxLatePenalty(tax, month int64) (int64, error) {
+	if tax < 0 || tax > 1_000_000_000_000 {
+		return 0, &RangeError{"LocalBusinessTaxLatePenalty", "tax", tax, 0, 1_000_000_000_000}
+	}
+	if month < 0 || month > 120 {
+		return 0, &RangeError{"LocalBusinessTaxLatePenalty", "month", month, 0, 120}
+	}
+	return localBusinessTaxLatePenalty(tax, month), nil
+}
+
+func localBusinessTaxLatePenalty(tax, month int64) int64 {
+	if month == 0 {
+		return 0
+	}
+	return halfUp(tax*min(mdcLbtLateOctober+max(0, month-1)*mdcLbtLateMonthly, mdcLbtLateCeiling), rateScale)
+}
+
+// LocalBusinessTaxNoReceiptPenalty computes the 25% penalty for starting business without a receipt.
+// After 150 days a court may add costs and up to $250.
+//
+// Law: s. 205.053(2), Fla. Stat. (2026)
+func LocalBusinessTaxNoReceiptPenalty(tax int64) (int64, error) {
+	if tax < 0 || tax > 1_000_000_000_000 {
+		return 0, &RangeError{"LocalBusinessTaxNoReceiptPenalty", "tax", tax, 0, 1_000_000_000_000}
+	}
+	return localBusinessTaxNoReceiptPenalty(tax), nil
+}
+
+func localBusinessTaxNoReceiptPenalty(tax int64) int64 {
+	return halfUp(tax*mdcLbtNoReceiptRate, rateScale)
+}
+
+// LocalBusinessTaxTransferFee computes the fee to move a county receipt to a new owner or a new
+// address in the county: 10% of the yearly tax, at least $3 and at most $25. The statute says up to
+// 10%, so the county may charge less.
+//
+// Law: s. 205.033(2), (3), Fla. Stat. (2026)
+func LocalBusinessTaxTransferFee(tax int64) (int64, error) {
+	if tax < 0 || tax > 1_000_000_000_000 {
+		return 0, &RangeError{"LocalBusinessTaxTransferFee", "tax", tax, 0, 1_000_000_000_000}
+	}
+	return localBusinessTaxTransferFee(tax), nil
+}
+
+func localBusinessTaxTransferFee(tax int64) int64 {
+	return min(max(halfUp(tax*mdcLbtTransferRate, rateScale), mdcLbtTransferLeast), mdcLbtTransferMost)
+}
+
+// MiamiDadeSalesTaxCountyPart computes the county's 1% surtax in the tax on one sale: tax collected
+// less the state's 6% part. On a single item of tangible property it stops at $5,000 of the price.
+//
+// Law: ss. 212.05, 212.054, 212.055, 212.12(10), Fla. Stat. (2026); Form DR-15DSS (2026)
+func MiamiDadeSalesTaxCountyPart(price, singleItem int64) (int64, error) {
+	if price < 0 || price > 1_000_000_000_000 {
+		return 0, &RangeError{"MiamiDadeSalesTaxCountyPart", "price", price, 0, 1_000_000_000_000}
+	}
+	if singleItem < 0 || singleItem > 1 {
+		return 0, &RangeError{"MiamiDadeSalesTaxCountyPart", "singleItem", singleItem, 0, 1}
+	}
+	return miamiDadeSalesTaxCountyPart(price, singleItem), nil
+}
+
+func miamiDadeSalesTaxCountyPart(price, singleItem int64) int64 {
+	return miamiDadeSalesTax(price, singleItem) - floridaSalesTaxStatePart(price)
+}
+
+// MiamiDadeBoatTax computes state sales tax and the county's 1% surtax on one boat sold in Miami-Dade.
+// The surtax stops at $5,000 of the price and the whole tax at $18,000.
+//
+// Law: ss. 212.05(5), 212.05(1)(a), 212.054(2)(b)1., Fla. Stat. (2026)
+func MiamiDadeBoatTax(price int64) (int64, error) {
+	if price < 0 || price > 1_000_000_000_000 {
+		return 0, &RangeError{"MiamiDadeBoatTax", "price", price, 0, 1_000_000_000_000}
+	}
+	return miamiDadeBoatTax(price), nil
+}
+
+func miamiDadeBoatTax(price int64) int64 {
+	return floridaBoatTax(price, mdcSalesSurtaxRate, 0)
+}

@@ -439,7 +439,8 @@ Law: Property Appraiser, 2025 and 2026 Adopted Millage Rates.
 Says: for each of the 38 areas and both years, the rates the rules use (municipal, school, regional and county) sum to the "Total Millage" printed at the end of that row, exactly, to the
 fourth decimal of a mill.
 Why: this checks about 1,000 printed numbers at once. A misread digit, a rate in the wrong row, or a city wrongly given the county fire or library levy would break the sum.
-Limits: two mistakes that cancel, or two columns exchanged, would not be seen by the sum. The column of each number was decided by its position on the page. -/
+Limits: two mistakes that cancel, or two columns exchanged, would not be seen by the sum. The column of each number was decided by its position on the page.
+Covers: CityMillage2026, CityDebtMillage2026, DistrictMillage2026, FireRescueMillage2026, LibraryMillage2026, CityMillage2025, CityDebtMillage2025, DistrictMillage2025, FireRescueMillage2025, LibraryMillage2025 -/
 theorem chart_adds_up : ∀ n : Fin 38,
     chart26.schoolSum + chart26.otherSum n.val = (chart26.totals[n.val]?.getD default).value ∧
     chart25.schoolSum + chart25.otherSum n.val = (chart25.totals[n.val]?.getD default).value := by decide +kernel
@@ -461,7 +462,8 @@ Law: the adopted charts; rounding by authority is an assumption (the statutes se
 Says: for any chart, any school value, any other value and any area, the sum of separately rounded levies differs from (school value x school rates + other value x other rates) by at most half a cent
 for each levy that exists in that area.
 Why: the most a business can gain or lose from the unsettled rounding question is about seven cents a year. It also proves that no levy is left out or counted twice.
-Limits: city and county levies share one taxable value here. That is right for ordinary business property; a few exemptions differ between city and county. -/
+Limits: city and county levies share one taxable value here. That is right for ordinary business property; a few exemptions differ between city and county.
+Covers: PropertyTaxCity2026, PropertyTaxSchools2026, PropertyTaxRegional2026, PropertyTaxCounty2026, PropertyTaxBill2026, PropertyTaxCity2025, PropertyTaxSchools2025, PropertyTaxRegional2025, PropertyTaxCounty2025, PropertyTaxBill2025 -/
 theorem bill_near_exact (c : Chart) (s x n : Int) :
     2 * (s * c.schoolSum + x * c.otherSum n) - 10000000 * c.levies n ≤ 20000000 * c.bill.run [s, x, n] ∧
     20000000 * c.bill.run [s, x, n] ≤ 2 * (s * c.schoolSum + x * c.otherSum n) + 10000000 * c.levies n := by

@@ -100,7 +100,7 @@ def equivalents : Rule :=
     records := ["fed-fuel-alternative"], cite := "IRC 4041(a)(2)(C), (D), (a)(3)(D); Instructions for Form 720 (Rev. June 2026)"
     doc := "gallons, pounds or cubic feet of gas converted to gallon equivalents, to the nearest whole equivalent as in the example of the Form 720 instructions."
     inputs := [whole "quantity" "Quantity in the unit chosen" 1000000000000, choice "measure" "Fuel and unit of measure" ((equivFirst :: equivRest).map (·.label))]
-    body := halfUp.app [v 0 * rateScale, pickE (v 1) 0 equivFirst equivRest] }
+    body := .letE "perEquivalent" (pickE (v 1) 0 equivFirst equivRest) <| halfUp.app [v 0 * rateScale, v 2] }
 
 def waterwayRate : Param := ⟨"fuelInlandWaterwayRate", 290000, "ucents", "29 cents", "IRC 4042(b)(2)(A)", irc "4042", "The Inland Waterways Trust Fund financing rate is 29 cents per gallon."⟩
 def waterwayLust : Param := ⟨"fuelInlandWaterwayLustRate", 1000, "ucents", "0.1 cent", "IRC 4042(b)(2)(B)", irc "4042", "The Leaking Underground Storage Tank Trust Fund financing rate is 0.1 cent per gallon."⟩
@@ -386,7 +386,7 @@ def tires : Rule :=
     doc := "the manufacturer's or importer's tax on highway tires rated for more than 3,500 pounds: 9.45 cents for each 10 pounds of rated load above that, or half for bias ply and most super single tires. A part of 10 pounds is taxed in proportion."
     inputs := [whole "tires" "Number of tires of this rating" 10000000, whole "ratedLoad" "Maximum rated load of one tire, in pounds" 100000,
       choice "kind" "Kind of tire" ["Standard tire or super single for steering", "Bias ply or other super single"]]
-    body := halfUp.app [v 0 * .max 0 (v 1 - tireFloor) * .ifEq (v 2) 0 tireRate tireHalfRate, tirePounds.e * ucentsPerCent.e] }
+    body := .letE "unitRate" (.ifEq (v 2) 0 tireRate tireHalfRate) <| halfUp.app [v 0 * .max 0 (v 1 - tireFloor) * v 3, tirePounds.e * ucentsPerCent.e] }
 
 theorem tires_eval (n p : Int) : tires.run [n, p, 0] = halfUp.run [n * max 0 (p - 3500) * 94500, 100000] ∧
     tires.run [n, p, 1] = halfUp.run [n * max 0 (p - 3500) * 47250, 100000] := ⟨rfl, rfl⟩
@@ -558,7 +558,7 @@ def coal : Rule :=
     records := ["fed-coal"], cite := "IRC 4121(a), (b)"
     doc := "the producer's tax on coal sold at one price per ton: $1.10 a ton from underground mines or 55 cents from surface mines, at most 4.4% of the price. Lignite is exempt. Compute lots with different prices per ton separately."
     inputs := [hundredths "tons" "Tons of 2,000 pounds", amt "price" "Sales price of this coal at the mine", choice "mine" "Kind of mine" ["Underground", "Surface"]]
-    body := .min (halfUp.app [v 0 * .ifEq (v 2) 0 coalDeep coalSurface, ucentsPerCentHundredths]) (atRate (v 1) coalCap) }
+    body := .letE "unitRate" (.ifEq (v 2) 0 coalDeep coalSurface) <| .min (halfUp.app [v 0 * v 3, ucentsPerCentHundredths]) (atRate (v 1) coalCap) }
 
 theorem coal_eval (q p : Int) : coal.run [q, p, 0] = min ((q * 1100000 + 1000000 / 2) / 1000000) ((p * 4400 + 100000 / 2) / 100000) ∧
     coal.run [q, p, 1] = min ((q * 550000 + 1000000 / 2) / 1000000) ((p * 4400 + 100000 / 2) / 100000) := ⟨rfl, rfl⟩
@@ -705,7 +705,7 @@ def ozone : Rule :=
     records := ["fed-ozone-depleting-chemicals"], cite := "IRC 4681(b)(1), 4682(b)"
     doc := "the manufacturer's or importer's tax on ozone-depleting chemicals: pounds × base amount of the year × ozone-depletion factor. The base amount is $19.30 in 2026. Recycled chemicals and feedstock are exempt."
     inputs := [hundredths "pounds" "Pounds sold or used" 1000000000, choice "chemical" "Chemical" ((odcFirst :: odcRest).map (·.label)), ⟨"year", "count", 1996, 2100, "Calendar year of the sale or use"⟩]
-    body := .letE "base" (ozoneBase + ozoneStep * (v 2 - ozoneYear)) <| halfUp.app [v 0 * v 3 * pickE (v 1) 0 odcFirst odcRest, 100 * rateScale] }
+    body := .letE "base" (ozoneBase + ozoneStep * (v 2 - ozoneYear)) <| .letE "factor" (pickE (v 1) 0 odcFirst odcRest) <| halfUp.app [v 0 * v 3 * v 4, 100 * rateScale] }
 
 def ozoneProductRate : Param := ⟨"ozoneImportedProductRate", 1000, "rate", "1%", "Instructions for Form 6627 (Rev. January 2026), Part V", i6627, "the tax is 1% of the entry value of the product (value method)."⟩
 def ozoneProduct : Flat := { fn := "OzoneImportedProductTax", title := "Ozone tax on imported products, value method", jur := "federal", cat := "excise", records := ["fed-ozone-depleting-chemicals"], cite := "IRC 4681(b)(2); Instructions for Form 6627 (Rev. January 2026), Part V", doc := "the tax on an imported product made with ozone-depleting chemicals when the weight of the chemicals cannot be determined: 1% of the entry value.", input := amt "entryValue" "Entry value of the products", rate := ozoneProductRate }
@@ -756,7 +756,7 @@ def outboardRate : Param := ⟨"electricOutboardRate", 3000, "rate", "3 percent"
 def tackleRate : Param := ⟨"tackleBoxRate", 3000, "rate", "3 percent", "IRC 4161(a)(3)", irc "4161", "In the case of fishing tackle boxes, paragraph (1) shall be applied by substituting “3 percent” for “10 percent”."⟩
 def bowRate : Param := ⟨"bowRate", 11000, "rate", "11 percent", "IRC 4161(b)(1)(A)", irc "4161", "any bow which has a peak draw weight of 30 pounds or more, a tax equal to 11 percent of the price"⟩
 def archeryRate : Param := ⟨"archeryPartsRate", 11000, "rate", "11 percent", "IRC 4161(b)(1)(B)", irc "4161", "broadhead, or point suitable for use with an arrow described in paragraph (2), a tax equal to 11 percent of the price"⟩
-def shaftRate : Param := ⟨"arrowShaftTax", 650000, "ucents", "$0.65", "Rev. Proc. 2025-32, sec. 4.43; IRC 4161(b)(2)", rp2532raw, "of a type used in the manufacture of certain arrows is $0.65 per shaft."⟩
+def shaftRate : Param := ⟨"arrowShaftRate", 650000, "ucents", "$0.65", "Rev. Proc. 2025-32, sec. 4.43; IRC 4161(b)(2)", rp2532raw, "of a type used in the manufacture of certain arrows is $0.65 per shaft."⟩
 
 def sport : Rated :=
   { fn := "SportFishingArcheryTax", title := "Fishing and archery equipment tax", jur := "federal", cat := "excise"
@@ -845,7 +845,7 @@ theorem piece_taxes_exact (n : Int) :
 
 /-! ## Ships, ports, insurance, bonds, remittances -/
 
-def shipRate : Param := ⟨"shipPassengerTax", 3000000, "ucents", "$3", "IRC 4471(a)", irc "4471", "There is hereby imposed a tax of $3 per passenger on a covered voyage."⟩
+def shipRate : Param := ⟨"shipPassengerRate", 3000000, "ucents", "$3", "IRC 4471(a)", irc "4471", "There is hereby imposed a tax of $3 per passenger on a covered voyage."⟩
 def harborRate : Param := ⟨"harborMaintenanceRate", 125, "rate", "0.125 percent", "IRC 4461(b)", irc "4461", "shall be an amount equal to 0.125 percent of the value of the commercial cargo involved."⟩
 def ship : PerUnit := { fn := "ShipPassengerTax", title := "Ship passenger tax", jur := "federal", cat := "excise", records := ["fed-ship-passenger"], cite := "IRC 4471, 4472", doc := "the $3 tax for each passenger, once per voyage, on ships with more than 16 berths that sail over one or more nights or offer gambling beyond U.S. waters.", input := whole "passengers" "Passengers on covered voyages", rate := shipRate }
 def harbor : Flat := { fn := "HarborMaintenanceTax", title := "Harbor maintenance tax", jur := "federal", cat := "excise", records := ["fed-harbor-maintenance"], cite := "IRC 4461(b); 19 CFR 24.24(a)", doc := "the 0.125% tax on the value of commercial cargo imported or moved between U.S. ports by ship (for passengers, on the fare). Exports are exempt.", input := amt "value" "Value of the cargo, or passenger fares", rate := harborRate }
@@ -860,7 +860,7 @@ def foreignInsurance : Rule :=
     records := ["fed-foreign-insurance"], cite := "IRC 4371; 26 CFR 46.4371-3(a)"
     doc := "the tax on one premium paid to a foreign insurer or reinsurer for a U.S. risk: 4 cents for casualty insurance, or 1 cent for life, health, annuities and reinsurance, on each dollar or part of a dollar. Many tax treaties waive it."
     inputs := [amt "premium" "Premium payment", choice "kind" "Kind of policy" ((insFirst :: insRest).map (·.label))]
-    body := ceilDiv.app [v 0, 100] * pickE (v 1) 0 insFirst insRest }
+    body := .letE "unitRate" (pickE (v 1) 0 insFirst insRest) <| ceilDiv.app [v 0, 100] * v 2 }
 
 /-- **Foreign insurance: a started dollar of premium counts in full.**
 Law: IRC 4371: "on each dollar, or fractional part thereof, of the premium paid".
@@ -918,7 +918,7 @@ def betting : Rule :=
     records := ["fed-wagering-occupational"], cite := "IRC 4411, 4901(b); Form 11-C (Rev. December 2017), line 2"
     doc := "the yearly tax (July to June) on each person who accepts wagers, on their own account or for someone else: $50 if all wagers are authorized by state law, otherwise $500. In the first year only the remaining months count, and a fraction of a cent is dropped as in the table of Form 11-C."
     inputs := [whole "persons" "Principals and agents who accept wagers" 1000000, ⟨"months", "count", 1, 12, "Months from the month of starting through June: 12 for July or a renewal, 1 for June"⟩, choice "legality" "Are all wagers authorized under state law?" ["Authorized", "Not authorized"]]
-    body := .ifEq (v 2) 0 bettingLegal bettingOther * v 1 / 12 * v 0 }
+    body := .letE "yearly" (.ifEq (v 2) 0 bettingLegal bettingOther) <| v 3 * v 1 / 12 * v 0 }
 
 theorem betting_eval (n m : Int) : betting.run [n, m, 0] = 5000 * m / 12 * n ∧ betting.run [n, m, 1] = 50000 * m / 12 * n := ⟨rfl, rfl⟩
 

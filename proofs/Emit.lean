@@ -10,9 +10,9 @@ def goStr (s : String) : String :=
   "\"" ++ String.join (s.toList.map fun c =>
     if c = '"' then "\\\"" else if c = '\\' then "\\\\" else if c = '\n' then "\\n" else c.toString) ++ "\""
 
-def ok (p : P String) : IO String := match p with
+def ok (name : String) (p : P String) : IO String := match p with
   | .ok s => pure s
-  | .error e => throw (IO.userError e)
+  | .error e => throw (IO.userError s!"{name}: {e}")
 
 def goParams : String := Id.run do
   let mut out := header ++ "// Statutory constants. Money is in cents, rates are per 100,000.\nconst (\n"
@@ -35,7 +35,7 @@ def json (s : String) : String := "\"" ++ String.join (s.toList.map fun c =>
     if c = '"' then "\\\"" else if c = '\\' then "\\\\" else if c = '\n' then "\\n" else if c = '\t' then "\\t" else c.toString) ++ "\""
 
 def paramsJson : String :=
-  "[\n" ++ ",\n".intercalate ((Params.filter (·.shown ≠ "")).map fun p =>
+  "[\n" ++ ",\n".intercalate (((Params ++ CrossChecks).filter (·.shown ≠ "")).map fun p =>
     s!"\{\"name\":{json p.name},\"value\":{p.value},\"unit\":{json p.unit},\"shown\":{json p.shown},\"cite\":{json p.cite},\"source\":{json p.source},\"quote\":{json p.quote}}") ++ "\n]\n"
 
 /-- Values worth trying for one input: ends of the range and both sides of every constant in the rule. -/
@@ -75,7 +75,7 @@ def main (args : List String) : IO Unit := do
       ("florida", "florida", "State of Florida taxes."), ("miami-dade", "miamidade", "Miami-Dade County taxes."),
       ("combined", "combined", "Results that combine several taxes.")] do
     let mut s := header ++ s!"// {text}\n"
-    for r in Rules.filter (·.jur = jur) do s := s ++ "\n" ++ (← ok r.go)
+    for r in Rules.filter (·.jur = jur) do s := s ++ "\n" ++ (← ok r.fn r.go)
     files := (s!"{file}_gen.go", s) :: files
   for (f, s) in files do IO.FS.writeFile s!"{out}/{f}" s
   IO.FS.writeFile s!"{out}/params_gen.go" goParams

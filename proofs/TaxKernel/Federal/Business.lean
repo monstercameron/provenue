@@ -664,6 +664,20 @@ theorem qbi_phase_in (q w p t g st : Int) :
   refine ⟨_, halfUp_nearest _ (qbiW st * 40) (by omega), ?_⟩
   rw [qbiFull_eval, show qbiKept t st 0 = qbiW st from rfl, qbiPart_full _ _ _ _ _ hW]; rfl
 
+/-- **Inside the range a service business counts only the part of its income, wages and property that is left, and then the same formula applies.**
+Law: IRC 199A(d)(3)(B); 26 CFR 1.199A-1(d)(2)(i): the "applicable percentage" of each item is used first.
+Says: with k the part of the range not yet passed, income, wages and property are each multiplied by k / range and rounded to the cent; the formula of `qbi_phase_in` is then used on the three results.
+Why: the reduction works twice for a service business. Applying it only once overstates the deduction of a doctor or consultant inside the range.
+Limits: rounding the three items to the cent first follows the order of the regulation, but is a choice of this kernel: neither source fixes the rounding. It can move the result by about one cent. -/
+theorem qbi_service (q w p t g st : Int) :
+    ∃ i a b part, Nearest i (q * max 0 (qbiW st - qbiOver t st)) (qbiW st) ∧ Nearest a (w * max 0 (qbiW st - qbiOver t st)) (qbiW st) ∧ Nearest b (p * max 0 (qbiW st - qbiOver t st)) (qbiW st) ∧
+      Nearest part (max 0 (i * 8 * qbiW st - qbiOver t st * max 0 (i * 8 - max (a * 20) (a * 10 + b)))) (qbiW st * 40) ∧
+      qbiFull.run [q, w, p, t, g, st, 1, 0] = min part (halfUp.run [max 0 (t - g) * 20000, 100000]) := by
+  have hW := qbiW_pos st
+  refine ⟨_, _, _, _, halfUp_nearest _ _ hW, halfUp_nearest _ _ hW, halfUp_nearest _ _ hW, halfUp_nearest _ (qbiW st * 40) (by omega), ?_⟩
+  rw [qbiFull_eval, show qbiKept t st 1 = max 0 (qbiW st - qbiOver t st) from rfl]
+  unfold qbiPart; rw [show max 1 (qbiW st * 40) = qbiW st * 40 by omega]; rfl
+
 /-- **At the top of the range the full wage and property limit applies, and a service business gets nothing.**
 Law: IRC 199A(b)(2), (d)(3); Rev. Proc. 2025-32 with the $75,000 and $150,000 range: $553,500 joint, $276,775 separate, $276,750 other.
 Says: from threshold plus range on, the deduction of an ordinary business is the nearest cent to the smaller of 20% of income and the wage and property limit (before the overall limit); the deduction of a service business is
@@ -869,17 +883,16 @@ Limits: property acquired after January 19, 2025. The 40% election for the first
 theorem bonus_correct (c s : Int) (h : s ≤ c) : bonus.run [c, s] + s = c := by
   show (max 0 (c - s) * 100000 + 100000 / 2) / 100000 + s = c; omega
 
+def lossLimit (joint : Int) : Int := if joint = 1 then 51200000 else 25600000
 /-- **Excess business loss: at most $256,000 ($512,000 joint) of business loss offsets other income.**
 Law: IRC 461(l)(3); Rev. Proc. 2025-32, sec. 4.31.
 Says: the loss allowed plus the loss set aside is the whole loss, the loss allowed never exceeds the yearly amount, and a profitable year or a smaller loss sets nothing aside.
 Why: an owner with a bad year who still has salary or investment income owes tax that a plain subtraction would miss. The 2026 amounts are lower than those for 2025. -/
 theorem excessLoss_correct (d i j : Int) :
-    let limit := if j = 1 then (51200000 : Int) else 25600000
-    0 ≤ excessLoss.run [d, i, j] ∧ (i ≤ d → d - i - excessLoss.run [d, i, j] ≤ limit) ∧ (d - i ≤ limit → excessLoss.run [d, i, j] = 0) ∧ (limit ≤ d - i → excessLoss.run [d, i, j] = d - i - limit) := by
-  show let limit := if j = 1 then (51200000 : Int) else 25600000
-    0 ≤ max 0 (d - (i + (if j = 1 then (51200000 : Int) else 25600000))) ∧ (i ≤ d → d - i - max 0 (d - (i + (if j = 1 then (51200000 : Int) else 25600000))) ≤ limit) ∧
-    (d - i ≤ limit → max 0 (d - (i + (if j = 1 then (51200000 : Int) else 25600000))) = 0) ∧ (limit ≤ d - i → max 0 (d - (i + (if j = 1 then (51200000 : Int) else 25600000))) = d - i - limit)
-  intro limit; omega
+    0 ≤ excessLoss.run [d, i, j] ∧ (i ≤ d → d - i - excessLoss.run [d, i, j] ≤ lossLimit j) ∧ (d - i ≤ lossLimit j → excessLoss.run [d, i, j] = 0) ∧
+    (lossLimit j ≤ d - i → excessLoss.run [d, i, j] = d - i - lossLimit j) := by
+  have e : excessLoss.run [d, i, j] = max 0 (d - (i + lossLimit j)) := rfl
+  rw [e]; unfold lossLimit; omega
 
 /-- **Nonprofit business tax: each business counted separately, one $1,000 deduction, 21%.**
 Law: IRC 512(a)(6)(A) (income "computed separately with respect to each such trade or business"), 512(a)(6)(C) (never less than zero for one of them), 512(b)(12), 511(a)(1).
@@ -975,7 +988,7 @@ Law: IRC 3402(q)(1), (q)(3): "proceeds of more than $5,000"; 1(j)(2)(F).
 Says: for a lottery ticket, the tax is the nearest cent to 24% of winnings less the bet if that is above $5,000, else zero. Any other bet also needs winnings of at least 300 times the bet.
 Why: this is a cliff, not a bracket: one cent above $5,000 costs $1,200 of withholding on the whole amount.
 Limits: slot machines, keno and bingo are exempt and must not be entered. Whether backup withholding applies instead is not decided here. -/
-theorem gambling_correct (w b k : Int) (hb : 0 ≤ b) :
+theorem gambling_correct (w b k : Int) (_ : 0 ≤ b) :
     Nearest (gambling.run [w, b, k]) (if 500000 < w - b ∧ (k = 0 ∨ 300 * b ≤ w - b) then (w - b) * 24000 else 0) 100000 := by
   show Nearest (if max 0 (w - b) ≤ 500000 then 0 else if b * (if k = 0 then 0 else 300) ≤ max 0 (w - b) then (max 0 (w - b) * 24000 + 100000 / 2) / 100000 else 0) _ _
   unfold Nearest
@@ -993,6 +1006,8 @@ theorem gambling_edges : gambling.run [500200, 200, 0] = 0 ∧ gambling.run [500
 theorem futaAdjust_eval (w s r p l : Int) : futaAdjust.run [w, s, r, p, l] =
     (let rem := max 0 (w * 5400 - (p * 100000 + s * max 0 (5400 - r))); halfUp.run [max 0 (rem * 10 - min rem (l * 100000) * 9), 1000000]) := rfl
 
+/-- State credit still missing after timely payments, times 100,000 (lines 1 to 4 and 5a of the worksheet). -/
+def futaMissing (w s r p : Int) : Int := max 0 (w * 5400 - (p * 100000 + s * max 0 (5400 - r)))
 /-- **FUTA line 10: the state credit shrinks by tax not paid, and by only a tenth of tax paid late.**
 Law: IRC 3302(a)(1), (a)(3) ("90 percent"), (b), (c)(1).
 Says: let R be 5.4% of FUTA wages less state tax paid on time and less the credit for a low state rate, not below zero. The amount added to the tax is the nearest cent to R less 90% of the state tax paid late (counted up to R).
@@ -1000,12 +1015,11 @@ It is never negative, never more than 5.4% of wages, zero when the credit is ear
 Why: paying the state late costs a tenth, not paying at all costs everything; employers often assume the reverse.
 Limits: one state; employers in several states add a Schedule A computation that is not covered. -/
 theorem futaAdjust_correct (w s r p l : Int) (hw : 0 ≤ w) (hs : 0 ≤ s) (hp : 0 ≤ p) (hl : 0 ≤ l) :
-    let R := max 0 (w * 5400 - (p * 100000 + s * max 0 (5400 - r)))
-    Nearest (futaAdjust.run [w, s, r, p, l]) (R * 10 - min R (l * 100000) * 9) 1000000 ∧ 0 ≤ futaAdjust.run [w, s, r, p, l] ∧
-    futaAdjust.run [w, s, r, p, l] ≤ halfUp.run [w * 5400, 100000] ∧ (R = 0 → futaAdjust.run [w, s, r, p, l] = 0) ∧
+    Nearest (futaAdjust.run [w, s, r, p, l]) (futaMissing w s r p * 10 - min (futaMissing w s r p) (l * 100000) * 9) 1000000 ∧ 0 ≤ futaAdjust.run [w, s, r, p, l] ∧
+    futaAdjust.run [w, s, r, p, l] ≤ halfUp.run [w * 5400, 100000] ∧ (futaMissing w s r p = 0 → futaAdjust.run [w, s, r, p, l] = 0) ∧
     futaAdjust.run [w, s, r, p + l, 0] ≤ futaAdjust.run [w, s, r, p, l] ∧ futaAdjust.run [w, s, r, p, l] ≤ futaAdjust.run [w, s, r, p, 0] := by
   have h1 : 0 ≤ s * max 0 (5400 - r) := Int.mul_nonneg hs (by omega)
-  simp only [futaAdjust_eval]
+  simp only [futaAdjust_eval, futaMissing]
   generalize s * max 0 (5400 - r) = c at *
   have hu : ∀ n d : Int, halfUp.run [n, d] = (n + d / 2) / d := fun _ _ => rfl
   simp only [hu]; unfold Nearest

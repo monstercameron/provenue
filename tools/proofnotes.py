@@ -3,7 +3,8 @@
 
 usage: tools/proofnotes.py [--check]
 
-Every headline theorem carries a comment with a bold title and the parts Law, Says and Why (Limits is optional). This script collects them with the formal statement, so the notes
+Every headline theorem carries a comment with a bold title and the parts Law, Says and Why (Limits is optional; Covers names Go functions that the statement reaches only through a
+definition, such as the rules built from one year's millage chart). This script collects them with the formal statement, so the notes
 cannot drift from the proofs. It fails if a headline theorem lacks a part, if a shipped tax rule is not covered by any headline theorem, or (with --check) if PROOF_NOTES.md is out of date.
 """
 import json, pathlib, re, sys
@@ -11,8 +12,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "proofs/TaxKernel"
 OUT = ROOT / "proofs/PROOF_NOTES.md"
 EXPLAIN = ROOT / "explain/explain.json"
-PARTS = ("Law", "Says", "Why", "Limits")
-FAMILIES = ("Flat", "PerUnit", "PerHundred", "Rated", "Late", "Included", "AtLeast")
+PARTS = ("Law", "Says", "Why", "Limits", "Covers")
+FAMILIES = ("Flat", "PerUnit", "PerHundred", "Rated", "Late", "Included", "AtLeast", "IncludedBy", "LateLeast")
 ORDER = ["Lang", "Sound", "Rule", "Common", "Families", "Tables", "Library", "Federal/", "Florida/", "MiamiDade/", "Composite"]
 
 def key(p):
@@ -68,7 +69,10 @@ def main():
                 rules[(p, m[1])] = f[1]
                 if m[2] in FAMILIES: fams[f[1]] = m[2]
         # rules produced by a helper function: def x := incomeRule "Name" ..., def xs := [..., helper "Name" ...]
-        for m in re.finditer(r'^def (\w+)[^\n]*:=\s*\w+ "([A-Z]\w+)"', t, re.M): rules.setdefault((p, m[1]), m[2])
+        for m in re.finditer(r'^def (\w+)[^\n]*?:?\s*(\w*)\s*:=\s*\w+ "([A-Z]\w+)"', t, re.M):
+            if (p, m[1]) not in rules:
+                rules[(p, m[1])] = m[3]
+                if m[2] in FAMILIES: fams[m[3]] = m[2]
     by_name, theorems = {}, {}
     for (p, d), fn in rules.items(): by_name.setdefault(d, []).append(fn)
     for p in files:
@@ -82,10 +86,11 @@ def main():
                 heads.append((name, doc.strip(), st))
                 # rules named in the statement, or in later theorems that belong to the same note
                 hit = {fn for w in re.findall(r"\w+", st) for fn in by_name.get(w, [])}
+                hit |= {w for c in re.findall(r"Covers:([^\n]*)", doc) for w in re.findall(r"\w+", c)}
                 covered |= hit
-                if p.stem in ("Families", "Tables"): hit = {"family:" + f for f in FAMILIES if name.startswith(f + ".")}
+                if any(name.startswith(f + ".") for f in FAMILIES): hit = {"family:" + f for f in FAMILIES if name.startswith(f + ".")}
                 t1, r1 = re.match(r"\*\*(.+?)\*\*(.*)", doc.strip(), re.S).groups()
-                says = re.search(r"Says:\s*(.*?)(?=\n(?:Law|Why|Limits):|$)", r1, re.S)
+                says = re.search(r"Says:\s*(.*?)(?=\n(?:Law|Why|Limits|Covers):|$)", r1, re.S)
                 for fn in hit:
                     theorems.setdefault(fn, []).append({"name": name, "title": re.sub(r"\s+", " ", t1).strip().rstrip("."), "says": re.sub(r"\s+", " ", says[1]).strip(), "file": str(rel(p))})
             else: lemmas.append(name)
@@ -96,7 +101,7 @@ def main():
         for name, doc, st in heads:
             nhead += 1
             title, rest = re.match(r"\*\*(.+?)\*\*(.*)", doc, re.S).groups()
-            parts = re.split(r"(?:^|\n)\s*(Law|Says|Why|Limits):\s*", rest)
+            parts = re.split(r"(?:^|\n)\s*(Law|Says|Why|Limits|Covers):\s*", rest)
             got = dict(zip(parts[1::2], (re.sub(r"\s+", " ", x).strip() for x in parts[2::2])))
             for need in PARTS[:3]:
                 if not got.get(need): problems.append(f"{rel(p)}: theorem {name} has no '{need}:' note")
@@ -107,6 +112,8 @@ def main():
             nlemma += len(lemmas)
             out.append("Supporting lemmas: " + ", ".join(f"`{x}`" for x in lemmas) + ".\n")
     shipped = re.findall(r'^\t\tName: "(\w+)"', (ROOT / "kernel/registry_gen.go").read_text(), re.M)
+    for w in sorted(covered - set(shipped)):
+        if w in " ".join(re.findall(r"Covers:([^\n]*)", " \n".join(texts.values()))).replace(",", " ").split(): problems.append(f"a Covers: line names {w}, which is not a shipped rule")
     table = ["\n## Which theorems cover which rule\n", "Rules built from a family are covered by the family's theorems, which hold for every member.\n", "| Go function | Covered by |", "|---|---|"]
     for fn in shipped:
         how = [f"family `{fams[fn]}`"] if fn in fams else []

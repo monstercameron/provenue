@@ -9,14 +9,14 @@ This is a research project, not tax advice. "Record" means an entry in `research
 |---|---|---|---|
 | fed-indoor-tanning | the regulation gives no fraction for a price that includes the tax | 26 CFR 49.5000B-1(g), Example 1(ii) prints "$1.36 ($15.00 × 10%/110%)" | follows the example |
 | fed-heavy-highway-vehicle-use | half-up rounding misses 110 of 242 logging amounts in Form 2290 | true only for one half-up rounding of the exact 75%. Rounding half-up twice misses 94; dropping the fraction of the exact amount misses 44; half-up on the full tax, then dropping the fraction of 75% misses none | uses the last; all 528 printed amounts agree |
-| fed-fuel-inland-waterways | always $0.291 a gallon | IRC 4042(b)(3): the 0.1 cent part does not apply if that tax was already paid on the fuel. Form 720 has two lines, No. 64 at $.29 and No. 125 at $.001 | see the rule's doc text |
+| fed-fuel-inland-waterways | always $0.291 a gallon | IRC 4042(b)(3): the 0.1 cent part does not apply if that tax was already paid on the fuel. Form 720 has two lines, No. 64 at $.29 and No. 125 at $.001 | an input says whether the 0.1 cent was already paid |
 | fed-tobacco-occupational | a yearly amount only | IRC 4901(b) and 27 CFR 40.31(a): in the first year the tax is prorated from the month of starting through June | months are an input |
 | fed-superfund-petroleum | $0.18 a barrel | Rev. Proc. 2025-32, sec. 4.45 prints $0.27, which contains the 9-cent oil spill rate that has expired (IRC 4611(f)(2)); Form 6627 instructions use $0.18 | $0.18 |
 
 ## Conflicts between official sources
 
 - **Wagering occupational tax.** The month table of Form 11-C drops fractions of a cent (416.66, 291.66, 29.16). IRC 6313 says to round halves up, and Form 2290 does.
-- **Ozone-depleting chemicals.** The IRS prints 21.225 and 1.925 where base rate × factor rounded to a cent gives 21.23 and 1.93.
+- **Ozone-depleting chemicals.** For carbon tetrachloride and methyl chloroform the IRS prints 21.225 and 1.925; the statutory base rate × factor is exactly 21.23 and 1.93. The rule follows the statute. The other nine printed rates agree.
 - **Alternative fuel.** The liquefied natural gas example in the instructions rounds gallon equivalents before applying the rate ($1,421.06; without that step $1,421.05). No text states the step.
 - **Pipe tobacco.** IRC 5701(f) reads "$2.8311 cents per pound" in the Code. 27 CFR 40.25a prints $2.8311 per pound, which the rule cites.
 - **Outdated text in the archived regulations.** 26 CFR 48.4121-1 (coal, 50 cents and 2%), 26 CFR 44.4411-1 (wagering, $50), 26 CFR 48.4064-1 (older gas guzzler amounts) and 27 CFR 24.278 (the
