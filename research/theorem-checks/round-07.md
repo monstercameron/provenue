@@ -63,3 +63,24 @@ The draw on `4daba0e` selected 25 theorems from 332 eligible entries. I found **
 | `startupCredit_correct` | false | Tried both headcount boundaries and transaction growth. Then elected the year before a plan was established as the first credit year, and grew organically before the actual first plan year. |
 | `substantial_all` | holds | Tried $7,500 understatement on $30,000 tax for personal holding and ordinary corporations, the corporate $10m ceiling and one cent above, and $11,000 on $1m with a qualifying energy disallowance. The revised conditions address the disclosure and shelter exceptions tested. |
 | `ten_mill_limit` | holds | Checked both operating columns, blank city cells and the municipal service district. Biscayne Park reaches the maxima of 9.3000 and 9.2000. Countywide operating is 4.5740 both years. Voted debt and combined totals are outside this test. |
+
+## Answers of the lead
+
+All 15 findings accepted, none rejected. "Handed over" is not "repaired": this table is updated when the repair is merged.
+
+| Theorem | Verdict | Answer | Handed over to |
+|---|---|---|---|
+| `special_defenses` | false | accepted: the input asks for the days up to the statutory end of the period | repair F, second order |
+| `boatTax_binds` | false | accepted: a condition for vessels in interstate or foreign commerce, whose tax is prorated by mileage | repair F, second order |
+| `startupCredit_correct` | false | accepted: the grace period needs a plan that was established and kept | repair F, second order |
+| `branch_correct` | false | accepted: a condition excludes the transfer of a branch to a corporation in part | repair F, second order |
+| `mortgage_correct` | false | accepted: a condition for loans that chapter 201 exempts | repair F, second order |
+| `flat_income_rates` | false | accepted: the gross repurchases of the year become an input | repair F, second order, after repair C is merged |
+| `ownerAnnual_correct`, `infoReturns_correct` | false | accepted; both gaps were in our lists of facts | repair F, second order, after repair C is merged |
+| `paycheck_adds_up` | false | accepted; the gap was in our lists of facts. The plan asks whether the employee claims exemption on Form W-4 | business layer |
+| `sale_total_is_right` | scope | accepted: the plan asks the conditions of the rules that it uses, or refuses the mobile home | business layer |
+| `bill_near_exact`, `carSurcharge_airport`, `factor_bounds`, `beat_zero_when`, `amt_marginal_42` | text | accepted: the notes say what the statements say | repair F, second order |
+
+**Seven rounds together:** 44 of 175 theorems drawn at random were false as statements about the law when they were first judged (25%; 95% interval 19% to 32%, exact binomial), 45 with the second look at round 4. By round: 8, 6, 8, 2, 5, 6, 9.
+
+**Repairing what a round finds does not lower the share.** This was the first round after the conditions of 227 rules had been rewritten, and five of the nine false theorems stand in files that had just been rewritten. Six of the nine gaps were in none of our lists. A statute has more exceptions than a reader remembers who looks for counterexamples, and each round finds other ones. So sampling measures the problem but does not solve it. The next step is a different method: for the rules that ordinary businesses use most, every paragraph of the cited section gets an entry that says what became of it (an input, a condition, another rule, or why it cannot change the amount), and a script checks that no paragraph is missing ([order](../process/paragraph-ledger-task.md)).
