@@ -717,8 +717,8 @@ def chemicals : Rated :=
 
 def chemicalTax : Rule :=
   { chemicals.rule with
-    inputs := chemicals.rule.inputs ++ [choice "use" "Does this chemical qualify for an exemption under section 4662?"
-      ["Taxable", "Qualifying fuel", "Qualifying fertilizer", "Qualifying feed", "Exempt export", "Qualifying recycled metal", "Other exemption or deferral"]]
+    inputs := chemicals.rule.inputs ++ [choice "use" "Use or sale recorded for this lot (choose a listed special use before ordinary sale)"
+      ["Ordinary domestic sale or use", "Fuel or fuel production", "Fertilizer", "Animal feed", "Documented export", "Recovered US metal"]]
     body := .ifEq (v 2) 0
       (.letE "unitRate" (pickE (v 1) 0 chemicals.first chemicals.rest) <| halfUp.app [v 0 * v 3, ucentsPerCentHundredths]) 0 }
 
@@ -933,7 +933,19 @@ theorem piece_taxes_exact (n : Int) :
 
 def shipRate : Param := ⟨"shipPassengerRate", 3000000, "ucents", "$3", "IRC 4471(a)", irc "4471", "There is hereby imposed a tax of $3 per passenger on a covered voyage."⟩
 def harborRate : Param := ⟨"harborMaintenanceRate", 125, "rate", "0.125 percent", "IRC 4461(b)", irc "4461", "shall be an amount equal to 0.125 percent of the value of the commercial cargo involved."⟩
-def ship : PerUnit := { fn := "ShipPassengerTax", title := "Ship passenger tax", jur := "federal", cat := "excise", records := ["fed-ship-passenger"], cite := "IRC 4471, 4472", doc := "the $3 tax for each passenger, once per voyage, on ships with more than 16 berths that sail over one or more nights or offer gambling beyond U.S. waters.", input := whole "passengers" "Passengers on covered voyages", rate := shipRate }
+def shipBase : PerUnit := { fn := "ShipPassengerTax", title := "Ship passenger tax", jur := "federal", cat := "excise", records := ["fed-ship-passenger"], cite := "IRC 4471, 4472", doc := "the $3 tax for each passenger, once per voyage, on overnight passenger voyages or commercial voyages with offshore gambling.", input := whole "passengers" "Passengers counted once at first US embarkation or disembarkation", rate := shipRate }
+def ship : Rule :=
+  { shipBase.rule with
+    inputs := shipBase.rule.inputs ++ [choice "voyage" "Voyage and sleeping capacity"
+      ["Overnight passenger service", "Offshore gambling with sleeping space for at most 16", "Offshore gambling with sleeping space for more than 16"]] }
+
+/-- **Passenger tax on either kind of voyage.**
+Law: IRC 4471(a),(c), 4472(1).
+Says: each passenger counted once costs $3, independently of the voyage branch.
+Why: capacity changes which trips count but never the rate.
+Limits: the itinerary, manifest and offshore games are conditions. -/
+theorem ship_all (n k : Int) : ship.run [n,k] = shipBase.rule.run [n] := rfl
+
 def harbor : Flat := { fn := "HarborMaintenanceTax", title := "Harbor maintenance tax", jur := "federal", cat := "excise", records := ["fed-harbor-maintenance"], cite := "IRC 4461(b); 19 CFR 24.24(a)", doc := "the 0.125% tax on the value of commercial cargo imported or moved between U.S. ports by ship (for passengers, on the fare). Exports are exempt.", input := amt "value" "Value of the cargo, or passenger fares", rate := harborRate }
 
 def insCasualty : Param := ⟨"foreignCasualtyInsuranceRate", 4, "cents", "4 cents", "IRC 4371(1)", irc "4371", "4 cents on each dollar, or fractional part thereof, of the premium paid on the policy of casualty insurance or the indemnity bond"⟩
@@ -1034,7 +1046,7 @@ Why: these rules share proofs that hold for any rate. Those proofs would accept 
 The need was found by planting such faults (bench/mutation). -/
 theorem excise_rates :
     airCargo.rule.run [100000] = 6250 ∧ phone.rule.run [100000] = 3000 ∧ tanning.rule.run [100000] = 10000 ∧ ozoneProduct.rule.run [100000] = 1000 ∧
-    remittance.run [100000, 0] = 1000 ∧ harbor.rule.run [100000] = 125 ∧ ship.rule.run [100] = 30000 ∧
+    remittance.run [100000, 0] = 1000 ∧ harbor.rule.run [100000] = 125 ∧ ship.run [100,0] = 30000 ∧
     ([0, 1, 2, 3, 4].map fun k => sport.rule.run [100000, k]) = [10000, 3000, 3000, 11000, 11000] ∧
     ([0, 1].map fun k => guns.run [100000, k, 50, 0]) = [10000, 11000] ∧ ([0, 1].map fun k => wager.rule.run [100000, k]) = [250, 2000] ∧
     ([0, 1, 2].map fun k => foreignInsurance.run [100000, k]) = [4000, 1000, 1000] := by decide +kernel
@@ -1109,7 +1121,7 @@ theorem excise_examples :
 def exciseRules : List Rule :=
   [highwayFuel.rule, aviationFuel.rule, equivalents, alternativeTax, waterway.rule, heavyAnnual, heavyUse, truckSale, truckParts, tires, guzzler,
    airTicket, airInternational, airCargo.rule, phone.rule, tanning.rule, tanningIncluded, coal, vaccine, petroleum, chemicalTax, ozone, ozoneProduct.rule,
-   sport.rule, rod, arrowShaft, guns, nfa.rule, nfaYear.rule, ship.rule, harbor.rule, foreignInsurance, bearer, remittance, wager.rule, betting]
+   sport.rule, rod, arrowShaft, guns, nfa.rule, nfaYear.rule, ship, harbor.rule, foreignInsurance, bearer, remittance, wager.rule, betting]
 def exciseParams : List Param :=
   once (highwayFuel.params ++ aviationFuel.params ++ alternativeFuel.params ++ waterway.params) ++ (equivFirst :: equivRest).map (·.first) ++
   [segment27, intl27, alaska27, arrow27, truckMarkup, regularMiles, farmMiles, hvBase, hvStep, hvPounds, hvFrom, hvTop, hvFlat, loggingCut, truckRate, truckPartsRate, truckPartsFrom, tireRate, tireHalfRate, tirePounds, tireFloor] ++
