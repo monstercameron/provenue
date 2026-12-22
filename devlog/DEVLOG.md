@@ -1194,3 +1194,23 @@ The authors do not see our lists of known gaps. So the method is tested: how man
 If a ledger misses known gaps at a similar rate, the method is no better and we say so.
 Rejected: a general condition "no exemption applies" on every rule. It would make the theorems true and leave the owner with the legal question that the software should answer.
 First: Florida sales tax and documentary stamps (s. 212.05, 212.08, ch. 201). The federal payroll sections follow when repair C is merged.
+
+### 114 · 2026-12-22 15:14:19 · RESULT · Review 010 (rewritten conditions): 25 findings, all accepted
+
+Reviewer claude-opus-5-6; seed 1010; 25 of 227 rules: 14 work, 10 give a wrong amount for an excluded or special case, 1 turns an ordinary case away, 0 cannot be answered.
+Repaired since review 007: questions that owners cannot answer. Not repaired: exclusions that nobody asks about. Nine of 13 cases that the reviewer chose for expected gaps went through.
+Most serious: the pages for a sale, a closing and a paycheck give amounts of the same rules without asking. A $300,000 construction loan with $100,000 drawn: $1,650 instead of $550. A home transferred in a divorce: $3,000 instead of $0.
+Mistake of mine: an answer to review 007 stated an order as a fact ("the boat sale asks for delivery and registration"). Corrected in that file.
+Handed over: business layer (1 to 5), repair F second order (6 to 20), a new interface order (21 to 24), ledger (25).
+
+### 115 · 2026-12-22 15:18:03 · RESULT · Repair C merged: the federal rules ask for their exceptions; first rule with an independent specification
+
+Author: claude-opus-5-6 on the leads of the fact lists for the federal rules. 261 leads: 188 became conditions, 66 became inputs, 5 changed a formula, 2 are not repaired (`research/facts/compare/notes-C.md`).
+State: 393 rules, 1,873 constants, 1,148 conditions (1,204 with the freelancer return), 60 rules without a condition, 391 of 393 rules with a theorem that fixes the answer, 3,590 theorems audited,
+536 headline theorems, 263 lemmas. Full rebuild, all checks and `go test ./...` pass on the merged tree.
+`SelfEmploymentTax` is the first rule that carries the mark "independently specified": it agrees with the specification of author 2 of `research/process/se400` with an empty list of exceptions.
+The lead compared that author's exceptions with our questions one by one: nonresident alien, approved religious exemption, church employee pay, social security of another country, optional methods. Each has a question;
+railroad pay is part of the input `ssWages`. What the mark does not say: the kinds of income in 1402(a)(1) to (17) are sorted by the owner in one question, and the comparison was read by the lead, not by an outsider.
+One rule of 393 is a proof that the method can be carried out. It is not evidence about the others.
+Not done in this repair: amounts of 2027 (the rules ask for the year instead), the carry of excess business losses, the character of built-in gain, relief for late 1065 and 1120-S returns.
+Not known: whether the 188 conditions are good. Review 010 found that 10 of 25 conditions of the sister repair let a wrong amount through. The next theorem round draws from these files too.
