@@ -581,7 +581,7 @@ def communications : Rated :=
   { fn := "MiamiDadeLocalCommunicationsTax", title := "Local communications services tax", jur := "miami-dade", cat := "excise", records := ["mdc-local-communications-services-tax"]
     cite := "ss. 202.16(3), 202.19, Fla. Stat. (2026); Dept. of Revenue, TIP 25A19-02"
     doc := "the local part of the tax on telephone, cable and streaming video service for a service address in the county: the municipality's rate plus the 0.5% that replaces the sales surtax. It is rounded separately from the state communications tax."
-    input := amt "sales" "Taxable communications services", kind := ("place", "Municipality of the service address"), first := cstItem (cstRows.headD ("", cstConversion, cstConversion)), rest := cstRows.tail.map cstItem, per := rateScale }
+    input := amt "sales" "Taxable communications services: one charge, or all taxed charges on the invoice together", kind := ("place", "Municipality of the service address"), first := cstItem (cstRows.headD ("", cstConversion, cstConversion)), rest := cstRows.tail.map cstItem, per := rateScale }
 
 def stormwater : Rule :=
   { fn := "MiamiDadeStormwaterFee", title := "Stormwater utility fee", jur := "miami-dade", cat := "fee", records := ["mdc-stormwater-utility-fee"], cite := "Miami-Dade County Implementing Order 4-87 (effective October 1, 2025)"

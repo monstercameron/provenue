@@ -191,7 +191,7 @@ Why: MiamiDadeDeedTax was proved on the county's official examples with and with
 theorem closing_total (price debt home foreign_ lives : Int) (hh : home = 0 ∨ home = 1) (hf : foreign_ = 0 ∨ foreign_ = 1) (out : Env)
     (h : closingPlan.run [price, debt, home, foreign_, lives] [] = some out) :
     closingPlan.get out "total" = MiamiDade.deedTotal.run [price, home] + Florida.mortgage.run [debt, 0] + Florida.intangible.run [debt, 0, debt, 0] ∧
-    closingPlan.get out "withheld" = if foreign_ = 1 then firpta.run [price, lives] else 0 := by
+    closingPlan.get out "withheld" = if foreign_ = 1 then firpta.run [price, lives, 0, 0, 0] else 0 := by
   have e := run_vals _ _ _ h
   have m0 : Florida.mortgage.run [0, 0] = 0 := by decide +kernel
   have i0 : Florida.intangible.run [0, 0, 0, 0] = 0 := by decide +kernel

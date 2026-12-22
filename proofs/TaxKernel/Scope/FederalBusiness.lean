@@ -9,6 +9,7 @@ open TaxKernel
 private def cfr31 : String := "federal/cfr/t26/part31.txt"
 private def cfr46 : String := "federal/cfr/t26/part46.txt"
 private def i940 : String := "federal/pubs/i940-2026.raw.txt"
+private def cfr1If (text cite quote : String) : Condition := ⟨text, cite, "federal/cfr/t26/part1.txt", quote⟩
 private def deposits (text cite quote : String) : Condition := ⟨text, "26 CFR 31.6302-1" ++ cite, cfr31, quote⟩
 
 /-! ### S corporations -/
@@ -29,6 +30,12 @@ private def passiveBase : Condition :=
 private def passiveReceipts : Condition :=
   ircIf "Gross receipts include only the gain, not the whole price, of stock and capital assets sold, and passive income is rents, royalties, dividends, interest and annuities"
     "1362" "1362(d)(3)(B), (C)" "only to the extent of the gains therefrom"
+private def passiveKinds : Condition :=
+  ircIf "The passive income leaves out interest on customers' notes for goods sold, interest of a lending business or bank, and dividends that an 80% subsidiary paid from its active business"
+    "1362" "1362(d)(3)(C)(ii) to (v)" "shall not include interest on any obligation acquired in the ordinary course of the corporation’s trade or business from its sale of property described in section 1221(a)(1)."
+private def passiveRents : Condition :=
+  cfr1If "The rents leave out what was earned with significant services to the tenants or with high costs of the rental business" "26 CFR 1.1362-2(c)(5)(ii)(B)(2)"
+    "only if, based on all the facts and circumstances, the corporation provides significant services or incurs substantial costs in the rental business"
 
 /-! ### Very large corporations -/
 private def beatCorporation : Condition :=
@@ -65,16 +72,18 @@ def federalBusiness : List (String × List Condition) :=
      ircIf "The business did not sell through a farm cooperative that passes on payments to its members" "199A" "199A(b)(7)" "patron of a specified agricultural or horticultural cooperative",
      ircIf "Any wages entered were reported on Forms W-2 no later than 60 days after their due date, and any property entered was still held and in use at the end of the year" "199A" "199A(b)(4)(C), (b)(6)(A)"
        "filed with the Social Security Administration on or before the 60th day",
-     ircIf "The owner is a person, estate or trust, not a corporation" "199A" "199A(a)" "In the case of a taxpayer other than a corporation"]),
+     ircIf "The owner is a person, estate or trust, not a corporation" "199A" "199A(a)" "In the case of a taxpayer other than a corporation",
+     cfr1If "If the business sells to a service business in which the same people own half or more, it is entered as a service business itself, or that part is left out" "26 CFR 1.199A-5(c)(2)(i)"
+       "will be treated as a separate SSTB with respect to the related parties"]),
    ("BuiltInGainTaxed", [builtInAlways, builtInWindow, builtInPool, sIncome]),
    ("BuiltInGainCarriedForward", [builtInAlways, builtInWindow, builtInPool, sIncome]),
    ("BuiltInGainsTax",
     [builtInAlways, builtInWindow, builtInPool, sIncome,
      ircIf "The losses entered come from years as a C corporation, were not used before, and capital losses are not more than the capital gains" "1374" "1374(b)(2)"
        "capital loss carryforward arising in a taxable year"]),
-   ("ExcessNetPassiveIncome", [sIncome, passiveBase, passiveReceipts]),
+   ("ExcessNetPassiveIncome", [sIncome, passiveBase, passiveReceipts, passiveKinds, passiveRents]),
    ("ExcessPassiveIncomeTax",
-    [sIncome, passiveBase, passiveReceipts,
+    [sIncome, passiveBase, passiveReceipts, passiveKinds, passiveRents,
      ircIf "The IRS has not waived the tax" "1375" "1375(d)" "the Secretary may waive the tax imposed by subsection (a) for such taxable year."]),
    ("MeetsCorporateAmtIncomeTest",
     [ircIf "The incomes entered include every company of the group and are not reduced by losses of earlier years" "59" "59(k)(1)(B), (D)" "determined without regard to section 56A(d)",
@@ -163,6 +172,18 @@ def federalBusiness : List (String × List Condition) :=
     [⟨"The price is the whole amount realized: cash, other property at its value, and debts the buyer takes over", "IRS Pub. 515 (2026)", "federal/pubs/p515-2026.raw.txt", "liability assumed by the transferee"⟩,
      ircIf "The seller gave no signed statement, with a taxpayer number, that they are not a foreign person, or the buyer knows that it is false" "1445" "1445(b)(2), (7)"
        "the transferor’s United States taxpayer identification number and that the transferor is not a foreign person.",
-     ircIf "The IRS has not set a lower amount for this sale, and no valid notice says that the gain is not recognized" "1445" "1445(b)(4), (c)(1); 26 CFR 1.1445-2(d)(2)" "as the transferor’s maximum tax liability"])]
+     ircIf "The IRS has not set a lower amount for this sale, and no valid notice says that the gain is not recognized" "1445" "1445(b)(4), (c)(1); 26 CFR 1.1445-2(d)(2)" "as the transferor’s maximum tax liability",
+     cfr1If "The buyer is not the United States, a state or a local government" "26 CFR 1.1445-2(d)(5)" "No withholding of tax is required under section 1445 with respect to any acquisition of property by the United States, a state or possession of the United States, a political subdivision thereof, or the District of Columbia.",
+     cfr1If "The buyer gets the real estate from its owner: not shares in a company, not an option that is only granted or lapses, and not property handed out by a company, partnership, trust or estate to its owners"
+       "26 CFR 1.1445-1(a), (b)(4); IRC 1445(b)(3), (6), (e)" "Section 1445(e) provides special rules requiring withholding on distributions and certain other transactions by corporations, partnerships, trusts, and estates.",
+     whenInput "way" [1] <| cfr1If "The buyer told the court or trustee about the withholding on the day of the sale, and later which amount goes to the IRS" "26 CFR 1.1445-2(d)(3)(ii)"
+       "must provide notice to the court or trustee with jurisdiction over the foreclosure action on the day the property is transferred",
+     whenInput "way" [1, 2] <| cfr1If "The IRS gets a notice within 20 days after the court's final decision or after the deed. A lender's Form 1099-A is enough if nothing is withheld" "26 CFR 1.1445-2(d)(3)(iii)"
+       "on or before the 20th day following the final determination by a court or trustee in a foreclosure action or on or before the 20th day following the date of the transfer with respect to a transfer pursuant to a deed in lieu of foreclosure",
+     whenInput "way" [2] <| cfr1If "The buyer is the only one with a mortgage, lien or other security on the property" "26 CFR 1.1445-2(d)(3)(i)(B)(1)" "The transferee is the only person with a security interest in the property",
+     whenInput "way" [2] <| cfr1If "Nobody gets money or other property for the transfer, apart from small fees" "26 CFR 1.1445-2(d)(3)(i)(B)(2)"
+       "No cash or other property (other than incidental fees incurred with respect to the transfer) is paid, directly or indirectly, to any person with respect to the transfer",
+     whenInput "way" [1, 2] <| cfr1If "The foreclosure or deed is not a way to avoid the withholding. The IRS assumes that it is one when the lender takes the property for a loan that had nothing to do with buying or improving it, and the debts exceed 90% of its value"
+       "26 CFR 1.1445-2(d)(3)(v)" "for a principal purpose of avoiding the requirements of section 1445(a), then the provisions of this paragraph (d)(3) shall not apply"])]
 
 end TaxKernel.Scope

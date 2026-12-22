@@ -264,7 +264,7 @@ Law: IRC 3(a)(1) ("In lieu of the tax imposed by section 1 ... a tax determined 
 Says: a taxable income below $100,000 lies in its row, and the tax is the rate schedule applied to the middle of that row, to the nearest dollar with halves up; from $100,000 on it is the schedule applied to the
 income itself. The example printed in the table comes out: $2,543 for a couple with $25,300, and $2,791 for a single person.
 Why: a filer without itemized deductions must use the table, so an exact computation gives a wrong line 16, by up to $6 at 24%.
-Limits: that the official table is computed this way is confirmed by comparing the first and the last whole dollar of every row and status (bench/return), not by the statute, which leaves the form of the table to the Secretary. -/
+Limits: that the official table is computed this way is confirmed by comparing the first and the last whole dollar of every row and status (bench/return), not by the statute, which leaves the form of the table to the Secretary. Ordinary income only, and no foreign income excluded on Form 2555: these are conditions of the rule, see `lineTax_foreign_income`. -/
 theorem lineTax_correct (t s : Int) (h : 0 ≤ t) :
     (t < 10000000 → (tableRowOf t).1 ≤ t ∧ t < (tableRowOf t).2 ∧ WholeOf (lineTax.run [t, s]) (tableSpec (((tableRowOf t).1 + (tableRowOf t).2) / 2) s) 100000) ∧
     (10000000 ≤ t → WholeOf (lineTax.run [t, s]) (tableSpec t s) 100000) ∧ lineTax.run [2530000, 1] = 254300 ∧ lineTax.run [2530000, 0] = 279100 := by
@@ -292,6 +292,13 @@ theorem lineTax_correct (t s : Int) (h : 0 ≤ t) :
     exact ⟨by simp only; omega, by simp only; omega, w _ (by simp only; omega) (by rw [m, ite_eq_right (by omega), ite_eq_left (by omega)]; show _ = (2500 * (t / 2500) + (2500 * (t / 2500) + 2500)) / 2; omega)⟩
   · rw [ite_eq_right a, ite_eq_right b, ite_eq_right c, ite_eq_right d]
     exact ⟨by simp only; omega, by simp only; omega, w _ (by simp only; omega) (by rw [m, ite_eq_left (by omega)]; show _ = (5000 * (t / 5000) + (5000 * (t / 5000) + 5000)) / 2; omega)⟩
+
+/-- **With excluded foreign income the table alone gives too little.**
+Law: IRC 911(f); Instructions for Form 1040 (2026 draft), line 16, Foreign Earned Income Tax Worksheet: the tax on taxable income plus the excluded amount, less the tax on the excluded amount.
+Says: a single person with $25,300 of taxable income pays $2,791. If that person had also excluded $100,000 of foreign earned income, the worksheet gives the tax on $125,300 less the tax on $100,000, which is $5,958.
+Why: the rule gave $2,791 in both cases. It does not compute the worksheet; a condition now asks about Form 2555.
+Covers: Form1040Tax -/
+theorem lineTax_foreign_income : lineTax.run [2530000, 0] = 279100 ∧ lineTax.run [2530000 + 10000000, 0] - lineTax.run [10000000, 0] = 595800 := by decide +kernel
 
 def returnRules : List Rule := [lineWhole, lineSeNet, lineSeSs, lineSeMed, lineSeHalf, lineAddMed, lineSepLimit, lineHealth, lineQbiIncome, lineTwenty, lineQbiMin, lineQbiSimple, lineEic, tableMiddle, lineTax]
 def returnParams : List Param := [wholeDollar, row5, row15, row25, row50, rowWide, tableTop, eicLimit, sepRate, sepOwnerRate, sepPayLimit, sepDollarLimit]

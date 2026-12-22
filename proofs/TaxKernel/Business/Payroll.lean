@@ -156,7 +156,7 @@ def acaYear : Rule :=
     cite := acaNoOffer.cite
     doc := "twelve monthly payments for not offering health coverage, for an employer with the same number of full-time employees in every month of 2025 and 2026; zero below 50 employees."
     inputs := [⟨"fullTime", "count", 0, 5000000, "Full-time employees, the same number in every month"⟩]
-    body := .ifEq (aleTest.app [v 0 * 12, 0, 0]) 1 (acaNoOffer.app [v 0, 0] * 12) 0 }
+    body := .ifEq (aleTest.app [v 0 * 12, 0, 0, 0, 0]) 1 (acaNoOffer.app [v 0, 0] * 12) 0 }
 
 /-! ## Theorems -/
 

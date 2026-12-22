@@ -75,7 +75,7 @@ func (c *Company) ConsiderHire() (Hire, error) {
 		}
 		return sum
 	}
-	large := func(about string, m int64) Ask { return d.ask(about, "aleTest_iff", "AcaIsLargeEmployer", m, 0, 0) }
+	large := func(about string, m int64) Ask { return d.ask(about, "aleTest_iff", "AcaIsLargeEmployer", m, 0, 0, 0, 0) }
 
 	base := c.Clone()
 	if err := base.play(Settled); err != nil {

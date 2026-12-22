@@ -479,9 +479,10 @@ theorem nonHomestead_correct (j d k a r : Int) (hd : 0 ≤ d) :
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp <;> omega
 
 /-- **The assessed value can rise in a year when the market value falls.**
-Law: s. 193.1555(3) and (4): the yearly change is limited only by 10 percent and by just value.
-Says: a building assessed at $500,000 last year whose market value drops from $1,000,000 to $900,000 is assessed at $550,000 in 2026. On the 2027 roll it would be $525,000.
-Why: a counterexample to "my value went down, so my tax goes down". The cap defers increases; it does not cancel them. Owners who budget from market trends are caught by this. -/
+Law: s. 193.1555(3) and (4), Fla. Stat.: the assessed value may rise by up to 10 percent a year and may not exceed just value; HJR 1-F (2026), art. VII, s. 4(g)(1) and (h)(1), Fla. Const.: "Beginning January 1, 2027, five percent (5%)."
+Says: for all levies except school levies, a building assessed at $500,000 last year whose market value drops from $1,000,000 to $900,000 is assessed at $550,000 in 2026. On the 2027 roll, with the 5% limit of the amendment, it would be $525,000.
+Why: a counterexample to "my value went down, so my tax goes down". The cap defers increases; it does not cancel them. Owners who budget from market trends are caught by this.
+Limits: the limit does not protect against school levies. For them the building is assessed at its market value, $900,000. -/
 theorem nonHomestead_recapture : nonHomestead.run [90000000, 50000000, 0, 0, 0] = 55000000 ∧ nonHomestead.run [90000000, 50000000, 1, 0, 0] = 52500000 := by decide +kernel
 
 /-- **A sale lifts the cap, and an extension comes on top of it.**

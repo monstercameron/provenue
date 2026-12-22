@@ -57,10 +57,15 @@ def Own.standardDeduction (status spouseItemizes additions dependent earnedIncom
 def Own.qbiThreshold (status year : Int) : Int :=
   if year = 1 then line status [20830000, 41660000, 20830000, 20832500] else line status [20175000, 40350000, 20175000, 20177500]
 
-/-- IRC 4980H(c)(2)(E): full-time employees plus the hours of the others divided "by 120", averaged over 12 months; 26 CFR 54.4980H-2(b)(1): "rounded to the next lowest whole number". -/
-def Own.averageEmployees (fullTimeMonths partTimeHours : Int) : Int := cutOff (120 * fullTimeMonths + partTimeHours) (120 * 12)
-/-- IRC 4980H(c)(2)(A): "an average of at least 50 full-time employees": 50 x 12 months x 120 hours. (B): not if the workforce exceeds 50 "for 120 days or fewer" and those in excess are seasonal. -/
-def Own.isLarge (fullTimeMonths partTimeHours seasonalOnly : Int) : Int := if ¬ Yes seasonalOnly ∧ fullTimeMonths * 120 + partTimeHours ≥ 72000 then 1 else 0
+/-- IRC 4980H(c)(2)(E): full-time employees plus the hours of the others divided "by 120", averaged over 12 months; 26 CFR 54.4980H-2(b)(1): "rounded to the next lowest whole number".
+(c)(2): the employer "may round the number of FTEs for each calendar month to the nearest one hundredth"; then the rounded months count. Twelve roundings move the year by at most 12 x 0.005 = 0.06, or 7.2 hours; a sum outside of that is no sum of rounded months.
+All in hundredths of an hour. -/
+def Own.employeeHours (fullTimeMonths partTimeHours rounds roundedEquivalents : Int) : Int :=
+  12000 * fullTimeMonths + if Yes rounds then atLeast (upTo (120 * roundedEquivalents) (100 * partTimeHours + 720)) (100 * partTimeHours - 720) else 100 * partTimeHours
+def Own.averageEmployees (fullTimeMonths partTimeHours rounds roundedEquivalents : Int) : Int := cutOff (Own.employeeHours fullTimeMonths partTimeHours rounds roundedEquivalents) (12000 * 12)
+/-- IRC 4980H(c)(2)(A): "an average of at least 50 full-time employees": 50 x 12 months x 120 hours x 100. (B): not if the workforce exceeds 50 "for 120 days or fewer" and those in excess are seasonal. -/
+def Own.isLarge (fullTimeMonths partTimeHours rounds roundedEquivalents seasonalOnly : Int) : Int :=
+  if ¬ Yes seasonalOnly ∧ Own.employeeHours fullTimeMonths partTimeHours rounds roundedEquivalents ≥ 7200000 then 1 else 0
 /-- IRC 4980H(a), (c)(1): each month, one twelfth of the yearly amount for each full-time employee, whose number "shall be reduced by 30". $3,340 for 2026 (year 0, Rev. Proc. 2025-26) and
 $3,780 for 2027 (year 1, Rev. Proc. 2026-22). -/
 def Own.noCoverage (fullTime year : Int) : Int := roundHalfUp (line year [334000, 378000] * excess fullTime 30) 12
@@ -100,8 +105,8 @@ theorem individual_fixed : Fixes individual Own.individual := fixes fun x hx _ s
 theorem standardDeduction_fixed : Fixes standardDeduction Own.standardDeduction := by
   inputs s i a d e; each_choice s <;> each_choice i <;> each_choice d <;> law [Own.standardDeduction]
 theorem qbiThreshold_fixed : Fixes qbiThreshold Own.qbiThreshold := by inputs s y; each_choice s <;> each_choice y <;> decide
-theorem aleSize_fixed : Fixes aleSize Own.averageEmployees := by inputs f h; law [Own.averageEmployees]
-theorem aleTest_fixed : Fixes aleTest Own.isLarge := by inputs f h s; each_choice s <;> law [Own.isLarge]
+theorem aleSize_fixed : Fixes aleSize Own.averageEmployees := by inputs f h r e; each_choice r <;> law [Own.averageEmployees, Own.employeeHours]
+theorem aleTest_fixed : Fixes aleTest Own.isLarge := by inputs f h r e s; each_choice r <;> each_choice s <;> law [Own.isLarge, Own.employeeHours]
 theorem acaNoOffer_fixed : Fixes acaNoOffer Own.noCoverage := by inputs n y; each_choice y <;> law [Own.noCoverage]
 theorem acaOffer_fixed : Fixes acaOffer Own.inadequateCoverage := by inputs n c y; each_choice y <;> law [Own.inadequateCoverage, Own.noCoverage]
 theorem lateDeposit_fixed : Fixes lateDeposit Own.lateDeposit := by inputs d n a p; each_choice a <;> each_choice p <;> law [Own.lateDeposit]

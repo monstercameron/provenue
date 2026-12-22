@@ -442,48 +442,57 @@ def salaryCredit : Rule :=
   { fn := "FloridaInsurerSalaryCredit", title := "Insurer's salary credit", jur := "florida", cat := "excise"
     records := ["fl-insurance-premium-tax"], cite := "s. 624.509(5), Fla. Stat. (2026); Form DR-908, Schedule IV"
     doc := "15% of the salaries of an insurer's Florida employees, at most the premium tax left after the city fire and police premium taxes and the Florida corporate income tax. A further limit applies when the credit is used."
-    inputs := [amt "salaries" "Eligible Florida salaries", amt "premiumTax" "Premium tax before credits", amt "cityTaxes" "City and fire district premium taxes paid", amt "incomeTax" "Florida corporate income tax paid this year, counting estimates on the earlier of annual filing or its due date"]
+    inputs := [amt "salaries" "Salaries of Florida employees reported for Florida reemployment tax, without commissions and without pay of licensed agents and contractors", amt "premiumTax" "Premium tax before credits", amt "cityTaxes" "City and fire district premium taxes paid", amt "incomeTax" "Florida corporate income tax paid this year, counting estimates on the earlier of annual filing or its due date"]
     body := .min (atRate (v 0) salaryRate) (.max 0 (v 1 - v 2 - v 3)) }
 def premiumNet : Rule :=
   { fn := "FloridaPremiumTaxAfterCredits", title := "Insurance premium tax after the main credits", jur := "florida", cat := "excise"
-    records := ["fl-insurance-premium-tax"], cite := "s. 624.509(4) to (7), Fla. Stat. (2026); Form DR-908, Schedules III and V"
-    doc := "the premium tax left after workers' compensation assessments, city fire and police premium taxes, corporate income tax and the salary credit. The last two together may take at most 65% of what remains after the first two. Other credits, and the retaliatory tax, come afterwards."
-    inputs := [amt "premiumTax" "Premium tax before credits", amt "compAssessments" "Workers' compensation assessment credit from DR-908 Schedule III line 1, limited to the lesser of the two amounts on the assessment schedule", amt "cityTaxes" "City and fire district premium taxes paid",
-      amt "incomeTax" "Florida corporate income tax paid this year, counting estimates on the earlier of annual filing or its due date", amt "salaryCredit" "Salary credit"]
-    body := .letE "remaining" (.max 0 (v 0 - v 1 - v 2)) <| .letE "ceiling" (atRate (v 5) creditCeiling) <| v 5 - .min (v 6) (v 3 + v 4) }
+    records := ["fl-insurance-premium-tax"], cite := "ss. 624.509(4) to (7), 624.510(3), Fla. Stat. (2026); Form DR-908, Schedules III and V"
+    doc := "the premium tax left after workers' compensation assessments, city fire and police premium taxes, corporate income tax and the salary credit. Income tax already credited against the wet marine and transportation tax does not count again. The last two together may take at most 65% of what remains after the first two. Other credits, and the retaliatory tax, come afterwards."
+    inputs := [amt "premiumTax" "Premium tax before credits", amt "compAssessments" "Workers' compensation assessment credit from DR-908 Schedule III line 1, limited to the lesser of the two amounts on the assessment schedule", amt "cityTaxes" "City and fire district premium taxes paid, less any part already credited against the wet marine and transportation tax",
+      amt "incomeTax" "Florida corporate income tax paid this year (Form F-1120, line 13), counting estimates on the earlier of annual filing or its due date. In a consolidated return only this insurer's share", amt "salaryCredit" "Salary credit (Form DR-908, Schedule IV, line 8)",
+      amt "usedOnMarine" "Part of that income tax already credited against the wet marine and transportation tax (Form DR-908, Schedule XI, line 5). Usually 0: the insurer writes no such insurance"]
+    body := .letE "remaining" (.max 0 (v 0 - v 1 - v 2)) <| .letE "ceiling" (atRate (v 6) creditCeiling) <| v 6 - .min (v 7) (.max 0 (v 3 - v 5) + v 4) }
 
 /-- **Premium tax: 1.75%, 1% on annuities, 1.6% for self-insurance funds, to the nearest cent.**
 Law: s. 624.509(1): "1.75 percent of the gross amount of such receipts", "1 percent of the gross receipts on annuity policies", "1.75 percent of the direct written premiums for bail bonds"; Form DR-908, Schedule I, lines 5 to 10: "1.60%".
 Says: the tax on each kind of premium is the nearest cent to premiums times its rate; $1,000,000 of premiums cost $17,500, $10,000, $17,500 and $16,000.
 Why: the four kinds are separate lines of the return, each with its own rate.
-Limits: the annuity tax is not due where the saving is passed on to the holders (s. 624.509(8)(b)). -/
+Limits: the annuity tax is not due where the saving is passed on to the holders (s. 624.509(8)(b)); that this is not so is a condition of the rule. -/
 theorem premiumTax_correct (x : Int) :
     Nearest (premiumTax.rule.run [x, 0]) (x * 1750) 100000 ∧ Nearest (premiumTax.rule.run [x, 1]) (x * 1000) 100000 ∧ Nearest (premiumTax.rule.run [x, 2]) (x * 1750) 100000 ∧ Nearest (premiumTax.rule.run [x, 3]) (x * 1600) 100000 ∧
     premiumTax.rule.run [100000000, 0] = 1750000 ∧ premiumTax.rule.run [100000000, 1] = 1000000 ∧ premiumTax.rule.run [100000000, 3] = 1600000 :=
   ⟨near rfl, near rfl, near rfl, near rfl, by decide +kernel, by decide +kernel, by decide +kernel⟩
 
-theorem premiumNet_eval (t w m c s : Int) : premiumNet.run [t, w, m, c, s] = max 0 (t - w - m) - min ((max 0 (t - w - m) * 65000 + 100000 / 2) / 100000) (c + s) := rfl
+theorem premiumNet_eval (t w m c s u : Int) : premiumNet.run [t, w, m, c, s, u] = max 0 (t - w - m) - min ((max 0 (t - w - m) * 65000 + 100000 / 2) / 100000) (max 0 (c - u) + s) := rfl
 
 /-- **Income tax and salary credits can never take more than 65% of the premium tax that remains.**
-Law: s. 624.509(6)(a): the two credits together "may not exceed 65 percent of the tax due under subsection (1) after deducting therefrom the taxes paid by the insurer under ss. 175.101 and 185.08 and any assessments pursuant to s. 440.51".
-Says: with R the tax left after assessments and city taxes, the result is between 35% of R (to half a cent) and R, and is never negative; when the credits fit under the limit they count in full; the result is the same as on
+Law: s. 624.509(6)(a): the two credits together "may not exceed 65 percent of the tax due under subsection (1) after deducting therefrom the taxes paid by the insurer under ss. 175.101 and 185.08 and any assessments pursuant to s. 440.51"; s. 624.510(3): income tax also counts against the wet marine and transportation tax; Form DR-908, Schedule V, lines 1 to 3: "Less: Corporate Income Tax Credit Taken against Wet Marine and Transportation Insurance Tax".
+Says: let C be the income tax paid less the part already used against the wet marine tax. With R the tax left after assessments and city taxes, the result is between 35% of R (to half a cent) and R, and is never negative; when the credits fit under the limit they count in full; the result is the same as on
 Form DR-908, Schedule V, which takes the income tax credit first (line 11) and gives the salary credit what is left (line 12).
 Why: the limit applies to the sum of two credits and to the reduced tax. Applying 65% to each credit, or to the tax before deductions, gives away money the insurer owes. -/
-theorem premiumNet_correct (t w m c s : Int) (hc : 0 ≤ c) (hs : 0 ≤ s) :
+theorem premiumNet_correct (t w m c s u : Int) (hs : 0 ≤ s) :
+    let line3 := max 0 (c - u)
     let remaining := max 0 (t - w - m)
     let line10 := halfUp.run [remaining * 65000, 100000]
-    let line11 := min c line10
+    let line11 := min line3 line10
     let line12 := min s (line10 - line11)
-    premiumNet.run [t, w, m, c, s] = remaining - line11 - line12 ∧ 0 ≤ premiumNet.run [t, w, m, c, s] ∧ premiumNet.run [t, w, m, c, s] ≤ remaining ∧
-    remaining * 35000 - 50000 ≤ 100000 * premiumNet.run [t, w, m, c, s] ∧ (100000 * (c + s) ≤ remaining * 65000 → premiumNet.run [t, w, m, c, s] = remaining - c - s) := by
+    premiumNet.run [t, w, m, c, s, u] = remaining - line11 - line12 ∧ 0 ≤ premiumNet.run [t, w, m, c, s, u] ∧ premiumNet.run [t, w, m, c, s, u] ≤ remaining ∧
+    remaining * 35000 - 50000 ≤ 100000 * premiumNet.run [t, w, m, c, s, u] ∧ (100000 * (line3 + s) ≤ remaining * 65000 → premiumNet.run [t, w, m, c, s, u] = remaining - line3 - s) := by
   simp only [premiumNet_eval, halfUp_def]
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> omega
+
+/-- **Income tax counts once, against the wet marine tax or against the premium tax.**
+Law: s. 624.510(3), Fla. Stat.; Form DR-908, Schedule V, lines 1 to 3; Form DR-908N, Schedule XI: "Total excise tax credits available for the insurance premium tax levied under s. 624.509, F.S., must be reduced by credits that are applied against the wet marine and transportation tax."
+Says: premium tax of $10,000 and income tax paid of $3,000. If $1,000 of the income tax was already used against the wet marine tax, $8,000 is left. If none was, $7,000.
+Why: the rule gave $7,000 in both cases, so the same $1,000 was credited twice.
+Covers: FloridaPremiumTaxAfterCredits -/
+theorem premiumNet_marine : premiumNet.run [1000000, 0, 0, 300000, 0, 100000] = 800000 ∧ premiumNet.run [1000000, 0, 0, 300000, 0, 0] = 700000 := by decide +kernel
 
 /-- **The salary credit is 15% of salaries but never more than the tax it is set against.**
 Law: s. 624.509(5)(a)1.: "a credit against the net tax imposed by this section equal to 15 percent of the amount paid by an insurer in salaries"; (5)(b)3.: "net tax" is the tax after the credits of subsection (4); Form DR-908, Schedule IV, line 8.
 Says: the credit is the smaller of the nearest cent to 15% of salaries and the tax left after city taxes and income tax, and never negative.
 Why: the 65% limit is a second, separate limit. An insurer with many employees and little premium meets this one first.
-Limits: an election under s. 624.509(5)(a)2. can reduce the credit further; it is not modelled. -/
+Limits: an election under s. 624.509(5)(a)2. can reduce the credit further; it is not modelled, and that there is none is a condition of the rule. -/
 theorem salaryCredit_correct (x t m c : Int) (hx : 0 ≤ x) :
     ∃ a, Nearest a (x * 15000) 100000 ∧ salaryCredit.run [x, t, m, c] = min a (max 0 (t - m - c)) ∧ 0 ≤ salaryCredit.run [x, t, m, c] := by
   refine ⟨halfUp.run [x * 15000, 100000], near rfl, rfl, ?_⟩

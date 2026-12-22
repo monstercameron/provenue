@@ -56,10 +56,11 @@ def Own.citrusWeight (pounds fruit use : Int) : Int := roundHalfUp (pounds * Own
 def Own.premiumTax (premiums kind : Int) : Int := roundHalfUp (premiums * line kind [175, 100, 175, 160]) 10000
 /-- s. 624.509(5)(a)1.: "15 percent of the amount paid by an insurer in salaries", against the net tax, that is, after the taxes of ss. 175.101 and 185.08 and the income tax. -/
 def Own.salaryCredit (salaries premiumTax cityTaxes incomeTax : Int) : Int := upTo (roundHalfUp (15 * salaries) 100) (excess premiumTax (cityTaxes + incomeTax))
-/-- s. 624.509(4) to (6): the tax less the workers' compensation assessments and the city taxes; the income tax and salary credits together "may not exceed 65 percent" of that. -/
-def Own.premiumNet (premiumTax compAssessments cityTaxes incomeTax salaryCredit : Int) : Int :=
+/-- s. 624.509(4) to (6): the tax less the workers' compensation assessments and the city taxes; the income tax and salary credits together "may not exceed 65 percent" of that.
+Form DR-908, Schedule V, line 3: income tax "Taken against Wet Marine and Transportation Insurance Tax" (s. 624.510(3)) is subtracted from the income tax first. -/
+def Own.premiumNet (premiumTax compAssessments cityTaxes incomeTax salaryCredit usedOnMarine : Int) : Int :=
   let remaining := excess premiumTax (compAssessments + cityTaxes)
-  remaining - upTo (incomeTax + salaryCredit) (roundHalfUp (65 * remaining) 100)
+  remaining - upTo (excess incomeTax usedOnMarine + salaryCredit) (roundHalfUp (65 * remaining) 100)
 /-- Form DR-908, Schedule X, percent of a premium that is fire insurance: fire 93 and 93, commercial multiple peril 15, rental condominiums 25, farmowners 15, crop 0, allied lines 5 and 5,
 homeowners 25, ocean marine 10, inland marine 12, earthquake 5. -/
 def Own.firePart (premiums kind : Int) : Int := roundHalfUp (premiums * line kind [93, 93, 15, 25, 15, 0, 5, 5, 25, 10, 12, 5]) 100
@@ -163,7 +164,7 @@ theorem citrusWeight_fixed : Fixes citrusWeight Own.citrusWeight := by inputs p 
 
 theorem premiumTax_fixed : Fixes premiumTax.rule Own.premiumTax := by inputs p k; each_choice k <;> law [Own.premiumTax]
 theorem salaryCredit_fixed : Fixes salaryCredit Own.salaryCredit := by inputs s p c i; law [Own.salaryCredit]
-theorem premiumNet_fixed : Fixes premiumNet Own.premiumNet := by inputs p a c i s; law [Own.premiumNet]
+theorem premiumNet_fixed : Fixes premiumNet Own.premiumNet := by inputs p a c i s u; law [Own.premiumNet]
 theorem firePart_fixed : Fixes firePart.rule Own.firePart := by
   inputs p k; rw [halfUp_eq (by decide)]; refine finer 1000 (h := ?_); each_choice k <;> decide
 theorem fireMarshal_fixed : Fixes fireMarshal.rule Own.fireMarshal := by inputs p; law [Own.fireMarshal]

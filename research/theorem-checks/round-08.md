@@ -62,17 +62,17 @@ All 11 findings accepted, none rejected. "Handed over" is not "repaired": this t
 
 | Theorem | Verdict | Answer | Handed over to |
 |---|---|---|---|
-| `firpta_correct` | false | accepted: a question about a foreclosure or a deed in lieu of it | repair I |
-| `excessPassive_correct` | false | accepted: recognized built-in gain is taken out of passive income, by the input's words and a condition | repair I |
-| `premiumNet_correct` | false | accepted: the input asks for income tax not yet credited against the wet marine tax | repair I |
-| `ale_cliff` | false | accepted: the rounding of each month to hundredths is the employer's choice, so it becomes an input | repair I |
-| `lineTax_correct` | false | accepted: a condition about excluded foreign income. The freelancer return asks this already; the rule alone does not | repair I |
-| `qbiIncome_correct` | false | accepted: a loss of a specified service business above the range is not carried | repair I |
+| `firpta_correct` | false | accepted: a question about a foreclosure or a deed in lieu of it | repair I: done, see [notes](../process/repair-I-notes.md) |
+| `excessPassive_correct` | false | accepted: recognized built-in gain is taken out of passive income, by the input's words and a condition | repair I: done, see [notes](../process/repair-I-notes.md) |
+| `premiumNet_correct` | false | accepted: the input asks for income tax not yet credited against the wet marine tax | repair I: done, see [notes](../process/repair-I-notes.md) |
+| `ale_cliff` | false | accepted: the rounding of each month to hundredths is the employer's choice, so it becomes an input | repair I: done, see [notes](../process/repair-I-notes.md) |
+| `lineTax_correct` | false | accepted: a condition about excluded foreign income. The freelancer return asks this already; the rule alone does not | repair I: done, see [notes](../process/repair-I-notes.md) |
+| `qbiIncome_correct` | false | accepted: a loss of a specified service business above the range is not carried | repair I: done, see [notes](../process/repair-I-notes.md) |
 | `sale_has_exactly_the_lawful_taxes` | false | accepted: the sale plan asks the question that the rule asks; the $1 for a new tire is a question or a stated limit, and the title of the theorem says less | business layer |
-| `localCommunications_correct` | scope | accepted: the input says one charge or a whole invoice, and a condition covers rounding by item | repair I |
-| `apportionment_bounds` | text | accepted: the note goes with the theorem that proves the other half | repair I |
-| `nonHomestead_recapture` | text | accepted: the note names the 5% cap and its source, and says that school levies are outside it | repair I |
-| `carSurcharge_location` | unclear | accepted: shared cars picked up outside Florida go into the list of open choices | repair I |
+| `localCommunications_correct` | scope | accepted: the input says one charge or a whole invoice, and a condition covers rounding by item | repair I: done, see [notes](../process/repair-I-notes.md) |
+| `apportionment_bounds` | text | accepted: the note goes with the theorem that proves the other half | repair I: done, see [notes](../process/repair-I-notes.md) |
+| `nonHomestead_recapture` | text | accepted: the note names the 5% cap and its source, and says that school levies are outside it | repair I: done, see [notes](../process/repair-I-notes.md) |
+| `carSurcharge_location` | unclear | accepted: shared cars picked up outside Florida go into the list of open choices | repair I: done, see [notes](../process/repair-I-notes.md) |
 
 **Eight rounds together:** 51 of 200 theorems drawn at random were false as statements about the law when they were first judged (26%; 95% interval 20% to 32%, exact binomial). By round: 8, 6, 8, 2, 5, 6, 9, 7.
 

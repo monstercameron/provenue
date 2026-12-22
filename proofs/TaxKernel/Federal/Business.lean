@@ -129,10 +129,10 @@ def qbiWidthJoint : Param := ⟨"qbiPhaseInWidthJoint", 15000000, "cents", "$150
 def qbiFull : Rule :=
   { fn := "QbiDeduction", title := "Qualified business income deduction (any income)", jur := "federal", cat := "income", records := ["fed-qbi-deduction"]
     cite := "IRC 199A(a), (b)(1) to (3), (d)(3), (i); 26 CFR 1.199A-1(d); Rev. Proc. 2025-32, sec. 4.26; Rev. Proc. 2026-35, sec. 3.28"
-    doc := "the owner's deduction for qualified business income, at any level of taxable income: 20% of the income of one business, cut back to a limit based on wages and property as taxable income passes through the phase-in range. A specified service business (health, law, accounting, consulting, finance and similar) loses the whole deduction over the same range. 20% of real estate trust dividends and publicly traded partnership income comes on top. The sum is at most 20% of taxable income less net capital gain, but at least $400 for an active business with an income of $1,000 or more ($415 and $1,030 in 2027). A business loss gives no deduction and counts in the next year."
+    doc := "the owner's deduction for qualified business income, at any level of taxable income: 20% of the income of one business, cut back to a limit based on wages and property as taxable income passes through the phase-in range. A specified service business (health, law, accounting, consulting, finance and similar) loses the whole deduction over the same range. 20% of real estate trust dividends and publicly traded partnership income comes on top. The sum is at most 20% of taxable income less net capital gain, but at least $400 for an active business with an income of $1,000 or more ($415 and $1,030 in 2027). A business loss gives no deduction and counts in the next year, except a loss of a service business when taxable income is above the range."
     inputs := [⟨"businessIncome", "cents", -25000000000, 25000000000, "Qualified business income of the business, without tips that are deducted under section 224; negative for a loss"⟩, amt "wages" "Owner's share of Form W-2 wages paid by the business" 500000000000, amt "property" "Owner's share of the unadjusted basis of qualified property" 500000000000,
       amt "taxableIncome" "Taxable income before this deduction and before the limit on itemized deductions of section 68", amt "capitalGain" "Net capital gain and qualified dividends", statusSingleSurvivor,
-      bizYesNo "serviceBusiness" "Is this a specified service business?", bizYesNo "active" "Does the owner materially participate, in general by working in the business more than 500 hours a year? (needed for the $400 minimum)",
+      bizYesNo "serviceBusiness" "Does the business work in health, law, accounting, actuarial science, performing arts, consulting, athletics, finance, brokerage, investing or trading, or does it live from the fame or skill of its people? Usually No. Also No if this work brings less than 10% of its gross receipts (5% if they are above $25 million)", bizYesNo "active" "Does the owner materially participate, in general by working in the business more than 500 hours a year? (needed for the $400 minimum)",
       signed "reitIncome" "Qualified dividends of real estate investment trusts and income of publicly traded partnerships, less losses", startYear]
     body :=
       .letE "width" (.ifEq (v 5) 1 qbiWidthJoint qbiWidth) <|
@@ -154,8 +154,8 @@ def qbiFull : Rule :=
 def builtInRecognized : Rule :=
   { fn := "BuiltInGainTaxed", title := "Built-in gain taxed this year", jur := "federal", cat := "income", records := ["fed-s-corp-built-in-gains"], cite := "IRC 1374(c)(2), (d)(2)(A)"
     doc := "the net recognized built-in gain of an S corporation for one year within five years of its conversion: the least of the net gain recognized, the taxable income, and the part of the gain built in at conversion that has not been taxed yet."
-    inputs := [amt "builtInAtStart" "Net unrealized built-in gain on the first day as an S corporation", amt "taxedBefore" "Net recognized built-in gain of earlier years in the recognition period",
-      signed "recognized" "Recognized built-in gains less recognized built-in losses of the year, plus any amount carried from last year", signed "taxableIncome" "Taxable income figured as if it were a C corporation, without loss carryforwards"]
+    inputs := [amt "builtInAtStart" "Net unrealized built-in gain on the first day as an S corporation, with income earned and costs owed on that day but not yet taxed or deducted", amt "taxedBefore" "Net recognized built-in gain of earlier years in the recognition period",
+      signed "recognized" "Recognized built-in gains less recognized built-in losses of the year, plus any amount carried from last year. Include income earned before the change to an S corporation and received this year, and deduct costs from before it that are deducted this year", signed "taxableIncome" "Taxable income figured as if it were a C corporation, without loss carryforwards"]
     body := .max 0 (.min (.min (v 2) (v 3)) (.max 0 (v 0 - v 1))) }
 def builtInCarry : Rule :=
   { fn := "BuiltInGainCarriedForward", title := "Built-in gain carried to next year", jur := "federal", cat := "income", records := ["fed-s-corp-built-in-gains"], cite := "IRC 1374(d)(2)(B); 26 CFR 1.1374-2(c)"
@@ -171,17 +171,20 @@ def builtInTax : Rule :=
 def passiveShare : Param := ⟨"passiveIncomeShare", 25000, "rate", "25 percent", "IRC 1375(b)(1)(A)(i)", usc "1375", "the passive investment income for the taxable year exceeds 25 percent of the gross receipts for the taxable year"⟩
 def excessPassive : Rule :=
   { fn := "ExcessNetPassiveIncome", title := "Excess net passive income of an S corporation", jur := "federal", cat := "income", records := ["fed-s-corp-excess-passive-income"], cite := "IRC 1375(b)"
-    doc := "the part of net passive income that is taxed: the share of passive income above 25% of gross receipts, applied to net passive income, and at most taxable income."
-    inputs := [amt "grossReceipts" "Gross receipts of the year", amt "passiveIncome" "Passive investment income of the year" 1000000000, amt "netPassiveIncome" "Passive investment income less the deductions directly connected with it" 1000000000,
-      signed "taxableIncome" "Taxable income figured as if it were a C corporation, without loss carryforwards"]
+    doc := "the part of net passive income that is taxed: the share of passive income above 25% of gross receipts, applied to net passive income, and at most taxable income. Passive income that is recognized built-in gain is left out, because the built-in gains tax covers it."
+    inputs := [amt "grossReceipts" "Gross receipts of the year, with all passive income", amt "passiveIncome" "Passive investment income of the year: rents, royalties, dividends, interest and annuities" 1000000000,
+      amt "netPassiveIncome" "Passive investment income, without the part entered below as built-in gain, less the deductions directly connected with the rest" 1000000000,
+      signed "taxableIncome" "Taxable income figured as if it were a C corporation, without loss carryforwards",
+      amt "builtInPart" "Part of the passive income that counts as recognized built-in gain, such as rent or interest earned before the company became an S corporation and paid this year (Form 1120-S, Schedule D, Part III). Usually 0; above 0 only within five years of the change from a C corporation" 1000000000]
     body :=
-      .letE "scaledIncome" (v 1 * (rateScale / passiveShare)) <|
-      .min (.max 0 (v 3)) (halfUp.app [v 2 * .max 0 (v 4 - v 0), .max 1 (v 4)]) }
+      .letE "counted" (.max 0 (v 1 - v 4)) <|
+      .letE "scaledIncome" (v 5 * (rateScale / passiveShare)) <|
+      .min (.max 0 (v 3)) (halfUp.app [v 2 * .max 0 (v 6 - v 0), .max 1 (v 6)]) }
 def passiveTax : Rule :=
   { fn := "ExcessPassiveIncomeTax", title := "Tax on excess passive income of an S corporation", jur := "federal", cat := "income", records := ["fed-s-corp-excess-passive-income"], cite := "IRC 1375(a), 11(b)"
     doc := "the 21% tax on excess net passive income of an S corporation that still has earnings from its years as a C corporation. Zero without such earnings."
     inputs := excessPassive.inputs ++ [bizYesNo "hasOldEarnings" "Does it have accumulated earnings and profits from C corporation years at year end?"]
-    body := .ifEq (v 4) 1 (corporate.app [excessPassive.app [v 0, v 1, v 2, v 3]]) 0 }
+    body := .ifEq (v 5) 1 (corporate.app [excessPassive.app [v 0, v 1, v 2, v 3, v 4]]) 0 }
 
 /-! ## Minimum taxes of very large corporations -/
 
@@ -424,10 +427,14 @@ def firptaHome : Param := ⟨"foreignSellerHomeRate", 10000, "rate", "10 percent
 def firptaFree : Param := ⟨"foreignSellerHomeExempt", 30000000, "cents", "$300,000", "IRC 1445(b)(5)", usc "1445", "the amount realized for the property does not exceed $300,000."⟩
 def firptaMid : Param := ⟨"foreignSellerHomeReducedTo", 100000000, "cents", "$1,000,000", "IRC 1445(c)(4)(B)", usc "1445", "the amount realized for such property does not exceed $1,000,000"⟩
 def firpta : Rule :=
-  { fn := "ForeignSellerWithholding", title := "Tax withheld when a foreign person sells U.S. real estate (FIRPTA)", jur := "federal", cat := "withholding", records := ["fed-firpta"], cite := "IRC 1445(a), (b)(5), (c)(4)"
-    doc := "the tax a buyer withholds from the price when the seller of U.S. real estate is a foreign person: 15%; for a home the buyer will live in, nothing up to $300,000 and 10% up to $1,000,000."
-    inputs := [amt "amountRealized" "Amount realized by the seller, usually the price", bizYesNo "buyerHome" "Is the buyer an individual who, with family, will live there on at least half of the days it is used in each of the first two years?"]
-    body := .letE "rate" (.ifEq (v 1) 1 (.ifLe (v 0) firptaFree 0 (.ifLe (v 0) firptaMid firptaHome firptaRate)) firptaRate) <| atRate (v 0) (v 2) }
+  { fn := "ForeignSellerWithholding", title := "Tax withheld when a foreign person sells U.S. real estate (FIRPTA)", jur := "federal", cat := "withholding", records := ["fed-firpta"], cite := "IRC 1445(a), (b)(5), (c)(4); 26 CFR 1.1445-1(b), 1.1445-2(d)(3)"
+    doc := "the tax a buyer withholds from the price when the seller of U.S. real estate is a foreign person: 15%; for a home the buyer will live in, nothing up to $300,000 and 10% up to $1,000,000. The share of sellers who are not foreign is left out. In a foreclosure with the notices to the court and the IRS it is at most what the former owner gets from the sale, and nothing is withheld when the only secured lender takes the property and nobody gets money."
+    inputs := [amt "amountRealized" "Amount realized for the whole property, usually the price", bizYesNo "buyerHome" "Is the buyer an individual who, with family, will live there on at least half of the days it is used in each of the first two years?",
+      amt "domesticPart" "Part of that amount that belongs to sellers who are not foreign, split by what each seller paid into the property; a married couple counts half each. Usually 0: every seller is foreign",
+      choice "way" "How does the property change hands? Usually an ordinary sale. The other two answers need notices to the IRS; without them answer: ordinary sale" ["Ordinary sale", "Foreclosure sale", "Deed to the lender in lieu of foreclosure"],
+      amt "toFormerOwner" "Only in a foreclosure sale: the amount that the court or trustee gives to the foreign former owner. Debts that the sale pays off or ends do not count. Otherwise 0"]
+    body := .letE "rate" (.ifEq (v 1) 1 (.ifLe (v 0) firptaFree 0 (.ifLe (v 0) firptaMid firptaHome firptaRate)) firptaRate) <|
+      .letE "ordinary" (atRate (.max 0 (v 0 - v 2)) (v 5)) <| .ifEq (v 3) 0 (v 6) (.ifEq (v 3) 1 (.min (v 6) (v 4)) 0) }
 
 def partnerHigh : Param := ⟨"foreignPartnerRate", 37000, "rate", "37%", "IRC 1446(b)(2)(A); IRS Pub. 515 (2026)", "federal/pubs/p515-2026.raw.txt", "ECTI is 37% for noncorporate partners and 21% for corporate partners."⟩
 def partnerSale : Param := ⟨"foreignPartnerSaleRate", 10000, "rate", "10 percent", "IRC 1446(f)(1)", usc "1446", "a tax equal to 10 percent of the amount realized on the disposition."⟩
@@ -901,15 +908,15 @@ theorem builtInTax_correct (u p n t l c : Int) (hl : 0 ≤ l) (hc : 0 ≤ c) :
     show max 0 ((max 0 (max 0 (max 0 (min (min n t) (max 0 (u - p))) - l)) * 21000 + 100000 / 2) / 100000 - c) = 0; omega
 
 /-- **Excess passive income: nothing up to 25% of receipts, then the statute's fraction.**
-Law: IRC 1375(b)(1)(A): net passive income times (passive income over 25 percent of gross receipts) over passive income; (b)(1)(B): at most taxable income.
-Says: with passive income P > 0, receipts R and net passive income N, the amount before the income limit is the nearest cent to N x (P - R/4) / P, and at most N; it is zero when P is at most a quarter of R.
+Law: IRC 1375(b)(1)(A): net passive income times (passive income over 25 percent of gross receipts) over passive income; (b)(1)(B): at most taxable income; (b)(4): passive income is determined "by not taking into account any recognized built-in gain or loss".
+Says: let P be the passive income less the part that is recognized built-in gain, with P > 0, R the receipts and N the net passive income. The amount before the income limit is the nearest cent to N x (P - R/4) / P, and at most N; it is zero when P is at most a quarter of R.
 Why: only the excess share is taxed. Taxing all passive income once the 25% line is crossed is the usual misreading.
 Limits: passive amounts up to $10 million, so that the product fits. The fraction is computed exactly; Form 1120-S instructions let it be rounded. -/
-theorem excessPassive_correct (r p n t : Int) (hr : 0 ≤ r) (hp : 0 < p) (hn : 0 ≤ n) :
-    ∃ x, Nearest x (n * max 0 (4 * p - r)) (4 * p) ∧ 0 ≤ x ∧ x ≤ n ∧ excessPassive.run [r, p, n, t] = min (max 0 t) x ∧ (4 * p ≤ r → excessPassive.run [r, p, n, t] = 0) := by
-  have e : excessPassive.run [r, p, n, t] = min (max 0 t) (halfUp.run [n * max 0 (4 * p - r), 4 * p]) := by
-    show min (max 0 t) (halfUp.run [n * max 0 (p * (100000 / 25000) - r), max 1 (p * (100000 / 25000))]) = _
-    rw [show p * (100000 / 25000) = 4 * p by omega, show max 1 (4 * p) = 4 * p by omega]
+theorem excessPassive_correct (r q n t b p : Int) (hb : p = q - b) (hr : 0 ≤ r) (hp : 0 < p) (hn : 0 ≤ n) :
+    ∃ x, Nearest x (n * max 0 (4 * p - r)) (4 * p) ∧ 0 ≤ x ∧ x ≤ n ∧ excessPassive.run [r, q, n, t, b] = min (max 0 t) x ∧ (4 * p ≤ r → excessPassive.run [r, q, n, t, b] = 0) := by
+  have e : excessPassive.run [r, q, n, t, b] = min (max 0 t) (halfUp.run [n * max 0 (4 * p - r), 4 * p]) := by
+    show min (max 0 t) (halfUp.run [n * max 0 (max 0 (q - b) * (100000 / 25000) - r), max 1 (max 0 (q - b) * (100000 / 25000))]) = _
+    rw [show max 0 (q - b) * (100000 / 25000) = 4 * p by omega, show max 1 (4 * p) = 4 * p by omega]
   have h0 : 0 ≤ n * max 0 (4 * p - r) := Int.mul_nonneg hn (by omega)
   have h1 : 0 ≤ halfUp.run [n * max 0 (4 * p - r), 4 * p] := by
     show 0 ≤ (n * max 0 (4 * p - r) + 4 * p / 2) / (4 * p); exact Int.ediv_nonneg (by omega) (by omega)
@@ -923,7 +930,15 @@ Law: IRC 1375(a)(1): the tax applies if the S corporation has "accumulated earni
 Says: without such earnings the tax is zero whatever the income; with them it is the corporate rate on the excess.
 Why: most S corporations never were C corporations and owe nothing; the flag makes that explicit.
 Limits: the IRS may waive the tax when the old earnings are paid out soon after the mistake is found (1375(d)), and then nothing is owed. That there is no waiver is a condition of the rule. -/
-theorem passiveTax_correct (r p n t : Int) : passiveTax.run [r, p, n, t, 0] = 0 ∧ passiveTax.run [r, p, n, t, 1] = corporate.run [excessPassive.run [r, p, n, t]] := ⟨rfl, rfl⟩
+theorem passiveTax_correct (r p n t b : Int) : passiveTax.run [r, p, n, t, b, 0] = 0 ∧ passiveTax.run [r, p, n, t, b, 1] = corporate.run [excessPassive.run [r, p, n, t, b]] := ⟨rfl, rfl⟩
+
+/-- **Built-in gain is not taxed a second time as passive income.**
+Law: IRC 1375(b)(4): passive income is determined "by not taking into account any recognized built-in gain or loss of the S corporation for any taxable year in the recognition period". Gross receipts have no such exception.
+Says: receipts of $600,000, passive income of $300,000 without connected deductions, high taxable income. If $100,000 of it is recognized built-in gain, the excess is $50,000 and the tax $10,500. If none of it is, the excess is $150,000 and the tax $31,500.
+Why: the rule gave the second answer in both cases. The built-in gain already bears the 21% tax of `BuiltInGainsTax`, so $21,000 would have been charged twice.
+Covers: ExcessNetPassiveIncome, ExcessPassiveIncomeTax -/
+theorem passive_without_builtIn : excessPassive.run [60000000, 30000000, 20000000, 90000000, 10000000] = 5000000 ∧ passiveTax.run [60000000, 30000000, 20000000, 90000000, 10000000, 1] = 1050000 ∧
+    excessPassive.run [60000000, 30000000, 30000000, 90000000, 0] = 15000000 ∧ passiveTax.run [60000000, 30000000, 30000000, 90000000, 0, 1] = 3150000 := by decide +kernel
 
 /-! ## Theorems: minimum taxes of very large corporations -/
 
@@ -1271,13 +1286,27 @@ theorem fdap_correct (p k r : Int) (hp : 0 ≤ p) :
   show 100000 * ((x + 100000 / 2) / 100000) ≤ _; omega
 
 /-- **Real estate bought from a foreign seller: 15%, with two cliffs for a home.**
-Law: IRC 1445(a), (b)(5), (c)(4).
-Says: the tax is the nearest cent to 15% of the price; for the buyer's own home it is zero up to $300,000 and 10% up to $1,000,000. One cent above $300,000 costs $30,000, one cent above $1,000,000 raises the tax from $100,000 to $150,000.
-Why: the lower rates apply to the whole price, not to a slice, and the buyer is liable for a shortfall. -/
-theorem firpta_correct (p h : Int) :
-    Nearest (firpta.run [p, h]) (p * (if h = 1 then (if p ≤ 30000000 then 0 else if p ≤ 100000000 then 10000 else 15000) else 15000)) 100000 ∧
-    firpta.run [30000000, 1] = 0 ∧ firpta.run [30000001, 1] = 3000000 ∧ firpta.run [100000000, 1] = 10000000 ∧ firpta.run [100000001, 1] = 15000000 :=
+Law: IRC 1445(a), (b)(5), (c)(4); 26 CFR 1.1445-1(b)(3) (sellers of whom only some are foreign).
+Says: in an ordinary sale the tax is the nearest cent to 15% of the price, less the part of sellers who are not foreign; for the buyer's own home it is zero up to $300,000 and 10% up to $1,000,000. One cent above $300,000 costs $30,000, one cent above $1,000,000 raises the tax from
+$100,000 to $150,000. Which rate applies depends on the whole price, also when only a part is taxed.
+Why: the lower rates apply to the whole price, not to a slice, and the buyer is liable for a shortfall. The theorem once covered every sale, although a foreclosure follows its own rule; see `firpta_foreclosure`. -/
+theorem firpta_correct (p h d o : Int) :
+    Nearest (firpta.run [p, h, d, 0, o]) (max 0 (p - d) * (if h = 1 then (if p ≤ 30000000 then 0 else if p ≤ 100000000 then 10000 else 15000) else 15000)) 100000 ∧
+    firpta.run [30000000, 1, 0, 0, 0] = 0 ∧ firpta.run [30000001, 1, 0, 0, 0] = 3000000 ∧ firpta.run [100000000, 1, 0, 0, 0] = 10000000 ∧ firpta.run [100000001, 1, 0, 0, 0] = 15000000 :=
   ⟨halfUp_nearest _ 100000 (by decide), by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
+
+/-- **In a foreclosure the buyer withholds at most what the former owner gets.**
+Law: 26 CFR 1.1445-2(d)(3)(i)(A): "the lesser of" the ordinary amount and "the entire amount, if any, determined by a court or trustee with jurisdiction over the matter, that accrues to the debtor/transferor"; "If the alternative amount is zero, no withholding is required"; (B): a deed in lieu
+of foreclosure.
+Says: in a foreclosure sale the tax is the smaller of the ordinary tax and the amount for the former owner, and for a deed in lieu of foreclosure it is zero. A property sold for $500,000 in a foreclosure: nothing is withheld if the former owner gets nothing, $20,000 if they get $20,000, and
+$75,000 if they get $90,000. The same price in an ordinary sale: $75,000. If a foreign and a domestic seller own half each: $37,500.
+Why: the rule gave $75,000 in every one of these cases. After a foreclosure the money goes to the lender, and the buyer would have paid the tax twice, once to the lender and once to the IRS.
+Limits: the notices to the court and the IRS, that the lender is the only secured one, that nobody gets money, and that the sale is not a way around the tax are conditions of the rule. -/
+theorem firpta_foreclosure (p h d o : Int) :
+    firpta.run [p, h, d, 1, o] = min (firpta.run [p, h, d, 0, 0]) o ∧ firpta.run [p, h, d, 2, o] = 0 ∧
+    firpta.run [50000000, 0, 0, 1, 0] = 0 ∧ firpta.run [50000000, 0, 0, 1, 2000000] = 2000000 ∧ firpta.run [50000000, 0, 0, 1, 9000000] = 7500000 ∧
+    firpta.run [50000000, 0, 0, 0, 0] = 7500000 ∧ firpta.run [50000000, 0, 25000000, 0, 0] = 3750000 :=
+  ⟨rfl, rfl, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
 
 /-- **Foreign partners: 37% or 21% of income, 10% of a sale price, and the 37% is the top rate of the tables.**
 Law: IRC 1446(b)(2) ("the highest rate of tax specified in section 1" or in section 11), 1446(f)(1); Pub. 515 (2026).

@@ -581,7 +581,7 @@ def carSurcharge : Rule :=
 Law: Rule 12A-16.002(5)(a)-(b), F.A.C.
 Says: outside Florida the normal amount applies only for a term of at least twelve months with Florida papers and no documentary rebuttal. Otherwise it is zero.
 Why: bringing a short rental into Florida is insufficient, and collecting on all long rentals misses documented continuous use elsewhere.
-Limits: the rental record supplies calendar months separately from elapsed minutes. -/
+Limits: the rental record supplies calendar months separately from elapsed minutes. That the paragraph also covers shared cars and members of a car-sharing service is our reading; proofs/AMBIGUITIES.md has the other one. -/
 theorem carSurcharge_location (m k a o y f e : Int) :
     carSurcharge.run [m,k,a,o,y,f,e] =
       if o = 1 then (if y = 1 then (if f = 1 then (if e = 1 then 0 else carSurcharge.run [m,k,a,0,0,0,0]) else 0) else 0)

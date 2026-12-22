@@ -26,9 +26,9 @@ Says: the first example gives $45,000 for every taxable income of at least $45,0
 Why: the inputs and results are copied from the regulation. The second example shows that income free of tax still counts as passive income here.
 Limits: the first example does not print the taxable income. The law caps the result at taxable income, so the theorem says from which taxable income on the printed amount holds. -/
 theorem passive_official (t : Int) (h : 4500000 ≤ t) :
-    excessPassive.run [20000000, 10000000, 9000000, t] = 4500000 ∧ excessPassive.run [100000, 40000, 40000, 25000] = 15000 := by
+    excessPassive.run [20000000, 10000000, 9000000, t, 0] = 4500000 ∧ excessPassive.run [100000, 40000, 40000, 25000, 0] = 15000 := by
   refine ⟨?_, by decide +kernel⟩
-  have e : excessPassive.run [20000000, 10000000, 9000000, t] = min (max 0 t) 4500000 := rfl
+  have e : excessPassive.run [20000000, 10000000, 9000000, t, 0] = min (max 0 t) 4500000 := rfl
   rw [e]; omega
 
 /-- **Official example: 3.8% of $20,000 is $760.**

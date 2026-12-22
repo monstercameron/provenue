@@ -83,7 +83,7 @@ def ownerTaxable : Rule :=
 def qbiIncome : Rule :=
   { fn := "QualifiedBusinessIncome", title := "Qualified business income of a sole owner", jur := "federal", cat := "income", records := ["fed-qbi-deduction", "fed-self-employment-tax"]
     cite := "IRC 199A(c)(1) to (4), 164(f); 26 CFR 1.199A-3(b)(1)(vi)"
-    doc := "a sole owner's business profit less the deductible half of the self-employment tax, the owner's health insurance and retirement deductions, items that do not count and losses carried over. A negative result gives no deduction this year and is carried to the next. A partner or an S corporation shareholder starts from the income reported on Schedule K-1 instead."
+    doc := "a sole owner's business profit less the deductible half of the self-employment tax, the owner's health insurance and retirement deductions, items that do not count and losses carried over. A negative result gives no deduction this year and counts in the next, unless the loss comes from a service business whose owner has a high income: then it never counts. A partner or an S corporation shareholder starts from the income reported on Schedule K-1 instead."
     inputs := [signed "profit" "Net profit from the business; negative for a loss", amt "seTax" "Self-employment tax of the year on this profit",
       amt "ownerDeductions" "Deductions for the owner's own health insurance and retirement plan that belong to this business",
       amt "notCounted" "Part of the profit that does not count: tips that are deducted under section 224, capital gains, dividends, and interest that does not belong to the business",
@@ -250,11 +250,18 @@ Law: IRC 164(f)(1); 199A(c)(2): a net amount "less than zero ... shall be treate
 self-employment income under section 164(f), the self-employed health insurance deduction under section 162(l), and the deduction for contributions to qualified retirement plans" as deductions of the business.
 Says: the result is profit - (half the self-employment tax, to the nearest cent) - owner's deductions - items that do not count - loss carried over, using the same half as the owner's taxable income. A loss of $1,000 gives -$1,000.
 Why: taking 20% of the full profit overstates the deduction. Using one shared half keeps the two places on the return consistent. A floor at zero, which this rule once had, loses the amount to carry forward.
-Limits: how much of the owner's deductions belongs to which business is for the caller. -/
+Limits: how much of the owner's deductions belongs to which business is for the caller. The loss of a service business of an owner above the income threshold is not carried, or only in part (26 CFR 1.199A-5(a)(2)); the conditions of the rule exclude it, see `qbiIncome_service_loss`. -/
 theorem qbiIncome_correct (p s d x l : Int) :
     (∃ h, Nearest h s 2 ∧ qbiIncome.run [p, s, d, x, l] = p - h - d - x - l ∧ ∀ q st sp n dep e o, ownerTaxable.run [p, s, q, st, sp, n, dep, e, o] = max 0 (p - h - standardDeduction.run [st, sp, n, dep, e] - q - o)) ∧
     qbiIncome.run [-100000, 0, 0, 0, 0] = -100000 :=
   ⟨⟨halfUp.run [s, 2], halfUp_nearest s 2 (by decide), rfl, fun _ _ _ _ _ _ _ => rfl⟩, by decide +kernel⟩
+
+/-- **What a carried loss does in the next year, and when it must stay out.**
+Law: IRC 199A(c)(2) (a loss counts in the next year); 26 CFR 1.199A-5(a)(2): of a specified service business "no qualified business income (QBI) ... may be taken into account by any individual whose taxable income exceeds the phase-in range".
+Says: a loss of $1,000 gives -$1,000. Entered next year beside a profit of $100,000, it leaves $99,000; without it, $100,000.
+Why: a baker's loss is carried, so the next year starts from $99,000. A consultant with $400,000 of taxable income had a loss that never counts, so the next year starts from $100,000. The rule gave -$1,000 to both and called it carried. A condition now asks whether the owner may use the result.
+Covers: QualifiedBusinessIncome -/
+theorem qbiIncome_service_loss : qbiIncome.run [-100000, 0, 0, 0, 0] = -100000 ∧ qbiIncome.run [10000000, 0, 0, 0, 100000] = 9900000 ∧ qbiIncome.run [10000000, 0, 0, 0, 0] = 10000000 := by decide +kernel
 
 /-- **Equipment worth up to $25,000 is not taxed, and above that only the excess is.**
 Law: s. 196.183(1), Fla. Stat.
