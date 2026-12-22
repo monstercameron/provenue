@@ -60,6 +60,23 @@ type RuleList struct {
 type EvalRequest struct {
 	Rule string  `json:"rule"`
 	Args []int64 `json:"args"`
+	// Choices repeats every choice input by the label that Args means. The same number can stand for another city in another rule, so a number alone is
+	// refused.
+	Choices map[string]string `json:"choices,omitempty"`
+}
+
+// Eval builds the request for a rule at one point, with the labels of its choices.
+func Eval(r Rule, args []int64) EvalRequest {
+	in := EvalRequest{Rule: r.Name, Args: args}
+	for i, ri := range r.Inputs {
+		if i < len(args) && len(ri.Choices) > 0 && args[i] >= 0 && args[i] < int64(len(ri.Choices)) {
+			if in.Choices == nil {
+				in.Choices = map[string]string{}
+			}
+			in.Choices[ri.Name] = ri.Choices[args[i]]
+		}
+	}
+	return in
 }
 
 // EvalResponse is the exact result, in the rule's unit.

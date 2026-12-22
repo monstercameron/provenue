@@ -30,7 +30,7 @@ func loadHome(ctx context.Context, _ *router.Context) (homeData, error) {
 	why, err := api.ExplainRule.Call(ctx, api.ExplainRequest{Rule: homeRule})
 	var out api.EvalResponse
 	if err == nil {
-		out, err = api.EvalRule.Call(ctx, api.EvalRequest{Rule: homeRule, Args: args})
+		out, err = api.EvalRule.Call(ctx, api.Eval(why.Rule, args))
 	}
 	if err != nil {
 		return homeData{Problem: explainProblem(ctx, err)}, nil

@@ -7,7 +7,11 @@
 // proof holds; inside that range, the proof says no operation overflows and the result equals the specification.
 package kernel
 
-import "fmt"
+import (
+	"fmt"
+	"slices"
+	"strings"
+)
 
 // RangeError reports an input outside the range covered by a rule's proof.
 type RangeError struct {
@@ -26,6 +30,24 @@ type Input struct {
 	Unit     string
 	Min, Max int64
 	Doc      string
+}
+
+// Options returns the labels of a choice input. The position of a label is its number. It returns nil for other inputs.
+func (in Input) Options() []string {
+	labels, ok := strings.CutPrefix(in.Unit, "choice:")
+	if !ok {
+		return nil
+	}
+	return strings.Split(labels, ",")
+}
+
+// Option returns the number of a label. Look it up for every rule: the numbers belong to the list of that rule. Place 16 is Miami for the utility tax on
+// electricity and Miami Gardens for the one on water, because the lists hold only the places that have the tax.
+func (in Input) Option(label string) (int64, error) {
+	if i := slices.Index(in.Options(), label); i >= 0 {
+		return int64(i), nil
+	}
+	return 0, fmt.Errorf("%s: %q is not one of its choices", in.Name, label)
 }
 
 // Condition is a fact that decides whether a rule applies at all and that the rule does not test.

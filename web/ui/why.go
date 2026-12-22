@@ -56,7 +56,7 @@ func (p *whyPanel) show(l tax.Line) {
 		var err error
 		if s.why, err = api.ExplainRule.Call(ctx, api.ExplainRequest{Rule: l.Rule}); err == nil && len(l.Args) > 0 {
 			s.repeated = true
-			s.again, err = api.EvalRule.Call(ctx, api.EvalRequest{Rule: l.Rule, Args: l.Args})
+			s.again, err = api.EvalRule.Call(ctx, api.Eval(s.why.Rule, l.Args))
 		}
 		if err != nil {
 			s.problem = explainProblem(ctx, err)

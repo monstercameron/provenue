@@ -908,3 +908,15 @@ None of these was found by a proof. All came from comparing a list of facts, wri
 Repairer A reports a slip against its order: it ran one of its own helper scripts from the session's scratchpad. It read no experiment files.
 
 Not merged yet: the statements that fix the answer of each rule (`proofs/Agreement/`), because the repairs changed the inputs of many rules. Their author brings them up to date.
+
+### 087 · 2026-12-22 13:32:16 · FINDING · An outside check of the kernel, passed on by the owner: five findings, what is true and what is done
+
+The owner had another assistant test the public kernel and build its own freelancer demo from it. It re-ran the 380 rules of that time at 30 million points with unlimited integers and found no overflow and no difference, and reports five things that are about meaning. Each was checked here before anything was changed:
+
+1. **The simple business income deduction accepts incomes above its limit.** True. $200,000 of business income with $300,000 of taxable income gives $40,000; the full rule gives $400 without wages or property. The limit stood in the description. The published freelancer return is not affected: it refuses above the limit. Handed to repair C: the rule has to test the limit itself.
+2. **The number of a place means different cities in different rules.** True, and dangerous: 16 is Miami for the utility tax on electricity and Miami Gardens for the one on water, because each list holds only the places with that tax. Done: `rules.eval` refuses a choice that comes as a bare number, asks for its label, and refuses when label and number do not match; `kernel.Input.Option` looks a number up by its label. `tools/choicecheck.py` compares the lists wherever one rule hands a choice to another: 30 places, no mismatch. A Go program that calls a rule directly with a number from another rule's list is still not stopped.
+3. **No rule for the Tax Table.** True of the version it tested. `Form1040Tax` was added today and agrees with all 2,059 rows of the printed table that the test can read, in four columns.
+4. **No earned income credit.** Still true. The freelancer return refuses below $19,540 of adjusted gross income, the same limit the other assistant chose.
+5. **351 of 380 rules record no conditions.** True of that version. Today 246 of 391 rules have conditions, 711 in all. That is not the same as having all of them.
+
+It also advises to add the self-employed health insurance and retirement deductions first. That is the next step for the freelancer return. Its package is not on this machine, so its 766 comparisons were not repeated here.

@@ -65,7 +65,7 @@ func TestEvalEqualsKernel(t *testing.T) {
 			t.Fatal(err)
 		}
 		var got api.EvalResponse
-		if code, raw := call("rules.eval", api.EvalRequest{Rule: r.Name, Args: args}, &got); code != http.StatusOK || got.Value != want || got.Unit != r.Unit {
+		if code, raw := call("rules.eval", api.Eval(describe(r), args), &got); code != http.StatusOK || got.Value != want || got.Unit != r.Unit {
 			t.Errorf("%s%v: got %d %.200s, want %d %s", r.Name, args, code, raw, want, r.Unit)
 		}
 	}
@@ -87,6 +87,9 @@ func TestRejects(t *testing.T) {
 		{"number too large for int64", "rules.eval", []byte(`{"rule":"MedicareEmployee","args":[9223372036854775808]}`), 400, ""},
 		{"not JSON", "rules.eval", []byte(`{`), 400, ""},
 		{"negative wages", "tax.paycheck", tax.PaycheckInput{Wages: -5, Frequency: tax.Biweekly}, 422, ""},
+		{"a city as a bare number", "rules.eval", api.EvalRequest{Rule: "MiamiDadeUtilityTaxWater", Args: []int64{100_00, 16}}, 422, "choice_missing"},
+		{"a number that is another city", "rules.eval", api.EvalRequest{Rule: "MiamiDadeUtilityTaxWater", Args: []int64{100_00, 16}, Choices: map[string]string{"place": "Miami"}}, 422, "choice_mismatch"},
+		{"a city without this tax", "rules.eval", api.EvalRequest{Rule: "MiamiDadeUtilityTaxWater", Args: []int64{100_00, 16}, Choices: map[string]string{"place": "Medley"}}, 422, "choice_unknown"},
 		{"unknown procedure", "rules.nothing", api.Empty{}, 404, ""},
 	} {
 		code, raw := call(c.proc, c.in, nil)
