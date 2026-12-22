@@ -796,7 +796,7 @@ def allowTobacco : Param := alc "flTobaccoAllowanceRate" "1 percent" 1000 "210.5
 def distributorAllowance : Rated :=
   { fn := "FloridaDistributorAllowance", title := "Distributor's allowance for collecting drinks and tobacco tax", jur := "florida", cat := "excise"
     records := ["fl-alcohol-excise", "fl-other-tobacco-tax"], cite := "ss. 210.55(7), 563.07, 564.06(7) and 565.13, Fla. Stat. (2026)"
-    doc := "the part of the tax a distributor keeps for keeping records and paying on time. The allowance is calculated on the eligible tax only."
+    doc := "the amount before any reduction for an incomplete report that a distributor keeps for keeping records and paying on time. The allowance is calculated on the eligible tax only."
     input := amt "taxDue" "Tax due and paid on time", kind := ("product", "Kind of product"), first := ⟨"Beer", allowBeer, []⟩
     rest := [⟨"Wine", allowWine, []⟩, ⟨"Liquor", allowLiquor, []⟩, ⟨"Tobacco products other than cigarettes and cigars", allowTobacco, []⟩], per := rateScale }
 def breakWine : Param := alc "flWineBreakageRate" "0.49 percent" 490 "561.1215(1)(a)1." "561" "For vinous beverage sales, 0.49 percent of gross tax." "rate"
@@ -875,7 +875,7 @@ def slotFees : Rule :=
   { fn := "FloridaSlotMachineYearlyFees", title := "Yearly fees of a slot machine licence", jur := "florida", cat := "fee"
     records := ["fl-slot-machine-tax"], cite := "ss. 551.106(1)(a) and 551.118(3), Fla. Stat. (2026)"
     doc := "the annual slot licence renewal fee plus the $250,000 compulsive gambling programme fee."
-    inputs := [choice "exempt" "Is the facility free of the yearly licence fee" ["No", "Yes"]]
+    inputs := [choice "exempt" "Does the commission’s renewal notice waive the yearly licence fee" ["No", "Yes"]]
     body := .letE "licence" (.ifEq (v 0) 1 0 slotLicence) <| v 1 + slotProgramme }
 def slotShare : Rule :=
   { fn := "FloridaSlotShortfallShare", title := "Slot machine shortfall surcharge", jur := "florida", cat := "excise"
@@ -1059,9 +1059,9 @@ theorem storageTanks_correct (a b c d : Int) :
 
 def parkingCeiling : Param := ⟨"flParkingSurchargeCeiling", 15000, "rate", "15 percent", fsa "166.271(1)", stat "166", "a discretionary per vehicle surcharge of up to 15 percent of the amount charged for the sale, lease, or rental of space at parking facilities within the municipality"⟩
 def miamiParking : Rule :=
-  { fn := "MiamiParkingSurcharge", title := "City of Miami parking surcharge", jur := "miami-dade", cat := "sales"
+  { fn := "MiamiParkingSurcharge", title := "City of Miami parking surcharge estimate", jur := "miami-dade", cat := "sales"
     records := ["mdc-miami-parking-surcharge"], cite := fsa "166.271"
-    doc := "the surcharge a city may add to what a public parking facility charges for one vehicle. Enter the rate the city ordinance sets; state law allows at most 15%, and the rule never goes above that."
+    doc := "an estimate at the ordinance percentage before any city collection brackets, for one vehicle at a public parking facility. Enter the rate the city ordinance sets; state law allows at most 15%, and the rule never goes above that."
     inputs := [amt "charge" "Amount charged for one vehicle", ⟨"cityRate", "rate", 0, 100000, "Rate in the city ordinance per 100,000 (15% is 15000)"⟩]
     body := atRate (v 0) (.min (v 1) parkingCeiling) }
 
