@@ -93,8 +93,8 @@ def tSurfFood := exactly MiamiDade.surfFood.rule .sale perSale
 /-! ### One document -/
 def tDeedState := exactly MiamiDade.deedState.rule .document perDeed
 def tDeedSurtax := exactly MiamiDade.deedSurtax.rule .document perDeed
-def tMortgage := exactly Florida.mortgage.rule .document perMortgage
-def tIntangible := exactly Florida.intangible.rule .document perIntangible
+def tMortgage := exactly Florida.mortgage .document perMortgage
+def tIntangible := exactly Florida.intangible .document perIntangible
 def tFirpta := exactly firpta .document perFirpta
 
 /-! ### One property tax bill -/

@@ -11,7 +11,5 @@ def floridaCorporate : List (String × List Condition) :=
    ("FloridaCorporateIncomeTax",
      [fla "220" "The corporation does business, has income or is organized in Florida, and is taxed as a corporation" "s. 220.11(1)"
         "conducting business, earning or receiving income in this state, or being a resident or citizen of this state.",
-      fla "220" "No other member of the same corporate group uses the $50,000 exemption; a consolidated return or controlled group has only one" "s. 220.14(3) and (4)"
-        "Only one exemption shall be allowed to taxpayers filing a consolidated return",
       fla "220" "The corporation does not owe the federal alternative minimum tax, for which Florida has its own calculation" "s. 220.11(4)" "the greater of the tax determined under subsection (2)"])]
 end TaxKernel.Scope
