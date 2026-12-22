@@ -1019,3 +1019,17 @@ Repair F starts: branches for conditions, every condition of the finished files 
 a415761541ea73f62c894c5419f2a3c00615b2c6ecc331f3dfb491e8b660816e  people.json
 148e36f0ba813d2fb3add967eaee68405c21809a482da335fe5b63b906bc9d9c  check.md
 ```
+
+### 097 · 2026-12-22 14:04:33 · RESULT · Second part of the law-change experiment: proofs miss one planted update mistake that both test suites catch
+
+166 mistakes were listed and frozen (SHA-256 df3b30a2...) before any was planted, then each was put into one finished program with proofs and two with strong tests, in up to three ways: 1,488 runs, 42 of them left out because the listed edit was incomplete (raw results are kept). Numbers for the cases that could be run in all three programs:
+
+| | Cases | Proofs | Tests A | Tests B |
+|---|---:|---:|---:|---:|
+| mistake in the code only | 166 | 166 | 166 | 166 |
+| repeated in theorem or expected value, right quote kept | 158 | 158 | 158 | 158 |
+| repeated, with a real quote that fits the wrong number | 156 | 155 | 156 | 156 |
+
+The one that the proofs accept is the Social Security wage base of 2026 with a true quote from the notice of 2026. Both test suites hold a payroll example published for 2027 and fail. Three more mistakes passed the proofs in cases that could not be run with the tests (Medicare rate 0.9% for 1.45%; the two supplemental withholding rates exchanged).
+
+**What we learn.** A proof and a quote made by the same person do not protect from that person's misreading; we had hoped that the quote would. An official worked example does. Two consequences for the process: the quote check should compare the year of the document with the year of the rule, and every rule that has an official worked example should state it as a theorem. Both are open.

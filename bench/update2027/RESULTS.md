@@ -62,7 +62,17 @@ This part is not in the design. For each failed run we replaced the proofs that 
 ## Files
 
 `results.json` (scores and costs), `runs/run-NN.patch` (what each run changed, without printed test data), `runs/run-NN-report.md` (its own report), `start/` (the starting packages), `ACT.txt`, `judges/` (two programs per task). Paths of the machine were shortened in patches and reports. The checksums in `frozen.sha256` were published before the first run.
-The [second part](planted-task.md), planted update mistakes, is reported apart.
+The [second part](planted-task.md) is reported apart ([results](planted/README.md)).
+
+## Second part: planted update mistakes
+
+A separate agent listed 166 mistakes that somebody could make while bringing the numbers to 2027 (last year's amount, the next row, another filing status) before it saw what any check notices. Each was planted in three finished programs: one with proofs, two with strong tests.
+
+- **The mistake is only in the code:** all 166 were noticed by all three.
+- **The author has misread the document and writes the same mistake into the theorem or the expected value, and keeps the right quote:** all of the 158 cases that could be compared were noticed by all three.
+- **The same, with a real quote that fits the wrong number:** of 156 comparable cases the two test suites noticed all, the proofs all but one: the Social Security wage base of 2026 with a true quote from the notice of 2026. The tests noticed it because they contain a worked example that the authorities had published for 2027. Among the cases that could only be run with proofs, 3 more got through.
+
+What decides here is not proof or test but an example worked out by somebody else. The proof version had fewer of them. Most mistakes sit in tables whose rows check each other, so the counts say nothing about a mistake elsewhere, nor how often people make them.
 
 ## Audit
 
