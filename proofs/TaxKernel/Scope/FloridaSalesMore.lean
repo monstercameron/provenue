@@ -28,12 +28,13 @@ def floridaSalesMore : List (String × List Condition) :=
      [fla "212" "The item was bought to be used or stored in Florida and has come to rest here" "ss. 212.05(1)(b), 212.06(6)" "used, consumed, distributed, or stored for use or consumption in this state",
       fla "212" "The item was not used outside Florida for six months or longer before it was brought in" "s. 212.06(8)(a)" "for 6 months or longer before being imported into this state"]),
    ("FloridaServiceAndRentalTax",
-     [fla "212" "For lodging: the guest is not a full-time student, on active military duty or a permanent resident, and has no written lease longer than six months" "s. 212.03(4) and (7)"
+     [whenInput "kind" [2] <| fla "212" "For lodging: the guest is not a full-time student, on active military duty or a permanent resident, and has no written lease longer than six months" "s. 212.03(4) and (7)"
         "military personnel currently on active duty who reside in the facilities described in subsection (1)",
-      fla "212" "For a service or parking: a protection service is used in Florida, and storage is not of a lawfully impounded vehicle" "ss. 212.05(1)(i), 212.03(6)(b)"
+      whenInput "kind" [1] <| fla "212" "The customer uses the service in Florida" "ss. 212.05(1)(i), 212.03(6)(b)"
         "performed in this state but used outside this state are exempt from taxation.",
-      fla "212" "For an admission: the event is not exempt, such as many events of schools, nonprofit groups or state parks" "s. 212.04(2)" "Fees for admission to state parks, including annual entrance passes.",
-      fla "212" "For a warranty: it covers taxable goods, not real property or exempt goods" "s. 212.0506(3)"
+      whenInput "kind" [3] <| fla "212" "This parking or storage charge did not arise from an impoundment ordered by public officials" "s. 212.03(6)(b)" "Charges for parking, docking, tie-down, or storage arising from a lawful impoundment are not subject to taxation under this subsection.",
+      whenInput "kind" [4] <| fla "212" "The admission is for a commercial event outside a state park, with no school or nonprofit sponsor" "s. 212.04(2)" "Fees for admission to state parks, including annual entrance passes.",
+      whenInput "kind" [0] <| fla "212" "The warranty covers movable goods sold with Florida sales tax, not a building or built-in fixture" "s. 212.0506(3)"
         "nor does it include such contracts or agreements covering tangible personal property which becomes a part of real property.",
       fla "212" "The surtax rate is that of the county of the event, or where the service, lodging or parking is provided" "s. 212.054(3)" "The event for which an admission is charged is located in the county."]),
    ("FloridaCashTotal", [fla "212" "The whole sale is paid in cash in person, and the penny is no longer made" "s. 212.12(10)(c)" "If the 1-cent piece is no longer in production"]),
@@ -44,9 +45,9 @@ def floridaSalesMore : List (String × List Condition) :=
      [fla "212" "Tax was left off a return, or no return showed it, by the due date" "s. 212.12(2)(b)" "fails to disclose the tax or fee on the return within the time required",
       fla "212" "The tax was not left off by fraud, and the state has not reduced the penalty" "s. 212.12(2)(d)" "a specific penalty of 100 percent of any unreported tax or fee."]),
    ("FloridaAmusementMachineTax",
-     [fla "212" "The receipts are from playing games on machines worked by coins, tokens or the like, not from vending or washing machines" "s. 212.02(24)"
+     [fla "212" "Customers pay by coin, token or similar device for amusement or entertainment, including games, jukeboxes and movie viewers" "s. 212.02(24)"
         "operated by coin, slug, token, coupon, or similar device for the purposes of entertainment or amusement.",
-      doc "rules/12A-15.011.txt" "The receipts are what players pay, not rent for leasing a machine to somebody else" "Rule 12A-15.011(1), F.A.C." "the rate imposed in the county where the machine is located and operated by the lessee."]),
+      doc "rules/12A-15.011.txt" "The receipts are what customers pay, not rent for leasing a machine to somebody else" "Rule 12A-15.011(1), F.A.C." "the rate imposed in the county where the machine is located and operated by the lessee."]),
    ("FloridaVendingFoodTax",
      [fla "212" "The food or drinks are sold by a machine worked by coins, cards or the like" "s. 212.0515(1)(a)" "operated by coin, currency, credit card, slug, token, coupon, or similar device",
       doc "rules/12A-15.011.txt" "The records show food and drink sales separately from other goods in the same machine" "Rule 12A-15.011(2)(c), F.A.C." "the highest divisor rate must be used",
@@ -60,18 +61,18 @@ def floridaSalesMore : List (String × List Condition) :=
    ("FloridaPackageStoreTax", [noMixed, posted false]),
    ("FloridaMixedDrinksTax", [mixed, posted false]),
    ("FloridaCommercialElectricityTax",
-     [fla "212" "The power is not for a household or for exempt industrial or farm use; with an exemption neither part of the tax is due" "ss. 212.08(7)(j), 203.01(1)(a)3."
+     [fla "212" "The meter serves business premises, not a household or residential model" "ss. 212.08(7)(j), 203.01(1)(a)3."
         "sales of utilities to residential households or owners of residential models",
       fla "212" "The surtax rate is that of the county where the power is used" "s. 212.054(3)(c)" "The consumer of utility services is located in the county."]),
    ("FloridaNewMobileHomeTax",
-     [fla "212" "The home is a new mobile home as defined for motor vehicle titles, never before titled to a buyer" "s. 212.05(1)(n)" "has the same meaning as in s. 319.001.",
-      fla "212" "The buyer does not resell the home" "s. 212.02(14)" "for any purpose other than for resale",
+     [fla "212" "The title application identifies a new mobile home never titled to a buyer" "s. 212.05(1)(n)" "has the same meaning as in s. 319.001.",
+      fla "212" "The buyer did not purchase the home for resale" "s. 212.02(14)" "for any purpose other than for resale",
       fla "212" "The surtax rate is that of the county of the buyer's address on the registration" "s. 212.054(3)(a)2." "the purchaser resides, as identified on the registration or title documents for such property."]),
    ("FloridaBoatTax",
      [fla "212" "The boat is sold, used or repaired in Florida, also by a private seller; the surtax rate is that of the county of delivery" "ss. 212.05(1)(a), 212.054(3)" "Each occasional or isolated sale of an aircraft, boat, mobile home, or motor vehicle",
-      fla "212" "The buyer is not a nonresident who takes the boat out of Florida within the time allowed, usually 10 days" "s. 212.05(1)(a)2."
+      whenInput "kind" [0] <| fla "212" "The buyer is not a nonresident who takes the boat out of Florida within the time allowed, usually 10 days" "s. 212.05(1)(a)2."
         "the nonresident purchaser removes a nonqualifying boat or an aircraft from this state within 10 days",
-      fla "212" "The boat is not merely docked in Florida for up to 20 days a year" "s. 212.08(7)(t)" "a boat upon which the state sales or use tax has not been paid is exempt from the use tax"]),
+      whenInput "kind" [0] <| fla "212" "The boat is not merely docked in Florida for up to 20 days a year" "s. 212.08(7)(t)" "a boat upon which the state sales or use tax has not been paid is exempt from the use tax"]),
    ("FloridaCommercialRentTax",
      [doc "pubs/TIP_25A01-04.txt" "The rent is for commercial space such as an office, shop, warehouse or self-storage unit, not for lodging or parking" "TIP 25A01-04"
         "include rentals of commercial office or retail space, warehouses, and self-storage units."]),
@@ -79,13 +80,16 @@ def floridaSalesMore : List (String × List Condition) :=
      [fla "212" "The sales are orders received outside Florida for goods that the seller has delivered into Florida" "s. 212.0596(1)(a)" "receives the order outside of this state",
       fla "212" "The seller does not exhibit at a Florida trade show or convention; an exhibitor registers for any remote sale" "s. 212.18(3)" "An exhibitor who makes a remote sale"]),
    ("FloridaRentalCarSurcharge",
-     [fla "212" "From a rental company: the car is licensed for hire, made for fewer than nine passengers, rented for money without a change of owner, and not a free replacement" "s. 212.0606(2) and (7)"
-        "licensed for hire and designed to carry fewer than nine passengers",
-      fla "212" "Through a peer-to-peer program: the car is registered in Florida, made for fewer than nine passengers, and shared for money without a change of owner" "s. 212.0606(3)"
-        "registered in this state and designed to carry fewer than nine passengers",
-      fla "212" "By a car-sharing member: the service charges a membership or application fee and gives access by the hour, day and night, at places without staff" "s. 212.0606(1)"
-        "requires the payment of an application fee or a membership fee",
-      doc "rules/12A-16.002.txt" "The car is rented in Florida" "Rule 12A-16.002(5), F.A.C." "leased or rented outside Florida, the lease or rental is not subject"]),
+     [fla "212" "The car is designed for fewer than nine passengers" "s. 212.0606(2)-(4)" "designed to carry fewer than nine passengers",
+      fla "212" "The customer pays for use without taking ownership" "s. 212.0606(2)-(4)" "for financial consideration and without transfer of the title",
+      whenInput "kind" [0, 2] <| fla "212" "The car is licensed for hire" "s. 212.0606(2),(4)" "a motor vehicle that is licensed for hire",
+      whenInput "kind" [0, 2] <| doc "rules/12A-16.002.txt" "This is not a motorcycle, moped, truck, trailer, camper, RV with living facilities or converted van" "Rule 12A-16.002(1)(c)"
+        "does not include any motorcycle, moped, truck, truck trailer, travel trailer, camping trailer, recreational vehicle with living facilities, or van conversion",
+      whenInput "kind" [1] <| doc "rules/12A-16.002.txt" "The shared car is registered in Florida" "Rule 12A-16.002(1)(f)" "and is registered in Florida",
+      whenInput "kind" [1] <| doc "rules/12A-16.002.txt" "The shared car is neither a rental fleet car nor used for ridesharing or carpools" "Rule 12A-16.002(1)(f)" "does not include for-hire motor vehicles, as defined in paragraph (c), or motor vehicles used for ridesharing or carpools",
+      whenInput "kind" [2] <| fla "212" "The membership agreement charges an application or membership fee" "s. 212.0606(1)(a)" "requires the payment of an application fee or a membership fee",
+      whenInput "kind" [2] <| fla "212" "Members get automated access around the clock by the hour or less, without dedicated attendants or separate fuel or basic insurance fees" "s. 212.0606(1)(a)"
+        "Only at locations that are not staffed by car-sharing service personnel employed solely for the purpose of interacting with car-sharing service members; 2. Twenty-four hours per day, 7 days per week; 3. Only through automated means, including, but not limited to, a smartphone application or an electronic membership card; 4. On an hourly basis or for a shorter increment of time; 5. Without a separate fee for refueling the motor vehicle; 6. Without a separate fee for minimum financial responsibility liability insurance"] ),
    ("FloridaNewTireFee",
      [fla "403" "The tires are new tires for motor vehicles, not recapped, sold in Florida to the final user, alone or on a vehicle" "s. 403.718(1)" "retail sales of new motor vehicle tires within this state"]),
    ("FloridaPrepaidWirelessFee",

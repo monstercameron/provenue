@@ -32,11 +32,12 @@ structure Input where
   deriving Repr, Inhabited
 
 /-- The default keeps four-field condition literals unconditional, including in independent rule files. -/
-class inductive ConditionBranch where
+inductive ConditionBranch where
   | always
   | on (input : String) (values : List Int)
   deriving Repr, Inhabited
 
+attribute [class] ConditionBranch
 instance : ConditionBranch := .always
 
 /-- A fact that decides whether a rule applies at all and that the rule does not test. The result of the rule is the tax only
