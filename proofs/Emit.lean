@@ -24,7 +24,7 @@ def goRegistry : String := Id.run do
     if r.cat = "helper" then continue
     let ins := String.join (r.inputs.map fun i =>
       s!"\t\t\t\{Name: {goStr i.name}, Unit: {goStr i.unit}, Min: {goInt i.lo}, Max: {goInt i.hi}, Doc: {goStr i.doc}},\n")
-    let conds := if r.conditions.isEmpty then "" else "\t\tConditions: []Condition{\n" ++ String.join (r.conditions.map fun c =>
+    let conds := if r.allConditions.isEmpty then "" else "\t\tConditions: []Condition{\n" ++ String.join (r.allConditions.map fun c =>
       s!"\t\t\t\{Text: {goStr c.text}, Cite: {goStr c.cite},\n\t\t\t\tSource: {goStr c.source}, Quote: {goStr c.quote}},\n") ++ "\t\t},\n"
     let args := ", ".intercalate ((List.range r.inputs.length).map fun i => s!"a[{i}]")
     out := out ++ s!"\t\{\n\t\tName: {goStr r.fn}, Title: {goStr r.title}, Jurisdiction: {goStr r.jur}, Category: {goStr r.cat},\n\t\tUnit: {goStr r.unit}, Doc: {goStr r.doc},\n\t\tLaw: {goStr r.cite},\n\t\tRecords: []string\{{", ".intercalate (r.records.map goStr)}},\n\t\tInputs: []Input\{\n{ins}\t\t},\n{conds}\t\tcall: func(a []int64) (int64, error) \{ return {r.fn}({args}) },\n\t},\n"
@@ -39,7 +39,7 @@ def paramsJson : String :=
 
 /-- Every condition with its rule, so that `tools/lawcheck.py` can compare the quotes with the archived law. -/
 def conditionsJson : String :=
-  "[\n" ++ ",\n".intercalate (Rules.flatMap fun r => r.conditions.map fun c =>
+  "[\n" ++ ",\n".intercalate (Rules.flatMap fun r => r.allConditions.map fun c =>
     s!"\{\"rule\":{json r.fn},\"text\":{json c.text},\"cite\":{json c.cite},\"source\":{json c.source},\"quote\":{json c.quote}}") ++ "\n]\n"
 
 /-- Values worth trying for one input: ends of the range and both sides of every constant in the rule. -/
@@ -92,6 +92,7 @@ def planPoint (p : Plan) : StateM Nat (List Int × List (List Int)) := do
 def words (l : List Int) : String := " ".intercalate (l.map toString)
 
 def main (args : List String) : IO Unit := do
+  unless scopeProblems.isEmpty do throw (IO.userError ("; ".intercalate scopeProblems))
   let out := args.headD "../kernel"
   IO.FS.createDirAll s!"{out}/testdata"
   let mut files : List (String × String) := []

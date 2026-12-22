@@ -277,7 +277,7 @@ func (g *game) property(ctx context.Context) h.Node {
 		}
 		var closed h.Item
 		if !o.Open {
-			label = append(label, h.T(" (closed since June)"))
+			label = append(label, h.T(" (closed since April 30)"))
 			closed = h.Data("closed", "true")
 		}
 		rows = append(rows, h.Li(optionPlain, closed, h.Span(label...), h.Span(figure, h.T(o.Amount.String()))))

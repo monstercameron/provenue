@@ -177,6 +177,8 @@ const (
 	qbiThresholdOther                           = 20_175_000      // $201,750 — Rev. Proc. 2025-32, sec. 4.26; IRC 199A(e)(2)
 	acaPaymentA                                 = 334_000         // $3,340 — Rev. Proc. 2025-26, sec. 2; IRC 4980H(c)(1)
 	acaPaymentB                                 = 501_000         // $5,010 — Rev. Proc. 2025-26, sec. 2; IRC 4980H(b)(1)
+	acaPaymentA2027                             = 378_000         // $3,780 — Rev. Proc. 2026-22, sec. 2; IRC 4980H(c)(1)
+	acaPaymentB2027                             = 567_000         // $5,670 — Rev. Proc. 2026-22, sec. 2; IRC 4980H(b)(1)
 	acaFreeEmployees                            = 30              // 30 — IRC 4980H(c)(2)(D)(i)
 	acaLargeEmployerSize                        = 50              // 50 — IRC 4980H(c)(2)(A)
 	acaHoursPerFte                              = 120             // 120 — IRC 4980H(c)(2)(E)

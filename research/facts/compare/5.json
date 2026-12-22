@@ -1,0 +1,2044 @@
+[
+ {
+  "id": "FloridaRemoteSellerMustRegister",
+  "counts": {
+   "C": 2,
+   "D": 0,
+   "M": 7,
+   "W": 1,
+   "O": 2
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The sales total lacks the statutory price adjustments.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "including any services that are a part of the sale",
+    "repair": "input: Include bundled services, noncash value and reimbursed coupons and remove qualifying discounts and trade-ins.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Delivery alone does not establish a remote sale.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "receives the order outside of this state",
+    "repair": "condition: Require a remote retail order for goods received outside Florida with delivery arranged by the seller.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Marketplace sellers may include facilitated sales in their own total.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "shall consider only those sales made outside of a marketplace",
+    "repair": "input: Ask for off-marketplace sales only.",
+    "weight": "high"
+   },
+   {
+    "kind": "W",
+    "what": "A marketplace seller with a Florida physical presence can get a negative registration answer.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "A marketplace seller who has a physical presence in this state shall register",
+    "repair": "input: Test physical presence before applying the sales threshold.",
+    "weight": "high",
+    "input": "Florida warehouse and $50,000 direct remote sales, FloridaRemoteSellerMustRegister(5000000)",
+    "ours": "0",
+    "right": "1"
+   },
+   {
+    "kind": "M",
+    "what": "Trade show exhibitors have a separate registration trigger.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "An exhibitor who makes a remote sale",
+    "repair": "condition: Exclude exhibitors from the ordinary threshold test.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaRentalCarSurcharge",
+  "counts": {
+   "C": 7,
+   "D": 0,
+   "M": 9,
+   "W": 1,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "A paid qualifying passenger rental is assumed.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "licensed for hire and designed to carry fewer than nine passengers",
+    "repair": "condition: Require a licensed for-hire vehicle below nine passengers without title transfer and exclude listed vehicles and free replacements.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Peer rentals lack vehicle eligibility checks.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "registered in this state and designed to carry fewer than nine passengers",
+    "repair": "condition: Require a paid Florida-registered shared vehicle below nine passengers without title transfer and exclude for-hire and carpool use.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Membership alone does not qualify a service.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "requires the payment of an application fee or a membership fee",
+    "repair": "condition: Confirm the statutory membership fee, access, location, vehicle control and included services.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Extensions can restart the cap.",
+    "file": "law/florida/rules/12A-16.002.txt",
+    "quote": "require any action on the part of the lessor",
+    "repair": "input: Split terms only when another agreement or lessor action is required.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Outside rentals need a location and duration test.",
+    "file": "law/florida/rules/12A-16.002.txt",
+    "quote": "leased or rented outside Florida, the lease or rental is not subject",
+    "repair": "condition: Require Florida origination or an unrebutted long-term Florida registration, licensing or title presumption.",
+    "weight": "medium"
+   },
+   {
+    "kind": "W",
+    "what": "Airport locations can be charged the membership surcharge.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "The surcharge imposed under this subsection does not apply to the lease, rental, or use of a motor vehicle from a location owned, operated, or leased by or for the benefit of an airport or airport authority.",
+    "repair": "input: Exclude member uses at covered airport locations.",
+    "weight": "medium",
+    "input": "Airport-owned pickup location, FloridaRentalCarSurcharge(120,2)",
+    "ours": "100 cents",
+    "right": "0 cents"
+   }
+  ]
+ },
+ {
+  "id": "FloridaNewTireFee",
+  "counts": {
+   "C": 4,
+   "D": 2,
+   "M": 0,
+   "W": 0,
+   "O": 3
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "The motor vehicle restriction and inclusion of tires on vehicles appear only in prose.",
+    "file": "law/florida/statutes/txt/ch403.txt",
+    "quote": "retail sales of new motor vehicle tires within this state",
+    "repair": "condition: Specify Florida motor vehicle tires including those sold with a vehicle in the count.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "FloridaBatteryFee",
+  "counts": {
+   "C": 2,
+   "D": 1,
+   "M": 3,
+   "W": 1,
+   "O": 3
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Only prose limits the count to new or remanufactured lead-acid batteries.",
+    "file": "law/florida/statutes/txt/ch403.txt",
+    "quote": "each new or remanufactured lead-acid battery sold at retail, including those sold to any governmental entity",
+    "repair": "input: Restrict the retail count to those batteries including government sales.",
+    "weight": "high"
+   },
+   {
+    "kind": "W",
+    "what": "A documented previously taxed battery can be charged again.",
+    "file": "law/florida/statutes/txt/ch403.txt",
+    "quote": "the fee shall not be imposed on any battery which has previously been taxed pursuant to s. 206.9935(2), provided the person claiming exemption from the tax can document payment of such tax.",
+    "repair": "input: Remove batteries with documented prior water quality tax.",
+    "weight": "medium",
+    "input": "One retail lead-acid battery with documented prior tax, FloridaBatteryFee(1)",
+    "ours": "150 cents",
+    "right": "0 cents"
+   },
+   {
+    "kind": "M",
+    "what": "Retail counts omit taxable dealer withdrawals.",
+    "file": "law/florida/statutes/txt/ch403.txt",
+    "quote": "dealer will owe the fee at the time the battery is withdrawn from inventory",
+    "repair": "input: Add nonresale withdrawals at the time of withdrawal.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Returns and exchanges can distort the count.",
+    "file": "law/florida/statutes/txt/ch403.txt",
+    "quote": "sale price, taxes, and fees are refunded in full",
+    "repair": "input: Credit full refunds only and exclude exchange replacements without crediting the original.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "FloridaPrepaidWirelessFee",
+  "counts": {
+   "C": 1,
+   "D": 0,
+   "M": 5,
+   "W": 0,
+   "O": 5
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "A single checkout can contain several taxable services.",
+    "file": "law/florida/statutes/txt/ch365.txt",
+    "quote": "each individual prepaid wireless service shall be considered a separate retail transaction",
+    "repair": "input: Count each prepaid service separately.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "Service eligibility and Florida sourcing are assumed.",
+    "file": "law/florida/statutes/txt/ch365.txt",
+    "quote": "service must be paid for in advance and is sold in predetermined units or dollars",
+    "repair": "condition: Require prepaid 911 access with expiring or declining units and test store, shipment or customer location.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Optional small device bundles and government sales may inflate the count.",
+    "file": "law/florida/statutes/txt/ch365.txt",
+    "quote": "10 minutes or less or $5 or less",
+    "repair": "input: Exclude state and local government and elected qualifying nonitemized bundles.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "FloridaLeaseholdValue",
+  "counts": {
+   "C": 5,
+   "D": 1,
+   "M": 9,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Government ownership appears only in prose.",
+    "file": "law/florida/rules/12C-2.005.txt",
+    "quote": "regardless of domicile, who leases property from a governmental entity in this state",
+    "repair": "condition: Require Florida governmental property regardless of lessee domicile.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Property use and rent can change the tax regime.",
+    "file": "law/florida/pubs/TIP_26C02-01.txt",
+    "quote": "undeveloped or predominantly used for a residential or commercial purpose and\nrental payments are due",
+    "repair": "condition: Require rent due on undeveloped or predominantly residential or commercial property.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Public function and exclusive organizational uses can be exempt.",
+    "file": "law/florida/statutes/txt/ch196.txt",
+    "quote": "lessee serves or performs a governmental, municipal, or public purpose or function",
+    "repair": "condition: Exclude qualifying public functions and exclusive literary, scientific, religious or charitable use.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Some leases are treated as ownership.",
+    "file": "law/florida/statutes/txt/ch196.txt",
+    "quote": "originally leased for 100 years or more, exclusive of renewal options",
+    "repair": "condition: Exclude original terms of at least a century and qualifying bond property.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "The rent exclusions are incomplete.",
+    "file": "law/florida/rules/12C-2.010.txt",
+    "quote": "taxes, interest, insurance, repairs, maintenance, exclusive franchise or concession fees, costs of utilities",
+    "repair": "input: Use only government-provided property rent net of all ancillary charges and lessee improvements.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Contract rent can differ from the required valuation base.",
+    "file": "law/florida/rules/12C-2.010.txt",
+    "quote": "significantly less than a fair market rental",
+    "repair": "input: Average non-time rent for up to five prior years and substitute comparable market rent for nominal or materially low rent.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "FloridaLeaseholdIntangibleTax",
+  "counts": {
+   "C": 3,
+   "D": 1,
+   "M": 5,
+   "W": 1,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Government ownership appears only in prose.",
+    "file": "law/florida/rules/12C-2.005.txt",
+    "quote": "regardless of domicile, who leases property from a governmental entity in this state",
+    "repair": "condition: Require Florida governmental property regardless of lessee domicile.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Property use and rent can change the tax regime.",
+    "file": "law/florida/pubs/TIP_26C02-01.txt",
+    "quote": "undeveloped or predominantly used for a residential or commercial purpose and\nrental payments are due",
+    "repair": "condition: Require rent due on undeveloped or predominantly residential or commercial property.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Public function and exclusive organizational uses can be exempt.",
+    "file": "law/florida/statutes/txt/ch196.txt",
+    "quote": "lessee serves or performs a governmental, municipal, or public purpose or function",
+    "repair": "condition: Exclude qualifying public functions and exclusive literary, scientific, religious or charitable use.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Some leases are treated as ownership.",
+    "file": "law/florida/statutes/txt/ch196.txt",
+    "quote": "originally leased for 100 years or more, exclusive of renewal options",
+    "repair": "condition: Exclude original terms of at least a century and qualifying bond property.",
+    "weight": "low"
+   },
+   {
+    "kind": "W",
+    "what": "A short final year receives a full year of tax.",
+    "file": "law/florida/rules/12C-2.010.txt",
+    "quote": "the tax apportioned based on the number of months during the year that the lease is in effect.",
+    "repair": "formula: Prorate the one-year tax by months in force before checking the minimum.",
+    "weight": "high",
+    "input": "Six months left at $400,000 annual rent, FloridaLeaseholdIntangibleTax(40000000,1)",
+    "ours": "19094 cents",
+    "right": "9547 cents"
+   }
+  ]
+ },
+ {
+  "id": "FloridaLeaseholdTaxPayment",
+  "counts": {
+   "C": 1,
+   "D": 0,
+   "M": 2,
+   "W": 1,
+   "O": 8
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The date of mailed payment lacks a postmark rule.",
+    "file": "law/florida/rules/12C-2.005.txt",
+    "quote": "The postmark date will determine the date of payment",
+    "repair": "input: Use postmark or the signature or delivery fallback when absent.",
+    "weight": "medium"
+   },
+   {
+    "kind": "W",
+    "what": "A timely payment can earn a discount when the return follows later.",
+    "file": "law/florida/rules/12C-2.005.txt",
+    "quote": "the return and payment are postmarked or delivered to the Department on or before the last day of the month",
+    "repair": "formula: Use the first cutoff met by both documents.",
+    "weight": "medium",
+    "input": "$100 tax paid in May with return in June, FloridaLeaseholdTaxPayment(10000,3)",
+    "ours": "9900 cents",
+    "right": "10000 cents"
+   }
+  ]
+ },
+ {
+  "id": "FloridaLocalCommunicationsTax",
+  "counts": {
+   "C": 10,
+   "D": 1,
+   "M": 10,
+   "W": 0,
+   "O": 2
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Taxable charges lack bundle and exclusion instructions.",
+    "file": "law/florida/statutes/txt/ch202.txt",
+    "quote": "including any property or other service",
+    "repair": "input: Remove excluded services when separately stated or supported by records and include remaining bundle charges without deducting costs.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Rate selection omits the effective date.",
+    "file": "law/florida/pubs/TIP_25A19-02.txt",
+    "quote": "all bills issued on or after January 1, 2026",
+    "repair": "input: Use the address rate in force on the bill issue date.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Service address and Florida nexus are assumed.",
+    "file": "law/florida/statutes/txt/ch202.txt",
+    "quote": "Originate or terminate in this state",
+    "repair": "condition: Check origin or termination and service location including mobile primary use and home provider rules.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "Only prose excludes satellite service.",
+    "file": "law/florida/statutes/txt/ch202.txt",
+    "quote": "does not apply to any direct-to-home satellite service",
+    "repair": "condition: Exclude direct-to-home satellite charges.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The local direct-pay ceiling is absent.",
+    "file": "law/florida/statutes/txt/ch202.txt",
+    "quote": "shall not exceed $25,000 per calendar year",
+    "repair": "condition: Exclude qualifying permit addresses or track their annual inbound interstate cap.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Interstate private circuits need allocation.",
+    "file": "law/florida/statutes/txt/ch202.txt",
+    "quote": "50 percent of such charge",
+    "repair": "input: Enter the billed half share or the termination-point share.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaGasIndexTax",
+  "counts": {
+   "C": 3,
+   "D": 1,
+   "M": 4,
+   "W": 0,
+   "O": 3
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "The distributor and retail transaction appear only in prose.",
+    "file": "law/florida/statutes/txt/ch203.txt",
+    "quote": "receives payment for the sale or transportation of natural or manufactured gas to a retail consumer in this state",
+    "repair": "condition: Require payment for a sale or transport to a Florida retail consumer.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Federal transmission companies can fall outside the definition.",
+    "file": "law/florida/statutes/txt/ch203.txt",
+    "quote": "owning or operating local electric or natural or manufactured gas utility distribution facilities",
+    "repair": "condition: Confirm eligible local distribution facilities.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Some delivered gas is exempt.",
+    "file": "law/florida/statutes/txt/ch203.txt",
+    "quote": "for resale or for use as fuel in the generation of electricity",
+    "repair": "input: Exclude documented resale, generation, production, transport use and eligible energy or feedstock deliveries.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "FloridaFuelTax",
+  "counts": {
+   "C": 4,
+   "D": 2,
+   "M": 5,
+   "W": 0,
+   "O": 3
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Physical fuel movement need not trigger tax.",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "removal of diesel fuel in this state from a terminal",
+    "repair": "condition: Require a taxable removal, entry or blend and exclude incoming propulsion fuel.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Blends can contain previously taxed diesel.",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "previously taxed diesel fuel used to produce the blended diesel fuel",
+    "repair": "input: Subtract taxed feedstock gallons.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Some terminal deliveries are exempt.",
+    "file": "law/florida/rules/12B-5.050.txt",
+    "quote": "500 gallons or more per delivery",
+    "repair": "condition: Exclude qualifying federal deliveries and certified on-farm diesel.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "Only the title and description restrict gasoline to Miami-Dade.",
+    "file": "law/florida/pubs/fuel_2026_chart.txt",
+    "quote": "Miami-Dade   $0.220    $0.00125    $0.01     $0.06      $0.03     $0.099    $0.199    $0.159    $0.040       $0.42025",
+    "repair": "condition: Confirm the gasoline is for taxable sale or use in Miami-Dade.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "The selector says diesel while only the description specifies undyed diesel.",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "satisfies the dyeing and marking requirements",
+    "repair": "condition: Require taxable undyed diesel and route dyed fuel separately.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "FloridaSurplusLinesTax",
+  "counts": {
+   "C": 1,
+   "D": 0,
+   "M": 8,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Gross premium includes charges under other names.",
+    "file": "law/florida/statutes/txt/ch626.txt",
+    "quote": "assessment, or any membership, policy, survey, inspection, service, or similar fee",
+    "repair": "input: Include assessments and related insurance charges and exclude the statutory service fee.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Insurer status alone does not establish placement.",
+    "file": "law/florida/statutes/txt/ch626.txt",
+    "quote": "surplus lines agent shall collect from the insured",
+    "repair": "condition: Require qualifying placement through a licensed Florida surplus lines agent.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Multistate coverage needs a home-state test.",
+    "file": "law/florida/statutes/txt/ch626.txt",
+    "quote": "state is the home state",
+    "repair": "condition: Use the entire premium when Florida is the home state.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Government risks and specified transport policies can be exempt.",
+    "file": "law/florida/statutes/txt/ch626.txt",
+    "quote": "risks of the state government or its agencies, or of any county or municipality",
+    "repair": "condition: Exclude government risks and qualifying marine, cargo and aircraft policies after checking use.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaSurplusLinesServiceFee",
+  "counts": {
+   "C": 1,
+   "D": 0,
+   "M": 4,
+   "W": 0,
+   "O": 3
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Gross premium includes charges under other names.",
+    "file": "law/florida/statutes/txt/ch626.txt",
+    "quote": "assessment, or any membership, policy, survey, inspection, service, or similar fee",
+    "repair": "input: Include assessments and related insurance charges and exclude the statutory service fee.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Policy reportability is assumed.",
+    "file": "law/florida/statutes/txt/ch626.txt",
+    "quote": "each surplus lines policy or document reported",
+    "repair": "condition: Require a reportable eligible placement through a licensed agent.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "FloridaDailyInterestFactor",
+  "counts": {
+   "C": 2,
+   "D": 0,
+   "M": 0,
+   "W": 0,
+   "O": 5
+  },
+  "open": []
+ },
+ {
+  "id": "FloridaInterest",
+  "counts": {
+   "C": 5,
+   "D": 1,
+   "M": 4,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Only prose directs splitting across rate periods.",
+    "file": "law/florida/pubs/TIP_26ADM-06.txt",
+    "quote": "Multiply the amount of tax due by the number of days late",
+    "repair": "input: Require a separate day count per period and add rounded results.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The schedule is not universal.",
+    "file": "law/florida/rules/12-3.0015.txt",
+    "quote": "all taxes listed in Section 213.05",
+    "repair": "condition: Confirm a covered deficiency outside chapter 220 with no lower statutory rate.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Post-notice days can be overcounted.",
+    "file": "law/florida/statutes/txt/ch213.txt",
+    "quote": "paid within 30 days after the date of such billing or notice and demand",
+    "repair": "input: Stop at notice for qualifying balances paid within thirty days.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "FloridaCollectionFee",
+  "counts": {
+   "C": 1,
+   "D": 1,
+   "M": 5,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The minimum applies per collection event.",
+    "file": "law/florida/statutes/txt/ch213.txt",
+    "quote": "$10 for each collection event, whichever is greater",
+    "repair": "input: Limit each call to one event pending clarification of aggregation.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "An unpaid balance alone does not establish a covered collection event.",
+    "file": "law/florida/statutes/txt/ch213.txt",
+    "quote": "Timely file a complete return",
+    "repair": "condition: Check the administered tax and qualifying filing, payment or final audit failure.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "Only prose anchors the wait to the first notice.",
+    "file": "law/florida/statutes/txt/ch213.txt",
+    "quote": "within 90 days following initial notification of the collection event",
+    "repair": "condition: Require a positive balance ninety days after initial notification.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Extraordinary circumstances may reduce the fee.",
+    "file": "law/florida/statutes/txt/ch213.txt",
+    "quote": "may waive or reduce the fee",
+    "repair": "condition: Confirm no waiver or reduction including employee cases where principals lacked knowledge.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaCorporateUnderpayment",
+  "counts": {
+   "C": 2,
+   "D": 1,
+   "M": 7,
+   "W": 0,
+   "O": 4
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The final tax input omits the no-return fallback and credit treatment.",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "90 percent of the tax shown on the return",
+    "repair": "input: Use annual tax net of allowable credits including actual tax when unfiled.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "A shortfall can appear below the estimated tax filing threshold.",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "can reasonably be expected to be more than $2,500",
+    "repair": "condition: Require expected tax above the declaration threshold.",
+    "weight": "high"
+   },
+   {
+    "kind": "D",
+    "what": "Only prose limits the computation to four installments.",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "if the minimum tax requirement of s. 220.24(1) is first met",
+    "repair": "condition: Require the ordinary four-payment schedule.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "Amendments and short years can change the schedule.",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "remaining installments, if any, shall be ratably increased or decreased",
+    "repair": "condition: Require an unamended full year.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The timely payment figure depends on special deadlines.",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "last Saturday or Sunday of June",
+    "repair": "input: Apply the June weekend and transitional June year-end rules when determining timely payments.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "FloridaEstimatedTaxPenalty",
+  "counts": {
+   "C": 3,
+   "D": 0,
+   "M": 8,
+   "W": 0,
+   "O": 8
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "A later installment payment may only partly cure an earlier shortfall.",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "only to the extent such payment exceeds the amount of the installment",
+    "repair": "input: Split accrual at each payment and apply only the excess after covering the current installment.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "An apparent shortfall may escape charges under the cumulative payment exception.",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "total amount of all such payments made on or before the last date",
+    "repair": "condition: Require a declaration obligation and check cumulative payments against both schedules subject to prior-year eligibility.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "Some June year ends have an earlier accrual cutoff.",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "taxable years beginning before January 1, 2026, for taxpayers with a taxable year ending June 30",
+    "repair": "input: Use the fourth-month cutoff for applicable pre-2026 starts.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Short periods require special rules.",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "taxable years of less than 12 months",
+    "repair": "condition: Require an ordinary full year.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaEstimatedTaxInterest",
+  "counts": {
+   "C": 3,
+   "D": 3,
+   "M": 8,
+   "W": 0,
+   "O": 8
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "A later installment payment may only partly cure an earlier shortfall.",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "only to the extent such payment exceeds the amount of the installment",
+    "repair": "input: Split accrual at each payment and apply only the excess after covering the current installment.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "An apparent shortfall may escape charges under the cumulative payment exception.",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "total amount of all such payments made on or before the last date",
+    "repair": "condition: Require a declaration obligation and check cumulative payments against both schedules subject to prior-year eligibility.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "Some June year ends have an earlier accrual cutoff.",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "taxable years beginning before January 1, 2026, for taxpayers with a taxable year ending June 30",
+    "repair": "input: Use the fourth-month cutoff for applicable pre-2026 starts.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Short periods require special rules.",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "taxable years of less than 12 months",
+    "repair": "condition: Require an ordinary full year.",
+    "weight": "low"
+   },
+   {
+    "kind": "D",
+    "what": "Only prose warns that the form uses floating interest instead of the fixed statutory rate.",
+    "file": "law/florida/pubs/f2220.txt",
+    "quote": "A floating rate of interest applies",
+    "repair": "input: Select the calculation basis explicitly and split the floating calculation by rate period.",
+    "weight": "high"
+   }
+  ]
+ },
+ {
+  "id": "FloridaCorporateLatePenaltyOnTax",
+  "counts": {
+   "C": 3,
+   "D": 1,
+   "M": 7,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The base lacks the credit eligibility date.",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "credit against the tax which was properly allowable",
+    "repair": "input: Deduct credits allowable on the filing deadline.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The applicable filing obligation and extended deadline are assumed.",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "failure to file any tax return required under this chapter on the date prescribed therefor, including any extensions",
+    "repair": "condition: Check required returns or federal change notices and use the extended date including disaster relief.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Separate filing depends on entity status.",
+    "file": "law/florida/rules/12C-1.022.txt",
+    "quote": "except for taxable years when they are liable for the federal tax",
+    "repair": "condition: Check S corporation liability, disregarded status and exempt organization filing triggers.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "Only the description limits this branch to tax due.",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "amount of tax due with such return",
+    "repair": "condition: Require positive net tax or use the combined penalty rule.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "FloridaCorporateLatePenalty",
+  "counts": {
+   "C": 4,
+   "D": 0,
+   "M": 9,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The base lacks the credit eligibility date.",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "credit against the tax which was properly allowable",
+    "repair": "input: Deduct credits allowable on the filing deadline.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The applicable filing obligation and extended deadline are assumed.",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "failure to file any tax return required under this chapter on the date prescribed therefor, including any extensions",
+    "repair": "condition: Check required returns or federal change notices and use the extended date including disaster relief.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Separate filing depends on entity status.",
+    "file": "law/florida/rules/12C-1.022.txt",
+    "quote": "except for taxable years when they are liable for the federal tax",
+    "repair": "condition: Check S corporation liability, disregarded status and exempt organization filing triggers.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Zero unpaid tax alone does not qualify for the flat charge.",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "also are required to file a federal income tax return",
+    "repair": "condition: Require no tax shown, a federal return obligation and no assessed percentage penalty.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "FloridaReemploymentLatePenalty",
+  "counts": {
+   "C": 1,
+   "D": 1,
+   "M": 2,
+   "W": 0,
+   "O": 2
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Only prose identifies the late report independently of payment.",
+    "file": "law/florida/statutes/txt/ch443.txt",
+    "quote": "fails to file any report required by the Department of Commerce or its tax collection service provider",
+    "repair": "condition: Require a delinquent quarterly report.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Accepted good reason excuses the penalty.",
+    "file": "law/florida/statutes/txt/ch443.txt",
+    "quote": "has good reason for failing to file",
+    "repair": "condition: Confirm no approved excuse.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Assessment and accrual can stop at different dates.",
+    "file": "law/florida/statutes/txt/ch443.txt",
+    "quote": "only through the date of the issuance of the final assessment notice",
+    "repair": "input: Distinguish final notice from subsequent filing.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaLeasedWorkerReemploymentTax",
+  "counts": {
+   "C": 3,
+   "D": 2,
+   "M": 8,
+   "W": 0,
+   "O": 3
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Year-to-date wages can omit a predecessor.",
+    "file": "law/florida/statutes/txt/ch443.txt",
+    "quote": "first $7,000 of remuneration paid to the individual by an employer or his or her predecessor",
+    "repair": "input: Include qualifying predecessor wages in the annual cap.",
+    "weight": "high"
+   },
+   {
+    "kind": "D",
+    "what": "Per-paycheck amounts can differ from rounded quarterly contributions.",
+    "file": "law/florida/pubs/rt6n.txt",
+    "quote": "Multiply Line 4 by tax rate",
+    "repair": "condition: Mark the calculation as an estimate and settle on aggregate quarterly wages.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Gross pay can include excluded benefits.",
+    "file": "law/florida/statutes/txt/ch443.txt",
+    "quote": "including commissions, bonuses, back pay awards",
+    "repair": "input: Use statutory remuneration net of excluded meals and other benefits.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "The licensing and client relationship are assumed.",
+    "file": "law/florida/statutes/txt/ch443.txt",
+    "quote": "valid and active license under chapter 468",
+    "repair": "condition: Require an eligible licensed recordkeeping company and supplied workers under contract.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The method selector allows an invalid client election.",
+    "file": "law/florida/statutes/txt/ch443.txt",
+    "quote": "30 days after the date the license is granted",
+    "repair": "condition: Require a timely written irrevocable election covering all clients and separate reporting.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Special federal circumstances can displace the wage ceiling.",
+    "file": "law/florida/statutes/txt/ch443.txt",
+    "quote": "unless that part of the remuneration is subject to a tax, under a federal law",
+    "repair": "condition: Confirm the normal annual cap applies.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaStampTaxLatePenalty",
+  "counts": {
+   "C": 2,
+   "D": 0,
+   "M": 3,
+   "W": 0,
+   "O": 2
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The minimum applies automatically even where late payment and late filing guidance diverge.",
+    "file": "law/florida/statutes/txt/ch201.txt",
+    "quote": "less than $10 for failure to timely file a tax return required",
+    "repair": "condition: Identify the triggering deficiency and require late filing for the undisputed minimum.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Established fraud substitutes a different penalty.",
+    "file": "law/florida/statutes/txt/ch201.txt",
+    "quote": "200 percent of the deficiency",
+    "repair": "condition: Exclude proven fraud from the ordinary calculation.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaGrossReceiptsLatePenalty",
+  "counts": {
+   "C": 3,
+   "D": 1,
+   "M": 0,
+   "W": 0,
+   "O": 2
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Only prose ties lateness to utility reporting and payment.",
+    "file": "law/florida/statutes/txt/ch203.txt",
+    "quote": "fails to timely report and pay any tax imposed on gross receipts from utility services",
+    "repair": "condition: Require a covered utility delinquency and flag a single failure for review.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "FloridaNonHomesteadAssessedValue",
+  "counts": {
+   "C": 4,
+   "D": 2,
+   "M": 9,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The rule assumes a continuing eligible assessment.",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "nine or fewer dwelling units, including vacant property zoned and platted for residential use",
+    "repair": "condition: Check the residential unit class, competing limits and first eligible year.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "Only prose directs a reset after a sale or major improvement.",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "cumulative transfer of control or of more than 50 percent",
+    "repair": "input: Test ownership and control changes and qualifying improvement thresholds before capping.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "Some transfers preserve the cap.",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "between husband and wife",
+    "repair": "input: Exclude qualifying corrections, title conversions, public trading and residential spousal transfers.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The cap can absorb improvements or parcel changes.",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "changes, additions, or improvements to nonresidential real property shall be assessed at just value",
+    "repair": "input: Separate completed additions, shared improvements, split gains and removed value.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "Disaster replacements have separate assessment protections.",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "does not exceed 1,500 square feet",
+    "repair": "input: Check replacement timing, size, property class and use.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "FloridaTangiblePropertyTax",
+  "counts": {
+   "C": 3,
+   "D": 0,
+   "M": 9,
+   "W": 1,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Multisite and centrally assessed property can receive duplicate exemptions.",
+    "file": "law/florida/statutes/txt/ch196.txt",
+    "quote": "based on the proportion of just value",
+    "repair": "input: Allocate one county exemption across authorities by just value.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The site value may include ineligible property.",
+    "file": "law/florida/statutes/txt/ch192.txt",
+    "quote": "capable of manual possession and whose chief value is intrinsic",
+    "repair": "condition: Require taxable district business equipment excluding inventory, household goods, excluded vehicles and presumed tangible mobile homes.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Separate owners may qualify independently.",
+    "file": "law/florida/pubs/page_property_tpp.txt",
+    "quote": "separate and distinct owners and each files a return",
+    "repair": "input: Split recognized owners filing separate returns.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Eligibility can depend on a waiver or appraiser decision.",
+    "file": "law/florida/statutes/txt/ch196.txt",
+    "quote": "must file an initial return on which the exemption is taken",
+    "repair": "condition: Check initial filing, subsequent value and any discretionary waiver.",
+    "weight": "high"
+   },
+   {
+    "kind": "W",
+    "what": "The site calculation deducts the exemption after a missed required filing.",
+    "file": "law/florida/statutes/txt/ch196.txt",
+    "quote": "The exemption provided in this section does not apply in any year a taxpayer fails to timely file a return that is not waived",
+    "repair": "input: Condition the deduction on timely filing or a valid waiver.",
+    "weight": "high",
+    "input": "Untimely mandatory return without waiver, $50,000 assessed at 10 mills, FloridaTangiblePropertyTax(5000000,100000)",
+    "ours": "25000 cents",
+    "right": "50000 cents"
+   }
+  ]
+ },
+ {
+  "id": "FloridaTangibleNoReturnPenalty",
+  "counts": {
+   "C": 1,
+   "D": 1,
+   "M": 6,
+   "W": 0,
+   "O": 4
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The input omits statutory references to penalties and interest.",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "total of all ad valorem personal property taxes, penalties and interest levied",
+    "repair": "input: Identify existing levies and charges and flag unresolved ordering.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The penalty can apply despite a filing waiver or extension.",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "Tangible personal property—April 1",
+    "repair": "condition: Check initial and discretionary waivers, value and the extended April deadline.",
+    "weight": "high"
+   },
+   {
+    "kind": "D",
+    "what": "Only prose requires a missing return.",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "no return is filed",
+    "repair": "condition: Require the return to remain unfiled.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "FloridaTangibleLatePenalty",
+  "counts": {
+   "C": 2,
+   "D": 0,
+   "M": 7,
+   "W": 0,
+   "O": 3
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The input omits statutory references to penalties and interest.",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "total of all ad valorem personal property taxes, penalties and interest levied",
+    "repair": "input: Identify existing levies and charges and flag unresolved ordering.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The penalty can apply despite a filing waiver or extension.",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "Tangible personal property—April 1",
+    "repair": "condition: Check initial and discretionary waivers, value and the extended April deadline.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "Good cause can reduce the late charge.",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "not intentional or made with the intent to evade",
+    "repair": "condition: Check for an appraiser waiver or reduction.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaPropertyDiscountRate",
+  "counts": {
+   "C": 5,
+   "D": 0,
+   "M": 6,
+   "W": 1,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The ordinary schedule can be applied to ineligible bills.",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "assessed on the county tax rolls and collected by the county tax collector",
+    "repair": "condition: Require a county roll payment before delinquency outside an installment plan.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Payment day lacks delivery rules.",
+    "file": "law/florida/rules/12D-13.002.txt",
+    "quote": "postmark for mailed tax payments",
+    "repair": "input: Use postmark or designated electronic submission date as applicable.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Corrected bills can retain or restart discounts.",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "discount rate for early payment applicable at the time of the request",
+    "repair": "input: Ask for correction type, request date and reissue date and flag conflicting board guidance.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Partial payments ordinarily lose the discount.",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "partial payment is not eligible",
+    "repair": "condition: Confirm full payment or an accepted small shortfall.",
+    "weight": "medium"
+   },
+   {
+    "kind": "W",
+    "what": "A Sunday month-end can reduce the discount a day too early.",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "If the discount period ends on a Saturday, Sunday, or legal holiday, the discount period, including the zero percent period, extends to the next working day, if payment is delivered to the designated collection office of the tax collector.",
+    "repair": "formula: Extend the period for qualifying next-working-day office delivery.",
+    "weight": "high",
+    "input": "Notice November 1, 2026 and designated office delivery Monday February 1, 2027, FloridaPropertyDiscountRate(1,93)",
+    "ours": "1000 per 100000",
+    "right": "2000 per 100000"
+   }
+  ]
+ },
+ {
+  "id": "FloridaPropertyTaxPayment",
+  "counts": {
+   "C": 5,
+   "D": 0,
+   "M": 6,
+   "W": 1,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The ordinary schedule can be applied to ineligible bills.",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "assessed on the county tax rolls and collected by the county tax collector",
+    "repair": "condition: Require a county roll payment before delinquency outside an installment plan.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Payment day lacks delivery rules.",
+    "file": "law/florida/rules/12D-13.002.txt",
+    "quote": "postmark for mailed tax payments",
+    "repair": "input: Use postmark or designated electronic submission date as applicable.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Corrected bills can retain or restart discounts.",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "discount rate for early payment applicable at the time of the request",
+    "repair": "input: Ask for correction type, request date and reissue date and flag conflicting board guidance.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Partial payments ordinarily lose the discount.",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "partial payment is not eligible",
+    "repair": "condition: Confirm full payment or an accepted small shortfall.",
+    "weight": "medium"
+   },
+   {
+    "kind": "W",
+    "what": "A Sunday month-end can reduce the discount a day too early.",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "If the discount period ends on a Saturday, Sunday, or legal holiday, the discount period, including the zero percent period, extends to the next working day, if payment is delivered to the designated collection office of the tax collector.",
+    "repair": "formula: Extend the period for qualifying next-working-day office delivery.",
+    "weight": "high",
+    "input": "Notice November 1, 2026 and designated office delivery Monday February 1, 2027, FloridaPropertyTaxPayment(100000,1,93)",
+    "ours": "99000 cents",
+    "right": "98000 cents"
+   }
+  ]
+ },
+ {
+  "id": "FloridaPropertyInstallment",
+  "counts": {
+   "C": 5,
+   "D": 1,
+   "M": 5,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "The minimum estimate is only in prose.",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "taxes estimated to be more than $100",
+    "repair": "condition: Require more than $100 per notice.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The schedule does not check enrollment.",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "on or before April 30",
+    "repair": "condition: Check application or continuous participation and first payment by the applicable July limit.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Missed payments and extended deadlines affect amounts due.",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "current installment amount plus any installment amount due but unpaid",
+    "repair": "input: Carry arrears without discount and check designated-office extensions.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "FloridaPropertyDelinquencyInterest",
+  "counts": {
+   "C": 2,
+   "D": 1,
+   "M": 4,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Only prose limits the real property calculation to before sale.",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "18 percent per year from the date of delinquency until a certificate is sold",
+    "repair": "condition: Require payment before certificate sale.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "April can be too early for delayed notices or timely submissions.",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "immediately after 60 days have expired from the mailing",
+    "repair": "input: Apply notice-adjusted delinquency and payment dates and use receipt for the certificate cutoff.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Personal property accrual can be time barred.",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "18 percent per year from the date of delinquency until paid or barred",
+    "repair": "condition: Confirm the debt remains collectible.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaAnnualReportFee",
+  "counts": {
+   "C": 7,
+   "D": 0,
+   "M": 4,
+   "W": 1,
+   "O": 2
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Authorization and first filing year are assumed.",
+    "file": "law/florida/statutes/txt/ch607.txt",
+    "quote": "authorized to transact business in this state and is required to file an annual report",
+    "repair": "condition: Check the entity owes its regular Florida report for that year.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Reinstatement can remove the late charge.",
+    "file": "law/florida/statutes/txt/ch607.txt",
+    "quote": "subsequently applied for reinstatement and paid the applicable reinstatement fee",
+    "repair": "condition: Check qualifying dissolution or revocation and paid reinstatement.",
+    "weight": "medium"
+   },
+   {
+    "kind": "W",
+    "what": "A check received after May 1 can trigger a late fee despite a timely LLC postmark.",
+    "file": "law/florida/statutes/txt/ch605.txt",
+    "quote": "the check shall be deemed to have been received by the department as of the postmark date appearing on the envelope or package transmitting the check",
+    "repair": "input: Use the envelope postmark for a received fee check.",
+    "weight": "high",
+    "input": "LLC report and check postmarked April 30 and received May 4, FloridaAnnualReportFee(0,1)",
+    "ours": "53875 cents",
+    "right": "13875 cents"
+   },
+   {
+    "kind": "M",
+    "what": "Corporate fee checks also need a deemed receipt date.",
+    "file": "law/florida/statutes/txt/ch607.txt",
+    "quote": "postmark date appearing on the envelope",
+    "repair": "input: Apply deemed receipt on the postmark for received corporate checks.",
+    "weight": "high"
+   }
+  ]
+ },
+ {
+  "id": "FloridaPollutantsTax",
+  "counts": {
+   "C": 8,
+   "D": 1,
+   "M": 14,
+   "W": 0,
+   "O": 2
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Barrel volume lacks the temperature standard.",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "42 U.S. gallons at 60°F",
+    "repair": "input: Measure each barrel as 42 US gallons at 60°F.",
+    "weight": "low"
+   },
+   {
+    "kind": "D",
+    "what": "Florida production or import is assumed.",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "producing in, importing into, or causing to be imported into this state",
+    "repair": "condition: Confirm Florida production or import.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Product labels omit statutory exclusions.",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "excludes liquefied petroleum gas, medicinal oils, and waxes",
+    "repair": "condition: Exclude LPG, medicinal oils, waxes and personal products and require evidence for excluded mixtures.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "First taxation depends on the transaction.",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "exchanges or loans, gallon-for-gallon",
+    "repair": "input: Identify first sale or removal under the applicable procedures excluding qualifying loans, exchanges and transfers.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "A blanket export instruction misses component-specific export and bunkering rules.",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "exported from the first storage facility",
+    "repair": "input: Separate qualifying licensed shipments by origin and destination and apply only covered exemptions.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Manufacturing solvents may be exempt.",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "Solvents consumed in the manufacture or production",
+    "repair": "condition: Exclude solvents consumed making nonpollutants.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "The coastal charge assumes the ordinary schedule remains active.",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "balance in the Coastal Protection Trust Fund equals or exceeds $50 million",
+    "repair": "condition: Check suspension, catastrophe, claims, advances and offshore triggers.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "The petroleum categories lack directions for reduced or excluded products.",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "grades No. 5 and No. 6 residual oils",
+    "repair": "input: Identify inland-exempt oils and exclude pure biodiesel and previously taxed blend inputs.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Crude oil lacks a coastal-only category.",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "without intermediate storage or stoppage",
+    "repair": "new rule: Add a crude oil calculation with the direct export exclusion.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaWaterQualityTax",
+  "counts": {
+   "C": 4,
+   "D": 0,
+   "M": 10,
+   "W": 0,
+   "O": 4
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Barrel volume lacks the temperature standard.",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "42 U.S. gallons at 60°F",
+    "repair": "input: Measure each barrel as 42 US gallons at 60°F.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Florida production or import is assumed.",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "producing in, importing into, or causing to be imported into this state",
+    "repair": "condition: Confirm Florida production or import.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Product labels omit statutory exclusions.",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "excludes liquefied petroleum gas, medicinal oils, and waxes",
+    "repair": "condition: Exclude LPG, medicinal oils, waxes and personal products and require evidence for excluded mixtures.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "First taxation depends on the transaction.",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "exchanges or loans, gallon-for-gallon",
+    "repair": "input: Identify first sale or removal under the applicable procedures excluding qualifying loans, exchanges and transfers.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Exports and bunkering can change the applicable components.",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "exported from the first storage facility",
+    "repair": "input: Separate qualifying licensed shipments by origin and destination and apply only covered exemptions.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Manufacturing solvents may be exempt.",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "Solvents consumed in the manufacture or production",
+    "repair": "condition: Exclude solvents consumed making nonpollutants.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaInlandProtectionTax",
+  "counts": {
+   "C": 5,
+   "D": 0,
+   "M": 12,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Barrel volume lacks the temperature standard.",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "42 U.S. gallons at 60°F",
+    "repair": "input: Measure each barrel as 42 US gallons at 60°F.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Florida production or import is assumed.",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "producing in, importing into, or causing to be imported into this state",
+    "repair": "condition: Confirm Florida production or import.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Product labels omit statutory exclusions.",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "excludes liquefied petroleum gas, medicinal oils, and waxes",
+    "repair": "condition: Exclude LPG, medicinal oils, waxes and personal products and require evidence for excluded mixtures.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "First taxation depends on the transaction.",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "exchanges or loans, gallon-for-gallon",
+    "repair": "input: Identify first sale or removal under the applicable procedures excluding qualifying loans, exchanges and transfers.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Exports and bunkering can change the applicable components.",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "exported from the first storage facility",
+    "repair": "input: Separate qualifying licensed shipments by origin and destination and apply only covered exemptions.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "The inland barrel count may include exempt products.",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "grades No. 5 and No. 6 residual oils",
+    "repair": "input: Remove exempt residual, marine and asphalt oils, feedstocks, agricultural chemicals, solvents and lubricants.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "A new balance may not yet change the rate.",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "shall exclude any required reservations of fund balance",
+    "repair": "input: Use the official adjusted balance and check the minimum rate duration except for required increases.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaPerchloroethyleneTax",
+  "counts": {
+   "C": 1,
+   "D": 1,
+   "M": 3,
+   "W": 0,
+   "O": 3
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Florida drycleaner sale or import appears only in prose.",
+    "file": "law/florida/statutes/txt/ch376.txt",
+    "quote": "to a drycleaning facility located in this state or the import of perchloroethylene into this state by a drycleaning facility",
+    "repair": "condition: Require a qualifying local sale or import by the facility.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Some laundries qualify while uniform and linen operations can be excluded.",
+    "file": "law/florida/statutes/txt/ch376.txt",
+    "quote": "includes laundry facilities that use drycleaning solvents",
+    "repair": "condition: Check present and former facility status and any sworn rebuttal certificate.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "FloridaOilTax",
+  "counts": {
+   "C": 3,
+   "D": 1,
+   "M": 8,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Barrels lack temperature and impurity adjustments.",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "42 U.S. gallons of 231 cubic inches per gallon",
+    "repair": "input: Use net tested barrels at the statutory temperature.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Wellhead value lacks special pricing instructions.",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "sale price or market price of a barrel of oil at the mouth of the well",
+    "repair": "input: Use comparable market prices where required and remove delivery and noncreditable federal production taxes.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Production scope and exemptions are implicit.",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "severs oil in the state for sale, transport, storage, profit, or commercial use",
+    "repair": "condition: Check Florida commercial severance including royalties and exclude onshore lease use and qualifying recovered imports.",
+    "weight": "low"
+   },
+   {
+    "kind": "D",
+    "what": "Only prose specifies producing days.",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "less than 100 barrels of oil per day",
+    "repair": "input: Test each well using only producing days in that month.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "The additional rate lacks the source test.",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "does not disclose the actual source",
+    "repair": "condition: Require unidentified source and recovery from a covered natural depression.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaTieredOilTax",
+  "counts": {
+   "C": 3,
+   "D": 2,
+   "M": 7,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Barrels lack temperature and impurity adjustments.",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "42 U.S. gallons of 231 cubic inches per gallon",
+    "repair": "input: Use net tested barrels at the statutory temperature.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Wellhead value lacks special pricing instructions.",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "sale price or market price of a barrel of oil at the mouth of the well",
+    "repair": "input: Use comparable market prices where required and remove delivery and noncreditable federal production taxes.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Production scope and exemptions are implicit.",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "severs oil in the state for sale, transport, storage, profit, or commercial use",
+    "repair": "condition: Check Florida commercial severance including royalties and exclude onshore lease use and qualifying recovered imports.",
+    "weight": "low"
+   },
+   {
+    "kind": "D",
+    "what": "Recovery qualifications appear only in prose.",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "excess barrels of oil produced, or estimated to be produced",
+    "repair": "condition: Check incremental qualifying tertiary production or the new well and mature field dates.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaGasProductionTax",
+  "counts": {
+   "C": 3,
+   "D": 0,
+   "M": 7,
+   "W": 0,
+   "O": 2
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Meter readings may be uncorrected.",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "60 degrees Fahrenheit and a base pressure of 14.65 pounds per square inch absolute",
+    "repair": "input: Use the prescribed temperature, pressure and gravity corrections.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Taxable gas lacks a production definition.",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "gas produced and sold or used by a producer during the month",
+    "repair": "condition: Require native Florida gas sold or used at the measurement point including casinghead and royalties but excluding sulfur compounds.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Onshore exemptions are implicit.",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "lease operations on the lease or unit where produced",
+    "repair": "input: Remove lease operations, same-field reinjection and unsold vented or flared gas.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaSulfurProductionTax",
+  "counts": {
+   "C": 3,
+   "D": 1,
+   "M": 5,
+   "W": 0,
+   "O": 2
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Tons can be mistaken for short tons.",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "“Long ton” means 2240 pounds",
+    "repair": "input: Specify long tons of 2240 pounds.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "The notice and statutory base rates conflict.",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "The sulfur base rate shall be $2.71 per long ton.",
+    "repair": "condition: Require acceptance of the published notice basis pending reconciliation.",
+    "weight": "low"
+   },
+   {
+    "kind": "D",
+    "what": "Only prose identifies Florida well recovery.",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "from the hydrogen sulfide gas contained in oil or gas production from a well",
+    "repair": "condition: Require qualifying sulfur from well production.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Measurement and accrual dates are implicit.",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "in its molten, elemental state",
+    "repair": "input: Measure marketable molten elemental sulfur including royalties at the applicable gas severance period.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaSolidMineralsTax",
+  "counts": {
+   "C": 1,
+   "D": 5,
+   "M": 4,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Taxable value lacks price and measurement tests.",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "sales price or true market price",
+    "repair": "input: Use sale or true market price when identifiable and transportable.",
+    "weight": "low"
+   },
+   {
+    "kind": "D",
+    "what": "Only prose specifies commercial extraction.",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "extraction or withdrawal from the soil or water of this state",
+    "repair": "condition: Require commercial Florida extraction.",
+    "weight": "low"
+   },
+   {
+    "kind": "D",
+    "what": "Several exclusions appear only in prose.",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "sold to governmental agencies in this state",
+    "repair": "input: Remove government sales, approved owner site work, sales tax ultimately paid and sole direct agricultural use.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "The mineral class is unspecified.",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "except phosphate rock and heavy minerals",
+    "repair": "condition: Exclude live shellfish and separately taxed tonnage classes.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaMineralTonnageTax",
+  "counts": {
+   "C": 3,
+   "D": 0,
+   "M": 8,
+   "W": 0,
+   "O": 2
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Dry weight lacks measurement points and units.",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "For phosphate rock, “point of severance” is the wet rock bin. For heavy minerals, “point of severance” is the discharge pump of the production dredge.",
+    "repair": "input: Use short tons at the wet rock bin or dredge discharge as applicable.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Mineral labels lack the statutory definitions.",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "extraction or withdrawal from the soil or water of this state",
+    "repair": "condition: Check Florida commercial extraction and qualifying phosphate or sand-associated heavy mineral characteristics.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Gross production can include exempt output.",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "Solid minerals, except phosphate rock, which are severed solely for direct application in agricultural uses.",
+    "repair": "input: Exclude government sales, qualifying owner improvements and solely agricultural heavy minerals.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "MiamiDadeLakeBeltFee",
+  "counts": {
+   "C": 2,
+   "D": 1,
+   "M": 4,
+   "W": 0,
+   "O": 2
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Area and extraction business eligibility are untested.",
+    "file": "law/florida/statutes/txt/ch373.txt",
+    "quote": "east one-half of sections 24 and 25 and all of sections 35 and 36, Township 53 South, Range 39 East",
+    "repair": "condition: Check the statutory boundary and added township sections for the miner.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Processed sales can be omitted.",
+    "file": "law/florida/statutes/txt/ch373.txt",
+    "quote": "raw, processed, or manufactured form",
+    "repair": "input: Include covered tons incorporated in aggregate, asphalt, cement and concrete.",
+    "weight": "low"
+   },
+   {
+    "kind": "D",
+    "what": "The same-mine exception is only in prose.",
+    "file": "law/florida/statutes/txt/ch373.txt",
+    "quote": "used within the mine from which the limerock or sand is extracted",
+    "repair": "input: Exclude material used within the extracting mine.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaEvergladesFarmTax",
+  "counts": {
+   "C": 3,
+   "D": 1,
+   "M": 9,
+   "W": 0,
+   "O": 3
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Area appears only in prose.",
+    "file": "law/florida/statutes/txt/ch373.txt",
+    "quote": "DEFINITION OF EVERGLADES AGRICULTURAL AREA",
+    "repair": "condition: Confirm the parcel lies within the statutory area.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Agricultural use alone may not qualify.",
+    "file": "law/florida/statutes/txt/ch373.txt",
+    "quote": "classified as agricultural under the provisions of chapter 193",
+    "repair": "condition: Check classification or a qualifying government property interest.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "The fixed schedule leaves unresolved older minimum provisions.",
+    "file": "law/florida/statutes/txt/ch373.txt",
+    "quote": "less than $24.89 per acre",
+    "repair": "condition: Flag potential acreage adjustments, qualifying vegetable and phosphorus applications for review.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Disaster deferrals may shift the amount due.",
+    "file": "law/florida/statutes/txt/ch373.txt",
+    "quote": "deferred for a period of 1 year",
+    "repair": "input: Track qualifying vegetable deferrals and accelerate balances on loss of coverage.",
+    "weight": "low"
+   }
+  ]
+ }
+]

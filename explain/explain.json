@@ -4428,9 +4428,9 @@
   "theorems": [
    {
     "name": "aca_correct",
-    "title": "ACA payments: the first 30 employees are free, and partial coverage never costs more than none",
-    "says": "the no-coverage payment is one-twelfth of $3,340 for each full-time employee above 30, to the nearest cent, and zero at 30 or fewer. The other payment is one-twelfth of $5,010 per credited employee and is never larger.",
-    "why": "the overall limit in (b)(2) is what makes offering some coverage never worse than offering none; the proof confirms the rule respects it for every headcount.",
+    "title": "ACA payments: the first 30 employees are free, each year has its own amount, and partial coverage never costs more than none",
+    "says": "the no-coverage payment is one-twelfth of $3,340 (2026) or $3,780 (2027) for each full-time employee above 30, to the nearest cent, and zero at 30 or fewer. The other payment is one-twelfth of $5,010 or $5,670 per credited employee and is never larger.",
+    "why": "the overall limit in (b)(2) is what makes offering some coverage never worse than offering none; the proof confirms the rule respects it for every headcount. The year is an input because a caller once asked this rule, then fixed to 2026, about 2027 and got an answer that was $9,240 too low.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Income.lean"
    },
@@ -4439,17 +4439,17 @@
     "title": "The yearly payment for not offering health coverage starts at 50 employees and is twelve monthly payments",
     "says": "with n full-time employees in every month, nothing is due below 50; from 50 on it is twelve times the monthly payment, each month rounded to the cent.",
     "why": "the size test looks at last year and the payment at each month of this year. This states the simple case where both are the same.",
-    "limits": "",
+    "limits": "the amounts of 2026.",
     "file": "proofs/TaxKernel/Business/Payroll.lean"
    }
   ],
   "constants": [
    {
-    "name": "acaFreeEmployees",
-    "shown": "30",
-    "cite": "IRC 4980H(c)(2)(D)(i)",
-    "source": "federal/usc/sections/s4980H.txt",
-    "quote": "full-time employees during any month shall be reduced by 30 solely for purposes of calculating"
+    "name": "acaPaymentA2027",
+    "shown": "$3,780",
+    "cite": "Rev. Proc. 2026-22, sec. 2; IRC 4980H(c)(1)",
+    "source": "federal/pubs/irb-2026-22.txt",
+    "quote": "For calendar year 2027, the adjusted $2,000 amount under § 4980H(c)(1) is $3,780"
    },
    {
     "name": "acaPaymentA",
@@ -4457,6 +4457,13 @@
     "cite": "Rev. Proc. 2025-26, sec. 2; IRC 4980H(c)(1)",
     "source": "federal/pubs/rp-25-26.txt",
     "quote": "the adjusted $2,000 amount under § 4980H(c)(1) is $3,340"
+   },
+   {
+    "name": "acaFreeEmployees",
+    "shown": "30",
+    "cite": "IRC 4980H(c)(2)(D)(i)",
+    "source": "federal/usc/sections/s4980H.txt",
+    "quote": "full-time employees during any month shall be reduced by 30 solely for purposes of calculating"
    }
   ]
  },
@@ -4464,14 +4471,21 @@
   "theorems": [
    {
     "name": "aca_correct",
-    "title": "ACA payments: the first 30 employees are free, and partial coverage never costs more than none",
-    "says": "the no-coverage payment is one-twelfth of $3,340 for each full-time employee above 30, to the nearest cent, and zero at 30 or fewer. The other payment is one-twelfth of $5,010 per credited employee and is never larger.",
-    "why": "the overall limit in (b)(2) is what makes offering some coverage never worse than offering none; the proof confirms the rule respects it for every headcount.",
+    "title": "ACA payments: the first 30 employees are free, each year has its own amount, and partial coverage never costs more than none",
+    "says": "the no-coverage payment is one-twelfth of $3,340 (2026) or $3,780 (2027) for each full-time employee above 30, to the nearest cent, and zero at 30 or fewer. The other payment is one-twelfth of $5,010 or $5,670 per credited employee and is never larger.",
+    "why": "the overall limit in (b)(2) is what makes offering some coverage never worse than offering none; the proof confirms the rule respects it for every headcount. The year is an input because a caller once asked this rule, then fixed to 2026, about 2027 and got an answer that was $9,240 too low.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Income.lean"
    }
   ],
   "constants": [
+   {
+    "name": "acaPaymentB2027",
+    "shown": "$5,670",
+    "cite": "Rev. Proc. 2026-22, sec. 2; IRC 4980H(b)(1)",
+    "source": "federal/pubs/irb-2026-22.txt",
+    "quote": "the adjusted $3,000 amount under § 4980H(b)(1) is $5,670"
+   },
    {
     "name": "acaPaymentB",
     "shown": "$5,010",
@@ -4480,11 +4494,11 @@
     "quote": "the adjusted $3,000 amount under § 4980H(b)(1) is $5,010"
    },
    {
-    "name": "acaFreeEmployees",
-    "shown": "30",
-    "cite": "IRC 4980H(c)(2)(D)(i)",
-    "source": "federal/usc/sections/s4980H.txt",
-    "quote": "full-time employees during any month shall be reduced by 30 solely for purposes of calculating"
+    "name": "acaPaymentA2027",
+    "shown": "$3,780",
+    "cite": "Rev. Proc. 2026-22, sec. 2; IRC 4980H(c)(1)",
+    "source": "federal/pubs/irb-2026-22.txt",
+    "quote": "For calendar year 2027, the adjusted $2,000 amount under § 4980H(c)(1) is $3,780"
    },
    {
     "name": "acaPaymentA",
@@ -4492,6 +4506,13 @@
     "cite": "Rev. Proc. 2025-26, sec. 2; IRC 4980H(c)(1)",
     "source": "federal/pubs/rp-25-26.txt",
     "quote": "the adjusted $2,000 amount under § 4980H(c)(1) is $3,340"
+   },
+   {
+    "name": "acaFreeEmployees",
+    "shown": "30",
+    "cite": "IRC 4980H(c)(2)(D)(i)",
+    "source": "federal/usc/sections/s4980H.txt",
+    "quote": "full-time employees during any month shall be reduced by 30 solely for purposes of calculating"
    }
   ]
  },
@@ -29477,7 +29498,7 @@
     "title": "The yearly payment for not offering health coverage starts at 50 employees and is twelve monthly payments",
     "says": "with n full-time employees in every month, nothing is due below 50; from 50 on it is twelve times the monthly payment, each month rounded to the cent.",
     "why": "the size test looks at last year and the payment at each month of this year. This states the simple case where both are the same.",
-    "limits": "",
+    "limits": "the amounts of 2026.",
     "file": "proofs/TaxKernel/Business/Payroll.lean"
    }
   ],
@@ -29497,11 +29518,11 @@
     "quote": "the aggregate number of hours of service of employees who are not full-time employees for the month by 120"
    },
    {
-    "name": "acaFreeEmployees",
-    "shown": "30",
-    "cite": "IRC 4980H(c)(2)(D)(i)",
-    "source": "federal/usc/sections/s4980H.txt",
-    "quote": "full-time employees during any month shall be reduced by 30 solely for purposes of calculating"
+    "name": "acaPaymentA2027",
+    "shown": "$3,780",
+    "cite": "Rev. Proc. 2026-22, sec. 2; IRC 4980H(c)(1)",
+    "source": "federal/pubs/irb-2026-22.txt",
+    "quote": "For calendar year 2027, the adjusted $2,000 amount under § 4980H(c)(1) is $3,780"
    },
    {
     "name": "acaPaymentA",
@@ -29509,6 +29530,13 @@
     "cite": "Rev. Proc. 2025-26, sec. 2; IRC 4980H(c)(1)",
     "source": "federal/pubs/rp-25-26.txt",
     "quote": "the adjusted $2,000 amount under § 4980H(c)(1) is $3,340"
+   },
+   {
+    "name": "acaFreeEmployees",
+    "shown": "30",
+    "cite": "IRC 4980H(c)(2)(D)(i)",
+    "source": "federal/usc/sections/s4980H.txt",
+    "quote": "full-time employees during any month shall be reduced by 30 solely for purposes of calculating"
    }
   ]
  }

@@ -59,6 +59,9 @@ type Hire struct {
 	Room int64
 }
 
+// aca2027 picks the amount for 2027 in the health coverage rules: a new employee can only make the company large next year.
+const aca2027 = 1
+
 // ConsiderHire compares every possible first month from now to January.
 func (c *Company) ConsiderHire() (Hire, error) {
 	var out Hire
@@ -83,7 +86,7 @@ func (c *Company) ConsiderHire() (Hire, error) {
 	if c.PayrollDone {
 		firstMonth++
 	}
-	payment := d.ask(fmt.Sprintf("One month without health coverage, %d full-time employees", c.People()+1), "aca_correct", "AcaPaymentNoCoverage", c.People()+1)
+	payment := d.ask(fmt.Sprintf("One month of 2027 without health coverage, %d full-time employees", c.People()+1), "aca_correct", "AcaPaymentNoCoverage", c.People()+1, aca2027)
 	best := 0
 	for m := firstMonth; m <= Settled; m++ {
 		x := c.Clone()
@@ -122,6 +125,9 @@ func (c *Company) ConsiderHire() (Hire, error) {
 	default:
 		out.Verdict = Warn
 		out.Headline = fmt.Sprintf("Wait until %s. Starting in %s would cost %s more.", then.Label, now.Label, then.Result-now.Result)
+		if now.NextYear > then.NextYear {
+			out.Headline = fmt.Sprintf("Wait until %s, unless the company offers health coverage. Without it, starting in %s could cost %s more.", then.Label, now.Label, then.Result-now.Result)
+		}
 	}
 
 	// Look for the edge: how many more full-time months fit into this year?
@@ -148,7 +154,7 @@ func (c *Company) ConsiderHire() (Hire, error) {
 		out.find(text, append([]Ask{last, over}, evidence...)...)
 	}
 	if flips(evidence) {
-		out.find(fmt.Sprintf("A large employer that offers no health coverage may owe %s for each month of 2027, or %s for the year. It is due only if at least one employee gets subsidised insurance, and it cannot be deducted. The rule knows the 2026 amount. The one for 2027 will differ.",
+		out.find(fmt.Sprintf("A large employer that offers no health coverage may owe %s for each month of 2027, or %s for the year. It is due only if at least one employee gets subsidised insurance, and it cannot be deducted.",
 			payment.Money(), 12*payment.Money()), payment)
 	}
 	if next := large(fmt.Sprintf("%d full-time employees in every month of 2027", c.People()+1), 12*(c.People()+1)); next.Yes() {
@@ -443,16 +449,16 @@ func (c *Company) ConsiderProperty() (Property, error) {
 	out.Options = append(out.Options, PropertyOption{Label: "In four instalments", Amount: plan})
 	november := pay(1, bill)
 	if plan > november.Money() {
-		out.find(fmt.Sprintf("The instalment plan starts in June, so it is closed for this bill. It would have cost %s, which is %s more than one payment in November.", plan, plan-november.Money()), append(parts, november)...)
+		out.find(fmt.Sprintf("Applications for the instalment plan closed on April 30, so it is not open for this bill. It would have cost %s, which is %s more than one payment in November.", plan, plan-november.Money()), append(parts, november)...)
 	} else {
-		out.find(fmt.Sprintf("The instalment plan starts in June, so it is closed for this bill. It would have cost %s.", plan), append(parts, november)...)
+		out.find(fmt.Sprintf("Applications for the instalment plan closed on April 30, so it is not open for this bill. It would have cost %s.", plan), append(parts, november)...)
 	}
 	// Would the plan be right next year? Only if the tax falls. Ask for smaller and smaller bills until the answer changes.
 	for percent := Money(100); percent >= 50 && d.err == nil; percent-- {
 		next := bill * percent / 100
 		total, asked := d.plan(bill, next)
 		if once := pay(1, next); total < once.Money() {
-			out.find(fmt.Sprintf("For next year the software lowered the bill percent by percent. The plan first wins when the tax falls to %d%% of this year's.", percent), append(asked, once)...)
+			out.find(fmt.Sprintf("For next year the software lowered the bill percent by percent. The plan first wins when the tax falls to %d%% of this year's. The choice must be made by April 30, months before that bill is known.", percent), append(asked, once)...)
 			break
 		}
 	}

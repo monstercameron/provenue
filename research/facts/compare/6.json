@@ -1,0 +1,1102 @@
+[
+ {
+  "id": "FloridaBasinFarmTax",
+  "counts": {
+   "C": 1,
+   "D": 0,
+   "M": 6,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Acres in use do not establish qualifying land or a covered interest.",
+    "file": "law/florida/statutes/txt/ch373.txt",
+    "quote": "All real property located within the C-139 Basin that is classified as agricultural",
+    "repair": "condition: Verify basin boundaries including the permitted annex, classification and government land interests.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Vegetable deferrals affect the current notice.",
+    "file": "law/florida/statutes/txt/ch373.txt",
+    "quote": "shall be deferred for a period of 1 year",
+    "repair": "input: Check use, timely application and disaster status and collect prior deferrals upon exit.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaCitrusAssessmentByWeight",
+  "counts": {
+   "C": 5,
+   "D": 0,
+   "M": 3,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Weight alone does not establish entry into trade.",
+    "file": "law/florida/statutes/txt/ch601.txt",
+    "quote": "citrus fruit grown and placed into the primary channel of trade in this state",
+    "repair": "condition: Require Florida growth and fresh shipment or plant acceptance and exclude domestic use on site.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "FloridaInsurancePremiumTax",
+  "counts": {
+   "C": 3,
+   "D": 2,
+   "M": 7,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Returned premiums and accepted reinsurance are excluded only in prose.",
+    "file": "law/florida/statutes/txt/ch624.txt",
+    "quote": "omitting premiums on reinsurance accepted, and less return premiums or assessments",
+    "repair": "input: Identify net eligible receipts after those exclusions.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "Only prose identifies Florida coverage.",
+    "file": "law/florida/statutes/txt/ch624.txt",
+    "quote": "covering property, subjects, or risks located, resident, or to be performed in this state",
+    "repair": "condition: Check the residence or location of the risk and annuity holder.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Bail and title premiums require different retention adjustments.",
+    "file": "law/florida/statutes/txt/ch624.txt",
+    "quote": "1.75 percent of the direct written premiums for bail bonds",
+    "repair": "input: Enter written bail premiums and subtract qualifying agent retentions for each line.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Taxable premiums lack rules for additions and deductions.",
+    "file": "law/florida/statutes/txt/ch624.txt",
+    "quote": "including membership fees and policy fees and gross deposits received from subscribers",
+    "repair": "input: Include reciprocal fees and deposits, disallow listed deductions and remove preempted and qualifying shared savings amounts.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Some policy receipts are exempt or taxed separately.",
+    "file": "law/florida/statutes/txt/ch624.txt",
+    "quote": "except as to wet marine and transportation insurance taxed under s. 624.510",
+    "repair": "condition: Exclude wet marine and transport coverage and documented annuity savings credited back.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaInsurerSalaryCredit",
+  "counts": {
+   "C": 1,
+   "D": 0,
+   "M": 6,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Eligible Florida salaries lack employment and activity tests.",
+    "file": "law/florida/statutes/txt/ch624.txt",
+    "quote": "employees located or based within this state and who are covered by the provisions of chapter 443",
+    "repair": "input: Count covered insurance work once and exclude commissions, contractors and ineligible licensed roles.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Alternative group and service company calculations have special eligibility rules.",
+    "file": "law/florida/statutes/txt/ch624.txt",
+    "quote": "must make such election on or before August 1, 2005",
+    "repair": "condition: Require ordinary treatment after checking historical elections, acquisitions, allocations and appropriation conditions.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaPremiumTaxAfterCredits",
+  "counts": {
+   "C": 3,
+   "D": 0,
+   "M": 4,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Eligible assessments are not defined.",
+    "file": "law/florida/pubs/dr908n.txt",
+    "quote": "Enter the lesser of Line 2 or 3 here and on Schedule III, Line 1.",
+    "repair": "input: Limit the offset to applicable premium tax and require timely fourth-quarter payment.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Payment alone can place estimated income tax in the wrong year.",
+    "file": "law/florida/statutes/txt/ch624.txt",
+    "quote": "for the annual period in which such tax payments are made",
+    "repair": "input: Use the relevant year and recognize estimates at filing or the due date if earlier.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "FloridaFireMarshalAssessment",
+  "counts": {
+   "C": 2,
+   "D": 1,
+   "M": 3,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The fire share lacks line-specific guidance.",
+    "file": "law/florida/pubs/dr908.txt",
+    "quote": "*Commercial Multiple Peril – Rental Condo Units (1)              *                           25%",
+    "repair": "input: Use the Schedule X percentages including rental condominium treatment unless a lower share is documented.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "Only prose locates the insured property.",
+    "file": "law/florida/statutes/txt/ch624.txt",
+    "quote": "on policies of fire insurance issued by it and insuring property in this state",
+    "repair": "condition: Require an authorized insurer covering fixed Florida property.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The fire base lacks deduction instructions.",
+    "file": "law/florida/statutes/txt/ch624.txt",
+    "quote": "after deducting therefrom those items described in and permitted by s. 624.509(1)",
+    "repair": "input: Remove accepted reinsurance and eligible returns.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "FloridaCommercialFireSurcharge",
+  "counts": {
+   "C": 2,
+   "D": 1,
+   "M": 1,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Policy coverage is described only in prose.",
+    "file": "law/florida/statutes/txt/ch624.txt",
+    "quote": "a policy of fire, allied lines, or multiperil insurance insuring commercial property located in this state",
+    "repair": "condition: Require an authorized insurer covering Florida commercial property under a qualifying policy.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Allied coverage may qualify without a separate fire charge.",
+    "file": "law/florida/statutes/txt/ch624.txt",
+    "quote": "the risks of tornado, windstorm, hail, sprinkler or water damage",
+    "repair": "condition: Include qualifying allied perils such as windstorm and flood.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaFirefighterPremiumTax",
+  "counts": {
+   "C": 2,
+   "D": 1,
+   "M": 4,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Only prose requires a participating locality.",
+    "file": "law/florida/statutes/txt/ch175.txt",
+    "quote": "after the passage of an ordinance",
+    "repair": "condition: Check the local pension levy was enacted.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The recipient can change in overlapping or consolidated jurisdictions.",
+    "file": "law/florida/statutes/txt/ch175.txt",
+    "quote": "shall be given to the fire service provider",
+    "repair": "input: Determine the actual fire provider under applicable transition and interlocal rules.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The risk location may be assigned from an unreliable postal boundary.",
+    "file": "law/florida/pubs/dr908n.txt",
+    "quote": "municipality. Do not use ZIP codes as a means of identifying",
+    "repair": "input: Identify the physical jurisdiction independently of ZIP code.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "FloridaPolicePremiumTax",
+  "counts": {
+   "C": 3,
+   "D": 1,
+   "M": 2,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Only prose requires a participating locality.",
+    "file": "law/florida/statutes/txt/ch185.txt",
+    "quote": "after the passing of an ordinance assessing and imposing the tax",
+    "repair": "condition: Check the local pension levy was enacted.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "City boundaries alone can misassign consolidated coverage.",
+    "file": "law/florida/statutes/txt/ch185.txt",
+    "quote": "provided the properties are being provided with police protection services by the consolidated government",
+    "repair": "input: Use the actual consolidated police service area.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The risk location may be assigned from an unreliable postal boundary.",
+    "file": "law/florida/pubs/dr908n.txt",
+    "quote": "municipality. Do not use ZIP codes as a means of identifying",
+    "repair": "input: Identify the physical jurisdiction independently of ZIP code.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "FloridaCompAdministrationAssessment",
+  "counts": {
+   "C": 4,
+   "D": 1,
+   "M": 0,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Only prose identifies covered payers.",
+    "file": "law/florida/statutes/txt/ch440.txt",
+    "quote": "among the carriers writing compensation insurance in the state and self-insurers",
+    "repair": "condition: Confirm Florida compensation insurer or eligible self-insurance status.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "FloridaSpecialDisabilityAssessment",
+  "counts": {
+   "C": 3,
+   "D": 1,
+   "M": 0,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Only prose identifies covered payers.",
+    "file": "law/florida/statutes/txt/ch440.txt",
+    "quote": "the assessable mutuals as defined in s. 628.6011, and the self-insurers under this chapter",
+    "repair": "condition: Confirm a covered Florida insurer, self-insurer, cooperative or assessable mutual.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "FloridaCigaretteTax",
+  "counts": {
+   "C": 5,
+   "D": 0,
+   "M": 4,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Pack counts assume a taxable Florida cigarette transaction.",
+    "file": "law/florida/statutes/txt/ch210.txt",
+    "quote": "sale, receipt, purchase, possession, consumption, handling, distribution, and use of cigarettes in this state",
+    "repair": "condition: Confirm a covered event and exclude fully naturally fermented tobacco.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Authorized manufacturer samples can be overcounted.",
+    "file": "law/florida/statutes/txt/ch210.txt",
+    "quote": "The surcharge and tax on cigarettes in sample packages shall be based on a unit",
+    "repair": "input: Apply unit rates to authorized sample packs.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Some military and charitable distributions are exempt.",
+    "file": "law/florida/statutes/txt/ch210.txt",
+    "quote": "to bona fide patients in regularly established government veterans’ hospitals in Florida",
+    "repair": "condition: Exclude qualifying exchanges and charitable hospital supplies.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaCigaretteStampDiscount",
+  "counts": {
+   "C": 1,
+   "D": 1,
+   "M": 1,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Only prose identifies stamp purchasers.",
+    "file": "law/florida/statutes/txt/ch210.txt",
+    "quote": "Whenever the division shall sell and deliver to any such agent or wholesaler any such stamps",
+    "repair": "condition: Require stamps sold by the division to an eligible agent or wholesaler.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Certain candy sales bar the discount.",
+    "file": "law/florida/statutes/txt/ch210.txt",
+    "quote": "who sells or deals in any form of candy which resembles drug paraphernalia",
+    "repair": "condition: Exclude sellers of candy resembling drug paraphernalia.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaBeverageTax",
+  "counts": {
+   "C": 6,
+   "D": 0,
+   "M": 5,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The wine category lacks cooler eligibility tests.",
+    "file": "law/florida/statutes/txt/ch564.txt",
+    "quote": "1 to 6 percent alcohol content by volume",
+    "repair": "condition: Check statutory ingredients and strength for coolers.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Sales omit taxable shortages.",
+    "file": "law/florida/statutes/txt/ch561.txt",
+    "quote": "lost, stolen, or other unaccounted for shortages occurring after entry into the state",
+    "repair": "input: Include in-state losses and remove documented outside losses.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Some beverage deliveries are exempt.",
+    "file": "law/florida/statutes/txt/ch564.txt",
+    "quote": "sold to a post exchange, ship service store, or base exchange",
+    "repair": "condition: Exclude qualifying exchange sales and church sacramental wine.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "FloridaBeerMetricContainerTax",
+  "counts": {
+   "C": 3,
+   "D": 0,
+   "M": 2,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Alcohol content is unrestricted.",
+    "file": "law/florida/statutes/txt/ch563.txt",
+    "quote": "when such beverages are sold in containers of less than 1 gallon",
+    "repair": "condition: Require qualifying malt beverages of at least 0.5 percent alcohol.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Military exchange sales can be exempt.",
+    "file": "law/florida/statutes/txt/ch563.txt",
+    "quote": "post exchanges, ship service stores, and base exchanges located in military",
+    "repair": "condition: Exclude qualifying exchange deliveries.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaDistributorAllowance",
+  "counts": {
+   "C": 3,
+   "D": 1,
+   "M": 1,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Only prose identifies distributors keeping records.",
+    "file": "law/florida/statutes/txt/ch210.txt",
+    "quote": "if the tax is delinquent at the time of payment",
+    "repair": "condition: Require an eligible distributor with properly accounted remittance.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Incomplete tobacco returns may reduce the allowance.",
+    "file": "law/florida/statutes/txt/ch210.txt",
+    "quote": "10 percent or $50, whichever is less",
+    "repair": "input: Ask whether the division imposed the statutory reduction.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaBreakageDeduction",
+  "counts": {
+   "C": 2,
+   "D": 3,
+   "M": 1,
+   "W": 0,
+   "O": 3
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Eligible ordinary losses appear only in prose.",
+    "file": "law/florida/statutes/txt/ch561.txt",
+    "quote": "unsellable through warehouse breakage, spoliation, evaporation, or expiration",
+    "repair": "condition: Require covered unsellable beverages.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "The beer percentage assumes an annual election mentioned only in prose.",
+    "file": "law/florida/statutes/txt/ch561.txt",
+    "quote": "0.20 percent of gross tax or the actual breakage or spoliation",
+    "repair": "condition: Require a current percentage election.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Ownership or license changes may interrupt the election.",
+    "file": "law/florida/statutes/txt/ch561.txt",
+    "quote": "unless the license is transferred or 100 percent of the stock is sold to a new owner",
+    "repair": "condition: Recheck election status after qualifying transfers.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaSlotMachineTax",
+  "counts": {
+   "C": 1,
+   "D": 1,
+   "M": 2,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The revenue input lacks prize and credit adjustments.",
+    "file": "law/florida/statutes/txt/ch551.txt",
+    "quote": "less the amount of cash, cash equivalents, credits, and prizes paid to winners of slot machine gaming",
+    "repair": "input: Use qualifying receipts less winner payouts and exclude recorded metered free nonredeemable credits.",
+    "weight": "low"
+   },
+   {
+    "kind": "D",
+    "what": "Only prose specifies the licensed operator.",
+    "file": "law/florida/statutes/txt/ch551.txt",
+    "quote": "a pari-mutuel permitholder who holds a license issued by the commission pursuant to this chapter",
+    "repair": "condition: Require a licensed pari-mutuel facility.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaSlotMachineYearlyFees",
+  "counts": {
+   "C": 1,
+   "D": 1,
+   "M": 3,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The calculation silently uses only the second of two consecutive license charges.",
+    "file": "law/florida/statutes/txt/ch551.txt",
+    "quote": "a nonrefundable license fee of $3 million for the succeeding 12 months of licensure. The licensee must pay the commission a nonrefundable license fee of $2 million for the succeeding 12 months of licensure.",
+    "repair": "condition: Require confirmation of the applicable fee pending resolution of the conflicting amounts.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "The renewal exemption can be applied at initial application.",
+    "file": "law/florida/statutes/txt/ch551.txt",
+    "quote": "Upon submission of the initial application for a slot machine license",
+    "repair": "condition: Distinguish first applications from renewals.",
+    "weight": "low"
+   },
+   {
+    "kind": "D",
+    "what": "The thoroughbred compliance test appears only in prose.",
+    "file": "law/florida/statutes/txt/ch551.txt",
+    "quote": "each thoroughbred permitholder in compliance with this chapter is not required to pay an annual license fee",
+    "repair": "condition: Confirm compliant thoroughbred renewal status.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "The additional renewal exemption lacks eligibility details.",
+    "file": "law/florida/statutes/txt/ch551.txt",
+    "quote": "where the Seminole Tribe of Florida operates at least two casinos",
+    "repair": "condition: Check the January license, constitutional racing restriction, county casinos and effective date.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaSlotShortfallShare",
+  "counts": {
+   "C": 3,
+   "D": 0,
+   "M": 1,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The current-year total lacks the two-county restriction.",
+    "file": "law/florida/statutes/txt/ch551.txt",
+    "quote": "all slot machine licensees in Broward and Miami-Dade Counties",
+    "repair": "input: Count current tax from Broward and Miami-Dade licensees.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaCardroomTax",
+  "counts": {
+   "C": 2,
+   "D": 0,
+   "M": 2,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Cardroom receipts can include unrelated sales.",
+    "file": "law/florida/statutes/txt/ch849.txt",
+    "quote": "money received by a cardroom from any person for participation in authorized games.",
+    "repair": "input: Require licensed operation and count participation receipts from authorized nonbanking games.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "FloridaCardroomAdmissionTax",
+  "counts": {
+   "C": 2,
+   "D": 2,
+   "M": 1,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Only prose requires a separate cardroom charge.",
+    "file": "law/florida/statutes/txt/ch849.txt",
+    "quote": "shall apply only if a separate admission fee is charged for entry to the cardroom facility",
+    "repair": "condition: Exclude combined facility admissions taxed under chapter 550.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The guest count may include permitted tax-free passes.",
+    "file": "law/florida/statutes/txt/ch849.txt",
+    "quote": "may issue tax-free passes to its officers, officials, and employees",
+    "repair": "input: Remove authorized staff, working press and other qualifying passes.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "FloridaCardroomTableFee",
+  "counts": {
+   "C": 1,
+   "D": 0,
+   "M": 2,
+   "W": 0,
+   "O": 2
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The table count assumes licensing prerequisites are met.",
+    "file": "law/florida/statutes/txt/ch849.txt",
+    "quote": "A cardroom license may only be issued to a licensed pari-mutuel permitholder",
+    "repair": "condition: Check the qualified permit, authorized venue and first operating day where required.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaDealerPlateTax",
+  "counts": {
+   "C": 1,
+   "D": 0,
+   "M": 1,
+   "W": 0,
+   "O": 3
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The plate count does not distinguish required motor vehicle dealer plates.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "Each motor vehicle dealer who is required by s. 320.08(12) to purchase one or more dealer license plates",
+    "repair": "condition: Require qualifying purchases under section 320.08(12).",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "FloridaFractionalAircraftTax",
+  "counts": {
+   "C": 3,
+   "D": 1,
+   "M": 1,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Only prose identifies the fractional ownership program.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "sale or use in this state of a fractional ownership interest in aircraft pursuant to a fractional aircraft ownership program",
+    "repair": "condition: Require an in-state fractional program sale or use.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Transfers without manager involvement can receive the cap.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "if the fractional ownership interest is transferred upon the approval of the program manager",
+    "repair": "condition: Require manager participation or approval.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaAsphaltTax",
+  "counts": {
+   "C": 4,
+   "D": 1,
+   "M": 0,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Only prose restricts the calculation to own use.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "asphalt manufactured for one’s own use",
+    "repair": "condition: Require asphalt manufactured by the contractor for its own use.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "FloridaCommunicationsAllowance",
+  "counts": {
+   "C": 3,
+   "D": 1,
+   "M": 3,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Approved methods are not identified.",
+    "file": "law/florida/statutes/txt/ch202.txt",
+    "quote": "as set forth in paragraph (1)(a), paragraph (1)(b), or paragraph (1)(c)",
+    "repair": "input: Specify the state or certified database or compliant enhanced ZIP assignment for each portion.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "Timely filing and payment appear only in prose.",
+    "file": "law/florida/statutes/txt/ch202.txt",
+    "quote": "if the required tax return or tax is delinquent at the time of payment",
+    "repair": "condition: Require a timely return and accounted remittance.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Partial lateness or an incomplete return can reduce the allowance.",
+    "file": "law/florida/statutes/txt/ch202.txt",
+    "quote": "limited to the percentage of the total tax due which was delinquent",
+    "repair": "input: Exclude late amounts and check for departmental denial.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "FloridaStorageTankFee",
+  "counts": {
+   "C": 3,
+   "D": 2,
+   "M": 2,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Only prose excludes bulk product facilities.",
+    "file": "law/florida/statutes/txt/ch376.txt",
+    "quote": "not to exceed $1,000 per tank",
+    "repair": "condition: Require the ordinary facility schedule.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Registration counts lack regulatory and accrual limits.",
+    "file": "law/florida/statutes/txt/ch376.txt",
+    "quote": "for all storage systems regulated under this act",
+    "repair": "condition: Require covered systems and count each applicable period through closure including retroactive charges.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "Only prose excludes small stationary and agricultural tanks.",
+    "file": "law/florida/statutes/txt/ch376.txt",
+    "quote": "stationary tanks of 110 gallons or less at nonresidential locations and agricultural tanks of 550 gallons or less",
+    "repair": "input: Remove qualifying tanks from the renewal count.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "MiamiParkingSurcharge",
+  "counts": {
+   "C": 1,
+   "D": 1,
+   "M": 3,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "An ordinance rate assumes voter authorization.",
+    "file": "law/florida/statutes/txt/ch166.txt",
+    "quote": "subject to referendum approval by voters in the municipality",
+    "repair": "condition: Require a qualifying city and approved levy.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "Public access is only in prose.",
+    "file": "law/florida/statutes/txt/ch166.txt",
+    "quote": "parking facilities within the municipality which are open for use to the general public",
+    "repair": "condition: Require a covered public facility inside the city.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The facility may be excluded.",
+    "file": "law/florida/statutes/txt/ch166.txt",
+    "quote": "not airports, seaports, county administration buildings, or other projects",
+    "repair": "condition: Exclude airports, seaports and specified county properties.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Local bracket treatment is unverified.",
+    "file": "law/florida/statutes/txt/ch166.txt",
+    "quote": "should provide for brackets applicable to transactions subject to the surcharge",
+    "repair": "condition: Require confirmation that ordinary cent rounding applies.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "PropertyLevy",
+  "counts": {
+   "C": 3,
+   "D": 0,
+   "M": 1,
+   "W": 0,
+   "O": 6
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The levy assumes jurisdiction.",
+    "file": "law/florida/statutes/txt/ch192.txt",
+    "quote": "against all appropriately located property",
+    "repair": "condition: Check the authority covers the property.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "CityMillage2026",
+  "counts": {
+   "C": 6,
+   "D": 0,
+   "M": 0,
+   "W": 0,
+   "O": 1
+  },
+  "open": []
+ },
+ {
+  "id": "DistrictMillage2026",
+  "counts": {
+   "C": 5,
+   "D": 0,
+   "M": 0,
+   "W": 0,
+   "O": 0
+  },
+  "open": []
+ },
+ {
+  "id": "FireRescueMillage2026",
+  "counts": {
+   "C": 3,
+   "D": 0,
+   "M": 0,
+   "W": 0,
+   "O": 0
+  },
+  "open": []
+ },
+ {
+  "id": "LibraryMillage2026",
+  "counts": {
+   "C": 3,
+   "D": 0,
+   "M": 0,
+   "W": 0,
+   "O": 0
+  },
+  "open": []
+ },
+ {
+  "id": "PropertyTaxCity2026",
+  "counts": {
+   "C": 9,
+   "D": 0,
+   "M": 1,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The business plans pass a single real property value to both school and nonschool levies.",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "The school taxable value.\n(f) The nonschool taxable value.",
+    "repair": "input: Collect a separate school taxable value in the property and annual business plans.",
+    "weight": "high"
+   }
+  ]
+ },
+ {
+  "id": "PropertyTaxSchools2026",
+  "counts": {
+   "C": 4,
+   "D": 0,
+   "M": 1,
+   "W": 0,
+   "O": 3
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The business plans pass a single real property value to both school and nonschool levies.",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "The school taxable value.\n(f) The nonschool taxable value.",
+    "repair": "input: Collect a separate school taxable value in the property and annual business plans.",
+    "weight": "high"
+   }
+  ]
+ },
+ {
+  "id": "PropertyTaxRegional2026",
+  "counts": {
+   "C": 4,
+   "D": 0,
+   "M": 1,
+   "W": 0,
+   "O": 4
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The business plans pass a single real property value to both school and nonschool levies.",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "The school taxable value.\n(f) The nonschool taxable value.",
+    "repair": "input: Collect a separate school taxable value in the property and annual business plans.",
+    "weight": "high"
+   }
+  ]
+ },
+ {
+  "id": "PropertyTaxCounty2026",
+  "counts": {
+   "C": 6,
+   "D": 0,
+   "M": 1,
+   "W": 0,
+   "O": 2
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The business plans pass a single real property value to both school and nonschool levies.",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "The school taxable value.\n(f) The nonschool taxable value.",
+    "repair": "input: Collect a separate school taxable value in the property and annual business plans.",
+    "weight": "high"
+   }
+  ]
+ },
+ {
+  "id": "PropertyTaxBill2026",
+  "counts": {
+   "C": 7,
+   "D": 0,
+   "M": 0,
+   "W": 0,
+   "O": 4
+  },
+  "open": []
+ },
+ {
+  "id": "CityMillage2025",
+  "counts": {
+   "C": 6,
+   "D": 0,
+   "M": 0,
+   "W": 0,
+   "O": 1
+  },
+  "open": []
+ },
+ {
+  "id": "CityDebtMillage2025",
+  "counts": {
+   "C": 5,
+   "D": 0,
+   "M": 0,
+   "W": 0,
+   "O": 0
+  },
+  "open": []
+ },
+ {
+  "id": "DistrictMillage2025",
+  "counts": {
+   "C": 5,
+   "D": 0,
+   "M": 0,
+   "W": 0,
+   "O": 0
+  },
+  "open": []
+ },
+ {
+  "id": "FireRescueMillage2025",
+  "counts": {
+   "C": 4,
+   "D": 0,
+   "M": 0,
+   "W": 0,
+   "O": 0
+  },
+  "open": []
+ },
+ {
+  "id": "LibraryMillage2025",
+  "counts": {
+   "C": 4,
+   "D": 0,
+   "M": 0,
+   "W": 0,
+   "O": 0
+  },
+  "open": []
+ },
+ {
+  "id": "PropertyTaxSchools2025",
+  "counts": {
+   "C": 5,
+   "D": 0,
+   "M": 0,
+   "W": 0,
+   "O": 3
+  },
+  "open": []
+ },
+ {
+  "id": "PropertyTaxCounty2025",
+  "counts": {
+   "C": 7,
+   "D": 0,
+   "M": 0,
+   "W": 0,
+   "O": 2
+  },
+  "open": []
+ }
+]

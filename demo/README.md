@@ -13,7 +13,7 @@ More pictures: [the property tax in November](screenshots/property-tax-desktop-d
 
 | Decision | What the software does | How it finds out |
 |---|---|---|
-| Hire one more person | Recommends December. A start in October or November makes the company a "large employer" next year, which may cost $70,140 | Raises the number of full-time months one by one until the rule's answer changes |
+| Hire one more person | Recommends December. A start in October or November makes the company a "large employer" next year, which may cost $79,380 | Raises the number of full-time months one by one until the rule's answer changes |
 | Set a price | Finds the lowest price that leaves the wanted amount after sales tax and both income taxes | Tries prices by halving the range. That is allowed because a theorem says that earning more never leaves the company with less |
 | Buy a van | Refuses in October although the bank balance looks high enough | Plays the next months on a copy of the company |
 | Pay the property tax | Recommends November and shows that the instalment plan would have cost more | Asks for the price in each month, and lowers the bill percent by percent to find where the plan wins |
@@ -58,7 +58,7 @@ The download is about 9.8 MB, or 2.4 MB with gzip. Nearly all of it is the Go pr
 
 - Three months of one year, one company, one new employee at a time. Rules for 2026 only.
 - Everyone works full time, and nobody leaves. No customer refuses an offer or pays late.
-- The possible payment for health coverage in 2027 uses the amount for 2026, because no other is in the rules. The page says so. It is due only if an employee gets subsidised insurance.
+- The company's facts do not say whether it offers health coverage. The possible payment for 2027 is due only if it does not, and only if an employee gets subsidised insurance.
 - The profit is the taxable income. The van does not lower this year's tax, although in reality it could. The kernel has rules for deducting equipment, but the demo does not use them.
 - Taxes that the company would have paid before October are part of the invented past. Fees, licences and tangible personal property tax are left out.
 - The recommendation compares money only. It does not know why else you may want to hire someone.
