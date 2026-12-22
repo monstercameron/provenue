@@ -1,0 +1,2402 @@
+[
+  {
+    "n": 1,
+    "description": "My union pension receipt says I put $540 into our old 501(c)(18)(D) plan this year.",
+    "receipts": 111300,
+    "expenses": 14300,
+    "payments": 0,
+    "in_scope": false,
+    "line": "Schedule 1 24f",
+    "why": "This specific pension contribution is an adjustment."
+  },
+  {
+    "n": 2,
+    "description": "I'm still paying the original loan I took out in November 2024 to buy my new personal car.",
+    "receipts": 102787,
+    "expenses": 21787,
+    "payments": 23400,
+    "in_scope": true,
+    "line": "Schedule 1-A 28a, 36",
+    "why": "The original loan predates the required origination window."
+  },
+  {
+    "n": 3,
+    "description": "I'm claiming the refundable child credit for my two young daughters who live with me, but I checked the box to skip earned income credit.",
+    "receipts": 44630,
+    "expenses": 15130,
+    "payments": 11200,
+    "in_scope": false,
+    "line": "Form 1040 27c, 28",
+    "why": "The EIC opt-out and positive ACTC both need entries."
+  },
+  {
+    "n": 4,
+    "description": "My grown son shares the apartment and pays his own way out of his full-time salary. He's 30 and we split rent equally.",
+    "receipts": 98662,
+    "expenses": 9162,
+    "payments": 0,
+    "in_scope": true,
+    "line": "Form 1040 19, 12e",
+    "why": "The self-supporting adult is no dependent and the filer does not pay over half the household costs."
+  },
+  {
+    "n": 5,
+    "description": "My former company sent the whole balance in my 401(k) straight to a traditional IRA when I left.",
+    "receipts": 97246,
+    "expenses": 21246,
+    "payments": 27300,
+    "in_scope": false,
+    "line": "Form 1040 5c",
+    "why": "A direct eligible plan rollover still needs the gross plan distribution and rollover box."
+  },
+  {
+    "n": 6,
+    "description": "I won $750 on a scratch ticket at the corner store.",
+    "receipts": 74628,
+    "expenses": 12628,
+    "payments": 21700,
+    "in_scope": false,
+    "line": "Schedule 1 8b",
+    "why": "Nonbusiness lottery winnings increase other income."
+  },
+  {
+    "n": 7,
+    "description": "I paid $1,260 in interest on my own federal student loan for tuition from my full-time college days.",
+    "receipts": 71419,
+    "expenses": 17419,
+    "payments": 4300,
+    "in_scope": false,
+    "line": "Schedule 1 21",
+    "why": "Qualifying education loan interest is deductible at this income."
+  },
+  {
+    "n": 8,
+    "description": "I bought a new car for personal use this year with an unsecured personal loan from the bank. Nobody has a lien on it.",
+    "receipts": 118866,
+    "expenses": 3866,
+    "payments": 25300,
+    "in_scope": true,
+    "line": "Schedule 1-A 28a, 36",
+    "why": "Qualifying vehicle debt requires a first lien."
+  },
+  {
+    "n": 9,
+    "description": "I sold a warehouse for $7 million on installments and my accountant calculated $1,800 interest on the deferred tax under 453A.",
+    "receipts": 99050,
+    "expenses": 24350,
+    "payments": 14100,
+    "in_scope": false,
+    "line": "Schedule 2 8",
+    "why": "The installment sale exceeds the stated price threshold and the computed interest goes on 8."
+  },
+  {
+    "n": 10,
+    "description": "I came home from deployment and went back to my shop. I'm claiming the earned income credit with my two young kids and counting my $4,500 of tax-free combat pay.",
+    "receipts": 50177,
+    "expenses": 23177,
+    "payments": 11300,
+    "in_scope": false,
+    "line": "Form 1040 1i, 27a",
+    "why": "The election reports combat pay separately and uses it to figure the credit, outside 1z."
+  },
+  {
+    "n": 11,
+    "description": "I also made $180,000 from investments this year and Form 8960 says I owe $2,300 of extra tax on them.",
+    "receipts": 136322,
+    "expenses": 24322,
+    "payments": 47000,
+    "in_scope": false,
+    "line": "Schedule 2 6",
+    "why": "Add the net investment income tax to Schedule 2."
+  },
+  {
+    "n": 12,
+    "description": "I got a state income tax refund for 2025, when I took the standard deduction.",
+    "receipts": 75433,
+    "expenses": 12433,
+    "payments": 0,
+    "in_scope": true,
+    "line": "Schedule 1 1",
+    "why": "The line 1 instructions exclude a refund of tax paid in a nonitemizing year."
+  },
+  {
+    "n": 13,
+    "description": "I sent $1,900 in cash to a local public charity that runs a food pantry and have their thank-you letter confirming I got nothing in return.",
+    "receipts": 50177,
+    "expenses": 23177,
+    "payments": 11300,
+    "in_scope": false,
+    "line": "Form 1040 12f",
+    "why": "The nonitemizer deduction takes qualifying cash gifts up to the single limit."
+  },
+  {
+    "n": 14,
+    "description": "My divorce became final on December 30, 2026 and I live on my own with no children.",
+    "receipts": 99050,
+    "expenses": 24350,
+    "payments": 14100,
+    "in_scope": true,
+    "line": "Form 1040 12e",
+    "why": "The filing status instructions allow single status after a final divorce by year-end."
+  },
+  {
+    "n": 15,
+    "description": "My only office is a room I use exclusively and regularly for work in my home. My Form 8829 allows $2,300 on top of the operating costs I gave you.",
+    "receipts": 88080,
+    "expenses": 25580,
+    "payments": 2500,
+    "in_scope": false,
+    "line": "Schedule C 30, 31",
+    "why": "The separate allowed home expense reduces tentative profit to net profit."
+  },
+  {
+    "n": 16,
+    "description": "I signed up to give my church $100 a month, with the first payment scheduled for January 2027.",
+    "receipts": 44630,
+    "expenses": 15130,
+    "payments": 11200,
+    "in_scope": true,
+    "line": "Form 1040 12f",
+    "why": "The nonitemizer rule covers cash contributions made in 2026. The pledge involved no payment that year."
+  },
+  {
+    "n": 17,
+    "description": "I bought two new Michigan-built cars in 2025 on first-lien loans for mostly personal use. Of the $4,000 interest on my two 1098-VLI slips I already counted $600 in expenses for business use of one car.",
+    "receipts": 98662,
+    "expenses": 9162,
+    "payments": 0,
+    "in_scope": false,
+    "line": "Schedule 1-A 28a, 28b, 29, 30, 36, Schedule C 16b",
+    "why": "Report the business interest on C and subtract it from eligible interest on 1-A, leaving the personal share."
+  },
+  {
+    "n": 18,
+    "description": "My aunt sent me $5,000 for my birthday out of her personal savings. She lives down the street.",
+    "receipts": 88080,
+    "expenses": 25580,
+    "payments": 2500,
+    "in_scope": true,
+    "line": "Schedule 1 8z",
+    "why": "The instructions identify genuine gifts as nontaxable."
+  },
+  {
+    "n": 19,
+    "description": "The CD inside my traditional IRA earned $760 this year and I left everything inside the account.",
+    "receipts": 85627,
+    "expenses": 7627,
+    "payments": 19500,
+    "in_scope": true,
+    "line": "Form 1040 2a, 2b, 4b",
+    "why": "The interest instructions exclude IRA interest and there was no distribution."
+  },
+  {
+    "n": 20,
+    "description": "My shares paid $900 in dividends, all marked qualified, and the broker reinvested the money. I've owned the stock for years.",
+    "receipts": 96151,
+    "expenses": 14151,
+    "payments": 31900,
+    "in_scope": false,
+    "line": "Form 1040 3a, 3b, Form 8995 12",
+    "why": "Include the full ordinary dividend, identify its qualified part and remove that part from the QBI income limit base."
+  },
+  {
+    "n": 21,
+    "description": "I run a catering business and call the fixed 18% fee on every invoice a gratuity. Customers can't change it and I counted it in sales.",
+    "receipts": 179654,
+    "expenses": 15654,
+    "payments": 50800,
+    "in_scope": true,
+    "line": "Schedule 1-A 6, 15",
+    "why": "A mandatory charge with no option to decline is ordinary business revenue outside qualified tips."
+  },
+  {
+    "n": 22,
+    "description": "Last year's business deduction form left me $32,000 of losses to use this year. I have no separate operating loss deduction.",
+    "receipts": 96579,
+    "expenses": 7579,
+    "payments": 32900,
+    "in_scope": false,
+    "line": "Form 8995 3, 4, 5, 10, 15, 17, Form 1040 13b",
+    "why": "The prior QBI loss reduces the business component enough to make it smaller than the income limit."
+  },
+  {
+    "n": 23,
+    "description": "I'm an ordained minister with an approved Form 4361 for my ministry. The fees I listed include $3,000 for conducting weddings as a minister and the rest is my landscaping work.",
+    "receipts": 71419,
+    "expenses": 17419,
+    "payments": 4300,
+    "in_scope": false,
+    "line": "Schedule SE A, 2",
+    "why": "Mark A, exclude the exempt ministry earnings and retain the unrelated business earnings under section 1402(e)."
+  },
+  {
+    "n": 24,
+    "description": "I get paid mostly in cash at outdoor markets and counted all of it in my tailoring fees.",
+    "receipts": 124326,
+    "expenses": 4326,
+    "payments": 50400,
+    "in_scope": true,
+    "line": "Schedule C 1",
+    "why": "Gross receipts include the cash sales already counted, with no separate income source."
+  },
+  {
+    "n": 25,
+    "description": "Alongside my editing business I taught third grade at a public school for 1,100 hours this school year. I spent $300 of my own money on classroom books and nobody paid me back.",
+    "receipts": 39624,
+    "expenses": 7624,
+    "payments": 11800,
+    "in_scope": false,
+    "line": "Schedule 1 11",
+    "why": "The teacher meets the hours test and the unreimbursed classroom expense falls within the educator limit."
+  },
+  {
+    "n": 26,
+    "description": "One of my clients held back $960 for federal income tax and put it in box 4 of my 1099-NEC. My sales figure includes the full fee.",
+    "receipts": 76397,
+    "expenses": 20397,
+    "payments": 12800,
+    "in_scope": false,
+    "line": "Form 1040 25b",
+    "why": "Credit federal withholding separately from the estimated payments."
+  },
+  {
+    "n": 27,
+    "description": "I'm engaged and we signed a lease together, but our wedding isn't until next summer and neither of us has ever been married.",
+    "receipts": 98276,
+    "expenses": 13776,
+    "payments": 18500,
+    "in_scope": true,
+    "line": "Form 1040 12e",
+    "why": "An engagement leaves the filer unmarried on December 31."
+  },
+  {
+    "n": 28,
+    "description": "I spent January working the counter at a bakery before going out on my own. My W-2 shows $3,800 in pay and $260 taken out for federal income tax.",
+    "receipts": 93245,
+    "expenses": 9995,
+    "payments": 16600,
+    "in_scope": false,
+    "line": "Form 1040 1a, 1z, 25a, 25d",
+    "why": "Add the wages to earned income and credit box 2 withholding separately from estimates."
+  },
+  {
+    "n": 29,
+    "description": "I put a studio name on my invoices and checks go to that name, but it's just me doing business under another name.",
+    "receipts": 45200,
+    "expenses": 8200,
+    "payments": 10500,
+    "in_scope": true,
+    "line": "Schedule C 1, 31",
+    "why": "Schedule C permits a business name. It does not split one trade into two profits."
+  },
+  {
+    "n": 30,
+    "description": "My husband and I got married on New Year's Eve and we're filing together even though he had no income.",
+    "receipts": 157658,
+    "expenses": 19658,
+    "payments": 4100,
+    "in_scope": false,
+    "line": "Form 1040 12e, 14, 15",
+    "why": "The joint standard deduction and tax schedule replace the single amounts."
+  },
+  {
+    "n": 31,
+    "description": "My ex still sends me $600 a month in alimony under our original June 2016 divorce agreement, which we've never changed.",
+    "receipts": 99742,
+    "expenses": 20742,
+    "payments": 25200,
+    "in_scope": false,
+    "line": "Schedule 1 2a, 2b",
+    "why": "Include pre-2019 alimony received and give the original agreement date."
+  },
+  {
+    "n": 32,
+    "description": "My broker sold some stock at a $1,250 loss in June and I never bought it back.",
+    "receipts": 107953,
+    "expenses": 8743,
+    "payments": 6900,
+    "in_scope": false,
+    "line": "Form 1040 7a",
+    "why": "The net capital loss reduces income, outside Schedule C."
+  },
+  {
+    "n": 33,
+    "description": "I made another $62,000 on a W-2 doing seasonal work with regular Social Security and Medicare deductions.",
+    "receipts": 179654,
+    "expenses": 15654,
+    "payments": 50800,
+    "in_scope": false,
+    "line": "Schedule SE 8a, 8d, 9, 10, 12, 13, Form 8959 15–18",
+    "why": "Wages reduce the remaining Social Security base and the Medicare threshold available for the business."
+  },
+  {
+    "n": 34,
+    "description": "My wife and I are both 70 and file together. We have $8,000 of excluded American Samoa income on line 15 of Form 4563.",
+    "receipts": 77910,
+    "expenses": 3910,
+    "payments": 31000,
+    "in_scope": false,
+    "line": "Schedule 1-A 2d, 42a, 42b, 43",
+    "why": "Add back the exclusion in testing modified income and count both qualifying seniors."
+  },
+  {
+    "n": 35,
+    "description": "Before my release in May I earned $720 working in the prison laundry.",
+    "receipts": 49869,
+    "expenses": 21269,
+    "payments": 12000,
+    "in_scope": false,
+    "line": "Schedule 1 8u",
+    "why": "Wages for work as an inmate go on this separate line."
+  },
+  {
+    "n": 36,
+    "description": "My bank wrote off the last $3,400 on my personal credit card and sent a 1099-C. I could cover all my debts and none of the forgiveness is tax free.",
+    "receipts": 89748,
+    "expenses": 22748,
+    "payments": 25400,
+    "in_scope": false,
+    "line": "Schedule 1 8c",
+    "why": "Taxable canceled consumer debt increases other income."
+  },
+  {
+    "n": 37,
+    "description": "I'm an independent accountant and all of my fees are for bookkeeping and tax work.",
+    "receipts": 96151,
+    "expenses": 14151,
+    "payments": 31900,
+    "in_scope": true,
+    "line": "Form 8995 1i",
+    "why": "The specified service exception in section 199A(d)(3) applies at this income."
+  },
+  {
+    "n": 38,
+    "description": "I earned more than I expected when I signed up for Marketplace insurance. My Form 8962 says I have to pay back $1,860 on line 27.",
+    "receipts": 131766,
+    "expenses": 12766,
+    "payments": 38000,
+    "in_scope": false,
+    "line": "Schedule 2 1a, 1z, 3, Form 1040 17, 18",
+    "why": "Excess advance premium assistance increases tax before credits."
+  },
+  {
+    "n": 39,
+    "description": "My share of a working partnership's loss in box 14, code A, left me with $3,000 in combined nonfarm profit on $90,000 gross. I cleared over $400 working for myself in each of the last three years and I'm using the optional method for the first time.",
+    "receipts": 54900,
+    "expenses": 9600,
+    "payments": 0,
+    "in_scope": false,
+    "line": "Schedule SE 16, 17, 4b",
+    "why": "After the other loss, combined profit satisfies both limits and prior earnings allow the election. With no farm election the full optional ceiling remains."
+  },
+  {
+    "n": 40,
+    "description": "I bought a brand-new sedan built in Ohio for my own errands in January 2026 with a bank loan secured by the car. The bank is the only lienholder and my 1098-VLI shows $3,900 interest.",
+    "receipts": 118866,
+    "expenses": 3866,
+    "payments": 25300,
+    "in_scope": false,
+    "line": "Schedule 1-A 28a, 29–36",
+    "why": "The new personal US-assembled vehicle and first lien qualify. Modified income reduces the deduction here."
+  },
+  {
+    "n": 41,
+    "description": "My 18-year-old daughter lives here, has no earnings and is my dependent. I'm claiming the credit for older kids.",
+    "receipts": 54900,
+    "expenses": 9600,
+    "payments": 0,
+    "in_scope": false,
+    "line": "Form 1040 19",
+    "why": "The credit for other dependents reduces tax through Schedule 8812."
+  },
+  {
+    "n": 42,
+    "description": "I finalized my son's adoption in August and my adoption paperwork on Form 8839 shows $1,200 on line 13.",
+    "receipts": 97246,
+    "expenses": 21246,
+    "payments": 27300,
+    "in_scope": false,
+    "line": "Form 1040 30",
+    "why": "The refundable adoption credit goes into 32a."
+  },
+  {
+    "n": 43,
+    "description": "My wife and I lived apart all year and we're filing separately. She's itemizing and I got $8,000 of Social Security disability checks.",
+    "receipts": 99742,
+    "expenses": 20742,
+    "payments": 25200,
+    "in_scope": false,
+    "line": "Form 1040 6d, 12b, 12e",
+    "why": "The benefits line flags living apart and a spouse itemizing on a separate return bars the standard deduction."
+  },
+  {
+    "n": 44,
+    "description": "I run my own small law office and do all the legal work myself.",
+    "receipts": 157658,
+    "expenses": 19658,
+    "payments": 4100,
+    "in_scope": true,
+    "line": "Form 8995 1i, 17",
+    "why": "Section 199A(d)(3) allows the service trade in full below the threshold."
+  },
+  {
+    "n": 45,
+    "description": "I rolled $1,400 of last year's refund into this year's estimates. The number I gave for payments is just the new checks I sent.",
+    "receipts": 179654,
+    "expenses": 15654,
+    "payments": 50800,
+    "in_scope": false,
+    "line": "Form 1040 26, 33",
+    "why": "Line 26 also includes the amount applied from 2025, raising total payments."
+  },
+  {
+    "n": 46,
+    "description": "I was on a jury for two weeks and handed the $300 jury pay to my employer because they kept paying my salary.",
+    "receipts": 112287,
+    "expenses": 14287,
+    "payments": 27400,
+    "in_scope": false,
+    "line": "Schedule 1 8h, 24a",
+    "why": "Report the jury pay and deduct the amount surrendered, even though the two entries offset."
+  },
+  {
+    "n": 47,
+    "description": "I inherited $18,000 in cash from my grandfather's estate here in town. It was just the bequest with no estate earnings.",
+    "receipts": 52300,
+    "expenses": 7300,
+    "payments": 23000,
+    "in_scope": true,
+    "line": "Schedule 1 8z",
+    "why": "The instructions exclude bequests from other income."
+  },
+  {
+    "n": 48,
+    "description": "I'm 74 and the bank sent $1,200 straight from my traditional IRA to my church as my annual charitable distribution.",
+    "receipts": 52300,
+    "expenses": 7300,
+    "payments": 23000,
+    "in_scope": false,
+    "line": "Form 1040 4a, 4c, 12d",
+    "why": "Report the gross distribution and QCD indicator, exclude the qualifying portion from 4b and mark age."
+  },
+  {
+    "n": 49,
+    "description": "My publicly traded partnership passed through $800 of qualifying income this year and I still have $4,500 of losses from that same part of last year's business deduction form.",
+    "receipts": 98662,
+    "expenses": 9162,
+    "payments": 0,
+    "in_scope": false,
+    "line": "Form 8995 6, 7, 8, 19",
+    "why": "The prior PTP loss absorbs the current amount and leaves a separate negative carryforward."
+  },
+  {
+    "n": 50,
+    "description": "I left my staff job six years ago and now the same firm hires me as a truly independent consultant under my own contracts.",
+    "receipts": 140455,
+    "expenses": 17455,
+    "payments": 30700,
+    "in_scope": true,
+    "line": "Form 8995 1i",
+    "why": "The former employee presumption in the supplied 8995 instructions spans three years. The service trade is below the income limit."
+  },
+  {
+    "n": 51,
+    "description": "I picked up a used electric car I'd arranged to buy last year and got the credit at the dealership. The used-car part of my 2026 Form 8936 says I have to pay back $2,100.",
+    "receipts": 117063,
+    "expenses": 13063,
+    "payments": 15600,
+    "in_scope": false,
+    "line": "Schedule 2 1c",
+    "why": "The previously owned vehicle repayment uses its own addition line."
+  },
+  {
+    "n": 52,
+    "description": "I'm using Form 8814 for my 12-year-old's $6,000 in dividends and capital gain distributions. Some of the dividends qualify for the lower rate.",
+    "receipts": 76397,
+    "expenses": 20397,
+    "payments": 12800,
+    "in_scope": false,
+    "line": "Form 1040 3c, 7b, 16",
+    "why": "The election includes the child's amounts, flags the dividend and gain lines and brings the child's tax to line 16."
+  },
+  {
+    "n": 53,
+    "description": "I was an officer when my former company moved its headquarters overseas. The statement for my stock pay shows $1,200 in insider tax under section 4985.",
+    "receipts": 91311,
+    "expenses": 26133,
+    "payments": 14300,
+    "in_scope": false,
+    "line": "Schedule 2 13m",
+    "why": "The excise tax on stock compensation of an expatriated company's insider is separately reportable."
+  },
+  {
+    "n": 54,
+    "description": "My farm profit includes $3,000 from the Conservation Reserve Program and I'm drawing Social Security disability benefits.",
+    "receipts": 131766,
+    "expenses": 12766,
+    "payments": 38000,
+    "in_scope": false,
+    "line": "Schedule SE 1a, 1b",
+    "why": "Enter farm profit and subtract the included conservation payments in computing SE earnings."
+  },
+  {
+    "n": 55,
+    "description": "I refunded $2,600 for canceled bookings after clients had paid me. I gave you the full sales before refunds and just the operating costs.",
+    "receipts": 80769,
+    "expenses": 8769,
+    "payments": 2100,
+    "in_scope": false,
+    "line": "Schedule C 2, 3, 5, 7, 31",
+    "why": "Subtract returns before computing gross profit, reducing net income."
+  },
+  {
+    "n": 56,
+    "description": "I set up an LLC just for me and the IRS still treats the business and me as one for income taxes.",
+    "receipts": 198774,
+    "expenses": 24774,
+    "payments": 31300,
+    "in_scope": true,
+    "line": "Schedule C 31, Form 8995 1i",
+    "why": "The single disregarded owner still reports one business. The Form 8995 identification instructions contemplate this LLC arrangement."
+  },
+  {
+    "n": 57,
+    "description": "I'm a 20-year-old full-time student living with my parents and they can claim me because they pay nearly all my bills. I saved my freelance money.",
+    "receipts": 39624,
+    "expenses": 7624,
+    "payments": 11800,
+    "in_scope": false,
+    "line": "Form 1040 12a",
+    "why": "The dependent box and worksheet apply even if high earned income leaves the dollar deduction unchanged."
+  },
+  {
+    "n": 58,
+    "description": "I also work as a church custodian and my $8,000 W-2 is church employee pay that I have to cover on Schedule SE because the church opted out of payroll coverage.",
+    "receipts": 132643,
+    "expenses": 7643,
+    "payments": 41200,
+    "in_scope": false,
+    "line": "Schedule SE 5a, 5b, 6, 11",
+    "why": "The church pay is adjusted separately and added to the earnings taxed for Medicare."
+  },
+  {
+    "n": 59,
+    "description": "The court paid me $95 for serving on a jury and I kept it.",
+    "receipts": 228640,
+    "expenses": 28640,
+    "payments": 14000,
+    "in_scope": false,
+    "line": "Schedule 1 8h",
+    "why": "Jury pay enters income with no corresponding payment to an employer."
+  },
+  {
+    "n": 60,
+    "description": "I belong to a farm cooperative and my 1099-PATR paperwork says it passed $3,500 of its production deduction through to me.",
+    "receipts": 136322,
+    "expenses": 24322,
+    "payments": 47000,
+    "in_scope": false,
+    "line": "Form 1040 13b, Form 8995 eligibility",
+    "why": "The cooperative patron rule excludes the simplified computation and requires accounting for the passed-through deduction."
+  },
+  {
+    "n": 61,
+    "description": "I set my own rates and charge double on Sundays even in a ten-hour week. Those fees are in my gross receipts.",
+    "receipts": 109681,
+    "expenses": 24681,
+    "payments": 0,
+    "in_scope": true,
+    "line": "Schedule 1-A 18, 27",
+    "why": "An independent weekend surcharge is not an FLSA overtime premium."
+  },
+  {
+    "n": 62,
+    "description": "Social Security sent me $18,000 in disability benefits including back pay for last year. I'm using their lump-sum option for the back pay.",
+    "receipts": 109681,
+    "expenses": 24681,
+    "payments": 0,
+    "in_scope": false,
+    "line": "Form 1040 6a, 6b, 6c",
+    "why": "Report gross benefits and use the elected prior-year method for their taxable part."
+  },
+  {
+    "n": 63,
+    "description": "My ex finally caught up on child support from years ago. Our daughter is grown and supports herself now.",
+    "receipts": 89748,
+    "expenses": 22748,
+    "payments": 25400,
+    "in_scope": true,
+    "line": "Schedule 1 8z",
+    "why": "Child support is listed as nontaxable and the independent adult supplies no dependent credit."
+  },
+  {
+    "n": 64,
+    "description": "I cover all the costs of our home and my eight-year-old son lives here year round. I'm claiming him and filing as head of household.",
+    "receipts": 104100,
+    "expenses": 16100,
+    "payments": 20800,
+    "in_scope": false,
+    "line": "Form 1040 12e, 19",
+    "why": "The filing status increases the standard deduction and the qualifying child allows a child credit."
+  },
+  {
+    "n": 65,
+    "description": "The app that handles all my bookings took $430 out for federal taxes and shows it in box 4 of my 1099-K. I used my full booking fees for sales.",
+    "receipts": 189597,
+    "expenses": 22597,
+    "payments": 0,
+    "in_scope": false,
+    "line": "Form 1040 25b",
+    "why": "Withholding is credited in addition to the quarterly payments."
+  },
+  {
+    "n": 66,
+    "description": "I put too much into my IRA and left it there. My Form 5329 shows $120 due on the excess.",
+    "receipts": 112287,
+    "expenses": 14287,
+    "payments": 27400,
+    "in_scope": false,
+    "line": "Schedule 2 18",
+    "why": "The excess contribution tax is distinct from early withdrawal tax."
+  },
+  {
+    "n": 67,
+    "description": "Besides my own shop I have shares in four small S corporations. Each sent me a slip showing $1,500 of profit eligible for the business deduction and I list them separately.",
+    "receipts": 98276,
+    "expenses": 13776,
+    "payments": 18500,
+    "in_scope": false,
+    "line": "Schedule 1 5, Form 8995 1ii–1v",
+    "why": "Schedule E adds the four profits and the separate businesses fill the remaining rows of Form 8995."
+  },
+  {
+    "n": 68,
+    "description": "My spouse died in 2025 and I still keep up our home for my dependent little girl. I'm filing as a qualifying surviving spouse.",
+    "receipts": 99231,
+    "expenses": 8231,
+    "payments": 30900,
+    "in_scope": false,
+    "line": "Form 1040 12e",
+    "why": "That filing status gets the larger joint-sized standard deduction."
+  },
+  {
+    "n": 69,
+    "description": "Last year I itemized and picked the sales tax deduction instead of state income tax. This year I got back some state income tax I'd paid last year.",
+    "receipts": 59281,
+    "expenses": 7281,
+    "payments": 18200,
+    "in_scope": true,
+    "line": "Schedule 1 1",
+    "why": "The prior sales tax election makes the income tax refund nontaxable."
+  },
+  {
+    "n": 70,
+    "description": "I paid no estimates during the year and my preparer worked out a penalty on Form 2210. I'm including it with my bill.",
+    "receipts": 111300,
+    "expenses": 14300,
+    "payments": 0,
+    "in_scope": false,
+    "line": "Form 1040 37, 38",
+    "why": "The reported estimated tax penalty increases the amount due under the line 38 instructions."
+  },
+  {
+    "n": 71,
+    "description": "I hired an adult housekeeper as my employee for $12,000 this year and I decide how she does the work. My Schedule H shows taxes due.",
+    "receipts": 65535,
+    "expenses": 17306,
+    "payments": 8600,
+    "in_scope": false,
+    "line": "Schedule 2 17a, 17d, 20, 21, Form 1040 23, 24a",
+    "why": "Household employment taxes increase total additional taxes beyond self-employment tax."
+  },
+  {
+    "n": 72,
+    "description": "I sold shares in a foreign fund and Form 8621 shows $215 of interest on line 16f.",
+    "receipts": 96151,
+    "expenses": 14151,
+    "payments": 31900,
+    "in_scope": false,
+    "line": "Schedule 2 19a, 19c",
+    "why": "The section 1291 fund interest enters 19a and the combined interest line."
+  },
+  {
+    "n": 73,
+    "description": "I turned 68 in July and I also have $13,000 in Puerto Rico income that's excluded from my federal income.",
+    "receipts": 91763,
+    "expenses": 3263,
+    "payments": 0,
+    "in_scope": false,
+    "line": "Schedule 1-A 1, 2a, 2e, 3, 37–42a, 43, 44, Form 1040 12d, 12e, 13a",
+    "why": "Age raises the standard deduction and opens the senior deduction. Add excluded island income back to apply its phaseout."
+  },
+  {
+    "n": 74,
+    "description": "My college sent back part of a payment from my 529 plan and I put it back into the same plan for myself two weeks later.",
+    "receipts": 112287,
+    "expenses": 14287,
+    "payments": 27400,
+    "in_scope": true,
+    "line": "Schedule 1 8z",
+    "why": "The instructions include timely same-beneficiary recontributions of tuition refunds among nontaxable education plan amounts."
+  },
+  {
+    "n": 75,
+    "description": "I moved some coins from one wallet I own to another one I own without any fee. That was my only crypto activity.",
+    "receipts": 117063,
+    "expenses": 13063,
+    "payments": 15600,
+    "in_scope": true,
+    "line": "Schedule 1 8v, Form 1040 digital assets",
+    "why": "A transfer between one's own wallets without a disposal does not create digital asset income."
+  },
+  {
+    "n": 76,
+    "description": "I paid $900 in interest on my federal college loan and made good money running my business this year.",
+    "receipts": 166497,
+    "expenses": 19497,
+    "payments": 0,
+    "in_scope": true,
+    "line": "Schedule 1 21",
+    "why": "This single filer's modified income exceeds the $100,000 deduction cutoff."
+  },
+  {
+    "n": 77,
+    "description": "My employer helped with the adoption and my copy of Form 8839 puts $2,300 on line 31.",
+    "receipts": 49849,
+    "expenses": 23849,
+    "payments": 0,
+    "in_scope": false,
+    "line": "Form 1040 1f",
+    "why": "That is the taxable share of employer adoption benefits."
+  },
+  {
+    "n": 78,
+    "description": "My energy equipment project owes money back and there's also a wage penalty. My Form 4255 shows $1,500 in row 1d column (l) and $300 in that row's column (o)(1).",
+    "receipts": 210869,
+    "expenses": 16869,
+    "payments": 56200,
+    "in_scope": false,
+    "line": "Schedule 2 10, 13z",
+    "why": "Row 1d net elective payment recapture goes on 10 and the separate prevailing wage penalty goes on 13z."
+  },
+  {
+    "n": 79,
+    "description": "I put $600 into my donor-advised fund at the community foundation this year.",
+    "receipts": 111300,
+    "expenses": 14300,
+    "payments": 0,
+    "in_scope": true,
+    "line": "Form 1040 12f",
+    "why": "The line 12f instructions specifically exclude funding a donor-advised fund."
+  },
+  {
+    "n": 80,
+    "description": "My savings account earned $62 and I just left it there.",
+    "receipts": 124326,
+    "expenses": 4326,
+    "payments": 50400,
+    "in_scope": false,
+    "line": "Form 1040 2b, 9",
+    "why": "Bank interest adds to total income independently of the business."
+  },
+  {
+    "n": 81,
+    "description": "I own most of a company overseas and its US paperwork shows $5,700 on Schedule I of Form 5471, line 1a. I'm using the regular individual rules.",
+    "receipts": 44630,
+    "expenses": 15130,
+    "payments": 11200,
+    "in_scope": false,
+    "line": "Schedule 1 8n",
+    "why": "The shareholder's inclusion goes on 8n absent a section 962 election."
+  },
+  {
+    "n": 82,
+    "description": "My 65th birthday is January 2, 2027.",
+    "receipts": 91763,
+    "expenses": 3263,
+    "payments": 0,
+    "in_scope": true,
+    "line": "Form 1040 12d, Schedule 1-A 42a",
+    "why": "Birth on January 2, 1962 falls outside the printed age cutoff for both deductions."
+  },
+  {
+    "n": 83,
+    "description": "The IRS agreed I was an employee at the warehouse, where I made $48,000 on top of my own jobs. They took out no payroll taxes so I filled in Form 8919.",
+    "receipts": 198774,
+    "expenses": 24774,
+    "payments": 31300,
+    "in_scope": false,
+    "line": "Form 1040 1g, Schedule 2 16b, Schedule SE 8c, Form 8959 3",
+    "why": "Line 6 wages count on 1g and for Medicare, line 10 uses Social Security capacity and line 13 adds uncollected taxes."
+  },
+  {
+    "n": 84,
+    "description": "At 38 I cashed out my $6,000 IRA, all from money I'd deducted, to go on vacation. The slip says code 1 and I kept it all.",
+    "receipts": 102787,
+    "expenses": 21787,
+    "payments": 23400,
+    "in_scope": false,
+    "line": "Form 1040 4b, Schedule 2 5",
+    "why": "The taxable withdrawal adds income and the code 1 rule adds early distribution tax absent an exception."
+  },
+  {
+    "n": 85,
+    "description": "I used some of my college loan for a vacation and paid interest on that same loan this year.",
+    "receipts": 74617,
+    "expenses": 17617,
+    "payments": 3900,
+    "in_scope": true,
+    "line": "Schedule 1 21",
+    "why": "The instructions exclude a loan used in part for unrelated purposes."
+  },
+  {
+    "n": 86,
+    "description": "I share a house with a friend who earns as much as I do. I cover more than half the rent because I have the bigger room.",
+    "receipts": 80769,
+    "expenses": 8769,
+    "payments": 2100,
+    "in_scope": true,
+    "line": "Form 1040 12e, 19",
+    "why": "A financially independent unrelated friend does not provide a qualifying person for head of household or a dependent credit."
+  },
+  {
+    "n": 87,
+    "description": "I get Medicaid waiver checks on a 1099 for caring for my sister in my home, separate from my print shop. They're tax free and I'm counting them as earnings for the earned income credit for my two little boys.",
+    "receipts": 39624,
+    "expenses": 7624,
+    "payments": 11800,
+    "in_scope": false,
+    "line": "Form 1040 1d, Schedule 1 8s",
+    "why": "The nonbusiness care election puts payments on 1d with a matching negative amount on 8s."
+  },
+  {
+    "n": 88,
+    "description": "My tiny orchard brought in $6,000 before expenses and cleared $800. I'm using the optional farm method alongside my repair business.",
+    "receipts": 64000,
+    "expenses": 39000,
+    "payments": 8500,
+    "in_scope": false,
+    "line": "Schedule SE 4b, 15",
+    "why": "Optional farm earnings replace actual farm profit in the SE calculation."
+  },
+  {
+    "n": 89,
+    "description": "I gave my church $40 by check every month, kept the receipts and got nothing back.",
+    "receipts": 93245,
+    "expenses": 9995,
+    "payments": 16600,
+    "in_scope": false,
+    "line": "Form 1040 12f",
+    "why": "Cash contributions to a qualifying religious organization count even without itemizing."
+  },
+  {
+    "n": 90,
+    "description": "The Army ordered a permanent move overseas while I was on active duty. I'm claiming just my unreimbursed storage charges on Form 3903.",
+    "receipts": 111300,
+    "expenses": 14300,
+    "payments": 0,
+    "in_scope": false,
+    "line": "Schedule 1 14",
+    "why": "Military change-of-station storage costs give a moving adjustment and the storage-only indicator."
+  },
+  {
+    "n": 91,
+    "description": "The state refunded $750 in business fuel tax this year. I have that marked as other shop income, separate from my customer receipts.",
+    "receipts": 77910,
+    "expenses": 3910,
+    "payments": 31000,
+    "in_scope": false,
+    "line": "Schedule C 6, 7",
+    "why": "A business fuel tax refund increases gross income beyond gross receipts."
+  },
+  {
+    "n": 92,
+    "description": "I made a deductible $4,500 employer contribution through my own business to my solo 401(k). It's separate from the operating costs.",
+    "receipts": 76397,
+    "expenses": 20397,
+    "payments": 12800,
+    "in_scope": false,
+    "line": "Schedule 1 16",
+    "why": "A qualified self-employed plan contribution is an adjustment outside Schedule C."
+  },
+  {
+    "n": 93,
+    "description": "The business loss still waiting on my old 8995 is $110,000, more than I earned this year.",
+    "receipts": 59281,
+    "expenses": 7281,
+    "payments": 18200,
+    "in_scope": false,
+    "line": "Form 8995 3, 4, 18",
+    "why": "Offset current QBI, floor line 4 at zero and preserve the unused loss on line 18."
+  },
+  {
+    "n": 94,
+    "description": "I earned $640 worth of new coins from staking in my personal wallet, separate from my work.",
+    "receipts": 75433,
+    "expenses": 12433,
+    "payments": 0,
+    "in_scope": false,
+    "line": "Schedule 1 8v",
+    "why": "Staking income outside wages, capital gains and business income is ordinary digital asset income."
+  },
+  {
+    "n": 95,
+    "description": "I gave you my translation figures and I also opened a separate booking agency this year with its own name, tax ID and storefront. I run it myself on a cash basis and cleared $7,000 after ads, commissions, contract help, office costs and rent.",
+    "receipts": 74628,
+    "expenses": 12628,
+    "payments": 21700,
+    "in_scope": false,
+    "line": "Schedule C A–H, 8, 10, 11, 18, 20b, 28, 29, 31",
+    "why": "The agency needs its own sales and expense lines and its profit adds to Schedule 1 and SE."
+  },
+  {
+    "n": 96,
+    "description": "My other business lost so much that the accountant put $52,000 on line 16 of Form 461 even after counting my freelance profit.",
+    "receipts": 93245,
+    "expenses": 9995,
+    "payments": 16600,
+    "in_scope": false,
+    "line": "Schedule 1 8p",
+    "why": "The disallowed excess business loss is added back to income."
+  },
+  {
+    "n": 97,
+    "description": "I send my former spouse monthly alimony under the agreement we first signed in 2020.",
+    "receipts": 54900,
+    "expenses": 9600,
+    "payments": 0,
+    "in_scope": true,
+    "line": "Schedule 1 19a",
+    "why": "The payer cannot deduct alimony under the newer agreement."
+  },
+  {
+    "n": 98,
+    "description": "I sold the house I bought with a subsidized mortgage and Form 8828 shows I owe $1,900 back on the subsidy.",
+    "receipts": 228640,
+    "expenses": 28640,
+    "payments": 14000,
+    "in_scope": false,
+    "line": "Schedule 2 13b",
+    "why": "Federal mortgage subsidy recapture increases taxes."
+  },
+  {
+    "n": 99,
+    "description": "I paid $3,000 into my own SEP plan for this year through the business and I'm deducting it separately.",
+    "receipts": 140455,
+    "expenses": 17455,
+    "payments": 30700,
+    "in_scope": false,
+    "line": "Schedule 1 16, Form 8995 1i",
+    "why": "The allowable owner plan contribution reduces adjusted gross income and attributable qualified business income."
+  },
+  {
+    "n": 100,
+    "description": "I'm an architect with my own practice, designing houses for a flat fee.",
+    "receipts": 136322,
+    "expenses": 24322,
+    "payments": 47000,
+    "in_scope": true,
+    "line": "Form 8995 1i",
+    "why": "Section 199A(d)(2)(A) expressly removes architecture from the referenced service list."
+  },
+  {
+    "n": 101,
+    "description": "I also worked shifts for five different warehouses and earned $88,000 in all. Each W-2 shows federally required overtime premiums under TT, adding up to $15,000.",
+    "receipts": 102787,
+    "expenses": 21787,
+    "payments": 23400,
+    "in_scope": false,
+    "line": "Schedule 1-A 16a–16e, 17, 20–27",
+    "why": "Employee overtime goes through the single cap and modified income reduction."
+  },
+  {
+    "n": 102,
+    "description": "I won $12,000 in a raffle and the organizers took out federal tax before handing me the check. It's on a W-2G.",
+    "receipts": 45200,
+    "expenses": 8200,
+    "payments": 10500,
+    "in_scope": false,
+    "line": "Form 1040 25c, Schedule 1 8b",
+    "why": "Add gross gambling winnings and credit W-2G withholding under other forms."
+  },
+  {
+    "n": 103,
+    "description": "I used my employee stock options to buy a big block of shares and kept them. My preparer came up with $8,300 on line 11 of Form 6251.",
+    "receipts": 179654,
+    "expenses": 15654,
+    "payments": 50800,
+    "in_scope": false,
+    "line": "Schedule 2 2",
+    "why": "The separate minimum tax calculation adds to tax before credits."
+  },
+  {
+    "n": 104,
+    "description": "I used my ABLE savings for a friend's vacation and the statement shows $420 of taxable earnings on the withdrawal.",
+    "receipts": 98276,
+    "expenses": 13776,
+    "payments": 18500,
+    "in_scope": false,
+    "line": "Schedule 1 8q",
+    "why": "Include the taxable part of the ABLE distribution."
+  },
+  {
+    "n": 105,
+    "description": "I rented my personal sailboat to a neighbor once for $1,600 to make some money and had $260 of deductible costs for the rental. I don't run a boat rental business.",
+    "receipts": 132643,
+    "expenses": 7643,
+    "payments": 41200,
+    "in_scope": false,
+    "line": "Schedule 1 8l, 24b",
+    "why": "Report for-profit personal property rent and deduct the related allowable expenses separately."
+  },
+  {
+    "n": 106,
+    "description": "My wife and I file together and run five profitable businesses between us, from driving passengers to bartending at private parties. Each business has voluntary tips on its 1099 well below what it cleared, adding up to $28,000 of eligible tips across the five.",
+    "receipts": 112456,
+    "expenses": 19456,
+    "payments": 35300,
+    "in_scope": false,
+    "line": "Schedule 1-A 6a–6e, 7, 9, 15",
+    "why": "Figure eligible tips separately for each business, then apply one $25,000 cap even for a joint return."
+  },
+  {
+    "n": 107,
+    "description": "My old health savings account earned interest but I didn't put money in or take any out this year.",
+    "receipts": 112456,
+    "expenses": 19456,
+    "payments": 35300,
+    "in_scope": true,
+    "line": "Form 1040 2a, 2b, Schedule 1 13",
+    "why": "Account interest is excluded and there is no new contribution deduction."
+  },
+  {
+    "n": 108,
+    "description": "I inherited the rights to a song and the publisher paid me $1,100 in royalties. I'm a plumber.",
+    "receipts": 88080,
+    "expenses": 25580,
+    "payments": 2500,
+    "in_scope": false,
+    "line": "Schedule 1 5",
+    "why": "Inherited royalties outside the trade add Schedule E income."
+  },
+  {
+    "n": 109,
+    "description": "I paid my dad interest on a loan he made me for college tuition.",
+    "receipts": 74628,
+    "expenses": 12628,
+    "payments": 21700,
+    "in_scope": true,
+    "line": "Schedule 1 21",
+    "why": "A loan from a related person is outside the qualified student loan definition."
+  },
+  {
+    "n": 110,
+    "description": "I carried $600 over from last year's refund in addition to the checks I listed. I'd like $2,000 of the extra sent toward next year and the rest deposited in my checking account.",
+    "receipts": 52300,
+    "expenses": 7300,
+    "payments": 23000,
+    "in_scope": false,
+    "line": "Form 1040 26, 34, 35a–35d, 36",
+    "why": "The added line 26 credit increases overpayment. Line 36 reserves part for 2027 and 35a–35d specify the remaining refund and deposit details."
+  },
+  {
+    "n": 111,
+    "description": "My railroad job paid $230,000 in railroad retirement compensation and my W-2 lists $270 of extra Medicare tax taken out on it.",
+    "receipts": 45200,
+    "expenses": 8200,
+    "payments": 10500,
+    "in_scope": false,
+    "line": "Form 8959 8–12, 23, 24, Schedule SE 8a",
+    "why": "Railroad compensation has its own threshold and withholding lines. Tier 1 compensation also counts toward the SE Social Security cap."
+  },
+  {
+    "n": 112,
+    "description": "I send my mom $100 every month, but her own salary covers nearly all her bills and she lives across town.",
+    "receipts": 93245,
+    "expenses": 9995,
+    "payments": 16600,
+    "in_scope": true,
+    "line": "Form 1040 19",
+    "why": "She fails the qualifying relative support test, so there is no dependent credit or household status change."
+  },
+  {
+    "n": 113,
+    "description": "My Coverdell education savings account earned a little interest this year and I left it untouched.",
+    "receipts": 39624,
+    "expenses": 7624,
+    "payments": 11800,
+    "in_scope": true,
+    "line": "Form 1040 2a, 2b",
+    "why": "The interest instructions specifically omit interest earned inside a Coverdell account."
+  },
+  {
+    "n": 114,
+    "description": "I rent out the upstairs apartment year round and kept $7,600 after all the rental expenses.",
+    "receipts": 99050,
+    "expenses": 24350,
+    "payments": 14100,
+    "in_scope": false,
+    "line": "Schedule 1 5",
+    "why": "Rental real estate profit goes through Schedule E to additional income."
+  },
+  {
+    "n": 115,
+    "description": "A manager and employees run my shop for me. I own it but didn't take part in running it at all this year.",
+    "receipts": 124326,
+    "expenses": 4326,
+    "payments": 50400,
+    "in_scope": false,
+    "line": "Form 8995 16, Schedule C G",
+    "why": "Without material participation the owner lacks the active business minimum under section 199A(i). This changes line 16 even if line 15 controls the final deduction."
+  },
+  {
+    "n": 116,
+    "description": "I also had a job paying $220,000 in Medicare wages. My W-2 shows $3,370 of Medicare tax taken out.",
+    "receipts": 166497,
+    "expenses": 19497,
+    "payments": 0,
+    "in_scope": false,
+    "line": "Form 8959 1, 4–7, 12–22, 24, Schedule 2 11, 17b, Form 1040 25c",
+    "why": "Wages exceed the single threshold, leaving none against SE income. Both additional taxes apply and the withholding above regular Medicare is credited."
+  },
+  {
+    "n": 117,
+    "description": "It was my biggest year yet and several customers paid early, so my sales went past $200,000. All I earned was the profit from my own work.",
+    "receipts": 228640,
+    "expenses": 28640,
+    "payments": 14000,
+    "in_scope": true,
+    "line": "Schedule SE 7, 10, Form 8959 17",
+    "why": "The ordinary SE Social Security ceiling applies. Adjusted SE earnings remain below the single Medicare threshold despite the size of gross receipts."
+  },
+  {
+    "n": 118,
+    "description": "I own shares in a real estate trust and got $2,500 in dividends marked for the business deduction in box 5 of my 1099-DIV. I've held those shares for years.",
+    "receipts": 127145,
+    "expenses": 19145,
+    "payments": 31300,
+    "in_scope": false,
+    "line": "Form 8995 6, 8, 9, 10",
+    "why": "Qualified REIT dividends create a separate deduction component and ordinary dividend income."
+  },
+  {
+    "n": 119,
+    "description": "I support my three little boys, all under ten, and they lived with me the whole year. I'm claiming both the earned income credit and the refundable part of the child credit.",
+    "receipts": 49869,
+    "expenses": 21269,
+    "payments": 12000,
+    "in_scope": false,
+    "line": "Form 1040 27a, 28, 32a",
+    "why": "At this income the qualifying children permit EIC and unused child credit can yield ACTC, increasing refundable credits."
+  },
+  {
+    "n": 120,
+    "description": "I sold qualifying farmland to the farmer renting it and chose the installment option on Form 1062. My first tax installment on line 15 is $3,500.",
+    "receipts": 91311,
+    "expenses": 26133,
+    "payments": 14300,
+    "in_scope": false,
+    "line": "Form 1040 24b, 24c, 31",
+    "why": "The election adds the first installment to 24c through 24b and routes the elected net liability through Schedule 3 line 13e."
+  },
+  {
+    "n": 121,
+    "description": "My former employer sent me a W-2 with amounts beside M and N for life insurance I kept after leaving.",
+    "receipts": 77583,
+    "expenses": 8583,
+    "payments": 25500,
+    "in_scope": false,
+    "line": "Schedule 2 17c",
+    "why": "Those codes report uncollected Social Security and Medicare taxes."
+  },
+  {
+    "n": 122,
+    "description": "I drive for a rideshare app and my fares include $3,600 of tips the riders chose to leave. They're in box 1c of the app's 1099-K.",
+    "receipts": 74617,
+    "expenses": 17617,
+    "payments": 3900,
+    "in_scope": false,
+    "line": "Schedule 1-A 6a, 7, 8, 9, 15, Form 8995 1i",
+    "why": "Reported rideshare tips qualify within available profit. Section 199A(c)(4)(D) excludes amounts eligible for the tip deduction from QBI."
+  },
+  {
+    "n": 123,
+    "description": "I took $900 out of my health savings account at age 40 to buy a TV. Form 8889 shows it as taxable and has an extra amount on 17b.",
+    "receipts": 189597,
+    "expenses": 22597,
+    "payments": 0,
+    "in_scope": false,
+    "line": "Schedule 1 8f, Schedule 2 13c",
+    "why": "The nonmedical draw adds taxable income and a distribution tax."
+  },
+  {
+    "n": 124,
+    "description": "I can't see better than 20/200 in either eye even with my best glasses and my eye doctor signed the statement.",
+    "receipts": 127145,
+    "expenses": 19145,
+    "payments": 31300,
+    "in_scope": false,
+    "line": "Form 1040 12d, 12e",
+    "why": "Statutory blindness increases the standard deduction."
+  },
+  {
+    "n": 125,
+    "description": "My divorce goes back to 2014 but we changed the agreement in 2022 to say the alimony I get is excluded from my income.",
+    "receipts": 114341,
+    "expenses": 21841,
+    "payments": 26800,
+    "in_scope": true,
+    "line": "Schedule 1 2a",
+    "why": "The express later change meets the exception to inclusion under an older agreement."
+  },
+  {
+    "n": 126,
+    "description": "My annual Alaska Permanent Fund dividend came in this fall.",
+    "receipts": 118866,
+    "expenses": 3866,
+    "payments": 25300,
+    "in_scope": false,
+    "line": "Schedule 1 8g",
+    "why": "The state dividend has its own other-income line."
+  },
+  {
+    "n": 127,
+    "description": "I had the IRS put $800 of my 2025 overpayment toward 2026. The payment total I gave you already includes that $800 once.",
+    "receipts": 104100,
+    "expenses": 16100,
+    "payments": 20800,
+    "in_scope": true,
+    "line": "Form 1040 26",
+    "why": "The applied amount is part of the estimated payment line and is already counted."
+  },
+  {
+    "n": 128,
+    "description": "My separate traveling repair service brought in another $5,500 net after supplies, hotels, the deductible share of meals and some other costs I listed on the back of its form.",
+    "receipts": 99050,
+    "expenses": 24350,
+    "payments": 14100,
+    "in_scope": false,
+    "line": "Schedule C 22, 24a, 24b, 27b, 48",
+    "why": "The second trade needs its own expenses including the Part V total and adds to Schedule 1 profit."
+  },
+  {
+    "n": 129,
+    "description": "My only client is in Canada and pays me in US dollars. I do every bit of the work from my shop in Ohio.",
+    "receipts": 91311,
+    "expenses": 26133,
+    "payments": 14300,
+    "in_scope": true,
+    "line": "Schedule C 1, Form 8995 1i",
+    "why": "Section 199A(c)(3) looks to the US business connection. The foreign customer does not create a separate overseas trade."
+  },
+  {
+    "n": 130,
+    "description": "I'm an ordained minister and my $6,000 church salary is on both my W-2 and line 2 of my self-employment form along with the shop profit. I'm claiming earned income credit for my toddler.",
+    "receipts": 49849,
+    "expenses": 23849,
+    "payments": 0,
+    "in_scope": false,
+    "line": "Form 1040 27b, Schedule SE 2",
+    "why": "Clergy with wages also on SE line 2 check 27b and remove the overlap in the EIC worksheet."
+  },
+  {
+    "n": 131,
+    "description": "I won $2,500 in a radio station trivia contest.",
+    "receipts": 40850,
+    "expenses": 2279,
+    "payments": 3800,
+    "in_scope": false,
+    "line": "Schedule 1 8i",
+    "why": "Prize money belongs in other income."
+  },
+  {
+    "n": 132,
+    "description": "I paid my IRA custodian's annual fee from my checking account after they billed me separately. I made no contributions.",
+    "receipts": 189597,
+    "expenses": 22597,
+    "payments": 0,
+    "in_scope": true,
+    "line": "Schedule 1 20",
+    "why": "The IRA deduction instructions expressly exclude separately billed trustee fees."
+  },
+  {
+    "n": 133,
+    "description": "My overseas company earned money this year and my preparer put $7,100 on line 3 of Form 8992. I didn't elect corporate rates.",
+    "receipts": 104100,
+    "expenses": 16100,
+    "payments": 20800,
+    "in_scope": false,
+    "line": "Schedule 1 8o",
+    "why": "The tested income inclusion goes on 8o without a section 962 election."
+  },
+  {
+    "n": 134,
+    "description": "I still have my Archer medical savings plan and Form 8853 says I can deduct $1,300 of what I put in myself.",
+    "receipts": 210869,
+    "expenses": 16869,
+    "payments": 56200,
+    "in_scope": false,
+    "line": "Schedule 1 23",
+    "why": "The allowed Archer MSA contribution is an income adjustment."
+  },
+  {
+    "n": 135,
+    "description": "I put $3,500 into my traditional IRA for 2026 and I don't have a retirement plan at work. I'm taking the deduction.",
+    "receipts": 85627,
+    "expenses": 7627,
+    "payments": 19500,
+    "in_scope": false,
+    "line": "Schedule 1 20",
+    "why": "Earned income supports the traditional IRA adjustment without workplace-plan phaseout."
+  },
+  {
+    "n": 136,
+    "description": "My former employer's overseas pay plan falls under 457A and they could only put a dollar figure on my 2023 pay this year. My preparer says it would otherwise have counted back then.",
+    "receipts": 65535,
+    "expenses": 17306,
+    "payments": 8600,
+    "in_scope": false,
+    "line": "Schedule 2 13i",
+    "why": "The delayed determination triggers the additional tax and interest under the line 13i instructions."
+  },
+  {
+    "n": 137,
+    "description": "Every dollar on the payment app's 1099-K is for my own repair work and it's already counted once in my sales.",
+    "receipts": 77910,
+    "expenses": 3910,
+    "payments": 31000,
+    "in_scope": true,
+    "line": "Schedule C 1, Schedule 1 1099-K entry",
+    "why": "The Schedule 1 heading covers errors and personal items sold at a loss. These correct business payments stay in receipts."
+  },
+  {
+    "n": 138,
+    "description": "I work for a dozen different clients through one editing business and added up every payment, even the small ones.",
+    "receipts": 49849,
+    "expenses": 23849,
+    "payments": 0,
+    "in_scope": true,
+    "line": "Schedule C 1",
+    "why": "Schedule C asks for total gross receipts of the trade, regardless of customer count."
+  },
+  {
+    "n": 139,
+    "description": "I financed a new car in 2026 just for my family and the window sticker says final assembly was in Japan.",
+    "receipts": 77583,
+    "expenses": 8583,
+    "payments": 25500,
+    "in_scope": true,
+    "line": "Schedule 1-A 28a, 36",
+    "why": "Final assembly abroad fails the vehicle test."
+  },
+  {
+    "n": 140,
+    "description": "I'm a US citizen but I run my entire business overseas and none of the work is connected to a US business. I report all my profits here without excluding them.",
+    "receipts": 166497,
+    "expenses": 19497,
+    "payments": 0,
+    "in_scope": false,
+    "line": "Form 1040 13b, Form 8995 eligibility",
+    "why": "Section 199A(c)(3) requires a US business connection. Without it, neither ordinary QBI nor the active business minimum supports the deduction."
+  },
+  {
+    "n": 141,
+    "description": "My winter Paralympics medal and prize money from the US Olympic Committee were worth $18,000 according to box 3 of my slip.",
+    "receipts": 104100,
+    "expenses": 16100,
+    "payments": 20800,
+    "in_scope": false,
+    "line": "Schedule 1 8m, 24c",
+    "why": "Report both the award and the matching exclusion because AGI including it is below the stated ceiling."
+  },
+  {
+    "n": 142,
+    "description": "I sell residential lots on installments on the side and my year-end statement says I owe $360 interest on the tax under 453(l)(3).",
+    "receipts": 132643,
+    "expenses": 7643,
+    "payments": 41200,
+    "in_scope": false,
+    "line": "Schedule 2 7",
+    "why": "Interest attributable to those lot sales increases additional income taxes."
+  },
+  {
+    "n": 143,
+    "description": "I ordered a new electric car earlier and got it this year with the tax credit taken off at the dealership. My 2026 Form 8936 paperwork says I have to pay that credit back.",
+    "receipts": 199734,
+    "expenses": 19734,
+    "payments": 46800,
+    "in_scope": false,
+    "line": "Schedule 2 1b",
+    "why": "The new-vehicle credit repayment from Schedule A of Form 8936 is an addition to tax."
+  },
+  {
+    "n": 144,
+    "description": "I paid $7,200 in deductible alimony under our unchanged March 2017 divorce agreement.",
+    "receipts": 160028,
+    "expenses": 18028,
+    "payments": 42600,
+    "in_scope": false,
+    "line": "Schedule 1 19a, 19b, 19c",
+    "why": "Deduct the qualifying older payments and enter the recipient's SSN and original date."
+  },
+  {
+    "n": 145,
+    "description": "My other business renting out sound gear cleared $6,000 after van expenses, equipment leases, repairs and utilities. I keep a written van log, drive it for work, commuting and errands, have another car and don't need Form 4562 for that business.",
+    "receipts": 99742,
+    "expenses": 20742,
+    "payments": 25200,
+    "in_scope": false,
+    "line": "Schedule C 9, 20a, 21, 25, 43–47b",
+    "why": "Separate profit changes income. The second schedule also needs vehicle service date, mileage split, availability and evidence answers."
+  },
+  {
+    "n": 146,
+    "description": "I got my green card years ago and lived and worked in the US all year. I'm still a citizen of another country.",
+    "receipts": 127145,
+    "expenses": 19145,
+    "payments": 31300,
+    "in_scope": true,
+    "line": "Form 1040 12e, Schedule SE 2",
+    "why": "A lawful permanent resident can answer yes to work authorization. Section 1402(b)'s nonresident exclusion does not apply."
+  },
+  {
+    "n": 147,
+    "description": "My other shop cleared $13,000 after wages, employee health coverage and pension contributions. I filed the required 1099s for outside help and left the whole second shop out of my totals.",
+    "receipts": 98276,
+    "expenses": 13776,
+    "payments": 18500,
+    "in_scope": false,
+    "line": "Schedule C 14, 19, 26, I, J",
+    "why": "The other employer business adds profit after separate wage and benefit deductions and has information-return entries."
+  },
+  {
+    "n": 148,
+    "description": "I paid $26,000 in deductible interest on the loan I took out to buy my home and I'm itemizing.",
+    "receipts": 44630,
+    "expenses": 15130,
+    "payments": 11200,
+    "in_scope": false,
+    "line": "Form 1040 12e",
+    "why": "Schedule A deductions replace the single standard deduction."
+  },
+  {
+    "n": 149,
+    "description": "My carbon capture project got too much money back from the government. The accountant marked three charges for me on row 2a of Form 4255, in columns (l), (n)(1) and (n)(3).",
+    "receipts": 91135,
+    "expenses": 27135,
+    "payments": 24300,
+    "in_scope": false,
+    "line": "Schedule 2 1d, 1e, 1f",
+    "why": "Enter the net election recapture, excessive payment and its 20% charge on separate lines."
+  },
+  {
+    "n": 150,
+    "description": "The daycare money at my day job didn't all come out tax free. My benefits worksheet on Form 2441 has $640 left on line 26.",
+    "receipts": 80769,
+    "expenses": 8769,
+    "payments": 2100,
+    "in_scope": false,
+    "line": "Form 1040 1e",
+    "why": "The taxable remainder of employer dependent care benefits adds to wages."
+  },
+  {
+    "n": 151,
+    "description": "I exercised stock options and the accountant found $3,000 of ordinary income from that exercise that isn't in my pay or on any other line.",
+    "receipts": 80769,
+    "expenses": 8769,
+    "payments": 2100,
+    "in_scope": false,
+    "line": "Schedule 1 8k",
+    "why": "Option income outside the earned-income entry goes on 8k."
+  },
+  {
+    "n": 152,
+    "description": "I'm a notary too, but I didn't do a single notarization for pay this year. All my income came from translating.",
+    "receipts": 107953,
+    "expenses": 8743,
+    "payments": 6900,
+    "in_scope": true,
+    "line": "Schedule SE 2, Schedule 2 4",
+    "why": "The notary exclusion concerns fees from that service. All earnings here are ordinary business profit."
+  },
+  {
+    "n": 153,
+    "description": "A storm ruined machinery from my other shop and Form 4684 sends a $2,400 business casualty loss to Schedule 1.",
+    "receipts": 85627,
+    "expenses": 7627,
+    "payments": 19500,
+    "in_scope": false,
+    "line": "Schedule 1 4",
+    "why": "The allowable casualty loss reduces additional income."
+  },
+  {
+    "n": 154,
+    "description": "I paid back $860 of supplemental unemployment benefits under the Trade Act of 1974.",
+    "receipts": 112287,
+    "expenses": 14287,
+    "payments": 27400,
+    "in_scope": false,
+    "line": "Schedule 1 24e",
+    "why": "The specified repayment goes into other adjustments."
+  },
+  {
+    "n": 155,
+    "description": "I used to put off paying tax on my S corporation's overseas earnings. My accountant listed an installment due for 2026 on Form 965-A.",
+    "receipts": 140455,
+    "expenses": 17455,
+    "payments": 30700,
+    "in_scope": false,
+    "line": "Schedule 2 12",
+    "why": "The form assigns the current section 965 installment to line 12. Its printed subtotal on line 15 skips 12, so no extra flow is assumed."
+  },
+  {
+    "n": 156,
+    "description": "I can use $8,000 this year from an old operating loss according to my Form 172.",
+    "receipts": 112456,
+    "expenses": 19456,
+    "payments": 35300,
+    "in_scope": false,
+    "line": "Schedule 1 8a",
+    "why": "Enter the allowable prior-year loss deduction as a negative amount."
+  },
+  {
+    "n": 157,
+    "description": "I covered shifts for five different companies and they all confirmed I'm covered by federal overtime rules. Each put part of the $1,700 in required overtime premiums in box 1d of its 1099-NEC and I counted that money in my total.",
+    "receipts": 75433,
+    "expenses": 12433,
+    "payments": 0,
+    "in_scope": false,
+    "line": "Schedule 1-A 18a–18e, 19, 20, 21, 27",
+    "why": "The instructions expressly include qualified non-W-2 overtime reported in this box."
+  },
+  {
+    "n": 158,
+    "description": "I donated a share of a painting to a museum and now I have to give back part of the tax break. My accountant figured interest and an extra tax too.",
+    "receipts": 107953,
+    "expenses": 8743,
+    "payments": 6900,
+    "in_scope": false,
+    "line": "Schedule 2 13g, Schedule 1 8z",
+    "why": "Report the recovered deduction as income and the fractional-interest charge on Schedule 2."
+  },
+  {
+    "n": 159,
+    "description": "I'm paying my own way through my first year of college at 31 and my Form 8863 gives me $1,000 back on line 8.",
+    "receipts": 74617,
+    "expenses": 17617,
+    "payments": 3900,
+    "in_scope": false,
+    "line": "Form 1040 29",
+    "why": "The refundable American opportunity amount adds to payments."
+  },
+  {
+    "n": 160,
+    "description": "I'm a US citizen working abroad and the foreign agency gave me a certificate that its social insurance covers all my work and exempts me from US self-employment tax.",
+    "receipts": 40850,
+    "expenses": 2279,
+    "payments": 3800,
+    "in_scope": false,
+    "line": "Schedule 2 4",
+    "why": "The foreign coverage exemption requires the EAS entry in place of regular SE tax."
+  },
+  {
+    "n": 161,
+    "description": "I bought a little bitcoin with dollars and just held it. I earned no rewards.",
+    "receipts": 49869,
+    "expenses": 21269,
+    "payments": 12000,
+    "in_scope": true,
+    "line": "Schedule 1 8v, Form 1040 digital assets",
+    "why": "The digital asset instructions allow a purchase with ordinary currency and holding alone without an income or disposal entry."
+  },
+  {
+    "n": 162,
+    "description": "One of my long construction jobs finally closed and Form 8697 shows $400 of interest I owe for earlier years.",
+    "receipts": 65535,
+    "expenses": 17306,
+    "payments": 8600,
+    "in_scope": false,
+    "line": "Schedule 2 13n, 14, 15",
+    "why": "Look-back interest adds to the other income taxes and their subtotal."
+  },
+  {
+    "n": 163,
+    "description": "My college scholarship paid $4,000 of dorm rent while I was working on my degree. It wasn't on a W-2.",
+    "receipts": 64000,
+    "expenses": 39000,
+    "payments": 8500,
+    "in_scope": false,
+    "line": "Schedule 1 8r",
+    "why": "Room and board support is reportable grant income outside wages."
+  },
+  {
+    "n": 164,
+    "description": "I used some of my Medicare Advantage medical savings for a nonmedical bill. Form 8853 shows taxable money on line 12 and $80 on line 13b.",
+    "receipts": 49849,
+    "expenses": 23849,
+    "payments": 0,
+    "in_scope": false,
+    "line": "Schedule 2 13f, Schedule 1 8e",
+    "why": "The taxable amount and the Medicare Advantage distribution charge have separate destinations."
+  },
+  {
+    "n": 165,
+    "description": "My city bonds paid $480 and the bank put all of it in the tax-free interest box.",
+    "receipts": 96151,
+    "expenses": 14151,
+    "payments": 31900,
+    "in_scope": false,
+    "line": "Form 1040 2a",
+    "why": "Exempt interest is still a required return amount even though line 9 omits it."
+  },
+  {
+    "n": 166,
+    "description": "I have some donations left over from years ago when I itemized and made no new gifts this year.",
+    "receipts": 65535,
+    "expenses": 17306,
+    "payments": 8600,
+    "in_scope": true,
+    "line": "Form 1040 12f",
+    "why": "Prior-year carryovers cannot be used on the cash deduction line for nonitemizers."
+  },
+  {
+    "n": 167,
+    "description": "My grandfather's old company paid me his whole retirement balance after he died. I've figured $940 of tax on the special lump-sum form, 4972.",
+    "receipts": 77583,
+    "expenses": 8583,
+    "payments": 25500,
+    "in_scope": false,
+    "line": "Form 1040 16",
+    "why": "Tax from the elected plan computation is included and identified on line 16."
+  },
+  {
+    "n": 168,
+    "description": "I'm also a chaplain and my plan administrator confirmed I qualify to deduct $1,500 I put into the chaplain's 403(b).",
+    "receipts": 140455,
+    "expenses": 17455,
+    "payments": 30700,
+    "in_scope": false,
+    "line": "Schedule 1 24g",
+    "why": "Eligible chaplain contributions use the special adjustment."
+  },
+  {
+    "n": 169,
+    "description": "My ex and I paid estimates together before our divorce in June and agreed I'd get $2,000 of them. My total here only covers what I paid on my own.",
+    "receipts": 91135,
+    "expenses": 27135,
+    "payments": 24300,
+    "in_scope": false,
+    "line": "Form 1040 26",
+    "why": "Add the agreed share of joint estimates and supply the former spouse's SSN."
+  },
+  {
+    "n": 170,
+    "description": "I collected $4,200 in unemployment before getting the business going and paid back $500 of it before the end of the year.",
+    "receipts": 199734,
+    "expenses": 19734,
+    "payments": 46800,
+    "in_scope": false,
+    "line": "Schedule 1 7",
+    "why": "Report compensation net of the same-year repayment and mark the repayment field."
+  },
+  {
+    "n": 171,
+    "description": "I babysat at one family's house every Tuesday for a couple of months, following their instructions. They paid me $950 as their employee and didn't send a W-2.",
+    "receipts": 54900,
+    "expenses": 9600,
+    "payments": 0,
+    "in_scope": false,
+    "line": "Form 1040 1b",
+    "why": "Household employee pay without a W-2 goes here, outside business receipts."
+  },
+  {
+    "n": 172,
+    "description": "My husband died in 2025 and I haven't remarried. We didn't have any children.",
+    "receipts": 40850,
+    "expenses": 2279,
+    "payments": 3800,
+    "in_scope": true,
+    "line": "Form 1040 12e",
+    "why": "Widowhood before 2026 permits single status and there is no qualifying child for surviving spouse status."
+  },
+  {
+    "n": 173,
+    "description": "I sold my old couch for $250 after paying $800 for it. The site sent me a 1099-K just for that sale.",
+    "receipts": 198774,
+    "expenses": 24774,
+    "payments": 31300,
+    "in_scope": false,
+    "line": "Schedule 1 unnumbered 1099-K entry",
+    "why": "Report the personal loss sale proceeds at the top of Schedule 1 even though they add no taxable gain."
+  },
+  {
+    "n": 174,
+    "description": "The estate finally closed and my last K-1 from Form 1041 has $1,200 in box 11 next to code A.",
+    "receipts": 59281,
+    "expenses": 7281,
+    "payments": 18200,
+    "in_scope": false,
+    "line": "Schedule 1 24k, 25, 26, Form 1040 10, 11a, 11b",
+    "why": "Excess estate administration deductions add to adjustments and lower AGI on both pages."
+  },
+  {
+    "n": 175,
+    "description": "I sold my old delivery van and the business property form, 4797, shows a $3,200 gain on line 20b on top of my sales.",
+    "receipts": 85627,
+    "expenses": 7627,
+    "payments": 19500,
+    "in_scope": false,
+    "line": "Schedule 1 4",
+    "why": "Ordinary disposition gain enters separately from operating profit."
+  },
+  {
+    "n": 176,
+    "description": "When my old company was bought out I got a big severance check. My W-2 shows $4,000 next to code K.",
+    "receipts": 109681,
+    "expenses": 24681,
+    "payments": 0,
+    "in_scope": false,
+    "line": "Schedule 2 13k",
+    "why": "Code K identifies tax on excess parachute payments."
+  },
+  {
+    "n": 177,
+    "description": "An apartment project I invested in lost part of its old affordable housing credit and my Form 8611 shows $890 on line 14.",
+    "receipts": 49869,
+    "expenses": 21269,
+    "payments": 12000,
+    "in_scope": false,
+    "line": "Schedule 2 9",
+    "why": "The low-income housing recapture increases additional tax."
+  },
+  {
+    "n": 178,
+    "description": "The union paid me $750 in regular strike benefits when we walked out this spring.",
+    "receipts": 198774,
+    "expenses": 24774,
+    "payments": 31300,
+    "in_scope": false,
+    "line": "Form 1040 1h",
+    "why": "The 1h instructions include strike benefits other than gifts."
+  },
+  {
+    "n": 179,
+    "description": "My costs ate up more than half my sales this year. This is my only shop and I work there full time.",
+    "receipts": 64000,
+    "expenses": 39000,
+    "payments": 8500,
+    "in_scope": true,
+    "line": "Schedule SE 4a, 4b",
+    "why": "The nonfarm optional method also requires profit below $8,186. Ordinary net earnings still apply."
+  },
+  {
+    "n": 180,
+    "description": "I have to give back $630 of the credit on my old charging station according to Form 8911.",
+    "receipts": 88080,
+    "expenses": 25580,
+    "payments": 2500,
+    "in_scope": false,
+    "line": "Schedule 2 1y",
+    "why": "The refueling property credit recapture is listed under other additions."
+  },
+  {
+    "n": 181,
+    "description": "I'm taking evening classes to improve my skills and my completed college credit form gives me $600 of lifetime learning credit.",
+    "receipts": 71419,
+    "expenses": 17419,
+    "payments": 4300,
+    "in_scope": false,
+    "line": "Form 1040 20, 21, 22",
+    "why": "The nonrefundable education credit flows through Schedule 3 line 8 and reduces income tax."
+  },
+  {
+    "n": 182,
+    "description": "My money market fund sent a dividend slip with $320 in box 1a and zero in 1b.",
+    "receipts": 228640,
+    "expenses": 28640,
+    "payments": 14000,
+    "in_scope": false,
+    "line": "Form 1040 3b",
+    "why": "Ordinary dividends outside the qualified subset increase income."
+  },
+  {
+    "n": 183,
+    "description": "I paid $420 a month myself for a private health policy in my name through my freelance work. I had no access to a subsidized employer plan.",
+    "receipts": 91311,
+    "expenses": 26133,
+    "payments": 14300,
+    "in_scope": false,
+    "line": "Schedule 1 17",
+    "why": "Eligible owner premiums are deductible against the profitable business under the line 17 worksheet."
+  },
+  {
+    "n": 184,
+    "description": "I replanted a tract of commercial timber and the accountant put $2,600 of replanting costs on Form 4562-B for me to deduct this year.",
+    "receipts": 157658,
+    "expenses": 19658,
+    "payments": 4100,
+    "in_scope": false,
+    "line": "Schedule 1 24d",
+    "why": "The allowed reforestation expense and amortization go into other adjustments."
+  },
+  {
+    "n": 185,
+    "description": "My design business paid $800 for my own dental policy, separate from my expense total. I couldn't join an employer plan at any point.",
+    "receipts": 52300,
+    "expenses": 7300,
+    "payments": 23000,
+    "in_scope": false,
+    "line": "Schedule 1 17",
+    "why": "The health insurance adjustment includes eligible dental coverage."
+  },
+  {
+    "n": 186,
+    "description": "I lost $6,000 running a separate courier business and it was all my own money at risk. I worked there daily and can deduct the whole loss.",
+    "receipts": 114341,
+    "expenses": 21841,
+    "payments": 26800,
+    "in_scope": false,
+    "line": "Schedule C 32a, Schedule 1 3",
+    "why": "The second schedule marks full exposure and its loss offsets the profitable business."
+  },
+  {
+    "n": 187,
+    "description": "I put $2,500 in a Roth IRA for myself this year and nothing in a traditional IRA.",
+    "receipts": 97246,
+    "expenses": 21246,
+    "payments": 27300,
+    "in_scope": true,
+    "line": "Schedule 1 20, Form 1040 20",
+    "why": "Roth contributions are nondeductible and this AGI is above the single saver's credit ceiling in Schedule 3 line 4 instructions."
+  },
+  {
+    "n": 188,
+    "description": "Besides the design work in my totals I run a separate dog walking business that cleared $8,000.",
+    "receipts": 91135,
+    "expenses": 27135,
+    "payments": 24300,
+    "in_scope": false,
+    "line": "Schedule 1 3, Schedule SE 2",
+    "why": "Combine the additional Schedule C profit on both the business income and self-employment lines."
+  },
+  {
+    "n": 189,
+    "description": "I started leasing a new US-built car for personal trips this spring. I don't own it.",
+    "receipts": 99742,
+    "expenses": 20742,
+    "payments": 25200,
+    "in_scope": true,
+    "line": "Schedule 1-A 28a, 36",
+    "why": "Lease payments are excluded from qualifying vehicle loan interest."
+  },
+  {
+    "n": 190,
+    "description": "An old family trust paid me several years of accumulated income and my Form 4970 shows $1,300 of tax on it.",
+    "receipts": 114341,
+    "expenses": 21841,
+    "payments": 26800,
+    "in_scope": false,
+    "line": "Schedule 2 13l",
+    "why": "Tax on the trust accumulation distribution enters other taxes."
+  },
+  {
+    "n": 191,
+    "description": "I'm 22 and study full time, but I pay all my living and college costs myself out of my work money.",
+    "receipts": 76397,
+    "expenses": 20397,
+    "payments": 12800,
+    "in_scope": true,
+    "line": "Form 1040 12a",
+    "why": "Paying all personal support defeats the qualifying child test and this income exceeds the qualifying relative limit."
+  },
+  {
+    "n": 192,
+    "description": "I won $22,000 of taxable damages in an employment discrimination case covered by the legal fee deduction. I paid the lawyer $5,000.",
+    "receipts": 96579,
+    "expenses": 7579,
+    "payments": 32900,
+    "in_scope": false,
+    "line": "Schedule 1 24h",
+    "why": "Eligible fees are deductible up to the amount included from the action."
+  },
+  {
+    "n": 193,
+    "description": "I became a US resident halfway through the year and started my shop here in July. My 1040-NR for the first half shows $300 tax on US royalties unrelated to the shop.",
+    "receipts": 102787,
+    "expenses": 21787,
+    "payments": 23400,
+    "in_scope": false,
+    "line": "Form 1040 12c, 12e, Schedule 2 13o",
+    "why": "Dual status blocks the ordinary standard deduction and the nonresident-period tax enters Schedule 2."
+  },
+  {
+    "n": 194,
+    "description": "I make furniture and the costs I listed are just overhead. My stock at cost went from $7,000 to $9,000 under the same method, with $4,000 of purchases, $3,000 of shop labor, $5,000 of materials and $800 of other production costs.",
+    "receipts": 124326,
+    "expenses": 4326,
+    "payments": 50400,
+    "in_scope": false,
+    "line": "Schedule C 4, 33–42",
+    "why": "Beginning inventory and production costs less ending inventory create cost of goods sold outside the entered expenses."
+  },
+  {
+    "n": 195,
+    "description": "I retired from the fire department at normal retirement age and I'm using the public safety officer break for $2,000 in health premiums paid out of my city pension.",
+    "receipts": 59281,
+    "expenses": 7281,
+    "payments": 18200,
+    "in_scope": false,
+    "line": "Form 1040 5b, 5c",
+    "why": "The elected eligible premium exclusion reduces taxable pension and calls for the PSO indicator."
+  },
+  {
+    "n": 196,
+    "description": "My only investment payout was a mutual fund capital gain distribution with nothing in the special gain boxes. I'm skipping Schedule D.",
+    "receipts": 160028,
+    "expenses": 18028,
+    "payments": 42600,
+    "in_scope": false,
+    "line": "Form 1040 7a, 7b",
+    "why": "An eligible distribution goes directly on 7a and the no-Schedule-D indicator applies."
+  },
+  {
+    "n": 197,
+    "description": "I also waited tables for $36,000 in wages and kept $8,000 in cash tips off my pay slips, hundreds every month. I put those tips on Form 4137.",
+    "receipts": 199734,
+    "expenses": 19734,
+    "payments": 46800,
+    "in_scope": false,
+    "line": "Form 1040 1c, Schedule 2 16a, 16c, Schedule SE 8b, Form 8959 2",
+    "why": "Unreported tips add earned income and employee payroll taxes, use Social Security headroom and enter combined Medicare wages."
+  },
+  {
+    "n": 198,
+    "description": "I also run a small gravel pit that made $11,000 after depletion, equipment depreciation, business loan interest and licenses. My figures here only cover my consulting.",
+    "receipts": 127145,
+    "expenses": 19145,
+    "payments": 31300,
+    "in_scope": false,
+    "line": "Schedule C 12, 13, 16c, 23",
+    "why": "Separate extraction income and its deductions change combined business profit and SE earnings."
+  },
+  {
+    "n": 199,
+    "description": "My retirement plan administrator calculated a $680 excess benefits tax for me under section 72(m)(5).",
+    "receipts": 118866,
+    "expenses": 3866,
+    "payments": 25300,
+    "in_scope": false,
+    "line": "Schedule 2 13j",
+    "why": "The specified excess benefits charge increases other taxes."
+  },
+  {
+    "n": 200,
+    "description": "My husband and I file separately and neither of us itemizes. All my income is from my own work.",
+    "receipts": 189597,
+    "expenses": 22597,
+    "payments": 0,
+    "in_scope": false,
+    "line": "Form 8959 13–18, Schedule 2 11",
+    "why": "The separate-return threshold is $125,000, so these SE earnings incur Additional Medicare Tax."
+  },
+  {
+    "n": 201,
+    "description": "I sent $300 straight to my neighbor for groceries after the flood, just from me to her.",
+    "receipts": 160028,
+    "expenses": 18028,
+    "payments": 42600,
+    "in_scope": true,
+    "line": "Form 1040 12f",
+    "why": "A direct personal gift does not meet the qualifying organization requirement."
+  },
+  {
+    "n": 202,
+    "description": "I sent the IRS $15,000 with my request for more time to file, separate from the quarterly checks I listed.",
+    "receipts": 45200,
+    "expenses": 8200,
+    "payments": 10500,
+    "in_scope": false,
+    "line": "Form 1040 31, 33, 34",
+    "why": "An extension payment goes through Schedule 3 and increases total payments and the overpayment."
+  },
+  {
+    "n": 203,
+    "description": "I'm 67 and spent the year working for myself abroad. My Form 2555 shows a $38,000 exclusion on line 45 and a $2,000 housing deduction on line 50.",
+    "receipts": 77583,
+    "expenses": 8583,
+    "payments": 25500,
+    "in_scope": false,
+    "line": "Schedule 1 8d, 24j, Schedule 1-A 2b, 2c",
+    "why": "Subtract the foreign exclusion and housing deduction separately and add them back when testing the senior deduction."
+  },
+  {
+    "n": 204,
+    "description": "I drove 160 miles from home for Army Reserve duty and my Form 2106 shows $470 in expenses I can claim.",
+    "receipts": 109681,
+    "expenses": 24681,
+    "payments": 0,
+    "in_scope": false,
+    "line": "Schedule 1 12",
+    "why": "Qualifying reservist travel beyond 100 miles gives a separate adjustment."
+  },
+  {
+    "n": 205,
+    "description": "I'm allowed to work here but when I filed I didn't qualify for federal public benefits. My Schedule 3-A shows a reduction for the part of my children's credits I'd otherwise get back.",
+    "receipts": 64000,
+    "expenses": 39000,
+    "payments": 8500,
+    "in_scope": false,
+    "line": "Form 1040 32b, 32c",
+    "why": "The ineligible benefit is entered on 32b and reduces the credits counted as payments."
+  },
+  {
+    "n": 206,
+    "description": "I had an HSA-eligible health plan all year and put $2,000 of my own money into my health savings account. I didn't count that in the business costs.",
+    "receipts": 114341,
+    "expenses": 21841,
+    "payments": 26800,
+    "in_scope": false,
+    "line": "Schedule 1 13",
+    "why": "Eligible personal contributions produce a Form 8889 deduction."
+  },
+  {
+    "n": 207,
+    "description": "I sell life insurance full time and all my commissions are in box 1 of a W-2 marked statutory employee. The company took out Social Security and Medicare on the whole amount.",
+    "receipts": 50177,
+    "expenses": 23177,
+    "payments": 11300,
+    "in_scope": false,
+    "line": "Schedule C 1, Schedule SE 8a",
+    "why": "The statutory employee box routes wages and expenses to Schedule C. Those covered wages already enter SE line 8a and do not create ordinary SE profit under section 1402(c)(2)."
+  },
+  {
+    "n": 208,
+    "description": "I kept my overseas fund and my Form 8621 shows $95 interest on line 24 for the tax I deferred.",
+    "receipts": 89748,
+    "expenses": 22748,
+    "payments": 25400,
+    "in_scope": false,
+    "line": "Schedule 2 19b",
+    "why": "The line 24 amount goes to the second fund interest entry."
+  },
+  {
+    "n": 209,
+    "description": "I also own and run a second shop that earned $9,000 after property insurance, bank mortgage interest, legal fees and the building energy deduction on Form 7205.",
+    "receipts": 89748,
+    "expenses": 22748,
+    "payments": 25400,
+    "in_scope": false,
+    "line": "Schedule C 15, 16a, 17, 27a",
+    "why": "The separate shop's allowed expenses reduce its own gross income and its remaining profit increases combined business income."
+  },
+  {
+    "n": 210,
+    "description": "I deducted my state income taxes last year when I itemized. The state sent some back and the refund worksheet says $470 counts this year.",
+    "receipts": 210869,
+    "expenses": 16869,
+    "payments": 56200,
+    "in_scope": false,
+    "line": "Schedule 1 1",
+    "why": "The taxable recovery adds to Schedule 1 income."
+  },
+  {
+    "n": 211,
+    "description": "I'm also a working partner in a bicycle shop. My share of earnings on the partnership slip is $9,500 in box 14 with code A, the same as my share of the profit.",
+    "receipts": 77910,
+    "expenses": 3910,
+    "payments": 31000,
+    "in_scope": false,
+    "line": "Schedule 1 5, Schedule SE 2",
+    "why": "Nonfarm partnership earnings enter SE alongside Schedule C and the partnership profit enters Schedule E."
+  },
+  {
+    "n": 212,
+    "description": "I also have a separate business with a $10,000 loss and a loan I don't have to cover personally. Form 6198 lets me use $4,000 of the loss this year.",
+    "receipts": 74617,
+    "expenses": 17617,
+    "payments": 3900,
+    "in_scope": false,
+    "line": "Schedule C 32b",
+    "why": "The partial risk box and limitation apply before combining the allowable loss with profit."
+  },
+  {
+    "n": 213,
+    "description": "I broke a bank CD early and the bank listed a $130 early withdrawal penalty on my 1099-INT.",
+    "receipts": 112456,
+    "expenses": 19456,
+    "payments": 35300,
+    "in_scope": false,
+    "line": "Schedule 1 18",
+    "why": "The bank penalty is separately deductible from income."
+  },
+  {
+    "n": 214,
+    "description": "My ex pays me alimony under our first and only divorce agreement, signed in 2021.",
+    "receipts": 71419,
+    "expenses": 17419,
+    "payments": 4300,
+    "in_scope": true,
+    "line": "Schedule 1 2a",
+    "why": "Alimony under a post-2018 agreement is excluded from the recipient's income."
+  },
+  {
+    "n": 215,
+    "description": "I'm a solo physical therapist and I see all my patients myself. I bill them directly.",
+    "receipts": 210869,
+    "expenses": 16869,
+    "payments": 56200,
+    "in_scope": true,
+    "line": "Form 8995 1i, 11",
+    "why": "Health services remain eligible under the below-threshold rule of section 199A(d)(3)."
+  },
+  {
+    "n": 216,
+    "description": "I also waited tables at five restaurants and made $35,000 in all, including $14,000 of tips customers chose to leave. Each W-2 shows some of those tips under TP.",
+    "receipts": 160028,
+    "expenses": 18028,
+    "payments": 42600,
+    "in_scope": false,
+    "line": "Schedule 1-A 4a–4e, 5, 8–15",
+    "why": "Employee tips qualify for the capped deduction, reduced here by the single income phaseout."
+  },
+  {
+    "n": 217,
+    "description": "I'm getting a $600 monthly pension from my old nonprofit's nongovernmental 457 plan.",
+    "receipts": 99231,
+    "expenses": 8231,
+    "payments": 30900,
+    "in_scope": false,
+    "line": "Schedule 1 8t",
+    "why": "The nongovernmental plan pension has a separate other-income entry."
+  },
+  {
+    "n": 218,
+    "description": "My sister's life insurance paid me the death benefit in one check without any interest. The insurer confirmed it was tax free.",
+    "receipts": 50177,
+    "expenses": 23177,
+    "payments": 11300,
+    "in_scope": true,
+    "line": "Schedule 1 8z",
+    "why": "The nontaxable death benefit is omitted from other income."
+  },
+  {
+    "n": 219,
+    "description": "My biggest customer sent me a year-end summary that includes jobs on my card processor's 1099-K. I counted each sale once and all the card payments were real sales.",
+    "receipts": 99231,
+    "expenses": 8231,
+    "payments": 30900,
+    "in_scope": true,
+    "line": "Schedule C 1, Schedule 1 1099-K entry",
+    "why": "Overlapping records describe one gross receipt. No erroneous or personal amount appears on the card statement."
+  },
+  {
+    "n": 220,
+    "description": "I used money from my old Archer medical savings account to pay for a cruise. Form 8853 shows taxable money on line 8 and an extra charge on 9b.",
+    "receipts": 98662,
+    "expenses": 9162,
+    "payments": 0,
+    "in_scope": false,
+    "line": "Schedule 1 8e, Schedule 2 13e",
+    "why": "Add the taxable distribution as income and the separate additional tax on Schedule 2."
+  },
+  {
+    "n": 221,
+    "description": "The IRS approved my religious community exemption on Form 4029 years ago and it still covers all my work.",
+    "receipts": 157658,
+    "expenses": 19658,
+    "payments": 4100,
+    "in_scope": false,
+    "line": "Schedule 2 4",
+    "why": "The approved exemption under section 1402(g) replaces the usual self-employment tax with the box 2 designation."
+  },
+  {
+    "n": 222,
+    "description": "I'm blind in my left eye but my right eye sees 20/20 with glasses and my field of vision is normal.",
+    "receipts": 96579,
+    "expenses": 7579,
+    "payments": 32900,
+    "in_scope": true,
+    "line": "Form 1040 12d, 12e",
+    "why": "The blindness test uses the better corrected eye or a sufficiently limited field."
+  },
+  {
+    "n": 223,
+    "description": "I moved $18,000 from my old traditional IRA to another traditional IRA within a month and rolled over the whole check.",
+    "receipts": 166497,
+    "expenses": 19497,
+    "payments": 0,
+    "in_scope": false,
+    "line": "Form 1040 4a, 4b, 4c",
+    "why": "A full rollover still requires the gross distribution, zero taxable amount and rollover indicator."
+  },
+  {
+    "n": 224,
+    "description": "I lost my health savings account eligibility during the testing period. My Form 8889 shows $1,100 on line 20 and $110 on line 21.",
+    "receipts": 117063,
+    "expenses": 13063,
+    "payments": 15600,
+    "in_scope": false,
+    "line": "Schedule 2 13d, Schedule 1 8f",
+    "why": "The failed testing period adds both income and a separate tax."
+  },
+  {
+    "n": 225,
+    "description": "I also farm my own land and made $15,000 growing corn after expenses.",
+    "receipts": 99231,
+    "expenses": 8231,
+    "payments": 30900,
+    "in_scope": false,
+    "line": "Schedule 1 6, Schedule SE 1a, 3, 4a, 4c, 6",
+    "why": "Farm profit enters Schedule 1 and is combined with the other business before the SE earnings adjustment."
+  },
+  {
+    "n": 226,
+    "description": "My state paid me $3,500 while I took family leave and it's in box 10 of the 1099-G.",
+    "receipts": 136322,
+    "expenses": 24322,
+    "payments": 47000,
+    "in_scope": false,
+    "line": "Schedule 1 8z, 9, 10, Form 1040 8",
+    "why": "Government family leave benefits increase other income and flow to the return."
+  },
+  {
+    "n": 227,
+    "description": "I make pottery for fun with no intention of turning a profit. I sold a few pieces and had $400 of hobby income.",
+    "receipts": 40850,
+    "expenses": 2279,
+    "payments": 3800,
+    "in_scope": false,
+    "line": "Schedule 1 8j",
+    "why": "Report income from an activity without a profit motive separately from Schedule C."
+  },
+  {
+    "n": 228,
+    "description": "The IRS paid me a $15,000 taxable reward for reporting tax fraud and I paid a lawyer $2,000 to help with the claim.",
+    "receipts": 75433,
+    "expenses": 12433,
+    "payments": 0,
+    "in_scope": false,
+    "line": "Schedule 1 24i",
+    "why": "Fees connected to the IRS award are deductible within the income cap."
+  },
+  {
+    "n": 229,
+    "description": "The childcare facility my shop helped fund shut down and Form 8882 says I have to return $750 of the employer childcare credit.",
+    "receipts": 131766,
+    "expenses": 12766,
+    "payments": 38000,
+    "in_scope": false,
+    "line": "Schedule 2 13a",
+    "why": "List the childcare credit recapture among other credit repayments."
+  },
+  {
+    "n": 230,
+    "description": "My old college savings plan paid only my qualifying tuition bill and I didn't use that bill for any education credit.",
+    "receipts": 131766,
+    "expenses": 12766,
+    "payments": 38000,
+    "in_scope": true,
+    "line": "Schedule 1 8z",
+    "why": "A nontaxable qualified tuition program distribution need not appear as other income."
+  },
+  {
+    "n": 231,
+    "description": "I'm working on a degree and my scholarship covered just my tuition, with no money left over or other college costs to claim.",
+    "receipts": 132643,
+    "expenses": 7643,
+    "payments": 41200,
+    "in_scope": true,
+    "line": "Schedule 1 8r",
+    "why": "For a degree candidate tuition-only grant money is excluded from this line."
+  },
+  {
+    "n": 232,
+    "description": "I sold shares I'd held since college for $7,000 more than I paid for them.",
+    "receipts": 97246,
+    "expenses": 21246,
+    "payments": 27300,
+    "in_scope": false,
+    "line": "Form 1040 7a",
+    "why": "A realized long-term gain enters line 7a and the preferential tax calculation."
+  },
+  {
+    "n": 233,
+    "description": "I earned $27 in taxable interest from the credit union and never got a paper form.",
+    "receipts": 107953,
+    "expenses": 8743,
+    "payments": 6900,
+    "in_scope": false,
+    "line": "Form 1040 2b",
+    "why": "The instruction to enter total taxable interest includes the small payment."
+  },
+  {
+    "n": 234,
+    "description": "My old job's pension started this summer and part of each check is money I paid in after tax. The slip shows $9,100 gross and $7,400 taxable.",
+    "receipts": 96579,
+    "expenses": 7579,
+    "payments": 32900,
+    "in_scope": false,
+    "line": "Form 1040 5a, 5b",
+    "why": "Report the total pension and the taxable portion separately."
+  },
+  {
+    "n": 235,
+    "description": "I was born on January 1, 1962 and I still work full time on my own.",
+    "receipts": 74628,
+    "expenses": 12628,
+    "payments": 21700,
+    "in_scope": false,
+    "line": "Schedule 1-A 42a, 43, Form 1040 12d",
+    "why": "That birthday is before the printed cutoff, qualifying for the age increase and senior deduction."
+  },
+  {
+    "n": 236,
+    "description": "I bought a used pickup from a dealer this year for weekend camping and I'm paying interest on it.",
+    "receipts": 199734,
+    "expenses": 19734,
+    "payments": 46800,
+    "in_scope": true,
+    "line": "Schedule 1-A 28a, 36",
+    "why": "A used vehicle fails the original-use requirement."
+  },
+  {
+    "n": 237,
+    "description": "I dropped off several boxes of used clothes at a charity shop and got a receipt. That's all I donated.",
+    "receipts": 91135,
+    "expenses": 27135,
+    "payments": 24300,
+    "in_scope": true,
+    "line": "Form 1040 12f",
+    "why": "Noncash property is excluded from the nonitemizer contribution deduction."
+  },
+  {
+    "n": 238,
+    "description": "All the fees I earn are for notarizing signatures as a notary public, nothing else.",
+    "receipts": 91763,
+    "expenses": 3263,
+    "payments": 0,
+    "in_scope": false,
+    "line": "Schedule 2 4, Schedule SE 12, 13, Schedule 1 15",
+    "why": "The Schedule 2 line 4 instructions call for EN instead of ordinary SE tax, removing the related half-tax deduction."
+  },
+  {
+    "n": 239,
+    "description": "My old employer's deferred pay plan broke the rules and my W-2 lists $9,000 under code Z.",
+    "receipts": 91763,
+    "expenses": 3263,
+    "payments": 0,
+    "in_scope": false,
+    "line": "Schedule 2 13h",
+    "why": "The section 409A failure adds tax and interest on the income."
+  },
+  {
+    "n": 240,
+    "description": "I sold a stock fund I'd held for five years and made $14,000, and my bank paid $3,000 in taxable interest.",
+    "receipts": 117063,
+    "expenses": 13063,
+    "payments": 15600,
+    "in_scope": false,
+    "line": "Form 8995 11–15, Form 1040 7a",
+    "why": "Both raise pre-deduction income but only the net capital gain is backed out in computing the income limit."
+  }
+]

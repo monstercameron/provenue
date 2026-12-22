@@ -117,7 +117,7 @@ func (f *form) calculated(ctx context.Context, r freelancer.Response) h.Node {
 	}
 	items := []h.Item{stackWide, h.Data("result", "calculated"),
 		h.Div(panel, h.Dl(figures, h.Div(figureOne, h.Dt(small, h.T("Total tax")), h.Dd(bigFigure, h.T(dollars(r.Result.TotalTax)))), h.Div(last...)),
-			h.P(small, h.T("For an invented or simplified case. Do not file this.")))}
+			h.P(small, h.T("Demo only. Do not use it for filing. A penalty for paying too little during the year is not included.")))}
 	lines := []h.Item{stackWide, h.P(small, h.T("Open a line to see where its amount comes from. A line uses only lines above it."))}
 	byID := map[string]freelancer.Line{}
 	for _, l := range r.Lines {

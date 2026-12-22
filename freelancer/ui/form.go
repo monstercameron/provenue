@@ -84,9 +84,9 @@ type form struct {
 
 func newForm(context.Context) *form {
 	f := &form{
-		receipts: newAmount("Gross receipts", "Everything your customers paid you in 2026, before expenses."),
+		receipts: newAmount("Gross receipts", "Everything your customers paid you in 2026, less what you gave back to them, before expenses."),
 		expenses: newAmount("Expenses", "All deductible costs of the business in 2026. Type 0 if there were none."),
-		payments: newAmount("Estimated tax paid", "What you paid for 2026 with Form 1040-ES. Type 0 if you paid nothing."),
+		payments: newAmount("Estimated tax paid", "What you paid for 2026 with Form 1040-ES, and any overpayment from 2025 that was applied to 2026. Type 0 if there was nothing."),
 		version:  rx.New(0), ready: rx.New(false), open: map[string]*rx.Signal[bool]{}, lines: map[string]*h.ElRef{}, resultRef: &h.ElRef{}, copied: rx.New("")}
 	at := map[string]*group{}
 	for _, q := range freelancer.Questions() {
@@ -331,7 +331,7 @@ func (o outcome) missing() []string {
 func (o outcome) summary() string {
 	switch {
 	case o.calculated():
-		return "Total tax " + dollars(o.answer.Result.TotalTax) + ". " + balance(*o.answer.Result) + "."
+		return "Demo only, not for filing. Total tax " + dollars(o.answer.Result.TotalTax) + ". " + balance(*o.answer.Result) + "."
 	case o.refused():
 		if len(o.reasons) == 1 {
 			return "Refused, for one reason."
