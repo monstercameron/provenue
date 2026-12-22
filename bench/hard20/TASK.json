@@ -1,0 +1,742 @@
+[
+ {
+  "name": "FloridaApportionmentFraction",
+  "title": "Florida apportionment fraction",
+  "government": "florida",
+  "result_unit": "fraction",
+  "law": "s. 220.15(1), Fla. Stat. (2026); Form F-1120 instructions, Schedule III-A",
+  "records": [
+   "fl-corporate-apportionment"
+  ],
+  "inputs": [
+   {
+    "name": "salesFl",
+    "unit": "cents",
+    "min": 0,
+    "max": 1000000000000,
+    "meaning": "Sales in Florida"
+   },
+   {
+    "name": "salesAll",
+    "unit": "cents",
+    "min": 0,
+    "max": 1000000000000,
+    "meaning": "Sales everywhere"
+   },
+   {
+    "name": "propertyFl",
+    "unit": "cents",
+    "min": 0,
+    "max": 1000000000000,
+    "meaning": "Average property owned or rented (at 8 times rent) in Florida"
+   },
+   {
+    "name": "propertyAll",
+    "unit": "cents",
+    "min": 0,
+    "max": 1000000000000,
+    "meaning": "Average property everywhere"
+   },
+   {
+    "name": "payrollFl",
+    "unit": "cents",
+    "min": 0,
+    "max": 1000000000000,
+    "meaning": "Compensation paid in Florida"
+   },
+   {
+    "name": "payrollAll",
+    "unit": "cents",
+    "min": 0,
+    "max": 1000000000000,
+    "meaning": "Compensation paid everywhere"
+   }
+  ]
+ },
+ {
+  "name": "SmallEmployerHealthCredit",
+  "title": "Small employer health insurance credit",
+  "government": "federal",
+  "result_unit": "cents",
+  "law": "IRC 45R(b), (c), (d); Rev. Proc. 2025-32",
+  "records": [
+   "fed-employer-credits"
+  ],
+  "inputs": [
+   {
+    "name": "premiumsPaid",
+    "unit": "cents",
+    "min": 0,
+    "max": 1000000000,
+    "meaning": "Premiums the employer paid"
+   },
+   {
+    "name": "premiumLimit",
+    "unit": "cents",
+    "min": 0,
+    "max": 1000000000,
+    "meaning": "The same premiums at the average small-group price of the area"
+   },
+   {
+    "name": "fullTimeEmployees",
+    "unit": "count",
+    "min": 0,
+    "max": 5000000,
+    "meaning": "Full-time equivalent employees, rounded down, without owners and family"
+   },
+   {
+    "name": "averageWageThousands",
+    "unit": "count",
+    "min": 0,
+    "max": 100000,
+    "meaning": "Average yearly wages, in whole thousands of dollars, rounded down"
+   },
+   {
+    "name": "taxExempt",
+    "unit": "choice:No,Yes",
+    "min": 0,
+    "max": 1,
+    "meaning": "Is the employer tax-exempt?"
+   }
+  ]
+ },
+ {
+  "name": "BaseErosionTax",
+  "title": "Base erosion and anti-abuse tax",
+  "government": "federal",
+  "result_unit": "cents",
+  "law": "IRC 59A(b)",
+  "records": [
+   "fed-beat"
+  ],
+  "inputs": [
+   {
+    "name": "modifiedIncome",
+    "unit": "cents",
+    "min": -100000000000000,
+    "max": 100000000000000,
+    "meaning": "Taxable income with payments to related foreign persons added back"
+   },
+   {
+    "name": "regularTax",
+    "unit": "cents",
+    "min": 0,
+    "max": 100000000000000,
+    "meaning": "Regular tax before credits"
+   },
+   {
+    "name": "credits",
+    "unit": "cents",
+    "min": 0,
+    "max": 100000000000000,
+    "meaning": "All credits allowed against the regular tax"
+   },
+   {
+    "name": "researchCredit",
+    "unit": "cents",
+    "min": 0,
+    "max": 100000000000000,
+    "meaning": "The part of those credits that is the research credit"
+   },
+   {
+    "name": "otherCredits",
+    "unit": "cents",
+    "min": 0,
+    "max": 100000000000000,
+    "meaning": "The part of those credits that is low-income housing, renewable electricity or energy investment credit"
+   },
+   {
+    "name": "bankOrDealer",
+    "unit": "choice:No,Yes",
+    "min": 0,
+    "max": 1,
+    "meaning": "Does the group include a bank or a registered securities dealer?"
+   }
+  ]
+ },
+ {
+  "name": "BeerTax",
+  "title": "Beer tax",
+  "government": "federal",
+  "result_unit": "cents",
+  "law": "IRC 5051(a)(1), (2), (6); 27 CFR 25.156, 25.157, 25.163",
+  "records": [
+   "fed-beer"
+  ],
+  "inputs": [
+   {
+    "name": "barrels",
+    "unit": "qty",
+    "min": 0,
+    "max": 100000000000,
+    "meaning": "Barrels of 31 gallons removed in the calendar year, in hundredths"
+   },
+   {
+    "name": "brewer",
+    "unit": "choice:Domestic brewer producing 2000000 barrels or less,Larger domestic brewer,Importer at entry",
+    "min": 0,
+    "max": 2,
+    "meaning": "Who pays"
+   }
+  ]
+ },
+ {
+  "name": "IndividualIncomeTaxWithGains",
+  "title": "Owner's federal income tax with long-term gains",
+  "government": "federal",
+  "result_unit": "cents",
+  "law": "IRC 1(h)(1)(A) to (D), 1(j)(5); Rev. Proc. 2025-32, sec. 4.03",
+  "records": [
+   "fed-individual-capital-gains",
+   "fed-individual-income-tax"
+  ],
+  "inputs": [
+   {
+    "name": "taxableIncome",
+    "unit": "cents",
+    "min": 0,
+    "max": 1000000000000,
+    "meaning": "Taxable income, including the gain"
+   },
+   {
+    "name": "gain",
+    "unit": "cents",
+    "min": 0,
+    "max": 1000000000000,
+    "meaning": "Adjusted net capital gain: long-term gain plus qualified dividends, without 25% and 28% gain"
+   },
+   {
+    "name": "status",
+    "unit": "choice:Single,Married filing jointly,Head of household,Married filing separately",
+    "min": 0,
+    "max": 3,
+    "meaning": "Filing status"
+   }
+  ]
+ },
+ {
+  "name": "MiamiDadeLocalCommunicationsTax",
+  "title": "Local communications services tax",
+  "government": "miami-dade",
+  "result_unit": "cents",
+  "law": "ss. 202.16(3), 202.19, Fla. Stat. (2026); Dept. of Revenue, TIP 25A19-02",
+  "records": [
+   "mdc-local-communications-services-tax"
+  ],
+  "inputs": [
+   {
+    "name": "sales",
+    "unit": "cents",
+    "min": 0,
+    "max": 1000000000000,
+    "meaning": "Taxable communications services"
+   },
+   {
+    "name": "place",
+    "unit": "choice:Unincorporated Miami-Dade,Aventura,Bal Harbour,Bay Harbor Islands,Biscayne Park,Coral Gables,Cutler Bay,Doral,El Portal,Florida City,Golden Beach,Hialeah,Hialeah Gardens,Homestead,Indian Creek,Key Biscayne,Medley,Miami,Miami Beach,Miami Gardens,Miami Lakes,Miami Shores,Miami Springs,North Bay Village,North Miami,North Miami Beach,Opa-Locka,Palmetto Bay,Pinecrest,South Miami,Sunny Isles Beach,Surfside,Sweetwater,Virginia Gardens,West Miami",
+    "min": 0,
+    "max": 34,
+    "meaning": "Municipality of the service address"
+   }
+  ]
+ },
+ {
+  "name": "FloridaFuelTax",
+  "title": "Florida fuel tax (gasoline in Miami-Dade, diesel anywhere)",
+  "government": "florida",
+  "result_unit": "cents",
+  "law": "ss. 206.41(1), 206.87(1), Fla. Stat. (2026); Department of Revenue fuel tax rate charts for 2026 and 2027",
+  "records": [
+   "fl-motor-fuel-tax",
+   "fl-diesel-fuel-tax"
+  ],
+  "inputs": [
+   {
+    "name": "hundredthGallons",
+    "unit": "qty",
+    "min": 0,
+    "max": 1000000000000,
+    "meaning": "Gallons times 100, so 12.5 gallons is 1250"
+   },
+   {
+    "name": "fuel",
+    "unit": "choice:Gasoline 2026,Diesel 2026,Gasoline 2027,Diesel 2027",
+    "min": 0,
+    "max": 3,
+    "meaning": "Fuel and calendar year"
+   }
+  ]
+ },
+ {
+  "name": "WineProducerCredit",
+  "title": "Wine producer's credit",
+  "government": "federal",
+  "result_unit": "cents",
+  "law": "IRC 5041(c)(1)",
+  "records": [
+   "fed-wine"
+  ],
+  "inputs": [
+   {
+    "name": "gallons",
+    "unit": "qty",
+    "min": 0,
+    "max": 100000000000,
+    "meaning": "Wine gallons produced and removed in the calendar year, in hundredths"
+   },
+   {
+    "name": "kind",
+    "unit": "choice:Wine other than hard cider,Hard cider",
+    "min": 0,
+    "max": 1,
+    "meaning": "Kind of wine"
+   }
+  ]
+ },
+ {
+  "name": "FloridaPropertyInstallment",
+  "title": "Property tax instalment plan",
+  "government": "florida",
+  "result_unit": "cents",
+  "law": "s. 197.222(1), Fla. Stat. (2026)",
+  "records": [
+   "fl-property-installment-plan"
+  ],
+  "inputs": [
+   {
+    "name": "priorTax",
+    "unit": "cents",
+    "min": 0,
+    "max": 1000000000000,
+    "meaning": "Actual tax on the property last year"
+   },
+   {
+    "name": "actualTax",
+    "unit": "cents",
+    "min": 0,
+    "max": 1000000000000,
+    "meaning": "Actual tax this year, known from November (use last year's for payments 1 and 2)"
+   },
+   {
+    "name": "number",
+    "unit": "count",
+    "min": 1,
+    "max": 4,
+    "meaning": "1 for June 30, 2 for September 30, 3 for December 31, 4 for March 31"
+   }
+  ]
+ },
+ {
+  "name": "GasGuzzlerTax",
+  "title": "Gas guzzler tax",
+  "government": "federal",
+  "result_unit": "cents",
+  "law": "IRC 4064(a); 26 CFR 48.4064-1(b)(6)",
+  "records": [
+   "fed-gas-guzzler"
+  ],
+  "inputs": [
+   {
+    "name": "mpgTenths",
+    "unit": "count",
+    "min": 0,
+    "max": 10000,
+    "meaning": "Combined fuel economy in tenths of a mile per gallon (22.5 mpg is 225), as set by the EPA"
+   }
+  ]
+ },
+ {
+  "name": "FederalIncomeTaxWithheldWholeDollars",
+  "title": "Federal income tax withheld, whole-dollar option",
+  "government": "federal",
+  "result_unit": "cents",
+  "law": "IRC 3402(a); IRS Pub. 15-T (2026), Introduction (Rounding) and Worksheet 1A",
+  "records": [
+   "fed-income-tax-withholding-automated"
+  ],
+  "inputs": [
+   {
+    "name": "wages",
+    "unit": "cents",
+    "min": 0,
+    "max": 10000000000,
+    "meaning": "Taxable wages this pay period (line 1a)"
+   },
+   {
+    "name": "periods",
+    "unit": "count",
+    "min": 1,
+    "max": 366,
+    "meaning": "Pay periods per year (line 1b): 52 weekly, 26 biweekly, 24 semimonthly, 12 monthly"
+   },
+   {
+    "name": "status",
+    "unit": "choice:Single or married filing separately,Married filing jointly,Head of household",
+    "min": 0,
+    "max": 2,
+    "meaning": "Filing status, Form W-4 Step 1(c)"
+   },
+   {
+    "name": "box",
+    "unit": "flag",
+    "min": 0,
+    "max": 1,
+    "meaning": "1 if the box in Form W-4 Step 2 is checked"
+   },
+   {
+    "name": "otherIncome",
+    "unit": "cents",
+    "min": 0,
+    "max": 10000000000,
+    "meaning": "Form W-4 Step 4(a), other income, per year"
+   },
+   {
+    "name": "deductions",
+    "unit": "cents",
+    "min": 0,
+    "max": 10000000000,
+    "meaning": "Form W-4 Step 4(b), deductions, per year"
+   },
+   {
+    "name": "credits",
+    "unit": "cents",
+    "min": 0,
+    "max": 10000000000,
+    "meaning": "Form W-4 Step 3, dependents and credits, per year"
+   },
+   {
+    "name": "extra",
+    "unit": "cents",
+    "min": 0,
+    "max": 10000000000,
+    "meaning": "Form W-4 Step 4(c), extra withholding each pay period"
+   }
+  ]
+ },
+ {
+  "name": "IndividualAlternativeMinimumTax",
+  "title": "Owner's alternative minimum tax",
+  "government": "federal",
+  "result_unit": "cents",
+  "law": "IRC 55(a), (b)(1), (d); Rev. Proc. 2025-32, sec. 4.10",
+  "records": [
+   "fed-individual-amt"
+  ],
+  "inputs": [
+   {
+    "name": "minimumIncome",
+    "unit": "cents",
+    "min": 0,
+    "max": 1000000000000,
+    "meaning": "Alternative minimum taxable income (Form 6251)"
+   },
+   {
+    "name": "regularTax",
+    "unit": "cents",
+    "min": 0,
+    "max": 1000000000000,
+    "meaning": "Regular income tax after the foreign tax credit"
+   },
+   {
+    "name": "foreignCredit",
+    "unit": "cents",
+    "min": 0,
+    "max": 1000000000000,
+    "meaning": "Alternative minimum tax foreign tax credit"
+   },
+   {
+    "name": "status",
+    "unit": "choice:Single,Married filing jointly,Head of household,Married filing separately",
+    "min": 0,
+    "max": 3,
+    "meaning": "Filing status"
+   }
+  ]
+ },
+ {
+  "name": "LateReturnPenalty",
+  "title": "Penalty for a late tax return",
+  "government": "federal",
+  "result_unit": "cents",
+  "law": "IRC 6651(a)(1), (b)(1), (c)(1); Rev. Proc. 2025-32, sec. 4.52",
+  "records": [
+   "fed-failure-to-file"
+  ],
+  "inputs": [
+   {
+    "name": "unpaidTax",
+    "unit": "cents",
+    "min": 0,
+    "max": 1000000000000,
+    "meaning": "Correct tax less everything paid by the due date"
+   },
+   {
+    "name": "unpaidShown",
+    "unit": "cents",
+    "min": 0,
+    "max": 1000000000000,
+    "meaning": "The part of it that the return itself shows as due"
+   },
+   {
+    "name": "monthsLate",
+    "unit": "count",
+    "min": 0,
+    "max": 600,
+    "meaning": "Months or parts of months the return is late"
+   },
+   {
+    "name": "monthsUnpaid",
+    "unit": "count",
+    "min": 0,
+    "max": 600,
+    "meaning": "Months or parts of months the tax shown stayed unpaid"
+   },
+   {
+    "name": "over60Days",
+    "unit": "choice:No,Yes",
+    "min": 0,
+    "max": 1,
+    "meaning": "Is it an income tax return more than 60 days late (counted from the extended due date)?"
+   }
+  ]
+ },
+ {
+  "name": "MisclassifiedWorkerTax",
+  "title": "Payroll tax on a misclassified worker",
+  "government": "federal",
+  "result_unit": "cents",
+  "law": "IRC 3509(a), (b), 3111; IRS Pub. 15 (2026), sec. 2",
+  "records": [
+   "fed-worker-misclassification-3509"
+  ],
+  "inputs": [
+   {
+    "name": "wages",
+    "unit": "cents",
+    "min": 0,
+    "max": 10000000000,
+    "meaning": "Pay of the worker for the year"
+   },
+   {
+    "name": "filed1099",
+    "unit": "choice:No,Yes",
+    "min": 0,
+    "max": 1,
+    "meaning": "Were the required Forms 1099 filed?"
+   }
+  ]
+ },
+ {
+  "name": "FloridaAsphaltTax",
+  "title": "Use tax on asphalt a contractor makes",
+  "government": "florida",
+  "result_unit": "cents",
+  "law": "s. 212.06(1)(c), Fla. Stat. (2026); TIP 26A01-02",
+  "records": [
+   "fl-sales-asphalt"
+  ],
+  "inputs": [
+   {
+    "name": "ingredients",
+    "unit": "cents",
+    "min": 0,
+    "max": 1000000000000,
+    "meaning": "Cost of ingredients on which no tax was paid"
+   },
+   {
+    "name": "transport",
+    "unit": "cents",
+    "min": 0,
+    "max": 1000000000000,
+    "meaning": "Cost of bringing them to the plant on which no tax was paid"
+   },
+   {
+    "name": "surtaxRate",
+    "unit": "rate",
+    "min": 0,
+    "max": 2500,
+    "meaning": "County surtax rate per 100,000 (Miami-Dade in 2026: 1000, which is 1%)"
+   },
+   {
+    "name": "tons",
+    "unit": "qty",
+    "min": 0,
+    "max": 1000000000,
+    "meaning": "Tons of asphalt made, in hundredths"
+   },
+   {
+    "name": "period",
+    "unit": "choice:July 2026 to June 2027,July 2025 to June 2026",
+    "min": 0,
+    "max": 1,
+    "meaning": "Month in which the asphalt is made"
+   },
+   {
+    "name": "publicWorks",
+    "unit": "choice:No,Yes",
+    "min": 0,
+    "max": 1,
+    "meaning": "Made for a federal or state or local government public works project"
+   }
+  ]
+ },
+ {
+  "name": "FloridaBeverageTax",
+  "title": "Florida wine, liquor and bulk beer tax",
+  "government": "florida",
+  "result_unit": "cents",
+  "law": "ss. 561.50(2), 563.05, 564.06 and 565.12, Fla. Stat. (2026)",
+  "records": [
+   "fl-alcohol-excise"
+  ],
+  "inputs": [
+   {
+    "name": "quantity",
+    "unit": "qty",
+    "min": 0,
+    "max": 10000000000,
+    "meaning": "Gallons or litres sold, in hundredths"
+   },
+   {
+    "name": "measure",
+    "unit": "choice:Gallons,Litres",
+    "min": 0,
+    "max": 1,
+    "meaning": "Unit of the quantity"
+   },
+   {
+    "name": "kind",
+    "unit": "choice:Wine or wine cooler,Natural sparkling wine,Apple or pear cider,Liquor or other drink that is not wine or beer,Beer in bulk or kegs or barrels",
+    "min": 0,
+    "max": 4,
+    "meaning": "Kind of drink"
+   },
+   {
+    "name": "strength",
+    "unit": "rate",
+    "min": 500,
+    "max": 100000,
+    "meaning": "Alcohol by volume, per 100,000 (40% is 40000)"
+   }
+  ]
+ },
+ {
+  "name": "FloridaPropertyDelinquencyInterest",
+  "title": "Interest on delinquent property tax",
+  "government": "florida",
+  "result_unit": "cents",
+  "law": "s. 197.172(1), (3) and (4), Fla. Stat. (2026)",
+  "records": [
+   "fl-property-delinquency-interest"
+  ],
+  "inputs": [
+   {
+    "name": "tax",
+    "unit": "cents",
+    "min": 0,
+    "max": 1000000000000,
+    "meaning": "Unpaid property tax"
+   },
+   {
+    "name": "months",
+    "unit": "count",
+    "min": 0,
+    "max": 240,
+    "meaning": "Calendar months started since April 1, counting the current one: 1 in April, 2 in May"
+   },
+   {
+    "name": "kind",
+    "unit": "choice:Real property,Tangible personal property",
+    "min": 0,
+    "max": 1,
+    "meaning": "Kind of property"
+   }
+  ]
+ },
+ {
+  "name": "BalHarbourResortTaxLatePenalty",
+  "title": "Bal Harbour resort tax: late penalty",
+  "government": "miami-dade",
+  "result_unit": "cents",
+  "law": "Bal Harbour Village Code s. 18-38; resort tax packet (2023), item 7",
+  "records": [
+   "mdc-bal-harbour-resort-tax"
+  ],
+  "inputs": [
+   {
+    "name": "tax",
+    "unit": "cents",
+    "min": 0,
+    "max": 1000000000000,
+    "meaning": "Resort tax that was not paid on time"
+   },
+   {
+    "name": "lateness",
+    "unit": "choice:On time,Up to 30 days delinquent,More than 30 days delinquent",
+    "min": 0,
+    "max": 2,
+    "meaning": "When the tax was paid; the second penalty starts after the 30th day following the date it became delinquent"
+   }
+  ]
+ },
+ {
+  "name": "MiamiDadeUtilityTaxFuelOil",
+  "title": "Utility tax on fuel oil (places with a percentage rate)",
+  "government": "miami-dade",
+  "result_unit": "cents",
+  "law": "s. 166.231(2), Fla. Stat. (2026); Dept. of Revenue, Municipal Public Service Tax Database (November 24, 2026)",
+  "records": [
+   "mdc-public-service-tax-unincorporated",
+   "mdc-public-service-tax-municipal"
+  ],
+  "inputs": [
+   {
+    "name": "charges",
+    "unit": "cents",
+    "min": 0,
+    "max": 1000000000000,
+    "meaning": "Price of the fuel oil"
+   },
+   {
+    "name": "gallons",
+    "unit": "qty",
+    "min": 0,
+    "max": 1000000000000,
+    "meaning": "Gallons bought, in hundredths of a gallon"
+   },
+   {
+    "name": "place",
+    "unit": "choice:Unincorporated Miami-Dade,Aventura,Bal Harbour,Bay Harbor Islands,Biscayne Park,Coral Gables,El Portal,Florida City,Golden Beach,Hialeah,Homestead,Indian Creek,Key Biscayne,Medley,Miami,Miami Gardens,Miami Shores,Miami Springs,North Miami,North Miami Beach,Palmetto Bay,Pinecrest,Sunny Isles Beach,Surfside,Virginia Gardens,West Miami",
+    "min": 0,
+    "max": 25,
+    "meaning": "Municipality where the fuel oil is used"
+   }
+  ]
+ },
+ {
+  "name": "PropertyTaxCounty2025",
+  "title": "Property tax: county, 2025",
+  "government": "miami-dade",
+  "result_unit": "cents",
+  "law": "Miami-Dade Property Appraiser, 2025 Adopted Millage Rates",
+  "records": [
+   "mdc-property-tax-millage-2025"
+  ],
+  "inputs": [
+   {
+    "name": "value",
+    "unit": "cents",
+    "min": 0,
+    "max": 1000000000000,
+    "meaning": "Taxable value for county, city and regional levies"
+   },
+   {
+    "name": "area",
+    "unit": "choice:0100 Miami,0101 Miami (DDA),0200 Miami Beach,0201 Miami Beach (special district),0300 Coral Gables,0400 Hialeah,0500 Miami Springs,0600 North Miami,0700 North Miami Beach,0701 North Miami Beach (city debt levy only),0800 Opa-Locka,0900 South Miami,1000 Homestead,1100 Miami Shores,1200 Bal Harbour,1300 Bay Harbor Island,1400 Surfside,1500 West Miami,1600 Florida City,1700 Biscayne Park,1800 El Portal,1900 Golden Beach,2000 Pinecrest,2100 Indian Creek,2200 Medley,2300 North Bay Village,2400 Key Biscayne,2500 Sweetwater,2600 Virginia Gardens,2700 Hialeah Gardens,2800 Aventura,3000 Uninc. County,3100 Sunny Isles,3200 Miami Lakes,3300 Palmetto Bay,3400 Miami Gardens,3500 Doral,3600 Cutler Bay",
+    "min": 0,
+    "max": 37,
+    "meaning": "Millage code printed on the tax bill"
+   }
+  ]
+ }
+]

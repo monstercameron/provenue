@@ -19,6 +19,8 @@ notes: generate     ## write proofs/PROOF_NOTES.md and fail if a rule or theorem
 	go run ./web/gensources
 compare:            ## run 27,071 outside cases (IRS tables, official examples, two open-source calculators)
 	go run ./bench/compare -write
+	python3 tools/evidence.py
+	go run ./tools/reviewpack
 portal:             ## build the browser program and the server into bin/provenue
 	rm -f web/dist/*.wasm* web/dist/*.js* web/dist/fw-manifest.json
 	go run github.com/monstercameron/GoWebFrameWerks/cmd/fw@v1.20.0 build --config web/fw.json --profile release --out web/dist

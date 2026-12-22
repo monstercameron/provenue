@@ -31,7 +31,7 @@ The question behind it: if AI agents can now write proofs, should ordinary busin
 **The next test decides:** update both kinds of code to the law of 2027 and count what goes wrong. The [design](bench/update2027/DESIGN.md) was published before the first run. A result against proofs will be published as well.
 
 **Scope.** 363 tax rules and 1,781 legal constants, each constant with a verbatim quote that a script finds in the archived law. 219 of 260 researched taxes, fees and penalties have at least one rule ([list](research/COVERAGE.md)); many rules share a few simple
-shapes. Against 26,766 outside cases, 26,597 agree and the rest are explained [one by one](bench/compare/REPORT.md); those cases reach 57 of the rules. This is not the first tax law in Lean ([prior work](research/prior-work.md)).
+shapes. Against 26,766 outside cases, 26,597 agree and the rest are explained [one by one](bench/compare/REPORT.md); those cases reach 57 of the rules. For the other 306 the reading of the law has been checked only against quotes, official examples inside the proofs and our own second look ([evidence for each rule](research/EVIDENCE.md)). This is not the first tax law in Lean ([prior work](research/prior-work.md)).
 
 ## Try it
 

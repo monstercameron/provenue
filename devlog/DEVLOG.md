@@ -518,3 +518,16 @@ Order of work:
 A draft of the final report was taken back. It said "is worth doing" more firmly than the evidence allows.
 
 Found while preparing: our record on the 2027 employer health payment says the amount "was not found". It is in the archive (Internal Revenue Bulletin 2026-22: $3,780 and $5,670 a year). The record is left unchanged until the experiment is over, because participants read it: a wrong note in the file is a realistic part of the task.
+
+### 048 · 2026-12-22 11:25:05 · DECISION · Scope addition from the project owner: a GitHub Pages site with room for the report, and a demo in which the kernel drives business logic
+
+Two sub-agents, each in its own checkout: one builds the site (`site/`), one the demo (`demo/`). The demo runs entirely in the browser, because GitHub Pages has no server. Its decision code is tested and not proved, and the page says so.
+The site reads its numbers from the result files when it is built, and leaves the last page for the report, which waits for the law-change experiment.
+Also running since about 11:25: an adversarial reviewer (GPT-6.3, another provider), independent specifications of 20 hard rules (same provider, sees only the law), a strong test baseline for the conventional code, and the proofs for the business layer.
+
+### 049 · 2026-12-22 11:25:51 · FINDING · What stands behind each rule: 306 of 363 rules have no check from outside
+
+New: `tools/evidence.py` writes `research/EVIDENCE.md`. It reads the shape of each rule from the printed data. 180 are compound (several conditions or steps), 93 are a rate from a table, 90 are one rate. For the last 183 a theorem says little more than the rule.
+57 rules are reached by outside cases. For the other 306 nothing outside this project has checked the reading of the law. The README now says this next to the number of rules.
+Being done about it: second specifications of 20 hard rules by an agent of another provider, and a questionnaire for a tax professional with 20 rules drawn by a fixed recipe (`research/professional-review/`). If all 20 are right, the share of wrong rules is below about 14% with
+95% confidence; 59 rules without an error would be needed for 5%.

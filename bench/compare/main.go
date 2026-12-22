@@ -138,10 +138,31 @@ func main() {
 		}
 		defer f.Close()
 		out = io.MultiWriter(os.Stdout, f)
+		if err := writeUses("bench/compare/rules.json", vs); err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(2)
+		}
 	}
 	if report(out, vs) > 0 {
 		os.Exit(1)
 	}
+}
+
+// writeUses stores how many cases reached each rule, for tools/evidence.py.
+func writeUses(path string, vs []verdict) error {
+	uses := map[string]int{}
+	for _, v := range vs {
+		if v.skip == "" {
+			for _, r := range strings.Split(v.rule, " + ") {
+				uses[r]++
+			}
+		}
+	}
+	data, err := json.MarshalIndent(uses, "", " ")
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(path, append(data, '\n'), 0o644)
 }
 
 // report prints the tables and returns the number of disagreements without an explanation.
