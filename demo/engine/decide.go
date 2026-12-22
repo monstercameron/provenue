@@ -32,7 +32,7 @@ func (c *Company) lowest() (low Money, month int, ok bool) {
 // afterTax is this year's profit after both income taxes.
 func (c *Company) afterTax() Money {
 	p := c.Profit()
-	return p - c.desk.money("CorporateIncomeTaxesCombined", int64(p), wholeYear)
+	return p - c.desk.money("CorporateIncomeTaxesCombined", int64(p), wholeYear, noGroup, fullYear, 0, sameYear, 0)
 }
 
 // HireOption is one possible first month for the new employee.
@@ -75,7 +75,7 @@ func (c *Company) ConsiderHire() (Hire, error) {
 		}
 		return sum
 	}
-	large := func(about string, m int64) Ask { return d.ask(about, "aleTest_iff", "AcaIsLargeEmployer", m, 0) }
+	large := func(about string, m int64) Ask { return d.ask(about, "aleTest_iff", "AcaIsLargeEmployer", m, 0, 0) }
 
 	base := c.Clone()
 	if err := base.play(Settled); err != nil {
@@ -227,7 +227,7 @@ func (c *Company) ConsiderJob(wanted Money) (Quote, error) {
 	}
 	profit, d := base.Profit(), &desk{}
 	combined := func(about string, p Money) Ask {
-		return d.ask(about, "corporate_no_cliff", "CorporateIncomeTaxesCombined", int64(p), wholeYear)
+		return d.ask(about, "corporate_no_cliff", "CorporateIncomeTaxesCombined", int64(p), wholeYear, noGroup, fullYear, 0, sameYear, 0)
 	}
 	without := combined("The year without this job", profit)
 	left := func(piece Money) (Money, Ask) {
@@ -256,7 +256,7 @@ func (c *Company) ConsiderJob(wanted Money) (Quote, error) {
 	q.Left, at = left(q.Piece)
 	more := q.Net - q.Cost
 	q.FloridaTax = d.money("FloridaCorporateIncomeTax", int64(profit+more), wholeYear, noGroup, fullYear, 0) - d.money("FloridaCorporateIncomeTax", int64(profit), wholeYear, noGroup, fullYear, 0)
-	q.FederalTax = d.money("FederalCorporateTaxAfterFlorida", int64(profit+more), wholeYear) - d.money("FederalCorporateTaxAfterFlorida", int64(profit), wholeYear)
+	q.FederalTax = d.money("FederalCorporateTaxAfterFlorida", int64(profit+more), wholeYear, noGroup, fullYear, 0, sameYear, 0) - d.money("FederalCorporateTaxAfterFlorida", int64(profit), wholeYear, noGroup, fullYear, 0, sameYear, 0)
 
 	// Sales tax is worked out for each piece, because the county's part stops at a price per item. Asking about the whole job as one item would charge too
 	// little on an order of many pieces, and no proof would notice.

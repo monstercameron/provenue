@@ -213,6 +213,14 @@ Law we rely on: IRC 4980H(b); Rev. Proc. 2025-26; Rev. Proc. 2026-22
 - $3,340: "the adjusted $2,000 amount under § 4980H(c)(1) is $3,340" (Rev. Proc. 2025-26, sec. 2; IRC 4980H(c)(1))
 - 30: "full-time employees during any month shall be reduced by 30 solely for purposes of calculating" (IRC 4980H(c)(2)(D)(i))
 
+The rule does not test these facts. Its result is the tax only if all of them are true:
+
+- The employer had at least 50 full-time employees and equivalents on average last year: "employed an average of at least 50 full-time employees on business days during the preceding calendar year" (IRC 4980H(c)(2)(A))
+- In this month, no more than 5% of the full-time employees, or no more than five of them, had no offer of coverage for themselves and their children: "(including an offer of coverage to all but five percent or less (or, if greater, five or less) of its full-time employees" (26 CFR 54.4980H-5(a))
+- None of the employees counted with a tax credit had been offered coverage of minimum value that passed one of the affordability tests: "satisfied minimum value and met one or more of the affordability safe harbors" (26 CFR 54.4980H-5(a))
+- The employer is not one of several companies under common control: "30 allocated ratably among all members" (26 CFR 54.4980H-4(e))
+- None of the employees counted is in a waiting period for coverage, such as the first three months after being hired: "(other than employees in a limited non-assessment period for certain employees and as adjusted in accordance with paragraph (e) of this section)" (26 CFR 54.4980H-4(a))
+
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
 | Full-time employees in the month | 1 | 12 | 60 |
@@ -252,11 +260,19 @@ Law we rely on: IRC 6651(a)(1), (b)(1), (c)(1); Rev. Proc. 2025-32, sec. 4.52
 - 5 percent: "5 percent of the amount of such tax if the failure is for not more than 1 month" (IRC 6651(a)(1))
 - 25 percent: "not exceeding 25 percent in the aggregate; (2) to pay the amount shown as tax on any return" (IRC 6651(a)(1))
 - 0.5 percent: "0.5 percent of the amount of such tax if the failure is for not more than 1 month" (IRC 6651(a)(2))
-- $535: "will not be less than the lesser of $535 or 100 percent of the amount required to be shown as tax on such return." (IRC 6651(a), last sentence; Rev. Proc. 2025-32, sec. 4.52)
+- $535: "In the case of any return required to be filed in 2027, the amount of the addition to tax under § 6651(a) for failure to file an income tax return within 60 days of the due date of such return (determined with regard to any extensions of time for filing) will not be less than the lesser of $535 or 100 percent of the amount required to be shown as tax on such return." (IRC 6651(a), last sentence; Rev. Proc. 2025-32, sec. 4.52)
+
+The rule does not test these facts. Its result is the tax only if all of them are true:
+
+- The return had to be filed in 2027; the dollar amounts of other years differ: "In the case of any return required to be filed in 2027," (Rev. Proc. 2025-32, sec. 4.52; IRC 6651(i))
+- The IRS has not accepted a reasonable cause for the failure: "unless it is shown that such failure is due to reasonable cause and not due to willful neglect" (IRC 6651(a))
+- The IRS did not drop the penalty by itself, as it does since July 2026 for most taxpayers who filed and paid on time in the three years (for quarterly returns, twelve quarters) before: "When taxpayers qualify, penalties are not assessed during processing for:" (IRS Pub. 15 (2027), New automatic penalty relief)
+- The IRS does not claim that the return was left unfiled in order to cheat: "If any failure to file any return is fraudulent" (IRC 6651(f))
+- In the first five months after the due date there was no installment agreement with the IRS and no notice of intent to levy: "shall be reduced by the amount of the addition under paragraph (2) of subsection (a)" (IRC 6651(c)(1), (d), (h))
 
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
-| Correct tax less everything paid by the due date | $1,250.00 | $87,654.32 | $2,400,000.00 |
+| Correct tax less credits and everything paid by the due date | $1,250.00 | $87,654.32 | $2,400,000.00 |
 | The part of it that the return itself shows as due | $87,654.32 | $2,400,000.00 | $2,400,000.00 |
 | Months or parts of months the return is late | 1 | 12 | 60 |
 | Months or parts of months the tax shown stayed unpaid | 1 | 12 | 60 |
@@ -275,6 +291,11 @@ Our description: the employer's own 1.45% Medicare tax on one paycheck. There is
 Law we rely on: IRC 3111(b)
 
 - 1.45 percent: "with respect to having individuals in his employ, equal to 1.45 percent of the wages" (IRC 3111(b))
+
+The rule does not test these facts. Its result is the tax only if all of them are true:
+
+- The worker is not the owner's child under 18, a student working for the school, a minister, someone who pays into another country's social security under an agreement, or in another group that section 3121(b) leaves out: "(3) (A) service performed by a child under the age of 18 in the employ of his father or mother" (IRC 3121(b))
+- None of the wages entered are health premiums under a cafeteria plan, cash tips of less than $20 a month, or other pay that section 3121(a) leaves out: "(B) cash tips received by an employee in any calendar month in the course of his employment by an employer unless the amount of such cash tips is $20 or more" (IRC 3121(a)(5)(G), (a)(12) and the other exclusions of 3121(a))
 
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|

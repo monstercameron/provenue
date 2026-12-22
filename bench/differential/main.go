@@ -61,7 +61,7 @@ func subjects() []subject {
 		{name: "FederalWithholding", dims: []dim{{"wages", 0, 100_000_000, nil}, {"periods", 1, 366, []int64{1, 2, 4, 12, 24, 26, 52, 260}}, pick("status", 3), pick("step2", 2),
 			money("credits", 20_000*dollar, 0, 2200_00, 4400_00), money("otherIncome", 100_000*dollar, 0), money("deductions", 100_000*dollar, 0), money("extra", 1_000*dollar, 0)},
 			kernel: func(x []int64) int64 {
-				return k("FederalIncomeTaxWithheld", x[0], x[1], x[2], x[3], x[5], x[6], x[4], x[7])
+				return k("FederalIncomeTaxWithheld", x[0], x[1], x[2], x[3], x[5], x[6], x[4], x[7], 0)
 			},
 			a: func(x []int64) int64 {
 				return teama.FederalWithholding(x[0], x[1], int(x[2]), x[3] == 1, x[4], x[5], x[6], x[7])
@@ -78,7 +78,7 @@ func subjects() []subject {
 			kernel: func(x []int64) int64 { return k("AdditionalMedicareWithheld", x...) },
 			a:      func(x []int64) int64 { return teama.AdditionalMedicareWithheld(x[0], x[1]) }, b: func(x []int64) int64 { return teamb.AdditionalMedicareWithheld(x[0], x[1]) }},
 		{name: "SupplementalWithheld", dims: []dim{money("payment", 10_000_000_000, million), money("ytd", max10b, million)},
-			kernel: func(x []int64) int64 { return k("SupplementalWageWithheld", x...) },
+			kernel: func(x []int64) int64 { return k("SupplementalWageWithheld", x[0], x[1], 0, 0) },
 			a:      func(x []int64) int64 { return teama.SupplementalWithheld(x[0], x[1]) }, b: func(x []int64) int64 { return teamb.SupplementalWithheld(x[0], x[1]) }},
 		{name: "FUTAEmployer", dims: []dim{money("wages", 10_000_000_000, 7000_00), money("ytd", max10b, 7000_00)},
 			kernel: func(x []int64) int64 { return k("FutaTax", x[0], x[1], 0) },

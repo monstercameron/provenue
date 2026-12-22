@@ -3,7 +3,7 @@ import TaxKernel.Common
 # Rule families
 
 Many taxes have the same shape: a percentage of an amount, or so much per gallon. Each family has one constructor and one set of theorems, proved for every
-possible member. Adding a tax of a known shape therefore needs a citation but no new proof.
+possible member. They are about the arithmetic. That a member stores the rate of the law is a statement of its own, with the rate as a number (`FlatRates.lean` and next to the rules).
 -/
 namespace TaxKernel
 
@@ -74,11 +74,11 @@ theorem Flat.eval (f : Flat) (x : Int) : f.rule.run [x] = (x * f.rate.value + 10
 theorem PerUnit.eval (f : PerUnit) (x : Int) : f.rule.run [x] = (x * f.rate.value + 10000 / 2) / 10000 := rfl
 theorem PerHundred.eval (f : PerHundred) (x : Int) : f.rule.run [x] = (x + (10000 - 1)) / 10000 * f.rate.value := rfl
 
-/-- **Every flat-rate tax is its rate times the amount, to the nearest cent.**
-Law: the citation carried by each member.
-Says: for every amount, the result is the unique whole number of cents nearest to amount times rate, halves up.
-Why: one proof covers every present and future member, so the only thing left to check for a new flat tax is its citation.
-Limits: says nothing about what belongs in the amount. -/
+/-- **Arithmetic of flat-rate taxes: the stored rate times the amount, to the nearest cent.**
+Law: none. This is a lemma about arithmetic; the citation of each member supports its rate, not this theorem.
+Says: for every amount, the result is the unique whole number of cents nearest to amount times the rate that the member stores, halves up.
+Why: one proof of the rounding covers every present and future member.
+Limits: it does not say that the stored rate is the legal one. A member that stores 10% where the law says 20% satisfies it too. Each member needs a statement with its own rate as a number; most are in `FlatRates.lean`. -/
 theorem Flat.correct (f : Flat) (x : Int) : Nearest (f.rule.run [x]) (x * f.rate.value) 100000 :=
   halfUp_nearest (x * f.rate.value) 100000 (by decide)
 

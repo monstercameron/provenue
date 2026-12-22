@@ -14,17 +14,18 @@ whenever the taxes do not exceed it, and the cost to the employer is the gross p
 Why: the lines are listed one by one and the totals were proved on composite rules. This says that both are the same sum, so no tax is missing from the list. -/
 theorem paycheck_adds_up (w p st bx o d c x y r : Int) (out : Env) (h : paycheckPlan.run [w, p, st, bx, o, d, c, x, y, r] [] = some out) (h0 : 0 ≤ w)
     (h1 : 0 ≤ paycheckPlan.get out "withheld") (h2 : paycheckPlan.get out "withheld" ≤ w) :
-    paycheckPlan.get out "withheld" = Composite.withheld.run [w, p, st, bx, o, d, c, x, y] ∧
+    paycheckPlan.get out "withheld" = Composite.withheld.run [w, p, st, bx, o, d, c, x, y, 0, 0] ∧
     paycheckPlan.get out "employerTax" = Composite.employerTaxes.run [w, y, 0, r] ∧
     paycheckPlan.get out "net" + paycheckPlan.get out "withheld" = w ∧
     paycheckPlan.get out "employerCost" = w + paycheckPlan.get out "employerTax" := by
   have e := run_vals _ _ _ h
-  have a : paycheckPlan.get out "withheld" = Composite.withheld.run [w, p, st, bx, o, d, c, x, y] := by rw [e]; kernel_rfl
+  have a : paycheckPlan.get out "withheld" = Composite.withheld.run [w, p, st, bx, o, d, c, x, y, 0, 0] := by rw [e, Composite.withheld_plain _ _ _ _ _ _ _ _ _ h0]; kernel_rfl
   have b : paycheckPlan.get out "employerTax" = Composite.employerTaxes.run [w, y, 0, r] := by rw [e]; kernel_rfl
-  have n : paycheckPlan.get out "net" = Composite.netPay.run [w, p, st, bx, o, d, c, x, y] := by rw [e]; kernel_rfl
+  have n : paycheckPlan.get out "net" = Composite.netPay.run [w, p, st, bx, o, d, c, x, y, 0, 0, 0] := by rw [e]; kernel_rfl
   have k : paycheckPlan.get out "employerCost" = w + Composite.employerTaxes.run [w, y, 0, r] := by rw [e]; kernel_rfl
   rw [a] at h1 h2
-  exact ⟨a, b, by rw [n, a]; exact (Composite.paycheck_conserved w p st bx o d c x y h0 h1).2.2 h2, by rw [k, b]⟩
+  have z := (Composite.paycheck_conserved w p st bx o d c x y 0 0 0 ⟨by decide, h0⟩ h1).2.2 (by omega)
+  exact ⟨a, b, by rw [n, a]; omega, by rw [k, b]⟩
 
 /-! ## One sale -/
 
@@ -349,12 +350,12 @@ theorem corporation_order (ρ : Env) (rows : List Env) (out : Env) (h : yearPlan
   rw [show (yearPlan.stepOf "floridaCorporate").value out = if (decide (yearPlan.get out "entity" = 2) && true) = true then
     Florida.corporateTax.run [yearPlan.get out "profit", yearPlan.get out "fraction", 0, 0, 0] else 0 by kernel_rfl] at a
   rw [show (yearPlan.stepOf "federalCorporate").value out = if (decide (yearPlan.get out "entity" = 2) && true) = true then
-    Composite.corporateFederal.run [yearPlan.get out "profit", yearPlan.get out "fraction"] else 0 by kernel_rfl] at b
+    Composite.corporateFederal.run [yearPlan.get out "profit", yearPlan.get out "fraction", 0, 0, 0, 0, 0] else 0 by kernel_rfl] at b
   rw [show (yearPlan.stepOf "federalTaxable").value out = if (decide (yearPlan.get out "entity" = 2) && true) = true then
     yearPlan.get out "profit" - yearPlan.get out "floridaCorporate" else 0 by kernel_rfl] at c
   unfold isCorporation at hc
   simp only [hc, decide_true, Bool.and_true, ite_true] at a b c
-  exact ⟨a, by rw [a, b]; exact (Composite.corporate_order _ _).1, c⟩
+  exact ⟨a, by rw [a, b]; exact by simpa using (Composite.corporate_order _ _ 0 0 0 0 0).1, c⟩
 
 /-- **No business owes both kinds of income tax.**
 Law: IRC 11(a) (tax on corporations), 1363(a) (an S corporation is not subject to it), 1 (individuals).
