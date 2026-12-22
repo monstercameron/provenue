@@ -20,17 +20,17 @@ def intangibleRate : Param := ⟨"flIntangibleRate", 200, "rate", "2 mills", "s.
 
 def deedOther : PerHundred :=
   { fn := "FloridaDeedTax", title := "Documentary stamp tax on a deed (outside Miami-Dade)", jur := "florida", cat := "transfer"
-    records := ["fl-documentary-stamp-deeds"], cite := "s. 201.02(1)(a), Fla. Stat. (2026)"
+    records := ["fl-doc-stamp-deeds"], cite := "s. 201.02(1)(a), Fla. Stat. (2026)"
     doc := "documentary stamp tax on a deed in any county except Miami-Dade: 70 cents for each $100 of consideration or fraction of it."
     input := amt "consideration" "Price paid, including any mortgage on the property", rate := deedRate }
 def mortgage : PerHundred :=
   { fn := "FloridaMortgageStampTax", title := "Documentary stamp tax on a recorded mortgage", jur := "florida", cat := "transfer"
-    records := ["fl-documentary-stamp-notes"], cite := "s. 201.08(1)(b), Fla. Stat. (2026)"
+    records := ["fl-doc-stamp-mortgages"], cite := "s. 201.08(1)(b), Fla. Stat. (2026)"
     doc := "documentary stamp tax on a mortgage or other recorded lien: 35 cents for each $100 of debt or fraction of it, with no maximum."
     input := amt "debt" "Amount secured", rate := noteRate }
 def note : Rule :=
   { fn := "FloridaNoteStampTax", title := "Documentary stamp tax on an unsecured note", jur := "florida", cat := "transfer"
-    records := ["fl-documentary-stamp-notes"], cite := "s. 201.08(1)(a), Fla. Stat. (2026)"
+    records := ["fl-doc-stamp-notes"], cite := "s. 201.08(1)(a), Fla. Stat. (2026)"
     doc := "documentary stamp tax on a promissory note not secured by Florida real estate: 35 cents for each $100 or fraction, at most $2,450."
     inputs := [amt "debt" "Face amount of the note"], body := .min (mortgage.rule.app [v 0]) noteCap }
 def intangible : Flat :=

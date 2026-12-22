@@ -94,7 +94,7 @@ func apportionmentFactor(inside, everywhere int64) int64 {
 
 // FloridaApportionmentFraction computes the share of a multistate corporation's income taxed by
 // Florida, to six decimals (1,000,000 is 100%): sales factor 50%, property 25%, payroll 25%,
-// reweighted when a factor does not exist.
+// reweighted when a factor does not exist. 100% when there are no sales, property or payroll anywhere.
 //
 // Law: s. 220.15(1), Fla. Stat. (2026); Form F-1120 instructions, Schedule III-A
 func FloridaApportionmentFraction(salesFl, salesAll, propertyFl, propertyAll, payrollFl, payrollAll int64) (int64, error) {
@@ -125,6 +125,9 @@ func floridaApportionmentFraction(salesFl, salesAll, propertyFl, propertyAll, pa
 	payroll := apportionmentFactor(payrollFl, payrollAll)
 	if salesAll == 0 {
 		if propertyAll == 0 {
+			if payrollAll == 0 {
+				return fractionOne
+			}
 			return payroll
 		}
 		if payrollAll == 0 {

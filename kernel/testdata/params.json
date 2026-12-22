@@ -1,6 +1,7 @@
 [
 {"name":"line1gMfj","value":1290000,"unit":"cents","shown":"$12,900","cite":"IRS Pub. 15-T (2026), Worksheet 1A, line 1g","source":"federal/pubs/p15t-2026.txt","quote":"enter -0-. If the box is not checked, enter $12,900 if the taxpayer"},
 {"name":"line1gOther","value":860000,"unit":"cents","shown":"$8,600","cite":"IRS Pub. 15-T (2026), Worksheet 1A, line 1g","source":"federal/pubs/p15t-2026.txt","quote":"is married filing jointly or $8,600 otherwise"},
+{"name":"withholdingAllowance","value":430000,"unit":"cents","shown":"$4,300","cite":"IRS Pub. 15-T (2026), Worksheet 1A, line 1k","source":"federal/pubs/p15t-2026.txt","quote":"Multiply line 1j by $4,300"},
 {"name":"stdMfjFrom7","value":78800000,"unit":"cents","shown":"$788,000","cite":"IRS Pub. 15-T (2026), sec. 1, Standard, Married Filing Jointly","source":"federal/pubs/p15t-2026.txt","quote":"$788,000 $206,583.50 37% $788,000"},
 {"name":"stdMfjBase7","value":20658350,"unit":"cents","shown":"$206,583.50","cite":"IRS Pub. 15-T (2026), sec. 1, Standard, Married Filing Jointly","source":"federal/pubs/p15t-2026.txt","quote":"$788,000 $206,583.50 37% $788,000"},
 {"name":"stdMfjRate7","value":37000,"unit":"rate","shown":"37%","cite":"IRS Pub. 15-T (2026), sec. 1, Standard, Married Filing Jointly","source":"federal/pubs/p15t-2026.txt","quote":"$788,000 $206,583.50 37% $788,000"},

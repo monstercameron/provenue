@@ -6,9 +6,11 @@ package kernel
 const (
 	rateScale                      = 100_000     // scale
 	microsPerCent                  = 10_000      // scale
+	microsPerCentHundredths        = 1_000_000   // scale
 	hundredDollars                 = 10_000      // scale
 	line1gMfj                      = 1_290_000   // $12,900 — IRS Pub. 15-T (2026), Worksheet 1A, line 1g
 	line1gOther                    = 860_000     // $8,600 — IRS Pub. 15-T (2026), Worksheet 1A, line 1g
+	withholdingAllowance           = 430_000     // $4,300 — IRS Pub. 15-T (2026), Worksheet 1A, line 1k
 	stdMfjFrom7                    = 78_800_000  // $788,000 — IRS Pub. 15-T (2026), sec. 1, Standard, Married Filing Jointly
 	stdMfjBase7                    = 20_658_350  // $206,583.50 — IRS Pub. 15-T (2026), sec. 1, Standard, Married Filing Jointly
 	stdMfjRate7                    = 37_000      // 37% — IRS Pub. 15-T (2026), sec. 1, Standard, Married Filing Jointly

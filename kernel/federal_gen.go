@@ -282,6 +282,36 @@ func federalIncomeTaxWithheldWholeDollars(wages, periods, status, box, otherInco
 	return halfUp(afterCredits, periods*rateScale*100)*100 + extra
 }
 
+// FederalIncomeTaxWithheldOldForm computes federal income tax to withhold from one paycheck for an
+// employee whose Form W-4 is from 2019 or earlier and still counts allowances. Evaluated exactly and
+// rounded once, to the nearest cent.
+//
+// Law: IRC 3402(a); IRS Pub. 15-T (2026), Worksheet 1A, lines 1j to 1l
+func FederalIncomeTaxWithheldOldForm(wages, periods, married, allowances, extra int64) (int64, error) {
+	if wages < 0 || wages > 10_000_000_000 {
+		return 0, &RangeError{"FederalIncomeTaxWithheldOldForm", "wages", wages, 0, 10_000_000_000}
+	}
+	if periods < 1 || periods > 366 {
+		return 0, &RangeError{"FederalIncomeTaxWithheldOldForm", "periods", periods, 1, 366}
+	}
+	if married < 0 || married > 1 {
+		return 0, &RangeError{"FederalIncomeTaxWithheldOldForm", "married", married, 0, 1}
+	}
+	if allowances < 0 || allowances > 100 {
+		return 0, &RangeError{"FederalIncomeTaxWithheldOldForm", "allowances", allowances, 0, 100}
+	}
+	if extra < 0 || extra > 10_000_000_000 {
+		return 0, &RangeError{"FederalIncomeTaxWithheldOldForm", "extra", extra, 0, 10_000_000_000}
+	}
+	return federalIncomeTaxWithheldOldForm(wages, periods, married, allowances, extra), nil
+}
+
+func federalIncomeTaxWithheldOldForm(wages, periods, married, allowances, extra int64) int64 {
+	annual := max(0, wages*periods-allowances*withholdingAllowance)
+	tentative := tentativeAnnual(annual, married, 0)
+	return halfUp(max(0, tentative), periods*rateScale) + extra
+}
+
 // SocialSecurityEmployee computes the 6.2% Social Security tax withheld from one paycheck, on wages up
 // to the yearly wage base.
 //
@@ -427,9 +457,9 @@ func backupWithholding(payment int64) int64 {
 }
 
 // SelfEmploymentNetEarnings computes net earnings from self-employment: business profit less one-half
-// of the combined 15.3% rate (so 92.35% of profit), or zero if that is under $400.
+// of the combined 15.3% rate (so 92.35% of profit), or zero if that is under $400 before rounding.
 //
-// Law: IRC 1402(a)(12), 1402(b)(2)
+// Law: IRC 1402(a)(12), 1402(b)(2); 26 CFR 301.6313-1
 func SelfEmploymentNetEarnings(profit int64) (int64, error) {
 	if profit < 0 || profit > 1_000_000_000_000 {
 		return 0, &RangeError{"SelfEmploymentNetEarnings", "profit", profit, 0, 1_000_000_000_000}
@@ -438,9 +468,9 @@ func SelfEmploymentNetEarnings(profit int64) (int64, error) {
 }
 
 func selfEmploymentNetEarnings(profit int64) int64 {
-	net := halfUp(profit*(rateScale*2-(selfEmploymentSsRate+selfEmploymentMedicareRate)), rateScale*2)
-	if selfEmploymentFloor <= net {
-		return net
+	scaled := profit * (rateScale*2 - (selfEmploymentSsRate + selfEmploymentMedicareRate))
+	if selfEmploymentFloor*(rateScale*2) <= scaled {
+		return halfUp(scaled, rateScale*2)
 	}
 	return 0
 }
@@ -917,4 +947,51 @@ func lateDepositPenalty(deposit, daysLate int64) int64 {
 		}
 	}
 	return halfUp(deposit*rate, rateScale)
+}
+
+// SelfEmploymentTax computes Social Security (12.4%) and Medicare (2.9%) tax on 92.35% of an owner's
+// business profit, computed exactly and rounded once. The 0.9% Additional Medicare Tax is separate.
+//
+// Law: IRC 1401, 1402; 26 CFR 301.6313-1
+func SelfEmploymentTax(profit, ssWages int64) (int64, error) {
+	if profit < 0 || profit > 10_000_000_000 {
+		return 0, &RangeError{"SelfEmploymentTax", "profit", profit, 0, 10_000_000_000}
+	}
+	if ssWages < 0 || ssWages > 1_000_000_000_000 {
+		return 0, &RangeError{"SelfEmploymentTax", "ssWages", ssWages, 0, 1_000_000_000_000}
+	}
+	return selfEmploymentTax(profit, ssWages), nil
+}
+
+func selfEmploymentTax(profit, ssWages int64) int64 {
+	scaled := profit * (rateScale*2 - (selfEmploymentSsRate + selfEmploymentMedicareRate))
+	room := max(0, ssWageBase-ssWages) * (rateScale * 2)
+	if selfEmploymentFloor*(rateScale*2) <= scaled {
+		return halfUp(min(scaled, room)*selfEmploymentSsRate+scaled*selfEmploymentMedicareRate, rateScale*2*rateScale)
+	}
+	return 0
+}
+
+// OwnerTaxableIncome computes business and other income, less half the self-employment tax, the
+// standard deduction and the qualified business income deduction; never below zero.
+//
+// Law: IRC 63(b), (c); 164(f)
+func OwnerTaxableIncome(income, seTax, qbiDeduction, status int64) (int64, error) {
+	if income < 0 || income > 1_000_000_000_000 {
+		return 0, &RangeError{"OwnerTaxableIncome", "income", income, 0, 1_000_000_000_000}
+	}
+	if seTax < 0 || seTax > 1_000_000_000_000 {
+		return 0, &RangeError{"OwnerTaxableIncome", "seTax", seTax, 0, 1_000_000_000_000}
+	}
+	if qbiDeduction < 0 || qbiDeduction > 1_000_000_000_000 {
+		return 0, &RangeError{"OwnerTaxableIncome", "qbiDeduction", qbiDeduction, 0, 1_000_000_000_000}
+	}
+	if status < 0 || status > 3 {
+		return 0, &RangeError{"OwnerTaxableIncome", "status", status, 0, 3}
+	}
+	return ownerTaxableIncome(income, seTax, qbiDeduction, status), nil
+}
+
+func ownerTaxableIncome(income, seTax, qbiDeduction, status int64) int64 {
+	return max(0, income-halfUp(seTax, 2)-standardDeduction(status)-qbiDeduction)
 }

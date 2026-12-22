@@ -23,7 +23,7 @@ def accumRate : Param := ⟨"accumulatedEarningsRate", 20000, "rate", "20 percen
 def phcRate : Param := ⟨"personalHoldingRate", 20000, "rate", "20 percent", "IRC 541", usc "541",
   "a personal holding company tax equal to 20 percent of the undistributed personal holding company income"⟩
 
-def buyback : Flat := { fn := "StockRepurchaseExcise", title := "Stock buyback excise tax", jur := "federal", cat := "excise", records := ["fed-stock-buyback-excise"], cite := "IRC 4501(a), (c)(3)", doc := "the 1% excise tax on a listed corporation's net stock repurchases for the year.", input := amt "repurchased" "Value of stock repurchased less value issued in the year (no tax if repurchases total $1 million or less)", rate := buybackRate }
+def buyback : Flat := { fn := "StockRepurchaseExcise", title := "Stock buyback excise tax", jur := "federal", cat := "excise", records := ["fed-stock-buyback"], cite := "IRC 4501(a), (c)(3)", doc := "the 1% excise tax on a listed corporation's net stock repurchases for the year.", input := amt "repurchased" "Value of stock repurchased less value issued in the year (no tax if repurchases total $1 million or less)", rate := buybackRate }
 def accumulated : Flat := { fn := "AccumulatedEarningsTax", title := "Accumulated earnings tax", jur := "federal", cat := "income", records := ["fed-accumulated-earnings-tax"], cite := "IRC 531, 535", doc := "the 20% tax on a C corporation's income retained beyond the reasonable needs of the business.", input := amt "accumulated" "Accumulated taxable income (IRC 535)", rate := accumRate }
 def holding : Flat := { fn := "PersonalHoldingCompanyTax", title := "Personal holding company tax", jur := "federal", cat := "income", records := ["fed-personal-holding-company-tax"], cite := "IRC 541, 545", doc := "the 20% tax on undistributed income of a closely held corporation with mostly passive income.", input := amt "undistributed" "Undistributed personal holding company income (IRC 545)", rate := phcRate }
 
@@ -52,7 +52,7 @@ def nol : Rule :=
     inputs := [signed "income" "Taxable income before the loss deduction", amt "carryforward" "Unused losses from years beginning after 2017"]
     body := .min (v 1) (atRate (.max 0 (v 0)) nolPercent) }
 def interest : Rule :=
-  { fn := "BusinessInterestAllowed", title := "Business interest deduction allowed", jur := "federal", cat := "income", records := ["fed-163j-interest-limit"], cite := "IRC 163(j)(1)"
+  { fn := "BusinessInterestAllowed", title := "Business interest deduction allowed", jur := "federal", cat := "income", records := ["fed-business-interest-limit"], cite := "IRC 163(j)(1)"
     doc := "business interest that may be deducted this year: interest income plus 30% of adjusted taxable income plus floor plan interest, at most the interest paid. Small businesses under the gross receipts test are exempt from this limit."
     inputs := [amt "interestPaid" "Business interest expense, including amounts carried from earlier years", amt "interestIncome" "Business interest income",
       signed "adjustedIncome" "Adjusted taxable income (before interest, losses, depreciation and amortization)", amt "floorPlan" "Floor plan financing interest"]
@@ -181,18 +181,18 @@ def acaHours : Param := ⟨"acaHoursPerFte", 120, "count", "120", "IRC 4980H(c)(
 def headcount (name doc : String) (hi : Int := 5000000) : Input := ⟨name, "count", 0, hi, doc⟩
 
 def aleSize : Rule :=
-  { fn := "AcaAverageEmployees", title := "Average employees for the ACA size test", jur := "federal", cat := "payroll", unit := "count", records := ["fed-aca-4980h"], cite := "IRC 4980H(c)(2)(A), (E); 26 CFR 54.4980H-2(b)(1)"
+  { fn := "AcaAverageEmployees", title := "Average employees for the ACA size test", jur := "federal", cat := "payroll", unit := "count", records := ["fed-aca-ale-status"], cite := "IRC 4980H(c)(2)(A), (E); 26 CFR 54.4980H-2(b)(1)"
     doc := "the average number of full-time employees and full-time equivalents over last year, rounded down as the regulation says. At 50 or more the employer must offer health coverage or may owe a payment."
     inputs := [headcount "fullTimeMonths" "Full-time employees (30+ hours a week) added up over the 12 months of last year" 60000000,
       headcount "partTimeHours" "Hours worked by all other employees over the 12 months, counting at most 120 hours per person per month" 10000000000]
     body := (v 0 * acaHours + v 1) / (acaHours * 12) }
 def acaNoOffer : Rule :=
-  { fn := "AcaPaymentNoCoverage", title := "ACA payment for not offering coverage", jur := "federal", cat := "payroll", records := ["fed-aca-4980h"], cite := "IRC 4980H(a), (c)(1), (c)(2)(D); Rev. Proc. 2025-26"
+  { fn := "AcaPaymentNoCoverage", title := "ACA payment for not offering coverage", jur := "federal", cat := "payroll", records := ["fed-aca-4980h-a"], cite := "IRC 4980H(a), (c)(1), (c)(2)(D); Rev. Proc. 2025-26"
     doc := "the payment for one month in which a large employer did not offer coverage to at least 95% of full-time employees and at least one of them got a premium tax credit: one-twelfth of $3,340 for each full-time employee after the first 30."
     inputs := [headcount "fullTime" "Full-time employees in the month"]
     body := halfUp.app [.max 0 (v 0 - acaFree) * acaA, 12] }
 def acaOffer : Rule :=
-  { fn := "AcaPaymentInadequateCoverage", title := "ACA payment for unaffordable or inadequate coverage", jur := "federal", cat := "payroll", records := ["fed-aca-4980h"], cite := "IRC 4980H(b); Rev. Proc. 2025-26"
+  { fn := "AcaPaymentInadequateCoverage", title := "ACA payment for unaffordable or inadequate coverage", jur := "federal", cat := "payroll", records := ["fed-aca-4980h-b"], cite := "IRC 4980H(b); Rev. Proc. 2025-26"
     doc := "the payment for one month in which a large employer offered coverage but some full-time employees got a premium tax credit instead: one-twelfth of $5,010 for each of them, never more than the payment for offering no coverage at all."
     inputs := [headcount "fullTime" "Full-time employees in the month", headcount "credited" "Full-time employees who received a premium tax credit that month"]
     body := .min (halfUp.app [v 1 * acaB, 12]) (acaNoOffer.app [v 0]) }
@@ -326,6 +326,13 @@ theorem s179_correct (c b : Int) (hc : 0 ≤ c) :
     (c ≤ 256000000 → c ≤ b → max 0 (min (min c b) (max 0 (256000000 - max 0 (c - 409000000)))) = c) ∧
     (665000000 ≤ c → max 0 (min (min c b) (max 0 (256000000 - max 0 (c - 409000000)))) = 0)
   omega
+
+/-- **The business income threshold for each filing status, and the joint threshold is twice the single one.**
+Law: IRC 199A(e)(2); Rev. Proc. 2025-32, section 4.26.
+Says: status 0 (single) and 2 (head of household) use $201,750, 1 (joint) $403,500, 3 (married separately) $201,775.
+Why: the odd $25 for separate filers is easily lost by "halving the joint amount" ($201,750). -/
+theorem qbiThreshold_values : qbiThreshold.run [0] = 20175000 ∧ qbiThreshold.run [2] = 20175000 ∧ qbiThreshold.run [3] = 20177500 ∧
+    qbiThreshold.run [1] = 2 * qbiThreshold.run [0] := by decide +kernel
 
 /-- **Business income deduction, simple case: 20%, limited by 20% of other taxable income, at least $400 for an active business.**
 Law: IRC 199A(a), (b)(2)(A), (i).

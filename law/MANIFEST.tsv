@@ -691,3 +691,5 @@ REMOVED	miami-dade/pubs/dor-mpst.xlsx	235906	4e997035a736ca57fae8dc8fbb97d22276f
 OK	miami-dade/pubs/dor-mpst-newlevy.xlsx	27496	a2756b41dc8546ed477ef429162614891548e686bb36c819ee092ba6d8101148	2026-12-22T14:19:51Z	https://floridarevenue.com/taxes/Documents/newlevy.xlsx
 OK	florida/rules/12A-15.0035.doc	32256	3e33af0dcb4bba275c677b0300c90885fa7a3d2633e033d679190f09c6a49522	2026-12-22T14:23:11Z	https://flrules.org/gateway/readFile.asp?sid=0&tid=29220006&type=1&file=12A-15.0035.doc
 OK	federal/cfr/t26/part51.xml	53246	3346f4de766256c43654845b00441af6a0afb25cb73bd81ce21f8fba44f8f818	2026-12-22T14:25:42Z	https://www.ecfr.gov/api/versioner/v1/full/2026-12-18/title-26.xml?part=51
+BLOCKED	federal/pubs/ssa-05-10022.pdf	0	-	2026-12-22T14:34:50Z	https://www.ssa.gov/pubs/EN-05-10022.pdf
+BLOCKED	federal/pubs/ssa-05-10003.pdf	0	-	2026-12-22T14:34:51Z	https://www.ssa.gov/pubs/EN-05-10003.pdf

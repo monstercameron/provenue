@@ -35,8 +35,8 @@ def factor : Rule :=
 
 def apportionment : Rule :=
   { fn := "FloridaApportionmentFraction", title := "Florida apportionment fraction", jur := "florida", cat := "income", unit := "fraction"
-    records := ["fl-corporate-income-tax"], cite := "s. 220.15(1), Fla. Stat. (2026); Form F-1120 instructions, Schedule III-A"
-    doc := "the share of a multistate corporation's income taxed by Florida, to six decimals (1,000,000 is 100%): sales factor 50%, property 25%, payroll 25%, reweighted when a factor does not exist."
+    records := ["fl-corporate-apportionment"], cite := "s. 220.15(1), Fla. Stat. (2026); Form F-1120 instructions, Schedule III-A"
+    doc := "the share of a multistate corporation's income taxed by Florida, to six decimals (1,000,000 is 100%): sales factor 50%, property 25%, payroll 25%, reweighted when a factor does not exist. 100% when there are no sales, property or payroll anywhere."
     inputs := [amt "salesFl" "Sales in Florida", amt "salesAll" "Sales everywhere", amt "propertyFl" "Average property owned or rented (at 8 times rent) in Florida",
       amt "propertyAll" "Average property everywhere", amt "payrollFl" "Compensation paid in Florida", amt "payrollAll" "Compensation paid everywhere"]
     body :=
@@ -44,7 +44,7 @@ def apportionment : Rule :=
       .letE "property" (factor.app [v 2, v 3]) <|
       .letE "payroll" (factor.app [v 4, v 5]) <|
       .ifEq (v 1) 0
-        (.ifEq (v 3) 0 (v 8) (.ifEq (v 5) 0 (v 7) (halfUp.app [v 7, 2] + halfUp.app [v 8, 2])))
+        (.ifEq (v 3) 0 (.ifEq (v 5) 0 fractionOne (v 8)) (.ifEq (v 5) 0 (v 7) (halfUp.app [v 7, 2] + halfUp.app [v 8, 2])))
         (.ifEq (v 3) 0
           (.ifEq (v 5) 0 (v 6) (halfUp.app [v 6 * 2, 3] + halfUp.app [v 8, 3]))
           (.ifEq (v 5) 0 (halfUp.app [v 6 * 2, 3] + halfUp.app [v 7, 3])
@@ -104,21 +104,22 @@ theorem factor_whole (a : Int) (h : 0 < a) : factor.run [a, a] = 1000000 := by
 
 /-- The weights in the statute, on whole factors. -/
 def fractionSpec (s p q sAll pAll qAll : Int) : Int :=
-  if sAll = 0 then (if pAll = 0 then q else if qAll = 0 then p else (p + 1) / 2 + (q + 1) / 2)
+  if sAll = 0 then (if pAll = 0 then (if qAll = 0 then 1000000 else q) else if qAll = 0 then p else (p + 1) / 2 + (q + 1) / 2)
   else if pAll = 0 then (if qAll = 0 then s else (2 * s + 1) / 3 + (q + 1) / 3)
   else if qAll = 0 then (2 * s + 1) / 3 + (p + 1) / 3
   else (50 * s + 50) / 100 + (25 * p + 50) / 100 + (25 * q + 50) / 100
 
 /-- **The apportionment fraction uses the statutory weights, including the special cases.**
 Law: s. 220.15(1): sales 50 percent, property 25, payroll 25; paragraph (a): a single existing factor counts 100 percent; (b): without sales, property and payroll 50 percent each; (c): without
-property or payroll, the other counts 33 1/3 percent and sales 66 2/3 percent. F-1120 instructions: round each weighted factor to six decimals.
+property or payroll, the other counts 33 1/3 percent and sales 66 2/3 percent. Rule 12C-1.015(2): a taxpayer not doing business inside and outside Florida has "all of its adjusted federal income"
+taxed; so with no factor at all the fraction is 100%. F-1120 instructions: round each weighted factor to six decimals.
 Says: for all eight combinations of missing factors, the rule gives the sum of the weighted factors, each rounded half up.
 Why: the reweighting cases are rarely tested in practice because few taxpayers hit them; a proof covers them at no extra cost. The one-third weights are used exactly, not as 0.33. -/
 theorem apportionment_correct (a b c d e f : Int) :
     apportionment.run [a, b, c, d, e, f] = fractionSpec (factor.run [a, b]) (factor.run [c, d]) (factor.run [e, f]) b d f := by
   have h : apportionment.run [a, b, c, d, e, f] =
     (let s := factor.run [a, b]; let p := factor.run [c, d]; let q := factor.run [e, f]
-     if b = 0 then (if d = 0 then q else if f = 0 then p else (p + 2 / 2) / 2 + (q + 2 / 2) / 2)
+     if b = 0 then (if d = 0 then (if f = 0 then 1000000 else q) else if f = 0 then p else (p + 2 / 2) / 2 + (q + 2 / 2) / 2)
      else if d = 0 then (if f = 0 then s else (s * 2 + 3 / 2) / 3 + (q + 3 / 2) / 3)
      else if f = 0 then (s * 2 + 3 / 2) / 3 + (p + 3 / 2) / 3
      else (s * 50 + 100 / 2) / 100 + (p * 25 + 100 / 2) / 100 + (q * 25 + 100 / 2) / 100) := rfl
@@ -127,7 +128,7 @@ theorem apportionment_correct (a b c d e f : Int) :
 
 /-- **The fraction never exceeds 100%, and a business entirely in Florida gets exactly 100%.**
 Law: s. 220.15(1).
-Says: the fraction is between 0 and 1,000,000 millionths; if every existing factor is wholly in Florida (and at least one exists) it equals 1,000,000 despite the rounding of each part.
+Says: the fraction is between 0 and 1,000,000 millionths; if every existing factor is wholly in Florida it equals 1,000,000 despite the rounding of each part.
 Why: weights of 1/3 and 2/3 with rounding could in principle add up to 999,999 or 1,000,001. They do not. -/
 theorem apportionment_bounds (a b c d e f : Int) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hd : 0 ≤ d) (he : 0 ≤ e) (hf : 0 ≤ f) :
     0 ≤ apportionment.run [a, b, c, d, e, f] ∧ apportionment.run [a, b, c, d, e, f] ≤ 1000000 := by
@@ -135,7 +136,7 @@ theorem apportionment_bounds (a b c d e f : Int) (ha : 0 ≤ a) (hb : 0 ≤ b) (
   have h1 := factor_bounds a b ha hb; have h2 := factor_bounds c d hc hd; have h3 := factor_bounds e f he hf
   unfold fractionSpec; omega
 
-theorem apportionment_all_florida (b d f : Int) (hb : 0 ≤ b) (hd : 0 ≤ d) (hf : 0 ≤ f) (h : 0 < b + d + f) :
+theorem apportionment_all_florida (b d f : Int) (hb : 0 ≤ b) (hd : 0 ≤ d) (hf : 0 ≤ f) :
     apportionment.run [b, b, d, d, f, f] = 1000000 := by
   rw [apportionment_correct]
   have h1 : b ≠ 0 → factor.run [b, b] = 1000000 := fun hn => factor_whole b (by omega)
@@ -165,6 +166,16 @@ theorem corporateTax_exemption (i : Int) :
     (i ≤ 5000000 → corporateTax.run [i, 1000000] = 0) ∧
     (5000000 ≤ i → Nearest (corporateTax.run [i, 1000000]) ((i - 5000000) * 5500) 100000) := by
   rw [corporateTax_eval]; unfold Nearest; omega
+
+/-- **Rounding the apportioned income first moves the tax by less than three hundredths of a cent.**
+Law: silent on intermediate rounding. Form F-1120 has a line for apportioned income, which is where this rule rounds.
+Says: compared with the exact fraction 5.5% x max(0, income x fraction - $50,000), the result is off by at most 0.5275 cent, of which 0.5 is the final rounding.
+Why: a program that rounds only once (as both control teams did) can differ by a cent. This bounds the difference and shows neither is drifting.
+Limits: a case where the two differ exists only when the exact tax is within 0.0275 cent of a half cent. -/
+theorem corporateTax_near_exact (i a : Int) :
+    -(52750000000) ≤ 100000000000 * corporateTax.run [i, a] - max 0 (max 0 i * a - 5000000 * 1000000) * 5500 ∧
+    100000000000 * corporateTax.run [i, a] - max 0 (max 0 i * a - 5000000 * 1000000) * 5500 ≤ 52750000000 := by
+  rw [corporateTax_eval]; omega
 
 def corporateRules : List Rule := [factor, apportionment, corporateTax]
 def corporateParams : List Param := [fractionOne, citRate, citExemption, salesWeight, propertyWeight, payrollWeight]

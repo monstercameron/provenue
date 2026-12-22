@@ -8,7 +8,7 @@ var Rules = []Rule{
 		Name: "FederalIncomeTaxWithheld", Title: "Federal income tax withheld from a paycheck", Jurisdiction: "federal", Category: "payroll",
 		Unit: "cents", Doc: "federal income tax to withhold from one paycheck by the percentage method for automated payroll, for a 2020 or later Form W-4. The worksheet is evaluated exactly and rounded once, to the nearest cent.",
 		Law:     "IRC 3402(a); IRS Pub. 15-T (2026), Worksheet 1A",
-		Records: []string{"fed-income-tax-withholding"},
+		Records: []string{"fed-income-tax-withholding-automated"},
 		Inputs: []Input{
 			{Name: "wages", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "Taxable wages this pay period (line 1a)"},
 			{Name: "periods", Unit: "count", Min: 1, Max: 366, Doc: "Pay periods per year (line 1b): 52 weekly, 26 biweekly, 24 semimonthly, 12 monthly"},
@@ -27,7 +27,7 @@ var Rules = []Rule{
 		Name: "FederalIncomeTaxWithheldWholeDollars", Title: "Federal income tax withheld, whole-dollar option", Jurisdiction: "federal", Category: "payroll",
 		Unit: "cents", Doc: "federal income tax to withhold from one paycheck, rounded to the nearest whole dollar as Pub. 15-T permits when an employer does so consistently.",
 		Law:     "IRC 3402(a); IRS Pub. 15-T (2026), Introduction (Rounding) and Worksheet 1A",
-		Records: []string{"fed-income-tax-withholding"},
+		Records: []string{"fed-income-tax-withholding-automated"},
 		Inputs: []Input{
 			{Name: "wages", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "Taxable wages this pay period (line 1a)"},
 			{Name: "periods", Unit: "count", Min: 1, Max: 366, Doc: "Pay periods per year (line 1b): 52 weekly, 26 biweekly, 24 semimonthly, 12 monthly"},
@@ -43,10 +43,24 @@ var Rules = []Rule{
 		},
 	},
 	{
+		Name: "FederalIncomeTaxWithheldOldForm", Title: "Federal income tax withheld, 2019 or earlier Form W-4", Jurisdiction: "federal", Category: "payroll",
+		Unit: "cents", Doc: "federal income tax to withhold from one paycheck for an employee whose Form W-4 is from 2019 or earlier and still counts allowances. Evaluated exactly and rounded once, to the nearest cent.",
+		Law:     "IRC 3402(a); IRS Pub. 15-T (2026), Worksheet 1A, lines 1j to 1l",
+		Records: []string{"fed-income-tax-withholding-automated"},
+		Inputs: []Input{
+			{Name: "wages", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "Taxable wages this pay period (line 1a)"},
+			{Name: "periods", Unit: "count", Min: 1, Max: 366, Doc: "Pay periods per year (line 1b): 52 weekly, 26 biweekly, 24 semimonthly, 12 monthly"},
+			{Name: "married", Unit: "choice:Single or married withholding at the single rate,Married", Min: 0, Max: 1, Doc: "Marital status, Form W-4 line 3"},
+			{Name: "allowances", Unit: "count", Min: 0, Max: 100, Doc: "Allowances claimed, Form W-4 line 5"},
+			{Name: "extra", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "Extra withholding each pay period, Form W-4 line 6"},
+		},
+		call: func(a []int64) (int64, error) { return FederalIncomeTaxWithheldOldForm(a[0], a[1], a[2], a[3], a[4]) },
+	},
+	{
 		Name: "SocialSecurityEmployee", Title: "Social Security, employee share", Jurisdiction: "federal", Category: "payroll",
 		Unit: "cents", Doc: "the 6.2% Social Security tax withheld from one paycheck, on wages up to the yearly wage base.",
 		Law:     "IRC 3101(a), 3121(a)(1); 26 CFR 31.3102-1(d)",
-		Records: []string{"fed-fica-social-security"},
+		Records: []string{"fed-social-security-employee", "fed-social-security-employer"},
 		Inputs: []Input{
 			{Name: "wages", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "Social Security wages in this paycheck"},
 			{Name: "ytdWages", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Social Security wages already paid to this employee this year by this employer"},
@@ -57,7 +71,7 @@ var Rules = []Rule{
 		Name: "SocialSecurityEmployer", Title: "Social Security, employer share", Jurisdiction: "federal", Category: "payroll",
 		Unit: "cents", Doc: "the employer's own 6.2% Social Security tax on one paycheck, on wages up to the yearly wage base.",
 		Law:     "IRC 3111(a), 3121(a)(1)",
-		Records: []string{"fed-fica-social-security"},
+		Records: []string{"fed-social-security-employee", "fed-social-security-employer"},
 		Inputs: []Input{
 			{Name: "wages", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "Social Security wages in this paycheck"},
 			{Name: "ytdWages", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Social Security wages already paid to this employee this year by this employer"},
@@ -68,7 +82,7 @@ var Rules = []Rule{
 		Name: "MedicareEmployee", Title: "Medicare, employee share", Jurisdiction: "federal", Category: "payroll",
 		Unit: "cents", Doc: "the 1.45% Medicare tax withheld from one paycheck. There is no wage limit.",
 		Law:     "IRC 3101(b)(1); 26 CFR 31.3102-1(d)",
-		Records: []string{"fed-fica-medicare"},
+		Records: []string{"fed-medicare-employee", "fed-medicare-employer"},
 		Inputs: []Input{
 			{Name: "wages", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "Medicare wages in this paycheck"},
 		},
@@ -78,7 +92,7 @@ var Rules = []Rule{
 		Name: "MedicareEmployer", Title: "Medicare, employer share", Jurisdiction: "federal", Category: "payroll",
 		Unit: "cents", Doc: "the employer's own 1.45% Medicare tax on one paycheck. There is no wage limit.",
 		Law:     "IRC 3111(b)",
-		Records: []string{"fed-fica-medicare"},
+		Records: []string{"fed-medicare-employee", "fed-medicare-employer"},
 		Inputs: []Input{
 			{Name: "wages", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "Medicare wages in this paycheck"},
 		},
@@ -111,7 +125,7 @@ var Rules = []Rule{
 		Name: "SupplementalWageWithheld", Title: "Flat-rate withholding on supplemental wages", Jurisdiction: "federal", Category: "payroll",
 		Unit: "cents", Doc: "federal income tax withheld from a bonus or other supplemental payment under the flat-rate method: 22%, and 37% on the part above $1 million for the year.",
 		Law:     "26 CFR 31.3402(g)-1(a); IRS Pub. 15 (2026), sec. 7",
-		Records: []string{"fed-supplemental-wage-withholding"},
+		Records: []string{"fed-withholding-supplemental-wages"},
 		Inputs: []Input{
 			{Name: "payment", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "This supplemental payment"},
 			{Name: "ytdSupplemental", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Supplemental wages already paid to this employee this year"},
@@ -130,8 +144,8 @@ var Rules = []Rule{
 	},
 	{
 		Name: "SelfEmploymentNetEarnings", Title: "Net earnings from self-employment", Jurisdiction: "federal", Category: "income",
-		Unit: "cents", Doc: "net earnings from self-employment: business profit less one-half of the combined 15.3% rate (so 92.35% of profit), or zero if that is under $400.",
-		Law:     "IRC 1402(a)(12), 1402(b)(2)",
+		Unit: "cents", Doc: "net earnings from self-employment: business profit less one-half of the combined 15.3% rate (so 92.35% of profit), or zero if that is under $400 before rounding.",
+		Law:     "IRC 1402(a)(12), 1402(b)(2); 26 CFR 301.6313-1",
 		Records: []string{"fed-self-employment-tax"},
 		Inputs: []Input{
 			{Name: "profit", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Net profit from the trade or business"},
@@ -173,7 +187,7 @@ var Rules = []Rule{
 		Name: "StockRepurchaseExcise", Title: "Stock buyback excise tax", Jurisdiction: "federal", Category: "excise",
 		Unit: "cents", Doc: "the 1% excise tax on a listed corporation's net stock repurchases for the year.",
 		Law:     "IRC 4501(a), (c)(3)",
-		Records: []string{"fed-stock-buyback-excise"},
+		Records: []string{"fed-stock-buyback"},
 		Inputs: []Input{
 			{Name: "repurchased", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Value of stock repurchased less value issued in the year (no tax if repurchases total $1 million or less)"},
 		},
@@ -214,7 +228,7 @@ var Rules = []Rule{
 		Name: "BusinessInterestAllowed", Title: "Business interest deduction allowed", Jurisdiction: "federal", Category: "income",
 		Unit: "cents", Doc: "business interest that may be deducted this year: interest income plus 30% of adjusted taxable income plus floor plan interest, at most the interest paid. Small businesses under the gross receipts test are exempt from this limit.",
 		Law:     "IRC 163(j)(1)",
-		Records: []string{"fed-163j-interest-limit"},
+		Records: []string{"fed-business-interest-limit"},
 		Inputs: []Input{
 			{Name: "interestPaid", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Business interest expense, including amounts carried from earlier years"},
 			{Name: "interestIncome", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Business interest income"},
@@ -292,7 +306,7 @@ var Rules = []Rule{
 		Name: "AcaAverageEmployees", Title: "Average employees for the ACA size test", Jurisdiction: "federal", Category: "payroll",
 		Unit: "count", Doc: "the average number of full-time employees and full-time equivalents over last year, rounded down as the regulation says. At 50 or more the employer must offer health coverage or may owe a payment.",
 		Law:     "IRC 4980H(c)(2)(A), (E); 26 CFR 54.4980H-2(b)(1)",
-		Records: []string{"fed-aca-4980h"},
+		Records: []string{"fed-aca-ale-status"},
 		Inputs: []Input{
 			{Name: "fullTimeMonths", Unit: "count", Min: 0, Max: 60_000_000, Doc: "Full-time employees (30+ hours a week) added up over the 12 months of last year"},
 			{Name: "partTimeHours", Unit: "count", Min: 0, Max: 10_000_000_000, Doc: "Hours worked by all other employees over the 12 months, counting at most 120 hours per person per month"},
@@ -303,7 +317,7 @@ var Rules = []Rule{
 		Name: "AcaPaymentNoCoverage", Title: "ACA payment for not offering coverage", Jurisdiction: "federal", Category: "payroll",
 		Unit: "cents", Doc: "the payment for one month in which a large employer did not offer coverage to at least 95% of full-time employees and at least one of them got a premium tax credit: one-twelfth of $3,340 for each full-time employee after the first 30.",
 		Law:     "IRC 4980H(a), (c)(1), (c)(2)(D); Rev. Proc. 2025-26",
-		Records: []string{"fed-aca-4980h"},
+		Records: []string{"fed-aca-4980h-a"},
 		Inputs: []Input{
 			{Name: "fullTime", Unit: "count", Min: 0, Max: 5_000_000, Doc: "Full-time employees in the month"},
 		},
@@ -313,7 +327,7 @@ var Rules = []Rule{
 		Name: "AcaPaymentInadequateCoverage", Title: "ACA payment for unaffordable or inadequate coverage", Jurisdiction: "federal", Category: "payroll",
 		Unit: "cents", Doc: "the payment for one month in which a large employer offered coverage but some full-time employees got a premium tax credit instead: one-twelfth of $5,010 for each of them, never more than the payment for offering no coverage at all.",
 		Law:     "IRC 4980H(b); Rev. Proc. 2025-26",
-		Records: []string{"fed-aca-4980h"},
+		Records: []string{"fed-aca-4980h-b"},
 		Inputs: []Input{
 			{Name: "fullTime", Unit: "count", Min: 0, Max: 5_000_000, Doc: "Full-time employees in the month"},
 			{Name: "credited", Unit: "count", Min: 0, Max: 5_000_000, Doc: "Full-time employees who received a premium tax credit that month"},
@@ -335,7 +349,7 @@ var Rules = []Rule{
 		Name: "FloridaSalesTax", Title: "Florida sales tax with county surtax", Jurisdiction: "florida", Category: "sales",
 		Unit: "cents", Doc: "sales tax to collect on one sale: 6% state tax on the whole price plus the county surtax, which on a single item of tangible property applies only to the first $5,000. Rounded once by the statutory algorithm.",
 		Law:     "ss. 212.05(1)(a), 212.054(2)(b)1., 212.12(10), Fla. Stat. (2026)",
-		Records: []string{"fl-sales-use-tax", "fl-discretionary-surtax"},
+		Records: []string{"fl-sales-tax-general", "fl-discretionary-surtax", "mdc-discretionary-sales-surtax"},
 		Inputs: []Input{
 			{Name: "price", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Taxable sales price of the item, service or rental"},
 			{Name: "surtaxRate", Unit: "rate", Min: 0, Max: 2_500, Doc: "County surtax rate per 100,000 (Miami-Dade in 2026: 1000, which is 1%)"},
@@ -347,7 +361,7 @@ var Rules = []Rule{
 		Name: "FloridaSalesTaxStatePart", Title: "State part of the sales tax", Jurisdiction: "florida", Category: "sales",
 		Unit: "cents", Doc: "the state's 6% part of the tax on one sale, rounded by the statutory algorithm.",
 		Law:     "ss. 212.05(1)(a), 212.054(2)(b)1., 212.12(10), Fla. Stat. (2026)",
-		Records: []string{"fl-sales-use-tax", "fl-discretionary-surtax"},
+		Records: []string{"fl-sales-tax-general", "fl-discretionary-surtax", "mdc-discretionary-sales-surtax"},
 		Inputs: []Input{
 			{Name: "price", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Taxable sales price of the item, service or rental"},
 		},
@@ -357,7 +371,7 @@ var Rules = []Rule{
 		Name: "FloridaSalesTaxCountyPart", Title: "County part of the sales tax", Jurisdiction: "florida", Category: "sales",
 		Unit: "cents", Doc: "the county surtax part of the tax on one sale: tax collected less the state's part.",
 		Law:     "ss. 212.05(1)(a), 212.054(2)(b)1., 212.12(10), Fla. Stat. (2026)",
-		Records: []string{"fl-sales-use-tax", "fl-discretionary-surtax"},
+		Records: []string{"fl-sales-tax-general", "fl-discretionary-surtax", "mdc-discretionary-sales-surtax"},
 		Inputs: []Input{
 			{Name: "price", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Taxable sales price of the item, service or rental"},
 			{Name: "surtaxRate", Unit: "rate", Min: 0, Max: 2_500, Doc: "County surtax rate per 100,000 (Miami-Dade in 2026: 1000, which is 1%)"},
@@ -377,9 +391,9 @@ var Rules = []Rule{
 	},
 	{
 		Name: "FloridaApportionmentFraction", Title: "Florida apportionment fraction", Jurisdiction: "florida", Category: "income",
-		Unit: "fraction", Doc: "the share of a multistate corporation's income taxed by Florida, to six decimals (1,000,000 is 100%): sales factor 50%, property 25%, payroll 25%, reweighted when a factor does not exist.",
+		Unit: "fraction", Doc: "the share of a multistate corporation's income taxed by Florida, to six decimals (1,000,000 is 100%): sales factor 50%, property 25%, payroll 25%, reweighted when a factor does not exist. 100% when there are no sales, property or payroll anywhere.",
 		Law:     "s. 220.15(1), Fla. Stat. (2026); Form F-1120 instructions, Schedule III-A",
-		Records: []string{"fl-corporate-income-tax"},
+		Records: []string{"fl-corporate-apportionment"},
 		Inputs: []Input{
 			{Name: "salesFl", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Sales in Florida"},
 			{Name: "salesAll", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Sales everywhere"},
@@ -430,7 +444,7 @@ var Rules = []Rule{
 		Name: "FloridaDeedTax", Title: "Documentary stamp tax on a deed (outside Miami-Dade)", Jurisdiction: "florida", Category: "transfer",
 		Unit: "cents", Doc: "documentary stamp tax on a deed in any county except Miami-Dade: 70 cents for each $100 of consideration or fraction of it.",
 		Law:     "s. 201.02(1)(a), Fla. Stat. (2026)",
-		Records: []string{"fl-documentary-stamp-deeds"},
+		Records: []string{"fl-doc-stamp-deeds"},
 		Inputs: []Input{
 			{Name: "consideration", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Price paid, including any mortgage on the property"},
 		},
@@ -440,7 +454,7 @@ var Rules = []Rule{
 		Name: "FloridaMortgageStampTax", Title: "Documentary stamp tax on a recorded mortgage", Jurisdiction: "florida", Category: "transfer",
 		Unit: "cents", Doc: "documentary stamp tax on a mortgage or other recorded lien: 35 cents for each $100 of debt or fraction of it, with no maximum.",
 		Law:     "s. 201.08(1)(b), Fla. Stat. (2026)",
-		Records: []string{"fl-documentary-stamp-notes"},
+		Records: []string{"fl-doc-stamp-mortgages"},
 		Inputs: []Input{
 			{Name: "debt", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Amount secured"},
 		},
@@ -450,7 +464,7 @@ var Rules = []Rule{
 		Name: "FloridaNoteStampTax", Title: "Documentary stamp tax on an unsecured note", Jurisdiction: "florida", Category: "transfer",
 		Unit: "cents", Doc: "documentary stamp tax on a promissory note not secured by Florida real estate: 35 cents for each $100 or fraction, at most $2,450.",
 		Law:     "s. 201.08(1)(a), Fla. Stat. (2026)",
-		Records: []string{"fl-documentary-stamp-notes"},
+		Records: []string{"fl-doc-stamp-notes"},
 		Inputs: []Input{
 			{Name: "debt", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Face amount of the note"},
 		},
@@ -465,5 +479,102 @@ var Rules = []Rule{
 			{Name: "debt", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Amount secured by Florida real property"},
 		},
 		call: func(a []int64) (int64, error) { return FloridaIntangibleTax(a[0]) },
+	},
+	{
+		Name: "PaycheckTaxesWithheld", Title: "All taxes withheld from a paycheck", Jurisdiction: "combined", Category: "payroll",
+		Unit: "cents", Doc: "federal income tax, Social Security, Medicare and Additional Medicare Tax withheld from one paycheck. Florida and Miami-Dade have no wage tax on employees.",
+		Law:     "IRC 3101, 3102, 3402(a)",
+		Records: []string{"fed-income-tax-withholding-automated", "fed-social-security-employee", "fed-medicare-employee", "fed-additional-medicare-withholding"},
+		Inputs: []Input{
+			{Name: "wages", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "Taxable wages this pay period (line 1a)"},
+			{Name: "periods", Unit: "count", Min: 1, Max: 366, Doc: "Pay periods per year (line 1b): 52 weekly, 26 biweekly, 24 semimonthly, 12 monthly"},
+			{Name: "status", Unit: "choice:Single or married filing separately,Married filing jointly,Head of household", Min: 0, Max: 2, Doc: "Filing status, Form W-4 Step 1(c)"},
+			{Name: "box", Unit: "flag", Min: 0, Max: 1, Doc: "1 if the box in Form W-4 Step 2 is checked"},
+			{Name: "otherIncome", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "Form W-4 Step 4(a), other income, per year"},
+			{Name: "deductions", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "Form W-4 Step 4(b), deductions, per year"},
+			{Name: "credits", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "Form W-4 Step 3, dependents and credits, per year"},
+			{Name: "extra", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "Form W-4 Step 4(c), extra withholding each pay period"},
+			{Name: "ytdWages", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Wages already paid to this employee this year by this employer"},
+		},
+		call: func(a []int64) (int64, error) {
+			return PaycheckTaxesWithheld(a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7], a[8])
+		},
+	},
+	{
+		Name: "NetPay", Title: "Take-home pay", Jurisdiction: "combined", Category: "payroll",
+		Unit: "cents", Doc: "wages less all taxes withheld, never below zero. Deductions agreed with the employee (insurance, retirement) are not included.",
+		Law:     "IRC 3101, 3102, 3402(a)",
+		Records: []string{"fed-income-tax-withholding-automated", "fed-social-security-employee", "fed-medicare-employee", "fed-additional-medicare-withholding"},
+		Inputs: []Input{
+			{Name: "wages", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "Taxable wages this pay period (line 1a)"},
+			{Name: "periods", Unit: "count", Min: 1, Max: 366, Doc: "Pay periods per year (line 1b): 52 weekly, 26 biweekly, 24 semimonthly, 12 monthly"},
+			{Name: "status", Unit: "choice:Single or married filing separately,Married filing jointly,Head of household", Min: 0, Max: 2, Doc: "Filing status, Form W-4 Step 1(c)"},
+			{Name: "box", Unit: "flag", Min: 0, Max: 1, Doc: "1 if the box in Form W-4 Step 2 is checked"},
+			{Name: "otherIncome", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "Form W-4 Step 4(a), other income, per year"},
+			{Name: "deductions", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "Form W-4 Step 4(b), deductions, per year"},
+			{Name: "credits", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "Form W-4 Step 3, dependents and credits, per year"},
+			{Name: "extra", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "Form W-4 Step 4(c), extra withholding each pay period"},
+			{Name: "ytdWages", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Wages already paid to this employee this year by this employer"},
+		},
+		call: func(a []int64) (int64, error) { return NetPay(a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7], a[8]) },
+	},
+	{
+		Name: "EmployerPayrollTaxes", Title: "Employer's own payroll taxes on a paycheck", Jurisdiction: "combined", Category: "payroll",
+		Unit: "cents", Doc: "Social Security, Medicare, federal unemployment (FUTA) and Florida reemployment tax the employer pays on top of the wages of one paycheck.",
+		Law:     "IRC 3111, 3301; s. 443.131, Fla. Stat. (2026)",
+		Records: []string{"fed-social-security-employer", "fed-medicare-employer", "fed-futa", "fl-reemployment-tax"},
+		Inputs: []Input{
+			{Name: "wages", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "Taxable wages in this paycheck"},
+			{Name: "ytdWages", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Wages already paid to this employee this year by this employer"},
+			{Name: "futaCreditReduction", Unit: "rate", Min: 0, Max: 5_400, Doc: "FUTA credit reduction per 100,000; zero for Florida in 2026"},
+			{Name: "reemploymentRate", Unit: "rate", Min: 0, Max: 5_400, Doc: "Florida reemployment tax rate per 100,000: 2700 for a new employer"},
+		},
+		call: func(a []int64) (int64, error) { return EmployerPayrollTaxes(a[0], a[1], a[2], a[3]) },
+	},
+	{
+		Name: "FederalCorporateTaxAfterFlorida", Title: "Federal corporate tax after deducting Florida tax", Jurisdiction: "combined", Category: "income",
+		Unit: "cents", Doc: "the 21% federal corporate income tax on income left after deducting the Florida corporate income tax.",
+		Law:     "IRC 11(b), 164(a)(3); s. 220.13(1)(a)1., Fla. Stat. (2026)",
+		Records: []string{"fed-corporate-income-tax", "fl-corporate-income-tax"},
+		Inputs: []Input{
+			{Name: "income", Unit: "cents", Min: -1_000_000_000_000, Max: 1_000_000_000_000, Doc: "Adjusted federal income: federal taxable income with Florida additions (including Florida tax deducted) and subtractions"},
+			{Name: "fraction", Unit: "fraction", Min: 0, Max: 1_000_000, Doc: "Apportionment fraction to six decimals; 1,000,000 for a corporation doing business only in Florida"},
+		},
+		call: func(a []int64) (int64, error) { return FederalCorporateTaxAfterFlorida(a[0], a[1]) },
+	},
+	{
+		Name: "CorporateIncomeTaxesCombined", Title: "Federal and Florida corporate income taxes together", Jurisdiction: "combined", Category: "income",
+		Unit: "cents", Doc: "Florida corporate income tax plus the federal tax on what remains after it.",
+		Law:     "IRC 11(b), 164(a)(3); s. 220.13(1)(a)1., Fla. Stat. (2026)",
+		Records: []string{"fed-corporate-income-tax", "fl-corporate-income-tax"},
+		Inputs: []Input{
+			{Name: "income", Unit: "cents", Min: -1_000_000_000_000, Max: 1_000_000_000_000, Doc: "Adjusted federal income: federal taxable income with Florida additions (including Florida tax deducted) and subtractions"},
+			{Name: "fraction", Unit: "fraction", Min: 0, Max: 1_000_000, Doc: "Apportionment fraction to six decimals; 1,000,000 for a corporation doing business only in Florida"},
+		},
+		call: func(a []int64) (int64, error) { return CorporateIncomeTaxesCombined(a[0], a[1]) },
+	},
+	{
+		Name: "SelfEmploymentTax", Title: "Self-employment tax", Jurisdiction: "federal", Category: "income",
+		Unit: "cents", Doc: "Social Security (12.4%) and Medicare (2.9%) tax on 92.35% of an owner's business profit, computed exactly and rounded once. The 0.9% Additional Medicare Tax is separate.",
+		Law:     "IRC 1401, 1402; 26 CFR 301.6313-1",
+		Records: []string{"fed-self-employment-tax"},
+		Inputs: []Input{
+			{Name: "profit", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "Net profit from the business"},
+			{Name: "ssWages", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Wages on which Social Security tax was already paid this year"},
+		},
+		call: func(a []int64) (int64, error) { return SelfEmploymentTax(a[0], a[1]) },
+	},
+	{
+		Name: "OwnerTaxableIncome", Title: "Owner's taxable income", Jurisdiction: "federal", Category: "income",
+		Unit: "cents", Doc: "business and other income, less half the self-employment tax, the standard deduction and the qualified business income deduction; never below zero.",
+		Law:     "IRC 63(b), (c); 164(f)",
+		Records: []string{"fed-individual-income-tax", "fed-self-employment-tax"},
+		Inputs: []Input{
+			{Name: "income", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Business profit and other ordinary income"},
+			{Name: "seTax", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Self-employment tax of the year (half of it is deducted)"},
+			{Name: "qbiDeduction", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Qualified business income deduction, or zero"},
+			{Name: "status", Unit: "choice:Single,Married filing jointly,Head of household,Married filing separately", Min: 0, Max: 3, Doc: "Filing status"},
+		},
+		call: func(a []int64) (int64, error) { return OwnerTaxableIncome(a[0], a[1], a[2], a[3]) },
 	},
 }

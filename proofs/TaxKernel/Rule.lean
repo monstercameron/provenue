@@ -35,7 +35,7 @@ structure Rule where
   /-- Go function name. -/
   fn : String
   title : String
-  /-- federal | florida | miami-dade | shared -/
+  /-- federal | florida | miami-dade | combined | shared -/
   jur : String
   /-- payroll | income | sales | property | excise | transfer | penalty | helper -/
   cat : String

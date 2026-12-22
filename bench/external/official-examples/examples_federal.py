@@ -117,7 +117,7 @@ def add(case):
     case("cfr54-4980h-w2", H, 2015, R54, "54.4980H-5(e)(2)(v), Example 3", "($9,375 or $15,000 × 5/8)", "adjusted_w2_wages", "9375.00", dict(w2_wages_usd="15000.00", months_offered=5, months_employed=8))
     case("cfr54-4980h-rop", H, 2016, R54, "54.4980H-5(e)(2)(v), Example 4", "130 hours of service multiplied by $7.25 per hour ($942.50 per calendar month)", "rate_of_pay_assumed_monthly_income", "942.50", dict(hourly_rate_usd="7.25"))
     # --- individual income tax: 2026 rate tables at each bracket edge ---
-    tables(case)
+    tables(case); ssa(case)
     # --- section 199A ---
     q9 = lambda qbi, ti, cg="0.00", **k: dict(businesses=[dict(qbi_usd=x[0], w2_wages_usd=x[1], ubia_usd=x[2]) for x in qbi], taxable_income_before_deduction_usd=ti, net_capital_gain_usd=cg, **k)
     Z = "0.00"; one = [("100000.00", "0.00", "0.00")]; T = dict(threshold_usd="157500.00", phase_in_range_usd="50000.00", filing_status="single"); J = dict(threshold_usd="315000.00", phase_in_range_usd="100000.00", filing_status="married_jointly")
@@ -172,6 +172,11 @@ def add(case):
     case("p15b-26-gtl-cost", O, 2026, P15B, "group-term life insurance", "The yearly cost of $150,000 of coverage is $270 ($0.15 x 150 x 12)", "yearly_cost_of_excess_group_term_life", "270.00", dict(coverage_usd="200000.00", employee_age=45))
     case("p15b-26-gtl-wages", O, 2026, P15B, "group-term life insurance", "Tom's employer must include $170 in Tom's wages", "group_term_life_included_in_wages", "170.00", dict(coverage_usd="200000.00", employee_age=45, employee_pays_per_year_usd="100.00"))
     case("p15b-26-dependent-care", O, 2026, P15B, "dependent care assistance", "Boxes 1, 3, and 5 should include $200", "dependent_care_included_in_wages", "200.00", dict(fsa_usd="7000.00", on_site_care_fmv_usd="700.00"))
+def ssa(case):
+    """The Social Security Administration's own computation of the 2026 wage base (Federal Register)."""
+    D = ("Social Security Administration, 2026 determinations, Federal Register document 2025-19763", "federal/pubs/fr-2025-19763-ssa-2026.pdf"); i = dict(base_1994_usd="60600.00", average_wage_index_2024_usd="69846.57", average_wage_index_1992_usd="22935.42", current_base_usd="176100.00")
+    case("ssa-2026-base-unrounded", "fica", 2026, D, "OASDI Contribution and Benefit Base Amount", "to that for 1992 ($22,935.42) produces $184,548.71", "wage_base_before_rounding", "184548.71", i, "0.01", "Printed to the cent.")
+    case("ssa-2026-base", "fica", 2026, D, "OASDI Contribution and Benefit Base Amount", "We round this amount to $184,500", "social_security_wage_base", "184500.00", dict(i, round_to_multiple_of_usd="300.00"))
 def tables(case):
     """Tax at the lower edge of each 2026 bracket, read from the rate tables of Rev. Proc. 2025-32."""
     t = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../law", RP[1])).read()

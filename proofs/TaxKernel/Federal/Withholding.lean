@@ -144,7 +144,7 @@ def whInputs : List Input :=
 /-- Worksheet 1A complete, for a 2020-or-later Form W-4. -/
 def federalWithholding : Rule :=
   { fn := "FederalIncomeTaxWithheld", title := "Federal income tax withheld from a paycheck", jur := "federal", cat := "payroll"
-    records := ["fed-income-tax-withholding"], cite := "IRC 3402(a); IRS Pub. 15-T (2026), Worksheet 1A"
+    records := ["fed-income-tax-withholding-automated"], cite := "IRC 3402(a); IRS Pub. 15-T (2026), Worksheet 1A"
     doc := "federal income tax to withhold from one paycheck by the percentage method for automated payroll, for a 2020 or later Form W-4. The worksheet is evaluated exactly and rounded once, to the nearest cent."
     inputs := whInputs
     body :=
@@ -466,7 +466,7 @@ theorem withholding_bounds (w p st bx d c : Int) (hw : 0 ≤ w) (hp : 1 ≤ p) (
 /-- The same worksheet with the result rounded to whole dollars, which the publication allows if done consistently. -/
 def federalWithholdingDollars : Rule :=
   { fn := "FederalIncomeTaxWithheldWholeDollars", title := "Federal income tax withheld, whole-dollar option", jur := "federal", cat := "payroll"
-    records := ["fed-income-tax-withholding"], cite := "IRC 3402(a); IRS Pub. 15-T (2026), Introduction (Rounding) and Worksheet 1A"
+    records := ["fed-income-tax-withholding-automated"], cite := "IRC 3402(a); IRS Pub. 15-T (2026), Introduction (Rounding) and Worksheet 1A"
     doc := "federal income tax to withhold from one paycheck, rounded to the nearest whole dollar as Pub. 15-T permits when an employer does so consistently."
     inputs := whInputs
     body :=
@@ -487,12 +487,53 @@ theorem withholdingDollars_correct (w p st bx o d c e : Int) (hp : 1 ≤ p) :
   show halfUp.run [dueSpec w p st bx o d c, p * 100000 * 100] * 100 + e = _
   rw [Int.mul_comm]
 
+def allowanceValue : Param := ⟨"withholdingAllowance", 430000, "cents", "$4,300", "IRS Pub. 15-T (2026), Worksheet 1A, line 1k", p15t,
+  "Multiply line 1j by $4,300"⟩
+
+/-- Worksheet 1A for a 2019-or-earlier Form W-4: allowances instead of the line 1g amount, always the standard schedule. -/
+def federalWithholdingOldForm : Rule :=
+  { fn := "FederalIncomeTaxWithheldOldForm", title := "Federal income tax withheld, 2019 or earlier Form W-4", jur := "federal", cat := "payroll"
+    records := ["fed-income-tax-withholding-automated"], cite := "IRC 3402(a); IRS Pub. 15-T (2026), Worksheet 1A, lines 1j to 1l"
+    doc := "federal income tax to withhold from one paycheck for an employee whose Form W-4 is from 2019 or earlier and still counts allowances. Evaluated exactly and rounded once, to the nearest cent."
+    inputs := [ ⟨"wages", "cents", 0, 10000000000, "Taxable wages this pay period (line 1a)"⟩,
+      ⟨"periods", "count", 1, 366, "Pay periods per year (line 1b): 52 weekly, 26 biweekly, 24 semimonthly, 12 monthly"⟩,
+      ⟨"married", "choice:Single or married withholding at the single rate,Married", 0, 1, "Marital status, Form W-4 line 3"⟩,
+      ⟨"allowances", "count", 0, 100, "Allowances claimed, Form W-4 line 5"⟩,
+      ⟨"extra", "cents", 0, 10000000000, "Extra withholding each pay period, Form W-4 line 6"⟩ ]
+    body :=
+      .letE "annual" (.max 0 (v 0 * v 1 - v 3 * allowanceValue)) <|
+      .letE "tentative" (tentativeAnnual.app [v 5, v 2, 0]) <|
+      halfUp.app [.max 0 (v 6), v 1 * rateScale] + v 4 }
+
+/-- **Old Form W-4: the exact worksheet result to the nearest cent.**
+Law: Pub. 15-T (2026), Worksheet 1A, lines 1j to 1l ("Multiply line 1j by $4,300") and Step 2, which sends these employees to the standard schedule.
+Says: the result less the extra amount is the nearest cent to the standard-schedule tax on annual wages less $4,300 per allowance, divided by the number of pay periods.
+Why: employees who never filed a new Form W-4 are still paid this way. It also opens 13,145 official table entries to comparison. -/
+theorem oldForm_correct (w p m a e : Int) (hp : 1 ≤ p) :
+    Nearest (federalWithholdingOldForm.run [w, p, m, a, e] - e) (tentativeSpec (max 0 (w * p - a * 430000)) m 0) (p * 100000) := by
+  have h := halfUp_nearest (max 0 (tentativeSpec (max 0 (w * p - a * 430000)) m 0)) (p * 100000) (by omega)
+  have b := (tentative_bounds (max 0 (w * p - a * 430000)) m 0 (by omega)).1
+  have r : federalWithholdingOldForm.run [w, p, m, a, e] = halfUp.run [max 0 (tentativeSpec (max 0 (w * p - a * 430000)) m 0), p * 100000] + e := rfl
+  have c : max 0 (tentativeSpec (max 0 (w * p - a * 430000)) m 0) = tentativeSpec (max 0 (w * p - a * 430000)) m 0 := by omega
+  rw [r, Int.add_sub_cancel]; rw [c] at h ⊢; exact h
+
+/-- **An old form with two allowances withholds the same as a new blank form, for single employees; three allowances match a joint filer's new form.**
+Law: Pub. 15-T (2026): line 1g subtracts $8,600 or $12,900, and each allowance is worth $4,300.
+Says: for the same pay, the two worksheets give the same cent.
+Why: 2 x $4,300 = $8,600 and 3 x $4,300 = $12,900. The equality explains the IRS "computational bridge" between the two forms and cross-checks three constants. -/
+theorem oldForm_bridge (w p e : Int) :
+    federalWithholdingOldForm.run [w, p, 0, 2, e] = federalWithholding.run [w, p, 0, 0, 0, 0, 0, e] ∧
+    federalWithholdingOldForm.run [w, p, 1, 3, e] = federalWithholding.run [w, p, 1, 0, 0, 0, 0, e] := by
+  have r : ∀ m a, federalWithholdingOldForm.run [w, p, m, a, e] = halfUp.run [max 0 (tentativeSpec (max 0 (w * p - a * 430000)) m 0), p * 100000] + e := fun _ _ => rfl
+  rw [r, r, withholding_eval, withholding_eval]; unfold dueSpec annualSpec
+  constructor <;> simp <;> congr 5 <;> omega
+
 /-- Everything in this file that is shipped. -/
 def withholdingRules : List Rule :=
   [whStdMfj, whStdSingle, whStdHoh, whBoxMfj, whBoxSingle, whBoxHoh, adjustedAnnual, tentativeAnnual,
-   federalWithholding, federalWithholdingDollars]
+   federalWithholding, federalWithholdingDollars, federalWithholdingOldForm]
 def withholdingParams : List Param :=
-  [line1gMfj, line1gOther] ++
+  [line1gMfj, line1gOther, allowanceValue] ++
     (stdMfj ++ stdSingle ++ stdHoh ++ boxMfj ++ boxSingle ++ boxHoh).flatMap fun r => [r.lo, r.base, r.rate]
 
 end TaxKernel.Federal

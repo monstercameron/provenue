@@ -72,7 +72,8 @@ def main (args : List String) : IO Unit := do
   IO.FS.createDirAll s!"{out}/testdata"
   let mut files : List (String × String) := []
   for (jur, file, text) in [("shared", "shared", "Shared helpers and totals."), ("federal", "federal", "Federal taxes."),
-      ("florida", "florida", "State of Florida taxes."), ("miami-dade", "miamidade", "Miami-Dade County taxes.")] do
+      ("florida", "florida", "State of Florida taxes."), ("miami-dade", "miamidade", "Miami-Dade County taxes."),
+      ("combined", "combined", "Results that combine several taxes.")] do
     let mut s := header ++ s!"// {text}\n"
     for r in Rules.filter (·.jur = jur) do s := s ++ "\n" ++ (← ok r.go)
     files := (s!"{file}_gen.go", s) :: files

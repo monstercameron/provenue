@@ -1,3 +1,4 @@
+import TaxKernel.Tables
 import TaxKernel.Federal.Withholding
 import TaxKernel.Federal.Payroll
 import TaxKernel.Federal.Income
@@ -5,18 +6,19 @@ import TaxKernel.Florida.Sales
 import TaxKernel.Florida.Corporate
 import TaxKernel.Florida.Employment
 import TaxKernel.Florida.Documents
+import TaxKernel.Composite
 /-!
 # The library: every rule and constant that is shipped, and the checks that hold for all of them
 -/
 namespace TaxKernel
 
 def Params : List Param :=
-  [rateScale, ucentsPerCent, hundredDollars] ++ Federal.withholdingParams ++ Federal.payrollParams ++ Federal.incomeParams ++
+  [rateScale, ucentsPerCent, ucentsPerCentHundredths, hundredDollars] ++ Federal.withholdingParams ++ Federal.payrollParams ++ Federal.incomeParams ++
   Florida.salesParams ++ Florida.corporateParams ++ Florida.employmentParams ++ Florida.documentParams
 
 def Rules : List Rule :=
   [halfUp, ceilDiv] ++ Federal.withholdingRules ++ Federal.payrollRules ++ Federal.incomeRules ++
-  Florida.salesRules ++ Florida.corporateRules ++ Florida.employmentRules ++ Florida.documentRules
+  Florida.salesRules ++ Florida.corporateRules ++ Florida.employmentRules ++ Florida.documentRules ++ Composite.compositeRules
 
 /-- **No rule can overflow, divide by zero or leave its declared range.**
 Law: none; this is about the machine.

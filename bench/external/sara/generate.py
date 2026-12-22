@@ -37,8 +37,9 @@ for p in sorted(glob.glob(os.path.join(D, "cases", "s1_[abcd]*_pos.pl"))):
 facts, q = text(os.path.join(D, "cases/s3301_pos.pl")); assert "$453009 in total wages in 2015" in facts and "$27181" in q
 put(os.path.join(D, "cases/s3301_pos.pl"), "futa", 2015, "27181", "futa_tax_before_state_credit", dict(futa_taxable_wages_usd="453009.00", rate_percent="6", state_credit_percent="0"), "0.50", WHY + " The stated wages are section 3306(b) wages, so the $7,000 limit is already applied.", facts + " " + q)
 for p in sorted(glob.glob(os.path.join(D, "cases", "tax_case_*.pl")), key=lambda s: int(re.search(r"(\d+)\.pl", s)[1])):
-    facts, q = text(p); m = re.search(r"in (?:35)?(\d{4})\? \$(\d+)", q)  # one question has a stray "35" before the year
-    put(p, "individual-income", int(m.group(1)), m.group(2), "sara_total_tax", dict(facts_in_english=facts, question=q.split("?")[0] + "?", may_include_futa=bool(re.search(r"employ|paid \$?\d|has paid", facts))), "0.50", WHY + " The answer is income tax plus FUTA under SARA's simplified statutes (1993 rate brackets, no credits, no FICA).", facts)
+    facts, q = text(p); m = re.search(r"in (\d+)\? \$(\d+)", q); y = int(re.search(r"tax\(\"\w+\",(\d+),", open(p).read())[1])  # year from the Prolog query: one English question prints it wrong
+    assert y == int(m[1]) or y < 2100 < int(m[1]), p
+    put(p, "individual-income", y, m.group(2), "sara_total_tax", dict(facts_in_english=facts, question=q.split("?")[0] + "?", may_include_futa=bool(re.search(r"employ|paid \$?\d|has paid", facts))), "0.50", WHY + " The answer is income tax plus FUTA under SARA's simplified statutes (1993 rate brackets, no credits, no FICA).", facts)
 with open(os.path.join(HERE, "cases.jsonl"), "w") as f:
     for c in out: f.write(json.dumps(c, ensure_ascii=False) + "\n")
 print(len(out), "cases;", sum(c["id"].startswith("sara2-tax") for c in out), "tax cases;", sum(bool(c["inputs"].get("may_include_futa")) for c in out), "may include FUTA")

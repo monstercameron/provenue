@@ -42,8 +42,8 @@ def case(id, topic, year, doc, where, quote, quantity, expected, inputs, tol="0"
     if derivation: c["derivation"] = derivation
     CASES.append(c)
 if __name__ == "__main__":
-    import examples_federal, examples_florida, examples_property
-    for m in (examples_federal, examples_florida, examples_property): m.add(case)
+    import examples_federal, examples_deductions, examples_florida, examples_property
+    for m in (examples_federal, examples_deductions, examples_florida, examples_property): m.add(case)
     if ERRORS: raise SystemExit("\n".join(ERRORS))
     with open(os.path.join(HERE, "cases.jsonl"), "w") as f:
         for c in CASES: f.write(json.dumps(c, ensure_ascii=False) + "\n")

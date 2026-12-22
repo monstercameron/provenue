@@ -13,4 +13,6 @@ audit: proofs      ## fail on sorry, axioms or native_decide
 test:              ## Go tests, including the printer check
 	go vet ./...
 	go test ./...
-verify: generate audit lawcheck test   ## everything
+notes: generate     ## write proofs/PROOF_NOTES.md and fail if a rule or theorem is unexplained
+	python3 tools/proofnotes.py
+verify: generate audit lawcheck notes test   ## everything

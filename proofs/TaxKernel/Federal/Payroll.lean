@@ -63,7 +63,7 @@ def ytdFica := "Social Security wages already paid to this employee this year by
 
 def ssEmployee : Rule :=
   { fn := "SocialSecurityEmployee", title := "Social Security, employee share", jur := "federal", cat := "payroll"
-    records := ["fed-fica-social-security"], cite := "IRC 3101(a), 3121(a)(1); 26 CFR 31.3102-1(d)"
+    records := ["fed-social-security-employee", "fed-social-security-employer"], cite := "IRC 3101(a), 3121(a)(1); 26 CFR 31.3102-1(d)"
     doc := "the 6.2% Social Security tax withheld from one paycheck, on wages up to the yearly wage base."
     inputs := checkInputs "Social Security wages in this paycheck" ytdFica, body := cappedBody ssWageBase ssRateEmployee }
 def ssEmployer : Rule :=
@@ -73,7 +73,7 @@ def ssEmployer : Rule :=
     body := cappedBody ssWageBase ssRateEmployer }
 def medicareEmployee : Rule :=
   { fn := "MedicareEmployee", title := "Medicare, employee share", jur := "federal", cat := "payroll"
-    records := ["fed-fica-medicare"], cite := "IRC 3101(b)(1); 26 CFR 31.3102-1(d)"
+    records := ["fed-medicare-employee", "fed-medicare-employer"], cite := "IRC 3101(b)(1); 26 CFR 31.3102-1(d)"
     doc := "the 1.45% Medicare tax withheld from one paycheck. There is no wage limit."
     inputs := [amt "wages" "Medicare wages in this paycheck" 10000000000], body := atRate (v 0) medRateEmployee }
 def medicareEmployer : Rule :=
@@ -95,7 +95,7 @@ def futa : Rule :=
     body := .letE "covered" (.min (v 0) (.max 0 (futaWageBase - v 1))) (atRate (v 3) (futaRate - (futaCreditRate - v 2))) }
 def supplemental : Rule :=
   { fn := "SupplementalWageWithheld", title := "Flat-rate withholding on supplemental wages", jur := "federal", cat := "payroll"
-    records := ["fed-supplemental-wage-withholding"], cite := "26 CFR 31.3402(g)-1(a); IRS Pub. 15 (2026), sec. 7"
+    records := ["fed-withholding-supplemental-wages"], cite := "26 CFR 31.3402(g)-1(a); IRS Pub. 15 (2026), sec. 7"
     doc := "federal income tax withheld from a bonus or other supplemental payment under the flat-rate method: 22%, and 37% on the part above $1 million for the year."
     inputs := [amt "payment" "This supplemental payment" 10000000000, amt "ytdSupplemental" "Supplemental wages already paid to this employee this year"]
     body :=
@@ -112,11 +112,11 @@ def backup : Rule :=
 
 def seNet : Rule :=
   { fn := "SelfEmploymentNetEarnings", title := "Net earnings from self-employment", jur := "federal", cat := "income"
-    records := ["fed-self-employment-tax"], cite := "IRC 1402(a)(12), 1402(b)(2)"
-    doc := "net earnings from self-employment: business profit less one-half of the combined 15.3% rate (so 92.35% of profit), or zero if that is under $400."
+    records := ["fed-self-employment-tax"], cite := "IRC 1402(a)(12), 1402(b)(2); 26 CFR 301.6313-1"
+    doc := "net earnings from self-employment: business profit less one-half of the combined 15.3% rate (so 92.35% of profit), or zero if that is under $400 before rounding."
     inputs := [amt "profit" "Net profit from the trade or business"]
-    body := .letE "net" (halfUp.app [v 0 * (rateScale * 2 - (seSsRate + seMedRate)), rateScale * 2]) <|
-      .ifLe seFloor (v 1) (v 1) 0 }
+    body := .letE "scaled" (v 0 * (rateScale * 2 - (seSsRate + seMedRate))) <|
+      .ifLe (seFloor * (rateScale * 2)) (v 1) (halfUp.app [v 1, rateScale * 2]) 0 }
 def seSs : Rule :=
   { fn := "SelfEmploymentSocialSecurity", title := "Self-employment tax, Social Security part", jur := "federal", cat := "income"
     records := ["fed-self-employment-tax"], cite := "IRC 1401(a), 1402(b)(1)"
@@ -282,25 +282,27 @@ theorem fica_bounds (w y : Int) (hw : 0 ≤ w) :
 /-! ## Self-employment -/
 
 theorem seNet_eval (p : Int) : seNet.run [p] =
-    if 40000 ≤ (p * 184700 + 100000) / 200000 then (p * 184700 + 100000) / 200000 else 0 := rfl
+    if 40000 * 200000 ≤ p * 184700 then (p * 184700 + 100000) / 200000 else 0 := rfl
 
 /-- **Net earnings from self-employment are 92.35% of profit, with a $400 floor.**
-Law: IRC 1402(a)(12) deducts "one-half of the sum of the rates" (one-half of 15.3%); 1402(b)(2) excludes net earnings under $400.
-Says: the result is profit times (1 - 15.3%/2) to the nearest cent, or zero when that amount is below $400.
+Law: IRC 1402(a)(12) deducts "one-half of the sum of the rates" (one-half of 15.3%); 1402(b)(2) excludes net earnings that "are less than $400"; 26 CFR 301.6313-1: "Fractional parts of a cent
+shall not be disregarded in the computation of taxes."
+Says: the result is profit times (1 - 15.3%/2) to the nearest cent, or zero when the exact product, before rounding, is below $400.
 Why: 92.35% never appears in the statute. Deriving it from the two rates in section 1401 proves the Schedule SE factor instead of copying it. The proof also fixes where the $400 test
-applies: after the 92.35% step, not before.
+applies: after the 92.35% step and before rounding. An earlier version of this rule tested the rounded amount; the control group's independent reading exposed it (see the devlog).
 Limits: optional methods, church employee income and farm income are not covered. -/
 theorem seNet_correct (p : Int) :
-    ∃ n, Nearest n (p * 9235) 10000 ∧ seNet.run [p] = if n < 40000 then 0 else n := by
+    ∃ n, Nearest n (p * 9235) 10000 ∧ seNet.run [p] = if p * 9235 < 40000 * 10000 then 0 else n := by
   refine ⟨(p * 184700 + 100000) / 200000, ?_, ?_⟩
   · unfold Nearest; omega
   · rw [seNet_eval]; split <;> split <;> omega
 
-/-- **Self-employment tax begins at a profit of $433.13, not $400.**
-Law: IRC 1402(a)(12) with 1402(b)(2).
-Says: a profit of $433.12 gives no net earnings and $433.13 gives $400.00.
-Why: a concrete consequence that can be checked by hand, and a well-known trap. -/
-theorem se_floor_edge : seNet.run [43312] = 0 ∧ seNet.run [43313] = 40000 := by decide +kernel
+/-- **Self-employment tax begins at a profit of $433.14, not $400.**
+Law: IRC 1402(a)(12) with 1402(b)(2); 26 CFR 301.6313-1.
+Says: a profit of $433.13 gives no net earnings, although 92.35% of it rounds to $400.00 (the exact product is $399.9956); $433.14 gives $400.00.
+Why: a concrete consequence that can be checked by hand.
+Limits: a filer who enters $400.00 on Schedule SE line 4c would pay $61.20 on a profit of $433.13; the statute does not require it. -/
+theorem se_floor_edge : seNet.run [43313] = 0 ∧ halfUp.run [43313 * 9235, 10000] = 40000 ∧ seNet.run [43314] = 40000 := by decide +kernel
 
 /-- **Social Security part of self-employment tax: wages use up the base first.**
 Law: IRC 1401(a) 12.4 percent; 1402(b)(1) limits self-employment income to the wage base "minus the amount of the wages paid to such individual".

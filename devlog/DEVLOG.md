@@ -181,3 +181,39 @@ Findings that change the code:
  - Mid-2026 rate changes exist, for example gas index prices on July 1, so some rules need a period input.
 Open questions for a tax professional are listed in research/florida.md, research/miami-dade.md and research/federal.md. The kernel states its choice wherever the law is silent.
 The law archive holds 543 downloads (558 MB on disk). One state spreadsheet that listed municipal officials' contact details was removed from the current tree; no rule cites it.
+
+### 022 · 2026-12-22 09:32:13 · DECISION · Four more rule families; the remaining rules are written in parallel, one file per agent
+
+About 110 records still need rules. Most have one of seven shapes, so instead of a proof per tax there is now a proof per shape (Families.lean, Tables.lean): percentage, per unit, per started $100, rate
+table with multi-part rates, late penalty per started period, tax included in the price, percentage with a minimum. A new tax of a known shape needs only citations.
+The rest is split between four agents (federal excise; federal income, employment and penalties; Florida; Miami-Dade), each writing its own Lean file. proofs/WRITING_RULES.md states what makes a rule
+acceptable. The lead integrates, runs `make verify` and reviews each theorem against its citation.
+Alternative rejected: generate the Lean files from the JSON records by script. It would be faster, but it would make one reading of the law count twice; the rule authors are told to re-read the archived text.
+The new families compiled at the first attempt (150 lines of proof).
+
+### 023 · 2026-12-22 09:38:05 · PROBLEM · A proved rule was wrong: the $400 self-employment test. The control group found it
+
+What: SelfEmploymentNetEarnings rounded 92.35% of profit to the cent and then compared it with $400. At a profit of $433.13 the exact product is $399.9956, so 26 U.S.C. 1402(b)(2) exempts it, but the rule
+returned $400.00 and $61.20 of tax. A theorem, se_floor_edge, even proclaimed "Self-employment tax begins at a profit of $433.13". The proof was valid; the specification was wrong.
+How it was found: both control teams (ordinary Go, no proofs, forbidden to see our code) read 26 CFR 301.6313-1, "Fractional parts of a cent shall not be disregarded in the computation of taxes", and tested
+the exact product. The research record had made the same mistake as the proof.
+What it shows: proof moves the risk from code to specification; it does not remove it. A second independent reading of the law found what the proof could not. This is the first entry in the
+list "specification errors that proofs did not catch".
+Fix: the rule compares the exact product. A new rule SelfEmploymentTax computes the whole tax on exact net earnings and rounds once (profit limited to $100 million so that the product fits in 64 bits), with
+a theorem that the line-by-line Schedule SE method differs by at most one cent.
+Also changed after reading their notes: Florida's apportionment fraction is now 100%, not 0%, when a corporation has no sales, property or payroll anywhere (rule 12C-1.015(2)); 0% would have
+meant no tax. Team A chose 100%, team B chose 0%.
+
+### 024 · 2026-12-22 09:38:05 · RESULT · Control group finished: two conventional implementations of 18 functions, about 4 minutes each
+
+Team A: 09:33:15 to 09:36:23. Team B: 09:33:16 to 09:37:24. Both report every test passing, 100% statement coverage, and no defect in their tax code found by their own tests. Team B's tests found one error in
+the test code (double rounding, 30 of 4,794 wage-bracket cells). Team A noticed that two of its own test cases could not tell right from wrong.
+The comparison with the proved kernel on millions of inputs is still to come.
+
+### 025 · 2026-12-22 09:38:05 · RESULT · Composite results are proved too: paychecks, employer cost, corporate year, owner's taxes
+
+Seven rules that combine several taxes, with theorems such as: take-home pay plus taxes withheld equals wages to the cent; required taxes never exceed 46% of a paycheck plus two cents; a Florida-only
+corporation that earns more always keeps at least as much, and its combined rate never exceeds 25.345%; the Florida and federal corporate taxes are not circular because Florida adds its own tax back.
+One surprise: Lean's omega decided the no-cliff theorem over both corporate taxes in a single step.
+A sub-agent found that rate tables with more than one line could not be printed as Go (a conditional inside a call argument). Neither the build nor the safety check showed it; only the emitter would have. Fixed in Tables.lean.
+proofs/PROOF_NOTES.md is now generated from the theorem comments, and `make verify` fails if a headline theorem lacks its Law/Says/Why note or a shipped rule has no headline theorem.

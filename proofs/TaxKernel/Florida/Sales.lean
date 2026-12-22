@@ -26,7 +26,7 @@ def salesInputs : List Input :=
 /-- State tax and surtax are added before rounding, because the dealer applies the algorithm to the tax due, not to each rate. -/
 def salesTax : Rule :=
   { fn := "FloridaSalesTax", title := "Florida sales tax with county surtax", jur := "florida", cat := "sales"
-    records := ["fl-sales-use-tax", "fl-discretionary-surtax"], cite := "ss. 212.05(1)(a), 212.054(2)(b)1., 212.12(10), Fla. Stat. (2026)"
+    records := ["fl-sales-tax-general", "fl-discretionary-surtax", "mdc-discretionary-sales-surtax"], cite := "ss. 212.05(1)(a), 212.054(2)(b)1., 212.12(10), Fla. Stat. (2026)"
     doc := "sales tax to collect on one sale: 6% state tax on the whole price plus the county surtax, which on a single item of tangible property applies only to the first $5,000. Rounded once by the statutory algorithm."
     inputs := salesInputs
     body :=
