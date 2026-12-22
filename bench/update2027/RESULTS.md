@@ -52,12 +52,12 @@ This part is not in the design. For each failed run we replaced the proofs that 
 
 ## What this does not show
 
-- Nine pairs. If proofs and tests failed equally often with the weaker model on such an act, a result like 2 of 3 against 0 of 3 would still happen by chance in about one of five studies (Fisher's exact test, one side).
+- Nine pairs. Two of three against none of three can easily be chance.
 - One provider of models, one machine, one invented act. Its changes were drawn from a list that the lead had written.
 - The strong tests came with an exact second calculation that the participants could update in the same words as the code. We did not measure a usual test suite.
 - The participants did not have to find the change in everyday business: they got all documents in one folder, and `SPEC.md` spelled out the rounding.
 - Minutes depend on what else ran on the machine.
-- Both starting packages agreed with the judge for 2026 on the checked inputs. What proofs do for the first reading of the law is another question; the [checks of our theorems against the law](../../research/theorem-checks/README.md) answer it, and not in favour of proofs.
+- Both starting packages agreed with the judge for 2026 on the checked inputs. What proofs do for the first reading of the law was not measured: the [checks of our theorems against the law](../../research/theorem-checks/README.md) have no counterpart for the versions with tests.
 
 ## Files
 
@@ -69,5 +69,5 @@ The [second part](planted-task.md), planted update mistakes, is reported apart.
 An agent of another provider that did not run the experiment read every difference ([audit](runs/AUDIT.md)). It found no broken contract, so no score changed. What it did find:
 
 - **Three runs with tests passed with a false statement in their own test suite.** The invented act makes the self-employment tax rise faster in one range than the updated property test allows. The fixed samples of the test never touched that range. The code was right and its test was wrong, and nothing noticed.
-- Several runs with tests removed or skipped outside cases that no longer fitted, sometimes whole groups that still applied. The runs with proofs had to replace every statement that became false, because the build refuses otherwise.
+- Several runs with tests removed or skipped outside cases that no longer fitted, sometimes whole groups that still applied. The runs with proofs could not keep a statement that had become false, because the build refuses it. Not every one was replaced: run 12 removed or weakened some, among them a general comparison for Schedule SE and bounds for the payroll taxes. The three false statements of the runs with tests are among those that they kept.
 - Twelve wordings of this page went further than the data. They are changed above.

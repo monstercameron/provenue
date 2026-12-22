@@ -992,3 +992,21 @@ Round 4 (`research/theorem-checks/round-04.md`): 2 false, 1 scope, 2 text, 2 emp
 - `no_estimate_added_up` is true of the faulty plan that it was written against. Our notes named it as the protection. The real protection is another definition, `periodsOk`, which was never stated as a theorem for all plans.
 
 The rounds before had 8, 6 and 8 false ones. This one was done by a smaller model. Before we read the drop as progress, a model of another provider judges the 18 theorems that held again, together with 25 new ones.
+
+### 095 · 2026-12-22 14:03:30 · RESULT · Repair E merged; review 007: most of our conditions cannot be answered by the person we ask
+
+**Repair E** (findings of theorem rounds 3 and 4 in the Florida, Miami-Dade and excise files) is merged. The whole chain passes: 391 rules, 1,844 constants, 679 conditions on rules and 38 questions, 3,360 theorems audited. Amounts that are different now for the same facts:
+
+- a Florida property bill due on Saturday, March 31, 2029 and paid on Monday, April 2: $0 interest instead of $30;
+- 100 fishing rods at $90.04: $900.40 instead of $900.00;
+- two cardroom admissions at 70 cents: 21 cents instead of 22, under a reading that is now in the list of open readings;
+- a flight segment of December 2026 paid in January 2027: $12.80 instead of $13.00.
+
+**Review 007** (`research/reviews/007-repairs-and-claims.md`): 9 findings, 9 accepted, 0 rejected. It drew 25 of our 742 repair entries at random.
+
+- **Most of the drawn conditions fail.** They ask the business owner for a legal conclusion ("qualifying", "exempt"), or tell them to check something, so that a person who checked and found an exception answers yes. The rental car rule shuts out an ordinary rental, because three alternatives were listed as if all had to be true. An hour ago we counted these entries as repaired. They were written from a list, quickly, and nobody had tried to answer them.
+- **A check that compared nothing reported success.** One of the 20 rules written a second time had got new inputs. All 100,000 points were refused, the script printed zero differences and stopped with success, and the evidence table still said "agrees". Now 100,000 points are compared, without a difference, and a rule with nothing compared is an error.
+- A reversed condition with a true quote passes `make verify`. No script can see that.
+- Several public sentences said more than the data, in both directions. For example, the failures in the law-change experiment were not both "could not get the proofs through": one was our own check, which is too strict.
+
+Repair F starts: branches for conditions, every condition of the finished files read again with four tests, cases from the law for 60 rules, and an API that gives no tax without the answers.

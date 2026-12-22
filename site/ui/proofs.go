@@ -175,7 +175,7 @@ func (s *Site) rulePage(r source.Rule, problem string) Page {
 		body := []h.Item{cls("page"), h.P(cls("back"), h.A(h.Href(s.url("proofs/rules/")), h.T("All rules"))),
 			h.Div(cls("lead"), h.P(h.T(gov+": "+r.Doc))), h.P(cls("cite"), h.T("Legal basis: "+r.Law))}
 		if problem != "" {
-			body = append(body, h.P(cls("status"), h.Strong(h.T("An outside review found a problem with this rule. It has been repaired since. ")), h.T("The finding was: "), s.note(problem), h.T(" "), h.A(h.Href(s.Repo.Link(source.Reading)), h.T("Review, with the case and our answer"))))
+			body = append(body, h.P(cls("status"), h.Strong(h.T("An outside review found a problem with this rule. ")), h.T("The finding was: "), s.note(problem), h.T(" "), h.A(h.Href(s.Repo.Link(source.Reading)), h.T("Review, with the case and what we changed"))))
 		}
 		if len(r.Inputs) > 0 {
 			body = append(body, section("inputs", "What the rule needs to know", h.Ul(inputs...)))

@@ -5,7 +5,8 @@
   "outside": 86384,
   "differ": 0,
   "largest": 0,
-  "examples": []
+  "examples": [],
+  "compared": 13616
  },
  "SmallEmployerHealthCredit": {
   "points": 100000,
@@ -13,7 +14,8 @@
   "outside": 0,
   "differ": 0,
   "largest": 0,
-  "examples": []
+  "examples": [],
+  "compared": 100000
  },
  "BaseErosionTax": {
   "points": 100000,
@@ -70,7 +72,8 @@
     499,
     498
    ]
-  ]
+  ],
+  "compared": 100000
  },
  "BeerTax": {
   "points": 100000,
@@ -78,7 +81,8 @@
   "outside": 0,
   "differ": 0,
   "largest": 0,
-  "examples": []
+  "examples": [],
+  "compared": 100000
  },
  "IndividualIncomeTaxWithGains": {
   "points": 100000,
@@ -86,7 +90,8 @@
   "outside": 0,
   "differ": 0,
   "largest": 0,
-  "examples": []
+  "examples": [],
+  "compared": 100000
  },
  "MiamiDadeLocalCommunicationsTax": {
   "points": 100000,
@@ -94,7 +99,8 @@
   "outside": 0,
   "differ": 0,
   "largest": 0,
-  "examples": []
+  "examples": [],
+  "compared": 100000
  },
  "FloridaFuelTax": {
   "points": 100000,
@@ -102,7 +108,8 @@
   "outside": 0,
   "differ": 0,
   "largest": 0,
-  "examples": []
+  "examples": [],
+  "compared": 100000
  },
  "WineProducerCredit": {
   "points": 100000,
@@ -143,7 +150,8 @@
     0,
     1
    ]
-  ]
+  ],
+  "compared": 100000
  },
  "FloridaPropertyInstallment": {
   "points": 100000,
@@ -151,7 +159,8 @@
   "outside": 59775,
   "differ": 0,
   "largest": 0,
-  "examples": []
+  "examples": [],
+  "compared": 40225
  },
  "GasGuzzlerTax": {
   "points": 100000,
@@ -159,7 +168,8 @@
   "outside": 0,
   "differ": 0,
   "largest": 0,
-  "examples": []
+  "examples": [],
+  "compared": 100000
  },
  "FederalIncomeTaxWithheldWholeDollars": {
   "points": 100000,
@@ -167,7 +177,8 @@
   "outside": 87004,
   "differ": 0,
   "largest": 0,
-  "examples": []
+  "examples": [],
+  "compared": 12996
  },
  "IndividualAlternativeMinimumTax": {
   "points": 100000,
@@ -216,7 +227,8 @@
     22780263,
     21030474
    ]
-  ]
+  ],
+  "compared": 100000
  },
  "LateReturnPenalty": {
   "points": 100000,
@@ -224,7 +236,8 @@
   "outside": 3839,
   "differ": 0,
   "largest": 0,
-  "examples": []
+  "examples": [],
+  "compared": 96161
  },
  "MisclassifiedWorkerTax": {
   "points": 100000,
@@ -232,7 +245,8 @@
   "outside": 0,
   "differ": 0,
   "largest": 0,
-  "examples": []
+  "examples": [],
+  "compared": 100000
  },
  "FloridaAsphaltTax": {
   "points": 100000,
@@ -240,7 +254,8 @@
   "outside": 0,
   "differ": 0,
   "largest": 0,
-  "examples": []
+  "examples": [],
+  "compared": 100000
  },
  "FloridaBeverageTax": {
   "points": 100000,
@@ -248,7 +263,8 @@
   "outside": 0,
   "differ": 0,
   "largest": 0,
-  "examples": []
+  "examples": [],
+  "compared": 100000
  },
  "FloridaPropertyDelinquencyInterest": {
   "points": 100000,
@@ -256,7 +272,8 @@
   "outside": 0,
   "differ": 0,
   "largest": 0,
-  "examples": []
+  "examples": [],
+  "compared": 100000
  },
  "BalHarbourResortTaxLatePenalty": {
   "points": 100000,
@@ -297,7 +314,8 @@
     0,
     1
    ]
-  ]
+  ],
+  "compared": 100000
  },
  "MiamiDadeUtilityTaxFuelOil": {
   "points": 100000,
@@ -305,7 +323,8 @@
   "outside": 0,
   "differ": 0,
   "largest": 0,
-  "examples": []
+  "examples": [],
+  "compared": 100000
  },
  "PropertyTaxCounty2025": {
   "points": 100000,
@@ -347,6 +366,7 @@
     1
    ]
   ],
+  "compared": 100000,
   "same_levies_largest_gap": 4
  }
 }
