@@ -894,3 +894,17 @@ The page was published for these minutes with that gap. The proof `freelancer_re
 Changes: 38 questions, version `us-freelancer-2026.v2`, procedures `freelancer.return.v2` and `freelancer.questions.v2`. No proof had to be changed, because the theorems speak about the list and not about 33 entries. Details: `bench/return/reader/README.md`.
 
 A second set of 240 people is being written by a model of another provider's family that has seen neither the questions nor round 1.
+
+### 086 · 2026-12-22 13:31:16 · RESULT · Three of four repairs merged: 711 conditions in place of 62, and about 20 wrong amounts corrected
+
+Merged: repair A (Florida filing, sales, small files, 196 decisions), B (Miami-Dade and Florida industry, 275), D (federal excise, alcohol, special, 271). Repair C (federal payroll, income, business) is still running.
+
+After the merge (full build and all Go tests, run by the lead): 391 rules, 1,844 constants and 711 conditions, all quotes found; before the repairs there were 62 conditions. Audit: 3,352 theorems, standard axioms only. The outside comparison has not changed: one case of 26,770 differs.
+
+Amounts that changed for the same facts, from the reports of the repairers, for example: Florida late equipment return $250 to $500; weekend discount for early property tax $980 for $990; annual report of an LLC with a check postmarked in time $538.75 to $138.75; last six months of a lease $95.47 for $190.94; a group sharing one exemption $0 to $1,375; a loan above the value of the property $200 to $160.
+
+None of these was found by a proof. All came from comparing a list of facts, written from the law without seeing the rule, with the rule.
+
+Repairer A reports a slip against its order: it ran one of its own helper scripts from the session's scratchpad. It read no experiment files.
+
+Not merged yet: the statements that fix the answer of each rule (`proofs/Agreement/`), because the repairs changed the inputs of many rules. Their author brings them up to date.
