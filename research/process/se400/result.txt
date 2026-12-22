@@ -1,0 +1,32 @@
+== author 1
+("first taxed profit", some 43314)
+("old rule, first difference", some (43313, 6120, 0))
+("new rule, first difference", some (43325, 6122, 6121))
+("largest gap of new rule", 1)
+("edge fixed as in the new rule", true)
+== author 2
+("first taxed profit", some 43314)
+("old rule, first difference", some (43313, 6120, 0))
+("new rule, first difference", none)
+("largest gap of new rule", 0)
+("edge fixed as in the new rule", true)
+'agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+== author 3
+("first taxed profit", some 43314)
+("old rule, first difference", some (43313, 6120, 0))
+("new rule, first difference", some (43325, 6122, 6121))
+("largest gap of new rule", 1)
+("edge fixed as in the new rule", true)
+== author 4
+("first taxed profit", some 43314)
+("old rule, first difference", some (43313, 6120, 0))
+("new rule, first difference", none)
+("largest gap of new rule", 0)
+("edge fixed as in the new rule", true)
+'agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+== author 5
+("first taxed profit", some 43313)
+("old rule, first difference", some (43318, 6121, 6120))
+("new rule, first difference", some (43313, 0, 6120))
+("largest gap of new rule", 1)
+("edge fixed as in the new rule", false)

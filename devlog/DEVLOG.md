@@ -631,3 +631,17 @@ Checked before the merge: `make demo` (9,834,344 bytes, 2,407,694 with gzip), `m
 What it says about the main question: `research/notes-demo.md` lists eight wrong uses of proved rules that were avoided and eight bugs that were made. **No rule failed. All mistakes were in the choice of the question, the numbers passed to the rule, or the bookkeeping around it.** One example: the October sales tax bill also counted September; the engine noticed because it recalculates each bill before paying it. This is one program by one agent, an example and not a measurement.
 
 Changed in the merge: the page "Demo" of the site described the portal; it now describes the demo first and the portal second.
+
+### 060 · 2026-12-22 11:58:22 · RESULT · The $400 trial: four of five blind specifications expose the old error, the fifth repeats it
+
+Owner's question: would the new process have caught the $400 self-employment error before the control group did?
+
+Five agents (GPT-6.3 Astra, GPT-6.2 Sol, Claude Sonnet 5.6, Claude Opus 5.6, Claude Haiku 5.5) wrote facts, a Lean specification and examples from 26 U.S.C. 1401, 1402, 6313 and the yearly notice. All started about 11:49; the last finished at 11:57. `research/process/se400/run.sh` compares them with the old and the current rule.
+
+- Authors 1 to 4: first taxed profit $433.14. Old rule refuted at 43313 cents: 6120 against 0.
+- Author 5: first taxed profit $433.13, **the same error as ours**. A single weak second author would have confirmed a wrong rule with a machine-checked proof.
+- Current rule: proved equal to the specifications of authors 2 and 4 for all profits and wages of zero or more (axioms: propext, Classical.choice, Quot.sound). It differs by at most one cent from authors 1 and 3 on 20,000 profits, because they round the two parts of the tax separately.
+
+Changes: `proofs/PROCESS.md` now compares the lists of doubtful points and asks for two second authors from two providers where there is a threshold or a rounding step. Two entries in `proofs/AMBIGUITIES.md`.
+
+Weakness: the lead knew the error when writing the task, and the task asks about rounding and for the threshold to the cent. This shows that the process can work, not how often it does.
