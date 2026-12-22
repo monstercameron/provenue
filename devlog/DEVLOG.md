@@ -1285,3 +1285,9 @@ By round 8, 6, 8, 2, 5, 6, 9, 7 of 25: 26%, exact 95% interval 20% to 32%.
 First round after repair C. Four of the seven stand on rules for which repair C or an earlier repair had written questions: the questions were there and incomplete. So a list of facts, written from memory and repaired once, does not close a rule.
 What this means for repair I: the author reads each cited section from the first to the last line again, not only the finding. For these rules we can compare later whether that helps.
 Positive results of the same round: the reader wrote the withholding method again from the tables and found no difference in 60,000 random inputs, and none in 16,456 points of the printed Tax Table. The arithmetic holds; the scope does not.
+
+### 124 · 2026-12-22 15:34:55 · PHASE · Adversarial review 012 started: the outside comparison
+
+Reviewer: claude-sonnet-5-6 in its own checkout, wrote nothing here. No earlier review looked at the comparison with outside results, although the README leads with its numbers.
+It asks how independent the 26,770 results are, how wide "within the rounding of their source" is (by planting errors in a copy of the kernel), how many cases are repetitions, why cases were left out, and whether the official examples were fitted.
+All earlier reviews (001 to 011) and theorem rounds (1 to 8) are answered. Running: repair F second order, repair I, business layer, freelancer version 4, federal ledger.
