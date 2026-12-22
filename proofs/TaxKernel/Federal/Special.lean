@@ -909,7 +909,7 @@ theorem cobra_period (n days x k deadline : Int) :
     let d := min days deadline
     cobra.run [n, days, x, k, 0, 0, deadline] = max (max 0 (d - x) * min (n * 10000) 20000) (min (n * noticeLeast k) (d * min (n * 10000) 20000)) := rfl
 theorem cobra_eval (n d x k : Int) : cobra.run [n, d, x, k, 0, 0, d] = max (max 0 (d - x) * min (n * 10000) 20000) (min (n * noticeLeast k) (d * min (n * 10000) 20000)) := by
-  simpa only [min_self] using cobra_period n d x k d
+  simpa only [show min d d = d by omega] using cobra_period n d x k d
 theorem planFailure_eval (n d x k : Int) : planFailure.run [n, d, x, k, 0, 0,0,0,0,0] = max (max 0 (d - x) * (n * 10000)) (min (n * noticeLeast k) (d * (n * 10000))) := rfl
 
 /-- **COBRA and group health plan failures: $100 a day, a family limit for COBRA only, and a minimum once the IRS has called.**
