@@ -2577,14 +2577,19 @@ func wholeDollars(amount int64) int64 {
 	return halfUp(amount, wholeDollar) * wholeDollar
 }
 
-// ScheduleSeNetEarnings computes 92.35% of the profit in whole dollars, or zero if the exact amount is
-// under $400. A profit of $433 gives $399.88 before rounding, so no tax is due, although the rounded
-// line shows $400.
+// ScheduleSeNetEarnings computes 92.35% of the profit of all businesses and farms in whole dollars, or
+// zero if the exact amount is under $400. A profit of $433 gives $399.88 before rounding, so no tax is
+// due, although the rounded line shows $400.
 //
 // Law: IRC 1402(a)(12), (b)(2); Schedule SE (2026), lines 4a to 6
 //
 // Arguments:
-//   - profit: Net profit from Schedule C, line 31 (cents)
+//   - profit: Net profit of all businesses and farms together, Schedule SE, line 3 (cents)
+//
+// Applies only if:
+//   - Every source of self-employment income is in the amount: Schedule C, Schedule F and partnerships, losses included. (Schedule SE (2026), line 3)
+//   - No optional method is used. (Schedule SE (2026), line 4b)
+//   - There is no church employee income. (Schedule SE (2026), line 4c)
 func ScheduleSeNetEarnings(profit int64) (int64, error) {
 	if profit < 0 || profit > 10_000_000_000 {
 		return 0, &RangeError{"ScheduleSeNetEarnings", "profit", profit, 0, 10_000_000_000}
@@ -2600,14 +2605,17 @@ func scheduleSeNetEarnings(profit int64) int64 {
 	return 0
 }
 
-// ScheduleSeSocialSecurity computes 12.4% of net earnings up to $184,500 less wages that already bore
-// Social Security tax, in whole dollars.
+// ScheduleSeSocialSecurity computes 12.4% of net earnings for 2026 up to $184,500 less wages that
+// already bore Social Security tax, in whole dollars.
 //
 // Law: IRC 1401(a), 1402(b)(1); Schedule SE (2026), lines 7 to 10
 //
 // Arguments:
 //   - netEarnings: Net earnings, Schedule SE, line 6 (cents)
-//   - ssWages: Social Security wages received as an employee this year (cents)
+//   - ssWages: Social Security wages received as an employee in 2026 (cents)
+//
+// Applies only if:
+//   - The year is 2026. (Social Security Act 230; SSA notice for 2026)
 func ScheduleSeSocialSecurity(netEarnings, ssWages int64) (int64, error) {
 	if netEarnings < 0 || netEarnings > 10_000_000_000 {
 		return 0, &RangeError{"ScheduleSeSocialSecurity", "netEarnings", netEarnings, 0, 10_000_000_000}
@@ -2664,6 +2672,10 @@ func scheduleSeDeduction(seTax int64) int64 {
 //
 // Arguments:
 //   - netEarnings: Net earnings, Schedule SE, line 6 (cents)
+//
+// Applies only if:
+//   - The person is not married. (IRC 1401(b)(2)(A))
+//   - The person has no wages. Wages use up part of the $200,000. (IRC 1401(b)(2)(B))
 func Form8959SelfEmployment(netEarnings int64) (int64, error) {
 	if netEarnings < 0 || netEarnings > 10_000_000_000 {
 		return 0, &RangeError{"Form8959SelfEmployment", "netEarnings", netEarnings, 0, 10_000_000_000}
@@ -2673,6 +2685,99 @@ func Form8959SelfEmployment(netEarnings int64) (int64, error) {
 
 func form8959SelfEmployment(netEarnings int64) int64 {
 	return halfUp(max(0, netEarnings-additionalMedicareFromOther)*additionalMedicareRate, rateScale*wholeDollar) * wholeDollar
+}
+
+// SepDeductionLimit computes 20% of the net profit less half of self-employment tax, at most $72,000
+// for 2026, in whole dollars. The law says 25% of earned income after the contribution itself, which
+// is the same as 20% before it.
+//
+// Law: IRC 404(h)(1)(C), 404(a)(8)(D), 401(c)(2)(A)(v), 415(c)(1)(A); Pub. 560 (2026), ch. 5,
+// Deduction Worksheet for Self-Employed; Notice 2025-67
+//
+// Arguments:
+//   - earnedIncome: Net profit less the deductible half of self-employment tax, before the contribution (cents)
+//
+// Applies only if:
+//   - The contribution is for 2026. (Notice 2025-67)
+//   - The SEP is the owner's only retirement plan with this business. (Pub. 560 (2026), ch. 2, More than one plan)
+//   - The SEP agreement allows a contribution of 25% of compensation, or the contribution keeps to a lower rate that the agreement sets. (IRC 408(k)(5))
+//   - The owner's own work is a material source of the income of the business. (IRC 401(c)(2)(A)(i))
+func SepDeductionLimit(earnedIncome int64) (int64, error) {
+	if earnedIncome < 0 || earnedIncome > 10_000_000_000 {
+		return 0, &RangeError{"SepDeductionLimit", "earnedIncome", earnedIncome, 0, 10_000_000_000}
+	}
+	return sepDeductionLimit(earnedIncome), nil
+}
+
+func sepDeductionLimit(earnedIncome int64) int64 {
+	return min(halfUp(earnedIncome*sepOwnerRate, rateScale*wholeDollar)*wholeDollar, min(halfUp(sepPayLimit*sepRate, rateScale*wholeDollar)*wholeDollar, sepDollarLimit))
+}
+
+// Form7206Deduction computes the premiums paid, but not more than the net profit less half of
+// self-employment tax and less the deduction for the owner's SEP.
+//
+// Law: IRC 162(l)(1), (2)(A), 401(c)(2)(A); Form 7206 (2026), lines 3, 13 and 14; Schedule 1 (2026),
+// line 17
+//
+// Arguments:
+//   - premiums: Premiums paid for medical, dental and vision insurance, Form 7206, line 3 (cents)
+//   - earnedIncome: Net profit less the deductible half of self-employment tax, Form 7206, line 8 (cents)
+//   - sepDeduction: Deduction for the owner's SEP, Form 7206, line 9 (cents)
+//
+// Applies only if:
+//   - The premiums leave out every month in which the owner could have joined a health plan that an employer helps to pay for. (IRC 162(l)(2)(B))
+//   - The policy is in the name of the owner or of the business. (Instructions for Form 7206 (2026))
+//   - No premium for long-term care insurance is included. (IRC 162(l)(2)(C))
+//   - No premium tax credit was paid in advance or is claimed for the policy. (Instructions for Form 7206 (2026))
+//   - The owner's own work is a material source of the income of the business. (IRC 401(c)(2)(A)(i))
+func Form7206Deduction(premiums, earnedIncome, sepDeduction int64) (int64, error) {
+	if premiums < 0 || premiums > 1_000_000_000_000 {
+		return 0, &RangeError{"Form7206Deduction", "premiums", premiums, 0, 1_000_000_000_000}
+	}
+	if earnedIncome < 0 || earnedIncome > 10_000_000_000 {
+		return 0, &RangeError{"Form7206Deduction", "earnedIncome", earnedIncome, 0, 10_000_000_000}
+	}
+	if sepDeduction < 0 || sepDeduction > 1_000_000_000_000 {
+		return 0, &RangeError{"Form7206Deduction", "sepDeduction", sepDeduction, 0, 1_000_000_000_000}
+	}
+	return form7206Deduction(premiums, earnedIncome, sepDeduction), nil
+}
+
+func form7206Deduction(premiums, earnedIncome, sepDeduction int64) int64 {
+	return min(premiums, max(0, earnedIncome-sepDeduction))
+}
+
+// Form8995BusinessIncome computes the net profit less the deductible half of self-employment tax, the
+// deduction for the owner's SEP and the self-employed health insurance deduction, not below zero.
+//
+// Law: 26 CFR 1.199A-3(b)(1)(vi); IRC 199A(c)(1); Form 8995 (2026), lines 1 to 4
+//
+// Arguments:
+//   - profit: Net profit from Schedule C, line 31 (cents)
+//   - halfSeTax: Deductible half of self-employment tax, Schedule 1, line 15 (cents)
+//   - sepDeduction: Deduction for the owner's SEP, Schedule 1, line 16 (cents)
+//   - healthDeduction: Self-employed health insurance deduction, Schedule 1, line 17 (cents)
+//
+// Applies only if:
+//   - All three deductions belong to this one business. (26 CFR 1.199A-3(b)(1)(vi))
+func Form8995BusinessIncome(profit, halfSeTax, sepDeduction, healthDeduction int64) (int64, error) {
+	if profit < 0 || profit > 10_000_000_000 {
+		return 0, &RangeError{"Form8995BusinessIncome", "profit", profit, 0, 10_000_000_000}
+	}
+	if halfSeTax < 0 || halfSeTax > 1_000_000_000_000 {
+		return 0, &RangeError{"Form8995BusinessIncome", "halfSeTax", halfSeTax, 0, 1_000_000_000_000}
+	}
+	if sepDeduction < 0 || sepDeduction > 1_000_000_000_000 {
+		return 0, &RangeError{"Form8995BusinessIncome", "sepDeduction", sepDeduction, 0, 1_000_000_000_000}
+	}
+	if healthDeduction < 0 || healthDeduction > 1_000_000_000_000 {
+		return 0, &RangeError{"Form8995BusinessIncome", "healthDeduction", healthDeduction, 0, 1_000_000_000_000}
+	}
+	return form8995BusinessIncome(profit, halfSeTax, sepDeduction, healthDeduction), nil
+}
+
+func form8995BusinessIncome(profit, halfSeTax, sepDeduction, healthDeduction int64) int64 {
+	return max(0, profit-halfSeTax-sepDeduction-healthDeduction)
 }
 
 // Form8995TwentyPercent computes 20% of an amount, in whole dollars. Form 8995 takes it once of
@@ -2700,6 +2805,9 @@ func form8995TwentyPercent(amount int64) int64 {
 //
 // Arguments:
 //   - businessIncome: Qualified business income, Form 8995, line 4 (cents)
+//
+// Applies only if:
+//   - The person materially participates in the business. Income of other businesses is left out of the amount. (IRC 199A(i)(2)(B))
 func Form8995Minimum(businessIncome int64) (int64, error) {
 	if businessIncome < 0 || businessIncome > 1_000_000_000_000 {
 		return 0, &RangeError{"Form8995Minimum", "businessIncome", businessIncome, 0, 1_000_000_000_000}
@@ -2722,6 +2830,10 @@ func form8995Minimum(businessIncome int64) int64 {
 // Arguments:
 //   - taxableIncome: Taxable income before this deduction, Form 8995, line 11 (cents)
 //   - status: Filing status (0 Single, 1 Married filing jointly, 2 Head of household, 3 Married filing separately)
+//
+// Applies only if:
+//   - The year is 2026. (Rev. Proc. 2025-32, sec. 4.26)
+//   - The person is not a patron of an agricultural or horticultural cooperative. (IRC 199A(b)(7), (g); Form 8995 (2026))
 func Form8995Allowed(taxableIncome, status int64) (int64, error) {
 	if taxableIncome < 0 || taxableIncome > 1_000_000_000_000 {
 		return 0, &RangeError{"Form8995Allowed", "taxableIncome", taxableIncome, 0, 1_000_000_000_000}
@@ -2739,23 +2851,33 @@ func form8995Allowed(taxableIncome, status int64) int64 {
 	return 0
 }
 
-// EarnedIncomeCreditPossible computes 1 if adjusted gross income is below the amount at which the
-// credit for a person without children ends (not a joint return), otherwise 0. It does not look at age
-// or residence: 1 means that somebody has to check.
+// EarnedIncomeCreditPossible computes 1 if, for 2026, both adjusted gross income and earned income are
+// below the amount at which the credit for a person without children ends (not a joint return),
+// otherwise 0. The law looks at the larger of the two. It does not look at age or residence: 1 means
+// that somebody has to check.
 //
-// Law: IRC 32(a), (b); Rev. Proc. 2025-32, sec. 4.06
+// Law: IRC 32(a)(2)(B), (b); Rev. Proc. 2025-32, sec. 4.06
 //
 // Arguments:
-//   - adjustedIncome: Adjusted gross income; for a business owner without other income also the earned income (cents)
-func EarnedIncomeCreditPossible(adjustedIncome int64) (int64, error) {
+//   - adjustedIncome: Adjusted gross income (cents)
+//   - earnedIncome: Earned income; for a business owner without wages the net profit less half of self-employment tax (cents)
+//
+// Applies only if:
+//   - The year is 2026. (Rev. Proc. 2025-32, sec. 4.06)
+//   - The person has no qualifying child. With one, the credit ends at a much higher income. (IRC 32(b)(1))
+//   - The return is not a joint return. (IRC 32(b)(2)(B))
+func EarnedIncomeCreditPossible(adjustedIncome, earnedIncome int64) (int64, error) {
 	if adjustedIncome < 0 || adjustedIncome > 1_000_000_000_000 {
 		return 0, &RangeError{"EarnedIncomeCreditPossible", "adjustedIncome", adjustedIncome, 0, 1_000_000_000_000}
 	}
-	return earnedIncomeCreditPossible(adjustedIncome), nil
+	if earnedIncome < 0 || earnedIncome > 1_000_000_000_000 {
+		return 0, &RangeError{"EarnedIncomeCreditPossible", "earnedIncome", earnedIncome, 0, 1_000_000_000_000}
+	}
+	return earnedIncomeCreditPossible(adjustedIncome, earnedIncome), nil
 }
 
-func earnedIncomeCreditPossible(adjustedIncome int64) int64 {
-	if earnedIncomeCreditNoChildLimit <= adjustedIncome {
+func earnedIncomeCreditPossible(adjustedIncome, earnedIncome int64) int64 {
+	if earnedIncomeCreditNoChildLimit <= max(adjustedIncome, earnedIncome) {
 		return 0
 	}
 	return 1
