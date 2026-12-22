@@ -96,4 +96,11 @@ Both arms have checks that compare constants with quotes (the strong tests got t
 
 ## Changes after the first run
 
-None yet.
+All on 2026-12-22.
+
+- Run 13 read two files of this repository by mistake and was replaced by run 19, as the design says. Both are reported.
+- The scoring script gave a package whose Lean build fails the score of the Go that lay in it (6 wrong). The design says 18. The published table follows the design and names both numbers.
+- The disk quota of the machine was exceeded once during runs 16 and 17. Each lost the output of one command and went on. Both stay in the table; the rule for this was written before their scores were known.
+- Runs 1, 2 and 16 kept helper files or a backup in the directory above their own. None opened another run, a judge or a result. Run 16 saw the names of the files there.
+- Several participants named the number of changed functions in their last message, although they were asked not to. The lead knew the drawn functions already.
+- Added after the runs, and marked as such: the score of the failed runs without their proofs.

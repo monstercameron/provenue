@@ -807,3 +807,22 @@ Examples: `latePayment_correct` charges the penalty on the tax shown on the retu
 8 of 25 is 32%, with a 95% interval from 15% to 54%. Accepted: 16 of 16 findings. Repairs were handed to the agents that already work on those files. Details: `research/theorem-checks/round-01.md`.
 
 The lead's note: this is the clearest number so far on the main question. A machine-checked theorem written by one AI author from one reading of the law is false about the law in roughly one case of three, at the level of exceptions and special taxpayers.
+
+### 078 · 2026-12-22 12:54:58 · RESULT · The law changes: strong tests 9 of 9 right, proofs 7 of 9; real law no difference
+
+All runs of `bench/update2027/` ended between 12:08 and 12:50 (19 runs, one of them a replacement). Scored with the frozen judges; tables and every run in `bench/update2027/RESULTS.md`.
+
+- Real law of 2027 (5 pairs, 2 models): 0 of 18 functions wrong in all ten runs. The task was too easy to separate the arms.
+- Invented act (4 pairs): strong tests 0 of 18 wrong in all four runs. Proofs: strong model 0 wrong; weaker model 0, 18 and 18 wrong. 18 is the score the design gives to a package that does not build. The replaced run 13 failed in the same way.
+- Median proofs/tests over the pairs: 1.20 for minutes, 1.13 for tokens written.
+- Fisher's exact test, one side, for 2 of 3 against 0 of 3: 0.2. The design forbids naming a winner and this does not name one.
+
+**Afterwards, not in the design:** the broken proofs of runs 13, 16 and 19 were replaced by `sorry`, the Go printed and scored on the same points: 0, 0 and 1 of 18 wrong. The one (`FloridaCorporateTax`, run 19) had been left on the old law because its proof ran out of time; three constants of run 19 were added by hand. So the weaker model read the act correctly and was stopped by the proving. The refusals were loud: nothing wrong would have been shipped, and nothing at all.
+
+**Mistake in our own scoring:** `finish.py` scored the Go file lying in a package even after its Lean build had failed (6 wrong, the untouched code of 2026). The design says 18. The published table follows the design and names both numbers.
+
+What it means for the question of the project: the case that was expected to favour proofs showed no benefit. No run on either side delivered a wrong function whose own checks passed. An agent of another provider still reads all differences; the table is preliminary until then.
+
+### 079 · 2026-12-22 12:54:58 · DECISION · The check of theorems against the law is now a standing rule
+
+Requested by the project owner. `AGENTS.md` has a section "Theorems against the law": every 30 minutes of work, 25 random theorems, a fresh agent, rotating provider, every finding answered. It also says that a rule with a changing amount asks for the year or states its dates (review 004, point 5), and that a false theorem is repaired by an input or condition, not by a weaker sentence. The file was not changed while the experiment ran, because participants could have seen it.
