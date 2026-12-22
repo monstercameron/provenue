@@ -339,11 +339,12 @@ theorem form941_shares (s m : Int) :
   unfold Nearest at a b c d
   refine ⟨?_, ?_, rfl⟩ <;> show _ ≤ _ <;> simp only [line5a, line5c] <;> omega
 
-/-- **Florida's own example, Form RT-89: four employees over four quarters.**
+/-- **Form RT-89: quarterly tax on taxable wages computed in the theorem.**
 Law: Form RT-89 of the Department of Revenue prints four quarterly reports of an employer with a rate of .0270. Employee 1 earns $3,000 every quarter; employee 2 earns $9,000, $9,000, $6,000 and nothing;
 employee 3 earns $4,000, $3,000, $7,000 and $500; employee 4 earns $1,000, $2,000, $2,000 and $2,000.
 Says: the wages still below $7,000 a year add up to $15,000, $8,000, $3,000 and $2,000, and the tax on line 5 is $405.00, $216.00, $81.00 and $54.00, as printed.
-Why: an official worked example that covers the yearly limit, the quarterly period and the total over employees at once. -/
+Why: the published worksheet checks the multiplication on each quarter’s taxable wages.
+Limits: the theorem’s helper applies the $7,000 annual limit and sums the employees. The quarterly rule takes that total as input. -/
 theorem rt89_example :
     let taxable (paid : List Int) (q : Nat) : Int := min 700000 (paid.take (q + 1)).sum - min 700000 (paid.take q).sum
     let staff : List (List Int) := [[300000, 300000, 300000, 300000], [900000, 900000, 600000, 0], [400000, 300000, 700000, 50000], [100000, 200000, 200000, 200000]]

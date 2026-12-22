@@ -121,8 +121,8 @@ def main():
            "So the mark finds a wrong step in a calculation; it does not find a fact that the rule forgot to ask for or a passage that was misread. A rule for which somebody else found such a misreading loses the mark (`proofs/Agreement/Open.lean`).",
            f"- **Independently specified**: the second definition comes from an author who saw only the law, and it leaves out none of the exceptions that this author found. {len(partly)} more: "
            + (", ".join(f"`{n}`" for n in partly) + ". The agreement is proved only with exceptions switched off; `explain/status.json` lists them." if partly else "none."),
-           "- **Checked against official results**: cells of the printed IRS wage bracket tables and worked examples of the authorities (`bench/external/`), collected by an agent that had not seen the rules. The number is how many printed amounts agree; one amount can be enough for the mark. "
-           "The IRS percentage method tables and the open-source calculators do not count here, because the rule was written from the first and the second are not official.",
+           "- **Checked against official results**: printed IRS wage-bracket amounts and worked examples published by tax authorities (`bench/external/`), collected by an agent that had not seen the rules. The number is how many printed amounts agree; one amount can be enough for the mark. "
+           "Rows of a table that a rule was copied from do not count. Results from open-source calculators are recorded in the outside comparison.",
            "- **Professionally reviewed**: nobody yet.", "",
            f"**Known doubts.** Blind lists of facts exist for {len(open_leads)} rules. For {len(wrong)} of them the comparison says that some taxpayer may get a wrong amount and no repair is recorded yet; {len(wrong_fixed)} of these {len(wrong)} have the mark \"answer fixed\". "
            "The column \"open leads\" counts them for each rule. They were written quickly and some may be mistaken.", "",

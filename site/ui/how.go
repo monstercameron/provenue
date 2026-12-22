@@ -210,8 +210,8 @@ func (s *Site) lanes() h.Node {
 	list := []struct{ from, middle, result string }{
 		{fmt.Sprintf("%s cases from others: tables of the tax authority, official worked examples and two open calculators, collected by an agent that reports not having read our code.", source.Count(x.cases)),
 			"Does the proved code give the same amount?",
-			fmt.Sprintf("Of %s that can be compared, %s are equal to the cent and %s lie within the rounding of their source. In %s the outside programs contradict each other. %s differs.",
-				source.Count(x.compared), source.Count(x.equal), source.Count(x.near), source.Count(x.disagree), capital(words(x.differ)))},
+			fmt.Sprintf("Of %s that can be compared, %s are equal to the cent and %s lie within a stated tolerance, mostly the rounding of a table printed in whole dollars. In %s rows the outside programs disagree. %s rows differ.",
+				source.Count(x.compared), source.Count(x.equal), source.Count(x.near), source.Count(x.disagree), source.Count(x.differ))},
 		{fmt.Sprintf("Two ordinary versions of %s functions, written by agents that could not see the proofs or each other.", source.Count(o.Functions)),
 			fmt.Sprintf("Same answer on %s points for each function?", source.Count(o.Points)),
 			fmt.Sprintf("%s of %s functions agree at every point. %s", source.Count(o.Same), source.Count(o.Functions), s.differences(o))},
@@ -238,7 +238,7 @@ func (s *Site) lawChange() h.Node {
 		{"stopped", "The new number is compared with the new quote.", "A mistyped number stops the build."},
 		{"partly", "Lean checks every theorem again. Theorems that name an amount have to be stated again.", "A wrong structure can break a theorem. But the person who misread the law may write the same mistake into the theorem."},
 		{"stopped", "The Go code is printed again.", "If this is forgotten, the public build stops. That has happened once."},
-		{"partly", "The outside cases for the new year are run.", "They catch a misreading only for rules that somebody else has published results for."},
+		{"partly", fmt.Sprintf("Outside cases for the new year are run when they have been collected. The report has %s comparable cases for %s.", s.Repo.Find(source.Compare, `Comparable cases dated \d+: (\d+)\.`), s.Repo.Find(source.Compare, `Comparable cases dated (\d+):`)), "A case can expose a misreading if it reaches the part of the rule that was misread."},
 		{"through", "The business layer picks the rules of the right year.", "No proof covers this step."},
 	}
 	items := []h.Item{cls("change")}

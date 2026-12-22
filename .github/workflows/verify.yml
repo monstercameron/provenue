@@ -36,4 +36,6 @@ jobs:
       - name: Compare with outside results
         run: |
           make compare
+          make compare-write
+          git diff --exit-code -- bench/compare research/EVIDENCE.md
           cat bench/compare/REPORT.md >> "$GITHUB_STEP_SUMMARY"

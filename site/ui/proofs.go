@@ -211,7 +211,7 @@ func (s *Site) marks(name string) h.Node {
 		{"Go matches the rule", "The printed Go computes the rule in Lean."},
 		{"Answer fixed", "A theorem allows one answer only. We wrote both sides, so it finds a wrong step and not a misread law."},
 		{"Independently specified", "That answer comes from an author who saw only the law."},
-		{"Checked against official results", "Published tables or examples agree."},
+		{"Checked against official results", "An amount in an official calculation agrees. Rows of a table used to write the rule do not count."},
 		{"Professionally reviewed", "A tax professional has judged cases."},
 	} {
 		answer := "No"

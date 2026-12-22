@@ -16,3 +16,4 @@ MiamiDadeBoatTax	Nothing: the table for 2027 (dr15dss_27.txt) has the same 1%.
 BalHarbourResortTaxLatePenalty	Nothing until September 30, 2027, when the village's fee schedule ends.
 LocalRoomTaxes	Nothing until September 30, 2027, when the village's fee schedule ends.
 AllRoomTaxes	Nothing until September 30, 2027, when the village's fee schedule ends. The state's table for 2027 has the same 1% surtax.
+Form8995Minimum	The statutory $400 minimum and $1,000 income floor rise to $415 and $1,030 for 2027; the rule has no year input or year in its conditions.
