@@ -145,6 +145,17 @@ def formAlternative : List Param :=
   [printed "form720Lpg" ".183" 183000 "112 Liquefied petroleum gas (LPG) (see instructions) .183 112", printed "form720Cng" ".183" 183000 "120 Compressed natural gas (CNG) (see instructions) .183 120",
    printed "form720Lng" ".243" 243000 "124 Liquefied natural gas (LNG) (see instructions) .243 124", printed "form720LiquefiedHydrogen" ".184" 184000 "121 Liquefied hydrogen .184 121",
    printed "form720BiomassLiquid" ".244" 244000 "123 Liquid fuel derived from biomass .244 123"]
+/-- Additional printed lines that share an entry in a rule’s fuel choices. -/
+def formKerosene := printed "form720Kerosene" ".244" 244000
+  "35 (a) Kerosene, tax on removal at terminal rack (see instructions) (b) Kerosene, tax on taxable events other than removal at terminal rack .244 .244 } 35"
+def formSharedFuel : List Param :=
+  [formKerosene, printed "form720DyedKerosene" ".001" 1000 "107 Dyed kerosene, LUST tax .001 107",
+   printed "form720OtherExempt" ".001" 1000 "119 LUST tax, other exempt removals (see instructions) .001 119",
+   printed "form720PSeries" ".184" 184000 "118 “P Series” fuels .184 118",
+   printed "form720CoalLiquid" ".244" 244000 "122 Fischer-Tropsch process liquid fuel from coal (including peat) .244 122"]
+def formOtherFuel : List Param :=
+  [printed "form720NaturalMethanol" ".0925" 92500 "Methanol produced from natural gas . . . . . . . . . . . . .0925" "federal/pubs/i720.txt" "Instructions for Form 720 (Rev. June 2026), line 79",
+   printed "form720NaturalEthanol" ".114" 114000 "Ethanol produced from natural gas . . . . . . . . . . . . . .114" "federal/pubs/i720.txt" "Instructions for Form 720 (Rev. June 2026), line 79"]
 def formWaterway : List Param :=
   [printed "form720Waterway" "$.29" 290000 "64 Inland waterways fuel use tax $.29 64", printed "form720WaterwayLust" ".001" 1000 "125 LUST tax on inland waterways fuel use (see instructions) .001 125"]
 
@@ -152,10 +163,15 @@ def formWaterway : List Param :=
 Law: IRC 4081(a)(2)(B): the rates "shall each be increased by 0.1 cent per gallon"; Form 720 (Rev. June 2026) prints the totals.
 Says: for every fuel with its own line on the form, the sum of the statutory parts used by the rules is exactly the printed rate; on inland waterways the two printed lines are the two parts.
 Why: the 0.1 cent sits in another paragraph than the main rate, and is easily lost or added twice. Here two official sources, read separately, agree line by line.
-Limits: buses (IRC 4041(a)(1)(C)(iii)) have no printed line, so that rate rests on the statute alone. -/
+Limits: buses (IRC 4041(a)(1)(C)(iii)) and alcohol fuel made from natural gas (IRC 4041(m)) have no separate printed rate lines. The bus rate rests on the statute. Methanol and ethanol are compared with the instructions for line 79, Other fuels. -/
 theorem fuel_rates_match_form :
     (highwayFuel.items.take 4).map Item.value = formHighway.map (·.value) ∧ (aviationFuel.items.take 5).map Item.value = formAviation.map (·.value) ∧
     (alternativeFuel.items.take 5).map Item.value = formAlternative.map (·.value) ∧
+    (let road := highwayFuel.items.map Item.value
+     let alt := alternativeFuel.items.map Item.value
+     [road.getD 1 0, road.getD 3 0, road.getD 3 0, alt.getD 3 0, alt.getD 4 0] = formSharedFuel.map (·.value)) ∧
+    (aviationFuel.items.map Item.value).getD 5 0 = formKerosene.value ∧
+    (alternativeFuel.items.drop 5).map Item.value = formOtherFuel.map (·.value) ∧
     waterway.items.map Item.value = [290000, 290000 + 1000] ∧ formWaterway.map (·.value) = [290000, 1000] := by decide +kernel
 
 /-- **Gas fuels are converted to the nearest whole gallon equivalent.**
@@ -1175,7 +1191,7 @@ def exciseParams : List Param :=
    petroleumRate, petroleumRate27, barrelGallons] ++ chemicals.params ++ [ozoneBase, ozoneStep, ozoneYear] ++ (odcFirst :: odcRest).map (·.first) ++ [ozoneProductRate] ++ sport.params ++ [rodCap, shaftRate] ++
   [pistolRate, gunRate, firearmMinimum] ++ nfa.params ++ nfaYear.params ++ [shipRate, harborRate, insCasualty, insLife, insRe, bearerRate, remittanceRate] ++ wager.params ++ [bettingLegal, bettingOther]
 /-- Printed rates used only in the agreement theorems. They need the law check but not a place in the Go code. -/
-def exciseCrossChecks : List Param := formHighway ++ formAviation ++ formAlternative ++ formWaterway ++ printedOzone
+def exciseCrossChecks : List Param := formHighway ++ formAviation ++ formAlternative ++ formSharedFuel ++ formOtherFuel ++ formWaterway ++ printedOzone
 
 example : exciseRules.all (·.safe) = true := by decide +kernel
 end TaxKernel.Federal
