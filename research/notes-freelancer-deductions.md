@@ -1,0 +1,77 @@
+# Notes: health insurance and SEP deductions of a freelancer (tax year 2026)
+
+Working notes for version 3 of the freelancer return (`FreelancerReturn`). Written December 22, 2026, before the formulas. Paths are relative to `law/federal/`.
+
+**Who wrote this list.** The author of the rules. `proofs/PROCESS.md` asks for a second author who has not seen our inputs; there was none for this step. The blind list of the first round (`bench/return/blind/facts.json`)
+names both deductions (`plan`, `health`), the Marketplace credit (`market`), the IRA (`ira`) and the saver's credit (`saver`), but not the limits inside the two deductions. So the questions below have had no independent check.
+
+## Sources
+
+| Source | State on December 22, 2026 |
+|---|---|
+| `usc/sections/s162.txt`, `s401`, `s404`, `s408`, `s415`, `s4972`, `s32` | archived release of Title 26 |
+| `pubs/f7206-2026`, `pubs/i7206-2026` | final (form of April 15, instructions of November 30, 2026) |
+| `pubs/p560-2026-draft` | draft of the IRS; the final edition for 2025 is the last one published |
+| `pubs/i8995-2026-draft`, `pubs/f8995-2026-draft`, `pubs/i1040gi-2026-draft` | drafts |
+| `pubs/n-25-67` | final: the plan limits for 2026 |
+| `pubs/p974` | edition for 2025; used only for the reason why Marketplace credits are refused |
+| `cfr/t26/part1.txt` | 26 CFR 1.199A-3(b)(1)(vi), 1.162(l)-1 |
+
+## Facts that change the health insurance deduction
+
+| Fact | Words of the law or the form | What we do |
+|---|---|---|
+| Amount paid in the year | "an amount equal to the amount paid during the taxable year for insurance which constitutes medical care" (162(l)(1)) | input `healthPremiums` |
+| Kind of insurance | "medical, dental, and vision insurance and qualified long-term care insurance" (Instructions for Form 7206) | question `healthOther` |
+| Year of the coverage | "paid in 2026 for health insurance coverage established under your business ... for 2026" (Form 7206, line 1) | question `healthOther` |
+| Who is covered | the taxpayer, spouse, dependents, a child under 27 (162(l)(1)(A) to (D)) | question `healthPolicy`; spouse, children and dependents are refused by older questions |
+| Whose policy | "a policy can be either in the name of the business or in the name of the individual" (Instructions for Form 7206) | question `healthPolicy` |
+| Access to a subsidized plan, by month, also without joining | "eligible to participate in any subsidized health plan maintained by any employer of the taxpayer or of the spouse of" (162(l)(2)(B)); "even if you didn’t actually participate" | question `healthEmployer` |
+| A reimbursement arrangement of a small employer | "is considered to be a subsidized health plan maintained by an employer" (Instructions for Form 1040) | named in `healthEmployer` |
+| Long-term care | "only eligible long-term care premiums (as defined in section 213(d)(10)) shall be taken into account" (162(l)(2)(C)); $500 to $6,200 by age (Form 7206, line 2) | refused, question `longTermCare` |
+| Limit by earned income of the same business | "exceeds the taxpayer’s earned income (within the meaning of section 401(c))" (162(l)(2)(A)) | rule `Form7206Deduction` |
+| Earned income is after both other deductions | "with regard to the deductions allowed by section 404 ... and ... section 164(f)" (401(c)(2)(A)(v), (vi)); Form 7206, lines 7 to 10 | net profit less half of self-employment tax less the SEP deduction |
+| Own work | "personal services of the taxpayer are a material income-producing factor" (401(c)(2)(A)(i)) | question `ownWork` |
+| Marketplace plan with a premium tax credit | "may affect the amount of the PTC, and the amount of the PTC may affect the amount of the deduction" (Pub. 974) | refused, question `marketplace`. A Marketplace plan without any credit is an ordinary policy |
+| No effect on self-employment tax | "shall not be taken into account in determining an individual’s net earnings from self-employment" (162(l)(4)) | Schedule SE uses the net profit alone |
+| Other businesses, Form 2555, optional methods, S corporation | Instructions for Form 7206 | refused by older questions |
+| Premiums above the limit | they can only be itemized (162(l)(3); Instructions for Form 7206) | the deduction stops at the limit; no refusal |
+
+## Facts that change the SEP deduction
+
+| Fact | Words of the law or the form | What we do |
+|---|---|---|
+| Amount for the year | "made on account of such taxable year" (404(h)(1)(B)) | input `sepContribution` |
+| Paid in time | "not later than the time prescribed by law for filing the return for such taxable year (including extensions thereof)" (404(h)(1)(B)); the plan itself can be set up until then (Pub. 560) | question `sepLate` |
+| 25% of compensation | "shall not exceed 25 percent of the compensation" (404(h)(1)(C)) | rule `SepDeductionLimit` |
+| Compensation of the owner is earned income, after the deduction itself | 404(a)(8)(D), 401(c)(2)(A)(v). "The deduction for contributions to your own SEP IRA and your net earnings depend on each other." (Pub. 560) | c ≤ 25% × (n − c) is the same as c ≤ 20% × n; proved |
+| The rate in the worksheet | "can’t be more than 20% of your net earnings (figured without deducting contributions for yourself)" (Pub. 560, ch. 5) | the constant of the rule |
+| Compensation counted | $360,000 for 2026 (404(l), 408(k)(3)(C); Notice 2025-67) | in the rule; 25% of it is $90,000 and never decides |
+| Dollar limit | $72,000 for 2026 (415(c)(1)(A); Notice 2025-67) | in the rule |
+| Rounding | the example of Pub. 560 prints 7.8% of $186,404, which is $14,539.51, as $14,540 | the limit is a whole-dollar line, halves up |
+| Contribution above the limit | carried to later years (404(h)(1)(C)) and "a tax equal to 10 percent of the nondeductible contributions" (4972(a)) | refused, because Form 5330 and a carryover are not supported |
+| A carryover from an earlier year | "deductible in the succeeding taxable years in order of time" (404(h)(1)(C)) | question `sepLate` |
+| Employees | "the employer contributes to the simplified employee pension of each employee who" is 21, has worked in three of five years and earned $800 in 2026 (408(k)(2); Notice 2025-67) | question `sepStaff` |
+| Written formula, perhaps with a lower rate | "determined under a definite written allocation formula" (408(k)(5)) | question `sepTerms` |
+| Roth account, elective deferrals, other plan year | 408(k)(7), 408(k)(6), 404(h)(1)(A)(ii) | question `sepTerms` |
+| Other plans of the same owner share the limits | Pub. 560, "More than one plan" | question `retirement` |
+| Not a business expense | "sole proprietors and partners can’t deduct as a business expense contributions made to a SEP for themselves" (Pub. 560) | named in question `expensesWrong` |
+
+## Effect on the other lines
+
+- **Schedule SE, Form 8959:** none. Both start from Schedule C, line 31.
+- **Adjusted gross income:** Schedule 1, lines 15, 16 and 17 are added on line 26.
+- **Form 8995, line 1:** falls by all three. 26 CFR 1.199A-3(b)(1)(vi) names "the deductible portion of the tax on self-employment income under section 164(f), the self-employed health insurance deduction under section 162(l), and
+  the deduction for contributions to qualified retirement plans under section 404". With one business the whole amount belongs to it. The regulation does not name section 408(k), but 404(h)(1) treats a SEP
+  "as if they are made to a plan subject to the requirements of this section".
+- **Limit of Form 8995 ($201,750):** it is tested on taxable income before the deduction, which is now lower. A profit that version 2 refused can be accepted.
+- **Earned income credit:** the credit falls with "the adjusted gross income (or, if greater, the earned income)" (32(a)(2)(B)). The two deductions lower adjusted gross income only. Worksheet B of the instructions takes Schedule SE, line 3, less line 13 as
+  earned income, and stops when that is $19,540 or more. So the test looks at net profit less half of self-employment tax, and a premium does not make a person with a good profit eligible.
+- **Saver's credit:** an employer contribution to a SEP does not give it. The question `credits` stays.
+- **Alternative minimum tax:** no adjustment.
+
+## Not confirmed
+
+- Whether cover kept from a former job (COBRA) can be "established under" the business. No archived text says so. Refused.
+- Whether a plan of a former employer, such as a plan for retirees, counts as one of "any employer of the taxpayer". We take it as yes, so such months must be left out.
+- Whether the final Pub. 560 for 2026 keeps the words of the draft. The numbers come from Notice 2025-67, which is final.
