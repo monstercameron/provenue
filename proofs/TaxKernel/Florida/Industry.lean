@@ -705,7 +705,7 @@ def beverages : Rule :=
     doc := "the Florida tax a distributor pays per gallon on wine, cider, liquor and beer in kegs. Litres are turned into gallons with the factor the statute fixes. The federal tax is separate."
     inputs := [qty100 "quantity" "Gallons or litres sold" 10000000000, choice "measure" "Unit of the quantity" ["Gallons", "Litres"],
       choice "kind" "Kind of drink" ["Wine or wine cooler", "Natural sparkling wine", "Apple or pear cider", "Liquor or other drink that is not wine or beer", "Beer in bulk or kegs or barrels"],
-      ⟨"strength", "rate", 500, 100000, "Alcohol by volume in thousandths of a percent (40% is 40000)"⟩]
+      ⟨"strength", "rate", 500, 100000, "Alcohol by volume, per 100,000 (40% is 40000)"⟩]
     body := .letE "wine" (.ifLe strengthWine (v 3) wineStrong wineStill) <| .letE "cider" (.ifLe (v 3) strengthCider ciderRate (v 4)) <|
       .letE "liquor" (.ifLe strengthWine (v 3) (.ifLe (v 3) strengthLiquor liquorRate liquorStrong) wineStill) <|
       .letE "perGallon" (.ifEq (v 2) 0 (v 4) (.ifEq (v 2) 1 wineSparkling (.ifEq (v 2) 2 (v 5) (.ifEq (v 2) 3 (v 6) beerBulk)))) <|

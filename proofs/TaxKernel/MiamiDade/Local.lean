@@ -490,11 +490,11 @@ def deedState : PerHundred :=
     doc := "the state documentary stamp tax on a deed to Miami-Dade property: 60 cents for each $100 of consideration or fraction of it (70 cents in every other county)."
     input := amt "consideration" "Price paid, including any mortgage on the property", rate := deedStateRate }
 def deedSurtax : PerHundred :=
-  { fn := "MiamiDadeDeedSurtax", title := "Miami-Dade deed: county surtax", jur := "miami-dade", cat := "transfer", records := ["mdc-documentary-surtax"], cite := "ss. 125.0167(1), 201.031(1), Fla. Stat. (2026)"
+  { fn := "MiamiDadeDeedSurtax", title := "Miami-Dade deed: county surtax", jur := "miami-dade", cat := "transfer", records := ["mdc-documentary-surtax", "fl-doc-stamp-miami-dade-surtax"], cite := "ss. 125.0167(1), 201.031(1), Fla. Stat. (2026)"
     doc := "the county surtax on a deed to Miami-Dade property: 45 cents for each $100 of consideration or fraction of it. Not due if the deed transfers only a single-family residence. The surtax law is repealed from October 1, 2031."
     input := amt "consideration" "Price paid, including any mortgage on the property", rate := deedSurtaxRate }
 def deedTotal : Rule :=
-  { fn := "MiamiDadeDeedTax", title := "All stamp taxes on a Miami-Dade deed", jur := "miami-dade", cat := "transfer", records := ["mdc-documentary-surtax"], cite := "ss. 125.0167(1), 201.02, 201.031(1), Fla. Stat. (2026); Rule 12B-4.012, Fla. Admin. Code"
+  { fn := "MiamiDadeDeedTax", title := "All stamp taxes on a Miami-Dade deed", jur := "miami-dade", cat := "transfer", records := ["mdc-documentary-surtax", "fl-doc-stamp-miami-dade-surtax"], cite := "ss. 125.0167(1), 201.02, 201.031(1), Fla. Stat. (2026); Rule 12B-4.012, Fla. Admin. Code"
     doc := "state stamp tax plus county surtax on a deed to Miami-Dade property: $1.05 for each $100 or fraction, or 60 cents if the deed transfers only a single-family residence (house, condominium or co-op unit)."
     inputs := [amt "consideration" "Price paid, including any mortgage on the property", ⟨"onlyHome", "choice:No,Yes", 0, 1, "Does the deed transfer only a single-family residence?"⟩]
     body := .ifEq (v 1) 1 (deedState.rule.app [v 0]) (deedState.rule.app [v 0] + deedSurtax.rule.app [v 0]) }

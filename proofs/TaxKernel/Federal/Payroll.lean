@@ -88,7 +88,7 @@ def additionalMedicare : Rule :=
     body := excessBody addMedWithholdFrom addMedRate }
 def futa : Rule :=
   { fn := "FutaTax", title := "Federal unemployment tax (FUTA)", jur := "federal", cat := "payroll"
-    records := ["fed-futa"], cite := "IRC 3301, 3302(a)-(c), 3306(b)(1)"
+    records := ["fed-futa", "fed-futa-credit-reduction"], cite := "IRC 3301, 3302(a)-(c), 3306(b)(1)"
     doc := "the employer's federal unemployment tax on one paycheck: 6% of the first $7,000 a year, less the 5.4% credit for state unemployment tax paid in full and on time, plus any credit reduction for the state (Florida: none for 2026)."
     inputs := checkInputs "FUTA wages in this paycheck" "FUTA wages already paid to this employee this year by this employer" ++
       [⟨"creditReduction", "rate", 0, 5400, "Credit reduction rate for the state, per 100,000 of wages (0 for Florida in 2026)"⟩]

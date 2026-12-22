@@ -2599,7 +2599,7 @@ var Rules = []Rule{
 			{Name: "quantity", Unit: "qty", Min: 0, Max: 10_000_000_000, Doc: "Gallons or litres sold, in hundredths"},
 			{Name: "measure", Unit: "choice:Gallons,Litres", Min: 0, Max: 1, Doc: "Unit of the quantity"},
 			{Name: "kind", Unit: "choice:Wine or wine cooler,Natural sparkling wine,Apple or pear cider,Liquor or other drink that is not wine or beer,Beer in bulk or kegs or barrels", Min: 0, Max: 4, Doc: "Kind of drink"},
-			{Name: "strength", Unit: "rate", Min: 500, Max: 100_000, Doc: "Alcohol by volume in thousandths of a percent (40% is 40000)"},
+			{Name: "strength", Unit: "rate", Min: 500, Max: 100_000, Doc: "Alcohol by volume, per 100,000 (40% is 40000)"},
 		},
 		call: func(a []int64) (int64, error) { return FloridaBeverageTax(a[0], a[1], a[2], a[3]) },
 	},

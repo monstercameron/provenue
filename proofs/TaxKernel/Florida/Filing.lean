@@ -379,7 +379,7 @@ def cap26 : Param := ⟨"flNonHomesteadCap2026", 10000, "rate", "10 percent", fs
   "Any change resulting from such reassessment may not exceed 10 percent of the assessed value of the property for the prior year."⟩
 def cap27 : Param := ⟨"flNonHomesteadCap2027", 5000, "rate", "5%", "Art. VII, s. 4(g)(1) and (h)(1), Fla. Const., as amended by HJR 1-F (2026)", "florida/sessionlaws/hjr1F_2026.txt", "Beginning January 1, 2027, five percent (5%)."⟩
 def nonHomestead : Rule :=
-  { fn := "FloridaNonHomesteadAssessedValue", title := "Assessed value of business and rental property", jur := "florida", cat := "property", records := ["fl-property-nonhomestead-cap"]
+  { fn := "FloridaNonHomesteadAssessedValue", title := "Assessed value of business and rental property", jur := "florida", cat := "property", records := ["fl-property-nonhomestead-cap", "mdc-nonhomestead-assessment-cap"]
     cite := "ss. 193.1554, 193.1555, Fla. Stat. (2026); art. VII, s. 4(g) and (h), Fla. Const. (as amended November 3, 2026)"
     doc := "the assessed value, for all levies except school levies, of real property that is not a homestead: market value, but at most last year's assessed value plus 10% (2026 roll) or 5% (2027 roll). After a sale or a major improvement the cap does not apply; use market value."
     inputs := [amt "justValue" "Just (market) value on January 1", amt "priorAssessed" "Last year's assessed value for non-school levies", choice "roll" "Tax roll" ["2026", "2027"]]
@@ -408,7 +408,7 @@ theorem nonHomestead_recapture : nonHomestead.run [90000000, 50000000, 0] = 5500
 /-! `FloridaTangibleTaxableValue` (assessed value less $25,000) is defined in `Composite.lean`. -/
 
 def tppTax : Rule :=
-  { fn := "FloridaTangiblePropertyTax", title := "Tax on business equipment, one authority", jur := "florida", cat := "property", records := ["fl-property-tangible-personal", "fl-property-tax-computation"]
+  { fn := "FloridaTangiblePropertyTax", title := "Tax on business equipment, one authority", jur := "florida", cat := "property", records := ["fl-property-tangible-personal", "fl-property-tax-computation", "mdc-tpp-return-exemption"]
     cite := fs "ss. 192.001(6), 196.183(1)", doc := "the property tax one authority levies on the business equipment at one site, after the $25,000 exemption."
     inputs := [amt "assessedValue" "Value set by the property appraiser for the site", ⟨"millage", "mill4", 0, 1000000, "Millage in ten-thousandths of a mill"⟩], body := levy.app [Composite.tangibleTaxable.app [v 0], v 1] }
 
@@ -436,14 +436,14 @@ def tppLateRate : Param := ⟨"flTangibleLateRate", 5000, "rate", "5 percent", f
 def tppLateCeiling : Param := ⟨"flTangibleLateCeiling", 25000, "rate", "25 percent", fs "s. 193.072(1)(b)", ch193, "that a return is filed after the due date, but not to exceed 25 percent of the total tax."⟩
 def tppOmittedRate : Param := ⟨"flTangibleOmittedRate", 15000, "rate", "15 percent", fs "s. 193.072(1)(c)", ch193, "For property unlisted on the return—15 percent of the tax attributable to the omitted property."⟩
 def tppNoReturn : Flat :=
-  { fn := "FloridaTangibleNoReturnPenalty", title := "Equipment tax return not filed", jur := "florida", cat := "penalty", records := ["fl-property-tpp-penalties"], cite := fs "s. 193.072(1)(a)"
+  { fn := "FloridaTangibleNoReturnPenalty", title := "Equipment tax return not filed", jur := "florida", cat := "penalty", records := ["fl-property-tpp-penalties", "mdc-tpp-late-penalties"], cite := fs "s. 193.072(1)(a)"
     doc := "the penalty for filing no tangible personal property return for a year: 25% of that year's tax.", input := amt "tax" "Total tax levied on the property for the year", rate := tppNoReturnRate }
 def tppLate : Late :=
-  { fn := "FloridaTangibleLatePenalty", title := "Equipment tax return filed late", jur := "florida", records := ["fl-property-tpp-penalties"], cite := fs "s. 193.072(1)(b)"
+  { fn := "FloridaTangibleLatePenalty", title := "Equipment tax return filed late", jur := "florida", records := ["fl-property-tpp-penalties", "mdc-tpp-late-penalties"], cite := fs "s. 193.072(1)(b)"
     doc := "the penalty for filing a tangible personal property return late: 5% of the year's tax for each month or part of a month, at most 25%."
     period := ⟨"months", "count", 0, 1200, "Months late, counting a started month as a whole one"⟩, rate := tppLateRate, ceiling := tppLateCeiling }
 def tppOmitted : Flat :=
-  { fn := "FloridaTangibleOmittedPenalty", title := "Equipment left off the return", jur := "florida", cat := "penalty", records := ["fl-property-tpp-penalties"], cite := fs "s. 193.072(1)(c)"
+  { fn := "FloridaTangibleOmittedPenalty", title := "Equipment left off the return", jur := "florida", cat := "penalty", records := ["fl-property-tpp-penalties", "mdc-tpp-late-penalties"], cite := fs "s. 193.072(1)(c)"
     doc := "the penalty for leaving property off a tangible personal property return: 15% of the tax on what was left off.", input := amt "tax" "Tax on the omitted property", rate := tppOmittedRate }
 
 /-- **Filing an equipment return late is never worse than not filing, and equals it from the fifth month.**
@@ -471,7 +471,7 @@ def discountInputs : List Input :=
 
 /-- Month ends are calendar facts: November has 30 days, so December ends on day 61, January on 92, February (28 days) on 120. -/
 def discountRate : Rule :=
-  { fn := "FloridaPropertyDiscountRate", title := "Property tax discount rate by date", jur := "florida", cat := "property", unit := "rate", records := ["fl-property-early-payment-discount"]
+  { fn := "FloridaPropertyDiscountRate", title := "Property tax discount rate by date", jur := "florida", cat := "property", unit := "rate", records := ["fl-property-early-payment-discount", "mdc-property-early-payment-discount"]
     cite := "s. 197.162(1), Fla. Stat. (2026); Rule 12D-13.002(4), F.A.C."
     doc := "the discount rate for paying a property tax bill on a given day before delinquency: 4% in November or within 30 days of the notice, then 3% in December, 2% in January, 1% in February and none in March. For a February of 28 days."
     inputs := discountInputs
