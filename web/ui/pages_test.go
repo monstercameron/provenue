@@ -247,9 +247,9 @@ func TestYearForm(t *testing.T) {
 func activeExample(r kernel.Rule, c kernel.Condition) bool {
 	var rule api.Rule
 	for _, i := range r.Inputs {
-		rule.Inputs = append(rule.Inputs, api.RuleInput{Name: i.Name, Min: i.Min, Max: i.Max})
+		rule.Inputs = append(rule.Inputs, api.RuleInput{Name: i.Name, Unit: i.Unit, Min: i.Min, Max: i.Max})
 	}
-	return rule.Applies(api.Condition(c), exampleArgs(rule.Inputs))
+	return rule.Applies(api.Condition{Branch: (*api.Branch)(c.Branch)}, exampleArgs(rule.Inputs))
 }
 func hasOpen(r kernel.Rule) bool {
 	for _, c := range r.Conditions {
@@ -259,12 +259,6 @@ func hasOpen(r kernel.Rule) bool {
 	}
 	return false
 }
-func TestHomeHasNoAnswer(t *testing.T) {
-	_, body := get(t, "/")
-	if strings.Contains(body, "$124.00") || strings.Contains(body, `"line":`) {
-		t.Error("home precomputed a result")
-	}
-}
 
 // The branch selector and the answer sent to the server must change together.
 // The hidden no must neither veto a new branch nor change question numbers.
@@ -273,9 +267,9 @@ func TestBranchQuestions(t *testing.T) {
 		{Name: "provider", Unit: "choice", Choices: []string{"Company", "Member"}},
 		{Name: "ticket", Unit: "flag"},
 	}, Conditions: []api.Condition{
-		{Text: "Company only", Branch: &kernel.Branch{Input: "provider", Values: []int64{0}}},
-		{Text: "Member only", Branch: &kernel.Branch{Input: "provider", Values: []int64{1}}},
-		{Text: "Ticket only", Branch: &kernel.Branch{Input: "ticket", Values: []int64{1}}},
+		{Text: "Company only", Branch: &api.Branch{Input: "provider", Values: []int64{0}}},
+		{Text: "Member only", Branch: &api.Branch{Input: "provider", Values: []int64{1}}},
+		{Text: "Ticket only", Branch: &api.Branch{Input: "ticket", Values: []int64{1}}},
 	}}
 	f := newRuleInputs(r, []int64{0, 0})
 	l := newConditionList(r.Conditions)
@@ -312,6 +306,9 @@ func TestNoExampleResultInHTML(t *testing.T) {
 		// 6.2% of the $2,000 specimen. Check both the rendered number and the
 		// loader's serialized cents, which could otherwise survive CSS hiding.
 		body = html.UnescapeString(body)
+		if path == "/" && strings.Contains(body, `"line":`) {
+			t.Error("home precomputed a result")
+		}
 		for _, s := range []string{"$124.00", `"value":12400,`, `"value":12400}`, `"example":`} {
 			if strings.Contains(body, s) {
 				t.Errorf("%s leaked example result %q", path, s)
@@ -322,8 +319,8 @@ func TestNoExampleResultInHTML(t *testing.T) {
 
 func TestWhyPutsOpenFactsBesideAmount(t *testing.T) {
 	r := api.Rule{Title: "Sample", Inputs: []api.RuleInput{{Name: "provider", Unit: "choice", Choices: []string{"Company", "Member"}}}, Conditions: []api.Condition{
-		{Text: "Company fact", Branch: &kernel.Branch{Input: "provider", Values: []int64{0}}},
-		{Text: "Member fact", Branch: &kernel.Branch{Input: "provider", Values: []int64{1}}},
+		{Text: "Company fact", Branch: &api.Branch{Input: "provider", Values: []int64{0}}},
+		{Text: "Member fact", Branch: &api.Branch{Input: "provider", Values: []int64{1}}},
 	}}
 	dom := testkit.Mount(t, func(ctx context.Context) h.Node {
 		p := newWhyPanel(ctx)

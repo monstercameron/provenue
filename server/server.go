@@ -88,7 +88,7 @@ func describe(r kernel.Rule) api.Rule {
 		out.Inputs = append(out.Inputs, ri)
 	}
 	for _, c := range r.Conditions {
-		out.Conditions = append(out.Conditions, api.Condition(c))
+		out.Conditions = append(out.Conditions, api.Condition{Text: c.Text, Cite: c.Cite, Source: c.Source, Quote: c.Quote, Branch: (*api.Branch)(c.Branch)})
 	}
 	return out
 }

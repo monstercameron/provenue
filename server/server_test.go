@@ -128,7 +128,8 @@ func TestBusinessProcedures(t *testing.T) {
 			continue
 		}
 		for i, c := range r.Conditions {
-			if !reflect.DeepEqual(why.Rule.Conditions[i], api.Condition(c)) {
+			got := why.Rule.Conditions[i]
+			if got.Text != c.Text || got.Cite != c.Cite || got.Source != c.Source || got.Quote != c.Quote || !reflect.DeepEqual((*kernel.Branch)(got.Branch), c.Branch) {
 				t.Errorf("rules.explain %s: condition %+v, want %+v", r.Name, why.Rule.Conditions[i], c)
 			}
 		}

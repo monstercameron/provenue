@@ -8,7 +8,6 @@ import (
 
 	"github.com/monstercameron/GoWebFrameWerks/rpc"
 	"github.com/monstercameron/provenue/explain"
-	"github.com/monstercameron/provenue/kernel"
 	"github.com/monstercameron/provenue/tax"
 	"github.com/monstercameron/provenue/tax/freelancer"
 )
@@ -25,14 +24,20 @@ type RuleInput struct {
 	Doc     string   `json:"doc"`
 }
 
+// Branch is the set of choices or flag values that make a question apply.
+type Branch struct {
+	Input  string  `json:"input"`
+	Values []int64 `json:"values"`
+}
+
 // Condition is a fact that must be true for the result of a rule to be the tax. The rule does not test it, so the user must be asked.
 type Condition struct {
 	Text string `json:"text"`
 	Cite string `json:"cite"`
 	// Source is the archived file and Quote its words.
-	Source string         `json:"source"`
-	Quote  string         `json:"quote"`
-	Branch *kernel.Branch `json:"branch,omitempty"`
+	Source string  `json:"source"`
+	Quote  string  `json:"quote"`
+	Branch *Branch `json:"branch,omitempty"`
 }
 
 // Rule describes one kernel rule.

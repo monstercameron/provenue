@@ -52,8 +52,8 @@ func (in Input) Option(label string) (int64, error) {
 
 // Branch lists the argument values on which a condition applies.
 type Branch struct {
-	Input  string  `json:"input"`
-	Values []int64 `json:"values"`
+	Input  string
+	Values []int64
 }
 
 // Condition is a fact that decides whether a rule applies at all and that the rule does not test.
