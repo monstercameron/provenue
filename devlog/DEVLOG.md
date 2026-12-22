@@ -588,3 +588,16 @@ The theorems added since then were written because of those 17, so the second ru
 ### 055 · 2026-12-22 11:41:38 · PROBLEM · CI failed: the lead ran the Go tests but not go vet
 
 `bench/hard20/eval/main.go`: "bufio.Scanner in is used in Scan loop without final check of in.Err()". Fixed. CI run 51111870500 failed for this reason only. `make test` runs both; the lead had called `go test` directly to leave out unfinished packages of another agent.
+
+### 056 · 2026-12-22 11:48:24 · FINDING · Outside review of 40 random rules: 19 right, 20 with a missing condition or misleading description, 1 unclear
+
+Review 003 (`gpt-6.2-sol`, seed 20261222): 16 federal, 14 Florida and 10 Miami-Dade rules without outside cases or a second specification, 157 kernel calls against hand calculations from the archived law.
+
+What kind of error: the reviewer names no wrong rate and no wrong rounding. What is wrong is **scope**. Examples: the endowment tax ignores the test "more than half of the students in the United States"; the spirits tax offers the reduced rate to a pure bottler; 10% withholding on the sale of a partnership interest is shown without the condition that there is a gain connected with a US business; the bonus depreciation rule does not say "placed in service this year". The scenarios leave out the corporate minimum tax, a second note, pre-tax retirement pay and the first days of a new restaurant.
+
+What this means for the question of the project:
+- Every one of these rules has valid theorems. The theorems are about the formula that was written down. They say nothing about a condition nobody wrote down.
+- Half of a random sample is a high rate. The 95% interval for the share of rules with this problem is about 34% to 66% of the 284 rules in that group.
+- The reviewer also counts a description that would lead a user to a wrong entry. That is stricter than "wrong calculation", and it is the right standard for a tool that people use.
+
+Next: a field `assumes` for every rule, shown in the Go comment, the API and the portal; repairs of the 20 rules; then the same check for the rules that were not in the sample. README says all this now.
