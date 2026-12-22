@@ -932,3 +932,9 @@ Corrections in `bench/update2027/RESULTS.md`:
 - Twelve wordings claimed more than was measured, for example "nothing wrong would have been shipped" (there was no shipping) and "proofs did not prevent a single mistake" (we did not count mistakes on the way).
 
 The word "preliminary" is removed from README and results.
+
+### 089 · 2026-12-22 13:34:28 · DECISION · Theorem round 3 started; no new general review while review 006 runs
+
+Round 3 of the theorems against the law draws from the repaired state (repairs A, B and D merged) and is done by a model of another provider than round 2. Recorded conditions now count: a case that a condition excludes is not a counterexample. The share of false theorems is therefore not directly comparable with rounds 1 and 2 without this remark.
+
+Review 006 (the freelancer return) is still running, so the standing reviewer is not started again.
