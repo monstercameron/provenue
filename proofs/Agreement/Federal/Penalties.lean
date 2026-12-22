@@ -54,9 +54,14 @@ a corporation's overpayment above $10,000, 3 points for underpayments and 5 for 
 def Own.irsRate (quarter kind : Int) : Int :=
   1000 * line quarter [4, 3, 4, 4, 5] + line kind [3000, 5000, 3000, 2000, 500]
 
-/-- IRC 6654(a), (b), 6655(a), (b): the underpayment rate of each quarter on the shortfall, by days of a 365-day year, simple interest (6622(b)): 6, 7, 7 and 8 percent. -/
-def Own.estimatedAddition (shortfall daysAprToJun daysJulToSep daysOctToDec daysJanToApr15 : Int) : Int :=
-  roundHalfUp (shortfall * (6 * daysAprToJun + 7 * (daysJulToSep + daysOctToDec) + 8 * daysJanToApr15)) (365 * 100)
+/-- IRC 6654(a), (b), 6655(a), (b): the underpayment rate of each quarter on the shortfall, by days of a 365-day year, simple interest (6622(b)): 6, 7, 7 and 8 percent.
+Days stop at the 15th day of the fourth month after the year, April 15; for an S corporation (payer 2) of the third month, March 15, 6655(g)(4)(E); for an exempt organization (payer 3) of
+the fifth, May 15, 6655(g)(3). From April 1 the new quarter's rate; for persons (payer 0) the January rate goes on for 15 days, 6621(b)(2)(B). Rate in 1/1000 percent. -/
+def Own.estimatedAddition (shortfall payer daysAprToJun daysJulToSep daysOctToDec daysJanToMar daysFromApril rateFromApril : Int) : Int :=
+  let winter := if payer = 2 then upTo daysJanToMar (31 + 28 + 15) else daysJanToMar
+  let spring := upTo daysFromApril (line payer [15, 15, 0, 30 + 15])
+  let rate := if payer = 0 then 8000 else rateFromApril
+  roundHalfUp (shortfall * (6000 * daysAprToJun + 7000 * daysJulToSep + 7000 * daysOctToDec + 8000 * winter + spring * rate)) (365 * 100000)
 
 /-- IRC 6698, 6699, Rev. Proc. 2025-32 secs. 4.55 and 4.56: $260 for each owner and month "(but not to exceed 12 months)", for partnerships and for S corporations. -/
 def Own.passThroughLate (owners monthsLate _business : Int) : Int := 26000 * (owners * upTo monthsLate 12)
@@ -102,7 +107,8 @@ theorem ownerInstallment_fixed : Fixes ownerInstallment Own.ownerInstallment := 
   known ownerAnnual_fixed; law [Own.ownerInstallment, Own.quarter]
 theorem irsRate_fixed : Fixes irsRate Own.irsRate := by inputs q k; law [Own.irsRate]
 theorem estAddition_fixed : Fixes estAddition Own.estimatedAddition := by
-  inputs x a b c d; fraction [Own.estimatedAddition]
+  inputs x k a b c d e r
+  each_choice k <;> plain [Own.estimatedAddition] <;> refine round_scale (by decide) (by decide) ?_ <;> grind
 theorem passThroughLate_fixed : Fixes passThroughLate Own.passThroughLate := by
   inputs o m b
   rw [Own.passThroughLate, show upTo m 12 = min m 12 by unfold upTo; omega]; split <;> grind

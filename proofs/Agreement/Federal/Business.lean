@@ -111,11 +111,12 @@ def Own.ubit (income1 income2 income3 : Int) : Int := percentOf (excess (atLeast
 
 /-! ## Employers -/
 
-/-- IRC 45B(b)(1): the employer's 7.65 percent (1.45 above the Social Security base) on tips, except the tips needed to bring pay to the minimum wage: $5.15 an hour for food and drink,
-$7.25 for hair, nail, skin and body care. Hours in hundredths. -/
-def Own.tipCredit (tips wages hours service aboveBase : Int) : Int :=
+/-- IRC 45B(b)(1): the employer's 1.45 percent, and 6.2 percent as far as the tips are under the Social Security base, on tips except those needed to bring pay to the minimum wage:
+$5.15 an hour for food and drink, $7.25 for hair, nail, skin and body care. Hours in hundredths. The needed tips are taken first from those above the base. -/
+def Own.tipCredit (tips wages hours service tipsUnderBase : Int) : Int :=
   let neededTips := excess ((if service = 0 then 515 else 725) * hours) (100 * wages)          -- in 1/100 cent
-  roundHalfUp (excess (100 * tips) neededTips * (if Yes aboveBase then 145 else 765)) (100 * 10000)
+  let creditable := excess (100 * tips) neededTips
+  roundHalfUp (145 * creditable + 620 * upTo creditable (100 * tipsUnderBase)) (100 * 10000)
 /-- IRC 4375, 4376: $3.47, $3.84 or $4.05 for each covered life, by the date on which the plan year ends. Lives in hundredths. -/
 def Own.planFee (lives yearEnd : Int) : Int := roundHalfUp (lives * line yearEnd [347, 384, 405]) 100
 /-- IRC 3509(a): "1.5 percent of the wages" and "20 percent" of the employee's share of Social Security (6.2, up to $184,500), Medicare (1.45) and Additional Medicare tax (0.9 above
@@ -162,16 +163,18 @@ def Own.shortfall (depositDue : Int) : Int := atLeast (roundHalfUp (2 * depositD
 
 /-! ## Payments to foreign persons -/
 
-/-- IRC 1441(a): "30 percent"; payee 1: a treaty rate, if lower; payee 2, foreign private foundation, IRC 1443(b): "4 percent". Treaty rate in 1/1000 percent. -/
+/-- IRC 1441(a): "30 percent"; payee 1: a treaty rate, if lower; payee 2, foreign private foundation, IRC 1443(b): "4 percent"; payee 3, certain scholarships, 1441(b): "14 percent". Treaty rate in 1/1000 percent. -/
 def Own.foreignPayment (payment payee treatyRate : Int) : Int :=
-  percentOf payment (line payee [30000, upTo treatyRate 30000, 4000])
+  percentOf payment (line payee [30000, upTo treatyRate 30000, 4000, 14000])
 /-- IRC 1445(a): 15 percent of the amount realized. If the buyer will live there: (b)(5) nothing up to $300,000, (c)(4) 10 percent up to $1,000,000. -/
 def Own.foreignSeller (amountRealized buyerHome : Int) : Int :=
   if Yes buyerHome ∧ amountRealized ≤ 30000000 then 0
   else if Yes buyerHome ∧ amountRealized ≤ 100000000 then roundHalfUp amountRealized 10
   else roundHalfUp (15 * amountRealized) 100
-/-- IRC 1446(b)(2): the highest rate, 37 percent for persons and trusts, 21 percent for corporations; (f)(1): "10 percent of the amount realized" on a sale. -/
-def Own.foreignPartner (amount payee : Int) : Int := roundHalfUp (amount * line payee [37, 21, 10]) 100
+/-- IRC 1446(b)(2): the highest rate, 37 percent for persons and trusts, 21 percent for corporations. -/
+def Own.foreignPartner (amount payee : Int) : Int := roundHalfUp (amount * line payee [37, 21]) 100
+/-- IRC 1446(f)(1): "10 percent of the amount realized on the disposition". -/
+def Own.partnershipSale (amountRealized : Int) : Int := roundHalfUp amountRealized 10
 
 /-! ## Proofs -/
 
@@ -274,7 +277,7 @@ theorem bonus_fixed : Fixes bonus Own.bonus := by inputs c s; law [Own.bonus]
 theorem excessLoss_fixed : Fixes excessLoss Own.excessLoss := by inputs d i j; each_choice j <;> law [Own.excessLoss]
 theorem ubit_fixed : Fixes ubit Own.ubit := by inputs a b c; law [Own.ubit]
 
-theorem tipCredit_fixed : Fixes tipCredit Own.tipCredit := by inputs t w h s a; each_choice s <;> each_choice a <;> law [Own.tipCredit]
+theorem tipCredit_fixed : Fixes tipCredit Own.tipCredit := by inputs t w h s b; each_choice s <;> law [Own.tipCredit]
 theorem planFee_fixed : Fixes pcoriFee.rule Own.planFee := by inputs n y; each_choice y <;> law [Own.planFee]
 theorem misclassified_fixed : Fixes misclassified Own.misclassified := by inputs w f; each_choice f <;> law [Own.misclassified]
 theorem alienAddOn_fixed : Fixes alienAddOn Own.alienAddOn := by inputs p f d; each_choice p <;> each_choice f <;> law [Own.alienAddOn]
@@ -297,5 +300,6 @@ theorem shortfall_fixed : Fixes shortfall.rule Own.shortfall := by inputs d; law
 theorem fdap_fixed : Fixes fdap Own.foreignPayment := by inputs a p r; each_choice p <;> law [Own.foreignPayment]
 theorem firpta_fixed : Fixes firpta Own.foreignSeller := by inputs a h; each_choice h <;> law [Own.foreignSeller]
 theorem partner_fixed : Fixes partner.rule Own.foreignPartner := by inputs a p; each_choice p <;> law [Own.foreignPartner]
+theorem interestSale_fixed : Fixes interestSale.rule Own.partnershipSale := by inputs a; law [Own.partnershipSale]
 
 end Agreement.FederalBusiness

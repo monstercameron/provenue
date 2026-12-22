@@ -26,8 +26,10 @@ def Own.excessRefund (excessive : Int) : Int := roundHalfUp excessive 5
 
 /-! ## Retirement plans and change-of-control pay -/
 
-/-- IRC 4975(a): 15 percent "for each year (or part thereof)"; (b): 100 percent if not corrected. -/
-def Own.prohibited (amount years notCorrected : Int) : Int := roundHalfUp (amount * (15 * years + if Yes notCorrected then 100 else 0)) 100
+/-- IRC 4975(a): 15 percent of the amount involved "for each year (or part thereof)"; (b): 100 percent if not corrected, where (f)(4)(B) takes "the highest fair market value during the
+taxable period". -/
+def Own.prohibited (amount years notCorrected highestValue : Int) : Int :=
+  roundHalfUp (15 * (amount * years) + if Yes notCorrected then 100 * atLeast highestValue amount else 0) 100
 /-- IRC 4972(a) 10 percent; 4979(a) 10; 4971(a)(1) 10, (a)(2) multiemployer 5, (a)(3) cooperative 10, (b)(1) not corrected 100; 4980(a) reversion 20, (d)(1) without a replacement plan 50. -/
 def Own.planExcise (amount failure : Int) : Int := roundHalfUp (amount * line failure [10, 10, 10, 5, 10, 100, 20, 50]) 100
 /-- IRC 280G(b)(2)(A): only if the present value "equals or exceeds an amount equal to 3 times the base amount"; (b)(1): then the excess of the payment over the base amount; (b)(4)(B): reduced
@@ -41,11 +43,14 @@ def Own.golden (payments presentValue base reasonable exempt : Int) : Int := rou
 
 /-- IRC 4940(a): "1.39 percent of the net investment income". -/
 def Own.foundation (income : Int) : Int := roundHalfUp (139 * income) 10000
-/-- IRC 4941(a)(1): 10 percent "for each year (or part thereof)"; (b)(1): 200 percent if not corrected. -/
-def Own.selfDealing (amount years notCorrected : Int) : Int := roundHalfUp (amount * (10 * years + if Yes notCorrected then 200 else 0)) 100
-/-- IRC 4941(a)(2): 5 percent for each year; (b)(2): 50 percent for refusing to agree to the correction; (c)(2): each "shall not exceed $20,000". -/
-def Own.selfDealingManager (amount years refused : Int) : Int :=
-  upTo (roundHalfUp (amount * (5 * years)) 100) 2000000 + if Yes refused then upTo (roundHalfUp amount 2) 2000000 else 0
+/-- IRC 4941(a)(1): 10 percent of the amount involved "for each year (or part thereof)"; (b)(1): 200 percent if not corrected, where (e)(2)(B) takes the highest value in the period. -/
+def Own.selfDealing (amount years notCorrected highestValue : Int) : Int :=
+  roundHalfUp (10 * (amount * years) + if Yes notCorrected then 200 * atLeast highestValue amount else 0) 100
+/-- IRC 4941(a)(2): 5 percent for each year, "unless such participation is not willful and is due to reasonable cause"; (b)(2): 50 percent, of the highest value, for refusing to agree to the
+correction; (c)(2): each "shall not exceed $20,000". -/
+def Own.selfDealingManager (amount years excused refused highestValue : Int) : Int :=
+  (if Yes excused then 0 else upTo (roundHalfUp (5 * (amount * years)) 100) 2000000)
+  + if Yes refused then upTo (roundHalfUp (atLeast highestValue amount) 2) 2000000 else 0
 /-- IRC 4958(a)(1): "25 percent of the excess benefit"; (b): 200 percent if not corrected. -/
 def Own.excessBenefit (benefit notCorrected : Int) : Int := roundHalfUp (benefit * (25 + if Yes notCorrected then 200 else 0)) 100
 /-- IRC 4958(a)(2): "10 percent of the excess benefit"; (d)(2): not more than $20,000. -/
@@ -53,9 +58,9 @@ def Own.excessBenefitManager (benefit : Int) : Int := upTo (roundHalfUp benefit 
 /-- IRC 4960(a): the rate of section 11 (21 percent) times pay "in excess of $1,000,000" plus any excess parachute payment. -/
 def Own.executivePay (pay excessParachute : Int) : Int := roundHalfUp (21 * (excess pay 100000000 + excessParachute)) 100
 /-- IRC 4968(b): endowment per student "of at least $500,000, and not in excess of $750,000": 1.4 percent; up to $2,000,000: 4 percent; above: 8 percent. (c)(1): "at least 3,000
-tuition-paying students". -/
-def Own.endowment (income endowment students tuitionPaying : Int) : Int :=
-  if tuitionPaying < 3000 ∨ endowment < 50000000 * students then 0
+tuition-paying students". (c)(2): "more than 50 percent" of them in the United States. -/
+def Own.endowment (income endowment students tuitionPaying inUnitedStates : Int) : Int :=
+  if tuitionPaying < 3000 ∨ 2 * inUnitedStates ≤ tuitionPaying ∨ endowment < 50000000 * students then 0
   else if endowment ≤ 75000000 * students then roundHalfUp (14 * income) 1000
   else if endowment ≤ 200000000 * students then roundHalfUp (4 * income) 100
   else roundHalfUp (8 * income) 100
@@ -116,9 +121,9 @@ def Own.baseYearIncome (netIncome months payments paidEarly : Int) : Int := roun
 def Own.fiscalYearPayment (netBaseYearIncome onDeposit exceededBefore : Int) : Int :=
   let due := roundHalfUp (38 * netBaseYearIncome) 100 - onDeposit
   if ¬ Yes exceededBefore ∧ 0 < due ∧ due ≤ 50000 then 0 else due
-/-- IRC 884(b): earnings, (1) "reduced (but not below zero)" by an increase in U.S. net equity, (2) increased by a decrease, (2)(B) but not by more than the accumulated earnings. -/
+/-- IRC 884(b): earnings, (1) "reduced (but not below zero)" by an increase in U.S. net equity, (2) increased by a decrease, (2)(B) but not by more than the accumulated earnings, which count as zero if negative. -/
 def Own.dividendEquivalent (earnings equityStart equityEnd accumulated : Int) : Int :=
-  if equityEnd ≥ equityStart then excess earnings (equityEnd - equityStart) else atLeast (earnings + upTo (equityStart - equityEnd) accumulated) 0
+  if equityEnd ≥ equityStart then excess earnings (equityEnd - equityStart) else atLeast (earnings + upTo (equityStart - equityEnd) (atLeast accumulated 0)) 0
 /-- IRC 884(a): 30 percent; (e): a lower treaty rate. Rates in 1/1000 percent. -/
 def Own.branchTax (earnings equityStart equityEnd accumulated treatyRate : Int) : Int :=
   percentOf (Own.dividendEquivalent earnings equityStart equityEnd accumulated) (upTo treatyRate 30000)
@@ -184,24 +189,27 @@ theorem substantial_fixed : Fixes substantial Own.substantial := by
   inputs u c t; each_choice t <;> simp only [Own.substantial, decide_eq_true_eq] <;> settle <;> omega
 theorem badCheck_fixed : Fixes badCheck Own.badCheck := by inputs p; law [Own.badCheck]
 theorem excessRefund_fixed : Fixes excessRefund.rule Own.excessRefund := by inputs x; law [Own.excessRefund]
-theorem prohibited_fixed : Fixes prohibited Own.prohibited := by inputs a y n; each_choice n <;> fraction [Own.prohibited]
+theorem prohibited_fixed : Fixes prohibited Own.prohibited := by 
+  inputs a y n h; plain [Own.prohibited]; rw [show a * (y * 15000) = 15000 * (a * y) by grind]; generalize a * y = p at *
+  each_choice n <;> law
 theorem planExcise_fixed : Fixes planExcise.rule Own.planExcise := by inputs a f; each_choice f <;> law [Own.planExcise]
 theorem parachute_fixed : Fixes parachute Own.parachute := by inputs p v b r e; each_choice e <;> law [Own.parachute]
 theorem golden_fixed : Fixes golden Own.golden := by
   inputs p v b r e keeping parachute; known parachute_fixed; law [Own.golden]
 theorem foundation_fixed : Fixes foundation.rule Own.foundation := by inputs x; law [Own.foundation]
-theorem selfDeal_fixed : Fixes selfDeal Own.selfDealing := by inputs a y n; each_choice n <;> fraction [Own.selfDealing]
-theorem selfDealManager_fixed : Fixes selfDealManager Own.selfDealingManager := by
-  inputs a y n
-  plain [Own.selfDealingManager]
-  rw [round_scale (n := a * (y * 5000)) (n' := a * (5 * y)) (d' := 100) (by decide) (by decide) (by grind)]
-  generalize a * (5 * y) = p
+theorem selfDeal_fixed : Fixes selfDeal Own.selfDealing := by 
+  inputs a y n h; plain [Own.selfDealing]; rw [show a * (y * 10000) = 10000 * (a * y) by grind]; generalize a * y = p at *
   each_choice n <;> law
+theorem selfDealManager_fixed : Fixes selfDealManager Own.selfDealingManager := by
+  inputs a y x n h
+  plain [Own.selfDealingManager]
+  rw [show a * (y * 5000) = 5000 * (a * y) by grind]; generalize a * y = p at *
+  each_choice x <;> each_choice n <;> law
 theorem excessBenefit_fixed : Fixes excessBenefit Own.excessBenefit := by inputs b n; each_choice n <;> law [Own.excessBenefit]
 theorem excessBenefitManager_fixed : Fixes excessBenefitManager Own.excessBenefitManager := by inputs b; law [Own.excessBenefitManager]
 theorem execPay_fixed : Fixes execPay Own.executivePay := by inputs p x; law [Own.executivePay]
 theorem endowment_fixed : Fixes endowment Own.endowment := by
-  inputs i e s t; unfold Own.endowment; repeat' split
+  inputs i e s t u; unfold Own.endowment; repeat' split
   all_goals law
 theorem exemptExcise_fixed : Fixes exemptExcise.rule Own.exemptExcise := by inputs a k; each_choice k <;> law [Own.exemptExcise]
 theorem insider_fixed : Fixes insider.rule Own.insiderStock := by inputs v; law [Own.insiderStock]

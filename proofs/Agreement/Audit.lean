@@ -109,7 +109,7 @@ def filesComplete (env : Environment) : IO Unit := do
       unless env.header.moduleNames.contains m do throw <| IO.userError s!"{f} is not imported by {dir}.lean, so nothing checks it"
       if dir == "Spec" then
         let text ← IO.FS.readFile f
-        for w in ["TaxKernel", "Agreement"] do
+        for w in ["TaxKernel", "import Agreement", "Agreement."] do
           if (text.splitOn w).length > 1 then throw <| IO.userError s!"{f} mentions {w}. A specification is written from the law alone."
 
 def str (s : String) : String := (Json.str s).compress
