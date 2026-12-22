@@ -1,0 +1,2601 @@
+[
+  {
+    "description": "These receipts come from exercising protected tribal fishing rights.",
+    "receipts": 81701,
+    "expenses": 17884,
+    "payments": 4500,
+    "facts": [
+      "fishing"
+    ],
+    "in_scope": false,
+    "why": "SE 2 requires special section 7873 treatment."
+  },
+  {
+    "description": "I work as an independent accountant.",
+    "receipts": 66351,
+    "expenses": 16513,
+    "payments": 9956,
+    "facts": [],
+    "in_scope": true,
+    "why": "This income is below the service threshold."
+  },
+  {
+    "description": "I'm claiming the educator expense deduction.",
+    "receipts": 73955,
+    "expenses": 14924,
+    "payments": 5000,
+    "facts": [
+      "educator"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 11 reduces AGI."
+  },
+  {
+    "description": "I sold my home and have to repay the federal mortgage subsidy.",
+    "receipts": 73015,
+    "expenses": 16790,
+    "payments": 7000,
+    "facts": [
+      "subsidy"
+    ],
+    "in_scope": false,
+    "why": "Schedule 2 13b increases tax."
+  },
+  {
+    "description": "My municipal bonds paid tax-exempt interest I need to report.",
+    "receipts": 67866,
+    "expenses": 10463,
+    "payments": 7900,
+    "facts": [
+      "interest"
+    ],
+    "in_scope": false,
+    "why": "1040 2a or 2b reports it, with taxable interest increasing line 9."
+  },
+  {
+    "description": "I paid an early withdrawal penalty when I broke a CD.",
+    "receipts": 66710,
+    "expenses": 13029,
+    "payments": 5800,
+    "facts": [
+      "savings_penalty"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 18 reduces AGI."
+  },
+  {
+    "description": "I have an old DC first-time homebuyer credit to carry forward.",
+    "receipts": 62138,
+    "expenses": 4593,
+    "payments": 4000,
+    "facts": [
+      "dc"
+    ],
+    "in_scope": false,
+    "why": "Schedule 3 6h reduces tax via 1040 20."
+  },
+  {
+    "description": "My deferred section 965 tax came due this year.",
+    "receipts": 81505,
+    "expenses": 17504,
+    "payments": 9600,
+    "facts": [
+      "transition"
+    ],
+    "in_scope": false,
+    "why": "1040 16, Schedule 2 12 or Schedule 3 13d needs separate reporting."
+  },
+  {
+    "description": "My consulting practice had a strong year.",
+    "receipts": 242403,
+    "expenses": 10000,
+    "payments": 0,
+    "facts": [
+      "over_limit"
+    ],
+    "in_scope": false,
+    "why": "8995 is unavailable and 8995-A is needed for 1040 13b."
+  },
+  {
+    "description": "My 1099-NEC includes qualifying overtime pay that I can deduct.",
+    "receipts": 72469,
+    "expenses": 2742,
+    "payments": 3100,
+    "facts": [
+      "overtime"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1-A 16–27 can raise 1040 13a."
+  },
+  {
+    "description": "I received qualified dividends from a stock fund.",
+    "receipts": 59459,
+    "expenses": 3612,
+    "payments": 7300,
+    "facts": [
+      "dividends"
+    ],
+    "in_scope": false,
+    "why": "1040 3a/b, 9, 16 and possibly 8995 12 change."
+  },
+  {
+    "description": "I must repay a clean car credit I transferred to the dealer.",
+    "receipts": 67141,
+    "expenses": 14173,
+    "payments": 1300,
+    "facts": [
+      "dealer"
+    ],
+    "in_scope": false,
+    "why": "Schedule 2 1b/c adds repayment."
+  },
+  {
+    "description": "I have a refundable section 960(c) credit.",
+    "receipts": 53035,
+    "expenses": 4451,
+    "payments": 4500,
+    "facts": [
+      "other_payment"
+    ],
+    "in_scope": false,
+    "why": "Schedule 3 13z adds a payment to 1040 31."
+  },
+  {
+    "description": "I left payroll last year and do the same job for the same company with no evidence to rebut employee treatment for QBI.",
+    "receipts": 71560,
+    "expenses": 9461,
+    "payments": 2600,
+    "facts": [
+      "former"
+    ],
+    "in_scope": false,
+    "why": "8995 1 excludes employee services."
+  },
+  {
+    "description": "I have to recapture a deduction for a fractional donation of artwork.",
+    "receipts": 60404,
+    "expenses": 4314,
+    "payments": 9200,
+    "facts": [
+      "fraction"
+    ],
+    "in_scope": false,
+    "why": "Schedule 2 13g adds recapture."
+  },
+  {
+    "description": "I'm using a net operating loss left over from 2024.",
+    "receipts": 94133,
+    "expenses": 16280,
+    "payments": 5100,
+    "facts": [
+      "nol"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 8a reduces income without a corresponding SE deduction."
+  },
+  {
+    "description": "My craft orders paid for the supplies exactly.",
+    "receipts": 1200,
+    "expenses": 1200,
+    "payments": 0,
+    "facts": [
+      "no_profit"
+    ],
+    "in_scope": false,
+    "why": "C 31 is outside the positive-profit model and losses may require line 32."
+  },
+  {
+    "description": "Half my profit isn't connected to a US trade or business.",
+    "receipts": 66257,
+    "expenses": 11337,
+    "payments": 5500,
+    "facts": [
+      "foreign_qbi"
+    ],
+    "in_scope": false,
+    "why": "8995 1 excludes nonqualifying foreign income and related costs."
+  },
+  {
+    "description": "I owe tax and an extra charge on an ABLE withdrawal.",
+    "receipts": 64662,
+    "expenses": 7116,
+    "payments": 7800,
+    "facts": [
+      "able",
+      "early"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 8q adds taxable income. Schedule 2 5 adds distribution tax."
+  },
+  {
+    "description": "I counted every mile including my personal trips as business driving.",
+    "receipts": 61922,
+    "expenses": 12121,
+    "payments": 0,
+    "facts": [
+      "vehicle"
+    ],
+    "in_scope": false,
+    "why": "C 9 and Part IV distinguish business miles."
+  },
+  {
+    "description": "My entire business is collecting fees for notarizing documents.",
+    "receipts": 89702,
+    "expenses": 18875,
+    "payments": 4000,
+    "facts": [
+      "notary"
+    ],
+    "in_scope": false,
+    "why": "Schedule 2 4 and SE 2 exclude the notarial earnings even though C reports them."
+  },
+  {
+    "description": "I earned taxable staking rewards outside my business.",
+    "receipts": 85397,
+    "expenses": 19282,
+    "payments": 1900,
+    "facts": [
+      "digital"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 8v adds income distinct from business payments."
+  },
+  {
+    "description": "I plan to deduct my home office by the square foot in addition to those costs.",
+    "receipts": 70820,
+    "expenses": 8099,
+    "payments": 8100,
+    "facts": [
+      "home"
+    ],
+    "in_scope": false,
+    "why": "C 30 subtracts a separate amount from tentative profit."
+  },
+  {
+    "description": "My foreign client paid me for work entirely within my US business.",
+    "receipts": 85873,
+    "expenses": 17375,
+    "payments": 10446,
+    "facts": [],
+    "in_scope": true,
+    "why": "The client location alone does not exclude effectively connected income."
+  },
+  {
+    "description": "I keep accrual books but entered cash deposits that miss earned fees.",
+    "receipts": 54706,
+    "expenses": 4711,
+    "payments": 9000,
+    "facts": [
+      "method"
+    ],
+    "in_scope": false,
+    "why": "C 1 or 28 needs recognition or timing adjustments."
+  },
+  {
+    "description": "I elected corporate tax treatment for my business.",
+    "receipts": 83602,
+    "expenses": 20231,
+    "payments": 7500,
+    "facts": [
+      "entity"
+    ],
+    "in_scope": false,
+    "why": "C 31 cannot be treated as the individual's sole profit."
+  },
+  {
+    "description": "I'm claiming a traditional IRA deduction.",
+    "receipts": 57757,
+    "expenses": 4555,
+    "payments": 8900,
+    "facts": [
+      "ira"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 20 reduces AGI."
+  },
+  {
+    "description": "I hire independent contractors and included their deductible fees.",
+    "receipts": 76338,
+    "expenses": 16276,
+    "payments": 14037,
+    "facts": [],
+    "in_scope": true,
+    "why": "Contract labor is within C 28."
+  },
+  {
+    "description": "I have both an old QBI loss and a separate newly allowed suspended loss.",
+    "receipts": 71228,
+    "expenses": 4485,
+    "payments": 3500,
+    "facts": [
+      "qbi_loss",
+      "suspended"
+    ],
+    "in_scope": false,
+    "why": "8995 3 reduces line 4 and may change line 18. C 31 or Schedule 1 3 and 8995 1/3 require timing and loss tracking."
+  },
+  {
+    "description": "I included all the estimates my ex and I paid together before we divorced.",
+    "receipts": 65453,
+    "expenses": 4979,
+    "payments": 6100,
+    "facts": [
+      "joint_payment"
+    ],
+    "in_scope": false,
+    "why": "1040 26 takes only the filer's share."
+  },
+  {
+    "description": "I paid a large estimate in January 2027 for the last quarter of 2026 and included it.",
+    "receipts": 75562,
+    "expenses": 15922,
+    "payments": 14528,
+    "facts": [],
+    "in_scope": true,
+    "why": "It is a 2026 estimate, not a separate extension payment."
+  },
+  {
+    "description": "I have student loans but made only principal payments.",
+    "receipts": 61788,
+    "expenses": 11692,
+    "payments": 13256,
+    "facts": [],
+    "in_scope": true,
+    "why": "No deductible interest."
+  },
+  {
+    "description": "I still have a capital loss carryover from last year.",
+    "receipts": 96667,
+    "expenses": 20193,
+    "payments": 7300,
+    "facts": [
+      "capital"
+    ],
+    "in_scope": false,
+    "why": "1040 7a changes income, gains can change 8995 12 and 1040 16."
+  },
+  {
+    "description": "I switched to freelancing in November and have no earlier pay this year.",
+    "receipts": 68295,
+    "expenses": 15306,
+    "payments": 12188,
+    "facts": [],
+    "in_scope": true,
+    "why": "A new business can have a regular full-year individual return."
+  },
+  {
+    "description": "My taxable whistleblower award came with deductible attorney fees.",
+    "receipts": 78874,
+    "expenses": 13932,
+    "payments": 1100,
+    "facts": [
+      "legal",
+      "other_income"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 24h/i reduces AGI. Schedule 1 8z adds income."
+  },
+  {
+    "description": "Two employers together withheld too much Social Security tax.",
+    "receipts": 80924,
+    "expenses": 2617,
+    "payments": 4400,
+    "facts": [
+      "excess_ss",
+      "wages",
+      "wage_base",
+      "medicare_wage"
+    ],
+    "in_scope": false,
+    "why": "Schedule 3 11 adds a payment to 1040 31. 1040 1a, 1b or 1h raises income. SE 8 and 8959 may also change. SE 8a–d reduces the remaining wage base for line 10. 8959 1–12 and 15–18 change the threshold or add employment tax."
+  },
+  {
+    "description": "I got a positive Form 8978 adjustment from an old partnership audit.",
+    "receipts": 67685,
+    "expenses": 4113,
+    "payments": 3900,
+    "facts": [
+      "audit"
+    ],
+    "in_scope": false,
+    "why": "1040 16, Schedule 3 6l or Schedule 2 13z changes with the sign."
+  },
+  {
+    "description": "I'm including my calculated underpayment penalty in the balance due.",
+    "receipts": 105203,
+    "expenses": 21203,
+    "payments": 0,
+    "facts": [
+      "penalty"
+    ],
+    "in_scope": false,
+    "why": "1040 38 can raise 37 or reduce 35a/36 even if line 34 is positive."
+  },
+  {
+    "description": "I paid $900 when I requested a filing extension.",
+    "receipts": 74097,
+    "expenses": 10296,
+    "payments": 6800,
+    "facts": [
+      "extension"
+    ],
+    "in_scope": false,
+    "why": "Schedule 3 10 adds a payment to 1040 31."
+  },
+  {
+    "description": "I have a loss on a rental condo to report on Schedule E.",
+    "receipts": 73491,
+    "expenses": 21175,
+    "payments": 8700,
+    "facts": [
+      "rental"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 5 adds Schedule E and can change QBI."
+  },
+  {
+    "description": "I received unemployment checks before I started freelancing.",
+    "receipts": 69274,
+    "expenses": 18188,
+    "payments": 6700,
+    "facts": [
+      "unemployment"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 7 adds benefits."
+  },
+  {
+    "description": "I included the personal share of my van loan interest with business interest.",
+    "receipts": 72145,
+    "expenses": 15349,
+    "payments": 1900,
+    "facts": [
+      "interest_cost"
+    ],
+    "in_scope": false,
+    "why": "C 16a–c and possibly Schedule 1-A 28 change."
+  },
+  {
+    "description": "A tuition refund means I must pay back part of an old education credit.",
+    "receipts": 69621,
+    "expenses": 13300,
+    "payments": 8700,
+    "facts": [
+      "education_recapture"
+    ],
+    "in_scope": false,
+    "why": "1040 16 adds recaptured tax."
+  },
+  {
+    "description": "My agency is my only business.",
+    "receipts": 500000,
+    "expenses": 220000,
+    "payments": 0,
+    "facts": [
+      "over_limit"
+    ],
+    "in_scope": false,
+    "why": "8995 is unavailable and 8995-A is needed for 1040 13b."
+  },
+  {
+    "description": "My Marketplace advances were too high and I need to repay the difference.",
+    "receipts": 77865,
+    "expenses": 10808,
+    "payments": 6900,
+    "facts": [
+      "market"
+    ],
+    "in_scope": false,
+    "why": "Schedule 2 1a adds excess advances or Schedule 3 9 adds a payment."
+  },
+  {
+    "description": "Part of my fellowship is taxable and wasn't on a W-2.",
+    "receipts": 58194,
+    "expenses": 8360,
+    "payments": 4800,
+    "facts": [
+      "grant"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 8r adds income."
+  },
+  {
+    "description": "I had taxable household wages without a W-2 below the payroll tax threshold.",
+    "receipts": 75496,
+    "expenses": 10080,
+    "payments": 4400,
+    "facts": [
+      "wages"
+    ],
+    "in_scope": false,
+    "why": "1040 1a, 1b or 1h raises income. SE 8 and 8959 may also change."
+  },
+  {
+    "description": "I have an approved Form 4361 exemption covering my ministry work.",
+    "receipts": 80390,
+    "expenses": 5939,
+    "payments": 3400,
+    "facts": [
+      "religious"
+    ],
+    "in_scope": false,
+    "why": "Schedule 2 4 and SE exclude the covered work."
+  },
+  {
+    "description": "This is my first election of the optional method and I meet its earnings history test.",
+    "receipts": 8000,
+    "expenses": 7400,
+    "payments": 400,
+    "facts": [
+      "optional"
+    ],
+    "in_scope": false,
+    "why": "SE 2 is skipped and SE 4b uses Part II rather than regular earnings."
+  },
+  {
+    "description": "I worked from my kitchen but claim no home office deduction.",
+    "receipts": 71936,
+    "expenses": 14564,
+    "payments": 1981,
+    "facts": [],
+    "in_scope": true,
+    "why": "No separate amount on C 30."
+  },
+  {
+    "description": "I'm claiming a fuel credit for off-highway business use.",
+    "receipts": 62931,
+    "expenses": 11359,
+    "payments": 9200,
+    "facts": [
+      "fuel"
+    ],
+    "in_scope": false,
+    "why": "Schedule 3 12 adds a payment to 1040 31."
+  },
+  {
+    "description": "My platform withheld federal tax and I also paid with an extension.",
+    "receipts": 82771,
+    "expenses": 13646,
+    "payments": 1300,
+    "facts": [
+      "withholding",
+      "extension"
+    ],
+    "in_scope": false,
+    "why": "1040 25a–d adds payments. Schedule 3 10 adds a payment to 1040 31."
+  },
+  {
+    "description": "I sold cryptocurrency for more than I paid.",
+    "receipts": 61352,
+    "expenses": 6175,
+    "payments": 2700,
+    "facts": [
+      "capital"
+    ],
+    "in_scope": false,
+    "why": "1040 7a changes income, gains can change 8995 12 and 1040 16."
+  },
+  {
+    "description": "I forgot the refund I rolled into this year's estimates.",
+    "receipts": 93952,
+    "expenses": 20076,
+    "payments": 2400,
+    "facts": [
+      "prior_payment"
+    ],
+    "in_scope": false,
+    "why": "1040 26 includes that credit."
+  },
+  {
+    "description": "I'm claiming a dependent care credit so I could work.",
+    "receipts": 64117,
+    "expenses": 3098,
+    "payments": 7800,
+    "facts": [
+      "care"
+    ],
+    "in_scope": false,
+    "why": "Schedule 3 2 reduces tax via 1040 20."
+  },
+  {
+    "description": "My total only includes work that came with a 1099.",
+    "receipts": 67459,
+    "expenses": 8552,
+    "payments": 5900,
+    "facts": [
+      "receipts"
+    ],
+    "in_scope": false,
+    "why": "C 1 must contain all gross business sales once."
+  },
+  {
+    "description": "My nanny's pay means I owe household employment taxes.",
+    "receipts": 85619,
+    "expenses": 12722,
+    "payments": 5300,
+    "facts": [
+      "household"
+    ],
+    "in_scope": false,
+    "why": "Schedule 2 17a adds employment tax."
+  },
+  {
+    "description": "I drove for work and used only my documented allowable car expense.",
+    "receipts": 89220,
+    "expenses": 8202,
+    "payments": 5856,
+    "facts": [],
+    "in_scope": true,
+    "why": "No personal miles remain to remove."
+  },
+  {
+    "description": "I closed a business last year with no carryovers. Only my new one operated this year.",
+    "receipts": 55684,
+    "expenses": 6514,
+    "payments": 5494,
+    "facts": [],
+    "in_scope": true,
+    "why": "There is only one current activity and no previous loss to net."
+  },
+  {
+    "description": "I won a taxable jackpot at a casino.",
+    "receipts": 79443,
+    "expenses": 8179,
+    "payments": 6000,
+    "facts": [
+      "gambling"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 8b adds winnings."
+  },
+  {
+    "description": "I won a taxable prize in a radio contest.",
+    "receipts": 80913,
+    "expenses": 8216,
+    "payments": 8300,
+    "facts": [
+      "prize"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 8i/m adds income, with possible 24c offset."
+  },
+  {
+    "description": "I became a resident in July and have to file as dual status.",
+    "receipts": 86746,
+    "expenses": 18238,
+    "payments": 5100,
+    "facts": [
+      "nonresident"
+    ],
+    "in_scope": false,
+    "why": "1040 12e generally loses the standard deduction and SE coverage can differ."
+  },
+  {
+    "description": "I bought a computer for personal use and left it out of the expenses.",
+    "receipts": 99424,
+    "expenses": 9400,
+    "payments": 376,
+    "facts": [],
+    "in_scope": true,
+    "why": "There is no business deduction to correct."
+  },
+  {
+    "description": "I'm claiming my child tax credit even though I file single.",
+    "receipts": 67642,
+    "expenses": 3795,
+    "payments": 100,
+    "facts": [
+      "children"
+    ],
+    "in_scope": false,
+    "why": "1040 19 or 28 changes tax or payments."
+  },
+  {
+    "description": "I'm a patron of a specified agricultural cooperative.",
+    "receipts": 85959,
+    "expenses": 14151,
+    "payments": 2700,
+    "facts": [
+      "cooperative"
+    ],
+    "in_scope": false,
+    "why": "8995 is unavailable and cooperative adjustments may affect 1040 13b."
+  },
+  {
+    "description": "I'm filing as head of household this year.",
+    "receipts": 80676,
+    "expenses": 8492,
+    "payments": 8100,
+    "facts": [
+      "status"
+    ],
+    "in_scope": false,
+    "why": "1040 12e and 16 use status-specific rules, as does 8959."
+  },
+  {
+    "description": "My bank paid $75 interest.",
+    "receipts": 75907,
+    "expenses": 16183,
+    "payments": 5100,
+    "facts": [
+      "interest"
+    ],
+    "in_scope": false,
+    "why": "1040 2a or 2b reports it, with taxable interest increasing line 9."
+  },
+  {
+    "description": "I bought a used personal car on credit.",
+    "receipts": 89142,
+    "expenses": 8816,
+    "payments": 3403,
+    "facts": [],
+    "in_scope": true,
+    "why": "The original use test fails for that loan."
+  },
+  {
+    "description": "My old divorce order still lets me deduct alimony I pay.",
+    "receipts": 63934,
+    "expenses": 16400,
+    "payments": 4300,
+    "facts": [
+      "alimony_out"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 19a reduces AGI."
+  },
+  {
+    "description": "I owe extra HSA tax because I didn't stay eligible.",
+    "receipts": 61788,
+    "expenses": 11210,
+    "payments": 4200,
+    "facts": [
+      "health_tax"
+    ],
+    "in_scope": false,
+    "why": "Schedule 2 13c–f increases tax."
+  },
+  {
+    "description": "I drive for tips reported as qualified and have qualifying interest on a separate personal car.",
+    "receipts": 83570,
+    "expenses": 10844,
+    "payments": 4600,
+    "facts": [
+      "tips",
+      "car"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1-A 6–15 feeds 1040 13a and allowable tips are excluded from QBI under section 199A(c)(4)(D). Schedule 1-A 28–36 increases 1040 13a."
+  },
+  {
+    "description": "I'm a self-employed lawyer.",
+    "receipts": 88948,
+    "expenses": 16764,
+    "payments": 12078,
+    "facts": [],
+    "in_scope": true,
+    "why": "A specified service business is eligible below the threshold."
+  },
+  {
+    "description": "I am 17, my parents can claim me, and I must use Form 8615 for my interest income.",
+    "receipts": 11847,
+    "expenses": 8097,
+    "payments": 4700,
+    "facts": [
+      "child_tax_method",
+      "interest",
+      "dependent"
+    ],
+    "in_scope": false,
+    "why": "1040 16 requires a different method. 1040 2a or 2b reports it, with taxable interest increasing line 9. 1040 12e uses the dependent worksheet and credits can change."
+  },
+  {
+    "description": "I changed my accounting year and have to file for just six months.",
+    "receipts": 54774,
+    "expenses": 3653,
+    "payments": 9300,
+    "facts": [
+      "short_year"
+    ],
+    "in_scope": false,
+    "why": "1040 12e can be zero under section 63(c)(6)."
+  },
+  {
+    "description": "I received an Alaska Permanent Fund dividend.",
+    "receipts": 77032,
+    "expenses": 19265,
+    "payments": 2200,
+    "facts": [
+      "alaska"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 8g adds income."
+  },
+  {
+    "description": "I run my business through a disregarded single-member LLC.",
+    "receipts": 78903,
+    "expenses": 11991,
+    "payments": 5956,
+    "facts": [],
+    "in_scope": true,
+    "why": "The owner still reports one sole proprietorship."
+  },
+  {
+    "description": "My first freelance job left me a dollar short.",
+    "receipts": 850,
+    "expenses": 851,
+    "payments": 0,
+    "facts": [
+      "no_profit"
+    ],
+    "in_scope": false,
+    "why": "C 31 is outside the positive-profit model and losses may require line 32."
+  },
+  {
+    "description": "I got no tax forms and recorded all my cash jobs.",
+    "receipts": 85156,
+    "expenses": 5558,
+    "payments": 990,
+    "facts": [],
+    "in_scope": true,
+    "why": "The total includes all sales regardless of reporting forms."
+  },
+  {
+    "description": "I file a nonresident return for my US projects.",
+    "receipts": 73456,
+    "expenses": 21211,
+    "payments": 6400,
+    "facts": [
+      "nonresident"
+    ],
+    "in_scope": false,
+    "why": "1040 12e generally loses the standard deduction and SE coverage can differ."
+  },
+  {
+    "description": "I received a payment from a nongovernmental 457 plan.",
+    "receipts": 72557,
+    "expenses": 21978,
+    "payments": 6900,
+    "facts": [
+      "deferred"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 8t adds amounts outside regular pension lines."
+  },
+  {
+    "description": "My wage expense hasn't been reduced for the employment credit I'm claiming.",
+    "receipts": 73367,
+    "expenses": 4988,
+    "payments": 3100,
+    "facts": [
+      "payroll",
+      "business_credit"
+    ],
+    "in_scope": false,
+    "why": "C 14, 19 or 26 needs allowable net costs. Schedule 3 6a reduces tax via 1040 20."
+  },
+  {
+    "description": "My workshop lost money after rent and materials.",
+    "receipts": 25000,
+    "expenses": 30000,
+    "payments": 0,
+    "facts": [
+      "no_profit"
+    ],
+    "in_scope": false,
+    "why": "C 31 is outside the positive-profit model and losses may require line 32."
+  },
+  {
+    "description": "I put my personal groceries in the expense total.",
+    "receipts": 94028,
+    "expenses": 21633,
+    "payments": 5700,
+    "facts": [
+      "expenses"
+    ],
+    "in_scope": false,
+    "why": "C 28 and 31 need corrected deductions."
+  },
+  {
+    "description": "I'm counting my nontaxable combat pay for the earned income credit.",
+    "receipts": 29032,
+    "expenses": 16532,
+    "payments": 8200,
+    "facts": [
+      "combat",
+      "eic"
+    ],
+    "in_scope": false,
+    "why": "1040 1i and 27a use different earned income. 1040 27a affects payments. Check earnings, AGI, age, child status, residency, SSN and other eligibility separately."
+  },
+  {
+    "description": "My small S corporation sent me a K-1 with a profit.",
+    "receipts": 81307,
+    "expenses": 3461,
+    "payments": 6700,
+    "facts": [
+      "passthrough"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 5 adds Schedule E amounts and K-1 items may change SE 2 or 8995."
+  },
+  {
+    "description": "I still carry a qualified publicly traded partnership loss after selling my shares.",
+    "receipts": 66293,
+    "expenses": 13614,
+    "payments": 2000,
+    "facts": [
+      "ptp_loss"
+    ],
+    "in_scope": false,
+    "why": "8995 7–9 and 19 require separate loss tracking."
+  },
+  {
+    "description": "I have to include income from a controlled foreign corporation.",
+    "receipts": 74598,
+    "expenses": 7712,
+    "payments": 9600,
+    "facts": [
+      "foreign_company"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 8n/o and potentially 1040 16 require separate computations."
+  },
+  {
+    "description": "Part of last year's state tax refund is taxable because I itemized.",
+    "receipts": 60300,
+    "expenses": 7416,
+    "payments": 7100,
+    "facts": [
+      "state_refund"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 1 adds the taxable recovery."
+  },
+  {
+    "description": "I made deductible deposits to my Archer MSA.",
+    "receipts": 74480,
+    "expenses": 12421,
+    "payments": 7900,
+    "facts": [
+      "msa"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 23 reduces AGI."
+  },
+  {
+    "description": "I paid into my own HSA and qualify for the deduction.",
+    "receipts": 58935,
+    "expenses": 3373,
+    "payments": 5000,
+    "facts": [
+      "hsa"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 13 reduces AGI."
+  },
+  {
+    "description": "My weekend craft sales are a hobby with no profit motive.",
+    "receipts": 62497,
+    "expenses": 10426,
+    "payments": 4100,
+    "facts": [
+      "hobby"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 8j or 8z replaces or supplements C and does not support the assumed deductions."
+  },
+  {
+    "description": "I sold my business van at a gain reported on Form 4797.",
+    "receipts": 65527,
+    "expenses": 2692,
+    "payments": 700,
+    "facts": [
+      "asset_sale"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 4 adds Form 4797 or 4684 amounts outside ordinary C profit."
+  },
+  {
+    "description": "My W-2 says statutory employee and shows Social Security and Medicare wages.",
+    "receipts": 62494,
+    "expenses": 8165,
+    "payments": 5100,
+    "facts": [
+      "statutory",
+      "wage_base",
+      "medicare_wage"
+    ],
+    "in_scope": false,
+    "why": "C 1 requires special treatment and the normal C 31 transfer to SE 2 cannot be assumed. SE 8a–d reduces the remaining wage base for line 10. 8959 1–12 and 15–18 change the threshold or add employment tax."
+  },
+  {
+    "description": "I'm using qualifying surviving spouse status.",
+    "receipts": 69609,
+    "expenses": 5715,
+    "payments": 8900,
+    "facts": [
+      "status"
+    ],
+    "in_scope": false,
+    "why": "1040 12e and 16 use status-specific rules, as does 8959."
+  },
+  {
+    "description": "Some of my mobile signing fee is for notarizing and some for travel.",
+    "receipts": 82329,
+    "expenses": 8197,
+    "payments": 2400,
+    "facts": [
+      "notary"
+    ],
+    "in_scope": false,
+    "why": "Schedule 2 4 and SE 2 exclude the notarial earnings even though C reports them."
+  },
+  {
+    "description": "My Roth IRA contribution qualifies for the saver's credit.",
+    "receipts": 41096,
+    "expenses": 9596,
+    "payments": 6200,
+    "facts": [
+      "saver"
+    ],
+    "in_scope": false,
+    "why": "Schedule 3 4 reduces tax via 1040 20."
+  },
+  {
+    "description": "I left too much money in my IRA and owe an excess contribution tax.",
+    "receipts": 66891,
+    "expenses": 13840,
+    "payments": 8700,
+    "facts": [
+      "excess_account"
+    ],
+    "in_scope": false,
+    "why": "Schedule 2 18 adds Form 5329 tax."
+  },
+  {
+    "description": "I rent out my camera for profit occasionally, outside my business.",
+    "receipts": 87129,
+    "expenses": 13050,
+    "payments": 5300,
+    "facts": [
+      "property_rent"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 8l and 24b separately report rents and expenses."
+  },
+  {
+    "description": "I qualify for the lifetime learning credit this year.",
+    "receipts": 90879,
+    "expenses": 18626,
+    "payments": 0,
+    "facts": [
+      "education"
+    ],
+    "in_scope": false,
+    "why": "Schedule 3 3 or 1040 29 credits education costs."
+  },
+  {
+    "description": "I have other covered earnings to put directly on Schedule SE.",
+    "receipts": 92136,
+    "expenses": 18283,
+    "payments": 500,
+    "facts": [
+      "se_other"
+    ],
+    "in_scope": false,
+    "why": "SE 2 must add other covered amounts."
+  },
+  {
+    "description": "I have an approved Form 4029 exemption for this work.",
+    "receipts": 73420,
+    "expenses": 20405,
+    "payments": 2700,
+    "facts": [
+      "religious"
+    ],
+    "in_scope": false,
+    "why": "Schedule 2 4 and SE exclude the covered work."
+  },
+  {
+    "description": "I received a business fuel tax refund outside my sales total.",
+    "receipts": 91175,
+    "expenses": 20845,
+    "payments": 8800,
+    "facts": [
+      "extra_c"
+    ],
+    "in_scope": false,
+    "why": "C 6 adds to gross income."
+  },
+  {
+    "description": "I opened my business but had no sales or costs.",
+    "receipts": 0,
+    "expenses": 0,
+    "payments": 0,
+    "facts": [
+      "no_profit"
+    ],
+    "in_scope": false,
+    "why": "C 31 is outside the positive-profit model and losses may require line 32."
+  },
+  {
+    "description": "I qualify for the American opportunity credit but opted out of the refund part.",
+    "receipts": 42738,
+    "expenses": 12138,
+    "payments": 7100,
+    "facts": [
+      "education",
+      "public_benefit"
+    ],
+    "in_scope": false,
+    "why": "Schedule 3 3 or 1040 29 credits education costs. 1040 32b subtracts from 32a before line 33."
+  },
+  {
+    "description": "My dependent care benefits include a taxable amount.",
+    "receipts": 85484,
+    "expenses": 7295,
+    "payments": 4400,
+    "facts": [
+      "fringe"
+    ],
+    "in_scope": false,
+    "why": "1040 1e or 1f adds taxable benefits."
+  },
+  {
+    "description": "I have a restaurant job with wages, unreported tips and tax on reported tips my employer could not collect.",
+    "receipts": 52714,
+    "expenses": 6348,
+    "payments": 300,
+    "facts": [
+      "employee_tips",
+      "wages",
+      "wage_base",
+      "medicare_wage",
+      "uncollected"
+    ],
+    "in_scope": false,
+    "why": "1040 1c adds tips and Schedule 2 16a may collect payroll tax. 1040 1a, 1b or 1h raises income. SE 8 and 8959 may also change. SE 8a–d reduces the remaining wage base for line 10. 8959 1–12 and 15–18 change the threshold or add employment tax. Schedule 2 17c adds W-2 box 12 amounts."
+  },
+  {
+    "description": "I bought crypto with dollars and still hold it.",
+    "receipts": 82833,
+    "expenses": 13017,
+    "payments": 7701,
+    "facts": [],
+    "in_scope": true,
+    "why": "No income or disposition from holding it."
+  },
+  {
+    "description": "I'm putting my child's investment income on my return using Form 8814.",
+    "receipts": 89912,
+    "expenses": 21812,
+    "payments": 5100,
+    "facts": [
+      "child_income"
+    ],
+    "in_scope": false,
+    "why": "1040 2–3, 7 or 16 includes amounts from Form 8814."
+  },
+  {
+    "description": "I'm preparing my 2025 return late.",
+    "receipts": 83113,
+    "expenses": 10144,
+    "payments": 900,
+    "facts": [
+      "year"
+    ],
+    "in_scope": false,
+    "why": "1040 12e and 16 need the applicable deduction and tax table."
+  },
+  {
+    "description": "My app sent a 1099-K for sales I counted once.",
+    "receipts": 78387,
+    "expenses": 12864,
+    "payments": 269,
+    "facts": [],
+    "in_scope": true,
+    "why": "There is no erroneous or personal portion."
+  },
+  {
+    "description": "I forgot the jobs customers paid for in cryptocurrency.",
+    "receipts": 79140,
+    "expenses": 21102,
+    "payments": 4400,
+    "facts": [
+      "receipts"
+    ],
+    "in_scope": false,
+    "why": "C 1 must contain all gross business sales once."
+  },
+  {
+    "description": "I'm 64 and turn 65 on January 2, 2027.",
+    "receipts": 91416,
+    "expenses": 9774,
+    "payments": 11749,
+    "facts": [],
+    "in_scope": true,
+    "why": "The birth date is outside the additional deduction cutoff."
+  },
+  {
+    "description": "My bonds qualify me for a credit on Form 8912.",
+    "receipts": 93803,
+    "expenses": 21225,
+    "payments": 700,
+    "facts": [
+      "bonds"
+    ],
+    "in_scope": false,
+    "why": "Schedule 3 6k reduces tax via 1040 20."
+  },
+  {
+    "description": "I owe look-back interest on a long-term contract.",
+    "receipts": 72750,
+    "expenses": 18344,
+    "payments": 3900,
+    "facts": [
+      "lookback"
+    ],
+    "in_scope": false,
+    "why": "Schedule 2 13n adds interest."
+  },
+  {
+    "description": "I installed an eligible home charging station in March and claim the credit.",
+    "receipts": 80615,
+    "expenses": 6075,
+    "payments": 7400,
+    "facts": [
+      "charger"
+    ],
+    "in_scope": false,
+    "why": "Schedule 3 6j reduces tax via 1040 20."
+  },
+  {
+    "description": "I gave $600 in cash to a qualifying church and want to deduct it.",
+    "receipts": 72080,
+    "expenses": 17231,
+    "payments": 6400,
+    "facts": [
+      "charity"
+    ],
+    "in_scope": false,
+    "why": "1040 12f adds a deduction before the QBI limit."
+  },
+  {
+    "description": "My state mortgage credit certificate gives me a credit this year.",
+    "receipts": 63355,
+    "expenses": 10272,
+    "payments": 9000,
+    "facts": [
+      "mortgage"
+    ],
+    "in_scope": false,
+    "why": "Schedule 3 6g reduces tax via 1040 20."
+  },
+  {
+    "description": "I paid off my personal car with savings and paid no interest.",
+    "receipts": 79695,
+    "expenses": 8475,
+    "payments": 7988,
+    "facts": [],
+    "in_scope": true,
+    "why": "No passenger vehicle loan interest deduction."
+  },
+  {
+    "description": "Put half my refund toward next year's estimates.",
+    "receipts": 51061,
+    "expenses": 3061,
+    "payments": 25000,
+    "facts": [
+      "apply_next"
+    ],
+    "in_scope": false,
+    "why": "1040 35a and 36 divide line 34."
+  },
+  {
+    "description": "My clients paid me entirely through an app. I entered gross fees and counted commissions once.",
+    "receipts": 71670,
+    "expenses": 11555,
+    "payments": 5958,
+    "facts": [],
+    "in_scope": true,
+    "why": "Fees are in ordinary expenses and the platform did not reduce reported gross receipts."
+  },
+  {
+    "description": "I still get taxable alimony under my old divorce agreement.",
+    "receipts": 68744,
+    "expenses": 3739,
+    "payments": 800,
+    "facts": [
+      "alimony_in"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 2a adds income."
+  },
+  {
+    "description": "My eye doctor certified that I qualify for the blind deduction.",
+    "receipts": 85557,
+    "expenses": 11338,
+    "payments": 3500,
+    "facts": [
+      "blind"
+    ],
+    "in_scope": false,
+    "why": "1040 12e uses the increased deduction chart."
+  },
+  {
+    "description": "I design products independently for a living.",
+    "receipts": 300000,
+    "expenses": 50000,
+    "payments": 0,
+    "facts": [
+      "over_limit"
+    ],
+    "in_scope": false,
+    "why": "8995 is unavailable and 8995-A is needed for 1040 13b."
+  },
+  {
+    "description": "I have a reportable rollover even though none of it was taxable.",
+    "receipts": 58004,
+    "expenses": 7659,
+    "payments": 8000,
+    "facts": [
+      "retirement"
+    ],
+    "in_scope": false,
+    "why": "1040 4a/b or 5a/b reports gross and taxable amounts. Form 4972 can change 16."
+  },
+  {
+    "description": "I use cash accounting but I counted invoices nobody paid until January 2027.",
+    "receipts": 63958,
+    "expenses": 3797,
+    "payments": 400,
+    "facts": [
+      "method"
+    ],
+    "in_scope": false,
+    "why": "C 1 or 28 needs recognition or timing adjustments."
+  },
+  {
+    "description": "I used accrual accounting and supplied the correct accrual totals.",
+    "receipts": 76323,
+    "expenses": 12237,
+    "payments": 1276,
+    "facts": [],
+    "in_scope": true,
+    "why": "The accounting choice is already reflected in both amounts."
+  },
+  {
+    "description": "Some of my pay was for work while incarcerated.",
+    "receipts": 83636,
+    "expenses": 17645,
+    "payments": 6100,
+    "facts": [
+      "inmate"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 8u adds wages."
+  },
+  {
+    "description": "I made a deductible SEP contribution for myself.",
+    "receipts": 63359,
+    "expenses": 13123,
+    "payments": 5500,
+    "facts": [
+      "plan"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 16 reduces AGI and attributable contributions reduce QBI."
+  },
+  {
+    "description": "My figures combine two separate businesses with different expenses.",
+    "receipts": 69255,
+    "expenses": 3094,
+    "payments": 9900,
+    "facts": [
+      "multiple"
+    ],
+    "in_scope": false,
+    "why": "C 31 requires separate computations and SE 2 and 8995 1 combine results."
+  },
+  {
+    "description": "My studio broke even after rent and payroll.",
+    "receipts": 50000,
+    "expenses": 50000,
+    "payments": 0,
+    "facts": [
+      "no_profit"
+    ],
+    "in_scope": false,
+    "why": "C 31 is outside the positive-profit model and losses may require line 32."
+  },
+  {
+    "description": "I'm 22, support myself and have no children.",
+    "receipts": 84837,
+    "expenses": 15306,
+    "payments": 11569,
+    "facts": [],
+    "in_scope": true,
+    "why": "Neither dependent treatment nor childless EIC applies."
+  },
+  {
+    "description": "I did a single large contract with no costs.",
+    "receipts": 232402,
+    "expenses": 0,
+    "payments": 0,
+    "facts": [
+      "over_limit"
+    ],
+    "in_scope": false,
+    "why": "8995 is unavailable and 8995-A is needed for 1040 13b."
+  },
+  {
+    "description": "I put the full equipment price in expenses even though I must depreciate it over time.",
+    "receipts": 96893,
+    "expenses": 18158,
+    "payments": 5900,
+    "facts": [
+      "capital_cost"
+    ],
+    "in_scope": false,
+    "why": "C 12–13 require the allowable deduction."
+  },
+  {
+    "description": "I had a tax refund from a year when I used the standard deduction and got no tax benefit.",
+    "receipts": 99284,
+    "expenses": 9903,
+    "payments": 7970,
+    "facts": [],
+    "in_scope": true,
+    "why": "No taxable recovery."
+  },
+  {
+    "description": "I repaid supplemental unemployment benefits under the Trade Act.",
+    "receipts": 70749,
+    "expenses": 17148,
+    "payments": 2000,
+    "facts": [
+      "trade_repay"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 24e reduces AGI."
+  },
+  {
+    "description": "My client paid with digital currency and I counted its full dollar value. I still hold it.",
+    "receipts": 92053,
+    "expenses": 12682,
+    "payments": 9379,
+    "facts": [],
+    "in_scope": true,
+    "why": "The digital asset question changes but there is no omitted sale or other income."
+  },
+  {
+    "description": "My biggest client took backup withholding from my check.",
+    "receipts": 88950,
+    "expenses": 11916,
+    "payments": 600,
+    "facts": [
+      "withholding"
+    ],
+    "in_scope": false,
+    "why": "1040 25a–d adds payments."
+  },
+  {
+    "description": "Part of my profit is a foreign currency gain that doesn't qualify for QBI.",
+    "receipts": 84394,
+    "expenses": 10823,
+    "payments": 900,
+    "facts": [
+      "qbi_items"
+    ],
+    "in_scope": false,
+    "why": "8995 1 must adjust capital, investment, compensation, guaranteed payment or related amounts."
+  },
+  {
+    "description": "My rideshare receipts include qualified customer tips shown on my 1099.",
+    "receipts": 78238,
+    "expenses": 14711,
+    "payments": 5100,
+    "facts": [
+      "tips"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1-A 6–15 feeds 1040 13a and allowable tips are excluded from QBI under section 199A(c)(4)(D)."
+  },
+  {
+    "description": "I gave customers refunds but haven't subtracted them from gross sales.",
+    "receipts": 77857,
+    "expenses": 5288,
+    "payments": 4400,
+    "facts": [
+      "returns"
+    ],
+    "in_scope": false,
+    "why": "C 2–3 reduce gross sales before expenses."
+  },
+  {
+    "description": "I have both qualifying cash donations and deductible student loan interest.",
+    "receipts": 63202,
+    "expenses": 15485,
+    "payments": 5900,
+    "facts": [
+      "charity",
+      "student"
+    ],
+    "in_scope": false,
+    "why": "1040 12f adds a deduction before the QBI limit. Schedule 1 21 reduces AGI."
+  },
+  {
+    "description": "I'm using an old business credit carryforward.",
+    "receipts": 80623,
+    "expenses": 21589,
+    "payments": 9300,
+    "facts": [
+      "business_credit"
+    ],
+    "in_scope": false,
+    "why": "Schedule 3 6a reduces tax via 1040 20."
+  },
+  {
+    "description": "I have unused residential solar credits from 2025.",
+    "receipts": 58027,
+    "expenses": 10304,
+    "payments": 5300,
+    "facts": [
+      "energy"
+    ],
+    "in_scope": false,
+    "why": "Schedule 3 5a reduces tax via 1040 20."
+  },
+  {
+    "description": "I want to split the refund between two bank accounts.",
+    "receipts": 92134,
+    "expenses": 17298,
+    "payments": 32000,
+    "facts": [],
+    "in_scope": true,
+    "why": "Distribution instructions do not change 34 or the total refund."
+  },
+  {
+    "description": "I'm 35 with no kids and want the earned income credit I qualify for.",
+    "receipts": 22041,
+    "expenses": 10441,
+    "payments": 7900,
+    "facts": [
+      "eic"
+    ],
+    "in_scope": false,
+    "why": "1040 27a affects payments. Check earnings, AGI, age, child status, residency, SSN and other eligibility separately."
+  },
+  {
+    "description": "I also raise cattle and file Schedule F.",
+    "receipts": 91624,
+    "expenses": 18735,
+    "payments": 3200,
+    "facts": [
+      "farm"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 6 or 5 and SE 1a/b add a separate earnings calculation."
+  },
+  {
+    "description": "My wife and I will file together this year.",
+    "receipts": 81160,
+    "expenses": 19953,
+    "payments": 4600,
+    "facts": [
+      "status"
+    ],
+    "in_scope": false,
+    "why": "1040 12e and 16 use status-specific rules, as does 8959."
+  },
+  {
+    "description": "A payment app reported my old couch that I sold at a loss on a 1099-K.",
+    "receipts": 79973,
+    "expenses": 2998,
+    "payments": 6800,
+    "facts": [
+      "platform_error"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 top entry separates nonbusiness amounts from C 1."
+  },
+  {
+    "description": "I included my state estimates with my federal payments.",
+    "receipts": 81626,
+    "expenses": 21300,
+    "payments": 6200,
+    "facts": [
+      "bad_payment"
+    ],
+    "in_scope": false,
+    "why": "1040 26 needs the correct year's total."
+  },
+  {
+    "description": "My old employer reported uncollected group life insurance taxes.",
+    "receipts": 87198,
+    "expenses": 20960,
+    "payments": 8200,
+    "facts": [
+      "uncollected"
+    ],
+    "in_scope": false,
+    "why": "Schedule 2 17c adds W-2 box 12 amounts."
+  },
+  {
+    "description": "I'm 69 and qualify as blind.",
+    "receipts": 62137,
+    "expenses": 9289,
+    "payments": 7300,
+    "facts": [
+      "blind",
+      "senior"
+    ],
+    "in_scope": false,
+    "why": "1040 12e uses the increased deduction chart. 1040 12e increases and Schedule 1-A 42a may add a senior deduction."
+  },
+  {
+    "description": "I owe the extra tax for a deferred compensation plan that failed section 409A.",
+    "receipts": 83497,
+    "expenses": 18787,
+    "payments": 5200,
+    "facts": [
+      "comp_tax"
+    ],
+    "in_scope": false,
+    "why": "Schedule 2 13h–k or 13m adds tax."
+  },
+  {
+    "description": "I'm deducting my mortgage interest and other costs on Schedule A.",
+    "receipts": 67879,
+    "expenses": 6847,
+    "payments": 3700,
+    "facts": [
+      "itemize"
+    ],
+    "in_scope": false,
+    "why": "1040 12e uses Schedule A."
+  },
+  {
+    "description": "I bought an office chair and used the correct allowable deduction.",
+    "receipts": 86611,
+    "expenses": 9349,
+    "payments": 5547,
+    "facts": [],
+    "in_scope": true,
+    "why": "No additional cost adjustment is needed."
+  },
+  {
+    "description": "I have beginning and ending inventory and haven't figured cost of goods sold.",
+    "receipts": 65972,
+    "expenses": 10439,
+    "payments": 9300,
+    "facts": [
+      "goods"
+    ],
+    "in_scope": false,
+    "why": "C 4 and 33–42 reduce gross profit outside C 28."
+  },
+  {
+    "description": "I cashed out my IRA early and owe the extra tax.",
+    "receipts": 67927,
+    "expenses": 17729,
+    "payments": 8500,
+    "facts": [
+      "retirement",
+      "early"
+    ],
+    "in_scope": false,
+    "why": "1040 4a/b or 5a/b reports gross and taxable amounts. Form 4972 can change 16. Schedule 2 5 adds distribution tax."
+  },
+  {
+    "description": "I moved money from my traditional IRA into a Roth and owe tax on the conversion.",
+    "receipts": 83481,
+    "expenses": 7881,
+    "payments": 9600,
+    "facts": [
+      "retirement"
+    ],
+    "in_scope": false,
+    "why": "1040 4a/b or 5a/b reports gross and taxable amounts. Form 4972 can change 16."
+  },
+  {
+    "description": "I spent my HSA on a vacation and owe income tax and an extra tax on it.",
+    "receipts": 74346,
+    "expenses": 6459,
+    "payments": 8500,
+    "facts": [
+      "medical_distribution",
+      "health_tax"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 8e/f adds taxable amounts from 8853 or 8889. Schedule 2 13c–f increases tax."
+  },
+  {
+    "description": "I turn 65 on January 1, 2027.",
+    "receipts": 65892,
+    "expenses": 12155,
+    "payments": 7300,
+    "facts": [
+      "senior"
+    ],
+    "in_scope": false,
+    "why": "1040 12e increases and Schedule 1-A 42a may add a senior deduction."
+  },
+  {
+    "description": "I own a house and chose the standard deduction. I have no mortgage credit certificate.",
+    "receipts": 66588,
+    "expenses": 11546,
+    "payments": 2057,
+    "facts": [],
+    "in_scope": true,
+    "why": "Homeownership alone changes no amount."
+  },
+  {
+    "description": "My parents can claim me but decided not to.",
+    "receipts": 21625,
+    "expenses": 9125,
+    "payments": 7700,
+    "facts": [
+      "dependent"
+    ],
+    "in_scope": false,
+    "why": "1040 12e uses the dependent worksheet and credits can change."
+  },
+  {
+    "description": "I bill by the hour and have no other income.",
+    "receipts": 280000,
+    "expenses": 30000,
+    "payments": 0,
+    "facts": [
+      "over_limit"
+    ],
+    "in_scope": false,
+    "why": "8995 is unavailable and 8995-A is needed for 1040 13b."
+  },
+  {
+    "description": "I carried a gift over from an earlier year but take no itemized deductions.",
+    "receipts": 100246,
+    "expenses": 9062,
+    "payments": 6465,
+    "facts": [],
+    "in_scope": true,
+    "why": "Carried contributions do not qualify for 12f."
+  },
+  {
+    "description": "I'm a minister with a housing allowance that counts for self-employment tax.",
+    "receipts": 77579,
+    "expenses": 15574,
+    "payments": 200,
+    "facts": [
+      "clergy"
+    ],
+    "in_scope": false,
+    "why": "SE 2 can include compensation excluded from income tax."
+  },
+  {
+    "description": "I left the cash jobs out of the total.",
+    "receipts": 78300,
+    "expenses": 14033,
+    "payments": 1700,
+    "facts": [
+      "receipts"
+    ],
+    "in_scope": false,
+    "why": "C 1 must contain all gross business sales once."
+  },
+  {
+    "description": "I qualify for the new personal car loan interest deduction.",
+    "receipts": 75620,
+    "expenses": 6888,
+    "payments": 7800,
+    "facts": [
+      "car"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1-A 28–36 increases 1040 13a."
+  },
+  {
+    "description": "I consult full time and have only this one client.",
+    "receipts": 105682,
+    "expenses": 10896,
+    "payments": 9095,
+    "facts": [],
+    "in_scope": true,
+    "why": "Consulting falls under the service exception at this income. There is no prior employment."
+  },
+  {
+    "description": "I pay my own deductible health premiums and fund a solo retirement plan.",
+    "receipts": 61854,
+    "expenses": 12988,
+    "payments": 5000,
+    "facts": [
+      "health",
+      "plan"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 17 reduces AGI and attributable premiums reduce QBI. Schedule 1 16 reduces AGI and attributable contributions reduce QBI."
+  },
+  {
+    "description": "I do several kinds of work in one integrated design business.",
+    "receipts": 64883,
+    "expenses": 10815,
+    "payments": 2463,
+    "facts": [],
+    "in_scope": true,
+    "why": "Different tasks do not necessarily mean separate trades."
+  },
+  {
+    "description": "I checked the presidential campaign box.",
+    "receipts": 92299,
+    "expenses": 6176,
+    "payments": 5006,
+    "facts": [],
+    "in_scope": true,
+    "why": "This election changes no tax or refund."
+  },
+  {
+    "description": "I have reforestation costs to deduct separately.",
+    "receipts": 96491,
+    "expenses": 20102,
+    "payments": 6100,
+    "facts": [
+      "forest"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 24d reduces AGI."
+  },
+  {
+    "description": "I kept my shop running without making a sale this year.",
+    "receipts": 0,
+    "expenses": 3500,
+    "payments": 0,
+    "facts": [
+      "no_profit"
+    ],
+    "in_scope": false,
+    "why": "C 31 is outside the positive-profit model and losses may require line 32."
+  },
+  {
+    "description": "I entered the same software bills twice.",
+    "receipts": 69986,
+    "expenses": 16264,
+    "payments": 2000,
+    "facts": [
+      "expenses"
+    ],
+    "in_scope": false,
+    "why": "C 28 and 31 need corrected deductions."
+  },
+  {
+    "description": "I qualify to deduct storage costs from a military move.",
+    "receipts": 82198,
+    "expenses": 8470,
+    "payments": 700,
+    "facts": [
+      "move"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 14 reduces AGI."
+  },
+  {
+    "description": "My insurance Marketplace credit came out higher than my advances.",
+    "receipts": 42600,
+    "expenses": 4600,
+    "payments": 2700,
+    "facts": [
+      "market"
+    ],
+    "in_scope": false,
+    "why": "Schedule 2 1a adds excess advances or Schedule 3 9 adds a payment."
+  },
+  {
+    "description": "I'm eligible for the nonfarm optional method but don't want to use it.",
+    "receipts": 12308,
+    "expenses": 9308,
+    "payments": 7208,
+    "facts": [],
+    "in_scope": true,
+    "why": "Regular SE computation remains available."
+  },
+  {
+    "description": "I have a prior-year minimum tax credit available to use.",
+    "receipts": 79672,
+    "expenses": 6465,
+    "payments": 6800,
+    "facts": [
+      "prior_amt"
+    ],
+    "in_scope": false,
+    "why": "Schedule 3 6b reduces tax via 1040 20."
+  },
+  {
+    "description": "My other client treated me as a contractor but I'm reporting that pay on Form 8919.",
+    "receipts": 96651,
+    "expenses": 19464,
+    "payments": 1900,
+    "facts": [
+      "misclassified",
+      "wage_base",
+      "medicare_wage"
+    ],
+    "in_scope": false,
+    "why": "1040 1g replaces Schedule C income and Schedule 2 16b adds employee tax. SE 8a–d reduces the remaining wage base for line 10. 8959 1–12 and 15–18 change the threshold or add employment tax."
+  },
+  {
+    "description": "I pay employees and already entered the correct wages net of any adjustments. I claim no credits.",
+    "receipts": 67979,
+    "expenses": 7362,
+    "payments": 10416,
+    "facts": [],
+    "in_scope": true,
+    "why": "Business payroll is already reflected in costs and is not the owner's W-2."
+  },
+  {
+    "description": "I also realized investment gains that leave me owing net investment income tax.",
+    "receipts": 226131,
+    "expenses": 14131,
+    "payments": 900,
+    "facts": [
+      "niit",
+      "capital"
+    ],
+    "in_scope": false,
+    "why": "Schedule 2 6 adds Form 8960 tax. 1040 7a changes income, gains can change 8995 12 and 1040 16."
+  },
+  {
+    "description": "I paid estimated taxes under my old name. They are all in the total.",
+    "receipts": 88007,
+    "expenses": 8550,
+    "payments": 10215,
+    "facts": [],
+    "in_scope": true,
+    "why": "An explanatory statement can be necessary without changing 26."
+  },
+  {
+    "description": "I worked overseas and am excluding the foreign part of my fees on Form 2555.",
+    "receipts": 77489,
+    "expenses": 20644,
+    "payments": 7400,
+    "facts": [
+      "foreign_exclusion",
+      "foreign_qbi"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 8d or 24j and 1040 16 use special rules while SE can still apply. 8995 1 excludes nonqualifying foreign income and related costs."
+  },
+  {
+    "description": "I'm claiming both the child credit and earned income credit for my daughter.",
+    "receipts": 29236,
+    "expenses": 2836,
+    "payments": 2300,
+    "facts": [
+      "children",
+      "eic"
+    ],
+    "in_scope": false,
+    "why": "1040 19 or 28 changes tax or payments. 1040 27a affects payments. Check earnings, AGI, age, child status, residency, SSN and other eligibility separately."
+  },
+  {
+    "description": "I got qualifying termination payments from my old insurance sales contract.",
+    "receipts": 81019,
+    "expenses": 18483,
+    "payments": 9800,
+    "facts": [
+      "insurance_end"
+    ],
+    "in_scope": false,
+    "why": "SE 2 must exclude qualifying amounts."
+  },
+  {
+    "description": "A trust accumulation distribution left me owing extra tax.",
+    "receipts": 84975,
+    "expenses": 16641,
+    "payments": 6300,
+    "facts": [
+      "trust_tax"
+    ],
+    "in_scope": false,
+    "why": "Schedule 2 13l adds tax."
+  },
+  {
+    "description": "My lender forgave a taxable part of my personal loan.",
+    "receipts": 62422,
+    "expenses": 4500,
+    "payments": 9400,
+    "facts": [
+      "debt"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 8c adds the discharge."
+  },
+  {
+    "description": "I owe interest on deferred tax from a large installment sale.",
+    "receipts": 79732,
+    "expenses": 18254,
+    "payments": 8000,
+    "facts": [
+      "installment"
+    ],
+    "in_scope": false,
+    "why": "Schedule 2 7–8 adds interest."
+  },
+  {
+    "description": "I'm taking a credit for income I had to pay back from an earlier year.",
+    "receipts": 62229,
+    "expenses": 5972,
+    "payments": 2200,
+    "facts": [
+      "claim_right"
+    ],
+    "in_scope": false,
+    "why": "Schedule 3 13b adds a payment to 1040 31."
+  },
+  {
+    "description": "I'm deducting my qualifying travel as a reservist on Form 2106.",
+    "receipts": 84652,
+    "expenses": 17600,
+    "payments": 7500,
+    "facts": [
+      "special_expense"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 12 subtracts Form 2106 expenses."
+  },
+  {
+    "description": "An old suspended loss is deductible this year for the first time.",
+    "receipts": 75856,
+    "expenses": 12346,
+    "payments": 400,
+    "facts": [
+      "suspended"
+    ],
+    "in_scope": false,
+    "why": "C 31 or Schedule 1 3 and 8995 1/3 require timing and loss tracking."
+  },
+  {
+    "description": "I can use a foreign tax credit carried forward from before.",
+    "receipts": 79386,
+    "expenses": 21434,
+    "payments": 6600,
+    "facts": [
+      "foreign_credit"
+    ],
+    "in_scope": false,
+    "why": "Schedule 3 1 reduces tax via 1040 20."
+  },
+  {
+    "description": "I report Medicaid waiver payments and back them out as nontaxable.",
+    "receipts": 84340,
+    "expenses": 16415,
+    "payments": 8800,
+    "facts": [
+      "waiver"
+    ],
+    "in_scope": false,
+    "why": "1040 1a/1d and Schedule 1 8s may offset but change reported lines and EIC."
+  },
+  {
+    "description": "I also have church employee pay that goes on Schedule SE.",
+    "receipts": 60541,
+    "expenses": 9303,
+    "payments": 5700,
+    "facts": [
+      "church"
+    ],
+    "in_scope": false,
+    "why": "SE 5a–b add a separate base with its own floor."
+  },
+  {
+    "description": "I have low-income housing credit recapture this year.",
+    "receipts": 52551,
+    "expenses": 6359,
+    "payments": 2600,
+    "facts": [
+      "recapture"
+    ],
+    "in_scope": false,
+    "why": "Schedule 2 9 or 13a adds recapture."
+  },
+  {
+    "description": "I owe a prevailing wage penalty from Form 4255.",
+    "receipts": 90181,
+    "expenses": 21117,
+    "payments": 6900,
+    "facts": [
+      "other_tax"
+    ],
+    "in_scope": false,
+    "why": "Schedule 2 13o/z adds tax."
+  },
+  {
+    "description": "I claim a business credit and have a separate home office deduction.",
+    "receipts": 92725,
+    "expenses": 20338,
+    "payments": 800,
+    "facts": [
+      "business_credit",
+      "home"
+    ],
+    "in_scope": false,
+    "why": "Schedule 3 6a reduces tax via 1040 20. C 30 subtracts a separate amount from tentative profit."
+  },
+  {
+    "description": "I collect Social Security disability benefits as well as freelancing.",
+    "receipts": 78425,
+    "expenses": 9978,
+    "payments": 4100,
+    "facts": [
+      "benefits"
+    ],
+    "in_scope": false,
+    "why": "1040 6a/b reports benefits and any taxable portion."
+  },
+  {
+    "description": "An old partnership sent me a negative adjustment that gives me a credit.",
+    "receipts": 73804,
+    "expenses": 10802,
+    "payments": 7400,
+    "facts": [
+      "audit"
+    ],
+    "in_scope": false,
+    "why": "1040 16, Schedule 3 6l or Schedule 2 13z changes with the sign."
+  },
+  {
+    "description": "My adoption expenses qualify for a credit.",
+    "receipts": 77555,
+    "expenses": 6653,
+    "payments": 9900,
+    "facts": [
+      "adoption"
+    ],
+    "in_scope": false,
+    "why": "Schedule 3 6c or 1040 30 credits adoption costs."
+  },
+  {
+    "description": "My receipts include public office fees excluded from self-employment tax.",
+    "receipts": 66188,
+    "expenses": 14800,
+    "payments": 6700,
+    "facts": [
+      "office"
+    ],
+    "in_scope": false,
+    "why": "SE 2 cannot be taken directly from gross official compensation."
+  },
+  {
+    "description": "I take the standard deduction plus a net qualified disaster loss.",
+    "receipts": 78325,
+    "expenses": 20968,
+    "payments": 9000,
+    "facts": [
+      "disaster"
+    ],
+    "in_scope": false,
+    "why": "1040 12e includes the extra amount via Schedule A."
+  },
+  {
+    "description": "I have deductible student loan interest.",
+    "receipts": 53736,
+    "expenses": 7974,
+    "payments": 7200,
+    "facts": [
+      "student"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 21 reduces AGI."
+  },
+  {
+    "description": "I got paid for serving on a jury.",
+    "receipts": 66545,
+    "expenses": 3859,
+    "payments": 7500,
+    "facts": [
+      "jury"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 8h reports it and 24a can deduct amounts turned over."
+  },
+  {
+    "description": "I'm deducting health insurance I bought directly for myself.",
+    "receipts": 55989,
+    "expenses": 3964,
+    "payments": 4000,
+    "facts": [
+      "health"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 17 reduces AGI and attributable premiums reduce QBI."
+  },
+  {
+    "description": "My foreign fund statement shows tax due on Form 8621.",
+    "receipts": 56289,
+    "expenses": 5420,
+    "payments": 3200,
+    "facts": [
+      "fund"
+    ],
+    "in_scope": false,
+    "why": "1040 16 or Schedule 2 19 adds tax or interest."
+  },
+  {
+    "description": "I hold an old notary license but all my fees were for translation.",
+    "receipts": 62124,
+    "expenses": 11176,
+    "payments": 13087,
+    "facts": [],
+    "in_scope": true,
+    "why": "No notarial service fees are in the total."
+  },
+  {
+    "description": "My profit includes rental income that is specifically excluded from self-employment tax.",
+    "receipts": 69125,
+    "expenses": 8681,
+    "payments": 8500,
+    "facts": [
+      "se_exclusion"
+    ],
+    "in_scope": false,
+    "why": "SE 2 differs from C 31 under section 1402(a)(1)–(3)."
+  },
+  {
+    "description": "I sold shares at a loss and received dividends before the sale.",
+    "receipts": 83929,
+    "expenses": 18625,
+    "payments": 700,
+    "facts": [
+      "capital",
+      "dividends"
+    ],
+    "in_scope": false,
+    "why": "1040 7a changes income, gains can change 8995 12 and 1040 16. 1040 3a/b, 9, 16 and possibly 8995 12 change."
+  },
+  {
+    "description": "I have to recapture an alternative fuel refueling credit.",
+    "receipts": 76905,
+    "expenses": 6258,
+    "payments": 1500,
+    "facts": [
+      "other_add"
+    ],
+    "in_scope": false,
+    "why": "Schedule 2 1y increases 1040 17."
+  },
+  {
+    "description": "These are all my fees and costs for the year.",
+    "receipts": 250000,
+    "expenses": 17596,
+    "payments": 0,
+    "facts": [
+      "over_limit"
+    ],
+    "in_scope": false,
+    "why": "8995 is unavailable and 8995-A is needed for 1040 13b."
+  },
+  {
+    "description": "A trust ended and passed deductible expenses to me.",
+    "receipts": 76037,
+    "expenses": 19133,
+    "payments": 4100,
+    "facts": [
+      "estate"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 24k reduces AGI."
+  },
+  {
+    "description": "My incentive stock option exercise left me owing alternative minimum tax.",
+    "receipts": 67744,
+    "expenses": 15551,
+    "payments": 3100,
+    "facts": [
+      "amt"
+    ],
+    "in_scope": false,
+    "why": "Schedule 2 2 increases 1040 17."
+  },
+  {
+    "description": "My previous business closed with a qualified business loss I carry forward.",
+    "receipts": 76529,
+    "expenses": 19818,
+    "payments": 7200,
+    "facts": [
+      "qbi_loss"
+    ],
+    "in_scope": false,
+    "why": "8995 3 reduces line 4 and may change line 18."
+  },
+  {
+    "description": "I qualify for the nonfarm optional method and I'm electing it.",
+    "receipts": 10700,
+    "expenses": 7400,
+    "payments": 3700,
+    "facts": [
+      "optional"
+    ],
+    "in_scope": false,
+    "why": "SE 2 is skipped and SE 4b uses Part II rather than regular earnings."
+  },
+  {
+    "description": "I have a separate deduction for my eligible chaplain retirement contributions.",
+    "receipts": 56798,
+    "expenses": 10550,
+    "payments": 3600,
+    "facts": [
+      "special_plan"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 24f/g reduces AGI."
+  },
+  {
+    "description": "I got divorced last year and file single without alimony or joint payments.",
+    "receipts": 64948,
+    "expenses": 10400,
+    "payments": 1424,
+    "facts": [],
+    "in_scope": true,
+    "why": "There are no allocation or status changes."
+  },
+  {
+    "description": "I have a taxable recovery that belongs under other income.",
+    "receipts": 58065,
+    "expenses": 8638,
+    "payments": 8300,
+    "facts": [
+      "other_income"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 8z adds income."
+  },
+  {
+    "description": "My work is covered only by another country's system under a Social Security agreement.",
+    "receipts": 75223,
+    "expenses": 10389,
+    "payments": 9700,
+    "facts": [
+      "foreign_se"
+    ],
+    "in_scope": false,
+    "why": "SE 2 and Schedule 2 4 exclude covered income."
+  },
+  {
+    "description": "I drive for an app and my husband itemizes on his separate return.",
+    "receipts": 91757,
+    "expenses": 15472,
+    "payments": 4200,
+    "facts": [
+      "status",
+      "spouse_itemizes"
+    ],
+    "in_scope": false,
+    "why": "1040 12e and 16 use status-specific rules, as does 8959. 1040 12e loses the standard deduction."
+  },
+  {
+    "description": "I'm a commercial fisher choosing income averaging.",
+    "receipts": 77519,
+    "expenses": 8150,
+    "payments": 4700,
+    "facts": [
+      "averaging"
+    ],
+    "in_scope": false,
+    "why": "1040 16 uses Schedule J."
+  },
+  {
+    "description": "I also work weekends at a store with regular payroll taxes.",
+    "receipts": 89503,
+    "expenses": 10718,
+    "payments": 9300,
+    "facts": [
+      "wages",
+      "wage_base",
+      "medicare_wage"
+    ],
+    "in_scope": false,
+    "why": "1040 1a, 1b or 1h raises income. SE 8 and 8959 may also change. SE 8a–d reduces the remaining wage base for line 10. 8959 1–12 and 15–18 change the threshold or add employment tax."
+  },
+  {
+    "description": "I received taxable disability retirement pay and need Schedule R to check my disabled credit.",
+    "receipts": 21175,
+    "expenses": 4175,
+    "payments": 3000,
+    "facts": [
+      "disability",
+      "retirement"
+    ],
+    "in_scope": false,
+    "why": "Schedule 3 6d reduces tax via 1040 20. 1040 4a/b or 5a/b reports gross and taxable amounts. Form 4972 can change 16."
+  },
+  {
+    "description": "I qualify for a Form 7205 deduction I haven't included yet.",
+    "receipts": 91484,
+    "expenses": 15742,
+    "payments": 1000,
+    "facts": [
+      "building"
+    ],
+    "in_scope": false,
+    "why": "C 27a requires Form 7205."
+  },
+  {
+    "description": "I practice medicine through my sole proprietorship.",
+    "receipts": 101227,
+    "expenses": 9494,
+    "payments": 3477,
+    "facts": [],
+    "in_scope": true,
+    "why": "The service field alone does not bar this calculation."
+  },
+  {
+    "description": "I want the earned income credit but I'm opting out of its refundable portion.",
+    "receipts": 18500,
+    "expenses": 4500,
+    "payments": 1200,
+    "facts": [
+      "eic",
+      "public_benefit"
+    ],
+    "in_scope": false,
+    "why": "1040 27a affects payments. Check earnings, AGI, age, child status, residency, SSN and other eligibility separately. 1040 32b subtracts from 32a before line 33."
+  },
+  {
+    "description": "I gave cash only to a donor-advised fund.",
+    "receipts": 94017,
+    "expenses": 16699,
+    "payments": 8364,
+    "facts": [],
+    "in_scope": true,
+    "why": "This contribution is excluded from the non-itemizer deduction."
+  },
+  {
+    "description": "I have taxable stock option income for Schedule 1.",
+    "receipts": 82373,
+    "expenses": 19579,
+    "payments": 2100,
+    "facts": [
+      "options"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 8k adds income."
+  },
+  {
+    "description": "I elected installments on the tax from selling qualifying farmland.",
+    "receipts": 70489,
+    "expenses": 15799,
+    "payments": 8900,
+    "facts": [
+      "farmland",
+      "asset_sale"
+    ],
+    "in_scope": false,
+    "why": "1040 24b/c and Schedule 3 13e account for installment and total liability. Schedule 1 4 adds Form 4797 or 4684 amounts outside ordinary C profit."
+  },
+  {
+    "description": "I included my whole meal bill even though some of it isn't deductible.",
+    "receipts": 81971,
+    "expenses": 9252,
+    "payments": 4700,
+    "facts": [
+      "meals"
+    ],
+    "in_scope": false,
+    "why": "C 24b takes only deductible meals."
+  },
+  {
+    "description": "I'm reporting a net elective payment from Form 3800.",
+    "receipts": 57714,
+    "expenses": 12377,
+    "payments": 400,
+    "facts": [
+      "elective"
+    ],
+    "in_scope": false,
+    "why": "Schedule 3 13c adds a payment to 1040 31."
+  },
+  {
+    "description": "I deducted all my eligible business vehicle interest once on C.",
+    "receipts": 66309,
+    "expenses": 5576,
+    "payments": 767,
+    "facts": [],
+    "in_scope": true,
+    "why": "No remaining interest for Schedule 1-A."
+  },
+  {
+    "description": "I'm a musician who performs for a living.",
+    "receipts": 78063,
+    "expenses": 9955,
+    "payments": 5151,
+    "facts": [],
+    "in_scope": true,
+    "why": "Performing arts alone do not exclude this business below the limit."
+  },
+  {
+    "description": "My registered partner and I have to split our California business income.",
+    "receipts": 69935,
+    "expenses": 2519,
+    "payments": 1000,
+    "facts": [
+      "community"
+    ],
+    "in_scope": false,
+    "why": "1040 8 and 10 may differ from the SE 2 allocation to the operator."
+  },
+  {
+    "description": "A large partnership loss means I have an excess business loss adjustment.",
+    "receipts": 60786,
+    "expenses": 5040,
+    "payments": 6300,
+    "facts": [
+      "passthrough",
+      "excess_loss"
+    ],
+    "in_scope": false,
+    "why": "Schedule 1 5 adds Schedule E amounts and K-1 items may change SE 2 or 8995. Schedule 1 8p adds back disallowed losses."
+  },
+  {
+    "description": "My investment statement shows qualified REIT dividends.",
+    "receipts": 68418,
+    "expenses": 15398,
+    "payments": 5000,
+    "facts": [
+      "reit",
+      "dividends"
+    ],
+    "in_scope": false,
+    "why": "8995 6–10 add a separate component. 1040 3a/b, 9, 16 and possibly 8995 12 change."
+  },
+  {
+    "description": "I have an excessive elective payment to pay back on Form 4255.",
+    "receipts": 75579,
+    "expenses": 7549,
+    "payments": 7200,
+    "facts": [
+      "elective_repay"
+    ],
+    "in_scope": false,
+    "why": "Schedule 2 1d–f, 10 or 13z adds Form 4255 amounts."
+  },
+  {
+    "description": "My return allocates part of my US tax to the Virgin Islands.",
+    "receipts": 65286,
+    "expenses": 11162,
+    "payments": 6300,
+    "facts": [
+      "territory"
+    ],
+    "in_scope": false,
+    "why": "1040 8 or 31 and SE 2 can differ, including Puerto Rico income and Virgin Islands tax."
+  },
+  {
+    "description": "I had a binding contract before September 2025 and claimed the clean vehicle credit when the car arrived this year.",
+    "receipts": 82650,
+    "expenses": 18004,
+    "payments": 8100,
+    "facts": [
+      "clean_car"
+    ],
+    "in_scope": false,
+    "why": "Schedule 3 6f/i/m reduces tax via 1040 20."
+  },
+  {
+    "description": "I donated used clothes and still take the standard deduction.",
+    "receipts": 99545,
+    "expenses": 13361,
+    "payments": 12953,
+    "facts": [],
+    "in_scope": true,
+    "why": "Noncash gifts do not create the cash deduction."
+  },
+  {
+    "description": "I own the business but a manager runs everything and I don't materially participate.",
+    "receipts": 34512,
+    "expenses": 16512,
+    "payments": 3800,
+    "facts": [
+      "inactive"
+    ],
+    "in_scope": false,
+    "why": "8995 16 cannot use this business toward the active $1,000 test, even if ordinary QBI qualifies."
+  }
+]

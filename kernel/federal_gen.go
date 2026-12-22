@@ -2559,6 +2559,267 @@ func partnershipInterestSaleWithholding(amountRealized int64) int64 {
 	return halfUp(amountRealized*foreignPartnerSaleRate, rateScale)
 }
 
+// WholeDollars computes an amount rounded to whole dollars: cents under 50 are dropped, 50 cents or
+// more go up to the next dollar.
+//
+// Law: IRC 6102(a)(2); Instructions for Form 1040 (2026), Rounding Off to Whole Dollars
+//
+// Arguments:
+//   - amount: Amount with cents, added up before rounding (cents)
+func WholeDollars(amount int64) (int64, error) {
+	if amount < 0 || amount > 1_000_000_000_000 {
+		return 0, &RangeError{"WholeDollars", "amount", amount, 0, 1_000_000_000_000}
+	}
+	return wholeDollars(amount), nil
+}
+
+func wholeDollars(amount int64) int64 {
+	return halfUp(amount, wholeDollar) * wholeDollar
+}
+
+// ScheduleSeNetEarnings computes 92.35% of the profit in whole dollars, or zero if the exact amount is
+// under $400. A profit of $433 gives $399.88 before rounding, so no tax is due, although the rounded
+// line shows $400.
+//
+// Law: IRC 1402(a)(12), (b)(2); Schedule SE (2026), lines 4a to 6
+//
+// Arguments:
+//   - profit: Net profit from Schedule C, line 31 (cents)
+func ScheduleSeNetEarnings(profit int64) (int64, error) {
+	if profit < 0 || profit > 10_000_000_000 {
+		return 0, &RangeError{"ScheduleSeNetEarnings", "profit", profit, 0, 10_000_000_000}
+	}
+	return scheduleSeNetEarnings(profit), nil
+}
+
+func scheduleSeNetEarnings(profit int64) int64 {
+	scaled := profit * (rateScale*2 - (selfEmploymentSsRate + selfEmploymentMedicareRate))
+	if selfEmploymentFloor*(rateScale*2) <= scaled {
+		return halfUp(scaled, rateScale*2*wholeDollar) * wholeDollar
+	}
+	return 0
+}
+
+// ScheduleSeSocialSecurity computes 12.4% of net earnings up to $184,500 less wages that already bore
+// Social Security tax, in whole dollars.
+//
+// Law: IRC 1401(a), 1402(b)(1); Schedule SE (2026), lines 7 to 10
+//
+// Arguments:
+//   - netEarnings: Net earnings, Schedule SE, line 6 (cents)
+//   - ssWages: Social Security wages received as an employee this year (cents)
+func ScheduleSeSocialSecurity(netEarnings, ssWages int64) (int64, error) {
+	if netEarnings < 0 || netEarnings > 10_000_000_000 {
+		return 0, &RangeError{"ScheduleSeSocialSecurity", "netEarnings", netEarnings, 0, 10_000_000_000}
+	}
+	if ssWages < 0 || ssWages > 1_000_000_000_000 {
+		return 0, &RangeError{"ScheduleSeSocialSecurity", "ssWages", ssWages, 0, 1_000_000_000_000}
+	}
+	return scheduleSeSocialSecurity(netEarnings, ssWages), nil
+}
+
+func scheduleSeSocialSecurity(netEarnings, ssWages int64) int64 {
+	return halfUp(min(netEarnings, max(0, ssWageBase-ssWages))*selfEmploymentSsRate, rateScale*wholeDollar) * wholeDollar
+}
+
+// ScheduleSeMedicare computes 2.9% of all net earnings, in whole dollars.
+//
+// Law: IRC 1401(b)(1); Schedule SE (2026), line 11
+//
+// Arguments:
+//   - netEarnings: Net earnings, Schedule SE, line 6 (cents)
+func ScheduleSeMedicare(netEarnings int64) (int64, error) {
+	if netEarnings < 0 || netEarnings > 10_000_000_000 {
+		return 0, &RangeError{"ScheduleSeMedicare", "netEarnings", netEarnings, 0, 10_000_000_000}
+	}
+	return scheduleSeMedicare(netEarnings), nil
+}
+
+func scheduleSeMedicare(netEarnings int64) int64 {
+	return halfUp(netEarnings*selfEmploymentMedicareRate, rateScale*wholeDollar) * wholeDollar
+}
+
+// ScheduleSeDeduction computes one-half of the self-employment tax, in whole dollars; half a dollar
+// goes up.
+//
+// Law: IRC 164(f)(1); Schedule SE (2026), line 13
+//
+// Arguments:
+//   - seTax: Self-employment tax, Schedule SE, line 12 (cents)
+func ScheduleSeDeduction(seTax int64) (int64, error) {
+	if seTax < 0 || seTax > 1_000_000_000_000 {
+		return 0, &RangeError{"ScheduleSeDeduction", "seTax", seTax, 0, 1_000_000_000_000}
+	}
+	return scheduleSeDeduction(seTax), nil
+}
+
+func scheduleSeDeduction(seTax int64) int64 {
+	return halfUp(seTax, 2*wholeDollar) * wholeDollar
+}
+
+// Form8959SelfEmployment computes 0.9% of net earnings above $200,000, in whole dollars, for a person
+// who is not married and has no wages.
+//
+// Law: IRC 1401(b)(2)(A)(iii); Form 8959 (2026), Part II
+//
+// Arguments:
+//   - netEarnings: Net earnings, Schedule SE, line 6 (cents)
+func Form8959SelfEmployment(netEarnings int64) (int64, error) {
+	if netEarnings < 0 || netEarnings > 10_000_000_000 {
+		return 0, &RangeError{"Form8959SelfEmployment", "netEarnings", netEarnings, 0, 10_000_000_000}
+	}
+	return form8959SelfEmployment(netEarnings), nil
+}
+
+func form8959SelfEmployment(netEarnings int64) int64 {
+	return halfUp(max(0, netEarnings-additionalMedicareFromOther)*additionalMedicareRate, rateScale*wholeDollar) * wholeDollar
+}
+
+// Form8995TwentyPercent computes 20% of an amount, in whole dollars. Form 8995 takes it once of
+// business income and once of taxable income.
+//
+// Law: IRC 199A(a); Form 8995 (2026), lines 5 and 14
+//
+// Arguments:
+//   - amount: Business income (line 4) or taxable income less net capital gain (line 13) (cents)
+func Form8995TwentyPercent(amount int64) (int64, error) {
+	if amount < 0 || amount > 1_000_000_000_000 {
+		return 0, &RangeError{"Form8995TwentyPercent", "amount", amount, 0, 1_000_000_000_000}
+	}
+	return form8995TwentyPercent(amount), nil
+}
+
+func form8995TwentyPercent(amount int64) int64 {
+	return halfUp(amount*qbiRate, rateScale*wholeDollar) * wholeDollar
+}
+
+// Form8995Minimum computes $400 when the business income of a person who takes part in the business is
+// at least $1,000, otherwise nothing.
+//
+// Law: IRC 199A(i); Form 8995 (2026), line 16
+//
+// Arguments:
+//   - businessIncome: Qualified business income, Form 8995, line 4 (cents)
+func Form8995Minimum(businessIncome int64) (int64, error) {
+	if businessIncome < 0 || businessIncome > 1_000_000_000_000 {
+		return 0, &RangeError{"Form8995Minimum", "businessIncome", businessIncome, 0, 1_000_000_000_000}
+	}
+	return form8995Minimum(businessIncome), nil
+}
+
+func form8995Minimum(businessIncome int64) int64 {
+	if qbiMinimumFrom <= businessIncome {
+		return qbiMinimumDeduction
+	}
+	return 0
+}
+
+// Form8995Allowed computes 1 if taxable income before the business income deduction is at or below the
+// limit up to which wages and property do not matter, otherwise 0.
+//
+// Law: IRC 199A(b)(3)(A), (e)(2); Form 8995 (2026); Rev. Proc. 2025-32, sec. 4.26
+//
+// Arguments:
+//   - taxableIncome: Taxable income before this deduction, Form 8995, line 11 (cents)
+//   - status: Filing status (0 Single, 1 Married filing jointly, 2 Head of household, 3 Married filing separately)
+func Form8995Allowed(taxableIncome, status int64) (int64, error) {
+	if taxableIncome < 0 || taxableIncome > 1_000_000_000_000 {
+		return 0, &RangeError{"Form8995Allowed", "taxableIncome", taxableIncome, 0, 1_000_000_000_000}
+	}
+	if status < 0 || status > 3 {
+		return 0, &RangeError{"Form8995Allowed", "status", status, 0, 3}
+	}
+	return form8995Allowed(taxableIncome, status), nil
+}
+
+func form8995Allowed(taxableIncome, status int64) int64 {
+	if taxableIncome <= qbiThreshold(status) {
+		return 1
+	}
+	return 0
+}
+
+// EarnedIncomeCreditPossible computes 1 if adjusted gross income is below the amount at which the
+// credit for a person without children ends (not a joint return), otherwise 0. It does not look at age
+// or residence: 1 means that somebody has to check.
+//
+// Law: IRC 32(a), (b); Rev. Proc. 2025-32, sec. 4.06
+//
+// Arguments:
+//   - adjustedIncome: Adjusted gross income; for a business owner without other income also the earned income (cents)
+func EarnedIncomeCreditPossible(adjustedIncome int64) (int64, error) {
+	if adjustedIncome < 0 || adjustedIncome > 1_000_000_000_000 {
+		return 0, &RangeError{"EarnedIncomeCreditPossible", "adjustedIncome", adjustedIncome, 0, 1_000_000_000_000}
+	}
+	return earnedIncomeCreditPossible(adjustedIncome), nil
+}
+
+func earnedIncomeCreditPossible(adjustedIncome int64) int64 {
+	if earnedIncomeCreditNoChildLimit <= adjustedIncome {
+		return 0
+	}
+	return 1
+}
+
+// taxTableMiddle computes the middle of the row of the 2026 Tax Table that contains a taxable income
+// below $100,000; from $100,000 on, the income itself.
+func taxTableMiddle(taxableIncome int64) int64 {
+	if taxTableBelow <= taxableIncome {
+		return taxableIncome
+	}
+	if taxTableWideRowsFrom <= taxableIncome {
+		return taxableIncome/taxTableRow50*taxTableRow50 + taxTableRow50/2
+	}
+	if taxTableRow25 <= taxableIncome {
+		return taxableIncome/taxTableRow25*taxTableRow25 + taxTableRow25/2
+	}
+	if taxTableRow15 <= taxableIncome {
+		return (taxTableRow15 + taxTableRow25) / 2
+	}
+	if taxTableRow5 <= taxableIncome {
+		return (taxTableRow5 + taxTableRow15) / 2
+	}
+	return taxTableRow5 / 2
+}
+
+// Form1040Tax computes the regular income tax of a person who takes the standard deduction, as the
+// 2026 Tax Table shows it below $100,000 and as the Tax Computation Worksheet gives it from there on,
+// in whole dollars. Ordinary income only.
+//
+// Law: IRC 1(j)(2), 3(a); Tax Table and Tax Computation Worksheet (Pub. 1040, 2026)
+//
+// Arguments:
+//   - taxableIncome: Taxable income, Form 1040, line 15 (cents)
+//   - status: Filing status (0 Single, 1 Married filing jointly, 2 Head of household, 3 Married filing separately)
+func Form1040Tax(taxableIncome, status int64) (int64, error) {
+	if taxableIncome < 0 || taxableIncome > 1_000_000_000_000 {
+		return 0, &RangeError{"Form1040Tax", "taxableIncome", taxableIncome, 0, 1_000_000_000_000}
+	}
+	if status < 0 || status > 3 {
+		return 0, &RangeError{"Form1040Tax", "status", status, 0, 3}
+	}
+	return form1040Tax(taxableIncome, status), nil
+}
+
+func form1040Tax(taxableIncome, status int64) int64 {
+	income := taxTableMiddle(taxableIncome)
+	var scaled int64
+	if status == 1 {
+		scaled = incomeTaxMfj(income)
+	} else {
+		if status == 2 {
+			scaled = incomeTaxHoh(income)
+		} else {
+			if status == 3 {
+				scaled = incomeTaxMfs(income)
+			} else {
+				scaled = incomeTaxSingle(income)
+			}
+		}
+	}
+	return halfUp(max(0, scaled), rateScale*wholeDollar) * wholeDollar
+}
+
 // LateReturnPenalty computes the penalty for filing an income, payroll or excise tax return late: 5%
 // of the unpaid tax for each month or part of a month, at most 25%, reduced by the late payment
 // penalty for the same months. An income tax return more than 60 days late costs at least $535, or the

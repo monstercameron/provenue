@@ -369,6 +369,14 @@ const (
 	alienAddNewSemiannually                     = 805_000         // 8,050.00 — IRS Pub. 15-T (2026), Withholding Adjustment for Nonresident Alien Employees, Table 2
 	alienAddNewAnnually                         = 1_610_000       // 16,100.00 — IRS Pub. 15-T (2026), Withholding Adjustment for Nonresident Alien Employees, Table 2
 	alienAddNewDaily                            = 6_190           // 61.90 — IRS Pub. 15-T (2026), Withholding Adjustment for Nonresident Alien Employees, Table 2
+	wholeDollar                                 = 100             // $1 — IRC 6102(a)(2)
+	taxTableRow5                                = 500             // 5 — Tax Table (Pub. 1040, 2026); IRC 3(a)
+	taxTableRow15                               = 1_500           // 15 — Tax Table (Pub. 1040, 2026); IRC 3(a)
+	taxTableRow25                               = 2_500           // 25 — Tax Table (Pub. 1040, 2026); IRC 3(a)
+	taxTableRow50                               = 5_000           // 50 — Tax Table (Pub. 1040, 2026); IRC 3(a)
+	taxTableWideRowsFrom                        = 300_000         // 3,000 — Tax Table (Pub. 1040, 2026); IRC 3(a)
+	taxTableBelow                               = 10_000_000      // $100,000 — Instructions for Form 1040 (2026), line 16; IRC 3(a)(2)
+	earnedIncomeCreditNoChildLimit              = 1_954_000       // $19,540 — Rev. Proc. 2025-32, sec. 4.06; IRC 32(b)
 	lateReturnRate                              = 5_000           // 5 percent — IRC 6651(a)(1)
 	lateReturnMaxRate                           = 25_000          // 25 percent — IRC 6651(a)(1)
 	lateReturnLeast                             = 53_500          // $535 — IRC 6651(a), last sentence; Rev. Proc. 2025-32, sec. 4.52

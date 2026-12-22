@@ -6,6 +6,7 @@ import (
 	"github.com/monstercameron/GoWebFrameWerks/rpc"
 	"github.com/monstercameron/provenue/explain"
 	"github.com/monstercameron/provenue/tax"
+	"github.com/monstercameron/provenue/tax/freelancer"
 )
 
 // RuleInput describes one argument of a kernel rule.
@@ -67,6 +68,12 @@ type EvalResponse struct {
 	Unit  string `json:"unit"`
 }
 
+// QuestionList is the questions of the freelancer return in the order in which they should be asked.
+type QuestionList struct {
+	Version   string                `json:"version"`
+	Questions []freelancer.Question `json:"questions"`
+}
+
 // ExplainRequest asks why a rule is right.
 type ExplainRequest struct {
 	Rule string `json:"rule"`
@@ -91,4 +98,8 @@ var (
 	Sale         = rpc.Query[tax.SaleInput, tax.Sale](Registry, "tax.sale")
 	Closing      = rpc.Query[tax.ClosingInput, tax.Closing](Registry, "tax.closing")
 	BusinessYear = rpc.Query[tax.YearInput, tax.Year](Registry, "tax.year")
+	// FreelancerReturn answers for one kind of taxpayer and refuses everyone else with reasons. A new version gets a new procedure name.
+	FreelancerReturn = rpc.Query[freelancer.Request, freelancer.Response](Registry, "freelancer.return.v1")
+	// FreelancerQuestions lists what FreelancerReturn must be told.
+	FreelancerQuestions = rpc.Query[Empty, QuestionList](Registry, "freelancer.questions.v1")
 )

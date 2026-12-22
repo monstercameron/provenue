@@ -830,3 +830,30 @@ Requested by the project owner. `AGENTS.md` has a section "Theorems against the 
 ### 080 · 2026-12-22 12:55:35 · PHASE · Theorems against the law: round 2 started
 
 Round 1 is answered in `research/theorem-checks/round-01.md` (15 findings, all accepted, handed to the repair branches). Round 2 went to a fresh agent of another provider than round 1. It draws from the theorems on `main`, where the repairs are not merged yet, so it may meet gaps that are already known; it names them as such.
+
+### 081 · 2026-12-22 13:19:27 · RESULT · Freelancer return: proved, generated, and equal to three outside calculators
+
+The engine for one narrow case (US freelancer, single, under 65, one business with a profit, 2026) is built: `proofs/TaxKernel/Federal/Return.lean`
+(whole-dollar lines, Tax Table), plan `FreelancerReturn` in `Business/Plans.lean` (33 questions, then the lines), `Business/Freelancer.lean`
+(theorems), `tax/freelancer` (JSON in, amounts or refusals out), and the procedures `freelancer.return.v1` and `freelancer.questions.v1`.
+
+What is proved: `freelancer_correct` says that 19 lines of every accepted answer equal a second calculation written from the forms in plain arithmetic;
+`freelancer_refuses` says that any answer other than "no" to any question gives no result. Audit: 3,218 theorems, only the three standard axioms.
+lawcheck: 1,817 constants and 95 conditions, 0 problems.
+
+What was measured (`go test -v ./tax/freelancer`):
+- official Tax Table: 2,059 rows, four columns, both ends of each row: all equal. The first three rows are printed in another layout and not read.
+- blind calculator: 2,527 returns, 50,540 lines, 0 different; 473 returns refused because an earned income credit is possible.
+- Tax-Calculator 6.8.5 and PolicyEngine-US 2.239.25: 2,527 returns each, 6 amounts each, 0 outside limits fixed before the run; largest difference $6.17, on
+  income tax, which is the Tax Table against the exact schedule.
+
+An exact calculation, which is what the kernel had before, would have given a wrong line 16 for most returns below $100,000: IRC 3 replaces the rate
+schedule by the table. No test of ours had asked for the table.
+
+### 082 · 2026-12-22 13:19:27 · PROBLEM · Freelancer proofs: the kernel ran out of recursion on a harmless rfl
+
+`forms_follow` seemed to fail with "(kernel) deep recursion detected". Removing it did not remove the error. The cause was a small lemma before it, which
+closed an equation between two forms of the rate schedule by `rfl`, so that the kernel unfolded integer division on unknown numbers. Rewriting the three
+branches with `ite_eq_right (by decide)` solved it. Time lost: about an hour, most of it because build output was filtered with grep and the line number of
+the error was not looked at first. Also found by the first test run: the vectors for this plan accepted 0 of 400 random points, since random answers to 33
+questions are never all "no". Every second point now answers no.

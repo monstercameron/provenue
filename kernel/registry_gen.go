@@ -1068,6 +1068,119 @@ var Rules = []Rule{
 		call: func(a []int64) (int64, error) { return PartnershipInterestSaleWithholding(a[0]) },
 	},
 	{
+		Name: "WholeDollars", Title: "An amount as a whole-dollar line of a return", Jurisdiction: "federal", Category: "income",
+		Unit: "cents", Doc: "an amount rounded to whole dollars: cents under 50 are dropped, 50 cents or more go up to the next dollar.",
+		Law:     "IRC 6102(a)(2); Instructions for Form 1040 (2026), Rounding Off to Whole Dollars",
+		Records: []string{"fed-individual-income-tax"},
+		Inputs: []Input{
+			{Name: "amount", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Amount with cents, added up before rounding"},
+		},
+		call: func(a []int64) (int64, error) { return WholeDollars(a[0]) },
+	},
+	{
+		Name: "ScheduleSeNetEarnings", Title: "Net earnings from self-employment, in whole dollars", Jurisdiction: "federal", Category: "income",
+		Unit: "cents", Doc: "92.35% of the profit in whole dollars, or zero if the exact amount is under $400. A profit of $433 gives $399.88 before rounding, so no tax is due, although the rounded line shows $400.",
+		Law:     "IRC 1402(a)(12), (b)(2); Schedule SE (2026), lines 4a to 6",
+		Records: []string{"fed-self-employment-tax"},
+		Inputs: []Input{
+			{Name: "profit", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "Net profit from Schedule C, line 31"},
+		},
+		call: func(a []int64) (int64, error) { return ScheduleSeNetEarnings(a[0]) },
+	},
+	{
+		Name: "ScheduleSeSocialSecurity", Title: "Social Security part of self-employment tax, in whole dollars", Jurisdiction: "federal", Category: "income",
+		Unit: "cents", Doc: "12.4% of net earnings up to $184,500 less wages that already bore Social Security tax, in whole dollars.",
+		Law:     "IRC 1401(a), 1402(b)(1); Schedule SE (2026), lines 7 to 10",
+		Records: []string{"fed-self-employment-tax"},
+		Inputs: []Input{
+			{Name: "netEarnings", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "Net earnings, Schedule SE, line 6"},
+			{Name: "ssWages", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Social Security wages received as an employee this year"},
+		},
+		call: func(a []int64) (int64, error) { return ScheduleSeSocialSecurity(a[0], a[1]) },
+	},
+	{
+		Name: "ScheduleSeMedicare", Title: "Medicare part of self-employment tax, in whole dollars", Jurisdiction: "federal", Category: "income",
+		Unit: "cents", Doc: "2.9% of all net earnings, in whole dollars.",
+		Law:     "IRC 1401(b)(1); Schedule SE (2026), line 11",
+		Records: []string{"fed-self-employment-tax"},
+		Inputs: []Input{
+			{Name: "netEarnings", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "Net earnings, Schedule SE, line 6"},
+		},
+		call: func(a []int64) (int64, error) { return ScheduleSeMedicare(a[0]) },
+	},
+	{
+		Name: "ScheduleSeDeduction", Title: "Deductible half of self-employment tax, in whole dollars", Jurisdiction: "federal", Category: "income",
+		Unit: "cents", Doc: "one-half of the self-employment tax, in whole dollars; half a dollar goes up.",
+		Law:     "IRC 164(f)(1); Schedule SE (2026), line 13",
+		Records: []string{"fed-self-employment-tax"},
+		Inputs: []Input{
+			{Name: "seTax", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Self-employment tax, Schedule SE, line 12"},
+		},
+		call: func(a []int64) (int64, error) { return ScheduleSeDeduction(a[0]) },
+	},
+	{
+		Name: "Form8959SelfEmployment", Title: "Additional Medicare Tax on self-employment income, in whole dollars", Jurisdiction: "federal", Category: "income",
+		Unit: "cents", Doc: "0.9% of net earnings above $200,000, in whole dollars, for a person who is not married and has no wages.",
+		Law:     "IRC 1401(b)(2)(A)(iii); Form 8959 (2026), Part II",
+		Records: []string{"fed-additional-medicare-liability"},
+		Inputs: []Input{
+			{Name: "netEarnings", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "Net earnings, Schedule SE, line 6"},
+		},
+		call: func(a []int64) (int64, error) { return Form8959SelfEmployment(a[0]) },
+	},
+	{
+		Name: "Form8995TwentyPercent", Title: "Twenty percent of a line of Form 8995, in whole dollars", Jurisdiction: "federal", Category: "income",
+		Unit: "cents", Doc: "20% of an amount, in whole dollars. Form 8995 takes it once of business income and once of taxable income.",
+		Law:     "IRC 199A(a); Form 8995 (2026), lines 5 and 14",
+		Records: []string{"fed-qbi-deduction"},
+		Inputs: []Input{
+			{Name: "amount", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Business income (line 4) or taxable income less net capital gain (line 13)"},
+		},
+		call: func(a []int64) (int64, error) { return Form8995TwentyPercent(a[0]) },
+	},
+	{
+		Name: "Form8995Minimum", Title: "Minimum deduction for an active business", Jurisdiction: "federal", Category: "income",
+		Unit: "cents", Doc: "$400 when the business income of a person who takes part in the business is at least $1,000, otherwise nothing.",
+		Law:     "IRC 199A(i); Form 8995 (2026), line 16",
+		Records: []string{"fed-qbi-deduction"},
+		Inputs: []Input{
+			{Name: "businessIncome", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Qualified business income, Form 8995, line 4"},
+		},
+		call: func(a []int64) (int64, error) { return Form8995Minimum(a[0]) },
+	},
+	{
+		Name: "Form8995Allowed", Title: "May Form 8995 be used?", Jurisdiction: "federal", Category: "income",
+		Unit: "flag", Doc: "1 if taxable income before the business income deduction is at or below the limit up to which wages and property do not matter, otherwise 0.",
+		Law:     "IRC 199A(b)(3)(A), (e)(2); Form 8995 (2026); Rev. Proc. 2025-32, sec. 4.26",
+		Records: []string{"fed-qbi-deduction"},
+		Inputs: []Input{
+			{Name: "taxableIncome", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Taxable income before this deduction, Form 8995, line 11"},
+			{Name: "status", Unit: "choice:Single,Married filing jointly,Head of household,Married filing separately", Min: 0, Max: 3, Doc: "Filing status"},
+		},
+		call: func(a []int64) (int64, error) { return Form8995Allowed(a[0], a[1]) },
+	},
+	{
+		Name: "EarnedIncomeCreditPossible", Title: "Could an earned income credit without children be due?", Jurisdiction: "federal", Category: "income",
+		Unit: "flag", Doc: "1 if adjusted gross income is below the amount at which the credit for a person without children ends (not a joint return), otherwise 0. It does not look at age or residence: 1 means that somebody has to check.",
+		Law:     "IRC 32(a), (b); Rev. Proc. 2025-32, sec. 4.06",
+		Records: []string{"fed-individual-income-tax"},
+		Inputs: []Input{
+			{Name: "adjustedIncome", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Adjusted gross income; for a business owner without other income also the earned income"},
+		},
+		call: func(a []int64) (int64, error) { return EarnedIncomeCreditPossible(a[0]) },
+	},
+	{
+		Name: "Form1040Tax", Title: "Income tax on Form 1040, line 16, in whole dollars", Jurisdiction: "federal", Category: "income",
+		Unit: "cents", Doc: "the regular income tax of a person who takes the standard deduction, as the 2026 Tax Table shows it below $100,000 and as the Tax Computation Worksheet gives it from there on, in whole dollars. Ordinary income only.",
+		Law:     "IRC 1(j)(2), 3(a); Tax Table and Tax Computation Worksheet (Pub. 1040, 2026)",
+		Records: []string{"fed-individual-income-tax"},
+		Inputs: []Input{
+			{Name: "taxableIncome", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Taxable income, Form 1040, line 15"},
+			{Name: "status", Unit: "choice:Single,Married filing jointly,Head of household,Married filing separately", Min: 0, Max: 3, Doc: "Filing status"},
+		},
+		call: func(a []int64) (int64, error) { return Form1040Tax(a[0], a[1]) },
+	},
+	{
 		Name: "LateReturnPenalty", Title: "Penalty for a late tax return", Jurisdiction: "federal", Category: "penalty",
 		Unit: "cents", Doc: "the penalty for filing an income, payroll or excise tax return late: 5% of the unpaid tax for each month or part of a month, at most 25%, reduced by the late payment penalty for the same months. An income tax return more than 60 days late costs at least $535, or the whole tax if that is less. The late payment penalty is extra.",
 		Law:     "IRC 6651(a)(1), (b)(1), (c)(1); Rev. Proc. 2025-32, sec. 4.52",
