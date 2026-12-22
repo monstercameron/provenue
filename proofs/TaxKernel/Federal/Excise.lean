@@ -533,15 +533,18 @@ def arrow27 := excise27 "arrowShaftRate2027" 670000 "ucents" "$0.67" "4161(b)" "
 def airYear := choice "year" "Calendar year of payment" ["2026", "2027"]
 def airTicket : Rule :=
   { fn := "AirTicketTax", title := "Domestic air ticket tax", jur := "federal", cat := "excise"
-    records := ["fed-air-passenger"], cite := "IRC 4261(a), (b); Rev. Proc. 2025-32, sec. 4.44"
-    doc := "the fare percentage plus the per-passenger charge for each taxable domestic segment."
-    inputs := [amt "fare" "Fare or charter price before tax", whole "passengerSegments" "Domestic segments times passengers" 1000000000, airYear]
-    body := .letE "segment" (.ifEq (v 2) 0 airSegment segment27) <|
-      atRate (v 0) airTicketRate + v 1 * v 3 }
+    records := ["fed-air-passenger"], cite := "IRC 4261(a), (b), (e)(4)(C)–(D) and Rev. Procs. 2025-32, 2026-35"
+    doc := "7.5% of the taxable payment plus a charge per passenger per domestic segment at the earlier of the payment and segment start years. Group segments by start year and include the fare only once."
+    inputs := [amt "fare" "Taxable fare or charter price before tax, zero if already counted for this payment",
+      whole "passengerSegments" "Taxable domestic segments beginning in the selected year, counted per passenger" 1000000000,
+      choice "paymentYear" "Calendar year of payment" ["2026", "2027"],
+      choice "segmentYear" "Calendar year the domestic segment begins" ["2026", "2027"]]
+    body := .letE "segment" (.ifEq (.min (v 2) (v 3)) 0 airSegment segment27) <|
+      atRate (v 0) airTicketRate + v 1 * v 4 }
 def airInternational : Rule :=
   { fn := "InternationalAirTax", title := "International air travel facilities tax", jur := "federal", cat := "excise"
-    records := ["fed-air-passenger"], cite := "IRC 4261(c); Rev. Proc. 2025-32, sec. 4.44"
-    doc := "the facilities tax per passenger for each qualifying arrival or departure."
+    records := ["fed-air-passenger"], cite := "IRC 4261(c), (e)(4) and Rev. Procs. 2025-32, 2026-35"
+    doc := "the facilities tax per passenger for each qualifying arrival or departure. This uses the payment year. The domestic segment timing rule does not specify which year controls here."
     inputs := [whole "trips" "Passengers times taxable arrivals or departures", choice "route" "Kind of trip"
       ["International arrival or departure", "Departure to or from Alaska or Hawaii"], airYear]
     body := .letE "rate" (.ifEq (v 2) 0 (.ifEq (v 1) 0 airIntl airAlaska) (.ifEq (v 1) 0 intl27 alaska27)) <|
@@ -556,23 +559,23 @@ def tanningIncluded : Rule :=
     inputs := [amt "total" "Total charged"]
     body := v 0 - .min (v 0) (halfUp.app [v 0 * rateScale, rateScale.e + tanningRate.e]) }
 
-/-- **Air ticket tax: 7.5% of the fare to the nearest cent, plus $5.30 per passenger and segment.**
+/-- **Domestic flights paid for and begun in 2026 cost 7.5% of the fare plus $5.30 per taxable passenger segment.**
 Law: IRC 4261(a) and (b)(1); Rev. Proc. 2025-32, sec. 4.44.
 Says: after taking off the exact segment tax, what is left is the nearest cent to 7.5% of the fare; the tax is never negative.
 Why: the segment tax is a fixed amount and is not part of the 7.5% base. -/
 theorem airTicket_correct (fare n : Int) (hf : 0 ≤ fare) (hn : 0 ≤ n) :
-    Nearest (airTicket.run [fare, n, 0] - 530 * n) (fare * 7500) 100000 ∧ 0 ≤ airTicket.run [fare, n, 0] := by
-  have e : airTicket.run [fare, n, 0] = halfUp.run [fare * 7500, 100000] + n * 530 := rfl
+    Nearest (airTicket.run [fare, n, 0, 0] - 530 * n) (fare * 7500) 100000 ∧ 0 ≤ airTicket.run [fare, n, 0, 0] := by
+  have e : airTicket.run [fare, n, 0, 0] = halfUp.run [fare * 7500, 100000] + n * 530 := rfl
   have h : 0 ≤ halfUp.run [fare * 7500, 100000] := by show 0 ≤ (fare * 7500 + 100000 / 2) / 100000; omega
   refine ⟨?_, by omega⟩
-  rw [show airTicket.run [fare, n, 0] - 530 * n = halfUp.run [fare * 7500, 100000] by omega]
+  rw [show airTicket.run [fare, n, 0, 0] - 530 * n = halfUp.run [fare * 7500, 100000] by omega]
   exact halfUp_nearest _ _ (by decide)
 
 /-- **The two air travel examples of the Form 720 instructions.**
 Law: Instructions for Form 720 (Rev. June 2026): "$28.60 excise tax [($240 × 7.5%) + (2 × $5.30)]"; "$149.20 excise tax [($1,000 × 7.5%) + (2 × $5.30 × 7 passengers)]".
 Says: the rule gives $28.60 for a $240 fare with two segments, and $149.20 for a $1,000 charter with seven passengers on two segments.
 Why: the charter example shows that segments are counted per passenger, not per aircraft. -/
-theorem airTicket_examples : airTicket.run [24000, 2, 0] = 2860 ∧ airTicket.run [100000, 2 * 7, 0] = 14920 := by decide +kernel
+theorem airTicket_examples : airTicket.run [24000, 2, 0, 0] = 2860 ∧ airTicket.run [100000, 2 * 7, 0, 0] = 14920 := by decide +kernel
 
 /-- **Tanning tax inside a price: price and tax always add up.**
 Law: 26 CFR 49.5000B-1(d)(1)(i): "The total amount paid is presumed to include the tax if the tax is not separately stated"; Example 1(ii): "$1.36 ($15.00 × 10%/110%)".
@@ -840,9 +843,9 @@ def sport : Rated :=
     per := rateScale }
 def rod : Rule :=
   { fn := "FishingRodTax", title := "Fishing rod tax", jur := "federal", cat := "excise"
-    records := ["fed-sport-fishing-archery"], cite := "IRC 4161(a)(1)(A), (B) and 26 CFR 301.6313-1"
+    records := ["fed-sport-fishing-archery"], cite := "IRC 4161(a)(1)(A), (B) and 26 CFR 48.4216(b)-2 to -4, 301.6313-1"
     doc := "the tax on a sale of equally priced rods or poles. Apply 10% up to $10 per article and round the sale total once."
-    inputs := [amt "price" "Taxable price of one rod or pole including accompanying parts and accessories" 1000000000, whole "rods" "Rods or poles in this sale, all at that price" 100000000]
+    inputs := [amt "price" "Taxable price of one rod or pole including accompanying parts and accessories. Use the IRC 4216(b) constructive price where required for retail, consignment or related sales" 1000000000, whole "rods" "Rods or poles in this sale, all at that price" 100000000]
     body := halfUp.app [.min (v 0 * fishingRate) (rodCap.e * rateScale) * v 1, rateScale] }
 def arrowShaft : Rule :=
   { fn := "ArrowShaftTax", title := "Arrow shaft tax", jur := "federal", cat := "excise"
@@ -1070,14 +1073,19 @@ theorem fuel_all (q k use : Int) :
        (q * rate + 5000) / 10000) := ⟨rfl,rfl⟩
 
 /-- **Indexed travel and arrow taxes.**
-Law: IRC 4261 and 4161, Rev. Proc. 2025-32 and 2026-35.
-Says: the second year raises the domestic charge from $5.30 to $5.50 per segment, international charges to $24.10 or $12.10 and shaft tax from 65 to 67 cents.
-Why: the passenger charge follows the payment year, which can precede travel. -/
-theorem excise_years (p n route yr : Int) :
-    airTicket.run [p,n,yr] = (p * 7500 + 50000) / 100000 + n * (if yr = 0 then 530 else 550) ∧
+Law: IRC 4261(b), (c), (e)(4)(C)–(D) and 4161(b), Rev. Procs. 2025-32 and 2026-35.
+Says: use $5.30 per taxable domestic passenger segment if either payment or segment start is in 2026, $5.50 when both are in 2027. The international charges rise from $23.40 or $11.70 to $24.10 or $12.10 and the shaft tax rises from 65 to 67 cents.
+Why: segment start controls unless payment came in an earlier year. A later payment cannot raise the segment charge.
+Limits: the rule uses payment year for international facilities and sale year for shafts. Section 4261(e)(4)(C)–(D) specifically addresses subsection (b), leaving the cross-year choice for subsection (c) open. -/
+theorem excise_years (p n route yr start : Int) :
+    airTicket.run [p,n,yr,start] = (p * 7500 + 50000) / 100000 + n * (if min yr start = 0 then 530 else 550) ∧
     airInternational.run [n,route,yr] =
       (n * (if yr = 0 then (if route = 0 then 23400000 else 11700000) else if route = 0 then 24100000 else 12100000) + 5000) / 10000 ∧
     arrowShaft.run [n,yr] = (n * (if yr = 0 then 650000 else 670000) + 5000) / 10000 := ⟨rfl,rfl,rfl⟩
+
+theorem airTicket_cross_year :
+    airTicket.run [10000, 1, 1, 0] = 1280 ∧ airTicket.run [10000, 1, 0, 1] = 1280 ∧
+    airTicket.run [10000, 1, 1, 1] = 1300 ∧ airTicket.run [10000, 0, 1, 1] = 750 := by decide +kernel
 
 /-- **Retail markup, military purchases, small firearm producers and cash remittances.**
 Law: IRC 4051, 4052, 4182, 4475 and IRS Publication 510.
