@@ -58,6 +58,13 @@ def composite : List (String × List Condition) :=
      flTpp "The value covers one site where the owner does business. Machines placed at many sites, and railroad property, get one exemption for the whole county"
        "Owners of freestanding property placed at multiple sites, other than sites where the owner transacts business, must file a single return",
      ⟨"The property is equipment used in a business, not a mobile home, which is taxed as land or by its license plate", "s. 193.075, Fla. Stat. (2026)", "florida/statutes/txt/ch193.txt",
-       "A mobile home that is not taxed as real property shall have a current license plate properly affixed"⟩])]
+       "A mobile home that is not taxed as real property shall have a current license plate properly affixed"⟩]),
+   -- Rules for one line of a form, or for a whole quarter or year, that use a yearly amount of 2026.
+   ("QuarterSocialSecurityWages", [wagesIn2026]),
+   ("YearSocialSecurityWithheld", [wagesIn2026]),
+   ("YearIncomeTaxWithheld", [withholdingYear]),
+   ("ScheduleSeSocialSecurity", [seYear]),
+   ("Form8995Allowed", [taxYear2026]),
+   ("EarnedIncomeCreditPossible", [taxYear2026])]
 
 end TaxKernel.Scope

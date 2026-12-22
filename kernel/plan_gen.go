@@ -1468,7 +1468,7 @@ func (p BusinessYearPlan) Run() (*BusinessYearAnswer, error) {
 	}
 	var businessDeduction int64
 	if entity <= 1 {
-		businessDeduction = qbiDeduction(qualified, wagesPaid, 0, beforeDeduction, 0, ownerStatus, serviceBusiness, 1, 0)
+		businessDeduction = qbiDeduction(qualified, wagesPaid, 0, beforeDeduction, 0, ownerStatus, serviceBusiness, 1, 0, 0)
 	}
 	var lessDeduction int64
 	if entity <= 1 {

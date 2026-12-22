@@ -5,6 +5,11 @@ open TaxKernel
 
 private def cfr54 : String := "federal/cfr/t26/part54.txt"
 private def p2532 : String := "federal/pubs/rp-25-32.txt"
+/-- Relief that the IRS gives without being asked, since July 2026. It is a practice of the IRS and not in the sections on penalties. -/
+def noAutomaticRelief : Condition :=
+  ⟨"The IRS did not drop the penalty by itself, as it does since July 2026 for most taxpayers who filed and paid on time in the three years (for quarterly returns, twelve quarters) before",
+    "IRS Pub. 15 (2027), New automatic penalty relief", "federal/pubs/p15.raw.txt", "When taxpayers qualify, penalties are not assessed during processing for:"⟩
+
 /-- For every rule whose dollar amounts are adjusted for inflation each year and that holds only those of 2026. -/
 def taxYear2026 : Condition :=
   ⟨"The tax year begins in 2026", "Rev. Proc. 2025-32, sec. 4", p2532, "SECTION 4. 2026 ADJUSTED ITEMS .01 Tax Rate Tables. For taxable years beginning in 2026"⟩
@@ -55,7 +60,8 @@ def federalIncome : List (String × List Condition) :=
      ircIf "If more than half of the corporation changed hands, the losses entered are only what the yearly limit after such a change still allows" "172" "172(g)(2)"
        "For special limitation on net operating loss carryovers in case of a corporate change of ownership, see section 382."]),
    ("BusinessInterestAllowed",
-    [ircIf "The business is not an electing real estate or farming business, or a utility with regulated rates; those are outside the limit" "163" "163(j)(7)(A)"
+    [taxYear2026,
+     ircIf "The business is not an electing real estate or farming business, or a utility with regulated rates; those are outside the limit" "163" "163(j)(7)(A)"
        "any electing real property trade or business, (iii) any electing farming business",
      ircIf "None of the interest entered has to be added to the cost of property or inventory" "163" "163(j)(10)(B)"
        "shall be applied first to the aggregate amount of business interest which would otherwise be capitalized",
@@ -102,7 +108,8 @@ def federalIncome : List (String × List Condition) :=
        "satisfied minimum value and met one or more of the affordability safe harbors"⟩,
      acaAlone, acaAssessable]),
    ("LateDepositPenalty",
-    [ircIf "The lateness has no reasonable cause that the IRS accepts, and the IRS has not waived the penalty, for example for a first deposit" "6656" "6656(a), (c), (d)"
+    [noAutomaticRelief,
+     ircIf "The lateness has no reasonable cause that the IRS accepts, and the IRS has not waived the penalty, for example for a first deposit" "6656" "6656(a), (c), (d)"
        "unless it is shown that such failure is due to reasonable cause and not due to willful neglect",
      ircIf "The amount entered is what was still missing after the deposits that the employer did make were counted, the most recent period first or as the employer chose" "6656" "6656(e)"
        "shall be applied to the most recent period or periods within the specified tax period to which the deposit relates"])]

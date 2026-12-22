@@ -1,4 +1,4 @@
-import TaxKernel.Common
+import TaxKernel.Scope.FederalIncome
 /-! Conditions of the rules in `Federal/Penalties.lean` that came out of the comparison with the blind lists of facts. See `Scope.lean`. -/
 namespace TaxKernel.Scope
 open TaxKernel
@@ -20,11 +20,11 @@ private def filed2027 (section_ cite quote : String) : Condition :=
 def federalPenalties : List (String × List Condition) :=
   [("LateReturnPenalty",
     [filed2027 "4.52" "6651(i)" "In the case of any return required to be filed in 2027,",
-     lateExcuse,
+     lateExcuse, noAutomaticRelief,
      ircIf "The IRS does not claim that the return was left unfiled in order to cheat" "6651" "6651(f)" "If any failure to file any return is fraudulent",
      ircIf "In the first five months after the due date there was no installment agreement with the IRS and no notice of intent to levy" "6651" "6651(c)(1), (d), (h)" "shall be reduced by the amount of the addition under paragraph (2) of subsection (a)"]),
    ("LatePaymentPenalty",
-    [lateExcuse,
+    [lateExcuse, noAutomaticRelief,
      ircIf "The unpaid tax entered is the amount after credits, and no part of it was paid during the months entered" "6651" "6651(b)(2), (c)(2)"
        "paid on or before the beginning of such month",
      ircIf "Any months entered at the higher rate begin 10 days or more after the IRS notice of intent to levy, or after a demand for immediate payment" "6651" "6651(d)(2)"

@@ -1,5 +1,6 @@
 import TaxKernel.Common
 import TaxKernel.Scope.FederalIncome
+import TaxKernel.Scope.FederalPayroll
 import TaxKernel.Scope.FederalWithholding
 /-! Conditions of the rules in `Federal/Business.lean` that came out of the comparison with the blind lists of facts. See `Scope.lean`. -/
 namespace TaxKernel.Scope
@@ -41,7 +42,9 @@ private def futaOneState : Condition :=
 
 def federalBusiness : List (String × List Condition) :=
   [("NetInvestmentIncomeTax",
-    [ircIf "The taxpayer is not a nonresident alien, and not a trust devoted entirely to charity" "1411" "1411(e)" "This section shall not apply to— (1) a nonresident alien",
+    [⟨"If an estate or trust is chosen, its tax year begins in 2026. The limit of $16,000 holds for that year only", "Rev. Proc. 2025-32, sec. 4.01, Table 5; IRC 1411(a)(2)(B)", "federal/pubs/rp-25-32.txt",
+       "For taxable years beginning in 2026"⟩,
+     ircIf "The taxpayer is not a nonresident alien, and not a trust devoted entirely to charity" "1411" "1411(e)" "This section shall not apply to— (1) a nonresident alien",
      ircIf "If the owner has a business that trades in financial instruments or commodities, its income is part of the net investment income entered" "1411" "1411(c)(2)(B)"
        "a trade or business of trading in financial instruments or commodities"]),
    ("IndividualIncomeTaxWithGains",
@@ -109,12 +112,14 @@ def federalBusiness : List (String × List Condition) :=
      ⟨"If the sponsor offers only a spending or reimbursement account, each participant is counted as one person, without the family", "26 CFR 46.4376-1(c)(2)(vi)", cfr46,
        "the plan sponsor is not required to include as lives covered any spouse, dependent, or other beneficiary of the individual participant"⟩]),
    ("MisclassifiedWorkerTax",
-    [ircIf "The tax was not withheld because the employer took the worker for a contractor, and the employer did not ignore the duty to withhold on purpose" "3509" "3509(a), (c)"
+    [wagesIn2026,
+     ircIf "The tax was not withheld because the employer took the worker for a contractor, and the employer did not ignore the duty to withhold on purpose" "3509" "3509(a), (c)"
        "by reason of treating such employee as not being an employee",
      ircIf "The employer withheld no income tax from this pay, or it also withheld Social Security and Medicare tax" "3509" "3509(d)(2)" "the employer deducted and withheld any amount of the tax imposed by chapter 24 on such wages",
      ircIf "The worker is not one of the drivers, insurance agents, home workers or salespersons whom the law makes employees for Social Security" "3509" "3509(d)(3)" "Section not to apply to certain statutory employees"]),
    ("NonresidentAlienAddOn",
-    [⟨"The wages are for work in the United States and bear income tax withholding by the ordinary tables, not by the flat rate for bonuses", "IRS Pub. 15-T (2026)", p15tRaw, "who have wages subject to income tax withholding"⟩,
+    [withholdingYear,
+     ⟨"The wages are for work in the United States and bear income tax withholding by the ordinary tables, not by the flat rate for bonuses", "IRS Pub. 15-T (2026)", p15tRaw, "who have wages subject to income tax withholding"⟩,
      ⟨"The employee is not a student or business apprentice from India", "IRS Pub. 15-T (2026)", p15tRaw, "Nonresident alien students from India and business apprentices from India aren’t subject to this procedure."⟩,
      ⟨"If the older form is chosen, the employee was first paid before 2020, has given no Form W-4 since, and the old answers were not converted to the new form", "IRS Pub. 15-T (2026), Table 1", p15tRaw,
        "before 2020 and has not submitted a Form W-4 for 2020 or later"⟩,

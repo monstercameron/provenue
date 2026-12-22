@@ -1059,21 +1059,37 @@ func standardDeduction(status, spouseItemizes, additions, dependent, earnedIncom
 	return limited + additions*forEach
 }
 
-// QbiThreshold computes the 2026 taxable income up to which the wage and property limits and the
-// exclusion of service businesses do not touch the qualified business income deduction.
+// QbiThreshold computes the taxable income up to which the wage and property limits and the exclusion
+// of service businesses do not touch the qualified business income deduction.
 //
-// Law: IRC 199A(e)(2); Rev. Proc. 2025-32, sec. 4.26
+// Law: IRC 199A(e)(2); Rev. Proc. 2025-32, sec. 4.26; Rev. Proc. 2026-35, sec. 3.28
 //
 // Arguments:
 //   - status: Filing status (0 Single or surviving spouse, 1 Married filing jointly, 2 Head of household, 3 Married filing separately)
-func QbiThreshold(status int64) (int64, error) {
+//   - year: Year in which the tax year begins (0 2026, 1 2027)
+func QbiThreshold(status, year int64) (int64, error) {
 	if status < 0 || status > 3 {
 		return 0, &RangeError{"QbiThreshold", "status", status, 0, 3}
 	}
-	return qbiThreshold(status), nil
+	if year < 0 || year > 1 {
+		return 0, &RangeError{"QbiThreshold", "year", year, 0, 1}
+	}
+	return qbiThreshold(status, year), nil
 }
 
-func qbiThreshold(status int64) int64 {
+func qbiThreshold(status, year int64) int64 {
+	if year == 1 {
+		if status == 1 {
+			return qbiThresholdMfj2027
+		}
+		if status == 2 {
+			return qbiThresholdOther2027
+		}
+		if status == 3 {
+			return qbiThresholdMfs2027
+		}
+		return qbiThresholdOther2027
+	}
 	if status == 1 {
 		return qbiThresholdMfj
 	}
@@ -1373,14 +1389,15 @@ func qualifiedBusinessIncome(profit, seTax, ownerDeductions, notCounted, earlier
 
 // AdditionalMedicareLiability computes the 0.9% Additional Medicare Tax a person owes for the year on
 // Medicare wages and self-employment income above $250,000 (joint), $125,000 (married filing
-// separately) or $200,000 (all others, including a surviving spouse). Railroad pay has a threshold of
-// its own of the same size. Tax already withheld by employers is credited separately.
+// separately) or $200,000 (all others, including a surviving spouse). Net earnings under $400 do not
+// count. Railroad pay has a threshold of its own of the same size. Tax already withheld by employers
+// is credited separately.
 //
-// Law: IRC 3101(b)(2), 1401(b)(2)(A), (B)
+// Law: IRC 3101(b)(2), 1401(b)(2)(A), (B), 1402(b)(2)
 //
 // Arguments:
 //   - medicareWages: Medicare wages of the year from all employers (of both spouses on a joint return) (cents)
-//   - seIncome: Net earnings from self-employment, or zero for a loss (cents)
+//   - seIncome: Net earnings from self-employment, or zero for a loss; on a joint return leave out those of a spouse who earned less than $400 (cents)
 //   - status: Filing status (0 Single or surviving spouse, 1 Married filing jointly, 2 Head of household, 3 Married filing separately)
 //   - railroadPay: Pay of the year under the Railroad Retirement Tax Act (Form W-2, box 14a) (cents)
 func AdditionalMedicareLiability(medicareWages, seIncome, status, railroadPay int64) (int64, error) {
@@ -1414,7 +1431,13 @@ func additionalMedicareLiability(medicareWages, seIncome, status, railroadPay in
 			}
 		}
 	}
-	return halfUp((max(0, medicareWages-threshold)+max(0, seIncome-max(0, threshold-medicareWages))+max(0, railroadPay-threshold))*additionalMedicareRate, rateScale)
+	var taxedEarnings int64
+	if selfEmploymentFloor <= seIncome {
+		taxedEarnings = seIncome
+	} else {
+		taxedEarnings = 0
+	}
+	return halfUp((max(0, medicareWages-threshold)+max(0, taxedEarnings-max(0, threshold-medicareWages))+max(0, railroadPay-threshold))*additionalMedicareRate, rateScale)
 }
 
 // NetInvestmentIncomeTax computes the 3.8% tax on net investment income, or on income above the yearly
@@ -1623,9 +1646,11 @@ func individualAlternativeMinimumTax(minimumIncome, regularTax, foreignCredit, s
 // accounting, consulting, finance and similar) loses the whole deduction over the same range. 20% of
 // real estate trust dividends and publicly traded partnership income comes on top. The sum is at most
 // 20% of taxable income less net capital gain, but at least $400 for an active business with an income
-// of $1,000 or more. A business loss gives no deduction and counts in the next year.
+// of $1,000 or more ($415 and $1,030 in 2027). A business loss gives no deduction and counts in the
+// next year.
 //
-// Law: IRC 199A(a), (b)(1) to (3), (d)(3), (i); 26 CFR 1.199A-1(d); Rev. Proc. 2025-32, sec. 4.26
+// Law: IRC 199A(a), (b)(1) to (3), (d)(3), (i); 26 CFR 1.199A-1(d); Rev. Proc. 2025-32, sec. 4.26;
+// Rev. Proc. 2026-35, sec. 3.28
 //
 // Arguments:
 //   - businessIncome: Qualified business income of the business, without tips that are deducted under section 224; negative for a loss (cents)
@@ -1637,7 +1662,8 @@ func individualAlternativeMinimumTax(minimumIncome, regularTax, foreignCredit, s
 //   - serviceBusiness: Is this a specified service business? (0 No, 1 Yes)
 //   - active: Does the owner materially participate, in general by working in the business more than 500 hours a year? (needed for the $400 minimum) (0 No, 1 Yes)
 //   - reitIncome: Qualified dividends of real estate investment trusts and income of publicly traded partnerships, less losses (cents)
-func QbiDeduction(businessIncome, wages, property, taxableIncome, capitalGain, status, serviceBusiness, active, reitIncome int64) (int64, error) {
+//   - year: Year in which the tax year begins (0 2026, 1 2027)
+func QbiDeduction(businessIncome, wages, property, taxableIncome, capitalGain, status, serviceBusiness, active, reitIncome, year int64) (int64, error) {
 	if businessIncome < -25_000_000_000 || businessIncome > 25_000_000_000 {
 		return 0, &RangeError{"QbiDeduction", "businessIncome", businessIncome, -25_000_000_000, 25_000_000_000}
 	}
@@ -1665,17 +1691,20 @@ func QbiDeduction(businessIncome, wages, property, taxableIncome, capitalGain, s
 	if reitIncome < -1_000_000_000_000 || reitIncome > 1_000_000_000_000 {
 		return 0, &RangeError{"QbiDeduction", "reitIncome", reitIncome, -1_000_000_000_000, 1_000_000_000_000}
 	}
-	return qbiDeduction(businessIncome, wages, property, taxableIncome, capitalGain, status, serviceBusiness, active, reitIncome), nil
+	if year < 0 || year > 1 {
+		return 0, &RangeError{"QbiDeduction", "year", year, 0, 1}
+	}
+	return qbiDeduction(businessIncome, wages, property, taxableIncome, capitalGain, status, serviceBusiness, active, reitIncome, year), nil
 }
 
-func qbiDeduction(businessIncome, wages, property, taxableIncome, capitalGain, status, serviceBusiness, active, reitIncome int64) int64 {
+func qbiDeduction(businessIncome, wages, property, taxableIncome, capitalGain, status, serviceBusiness, active, reitIncome, year int64) int64 {
 	var width int64
 	if status == 1 {
 		width = qbiPhaseInWidthJoint
 	} else {
 		width = qbiPhaseInWidth
 	}
-	over := min(width, max(0, taxableIncome-qbiThreshold(status)))
+	over := min(width, max(0, taxableIncome-qbiThreshold(status, year)))
 	var kept int64
 	if serviceBusiness == 1 {
 		kept = max(0, width-over)
@@ -1689,9 +1718,21 @@ func qbiDeduction(businessIncome, wages, property, taxableIncome, capitalGain, s
 	limit := max(wagesKept*(qbiWageLimit/qbiPropertyLimit), wagesKept*(qbiWageLimitWithProperty/qbiPropertyLimit)+propertyKept)
 	component := halfUp(max(0, share*width-over*max(0, share-limit)), max(1, width*(rateScale/qbiPropertyLimit)))
 	deduction := min(component+halfUp(max(0, reitIncome)*qbiRate, rateScale), halfUp(max(0, taxableIncome-capitalGain)*qbiRate, rateScale))
+	var leastIncome int64
+	if year == 1 {
+		leastIncome = qbiMinimumFrom2027
+	} else {
+		leastIncome = qbiMinimumFrom
+	}
+	var least int64
+	if year == 1 {
+		least = qbiMinimumDeduction2027
+	} else {
+		least = qbiMinimumDeduction
+	}
 	if active == 1 {
-		if qbiMinimumFrom <= income {
-			return max(deduction, qbiMinimumDeduction)
+		if leastIncome <= income {
+			return max(deduction, least)
 		}
 		return deduction
 	}
@@ -2529,7 +2570,7 @@ func farmWagesTaxable(workerCash, farmTotal, handHarvest, ownChild int64) int64 
 //
 // Arguments:
 //   - lookbackTax: Form 941 taxes reported for the lookback period (for 2026: July 1, 2024 to June 30, 2025) (cents)
-//   - largestDay: Largest amount of undeposited tax on any earlier day of this year or last year (cents)
+//   - largestDay: Largest amount of tax built up within one deposit period on any earlier day of this year or last year (cents)
 func IsSemiweeklyDepositor(lookbackTax, largestDay int64) (int64, error) {
 	if lookbackTax < 0 || lookbackTax > 1_000_000_000_000 {
 		return 0, &RangeError{"IsSemiweeklyDepositor", "lookbackTax", lookbackTax, 0, 1_000_000_000_000}
@@ -2551,12 +2592,13 @@ func isSemiweeklyDepositor(lookbackTax, largestDay int64) int64 {
 }
 
 // IsNextDayDepositDue computes whether payroll taxes must be deposited by the next business day (1 =
-// yes) because $100,000 or more has built up in the current deposit period.
+// yes) because $100,000 or more has built up since the current deposit period began, or since the last
+// day on which $100,000 was reached.
 //
 // Law: 26 CFR 31.6302-1(c)(3); IRS Pub. 15 (2026), sec. 11
 //
 // Arguments:
-//   - accumulated: Tax built up in the current monthly or semiweekly deposit period and not yet deposited (cents)
+//   - accumulated: Tax built up since the current monthly or semiweekly deposit period began, counted anew from the day after a day on which it reached $100,000 (cents)
 func IsNextDayDepositDue(accumulated int64) (int64, error) {
 	if accumulated < 0 || accumulated > 1_000_000_000_000 {
 		return 0, &RangeError{"IsNextDayDepositDue", "accumulated", accumulated, 0, 1_000_000_000_000}
@@ -2812,7 +2854,7 @@ func scheduleSeNetEarnings(profit int64) int64 {
 // Law: IRC 1401(a), 1402(b)(1); Schedule SE (2026), lines 7 to 10
 //
 // Arguments:
-//   - netEarnings: Net earnings, Schedule SE, line 6 (cents)
+//   - netEarnings: Net earnings, Schedule SE, line 6; 0 if line 4c is under $400 (cents)
 //   - ssWages: Social Security wages received as an employee this year (cents)
 func ScheduleSeSocialSecurity(netEarnings, ssWages int64) (int64, error) {
 	if netEarnings < 0 || netEarnings > 10_000_000_000 {
@@ -2833,7 +2875,7 @@ func scheduleSeSocialSecurity(netEarnings, ssWages int64) int64 {
 // Law: IRC 1401(b)(1); Schedule SE (2026), line 11
 //
 // Arguments:
-//   - netEarnings: Net earnings, Schedule SE, line 6 (cents)
+//   - netEarnings: Net earnings, Schedule SE, line 6; 0 if line 4c is under $400 (cents)
 func ScheduleSeMedicare(netEarnings int64) (int64, error) {
 	if netEarnings < 0 || netEarnings > 10_000_000_000 {
 		return 0, &RangeError{"ScheduleSeMedicare", "netEarnings", netEarnings, 0, 10_000_000_000}
@@ -2939,7 +2981,7 @@ func Form8995Allowed(taxableIncome, status int64) (int64, error) {
 }
 
 func form8995Allowed(taxableIncome, status int64) int64 {
-	if taxableIncome <= qbiThreshold(status) {
+	if taxableIncome <= qbiThreshold(status, 0) {
 		return 1
 	}
 	return 0

@@ -249,7 +249,7 @@ step|qualifiedSole|entity == 0|(call QualifiedBusinessIncome profit ownSelfEmplo
 step|qualifiedShare|entity == 1|(max 0 profit)||||Shown=hidden|Period=year
 step|qualified|entity <= 1|(+ qualifiedSole qualifiedShare)|-25000000000:25000000000|||Shown=hidden|Period=year
 step|wagesPaid|entity <= 1|totalWages|0:500000000000|||Shown=hidden|Period=year
-step|businessDeduction|entity <= 1|(call QbiDeduction qualified wagesPaid 0 beforeDeduction 0 ownerStatus serviceBusiness 1 0)||||Shown=hidden|Period=year|Rule=QbiDeduction|Settles=year|PeriodLaw=IRC 441(a)
+step|businessDeduction|entity <= 1|(call QbiDeduction qualified wagesPaid 0 beforeDeduction 0 ownerStatus serviceBusiness 1 0 0)||||Shown=hidden|Period=year|Rule=QbiDeduction|Settles=year|PeriodLaw=IRC 441(a)
 step|lessDeduction|entity <= 1|(- 0 businessDeduction)||||Shown=income|Label=Business income deduction|Note=Up to 20% of qualified business income.|Period=year
 step|ownerTaxable|entity <= 1|(call OwnerTaxableIncome ownerIncome ownSelfEmployment businessDeduction ownerStatus 0 0 0 0 0)||||Shown=result|Label=Owner's taxable income|Period=year|Rule=OwnerTaxableIncome|Settles=year|PeriodLaw=IRC 441(a)
 step|taxableWithout|entity <= 1|(call OwnerTaxableIncome ownerOtherIncome 0 0 ownerStatus 0 0 0 0 0)||||Shown=hidden|Period=year|Rule=OwnerTaxableIncome|Settles=year|PeriodLaw=IRC 441(a)

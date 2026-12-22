@@ -43,7 +43,7 @@ private def seRegular : Condition :=
   ircIf "The owner does not use an optional method, which lets farmers and others with small profits report a share of gross income instead"
     "1402" "1402(a), last sentences" "at his option, be deemed to be 66⅔ percent of such gross income"
 /-- The wage base of Social Security is the one of 2026. -/
-private def seYear : Condition :=
+def seYear : Condition :=
   ⟨"The income is earned in a tax year that begins in 2026", "SSA notice for 2026", "federal/pubs/fr-2025-19763-ssa-2026.raw.txt", "self-employment income earned in tax years beginning in 2026."⟩
 /-- Who is under the tax: the same for each part of it. -/
 private def sePerson : List Condition := [seCovered, seNoForeign, seNoFaith, seNoChurch]
