@@ -45,12 +45,13 @@ def polPerc : Param := ⟨"flPerchloroethyleneRate", 5000000, "ucents", "$5", fs
 def pollutants : Rated :=
   { fn := "FloridaPollutantsTax", title := "Pollutants taxes", jur := "florida", cat := "excise"
     records := ["fl-pollutants-tax", "fl-perchloroethylene-tax"], cite := "ss. 206.9935, 206.9941 and 376.75, Fla. Stat. (2026); Form DR-904"
-    doc := "the coastal protection, water quality and inland protection taxes on a pollutant produced in or imported into Florida, at the rates in force. Exports are left out of the quantity."
-    input := qty100 "quantity" "Gallons (solvents and lubricants) or barrels of 42 gallons (everything else) taxed for the first time"
+    doc := "the coastal protection, water quality and inland protection taxes for one product and one combination of taxes. Use coastal only for qualifying first-storage exports and vessel bunkering exempt from both other taxes. Exclude direct producer exports of crude by pipeline, truck or rail without intermediate storage or stops."
+    input := qty100 "quantity" "Gallons (solvents and lubricants) or barrels of 42 US gallons at 60°F (everything else) taxed for the first time"
     kind := ("product", "Kind of pollutant")
     first := ⟨"Gasoline or diesel or other petroleum product (barrels)", polCoastal, [polBarrel, polInland]⟩
-    rest := [⟨"Pesticide or chlorine or a petroleum product exempt from the inland tax (barrels)", polCoastal, [polBarrel]⟩, ⟨"Ammonia (barrels)", polCoastal, [polAmmonia]⟩,
-      ⟨"Solvent (gallons)", polSolvent, []⟩, ⟨"Motor oil or other lubricant (gallons)", polMotorOil, []⟩, ⟨"Perchloroethylene for a dry-cleaning facility (gallons)", polSolvent, [polPerc]⟩]
+    rest := [⟨"Pesticide or chlorine or inland-exempt petroleum such as grade 5 or 6 residual oil or asphalt oil (barrels)", polCoastal, [polBarrel]⟩, ⟨"Ammonia (barrels)", polCoastal, [polAmmonia]⟩,
+      ⟨"Solvent (gallons)", polSolvent, []⟩, ⟨"Motor oil or other lubricant (gallons)", polMotorOil, []⟩, ⟨"Perchloroethylene for a dry-cleaning facility (gallons)", polSolvent, [polPerc]⟩,
+      ⟨"Coastal only including taxable crude and qualifying exports or bunkering (barrels)", polCoastal, []⟩]
     per := ucentsPerCentHundredths }
 
 def perchloroethylene : Rule :=
@@ -74,7 +75,7 @@ def waterQuality : Rule :=
   { fn := "FloridaWaterQualityTax", title := "Water quality tax at each statutory level", jur := "florida", cat := "excise"
     records := ["fl-pollutants-tax"], cite := fsa "206.9935(2)"
     doc := "the water quality part of the pollutants tax. The Department of Environmental Protection announces which of the three levels applies, from the balance of the Water Quality Assurance Trust Fund; in 2026 it is the higher one."
-    inputs := [qty100 "quantity" "Gallons or barrels taxed for the first time", choice "product" "Kind of pollutant" waterProducts,
+    inputs := [qty100 "quantity" "Gallons or barrels of 42 US gallons at 60°F taxed for the first time", choice "product" "Kind of pollutant" waterProducts,
       choice "level" "Level in force" ["Higher rates (in force in 2026)", "Lower rates", "Tax discontinued"]]
     body := .letE "higher" (pickE (v 1) 0 highFirst highRest) <| .letE "lower" (pickE (v 1) 0 lowFirst lowRest) <|
       .letE "unitRate" (.ifEq (v 2) 0 (v 3) (.ifEq (v 2) 1 (v 4) 0)) <| perPart (v 0) (v 5) }
@@ -93,7 +94,7 @@ def inland : Rule :=
   { fn := "FloridaInlandProtectionTax", title := "Inland protection tax by fund balance", jur := "florida", cat := "excise"
     records := ["fl-pollutants-tax"], cite := fsa "206.9935(3)(b)"
     doc := "the inland protection part of the pollutants tax. The rate per barrel is 80, 60 or 30 cents or nothing, depending on the unobligated balance of the Inland Protection Trust Fund that the state last announced."
-    inputs := [qty100 "barrels" "Barrels of 42 gallons taxed for the first time", amt "fundBalance" "Unobligated balance of the Inland Protection Trust Fund",
+    inputs := [qty100 "barrels" "Barrels of 42 US gallons at 60°F taxed for the first time", amt "fundBalance" "Unobligated balance of the Inland Protection Trust Fund",
       choice "discontinued" "Was the tax discontinued because the fund had passed $150 million" ["No", "Yes"]]
     body := .letE "unitRate" (.ifLe (v 1) fund50 polInland (.ifLe fund100 (v 1) (.ifLe (v 1) fund100 inland30 (.ifLe (v 1) fund150 (.ifEq (v 2) 1 0 inland30) 0)) inland60)) <|
       perPart (v 0) (v 3) }
@@ -109,14 +110,17 @@ theorem inland_eval (q b s : Int) : inland.run [q, b, s] = halfUp.run [q * inlan
 
 /-- **Pollutants: the parts add up to 87 cents a barrel of petroleum and $5.059 a gallon of dry-cleaning fluid.**
 Law: s. 206.9935(1)(b), (2)(b)2., (3)(b)1.c.; s. 206.9941(1), (5): solvents, motor oil and lubricants "are exempt from the taxes imposed by s. 206.9935(1) and (3)"; s. 376.75(1); Form DR-904, Schedules A to E.
-Says: the rates of the six product lines are 87, 7 and 4 cents a barrel and 5.9 cents, 2.5 cents and $5.059 a gallon, and the tax is the nearest cent to quantity times that rate.
+Says: the rates of the seven product lines are 87, 7 and 4 cents a barrel and 5.9 cents, 2.5 cents and $5.059 a gallon, plus a coastal-only category at 2 cents per barrel for qualifying exports and bunkering under s. 206.9941(2), (6), (7). The tax is the nearest cent to quantity times that rate.
 Why: which of the four taxes a product bears is the hard part of the return. Adding the wrong ones is the error this rules out: solvents do not bear the barrel taxes, and dry-cleaning fluid is taxed twice.
 Limits: the rates are those the Department of Revenue lists as in force; they move with the balances of three trust funds. -/
 theorem pollutants_correct (q : Int) :
-    pollutants.items.map Item.value = [870000, 70000, 40000, 59000, 25000, 5059000] ∧
+    pollutants.items.map Item.value = [870000, 70000, 40000, 59000, 25000, 5059000, 20000] ∧
     Nearest (pollutants.rule.run [q, 0]) (q * 870000) 1000000 ∧ Nearest (pollutants.rule.run [q, 1]) (q * 70000) 1000000 ∧ Nearest (pollutants.rule.run [q, 2]) (q * 40000) 1000000 ∧
-    Nearest (pollutants.rule.run [q, 3]) (q * 59000) 1000000 ∧ Nearest (pollutants.rule.run [q, 4]) (q * 25000) 1000000 ∧ Nearest (pollutants.rule.run [q, 5]) (q * 5059000) 1000000 :=
-  ⟨by decide +kernel, near rfl, near rfl, near rfl, near rfl, near rfl, near rfl⟩
+    Nearest (pollutants.rule.run [q, 3]) (q * 59000) 1000000 ∧ Nearest (pollutants.rule.run [q, 4]) (q * 25000) 1000000 ∧ Nearest (pollutants.rule.run [q, 5]) (q * 5059000) 1000000 ∧
+    pollutants.rule.run [q, 6] = (q * 2 + 50) / 100 := by
+  refine ⟨by decide +kernel, near rfl, near rfl, near rfl, near rfl, near rfl, near rfl, ?_⟩
+  show (q * 20000 + 1000000 / 2) / 1000000 = _
+  omega
 
 /-- **Dry-cleaning fluid: exactly five cents for each hundredth of a gallon, and the return's two columns agree with one calculation to a cent.**
 Law: s. 376.75(1): "a tax of $5 per gallon"; Form DR-904: "Perchloroethylene sold to or imported into Florida by a dry-cleaning business is taxed at 5.9¢ per gallon for water quality tax as a solvent" and $5.00.
@@ -182,10 +186,10 @@ def oilEscaped : Param := ⟨"flOilEscapedRate", 12500, "rate", "12.5 percent", 
 def oilValue : Rated :=
   { fn := "FloridaOilTax", title := "Oil production tax", jur := "florida", cat := "excise"
     records := ["fl-oil-severance-tax"], cite := "ss. 211.02(1)(a), (c) and 211.04, Fla. Stat. (2026); Form DR-145, Schedules I, II and IV"
-    doc := "the monthly tax on oil taken from Florida wells, as a percentage of its gross value at the well. A small well yields less than 100 barrels on the days it produces. Escaped oil that was recovered bears its rate in addition."
+    doc := "the monthly tax on oil taken from Florida wells, as a percentage of its gross value at the well."
     input := amt "grossValue" "Taxable barrels times the price per barrel at the well"
     kind := ("oil", "Kind of oil"), first := ⟨"Ordinary oil", oilOrdinary, []⟩
-    rest := [⟨"Small well oil (under 100 barrels a day)", oilSmall, []⟩, ⟨"Escaped oil: additional tax", oilEscaped, []⟩], per := rateScale }
+    rest := [⟨"Small well oil (under 100 barrels per producing day this month)", oilSmall, []⟩, ⟨"Recovered escaped oil with actual source undisclosed on the monthly report (additional tax)", oilEscaped, []⟩], per := rateScale }
 
 def tierRule : String := "florida/rules/12B-7.004.txt"
 def tierOne : Param := ⟨"flOilTierOneRate", 1000, "rate", "1 percent", "Rule 12B-7.004(1)(c)1., F.A.C.; s. 211.02(1)(b)1., Fla. Stat. (2026)", tierRule, "1 percent of the gross value of oil $60 and below"⟩
@@ -196,7 +200,7 @@ def tierHigh : Param := ⟨"flOilTierHigh", 8000, "cents", "$80", fsa "211.02(1)
 def tieredOil : Rule :=
   { fn := "FloridaTieredOilTax", title := "Tax on tertiary and mature field oil", jur := "florida", cat := "excise"
     records := ["fl-oil-severance-tax"], cite := "s. 211.02(1)(b), Fla. Stat. (2026); Rule 12B-7.004(1)(c), F.A.C.; Form DR-145, Schedule III"
-    doc := "the monthly tax on the extra barrels won by tertiary recovery, and on oil from wells begun after July 1, 2012 in fields found before 1981: 1% of the first $60 of the price of a barrel, 7% of the part above $60 and below $80 (at most $19.99) and 9% of the rest."
+    doc := "the monthly tax on qualifying recovery oil at 1% of the first $60 of the price of a barrel, 7% of the part above $60 and below $80 (at most $19.99) and 9% of the rest."
     inputs := [qty100 "barrels" "Taxable barrels" 100000000, amt "price" "Price of one barrel at the well" 1000000]
     body := halfUp.app [v 0 * (.min (v 1) tierLow * tierOne + .min (.max 0 (v 1 - tierLow)) (tierHigh.e - 1 - tierLow.e) * tierTwo + .max 0 (v 1 - (tierHigh.e - 1)) * tierThree), 100 * rateScale.e] }
 
@@ -265,7 +269,7 @@ def gasYears : String × String := ("period", "When the product was taken from t
 def gasProduction : Rated :=
   { fn := "FloridaGasProductionTax", title := "Gas production tax", jur := "florida", cat := "excise"
     records := ["fl-gas-sulfur-severance-tax"], cite := "s. 211.025, Fla. Stat. (2026); TIPs 25B07-02 and 26B07-02", doc := "the tax on natural gas taken from Florida wells, per 1,000 cubic feet, at the rate set each July 1."
-    input := qty100 "mcf" "Taxable gas in thousands of cubic feet", kind := gasYears, first := ⟨"July 2026 to June 2027", gasRate26, []⟩, rest := [⟨"July 2025 to June 2026", gasRate25, []⟩], per := ucentsPerCentHundredths }
+    input := qty100 "mcf" "Taxable gas in thousands of cubic feet at 60°F and 14.65 pounds per square inch absolute", kind := gasYears, first := ⟨"July 2026 to June 2027", gasRate26, []⟩, rest := [⟨"July 2025 to June 2026", gasRate25, []⟩], per := ucentsPerCentHundredths }
 def sulfurProduction : Rated :=
   { fn := "FloridaSulfurProductionTax", title := "Sulfur production tax", jur := "florida", cat := "excise"
     records := ["fl-gas-sulfur-severance-tax"], cite := "s. 211.026, Fla. Stat. (2026); TIPs 25B07-02 and 26B07-02", doc := "the tax on sulfur recovered from Florida oil and gas wells, per ton as printed on the Department of Revenue's rate notice, at the rate set each July 1."
@@ -298,18 +302,18 @@ def heavyRate : Param := ⟨"flHeavyMineralsRate", 3800000, "ucents", "$3.80", "
 def solidMinerals : Flat :=
   { fn := "FloridaSolidMineralsTax", title := "Solid minerals severance tax", jur := "florida", cat := "excise"
     records := ["fl-solid-minerals-severance-tax"], cite := "ss. 211.31(1) and 211.3108, Fla. Stat. (2026); Form DR-142, Schedule III"
-    doc := "the yearly tax on limestone, sand, clay and other solid minerals taken for commercial use, 8% of their value where they leave the ground. Leave out sales to Florida governments, minerals on which sales tax is paid, material used to improve an approved reclamation site, and material spread on farm land."
-    input := amt "value" "Taxable value at the point of severance", rate := mineralValue }
+    doc := "the yearly tax on limestone, sand, clay and other solid minerals taken for commercial use, 8% of their value where they leave the ground."
+    input := amt "value" "Sales price or true market price at the point of severance, before further processing", rate := mineralValue }
 def mineralTons : Rated :=
   { fn := "FloridaMineralTonnageTax", title := "Phosphate and heavy minerals tax", jur := "florida", cat := "excise"
     records := ["fl-solid-minerals-severance-tax"], cite := "ss. 211.3103 and 211.3106, Fla. Stat. (2026); TIP 26B07-01", doc := "the 2026 tax on phosphate rock and heavy minerals, per ton measured bone-dry."
-    input := qty100 "tons" "Bone-dry tons produced in the year", kind := ("mineral", "Mineral"), first := ⟨"Phosphate rock", phosphateRate, []⟩, rest := [⟨"Heavy minerals", heavyRate, []⟩], per := ucentsPerCentHundredths }
+    input := qty100 "tons" "Bone-dry 2,000-pound tons at the wet rock bin for phosphate or dredge discharge pump for heavy minerals", kind := ("mineral", "Mineral"), first := ⟨"Phosphate rock", phosphateRate, []⟩, rest := [⟨"Heavy minerals", heavyRate, []⟩], per := ucentsPerCentHundredths }
 def lakeBeltRate : Param := ⟨"flLakeBeltRate", 50000, "ucents", "5 cents", fsa "373.41492(2)", stat "373", "and 5 cents per ton beginning on January 1, 2018, and thereafter."⟩
 def lakeBelt : Rule :=
   { fn := "MiamiDadeLakeBeltFee", title := "Lake Belt mitigation fee", jur := "florida", cat := "fee"
     records := ["fl-lake-belt-mitigation-fee"], cite := "s. 373.41492(2), Fla. Stat. (2026); Form DR-146"
-    doc := "the fee on limerock and sand mined in the Miami-Dade County Lake Belt area and sold, 5 cents a ton. Material used inside the same mine is exempt."
-    inputs := [qty100 "tons" "Tons of limerock and sand sold"], body := perPart (v 0) lakeBeltRate }
+    doc := "the fee on limerock and sand mined in the Miami-Dade County Lake Belt area and sold, 5 cents a ton."
+    inputs := [qty100 "tons" "Tons of limerock and sand sold raw, processed or manufactured"], body := perPart (v 0) lakeBeltRate }
 
 /-- **Mining: value or tons times the rate in force, to the nearest cent, and the heavy minerals rate follows from its index.**
 Law: s. 211.31(1): "8 percent of the value at the point of severance"; s. 211.3103(2): "$1.61 per ton severed"; TIP 26B07-01: "$1.34 per ton (Base Rate)" times "2.83490"; s. 373.41492(2): "5 cents per ton".
@@ -424,8 +428,8 @@ def premiumSelf : Param := ⟨"flPremiumTaxSelfInsuranceRate", 1600, "rate", "1.
 def premiumTax : Rated :=
   { fn := "FloridaInsurancePremiumTax", title := "Insurance premium tax", jur := "florida", cat := "excise"
     records := ["fl-insurance-premium-tax"], cite := "s. 624.509(1), Fla. Stat. (2026); Form DR-908, Schedules I and II"
-    doc := "the yearly tax an insurer pays on premiums for Florida persons and property, before credits. Leave out reinsurance accepted and returned premiums."
-    input := amt "premiums" "Taxable premiums received in the calendar year", kind := ("line", "Kind of premium")
+    doc := "the yearly tax an insurer pays on premiums for Florida persons and property, before credits."
+    input := amt "premiums" "Annual premiums including policy and membership fees and subscriber deposits, less returns and accepted reinsurance. For bail use direct written premiums. Exclude eligible agent retentions on bail and title policies.", kind := ("line", "Kind of premium")
     first := ⟨"Life or health or property or casualty or other insurance", premiumGeneral, []⟩
     rest := [⟨"Annuities", premiumAnnuity, []⟩, ⟨"Bail bonds", premiumBail, []⟩, ⟨"Self-insurance fund or assessable mutual insurer", premiumSelf, []⟩], per := rateScale }
 
@@ -436,14 +440,14 @@ def salaryCredit : Rule :=
   { fn := "FloridaInsurerSalaryCredit", title := "Insurer's salary credit", jur := "florida", cat := "excise"
     records := ["fl-insurance-premium-tax"], cite := "s. 624.509(5), Fla. Stat. (2026); Form DR-908, Schedule IV"
     doc := "15% of the salaries of an insurer's Florida employees, at most the premium tax left after the city fire and police premium taxes and the Florida corporate income tax. A further limit applies when the credit is used."
-    inputs := [amt "salaries" "Eligible Florida salaries", amt "premiumTax" "Premium tax before credits", amt "cityTaxes" "City and fire district premium taxes paid", amt "incomeTax" "Florida corporate income tax paid"]
+    inputs := [amt "salaries" "Eligible Florida salaries", amt "premiumTax" "Premium tax before credits", amt "cityTaxes" "City and fire district premium taxes paid", amt "incomeTax" "Florida corporate income tax paid this year, counting estimates on the earlier of annual filing or its due date"]
     body := .min (atRate (v 0) salaryRate) (.max 0 (v 1 - v 2 - v 3)) }
 def premiumNet : Rule :=
   { fn := "FloridaPremiumTaxAfterCredits", title := "Insurance premium tax after the main credits", jur := "florida", cat := "excise"
     records := ["fl-insurance-premium-tax"], cite := "s. 624.509(4) to (7), Fla. Stat. (2026); Form DR-908, Schedules III and V"
     doc := "the premium tax left after workers' compensation assessments, city fire and police premium taxes, corporate income tax and the salary credit. The last two together may take at most 65% of what remains after the first two. Other credits, and the retaliatory tax, come afterwards."
-    inputs := [amt "premiumTax" "Premium tax before credits", amt "compAssessments" "Workers' compensation administration assessments allowed as a deduction", amt "cityTaxes" "City and fire district premium taxes paid",
-      amt "incomeTax" "Florida corporate income tax paid", amt "salaryCredit" "Salary credit"]
+    inputs := [amt "premiumTax" "Premium tax before credits", amt "compAssessments" "Workers' compensation assessment credit from DR-908 Schedule III line 1, limited to the lesser of the two amounts on the assessment schedule", amt "cityTaxes" "City and fire district premium taxes paid",
+      amt "incomeTax" "Florida corporate income tax paid this year, counting estimates on the earlier of annual filing or its due date", amt "salaryCredit" "Salary credit"]
     body := .letE "remaining" (.max 0 (v 0 - v 1 - v 2)) <| .letE "ceiling" (atRate (v 5) creditCeiling) <| v 5 - .min (v 6) (v 3 + v 4) }
 
 /-- **Premium tax: 1.75%, 1% on annuities, 1.6% for self-insurance funds, to the nearest cent.**
@@ -502,7 +506,7 @@ def firePart : Rated :=
 def fireMarshal : Flat :=
   { fn := "FloridaFireMarshalAssessment", title := "State Fire Marshal assessment", jur := "florida", cat := "excise"
     records := ["fl-insurance-fire-marshal"], cite := fsa "624.515(1)", doc := "the assessment an insurer pays on fire insurance of Florida property, 1% of the fire part of its premiums."
-    input := amt "firePremiums" "Fire part of the premiums, all lines together", rate := fireRate }
+    input := amt "firePremiums" "Fire shares from DR-908 Schedule X by line after section 624.509(1) deductions, added together", rate := fireRate }
 def fireCommercial : Flat :=
   { fn := "FloridaCommercialFireSurcharge", title := "Surcharge on commercial property policies", jur := "florida", cat := "excise"
     records := ["fl-insurance-fire-marshal"], cite := fsa "624.515(2)", doc := "the surcharge an insurer collects from the holder of a fire, allied lines or multiperil policy on commercial property, 0.1% of the whole premium."
@@ -708,7 +712,7 @@ def beverages : Rule :=
   { fn := "FloridaBeverageTax", title := "Florida wine, liquor and bulk beer tax", jur := "florida", cat := "excise"
     records := ["fl-alcohol-excise"], cite := "ss. 561.50(2), 563.05, 564.06 and 565.12, Fla. Stat. (2026)"
     doc := "the Florida tax a distributor pays per gallon on wine, cider, liquor and beer in kegs. Litres are turned into gallons with the factor the statute fixes. The federal tax is separate."
-    inputs := [qty100 "quantity" "Gallons or litres sold" 10000000000, choice "measure" "Unit of the quantity" ["Gallons", "Litres"],
+    inputs := [qty100 "quantity" "Gallons or litres sold including in-state losses, theft and unexplained shortages" 10000000000, choice "measure" "Unit of the quantity" ["Gallons", "Litres"],
       choice "kind" "Kind of drink" ["Wine or wine cooler", "Natural sparkling wine", "Apple or pear cider", "Liquor or other drink that is not wine or beer", "Beer in bulk or kegs or barrels"],
       ⟨"strength", "rate", 500, 100000, "Alcohol by volume, per 100,000 (40% is 40000)"⟩]
     body := .letE "wine" (.ifLe strengthWine (v 3) wineStrong wineStill) <| .letE "cider" (.ifLe (v 3) strengthCider ciderRate (v 4)) <|
@@ -791,7 +795,7 @@ def allowTobacco : Param := alc "flTobaccoAllowanceRate" "1 percent" 1000 "210.5
 def distributorAllowance : Rated :=
   { fn := "FloridaDistributorAllowance", title := "Distributor's allowance for collecting drinks and tobacco tax", jur := "florida", cat := "excise"
     records := ["fl-alcohol-excise", "fl-other-tobacco-tax"], cite := "ss. 210.55(7), 563.07, 564.06(7) and 565.13, Fla. Stat. (2026)"
-    doc := "the part of the tax a distributor keeps for keeping records and paying on time. A late payment loses it."
+    doc := "the part of the tax a distributor keeps for keeping records and paying on time. The allowance is calculated on the eligible tax only."
     input := amt "taxDue" "Tax due and paid on time", kind := ("product", "Kind of product"), first := ⟨"Beer", allowBeer, []⟩
     rest := [⟨"Wine", allowWine, []⟩, ⟨"Liquor", allowLiquor, []⟩, ⟨"Tobacco products other than cigarettes and cigars", allowTobacco, []⟩], per := rateScale }
 def breakWine : Param := alc "flWineBreakageRate" "0.49 percent" 490 "561.1215(1)(a)1." "561" "For vinous beverage sales, 0.49 percent of gross tax." "rate"
@@ -800,7 +804,7 @@ def breakBeer : Param := alc "flBeerBreakageRate" "0.20 percent" 200 "561.1215(1
 def breakage : Rated :=
   { fn := "FloridaBreakageDeduction", title := "Deduction for broken and spoiled drinks", jur := "florida", cat := "excise"
     records := ["fl-alcohol-excise"], cite := fsa "561.1215"
-    doc := "the flat deduction from a distributor's monthly drinks tax for breakage, spoilage, evaporation and expiry. A beer distributor may choose the actual loss instead, for a calendar year at a time."
+    doc := "the flat deduction from a distributor's monthly drinks tax for breakage, spoilage, evaporation and expiry."
     input := amt "grossTax" "Gross tax of the month on this kind of drink", kind := ("product", "Kind of drink"), first := ⟨"Wine", breakWine, []⟩
     rest := [⟨"Liquor", breakLiquor, []⟩, ⟨"Beer", breakBeer, []⟩], per := rateScale }
 
@@ -843,12 +847,12 @@ def slotTax : Rated :=
   { fn := "FloridaSlotMachineTax", title := "Slot machine revenue tax", jur := "florida", cat := "excise"
     records := ["fl-slot-machine-tax"], cite := "s. 551.106(2)(a), Fla. Stat. (2026); ch. 2026-239, s. 36, Laws of Fla."
     doc := "the monthly tax a licensed pari-mutuel facility in Miami-Dade or Broward pays on slot machine revenue: 34% from July 1, 2026 and 35% before."
-    input := amt "revenue" "Slot machine revenue of the facility", kind := gamingPeriod, first := ⟨"From July 1 2026", slotNow, []⟩, rest := [⟨"Before July 1 2026", slotBefore, []⟩], per := rateScale }
+    input := amt "revenue" "Cash and property received excluding nonredeemable credits, less cash, cash equivalents, credits and prizes paid to winners", kind := gamingPeriod, first := ⟨"From July 1 2026", slotNow, []⟩, rest := [⟨"Before July 1 2026", slotBefore, []⟩], per := rateScale }
 def cardroomTax : Rated :=
   { fn := "FloridaCardroomTax", title := "Cardroom gross receipts tax", jur := "florida", cat := "excise"
     records := ["fl-cardroom-tax"], cite := "s. 849.086(13)(a), Fla. Stat. (2026); ch. 2026-239, s. 40, Laws of Fla."
     doc := "the monthly tax a cardroom operator pays on gross receipts: 5% from July 1, 2026 and 8% before."
-    input := amt "receipts" "Gross receipts of the cardroom for the month", kind := gamingPeriod, first := ⟨"From July 1 2026", cardNow, []⟩, rest := [⟨"Before July 1 2026", cardBefore, []⟩], per := rateScale }
+    input := amt "receipts" "Monthly receipts for participation in authorized games only", kind := gamingPeriod, first := ⟨"From July 1 2026", cardNow, []⟩, rest := [⟨"Before July 1 2026", cardBefore, []⟩], per := rateScale }
 
 /-- **Slot machines 34% and cardrooms 5% since July 1, 2026, down from 35% and 8%.**
 Law: s. 551.106(2)(a): "shall be 34 percent"; s. 849.086(13)(a): "a tax to the state of 5 percent of the cardroom operation’s monthly gross receipts"; ch. 2026-239, ss. 36, 40 and 45.
@@ -869,14 +873,14 @@ def tableFee : Param := ⟨"flCardroomTableFee", 100000, "cents", "$1,000", fsa 
 def slotFees : Rule :=
   { fn := "FloridaSlotMachineYearlyFees", title := "Yearly fees of a slot machine licence", jur := "florida", cat := "fee"
     records := ["fl-slot-machine-tax"], cite := "ss. 551.106(1)(a) and 551.118(3), Fla. Stat. (2026)"
-    doc := "the $2 million yearly licence fee of a slot machine facility and the $250,000 fee for the compulsive gambling programme. Thoroughbred permitholders in compliance, and some others from July 2026, are free of the licence fee."
+    doc := "the annual slot licence renewal fee plus the $250,000 compulsive gambling programme fee."
     inputs := [choice "exempt" "Is the facility free of the yearly licence fee" ["No", "Yes"]]
     body := .letE "licence" (.ifEq (v 0) 1 0 slotLicence) <| v 1 + slotProgramme }
 def slotShare : Rule :=
   { fn := "FloridaSlotShortfallShare", title := "Slot machine shortfall surcharge", jur := "florida", cat := "excise"
     records := ["fl-slot-machine-tax"], cite := fsa "551.106(2)(a)"
     doc := "the surcharge each slot machine licensee owes when all licensees together paid less tax in a state fiscal year than in 2008-2009: the shortfall divided by the number of licensed facilities."
-    inputs := [amt "baseTax" "Tax all licensees paid for state fiscal year 2008-2009", amt "yearTax" "Tax all licensees paid for the fiscal year", number "facilities" "Facilities licensed to operate slot machines in the year" 100 1]
+    inputs := [amt "baseTax" "Tax all licensees paid for state fiscal year 2008-2009", amt "yearTax" "Tax all Broward and Miami-Dade licensees paid for the fiscal year", number "facilities" "Facilities licensed to operate slot machines in the year" 100 1]
     body := halfUp.app [.max 0 (v 0 - v 1), v 2] }
 def cardroomTables : Rule :=
   { fn := "FloridaCardroomTableFee", title := "Yearly cardroom licence fee", jur := "florida", cat := "fee"
@@ -888,7 +892,7 @@ Law: s. 551.106(1)(a): "a nonrefundable license fee of $2 million"; s. 551.118(3
 Says: the yearly slot fees are $2,250,000, or $250,000 when the licence fee is waived. The shortfall share is the nearest cent to shortfall ÷ facilities and zero when there is no shortfall; all shares together differ from the shortfall by at most
 half a cent per facility.
 Why: a share is by head and not by revenue, so a small casino pays as much of the surcharge as a large one.
-Limits: the statute also prints "$3 million" in the sentence before, about the first application; the $2 million follows the Florida Tax Handbook. The amount for 2008-2009 is not in the archive and is an input. -/
+Limits: the statute also prints "$3 million" in the preceding sentence about both initial applications and renewals; the $2 million follows the Florida Tax Handbook. The amount for 2008-2009 is not in the archive and is an input. -/
 theorem gamingFees_correct (b y n : Int) (hn : 0 < n) :
     slotFees.run [0] = 225000000 ∧ slotFees.run [1] = 25000000 ∧ cardroomTables.run [n] = 100000 * n ∧ Nearest (slotShare.run [b, y, n]) (max 0 (b - y)) n ∧ (b ≤ y → slotShare.run [b, y, n] = 0) ∧
     2 * (slotShare.run [b, y, n] * n) ≤ 2 * max 0 (b - y) + n ∧ 2 * max 0 (b - y) ≤ 2 * (slotShare.run [b, y, n] * n) + n := by
@@ -910,7 +914,7 @@ def cardroomAdmission : Rule :=
   { fn := "FloridaCardroomAdmissionTax", title := "Cardroom admission tax", jur := "florida", cat := "excise"
     records := ["fl-cardroom-tax"], cite := fsa "849.086(13)(b)"
     doc := "the tax on each person who enters a cardroom that charges a separate admission: 15% of the charge, at least 10 cents. Guests with free passes count at the regular charge; without a separate charge there is no tax."
-    inputs := [number "people" "People admitted, with guests on free passes" 100000000, amt "charge" "Regular admission charge for the cardroom" 10000000]
+    inputs := [number "people" "People admitted including free guests but excluding authorized tax-free passes for staff, working press and qualifying officials" 100000000, amt "charge" "Regular admission charge for the cardroom" 10000000]
     body := .letE "perPerson" (.ifEq (v 1) 0 0 (.max (atRate (v 1) admissionRate) admissionLeast)) <| v 0 * v 2 }
 
 /-- **Cardroom admission: 15% a head, at least a dime, and nothing without a charge.**
@@ -935,7 +939,7 @@ def vehicleWarranty : Rule :=
 def dealerPlates : Rule :=
   { fn := "FloridaDealerPlateTax", title := "Use tax on dealer licence plates", jur := "florida", cat := "sales"
     records := ["fl-sales-dealer-plates"], cite := fsa "212.0601(1)", doc := "the yearly $27 use tax a motor vehicle dealer pays for each dealer licence plate, on top of the licence tax."
-    inputs := [number "plates" "Dealer licence plates bought in the year"], body := v 0 * plateTax }
+    inputs := [number "plates" "Dealer licence plates purchased by a motor vehicle dealer required to buy plates under section 320.08(12)"], body := v 0 * plateTax }
 
 /-- **Vehicle dealers: $2 a vehicle and $27 a plate, exactly.**
 Law: s. 681.117(1): "A $2 fee shall be collected by a motor vehicle dealer"; s. 681.102(14): "a new vehicle ... but does not include vehicles run only upon tracks, off-road vehicles, trucks over 10,000 pounds gross vehicle weight, motorcycles, mopeds,
@@ -1026,7 +1030,7 @@ def tankInput (name doc : String) : Input := number name doc 1000000
 def storageTanks : Rule :=
   { fn := "FloridaStorageTankFee", title := "Storage tank registration fees", jur := "florida", cat := "fee"
     records := ["fl-storage-tank-fees"], cite := fsa "376.303(1)(b)2."
-    doc := "state registration fees for petroleum and chemical storage tanks. Tanks of 110 gallons or less away from homes and farm tanks of 550 gallons or less owe no renewal fee. Bulk product facilities have their own fee and are not covered."
+    doc := "state registration fees for petroleum and chemical storage tanks."
     inputs := [tankInput "newTanks" "Tanks registered at a new facility", tankInput "replacedTanks" "Tanks replaced", tankInput "renewedTanks" "Tanks renewed on July 1", tankInput "lateTanks" "Tanks with a payment more than 30 days late"]
     body := v 0 * tankNew + v 1 * tankReplaced + v 2 * tankYearly + v 3 * tankLate }
 

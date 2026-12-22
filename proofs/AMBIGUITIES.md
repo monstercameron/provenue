@@ -13,3 +13,6 @@ Each entry names our choice, the alternative, an input at which they differ, and
 | `FloridaApportionmentFraction` | A business with no sales, property or payroll anywhere | 100% | 0% | all inputs zero | nobody yet |
 | `MiamiDadeSalesTax` | Cut at the third decimal, then round up above 4 (s. 212.12) | read as ordinary rounding of the exact amount; proved equal | a different order of the two steps | none found | nobody yet |
 | `FederalIncomeTaxWithheld` | The printed tables do not join exactly for single filers with the Step 2 box | the printed amounts | recalculate the base amounts | up to 18 cents a year | nobody yet |
+| `FloridaSulfurProductionTax` | Statutory base versus the rate notice | DR-144 quantity and published rate | Index the statutory long-ton base | one ton in July 2026 gives $6.31 by the notice or $7.03 per statutory long ton | nobody yet |
+| `FloridaSlotMachineYearlyFees` | Two consecutive fees in s. 551.106(1)(a) | Florida Tax Handbook annual rate | Apply the first sentence to renewals | nonexempt renewal including program fee costs $2,250,000 or $3,250,000 | nobody yet |
+| `LocalRoomTaxes` | Major fraction in s. 125.0104(3)(c) | Apply the percentage to exact cents | Round rent to dollars with fractions above 50 cents rounded up | tourist component on $100.60 is $2.01 or $2.02 | nobody yet |
