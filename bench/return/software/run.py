@@ -47,13 +47,16 @@ def tax_calculator():
     c = tc.Calculator(policy=policy, records=tc.Records(data=pd.DataFrame(rows), start_year=YEAR, gfactors=None, weights=None), verbose=False)
     c.calc_all()
     names = dict(agi="c00100", taxable="c04800", business_deduction="qbided", income_tax="taxbc", self_employment="setax", additional_medicare="ptax_amc", eic="eitc")
-    return f"PSL Tax-Calculator {version('taxcalc')}", {k: c.array(v) for k, v in names.items()}
+    out = {k: c.array(v) for k, v in names.items()}
+    # Business income stays inside the model (qbinc in calcfunctions.py, function QBID). This repeats that line with the model's own amounts.
+    out["business_income"] = (c.array("e00900") - c.array("c03260") - c.array("e03300") - c.array("e03270")).clip(min=0)
+    return f"PSL Tax-Calculator {version('taxcalc')}", out
 
 
 def policyengine():
     from policyengine_us import Simulation
     names = dict(agi="adjusted_gross_income", taxable="taxable_income", business_deduction="qualified_business_income_deduction", income_tax="income_tax_before_credits",
-                 self_employment="self_employment_tax", additional_medicare="additional_medicare_tax", eic="eitc")
+                 self_employment="self_employment_tax", additional_medicare="additional_medicare_tax", eic="eitc", business_income="qualified_business_income")
     if len(sys.argv) > 2:
         names |= dict(sep_limit="self_employed_pension_contribution_limit", sep="self_employed_pension_contribution_ald_person", health="self_employed_health_insurance_ald_person")
     out = {k: [] for k in names}

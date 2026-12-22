@@ -83,13 +83,23 @@ def lineAddMed : Rule := returnRule "Form8959SelfEmployment" "Additional Medicar
 The two deductions come after Schedule SE and leave it unchanged (IRC 162(l)(4); Pub. 560: contributions for the owner are no business expense). The SEP comes first, because the limit of the health insurance deduction is earned income
 "with regard to the deductions allowed by section 404" (IRC 401(c)(2)(A)(v)); Form 7206 subtracts it on line 9. -/
 
-def lineSepLimit : Rule := returnRule "SepDeductionLimit" "Largest SEP contribution an owner can deduct, in whole dollars" "IRC 404(h)(1)(C), 404(a)(8)(D), 401(c)(2)(A)(v), 415(c)(1)(A); Pub. 560 (2026), ch. 5, Deduction Worksheet for Self-Employed; Notice 2025-67"
-  "20% of the net profit less half of self-employment tax, at most $72,000 for 2026, in whole dollars. The law says 25% of earned income after the contribution itself, which is the same as 20% before it."
+def lineSepLimit : Rule := returnRule "SepDeductionLimit" "Largest SEP contribution that the law lets an owner deduct, in whole dollars" "IRC 404(h)(1)(C), 404(a)(8)(D), 401(c)(2)(A)(v), 415(c)(1)(A); Pub. 560 (2026), ch. 5, Deduction Worksheet for Self-Employed; Notice 2025-67"
+  "20% of the net profit less half of self-employment tax, at most $72,000 for 2026, in whole dollars. The law says 25% of earned income after the contribution itself, which is the same as 20% before it. An agreement with a lower rate sets a lower limit, which this rule does not know."
   [amt "earnedIncome" "Net profit less the deductible half of self-employment tax, before the contribution" maxProfit]
   (.min (atRateWhole (v 0) sepOwnerRate) (.min (atRateWhole sepPayLimit sepRate) sepDollarLimit)) ["fed-individual-income-tax"] "cents"
   [⟨"The contribution is for 2026.", "Notice 2025-67", "federal/pubs/n-25-67.txt", "The limitation for defined contribution plans under section 415(c)(1)(A) is increased in 2026 from $70,000 to $72,000."⟩,
    ⟨"The SEP is the owner's only retirement plan with this business.", "Pub. 560 (2026), ch. 2, More than one plan", p560, "you must add your contributions to all defined contribution plans maintained by you."⟩,
-   ircIf "The SEP agreement allows a contribution of 25% of compensation, or the contribution keeps to a lower rate that the agreement sets." "408" "408(k)(5)" "employer contributions to such pension are determined under a definite written allocation formula",
+   ircIf "There is a written SEP agreement, and it allows a contribution of 25% of compensation." "408" "408(k)(5)" "employer contributions to such pension are determined under a definite written allocation formula",
+   ircIf "The owner's own work is a material source of the income of the business." "401" "401(c)(2)(A)(i)" "only with respect to a trade or business in which personal services of the taxpayer are a material income-producing factor"]
+
+/-- The rounded limit is a line of a worksheet. What was paid into the SEP is a fact and not a line, so it is measured in cents against the exact limit (IRC 6102(c): the rounding of a return does not reach the items that go into it). -/
+def lineSepExcess : Rule := returnRule "SepExcess" "Part of a SEP contribution above the limit of the law" "IRC 404(h)(1)(C), 404(a)(8)(D), 401(c)(2)(A)(v), 415(c)(1)(A), 4972(a); Notice 2025-67"
+  "what an owner paid into a SEP for 2026 beyond 20% of net profit less half of self-employment tax or beyond $72,000, to the cent; zero if the contribution keeps to both. Such a part is not deductible this year, is carried to later years and can bear a tax of 10%."
+  [amt "contribution" "Contribution to the owner's own SEP, in cents and not rounded", amt "earnedIncome" "Net profit less the deductible half of self-employment tax, before the contribution" maxProfit]
+  (.max 0 (v 0 - .min (v 1 * sepOwnerRate / rateScale) sepDollarLimit)) ["fed-individual-income-tax"] "cents"
+  [⟨"The contribution is for 2026.", "Notice 2025-67", "federal/pubs/n-25-67.txt", "The limitation for defined contribution plans under section 415(c)(1)(A) is increased in 2026 from $70,000 to $72,000."⟩,
+   ⟨"The SEP is the owner's only retirement plan with this business.", "Pub. 560 (2026), ch. 2, More than one plan", p560, "you must add your contributions to all defined contribution plans maintained by you."⟩,
+   ircIf "There is a written SEP agreement, and it allows a contribution of 25% of compensation." "408" "408(k)(5)" "employer contributions to such pension are determined under a definite written allocation formula",
    ircIf "The owner's own work is a material source of the income of the business." "401" "401(c)(2)(A)(i)" "only with respect to a trade or business in which personal services of the taxpayer are a material income-producing factor"]
 
 def lineHealth : Rule := returnRule "Form7206Deduction" "Self-employed health insurance deduction" "IRC 162(l)(1), (2)(A), 401(c)(2)(A); Form 7206 (2026), lines 3, 13 and 14; Schedule 1 (2026), line 17"
@@ -97,7 +107,7 @@ def lineHealth : Rule := returnRule "Form7206Deduction" "Self-employed health in
   [amt "premiums" "Premiums paid for medical, dental and vision insurance, Form 7206, line 3", amt "earnedIncome" "Net profit less the deductible half of self-employment tax, Form 7206, line 8" maxProfit,
    amt "sepDeduction" "Deduction for the owner's SEP, Form 7206, line 9"]
   (.min (v 0) (.max 0 (v 1 - v 2))) ["fed-individual-income-tax"] "cents"
-  [ircIf "The premiums leave out every month in which the owner could have joined a health plan that an employer helps to pay for." "162" "162(l)(2)(B)" "eligible to participate in any subsidized health plan maintained by any employer of the taxpayer or of the spouse of",
+  [ircIf "The premiums leave out every month in which the owner could have joined a health plan that the employer of the owner, of the spouse, of a dependent or of a child under 27 helps to pay for." "162" "162(l)(2)(B)" "eligible to participate in any subsidized health plan maintained by any employer of the taxpayer or of the spouse of",
    ⟨"The policy is in the name of the owner or of the business.", "Instructions for Form 7206 (2026)", i7206, "a policy can be either in the name of the business or in the name of the individual."⟩,
    ircIf "No premium for long-term care insurance is included." "162" "162(l)(2)(C)" "only eligible long-term care premiums (as defined in section 213(d)(10)) shall be taken into account under paragraph (1)",
    ⟨"No premium tax credit was paid in advance or is claimed for the policy.", "Instructions for Form 7206 (2026)", i7206, "payments of the premium tax credit were made or you are claiming the premium tax credit."⟩,
@@ -204,12 +214,13 @@ theorem line8995_correct (a s : Int) :
     · exact Or.inl (ite_eq_left k)
     · exact Or.inr (ite_eq_right k)
 
-/-- **For 2026 and without children, an earned income credit is ruled out exactly when adjusted gross income or earned income reaches $19,540.**
+/-- **For 2026 and without children, the earned income credit is phased out completely once adjusted gross income or earned income reaches $19,540.**
 Law: IRC 32(a)(2)(B): the credit falls with "the adjusted gross income (or, if greater, the earned income)"; Rev. Proc. 2025-32, sec. 4.06: completed phaseout amount without children, not a joint return, $19,540.
 Says: the answer is 1 when both amounts are below $19,540 and 0 as soon as one of them is not.
 Why: a calculator that does not compute this credit must notice when it could be due. Below the limit it refuses. Health insurance and a SEP lower adjusted gross income but not earned income, so looking at adjusted gross
 income alone would refuse people who cannot get the credit.
-Limits: the amount of 2026, for a person without a qualifying child who does not file a joint return. The conditions of the rule say so. -/
+Limits: this is the test of the completed phase-out and nothing more. An answer of 1 does not say that a credit is due: a person below 25 or without earned income gets none at any income, and the rule does not ask.
+The amount is that of 2026, for a person without a qualifying child who does not file a joint return. The conditions of the rule say so. -/
 theorem lineEic_correct (a e : Int) : lineEic.run [a, e] = if a < 1954000 ∧ e < 1954000 then 1 else 0 := by
   have r : lineEic.run [a, e] = if 1954000 ≤ max a e then 0 else 1 := rfl
   rw [r]; split <;> split <;> omega
@@ -220,7 +231,8 @@ Pub. 560 (2026), ch. 5: the worksheet, whose example rounds to whole dollars.
 Says: for n cents of net profit less half of self-employment tax the limit is n/5 to the nearest dollar, or $72,000 if that is less. Every contribution in whole dollars that keeps to the words of the statute, that is c ≤ 25% of (n - c)
 and c ≤ $72,000, is within the limit. In the other direction, a contribution within the limit is at most 62.5 cents above 25% of (n - c), which is the rounding.
 Why: the statute defines the limit through itself. The theorem shows that the 20% of the IRS worksheet is that limit and not another one.
-Limits: one plan, for the owner only, at the full rate of 25%. The $360,000 of compensation that may be counted is in the rule and never decides, because 25% of it is $90,000. -/
+Limits: this bounds the rounded line of the worksheet, up to half a dollar beside the exact limit. Whether the money really paid in keeps to the exact limit is `lineSepExcess_correct`. One plan, for the owner only, at the full rate
+of 25%; an agreement can set less. The $360,000 of compensation that may be counted is in the rule and never decides, because 25% of it is $90,000. -/
 theorem lineSep_correct (n : Int) :
     (∃ m, WholeOf m n 5 ∧ lineSepLimit.run [n] = min m 7200000) ∧
     (∀ k, 100 * (100 * k) ≤ 25 * (n - 100 * k) → 100 * k ≤ 7200000 → 100 * k ≤ lineSepLimit.run [n]) ∧
@@ -229,6 +241,19 @@ theorem lineSep_correct (n : Int) :
   refine ⟨⟨(n * 20000 + 10000000 / 2) / 10000000 * 100, ⟨(n * 20000 + 10000000 / 2) / 10000000, by omega, by unfold Nearest; omega⟩, by rw [r]; omega⟩, fun k => ?_, fun c => ?_⟩
   · rw [r]; omega
   · rw [r]; omega
+
+/-- **A SEP contribution has a part above the limit unless it keeps to the words of the statute, to the cent.**
+Law: IRC 404(h)(1)(C): "shall not exceed 25 percent of the compensation", which for an owner is earned income after the contribution (404(a)(8)(D), 401(c)(2)(A)(v)); 415(c)(1)(A) and Notice 2025-67: $72,000.
+Says: for a contribution of c cents and n cents of net profit less half of self-employment tax, the part above the limit is zero exactly when c is at most 25% of (n - c) and at most $72,000. Otherwise, taking the part away leaves the
+largest number of cents that satisfies both.
+Why: a review paid in $72,000.49. The rounded line showed $72,000, and nobody was told that 49 cents were too much.
+Limits: n is made of whole-dollar lines of the return, so the percentage is that of the return and not of the unrounded books. One plan, for the owner only, at the full rate of 25%. -/
+theorem lineSepExcess_correct (c n : Int) :
+    (lineSepExcess.run [c, n] = 0 ↔ 100 * c ≤ 25 * (n - c) ∧ c ≤ 7200000) ∧
+    (0 < lineSepExcess.run [c, n] → ∀ k, k ≤ c - lineSepExcess.run [c, n] ↔ 100 * k ≤ 25 * (n - k) ∧ k ≤ 7200000) := by
+  have r : lineSepExcess.run [c, n] = max 0 (c - min (n * 20000 / 100000) 7200000) := rfl
+  rw [r]
+  exact ⟨by omega, fun _ k => by omega⟩
 
 /-- **The health insurance deduction is the largest amount that neither the premiums nor the earned income is below.**
 Law: IRC 162(l)(1), (l)(2)(A): no deduction "to the extent that the amount of such deduction exceeds the taxpayer's earned income"; 401(c)(2)(A)(v), (vi); Form 7206 (2026), lines 8 to 14.
@@ -246,7 +271,8 @@ theorem lineHealth_correct (p e s : Int) (hp : 0 ≤ p) :
 Law: 26 CFR 1.199A-3(b)(1)(vi): the deductible part of self-employment tax, "the self-employed health insurance deduction under section 162(l), and the deduction for contributions to qualified retirement plans under section 404" belong
 to the business.
 Says: business income plus the three deductions is the net profit, as long as the profit covers them; otherwise business income is zero.
-Why: leaving one of them out makes the business income deduction too large by a fifth of it.
+Why: the deduction is a fifth of the smaller of business income and taxable income. Where business income decides, leaving one of the three out makes the deduction too large by a fifth of it. In a return with one business and nothing
+else taxable income usually decides, so the mistake would not show in the tax; the line itself would still be wrong.
 Limits: one business, so nothing has to be divided. -/
 theorem lineQbiIncome_correct (p h s x : Int) :
     (h + s + x ≤ p → lineQbiIncome.run [p, h, s, x] + h + s + x = p) ∧ (p < h + s + x → lineQbiIncome.run [p, h, s, x] = 0) := by
@@ -293,7 +319,7 @@ theorem lineTax_correct (t s : Int) (h : 0 ≤ t) :
   · rw [ite_eq_right a, ite_eq_right b, ite_eq_right c, ite_eq_right d]
     exact ⟨by simp only; omega, by simp only; omega, w _ (by simp only; omega) (by rw [m, ite_eq_left (by omega)]; show _ = (5000 * (t / 5000) + (5000 * (t / 5000) + 5000)) / 2; omega)⟩
 
-def returnRules : List Rule := [lineWhole, lineSeNet, lineSeSs, lineSeMed, lineSeHalf, lineAddMed, lineSepLimit, lineHealth, lineQbiIncome, lineTwenty, lineQbiMin, lineQbiSimple, lineEic, tableMiddle, lineTax]
+def returnRules : List Rule := [lineWhole, lineSeNet, lineSeSs, lineSeMed, lineSeHalf, lineAddMed, lineSepLimit, lineSepExcess, lineHealth, lineQbiIncome, lineTwenty, lineQbiMin, lineQbiSimple, lineEic, tableMiddle, lineTax]
 def returnParams : List Param := [wholeDollar, row5, row15, row25, row50, rowWide, tableTop, eicLimit, sepRate, sepOwnerRate, sepPayLimit, sepDollarLimit]
 
 end TaxKernel.Federal

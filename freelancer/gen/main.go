@@ -47,6 +47,9 @@ func main() {
 			continue
 		}
 		out.Rules[name] = r
+		for _, p := range reasons.Passages(name) {
+			page(p.Source)
+		}
 		for _, c := range r.Constants {
 			page(c.Source)
 		}

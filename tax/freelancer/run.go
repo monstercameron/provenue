@@ -5,24 +5,28 @@ import (
 	"fmt"
 	"maps"
 	"slices"
+	"strings"
 
 	"github.com/monstercameron/provenue/kernel"
 )
 
-// answer values of the plan.
+// answer values of the plan. Zero is no answer, so a field that nobody filled in leads to a refusal.
 const (
-	no int64 = iota
+	notStated int64 = iota
+	no
 	yes
-	notStated
 )
 
 // Run works out one return. It always gives a Response: a case that is not supported, incomplete or malformed is refused with every reason found.
-func Run(in Request) Response {
+func Run(in Request) Response { return run(in, plan(in)) }
+
+// run asks the plan p about the request in. They are two arguments so that a test can let them disagree.
+func run(in Request, p kernel.FreelancerReturnPlan) Response {
 	out := Response{Version: Version, TaxYear: TaxYear, Status: Refused, Refusals: append(slices.Clone(in.problems), refusals(in)...)}
 	// The plan is asked in every case. It refuses the same answers on its own, which is proved; the list above only finds words for it.
-	answer, err := plan(in).Run()
+	answer, err := p.Run()
 	if err != nil {
-		if r, ok := amountRefusal(err, in); ok {
+		if r, ok := planRefusal(err, out.Refusals); ok {
 			out.Refusals = append(out.Refusals, r)
 		}
 	}
@@ -33,7 +37,7 @@ func Run(in Request) Response {
 	out.Result = &Result{TotalTax: answer.TotalTax, BalanceDue: answer.BalanceDue, Overpaid: answer.Overpaid}
 	out.Assumptions = answer.Assumptions
 	for _, l := range answer.Income {
-		out.Lines = append(out.Lines, Line{ID: l.ID, Form: l.Form, Label: l.Label, Amount: l.Amount, How: l.Note, From: from[l.ID], Rule: l.Rule, Law: l.Law})
+		out.Lines = append(out.Lines, Line{ID: l.ID, Form: l.Form, Label: l.Label, Amount: l.Amount, How: l.Note, From: slices.Clone(from[l.ID]), Rule: l.Rule, Law: l.Law})
 	}
 	return out
 }
@@ -59,6 +63,7 @@ func plan(in Request) kernel.FreelancerReturnPlan {
 		NotSoleOwner:      a("notSoleOwner"),
 		OtherBusiness:     a("otherBusiness"),
 		NotActive:         a("notActive"),
+		OwnWork:           a("ownWork"),
 		SpecialWork:       a("specialWork"),
 		FormerEmployer:    a("formerEmployer"),
 		Cooperative:       a("cooperative"),
@@ -69,6 +74,8 @@ func plan(in Request) kernel.FreelancerReturnPlan {
 		ReceiptsWrong:     a("receiptsWrong"),
 		Refunds:           a("refunds"),
 		ExpensesWrong:     a("expensesWrong"),
+		ExpensesBarred:    a("expensesBarred"),
+		ExpensesMissing:   a("expensesMissing"),
 		OwnCosts:          a("ownCosts"),
 		PaymentsWrong:     a("paymentsWrong"),
 		ExtensionPayment:  a("extensionPayment"),
@@ -77,23 +84,30 @@ func plan(in Request) kernel.FreelancerReturnPlan {
 		OtherIncome:       a("otherIncome"),
 		ScheduleK1:        a("scheduleK1"),
 		HealthEmployer:    a("healthEmployer"),
+		HealthFormer:      a("healthFormer"),
+		HealthPaid:        a("healthPaid"),
 		HealthPolicy:      a("healthPolicy"),
 		HealthOthers:      a("healthOthers"),
 		HealthKind:        a("healthKind"),
 		LongTermCare:      a("longTermCare"),
 		HealthYear:        a("healthYear"),
 		HealthRefund:      a("healthRefund"),
+		SepAgreement:      a("sepAgreement"),
+		SepAccount:        a("sepAccount"),
+		SepLowRate:        a("sepLowRate"),
+		SepMoney:          a("sepMoney"),
+		SepReturned:       a("sepReturned"),
 		SepStaff:          a("sepStaff"),
 		SepRoth:           a("sepRoth"),
-		SepRateBelow:      a("sepRateBelow"),
 		SepSpecial:        a("sepSpecial"),
 		SepLate:           a("sepLate"),
 		SepOtherYear:      a("sepOtherYear"),
-		OwnWork:           a("ownWork"),
 		Itemizes:          a("itemizes"),
 		Charity:           a("charity"),
 		Marketplace:       a("marketplace"),
 		Retirement:        a("retirement"),
+		PersonalIra:       a("personalIra"),
+		SepCarried:        a("sepCarried"),
 		OtherAdjustments:  a("otherAdjustments"),
 		Tips:              a("tips"),
 		Overtime:          a("overtime"),
@@ -126,7 +140,7 @@ func refusals(in Request) []Refusal {
 	}
 	for _, id := range slices.Sorted(maps.Keys(in.Answers)) {
 		if !known[id] {
-			out = append(out, invalid(id, "There is no question with this name in this version."))
+			out = append(out, invalid(id, noSuchQuestion))
 		}
 	}
 	return out
@@ -155,6 +169,8 @@ func answer(id string, answers map[string]bool) int64 {
 	return no
 }
 
+const noSuchQuestion = "There is no question with this name in this version."
+
 // limits holds the sentence for each amount that leads out of scope. The key is the step of the plan that refuses, and the passage is the one behind
 // that limit.
 var limits = map[string]Refusal{
@@ -162,7 +178,7 @@ var limits = map[string]Refusal{
 		Cite: "Schedule C (Form 1040) (2026), line 31", Source: "federal/pubs/f1040sc-2026.txt", Quote: "Net profit or (loss)."},
 	"earnedIncome": {Reason: "Half of your self-employment tax is more than your profit. This case is not supported.",
 		Cite: "Schedule 1 (Form 1040) (2026), line 15", Source: "federal/pubs/f1040s1-2026.txt", Quote: "Deductible part of self-employment tax"},
-	"sepAboveLimit": {Reason: "The SEP contribution is above the most you can deduct for 2026: 20% of your net profit less half of your self-employment tax, which is the same as 25% of what is left after the contribution, and never more than $72,000. The part above the limit is not deductible this year and can bear a tax of 10%. Enter an amount within the limit.",
+	"sepAboveLimit": {Reason: "The SEP contribution is above the most that the law allows for 2026: 20% of your net profit less half of your self-employment tax, which is the same as 25% of what is left after the contribution, and never more than $72,000. The check is made to the cent. If the money is already in the SEP, a smaller amount in this field does not repair that: the part above the limit is not deductible this year, is carried to later years and can bear a tax of 10%. It has to be sorted out with the bank that keeps the SEP or with a tax professional.",
 		Cite: "IRC 404(h)(1)(C), 4972(a); Pub. 560 (2026), ch. 5", Source: "federal/usc/sections/s404.txt", Quote: "shall not exceed 25 percent of the compensation"},
 	"adjustedIncome": {Reason: "The deductions are more than your income. This case is not supported.",
 		Cite: "Form 1040 (2026), line 11a", Source: "federal/pubs/f1040-2026.txt", Quote: "This is your adjusted gross income"},
@@ -174,8 +190,9 @@ var limits = map[string]Refusal{
 		Cite: "IRC 55; Schedule 2 (2026), line 2", Source: "federal/pubs/f1040s2-2026.txt", Quote: "Alternative minimum tax. Attach Form 6251"},
 }
 
-// amountRefusal gives the reason why the plan refused amounts. It reports false when the plan refused an answer, which refusals already explains.
-func amountRefusal(err error, in Request) (Refusal, bool) {
+// planRefusal gives the reason why the plan refused. It reports false when the plan refused an answer that is already among the reasons found. If the plan
+// refused something else, this package and the plan disagree. That is a fault of the program, and it is said so instead of refusing without a reason.
+func planRefusal(err error, found []Refusal) (Refusal, bool) {
 	var re *kernel.RangeError
 	if !errors.As(err, &re) {
 		return invalid("request", err.Error()), true
@@ -190,7 +207,10 @@ func amountRefusal(err error, in Request) (Refusal, bool) {
 			return invalid(field, fmt.Sprintf("The amount must be between $0 and $%d million.", re.Max/100_000_000)), true
 		}
 	}
-	return Refusal{}, false
+	if slices.ContainsFunc(found, func(r Refusal) bool { return strings.EqualFold(re.Input, "ask"+r.Question) }) {
+		return Refusal{}, false
+	}
+	return Refusal{Code: "internal", Question: re.Input, Reason: "The program has a fault: its proved part refused this case at the step " + re.Input + ", and no answer or amount explains why."}, true
 }
 
 // from names the lines that an amount is worked out from. It is for the reader; the test repeats every rule with exactly these lines.

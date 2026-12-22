@@ -86,7 +86,7 @@ inputs. Each record in `research/` states when a tax applies; a tax professional
 
 # The theorems
 
-558 headline theorems with notes, 267 supporting lemmas, 393 shipped rules.
+561 headline theorems with notes, 275 supporting lemmas, 394 shipped rules.
 
 ## The rule language and its two meanings
 
@@ -2585,12 +2585,12 @@ theorem line8995_correct (a s : Int) :
     (lineQbiSimple.run [a, s] = 1 ↔ a ≤ if s = 1 then 40350000 else if s = 3 then 20177500 else 20175000) ∧ (lineQbiSimple.run [a, s] = 1 ∨ lineQbiSimple.run [a, s] = 0)
 ```
 
-### For 2026 and without children, an earned income credit is ruled out exactly when adjusted gross income or earned income reaches $19,540
+### For 2026 and without children, the earned income credit is phased out completely once adjusted gross income or earned income reaches $19,540
 
 - **Law:** IRC 32(a)(2)(B): the credit falls with "the adjusted gross income (or, if greater, the earned income)"; Rev. Proc. 2025-32, sec. 4.06: completed phaseout amount without children, not a joint return, $19,540.
 - **Says:** the answer is 1 when both amounts are below $19,540 and 0 as soon as one of them is not.
 - **Why:** a calculator that does not compute this credit must notice when it could be due. Below the limit it refuses. Health insurance and a SEP lower adjusted gross income but not earned income, so looking at adjusted gross income alone would refuse people who cannot get the credit.
-- **Limits:** the amount of 2026, for a person without a qualifying child who does not file a joint return. The conditions of the rule say so.
+- **Limits:** this is the test of the completed phase-out and nothing more. An answer of 1 does not say that a credit is due: a person below 25 or without earned income gets none at any income, and the rule does not ask. The amount is that of 2026, for a person without a qualifying child who does not file a joint return. The conditions of the rule say so.
 
 ```lean
 theorem lineEic_correct (a e : Int) : lineEic.run [a, e] = if a < 1954000 ∧ e < 1954000 then 1 else 0
@@ -2601,13 +2601,26 @@ theorem lineEic_correct (a e : Int) : lineEic.run [a, e] = if a < 1954000 ∧ e 
 - **Law:** IRC 404(h)(1)(C): "shall not exceed 25 percent of the compensation"; 404(a)(8)(D) and 401(c)(2)(A)(v): the compensation of an owner is earned income after this very deduction; 415(c)(1)(A) and Notice 2025-67: $72,000; Pub. 560 (2026), ch. 5: the worksheet, whose example rounds to whole dollars.
 - **Says:** for n cents of net profit less half of self-employment tax the limit is n/5 to the nearest dollar, or $72,000 if that is less. Every contribution in whole dollars that keeps to the words of the statute, that is c ≤ 25% of (n - c) and c ≤ $72,000, is within the limit. In the other direction, a contribution within the limit is at most 62.5 cents above 25% of (n - c), which is the rounding.
 - **Why:** the statute defines the limit through itself. The theorem shows that the 20% of the IRS worksheet is that limit and not another one.
-- **Limits:** one plan, for the owner only, at the full rate of 25%. The $360,000 of compensation that may be counted is in the rule and never decides, because 25% of it is $90,000.
+- **Limits:** this bounds the rounded line of the worksheet, up to half a dollar beside the exact limit. Whether the money really paid in keeps to the exact limit is `lineSepExcess_correct`. One plan, for the owner only, at the full rate of 25%; an agreement can set less. The $360,000 of compensation that may be counted is in the rule and never decides, because 25% of it is $90,000.
 
 ```lean
 theorem lineSep_correct (n : Int) :
     (∃ m, WholeOf m n 5 ∧ lineSepLimit.run [n] = min m 7200000) ∧
     (∀ k, 100 * (100 * k) ≤ 25 * (n - 100 * k) → 100 * k ≤ 7200000 → 100 * k ≤ lineSepLimit.run [n]) ∧
     (∀ c, c ≤ lineSepLimit.run [n] → 1000 * c ≤ 250 * (n - c) + 62500 ∧ c ≤ 7200000)
+```
+
+### A SEP contribution has a part above the limit unless it keeps to the words of the statute, to the cent
+
+- **Law:** IRC 404(h)(1)(C): "shall not exceed 25 percent of the compensation", which for an owner is earned income after the contribution (404(a)(8)(D), 401(c)(2)(A)(v)); 415(c)(1)(A) and Notice 2025-67: $72,000.
+- **Says:** for a contribution of c cents and n cents of net profit less half of self-employment tax, the part above the limit is zero exactly when c is at most 25% of (n - c) and at most $72,000. Otherwise, taking the part away leaves the largest number of cents that satisfies both.
+- **Why:** a review paid in $72,000.49. The rounded line showed $72,000, and nobody was told that 49 cents were too much.
+- **Limits:** n is made of whole-dollar lines of the return, so the percentage is that of the return and not of the unrounded books. One plan, for the owner only, at the full rate of 25%.
+
+```lean
+theorem lineSepExcess_correct (c n : Int) :
+    (lineSepExcess.run [c, n] = 0 ↔ 100 * c ≤ 25 * (n - c) ∧ c ≤ 7200000) ∧
+    (0 < lineSepExcess.run [c, n] → ∀ k, k ≤ c - lineSepExcess.run [c, n] ↔ 100 * k ≤ 25 * (n - k) ∧ k ≤ 7200000)
 ```
 
 ### The health insurance deduction is the largest amount that neither the premiums nor the earned income is below
@@ -2626,7 +2639,7 @@ theorem lineHealth_correct (p e s : Int) (hp : 0 ≤ p) :
 
 - **Law:** 26 CFR 1.199A-3(b)(1)(vi): the deductible part of self-employment tax, "the self-employed health insurance deduction under section 162(l), and the deduction for contributions to qualified retirement plans under section 404" belong to the business.
 - **Says:** business income plus the three deductions is the net profit, as long as the profit covers them; otherwise business income is zero.
-- **Why:** leaving one of them out makes the business income deduction too large by a fifth of it.
+- **Why:** the deduction is a fifth of the smaller of business income and taxable income. Where business income decides, leaving one of the three out makes the deduction too large by a fifth of it. In a return with one business and nothing else taxable income usually decides, so the mistake would not show in the tax; the line itself would still be wrong.
 - **Limits:** one business, so nothing has to be divided.
 
 ```lean
@@ -7250,23 +7263,25 @@ theorem answered_in_range (p : Plan) (hp : p ∈ Plans) (ρ : Env) (rows : List 
 ### The freelancer's return is refused unless every scope question is answered, and answered with no
 
 - **Law:** each question quotes its passage, for example Form 1040 (2026), line 12b: "Spouse itemizes on a separate return".
-- **Says:** whenever the plan gives an answer, the value of each of the questions in `freelancerScope` is 0, which stands for no. The values for yes (1) and for a missing answer (2) therefore always lead to a refusal, in any combination and with any amounts.
+- **Says:** whenever the plan gives an answer, the value of each of the questions in `freelancerScope` is 1, which stands for no. The values for yes (2) and for a missing answer (0) therefore always lead to a refusal, in any combination and with any amounts. A missing answer is 0 because a field that a caller forgets is 0 in Go.
 - **Why:** a wrong amount for a case that the engine does not know is worse than no amount. This does not depend on the order of the checks in the Go code or on the user interface.
-- **Limits:** it holds for the questions that are asked. That the list is complete is a reading of the forms; an author who had not seen it wrote a second list (bench/return).
+- **Limits:** a plan that refused everything would satisfy this; `freelancer_answers` says when it does answer. The theorem holds for the questions that are asked. That the list is complete is a reading of the forms; an author who had not seen it wrote a second list (bench/return).
 
 ```lean
 theorem freelancer_refuses (ρ : Env) (rows : List Env) (out : Env) (h : freelancerPlan.run ρ rows = some out) :
-    ∀ q ∈ freelancerScope, freelancerPlan.get out q.id = 0
+    ∀ q ∈ freelancerScope, freelancerPlan.get out q.id = 1
 ```
 
-### A SEP contribution above the limit is refused
+### A SEP contribution above the limit of the law is refused, to the cent
 
-- **Law:** IRC 404(h)(1)(C) and 4972(a): what goes above the limit is not deductible this year and bears a tax of 10%; Pub. 560 (2026), ch. 5.
-- **Says:** whenever the engine answers, the SEP line in whole dollars is at most the limit line, which is 20% of net profit less half of self-employment tax and at most $72,000 (`lineSep_correct`).
-- **Why:** cutting the contribution down to the limit without a word would hide the tax on the excess and the amount that is carried to the next year.
+- **Law:** IRC 404(h)(1)(C), 415(c)(1)(A) and 4972(a): what goes above the limit is not deductible this year and bears a tax of 10%; Pub. 560 (2026), ch. 5.
+- **Says:** whenever the engine answers, the contribution in cents, as entered and before any rounding, is at most a fifth of the line earned income and at most $72,000. A fifth of earned income before the contribution is 25% of what is left after it (`lineSepExcess_correct`). Therefore the rounded contribution is at most the rounded limit as well.
+- **Why:** cutting the contribution down to the limit without a word would hide the tax on the excess and the amount that is carried to the next year. Comparing only the rounded lines, as version 3 did, hides an excess of less than a dollar.
+- **Limits:** earned income is a line in whole dollars. An agreement with a lower rate sets a lower limit; that is a question and not a check of amounts.
 
 ```lean
 theorem freelancer_sep_allowed (ρ : Env) (rows : List Env) (out : Env) (h : freelancerPlan.run ρ rows = some out) :
+    5 * freelancerPlan.get out "sepContribution" ≤ freelancerPlan.get out "earnedIncome" ∧ freelancerPlan.get out "sepContribution" ≤ 7200000 ∧
     freelancerPlan.get out "sepLine" ≤ freelancerPlan.get out "sepLimit"
 ```
 
@@ -7275,7 +7290,7 @@ theorem freelancer_sep_allowed (ρ : Env) (rows : List Env) (out : Env) (h : fre
 - **Law:** Schedule C, Schedule SE, Schedule 1, Form 7206, Form 8995, Form 8959 and Form 1040 (2026) and the deduction worksheet of Pub. 560 (2026), with IRC 1(j)(2), 3(a), 63(c), 162(l), 164(f), 199A, 401(c), 404(h), 1401 and 1402.
 - **Says:** take the five amounts of any accepted input: receipts, expenses, estimated tax, health insurance premiums and SEP contribution. Round them to whole dollars and work through `returnByForms`, which is written from the forms in plain arithmetic and uses none of the kernel's rules or rounding functions. Each of the 30 lines of the engine's answer is that number of dollars: receipts, expenses, profit, the lines of Schedule SE, the SEP limit, the SEP and health insurance deductions, adjusted gross income, business income, the standard deduction, both limits of the business income deduction, taxable income, income tax, the other taxes, total, overpayment and balance due.
 - **Why:** this fixes the answer. A theorem about bounds or single lines would leave room for a line taken from the wrong place; here every line is fixed.
-- **Limits:** "what the forms say" is our transcription in `returnByForms`. Without the two deductions it was compared with the calculator of an author who saw only the forms, and the tax with the official Tax Table at the first and the last whole dollar of every row. For the two deductions there is no such second author yet; two tax models were compared instead (bench/return). The answer supposes that all scope questions were answered truthfully.
+- **Limits:** "what the forms say" is our transcription in `returnByForms`. It was compared with the calculators of two authors who saw only the forms, the second one with both deductions, and the tax with the official Tax Table at the first and the last whole dollar of every row (bench/return). The answer supposes that all scope questions were answered truthfully and that the five amounts are what they are meant to be. The line sepLimit is the limit of the law, not that of an agreement with a lower rate.
 
 ```lean
 theorem freelancer_correct (ρ : Env) (rows : List Env) (out : Env) (h : freelancerPlan.run ρ rows = some out) :
@@ -7300,11 +7315,30 @@ theorem freelancer_correct (ρ : Env) (rows : List Env) (out : Env) (h : freelan
 theorem freelancer_named : (freelancerPlan.steps.filter fun s => s.field ≠ "").map (fun s => (s.field, s.id)) = [("TotalTax", "totalTax"), ("Overpaid", "overpaid"), ("BalanceDue", "balanceDue")]
 ```
 
+### The answer shows these 30 lines, in this order, each under its place on the forms
+
+- **Law:** none; the places are those of the 2026 forms and of the worksheet of Pub. 560.
+- **Says:** the steps that a reader sees as lines are exactly the 30 in the list, with these names and these places on the forms.
+- **Why:** `freelancer_correct` fixes the value behind each name. It would also hold if a line were hidden, shown twice or printed under another line of the form.
+- **Limits:** the captions and the explanations in words are not part of the statement.
+
+```lean
+theorem freelancer_rows : (freelancerPlan.steps.filter fun s => s.shown ≠ .hidden && s.shown ≠ .assumption).map (fun s => (s.id, s.form)) =
+    [("receiptsLine", "Schedule C, line 1"), ("expensesLine", "Schedule C, lines 28 and 30, and cost of goods"), ("netProfit", "Schedule C, line 31"), ("netEarnings", "Schedule SE, line 6"),
+     ("socialSecurityPart", "Schedule SE, line 10"), ("medicarePart", "Schedule SE, line 11"), ("selfEmployment", "Schedule SE, line 12"), ("halfSelfEmployment", "Schedule SE, line 13; Schedule 1, line 15"),
+     ("earnedIncome", "Pub. 560 worksheet, step 3; Form 7206, line 8"), ("sepLimit", "Pub. 560 worksheet, step 21"), ("sepLine", "Schedule 1, line 16; Form 7206, line 9"), ("premiumsLine", "Form 7206, line 3"),
+     ("healthLine", "Form 7206, line 14; Schedule 1, line 17"), ("adjustments", "Schedule 1, line 26; Form 1040, line 10"), ("adjustedIncome", "Form 1040, line 11a"), ("standardAmount", "Form 1040, line 12e"),
+     ("taxableBefore", "Form 8995, line 13"), ("businessIncome", "Form 8995, lines 2 and 4"), ("fifthOfBusiness", "Form 8995, line 5"), ("fifthOfTaxable", "Form 8995, line 14"), ("smallestDeduction", "Form 8995, line 16"),
+     ("businessDeduction", "Form 8995, line 17; Form 1040, line 13b"), ("taxableAmount", "Form 1040, line 15"), ("taxLine", "Form 1040, line 16"), ("additionalMedicare", "Form 8959, line 18; Schedule 2, line 11"),
+     ("otherTaxesLine", "Schedule 2, line 21; Form 1040, line 23"), ("totalTax", "Form 1040, line 24a"), ("paymentsLine", "Form 1040, line 26"), ("overpaid", "Form 1040, line 34"), ("balanceDue", "Form 1040, line 37")]
+```
+
 ### The two deductions do not touch self-employment tax, and business income falls by both
 
 - **Law:** IRC 162(l)(4): the health insurance deduction "shall not be taken into account in determining an individual's net earnings from self-employment"; Pub. 560 (2026), ch. 2: contributions for the owner are not a business expense; 26 CFR 1.199A-3(b)(1)(vi) for business income.
 - **Says:** on the forms, a return with premiums m and a contribution k has the same self-employment tax, the same half of it and the same Additional Medicare Tax as the return without them. As long as earned income covers both, business income is lower by exactly the two deductions. Without both, adjusted gross income is the net profit less half of self-employment tax, as in version 2 of this return.
 - **Why:** treating the premiums as a business expense is the usual mistake. It lowers self-employment tax by about 14% of the premiums, which the law does not allow.
+- **Limits:** this compares two returns worked out on the forms, not two answers of the engine. The engine can refuse one of the two or both: with a profit of $400,000 and no deductions it refuses, because taxable income is too high for Form 8995, and with $100,000 of premiums and a SEP of $72,000 it answers. For two returns that the engine does answer, `freelancer_correct` carries the statement over.
 
 ```lean
 theorem forms_deductions (r c p m k : Int) :
@@ -7318,7 +7352,7 @@ theorem forms_deductions (r c p m k : Int) :
 
 - **Law:** IRC 32(a)(2)(B), (b) and Rev. Proc. 2025-32, sec. 4.06 ($19,540); IRC 199A(e)(2) and sec. 4.26 ($201,750).
 - **Says:** whenever the engine answers, there is a profit of at least a dollar; adjusted gross income or, if greater, earned income (net profit less half of self-employment tax) is at least $19,540, so that no earned income credit without children is possible; and taxable income before the business income deduction is at most $201,750, so that Form 8995 is the right form.
-- **Why:** the user does not know these limits and is not asked.
+- **Why:** the user does not know these limits and is not asked. The credit is not worked out, so a low income is refused even if a person could not get it for another reason, such as an age below 25.
 
 ```lean
 theorem freelancer_amounts_in_scope (ρ : Env) (rows : List Env) (out : Env) (h : freelancerPlan.run ρ rows = some out) :
@@ -7326,7 +7360,21 @@ theorem freelancer_amounts_in_scope (ρ : Env) (rows : List Env) (out : Env) (h 
     freelancerPlan.get out "taxableBefore" ≤ 20175000
 ```
 
-Supporting lemmas: `freelancer_mem`, `freelancer_value`, `guards_get`, `forms_lines`, `fl_whole`, `fl_net`, `fl_ss`, `fl_med`, `fl_half`, `fl_sep`, `fl_fits`, `fl_health`, `fl_business`, `fl_twenty`, `fl_least`, `fl_medicare`, `single_nonneg`, `single_is_schedule`, `whole_is_nearest`, `fl_tax`, `forms_follow`, `freelancer_range`.
+### When the engine answers: every question no, and four limits on the amounts
+
+- **Law:** the limits are those of `freelancer_sep_allowed` (IRC 404(h)(1)(C), 415(c)(1)(A)) and `freelancer_amounts_in_scope` (IRC 32(b), 199A(e)(2)).
+- **Says:** take five amounts from zero up to the largest that the engine reads, and answer every question with no. If the forms give a net profit of at least $1, the SEP contribution is at most a fifth of earned income and at most $72,000, adjusted gross income or earned income is at least $19,540, and taxable income before the business income deduction is at most $201,750, then the engine gives an answer. No other amount can lead to a refusal: that half of self-employment tax never exceeds the profit, that adjusted gross income is never negative and that no alternative minimum tax is due follows from these four.
+- **Why:** `freelancer_correct` says nothing about a case that is refused, so a calculator that refused too much would satisfy it. A review put such a limit on the premiums, and no theorem noticed. With `freelancer_refuses`, `freelancer_sep_allowed` and `freelancer_amounts_in_scope`, which say that each condition is needed, this fixes which cases get an answer.
+- **Limits:** it speaks about the plan. That the Go package passes the answers on unchanged is tested, not proved.
+
+```lean
+theorem freelancer_answers (r c p m k : Int) (hr : 0 ≤ r ∧ r ≤ maxPay) (hc : 0 ≤ c ∧ c ≤ maxPay) (hp : 0 ≤ p ∧ p ≤ maxPay) (hm : 0 ≤ m ∧ m ≤ maxPay) (hk : 0 ≤ k ∧ k ≤ maxPay)
+    (f : FormLines) (hf : f = returnByForms (nearestDollar r 100) (nearestDollar c 100) (nearestDollar p 100) (nearestDollar m 100) (nearestDollar k 100))
+    (profit : 1 ≤ f.c31) (sep : 5 * k ≤ 100 * f.p3 ∧ k ≤ 7200000) (credit : 19540 ≤ max f.agi f.p3) (limit : f.q13 ≤ 201750) :
+    ∃ out, freelancerPlan.run ([r, c, p, m, k] ++ freelancerScope.map fun _ => 1) [] = some out
+```
+
+Supporting lemmas: `freelancer_mem`, `explained_of_run`, `step_value`, `freelancer_value`, `guards_get`, `forms_lines`, `fl_whole`, `fl_net`, `fl_ss`, `fl_med`, `fl_half`, `fl_sep`, `fl_fits`, `fl_health`, `fl_business`, `fl_twenty`, `fl_least`, `fl_medicare`, `single_nonneg`, `single_is_schedule`, `whole_is_nearest`, `fl_tax`, `forms_follow`, `freelancer_range`, `freelancer_lines`, `guards_of`, `freelancer_inputs`, `half_fits`, `no_minimum_tax`, `answer_bounds`.
 
 
 ## Flat rates in numbers
@@ -7493,6 +7541,7 @@ Rules built from a family are covered by the family's theorems, which hold for e
 | `ScheduleSeDeduction` | its own theorems |
 | `Form8959SelfEmployment` | its own theorems |
 | `SepDeductionLimit` | its own theorems |
+| `SepExcess` | its own theorems |
 | `Form7206Deduction` | its own theorems |
 | `Form8995BusinessIncome` | its own theorems |
 | `Form8995TwentyPercent` | its own theorems |

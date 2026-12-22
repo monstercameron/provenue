@@ -28,6 +28,25 @@ var Rules = []string{
 	"Form8959SelfEmployment",
 }
 
+// passages are the words of the law for rules without a number of their own, so that explain.json has no passage for them: what the rule compares or subtracts.
+// A test looks up each of them in law/.
+var passages = map[string][]Passage{
+	"Form7206Deduction": {
+		{"IRC 162(l)(2)(A)", "federal/usc/sections/s162.txt", "No deduction shall be allowed under paragraph (1) to the extent that the amount of such deduction exceeds the taxpayer’s earned income (within the meaning of section 401(c)) derived by the taxpayer from the trade or business with respect to which the plan providing the medical care coverage is established."},
+		{"Form 7206 (2026), line 9", "federal/pubs/f7206-2026.txt", "Enter the amount, if any, from Schedule 1 (Form 1040), line 16, self-employed SEP, SIMPLE, and qualified plans, attributable to the same trade or business in which the insurance plan is established"},
+		{"Form 7206 (2026), line 14", "federal/pubs/f7206-2026.txt", "Self-employed health insurance deduction. Enter the smaller of line 3 or line 13 here and on Schedule 1 (Form 1040), line 17."},
+	},
+	"Form8995BusinessIncome": {
+		{"26 CFR 1.199A-3(b)(1)(vi)", "federal/cfr/t26/part1.txt", "For purposes of section 199A only, deductions such as the deductible portion of the tax on self-employment income under section 164(f), the self-employed health insurance deduction under section 162(l), and the deduction for contributions to qualified retirement plans under section 404 are considered attributable to a trade or business to the extent that the individual's gross income from the trade or business is taken into account in calculating the allowable deduction, on a proportionate basis to the gross income received from the trade or business."},
+	},
+}
+
+// Passage is a place in the law, the archived file and its words.
+type Passage struct{ Cite, Source, Quote string }
+
+// Passages returns the words of the law for a rule that has no number from the law.
+func Passages(rule string) []Passage { return passages[rule] }
+
 // Data is the content of reasons.json.
 type Data struct {
 	Rules map[string]explain.Rule `json:"rules"`
