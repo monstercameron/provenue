@@ -12,6 +12,9 @@ Three kinds of repair, in this order of preference when more than one would do:
    verbatim quote of the passage. Merge related facts; at most about six conditions for one rule. If a list of exemptions is long, name the common ones and say "or another exemption of section X". Do not repeat a condition that the rule has.
 3. **New rule**: only for something an ordinary business meets often. Otherwise list it as not done.
 
+**Order of work.** First all conditions (they live in files of their own and disturb nobody). Then `git merge main` in your worktree: by then it should hold `proofs/Agreement/`, where each rule has a theorem that fixes its answer. If it does not yet, go on without. Then the inputs, formulas and new rules, with their statements in `proofs/Agreement/` changed first and the
+rule after them: the statement is written from the passage, not from the rule. Add one test point per kind `W` entry (the input of the entry and the right amount) as a small theorem next to the rule.
+
 Then remove from the rule's description what is now an input or a condition.
 
 Record every entry in `research/facts/compare/answers-<your letter>.json`: `{"id", "what", "done": "input|condition|formula|rule|none", "why": "only for none"}`. Nothing may be left out silently.
