@@ -70,3 +70,33 @@ Nothing in them was patched.
 
 - The van does not lower the taxable income in the demo, although equipment often can. The kernel has rules for this (`Section179Allowed`, `BonusDepreciation`), but the engine does not ask them.
 - The recommendation to hire in December follows from the money alone. The law's limit is real, but advice to postpone hiring has other sides, which the demo does not weigh.
+
+## Second round (December 22, 2026): what a person who played it found, and what else was wrong
+
+One person played from October to the end and checked the sums by hand. The sums were right. The page around them was not.
+
+| Problem | Why the tests missed it | What was changed |
+|---|---|---|
+| After a wrong entry such as `-500` in the price question, the error appeared, but the old price stayed below it with a working button "Send the offer for $8,028.99" | The tests read the page as it is first drawn. None typed into it. The browser check of the first round did enter a wrong amount, and only looked for the error message | The price and the button disappear as soon as the text is not the amount they belong to. The handler compares the text with the amount again. Hiring, van, payroll and property tax have no free entry |
+| Leaving or reloading the page lost the game | Nobody had written down that it should not | The moves are saved in the browser and made again on loading. Amounts are never saved |
+| A decision could not be taken back | Same | "Undo" for every kind of move, by making all the others again. "Start over" asks first, in the page |
+| Running the payroll makes the profit fall from $312,000 to about $72,000 without a word | `TestBooks` checks that the books are right, and they are. Whether a reader understands them is not a thing it can see | A sentence beside the profit gives the orders not yet invoiced and the costs not yet booked. A test compares both with what the end of the month then books |
+| The page said "the rules are those of 2026", but the health coverage payment uses the amount for 2027 | When review 004 changed the amount, only the number was changed. No test connected the sentence with the question that is asked | The page names the year at the hiring options, in the finding and at the end of the year, and has a paragraph on years. A test looks at the year that is asked and at the sentence |
+
+Found while looking for more of the same kind:
+
+| Problem | How it was found | What was changed |
+|---|---|---|
+| While another amount was being typed, the button still offered the price of the old one | Typing in the browser | Same as the first row above |
+| A text that is not a number of months counted as "on time" in the question about the late return. No button on the page produces one | Looking for the first defect elsewhere | The engine is asked with a value that it refuses |
+| The second click of a double click reached the page after it had moved, and could press another button | Reading the code: after each decision the page scrolls | Decisions within 0.4 seconds of the last one are ignored, and so is a button that was drawn before the last change |
+| "Type an amount in dollars" was the answer to `-500`, to `1.005` and to a number with twenty digits | Typing them | A sentence for each case |
+| The money put aside for property tax in October comes from the bill of 2025, and this was visible only after opening the reasons | Looking for amounts from other years | Said beside the bill |
+| With the new saving, two tabs of one browser would have overwritten each other's game | Thinking about the saving | The page takes over the newer game, says so, and does not carry out the click |
+| The new question "Start over?" did not get the keyboard focus, because it was not on the page yet when the focus was set | The browser check. The Go test had not looked at the focus | The question takes the focus when it appears, and the test looks at it |
+| The words "at the 2027 amount", added in this round, made the page 9 pixels too wide on a phone of 360 pixels | The browser check | They stand on a line of their own |
+
+The Go tests now play the page: they type, press buttons, reload with the same storage, block the storage, and use two tabs (`demo/ui/play_test.go`). They use the framework's copy of a
+browser, which does not scroll and does not send the events of a real mouse, so a real browser is still needed.
+
+A saved game follows the rules of the program that loads it. When a rule is corrected, an old game shows the corrected amounts and does not say that they changed.

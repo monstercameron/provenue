@@ -1,0 +1,35 @@
+# Miami-Dade and Florida industry repairs
+
+The seven comparison files supplied 272 open entries. The first theorem review supplied three more. The answer file counts entries, so repeated facts and several facts handled by one question each have their own entry. An input repair includes clarifying the legal quantity requested by an existing field. Conditions restrict when a result applies. They do not cause a direct call to the Go kernel to return zero.
+
+## Amounts and interpretation
+
+- Miami Beach, Bal Harbour and Surfside each exempt a transaction below 50 cents. Bal Harbour item 4(a) prints “fifty (.50¢) cents”. I read the words as fifty cents, consistent with the two other municipalities. The exemption applies to food in Bal Harbour too, even though that rule was absent from the comparison. At 49 cents the former room rate gave 2 cents and the food rate 1 cent. Both now give zero. At 50 cents they still give 2 and 1 cents. For a 49-cent stay the county convention component in Miami Beach remains 1 cent, and the state and county sales tax together remain 3 cents everywhere.
+- Florida section 212.0306(2)(a) makes the annual change on February 1. A formerly exempt restaurant with $500,000 last year owes no 1% tax on $100 in January and $1 in February. A previously taxable restaurant dropping below the threshold must still collect $1 in January. New businesses collect $1 on the same sale in their first 45 days. The subsequent choice uses the separate startup projection. The annual business estimate continues to use a single status for the whole year and says so.
+- Under section 166.231(4)(a), 100 gallons of kerosene for a Miami internal combustion engine at $300 now cost zero in utility tax instead of $4. The per-gallon municipal rule excludes engine purchases by condition. The 5% Surfside oil entry does not imply a 2-cent ceiling. The active electricity and gas entries in the state table are 10%. Section 166.231(2) uses that underlying rate. A condition requires confirmation.
+- The county transfer rule now bounds the locally authorized charge. For a $100 receipt and a $7 local charge the result drops from $10 to $7. The previous maximum is still proved. I could not verify whether the county’s 2012 schedule is still in force, so the conditions ask for confirmation.
+- Sections 206.9941(2), (6), (7) and the deductions on DR-904 distinguish coastal protection from inland protection and water quality. One barrel subject only to the coastal levy costs 2 cents. The previous blanket export direction gave zero. The first-storage and vessel exemptions do not eliminate the coastal component. A direct qualifying producer export of crude is different. The new category assumes the caller has established that only the coastal component applies.
+
+## Scope and open work
+
+The three reviewed theorems in round 01 now refer to eligible transactions. The worked cases leave $100 of previously taxed snuff, 100 gallons of liquor sold to a military base exchange and a six-month lease without independent rights out of the taxable base or count. The resulting charges are zero instead of $85, $650 and $2 respectively. The formulas for taxable transactions are unchanged.
+
+Section 373.4592(6)(c)4 limits incentive credits. It does not turn the later notice schedule in subparagraph 6 into a permanent $24.89 minimum. The sulfur base and two consecutive slot license fees remain unresolved and are in the ambiguity table. The slot rule is limited to annual renewals. The county tourist tax retains its exact-cent reading, with a condition and the existing proof of the one-cent difference.
+
+The county property bill takes separate school and nonschool values already. The business plans still use one value for both. The three deed entries about unrecorded transfers concern the closing calendar. The lead reserved these plan changes. The hard20 adapter now passes non-engine use for the original fuel oil question. Its independent reference and expected values are unchanged.
+
+The agreed order was to merge main after adding the conditions. That merge brought in the first theorem review. There was no Agreement directory at that point, so the amount statements and tests are next to the rules.
+
+## Verification
+
+The first build overlapped an edit to Combined and reported “changed since build began”. The next verification compiled the changed local rules but hit the 200,000 heartbeat limit at Library.lean, in all_consistent. The limit for that check alone was increased to 500,000. The statement and proof are unchanged.
+
+A check against the seven source files found all 272 pairs of rule and issue in the answers, preserving repeats. Including the three theorem review entries there are 213 conditions, 48 input repairs, 6 formula repairs, no new rules and 8 entries with reasons for no change. The generated registry has 244 new questions across 88 rules. They have at most 27 words each. Tourist development tax has seven questions including its three existing ones, to keep the rounding choice explicit. The other affected rules have at most six.
+
+The original generated kernel reproduced all seven reported wrong amounts in a 21-case check. The repaired one passed 63 cases through `go run ./bench/hard20/eval`, including every city at both 49 and 50 cents, the six food periods, engine fuel in all 26 table rows, and the transfer limits. Twelve more cases called `tax.ComputeSale` for the six food periods and the three cities’ room and food sales. A separate check covered all 300 room and food transactions from 0 through 49 cents and another 104 engine purchases. All gave zero municipal tax.
+
+`python bench/hard20/compare.py 1000 --all` showed no differences or refusals in 1,000 non-engine fuel oil cases. It reproduced the documented Bal Harbour penalty difference in 85 of 1,000 cases, at most a cent. Rounding the two penalties separately accounts for all 85. The county property reference includes other levies. With the matching levies its largest difference was 3 cents from rounding each separately. These formulas are unchanged.
+
+The 27,071-case comparison in `make verify` has the same single disagreement as before. In `mdc-example-total`, multiplying the county rates gives $2,534.75 against the printed $2,533. The publication rounds individual lines to dollars without specifying its total rounding. I kept the published comparison amount. Regeneration also refreshed the professional review pack for the ACA year input already present on main. That example is generated from the rules and is separate from the outside checks.
+
+The final `make verify` exited 0 after the transfer note and question edits. The audit checked 3,063 theorems including compiler-generated lemmas with only standard axioms. Lawcheck found no problems in 1,810 constants and 306 conditions. Factcheck found all 3,761 quotes. Proof notes covered 380 rules without errors. Go tests and the production build passed. The portal build warned that the optional wasm-opt tool was unavailable and the raw 12.48 MiB module exceeds its 3 MiB budget.

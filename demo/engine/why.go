@@ -55,13 +55,13 @@ func (c *Company) Finish() (Outcome, error) {
 		people += c.Facts.NewHire.Count
 	}
 	d := &desk{}
-	large := d.ask(fmt.Sprintf("%d full-time months in 2026", months), "aleTest_iff", "AcaIsLargeEmployer", months, 0)
+	large := d.ask(fmt.Sprintf("%d full-time months in 2026", months), "aleTest_iff", "AcaIsLargeEmployer", months, 0, 0)
 	if out.Large = large.Yes(); out.Large {
 		month := d.ask(fmt.Sprintf("One month of 2027 without health coverage, %d full-time employees", people), "aca_correct", "AcaPaymentNoCoverage", people, aca2027)
 		out.NextYear = 12 * month.Money()
 		out.Verdict = Warn
 		out.Headline = "In 2027 the company counts as a large employer."
-		out.find(fmt.Sprintf("The year ended with %d full-time months. Without health coverage the company may owe %s for 2027.", months, out.NextYear), large, month)
+		out.find(fmt.Sprintf("The year ended with %d full-time months. Without health coverage the company may owe %s for 2027, at the amount set for 2027.", months, out.NextYear), large, month)
 	} else {
 		out.Headline = "In 2027 the company does not count as a large employer."
 		out.find(fmt.Sprintf("The year ended with %d full-time months.", months), large)

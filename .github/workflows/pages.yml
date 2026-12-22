@@ -21,6 +21,8 @@ jobs:
           install_args: go
       - name: Build the demo, if the repository has one
         run: if grep -q '^demo:' Makefile; then make demo; fi
+      - name: Build the freelancer return, if the repository has one
+        run: if grep -q '^freelancer:' Makefile; then make freelancer; fi
       - name: Build the site and check its links
         run: make site
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1

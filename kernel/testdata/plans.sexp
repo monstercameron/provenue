@@ -9,7 +9,7 @@ input|credits|0|10000000000
 input|extra|0|10000000000
 input|ytdWages|0|1000000000000
 input|rate|100|6400
-step|incomeTax||(call FederalIncomeTaxWithheld wages periods status box otherIncome deductions credits extra)||wages||Shown=tax|Label=Federal income tax|Government=federal|PaidBy=employee|Form=Form 941|Due=Deposits monthly or semiweekly; return by the end of the month after each quarter|Period=paycheck|Rule=FederalIncomeTaxWithheld|Settles=paycheck|PeriodLaw=IRC 3402(a)(1)
+step|incomeTax||(call FederalIncomeTaxWithheld wages periods status box otherIncome deductions credits extra 0)||wages||Shown=tax|Label=Federal income tax|Government=federal|PaidBy=employee|Form=Form 941|Due=Deposits monthly or semiweekly; return by the end of the month after each quarter|Period=paycheck|Rule=FederalIncomeTaxWithheld|Settles=paycheck|PeriodLaw=IRC 3402(a)(1)
 step|socialSecurity||(call SocialSecurityEmployee wages ytdWages)||wages||Shown=tax|Label=Social Security|Government=federal|PaidBy=employee|Form=Form 941|Due=Deposits monthly or semiweekly; return by the end of the month after each quarter|Period=paycheck|Rule=SocialSecurityEmployee|Settles=paycheck|PeriodLaw=IRC 3102(a)
 step|medicare||(call MedicareEmployee wages)||wages||Shown=tax|Label=Medicare|Government=federal|PaidBy=employee|Form=Form 941|Due=Deposits monthly or semiweekly; return by the end of the month after each quarter|Period=paycheck|Rule=MedicareEmployee|Settles=paycheck|PeriodLaw=IRC 3102(a)
 step|additionalMedicare||(call AdditionalMedicareWithheld wages ytdWages)||wages||Shown=tax|Label=Additional Medicare Tax|Government=federal|PaidBy=employee|Form=Form 941|Due=Deposits monthly or semiweekly; return by the end of the month after each quarter|Period=paycheck|Rule=AdditionalMedicareWithheld|Settles=paycheck|PeriodLaw=IRC 3102(a)
@@ -18,7 +18,7 @@ step|employerMedicare||(call MedicareEmployer wages)||wages||Shown=tax|Label=Med
 step|futa||(call FutaTax wages ytdWages 0)||wages||Shown=tax|Label=Federal unemployment tax (FUTA)|Government=federal|PaidBy=business|Form=Form 940|Due=January 31; deposit quarterly once more than $500 is owed|Note=An estimate: this tax is settled once a year, for all employees together. Assumes Florida reemployment tax is paid on time, which gives the full credit.|Period=paycheck|Rule=FutaTax|Settles=year|PeriodLaw=IRC 3301|Estimate=true
 step|reemployment||(call FloridaReemploymentTax wages ytdWages rate)||wages||Shown=tax|Label=Florida reemployment tax|Government=florida|PaidBy=business|Form=Form RT-6|Due=The last day of the month after each quarter|Note=An estimate: this tax is settled on the quarterly return, for all employees together.|Period=paycheck|Rule=FloridaReemploymentTax|Settles=quarter|PeriodLaw=s. 443.131(1), Fla. Stat. (2026)|Estimate=true
 step|withheld||(+ (+ (+ incomeTax socialSecurity) medicare) additionalMedicare)|||Withheld|Shown=hidden|Period=paycheck
-step|net||(call NetPay wages periods status box otherIncome deductions credits extra ytdWages)|||Net|Shown=hidden|Period=paycheck|Rule=NetPay|Settles=paycheck|PeriodLaw=IRC 3102(a)
+step|net||(call NetPay wages periods status box otherIncome deductions credits extra ytdWages 0 0 0)|||Net|Shown=hidden|Period=paycheck|Rule=NetPay|Settles=paycheck|PeriodLaw=IRC 3102(a)
 step|employerTax||(+ (+ (+ employerSocialSecurity employerMedicare) futa) reemployment)|||EmployerTax|Shown=hidden|Period=paycheck|Estimate=true
 step|employerCost||(+ wages employerTax)|||EmployerCost|Shown=hidden|Period=paycheck|Estimate=true
 plan|Sale|
@@ -29,6 +29,7 @@ input|exempt|0|1
 input|inHotel|0|1
 input|servesAlcohol|0|1
 input|revenueLastYear|0|1000000000000
+input|foodPeriod|0|5
 step|zone|exempt == 0 && kind >= 2 && kind <= 3|place|0:3|||Shown=hidden|Period=sale
 step|oneItem|kind == 0|1||||Shown=hidden|Period=sale
 step|salesStateTax|exempt == 0 && kind <= 3|(call FloridaSalesTaxStatePart price)||price||Shown=tax|Label=Florida sales tax|Government=florida|PaidBy=customer|Form=Form DR-15|Due=The 20th of the month after the sale|Period=sale|Rule=FloridaSalesTaxStatePart|Settles=sale|PeriodLaw=s. 212.05, Fla. Stat. (2026)
@@ -41,7 +42,7 @@ step|roomMiamiBeach|exempt == 0 && kind == 2 && zone == 1|(call MiamiBeachResort
 step|roomBalHarbour|exempt == 0 && kind == 2 && zone == 2|(call BalHarbourResortTaxRooms price)||price||Shown=tax|Label=Bal Harbour resort tax on rooms|Government=miami-dade|PaidBy=customer|Form=City resort tax return|Due=The 20th of the month after the sale|Period=sale|Rule=BalHarbourResortTaxRooms|Settles=sale|PeriodLaw=ss. 125.0104(3)(f), 212.0305(3)(c), Fla. Stat. (2026)
 step|roomSurfside|exempt == 0 && kind == 2 && zone == 3|(call SurfsideResortTaxRooms price)||price||Shown=tax|Label=Surfside resort tax on rooms|Government=miami-dade|PaidBy=customer|Form=City resort tax return|Due=The 30th of the month after the sale|Period=sale|Rule=SurfsideResortTaxRooms|Settles=sale|PeriodLaw=ss. 125.0104(3)(f), 212.0305(3)(c), Fla. Stat. (2026)
 step|foodHotel|exempt == 0 && kind == 3 && zone == 0 && inHotel == 1|(call HotelFoodBeverageTax price zone)||price||Shown=tax|Label=Hotel food and drink tax|Government=miami-dade|PaidBy=customer|Form=County tourist and convention development tax return|Due=The 20th of the month after the sale|Period=sale|Rule=HotelFoodBeverageTax|Settles=sale|PeriodLaw=s. 212.05, Fla. Stat. (2026)
-step|foodHomeless|exempt == 0 && kind == 3 && zone == 0 && inHotel == 0 && servesAlcohol == 1|(call HomelessDomesticViolenceTax price revenueLastYear zone)||price||Shown=taxIfDue|Label=Homeless and domestic violence tax|Government=miami-dade|PaidBy=customer|Form=County tourist and convention development tax return|Due=The 20th of the month after the sale|Note=Due because the place serves alcohol and had more than $400,000 in revenue last year.|Period=sale|Rule=HomelessDomesticViolenceTax|Settles=sale|PeriodLaw=s. 212.05, Fla. Stat. (2026)
+step|foodHomeless|exempt == 0 && kind == 3 && zone == 0 && inHotel == 0 && servesAlcohol == 1|(call HomelessDomesticViolenceTax price revenueLastYear zone foodPeriod)||price||Shown=taxIfDue|Label=Homeless and domestic violence tax|Government=miami-dade|PaidBy=customer|Form=County tourist and convention development tax return|Due=The 20th of the month after the sale|Note=The establishment serves alcohol and must collect for this period.|Period=sale|Rule=HomelessDomesticViolenceTax|Settles=sale|PeriodLaw=s. 212.05, Fla. Stat. (2026)
 step|foodMiamiBeach|exempt == 0 && kind == 3 && zone == 1|(call MiamiBeachResortTaxFood price)||price||Shown=tax|Label=Miami Beach resort tax on food and drink|Government=miami-dade|PaidBy=customer|Form=City resort tax return|Due=The 20th of the month after the sale|Period=sale|Rule=MiamiBeachResortTaxFood|Settles=sale|PeriodLaw=s. 212.05, Fla. Stat. (2026)
 step|foodBalHarbour|exempt == 0 && kind == 3 && zone == 2|(call BalHarbourResortTaxFood price)||price||Shown=tax|Label=Bal Harbour resort tax on food and drink|Government=miami-dade|PaidBy=customer|Form=City resort tax return|Due=The 20th of the month after the sale|Period=sale|Rule=BalHarbourResortTaxFood|Settles=sale|PeriodLaw=s. 212.05, Fla. Stat. (2026)
 step|foodSurfside|exempt == 0 && kind == 3 && zone == 3|(call SurfsideResortTaxFood price)||price||Shown=tax|Label=Surfside resort tax on food and drink|Government=miami-dade|PaidBy=customer|Form=City resort tax return|Due=The 30th of the month after the sale|Period=sale|Rule=SurfsideResortTaxFood|Settles=sale|PeriodLaw=s. 212.05, Fla. Stat. (2026)
@@ -56,8 +57,8 @@ input|foreignSeller|0|1
 input|buyerWillLiveThere|0|1
 step|deedTax||(call MiamiDadeDeedStateTax price)||price||Shown=tax|Label=State stamp tax on the deed|Government=florida|PaidBy=business|Form=Form DR-219|Due=When the document is recorded|Period=document|Rule=MiamiDadeDeedStateTax|Settles=document|PeriodLaw=s. 201.02(1)(a), Fla. Stat. (2026)
 step|deedSurtax|singleFamily == 0|(call MiamiDadeDeedSurtax price)||price||Shown=tax|Label=County surtax on the deed|Government=miami-dade|PaidBy=business|Form=Form DR-219|Due=When the document is recorded|Period=document|Rule=MiamiDadeDeedSurtax|Settles=document|PeriodLaw=s. 201.02(1)(a), Fla. Stat. (2026)
-step|mortgageTax|mortgage != 0|(call FloridaMortgageStampTax mortgage)||mortgage||Shown=tax|Label=Stamp tax on the mortgage|Government=florida|PaidBy=business|Form=None; the county clerk collects it|Due=When the document is recorded|Period=document|Rule=FloridaMortgageStampTax|Settles=document|PeriodLaw=s. 201.08(1)(b), Fla. Stat. (2026)
-step|intangibleTax|mortgage != 0|(call FloridaIntangibleTax mortgage)||mortgage||Shown=tax|Label=Intangible tax on the mortgage|Government=florida|PaidBy=business|Form=None; the county clerk collects it|Due=When the document is recorded|Period=document|Rule=FloridaIntangibleTax|Settles=document|PeriodLaw=s. 199.133(1), Fla. Stat. (2026)
+step|mortgageTax|mortgage != 0|(call FloridaMortgageStampTax mortgage 0)||mortgage||Shown=tax|Label=Stamp tax on the mortgage|Government=florida|PaidBy=business|Form=None; the county clerk collects it|Due=When the document is recorded|Period=document|Rule=FloridaMortgageStampTax|Settles=document|PeriodLaw=s. 201.08(1)(b), Fla. Stat. (2026)
+step|intangibleTax|mortgage != 0|(call FloridaIntangibleTax mortgage 0 mortgage 0)||mortgage||Shown=tax|Label=Intangible tax on the mortgage|Government=florida|PaidBy=business|Form=None; the county clerk collects it|Due=When the document is recorded|Period=document|Rule=FloridaIntangibleTax|Settles=document|PeriodLaw=s. 199.133(1), Fla. Stat. (2026)
 step|sellerTax|foreignSeller == 1|(call ForeignSellerWithholding price buyerWillLiveThere)||price||Shown=tax|Label=Withheld from the foreign seller|Government=federal|PaidBy=seller|Form=Forms 8288 and 8288-A|Due=The 20th day after the transfer|Note=The buyer keeps this part of the price and pays it to the IRS. It is an advance on the seller's own tax.|Period=document|Rule=ForeignSellerWithholding|Settles=document|PeriodLaw=IRC 1445(a)
 step|total||(+ (+ (+ deedTax deedSurtax) mortgageTax) intangibleTax)|||Total|Shown=hidden|Period=document
 step|withheld||sellerTax|||Withheld|Shown=hidden|Period=document
@@ -194,8 +195,9 @@ step|roomBalHarbour|roomSales != 0 && zoneRooms == 2|(call BalHarbourResortTaxRo
 step|roomSurfside|roomSales != 0 && zoneRooms == 3|(call SurfsideResortTaxRooms roomSales)||roomSales||Shown=tax|Label=Surfside resort tax on rooms|Government=miami-dade|PaidBy=customer|Form=City resort tax return|Due=The 30th of the month after the sale|Period=year|Rule=SurfsideResortTaxRooms|Settles=sale|PeriodLaw=ss. 125.0104(3)(f), 212.0305(3)(c), Fla. Stat. (2026)|Estimate=true
 step|foodStateTax|foodSales != 0|(call FloridaSalesTaxStatePart foodSales)||foodSales||Shown=tax|Label=Florida sales tax on food and drink|Government=florida|PaidBy=customer|Form=Form DR-15|Due=The 20th of the month after the sale|Note=Computed on the year's total, so it is an estimate: the tax is due on each receipt.|Period=year|Rule=FloridaSalesTaxStatePart|Settles=sale|PeriodLaw=s. 212.05, Fla. Stat. (2026)|Estimate=true
 step|foodCountyTax|foodSales != 0|(call MiamiDadeSalesTaxCountyPart foodSales 0)||foodSales||Shown=tax|Label=Miami-Dade sales surtax on food and drink|Government=miami-dade|PaidBy=customer|Form=Form DR-15|Due=The 20th of the month after the sale|Note=Collected by the state on the same return. Computed on the year's total, so it is an estimate: the tax is due on each receipt.|Period=year|Rule=MiamiDadeSalesTaxCountyPart|Settles=sale|PeriodLaw=s. 212.05, Fla. Stat. (2026)|Estimate=true
+step|foodPeriod|foodSales != 0 && zoneFood == 0 && inHotel == 0 && servesAlcohol == 1|0||||Shown=assumption|Label=The annual estimate assumes the February revenue test applies to all food sales. Use individual sales for January changes or new establishments.|Period=year
 step|foodHotel|foodSales != 0 && zoneFood == 0 && inHotel == 1|(call HotelFoodBeverageTax foodSales zoneFood)||foodSales||Shown=tax|Label=Hotel food and drink tax|Government=miami-dade|PaidBy=customer|Form=County tourist and convention development tax return|Due=The 20th of the month after the sale|Period=year|Rule=HotelFoodBeverageTax|Settles=sale|PeriodLaw=s. 212.05, Fla. Stat. (2026)|Estimate=true
-step|foodHomeless|foodSales != 0 && zoneFood == 0 && inHotel == 0 && servesAlcohol == 1|(call HomelessDomesticViolenceTax foodSales revenueLastYear zoneFood)||foodSales||Shown=taxIfDue|Label=Homeless and domestic violence tax|Government=miami-dade|PaidBy=customer|Form=County tourist and convention development tax return|Due=The 20th of the month after the sale|Note=Due because the place serves alcohol and had more than $400,000 in revenue last year.|Period=year|Rule=HomelessDomesticViolenceTax|Settles=sale|PeriodLaw=s. 212.05, Fla. Stat. (2026)|Estimate=true
+step|foodHomeless|foodSales != 0 && zoneFood == 0 && inHotel == 0 && servesAlcohol == 1|(call HomelessDomesticViolenceTax foodSales revenueLastYear zoneFood 0)||foodSales||Shown=taxIfDue|Label=Homeless and domestic violence tax|Government=miami-dade|PaidBy=customer|Form=County tourist and convention development tax return|Due=The 20th of the month after the sale|Note=The establishment serves alcohol and must collect for this period.|Period=year|Rule=HomelessDomesticViolenceTax|Settles=sale|PeriodLaw=s. 212.05, Fla. Stat. (2026)|Estimate=true
 step|foodMiamiBeach|foodSales != 0 && zoneFood == 1|(call MiamiBeachResortTaxFood foodSales)||foodSales||Shown=tax|Label=Miami Beach resort tax on food and drink|Government=miami-dade|PaidBy=customer|Form=City resort tax return|Due=The 20th of the month after the sale|Period=year|Rule=MiamiBeachResortTaxFood|Settles=sale|PeriodLaw=s. 212.05, Fla. Stat. (2026)|Estimate=true
 step|foodBalHarbour|foodSales != 0 && zoneFood == 2|(call BalHarbourResortTaxFood foodSales)||foodSales||Shown=tax|Label=Bal Harbour resort tax on food and drink|Government=miami-dade|PaidBy=customer|Form=City resort tax return|Due=The 20th of the month after the sale|Period=year|Rule=BalHarbourResortTaxFood|Settles=sale|PeriodLaw=s. 212.05, Fla. Stat. (2026)|Estimate=true
 step|foodSurfside|foodSales != 0 && zoneFood == 3|(call SurfsideResortTaxFood foodSales)||foodSales||Shown=tax|Label=Surfside resort tax on food and drink|Government=miami-dade|PaidBy=customer|Form=City resort tax return|Due=The 30th of the month after the sale|Period=year|Rule=SurfsideResortTaxFood|Settles=sale|PeriodLaw=s. 212.05, Fla. Stat. (2026)|Estimate=true
@@ -223,11 +225,11 @@ step|lessEmployerTax|totalWages != 0|(- 0 employerTax)||||Shown=income|Label=Emp
 step|lessPropertyTax|propertyTax != 0|(- 0 propertyTax)||||Shown=income|Label=Property taxes|Period=year
 step|profit||(- (- (- (- revenue expenses) totalWages) employerTax) propertyTax)|-1000000000000:1000000000000|||Shown=result|Label=Profit before income taxes|Period=year
 step|deductible||0||||Shown=assumption|Label=All expenses you entered are deductible this year. Credits, losses from earlier years and special deductions are not included.|Period=year
-step|fraction|entity == 2|(call FloridaApportionmentFraction salesFl salesAll propertyFl propertyAll payrollFl payrollAll)||||Shown=hidden|Period=year|Rule=FloridaApportionmentFraction|Settles=year|PeriodLaw=s. 220.11(1), Fla. Stat. (2026)
-step|floridaCorporate|entity == 2|(call FloridaCorporateIncomeTax profit fraction)||profit||Shown=tax|Label=Florida corporate income tax|Government=florida|PaidBy=business|Form=Form F-1120|Due=May 1, 2027|Note=Computed first, because the federal tax allows a deduction for it.|Period=year|Rule=FloridaCorporateIncomeTax|Settles=year|PeriodLaw=s. 220.11(1), Fla. Stat. (2026)
+step|fraction|entity == 2|(call FloridaApportionmentFraction salesFl salesAll propertyFl propertyAll payrollFl payrollAll 0 0 0)||||Shown=hidden|Period=year|Rule=FloridaApportionmentFraction|Settles=year|PeriodLaw=s. 220.11(1), Fla. Stat. (2026)
+step|floridaCorporate|entity == 2|(call FloridaCorporateIncomeTax profit fraction 0 0 0)||profit||Shown=tax|Label=Florida corporate income tax|Government=florida|PaidBy=business|Form=Form F-1120|Due=May 1, 2027|Note=Computed first, because the federal tax allows a deduction for it.|Period=year|Rule=FloridaCorporateIncomeTax|Settles=year|PeriodLaw=s. 220.11(1), Fla. Stat. (2026)
 step|lessFlorida|entity == 2|(- 0 floridaCorporate)||||Shown=income|Label=Florida corporate income tax|Note=Deductible for the federal tax, but not for Florida's own.|Period=year
 step|federalTaxable|entity == 2|(- profit floridaCorporate)||||Shown=result|Label=Federal taxable income|Period=year
-step|federalCorporate|entity == 2|(call FederalCorporateTaxAfterFlorida profit fraction)||profit||Shown=tax|Label=Federal corporate income tax|Government=federal|PaidBy=business|Form=Form 1120|Due=April 15, 2027|Note=Estimated payments are due on April 15, June 15, September 15 and December 15, 2026.|Period=year|Rule=FederalCorporateTaxAfterFlorida|Settles=year|PeriodLaw=IRC 11(a)
+step|federalCorporate|entity == 2|(call FederalCorporateTaxAfterFlorida profit fraction 0 0 0 0 0)||profit||Shown=tax|Label=Federal corporate income tax|Government=federal|PaidBy=business|Form=Form 1120|Due=April 15, 2027|Note=Estimated payments are due on April 15, June 15, September 15 and December 15, 2026.|Period=year|Rule=FederalCorporateTaxAfterFlorida|Settles=year|PeriodLaw=IRC 11(a)
 step|lessFederal|entity == 2|(- 0 federalCorporate)||||Shown=income|Label=Federal corporate income tax|Period=year
 step|afterTaxes|entity == 2|(- (- profit floridaCorporate) federalCorporate)||||Shown=result|Label=Profit after income taxes|Period=year
 step|onlyFlorida|entity == 2 && multiState == 0|0||||Shown=assumption|Label=The corporation does business only in Florida.|Period=year
@@ -236,21 +238,21 @@ step|joint|ownerStatus == 1|1||||Shown=hidden|Period=year
 step|gain|entity == 0|(max 0 profit)|0:10000000000|||Shown=hidden|Period=year
 step|ownSelfEmployment|entity == 0|(call SelfEmploymentTax gain ownerWages)||gain||Shown=tax|Label=Self-employment tax|Government=federal|PaidBy=owner|Form=Schedule SE|Due=April 15, 2027|Note=Social Security and Medicare for the owner.|Period=year|Rule=SelfEmploymentTax|Settles=year|PeriodLaw=IRC 1401(a)
 step|netEarnings|entity == 0|(call SelfEmploymentNetEarnings gain)||||Shown=hidden|Period=year|Rule=SelfEmploymentNetEarnings|Settles=year|PeriodLaw=IRC 1401(a)
-step|ownAdditionalMedicare|entity <= 1|(call AdditionalMedicareLiability ownerWages netEarnings ownerStatus)||ownerWages||Shown=taxIfDue|Label=Additional Medicare Tax|Government=federal|PaidBy=owner|Form=Form 8959|Due=April 15, 2027|Note=On the owner's wages and business earnings together. Tax an employer already withheld counts as paid.|Period=year|Rule=AdditionalMedicareLiability|Settles=year|PeriodLaw=IRC 441(a)
+step|ownAdditionalMedicare|entity <= 1|(call AdditionalMedicareLiability ownerWages netEarnings ownerStatus 0)||ownerWages||Shown=taxIfDue|Label=Additional Medicare Tax|Government=federal|PaidBy=owner|Form=Form 8959|Due=April 15, 2027|Note=On the owner's wages and business earnings together. Tax an employer already withheld counts as paid.|Period=year|Rule=AdditionalMedicareLiability|Settles=year|PeriodLaw=IRC 441(a)
 step|lessSelfEmployment|entity == 0|(- 0 ownSelfEmployment)||||Shown=income|Label=Self-employment tax|Note=Half of it is deducted from the owner's income.|Period=year
 step|sCorporation|entity == 1|0||||Shown=assumption|Label=The S corporation pays no income tax itself. One owner holds all shares, takes a reasonable salary (included in the payroll) and reports the profit on their own return.|Period=year
 step|lossNotAllowed|entity <= 1|(call ExcessBusinessLoss (max 0 (- 0 profit)) 0 joint)||||Shown=incomeIfAny|Label=Loss that cannot be used this year|Note=Carried to later years.|Period=year|Rule=ExcessBusinessLoss|Settles=year|PeriodLaw=IRC 441(a)
 step|ownerIncome|entity <= 1|(+ (+ profit lossNotAllowed) ownerOtherIncome)|-1000000000000:1000000000000|||Shown=hidden|Period=year
 step|otherOwnerIncome|entity <= 1|ownerOtherIncome||||Shown=income|Label=Owner's other income|Period=year
-step|beforeDeduction|entity <= 1|(call OwnerTaxableIncome ownerIncome ownSelfEmployment 0 ownerStatus)||||Shown=result|Label=Taxable income before the business income deduction|Note=After the standard deduction.|Period=year|Rule=OwnerTaxableIncome|Settles=year|PeriodLaw=IRC 441(a)
-step|qualifiedSole|entity == 0|(call QualifiedBusinessIncome profit ownSelfEmployment)||||Shown=hidden|Period=year|Rule=QualifiedBusinessIncome|Settles=year|PeriodLaw=IRC 441(a)
+step|beforeDeduction|entity <= 1|(call OwnerTaxableIncome ownerIncome ownSelfEmployment 0 ownerStatus 0 0 0 0 0)||||Shown=result|Label=Taxable income before the business income deduction|Note=After the standard deduction.|Period=year|Rule=OwnerTaxableIncome|Settles=year|PeriodLaw=IRC 441(a)
+step|qualifiedSole|entity == 0|(call QualifiedBusinessIncome profit ownSelfEmployment 0 0 0)||||Shown=hidden|Period=year|Rule=QualifiedBusinessIncome|Settles=year|PeriodLaw=IRC 441(a)
 step|qualifiedShare|entity == 1|(max 0 profit)||||Shown=hidden|Period=year
-step|qualified|entity <= 1|(+ qualifiedSole qualifiedShare)|0:25000000000|||Shown=hidden|Period=year
+step|qualified|entity <= 1|(+ qualifiedSole qualifiedShare)|-25000000000:25000000000|||Shown=hidden|Period=year
 step|wagesPaid|entity <= 1|totalWages|0:500000000000|||Shown=hidden|Period=year
-step|businessDeduction|entity <= 1|(call QbiDeduction qualified wagesPaid 0 beforeDeduction 0 ownerStatus serviceBusiness 1)||||Shown=hidden|Period=year|Rule=QbiDeduction|Settles=year|PeriodLaw=IRC 441(a)
+step|businessDeduction|entity <= 1|(call QbiDeduction qualified wagesPaid 0 beforeDeduction 0 ownerStatus serviceBusiness 1 0)||||Shown=hidden|Period=year|Rule=QbiDeduction|Settles=year|PeriodLaw=IRC 441(a)
 step|lessDeduction|entity <= 1|(- 0 businessDeduction)||||Shown=income|Label=Business income deduction|Note=Up to 20% of qualified business income.|Period=year
-step|ownerTaxable|entity <= 1|(call OwnerTaxableIncome ownerIncome ownSelfEmployment businessDeduction ownerStatus)||||Shown=result|Label=Owner's taxable income|Period=year|Rule=OwnerTaxableIncome|Settles=year|PeriodLaw=IRC 441(a)
-step|taxableWithout|entity <= 1|(call OwnerTaxableIncome ownerOtherIncome 0 0 ownerStatus)||||Shown=hidden|Period=year|Rule=OwnerTaxableIncome|Settles=year|PeriodLaw=IRC 441(a)
+step|ownerTaxable|entity <= 1|(call OwnerTaxableIncome ownerIncome ownSelfEmployment businessDeduction ownerStatus 0 0 0 0 0)||||Shown=result|Label=Owner's taxable income|Period=year|Rule=OwnerTaxableIncome|Settles=year|PeriodLaw=IRC 441(a)
+step|taxableWithout|entity <= 1|(call OwnerTaxableIncome ownerOtherIncome 0 0 ownerStatus 0 0 0 0 0)||||Shown=hidden|Period=year|Rule=OwnerTaxableIncome|Settles=year|PeriodLaw=IRC 441(a)
 step|taxWithout|entity <= 1|(call IndividualIncomeTax taxableWithout ownerStatus)||||Shown=hidden|Period=year|Rule=IndividualIncomeTax|Settles=year|PeriodLaw=IRC 441(a)
 step|ownIncomeTax|entity <= 1|(call IndividualIncomeTax ownerTaxable ownerStatus)||ownerTaxable||Shown=tax|Label=Owner's income tax|Government=federal|PaidBy=owner|Form=Form 1040|Due=April 15, 2027|Note=On the owner's whole return, including other income.|Period=year|Rule=IndividualIncomeTax|Settles=year|PeriodLaw=IRC 441(a)
 step|ownIncomeTaxResult|entity <= 1|ownIncomeTax||||Shown=result|Label=Owner's income tax|Period=year
@@ -271,3 +273,116 @@ step|countyCollected||(+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ goodsCountyTax room
 step|allBusiness||(+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ yearEmployerSocialSecurity yearEmployerMedicare) yearFuta) yearReemployment) coveragePayment) landSchools) landCounty) landCity) landRegional) equipmentSchools) equipmentCounty) equipmentCity) equipmentRegional) floridaCorporate) federalCorporate)|||Business|Shown=hidden|Period=year
 step|allOwner||(+ (+ ownSelfEmployment ownAdditionalMedicare) ownIncomeTax)|||Owner|Shown=hidden|Period=year
 step|allCollected||(+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ yearIncomeTax yearSocialSecurity) yearMedicare) yearAdditionalMedicare) goodsStateTax) goodsCountyTax) roomsStateTax) roomsCountyTax) roomTourist) roomSports) roomConvention) roomMiamiBeach) roomBalHarbour) roomSurfside) foodStateTax) foodCountyTax) foodHotel) foodHomeless) foodMiamiBeach) foodBalHarbour) foodSurfside)|||Collected|Shown=hidden|Period=year|Estimate=true
+plan|FreelancerReturn|
+input|grossReceipts|0|10000000000
+input|expenses|0|10000000000
+input|estimatedPayments|0|10000000000
+input|otherPeriod|0|2
+input|notUsResident|0|2
+input|married|0|2
+input|spouseItemizes|0|2
+input|otherStatus|0|2
+input|dependent|0|2
+input|ownDependents|0|2
+input|senior|0|2
+input|blind|0|2
+input|notSoleOwner|0|2
+input|otherBusiness|0|2
+input|notActive|0|2
+input|specialWork|0|2
+input|formerEmployer|0|2
+input|cooperative|0|2
+input|lossesCarried|0|2
+input|foreign|0|2
+input|inventory|0|2
+input|specialIncome|0|2
+input|receiptsWrong|0|2
+input|expensesWrong|0|2
+input|paymentsWrong|0|2
+input|wages|0|2
+input|investments|0|2
+input|otherIncome|0|2
+input|itemizes|0|2
+input|charity|0|2
+input|healthInsurance|0|2
+input|marketplace|0|2
+input|retirement|0|2
+input|otherAdjustments|0|2
+input|tips|0|2
+input|overtime|0|2
+input|carLoan|0|2
+input|credits|0|2
+input|otherTaxes|0|2
+input|minimumTaxItems|0|2
+input|withheld|0|2
+step|askOtherPeriod||otherPeriod|0:0|||Shown=hidden|Period=year
+step|askNotUsResident||notUsResident|0:0|||Shown=hidden|Period=year
+step|askMarried||married|0:0|||Shown=hidden|Period=year
+step|askSpouseItemizes||spouseItemizes|0:0|||Shown=hidden|Period=year
+step|askOtherStatus||otherStatus|0:0|||Shown=hidden|Period=year
+step|askDependent||dependent|0:0|||Shown=hidden|Period=year
+step|askOwnDependents||ownDependents|0:0|||Shown=hidden|Period=year
+step|askSenior||senior|0:0|||Shown=hidden|Period=year
+step|askBlind||blind|0:0|||Shown=hidden|Period=year
+step|askNotSoleOwner||notSoleOwner|0:0|||Shown=hidden|Period=year
+step|askOtherBusiness||otherBusiness|0:0|||Shown=hidden|Period=year
+step|askNotActive||notActive|0:0|||Shown=hidden|Period=year
+step|askSpecialWork||specialWork|0:0|||Shown=hidden|Period=year
+step|askFormerEmployer||formerEmployer|0:0|||Shown=hidden|Period=year
+step|askCooperative||cooperative|0:0|||Shown=hidden|Period=year
+step|askLossesCarried||lossesCarried|0:0|||Shown=hidden|Period=year
+step|askForeign||foreign|0:0|||Shown=hidden|Period=year
+step|askInventory||inventory|0:0|||Shown=hidden|Period=year
+step|askSpecialIncome||specialIncome|0:0|||Shown=hidden|Period=year
+step|askReceiptsWrong||receiptsWrong|0:0|||Shown=hidden|Period=year
+step|askExpensesWrong||expensesWrong|0:0|||Shown=hidden|Period=year
+step|askPaymentsWrong||paymentsWrong|0:0|||Shown=hidden|Period=year
+step|askWages||wages|0:0|||Shown=hidden|Period=year
+step|askInvestments||investments|0:0|||Shown=hidden|Period=year
+step|askOtherIncome||otherIncome|0:0|||Shown=hidden|Period=year
+step|askItemizes||itemizes|0:0|||Shown=hidden|Period=year
+step|askCharity||charity|0:0|||Shown=hidden|Period=year
+step|askHealthInsurance||healthInsurance|0:0|||Shown=hidden|Period=year
+step|askMarketplace||marketplace|0:0|||Shown=hidden|Period=year
+step|askRetirement||retirement|0:0|||Shown=hidden|Period=year
+step|askOtherAdjustments||otherAdjustments|0:0|||Shown=hidden|Period=year
+step|askTips||tips|0:0|||Shown=hidden|Period=year
+step|askOvertime||overtime|0:0|||Shown=hidden|Period=year
+step|askCarLoan||carLoan|0:0|||Shown=hidden|Period=year
+step|askCredits||credits|0:0|||Shown=hidden|Period=year
+step|askOtherTaxes||otherTaxes|0:0|||Shown=hidden|Period=year
+step|askMinimumTaxItems||minimumTaxItems|0:0|||Shown=hidden|Period=year
+step|askWithheld||withheld|0:0|||Shown=hidden|Period=year
+step|receiptsLine||(call WholeDollars grossReceipts)||||Shown=income|Label=Gross receipts|Form=Schedule C, line 1|Note=Your total, rounded to whole dollars.|Period=year|Rule=WholeDollars|Settles=year|PeriodLaw=IRC 441(a)
+step|expensesLine||(call WholeDollars expenses)||||Shown=income|Label=Expenses|Form=Schedule C, lines 28 and 30, and cost of goods|Note=Your total, rounded to whole dollars.|Period=year|Rule=WholeDollars|Settles=year|PeriodLaw=IRC 441(a)
+step|netProfit||(- receiptsLine expensesLine)|100:10000000000|||Shown=result|Label=Net profit|Form=Schedule C, line 31|Note=Gross receipts less expenses.|Period=year
+step|netEarnings||(call ScheduleSeNetEarnings netProfit)||||Shown=income|Label=Net earnings from self-employment|Form=Schedule SE, line 6|Note=92.35% of the net profit.|Period=year|Rule=ScheduleSeNetEarnings|Settles=year|PeriodLaw=IRC 1401(a)
+step|socialSecurityPart||(call ScheduleSeSocialSecurity netEarnings 0)||||Shown=income|Label=Social Security part|Form=Schedule SE, line 10|Note=12.4% of net earnings, up to $184,500 of them.|Period=year|Rule=ScheduleSeSocialSecurity|Settles=year|PeriodLaw=IRC 1401(a)
+step|medicarePart||(call ScheduleSeMedicare netEarnings)||||Shown=income|Label=Medicare part|Form=Schedule SE, line 11|Note=2.9% of net earnings.|Period=year|Rule=ScheduleSeMedicare|Settles=year|PeriodLaw=IRC 1401(a)
+step|selfEmployment||(+ socialSecurityPart medicarePart)||||Shown=result|Label=Self-employment tax|Form=Schedule SE, line 12|Note=The two parts added.|Period=year
+step|halfSelfEmployment||(call ScheduleSeDeduction selfEmployment)||||Shown=income|Label=Deductible half of self-employment tax|Form=Schedule SE, line 13; Schedule 1, line 15|Note=Half of the self-employment tax.|Period=year|Rule=ScheduleSeDeduction|Settles=year|PeriodLaw=IRC 441(a)
+step|adjustedIncome||(- netProfit halfSelfEmployment)|0:10000000000|||Shown=result|Label=Adjusted gross income|Form=Form 1040, line 11a|Note=Net profit less the deductible half of self-employment tax.|Period=year
+step|creditPossible||(call EarnedIncomeCreditPossible adjustedIncome)|0:0|||Shown=hidden|Period=year|Rule=EarnedIncomeCreditPossible|Settles=year|PeriodLaw=IRC 441(a)
+step|standardAmount||(call StandardDeduction 0 0 0 0 0)||||Shown=income|Label=Standard deduction|Form=Form 1040, line 12e|Note=The amount for a single person under 65.|Period=year|Rule=StandardDeduction|Settles=year|PeriodLaw=IRC 441(a)
+step|taxableBefore||(max 0 (- adjustedIncome standardAmount))||||Shown=income|Label=Taxable income before the business income deduction|Form=Form 8995, line 11|Note=Adjusted gross income less the standard deduction, not below zero.|Period=year
+step|simpleForm||(call Form8995Allowed taxableBefore 0)|1:1|||Shown=hidden|Period=year|Rule=Form8995Allowed|Settles=year|PeriodLaw=IRC 441(a)
+step|businessIncome||(max 0 (- netProfit halfSelfEmployment))||||Shown=income|Label=Qualified business income|Form=Form 8995, lines 2 and 4|Note=Net profit less the deductible half of self-employment tax.|Period=year
+step|fifthOfBusiness||(call Form8995TwentyPercent businessIncome)||||Shown=income|Label=20% of business income|Form=Form 8995, line 5|Note=A fifth of qualified business income.|Period=year|Rule=Form8995TwentyPercent|Settles=year|PeriodLaw=IRC 441(a)
+step|fifthOfTaxable||(call Form8995TwentyPercent taxableBefore)||||Shown=income|Label=20% of taxable income|Form=Form 8995, line 14|Note=A fifth of taxable income before the deduction. The deduction cannot be more, except for the minimum.|Period=year|Rule=Form8995TwentyPercent|Settles=year|PeriodLaw=IRC 441(a)
+step|smallestDeduction||(call Form8995Minimum businessIncome)||||Shown=income|Label=Minimum deduction|Form=Form 8995, line 16|Note=$400 for an active business with at least $1,000 of business income.|Period=year|Rule=Form8995Minimum|Settles=year|PeriodLaw=IRC 441(a)
+step|businessDeduction||(max (min fifthOfBusiness fifthOfTaxable) smallestDeduction)||||Shown=result|Label=Business income deduction|Form=Form 8995, line 17; Form 1040, line 13b|Note=The smaller of the two fifths, but at least the minimum.|Period=year
+step|taxableAmount||(max 0 (- adjustedIncome (+ standardAmount businessDeduction)))||||Shown=result|Label=Taxable income|Form=Form 1040, line 15|Note=Adjusted gross income less the standard deduction and the business income deduction, not below zero.|Period=year
+step|taxLine||(call Form1040Tax taxableAmount 0)||||Shown=income|Label=Income tax|Form=Form 1040, line 16|Note=From the 2026 Tax Table below $100,000, from the Tax Computation Worksheet above.|Period=year|Rule=Form1040Tax|Settles=year|PeriodLaw=IRC 441(a)
+step|minimumTax||(call IndividualAlternativeMinimumTax (+ taxableAmount standardAmount) taxLine 0 0)|0:0|||Shown=hidden|Period=year|Rule=IndividualAlternativeMinimumTax|Settles=year|PeriodLaw=IRC 441(a)
+step|additionalMedicare||(call Form8959SelfEmployment netEarnings)||||Shown=income|Label=Additional Medicare Tax|Form=Form 8959, line 18; Schedule 2, line 11|Note=0.9% of net earnings above $200,000.|Period=year|Rule=Form8959SelfEmployment|Settles=year|PeriodLaw=IRC 441(a)
+step|otherTaxesLine||(+ selfEmployment additionalMedicare)||||Shown=income|Label=Self-employment and additional Medicare tax|Form=Schedule 2, line 21; Form 1040, line 23|Note=The two taxes added.|Period=year
+step|totalTax||(+ taxLine otherTaxesLine)|||TotalTax|Shown=result|Label=Total tax|Form=Form 1040, line 24a|Note=Income tax and the other taxes added.|Period=year
+step|paymentsLine||(call WholeDollars estimatedPayments)||||Shown=income|Label=Estimated tax payments|Form=Form 1040, line 26|Note=Your total, rounded to whole dollars.|Period=year|Rule=WholeDollars|Settles=year|PeriodLaw=IRC 441(a)
+step|overpaid||(max 0 (- paymentsLine totalTax))|||Overpaid|Shown=result|Label=Overpaid|Form=Form 1040, line 34|Note=Payments less total tax, if that is more than zero.|Period=year
+step|balanceDue||(max 0 (- totalTax paymentsLine))|||BalanceDue|Shown=result|Label=Amount you owe|Form=Form 1040, line 37|Note=Total tax less payments, if that is more than zero.|Period=year
+step|expensesDeductible||0||||Shown=assumption|Label=The receipts are all of the business's income for 2026, less refunds to customers. The expenses are deductible in 2026 and within the limits for meals, vehicles, a home office and equipment.|Period=year
+step|ownBusiness||0||||Shown=assumption|Label=Your customers treat you as an independent business, and rightly so: you are not their employee.|Period=year
+step|ownPayments||0||||Shown=assumption|Label=The payments are your own estimated tax for 2026, with any overpayment from 2025 that was applied to it.|Period=year
+step|noPenalty||0||||Shown=assumption|Label=The penalty for paying too little estimated tax during the year (Form 1040, line 38) is not worked out.|Period=year
+step|federalOnly||0||||Shown=assumption|Label=State and local taxes are not included.|Period=year
+step|roundedLines||0||||Shown=assumption|Label=Every line is rounded to whole dollars, as the instructions for Form 1040 allow. A return with cents can differ by a few dollars.|Period=year

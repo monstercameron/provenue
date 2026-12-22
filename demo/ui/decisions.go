@@ -38,7 +38,7 @@ func (g *game) month(ctx context.Context) h.Node {
 
 	bills := "Then the month's orders are invoiced, its costs are paid, and so are the taxes that fall due."
 	last := g.button(ctx, "Finish "+name, kit.Primary, !c.PayrollDone, func() {
-		g.act((*engine.Company).FinishMonth, func(before, after *engine.Company) string {
+		g.act(engine.Move{Kind: engine.MoveFinish}, func(before, after *engine.Company) string {
 			paid := after.Paid[len(before.Paid):]
 			var sum engine.Money
 			for _, p := range paid {
@@ -144,7 +144,7 @@ func (g *game) hire(ctx context.Context) h.Node {
 		}
 		next := []h.Item{optionSide, h.Span(figure, h.Strong(h.T(signed(o.Gain)+" this year")))}
 		if o.NextYear > 0 {
-			next = append(next, h.Span(figure, h.T("up to "+signed(-o.NextYear)+" for 2027")))
+			next = append(next, h.Span(figure, h.T("up to "+signed(-o.NextYear)+" for 2027")), h.Span(small, h.T("at the 2027 amount")))
 		}
 		label := []h.Item{h.Strong(h.T("Start in " + o.Label))}
 		if o.Best {
@@ -158,7 +158,7 @@ func (g *game) hire(ctx context.Context) h.Node {
 			h.Div(stackTight, h.P(append([]h.Item{term}, label...)...), h.P(small, h.T(fmt.Sprintf("%d full-time months in 2026: %s. %s", o.FullTimeMonths, size, cost)))),
 			h.Div(next...),
 			g.button(ctx, "Hire from "+o.Label, variant, !o.Possible, func() {
-				g.act(func(c *engine.Company) error { return c.Hire(o.Month) }, func(_, _ *engine.Company) string {
+				g.act(engine.Move{Kind: engine.MoveHire, Month: o.Month}, func(_, _ *engine.Company) string {
 					text := "A new table maker starts in " + o.Label + "."
 					if o.Large {
 						text += fmt.Sprintf(" The year will end with %d full-time months, which makes the company a large employer in 2027.", o.FullTimeMonths)
@@ -180,25 +180,30 @@ func (g *game) job(ctx context.Context) h.Node {
 	if c.JobDone {
 		return g.settledItem(job, title, "Done. "+what.Customer+" accepted the offer and has the invoice.")
 	}
-	a, err := c.ConsiderJob(engine.Money(g.offer.Peek()))
+	last := g.offer.Peek() // the amount of the last price that was worked out, even when the text has changed since
+	if last == noOffer {
+		last = int64(what.Wanted)
+	}
+	a, err := c.ConsiderJob(engine.Money(last))
 	if err != nil {
 		return g.broken(job, title, err)
 	}
-	read := func() bool {
-		m, err := parseMoney(g.wanted.Peek())
-		if err == nil {
-			_, err = c.ConsiderJob(m)
+	drawn := g.version.Peek()
+	read := func() {
+		if g.version.Peek() == drawn { // leaving a field that is no longer on the page changes nothing
+			g.read()
 		}
-		if err != nil {
-			g.wrong.Set(strings.TrimPrefix(capital(strings.TrimPrefix(err.Error(), "engine: ")), " "))
-			return false
-		}
-		g.wrong.Set("")
-		g.offer.Set(int64(m))
-		return true
 	}
 	// Only the lines below follow the amount while it is typed. The heading keeps the first proposal until the page is drawn again.
 	answer := h.Key(g.offer.Get, func(ctx context.Context, wanted int64) h.Node {
+		if wanted == noOffer {
+			return h.P(para, h.Text(func(t *rx.Track) string {
+				if g.wrong.Get(t) != "" {
+					return "There is no price and nothing to send until the amount above is corrected."
+				}
+				return "Press Enter or leave the field to see the price for this amount."
+			}))
+		}
 		q, err := c.ConsiderJob(engine.Money(wanted))
 		if err != nil {
 			return h.P(para, h.T(err.Error()))
@@ -216,7 +221,11 @@ func (g *game) job(ctx context.Context) h.Node {
 			items = append(items, h.Div(finding, h.P(para, h.T(f.Text)), g.why.link("What the software asked", "about the price", f)))
 		}
 		return h.Div(append(items, h.Div(row, g.button(ctx, "Send the offer for "+q.Net.String(), kit.Primary, q.Verdict == engine.Block, func() {
-			g.act(func(c *engine.Company) error { return c.TakeJob(engine.Money(wanted)) }, func(_, _ *engine.Company) string {
+			if !g.offered(engine.Money(wanted)) {
+				g.read()
+				return
+			}
+			g.act(engine.Move{Kind: engine.MoveJob, Wanted: engine.Money(wanted)}, func(_, _ *engine.Company) string {
 				return fmt.Sprintf("%s accepted. The invoice is %s, and the %s of sales tax in it is already put aside. The money comes next month.", q.Job.Customer, q.Total, q.SalesTax)
 			})
 		})))...)
@@ -226,10 +235,11 @@ func (g *game) job(ctx context.Context) h.Node {
 		advice = engine.Advice{Verdict: a.Verdict, Headline: a.Headline}
 	}
 	return g.item(job, title, advice,
-		h.Form(stack, h.Aria("label", "Price"), h.Submit(func() { read() }),
+		h.Form(stack, h.Aria("label", "Price"), h.Submit(read),
 			kit.TextField(ctx, kit.TextFieldOpts{Label: kit.Lit("What should be left after all taxes?"), Prefix: kit.Lit("$"), Value: g.wanted, InputMode: "decimal", Autocomplete: "off", NoSpellcheck: true,
-				Common:  kit.Common{Description: kit.Lit("The price changes when you press Enter or leave the field.")},
-				Invalid: func(t *rx.Track) bool { return g.wrong.Get(t) != "" }, Error: kit.Fn(g.wrong.Get), OnChange: func(string) { read() }})),
+				Common: kit.Common{Description: kit.Lit("The price changes when you press Enter or leave the field."),
+					Attrs: []h.Item{h.OnBlur(func(h.Event) { read() })}},
+				Invalid: func(t *rx.Track) bool { return g.wrong.Get(t) != "" }, Error: kit.Fn(g.wrong.Get), OnInput: func(string) { g.typing(&last) }})),
 		answer)
 }
 
@@ -255,7 +265,7 @@ func (g *game) van(ctx context.Context) h.Node {
 		h.Dl(ledger, ledgerItem("Price", a.Price.String(), false), ledgerItem("Sales tax", a.SalesTax.String(), false), ledgerItem("To pay", a.Total.String(), true)),
 		h.Div(stackTight, h.P(small, h.T("Lowest free cash afterwards. The software plays the next months on a copy of the company to find it.")), h.Ul(rows...)),
 		h.Div(row, g.button(ctx, "Buy the van for "+a.Total.String(), kit.Primary, a.Verdict == engine.Block, func() {
-			g.act((*engine.Company).BuyVan, func(_, _ *engine.Company) string { return "The van is bought for " + a.Total.String() + "." })
+			g.act(engine.Move{Kind: engine.MoveVan}, func(_, _ *engine.Company) string { return "The van is bought for " + a.Total.String() + "." })
 		})))
 }
 
@@ -286,17 +296,20 @@ func (g *game) property(ctx context.Context) h.Node {
 	return g.item(property, title, a.Advice,
 		h.P(para, h.T("The bill is "+a.Bill.String()+". What it costs depends on when it is paid.")), h.Ul(rows...),
 		h.Div(row, g.button(ctx, "Pay "+now.String()+" now", kit.Primary, false, func() {
-			g.act((*engine.Company).PayProperty, func(_, _ *engine.Company) string {
+			g.act(engine.Move{Kind: engine.MoveProperty}, func(_, _ *engine.Company) string {
 				return fmt.Sprintf("The property tax is paid: %s, from the money that was put aside for it since January.", now)
 			})
 		})),
-		h.P(small, h.T("If you leave it, the software puts next month's higher price aside when this month ends, and pays in January at the latest.")))
+		h.P(small, h.T("The amounts for January to April 2027 use the law as it stood in 2026. If you leave it, the software puts next month's higher price aside when this month ends, and pays in January at the latest.")))
 }
 
 func (g *game) lateReturn(ctx context.Context) h.Node {
 	const title = "What if the Florida income tax return is late?"
 	months := func(t *rx.Track) int64 {
-		v, _ := strconv.ParseInt(g.months.Get(t), 10, 64)
+		v, err := strconv.ParseInt(g.months.Get(t), 10, 64)
+		if err != nil {
+			return -1 // the engine refuses it; zero would read as "on time"
+		}
 		return v
 	}
 	a, err := g.company.ConsiderLateReturn(6)
@@ -314,12 +327,12 @@ func (g *game) lateReturn(ctx context.Context) h.Node {
 		}
 		options = append(options, kit.Option{Value: m, Label: kit.Lit(label)})
 	}
-	return g.item(late, title, engine.Advice{Headline: "The return is due next May, with " + a.Due.String() + " of tax. See what being late would cost."},
+	return g.item(late, title, engine.Advice{Headline: "The return is due next May, with " + a.Due.String() + " of tax. See what being late would cost under the law as it stood in 2026."},
 		kit.Segmented(ctx, kit.SegmentedOpts{Label: kit.Lit("How late is the return?"), Value: g.months, Options: options, Wrap: true}),
 		h.Key(months, func(_ context.Context, m int64) h.Node {
 			a, err := g.company.ConsiderLateReturn(m)
 			if err != nil {
-				return h.P(para, h.T(err.Error()))
+				return h.P(para, h.T(refusal(err)))
 			}
 			items := []h.Item{stack, h.P(para, h.Strong(h.T(a.Headline))),
 				h.Dl(ledger, ledgerItem("Penalty with "+a.Due.String()+" of tax due", a.Ours.String(), false), ledgerItem("Penalty with $1.00 due", a.Dollar.String(), false),
@@ -355,8 +368,9 @@ func (g *game) payroll(ctx context.Context) h.Node {
 		part("Taken out of the employees' pay", tax.Employee, ledgerItem("Pay before taxes", a.Gross.String(), false), ledgerItem("The staff receive", a.Net.String(), true)),
 		part("What it costs the company", tax.Business, ledgerItem("Pay before taxes", a.Gross.String(), false), ledgerItem("Total cost", cost.String(), true)),
 		h.Div(row, g.button(ctx, fmt.Sprintf("Pay %d people", a.People), kit.Primary, a.Verdict == engine.Block, func() {
-			g.act((*engine.Company).RunPayroll, func(_, after *engine.Company) string {
-				return fmt.Sprintf("The staff received %s. %s of payroll tax went to the United States on the next business day.", a.Net, a.Deposit)
+			g.act(engine.Move{Kind: engine.MovePayroll}, func(before, after *engine.Company) string {
+				return fmt.Sprintf("The staff received %s. %s of payroll tax went to the United States on the next business day. This year's profit shows %s after %s before, because %s's orders are invoiced only when you finish the month.",
+					a.Net, a.Deposit, after.Profit(), before.Profit(), monthOnly(before.Month))
 			})
 		})))
 }
@@ -396,12 +410,7 @@ func (g *game) result(ctx context.Context) h.Node {
 		items = append(items, h.Div(finding, h.P(para, h.T(f.Text)), g.why.link("What the software asked", "about 2027", f)))
 	}
 	items = append(items,
-		h.Div(row, g.button(ctx, "Start again", kit.Primary, false, func() {
-			g.begin()
-			g.version.Set(g.version.Peek() + 1)
-			g.newsRef.Focus()
-			g.newsRef.ScrollIntoView(h.ScrollOpts{Block: "center"})
-		})),
+		h.Div(row, g.button(ctx, "Start again", kit.Primary, false, func() { g.asking.Set(true) })),
 		h.Div(stackTight, h.H3(h3Style, h.T("Paid to governments since October")), h.Dl(append(to, ledgerItem("Together", sum.String(), true))...)),
 		h.Div(stackTight, h.H3(h3Style, h.T("Every bill was paid from its own reserve")), h.Ul(paid...)))
 	return h.Div(items...)

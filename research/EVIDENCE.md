@@ -5,74 +5,73 @@ Not all proved rules are equally well supported. A theorem always gives three th
 
 | Shape | Rules | with a theorem about this rule or at most two others | reached by outside cases | second specification from the law | none of the last two |
 |---|---:|---:|---:|---:|---:|
-| compound | 194 | 175 | 34 | 17 | 143 |
-| table | 91 | 58 | 14 | 3 | 74 |
-| rate | 95 | 69 | 11 | 0 | 84 |
-| **All** | 380 | 302 | 59 | 20 | 301 |
+| compound | 223 | 197 | 35 | 18 | 170 |
+| table | 84 | 54 | 14 | 2 | 68 |
+| rate | 83 | 66 | 10 | 0 | 73 |
+| **All** | 390 | 317 | 59 | 20 | 311 |
 
 The shape is read from the printed rule by a script (`tools/evidence.py`). "Second specification" means a program written from the law by an agent of another provider that saw neither the rule nor our research (`bench/hard20/`).
 
 | Rule | Shape | Own theorems | Outside cases | Second specification |
 |---|---|---:|---:|---|
-| `FederalIncomeTaxWithheld` | compound | 5 | 5,087 |  |
-| `FederalIncomeTaxWithheldWholeDollars` | compound | 1 | 0 | agrees |
+| `FederalIncomeTaxWithheld` | compound | 6 | 5,087 |  |
+| `FederalIncomeTaxWithheldWholeDollars` | compound | 2 | 0 | agrees |
 | `FederalIncomeTaxWithheldOldForm` | compound | 2 | 13,275 |  |
 | `SocialSecurityEmployee` | compound | 4 | 452 |  |
 | `SocialSecurityEmployer` | compound | 1 | 449 |  |
 | `MedicareEmployee` | rate | 3 | 452 |  |
 | `MedicareEmployer` | rate | 1 | 449 |  |
-| `AdditionalMedicareWithheld` | compound | 4 | 1 |  |
+| `AdditionalMedicareWithheld` | compound | 5 | 1 |  |
 | `FutaTax` | compound | 6 | 225 |  |
-| `SupplementalWageWithheld` | compound | 1 | 1 |  |
+| `SupplementalWageWithheld` | compound | 2 | 1 |  |
 | `BackupWithholding` | rate | 1 | 0 |  |
 | `SelfEmploymentNetEarnings` | compound | 2 | 1,158 |  |
-| `SelfEmploymentSocialSecurity` | compound | 1 | 0 |  |
-| `SelfEmploymentMedicare` | rate | 1 | 0 |  |
+| `SelfEmploymentSocialSecurity` | compound | 2 | 0 |  |
+| `SelfEmploymentMedicare` | compound | 2 | 0 |  |
 | `FederalCorporateIncomeTax` | rate | 7 | 0 |  |
-| `StockRepurchaseExcise` | rate | 1 | 0 |  |
-| `AccumulatedEarningsTax` | rate | 1 | 0 |  |
-| `PersonalHoldingCompanyTax` | rate | 1 | 0 |  |
+| `StockRepurchaseExcise` | compound | 1 | 0 |  |
+| `AccumulatedEarningsTax` | rate | 2 | 0 |  |
+| `PersonalHoldingCompanyTax` | rate | 2 | 0 |  |
 | `NetOperatingLossDeduction` | compound | 1 | 0 |  |
 | `BusinessInterestAllowed` | compound | 1 | 3 |  |
-| `CorporateCharitableDeduction` | compound | 1 | 0 |  |
-| `Section179Allowed` | compound | 1 | 0 |  |
+| `CorporateCharitableDeduction` | compound | 2 | 0 |  |
+| `Section179Allowed` | compound | 3 | 0 |  |
 | `IndividualIncomeTax` | compound | 3 | 1,784 |  |
-| `StandardDeduction` | table | 2 | 0 |  |
-| `QbiDeductionBelowThreshold` | compound | 3 | 0 |  |
-| `QbiThreshold` | table | 3 | 8 |  |
-| `AcaAverageEmployees` | compound | 1 | 0 |  |
-| `AcaIsLargeEmployer` | compound | 1 | 0 |  |
-| `AcaPaymentNoCoverage` | rate | 2 | 0 |  |
+| `StandardDeduction` | compound | 4 | 0 |  |
+| `QbiThreshold` | table | 3 | 10 |  |
+| `AcaAverageEmployees` | compound | 2 | 0 |  |
+| `AcaIsLargeEmployer` | compound | 2 | 0 |  |
+| `AcaPaymentNoCoverage` | table | 2 | 0 |  |
 | `AcaPaymentInadequateCoverage` | compound | 1 | 0 |  |
 | `LateDepositPenalty` | compound | 1 | 0 |  |
 | `FloridaSalesTax` | table | 8 | 2 |  |
 | `FloridaSalesTaxStatePart` | rate | 0 | 3 |  |
 | `FloridaSalesTaxCountyPart` | compound | 1 | 4 |  |
 | `FloridaCollectionAllowance` | rate | 2 | 0 |  |
-| `FloridaApportionmentFraction` | compound | 2 | 0 | agrees |
-| `FloridaCorporateIncomeTax` | compound | 4 | 1 |  |
+| `FloridaApportionmentFraction` | compound | 3 | 0 | agrees |
+| `FloridaCorporateIncomeTax` | compound | 5 | 1 |  |
 | `FloridaReemploymentTax` | compound | 4 | 4 |  |
 | `FloridaReemploymentTaxNewEmployer` | compound | 2 | 224 |  |
-| `FloridaDeedTax` | rate | 2 | 8 |  |
-| `FloridaMortgageStampTax` | rate | 2 | 2 |  |
-| `FloridaNoteStampTax` | compound | 2 | 4 |  |
-| `FloridaIntangibleTax` | rate | 1 | 1 |  |
-| `PaycheckTaxesWithheld` | compound | 3 | 0 |  |
-| `NetPay` | compound | 1 | 0 |  |
+| `FloridaDeedTax` | rate | 4 | 8 |  |
+| `FloridaMortgageStampTax` | rate | 3 | 2 |  |
+| `FloridaNoteStampTax` | rate | 2 | 4 |  |
+| `FloridaIntangibleTax` | compound | 2 | 1 |  |
+| `PaycheckTaxesWithheld` | compound | 4 | 0 |  |
+| `NetPay` | compound | 2 | 0 |  |
 | `EmployerPayrollTaxes` | compound | 2 | 0 |  |
-| `FederalCorporateTaxAfterFlorida` | compound | 1 | 0 |  |
-| `CorporateIncomeTaxesCombined` | compound | 2 | 0 |  |
+| `FederalCorporateTaxAfterFlorida` | compound | 2 | 0 |  |
+| `CorporateIncomeTaxesCombined` | compound | 3 | 0 |  |
 | `SelfEmploymentTax` | compound | 1 | 4,524 |  |
-| `OwnerTaxableIncome` | compound | 2 | 4,792 |  |
-| `QualifiedBusinessIncome` | rate | 1 | 3,816 |  |
+| `OwnerTaxableIncome` | compound | 3 | 4,792 |  |
+| `QualifiedBusinessIncome` | compound | 1 | 3,816 |  |
 | `FloridaTangibleTaxableValue` | rate | 2 | 0 |  |
-| `AdditionalMedicareLiability` | compound | 2 | 1,169 |  |
+| `AdditionalMedicareLiability` | compound | 3 | 1,169 |  |
 | `NetInvestmentIncomeTax` | compound | 1 | 0 |  |
 | `IndividualIncomeTaxWithGains` | compound | 5 | 0 | agrees |
 | `IndividualAlternativeMinimumTax` | compound | 2 | 0 | agrees; our input label was ambiguous and is fixed |
-| `QbiDeduction` | compound | 6 | 3,824 |  |
-| `BuiltInGainTaxed` | compound | 2 | 0 |  |
-| `BuiltInGainCarriedForward` | compound | 1 | 0 |  |
+| `QbiDeduction` | compound | 7 | 3,826 |  |
+| `BuiltInGainTaxed` | compound | 3 | 0 |  |
+| `BuiltInGainCarriedForward` | compound | 2 | 0 |  |
 | `BuiltInGainsTax` | compound | 1 | 0 |  |
 | `ExcessNetPassiveIncome` | compound | 2 | 0 |  |
 | `ExcessPassiveIncomeTax` | compound | 1 | 0 |  |
@@ -85,12 +84,12 @@ The shape is read from the printed rule by a script (`tools/evidence.py`). "Seco
 | `UnrelatedBusinessIncomeTax` | compound | 2 | 0 |  |
 | `TipCredit` | compound | 2 | 0 |  |
 | `HealthPlanResearchFee` | table | 1 | 0 |  |
-| `MisclassifiedWorkerTax` | compound | 1 | 0 | agrees |
+| `MisclassifiedWorkerTax` | compound | 2 | 0 | agrees |
 | `NonresidentAlienAddOn` | compound | 3 | 0 |  |
 | `GamblingWinningsWithheld` | compound | 3 | 0 |  |
 | `FutaCreditAdjustment` | compound | 2 | 1 |  |
 | `FutaTaxForYear` | compound | 1 | 1 |  |
-| `FarmWagesTaxable` | compound | 1 | 0 |  |
+| `FarmWagesTaxable` | compound | 2 | 0 |  |
 | `IsSemiweeklyDepositor` | compound | 1 | 0 |  |
 | `IsNextDayDepositDue` | compound | 1 | 0 |  |
 | `MayPayWithForm941` | compound | 1 | 0 |  |
@@ -99,42 +98,53 @@ The shape is read from the printed rule by a script (`tools/evidence.py`). "Seco
 | `ForeignSellerWithholding` | compound | 1 | 0 |  |
 | `ForeignPartnerWithholding` | table | 1 | 0 |  |
 | `PartnershipInterestSaleWithholding` | rate | 1 | 0 |  |
+| `WholeDollars` | rate | 1 | 0 |  |
+| `ScheduleSeNetEarnings` | compound | 0 | 0 |  |
+| `ScheduleSeSocialSecurity` | compound | 0 | 0 |  |
+| `ScheduleSeMedicare` | compound | 0 | 0 |  |
+| `ScheduleSeDeduction` | rate | 0 | 0 |  |
+| `Form8959SelfEmployment` | compound | 1 | 0 |  |
+| `Form8995TwentyPercent` | compound | 1 | 0 |  |
+| `Form8995Minimum` | compound | 1 | 0 |  |
+| `Form8995Allowed` | compound | 1 | 0 |  |
+| `EarnedIncomeCreditPossible` | compound | 1 | 0 |  |
+| `Form1040Tax` | compound | 1 | 0 |  |
 | `LateReturnPenalty` | compound | 4 | 0 | agrees |
-| `LatePaymentPenalty` | compound | 3 | 0 |  |
+| `LatePaymentPenalty` | compound | 4 | 0 |  |
 | `CorporateEstimatedInstallment` | compound | 2 | 1 |  |
-| `OwnerEstimatedTaxRequired` | compound | 4 | 1 |  |
+| `OwnerEstimatedTaxRequired` | compound | 5 | 1 |  |
 | `OwnerEstimatedInstallment` | compound | 2 | 0 |  |
 | `IrsInterestRate` | compound | 1 | 0 |  |
 | `EstimatedTaxAddition` | compound | 2 | 0 |  |
 | `LatePassThroughReturn` | table | 1 | 0 |  |
-| `InformationReturnPenalty` | compound | 2 | 0 |  |
+| `InformationReturnPenalty` | compound | 3 | 0 |  |
 | `IntentionalInformationReturnPenalty` | rate | 1 | 0 |  |
 | `TrustFundRecoveryPenalty` | table | 0 | 0 |  |
-| `AccuracyOrFraudPenalty` | table | 1 | 0 |  |
-| `IsSubstantialUnderstatement` | compound | 2 | 0 |  |
+| `AccuracyOrFraudPenalty` | compound | 2 | 0 |  |
+| `IsSubstantialUnderstatement` | compound | 3 | 0 |  |
 | `BadCheckPenalty` | compound | 1 | 0 |  |
 | `ExcessiveRefundClaimPenalty` | rate | 0 | 0 |  |
 | `ProhibitedTransactionTax` | compound | 1 | 0 |  |
 | `RetirementPlanExciseTax` | table | 1 | 0 |  |
-| `ExcessParachutePayment` | compound | 2 | 0 |  |
-| `GoldenParachuteTax` | compound | 2 | 1 |  |
+| `ExcessParachutePayment` | compound | 3 | 0 |  |
+| `GoldenParachuteTax` | compound | 3 | 1 |  |
 | `FoundationInvestmentIncomeTax` | rate | 0 | 0 |  |
 | `SelfDealingTax` | compound | 1 | 0 |  |
 | `SelfDealingManagerTax` | compound | 1 | 0 |  |
 | `ExcessBenefitTax` | table | 0 | 0 |  |
-| `ExcessBenefitManagerTax` | rate | 0 | 0 |  |
+| `ExcessBenefitManagerTax` | table | 1 | 0 |  |
 | `ExemptOrganizationExecutivePayTax` | compound | 1 | 0 |  |
 | `UniversityEndowmentTax` | compound | 2 | 0 |  |
 | `ExemptOrganizationExciseTax` | table | 1 | 0 |  |
 | `InsiderStockCompensationTax` | rate | 0 | 0 |  |
 | `StructuredSettlementFactoringTax` | table | 1 | 0 |  |
-| `CobraFailureTax` | compound | 1 | 0 |  |
-| `HealthPlanFailureTax` | compound | 2 | 0 |  |
+| `CobraFailureTax` | compound | 2 | 0 |  |
+| `HealthPlanFailureTax` | compound | 3 | 0 |  |
 | `HealthPlanFailureYearLimit` | compound | 2 | 0 |  |
 | `NonconformingHealthPlanTax` | rate | 0 | 0 |  |
-| `PensionDistributionWithheld` | table | 1 | 0 |  |
-| `RailroadTier1Employee` | compound | 0 | 0 |  |
-| `RailroadTier1Employer` | compound | 0 | 0 |  |
+| `PensionDistributionWithheld` | compound | 2 | 0 |  |
+| `RailroadTier1Employee` | compound | 1 | 0 |  |
+| `RailroadTier1Employer` | compound | 1 | 0 |  |
 | `RailroadTier2` | compound | 1 | 0 |  |
 | `HouseholdWagesTaxable` | compound | 0 | 0 |  |
 | `HouseholdOwesFuta` | compound | 0 | 0 |  |
@@ -145,34 +155,34 @@ The shape is read from the printed rule by a script (`tools/evidence.py`). "Seco
 | `DividendEquivalentAmount` | compound | 2 | 0 |  |
 | `BranchProfitsTax` | compound | 1 | 0 |  |
 | `ForeignTransportationIncomeTax` | rate | 0 | 0 |  |
-| `ReitDistributionTax` | compound | 1 | 0 |  |
-| `FundDistributionTax` | compound | 1 | 0 |  |
+| `ReitDistributionTax` | compound | 2 | 0 |  |
+| `FundDistributionTax` | compound | 2 | 0 |  |
 | `ImportedSubstanceFallbackTax` | rate | 0 | 0 |  |
 | `ForeignProcurementTax` | rate | 0 | 0 |  |
-| `MerchandiseProcessingFee` | compound | 2 | 0 |  |
-| `InformalEntryFee` | compound | 1 | 0 |  |
-| `SmallEmployerHealthCredit` | compound | 2 | 0 | agrees |
+| `MerchandiseProcessingFee` | compound | 3 | 0 |  |
+| `InformalEntryFee` | compound | 2 | 0 |  |
+| `SmallEmployerHealthCredit` | compound | 3 | 0 | agrees |
 | `PensionStartupCredit` | compound | 1 | 0 |  |
 | `PensionContributionCredit` | compound | 1 | 0 |  |
-| `PaidLeaveCredit` | compound | 1 | 0 |  |
-| `ChildCareCredit` | table | 1 | 0 |  |
+| `PaidLeaveCredit` | compound | 2 | 0 |  |
+| `ChildCareCredit` | compound | 1 | 0 |  |
 | `MilitaryDifferentialPayCredit` | rate | 1 | 0 |  |
 | `ResearchCredit` | compound | 1 | 0 |  |
 | `ResearchCreditSimplified` | compound | 2 | 0 |  |
 | `CharitableDeductionAfterFloor` | compound | 1 | 0 |  |
 | `HighwayFuelTax` | table | 0 | 0 |  |
-| `AviationFuelTax` | table | 0 | 0 |  |
+| `AviationFuelTax` | table | 1 | 0 |  |
 | `AlternativeFuelEquivalents` | table | 2 | 1 |  |
-| `AlternativeFuelTax` | table | 1 | 1 |  |
+| `AlternativeFuelTax` | compound | 1 | 1 |  |
 | `InlandWaterwayFuelTax` | table | 0 | 0 |  |
 | `HeavyVehicleAnnualTax` | compound | 3 | 0 |  |
-| `HeavyVehicleUseTax` | compound | 3 | 3 |  |
-| `HeavyTruckRetailTax` | rate | 1 | 0 |  |
+| `HeavyVehicleUseTax` | compound | 4 | 3 |  |
+| `HeavyTruckRetailTax` | compound | 2 | 0 |  |
 | `HeavyTruckPartsTax` | compound | 1 | 1 |  |
 | `HighwayTireTax` | compound | 1 | 0 |  |
 | `GasGuzzlerTax` | compound | 1 | 0 | agrees |
-| `AirTicketTax` | compound | 2 | 2 |  |
-| `InternationalAirTax` | table | 0 | 0 |  |
+| `AirTicketTax` | table | 3 | 2 |  |
+| `InternationalAirTax` | compound | 1 | 0 |  |
 | `AirCargoTax` | rate | 0 | 0 |  |
 | `LocalTelephoneTax` | rate | 0 | 0 |  |
 | `IndoorTanningTax` | rate | 1 | 0 |  |
@@ -180,20 +190,20 @@ The shape is read from the printed rule by a script (`tools/evidence.py`). "Seco
 | `CoalTax` | table | 2 | 1 |  |
 | `VaccineTax` | rate | 1 | 1 |  |
 | `SuperfundPetroleumTax` | compound | 1 | 0 |  |
-| `SuperfundChemicalTax` | table | 1 | 0 |  |
+| `SuperfundChemicalTax` | compound | 2 | 0 |  |
 | `OzoneChemicalTax` | compound | 2 | 0 |  |
 | `OzoneImportedProductTax` | rate | 0 | 0 |  |
 | `SportFishingArcheryTax` | table | 0 | 0 |  |
 | `FishingRodTax` | rate | 1 | 0 |  |
-| `ArrowShaftTax` | rate | 0 | 0 |  |
-| `FirearmsAmmunitionTax` | table | 0 | 0 |  |
+| `ArrowShaftTax` | table | 1 | 0 |  |
+| `FirearmsAmmunitionTax` | compound | 1 | 0 |  |
 | `NfaTransferMakingTax` | table | 0 | 0 |  |
 | `NfaOccupationalTax` | table | 0 | 0 |  |
-| `ShipPassengerTax` | rate | 0 | 0 |  |
+| `ShipPassengerTax` | rate | 2 | 0 |  |
 | `HarborMaintenanceTax` | rate | 0 | 0 |  |
 | `ForeignInsuranceTax` | table | 1 | 0 |  |
 | `UnregisteredObligationTax` | rate | 1 | 0 |  |
-| `RemittanceTransferTax` | rate | 0 | 0 |  |
+| `RemittanceTransferTax` | table | 1 | 0 |  |
 | `WageringTax` | table | 0 | 0 |  |
 | `WageringOccupationalTax` | compound | 1 | 0 |  |
 | `DistilledSpiritsTax` | compound | 3 | 0 |  |
@@ -201,9 +211,9 @@ The shape is read from the printed rule by a script (`tools/evidence.py`). "Seco
 | `WineProducerCredit` | compound | 2 | 0 | agrees once it rounds the gallons as the statute says |
 | `WineTaxAfterCredit` | compound | 2 | 0 |  |
 | `BeerTax` | compound | 3 | 0 | agrees |
-| `SmallCigarCigaretteTax` | table | 1 | 0 |  |
+| `SmallCigarCigaretteTax` | compound | 2 | 0 |  |
 | `LargeCigarTax` | compound | 1 | 0 |  |
-| `CigarettePaperTubeTax` | table | 1 | 0 |  |
+| `CigarettePaperTubeTax` | compound | 2 | 0 |  |
 | `TobaccoByWeightTax` | table | 0 | 0 |  |
 | `TobaccoOccupationalTax` | table | 1 | 0 |  |
 | `FloridaUseTax` | compound | 1 | 2 |  |
@@ -225,17 +235,17 @@ The shape is read from the printed rule by a script (`tools/evidence.py`). "Seco
 | `FloridaBoatTax` | compound | 2 | 2 |  |
 | `FloridaCommercialRentTax` | table | 1 | 0 |  |
 | `FloridaRemoteSellerMustRegister` | compound | 1 | 0 |  |
-| `FloridaRentalCarSurcharge` | compound | 2 | 0 |  |
-| `FloridaNewTireFee` | rate | 1 | 0 |  |
+| `FloridaRentalCarSurcharge` | compound | 3 | 0 |  |
+| `FloridaNewTireFee` | rate | 3 | 0 |  |
 | `FloridaBatteryFee` | rate | 1 | 0 |  |
-| `FloridaPrepaidWirelessFee` | rate | 1 | 0 |  |
+| `FloridaPrepaidWirelessFee` | rate | 3 | 0 |  |
 | `FloridaDryCleaningTax` | rate | 0 | 0 |  |
 | `FloridaLeaseholdValue` | compound | 2 | 0 |  |
 | `FloridaLeaseholdIntangibleTax` | compound | 1 | 0 |  |
 | `FloridaLeaseholdTaxPayment` | table | 1 | 0 |  |
 | `FloridaCommunicationsTax` | table | 4 | 0 |  |
 | `FloridaLocalCommunicationsTax` | rate | 1 | 0 |  |
-| `FloridaGrossReceiptsTax` | rate | 1 | 0 |  |
+| `FloridaGrossReceiptsTax` | rate | 2 | 0 |  |
 | `FloridaGasIndexTax` | compound | 2 | 0 |  |
 | `FloridaFuelTax` | table | 2 | 0 | agrees |
 | `FloridaSurplusLinesTax` | rate | 2 | 0 |  |
@@ -244,7 +254,7 @@ The shape is read from the printed rule by a script (`tools/evidence.py`). "Seco
 | `FloridaInterest` | compound | 4 | 0 |  |
 | `FloridaCollectionFee` | rate | 1 | 0 |  |
 | `FloridaCorporateInstallment` | compound | 2 | 0 |  |
-| `FloridaCorporateUnderpayment` | compound | 1 | 0 |  |
+| `FloridaCorporateUnderpayment` | table | 1 | 0 |  |
 | `FloridaEstimatedTaxPenalty` | compound | 1 | 0 |  |
 | `FloridaEstimatedTaxInterest` | compound | 1 | 0 |  |
 | `FloridaCorporateLatePenaltyOnTax` | rate | 1 | 0 |  |
@@ -254,16 +264,16 @@ The shape is read from the printed rule by a script (`tools/evidence.py`). "Seco
 | `FloridaStampTaxLatePenalty` | compound | 2 | 0 |  |
 | `FloridaGrossReceiptsLatePenalty` | compound | 2 | 0 |  |
 | `FloridaPropertyLevy` | rate | 4 | 0 |  |
-| `FloridaNonHomesteadAssessedValue` | table | 2 | 0 |  |
+| `FloridaNonHomesteadAssessedValue` | compound | 3 | 0 |  |
 | `FloridaTangiblePropertyTax` | compound | 1 | 2 |  |
 | `FloridaTangibleNoReturnPenalty` | rate | 1 | 0 |  |
 | `FloridaTangibleLatePenalty` | rate | 2 | 0 |  |
 | `FloridaTangibleOmittedPenalty` | rate | 0 | 0 |  |
-| `FloridaPropertyDiscountRate` | compound | 2 | 0 |  |
-| `FloridaPropertyTaxPayment` | compound | 2 | 0 |  |
-| `FloridaPropertyInstallment` | compound | 1 | 0 | agrees |
+| `FloridaPropertyDiscountRate` | compound | 3 | 0 |  |
+| `FloridaPropertyTaxPayment` | compound | 3 | 0 |  |
+| `FloridaPropertyInstallment` | compound | 2 | 0 | agrees |
 | `FloridaPropertyDelinquencyInterest` | compound | 1 | 0 | agrees |
-| `FloridaAnnualReportFee` | table | 1 | 0 |  |
+| `FloridaAnnualReportFee` | compound | 2 | 0 |  |
 | `FloridaPollutantsTax` | table | 3 | 0 |  |
 | `FloridaWaterQualityTax` | compound | 3 | 0 |  |
 | `FloridaInlandProtectionTax` | compound | 2 | 0 |  |
@@ -334,16 +344,16 @@ The shape is read from the printed rule by a script (`tools/evidence.py`). "Seco
 | `TouristDevelopmentTax` | table | 2 | 0 |  |
 | `ProfessionalSportsTax` | table | 2 | 0 |  |
 | `ConventionDevelopmentTax` | compound | 1 | 0 |  |
-| `MiamiBeachResortTaxRooms` | rate | 0 | 0 |  |
-| `MiamiBeachResortTaxFood` | rate | 0 | 0 |  |
-| `BalHarbourResortTaxRooms` | rate | 0 | 0 |  |
-| `BalHarbourResortTaxFood` | rate | 0 | 0 |  |
-| `SurfsideResortTaxRooms` | rate | 0 | 0 |  |
-| `SurfsideResortTaxFood` | rate | 0 | 0 |  |
+| `MiamiBeachResortTaxRooms` | compound | 0 | 0 |  |
+| `MiamiBeachResortTaxFood` | compound | 0 | 0 |  |
+| `BalHarbourResortTaxRooms` | compound | 0 | 0 |  |
+| `BalHarbourResortTaxFood` | compound | 0 | 0 |  |
+| `SurfsideResortTaxRooms` | compound | 0 | 0 |  |
+| `SurfsideResortTaxFood` | compound | 0 | 0 |  |
 | `LocalRoomTaxes` | compound | 1 | 1 |  |
 | `MiamiDadeSalesTax` | compound | 2 | 0 |  |
 | `AllRoomTaxes` | compound | 2 | 0 |  |
-| `HomelessDomesticViolenceTax` | compound | 2 | 0 |  |
+| `HomelessDomesticViolenceTax` | compound | 3 | 0 |  |
 | `HomelessTaxNewBusinessMustContinue` | compound | 1 | 0 |  |
 | `HotelFoodBeverageTax` | table | 1 | 0 |  |
 | `CountyTouristTaxDealerCredit` | compound | 1 | 0 |  |
@@ -355,8 +365,8 @@ The shape is read from the printed rule by a script (`tools/evidence.py`). "Seco
 | `BalHarbourResortTaxInterest` | rate | 1 | 0 |  |
 | `SurfsideResortTaxFraudPenalty` | rate | 0 | 0 |  |
 | `BalHarbourResortTaxFraudPenalty` | rate | 0 | 0 |  |
-| `MiamiDadeDeedStateTax` | rate | 2 | 1 |  |
-| `MiamiDadeDeedSurtax` | rate | 2 | 1 |  |
+| `MiamiDadeDeedStateTax` | rate | 4 | 1 |  |
+| `MiamiDadeDeedSurtax` | rate | 4 | 1 |  |
 | `MiamiDadeDeedTax` | compound | 3 | 3 |  |
 | `MiamiDadeLocalFuelTax` | table | 1 | 0 |  |
 | `MiamiDadeUtilityTaxElectricity` | table | 0 | 0 |  |
@@ -364,7 +374,7 @@ The shape is read from the printed rule by a script (`tools/evidence.py`). "Seco
 | `MiamiDadeUtilityTaxNaturalGas` | table | 0 | 0 |  |
 | `MiamiDadeUtilityTaxPropane` | table | 0 | 0 |  |
 | `MiamiDadeUtilityTaxManufacturedGas` | table | 0 | 0 |  |
-| `MiamiDadeUtilityTaxFuelOil` | table | 1 | 0 | agrees |
+| `MiamiDadeUtilityTaxFuelOil` | compound | 3 | 0 | agrees |
 | `MiamiDadeUtilityTaxFuelOilPerGallon` | table | 1 | 0 |  |
 | `MiamiDadeLocalCommunicationsTax` | table | 1 | 0 | agrees |
 | `MiamiDadeStormwaterFee` | rate | 1 | 0 |  |
@@ -375,7 +385,7 @@ The shape is read from the printed rule by a script (`tools/evidence.py`). "Seco
 | `LocalBusinessTaxOfficeSpace` | compound | 1 | 0 |  |
 | `LocalBusinessTaxLatePenalty` | compound | 1 | 0 |  |
 | `LocalBusinessTaxNoReceiptPenalty` | rate | 2 | 0 |  |
-| `LocalBusinessTaxTransferFee` | compound | 2 | 0 |  |
+| `LocalBusinessTaxTransferFee` | compound | 3 | 0 |  |
 | `MiamiDadeSalesTaxCountyPart` | compound | 0 | 0 |  |
 | `MiamiDadeBoatTax` | compound | 1 | 0 |  |
 | `QuarterWages` | compound | 1 | 0 |  |

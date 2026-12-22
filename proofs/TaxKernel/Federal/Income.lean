@@ -70,7 +70,7 @@ def interest : Rule :=
       amt "floorPlan" "Floor plan financing interest",
       amt "averageReceipts" "Average yearly gross receipts of the last three tax years, together with companies under common control",
       bizYesNo "taxShelter" "Is the business a tax shelter that may not use the cash method (for example, one that passes more than 35% of its losses to owners who do not manage it)?"]
-    body := .ifEq (.ifEq (v 5) 1 0 (.ifLe (v 4) receiptsMax 1 0)) 1 (v 0) (.min (v 0) (v 1 + atRate (.max 0 (v 2)) interestPercent + v 3)) }
+    body := .letE "limit" (v 1 + atRate (.max 0 (v 2)) interestPercent + v 3) <| .ifEq (v 5) 1 (.min (v 0) (v 6)) (.ifLe (v 4) receiptsMax (v 0) (.min (v 0) (v 6))) }
 def gifts : Rule :=
   { fn := "CorporateCharitableDeduction", title := "Corporate charitable deduction allowed", jur := "federal", cat := "income", records := ["fed-corporate-charitable-limit"], cite := "IRC 170(b)(2)(A)"
     doc := "charitable gifts a corporation may deduct this year: gifts up to 10% of taxable income, less a floor of 1% of taxable income."
@@ -187,8 +187,12 @@ def standardDeduction : Rule :=
   { fn := "StandardDeduction", title := "Standard deduction", jur := "federal", cat := "income", records := ["fed-individual-income-tax"], cite := "IRC 63(c)(2), (3), (5), (6)(A), (f); Rev. Proc. 2025-32, sec. 4.14"
     doc := "the 2026 standard deduction: the basic amount for the filing status, which is lower for a dependent, plus $1,650 or $2,050 for each addition for age or blindness. Zero on separate returns when either spouse itemizes."
     inputs := statusJointSurvivor :: deductionInputs
-    body := .ifEq (.ifEq (v 0) 3 (v 1) 0) 1 0
-      (.ifEq (v 3) 1 (.min (basicDeduction.app [v 0]) (.max sdDependent (sdDependentPlus + v 4))) (basicDeduction.app [v 0]) + v 2 * byStatus (v 0) sdAgeSingle sdAge sdAgeSingle sdAge) }
+    body :=
+      .letE "basic" (basicDeduction.app [v 0]) <|
+      .letE "limited" (.ifEq (v 3) 1 (.min (v 5) (.max sdDependent (sdDependentPlus + v 4))) (v 5)) <|
+      .letE "forEach" (byStatus (v 0) sdAgeSingle sdAge sdAgeSingle sdAge) <|
+      .letE "excluded" (.ifEq (v 0) 3 (v 1) 0) <|
+      .ifEq (v 8) 1 0 (v 6 + v 2 * v 7) }
 
 def qbiRate : Param := ⟨"qbiRate", 20000, "rate", "20 percent", "IRC 199A(a), (b)(2)(A)", usc "199A", "20 percent of the taxpayer’s qualified business income with respect to the qualified trade or business"⟩
 def qbiMin : Param := ⟨"qbiMinimumDeduction", 40000, "cents", "$400", "IRC 199A(i)(1)(B)", usc "199A", "(A) the amount of such deduction determined without regard to this subsection, or (B) $400."⟩
@@ -349,7 +353,7 @@ Why: the last sentence of the statute is easy to miss, and it only matters for l
 theorem interest_correct (p inc a f r s : Int) :
     ∃ cap, Nearest cap (max 0 a * 30000) 100000 ∧ interest.run [p, inc, a, f, r, s] = if s ≠ 1 ∧ r ≤ 3200000000 then p else min p (inc + cap + f) := by
   refine ⟨(max 0 a * 30000 + 100000 / 2) / 100000, by unfold Nearest; omega, ?_⟩
-  show (if (if s = 1 then 0 else if r ≤ 3200000000 then 1 else 0) = 1 then p else min p (inc + (max 0 a * 30000 + 100000 / 2) / 100000 + f)) = _
+  show (if s = 1 then min p (inc + (max 0 a * 30000 + 100000 / 2) / 100000 + f) else if r ≤ 3200000000 then p else min p (inc + (max 0 a * 30000 + 100000 / 2) / 100000 + f)) = _
   repeat' split
   all_goals omega
 

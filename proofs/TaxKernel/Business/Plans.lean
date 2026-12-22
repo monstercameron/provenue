@@ -2,7 +2,7 @@ import TaxKernel.Business.Taxes
 /-!
 # The plans of the business layer
 
-Six questions a business asks, each answered by a list of steps: one paycheck, one sale, one property purchase, the yearly property tax bill, a year of payroll, and a whole year of a business.
+Seven questions, each answered by a list of steps: one paycheck, one sale, one property purchase, the yearly property tax bill, a year of payroll, a whole year of a business, and the federal return of a freelancer.
 Which taxes apply, in which place, over which period, on which amount and in which order is decided here and nowhere else; the Go package `tax` passes the inputs on and formats the result.
 
 Points of law that decide the order and the conditions:
@@ -87,6 +87,7 @@ structure Site where
   inHotel : Expr
   servesAlcohol : Expr
   lastYear : Expr
+  foodPeriod : Expr
 
 def collected (id label : String) (gov : Gov) (form due : String) (per : Period) (t : Tax) (args : List Expr) (conds : List Cond) (note : String := "") : B Unit :=
   step_ (line id label gov .customer form due per t args conds note)
@@ -107,8 +108,8 @@ def roomSteps (pre : String) (per : Period) (conds : List Cond) (rent : Expr) (a
 def foodSteps (pre : String) (per : Period) (conds : List Cond) (sales : Expr) (at_ : Site) : B Unit := do
   let z := at_.zone
   collected (pre ++ "Hotel") "Hotel food and drink tax" .miamiDade formTourist dueSales per tHotelFood [sales, z] (conds ++ [is z 0, is at_.inHotel 1])
-  step_ { line (pre ++ "Homeless") "Homeless and domestic violence tax" .miamiDade .customer formTourist dueSales per tHomeless [sales, at_.lastYear, z]
-      (conds ++ [is z 0, is at_.inHotel 0, is at_.servesAlcohol 1]) "Due because the place serves alcohol and had more than $400,000 in revenue last year." with shown := .taxIfDue }
+  step_ { line (pre ++ "Homeless") "Homeless and domestic violence tax" .miamiDade .customer formTourist dueSales per tHomeless [sales, at_.lastYear, z, at_.foodPeriod]
+      (conds ++ [is z 0, is at_.inHotel 0, is at_.servesAlcohol 1]) "The establishment serves alcohol and must collect for this period." with shown := .taxIfDue }
   collected (pre ++ "MiamiBeach") "Miami Beach resort tax on food and drink" .miamiDade formResort dueSales per tBeachFood [sales] (conds ++ [is z 1])
   collected (pre ++ "BalHarbour") "Bal Harbour resort tax on food and drink" .miamiDade formResort dueSales per tBalFood [sales] (conds ++ [is z 2])
   collected (pre ++ "Surfside") "Surfside resort tax on food and drink" .miamiDade formResort dueSurfside per tSurfFood [sales] (conds ++ [is z 3])
@@ -125,10 +126,11 @@ def salePlan : Plan := B.plan "Sale" "the taxes to add to the price of one sale 
   let hotel ← input (yesNo "inHotel" "Is the food sold in a hotel or motel?")
   let alcohol ← input (yesNo "servesAlcohol" "Is the seller licensed to serve alcohol on the premises?")
   let last ← input (amt "revenueLastYear" "Gross revenue of the establishment in the previous calendar year")
+  let period ← input MiamiDade.foodPeriod
   let taxed := is exempt 0
   let zone ← step (hidden "zone" .sale (.amount place) [taxed, atLeast kind 2, atMost kind 3] stated)
   let oneItem ← step (hidden "oneItem" .sale (.amount one) [is kind 0])
-  let site : Site := ⟨zone, hotel, alcohol, last⟩
+  let site : Site := ⟨zone, hotel, alcohol, last, period⟩
   salesTaxSteps "sales" "" .sale [taxed, atMost kind 3] price oneItem
   collected "boatTax" "Florida and Miami-Dade tax on a boat" .florida formSales dueSales .sale tBoat [price] [taxed, is kind 4] "The tax on one boat, with the county surtax, stops at $18,000."
   roomSteps "room" .sale [taxed, is kind 2] price site
@@ -150,8 +152,8 @@ def closingPlan : Plan := B.plan "Closing" "the taxes when real property in Miam
   let onDeed := fun id label gov form t args conds => line id label gov .business form recorded .document t args conds
   step_ (onDeed "deedTax" "State stamp tax on the deed" .florida "Form DR-219" tDeedState [price] [])
   step_ (onDeed "deedSurtax" "County surtax on the deed" .miamiDade "Form DR-219" tDeedSurtax [price] [is home 0])
-  step_ (onDeed "mortgageTax" "Stamp tax on the mortgage" .florida clerk tMortgage [debt] [isNot debt 0])
-  step_ (onDeed "intangibleTax" "Intangible tax on the mortgage" .florida clerk tIntangible [debt] [isNot debt 0])
+  step_ (onDeed "mortgageTax" "Stamp tax on the mortgage" .florida clerk tMortgage [debt, 0] [isNot debt 0])
+  step_ (onDeed "intangibleTax" "Intangible tax on the mortgage" .florida clerk tIntangible [debt, 0, debt, 0] [isNot debt 0])
   step_ (line "sellerTax" "Withheld from the foreign seller" .federal .seller "Forms 8288 and 8288-A" "The 20th day after the transfer" .document tFirpta [price, livesThere] [is foreign_ 1]
     "The buyer keeps this part of the price and pays it to the IRS. It is an advance on the seller's own tax.")
   step_ (result "total" "Total" .document (← linesSoFar (byPayer .business)))
@@ -247,12 +249,12 @@ def payrollPlan : Plan := B.plan "PayrollYear" "the payroll taxes of one year fo
 def signedYear : Option Ival := some ⟨-maxAmt, maxAmt⟩
 
 def corporationSteps (profit : Expr) (factors : List Expr) (multi : Expr) (corp : Cond) : B Unit := do
-  let fraction ← step (hidden "fraction" .year (.tax tFraction factors) [corp])
-  let state ← step (line "floridaCorporate" "Florida corporate income tax" .florida .business "Form F-1120" "May 1, 2027" .year tFloridaCorporate [profit, fraction] [corp]
+  let fraction ← step (hidden "fraction" .year (.tax tFraction (factors ++ [0, 0, 0])) [corp])
+  let state ← step (line "floridaCorporate" "Florida corporate income tax" .florida .business "Form F-1120" "May 1, 2027" .year tFloridaCorporate [profit, fraction, 0, 0, 0] [corp]
     "Computed first, because the federal tax allows a deduction for it.")
   step_ (income "lessFlorida" "Florida corporate income tax" (0 - state) [corp] "Deductible for the federal tax, but not for Florida's own.")
   step_ { income "federalTaxable" "Federal taxable income" (profit - state) [corp] with shown := .result }
-  let federal ← step (line "federalCorporate" "Federal corporate income tax" .federal .business "Form 1120" "April 15, 2027" .year tFederalCorporate [profit, fraction, zero, zero] [corp]
+  let federal ← step (line "federalCorporate" "Federal corporate income tax" .federal .business "Form 1120" "April 15, 2027" .year tFederalCorporate [profit, fraction, zero, zero, zero, zero, zero] [corp]
     "Estimated payments are due on April 15, June 15, September 15 and December 15, 2026.")
   step_ (income "lessFederal" "Federal corporate income tax" (0 - federal) [corp])
   step_ { income "afterTaxes" "Profit after income taxes" (profit - state - federal) [corp] with shown := .result }
@@ -319,7 +321,7 @@ def yearPlan : Plan := B.plan "BusinessYear" "the taxes of a business in Miami-D
   let ownerWages ← input (amt "ownerWages" "The part of it that is wages")
   let service ← input (yesNo "serviceBusiness" "Is it a specified service business (health, law, accounting, consulting, finance and similar)?")
   let multi ← input (yesNo "multiState" "Is the corporation also taxable in another state?")
-  let factors ← Florida.apportionment.inputs.mapM input
+  let factors ← (Florida.apportionment.inputs.take 6).mapM input
   let t ← staff
   -- Payroll
   payrollSteps t rate
@@ -334,9 +336,10 @@ def yearPlan : Plan := B.plan "BusinessYear" "the taxes of a business in Miami-D
   let zoneFood ← step (hidden "zoneFood" .year (.amount place) [isNot food 0] stated)
   salesTaxSteps "goods" " on goods and services" .year [isNot goods 0] goods zero onTotal
   salesTaxSteps "rooms" " on rooms" .year [isNot rooms 0] rooms zero onTotal
-  roomSteps "room" .year [isNot rooms 0] rooms ⟨zoneRooms, hotel, alcohol, last⟩
+  roomSteps "room" .year [isNot rooms 0] rooms ⟨zoneRooms, hotel, alcohol, last, 0⟩
   salesTaxSteps "food" " on food and drink" .year [isNot food 0] food zero onTotal
-  foodSteps "food" .year [isNot food 0] food ⟨zoneFood, hotel, alcohol, last⟩
+  assume_ "foodPeriod" "The annual estimate assumes the February revenue test applies to all food sales. Use individual sales for January changes or new establishments." [isNot food 0, is zoneFood 0, is hotel 0, is alcohol 1]
+  foodSteps "food" .year [isNot food 0] food ⟨zoneFood, hotel, alcohol, last, 0⟩
   let sales ← step (hidden "allSales" .year (.amount (goods + rooms + food)))
   assume_ "salesOnTotal" "Sales taxes are computed on the year's total. Your returns add up tax charged on each receipt, so they can differ by some cents, and by more if you sell single items for over $5,000 (the county surtax stops there)." [isNot sales 0]
   assume_ "noAllowance" "The collection allowance for filing sales tax returns on time is not subtracted." [isNot sales 0]
@@ -368,6 +371,116 @@ def yearPlan : Plan := B.plan "BusinessYear" "the taxes of a business in Miami-D
   for (who, whoField, qs) in bearers do
     step_ (result ("all" ++ who) whoField .year (← linesSoFar (fromAny qs)))
 
-def Plans : List Plan := [paycheckPlan, salePlan, closingPlan, propertyPlan, payrollPlan, yearPlan]
+/-! ## The return of a freelancer -/
+
+/-- A fact that puts a case outside a plan. It is a question to the user, and the plan refuses the answer yes as well as no answer. `tools/lawcheck` compares the quote with the archived file. -/
+structure ScopeQuestion where
+  id : String
+  group : String
+  question : String
+  /-- the sentence for the user when the answer is yes -/
+  refusal : String
+  cite : String
+  source : String
+  quote : String
+  deriving Repr, Inhabited
+
+/-- What the plan `freelancerPlan` cannot handle. Every entry changes some line of the return. -/
+def freelancerScope : List ScopeQuestion :=
+  [⟨"otherPeriod", "You", "Is the return for anything other than the calendar year 2026?", "Only returns for the calendar year 2026 are supported. Rates and limits of other years are different.", "Form 1040 (2026)", "federal/pubs/f1040-2026.txt", "For the year Jan. 1–Dec. 31, 2026"⟩,
+   ⟨"notUsResident", "You", "Were you a nonresident or dual-status alien, or a resident of a US territory, at any time in 2026, or did any of your income come from a territory?", "The standard deduction and the taxed income follow other rules for you.", "Form 1040 (2026), line 12c", "federal/pubs/f1040-2026.txt", "You were a dual-status alien"⟩,
+   ⟨"married", "You", "Were you married or in a registered domestic partnership on December 31, 2026?", "Only single filers are supported. A joint or separate return uses other brackets, and community property laws can split your income.", "Instructions for Form 1040 (2026), Filing Status", "federal/pubs/i1040gi-2026-draft.txt", "You were never married."⟩,
+   ⟨"spouseItemizes", "You", "Does your spouse itemize deductions on a separate return?", "Your spouse itemizes, so you cannot take the standard deduction. This engine has no itemized deductions.", "IRC 63(c)(6)(A); Form 1040 (2026), line 12b", "federal/pubs/f1040-2026.txt", "Spouse itemizes on a separate return"⟩,
+   ⟨"otherStatus", "You", "Do you file as head of household or as a qualifying surviving spouse?", "Only the filing status Single is supported.", "Form 1040 (2026), Filing Status", "federal/pubs/f1040-2026.txt", "Head of household (HOH)"⟩,
+   ⟨"dependent", "You", "Can someone else claim you as a dependent?", "The standard deduction of a dependent is smaller.", "IRC 63(c)(5); Form 1040 (2026), line 12a", "federal/pubs/f1040-2026.txt", "Someone can claim"⟩,
+   ⟨"ownDependents", "You", "Do you have a child or another dependent?", "Credits for children and dependents are not supported yet.", "IRC 24; Form 1040 (2026), line 19", "federal/pubs/f1040-2026.txt", "Child tax credit or credit for other dependents from Schedule 8812"⟩,
+   ⟨"senior", "You", "Were you born before January 2, 1962?", "From 65 on the standard deduction is larger and there is an extra deduction for seniors. Neither is supported yet.", "IRC 63(f), 151(d)(5)(C); Form 1040 (2026), line 12d", "federal/pubs/f1040-2026.txt", "Were born before January 2, 1962"⟩,
+   ⟨"blind", "You", "Are you blind?", "The larger standard deduction for blind persons is not supported yet.", "IRC 63(f)(2); Form 1040 (2026), line 12d", "federal/pubs/f1040-2026.txt", "Are blind"⟩,
+   ⟨"notSoleOwner", "Your business", "Is the business a partnership or a corporation, or is it taxed as one?", "Only a business that you own alone and report on Schedule C is supported. An LLC with one owner is fine unless it chose to be taxed as a corporation.", "Schedule C (Form 1040) (2026)", "federal/pubs/f1040sc-2026.txt", "(Sole Proprietorship)"⟩,
+   ⟨"otherBusiness", "Your business", "Do you have a second business, a farm, or a share in a partnership or S corporation?", "Several businesses are combined by rules that are not supported yet.", "Schedule SE (2026), line 2", "federal/pubs/f1040sse-2026.txt", "Net profit or (loss) from Schedule C, line 31; and Schedule K-1 (Form 1065), box 14, code A"⟩,
+   ⟨"notActive", "Your business", "Is it a hobby, or a business in which you do not materially participate?", "A hobby is not a business. Without material participation, losses and the minimum business income deduction follow other rules.", "IRC 199A(i)(2)(B), 469; Schedule C (2026), line G", "federal/pubs/f1040sc-2026.txt", "Did you “materially participate” in the operation of this business during 2026?"⟩,
+   ⟨"specialWork", "Your business", "Are you a minister, a member of a religious order, a church or statutory employee, a notary public or a public official, or is part of your pay exempt from self-employment tax, or do you use an optional method for it?", "Self-employment tax works differently for you.", "Schedule SE (2026), Part I, line A, and Part II", "federal/pubs/f1040sse-2026.txt", "If you are a minister, member of a religious order, or Christian Science practitioner"⟩,
+   ⟨"formerEmployer", "Your business", "Do you do the same work for a company that employed you in the last three years?", "The law then presumes that you are still an employee for the business income deduction.", "26 CFR 1.199A-5(d)(3)", "federal/cfr/t26/part1.txt", "is presumed, for three years after ceasing to be treated as an employee for Federal employment tax purposes, to be in the trade or business of performing services as an employee"⟩,
+   ⟨"cooperative", "Your business", "Are you a patron of an agricultural or horticultural cooperative?", "The business income deduction must then be figured on Form 8995-A.", "IRC 199A(b)(7), (g); Form 8995 (2026)", "federal/pubs/f8995-2026-draft.txt", "you aren’t a patron of an agricultural or horticultural cooperative."⟩,
+   ⟨"lossesCarried", "Your business", "Do you carry a loss from an earlier year into 2026?", "Loss carryforwards change income and the business income deduction. They are not supported yet.", "IRC 172, 199A(c)(2); Form 8995 (2026), line 3", "federal/pubs/f8995-2026-draft.txt", "Qualified business net (loss) carryforward from the prior year"⟩,
+   ⟨"foreign", "Your business", "Did you earn any of the income outside the United States, or pay foreign tax?", "Foreign income, exclusions and credits are not supported yet.", "IRC 199A(c)(3)(A)(i), 911; Schedule 1 (2026), line 8d", "federal/pubs/f1040s1-2026.txt", "Foreign earned income exclusion from Form 2555"⟩,
+   ⟨"inventory", "Your business", "Do you make or resell goods and keep a stock of them?", "The cost of goods sold has to be worked out from your stock at the start and the end of the year. That is not supported yet.", "IRC 471; Schedule C (2026), Part III", "federal/pubs/f1040sc-2026.txt", "Inventory at beginning of year."⟩,
+   ⟨"specialIncome", "Your business", "Does a special tax rule apply to some of the income: tribal fishing rights, a long-term contract, gains on foreign currency, or averaging for farming and fishing?", "Such income is taxed or counted in another way, which is not supported.", "IRC 1402(a)(15), 199A(c)(3)(B), 460, 1301", "federal/usc/sections/s1402.txt", "the special rules of section 7873"⟩,
+   ⟨"receiptsWrong", "Your totals", "Does your total of gross receipts leave out anything you earned in 2026 (cash, crypto, work without a Form 1099), or include refunds to customers or money that belongs to another year?", "Correct the total of your gross receipts first. Every line below depends on it.", "IRC 61, 451; Schedule C (2026), line 1", "federal/pubs/f1040sc-2026.txt", "Gross receipts or sales. See instructions for line 1"⟩,
+   ⟨"expensesWrong", "Your totals", "Does your total of expenses include personal costs, private or commuting miles, meals in full, equipment that has to be depreciated, or anything twice? Or is a cost missing that you want to deduct, such as a home office?", "Correct the total of your expenses first. Every line below depends on it.", "IRC 162, 262, 263, 274, 280A; Schedule C (2026), line 28", "federal/usc/sections/s162.txt", "ordinary and necessary expenses paid or incurred during the taxable year in carrying on any trade or business"⟩,
+   ⟨"paymentsWrong", "Your totals", "Does your total of estimated tax include state tax or payments made together with a former spouse? Or did you pay in another way that is missing, such as with a request for more time, or by leaving a refund from 2025 with the IRS?", "Correct the total of your payments first, or wait for a later version: payments with a request for more time are not supported yet.", "IRC 6315, 6402(b); Form 1040 (2026), line 26", "federal/pubs/f1040-2026.txt", "2026 estimated tax payments and amount applied from 2025 return"⟩,
+   ⟨"wages", "Other income", "Did you have wages, tips or other pay from a job in 2026?", "Wages change the brackets, the Social Security part of self-employment tax and the withheld tax. They are not supported yet.", "Form 1040 (2026), line 1a; Schedule SE (2026), line 8a", "federal/pubs/f1040-2026.txt", "Total amount from Form(s) W-2, box 1"⟩,
+   ⟨"investments", "Other income", "Did you have interest, dividends, or gains or losses from selling anything, digital assets included?", "Investment income has its own rates and limits and is not supported yet.", "Form 1040 (2026), lines 2 to 3 and 7", "federal/pubs/f1040-2026.txt", "Capital gain or (loss). Attach Schedule D if required"⟩,
+   ⟨"otherIncome", "Other income", "Did you have any other income, taxed or not: rent, a pension, a withdrawal or rollover from a retirement account, Social Security, unemployment pay, alimony, prizes, cancelled debt?", "Only income from the one business is supported.", "Form 1040 (2026), lines 4 to 6 and 8", "federal/pubs/f1040-2026.txt", "Additional income from Schedule 1, line 10"⟩,
+   ⟨"itemizes", "Deductions and credits", "Do you want to itemize deductions (mortgage interest, state taxes, medical costs) or claim a disaster loss?", "Only the standard deduction is supported.", "IRC 63(b), (e); Form 1040 (2026), line 12e", "federal/pubs/f1040-2026.txt", "Standard deduction or itemized deductions (from Schedule A)"⟩,
+   ⟨"charity", "Deductions and credits", "Did you give money to charity that you want to deduct?", "The deduction for gifts without itemizing is not supported yet.", "IRC 170(p); Form 1040 (2026), line 12f", "federal/pubs/f1040-2026.txt", "Charitable contribution deduction for non-itemizers"⟩,
+   ⟨"healthInsurance", "Deductions and credits", "Did you pay for your own health insurance?", "You may deduct it. It lowers your income and your business income deduction, which is not supported yet.", "IRC 162(l); Schedule 1 (2026), line 17", "federal/pubs/f1040s1-2026.txt", "Self-employed health insurance deduction"⟩,
+   ⟨"marketplace", "Deductions and credits", "Did you have health insurance from the Marketplace (HealthCare.gov or a state exchange)?", "The premium tax credit has to be settled on Form 8962. It is not supported yet.", "IRC 36B; Schedule 2 (2026), line 1a", "federal/pubs/f1040s2-2026.txt", "Excess advance premium tax credit repayment. Attach Form 8962"⟩,
+   ⟨"retirement", "Deductions and credits", "Did you pay, or will you pay, into a retirement plan or an IRA for 2026?", "The deduction lowers your income and may lower your business income deduction, which is not supported yet.", "IRC 404, 219; Schedule 1 (2026), lines 16 and 20", "federal/pubs/f1040s1-2026.txt", "Self-employed SEP, SIMPLE, and qualified plans"⟩,
+   ⟨"otherAdjustments", "Deductions and credits", "Do you want to deduct anything else: a health savings account, student loan interest, alimony paid, an early withdrawal penalty, teaching supplies, a military move, travel as a reservist, repaid benefits, costs from an estate or trust, or anything else on Schedule 1?", "Other adjustments to income are not supported yet.", "IRC 62(a); Schedule 1 (2026), Part II", "federal/pubs/f1040s1-2026.txt", "Add lines 11 through 23 and 25. These are your adjustments to income."⟩,
+   ⟨"tips", "Deductions and credits", "Did your customers pay you tips?", "The deduction for tips is not supported yet.", "IRC 224; Schedule 1-A (2026), Part II", "federal/pubs/f1040s1a-2026.txt", "Qualified tips received in the course of a trade or business."⟩,
+   ⟨"overtime", "Deductions and credits", "Was any overtime pay reported to you on a Form 1099?", "The deduction for overtime is not supported yet.", "IRC 225; Schedule 1-A (2026), Part III", "federal/pubs/f1040s1a-2026.txt", "Qualified overtime compensation reported on Form 1099-MISC or 1099-NEC."⟩,
+   ⟨"carLoan", "Deductions and credits", "Did you pay interest on a loan for a new car?", "The deduction for car loan interest is not supported yet.", "IRC 163(h)(4); Schedule 1-A (2026), Part IV", "federal/pubs/f1040s1a-2026.txt", "Qualified passenger vehicle loan interest deduction."⟩,
+   ⟨"credits", "Deductions and credits", "Do you want to claim another credit: education, child care, energy, electric vehicle, adoption, retirement savings, business credits?", "Credits are not supported yet.", "Form 1040 (2026), lines 20 and 28 to 31", "federal/pubs/f1040-2026.txt", "Amount from Schedule 3, line 8"⟩,
+   ⟨"otherTaxes", "Other taxes and payments", "Do you owe another tax: for a household employee, an early withdrawal from a retirement or health account, the repayment of a credit, interest on a long-term contract, or anything else on Schedule 2?", "Other taxes are not supported yet.", "Schedule 2 (2026), Part II", "federal/pubs/f1040s2-2026.txt", "Household employment taxes. Attach Schedule H"⟩,
+   ⟨"minimumTaxItems", "Other taxes and payments", "Did you exercise incentive stock options, or have other items for the alternative minimum tax?", "Items that enter only the alternative minimum tax are not supported.", "IRC 56, 57; Schedule 2 (2026), line 2", "federal/pubs/f1040s2-2026.txt", "Alternative minimum tax. Attach Form 6251"⟩,
+   ⟨"withheld", "Other taxes and payments", "Did anyone withhold federal income tax from a payment to you?", "Withheld tax is not supported yet. Enter only estimated tax that you paid yourself.", "Form 1040 (2026), line 25", "federal/pubs/f1040-2026.txt", "Federal income tax withheld from:"⟩]
+
+/-- No, yes, or no answer. -/
+def ScopeQuestion.input (q : ScopeQuestion) : Input := ⟨q.id, "choice:No,Yes,Not stated", 0, 2, q.question⟩
+/-- The answer must be no. -/
+def ScopeQuestion.gate (q : ScopeQuestion) (e : Expr) : Step := hidden ("ask" ++ String.ofList (match q.id.toList with | c :: cs => c.toUpper :: cs | [] => [])) .year (.amount e) [] (some ⟨0, 0⟩)
+
+/-- A line of the return. -/
+def formLine (id label form note : String) (v : Val) (guard : Option Ival := none) (shown : Shown := .income) : Step :=
+  { id := id, val := v, per := .year, shown := shown, label := label, form := form, note := note, guard := guard }
+
+/-- The lines of the 2026 return of one freelancer who is single, under 65 and has no other income, in whole dollars. All amounts are positive; the note says how a line follows from the ones before. -/
+def freelancerPlan : Plan := B.plan "FreelancerReturn" "the 2026 federal return of a single US freelancer with one business and no other income, in whole dollars. It refuses a case that needs a rule it does not have." "" do
+  let receipts ← input (amt "grossReceipts" "Gross receipts of the business for the year" maxPay)
+  let costs ← input (amt "expenses" "All deductible expenses of the business for the year" maxPay)
+  let paid ← input (amt "estimatedPayments" "Estimated tax paid for 2026" maxPay)
+  let answers ← freelancerScope.mapM fun q => input q.input
+  for (q, e) in freelancerScope.zip answers do step_ (q.gate e)
+  -- Schedule C
+  let receiptsLine ← step (formLine "receiptsLine" "Gross receipts" "Schedule C, line 1" "Your total, rounded to whole dollars." (.tax tWhole [receipts]))
+  let costsLine ← step (formLine "expensesLine" "Expenses" "Schedule C, lines 28 and 30, and cost of goods" "Your total, rounded to whole dollars." (.tax tWhole [costs]))
+  let profit ← step (formLine "netProfit" "Net profit" "Schedule C, line 31" "Gross receipts less expenses." (.amount (receiptsLine - costsLine)) (some ⟨100, maxPay⟩) .result)
+  -- Schedule SE
+  let net ← step (formLine "netEarnings" "Net earnings from self-employment" "Schedule SE, line 6" "92.35% of the net profit." (.tax tSeNet [profit]))
+  let ss ← step (formLine "socialSecurityPart" "Social Security part" "Schedule SE, line 10" "12.4% of net earnings, up to $184,500 of them." (.tax tSeSs [net, zero]))
+  let med ← step (formLine "medicarePart" "Medicare part" "Schedule SE, line 11" "2.9% of net earnings." (.tax tSeMed [net]))
+  let se ← step (formLine "selfEmployment" "Self-employment tax" "Schedule SE, line 12" "The two parts added." (.amount (ss + med)) none .result)
+  let half ← step (formLine "halfSelfEmployment" "Deductible half of self-employment tax" "Schedule SE, line 13; Schedule 1, line 15" "Half of the self-employment tax." (.tax tSeHalf [se]))
+  -- Form 1040, income
+  let agi ← step (formLine "adjustedIncome" "Adjusted gross income" "Form 1040, line 11a" "Net profit less the deductible half of self-employment tax." (.amount (profit - half)) (some ⟨0, maxPay⟩) .result)
+  step_ (hidden "creditPossible" .year (.tax tEic [agi]) [] (some ⟨0, 0⟩))
+  let std ← step (formLine "standardAmount" "Standard deduction" "Form 1040, line 12e" "The amount for a single person under 65." (.tax tStandard [zero, zero, zero, zero, zero]))
+  -- Form 8995
+  let before ← step (formLine "taxableBefore" "Taxable income before the business income deduction" "Form 8995, line 11" "Adjusted gross income less the standard deduction, not below zero." (.amount (.max 0 (agi - std))))
+  step_ (hidden "simpleForm" .year (.tax tQbiSimple [before, zero]) [] (some ⟨1, 1⟩))
+  let business ← step (formLine "businessIncome" "Qualified business income" "Form 8995, lines 2 and 4" "Net profit less the deductible half of self-employment tax." (.amount (.max 0 (profit - half))))
+  let fifth ← step (formLine "fifthOfBusiness" "20% of business income" "Form 8995, line 5" "A fifth of qualified business income." (.tax tTwenty [business]))
+  let cap ← step (formLine "fifthOfTaxable" "20% of taxable income" "Form 8995, line 14" "A fifth of taxable income before the deduction. The deduction cannot be more, except for the minimum." (.tax tTwenty [before]))
+  let least ← step (formLine "smallestDeduction" "Minimum deduction" "Form 8995, line 16" "$400 for an active business with at least $1,000 of business income." (.tax tQbiMin [business]))
+  let deduction ← step (formLine "businessDeduction" "Business income deduction" "Form 8995, line 17; Form 1040, line 13b" "The smaller of the two fifths, but at least the minimum." (.amount (.max (.min fifth cap) least)) none .result)
+  -- Form 1040, tax
+  let taxable ← step (formLine "taxableAmount" "Taxable income" "Form 1040, line 15" "Adjusted gross income less the standard deduction and the business income deduction, not below zero." (.amount (.max 0 (agi - (std + deduction)))) none .result)
+  let tax ← step (formLine "taxLine" "Income tax" "Form 1040, line 16" "From the 2026 Tax Table below $100,000, from the Tax Computation Worksheet above." (.tax tTaxLine [taxable, zero]))
+  step_ (hidden "minimumTax" .year (.tax tMinimumTax [taxable + std, tax, zero, zero]) [] (some ⟨0, 0⟩))
+  let more ← step (formLine "additionalMedicare" "Additional Medicare Tax" "Form 8959, line 18; Schedule 2, line 11" "0.9% of net earnings above $200,000." (.tax tAddMedLine [net]))
+  let others ← step (formLine "otherTaxesLine" "Self-employment and additional Medicare tax" "Schedule 2, line 21; Form 1040, line 23" "The two taxes added." (.amount (se + more)))
+  let total ← step { formLine "totalTax" "Total tax" "Form 1040, line 24a" "Income tax and the other taxes added." (.amount (tax + others)) none .result with field := "TotalTax" }
+  let payments ← step (formLine "paymentsLine" "Estimated tax payments" "Form 1040, line 26" "Your total, rounded to whole dollars." (.tax tWhole [paid]))
+  step_ { formLine "overpaid" "Overpaid" "Form 1040, line 34" "Payments less total tax, if that is more than zero." (.amount (.max 0 (payments - total))) none .result with field := "Overpaid" }
+  step_ { formLine "balanceDue" "Amount you owe" "Form 1040, line 37" "Total tax less payments, if that is more than zero." (.amount (.max 0 (total - payments))) none .result with field := "BalanceDue" }
+  assume_ "expensesDeductible" "The receipts are all of the business's income for 2026, less refunds to customers. The expenses are deductible in 2026 and within the limits for meals, vehicles, a home office and equipment."
+  assume_ "ownBusiness" "Your customers treat you as an independent business, and rightly so: you are not their employee."
+  assume_ "ownPayments" "The payments are your own estimated tax for 2026, with any overpayment from 2025 that was applied to it."
+  assume_ "noPenalty" "The penalty for paying too little estimated tax during the year (Form 1040, line 38) is not worked out."
+  assume_ "federalOnly" "State and local taxes are not included."
+  assume_ "roundedLines" "Every line is rounded to whole dollars, as the instructions for Form 1040 allow. A return with cents can differ by a few dollars."
+
+def Plans : List Plan := [paycheckPlan, salePlan, closingPlan, propertyPlan, payrollPlan, yearPlan, freelancerPlan]
 
 end TaxKernel.Business

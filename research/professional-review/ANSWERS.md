@@ -70,9 +70,9 @@
 
 | Case a | Case b | Case c |
 |---:|---:|---:|
-| $0.00 | $0.00 | $8,350.00 |
+| $0.00 | $0.00 | $9,450.00 |
 
-- Proved: ACA payments: the first 30 employees are free, and partial coverage never costs more than none.
+- Proved: ACA payments: the first 30 employees are free, each year has its own amount, and partial coverage never costs more than none.
 
 ## 9. One employee's FUTA wages for the year (`YearFutaWages`)
 
@@ -100,8 +100,8 @@
 |---:|---:|---:|
 | $18.13 | $1,270.99 | $34,800.00 |
 
-- Proved: Medicare: the employer pays exactly what the employee pays (before Additional Medicare Tax).
-- Proved: A self-employed person pays both halves of FICA.
+- Proved: Medicare: on one paycheck the employer's share is computed as the same amount as the employee's, before Additional Medicare Tax. Limits: sums over a quarter can differ by cents, which line 7 of Form 941 (fractions of cents) takes up.
+- Proved: A self-employed person pays both halves of FICA. Limits: below $400 a self-employed person owes nothing, while an employee and an employer do.
 - Proved: Personal penalty for unpaid payroll tax: everything withheld, nothing of the employer's own share. Limits: who was responsible and willful is a question of fact and an input. Several people can each be liable for the full amount, but the IRS collects it once.
 
 ## 12. Inland waterways fuel tax (`InlandWaterwayFuelTax`)
@@ -122,7 +122,7 @@
 
 - Proved: Eight more percentage taxes: rate times amount, to the nearest cent. Limits: whether the tax applies at all (reasonable cause, a treaty or reciprocal exemption, a qualified order, a country with a procurement agreement) is for the caller.
 - Proved: What each percentage in this file comes to on $1,000.
-- Proved: Every flat-rate tax is its rate times the amount, to the nearest cent. Limits: says nothing about what belongs in the amount.
+- Proved: Arithmetic of flat-rate taxes: the stored rate times the amount, to the nearest cent. Limits: it does not say that the stored rate is the legal one. A member that stores 10% where the law says 20% satisfies it too. Each member needs a statement with its own rate as a number; most are in `FlatRates.lean`.
 
 ## 14. Lake Belt mitigation fee (`MiamiDadeLakeBeltFee`)
 

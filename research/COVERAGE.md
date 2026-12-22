@@ -18,8 +18,8 @@ One line per research record. A record is a tax, a fee, a penalty or a piece of 
 | Medicare tax, employer share (HI) | 26 U.S.C. § 3111(b) | `MedicareEmployee`, `MedicareEmployer`, `EmployerPayrollTaxes`, `QuarterWages`, `MedicareEmployerQuarter`, `MedicareEmployerYear` and 1 more |
 | Medicare tax, employee share (withheld) | 26 U.S.C. § 3101(b)(1) | `MedicareEmployee`, `MedicareEmployer`, `PaycheckTaxesWithheld`, `NetPay`, `YearMedicareWithheld` |
 | Additional Medicare Tax, employer withholding | 26 U.S.C. § 3101(b)(2) | `AdditionalMedicareWithheld`, `PaycheckTaxesWithheld`, `NetPay`, `YearAdditionalMedicareWithheld` |
-| Additional Medicare Tax, liability | 26 U.S.C. § 3101(b)(2) | `AdditionalMedicareLiability` |
-| Self-employment tax (SECA) | 26 U.S.C. § 1401(a) | `SelfEmploymentNetEarnings`, `SelfEmploymentSocialSecurity`, `SelfEmploymentMedicare`, `SelfEmploymentTax`, `OwnerTaxableIncome`, `QualifiedBusinessIncome` |
+| Additional Medicare Tax, liability | 26 U.S.C. § 3101(b)(2) | `AdditionalMedicareLiability`, `Form8959SelfEmployment` |
+| Self-employment tax (SECA) | 26 U.S.C. § 1401(a) | `SelfEmploymentNetEarnings`, `SelfEmploymentSocialSecurity`, `SelfEmploymentMedicare`, `SelfEmploymentTax`, `OwnerTaxableIncome`, `QualifiedBusinessIncome` and 4 more |
 | Federal unemployment tax (FUTA) | 26 U.S.C. § 3301 | `FutaTax`, `EmployerPayrollTaxes`, `FutaCreditAdjustment`, `FutaTaxForYear`, `YearFutaWages`, `FutaTaxYear` |
 | FUTA credit reduction (states with unpaid federal loans) | 26 U.S.C. § 3302(c)(2)(A)(i) | `FutaTax`, `FutaTaxYear` |
 | Federal income tax withholding: percentage method for automated payroll (Worksheet 1A) | IRS Pub. 15-T (2026), page 12, annual percentage method table, text line 762 | `FederalIncomeTaxWithheld`, `FederalIncomeTaxWithheldWholeDollars`, `FederalIncomeTaxWithheldOldForm`, `PaycheckTaxesWithheld`, `NetPay`, `YearIncomeTaxWithheld` |
@@ -35,10 +35,10 @@ One line per research record. A record is a tax, a fee, a penalty or a piece of 
 | Farm employer payroll taxes | 26 U.S.C. § 3121(a)(8)(B) | `FarmWagesTaxable` |
 | Railroad Retirement Tax Act taxes | 26 U.S.C. § 3221(a) | `RailroadTier1Employee`, `RailroadTier1Employer`, `RailroadTier2` |
 | Corporate income tax | 26 U.S.C. § 11(b) | `FederalCorporateIncomeTax`, `FederalCorporateTaxAfterFlorida`, `CorporateIncomeTaxesCombined` |
-| Individual income tax on business income (sole proprietors, partners, S corporation owners) | Form 1040-ES (2026), 2026 Tax Rate Schedules, text line 581 | `IndividualIncomeTax`, `StandardDeduction`, `OwnerTaxableIncome`, `IndividualIncomeTaxWithGains` |
+| Individual income tax on business income (sole proprietors, partners, S corporation owners) | Form 1040-ES (2026), 2026 Tax Rate Schedules, text line 581 | `IndividualIncomeTax`, `StandardDeduction`, `OwnerTaxableIncome`, `IndividualIncomeTaxWithGains`, `WholeDollars`, `EarnedIncomeCreditPossible` and 1 more |
 | Individual net capital gain rates (0/15/20/25/28%) | Rev. Proc. 2025-32 (2026 amounts) section 4.03 | `IndividualIncomeTaxWithGains` |
 | Alternative minimum tax for individuals | Rev. Proc. 2025-32 (2026 amounts) section 4.10 | `IndividualAlternativeMinimumTax` |
-| Qualified business income deduction (section 199A) | 26 U.S.C. § 199A(a)(2) | `QbiDeductionBelowThreshold`, `QbiThreshold`, `QualifiedBusinessIncome`, `QbiDeduction` |
+| Qualified business income deduction (section 199A) | 26 U.S.C. § 199A(a)(2) | `QbiThreshold`, `QualifiedBusinessIncome`, `QbiDeduction`, `Form8995TwentyPercent`, `Form8995Minimum`, `Form8995Allowed` |
 | Net investment income tax (NIIT) | 26 U.S.C. § 1411(a)(1) | `NetInvestmentIncomeTax` |
 | S corporation built-in gains tax | 26 U.S.C. § 1374(b)(1) | `BuiltInGainTaxed`, `BuiltInGainCarriedForward`, `BuiltInGainsTax` |
 | S corporation tax on excess net passive income | 26 U.S.C. § 1375(a) | `ExcessNetPassiveIncome`, `ExcessPassiveIncomeTax` |

@@ -17,7 +17,7 @@ func ComputeSale(in SaleInput) (Sale, error) {
 		return Sale{}, err
 	}
 	a, err := kernel.SalePlan{Kind: kind, Price: int64(in.Price), Place: place, Exempt: flag(in.Exempt), InHotel: flag(in.InHotel), ServesAlcohol: flag(in.ServesAlcohol),
-		RevenueLastYear: int64(in.RevenueLastYear)}.Run()
+		RevenueLastYear: int64(in.RevenueLastYear), FoodPeriod: in.FoodPeriod}.Run()
 	if err != nil {
 		return Sale{}, readable(err)
 	}

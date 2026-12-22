@@ -19,9 +19,14 @@ func TestParseMoney(t *testing.T) {
 			t.Errorf("parseMoney(%q) = %d, %v; want %d", text, got, err, want)
 		}
 	}
-	for _, text := range []string{"", "$", ".", "-5", "1,00", "1,0000", ",100", "1.234", "1e3", "abc", "1 000", "٣", "92233720368547758079"} {
+	for _, text := range []string{"", "$", ".", "-5", "1,00", "1,0000", ",100", "1.234", "1e3", "abc", "1 000", "٣", "92233720368547758079", "-", "--5", "\u2212500", "$-5", "1.2.3", "$1,000.505", "NaN", "0x10"} {
 		if got, err := parseMoney(text); err == nil {
 			t.Errorf("parseMoney(%q) = %d, want an error", text, got)
+		}
+	}
+	for text, want := range map[string]error{"": errAmount, "-500": errNegative, "-$5": errNegative, "-abc": errAmount, "1.234": errCents, "99999999999999999999": errLarge, "$1,00": errAmount} {
+		if _, err := parseMoney(text); err != want {
+			t.Errorf("parseMoney(%q) says %v, want %v", text, err, want)
 		}
 	}
 	for _, m := range []engine.Money{0, 5, 2000_00, 8029_01, math.MaxInt64 / 100} {
@@ -61,20 +66,20 @@ func TestInputLabels(t *testing.T) {
 }
 
 // at renders the page after the given number of finished months.
-func at(t *testing.T, months int, act func(*engine.Company) error) string {
+func at(t *testing.T, months int, moves ...engine.Move) string {
 	t.Helper()
 	w := httptest.NewRecorder()
 	build(func(ctx context.Context) *game {
 		g := newGame(ctx)
-		steps := []func(*engine.Company) error{act}
 		for range months {
-			steps = append(steps, (*engine.Company).RunPayroll, (*engine.Company).FinishMonth)
+			moves = append(moves, engine.Move{Kind: engine.MovePayroll}, engine.Move{Kind: engine.MoveFinish})
 		}
-		for _, s := range steps {
-			if err := s(g.company); err != nil {
+		for _, m := range moves {
+			if err := g.play.Do(m); err != nil {
 				t.Fatal(err)
 			}
 		}
+		g.show(g.play)
 		g.newMonth()
 		return g
 	}).Handler().ServeHTTP(w, httptest.NewRequest("GET", "/", nil))
@@ -85,16 +90,9 @@ func at(t *testing.T, months int, act func(*engine.Company) error) string {
 }
 
 func TestEveryMonth(t *testing.T) {
-	nothing := func(*engine.Company) error { return nil }
-	all := func(c *engine.Company) error {
-		if err := c.TakeJob(2000_00); err != nil {
-			return err
-		}
-		return c.Hire(1)
-	}
-	for name, act := range map[string]func(*engine.Company) error{"nothing": nothing, "hire and job": all} {
+	for name, moves := range map[string][]engine.Move{"nothing": nil, "hire and job": {{Kind: engine.MoveJob, Wanted: 2000_00}, {Kind: engine.MoveHire, Month: 1}}} {
 		for months, heading := range []string{"Your decisions in October", "Your decisions in November", "Your decisions in December", "The year is closed"} {
-			page := at(t, months, act)
+			page := at(t, months, moves...)
 			for _, want := range []string{heading, "Invented company. Research project, not tax advice.", "Tested, not proved", "Whose money is in the bank?"} {
 				if !strings.Contains(page, want) {
 					t.Errorf("%s, month %d: %q is missing", name, months, want)

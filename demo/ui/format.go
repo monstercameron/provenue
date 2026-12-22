@@ -12,11 +12,25 @@ import (
 	"github.com/monstercameron/provenue/tax"
 )
 
-var errAmount = errors.New("Type an amount in dollars, for example 2000 or 1,250.50.")
+// The sentences under the price question. Each says what is wrong with the text, because "type an amount" does not help someone who did.
+var (
+	errAmount   = errors.New("Type an amount in dollars, for example 2000 or 1,250.50.")
+	errNegative = errors.New("The amount cannot be below zero.")
+	errCents    = errors.New("Use at most two digits after the point.")
+	errLarge    = errors.New("Choose an amount between $0 and " + engine.Money(engine.MaxWanted).String() + ".")
+)
 
 // parseMoney reads dollars and cents from the digits alone, so that no amount passes through floating point.
 func parseMoney(text string) (engine.Money, error) {
 	s := strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(text), "$"))
+	for _, minus := range []string{"-", "\u2212"} {
+		if rest, ok := strings.CutPrefix(s, minus); ok {
+			if _, err := parseMoney(rest); err == nil || err == errCents || err == errLarge {
+				return 0, errNegative
+			}
+			return 0, errAmount
+		}
+	}
 	whole, frac, _ := strings.Cut(s, ".")
 	if strings.Contains(whole, ",") {
 		groups := strings.Split(whole, ",")
@@ -27,13 +41,17 @@ func parseMoney(text string) (engine.Money, error) {
 		}
 		whole = strings.Join(groups, "")
 	}
-	if whole+frac == "" || len(frac) > 2 {
+	digits := whole + frac
+	if digits == "" || strings.Trim(digits, "0123456789") != "" {
 		return 0, errAmount
 	}
+	if len(frac) > 2 {
+		return 0, errCents
+	}
 	var n int64
-	for _, r := range whole + frac + strings.Repeat("0", 2-len(frac)) {
-		if r < '0' || r > '9' || n > (math.MaxInt64-9)/10 {
-			return 0, errAmount
+	for _, r := range digits + strings.Repeat("0", 2-len(frac)) {
+		if n > (math.MaxInt64-9)/10 {
+			return 0, errLarge
 		}
 		n = n*10 + int64(r-'0')
 	}

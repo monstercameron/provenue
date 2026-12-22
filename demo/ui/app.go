@@ -45,7 +45,10 @@ func page(ctx context.Context, g *game) h.Node {
 	return mode.Root(shell,
 		head.Title("Run a small company | Provenue"),
 		head.Meta("description", "A demo: software that makes business decisions for an invented company and asks proved tax rules before each one."),
-		h.OnMount(func(context.Context, *h.ElRef) { g.ready.Set(true) }),
+		h.OnMount(func(context.Context, *h.ElRef) {
+			g.restore()
+			g.ready.Set(true)
+		}),
 		h.Header(
 			h.Div(topBar, h.P(brand, h.T("Provenue demo")), h.Div(row, h.A(textLink, h.Href(repository), h.T("Source")), mode.Node(ctx))),
 			h.P(notice, h.T("Invented company. Research project, not tax advice."))),
@@ -64,6 +67,11 @@ func intro(g *game) string {
 	return f.Name + " in " + f.City + ", Florida, " + f.Business + ". You decide whom to hire, what to charge and when to pay. Before each decision the software asks tax rules that carry mathematical proofs, and then it recommends, warns or refuses."
 }
 
+// years says which year's law stands behind the amounts.
+const years = "The taxes are those of 2026 for the United States, Florida and Miami-Dade County, with two exceptions. The possible payment for health coverage uses the amount set for 2027, because it would be owed for 2027. " +
+	"Until the property tax bill for 2026 arrives in November, the money put aside for it follows the bill of 2025, with the rates of 2025; the first two payments of the instalment plan are also based on that bill. " +
+	"For what would happen in 2027, such as a late return or a late property tax payment, the page uses the law as it stood in 2026."
+
 // about says what is proved and what is not.
 func about() h.Node {
 	part := func(title string, text ...string) h.Node {
@@ -80,7 +88,8 @@ func about() h.Node {
 				"Whether the words of the law were read correctly cannot be proved. That is why each answer shows them."),
 			part("Tested, not proved", "Everything that decides: which rule to ask, with which numbers, what to recommend, the ledger, the reserve, all totals and yearly multiples, and which choices are still open. This is ordinary Go code with tests. A wrong question to a proved rule still gives a wrong answer.",
 				"The due dates come from the project's research records. They are not proved either."),
-			part("Invented", "The company, its staff, customers, prices and past. The rules are those of 2026 for the United States, Florida and Miami-Dade County. No tax professional has reviewed this work.")),
-		h.P(small, h.T("Everything runs in your browser. Nothing you do here is sent anywhere. "),
+			part("Invented", "The company, its staff, customers, prices and past. No tax professional has reviewed this work.")),
+		h.Section(stackTight, h.H3(h3Style, h.T("Which year the amounts are from")), h.P(para, h.T(years))),
+		h.P(small, h.T("Everything runs in your browser. Your decisions are saved there if it allows that, and nothing you do here is sent anywhere. "),
 			h.A(textLink, h.Href(repository+"/tree/main/demo"), h.T("How this demo is built")), h.T(".")))
 }

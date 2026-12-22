@@ -44,6 +44,8 @@ def employerTaxes : Rule :=
 def floridaDeductionInputs : List Input :=
   [bizYesNo "deductedLater" "Is the Florida tax of this year deducted only in a later year, for example because it is paid then and the corporation uses the cash method?",
    amt "otherYearsTax" "Florida corporate income tax of other years that is deducted this year"]
+/-- Florida's tax of this year, from the first five answers. -/
+def floridaYear : Expr := Florida.corporateTax.app [v 0, v 1, v 2, v 3, v 4]
 
 /-- Florida first, then federal: Florida's tax is deductible for the federal tax and added back for its own. -/
 def corporateFederal : Rule :=
@@ -51,14 +53,14 @@ def corporateFederal : Rule :=
     records := ["fed-corporate-income-tax", "fl-corporate-income-tax"], cite := "IRC 11(b), 164(a)(3); s. 220.13(1)(a)1., Fla. Stat. (2026)"
     doc := "the 21% federal corporate income tax on income left after the deduction for Florida corporate income tax: the tax of this year unless it is deducted later, and tax of other years that is deducted now."
     inputs := Florida.corporateTax.inputs ++ floridaDeductionInputs
-    body := corporate.app [v 0 - .ifEq (v 2) 1 0 (Florida.corporateTax.app [v 0, v 1]) - v 3] }
+    body := .letE "floridaTax" (.ifEq (v 5) 1 0 floridaYear) (corporate.app [v 0 - v 7 - v 6]) }
 
 def corporateBoth : Rule :=
   { fn := "CorporateIncomeTaxesCombined", title := "Federal and Florida corporate income taxes together", jur := "combined", cat := "income"
     records := corporateFederal.records, cite := corporateFederal.cite
     doc := "Florida corporate income tax plus the federal tax on what remains after it."
     inputs := corporateFederal.inputs
-    body := Florida.corporateTax.app [v 0, v 1] + corporateFederal.app [v 0, v 1, v 2, v 3] }
+    body := floridaYear + corporateFederal.app [v 0, v 1, v 2, v 3, v 4, v 5, v 6] }
 
 /-- Computed on the exact net earnings and rounded once. The profit limit of $100 million keeps the exact product inside 64 bits. -/
 def seTax : Rule :=
@@ -171,33 +173,35 @@ theorem withheld_plain (w p st bx o d c x y : Int) (h : 0 ≤ w) : withheld.run 
     federalWithholding.run [w, p, st, bx, o, d, c, x, 0] + ssEmployee.run [w, y] + medicareEmployee.run [w] + additionalMedicare.run [w, y] := by
   show federalWithholding.run [max 0 (w - 0), p, st, bx, o, d, c, x, 0] + _ + _ + _ = _
   rw [show max 0 (w - 0) = w by omega]; rfl
+
 /-- **Corporate year: Florida's tax is computed on income before itself, and the federal tax on income after the Florida tax that is deducted this year.**
 Law: IRC 164(a)(3) allows a deduction for state income taxes "for the taxable year within which paid or accrued"; s. 220.13(1)(a)1. adds back to Florida's base "the amount of any tax upon or measured by income ... paid or accrued as a liability to
 the District of Columbia or any state of the United States which is deductible from gross income" for federal purposes.
-Says: federal tax is the nearest cent to 21% of income less the deduction. The deduction is this year's Florida tax, which depends only on income and the apportionment fraction, or nothing if that tax is deducted in a later year, plus tax of
+Says: federal tax is the nearest cent to 21% of income less the deduction. The deduction is this year's Florida tax, which depends only on the five answers of the Florida rule, or nothing if that tax is deducted in a later year, plus tax of
 other years that is deducted now. There is no circular computation.
 Why: the two bases refer to each other, and spreadsheets often solve this by iteration or ignore the deduction. The add-back removes the circle. -/
-theorem corporate_order (i a l o : Int) :
-    Nearest (corporateFederal.run [i, a, l, o]) (max 0 (i - (if l = 1 then 0 else Florida.corporateTax.run [i, a]) - o) * 21000) 100000 ∧
-    corporateBoth.run [i, a, l, o] = Florida.corporateTax.run [i, a] + corporateFederal.run [i, a, l, o] :=
-  ⟨(corporate_correct (i - (if l = 1 then 0 else Florida.corporateTax.run [i, a]) - o)).1, rfl⟩
+theorem corporate_order (i a g d m l o : Int) :
+    Nearest (corporateFederal.run [i, a, g, d, m, l, o]) (max 0 (i - (if l = 1 then 0 else Florida.corporateTax.run [i, a, g, d, m]) - o) * 21000) 100000 ∧
+    corporateBoth.run [i, a, g, d, m, l, o] = Florida.corporateTax.run [i, a, g, d, m] + corporateFederal.run [i, a, g, d, m, l, o] :=
+  ⟨(corporate_correct (i - (if l = 1 then 0 else Florida.corporateTax.run [i, a, g, d, m]) - o)).1, rfl⟩
 
 /-- **A Florida tax that is deducted next year does not lower this year's federal tax.**
 Law: IRC 164(a), 461; 26 CFR 1.461-4(g)(6).
 Says: on $100,000 of income, all in Florida, the federal tax is $20,422.50 if the Florida tax of $2,750.00 is deducted this year and $21,000.00 if it is deducted later; both taxes together are $23,172.50 or $23,750.00.
 Why: these rules once deducted the tax of the year in every case. -/
-theorem corporate_deducted_later : corporateFederal.run [10000000, 1000000, 0, 0] = 2042250 ∧ corporateFederal.run [10000000, 1000000, 1, 0] = 2100000 ∧
-    corporateBoth.run [10000000, 1000000, 0, 0] = 2317250 ∧ corporateBoth.run [10000000, 1000000, 1, 0] = 2375000 ∧ corporateFederal.run [10000000, 1000000, 1, 275000] = 2042250 := by decide +kernel
+theorem corporate_deducted_later : corporateFederal.run [10000000, 1000000, 0, 0, 0, 0, 0] = 2042250 ∧ corporateFederal.run [10000000, 1000000, 0, 0, 0, 1, 0] = 2100000 ∧
+    corporateBoth.run [10000000, 1000000, 0, 0, 0, 0, 0] = 2317250 ∧ corporateBoth.run [10000000, 1000000, 0, 0, 0, 1, 0] = 2375000 ∧
+    corporateFederal.run [10000000, 1000000, 0, 0, 0, 1, 275000] = 2042250 := by decide +kernel
 
 /-- **For a Florida-only corporation, earning more always leaves at least as much after tax.**
 Law: IRC 11(b); ss. 220.11, 220.14.
-Says: for incomes x ≤ y, with the Florida tax deducted in the same year, income after both taxes at y is at least that at x, to the cent. The combined tax never exceeds 25.345% of income (21% + 5.5% x 79%) plus one cent.
+Says: for a full year with the whole $50,000 exemption and incomes x ≤ y, with the Florida tax deducted in the same year, income after both taxes at y is at least that at x, to the cent. The combined tax never exceeds 25.345% of income (21% + 5.5% x 79%) plus one cent.
 Why: rules out a cliff, including at the $50,000 exemption, and gives the true combined top rate; adding 21 and 5.5 to 26.5 overstates it. -/
 theorem corporate_no_cliff (x y : Int) (hx : 0 ≤ x) (h : x ≤ y) :
-    x - corporateBoth.run [x, 1000000, 0, 0] ≤ y - corporateBoth.run [y, 1000000, 0, 0] ∧
-    100000 * corporateBoth.run [x, 1000000, 0, 0] ≤ 25345 * x + 100000 := by
-  have e : ∀ z, corporateBoth.run [z, 1000000, 0, 0] = Florida.corporateTax.run [z, 1000000] +
-      (max 0 (z - Florida.corporateTax.run [z, 1000000] - 0) * 21000 + 100000 / 2) / 100000 := fun _ => rfl
+    x - corporateBoth.run [x, 1000000, 0, 0, 0, 0, 0] ≤ y - corporateBoth.run [y, 1000000, 0, 0, 0, 0, 0] ∧
+    100000 * corporateBoth.run [x, 1000000, 0, 0, 0, 0, 0] ≤ 25345 * x + 100000 := by
+  have e : ∀ z, corporateBoth.run [z, 1000000, 0, 0, 0, 0, 0] = Florida.corporateTax.run [z, 1000000, 0, 0, 0] +
+      (max 0 (z - Florida.corporateTax.run [z, 1000000, 0, 0, 0] - 0) * 21000 + 100000 / 2) / 100000 := fun _ => rfl
   rw [e, e, Florida.corporateTax_eval, Florida.corporateTax_eval]; omega
 
 theorem seTax_eval (p w : Int) : seTax.run [p, w] = if 40000 * 200000 ≤ p * 184700 then

@@ -20,12 +20,12 @@ var (
 // Check reads every page of a site, given as published names and contents, and reports each link that leads nowhere: a missing file, a missing place on a page,
 // an address outside base, or a file loaded from another server. It also reports ids that occur twice on a page. The pages under skip are not read, but links to
 // them are checked.
-func Check(files map[string][]byte, base, skip string) []error {
+func Check(files map[string][]byte, base string, skip ...string) []error {
 	ids := map[string]map[string]bool{}
 	var bad []error
 	pages := map[string]string{}
 	for _, name := range slices.Sorted(maps.Keys(files)) {
-		if !strings.HasSuffix(name, ".html") || skip != "" && strings.HasPrefix(name, skip) {
+		if !strings.HasSuffix(name, ".html") || slices.ContainsFunc(skip, func(p string) bool { return p != "" && strings.HasPrefix(name, p) }) {
 			continue
 		}
 		text := code.ReplaceAllString(string(files[name]), "")

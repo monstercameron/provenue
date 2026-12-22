@@ -14,18 +14,21 @@ def rtWageBase : Param := ⟨"flReemploymentWageBase", 700000, "cents", "$7,000"
 def rtInitialRate : Param := ⟨"flReemploymentInitialRate", 2700, "rate", "2.7 percent", "s. 443.131(2)(a), Fla. Stat. (2026)", ch443,
   "shall pay contributions at the initial rate of 2.7 percent"⟩
 
+def taxableWages : String := "Wages in this paycheck, without payments that the law leaves out, such as workers' compensation and some insurance, sickness and death benefits"
+def earlierWages : String := "Such wages already paid to this employee this year by this employer, or by the previous owner of a business that it took over"
+
 def reemployment : Rule :=
   { fn := "FloridaReemploymentTax", title := "Florida reemployment tax", jur := "florida", cat := "payroll"
     records := ["fl-reemployment-tax"], cite := "ss. 443.1217(2), 443.131(1)-(3), Fla. Stat. (2026)"
     doc := "the employer's Florida reemployment (unemployment) tax on one paycheck: the employer's assigned rate on the first $7,000 paid to each employee in the year."
-    inputs := [amt "wages" "Gross wages in this paycheck" 10000000000, amt "ytdWages" "Wages already paid to this employee this year by this employer",
+    inputs := [amt "wages" taxableWages 10000000000, amt "ytdWages" earlierWages,
       ⟨"rate", "rate", 100, 6400, "Assigned tax rate per 100,000: 2700 (2.7%) for a new employer, otherwise from the yearly rate notice (0.1% to 5.4%, or 6.4% with a short-time compensation plan)"⟩]
     body := .letE "covered" (.min (v 0) (.max 0 (rtWageBase - v 1))) (atRate (v 3) (v 2)) }
 def reemploymentNew : Rule :=
   { reemployment with
     fn := "FloridaReemploymentTaxNewEmployer", title := "Florida reemployment tax, new employer"
     doc := "Florida reemployment tax on one paycheck at the 2.7% initial rate that applies until an employer has enough history for an experience rate."
-    inputs := [amt "wages" "Gross wages in this paycheck" 10000000000, amt "ytdWages" "Wages already paid to this employee this year by this employer"]
+    inputs := [amt "wages" taxableWages 10000000000, amt "ytdWages" earlierWages]
     body := reemployment.app [v 0, v 1, rtInitialRate] }
 
 /-- **Reemployment tax: the assigned rate on the first $7,000 per employee.**

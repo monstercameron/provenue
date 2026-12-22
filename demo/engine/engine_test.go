@@ -149,7 +149,7 @@ func TestBooks(t *testing.T) {
 			t.Errorf("%v: %s went into the reserve and %s was paid", p, in, paid)
 		}
 		// The income taxes of the finished books are the kernel's taxes on the year's profit.
-		taxes, err := kernel.CorporateIncomeTaxesCombined(int64(c.Profit()), 1_000_000)
+		taxes, err := kernel.CorporateIncomeTaxesCombined(int64(c.Profit()), 1_000_000, 0, 0, 0, 0, 0)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -265,7 +265,7 @@ func TestHireForecast(t *testing.T) {
 		for _, n := range c.FullTime {
 			months += n
 		}
-		large, err := kernel.AcaIsLargeEmployer(months, 0)
+		large, err := kernel.AcaIsLargeEmployer(months, 0, 0)
 		must(t, err)
 		if months != o.FullTimeMonths || (large == 1) != o.Large {
 			t.Errorf("%s: promised %d months and large=%t, happened %d and %d", o.Label, o.FullTimeMonths, o.Large, months, large)
@@ -310,13 +310,13 @@ func TestJobPrice(t *testing.T) {
 		left := func(q Quote, piece Money) Money {
 			x := base.Profit() + piece*Money(q.Job.Pieces) - q.Cost
 			after := func(p Money) Money {
-				v, err := kernel.CorporateIncomeTaxesCombined(int64(p), 1_000_000)
+				v, err := kernel.CorporateIncomeTaxesCombined(int64(p), 1_000_000, 0, 0, 0, 0, 0)
 				must(t, err)
 				return p - Money(v)
 			}
 			return after(x) - after(base.Profit())
 		}
-		for _, wanted := range []Money{0, 1, 99, 1_000_00, 2_000_00, 33_333_33, maxWanted} {
+		for _, wanted := range []Money{0, 1, 99, 1_000_00, 2_000_00, 33_333_33, MaxWanted} {
 			q, err := c.ConsiderJob(wanted)
 			must(t, err)
 			if q.Left != left(q, q.Piece) || q.Left < wanted {
@@ -334,7 +334,7 @@ func TestJobPrice(t *testing.T) {
 				t.Errorf("month %d, wanted %s: the parts do not add up", month, wanted)
 			}
 		}
-		for _, wanted := range []Money{-1, maxWanted + 1} {
+		for _, wanted := range []Money{-1, MaxWanted + 1} {
 			if _, err := c.ConsiderJob(wanted); err == nil {
 				t.Errorf("an amount of %s was accepted", wanted)
 			}

@@ -356,7 +356,7 @@ func (c *Company) ordersTax(month int, sales Money) Ask {
 func (c *Company) propertyEstimate() []Ask {
 	v := int64(c.Facts.BuildingLastYear)
 	bill := c.desk.ask("Last year's bill, because this year's comes in November", "bill_near_exact", "PropertyTaxBill2025", v, v, c.Facts.Area)
-	return []Ask{bill, c.desk.ask("The same bill, paid in November. One tenth is put aside each month until October", "discounted_correct", "FloridaPropertyTaxPayment", bill.Value, noticeDay, propertyDay(1))}
+	return []Ask{bill, c.desk.ask("The same bill, paid in November. One tenth is put aside each month until October", "discounted_correct", "FloridaPropertyTaxPayment", bill.Value, noticeDay, propertyDay(1), 0)}
 }
 
 func (c *Company) propertyDue() Due {
@@ -369,6 +369,12 @@ func (c *Company) propertyDue() Due {
 // wholeYear is the apportionment fraction of a corporation that does business only in Florida, as the rules' descriptions define it.
 const wholeYear = 1_000_000
 
+// The example belongs to no group and has a full tax year.
+const noGroup, fullYear = 0, 0
+
+// The Florida tax of a year is deducted from the federal income of the same year.
+const sameYear = 0
+
 // incomeTax is one of the two income taxes: the tax on the year so far, the size of one estimated payment, and the two debts that are left.
 type incomeTax struct {
 	year, instalment Money
@@ -380,10 +386,10 @@ func (c *Company) incomeTaxes(profit Money) [2]incomeTax {
 	d, last := &c.desk, int64(c.Facts.IncomeLastYear)
 	december := iso(start(2))
 	year := "This year's profit up to the last finished month"
-	fed := d.ask(year, "corporate_order", "FederalCorporateTaxAfterFlorida", int64(profit), wholeYear)
-	fl := d.ask(year, "corporateTax_correct", "FloridaCorporateIncomeTax", int64(profit), wholeYear)
-	fedLast := d.ask("Last year's income", "corporate_order", "FederalCorporateTaxAfterFlorida", last, wholeYear)
-	flLast := d.ask("Last year's income", "corporateTax_correct", "FloridaCorporateIncomeTax", last, wholeYear)
+	fed := d.ask(year, "corporate_order", "FederalCorporateTaxAfterFlorida", int64(profit), wholeYear, noGroup, fullYear, 0, sameYear, 0)
+	fl := d.ask(year, "corporateTax_correct", "FloridaCorporateIncomeTax", int64(profit), wholeYear, noGroup, fullYear, 0)
+	fedLast := d.ask("Last year's income", "corporate_order", "FederalCorporateTaxAfterFlorida", last, wholeYear, noGroup, fullYear, 0, sameYear, 0)
+	flLast := d.ask("Last year's income", "corporateTax_correct", "FloridaCorporateIncomeTax", last, wholeYear, noGroup, fullYear, 0)
 	fourth := "The fourth estimated payment"
 	fedPart := d.ask(fourth, "corpInstallment_sum", "CorporateEstimatedInstallment", max(fed.Value, fedLast.Value), fedLast.Value, 1, max(int64(profit), last), 4)
 	flPart := d.ask(fourth, "installment_sum", "FloridaCorporateInstallment", flLast.Value, 4, 0) // 0: a profit was expected from the start of the year

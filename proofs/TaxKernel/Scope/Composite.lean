@@ -23,9 +23,7 @@ private def corporateYear : List Condition :=
      "economic performance occurs as the tax is paid to the governmental authority that imposed the tax"⟩,
    flIncome "Income is federal taxable income before any deduction for state income tax, and Florida asks for no other adjustment, such as for depreciation" "s. 220.13(1)"
      "any tax upon or measured by income, excluding taxes based on gross receipts or revenues",
-   flIncome "All income is business income shared among states by the one fraction entered; no nonbusiness income belongs to one state alone" "ss. 220.12, 220.16" "plus nonbusiness income allocated to this state pursuant to s. 220.16, less the exemption",
    flIncome "The corporation does business or has income in Florida" "s. 220.11(1)" "privilege of conducting business, earning or receiving income in this state",
-   flIncome "The tax year has twelve months, and no related company uses part of the $50,000 Florida exemption" "s. 220.14(2), (4)" "prorated on the basis of the number of days in such year to 365",
    flIncome "The corporation does not owe the federal alternative minimum tax" "s. 220.11(4)" "shall be the greater of the tax determined under subsection (2)"]
 
 def composite : List (String × List Condition) :=
