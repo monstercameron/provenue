@@ -500,7 +500,7 @@ func (r *run) official() int64 {
 	case starts("p463", "p587", "p541", "p15b", "p542", "p510-bonus", "p334", "p225", "fl-cit"), q == "fica_taxable_sick_pay", q == "grossed_up_wages":
 		return r.no(notATax)
 	case q == "golden_parachute_excise_tax": // paid at once, so its present value is the amount itself; the example names no pay for services
-		return r.call("GoldenParachuteTax", r.usd("payment_usd"), r.usd("payment_usd"), r.usd("base_amount_usd"), 0, 0)
+		return r.call("GoldenParachuteTax", r.usd("payment_usd"), r.usd("payment_usd"), r.usd("base_amount_usd"), 0, 0, 0)
 	case q == "oil_severance_tax":
 		return r.call("FloridaTieredOilTax", r.scaled("barrels", 100), r.usd("value_per_barrel_usd"))
 	case q == "fuel_excise_tax_claim":
