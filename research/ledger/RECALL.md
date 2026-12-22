@@ -35,3 +35,14 @@ Review 011, by a model of the other provider, drew 30 of the 160 gaps and 30 of 
 - Behind 5 of the 30 other entries (17%, 6% to 35%) there is a gap that the ledger does not name. Two of five passages that the reviewer chose were absent.
 
 A ledger finds more than readers who remember exceptions, and it is not complete either.
+
+# Federal: IRC 1402, 3102, 3306, 3402
+
+[Review 013](../reviews/013-federal-ledgers.md), by a model of the other provider, wrote the list of known gaps before it opened the ledgers.
+
+- **Recall: 12 of 19 known open gaps are in the ledgers (63%, exact 95% interval 38% to 84%)**, one in part, six not. All six stand on passages that the author had read and marked as covered. The reviewer coded this against its own list.
+- **Gaps: 25 of 25 drawn are right (86% to 100%).** But 28 of the 63 are one missing question of one rule, `YearFutaWages`.
+- **The fate `input`: in 13 of 40 (33%, 19% to 49%) the owner enters the number from the pay slip or the profit statement and gets a wrong tax**, and nothing on the page warns.
+- Behind 1 of 20 other entries stands a gap that no entry names.
+
+The two authors used the fates differently: `gap` for 42% of the entries in Florida and 11% here, `input` for 5% and 45%. So the counts 160 and 63 cannot be compared. The order now has a test for each fate.

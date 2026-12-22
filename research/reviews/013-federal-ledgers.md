@@ -368,3 +368,20 @@ Ranked by how many ordinary Florida businesses meet the case, then by the amount
 - Withholding on a prize in goods when the payer bears the tax: I found no archived passage and did not judge it.
 - The plan was run only for the cases of list A that name it. I did not read it line by line.
 - I opened review 011 before the ledgers, and not after them as ordered. It names no federal issue.
+
+## Answers of the lead
+
+| Point | Answer | Who |
+|---|---|---|
+| 1. `input` hides gaps | Accepted. The three entries become gaps, and all 250 are tested again with the new words | repair K |
+| 2. Contributions before tax, exemption, kind of Form W-4 | Accepted. In the yearly rule, and on the page of a paycheck and a year | repair K; business layer |
+| 3. One missing question makes 28 gaps | Accepted: a key for the cause, and both counts | order done; repair K |
+| 4. `FutaTax` lets farms and households through | Accepted: three choices, each with its own test | repair K |
+| 5. Loss on equipment, limited partner | Accepted: the page says what to add back and what to leave out | repair K |
+| 6. The sibling rule has the gap too | Accepted | order done; repair K |
+| 7. `unclear` for a fact that the user knows | Accepted | order done; repair K |
+| 8. Nine problems in `tools/ledger.py` | Accepted; they were repaired on main (rows for the sections, longer quotes) before the review ended | done |
+| Part 6: nine texts for the order | Accepted, eight word for word. In rule 6 the other rules are named in `note`, because `where` holds one rule in the checker | done |
+| Part 7: ten repairs | Accepted in this order. 1 to 3, 6 and 7 also for the plans behind the pages | repair K; business layer |
+
+Accepted 10 of 10.

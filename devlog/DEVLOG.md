@@ -1323,3 +1323,12 @@ The reviewer planted 75 errors in a copy of the kernel. The comparison noticed 4
 One difference of $7.69 (tax on amusement machines, another project) had passed under a tolerance of 0.5%. Several reasons for leaving cases out were false; none of the cases that can run disagrees.
 Held up: no official example had inputs fitted to the result; our three judgments against published examples follow from the statutes; the comparison of the freelancer return is much stronger (9 of 10 plants noticed).
 The README led with "26,770 outside results". This was misleading, and it was the lead's sentence. Rewritten today with the numbers of the review. The rest goes to repair J.
+
+### 129 · 2026-12-22 15:48:42 · RESULT · Review 013: every federal gap is real, but the ledger misses a third of what we knew
+
+Reviewer claude-opus-5-6; list of known gaps committed before it opened the ledgers. All 10 points accepted.
+Gaps: 25 of 25 right (86% to 100%). Recall: 12 of 19 (63%, 38% to 84%); the six that are missing were marked as covered by an input or by a condition of another rule.
+`input`: in 13 of 40 the number from the pay slip or profit statement gives a wrong tax and nothing warns. Example: a retired partner's $50,000 of pension gives $7,064.78, the law $0.
+28 of 63 gaps are one missing question of `YearFutaWages`. So counts of gaps measure the length of a list in the statute; causes are the better unit.
+Everyday cases that are open on the pages: contributions before tax ($4,060.16 instead of $3,436.16 a year), an exempt employee, a Form W-4 from before 2020, the owner's child under 18 ($765.18 instead of $0).
+What we learned about the method: two authors with the same order gave the words different meanings. The order now has a test for each fate that a second person can repeat. A ledger is a good list of gaps and no proof that the rest is covered.
