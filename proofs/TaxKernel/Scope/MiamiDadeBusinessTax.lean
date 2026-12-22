@@ -41,7 +41,6 @@ def miamiDadeBusinessTax : List (String × List Condition) :=
     [⟨"The business began operating without a required receipt.", "s. 205.053(2), Fla. Stat.", "florida/statutes/txt/ch205.txt", "without first obtaining a local business tax receipt, if required"⟩,
      ⟨"I am calculating only the initial penalty, excluding enforcement costs for remaining unpaid and without a receipt 150 days after notice.", "s. 205.053(3), Fla. Stat.", "florida/statutes/txt/ch205.txt", "within 150 days after the initial notice of tax due, and who does not obtain the required receipt"⟩]),
    ("LocalBusinessTaxTransferFee",
-    [⟨"I want the statutory maximum transfer fee. The county may charge less.", "s. 205.033(2)–(3), Fla. Stat.", "florida/statutes/txt/ch205.txt", "up to 10 percent of the annual business tax, but not less than $3 nor more than $25"⟩,
-     ⟨"I have the original receipt and evidence of a genuine sale or a written request for a move within the same county.", "s. 205.033(2)–(3), Fla. Stat.", "florida/statutes/txt/ch205.txt", "presentation of the original receipt and evidence of the sale. (3) Upon written request and presentation of the original receipt, any receipt may be transferred from one location to another location in the same county"⟩])]
+    [⟨"I have the original receipt and evidence of a genuine sale or a written request for a move within the same county.", "s. 205.033(2)–(3), Fla. Stat.", "florida/statutes/txt/ch205.txt", "presentation of the original receipt and evidence of the sale. (3) Upon written request and presentation of the original receipt, any receipt may be transferred from one location to another location in the same county"⟩])]
 
 end TaxKernel.Scope

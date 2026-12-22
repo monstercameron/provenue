@@ -708,7 +708,7 @@
   {
     "id": "LocalBusinessTaxTransferFee",
     "what": "Only prose explains that the computed charge is a ceiling.",
-    "done": "condition"
+    "done": "input"
   },
   {
     "id": "LocalBusinessTaxTransferFee",
