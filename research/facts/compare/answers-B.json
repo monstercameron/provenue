@@ -1,0 +1,36 @@
+[
+  {
+    "id": "PropertyLevy",
+    "what": "The levy assumes jurisdiction.",
+    "done": "condition"
+  },
+  {
+    "id": "PropertyTaxCity2026",
+    "what": "The business plans pass a single real property value to both school and nonschool levies.",
+    "done": "none",
+    "why": "The county bill already takes separate school and nonschool values. The business plans pass one value to both. Changing those plans is reserved for the lead."
+  },
+  {
+    "id": "PropertyTaxSchools2026",
+    "what": "The business plans pass a single real property value to both school and nonschool levies.",
+    "done": "none",
+    "why": "The county bill already takes separate school and nonschool values. The business plans pass one value to both. Changing those plans is reserved for the lead."
+  },
+  {
+    "id": "PropertyTaxRegional2026",
+    "what": "The business plans pass a single real property value to both school and nonschool levies.",
+    "done": "none",
+    "why": "The county bill already takes separate school and nonschool values. The business plans pass one value to both. Changing those plans is reserved for the lead."
+  },
+  {
+    "id": "PropertyTaxCounty2026",
+    "what": "The business plans pass a single real property value to both school and nonschool levies.",
+    "done": "none",
+    "why": "The county bill already takes separate school and nonschool values. The business plans pass one value to both. Changing those plans is reserved for the lead."
+  },
+  {
+    "id": "PropertyTaxBill2025",
+    "what": "A county resolution can suppress a small bill.",
+    "done": "condition"
+  }
+]
