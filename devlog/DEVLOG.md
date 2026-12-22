@@ -1043,3 +1043,21 @@ Round 5 (`research/theorem-checks/round-05.md`): 5 false, 1 scope, 2 text, 1 emp
 Four of the five false ones were already in the fact lists that repair C works from. This is the third round in a row in which a finding was known and not yet repaired. The repair of the federal files is the bottleneck now.
 
 Started: repair G. It gives the quote check the year of each source, states official worked examples as theorems, and repairs five small findings.
+
+### 099 · 2026-12-22 14:10:09 · RESULT · 382 of 391 rules have a theorem that allows one answer only; what that found and what it cannot find
+
+The branch with `proofs/Agreement/` is merged and the whole chain passes, with a new step `make agreement` in `make verify` and on GitHub: for each rule a second definition from the passage, a theorem that both agree for every accepted input, and an audit that the second definition does not reach the rule or its constants. The audit is tested itself: six worthless theorems, one partial theorem and one forbidden import are turned down.
+
+**What it found:** rules that differ from the law although all older theorems about them were valid.
+
+| Rule | Case | Law | Rule |
+|---|---|---:|---:|
+| `PensionContributionCredit` | $2,000 contribution, third year | $1,000 | $750 |
+| `FloridaIntangibleTax` | $100,000,000 of new debt, one third of the security in Florida | $66,666.67 | $66,666.60 |
+| `ScheduleSeSocialSecurity`, `ScheduleSeMedicare`, called alone | net earnings of $399 | $0 | $49 and $12 |
+
+`LocalBusinessTax` answers in four categories where the county's schedule prints no amount. The other rules without the mark were known from other checks. Nine in all; they are handed over.
+
+**What it cannot find.** The second definitions were written by the agent that had read the rules, and they repeated at least 15 mistakes that outside readers of the law found. All of those rules had the mark "answer fixed". The mark "independently specified" is held by 0 of 391 rules. That is the honest state of the main question.
+
+The site now shows the five marks on the page of each rule, "No" included.

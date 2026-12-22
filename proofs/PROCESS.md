@@ -19,7 +19,7 @@ This page describes the process we want. Step by step, on 2026-12-22:
 | 7 Ambiguities | started |
 | 8 Professional review | nobody yet |
 
-The marks below are shown for each rule in [EVIDENCE.md](../research/EVIDENCE.md). The portal does not show them yet.
+The marks below are shown for each rule in [EVIDENCE.md](../research/EVIDENCE.md). The public site shows them on the page of each rule. The portal does not show them yet.
 
 ## What went wrong under version 1
 
