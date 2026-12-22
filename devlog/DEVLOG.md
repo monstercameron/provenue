@@ -1221,3 +1221,14 @@ Pushed: repair C and the answers to review 010 (82d7219); the README and PROCESS
 Started: (1) gpt-6.2-sol repairs findings 21 to 23 of review 010: an answer carries the question that it answers, unknown answers and duplicate keys are refused, "no conditions recorded" is its own state.
 (2) gpt-6.3-astra writes ledgers for IRC 3102, 1402, 3306 and 3402 without seeing the known gaps. The Florida ledger is by a model of the other provider, so the two also show whether the method depends on the author.
 Running besides: freelancer version 4, business layer, repair F second order, year check, Florida ledger.
+
+### 117 · 2026-12-22 15:20:23 · RESULT · Florida ledger: 160 gaps, among them all six that we knew
+
+Author: claude-opus-5-6, without access to the known gaps. S. 212.05, 212.08 and ch. 201: 947 lines, 354 entries and 24 outside entries: 160 gaps, 123 without effect, 35 formula, 35 condition, 19 input, 3 other rule, 3 unclear.
+Recall (`research/ledger/RECALL.md`): 6 of 6 known open gaps found, exact 95% interval 54% to 100%. Weakness: four of the six come from a review by the same model.
+104 of the gaps are one defect: `FloridaUseTax` asks for no exemption at all. Largest single amounts: aircraft $120,000 instead of $80,000, factory machine $30,050 instead of $0, church chairs $245 instead of $0. Some results are too low:
+land exchange $1,750 instead of $2,100, boat not removed in time $1,800 instead of $18,000.
+So seven rounds of 25 random theorems had shown a small part of what was missing. The number of gaps that we publish goes up because we looked, not because the rules got worse.
+Not known: how many of the 160 are right. The amounts of the law come from one reader. Review 011 draws gaps and "no effect" entries and tries to refute both.
+Repair waits for that review and for repair F, which works in the same files. Plan for the exemptions: a list in Lean with one passage for each item, taken from the ledger, that the owner can go through; not one question
+"does an exemption apply?", and not 104 separate questions.
