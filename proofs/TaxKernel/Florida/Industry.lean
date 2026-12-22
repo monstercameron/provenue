@@ -1042,16 +1042,17 @@ def tankYearly : Param := tankParam "flTankRenewalFee" "$25" 2500 "c." "An annua
 def tankLate : Param := tankParam "flTankLateFee" "$20" 2000 "d." "the registrant must pay an additional fee of $20 for each tank with respect to which any payment is delinquent."
 def tankInput (name doc : String) : Input := number name doc 1000000
 def storageTanks : Rule :=
-  { fn := "FloridaStorageTankFee", title := "Storage tank registration fees", jur := "florida", cat := "fee"
+  { fn := "FloridaStorageTankFee", title := "Petroleum storage tank registration fees", jur := "florida", cat := "fee"
     records := ["fl-storage-tank-fees"], cite := fsa "376.303(1)(b)2."
-    doc := "state registration fees for petroleum and chemical storage tanks."
+    doc := "state registration fees for petroleum storage tanks. Aboveground hazardous substance tanks and mineral acid tanks have separate schedules with a $2,500 annual facility limit."
     inputs := [tankInput "newTanks" "Tanks registered at a new facility", tankInput "replacedTanks" "Tanks replaced", tankInput "renewedTanks" "Tanks renewed on July 1", tankInput "lateTanks" "Tanks with a payment more than 30 days late"]
     body := v 0 * tankNew + v 1 * tankReplaced + v 2 * tankYearly + v 3 * tankLate }
 
-/-- **Storage tanks: $50 new, $25 replaced, $25 a year and $20 more when late.**
+/-- **Petroleum storage tanks: $50 new, $25 replaced, $25 a year and $20 more when late.**
 Law: s. 376.303(1)(b)2.: "$50 per tank", "$25 per tank", "An annual renewal fee of $25 per tank", "an additional fee of $20 for each tank with respect to which any payment is delinquent".
 Says: the total is the exact sum of the four; a station with four tanks pays $200 to register and $100 a year, or $180 if the renewal is late.
-Why: being late costs 80% of the yearly fee, a flat sum per tank and not interest. -/
+Why: being late costs 80% of the yearly fee, a flat sum per tank and not interest.
+Limits: petroleum only. The facility ceilings in ss. 376.303(1)(c) and 376.323 concern separate schedules. -/
 theorem storageTanks_correct (a b c d : Int) :
     storageTanks.run [a, b, c, d] = 5000 * a + 2500 * b + 2500 * c + 2000 * d ∧ storageTanks.run [4, 0, 0, 0] = 20000 ∧ storageTanks.run [0, 0, 4, 0] = 10000 ∧ storageTanks.run [0, 0, 4, 4] = 18000 := by
   have e : storageTanks.run [a, b, c, d] = a * 5000 + b * 2500 + c * 2500 + d * 2000 := rfl
