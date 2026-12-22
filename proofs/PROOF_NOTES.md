@@ -2263,8 +2263,8 @@ The other rules answer to the cent. A filed return is different in two ways. Fil
 IRC 6102(a)(2)), so an amount that a later line uses is already rounded. And a person who does not itemize and has less than $100,000 of taxable income must take the tax from the official Tax Table (IRC 3(a)),
 which taxes the middle of a row, not the exact income.
 
-Every rule here is one such line. Amounts stay in cents, as everywhere in the kernel; the results are multiples of 100. The forms and the Tax Table quoted are final, with two exceptions: Form 8995 and the instructions for Form 1040 are
-IRS drafts of November 2026, and so is Pub. 560.
+Every rule here is one such line. Amounts stay in cents, as everywhere in the kernel; the results are multiples of 100. The forms and the Tax Table quoted are final, with one exception: Form 8995 for 2026 exists only as an IRS draft
+(November 2026). Pub. 560 and the instructions for Form 1040, from which the SEP worksheet and the notes on rounding come, are drafts as well.
 
 ### A line in whole dollars is the nearest whole dollar, and 50 cents go up
 

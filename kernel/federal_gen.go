@@ -2698,7 +2698,7 @@ func form8959SelfEmployment(netEarnings int64) int64 {
 //   - earnedIncome: Net profit less the deductible half of self-employment tax, before the contribution (cents)
 //
 // Applies only if:
-//   - The contribution is for 2026. (Pub. 560 (2026))
+//   - The contribution is for 2026. (Notice 2025-67)
 //   - The SEP is the owner's only retirement plan with this business. (Pub. 560 (2026), ch. 2, More than one plan)
 //   - The SEP agreement allows a contribution of 25% of compensation, or the contribution keeps to a lower rate that the agreement sets. (IRC 408(k)(5))
 //   - The owner's own work is a material source of the income of the business. (IRC 401(c)(2)(A)(i))
@@ -2833,7 +2833,7 @@ func form8995Minimum(businessIncome int64) int64 {
 //
 // Applies only if:
 //   - The year is 2026. (Rev. Proc. 2025-32, sec. 4.26)
-//   - The person is not a patron of an agricultural or horticultural cooperative. (Form 8995 (2026); IRC 199A(b)(7), (g))
+//   - The person is not a patron of an agricultural or horticultural cooperative. (IRC 199A(b)(7), (g); Form 8995 (2026))
 func Form8995Allowed(taxableIncome, status int64) (int64, error) {
 	if taxableIncome < 0 || taxableIncome > 1_000_000_000_000 {
 		return 0, &RangeError{"Form8995Allowed", "taxableIncome", taxableIncome, 0, 1_000_000_000_000}

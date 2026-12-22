@@ -1233,8 +1233,8 @@ var Rules = []Rule{
 			{Name: "earnedIncome", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "Net profit less the deductible half of self-employment tax, before the contribution"},
 		},
 		Conditions: []Condition{
-			{Text: "The contribution is for 2026.", Cite: "Pub. 560 (2026)",
-				Source: "federal/pubs/p560-2026-draft.raw.txt", Quote: "for a participant in a defined contribution plan is $72,000 for 2026"},
+			{Text: "The contribution is for 2026.", Cite: "Notice 2025-67",
+				Source: "federal/pubs/n-25-67.txt", Quote: "The limitation for defined contribution plans under section 415(c)(1)(A) is increased in 2026 from $70,000 to $72,000."},
 			{Text: "The SEP is the owner's only retirement plan with this business.", Cite: "Pub. 560 (2026), ch. 2, More than one plan",
 				Source: "federal/pubs/p560-2026-draft.raw.txt", Quote: "you must add your contributions to all defined contribution plans maintained by you."},
 			{Text: "The SEP agreement allows a contribution of 25% of compensation, or the contribution keeps to a lower rate that the agreement sets.", Cite: "IRC 408(k)(5)",
@@ -1321,8 +1321,8 @@ var Rules = []Rule{
 		Conditions: []Condition{
 			{Text: "The year is 2026.", Cite: "Rev. Proc. 2025-32, sec. 4.26",
 				Source: "federal/pubs/rp-25-32.raw.txt", Quote: "For taxable years beginning in 2026, the threshold"},
-			{Text: "The person is not a patron of an agricultural or horticultural cooperative.", Cite: "Form 8995 (2026); IRC 199A(b)(7), (g)",
-				Source: "federal/pubs/f8995-2026-draft.txt", Quote: "you aren’t a patron of an agricultural or horticultural cooperative."},
+			{Text: "The person is not a patron of an agricultural or horticultural cooperative.", Cite: "IRC 199A(b)(7), (g); Form 8995 (2026)",
+				Source: "federal/usc/sections/s199A.txt", Quote: "In the case of any qualified trade or business of a patron of a specified agricultural or horticultural cooperative"},
 		},
 		call: func(a []int64) (int64, error) { return Form8995Allowed(a[0], a[1]) },
 	},

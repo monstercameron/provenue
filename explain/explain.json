@@ -9823,9 +9823,9 @@
    {
     "name": "taxTableBelow",
     "shown": "$100,000",
-    "cite": "Instructions for Form 1040 (2026), line 16; IRC 3(a)(2)",
-    "source": "federal/pubs/i1040gi-2026-draft.txt",
-    "quote": "If the amount on line 5 is less than $100,000, use the Tax Table"
+    "cite": "Tax Computation Worksheet (Pub. 1040, 2026), line 16; IRC 3(a)(2)",
+    "source": "federal/pubs/i1040tt-2026.raw.txt",
+    "quote": "At least $100,000 but not over $105,700"
    },
    {
     "name": "taxTableWideRowsFrom",
