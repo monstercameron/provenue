@@ -919,7 +919,7 @@ def cardroomAdmission : Rule :=
       amt "charge" "Separate cardroom admission charge per person, using the regular charge for complimentary guests" 10000000]
     -- Work in hundredths of a cent. The rate is an exact whole percent and the full product fits in Int64.
     body := .ifEq (v 1) 0 0 <|
-      halfUp.app [v 0 * .max (v 1 * (admissionRate.e / 1000)) (admissionLeast.e * (rateScale.e / 1000)), rateScale.e / 1000] }
+      halfUp.app [v 0 * .max (v 1 * (admissionRate.e * 100 / rateScale)) (admissionLeast.e * 100), 100] }
 
 /-- **Cardroom admission tax has a 10-cent minimum per taxable admission.**
 Law: s. 849.086(13)(b) imposes "15 percent of the admission charge ... or 10 cents, whichever is greater" per entrant. Paragraph (c) requires monthly remittance.
