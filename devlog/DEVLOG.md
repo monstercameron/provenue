@@ -1332,3 +1332,8 @@ Gaps: 25 of 25 right (86% to 100%). Recall: 12 of 19 (63%, 38% to 84%); the six 
 28 of 63 gaps are one missing question of `YearFutaWages`. So counts of gaps measure the length of a list in the statute; causes are the better unit.
 Everyday cases that are open on the pages: contributions before tax ($4,060.16 instead of $3,436.16 a year), an exempt employee, a Form W-4 from before 2020, the owner's child under 18 ($765.18 instead of $0).
 What we learned about the method: two authors with the same order gave the words different meanings. The order now has a test for each fate that a second person can repeat. A ledger is a good list of gaps and no proof that the rest is covered.
+
+### 130 · 2026-12-22 15:52:47 · PHASE · Theorem round 9 started
+
+Reader: gpt-6.3-astra; round 8 was read by claude-opus-5-6. All eight earlier rounds are answered. The draw is from main at 1,228 conditions, with repair F's second order and before repairs H, I and K.
+So the share of this round says something about repair F and nothing about the ledgers yet. Some findings may repeat gaps that the ledgers already list; the answer will say which.
