@@ -236,7 +236,7 @@ theorem trustFund_fixed : Fixes trustFund Own.trustFund := by inputs i e p r; ea
 theorem accuracy_fixed : Fixes accuracy Own.accuracy := by inputs u c v k; each_choice c <;> each_choice k <;> law [Own.accuracy]
 set_option maxHeartbeats 1600000 in
 theorem substantial_fixed : Fixes substantial Own.substantial := by
-  inputs u c t e r b; by_cases hb : b = 0 <;> simp only [hb, ↓reduceIte] <;> each_choice t <;> each_choice e <;> simp only [Own.substantial, decide_eq_true_eq, hb, ↓reduceIte] <;> settle <;> omega
+  inputs u c t e r b; by_cases hb : b = 0 <;> simp only [hb, ↓reduceIte] <;> each_choice t <;> each_choice e <;> simp only [Own.substantial, decide_eq_true_eq, hb, ↓reduceIte] <;> (try settle) <;> omega
 theorem badCheck_fixed : Fixes badCheck Own.badCheck := by inputs p; law [Own.badCheck]
 theorem excessRefund_fixed : Fixes excessRefund.rule Own.excessRefund := by inputs x; law [Own.excessRefund]
 theorem prohibited_fixed : Fixes prohibited Own.prohibited := by 
@@ -301,6 +301,7 @@ theorem cobra_fixed : Fixes cobra Own.cobra := by
   generalize max 0 (d - x) * min (10000 * n) 20000 = a at *
   generalize d * min (10000 * n) 20000 = b at *
   each_choice m <;> each_choice g <;> each_choice f <;> settle <;> omega
+set_option maxHeartbeats 1500000 in
 theorem planFailure_fixed : Fixes planFailure Own.healthPlanFailure := by
   inputs n d x f c w i r s z
   plain [Own.healthPlanFailure]
