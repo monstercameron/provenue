@@ -96,7 +96,7 @@ def Own.fuelOil (charges hundredthGallons place engineUse : Int) : Int :=
 def Own.fuelOilGallons (hundredthGallons _place : Int) : Int := roundHalfUp (4 * hundredthGallons) 100
 
 /-- TIP 25A19-02, last column (local rate with the 0.500% conversion rate), in thousandths of a percent. Order: Unincorporated Miami-Dade, Aventura, Bal Harbour, Bay Harbor Islands, Biscayne Park, Coral Gables, Cutler Bay, Doral, El Portal, Florida City, Golden Beach, Hialeah, Hialeah Gardens, Homestead, Indian Creek, Key Biscayne, Medley, Miami, Miami Beach, Miami Gardens, Miami Lakes, Miami Shores, Miami Springs, North Bay Village, North Miami, North Miami Beach, Opa-Locka, Palmetto Bay, Pinecrest, South Miami, Sunny Isles Beach, Surfside, Sweetwater, Virginia Gardens, West Miami. -/
-def Own.communications (sales place : Int) : Int := percentOf sales (line place
+def Own.communications (sales place _service : Int) : Int := percentOf sales (line place
    [5720, 5700, 5720, 5720, 5720, 5720, 5720, 5720, 6100, 5920, 2620, 6370, 5720, 5920, 1200, 5720, 6720, 5720,
     5720, 5720, 5720, 6220, 5720, 5400, 5720, 5720, 5720, 5720, 6020, 5720, 5720, 5720, 5720, 5720, 5720])
 
@@ -166,8 +166,8 @@ theorem fuelOilTax_fixed : Fixes fuelOilTax Own.fuelOil := by
   inputs c g p e; rw [fourCents, Own.fuelOil, upTo_eq]; unfold Yes; congr 2
   refine percent_of c _ _ ?_; each_choice p <;> decide
 theorem fuelOilGallons_fixed : Fixes fuelOilGallons.rule Own.fuelOilGallons := by inputs g p; each_choice p <;> exact fourCents g
-theorem communications_fixed : Fixes communications.rule Own.communications := by
-  inputs s p; rw [halfUp_eq (by decide)]; refine finer 1 (h := ?_); each_choice p <;> decide
+theorem communications_fixed : Fixes communicationsBill Own.communications := by
+  inputs s p k; rw [halfUp_eq (by decide)]; refine finer 1 (h := ?_); each_choice p <;> decide
 theorem stormwater_fixed : Fixes stormwater Own.stormwater := by
   inputs u m; plain [Own.stormwater]; rw [Int.mul_assoc 750, Int.mul_comm 750]
 theorem connection_fixed : Fixes connection.rule Own.connection := by

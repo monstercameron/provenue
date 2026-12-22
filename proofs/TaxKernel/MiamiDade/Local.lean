@@ -581,7 +581,13 @@ def communications : Rated :=
   { fn := "MiamiDadeLocalCommunicationsTax", title := "Local communications services tax", jur := "miami-dade", cat := "excise", records := ["mdc-local-communications-services-tax"]
     cite := "ss. 202.16(3), 202.19, Fla. Stat. (2026); Dept. of Revenue, TIP 25A19-02"
     doc := "the local part of the tax on telephone, cable and streaming video service for a service address in the county: the municipality's rate plus the 0.5% that replaces the sales surtax. It is rounded separately from the state communications tax."
-    input := amt "sales" "Taxable communications services", kind := ("place", "Municipality of the service address"), first := cstItem (cstRows.headD ("", cstConversion, cstConversion)), rest := cstRows.tail.map cstItem, per := rateScale }
+    input := amt "sales" "Communications charges assigned to the service address, before tax", kind := ("place", "Municipality of the service address"), first := cstItem (cstRows.headD ("", cstConversion, cstConversion)), rest := cstRows.tail.map cstItem, per := rateScale }
+
+def communicationsBill : Rule :=
+  { communications.rule with
+    inputs := communications.rule.inputs ++ [choice "service" "Cross-boundary private circuit or inbound interstate calls at an address listed on a direct-pay permit?"
+      ["Neither", "Private circuit", "Inbound calls on permit", "Both"]]
+    body := .letE "unitRate" (pickE (v 1) 0 communications.first communications.rest) (halfUp.app [v 0 * v 3, rateScale]) }
 
 def stormwater : Rule :=
   { fn := "MiamiDadeStormwaterFee", title := "Stormwater utility fee", jur := "miami-dade", cat := "fee", records := ["mdc-stormwater-utility-fee"], cite := "Miami-Dade County Implementing Order 4-87 (effective October 1, 2025)"
@@ -1011,7 +1017,7 @@ def localRules : List Rule :=
   [touristTax, sportsTax, conventionTax, beachRooms.rule, beachFood.rule, balRooms.rule, balFood.rule, surfRooms.rule, surfFood.rule, roomTaxesLocal, salesTaxHere, roomTaxesAll,
    homelessTax, homelessStart, hotelFoodTax, dealerCredit, surfCredit, balCredit.rule, surfPenalty, balPenalty, surfInterestRule, balInterestRule, surfFraudRule.rule, balFraudRule.rule,
    deedState.rule, deedSurtax.rule, deedTotal, localFuel.rule, electricTax.rule, waterTax.rule, naturalGasTax.rule, lpGasTax.rule, madeGasTax.rule, fuelOilTax, fuelOilGallons.rule,
-   communications.rule, stormwater, connection.rule]
+   communicationsBill, stormwater, connection.rule]
 def localParams : List Param :=
   [resortMinimum, salesSurtax, touristRate, sportsRate, conventionRate, homelessRate, homelessLimit, startDays, yearDays, hotelFoodRate, beachRoomRate, beachFoodRate, balRoomRate, balFoodRate, surfRoomRate, surfFoodRate,
    surfCreditRate, surfCreditCap, surfLateFirst, surfLateSecond, surfFraud, surfInterest, balCommission, balLateFirst, balLateSecond, balFraud, balInterest, dealerFirst, dealerLimit, dealerRest,
