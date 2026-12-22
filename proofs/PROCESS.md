@@ -12,14 +12,14 @@ This page describes the process we want. Step by step, on 2026-12-22:
 |---|---|
 | 1 Blind lists of facts | written for 322 rules and compared: at least 40 rules gave a wrong amount for some real case. Three of four parts of the repairs are done |
 | 2 Inputs and conditions | 679 conditions with passages on 246 of 391 rules, and 38 questions of the freelancer return. A reviewer drew 25 of the repairs: most of these conditions cannot be answered by the business owner or let the wrong case through ([review 007](../research/reviews/007-repairs-and-claims.md)). All are being rewritten. The page of a rule asks them. The business pages and the API still give amounts without them (review 005); the freelancer return refuses without its answers |
-| 3 Second specifications | twenty hard rules and the freelancer return by somebody who had not seen ours; the restatements of the next step are by the same project and do not count here |
-| 4 Theorem that fixes the answer | written for 365 of the 380 rules of the time, on a branch (`explain/status.json` in commit `6015cdc`); it is being adapted to the repaired rules |
+| 3 Second specifications | twenty hard rules by an earlier method, and the freelancer return by somebody who had not seen ours. By the method of this page: the self-employment tax, proved equal only with five exceptions switched off, so no rule has the mark yet ([instructions for authors](Spec/README.md)). The restatements of the next step are by the same project and do not count here |
+| 4 Theorem that fixes the answer | 382 of 391 rules, by our own restatement in `proofs/Agreement/`. In eight others we know an input for which rule and law differ, and one answers where the law prints no amount ([notes](../research/notes-fixing.md)) |
 | 5 Official answers held back | done for the outside comparison; it reaches 59 rules |
 | 6 Way to the rule | proved plans for city, period and totals. They left out questions too (review 005). The calendar of due dates is ordinary code |
 | 7 Ambiguities | started |
 | 8 Professional review | nobody yet |
 
-The marks below are shown nowhere yet, and the tools do not work them out yet: `tools/proofnotes.py` checks that every rule and theorem is explained, not that a theorem fixes the answer.
+The marks below are shown for each rule in [EVIDENCE.md](../research/EVIDENCE.md). The portal does not show them yet.
 
 ## What went wrong under version 1
 
