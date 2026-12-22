@@ -62,7 +62,7 @@
 {"rule": "MiamiDadeUtilityTaxNaturalGas", "args": [10000, 0], "want": 1000, "ordinary": "Unincorporated county, $100 gas at 10%", "no": "school district", "excluded": "Public school district"},
 {"rule": "MiamiDadeUtilityTaxPropane", "args": [10000, 0], "want": 1000, "ordinary": "Unincorporated county, $100 propane at 10%", "no": "church", "excluded": "Church buys solely for worship"},
 {"rule": "MiamiDadeUtilityTaxManufacturedGas", "args": [10000, 0], "want": 1000, "ordinary": "Unincorporated county, $100 gas at 10%", "no": "school district", "excluded": "Public school district"},
-{"rule": "LocalBusinessTax", "args": [0, 0, 5], "want": 4500, "ordinary": "City office with five staff, first band $45", "no": "nonprofit", "excluded": "Nonprofit educational institution"},
+{"rule": "LocalBusinessTax", "args": [0, 0, 5, 5, 0], "want": 4500, "ordinary": "City office with five staff, first band $45", "no": "nonprofit", "excluded": "Nonprofit educational institution"},
 {"rule": "LocalBusinessTaxEatingPlace", "args": [20, 0], "want": 4500, "ordinary": "City cafe with twenty seats, $45", "no": "nonprofit", "excluded": "Nonprofit educational institution"},
 {"rule": "LocalBusinessTaxParking", "args": [40, 0], "want": 9000, "ordinary": "City lot with forty spaces, $90", "no": "nonprofit", "excluded": "Nonprofit educational institution"},
 {"rule": "LocalBusinessTaxOfficeSpace", "args": [1000, 0], "want": 7500, "ordinary": "City office 1000 square feet, $75", "no": "nonprofit", "excluded": "Nonprofit educational institution"},
