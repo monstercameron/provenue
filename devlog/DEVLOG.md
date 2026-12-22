@@ -826,3 +826,7 @@ What it means for the question of the project: the case that was expected to fav
 ### 079 · 2026-12-22 12:54:58 · DECISION · The check of theorems against the law is now a standing rule
 
 Requested by the project owner. `AGENTS.md` has a section "Theorems against the law": every 30 minutes of work, 25 random theorems, a fresh agent, rotating provider, every finding answered. It also says that a rule with a changing amount asks for the year or states its dates (review 004, point 5), and that a false theorem is repaired by an input or condition, not by a weaker sentence. The file was not changed while the experiment ran, because participants could have seen it.
+
+### 080 · 2026-12-22 12:55:35 · PHASE · Theorems against the law: round 2 started
+
+Round 1 is answered in `research/theorem-checks/round-01.md` (15 findings, all accepted, handed to the repair branches). Round 2 went to a fresh agent of another provider than round 1. It draws from the theorems on `main`, where the repairs are not merged yet, so it may meet gaps that are already known; it names them as such.
