@@ -42,6 +42,9 @@ func TestScopeCases(t *testing.T) {
 				if r.Applies(c, tc.Args) {
 					req.Answers[i] = true
 					if strings.Contains(strings.ToLower(c.Text), strings.ToLower(tc.No)) {
+						if no >= 0 {
+							t.Fatalf("ambiguous refusal %q matches questions %d and %d", tc.No, no, i)
+						}
 						no = i
 					}
 				}
