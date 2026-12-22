@@ -47,7 +47,7 @@ const noticeText = "This is a research project, not tax advice."
 func TestPages(t *testing.T) {
 	dstest.FailOnWarnings(t)
 	for path, wants := range map[string][]string{
-		"/":                             {"Business taxes, with the reason for every number", "$124.00", "6.2 percent", "Why this number?"},
+		"/":                             {"Business taxes, with the reason for every number", "Try this rule", "6.2 percent"},
 		"/paycheck":                     {"One paycheck", "The employee receives $", "The paycheck costs you $", "Pay before taxes", "Medicare"},
 		"/sale":                         {"One sale", "What are you selling?", "Add $87.50 of tax", "Florida sales tax", "Why this number?"},
 		"/property":                     {"Buying property", "Price of the property", "Taxes at closing: $"},
@@ -84,12 +84,15 @@ func TestRulePages(t *testing.T) {
 			t.Errorf("%s: status %d", r.Name, code)
 		}
 		asks := len(r.Conditions) > 0
-		for text, want := range map[string]bool{"Result: ": !asks, "Does this rule apply?</h2>": asks, "Answer the questions first": asks, "This rule applies only if": asks} {
+		for text, want := range map[string]bool{"Result: ": false, `"example":`: false, "Does this rule apply?</h2>": asks, "Answer the questions first": hasOpen(r)} {
 			if strings.Contains(body, text) != want {
 				t.Errorf("%s has %d conditions: the page contains %q: %v, want %v", r.Name, len(r.Conditions), text, !want, want)
 			}
 		}
 		for _, c := range r.Conditions {
+			if !activeExample(r, c) {
+				continue
+			}
 			for _, text := range []string{sentence(c.Text), c.Quote, sentence(c.Cite)} {
 				if !strings.Contains(html.UnescapeString(body), text) {
 					t.Errorf("%s: the page does not show %q", r.Name, text)
@@ -238,5 +241,27 @@ func TestYearForm(t *testing.T) {
 		if got := newYearForm(in, tax.Areas()).input(); !reflect.DeepEqual(got, in) {
 			t.Errorf("got  %+v\nwant %+v", got, in)
 		}
+	}
+}
+
+func activeExample(r kernel.Rule, c kernel.Condition) bool {
+	var rule api.Rule
+	for _, i := range r.Inputs {
+		rule.Inputs = append(rule.Inputs, api.RuleInput{Name: i.Name, Min: i.Min, Max: i.Max})
+	}
+	return rule.Applies(api.Condition(c), exampleArgs(rule.Inputs))
+}
+func hasOpen(r kernel.Rule) bool {
+	for _, c := range r.Conditions {
+		if activeExample(r, c) {
+			return true
+		}
+	}
+	return false
+}
+func TestHomeHasNoAnswer(t *testing.T) {
+	_, body := get(t, "/")
+	if strings.Contains(body, "$124.00") || strings.Contains(body, `"line":`) {
+		t.Error("home precomputed a result")
 	}
 }
