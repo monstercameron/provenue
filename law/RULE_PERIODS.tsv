@@ -1,0 +1,26 @@
+rule	from	to	words of the rule
+FederalIncomeTaxWithheld	default	default	for a 2020 or later Form W-4
+FederalIncomeTaxWithheldOldForm	default	default	an employee whose Form W-4 is from 2019 or earlier
+NonresidentAlienAddOn.formW4	default	default	2019 or earlier
+IsSemiweeklyDepositor	default	default	for 2026: July 1, 2024 to June 30, 2025
+EstimatedTaxAddition	default	default	one installment for calendar year 2026
+EstimatedTaxAddition:irsRateQ2of2026	2026-04-01	2026-06-30	Days unpaid in April to June 2026
+EstimatedTaxAddition:irsRateQ3of2026	2026-07-01	2026-09-30	Days unpaid in July to September 2026
+EstimatedTaxAddition:irsRateQ4of2026	2026-10-01	2026-12-31	Days unpaid in October to December 2026
+EstimatedTaxAddition:irsRateQ1of2027	2027-01-01	2027-03-31	Days unpaid in January to March 2027
+LatePassThroughReturn	2027-01-01	2027-12-31	when Form 1065 or Form 1120-S due in 2027 is late
+InformationReturnPenalty	2027-01-01	2027-12-31	information returns due in 2027
+HouseholdOwesFuta	default	default	Highest total of cash wages in one quarter of 2025
+PensionContributionCredit	2026-01-01	2027-12-31	The tax year begins in 2026 or 2027.
+SuperfundPetroleumTax	2026-01-01	2027-12-31	The petroleum tax applies to a 2026 or 2027 transaction.
+FloridaWaterQualityTax.level	default	default	Higher rates (in force in 2026)
+FloridaCitrusAssessment	2026-08-01	2027-07-31	first handled in the season from August 2026 to July 2027
+FloridaCitrusAssessmentByWeight	2026-08-01	2027-07-31	The rates per box are those proposed in the 2026-27 budget
+CountyTouristTaxDealerCredit	default	default	this is the code text printed in a 2024 ordinance
+MiamiDadeStormwaterFee	2025-10-01	-	the service period begins on or after October 1, 2025.
+MiamiDadeWaterSewerConnectionCharge	2026-10-01	-	under the schedule effective October 1, 2026.
+LocalBusinessTax	default	default	The only complete published schedule that could be opened is from 2012: confirm the amount.
+LocalBusinessTaxEatingPlace	default	default	The only complete published schedule that could be opened is from 2012: confirm the amount.
+LocalBusinessTaxParking	default	default	The only complete published schedule that could be opened is from 2012: confirm the amount.
+LocalBusinessTaxOfficeSpace	default	default	The only complete published schedule that could be opened is from 2012: confirm the amount.
+AcaPaymentNoCoverageYear	default	default	full-time employees in every month of 2025 and 2026

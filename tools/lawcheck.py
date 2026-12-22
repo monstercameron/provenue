@@ -5,12 +5,14 @@ For each constant exported from Lean (kernel/testdata/params.json):
   1. the archived file exists and its SHA-256 matches law/MANIFEST.tsv when it was downloaded directly;
   2. the quote occurs in that file, word for word (whitespace, and hyphenation at line breaks, are ignored);
   3. the human form of the number ("6.2 percent", "$184,500") occurs in the quote as a whole number, not as part of a longer one;
-  4. converting that human form gives exactly the integer used in the proofs and in the Go code.
+  4. converting that human form gives exactly the integer used in the proofs and in the Go code;
+  5. the document speaks for the period in which the rule uses the number (tools/periods.py, with law/PERIODS.tsv, law/RULE_PERIODS.tsv and law/PERIOD_FINDINGS.tsv).
 For each condition of a rule (kernel/testdata/conditions.json), checks 1 and 2 are made for its quote.
-Exit status 1 if anything fails.
+Exit status 1 if anything fails. With --periods, the constants whose document names no period are listed one by one.
 """
 import json, re, sys, hashlib, pathlib
 from fractions import Fraction as F
+import periods
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 WORDS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve".split())}
 
@@ -103,7 +105,13 @@ def main():
         f = ROOT / "law" / path
         if not f.is_file(): bad.append(f"archive: {path} is in the manifest but missing")
         elif hashlib.sha256(f.read_bytes()).hexdigest() != manifest[path]: bad.append(f"archive: {path} changed since download")
+    wrong_period, findings, undecided, uses = periods.check(params, norm)
+    bad += wrong_period
     print("\n".join(bad))
+    for f in findings: print(f"open finding: {f}")
+    if "--periods" in sys.argv:
+        for (source, words), names in sorted(undecided.items()): print(f"no period: {source} ({words[:100]!r}): {', '.join(names)}")
+    print(f"periods: {uses} uses of dated constants compared, {len(findings)} open findings, {sum(map(len, undecided.values()))} constants from {len({s for s, _ in undecided})} documents that name no period (list: --periods)")
     print(f"lawcheck: {len(params)} constants, {len(conditions)} conditions, {len(texts)} source files, {len(manifest)} archived downloads, {len(bad)} problems")
     return 1 if bad else 0
 
