@@ -17,7 +17,7 @@
 {"rule": "MiamiDadeLocalCommunicationsTax", "args": [10000, 17, 1], "want": 572, "ordinary": "Half of a separately billed $200 private segment x 5.72%", "no": "endpoints", "excluded": "Entire cross-boundary segment assigned to Miami"},
 {"rule": "MiamiDadeLocalCommunicationsTax", "args": [10000, 17, 2], "want": 572, "ordinary": "Permit holder, first inbound charges 5.72% of $100", "no": "25,000", "excluded": "Already at annual address limit"},
 {"rule": "NfaOccupationalTax", "args": [1, 0], "want": 100000, "ordinary": "One large manufacturer site at $1000", "no": "approved application", "excluded": "Exclusive federal contractor with current approval"},
-{"rule": "LocalBusinessTax", "args": [76, 1, 1, 1, 0], "want": 7500, "ordinary": "Small unincorporated shop $75", "no": "grower", "excluded": "Grower selling own Florida produce"},
+{"rule": "LocalBusinessTax", "args": [76, 1, 1, 5, 0], "want": 7500, "ordinary": "Small unincorporated shop $75", "no": "grower", "excluded": "Grower selling own Florida produce"},
 {"rule": "FloridaReemploymentTax", "args": [100000, 0, 2700], "want": 2700, "ordinary": "First $1000 paid at 2.7%", "no": "stepchild", "excluded": "Individual employer pays own 19-year-old child"},
 {"rule": "FloridaReemploymentTaxNewEmployer", "args": [100000, 0], "want": 2700, "ordinary": "First $1000 paid at 2.7%", "no": "stepchild", "excluded": "Individual employer pays own 19-year-old child"},
 {"rule": "FloridaSalesTaxLatePenalty", "args": [100000, 0], "want": 10000, "ordinary": "First late monthly filing, unresolved prior liability, $1000 at 10%", "no": "unresolved", "excluded": "First late event in twelve months with no unresolved liability"},
