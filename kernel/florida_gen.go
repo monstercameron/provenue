@@ -1133,14 +1133,14 @@ func floridaCommercialRentTax(rent, surtaxRate, occupancy int64) int64 {
 	return halfUp(rent*(flOldCommercialRentRate+surtaxRate), rateScale)
 }
 
-// FloridaRemoteSellerMustRegister computes whether an out-of-state seller must collect Florida sales
-// tax: 1 if it has a physical presence in Florida or if its taxable remote sales into Florida in the
-// previous calendar year exceeded $100,000, otherwise 0.
+// FloridaRemoteSellerMustRegister computes whether an out-of-state seller must register in Florida.
+// Physical presence or more than $100,000 in qualifying remote sales gives 1. Otherwise the answer is
+// 0. Collection on a particular marketplace sale is a separate question.
 //
-// Law: ss. 212.0596(1)(b) and (2), 212.05965(4)(b), Fla. Stat. (2026)
+// Law: ss. 212.02(16), 212.0596(1)-(2), 212.05965(1), (3)-(4), Fla. Stat. (2026)
 //
 // Arguments:
-//   - remoteSales: Taxable remote sales delivered to Florida in the previous calendar year, without sales through a marketplace that collects the tax. Count services sold with the goods, payment in kind and coupons that somebody refunds to the seller; leave out discounts and trade-ins (cents)
+//   - remoteSales: Previous calendar year's taxable remote sales into Florida. Exclude sales through a marketplace under your agreement with a provider that is a Florida dealer, even if it failed to collect. Use s. 212.02(16) sales prices including related services, payment in kind and full coupon value if manufacturer reimbursement is partial, full or uncertain. Exclude discounts and trade-ins taken at sale (cents)
 //   - presence: Does the seller have a physical presence in Florida, such as an office, employees or stock in a warehouse? (0 No, 1 Yes)
 func FloridaRemoteSellerMustRegister(remoteSales, presence int64) (int64, error) {
 	if remoteSales < 0 || remoteSales > 1_000_000_000_000 {
@@ -2572,15 +2572,15 @@ func floridaPropertyInstallment(priorTax, actualTax, number, arrears int64) int6
 	return arrears + current
 }
 
-// FloridaPropertyDelinquencyInterest computes interest on property tax still unpaid on April 1: 18% a
-// year, counted by calendar months from the first day of each month. For real property, before a tax
-// certificate is sold, at least 3% of the tax.
+// FloridaPropertyDelinquencyInterest computes interest on delinquent property tax at 18% a year.
+// Before a certificate sale, the minimum for delinquent real property is 3%. A timely postmark or
+// electronic submission counts even if payment arrives later.
 //
-// Law: s. 197.172(1), (3) and (4), Fla. Stat. (2026)
+// Law: ss. 197.162(4), 197.172, 197.333, 197.402(3), Fla. Stat. (2026) and Rule 12D-13.002, F.A.C.
 //
 // Arguments:
 //   - tax: Unpaid property tax (cents)
-//   - months: Calendar months started since April 1, counting the current one: 1 in April, 2 in May. If the tax notice was mailed so late that 60 days from the mailing end after April 1, count from the day after those 60 days (whole number)
+//   - months: Calendar months of delinquency. Enter 0 for payment through the last interest-free day, including any extension for office delivery or late mailing of the original bill. Otherwise count every calendar month from the first delinquent day through payment, including both partial months (whole number)
 //   - kind: Kind of property (0 Real property, 1 Tangible personal property)
 func FloridaPropertyDelinquencyInterest(tax, months, kind int64) (int64, error) {
 	if tax < 0 || tax > 1_000_000_000_000 {
@@ -2653,9 +2653,9 @@ func floridaAnnualReportFee(entity, late int64) int64 {
 }
 
 // FloridaPollutantsTax computes the coastal protection, water quality and inland protection taxes for
-// one product and one combination of taxes. Use coastal only for qualifying first-storage exports and
-// vessel bunkering exempt from both other taxes. Exclude direct producer exports of crude by pipeline,
-// truck or rail without intermediate storage or stops.
+// one product and one combination of taxes, rounded once on the combined rate. Use coastal only for
+// qualifying first-storage exports and vessel bunkering exempt from both other taxes. Exclude direct
+// producer exports of crude by pipeline, truck or rail without intermediate storage or stops.
 //
 // Law: ss. 206.9935, 206.9941 and 376.75, Fla. Stat. (2026); Form DR-904
 //
@@ -2918,12 +2918,12 @@ func floridaGasProductionTax(mcf, period int64) int64 {
 }
 
 // FloridaSulfurProductionTax computes the tax on sulfur recovered from Florida oil and gas wells, per
-// ton as printed on the Department of Revenue's rate notice, at the rate set each July 1.
+// long ton at the Department of Revenue’s published July 1 rate.
 //
 // Law: s. 211.026, Fla. Stat. (2026); TIPs 25B07-02 and 26B07-02
 //
 // Arguments:
-//   - tons: Tons of sulfur, measured as on Form DR-144, in hundredths (in hundredths: 12.5 is 1250)
+//   - tons: Long tons of sulfur (2,240 pounds each) under s. 211.01(9), in hundredths (in hundredths: 12.5 is 1250)
 //   - period: When the product was taken from the ground (0 July 2026 to June 2027, 1 July 2025 to June 2026)
 func FloridaSulfurProductionTax(tons, period int64) (int64, error) {
 	if tons < 0 || tons > 100_000_000_000 {
@@ -3925,15 +3925,14 @@ func floridaCardroomTax(receipts, period int64) int64 {
 	return halfUp(receipts*unitRate, rateScale)
 }
 
-// FloridaCardroomAdmissionTax computes the tax on each person who enters a cardroom that charges a
-// separate admission: 15% of the charge, at least 10 cents. Guests with free passes count at the
-// regular charge; without a separate charge there is no tax.
+// FloridaCardroomAdmissionTax computes the monthly admission tax for a cardroom with a separate
+// entrance charge. Apply the 10-cent minimum to each admission before rounding the total once.
 //
-// Law: s. 849.086(13)(b), Fla. Stat. (2026)
+// Law: s. 849.086(13)(b)–(c), Fla. Stat. (2026)
 //
 // Arguments:
-//   - people: People admitted including free guests but excluding authorized tax-free passes for staff, working press and qualifying officials (whole number)
-//   - charge: Regular admission charge for the cardroom (cents)
+//   - people: Taxable admissions this month at one price, including complimentary guests at the usual charge and excluding authorized tax-free passes (whole number)
+//   - charge: Separate cardroom admission charge per person, using the regular charge for complimentary guests (cents)
 func FloridaCardroomAdmissionTax(people, charge int64) (int64, error) {
 	if people < 0 || people > 100_000_000 {
 		return 0, &RangeError{"FloridaCardroomAdmissionTax", "people", people, 0, 100_000_000}
@@ -3945,13 +3944,10 @@ func FloridaCardroomAdmissionTax(people, charge int64) (int64, error) {
 }
 
 func floridaCardroomAdmissionTax(people, charge int64) int64 {
-	var perPerson int64
 	if charge == 0 {
-		perPerson = 0
-	} else {
-		perPerson = max(halfUp(charge*flCardroomAdmissionRate, rateScale), flCardroomAdmissionLeast)
+		return 0
 	}
-	return people * perPerson
+	return halfUp(people*max(charge*(flCardroomAdmissionRate*100/rateScale), flCardroomAdmissionLeast*100), 100)
 }
 
 // FloridaCardroomTableFee computes the yearly licence fee of a cardroom, $1,000 for each table.

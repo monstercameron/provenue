@@ -536,17 +536,17 @@ def remoteThreshold : Param := ⟨"flRemoteSellerThreshold", 10000000, "cents", 
   "in which the sum of the sales prices, as defined in s. 212.02(16), exceeded $100,000."⟩
 def remoteSeller : Rule :=
   { fn := "FloridaRemoteSellerMustRegister", title := "Must an out-of-state seller register?", jur := "florida", cat := "sales", unit := "flag"
-    records := ["fl-sales-remote-sellers"], cite := stat26 "ss. 212.0596(1)(b) and (2), 212.05965(4)(b)"
-    doc := "whether an out-of-state seller must collect Florida sales tax: 1 if it has a physical presence in Florida or if its taxable remote sales into Florida in the previous calendar year exceeded $100,000, otherwise 0."
-    inputs := [amt "remoteSales" "Taxable remote sales delivered to Florida in the previous calendar year, without sales through a marketplace that collects the tax. Count services sold with the goods, payment in kind and coupons that somebody refunds to the seller; leave out discounts and trade-ins",
+    records := ["fl-sales-remote-sellers"], cite := stat26 "ss. 212.02(16), 212.0596(1)-(2), 212.05965(1), (3)-(4)"
+    doc := "whether an out-of-state seller must register in Florida. Physical presence or more than $100,000 in qualifying remote sales gives 1. Otherwise the answer is 0. Collection on a particular marketplace sale is a separate question."
+    inputs := [amt "remoteSales" "Previous calendar year's taxable remote sales into Florida. Exclude sales through a marketplace under your agreement with a provider that is a Florida dealer, even if it failed to collect. Use s. 212.02(16) sales prices including related services, payment in kind and full coupon value if manufacturer reimbursement is partial, full or uncertain. Exclude discounts and trade-ins taken at sale",
       choice "presence" "Does the seller have a physical presence in Florida, such as an office, employees or stock in a warehouse?" ["No", "Yes"]]
     body := .ifEq (v 1) 1 1 (.ifLe (v 0) remoteThreshold 0 1) }
 
-/-- **The remote seller duty starts one cent above $100,000, and at once with a place in Florida.**
+/-- **Remote sellers must register with physical presence or qualifying sales above $100,000.**
 Law: s. 212.0596(1)(b): taxable remote sales in the previous calendar year "exceeded $100,000"; s. 212.05965(4)(b)1.: "A marketplace seller who has a physical presence in this state shall register", 2.: only "sales made outside of a marketplace" count.
-Says: the answer is 1 exactly when the seller has a physical presence or its sales are above $100,000.00, and 0 otherwise. With a warehouse in Florida and $50,000 of sales the answer is 1.
+Says: the answer is 1 exactly when the seller has a physical presence or its prior calendar year’s taxable remote sales outside the marketplace are above $100,000.00, and 0 otherwise. With a warehouse in Florida and $50,000 of sales the answer is 1.
 Why: "exceeded" and "at least" differ by one cent, and a threshold test is the easiest place to write the wrong comparison. The earlier version told a seller with a Florida warehouse that it need not register.
-Limits: what counts as a physical presence is for the user to judge. -/
+Limits: the user determines physical presence. Provider certification affects collection under s. 212.05965(4)(a). Actual collection does not decide which sales count toward registration. -/
 theorem remoteSeller_correct (x p : Int) : (remoteSeller.run [x, p] = 1 ↔ p = 1 ∨ 10000000 < x) ∧ (remoteSeller.run [x, p] = 0 ↔ p ≠ 1 ∧ x ≤ 10000000) ∧ remoteSeller.run [5000000, 1] = 1 := by
   have e : remoteSeller.run [x, p] = if p = 1 then 1 else if x ≤ 10000000 then 0 else 1 := rfl
   refine ⟨?_, ?_, by decide +kernel⟩ <;> rw [e] <;> repeat' split

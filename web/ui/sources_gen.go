@@ -237,6 +237,7 @@ var sources = map[string]string{
 	"florida/rules/12B-7.004.txt":                       "https://flrules.org/gateway/readFile.asp?sid=0&tid=12923327&type=1&file=12B-7.004.doc",
 	"florida/rules/12C-1.022.txt":                       "https://flrules.org/gateway/readFile.asp?sid=0&tid=30312129&type=1&file=12C-1.022.doc",
 	"florida/rules/12C-2.005.txt":                       "https://flrules.org/gateway/readFile.asp?sid=0&tid=5143927&type=1&file=12C-2.005.doc",
+	"florida/rules/12D-13.002.txt":                      "https://flrules.org/gateway/readFile.asp?sid=0&tid=17326642&type=1&file=12D-13.002.doc",
 	"florida/sessionlaws/ch2026-239.txt":                "http://laws.flrules.org/2026/239",
 	"florida/sessionlaws/hjr1F_2026.txt":                "https://laws.flrules.org/2026/r%201F",
 	"florida/statutes/txt/ch125.txt":                    "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0125/0125.html",

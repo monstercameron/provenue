@@ -643,23 +643,24 @@ theorem plan_vs_november (p a : Int) (h0 : 0 ≤ a) (h : 3 * p ≤ 4 * a) :
   rw [planTotal_eval, e]
   omega
 
-/-! ### Interest after April 1 -/
+/-! ### Interest from delinquency -/
 
 def lateReal : Param := ⟨"flPropertyInterestRate", 18000, "rate", "18 percent", fs "s. 197.172(1)", ch197, "Real property taxes shall bear interest at the rate of 18 percent per year from the date of delinquency until a certificate is sold"⟩
 def lateRealLeast : Param := ⟨"flPropertyInterestMinimum", 3000, "rate", "3 percent", fs "s. 197.172(1)", ch197, "the minimum charge for delinquent taxes paid prior to the sale of a tax certificate shall be 3 percent."⟩
 def lateTangible : Param := ⟨"flTangibleInterestRate", 18000, "rate", "18 percent", fs "s. 197.172(3)", ch197, "Personal property taxes shall bear interest at the rate of 18 percent per year from the date of delinquency until paid"⟩
 def delinquency : Rule :=
-  { fn := "FloridaPropertyDelinquencyInterest", title := "Interest on delinquent property tax", jur := "florida", cat := "penalty", records := ["fl-property-delinquency-interest"], cite := fs "s. 197.172(1), (3) and (4)"
-    doc := "interest on property tax still unpaid on April 1: 18% a year, counted by calendar months from the first day of each month. For real property, before a tax certificate is sold, at least 3% of the tax."
-    inputs := [amt "tax" "Unpaid property tax", ⟨"months", "count", 0, 240, "Calendar months started since April 1, counting the current one: 1 in April, 2 in May. If the tax notice was mailed so late that 60 days from the mailing end after April 1, count from the day after those 60 days"⟩, choice "kind" "Kind of property" ["Real property", "Tangible personal property"]]
+  { fn := "FloridaPropertyDelinquencyInterest", title := "Interest on delinquent property tax", jur := "florida", cat := "penalty", records := ["fl-property-delinquency-interest"], cite := "ss. 197.162(4), 197.172, 197.333, 197.402(3), Fla. Stat. (2026) and Rule 12D-13.002, F.A.C."
+    doc := "interest on delinquent property tax at 18% a year. Before a certificate sale, the minimum for delinquent real property is 3%. A timely postmark or electronic submission counts even if payment arrives later."
+    inputs := [amt "tax" "Unpaid property tax",
+      ⟨"months", "count", 0, 240, "Calendar months of delinquency. Enter 0 for payment through the last interest-free day, including any extension for office delivery or late mailing of the original bill. Otherwise count every calendar month from the first delinquent day through payment, including both partial months"⟩,
+      choice "kind" "Kind of property" ["Real property", "Tangible personal property"]]
     body := .ifEq (v 1) 0 0 <| .ifEq (v 2) 0 (.max (halfUp.app [v 0 * v 1 * lateReal, 12 * rateScale]) (atRate (v 0) lateRealLeast)) (halfUp.app [v 0 * v 1 * lateTangible, 12 * rateScale]) }
 
-/-- **Late property tax costs 1.5% a month; the 3% minimum matters only in April.**
-Law: s. 197.172(1): "18 percent per year ... except that the minimum charge ... shall be 3 percent"; (3) for personal property, without a minimum; (4) "from the first day of each month".
-Says: for tangible property the interest is the nearest cent to 1.5% × months × tax. For real property it is the same from the second month on; in the first month it is 3% instead of 1.5%. Before April 1 it is
-zero.
-Why: paying real property tax on April 1 instead of March 31 costs 3% at once, but waiting through May costs nothing more. For equipment the first day costs 1.5%.
-Limits: ends when a tax certificate is sold; advertising costs and collector's fees are not included. -/
+/-- **Interest starts with delinquency. The first month costs 3% on real property and 1.5% on equipment.**
+Law: ss. 197.162(4), 197.333 and Rule 12D-13.002 govern timely payment. Section 197.172(1), (3) and (4) charges 18 percent a year from delinquency, calculated "from the first day of each month", with a 3 percent minimum for real property before sale.
+Says: zero months gives zero interest. For each positive count the personal property charge is 1.5% times months times unpaid tax, rounded once to cents. Real property costs 3% for one or two months and matches personal property thereafter.
+Why: delivery to the designated office on Monday, April 2, 2029 still counts as timely after Saturday, March 31. The calendar month alone cannot decide the charge.
+Limits: the caller counts the months and checks payment dates. The actual certificate sale ends this calculation even if the sale deadline moved under s. 197.402(3). Advertising costs and fees are separate. -/
 theorem delinquency_correct (x n k : Int) (hx : 0 ≤ x) (hn : 1 ≤ n) :
     Nearest (delinquency.run [x, n, 1]) (x * n * 1500) 100000 ∧ (2 ≤ n → delinquency.run [x, n, 0] = delinquency.run [x, n, 1]) ∧ Nearest (delinquency.run [x, 1, 0]) (x * 3000) 100000 ∧
     delinquency.run [x, 1, 0] = delinquency.run [x, 2, 0] ∧ delinquency.run [x, 0, k] = 0 := by
@@ -676,6 +677,10 @@ theorem delinquency_correct (x n k : Int) (hx : 0 ≤ x) (hn : 1 ≤ n) :
     omega
   · rw [e0 1 (by decide)]; unfold Nearest; omega
   · rw [e0 1 (by decide), e0 2 (by decide)]; omega
+
+theorem delinquency_extension :
+    delinquency.run [100000, 0, 0] = 0 ∧ delinquency.run [100000, 1, 0] = 3000 ∧
+    delinquency.run [100000, 0, 1] = 0 ∧ delinquency.run [100000, 1, 1] = 1500 := by decide +kernel
 
 /-! ## Annual reports to the Division of Corporations -/
 

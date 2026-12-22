@@ -1,21 +1,26 @@
 # Checks of the freelancer return
 
-`tax/freelancer` works out the 2026 federal return of a US freelancer line by line, or refuses. This folder holds what it is compared with. Every
+`tax/freelancer` works out a simplified 2026 federal return of a US freelancer in 24 rows, or refuses. This folder holds what it is compared with. Every
 comparison runs in `go test ./tax/freelancer`.
 
 | Comparison | Cases | Result |
 |---|---|---|
-| The Tax Table that the IRS printed for 2026 (Pub. 1040), all four filing statuses, both ends of each row | 2,059 of 2,062 rows; the first three are set in another layout and are not read by the test | every amount equal |
-| `blind/`: a calculator written from the forms by another model, which saw nothing of this repository | 3,000 returns, 20 lines each | 2,527 returns calculated, all 50,540 lines equal. 473 refused (see below) |
-| `software/`: Tax-Calculator 6.8.5 | the same 3,000 profits, 6 amounts each | no amount outside the allowed difference |
+| The Tax Table that the IRS printed for 2026 (Pub. 1040), all four filing statuses, both ends of each row | all 2,062 rows; the first three are set in another layout and were typed into the test by hand | every amount equal |
+| `blind/`: a calculator written from the forms by another model, which saw nothing of this repository | 3,000 returns | 2,527 returns calculated, 22 comparisons on each, all 55,594 equal. 473 refused (see below) |
+| `software/`: Tax-Calculator 6.8.5 | six amounts on each of the same 2,527 returns | no amount outside the allowed difference |
 | `software/`: PolicyEngine-US 2.239.25 | the same | no amount outside the allowed difference |
 
 **The allowed difference.** The two models carry cents and apply the rate schedule at every income. A filed return has whole-dollar lines and must use the
-Tax Table below $100,000. The limits were written down before the first run: $2 on most lines, $3 on taxable income, and $6 more on the income tax where
-the table applies (half a row at 24%). The largest difference found was $6.17, on the income tax.
+Tax Table below $100,000. The limits were set before the first run, by our own notes; the public history cannot show it, because limits and results came in one commit. They are $2 on most lines, $3 on taxable income, and $6 more on the income tax where
+the table applies (half a row at 24%, more than the 22% that is reached there). The largest difference found was $6.17, on the income tax.
 
 **The 473 refusals.** The engine refuses below $19,540 of adjusted gross income, because a low earner may be due the earned income credit, which it does not
-work out. The brief for the blind calculator had left the credit out. PolicyEngine gives a credit in all 473 of these cases, Tax-Calculator in 245.
+work out. The brief for the blind calculator had left the credit out. PolicyEngine gives a credit in all 473 of these cases, Tax-Calculator in 245, because it simulates that some people do not claim it. With the claim made certain it gives all 473
+([review 006](../../research/reviews/006-freelancer-return.md)).
+
+**What is compared.** Two of the 22 comparisons look at the same row (the business deduction stands on two forms), so 21 of the 24 rows are covered. The two amounts typed in and
+one sum are not. The program that drew the 3,000 cases was not kept, only the cases. The first author got a brief that named most of the method, so the calculators are separate, but not
+independent in every choice.
 
 **What this does not show.** None of the three reads the law with the eyes of a professional. The authors of the models and the author of the blind
 calculator could share a misreading with us. No tax professional has reviewed the engine.

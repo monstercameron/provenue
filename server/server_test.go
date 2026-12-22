@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os/exec"
+	"slices"
 	"strings"
 	"testing"
 
@@ -158,6 +159,83 @@ func TestFreelancerReturn(t *testing.T) {
 	out = freelancer.Response{}
 	if code, raw := call("freelancer.return.v2", in, &out); code != http.StatusOK || out.Status != freelancer.Refused || out.Lines != nil || out.Result != nil || len(out.Refusals) != 1 {
 		t.Errorf("a refusal: %d %.300s", code, raw)
+	}
+}
+
+// TestFreelancerJSON sends what a careless client could send. Nothing that is missing, null, repeated or misspelled may become a zero or a no.
+func TestFreelancerJSON(t *testing.T) {
+	call := start(t)
+	var answers []string
+	for _, q := range freelancer.Questions() {
+		answers = append(answers, `"`+q.ID+`":false`)
+	}
+	good := `{"version":"` + freelancer.Version + `","taxYear":2026,"grossReceiptsCents":12000000,"expensesCents":2000000,"estimatedPaymentsCents":2300000,"answers":{` + strings.Join(answers, ",") + `}}`
+	var out freelancer.Response
+	if code, raw := call("freelancer.return.v2", []byte(good), &out); code != http.StatusOK || out.Result == nil || *out.Result != (freelancer.Result{TotalTax: 22_366_00, Overpaid: 634_00}) {
+		t.Fatalf("the whole request: %d %.300s", code, raw)
+	}
+	for _, c := range []struct{ name, old, new, about, code string }{
+		{"payments missing", `,"estimatedPaymentsCents":2300000`, ``, "estimatedPaymentsCents", "invalid"},
+		{"payments null", `2300000`, `null`, "estimatedPaymentsCents", "invalid"},
+		{"expenses missing", `,"expensesCents":2000000`, ``, "expensesCents", "invalid"},
+		{"receipts null", `12000000`, `null`, "grossReceiptsCents", "invalid"},
+		{"a fraction of a cent", `12000000`, `12000000.5`, "grossReceiptsCents", "invalid"},
+		{"an amount as text", `"expensesCents":2000000`, `"expensesCents":"2000000"`, "expensesCents", "invalid"},
+		{"an amount twice", `"expensesCents":2000000`, `"expensesCents":2000000,"expensesCents":0`, "expensesCents", "invalid"},
+		{"a misspelled amount", `"expensesCents":2000000`, `"expensesCents":2000000,"expenseCents":5`, "expenseCents", "invalid"},
+		{"other capitals", `"expensesCents":2000000`, `"expensescents":2000000`, "expensesCents", "invalid"},
+		{"an answer null", `"wages":false`, `"wages":null`, "wages", "not_answered"},
+		{"an answer missing", `"wages":false,`, ``, "wages", "not_answered"},
+		{"an answer twice", `"wages":false`, `"wages":true,"wages":false`, "wages", "invalid"},
+		{"an answer as a number", `"wages":false`, `"wages":0`, "wages", "invalid"},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			if strings.Count(good, c.old) != 1 {
+				t.Fatalf("%q is not in the request once", c.old)
+			}
+			var out freelancer.Response
+			code, raw := call("freelancer.return.v2", []byte(strings.Replace(good, c.old, c.new, 1)), &out)
+			if code != http.StatusOK || out.Status != freelancer.Refused || out.Result != nil || out.Lines != nil {
+				t.Fatalf("%d %.300s", code, raw)
+			}
+			if !slices.ContainsFunc(out.Refusals, func(r freelancer.Refusal) bool { return r.Question == c.about && r.Code == c.code }) {
+				t.Errorf("no refusal %s about %s: %+v", c.code, c.about, out.Refusals)
+			}
+		})
+	}
+	for name, body := range map[string]string{"cut off": good[:len(good)-1], "a list": `[]`, "null": `null`} {
+		if code, raw := call("freelancer.return.v2", []byte(body), nil); code == http.StatusOK && strings.Contains(raw, `"calculated"`) {
+			t.Errorf("%s: %d %.300s", name, code, raw)
+		}
+	}
+}
+
+// TestCityKeepsItsName carries Miami Beach from the electricity tax to the water tax, where the lists of places differ.
+func TestCityKeepsItsName(t *testing.T) {
+	call := start(t)
+	rule := func(name string) api.Rule {
+		r, err := find(name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return describe(r)
+	}
+	electricity, water := rule("MiamiDadeUtilityTaxElectricity"), rule("MiamiDadeUtilityTaxWater")
+	there, err1 := electricity.Choose("place", "Miami Beach")
+	here, err2 := water.Choose("place", "Miami Beach")
+	if err1 != nil || err2 != nil || there == here {
+		t.Fatalf("numbers %d and %d, errors %v and %v", there, here, err1, err2)
+	}
+	in := api.Eval(water, []int64{100_00, here})
+	if code, raw := call("rules.eval", in, nil); code != http.StatusOK || in.Choices["place"] != "Miami Beach" {
+		t.Errorf("by its name: %d %s", code, raw)
+	}
+	in.Args[1] = there
+	if code, raw := call("rules.eval", in, nil); code != http.StatusUnprocessableEntity {
+		t.Errorf("with the number from the other list: %d %s", code, raw)
+	}
+	if _, err := water.Choose("place", "Medley"); err == nil {
+		t.Error("a city that is not in the list has a number")
 	}
 }
 

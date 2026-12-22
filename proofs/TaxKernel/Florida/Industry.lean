@@ -45,7 +45,7 @@ def polPerc : Param := ⟨"flPerchloroethyleneRate", 5000000, "ucents", "$5", fs
 def pollutants : Rated :=
   { fn := "FloridaPollutantsTax", title := "Pollutants taxes", jur := "florida", cat := "excise"
     records := ["fl-pollutants-tax", "fl-perchloroethylene-tax"], cite := "ss. 206.9935, 206.9941 and 376.75, Fla. Stat. (2026); Form DR-904"
-    doc := "the coastal protection, water quality and inland protection taxes for one product and one combination of taxes. Use coastal only for qualifying first-storage exports and vessel bunkering exempt from both other taxes. Exclude direct producer exports of crude by pipeline, truck or rail without intermediate storage or stops."
+    doc := "the coastal protection, water quality and inland protection taxes for one product and one combination of taxes, rounded once on the combined rate. Use coastal only for qualifying first-storage exports and vessel bunkering exempt from both other taxes. Exclude direct producer exports of crude by pipeline, truck or rail without intermediate storage or stops."
     input := qty100 "quantity" "Gallons (solvents and lubricants) or barrels of 42 US gallons at 60°F (everything else) taxed for the first time"
     kind := ("product", "Kind of pollutant")
     first := ⟨"Gasoline or diesel or other petroleum product (barrels)", polCoastal, [polBarrel, polInland]⟩
@@ -112,7 +112,7 @@ theorem inland_eval (q b s : Int) : inland.run [q, b, s] = halfUp.run [q * inlan
 Law: s. 206.9935(1)(b), (2)(b)2., (3)(b)1.c.; s. 206.9941(1), (5): solvents, motor oil and lubricants "are exempt from the taxes imposed by s. 206.9935(1) and (3)"; s. 376.75(1); Form DR-904, Schedules A to E.
 Says: the rates of the seven product lines are 87, 7 and 4 cents a barrel and 5.9 cents, 2.5 cents and $5.059 a gallon, plus a coastal-only category at 2 cents per barrel for qualifying exports and bunkering under s. 206.9941(2), (6), (7). The tax is the nearest cent to quantity times that rate.
 Why: which of the four taxes a product bears is the hard part of the return. Adding the wrong ones is the error this rules out: solvents do not bear the barrel taxes, and dry-cleaning fluid is taxed twice.
-Limits: the rates are those the Department of Revenue lists as in force; they move with the balances of three trust funds. -/
+Limits: the rates are those the Department of Revenue lists as in force; they move with the balances of three trust funds. Form DR-904 lines 33–34 add separate columns without specifying their precision. Rounding each first can change the result. -/
 theorem pollutants_correct (q : Int) :
     pollutants.items.map Item.value = [870000, 70000, 40000, 59000, 25000, 5059000, 20000] ∧
     Nearest (pollutants.rule.run [q, 0]) (q * 870000) 1000000 ∧ Nearest (pollutants.rule.run [q, 1]) (q * 70000) 1000000 ∧ Nearest (pollutants.rule.run [q, 2]) (q * 40000) 1000000 ∧
@@ -272,23 +272,24 @@ def gasProduction : Rated :=
     input := qty100 "mcf" "Taxable gas in thousands of cubic feet at 60°F and 14.65 pounds per square inch absolute", kind := gasYears, first := ⟨"July 2026 to June 2027", gasRate26, []⟩, rest := [⟨"July 2025 to June 2026", gasRate25, []⟩], per := ucentsPerCentHundredths }
 def sulfurProduction : Rated :=
   { fn := "FloridaSulfurProductionTax", title := "Sulfur production tax", jur := "florida", cat := "excise"
-    records := ["fl-gas-sulfur-severance-tax"], cite := "s. 211.026, Fla. Stat. (2026); TIPs 25B07-02 and 26B07-02", doc := "the tax on sulfur recovered from Florida oil and gas wells, per ton as printed on the Department of Revenue's rate notice, at the rate set each July 1."
-    input := qty100 "tons" "Tons of sulfur, measured as on Form DR-144", kind := gasYears, first := ⟨"July 2026 to June 2027", sulfurRate26, []⟩, rest := [⟨"July 2025 to June 2026", sulfurRate25, []⟩], per := ucentsPerCentHundredths }
+    records := ["fl-gas-sulfur-severance-tax"], cite := "s. 211.026, Fla. Stat. (2026); TIPs 25B07-02 and 26B07-02", doc := "the tax on sulfur recovered from Florida oil and gas wells, per long ton at the Department of Revenue’s published July 1 rate."
+    input := qty100 "tons" "Long tons of sulfur (2,240 pounds each) under s. 211.01(9)", kind := gasYears, first := ⟨"July 2026 to June 2027", sulfurRate26, []⟩, rest := [⟨"July 2025 to June 2026", sulfurRate25, []⟩], per := ucentsPerCentHundredths }
 
 /-- **Gas and sulfur: quantity times the published rate, and each published rate follows from the base and index printed beside it.**
 Law: ss. 211.025(1), 211.026(1): the base rate "times" the adjustment; TIP 26B07-02: "$0.171 (Base Rate)" x "1.18627", "$2.43 (Base Rate)" x "2.59475"; TIP 25B07-02: "1.00247" and "2.62712".
 Says: the tax is the nearest cent to quantity times the rate; $0.203 and $0.171 are the base times the adjustment to a tenth of a cent, $6.31 and $6.38 to the nearest cent.
-Why: recomputing the four rates catches a misread digit, and shows that gas is rounded to a tenth of a cent and sulfur to a whole one. -/
+Why: recomputing the four rates catches a misread digit, and shows that gas is rounded to a tenth of a cent and sulfur to a whole one.
+Limits: the published sulfur base of $2.43 differs from the $2.71 in s. 211.026(2). Section 211.026(4) and the Florida Tax Handbook (2026), pp. 196–197, use long tons. -/
 theorem gas_sulfur_correct (q : Int) :
     Nearest (gasProduction.rule.run [q, 0]) (q * 203000) 1000000 ∧ Nearest (gasProduction.rule.run [q, 1]) (q * 171000) 1000000 ∧
     Nearest (sulfurProduction.rule.run [q, 0]) (q * 6310000) 1000000 ∧ Nearest (sulfurProduction.rule.run [q, 1]) (q * 6380000) 1000000 ∧
     Nearest 203 (171 * 118627) 100000 ∧ Nearest 171 (171 * 100247) 100000 ∧ Nearest 631 (243 * 259475) 100000 ∧ Nearest 638 (243 * 262712) 100000 := by
   refine ⟨near rfl, near rfl, near rfl, near rfl, ?_, ?_, ?_, ?_⟩ <;> unfold Nearest <;> omega
 
-/-- **The published sulfur rate does not follow from the statute's base rate, in either kind of ton.**
+/-- **The published sulfur rate differs from the indexed statutory base by 72 cents per long ton.**
 Law: s. 211.026(2): "The sulfur base rate shall be $2.71 per long ton."; TIP 26B07-02 starts from "$2.43 (Base Rate)" and publishes $6.31 per ton.
 Says: with the 2026 index, $2.71 gives $7.03 per long ton, or $6.28 per ton of 2,000 pounds; the base $2.71 per long ton is $2.42 per 2,000 pounds, not $2.43. None of these is the published figure.
-Why: a counterexample, and a finding: statute and notice disagree by 3 cents a short ton, or by 72 cents if the notice means long tons, as the Florida Tax Handbook says. The kernel uses the published rate, because that is what the return asks for. -/
+Why: the Florida Tax Handbook (2026) identifies $6.31 as a rate per long ton. Even a hypothetical conversion to short tons would not explain the different bases. The rule uses the published rate. -/
 theorem sulfur_base_conflict :
     Nearest 703 (271 * 259475) 100000 ∧ Nearest 628 (271 * 259475 * 2000) (100000 * 2240) ∧ Nearest 242 (271 * 2000) 2240 ∧ sulfurProduction.rule.run [100, 0] = 631 := by
   refine ⟨?_, ?_, ?_, by decide +kernel⟩ <;> unfold Nearest <;> omega
@@ -912,21 +913,34 @@ def admissionRate : Param := ⟨"flCardroomAdmissionRate", 15000, "rate", "15 pe
 def admissionLeast : Param := ⟨"flCardroomAdmissionLeast", 10, "cents", "10 cents", fsa "849.086(13)(b)", stat "849", "An admission tax equal to 15 percent of the admission charge for entrance to the licensee’s cardroom facility, or 10 cents, whichever is greater"⟩
 def cardroomAdmission : Rule :=
   { fn := "FloridaCardroomAdmissionTax", title := "Cardroom admission tax", jur := "florida", cat := "excise"
-    records := ["fl-cardroom-tax"], cite := fsa "849.086(13)(b)"
-    doc := "the tax on each person who enters a cardroom that charges a separate admission: 15% of the charge, at least 10 cents. Guests with free passes count at the regular charge; without a separate charge there is no tax."
-    inputs := [number "people" "People admitted including free guests but excluding authorized tax-free passes for staff, working press and qualifying officials" 100000000, amt "charge" "Regular admission charge for the cardroom" 10000000]
-    body := .letE "perPerson" (.ifEq (v 1) 0 0 (.max (atRate (v 1) admissionRate) admissionLeast)) <| v 0 * v 2 }
+    records := ["fl-cardroom-tax"], cite := fsa "849.086(13)(b)–(c)"
+    doc := "the monthly admission tax for a cardroom with a separate entrance charge. Apply the 10-cent minimum to each admission before rounding the total once."
+    inputs := [number "people" "Taxable admissions this month at one price, including complimentary guests at the usual charge and excluding authorized tax-free passes" 100000000,
+      amt "charge" "Separate cardroom admission charge per person, using the regular charge for complimentary guests" 10000000]
+    -- Work in hundredths of a cent. The rate is an exact whole percent and the full product fits in Int64.
+    body := .ifEq (v 1) 0 0 <|
+      halfUp.app [v 0 * .max (v 1 * (admissionRate.e * 100 / rateScale)) (admissionLeast.e * 100), 100] }
 
-/-- **Cardroom admission: 15% a head, at least a dime, and nothing without a charge.**
-Law: s. 849.086(13)(b): "15 percent of the admission charge ..., or 10 cents, whichever is greater, is imposed on each person entering the cardroom"; it applies "only if a separate admission fee is charged".
-Says: for any charge above zero the tax per person is the larger of 10 cents and the nearest cent to 15%; the dime decides up to a charge of 69 cents, and at 70 cents the tax is 11 cents. With no charge the tax is zero.
-Why: a free cardroom owes nothing while one that charges a cent owes a dime a head. The usual max(15%, 10 cents), without that test, would bill every cardroom that lets people in free. -/
+/-- **Cardroom admission tax has a 10-cent minimum per taxable admission.**
+Law: s. 849.086(13)(b) imposes "15 percent of the admission charge ... or 10 cents, whichever is greater" per entrant. Paragraph (c) requires monthly remittance.
+Says: zero charge gives zero. For a positive charge, multiply the greater of 15% and a dime by the number of admissions, then round once to cents. At 66 cents the minimum applies. At 67 cents the exact tax is 10.05 cents each.
+Why: two 70-cent admissions total 21 cents of tax. Rounding each to 11 cents would add a cent.
+Limits: one price for the group. The statute leaves the precision of collections open. This calculates a monthly amount, without rounding each collection separately. A joint ticket falls under chapter 550. -/
 theorem cardroomAdmission_correct (n c : Int) :
-    cardroomAdmission.run [n, 0] = 0 ∧ (0 < c → ∃ a, Nearest a (c * 15000) 100000 ∧ cardroomAdmission.run [n, c] = n * max a 10) ∧ (0 < c → c ≤ 69 → cardroomAdmission.run [n, c] = n * 10) ∧ cardroomAdmission.run [n, 70] = n * 11 := by
-  have e : cardroomAdmission.run [n, c] = n * (if c = 0 then 0 else max ((c * 15000 + 100000 / 2) / 100000) 10) := rfl
-  refine ⟨Int.mul_zero n, fun h => ⟨halfUp.run [c * 15000, 100000], near rfl, ?_⟩, fun h k => ?_, rfl⟩
-  · rw [e, ite_eq_right (by omega)]; rfl
-  · rw [e, ite_eq_right (by omega), show max ((c * 15000 + 100000 / 2) / 100000) 10 = 10 by omega]
+    cardroomAdmission.run [n, 0] = 0 ∧
+    (0 < c → Nearest (cardroomAdmission.run [n, c]) (n * max (c * 15) 1000) 100) ∧
+    (0 < c → c ≤ 66 → cardroomAdmission.run [n, c] = n * 10) ∧
+    cardroomAdmission.run [1, 70] = 11 ∧ cardroomAdmission.run [2, 70] = 21 := by
+  have e (h : 0 < c) : cardroomAdmission.run [n, c] = halfUp.run [n * max (c * 15) 1000, 100] := by
+    show (if c = 0 then 0 else halfUp.run [n * max (c * 15) 1000, 100]) = _
+    rw [ite_eq_right (by omega)]
+  refine ⟨rfl, fun h => near (e h), fun h k => ?_, rfl, rfl⟩
+  rw [e h, show max (c * 15) 1000 = 1000 by omega, halfUp_def]
+  omega
+
+theorem cardroomAdmission_examples :
+    cardroomAdmission.run [20, 67] = 201 ∧ cardroomAdmission.run [0, 100] = 0 ∧
+    cardroomAdmission.run [100000000, 10000000] = 150000000000000 := by decide +kernel
 
 /-! ## Vehicle dealers, aircraft, asphalt, communications, tanks and parking -/
 

@@ -88,7 +88,7 @@ inputs. Each record in `research/` states when a tax applies; a tax professional
 
 # The theorems
 
-523 headline theorems with notes, 261 supporting lemmas, 397 shipped rules.
+522 headline theorems with notes, 266 supporting lemmas, 397 shipped rules.
 
 ## The rule language and its two meanings
 
@@ -193,7 +193,7 @@ theorem PerUnit.nonneg_mono (f : PerUnit) (hr : 0 ≤ f.rate.value) (x y : Int) 
 
 ### "On each $100 or fraction thereof": a started hundred counts in full
 
-- **Law:** Florida s. 201.02(1)(a) and s. 201.08(1): "for each $100 or fractional part thereof".
+- **Law:** Florida ss. 201.02(1)(a), 201.08(1) and Rule 12B-4.012(1)(a), "on each $100 or fractional part thereof".
 - **Says:** the tax is the rate times the number of hundreds, where that number is the amount divided by $100 rounded up.
 - **Why:** multiplying by a percentage instead (0.7% rather than 70 cents per started $100) is the standard mistake with stamp taxes; it undercharges by up to one unit rate.
 
@@ -202,18 +202,7 @@ theorem PerHundred.correct (f : PerHundred) (x : Int) :
     ∃ k, Ceil k x 10000 ∧ f.rule.run [x] = k * f.rate.value
 ```
 
-### The rounding-up in "$100 or fraction thereof" costs less than one unit rate
-
-- **Law:** same.
-- **Says:** the tax is at least rate × amount / $100 and exceeds it by less than one unit rate.
-- **Why:** bounds the difference between the stamp-tax wording and a plain percentage.
-
-```lean
-theorem PerHundred.bounds (f : PerHundred) (hr : 0 ≤ f.rate.value) (x : Int) :
-    x * f.rate.value ≤ 10000 * f.rule.run [x] ∧ 10000 * f.rule.run [x] ≤ (x + 9999) * f.rate.value
-```
-
-Supporting lemmas: `Flat.eval`, `PerUnit.eval`, `PerHundred.eval`.
+Supporting lemmas: `Flat.eval`, `PerUnit.eval`, `PerHundred.eval`, `PerHundred.bounds`.
 
 
 ## Rule families with a choice
@@ -1345,7 +1334,7 @@ theorem guzzler_correct :
     (∀ t u : Int, 0 ≤ t → t ≤ u → 0 ≤ guzzler.run [u] ∧ guzzler.run [u] ≤ guzzler.run [t] ∧ guzzler.run [t] ≤ 770000)
 ```
 
-### Air ticket tax: 7.5% of the fare to the nearest cent, plus $5.30 per passenger and segment
+### Domestic flights paid for and begun in 2026 cost 7.5% of the fare plus $5.30 per taxable passenger segment
 
 - **Law:** IRC 4261(a) and (b)(1); Rev. Proc. 2025-32, sec. 4.44.
 - **Says:** after taking off the exact segment tax, what is left is the nearest cent to 7.5% of the fare; the tax is never negative.
@@ -1353,7 +1342,7 @@ theorem guzzler_correct :
 
 ```lean
 theorem airTicket_correct (fare n : Int) (hf : 0 ≤ fare) (hn : 0 ≤ n) :
-    Nearest (airTicket.run [fare, n, 0] - 530 * n) (fare * 7500) 100000 ∧ 0 ≤ airTicket.run [fare, n, 0]
+    Nearest (airTicket.run [fare, n, 0, 0] - 530 * n) (fare * 7500) 100000 ∧ 0 ≤ airTicket.run [fare, n, 0, 0]
 ```
 
 ### The two air travel examples of the Form 720 instructions
@@ -1363,7 +1352,7 @@ theorem airTicket_correct (fare n : Int) (hf : 0 ≤ fare) (hn : 0 ≤ n) :
 - **Why:** the charter example shows that segments are counted per passenger, not per aircraft.
 
 ```lean
-theorem airTicket_examples : airTicket.run [24000, 2, 0] = 2860 ∧ airTicket.run [100000, 2 * 7, 0] = 14920
+theorem airTicket_examples : airTicket.run [24000, 2, 0, 0] = 2860 ∧ airTicket.run [100000, 2 * 7, 0, 0] = 14920
 ```
 
 ### Tanning tax inside a price: price and tax always add up
@@ -1477,15 +1466,17 @@ theorem ozone_printed_rates :
     ozone.run [10000, 8, 2026] = 212300 ∧ ozone.run [10000, 9, 2026] = 19300
 ```
 
-### Fishing rods: 10% of each rod's price, never more than $10 a rod
+### Fishing rods carry a $10 cap each. Round the sale once
 
-- **Law:** IRC 4161(a)(1)(B): the tax "on any fishing rod or pole shall not exceed $10".
-- **Says:** the tax is the number of rods times the smaller of $10 and the nearest cent to 10% of one rod's price; the maximum is reached at a price of $99.95 after rounding, exactly $100 before.
-- **Why:** the cap is per rod. Applying it to an invoice total would cut the tax on a shipment to $10.
+- **Law:** IRC 4161(a)(1)(A) and (B) impose 10 percent up to $10 per rod or pole. Under 26 CFR 301.6313-1, "Fractional parts of a cent shall not be disregarded in the computation of taxes."
+- **Says:** cap each exact tax at $10, multiply by the count and take the nearest cent, halves up. One rod reaches a rounded $10 at $99.95, but two at that price cost $19.99 in tax.
+- **Why:** rounding each $90.04 rod to $9 loses 40 cents on a sale of 100.
+- **Limits:** one taxable price throughout the sale. Averaging different prices can move individual rods across the cap. The rule gives a standalone sale amount, without combining sales on a return.
 
 ```lean
 theorem rod_correct (p n : Int) :
-    (∃ t, Nearest t (p * 10000) 100000 ∧ rod.run [p, n] = min t 1000 * n) ∧ (rod.run [p, 1] = 1000 ↔ 9995 ≤ p)
+    Nearest (rod.run [p, n]) (min (p * 10000) (1000 * 100000) * n) 100000 ∧
+    (rod.run [p, 1] = 1000 ↔ 9995 ≤ p)
 ```
 
 ### Taxes per piece in whole cents are exact: air trips, arrow shafts, firearms
@@ -1591,13 +1582,14 @@ theorem fuel_all (q k use : Int) :
 
 ### Indexed travel and arrow taxes
 
-- **Law:** IRC 4261 and 4161, Rev. Proc. 2025-32 and 2026-35.
-- **Says:** the second year raises the domestic charge from $5.30 to $5.50 per segment, international charges to $24.10 or $12.10 and shaft tax from 65 to 67 cents.
-- **Why:** the passenger charge follows the payment year, which can precede travel.
+- **Law:** IRC 4261(b), (c), (e)(4)(C)–(D) and 4161(b), Rev. Procs. 2025-32 and 2026-35.
+- **Says:** use $5.30 per taxable domestic passenger segment if either payment or segment start is in 2026, $5.50 when both are in 2027. The international charges rise from $23.40 or $11.70 to $24.10 or $12.10 and the shaft tax rises from 65 to 67 cents.
+- **Why:** segment start controls unless payment came in an earlier year. A later payment cannot raise the segment charge.
+- **Limits:** the rule uses payment year for international facilities and sale year for shafts. Section 4261(e)(4)(C)–(D) specifically addresses subsection (b), leaving the cross-year choice for subsection (c) open.
 
 ```lean
-theorem excise_years (p n route yr : Int) :
-    airTicket.run [p,n,yr] = (p * 7500 + 50000) / 100000 + n * (if yr = 0 then 530 else 550) ∧
+theorem excise_years (p n route yr start : Int) :
+    airTicket.run [p,n,yr,start] = (p * 7500 + 50000) / 100000 + n * (if min yr start = 0 then 530 else 550) ∧
     airInternational.run [n,route,yr] =
       (n * (if yr = 0 then (if route = 0 then 23400000 else 11700000) else if route = 0 then 24100000 else 12100000) + 5000) / 10000 ∧
     arrowShaft.run [n,yr] = (n * (if yr = 0 then 650000 else 670000) + 5000) / 10000
@@ -1618,7 +1610,7 @@ theorem excise_eligibility (p credit markup k produced military funding : Int) :
     remittance.run [p,funding] = (if funding = 0 then (p * 1000 + 50000) / 100000 else 0)
 ```
 
-Supporting lemmas: `pick_line`, `heavyAnnual_eval`, `heavyUse_eval`, `tires_eval`, `coal_eval`, `petroleum_prior_tax`, `ozone_eval`, `betting_eval`, `heavyUse_suspension`, `excise_examples`.
+Supporting lemmas: `pick_line`, `heavyAnnual_eval`, `heavyUse_eval`, `tires_eval`, `coal_eval`, `petroleum_prior_tax`, `ozone_eval`, `rod_sale_examples`, `betting_eval`, `heavyUse_suspension`, `airTicket_cross_year`, `excise_examples`.
 
 
 ## Federal income taxes on a business and its owner, 2026
@@ -3976,12 +3968,12 @@ theorem plan_vs_november (p a : Int) (h0 : 0 ≤ a) (h : 3 * p ≤ 4 * a) :
     planTotal 400000 200000 = 189500 ∧ discounted.run [200000, 1, 30, 0] = 192000
 ```
 
-### Late property tax costs 1.5% a month; the 3% minimum matters only in April
+### Interest starts with delinquency. The first month costs 3% on real property and 1.5% on equipment
 
-- **Law:** s. 197.172(1): "18 percent per year ... except that the minimum charge ... shall be 3 percent"; (3) for personal property, without a minimum; (4) "from the first day of each month".
-- **Says:** for tangible property the interest is the nearest cent to 1.5% × months × tax. For real property it is the same from the second month on; in the first month it is 3% instead of 1.5%. Before April 1 it is zero.
-- **Why:** paying real property tax on April 1 instead of March 31 costs 3% at once, but waiting through May costs nothing more. For equipment the first day costs 1.5%.
-- **Limits:** ends when a tax certificate is sold; advertising costs and collector's fees are not included.
+- **Law:** ss. 197.162(4), 197.333 and Rule 12D-13.002 govern timely payment. Section 197.172(1), (3) and (4) charges 18 percent a year from delinquency, calculated "from the first day of each month", with a 3 percent minimum for real property before sale.
+- **Says:** zero months gives zero interest. For each positive count the personal property charge is 1.5% times months times unpaid tax, rounded once to cents. Real property costs 3% for one or two months and matches personal property thereafter.
+- **Why:** delivery to the designated office on Monday, April 2, 2029 still counts as timely after Saturday, March 31. The calendar month alone cannot decide the charge.
+- **Limits:** the caller counts the months and checks payment dates. The actual certificate sale ends this calculation even if the sale deadline moved under s. 197.402(3). Advertising costs and fees are separate.
 
 ```lean
 theorem delinquency_correct (x n k : Int) (hx : 0 ≤ x) (hn : 1 ≤ n) :
@@ -4043,7 +4035,7 @@ theorem filing_rates :
     tppNoReturn.rule.run [100000] = 25000 ∧ ([1, 7].map fun m => tppLate.rule.run [100000, m]) = [5000, 25000] ∧ tppOmitted.rule.run [100000] = 15000
 ```
 
-Supporting lemmas: `interest_eval`, `nonHomestead_eval`, `discountRate_eval`, `plan_now`, `planTotal_eval`.
+Supporting lemmas: `interest_eval`, `nonHomestead_eval`, `discountRate_eval`, `plan_now`, `planTotal_eval`, `delinquency_extension`.
 
 
 ## Florida taxes that only one industry pays
@@ -4063,7 +4055,7 @@ the federal ones in `Federal/Alcohol.lean`. Where the law does not say how to ro
 - **Law:** s. 206.9935(1)(b), (2)(b)2., (3)(b)1.c.; s. 206.9941(1), (5): solvents, motor oil and lubricants "are exempt from the taxes imposed by s. 206.9935(1) and (3)"; s. 376.75(1); Form DR-904, Schedules A to E.
 - **Says:** the rates of the seven product lines are 87, 7 and 4 cents a barrel and 5.9 cents, 2.5 cents and $5.059 a gallon, plus a coastal-only category at 2 cents per barrel for qualifying exports and bunkering under s. 206.9941(2), (6), (7). The tax is the nearest cent to quantity times that rate.
 - **Why:** which of the four taxes a product bears is the hard part of the return. Adding the wrong ones is the error this rules out: solvents do not bear the barrel taxes, and dry-cleaning fluid is taxed twice.
-- **Limits:** the rates are those the Department of Revenue lists as in force; they move with the balances of three trust funds.
+- **Limits:** the rates are those the Department of Revenue lists as in force; they move with the balances of three trust funds. Form DR-904 lines 33–34 add separate columns without specifying their precision. Rounding each first can change the result.
 
 ```lean
 theorem pollutants_correct (q : Int) :
@@ -4177,6 +4169,7 @@ theorem oilValue_correct (x : Int) :
 - **Law:** ss. 211.025(1), 211.026(1): the base rate "times" the adjustment; TIP 26B07-02: "$0.171 (Base Rate)" x "1.18627", "$2.43 (Base Rate)" x "2.59475"; TIP 25B07-02: "1.00247" and "2.62712".
 - **Says:** the tax is the nearest cent to quantity times the rate; $0.203 and $0.171 are the base times the adjustment to a tenth of a cent, $6.31 and $6.38 to the nearest cent.
 - **Why:** recomputing the four rates catches a misread digit, and shows that gas is rounded to a tenth of a cent and sulfur to a whole one.
+- **Limits:** the published sulfur base of $2.43 differs from the $2.71 in s. 211.026(2). Section 211.026(4) and the Florida Tax Handbook (2026), pp. 196–197, use long tons.
 
 ```lean
 theorem gas_sulfur_correct (q : Int) :
@@ -4185,11 +4178,11 @@ theorem gas_sulfur_correct (q : Int) :
     Nearest 203 (171 * 118627) 100000 ∧ Nearest 171 (171 * 100247) 100000 ∧ Nearest 631 (243 * 259475) 100000 ∧ Nearest 638 (243 * 262712) 100000
 ```
 
-### The published sulfur rate does not follow from the statute's base rate, in either kind of ton
+### The published sulfur rate differs from the indexed statutory base by 72 cents per long ton
 
 - **Law:** s. 211.026(2): "The sulfur base rate shall be $2.71 per long ton."; TIP 26B07-02 starts from "$2.43 (Base Rate)" and publishes $6.31 per ton.
 - **Says:** with the 2026 index, $2.71 gives $7.03 per long ton, or $6.28 per ton of 2,000 pounds; the base $2.71 per long ton is $2.42 per 2,000 pounds, not $2.43. None of these is the published figure.
-- **Why:** a counterexample, and a finding: statute and notice disagree by 3 cents a short ton, or by 72 cents if the notice means long tons, as the Florida Tax Handbook says. The kernel uses the published rate, because that is what the return asks for.
+- **Why:** the Florida Tax Handbook (2026) identifies $6.31 as a rate per long ton. Even a hypothetical conversion to short tons would not explain the different bases. The rule uses the published rate.
 
 ```lean
 theorem sulfur_base_conflict :
@@ -4445,15 +4438,19 @@ theorem gamingFees_correct (b y n : Int) (hn : 0 < n) :
     2 * (slotShare.run [b, y, n] * n) ≤ 2 * max 0 (b - y) + n ∧ 2 * max 0 (b - y) ≤ 2 * (slotShare.run [b, y, n] * n) + n
 ```
 
-### Cardroom admission: 15% a head, at least a dime, and nothing without a charge
+### Cardroom admission tax has a 10-cent minimum per taxable admission
 
-- **Law:** s. 849.086(13)(b): "15 percent of the admission charge ..., or 10 cents, whichever is greater, is imposed on each person entering the cardroom"; it applies "only if a separate admission fee is charged".
-- **Says:** for any charge above zero the tax per person is the larger of 10 cents and the nearest cent to 15%; the dime decides up to a charge of 69 cents, and at 70 cents the tax is 11 cents. With no charge the tax is zero.
-- **Why:** a free cardroom owes nothing while one that charges a cent owes a dime a head. The usual max(15%, 10 cents), without that test, would bill every cardroom that lets people in free.
+- **Law:** s. 849.086(13)(b) imposes "15 percent of the admission charge ... or 10 cents, whichever is greater" per entrant. Paragraph (c) requires monthly remittance.
+- **Says:** zero charge gives zero. For a positive charge, multiply the greater of 15% and a dime by the number of admissions, then round once to cents. At 66 cents the minimum applies. At 67 cents the exact tax is 10.05 cents each.
+- **Why:** two 70-cent admissions total 21 cents of tax. Rounding each to 11 cents would add a cent.
+- **Limits:** one price for the group. The statute leaves the precision of collections open. This calculates a monthly amount, without rounding each collection separately. A joint ticket falls under chapter 550.
 
 ```lean
 theorem cardroomAdmission_correct (n c : Int) :
-    cardroomAdmission.run [n, 0] = 0 ∧ (0 < c → ∃ a, Nearest a (c * 15000) 100000 ∧ cardroomAdmission.run [n, c] = n * max a 10) ∧ (0 < c → c ≤ 69 → cardroomAdmission.run [n, c] = n * 10) ∧ cardroomAdmission.run [n, 70] = n * 11
+    cardroomAdmission.run [n, 0] = 0 ∧
+    (0 < c → Nearest (cardroomAdmission.run [n, c]) (n * max (c * 15) 1000) 100) ∧
+    (0 < c → c ≤ 66 → cardroomAdmission.run [n, c] = n * 10) ∧
+    cardroomAdmission.run [1, 70] = 11 ∧ cardroomAdmission.run [2, 70] = 21
 ```
 
 ### Vehicle dealers: $2 a vehicle and $27 a plate, exactly
@@ -4530,7 +4527,7 @@ theorem miamiParking_correct (x r : Int) (hx : 0 ≤ x) :
     (r ≤ 15000 → Nearest (miamiParking.run [x, r]) (x * r) 100000) ∧ (15000 ≤ r → miamiParking.run [x, r] = miamiParking.run [x, 15000]) ∧ miamiParking.run [x, r] ≤ miamiParking.run [x, 15000] ∧ miamiParking.run [2000, 15000] = 300
 ```
 
-Supporting lemmas: `halfUp_def`, `near`, `inland_eval`, `tieredOil_eval`, `oilSum_heap`, `premiumNet_eval`, `cigarettes_eval`, `beverages_eval`, `half_at_most`, `industry_safe`.
+Supporting lemmas: `halfUp_def`, `near`, `inland_eval`, `tieredOil_eval`, `oilSum_heap`, `premiumNet_eval`, `cigarettes_eval`, `beverages_eval`, `half_at_most`, `cardroomAdmission_examples`, `industry_safe`.
 
 
 ## Florida sales and use tax with the county surtax
@@ -4865,12 +4862,12 @@ theorem boatTax_binds (p : Int) :
 theorem commercialRent_zero (x r : Int) : commercialRent.run [x, r, 0] = 0 ∧ Nearest (commercialRent.run [x, r, 1]) (x * (2000 + r)) 100000 ∧ commercialRent.run [1000000, 1000, 1] = 30000
 ```
 
-### The remote seller duty starts one cent above $100,000, and at once with a place in Florida
+### Remote sellers must register with physical presence or qualifying sales above $100,000
 
 - **Law:** s. 212.0596(1)(b): taxable remote sales in the previous calendar year "exceeded $100,000"; s. 212.05965(4)(b)1.: "A marketplace seller who has a physical presence in this state shall register", 2.: only "sales made outside of a marketplace" count.
-- **Says:** the answer is 1 exactly when the seller has a physical presence or its sales are above $100,000.00, and 0 otherwise. With a warehouse in Florida and $50,000 of sales the answer is 1.
+- **Says:** the answer is 1 exactly when the seller has a physical presence or its prior calendar year’s taxable remote sales outside the marketplace are above $100,000.00, and 0 otherwise. With a warehouse in Florida and $50,000 of sales the answer is 1.
 - **Why:** "exceeded" and "at least" differ by one cent, and a threshold test is the easiest place to write the wrong comparison. The earlier version told a seller with a Florida warehouse that it need not register.
-- **Limits:** what counts as a physical presence is for the user to judge.
+- **Limits:** the user determines physical presence. Provider certification affects collection under s. 212.05965(4)(a). Actual collection does not decide which sales count toward registration.
 
 ```lean
 theorem remoteSeller_correct (x p : Int) : (remoteSeller.run [x, p] = 1 ↔ p = 1 ∨ 10000000 < x) ∧ (remoteSeller.run [x, p] = 0 ↔ p ≠ 1 ∧ x ≤ 10000000) ∧ remoteSeller.run [5000000, 1] = 1
@@ -5465,12 +5462,12 @@ theorem homelessStart_correct (g : Int) :
     (homelessStart.run [g] = 1 ↔ 40000000 * 45 < g * 365) ∧ (homelessStart.run [g] = 1 ↔ 4931507 ≤ g) ∧ (homelessStart.run [g] = 0 ↔ g ≤ 4931506)
 ```
 
-### No sale of food or drink is taxed by both the county and a resort-tax city
+### The county’s 2% hotel and motel food and beverage tax and 1% food and beverage tax both exclude the three resort-tax cities in 2026
 
 - **Law:** s. 212.0306(2)(d): "Sales in cities or towns presently imposing a municipal resort tax ... are exempt from the taxes authorized by subsection (1)".
 - **Says:** in the three cities both county food taxes are zero, whatever the sales and revenue. Elsewhere the hotel tax is the nearest cent to 2%.
 - **Why:** charging both is an overcharge of up to 2% on every meal in those cities.
-- **Limits:** a city may opt in to the 1% tax by ordinance and referendum. None was found for 2026.
+- **Limits:** a city may opt in to the 1% tax by ordinance and referendum. None was found for 2026. The separate county discretionary sales surtax under s. 212.054(2)(a) can still apply.
 
 ```lean
 theorem food_tax_exclusive (x r p period : Int) :

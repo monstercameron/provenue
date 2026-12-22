@@ -70,7 +70,13 @@ def floridaFiling : List (String × List Condition) :=
      [fla "197" "The tax on this notice is estimated to be more than $100" "s. 197.222(1)" "taxes estimated to be more than $100",
       fla "197" "The owner applied to the tax collector by April 30, or is still in the plan from an earlier year, and made the first payment by July 31" "s. 197.222(1) and (2)" "on or before April 30"]),
    ("FloridaPropertyDelinquencyInterest",
-     [fla "197" "For real property: no tax certificate for this tax has been sold yet" "s. 197.172(1)" "18 percent per year from the date of delinquency until a certificate is sold",
+     [fla "197" "I used the later of April 1 after assessment and the day after 60 days from mailing the original bill" "s. 197.333"
+        "on April 1 following the year in which they are assessed or immediately after 60 days have expired from the mailing of the original tax notice, whichever is later",
+      fla "197" "For delivery to the designated office, I extended a Saturday, Sunday or legal holiday deadline through the next working day, even at zero discount" "s. 197.162(4)"
+        "the discount period, including the zero percent period, extends to the next working day, if payment is delivered to the designated collection office of the tax collector",
+      doc "rules/12D-13.002.txt" "I checked timeliness by the postmark for mail or submission to the collector's designated system for electronic payments" "Rule 12D-13.002(1)(a)-(b), F.A.C."
+        "postmarked or electronically submitted to the tax collector’s designated system before the date of delinquency are not delinquent",
+      fla "197" "For real property: no tax certificate for this tax has been sold yet" "s. 197.172(1)" "18 percent per year from the date of delinquency until a certificate is sold",
       fla "197" "For equipment and other personal property: the debt can still be collected and is not barred by age" "s. 197.172(3)" "18 percent per year from the date of delinquency until paid or barred"]),
    ("FloridaAnnualReportFee",
      [fla "607" "The business is registered with the Florida Division of Corporations and owes its regular annual report for this year" "s. 607.193(1)" "authorized to transact business in this state and is required to file an annual report",
