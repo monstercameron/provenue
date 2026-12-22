@@ -16,18 +16,26 @@ func ComputeSale(in SaleInput) (Sale, error) {
 	if err != nil {
 		return Sale{}, err
 	}
-	a, err := kernel.SalePlan{Kind: kind, Price: int64(in.Price), Place: place, Exempt: flag(in.Exempt), InHotel: flag(in.InHotel), ServesAlcohol: flag(in.ServesAlcohol),
-		RevenueLastYear: int64(in.RevenueLastYear)}.Run()
+	opened, err := orNotStated(kernel.SaleOpenedNotStated, "age of the place", in.Opened, OpenBefore, OpenFirst45Days, OpenNew)
+	if err != nil {
+		return Sale{}, err
+	}
+	p := kernel.SalePlan{Kind: kind, Price: int64(in.Price), Place: place, Exempt: flag(in.Exempt), InHotel: flag(in.InHotel), ServesAlcohol: flag(in.ServesAlcohol),
+		Opened: opened, RevenueLastYear: int64(in.RevenueLastYear), First45Days: int64(in.First45Days), Veterans: flag(in.Veterans)}
+	for _, i := range in.MoreItems {
+		p.MoreItems = append(p.MoreItems, kernel.SaleRow{Quantity: i.Quantity, ItemPrice: int64(i.Price)})
+	}
+	a, err := p.Run()
 	if err != nil {
 		return Sale{}, readable(err)
 	}
-	return Sale{Price: in.Price, Lines: linesOf(a.Answer), Tax: Money(a.Tax), Total: Money(a.Total), CashTotal: Money(a.CashTotal)}, nil
+	return Sale{Price: Money(a.BeforeTax), Lines: linesOf(a.Answer), Tax: Money(a.Tax), Total: Money(a.Total), CashTotal: Money(a.CashTotal)}, nil
 }
 
 // ComputeClosing works out the taxes when real property in Miami-Dade County changes hands.
 func ComputeClosing(in ClosingInput) (Closing, error) {
 	a, err := kernel.ClosingPlan{Price: int64(in.Price), Mortgage: int64(in.Mortgage), SingleFamily: flag(in.SingleFamily), ForeignSeller: flag(in.ForeignSeller),
-		BuyerWillLiveThere: flag(in.BuyerWillLiveThere)}.Run()
+		BuyerWillLiveThere: flag(in.BuyerWillLiveThere), UnsecuredNote: int64(in.UnsecuredNote)}.Run()
 	if err != nil {
 		return Closing{}, err
 	}

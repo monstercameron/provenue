@@ -17,13 +17,22 @@ func ComputeYear(in YearInput) (Year, error) {
 	if err != nil {
 		return Year{}, err
 	}
+	opened, err := orNotStated(kernel.BusinessYearOpenedNotStated, "age of the place", in.Opened, OpenBefore, OpenNew)
+	if err != nil {
+		return Year{}, err
+	}
+	large, err := orNotStated(kernel.BusinessYearMinimumTaxGroupNotStated, "answer", in.MinimumTaxGroup, No, Yes)
+	if err != nil {
+		return Year{}, err
+	}
 	rate, err := employerRate(in.Payroll)
 	if err != nil {
 		return Year{}, err
 	}
 	p := kernel.BusinessYearPlan{Entity: entity, Revenue: int64(in.Revenue), Expenses: int64(in.Expenses), Rate: rate, OffersCoverage: flag(in.OffersCoverage),
 		TaxableGoods: int64(in.TaxableGoods), RoomSales: int64(in.RoomSales), FoodSales: int64(in.FoodSales), Place: place, InHotel: flag(in.InHotel),
-		ServesAlcohol: flag(in.ServesAlcohol), RevenueLastYear: int64(in.RevenueLastYear), Area: area, RealProperty: int64(in.RealProperty),
+		ServesAlcohol: flag(in.ServesAlcohol), Opened: opened, RevenueLastYear: int64(in.RevenueLastYear), First45Days: int64(in.First45Days),
+		First45DaysFood: int64(in.First45DaysFood), Veterans: flag(in.Veterans), MinimumTaxGroup: large, Area: area, RealProperty: int64(in.RealProperty),
 		Equipment: int64(in.Equipment), OwnerStatus: in.OwnerStatus, OwnerOtherIncome: int64(in.OwnerOtherIncome), OwnerWages: int64(in.OwnerWages),
 		ServiceBusiness: flag(in.ServiceBusiness), MultiState: flag(in.MultiState != nil)}
 	if f := in.MultiState; f != nil {

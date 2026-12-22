@@ -86,7 +86,7 @@ inputs. Each record in `research/` states when a tax applies; a tax professional
 
 # The theorems
 
-458 headline theorems with notes, 203 supporting lemmas, 380 shipped rules.
+465 headline theorems with notes, 215 supporting lemmas, 384 shipped rules.
 
 ## The rule language and its two meanings
 
@@ -321,6 +321,8 @@ theorem all_consistent :
       (∀ c ∈ r.body.csts, ∃ p ∈ Params, p.name = c.1 ∧ p.value = c.2)) ∧
     (Rules.map (·.fn)).Nodup ∧ (Rules.map (lowerFirst ·.fn) ++ Params.map (·.name)).Nodup
 ```
+
+Supporting lemmas: `rules_scoped`, `calls_covered`, `constants_covered`, `names_distinct`, `all_names_distinct`.
 
 
 ## Federal alcohol and tobacco taxes, 2026
@@ -5406,6 +5408,41 @@ theorem tangibleTaxable_correct (a : Int) :
 Supporting lemmas: `seTax_eval`.
 
 
+## Rules for a whole sale: several items, and restaurants of any age
+
+Source: [`proofs/TaxKernel/Business/Sales.lean`](TaxKernel/Business/Sales.lean)
+
+The rules of `MiamiDade/Local.lean` take one price and last year's revenue. A sale can have more than that: an invoice with several items, each with its own $5,000 limit for the county surtax (s. 212.054(2)(b)1., Fla. Stat.), and a
+restaurant that has no last year (s. 212.0306(2)(a)3.). The plans use these rules.
+
+### The 1% tax on a new restaurant: always for 45 days, then by its own projection, and last year's revenue only once there is a last year
+
+- **Law:** s. 212.0306(2)(a)1. (last year's revenue), (2)(a)3. ("Each newly opened establishment must collect the tax ... for 45 days commencing with its first day of business. After such time a newly opened business may cease collecting the tax if its projected gross annual revenues are $400,000 or less."), (2)(b) (veterans' organizations), (2)(d) (the resort-tax cities).
+- **Says:** outside the resort-tax cities and for a seller that is no veterans' organization, the rule gives the tax by last year's revenue for an older place; the nearest cent to 1% in the first 45 days, whatever the revenue; and later 1% exactly if the revenue of the first 45 days, times 365 and divided by 45 without rounding, is above $400,000. It gives zero for a veterans' organization and in the cities.
+- **Why:** a new restaurant has no revenue last year. The earlier question about last year's revenue alone made every new restaurant exempt, although it owes the tax from the first day (review 003, point 20).
+- **Limits:** a new place may stop collecting, it need not; the rule takes it that it does. The notices to the tax collector are not checked.
+
+```lean
+theorem homelessSale_correct (x r g : Int) :
+    homelessSale.run [x, 0, r, g, 0, 0] = homelessTax.run [x, r, 0] ∧ Nearest (homelessSale.run [x, 1, r, g, 0, 0]) (x * 1000) 100000 ∧
+    (40000000 * 45 < g * 365 → Nearest (homelessSale.run [x, 2, r, g, 0, 0]) (x * 1000) 100000) ∧ (g * 365 ≤ 40000000 * 45 → homelessSale.run [x, 2, r, g, 0, 0] = 0) ∧
+    (∀ k p, homelessSale.run [x, k, r, g, 1, p] = 0) ∧ (∀ k w p, p ≠ 0 → homelessSale.run [x, k, r, g, w, p] = 0)
+```
+
+### The $5,000 limit counts for each item on an invoice, not for the invoice
+
+- **Law:** s. 212.054(2)(b)1., Fla. Stat.: "The sales amount above $5,000 on any item of tangible personal property shall not be subject to the surtax."
+- **Says:** the tax on an invoice is the nearest cent to 6% of the total plus 1% of its surtaxed part. For one item it is MiamiDadeSalesTax for a single item, and with everything surtaxed it is MiamiDadeSalesTax without the limit. Two items of $3,000 owe $420.00, while one item of $6,000 owes $410.00. State part and county part add up to the tax.
+- **Why:** the business layer took one price for a whole invoice, so two items of $3,000 were taxed as one of $6,000 and $10 too little was collected (review 003, point 20).
+
+```lean
+theorem invoice_correct (p t : Int) :
+    Nearest (invoiceTax.run [p, t]) (p * 6000 + min t p * 1000) 100000 ∧ invoiceTax.run [p, surtaxedPart.run [p]] = salesTaxHere.run [p, 1] ∧ invoiceTax.run [p, p] = salesTaxHere.run [p, 0] ∧
+    Florida.salesTaxState.run [p] + invoiceCountyPart.run [p, t] = invoiceTax.run [p, t] ∧
+    invoiceTax.run [600000, surtaxedPart.run [300000] + surtaxedPart.run [300000]] = 42000 ∧ invoiceTax.run [600000, surtaxedPart.run [600000]] = 41000
+```
+
+
 ## The period over which each tax is settled
 
 Source: [`proofs/TaxKernel/Business/Taxes.lean`](TaxKernel/Business/Taxes.lean)
@@ -5466,30 +5503,31 @@ theorem pay_split (a : Int) (n : Nat) (ha : 0 ≤ a) (hn : 1 ≤ n) :
     ∀ i : Nat, i < n → a / n ≤ payOf.run [a, n, i] ∧ payOf.run [a, n, i] ≤ a / n + 1
 ```
 
-### The four quarters of a year add up to the year, whatever the pay schedule
+### The four quarters of a year add up to the year, whatever the pay schedule, and each yearly limit is used once, also when the business changed hands
 
-- **Law:** IRC 3121(a)(1) and s. 443.1217(2)(b)2., Fla. Stat., set yearly limits; Forms 941 and RT-6 ask for the part that falls in each quarter.
-- **Says:** for any yearly pay and any number of paydays, one employee's quarterly wages add up to the yearly pay, the quarterly Social Security wages to min(pay, $184,500) and the quarterly Florida wages to min(pay, $7,000).
-- **Why:** the limits are yearly and the returns quarterly. If a quarter forgot the pay of the quarters before it, the limit would be applied four times.
-- **Limits:** which payday falls in which quarter is an assumption of the model (see the top of this file). The total does not depend on it.
+- **Law:** IRC 3121(a)(1) and s. 443.1217(2)(a)2., Fla. Stat., set yearly limits, and both count wages of a predecessor: "any remuneration ... paid ... to such individual by such predecessor during such calendar year and prior to such acquisition shall be considered as having been paid by such successor employer"; "paid to the individual by an employer or his or her predecessor". Forms 941 and RT-6 ask for the part that falls in each quarter.
+- **Says:** for any yearly pay, any number of paydays and any amount b paid earlier in the year by a predecessor, one employee's quarterly wages add up to the yearly pay; the quarterly Social Security wages to what is left of $184,500 after b, at most the pay; and the quarterly Florida wages to what is left of $7,000 after b, at most the pay. If the predecessor paid $184,500 and the successor $10,000, all of the $10,000 is wages and none of it is taxable under either limit.
+- **Why:** the limits are yearly and the returns quarterly. If a quarter forgot the pay of the quarters before it, the limit would be applied four times. The first version of this theorem had no predecessor, and was false for a buyer of a business (research/theorem-checks/round-01.md).
+- **Limits:** which payday falls in which quarter is an assumption of the model (see the top of this file). The total does not depend on it. Whether the seller is a predecessor (substantially all the property of the business or of a separate unit was acquired, and the employee worked there right before) is for the user to say.
 
 ```lean
-theorem quarters_add_up (a n : Int) (ha : 0 ≤ a) (hn : 1 ≤ n) :
+theorem quarters_add_up (a n b : Int) (ha : 0 ≤ a) (hn : 1 ≤ n) :
     quarterWages.run [a, n, 0] + quarterWages.run [a, n, 1] + quarterWages.run [a, n, 2] + quarterWages.run [a, n, 3] = a ∧
-    quarterSsWages.run [a, n, 0] + quarterSsWages.run [a, n, 1] + quarterSsWages.run [a, n, 2] + quarterSsWages.run [a, n, 3] = min a 18450000 ∧
-    quarterRtWages.run [a, n, 0] + quarterRtWages.run [a, n, 1] + quarterRtWages.run [a, n, 2] + quarterRtWages.run [a, n, 3] = min a 700000
+    quarterSsWages.run [a, n, 0, b] + quarterSsWages.run [a, n, 1, b] + quarterSsWages.run [a, n, 2, b] + quarterSsWages.run [a, n, 3, b] = min a (max 0 (18450000 - b)) ∧
+    quarterRtWages.run [a, n, 0, b] + quarterRtWages.run [a, n, 1, b] + quarterRtWages.run [a, n, 2, b] + quarterRtWages.run [a, n, 3, b] = min a (max 0 (700000 - b)) ∧
+    ([0, 1, 2, 3].map fun q => (quarterWages.run [1000000, 26, q], quarterSsWages.run [1000000, 26, q, 18450000], quarterRtWages.run [1000000, 26, q, 18450000])) = [(269234, 0, 0), (230772, 0, 0), (269228, 0, 0), (230766, 0, 0)]
 ```
 
-### The yearly federal unemployment tax does not depend on how pay is split into paychecks
+### The yearly federal unemployment tax does not depend on how pay is split into paychecks, and a predecessor's wages use up the limit
 
-- **Law:** IRC 3301 imposes the tax "for each calendar year"; 3306(b)(1) limits it to the first $7,000 paid "during any calendar year"; Form 940 multiplies the year's taxable wages once.
-- **Says:** take any two sequences of payments to an employee with the same total, equal or not, weekly or once. The taxable parts of the payments add up to the same amount, namely YearFutaWages of the total, so FutaTaxYear returns the same tax for both.
+- **Law:** IRC 3301 imposes the tax "for each calendar year"; 3306(b)(1) limits it to the first $7,000 paid "during any calendar year", counting remuneration paid by a predecessor; Form 940 multiplies the year's taxable wages once.
+- **Says:** take any two sequences of payments to an employee with the same total, equal or not, weekly or once, after the same amount b from a predecessor. The taxable parts of the payments add up to the same amount, namely YearFutaWages of the total and b, so FutaTaxYear returns the same tax for both. After $7,000 from the predecessor nothing is taxable.
 - **Why:** this is what "a yearly tax" means. The first version of the business layer added up 26 rounded paychecks and got $378.01 where Form 940 gives $378.00.
 
 ```lean
-theorem futa_split_independent (ws vs : List Int) (hw : ∀ w ∈ ws, 0 ≤ w) (hv : ∀ v ∈ vs, 0 ≤ v) (h : ws.sum = vs.sum) (r : Int) :
-    let taxable := overYear (fun w y => min w (max 0 (700000 - y))) 0
-    taxable ws = futaWages.run [ws.sum] ∧ futaYear.run [taxable ws, r] = futaYear.run [taxable vs, r]
+theorem futa_split_independent (ws vs : List Int) (hw : ∀ w ∈ ws, 0 ≤ w) (hv : ∀ v ∈ vs, 0 ≤ v) (h : ws.sum = vs.sum) (r b : Int) (hb : 0 ≤ b) :
+    let taxable := overYear (fun w y => min w (max 0 (700000 - y))) b
+    taxable ws = futaWages.run [ws.sum, b] ∧ futaYear.run [taxable ws, r] = futaYear.run [taxable vs, r] ∧ (700000 ≤ b → taxable ws = 0)
 ```
 
 ### Quarterly payroll taxes depend only on what was paid by the end of each quarter
@@ -5561,15 +5599,15 @@ theorem rt89_example :
 
 ### What is withheld in a year is the paychecks added up, within half a cent per paycheck of the yearly rate
 
-- **Law:** IRC 3102(a) (deduct "as and when paid"); 26 CFR 31.3102-1(d) (round each deduction); IRC 3121(a)(1) and 3102(f)(1) (yearly limits).
-- **Says:** for n paydays, the Social Security, Medicare and Additional Medicare Tax withheld in the year differ from 6.2% of min(pay, $184,500), 1.45% of the pay and 0.9% of the pay above $200,000 by at most n half-cents.
+- **Law:** IRC 3102(a) (deduct "as and when paid"); 26 CFR 31.3102-1(d) (round each deduction); IRC 3121(a)(1) and 3102(f)(1) (yearly limits); IRS Pub. 15 (2026), section 9: wages of a predecessor count for the wage base and for the $200,000 threshold.
+- **Says:** for n paydays, the Social Security, Medicare and Additional Medicare Tax withheld in the year after an amount b from a predecessor, differ from 6.2% of the part of the pay that lies between b and $184,500, 1.45% of the pay and 0.9% of the part above $200,000 by at most n half-cents.
 - **Why:** this difference is the one Form 941 line 7 calls "fractions of cents". It is real money that was withheld, so the sum of paychecks is the right answer here, and the bound says how far from the yearly product it can be.
 
 ```lean
-theorem withheld_year (a : Int) (n : Nat) (ha : 0 ≤ a) (hn : 1 ≤ n) :
-    (2 * (100000 * yearSs.run [a, n] - min a 18450000 * 6200) ≤ 100000 * n ∧ -(100000 * n) ≤ 2 * (100000 * yearSs.run [a, n] - min a 18450000 * 6200)) ∧
+theorem withheld_year (a b : Int) (n : Nat) (ha : 0 ≤ a) (hn : 1 ≤ n) :
+    (2 * (100000 * yearSs.run [a, n, b] - (min (a + b) 18450000 - min b 18450000) * 6200) ≤ 100000 * n ∧ -(100000 * n) ≤ 2 * (100000 * yearSs.run [a, n, b] - (min (a + b) 18450000 - min b 18450000) * 6200)) ∧
     (2 * (100000 * yearMedicare.run [a, n] - a * 1450) ≤ 100000 * n ∧ -(100000 * n) ≤ 2 * (100000 * yearMedicare.run [a, n] - a * 1450)) ∧
-    (2 * (100000 * yearAdditional.run [a, n] - max 0 (a - 20000000) * 900) ≤ 100000 * n ∧ -(100000 * n) ≤ 2 * (100000 * yearAdditional.run [a, n] - max 0 (a - 20000000) * 900))
+    (2 * (100000 * yearAdditional.run [a, n, b] - (max 0 (a + b - 20000000) - max 0 (b - 20000000)) * 900) ≤ 100000 * n ∧ -(100000 * n) ≤ 2 * (100000 * yearAdditional.run [a, n, b] - (max 0 (a + b - 20000000) - max 0 (b - 20000000)) * 900))
 ```
 
 ### Adding up rounded paychecks misses the settled tax by at most half a cent per paycheck, and it does miss
@@ -5581,10 +5619,10 @@ theorem withheld_year (a : Int) (n : Nat) (ha : 0 ≤ a) (hn : 1 ≤ n) :
 ```lean
 theorem paychecks_drift :
     (∀ (a : Int) (n : Nat), 0 ≤ a → 1 ≤ n →
-      200000 * (futaPaychecks a n - futaYear.run [futaWages.run [a], 0]) ≤ 100000 * (n + 1) ∧
-      -(100000 * (n + 1)) ≤ 200000 * (futaPaychecks a n - futaYear.run [futaWages.run [a], 0])) ∧
-    futaPaychecks 3600000 26 = 4201 ∧ futaYear.run [futaWages.run [3600000], 0] = 4200 ∧
-    9 * ssPaychecks 5000000 26 = 2789982 ∧ ssYear.run ([0, 1, 2, 3].map fun q => 9 * quarterSsWages.run [5000000, 26, q]) = 2790000
+      200000 * (futaPaychecks a n - futaYear.run [futaWages.run [a, 0], 0]) ≤ 100000 * (n + 1) ∧
+      -(100000 * (n + 1)) ≤ 200000 * (futaPaychecks a n - futaYear.run [futaWages.run [a, 0], 0])) ∧
+    futaPaychecks 3600000 26 = 4201 ∧ futaYear.run [futaWages.run [3600000, 0], 0] = 4200 ∧
+    9 * ssPaychecks 5000000 26 = 2789982 ∧ ssYear.run ([0, 1, 2, 3].map fun q => 9 * quarterSsWages.run [5000000, 26, q, 0]) = 2790000
 ```
 
 ### n equal employees owe n times the tax only where the tax is rounded per person
@@ -5716,7 +5754,7 @@ theorem totals_add_up (p : Plan) (k : Nat) (pick : Step → Bool) (h : p.totals 
     out.getD (p.first + k) 0 = addUp out (linesAt pick p.first p.steps)
 ```
 
-Supporting lemmas: `_root_.TaxKernel.InRange.append`, `_root_.TaxKernel.FitsAll.append`, `fits_of_all`, `inDom_range`, `_root_.TaxKernel.InRange.tail`, `allWithin_sound`, `step_sound`, `steps_sound`, `addRow_sound`, `addRows_sound`, `start_range`, `sums_fit`, `plan_sound`, `run_vals`, `vals_prefix`, `vals_get`, `eval_fold`, `eval_sumVars`, `addUp_congr`, `addRow_length`, `addRows_length`, `inDom_length`.
+Supporting lemmas: `_root_.TaxKernel.InRange.append`, `_root_.TaxKernel.FitsAll.append`, `fits_of_all`, `inDom_range`, `_root_.TaxKernel.InRange.tail`, `allWithin_sound`, `step_sound`, `steps_sound`, `addRow_sound`, `addRows_sound`, `start_range`, `sums_fit`, `plan_sound`, `run_vals`, `vals_prefix`, `vals_get`, `guards_get`, `addRow_len`, `addRow_get`, `addRows_get`, `eval_fold`, `eval_sumVars`, `addUp_congr`, `addRows_length`, `inDom_length`.
 
 
 ## What is proved about the plans
@@ -5792,7 +5830,7 @@ theorem no_estimate_added_up : ∀ p ∈ Plans, ∀ (k : Nat) (s : Step), p.step
 theorem estimates_listed : Plans.map (fun p => (p.name, p.estimates)) =
     [("Paycheck", ["employerSocialSecurity", "employerMedicare", "futa", "reemployment", "employerTax", "employerCost"]), ("Sale", []), ("Closing", []), ("PropertyBill", []), ("PayrollYear", []),
      ("BusinessYear", ["goodsStateTax", "goodsCountyTax", "roomsStateTax", "roomsCountyTax", "roomTourist", "roomSports", "roomConvention", "roomMiamiBeach", "roomBalHarbour", "roomSurfside",
-       "foodStateTax", "foodCountyTax", "foodHotel", "foodHomeless", "foodMiamiBeach", "foodBalHarbour", "foodSurfside", "floridaCollected", "countyCollected", "allCollected"])]
+       "foodStateTax", "foodCountyTax", "foodHotel", "foodHomeless", "foodHomelessStart", "foodHomelessLater", "foodMiamiBeach", "foodBalHarbour", "foodSurfside", "floridaCollected", "countyCollected", "allCollected"])]
 ```
 
 ### The checks reject the mistakes they were made for
@@ -5828,38 +5866,53 @@ theorem year_totals_cover_all_lines (ρ : Env) (rows : List Env) (out : Env) (h 
     yearPlan.get out "allBusiness" + yearPlan.get out "allOwner" + yearPlan.get out "allCollected" = addUp out (linesAt anyLine yearPlan.first yearPlan.steps)
 ```
 
-Supporting lemmas: `plans_checked`, `plain_congr`, `plainL_congr`, `value_congr`, `stepsScoped_get`, `value_of`, `addUp_split`, `linesAt_congr`.
+Supporting lemmas: `plans_checked`, `plain_congr`, `plainL_congr`, `applies_congr`, `value_congr`, `stepsScoped_get`, `run_parts`, `guard_holds`, `value_of`, `guard_of`, `addUp_split`, `linesAt_congr`.
 
 
 ## Plan by plan: the right taxes, for the right place, on the right amount
 
 Source: [`proofs/TaxKernel/Business/Cases.lean`](TaxKernel/Business/Cases.lean)
 
-### A paycheck adds up, and its two totals are the ones proved for a single paycheck
+### A paycheck adds up, and a 401(k) deferral lowers the income tax base and nothing else
 
-- **Law:** IRC 3102, 3402, 3403 (withholding); 3111, 3301, s. 443.131, Fla. Stat. (the employer's taxes).
-- **Says:** for every accepted paycheck, "withheld" equals the rule PaycheckTaxesWithheld, "employer tax" equals EmployerPayrollTaxes without a credit reduction, take-home pay plus the amount withheld is the gross pay whenever the taxes do not exceed it, and the cost to the employer is the gross pay plus the employer's taxes.
-- **Why:** the lines are listed one by one and the totals were proved on composite rules. This says that both are the same sum, so no tax is missing from the list.
+- **Law:** IRC 3102, 3402, 3403 (withholding); 3111, 3301, s. 443.131, Fla. Stat. (the employer's taxes); IRS Pub. 15 (2026), section 15, table 3: elective deferrals to a 401(k) plan are "Generally exempt" from income tax withholding and "Taxable" for Social Security, Medicare and FUTA; s. 443.1217(1), Fla. Stat. (all remuneration for employment).
+- **Says:** for every accepted paycheck with gross pay w and deferral k, the income tax withheld is the one for a paycheck of w - k; the Social Security, Medicare and Additional Medicare lines and all four employer taxes are those for w, so the employer's total is EmployerPayrollTaxes of the gross pay and does not depend on k. Take-home pay is gross pay less the deferral less the tax withheld, or zero if the taxes are higher. Without a deferral, "withheld" is PaycheckTaxesWithheld and take-home pay is NetPay.
+- **Why:** one number used to serve as gross pay and as the base of every tax. With a deferral either the income tax was too high or the Social Security tax too low (review 003, point 23).
+- **Limits:** traditional deferrals up to the yearly limit of $24,500. Catch-up and Roth contributions, and other benefits taken from pay, are not modelled.
 
 ```lean
-theorem paycheck_adds_up (w p st bx o d c x y r : Int) (out : Env) (h : paycheckPlan.run [w, p, st, bx, o, d, c, x, y, r] [] = some out) (h0 : 0 ≤ w)
-    (h1 : 0 ≤ paycheckPlan.get out "withheld") (h2 : paycheckPlan.get out "withheld" ≤ w) :
-    paycheckPlan.get out "withheld" = Composite.withheld.run [w, p, st, bx, o, d, c, x, y] ∧
+theorem paycheck_adds_up (w p st bx o d c x y r k : Int) (out : Env) (h : paycheckPlan.run [w, p, st, bx, o, d, c, x, y, r, k] [] = some out) :
+    paycheckPlan.get out "incomeTax" = federalWithholding.run [w - k, p, st, bx, o, d, c, x] ∧
+    paycheckPlan.get out "withheld" = federalWithholding.run [w - k, p, st, bx, o, d, c, x] + ssEmployee.run [w, y] + medicareEmployee.run [w] + additionalMedicare.run [w, y] ∧
     paycheckPlan.get out "employerTax" = Composite.employerTaxes.run [w, y, 0, r] ∧
-    paycheckPlan.get out "net" + paycheckPlan.get out "withheld" = w ∧
-    paycheckPlan.get out "employerCost" = w + paycheckPlan.get out "employerTax"
+    paycheckPlan.get out "net" = max 0 (w - k - paycheckPlan.get out "withheld") ∧
+    paycheckPlan.get out "employerCost" = w + paycheckPlan.get out "employerTax" ∧
+    (k = 0 → paycheckPlan.get out "withheld" = Composite.withheld.run [w, p, st, bx, o, d, c, x, y] ∧ paycheckPlan.get out "net" = Composite.netPay.run [w, p, st, bx, o, d, c, x, y])
+```
+
+### The reviewer's paycheck: $1,000 a week with $100 for the 401(k) plan
+
+- **Law:** as above; IRS Pub. 15-T (2026) for the income tax.
+- **Says:** single, no year-to-date pay, a Florida rate of 2.7%: $66.08 income tax, $62.00 Social Security, $14.50 Medicare, take-home pay $757.42; the employer owes $62.00, $14.50, $6.00 of FUTA and $27.00 to Florida. A deferral above the gross pay is refused.
+- **Why:** these amounts were worked out by the reviewer from the archived publications and not by this program (research/reviews/003-reading-of-the-law.md, point 23).
+
+```lean
+theorem deferral_example :
+    (paycheckPlan.run [100000, 52, 0, 0, 0, 0, 0, 0, 0, 2700, 10000] []).map (fun o => ["incomeTax", "socialSecurity", "medicare", "net", "employerSocialSecurity", "employerMedicare", "futa", "reemployment"].map (paycheckPlan.get o)) =
+      some [6608, 6200, 1450, 75742, 6200, 1450, 600, 2700] ∧
+    paycheckPlan.run [100000, 52, 0, 0, 0, 0, 0, 0, 0, 2700, 100001] [] = none
 ```
 
 ### On every sale exactly the taxes that the law puts there, and never another city's
 
 - **Law:** ss. 212.05, 212.054, 125.0104(3)(b) and (l), 212.0305(4)(b), 212.0306(1) and (2)(d), Fla. Stat.; the resort tax codes of Miami Beach, Bal Harbour and Surfside.
-- **Says:** for each of the 5 kinds of sale, 4 kinds of place, exempt or not, in a hotel or not, with or without alcohol, and for every price and every revenue of last year, the rules that apply are the ones in the table `lawful`, in this order. The table is written from the statutes, next to this theorem.
+- **Says:** for each of the 5 kinds of sale, 4 kinds of place, exempt or not, in a hotel or not, with or without alcohol, and for every price, age and revenue of the place, the rules that apply are the ones in the table `lawful`, in this order. The table is written from the statutes, next to this theorem.
 - **Why:** this choice was made by `switch` statements in Go. Now it is compared with an independent table in all 160 cases, for all amounts.
-- **Limits:** the homeless and domestic violence tax is listed as applying wherever alcohol is served outside hotels; the $400,000 revenue test is inside its rule (`homelessTax_correct`), and the line is left out when the tax is zero.
+- **Limits:** the homeless and domestic violence tax is listed as applying wherever alcohol is served outside hotels; the tests of revenue and opening date are inside its rule (`homelessSale_correct`), and the line is left out when the tax is zero.
 
 ```lean
-theorem sale_has_exactly_the_lawful_taxes (kind : Fin 5) (place : Fin 4) (exempt hotel alcohol : Bool) (price last : Int) :
-    applied [(kind : Nat), price, (place : Nat), bit01 exempt, bit01 hotel, bit01 alcohol, last] salePlan.steps = lawful kind place exempt hotel alcohol
+theorem sale_has_exactly_the_lawful_taxes (kind : Fin 5) (place : Fin 4) (exempt hotel alcohol : Bool) (price status last first veterans : Int) :
+    applied ([((kind : Nat) : Int), price, ((place : Nat) : Int), bit01 exempt, bit01 hotel, bit01 alcohol, status, last, first, veterans] ++ salePlan.start) salePlan.steps = lawful kind place exempt hotel alcohol
 ```
 
 ### The tax on a sale is the sum computed by the independent composite rules
@@ -5869,9 +5922,23 @@ theorem sale_has_exactly_the_lawful_taxes (kind : Fin 5) (place : Fin 4) (exempt
 - **Why:** AllRoomTaxes was proved against the published total rates (13%, 14% and 11%) before plans existed. Agreement ties the list of lines to those totals.
 
 ```lean
-theorem sale_total_is_right (place : Fin 4) (hotel alcohol : Bool) (kind : Fin 5) (price last : Int) (out : Env)
-    (h : salePlan.run [(kind : Nat), price, (place : Nat), 0, bit01 hotel, bit01 alcohol, last] [] = some out) :
-    salePlan.get out "tax" = saleTotal kind place hotel alcohol price last ∧ salePlan.get out "total" = price + salePlan.get out "tax"
+theorem sale_total_is_right (place : Fin 4) (hotel alcohol : Bool) (kind : Fin 5) (price status last first veterans : Int) (out : Env)
+    (h : salePlan.run [(kind : Nat), price, (place : Nat), 0, bit01 hotel, bit01 alcohol, status, last, first, veterans] [] = some out) :
+    salePlan.get out "tax" = saleTotal kind place hotel alcohol price status last first veterans ∧ salePlan.get out "total" = price + salePlan.get out "tax"
+```
+
+### On an invoice, the $5,000 surtax limit counts for each item, and one rounding for the whole
+
+- **Law:** s. 212.054(2)(b)1., Fla. Stat. ("on any item of tangible personal property"); s. 212.12(10) (one calculation for the sale).
+- **Says:** for every accepted sale that is not exempt and not a boat, with any list of further items (quantity and price of one), the two sales tax lines add up to MiamiDadeSalesTaxInvoice on two sums. The first is the price of everything. The second is the part under the surtax: for each item its price up to $5,000, times the quantity, and a service, room or meal in full. Two items of $3,000 owe $420.00; one of $6,000 owes $410.00.
+- **Why:** the plan had room for one price. A user with two items had to enter their sum, and $10 too little was collected (review 003, point 20).
+- **Limits:** which things form one item (sold in bulk or as one working unit) is for the user to say.
+
+```lean
+theorem surtax_limit_per_item (kind price place hotel alcohol status last first veterans : Int) (hk : kind ≤ 3) (h0 : 0 ≤ kind) (items : List (Int × Int)) (out : Env)
+    (h : salePlan.run [kind, price, place, 0, hotel, alcohol, status, last, first, veterans] (itemRows items) = some out) :
+    salePlan.get out "salesStateTax" + salePlan.get out "salesCountyTax" =
+      invoiceTax.run [price + (items.map fun i => i.1 * i.2).sum, (if kind = 0 then min price 500000 else price) + (items.map fun i => i.1 * min i.2 500000).sum]
 ```
 
 ### A room or food tax without a place is refused, not guessed
@@ -5881,20 +5948,21 @@ theorem sale_total_is_right (place : Fin 4) (hotel alcohol : Bool) (kind : Fin 5
 - **Why:** an unknown place used to count as "elsewhere in the county", which charges the tourist taxes and leaves out the city's.
 
 ```lean
-theorem place_must_be_stated (kind : Int) (hk : kind = 2 ∨ kind = 3) (price hotel alcohol last : Int) :
-    salePlan.run [kind, price, 4, 0, hotel, alcohol, last] [] = none
+theorem place_must_be_stated (kind : Int) (hk : kind = 2 ∨ kind = 3) (price hotel alcohol status last first veterans : Int) :
+    salePlan.run [kind, price, 4, 0, hotel, alcohol, status, last, first, veterans] [] = none
 ```
 
 ### Buying property: which taxes, and what they add up to
 
-- **Law:** ss. 201.02, 201.031 and 125.0167 (deed), 201.08 and 199.133 (mortgage), Fla. Stat.; IRC 1445 (foreign seller).
-- **Says:** for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt; and the amount withheld is ForeignSellerWithholding if the seller is a foreign person, otherwise zero.
-- **Why:** MiamiDadeDeedTax was proved on the county's official examples with and without the surtax. The plan must agree with it.
+- **Law:** ss. 201.02, 201.031 and 125.0167 (deed), 201.08(1)(b) and 199.133 (mortgage), 201.08(1)(a) (separate note), Fla. Stat.; IRC 1445 (foreign seller).
+- **Says:** for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt, plus the stamp tax on a separate unsecured note; and the amount withheld is ForeignSellerWithholding if the seller is a foreign person, otherwise zero.
+- **Why:** MiamiDadeDeedTax was proved on the county's official examples with and without the surtax. The plan must agree with it. A note beside the mortgage was left out before (review 003, point 22).
+- **Limits:** every party to the documents can be made to pay the stamp taxes; the plan shows them as the buyer's. One note only: the limit of $2,450 counts for each document.
 
 ```lean
-theorem closing_total (price debt home foreign_ lives : Int) (hh : home = 0 ∨ home = 1) (hf : foreign_ = 0 ∨ foreign_ = 1) (out : Env)
-    (h : closingPlan.run [price, debt, home, foreign_, lives] [] = some out) :
-    closingPlan.get out "total" = MiamiDade.deedTotal.run [price, home] + Florida.mortgage.rule.run [debt] + Florida.intangible.rule.run [debt] ∧
+theorem closing_total (price debt home foreign_ lives note : Int) (hh : home = 0 ∨ home = 1) (hf : foreign_ = 0 ∨ foreign_ = 1) (out : Env)
+    (h : closingPlan.run [price, debt, home, foreign_, lives, note] [] = some out) :
+    closingPlan.get out "total" = MiamiDade.deedTotal.run [price, home] + Florida.mortgage.rule.run [debt] + Florida.intangible.rule.run [debt] + Florida.note.run [note] ∧
     closingPlan.get out "withheld" = if foreign_ = 1 then firpta.run [price, lives] else 0
 ```
 
@@ -5917,17 +5985,32 @@ theorem bill_is_for_one_place (value : Int) (area : Fin 38) (out : Env) (h : pro
 ### A year of payroll for one group: withholding is per employee, the employer's taxes are per return
 
 - **Law:** IRC 3102(a) and 3402(a) (withholding from each payment); Forms 941 and RT-6 (each quarter) and 940 (the year) on the wages of all employees.
-- **Says:** for n employees with yearly pay a on p paydays, the Social Security, Medicare and income tax withheld are n times one employee's paychecks added up. The employer's taxes are computed on n times one employee's taxable wages: four quarters for Social Security and Florida, one year for FUTA.
+- **Says:** for n employees with yearly pay a on p paydays, each of whom defers k into a 401(k) plan, the Social Security and Medicare withheld are n times one employee's paychecks added up; the income tax withheld is n times that on a year's pay of a - k. The deferral changes no other tax. An amount b that a predecessor paid to each of them counts against the yearly limits. The employer's taxes are computed on n times one employee's taxable wages: four quarters for Social Security and Florida, one year for FUTA.
 - **Why:** this is the correction of the old code, which multiplied one employee's rounded employer taxes by n. `headcount_counterexample` shows the difference.
 
 ```lean
-theorem payroll_year_settles (rate n a p st bx o d c x : Int) (hn : 1 ≤ n) (out : Env) (h : payrollPlan.run [rate] [[n, a, p, st, bx, o, d, c, x]] = some out) :
-    payrollPlan.get out "yearIncomeTax" = n * yearIncomeTax.run [a, p, st, bx, o, d, c, x] ∧
-    payrollPlan.get out "yearSocialSecurity" = n * yearSs.run [a, p] ∧ payrollPlan.get out "yearMedicare" = n * yearMedicare.run [a, p] ∧
-    payrollPlan.get out "yearEmployerSocialSecurity" = ssYear.run ([0, 1, 2, 3].map fun q => n * quarterSsWages.run [a, p, q]) ∧
+theorem payroll_year_settles (rate n a p st bx o d c x k b : Int) (hn : 1 ≤ n) (out : Env) (h : payrollPlan.run [rate] [[n, a, p, st, bx, o, d, c, x, k, b]] = some out) :
+    payrollPlan.get out "yearIncomeTax" = n * yearIncomeTax.run [max 0 (a - k), p, st, bx, o, d, c, x] ∧
+    payrollPlan.get out "yearSocialSecurity" = n * yearSs.run [a, p, b] ∧ payrollPlan.get out "yearMedicare" = n * yearMedicare.run [a, p] ∧
+    payrollPlan.get out "yearEmployerSocialSecurity" = ssYear.run ([0, 1, 2, 3].map fun q => n * quarterSsWages.run [a, p, q, b]) ∧
     payrollPlan.get out "yearEmployerMedicare" = medicareYear.run ([0, 1, 2, 3].map fun q => n * quarterWages.run [a, p, q]) ∧
-    payrollPlan.get out "yearFuta" = futaYear.run [n * futaWages.run [a], 0] ∧
-    payrollPlan.get out "yearReemployment" = rtYear.run ([0, 1, 2, 3].map (fun q => n * quarterRtWages.run [a, p, q]) ++ [rate])
+    payrollPlan.get out "yearFuta" = futaYear.run [n * futaWages.run [a, b], 0] ∧
+    payrollPlan.get out "yearReemployment" = rtYear.run ([0, 1, 2, 3].map (fun q => n * quarterRtWages.run [a, p, q, b]) ++ [rate])
+```
+
+### Take-home pay of a year, with 401(k) deferrals
+
+- **Law:** IRS Pub. 15 (2026), section 15, table 3; IRC 402(g)(1) and Notice 2025-67 for the yearly limit of $24,500.
+- **Says:** for every accepted payroll, the year's take-home pay is wages less deferrals less the tax withheld, or zero if that is negative. For ten employees at $1,000 a week who each defer $100 a week, $34,361.60 of income tax, $32,240.00 of Social Security and $7,540.00 of Medicare are withheld and $393,858.40 is left; the employer owes the same $32,240.00 and $7,540.00 as without deferrals. A group that defers more than its pay, or more than the limit, is refused.
+- **Why:** 52 paychecks of the example `deferral_example`, times ten. It ties the yearly plan to the single paycheck.
+
+```lean
+theorem payroll_year_net :
+    (∀ (rate : Int) (rows : List Env) (out : Env), payrollPlan.run [rate] rows = some out →
+      payrollPlan.get out "net" = max 0 (payrollPlan.get out "totalWages" - payrollPlan.get out "deferredTotal" - payrollPlan.get out "withheld")) ∧
+    (payrollPlan.run [2700] [[10, 5200000, 52, 0, 0, 0, 0, 0, 0, 520000, 0]]).map (fun o => ["yearIncomeTax", "yearSocialSecurity", "yearMedicare", "net", "yearEmployerSocialSecurity", "yearEmployerMedicare"].map (payrollPlan.get o)) =
+      some [3436160, 3224000, 754000, 39385840, 3224000, 754000] ∧
+    payrollPlan.run [2700] [[1, 100000, 52, 0, 0, 0, 0, 0, 0, 100001, 0]] = none ∧ payrollPlan.run [2700] [[1, 5200000, 52, 0, 0, 0, 0, 0, 0, 2450001, 0]] = none
 ```
 
 ### Equal employees may be listed together or in several groups
@@ -5937,9 +6020,9 @@ theorem payroll_year_settles (rate n a p st bx o d c x : Int) (hn : 1 ≤ n) (ou
 - **Why:** here "n equal employees count n times" is true without any rounding error, because the totals are exact and rounding comes after them. In the old code the split could change the answer.
 
 ```lean
-theorem groups_can_be_split (rate m n a p st bx o d c x : Int) (acc : Env) :
-    addRow ([rate] ++ [m + n, a, p, st, bx, o, d, c, x]) payrollPlan.sums acc =
-    addRow ([rate] ++ [n, a, p, st, bx, o, d, c, x]) payrollPlan.sums (addRow ([rate] ++ [m, a, p, st, bx, o, d, c, x]) payrollPlan.sums acc)
+theorem groups_can_be_split (rate m n a p st bx o d c x k b : Int) (acc : Env) :
+    addRow ([rate] ++ [m + n, a, p, st, bx, o, d, c, x, k, b]) payrollPlan.sums acc =
+    addRow ([rate] ++ [n, a, p, st, bx, o, d, c, x, k, b]) payrollPlan.sums (addRow ([rate] ++ [m, a, p, st, bx, o, d, c, x, k, b]) payrollPlan.sums acc)
 ```
 
 ### The restaurant of the examples: nine employees, one year
@@ -5950,8 +6033,33 @@ theorem groups_can_be_split (rate m n a p st bx o d c x : Int) (acc : Env) :
 
 ```lean
 theorem restaurant_year :
-    (payrollPlan.run [2700] [[8, 3900000, 26, 0, 0, 0, 0, 0, 0], [1, 7200000, 26, 1, 0, 0, 0, 0, 0]]).map (fun o => ["yearEmployerSocialSecurity", "yearEmployerMedicare", "yearFuta", "yearReemployment",
+    (payrollPlan.run [2700] [[8, 3900000, 26, 0, 0, 0, 0, 0, 0, 0, 0], [1, 7200000, 26, 1, 0, 0, 0, 0, 0, 0, 0]]).map (fun o => ["yearEmployerSocialSecurity", "yearEmployerMedicare", "yearFuta", "yearReemployment",
       "yearSocialSecurity", "yearMedicare"].map (payrollPlan.get o)) = some [2380800, 556800, 37800, 170100, 2380794, 556790]
+```
+
+### A corporation that may owe the corporate minimum tax gets no total
+
+- **Law:** IRC 55(b)(2) (15% of adjusted financial statement income for an applicable corporation, zero for any other); 59(k)(1)(B) (three-year average above $1,000,000,000).
+- **Says:** whenever the plan gives an answer for a C corporation, the user has answered "No" to the question about such a group. "Yes" and "Not stated" are refused, whatever the other inputs.
+- **Why:** the plan does not compute this tax, because it needs the group's financial statements. A total without it looked complete (review 003, point 21).
+- **Limits:** the answer is taken as given. The base erosion tax for groups with receipts of $500,000,000 or more is named in the answer's list of things left out and is not asked.
+
+```lean
+theorem minimum_tax_is_asked (ρ : Env) (rows : List Env) (out : Env) (h : yearPlan.run ρ rows = some out) (hc : isCorporation out) : yearPlan.get out "minimumTaxGroup" = 0
+```
+
+### A restaurant that opens during the year owes the homeless and domestic violence tax from its first day
+
+- **Law:** s. 212.0306(2)(a)3., Fla. Stat.
+- **Says:** with $500,000 of food and drink sales in the year, $60,000 of them in the first 45 days: the first 45 days cost $600.00. The projection from $60,000 is $486,666.67 a year, so the rest costs $4,400.00 more. With $45,000 in the first 45 days the projection is $365,000, and only $450.00 is due. If the user does not say when the place opened, there is no answer.
+- **Why:** with last year's revenue as the only question, a new restaurant entered zero and got no tax at all (review 003, point 20).
+
+```lean
+theorem new_restaurant :
+    (yearPlan.run (restaurantInputs [("opened", 1), ("first45Days", 6000000), ("first45DaysFood", 6000000)]) []).map (fun o => ["foodHomeless", "foodHomelessStart", "foodHomelessLater"].map (yearPlan.get o)) = some [0, 60000, 440000] ∧
+    (yearPlan.run (restaurantInputs [("opened", 1), ("first45Days", 4500000), ("first45DaysFood", 4500000)]) []).map (fun o => ["foodHomeless", "foodHomelessStart", "foodHomelessLater"].map (yearPlan.get o)) = some [0, 45000, 0] ∧
+    (yearPlan.run (restaurantInputs [("opened", 0), ("revenueLastYear", 40000001)]) []).map (fun o => yearPlan.get o "foodHomeless") = some 500000 ∧
+    yearPlan.run (restaurantInputs [("opened", 2)]) [] = none
 ```
 
 ### Florida first, then federal: the order of a corporation's income taxes
@@ -6393,3 +6501,7 @@ Rules built from a family are covered by the family's theorems, which hold for e
 | `YearAdditionalMedicareWithheld` | its own theorems |
 | `YearIncomeTaxWithheld` | its own theorems |
 | `AcaPaymentNoCoverageYear` | its own theorems |
+| `HomelessTaxOnSale` | its own theorems |
+| `SurtaxedPartOfItem` | its own theorems |
+| `MiamiDadeSalesTaxInvoice` | its own theorems |
+| `MiamiDadeSalesTaxInvoiceCountyPart` | its own theorems |

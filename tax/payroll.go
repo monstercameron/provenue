@@ -41,8 +41,11 @@ type W4 struct {
 
 // PaycheckInput describes one paycheck.
 type PaycheckInput struct {
+	// Wages is the gross pay.
 	Wages Money `json:"wages"`
-	// YTDWages is what this employer already paid this employee this year, before this check.
+	// Deferral is the part of it that the employee puts into a 401(k) plan before tax. It lowers the income tax withheld and no other tax.
+	Deferral Money `json:"deferral,omitempty"`
+	// YTDWages is what this employer, or the previous owner of the business, already paid this employee this year, before this check.
 	YTDWages  Money        `json:"ytdWages"`
 	Frequency PayFrequency `json:"frequency"`
 	W4        W4           `json:"w4"`
@@ -53,7 +56,9 @@ type PaycheckInput struct {
 // Paycheck is the answer to "what happens to this gross pay". The amounts withheld are exact. The employer's own taxes are settled on quarterly and
 // yearly returns for all employees together, so for one paycheck they are estimates.
 type Paycheck struct {
-	Gross       Money  `json:"gross"`
+	Gross Money `json:"gross"`
+	// Deferral went into the employee's 401(k) plan. Net is what is left of Gross after Deferral and Withheld.
+	Deferral    Money  `json:"deferral,omitempty"`
 	Lines       []Line `json:"lines"`
 	Withheld    Money  `json:"withheld"`
 	Net         Money  `json:"net"`
@@ -67,11 +72,11 @@ type Paycheck struct {
 func ComputePaycheck(in PaycheckInput) (Paycheck, error) {
 	a, err := kernel.PaycheckPlan{Wages: int64(in.Wages), Periods: int64(in.Frequency), Status: int64(in.W4.Status), Box: flag(in.W4.TwoJobs),
 		OtherIncome: int64(in.W4.OtherIncome), Deductions: int64(in.W4.Deductions), Credits: int64(in.W4.Credits), Extra: int64(in.W4.Extra),
-		YtdWages: int64(in.YTDWages), Rate: in.ReemploymentRate}.Run()
+		YtdWages: int64(in.YTDWages), Rate: in.ReemploymentRate, Deferral: int64(in.Deferral)}.Run()
 	if err != nil {
-		return Paycheck{}, err
+		return Paycheck{}, readable(err)
 	}
-	return Paycheck{Gross: in.Wages, Lines: linesOf(a.Answer), Withheld: Money(a.Withheld), Net: Money(a.Net), EmployerTax: Money(a.EmployerTax),
+	return Paycheck{Gross: in.Wages, Deferral: in.Deferral, Lines: linesOf(a.Answer), Withheld: Money(a.Withheld), Net: Money(a.Net), EmployerTax: Money(a.EmployerTax),
 		EmployerCost: Money(a.EmployerCost), Estimate: a.Estimated("employerTax")}, nil
 }
 
@@ -81,6 +86,10 @@ type PayrollYearInput struct {
 	AnnualWages Money        `json:"annualWages"`
 	Frequency   PayFrequency `json:"frequency"`
 	W4          W4           `json:"w4"`
+	// Deferral is what one employee puts into a 401(k) plan in the year before tax, the same part of every paycheck.
+	Deferral Money `json:"deferral,omitempty"`
+	// PredecessorWages is what the previous owner of the business paid each of them earlier this year. It counts against the yearly limits.
+	PredecessorWages Money `json:"predecessorWages,omitempty"`
 	// ReemploymentRate belongs to the employer, not to the group: all groups of a business must state the same rate.
 	ReemploymentRate int64 `json:"reemploymentRate"`
 }
@@ -89,7 +98,9 @@ type PayrollYearInput struct {
 // computed once for each quarterly or yearly return, on the wages of all employees.
 type PayrollYear struct {
 	Wages       Money  `json:"wages"`
+	Deferred    Money  `json:"deferred,omitempty"`
 	Withheld    Money  `json:"withheld"`
+	Net         Money  `json:"net"`
 	EmployerTax Money  `json:"employerTax"`
 	Lines       []Line `json:"lines"`
 }
@@ -127,11 +138,12 @@ func ComputePayrollYear(groups ...PayrollYearInput) (PayrollYear, error) {
 	if err != nil {
 		return PayrollYear{}, readable(err)
 	}
-	return PayrollYear{Wages: Money(a.Wages), Withheld: Money(a.Withheld), EmployerTax: Money(a.EmployerTax), Lines: linesOf(a.Answer)}, nil
+	return PayrollYear{Wages: Money(a.Wages), Deferred: Money(a.Deferred), Withheld: Money(a.Withheld), Net: Money(a.Net), EmployerTax: Money(a.EmployerTax), Lines: linesOf(a.Answer)}, nil
 }
 
 // row gives the group as the kernel wants it. Both yearly plans take the same rows.
 func (g PayrollYearInput) row() kernel.BusinessYearRow {
 	return kernel.BusinessYearRow{Employees: g.Employees, AnnualWages: int64(g.AnnualWages), Periods: int64(g.Frequency), Status: int64(g.W4.Status), Box: flag(g.W4.TwoJobs),
-		OtherIncome: int64(g.W4.OtherIncome), Deductions: int64(g.W4.Deductions), Credits: int64(g.W4.Credits), Extra: int64(g.W4.Extra)}
+		OtherIncome: int64(g.W4.OtherIncome), Deductions: int64(g.W4.Deductions), Credits: int64(g.W4.Credits), Extra: int64(g.W4.Extra),
+		Deferral: int64(g.Deferral), PredecessorWages: int64(g.PredecessorWages)}
 }

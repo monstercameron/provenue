@@ -17,27 +17,53 @@ type SaleKind string
 
 // The kinds of sale the portal asks about.
 const (
-	Goods   SaleKind = "goods"   // one item of tangible personal property
+	Goods   SaleKind = "goods"   // one item of tangible personal property; further items go into SaleInput.MoreItems
 	Service SaleKind = "service" // a taxable service, admission or parking
 	Room    SaleKind = "room"    // a hotel room or other lodging for six months or less
 	Food    SaleKind = "food"    // prepared food and drinks
 	Boat    SaleKind = "boat"
 )
 
-// SaleInput describes one sale in Miami-Dade County.
+// Opened says how long a restaurant or bar has been open. It decides which revenue counts for the homeless and domestic violence tax. The empty value means "not
+// stated" and is an error where that tax may be due.
+type Opened string
+
+// The ages of a place that the law treats differently. A place that opened fewer than 45 days before the end of last year still counts as new.
+const (
+	OpenBefore      Opened = "before"        // open since last year or longer: last year's revenue decides
+	OpenFirst45Days Opened = "first_45_days" // in its first 45 days: the tax is always due
+	OpenNew         Opened = "new"           // new and past its first 45 days: the projection from these days decides
+)
+
+// Item is a number of equal goods on an invoice.
+type Item struct {
+	Quantity int64 `json:"quantity"`
+	// Price is the taxable price of one.
+	Price Money `json:"price"`
+}
+
+// SaleInput describes one sale or invoice in Miami-Dade County.
 type SaleInput struct {
 	Kind  SaleKind `json:"kind"`
 	Price Money    `json:"price"`
-	Place Place    `json:"place"`
-	// Exempt is true when the customer or the item is exempt, or the customer gave a resale certificate.
+	// MoreItems are taxable goods on the same invoice. The county surtax stops at $5,000 for each item, so every kind of item needs its own entry. Things that are
+	// normally sold in bulk, or that form one working unit, are one item.
+	MoreItems []Item `json:"moreItems,omitempty"`
+	Place     Place  `json:"place"`
+	// Exempt is true when the whole sale is exempt, or the customer gave a resale certificate.
 	Exempt bool `json:"exempt"`
-	// InHotel, ServesAlcohol and RevenueLastYear matter for food only. ServesAlcohol means a state licence for alcohol drunk on the premises.
-	InHotel         bool  `json:"inHotel"`
-	ServesAlcohol   bool  `json:"servesAlcohol"`
+	// The rest matters for food only. ServesAlcohol means a state licence for alcohol drunk on the premises.
+	InHotel       bool   `json:"inHotel"`
+	ServesAlcohol bool   `json:"servesAlcohol"`
+	Opened        Opened `json:"opened,omitempty"`
+	// RevenueLastYear is needed for OpenBefore. For a sale in January it is the revenue of the year before last, because a new status starts on February 1.
 	RevenueLastYear Money `json:"revenueLastYear"`
+	// First45Days is the gross revenue of the first 45 days, needed for OpenNew.
+	First45Days Money `json:"first45Days,omitempty"`
+	Veterans    bool  `json:"veterans,omitempty"`
 }
 
-// Sale is the tax to add to one sale.
+// Sale is the tax to add to one sale. Price is the price of everything before tax.
 type Sale struct {
 	Price Money  `json:"price"`
 	Lines []Line `json:"lines"`
@@ -58,6 +84,8 @@ type ClosingInput struct {
 	ForeignSeller bool `json:"foreignSeller"`
 	// BuyerWillLiveThere lowers that withholding for homes up to $1,000,000.
 	BuyerWillLiveThere bool `json:"buyerWillLiveThere"`
+	// UnsecuredNote is a separate promissory note for part of the price that the property does not secure, signed or delivered in Florida.
+	UnsecuredNote Money `json:"unsecuredNote,omitempty"`
 }
 
 // Closing lists the taxes due when the deed and mortgage are recorded.
@@ -84,6 +112,15 @@ const (
 	CCorporation   Entity = "c_corporation"
 )
 
+// Answer is the answer to a question that must not be skipped. The empty value means "not stated".
+type Answer string
+
+// The two answers.
+const (
+	No  Answer = "no"
+	Yes Answer = "yes"
+)
+
 // Factors are the amounts behind Florida's apportionment fraction. Use them only for a corporation taxable in Florida and in another state.
 type Factors struct {
 	SalesFlorida, SalesEverywhere       Money
@@ -103,13 +140,18 @@ type YearInput struct {
 	OffersCoverage bool `json:"offersCoverage"`
 
 	// TaxableGoods, RoomSales and FoodSales are the year's taxable sales, before tax, by kind.
-	TaxableGoods    Money `json:"taxableGoods"`
-	RoomSales       Money `json:"roomSales"`
-	FoodSales       Money `json:"foodSales"`
-	Place           Place `json:"place"`
-	InHotel         bool  `json:"inHotel"`
-	ServesAlcohol   bool  `json:"servesAlcohol"`
-	RevenueLastYear Money `json:"revenueLastYear"`
+	TaxableGoods  Money `json:"taxableGoods"`
+	RoomSales     Money `json:"roomSales"`
+	FoodSales     Money `json:"foodSales"`
+	Place         Place `json:"place"`
+	InHotel       bool  `json:"inHotel"`
+	ServesAlcohol bool  `json:"servesAlcohol"`
+	// Opened is OpenBefore or, for a place that opened this year, OpenNew. A new place also states its revenue and its food sales in the first 45 days.
+	Opened          Opened `json:"opened,omitempty"`
+	RevenueLastYear Money  `json:"revenueLastYear"`
+	First45Days     Money  `json:"first45Days,omitempty"`
+	First45DaysFood Money  `json:"first45DaysFood,omitempty"`
+	Veterans        bool   `json:"veterans,omitempty"`
 
 	// Area is the label of the property's row in the Property Appraiser's millage chart (Areas lists them), for example "0200 Miami Beach". It may be
 	// empty only if the business owns neither property nor equipment.
@@ -130,6 +172,9 @@ type YearInput struct {
 
 	// MultiState holds the apportionment factors of a C corporation that is also taxable in another state; nil otherwise.
 	MultiState *Factors `json:"multiState,omitempty"`
+	// MinimumTaxGroup must be answered for a C corporation: has it, with all companies under common control, averaged more than $1,000,000,000 a year of financial
+	// statement income over three years since 2021? Such a corporation may owe the corporate minimum tax, which is not computed here, so Yes is an error.
+	MinimumTaxGroup Answer `json:"minimumTaxGroup,omitempty"`
 }
 
 // Step is one line of the income computation, so that the reader can follow how the taxable amount came about.

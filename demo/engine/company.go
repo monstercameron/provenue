@@ -163,7 +163,7 @@ func New(f Facts) (*Company, error) {
 		c.Staff[i].Paid = c.Staff[i].Monthly * Money(len(f.FullTime))
 	}
 	// The dates come from the calendar of package tax. The amounts in this question only say which taxes the company has.
-	y, err := tax.ComputeYear(tax.YearInput{Entity: tax.CCorporation, Payroll: []tax.PayrollYearInput{{Employees: 1, AnnualWages: 12_00, Frequency: tax.Monthly,
+	y, err := tax.ComputeYear(tax.YearInput{Entity: tax.CCorporation, MinimumTaxGroup: tax.No, Payroll: []tax.PayrollYearInput{{Employees: 1, AnnualWages: 12_00, Frequency: tax.Monthly,
 		ReemploymentRate: f.ReemploymentRate}}, TaxableGoods: 1_00, RealProperty: 1_00, Area: tax.Areas()[f.Area]})
 	if err != nil {
 		return nil, err

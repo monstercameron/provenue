@@ -81,7 +81,7 @@ All 16 findings accepted, none rejected. "Handed over" means that the agent who 
 | `corporateTax_correct` | false | accepted: the exemption that the filer may use becomes an input | repair A |
 | `latePayment_correct` | false | accepted: the smaller tax counts | repair C |
 | `misclassified_correct` | false | accepted: a missing form raises the rates only if it was not excused; the allowance of one cent goes into the text | repair C |
-| `quarters_add_up` | false | accepted: wages paid by a predecessor are carried in; the Florida citation is corrected | business layer |
+| `quarters_add_up` | false | accepted: wages paid by a predecessor are carried in; the Florida citation is corrected | repaired in the business layer: the predecessor's wages are an input of the plans, and the theorem holds for every amount of them, with the checker's $184,500 and $10,000 as an example |
 | `tobaccoProducts_correct`, `beverages_correct`, `vehicleDealer_correct` | scope | accepted: conditions | repair B |
 | `document_rates` | scope | accepted: condition, and the cap by the value of the Florida collateral | repair A |
 | `petroleum_correct` | scope | accepted: condition (first taxable event) | repair D |

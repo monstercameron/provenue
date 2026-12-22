@@ -4333,37 +4333,40 @@ var Rules = []Rule{
 	},
 	{
 		Name: "QuarterSocialSecurityWages", Title: "One employee's Social Security wages in a quarter", Jurisdiction: "federal", Category: "payroll",
-		Unit: "cents", Doc: "the part of one quarter's pay that is still below the yearly Social Security wage base. This is the employee's share of line 5a of Form 941.",
+		Unit: "cents", Doc: "the part of one quarter's pay that is still below the yearly Social Security wage base. This is the employee's share of line 5a of Form 941. Wages from a previous owner of the business count against the base.",
 		Law:     "IRC 3121(a)(1); Instructions for Form 941 (2026), line 5a",
 		Records: []string{"fed-social-security-employer"},
 		Inputs: []Input{
 			{Name: "annualWages", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "One employee's pay for the year"},
 			{Name: "periods", Unit: "count", Min: 1, Max: 366, Doc: "Pay periods in the year (26 = every two weeks)"},
 			{Name: "quarter", Unit: "choice:January to March,April to June,July to September,October to December", Min: 0, Max: 3, Doc: "Quarter of the year"},
+			{Name: "predecessorWages", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "Paid to this employee earlier this year by the previous owner, if you took over the business and the employee came with it; otherwise 0"},
 		},
-		call: func(a []int64) (int64, error) { return QuarterSocialSecurityWages(a[0], a[1], a[2]) },
+		call: func(a []int64) (int64, error) { return QuarterSocialSecurityWages(a[0], a[1], a[2], a[3]) },
 	},
 	{
 		Name: "QuarterReemploymentWages", Title: "One employee's Florida taxable wages in a quarter", Jurisdiction: "florida", Category: "payroll",
-		Unit: "cents", Doc: "the part of one quarter's pay that is still below the $7,000 a year on which Florida reemployment tax is due. This is the employee's share of line 4 of Form RT-6.",
-		Law:     "s. 443.1217(2)(b)2., Fla. Stat. (2026); Form RT-6, line 4",
+		Unit: "cents", Doc: "the part of one quarter's pay that is still below the $7,000 a year on which Florida reemployment tax is due. This is the employee's share of line 4 of Form RT-6. Wages from a previous owner of the business count against the $7,000.",
+		Law:     "s. 443.1217(2)(a)2., Fla. Stat. (2026); Form RT-6, line 4",
 		Records: []string{"fl-reemployment-tax"},
 		Inputs: []Input{
 			{Name: "annualWages", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "One employee's pay for the year"},
 			{Name: "periods", Unit: "count", Min: 1, Max: 366, Doc: "Pay periods in the year (26 = every two weeks)"},
 			{Name: "quarter", Unit: "choice:January to March,April to June,July to September,October to December", Min: 0, Max: 3, Doc: "Quarter of the year"},
+			{Name: "predecessorWages", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "Paid to this employee earlier this year by the previous owner, if you took over the business and the employee came with it; otherwise 0"},
 		},
-		call: func(a []int64) (int64, error) { return QuarterReemploymentWages(a[0], a[1], a[2]) },
+		call: func(a []int64) (int64, error) { return QuarterReemploymentWages(a[0], a[1], a[2], a[3]) },
 	},
 	{
 		Name: "YearFutaWages", Title: "One employee's FUTA wages for the year", Jurisdiction: "federal", Category: "payroll",
-		Unit: "cents", Doc: "the first $7,000 of one employee's pay for the year, on which federal unemployment tax is due. It does not matter how the pay is split over the year.",
+		Unit: "cents", Doc: "the first $7,000 of one employee's pay for the year, on which federal unemployment tax is due. It does not matter how the pay is split over the year. Wages from a previous owner of the business count against the $7,000.",
 		Law:     "IRC 3306(b)(1); Instructions for Form 940 (2026), line 7",
 		Records: []string{"fed-futa"},
 		Inputs: []Input{
 			{Name: "annualWages", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "One employee's pay for the year"},
+			{Name: "predecessorWages", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "Paid to this employee earlier this year by the previous owner, if you took over the business and the employee came with it; otherwise 0"},
 		},
-		call: func(a []int64) (int64, error) { return YearFutaWages(a[0]) },
+		call: func(a []int64) (int64, error) { return YearFutaWages(a[0], a[1]) },
 	},
 	{
 		Name: "SocialSecurityEmployerQuarter", Title: "Employer's Social Security tax for a quarter", Jurisdiction: "federal", Category: "payroll",
@@ -4455,8 +4458,9 @@ var Rules = []Rule{
 		Inputs: []Input{
 			{Name: "annualWages", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "One employee's pay for the year"},
 			{Name: "periods", Unit: "count", Min: 1, Max: 366, Doc: "Pay periods in the year (26 = every two weeks)"},
+			{Name: "predecessorWages", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "Paid to this employee earlier this year by the previous owner, if you took over the business and the employee came with it; otherwise 0"},
 		},
-		call: func(a []int64) (int64, error) { return YearSocialSecurityWithheld(a[0], a[1]) },
+		call: func(a []int64) (int64, error) { return YearSocialSecurityWithheld(a[0], a[1], a[2]) },
 	},
 	{
 		Name: "YearMedicareWithheld", Title: "Medicare tax withheld in a year", Jurisdiction: "federal", Category: "payroll",
@@ -4477,8 +4481,9 @@ var Rules = []Rule{
 		Inputs: []Input{
 			{Name: "annualWages", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "One employee's pay for the year"},
 			{Name: "periods", Unit: "count", Min: 1, Max: 366, Doc: "Pay periods in the year (26 = every two weeks)"},
+			{Name: "predecessorWages", Unit: "cents", Min: 0, Max: 10_000_000_000, Doc: "Paid to this employee earlier this year by the previous owner, if you took over the business and the employee came with it; otherwise 0"},
 		},
-		call: func(a []int64) (int64, error) { return YearAdditionalMedicareWithheld(a[0], a[1]) },
+		call: func(a []int64) (int64, error) { return YearAdditionalMedicareWithheld(a[0], a[1], a[2]) },
 	},
 	{
 		Name: "YearIncomeTaxWithheld", Title: "Federal income tax withheld in a year", Jurisdiction: "federal", Category: "payroll",
@@ -4508,5 +4513,70 @@ var Rules = []Rule{
 			{Name: "fullTime", Unit: "count", Min: 0, Max: 5_000_000, Doc: "Full-time employees, the same number in every month"},
 		},
 		call: func(a []int64) (int64, error) { return AcaPaymentNoCoverageYear(a[0]) },
+	},
+	{
+		Name: "HomelessTaxOnSale", Title: "Homeless and domestic violence tax, new and older restaurants", Jurisdiction: "miami-dade", Category: "excise",
+		Unit: "cents", Doc: "the county's 1% tax on a sale of food and drink by a place licensed to serve alcohol on the premises, other than a hotel or motel. An older place owes it if last calendar year's gross revenue was above $400,000, a new one always in its first 45 days, and after that if its projected yearly revenue is above $400,000. Never due from a veterans' organization or in a resort-tax city.",
+		Law:     "s. 212.0306(1)(b), (2), Fla. Stat. (2026)",
+		Records: []string{"mdc-food-beverage-homeless-tax"},
+		Inputs: []Input{
+			{Name: "sales", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Taxable sales of food and drink, before taxes"},
+			{Name: "opened", Unit: "choice:Open since last year or longer,In its first 45 days,New and past its first 45 days", Min: 0, Max: 2, Doc: "How long the place has been open on the day of the sale. Choose \"New\" also if it opened fewer than 45 days before the end of last year"},
+			{Name: "lastYearRevenue", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Gross revenue of the establishment in the previous calendar year, for a place open since then"},
+			{Name: "first45Days", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Gross revenue of the first 45 days of business, for a new place that is past them"},
+			{Name: "veterans", Unit: "choice:No,Yes", Min: 0, Max: 1, Doc: "Is the seller a veterans' organization?"},
+			{Name: "place", Unit: "choice:Elsewhere in the county,Miami Beach,Bal Harbour,Surfside", Min: 0, Max: 3, Doc: "Where the property is"},
+		},
+		Conditions: []Condition{
+			{Text: "The food or drink is not alcohol sold by the package to be drunk elsewhere", Cite: "s. 212.0306(1)(b), Fla. Stat. (2026)",
+				Source: "florida/statutes/txt/ch212.txt", Quote: "however, the tax shall not apply to any alcoholic beverage sold by the package for off-premises consumption."},
+			{Text: "In January, the revenue entered is that of the year before last, because a new status starts on February 1", Cite: "s. 212.0306(2)(a)2., Fla. Stat. (2026)",
+				Source: "florida/statutes/txt/ch212.txt", Quote: "the establishment must cease or begin collection of the tax effective the following February 1, in accordance with its new exemption status."},
+		},
+		call: func(a []int64) (int64, error) { return HomelessTaxOnSale(a[0], a[1], a[2], a[3], a[4], a[5]) },
+	},
+	{
+		Name: "SurtaxedPartOfItem", Title: "Part of an item's price under the county surtax", Jurisdiction: "miami-dade", Category: "sales",
+		Unit: "cents", Doc: "the first $5,000 of the price of one item of tangible property. The county surtax does not reach the rest.",
+		Law:     "s. 212.054(2)(b)1., Fla. Stat. (2026)",
+		Records: []string{"mdc-discretionary-sales-surtax", "fl-discretionary-surtax"},
+		Inputs: []Input{
+			{Name: "price", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Taxable price of one item"},
+		},
+		Conditions: []Condition{
+			{Text: "Things that are normally sold in bulk, or that form one working unit, and are sold together to one buyer were entered as one item", Cite: "s. 212.054(2)(b)1.a., Fla. Stat. (2026)",
+				Source: "florida/statutes/txt/ch212.txt", Quote: "such items must be considered a single item for purposes of the $5,000 limitation when supported by a charge ticket, sales slip, invoice, or other tangible evidence of a single sale or rental."},
+		},
+		call: func(a []int64) (int64, error) { return SurtaxedPartOfItem(a[0]) },
+	},
+	{
+		Name: "MiamiDadeSalesTaxInvoice", Title: "Sales tax on an invoice with several items in Miami-Dade", Jurisdiction: "miami-dade", Category: "sales",
+		Unit: "cents", Doc: "state sales tax of 6% on everything on one invoice plus Miami-Dade's 1% surtax on the part that the surtax reaches, rounded once. The $5,000 limit counts for each item, so the surtaxed parts are added up item by item (SurtaxedPartOfItem).",
+		Law:     "ss. 212.05, 212.054, 212.055, 212.12(10), Fla. Stat. (2026); Form DR-15DSS (2026)",
+		Records: []string{"mdc-discretionary-sales-surtax", "fl-sales-tax-general", "fl-discretionary-surtax"},
+		Inputs: []Input{
+			{Name: "price", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Taxable price of everything on the invoice"},
+			{Name: "surtaxed", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "The part of it that the surtax reaches: at most $5,000 of each item, and services, rentals and admissions in full"},
+		},
+		Conditions: []Condition{
+			{Text: "The state taxes this sale at its general rate of 6%: it is not electricity, a new mobile home or the use of a coin-operated amusement machine", Cite: "s. 212.05(1)(e)1.c., (h), (n), Fla. Stat. (2026)",
+				Source: "florida/statutes/txt/ch212.txt", Quote: "Electrical power or energy, except that the tax rate for charges for electrical power or energy is 4.35 percent."},
+		},
+		call: func(a []int64) (int64, error) { return MiamiDadeSalesTaxInvoice(a[0], a[1]) },
+	},
+	{
+		Name: "MiamiDadeSalesTaxInvoiceCountyPart", Title: "County part of the sales tax on an invoice in Miami-Dade", Jurisdiction: "miami-dade", Category: "sales",
+		Unit: "cents", Doc: "the county's 1% surtax in the tax on one invoice: tax collected less the state's 6% part. It reaches at most $5,000 of each item of tangible property.",
+		Law:     "ss. 212.05, 212.054, 212.055, 212.12(10), Fla. Stat. (2026); Form DR-15DSS (2026)",
+		Records: []string{"mdc-discretionary-sales-surtax", "fl-sales-tax-general", "fl-discretionary-surtax"},
+		Inputs: []Input{
+			{Name: "price", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Taxable price of everything on the invoice"},
+			{Name: "surtaxed", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "The part of it that the surtax reaches: at most $5,000 of each item, and services, rentals and admissions in full"},
+		},
+		Conditions: []Condition{
+			{Text: "The state taxes this sale at its general rate of 6%: it is not electricity, a new mobile home or the use of a coin-operated amusement machine", Cite: "s. 212.05(1)(e)1.c., (h), (n), Fla. Stat. (2026)",
+				Source: "florida/statutes/txt/ch212.txt", Quote: "Electrical power or energy, except that the tax rate for charges for electrical power or energy is 4.35 percent."},
+		},
+		call: func(a []int64) (int64, error) { return MiamiDadeSalesTaxInvoiceCountyPart(a[0], a[1]) },
 	},
 }

@@ -6354,7 +6354,8 @@ func quarterWages(annualWages, periods, quarter int64) int64 {
 }
 
 // QuarterSocialSecurityWages computes the part of one quarter's pay that is still below the yearly
-// Social Security wage base. This is the employee's share of line 5a of Form 941.
+// Social Security wage base. This is the employee's share of line 5a of Form 941. Wages from a
+// previous owner of the business count against the base.
 //
 // Law: IRC 3121(a)(1); Instructions for Form 941 (2026), line 5a
 //
@@ -6362,7 +6363,8 @@ func quarterWages(annualWages, periods, quarter int64) int64 {
 //   - annualWages: One employee's pay for the year (cents)
 //   - periods: Pay periods in the year (26 = every two weeks) (whole number)
 //   - quarter: Quarter of the year (0 January to March, 1 April to June, 2 July to September, 3 October to December)
-func QuarterSocialSecurityWages(annualWages, periods, quarter int64) (int64, error) {
+//   - predecessorWages: Paid to this employee earlier this year by the previous owner, if you took over the business and the employee came with it; otherwise 0 (cents)
+func QuarterSocialSecurityWages(annualWages, periods, quarter, predecessorWages int64) (int64, error) {
 	if annualWages < 0 || annualWages > 10_000_000_000 {
 		return 0, &RangeError{"QuarterSocialSecurityWages", "annualWages", annualWages, 0, 10_000_000_000}
 	}
@@ -6372,29 +6374,37 @@ func QuarterSocialSecurityWages(annualWages, periods, quarter int64) (int64, err
 	if quarter < 0 || quarter > 3 {
 		return 0, &RangeError{"QuarterSocialSecurityWages", "quarter", quarter, 0, 3}
 	}
-	return quarterSocialSecurityWages(annualWages, periods, quarter), nil
+	if predecessorWages < 0 || predecessorWages > 10_000_000_000 {
+		return 0, &RangeError{"QuarterSocialSecurityWages", "predecessorWages", predecessorWages, 0, 10_000_000_000}
+	}
+	return quarterSocialSecurityWages(annualWages, periods, quarter, predecessorWages), nil
 }
 
-func quarterSocialSecurityWages(annualWages, periods, quarter int64) int64 {
-	return max(0, min(ssWageBase, paidBefore(annualWages, periods, paydaysBefore(periods, quarter+1)))-min(ssWageBase, paidBefore(annualWages, periods, paydaysBefore(periods, quarter))))
+func quarterSocialSecurityWages(annualWages, periods, quarter, predecessorWages int64) int64 {
+	return max(0, min(ssWageBase, predecessorWages+paidBefore(annualWages, periods, paydaysBefore(periods, quarter+1)))-min(ssWageBase, predecessorWages+paidBefore(annualWages, periods, paydaysBefore(periods, quarter))))
 }
 
 // YearFutaWages computes the first $7,000 of one employee's pay for the year, on which federal
-// unemployment tax is due. It does not matter how the pay is split over the year.
+// unemployment tax is due. It does not matter how the pay is split over the year. Wages from a
+// previous owner of the business count against the $7,000.
 //
 // Law: IRC 3306(b)(1); Instructions for Form 940 (2026), line 7
 //
 // Arguments:
 //   - annualWages: One employee's pay for the year (cents)
-func YearFutaWages(annualWages int64) (int64, error) {
+//   - predecessorWages: Paid to this employee earlier this year by the previous owner, if you took over the business and the employee came with it; otherwise 0 (cents)
+func YearFutaWages(annualWages, predecessorWages int64) (int64, error) {
 	if annualWages < 0 || annualWages > 10_000_000_000 {
 		return 0, &RangeError{"YearFutaWages", "annualWages", annualWages, 0, 10_000_000_000}
 	}
-	return yearFutaWages(annualWages), nil
+	if predecessorWages < 0 || predecessorWages > 10_000_000_000 {
+		return 0, &RangeError{"YearFutaWages", "predecessorWages", predecessorWages, 0, 10_000_000_000}
+	}
+	return yearFutaWages(annualWages, predecessorWages), nil
 }
 
-func yearFutaWages(annualWages int64) int64 {
-	return min(annualWages, futaWageBase)
+func yearFutaWages(annualWages, predecessorWages int64) int64 {
+	return min(annualWages, max(0, futaWageBase-predecessorWages))
 }
 
 // SocialSecurityEmployerQuarter computes the employer's own 6.2% on the Social Security wages of all
@@ -6523,20 +6533,24 @@ func futaTaxYear(futaWages, creditReduction int64) int64 {
 // Arguments:
 //   - annualWages: One employee's pay for the year (cents)
 //   - periods: Pay periods in the year (26 = every two weeks) (whole number)
-func YearSocialSecurityWithheld(annualWages, periods int64) (int64, error) {
+//   - predecessorWages: Paid to this employee earlier this year by the previous owner, if you took over the business and the employee came with it; otherwise 0 (cents)
+func YearSocialSecurityWithheld(annualWages, periods, predecessorWages int64) (int64, error) {
 	if annualWages < 0 || annualWages > 10_000_000_000 {
 		return 0, &RangeError{"YearSocialSecurityWithheld", "annualWages", annualWages, 0, 10_000_000_000}
 	}
 	if periods < 1 || periods > 366 {
 		return 0, &RangeError{"YearSocialSecurityWithheld", "periods", periods, 1, 366}
 	}
-	return yearSocialSecurityWithheld(annualWages, periods), nil
+	if predecessorWages < 0 || predecessorWages > 10_000_000_000 {
+		return 0, &RangeError{"YearSocialSecurityWithheld", "predecessorWages", predecessorWages, 0, 10_000_000_000}
+	}
+	return yearSocialSecurityWithheld(annualWages, periods, predecessorWages), nil
 }
 
-func yearSocialSecurityWithheld(annualWages, periods int64) int64 {
+func yearSocialSecurityWithheld(annualWages, periods, predecessorWages int64) int64 {
 	var sum int64
 	for payday := range periods {
-		sum += socialSecurityEmployee(payOf(annualWages, periods, payday), paidBefore(annualWages, periods, payday))
+		sum += socialSecurityEmployee(payOf(annualWages, periods, payday), paidBefore(annualWages, periods, payday)+predecessorWages)
 	}
 	return sum
 }
@@ -6575,20 +6589,24 @@ func yearMedicareWithheld(annualWages, periods int64) int64 {
 // Arguments:
 //   - annualWages: One employee's pay for the year (cents)
 //   - periods: Pay periods in the year (26 = every two weeks) (whole number)
-func YearAdditionalMedicareWithheld(annualWages, periods int64) (int64, error) {
+//   - predecessorWages: Paid to this employee earlier this year by the previous owner, if you took over the business and the employee came with it; otherwise 0 (cents)
+func YearAdditionalMedicareWithheld(annualWages, periods, predecessorWages int64) (int64, error) {
 	if annualWages < 0 || annualWages > 10_000_000_000 {
 		return 0, &RangeError{"YearAdditionalMedicareWithheld", "annualWages", annualWages, 0, 10_000_000_000}
 	}
 	if periods < 1 || periods > 366 {
 		return 0, &RangeError{"YearAdditionalMedicareWithheld", "periods", periods, 1, 366}
 	}
-	return yearAdditionalMedicareWithheld(annualWages, periods), nil
+	if predecessorWages < 0 || predecessorWages > 10_000_000_000 {
+		return 0, &RangeError{"YearAdditionalMedicareWithheld", "predecessorWages", predecessorWages, 0, 10_000_000_000}
+	}
+	return yearAdditionalMedicareWithheld(annualWages, periods, predecessorWages), nil
 }
 
-func yearAdditionalMedicareWithheld(annualWages, periods int64) int64 {
+func yearAdditionalMedicareWithheld(annualWages, periods, predecessorWages int64) int64 {
 	var sum int64
 	for payday := range periods {
-		sum += additionalMedicareWithheld(payOf(annualWages, periods, payday), paidBefore(annualWages, periods, payday))
+		sum += additionalMedicareWithheld(payOf(annualWages, periods, payday), paidBefore(annualWages, periods, payday)+predecessorWages)
 	}
 	return sum
 }

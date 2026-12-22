@@ -228,13 +228,29 @@ func TestAreaIsAsked(t *testing.T) {
 	}
 }
 
+// TestGroupIsAsked checks that a C corporation has to answer the question about a very large group, and that a place that serves alcohol has to say how old it is.
+func TestGroupIsAsked(t *testing.T) {
+	f := newYearForm(tax.YearInput{Entity: tax.CCorporation, FoodSales: 1, Place: tax.Elsewhere, ServesAlcohol: true}, tax.Areas())
+	if f.valid(stepBusiness) || f.valid(stepSales) {
+		t.Error("the form goes on without these answers")
+	}
+	f.largeGroup.pick.Set("0")
+	f.open.opened.pick.Set("1")
+	if in := f.input(); !f.valid(stepBusiness) || !f.valid(stepSales) || in.MinimumTaxGroup != tax.No || in.Opened != tax.OpenNew {
+		t.Errorf("the answers are not used: %+v", in)
+	}
+}
+
 // TestYearForm checks that an example survives the way through the form unchanged, so that what the reader sees is what is sent.
 func TestYearForm(t *testing.T) {
 	multi := examples[0].in
 	multi.MultiState = &tax.Factors{SalesFlorida: 1, SalesEverywhere: 200, PropertyFlorida: 3, PropertyEverywhere: 4, PayrollFlorida: 5, PayrollEverywhere: 6}
 	hotel := tax.YearInput{Entity: tax.SCorporation, Revenue: 123_45, RoomSales: 100_00, FoodSales: 50_01, Place: tax.Surfside, InHotel: true, Area: "0200 Miami Beach",
 		RealProperty: 9, OwnerStatus: 3, OwnerOtherIncome: 7, OwnerWages: 6}
-	for _, in := range []tax.YearInput{examples[0].in, examples[1].in, multi, hotel} {
+	bar := tax.YearInput{Entity: tax.SoleProprietor, FoodSales: 90_000_00, Place: tax.Elsewhere, ServesAlcohol: true, Opened: tax.OpenNew, First45Days: 5, First45DaysFood: 4, Veterans: true,
+		Payroll: []tax.PayrollYearInput{{Employees: 2, AnnualWages: 30_000_00, Deferral: 8, PredecessorWages: 9, Frequency: tax.Weekly, ReemploymentRate: 100}}}
+	old := tax.YearInput{Entity: tax.SoleProprietor, FoodSales: 90_000_00, Place: tax.Elsewhere, ServesAlcohol: true, Opened: tax.OpenBefore, RevenueLastYear: 7}
+	for _, in := range []tax.YearInput{examples[0].in, examples[1].in, multi, hotel, bar, old} {
 		if got := newYearForm(in, tax.Areas()).input(); !reflect.DeepEqual(got, in) {
 			t.Errorf("got  %+v\nwant %+v", got, in)
 		}

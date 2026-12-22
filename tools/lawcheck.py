@@ -21,7 +21,7 @@ PERIODS = {
     2: ("each calendar year", "each taxable year", "taxable year"),
     3: ("any month",),
     4: ("each taxable transaction", "each sale", "at the time of payment"),
-    5: ("On deeds", "On mortgages", "one-time", "any disposition"),
+    5: ("On deeds", "any document", "On mortgages", "one-time", "any disposition"),
     6: ("January 1 of each year",),
 }
 

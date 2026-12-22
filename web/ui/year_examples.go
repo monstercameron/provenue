@@ -13,11 +13,11 @@ var examples = []example{
 	{
 		id: "cafe", name: "A café in Miami Beach",
 		text: "A corporation with nine employees that sells food, drinks and alcohol, and owns its kitchen equipment.",
-		in: tax.YearInput{Entity: tax.CCorporation, Revenue: 1_400_000_00, Expenses: 760_000_00,
+		in: tax.YearInput{Entity: tax.CCorporation, MinimumTaxGroup: tax.No, Revenue: 1_400_000_00, Expenses: 760_000_00,
 			Payroll: []tax.PayrollYearInput{
 				{Employees: 8, AnnualWages: 39_000_00, Frequency: tax.Biweekly, ReemploymentRate: newEmployerRate},
 				{Employees: 1, AnnualWages: 72_000_00, Frequency: tax.Biweekly, W4: tax.W4{Status: tax.WithholdJoint}, ReemploymentRate: newEmployerRate}},
-			FoodSales: 1_350_000_00, Place: tax.MiamiBeach, ServesAlcohol: true, RevenueLastYear: 1_250_000_00, Equipment: 180_000_00, Area: "0200 Miami Beach"},
+			FoodSales: 1_350_000_00, Place: tax.MiamiBeach, ServesAlcohol: true, Equipment: 180_000_00, Area: "0200 Miami Beach"},
 	},
 	{
 		id: "consultant", name: "A consultant who works alone",
