@@ -42,6 +42,10 @@ def conditionsJson : String :=
   "[\n" ++ ",\n".intercalate (Rules.flatMap fun r => r.allConditions.map fun c =>
     s!"\{\"rule\":{json r.fn},\"text\":{json c.text},\"cite\":{json c.cite},\"source\":{json c.source},\"quote\":{json c.quote}}") ++ "\n]\n"
 
+def calendarJson : String :=
+  "[\n" ++ ",\n".intercalate (calendarPassages.map fun (what, p) =>
+    s!"\{\"for\":{json what},\"cite\":{json p.cite},\"source\":{json p.source},\"quote\":{json p.quote}}") ++ "\n]\n"
+
 /-- Values worth trying for one input: ends of the range and both sides of every constant in the rule. -/
 def probes (r : Rule) (i : Input) : List Int :=
   let cs := (r.body.csts.map (·.2)) ++ (r.inputs.map (·.hi)).filter (· ≤ 100)
@@ -120,6 +124,9 @@ def main (args : List String) : IO Unit := do
   IO.FS.writeFile s!"{out}/places_gen.go" (header ++ goPlaces)
   IO.FS.writeFile s!"{out}/testdata/plans.sexp" (String.join (Plans.map Plan.sexpLines))
   IO.FS.writeFile s!"{out}/testdata/places.txt" placeLines
+  IO.FS.writeFile s!"{out}/calendar_gen.go" (header ++ goCalendar 2026)
+  IO.FS.writeFile s!"{out}/testdata/calendar.txt" (calendarLines 2026)
+  IO.FS.writeFile s!"{out}/testdata/calendar.json" calendarJson
   let h ← IO.FS.Handle.mk s!"{out}/testdata/plan_vectors.txt" .write
   for p in Plans do
     let mut seed : Nat := 88172645463325252

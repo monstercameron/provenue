@@ -295,6 +295,49 @@ func TestCalendar(t *testing.T) {
 	}
 }
 
+// TestCalendarOfOwners checks the returns that depend on the legal form, and dates that move because of a weekend.
+func TestCalendarOfOwners(t *testing.T) {
+	of := func(in YearInput) map[string][]string {
+		y, err := ComputeYear(in)
+		if err != nil {
+			t.Fatal(err)
+		}
+		dates := map[string][]string{}
+		for _, d := range y.Calendar {
+			dates[d.Form] = append(dates[d.Form], d.Date+"/"+d.PayBy)
+		}
+		return dates
+	}
+	corp := of(YearInput{Entity: CCorporation, MinimumTaxGroup: No, Revenue: 1})
+	small := of(YearInput{Entity: SCorporation, Revenue: 1, Equipment: 30_000_00, Area: Areas()[0]})
+	owner := of(YearInput{Entity: SoleProprietor, Revenue: 1})
+	// Equipment below the $25,000 exemption is reported, but no bill comes.
+	exempt := of(YearInput{Entity: SoleProprietor, Revenue: 1, Equipment: 1, Area: Areas()[0]})
+	for _, c := range []struct {
+		dates map[string][]string
+		form  string
+		want  []string
+	}{
+		// May 31, 2026 is a Sunday and May 1, 2027 a Saturday. Florida wants electronic payments a business day earlier.
+		{corp, "Form F-1120ES", []string{"2026-06-01/2026-05-29", "2026-06-30/2026-06-29", "2026-09-30/2026-09-29", "2026-12-31/2026-12-30"}},
+		{corp, "Form F-1120", []string{"2027-05-03/2027-04-30"}},
+		{corp, "Estimated tax", []string{"2026-04-15/2026-04-15", "2026-06-15/2026-06-15", "2026-09-15/2026-09-15", "2026-12-15/2026-12-15"}},
+		{corp, "Form 1120-S", nil}, {corp, "Form 1040", nil}, {corp, "Form 941", nil}, {corp, "Form DR-405", nil}, {corp, "Tax bill", nil},
+		{corp, "Local business tax receipt", []string{"2026-09-30/2026-09-30"}},
+		{small, "Form 1120-S", []string{"2027-03-15/2027-03-15"}},
+		{small, "Form DR-405", []string{"2026-04-01/2026-04-01"}},
+		{small, "Tax bill", []string{"2026-11-01/2026-11-01", "2027-03-31/2027-03-31"}},
+		{exempt, "Form DR-405", []string{"2026-04-01/2026-04-01"}}, {exempt, "Tax bill", nil},
+		{owner, "Form 1040-ES", []string{"2026-04-15/2026-04-15", "2026-06-15/2026-06-15", "2026-09-15/2026-09-15", "2027-01-15/2027-01-15"}},
+		{owner, "Form 1040", []string{"2027-04-15/2027-04-15"}},
+		{owner, "Form 1120-S", nil}, {owner, "Form 1120", nil},
+	} {
+		if !reflect.DeepEqual(c.dates[c.form], c.want) {
+			t.Errorf("%s: %v, want %v", c.form, c.dates[c.form], c.want)
+		}
+	}
+}
+
 // A 401(k) deferral lowers the income tax withheld and nothing else. The amounts were worked out by a reviewer from Pub. 15 and Pub. 15-T (2026).
 func TestDeferral(t *testing.T) {
 	in := PaycheckInput{Wages: 1_000_00, Deferral: 100_00, Frequency: Weekly, ReemploymentRate: 2700}

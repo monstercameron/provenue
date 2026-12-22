@@ -90,6 +90,7 @@ def check(p, texts):
 def main():
     params = json.loads((ROOT / "kernel/testdata/params.json").read_text())
     conditions = json.loads((ROOT / "kernel/testdata/conditions.json").read_text())
+    calendar = json.loads((ROOT / "kernel/testdata/calendar.json").read_text())
     manifest = {}
     for line in (ROOT / "law/MANIFEST.tsv").read_text().splitlines()[1:]:
         st, path, _, sha, *_ = line.split("\t")
@@ -99,12 +100,15 @@ def main():
     for c in conditions:
         bad += [f"condition of {c['rule']}: {why}" for why in quoted(c, texts)]
         if not c["text"].strip() or not c["cite"].strip(): bad.append(f"condition of {c['rule']}: no text or no citation")
+    for c in calendar:
+        bad += [f"calendar, {c['for']}: {why}" for why in quoted(c, texts)]
+        if not c["cite"].strip(): bad.append(f"calendar, {c['for']}: no citation")
     for path in sorted(manifest):
         f = ROOT / "law" / path
         if not f.is_file(): bad.append(f"archive: {path} is in the manifest but missing")
         elif hashlib.sha256(f.read_bytes()).hexdigest() != manifest[path]: bad.append(f"archive: {path} changed since download")
     print("\n".join(bad))
-    print(f"lawcheck: {len(params)} constants, {len(conditions)} conditions, {len(texts)} source files, {len(manifest)} archived downloads, {len(bad)} problems")
+    print(f"lawcheck: {len(params)} constants, {len(conditions)} conditions, {len(calendar)} calendar passages, {len(texts)} source files, {len(manifest)} archived downloads, {len(bad)} problems")
     return 1 if bad else 0
 
 if __name__ == "__main__": sys.exit(main())

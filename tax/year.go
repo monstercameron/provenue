@@ -56,6 +56,6 @@ func ComputeYear(in YearInput) (Year, error) {
 	for _, s := range a.Income {
 		out.Income = append(out.Income, Step{Label: s.Label, Amount: Money(s.Amount), Result: s.Result, Note: s.Note})
 	}
-	out.Calendar = calendar(in, out.Lines)
+	out.Calendar = calendar(p, out.Lines)
 	return out, nil
 }

@@ -197,10 +197,13 @@ type GovernmentTotal struct {
 
 // Deadline is a filing date.
 type Deadline struct {
-	Date string     `json:"date"`
-	What string     `json:"what"`
-	Form string     `json:"form"`
-	Gov  Government `json:"government"`
+	Date string `json:"date"`
+	// PayBy is the last day to start an electronic payment, one business day before Date for Florida. Note says what is uncertain about the date.
+	PayBy string     `json:"payBy"`
+	Note  string     `json:"note"`
+	What  string     `json:"what"`
+	Form  string     `json:"form"`
+	Gov   Government `json:"government"`
 }
 
 // Year is a business's taxes for 2026.

@@ -283,7 +283,7 @@ def signedYear : Option Ival := some ⟨-maxAmt, maxAmt⟩
 
 def corporationSteps (profit : Expr) (factors : List Expr) (multi : Expr) (corp : Cond) : B Unit := do
   let fraction ← step (hidden "fraction" .year (.tax tFraction factors) [corp])
-  let state ← step (line "floridaCorporate" "Florida corporate income tax" .florida .business "Form F-1120" "May 1, 2027" .year tFloridaCorporate [profit, fraction] [corp]
+  let state ← step (line "floridaCorporate" "Florida corporate income tax" .florida .business "Form F-1120" "May 3, 2027" .year tFloridaCorporate [profit, fraction] [corp]
     "Computed first, because the federal tax allows a deduction for it.")
   step_ (income "lessFlorida" "Florida corporate income tax" (0 - state) [corp] "Deductible for the federal tax, but not for Florida's own.")
   step_ { income "federalTaxable" "Federal taxable income" (profit - state) [corp] with shown := .result }

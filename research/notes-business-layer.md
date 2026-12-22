@@ -95,7 +95,7 @@ All in `tax/year_test.go` and `web/ui/pages_test.go`:
 - **One line for two shares.** Form 941 rounds the employer's and the employees' share together (0.124). The kernel gives the employer's half (0.062). `form941_shares` proves that the two differ by at most three
   cents a quarter.
 - **Sales taxes of a year** are computed on the year's total, though the law settles them on each sale. The plan cannot do better without the receipts. These lines are now marked as estimates.
-- **The calendar of due dates** (`tax/calendar.go`) is still Go. It picks returns by the form named on the lines, so it follows the plan, but its dates are not checked against the research records by any program.
+- **The calendar of due dates** (`tax/calendar.go`) was still Go at this point. The second step below moved it.
 - **The mapping of names to numbers in `tax/`**: "goods" is kind 0, "c_corporation" is form 2, and which field of the request goes into which input. The tests cover it.
 - **The hand-written `kernel/plan.go`**, which copies labels to lines and leaves out lines marked "only if due" that are zero.
 - **The printer**, except for the read-back test and the replayed values.
@@ -127,3 +127,58 @@ Lines with comments and without tests, before and after:
 
 So about 90 lines still decide something: the calendar and the check of the rate. None of them computes or adds up a tax. In `kernel/`, 118 hand-written lines (`plan.go`) turn the steps of a plan into lines and look up places.
 On the other side stand about 2,650 lines of Lean for periods, payroll sums, places, plans and their theorems, 1,634 generated lines of Go for the plans, and 542 lines of tests that read them back.
+
+# Second step, on the same day
+
+Started at 12:22 (US Eastern time), by the same sub-agent. The order: answer points 20 to 23 of review 003 in the plans, repair a false theorem, and move the last two decisions (which year estimated payments are based on, and the due dates) out of Go.
+
+## Errors that were found
+
+| What | Before | Now |
+|---|---|---|
+| New restaurant with alcohol, $100 meal | $7: judged by last year's revenue, which it does not have | $8 in its first 45 days, then by its own projection |
+| Two items of $3,000 on one invoice | $410: the $5,000 limit was used once | $420: once for each item |
+| Paycheck with a 401(k) deferral | could not be entered; either the income tax or the Social Security tax came out wrong | income tax on pay less the deferral, all other taxes on the full pay |
+| Separate note beside a mortgage | no tax | its own stamp tax, $350 on $100,000 |
+| Very large corporate groups | a total without the corporate minimum tax that looked complete | a question, and no total unless the answer is "no" |
+| Employees taken over with a business | the previous owner's wages were ignored, and the theorem `quarters_add_up` was false for them | an input; the theorem holds for every amount of it |
+| Florida citation for the wage base | wrong paragraph | s. 443.1217(2)(a)2. |
+| Ten due dates in Florida and the county | on a Saturday or Sunday, such as October 31, 2026 for Form RT-6 | on the next business day |
+| Paying Florida online | nothing said | one business day earlier: for June 20, 2026 it is Thursday, June 18 |
+| Property tax bill when all equipment is exempt | two dates for a bill that never comes | no such dates |
+
+The old due dates were too early, not too late, so nobody would have paid a penalty because of them. The missing word about online payments is the worse gap, because a payment started on the due date is late.
+
+`quarters_add_up` was marked false by the first check of theorems against the law (`research/theorem-checks/round-01.md`). It had a proof all along. What was wrong was that it spoke about every employer while its definitions left out one kind.
+
+## Estimated payments
+
+The demo decided in Go that its fourth estimated payment follows last year's tax. That was right, and nothing would have noticed the opposite. The plan `EstimatedTax` asks only for last year's figures. Its theorem, `estimates_safe`, says that the
+payments are enough for *every* tax of this year, which holds for last year's figures and for no others. Two changes made by hand to the demo (this year's tax, this year's profit) now make its tests fail.
+
+## Dates
+
+`Days.lean` defines the calendar, the weekday, the holidays and the move. `Calendar.lean` lists the returns. The comparisons with outside sources, all theorems:
+
+- the holidays of 2026 and 2027 as the IRS lists them, and those of 2026 as Florida lists them;
+- the 10th and 15th of all months of 2026 and 2027 as Pub. 509 moves them, 48 dates;
+- 28 deadlines for electronic payments from Florida's Form DR-659.
+
+The three resort cities, Form DR-405 and the day the property tax bill comes have no passage that moves them. They stay where the law puts them, and the calendar says so.
+
+One rule goes the other way. Florida's estimated payment due on June 30 is due on the Friday *before* if that day is a Saturday or Sunday (s. 220.33(7)). It first matters in 2029.
+
+## What is still ordinary code
+
+- `tax/calendar.go` (39 lines) picks the dates whose lines are in the answer. `every_line_has_a_date` proves that no tax line of the year is without one, given that the filter does what it says.
+- The questions on the pages of the portal: which one is shown when. If a page forgets one, the plan refuses and the user sees an error.
+- The mapping of names to numbers in `tax/`, and the check that all groups of employees state the same Florida rate.
+- `kernel/plan.go`, the printer and the test data readers.
+
+## Limits
+
+- 401(k): no catch-up and no Roth contributions; the deferral of a year is spread evenly.
+- The corporate minimum tax is never computed, and the base erosion tax is only named.
+- A corporation that may not rely on last year gets no estimated payments, only the reason.
+- Federal deposits through EFTPS must be started the evening before (Pub. 15, section 11). The calendar shows returns, not deposits, and does not say this.
+- Disaster extensions are not known.

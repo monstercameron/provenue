@@ -57,10 +57,12 @@ Go, and the later bugs were all there. It is now data in Lean too (`TaxKernel/Bu
 - **Plans.** A plan lists its inputs and its steps: a value, the condition under which it applies, who pays, to whom, on which form. Its arithmetic may only add, subtract and compare; every rate and every
   rounding is inside a rule. The interval check of the rules covers plans as well, so a plan never calls a rule outside the range for which the rule was proved. Go methods are printed from the plans, and a test
   reads them back.
+- **Dates.** For each return, the day that the law names and the passage that moves it off a weekend or holiday. The weekday formula is proved against counting day by day. The results are compared with tax calendars
+  that the IRS and Florida publish.
 - **Places.** One list of places holds every spelling that the tables use. A label belongs to one place, and an unknown label is an error.
 
 What stays outside: whether the user's answers are true, whether the conditions of a plan are a correct reading of the law (they are written next to the citations, and some are proved equal to an independent table),
-and the calendar of due dates, which is still Go.
+and which returns exist that no tax line of a plan points to.
 
 ## Rounding
 
@@ -86,7 +88,7 @@ inputs. Each record in `research/` states when a tax applies; a tax professional
 
 # The theorems
 
-470 headline theorems with notes, 217 supporting lemmas, 386 shipped rules.
+480 headline theorems with notes, 227 supporting lemmas, 386 shipped rules.
 
 ## The rule language and its two meanings
 
@@ -6177,6 +6179,159 @@ theorem estimates_example :
 ```
 
 Supporting lemmas: `fin5`, `fin4`, `sale_cases`, `county_part`, `sale_sums`, `sale_lines`, `sale_composite`, `payroll_vals`, `payroll_lines`, `payroll_group`, `group_adds`, `addRow_twice`, `year_value`.
+
+
+## Days, weekdays and holidays
+
+Source: [`proofs/TaxKernel/Business/Days.lean`](TaxKernel/Business/Days.lean)
+
+A due date that falls on a Saturday, Sunday or legal holiday moves to the next day that is none of these (IRC 7503 and its Florida counterparts). This file defines the days of the calendar, their weekdays, the holidays and the move.
+The weekday comes from a formula. It is proved against plain counting: go to the next day, and the weekday goes one step on.
+
+### The weekday formula agrees with counting, for every day from January 1, 2026 on
+
+- **Law:** none; IRC 7503 needs to know which days are Saturdays and Sundays.
+- **Says:** start on January 1, 2026, a Thursday, and go n days forward one day at a time, with 28 or 29 days in February by the leap year rule. The weekday that the formula gives for that day is Thursday plus n, counted in sevens. This holds for every n, so for all of 2026 and 2027 and every later year.
+- **Why:** a wrong weekday would move deadlines that should stay, or leave a Sunday as a due date. The formula is needed for the generated table; counting is the definition a reader can check.
+- **Limits:** that January 1, 2026 is a Thursday is a fact about the world. `weekdays_printed` compares with days printed by the IRS.
+
+```lean
+theorem weekday_counts (n : Nat) : ((⟨2026, 1, 1⟩ : Day).after n).weekday = (4 + n) % 7
+```
+
+### Weekdays that the IRS prints
+
+- **Law:** IRS Pub. 15 (2026), section 11, "Example": "July 1, 2026 (Wednesday)", "June 26, 2026 (Friday)", "May 15, 2026 (Friday)", "August 19, 2026 (Wednesday)".
+- **Says:** the formula gives these four weekdays.
+- **Why:** it ties the count to the real calendar with dates that come from outside this project.
+
+```lean
+theorem weekdays_printed : ([⟨2026, 7, 1⟩, ⟨2026, 6, 26⟩, ⟨2026, 5, 15⟩, ⟨2026, 8, 19⟩] : List Day).map Day.weekday = [3, 5, 5, 3]
+```
+
+### The holidays of 2026 and 2027 are the ones that the IRS and Florida print
+
+- **Law:** IRS Pub. 509 (2026) and (2027), "Legal holidays"; Form DR-659 (R. 01/26), "State of Florida Holiday Schedule for 2026".
+- **Says:** the rules for the holidays (such as "third Monday in January", and Friday or Monday for a holiday on a weekend) give exactly the twelve weekdays that the IRS lists for 2026 and the thirteen for 2027, and for Florida exactly the days on the Department of Revenue's schedule for 2026.
+- **Why:** the lists were typed from the two publications. In 2027, June 19, July 4 and December 25 fall on weekends and are observed on another day, and January 1, 2028 is observed on December 31, 2027.
+
+```lean
+theorem holidays_printed :
+    holidaysOf dcHolidays 2026 365 = [(1, 1), (1, 19), (2, 16), (4, 16), (5, 25), (6, 19), (7, 3), (9, 7), (10, 12), (11, 11), (11, 26), (12, 25)] ∧
+    holidaysOf dcHolidays 2027 365 = [(1, 1), (1, 18), (2, 15), (4, 16), (5, 31), (6, 18), (7, 5), (9, 6), (10, 11), (11, 11), (11, 25), (12, 24), (12, 31)] ∧
+    holidaysOf floridaHolidays 2026 365 = [(1, 1), (1, 19), (2, 16), (5, 25), (6, 19), (7, 3), (9, 7), (10, 12), (11, 11), (11, 26), (11, 27), (12, 25)]
+```
+
+### The next business day, and the last one before a date, for every day of 2026, 2027 and 2028
+
+- **Law:** IRC 7503: an act is timely "if it is performed on the next succeeding day which is not a Saturday, Sunday, or a legal holiday"; s. 212.11(1)(e), Fla. Stat.: "the next succeeding workday"; Form DR-659: "deadlines for electronic payments are moved back to the previous business day".
+- **Says:** take any of the 1,096 days x of the three years and either list of holidays. The moved date is x or a later day that is no Saturday, Sunday or holiday, and all days from x up to it are. The last business day before x is an earlier day that is none of these, and all days between it and x are.
+- **Why:** together the two parts leave one answer each. "The Monday after" is not enough: December 31, 2027 is an observed holiday on a Friday, so a deadline on that day moves to January 3, 2028.
+- **Limits:** a holiday that the President or the Governor proclaims for one year is not known here, nor a disaster extension.
+
+```lean
+theorem moved_dates_correct (hs : List Holiday) (h : hs = dcHolidays ∨ hs = floridaHolidays) (n : Nat) (hn : n < 1096) :
+    let x := (⟨2026, 1, 1⟩ : Day).after n
+    (closed hs (onOrAfter hs x) = false ∧ ∃ k, onOrAfter hs x = x.after k ∧ ∀ i, i < k → closed hs (x.after i) = true) ∧
+    (closed hs (lastBefore hs x) = false ∧ ∃ k, (lastBefore hs x).after (k + 1) = x ∧ ∀ i, 0 < i → i ≤ k → closed hs ((lastBefore hs x).after i) = true)
+```
+
+Supporting lemmas: `daysIn_pos`, `valid_next`, `number_next`, `number_after`, `roll_spec`, `prev_next`, `valid_prev`, `after_succ`, `rollBack_spec`, `eachDay_spec`.
+
+
+## The calendar of returns and payments
+
+Source: [`proofs/TaxKernel/Business/Calendar.lean`](TaxKernel/Business/Calendar.lean)
+
+For each return that goes with the yearly plan: the day the law names, the passage that moves it off a weekend or holiday, and the lines of the plan it reports. The Go code prints nothing of its own; it picks the entries whose lines are in
+the answer.
+
+### A date moves exactly as its passage says
+
+- **Law:** IRC 7503; ss. 212.11(1)(e), 205.053(1), 197.162(4) and 220.33(7), Fla. Stat.; Rule 12C-1.0222(1)(a), F.A.C.; Form RT-6N; Miami-Dade County Code s. 29-51.1(a).
+- **Says:** take a day x of 2026, 2027 or 2028. A federal date becomes the first day from x on that is no Saturday, Sunday or holiday in the District of Columbia. A Florida date does the same with the holidays of federal and state agencies. Florida's estimated tax due on a June 30 that is a Saturday or Sunday becomes the last business day before it instead. A date without such a passage does not move.
+- **Why:** the earlier table was typed by hand, and it left seven Florida and three county deadlines on a Saturday or Sunday. A rule that is applied to every date cannot forget one.
+- **Limits:** that each return has the right passage is a reading of the law; `return_dates` compares the results.
+
+```lean
+theorem moves_correct (n : Nat) (hn : n < 1096) (p q : Passage) (s : String) :
+    let x := (⟨2026, 1, 1⟩ : Day).after n
+    (closed dcHolidays ((Move.federal p).apply x) = false ∧ ∃ k, (Move.federal p).apply x = x.after k ∧ ∀ i, i < k → closed dcHolidays (x.after i) = true) ∧
+    (closed floridaHolidays ((Move.florida p).apply x) = false ∧ ∃ k, (Move.florida p).apply x = x.after k ∧ ∀ i, i < k → closed floridaHolidays (x.after i) = true) ∧
+    (june30 x = false → (Move.floridaEstimate p q).apply x = (Move.florida p).apply x) ∧
+    (june30 x = true → (Move.floridaEstimate p q).apply x = lastBefore floridaHolidays x) ∧ (Move.stays s).apply x = x
+```
+
+### Florida's estimated tax and a June 30 on a weekend: Friday, June 29, 2029 and Friday, June 28, 2030
+
+- **Law:** s. 220.33(7), Fla. Stat.: a payment that "would otherwise be due on the last Saturday or Sunday of June shall be paid on or before the last Friday of June".
+- **Says:** in 2029 (June 30 is a Saturday) and 2030 (a Sunday) the payment is due on the Friday before. In 2026, June 30 is a Tuesday and the date stays.
+- **Why:** everywhere else a weekend gives more time. Here it takes time away, because Florida's budget year ends on June 30.
+
+```lean
+theorem june_payment (p q : Passage) : [(⟨2029, 6, 30⟩ : Day), ⟨2030, 6, 30⟩, ⟨2026, 6, 30⟩].map (Move.floridaEstimate p q).apply = [⟨2029, 6, 29⟩, ⟨2030, 6, 28⟩, ⟨2026, 6, 30⟩]
+```
+
+### The due dates for the tax year 2026, one by one
+
+- **Law:** the passages quoted with each return in this file; IRS Pub. 509 (2026) and (2027) for the federal dates.
+- **Says:** these are all dates of the calendar, in the order of the returns: payroll; sales, county and city; property; income. The federal ones were typed from the two editions of Pub. 509, the others from the passages and a printed calendar.
+- **Why:** this fixes the whole answer. Ten dates of the earlier Florida and county table were on a Saturday or Sunday: the reemployment reports for the third and fourth quarter, the state's and the county's returns due in June, September and December, the first estimated payment and the income tax return.
+- **Limits:** later changes, for example after a storm, are not known here. The date of the property tax bill is approximate.
+
+```lean
+theorem return_dates :
+    dueDates returnsPayroll 2026 = [[(2026, 4, 30), (2026, 7, 31), (2026, 11, 2), (2027, 2, 1)], [(2027, 2, 1)], [(2027, 2, 1)], [(2026, 4, 30), (2026, 7, 31), (2026, 11, 2), (2027, 2, 1)]] ∧
+    dueDates returnsSales 2026 =
+      (let moved := [(2026, 2, 20), (2026, 3, 20), (2026, 4, 20), (2026, 5, 20), (2026, 6, 22), (2026, 7, 20), (2026, 8, 20), (2026, 9, 21), (2026, 10, 20), (2026, 11, 20), (2026, 12, 21), (2027, 1, 20)]
+      [moved, moved,
+       [(2026, 2, 20), (2026, 3, 20), (2026, 4, 20), (2026, 5, 20), (2026, 6, 20), (2026, 7, 20), (2026, 8, 20), (2026, 9, 20), (2026, 10, 20), (2026, 11, 20), (2026, 12, 20), (2027, 1, 20)],
+       [(2026, 2, 28), (2026, 3, 30), (2026, 4, 30), (2026, 5, 30), (2026, 6, 30), (2026, 7, 30), (2026, 8, 30), (2026, 9, 30), (2026, 10, 30), (2026, 11, 30), (2026, 12, 30), (2027, 1, 30)]]) ∧
+    dueDates returnsProperty 2026 = [[(2026, 4, 1)], [(2026, 11, 1)], [(2027, 3, 31)], [(2026, 9, 30)]] ∧
+    dueDates returnsIncome 2026 = [[(2026, 4, 15), (2026, 6, 15), (2026, 9, 15), (2026, 12, 15)], [(2026, 6, 1), (2026, 6, 30), (2026, 9, 30), (2026, 12, 31)], [(2027, 4, 15)], [(2027, 5, 3)], [(2027, 3, 15)],
+      [(2026, 4, 15), (2026, 6, 15), (2026, 9, 15), (2027, 1, 15)], [(2027, 4, 15)]]
+```
+
+### Every deadline for electronic payment that Florida prints for these taxes in 2026
+
+- **Law:** Form DR-659 (R. 01/26), Florida eServices Calendar of Electronic Payment Deadlines: "deadlines for electronic payments are moved back to the previous business day to ensure the funds are received by the state on the payment due date."
+- **Says:** move the 20th of each month off weekends and holidays, then go back to the last business day before it: this gives the twelve printed deadlines for sales tax. The ends of April, July, October and January give the four for reemployment tax, and the ends of all months give the twelve for estimated corporate income tax.
+- **Why:** 28 dates typed from a table that the state publishes. Two are hard to guess: June 18, because Friday, June 19 is a federal holiday; and November 25, because the state is closed on the Friday after Thanksgiving. A business that pays online on the due date itself is late, so the calendar shows this day too.
+
+```lean
+theorem florida_payment_deadlines :
+    payBy ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map fun m => (m, 20)) = [(1, 16), (2, 19), (3, 19), (4, 17), (5, 19), (6, 18), (7, 17), (8, 19), (9, 18), (10, 19), (11, 19), (12, 18)] ∧
+    payBy [(1, 31), (4, 30), (7, 31), (10, 31)] = [(1, 30), (4, 29), (7, 30), (10, 30)] ∧
+    payBy [(1, 31), (2, 28), (3, 31), (4, 30), (5, 31), (6, 30), (7, 31), (8, 31), (9, 30), (10, 31), (11, 30), (12, 31)] =
+      [(1, 30), (2, 27), (3, 30), (4, 29), (5, 29), (6, 29), (7, 30), (8, 28), (9, 29), (10, 30), (11, 25), (12, 30)]
+```
+
+### The 10th and the 15th of every month in 2026 and 2027, as the IRS moves them
+
+- **Law:** IRS Pub. 509 (2026) and (2027), General Tax Calendar and Employer's Tax Calendar, which "make the adjustments for Saturdays, Sundays, and legal holidays".
+- **Says:** the rule gives the printed dates for employees' tip reports (due on the 10th) and for monthly deposits (due on the 15th), among them October 13, 2026, October 12, 2027 and February 17, 2026, which skip a weekend and a Monday holiday.
+- **Why:** 48 dates from outside the project, for the same rule that moves the returns.
+
+```lean
+theorem irs_calendar :
+    federalMonthly 2026 10 = [(1, 12), (2, 10), (3, 10), (4, 10), (5, 11), (6, 10), (7, 10), (8, 10), (9, 10), (10, 13), (11, 10), (12, 10)] ∧
+    federalMonthly 2027 10 = [(1, 11), (2, 10), (3, 10), (4, 12), (5, 10), (6, 10), (7, 12), (8, 10), (9, 10), (10, 12), (11, 10), (12, 10)] ∧
+    federalMonthly 2026 15 = [(1, 15), (2, 17), (3, 16), (4, 15), (5, 15), (6, 15), (7, 15), (8, 17), (9, 15), (10, 15), (11, 16), (12, 15)] ∧
+    federalMonthly 2027 15 = [(1, 15), (2, 16), (3, 15), (4, 15), (5, 17), (6, 15), (7, 15), (8, 16), (9, 15), (10, 15), (11, 15), (12, 15)]
+```
+
+### No tax line of the business year is without a date
+
+- **Law:** none; this ties the calendar to the plan.
+- **Says:** for every tax line of the yearly plan there is a return in the calendar that reports it, except for the lines on Schedule SE and Form 8959, which go with Form 1040, and a payment for missing health coverage, which the IRS bills. The inputs that an entry names exist in the plan.
+- **Why:** a tax added to the plan without its return would show an amount and no deadline. Now the proof fails.
+- **Limits:** returns without a tax line, such as Form 1120-S, must be thought of; information returns such as Form 1099 are not in the calendar.
+
+```lean
+theorem every_line_has_a_date :
+    (∀ s ∈ yearPlan.steps, s.shown.isTax = true → (withoutEntry.any fun f => Nat.beq (key f) (key s.form)) = true ∨ ∃ e ∈ Returns, e.reports s = true) ∧
+    (∀ e ∈ Returns, match e.applies with | .choice i _ | .given i => yearPlan.pos i < yearPlan.inputs.length | _ => True)
+```
 
 
 ## Fast name checks

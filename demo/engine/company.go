@@ -360,10 +360,8 @@ func (c *Company) propertyEstimate() []Ask {
 }
 
 func (c *Company) propertyDue() Due {
-	// The calendar gives the day on which the tax becomes late. The last day to pay is the day before.
-	late, err := time.Parse(time.DateOnly, c.date("Tax bill", tax.MiamiDade, iso(start(Months))))
-	c.check(err)
-	return Due{ID: "property", Name: "Property tax for 2026", Gov: tax.MiamiDade, Account: PropertyTaxOwed, Date: iso(late.AddDate(0, 0, -1))}
+	// The first date of the bill in the new year is the last day to pay.
+	return Due{ID: "property", Name: "Property tax for 2026", Gov: tax.MiamiDade, Account: PropertyTaxOwed, Date: c.date("Tax bill", tax.MiamiDade, iso(start(Months)))}
 }
 
 // wholeYear is the apportionment fraction of a corporation that does business only in Florida, as the rules' descriptions define it.
@@ -391,7 +389,9 @@ func (c *Company) incomeTaxes(profit Money) [2]incomeTax {
 		c.check(err)
 		return [2]incomeTax{}
 	}
-	part := func(theorem string, l tax.Line) Ask { return d.ask("The fourth estimated payment", theorem, l.Rule, l.Args...) }
+	part := func(theorem string, l tax.Line) Ask {
+		return d.ask("The fourth estimated payment", theorem, l.Rule, l.Args...)
+	}
 	fedPart, flPart := part("safeInstallment_enough", plan.Federal[3]), part("floridaSafe_enough", plan.Florida[3])
 	at := func(id, name string, g tax.Government, form string, why ...Ask) Due {
 		return Due{ID: id, Name: name, Gov: g, Account: IncomeTaxOwed, Date: c.date(form, g, december), Why: why}

@@ -171,7 +171,7 @@ func yearView(ctx context.Context, heading *h.ElRef, in tax.YearInput, out tax.Y
 	}
 	items = append(items, h.Section(stackTight, h.H3(h2Style, h.T("From income to taxable income")), h.Div(narrowList, incomeNode(out.Income))),
 		h.Section(stack, h.H3(h2Style, h.T("When each return is due")),
-			h.P(small, h.T("These dates cover the taxes above. The government can change a date, for example after a storm.")), calendarNode(out.Calendar)),
+			h.P(small, h.T("These dates cover the taxes above. A date on a weekend or a legal holiday is already moved where the law allows it. The government can change a date, for example after a storm.")), calendarNode(out.Calendar)),
 		h.Section(stackTight, h.H3(h2Style, h.T("What we assumed")), assumptionsNode(out.Assumptions)))
 	return h.Div(items...)
 }
@@ -260,11 +260,22 @@ func calendarNode(ds []tax.Deadline) h.Node {
 		list := []h.Item{plainList}
 		for ; i < len(ds) && monthOf(ds[i].Date) == month; i++ {
 			d := ds[i]
-			list = append(list, h.Li(calendarRow, h.Span(calendarDay, h.T(dayOf(d.Date))), h.Div(h.P(term, h.T(d.What)), h.P(small, h.T(d.Form+" · "+govTitle(string(d.Gov)))))))
+			list = append(list, h.Li(calendarRow, h.Span(calendarDay, h.T(dayOf(d.Date))), h.Div(h.P(term, h.T(d.What)), h.P(small, h.T(deadlineNote(d))))))
 		}
 		months = append(months, h.Section(stackTight, h.H4(h3Style, h.T(month)), h.Ul(list...)))
 	}
 	return h.Div(months...)
+}
+
+// deadlineNote says where a return goes, and what else to know about its date.
+func deadlineNote(d tax.Deadline) string {
+	s := d.Form + " · " + govTitle(string(d.Gov))
+	if d.PayBy != d.Date {
+		s += ". If you pay online, start the payment by " + formatDate(d.PayBy) + "."
+	} else if d.Note != "" {
+		s += ". " + d.Note
+	}
+	return s
 }
 
 func assumptionsNode(as []string) h.Node {
