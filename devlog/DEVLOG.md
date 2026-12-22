@@ -938,3 +938,11 @@ The word "preliminary" is removed from README and results.
 Round 3 of the theorems against the law draws from the repaired state (repairs A, B and D merged) and is done by a model of another provider than round 2. Recorded conditions now count: a case that a condition excludes is not a counterexample. The share of false theorems is therefore not directly comparable with rounds 1 and 2 without this remark.
 
 Review 006 (the freelancer return) is still running, so the standing reviewer is not started again.
+
+### 090 · 2026-12-22 13:40:41 · RESULT · Second hidden test of the freelancer questions: 178 of 180 out-of-scope people refused, 2 got a result
+
+Version 2 (38 questions) against 240 new people written by a model that had not seen the questions, answered by a fresh reader without the labels, scored by the engine itself (`go test -v -run People ./tax/freelancer`). Out of scope: 178 of 180 refused, 2 got a result (round 1: 33 of 200). In scope: 44 of 60 got a result, 16 were refused although their fact changes nothing.
+
+The two misses: a penalty for underpaid estimates that the person wants to include, and a K-1 from a closed estate, which our question names in the middle of a long list. Both wordings go into version 3, which is being written.
+
+The owner's test "every out-of-scope case is refused" is therefore still not passed, only nearly. The set is spent once more: version 3 needs a third one.
