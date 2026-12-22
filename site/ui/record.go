@@ -165,7 +165,7 @@ func (s *Site) reviews(context.Context) h.Node {
 func (s *Site) report(context.Context) h.Node {
 	if !s.Repo.Has(source.Report) {
 		return h.Div(cls("page"), h.Div(cls("lead"), s.md("The report will say what proofs cost and what they bought here, with the method, all results and what speaks against them. "+
-			"It waits for the experiment on a change of the law. %s", s.experiment().long)), s.md("Until then, read [the evidence so far](page:evidence/) or [the design of the experiment](page:evidence/#law-change)."))
+			"%s", s.experiment().long)), s.md("Until then, read [the evidence so far](page:evidence/)."))
 	}
 	return h.Div(cls("page"), s.doc(source.Report, s.Repo.Text(source.Report), ""), s.origin(source.Report, ""))
 }

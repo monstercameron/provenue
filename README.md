@@ -35,7 +35,11 @@ The question behind it: if AI agents can now write proofs, should ordinary busin
   Which taxes apply, over which period and in which city is now decided by proved plans; the calendar of due dates is still ordinary code.
 - Proofs document some cliffs in the law and small breaks in official tables ([notes](proofs/PROOF_NOTES.md)). We noticed most of them while reading and calculating, and proved them afterwards.
 
-**The next test:** update both kinds of code to the law of 2027 and count what goes wrong. The [design](bench/update2027/DESIGN.md) was published before the first run. It is a pilot of nine pairs and names no winner. A result against proofs will be published as well.
+**The test on changing law: no benefit seen.** Nine pairs of AI agents brought 18 functions up to a changed law, with proofs or with strong tests ([results](bench/update2027/RESULTS.md), preliminary until an outside agent has read every difference; [design](bench/update2027/DESIGN.md), published before the first run).
+
+- The real law of 2027, mostly new numbers: all ten runs got everything right.
+- An invented act that changes how taxes are computed: all four runs with strong tests got everything right. With proofs the stronger model did too, but **the weaker one failed to finish in two of three runs**. Its rules were almost all right; it could not get the proofs through.
+- No run on either side delivered a wrong function whose own checks passed. In this pilot proofs prevented no mistake that strong tests let through. Nine pairs are too few to name a winner.
 
 **Scope.** 380 tax rules and 1,809 legal constants, each constant with a quote that a script finds in the archived law. 219 of 260 researched taxes, fees and penalties have at least one rule ([list](research/COVERAGE.md)); many rules share a few simple
 shapes. Of 26,770 outside results, 13,843 are equal to the cent, 12,758 lie within the rounding of their source, one differs, and on 168 the two outside programs contradict each other ([report](bench/compare/REPORT.md)). They reach 59 of the rules. For 301 rules there is neither an outside result nor a second reading of the law by somebody else ([evidence for each rule](research/EVIDENCE.md)). This is not the first tax law in Lean ([prior work](research/prior-work.md)).
@@ -90,7 +94,7 @@ mathematics therefore also holds for the Go code, *if* the model of Go, the prin
 
 | | |
 |---|---|
-| [bench/update2027/DESIGN.md](bench/update2027/DESIGN.md) | The law-change experiment, written before it runs |
+| [bench/update2027/RESULTS.md](bench/update2027/RESULTS.md) | The law-change experiment: results, every run, and the design written before it |
 | [proofs/STRATEGY.md](proofs/STRATEGY.md) | Which properties were proved, and why these |
 | [proofs/PROOF_NOTES.md](proofs/PROOF_NOTES.md) | The main theorems: the law, the meaning, the reason, the limits; and a list of the lemmas behind them |
 | [devlog/DEVLOG.md](devlog/DEVLOG.md) | Decisions, mistakes and results, with times |
