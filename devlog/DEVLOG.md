@@ -500,3 +500,21 @@ GitHub's run of the whole chain failed on two pushed commits.
 1. The commit that added the 46 Florida industry rules: `TestPlainLabels` rejected the label "Alcohol by volume in thousandths of a percent". The label had been corrected in the working copy minutes later, but the push came first.
 2. The commit with the first planted-fault results: research record ids had been added to some Lean rules without printing the Go again. The step "the committed kernel is exactly what the proofs print" caught it.
 No tax amount was wrong in either case. The lesson: a 30-minute commit rhythm and a checked main branch pull against each other. The second gate did what it is for: it makes it impossible to change a rule and forget the code without anyone noticing.
+
+### 047 · 2026-12-22 11:21:54 · DECISION · The owner's critique: the central question is still open; the law-change experiment decides it
+
+The project owner reviewed the repository (research/reviews/001-owner.md, with an answer to each point) and asked for refinement, and for a new adversarial reviewer every 30 minutes.
+
+Accepted: the evidence so far does not show that proofs are worth their cost; the specification is the weak point; theorems about "amount x rate" say little; the fault comparison sets developed proofs against quick tests; the unproved layer is where the later bugs were.
+One detail rejected with evidence: broken proofs without a changed answer are not counted as catches (table.py).
+
+Order of work:
+1. Law-change experiment, conventional against strongly tested against proved code. Design written first: bench/update2027/DESIGN.md. Real 2027 law plus an invented act with structural changes.
+2. Strong baseline for the conventional versions.
+3. Period, rounding and place selection move from tax/ into proved rules.
+4. Twenty hard rules get independent specifications from an agent of another provider.
+5. A pack for a professional review of a random sample. The review itself needs a licensed person; no agent can stand in for that.
+6. The kind of evidence behind each rule is counted and shown.
+A draft of the final report was taken back. It said "is worth doing" more firmly than the evidence allows.
+
+Found while preparing: our record on the 2027 employer health payment says the amount "was not found". It is in the archive (Internal Revenue Bulletin 2026-22: $3,780 and $5,670 a year). The record is left unchanged until the experiment is over, because participants read it: a wrong note in the file is a realistic part of the task.

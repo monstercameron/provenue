@@ -58,3 +58,10 @@ The theorem language is **Lean 4** (project owner's choice). Do not introduce an
 - Go: gofmt, doc comments on exported names, standard library first, table-driven tests. Go version is pinned in `mise.toml`.
 - Lean: core library only (no Mathlib), one file per topic, a module comment that cites the law, small lemmas over clever tactics.
 - Python (tools only): standard library where possible.
+
+## Adversarial review
+
+- Every 30 minutes of active work, the lead starts one new adversarial reviewer that did not write what it reviews. Rotate the model provider and the focus (experiment design, reading of the law, theorems that say little, unproved code, claims in public text).
+- The reviewer gets the repository and the earlier reviews, not the lead's opinion. It tries to refute, names files and lines, and runs things when it can. It changes no file except its report, `research/reviews/NNN-focus.md`.
+- The lead answers every point in the same file: accepted (with the change), rejected (with the evidence), or open. Rejecting without evidence is not allowed. The count of each goes into the devlog.
+- An experiment is designed in writing and reviewed before its first run. Its text is not changed afterwards, except for a dated list of deviations.
