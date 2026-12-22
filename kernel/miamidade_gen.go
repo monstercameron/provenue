@@ -4,9 +4,9 @@ package kernel
 
 // Miami-Dade County taxes.
 
-// MiamiParkingSurcharge computes the surcharge a city may add to what a public parking facility
-// charges for one vehicle. Enter the rate the city ordinance sets; state law allows at most 15%, and
-// the rule never goes above that.
+// MiamiParkingSurcharge computes an estimate at the ordinance percentage before any city collection
+// brackets, for one vehicle at a public parking facility. Enter the rate the city ordinance sets;
+// state law allows at most 15%, and the rule never goes above that.
 //
 // Law: s. 166.271, Fla. Stat. (2026)
 //

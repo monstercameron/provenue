@@ -1034,6 +1034,7 @@ const (
 	flNineDecimals                              = 1_000_000_000   // scale
 	flMillageScale                              = 10_000_000      // scale
 	flInterestYearDays                          = 365             // 365 days — Rule 12-3.0015(3)(a), F.A.C.
+	flReemploymentMonthlyCap                    = 1_000           // 1 percent — s. 443.141(1)(a), Fla. Stat. (2026)
 	flInterestRate2025                          = 12_000          // 12% — TIP 26ADM-06
 	flInterestRate2026H1                        = 11_000          // 11% — Department of Revenue, Tax and Interest Rates
 	flInterestRate2026H2                        = 11_000          // 11% — Department of Revenue, Tax and Interest Rates

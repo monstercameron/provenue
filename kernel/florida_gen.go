@@ -1173,8 +1173,12 @@ func floridaRemoteSellerMustRegister(remoteSales, presence int64) int64 {
 // Arguments:
 //   - minutes: Length of the rental in minutes, up to ten years. An extension counts as part of the same rental unless it needs a new contract or some action by the rental company (whole number)
 //   - kind: Who provides the car (0 Rental company, 1 Peer-to-peer car-sharing program, 2 Car-sharing service member)
-//   - airport: For a car-sharing member: is the car taken from a place that an airport owns, operates or leases? (0 No, 1 Yes)
-func FloridaRentalCarSurcharge(minutes, kind, airport int64) (int64, error) {
+//   - airport: For a car-sharing member: is the car taken from a place that an airport owns, operates or leases, including for its benefit? (0 No, 1 Yes)
+//   - outside: Was the car rented outside Florida? (0 No, 1 Yes)
+//   - fullYear: For an outside rental, does the contract run for at least 12 months? (0 No, 1 Yes)
+//   - flTitle: For a long outside rental, is the car registered, licensed or titled in Florida? (0 No, 1 Yes)
+//   - outsideProof: Do documents show continuous use outside Florida for the first 30 days before entry? (0 No, 1 Yes)
+func FloridaRentalCarSurcharge(minutes, kind, airport, outside, fullYear, flTitle, outsideProof int64) (int64, error) {
 	if minutes < 1 || minutes > 5_270_400 {
 		return 0, &RangeError{"FloridaRentalCarSurcharge", "minutes", minutes, 1, 5_270_400}
 	}
@@ -1184,10 +1188,43 @@ func FloridaRentalCarSurcharge(minutes, kind, airport int64) (int64, error) {
 	if airport < 0 || airport > 1 {
 		return 0, &RangeError{"FloridaRentalCarSurcharge", "airport", airport, 0, 1}
 	}
-	return floridaRentalCarSurcharge(minutes, kind, airport), nil
+	if outside < 0 || outside > 1 {
+		return 0, &RangeError{"FloridaRentalCarSurcharge", "outside", outside, 0, 1}
+	}
+	if fullYear < 0 || fullYear > 1 {
+		return 0, &RangeError{"FloridaRentalCarSurcharge", "fullYear", fullYear, 0, 1}
+	}
+	if flTitle < 0 || flTitle > 1 {
+		return 0, &RangeError{"FloridaRentalCarSurcharge", "flTitle", flTitle, 0, 1}
+	}
+	if outsideProof < 0 || outsideProof > 1 {
+		return 0, &RangeError{"FloridaRentalCarSurcharge", "outsideProof", outsideProof, 0, 1}
+	}
+	return floridaRentalCarSurcharge(minutes, kind, airport, outside, fullYear, flTitle, outsideProof), nil
 }
 
-func floridaRentalCarSurcharge(minutes, kind, airport int64) int64 {
+func floridaRentalCarSurcharge(minutes, kind, airport, outside, fullYear, flTitle, outsideProof int64) int64 {
+	var collect int64
+	if outside == 1 {
+		if fullYear == 1 {
+			if flTitle == 1 {
+				if outsideProof == 1 {
+					collect = 0
+				} else {
+					collect = 1
+				}
+			} else {
+				collect = 0
+			}
+		} else {
+			collect = 0
+		}
+	} else {
+		collect = 1
+	}
+	if collect == 0 {
+		return 0
+	}
 	days := ceilDiv(minutes, flRentalCarDayHours*60)
 	if kind == 0 {
 		return flRentalCarPerDay * min(days, flRentalCarMaxDays)
@@ -1921,8 +1958,8 @@ func floridaDailyInterestFactor(annualRate, daysInYear int64) int64 {
 }
 
 // FloridaInterest computes interest the Department of Revenue charges on late tax within one rate
-// period: tax times days late times the daily factor, to the nearest cent. If the lateness spans
-// several periods, call once per period and add.
+// period: tax times days late times the daily factor, to the nearest cent. For reemployment, calculate
+// each calendar month separately with its 1% ceiling. Split other debts at rate changes.
 //
 // Law: s. 213.235, Fla. Stat. (2026); Rule 12-3.0015, F.A.C.; TIP 26ADM-06
 //
@@ -1930,7 +1967,8 @@ func floridaDailyInterestFactor(annualRate, daysInYear int64) int64 {
 //   - tax: Tax paid late (at most $100 million) (cents)
 //   - days: Days late inside the period: from the day after the late-after date to the day of payment, both included. If the Department sent a bill and it is paid within 30 days of its date, count only to the date of the bill (whole number)
 //   - period: When those days fall (0 January to December 2025, 1 January to June 2026, 2 July to December 2026, 3 January to June 2027)
-func FloridaInterest(tax, days, period int64) (int64, error) {
+//   - taxKind: Tax on the late return or notice (0 Sales or use, 1 Reemployment, 2 Documentary stamp, 3 Fuel, 4 Other tax or fee listed in TIP 26ADM-06)
+func FloridaInterest(tax, days, period, taxKind int64) (int64, error) {
 	if tax < 0 || tax > 10_000_000_000 {
 		return 0, &RangeError{"FloridaInterest", "tax", tax, 0, 10_000_000_000}
 	}
@@ -1940,10 +1978,13 @@ func FloridaInterest(tax, days, period int64) (int64, error) {
 	if period < 0 || period > 3 {
 		return 0, &RangeError{"FloridaInterest", "period", period, 0, 3}
 	}
-	return floridaInterest(tax, days, period), nil
+	if taxKind < 0 || taxKind > 4 {
+		return 0, &RangeError{"FloridaInterest", "taxKind", taxKind, 0, 4}
+	}
+	return floridaInterest(tax, days, period, taxKind), nil
 }
 
-func floridaInterest(tax, days, period int64) int64 {
+func floridaInterest(tax, days, period, taxKind int64) int64 {
 	var annualRate int64
 	if period == 0 {
 		annualRate = flInterestRate2025
@@ -1958,7 +1999,14 @@ func floridaInterest(tax, days, period int64) int64 {
 			}
 		}
 	}
-	return halfUp(tax*days*floridaDailyInterestFactor(annualRate, flInterestYearDays), flNineDecimals)
+	factor := days * floridaDailyInterestFactor(annualRate, flInterestYearDays)
+	var limited int64
+	if taxKind == 1 {
+		limited = min(factor, flReemploymentMonthlyCap*flNineDecimals/rateScale)
+	} else {
+		limited = factor
+	}
+	return halfUp(tax*limited, flNineDecimals)
 }
 
 // FloridaCollectionFee computes the fee added when a tax bill is still unpaid 90 days after the first
@@ -3750,8 +3798,9 @@ func floridaBeerMetricContainerTax(containers, millilitres int64) int64 {
 	return containers * ceilDiv(millilitres*8*flGallonsPerLitre, 1_000*rateScale) * flBeerPintRate
 }
 
-// FloridaDistributorAllowance computes the part of the tax a distributor keeps for keeping records and
-// paying on time. The allowance is calculated on the eligible tax only.
+// FloridaDistributorAllowance computes the amount before any reduction for an incomplete report that a
+// distributor keeps for keeping records and paying on time. The allowance is calculated on the
+// eligible tax only.
 //
 // Law: ss. 210.55(7), 563.07, 564.06(7) and 565.13, Fla. Stat. (2026)
 //
@@ -3852,7 +3901,7 @@ func floridaSlotMachineTax(revenue, period int64) int64 {
 // Law: ss. 551.106(1)(a) and 551.118(3), Fla. Stat. (2026)
 //
 // Arguments:
-//   - exempt: Is the facility free of the yearly licence fee (0 No, 1 Yes)
+//   - exempt: Does the commission’s renewal notice waive the yearly licence fee (0 No, 1 Yes)
 func FloridaSlotMachineYearlyFees(exempt int64) (int64, error) {
 	if exempt < 0 || exempt > 1 {
 		return 0, &RangeError{"FloridaSlotMachineYearlyFees", "exempt", exempt, 0, 1}

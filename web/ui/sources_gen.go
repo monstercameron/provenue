@@ -7,7 +7,6 @@ var sources = map[string]string{
 	"federal/cfr/t19/part24.txt":                        "https://www.ecfr.gov/api/versioner/v1/full/2026-12-18/title-19.xml?part=24",
 	"federal/cfr/t26/part1.txt":                         "https://www.ecfr.gov/api/versioner/v1/full/2026-12-18/title-26.xml?part=1",
 	"federal/cfr/t26/part31.txt":                        "https://www.ecfr.gov/api/versioner/v1/full/2026-12-18/title-26.xml?part=31",
-	"federal/cfr/t26/part48.txt":                        "https://www.ecfr.gov/api/versioner/v1/full/2026-12-18/title-26.xml?part=48",
 	"federal/cfr/t26/part49.txt":                        "https://www.ecfr.gov/api/versioner/v1/full/2026-12-18/title-26.xml?part=49",
 	"federal/cfr/t26/part52.txt":                        "https://www.ecfr.gov/api/versioner/v1/full/2026-12-18/title-26.xml?part=52",
 	"federal/cfr/t26/part54.txt":                        "https://www.ecfr.gov/api/versioner/v1/full/2026-12-18/title-26.xml?part=54",
