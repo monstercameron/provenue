@@ -1087,3 +1087,13 @@ Checks run: lawcheck 1,844 constants, 717 conditions, 543 downloads, 0 problems;
 
 Rounds 1 to 5 are answered; none was waiting. Round 6 draws 25 theorems not drawn before (tools/drawtheorems.py 6). Reader: claude-opus-5-6 in its own checkout;
 round 5 was read by a model of the other provider. The repairs of rounds 3 to 5 are still being made (repairs C, E, G), so a drawn theorem may be one whose rule is being changed: the round judges what is on main today.
+
+### 102 · 2026-12-22 14:31:34 · RESULT · Theorem round 6: 6 false, 2 scope, 1 text, 16 hold; six rounds: 35 of 150 false
+
+Reader: claude-opus-5-6. All 9 findings accepted, 0 rejected, all handed over (repair C 5, repair F 3, repair E 1).
+False: seTax_correct (no year: $300,000 of profit in 2027 gives $30,912.45, law $31,879.65), boatTax_correct (no credit for tax paid in another state: $6,050, law $2,050),
+storageTanks_correct (yearly maximum of $2,500 for hazardous substance tanks: $3,000), withheld_bounds (nonresident alien with the Step 2 box), additionalMedicare_correct
+(tips without money to withhold from: $9, law $0), futaAdjust_correct (bankruptcy trustee late without fault: $37.80, law $0).
+I fetched Notice 1392, which the reader said might settle withheld_bounds. It confirms the finding: a nonresident alien with two jobs may check the box.
+Six rounds: 8, 6, 8, 2, 5, 6 false of 25 each = 35 of 150, 23%, exact 95% interval 17% to 31%. No improvement can be seen. One reason: most ordered repairs are not merged,
+because five agents share one Lean lock. Three of the six gaps were already recorded in our own lists of facts.

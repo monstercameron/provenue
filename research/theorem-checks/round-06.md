@@ -51,3 +51,21 @@ The draw at `68f4e9d` gave 25 theorems. I found **6 false, 2 scope, 1 text, 0 em
 | `storageTanks_correct` | false | The four amounts are right for petroleum tanks. The rule describes itself as covering "petroleum and chemical storage tanks". Aboveground hazardous substance tanks have their own paragraph (c), with a yearly maximum and no $20 late fee. Section 376.323 sets the same maximum for mineral acid tanks. No condition or recorded gap mentions it. |
 | `tieredOil_correct` | holds | Followed the official example: $120.00 + $279.86 + $180.18 = $580.04. Tried prices of $60 and $80 exactly. |
 | `withheld_bounds` | false | The top rates add up to 45.55%, and the bound survives high pay, every status and an exempt employee. Then the one adjustment that adds pay that was never earned: $309.60 a week for a nonresident alien. Without the box in Step 2 it is almost exactly cancelled. With the box it is not. Publication 15 lists what a nonresident alien must do differently on Form W-4, and Step 2 is not in that list; Notice 1392, which could say more, is not in the archive. Known gap. |
+
+## Answers of the lead
+
+All 9 findings accepted, none rejected. "Handed over" is not "repaired": this table is updated when the repair is merged.
+
+| Theorem | Verdict | Answer | Handed over to |
+|---|---|---|---|
+| `seTax_correct` | false | accepted. The year gap is also finding 1 of [review 008](../reviews/008-law-archive-and-constants.md), found independently an hour earlier. The question about wages will also name railroad pay | repair C |
+| `withheld_bounds` | false | accepted. Notice 1392 is now archived (`law/federal/pubs/n1392.txt`). It does not remove the case: a nonresident alien with two jobs may check the box in Step 2(c) on both forms, and marks only the better paid job as "NRA". So the box and the added $309.60 can meet on one paycheck. The bound gets the condition that no pay is added for a nonresident alien, or a bound that allows for it | repair C |
+| `additionalMedicare_correct` | false | accepted. Same case as `additionalMedicare_year` in round 05: tips without money to withhold from | repair C |
+| `futaAdjust_correct` | false | accepted: a condition that the late payer is not a trustee under title 11 who was late without fault | repair C |
+| `futa_creditReduction` | scope | accepted: a condition that the wages were also subject to state unemployment tax | repair C |
+| `boatTax_correct` | false | accepted: a condition about tax already paid in another state, with s. 212.06(7) | repair F |
+| `storageTanks_correct` | false | accepted: the rule is limited to petroleum tanks, and a condition excludes hazardous substance and mineral acid tanks | repair F |
+| `nonHomestead_correct` | scope | accepted: the question asks about all transfers since the property was last assessed at market value | repair F |
+| `fuel_rates_match_form` | text | accepted: the five missing lines are compared, and the limits name alcohol fuel from natural gas | repair E |
+
+**Six rounds together:** 35 of 150 theorems drawn at random were false as statements about the law when they were first judged (23%; 95% interval 17% to 31%, exact binomial), 36 with the second look at round 4. By round: 8, 6, 8, 2, 5, 6. The share is not falling. Three of the six gaps of this round were already in the lists of facts and wait for a repair that is not merged; the other three were unknown.
