@@ -11,28 +11,29 @@ import (
 
 // The files the results come from.
 const (
-	Readme       = "README.md"
-	Effort       = "devlog/EFFORT.md"
-	Devlog       = "devlog/DEVLOG.md"
-	Mutation     = "bench/mutation/RESULTS.md"
-	MutationOld  = "bench/mutation/RESULTS-first-run.md"
-	Compare      = "bench/compare/REPORT.md"
-	Differential = "bench/differential/RESULTS.md"
-	Bench        = "bench/README.md"
-	External     = "bench/external/README.md"
-	Design       = "bench/update2027/DESIGN.md"
-	LawChange    = "bench/update2027/RESULTS.md"
-	Hard         = "bench/hard20/README.md"
-	Evidence     = "research/EVIDENCE.md"
-	Reading      = "research/reviews/003-reading-of-the-law.md"
-	Coverage     = "research/COVERAGE.md"
-	Strategy     = "proofs/STRATEGY.md"
-	Notes        = "proofs/PROOF_NOTES.md"
-	Explain      = "explain/explain.json"
-	Params       = "kernel/testdata/params.json"
-	Conditions   = "kernel/testdata/conditions.json"
-	Manifest     = "law/MANIFEST.tsv"
-	Report       = "docs/REPORT.md"
+	Readme          = "README.md"
+	Effort          = "devlog/EFFORT.md"
+	Devlog          = "devlog/DEVLOG.md"
+	Mutation        = "bench/mutation/RESULTS.md"
+	MutationOld     = "bench/mutation/RESULTS-first-run.md"
+	Compare         = "bench/compare/REPORT.md"
+	OutsideMutation = "bench/mutation/OUTSIDE.md"
+	Differential    = "bench/differential/RESULTS.md"
+	Bench           = "bench/README.md"
+	External        = "bench/external/README.md"
+	Design          = "bench/update2027/DESIGN.md"
+	LawChange       = "bench/update2027/RESULTS.md"
+	Hard            = "bench/hard20/README.md"
+	Evidence        = "research/EVIDENCE.md"
+	Reading         = "research/reviews/003-reading-of-the-law.md"
+	Coverage        = "research/COVERAGE.md"
+	Strategy        = "proofs/STRATEGY.md"
+	Notes           = "proofs/PROOF_NOTES.md"
+	Explain         = "explain/explain.json"
+	Params          = "kernel/testdata/params.json"
+	Conditions      = "kernel/testdata/conditions.json"
+	Manifest        = "law/MANIFEST.tsv"
+	Report          = "docs/REPORT.md"
 )
 
 // Command returns a command that a file of the repository gives for a result. The words must stand in that file, so a renamed command stops the build.
@@ -187,6 +188,7 @@ type Law struct{ Rules, Constants, Theorems int }
 
 // Law counts the rules, the constants and the headline theorems.
 func (r *Repo) Law() Law {
+	r.CheckComparisonScope()
 	var ps []json.RawMessage
 	if err := json.Unmarshal([]byte(r.Text(Params)), &ps); err != nil {
 		r.problem("%s: %v", Params, err)
@@ -301,4 +303,33 @@ func (r *Repo) Judged(p string) (wrong, drawn int) {
 		r.problem("%s: no theorem was judged", p)
 	}
 	return wrong, len(round)
+}
+
+// CheckComparisonScope ties the comparison figures in the README scope paragraph to the report.
+func (r *Repo) CheckComparisonScope() {
+	table := r.Table(Compare, "Source", "Cases")
+	all := table.Row("All")
+	coverage := r.Table(Compare, "Coverage", "Rows", "Rules", "Rules with three rows or fewer")
+	outside := coverage.Row("Without a rule’s own source or disputed results")
+	mutations := r.Table(OutsideMutation, "Comparison", "Noticed")
+	differences := r.Table(Compare, "Case", "Rule", "Expected", "Kernel")
+	number := func(t *Table, row []string, col string) string { return Count(t.Num(row, col)) }
+	clauses := []string{
+		fmt.Sprintf("We compared %s rows across %s rules", number(table, all, "Compared"), number(coverage, coverage.Row("All comparisons"), "Rules")),
+		fmt.Sprintf("%s IRS withholding table rows", Count(table.Num(table.Row("irs-p15t-wage-bracket"), "Compared")+table.Num(table.Row("irs-p15t-percentage"), "Compared"))),
+		fmt.Sprintf("%s rows are equal to the cent", number(table, all, "Equal to the cent")),
+		fmt.Sprintf("Excluding rows from a rule’s own source and %s disputed calculator rows leaves %s rows across %s rules, %s with three rows or fewer.",
+			number(table, all, "Sources disagree with each other"), number(coverage, outside, "Rows"), number(coverage, outside, "Rules"), number(coverage, outside, "Rules with three rows or fewer")),
+		fmt.Sprintf("Among undisputed rows, %s rows differ", number(table, all, "Differ")),
+		fmt.Sprintf("The county’s printed total differs by $%s and Lexifina’s total for special-rate sales differs by $%s",
+			differences.Col(differences.Row("mdc-example-total"), "Difference (absolute)"),
+			differences.Col(differences.Row("lx-C01006"), "Difference (absolute)")),
+		fmt.Sprintf("The current comparison noticed %s planted errors", mutations.Col(mutations.Row("Current comparison with the committed exact-count check"), "Noticed")),
+	}
+	scope := r.find(Readme, flat(r.Text(Readme)), `\*\*Scope\.\*\* (.*?) ## Try it`)
+	for _, clause := range clauses {
+		if !strings.Contains(scope, clause) {
+			r.problem("%s: scope must say %q to match the comparison results", Readme, clause)
+		}
+	}
 }

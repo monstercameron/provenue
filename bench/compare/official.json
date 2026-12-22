@@ -35,14 +35,14 @@
   "alone": 1
  },
  "FederalIncomeTaxWithheld": {
-  "agree": 4799,
+  "agree": 4794,
   "differ": 0,
-  "alone": 4799
+  "alone": 4794
  },
  "FederalIncomeTaxWithheldOldForm": {
-  "agree": 13147,
+  "agree": 13145,
   "differ": 0,
-  "alone": 13147
+  "alone": 13145
  },
  "FloridaAmusementMachineTax": {
   "agree": 3,
@@ -50,24 +50,29 @@
   "alone": 3
  },
  "FloridaConcessionStandTax": {
+  "agree": 4,
+  "differ": 0,
+  "alone": 4
+ },
+ "FloridaCorporateIncomeTax": {
   "agree": 2,
   "differ": 0,
   "alone": 2
- },
- "FloridaCorporateIncomeTax": {
-  "agree": 1,
-  "differ": 0,
-  "alone": 1
  },
  "FloridaDeedTax": {
   "agree": 7,
   "differ": 0,
   "alone": 7
  },
- "FloridaIntangibleTax": {
+ "FloridaGrossReceiptsTax": {
   "agree": 1,
   "differ": 0,
   "alone": 1
+ },
+ "FloridaIntangibleTax": {
+  "agree": 2,
+  "differ": 0,
+  "alone": 2
  },
  "FloridaMixedDrinksTax": {
   "agree": 1,
@@ -78,6 +83,11 @@
   "agree": 3,
   "differ": 0,
   "alone": 3
+ },
+ "FloridaMortgageStampTax": {
+  "agree": 2,
+  "differ": 0,
+  "alone": 2
  },
  "FloridaNoteStampTax": {
   "agree": 2,
@@ -110,9 +120,9 @@
   "alone": 2
  },
  "FloridaSalesTaxStatePart": {
-  "agree": 1,
+  "agree": 2,
   "differ": 0,
-  "alone": 1
+  "alone": 2
  },
  "FloridaTieredOilTax": {
   "agree": 1,
@@ -125,9 +135,9 @@
   "alone": 2
  },
  "FloridaVendingFoodTax": {
-  "agree": 2,
+  "agree": 4,
   "differ": 0,
-  "alone": 2
+  "alone": 4
  },
  "FutaCreditAdjustment": {
   "agree": 1,
@@ -155,14 +165,9 @@
   "alone": 1
  },
  "HeavyVehicleUseTax": {
-  "agree": 3,
+  "agree": 5,
   "differ": 0,
-  "alone": 3
- },
- "IndividualIncomeTax": {
-  "agree": 24,
-  "differ": 0,
-  "alone": 24
+  "alone": 5
  },
  "MedicareEmployee": {
   "agree": 4,
@@ -200,12 +205,17 @@
   "alone": 51
  },
  "QbiDeduction": {
-  "agree": 10,
+  "agree": 11,
   "differ": 0,
   "alone": 0
  },
  "QbiThreshold": {
-  "agree": 10,
+  "agree": 11,
+  "differ": 0,
+  "alone": 0
+ },
+ "QualifiedBusinessIncome": {
+  "agree": 1,
   "differ": 0,
   "alone": 0
  },

@@ -2,7 +2,7 @@
 
 `tools/lawcheck.py` compares a number with its quote. A true quote from last year's notice passes that test. This module adds the year.
 
-**The period of the document.** `law/PERIODS.tsv` has one or more lines for every archived file, other than statutes, regulations and codes, from which a constant comes: from which day to which day
+**The period of the document.** `law/PERIODS.tsv` has one or more lines for every archived file, other than unindexed amounts in statutes, regulations and codes, from which a constant comes: from which day to which day
 the amounts hold, and the words of the document that say so. The words must stand in the file, and the years of both days in the words. "-" is an open end: the document names none. "?" for both days
 means that the document does not name a period; such constants are listed, not judged. The column `part` says for which constants a line speaks:
   whole            every constant from the file that no other line covers;
@@ -27,7 +27,7 @@ name one inside it, and in a quote of the form "from $1.16 to $1.19" the first a
 
 `law/PERIOD_FINDINGS.tsv` lists contradictions that are known and open, with their effect. The check prints them and fails on any other, and on a line there that has become untrue.
 
-Not checked: an old amount that a new document repeats in other words ("the current base ($184,500)"), if the line for the document is `whole` (for the notices that do this the lines are `quote`); statutes, regulations and codes (they are archived in one edition); which year a plan or a Go caller hands to a rule; whether the words "2026" in a rule are clear enough to warn a reader; a wrong day in these tables whose year is right.
+Not checked: an old amount that a new document repeats in other words ("the current base ($184,500)"), if the line for the document is `whole` (for the notices that do this the lines are `quote`); statutory indexing clauses that identify amounts only by paragraph reference, unless the amounts are listed in `law/PERIODS.tsv`; which year a plan or a Go caller hands to a rule; whether the words "2026" in a rule are clear enough to warn a reader; a wrong day in these tables whose year is right.
 """
 import json, re, pathlib
 from datetime import date, timedelta
@@ -89,6 +89,23 @@ class Documents:
     def read(self, f):
         if f not in self.text: self.text[f] = self.norm((self.root / "law" / f).read_text(errors="replace"))
         return self.text[f]
+
+    def indexed(self, c):
+        """A dated statute amount or a dollar figure named directly in an indexing clause."""
+        path, shown = c["source"], c["shown"]
+        if any(part == "amount " + shown for part, *_ in self.by.get(path, [])):
+            return True
+        if not path.startswith(("federal/usc/", "florida/statutes/")) or not shown.startswith("$"):
+            return False
+        # Search the operative text. Amendment notes can quote a superseded provision.
+        text = self.read(path).split("===== SOURCE CREDIT AND NOTES =====", 1)[0]
+        forms = [re.escape(shown) + r"(?!\d|[.,]\d)"]
+        if re.fullmatch(r"\$0\.\d{2}", shown):
+            cents = int(shown[3:])
+            forms.append(rf"(?<!\d){cents}[- ]cents?\b")
+        return any(re.search("|".join(forms), clause) for clause in re.findall(
+            r"\bIn the case of (?:(?:\.(?=\d))|[^.;—])+? shall (?:each )?be increased by an amount equal to", text, re.I
+        ))
 
     def period(self, c):
         """(period or None, (the words that say so, whether the line is for this amount alone)); raises LookupError if the table does not cover the constant."""
@@ -195,12 +212,15 @@ def name_year(name):
 def check(params, norm, root=ROOT):
     """(problems, open findings, rules without a year, constants that cannot be decided, number of uses that were compared)"""
     docs, rules = Documents(norm, root), Rules(norm, root)
-    dated = {p["name"]: p for p in params if not STANDING.match(p["source"])}
+    dated = {p["name"]: p for p in params if not STANDING.match(p["source"]) or docs.indexed(p)}
     bad, undecided, wrong, period, silent, count, seen = docs.bad + rules.bad, {}, {}, {}, {}, 0, set()
     rules.bad = []
     for n, p in dated.items():
         try: period[n], words = docs.period(p)
         except LookupError as e: bad.append(f"{n}: {e}"); continue
+        if period[n] is None and STANDING.match(p["source"]):
+            bad.append(f"{n}: an indexed statutory amount needs a dated line in law/PERIODS.tsv")
+            continue
         if period[n] is None: undecided.setdefault((p["source"], words[0]), []).append(n); continue
         if re.search(rf"\bfrom {re.escape(p['shown'])}(?: [a-z]+){{0,4}} to ", norm(p["quote"])) and not words[1]:
             bad.append(f"{n}: the quote says that {p['shown']} is the amount before the change; give it a line of its own in law/PERIODS.tsv")

@@ -56,12 +56,12 @@ func (s *Site) evidence(context.Context) h.Node {
 			s.md("The first run is kept in [its own file](repo:%s).", source.MutationOld)),
 
 		section("outside", "Against outside results",
-			s.md("An agent that reports not having read our code collected %s cases with a known answer. %s of them can be compared with a proved rule. %s are equal to the cent, and %s lie within the rounding of their source. "+
-				"%s differs, and the file gives a possible reason. %s rows stand for amounts on which the two outside calculators contradict each other, two rows for each amount.",
-				source.Count(out.cases), source.Count(out.compared), source.Count(out.equal), source.Count(out.near), capital(words(out.differ)), source.Count(out.disagree)),
+			s.md("The collection has %s cases with an expected amount. %s can be compared with a kernel rule. %s are equal to the cent and %s are within a stated tolerance, mostly for tables printed in whole dollars. "+
+				"The source prints only a tax base for %s agreeing rows. The report explains %s differences. In %s rows the two outside calculators disagree.",
+				source.Count(out.cases), source.Count(out.compared), source.Count(out.equal), source.Count(out.near), source.Count(out.derived), source.Count(out.differ), source.Count(out.disagree)),
 			s.outsideTable(),
-			s.md("**What this does not show.** Most cases come from a few tables, and many of those tables are in whole dollars, so an amount next to the right one can pass as well. The cases reach %s of %s rules.",
-				source.Count(r.Support().Outside), source.Count(r.Law().Rules)),
+			s.outsideCoverage(),
+			s.outsideMutation(),
 			s.origin(source.Compare, r.Make("compare"))),
 
 		section("reading", "The reading of the law", s.reading()),
@@ -221,7 +221,7 @@ func (s *Site) support() h.Node {
 		h.Figure(cls("chart"), h.Figcaption(h.T("Rules checked against the work of somebody else. A rule can be in both of the first two lines.")), h.Ul(cls("bars"),
 			line("Reached by outside cases", "proved", v.Outside), line("Written a second time from the law", "proved", v.Second), line("Neither", "other", v.Neither))),
 		s.md("A case can reach a rule that gives only one step on the way to the amount, and a right total does not prove each step. No tax professional has checked any rule. The random sample above was read by an AI model and is not counted in this chart. [A questionnaire is ready for one](repo:research/professional-review)."),
-		s.origin(source.Evidence, r.Make("compare")))
+		s.origin(source.Evidence, r.Make("compare-write")))
 }
 
 func (s *Site) constantTable() h.Node {
@@ -245,11 +245,11 @@ var origins = map[string]string{
 	"tax-calculator":        "Tax-Calculator, an open calculator",
 }
 
-// outsideResult sums up bench/compare/REPORT.md. Near counts the cases within the rounding of the source, with those for which it prints only the tax base.
-type outsideResult struct{ cases, compared, equal, near, differ, disagree, not int }
+// outsideResult sums up bench/compare/REPORT.md.
+type outsideResult struct{ cases, compared, equal, near, derived, differ, disagree, not int }
 
 func outsideRow(t *source.Table, row []string) outsideResult {
-	return outsideResult{t.Num(row, "Cases"), t.Num(row, "Compared"), t.Num(row, "Equal to the cent"), t.Num(row, "Within the tolerance of the source") + t.Num(row, "Source prints the tax base only"),
+	return outsideResult{t.Num(row, "Cases"), t.Num(row, "Compared"), t.Num(row, "Equal to the cent"), t.Num(row, "Within tolerance"), t.Num(row, "Source prints the tax base only"),
 		t.Num(row, "Differ"), t.Num(row, "Sources disagree with each other"), t.Num(row, "Not comparable")}
 }
 
@@ -258,9 +258,26 @@ func (s *Site) outside() outsideResult {
 	return outsideRow(t, t.Row("All"))
 }
 
+func (s *Site) outsideCoverage() h.Node {
+	t := s.Repo.Table(source.Compare, "Coverage", "Rows", "Rules", "Rules with three rows or fewer")
+	row := t.Row("Without a rule’s own source or disputed results")
+	return s.md("Excluding cases from a rule’s own source document and the disputed calculator results leaves %s rows across %s rules. %s of those rules have three rows or fewer.",
+		source.Count(t.Num(row, "Rows")), source.Count(t.Num(row, "Rules")), source.Count(t.Num(row, "Rules with three rows or fewer")))
+}
+
+func (s *Site) outsideMutation() h.Node {
+	t := s.Repo.Table(source.OutsideMutation, "Comparison", "Noticed")
+	k := s.Repo.Table(source.OutsideMutation, "Kind", "Review 012", "Current comparison")
+	return s.md("The original comparison noticed %s planted errors, including %s rounding changes and %s changes to inclusive thresholds. With the added cases and the exact-count check, it noticed %s.",
+		t.Col(t.Row("Review 012, original tolerances"), "Noticed"),
+		k.Col(k.Row("Rounding direction"), "Review 012"),
+		k.Col(k.Row("Inclusive threshold"), "Review 012"),
+		t.Col(t.Row("Current comparison with the committed exact-count check"), "Noticed"))
+}
+
 func (s *Site) outsideTable() h.Node {
 	t := s.Repo.Table(source.Compare, "Source", "Cases")
-	heads := []string{"Compared", "Equal to the cent", "Within rounding", "Outside programs disagree", "Differ", "Not comparable"}
+	heads := []string{"Compared", "Equal to the cent", "Within tolerance", "Source prints tax base", "Outside programs disagree", "Differ", "Not comparable"}
 	var rows []h.Item
 	for _, row := range t.Rows {
 		name := strings.Trim(row[0], "* ")
@@ -276,7 +293,7 @@ func (s *Site) outsideTable() h.Node {
 		}
 		x := outsideRow(t, row)
 		cells := []h.Item{cls(class), h.Role("row"), h.Th(h.Role("rowheader"), h.Attr("scope", "row"), first)}
-		for i, n := range []int{x.compared, x.equal, x.near, x.disagree, x.differ, x.not} {
+		for i, n := range []int{x.compared, x.equal, x.near, x.derived, x.disagree, x.differ, x.not} {
 			cells = append(cells, h.Td(h.Role("cell"), h.Data("label", heads[i]), h.T(source.Count(n))))
 		}
 		rows = append(rows, h.Tr(cells...))

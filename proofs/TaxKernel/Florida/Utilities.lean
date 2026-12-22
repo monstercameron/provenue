@@ -247,12 +247,12 @@ Says: worked amounts, written from the words of the law and not from the constan
 Why: both rules share a proof that holds for any rate. It would accept the electricity tax at 9.07%, the state rate for satellite television. The need was found by planting that fault (bench/mutation). -/
 theorem utility_flat_rates : grossReceipts.rule.run [100000] = 2500 ∧ surplusLines.rule.run [100000] = 4940 := by decide +kernel
 
-/-- **Official example: fuel tax on 50,000 gallons in 2026 and 2027.**
+/-- **Fuel tax on 50,000 gallons in 2026 and 2027: printed state amount plus county parts we added.**
 Law: Department of Revenue, 2026 Fuel Tax Rates, Exhibit I (florida/pubs/fuel_2026_chart.txt), and the same exhibit for 2027 in TIP 26B05-04 (florida/pubs/TIP_26B05-04.txt): "Gallons 50,000 50,000", "State Fuel Tax Rate $0.38025 $0.220", "Fuel Tax Paid $19,012.50 $11,000.00"; for 2027 "$0.39025 $0.226" and "$19,512.50 $11,300.00".
 Says: for 50,000 gallons our tax is the printed amount plus exactly the parts that the printed rate leaves out. For gasoline in Miami-Dade those are the ninth cent and the additional local option tax, 1 + 3 cents a gallon. For diesel they are the ninth cent, the local option tax and
 the enhanced transportation tax: 16.9 cents in 2026 and 17.3 cents in 2027.
 Why: the state prints the product of gallons and rate for a large delivery, so this checks the unit (hundredths of a gallon, millionths of a dollar) against an outside amount.
-Limits: the example is about the state's part and says so ("Total does not include local option taxes above the statewide minimum"). The other parts are added here from the columns of Exhibits A and B. -/
+Limits: the example is about the state's part and says so ("Total does not include local option taxes above the statewide minimum"). The county parts come from Exhibits A and B. The published example checks the state amount. A shared error in the rule’s county rate and the added county amount would pass. -/
 theorem fuel_official :
     fuel.rule.run [5000000, 0] = 1901250 + 50000 * (1 + 3) ∧ fuel.rule.run [5000000, 1] = 1100000 + 50000 * (10 + 60 + 99) / 10 ∧
     fuel.rule.run [5000000, 2] = 1951250 + 50000 * (1 + 3) ∧ fuel.rule.run [5000000, 3] = 1130000 + 50000 * (10 + 60 + 103) / 10 := by decide +kernel

@@ -5,7 +5,7 @@ usage: python3 bench/mutation/periods.py
 
 The first plant is mistake 141 of bench/update2027/planted, which the quote check accepted: the Social Security wage base of 2026, with the words of the notice for 2026, in a rule for 2027.
 The copy holds the tools, the tables of law/ and the printed kernel; the archived documents are links. The files that a plant changes are those that Lean prints, so a plant stands for the same mistake in
-the Lean source after `make generate`. At the end, the 18 rules that review 008 found by reading are the test of the check for rules that say no year. "The quote check alone" is the check as it was before the year was added. The last plant shows what the year check still does not see.
+the Lean source after `make generate`. At the end, the 18 rules that review 008 found by reading are the test of the check for rules that say no year. "The quote check alone" is the check as it was before the year was added. Plant 12 shows what the year check still does not see.
 """
 import json, pathlib, re, shutil, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -58,6 +58,16 @@ def table_only(c):
 BASE = 18450000, "$184,500", "federal/pubs/fr-2025-19763-ssa-2026.raw.txt", "The OASDI contribution and benefit base is $184,500 for remuneration paid in 2026"
 NEW = "federal/pubs/fr-2026-21796-ssa-2027.raw.txt"
 GUIDE = "federal/pubs/p15-2026.raw.txt"
+def standard_deduction_base(c):
+    constant(c, "standardDeductionSingle", 1575000, "$15,750", "federal/usc/sections/s63.txt",
+             'by substituting “$15,750” for “$3,000” in subparagraph (C)')
+    replace(c, FILES[2], "(cst standardDeductionSingle 1610000)", "(cst standardDeductionSingle 1575000)")
+
+
+def qbi_minimum_base(c):
+    replace(c, FILES[2], "(cst qbiMinimumDeduction2027 41500)", "(cst qbiMinimumDeduction 40000)")
+
+
 PLANTS = [
     ("Social Security wage base of 2026, quoted from the notice for 2026, in the rule for 2027 (case 141 of the experiment)", True, lambda c: constant(c, "railroadTier1Base2027", *BASE)),
     ("The same amount, quoted from the notice for 2027, which repeats it as \"the current base\"", True, lambda c: constant(c, "railroadTier1Base2027", 18450000, "$184,500", NEW, "or (2) the current base ($184,500).")),
@@ -71,6 +81,8 @@ PLANTS = [
     ("A new rule with an amount for 2026 that says no year", True, new_silent_rule),
     ("A listed rule without a year gets the condition \"The pay date is in 2026\", and its line in RULES_WITHOUT_YEAR.tsv stays", True, lambda c: condition(c, "BackupWithholding", "The pay date is in 2026.")),
     ("An amount \"in 2025\" as in 9, and the quote ends before the year", False, lambda c: constant(c, "backupWithholdingRate", 60000, "$600", GUIDE, "worker are at least $600")),
+    ("Review 012 P1: use the statutory $15,750 standard deduction of 2025 for 2026", True, standard_deduction_base),
+    ("Review 012 P2: use the statutory $400 QBI minimum of 2026 for 2027", True, qbi_minimum_base),
 ]
 
 

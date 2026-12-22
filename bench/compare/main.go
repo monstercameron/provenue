@@ -1,7 +1,7 @@
 // Command compare runs the kernel on test cases collected from outside this project and reports every agreement and disagreement.
 //
-// The cases in bench/external were gathered by people (and agents) who had not seen the kernel. An adapter here may only choose the rule and pass its
-// inputs. It must not adjust an expected value or widen a tolerance. A case that cannot be run is counted as "not applicable" with a reason, so nothing
+// The cases in bench/external were gathered by people (and agents) who had not seen the kernel. Adapters translate cases into rule inputs and combine rule outputs where a case requires it.
+// They leave the stored expected amounts and tolerances intact. A case that cannot be run is counted as "not applicable" with a reason, so nothing
 // disappears silently.
 //
 //	go run ./bench/compare            print the report
@@ -36,29 +36,37 @@ type testCase struct {
 
 // verdict is what happened to one case.
 type verdict struct {
-	c        *testCase
-	got      *big.Rat // dollars
-	diff     *big.Rat // got - expected
-	ok       bool
-	derived  bool   // the source prints the amount that is taxed, and we multiplied it by the rate
-	skip     string // reason when not applicable
-	rule     string
-	whatever error
+	c         *testCase
+	got       *big.Rat // dollars
+	diff      *big.Rat // got - expected
+	ok        bool
+	ownSource bool
+	tolerance *big.Rat
+	derived   bool   // the source prints the amount that is taxed, and we multiplied it by the rate
+	skip      string // reason when not applicable
+	rule      string
+	whatever  error
 }
 
 // explained holds disagreements that were investigated. They still count as disagreements.
 // An explanation holds only for the kernel amount it was written for.
 var explained = map[string]struct{ kernel, why string }{
+	"lx-C01006":         {"21382.31", "Lexifina adds $200 to $5,000 of machine receipts. Fla. Stat. § 212.05(1)(h)1 takes the tax out of gross receipts: with no surtax, divide by 1.04 and subtract the result from receipts ($192.31). The four other parts total $21,190."},
 	"mdc-example-total": {"2534.75", "The county's own rates, multiplied out, give $2,534.75; it prints $2,533. Possible reason: its lines are whole dollars, and the page says totals may not sum. How it rounded is not stated."},
 }
 
-type tally struct{ total, agree, exact, derived, differ, disputed, disputedAgree, skipped int }
+type tally struct{ total, agree, exact, derived, differ, disputed, disputedAgree, skipped, ownSource int }
 
 func load(root string) ([]*testCase, error) {
 	files, err := filepath.Glob(filepath.Join(root, "*", "cases.jsonl"))
 	if err != nil {
 		return nil, err
 	}
+	edges, err := filepath.Glob(filepath.Join(root, "*", "edges.jsonl"))
+	if err != nil {
+		return nil, err
+	}
+	files = append(files, edges...)
 	sort.Strings(files)
 	var out []*testCase
 	for _, f := range files {
@@ -106,6 +114,10 @@ func judge(c *testCase) verdict {
 		want.Mul(want, r.expectScale)
 		tol.Add(tol, big.NewRat(1, 200))
 	}
+	if c.dir == "lexifina-us-coverage" {
+		tol = big.NewRat(1, 100)
+	}
+	v.tolerance = tol
 	v.diff = new(big.Rat).Sub(v.got, want)
 	v.ok = new(big.Rat).Abs(v.diff).Cmp(tol) <= 0
 	return v
@@ -132,6 +144,10 @@ func main() {
 	for i, c := range cases {
 		vs[i] = judge(c)
 	}
+	if err := markSources(vs); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(2)
+	}
 	var out io.Writer = os.Stdout
 	if *write {
 		f, err := os.Create("bench/compare/REPORT.md")
@@ -146,7 +162,16 @@ func main() {
 			os.Exit(2)
 		}
 	}
-	if report(out, vs) > 0 {
+	open, totals := report(out, vs)
+	fell := false
+	if !*write {
+		fell, err = exactRegressions("bench/compare/REPORT.md", totals)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(2)
+		}
+	}
+	if open > 0 || fell {
 		os.Exit(1)
 	}
 }
@@ -181,7 +206,8 @@ func writeOfficial(path string, vs []verdict) error {
 	}
 	official := map[string]*count{}
 	for _, v := range vs {
-		if v.skip != "" || v.derived || !slices.Contains(officialResults, v.c.dir) {
+		if v.skip != "" || v.derived || !slices.Contains(officialResults, v.c.dir) ||
+			(v.ownSource && copiedTableRow(v.c)) {
 			continue
 		}
 		rules := strings.Split(v.rule, " + ")
@@ -212,10 +238,11 @@ func writeOfficial(path string, vs []verdict) error {
 }
 
 // report prints the tables and returns the number of disagreements without an explanation.
-func report(w io.Writer, vs []verdict) int {
+func report(w io.Writer, vs []verdict) (int, map[string]*tally) {
 	bySource, order := map[string]*tally{}, []string{}
 	reasons := map[string]int{}
-	rules := map[string]int{}
+	rules, independentRules, undisputedRules := map[string]int{}, map[string]int{}, map[string]int{}
+	independentRows, undisputedRows, nextYear, incomeTable, derivedRoll := 0, 0, 0, 0, 0
 	var all tally
 	var bad, disputes []verdict
 	open := 0
@@ -228,6 +255,9 @@ func report(w io.Writer, vs []verdict) int {
 		}
 		for _, x := range []*tally{t, &all} {
 			x.total++
+			if v.skip == "" && v.ownSource {
+				x.ownSource++
+			}
 			switch {
 			case v.skip != "":
 				x.skipped++
@@ -256,28 +286,65 @@ func report(w io.Writer, vs []verdict) int {
 			bad = append(bad, v)
 		}
 		if v.skip == "" {
+			independent := !v.ownSource
+			undisputed := independent && v.c.Disputed == ""
+			if independent {
+				independentRows++
+			}
+			if undisputed {
+				undisputedRows++
+			}
+			if v.c.dir == "official-examples" && v.ownSource && v.c.Quantity == "income_tax_before_credits" && copiedTableRow(v.c) {
+				incomeTable++
+			}
+			if v.c.Inputs["taxable_value_is_derived_from"] != nil {
+				derivedRoll++
+			}
+			if v.c.Year == 2027 {
+				nextYear++
+			}
 			for _, r := range strings.Split(v.rule, " + ") {
 				rules[r]++
+				if independent {
+					independentRules[r]++
+				}
+				if undisputed {
+					undisputedRules[r]++
+				}
 			}
 		}
 	}
 	fmt.Fprint(w, "<!-- Written by `go run ./bench/compare -write`. Do not edit. -->\n# Kernel against outside results\n\n")
-	fmt.Fprint(w, "| Source | Cases | Compared | Equal to the cent | Within the tolerance of the source | Source prints the tax base only | Differ | Sources disagree with each other | Not comparable |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|\n")
+	fmt.Fprint(w, "| Source | Cases | Compared | Equal to the cent | Within tolerance | Source prints the tax base only | Differ | Sources disagree with each other | Not comparable | From a rule’s own source |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|\n")
 	row := func(name string, t *tally) {
-		fmt.Fprintf(w, "| %s | %d | %d | %d | %d | %d | %d | %d (kernel agrees with %d) | %d |\n", name, t.total, t.total-t.skipped, t.exact, t.agree-t.exact-t.derived, t.derived, t.differ, t.disputed, t.disputedAgree, t.skipped)
+		fmt.Fprintf(w, "| %s | %d | %d | %d | %d | %d | %d | %d (kernel agrees with %d) | %d | %d |\n", name, t.total, t.total-t.skipped, t.exact, t.agree-t.exact-t.derived, t.derived, t.differ, t.disputed, t.disputedAgree, t.skipped, t.ownSource)
 	}
 	for _, s := range order {
 		row(s, bySource[s])
 	}
 	row("**All**", &all)
-	fmt.Fprintf(w, "\nThe adapters called %d kernel rules. Some of them only gave a step on the way to the compared amount, and a right total does not prove every step right.\n", len(rules))
-	fmt.Fprint(w, "\nTolerance: each source states or implies how far its printed amount is rounded (a table in whole dollars: half a dollar). The kernel answers in cents. An amount within half a dollar of a whole-dollar table is counted as agreeing, "+
-		"so for an amount near fifty cents either neighbouring dollar would pass. Two thirds of all comparisons come from one such table, the IRS wage brackets.\n")
+	few := func(counts map[string]int) int {
+		n := 0
+		for _, rows := range counts {
+			if rows <= 3 {
+				n++
+			}
+		}
+		return n
+	}
+	fmt.Fprint(w, "\n| Coverage | Rows | Rules | Rules with three rows or fewer |\n|---|---:|---:|---:|\n")
+	fmt.Fprintf(w, "| All comparisons | %d | %d | %d |\n", all.total-all.skipped, len(rules), few(rules))
+	fmt.Fprintf(w, "| Without a rule’s own source | %d | %d | %d |\n", independentRows, len(independentRules), few(independentRules))
+	fmt.Fprintf(w, "| Without a rule’s own source or disputed results | %d | %d | %d |\n", undisputedRows, len(undisputedRules), few(undisputedRules))
+	fmt.Fprintf(w, "\nComparable cases dated 2027: %d.\n", nextYear)
+	fmt.Fprintf(w, "\nThe official examples include %d rows from the federal income tax schedule and %d Miami-Dade levy rows whose tax rolls were recovered from another published levy.\n", incomeTable, derivedRoll)
+	fmt.Fprint(w, "\nA row is from a rule’s own source when its document also supplies a constant to any rule the adapter calls, including through other rules. Some rows check a sum of several rules.\n")
+	fmt.Fprint(w, "\nCollectors record each tolerance. The IRS wage-bracket tables use up to half a dollar for whole-dollar printing. Other tolerances cover calculator precision or other documented differences. This comparison uses one cent for Lexifina; the dataset's original tolerance is preserved with each case.\n")
 	fmt.Fprint(w, "\n## Disagreements\n\n")
 	if len(bad) == 0 {
 		fmt.Fprintln(w, "None.")
 	} else {
-		fmt.Fprint(w, "| Case | Rule | Expected | Kernel | Tolerance | Explanation |\n|---|---|---:|---:|---:|---|\n")
+		fmt.Fprint(w, "| Case | Rule | Expected | Kernel | Difference (absolute) | Tolerance | Explanation |\n|---|---|---:|---:|---:|---:|---|\n")
 		for i, v := range bad {
 			if i == 40 {
 				fmt.Fprintf(w, "\n%d more.\n", len(bad)-i)
@@ -289,10 +356,10 @@ func report(w io.Writer, vs []verdict) int {
 				why = "NOT EXPLAINED"
 				open++
 			}
-			fmt.Fprintf(w, "| %s | %s | %s | %s | %s | %s |\n", v.c.ID, v.rule, v.c.Expected, v.got.FloatString(2), v.c.Tolerance, why)
+			fmt.Fprintf(w, "| %s | %s | %s | %s | %s | %s | %s |\n", v.c.ID, v.rule, v.c.Expected, v.got.FloatString(2), new(big.Rat).Abs(v.diff).FloatString(2), v.tolerance.FloatString(2), why)
 		}
 	}
-	fmt.Fprint(w, "\n## Cases on which the outside programs disagree with each other\n\nThe same 28 households in both programs, three amounts each. Which program is right was not settled by us; we only note which one the kernel matches.\n\n")
+	fmt.Fprint(w, "\n## Cases on which the outside programs disagree with each other\n\nThe same households in both programs. Which program is right was not settled by us; we only note which one the kernel matches.\n\n")
 	groups := map[string]int{}
 	for _, v := range disputes {
 		how := "differs"
@@ -304,7 +371,7 @@ func report(w io.Writer, vs []verdict) int {
 	list(w, groups)
 	fmt.Fprint(w, "\n## Not comparable, with the reason\n\n")
 	list(w, reasons)
-	return open
+	return open, bySource
 }
 
 func list(w io.Writer, m map[string]int) {

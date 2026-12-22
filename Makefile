@@ -1,4 +1,4 @@
-.PHONY: proofs generate committed agreement lawcheck notes test compare portal demo freelancer site verify
+.PHONY: proofs generate committed agreement lawcheck notes test compare compare-write portal demo freelancer site verify
 LAKE = cd proofs && lake
 proofs:            ## check every proof
 	$(LAKE) build
@@ -28,7 +28,9 @@ notes: generate     ## write proofs/PROOF_NOTES.md and fail if a rule or theorem
 	python3 tools/proofnotes.py
 	python3 tools/coverage.py
 	go run ./web/gensources
-compare:            ## run 27,071 outside cases (IRS tables, official examples, two open-source calculators)
+compare:            ## check outside cases against the committed report
+	go run ./bench/compare
+compare-write:      ## update the outside comparison and evidence files
 	go run ./bench/compare -write
 	python3 tools/evidence.py
 	go run ./tools/reviewpack

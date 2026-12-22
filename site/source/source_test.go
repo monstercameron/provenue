@@ -65,3 +65,17 @@ func TestCount(t *testing.T) {
 		}
 	}
 }
+
+func TestComparisonScopeRejectsStaleCount(t *testing.T) {
+	r := open(t)
+	readme := r.Text(Readme)
+	prefix, scope, found := strings.Cut(readme, "**Scope.**")
+	if !found {
+		t.Fatal("README has no scope paragraph")
+	}
+	r.texts[Readme] = prefix + "**Scope.**" + strings.Replace(scope, "We compared ", "We compared 0 instead of ", 1)
+	r.CheckComparisonScope()
+	if err := r.Err(); err == nil || !strings.Contains(err.Error(), "scope must say") {
+		t.Fatalf("expected an error about the stale scope count, got %v", err)
+	}
+}

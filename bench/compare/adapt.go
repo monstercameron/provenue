@@ -49,7 +49,7 @@ func (r *run) unused() []string {
 const (
 	otherYear    = "uses tax amounts of another year"
 	intermediate = "asks for an intermediate line that the kernel does not export"
-	notATax      = "computes income, a deduction or a basis that is an input of the kernel, not a tax"
+	notATax      = "asks for an input amount or an allowance without a corresponding rule for that example"
 	outside      = "a tax or fee outside the scope of this project"
 	needsReading = "the question is what counts as the taxable amount; the kernel takes that amount as an input"
 	noRule       = "the kernel has no rule for this"
@@ -166,7 +166,17 @@ func (r *run) adapt() int64 {
 	case "policyengine-us", "tax-calculator":
 		return r.household()
 	case "sara":
-		return r.no("simplified statutes with the unindexed 1993 brackets, not current law; 100 of the 131 are facts in plain English that nobody has turned into numbers")
+		switch r.c.Quantity {
+		case "futa_tax_before_state_credit":
+			if r.scaled("rate_percent", 1000) != 6000 || r.scaled("state_credit_percent", 1000) != 0 {
+				return r.no("the example assumes a different gross FUTA rate or a state credit")
+			}
+			return r.call("FutaTaxYear", r.usd("futa_taxable_wages_usd"), 5400)
+		case "sara_total_tax":
+			return r.no("facts in English under SARA’s historical tax model, without a mapping to kernel inputs")
+		default:
+			return r.no("uses SARA’s simplified historical income tax schedule and amounts")
+		}
 	case "lexifina-us-coverage":
 		return r.lexifina()
 	case "official-examples":
@@ -269,6 +279,8 @@ func (r *run) lexifina() int64 {
 		return r.call("FloridaSalesTaxStatePart", r.usd("taxableSales"))
 	case in("flCountySalesSurtax"):
 		return r.call("FloridaSalesTaxCountyPart", r.usd("taxableSales"), r.scaled("rateBp", 10), 0)
+	case in("flDiscretionarySurtax"):
+		return r.call("FloridaSalesTaxCountyPart", r.usd("singleItemSales"), r.scaled("surtaxRateBp", 10), 1)
 	case in("flCountyDiscretionarySurtax"):
 		return r.call("FloridaSalesTaxCountyPart", r.usd("tppItemPrice"), r.scaled("surtaxRateBp", 10), 1)
 	case in("flMiamiDadeDeed"):
@@ -294,8 +306,14 @@ func (r *run) lexifina() int64 {
 	case in("flSpecialDeedBase"), in("flCoopLandTrustTransfer"), in("flConduitEntityTransfer"), in("flTrustEntityConversion"), in("flPartnershipRealtyDist"), in("flMaritalHomesteadDeed"):
 		return r.no(needsReading)
 	case in("flCommAndGrossReceipts"):
-		return r.no("adds overlapping taxes into one total that no single taxpayer owes")
-	case in("flCigaretteExcise"), in("flVehicleLicense"), in("flVesselRegistration"), in("flSeverance"):
+		return r.no("the case combines communications and gross receipts taxes without identifying how their bases overlap")
+	case in("flCigaretteExcise"):
+		return r.no("gives counts of heavy cigarettes but no pack sizes for the Florida stamp and surcharge calculation")
+	case in("flSeverance"):
+		// Treat the case’s unspecified production as ordinary oil.
+		return r.call("FloridaMineralTonnageTax", r.scaled("phosphateTons", 100), 0) +
+			r.call("FloridaOilTax", r.usd("oilGrossValue"), 0)
+	case in("flVehicleLicense"), in("flVesselRegistration"):
 		return r.no(outside)
 	case in("flSohPortability"), in("flDamagedHomestead"), in("flHomesteadExemptionOrder"), in("flSaveOurHomes"), in("flHomesteadDualResidency"):
 		return r.no("homestead rules for owner-occupied homes; this project covers businesses")
@@ -308,8 +326,14 @@ func (r *run) lexifina() int64 {
 		return r.call("PropertyLevy", r.usd("assessedValue"), r.scaled("millage", 10000))
 	case r.has("tppAssessedValue"):
 		return r.call("FloridaTangiblePropertyTax", r.usd("tppAssessedValue"), r.scaled("millage", 10000), 1) // the case says nothing about a late return
+	case r.has("priorAssessedValue") && r.has("schoolMillage") && r.has("nonSchoolMillage"):
+		just, prior := r.usd("justValue"), r.usd("priorAssessedValue")
+		// The assessment cap applies to non-school levies only.
+		other := r.call("FloridaNonHomesteadAssessedValue", just, prior, 0, 0, 0)
+		return r.call("PropertyLevy", just, r.scaled("schoolMillage", 10000)) +
+			r.call("PropertyLevy", other, r.scaled("nonSchoolMillage", 10000))
 	case r.has("justValue") && !r.has("homestead"):
-		return r.no("needs a school and a non-school levy on two values and the millage is not always given; " + noRule)
+		return r.no("the case does not give a millage for the requested levy")
 	case r.has("countyMillage") && !r.has("homestead"), r.has("waterManagementMillage"):
 		return r.no("asks whether an authority may levy the given millage; the kernel takes adopted rates")
 	case r.yes("homestead") == 1:
@@ -363,6 +387,13 @@ func (r *run) official() int64 {
 		}
 		return r.call("SupplementalWageWithheld", r.usd("supplemental_wages_usd"), r.usd("prior_supplemental_wages_this_year_usd"), 0, 0)
 	// Social Security and Medicare.
+	case "remaining_social_security_wage_base":
+		// Use wages above the remaining base to exercise the successor-employer cap.
+		r.expectScale = big.NewRat(62, 1000)
+		return r.call("SocialSecurityEmployee", 1_000_000_00, r.usd("wages_paid_by_predecessor_usd"))
+	case "social_security_taxable_part_of_payment":
+		r.expectScale = big.NewRat(62, 1000)
+		return r.call("SocialSecurityEmployee", r.usd("payment_usd"), r.usd("prior_wages_usd"))
 	case "employee_social_security_tax":
 		return r.call("SocialSecurityEmployee", r.usd("wages_usd"), 0)
 	case "employee_medicare_tax":
@@ -391,11 +422,35 @@ func (r *run) official() int64 {
 		r.aside("wages_by_employee_usd") // restated below in the form the rule needs
 		// The first two workers are exempt from state tax. The third's $4,000 bore it, paid on time; at 2.7% that is $108.
 		return r.call("FutaTaxForYear", 13_000_00, 4_000_00, 2700, 108_00, 0, 2)
+	case "wages_over_futa_base_and_predecessor_wages":
+		r.expectScale = big.NewRat(6, 1000)
+		total := r.usd("own_wages_usd") + r.usd("predecessor_wages_usd")
+		covered := r.call("FutaTax", r.usd("own_wages_usd"), r.usd("predecessor_wages_usd"), 0)
+		return r.call("FutaTaxYear", total, 0) - covered
+	case "wages_over_futa_base", "futa_taxable_wages":
+		wages, exempt := r.usds("wages_by_employee_usd"), r.usds("exempt_payments_by_employee_usd")
+		r.expectScale = big.NewRat(6, 1000)
+		var tax int64
+		for i, paid := range wages {
+			if len(exempt) != 0 {
+				paid -= exempt[i]
+			}
+			tax += r.call("FutaTax", paid, 0, 0)
+		}
+		if q == "wages_over_futa_base" {
+			var taxableBeforeCap int64
+			for i, paid := range wages {
+				taxableBeforeCap += paid - exempt[i]
+			}
+			return r.call("FutaTaxYear", taxableBeforeCap, 0) - tax
+		}
+		return tax
 	case "futa_adjustment_form_940_line_10":
 		return r.call("FutaCreditAdjustment", r.usd("futa_taxable_wages_usd"), r.usd("taxable_state_unemployment_wages_usd"), r.scaled("state_experience_rate_percent", 1000),
 			r.usd("state_tax_paid_on_time_usd"), r.usd("state_tax_paid_late_usd"))
-	case "reemployment_tax":
-		var t int64
+	case "reemployment_tax", "taxable_wages", "excess_wages":
+		rate := r.scaled("tax_rate_percent", 1000)
+		var t, gross int64
 		n := r.num("quarter")
 		in, _ := r.look("wages_by_employee_by_quarter_usd")
 		rows, _ := in.([]any)
@@ -404,10 +459,17 @@ func (r *run) official() int64 {
 			for i, x := range row.([]any) {
 				w := r.exact(fmt.Sprint(x), 100)
 				if int64(i+1) == n {
-					t += r.call("FloridaReemploymentTax", w, ytd, 2700)
+					gross += w
+					t += r.call("FloridaReemploymentTax", w, ytd, rate)
 				}
 				ytd += w
 			}
+		}
+		if q != "reemployment_tax" {
+			r.expectScale = big.NewRat(rate, 100_000)
+		}
+		if q == "excess_wages" {
+			return r.call("FloridaReemploymentTaxQuarter", gross, rate) - t
 		}
 		return t
 	// Income taxes.
@@ -438,12 +500,13 @@ func (r *run) official() int64 {
 		if r.has("florida_net_income_usd") { // the rate was 5.5% in 2017 too; the exemption was already taken off
 			return r.call("FloridaCorporateIncomeTax", r.usd("florida_net_income_usd")+50_000_00, 1_000_000, 0, 0, 0)
 		}
-		return r.no("a short tax year; " + noRule)
+		r.aside("exemption_usd") // the example states the rule's full-year exemption
+		return r.call("FloridaCorporateIncomeTax", r.usd("anticipated_income_usd"), 1_000_000, 0, r.num("days_in_short_year"), 0)
 	// Excise taxes.
 	case "heavy_vehicle_use_tax":
-		if r.has("base_tax_usd") {
-			return r.no(otherYear)
-		}
+		// The regulation’s $100 base and $22 increments still apply.
+		r.aside("base_tax_usd")
+		r.aside("per_1000_lb_over_55000_usd")
 		return r.call("HeavyVehicleUseTax", r.num("taxable_gross_weight_lb"), r.num("months"), 0, 0, 0, 0, 0, 0, 0)
 	case "air_transportation_excise_tax":
 		return r.call("AirTicketTax", r.usd("fare_usd"), r.num("segments")*r.num("passengers"), 0, 0)
@@ -460,6 +523,30 @@ func (r *run) official() int64 {
 		}
 		return r.call("HeavyTruckPartsTax", t)
 	// Florida sales tax.
+	case "rounded_tax":
+		// At the general 6% state rate, the TIP’s $3.213 example can be
+		// represented by a $53.55 sale. $5.045 has no whole-cent sale price.
+		if id == "fl-round-3213" {
+			r.aside("unrounded_tax_usd")
+			return r.call("FloridaSalesTaxStatePart", 5355)
+		}
+		return r.no("published example rounds a fraction of a cent without a sale amount accepted by the state tax rule")
+	case "amount_not_subject_to_surtax":
+		r.expectScale = big.NewRat(1, 100)
+		price := r.usds("item_prices_usd")[0]
+		return r.call("FloridaSalesTaxCountyPart", price, 1000, 0) -
+			r.call("FloridaSalesTaxCountyPart", price, 1000, 1)
+	case "surtax_base":
+		r.expectScale = big.NewRat(1, 100)
+		price := r.usds("item_prices_usd")[0]
+		switch r.text("kind") {
+		case "electric_power":
+			return r.call("FloridaCommercialElectricityTax", price, 1000, 0) - r.call("FloridaCommercialElectricityTax", price, 0, 0)
+		case "service":
+			return r.call("FloridaServiceAndRentalTax", price, 1000, 1) - r.call("FloridaServiceAndRentalTax", price, 0, 1)
+		default:
+			return r.call("FloridaSalesTaxCountyPart", price, 1000, 1)
+		}
 	case "sales_tax_and_surtax", "surtax", "state_sales_tax", "taxable_amount", "use_tax_and_surtax", "use_tax_and_surtax_after_credit":
 		return r.floridaSales()
 	// Stamp taxes.
@@ -472,8 +559,17 @@ func (r *run) official() int64 {
 			return r.call("FloridaDeedTax", r.usd("consideration_usd"))
 		case "note":
 			return r.call("FloridaNoteStampTax", r.usd("amount_usd"))
+		case "note_and_mortgage":
+			return r.call("FloridaMortgageStampTax", r.usd("amount_usd"), 0)
+		case "note_renewal":
+			if r.yes("secured_by_florida_mortgage") == 0 {
+				return r.no("unsecured renewal; would require subtracting two note-tax calculations")
+			}
+			r.aside("tax_already_paid_usd") // the mortgage rule credits the debt already taxed
+			original := r.usd("original_amount_usd")
+			return r.call("FloridaMortgageStampTax", original+r.usd("increase_usd"), original)
 		}
-		return r.no("renewal of a note; " + noRule)
+		return r.no("no adapter for this document type")
 	case "documentary_stamp_tax_without_surtax":
 		r.aside("single_family_residence") // only the surtax depends on it
 		return r.call("MiamiDadeDeedStateTax", r.usd("consideration_usd"))
@@ -484,7 +580,8 @@ func (r *run) official() int64 {
 		return r.call("MiamiDadeDeedSurtax", r.usd("consideration_usd"))
 	case "nonrecurring_intangible_tax":
 		if r.has("total_collateral_usd") {
-			return r.no(needsReading)
+			florida := r.usd("florida_real_property_usd")
+			return r.call("FloridaIntangibleTax", r.usd("loan_usd"), 0, florida, r.usd("total_collateral_usd")-florida)
 		}
 		return r.call("FloridaIntangibleTax", r.usd("loan_usd"), 0, r.usd("loan_usd"), 0) // no other security, and nothing says that it is worth less
 	// Property tax.
@@ -492,6 +589,8 @@ func (r *run) official() int64 {
 		return r.levy()
 	}
 	switch {
+	case q == "adjusted_w2_wages", q == "rate_of_pay_assumed_monthly_income":
+		return r.no("asks for an affordability safe-harbor input; the ACA payment rules take outcomes of those tests as inputs")
 	case r.c.Topic == "aca-4980h", r.c.Year < 2015 && r.c.Topic != "fl-corporate":
 		return r.no(otherYear)
 	case strings.HasPrefix(q, "documentary_stamp_tax_base"):
@@ -504,8 +603,12 @@ func (r *run) official() int64 {
 		return r.call("FloridaTieredOilTax", r.scaled("barrels", 100), r.usd("value_per_barrel_usd"))
 	case q == "fuel_excise_tax_claim":
 		return r.no("a refund claim; the kernel has the tax on this fuel and not the claim")
-	case q == "utility_gross_receipts_tax":
-		return r.no("a tax shown on the bill is itself part of the receipts; the rule takes the full receipts, which the example does not state")
+	case id == "fl-grt-itemized":
+		// The regulation prints total billing of $102.56 including the itemized tax.
+		r.aside("electric_service_usd")
+		r.aside("rate_percent")
+		r.aside("tax_on_tax")
+		return r.call("FloridaGrossReceiptsTax", 10_256)
 	case strings.HasPrefix(q, "wage_base"), q == "social_security_wage_base":
 		return r.no("how the agency derives a yearly amount; the kernel takes the published amount")
 	}
@@ -521,16 +624,14 @@ func (r *run) floridaSales() int64 {
 			return r.no("no adapter")
 		}
 		receipts, exempt := r.usd("total_receipts_usd"), r.opt("exempt_receipts_usd")
-		// Form DR-15 divides all receipts by the divisor and then subtracts the exempt sales; the rule covers taxable receipts.
-		if exempt != 0 {
-			return r.no("receipts that mix taxable and exempt sales; " + noRule)
-		}
+		// The vending and concession examples remove exempt receipts before dividing.
+		receipts -= exempt
 		tax := r.call(rule, receipts, i)
 		switch r.c.Quantity {
 		case "taxable_amount":
 			return receipts - tax
 		case "surtax":
-			return r.no(intermediate)
+			return r.no("asks for the surtax component of tax-included receipts; the divisor rule returns the combined tax")
 		}
 		return tax
 	}
@@ -588,5 +689,9 @@ func (r *run) qbiExample() int64 {
 	}
 	b, _ := bs[0].(map[string]any)
 	one := func(k string) int64 { return r.exact(fmt.Sprint(b[k]), 100) }
-	return r.call("QbiDeduction", one("qbi_usd"), one("w2_wages_usd"), one("ubia_usd"), ti, r.usd("net_capital_gain_usd"), st, r.yes("specified_service_business"), 0, r.opt("reit_and_ptp_income_usd"), 0) // 0: the $400 minimum did not exist before 2026
+	income := one("qbi_usd")
+	if r.has("qbi_loss_carryover_usd") {
+		income = r.call("QualifiedBusinessIncome", income, 0, 0, 0, -r.usd("qbi_loss_carryover_usd"))
+	}
+	return r.call("QbiDeduction", income, one("w2_wages_usd"), one("ubia_usd"), ti, r.usd("net_capital_gain_usd"), st, r.yes("specified_service_business"), 0, r.opt("reit_and_ptp_income_usd"), 0) // 0: the $400 minimum did not exist before 2026
 }
