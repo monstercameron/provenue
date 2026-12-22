@@ -649,7 +649,8 @@ def petroleum : Rule :=
     inputs := [whole "barrels" "Whole barrels of 42 gallons" 10000000000, whole "gallons" "Gallons beyond the whole barrels" 41,
       exciseFlag "priorTax" "Can you establish that section 4611 tax was already imposed on this product?",
       choice "year" "Calendar year of the taxable event" ["2026", "2027"]]
-    body := .ifEq (v 2) 1 0 <| halfUp.app [(v 0 * barrelGallons + v 1) * (.ifEq (v 3) 0 petroleumRate petroleumRate27), barrelGallons.e * ucentsPerCent.e] }
+    body := .ifEq (v 2) 1 0 <| .letE "rate" (.ifEq (v 3) 0 petroleumRate petroleumRate27) <|
+      halfUp.app [(v 0 * barrelGallons + v 1) * v 4, barrelGallons.e * ucentsPerCent.e] }
 
 /-- **Petroleum tax: 18 cents a barrel, part barrels by the gallon.**
 Law: Form 6627 instructions for 2026 and Rev. Proc. 2026-35, sec. 3.49 for 2027 both give $0.18 per barrel. IRC 4612(b) bars double taxation. Under IRC 4612(a)(9) a fraction of a barrel bears "the same fraction" of the tax.
@@ -765,8 +766,8 @@ def chemicalTax : Rule :=
        "Portion derived from coal", "Registered inventory exchange with notice", "Sulfuric acid solely from on-site air pollution control",
        "Transitory presence in qualifying extraction without removal", "Separated xylene isomer neither imported nor exported",
        "Registered intermediate hydrocarbon stream before separation", "Other fuel use (methane or butane only)"]]
-    body := .ifEq chemicalReliefE 1 0
-      (.letE "unitRate" (pickE (v 1) 0 chemicals.first chemicals.rest) <| halfUp.app [v 0 * v 3, ucentsPerCentHundredths]) }
+    body := .letE "relief" chemicalReliefE <| .ifEq (v 3) 1 0
+      (.letE "unitRate" (pickE (v 1) 0 chemicals.first chemicals.rest) <| halfUp.app [v 0 * v 4, ucentsPerCentHundredths]) }
 
 theorem chemicalTax_eval (q c u : Int) :
     chemicalTax.run [q,c,u] = if chemicalRelief c u = 1 then 0 else chemicals.rule.run [q,c] := rfl

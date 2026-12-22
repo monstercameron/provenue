@@ -173,10 +173,11 @@ def estimateInterest : Rule :=
     doc := "interest for one rate period on an underpaid instalment. Multiply by days in the period and the published daily factor. Calculate each period separately."
     inputs := estimateInputs ++ [choice "period" "When the days of underpayment fall" ((interestFirst :: interestRest).map (·.label))]
     -- Split the product before applying the nine-decimal factor to keep trillion-cent inputs in range.
-    body := .letE "factor" (interestFactor.app [pickE (v 2) 0 interestFirst interestRest, interestYear]) <|
+    body := .letE "annualRate" (pickE (v 2) 0 interestFirst interestRest) <|
+      .letE "factor" (interestFactor.app [v 3, interestYear]) <|
       .letE "amountDays" (v 0 * v 1) <|
-      .letE "blocks" (v 4 / nineDecimals.e) <|
-      v 5 * v 3 + halfUp.app [.min (nineDecimals.e - 1) (.max 0 (v 4 - v 5 * nineDecimals.e)) * v 3, nineDecimals] }
+      .letE "blocks" (v 5 / nineDecimals.e) <|
+      v 6 * v 4 + halfUp.app [.min (nineDecimals.e - 1) (.max 0 (v 5 - v 6 * nineDecimals.e)) * v 4, nineDecimals] }
 
 /-- Number of instalments for each answer: month 1 to 3, 4 or 5, 6 to 8, 9 to 11. -/
 def partsFrom (k : Int) : Int := if k = 0 then 4 else if k = 1 then 3 else if k = 2 then 2 else 1
