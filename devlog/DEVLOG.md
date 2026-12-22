@@ -1061,3 +1061,24 @@ The branch with `proofs/Agreement/` is merged and the whole chain passes, with a
 **What it cannot find.** The second definitions were written by the agent that had read the rules, and they repeated at least 15 mistakes that outside readers of the law found. All of those rules had the mark "answer fixed". The mark "independently specified" is held by 0 of 391 rules. That is the honest state of the main question.
 
 The site now shows the five marks on the page of each rule, "No" included.
+
+### 100 · 2026-12-22 14:21:01 · DECISION · Review 008 (law archive and constants) answered: 11 accepted, 1 open; 23 files taken out of the archive
+
+The reviewer opened 80 of 1,844 constants at their quotes and found no wrong number. The problems are around the numbers. Twelve findings: 11 accepted
+(one of them in part), 1 open because a person has to ask county and city clerks for code texts, 0 rejected.
+
+Worst finding: 18 exported rules have amounts that change on January 1, 2027, do not ask for the year and do not say "2026". The 2027 amounts are in our
+own archive. Pay of $200,000 in 2027: the kernel withholds $11,439.00 of Social Security, the law $11,922.60. This rule was already ours on paper
+(AGENTS.md, "A rule whose amount changes with the year asks for the year"); nobody had applied it to all rules. Ordered from repair C, with a mechanical
+year check from repair G that gets this list as its test.
+
+Second: three penalty rules do not mention a relief that has applied automatically since July 2026 and is described in the guide we quote. The demo stated
+such a penalty as a fact. Its sentence is corrected; the conditions are ordered.
+
+Third, a mistake in publishing: the archive held files that no rule needs and that contain a private laboratory's reports, signatures of private persons and
+a contact list. I had listed them as dead ends and still published them. 23 files (12 downloads and their texts) are removed; address and checksum stay in
+the manifest. They are still in the Git history. Rewriting published history is left to the project owner, because the devlog and the reviews cite commits.
+
+Done now: the day of the last download is printed in the README, the portal and the site, from the manifest; checksums for 1,055 text files made from
+downloads (law/TEXTS.tsv, tools/textcheck.py); nine addresses of editions that do not exist yet are no longer called BLOCKED.
+Checks run: lawcheck 1,844 constants, 717 conditions, 543 downloads, 0 problems; textcheck 1,055 files, 0 problems; Go tests of web, demo, site and server pass.

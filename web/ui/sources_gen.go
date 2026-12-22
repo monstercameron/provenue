@@ -2,6 +2,9 @@
 
 package ui
 
+// lawFrom and lawTo are the days of the first and the last download in the archive of the law.
+const lawFrom, lawTo = "2026-12-22", "2026-12-22"
+
 // sources maps an archived law file to the public page it was taken from.
 var sources = map[string]string{
 	"federal/cfr/t19/part24.txt":                        "https://www.ecfr.gov/api/versioner/v1/full/2026-12-18/title-19.xml?part=24",
