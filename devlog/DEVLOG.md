@@ -1137,3 +1137,15 @@ county receipt with one additional employee $150 -> $154.50; interest on a corpo
 Audit: 3,416 theorems, standard axioms only. Lawcheck: 1,856 constants, 757 conditions, 0 problems. All Go tests pass.
 The six rules that are still not fixed are not missing theorems: for each we know an input for which rule and law differ (earnings under $400 four times, rounding of whole-dollar withholding, additional Medicare). They are with repair C.
 Mistake of mine: after two merges the README said 1,848 constants while the kernel had 1,856. The site build now fails when the README's counts of rules, constants, conditions or rules without a condition are old.
+
+### 107 · 2026-12-22 14:44:55 · RESULT · Review 009 (freelancer v3): ten findings, all accepted; version 4 ordered
+
+Reviewer gpt-6.3-astra, about 25 minutes. The arithmetic, the order of the deductions, self-employment tax, the income for the credit test and the qualified business income held. The errors are in what the page asks and says:
+- a SEP agreement with a rate of 10%: the row "Most that can go into a SEP" shows $18,587, the plan allows $8,449;
+- the help text tells an owner to leave out premiums if "an employer" would help pay: for a parent's employer this is wrong and costs $2,112 of tax;
+- $7,000 of personal IRA money paid into the SEP account counts as a SEP contribution: $26,348 instead of $27,580;
+- a refused JSON request, decoded and encoded again in Go, becomes a calculation, because the list of problems is a private field;
+- a contribution of $72,000.49 is accepted. The held-back calculator had refused 11 such cases, and I had filed them as a difference without consequence. Wrong call: the excess is real although no line changes;
+- two planted faults in the handwritten Go passed all tests.
+Together with the third reader test (6 of 180 got a result) the pattern is the same as before: the proved part holds, the collection of facts does not.
+Next: version 4 by the same author, then a fourth group of new people and a check of the ten points by somebody else.
