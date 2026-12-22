@@ -51,7 +51,7 @@ func page(ctx context.Context, f *form) h.Node {
 			h.P(notice, h.Strong(h.T("An engine demo, not tax advice.")), h.T(" Do not use it for a real return. No tax professional has reviewed it. Nothing you type leaves this browser."))),
 		h.Main(content,
 			h.Header(stack, h.H1(h1Style, h.T("A freelancer's federal tax for 2026")),
-				h.P(lead, h.T("Enter three amounts and say what applies to you. The engine works out the return line by line and gives the reason for every number. It refuses the cases that it asks about and does not cover. A case that no question asks about can still get a wrong amount."))),
+				h.P(lead, h.T("Enter five amounts and say what applies to you. The engine works out the return line by line and gives the reason for every number. It refuses the cases that it asks about and does not cover. A case that no question asks about can still get a wrong amount."))),
 			f.examples(ctx),
 			h.Div(columns, f.questions(ctx), f.result(ctx)),
 			f.developers(ctx),

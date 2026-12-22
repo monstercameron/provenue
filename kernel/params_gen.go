@@ -378,6 +378,10 @@ const (
 	taxTableWideRowsFrom                        = 300_000         // 3,000 — Tax Table (Pub. 1040, 2026); IRC 3(a)
 	taxTableBelow                               = 10_000_000      // $100,000 — Instructions for Form 1040 (2026), line 16; IRC 3(a)(2)
 	earnedIncomeCreditNoChildLimit              = 1_954_000       // $19,540 — Rev. Proc. 2025-32, sec. 4.06; IRC 32(b)
+	sepRate                                     = 25_000          // 25 percent — IRC 404(h)(1)(C)
+	sepOwnerRate                                = 20_000          // 20% — Pub. 560 (2026), ch. 5; IRC 404(a)(8)(D), 401(c)(2)(A)(v)
+	sepPayLimit                                 = 36_000_000      // $360,000 — Notice 2025-67; IRC 404(l), 408(k)(3)(C)
+	sepDollarLimit                              = 7_200_000       // $72,000 — Notice 2025-67; IRC 415(c)(1)(A)
 	lateReturnRate                              = 5_000           // 5 percent — IRC 6651(a)(1)
 	lateReturnMaxRate                           = 25_000          // 25 percent — IRC 6651(a)(1)
 	lateReturnLeast                             = 53_500          // $535 — IRC 6651(a), last sentence; Rev. Proc. 2025-32, sec. 4.52

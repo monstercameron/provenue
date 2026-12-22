@@ -98,7 +98,7 @@ func TestUnanswered(t *testing.T) {
 			t.Errorf("the result does not say that %q is missing", name)
 		}
 	}
-	if len(f.now.missing()) != len(f.groups)+3 || !strings.Contains(page, "There is no request yet") {
+	if len(f.now.missing()) != len(f.groups)+5 || !strings.Contains(page, "There is no request yet") {
 		t.Error("the empty form is not wholly unanswered")
 	}
 
@@ -195,7 +195,15 @@ func TestRulesHaveReasons(t *testing.T) {
 }
 
 func TestRefused(t *testing.T) {
-	for _, e := range examples[1:] {
+	{
+		f := newForm(t.Context())
+		for _, e := range examples[:2] {
+			if f.fill(e); !f.now.calculated() {
+				t.Errorf("the example %q is refused: %v", e.label, f.now.reasons)
+			}
+		}
+	}
+	for _, e := range examples[2:] {
 		t.Run(e.label, func(t *testing.T) {
 			var o outcome
 			_, result := render(t, func(f *form) { f.fill(e); o = f.now })
@@ -291,24 +299,27 @@ func TestTicks(t *testing.T) {
 var headline = regexp.MustCompile(`(?s)<dt[^>]*>([^<]*)</dt><dd[^>]*>([^<]*)</dd>`)
 
 // TestHeadline types two cases into the fields and looks for the figures where a reader looks for them. The expected amounts are written here by hand from the
-// blind calculator in bench/return/blind, which shares nothing with this program.
+// blind calculator in bench/return/blind, which shares nothing with this program. That calculator does not know the two deductions; the third case was worked
+// out by hand on the forms, with the printed Tax Table ($3,691 for $32,838).
 func TestHeadline(t *testing.T) {
 	const warning = "Demo only. Do not use it for filing. A penalty for paying too little during the year is not included."
 	for _, c := range []struct {
-		receipts, expenses, payments string
-		request                      [3]int64
-		figures                      [][2]string
-		summary                      string
+		typed   [5]string
+		request [5]int64
+		figures [][2]string
+		summary string
 	}{
-		{"90,000", "10,000", "12,000", [3]int64{90_000_00, 10_000_00, 12_000_00}, [][2]string{{"Total tax", "$16,645"}, {"Balance due", "$4,645"}},
+		{[5]string{"90,000", "10,000", "12,000", "0", "0"}, [5]int64{90_000_00, 10_000_00, 12_000_00, 0, 0}, [][2]string{{"Total tax", "$16,645"}, {"Balance due", "$4,645"}},
 			"Demo only, not for filing. Total tax $16,645. Balance due $4,645."},
-		{"120000", "$20,000", "23,000.00", [3]int64{120_000_00, 20_000_00, 23_000_00}, [][2]string{{"Total tax", "$22,366"}, {"Overpaid", "$634"}},
+		{[5]string{"120000", "$20,000", "23,000.00", "0", "0"}, [5]int64{120_000_00, 20_000_00, 23_000_00, 0, 0}, [][2]string{{"Total tax", "$22,366"}, {"Overpaid", "$634"}},
 			"Demo only, not for filing. Total tax $22,366. Overpaid $634."},
+		{[5]string{"90,000", "10,000", "8,000", "7,200", "10,000"}, [5]int64{90_000_00, 10_000_00, 8_000_00, 7_200_00, 10_000_00}, [][2]string{{"Total tax", "$14,995"}, {"Balance due", "$6,995"}},
+			"Demo only, not for filing. Total tax $14,995. Balance due $6,995."},
 	} {
 		var o outcome
 		page, result := render(t, func(f *form) {
 			f.fill(examples[0])
-			for i, text := range []string{c.receipts, c.expenses, c.payments} {
+			for i, text := range c.typed {
 				a := f.amounts()[i]
 				a.text.Set(text)
 				a.read()
@@ -316,7 +327,7 @@ func TestHeadline(t *testing.T) {
 			f.changed()
 			o = f.now
 		})
-		if got := [3]int64{o.request.GrossReceipts, o.request.Expenses, o.request.EstimatedPayments}; got != c.request {
+		if got := [5]int64{o.request.GrossReceipts, o.request.Expenses, o.request.EstimatedPayments, o.request.HealthPremiums, o.request.SepContribution}; got != c.request {
 			t.Errorf("the request has %v, want %v", got, c.request)
 		}
 		top, _, _ := strings.Cut(result, "Open a line to see")
@@ -358,7 +369,7 @@ func TestEveryTick(t *testing.T) {
 			}
 			if want := freelancer.Run(request); f.now.refused() != (want.Status == freelancer.Refused) {
 				t.Errorf("%s: the page and the engine disagree about a refusal", q.ID)
-			} else if f.now.calculated() && q.ID != "married" {
+			} else if f.now.calculated() {
 				t.Errorf("%s is ticked and there is still a result", q.ID)
 			}
 		}

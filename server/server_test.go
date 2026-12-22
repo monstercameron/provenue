@@ -140,7 +140,7 @@ func TestBusinessProcedures(t *testing.T) {
 func TestFreelancerReturn(t *testing.T) {
 	call := start(t)
 	var list api.QuestionList
-	if code, raw := call("freelancer.questions.v2", api.Empty{}, &list); code != http.StatusOK || len(list.Questions) == 0 {
+	if code, raw := call("freelancer.questions.v3", api.Empty{}, &list); code != http.StatusOK || len(list.Questions) == 0 {
 		t.Fatalf("questions: %d %.200s", code, raw)
 	}
 	in := freelancer.Request{Version: list.Version, TaxYear: 2026, GrossReceipts: 12_000_000, Expenses: 2_000_000, Answers: map[string]bool{}}
@@ -148,16 +148,16 @@ func TestFreelancerReturn(t *testing.T) {
 		in.Answers[q.ID] = false
 	}
 	var out freelancer.Response
-	code, first := call("freelancer.return.v2", in, &out)
+	code, first := call("freelancer.return.v3", in, &out)
 	if code != http.StatusOK || out.Status != freelancer.Calculated || *out.Result != *freelancer.Run(in).Result || len(out.Lines) == 0 {
 		t.Errorf("%d %.300s", code, first)
 	}
-	if _, again := call("freelancer.return.v2", in, nil); again != first {
+	if _, again := call("freelancer.return.v3", in, nil); again != first {
 		t.Error("the same request gave two answers")
 	}
 	in.Answers["spouseItemizes"] = true
 	out = freelancer.Response{}
-	if code, raw := call("freelancer.return.v2", in, &out); code != http.StatusOK || out.Status != freelancer.Refused || out.Lines != nil || out.Result != nil || len(out.Refusals) != 1 {
+	if code, raw := call("freelancer.return.v3", in, &out); code != http.StatusOK || out.Status != freelancer.Refused || out.Lines != nil || out.Result != nil || len(out.Refusals) != 1 {
 		t.Errorf("a refusal: %d %.300s", code, raw)
 	}
 }
@@ -169,9 +169,9 @@ func TestFreelancerJSON(t *testing.T) {
 	for _, q := range freelancer.Questions() {
 		answers = append(answers, `"`+q.ID+`":false`)
 	}
-	good := `{"version":"` + freelancer.Version + `","taxYear":2026,"grossReceiptsCents":12000000,"expensesCents":2000000,"estimatedPaymentsCents":2300000,"answers":{` + strings.Join(answers, ",") + `}}`
+	good := `{"version":"` + freelancer.Version + `","taxYear":2026,"grossReceiptsCents":12000000,"expensesCents":2000000,"estimatedPaymentsCents":2300000,"healthPremiumsCents":0,"sepContributionCents":0,"answers":{` + strings.Join(answers, ",") + `}}`
 	var out freelancer.Response
-	if code, raw := call("freelancer.return.v2", []byte(good), &out); code != http.StatusOK || out.Result == nil || *out.Result != (freelancer.Result{TotalTax: 22_366_00, Overpaid: 634_00}) {
+	if code, raw := call("freelancer.return.v3", []byte(good), &out); code != http.StatusOK || out.Result == nil || *out.Result != (freelancer.Result{TotalTax: 22_366_00, Overpaid: 634_00}) {
 		t.Fatalf("the whole request: %d %.300s", code, raw)
 	}
 	for _, c := range []struct{ name, old, new, about, code string }{
@@ -184,6 +184,11 @@ func TestFreelancerJSON(t *testing.T) {
 		{"an amount twice", `"expensesCents":2000000`, `"expensesCents":2000000,"expensesCents":0`, "expensesCents", "invalid"},
 		{"a misspelled amount", `"expensesCents":2000000`, `"expensesCents":2000000,"expenseCents":5`, "expenseCents", "invalid"},
 		{"other capitals", `"expensesCents":2000000`, `"expensescents":2000000`, "expensesCents", "invalid"},
+		{"premiums missing", `,"healthPremiumsCents":0`, ``, "healthPremiumsCents", "invalid"},
+		{"premiums null", `"healthPremiumsCents":0`, `"healthPremiumsCents":null`, "healthPremiumsCents", "invalid"},
+		{"SEP missing", `,"sepContributionCents":0`, ``, "sepContributionCents", "invalid"},
+		{"SEP as text", `"sepContributionCents":0`, `"sepContributionCents":"0"`, "sepContributionCents", "invalid"},
+		{"SEP above the limit", `"sepContributionCents":0`, `"sepContributionCents":1858800`, "sepAboveLimit", "amount"},
 		{"an answer null", `"wages":false`, `"wages":null`, "wages", "not_answered"},
 		{"an answer missing", `"wages":false,`, ``, "wages", "not_answered"},
 		{"an answer twice", `"wages":false`, `"wages":true,"wages":false`, "wages", "invalid"},
@@ -194,7 +199,7 @@ func TestFreelancerJSON(t *testing.T) {
 				t.Fatalf("%q is not in the request once", c.old)
 			}
 			var out freelancer.Response
-			code, raw := call("freelancer.return.v2", []byte(strings.Replace(good, c.old, c.new, 1)), &out)
+			code, raw := call("freelancer.return.v3", []byte(strings.Replace(good, c.old, c.new, 1)), &out)
 			if code != http.StatusOK || out.Status != freelancer.Refused || out.Result != nil || out.Lines != nil {
 				t.Fatalf("%d %.300s", code, raw)
 			}
@@ -204,7 +209,7 @@ func TestFreelancerJSON(t *testing.T) {
 		})
 	}
 	for name, body := range map[string]string{"cut off": good[:len(good)-1], "a list": `[]`, "null": `null`} {
-		if code, raw := call("freelancer.return.v2", []byte(body), nil); code == http.StatusOK && strings.Contains(raw, `"calculated"`) {
+		if code, raw := call("freelancer.return.v3", []byte(body), nil); code == http.StatusOK && strings.Contains(raw, `"calculated"`) {
 			t.Errorf("%s: %d %.300s", name, code, raw)
 		}
 	}

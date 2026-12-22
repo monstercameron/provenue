@@ -42,6 +42,10 @@ func (r *Request) UnmarshalJSON(data []byte) error {
 			amount(name, raw, &r.Expenses)
 		case "estimatedPaymentsCents":
 			amount(name, raw, &r.EstimatedPayments)
+		case "healthPremiumsCents":
+			amount(name, raw, &r.HealthPremiums)
+		case "sepContributionCents":
+			amount(name, raw, &r.SepContribution)
 		case "answers":
 			if isNull(raw) {
 				return nil
@@ -69,7 +73,7 @@ func (r *Request) UnmarshalJSON(data []byte) error {
 		}
 		return nil
 	})
-	for _, name := range []string{"grossReceiptsCents", "expensesCents", "estimatedPaymentsCents"} {
+	for _, name := range []string{"grossReceiptsCents", "expensesCents", "estimatedPaymentsCents", "healthPremiumsCents", "sepContributionCents"} {
 		if !seen[name] {
 			bad(name, "This amount is missing. Send 0 if there was none.")
 		}

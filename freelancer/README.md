@@ -1,13 +1,13 @@
 # Engine demo: a freelancer's federal tax for 2026
 
-One page that works out a simplified 2026 federal return of a US freelancer in 24 rows, with the reason for each. It asks about the cases that it does not cover, refuses them,
+One page that works out a simplified 2026 federal return of a US freelancer in 30 rows, with the reason for each. It asks about the cases that it does not cover, refuses them,
 says why and shows no amount. A case that no question asks about can still get a wrong amount.
 
 This is an engine demo and not tax advice. Do not use it for a real return. No tax professional has reviewed it. Nothing that a visitor types leaves the browser.
 
 ## What it shows
 
-1. **The case.** Three amounts, and the questions of the engine in groups. The visitor ticks what applies, or confirms for each group that nothing applies. A group without either is unanswered, and
+1. **The case.** Five amounts (receipts, expenses, estimated tax, health insurance premiums and the contribution to a SEP), and the questions of the engine in groups. The visitor ticks what applies, or confirms for each group that nothing applies. A group without either is unanswered, and
    then there is no result. If something in a group is ticked, the other questions of that group count as no. Such a case is refused in any event.
 2. **The result.** The total tax and the balance, then the rows of the calculation, by form. Lines of Form 1040 that only repeat an amount are left out. A line opens to show the lines it uses, how the amount follows from them, the words of the law, and what is proved.
 3. **A refusal.** Every reason, with the passage of the law or the form behind it.
@@ -17,7 +17,7 @@ This is an engine demo and not tax advice. Do not use it for a real return. No t
 
 More pictures: [a refusal on a phone](screenshots/refusal-phone-dark.png), [the questions on a phone](screenshots/questions-phone-light.png).
 
-Four invented people can be filled in with one click. One is in scope. The other three are refused: a spouse who itemizes, own health insurance, and a high income.
+Five invented people can be filled in with one click. Two are in scope, one of them with health insurance and a SEP. The other three are refused: a married person, a solo 401(k), and a high income.
 
 ## What is proved and what is not
 
