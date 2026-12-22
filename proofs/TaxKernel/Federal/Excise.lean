@@ -81,13 +81,13 @@ def naturalMethanol : Param := ⟨"naturalMethanolRate", 91500, "ucents", "9.15 
 def naturalEthanol : Param := ⟨"naturalEthanolRate", 113000, "ucents", "11.3 cents", "IRC 4041(m)(1)(A)(ii)", irc "4041", "in any other case, 11.3 cents per gallon"⟩
 def alternativeFuel : Rated :=
   { fn := "AlternativeFuelTax", title := "Federal alternative fuel tax", jur := "federal", cat := "excise"
-    records := ["fed-fuel-alternative"], cite := "IRC 4041(a)(2), (a)(3), (d)(1)"
+    records := ["fed-fuel-alternative"], cite := "IRC 4041(a)(2)–(3), (b), (d), (f)–(g), (m)"
     doc := "the federal tax on alternative fuel put into a highway vehicle or motorboat. For LPG, CNG and LNG first convert the quantity with AlternativeFuelEquivalents."
     input := whole "equivalents" "Gallon equivalents (LPG, CNG, LNG) or gallons (other fuels)" 1000000000000
     kind := ("fuel", "Kind of fuel")
     first := ⟨"LPG (propane): gasoline gallon equivalents", lpgRate, []⟩
     rest := [⟨"Compressed natural gas: gasoline gallon equivalents", cngRate, []⟩, ⟨"Liquefied natural gas: diesel gallon equivalents", lngRate, []⟩,
-      ⟨"P-series fuel or liquefied hydrogen", gasolineRate, [lust]⟩, ⟨"Liquid fuel from coal or biomass", coalLiquidRate, [lust]⟩,
+      ⟨"P-series fuel or liquefied hydrogen", gasolineRate, [lust]⟩, ⟨"Coal liquid other than ethanol or methanol or liquid hydrocarbons from biomass", coalLiquidRate, [lust]⟩,
       ⟨"Qualifying natural gas alcohol fuel without ethanol", naturalMethanol, [lust]⟩,
       ⟨"Qualifying natural gas alcohol fuel containing ethanol", naturalEthanol, [lust]⟩]
     per := ucentsPerCent }
@@ -95,9 +95,11 @@ def alternativeFuel : Rated :=
 def alternativeTax : Rule :=
   { alternativeFuel.rule with
     inputs := alternativeFuel.rule.inputs ++ [choice "use" "Use under section 4041"
-      ["Taxable", "Farm or off-highway business or other base exemption", "Qualifying CNG school or intracity bus or full exemption"]]
-    body := .letE "rate" (.ifEq (v 2) 0 (pickE (v 1) 0 alternativeFuel.first alternativeFuel.rest)
-      (.ifEq (v 2) 1 (.ifLe (v 1) 2 0 lust) 0)) <| halfUp.app [v 0 * v 3, ucentsPerCent] }
+      ["Taxable", "Farm or off-highway business or other base exemption", "School or intracity bus under 6427(b)(2)(B) or (C) with no other exemption (CNG only)",
+       "Qualifying export or vessel in foreign or possession trade"]]
+    body := .letE "rate" (.ifEq (v 2) 1 (.ifLe (v 1) 2 0 lust)
+      (.ifEq (v 2) 3 0 (.ifEq (v 2) 2 (.ifEq (v 1) 1 0 (pickE (v 1) 0 alternativeFuel.first alternativeFuel.rest))
+        (pickE (v 1) 0 alternativeFuel.first alternativeFuel.rest)))) <| halfUp.app [v 0 * v 3, ucentsPerCent] }
 
 def equiv (label go shown : String) (value : Int) (cite source quote : String) : Item := ⟨label, ⟨go, value, "rate", shown, cite, source, quote⟩, []⟩
 def equivFirst : Item := equiv "LPG in gallons" "lpgGallonsPerEquivalent" "1.353" 135300 "Instructions for Form 720 (Rev. June 2026), alternative fuel" i720 "pounds or 1.353 gallons of LPG."
@@ -143,6 +145,17 @@ def formAlternative : List Param :=
   [printed "form720Lpg" ".183" 183000 "112 Liquefied petroleum gas (LPG) (see instructions) .183 112", printed "form720Cng" ".183" 183000 "120 Compressed natural gas (CNG) (see instructions) .183 120",
    printed "form720Lng" ".243" 243000 "124 Liquefied natural gas (LNG) (see instructions) .243 124", printed "form720LiquefiedHydrogen" ".184" 184000 "121 Liquefied hydrogen .184 121",
    printed "form720BiomassLiquid" ".244" 244000 "123 Liquid fuel derived from biomass .244 123"]
+/-- Additional printed lines that share an entry in a rule’s fuel choices. -/
+def formKerosene := printed "form720Kerosene" ".244" 244000
+  "35 (a) Kerosene, tax on removal at terminal rack (see instructions) (b) Kerosene, tax on taxable events other than removal at terminal rack .244 .244 } 35"
+def formSharedFuel : List Param :=
+  [formKerosene, printed "form720DyedKerosene" ".001" 1000 "107 Dyed kerosene, LUST tax .001 107",
+   printed "form720OtherExempt" ".001" 1000 "119 LUST tax, other exempt removals (see instructions) .001 119",
+   printed "form720PSeries" ".184" 184000 "118 “P Series” fuels .184 118",
+   printed "form720CoalLiquid" ".244" 244000 "122 Fischer-Tropsch process liquid fuel from coal (including peat) .244 122"]
+def formOtherFuel : List Param :=
+  [printed "form720NaturalMethanol" ".0925" 92500 "Methanol produced from natural gas . . . . . . . . . . . . .0925" "federal/pubs/i720.txt" "Instructions for Form 720 (Rev. June 2026), line 79",
+   printed "form720NaturalEthanol" ".114" 114000 "Ethanol produced from natural gas . . . . . . . . . . . . . .114" "federal/pubs/i720.txt" "Instructions for Form 720 (Rev. June 2026), line 79"]
 def formWaterway : List Param :=
   [printed "form720Waterway" "$.29" 290000 "64 Inland waterways fuel use tax $.29 64", printed "form720WaterwayLust" ".001" 1000 "125 LUST tax on inland waterways fuel use (see instructions) .001 125"]
 
@@ -150,10 +163,15 @@ def formWaterway : List Param :=
 Law: IRC 4081(a)(2)(B): the rates "shall each be increased by 0.1 cent per gallon"; Form 720 (Rev. June 2026) prints the totals.
 Says: for every fuel with its own line on the form, the sum of the statutory parts used by the rules is exactly the printed rate; on inland waterways the two printed lines are the two parts.
 Why: the 0.1 cent sits in another paragraph than the main rate, and is easily lost or added twice. Here two official sources, read separately, agree line by line.
-Limits: buses (IRC 4041(a)(1)(C)(iii)) have no printed line, so that rate rests on the statute alone. -/
+Limits: buses (IRC 4041(a)(1)(C)(iii)) and alcohol fuel made from natural gas (IRC 4041(m)) have no separate printed rate lines. The bus rate rests on the statute. Methanol and ethanol are compared with the instructions for line 79, Other fuels. -/
 theorem fuel_rates_match_form :
     (highwayFuel.items.take 4).map Item.value = formHighway.map (·.value) ∧ (aviationFuel.items.take 5).map Item.value = formAviation.map (·.value) ∧
     (alternativeFuel.items.take 5).map Item.value = formAlternative.map (·.value) ∧
+    (let road := highwayFuel.items.map Item.value
+     let alt := alternativeFuel.items.map Item.value
+     [road.getD 1 0, road.getD 3 0, road.getD 3 0, alt.getD 3 0, alt.getD 4 0] = formSharedFuel.map (·.value)) ∧
+    (aviationFuel.items.map Item.value).getD 5 0 = formKerosene.value ∧
+    (alternativeFuel.items.drop 5).map Item.value = formOtherFuel.map (·.value) ∧
     waterway.items.map Item.value = [290000, 290000 + 1000] ∧ formWaterway.map (·.value) = [290000, 1000] := by decide +kernel
 
 /-- **Gas fuels are converted to the nearest whole gallon equivalent.**
@@ -643,36 +661,46 @@ theorem vaccine_correct (d e k l : Int) : vaccine.run [d, k] = 75 * (d * k) ∧ 
   · rw [h, h, h, Int.mul_add]; omega
 
 def petroleumRate : Param := ⟨"petroleumSuperfundRate", 180000, "ucents", "$0.18", "Instructions for Form 6627 (Rev. January 2026), Part I; IRC 4611(c)", i6627, "For 2026, the petroleum Superfund tax rate is $0.18 per barrel."⟩
+def petroleumRate27 : Param := ⟨"petroleumSuperfundRate2027", 180000, "ucents", "$0.18", "Rev. Proc. 2026-35, sec. 3.49, IRC 4611(c)", "federal/pubs/rp-26-35.txt",
+  "Hazardous Substance Superfund financing rate of $0.18 per barrel under § 4611(c)(2)(A) and the applicable Oil Spill Liability Trust Fund financing rate of $0.00 per barrel"⟩
 def barrelGallons : Param := ⟨"gallonsPerOilBarrel", 42, "count", "42", "IRC 4612(a)(8)", irc "4612", "The term “barrel” means 42 United States gallons."⟩
 def petroleum : Rule :=
   { fn := "SuperfundPetroleumTax", title := "Superfund tax on crude oil and petroleum products", jur := "federal", cat := "excise"
-    records := ["fed-superfund-petroleum"], cite := "IRC 4611(a)-(c), 4612(a)(8), (9), (b); Instructions for Form 6627 (Rev. January 2026)"
+    records := ["fed-superfund-petroleum"], cite := "IRC 4611(a)-(c), 4612(a)(8), (9), (b); Instructions for Form 6627 (Rev. January 2026), Rev. Proc. 2026-35, sec. 3.49"
     doc := "the Superfund tax per barrel of petroleum, including fractional barrels."
     inputs := [whole "barrels" "Whole barrels of 42 gallons" 10000000000, whole "gallons" "Gallons beyond the whole barrels" 41,
-      exciseFlag "priorTax" "Can you establish that section 4611 tax was already imposed on this product?"]
-    body := .ifEq (v 2) 1 0 <| halfUp.app [(v 0 * barrelGallons + v 1) * petroleumRate, barrelGallons.e * ucentsPerCent.e] }
+      exciseFlag "priorTax" "Can you establish that section 4611 tax was already imposed on this product?",
+      choice "year" "Calendar year of the taxable event" ["2026", "2027"]]
+    body := .ifEq (v 2) 1 0 <| .letE "rate" (.ifEq (v 3) 0 petroleumRate petroleumRate27) <|
+      halfUp.app [(v 0 * barrelGallons + v 1) * v 4, barrelGallons.e * ucentsPerCent.e] }
 
 /-- **Petroleum tax: 18 cents a barrel, part barrels by the gallon.**
-Law: Instructions for Form 6627: "For 2026, the petroleum Superfund tax rate is $0.18 per barrel"; IRC 4612(b) bars double taxation. Under IRC 4612(a)(9) a fraction of a barrel bears "the same fraction" of the tax.
+Law: Form 6627 instructions for 2026 and Rev. Proc. 2026-35, sec. 3.49 for 2027 both give $0.18 per barrel. IRC 4612(b) bars double taxation. Under IRC 4612(a)(9) a fraction of a barrel bears "the same fraction" of the tax.
 Says: documented prior tax means zero additional tax. Otherwise the tax is the nearest cent to 18 cents × gallons ÷ 42, whole barrels cost exactly 18 cents each, and one more gallon never lowers the tax.
 Why: a gallon bears 0.43 cents, so rounding part barrels separately, or rounding barrels to two decimals, would drift.
 Limits: first taxable event only. Documented prior section 4611 tax removes that volume under section 4612(b). Rev. Proc. 2025-32, sec. 4.45 prints $0.27 for 2026. That figure still contains the expired 9-cent oil spill rate (IRC 4611(f)(2)); see `research/notes-excise.md`. -/
-theorem petroleum_correct (b g prior : Int) :
-    petroleum.run [b, g, prior] = (if prior = 1 then 0 else ((42 * b + g) * 180000 + 210000) / 420000) ∧
-    Nearest (petroleum.run [b, g, 0]) ((42 * b + g) * 180000) 420000 ∧ petroleum.run [b, 0, 0] = 18 * b ∧ petroleum.run [b, g, 0] ≤ petroleum.run [b, g + 1, 0] := by
-  have e : ∀ b g, petroleum.run [b, g, 0] = ((b * 42 + g) * 180000 + 420000 / 2) / 420000 := fun _ _ => rfl
-  refine ⟨?_, ?_, by rw [e]; omega, by rw [e, e]; omega⟩
-  · rw [Int.mul_comm 42 b]; rfl
-  · rw [e]; unfold Nearest; omega
+theorem petroleum_correct (b g prior year : Int) :
+    petroleum.run [b, g, prior, year] = (if prior = 1 then 0 else ((42 * b + g) * 180000 + 210000) / 420000) ∧
+    Nearest (petroleum.run [b, g, 0, year]) ((42 * b + g) * 180000) 420000 ∧ petroleum.run [b, 0, 0, year] = 18 * b ∧
+    petroleum.run [b, g, 0, year] ≤ petroleum.run [b, g + 1, 0, year] := by
+  have e (b g prior : Int) : petroleum.run [b, g, prior, year] =
+      (if prior = 1 then 0 else ((b * 42 + g) * 180000 + 210000) / 420000) := by
+    change (if prior = 1 then 0 else ((b * 42 + g) * (if year = 0 then 180000 else 180000) + 210000) / 420000) = _
+    simp
+  have e0 (a n : Int) : petroleum.run [a, n, 0, year] = ((a * 42 + n) * 180000 + 210000) / 420000 := by
+    rw [e, ite_eq_right (by decide)]
+  refine ⟨?_, ?_, by rw [e0]; omega, by rw [e0, e0]; omega⟩
+  · rw [e, Int.mul_comm 42 b]
+  · rw [e0]; unfold Nearest; omega
 
 theorem petroleum_prior_tax :
-    petroleum.run [100, 0, 0] = 1800 ∧ petroleum.run [100, 0, 1] = 0 ∧
-    petroleum.run [1, 21, 0] = 27 := by decide +kernel
+    petroleum.run [100, 0, 0, 0] = 1800 ∧ petroleum.run [100, 0, 1, 1] = 0 ∧
+    petroleum.run [1, 21, 0, 1] = 27 := by decide +kernel
 
 def chem (label go : String) (value : Int) (shown quote : String) : Item := ⟨label, ⟨go, value, "ucents", shown, "IRC 4661(b)", irc "4661", quote⟩, []⟩
 def chemicals : Rated :=
   { fn := "SuperfundChemicalTax", title := "Superfund tax on chemicals", jur := "federal", cat := "excise"
-    records := ["fed-superfund-chemicals"], cite := "IRC 4661(b), 4662(a)(4), (5)"
+    records := ["fed-superfund-chemicals"], cite := "IRC 4661(b), 4662(a)–(c), (e)"
     doc := "the manufacturer's or importer's tax on one of the 42 listed chemicals, per ton of 2,000 pounds, part tons in proportion."
     input := hundredths "tons" "Tons of 2,000 pounds (gases: the equivalent volume)"
     kind := ("chemical", "Chemical")
@@ -721,33 +749,76 @@ def chemicals : Rated :=
       chem "Nitric acid" "chemNitricAcid" 480000 "0.48" "Nitric acid | 0.48."]
     per := ucentsPerCentHundredths }
 
+/-- Row numbers in the chemical table. The first eleven are the nine in (b)(5)(D)
+together with methane and butane in (b)(1). The choice distinguishes qualifying uses. -/
+private def chemicalReliefE : Expr :=
+  .ifEq (v 2) 1 (.ifLe (v 1) 10 1 0) <|
+  .ifEq (v 2) 2 (.ifEq (v 1) 6 1 (.ifEq (v 1) 11 1 (.ifEq (v 1) 40 1 (.ifEq (v 1) 41 1 0)))) <|
+  .ifEq (v 2) 3 (.ifEq (v 1) 6 1 (.ifEq (v 1) 11 1 (.ifEq (v 1) 40 1 (.ifEq (v 1) 41 1 0)))) <|
+  .ifEq (v 2) 4 1 <|
+  .ifEq (v 2) 5 (.ifEq (v 1) 20 1 (.ifEq (v 1) 24 1 (.ifEq (v 1) 32 1 0))) <|
+  .ifEq (v 2) 6 1 <|
+  .ifEq (v 2) 7 1 <|
+  .ifEq (v 2) 8 (.ifEq (v 1) 40 1 0) <|
+  .ifEq (v 2) 9 (.ifEq (v 1) 16 1 (.ifEq (v 1) 25 1 (.ifEq (v 1) 26 1 (.ifEq (v 1) 27 1 (.ifEq (v 1) 30 1 (.ifEq (v 1) 36 1 (.ifEq (v 1) 37 1 0))))))) <|
+  .ifEq (v 2) 10 (.ifEq (v 1) 10 1 0) <|
+  .ifEq (v 2) 11 (.ifLe (v 1) 10 1 0) <|
+  .ifEq (v 2) 12 (.ifEq (v 1) 2 1 (.ifEq (v 1) 6 1 0)) 0
+
+def chemicalRelief (c u : Int) : Int :=
+  if u = 1 then (if c ≤ 10 then 1 else 0) else
+  if u = 2 then (if c = 6 then 1 else if c = 11 then 1 else if c = 40 then 1 else if c = 41 then 1 else 0) else
+  if u = 3 then (if c = 6 then 1 else if c = 11 then 1 else if c = 40 then 1 else if c = 41 then 1 else 0) else
+  if u = 4 then 1 else
+  if u = 5 then (if c = 20 then 1 else if c = 24 then 1 else if c = 32 then 1 else 0) else
+  if u = 6 then 1 else
+  if u = 7 then 1 else
+  if u = 8 then (if c = 40 then 1 else 0) else
+  if u = 9 then (if c = 16 then 1 else if c = 25 then 1 else if c = 26 then 1 else if c = 27 then 1 else if c = 30 then 1 else if c = 36 then 1 else if c = 37 then 1 else 0) else
+  if u = 10 then (if c = 10 then 1 else 0) else
+  if u = 11 then (if c ≤ 10 then 1 else 0) else
+  if u = 12 then (if c = 2 then 1 else if c = 6 then 1 else 0) else 0
+
 def chemicalTax : Rule :=
   { chemicals.rule with
-    inputs := chemicals.rule.inputs ++ [choice "use" "Does this chemical qualify for an exemption under section 4662?"
-      ["Taxable", "Qualifying fuel", "Qualifying fertilizer", "Qualifying feed", "Exempt export", "Qualifying recycled metal", "Other exemption or deferral"]]
-    body := .ifEq (v 2) 0
-      (.letE "unitRate" (pickE (v 1) 0 chemicals.first chemicals.rest) <| halfUp.app [v 0 * v 3, ucentsPerCentHundredths]) 0 }
+    inputs := chemicals.rule.inputs ++ [choice "use" "Which section 4662 use applies? A use outside its listed chemicals gets the regular rate"
+      ["Taxable", "Motor or diesel or aviation or jet fuel or its production",
+       "Qualified fertilizer (methane only to make ammonia)", "Qualified animal feed (methane only to make ammonia)",
+       "Manufacturer or producer sale for export with proof", "Qualifying US recycling of chromium or cobalt or nickel",
+       "Portion derived from coal", "Registered inventory exchange with notice", "Sulfuric acid solely from on-site air pollution control",
+       "Transitory presence in qualifying extraction without removal", "Separated xylene isomer neither imported nor exported",
+       "Registered intermediate hydrocarbon stream before separation", "Other fuel use (methane or butane only)"]]
+    body := .letE "relief" chemicalReliefE <| .ifEq (v 3) 1 0
+      (.letE "unitRate" (pickE (v 1) 0 chemicals.first chemicals.rest) <| halfUp.app [v 0 * v 4, ucentsPerCentHundredths]) }
 
-/-- **Qualifying chemical uses are excluded before the per-ton calculation.**
-Law: IRC 4661(b) rate table and 4662(b), (c).
-Says: every taxable line uses the printed rate in millionths of a dollar per ton. Every exempt line returns zero.
-Why: a chemical can be taxable in one process and exempt in another.
-Limits: exemption eligibility, certifications and any later diversion must be checked separately.
+theorem chemicalTax_eval (q c u : Int) :
+    chemicalTax.run [q,c,u] = if chemicalRelief c u = 1 then 0 else chemicals.rule.run [q,c] := rfl
+
+/-- **Chemical exemptions depend on both the substance and its use.**
+Law: IRC 4661(b) and 4662(b), (c), (e).
+Says: only the listed chemicals get relief for the selected use. Otherwise apply that chemical’s per-ton rate and round once.
+Why: cadmium has no fuel exemption and chromite is distinct from recycled chromium.
+Limits: the user checks the facts of the use, proof of export, registration, corrective actions and any later diversion.
 Covers: SuperfundChemicalTax -/
 theorem chemicalTax_all (q use : Int) (n : Nat) (hn : n < chemicals.items.length) :
     chemicalTax.run [q,n,use] =
-      (if use = 0 then (q * (chemicals.items[n]).value + 500000) / 1000000 else 0) ∧
+      (if chemicalRelief n use = 1 then 0 else (q * (chemicals.items[n]).value + 500000) / 1000000) ∧
     chemicals.items.map Item.value =
       [9740000,9740000,9740000,9740000,9740000,9740000,6880000,9740000,9740000,9740000,9740000,5280000,
        8900000,7500000,8900000,6820000,4600000,8900000,8900000,5400000,8900000,3040000,3380000,3740000,
        8900000,3740000,7180000,7940000,580000,8460000,8280000,8900000,8900000,8900000,5700000,4240000,
        4440000,3800000,440000,560000,520000,480000] := by
   refine ⟨?_, by decide +kernel⟩
-  have e := eval_pick [q, (n : Int), use] (v 1) chemicals.rest 0 chemicals.first
-  show (if use = 0 then halfUp.run [q * TaxKernel.eval [q,(n : Int),use] (pickE (v 1) 0 chemicals.first chemicals.rest), 1000000] else 0) = _
+  rw [chemicalTax_eval]
+  have e := eval_pick [q, (n : Int)] (v 1) chemicals.rest 0 chemicals.first
+  show (if chemicalRelief n use = 1 then 0 else halfUp.run [q * TaxKernel.eval [q,(n : Int)] (pickE (v 1) 0 chemicals.first chemicals.rest), 1000000]) = _
   rw [e]
-  show (if use = 0 then halfUp.run [q * pickV n 0 chemicals.first chemicals.rest, 1000000] else 0) = _
+  show (if chemicalRelief n use = 1 then 0 else halfUp.run [q * pickV n 0 chemicals.first chemicals.rest, 1000000]) = _
   rw [pick_line chemicals.first chemicals.rest n hn] <;> rfl
+
+example : chemicalTax.run [100,18,1] = 890 ∧ chemicalTax.run [100,2,1] = 0 ∧ chemicalTax.run [100,11,2] = 0 ∧
+    chemicalTax.run [100,20,5] = 0 ∧ chemicalTax.run [100,21,5] = 304 ∧
+    chemicalTax.run [100,6,12] = 0 ∧ chemicalTax.run [100,1,12] = 974 := by decide +kernel
 
 /-- **The chemicals table has 42 lines, from 44 cents to $9.74 a ton, and every line rounds correctly.**
 Law: IRC 4661(b); 4662(a)(5): a fraction of a ton bears "the same fraction" of the tax.
@@ -1067,7 +1138,7 @@ theorem heavyUse_suspension :
 
 /-- **Aviation, alternative fuels and the tank charge.**
 Law: IRC 4081(a), 4043, 4041(a), (d) and (m).
-Says: the sixth aviation option charges the full kerosene rate. Alternative fuels have seven basic rates including two natural gas alcohol rates. Some exempt uses still pay the tank charge.
+Says: the sixth aviation option charges the full kerosene rate. Alternative fuels have seven basic rates including two natural gas alcohol rates. Farm use still pays the tank charge on the four covered liquids. The bus exemption alone covers only CNG.
 Why: adding a blanket tank charge would overtax LPG, CNG and LNG.
 Covers: AlternativeFuelTax -/
 theorem fuel_all (q k use : Int) :
@@ -1075,8 +1146,11 @@ theorem fuel_all (q k use : Int) :
       (q * (if k = 0 then 194000 else if k = 1 then 219000 else if k = 2 then 44000 else if k = 3 then 1000 else if k = 4 then 141000 else 244000) + 5000) / 10000 ∧
     alternativeTax.run [q,k,use] =
       (let standard := if k = 0 then 183000 else if k = 1 then 183000 else if k = 2 then 243000 else if k = 3 then 184000 else if k = 4 then 244000 else if k = 5 then 92500 else 114000
-       let rate := if use = 0 then standard else if use = 1 then (if k ≤ 2 then 0 else 1000) else 0
+       let rate := if use = 1 then (if k ≤ 2 then 0 else 1000) else if use = 3 then 0 else if use = 2 then (if k = 1 then 0 else standard) else standard
        (q * rate + 5000) / 10000) := ⟨rfl,rfl⟩
+
+example : alternativeTax.run [100, 1, 2] = 0 ∧ alternativeTax.run [100, 0, 2] = 1830 ∧
+    alternativeTax.run [100, 4, 1] = 10 ∧ alternativeTax.run [100, 4, 3] = 0 := by decide +kernel
 
 /-- **Indexed travel and arrow taxes.**
 Law: IRC 4261(b), (c), (e)(4)(C)–(D) and 4161(b), Rev. Procs. 2025-32 and 2026-35.
@@ -1136,10 +1210,10 @@ def exciseParams : List Param :=
   once (highwayFuel.params ++ aviationFuel.params ++ alternativeFuel.params ++ waterway.params) ++ (equivFirst :: equivRest).map (·.first) ++
   [segment27, intl27, alaska27, arrow27, truckMarkup, regularMiles, farmMiles, hvBase, hvStep, hvPounds, hvFrom, hvTop, hvFlat, loggingCut, truckRate, truckPartsRate, truckPartsFrom, tireRate, tireHalfRate, tirePounds, tireFloor] ++
   guzzlerLines.flatMap (fun l => [l.1, l.2]) ++ [guzzlerWorst, airTicketRate, airSegment, airIntl, airAlaska, airCargoRate, phoneRate, tanningRate, coalDeep, coalSurface, coalCap, vaccineRate,
-   petroleumRate, barrelGallons] ++ chemicals.params ++ [ozoneBase, ozoneStep, ozoneYear] ++ (odcFirst :: odcRest).map (·.first) ++ [ozoneProductRate] ++ sport.params ++ [rodCap, shaftRate] ++
+   petroleumRate, petroleumRate27, barrelGallons] ++ chemicals.params ++ [ozoneBase, ozoneStep, ozoneYear] ++ (odcFirst :: odcRest).map (·.first) ++ [ozoneProductRate] ++ sport.params ++ [rodCap, shaftRate] ++
   [pistolRate, gunRate, firearmMinimum] ++ nfa.params ++ nfaYear.params ++ [shipRate, harborRate, insCasualty, insLife, insRe, bearerRate, remittanceRate] ++ wager.params ++ [bettingLegal, bettingOther]
 /-- Printed rates used only in the agreement theorems. They need the law check but not a place in the Go code. -/
-def exciseCrossChecks : List Param := formHighway ++ formAviation ++ formAlternative ++ formWaterway ++ printedOzone
+def exciseCrossChecks : List Param := formHighway ++ formAviation ++ formAlternative ++ formSharedFuel ++ formOtherFuel ++ formWaterway ++ printedOzone
 
 example : exciseRules.all (·.safe) = true := by decide +kernel
 end TaxKernel.Federal

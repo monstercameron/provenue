@@ -125,3 +125,12 @@ No rule changed; the theorems and their texts did.
 | `boxSingle_almost_mono` | "under one cent" is true only before rounding | the text says so, and an example is proved: pay of $4,189.49 has $788.93 withheld, pay of $4,189.50 has $788.92 |
 
 `printedSteps` was copied by the same reader who wrote the theorem. The amounts were read from the archived text with a script; names that the print breaks over two lines were completed by hand. No second person has checked it.
+
+## 4. After the last merge of main
+
+The numbers in section 1 are from before this merge. What the merged repairs changed:
+
+- `SuperfundPetroleumTax` now asks for the year and uses the rate of each year. Its line in `law/PERIOD_FINDINGS.tsv` is gone; 16 open findings remain.
+- `ScheduleSeSocialSecurity`, `Form8995Allowed` and `EarnedIncomeCreditPossible` now say their year. Their lines in `law/RULES_WITHOUT_YEAR.tsv` are gone; 44 rules remain. Of the 18 rules of review 008 the check still reports 16, and two have a year.
+- The check asked for periods of two files that were new to the constants: `i720.txt` (none stated beyond "Rev. June 2026") and the draft of Publication 560 (2026).
+- `receipt_steps` was changed on both sides. The merged theorem keeps the comparison with the print and the new inputs: rooms or spaces, and additional employees of dealers in intangible property, which now count from the first.

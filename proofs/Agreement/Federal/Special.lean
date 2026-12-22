@@ -207,11 +207,11 @@ def Own.childCareCredit (care referral averageReceipts year : Int) : Int :=
   else upTo (roundHalfUp (40 * care + 10 * referral) 100) (line year [50000000, 51594367])
 /-- IRC 45E(f)(1), (3): "the applicable percentage of employer contributions", 100, 100, 75, 50 and 25 percent in the first five years; (2)(A): "The amount determined under paragraph (1) (before the
 application of subparagraph (B)) with respect to any employee ... shall not exceed $1,000"; (B): 2 percentage points less for each employee above 50; (C) and Notice 2025-67: nothing for an
-employee who receives more than $110,000. The rule differs, see `Open.lean`: this one has no theorem. -/
+employee who receives more than $110,000. Form 8881 instructions, lines 6a and 6c, count preceding-year employees and apply the limit after the percentage. -/
 def Own.contributionCredit (contribution planYear employees wages : Int) : Int :=
   if wages > 11000000 ∨ planYear > 5 ∨ employees > 100 then 0
   else roundHalfUp (upTo (contribution * line (planYear - 1) [100, 100, 75, 50, 25]) (100 * 100000) * excess 100 (2 * excess employees 50)) (100 * 100)
-example : Own.contributionCredit 200000 3 50 0 = 100000 ∧ contribCredit.run [200000, 3, 50, 0] = 75000 := by decide
+example : Own.contributionCredit 200000 3 50 0 = 100000 := by decide
 /-- IRC 45P(a), (b)(1): 20 percent of the differential pay that "does not exceed $20,000". -/
 def Own.dutyCredit (pay : Int) : Int := roundHalfUp (upTo pay 2000000) 5
 /-- IRC 41(a)(1): 20 percent of research expenses over the base amount; (c)(1): the fixed-base percentage of average gross receipts; (c)(2): not "less than 50 percent of the qualified
@@ -382,6 +382,29 @@ theorem leaveCredit_fixed : Fixes leaveCredit Own.leaveCredit := by
     exact round_scale (by decide) (by decide) (by grind)
   · rw [if_neg h, if_pos (by omega), Int.mul_zero]; rfl
 theorem careCredit_fixed : Fixes careCredit Own.childCareCredit := by inputs c r a y; each_choice y <;> law [Own.childCareCredit]
+theorem contributionCredit_fixed : Fixes contribCredit Own.contributionCredit := by
+  inputs c y n w
+  unfold Own.contributionCredit
+  simp only [excess_eq, upTo_eq]
+  by_cases hw : w ≤ 11000000
+  · rw [ite_eq_left hw, halfUp_eq (by decide)]
+    have share : (if y ≤ 2 then 100000 else if y = 3 then 75000 else if y = 4 then 50000 else if y = 5 then 25000 else (0 : Int)) / 1000 =
+        line (y - 1) [100, 100, 75, 50, 25] := by
+      simp only [line]
+      (repeat' split) <;> omega
+    rw [share]
+    split
+    · rename_i h
+      rcases h with h | h | h
+      · omega
+      · have hz : line (y - 1) [100, 100, 75, 50, 25] = 0 := by simp only [line]; (repeat' split) <;> omega
+        rw [hz, Int.mul_zero, show min (0:Int) (100000 * 100) = 0 by decide, Int.zero_mul]
+        rfl
+      · rw [show max 0 (100 - max 0 (n - 50) * (2000 / 1000)) = 0 by omega, Int.mul_zero]
+        rfl
+    · rw [Int.mul_comm 2]; rfl
+  · rw [ite_eq_right hw, ite_eq_left (by omega)]
+
 theorem dutyCredit_fixed : Fixes dutyCredit Own.dutyCredit := by inputs p; law [Own.dutyCredit]
 theorem research_fixed : Fixes research Own.researchCredit := by inputs e f r; fraction [Own.researchCredit]
 theorem researchSimple_fixed : Fixes researchSimple Own.researchSimple := by inputs e a b c; law [Own.researchSimple]

@@ -39,9 +39,20 @@ def intangible : Rule :=
     records := ["fl-nonrecurring-intangible-tax"], cite := "ss. 199.133, 199.145(4), Fla. Stat. (2026)"
     doc := "the one-time 2-mill (0.2%) tax on new debt secured by Florida real estate: on the part of the debt that the Florida real estate secures, and never on more than its value."
     inputs := [amt "debt" "Principal of the new loan",
-      amt "alreadyTaxed" "Unpaid balance and accrued interest of a taxed loan that the same lender refinances with this one while the first borrower stays liable; 0 otherwise",
+      amt "alreadyTaxed" "For a previously taxed loan refinanced with the original lender or its assignee, unpaid principal plus accrued unpaid interest. Enter zero if the debt increases and the original borrower is released, or for any other loan",
       amt "floridaValue" "Value of the Florida real property that secures the loan", amt "otherValue" "Value of all other property that secures the loan; 0 if there is none"]
-    body := .letE "portion" (halfUp.app [.max 0 (v 0 - v 1) * factor.app [v 2, v 2 + v 3], fractionOne]) <| atRate (.min (v 4) (v 2)) intangibleRate }
+    -- Divide in two parts so no product of two trillion-cent balances is needed.
+    -- A million cents of allocated principal yields an integral number of cents of tax.
+    body := .letE "newDebt" (.max 0 (v 0 - v 1)) <|
+      .letE "total" (.max 1 (v 2 + v 3)) <|
+      .ifLe (v 4) (v 2 + v 3)
+        (.letE "high" (v 4 / 1000000) <|
+         .letE "low" (.min 999999 (.max 0 (v 4 - v 6 * 1000000))) <|
+         .letE "whole" (.min (v 6) (v 6 * v 2 / v 5)) <|
+         .letE "carry" (.min 2000000000000 (.max 0 (v 6 * v 2 - v 8 * v 5))) <|
+         v 8 * (1000000 * intangibleRate.e / rateScale.e) +
+           halfUp.app [v 9 * 1000000 + v 7 * v 2, v 5 * .max 1 (rateScale.e / intangibleRate.e)])
+        (atRate (v 2) intangibleRate) }
 
 /-- **A recorded mortgage: 35 cents per started $100 of debt that was not taxed before, without a maximum.**
 Law: s. 201.08(1)(b): the tax is due on the amount that "exceeds the aggregate amount upon which tax was previously paid"; (1)(a): "35 cents on each $100 or fraction thereof".
@@ -54,21 +65,53 @@ theorem mortgage_correct (x t : Int) :
   refine ⟨⟨_, ceilDiv_ceil (max 0 (x - t)) 10000 (by decide), e⟩, fun h => ?_, by decide +kernel⟩
   rw [e]; omega
 
-/-- **The intangible tax follows the Florida share of the security and stops at the value of the Florida property.**
-Law: s. 199.133(1) ("2 mills"); (2): the taxed portion has "the same ratio to the entire principal balance ... as the value of the real property situated in this state bears to the value of all of the security", and "In no event" may it
-"exceed in value the value of the real property situated in this state which is the security"; s. 199.145(4): on refinancing with the same lender only the excess over the old balance is taxed.
-Says: let s be the value of the Florida real property divided by the value of all security, to six decimals, and p the nearest cent to the new debt times s. Without other security s is exactly 1. The tax is the nearest cent to 0.2% of the smaller of p and the value of the Florida property.
-Why: the earlier version taxed the whole loan. The first three worked cases are the state's own: $151,250 of debt bears $300.00 if the property is worth $150,000, and $151.25 if half of the security is in Florida; $1,000,000 bears $500.00 if $250,000
-of $1,000,000 of security is Florida real property. $100,000 on property worth $80,000
-bears $160.00, and $100,000 that refinances $60,000 bears $80.00.
-Limits: if all security is Florida real property and personal property, the owner may choose another split. How the value limit works together with an old balance is not said; the rule applies it to the new part. -/
-theorem intangible_correct (x t f o : Int) (hf : 0 < f) (ho : 0 ≤ o) :
-    (∃ s p, Nearest s (f * 1000000) (f + o) ∧ (o = 0 → s = 1000000) ∧ Nearest p (max 0 (x - t) * s) 1000000 ∧ Nearest (intangible.run [x, t, f, o]) (min p f * 200) 100000) ∧
+private theorem apportioned {b f d : Int} (hb : 0 ≤ b) (hd : 0 < d) (hle : f ≤ d) (hm : d ≤ 2000000000000) :
+    min (b / 1000000) (b / 1000000 * f / d) * 2000 +
+      halfUp.run [min 2000000000000 (max 0 (b / 1000000 * f - min (b / 1000000) (b / 1000000 * f / d) * d)) * 1000000 +
+        min 999999 (max 0 (b - b / 1000000 * 1000000)) * f, d * 500] = halfUp.run [b * f, d * 500] := by
+  have q : b / 1000000 * f / d ≤ b / 1000000 :=
+    Int.ediv_le_of_le_mul hd (Int.mul_le_mul_of_nonneg_left hle (by omega))
+  have e1 := Int.emod_add_mul_ediv (b / 1000000 * f) d
+  have e2 := Int.emod_nonneg (b / 1000000 * f) (show d ≠ 0 by omega)
+  have e3 := Int.emod_lt_of_pos (b / 1000000 * f) hd
+  rw [Int.min_eq_right q, show min 999999 (max 0 (b - b / 1000000 * 1000000)) = b - b / 1000000 * 1000000 by omega]
+  generalize b / 1000000 = h at *
+  generalize h * f / d = w at *
+  rw [show min 2000000000000 (max 0 (h * f - w * d)) = h * f - w * d by rw [Int.mul_comm w d]; omega]
+  have ev (n : Int) : halfUp.run [n, d * 500] = (n + d * 500 / 2) / (d * 500) := rfl
+  rw [ev, ev, show b * f + d * 500 / 2 =
+    (h * f - w * d) * 1000000 + (b - h * 1000000) * f + d * 500 / 2 + w * 2000 * (d * 500) by grind,
+    Int.add_mul_ediv_right _ _ (by omega), Int.add_comm]
+
+theorem intangible_eval (x t f o : Int) (ho : 0 ≤ o) (hm : f + o ≤ 2000000000000) :
+    intangible.run [x, t, f, o] = if max 0 (x - t) ≤ f + o then halfUp.run [max 0 (x - t) * f, max 1 (f + o) * 500]
+      else halfUp.run [f, 500] := by
+  let b := max 0 (x - t)
+  let d := max 1 (f + o)
+  let h := b / 1000000
+  let w := min h (h * f / d)
+  change (if b ≤ f + o then w * 2000 + halfUp.run [min 2000000000000 (max 0 (h * f - w * d)) * 1000000 +
+    min 999999 (max 0 (b - h * 1000000)) * f, d * 500] else halfUp.run [f * 200, 100000]) = _
+  split
+  · exact apportioned (by omega) (by omega) (by omega) (by omega)
+  · change (f * 200 + 50000) / 100000 = (f + 250) / 500
+    omega
+
+/-- **Only the final intangible tax is rounded.**
+Law: s. 199.133(1)–(2) taxes at 2 mills in the “same ratio” as the Florida real property bears to all security, up to its value. Section 199.145(4) taxes the excess in a qualifying refinancing.
+Says: if new debt is at most all security, multiply it by the Florida value and divide by 500 times all security. Above that point divide the Florida value by 500. Round to the nearest cent, halves up.
+Why: the Department’s three examples all have simple fractions. A third of $100 million gives $66,666.67. At half of $4.99 the tax is still below a half cent.
+Limits: ordinary apportionment, without the optional first-collateral election. The value limit applies to the new part of the debt. -/
+theorem intangible_correct (x t f o : Int) (hf : 0 < f) (ho : 0 ≤ o) (hm : f + o ≤ 2000000000000) :
+    (if max 0 (x - t) ≤ f + o then Nearest (intangible.run [x, t, f, o]) (max 0 (x - t) * f) ((f + o) * 500)
+      else Nearest (intangible.run [x, t, f, o]) f 500) ∧
     intangible.run [15125000, 0, 15000000, 0] = 30000 ∧ intangible.run [15125000, 0, 15125000, 15125000] = 15125 ∧ intangible.run [100000000, 0, 25000000, 75000000] = 50000 ∧
-    intangible.run [10000000, 0, 8000000, 0] = 16000 ∧ intangible.run [10000000, 6000000, 20000000, 0] = 8000 := by
-  refine ⟨⟨factor.run [f, f + o], halfUp.run [max 0 (x - t) * factor.run [f, f + o], 1000000], factor_correct f (f + o) (by omega) (by omega), fun h => ?_, halfUp_nearest _ _ (by decide),
-    halfUp_nearest (min (halfUp.run [max 0 (x - t) * factor.run [f, f + o], 1000000]) f * 200) 100000 (by decide)⟩, by decide +kernel⟩
-  rw [h, Int.add_zero]; exact factor_whole f hf
+    intangible.run [10000000, 0, 8000000, 0] = 16000 ∧ intangible.run [10000000, 6000000, 20000000, 0] = 8000 ∧
+    intangible.run [10000000000, 0, 100000000000, 200000000000] = 6666667 ∧ intangible.run [499, 0, 500, 500] = 0 ∧
+    intangible.run [500, 0, 500, 500] = 1 ∧ intangible.run [1000000000000, 0, 1000000000000, 1000000000000] = 1000000000 := by
+  refine ⟨?_, by decide +kernel⟩
+  rw [intangible_eval x t f o ho hm, show max 1 (f + o) = f + o by omega]
+  split <;> exact halfUp_nearest _ _ (by omega)
 
 /-- **Unsecured notes: 35 cents per started $100, capped at $2,450.**
 Law: s. 201.08(1)(a).

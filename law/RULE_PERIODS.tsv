@@ -20,13 +20,18 @@ FloridaCitrusAssessmentByWeight	2026-08-01	2027-07-31	The rates per box are thos
 CountyTouristTaxDealerCredit	default	default	this is the code text printed in a 2024 ordinance
 MiamiDadeStormwaterFee	2025-10-01	-	the service period begins on or after October 1, 2025.
 MiamiDadeWaterSewerConnectionCharge	2026-10-01	-	under the schedule effective October 1, 2026.
-LocalBusinessTax	stated	stated	The only complete published schedule that could be opened is from 2012: confirm the amount.
+LocalBusinessTax	stated	stated	The fees come from Appendix E of a February 2012 draft report
 LocalBusinessTax	stated	stated	I confirmed that the 2012 schedule applies to this receipt
-LocalBusinessTaxEatingPlace	stated	stated	The only complete published schedule that could be opened is from 2012: confirm the amount.
+LocalBusinessTaxEatingPlace	stated	stated	The fees come from Appendix E of a February 2012 draft report
 LocalBusinessTaxEatingPlace	stated	stated	I confirmed that the 2012 schedule applies to this receipt
-LocalBusinessTaxParking	stated	stated	The only complete published schedule that could be opened is from 2012: confirm the amount.
+LocalBusinessTaxParking	stated	stated	The fees come from Appendix E of a February 2012 draft report
 LocalBusinessTaxParking	stated	stated	I confirmed that the 2012 schedule applies to this receipt
-LocalBusinessTaxOfficeSpace	stated	stated	The only complete published schedule that could be opened is from 2012: confirm the amount.
+LocalBusinessTaxOfficeSpace	stated	stated	The fees come from Appendix E of a February 2012 draft report
 LocalBusinessTaxOfficeSpace	stated	stated	I confirmed that the 2012 schedule applies to this receipt
 AcaPaymentNoCoverageYear	2026-01-01	2026-12-31	full-time employees in every month of 2025 and 2026
 EmployerPayrollTaxes	default	default	zero for Florida in 2026
+BalHarbourResortTaxCommission	default	default	Only the 2023 packet supports this rate.
+BalHarbourResortTaxInterest	default	default	Only the 2023 packet supports this rate.
+BalHarbourResortTaxFraudPenalty	default	default	Only the 2023 packet supports this rate.
+BalHarbourResortTaxLatePenalty	default	default	The 2023 packet bases both penalties on tax alone
+BalHarbourResortTaxLatePenalty	default	default	The FY 2027 fee schedule could include the first penalty in the second base

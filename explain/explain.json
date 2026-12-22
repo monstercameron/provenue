@@ -2,6 +2,14 @@
  "FederalIncomeTaxWithheld": {
   "theorems": [
    {
+    "name": "boxSingle_almost_mono",
+    "title": "Single, Step 2 checkbox: the drop is never more than 12 cents a year",
+    "says": "if annual wages rise, annual tentative withholding falls by at most 12 cents. The second part shows a biweekly paycheck: with the box checked and $11 of other yearly income, pay of $4,189.49 has $788.93 withheld and pay of $4,189.50 has $788.92.",
+    "why": "bounds the practical effect of the irregularity. Before rounding, 12 cents a year are under half a cent on a biweekly paycheck. After rounding to the cent this can still show as one whole cent less, as in the example.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Federal/Withholding.lean"
+   },
+   {
     "name": "withholding_correct",
     "title": "Withholding is the exact worksheet result to the nearest cent",
     "says": "the amount withheld, less any extra the employee asked for, is the exact annual amount after credits divided by the number of pay periods, rounded to the nearest cent with halves up.",
@@ -3081,9 +3089,9 @@
    {
     "name": "freelancer_correct",
     "title": "If the engine answers, every line is what the 2026 forms say",
-    "says": "take any accepted input whose amounts are r, c and p cents. Round them to whole dollars and work through `returnByForms`, which is written from the forms in plain arithmetic and uses none of the kernel's rules or rounding functions. Each of the 19 lines of the engine's answer is that number of dollars: profit, the lines of Schedule SE, both limits of the business income deduction, taxable income, tax, total, overpayment and balance due.",
-    "why": "this fixes the answer. A theorem about bounds or single lines would leave room for a line taken from the wrong place; here nothing is left open.",
-    "limits": "\"what the forms say\" is our transcription in `returnByForms`. It was compared with the calculator of an author who saw only the forms, and with every cell of the official Tax Table. The answer supposes that all scope questions were answered truthfully.",
+    "says": "take the five amounts of any accepted input: receipts, expenses, estimated tax, health insurance premiums and SEP contribution. Round them to whole dollars and work through `returnByForms`, which is written from the forms in plain arithmetic and uses none of the kernel's rules or rounding functions. Each of the 30 lines of the engine's answer is that number of dollars: receipts, expenses, profit, the lines of Schedule SE, the SEP limit, the SEP and health insurance deductions, adjusted gross income, business income, the standard deduction, both limits of the business income deduction, taxable income, income tax, the other taxes, total, overpayment and balance due.",
+    "why": "this fixes the answer. A theorem about bounds or single lines would leave room for a line taken from the wrong place; here every line is fixed.",
+    "limits": "\"what the forms say\" is our transcription in `returnByForms`. Without the two deductions it was compared with the calculator of an author who saw only the forms, and the tax with the official Tax Table at the first and the last whole dollar of every row. For the two deductions there is no such second author yet; two tax models were compared instead (bench/return). The answer supposes that all scope questions were answered truthfully.",
     "file": "proofs/TaxKernel/Business/Freelancer.lean"
    }
   ],
@@ -3648,6 +3656,14 @@
     "title": "Section 179: capped at $2,560,000, reduced dollar for dollar above $4,090,000, gone at $6,650,000",
     "says": "the allowance never exceeds the cost, the income or the reduced limit, and is zero once purchases reach $6,650,000.",
     "why": "$6,650,000 is not in the source; deriving the end of the phase-out checks both amounts together.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Federal/Income.lean"
+   },
+   {
+    "name": "s179_official",
+    "title": "Official example: $10,000 of equipment, but only $6,000 of income, so $6,000 is deducted",
+    "says": "with $10,000 of property and $6,000 of income the rule allows $6,000, and $4,000 is left to carry forward.",
+    "why": "the inputs and results are copied from the regulation. The example is from 1992, when the dollar limits were far lower. It can be compared because the income limit decides, and that limit has not changed.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Income.lean"
    }
@@ -4632,6 +4648,14 @@
     "why": "only the state rate is halved. Halving the whole tax would lose half of the surtax.",
     "limits": "",
     "file": "proofs/TaxKernel/Florida/SalesMore.lean"
+   },
+   {
+    "name": "useTax_official",
+    "title": "Official example: a $7,500 vehicle bought in Alabama and brought to Florida owes $250",
+    "says": "with a price of $7,500, a county surtax of one half percent and $225 paid to Alabama, the tax before the credit is $475 and the use tax is $250.",
+    "why": "the inputs and both results are copied from the rule. The example shows two things at once: the surtax stops at $5,000, and Alabama's local tax counts toward the credit although it is larger than the Florida surtax.",
+    "limits": "the vehicle came to Florida within 6 months. After 6 months the rule presumes that it was not bought for use here.",
+    "file": "proofs/TaxKernel/Florida/SalesMore.lean"
    }
   ],
   "constants": [
@@ -4905,6 +4929,14 @@
     "file": "proofs/TaxKernel/Florida/Employment.lean"
    },
    {
+    "name": "reemployment_handbook",
+    "title": "Official example: $5,000 paid before the business changed hands leaves $2,000 to tax",
+    "says": "at every rate, the tax on $5,000 after $5,000, and the tax on $4,000 after $5,000, is the tax on $2,000 with nothing before.",
+    "why": "the handbook prints the taxable wages and not the tax, so the statement compares two runs of the rule and holds for every assigned rate.",
+    "limits": "that wages paid by the previous owner or reported to another state count as earlier wages is a matter for the caller; the input asks for wages of this employer and of the previous owner only.",
+    "file": "proofs/TaxKernel/Florida/Employment.lean"
+   },
+   {
     "name": "leased_correct",
     "title": "Leased workers bear the ordinary tax, and the client method is cheaper exactly when the client's rate is lower",
     "says": "each method gives the ordinary reemployment tax at the rate it selects; a client without history pays the new employer's 2.7%; and if the client's rate is not above the leasing company's, the client method never costs more.",
@@ -4983,6 +5015,14 @@
     "says": "worked amounts, written from the words of the law and not from the constants: a $100,000.00 deed owes $700.00, and one cent more of price owes $700.70; a new $100,000.00 mortgage owes $350.00 stamp tax, and $200.00 intangible tax if it is secured only by Florida real property worth at least as much. If that property is worth $80,000, the intangible tax is $160.00.",
     "why": "deed and mortgage share a proof that holds for any rate per $100. It would accept a deed taxed at the mortgage rate, half of what is owed. The need was found by planting that fault (bench/mutation).",
     "limits": "the whole price is taxable consideration, and the debt was not taxed before.",
+    "file": "proofs/TaxKernel/Florida/Documents.lean"
+   },
+   {
+    "name": "documents_official",
+    "title": "Official example: the note, the bond and the deeds of Form DR-228",
+    "says": "the rules give $882.70, $350.00, $2,829.40 and $3,750.60.",
+    "why": "all inputs and results are copied from the form. Three of the four amounts are not whole hundreds, so they test that a started $100 counts in full.",
+    "limits": "the last amount is the form's example for the sale of an interest in a conduit entity, a company that received the real property without full payment. Such a sale is taxed at 70 cents also in Miami-Dade (s. 201.02(1)(b)2., Fla. Stat.). Our Miami-Dade deed rules are about deeds and do not cover it.",
     "file": "proofs/TaxKernel/Florida/Documents.lean"
    },
    {
@@ -5082,6 +5122,14 @@
     "why": "relates the two rules, which share a rate but differ in the cap.",
     "limits": "",
     "file": "proofs/TaxKernel/Florida/Documents.lean"
+   },
+   {
+    "name": "documents_official",
+    "title": "Official example: the note, the bond and the deeds of Form DR-228",
+    "says": "the rules give $882.70, $350.00, $2,829.40 and $3,750.60.",
+    "why": "all inputs and results are copied from the form. Three of the four amounts are not whole hundreds, so they test that a started $100 counts in full.",
+    "limits": "the last amount is the form's example for the sale of an interest in a conduit entity, a company that received the real property without full payment. Such a sale is taxed at 70 cents also in Miami-Dade (s. 201.02(1)(b)2., Fla. Stat.). Our Miami-Dade deed rules are about deeds and do not cover it.",
+    "file": "proofs/TaxKernel/Florida/Documents.lean"
    }
   ],
   "constants": [
@@ -5105,10 +5153,10 @@
   "theorems": [
    {
     "name": "intangible_correct",
-    "title": "The intangible tax follows the Florida share of the security and stops at the value of the Florida property",
-    "says": "let s be the value of the Florida real property divided by the value of all security, to six decimals, and p the nearest cent to the new debt times s. Without other security s is exactly 1. The tax is the nearest cent to 0.2% of the smaller of p and the value of the Florida property.",
-    "why": "the earlier version taxed the whole loan. The first three worked cases are the state's own: $151,250 of debt bears $300.00 if the property is worth $150,000, and $151.25 if half of the security is in Florida; $1,000,000 bears $500.00 if $250,000 of $1,000,000 of security is Florida real property. $100,000 on property worth $80,000 bears $160.00, and $100,000 that refinances $60,000 bears $80.00.",
-    "limits": "if all security is Florida real property and personal property, the owner may choose another split. How the value limit works together with an old balance is not said; the rule applies it to the new part.",
+    "title": "Only the final intangible tax is rounded",
+    "says": "if new debt is at most all security, multiply it by the Florida value and divide by 500 times all security. Above that point divide the Florida value by 500. Round to the nearest cent, halves up.",
+    "why": "the Department’s three examples all have simple fractions. A third of $100 million gives $66,666.67. At half of $4.99 the tax is still below a half cent.",
+    "limits": "ordinary apportionment, without the optional first-collateral election. The value limit applies to the new part of the debt.",
     "file": "proofs/TaxKernel/Florida/Documents.lean"
    },
    {
@@ -7417,6 +7465,14 @@
     "why": "the threshold does not grow with inflation for people but does for estates and trusts, so a yearly update must change one number and not the others.",
     "limits": "which income is investment income is decided outside the kernel.",
     "file": "proofs/TaxKernel/Federal/Business.lean"
+   },
+   {
+    "name": "netInvestment_official",
+    "title": "Official example: 3.8% of $20,000 is $760",
+    "says": "the rule gives nothing in the first year and $760 in the second.",
+    "why": "the inputs and results are copied from the regulation. In the second year the income above $200,000 is less than the investment income, so the smaller amount is taxed.",
+    "limits": "",
+    "file": "proofs/TaxKernel/OfficialExamples.lean"
    }
   ],
   "constants": [
@@ -8345,6 +8401,14 @@
     "why": "losses reduce the base and credits reduce the tax. Mixing the two up changes the answer almost fivefold.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Business.lean"
+   },
+   {
+    "name": "builtIn_official",
+    "title": "Official example: of $20,000 built-in gain, $9,600 is taxed now and $10,400 next year",
+    "says": "the two rules give $9,600 and $10,400, and together they are the $20,000.",
+    "why": "the inputs and both results are copied from the regulation. It is the case in which taxable income is the least of the three limits.",
+    "limits": "",
+    "file": "proofs/TaxKernel/OfficialExamples.lean"
    }
   ],
   "constants": []
@@ -8358,6 +8422,14 @@
     "why": "the carryforward in (d)(2)(B) is easy to drop, and then gain that should be taxed next year disappears.",
     "limits": "which gains are built in, and the five-year recognition period, are for the caller.",
     "file": "proofs/TaxKernel/Federal/Business.lean"
+   },
+   {
+    "name": "builtIn_official",
+    "title": "Official example: of $20,000 built-in gain, $9,600 is taxed now and $10,400 next year",
+    "says": "the two rules give $9,600 and $10,400, and together they are the $20,000.",
+    "why": "the inputs and both results are copied from the regulation. It is the case in which taxable income is the least of the three limits.",
+    "limits": "",
+    "file": "proofs/TaxKernel/OfficialExamples.lean"
    }
   ],
   "constants": []
@@ -8400,6 +8472,14 @@
     "why": "most S corporations never were C corporations and owe nothing; the flag makes that explicit.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Business.lean"
+   },
+   {
+    "name": "passive_official",
+    "title": "Official example: excess net passive income of $45,000, and of $150 when taxable income is not lower",
+    "says": "the first example gives $45,000 for every taxable income of at least $45,000. The second gives $150.",
+    "why": "the inputs and results are copied from the regulation. The second example shows that income free of tax still counts as passive income here.",
+    "limits": "the first example does not print the taxable income. The law caps the result at taxable income, so the theorem says from which taxable income on the printed amount holds.",
+    "file": "proofs/TaxKernel/OfficialExamples.lean"
    }
   ],
   "constants": [
@@ -8584,6 +8664,14 @@
     "why": "the basis must be reduced by section 179 first. Taking both on the full cost deducts up to twice the price.",
     "limits": "the year in service, the date of the contract, the kind of property and an election out are conditions of the rule. The 40% election for the first year ending after January 19, 2025 cannot apply to calendar 2026 and is left out.",
     "file": "proofs/TaxKernel/Federal/Business.lean"
+   },
+   {
+    "name": "bonus_official",
+    "title": "Official example: $4,600,000 for a fuel station is deducted in full",
+    "says": "with a cost of $3,000,000 + $1,600,000 and nothing deducted under section 179, the rule deducts $4,600,000.",
+    "why": "the inputs and the result are copied from the regulation.",
+    "limits": "the example is about property placed in service in 2019. The rate of 100 percent went down after 2022 and came back for property acquired after January 19, 2025, which is a condition of the rule.",
+    "file": "proofs/TaxKernel/OfficialExamples.lean"
    }
   ],
   "constants": [
@@ -9019,6 +9107,14 @@
     "why": "section 3402(q)(1) itself still says \"third lowest\", which would be 22%. The archived law and the publication are tied together here.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Business.lean"
+   },
+   {
+    "name": "gambling_official",
+    "title": "Official example: when no tax is withheld from a winning bet",
+    "says": "nothing is withheld in the first three cases. In the fourth, tax is withheld.",
+    "why": "the inputs and the answers are copied from the regulation. Two cases fail the $5,000 test only because the bet is subtracted first, and one fails the test of 300 times.",
+    "limits": "the amounts that the regulation prints for the taxed cases use 20 and 25 percent. The rate is 24 percent today, so for the fourth case only the answer is compared and not the amount.",
+    "file": "proofs/TaxKernel/OfficialExamples.lean"
    }
   ],
   "constants": [
@@ -9161,6 +9257,14 @@
     "why": "$50,000.00 exactly is still monthly, while $100,000.00 exactly already triggers the other rule: the two edges go opposite ways.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Business.lean"
+   },
+   {
+    "name": "deposits_official",
+    "title": "Official example: who deposits payroll tax monthly, semiweekly or on the next day",
+    "says": "$42,000 in the lookback period makes a monthly depositor and $88,000 a semiweekly one. $110,000 on one day is due on the next business day, and makes the employer a semiweekly depositor whatever the lookback period shows. $115,000 is due on the next day; the later $30,000 is not.",
+    "why": "the inputs and answers are copied from the regulation. The last case shows that the count starts again after a next-day deposit.",
+    "limits": "",
+    "file": "proofs/TaxKernel/OfficialExamples.lean"
    }
   ],
   "constants": [
@@ -9189,6 +9293,14 @@
     "why": "the $2,500 test looks at either of two quarters, so one good quarter protects the next.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Business.lean"
+   },
+   {
+    "name": "deposits_official",
+    "title": "Official example: who deposits payroll tax monthly, semiweekly or on the next day",
+    "says": "$42,000 in the lookback period makes a monthly depositor and $88,000 a semiweekly one. $110,000 on one day is due on the next business day, and makes the employer a semiweekly depositor whatever the lookback period shows. $115,000 is due on the next day; the later $30,000 is not.",
+    "why": "the inputs and answers are copied from the regulation. The last case shows that the count starts again after a next-day deposit.",
+    "limits": "",
+    "file": "proofs/TaxKernel/OfficialExamples.lean"
    }
   ],
   "constants": [
@@ -9354,6 +9466,14 @@
     "file": "proofs/TaxKernel/Federal/Business.lean"
    },
    {
+    "name": "partner_official",
+    "title": "Official example: $37 for a foreign partner's $100",
+    "says": "the rule gives $37 for the year, which is four times $9.25.",
+    "why": "the inputs and the result are copied from the regulation, which states the rate of 37 percent for a person.",
+    "limits": "",
+    "file": "proofs/TaxKernel/OfficialExamples.lean"
+   },
+   {
     "name": "Rated.correct",
     "title": "Table-rate taxes: the chosen line's rate times the amount, to the nearest cent",
     "says": "for category number n, the tax is the unique whole number of cents nearest to amount times the rate of line n, where that rate is the sum of its cited parts.",
@@ -9441,6 +9561,14 @@
     "why": "every line of the return passes through this rounding, and a rule that dropped cents would lose up to a dollar on every line.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Return.lean"
+   },
+   {
+    "name": "planExcise_official",
+    "title": "Official example: a pension contribution that is $85,918 short costs $8,592",
+    "says": "the rule gives $8,591.80, which is $8,592 in whole dollars.",
+    "why": "the inputs and the result are copied from the regulation, which prints whole dollars. The return is filled in with whole dollars too.",
+    "limits": "",
+    "file": "proofs/TaxKernel/OfficialExamples.lean"
    }
   ],
   "constants": [
@@ -9458,9 +9586,9 @@
    {
     "name": "lineSe_correct",
     "title": "Schedule SE in whole dollars: each line is the nearest dollar to what the law says of the line before",
-    "says": "net earnings are the nearest dollar to 92.35% of the profit, and zero exactly when 92.35% is less than $400 before rounding; the Social Security part is 12.4% of the smaller of net earnings and $184,500 less wages; the Medicare part is 2.9% of net earnings; the deduction is half of the tax. Each to the nearest dollar, halves up.",
+    "says": "for the profit on line 3, which adds all businesses and farms, net earnings are the nearest dollar to 92.35% of it, and zero exactly when 92.35% is less than $400 before rounding; the Social Security part is 12.4% of the smaller of net earnings and $184,500 less wages; the Medicare part is 2.9% of net earnings; the deduction is half of the tax. Each to the nearest dollar, halves up.",
     "why": "this is how a return is filed. It fixes all four results for every input.",
-    "limits": "the farm and nonfarm optional methods and church employee income are not here. At a profit of $433 the printed form, rounded line by line, would call $400 of net earnings taxable; the statute does not.",
+    "limits": "the wage base of $184,500 is that of 2026. The farm and nonfarm optional methods and church employee income are not here. The conditions of the rules say so. At a profit of $433 the printed form, rounded line by line, would call $400 of net earnings taxable; the statute does not.",
     "file": "proofs/TaxKernel/Federal/Return.lean"
    }
   ],
@@ -9500,9 +9628,9 @@
    {
     "name": "lineSe_correct",
     "title": "Schedule SE in whole dollars: each line is the nearest dollar to what the law says of the line before",
-    "says": "net earnings are the nearest dollar to 92.35% of the profit, and zero exactly when 92.35% is less than $400 before rounding; the Social Security part is 12.4% of the smaller of net earnings and $184,500 less wages; the Medicare part is 2.9% of net earnings; the deduction is half of the tax. Each to the nearest dollar, halves up.",
+    "says": "for the profit on line 3, which adds all businesses and farms, net earnings are the nearest dollar to 92.35% of it, and zero exactly when 92.35% is less than $400 before rounding; the Social Security part is 12.4% of the smaller of net earnings and $184,500 less wages; the Medicare part is 2.9% of net earnings; the deduction is half of the tax. Each to the nearest dollar, halves up.",
     "why": "this is how a return is filed. It fixes all four results for every input.",
-    "limits": "the farm and nonfarm optional methods and church employee income are not here. At a profit of $433 the printed form, rounded line by line, would call $400 of net earnings taxable; the statute does not.",
+    "limits": "the wage base of $184,500 is that of 2026. The farm and nonfarm optional methods and church employee income are not here. The conditions of the rules say so. At a profit of $433 the printed form, rounded line by line, would call $400 of net earnings taxable; the statute does not.",
     "file": "proofs/TaxKernel/Federal/Return.lean"
    }
   ],
@@ -9535,9 +9663,9 @@
    {
     "name": "lineSe_correct",
     "title": "Schedule SE in whole dollars: each line is the nearest dollar to what the law says of the line before",
-    "says": "net earnings are the nearest dollar to 92.35% of the profit, and zero exactly when 92.35% is less than $400 before rounding; the Social Security part is 12.4% of the smaller of net earnings and $184,500 less wages; the Medicare part is 2.9% of net earnings; the deduction is half of the tax. Each to the nearest dollar, halves up.",
+    "says": "for the profit on line 3, which adds all businesses and farms, net earnings are the nearest dollar to 92.35% of it, and zero exactly when 92.35% is less than $400 before rounding; the Social Security part is 12.4% of the smaller of net earnings and $184,500 less wages; the Medicare part is 2.9% of net earnings; the deduction is half of the tax. Each to the nearest dollar, halves up.",
     "why": "this is how a return is filed. It fixes all four results for every input.",
-    "limits": "the farm and nonfarm optional methods and church employee income are not here. At a profit of $433 the printed form, rounded line by line, would call $400 of net earnings taxable; the statute does not.",
+    "limits": "the wage base of $184,500 is that of 2026. The farm and nonfarm optional methods and church employee income are not here. The conditions of the rules say so. At a profit of $433 the printed form, rounded line by line, would call $400 of net earnings taxable; the statute does not.",
     "file": "proofs/TaxKernel/Federal/Return.lean"
    }
   ],
@@ -9563,9 +9691,9 @@
    {
     "name": "lineSe_correct",
     "title": "Schedule SE in whole dollars: each line is the nearest dollar to what the law says of the line before",
-    "says": "net earnings are the nearest dollar to 92.35% of the profit, and zero exactly when 92.35% is less than $400 before rounding; the Social Security part is 12.4% of the smaller of net earnings and $184,500 less wages; the Medicare part is 2.9% of net earnings; the deduction is half of the tax. Each to the nearest dollar, halves up.",
+    "says": "for the profit on line 3, which adds all businesses and farms, net earnings are the nearest dollar to 92.35% of it, and zero exactly when 92.35% is less than $400 before rounding; the Social Security part is 12.4% of the smaller of net earnings and $184,500 less wages; the Medicare part is 2.9% of net earnings; the deduction is half of the tax. Each to the nearest dollar, halves up.",
     "why": "this is how a return is filed. It fixes all four results for every input.",
-    "limits": "the farm and nonfarm optional methods and church employee income are not here. At a profit of $433 the printed form, rounded line by line, would call $400 of net earnings taxable; the statute does not.",
+    "limits": "the wage base of $184,500 is that of 2026. The farm and nonfarm optional methods and church employee income are not here. The conditions of the rules say so. At a profit of $433 the printed form, rounded line by line, would call $400 of net earnings taxable; the statute does not.",
     "file": "proofs/TaxKernel/Federal/Return.lean"
    }
   ],
@@ -9614,6 +9742,81 @@
    }
   ]
  },
+ "SepDeductionLimit": {
+  "theorems": [
+   {
+    "name": "lineSep_correct",
+    "title": "The SEP limit is 25% of what is left after the contribution, at most $72,000, to the nearest dollar",
+    "says": "for n cents of net profit less half of self-employment tax the limit is n/5 to the nearest dollar, or $72,000 if that is less. Every contribution in whole dollars that keeps to the words of the statute, that is c ≤ 25% of (n - c) and c ≤ $72,000, is within the limit. In the other direction, a contribution within the limit is at most 62.5 cents above 25% of (n - c), which is the rounding.",
+    "why": "the statute defines the limit through itself. The theorem shows that the 20% of the IRS worksheet is that limit and not another one.",
+    "limits": "one plan, for the owner only, at the full rate of 25%. The $360,000 of compensation that may be counted is in the rule and never decides, because 25% of it is $90,000.",
+    "file": "proofs/TaxKernel/Federal/Return.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "sepOwnerRate",
+    "shown": "20%",
+    "cite": "Pub. 560 (2026), ch. 5; IRC 404(a)(8)(D), 401(c)(2)(A)(v)",
+    "source": "federal/pubs/p560-2026-draft.raw.txt",
+    "quote": "can’t be more than 20% of your net earnings (figured without deducting contributions for yourself) from the business that has the plan."
+   },
+   {
+    "name": "wholeDollar",
+    "shown": "$1",
+    "cite": "IRC 6102(a)(2)",
+    "source": "federal/usc/sections/s6102.txt",
+    "quote": "in which case the amount (determined without regard to the fractional part of a dollar) shall be increased by $1."
+   },
+   {
+    "name": "sepPayLimit",
+    "shown": "$360,000",
+    "cite": "Notice 2025-67; IRC 404(l), 408(k)(3)(C)",
+    "source": "federal/pubs/n-25-67.txt",
+    "quote": "sections 401(a)(17), 404(l), 408(k)(3)(C), and 408(k)(6)(D)(ii) is increased from $350,000 to $360,000."
+   },
+   {
+    "name": "sepRate",
+    "shown": "25 percent",
+    "cite": "IRC 404(h)(1)(C)",
+    "source": "federal/usc/sections/s404.txt",
+    "quote": "The amount deductible in a taxable year for a simplified employee pension shall not exceed 25 percent of the compensation paid to the employees"
+   },
+   {
+    "name": "sepDollarLimit",
+    "shown": "$72,000",
+    "cite": "Notice 2025-67; IRC 415(c)(1)(A)",
+    "source": "federal/pubs/n-25-67.txt",
+    "quote": "The limitation for defined contribution plans under section 415(c)(1)(A) is increased in 2026 from $70,000 to $72,000."
+   }
+  ]
+ },
+ "Form7206Deduction": {
+  "theorems": [
+   {
+    "name": "lineHealth_correct",
+    "title": "The health insurance deduction is the largest amount that neither the premiums nor the earned income is below",
+    "says": "if the SEP deduction is at most the net profit less half of self-employment tax, the deduction is at most the premiums and at most what is left after the SEP, and no larger amount has both properties. If the SEP deduction were more than that, nothing would be deducted.",
+    "why": "a deduction above earned income is the usual mistake in a year with a small profit.",
+    "limits": "premiums for long-term care and policies with a premium tax credit follow other limits. The conditions of the rule name them.",
+    "file": "proofs/TaxKernel/Federal/Return.lean"
+   }
+  ],
+  "constants": []
+ },
+ "Form8995BusinessIncome": {
+  "theorems": [
+   {
+    "name": "lineQbiIncome_correct",
+    "title": "Qualified business income falls by each of the three deductions of the owner, dollar for dollar",
+    "says": "business income plus the three deductions is the net profit, as long as the profit covers them; otherwise business income is zero.",
+    "why": "leaving one of them out makes the business income deduction too large by a fifth of it.",
+    "limits": "one business, so nothing has to be divided.",
+    "file": "proofs/TaxKernel/Federal/Return.lean"
+   }
+  ],
+  "constants": []
+ },
  "Form8995TwentyPercent": {
   "theorems": [
    {
@@ -9621,7 +9824,7 @@
     "title": "The lines of Form 8995: 20% to the nearest dollar, $400 at least from $1,000 of business income, and only up to the income limit",
     "says": "lines 5 and 14 are the nearest dollar to a fifth; line 16 is $400 exactly when business income is at least $1,000 and zero otherwise; the form may be used exactly when taxable income does not exceed the limit of the filing status.",
     "why": "one dollar over the limit starts another computation, with wages and property. The answer must change there and nowhere else.",
-    "limits": "",
+    "limits": "the theorem fixes the test of the amounts. Two other facts decide as well and are conditions of the rules: a patron of an agricultural or horticultural cooperative may not use Form 8995 at any income, and the $400 need a business in which the person materially participates.",
     "file": "proofs/TaxKernel/Federal/Return.lean"
    }
   ],
@@ -9649,7 +9852,7 @@
     "title": "The lines of Form 8995: 20% to the nearest dollar, $400 at least from $1,000 of business income, and only up to the income limit",
     "says": "lines 5 and 14 are the nearest dollar to a fifth; line 16 is $400 exactly when business income is at least $1,000 and zero otherwise; the form may be used exactly when taxable income does not exceed the limit of the filing status.",
     "why": "one dollar over the limit starts another computation, with wages and property. The answer must change there and nowhere else.",
-    "limits": "",
+    "limits": "the theorem fixes the test of the amounts. Two other facts decide as well and are conditions of the rules: a patron of an agricultural or horticultural cooperative may not use Form 8995 at any income, and the $400 need a business in which the person materially participates.",
     "file": "proofs/TaxKernel/Federal/Return.lean"
    }
   ],
@@ -9677,7 +9880,7 @@
     "title": "The lines of Form 8995: 20% to the nearest dollar, $400 at least from $1,000 of business income, and only up to the income limit",
     "says": "lines 5 and 14 are the nearest dollar to a fifth; line 16 is $400 exactly when business income is at least $1,000 and zero otherwise; the form may be used exactly when taxable income does not exceed the limit of the filing status.",
     "why": "one dollar over the limit starts another computation, with wages and property. The answer must change there and nowhere else.",
-    "limits": "",
+    "limits": "the theorem fixes the test of the amounts. Two other facts decide as well and are conditions of the rules: a patron of an agricultural or horticultural cooperative may not use Form 8995 at any income, and the $400 need a business in which the person materially participates.",
     "file": "proofs/TaxKernel/Federal/Return.lean"
    }
   ],
@@ -9709,10 +9912,10 @@
   "theorems": [
    {
     "name": "lineEic_correct",
-    "title": "An earned income credit is ruled out exactly from $19,540 of income on",
-    "says": "the answer is 1 below $19,540 and 0 from there on.",
-    "why": "a calculator that does not compute this credit must notice when it could be due. Below the limit it refuses.",
-    "limits": "",
+    "title": "For 2026 and without children, an earned income credit is ruled out exactly when adjusted gross income or earned income reaches $19,540",
+    "says": "the answer is 1 when both amounts are below $19,540 and 0 as soon as one of them is not.",
+    "why": "a calculator that does not compute this credit must notice when it could be due. Below the limit it refuses. Health insurance and a SEP lower adjusted gross income but not earned income, so looking at adjusted gross income alone would refuse people who cannot get the credit.",
+    "limits": "the amount of 2026, for a person without a qualifying child who does not file a joint return. The conditions of the rule say so.",
     "file": "proofs/TaxKernel/Federal/Return.lean"
    }
   ],
@@ -9733,7 +9936,7 @@
     "title": "Income tax on Form 1040, line 16: below $100,000 the tax on the middle of the table row, from there on the exact tax, to the nearest dollar",
     "says": "a taxable income below $100,000 lies in its row, and the tax is the rate schedule applied to the middle of that row, to the nearest dollar with halves up; from $100,000 on it is the schedule applied to the income itself. The example printed in the table comes out: $2,543 for a couple with $25,300, and $2,791 for a single person.",
     "why": "a filer without itemized deductions must use the table, so an exact computation gives a wrong line 16, by up to $6 at 24%.",
-    "limits": "that the official table is computed this way is confirmed by comparing all of its cells (bench/return), not by the statute, which leaves the form of the table to the Secretary.",
+    "limits": "that the official table is computed this way is confirmed by comparing the first and the last whole dollar of every row and status (bench/return), not by the statute, which leaves the form of the table to the Secretary.",
     "file": "proofs/TaxKernel/Federal/Return.lean"
    }
   ],
@@ -9748,9 +9951,9 @@
    {
     "name": "taxTableBelow",
     "shown": "$100,000",
-    "cite": "Instructions for Form 1040 (2026), line 16; IRC 3(a)(2)",
-    "source": "federal/pubs/i1040gi-2026-draft.txt",
-    "quote": "If the amount on line 5 is less than $100,000, use the Tax Table"
+    "cite": "Tax Computation Worksheet (Pub. 1040, 2026), line 16; IRC 3(a)(2)",
+    "source": "federal/pubs/i1040tt-2026.raw.txt",
+    "quote": "At least $100,000 but not over $105,700"
    },
    {
     "name": "taxTableWideRowsFrom",
@@ -10462,6 +10665,14 @@
     "why": "the last case is the trap in the first profitable year of a start-up. For individuals the law is the opposite; see `owner_zero_prior`.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Penalties.lean"
+   },
+   {
+    "name": "installments_official",
+    "title": "Official example: a corporation's four installments, small and large",
+    "says": "a corporation whose income was always under $1,000,000 owes $17,500 on each of the four dates. A corporation with $1,000,000 or more in one of the last three years owes $163,200, $413,100, $288,150 and $288,150.",
+    "why": "the inputs and results are copied from the regulation. In the large case the first installment may use last year's lower tax, and the second makes up for it.",
+    "limits": "the regulation says of the first corporation only that it is not large, and prints no income; the theorem covers every income under the limit. For the second it prints monthly incomes that add up to $1,920,000 for 2008. The regulation's own second method, for seasonal income, is not covered by the rule.",
+    "file": "proofs/TaxKernel/OfficialExamples.lean"
    }
   ],
   "constants": [
@@ -11068,6 +11279,14 @@
     "why": "the corporate floor alone would protect a personal holding company with a $7,500 understatement on $30,000 of tax.",
     "limits": "the caller supplies the adjusted understatement.",
     "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
+    "name": "substantial_official",
+    "title": "Official example: understatements of $8,163 and $5,775 are substantial",
+    "says": "the rule answers yes for both individuals.",
+    "why": "the inputs and answers are copied from the regulation. In both cases the $5,000 floor decides and not the 10 percent.",
+    "limits": "the regulation prints no example with the answer no, so the examples alone would accept a rule that always says yes. The theorems above fix the limit from both sides.",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
    }
   ],
   "constants": [
@@ -11248,6 +11467,14 @@
     "why": "the family theorems hold for any rate, so they would still pass with a wrong one. These amounts were worked out from the statute's words and not from the constants, so a wrong rate, or two table lines in the wrong order, fails here.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
+    "name": "planExcise_official",
+    "title": "Official example: a pension contribution that is $85,918 short costs $8,592",
+    "says": "the rule gives $8,591.80, which is $8,592 in whole dollars.",
+    "why": "the inputs and the result are copied from the regulation, which prints whole dollars. The return is filled in with whole dollars too.",
+    "limits": "",
+    "file": "proofs/TaxKernel/OfficialExamples.lean"
    },
    {
     "name": "Rated.correct",
@@ -12424,6 +12651,14 @@
     "why": "the second part stops a company from paying its owner only after December 31. Owner pay spread evenly over the year adds nothing, as the second example shows.",
     "limits": "the base year is taken as twelve months.",
     "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
+    "name": "baseIncome_official",
+    "title": "Official example: income deferred by a fiscal year, $40,000, $137,500 and $150,000",
+    "says": "income of $140,000 with $60,000 of owner pay, $10,000 of it in the three deferral months, gives $40,000. Income of $120,000 with $90,000 of owner pay, $55,000 of it in eleven deferral months, gives $137,500. Income of $300,000 with six months and no owner pay gives $150,000.",
+    "why": "these are the examples of the regulation that the theorem on this rule above does not use. The second has a bonus paid after the deferral months, which makes the deferred income larger than the income itself.",
+    "limits": "the deposit printed in the last example ($13,500) uses the rates of 1987. Another example has a base year of two months; the rule is for twelve months and does not cover it.",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
    }
   ],
   "constants": []
@@ -12720,6 +12955,14 @@
     "title": "What each percentage in this file comes to on $1,000",
     "says": "on $1,000 the six accuracy and fraud penalties are $200, $400, $400, $400, $500 and $750. The eight retirement plan taxes are $100, $100, $100, $50, $100, $1,000, $200 and $500. The nine taxes on charities are $300, $100, $100, $200, $250, $50, $100, $200 and $1,250. The seven single-rate taxes, in the order listed above, are $200, $13.90, $200, $250, $40, $100 and $20.",
     "why": "the family theorems hold for any rate, so they would still pass with a wrong one. These amounts were worked out from the statute's words and not from the constants, so a wrong rate, or two table lines in the wrong order, fails here.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
+    "name": "procurement_official",
+    "title": "Official example: 2% of a $50 million federal purchase, and of the taxed part of two payments of $5 million",
+    "says": "the rule gives $1,000,000 on $50,000,000. Of each payment of $5,000,000 the part 3/10 is taxed, which is $1,500,000, and gives $30,000; the $3,000,000 of both payments give $60,000.",
+    "why": "the inputs and results are copied from the regulation. The second example shows what the input means: the part of the payment that is not exempt, and not the whole payment.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Special.lean"
    },
@@ -13063,10 +13306,10 @@
    },
    {
     "name": "contribCredit_correct",
-    "title": "Credit for plan contributions: the yearly share, cut by 2% for each employee above 50, and exact",
-    "says": "for one employee the credit is the nearest cent to the contribution (at most $1,000) x the share of the year (100, 100, 75, 50, 25%, then nothing) x (100% less 2% for each employee above 50). The product of the two percentages is a whole number per 100,000, so no second rounding is hidden in it. At 100 employees and from the sixth year the credit is zero.",
-    "why": "the year the plan starts and the year after both count at 100%, which is easy to read as one year only.",
-    "limits": "employees paid above an indexed limit do not count, and defined benefit plans have no such credit.",
+    "title": "The $1,000 ceiling limits the credit after applying the plan-year percentage",
+    "says": "for an employee within the wage limit, take 100%, 100%, 75%, 50% or 25% of contributions by year, cap at $1,000 and reduce that credit by 2% per employee above 50. Round once. At 100 employees or from year six on the result is zero.",
+    "why": "$2,000 in year three gives a capped $1,000 at 50 employees and $980 at 51. Limiting the contribution itself would give only $750 at 50.",
+    "limits": "a single employee’s share, before adding across employees. The third-year shortcut in the instructions allows $1,334 of contributions, which at 75% exceeds the statutory ceiling by 50 cents.",
     "file": "proofs/TaxKernel/Federal/Special.lean"
    }
   ],
@@ -13107,11 +13350,18 @@
     "quote": "1st | 100% | 2nd | 75% | 3rd | 50% | 4th | 25% |"
    },
    {
-    "name": "planStartupSmallEmployees",
-    "shown": "50 employees",
-    "cite": "IRC 45E(e)(4)",
+    "name": "planContributionMostPerEmployee",
+    "shown": "$1,000",
+    "cite": "IRC 45E(f)(2)(A)",
     "source": "federal/usc/sections/s45E.txt",
-    "quote": "if section 408(p)(2)(C)(i) was applied by substituting “50 employees” for “100 employees”"
+    "quote": "with respect to any employee of the employer shall not exceed $1,000."
+   },
+   {
+    "name": "planContributionReductionAbove",
+    "shown": "50 employees",
+    "cite": "IRC 45E(f)(2)(B)(ii)",
+    "source": "federal/usc/sections/s45E.txt",
+    "quote": "for each employee of the employer for the preceding taxable year in excess of 50 employees."
    },
    {
     "name": "planContributionCutPerEmployee",
@@ -13119,13 +13369,6 @@
     "cite": "IRC 45E(f)(2)(B)(ii)",
     "source": "federal/usc/sections/s45E.txt",
     "quote": "a percentage equal to 2 percentage points for each employee of the employer for the preceding taxable year in excess of 50 employees."
-   },
-   {
-    "name": "planContributionMostPerEmployee",
-    "shown": "$1,000",
-    "cite": "IRC 45E(f)(2)(A)",
-    "source": "federal/usc/sections/s45E.txt",
-    "quote": "with respect to any employee of the employer shall not exceed $1,000."
    }
   ]
  },
@@ -13391,7 +13634,7 @@
     "title": "Fuel rates built from the Code equal the rates printed on Form 720",
     "says": "for every fuel with its own line on the form, the sum of the statutory parts used by the rules is exactly the printed rate; on inland waterways the two printed lines are the two parts.",
     "why": "the 0.1 cent sits in another paragraph than the main rate, and is easily lost or added twice. Here two official sources, read separately, agree line by line.",
-    "limits": "buses (IRC 4041(a)(1)(C)(iii)) have no printed line, so that rate rests on the statute alone.",
+    "limits": "buses (IRC 4041(a)(1)(C)(iii)) and alcohol fuel made from natural gas (IRC 4041(m)) have no separate printed rate lines. The bus rate rests on the statute. Methanol and ethanol are compared with the instructions for line 79, Other fuels.",
     "file": "proofs/TaxKernel/Federal/Excise.lean"
    },
    {
@@ -13456,13 +13699,13 @@
     "title": "Fuel rates built from the Code equal the rates printed on Form 720",
     "says": "for every fuel with its own line on the form, the sum of the statutory parts used by the rules is exactly the printed rate; on inland waterways the two printed lines are the two parts.",
     "why": "the 0.1 cent sits in another paragraph than the main rate, and is easily lost or added twice. Here two official sources, read separately, agree line by line.",
-    "limits": "buses (IRC 4041(a)(1)(C)(iii)) have no printed line, so that rate rests on the statute alone.",
+    "limits": "buses (IRC 4041(a)(1)(C)(iii)) and alcohol fuel made from natural gas (IRC 4041(m)) have no separate printed rate lines. The bus rate rests on the statute. Methanol and ethanol are compared with the instructions for line 79, Other fuels.",
     "file": "proofs/TaxKernel/Federal/Excise.lean"
    },
    {
     "name": "fuel_all",
     "title": "Aviation, alternative fuels and the tank charge",
-    "says": "the sixth aviation option charges the full kerosene rate. Alternative fuels have seven basic rates including two natural gas alcohol rates. Some exempt uses still pay the tank charge.",
+    "says": "the sixth aviation option charges the full kerosene rate. Alternative fuels have seven basic rates including two natural gas alcohol rates. Farm use still pays the tank charge on the four covered liquids. The bus exemption alone covers only CNG.",
     "why": "adding a blanket tank charge would overtax LPG, CNG and LNG.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Excise.lean"
@@ -13600,13 +13843,13 @@
     "title": "Fuel rates built from the Code equal the rates printed on Form 720",
     "says": "for every fuel with its own line on the form, the sum of the statutory parts used by the rules is exactly the printed rate; on inland waterways the two printed lines are the two parts.",
     "why": "the 0.1 cent sits in another paragraph than the main rate, and is easily lost or added twice. Here two official sources, read separately, agree line by line.",
-    "limits": "buses (IRC 4041(a)(1)(C)(iii)) have no printed line, so that rate rests on the statute alone.",
+    "limits": "buses (IRC 4041(a)(1)(C)(iii)) and alcohol fuel made from natural gas (IRC 4041(m)) have no separate printed rate lines. The bus rate rests on the statute. Methanol and ethanol are compared with the instructions for line 79, Other fuels.",
     "file": "proofs/TaxKernel/Federal/Excise.lean"
    },
    {
     "name": "fuel_all",
     "title": "Aviation, alternative fuels and the tank charge",
-    "says": "the sixth aviation option charges the full kerosene rate. Alternative fuels have seven basic rates including two natural gas alcohol rates. Some exempt uses still pay the tank charge.",
+    "says": "the sixth aviation option charges the full kerosene rate. Alternative fuels have seven basic rates including two natural gas alcohol rates. Farm use still pays the tank charge on the four covered liquids. The bus exemption alone covers only CNG.",
     "why": "adding a blanket tank charge would overtax LPG, CNG and LNG.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Excise.lean"
@@ -13629,6 +13872,13 @@
    }
   ],
   "constants": [
+   {
+    "name": "fuelLustRate",
+    "shown": "0.1 cent",
+    "cite": "IRC 4081(a)(2)(B)",
+    "source": "federal/usc/sections/s4081.txt",
+    "quote": "The rates of tax specified in subparagraph (A) shall each be increased by 0.1 cent per gallon."
+   },
    {
     "name": "fuelLpgRate",
     "shown": "18.3 cents",
@@ -13656,13 +13906,6 @@
     "cite": "IRC 4081(a)(2)(A)(i)",
     "source": "federal/usc/sections/s4081.txt",
     "quote": "in the case of gasoline other than aviation gasoline, 18.3 cents per gallon"
-   },
-   {
-    "name": "fuelLustRate",
-    "shown": "0.1 cent",
-    "cite": "IRC 4081(a)(2)(B)",
-    "source": "federal/usc/sections/s4081.txt",
-    "quote": "The rates of tax specified in subparagraph (A) shall each be increased by 0.1 cent per gallon."
    },
    {
     "name": "fuelCoalOrBiomassLiquidRate",
@@ -13694,7 +13937,7 @@
     "title": "Fuel rates built from the Code equal the rates printed on Form 720",
     "says": "for every fuel with its own line on the form, the sum of the statutory parts used by the rules is exactly the printed rate; on inland waterways the two printed lines are the two parts.",
     "why": "the 0.1 cent sits in another paragraph than the main rate, and is easily lost or added twice. Here two official sources, read separately, agree line by line.",
-    "limits": "buses (IRC 4041(a)(1)(C)(iii)) have no printed line, so that rate rests on the statute alone.",
+    "limits": "buses (IRC 4041(a)(1)(C)(iii)) and alcohol fuel made from natural gas (IRC 4041(m)) have no separate printed rate lines. The bus rate rests on the statute. Methanol and ethanol are compared with the instructions for line 79, Other fuels.",
     "file": "proofs/TaxKernel/Federal/Excise.lean"
    },
    {
@@ -13908,10 +14151,10 @@
   "theorems": [
    {
     "name": "truckSale_correct",
-    "title": "Heavy truck tax: 12% of the price to the nearest cent, less the tire tax, never below zero",
-    "says": "with t the nearest cent to 12% of the price, the tax is t minus the tire tax, or zero if the tire tax is larger; a dollar of tire tax never saves more than a dollar.",
-    "why": "the credit is taken off the tax, not off the price. Deducting it from the price would lose 88% of it.",
-    "limits": "",
+    "title": "Heavy truck tax: 12% of the price, or of the price plus 4%, less the tire tax, never below zero",
+    "says": "let t be the nearest cent to 12% of the price, and m the nearest cent to 12.48%, which is 12% of the price plus 4%. Without the markup the tax is t minus the tire tax, with the markup m minus the tire tax, or zero if the tire tax is larger. In both cases a dollar of tire tax never saves more than a dollar. A price of $100,000 with the markup and no tire tax costs $12,480.",
+    "why": "the credit is taken off the tax, not off the price. Deducting it from the price would lose 88% of it. The markup applies to some sales by a maker or importer and is easy to forget; without it the example would come out at $12,000.",
+    "limits": "whether the markup applies is an input.",
     "file": "proofs/TaxKernel/Federal/Excise.lean"
    },
    {
@@ -14342,6 +14585,14 @@
     "file": "proofs/TaxKernel/Federal/Excise.lean"
    },
    {
+    "name": "phone_official",
+    "title": "Official example: a $9 prepaid telephone card bears 27 cents of tax",
+    "says": "the rule gives $0.27 on $9.00, and price and tax together are $9.27.",
+    "why": "the inputs and the result are copied from the regulation. The card is taxed when it is sold, on its face value.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Federal/Excise.lean"
+   },
+   {
     "name": "Flat.correct",
     "title": "Every flat-rate tax is its rate times the amount, to the nearest cent",
     "says": "for every amount, the result is the unique whole number of cents nearest to amount times rate, halves up.",
@@ -14527,18 +14778,25 @@
   ],
   "constants": [
    {
-    "name": "gallonsPerOilBarrel",
-    "shown": "42",
-    "cite": "IRC 4612(a)(8)",
-    "source": "federal/usc/sections/s4612.txt",
-    "quote": "The term “barrel” means 42 United States gallons."
-   },
-   {
     "name": "petroleumSuperfundRate",
     "shown": "$0.18",
     "cite": "Instructions for Form 6627 (Rev. January 2026), Part I; IRC 4611(c)",
     "source": "federal/pubs/i6627.raw.txt",
     "quote": "For 2026, the petroleum Superfund tax rate is $0.18 per barrel."
+   },
+   {
+    "name": "petroleumSuperfundRate2027",
+    "shown": "$0.18",
+    "cite": "Rev. Proc. 2026-35, sec. 3.49, IRC 4611(c)",
+    "source": "federal/pubs/rp-26-35.txt",
+    "quote": "Hazardous Substance Superfund financing rate of $0.18 per barrel under § 4611(c)(2)(A) and the applicable Oil Spill Liability Trust Fund financing rate of $0.00 per barrel"
+   },
+   {
+    "name": "gallonsPerOilBarrel",
+    "shown": "42",
+    "cite": "IRC 4612(a)(8)",
+    "source": "federal/usc/sections/s4612.txt",
+    "quote": "The term “barrel” means 42 United States gallons."
    }
   ]
  },
@@ -14546,10 +14804,10 @@
   "theorems": [
    {
     "name": "chemicalTax_all",
-    "title": "Qualifying chemical uses are excluded before the per-ton calculation",
-    "says": "every taxable line uses the printed rate in millionths of a dollar per ton. Every exempt line returns zero.",
-    "why": "a chemical can be taxable in one process and exempt in another.",
-    "limits": "exemption eligibility, certifications and any later diversion must be checked separately.",
+    "title": "Chemical exemptions depend on both the substance and its use",
+    "says": "only the listed chemicals get relief for the selected use. Otherwise apply that chemical’s per-ton rate and round once.",
+    "why": "cadmium has no fuel exemption and chromite is distinct from recycled chromium.",
+    "limits": "the user checks the facts of the use, proof of export, registration, corrective actions and any later diversion.",
     "file": "proofs/TaxKernel/Federal/Excise.lean"
    },
    {
@@ -15184,6 +15442,14 @@
     "says": "the presumptive markup produces a combined 12.48% before the tire credit. The annual production test excludes ammunition. A qualifying military purchase exempts both. Only physical funding incurs remittance tax.",
     "why": "a small gun maker can still owe tax on cartridges.",
     "limits": "",
+    "file": "proofs/TaxKernel/Federal/Excise.lean"
+   },
+   {
+    "name": "guns_official",
+    "title": "Official example: 75 pistols, 300 shotguns and a lot of cartridges",
+    "says": "the rule gives $3,750, $6,930 and $2,805.",
+    "why": "one published amount for each of the three kinds of article, with its rate.",
+    "limits": "Example 1 of the same regulation is not reproduced. There one imported rifle worth $20,000 bears $2,200. The example is from 1995; since then IRC 4182(c) frees makers and importers of fewer than 50 firearms a year, and the rule gives nothing for a single rifle. With 50 or more it gives the $2,200.",
     "file": "proofs/TaxKernel/Federal/Excise.lean"
    }
   ],
@@ -16194,6 +16460,14 @@
     "says": "tax paid elsewhere plus Florida use tax equals the larger of the two taxes. With nothing paid elsewhere, use tax equals sales tax.",
     "why": "crediting the rate instead of the amount, or refunding the excess of a higher-taxed state, are the two usual errors. Buying from an out-of-state seller never costs less tax than buying at home.",
     "limits": "the credit is set against state tax and surtax together, because both are \"imposed by this chapter\". No official example confirms this for the surtax part.",
+    "file": "proofs/TaxKernel/Florida/SalesMore.lean"
+   },
+   {
+    "name": "useTax_official",
+    "title": "Official example: a $7,500 vehicle bought in Alabama and brought to Florida owes $250",
+    "says": "with a price of $7,500, a county surtax of one half percent and $225 paid to Alabama, the tax before the credit is $475 and the use tax is $250.",
+    "why": "the inputs and both results are copied from the rule. The example shows two things at once: the surtax stops at $5,000, and Alabama's local tax counts toward the credit although it is larger than the Florida surtax.",
+    "limits": "the vehicle came to Florida within 6 months. After 6 months the rule presumes that it was not bought for use here.",
     "file": "proofs/TaxKernel/Florida/SalesMore.lean"
    }
   ],
@@ -19159,6 +19433,14 @@
     "why": "a single combined percentage is what most invoicing software stores. The law forbids it here.",
     "limits": "",
     "file": "proofs/TaxKernel/Florida/Utilities.lean"
+   },
+   {
+    "name": "localCommunications_official",
+    "title": "Official example: $1,113.09 of local communications tax at 1.10% and at 2.10%",
+    "says": "the rule gives $1,113.09 on sales of $101,190.00 at 1.10%, and the same $1,113.09 on sales of $53,004.29 at 2.10%.",
+    "why": "the state computes the sales from the tax. Running the rule on these sales must lead back to the tax, to the cent.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Utilities.lean"
    }
   ],
   "constants": []
@@ -19176,9 +19458,9 @@
    {
     "name": "freelancer_correct",
     "title": "If the engine answers, every line is what the 2026 forms say",
-    "says": "take any accepted input whose amounts are r, c and p cents. Round them to whole dollars and work through `returnByForms`, which is written from the forms in plain arithmetic and uses none of the kernel's rules or rounding functions. Each of the 19 lines of the engine's answer is that number of dollars: profit, the lines of Schedule SE, both limits of the business income deduction, taxable income, tax, total, overpayment and balance due.",
-    "why": "this fixes the answer. A theorem about bounds or single lines would leave room for a line taken from the wrong place; here nothing is left open.",
-    "limits": "\"what the forms say\" is our transcription in `returnByForms`. It was compared with the calculator of an author who saw only the forms, and with every cell of the official Tax Table. The answer supposes that all scope questions were answered truthfully.",
+    "says": "take the five amounts of any accepted input: receipts, expenses, estimated tax, health insurance premiums and SEP contribution. Round them to whole dollars and work through `returnByForms`, which is written from the forms in plain arithmetic and uses none of the kernel's rules or rounding functions. Each of the 30 lines of the engine's answer is that number of dollars: receipts, expenses, profit, the lines of Schedule SE, the SEP limit, the SEP and health insurance deductions, adjusted gross income, business income, the standard deduction, both limits of the business income deduction, taxable income, income tax, the other taxes, total, overpayment and balance due.",
+    "why": "this fixes the answer. A theorem about bounds or single lines would leave room for a line taken from the wrong place; here every line is fixed.",
+    "limits": "\"what the forms say\" is our transcription in `returnByForms`. Without the two deductions it was compared with the calculator of an author who saw only the forms, and the tax with the official Tax Table at the first and the last whole dollar of every row. For the two deductions there is no such second author yet; two tax models were compared instead (bench/return). The answer supposes that all scope questions were answered truthfully.",
     "file": "proofs/TaxKernel/Business/Freelancer.lean"
    },
    {
@@ -19310,6 +19592,14 @@
     "says": "with gallons counted in hundredths, the tax is the nearest cent to gallons × $0.42025, $0.389, $0.43025 or $0.399. For 1,000 gallons that is $420.25, $389.00, $430.25 and $399.00.",
     "why": "rates with five decimals are the reason for holding unit rates in millionths of a dollar. Rounding the gasoline rate to 42 cents would lose $2.50 on every 10,000 gallons.",
     "limits": "",
+    "file": "proofs/TaxKernel/Florida/Utilities.lean"
+   },
+   {
+    "name": "fuel_official",
+    "title": "Official example: fuel tax on 50,000 gallons in 2026 and 2027",
+    "says": "for 50,000 gallons our tax is the printed amount plus exactly the parts that the printed rate leaves out. For gasoline in Miami-Dade those are the ninth cent and the additional local option tax, 1 + 3 cents a gallon. For diesel they are the ninth cent, the local option tax and the enhanced transportation tax: 16.9 cents in 2026 and 17.3 cents in 2027.",
+    "why": "the state prints the product of gallons and rate for a large delivery, so this checks the unit (hundredths of a gallon, millionths of a dollar) against an outside amount.",
+    "limits": "the example is about the state's part and says so (\"Total does not include local option taxes above the statewide minimum\"). The other parts are added here from the columns of Exhibits A and B.",
     "file": "proofs/TaxKernel/Florida/Utilities.lean"
    },
    {
@@ -19620,14 +19910,6 @@
     "why": "software may or may not split at July 1, 2026, since both halves have the same rate. Either is within a cent, so a one-cent difference from a Department bill is not an error.",
     "limits": "",
     "file": "proofs/TaxKernel/Florida/Filing.lean"
-   },
-   {
-    "name": "estimate_charges",
-    "title": "Short estimates cost 24% a year under the statute; the Department's form charges less",
-    "says": "penalty and interest are each the nearest cent to 12% × underpayment × days / 365. On $10,000 short for 335 days each is $1,101.37, while interest at the floating 2026 rate is $1,009.59: $91.78 less. With the form's rate the interest is the nearest cent to 12% (days in 2025) or 11% (days from January 2026 to June 2027) × underpayment × days / 365.",
-    "why": "a finding. Statute and form disagree about the interest rate, and s. 220.807 also points to a floating rate \"applicable to this chapter\" of at most 12%. The kernel asks which one to use and shows the price of the question.",
-    "limits": "neither source says whether to divide by 365 or 366 days; 2025 to 2027 have 365. The form does not say whether to use the nine-decimal daily factor of `FloridaInterest`, which can differ by a cent on large amounts.",
-    "file": "proofs/TaxKernel/Florida/Filing.lean"
    }
   ],
   "constants": [
@@ -19808,10 +20090,10 @@
   "theorems": [
    {
     "name": "estimate_charges",
-    "title": "Short estimates cost 24% a year under the statute; the Department's form charges less",
-    "says": "penalty and interest are each the nearest cent to 12% × underpayment × days / 365. On $10,000 short for 335 days each is $1,101.37, while interest at the floating 2026 rate is $1,009.59: $91.78 less. With the form's rate the interest is the nearest cent to 12% (days in 2025) or 11% (days from January 2026 to June 2027) × underpayment × days / 365.",
-    "why": "a finding. Statute and form disagree about the interest rate, and s. 220.807 also points to a floating rate \"applicable to this chapter\" of at most 12%. The kernel asks which one to use and shows the price of the question.",
-    "limits": "neither source says whether to divide by 365 or 366 days; 2025 to 2027 have 365. The form does not say whether to use the nine-decimal daily factor of `FloridaInterest`, which can differ by a cent on large amounts.",
+    "title": "Underpaid estimates draw a fixed penalty and floating interest",
+    "says": "the penalty is 12% a year. Interest uses 0.000328767 a day in 2025 and 0.000301370 from January 2026 through June 2027. Round each charge to cents.",
+    "why": "on $10,000 for 100 days in 2026 the penalty is $328.77 and interest $301.37. The two charges differ even though s. 220.34(2)(a) names 12% for both.",
+    "limits": "one rate period per calculation. All listed years have 365 days.",
     "file": "proofs/TaxKernel/Florida/Filing.lean"
    }
   ],
@@ -19836,21 +20118,14 @@
   "theorems": [
    {
     "name": "estimate_charges",
-    "title": "Short estimates cost 24% a year under the statute; the Department's form charges less",
-    "says": "penalty and interest are each the nearest cent to 12% × underpayment × days / 365. On $10,000 short for 335 days each is $1,101.37, while interest at the floating 2026 rate is $1,009.59: $91.78 less. With the form's rate the interest is the nearest cent to 12% (days in 2025) or 11% (days from January 2026 to June 2027) × underpayment × days / 365.",
-    "why": "a finding. Statute and form disagree about the interest rate, and s. 220.807 also points to a floating rate \"applicable to this chapter\" of at most 12%. The kernel asks which one to use and shows the price of the question.",
-    "limits": "neither source says whether to divide by 365 or 366 days; 2025 to 2027 have 365. The form does not say whether to use the nine-decimal daily factor of `FloridaInterest`, which can differ by a cent on large amounts.",
+    "title": "Underpaid estimates draw a fixed penalty and floating interest",
+    "says": "the penalty is 12% a year. Interest uses 0.000328767 a day in 2025 and 0.000301370 from January 2026 through June 2027. Round each charge to cents.",
+    "why": "on $10,000 for 100 days in 2026 the penalty is $328.77 and interest $301.37. The two charges differ even though s. 220.34(2)(a) names 12% for both.",
+    "limits": "one rate period per calculation. All listed years have 365 days.",
     "file": "proofs/TaxKernel/Florida/Filing.lean"
    }
   ],
   "constants": [
-   {
-    "name": "flEstimatedTaxInterestRate",
-    "shown": "12 percent",
-    "cite": "s. 220.34(2)(a), Fla. Stat. (2026)",
-    "source": "florida/statutes/txt/ch220.txt",
-    "quote": "the taxpayer shall be liable for interest at the rate of 12 percent per year"
-   },
    {
     "name": "flInterestRate2025",
     "shown": "12%",
@@ -21318,7 +21593,7 @@
    {
     "name": "citrus_correct",
     "title": "Citrus: whole boxes cost whole cents, by box or by weight, and no rate passes the statutory maximum",
-    "says": "n boxes of processed oranges cost 12n cents, fresh ones 5n, any other fruit 7n; the same fruit by weight (90, 85, 95 or 90 pounds a box) costs the same. Each set rate is at or below its maximum.",
+    "says": "n boxes of processed oranges cost 12n cents, fresh ones 5n, and grapefruit, tangerines and hybrids 7n, fresh or processed; the same fruit by weight (90, 85, 95 or 90 pounds a box) costs the same. Both rules are checked for all eight combinations of fruit and use. Each set rate is at or below its maximum.",
     "why": "a packer may count boxes and a processor weighs trucks; the two routes must agree. The comparison with the maximum checks figures that come from a budget table against the statute.",
     "limits": "the 2026-27 column is headed \"Proposed\"; the order that sets the rates was not found, so the rates are a condition of both rules. Under s. 601.15(3)(e) last year's equal rates continue if none is made. Imported citrus products (s. 601.155) are not covered.",
     "file": "proofs/TaxKernel/Florida/Industry.lean"
@@ -21374,7 +21649,7 @@
    {
     "name": "citrus_correct",
     "title": "Citrus: whole boxes cost whole cents, by box or by weight, and no rate passes the statutory maximum",
-    "says": "n boxes of processed oranges cost 12n cents, fresh ones 5n, any other fruit 7n; the same fruit by weight (90, 85, 95 or 90 pounds a box) costs the same. Each set rate is at or below its maximum.",
+    "says": "n boxes of processed oranges cost 12n cents, fresh ones 5n, and grapefruit, tangerines and hybrids 7n, fresh or processed; the same fruit by weight (90, 85, 95 or 90 pounds a box) costs the same. Both rules are checked for all eight combinations of fruit and use. Each set rate is at or below its maximum.",
     "why": "a packer may count boxes and a processor weighs trucks; the two routes must agree. The comparison with the maximum checks figures that come from a budget table against the statute.",
     "limits": "the 2026-27 column is headed \"Proposed\"; the order that sets the rates was not found, so the rates are a condition of both rules. Under s. 601.15(3)(e) last year's equal rates continue if none is made. Imported citrus products (s. 601.155) are not covered.",
     "file": "proofs/TaxKernel/Florida/Industry.lean"
@@ -26175,9 +26450,9 @@
    {
     "name": "operator_credits",
     "title": "Surfside caps the operator's 2% at $50 a month; Bal Harbour does not",
-    "says": "Surfside's credit is the smaller of $50 and the nearest cent to 2% of the tax, and reaches $50 from $2,499.75 of monthly tax. Bal Harbour's is the same 2%, so the two are equal up to that point and Bal Harbour's is never smaller.",
-    "why": "the two codes share most of their wording. Copying one city's rule to the other is wrong for every operator with more than $2,500 of tax a month.",
-    "limits": "",
+    "says": "Surfside's credit is the smaller of $50 and the nearest cent to 2% of the tax, and is $50 from $2,499.75 of monthly tax on. Bal Harbour's is the same 2% without the cap. It is larger than Surfside's exactly from $2,500.25 on; up to $2,500.24 both round to the same amount.",
+    "why": "the two codes share most of their wording. Copying one city's rule to the other gives a wrong credit to every operator with at least $2,500.25 of tax a month.",
+    "limits": "the return is filed and paid on time, and the credit is computed on one amount for the month.",
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
    }
   ],
@@ -26203,9 +26478,9 @@
    {
     "name": "operator_credits",
     "title": "Surfside caps the operator's 2% at $50 a month; Bal Harbour does not",
-    "says": "Surfside's credit is the smaller of $50 and the nearest cent to 2% of the tax, and reaches $50 from $2,499.75 of monthly tax. Bal Harbour's is the same 2%, so the two are equal up to that point and Bal Harbour's is never smaller.",
-    "why": "the two codes share most of their wording. Copying one city's rule to the other is wrong for every operator with more than $2,500 of tax a month.",
-    "limits": "",
+    "says": "Surfside's credit is the smaller of $50 and the nearest cent to 2% of the tax, and is $50 from $2,499.75 of monthly tax on. Bal Harbour's is the same 2% without the cap. It is larger than Surfside's exactly from $2,500.25 on; up to $2,500.24 both round to the same amount.",
+    "why": "the two codes share most of their wording. Copying one city's rule to the other gives a wrong credit to every operator with at least $2,500.25 of tax a month.",
+    "limits": "the return is filed and paid on time, and the credit is computed on one amount for the month.",
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
    },
    {
@@ -26309,7 +26584,7 @@
    {
     "name": "mdcBalHarbourLateSecond",
     "shown": "10%",
-    "cite": "Bal Harbour Village resort tax packet (2023), item 7(b)",
+    "cite": "Bal Harbour Village resort tax packet (2023), item 7(b), and FY 2027 Fee Schedule, s. 18-38 (ambiguous base)",
     "source": "miami-dade/pubs/balharbour-btr-2023.txt",
     "quote": "shall pay a second delinquency of 10% of the amount of the tax in addition to the full amount of the tax and the 10% penalty first imposed"
    }
@@ -26474,6 +26749,14 @@
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
    },
    {
+    "name": "deed_form_official",
+    "title": "Official example: the Miami-Dade deed of Form DR-228, $3,214.80 of state tax and $2,411.10 of surtax",
+    "says": "the state rule gives $3,214.80, the surtax rule $2,411.10, and the rule for the whole deed their sum, or the first alone for a home.",
+    "why": "the price is not a whole number of hundreds, unlike the $500,000 lot of the department's web page, so the rounding up to 5,358 units is tested for both parts.",
+    "limits": "the form taxes the sale of an interest in a conduit entity (s. 201.02(1)(b), Fla. Stat.) at 70 cents and not 60 cents in this county too. These rules are for deeds and do not cover such a sale.",
+    "file": "proofs/TaxKernel/MiamiDade/Local.lean"
+   },
+   {
     "name": "PerHundred.correct",
     "title": "\"On each $100 or fraction thereof\": a started hundred counts in full",
     "says": "the tax is the rate times the number of hundreds, where that number is the amount divided by $100 rounded up.",
@@ -26519,6 +26802,14 @@
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
    },
    {
+    "name": "deed_form_official",
+    "title": "Official example: the Miami-Dade deed of Form DR-228, $3,214.80 of state tax and $2,411.10 of surtax",
+    "says": "the state rule gives $3,214.80, the surtax rule $2,411.10, and the rule for the whole deed their sum, or the first alone for a home.",
+    "why": "the price is not a whole number of hundreds, unlike the $500,000 lot of the department's web page, so the rounding up to 5,358 units is tested for both parts.",
+    "limits": "the form taxes the sale of an interest in a conduit entity (s. 201.02(1)(b), Fla. Stat.) at 70 cents and not 60 cents in this county too. These rules are for deeds and do not cover such a sale.",
+    "file": "proofs/TaxKernel/MiamiDade/Local.lean"
+   },
+   {
     "name": "PerHundred.correct",
     "title": "\"On each $100 or fraction thereof\": a started hundred counts in full",
     "says": "the tax is the rate times the number of hundreds, where that number is the amount divided by $100 rounded up.",
@@ -26561,6 +26852,14 @@
     "says": "for every price, twice the Miami-Dade tax on other property is three times the tax in any other county, and seven times the tax on a home is six times it.",
     "why": "relates two rules with different sources, and gives the figure to use when comparing locations.",
     "limits": "",
+    "file": "proofs/TaxKernel/MiamiDade/Local.lean"
+   },
+   {
+    "name": "deed_form_official",
+    "title": "Official example: the Miami-Dade deed of Form DR-228, $3,214.80 of state tax and $2,411.10 of surtax",
+    "says": "the state rule gives $3,214.80, the surtax rule $2,411.10, and the rule for the whole deed their sum, or the first alone for a home.",
+    "why": "the price is not a whole number of hundreds, unlike the $500,000 lot of the department's web page, so the rounding up to 5,358 units is tested for both parts.",
+    "limits": "the form taxes the sale of an interest in a conduit entity (s. 201.02(1)(b), Fla. Stat.) at 70 cents and not 60 cents in this county too. These rules are for deeds and do not cover such a sale.",
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
    },
    {
@@ -26662,6 +26961,14 @@
     "says": "every rate used for electricity, water, natural, liquefied and manufactured gas and percentage-rated fuel oil is between 0 and 10%, and every per-gallon rate is at most 4 cents.",
     "why": "the database is self-reported and old; this compares it with the statute, line by line.",
     "limits": "places whose entry is blank or unusable are not in the tables. A blank is not proof that no tax is due.",
+    "file": "proofs/TaxKernel/MiamiDade/Local.lean"
+   },
+   {
+    "name": "fuelOil_electricity",
+    "title": "The full four-cent ceiling applies wherever the table charges for fuel oil",
+    "says": "every nonzero fuel oil entry in either table has an electricity entry for that place at the statutory maximum.",
+    "why": "a future cut in electricity tax must trigger review of the ceiling. Surfside’s 5% is its fuel oil rate.",
+    "limits": "",
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
    },
    {
@@ -27981,8 +28288,16 @@
  "MiamiDadeUtilityTaxFuelOil": {
   "theorems": [
    {
+    "name": "fuelOil_electricity",
+    "title": "The full four-cent ceiling applies wherever the table charges for fuel oil",
+    "says": "every nonzero fuel oil entry in either table has an electricity entry for that place at the statutory maximum.",
+    "why": "a future cut in electricity tax must trigger review of the ceiling. Surfside’s 5% is its fuel oil rate.",
+    "limits": "",
+    "file": "proofs/TaxKernel/MiamiDade/Local.lean"
+   },
+   {
     "name": "fuelOil_correct",
-    "title": "Fuel oil above 40 cents a gallon: the 10% rate never matters, the tax is 4 cents a gallon",
+    "title": "In the unincorporated area the fuel oil ceiling binds at 40 cents a gallon",
     "says": "for non-engine use the tax is the smaller of the reported percentage of the price and 4 cents a gallon, each to the nearest cent. In the unincorporated area (10%), once the price is at least 40 cents a gallon, it equals the 4-cent amount, the same as in the cities that reported \"$.04/gal\".",
     "why": "taking the database's \"10%\" at face value would overcharge fuel oil about tenfold at current prices.",
     "limits": "",
@@ -28208,8 +28523,16 @@
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
    },
    {
+    "name": "fuelOil_electricity",
+    "title": "The full four-cent ceiling applies wherever the table charges for fuel oil",
+    "says": "every nonzero fuel oil entry in either table has an electricity entry for that place at the statutory maximum.",
+    "why": "a future cut in electricity tax must trigger review of the ceiling. Surfside’s 5% is its fuel oil rate.",
+    "limits": "",
+    "file": "proofs/TaxKernel/MiamiDade/Local.lean"
+   },
+   {
     "name": "fuelOil_correct",
-    "title": "Fuel oil above 40 cents a gallon: the 10% rate never matters, the tax is 4 cents a gallon",
+    "title": "In the unincorporated area the fuel oil ceiling binds at 40 cents a gallon",
     "says": "for non-engine use the tax is the smaller of the reported percentage of the price and 4 cents a gallon, each to the nearest cent. In the unincorporated area (10%), once the price is at least 40 cents a gallon, it equals the 4-cent amount, the same as in the cities that reported \"$.04/gal\".",
     "why": "taking the database's \"10%\" at face value would overcharge fuel oil about tenfold at current prices.",
     "limits": "",
@@ -28635,10 +28958,10 @@
   "theorems": [
    {
     "name": "receipt_steps",
-    "title": "The receipt costs a fixed amount up to the included size, then exactly the printed step for each further unit",
-    "says": "for each of the 91 categories, in either area, one more unit changes nothing while the size is below the included number, and adds exactly the extra amount from there on.",
-    "why": "the edge is the tenth employee, not the eleventh or the ninth. Charging the step on all employees instead of those beyond ten is the likely mistake.",
-    "limits": "the amounts are from 2012. For dealers in intangible property the included number is an assumption.",
+    "title": "The receipt costs a fixed amount up to the printed size, then exactly the printed step for each further unit, for all 91 categories",
+    "says": "the receipt depends on one count, which `receiptSize` picks: rooms or spaces for lodging and mobile home parks, additional employees for dealers in intangible property, and otherwise the general count. `printedSteps` is a copy of the size column of the schedule. For each category one more unit changes nothing while the size is below the printed number. From there on it adds the printed city amount inside a municipality and the printed amount for the unincorporated area elsewhere.",
+    "why": "the edge is the tenth employee, not the eleventh or the ninth. The steps are compared with the print by the name of the category: a contractor in a city who hires an eleventh employee pays $3.00 more and not the $4.50 of an office. An earlier form of this theorem took the step from the rule's own table and would have accepted the office tariff for contractors; a check of theorems against the law found that.",
+    "limits": "the amounts are from 2012. The 2012 lodging and mobile home rows start at five. For dealers in intangible property the county must confirm how many employees are chargeable. The first amounts are compared in `receipt_examples` and `receipt_ratio` only; the separate specification in `Agreement/MiamiDade/BusinessTax.lean` has all of them.",
     "file": "proofs/TaxKernel/MiamiDade/BusinessTax.lean"
    },
    {
@@ -28668,7 +28991,7 @@
    {
     "name": "transfer_county",
     "title": "The maximum county transfer fee clears the $3 floor",
-    "says": "for every category, area and size in the schedule, the maximum transfer fee is the smaller of $25 and 10% of the tax rounded to cents.",
+    "says": "for every category, area and size of at least one in the schedule, the maximum transfer fee is the smaller of $25 and 10% of the tax rounded to cents.",
     "why": "the county schedule already puts the maximum charge above the floor. A lower local charge can still trigger the floor.",
     "limits": "relies on the 2012 amounts.",
     "file": "proofs/TaxKernel/MiamiDade/BusinessTax.lean"
@@ -28678,266 +29001,266 @@
    {
     "name": "mdcLbtStandardCity",
     "shown": "$45.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Administrative Office/Operation Center $45.00 $75.00 1 to 10 emp. $4.50 $7.50 Each add'l emp."
    },
    {
     "name": "mdcLbtContractorCity",
     "shown": "$45.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Contractors / Construction Industry $45.00 $75.00 1 to 10 emp. $3.00 $5.00 Each add'l emp."
    },
    {
     "name": "mdcLbtRoomsCity",
     "shown": "$60.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Apartments / Hotel / Motel $60.00 $100.00 5 to 10 units Boarding Home $3.00 $5.00 Each add'l unit"
    },
    {
     "name": "mdcLbtDeviceCity",
     "shown": "$37.50",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Amusement Facility / Device (non coin) $37.50 $62.50 1st unit $22.50 $37.50 Each add'l unit"
    },
    {
     "name": "mdcLbtIntangibleCity",
     "shown": "$150.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Dealer in Intangible Personal Property $150.00 $250.00 $4.50 $7.50 Each add'l emp."
    },
    {
     "name": "mdcLbtConsultantCity",
     "shown": "$60.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Consultant $60.00 $100.00"
    },
    {
     "name": "mdcLbtAttorneyCity",
     "shown": "$70.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Attorney $70.00 $110.00"
    },
    {
     "name": "mdcLbtAssistedLivingCity",
     "shown": "$150.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Assisted Living Facility $150.00 $250.00"
    },
    {
     "name": "mdcLbtBankCity",
     "shown": "$270.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Bank/Savings/Trust Co. $270.00 $450.00"
    },
    {
     "name": "mdcLbtPawnbrokerCity",
     "shown": "$450.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Pawnbroker $450.00 $750.00"
    },
    {
     "name": "mdcLbtCableCity",
     "shown": "$1,050.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Cable TV Franchise $1,050.00 $1,750.00"
    },
    {
     "name": "mdcLbtStandardCounty",
     "shown": "$75.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Administrative Office/Operation Center $45.00 $75.00 1 to 10 emp. $4.50 $7.50 Each add'l emp."
    },
    {
     "name": "mdcLbtContractorCounty",
     "shown": "$75.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Contractors / Construction Industry $45.00 $75.00 1 to 10 emp. $3.00 $5.00 Each add'l emp."
    },
    {
     "name": "mdcLbtRoomsCounty",
     "shown": "$100.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Apartments / Hotel / Motel $60.00 $100.00 5 to 10 units Boarding Home $3.00 $5.00 Each add'l unit"
    },
    {
     "name": "mdcLbtDeviceCounty",
     "shown": "$62.50",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Amusement Facility / Device (non coin) $37.50 $62.50 1st unit $22.50 $37.50 Each add'l unit"
    },
    {
     "name": "mdcLbtIntangibleCounty",
     "shown": "$250.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Dealer in Intangible Personal Property $150.00 $250.00 $4.50 $7.50 Each add'l emp."
    },
    {
     "name": "mdcLbtConsultantCounty",
     "shown": "$100.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Consultant $60.00 $100.00"
    },
    {
     "name": "mdcLbtAttorneyCounty",
     "shown": "$110.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Attorney $70.00 $110.00"
    },
    {
     "name": "mdcLbtAssistedLivingCounty",
     "shown": "$250.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Assisted Living Facility $150.00 $250.00"
    },
    {
     "name": "mdcLbtBankCounty",
     "shown": "$450.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Bank/Savings/Trust Co. $270.00 $450.00"
    },
    {
     "name": "mdcLbtPawnbrokerCounty",
     "shown": "$750.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Pawnbroker $450.00 $750.00"
    },
    {
     "name": "mdcLbtCableCounty",
     "shown": "$1,750.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Cable TV Franchise $1,050.00 $1,750.00"
    },
    {
     "name": "mdcLbtStandardIncluded",
     "shown": "10",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Administrative Office/Operation Center $45.00 $75.00 1 to 10 emp. $4.50 $7.50 Each add'l emp."
    },
    {
     "name": "mdcLbtContractorIncluded",
     "shown": "10",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Contractors / Construction Industry $45.00 $75.00 1 to 10 emp. $3.00 $5.00 Each add'l emp."
    },
    {
     "name": "mdcLbtRoomsIncluded",
     "shown": "10",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Apartments / Hotel / Motel $60.00 $100.00 5 to 10 units Boarding Home $3.00 $5.00 Each add'l unit"
    },
    {
     "name": "mdcLbtDeviceIncluded",
     "shown": "1",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Amusement Facility / Device (non coin) $37.50 $62.50 1st unit $22.50 $37.50 Each add'l unit"
    },
    {
     "name": "mdcLbtStandardExtraCity",
     "shown": "$4.50",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Administrative Office/Operation Center $45.00 $75.00 1 to 10 emp. $4.50 $7.50 Each add'l emp."
    },
    {
     "name": "mdcLbtContractorExtraCity",
     "shown": "$3.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Contractors / Construction Industry $45.00 $75.00 1 to 10 emp. $3.00 $5.00 Each add'l emp."
    },
    {
     "name": "mdcLbtRoomsExtraCity",
     "shown": "$3.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Apartments / Hotel / Motel $60.00 $100.00 5 to 10 units Boarding Home $3.00 $5.00 Each add'l unit"
    },
    {
     "name": "mdcLbtDeviceExtraCity",
     "shown": "$22.50",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Amusement Facility / Device (non coin) $37.50 $62.50 1st unit $22.50 $37.50 Each add'l unit"
    },
    {
     "name": "mdcLbtIntangibleExtraCity",
     "shown": "$4.50",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Dealer in Intangible Personal Property $150.00 $250.00 $4.50 $7.50 Each add'l emp."
    },
    {
     "name": "mdcLbtShipCity",
     "shown": "$120.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Cruise Line / Dinner Cruise $120.00 $200.00 Per ship"
    },
    {
     "name": "mdcLbtStandardExtraCounty",
     "shown": "$7.50",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Administrative Office/Operation Center $45.00 $75.00 1 to 10 emp. $4.50 $7.50 Each add'l emp."
    },
    {
     "name": "mdcLbtContractorExtraCounty",
     "shown": "$5.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Contractors / Construction Industry $45.00 $75.00 1 to 10 emp. $3.00 $5.00 Each add'l emp."
    },
    {
     "name": "mdcLbtRoomsExtraCounty",
     "shown": "$5.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Apartments / Hotel / Motel $60.00 $100.00 5 to 10 units Boarding Home $3.00 $5.00 Each add'l unit"
    },
    {
     "name": "mdcLbtDeviceExtraCounty",
     "shown": "$37.50",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Amusement Facility / Device (non coin) $37.50 $62.50 1st unit $22.50 $37.50 Each add'l unit"
    },
    {
     "name": "mdcLbtIntangibleExtraCounty",
     "shown": "$7.50",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Dealer in Intangible Personal Property $150.00 $250.00 $4.50 $7.50 Each add'l emp."
    },
    {
     "name": "mdcLbtShipCounty",
     "shown": "$200.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Cruise Line / Dinner Cruise $120.00 $200.00 Per ship"
    }
@@ -28958,77 +29281,77 @@
    {
     "name": "mdcLbtSeats4Start",
     "shown": "150",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$180.00 $300.00 150 & over"
    },
    {
     "name": "mdcLbtSeats4City",
     "shown": "$180.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$180.00 $300.00 150 & over"
    },
    {
     "name": "mdcLbtSeats3Start",
     "shown": "75",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$135.00 $225.00 75 to 149 seats"
    },
    {
     "name": "mdcLbtSeats3City",
     "shown": "$135.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$135.00 $225.00 75 to 149 seats"
    },
    {
     "name": "mdcLbtSeats2Start",
     "shown": "31",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$90.00 $150.00 31 to 74 seats"
    },
    {
     "name": "mdcLbtSeats2City",
     "shown": "$90.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$90.00 $150.00 31 to 74 seats"
    },
    {
     "name": "mdcLbtSeats1City",
     "shown": "$45.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Eating Establishment $45.00 $75.00 1 to 30 seats"
    },
    {
     "name": "mdcLbtSeats4County",
     "shown": "$300.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$180.00 $300.00 150 & over"
    },
    {
     "name": "mdcLbtSeats3County",
     "shown": "$225.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$135.00 $225.00 75 to 149 seats"
    },
    {
     "name": "mdcLbtSeats2County",
     "shown": "$150.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$90.00 $150.00 31 to 74 seats"
    },
    {
     "name": "mdcLbtSeats1County",
     "shown": "$75.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Eating Establishment $45.00 $75.00 1 to 30 seats"
    }
@@ -29049,77 +29372,77 @@
    {
     "name": "mdcLbtSpaces4Start",
     "shown": "150",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$180.00 $300.00 150 and up"
    },
    {
     "name": "mdcLbtSpaces4City",
     "shown": "$180.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$180.00 $300.00 150 and up"
    },
    {
     "name": "mdcLbtSpaces3Start",
     "shown": "75",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$135.00 $225.00 75 - 149"
    },
    {
     "name": "mdcLbtSpaces3City",
     "shown": "$135.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$135.00 $225.00 75 - 149"
    },
    {
     "name": "mdcLbtSpaces2Start",
     "shown": "31",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$90.00 $150.00 31 - 74"
    },
    {
     "name": "mdcLbtSpaces2City",
     "shown": "$90.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$90.00 $150.00 31 - 74"
    },
    {
     "name": "mdcLbtSpaces1City",
     "shown": "$45.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Parking Facility $45.00 $75.00 30-Jan"
    },
    {
     "name": "mdcLbtSpaces4County",
     "shown": "$300.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$180.00 $300.00 150 and up"
    },
    {
     "name": "mdcLbtSpaces3County",
     "shown": "$225.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$135.00 $225.00 75 - 149"
    },
    {
     "name": "mdcLbtSpaces2County",
     "shown": "$150.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$90.00 $150.00 31 - 74"
    },
    {
     "name": "mdcLbtSpaces1County",
     "shown": "$75.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Parking Facility $45.00 $75.00 30-Jan"
    }
@@ -29140,35 +29463,35 @@
    {
     "name": "mdcLbtOffice2Start",
     "shown": "250,001",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$225.00 $375.00 250,001 & up"
    },
    {
     "name": "mdcLbtOffice2City",
     "shown": "$225.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$225.00 $375.00 250,001 & up"
    },
    {
     "name": "mdcLbtOffice1City",
     "shown": "$75.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Commercial/ Indus/ Office Space $75.00 $125.00"
    },
    {
     "name": "mdcLbtOffice2County",
     "shown": "$375.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "$225.00 $375.00 250,001 & up"
    },
    {
     "name": "mdcLbtOffice1County",
     "shown": "$125.00",
-    "cite": "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees",
+    "cite": "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust",
     "source": "miami-dade/pubs/citt-reo-2012-lbt-fees.txt",
     "quote": "Commercial/ Indus/ Office Space $75.00 $125.00"
    }
@@ -29283,7 +29606,7 @@
    {
     "name": "transfer_county",
     "title": "The maximum county transfer fee clears the $3 floor",
-    "says": "for every category, area and size in the schedule, the maximum transfer fee is the smaller of $25 and 10% of the tax rounded to cents.",
+    "says": "for every category, area and size of at least one in the schedule, the maximum transfer fee is the smaller of $25 and 10% of the tax rounded to cents.",
     "why": "the county schedule already puts the maximum charge above the floor. A lower local charge can still trigger the floor.",
     "limits": "relies on the 2012 amounts.",
     "file": "proofs/TaxKernel/MiamiDade/BusinessTax.lean"

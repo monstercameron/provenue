@@ -54,7 +54,8 @@ func main() {
 	for _, q := range freelancer.Questions() {
 		page(q.Source)
 	}
-	// A refusal because of the amounts can quote other files. These calculations go through the known limits: no profit, low income and high income.
+	// A refusal because of the amounts can quote other files. These calculations go through the known limits: no profit, low income, high income
+	// and a SEP contribution that is too large.
 	no := map[string]bool{}
 	for _, q := range freelancer.Questions() {
 		no[q.ID] = false
@@ -63,6 +64,9 @@ func main() {
 		for _, r := range freelancer.Run(freelancer.Request{TaxYear: freelancer.TaxYear, GrossReceipts: receipts, Answers: no}).Refusals {
 			page(r.Source)
 		}
+	}
+	for _, r := range freelancer.Run(freelancer.Request{TaxYear: freelancer.TaxYear, GrossReceipts: 90_000_00, SepContribution: 80_000_00, Answers: no}).Refusals {
+		page(r.Source)
 	}
 	if len(missing) > 0 {
 		text := "explain/explain.json has no theorem for: " + strings.Join(missing, ", ") + ". Renew it, or correct the list in freelancer/reasons/reasons.go."
