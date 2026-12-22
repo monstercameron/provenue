@@ -175,8 +175,9 @@ func (s *Site) rulePage(r source.Rule, problem string) Page {
 		body := []h.Item{cls("page"), h.P(cls("back"), h.A(h.Href(s.url("proofs/rules/")), h.T("All rules"))),
 			h.Div(cls("lead"), h.P(h.T(gov+": "+r.Doc))), h.P(cls("cite"), h.T("Legal basis: "+r.Law))}
 		if problem != "" {
-			body = append(body, h.P(cls("status"), h.Strong(h.T("An outside review found a problem with this rule. It has been repaired since. ")), h.T("The finding was: "), s.note(problem), h.T(" "), h.A(h.Href(s.Repo.Link(source.Reading)), h.T("Review, with the case and our answer"))))
+			body = append(body, h.P(cls("status"), h.Strong(h.T("An outside review found a problem with this rule. ")), h.T("The finding was: "), s.note(problem), h.T(" "), h.A(h.Href(s.Repo.Link(source.Reading)), h.T("Review, with the case and what we changed"))))
 		}
+		body = append(body, section("marks", "Which checks this rule has passed", s.marks(r.Name)))
 		if len(r.Inputs) > 0 {
 			body = append(body, section("inputs", "What the rule needs to know", h.Ul(inputs...)))
 		}
@@ -196,6 +197,35 @@ func (s *Site) rulePage(r source.Rule, problem string) Page {
 			s.origin(source.Explain, s.Repo.Make("notes")))
 		return h.Div(body...)
 	}}
+}
+
+// marks shows the five marks of a rule from research/EVIDENCE.md. They are separate facts, and none of them means that the rule is the law.
+func (s *Site) marks(name string) h.Node {
+	r := s.Repo
+	t := r.Table(source.Evidence, "Rule", "Shape")
+	row := t.Row("`" + name + "`")
+	var rows []h.Item
+	for _, m := range []struct{ mark, means string }{
+		{"Go matches the rule", "The printed Go computes the rule in Lean."},
+		{"Answer fixed", "A theorem allows one answer only. We wrote both sides, so it finds a wrong step and not a misread law."},
+		{"Independently specified", "That answer comes from an author who saw only the law."},
+		{"Checked against official results", "Published tables or examples agree."},
+		{"Professionally reviewed", "A tax professional has judged cases."},
+	} {
+		answer := "No"
+		if strings.HasPrefix(t.Col(row, m.mark), "yes") {
+			answer = "Yes"
+		}
+		rows = append(rows, h.Tr(h.Th(h.Attr("scope", "row"), h.T(m.mark)), h.Td(h.Strong(h.T(answer))), h.Td(h.T(m.means))))
+	}
+	items := []h.Item{cls("stack"), h.Table(cls("plain"), h.Thead(h.Tr(h.Th(h.Attr("scope", "col"), h.T("Mark")), h.Th(h.Attr("scope", "col"), h.T("Passed")), h.Th(h.Attr("scope", "col"), h.T("What it means")))), h.Tbody(rows...))}
+	if open := t.Col(row, "Open leads"); strings.Contains(open, "wrong") {
+		items = append(items, h.P(cls("status"), h.Strong(h.T("A known doubt. ")), h.T("Someone who read the law without seeing this rule named a case in which it may give a wrong amount. It is not repaired yet.")))
+	}
+	if !strings.HasPrefix(t.Col(row, "Answer fixed"), "yes") {
+		items = append(items, s.md("**No theorem fixes the answer**, because we know a case in which this rule and the law differ, or in which the law names no amount. [The case](repo:research/notes-fixing.md)"))
+	}
+	return h.Div(append(items, s.md("“Proved” does not mean “correct”. [What the marks mean](repo:proofs/PROCESS.md), [all rules](repo:research/EVIDENCE.md)"))...)
 }
 
 // shorten cuts a text for a page description at the end of a word.

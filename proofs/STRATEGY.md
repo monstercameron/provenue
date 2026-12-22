@@ -35,7 +35,7 @@ The headline theorems are of six kinds. We chose them by asking what a business 
 6. **Agreement between documents.** Two official publications that describe the same tax must give the same number. The strongest example: the annual tables behind withholding in IRS Publication 15-T, for the standard case of one job, equal the income tax
    schedules of Revenue Procedure 2025-32 after the standard deduction, before any rounding. The statement writes the deductions as plain numbers, so it does not check every constant that the withholding rule uses.
 
-And one property holds for every rule at once: **the Go code neither overflows, nor divides by zero, nor differs from the mathematics**, for every input in its declared range (`go_computes_spec`).
+And one property holds for every rule at once: **the calculation, done as Go does it with 64-bit numbers, neither overflows, nor divides by zero, nor differs from the mathematics**, for every input in its declared range (`go_computes_spec`).
 
 ## How a rule becomes Go
 

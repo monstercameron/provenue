@@ -1,0 +1,237 @@
+{
+ "AdditionalMedicareLiability": {
+  "agree": 1,
+  "differ": 0,
+  "alone": 1
+ },
+ "AirTicketTax": {
+  "agree": 2,
+  "differ": 0,
+  "alone": 2
+ },
+ "AlternativeFuelEquivalents": {
+  "agree": 1,
+  "differ": 0,
+  "alone": 0
+ },
+ "AlternativeFuelTax": {
+  "agree": 1,
+  "differ": 0,
+  "alone": 0
+ },
+ "BusinessInterestAllowed": {
+  "agree": 3,
+  "differ": 0,
+  "alone": 3
+ },
+ "CoalTax": {
+  "agree": 1,
+  "differ": 0,
+  "alone": 1
+ },
+ "CorporateEstimatedInstallment": {
+  "agree": 1,
+  "differ": 0,
+  "alone": 1
+ },
+ "FederalIncomeTaxWithheld": {
+  "agree": 4799,
+  "differ": 0,
+  "alone": 4799
+ },
+ "FederalIncomeTaxWithheldOldForm": {
+  "agree": 13147,
+  "differ": 0,
+  "alone": 13147
+ },
+ "FloridaAmusementMachineTax": {
+  "agree": 3,
+  "differ": 0,
+  "alone": 3
+ },
+ "FloridaConcessionStandTax": {
+  "agree": 2,
+  "differ": 0,
+  "alone": 2
+ },
+ "FloridaCorporateIncomeTax": {
+  "agree": 1,
+  "differ": 0,
+  "alone": 1
+ },
+ "FloridaDeedTax": {
+  "agree": 7,
+  "differ": 0,
+  "alone": 7
+ },
+ "FloridaIntangibleTax": {
+  "agree": 1,
+  "differ": 0,
+  "alone": 1
+ },
+ "FloridaMixedDrinksTax": {
+  "agree": 1,
+  "differ": 0,
+  "alone": 1
+ },
+ "FloridaMixedDrinksTaxIncluded": {
+  "agree": 3,
+  "differ": 0,
+  "alone": 3
+ },
+ "FloridaNoteStampTax": {
+  "agree": 2,
+  "differ": 0,
+  "alone": 2
+ },
+ "FloridaPackageStoreTax": {
+  "agree": 2,
+  "differ": 0,
+  "alone": 2
+ },
+ "FloridaPackageStoreTaxIncluded": {
+  "agree": 3,
+  "differ": 0,
+  "alone": 3
+ },
+ "FloridaReemploymentTax": {
+  "agree": 4,
+  "differ": 0,
+  "alone": 4
+ },
+ "FloridaSalesTax": {
+  "agree": 2,
+  "differ": 0,
+  "alone": 2
+ },
+ "FloridaSalesTaxCountyPart": {
+  "agree": 2,
+  "differ": 0,
+  "alone": 2
+ },
+ "FloridaSalesTaxStatePart": {
+  "agree": 1,
+  "differ": 0,
+  "alone": 1
+ },
+ "FloridaTieredOilTax": {
+  "agree": 1,
+  "differ": 0,
+  "alone": 1
+ },
+ "FloridaUseTax": {
+  "agree": 2,
+  "differ": 0,
+  "alone": 2
+ },
+ "FloridaVendingFoodTax": {
+  "agree": 2,
+  "differ": 0,
+  "alone": 2
+ },
+ "FutaCreditAdjustment": {
+  "agree": 1,
+  "differ": 0,
+  "alone": 1
+ },
+ "FutaTax": {
+  "agree": 1,
+  "differ": 0,
+  "alone": 1
+ },
+ "FutaTaxForYear": {
+  "agree": 1,
+  "differ": 0,
+  "alone": 1
+ },
+ "GoldenParachuteTax": {
+  "agree": 1,
+  "differ": 0,
+  "alone": 1
+ },
+ "HeavyTruckPartsTax": {
+  "agree": 1,
+  "differ": 0,
+  "alone": 1
+ },
+ "HeavyVehicleUseTax": {
+  "agree": 3,
+  "differ": 0,
+  "alone": 3
+ },
+ "IndividualIncomeTax": {
+  "agree": 24,
+  "differ": 0,
+  "alone": 24
+ },
+ "MedicareEmployee": {
+  "agree": 4,
+  "differ": 0,
+  "alone": 2
+ },
+ "MedicareEmployer": {
+  "agree": 1,
+  "differ": 0,
+  "alone": 0
+ },
+ "MiamiDadeDeedStateTax": {
+  "agree": 1,
+  "differ": 0,
+  "alone": 1
+ },
+ "MiamiDadeDeedSurtax": {
+  "agree": 1,
+  "differ": 0,
+  "alone": 1
+ },
+ "MiamiDadeDeedTax": {
+  "agree": 2,
+  "differ": 0,
+  "alone": 2
+ },
+ "OwnerEstimatedTaxRequired": {
+  "agree": 1,
+  "differ": 0,
+  "alone": 1
+ },
+ "PropertyLevy": {
+  "agree": 51,
+  "differ": 1,
+  "alone": 51
+ },
+ "QbiDeduction": {
+  "agree": 8,
+  "differ": 0,
+  "alone": 0
+ },
+ "QbiThreshold": {
+  "agree": 8,
+  "differ": 0,
+  "alone": 0
+ },
+ "SelfEmploymentNetEarnings": {
+  "agree": 2,
+  "differ": 0,
+  "alone": 2
+ },
+ "SocialSecurityEmployee": {
+  "agree": 4,
+  "differ": 0,
+  "alone": 2
+ },
+ "SocialSecurityEmployer": {
+  "agree": 1,
+  "differ": 0,
+  "alone": 0
+ },
+ "SupplementalWageWithheld": {
+  "agree": 1,
+  "differ": 0,
+  "alone": 1
+ },
+ "VaccineTax": {
+  "agree": 1,
+  "differ": 0,
+  "alone": 1
+ }
+}

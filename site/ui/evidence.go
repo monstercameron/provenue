@@ -57,7 +57,7 @@ func (s *Site) evidence(context.Context) h.Node {
 
 		section("outside", "Against outside results",
 			s.md("An agent that reports not having read our code collected %s cases with a known answer. %s of them can be compared with a proved rule. %s are equal to the cent, and %s lie within the rounding of their source. "+
-				"%s differs, and the file gives a possible reason. In %s cases the two outside calculators contradict each other.",
+				"%s differs, and the file gives a possible reason. %s rows stand for amounts on which the two outside calculators contradict each other, two rows for each amount.",
 				source.Count(out.cases), source.Count(out.compared), source.Count(out.equal), source.Count(out.near), capital(words(out.differ)), source.Count(out.disagree)),
 			s.outsideTable(),
 			s.md("**What this does not show.** Most cases come from a few tables, and many of those tables are in whole dollars, so an amount next to the right one can pass as well. The cases reach %s of %s rules.",
@@ -109,7 +109,7 @@ func (s *Site) twice() h.Node {
 	r.Rests(source.Hard, "They can share a mistake")
 	r.Rests(source.Hard, "We chose them after seeing the differences")
 	return h.Div(cls("stack"),
-		s.md("A theorem cannot notice a wrong reading of the law. So an AI model of another company wrote %s of the hardest rules again, from the law alone, without our rules or notes. A script picked the rules.", words(total)),
+		s.md("A theorem cannot notice a wrong reading of the law. So an AI model of another company wrote %s of the hardest rules again, from the law and our list of inputs, without our rules or notes. Whoever gets our inputs can miss the same question. A script picked the rules.", words(total)),
 		h.Table(cls("plain"), h.Thead(h.Tr(h.Th(h.Attr("scope", "col"), h.T("Second program against ours")), h.Th(h.Attr("scope", "col"), h.T("Rules")))), h.Tbody(rows...)),
 		s.md("The defect was in the name of an input, not in a calculation. Someone who followed it could have been charged far too much, and no theorem could notice that."),
 		s.md("**What this does not show.** Both readers are AI models with the same documents, so they can share a mistake. Some inputs that cannot occur were left out after the first comparison had shown differences there; the file lists them."),
@@ -202,7 +202,7 @@ func (s *Site) reading() h.Node {
 	return h.Div(cls("stack"), s.misread(), s.sample(),
 		h.Figure(cls("chart"), h.Figcaption(h.T("Rules in the random sample")), h.Ul(cls("bars"),
 			line("Right in the cases that were worked out", "proved", v.Right), line("Wrong in some real case, or described so that it misleads", "wrong", v.Wrong), line("Not settled", "other", v.Unclear))),
-		s.md("The sample is small. The share among all %s rules of this group lies between about %s and %s, with %s confidence. The reviewer named no wrong rate and no wrong rounding; what was wrong is when a rule applies.",
+		s.md("The sample is small and was drawn before the repairs. Among the rules that then had no other evidence (%s today) the share lay between about %s and %s, with %s confidence. The reviewer named no wrong rate and no wrong rounding; what was wrong is when a rule applies.",
 			source.Count(r.Support().Neither), r.In(e, `is about (\d+%) to`), r.In(e, `is about \d+% to (\d+%)`), r.In(e, `The (\d+%) interval`)),
 		h.Details(h.Summary(h.T("The problem with each rule, in the words of the reviewer")), h.Ul(items...)),
 		s.origin(source.Reading, ""))
