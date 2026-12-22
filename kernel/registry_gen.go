@@ -557,7 +557,7 @@ var Rules = []Rule{
 		Records: []string{"fl-nonrecurring-intangible-tax"},
 		Inputs: []Input{
 			{Name: "debt", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Principal of the new loan"},
-			{Name: "alreadyTaxed", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Unpaid balance and accrued interest of a taxed loan that the same lender refinances with this one while the first borrower stays liable; 0 otherwise"},
+			{Name: "alreadyTaxed", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "For a previously taxed loan refinanced with the original lender or its assignee, unpaid principal plus accrued unpaid interest. Enter zero if the debt increases and the original borrower is released, or for any other loan"},
 			{Name: "floridaValue", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Value of the Florida real property that secures the loan"},
 			{Name: "otherValue", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Value of all other property that secures the loan; 0 if there is none"},
 		},
@@ -2342,13 +2342,13 @@ var Rules = []Rule{
 	},
 	{
 		Name: "PensionContributionCredit", Title: "Credit for employer contributions to a new retirement plan", Jurisdiction: "federal", Category: "income",
-		Unit: "cents", Doc: "the employer contribution credit for one eligible employee in the first five plan years.",
-		Law:     "IRC 45E(f)",
+		Unit: "cents", Doc: "the credit on one employee’s contributions for an employer eligible in both the first plan year and the current year. Apply the annual percentage, cap at $1,000, then reduce for headcount.",
+		Law:     "IRC 45E(f), Form 8881 lines 6a–6g, Notice 2024-2 B-2, B-3 and B-7",
 		Records: []string{"fed-employer-credits"},
 		Inputs: []Input{
-			{Name: "contribution", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Employer contribution for this employee, without the employee's own deferrals"},
-			{Name: "planYear", Unit: "count", Min: 1, Max: 100, Doc: "Year of the plan: 1 for the year it was set up"},
-			{Name: "employees", Unit: "count", Min: 0, Max: 5_000_000, Doc: "Employees paid at least $5,000 last year"},
+			{Name: "contribution", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Employer contributions deductible for this employee for this tax year under section 404(a), before the credit adjustment and excluding elective deferrals"},
+			{Name: "planYear", Unit: "count", Min: 1, Max: 100, Doc: "Tax year of the plan, counting from 1 in the year it became effective for this employer"},
+			{Name: "employees", Unit: "count", Min: 0, Max: 5_000_000, Doc: "All employees during the preceding tax year (Form 8881 line 6a). The $5,000 test concerns employer eligibility"},
 			{Name: "wages", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Employee’s section 3121(a) wages for the tax year"},
 		},
 		Conditions: []Condition{
@@ -2531,12 +2531,12 @@ var Rules = []Rule{
 	{
 		Name: "AlternativeFuelTax", Title: "Federal alternative fuel tax", Jurisdiction: "federal", Category: "excise",
 		Unit: "cents", Doc: "the federal tax on alternative fuel put into a highway vehicle or motorboat. For LPG, CNG and LNG first convert the quantity with AlternativeFuelEquivalents.",
-		Law:     "IRC 4041(a)(2), (a)(3), (d)(1)",
+		Law:     "IRC 4041(a)(2)–(3), (b), (d), (f)–(g), (m)",
 		Records: []string{"fed-fuel-alternative"},
 		Inputs: []Input{
 			{Name: "equivalents", Unit: "count", Min: 0, Max: 1_000_000_000_000, Doc: "Gallon equivalents (LPG, CNG, LNG) or gallons (other fuels)"},
-			{Name: "fuel", Unit: "choice:LPG (propane): gasoline gallon equivalents,Compressed natural gas: gasoline gallon equivalents,Liquefied natural gas: diesel gallon equivalents,P-series fuel or liquefied hydrogen,Liquid fuel from coal or biomass,Qualifying natural gas alcohol fuel without ethanol,Qualifying natural gas alcohol fuel containing ethanol", Min: 0, Max: 6, Doc: "Kind of fuel"},
-			{Name: "use", Unit: "choice:Taxable,Farm or off-highway business or other base exemption,Qualifying CNG school or intracity bus or full exemption", Min: 0, Max: 2, Doc: "Use under section 4041"},
+			{Name: "fuel", Unit: "choice:LPG (propane): gasoline gallon equivalents,Compressed natural gas: gasoline gallon equivalents,Liquefied natural gas: diesel gallon equivalents,P-series fuel or liquefied hydrogen,Coal liquid other than ethanol or methanol or liquid hydrocarbons from biomass,Qualifying natural gas alcohol fuel without ethanol,Qualifying natural gas alcohol fuel containing ethanol", Min: 0, Max: 6, Doc: "Kind of fuel"},
+			{Name: "use", Unit: "choice:Taxable,Farm or off-highway business or other base exemption,School or intracity bus under 6427(b)(2)(B) or (C) with no other exemption (CNG only),Qualifying export or vessel in foreign or possession trade", Min: 0, Max: 3, Doc: "Use under section 4041"},
 		},
 		Conditions: []Condition{
 			{Text: "Fuel is sold or used for vehicle or motorboat propulsion without prior unrecovered fuel tax.", Cite: "IRC 4041",
@@ -2846,12 +2846,13 @@ var Rules = []Rule{
 	{
 		Name: "SuperfundPetroleumTax", Title: "Superfund tax on crude oil and petroleum products", Jurisdiction: "federal", Category: "excise",
 		Unit: "cents", Doc: "the Superfund tax per barrel of petroleum, including fractional barrels.",
-		Law:     "IRC 4611(a)-(c), 4612(a)(8), (9), (b); Instructions for Form 6627 (Rev. January 2026)",
+		Law:     "IRC 4611(a)-(c), 4612(a)(8), (9), (b); Instructions for Form 6627 (Rev. January 2026), Rev. Proc. 2026-35, sec. 3.49",
 		Records: []string{"fed-superfund-petroleum"},
 		Inputs: []Input{
 			{Name: "barrels", Unit: "count", Min: 0, Max: 10_000_000_000, Doc: "Whole barrels of 42 gallons"},
 			{Name: "gallons", Unit: "count", Min: 0, Max: 41, Doc: "Gallons beyond the whole barrels"},
 			{Name: "priorTax", Unit: "choice:No,Yes", Min: 0, Max: 1, Doc: "Can you establish that section 4611 tax was already imposed on this product?"},
+			{Name: "year", Unit: "choice:2026,2027", Min: 0, Max: 1, Doc: "Calendar year of the taxable event"},
 		},
 		Conditions: []Condition{
 			{Text: "Exclude oil used on site for extraction. Handle any pipeline return credit separately.", Cite: "IRC 4611",
@@ -2863,17 +2864,17 @@ var Rules = []Rule{
 			{Text: "All petroleum in this entry has the same prior tax status. Separate products with documented prior section 4611 tax.", Cite: "IRC 4612",
 				Source: "federal/usc/sections/s4612.txt", Quote: "No tax shall be imposed by section 4611 with respect to any petroleum product if the person who would be liable for such tax establishes that a prior tax imposed by such section has been imposed with respect to such product."},
 		},
-		call: func(a []int64) (int64, error) { return SuperfundPetroleumTax(a[0], a[1], a[2]) },
+		call: func(a []int64) (int64, error) { return SuperfundPetroleumTax(a[0], a[1], a[2], a[3]) },
 	},
 	{
 		Name: "SuperfundChemicalTax", Title: "Superfund tax on chemicals", Jurisdiction: "federal", Category: "excise",
 		Unit: "cents", Doc: "the manufacturer's or importer's tax on one of the 42 listed chemicals, per ton of 2,000 pounds, part tons in proportion.",
-		Law:     "IRC 4661(b), 4662(a)(4), (5)",
+		Law:     "IRC 4661(b), 4662(a)–(c), (e)",
 		Records: []string{"fed-superfund-chemicals"},
 		Inputs: []Input{
 			{Name: "tons", Unit: "qty", Min: 0, Max: 100_000_000_000, Doc: "Tons of 2,000 pounds (gases: the equivalent volume), in hundredths"},
 			{Name: "chemical", Unit: "choice:Acetylene,Benzene,Butane,Butylene,Butadiene,Ethylene,Methane,Naphthalene,Propylene,Toluene,Xylene,Ammonia,Antimony,Antimony trioxide,Arsenic,Arsenic trioxide,Barium sulfide,Bromine,Cadmium,Chlorine,Chromium,Chromite,Potassium dichromate,Sodium dichromate,Cobalt,Cupric sulfate,Cupric oxide,Cuprous oxide,Hydrochloric acid,Hydrogen fluoride,Lead oxide,Mercury,Nickel,Phosphorus,Stannous chloride,Stannic chloride,Zinc chloride,Zinc sulfate,Potassium hydroxide,Sodium hydroxide,Sulfuric acid,Nitric acid", Min: 0, Max: 41, Doc: "Chemical"},
-			{Name: "use", Unit: "choice:Taxable,Qualifying fuel,Qualifying fertilizer,Qualifying feed,Exempt export,Qualifying recycled metal,Other exemption or deferral", Min: 0, Max: 6, Doc: "Does this chemical qualify for an exemption under section 4662?"},
+			{Name: "use", Unit: "choice:Taxable,Motor or diesel or aviation or jet fuel or its production,Qualified fertilizer (methane only to make ammonia),Qualified animal feed (methane only to make ammonia),Manufacturer or producer sale for export with proof,Qualifying US recycling of chromium or cobalt or nickel,Portion derived from coal,Registered inventory exchange with notice,Sulfuric acid solely from on-site air pollution control,Transitory presence in qualifying extraction without removal,Separated xylene isomer neither imported nor exported,Registered intermediate hydrocarbon stream before separation,Other fuel use (methane or butane only)", Min: 0, Max: 12, Doc: "Which section 4662 use applies? A use outside its listed chemicals gets the regular rate"},
 		},
 		Conditions: []Condition{
 			{Text: "Check section 4662 exceptions and deferrals, including nonfuel use of methane or butane.", Cite: "IRC 4662",
@@ -4013,13 +4014,13 @@ var Rules = []Rule{
 	},
 	{
 		Name: "FloridaEstimatedTaxInterest", Title: "Interest on underpaid Florida corporate estimates", Jurisdiction: "florida", Category: "penalty",
-		Unit: "cents", Doc: "interest on an underpaid instalment of Florida corporate income tax. The statute says 12% a year; the Department's Form F-2220 uses its floating rate, which changes in January and July. With the floating rate, calculate the days of each period separately and add.",
-		Law:     "s. 220.34(2)(a), Fla. Stat. (2026)",
+		Unit: "cents", Doc: "interest for one rate period on an underpaid instalment. Multiply by days in the period and the published daily factor. Calculate each period separately.",
+		Law:     "s. 220.807, Fla. Stat. (2026), Rules 12C-1.034(9)(i), 12C-1.343(5)–(6), TIP 26ADM-06",
 		Records: []string{"fl-corporate-estimated-tax"},
 		Inputs: []Input{
 			{Name: "underpayment", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Amount underpaid during these days. A later payment first covers its own instalment; only the rest of it reduces this amount, and then the days before and after it are calculated separately"},
 			{Name: "days", Unit: "count", Min: 0, Max: 500, Doc: "Days from the instalment date to payment or to the 1st day of the 5th month after the year, whichever is earlier. For a year that ends on June 30 and began before 2026, it is the 4th month"},
-			{Name: "basis", Unit: "choice:12% a year (statute),Form F-2220: January to December 2025,Form F-2220: January to June 2026,Form F-2220: July to December 2026,Form F-2220: January to June 2027", Min: 0, Max: 4, Doc: "Which rate to use: the statute's, or the form's for the period in which the days fall"},
+			{Name: "period", Unit: "choice:January to December 2025,January to June 2026,July to December 2026,January to June 2027", Min: 0, Max: 3, Doc: "When the days of underpayment fall"},
 		},
 		Conditions: []Condition{
 			{Text: "At the start of the tax year the company could expect to owe more than $2,500 of Florida corporate income tax for the year", Cite: "s. 220.24(1), Fla. Stat. (2026)",
@@ -5710,7 +5711,7 @@ var Rules = []Rule{
 	},
 	{
 		Name: "BalHarbourResortTaxCommission", Title: "Bal Harbour resort tax: operator's commission", Jurisdiction: "miami-dade", Category: "excise",
-		Unit: "cents", Doc: "the Bal Harbour commission of 2% per tax column, with no maximum.",
+		Unit: "cents", Doc: "the Bal Harbour commission of 2% per tax column, with no maximum. Only the 2023 packet supports this rate.",
 		Law:     "Bal Harbour Village resort tax packet (2023), item 5",
 		Records: []string{"mdc-bal-harbour-resort-tax"},
 		Inputs: []Input{
@@ -5735,8 +5736,8 @@ var Rules = []Rule{
 	},
 	{
 		Name: "BalHarbourResortTaxLatePenalty", Title: "Bal Harbour resort tax: late penalty", Jurisdiction: "miami-dade", Category: "penalty",
-		Unit: "cents", Doc: "the Bal Harbour penalty for paying resort tax late: 10% of the tax, and a second 10% of the tax if it is still unpaid after the 30th day following the date it became delinquent. Each penalty is rounded to the cent. Interest is separate.",
-		Law:     "Bal Harbour Village Code s. 18-38; resort tax packet (2023), item 7",
+		Unit: "cents", Doc: "the Bal Harbour penalty for paying resort tax late: 10% of the tax, and a second 10% of the tax if it is still unpaid after the 30th day following the date it became delinquent. Each penalty is rounded to the cent. Interest is separate. The 2023 packet bases both penalties on tax alone ($200 total on $1,000). The FY 2027 fee schedule could include the first penalty in the second base ($210 total). Confirm with the village.",
+		Law:     "Bal Harbour Village resort tax packet (2023), item 7(a)–(b), and FY 2027 Fee Schedule, s. 18-38",
 		Records: []string{"mdc-bal-harbour-resort-tax"},
 		Inputs: []Input{
 			{Name: "tax", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Resort tax that was not paid on time"},
@@ -5763,7 +5764,7 @@ var Rules = []Rule{
 	},
 	{
 		Name: "BalHarbourResortTaxInterest", Title: "Bal Harbour resort tax: interest", Jurisdiction: "miami-dade", Category: "penalty",
-		Unit: "cents", Doc: "Bal Harbour interest on late resort tax: 1% of the tax for each month or part of a month since it became delinquent. Rounded once.",
+		Unit: "cents", Doc: "Bal Harbour interest on late resort tax: 1% of the tax for each month or part of a month since it became delinquent. Rounded once. Only the 2023 packet supports this rate.",
 		Law:     "Bal Harbour Village resort tax packet (2023), item 7(d)",
 		Records: []string{"mdc-bal-harbour-resort-tax"},
 		Inputs: []Input{
@@ -5790,7 +5791,7 @@ var Rules = []Rule{
 	},
 	{
 		Name: "BalHarbourResortTaxFraudPenalty", Title: "Bal Harbour resort tax: fraud penalty", Jurisdiction: "miami-dade", Category: "penalty",
-		Unit: "cents", Doc: "the extra 25% of the tax charged in Bal Harbour when nonpayment is due to fraud, on top of the late penalties.",
+		Unit: "cents", Doc: "the extra 25% of the tax charged in Bal Harbour when nonpayment is due to fraud, on top of the late penalties. Only the 2023 packet supports this rate.",
 		Law:     "Bal Harbour Village resort tax packet (2023), item 7(c)",
 		Records: []string{"mdc-bal-harbour-resort-tax"},
 		Inputs: []Input{
@@ -6102,13 +6103,15 @@ var Rules = []Rule{
 	},
 	{
 		Name: "LocalBusinessTax", Title: "County Local Business Tax receipt", Jurisdiction: "miami-dade", Category: "fee",
-		Unit: "cents", Doc: "the yearly county business tax, with a supplement for each unit beyond those included. The only complete published schedule that could be opened is from 2012: confirm the amount.",
-		Law:     "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees; Miami-Dade County Code ch. 8A",
+		Unit: "cents", Doc: "the yearly county business tax, with a supplement for each unit beyond those included. The fees come from Appendix E of a February 2012 draft report for Miami-Dade County Citizens’ Independent Transportation Trust. Confirm the amount with the county.",
+		Law:     "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust; Miami-Dade County Code ch. 8A",
 		Records: []string{"mdc-local-business-tax-county"},
 		Inputs: []Input{
-			{Name: "category", Unit: "choice:Administrative Office/Operation Center,Adult Day Care Facility,Advertising Space Rental,Amusement Facility / Device (non coin),Apartments / Hotel / Motel / Boarding Home,Assisted Living Facility,Attorney,Attorney Branch Office,Auctioneering Service,Auditorium / Playhouse / Stadium,Auto / Truck / Van Sales,Auto / Truck / Van Service,Auto Tag Branch,Bail Bonds Business,Automated Teller Machine,Bank/Savings/Trust Co.,Banking Facility,Barber / Beauty Shop / Service,Blood Bank,Body / Paint / Repair Shop,Cable TV Franchise,Carnival / Circus (sponsored),Carnival / Circus (not sponsored) - per day,Catering Service,Cemetery / Crematories,Child Day Care Facility,Cleaner / Laundry / Alterations,Clinic / Medical Center / Dialysis,Collection / Credit Service,Contractors / Construction Industry,Consultant,Courier Drop Box,Cruise Line / Dinner Cruise - per ship,Dealer in Intangible Personal Property (10 employees assumed included),Dealer Used Motor Vehicle Parts,Educational / Training Institution,Electrolysis Service,Employee Leasing Service,Farmers Market,Film Industry,Flea Market,Fortune Teller,Funeral Home,Guard Patrol Agency,Hall for Hire,Health / Dental (Prepaid) Maintenance Organization,Health Testing - Invasive,Health Testing - Non Invasive,Home Health Care Agency,Home Health Care Provider,Hospital / Emergency Room,Ice Cream Vendor,Insurance Adjuster,Junk Dealer / Junk Yard,Locksmith Service,Lunch Wagon / Truck,Manufacturing,Massage Establishment,Mobile Home Park,Moving / Storage (Local),Multiple Service Business,Nursing / Convalescent Home,Packing / Processing (Farm Products),Pari-Mutuel Wagering,Passenger Transportation Service,Pawnbroker,Peddler,Permanent Exhibit / Admission Facility,Pest Control Service,Pharmacy Retail,Physical / Occupational Therapy Ctr,Prescription Drug Wholesaler,Private Investigative Agency,Professional Assn./ Branch Office,Repossessing Service,Sales (Non-Retail),Sales (Retail),Satellite TV,Scrap Metal Processing,Self Storage,Service Industry,Slaughter House,Tangible Property Dealer,Tattoo Studio,Temporary Employment Agency,Time Share Property,Title Insurance / Abstract Co.,Towing Truck,Traveling Junk Dealer,Used Motor Vehicle Parts Dealer,Veterinary Clinic", Min: 0, Max: 90, Doc: "Business category"},
+			{Name: "category", Unit: "choice:Administrative Office/Operation Center,Adult Day Care Facility,Advertising Space Rental,Amusement Facility / Device (non coin),Apartments / Hotel / Motel / Boarding Home,Assisted Living Facility,Attorney,Attorney Branch Office,Auctioneering Service,Auditorium / Playhouse / Stadium,Auto / Truck / Van Sales,Auto / Truck / Van Service,Auto Tag Branch,Bail Bonds Business,Automated Teller Machine,Bank/Savings/Trust Co.,Banking Facility,Barber / Beauty Shop / Service,Blood Bank,Body / Paint / Repair Shop,Cable TV Franchise,Carnival / Circus (sponsored),Carnival / Circus (not sponsored) - per day,Catering Service,Cemetery / Crematories,Child Day Care Facility,Cleaner / Laundry / Alterations,Clinic / Medical Center / Dialysis,Collection / Credit Service,Contractors / Construction Industry,Consultant,Courier Drop Box,Cruise Line / Dinner Cruise - per ship,Dealer in Intangible Personal Property (confirmed additional employees only),Dealer Used Motor Vehicle Parts,Educational / Training Institution,Electrolysis Service,Employee Leasing Service,Farmers Market,Film Industry,Flea Market,Fortune Teller,Funeral Home,Guard Patrol Agency,Hall for Hire,Health / Dental (Prepaid) Maintenance Organization,Health Testing - Invasive,Health Testing - Non Invasive,Home Health Care Agency,Home Health Care Provider,Hospital / Emergency Room,Ice Cream Vendor,Insurance Adjuster,Junk Dealer / Junk Yard,Locksmith Service,Lunch Wagon / Truck,Manufacturing,Massage Establishment,Mobile Home Park,Moving / Storage (Local),Multiple Service Business,Nursing / Convalescent Home,Packing / Processing (Farm Products),Pari-Mutuel Wagering,Passenger Transportation Service,Pawnbroker,Peddler,Permanent Exhibit / Admission Facility,Pest Control Service,Pharmacy Retail,Physical / Occupational Therapy Ctr,Prescription Drug Wholesaler,Private Investigative Agency,Professional Assn./ Branch Office,Repossessing Service,Sales (Non-Retail),Sales (Retail),Satellite TV,Scrap Metal Processing,Self Storage,Service Industry,Slaughter House,Tangible Property Dealer,Tattoo Studio,Temporary Employment Agency,Time Share Property,Title Insurance / Abstract Co.,Towing Truck,Traveling Junk Dealer,Used Motor Vehicle Parts Dealer,Veterinary Clinic", Min: 0, Max: 90, Doc: "Business category"},
 			{Name: "area", Unit: "choice:Inside a municipality,Unincorporated area", Min: 0, Max: 1, Doc: "Where the business is"},
-			{Name: "units", Unit: "count", Min: 1, Max: 1_000_000, Doc: "Peak employees at any time during the tax year, rooms, spaces, trucks, days or ships, whichever the category counts; ignored for categories with one amount"},
+			{Name: "units", Unit: "count", Min: 1, Max: 1_000_000, Doc: "Peak employees during the tax year, trucks, days or ships. Enter 1 for flat fees, lodging, mobile home parks and dealers in intangible property"},
+			{Name: "roomsOrSpaces", Unit: "count", Min: 5, Max: 1_000_000, Doc: "Apartments, hotels, motels, boarding homes, mobile home parks or time shares only. The schedule starts at 5 units or spaces. Enter 5 for other categories"},
+			{Name: "additionalEmployees", Unit: "count", Min: 0, Max: 1_000_000, Doc: "Dealers in intangible property only. How many additional employees did the county confirm are chargeable? The schedule gives no threshold. Enter 0 for other categories"},
 		},
 		Conditions: []Condition{
 			{Text: "I confirmed that the 2012 schedule applies to this receipt and includes the additional 50% levy.", Cite: "Miami-Dade, Beacon Council report on local business taxes",
@@ -6124,12 +6127,12 @@ var Rules = []Rule{
 			{Text: "I have excluded vehicles delivering goods from a business that already paid the tax.", Cite: "s. 205.063, Fla. Stat.",
 				Source: "florida/statutes/txt/ch205.txt", Quote: "Vehicles used by any person receipted under this chapter for the sale and delivery of tangible personal property at wholesale or retail from his or her place of business on which a business tax is paid may not be construed to be separate places of business"},
 		},
-		call: func(a []int64) (int64, error) { return LocalBusinessTax(a[0], a[1], a[2]) },
+		call: func(a []int64) (int64, error) { return LocalBusinessTax(a[0], a[1], a[2], a[3], a[4]) },
 	},
 	{
 		Name: "LocalBusinessTaxEatingPlace", Title: "County business tax: eating establishment", Jurisdiction: "miami-dade", Category: "fee",
-		Unit: "cents", Doc: "the yearly county business tax of a restaurant or other eating place, by number of seats. The only complete published schedule that could be opened is from 2012: confirm the amount.",
-		Law:     "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees; Miami-Dade County Code ch. 8A",
+		Unit: "cents", Doc: "the yearly county business tax of a restaurant or other eating place, by number of seats. The fees come from Appendix E of a February 2012 draft report for Miami-Dade County Citizens’ Independent Transportation Trust. Confirm the amount with the county.",
+		Law:     "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust; Miami-Dade County Code ch. 8A",
 		Records: []string{"mdc-local-business-tax-county"},
 		Inputs: []Input{
 			{Name: "seats", Unit: "count", Min: 1, Max: 1_000_000, Doc: "Number of seats"},
@@ -6149,8 +6152,8 @@ var Rules = []Rule{
 	},
 	{
 		Name: "LocalBusinessTaxParking", Title: "County business tax: parking facility", Jurisdiction: "miami-dade", Category: "fee",
-		Unit: "cents", Doc: "the yearly county business tax of a parking facility, by number of spaces. The only complete published schedule that could be opened is from 2012: confirm the amount.",
-		Law:     "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees; Miami-Dade County Code ch. 8A",
+		Unit: "cents", Doc: "the yearly county business tax of a parking facility, by number of spaces. The fees come from Appendix E of a February 2012 draft report for Miami-Dade County Citizens’ Independent Transportation Trust. Confirm the amount with the county.",
+		Law:     "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust; Miami-Dade County Code ch. 8A",
 		Records: []string{"mdc-local-business-tax-county"},
 		Inputs: []Input{
 			{Name: "spaces", Unit: "count", Min: 1, Max: 1_000_000, Doc: "Number of spaces"},
@@ -6170,8 +6173,8 @@ var Rules = []Rule{
 	},
 	{
 		Name: "LocalBusinessTaxOfficeSpace", Title: "County business tax: renting out commercial space", Jurisdiction: "miami-dade", Category: "fee",
-		Unit: "cents", Doc: "the yearly county business tax on commercial, industrial or office space, by total square feet. The only complete published schedule that could be opened is from 2012: confirm the amount.",
-		Law:     "Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current Business Fees; Miami-Dade County Code ch. 8A",
+		Unit: "cents", Doc: "the yearly county business tax on commercial, industrial or office space, by total square feet. The fees come from Appendix E of a February 2012 draft report for Miami-Dade County Citizens’ Independent Transportation Trust. Confirm the amount with the county.",
+		Law:     "Current Business Fees, Appendix E of the February 2012 draft transit study prepared for Miami-Dade County Citizens’ Independent Transportation Trust; Miami-Dade County Code ch. 8A",
 		Records: []string{"mdc-local-business-tax-county"},
 		Inputs: []Input{
 			{Name: "squareFeet", Unit: "count", Min: 1, Max: 1_000_000_000, Doc: "Number of squareFeet"},
