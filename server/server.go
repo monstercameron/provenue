@@ -80,6 +80,9 @@ func describe(r kernel.Rule) api.Rule {
 		}
 		out.Inputs = append(out.Inputs, ri)
 	}
+	for _, c := range r.Conditions {
+		out.Conditions = append(out.Conditions, api.Condition(c))
+	}
 	return out
 }
 

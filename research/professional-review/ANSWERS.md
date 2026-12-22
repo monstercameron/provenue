@@ -25,9 +25,10 @@
 
 | Case a | Case b | Case c |
 |---:|---:|---:|
-| $62.50 | $20,000.00 | $40,000.00 |
+| $62.50 | $20,000.00 | $20,000.00 |
 
-- Proved: Self-dealing and excess benefits: the insider's tax has no limit, the manager's stops at $20,000. Limits: knowledge and reasonable cause are for the caller; all managers together share one limit.
+- Proved: Self-dealing and excess benefits: the insider's tax has no limit, the manager's stops at $20,000. Limits: knowledge is a condition of the rule. All managers together share one limit for an act (4941(c)(1), (2)).
+- Proved: The later value counts only for the second tax: $1,000 that rose to $1,500.
 
 ## 4. Bar: effective rate, tax not included (`FloridaMixedDrinksTax`)
 
@@ -178,11 +179,12 @@
 - Proved: Table-rate taxes: the chosen line's rate times the amount, to the nearest cent. Limits: that the business picked the right category is outside the kernel.
 - Proved: Table-rate taxes are never negative and grow with the amount.
 
-## 20. Income tax withheld from gambling winnings (`GamblingWinningsWithheld`)
+## 20. Regular income tax withheld from gambling winnings (`GamblingWinningsWithheld`)
 
 | Case a | Case b | Case c |
 |---:|---:|---:|
 | $0.00 | $0.00 | $0.00 |
 
-- Proved: Gambling winnings: 24% of everything once winnings less the bet pass $5,000. Limits: slot machines, keno and bingo are exempt and must not be entered. Whether backup withholding applies instead is not decided here.
+- Proved: Gambling winnings: 24% of everything once winnings less the bet pass $5,000. Limits: slot machines, keno, bingo and winners under the withholding tax for foreign persons are conditions of the rule. Whether backup withholding applies instead is not decided here.
+- Proved: Identical bets are one bet: two tickets for $3,000 each are withheld on, two bets at 100 to 1 are not.
 - Proved: The gambling cliff at $5,000, and the bet rate is the fourth lowest rate in the tables.

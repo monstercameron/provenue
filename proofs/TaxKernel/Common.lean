@@ -13,6 +13,9 @@ instance : Sub Expr := ⟨.sub⟩
 instance : Mul Expr := ⟨.mul⟩
 instance : Div Expr := ⟨.div⟩
 
+/-- A condition quoted from a section of the Internal Revenue Code. -/
+def ircIf (text sec cite quote : String) : Condition := ⟨text, "IRC " ++ cite, s!"federal/usc/sections/s{sec}.txt", quote⟩
+
 /-- $10 billion, the largest dollar amount the kernel accepts for one item. -/
 def maxAmt : Int := 1000000000000
 

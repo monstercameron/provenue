@@ -5,10 +5,10 @@ Not all proved rules are equally well supported. A theorem always gives three th
 
 | Shape | Rules | with a theorem about this rule or at most two others | reached by outside cases | second specification from the law | none of the last two |
 |---|---:|---:|---:|---:|---:|
-| compound | 180 | 164 | 34 | 17 | 129 |
-| table | 93 | 59 | 14 | 3 | 76 |
-| rate | 90 | 64 | 11 | 0 | 79 |
-| **All** | 363 | 287 | 59 | 20 | 284 |
+| compound | 182 | 167 | 34 | 17 | 131 |
+| table | 91 | 58 | 14 | 3 | 74 |
+| rate | 91 | 65 | 11 | 0 | 80 |
+| **All** | 364 | 290 | 59 | 20 | 285 |
 
 The shape is read from the printed rule by a script (`tools/evidence.py`). "Second specification" means a program written from the law by an agent of another provider that saw neither the rule nor our research (`bench/hard20/`).
 
@@ -83,11 +83,11 @@ The shape is read from the printed rule by a script (`tools/evidence.py`). "Seco
 | `BonusDepreciation` | rate | 1 | 0 |  |
 | `ExcessBusinessLoss` | table | 1 | 0 |  |
 | `UnrelatedBusinessIncomeTax` | compound | 2 | 0 |  |
-| `TipCredit` | compound | 1 | 0 |  |
+| `TipCredit` | compound | 2 | 0 |  |
 | `HealthPlanResearchFee` | table | 1 | 0 |  |
 | `MisclassifiedWorkerTax` | compound | 1 | 0 | agrees |
 | `NonresidentAlienAddOn` | compound | 3 | 0 |  |
-| `GamblingWinningsWithheld` | compound | 2 | 0 |  |
+| `GamblingWinningsWithheld` | compound | 3 | 0 |  |
 | `FutaCreditAdjustment` | compound | 2 | 1 |  |
 | `FutaTaxForYear` | compound | 1 | 1 |  |
 | `FarmWagesTaxable` | compound | 1 | 0 |  |
@@ -98,6 +98,7 @@ The shape is read from the printed rule by a script (`tools/evidence.py`). "Seco
 | `ForeignPersonWithholding` | table | 1 | 0 |  |
 | `ForeignSellerWithholding` | compound | 1 | 0 |  |
 | `ForeignPartnerWithholding` | table | 1 | 0 |  |
+| `PartnershipInterestSaleWithholding` | rate | 1 | 0 |  |
 | `LateReturnPenalty` | compound | 4 | 0 | agrees |
 | `LatePaymentPenalty` | compound | 3 | 0 |  |
 | `CorporateEstimatedInstallment` | compound | 2 | 1 |  |
@@ -113,13 +114,13 @@ The shape is read from the printed rule by a script (`tools/evidence.py`). "Seco
 | `IsSubstantialUnderstatement` | compound | 2 | 0 |  |
 | `BadCheckPenalty` | compound | 1 | 0 |  |
 | `ExcessiveRefundClaimPenalty` | rate | 0 | 0 |  |
-| `ProhibitedTransactionTax` | table | 1 | 0 |  |
+| `ProhibitedTransactionTax` | compound | 1 | 0 |  |
 | `RetirementPlanExciseTax` | table | 1 | 0 |  |
 | `ExcessParachutePayment` | compound | 2 | 0 |  |
 | `GoldenParachuteTax` | compound | 2 | 1 |  |
 | `FoundationInvestmentIncomeTax` | rate | 0 | 0 |  |
-| `SelfDealingTax` | table | 0 | 0 |  |
-| `SelfDealingManagerTax` | compound | 0 | 0 |  |
+| `SelfDealingTax` | compound | 1 | 0 |  |
+| `SelfDealingManagerTax` | compound | 1 | 0 |  |
 | `ExcessBenefitTax` | table | 0 | 0 |  |
 | `ExcessBenefitManagerTax` | rate | 0 | 0 |  |
 | `ExemptOrganizationExecutivePayTax` | compound | 1 | 0 |  |
@@ -242,7 +243,7 @@ The shape is read from the printed rule by a script (`tools/evidence.py`). "Seco
 | `FloridaDailyInterestFactor` | rate | 2 | 0 |  |
 | `FloridaInterest` | compound | 4 | 0 |  |
 | `FloridaCollectionFee` | rate | 1 | 0 |  |
-| `FloridaCorporateInstallment` | compound | 1 | 0 |  |
+| `FloridaCorporateInstallment` | compound | 2 | 0 |  |
 | `FloridaCorporateUnderpayment` | compound | 1 | 0 |  |
 | `FloridaEstimatedTaxPenalty` | compound | 1 | 0 |  |
 | `FloridaEstimatedTaxInterest` | compound | 1 | 0 |  |

@@ -19,9 +19,11 @@ structure Flat where
   doc : String
   input : Input
   rate : Param
+  /-- facts the rule does not test, see `Rule.conditions` -/
+  conditions : List Condition := []
 
 def Flat.rule (f : Flat) : Rule :=
-  { fn := f.fn, title := f.title, jur := f.jur, cat := f.cat, records := f.records, cite := f.cite, doc := f.doc
+  { fn := f.fn, title := f.title, jur := f.jur, cat := f.cat, records := f.records, cite := f.cite, doc := f.doc, conditions := f.conditions
     inputs := [f.input], body := atRate (v 0) f.rate }
 
 /-- An amount per unit: gallons, tons, employees. The unit rate is in millionths of a dollar so that rates such as $0.194 are exact. -/
@@ -35,13 +37,15 @@ structure PerUnit where
   doc : String
   input : Input
   rate : Param
+  /-- facts the rule does not test, see `Rule.conditions` -/
+  conditions : List Condition := []
 
 /-- Millionths of a dollar in one cent. -/
 def ucentsPerCent : Param :=
   { name := "microsPerCent", value := 10000, unit := "scale", shown := "", cite := "", source := "", quote := "" }
 
 def PerUnit.rule (f : PerUnit) : Rule :=
-  { fn := f.fn, title := f.title, jur := f.jur, cat := f.cat, records := f.records, cite := f.cite, doc := f.doc
+  { fn := f.fn, title := f.title, jur := f.jur, cat := f.cat, records := f.records, cite := f.cite, doc := f.doc, conditions := f.conditions
     inputs := [f.input], body := halfUp.app [v 0 * f.rate, ucentsPerCent] }
 
 /-- So much on each $100 "or fraction thereof". -/
@@ -55,13 +59,15 @@ structure PerHundred where
   doc : String
   input : Input
   rate : Param
+  /-- facts the rule does not test, see `Rule.conditions` -/
+  conditions : List Condition := []
 
 /-- $100 in cents. -/
 def hundredDollars : Param :=
   { name := "hundredDollars", value := 10000, unit := "scale", shown := "", cite := "", source := "", quote := "" }
 
 def PerHundred.rule (f : PerHundred) : Rule :=
-  { fn := f.fn, title := f.title, jur := f.jur, cat := f.cat, records := f.records, cite := f.cite, doc := f.doc
+  { fn := f.fn, title := f.title, jur := f.jur, cat := f.cat, records := f.records, cite := f.cite, doc := f.doc, conditions := f.conditions
     inputs := [f.input], body := ceilDiv.app [v 0, hundredDollars] * f.rate }
 
 theorem Flat.eval (f : Flat) (x : Int) : f.rule.run [x] = (x * f.rate.value + 100000 / 2) / 100000 := rfl

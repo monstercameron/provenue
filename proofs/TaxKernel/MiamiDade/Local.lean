@@ -375,28 +375,43 @@ def sewerGrayCharge : Param := ⟨"mdcSewerGraywaterConnectionRate", 2800000, "u
 def placeInput : Input := choice "place" "Where the property is" ["Elsewhere in the county", "Miami Beach", "Bal Harbour", "Surfside"]
 def rentInput : Input := amt "rent" "Charge for the room or other lodging rented for six months or less, before taxes"
 
+/-- Who is exempt from the state's tax on lodging is exempt from the county's three taxes too: ss. 125.0104(3)(a)1. and 212.0305 refer to chapter 212. -/
+def lodgingIf (cite quote text : String) : Condition := ⟨text, s!"s. {cite}, Fla. Stat. (2026)", "florida/statutes/txt/ch212.txt", quote⟩
+def lodgingConditions : List Condition :=
+  [lodgingIf "212.03(7)(a)" "Full-time students enrolled in an institution offering postsecondary education and military personnel currently on active duty who reside in the facilities described in subsection (1) shall be exempt from the tax imposed by this section."
+     "The guest is not a full-time college student or on active duty in the military",
+   lodgingIf "212.03(7)(a), (c)" "any person who resides in any building or group of buildings intended primarily for lease or rent to persons as their permanent or principal place of residence."
+     "The building mainly serves guests who stay for a short time, and is not meant as a permanent home for its tenants",
+   lodgingIf "212.03(4)" "any person who shall have entered into a bona fide written lease for longer than 6 months in duration for continuous residence at any one hotel"
+     "The guest has no written lease for more than 6 months and has not already lived there, and paid the tax, for 6 months"]
+
 def touristTax : Rule :=
   { fn := "TouristDevelopmentTax", title := "Tourist development tax on rooms", jur := "miami-dade", cat := "excise"
     records := ["mdc-tourist-development-tax"], cite := "s. 125.0104(3)(c), Fla. Stat. (2026); Miami-Dade County Code s. 29-51"
+    conditions := lodgingConditions
     doc := "the county's 2% tax on lodging rented for six months or less. Not due in Miami Beach, Bal Harbour or Surfside, which have their own resort tax."
     inputs := [rentInput, placeInput], body := .ifEq (v 1) 0 (atRate (v 0) touristRate) 0 }
 def sportsTax : Rule :=
   { fn := "ProfessionalSportsTax", title := "Professional sports facility tax on rooms", jur := "miami-dade", cat := "excise"
     records := ["mdc-professional-sports-tax"], cite := "s. 125.0104(3)(l), Fla. Stat. (2026); Miami-Dade County Code ss. 29-51, 29-54"
+    conditions := lodgingConditions
     doc := "the county's 1% tax on lodging for the professional sports facility. Not due in Miami Beach, Bal Harbour or Surfside."
     inputs := [rentInput, placeInput], body := .ifEq (v 1) 0 (atRate (v 0) sportsRate) 0 }
 def conventionTax : Rule :=
   { fn := "ConventionDevelopmentTax", title := "Convention development tax on rooms", jur := "miami-dade", cat := "excise"
     records := ["mdc-convention-development-tax"], cite := "s. 212.0305(4)(b), Fla. Stat. (2026); Miami-Dade County Code s. 29-60"
+    conditions := lodgingConditions
     doc := "the county's 3% convention development tax on lodging. It is due in Miami Beach, on top of the city's resort tax, but not in Bal Harbour or Surfside."
     inputs := [rentInput, placeInput], body := .ifLe (v 1) 1 (atRate (v 0) conventionRate) 0 }
 
-def resortFlat (fn title city record cite what doc : String) (rate : Param) : Flat :=
-  { fn := fn, title := title, jur := "miami-dade", cat := "excise", records := [record], cite := cite, doc := s!"the {city} resort tax on {doc}", input := amt what (if what = "rent" then rentInput.doc else "Price of the food and drink sold, before taxes"), rate := rate }
+def resortFlat (fn title city record cite what doc : String) (rate : Param) (conditions : List Condition := []) : Flat :=
+  { fn := fn, title := title, jur := "miami-dade", cat := "excise", records := [record], cite := cite, doc := s!"the {city} resort tax on {doc}", input := amt what (if what = "rent" then rentInput.doc else "Price of the food and drink sold, before taxes"), rate := rate, conditions := conditions }
 def beachRooms : Flat := resortFlat "MiamiBeachResortTaxRooms" "Miami Beach resort tax: rooms" "City of Miami Beach's 4%" "mdc-miami-beach-resort-tax" "Miami Beach City Code ch. 102, art. IV" "rent" "room rent for six months or less." beachRoomRate
 def beachFood : Flat := resortFlat "MiamiBeachResortTaxFood" "Miami Beach resort tax: food and drink" "City of Miami Beach's 2%" "mdc-miami-beach-resort-tax" "Miami Beach City Code ch. 102, art. IV" "sales" "food and drink sold in restaurants, bars and nightclubs." beachFoodRate
 def balRooms : Flat := resortFlat "BalHarbourResortTaxRooms" "Bal Harbour resort tax: rooms" "Village of Bal Harbour's 4%" "mdc-bal-harbour-resort-tax" "Bal Harbour Village Code s. 18-29" "rent" "room rent." balRoomRate
 def balFood : Flat := resortFlat "BalHarbourResortTaxFood" "Bal Harbour resort tax: food and drink" "Village of Bal Harbour's 2%" "mdc-bal-harbour-resort-tax" "Bal Harbour Village Code s. 18-29" "sales" "food and drink sold at retail. Alcohol sold for consumption elsewhere is not taxed." balFoodRate
+  [⟨"The law requires this place of business to have a license from the Florida Department of Business and Professional Regulation", "Bal Harbour Village Code s. 18-29; Village schedule of fees, fiscal year 2027", "miami-dade/pubs/balharbour-fees-fy2027.txt",
+    "Resort Tax on Food & Beverage 2% retail sale price of all items of food or beverages sold at retail, Sec. 18-29 at any place of business in the Village required by law to be licensed by the Florida Department of Business and Professional Regulation"⟩]
 def surfRooms : Flat := resortFlat "SurfsideResortTaxRooms" "Surfside resort tax: rooms" "Town of Surfside's 4%" "mdc-surfside-resort-tax" "Surfside Town Code s. 70-109" "rent" "room rent." surfRoomRate
 def surfFood : Flat := resortFlat "SurfsideResortTaxFood" "Surfside resort tax: food and drink" "Town of Surfside's 2%" "mdc-surfside-resort-tax" "Surfside Town Code s. 70-109" "sales" "food and drink sold at retail, including alcohol to take away." surfFoodRate
 
@@ -405,7 +420,8 @@ def lodgingRecords : List String :=
 def roomTaxesLocal : Rule :=
   { fn := "LocalRoomTaxes", title := "All county and city taxes on a room", jur := "miami-dade", cat := "excise", records := lodgingRecords
     cite := "ss. 125.0104, 212.0305(4)(b), Fla. Stat. (2026); municipal resort tax codes"
-    doc := "the local taxes on lodging at one place: tourist development, professional sports and convention development taxes or the city resort tax, each rounded to the cent. State sales tax is separate."
+    conditions := lodgingConditions
+    doc := "the local taxes on an ordinary taxable stay at one place: tourist development, professional sports and convention development taxes or the city resort tax, each rounded to the cent. State sales tax is separate."
     inputs := [rentInput, placeInput]
     body :=
       .letE "resort" (.ifEq (v 1) 1 (beachRooms.rule.app [v 0]) (.ifEq (v 1) 2 (balRooms.rule.app [v 0]) (.ifEq (v 1) 3 (surfRooms.rule.app [v 0]) 0))) <|
@@ -413,13 +429,16 @@ def roomTaxesLocal : Rule :=
 def salesTaxHere : Rule :=
   { fn := "MiamiDadeSalesTax", title := "Sales tax on a sale in Miami-Dade", jur := "miami-dade", cat := "sales", records := ["mdc-discretionary-sales-surtax", "fl-sales-tax-general", "fl-discretionary-surtax"]
     cite := "ss. 212.05, 212.054, 212.055, 212.12(10), Fla. Stat. (2026); Form DR-15DSS (2026)"
-    doc := "state sales tax of 6% plus Miami-Dade's 1% surtax on one sale. On a single item of tangible property the surtax stops at $5,000."
-    inputs := [amt "price" "Taxable sales price of the item, service or rental", ⟨"singleItem", "choice:No,Yes", 0, 1, "Is this one item of tangible personal property?"⟩]
+    doc := "state sales tax of 6% plus Miami-Dade's 1% surtax on one sale that is taxed at the general rate. On a single item of tangible property the surtax stops at $5,000. Items sold together to one buyer count as a single item if they are normally sold in bulk or make up a working unit. A boat has a rule of its own."
+    conditions := [⟨"The state taxes this sale at its general rate of 6%: it is not electricity, a new mobile home or the use of a coin-operated amusement machine", "s. 212.05(1)(e)1.c., (h), (n), Fla. Stat. (2026)", "florida/statutes/txt/ch212.txt",
+      "Electrical power or energy, except that the tax rate for charges for electrical power or energy is 4.35 percent."⟩]
+    inputs := [amt "price" "Taxable sales price of the item, service or rental", ⟨"singleItem", "choice:No,Yes", 0, 1, "Is this a single item of tangible property, or items sold together that are normally sold in bulk or form one working unit?"⟩]
     body := Florida.salesTax.app [v 0, salesSurtax, v 1] }
 def roomTaxesAll : Rule :=
-  { fn := "AllRoomTaxes", title := "All taxes on a room, with state sales tax", jur := "miami-dade", cat := "excise", records := lodgingRecords ++ ["mdc-discretionary-sales-surtax", "fl-sales-tax-general"]
+  { fn := "AllRoomTaxes", title := "State, county and city taxes on a room", jur := "miami-dade", cat := "excise", records := lodgingRecords ++ ["mdc-discretionary-sales-surtax", "fl-sales-tax-general"]
     cite := "ss. 125.0104, 212.03, 212.0305, 212.054, Fla. Stat. (2026); municipal resort tax codes"
-    doc := "every tax a guest pays on lodging: state sales tax with the county surtax (rounded together), plus each local lodging tax rounded separately. No tax is charged on another tax."
+    doc := "the taxes on an ordinary taxable stay of six months or less: state sales tax with the county surtax (rounded together), plus each local lodging tax rounded separately. No tax is charged on another tax."
+    conditions := lodgingConditions
     inputs := [rentInput, placeInput], body := salesTaxHere.app [v 0, 0] + roomTaxesLocal.app [v 0, v 1] }
 
 /-! ## Rules: food and drink -/
@@ -453,7 +472,10 @@ def dealerCredit : Rule :=
     body := halfUp.app [.min (v 0) dealerLimit * (dealerFirst * (rateScale / 100)) + .max 0 (v 0 - dealerLimit) * dealerRest, rateScale] }
 def surfCredit : Rule :=
   { fn := "SurfsideResortTaxCredit", title := "Surfside resort tax: operator's credit", jur := "miami-dade", cat := "excise", records := ["mdc-surfside-resort-tax"], cite := "Surfside Town Code s. 70-115"
-    doc := "the part of the resort tax a Surfside operator may keep for filing on time: 2% of the tax, at most $50 a month for each business. Nothing if the payment is late."
+    doc := "the part of the resort tax a Surfside operator may keep for collecting, recording and paying it on time: 2% of the tax, at most $50 a month for each registered business."
+    conditions :=
+      [⟨"The tax for the month is filed and paid on time", "Surfside Town Code ss. 70-115, 70-116", "miami-dade/ordinances/surfside-charter-69A.txt", "The two-percent allowance shall not be granted, nor shall any deduction be permitted, where the tax is delinquent at the time of payment"⟩,
+       ⟨"The business keeps the records and files the reports that the town requires", "Surfside Town Code s. 70-115", "miami-dade/ordinances/surfside-charter-69A.txt", "or where there is a manifest failure to maintain proper records or make proper prescribed reports."⟩]
     inputs := [amt "taxDue" "Resort tax due for the month"], body := .min (atRate (v 0) surfCreditRate) surfCreditCap }
 def balCredit : Flat :=
   { fn := "BalHarbourResortTaxCommission", title := "Bal Harbour resort tax: operator's commission", jur := "miami-dade", cat := "excise", records := ["mdc-bal-harbour-resort-tax"]

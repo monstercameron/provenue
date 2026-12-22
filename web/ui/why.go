@@ -178,13 +178,17 @@ func sentence(s string) string {
 
 // reasons is the part of an explanation that belongs to the rule and not to one number: what is proved, what is not, and the words of the law.
 func reasons(ctx context.Context, e api.ExplainResponse) h.Node {
-	return h.Div(stackWide,
+	items := []h.Item{stackWide}
+	if len(e.Rule.Conditions) > 0 {
+		items = append(items, section("This rule applies only if", conditionsNode(ctx, e.Rule.Conditions)))
+	}
+	return h.Div(append(items,
 		section("What the law says", lawNode(ctx, e.Rule.Law, e.Why.Constants)),
 		section("What is proved", theoremsNode(e.Why.Theorems)),
 		section("What the proof does not cover", h.Ul(bullets,
 			h.Li(h.T("Whether this tax applies to you. You, or this portal, chose the rule; the proof starts after that choice.")),
 			h.Li(h.T("Whether a court or a tax office reads the law the same way. The proof shows that the program does what the written rule says. People translated the law into that rule.")),
-			h.Li(h.T("The tools that must be trusted: the Lean proof checker, the program that prints Go code from the proved rule, the Go compiler, and the web pages around the kernel.")))))
+			h.Li(h.T("The tools that must be trusted: the Lean proof checker, the program that prints Go code from the proved rule, the Go compiler, and the web pages around the kernel.")))))...)
 }
 
 func theoremsNode(ts []explain.Theorem) h.Node {

@@ -341,6 +341,7 @@ const (
 	depositShortfallLeast                       = 10_000          // $100 — 26 CFR 31.6302-1(f)(1)(i)
 	foreignPersonRate                           = 30_000          // 30 percent — IRC 1441(a), 1442(a)
 	foreignFoundationRate                       = 4_000           // 4 percent — IRC 1443(b)
+	foreignScholarRate                          = 14_000          // 14 percent — IRC 1441(a), (b)
 	foreignSellerRate                           = 15_000          // 15 percent — IRC 1445(a)
 	foreignSellerHomeRate                       = 10_000          // 10 percent — IRC 1445(c)(4)
 	foreignSellerHomeExempt                     = 30_000_000      // $300,000 — IRC 1445(b)(5)
@@ -387,6 +388,7 @@ const (
 	irsRateQ3of2026                             = 7_000           // 7 percent — Rev. Rul. 2026-10
 	irsRateQ4of2026                             = 7_000           // 7 percent — Rev. Rul. 2026-15
 	irsRateQ1of2027                             = 8_000           // 8 percent — Rev. Rul. 2026-25
+	estimatedTaxLastDay                         = 15              // 15th — IRC 6654(b)(2)(A), 6655(b)(2)(A)
 	irsRateAddUnderpayment                      = 3_000           // 3 percentage points — IRC 6621(a)(1)(B), (a)(2)(B)
 	irsRateAddLargeCorporation                  = 5_000           // 5 percentage points — IRC 6621(c)(1)
 	irsRateAddCorporateRefund                   = 2_000           // 2 percentage points — IRC 6621(a)(1)(B)
@@ -451,6 +453,7 @@ const (
 	endowmentMiddleAbove                        = 75_000_000      // $750,000 — IRC 4968(b)(2)
 	endowmentHighAbove                          = 200_000_000     // $2,000,000 — IRC 4968(b)(3)
 	endowmentStudentsFrom                       = 3_000           // 3,000 — IRC 4968(c)(1)
+	endowmentUnitedStatesShare                  = 50_000          // 50 percent — IRC 4968(c)(2)
 	foundationUndistributedRate                 = 30_000          // 30 percent — IRC 4942(a)
 	foundationHoldingsRate                      = 10_000          // 10 percent — IRC 4943(a)(1)
 	foundationRiskyInvestmentRate               = 10_000          // 10 percent — IRC 4944(a)(1)
@@ -1003,6 +1006,8 @@ const (
 	flCollectionFeeMinimum                      = 1_000           // $10 — s. 213.24(3)(c), Fla. Stat. (2026)
 	flEstimatedTaxThreshold                     = 250_000         // $2,500 — s. 220.24(1), Fla. Stat. (2026)
 	flEstimatedTaxInstallments                  = 4               // four — s. 220.33(1), Fla. Stat. (2026)
+	flEstimatedTaxInstallmentsMonth4            = 3               // three — s. 220.33(2), Fla. Stat. (2026)
+	flEstimatedTaxInstallmentsMonth6            = 2               // two — s. 220.33(3), Fla. Stat. (2026)
 	flEstimatedTaxRequiredShare                 = 90_000          // 90 percent — s. 220.34(2)(b)1., Fla. Stat. (2026)
 	flEstimatedTaxInterestRate                  = 12_000          // 12 percent — s. 220.34(2)(a), Fla. Stat. (2026)
 	flEstimatedTaxPenaltyRate                   = 12_000          // 12 percent — s. 220.34(2)(a), Fla. Stat. (2026)

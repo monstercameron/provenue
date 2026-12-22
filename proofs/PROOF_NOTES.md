@@ -71,7 +71,7 @@ inputs. Each record in `research/` states when a tax applies; a tax professional
 
 # The theorems
 
-412 headline theorems with notes, 136 supporting lemmas, 363 shipped rules.
+416 headline theorems with notes, 140 supporting lemmas, 364 shipped rules.
 
 ## The rule language and its two meanings
 
@@ -316,39 +316,44 @@ Law: IRC 5001 (distilled spirits), 5041 (wine and hard cider), 5051 (beer), 5701
 
 Spirits, beer and the wine credit have rates that depend on how much was already removed in the calendar year. The rules take the whole year's quantity. The tax for one return period is the
 rule at the year-to-date quantity after the period minus the rule at the quantity before it, so that the returns of a year add up to the year's tax exactly.
-The limits belong to a controlled group as a whole and must be divided among its members.
+The limits belong to a controlled group as a whole and must be divided among its members. For spirits the member's share is an input. The wine credit has one progression for all wine of the
+producer, cider included, so the gallons removed earlier in the year are an input.
 
-### Spirits: every proof gallon bears the rate of its place in the year
+### Spirits: every proof gallon bears the rate of its place in the year, and bottling alone earns no reduced rate
 
-- **Law:** IRC 5001(c)(1): "$2.70 per proof gallon on the first 100,000 proof gallons", "$13.34 per proof gallon on the first 22,130,000 of" (the next words are garbled in the Code itself) "proof gallons of distilled spirits to which subparagraph (A) does not apply".
-- **Says:** the tax is the nearest cent to the sum over all hundredths of a proof gallon, each charged $2.70, $13.34 or $13.50 a gallon according to its number; at the full rate it is the nearest cent to $13.50 × quantity.
-- **Why:** the sum is a literal reading of "on the first"; the formula with minimums and maximums in the program is proved equal to it for every quantity.
+- **Law:** IRC 5001(c)(1): "$2.70 per proof gallon on the first 100,000 proof gallons", "$13.34 per proof gallon on the first 22,130,000 of" (the next words are garbled in the Code itself) "proof gallons of distilled spirits to which subparagraph (A) does not apply", "which have been distilled or processed by such operation"; (c)(2) controlled groups; (c)(4) imports; (c)(5) spirits are not treated as processed "unless a process described in section 5002(a)(5)(A) (other than bottling) is performed".
+- **Says:** for a business that may use a proof gallons at $2.70 and b at $13.34, the tax is the nearest cent to the sum over all hundredths of a proof gallon, each charged $2.70, $13.34 or $13.50 a gallon according to its number. For spirits that were only bottled or were imported it is the nearest cent to $13.50 × quantity, whatever the shares.
+- **Why:** the sum is a literal reading of "on the first"; the formula with minimums and maximums in the program is proved equal to it for every quantity and every division of the limits in a group.
+- **Limits:** how a group divides the limits, and an importer's refund, are outside the rule.
 
 ```lean
-theorem spirits_correct (q : Nat) : Nearest (spirits.run [q, 0]) (pile spiritsRateAt q) 1000000 ∧ Nearest (spirits.run [q, 1]) (q * 13500000) 1000000
+theorem spirits_correct (q a b : Nat) : Nearest (spirits.run [q, 0, a, b]) (pile (spiritsRateAt a b) q) 1000000 ∧
+    (∀ k, k ≠ 0 → Nearest (spirits.run [q, k, a, b]) (q * 13500000) 1000000)
 ```
 
 ### Spirits thresholds: no jump at 100,000 or 22,230,000 proof gallons, only a new rate for the next gallon
 
-- **Law:** IRC 5001(c)(1).
-- **Says:** 100,000 proof gallons cost $270,000.00 and the next one $13.34; 22,230,000 cost $295,484,200.00 and the next one $13.50.
-- **Why:** a program that applies the new rate to the whole quantity would raise the bill by about a million dollars at the first threshold.
+- **Law:** IRC 5001(c)(1), (2), (5).
+- **Says:** with the whole limits, 100,000 proof gallons cost $270,000.00 and the next one $13.34; 22,230,000 cost $295,484,200.00 and the next one $13.50. 10,000 proof gallons cost $27,000 if distilled, $135,000 if only bottled, and $133,400 for a member of a group that has used up the lowest rate elsewhere.
+- **Why:** a program that applies the new rate to the whole quantity would raise the bill by about a million dollars at the first threshold, and one that gives a mere bottler the low rate collects a fifth of the tax.
 
 ```lean
 theorem spirits_edges :
-    spirits.run [10000000, 0] = 27000000 ∧ spirits.run [10000100, 0] = 27000000 + 1334 ∧ spirits.run [2223000000, 0] = 29548420000 ∧ spirits.run [2223000100, 0] = 29548420000 + 1350
+    spirits.run [10000000, 0, 100000, 22130000] = 27000000 ∧ spirits.run [10000100, 0, 100000, 22130000] = 27000000 + 1334 ∧ spirits.run [2223000000, 0, 100000, 22130000] = 29548420000 ∧
+    spirits.run [2223000100, 0, 100000, 22130000] = 29548420000 + 1350 ∧
+    spirits.run [1000000, 0, 100000, 22130000] = 2700000 ∧ spirits.run [1000000, 1, 100000, 22130000] = 13500000 ∧ spirits.run [1000000, 0, 0, 22130000] = 13340000
 ```
 
 ### Spirits: more is never cheaper, and the reduced rates save at most $4,620,800 a year
 
 - **Law:** IRC 5001(c); the amount follows from it.
-- **Says:** the tax is never negative and never falls as quantity grows; the reduced schedule never costs more than the full rate; the saving never exceeds $4,620,800.00 and is exactly that from 22,230,000 proof gallons on.
+- **Says:** for every permitted share of the limits, the tax is never negative and never falls as quantity grows; the reduced schedule never costs more than the full rate; the saving never exceeds $4,620,800.00 and is exactly that from 22,230,000 proof gallons on for a business with the whole limits.
 - **Why:** the maximum saving is what is at stake when a controlled group divides the limits, or an importer is assigned part of them.
 
 ```lean
-theorem spirits_bounds (q r : Int) (h0 : 0 ≤ q) (h : q ≤ r) :
-    0 ≤ spirits.run [q, 0] ∧ spirits.run [q, 0] ≤ spirits.run [r, 0] ∧ spirits.run [q, 1] ≤ spirits.run [r, 1] ∧ spirits.run [q, 0] ≤ spirits.run [q, 1] ∧
-    spirits.run [q, 1] - spirits.run [q, 0] ≤ 462080000 ∧ (2223000000 ≤ q → spirits.run [q, 1] - spirits.run [q, 0] = 462080000)
+theorem spirits_bounds (q r a b : Int) (h0 : 0 ≤ q) (h : q ≤ r) (ha : 0 ≤ a ∧ a ≤ 100000) (hb : 0 ≤ b ∧ b ≤ 22130000) :
+    0 ≤ spirits.run [q, 0, a, b] ∧ spirits.run [q, 0, a, b] ≤ spirits.run [r, 0, a, b] ∧ spirits.run [q, 1, a, b] ≤ spirits.run [r, 1, a, b] ∧ spirits.run [q, 0, a, b] ≤ spirits.run [q, 1, a, b] ∧
+    spirits.run [q, 1, a, b] - spirits.run [q, 0, a, b] ≤ 462080000 ∧ (2223000000 ≤ q → spirits.run [q, 1, 100000, 22130000] - spirits.run [q, 0, 100000, 22130000] = 462080000)
 ```
 
 ### Wine: gallons to the nearest tenth first, then the class rate, then the nearest cent
@@ -362,28 +367,31 @@ theorem wine_correct (g : Int) (n : Nat) (h : n < wineItems.length) :
     (∃ T, Nearest T g 10 ∧ Nearest (wine.run [g, n]) (T * (wineItems[n]).value) 100000) ∧ wine.run [10005, n] = wine.run [10010, n] ∧ wine.run [10004, n] = wine.run [10000, n]
 ```
 
-### Wine credit: every tenth of a gallon earns the credit of its place in the year
+### Wine credit: every tenth of a gallon earns the credit of its place in the year, whatever kind of wine came before it
 
-- **Law:** IRC 5041(c)(1)(A) and, for hard cider, (B).
-- **Says:** the credit is the nearest cent to the sum over all tenths of a gallon, each earning $1.00, 90 cents, 53.5 cents or nothing (cider: 6.2, 5.6, 3.3 cents or nothing) according to its number.
-- **Why:** the literal reading of "on the first", proved equal to the program's formula for every quantity.
+- **Law:** IRC 5041(c)(1)(A): "on the first 30,000 wine gallons of wine", which are all "produced by the producer and removed during the calendar year"; (B) replaces only the three amounts for hard cider, not the quantities.
+- **Says:** let E be the tenths of a gallon already counted this year and T the tenths now, both rounded as the law requires. The credit is the nearest cent to the sum over the tenths number E to E + T - 1, each earning $1.00, 90 cents, 53.5 cents or nothing (cider: 6.2, 5.6, 3.3 cents or nothing) according to its number.
+- **Why:** the literal reading of "on the first", proved equal to the program's formula for every quantity. A producer of wine and cider has one set of limits, not two.
 
 ```lean
-theorem wineCredit_correct (g : Nat) :
-    ∃ T : Nat, Nearest T g 10 ∧ Nearest (wineCredit.run [g, 0]) (pile wineCreditAt T) 100000 ∧ Nearest (wineCredit.run [g, 1]) (pile ciderCreditAt T) 100000
+theorem wineCredit_correct (g y : Nat) :
+    ∃ T E : Nat, Nearest T g 10 ∧ Nearest E y 10 ∧ Nearest (wineCredit.run [g, 0, y]) (pile wineCreditAt (E + T) - pile wineCreditAt E) 100000 ∧
+      Nearest (wineCredit.run [g, 1, y]) (pile ciderCreditAt (E + T) - pile ciderCreditAt E) 100000
 ```
 
 ### Wine credit thresholds: $30,000, $120,000, and a maximum of $451,700 a year
 
 - **Law:** IRC 5041(c)(1); the totals follow from it.
-- **Says:** the credit is $30,000 at 30,000 gallons, $120,000 at 130,000, $451,700 at 750,000 and stays there; for hard cider $1,860, $7,460 and $27,920. It never falls as quantity grows.
-- **Why:** these are the largest amounts a winery can claim, so they catch a credit that keeps growing.
+- **Says:** at the start of the year the credit is $30,000 at 30,000 gallons, $120,000 at 130,000, $451,700 at 750,000 and stays there; for hard cider $1,860, $7,460 and $27,920. It never falls as quantity grows, never grows with the gallons that came before, and is zero once 750,000 gallons came before.
+- **Why:** these are the largest amounts a winery can claim, so they catch a credit that keeps growing, or one that starts again for each class of wine.
 
 ```lean
 theorem wineCredit_edges :
-    wineCredit.run [3000000, 0] = 3000000 ∧ wineCredit.run [13000000, 0] = 12000000 ∧ wineCredit.run [3000000, 1] = 186000 ∧ wineCredit.run [13000000, 1] = 746000 ∧
-    (∀ g : Int, 75000000 ≤ g → wineCredit.run [g, 0] = 45170000 ∧ wineCredit.run [g, 1] = 2792000) ∧
-    (∀ g j : Int, 0 ≤ g → g ≤ j → 0 ≤ wineCredit.run [g, 0] ∧ wineCredit.run [g, 0] ≤ wineCredit.run [j, 0] ∧ 0 ≤ wineCredit.run [g, 1] ∧ wineCredit.run [g, 1] ≤ wineCredit.run [j, 1])
+    wineCredit.run [3000000, 0, 0] = 3000000 ∧ wineCredit.run [13000000, 0, 0] = 12000000 ∧ wineCredit.run [3000000, 1, 0] = 186000 ∧ wineCredit.run [13000000, 1, 0] = 746000 ∧
+    (∀ g : Int, 75000000 ≤ g → wineCredit.run [g, 0, 0] = 45170000 ∧ wineCredit.run [g, 1, 0] = 2792000) ∧
+    (∀ g y : Int, 0 ≤ g → 75000000 ≤ y → wineCredit.run [g, 0, y] = 0 ∧ wineCredit.run [g, 1, y] = 0) ∧
+    (∀ g j y : Int, 0 ≤ g → g ≤ j → 0 ≤ y → 0 ≤ wineCredit.run [g, 0, y] ∧ wineCredit.run [g, 0, y] ≤ wineCredit.run [j, 0, y] ∧ 0 ≤ wineCredit.run [g, 1, y] ∧ wineCredit.run [g, 1, y] ≤ wineCredit.run [j, 1, y]) ∧
+    (∀ g y z : Int, 0 ≤ g → 0 ≤ y → y ≤ z → wineCredit.run [g, 0, z] ≤ wineCredit.run [g, 0, y] ∧ wineCredit.run [g, 1, z] ≤ wineCredit.run [g, 1, y])
 ```
 
 ### Wine after credit is never negative, never falls with quantity by more than a cent, and rounding twice costs at most a cent
@@ -393,21 +401,22 @@ theorem wineCredit_edges :
 - **Why:** the tax and the credit are separate entries on the return, each rounded. This shows that the two roundings cannot turn a small tax into a refund and cannot drift.
 
 ```lean
-theorem wineAfter_bounds (g j : Int) (n : Nat) (h : n < wineItems.length) (h0 : 0 ≤ g) (hj : g ≤ j) :
-    0 ≤ wineAfter.run [g, n] ∧ wineAfter.run [g, n] ≤ wineAfter.run [j, n] + 1 ∧
+theorem wineAfter_bounds (g j y : Int) (n : Nat) (h : n < wineItems.length) (h0 : 0 ≤ g) (hj : g ≤ j) (hy : 0 ≤ y) :
+    0 ≤ wineAfter.run [g, n, y] ∧ wineAfter.run [g, n, y] ≤ wineAfter.run [j, n, y] + 1 ∧
     ∃ a b c : Int, (n < 5 → (a, b, c) = (1000000, 900000, 535000)) ∧ (n = 5 → (a, b, c) = (62000, 56000, 33000)) ∧
-      let exact := halfUp.run [g, 10] * (wineItems[n]).value - creditSum (halfUp.run [g, 10]) a b c
-      exact - 100000 ≤ 100000 * wineAfter.run [g, n] ∧ 100000 * wineAfter.run [g, n] ≤ exact + 100000
+      let exact := halfUp.run [g, 10] * (wineItems[n]).value - creditPart (halfUp.run [y, 10]) (halfUp.run [g, 10]) a b c
+      exact - 100000 ≤ 100000 * wineAfter.run [g, n, y] ∧ 100000 * wineAfter.run [g, n, y] ≤ exact + 100000
 ```
 
-### What a small winery really pays: 7 cents a gallon on ordinary table wine
+### What a small winery really pays: 7 cents a gallon on ordinary table wine, but only once for all its wine
 
 - **Law:** IRC 5041(b)(1), (6) and (c)(1).
-- **Says:** 30,000 gallons of still wine up to 16% cost $2,100.00 after the credit (7 cents a gallon), 30,000 gallons of hard cider $4,920.00 (16.4 cents); without the credit they cost $32,100 and $6,780.
-- **Why:** a sense check of size. The credit is 93% of the tax on table wine, so forgetting it is by far the largest possible error here.
+- **Says:** 30,000 gallons of still wine up to 16% cost $2,100.00 after the credit (7 cents a gallon), 30,000 gallons of hard cider $4,920.00 (16.4 cents); without the credit they cost $32,100 and $6,780. A producer that removed the cider first pays $5,100 on the still wine, because the cider has used up the first 30,000 gallons.
+- **Why:** a sense check of size. The credit is 93% of the tax on table wine, so forgetting it is by far the largest possible error here. The last case shows what is lost if each class is given its own limits: $3,000.
 
 ```lean
-theorem wineAfter_small : wineAfter.run [3000000, 0] = 210000 ∧ wineAfter.run [3000000, 5] = 492000 ∧ wine.run [3000000, 0] = 3210000 ∧ wine.run [3000000, 5] = 678000
+theorem wineAfter_small : wineAfter.run [3000000, 0, 0] = 210000 ∧ wineAfter.run [3000000, 5, 0] = 492000 ∧ wine.run [3000000, 0] = 3210000 ∧ wine.run [3000000, 5] = 678000 ∧
+    wineAfter.run [3000000, 0, 3000000] = 510000
 ```
 
 ### Beer: every barrel bears the rate of its place in the year
@@ -492,7 +501,7 @@ theorem tobaccoYear_correct (n m : Int) :
     tobaccoYear.run [n, 12, 0] = 100000 * n ∧ tobaccoYear.run [n, 12, 1] = 50000 * n
 ```
 
-Supporting lemmas: `spirits_eval`, `spirits_pile`, `wine_eval`, `wineCredit_eval`, `wineCredit_pile`, `round_bounds`, `creditSum_step`, `netWine_bounds`, `beer_eval`, `beer_pile`.
+Supporting lemmas: `spirits_eval`, `spirits_pile`, `wine_eval`, `wineCredit_eval`, `wineCredit_pile`, `creditSum_caps`, `cap_less`, `cap_mono`, `creditPart_order`, `round_bounds`, `creditSum_step`, `netWine_bounds`, `beer_eval`, `beer_pile`.
 
 
 ## Federal taxes on owners, corporations and payments, 2026: the second group
@@ -831,12 +840,12 @@ theorem beat_bounds (m r c re o k : Int) (hr : 0 ≤ r) (ho : 0 ≤ o) :
 theorem beat_zero_when (m i : Int) (h : m ≤ 2 * i) : beat.run [m, corporate.run [i], 0, 0, 0, 0] = 0
 ```
 
-### Bonus depreciation at 100%: section 179 and bonus together are exactly the cost
+### Bonus depreciation at 100%: section 179 and bonus together are exactly the basis
 
-- **Law:** IRC 168(k)(1)(A), (k)(6) as amended in 2025.
-- **Says:** the bonus deduction plus the section 179 part equals the cost, so nothing is left to depreciate and nothing is deducted twice.
+- **Law:** IRC 168(k)(1)(A) "100 percent of the adjusted basis of the qualified property" for "the taxable year in which such property is placed in service"; (k)(7); Pub. L. 119-21, sec. 70301(c).
+- **Says:** the bonus deduction plus the section 179 part equals the basis placed in service, so nothing is left to depreciate and nothing is deducted twice.
 - **Why:** the basis must be reduced by section 179 first. Taking both on the full cost deducts up to twice the price.
-- **Limits:** property acquired after January 19, 2025. The 40% election for the first year ending after that date cannot apply to calendar 2026 and is left out.
+- **Limits:** the year in service, the date of the contract, the kind of property and an election out are conditions of the rule. The 40% election for the first year ending after January 19, 2025 cannot apply to calendar 2026 and is left out.
 
 ```lean
 theorem bonus_correct (c s : Int) (h : s ≤ c) : bonus.run [c, s] + s = c
@@ -877,17 +886,30 @@ theorem ubit_correct (a b c : Int) :
 theorem ubit_silo : ubit.run [5000000, -5000000, 0] = 1029000
 ```
 
-### Tip credit: 7.65% of the tips that were not needed to reach the old minimum wage
+### Tip credit: 1.45% of the tips that were not needed to reach the minimum wage, and 6.2% of the part under the wage base
 
-- **Law:** IRC 45B(b)(1): tips count "to the extent such tips exceed the amount by which the wages paid ... are less than" pay at $5.15 an hour (food and drink) or the rate in force on the first of the year (beauty: $7.25); IRC 3111.
-- **Says:** the credit is the nearest cent to the employer tax rate (7.65%, or 1.45% above the wage base) times tips less the shortfall of wages against that hourly rate. If wages alone reach the rate, all tips count.
-- **Why:** two rates that look wrong are right: food service uses the 2007 minimum wage by statute, and 7.65% is the line printed on Form 8846. Using $7.25 for a restaurant loses credit.
-- **Limits:** one employee and one month, tips on which the employer paid tax. The deduction for the same tax must be given up (45B(c)).
+- **Law:** IRC 45B(b)(1): "any tax paid by an employer under section 3111 with respect to tips", "without regard to whether such tips are reported under section 6053", to the extent the tips exceed the shortfall of wages against pay at $5.15 an hour (food and drink) or the rate in force (beauty: $7.25); IRC 3111(a), (b).
+- **Says:** let C be the tips less the shortfall of wages against that hourly rate, not below zero. The credit is the nearest cent to 1.45% of C plus 6.2% of the smaller of C and u, the tips under the wage base. If all tips are under it, this is 7.65% of C. If none are, it is 1.45% of C. If wages alone reach the hourly rate, C is all the tips.
+- **Why:** two rates that look wrong are right: food service uses the 2007 minimum wage by statute, and 7.65% is the line printed on Form 8846. The month in which an employee crosses the wage base needs both rates, which a yes or no question cannot give.
+- **Limits:** one employee and one month. If wages are short of the hourly rate in the very month in which the wage base is crossed, the law does not say which tips fill the gap; the rule fills it with tips over the base first, so the credit is the larger of the possible readings.
 
 ```lean
-theorem tipCredit_correct (t w h s b : Int) :
-    Nearest (tipCredit.run [t, w, h, s, b]) (max 0 (t * 100 - max 0 ((if s = 0 then 515 else 725) * h - w * 100)) * (if b = 1 then 1450 else 7650)) 10000000 ∧
-    ((if s = 0 then 515 else 725) * h ≤ w * 100 → 0 ≤ t → Nearest (tipCredit.run [t, w, h, s, b]) (t * (if b = 1 then 1450 else 7650)) 100000)
+theorem tipCredit_correct (t w h s u : Int) :
+    Nearest (tipCredit.run [t, w, h, s, u]) (creditableTips t w h s * 1450 + min (creditableTips t w h s) (u * 100) * 6200) 10000000 ∧
+    (creditableTips t w h s ≤ u * 100 → Nearest (tipCredit.run [t, w, h, s, u]) (creditableTips t w h s * 7650) 10000000) ∧
+    Nearest (tipCredit.run [t, w, h, s, 0]) (creditableTips t w h s * 1450) 10000000 ∧
+    ((if s = 0 then 515 else 725) * h ≤ w * 100 → 0 ≤ t → creditableTips t w h s = t * 100)
+```
+
+### The month in which the wage base is crossed: $3.93 on $100 of tips
+
+- **Law:** IRC 45B(b)(1), 3111(a), (b).
+- **Says:** an employee with 100 hours at $5.15 and $100 of tips earns the employer $7.65 if all tips are under the wage base, $3.93 if $40 are, and $1.45 if none are. With 100 hours at $2.13 and $500 of tips, $302 of tips fill the gap and the credit is $15.15.
+- **Why:** the middle case can only be right if both rates are used, each on its own part.
+
+```lean
+theorem tipCredit_split : tipCredit.run [10000, 51500, 10000, 0, 10000] = 765 ∧ tipCredit.run [10000, 51500, 10000, 0, 4000] = 393 ∧ tipCredit.run [10000, 51500, 10000, 0, 0] = 145 ∧
+    tipCredit.run [50000, 21300, 10000, 0, 50000] = 1515
 ```
 
 ### Health plan fee: average lives times the dollar rate of the plan year's end date
@@ -953,11 +975,21 @@ theorem alien_days (p f d d' : Int) : (p ≠ 7 → alienAddOn.run [p, f, d] = al
 - **Law:** IRC 3402(q)(1), (q)(3): "proceeds of more than $5,000"; 1(j)(2)(F).
 - **Says:** for a lottery ticket, the tax is the nearest cent to 24% of winnings less the bet if that is above $5,000, else zero. Any other bet also needs winnings of at least 300 times the bet.
 - **Why:** this is a cliff, not a bracket: one cent above $5,000 costs $1,200 of withholding on the whole amount.
-- **Limits:** slot machines, keno and bingo are exempt and must not be entered. Whether backup withholding applies instead is not decided here.
+- **Limits:** slot machines, keno, bingo and winners under the withholding tax for foreign persons are conditions of the rule. Whether backup withholding applies instead is not decided here.
 
 ```lean
 theorem gambling_correct (w b k : Int) (_ : 0 ≤ b) :
     Nearest (gambling.run [w, b, k]) (if 500000 < w - b ∧ (k = 0 ∨ 300 * b ≤ w - b) then (w - b) * 24000 else 0) 100000
+```
+
+### Identical bets are one bet: two tickets for $3,000 each are withheld on, two bets at 100 to 1 are not
+
+- **Law:** IRC 3402(q)(3); 26 CFR 31.3402(q)-1(c)(1)(iii)(A) "Amounts paid with respect to identical wagers are treated as paid with respect to a single wager"; example 10 of that regulation.
+- **Says:** two identical $10 lottery tickets that pay $3,000.01 each give $1,435.20 of withholding, and none if each is entered alone. The regulation's $15 and $40 bets on one horse, which pay $5,500 together, give none: $5,445 is less than 300 times $55.
+- **Why:** the two directions of the same trap. Entering one ticket at a time hides the first case; the second shows that adding bets also raises the odds test.
+
+```lean
+theorem gambling_identical : gambling.run [600002, 2000, 0] = 143520 ∧ gambling.run [300001, 1000, 0] = 0 ∧ gambling.run [550000, 5500, 1] = 0
 ```
 
 ### The gambling cliff at $5,000, and the bet rate is the fourth lowest rate in the tables
@@ -1048,16 +1080,16 @@ theorem deposit_edges (a q p f : Int) : (nextDay.run [a] = 1 ↔ 10000000 ≤ a)
 theorem shortfall_correct (d : Int) : (∃ t, Nearest t (d * 2000) 100000 ∧ shortfall.rule.run [d] = max 10000 t) ∧ (d ≤ 500000 → shortfall.rule.run [d] = 10000)
 ```
 
-### Payments abroad: 30%, or the treaty rate if lower, or 4% for a foreign foundation
+### Payments abroad: 30%, or the treaty rate if lower, 14% of a scholarship, or 4% for a foreign foundation
 
-- **Law:** IRC 1441(a), 1442(a), 1443(b).
+- **Law:** IRC 1441(a), (b), 1442(a), 1443(b).
 - **Says:** the tax is the nearest cent to the payment times the rate that applies, and never more than 30%; a treaty rate typed too high has no effect, and a treaty rate has no effect unless a claim is on file.
 - **Why:** the payer is liable for tax not withheld, so the default must be the full 30%.
-- **Limits:** whether income is U.S.-source and whether a treaty claim is valid are decided outside the kernel.
+- **Limits:** the source of the income and the exceptions of 1441(c), such as portfolio interest and income of a U.S. business, are conditions of the rule. Whether a treaty claim is valid is decided outside the kernel.
 
 ```lean
 theorem fdap_correct (p k r : Int) (hp : 0 ≤ p) :
-    Nearest (fdap.run [p, k, r]) (p * (if k = 1 then min r 30000 else if k = 2 then 4000 else 30000)) 100000 ∧ 100000 * fdap.run [p, k, r] ≤ p * 30000 + 50000
+    Nearest (fdap.run [p, k, r]) (p * (if k = 1 then min r 30000 else if k = 2 then 4000 else if k = 3 then 14000 else 30000)) 100000 ∧ 100000 * fdap.run [p, k, r] ≤ p * 30000 + 50000
 ```
 
 ### Real estate bought from a foreign seller: 15%, with two cliffs for a home
@@ -1075,13 +1107,13 @@ theorem firpta_correct (p h : Int) :
 ### Foreign partners: 37% or 21% of income, 10% of a sale price, and the 37% is the top rate of the tables
 
 - **Law:** IRC 1446(b)(2) ("the highest rate of tax specified in section 1" or in section 11), 1446(f)(1); Pub. 515 (2026).
-- **Says:** the tax is the nearest cent to the amount times the rate of the chosen line; the published 37% equals the first (highest) row of all four 2026 rate tables, and the corporate rate is the constant used for corporations themselves.
-- **Why:** the statute names a rate only by reference, so the proof connects the publication to the tables.
-- **Limits:** the partner's share of income, and exceptions for a sale of a partnership interest, are inputs.
+- **Says:** the tax on income is the nearest cent to the partner's share times the rate for the kind of partner, and the tax on a sale the nearest cent to 10% of the amount realized. The published 37% equals the first (highest) row of all four 2026 rate tables, and the corporate rate is the constant used for corporations themselves.
+- **Why:** the statute names a rate only by reference, so the proof connects the publication to the tables. Income and a sale are two rules because different people withhold, on different amounts, under different conditions.
+- **Limits:** a lower rate for documented types of income, and the exceptions for a sale (affidavit, no U.S. business gain, reduced amount), are conditions of the two rules.
 
 ```lean
 theorem partner_correct (x : Int) (n : Nat) (h : n < partner.items.length) :
-    Nearest (partner.rule.run [x, n]) (x * (partner.items[n]).value) 100000 ∧ partner.items.map Item.value = [37000, 21000, 10000] ∧
+    Nearest (partner.rule.run [x, n]) (x * (partner.items[n]).value) 100000 ∧ partner.items.map Item.value = [37000, 21000] ∧ Nearest (interestSale.rule.run [x]) (x * 10000) 100000 ∧
     ([inSingle, inMfj, inHoh, inMfs].all fun t => (t.map (·.rate.value)).foldl max 0 = partnerHigh.value) = true
 ```
 
@@ -2023,27 +2055,28 @@ theorem irsRate_published : ([0, 1, 2, 3, 4].map fun k => [0, 1, 2, 3, 4].map fu
     [[7000, 6000, 7000, 7000, 8000], [9000, 8000, 9000, 9000, 10000], [7000, 6000, 7000, 7000, 8000], [6000, 5000, 6000, 6000, 7000], [4500, 3500, 4500, 4500, 5500]]
 ```
 
-### Addition for a short installment: simple interest by days, each quarter at its own rate, rounded once
+### Addition for a short installment: simple interest by days, each quarter at its own rate, up to the last day the law counts, rounded once
 
-- **Law:** IRC 6654(a), (b)(2), 6655(a), (b)(2); 6622(b): daily compounding "shall not apply" here.
-- **Says:** the addition is the nearest cent to the shortfall times the sum over quarters of days times rate, divided by 365. It is zero for no shortfall or no days, and grows with both.
-- **Why:** rounding each quarter separately, or applying one rate to the whole period, gives a different amount; the 2026 rate changes three times.
-- **Limits:** 2026 installments. For days in April 2027 the first-quarter rate is right for individuals (6621(b)(2)(B)); a corporation uses the second-quarter 2027 rate, which was not published when this was written, so its days stop at March 31. Payments are applied to the oldest installment first; the caller does that.
+- **Law:** IRC 6654(a), (b)(2)(A), 6655(a), (b)(2)(A): "the 15th day of the 4th month following the close of the taxable year"; 6655(g)(4)(E) "3rd month" for S corporations; 6655(g)(3) "5th month" for exempt organizations and private foundations; 6621(b)(2)(B): under section 6654 the rate of the third month "shall also apply during the first 15 days of the 4th month"; 6622(b): daily compounding "shall not apply" here.
+- **Says:** the addition is the nearest cent to the shortfall times the sum over quarters of days times rate, divided by 365. Of the days from January 1, 2027, an S corporation (2) counts 74, to March 15. Of the days from April 1, a person or a C corporation counts 15, an exempt organization (3) 45, an S corporation none. These April days bear the first-quarter rate of 8% for persons and the rate of the second quarter for all others. The addition is never negative, grows with every number of days, and is zero without days.
+- **Why:** rounding each quarter separately, or applying one rate to the whole period, gives a different amount; the 2026 rate changes three times. The extension of the March rate to April 15 is written for section 6654 only.
+- **Limits:** installments for calendar year 2026. The rate for April to June 2027 was not published when this was written, so it is an input. Payments are applied to the oldest installment first; the caller does that.
 
 ```lean
-theorem estAddition_correct (x a b c d a' b' c' d' : Int) (hx : 0 ≤ x) (h : 0 ≤ a ∧ 0 ≤ b ∧ 0 ≤ c ∧ 0 ≤ d) (h' : a ≤ a' ∧ b ≤ b' ∧ c ≤ c' ∧ d ≤ d') :
-    Nearest (estAddition.run [x, a, b, c, d]) (x * (a * 6000 + b * 7000 + c * 7000 + d * 8000)) 36500000 ∧ 0 ≤ estAddition.run [x, a, b, c, d] ∧
-    estAddition.run [x, a, b, c, d] ≤ estAddition.run [x, a', b', c', d'] ∧ estAddition.run [x, 0, 0, 0, 0] = 0
+theorem estAddition_correct (x k a b c d e r a' b' c' d' e' : Int) (hx : 0 ≤ x) (hr : 0 ≤ r) (h : 0 ≤ a ∧ 0 ≤ b ∧ 0 ≤ c ∧ 0 ≤ d ∧ 0 ≤ e) (h' : a ≤ a' ∧ b ≤ b' ∧ c ≤ c' ∧ d ≤ d' ∧ e ≤ e') :
+    Nearest (estAddition.run [x, k, a, b, c, d, e, r]) (x * (a * 6000 + b * 7000 + c * 7000 + winterDays k d * 8000 + springDays k e * (if k = 0 then 8000 else r))) 36500000 ∧ 0 ≤ estAddition.run [x, k, a, b, c, d, e, r] ∧
+    estAddition.run [x, k, a, b, c, d, e, r] ≤ estAddition.run [x, k, a', b', c', d', e', r] ∧ estAddition.run [x, k, 0, 0, 0, 0, 0, r] = 0
 ```
 
-### Skipping all of 2026's first installment costs about 7%
+### Skipping all of 2026's first installment costs about 7%, and the last day depends on who owes it
 
-- **Law:** as above; April 15, 2026 to April 15, 2027 is 365 days (76 + 92 + 92 + 105).
-- **Says:** $10,000 due April 15, 2026 and paid April 15, 2027 costs $707.95.
-- **Why:** a concrete figure for the price of not paying estimated tax, to compare with a loan.
+- **Law:** as above; April 15, 2026 to April 15, 2027 is 365 days (76 + 92 + 92 + 90 + 15).
+- **Says:** $10,000 due April 15, 2026 and not paid by May 15, 2027 costs a person $707.95, whatever the rate from April 2027 is. If that rate were 7%, it would cost a C corporation $703.84, an S corporation $640.00 and an exempt organization $761.37.
+- **Why:** a concrete figure for the price of not paying estimated tax, to compare with a loan, and one case for each last day. The 7% is an assumption of this example, not a published rate.
 
 ```lean
-theorem estAddition_year : (76 + 92 + 92 + 105 : Int) = 365 ∧ estAddition.run [1000000, 76, 92, 92, 105] = 70795
+theorem estAddition_year : (76 + 92 + 92 + 90 + 15 : Int) = 365 ∧ (∀ r, estAddition.run [1000000, 0, 76, 92, 92, 90, 45, r] = 70795) ∧
+    estAddition.run [1000000, 1, 76, 92, 92, 90, 45, 7000] = 70384 ∧ estAddition.run [1000000, 2, 76, 92, 92, 90, 45, 7000] = 64000 ∧ estAddition.run [1000000, 3, 76, 92, 92, 90, 45, 7000] = 76137
 ```
 
 ### Simple interest never overstates compound interest
@@ -2203,16 +2236,17 @@ theorem special_flat_correct (x : Int) :
     Nearest (procurement.rule.run [x]) (x * 2000) 100000
 ```
 
-### Prohibited transactions: 15% for each started year, plus the whole amount if it is not undone
+### Prohibited transactions: 15% of the value on the day for each started year, plus the whole highest value if it is not undone
 
-- **Law:** IRC 4975(a) "15 percent of the amount involved ... for each year (or part thereof) in the taxable period"; (b) "100 percent of the amount involved" if not corrected.
-- **Says:** the tax is the nearest cent to amount x (15% x years, plus 100% if uncorrected). $10,000 left for three started years and not corrected costs $14,500.
-- **Why:** the two levels add up, and the first keeps growing with time, so after seven years even a corrected act has cost more than the amount involved.
+- **Law:** IRC 4975(a) "15 percent of the amount involved ... for each year (or part thereof) in the taxable period"; (b) "100 percent of the amount involved" if not corrected; (f)(4): for (a) the value "as of the date on which the prohibited transaction occurs", for (b) "the highest fair market value during the taxable period".
+- **Says:** with x the value on the day and h the highest value in the period, the tax is the nearest cent to x × 15% × years, plus max(x, h) if uncorrected. h has no effect on a corrected transaction. $1,000 that rose to $1,500, two started years, not corrected: $1,800. $10,000 without a change in value, three started years, not corrected: $14,500.
+- **Why:** the two levels use two values of the same thing. With one value the second tax is too low whenever the property gained value.
 - **Limits:** a loan or a lease counts as a new transaction each year, so its tax is the sum of several runs of this rule.
 
 ```lean
-theorem prohibited_correct (x n : Int) :
-    Nearest (prohibited.run [x, n, 0]) (x * (n * 15000)) 100000 ∧ Nearest (prohibited.run [x, n, 1]) (x * (n * 15000 + 100000)) 100000 ∧ prohibited.run [1000000, 3, 1] = 1450000 ∧ prohibited.run [1000000, 7, 0] = 1050000
+theorem prohibited_correct (x n h : Int) :
+    Nearest (prohibited.run [x, n, 0, h]) (x * (n * 15000)) 100000 ∧ Nearest (prohibited.run [x, n, 1, h]) (x * (n * 15000) + max x h * 100000) 100000 ∧
+    prohibited.run [100000, 2, 1, 150000] = 180000 ∧ prohibited.run [1000000, 3, 1, 1000000] = 1450000 ∧ prohibited.run [1000000, 7, 0, 0] = 1050000
 ```
 
 ### Retirement plan excise taxes: eight failures, eight rates
@@ -2265,17 +2299,29 @@ theorem golden_cliff : golden.run [29999999, 29999999, 10000000, 0, 0] = 0 ∧ g
 
 ### Self-dealing and excess benefits: the insider's tax has no limit, the manager's stops at $20,000
 
-- **Law:** IRC 4941(a), (b), (c)(2); 4958(a), (b), (d)(2).
-- **Says:** the self-dealer pays the nearest cent to amount x (10% x started years, plus 200% if uncorrected); the person who got an excess benefit 25%, plus 200% if uncorrected. A foundation manager pays 5% per started year, at most $20,000, and for refusing to correct 50%, again at most $20,000, so at most $40,000 for one act. A public charity's manager pays 10%, at most $20,000.
-- **Why:** the two sets of rules look alike but differ in the first rate, in whether time counts and in who is taxed for refusing.
-- **Limits:** knowledge and reasonable cause are for the caller; all managers together share one limit.
+- **Law:** IRC 4941(a), (b), (c), (e)(2); 4958(a), (b), (d)(2).
+- **Says:** with x the value on the day of the act and h the highest value in the taxable period, the self-dealer pays the nearest cent to x × 10% × started years, plus 200% of max(x, h) if uncorrected; the person who got an excess benefit 25%, plus 200% if uncorrected. Foundation managers pay 5% of x per started year, at most $20,000, and nothing of it if the participation was not willful and had reasonable cause; for refusing to correct they pay 50% of max(x, h), again at most $20,000, whether or not the first tax was excused. So one act costs them at most $40,000. A public charity's managers pay 10%, at most $20,000.
+- **Why:** the two sets of rules look alike but differ in the first rate, in whether time counts and in who is taxed for refusing. The excuse in 4941(a)(2) is "not willful and is due to reasonable cause": both, not one of them.
+- **Limits:** knowledge is a condition of the rule. All managers together share one limit for an act (4941(c)(1), (2)).
 
 ```lean
-theorem dealing_correct (x n : Int) :
-    Nearest (selfDeal.run [x, n, 1]) (x * (n * 10000 + 200000)) 100000 ∧ Nearest (selfDeal.run [x, n, 0]) (x * (n * 10000)) 100000 ∧
+theorem dealing_correct (x n h : Int) :
+    Nearest (selfDeal.run [x, n, 1, h]) (x * (n * 10000) + max x h * 200000) 100000 ∧ Nearest (selfDeal.run [x, n, 0, h]) (x * (n * 10000)) 100000 ∧
     Nearest (excessBenefit.run [x, 0]) (x * 25000) 100000 ∧ Nearest (excessBenefit.run [x, 1]) (x * 225000) 100000 ∧
-    (∃ a b, Nearest a (x * (n * 5000)) 100000 ∧ Nearest b (x * 50000) 100000 ∧ selfDealManager.run [x, n, 0] = min a 2000000 ∧ selfDealManager.run [x, n, 1] = min a 2000000 + min b 2000000 ∧ selfDealManager.run [x, n, 1] ≤ 4000000) ∧
+    (∃ a b, Nearest a (x * (n * 5000)) 100000 ∧ Nearest b (max x h * 50000) 100000 ∧
+      selfDealManager.run [x, n, 0, 0, h] = min a 2000000 ∧ selfDealManager.run [x, n, 0, 1, h] = min a 2000000 + min b 2000000 ∧
+      selfDealManager.run [x, n, 1, 0, h] = 0 ∧ selfDealManager.run [x, n, 1, 1, h] = min b 2000000 ∧ selfDealManager.run [x, n, 0, 1, h] ≤ 4000000) ∧
     (∃ a, Nearest a (x * 10000) 100000 ∧ excessBenefitManager.run [x] = min a 2000000)
+```
+
+### The later value counts only for the second tax: $1,000 that rose to $1,500
+
+- **Law:** IRC 4941(e)(2)(A), (B).
+- **Says:** two started years: the self-dealer owes $200 if the act was undone and $3,200 if not; a manager who refused to undo it owes $100 plus $750.
+- **Why:** small cases that can be checked by hand, in which every value of the two bases gives a different answer.
+
+```lean
+theorem dealing_values : selfDeal.run [100000, 2, 0, 150000] = 20000 ∧ selfDeal.run [100000, 2, 1, 150000] = 320000 ∧ selfDealManager.run [100000, 2, 0, 1, 150000] = 85000
 ```
 
 ### Pay over $1 million costs a charity what it costs a public company
@@ -2292,25 +2338,27 @@ theorem execPay_correct (p e : Int) (he : 0 ≤ e) :
 
 ### University endowment tax: the rate follows the endowment per student and applies to all income
 
-- **Law:** IRC 4968(b)(1) to (3), (c)(1), (d).
-- **Says:** the tax is the nearest cent to investment income times 0, 1.4, 4 or 8%, where the rate depends on whether the endowment is at least $500,000, above $750,000 or above $2,000,000 for each student; below 3,000 tuition-paying students it is zero. With the same endowment and students the tax never falls as income grows.
-- **Why:** the limits are compared without dividing, so there is no rounding of the endowment per student that could move a school across a line.
-- **Limits:** private institutions with more than half of their tuition-paying students in the United States; assets of related organizations must be included.
+- **Law:** IRC 4968(b)(1) to (3), (c)(1), (c)(2) "more than 50 percent of the tuition-paying students of which are located in the United States", (d), (e).
+- **Says:** the tax is the nearest cent to investment income times 0, 1.4, 4 or 8%, where the rate depends on whether the endowment is at least $500,000, above $750,000 or above $2,000,000 for each student. It is zero below 3,000 tuition-paying students, and zero when no more than half of these are in the United States. With the same endowment and students the tax never falls as income grows.
+- **Why:** the limits are compared without dividing, so there is no rounding of the endowment per student or of the share of students that could move a school across a line.
+- **Limits:** assets and income of related organizations must be included. That the institution is private and eligible for student aid is a condition of the rule.
 
 ```lean
-theorem endowment_correct (x y a s t : Int) (h : x ≤ y) :
-    Nearest (endowment.run [x, a, s, t]) (x * endowmentRate a s t) 100000 ∧ endowment.run [x, a, s, t] ≤ endowment.run [y, a, s, t]
+theorem endowment_correct (x y a s t u : Int) (h : x ≤ y) :
+    Nearest (endowment.run [x, a, s, t, u]) (x * endowmentRate a s t u) 100000 ∧ endowment.run [x, a, s, t, u] ≤ endowment.run [y, a, s, t, u] ∧
+    (2 * u ≤ t → endowment.run [x, a, s, t, u] = 0)
 ```
 
 ### Counterexample: one more cent of endowment, or one more student, can change the tax by millions
 
-- **Law:** IRC 4968(b), (c)(1).
-- **Says:** a university with 3,000 students and $100 million of investment income pays $1.4 million with an endowment of exactly $2.25 billion and $4 million with one cent more. With $6 billion it pays $4 million, with one cent more $8 million. With 2,999 tuition-paying students it pays nothing.
-- **Why:** "a slightly larger endowment means a slightly larger tax" is false: the higher rate applies to all of the income, not to a slice of it.
+- **Law:** IRC 4968(b), (c)(1), (c)(2).
+- **Says:** a university with 3,000 students, all in the United States, and $100 million of investment income pays $1.4 million with an endowment of exactly $2.25 billion and $4 million with one cent more. With $6 billion it pays $4 million, with one cent more $8 million. With 2,999 tuition-paying students it pays nothing. With 1,500 of its 3,000 tuition-paying students in the United States it pays nothing either, and with 1,501 the full $1.4 million.
+- **Why:** "a slightly larger endowment means a slightly larger tax" is false: the higher rate applies to all of the income, not to a slice of it. "More than 50 percent" excludes exactly half.
 
 ```lean
-theorem endowment_cliffs : endowment.run [10000000000, 225000000000, 3000, 3000] = 140000000 ∧ endowment.run [10000000000, 225000000001, 3000, 3000] = 400000000 ∧ endowment.run [10000000000, 600000000000, 3000, 3000] = 400000000 ∧
-    endowment.run [10000000000, 600000000001, 3000, 3000] = 800000000 ∧ endowment.run [10000000000, 600000000001, 3000, 2999] = 0
+theorem endowment_cliffs : endowment.run [10000000000, 225000000000, 3000, 3000, 3000] = 140000000 ∧ endowment.run [10000000000, 225000000001, 3000, 3000, 3000] = 400000000 ∧
+    endowment.run [10000000000, 600000000000, 3000, 3000, 3000] = 400000000 ∧ endowment.run [10000000000, 600000000001, 3000, 3000, 3000] = 800000000 ∧ endowment.run [10000000000, 600000000001, 3000, 2999, 2999] = 0 ∧
+    endowment.run [10000000000, 225000000000, 3000, 3000, 1500] = 0 ∧ endowment.run [10000000000, 225000000000, 3000, 3000, 1501] = 140000000
 ```
 
 ### First-level excise taxes on charities: nine acts, one table
@@ -2502,14 +2550,15 @@ theorem baseIncome_correct (n m a d : Int) :
     halfUp.run [105263 * 38000, 100000] = 40000 ∧ electPay.run [105263, 0, 0] = 0 ∧ electPay.run [210526, 0, 0] = 80000 ∧ electPay.run [315789, 80000, 1] = 40000
 ```
 
-### Branch profits: the regulation's four examples
+### Branch profits: the regulation's six examples
 
-- **Law:** IRC 884(b); 26 CFR 1.884-1(b)(4), examples.
-- **Says:** earnings of 100 with equity up by 100 give 0, with equity up by 40 give 60; no earnings and equity down by 40 give 40; earnings of 125 and equity down by 50 with only 40 of earlier profit give 165.
-- **Why:** official worked examples for growth, partial growth, withdrawal and the limit on withdrawals.
+- **Law:** IRC 884(b); 26 CFR 1.884-1(b)(3)(ii) "Accumulated ECEP may be less than zero"; 1.884-1(b)(4), examples 1 to 6.
+- **Says:** earnings of 100 with equity up by 100 give 0, with equity up by 40 give 60; no earnings and equity down by 40 give 40; earnings of 125 and equity down by 50 with only 40 of earlier profit give 165; a loss of 90 and equity down by 100 give 10; earnings of 90 with unchanged equity give 90 although earlier years left a deficit of 200. If equity also falls by 50 after such a deficit, the amount is still 90.
+- **Why:** official worked examples for growth, partial growth, withdrawal, the limit on withdrawals, a loss in the year and a deficit from earlier years. The last case is not in the regulation. It follows from 884(b)(2): the amount is "increased", and a negative limit leaves nothing to add; it cannot turn an increase into a reduction.
 
 ```lean
-theorem branch_examples : branchAmount.run [100, 1000, 1100, 0] = 0 ∧ branchAmount.run [100, 1000, 1040, 0] = 60 ∧ branchAmount.run [0, 1100, 1060, 100] = 40 ∧ branchAmount.run [125, 1040, 990, 40] = 165
+theorem branch_examples : branchAmount.run [100, 1000, 1100, 0] = 0 ∧ branchAmount.run [100, 1000, 1040, 0] = 60 ∧ branchAmount.run [0, 1100, 1060, 100] = 40 ∧ branchAmount.run [125, 1040, 990, 40] = 165 ∧
+    branchAmount.run [-90, 450, 350, 150] = 10 ∧ branchAmount.run [90, 2000, 2000, -200] = 90 ∧ branchAmount.run [90, 2000, 1950, -200] = 90
 ```
 
 ### Branch profits tax: 30% of what leaves the branch, and leaving profit in only postpones it
@@ -3206,17 +3255,29 @@ theorem reemployment_interest_ceiling :
 theorem collectionFee_edge (x : Int) : (∃ t, Nearest t (x * 10000) 100000 ∧ collectionFee.rule.run [x] = max 1000 t) ∧ (collectionFee.rule.run [x] = 1000 ↔ x ≤ 10004)
 ```
 
-### Four instalments that add up to the estimate, equal to within a cent
+### Four, three, two or one instalment, equal to within a cent, that add up to the estimate
 
-- **Law:** s. 220.33(1): "the estimated tax shall be paid in four equal installments"; s. 220.24(1): only if "more than $2,500".
-- **Says:** above $2,500 the four instalments sum to the estimate exactly, and each is within one cent of a quarter of it. At $2,500.00 or below, all four are zero.
-- **Why:** rounding a quarter four times can miss the total by up to two cents, which leaves an instalment account open.
-- **Limits:** covers a declaration due by the 6th month. Later starts have three, two or one instalment.
+- **Law:** s. 220.33(1) to (4): "four equal installments", "three equal installments", "two equal installments", "paid in full"; s. 220.241(1): the filing date depends on when the requirement "is first met": after the 3rd and before the 6th month, after the 5th and before the 9th, after the 8th and before the 12th; s. 220.24(1): only if "more than $2,500".
+- **Says:** above $2,500 the instalments that exist sum to the estimate exactly, each is within one cent of its equal share, and an instalment beyond the last is zero. At $2,500.00 or below, all are zero.
+- **Why:** a company whose profit comes late in the year pays larger instalments, not more of them; four quarters would leave it short on the first date. Rounding each share by itself can also miss the total by a cent or two.
+- **Limits:** the law gives no date if the requirement is first met in the 12th month.
 
 ```lean
-theorem installment_sum (x : Int) :
-    (250000 < x → installment.run [x, 1] + installment.run [x, 2] + installment.run [x, 3] + installment.run [x, 4] = x ∧
-      ∀ n ∈ [(1 : Int), 2, 3, 4], x - 4 ≤ 4 * installment.run [x, n] ∧ 4 * installment.run [x, n] ≤ x + 4) ∧ (x ≤ 250000 → ∀ n, installment.run [x, n] = 0)
+theorem installment_sum (x k : Int) :
+    (250000 < x → installment.run [x, 1, k] + installment.run [x, 2, k] + installment.run [x, 3, k] + installment.run [x, 4, k] = x ∧
+      (∀ n ∈ [(1 : Int), 2, 3, 4], (n ≤ partsFrom k → x - partsFrom k ≤ partsFrom k * installment.run [x, n, k] ∧ partsFrom k * installment.run [x, n, k] ≤ x + partsFrom k) ∧
+        (partsFrom k < n → installment.run [x, n, k] = 0))) ∧ (x ≤ 250000 → ∀ n, installment.run [x, n, k] = 0)
+```
+
+### An estimate of $3,600 is $900, $1,200, $1,800 or $3,600 a time
+
+- **Law:** ss. 220.241(1), 220.33(1) to (4).
+- **Says:** the first instalment for each of the four starting periods, and no third instalment for a company that starts in month 6 to 8.
+- **Why:** figures that can be checked in the head. With a calendar year, a company that first expects the tax in August pays $1,800 before October 1 and $1,800 before January 1.
+
+```lean
+theorem installment_starts : ([0, 1, 2, 3].map fun k => installment.run [360000, 1, k]) = [90000, 120000, 180000, 360000] ∧ installment.run [360000, 2, 2] = 180000 ∧ installment.run [360000, 3, 2] = 0 ∧
+    installment.run [360000, 2, 3] = 0
 ```
 
 ### Paying 22.5% of the final tax by each date is always enough
@@ -3664,7 +3725,7 @@ theorem evergladesFarm_correct (x : Int) :
 - **Law:** s. 601.15(3)(a): "may not exceed 36 cents per box" (grapefruit), "7 cents" and "25 cents" (oranges, fresh and processed), "16 cents" and "25 cents" (tangerines and hybrids, fresh and processed); (3)(b): the weights "deemed the equivalent of one standard-packed box".
 - **Says:** n boxes of processed oranges cost 12n cents, fresh ones 5n, any other fruit 7n; the same fruit by weight (90, 85, 95 or 90 pounds a box) costs the same. Each set rate is at or below its maximum.
 - **Why:** a packer may count boxes and a processor weighs trucks; the two routes must agree. The comparison with the maximum checks figures that come from a budget table against the statute.
-- **Limits:** the 2026-27 column is headed "Proposed"; the order that sets the rates was not found. Under s. 601.15(3)(e) last year's equal rates continue if none is made. Imported citrus products (s. 601.155) are not covered.
+- **Limits:** the 2026-27 column is headed "Proposed"; the order that sets the rates was not found, so the rates are a condition of both rules. Under s. 601.15(3)(e) last year's equal rates continue if none is made. Imported citrus products (s. 601.155) are not covered.
 
 ```lean
 theorem citrus_correct (n : Int) :
@@ -3895,9 +3956,10 @@ theorem cardroomAdmission_correct (n c : Int) :
 
 ### Vehicle dealers: $2 a vehicle and $27 a plate, exactly
 
-- **Law:** s. 681.117(1): "A $2 fee shall be collected by a motor vehicle dealer"; s. 212.0601(1): "an annual use tax of $27 for each dealer license plate purchased".
+- **Law:** s. 681.117(1): "A $2 fee shall be collected by a motor vehicle dealer"; s. 681.102(14): "a new vehicle ... but does not include vehicles run only upon tracks, off-road vehicles, trucks over 10,000 pounds gross vehicle weight, motorcycles, mopeds, electric bicycles, or the living facilities of recreational vehicles"; s. 212.0601(1): "an annual use tax of $27 for each dealer license plate purchased".
 - **Says:** 500 vehicles cost $1,000 and 10 plates $270; counts of two periods can be added before or after the calculation.
 - **Why:** both are plain counts, so what matters is the unit and that returns for parts of a year add up.
+- **Limits:** which vehicles count is decided by whoever types the number.
 
 ```lean
 theorem vehicleDealer_correct (n m : Int) :
@@ -5429,6 +5491,7 @@ Rules built from a family are covered by the family's theorems, which hold for e
 | `ForeignPersonWithholding` | its own theorems |
 | `ForeignSellerWithholding` | its own theorems |
 | `ForeignPartnerWithholding` | family `Rated`, its own theorems |
+| `PartnershipInterestSaleWithholding` | family `Flat`, its own theorems |
 | `LateReturnPenalty` | its own theorems |
 | `LatePaymentPenalty` | its own theorems |
 | `CorporateEstimatedInstallment` | its own theorems |

@@ -378,16 +378,21 @@ def boxRest : List Item := [⟨"Grapefruit", grapefruitBox, []⟩, ⟨"Tangerine
 def fruitInput : Input := choice "fruit" "Kind of fruit" ((freshFirst :: freshRest).map (·.label))
 def fruitUse : Input := choice "use" "How the fruit enters the trade" ["Fresh", "Processed"]
 
+def citrusIf : List Condition :=
+  [⟨"The Florida Citrus Commission has set the 2026-27 assessment at the rates proposed in its budget, or has set none, so that the equal rates of 2025-26 continue", fsa "601.15(3)(e)", stat "601",
+    "If the commission cannot agree on a box assessment, the assessment for the previous year shall remain in effect until the commission approves a new assessment."⟩]
 def citrus : Rule :=
   { fn := "FloridaCitrusAssessment", title := "Citrus box assessment", jur := "florida", cat := "excise"
     records := ["fl-citrus-assessments"], cite := citrusCite
-    doc := "the assessment on Florida citrus fruit first handled in the season from August 2026 to July 2027, per standard box of 1 3/5 bushels. The rates of the season before were the same."
+    doc := "the assessment on Florida citrus fruit first handled in the season from August 2026 to July 2027, per standard box of 1 3/5 bushels. The rates are those that the Department of Citrus proposed in its approved preliminary budget; the order of the Citrus Commission that sets them was not found. The rates of the season before were the same."
+    conditions := citrusIf
     inputs := [qty100 "boxes" "Standard-packed boxes", fruitInput, fruitUse]
     body := .letE "fresh" (pickE (v 1) 0 freshFirst freshRest) <| .letE "processed" (pickE (v 1) 0 processedFirst processedRest) <| .letE "perBox" (.ifEq (v 2) 0 (v 3) (v 4)) <| halfUp.app [v 0 * v 5, 100] }
 def citrusWeight : Rule :=
   { fn := "FloridaCitrusAssessmentByWeight", title := "Citrus assessment on fruit bought by weight", jur := "florida", cat := "excise"
     records := ["fl-citrus-assessments"], cite := citrusCite
-    doc := "the citrus assessment when fruit is bought or handled by weight. The law counts 90 pounds of oranges or hybrids, 85 of grapefruit and 95 of tangerines as one box."
+    doc := "the citrus assessment when fruit is bought or handled by weight. The law counts 90 pounds of oranges or hybrids, 85 of grapefruit and 95 of tangerines as one box. The rates per box are those proposed in the 2026-27 budget of the Department of Citrus, equal to the rates of the season before."
+    conditions := citrusIf
     inputs := [number "pounds" "Pounds of fruit" 100000000000, fruitInput, fruitUse]
     body := .letE "fresh" (pickE (v 1) 0 freshFirst freshRest) <| .letE "processed" (pickE (v 1) 0 processedFirst processedRest) <| .letE "perBox" (.ifEq (v 2) 0 (v 3) (v 4)) <|
       .letE "poundsPerBox" (pickE (v 1) 0 boxFirst boxRest) <| halfUp.app [v 0 * v 5, v 6] }
@@ -397,7 +402,7 @@ Law: s. 601.15(3)(a): "may not exceed 36 cents per box" (grapefruit), "7 cents" 
 one standard-packed box".
 Says: n boxes of processed oranges cost 12n cents, fresh ones 5n, any other fruit 7n; the same fruit by weight (90, 85, 95 or 90 pounds a box) costs the same. Each set rate is at or below its maximum.
 Why: a packer may count boxes and a processor weighs trucks; the two routes must agree. The comparison with the maximum checks figures that come from a budget table against the statute.
-Limits: the 2026-27 column is headed "Proposed"; the order that sets the rates was not found. Under s. 601.15(3)(e) last year's equal rates continue if none is made. Imported citrus products (s. 601.155) are not covered. -/
+Limits: the 2026-27 column is headed "Proposed"; the order that sets the rates was not found, so the rates are a condition of both rules. Under s. 601.15(3)(e) last year's equal rates continue if none is made. Imported citrus products (s. 601.155) are not covered. -/
 theorem citrus_correct (n : Int) :
     citrus.run [100 * n, 0, 1] = 12 * n ∧ citrus.run [100 * n, 0, 0] = 5 * n ∧ citrus.run [100 * n, 1, 0] = 7 * n ∧ citrus.run [100 * n, 2, 1] = 7 * n ∧
     citrusWeight.run [90 * n, 0, 1] = 12 * n ∧ citrusWeight.run [90 * n, 0, 0] = 5 * n ∧ citrusWeight.run [85 * n, 1, 0] = 7 * n ∧ citrusWeight.run [95 * n, 2, 1] = 7 * n ∧ citrusWeight.run [90 * n, 3, 0] = 7 * n ∧
@@ -925,17 +930,19 @@ def warrantyFee : Param := ⟨"flVehicleWarrantyFee", 200, "cents", "$2", fsa "6
 def plateTax : Param := ⟨"flDealerPlateTax", 2700, "cents", "$27", fsa "212.0601(1)", ch212, "shall pay an annual use tax of $27 for each dealer license plate purchased under that subsection"⟩
 def vehicleWarranty : Rule :=
   { fn := "FloridaVehicleWarrantyFee", title := "Motor vehicle warranty (lemon law) fee", jur := "florida", cat := "fee"
-    records := ["fl-lemon-law-fee"], cite := fsa "681.117(1)", doc := "the $2 fee a dealer or leasing company collects from the consumer on each motor vehicle sold or leased."
-    inputs := [number "vehicles" "Vehicles sold or leased to consumers"], body := v 0 * warrantyFee }
+    records := ["fl-lemon-law-fee"], cite := fsa "681.102(14), 681.117(1)", doc := "the $2 fee a dealer or leasing company collects from the consumer on each new motor vehicle sold or leased. Demonstrators and leased vehicles count if a manufacturer's warranty came with the sale or the customer pays for repairs. Used vehicles, trucks over 10,000 pounds, motorcycles, mopeds, off-road vehicles and electric bicycles do not count."
+    inputs := [number "vehicles" "New cars, light trucks and motor homes sold or leased to consumers"], body := v 0 * warrantyFee }
 def dealerPlates : Rule :=
   { fn := "FloridaDealerPlateTax", title := "Use tax on dealer licence plates", jur := "florida", cat := "sales"
     records := ["fl-sales-dealer-plates"], cite := fsa "212.0601(1)", doc := "the yearly $27 use tax a motor vehicle dealer pays for each dealer licence plate, on top of the licence tax."
     inputs := [number "plates" "Dealer licence plates bought in the year"], body := v 0 * plateTax }
 
 /-- **Vehicle dealers: $2 a vehicle and $27 a plate, exactly.**
-Law: s. 681.117(1): "A $2 fee shall be collected by a motor vehicle dealer"; s. 212.0601(1): "an annual use tax of $27 for each dealer license plate purchased".
+Law: s. 681.117(1): "A $2 fee shall be collected by a motor vehicle dealer"; s. 681.102(14): "a new vehicle ... but does not include vehicles run only upon tracks, off-road vehicles, trucks over 10,000 pounds gross vehicle weight, motorcycles, mopeds,
+electric bicycles, or the living facilities of recreational vehicles"; s. 212.0601(1): "an annual use tax of $27 for each dealer license plate purchased".
 Says: 500 vehicles cost $1,000 and 10 plates $270; counts of two periods can be added before or after the calculation.
-Why: both are plain counts, so what matters is the unit and that returns for parts of a year add up. -/
+Why: both are plain counts, so what matters is the unit and that returns for parts of a year add up.
+Limits: which vehicles count is decided by whoever types the number. -/
 theorem vehicleDealer_correct (n m : Int) :
     vehicleWarranty.run [n] = 200 * n ∧ dealerPlates.run [n] = 2700 * n ∧ vehicleWarranty.run [500] = 100000 ∧ dealerPlates.run [10] = 27000 ∧
     vehicleWarranty.run [n + m] = vehicleWarranty.run [n] + vehicleWarranty.run [m] ∧ dealerPlates.run [n + m] = dealerPlates.run [n] + dealerPlates.run [m] :=

@@ -31,6 +31,16 @@ structure Input where
   doc : String
   deriving Repr, Inhabited
 
+/-- A fact that decides whether a rule applies at all and that the rule does not test. The result of the rule is the tax only
+when every condition is true. `tools/lawcheck` verifies that `quote` is in the archived file `source`. -/
+structure Condition where
+  /-- one plain statement the user can answer yes or no to, true when the rule applies -/
+  text : String
+  cite : String
+  source : String
+  quote : String
+  deriving Repr, Inhabited
+
 structure Rule where
   /-- Go function name. -/
   fn : String
@@ -43,6 +53,8 @@ structure Rule where
   records : List String := []
   cite : String := ""
   doc : String
+  /-- What must be true for the result to be the tax. The rule does not test these facts: it cannot see them. -/
+  conditions : List Condition := []
   /-- unit of the result -/
   unit : String := "cents"
   inputs : List Input

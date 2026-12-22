@@ -45,19 +45,26 @@ Law we rely on: ss. 202.22(6)(b) and 202.28(1), Fla. Stat. (2026)
 
 ## 3. Tax on a foundation manager who approved self-dealing
 
-Our description: the tax on a manager who knowingly took part: 5% of the amount involved for each year or part of a year, at most $20,000 for each act, plus 50%, again at most $20,000, for refusing to undo it.
+Our description: the tax on the managers who took part, for one act: 5% of the amount involved for each year or part of a year, at most $20,000, unless the participation was not willful and had reasonable cause; plus 50% of its highest value in the period, again at most $20,000, for refusing to undo the act. Managers who are liable for the same act owe this amount together, not each.
 
-Law we rely on: IRC 4941(a)(2), (b)(2), (c)(2)
+Law we rely on: IRC 4941(a)(2), (b)(2), (c), (e)(2)
 
-- 50 percent: "a tax equal to 50 percent of the amount involved." (IRC 4941(b)(2))
-- $20,000: "the maximum amount of the tax imposed by subsection (a)(2) shall not exceed $20,000, and the maximum amount of the tax imposed by subsection (b)(2) shall not exceed $20,000." (IRC 4941(c)(2))
 - 5 percent: "a tax equal to 5 percent of the amount involved with respect to the act of self-dealing for each year (or part thereof) in the taxable period" (IRC 4941(a)(2))
+- $20,000: "the maximum amount of the tax imposed by subsection (a)(2) shall not exceed $20,000, and the maximum amount of the tax imposed by subsection (b)(2) shall not exceed $20,000." (IRC 4941(c)(2))
+- 50 percent: "a tax equal to 50 percent of the amount involved." (IRC 4941(b)(2))
+
+The rule does not test these facts. Its result is the tax only if all of them are true:
+
+- The act is self-dealing as the law defines it, and none of its exceptions applies: "For purposes of this section, the term “self-dealing” means any direct or indirect—" (IRC 4941(d)(1), (2))
+- The manager took part knowing that it was self-dealing: "there is hereby imposed on the participation of any foundation manager in an act of self-dealing between a disqualified person and a private foundation, knowing that it is such an act, a tax equal to 5 percent" (IRC 4941(a)(2))
 
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
-| Amount involved in the act | $1,250.00 | $87,654.32 | $2,400,000.00 |
+| Amount involved on the day of the act | $1,250.00 | $87,654.32 | $2,400,000.00 |
 | Years or parts of years in the taxable period | 1 | 12 | 60 |
-| Did the manager refuse to agree to the correction? | No | No | Yes |
+| Was the participation not willful and due to reasonable cause? | No | No | Yes |
+| Was the act left uncorrected and did the manager refuse to agree to all or part of the correction? | No | No | Yes |
+| Highest value of the amount involved at any time in the taxable period (only counts if left uncorrected) | $87,654.32 | $2,400,000.00 | $2,400,000.00 |
 | **Your result** | | | |
 
 1. Is the description right for an ordinary business? 
@@ -406,20 +413,25 @@ Law we rely on: s. 551.106(2)(a), Fla. Stat. (2026); ch. 2026-239, s. 36, Laws o
 3. Is a rate, threshold, order of steps or rounding wrong? 
 4. How sure are you (certain, fairly, not my field)? 
 
-## 20. Income tax withheld from gambling winnings
+## 20. Regular income tax withheld from gambling winnings
 
-Our description: the 24% income tax withheld from winnings of more than $5,000 after subtracting the bet. Bets other than lotteries, sweepstakes and pools count only when the winnings are at least 300 times the bet. Slot machines, bingo and keno are exempt.
+Our description: the 24% income tax withheld from winnings of more than $5,000 after subtracting the bet. Bets other than lotteries, sweepstakes and pools count only when the winnings are at least 300 times the bet. Identical bets, placed with the same payer on the same event, count as one: add their winnings and add the bets. A prize that is not money counts at its fair market value, and winnings paid in installments count with all payments together. Backup withholding is a different rule.
 
-Law we rely on: IRC 3402(q); IRC 1(j)(2)(F)
+Law we rely on: IRC 3402(q); IRC 1(j)(2)(F); 26 CFR 31.3402(q)-1
 
 - 300: "if the amount of such proceeds is at least 300 times as large as the amount wagered." (IRC 3402(q)(3)(A))
 - $5,000: "proceeds of more than $5,000 from a wagering transaction" (IRC 3402(q)(3))
 - 24%: "Income tax is withheld at a flat 24% rate from certain kinds of gambling winnings." (IRC 3402(q)(1), 1(j)(2)(F); IRS Pub. 505 (2026))
 
+The rule does not test these facts. Its result is the tax only if all of them are true:
+
+- The winnings are not from a slot machine, keno or bingo: "The tax imposed under paragraph (1) shall not apply to winnings from a slot machine, keno, and bingo." (IRC 3402(q)(5))
+- The winner is not a foreign person whose winnings bear the 30% withholding tax: "the tax imposed under paragraph (1) shall not apply to any such payment subject to tax under section 1441(a) (relating to withholding on nonresident aliens) or tax under section 1442(a) (relating to withholding on foreign corporations)." (IRC 3402(q)(2))
+
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
-| Amount paid to the winner | $1,250.00 | $87,654.32 | $2,400,000.00 |
-| Amount of the bet | $87,654.32 | $2,400,000.00 | $2,400,000.00 |
+| Amount paid to the winner on all identical bets together, prizes at fair market value | $1,250.00 | $87,654.32 | $2,400,000.00 |
+| Amount of all these identical bets together | $87,654.32 | $2,400,000.00 | $2,400,000.00 |
 | Kind of bet | Lottery or sweepstakes or wagering pool | Lottery or sweepstakes or wagering pool | Other bet including horse and dog races and jai alai |
 | **Your result** | | | |
 

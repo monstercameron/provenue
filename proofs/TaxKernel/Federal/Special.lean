@@ -81,11 +81,16 @@ def excessRefund : Flat :=
 
 def ptFirst := pct "prohibitedTransactionRate" 15000 "15 percent" "4975" "4975(a)" "15 percent of the amount involved with respect to the prohibited transaction for each year (or part thereof) in the taxable period"
 def ptSecond := pct "prohibitedTransactionRateUncorrected" 100000 "100 percent" "4975" "4975(b)" "a tax equal to 100 percent of the amount involved"
+/-- The highest value while the act stood. The taxable period begins on the date of the act, so this is never less than the value on that date. -/
+def highestValue : Input := amt "highestValue" "Highest value of the amount involved at any time in the taxable period (only counts if left uncorrected)"
 def prohibited : Rule :=
-  { fn := "ProhibitedTransactionTax", title := "Tax on dealings between a retirement plan and its insiders", jur := "federal", cat := "excise", records := ["fed-retirement-plan-excises"], cite := "IRC 4975(a), (b)"
-    doc := "the tax when a retirement plan lends to, buys from or otherwise deals with its sponsor or another insider, or when employee deferrals are deposited late: 15% of the amount involved for each year or part of a year, plus 100% if it is not corrected in time."
-    inputs := [amt "amountInvolved" "Amount involved in the transaction (for a loan, the interest)", startedYears, bizYesNo "notCorrected" "Was it left uncorrected at the end of the taxable period?"]
-    body := .letE "second" (.ifEq (v 2) 1 ptSecond 0) <| atRate (v 0) (v 1 * ptFirst + v 3) }
+  { fn := "ProhibitedTransactionTax", title := "Tax on dealings between a retirement plan and its insiders", jur := "federal", cat := "excise", records := ["fed-retirement-plan-excises"], cite := "IRC 4975(a), (b), (f)(4)"
+    doc := "the tax when a retirement plan lends to, buys from or otherwise deals with its sponsor or another insider, or when employee deferrals are deposited late: 15% of the amount involved, valued on the day of the transaction, for each year or part of a year; plus 100% of its highest value in the period if it is not corrected in time."
+    conditions :=
+      [ircIf "The person took part as a disqualified person, and not only as a fiduciary of the plan" "4975" "4975(a)" "shall be paid by any disqualified person who participates in the prohibited transaction (other than a fiduciary acting only as such).",
+       ircIf "No exemption covers the transaction" "4975" "4975(d)" "Except as provided in subsection (f)(6), the prohibitions provided in subsection (c) shall not apply to—"]
+    inputs := [amt "amountInvolved" "Amount involved on the day of the transaction (for a loan, the interest)", startedYears, bizYesNo "notCorrected" "Was it left uncorrected at the end of the taxable period?", highestValue]
+    body := .letE "second" (.ifEq (v 2) 1 (.max (v 0) (v 3) * ptSecond) 0) <| halfUp.app [v 0 * (v 1 * ptFirst) + v 4, rateScale] }
 
 def planExtra := pct "planNondeductibleRate" 10000 "10 percent" "4972" "4972(a)" "a tax equal to 10 percent of the nondeductible contributions under the plan"
 def planExcess := pct "planExcessContributionRate" 10000 "10 percent" "4979" "4979(a)" "a tax for the taxable year equal to 10 percent of the sum of—"
@@ -134,16 +139,23 @@ def dealSecond := pct "selfDealingRateUncorrected" 200000 "200 percent" "4941" "
 def dealManager := pct "selfDealingManagerRate" 5000 "5 percent" "4941" "4941(a)(2)" "a tax equal to 5 percent of the amount involved with respect to the act of self-dealing for each year (or part thereof) in the taxable period"
 def dealRefuse := pct "selfDealingManagerRateRefusal" 50000 "50 percent" "4941" "4941(b)(2)" "a tax equal to 50 percent of the amount involved."
 def dealCap := usd "selfDealingManagerMost" 2000000 "$20,000" "4941" "4941(c)(2)" "the maximum amount of the tax imposed by subsection (a)(2) shall not exceed $20,000, and the maximum amount of the tax imposed by subsection (b)(2) shall not exceed $20,000."
+def dealIf : Condition :=
+  ircIf "The act is self-dealing as the law defines it, and none of its exceptions applies" "4941" "4941(d)(1), (2)" "For purposes of this section, the term “self-dealing” means any direct or indirect—"
 def selfDeal : Rule :=
-  { fn := "SelfDealingTax", title := "Tax on dealing with one's own private foundation", jur := "federal", cat := "excise", records := ["fed-exempt-organization-excises"], cite := "IRC 4941(a)(1), (b)(1)"
-    doc := "the tax on a founder, relative or business that deals with a private foundation it is connected to: 10% of the amount involved for each year or part of a year, plus 200% if the act is not undone in time."
-    inputs := [amt "amountInvolved" "Amount involved in the act", startedYears, bizYesNo "notCorrected" "Was it left uncorrected at the end of the taxable period?"]
-    body := .letE "second" (.ifEq (v 2) 1 dealSecond 0) <| atRate (v 0) (v 1 * dealFirst + v 3) }
+  { fn := "SelfDealingTax", title := "Tax on dealing with one's own private foundation", jur := "federal", cat := "excise", records := ["fed-exempt-organization-excises"], cite := "IRC 4941(a)(1), (b)(1), (e)(2)"
+    doc := "the tax on a founder, relative or business that deals with a private foundation it is connected to: 10% of the amount involved, valued on the day of the act, for each year or part of a year; plus 200% of its highest value in the period if the act is not undone in time."
+    conditions := [dealIf, ircIf "The person took part as a disqualified person, and not only as a manager of the foundation" "4941" "4941(a)(1)" "shall be paid by any disqualified person (other than a foundation manager acting only as such) who participates in the act of self-dealing."]
+    inputs := [amt "amountInvolved" "Amount involved on the day of the act", startedYears, bizYesNo "notCorrected" "Was it left uncorrected at the end of the taxable period?", highestValue]
+    body := .letE "second" (.ifEq (v 2) 1 (.max (v 0) (v 3) * dealSecond) 0) <| halfUp.app [v 0 * (v 1 * dealFirst) + v 4, rateScale] }
 def selfDealManager : Rule :=
-  { fn := "SelfDealingManagerTax", title := "Tax on a foundation manager who approved self-dealing", jur := "federal", cat := "excise", records := ["fed-exempt-organization-excises"], cite := "IRC 4941(a)(2), (b)(2), (c)(2)"
-    doc := "the tax on a manager who knowingly took part: 5% of the amount involved for each year or part of a year, at most $20,000 for each act, plus 50%, again at most $20,000, for refusing to undo it."
-    inputs := [amt "amountInvolved" "Amount involved in the act", startedYears, bizYesNo "refused" "Did the manager refuse to agree to the correction?"]
-    body := .letE "second" (.ifEq (v 2) 1 (.min (atRate (v 0) dealRefuse) dealCap) 0) <| .min (atRate (v 0) (v 1 * dealManager)) dealCap + v 3 }
+  { fn := "SelfDealingManagerTax", title := "Tax on a foundation manager who approved self-dealing", jur := "federal", cat := "excise", records := ["fed-exempt-organization-excises"], cite := "IRC 4941(a)(2), (b)(2), (c), (e)(2)"
+    doc := "the tax on the managers who took part, for one act: 5% of the amount involved for each year or part of a year, at most $20,000, unless the participation was not willful and had reasonable cause; plus 50% of its highest value in the period, again at most $20,000, for refusing to undo the act. Managers who are liable for the same act owe this amount together, not each."
+    conditions := [dealIf, ircIf "The manager took part knowing that it was self-dealing" "4941" "4941(a)(2)" "there is hereby imposed on the participation of any foundation manager in an act of self-dealing between a disqualified person and a private foundation, knowing that it is such an act, a tax equal to 5 percent"]
+    inputs := [amt "amountInvolved" "Amount involved on the day of the act", startedYears, bizYesNo "excused" "Was the participation not willful and due to reasonable cause?",
+      bizYesNo "refused" "Was the act left uncorrected and did the manager refuse to agree to all or part of the correction?", highestValue]
+    body :=
+      .letE "first" (.ifEq (v 2) 1 0 (.min (atRate (v 0) (v 1 * dealManager)) dealCap)) <|
+      .letE "second" (.ifEq (v 3) 1 (.min (atRate (.max (v 0) (v 4)) dealRefuse) dealCap) 0) <| v 5 + v 6 }
 
 def benefitFirst := pct "excessBenefitRate" 25000 "25 percent" "4958" "4958(a)(1)" "a tax equal to 25 percent of the excess benefit."
 def benefitSecond := pct "excessBenefitRateUncorrected" 200000 "200 percent" "4958" "4958(b)" "a tax equal to 200 percent of the excess benefit involved."
@@ -173,14 +185,20 @@ def endowFrom := usd "endowmentLowFrom" 50000000 "$500,000" "4968" "4968(b)(1)" 
 def endowMidFrom := usd "endowmentMiddleAbove" 75000000 "$750,000" "4968" "4968(b)(2)" "(2) 4 percent in the case of an institution with a student adjusted endowment in excess of $750,000, and not in excess of $2,000,000, and"
 def endowHighFrom := usd "endowmentHighAbove" 200000000 "$2,000,000" "4968" "4968(b)(3)" "(3) 8 percent in the case of an institution with a student adjusted endowment in excess of $2,000,000."
 def endowStudents := ircP "endowmentStudentsFrom" 3000 "count" "3,000" "4968" "4968(c)(1)" "(1) which had at least 3,000 tuition-paying students during the preceding taxable year,"
+def endowUsShare := pct "endowmentUnitedStatesShare" 50000 "50 percent" "4968" "4968(c)(2)" "(2) more than 50 percent of the tuition-paying students of which are located in the United States,"
 def endowment : Rule :=
-  { fn := "UniversityEndowmentTax", title := "Private university tax on investment income", jur := "federal", cat := "excise", records := ["fed-exempt-organization-excises"], cite := "IRC 4968(a) to (d)"
-    doc := "the yearly tax on the net investment income of a private university with at least 3,000 tuition-paying students, more than half of them in the United States. The rate depends on endowment per student: 1.4% from $500,000, 4% above $750,000, 8% above $2,000,000, each on all of the income."
+  { fn := "UniversityEndowmentTax", title := "Private university tax on investment income", jur := "federal", cat := "excise", records := ["fed-exempt-organization-excises"], cite := "IRC 4968(a) to (e)"
+    doc := "the yearly tax on the net investment income of a private university with at least 3,000 tuition-paying students, more than half of them in the United States. The rate depends on endowment per student: 1.4% from $500,000, 4% above $750,000, 8% above $2,000,000, each on all of the income. Students are counted as a daily average, with part-time students as fractions of a full-time one."
+    conditions :=
+      [ircIf "The institution is a college or university that may take part in federal student aid programs" "4968" "4968(c); 25A(f)(2)" "the term “applicable educational institution” means an eligible educational institution (as defined in section 25A(f)(2))—",
+       ircIf "It is not a State college or university" "4968" "4968(c)(4)" "(4) which is not described in the first sentence of section 511(a)(2)(B) (relating to State colleges and universities).",
+       ⟨"The taxable year of the institution begins after December 31, 2025", "Pub. L. 119-21, sec. 70415(c), note to IRC 4968", usc "4968", "shall apply to taxable years beginning after December 31, 2025.”"⟩]
     inputs := [huge "netInvestmentIncome" "Net investment income for the year", huge "endowment" "Value of assets not used directly for education, at the end of last year", ⟨"students", "count", 1, 5000000, "Students, full-time equivalent"⟩,
-      headcount "tuitionPayingStudents" "Tuition-paying students last year"]
+      headcount "tuitionPayingStudents" "Tuition-paying students last year, full-time equivalent", headcount "tuitionPayingInUnitedStates" "How many of these tuition-paying students are located in the United States"]
     body :=
-      .letE "rate" (.ifLe endowStudents (v 3) (.ifLe (v 2 * endowFrom) (v 1) (.ifLe (v 1) (v 2 * endowMidFrom) endowLow (.ifLe (v 1) (v 2 * endowHighFrom) endowMid endowHigh)) 0) 0) <|
-      atRate (v 0) (v 4) }
+      .letE "rate" (.ifLe endowStudents (v 3) (.ifLe (v 4 * rateScale) (v 3 * endowUsShare) 0
+        (.ifLe (v 2 * endowFrom) (v 1) (.ifLe (v 1) (v 2 * endowMidFrom) endowLow (.ifLe (v 1) (v 2 * endowHighFrom) endowMid endowHigh)) 0)) 0) <|
+      atRate (v 0) (v 5) }
 
 def fdUndistributed := pct "foundationUndistributedRate" 30000 "30 percent" "4942" "4942(a)" "a tax equal to 30 percent of the amount of such income remaining undistributed at the beginning of such second (or succeeding) taxable year."
 def fdHoldings := pct "foundationHoldingsRate" 10000 "10 percent" "4943" "4943(a)(1)" "a tax equal to 10 percent of the value of such holdings."
@@ -351,16 +369,20 @@ def electPay : Rule :=
       .ifEq (v 2) 1 (v 4) (.ifLe (v 4) electLeast (.min 0 (v 4)) (v 4)) }
 
 def branchRate := pct "branchProfitsRate" 30000 "30 percent" "884" "884(a)" "a tax equal to 30 percent of the dividend equivalent amount for the taxable year."
+def branchIf : List Condition :=
+  [⟨"The company did not end all of its U.S. business completely in this year", "26 CFR 1.884-2T(a)(1)", "federal/cfr/t26/part1.txt", "A foreign corporation shall not be subject to the branch profits tax for the taxable year in which it completely terminates all of its U.S. trade or business within the meaning of paragraph (a)(2) of this section."⟩]
 def branchAmount : Rule :=
   { fn := "DividendEquivalentAmount", title := "Profit a foreign company takes out of its U.S. branch", jur := "federal", cat := "income", records := ["fed-branch-profits-tax"], cite := "IRC 884(b); 26 CFR 1.884-1(b)"
-    doc := "U.S. business profits after tax, less any growth of the branch's net equity (profit left in the business), plus any fall in it (earlier profit taken out), the latter up to earlier profits not yet taxed."
+    conditions := branchIf
+    doc := "U.S. business profits after tax, less any growth of the branch's net equity (profit left in the business), plus any fall in it (earlier profit taken out), the latter up to earlier profits not yet taxed. If earlier years ended in a net loss, a fall in equity adds nothing, but the profit of the year itself still counts."
     inputs := [signed "earnings" "Effectively connected earnings and profits of the year", signed "equityStart" "U.S. net equity at the end of last year", signed "equityEnd" "U.S. net equity at the end of this year",
-      amt "accumulated" "Earlier effectively connected earnings and profits not yet counted as taken out"]
+      signed "accumulated" "Earlier effectively connected earnings and profits less the amounts already counted as taken out (negative after net losses)"]
     body :=
       .letE "growth" (v 2 - v 1) <|
-      .ifLe 0 (v 4) (.max 0 (v 0 - v 4)) (.max 0 (v 0 + .min (0 - v 4) (v 3))) }
+      .ifLe 0 (v 4) (.max 0 (v 0 - v 4)) (.max 0 (v 0 + .min (0 - v 4) (.max 0 (v 3)))) }
 def branch : Rule :=
   { fn := "BranchProfitsTax", title := "Branch profits tax", jur := "federal", cat := "income", records := ["fed-branch-profits-tax"], cite := "IRC 884(a), (e)"
+    conditions := branchIf
     doc := "the 30% tax on profit that a foreign company takes out of its U.S. branch, on top of the 21% corporate tax. A treaty may set a lower rate."
     inputs := branchAmount.inputs ++ [⟨"treatyRate", "rate", 0, 100000, "Rate in a treaty the company qualifies for (100,000 if none)"⟩]
     body := atRate (branchAmount.app [v 0, v 1, v 2, v 3]) (.min (v 4) branchRate) }
@@ -641,15 +663,18 @@ theorem special_flat_correct (x : Int) :
 
 /-! ## Theorems: retirement plans and parachutes -/
 
-/-- **Prohibited transactions: 15% for each started year, plus the whole amount if it is not undone.**
-Law: IRC 4975(a) "15 percent of the amount involved ... for each year (or part thereof) in the taxable period"; (b) "100 percent of the amount involved" if not corrected.
-Says: the tax is the nearest cent to amount x (15% x years, plus 100% if uncorrected). $10,000 left for three started years and not corrected costs $14,500.
-Why: the two levels add up, and the first keeps growing with time, so after seven years even a corrected act has cost more than the amount involved.
+/-- **Prohibited transactions: 15% of the value on the day for each started year, plus the whole highest value if it is not undone.**
+Law: IRC 4975(a) "15 percent of the amount involved ... for each year (or part thereof) in the taxable period"; (b) "100 percent of the amount involved" if not corrected; (f)(4): for (a) the value "as of the date on which the prohibited transaction occurs", for (b)
+"the highest fair market value during the taxable period".
+Says: with x the value on the day and h the highest value in the period, the tax is the nearest cent to x × 15% × years, plus max(x, h) if uncorrected. h has no effect on a corrected transaction. $1,000 that rose to $1,500, two started years, not corrected: $1,800.
+$10,000 without a change in value, three started years, not corrected: $14,500.
+Why: the two levels use two values of the same thing. With one value the second tax is too low whenever the property gained value.
 Limits: a loan or a lease counts as a new transaction each year, so its tax is the sum of several runs of this rule. -/
-theorem prohibited_correct (x n : Int) :
-    Nearest (prohibited.run [x, n, 0]) (x * (n * 15000)) 100000 ∧ Nearest (prohibited.run [x, n, 1]) (x * (n * 15000 + 100000)) 100000 ∧ prohibited.run [1000000, 3, 1] = 1450000 ∧ prohibited.run [1000000, 7, 0] = 1050000 := by
-  refine ⟨nearCent ?_, nearCent rfl, by decide +kernel, by decide +kernel⟩
-  show halfUp.run [x * (n * 15000 + 0), 100000] = _; rw [Int.add_zero]
+theorem prohibited_correct (x n h : Int) :
+    Nearest (prohibited.run [x, n, 0, h]) (x * (n * 15000)) 100000 ∧ Nearest (prohibited.run [x, n, 1, h]) (x * (n * 15000) + max x h * 100000) 100000 ∧
+    prohibited.run [100000, 2, 1, 150000] = 180000 ∧ prohibited.run [1000000, 3, 1, 1000000] = 1450000 ∧ prohibited.run [1000000, 7, 0, 0] = 1050000 := by
+  refine ⟨nearCent ?_, nearCent rfl, by decide +kernel, by decide +kernel, by decide +kernel⟩
+  show halfUp.run [x * (n * 15000) + 0, 100000] = _; rw [Int.add_zero]
 
 /-- **Retirement plan excise taxes: eight failures, eight rates.**
 Law: IRC 4972(a), 4979(a), 4971(a)(1) to (3), 4971(b), 4980(a), (d)(1).
@@ -702,20 +727,30 @@ theorem golden_cliff : golden.run [29999999, 29999999, 10000000, 0, 0] = 0 ∧ g
 /-! ## Theorems: exempt organizations -/
 
 /-- **Self-dealing and excess benefits: the insider's tax has no limit, the manager's stops at $20,000.**
-Law: IRC 4941(a), (b), (c)(2); 4958(a), (b), (d)(2).
-Says: the self-dealer pays the nearest cent to amount x (10% x started years, plus 200% if uncorrected); the person who got an excess benefit 25%, plus 200% if uncorrected. A foundation manager pays 5% per started year, at most $20,000, and for refusing to
-correct 50%, again at most $20,000, so at most $40,000 for one act. A public charity's manager pays 10%, at most $20,000.
-Why: the two sets of rules look alike but differ in the first rate, in whether time counts and in who is taxed for refusing.
-Limits: knowledge and reasonable cause are for the caller; all managers together share one limit. -/
-theorem dealing_correct (x n : Int) :
-    Nearest (selfDeal.run [x, n, 1]) (x * (n * 10000 + 200000)) 100000 ∧ Nearest (selfDeal.run [x, n, 0]) (x * (n * 10000)) 100000 ∧
+Law: IRC 4941(a), (b), (c), (e)(2); 4958(a), (b), (d)(2).
+Says: with x the value on the day of the act and h the highest value in the taxable period, the self-dealer pays the nearest cent to x × 10% × started years, plus 200% of max(x, h) if uncorrected; the person who got an excess benefit 25%, plus 200% if uncorrected.
+Foundation managers pay 5% of x per started year, at most $20,000, and nothing of it if the participation was not willful and had reasonable cause; for refusing to correct they pay 50% of max(x, h), again at most $20,000, whether or not the first tax was
+excused. So one act costs them at most $40,000. A public charity's managers pay 10%, at most $20,000.
+Why: the two sets of rules look alike but differ in the first rate, in whether time counts and in who is taxed for refusing. The excuse in 4941(a)(2) is "not willful and is due to reasonable cause": both, not one of them.
+Limits: knowledge is a condition of the rule. All managers together share one limit for an act (4941(c)(1), (2)). -/
+theorem dealing_correct (x n h : Int) :
+    Nearest (selfDeal.run [x, n, 1, h]) (x * (n * 10000) + max x h * 200000) 100000 ∧ Nearest (selfDeal.run [x, n, 0, h]) (x * (n * 10000)) 100000 ∧
     Nearest (excessBenefit.run [x, 0]) (x * 25000) 100000 ∧ Nearest (excessBenefit.run [x, 1]) (x * 225000) 100000 ∧
-    (∃ a b, Nearest a (x * (n * 5000)) 100000 ∧ Nearest b (x * 50000) 100000 ∧ selfDealManager.run [x, n, 0] = min a 2000000 ∧ selfDealManager.run [x, n, 1] = min a 2000000 + min b 2000000 ∧ selfDealManager.run [x, n, 1] ≤ 4000000) ∧
+    (∃ a b, Nearest a (x * (n * 5000)) 100000 ∧ Nearest b (max x h * 50000) 100000 ∧
+      selfDealManager.run [x, n, 0, 0, h] = min a 2000000 ∧ selfDealManager.run [x, n, 0, 1, h] = min a 2000000 + min b 2000000 ∧
+      selfDealManager.run [x, n, 1, 0, h] = 0 ∧ selfDealManager.run [x, n, 1, 1, h] = min b 2000000 ∧ selfDealManager.run [x, n, 0, 1, h] ≤ 4000000) ∧
     (∃ a, Nearest a (x * 10000) 100000 ∧ excessBenefitManager.run [x] = min a 2000000) := by
-  refine ⟨nearCent rfl, nearCent (by show halfUp.run [x * (n * 10000 + 0), 100000] = _; rw [Int.add_zero]), nearCent rfl, nearCent rfl,
-    ⟨_, _, halfUp_nearest _ _ (by decide), halfUp_nearest _ _ (by decide), ?_, rfl, ?_⟩, ⟨_, halfUp_nearest _ _ (by decide), rfl⟩⟩
+  refine ⟨nearCent rfl, nearCent (by show halfUp.run [x * (n * 10000) + 0, 100000] = _; rw [Int.add_zero]), nearCent rfl, nearCent rfl,
+    ⟨_, _, halfUp_nearest _ _ (by decide), halfUp_nearest _ _ (by decide), ?_, rfl, rfl, ?_, ?_⟩, ⟨_, halfUp_nearest _ _ (by decide), rfl⟩⟩
   · show min (halfUp.run [x * (n * 5000), 100000]) 2000000 + 0 = _; omega
-  · show min (halfUp.run [x * (n * 5000), 100000]) 2000000 + min (halfUp.run [x * 50000, 100000]) 2000000 ≤ _; omega
+  · show 0 + min (halfUp.run [max x h * 50000, 100000]) 2000000 = _; omega
+  · show min (halfUp.run [x * (n * 5000), 100000]) 2000000 + min (halfUp.run [max x h * 50000, 100000]) 2000000 ≤ _; omega
+
+/-- **The later value counts only for the second tax: $1,000 that rose to $1,500.**
+Law: IRC 4941(e)(2)(A), (B).
+Says: two started years: the self-dealer owes $200 if the act was undone and $3,200 if not; a manager who refused to undo it owes $100 plus $750.
+Why: small cases that can be checked by hand, in which every value of the two bases gives a different answer. -/
+theorem dealing_values : selfDeal.run [100000, 2, 0, 150000] = 20000 ∧ selfDeal.run [100000, 2, 1, 150000] = 320000 ∧ selfDealManager.run [100000, 2, 0, 1, 150000] = 85000 := by decide +kernel
 
 /-- **Pay over $1 million costs a charity what it costs a public company.**
 Law: IRC 4960(a): "the rate of tax under section 11" on pay "in excess of $1,000,000" plus any excess parachute payment. Compare 162(m), which denies public companies the deduction.
@@ -728,40 +763,42 @@ theorem execPay_correct (p e : Int) (he : 0 ≤ e) :
   show halfUp.run [(max 0 (p - 100000000) + e) * 21000, 100000] = halfUp.run [max 0 (max 0 (p - 100000000) + e) * 21000, 100000]
   rw [show max 0 (max 0 (p - 100000000) + e) = max 0 (p - 100000000) + e by omega]
 
-/-- The rate of section 4968(b), from the value of the endowment, the number of students and the number who pay tuition. Dollar limits are multiplied by the number of students instead of dividing the endowment. -/
-def endowmentRate (a s t : Int) : Int :=
-  if t < 3000 ∨ a < s * 50000000 then 0 else if a ≤ s * 75000000 then 1400 else if a ≤ s * 200000000 then 4000 else 8000
-theorem endowment_eval (x a s t : Int) : endowment.run [x, a, s, t] = halfUp.run [x * endowmentRate a s t, 100000] := by
-  have e : endowment.run [x, a, s, t] =
-      halfUp.run [x * (if 3000 ≤ t then (if s * 50000000 ≤ a then (if a ≤ s * 75000000 then 1400 else (if a ≤ s * 200000000 then 4000 else 8000)) else 0) else 0), 100000] := rfl
+/-- The rate of section 4968(b), from the value of the endowment `a`, the number of students `s`, the number `t` who pay tuition and the number `u` of these in the United States. Dollar limits are multiplied by the number of students instead of dividing the
+endowment. -/
+def endowmentRate (a s t u : Int) : Int :=
+  if t < 3000 ∨ 2 * u ≤ t ∨ a < s * 50000000 then 0 else if a ≤ s * 75000000 then 1400 else if a ≤ s * 200000000 then 4000 else 8000
+theorem endowment_eval (x a s t u : Int) : endowment.run [x, a, s, t, u] = halfUp.run [x * endowmentRate a s t u, 100000] := by
+  have e : endowment.run [x, a, s, t, u] =
+      halfUp.run [x * (if 3000 ≤ t then (if u * 100000 ≤ t * 50000 then 0 else (if s * 50000000 ≤ a then (if a ≤ s * 75000000 then 1400 else (if a ≤ s * 200000000 then 4000 else 8000)) else 0)) else 0), 100000] := rfl
   rw [e]; congr 2; unfold endowmentRate
-  by_cases h1 : 3000 ≤ t <;> by_cases h2 : s * 50000000 ≤ a
-  · have h3 : ¬ (t < 3000 ∨ a < s * 50000000) := by omega
-    simp only [h1, h2, h3, reduceIte]
-  all_goals
-    have h3 : t < 3000 ∨ a < s * 50000000 := by omega
-    simp only [h1, h2, h3, reduceIte]
+  by_cases h : t < 3000 ∨ 2 * u ≤ t ∨ a < s * 50000000
+  · rw [ite_eq_left h]; (repeat' split) <;> omega
+  · rw [ite_eq_right h, ite_eq_left (show 3000 ≤ t by omega), ite_eq_right (show ¬ u * 100000 ≤ t * 50000 by omega), ite_eq_left (show s * 50000000 ≤ a by omega)]
 
 /-- **University endowment tax: the rate follows the endowment per student and applies to all income.**
-Law: IRC 4968(b)(1) to (3), (c)(1), (d).
-Says: the tax is the nearest cent to investment income times 0, 1.4, 4 or 8%, where the rate depends on whether the endowment is at least $500,000, above $750,000 or above $2,000,000 for each student; below 3,000 tuition-paying students it is zero.
-With the same endowment and students the tax never falls as income grows.
-Why: the limits are compared without dividing, so there is no rounding of the endowment per student that could move a school across a line.
-Limits: private institutions with more than half of their tuition-paying students in the United States; assets of related organizations must be included. -/
-theorem endowment_correct (x y a s t : Int) (h : x ≤ y) :
-    Nearest (endowment.run [x, a, s, t]) (x * endowmentRate a s t) 100000 ∧ endowment.run [x, a, s, t] ≤ endowment.run [y, a, s, t] := by
+Law: IRC 4968(b)(1) to (3), (c)(1), (c)(2) "more than 50 percent of the tuition-paying students of which are located in the United States", (d), (e).
+Says: the tax is the nearest cent to investment income times 0, 1.4, 4 or 8%, where the rate depends on whether the endowment is at least $500,000, above $750,000 or above $2,000,000 for each student. It is zero below 3,000 tuition-paying students, and zero
+when no more than half of these are in the United States. With the same endowment and students the tax never falls as income grows.
+Why: the limits are compared without dividing, so there is no rounding of the endowment per student or of the share of students that could move a school across a line.
+Limits: assets and income of related organizations must be included. That the institution is private and eligible for student aid is a condition of the rule. -/
+theorem endowment_correct (x y a s t u : Int) (h : x ≤ y) :
+    Nearest (endowment.run [x, a, s, t, u]) (x * endowmentRate a s t u) 100000 ∧ endowment.run [x, a, s, t, u] ≤ endowment.run [y, a, s, t, u] ∧
+    (2 * u ≤ t → endowment.run [x, a, s, t, u] = 0) := by
   rw [endowment_eval, endowment_eval]
-  have r : 0 ≤ endowmentRate a s t := by unfold endowmentRate; repeat' split
-                                         all_goals omega
-  exact ⟨halfUp_nearest _ _ (by decide), halfUp_mono (by decide) (Int.mul_le_mul_of_nonneg_right h r)⟩
+  have r : 0 ≤ endowmentRate a s t u := by unfold endowmentRate; repeat' split
+                                           all_goals omega
+  refine ⟨halfUp_nearest _ _ (by decide), halfUp_mono (by decide) (Int.mul_le_mul_of_nonneg_right h r), fun hu => ?_⟩
+  have z : endowmentRate a s t u = 0 := by unfold endowmentRate; rw [ite_eq_left (by omega)]
+  rw [z, Int.mul_zero]; rfl
 
 /-- **Counterexample: one more cent of endowment, or one more student, can change the tax by millions.**
-Law: IRC 4968(b), (c)(1).
-Says: a university with 3,000 students and $100 million of investment income pays $1.4 million with an endowment of exactly $2.25 billion and $4 million with one cent more. With $6 billion it pays $4 million, with one cent more $8 million. With 2,999 tuition-paying
-students it pays nothing.
-Why: "a slightly larger endowment means a slightly larger tax" is false: the higher rate applies to all of the income, not to a slice of it. -/
-theorem endowment_cliffs : endowment.run [10000000000, 225000000000, 3000, 3000] = 140000000 ∧ endowment.run [10000000000, 225000000001, 3000, 3000] = 400000000 ∧ endowment.run [10000000000, 600000000000, 3000, 3000] = 400000000 ∧
-    endowment.run [10000000000, 600000000001, 3000, 3000] = 800000000 ∧ endowment.run [10000000000, 600000000001, 3000, 2999] = 0 := by decide +kernel
+Law: IRC 4968(b), (c)(1), (c)(2).
+Says: a university with 3,000 students, all in the United States, and $100 million of investment income pays $1.4 million with an endowment of exactly $2.25 billion and $4 million with one cent more. With $6 billion it pays $4 million, with one cent more
+$8 million. With 2,999 tuition-paying students it pays nothing. With 1,500 of its 3,000 tuition-paying students in the United States it pays nothing either, and with 1,501 the full $1.4 million.
+Why: "a slightly larger endowment means a slightly larger tax" is false: the higher rate applies to all of the income, not to a slice of it. "More than 50 percent" excludes exactly half. -/
+theorem endowment_cliffs : endowment.run [10000000000, 225000000000, 3000, 3000, 3000] = 140000000 ∧ endowment.run [10000000000, 225000000001, 3000, 3000, 3000] = 400000000 ∧
+    endowment.run [10000000000, 600000000000, 3000, 3000, 3000] = 400000000 ∧ endowment.run [10000000000, 600000000001, 3000, 3000, 3000] = 800000000 ∧ endowment.run [10000000000, 600000000001, 3000, 2999, 2999] = 0 ∧
+    endowment.run [10000000000, 225000000000, 3000, 3000, 1500] = 0 ∧ endowment.run [10000000000, 225000000000, 3000, 3000, 1501] = 140000000 := by decide +kernel
 
 /-- **First-level excise taxes on charities: nine acts, one table.**
 Law: IRC 4942(a), 4943(a)(1), 4944(a)(1), 4945(a)(1), 4911(a)(1), 4912(a), 4955(a)(1), 4966(a)(1), 4967(a)(1).
@@ -974,13 +1011,16 @@ theorem baseIncome_correct (n m a d : Int) :
     halfUp.run [105263 * 38000, 100000] = 40000 ∧ electPay.run [105263, 0, 0] = 0 ∧ electPay.run [210526, 0, 0] = 80000 ∧ electPay.run [315789, 80000, 1] = 40000 :=
   ⟨halfUp_nearest (n * m + max 0 (a * m - d * 12)) 12 (by decide), by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
 
-/-- **Branch profits: the regulation's four examples.**
-Law: IRC 884(b); 26 CFR 1.884-1(b)(4), examples.
-Says: earnings of 100 with equity up by 100 give 0, with equity up by 40 give 60; no earnings and equity down by 40 give 40; earnings of 125 and equity down by 50 with only 40 of earlier profit give 165.
-Why: official worked examples for growth, partial growth, withdrawal and the limit on withdrawals. -/
-theorem branch_examples : branchAmount.run [100, 1000, 1100, 0] = 0 ∧ branchAmount.run [100, 1000, 1040, 0] = 60 ∧ branchAmount.run [0, 1100, 1060, 100] = 40 ∧ branchAmount.run [125, 1040, 990, 40] = 165 := by decide +kernel
+/-- **Branch profits: the regulation's six examples.**
+Law: IRC 884(b); 26 CFR 1.884-1(b)(3)(ii) "Accumulated ECEP may be less than zero"; 1.884-1(b)(4), examples 1 to 6.
+Says: earnings of 100 with equity up by 100 give 0, with equity up by 40 give 60; no earnings and equity down by 40 give 40; earnings of 125 and equity down by 50 with only 40 of earlier profit give 165; a loss of 90 and equity down by 100 give 10;
+earnings of 90 with unchanged equity give 90 although earlier years left a deficit of 200. If equity also falls by 50 after such a deficit, the amount is still 90.
+Why: official worked examples for growth, partial growth, withdrawal, the limit on withdrawals, a loss in the year and a deficit from earlier years. The last case is not in the regulation. It follows from 884(b)(2): the amount is "increased", and a negative
+limit leaves nothing to add; it cannot turn an increase into a reduction. -/
+theorem branch_examples : branchAmount.run [100, 1000, 1100, 0] = 0 ∧ branchAmount.run [100, 1000, 1040, 0] = 60 ∧ branchAmount.run [0, 1100, 1060, 100] = 40 ∧ branchAmount.run [125, 1040, 990, 40] = 165 ∧
+    branchAmount.run [-90, 450, 350, 150] = 10 ∧ branchAmount.run [90, 2000, 2000, -200] = 90 ∧ branchAmount.run [90, 2000, 1950, -200] = 90 := by decide +kernel
 
-theorem branchAmount_eval (e s t a : Int) : branchAmount.run [e, s, t, a] = if 0 ≤ t - s then max 0 (e - (t - s)) else max 0 (e + min (0 - (t - s)) a) := rfl
+theorem branchAmount_eval (e s t a : Int) : branchAmount.run [e, s, t, a] = if 0 ≤ t - s then max 0 (e - (t - s)) else max 0 (e + min (0 - (t - s)) (max 0 a)) := rfl
 
 /-- **Branch profits tax: 30% of what leaves the branch, and leaving profit in only postpones it.**
 Law: IRC 884(a) "30 percent of the dividend equivalent amount"; (b)(1), (b)(2); (e) treaties.
@@ -1214,7 +1254,7 @@ def specialRules : List Rule :=
 def specialParams : List Param :=
   [accRate, accGross, accSubstance, accForeign, accCharity, fraudRate, subShare, subLeast, subShareQbi, subLeastCorp, subMostCorp, checkRate, checkFrom, checkFlat, refundRate, ptFirst, ptSecond, planExtra, planExcess, planShort,
    planMulti, planCsec, planStill, planRevert, planRevertHigh, paraMultiple, goldenRate, foundationRate, dealFirst, dealSecond, dealManager, dealRefuse, dealCap, benefitFirst, benefitSecond, benefitManager, benefitCap, execFrom,
-   endowLow, endowMid, endowHigh, endowFrom, endowMidFrom, endowHighFrom, endowStudents, fdUndistributed, fdHoldings, fdRisky, fdSpending, eoLobbyExcess, eoLobbyLost, eoPolitical, eoDonorFund, eoDonorBenefit, factorRate, cobraDay,
+   endowLow, endowMid, endowHigh, endowFrom, endowMidFrom, endowHighFrom, endowStudents, endowUsShare, fdUndistributed, fdHoldings, fdRisky, fdSpending, eoLobbyExcess, eoLobbyLost, eoPolitical, eoDonorFund, eoDonorBenefit, factorRate, cobraDay,
    cobraFamily, cobraLeast, cobraLeastMore, cobraCapRate, cobraCapMost, planDay, planLeast, planLeastMore, planCapRate, planCapMost, nonconformRate, pensionOnce, pensionRoll, railEmployee, railEmployer, railRep, railBase,
    houseFrom, houseFutaFrom, smallPremium, highestRate, electPoint, electLeast, branchRate, transportRate, reitRate, reitOrdinary, reitGain, fundRate, fundOrdinary, fundGain, importRate, procureRate, mpfRate, mpfLeast26, mpfMost26,
    mpfManual26, informalAuto26, informalManual26, informalCbp26, mpfLeast27, mpfMost27, mpfManual27, informalAuto27, informalManual27, informalCbp27, hcRate, hcRateExempt, hcFree, hcSpan, hcMost, hcWage, startRate, startRateSmall,

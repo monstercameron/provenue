@@ -1,6 +1,8 @@
 package ui
 
 import (
+	"context"
+	"html"
 	"io"
 	"log/slog"
 	"net/http"
@@ -11,6 +13,8 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/monstercameron/GoWebFrameWerks/h"
+	"github.com/monstercameron/GoWebFrameWerks/testkit"
 	"github.com/monstercameron/GoWebFrameWidgets/ds/dstest"
 
 	"github.com/monstercameron/provenue/api"
@@ -69,14 +73,79 @@ func TestPages(t *testing.T) {
 	}
 }
 
-// TestRulePages renders the page of every rule, because its form is made from the rule's description.
+// TestRulePages renders the page of every rule, because its form is made from the rule's description. A rule with conditions first asks about them and
+// shows no amount.
 func TestRulePages(t *testing.T) {
 	dstest.FailOnWarnings(t)
 	for _, r := range kernel.Rules {
 		code, body := get(t, rulePath(r.Name))
-		if code != 200 || !strings.Contains(body, "Result: ") {
-			t.Errorf("%s: status %d, and no result on the page", r.Name, code)
+		if code != 200 {
+			t.Errorf("%s: status %d", r.Name, code)
 		}
+		asks := len(r.Conditions) > 0
+		for text, want := range map[string]bool{"Result: ": !asks, "Does this rule apply?</h2>": asks, "Answer the questions first": asks, "This rule applies only if": asks} {
+			if strings.Contains(body, text) != want {
+				t.Errorf("%s has %d conditions: the page contains %q: %v, want %v", r.Name, len(r.Conditions), text, !want, want)
+			}
+		}
+		for _, c := range r.Conditions {
+			for _, text := range []string{sentence(c.Text), c.Quote, sentence(c.Cite)} {
+				if !strings.Contains(html.UnescapeString(body), text) {
+					t.Errorf("%s: the page does not show %q", r.Name, text)
+				}
+			}
+		}
+	}
+}
+
+// TestConditions answers the questions of a rule: the amount appears only when every answer is yes, and one no gives the passage of the law instead.
+func TestConditions(t *testing.T) {
+	cs := []api.Condition{{Text: "the first fact holds", Cite: "section 1", Source: "a.txt", Quote: "words of section 1"},
+		{Text: "the second fact holds", Cite: "section 2", Source: "b.txt", Quote: "words of section 2"}}
+	l := newConditionList(cs)
+	dom := testkit.Mount(t, func(ctx context.Context) h.Node {
+		return h.Div(l.node(ctx), h.Div(h.TestID("result"), l.guard(nil, func() h.Node { return h.T("$124.00") })))
+	})
+	answers := dom.QueryAll("input")
+	if len(answers) != 4 {
+		t.Fatalf("%d buttons for two questions, want 4", len(answers))
+	}
+	for _, a := range answers {
+		if a.Checked() {
+			t.Error("a question is answered at the start")
+		}
+	}
+	if l.read() || l.problems[0].Peek() == "" || l.problems[1].Peek() == "" {
+		t.Error("the unanswered questions are not reported")
+	}
+	const yes1, no1, yes2, no2 = 0, 1, 2, 3
+	for _, step := range []struct {
+		click      int
+		want, hide string
+	}{
+		{-1, "Answer the questions first", "$124.00"},
+		{yes1, "Answer the questions first", "$124.00"},
+		{yes2, "$124.00", "Answer the questions first"},
+		{no2, "words of section 2", "$124.00"},
+		{no2, "This rule does not give the tax", "words of section 1"},
+		{no1, "words of section 1", "$124.00"},
+		{yes2, "This rule does not give the tax", "words of section 2"},
+		{yes1, "$124.00", "This rule does not give the tax"},
+	} {
+		if step.click >= 0 {
+			answers[step.click].Click()
+			dom.Flush()
+		}
+		got := dom.ByTestID("result").Text()
+		if !strings.Contains(got, step.want) || strings.Contains(got, step.hide) {
+			t.Errorf("after button %d: got %q, want %q and not %q", step.click, got, step.want, step.hide)
+		}
+	}
+	if !l.read() {
+		t.Error("every question is answered, but read reports a problem")
+	}
+	if none := newConditionList(nil); !none.read() {
+		t.Error("a rule without conditions waits for an answer")
 	}
 }
 
@@ -87,6 +156,11 @@ func TestSources(t *testing.T) {
 		for _, c := range why.Constants {
 			if !strings.HasPrefix(sources[c.Source], "http") {
 				t.Errorf("%s: no address for %s; run go run ./web/gensources", r.Name, c.Source)
+			}
+		}
+		for _, c := range r.Conditions {
+			if !strings.HasPrefix(sources[c.Source], "http") {
+				t.Errorf("%s: no address for the condition from %s; run go run ./web/gensources", r.Name, c.Source)
 			}
 		}
 	}

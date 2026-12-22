@@ -120,13 +120,23 @@ def irsRate : Rule :=
       .letE "points" (pickE (v 1) 0 { label := "Unpaid tax", first := addUnder } (irsKinds.drop 1)) <|
       v 2 - addUnder + v 3 }
 
+def estLastDay : Param := ⟨"estimatedTaxLastDay", 15, "count", "15th", "IRC 6654(b)(2)(A), 6655(b)(2)(A)", usc "6655", "(A) the 15th day of the 4th month following the close of the taxable year, or"⟩
 def estAddition : Rule :=
   { fn := "EstimatedTaxAddition", title := "Penalty for a late or short estimated tax installment", jur := "federal", cat := "penalty", records := ["fed-estimated-tax-corporate", "fed-estimated-tax-individual", "fed-interest-rates"]
-    cite := "IRC 6654(a), (b), 6655(a), (b), 6621, 6622(b); Rev. Ruls. 2026-5, 2026-10, 2026-15 and 2026-25"
-    doc := "the addition to tax on one installment for 2026 that was short or late: the shortfall times the IRS underpayment rate of each quarter, by days, without compounding. Count days from the due date to the day of payment, at the latest April 15, 2027."
-    inputs := [amt "shortfall" "Installment due less what was paid by the due date", ⟨"daysAprToJun", "count", 0, 91, "Days unpaid in April to June 2026"⟩, ⟨"daysJulToSep", "count", 0, 92, "Days unpaid in July to September 2026"⟩,
-      ⟨"daysOctToDec", "count", 0, 92, "Days unpaid in October to December 2026"⟩, ⟨"daysJanToApr15", "count", 0, 105, "Days unpaid in January 2027 to April 15, 2027 (corporations: to March 31)"⟩]
-    body := halfUp.app [v 0 * (v 1 * irsQ2 + v 2 * irsQ3 + v 3 * irsQ4 + v 4 * irsQ5), daysInYear * rateScale] }
+    cite := "IRC 6654(a), (b), 6655(a), (b), (g)(3), (g)(4)(E), 6621(a), (b)(2)(B), 6622(b); Rev. Ruls. 2026-5, 2026-10, 2026-15 and 2026-25"
+    doc := "the addition to tax on one installment for calendar year 2026 that was short or late: the shortfall times the IRS underpayment rate of each quarter, by days, without compounding. Days count from the due date to the day of payment, but not after April 15, 2027 for persons and C corporations, March 15, 2027 for S corporations and May 15, 2027 for tax-exempt organizations and private foundations; later days are ignored. If the shortfall was paid in parts, compute each part by itself."
+    conditions :=
+      [ircIf "The tax year is the calendar year 2026" "6654" "6654(k)(1), 6655(i)(1)" "In applying this section to a taxable year beginning on any date other than January 1, there shall be substituted, for the months specified in this section, the months which correspond thereto.",
+       ircIf "The tax for the year is at least $1,000 after withholding, or at least $500 for a corporation, S corporation or exempt organization" "6655" "6654(e)(1), 6655(f)" "No addition to tax shall be imposed under subsection (a) for any taxable year if the tax shown on the return for such taxable year (or, if no return is filed, the tax) is less than $500."]
+    inputs := [amt "shortfall" "Installment due less what was paid by the due date", choice "payer" "Who owes the installment" ["Person or estate or trust", "C corporation", "S corporation", "Tax-exempt organization or private foundation"],
+      ⟨"daysAprToJun", "count", 0, 91, "Days unpaid in April to June 2026"⟩, ⟨"daysJulToSep", "count", 0, 92, "Days unpaid in July to September 2026"⟩,
+      ⟨"daysOctToDec", "count", 0, 92, "Days unpaid in October to December 2026"⟩, ⟨"daysJanToMar", "count", 0, 90, "Days unpaid in January to March 2027"⟩, ⟨"daysFromApril", "count", 0, 45, "Days unpaid from April 1 to May 15, 2027"⟩,
+      ⟨"rateFromApril", "rate", 0, 100000, "IRS underpayment rate for April to June 2027, once published (not used for persons, estates, trusts and S corporations)"⟩]
+    body :=
+      .letE "winterDays" (.ifEq (v 1) 2 (.min (v 5) (59 + estLastDay)) (v 5)) <|
+      .letE "springLimit" (.ifEq (v 1) 2 0 (.ifEq (v 1) 3 (30 + estLastDay) estLastDay)) <|
+      .letE "springRate" (.ifEq (v 1) 0 irsQ5 (v 7)) <|
+      halfUp.app [v 0 * (v 2 * irsQ2 + v 3 * irsQ3 + v 4 * irsQ4 + v 8 * irsQ5 + .min (v 6) (v 9) * v 10), daysInYear * rateScale] }
 
 /-! ## Late partnership and S corporation returns; information returns -/
 
@@ -345,28 +355,42 @@ Why: the last four series are printed in the rulings and were not used as inputs
 theorem irsRate_published : ([0, 1, 2, 3, 4].map fun k => [0, 1, 2, 3, 4].map fun q => irsRate.run [q, k]) =
     [[7000, 6000, 7000, 7000, 8000], [9000, 8000, 9000, 9000, 10000], [7000, 6000, 7000, 7000, 8000], [6000, 5000, 6000, 6000, 7000], [4500, 3500, 4500, 4500, 5500]] := by decide +kernel
 
-/-- **Addition for a short installment: simple interest by days, each quarter at its own rate, rounded once.**
-Law: IRC 6654(a), (b)(2), 6655(a), (b)(2); 6622(b): daily compounding "shall not apply" here.
-Says: the addition is the nearest cent to the shortfall times the sum over quarters of days times rate, divided by 365. It is zero for no shortfall or no days, and grows with both.
-Why: rounding each quarter separately, or applying one rate to the whole period, gives a different amount; the 2026 rate changes three times.
-Limits: 2026 installments. For days in April 2027 the first-quarter rate is right for individuals (6621(b)(2)(B)); a corporation uses the second-quarter 2027 rate, which was not published when this was written, so its days stop at
-March 31. Payments are applied to the oldest installment first; the caller does that. -/
-theorem estAddition_correct (x a b c d a' b' c' d' : Int) (hx : 0 ≤ x) (h : 0 ≤ a ∧ 0 ≤ b ∧ 0 ≤ c ∧ 0 ≤ d) (h' : a ≤ a' ∧ b ≤ b' ∧ c ≤ c' ∧ d ≤ d') :
-    Nearest (estAddition.run [x, a, b, c, d]) (x * (a * 6000 + b * 7000 + c * 7000 + d * 8000)) 36500000 ∧ 0 ≤ estAddition.run [x, a, b, c, d] ∧
-    estAddition.run [x, a, b, c, d] ≤ estAddition.run [x, a', b', c', d'] ∧ estAddition.run [x, 0, 0, 0, 0] = 0 := by
-  have e : ∀ a b c d, estAddition.run [x, a, b, c, d] = halfUp.run [x * (a * 6000 + b * 7000 + c * 7000 + d * 8000), 36500000] := fun _ _ _ _ => rfl
-  have h0 : 0 ≤ x * (a * 6000 + b * 7000 + c * 7000 + d * 8000) := Int.mul_nonneg hx (by omega)
-  rw [e, e, e]
+/-- Days from January 1, 2027 that count at the rate of the first quarter, and days from April 1 that count at all, for each kind of payer. -/
+def winterDays (k d : Int) : Int := if k = 2 then min d 74 else d
+def springDays (k d : Int) : Int := min d (if k = 2 then 0 else if k = 3 then 45 else 15)
+/-- **Addition for a short installment: simple interest by days, each quarter at its own rate, up to the last day the law counts, rounded once.**
+Law: IRC 6654(a), (b)(2)(A), 6655(a), (b)(2)(A): "the 15th day of the 4th month following the close of the taxable year"; 6655(g)(4)(E) "3rd month" for S corporations; 6655(g)(3) "5th month" for exempt organizations and private foundations; 6621(b)(2)(B): under
+section 6654 the rate of the third month "shall also apply during the first 15 days of the 4th month"; 6622(b): daily compounding "shall not apply" here.
+Says: the addition is the nearest cent to the shortfall times the sum over quarters of days times rate, divided by 365. Of the days from January 1, 2027, an S corporation (2) counts 74, to March 15. Of the days from April 1, a person or a C corporation counts 15,
+an exempt organization (3) 45, an S corporation none. These April days bear the first-quarter rate of 8% for persons and the rate of the second quarter for all others. The addition is never negative, grows with every number of days, and is zero without days.
+Why: rounding each quarter separately, or applying one rate to the whole period, gives a different amount; the 2026 rate changes three times. The extension of the March rate to April 15 is written for section 6654 only.
+Limits: installments for calendar year 2026. The rate for April to June 2027 was not published when this was written, so it is an input. Payments are applied to the oldest installment first; the caller does that. -/
+theorem estAddition_correct (x k a b c d e r a' b' c' d' e' : Int) (hx : 0 ≤ x) (hr : 0 ≤ r) (h : 0 ≤ a ∧ 0 ≤ b ∧ 0 ≤ c ∧ 0 ≤ d ∧ 0 ≤ e) (h' : a ≤ a' ∧ b ≤ b' ∧ c ≤ c' ∧ d ≤ d' ∧ e ≤ e') :
+    Nearest (estAddition.run [x, k, a, b, c, d, e, r]) (x * (a * 6000 + b * 7000 + c * 7000 + winterDays k d * 8000 + springDays k e * (if k = 0 then 8000 else r))) 36500000 ∧ 0 ≤ estAddition.run [x, k, a, b, c, d, e, r] ∧
+    estAddition.run [x, k, a, b, c, d, e, r] ≤ estAddition.run [x, k, a', b', c', d', e', r] ∧ estAddition.run [x, k, 0, 0, 0, 0, 0, r] = 0 := by
+  have ev : ∀ a b c d e, estAddition.run [x, k, a, b, c, d, e, r] = halfUp.run [x * (a * 6000 + b * 7000 + c * 7000 + winterDays k d * 8000 + springDays k e * (if k = 0 then 8000 else r)), 36500000] := fun _ _ _ _ _ => rfl
+  have r0 : 0 ≤ (if k = 0 then 8000 else r) := by omega
+  have w0 : ∀ d, 0 ≤ d → 0 ≤ winterDays k d := fun d h => by unfold winterDays; omega
+  have s0 : ∀ d, 0 ≤ d → 0 ≤ springDays k d := fun d h => by unfold springDays; omega
+  have w1 : winterDays k d ≤ winterDays k d' := by unfold winterDays; omega
+  have s1 := Int.mul_le_mul_of_nonneg_right (show springDays k e ≤ springDays k e' by unfold springDays; omega) r0
+  have s2 := Int.mul_nonneg (s0 e h.2.2.2.2) r0
+  have w2 := w0 d h.2.2.2.1
+  rw [ev, ev, ev]
+  have h0 : 0 ≤ x * (a * 6000 + b * 7000 + c * 7000 + winterDays k d * 8000 + springDays k e * (if k = 0 then 8000 else r)) := Int.mul_nonneg hx (by omega)
   refine ⟨halfUp_nearest _ _ (by decide), ?_, halfUp_mono (by decide) (Int.mul_le_mul_of_nonneg_left (by omega) hx), ?_⟩
-  · generalize x * (a * 6000 + b * 7000 + c * 7000 + d * 8000) = y at *
+  · generalize x * (a * 6000 + b * 7000 + c * 7000 + winterDays k d * 8000 + springDays k e * (if k = 0 then 8000 else r)) = y at *
     show 0 ≤ (y + 36500000 / 2) / 36500000; omega
-  · rw [show x * (0 * 6000 + 0 * 7000 + 0 * 7000 + 0 * 8000) = 0 by omega]; rfl
+  · rw [show winterDays k 0 = 0 by unfold winterDays; omega, show springDays k 0 = 0 by unfold springDays; omega, Int.zero_mul]
+    simp only [Int.zero_mul, Int.add_zero, Int.mul_zero]; rfl
 
-/-- **Skipping all of 2026's first installment costs about 7%.**
-Law: as above; April 15, 2026 to April 15, 2027 is 365 days (76 + 92 + 92 + 105).
-Says: $10,000 due April 15, 2026 and paid April 15, 2027 costs $707.95.
-Why: a concrete figure for the price of not paying estimated tax, to compare with a loan. -/
-theorem estAddition_year : (76 + 92 + 92 + 105 : Int) = 365 ∧ estAddition.run [1000000, 76, 92, 92, 105] = 70795 := by decide +kernel
+/-- **Skipping all of 2026's first installment costs about 7%, and the last day depends on who owes it.**
+Law: as above; April 15, 2026 to April 15, 2027 is 365 days (76 + 92 + 92 + 90 + 15).
+Says: $10,000 due April 15, 2026 and not paid by May 15, 2027 costs a person $707.95, whatever the rate from April 2027 is. If that rate were 7%, it would cost a C corporation $703.84, an S corporation $640.00 and an exempt organization $761.37.
+Why: a concrete figure for the price of not paying estimated tax, to compare with a loan, and one case for each last day. The 7% is an assumption of this example, not a published rate. -/
+theorem estAddition_year : (76 + 92 + 92 + 90 + 15 : Int) = 365 ∧ (∀ r, estAddition.run [1000000, 0, 76, 92, 92, 90, 45, r] = 70795) ∧
+    estAddition.run [1000000, 1, 76, 92, 92, 90, 45, 7000] = 70384 ∧ estAddition.run [1000000, 2, 76, 92, 92, 90, 45, 7000] = 64000 ∧ estAddition.run [1000000, 3, 76, 92, 92, 90, 45, 7000] = 76137 :=
+  ⟨by decide, fun _ => rfl, by decide +kernel, by decide +kernel, by decide +kernel⟩
 
 /-- **Simple interest never overstates compound interest.**
 Law: IRC 6622(a): interest on unpaid tax is "compounded daily".
@@ -438,7 +462,7 @@ def penaltyRules : List Rule :=
   [lateReturn, latePayment, corpInstallment, ownerAnnual, ownerInstallment, irsRate, estAddition, passThroughLate, infoReturns, infoIntentional.rule]
 def penaltyParams : List Param :=
   [ftfRate, ftfMax, ftfLeast, ftpRate, ftpMax, ftpLevy, ftpPlan, estQuarter, estCorpLeast, estLarge, estCurrent, estPrior, estPriorHigh, estAgi, estAgiMfs, estLeast,
-   irsQ1, irsQ2, irsQ3, irsQ4, irsQ5, addUnder, addLarge, addCorp, addCorpBig, daysInYear, partnerLate, sCorpLate, passLateMonths,
+   irsQ1, irsQ2, irsQ3, irsQ4, irsQ5, estLastDay, addUnder, addLarge, addCorp, addCorpBig, daysInYear, partnerLate, sCorpLate, passLateMonths,
    infoFull, infoFast, infoAug, capFull, capFast, capAug, capFullSmall, capFastSmall, capAugSmall, infoIntent, infoIntentRate]
 
 example : penaltyRules.all (·.safe) = true := by decide +kernel

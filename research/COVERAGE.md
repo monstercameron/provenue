@@ -78,7 +78,7 @@ One line per research record. A record is a tax, a fee, a penalty or a piece of 
 | Accuracy-related, fraud, bad check and erroneous refund penalties | 26 U.S.C. § 6662(a) | `AccuracyOrFraudPenalty`, `IsSubstantialUnderstatement`, `BadCheckPenalty`, `ExcessiveRefundClaimPenalty` |
 | Withholding on US income paid to foreign persons (sections 1441, 1442) | 26 U.S.C. § 1442(a) | `ForeignPersonWithholding` |
 | Withholding on real estate bought from a foreign seller (FIRPTA) | 26 U.S.C. § 1445(a) | `ForeignSellerWithholding` |
-| Partnership withholding on foreign partners (section 1446) | 26 U.S.C. § 1446(b)(2)(A) | `ForeignPartnerWithholding` |
+| Partnership withholding on foreign partners (section 1446) | 26 U.S.C. § 1446(b)(2)(A) | `ForeignPartnerWithholding`, `PartnershipInterestSaleWithholding` |
 | Excise taxes on retirement and benefit plans | 26 U.S.C. § 4975(a) | `ProhibitedTransactionTax`, `RetirementPlanExciseTax` |
 | Excise tax on golden parachute payments | 26 U.S.C. § 4999(a) | `ExcessParachutePayment`, `GoldenParachuteTax` |
 | Excise taxes on exempt organizations and foundations | 26 U.S.C. § 4940(a) | `FoundationInvestmentIncomeTax`, `SelfDealingTax`, `SelfDealingManagerTax`, `ExcessBenefitTax`, `ExcessBenefitManagerTax`, `ExemptOrganizationExecutivePayTax` and 2 more |

@@ -84,6 +84,8 @@ structure Rated where
   first : Item
   rest : List Item
   per : Param
+  /-- facts the rule does not test, see `Rule.conditions` -/
+  conditions : List Condition := []
 
 /-- For quantities in hundredths of a unit (gallons, tons, barrels): 100 × 10,000. -/
 def ucentsPerCentHundredths : Param :=
@@ -91,7 +93,7 @@ def ucentsPerCentHundredths : Param :=
 
 def Rated.items (f : Rated) : List Item := f.first :: f.rest
 def Rated.rule (f : Rated) : Rule :=
-  { fn := f.fn, title := f.title, jur := f.jur, cat := f.cat, records := f.records, cite := f.cite, doc := f.doc
+  { fn := f.fn, title := f.title, jur := f.jur, cat := f.cat, records := f.records, cite := f.cite, doc := f.doc, conditions := f.conditions
     inputs := [f.input, choice f.kind.1 f.kind.2 (f.items.map (·.label))]
     body := .letE "unitRate" (pickE (v 1) 0 f.first f.rest) (halfUp.app [v 0 * v 2, f.per]) }
 
