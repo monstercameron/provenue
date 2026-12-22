@@ -370,7 +370,7 @@ def LateLeast.rule (f : LateLeast) : Rule :=
     body := .ifLe (v 1) 0 0 <| .max f.least (atRate (v 0) (.min (ceilDiv.app [v 1, .max 1 f.periodDays] * f.rate) f.ceiling)) }
 
 /-- **Late by days, with a ceiling and a floor.**
-Law: s. 201.17(2)(b) and s. 203.01(2)(a): 10 percent, an additional 10 percent "for each additional 30 days, or fraction thereof", at most 50 percent, at least $10.
+Law: s. 201.17(2)(b) and s. 203.01(2)(a): 10 percent, an additional 10 percent "for each additional 30 days, or fraction thereof", at most 50 percent, at least $10 for a late return.
 Says: for any member with positive period: on time, nothing. Late, the larger of the minimum and the nearest cent to tax × min(k × rate, ceiling), where k is days ÷ period rounded up. More days never cost less.
 Why: three limits interact (started periods, ceiling, minimum); one proof fixes their order for both taxes. -/
 theorem LateLeast.correct (f : LateLeast) (hp : 0 < f.periodDays.value) (hr : 0 ≤ f.rate.value) (x d e : Int) (hx : 0 ≤ x) (hd : 0 < d) (hde : d ≤ e) :
@@ -391,11 +391,27 @@ theorem LateLeast.correct (f : LateLeast) (hp : 0 < f.periodDays.value) (hr : 0 
 
 def stampLate : LateLeast :=
   { fn := "FloridaStampTaxLatePenalty", title := "Late documentary stamp tax", records := ["fl-doc-stamp-late-penalty"], cite := fs "s. 201.17(2)(b)"
-    doc := "the penalty on documentary stamp tax paid late: 10% for each 30 days or part of 30 days, at most 50%, and at least $10. Interest is separate."
+    doc := "the penalty on documentary stamp tax paid late: 10% for each 30 days or part of 30 days, at most 50%, and at least $10 only for a late required return. Interest is separate."
     rate := ⟨"flStampLateRate", 10000, "rate", "10 percent", fs "s. 201.17(2)(b)", ch201, "with an additional 10 percent of any unpaid tax for each additional 30 days, or fraction thereof"⟩
     ceiling := ⟨"flStampLateCeiling", 50000, "rate", "50 percent", fs "s. 201.17(2)(b)", ch201, "not to exceed a total penalty of 50 percent, in the aggregate, of any unpaid tax. In no event shall the penalty be less than $10"⟩
     least := ⟨"flStampLateMinimum", 1000, "cents", "$10", fs "s. 201.17(2)(b)", ch201, "In no event shall the penalty be less than $10 for failure to timely file a tax return required."⟩
     periodDays := ⟨"flStampLateDays", 30, "count", "30 days", fs "s. 201.17(2)(b)", ch201, "10 percent of any unpaid tax if the failure is for not more than 30 days"⟩ }
+def stampPenalty : Rule :=
+  { stampLate.rule with
+    inputs := stampLate.rule.inputs ++ [choice "lateReturn" "Was a required stamp tax return late or still missing after its due date?" ["No", "Yes"]]
+    body := .ifLe (v 1) 0 0 <|
+      .max (.ifEq (v 2) 1 stampLate.least 0)
+        (atRate (v 0) (.min (ceilDiv.app [v 1, .max 1 stampLate.periodDays] * stampLate.rate) stampLate.ceiling)) }
+
+/-- **Only a late required return turns on the $10 stamp penalty minimum.**
+Law: s. 201.17(2)(b), "for failure to timely file a tax return required".
+Says: for a positive delay the percentage is 10% per started 30 days up to 50%. A shortfall found at recording or audit alone has no $10 floor.
+Why: on $5 unpaid for ten days the filing failure changes 50 cents to $10.
+Covers: FloridaStampTaxLatePenalty -/
+theorem stampPenalty_correct (x d f : Int) :
+    stampPenalty.run [x, d, f] = if d ≤ 0 then 0 else
+      max (if f = 1 then 1000 else 0) (halfUp.run [x * min (ceilDiv.run [d, 30] * 10000) 50000, 100000]) := rfl
+
 def grossLate : LateLeast :=
   { fn := "FloridaGrossReceiptsLatePenalty", title := "Late gross receipts tax on utilities", records := ["fl-gross-receipts-tax-utilities"], cite := fs "s. 203.01(2)(a)"
     doc := "the penalty on utility gross receipts tax reported and paid late: 10% for each 30 days or part of 30 days, at most 50%, and at least $10."
@@ -406,13 +422,13 @@ def grossLate : LateLeast :=
     periodDays := ⟨"flGrossReceiptsLateDays", 30, "count", "30 days", fs "s. 203.01(2)(a)", "florida/statutes/txt/ch203.txt", "for each additional 30 days or fraction thereof. However, such penalty"⟩ }
 
 /-- **For tax under $20 the $10 minimum and the 50% maximum cannot both hold.**
-Law: s. 203.01(2)(a): "such penalty may not be less than $10 or exceed a total of 50 percent in the aggregate of any unpaid tax"; s. 201.17(2)(b) has the same two limits.
+Law: s. 203.01(2)(a): "such penalty may not be less than $10 or exceed a total of 50 percent in the aggregate of any unpaid tax"; s. 201.17(2)(b) has the same two limits for a late required return.
 Says: the penalty is above half of the tax exactly when the tax is below $19.99. On $5 of late tax the rule charges $10.00, although 50% is $2.50. From $19.99 up both limits are met.
 Why: a finding: the statute contradicts itself for very small amounts. The rule lets the minimum win, because s. 201.17 says "In no event" about it.
 Limits: "above half" is measured against 50% rounded to the nearest cent. -/
 theorem lateLeast_conflict (x d : Int) (hx : 0 ≤ x) (hd : 0 < d) :
     (x < 19999 / 10 → (x * 50000 + 50000) / 100000 < grossLate.rule.run [x, d]) ∧ (1999 ≤ x → grossLate.rule.run [x, d] ≤ (x * 50000 + 50000) / 100000) ∧
-    grossLate.rule.run [500, 10] = 1000 ∧ stampLate.rule.run [x, d] = grossLate.rule.run [x, d] := by
+    grossLate.rule.run [500, 10] = 1000 ∧ stampPenalty.run [x, d, 1] = grossLate.rule.run [x, d] := by
   have e : grossLate.rule.run [x, d] = if d ≤ 0 then 0 else max 1000 ((x * min ((d + (30 - 1)) / 30 * 10000) 50000 + 100000 / 2) / 100000) := rfl
   have h1 : x * min ((d + (30 - 1)) / 30 * 10000) 50000 ≤ x * 50000 := Int.mul_le_mul_of_nonneg_left (by omega) hx
   have h2 : 0 ≤ x * min ((d + (30 - 1)) / 30 * 10000) 50000 := Int.mul_nonneg hx (by omega)
@@ -787,16 +803,16 @@ theorem florida_official_examples :
 /-- **Each Florida late penalty uses the percentage, ceiling and minimum of its own law.**
 Law: ss. 213.24(3)(c), 220.801(1), 201.17(2)(b), 203.01(2)(a), 193.072(1)(a) to (c), quoted at the constants.
 Says: worked amounts on $1,000.00, written from the words of the law and not from the constants. Collection fee: $100. Corporate return with tax due: $100 one month late, $500 at seven months. Stamp tax and gross receipts tax: $100 up to
-30 days late, $200 on day 31, $500 at 200 days; on $1.00 of tax, $10. Equipment tax: $250 with no return, $50 one month late, $250 at seven months, $150 for property left off the return.
+30 days late, $200 on day 31, $500 at 200 days; on $1.00 of tax, $10 with a late return and 10 cents for late payment alone. Equipment tax: $250 with no return, $50 one month late, $250 at seven months, $150 for property left off the return.
 Why: these rules share proofs that hold for any percentage. They would accept 25% for property left off, where the law says 15%. The need was found by planting such faults (bench/mutation). -/
 theorem filing_rates :
     collectionFee.rule.run [100000] = 10000 ∧ ([1, 7].map fun m => corpLateTax.rule.run [100000, m]) = [10000, 50000] ∧
-    ([1, 30, 31, 200].map fun d => stampLate.rule.run [100000, d]) = [10000, 10000, 20000, 50000] ∧ stampLate.rule.run [100, 1] = 1000 ∧
+    ([1, 30, 31, 200].map fun d => stampPenalty.run [100000, d, 1]) = [10000, 10000, 20000, 50000] ∧ stampPenalty.run [100, 1, 1] = 1000 ∧ stampPenalty.run [100, 1, 0] = 10 ∧
     ([1, 30, 31, 200].map fun d => grossLate.rule.run [100000, d]) = [10000, 10000, 20000, 50000] ∧ grossLate.rule.run [100, 1] = 1000 ∧
     tppNoReturn.rule.run [100000] = 25000 ∧ ([1, 7].map fun m => tppLate.rule.run [100000, m]) = [5000, 25000] ∧ tppOmitted.rule.run [100000] = 15000 := by decide +kernel
 
 def filingRules : List Rule :=
-  [interestFactor, interest, collectionFee.rule, installment, underpayment, estimatePenalty, estimateInterest, corpLateOnTax, corpLate, rtLate, leased, stampLate.rule, grossLate.rule, levy, nonHomestead,
+  [interestFactor, interest, collectionFee.rule, installment, underpayment, estimatePenalty, estimateInterest, corpLateOnTax, corpLate, rtLate, leased, stampPenalty, grossLate.rule, levy, nonHomestead,
    tppTax, tppNoReturn.rule, tppLateRule, tppOmitted.rule, discountRate, discounted, plan, delinquency, annualReport]
 def LateLeast.params (f : LateLeast) : List Param := [f.rate, f.ceiling, f.least, f.periodDays]
 /-- `nineDecimals` and `millageScale` are scales, not law; they are listed because the generated Go code names them. -/

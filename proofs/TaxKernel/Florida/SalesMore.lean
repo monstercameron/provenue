@@ -189,6 +189,12 @@ def salesLate : AtLeast :=
     records := ["fl-sales-late-penalty"], cite := stat26 "s. 212.12(2)(a)"
     doc := "the single penalty for filing or paying a sales tax return late when the return shows the tax: 10% of the tax, at least $50, even if no tax is due. Interest is separate."
     input := amt "tax" "Tax shown on the late return, or paid late", rate := latePenaltyRate, least := latePenaltyLeast }
+-- History selects the mandatory settlement questions under s. 213.21(10).
+def lateSalesPenalty : Rule :=
+  { salesLate.rule with inputs := salesLate.rule.inputs ++ [
+      choice "history" "Sales and tourist tax returns in the preceding 12 months. Count late payments and late, incomplete or inaccurate returns."
+        ["Monthly or quarterly with none", "Monthly with one", "Monthly with two or more", "Quarterly with one or more", "Other filing frequency"]] }
+
 def salesHidden : Late :=
   { fn := "FloridaUndisclosedSalesTaxPenalty", title := "Sales tax: penalty for tax not disclosed on the return", jur := "florida"
     records := ["fl-sales-late-penalty"], cite := stat26 "s. 212.12(2)(b)"
@@ -198,10 +204,11 @@ def salesHidden : Late :=
 /-- **A late sales tax return costs $50 or 10%, whichever is more; the $50 governs up to $500.04 of tax.**
 Law: s. 212.12(2)(a): "10 percent"; "may not be less than $50"; "only one penalty".
 Says: the penalty is the larger of $50 and the nearest cent to 10% of the tax, and it is exactly $50 when the tax is $500.04 or less.
-Why: the minimum applies to a return that shows no tax. A dormant business that forgets twelve monthly returns owes $600 in penalties on zero tax.
-Limits: before any reduction by the Department, which is a condition of the rule. -/
-theorem salesLate_edge (x : Int) : (∃ t, Nearest t (x * 10000) 100000 ∧ salesLate.rule.run [x] = max 5000 t) ∧
-    (salesLate.rule.run [x] = 5000 ↔ x ≤ 50004) ∧ salesLate.rule.run [0] = 5000 := by
+Why: the minimum can apply even when a late return shows no tax.
+Limits: after excluding mandatory settlements under s. 213.21(10) and any other reduction.
+Covers: FloridaSalesTaxLatePenalty -/
+theorem salesLate_edge (x history : Int) : (∃ t, Nearest t (x * 10000) 100000 ∧ lateSalesPenalty.run [x, history] = max 5000 t) ∧
+    (lateSalesPenalty.run [x, history] = 5000 ↔ x ≤ 50004) ∧ lateSalesPenalty.run [0, history] = 5000 := by
   obtain ⟨t, h1, h2, _⟩ := salesLate.correct x
   refine ⟨⟨t, h1, h2⟩, ?_, rfl⟩
   show max 5000 ((x * 10000 + 100000 / 2) / 100000) = 5000 ↔ _
@@ -211,12 +218,12 @@ theorem salesLate_edge (x : Int) : (∃ t, Nearest t (x * 10000) 100000 ∧ sale
 Law: s. 212.12(2)(a) and (b).
 Says: for undisclosed tax the penalty reaches its 50% ceiling in the fifth 30-day period and stays there; for tax of $500 or more shown on a return it stays at 10% however late it is.
 Why: the two paragraphs are often merged. The month count matters only for tax that the return did not show. -/
-theorem salesHidden_edge (x n : Int) (hx : 0 ≤ x) (hn : 5 ≤ n) :
-    Nearest (salesHidden.rule.run [x, n]) (x * 50000) 100000 ∧ salesHidden.rule.run [x, 1] ≤ salesLate.rule.run [x] ∧ salesHidden.rule.run [x, 1] ≤ salesHidden.rule.run [x, n] := by
+theorem salesHidden_edge (x n history : Int) (hx : 0 ≤ x) (hn : 5 ≤ n) :
+    Nearest (salesHidden.rule.run [x, n]) (x * 50000) 100000 ∧ salesHidden.rule.run [x, 1] ≤ lateSalesPenalty.run [x, history] ∧ salesHidden.rule.run [x, 1] ≤ salesHidden.rule.run [x, n] := by
   have e (n : Int) : salesHidden.rule.run [x, n] = (x * min (n * 10000) 50000 + 100000 / 2) / 100000 := rfl
   have h1 : min (n * 10000) 50000 = (50000 : Int) := by omega
   have h2 : min (1 * 10000) 50000 = (10000 : Int) := by decide
-  have f : salesLate.rule.run [x] = max 5000 ((x * 10000 + 100000 / 2) / 100000) := rfl
+  have f : lateSalesPenalty.run [x, history] = max 5000 ((x * 10000 + 100000 / 2) / 100000) := rfl
   refine ⟨?_, ?_, ?_⟩
   · rw [e, h1]; exact halfUp_nearest (x * 50000) 100000 (by decide)
   · rw [e, h2, f]; omega
@@ -894,7 +901,7 @@ theorem salesMore_rates :
     ([1, 7].map fun p => salesHidden.rule.run [100000, p]) = [10000, 50000] := by decide +kernel
 
 def salesMoreRules : List Rule :=
-  [useTax, serviceTax, cashTotal, cashChange, salesLate.rule, salesHidden.rule] ++ includedAll.map (·.rule) ++
+  [useTax, serviceTax, cashTotal, cashChange, lateSalesPenalty, salesHidden.rule] ++ includedAll.map (·.rule) ++
   [packageTax.rule, mixedTax.rule, electricity, mobileHome, boatTax, commercialRent, remoteSeller, carSurcharge, tires.rule, batteries, wireless.rule, dryCleaning.rule, leaseFactor, leaseholdValue, leaseholdTax,
    leaseholdPayment]
 def salesMoreParams : List Param :=
