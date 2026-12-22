@@ -511,6 +511,8 @@ def hcMost := ircP "smallHealthCreditMostEmployees" 25 "count" "25" "45R" "45R(d
 def hcWage : Param := ⟨"smallHealthCreditWage", 3410000, "cents", "$34,100", "IRC 45R(d)(3)(B); Rev. Proc. 2025-32", rp2532pen, "the dollar amount in effect under § 45R(d)(3)(B) is $34,100"⟩
 /-- The wage amount in hundreds of dollars, which keeps the common denominator small. -/
 def wageUnits : Expr := hcWage.e / hundredDollars.e
+/-- Four-cent units preserve the 2027 cents. Inline this constant expression so Go keeps it untyped until it meets an int64 operand. -/
+def wageUnits27 : Expr := hcWage27.e / 4
 def healthCredit : Rule :=
   { fn := "SmallEmployerHealthCredit", title := "Small employer health insurance credit", jur := "federal", cat := "income", records := ["fed-employer-credits"], cite := "IRC 45R(b), (c), (d); Rev. Proc. 2025-32"
     doc := "the small employer health insurance credit after workforce and wage reductions, net premium limits and any payroll tax cap."
@@ -523,9 +525,8 @@ def healthCredit : Rule :=
       .letE "left" (.max 0 (hcSpan.e * wageUnits - .max 0 (v 2 - hcFree) * wageUnits - hcSpan.e * .max 0 (v 9 - wageUnits))) <|
       .letE "credit" (halfUp.app [.min (v 0) (v 1) * v 8 * v 10, rateScale.e * (hcSpan.e * .max 1 wageUnits)]) <|
       .ifLe (v 2) hcMost (.ifLe (v 9) (wageUnits * 2) (v 11) 0) 0)
-      (.letE "benchmark" (hcWage27.e / 4) <|
-       .letE "remaining" (.max 0 (hcSpan.e * v 9 - .max 0 (v 2 - hcFree) * v 9 - hcSpan.e * .max 0 (v 3 * 25000 - v 9))) <|
-       halfUp.app [.min (v 0) (v 1) * (v 8 / 5000) * v 10, .max 1 (rateScale.e / 5000) * (hcSpan.e * .max 1 (v 9))])) <|
+      (.letE "remaining" (.max 0 (hcSpan.e * wageUnits27 - .max 0 (v 2 - hcFree) * wageUnits27 - hcSpan.e * .max 0 (v 3 * 25000 - wageUnits27))) <|
+       halfUp.app [.min (v 0) (v 1) * (v 8 / 5000) * v 9, .max 1 (rateScale.e / 5000) * (hcSpan.e * .max 1 wageUnits27)])) <|
       .letE "cap" (.ifEq (v 4) 1 (.min (v 6) (v 7)) (v 6)) <| .min (v 9) (v 10) }
 
 def startRate := pct "planStartupCreditRate" 50000 "50 percent" "45E" "45E(a)" "is an amount equal to 50 percent of the qualified startup costs paid or incurred by the taxpayer during the taxable year."
