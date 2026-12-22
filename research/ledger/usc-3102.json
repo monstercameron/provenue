@@ -1,0 +1,564 @@
+{
+  "section": "IRC 3102",
+  "source": "federal/usc/sections/s3102.txt",
+  "first": 1,
+  "last": 42,
+  "rules": [
+    "SocialSecurityEmployee",
+    "MedicareEmployee",
+    "AdditionalMedicareWithheld",
+    "PaycheckTaxesWithheld",
+    "NetPay",
+    "YearSocialSecurityWithheld",
+    "YearMedicareWithheld",
+    "YearAdditionalMedicareWithheld"
+  ],
+  "entries": [
+    {
+      "lines": [
+        1,
+        3
+      ],
+      "what": "Collect employee tax on payment. Early deductions below annual or monthly thresholds are optional.",
+      "fate": "formula",
+      "where": "SocialSecurityEmployee",
+      "note": "The three paycheck components use current covered pay. Amounts voluntarily advanced before pay qualifies are outside those inputs. See the separate threshold entries."
+    },
+    {
+      "lines": [
+        4,
+        5
+      ],
+      "what": "Employer liability and indemnity",
+      "fate": "no effect",
+      "where": "",
+      "note": "Liability for remittance and protection from claims leave the required deduction unchanged."
+    },
+    {
+      "lines": [
+        6,
+        7
+      ],
+      "what": "Only reported tips collectible out of controlled funds within the statutory window",
+      "fate": "gap",
+      "where": "YearSocialSecurityWithheld",
+      "note": "The paycheck conditions require reporting and sufficient funds. The annual functions omit both tests.",
+      "case": {
+        "facts": "A covered worker receives $1,000 salary and $1,000 customer cash tips each month of 2026, with no written reports, estimates or other pay. Only the salary is subject to employer collection.",
+        "rule": "YearSocialSecurityWithheld",
+        "args": [
+          2400000,
+          12
+        ],
+        "gives": "$1,488.00",
+        "law": "$744.00",
+        "quote": "only to such tips as are included in a written statement"
+      }
+    },
+    {
+      "lines": [
+        8,
+        8
+      ],
+      "what": "Employee may supply the shortfall by the statutory deadline",
+      "fate": "condition",
+      "where": "MedicareEmployee",
+      "note": "If the wages include tips"
+    },
+    {
+      "lines": [
+        9,
+        13
+      ],
+      "what": "Authorized tip estimates with later true-up",
+      "fate": "gap",
+      "where": "MedicareEmployee",
+      "note": "The regulation uses quarters while the statute refers to the year. The same uniform estimate works on both horizons. Actual tips alone do not specify interim withholding.",
+      "case": {
+        "facts": "Covered US employee receives $2,000 salary plus $1,000 tips timely reported in writing for the first monthly payroll of 2026. No excluded pay or foreign coverage. The employer reasonably estimates $6,000 quarterly tips from historical reports, elects equal monthly collections on $2,000 estimated tips and adjusts later. Salary is ample. Medicare on $4,000 is $58.",
+        "rule": "MedicareEmployee",
+        "args": [
+          300000
+        ],
+        "gives": "$43.50",
+        "law": "$58.00",
+        "quote": "as if the tips so estimated constituted the actual tips so reported"
+      }
+    },
+    {
+      "lines": [
+        14,
+        14
+      ],
+      "what": "Employee pays any tip tax left over",
+      "fate": "no effect",
+      "where": "",
+      "note": "This allocates the balance after the employer has collected what it can."
+    },
+    {
+      "lines": [
+        15,
+        18
+      ],
+      "what": "No withholding on taxable group life coverage after termination",
+      "fate": "gap",
+      "where": "MedicareEmployee",
+      "note": "The taxable benefit remains Medicare wages. The employer must omit it from collection even with cash available.",
+      "case": {
+        "facts": "A covered private employee leaves in 2026. A final payroll check includes $1,000 earned cash and $100 taxable imputed group-term life wages solely for coverage after separation. Neither item is excluded by 3121(a). No tips or foreign coverage.",
+        "rule": "MedicareEmployee",
+        "args": [
+          110000
+        ],
+        "gives": "$15.95",
+        "law": "$14.50",
+        "quote": "subsection (a) shall not apply"
+      }
+    },
+    {
+      "lines": [
+        19,
+        22
+      ],
+      "what": "Separate wage and tax statement for insurance",
+      "fate": "no effect",
+      "where": "",
+      "note": "Reporting the uncollected amounts does not create a payroll deduction."
+    },
+    {
+      "lines": [
+        23,
+        27
+      ],
+      "what": "Only taxable coverage for periods without an employment relationship shifts payment to the employee",
+      "fate": "input",
+      "where": "MedicareEmployee.wages",
+      "note": "Enter only taxable wages. The missing division by coverage period is tested at lines 15–18."
+    },
+    {
+      "lines": [
+        28,
+        30
+      ],
+      "what": "Covered transfer to international organization suspends employer collection",
+      "fate": "gap",
+      "where": "MedicareEmployee",
+      "note": "The exception to 3121(b)(15) makes these wages covered. No condition asks whether 3102(e) shifts collection.",
+      "case": {
+        "facts": "A civilian federal worker with covered service immediately before a qualifying 5 USC 3582 transfer retains reemployment rights under 3121(y). A 2026 paycheck represents $5,000 of covered wages for that service alone. No tips, excluded pay or foreign agreement.",
+        "rule": "MedicareEmployee",
+        "args": [
+          500000
+        ],
+        "gives": "$72.50",
+        "law": "$0.00",
+        "quote": "subsection (a) shall not apply"
+      }
+    },
+    {
+      "lines": [
+        31,
+        34
+      ],
+      "what": "Federal agency reports deemed wages and employee tax",
+      "fate": "no effect",
+      "where": "",
+      "note": "Statement contents do not reinstate withholding during transfer."
+    },
+    {
+      "lines": [
+        35,
+        35
+      ],
+      "what": "Transferred employee pays directly",
+      "fate": "no effect",
+      "where": "",
+      "note": "The employee pays the tax already removed from payroll collection by paragraph (1)."
+    },
+    {
+      "lines": [
+        36,
+        38
+      ],
+      "what": "Only this employer’s pay above $200,000 counts for additional withholding",
+      "fate": "formula",
+      "where": "AdditionalMedicareWithheld",
+      "note": "Current pay is limited to the excess after prior wages. Annual and combined rules call this component."
+    },
+    {
+      "lines": [
+        39,
+        40
+      ],
+      "what": "Employee pays additional tax left uncollected",
+      "fate": "other",
+      "where": "AdditionalMedicareLiability",
+      "note": "Computes personal liability before subtracting actual payments."
+    },
+    {
+      "lines": [
+        41,
+        42
+      ],
+      "what": "No second collection after employee pays. Penalties survive.",
+      "fate": "no effect",
+      "where": "",
+      "note": "This governs recovery after a failure and does not change what should have been withheld."
+    }
+  ],
+  "outside": [
+    {
+      "cite": "IRC 3101(a)",
+      "source": "federal/usc/sections/s3101.txt",
+      "quote": "6.2 percent of the wages",
+      "fate": "formula",
+      "where": "SocialSecurityEmployee",
+      "note": ""
+    },
+    {
+      "cite": "IRC 3101(b)(1)",
+      "source": "federal/usc/sections/s3101.txt",
+      "quote": "1.45 percent of the wages",
+      "fate": "formula",
+      "where": "MedicareEmployee",
+      "note": ""
+    },
+    {
+      "cite": "IRC 3101(b)(2)",
+      "source": "federal/usc/sections/s3101.txt",
+      "quote": "0.9 percent of wages",
+      "fate": "formula",
+      "where": "AdditionalMedicareWithheld",
+      "note": "Filing thresholds govern liability separately."
+    },
+    {
+      "cite": "IRC 3101(c)",
+      "source": "federal/usc/sections/s3101.txt",
+      "quote": "subject under such agreement exclusively",
+      "fate": "gap",
+      "where": "YearMedicareWithheld",
+      "note": "The paycheck rules screen for foreign coverage. Annual Medicare has no such condition.",
+      "case": {
+        "facts": "An employee on temporary assignment in the US receives twelve equal $5,000 salary checks in 2026. A section 233 agreement assigns all pay exclusively to the foreign system throughout.",
+        "rule": "YearMedicareWithheld",
+        "args": [
+          6000000,
+          12
+        ],
+        "gives": "$870.00",
+        "law": "$0.00",
+        "quote": "subject under such agreement exclusively"
+      }
+    },
+    {
+      "cite": "IRC 3121(a)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "all remuneration for employment",
+      "fate": "input",
+      "where": "MedicareEmployee.wages",
+      "note": "Enter Medicare wages including taxable noncash pay."
+    },
+    {
+      "cite": "IRC 3121(a)(1)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "equal to the contribution and benefit base",
+      "fate": "formula",
+      "where": "SocialSecurityEmployee",
+      "note": ""
+    },
+    {
+      "cite": "IRC 3121(a)(1) succession",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "substantially all the property",
+      "fate": "input",
+      "where": "SocialSecurityEmployee.ytdWages",
+      "note": "Include qualifying predecessor wages where employment continues immediately across the acquisition."
+    },
+    {
+      "cite": "Publication 15 (2026), wage base",
+      "source": "federal/pubs/p15-2026.txt",
+      "quote": "The social security wage base limit is $184,500",
+      "fate": "formula",
+      "where": "SocialSecurityEmployee",
+      "note": ""
+    },
+    {
+      "cite": "IRC 3121(a)(2)(C)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "group-term life insurance to the extent that such payment is includible",
+      "fate": "input",
+      "where": "MedicareEmployee.wages",
+      "note": "Taxable portion included before applying 3102(d)."
+    },
+    {
+      "cite": "IRC 3121(a)(7)(B)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "less than the applicable dollar threshold",
+      "fate": "gap",
+      "where": "YearSocialSecurityWithheld",
+      "note": "Annual pay has no domestic-service screen.",
+      "case": {
+        "facts": "One household pays an unrelated adult $200 cash per month for private home cleaning throughout 2026, with no other pay or voluntary early deductions. Total below $3,000.",
+        "rule": "YearSocialSecurityWithheld",
+        "args": [
+          240000,
+          12
+        ],
+        "gives": "$148.80",
+        "law": "$0.00",
+        "quote": "less than the applicable dollar threshold"
+      }
+    },
+    {
+      "cite": "IRC 3121(x)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "rounded to the next lowest multiple of $100",
+      "fate": "condition",
+      "where": "SocialSecurityEmployee",
+      "note": "None of the wages entered"
+    },
+    {
+      "cite": "Publication 15 (2026), domestic service",
+      "source": "federal/pubs/p15-2026.txt",
+      "quote": "of household workers you pay $3,000 or more",
+      "fate": "condition",
+      "where": "MedicareEmployee",
+      "note": "None of the wages entered"
+    },
+    {
+      "cite": "IRC 3121(a)(7)(C)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "service not in the course of the employer’s trade or business",
+      "fate": "condition",
+      "where": "SocialSecurityEmployee",
+      "note": "None of the wages entered"
+    },
+    {
+      "cite": "IRC 3121(a)(8)(B)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "the employer’s expenditures for agricultural labor in such year equal or exceed $2,500",
+      "fate": "condition",
+      "where": "SocialSecurityEmployee",
+      "note": "None of the wages entered"
+    },
+    {
+      "cite": "IRC 3121(a)(10)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "relating to home workers",
+      "fate": "condition",
+      "where": "SocialSecurityEmployee",
+      "note": "None of the wages entered"
+    },
+    {
+      "cite": "IRC 3121(d)(3)(C)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "as a home worker performing work",
+      "fate": "input",
+      "where": "MedicareEmployee.wages",
+      "note": "Check furnished materials, specifications, return obligation and the paragraph’s personal service requirements."
+    },
+    {
+      "cite": "IRC 3121(a)(12)(B)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "unless the amount of such cash tips is $20 or more",
+      "fate": "condition",
+      "where": "MedicareEmployee",
+      "note": "None of the wages entered"
+    },
+    {
+      "cite": "IRC 3121(b)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "any service, of whatever nature",
+      "fate": "condition",
+      "where": "MedicareEmployee",
+      "note": "The worker is not the owner's child"
+    },
+    {
+      "cite": "IRC 3121(b)(10)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "student who is enrolled and regularly attending classes",
+      "fate": "gap",
+      "where": "YearMedicareWithheld",
+      "note": "The annual function lacks the school exception.",
+      "case": {
+        "facts": "A full-time student enrolled and regularly attending classes throughout 2026 at a private university earns $1,000 monthly there for part-time campus work incidental to study.",
+        "rule": "YearMedicareWithheld",
+        "args": [
+          1200000,
+          12
+        ],
+        "gives": "$174.00",
+        "law": "$0.00",
+        "quote": "student who is enrolled and regularly attending classes"
+      }
+    },
+    {
+      "cite": "IRC 3121(b)(15)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "except service which constitutes “employment” under subsection (y)",
+      "fate": "input",
+      "where": "MedicareEmployee.wages",
+      "note": "Covered transfers remain wages even when withholding stops."
+    },
+    {
+      "cite": "IRC 3121(c)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "one-half or more of any pay period",
+      "fate": "input",
+      "where": "SocialSecurityEmployee.wages",
+      "note": "Classify the entire period by the service test unless the railroad exception applies."
+    },
+    {
+      "cite": "IRC 3121(d)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "under the usual common law rules",
+      "fate": "input",
+      "where": "SocialSecurityEmployee.wages",
+      "note": "Determine employee status including statutory employees before entering covered wages."
+    },
+    {
+      "cite": "IRC 3121(q)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "at the time a written statement including such tips is furnished",
+      "fate": "input",
+      "where": "SocialSecurityEmployee.wages",
+      "note": "Use report date for reported tips. Receipt alone does not authorize collection on unreported tips."
+    },
+    {
+      "cite": "IRC 3121(s)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "only the amounts actually disbursed by it",
+      "fate": "input",
+      "where": "AdditionalMedicareWithheld.ytdWages",
+      "note": "Use actual disbursements through the common paymaster."
+    },
+    {
+      "cite": "IRC 3121(u)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "without regard to paragraph (5)",
+      "fate": "input",
+      "where": "MedicareEmployee.wages",
+      "note": "Federal coverage may differ for Medicare. Apply the separate state and local exceptions as well."
+    },
+    {
+      "cite": "IRC 3121(y)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "entitled, upon separation from such international organization and proper application, to reemployment",
+      "fate": "input",
+      "where": "MedicareEmployee.wages",
+      "note": "Require both prior covered federal service and reemployment rights."
+    },
+    {
+      "cite": "5 USC 3581–3582",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "pursuant to section 3582 of title 5",
+      "fate": "unclear",
+      "where": "",
+      "note": "The transfer and agency definitions are missing from the archive. The case stipulates a qualifying transfer."
+    },
+    {
+      "cite": "IRC 6053(a)",
+      "source": "federal/usc/sections/s6053.txt",
+      "quote": "on or before the 10th day following such month",
+      "fate": "condition",
+      "where": "MedicareEmployee",
+      "note": "If the wages include tips"
+    },
+    {
+      "cite": "IRC 6051(a)",
+      "source": "federal/usc/sections/s6051.txt",
+      "quote": "a written statement showing the following",
+      "fate": "no effect",
+      "where": "",
+      "note": "The statement records the separated amounts without changing collection."
+    },
+    {
+      "cite": "26 CFR 31.3102-3(c)",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "multiplying the estimated quarterly tips",
+      "fate": "unclear",
+      "where": "",
+      "note": "The regulation specifies quarterly adjustments within 30 days and the statute permits a yearly basis. Need current guidance for divergent adjustments."
+    },
+    {
+      "cite": "26 CFR 31.3102-1(b)",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "permitted, but not required",
+      "fate": "no effect",
+      "where": "",
+      "note": "Optional pre-threshold advances do not change the tax ultimately required on covered pay."
+    },
+    {
+      "cite": "26 CFR 31.3102-4(a)",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "regardless of the employee's filing status",
+      "fate": "formula",
+      "where": "AdditionalMedicareWithheld",
+      "note": ""
+    },
+    {
+      "cite": "Publication 15 (2026), successor employer",
+      "source": "federal/pubs/p15-2026.txt",
+      "quote": "the Additional Medicare Tax withholding threshold",
+      "fate": "condition",
+      "where": "AdditionalMedicareWithheld",
+      "note": "If you took over a business"
+    },
+    {
+      "cite": "IRC 79(a)",
+      "source": "federal/usc/sections/s3102.txt",
+      "quote": "group-term life insurance",
+      "where": "MedicareEmployee.wages",
+      "fate": "input",
+      "note": "Use taxable cost after the coverage exclusion and employee payments, subject to special rules.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s79/a",
+        "quote": "the cost of $50,000 of such insurance"
+      }
+    },
+    {
+      "cite": "26 CFR 31.3102-1(c)",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "the employer is required to collect from the employee any amount of employee tax not previously deducted",
+      "fate": "gap",
+      "where": "MedicareEmployee",
+      "note": "The input asks for this paycheck’s wages. It omits both deferred wages and deductions already made.",
+      "case": {
+        "rule": "MedicareEmployee",
+        "args": [
+          100000
+        ],
+        "gives": "$14.50",
+        "law": "$43.50",
+        "quote": "the employer is required to collect from the employee any amount of employee tax not previously deducted",
+        "facts": "A private household employs an unrelated adult US worker in covered domestic employment. In 2026 it pays three successive $1,000 cash checks with no early deductions, tips, foreign coverage or other pay. On the third check all $3,000 qualify under 3121(a)(7)(B). No wages entered are excluded. Collect 1.45 percent of the full amount now."
+      }
+    },
+    {
+      "cite": "26 CFR 31.3121(a)-2(c)(2)",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "at the first moment of time in such calendar year that the sum of such cash payments made within such year equals or exceeds the applicable dollar threshold",
+      "fate": "input",
+      "where": "MedicareEmployee.wages",
+      "note": "Earlier domestic cash becomes payable for tax purposes at threshold crossing. The prior deductions problem is tested under 31.3102-1(c)."
+    },
+    {
+      "cite": "26 CFR 31.3102-1(d)",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "one-half cent or more",
+      "fate": "formula",
+      "where": "SocialSecurityEmployee",
+      "note": "Round the paycheck component to cents, half up."
+    },
+    {
+      "cite": "26 CFR 31.3102-3(a)",
+      "source": "federal/cfr/t26/part31.txt",
+      "quote": "tips and noncash remuneration which are wages are not included",
+      "fate": "condition",
+      "where": "MedicareEmployee",
+      "note": "If the wages include tips"
+    }
+  ]
+}
