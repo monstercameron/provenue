@@ -35,13 +35,18 @@ def Own.beer (barrels brewer : Int) : Int :=
   let schedule := if brewer = 0 then [(0, 350), (60000 * 100, 1600), (6000000 * 100, 1800)] else if brewer = 1 then [(0, 1600), (6000000 * 100, 1800)] else [(0, 1800)]
   roundHalfUp (brackets barrels schedule) 100
 
-/-- IRC 5701(a)(1), (b): small cigars $50.33, small cigarettes $50.33, large cigarettes $105.69 per thousand. -/
-def Own.sticks (sticks kind : Int) : Int := roundHalfUp (sticks * line kind [5033, 5033, 10569]) 1000
+/-- IRC 5701(a)(1), (b): small cigars $50.33, small cigarettes $50.33, large cigarettes $105.69 per thousand; (b)(2): large cigarettes "more than 6½ inches in length ... at the rate prescribed for
+cigarettes weighing not more than 3 pounds per thousand, counting each 2¾ inches, or fraction thereof, of the length of each as one cigarette". Length in hundredths of an inch. -/
+def Own.sticks (sticks kind length : Int) : Int :=
+  if kind = 2 ∧ length > 650 then roundHalfUp (sticks * roundUp length 275 * 5033) 1000 else roundHalfUp (sticks * line kind [5033, 5033, 10569]) 1000
 /-- IRC 5701(a)(2): "52.75 percent of the price for which sold but not more than 40.26 cents per cigar". In 1/10,000 of a cent for 1,000 cigars. -/
 def Own.largeCigars (cigars pricePerThousand : Int) : Int :=
   roundHalfUp (cigars * upTo (5275 * pricePerThousand) (4026 * 100 * 1000)) (1000 * 10000)
-/-- IRC 5701(c), (d): "3.15 cents for each 50 papers or fractional part thereof", "6.30 cents for each 50 tubes or fractional part thereof". -/
-def Own.papers (pieces kind : Int) : Int := roundHalfUp (roundUp pieces 50 * line kind [315, 630]) 100
+/-- IRC 5701(c), (d): "3.15 cents for each 50 papers or fractional part thereof", "6.30 cents for each 50 tubes or fractional part thereof"; if "more than 6½ inches in length", each 2¾ inches or
+fraction counts as one. -/
+def Own.papers (pieces kind length : Int) : Int :=
+  let counted := if length > 650 then pieces * roundUp length 275 else pieces
+  roundHalfUp (roundUp counted 50 * line kind [315, 630]) 100
 /-- IRC 5701(e), (f), (g), 27 CFR 40.25a: snuff $1.51, chewing tobacco 50.33 cents, pipe tobacco $2.8311, roll-your-own $24.78 per pound. -/
 def Own.tobaccoWeight (pounds kind : Int) : Int := roundHalfUp (pounds * line kind [15100, 5033, 28311, 247800]) 10000
 /-- IRC 5731(a), (b): "$1,000 per year in respect of each premises", "$500" for a small one; 4901(b): in the first year in proportion to the months left through June. -/
@@ -74,11 +79,11 @@ theorem wineAfter_fixed : Fixes wineAfter Own.wineAfter := by
   inputs g c e keeping wine wineCredit
   known wine_fixed wineCredit_fixed; rfl
 theorem beer_fixed : Fixes beer Own.beer := by inputs b k; each_choice k <;> law [Own.beer]
-theorem sticks_fixed : Fixes sticks Own.sticks := by inputs n k; each_choice k <;> law [Own.sticks]
+theorem sticks_fixed : Fixes sticks Own.sticks := by inputs n k l; each_choice k <;> law [Own.sticks]
 theorem cigars_fixed : Fixes cigars Own.largeCigars := by
   inputs n p; rounding; refine round_scale (by decide) (by decide) ?_
   rw [show min (p * 52750) (402600 * (1000 * 100000 / 10000)) = 10 * upTo (5275 * p) (4026 * 100 * 1000) by unfold upTo; omega]; grind
-theorem papers_fixed : Fixes papers Own.papers := by inputs n k; each_choice k <;> law [Own.papers]
+theorem papers_fixed : Fixes papers Own.papers := by inputs n k l; each_choice k <;> law [Own.papers]
 theorem tobaccoWeight_fixed : Fixes tobaccoWeight.rule Own.tobaccoWeight := by inputs p k; each_choice k <;> law [Own.tobaccoWeight]
 theorem tobaccoYear_fixed : Fixes tobaccoYear Own.tobaccoYear := by
   inputs p m s; each_choice s <;> fraction [Own.tobaccoYear]

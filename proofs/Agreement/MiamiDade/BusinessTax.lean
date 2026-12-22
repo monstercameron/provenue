@@ -119,8 +119,8 @@ def Own.office (squareFeet area : Int) : Int :=
 def Own.latePenalty (tax month : Int) : Int := if month = 0 then 0 else percentOf tax (upTo (10000 + 5000 * (month - 1)) 25000)
 /-- s. 205.053(2): "a penalty of 25 percent of the tax due". -/
 def Own.noReceipt (tax : Int) : Int := percentOf tax 25000
-/-- s. 205.033(2), (3): "a transfer fee of up to 10 percent of the annual business tax, but not less than $3 nor more than $25". The full 10 percent is charged. -/
-def Own.transferFee (tax : Int) : Int := upTo (atLeast (percentOf tax 10000) 300) 2500
+/-- s. 205.033(2), (3): "a transfer fee of up to 10 percent of the annual business tax, but not less than $3 nor more than $25". The county sets the fee within these limits. -/
+def Own.transferFee (tax localFee : Int) : Int := atLeast (upTo localFee (upTo (percentOf tax 10000) 2500)) 300
 
 /-- Row by row, the rule's tariffs give the numbers of the print. -/
 theorem schedule_rows : ∀ k ∈ List.range 91, k ≠ 33 → ∀ a ∈ [(0 : Int), 1],
@@ -146,6 +146,6 @@ theorem lbtLate_fixed : Fixes lbtLate Own.latePenalty := by
   · rfl
   · rw [show max 0 (m - 1) * 5000 = 5000 * (m - 1) by omega]
 theorem lbtNoReceipt_fixed : Fixes lbtNoReceipt.rule Own.noReceipt := by inputs t; law [Own.noReceipt]
-theorem lbtTransfer_fixed : Fixes lbtTransfer Own.transferFee := by inputs t; law [Own.transferFee]
+theorem lbtTransfer_fixed : Fixes lbtTransfer Own.transferFee := by inputs t f; law [Own.transferFee]
 
 end Agreement.MiamiDadeBusinessTax

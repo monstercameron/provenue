@@ -16,9 +16,10 @@ def Own.tourist (rent place : Int) : Int := if place = 0 then percent rent 2 els
 def Own.sports (rent place : Int) : Int := if place = 0 then percent rent 1 else 0
 /-- s. 212.0305(4)(b)1.: "at the rate of 3 percent of the total consideration charged"; not in Bal Harbour and Surfside. -/
 def Own.convention (rent place : Int) : Int := if place = 2 ∨ place = 3 then 0 else percent rent 3
-/-- Miami Beach, Bal Harbour (s. 18-29) and Surfside (s. 70-109) each levy four percent on rooms and two percent on food and drink. -/
-def Own.resortRooms (rent : Int) : Int := percent rent 4
-def Own.resortFood (sales : Int) : Int := percent sales 2
+/-- Miami Beach, Bal Harbour (s. 18-29) and Surfside (s. 70-109) each levy four percent on rooms and two percent on food and drink. In all three cities the tax "shall not apply to sales which are
+less than fifty cents" (Surfside Charter art. 69-A; Miami Beach resort tax notice; Bal Harbour packet, exemption a). -/
+def Own.resortRooms (rent : Int) : Int := if rent < 50 then 0 else percent rent 4
+def Own.resortFood (sales : Int) : Int := if sales < 50 then 0 else percent sales 2
 /-- The county's three taxes and the city's resort tax, each with its own rounding. -/
 def Own.localRoomTaxes (rent place : Int) : Int :=
   Own.tourist rent place + Own.sports rent place + Own.convention rent place + (if place = 0 then 0 else Own.resortRooms rent)
@@ -28,9 +29,12 @@ def Own.salesTaxHere (price singleItem : Int) : Int := Own.salesTax price 1000 s
 def Own.allRoomTaxes (rent place : Int) : Int := Own.salesTaxHere rent 0 + Own.localRoomTaxes rent place
 
 /-- s. 212.0306(1)(b): "1 percent on the sale of food, beverages, or alcoholic beverages"; (2)(a)1.: an establishment with "gross annual revenues of $400,000 or less in the previous
-calendar year" is exempt; (2)(d): sales in resort tax cities are exempt. -/
-def Own.homeless (sales lastYearRevenue place : Int) : Int :=
-  if lastYearRevenue ≤ 40000000 then 0 else if place = 0 then percent sales 1 else 0
+calendar year" is exempt; 2.: a change of status counts from "the following February 1", so in January the old status holds; 3.: a new establishment "must collect the tax ... for 45 days", then it "may
+cease" if the projection is $400,000 or less; (2)(d): sales in resort tax cities are exempt.
+Periods: 0 from February, 1 January and exempt before, 2 January and collecting before, 3 the first 45 days, 4 later and exempt by the projection, 5 later and still collecting. -/
+def Own.homeless (sales lastYearRevenue place period : Int) : Int :=
+  let exempt := (period = 0 ∧ lastYearRevenue ≤ 40000000) ∨ period = 1 ∨ period = 4
+  if exempt ∨ place ≠ 0 then 0 else percent sales 1
 /-- s. 212.0306(2)(a)3.: the revenue of the first 45 days, divided by 45 and multiplied by 365, is compared with $400,000. No rounding: both sides are multiplied by 45. -/
 def Own.mustContinue (first45Days : Int) : Int := if 365 * first45Days ≤ 45 * 40000000 then 0 else 1
 /-- s. 212.0306(1)(a): "2 percent on the sale of food, beverages, or alcoholic beverages in hotels and motels only"; (2)(d). -/
@@ -83,9 +87,11 @@ def Own.propane (charges place : Int) : Int := percent charges (line place
 def Own.madeGas (charges place : Int) : Int := percent charges (line place
    [10, 10, 10, 10, 10, 10, 10, 0, 10, 8, 10, 10, 10, 0, 10, 10, 10, 10, 10, 10, 10, 10, 0, 10, 10, 10, 10, 10, 10, 10, 0, 10])
 
-/-- The rows for fuel oil or kerosene that print a percentage, and s. 166.231(2): "fuel oil shall be taxed at a rate not to exceed 4 cents per gallon". Order: Unincorporated Miami-Dade, Aventura, Bal Harbour, Bay Harbor Islands, Biscayne Park, Coral Gables, El Portal, Florida City, Golden Beach, Hialeah, Homestead, Indian Creek, Key Biscayne, Medley, Miami, Miami Gardens, Miami Shores, Miami Springs, North Miami, North Miami Beach, Palmetto Bay, Pinecrest, Sunny Isles Beach, Surfside, Virginia Gardens, West Miami. -/
-def Own.fuelOil (charges hundredthGallons place : Int) : Int :=
-  upTo (percent charges (line place [10, 10, 10, 0, 10, 10, 0, 0, 0, 10, 10, 0, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 5, 10, 10])) (roundHalfUp (4 * hundredthGallons) 100)
+/-- The rows for fuel oil or kerosene that print a percentage, and s. 166.231(2): "fuel oil shall be taxed at a rate not to exceed 4 cents per gallon". (4)(a): none on "fuel oil or
+kerosene for use as an aircraft engine fuel or propellant or for use in internal combustion engines". Order: Unincorporated Miami-Dade, Aventura, Bal Harbour, Bay Harbor Islands, Biscayne Park, Coral Gables, El Portal, Florida City, Golden Beach, Hialeah, Homestead, Indian Creek, Key Biscayne, Medley, Miami, Miami Gardens, Miami Shores, Miami Springs, North Miami, North Miami Beach, Palmetto Bay, Pinecrest, Sunny Isles Beach, Surfside, Virginia Gardens, West Miami. -/
+def Own.fuelOil (charges hundredthGallons place engineUse : Int) : Int :=
+  if Yes engineUse then 0
+  else upTo (percent charges (line place [10, 10, 10, 0, 10, 10, 0, 0, 0, 10, 10, 0, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 5, 10, 10])) (roundHalfUp (4 * hundredthGallons) 100)
 /-- The rows that print "$.04/gal". -/
 def Own.fuelOilGallons (hundredthGallons _place : Int) : Int := roundHalfUp (4 * hundredthGallons) 100
 
@@ -107,12 +113,13 @@ theorem touristTax_fixed : Fixes touristTax Own.tourist := by inputs r p; rw [pe
 theorem sportsTax_fixed : Fixes sportsTax Own.sports := by inputs r p; rw [percent_of r 1000 1 rfl]; rfl
 theorem conventionTax_fixed : Fixes conventionTax Own.convention := by
   inputs r p; rw [percent_of r 3000 3 rfl]; unfold Own.convention; each_choice p <;> rfl
-theorem beachRooms_fixed : Fixes beachRooms.rule Own.resortRooms := by inputs r; exact percent_of r 4000 4 rfl
-theorem beachFood_fixed : Fixes beachFood.rule Own.resortFood := by inputs r; exact percent_of r 2000 2 rfl
-theorem balRooms_fixed : Fixes balRooms.rule Own.resortRooms := by inputs r; exact percent_of r 4000 4 rfl
-theorem balFood_fixed : Fixes balFood.rule Own.resortFood := by inputs r; exact percent_of r 2000 2 rfl
-theorem surfRooms_fixed : Fixes surfRooms.rule Own.resortRooms := by inputs r; exact percent_of r 4000 4 rfl
-theorem surfFood_fixed : Fixes surfFood.rule Own.resortFood := by inputs r; exact percent_of r 2000 2 rfl
+theorem not_below (x m y : Int) : (if m ≤ x then y else 0) = if x < m then 0 else y := by split <;> split <;> omega
+theorem beachRooms_fixed : Fixes beachRooms.rule Own.resortRooms := by inputs r; rw [percent_of r 4000 4 rfl]; exact not_below _ _ _
+theorem beachFood_fixed : Fixes beachFood.rule Own.resortFood := by inputs r; rw [percent_of r 2000 2 rfl]; exact not_below _ _ _
+theorem balRooms_fixed : Fixes balRooms.rule Own.resortRooms := by inputs r; rw [percent_of r 4000 4 rfl]; exact not_below _ _ _
+theorem balFood_fixed : Fixes balFood.rule Own.resortFood := by inputs r; rw [percent_of r 2000 2 rfl]; exact not_below _ _ _
+theorem surfRooms_fixed : Fixes surfRooms.rule Own.resortRooms := by inputs r; rw [percent_of r 4000 4 rfl]; exact not_below _ _ _
+theorem surfFood_fixed : Fixes surfFood.rule Own.resortFood := by inputs r; rw [percent_of r 2000 2 rfl]; exact not_below _ _ _
 theorem roomTaxesLocal_fixed : Fixes roomTaxesLocal Own.localRoomTaxes := by
   inputs r p keeping touristTax sportsTax conventionTax beachRooms.rule balRooms.rule surfRooms.rule
   known touristTax_fixed sportsTax_fixed conventionTax_fixed beachRooms_fixed balRooms_fixed surfRooms_fixed
@@ -121,7 +128,7 @@ theorem salesTaxHere_fixed : Fixes salesTaxHere Own.salesTaxHere := by inputs p 
 theorem roomTaxesAll_fixed : Fixes roomTaxesAll Own.allRoomTaxes := by
   inputs r p keeping salesTaxHere roomTaxesLocal; known salesTaxHere_fixed roomTaxesLocal_fixed; rfl
 theorem homelessTax_fixed : Fixes homelessTax Own.homeless := by
-  inputs s l p; rw [percent_of s 1000 1 rfl]; unfold Own.homeless; each_choice p <;> split <;> first | rfl | (split <;> rfl) | omega
+  inputs s l p k; rw [percent_of s 1000 1 rfl]; unfold Own.homeless; each_choice k <;> each_choice p <;> settle <;> omega
 theorem homelessStart_fixed : Fixes homelessStart Own.mustContinue := by inputs r; law [Own.mustContinue]
 theorem hotelFoodTax_fixed : Fixes hotelFoodTax Own.hotelFood := by inputs s p; rw [percent_of s 2000 2 rfl]; rfl
 theorem dealerCredit_fixed : Fixes dealerCredit Own.dealerCredit := by inputs t; law [Own.dealerCredit]
@@ -156,7 +163,7 @@ theorem madeGasTax_fixed : Fixes madeGasTax.rule Own.madeGas := by
 theorem fourCents (g : Int) : halfUp.run [g * 40000, 1000000] = roundHalfUp (4 * g) 100 := by
   rw [halfUp_eq (by decide), Int.mul_comm 4]; exact finer 10000 (h := rfl)
 theorem fuelOilTax_fixed : Fixes fuelOilTax Own.fuelOil := by
-  inputs c g p; rw [fourCents, Own.fuelOil, upTo_eq]; congr 1
+  inputs c g p e; rw [fourCents, Own.fuelOil, upTo_eq]; unfold Yes; congr 2
   refine percent_of c _ _ ?_; each_choice p <;> decide
 theorem fuelOilGallons_fixed : Fixes fuelOilGallons.rule Own.fuelOilGallons := by inputs g p; each_choice p <;> exact fourCents g
 theorem communications_fixed : Fixes communications.rule Own.communications := by
