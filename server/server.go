@@ -15,6 +15,7 @@ import (
 	"github.com/monstercameron/provenue/explain"
 	"github.com/monstercameron/provenue/kernel"
 	"github.com/monstercameron/provenue/tax"
+	"github.com/monstercameron/provenue/tax/freelancer"
 )
 
 // New builds the Wire server with every procedure of package api. The procedures are public: they compute from their input alone, store nothing and
@@ -35,6 +36,12 @@ func options(logger *slog.Logger) []wire.Option {
 		wire.WithPublicProcedure(api.Sale, compute(tax.ComputeSale)),
 		wire.WithPublicProcedure(api.Closing, compute(tax.ComputeClosing)),
 		wire.WithPublicProcedure(api.BusinessYear, compute(tax.ComputeYear)),
+		wire.WithPublicProcedure(api.FreelancerReturn, func(_ context.Context, in freelancer.Request) (freelancer.Response, error) {
+			return freelancer.Run(in), nil
+		}),
+		wire.WithPublicProcedure(api.FreelancerQuestions, func(context.Context, api.Empty) (api.QuestionList, error) {
+			return api.QuestionList{Version: freelancer.Version, Questions: freelancer.Questions()}, nil
+		}),
 	}
 }
 

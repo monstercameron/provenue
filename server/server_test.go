@@ -15,6 +15,7 @@ import (
 	"github.com/monstercameron/provenue/api"
 	"github.com/monstercameron/provenue/kernel"
 	"github.com/monstercameron/provenue/tax"
+	"github.com/monstercameron/provenue/tax/freelancer"
 )
 
 // start serves the real routes. call posts one request the way a client outside Go would.
@@ -128,6 +129,32 @@ func TestBusinessProcedures(t *testing.T) {
 	var areas api.AreaList
 	if code, _ := call("areas.list", api.Empty{}, &areas); code != http.StatusOK || len(areas.Areas) != 38 {
 		t.Errorf("areas.list: %d with %d areas", code, len(areas.Areas))
+	}
+}
+
+// TestFreelancerReturn makes the whole journey of a client: read the questions, answer them, get amounts; then change one answer and get a refusal.
+func TestFreelancerReturn(t *testing.T) {
+	call := start(t)
+	var list api.QuestionList
+	if code, raw := call("freelancer.questions.v1", api.Empty{}, &list); code != http.StatusOK || len(list.Questions) == 0 {
+		t.Fatalf("questions: %d %.200s", code, raw)
+	}
+	in := freelancer.Request{Version: list.Version, TaxYear: 2026, GrossReceipts: 12_000_000, Expenses: 2_000_000, Answers: map[string]bool{}}
+	for _, q := range list.Questions {
+		in.Answers[q.ID] = false
+	}
+	var out freelancer.Response
+	code, first := call("freelancer.return.v1", in, &out)
+	if code != http.StatusOK || out.Status != freelancer.Calculated || out.TotalTax != freelancer.Run(in).TotalTax || len(out.Lines) == 0 {
+		t.Errorf("%d %.300s", code, first)
+	}
+	if _, again := call("freelancer.return.v1", in, nil); again != first {
+		t.Error("the same request gave two answers")
+	}
+	in.Answers["spouseItemizes"] = true
+	out = freelancer.Response{}
+	if code, raw := call("freelancer.return.v1", in, &out); code != http.StatusOK || out.Status != freelancer.Refused || out.Lines != nil || len(out.Refusals) != 1 {
+		t.Errorf("a refusal: %d %.300s", code, raw)
 	}
 }
 

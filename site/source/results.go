@@ -21,6 +21,7 @@ const (
 	Bench        = "bench/README.md"
 	External     = "bench/external/README.md"
 	Design       = "bench/update2027/DESIGN.md"
+	LawChange    = "bench/update2027/RESULTS.md"
 	Hard         = "bench/hard20/README.md"
 	Evidence     = "research/EVIDENCE.md"
 	Reading      = "research/reviews/003-reading-of-the-law.md"

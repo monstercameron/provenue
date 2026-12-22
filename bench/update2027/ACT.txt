@@ -1,0 +1,155 @@
+INVENTED FOR A SOFTWARE EXPERIMENT. NOT LAW.
+
+Calendar Year 2026 Revenue Amendments Act
+
+Be it enacted that the following amendments shall have effect solely for
+calendar year 2026, for wages paid and months falling in that year and
+for taxable years coinciding with that year. References to the Code are
+to the Internal Revenue Code. Except as expressly amended, the rules in
+force for 2026 shall continue to apply. No amendment shall affect the
+computation of any other tax, payment, deduction or withholding.
+
+In the determinations prescribed by this Act, carry all fractions exactly
+until the rounding expressly directed herein. Where rounding to the cent
+is directed, take the nearest cent, with one-half cent rounded upward.
+For sections 1 and 5, count wages otherwise subject to the respective
+tax before any annual wage limitation, in the order paid.
+
+Section 1. Rounding of Federal unemployment tax.
+
+(a) Section 3301 of the Code is amended to provide that, in the case of
+an employer entitled to the full credit under section 3302 without credit
+reduction, the net tax shall be determined separately for each payment
+to each employee. The year's net tax shall be the sum of the amounts
+so rounded, without recomputation on aggregate wages.
+
+(b) Count only so much of the payment as, together with earlier wages
+paid by that employer to that employee during the year, does not exceed
+the $7,000 wage base under section 3306(b). If earlier wages equal or
+exceed that base, no tax is due on the payment.
+
+(c) Apply the rate of 6 percent and allow the credit of 5.4 percent on
+the same wages, leaving a net rate of 0.6 percent. Round the resulting
+net tax to the nearest multiple of five cents. If two such multiples are
+equally near, take the lower. Zero is a multiple for this purpose.
+
+Section 2. Monthly limitation on assessable payment.
+
+(a) Section 4980H(a) of the Code is amended as follows. This section
+applies to every employer for each month in which the employer has no
+related employers and offers no coverage. If the employer has no
+full-time employees for the month, the payment is zero. If the employer
+has at least one full-time employee for the month, the following rules
+shall govern both liability under section 4980H(a) and the amount due.
+The employer shall be deemed an applicable large employer regardless
+of size and the certification required by section 4980H(a)(2) shall be
+deemed made. The employer shall owe the amount determined under
+subsections (b) and (c) of this section for every monthly count of
+more than 30 full-time employees, including counts of 31 through 49.
+
+(b) Reduce the number of full-time employees for the month by 30,
+as provided in section 4980H(c)(2)(D). If the number before reduction
+is 30 or fewer, the payment is zero. Otherwise, apply to each remaining
+employee one-twelfth of the adjusted annual amount of $3,340 under
+section 4980H(c)(1) and (5).
+
+(c) If the aggregate for the month exceeds $48,762.35, substitute
+$48,762.35 for that aggregate. If it is equal to or less than that
+amount, retain the aggregate. Round the resulting payment to the cent.
+Neither the payment nor the limitation under section 4980H(b) is amended.
+
+Section 3. Transitional deduction from self-employment earnings.
+
+(a) For the taxes under section 1401(a) and (b)(1) of the Code, section
+1402 is amended as follows. Annual net profit means the individual's
+net earnings from self-employment before the deduction under section
+1402(a)(12) and before the deduction under subsection (b) of this section.
+First reduce annual net profit by 7.65 percent of that profit under
+section 1402(a)(12). The balance constitutes net earnings for this
+section. If those earnings are less than $400, neither tax is due.
+For earnings of $400 or more, proceed under subsections (b) through (d).
+
+(b) Allow a transitional deduction of $318.45 if annual net profit
+does not exceed $84,250.40. If annual net profit exceeds $84,250.40
+but is less than $86,798, reduce that deduction by 12.5 percent of
+the excess over $84,250.40. At annual net profit of $86,798 or more
+the transitional deduction is zero.
+
+(c) Subtract the transitional deduction from net earnings before
+applying the wage limitation. Do not repeat the $400 test. For
+old-age, survivors, and disability insurance take 12.4 percent of
+the lesser of the reduced earnings and the unused contribution and
+benefit base. The unused base is the amount by which $184,500 exceeds
+the individual's wages already subject to Social Security tax for the
+year, or zero if those wages equal or exceed $184,500.
+
+(d) For hospital insurance take 2.9 percent of the entire reduced
+earnings. Add the two taxes and round the sum to the cent. This section
+does not affect the additional tax under section 1401(b)(2) or the
+determination of income for income tax purposes.
+
+Section 4. Limited band of corporate income.
+
+(a) Section 11(b) of the Code is amended to provide that a corporation
+having taxable income of zero or less shall owe no tax under section 11.
+For positive taxable income determine the tax separately on each of
+the following portions, treating an absent portion as zero. Add the
+amounts without rounding and round only the sum to the cent.
+
+    (1) 21 percent of so much of the taxable income as does not exceed
+    $73,415.25,
+
+    (2) 16.375 percent of so much as exceeds $73,415.25 but does not
+    exceed $219,860.75, and
+
+    (3) 21 percent of so much as exceeds $219,860.75.
+
+(b) This section makes no change to taxable income, to the rates on
+individual income or to the determination of adjusted federal income
+for Florida purposes.
+
+Section 5. Collection of employee old-age, survivors, and disability tax.
+
+(a) For imposition under section 3101(a) of the Code and collection
+under section 3102 of the Code, determine the employee tax attributable
+to each payment in the following order in lieu of computing tax on
+that payment separately.
+
+    (1) Determine the total wages paid by the employer to the employee
+    during the year through and including the payment.
+
+    (2) Determine the like total immediately before the payment.
+
+    (3) For each total separately, retain the total if it does not exceed
+    $184,500 and otherwise substitute $184,500. Apply 6.2 percent to
+    each amount so determined and round each tax to the cent.
+
+    (4) Subtract the rounded tax for the earlier total from the rounded
+    tax for the later total. The difference is the tax on the payment.
+
+(b) No inquiry shall be made into amounts actually withheld on earlier
+payments. This section changes neither wages taken into account under
+section 1402 nor any employer tax, hospital insurance tax or income tax
+withholding.
+
+Section 6. Florida corporate rate above the ordinary rate limit.
+
+(a) Section 220.11(2), Florida Statutes, is amended, notwithstanding
+section 220.1105(5), Florida Statutes, as provided in this section.
+For the ordinary corporate tax before credits, in the absence of
+separately allocated income and with the full exemption available,
+multiply adjusted federal income by the Florida apportionment fraction
+expressed in millionths. From that exact share subtract once the full
+$50,000 exemption under section 220.14, Florida Statutes. If the
+remainder is zero or less, no tax is due under section 220.11(2),
+Florida Statutes. No alternative minimum tax enters this determination.
+
+(b) On the first $162,375.25 of the positive remainder, or on the entire
+remainder if less, impose tax at 5.5 percent. Only if the remainder
+exceeds $162,375.25, impose tax on the excess at 6.375 percent.
+Otherwise the tax on the excess is zero. Add the two amounts of tax
+and round the sum to the cent.
+
+(c) This section leaves unchanged the computation of the apportionment
+fraction under section 220.15, Florida Statutes, and the federal tax
+under section 11 of the Code.

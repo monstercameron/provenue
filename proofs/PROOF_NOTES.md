@@ -86,7 +86,7 @@ inputs. Each record in `research/` states when a tax applies; a tax professional
 
 # The theorems
 
-458 headline theorems with notes, 203 supporting lemmas, 380 shipped rules.
+468 headline theorems with notes, 220 supporting lemmas, 391 shipped rules.
 
 ## The rule language and its two meanings
 
@@ -2160,6 +2160,86 @@ theorem infoIntentional_correct (x : Int) : (∃ t, Nearest t (x * 10000) 100000
 ```
 
 Supporting lemmas: `lateReturn_eval`, `corpInstallment_eval`, `ownerAnnual_eval`.
+
+
+## Lines of a 2026 individual return in whole dollars
+
+Source: [`proofs/TaxKernel/Federal/Return.lean`](TaxKernel/Federal/Return.lean)
+
+The other rules answer to the cent. A filed return is different in two ways. Filers and tax software round every line to whole dollars (Instructions for Form 1040, "Rounding Off to Whole Dollars";
+IRC 6102(a)(2)), so an amount that a later line uses is already rounded. And a person who does not itemize and has less than $100,000 of taxable income must take the tax from the official Tax Table (IRC 3(a)),
+which taxes the middle of a row, not the exact income.
+
+Every rule here is one such line. Amounts stay in cents, as everywhere in the kernel; the results are multiples of 100. The instructions quoted are the IRS draft of November 2026, the forms and the Tax Table are final.
+
+### A line in whole dollars is the nearest whole dollar, and 50 cents go up
+
+- **Law:** IRC 6102(a)(2): the fraction "shall be disregarded unless it amounts to one-half dollar or more"; Instructions for Form 1040: "$1.39 becomes $1 and $2.50 becomes $3."
+- **Says:** the result is a multiple of a dollar, at most half a dollar away, with halves going up; the two examples of the instructions come out; and an amount already in whole dollars does not change.
+- **Why:** every line of the return passes through this rounding, and a rule that dropped cents would lose up to a dollar on every line.
+
+```lean
+theorem lineWhole_correct (a : Int) : WholeOf (lineWhole.run [a]) a 1 ∧ lineWhole.run [139] = 100 ∧ lineWhole.run [250] = 300 ∧ lineWhole.run [100 * a] = 100 * a
+```
+
+### Schedule SE in whole dollars: each line is the nearest dollar to what the law says of the line before
+
+- **Law:** IRC 1402(a)(12), (b)(1), (b)(2); 1401(a), (b)(1); 164(f)(1); Schedule SE (2026), lines 4a to 13.
+- **Says:** net earnings are the nearest dollar to 92.35% of the profit, and zero exactly when 92.35% is less than $400 before rounding; the Social Security part is 12.4% of the smaller of net earnings and $184,500 less wages; the Medicare part is 2.9% of net earnings; the deduction is half of the tax. Each to the nearest dollar, halves up.
+- **Why:** this is how a return is filed. It fixes all four results for every input.
+- **Limits:** the farm and nonfarm optional methods and church employee income are not here. At a profit of $433 the printed form, rounded line by line, would call $400 of net earnings taxable; the statute does not.
+
+```lean
+theorem lineSe_correct (p n w t : Int) :
+    (40000 * 10000 ≤ p * 9235 → WholeOf (lineSeNet.run [p]) (p * 9235) 10000) ∧ (p * 9235 < 40000 * 10000 → lineSeNet.run [p] = 0) ∧
+    WholeOf (lineSeSs.run [n, w]) (min n (max 0 (18450000 - w)) * 124) 1000 ∧ WholeOf (lineSeMed.run [n]) (n * 29) 1000 ∧ WholeOf (lineSeHalf.run [t]) t 2
+```
+
+### Additional Medicare Tax of a single business owner: 0.9% of net earnings above $200,000, to the nearest dollar
+
+- **Law:** IRC 1401(b)(2)(A)(iii); Form 8959 (2026), lines 8 to 13.
+- **Says:** exactly that, for every amount; so nothing is due up to $200,000.
+- **Why:** an owner whose taxable income is still low enough for the simple business deduction can be above this limit, so the return needs the line.
+- **Limits:** not married and no wages. Wages use up part of the $200,000.
+
+```lean
+theorem lineAddMed_correct (n : Int) : WholeOf (lineAddMed.run [n]) (max 0 (n - 20000000) * 9) 1000 ∧ (n ≤ 20000000 → lineAddMed.run [n] = 0)
+```
+
+### The lines of Form 8995: 20% to the nearest dollar, $400 at least from $1,000 of business income, and only up to the income limit
+
+- **Law:** IRC 199A(a), (b)(3)(A), (i); Form 8995 (2026): "at or below $201,750 ($201,775 if married filing separately; $403,500 if married filing jointly)".
+- **Says:** lines 5 and 14 are the nearest dollar to a fifth; line 16 is $400 exactly when business income is at least $1,000 and zero otherwise; the form may be used exactly when taxable income does not exceed the limit of the filing status.
+- **Why:** one dollar over the limit starts another computation, with wages and property. The answer must change there and nowhere else.
+
+```lean
+theorem line8995_correct (a s : Int) :
+    WholeOf (lineTwenty.run [a]) a 5 ∧ lineQbiMin.run [a] = (if 100000 ≤ a then 40000 else 0) ∧
+    (lineQbiSimple.run [a, s] = 1 ↔ a ≤ if s = 1 then 40350000 else if s = 3 then 20177500 else 20175000) ∧ (lineQbiSimple.run [a, s] = 1 ∨ lineQbiSimple.run [a, s] = 0)
+```
+
+### An earned income credit is ruled out exactly from $19,540 of income on
+
+- **Law:** IRC 32(a)(2), (b); Rev. Proc. 2025-32, sec. 4.06: completed phaseout amount without children, not a joint return, $19,540.
+- **Says:** the answer is 1 below $19,540 and 0 from there on.
+- **Why:** a calculator that does not compute this credit must notice when it could be due. Below the limit it refuses.
+
+```lean
+theorem lineEic_correct (a : Int) : lineEic.run [a] = if a < 1954000 then 1 else 0
+```
+
+### Income tax on Form 1040, line 16: below $100,000 the tax on the middle of the table row, from there on the exact tax, to the nearest dollar
+
+- **Law:** IRC 3(a)(1) ("In lieu of the tax imposed by section 1 ... a tax determined under tables"); Tax Table and Tax Computation Worksheet (Pub. 1040, 2026).
+- **Says:** a taxable income below $100,000 lies in its row, and the tax is the rate schedule applied to the middle of that row, to the nearest dollar with halves up; from $100,000 on it is the schedule applied to the income itself. The example printed in the table comes out: $2,543 for a couple with $25,300, and $2,791 for a single person.
+- **Why:** a filer without itemized deductions must use the table, so an exact computation gives a wrong line 16, by up to $6 at 24%.
+- **Limits:** that the official table is computed this way is confirmed by comparing all of its cells (bench/return), not by the statute, which leaves the form of the table to the Secretary.
+
+```lean
+theorem lineTax_correct (t s : Int) (h : 0 ≤ t) :
+    (t < 10000000 → (tableRowOf t).1 ≤ t ∧ t < (tableRowOf t).2 ∧ WholeOf (lineTax.run [t, s]) (tableSpec (((tableRowOf t).1 + (tableRowOf t).2) / 2) s) 100000) ∧
+    (10000000 ≤ t → WholeOf (lineTax.run [t, s]) (tableSpec t s) 100000) ∧ lineTax.run [2530000, 1] = 254300 ∧ lineTax.run [2530000, 0] = 279100
+```
 
 
 ## Federal taxes, penalties and credits that only special cases meet, 2026
@@ -5792,7 +5872,7 @@ theorem no_estimate_added_up : ∀ p ∈ Plans, ∀ (k : Nat) (s : Step), p.step
 theorem estimates_listed : Plans.map (fun p => (p.name, p.estimates)) =
     [("Paycheck", ["employerSocialSecurity", "employerMedicare", "futa", "reemployment", "employerTax", "employerCost"]), ("Sale", []), ("Closing", []), ("PropertyBill", []), ("PayrollYear", []),
      ("BusinessYear", ["goodsStateTax", "goodsCountyTax", "roomsStateTax", "roomsCountyTax", "roomTourist", "roomSports", "roomConvention", "roomMiamiBeach", "roomBalHarbour", "roomSurfside",
-       "foodStateTax", "foodCountyTax", "foodHotel", "foodHomeless", "foodMiamiBeach", "foodBalHarbour", "foodSurfside", "floridaCollected", "countyCollected", "allCollected"])]
+       "foodStateTax", "foodCountyTax", "foodHotel", "foodHomeless", "foodMiamiBeach", "foodBalHarbour", "foodSurfside", "floridaCollected", "countyCollected", "allCollected"]), ("FreelancerReturn", [])]
 ```
 
 ### The checks reject the mistakes they were made for
@@ -5996,6 +6076,67 @@ theorem profit_takes_each_tax_once (ρ : Env) (rows : List Env) (out : Env) (h :
 Supporting lemmas: `fin5`, `fin4`, `sale_cases`, `county_part`, `sale_sums`, `sale_lines`, `sale_composite`, `payroll_vals`, `payroll_lines`, `payroll_group`, `group_adds`, `addRow_twice`, `year_value`.
 
 
+## What is proved about the freelancer's return
+
+Source: [`proofs/TaxKernel/Business/Freelancer.lean`](TaxKernel/Business/Freelancer.lean)
+
+Two questions matter for a calculator that is meant to refuse what it cannot do. Does it refuse every case that its own questions put out of scope? And if it answers, is every line what the forms say?
+The second specification below is written from the forms, line by line, in plain integer arithmetic. It does not use the rules of the plan.
+
+### A plan that answers has kept every promise about its values
+
+- **Law:** none.
+- **Says:** if a plan accepts an input, then every step with a range that applies has a value inside that range, in the answer itself.
+- **Why:** a refusal is written as a range that a value must keep. This turns "the plan answered" into facts about the answer.
+
+```lean
+theorem answered_in_range (p : Plan) (hp : p ∈ Plans) (ρ : Env) (rows : List Env) (out : Env) (hr : p.run ρ rows = some out) (k : Nat) (s : Step) (g : Ival)
+    (hs : p.steps[k]? = some s) (hg : s.guard = some g) (hc : s.conds = []) : g.lo ≤ out.getD (p.first + k) 0 ∧ out.getD (p.first + k) 0 ≤ g.hi
+```
+
+### The freelancer's return is refused unless every scope question is answered, and answered with no
+
+- **Law:** each question quotes its passage, for example Form 1040 (2026), line 12b: "Spouse itemizes on a separate return".
+- **Says:** whenever the plan gives an answer, the value of each of the questions in `freelancerScope` is 0, which stands for no. The values for yes (1) and for a missing answer (2) therefore always lead to a refusal, in any combination and with any amounts.
+- **Why:** a wrong amount for a case that the engine does not know is worse than no amount. This does not depend on the order of the checks in the Go code or on the user interface.
+- **Limits:** it holds for the questions that are asked. That the list is complete is a reading of the forms; an author who had not seen it wrote a second list (bench/return).
+
+```lean
+theorem freelancer_refuses (ρ : Env) (rows : List Env) (out : Env) (h : freelancerPlan.run ρ rows = some out) :
+    ∀ q ∈ freelancerScope, freelancerPlan.get out q.id = 0
+```
+
+### If the engine answers, every line is what the 2026 forms say
+
+- **Law:** Schedule C, Schedule SE, Form 8995, Form 8959 and Form 1040 (2026), with IRC 1(j)(2), 3(a), 63(c), 164(f), 199A, 1401 and 1402.
+- **Says:** take any accepted input whose amounts are r, c and p cents. Round them to whole dollars and work through `returnByForms`, which is written from the forms in plain arithmetic and uses none of the kernel's rules or rounding functions. Each of the 19 lines of the engine's answer is that number of dollars: profit, the lines of Schedule SE, both limits of the business income deduction, taxable income, tax, total, overpayment and balance due.
+- **Why:** this fixes the answer. A theorem about bounds or single lines would leave room for a line taken from the wrong place; here nothing is left open.
+- **Limits:** "what the forms say" is our transcription in `returnByForms`. It was compared with the calculator of an author who saw only the forms, and with every cell of the official Tax Table. The answer supposes that all scope questions were answered truthfully.
+
+```lean
+theorem freelancer_correct (ρ : Env) (rows : List Env) (out : Env) (h : freelancerPlan.run ρ rows = some out) :
+    let get := freelancerPlan.get out
+    let f := returnByForms (nearestDollar (get "grossReceipts") 100) (nearestDollar (get "expenses") 100) (nearestDollar (get "estimatedPayments") 100)
+    get "netProfit" = 100 * f.c31 ∧ get "netEarnings" = 100 * f.se6 ∧ get "socialSecurityPart" = 100 * f.se10 ∧ get "medicarePart" = 100 * f.se11 ∧ get "selfEmployment" = 100 * f.se12 ∧
+    get "halfSelfEmployment" = 100 * f.se13 ∧ get "adjustedIncome" = 100 * f.agi ∧ get "fifthOfBusiness" = 100 * f.q5 ∧ get "taxableBefore" = 100 * f.q11 ∧ get "fifthOfTaxable" = 100 * f.q14 ∧
+    get "smallestDeduction" = 100 * f.q16 ∧ get "businessDeduction" = 100 * f.q17 ∧ get "taxableAmount" = 100 * f.taxable ∧ get "taxLine" = 100 * f.tax ∧ get "additionalMedicare" = 100 * f.medicare ∧
+    get "totalTax" = 100 * f.total ∧ get "paymentsLine" = 100 * f.paid ∧ get "overpaid" = 100 * f.over ∧ get "balanceDue" = 100 * f.owe
+```
+
+### The amounts can also lead out of scope: a loss, a low income and a high income are refused
+
+- **Law:** IRC 32(b) and Rev. Proc. 2025-32, sec. 4.06 ($19,540); IRC 199A(e)(2) and sec. 4.26 ($201,750).
+- **Says:** whenever the engine answers, there is a profit of at least a dollar, adjusted gross income is at least $19,540, so that no earned income credit without children is possible, and taxable income before the business income deduction is at most $201,750, so that Form 8995 is the right form.
+- **Why:** the user does not know these limits and is not asked.
+
+```lean
+theorem freelancer_amounts_in_scope (ρ : Env) (rows : List Env) (out : Env) (h : freelancerPlan.run ρ rows = some out) :
+    100 ≤ freelancerPlan.get out "netProfit" ∧ 1954000 ≤ freelancerPlan.get out "adjustedIncome" ∧ freelancerPlan.get out "taxableBefore" ≤ 20175000
+```
+
+Supporting lemmas: `freelancer_mem`, `freelancer_value`, `guards_get`, `forms_lines`, `fl_whole`, `fl_net`, `fl_ss`, `fl_med`, `fl_half`, `fl_twenty`, `fl_least`, `fl_medicare`, `single_nonneg`, `single_is_schedule`, `whole_is_nearest`, `fl_tax`, `forms_follow`.
+
+
 ## Fast name checks
 
 Source: [`proofs/TaxKernel/Names.lean`](TaxKernel/Names.lean)
@@ -6098,6 +6239,17 @@ Rules built from a family are covered by the family's theorems, which hold for e
 | `ForeignSellerWithholding` | its own theorems |
 | `ForeignPartnerWithholding` | family `Rated`, its own theorems |
 | `PartnershipInterestSaleWithholding` | family `Flat`, its own theorems |
+| `WholeDollars` | its own theorems |
+| `ScheduleSeNetEarnings` | its own theorems |
+| `ScheduleSeSocialSecurity` | its own theorems |
+| `ScheduleSeMedicare` | its own theorems |
+| `ScheduleSeDeduction` | its own theorems |
+| `Form8959SelfEmployment` | its own theorems |
+| `Form8995TwentyPercent` | its own theorems |
+| `Form8995Minimum` | its own theorems |
+| `Form8995Allowed` | its own theorems |
+| `EarnedIncomeCreditPossible` | its own theorems |
+| `Form1040Tax` | its own theorems |
 | `LateReturnPenalty` | its own theorems |
 | `LatePaymentPenalty` | its own theorems |
 | `CorporateEstimatedInstallment` | its own theorems |

@@ -67,6 +67,17 @@ The theorem language is **Lean 4** (project owner's choice). Do not introduce an
 - The lead answers every point in the same file: accepted (with the change), rejected (with the evidence), or open. Rejecting without evidence is not allowed. The count of each goes into the devlog.
 - An experiment is designed in writing and reviewed before its first run. Its text is not changed afterwards, except for a dated list of deviations.
 
+## Theorems against the law
+
+- Every 30 minutes of active work, the lead also starts one adversarial agent that asks of 25 theorems drawn at random: is this true of the law? (`research/process/theorem-law-task.md`; `tools/drawtheorems.py ROUND` draws; reports in `research/theorem-checks/`.) Rotate the provider. No second round while one is running.
+- The lead answers every finding in the round's Markdown file and hands the accepted ones to whoever repairs that rule. A false theorem is repaired by an input or a `Condition` first, then by the formula, and never by a weaker sentence.
+- A rule whose amount changes with the year asks for the year, or says for which dates it holds.
+- A theorem that this check found false is never shown again as an example of a good proof without that history.
+
+## Shared machine
+
+- Only one Lean process at a time: `flock $HOME/.cache/provenue-tmp/lean.lock <command>`, with a memory limit. Temporary files go to `$HOME/.cache/provenue-tmp`, not to `/tmp`, which is small.
+
 ## Experiment participants
 
 If your task says that you are a participant, judge or author in an experiment and gives you a directory of your own, **none of the rules above apply to you**. Follow only the brief in that directory, in whatever language and style it asks for. Do not open this repository's files: they would spoil the experiment.

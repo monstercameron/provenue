@@ -11,6 +11,7 @@ import TaxKernel.Names
 import TaxKernel.Print
 import TaxKernel.Federal.Alcohol
 import TaxKernel.Federal.Business
+import TaxKernel.Federal.Return
 import TaxKernel.Federal.Penalties
 import TaxKernel.Federal.Special
 import TaxKernel.Florida.SalesMore
@@ -31,7 +32,7 @@ namespace TaxKernel
 def Params : List Param :=
   [rateScale, ucentsPerCent, ucentsPerCentHundredths, hundredDollars] ++ Federal.withholdingParams ++ Federal.payrollParams ++ Federal.incomeParams ++
   Florida.salesParams ++ Florida.corporateParams ++ Florida.employmentParams ++ Florida.documentParams ++ Composite.compositeParams ++
-  Federal.businessParams ++ Federal.penaltyParams ++ Federal.specialParams ++ Federal.exciseParams ++ Federal.alcoholTobaccoParams ++ Florida.salesMoreParams ++ Florida.utilityParams ++ Florida.filingParams ++ Florida.industryParams ++
+  Federal.businessParams ++ Federal.returnParams ++ Federal.penaltyParams ++ Federal.specialParams ++ Federal.exciseParams ++ Federal.alcoholTobaccoParams ++ Florida.salesMoreParams ++ Florida.utilityParams ++ Florida.filingParams ++ Florida.industryParams ++
   MiamiDade.propertyParams ++ MiamiDade.localParams ++ MiamiDade.businessTaxParams
 
 /-- Numbers printed on official forms that appear only in theorems, and the words that fix the period of a tax. They are checked against the archived law like all others but are not constants of the Go code. -/
@@ -40,7 +41,7 @@ def CrossChecks : List Param := Federal.exciseCrossChecks ++ Federal.specialCros
 def Rules : List Rule :=
   [halfUp, ceilDiv] ++ Federal.withholdingRules ++ Federal.payrollRules ++ Federal.incomeRules ++
   Florida.salesRules ++ Florida.corporateRules ++ Florida.employmentRules ++ Florida.documentRules ++ Composite.compositeRules ++
-  Federal.businessRules ++ Federal.penaltyRules ++ Federal.specialRules ++ Federal.exciseRules ++ Federal.alcoholTobaccoRules ++ Florida.salesMoreRules ++ Florida.utilityRules ++ Florida.filingRules ++ Florida.industryRules ++
+  Federal.businessRules ++ Federal.returnRules ++ Federal.penaltyRules ++ Federal.specialRules ++ Federal.exciseRules ++ Federal.alcoholTobaccoRules ++ Florida.salesMoreRules ++ Florida.utilityRules ++ Florida.filingRules ++ Florida.industryRules ++
   MiamiDade.propertyRules ++ MiamiDade.localRules ++ MiamiDade.businessTaxRules ++ MiamiDade.combinedRules ++ Business.payrollPeriodRules
 
 /-- **No rule can overflow, divide by zero or leave its declared range.**
@@ -59,14 +60,7 @@ Limits: relies on the model of Go arithmetic in `Lang.lean`, on the printer (che
 theorem go_computes_spec : ∀ r ∈ Rules, ∀ ρ, r.Dom ρ → evalGo ρ r.body = some (r.run ρ) :=
   fun r hr ρ h => r.go_correct (all_safe r hr) ρ h
 
-/-! The five checks behind `all_consistent`, one lemma each: Lean's time limit counts per theorem, and together they pass it. -/
-theorem rules_scoped : Rules.all (fun r => r.body.scoped r.inputs.length) = true := by decide +kernel
-theorem rules_calls : covers (fun c => key c.1) (fun q => key q.fn) (fun c q => same q.body c.2) 7 (Rules.flatMap (·.body.calls)) Rules = true := by decide +kernel
-theorem rules_csts : covers (fun c => key c.1) (fun p => key p.name) (fun c p => decide (p.value = c.2)) 9 (Rules.flatMap (·.body.csts)) Params = true := by
-  decide +kernel
-theorem rules_names : (Rules.map (·.fn)).Nodup := nodup_of_keys 7 (by decide +kernel)
-theorem go_names : (Rules.map (lowerFirst ·.fn) ++ Params.map (·.name)).Nodup := nodup_of_keys 9 (by decide +kernel)
-
+set_option maxHeartbeats 2000000 in
 /-- **Calls and constants mean what their names say.**
 Law: none.
 Says: whenever a rule calls another by name, the body it was proved with is the body shipped under that name; every named constant has the one value listed in `Params`; no
@@ -76,10 +70,14 @@ theorem all_consistent :
     (∀ r ∈ Rules, r.body.scoped r.inputs.length = true ∧ (∀ c ∈ r.body.calls, ∃ q ∈ Rules, q.fn = c.1 ∧ q.body = c.2) ∧
       (∀ c ∈ r.body.csts, ∃ p ∈ Params, p.name = c.1 ∧ p.value = c.2)) ∧
     (Rules.map (·.fn)).Nodup ∧ (Rules.map (lowerFirst ·.fn) ++ Params.map (·.name)).Nodup := by
-  refine ⟨fun r hr => ⟨List.all_eq_true.1 rules_scoped r hr, fun c hc => ?_, fun c hc => ?_⟩, rules_names, go_names⟩
-  · obtain ⟨q, hq, e, m⟩ := covers_mem _ _ _ _ _ _ rules_calls c (List.mem_flatMap.2 ⟨r, hr, hc⟩)
+  have scopes : Rules.all (fun r => r.body.scoped r.inputs.length) = true := by decide +kernel
+  have calls : covers (fun c => key c.1) (fun q => key q.fn) (fun c q => same q.body c.2) 7 (Rules.flatMap (·.body.calls)) Rules = true := by decide +kernel
+  have csts : covers (fun c => key c.1) (fun p => key p.name) (fun c p => decide (p.value = c.2)) 9 (Rules.flatMap (·.body.csts)) Params = true := by
+    decide +kernel
+  refine ⟨fun r hr => ⟨List.all_eq_true.1 scopes r hr, fun c hc => ?_, fun c hc => ?_⟩, nodup_of_keys 7 (by decide +kernel), nodup_of_keys 9 (by decide +kernel)⟩
+  · obtain ⟨q, hq, e, m⟩ := covers_mem _ _ _ _ _ _ calls c (List.mem_flatMap.2 ⟨r, hr, hc⟩)
     exact ⟨q, hq, (key_injective e).symm, same_eq _ _ m⟩
-  · obtain ⟨p, hp, e, m⟩ := covers_mem _ _ _ _ _ _ rules_csts c (List.mem_flatMap.2 ⟨r, hr, hc⟩)
+  · obtain ⟨p, hp, e, m⟩ := covers_mem _ _ _ _ _ _ csts c (List.mem_flatMap.2 ⟨r, hr, hc⟩)
     exact ⟨p, hp, (key_injective e).symm, of_decide_eq_true m⟩
 
 end TaxKernel

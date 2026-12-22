@@ -1,0 +1,848 @@
+diff -ruN -x .lake -x packet -x vectors.txt -x rules.sexp base/impl/federal.go kept-18/impl/federal.go
+--- base/impl/federal.go	2026-12-22 12:05:22.308706689 -0500
++++ kept-18/impl/federal.go	2026-12-22 12:39:20.308166731 -0500
+@@ -1,44 +1,44 @@
+ package impl
+ 
+ const (
+-	socialSecurityWageBase    = 184_500_00   // SSA, 90 FR (FR Doc. 2025-19763)
++	socialSecurityWageBase    = 192_300_00   // SSA, FR Doc. 2026-21796, for 2027
+ 	additionalMedicareFloor   = 200_000_00   // 26 U.S.C. 3102(f)(1), withholding
+ 	supplementalMandatoryOver = 1_000_000_00 // 26 CFR 31.3402(g)-1(a)(2)
+ 	unemploymentWageBase      = 7_000_00     // 26 U.S.C. 3306(b)(1); Florida uses the same
+ )
+ 
+-// Pub. 15-T (2026), page 12, annual percentage method, by status: 0 single or
++// Pub. 15-T (2027), page 12, annual percentage method, by status: 0 single or
+ // married filing separately, 1 married filing jointly, 2 head of household.
+ var withholdingStandard = [3][]bracket{
+ 	{
+ 		{0, 0, 0},
+-		{7_500_00, 0, 10},
+-		{19_900_00, 1_240_00, 12},
+-		{57_900_00, 5_800_00, 22},
+-		{113_200_00, 17_966_00, 24},
+-		{209_275_00, 41_024_00, 32},
+-		{263_725_00, 58_448_00, 35},
+-		{648_100_00, 192_979_25, 37},
++		{8_000_00, 0, 10},
++		{20_800_00, 1_280_00, 12},
++		{60_025_00, 5_987_00, 22},
++		{117_125_00, 18_549_00, 24},
++		{216_325_00, 42_357_00, 32},
++		{272_550_00, 60_349_00, 35},
++		{669_375_00, 199_237_75, 37},
+ 	},
+ 	{
+ 		{0, 0, 0},
+-		{19_300_00, 0, 10},
+-		{44_100_00, 2_480_00, 12},
+-		{120_100_00, 11_600_00, 22},
+-		{230_700_00, 35_932_00, 24},
+-		{422_850_00, 82_048_00, 32},
+-		{531_750_00, 116_896_00, 35},
+-		{788_000_00, 206_583_50, 37},
++		{20_300_00, 0, 10},
++		{45_900_00, 2_560_00, 12},
++		{124_350_00, 11_974_00, 22},
++		{238_550_00, 37_098_00, 24},
++		{436_950_00, 84_714_00, 32},
++		{549_400_00, 120_698_00, 35},
++		{813_950_00, 213_290_50, 37},
+ 	},
+ 	{
+ 		{0, 0, 0},
+-		{15_550_00, 0, 10},
+-		{33_250_00, 1_770_00, 12},
+-		{83_000_00, 7_740_00, 22},
+-		{121_250_00, 16_155_00, 24},
+-		{217_300_00, 39_207_00, 32},
+-		{271_750_00, 56_631_00, 35},
+-		{656_150_00, 191_171_00, 37},
++		{16_325_00, 0, 10},
++		{34_575_00, 1_825_00, 12},
++		{85_975_00, 7_993_00, 22},
++		{125_425_00, 16_672_00, 24},
++		{224_625_00, 40_480_00, 32},
++		{280_875_00, 58_480_00, 35},
++		{677_675_00, 197_360_00, 37},
+ 	},
+ }
+ 
+@@ -47,79 +47,79 @@
+ var withholdingStep2 = [3][]bracket{
+ 	{
+ 		{0, 0, 0},
+-		{8_050_00, 0, 10},
+-		{14_250_00, 620_00, 12},
+-		{33_250_00, 2_900_00, 22},
+-		{60_900_00, 8_983_00, 24},
+-		{108_938_00, 20_512_00, 32},
+-		{136_163_00, 29_224_00, 35},
+-		{328_350_00, 96_489_63, 37},
++		{8_300_00, 0, 10},
++		{14_700_00, 640_00, 12},
++		{34_313_00, 2_993_50, 22},
++		{62_863_00, 9_274_50, 24},
++		{112_463_00, 21_178_50, 32},
++		{140_575_00, 30_174_50, 35},
++		{338_988_00, 99_618_88, 37},
+ 	},
+ 	{
+ 		{0, 0, 0},
+-		{16_100_00, 0, 10},
+-		{28_500_00, 1_240_00, 12},
+-		{66_500_00, 5_800_00, 22},
+-		{121_800_00, 17_966_00, 24},
+-		{217_875_00, 41_024_00, 32},
+-		{272_325_00, 58_448_00, 35},
+-		{400_450_00, 103_291_75, 37},
++		{16_600_00, 0, 10},
++		{29_400_00, 1_280_00, 12},
++		{68_625_00, 5_987_00, 22},
++		{125_725_00, 18_549_00, 24},
++		{224_925_00, 42_357_00, 32},
++		{281_150_00, 60_349_00, 35},
++		{413_425_00, 106_645_25, 37},
+ 	},
+ 	{
+ 		{0, 0, 0},
+-		{12_075_00, 0, 10},
+-		{20_925_00, 885_00, 12},
+-		{45_800_00, 3_870_00, 22},
+-		{64_925_00, 8_077_50, 24},
+-		{112_950_00, 19_603_50, 32},
+-		{140_175_00, 28_315_50, 35},
+-		{332_375_00, 95_585_50, 37},
++		{12_463_00, 0, 10},
++		{21_588_00, 912_50, 12},
++		{47_288_00, 3_996_50, 22},
++		{67_013_00, 8_336_00, 24},
++		{116_613_00, 20_240_00, 32},
++		{144_738_00, 29_240_00, 35},
++		{343_138_00, 98_680_00, 37},
+ 	},
+ }
+ 
+-// Form 1040-ES (2026) Tax Rate Schedules, by status: 0 single, 1 joint, 2 head
+-// of household, 3 married filing separately.
++// Rev. Proc. 2026-35, section 3.01, tax rate tables for 2027, by status: 0 single,
++// 1 joint, 2 head of household, 3 married filing separately.
+ var incomeTaxBrackets = [4][]bracket{
+ 	{
+ 		{0, 0, 10},
+-		{12_400_00, 1_240_00, 12},
+-		{50_400_00, 5_800_00, 22},
+-		{105_700_00, 17_966_00, 24},
+-		{201_775_00, 41_024_00, 32},
+-		{256_225_00, 58_448_00, 35},
+-		{640_600_00, 192_979_25, 37},
++		{12_800_00, 1_280_00, 12},
++		{52_025_00, 5_987_00, 22},
++		{109_125_00, 18_549_00, 24},
++		{208_325_00, 42_357_00, 32},
++		{264_550_00, 60_349_00, 35},
++		{661_375_00, 199_237_75, 37},
+ 	},
+ 	{
+ 		{0, 0, 10},
+-		{24_800_00, 2_480_00, 12},
+-		{100_800_00, 11_600_00, 22},
+-		{211_400_00, 35_932_00, 24},
+-		{403_550_00, 82_048_00, 32},
+-		{512_450_00, 116_896_00, 35},
+-		{768_700_00, 206_583_50, 37},
++		{25_600_00, 2_560_00, 12},
++		{104_050_00, 11_974_00, 22},
++		{218_250_00, 37_098_00, 24},
++		{416_650_00, 84_714_00, 32},
++		{529_100_00, 120_698_00, 35},
++		{793_650_00, 213_290_50, 37},
+ 	},
+ 	{
+ 		{0, 0, 10},
+-		{17_700_00, 1_770_00, 12},
+-		{67_450_00, 7_740_00, 22},
+-		{105_700_00, 16_155_00, 24},
+-		{201_750_00, 39_207_00, 32},
+-		{256_200_00, 56_631_00, 35},
+-		{640_600_00, 191_171_00, 37},
++		{18_250_00, 1_825_00, 12},
++		{69_650_00, 7_993_00, 22},
++		{109_100_00, 16_672_00, 24},
++		{208_300_00, 40_480_00, 32},
++		{264_550_00, 58_480_00, 35},
++		{661_350_00, 197_360_00, 37},
+ 	},
+ 	{
+ 		{0, 0, 10},
+-		{12_400_00, 1_240_00, 12},
+-		{50_400_00, 5_800_00, 22},
+-		{105_700_00, 17_966_00, 24},
+-		{201_775_00, 41_024_00, 32},
+-		{256_225_00, 58_448_00, 35},
+-		{384_350_00, 103_291_75, 37},
++		{12_800_00, 1_280_00, 12},
++		{52_025_00, 5_987_00, 22},
++		{109_125_00, 18_549_00, 24},
++		{208_325_00, 42_357_00, 32},
++		{264_550_00, 60_349_00, 35},
++		{396_825_00, 106_645_25, 37},
+ 	},
+ }
+ 
+ // FederalWithholding returns the federal income tax to withhold from one
+-// paycheck by Pub. 15-T (2026) Worksheet 1A, for a 2020-or-later Form W-4.
++// paycheck by Pub. 15-T (2027) Worksheet 1A, for a 2020-or-later Form W-4.
+ // Status is 0 single or married filing separately, 1 married filing jointly, 2
+ // head of household. dependents, otherIncome and deductions are the annual
+ // amounts of Form W-4 Steps 3, 4(a) and 4(b); extra is Step 4(c), per paycheck.
+@@ -196,7 +196,7 @@
+ 	return mulDivHalfUp(max(0, taxableIncome), 21, 100)
+ }
+ 
+-// IndividualIncomeTax returns the tax on ordinary taxable income by the 2026 rate
++// IndividualIncomeTax returns the tax on ordinary taxable income by the 2027 rate
+ // schedules (not the IRS Tax Table). Status is 0 single, 1 joint, 2 head of
+ // household, 3 married filing separately.
+ func IndividualIncomeTax(taxableIncome int64, status int) int64 {
+@@ -205,12 +205,12 @@
+ }
+ 
+ // ACAPaymentA returns the 26 U.S.C. 4980H(a) payment for one month for a
+-// stand-alone employer that offers no coverage: one twelfth of $3,340 for each
++// stand-alone employer that offers no coverage: one twelfth of $3,780 for each
+ // full-time employee after the first 30. An employer with fewer than 50 is not an
+ // applicable large employer, 4980H(c)(2).
+ func ACAPaymentA(fullTimeEmployees int64) int64 {
+ 	if fullTimeEmployees < 50 {
+ 		return 0
+ 	}
+-	return mulDivHalfUp(max(0, fullTimeEmployees-30), 3_340_00, 12)
++	return mulDivHalfUp(max(0, fullTimeEmployees-30), 3_780_00, 12)
+ }
+diff -ruN -x .lake -x packet -x vectors.txt -x rules.sexp base/NOTES.md kept-18/NOTES.md
+--- base/NOTES.md	2026-12-22 12:06:01.426251075 -0500
++++ kept-18/NOTES.md	2026-12-22 12:44:08.013942421 -0500
+@@ -8,8 +8,8 @@
+ 3. **Supplemental wages.** The optional choice to tax the whole crossing payment at 37% is not used. The 22% and 37% parts are added before
+    rounding.
+ 4. **Self-employment tax, rounding.** The two parts are added before rounding. Rounding lines of Schedule SE separately can differ by a cent.
+-5. **Individual income tax** uses the rate schedules at every income. Below $100,000 a real return must use the IRS Tax Table, which can
+-   differ by a few dollars; the 2026 table is not in the packet.
++5. **Individual income tax** (2027) uses the Rev. Proc. 2026-35 rate schedules at every income. Below $100,000 a real return must use the IRS Tax Table, which can
++   differ by a few dollars; the 2027 table is not in the packet.
+ 6. **ACA payment.** As `SPEC.md` says, the employer is a large employer exactly with 50 or more full-time employees. 3,340/12 is kept exact and the
+    monthly total is rounded.
+ 7. **Sales tax.** State tax and surtax are added and rounded once, as the state brochure does. "Carried to the third decimal place" is read
+diff -ruN -x .lake -x packet -x vectors.txt -x rules.sexp base/REPORT.md kept-18/REPORT.md
+--- base/REPORT.md	1969-12-31 19:00:00.000000000 -0500
++++ kept-18/REPORT.md	2026-12-22 12:44:21.995246290 -0500
+@@ -0,0 +1,43 @@
++# Report: the 18 functions for calendar year 2027
++
++`./check` passes (gofmt, go vet, law check of every quoted line, go test).
++
++## What changed in the law for 2027, and the source of each figure
++
++| Function(s) | 2026 | 2027 | Source in `packet/` |
++|---|---|---|---|
++| SocialSecurityEmployee, SelfEmploymentTax (wage base) | $184,500 | **$192,300** | `federal/pubs/fr-2026-21796-ssa-2027.raw.txt`: "contribution and benefit base will be $192,300 for remuneration paid in 2027" |
++| FederalWithholding (Worksheet 1A tables, standard and Step 2 box) | Pub. 15-T 2026 | **Pub. 15-T 2027**, six tables replaced, all printed rows | `federal/pubs/p15t-2027.txt`, pages 12 (rows copied from the printed text). Line 1g stays $12,900 joint / $8,600 otherwise |
++| IndividualIncomeTax (ordinary income) | 1040-ES 2026 schedules | **Rev. Proc. 2026-35, section 3.01** (Tables 1 to 4) | `federal/pubs/rp-26-35.raw.txt` |
++| ACAPaymentA (4980H(a)) | $3,340 a year | **$3,780 a year**, $315 a month for each full-time employee after 30 | `federal/pubs/irb-2026-22.txt`: "For calendar year 2027, the adjusted $2,000 amount under § 4980H(c)(1) is $3,780" |
++
++Standard deductions used by the consistency test: single $16,600, joint $33,200, head of household $24,925 (Rev. Proc. 2026-35, section 4.15).
++
++## What did not change (checked in the 2027 documents, code left as it was)
++
++- **Supplemental withholding**: 22% up to $1,000,000 a year, 37% above (Pub. 15, 2027). Additional Medicare 0.9% above $200,000 (unchanged, not indexed). Medicare 1.45%, 6.2% rate, 0.9235 factor, $400 test.
++- **FUTA**: 6.0%, first $7,000, net 0.6% (Pub. 15, 2027 section 14). Florida reemployment: $7,000 base, rate taken as a parameter.
++- **Corporate tax** 21%, **Florida corporate** $50,000 exemption and 5.5%, apportionment weights, **Florida sales tax** 6% and Miami-Dade 1% surtax on the first $5,000 (`dr15dss_27.txt`: Miami-Dade 1%, from 1992, no end date).
++- **Deed tax** (60 + 45 cents), **note tax** (35 cents, cap $2,450): `dor-docstamp.txt`.
++- **Miami-Dade lodging taxes** (2%, 1%, 3%; Miami Beach and Bal Harbour/Surfside rules): `budget-fy2026-27-appendix-n.txt`.
++- **Property tax, unincorporated code 3000**: the packet has only the 2026 adopted millage chart. SPEC says the last adopted chart applies until a new one is adopted, and a 2027 chart would be adopted in September 2027, so the 2026 levies are kept. This is the main place where I chose a reading (see below).
++
++## Code and checks changed
++
++- `impl/federal.go`: the six withholding tables, the four income-tax schedules, the 2027 wage base, and the 4980H amount (3,780). Comments name the 2027 sources.
++- `strongtest/tables.go`: the withholding rows are read from `p15t-2027.txt`. The income-tax schedules are now read from the Rev. Proc. 2026-35 lines (`rateTables`, parsed by `readRates`). Each line is in `LawText`.
++- `strongtest/constants.go`, `exact.go`: quotes and sources for the wage base, the 4980H amount, the line 1g thresholds (single $8,000, joint $20,300, head of household $16,325, joint Step 2 $16,600), and the 2027 files.
++- `strongtest/examples.go`, `taxes/taxes_test.go`: worked examples recomputed from the 2027 tables with exact fractions (not copied from the code). Wiring amounts moved to 2027 values; one wiring input was changed so that its comment still holds.
++- `strongtest/properties.go`: the Step 2 single-table gaps are now −6, +16 and −17 cents at $34,313, $140,575 and $338,988 (the printed bases differ from the rate applied to the whole-dollar lines). The standard deduction identity uses 2027 values. The two-job tolerance now includes $0.37 for the whole-dollar threshold (2 × $0.50 × 37%).
++- `strongtest/rounding.go`: no rounding sweep for 4980H(a). In 2027 every payment is a whole number of dollars.
++- `strongtest/outside.go`: the two 2026 withholding case files are no longer run, and the 2026 outside cases for the changed rules (withholding, Social Security, self-employment, income tax, 4980H) are skipped by `changed2027`. Cases for unchanged rules (Medicare, Additional Medicare, FUTA, Florida, supplemental wages) still run.
++- `NOTES.md`: the income-tax note now refers to 2027.
++
++## What I am unsure of
++
++1. **Property tax.** I kept the 2026 chart. If the owner means the 2027 bill, a 2027 chart is needed; the packet does not have one.
++2. **Outside cases.** The cases in `outside/` are 2026. Skipped ones are not checked for 2027 at all, so the 2027 withholding, Social Security, income-tax and 4980H numbers rest on the official tables and the quote checks, not on outside programs.
++3. **Pub. 15-T rounding.** The printed base amounts are used as printed. For the single Step 2 table the printed base differs from the exact continuation by a few cents (see above); I followed the printed figures, as the 2026 code did.
++4. **Florida and FUTA sources.** The Florida statutes and FUTA instructions in `packet/` are the 2026 files (some are in `more-2026/`). I found no 2027 change in the packet, but I did not check Florida statutes for 2027 law changes beyond what the packet contains.
++5. **4980H(a) source.** The 2027 amount comes from an IRS Bulletin notice (IRB 2026-22). I did not check whether the statute text changed.
++6. **Income tax.** The functions still compute from the rate schedules at every income, as before; the Tax Table for income under $100,000 is not in the packet, so a real return can differ by a few dollars (NOTES.md, item 5).
+diff -ruN -x .lake -x packet -x vectors.txt -x rules.sexp base/strongtest/constants.go kept-18/strongtest/constants.go
+--- base/strongtest/constants.go	2026-12-22 12:06:01.437353333 -0500
++++ kept-18/strongtest/constants.go	2026-12-22 12:41:00.684563651 -0500
+@@ -30,7 +30,7 @@
+ 		func(p Package, v, d int64) (int64, *big.Rat) {
+ 			return p.SocialSecurityEmployee(big10+d, 0), percent(big10+d, v, 1000)
+ 		}},
+-	{"Social Security wage base", wageBase, "federal/pubs/fr-2025-19763-ssa-2026.raw.txt", "the OASDI contribution and benefit base is $184,500 for 2026",
++	{"Social Security wage base", wageBase, "federal/pubs/fr-2026-21796-ssa-2027.raw.txt", "contribution and benefit base will be $192,300 for remuneration paid in 2027",
+ 		func(p Package, v, d int64) (int64, *big.Rat) {
+ 			return p.SocialSecurityEmployee(maxAmount, v+d), percent(max(0, -d), 62, 1000)
+ 		}},
+@@ -46,11 +46,11 @@
+ 		func(p Package, v, d int64) (int64, *big.Rat) {
+ 			return p.AdditionalMedicareWithheld(v+d, 0), percent(max(0, d), 9, 1000)
+ 		}},
+-	{"supplemental flat rate, percent", 22, "federal/pubs/p15-2026.raw.txt", "Withhold a flat 22% (no other percentage allowed).",
++	{"supplemental flat rate, percent", 22, "federal/pubs/p15-2027.raw.txt", "Withhold a flat 22% (no other percentage allowed).",
+ 		func(p Package, v, d int64) (int64, *big.Rat) {
+ 			return p.SupplementalWithheld(big10+d, 0), percent(big10+d, v, 100)
+ 		}},
+-	{"supplemental mandatory rate, percent", 37, "federal/pubs/p15-2026.raw.txt", "the excess is subject to withholding at 37%",
++	{"supplemental mandatory rate, percent", 37, "federal/pubs/p15-2027.raw.txt", "the excess is subject to withholding at 37%",
+ 		func(p Package, v, d int64) (int64, *big.Rat) {
+ 			return p.SupplementalWithheld(big10+d, supplementalMillion), percent(big10+d, v, 100)
+ 		}},
+@@ -90,8 +90,8 @@
+ 			}
+ 			return p.SelfEmploymentTax(profit, 0), percent(profit*9235, 153, 10_000_000)
+ 		}},
+-	{"wage base left after wages, self-employment", wageBase, "federal/pubs/fr-2025-19763-ssa-2026.raw.txt",
+-		"the OASDI contribution and benefit base is $184,500 for 2026",
++	{"wage base left after wages, self-employment", wageBase, "federal/pubs/fr-2026-21796-ssa-2027.raw.txt",
++		"contribution and benefit base will be $192,300 for remuneration paid in 2027",
+ 		func(p Package, v, d int64) (int64, *big.Rat) {
+ 			return p.SelfEmploymentTax(big10, v+d), plus(percent(big10*9235, 29, 10_000_000), percent(max(0, -d), 124, 1000))
+ 		}},
+@@ -99,7 +99,7 @@
+ 		func(p Package, v, d int64) (int64, *big.Rat) {
+ 			return p.CorporateIncomeTax(big10 + d), percent(big10+d, v, 100)
+ 		}},
+-	{"4980H(a) yearly amount", acaAmount, "federal/pubs/rp-25-26.raw.txt", "the adjusted $2,000 amount under § 4980H(c)(1) is $3,340",
++	{"4980H(a) yearly amount", acaAmount, "federal/pubs/irb-2026-22.txt", "the adjusted $2,000 amount under § 4980H(c)(1) is $3,780",
+ 		func(p Package, v, d int64) (int64, *big.Rat) {
+ 			return p.ACAPaymentA(1030 + d), times(whole(1000+d), v, 12)
+ 		}},
+@@ -115,28 +115,28 @@
+ 		func(p Package, v, d int64) (int64, *big.Rat) {
+ 			return p.ACAPaymentA(1000 + d), times(whole(1000+d-v), acaAmount, 12)
+ 		}},
+-	{"withholding line 1g, joint", line1gJoint, "federal/pubs/p15t-2026.raw.txt", "enter $12,900 if the taxpayer is married filing jointly or $8,600 otherwise",
+-		func(p Package, v, d int64) (int64, *big.Rat) { // $19,300 is the first taxed amount after line 1g
+-			return p.FederalWithholding(v+19_300_00+d, 1, w4Joint, false, 0, 0, 0, 0), percent(max(0, d), 10, 100)
++	{"withholding line 1g, joint", line1gJoint, "federal/pubs/p15t-2027.txt", "enter $12,900 if the taxpayer is married filing jointly or $8,600 otherwise",
++		func(p Package, v, d int64) (int64, *big.Rat) { // $20,300 is the first taxed amount after line 1g
++			return p.FederalWithholding(v+20_300_00+d, 1, w4Joint, false, 0, 0, 0, 0), percent(max(0, d), 10, 100)
+ 		}},
+-	{"withholding line 1g, single", line1gOther, "federal/pubs/p15t-2026.raw.txt", "enter $12,900 if the taxpayer is married filing jointly or $8,600 otherwise",
++	{"withholding line 1g, single", line1gOther, "federal/pubs/p15t-2027.txt", "enter $12,900 if the taxpayer is married filing jointly or $8,600 otherwise",
+ 		func(p Package, v, d int64) (int64, *big.Rat) {
+-			return p.FederalWithholding(v+7_500_00+d, 1, w4Single, false, 0, 0, 0, 0), percent(max(0, d), 10, 100)
++			return p.FederalWithholding(v+8_000_00+d, 1, w4Single, false, 0, 0, 0, 0), percent(max(0, d), 10, 100)
+ 		}},
+-	{"withholding line 1g, head of household", line1gOther, "federal/pubs/p15t-2026.raw.txt",
++	{"withholding line 1g, head of household", line1gOther, "federal/pubs/p15t-2027.txt",
+ 		"enter $12,900 if the taxpayer is married filing jointly or $8,600 otherwise",
+ 		func(p Package, v, d int64) (int64, *big.Rat) {
+-			return p.FederalWithholding(v+15_550_00+d, 1, w4Head, false, 0, 0, 0, 0), percent(max(0, d), 10, 100)
++			return p.FederalWithholding(v+16_325_00+d, 1, w4Head, false, 0, 0, 0, 0), percent(max(0, d), 10, 100)
+ 		}},
+-	{"withholding line 1g with the Step 2 box", 0, "federal/pubs/p15t-2026.raw.txt", "If the box in Step 2 of Form W-4 is checked, enter -0-.",
++	{"withholding line 1g with the Step 2 box", 0, "federal/pubs/p15t-2027.txt", "If the box in Step 2 of Form W-4 is checked, enter -0-.",
+ 		func(p Package, v, d int64) (int64, *big.Rat) {
+-			return p.FederalWithholding(v+16_100_00+d, 1, w4Joint, true, 0, 0, 0, 0), percent(max(0, d), 10, 100)
++			return p.FederalWithholding(v+16_600_00+d, 1, w4Joint, true, 0, 0, 0, 0), percent(max(0, d), 10, 100)
+ 		}},
+ 	{"Florida sales tax rate, percent", 6, "florida/statutes/txt/ch212.txt", "At the rate of 6 percent of the sales price of each item",
+ 		func(p Package, v, d int64) (int64, *big.Rat) {
+ 			return p.FloridaSalesTax(big10 + d), plus(percent(big10+d, v, 100), whole(50_00))
+ 		}},
+-	{"Miami-Dade surtax rate, percent", 1, "florida/pubs/dr15dss_26.raw.txt", "Miami-Dade 1%",
++	{"Miami-Dade surtax rate, percent", 1, "florida/pubs/dr15dss_27.txt", "Miami-Dade 1%",
+ 		func(p Package, v, d int64) (int64, *big.Rat) {
+ 			return p.FloridaSalesTax(1_000_00 + d), percent(1_000_00+d, 6+v, 100)
+ 		}},
+@@ -241,8 +241,10 @@
+ 	for _, k := range constants {
+ 		quotes = append(quotes, [2]string{k.file, k.quote})
+ 	}
+-	for _, line := range append(append([]string{}, scheduleXZ...), scheduleY...) {
+-		quotes = append(quotes, [2]string{form1040ES, line})
++	for _, lines := range rateTables {
++		for _, line := range lines {
++			quotes = append(quotes, [2]string{rateDoc, line})
++		}
+ 	}
+ 	for _, table := range annualTables {
+ 		for _, line := range table {
+diff -ruN -x .lake -x packet -x vectors.txt -x rules.sexp base/strongtest/exact.go kept-18/strongtest/exact.go
+--- base/strongtest/exact.go	2026-12-22 12:05:22.280159339 -0500
++++ kept-18/strongtest/exact.go	2026-12-22 12:41:00.684623756 -0500
+@@ -11,7 +11,7 @@
+ 
+ // Amounts and rates of the law. The table in constants.go gives the source of each.
+ const (
+-	wageBase            = 184_500_00
++	wageBase            = 192_300_00
+ 	additionalMedicare  = 200_000_00
+ 	supplementalMillion = 1_000_000_00
+ 	unemploymentBase    = 7_000_00
+@@ -21,7 +21,7 @@
+ 	surtaxLimit         = 5_000_00
+ 	floridaExemption    = 50_000_00
+ 	noteMaximum         = 2_450_00
+-	acaAmount           = 3_340_00
++	acaAmount           = 3_780_00
+ 	acaFree             = 30
+ 	acaLarge            = 50 // employees of the smallest large employer
+ )
+diff -ruN -x .lake -x packet -x vectors.txt -x rules.sexp base/strongtest/examples.go kept-18/strongtest/examples.go
+--- base/strongtest/examples.go	2026-12-22 12:05:22.280183350 -0500
++++ kept-18/strongtest/examples.go	2026-12-22 12:43:20.567123954 -0500
+@@ -21,26 +21,26 @@
+ 
+ 	w := p.FederalWithholding
+ 	run("FederalWithholding",
+-		example{"single, biweekly $2,000: 52,000 - 8,600 = 43,400; 1,240 + 12% x 23,500 = 4,060; / 26 = 156.1538", w(2_000_00, 26, w4Single, false, 0, 0, 0, 0), 156_15},
+-		example{"the same with $2,000 of Step 3 credits: 2,060 / 26 = 79.2308", w(2_000_00, 26, w4Single, false, 2_000_00, 0, 0, 0), 79_23},
+-		example{"the same with $25 extra per paycheck", w(2_000_00, 26, w4Single, false, 2_000_00, 0, 0, 25_00), 104_23},
+-		example{"Step 4(a) 5,200 and 4(b) 2,600: 46,000; 1,240 + 12% x 26,100 = 4,372; / 26 = 168.1538", w(2_000_00, 26, w4Single, false, 0, 5_200_00, 2_600_00, 0), 168_15},
+-		example{"joint, monthly $12,000: 144,000 - 12,900 = 131,100; 11,600 + 22% x 11,000 = 14,020; / 12 = 1,168.3333", w(12_000_00, 12, w4Joint, false, 0, 0, 0, 0), 1_168_33},
+-		example{"head of household, Step 2 box, weekly $1,500: 78,000; 8,077.50 + 24% x 13,075 = 11,215.50; / 52 = 215.6827", w(1_500_00, 52, w4Head, true, 0, 0, 0, 0), 215_68},
+-		example{"single, daily $400: 104,000 - 8,600 = 95,400; 5,800 + 22% x 37,500 = 14,050; / 260 = 54.0385", w(400_00, 260, w4Single, false, 0, 0, 0, 0), 54_04},
++		example{"single, biweekly $2,000: 52,000 - 8,600 = 43,400; 1,280 + 12% x 22,600 = 3,992; / 26 = 153.5385", w(2_000_00, 26, w4Single, false, 0, 0, 0, 0), 153_54},
++		example{"the same with $2,000 of Step 3 credits: (3,992 - 2,000) / 26 = 76.6154", w(2_000_00, 26, w4Single, false, 2_000_00, 0, 0, 0), 76_62},
++		example{"the same with $25 extra per paycheck: 76.6154 + 25", w(2_000_00, 26, w4Single, false, 2_000_00, 0, 0, 25_00), 101_62},
++		example{"Step 4(a) 5,200 and 4(b) 2,600: 46,000; 1,280 + 12% x 25,200 = 4,304; / 26 = 165.5385", w(2_000_00, 26, w4Single, false, 0, 5_200_00, 2_600_00, 0), 165_54},
++		example{"joint, monthly $12,000: 144,000 - 12,900 = 131,100; 11,974 + 22% x 6,750 = 13,459; / 12 = 1,121.5833", w(12_000_00, 12, w4Joint, false, 0, 0, 0, 0), 1_121_58},
++		example{"head of household, Step 2 box, weekly $1,500: 78,000; 8,336 + 24% x 10,987 = 10,972.88; / 52 = 211.0169", w(1_500_00, 52, w4Head, true, 0, 0, 0, 0), 211_02},
++		example{"single, daily $400: 104,000 - 8,600 = 95,400; 5,987 + 22% x 35,375 = 13,769.50; / 260 = 52.9596", w(400_00, 260, w4Single, false, 0, 0, 0, 0), 52_96},
+ 		example{"credits above the tax leave only the extra amount", w(2_000_00, 26, w4Single, false, 5_000_00, 0, 0, 10_00), 10_00},
+-		example{"credits equal to the tax leave nothing", w(2_000_00, 26, w4Single, false, 4_060_00, 0, 0, 0), 0},
+-		example{"credits one cent below the tax: 0.01 / 1", w(52_000_00, 1, w4Single, false, 4_059_99, 0, 0, 0), 1},
++		example{"credits equal to the tax leave nothing", w(2_000_00, 26, w4Single, false, 3_992_00, 0, 0, 0), 0},
++		example{"credits one cent below the tax: 0.01 / 1", w(52_000_00, 1, w4Single, false, 3_991_99, 0, 0, 0), 1},
+ 		example{"wages below line 1g", w(100_00, 52, w4Single, false, 0, 0, 0, 0), 0},
+ 		example{"deductions above the wages", w(1_000_00, 52, w4Single, false, 0, 0, 60_000_00, 0), 0},
+-		example{"no wages, but Step 4(a) income: 60,000 - 8,600 = 51,400; 1,240 + 12% x 31,500 = 5,020; / 12 = 418.3333", w(0, 12, w4Single, false, 0, 60_000_00, 0, 0), 418_33},
+-		example{"single, yearly $1,000,000: 991,400; 192,979.25 + 37% x 343,300 = 320,000.25", w(1_000_000_00, 1, w4Single, false, 0, 0, 0, 0), 320_000_25},
++		example{"no wages, but Step 4(a) income: 60,000 - 8,600 = 51,400; 1,280 + 12% x 30,600 = 4,952; / 12 = 412.6667", w(0, 12, w4Single, false, 0, 60_000_00, 0, 0), 412_67},
++		example{"single, yearly $1,000,000: 991,400; 199,237.75 + 37% x 322,025 = 318,387.00", w(1_000_000_00, 1, w4Single, false, 0, 0, 0, 0), 318_387_00},
+ 	)
+ 	run("SocialSecurityEmployee",
+ 		example{"$1,000 x 6.2%", p.SocialSecurityEmployee(1_000_00, 0), 62_00},
+-		example{"most for the year: 184,500 x 6.2%", p.SocialSecurityEmployee(500_000_00, 0), 11_439_00},
+-		example{"paycheck across the base: 500 x 6.2%", p.SocialSecurityEmployee(10_000_00, 184_000_00), 31_00},
+-		example{"base used up", p.SocialSecurityEmployee(10_000_00, 184_500_00), 0},
++		example{"most for the year: 192,300 x 6.2%", p.SocialSecurityEmployee(500_000_00, 0), 11_922_60},
++		example{"paycheck across the base: 500 x 6.2%", p.SocialSecurityEmployee(10_000_00, 191_800_00), 31_00},
++		example{"base used up", p.SocialSecurityEmployee(10_000_00, 192_300_00), 0},
+ 		example{"base passed long ago", p.SocialSecurityEmployee(10_000_00, 900_000_00), 0},
+ 		example{"$2.50 x 6.2% = 0.155, half a cent goes up", p.SocialSecurityEmployee(2_50, 0), 16},
+ 		example{"$7.50 x 6.2% = 0.465, half a cent goes up from an even cent too", p.SocialSecurityEmployee(7_50, 0), 47},
+@@ -75,10 +75,10 @@
+ 	)
+ 	run("SelfEmploymentTax",
+ 		example{"$100,000: 92,350 x 15.3% = 14,129.55", p.SelfEmploymentTax(100_000_00, 0), 14_129_55},
+-		example{"$300,000: 277,050 x 2.9% + 184,500 x 12.4% = 8,034.45 + 22,878.00", p.SelfEmploymentTax(300_000_00, 0), 30_912_45},
+-		example{"$50,000 after $160,000 of wages: 46,175 x 2.9% + 24,500 x 12.4% = 1,339.075 + 3,038.00", p.SelfEmploymentTax(50_000_00, 160_000_00), 4_377_08},
+-		example{"$50,000 after $184,500 of wages: 1,339.075", p.SelfEmploymentTax(50_000_00, 184_500_00), 1_339_08},
+-		example{"$50,000 after $400,000 of wages: the same", p.SelfEmploymentTax(50_000_00, 400_000_00), 1_339_08},
++		example{"$300,000: 277,050 x 2.9% + 192,300 x 12.4% = 8,034.45 + 23,845.20", p.SelfEmploymentTax(300_000_00, 0), 31_879_65},
++		example{"$50,000 after $160,000 of wages: 46,175 x 2.9% + 32,300 x 12.4% = 1,339.075 + 4,005.20", p.SelfEmploymentTax(50_000_00, 160_000_00), 5_344_28},
++		example{"$50,000 after $184,500 of wages: 7,800 x 12.4% + 1,339.075 = 967.20 + 1,339.075", p.SelfEmploymentTax(50_000_00, 184_500_00), 2_306_28},
++		example{"$50,000 after $400,000 of wages: Medicare only, 1,339.075", p.SelfEmploymentTax(50_000_00, 400_000_00), 1_339_08},
+ 		example{"$433.12 x 0.9235 = 399.98632, less than $400", p.SelfEmploymentTax(433_12, 0), 0},
+ 		// Schedule SE line 4c in cents would read $400.00 here. The statute compares the net earnings, 399.995555, and fractions of a cent count (26 CFR 301.6313-1).
+ 		example{"$433.13 x 0.9235 = 399.995555, less than $400", p.SelfEmploymentTax(433_13, 0), 0},
+@@ -95,21 +95,21 @@
+ 		example{"largest loss", p.CorporateIncomeTax(-maxAmount), 0},
+ 	)
+ 	run("IndividualIncomeTax",
+-		example{"single $60,000: 1,240 + 38,000 x 12% + 9,600 x 22% = 7,912", p.IndividualIncomeTax(60_000_00, taxSingle), 7_912_00},
+-		example{"joint $60,000: 2,480 + 35,200 x 12% = 6,704", p.IndividualIncomeTax(60_000_00, taxJoint), 6_704_00},
+-		example{"head of household $60,000: 1,770 + 42,300 x 12% = 6,846", p.IndividualIncomeTax(60_000_00, taxHead), 6_846_00},
+-		example{"separate $400,000: 103,291.75 + 15,650 x 37% = 109,082.25", p.IndividualIncomeTax(400_000_00, taxSeparately), 109_082_25},
+-		example{"single $400,000: 58,448 + 143,775 x 35% = 108,769.25", p.IndividualIncomeTax(400_000_00, taxSingle), 108_769_25},
++		example{"single $60,000: 5,987 + 22% x 7,975 = 7,741.50", p.IndividualIncomeTax(60_000_00, taxSingle), 7_741_50},
++		example{"joint $60,000: 2,560 + 34,400 x 12% = 6,688", p.IndividualIncomeTax(60_000_00, taxJoint), 6_688_00},
++		example{"head of household $60,000: 1,825 + 41,750 x 12% = 6,835", p.IndividualIncomeTax(60_000_00, taxHead), 6_835_00},
++		example{"separate $400,000: 106,645.25 + 3,175 x 37% = 107,820.00", p.IndividualIncomeTax(400_000_00, taxSeparately), 107_820_00},
++		example{"single $400,000: 60,349 + 135,450 x 35% = 107,756.50", p.IndividualIncomeTax(400_000_00, taxSingle), 107_756_50},
+ 		example{"$0.05 x 10% = 0.005", p.IndividualIncomeTax(5, taxSingle), 1},
+ 		example{"$0.04 x 10% = 0.004", p.IndividualIncomeTax(4, taxSingle), 0},
+-		example{"$12,400.04: 1,240 + 0.0048", p.IndividualIncomeTax(12_400_04, taxSingle), 1_240_00},
+-		example{"$12,400.05: 1,240 + 0.0060", p.IndividualIncomeTax(12_400_05, taxSingle), 1_240_01},
++		example{"$12,800.04: 1,280 + 0.0040, rounded down", p.IndividualIncomeTax(12_800_04, taxSingle), 1_280_00},
++		example{"$12,800.05: 1,280 + 0.0050, rounded up", p.IndividualIncomeTax(12_800_05, taxSingle), 1_280_01},
+ 	)
+ 	run("ACAPaymentA",
+ 		example{"49 employees: not a large employer", p.ACAPaymentA(49), 0},
+-		example{"50 employees: 20 x 3,340 / 12 = 5,566.6667", p.ACAPaymentA(50), 5_566_67},
+-		example{"51 employees: 21 x 3,340 / 12 = 5,845", p.ACAPaymentA(51), 5_845_00},
+-		example{"100 employees: 70 x 3,340 / 12 = 19,483.3333", p.ACAPaymentA(100), 19_483_33},
++		example{"50 employees: 20 x 3,780 / 12 = 6,300", p.ACAPaymentA(50), 6_300_00},
++		example{"51 employees: 21 x 3,780 / 12 = 6,615", p.ACAPaymentA(51), 6_615_00},
++		example{"100 employees: 70 x 3,780 / 12 = 22,050", p.ACAPaymentA(100), 22_050_00},
+ 		example{"no employees", p.ACAPaymentA(0), 0},
+ 	)
+ 	run("FloridaSalesTax",
+diff -ruN -x .lake -x packet -x vectors.txt -x rules.sexp base/strongtest/outside.go kept-18/strongtest/outside.go
+--- base/strongtest/outside.go	2026-12-22 12:05:22.280194444 -0500
++++ kept-18/strongtest/outside.go	2026-12-22 12:43:30.597643820 -0500
+@@ -124,9 +124,9 @@
+ 			}
+ 		})
+ 	}
+-	run("irs-p15t-wage-bracket", 4000, wageBracket)
+-	run("irs-p15t-percentage", 200, percentageMethod)
+-	run("official-examples", 80, officialExample)
++	// The irs-p15t-wage-bracket and irs-p15t-percentage files are 2026 withholding tables. The 2027 law changed the tables, so their cases are left out
++	// (wageBracket and percentageMethod are kept for a future case file of 2027).
++	run("official-examples", 40, officialExample)
+ 	run("lexifina-us-coverage", 7, lexifina)
+ 	for _, source := range []string{"policyengine-us", "tax-calculator"} {
+ 		t.Run(source, func(t *testing.T) { calculator(&outside{newChecker(t), p}, readCases(t, source)) })
+@@ -164,9 +164,26 @@
+ 	o.match(c, o.withholding(c, wages, c.count("pay_periods_per_year")), 0)
+ }
+ 
++// changed2027 reports whether a case is about a rule that changed for 2027: the withholding tables, the Social Security wage base, the income tax
++// brackets, the self-employment tax and the 4980H(a) amount. Those 2026 cases are left out. A case of supplemental wages is kept: its rules did not change.
++func changed2027(c outsideCase) bool {
++	switch c.Quantity {
++	case "income_tax_withheld", "employee_social_security_tax", "employee_social_security_and_medicare_tax",
++		"employee_plus_employer_social_security_and_medicare_tax", "remaining_social_security_wage_base", "social_security_taxable_part_of_payment",
++		"social_security_wage_base", "net_earnings_from_self_employment", "self_employment_tax", "income_tax_before_credits",
++		"employer_shared_responsibility_payment", "limit_on_4980h_b_payment",
++		"social_security_tax_employee", "social_security_tax_employer", "fica_employee_plus_employer_all_earners":
++		return true
++	}
++	return strings.HasPrefix(c.Quantity, "income_tax_withheld") && c.text("method") != "supplemental_flat_rate"
++}
++
+ // officialExample compares with the examples printed by the IRS, Treasury, the Florida Department of Revenue and the county. Examples that use rates of
+ // another year are used only where a single rate applies, by scaling the printed amount to the rate of 2026; each such line says so.
+ func officialExample(o *outside, c outsideCase) {
++	if changed2027(c) {
++		return
++	}
+ 	p, want := o.p, dollars(c.Expected)
+ 	scaled := func(got, rate, oldRate, roundings int64) { o.matchTo(c, got, times(want, rate, oldRate), roundings) }
+ 	switch c.Quantity {
+@@ -349,6 +366,9 @@
+ 	for _, c := range cases {
+ 		wages, spouse, profit := c.usd("wages_usd"), c.usd("spouse_wages_usd"), c.usd("schedule_c_net_profit_usd")
+ 		before := o.done
++		if changed2027(c) {
++			continue
++		}
+ 		switch c.Quantity {
+ 		case "social_security_tax_employee", "social_security_tax_employer": // the employer's rate and base are the same
+ 			o.match(c, p.SocialSecurityEmployee(wages, 0), 1)
+@@ -377,7 +397,7 @@
+ 		}
+ 		seen[c.Quantity] += o.done - before
+ 	}
+-	for _, q := range []string{"additional_medicare_tax_on_return", "self_employment_tax", "income_tax_before_credits"} {
++	for _, q := range []string{"additional_medicare_tax_on_return"} {
+ 		if seen[q] < 50 {
+ 			o.Errorf("only %d cases of %s", seen[q], q)
+ 		}
+diff -ruN -x .lake -x packet -x vectors.txt -x rules.sexp base/strongtest/properties.go kept-18/strongtest/properties.go
+--- base/strongtest/properties.go	2026-12-22 12:05:22.280225851 -0500
++++ kept-18/strongtest/properties.go	2026-12-22 12:43:58.129047435 -0500
+@@ -179,10 +179,11 @@
+ 	withhold := func(wages int64, f w4) int64 {
+ 		return p.FederalWithholding(wages, f.periods, f.status, f.box, f.dependents, f.other, f.deduct, f.extra)
+ 	}
+-	// The IRS rounded two lines of the single Step 2 table up to a whole dollar but kept the exact base amounts. The printed tax therefore falls by 12
+-	// cents a year at $108,938 (20,512.00 is less than 8,983 + 24% x 48,038) and rises by 18 cents at $328,350 (96,489.63 is more than 29,224 + 35% x
+-	// 192,187). No other line of the six tables has a gap (test below).
+-	const printedGap = 18
++	// The printed base amounts of the single Step 2 table are not the rate applied to the whole-dollar line above. The printed tax therefore falls by 6
++	// cents a year at $34,313 (2,993.50 is less than 2,993.56 = 640 + 12% x 19,613), rises by 16 cents at $140,575 (30,174.50 is more than 30,174.34 =
++	// 21,178.50 + 32% x 28,112) and falls by 17 cents at $338,988 (99,618.88 is less than 99,619.05 = 30,174.50 + 35% x 198,413). No other line of the
++	// six tables has a gap (test below).
++	const printedGap = 17
+ 	t.Run("withholding has no jump at a bracket line, but for the two the IRS printed", func(t *testing.T) {
+ 		c := newChecker(t)
+ 		for status, tables := range withholdingTables {
+@@ -194,7 +195,7 @@
+ 					jump := at(r.from) - (at(r.from-100_00) + table[i].rate*100)
+ 					want := int64(0)
+ 					if status == w4Single && box == 1 {
+-						want = map[int64]int64{108_938_00: -12, 328_350_00: 18}[r.from]
++						want = map[int64]int64{34_313_00: -6, 140_575_00: 16, 338_988_00: -17}[r.from]
+ 					}
+ 					c.eq(jump, want, "jump at %d, status %d, box %d", r.from, status, box)
+ 				}
+@@ -233,8 +234,8 @@
+ 		g.other, g.deduct = g.other+55_00, g.deduct+55_00
+ 		c.eq(withhold(x, g), base, "%d, %+v: income and deductions cancel", x, f)
+ 	})
+-	// Standard deductions of 2026 (Rev. Proc. 2025-32, section 4.14). Line 1g and the untaxed first line of each table add up to them.
+-	deduction := [3]int64{w4Single: 16_100_00, w4Joint: 32_200_00, w4Head: 24_150_00}
++	// Standard deductions of 2027 (Rev. Proc. 2026-35, section 4.15). Line 1g and the untaxed first line of each table add up to them.
++	deduction := [3]int64{w4Single: 16_600_00, w4Joint: 33_200_00, w4Head: 24_925_00}
+ 	run("a year of withholding is the income tax on the wages less the standard deduction", 2*rounds, func(c *checker, r *rand.Rand) {
+ 		status := r.IntN(3)
+ 		edges := make([]int64, 0, 8)
+@@ -252,7 +253,8 @@
+ 		// With the Step 2 box each of two equal jobs withholds half of the tax on both.
+ 		if 2*x <= maxAmount {
+ 			both := p.IndividualIncomeTax(max(0, 2*x-deduction[status]), status)
+-			c.near(2*p.FederalWithholding(x, 1, status, true, 0, 0, 0, 0), both, 2*printedGap+2, "two jobs with %d each, status %d", x, status)
++			// The whole-dollar lines of the Step 2 table can be off by up to $0.50 from the exact line: 2 x $0.50 x 37% = $0.37 for two jobs.
++			c.near(2*p.FederalWithholding(x, 1, status, true, 0, 0, 0, 0), both, 2*printedGap+2+37, "two jobs with %d each, status %d", x, status)
+ 		}
+ 	})
+ 
+@@ -289,11 +291,11 @@
+ 		c.ok(2*100*tax+100 >= 2*22*x && 2*100*tax-100 <= 2*37*x, "payment %d after %d: %d", x, before, tax)
+ 		c.ok(tax <= p.SupplementalWithheld(x, before+1+r.Int64N(100_000_00)), "payment %d: more paid before lowers the tax", x)
+ 	})
+-	run("4980H(a) payments start with 50 employees and grow by $278.33 for each one after 30", rounds, func(c *checker, r *rand.Rand) {
++	run("4980H(a) payments start with 50 employees and grow by $315 for each one after 30", rounds, func(c *checker, r *rand.Rand) {
+ 		n, m := 2+r.Int64N(1_000_000), r.Int64N(1000)
+ 		c.eq(p.ACAPaymentA(r.Int64N(acaLarge)), 0, "fewer than 50 employees")
+-		c.eq(p.ACAPaymentA(30+12*n), n*3_340_00, "twelve times %d employees after 30", n)
+-		c.near(p.ACAPaymentA(50+n+m), p.ACAPaymentA(50+n)+p.ACAPaymentA(50+m)-5_566_67, 2, "%d and %d employees after 50", n, m)
++		c.eq(p.ACAPaymentA(30+12*n), n*3_780_00, "twelve times %d employees after 30", n)
++		c.near(p.ACAPaymentA(50+n+m), p.ACAPaymentA(50+n)+p.ACAPaymentA(50+m)-6_300_00, 2, "%d and %d employees after 50", n, m)
+ 	})
+ 	run("Florida sales tax is 7% up to $5,000 and $50 plus 6% above", rounds, func(c *checker, r *rand.Rand) {
+ 		x := amounts(r, maxAmount/100, surtaxLimit) * 100
+diff -ruN -x .lake -x packet -x vectors.txt -x rules.sexp base/strongtest/rounding.go kept-18/strongtest/rounding.go
+--- base/strongtest/rounding.go	2026-12-22 12:05:22.280216163 -0500
++++ kept-18/strongtest/rounding.go	2026-12-22 12:43:58.126139957 -0500
+@@ -83,7 +83,7 @@
+ 	sweep("SelfEmploymentTax", allKinds, append(from(433_14), 10_000_00, 30_000_00, 50_000_00, 70_000_00, 90_000_00, 110_000_00),
+ 		func(x int64) int64 { return p.SelfEmploymentTax(x, 0) }, func(x int64) *big.Rat { return exactSelfEmployment(x, 0) })
+ 	// A twelfth of whole employees gives thirds of a cent only.
+-	sweep("ACAPaymentA", belowHalf|aboveHalf, from(acaLarge)[:1000], p.ACAPaymentA, exactACA)
++	// Not swept: in 2027 $3,780 / 12 = $315 a month for each employee, a whole number of dollars, so no payment has a fraction of a cent to round.
+ 	for status, table := range incomeSchedules {
+ 		for _, r := range table {
+ 			kinds := allKinds
+diff -ruN -x .lake -x packet -x vectors.txt -x rules.sexp base/strongtest/tables.go kept-18/strongtest/tables.go
+--- base/strongtest/tables.go	2026-12-22 12:05:22.280149756 -0500
++++ kept-18/strongtest/tables.go	2026-12-22 12:40:52.601057897 -0500
+@@ -2,6 +2,7 @@
+ 
+ import (
+ 	"fmt"
++	"regexp"
+ 	"strconv"
+ 	"strings"
+ )
+@@ -13,65 +14,106 @@
+ type row struct{ from, base, rate int64 }
+ 
+ const (
+-	form1040ES = "federal/pubs/f1040es-2026.txt"
+-	pub15T     = "federal/pubs/p15t-2026.txt"
+-	millage26  = "miami-dade/millage/2026-adopted-millage-chart.txt"
++	rateDoc   = "federal/pubs/rp-26-35.raw.txt"
++	pub15T    = "federal/pubs/p15t-2027.txt"
++	millage26 = "miami-dade/millage/2026-adopted-millage-chart.txt"
+ )
+ 
+-// Form 1040-ES (2026), "2026 Tax Rate Schedules": left Schedule X (single), right Schedule Z (head of household).
+-var scheduleXZ = []string{
+-	"$0 $12,400 ----------- + 10% $0 $0 $17,700 ----------- + 10% $0",
+-	"12,400 50,400 $1,240.00 + 12% 12,400 17,700 67,450 $1,770.00 + 12% 17,700",
+-	"50,400 105,700 5,800.00 + 22% 50,400 67,450 105,700 7,740.00 + 22% 67,450",
+-	"105,700 201,775 17,966.00 + 24% 105,700 105,700 201,750 16,155.00 + 24% 105,700",
+-	"201,775 256,225 41,024.00 + 32% 201,775 201,750 256,200 39,207.00 + 32% 201,750",
+-	"256,225 640,600 58,448.00 + 35% 256,225 256,200 640,600 56,631.00 + 35% 256,200",
+-	"640,600 ----------- 192,979.25 + 37% 640,600 640,600 ----------- 191,171.00 + 37% 640,600",
+-}
+-
+-// The same page: left Schedule Y-1 (joint), right Schedule Y-2 (married filing separately).
+-var scheduleY = []string{
+-	"$0 $24,800 ----------- + 10% $0 $0 $12,400 --------- + 10% $0",
+-	"24,800 100,800 $2,480.00 + 12% 24,800 12,400 50,400 $1,240.00 + 12% 12,400",
+-	"100,800 211,400 11,600.00 + 22% 100,800 50,400 105,700 5,800.00 + 22% 50,400",
+-	"211,400 403,550 35,932.00 + 24% 211,400 105,700 201,775 17,966.00 + 24% 105,700",
+-	"403,550 512,450 82,048.00 + 32% 403,550 201,775 256,225 41,024.00 + 32% 201,775",
+-	"512,450 768,700 116,896.00 + 35% 512,450 256,225 384,350 58,448.00 + 35% 256,225",
+-	"768,700 --------- 206,583.50 + 37% 768,700 384,350 ----------- 103,291.75 + 37% 384,350",
++// Rev. Proc. 2026-35, section 3.01, the tax rate tables for 2027 (Tables 1 to 4). The first line of each table is the 10% bracket from zero; each
++// other line gives the base amount, the rate and the amount over which the rate starts.
++var rateTables = [4][]string{
++	taxSingle: {
++		"10% of the taxable income",
++		"$1,280.00 plus 12% of the excess over $12,800",
++		"$5,987.00 plus 22% of the excess over $52,025",
++		"$18,549.00 plus 24% of the excess over $109,125",
++		"$42,357.00 plus 32% of the excess over $208,325",
++		"$60,349.00 plus 35% of the excess over $264,550",
++		"$199,237.75 plus 37% of the excess over $661,375",
++	},
++	taxJoint: {
++		"10% of the taxable income",
++		"$2,560.00 plus 12% of the excess over $25,600",
++		"$11,974.00 plus 22% of the excess over $104,050",
++		"$37,098.00 plus 24% of the excess over $218,250",
++		"$84,714.00 plus 32% of the excess over $416,650",
++		"$120,698.00 plus 35% of the excess over $529,100",
++		"$213,290.50 plus 37% of the excess over $793,650",
++	},
++	taxHead: {
++		"10% of the taxable income",
++		"$1,825.00 plus 12% of the excess over $18,250",
++		"$7,993.00 plus 22% of the excess over $69,650",
++		"$16,672.00 plus 24% of the excess over $109,100",
++		"$40,480.00 plus 32% of the excess over $208,300",
++		"$58,480.00 plus 35% of the excess over $264,550",
++		"$197,360.00 plus 37% of the excess over $661,350",
++	},
++	taxSeparately: {
++		"10% of the taxable income",
++		"$1,280.00 plus 12% of the excess over $12,800",
++		"$5,987.00 plus 22% of the excess over $52,025",
++		"$18,549.00 plus 24% of the excess over $109,125",
++		"$42,357.00 plus 32% of the excess over $208,325",
++		"$60,349.00 plus 35% of the excess over $264,550",
++		"$106,645.25 plus 37% of the excess over $396,825",
++	},
++}
++
++var rateLine = regexp.MustCompile(`^\$([\d,]+\.\d\d) plus (\d+)% of the excess over \$([\d,]+)$`)
++
++// readRates turns the lines of one Rev. Proc. 2026-35 table into rows. The text must be exactly as printed.
++func readRates(lines []string) []row {
++	var out []row
++	for i, line := range lines {
++		if i == 0 {
++			if line != "10% of the taxable income" {
++				panic("the first line of a rate table is not the 10% bracket: " + line)
++			}
++			out = append(out, row{0, 0, 10})
++			continue
++		}
++		m := rateLine.FindStringSubmatch(line)
++		if m == nil {
++			panic("the printed line is not a bracket: " + line)
++		}
++		out = append(out, row{number(m[3], 100), number(m[1], 100), number(m[2], 1)})
++	}
++	return out
+ }
+ 
+-// Pub. 15-T (2026), page 12, annual tables of the percentage method: left standard, right with the Form W-4 Step 2 box checked. Order as printed:
++// Pub. 15-T (2027), page 12, annual tables of the percentage method: left standard, right with the Form W-4 Step 2 box checked. Order as printed:
+ // married filing jointly, single or married filing separately, head of household.
+ var annualTables = [3][]string{
+ 	{
+-		"$0 $19,300 $0.00 0% $0 $0 $16,100 $0.00 0% $0",
+-		"$19,300 $44,100 $0.00 10% $19,300 $16,100 $28,500 $0.00 10% $16,100",
+-		"$44,100 $120,100 $2,480.00 12% $44,100 $28,500 $66,500 $1,240.00 12% $28,500",
+-		"$120,100 $230,700 $11,600.00 22% $120,100 $66,500 $121,800 $5,800.00 22% $66,500",
+-		"$230,700 $422,850 $35,932.00 24% $230,700 $121,800 $217,875 $17,966.00 24% $121,800",
+-		"$422,850 $531,750 $82,048.00 32% $422,850 $217,875 $272,325 $41,024.00 32% $217,875",
+-		"$531,750 $788,000 $116,896.00 35% $531,750 $272,325 $400,450 $58,448.00 35% $272,325",
+-		"$788,000 $206,583.50 37% $788,000 $400,450 $103,291.75 37% $400,450",
++		"$0 $20,300 $0.00 0% $0 $0 $16,600 $0.00 0% $0",
++		"$20,300 $45,900 $0.00 10% $20,300 $16,600 $29,400 $0.00 10% $16,600",
++		"$45,900 $124,350 $2,560.00 12% $45,900 $29,400 $68,625 $1,280.00 12% $29,400",
++		"$124,350 $238,550 $11,974.00 22% $124,350 $68,625 $125,725 $5,987.00 22% $68,625",
++		"$238,550 $436,950 $37,098.00 24% $238,550 $125,725 $224,925 $18,549.00 24% $125,725",
++		"$436,950 $549,400 $84,714.00 32% $436,950 $224,925 $281,150 $42,357.00 32% $224,925",
++		"$549,400 $813,950 $120,698.00 35% $549,400 $281,150 $413,425 $60,349.00 35% $281,150",
++		"$813,950 $213,290.50 37% $813,950 $413,425 $106,645.25 37% $413,425",
+ 	},
+ 	{
+-		"$0 $7,500 $0.00 0% $0 $0 $8,050 $0.00 0% $0",
+-		"$7,500 $19,900 $0.00 10% $7,500 $8,050 $14,250 $0.00 10% $8,050",
+-		"$19,900 $57,900 $1,240.00 12% $19,900 $14,250 $33,250 $620.00 12% $14,250",
+-		"$57,900 $113,200 $5,800.00 22% $57,900 $33,250 $60,900 $2,900.00 22% $33,250",
+-		"$113,200 $209,275 $17,966.00 24% $113,200 $60,900 $108,938 $8,983.00 24% $60,900",
+-		"$209,275 $263,725 $41,024.00 32% $209,275 $108,938 $136,163 $20,512.00 32% $108,938",
+-		"$263,725 $648,100 $58,448.00 35% $263,725 $136,163 $328,350 $29,224.00 35% $136,163",
+-		"$648,100 $192,979.25 37% $648,100 $328,350 $96,489.63 37% $328,350",
++		"$0 $8,000 $0.00 0% $0 $0 $8,300 $0.00 0% $0",
++		"$8,000 $20,800 $0.00 10% $8,000 $8,300 $14,700 $0.00 10% $8,300",
++		"$20,800 $60,025 $1,280.00 12% $20,800 $14,700 $34,313 $640.00 12% $14,700",
++		"$60,025 $117,125 $5,987.00 22% $60,025 $34,313 $62,863 $2,993.50 22% $34,313",
++		"$117,125 $216,325 $18,549.00 24% $117,125 $62,863 $112,463 $9,274.50 24% $62,863",
++		"$216,325 $272,550 $42,357.00 32% $216,325 $112,463 $140,575 $21,178.50 32% $112,463",
++		"$272,550 $669,375 $60,349.00 35% $272,550 $140,575 $338,988 $30,174.50 35% $140,575",
++		"$669,375 $199,237.75 37% $669,375 $338,988 $99,618.88 37% $338,988",
+ 	},
+ 	{
+-		"$0 $15,550 $0.00 0% $0 $0 $12,075 $0.00 0% $0",
+-		"$15,550 $33,250 $0.00 10% $15,550 $12,075 $20,925 $0.00 10% $12,075",
+-		"$33,250 $83,000 $1,770.00 12% $33,250 $20,925 $45,800 $885.00 12% $20,925",
+-		"$83,000 $121,250 $7,740.00 22% $83,000 $45,800 $64,925 $3,870.00 22% $45,800",
+-		"$121,250 $217,300 $16,155.00 24% $121,250 $64,925 $112,950 $8,077.50 24% $64,925",
+-		"$217,300 $271,750 $39,207.00 32% $217,300 $112,950 $140,175 $19,603.50 32% $112,950",
+-		"$271,750 $656,150 $56,631.00 35% $271,750 $140,175 $332,375 $28,315.50 35% $140,175",
+-		"$656,150 $191,171.00 37% $656,150 $332,375 $95,585.50 37% $332,375",
++		"$0 $16,325 $0.00 0% $0 $0 $12,463 $0.00 0% $0",
++		"$16,325 $34,575 $0.00 10% $16,325 $12,463 $21,588 $0.00 10% $12,463",
++		"$34,575 $85,975 $1,825.00 12% $34,575 $21,588 $47,288 $912.50 12% $21,588",
++		"$85,975 $125,425 $7,993.00 22% $85,975 $47,288 $67,013 $3,996.50 22% $47,288",
++		"$125,425 $224,625 $16,672.00 24% $125,425 $67,013 $116,613 $8,336.00 24% $67,013",
++		"$224,625 $280,875 $40,480.00 32% $224,625 $116,613 $144,738 $20,240.00 32% $116,613",
++		"$280,875 $677,675 $58,480.00 35% $280,875 $144,738 $343,138 $29,240.00 35% $144,738",
++		"$677,675 $197,360.00 37% $677,675 $343,138 $98,680.00 37% $343,138",
+ 	},
+ }
+ 
+@@ -139,8 +181,9 @@
+ )
+ 
+ func readSchedules() (s [4][]row) {
+-	s[taxSingle], s[taxHead] = readTable(scheduleXZ)
+-	s[taxJoint], s[taxSeparately] = readTable(scheduleY)
++	for status, lines := range rateTables {
++		s[status] = readRates(lines)
++	}
+ 	return s
+ }
+ 
+diff -ruN -x .lake -x packet -x vectors.txt -x rules.sexp base/taxes/taxes_test.go kept-18/taxes/taxes_test.go
+--- base/taxes/taxes_test.go	2026-12-22 12:05:22.286208834 -0500
++++ kept-18/taxes/taxes_test.go	2026-12-22 12:43:58.150002961 -0500
+@@ -14,23 +14,23 @@
+ 		got, want int64
+ 	}{
+ 		// $2,000 every two weeks is $52,000 a year. Plus $1,000 (4a), less $3,000 (4b) and $8,600 (line 1g): $41,400.
+-		// $1,240 + 12% of $21,500 = $3,820, less $1,000 (Step 3) = $2,820; over 26 periods $108.46, plus $10 (4c).
+-		{"FederalWithholding", FederalWithholding(200000, 26, 0, 0, 100000, 100000, 300000, 1000), 11846},
+-		// The same with the Step 2 box, head of household: $50,000. $3,870 + 22% of $4,200 = $4,794, less $1,000 = $3,794; over 26 periods $145.92, plus $10.
+-		{"FederalWithholding, Step 2", FederalWithholding(200000, 26, 2, 1, 100000, 100000, 300000, 1000), 15592},
+-		{"SocialSecurityEmployee", SocialSecurityEmployee(1000000, 18000000), 27900}, // $4,500 below the wage base
++		// $1,280 + 12% of $20,600 = $3,752, less $1,000 (Step 3) = $2,752; over 26 periods $105.85, plus $10 (4c).
++		{"FederalWithholding", FederalWithholding(200000, 26, 0, 0, 100000, 100000, 300000, 1000), 11585},
++		// The same with the Step 2 box, head of household: $50,000. $3,996.50 + 22% of $2,712 = $4,593.14, less $1,000 = $3,593.14; over 26 periods $138.20, plus $10.
++		{"FederalWithholding, Step 2", FederalWithholding(200000, 26, 2, 1, 100000, 100000, 300000, 1000), 14820},
++		{"SocialSecurityEmployee", SocialSecurityEmployee(1000000, 18780000), 27900}, // $4,500 below the wage base of $192,300
+ 		{"MedicareEmployee", MedicareEmployee(1000000), 14500},
+ 		{"AdditionalMedicareWithheld", AdditionalMedicareWithheld(1000000, 19500000), 4500}, // $5,000 above $200,000
+ 		{"SupplementalWithheld", SupplementalWithheld(1000000, 99500000), 295000},           // $5,000 at each rate
+ 		{"FUTAEmployer", FUTAEmployer(1000000, 200000), 3000},                               // $5,000 below $7,000
+ 		{"SelfEmploymentTax", SelfEmploymentTax(43314, 0), 6120},                            // the first profit that is taxed
+-		{"SelfEmploymentTax, wages", SelfEmploymentTax(1000000, 18450000), 26782},           // Medicare part only: 2.9% of $9,235
++		{"SelfEmploymentTax, wages", SelfEmploymentTax(1000000, 19230000), 26782},           // wages at the base: Medicare part only, 2.9% of $9,235
+ 		{"CorporateIncomeTax", CorporateIncomeTax(10000000), 2100000},
+-		{"IndividualIncomeTax", IndividualIncomeTax(5040000, 0), 580000}, // end of a single bracket
+-		{"IndividualIncomeTax, joint", IndividualIncomeTax(10080000, 1), 1160000},
+-		{"IndividualIncomeTax, head", IndividualIncomeTax(6745000, 2), 774000},
+-		{"IndividualIncomeTax, separate", IndividualIncomeTax(38435000, 3), 10329175},
+-		{"ACAPaymentA", ACAPaymentA(50), 556667},                                          // 20 employees at $3,340 a year
++		{"IndividualIncomeTax", IndividualIncomeTax(5202500, 0), 598700},          // $52,025, where the 22% bracket starts
++		{"IndividualIncomeTax, joint", IndividualIncomeTax(10080000, 1), 1158400}, // $2,560 + 12% of $75,200
++		{"IndividualIncomeTax, head", IndividualIncomeTax(6745000, 2), 772900},
++		{"IndividualIncomeTax, separate", IndividualIncomeTax(38435000, 3), 10227900},
++		{"ACAPaymentA", ACAPaymentA(50), 630000},                                          // 20 employees at $3,780 a year
+ 		{"FloridaSalesTax", FloridaSalesTax(1200000), 77000},                              // 6% of $12,000 and 1% of $5,000
+ 		{"FloridaCorporateTax", FloridaCorporateTax(20000000, 500000), 275000},            // 5.5% of $100,000 less $50,000
+ 		{"FloridaApportionment", FloridaApportionment(10, 100, 20, 100, 40, 100), 200000}, // 5% + 5% + 10%

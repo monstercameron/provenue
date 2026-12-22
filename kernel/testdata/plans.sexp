@@ -271,3 +271,106 @@ step|countyCollected||(+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ goodsCountyTax room
 step|allBusiness||(+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ yearEmployerSocialSecurity yearEmployerMedicare) yearFuta) yearReemployment) coveragePayment) landSchools) landCounty) landCity) landRegional) equipmentSchools) equipmentCounty) equipmentCity) equipmentRegional) floridaCorporate) federalCorporate)|||Business|Shown=hidden|Period=year
 step|allOwner||(+ (+ ownSelfEmployment ownAdditionalMedicare) ownIncomeTax)|||Owner|Shown=hidden|Period=year
 step|allCollected||(+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ yearIncomeTax yearSocialSecurity) yearMedicare) yearAdditionalMedicare) goodsStateTax) goodsCountyTax) roomsStateTax) roomsCountyTax) roomTourist) roomSports) roomConvention) roomMiamiBeach) roomBalHarbour) roomSurfside) foodStateTax) foodCountyTax) foodHotel) foodHomeless) foodMiamiBeach) foodBalHarbour) foodSurfside)|||Collected|Shown=hidden|Period=year|Estimate=true
+plan|FreelancerReturn|
+input|grossReceipts|0|10000000000
+input|expenses|0|10000000000
+input|estimatedPayments|0|10000000000
+input|otherPeriod|0|2
+input|notUsResident|0|2
+input|married|0|2
+input|spouseItemizes|0|2
+input|otherStatus|0|2
+input|dependent|0|2
+input|ownDependents|0|2
+input|senior|0|2
+input|blind|0|2
+input|notSoleOwner|0|2
+input|otherBusiness|0|2
+input|notActive|0|2
+input|specialWork|0|2
+input|formerEmployer|0|2
+input|cooperative|0|2
+input|lossesCarried|0|2
+input|foreign|0|2
+input|wages|0|2
+input|investments|0|2
+input|otherIncome|0|2
+input|itemizes|0|2
+input|charity|0|2
+input|healthInsurance|0|2
+input|marketplace|0|2
+input|retirement|0|2
+input|otherAdjustments|0|2
+input|tips|0|2
+input|overtime|0|2
+input|carLoan|0|2
+input|credits|0|2
+input|otherTaxes|0|2
+input|minimumTaxItems|0|2
+input|withheld|0|2
+step|askOtherPeriod||otherPeriod|0:0|||Shown=hidden|Period=year
+step|askNotUsResident||notUsResident|0:0|||Shown=hidden|Period=year
+step|askMarried||married|0:0|||Shown=hidden|Period=year
+step|askSpouseItemizes||spouseItemizes|0:0|||Shown=hidden|Period=year
+step|askOtherStatus||otherStatus|0:0|||Shown=hidden|Period=year
+step|askDependent||dependent|0:0|||Shown=hidden|Period=year
+step|askOwnDependents||ownDependents|0:0|||Shown=hidden|Period=year
+step|askSenior||senior|0:0|||Shown=hidden|Period=year
+step|askBlind||blind|0:0|||Shown=hidden|Period=year
+step|askNotSoleOwner||notSoleOwner|0:0|||Shown=hidden|Period=year
+step|askOtherBusiness||otherBusiness|0:0|||Shown=hidden|Period=year
+step|askNotActive||notActive|0:0|||Shown=hidden|Period=year
+step|askSpecialWork||specialWork|0:0|||Shown=hidden|Period=year
+step|askFormerEmployer||formerEmployer|0:0|||Shown=hidden|Period=year
+step|askCooperative||cooperative|0:0|||Shown=hidden|Period=year
+step|askLossesCarried||lossesCarried|0:0|||Shown=hidden|Period=year
+step|askForeign||foreign|0:0|||Shown=hidden|Period=year
+step|askWages||wages|0:0|||Shown=hidden|Period=year
+step|askInvestments||investments|0:0|||Shown=hidden|Period=year
+step|askOtherIncome||otherIncome|0:0|||Shown=hidden|Period=year
+step|askItemizes||itemizes|0:0|||Shown=hidden|Period=year
+step|askCharity||charity|0:0|||Shown=hidden|Period=year
+step|askHealthInsurance||healthInsurance|0:0|||Shown=hidden|Period=year
+step|askMarketplace||marketplace|0:0|||Shown=hidden|Period=year
+step|askRetirement||retirement|0:0|||Shown=hidden|Period=year
+step|askOtherAdjustments||otherAdjustments|0:0|||Shown=hidden|Period=year
+step|askTips||tips|0:0|||Shown=hidden|Period=year
+step|askOvertime||overtime|0:0|||Shown=hidden|Period=year
+step|askCarLoan||carLoan|0:0|||Shown=hidden|Period=year
+step|askCredits||credits|0:0|||Shown=hidden|Period=year
+step|askOtherTaxes||otherTaxes|0:0|||Shown=hidden|Period=year
+step|askMinimumTaxItems||minimumTaxItems|0:0|||Shown=hidden|Period=year
+step|askWithheld||withheld|0:0|||Shown=hidden|Period=year
+step|receiptsLine||(call WholeDollars grossReceipts)||||Shown=income|Label=Gross receipts|Form=Schedule C, line 1|Note=Your total, rounded to whole dollars.|Period=year|Rule=WholeDollars|Settles=year|PeriodLaw=IRC 441(a)
+step|expensesLine||(call WholeDollars expenses)||||Shown=income|Label=Expenses|Form=Schedule C, lines 28 and 30, and cost of goods|Note=Your total, rounded to whole dollars.|Period=year|Rule=WholeDollars|Settles=year|PeriodLaw=IRC 441(a)
+step|netProfit||(- receiptsLine expensesLine)|100:10000000000|||Shown=result|Label=Net profit|Form=Schedule C, line 31|Note=Gross receipts less expenses.|Period=year
+step|netEarnings||(call ScheduleSeNetEarnings netProfit)||||Shown=income|Label=Net earnings from self-employment|Form=Schedule SE, line 6|Note=92.35% of the net profit.|Period=year|Rule=ScheduleSeNetEarnings|Settles=year|PeriodLaw=IRC 1401(a)
+step|socialSecurityPart||(call ScheduleSeSocialSecurity netEarnings 0)||||Shown=income|Label=Social Security part|Form=Schedule SE, line 10|Note=12.4% of net earnings, up to $184,500 of them.|Period=year|Rule=ScheduleSeSocialSecurity|Settles=year|PeriodLaw=IRC 1401(a)
+step|medicarePart||(call ScheduleSeMedicare netEarnings)||||Shown=income|Label=Medicare part|Form=Schedule SE, line 11|Note=2.9% of net earnings.|Period=year|Rule=ScheduleSeMedicare|Settles=year|PeriodLaw=IRC 1401(a)
+step|selfEmployment||(+ socialSecurityPart medicarePart)||||Shown=result|Label=Self-employment tax|Form=Schedule SE, line 12|Note=The two parts added.|Period=year
+step|halfSelfEmployment||(call ScheduleSeDeduction selfEmployment)||||Shown=income|Label=Deductible half of self-employment tax|Form=Schedule SE, line 13; Schedule 1, line 15|Note=Half of the self-employment tax.|Period=year|Rule=ScheduleSeDeduction|Settles=year|PeriodLaw=IRC 441(a)
+step|adjustedIncome||(- netProfit halfSelfEmployment)|0:10000000000|||Shown=result|Label=Adjusted gross income|Form=Form 1040, line 11a|Note=Net profit less the deductible half of self-employment tax.|Period=year
+step|creditPossible||(call EarnedIncomeCreditPossible adjustedIncome)|0:0|||Shown=hidden|Period=year|Rule=EarnedIncomeCreditPossible|Settles=year|PeriodLaw=IRC 441(a)
+step|standardAmount||(call StandardDeduction 0)||||Shown=income|Label=Standard deduction|Form=Form 1040, line 12e|Note=The amount for a single person under 65.|Period=year|Rule=StandardDeduction|Settles=year|PeriodLaw=IRC 441(a)
+step|taxableBefore||(max 0 (- adjustedIncome standardAmount))||||Shown=income|Label=Taxable income before the business income deduction|Form=Form 8995, line 11|Note=Adjusted gross income less the standard deduction, not below zero.|Period=year
+step|simpleForm||(call Form8995Allowed taxableBefore 0)|1:1|||Shown=hidden|Period=year|Rule=Form8995Allowed|Settles=year|PeriodLaw=IRC 441(a)
+step|businessIncome||(max 0 (- netProfit halfSelfEmployment))||||Shown=income|Label=Qualified business income|Form=Form 8995, lines 2 and 4|Note=Net profit less the deductible half of self-employment tax.|Period=year
+step|fifthOfBusiness||(call Form8995TwentyPercent businessIncome)||||Shown=income|Label=20% of business income|Form=Form 8995, line 5|Note=A fifth of qualified business income.|Period=year|Rule=Form8995TwentyPercent|Settles=year|PeriodLaw=IRC 441(a)
+step|fifthOfTaxable||(call Form8995TwentyPercent taxableBefore)||||Shown=income|Label=20% of taxable income|Form=Form 8995, line 14|Note=A fifth of taxable income before the deduction. The deduction cannot be more, except for the minimum.|Period=year|Rule=Form8995TwentyPercent|Settles=year|PeriodLaw=IRC 441(a)
+step|smallestDeduction||(call Form8995Minimum businessIncome)||||Shown=income|Label=Minimum deduction|Form=Form 8995, line 16|Note=$400 for an active business with at least $1,000 of business income.|Period=year|Rule=Form8995Minimum|Settles=year|PeriodLaw=IRC 441(a)
+step|businessDeduction||(max (min fifthOfBusiness fifthOfTaxable) smallestDeduction)||||Shown=result|Label=Business income deduction|Form=Form 8995, line 17; Form 1040, line 13b|Note=The smaller of the two fifths, but at least the minimum.|Period=year
+step|taxableAmount||(max 0 (- adjustedIncome (+ standardAmount businessDeduction)))||||Shown=result|Label=Taxable income|Form=Form 1040, line 15|Note=Adjusted gross income less the standard deduction and the business income deduction, not below zero.|Period=year
+step|taxLine||(call Form1040Tax taxableAmount 0)||||Shown=income|Label=Income tax|Form=Form 1040, line 16|Note=From the 2026 Tax Table below $100,000, from the Tax Computation Worksheet above.|Period=year|Rule=Form1040Tax|Settles=year|PeriodLaw=IRC 441(a)
+step|minimumTax||(call IndividualAlternativeMinimumTax (+ taxableAmount standardAmount) taxLine 0 0)|0:0|||Shown=hidden|Period=year|Rule=IndividualAlternativeMinimumTax|Settles=year|PeriodLaw=IRC 441(a)
+step|additionalMedicare||(call Form8959SelfEmployment netEarnings)||||Shown=income|Label=Additional Medicare Tax|Form=Form 8959, line 18; Schedule 2, line 11|Note=0.9% of net earnings above $200,000.|Period=year|Rule=Form8959SelfEmployment|Settles=year|PeriodLaw=IRC 441(a)
+step|otherTaxesLine||(+ selfEmployment additionalMedicare)||||Shown=income|Label=Self-employment and additional Medicare tax|Form=Schedule 2, line 21; Form 1040, line 23|Note=The two taxes added.|Period=year
+step|totalTax||(+ taxLine otherTaxesLine)|||TotalTax|Shown=result|Label=Total tax|Form=Form 1040, line 24a|Note=Income tax and the other taxes added.|Period=year
+step|paymentsLine||(call WholeDollars estimatedPayments)||||Shown=income|Label=Estimated tax payments|Form=Form 1040, line 26|Note=Your total, rounded to whole dollars.|Period=year|Rule=WholeDollars|Settles=year|PeriodLaw=IRC 441(a)
+step|overpaid||(max 0 (- paymentsLine totalTax))|||Overpaid|Shown=result|Label=Overpaid|Form=Form 1040, line 34|Note=Payments less total tax, if that is more than zero.|Period=year
+step|balanceDue||(max 0 (- totalTax paymentsLine))|||BalanceDue|Shown=result|Label=Amount you owe|Form=Form 1040, line 37|Note=Total tax less payments, if that is more than zero.|Period=year
+step|expensesDeductible||0||||Shown=assumption|Label=The receipts are all of the business's income for 2026, less refunds to customers. The expenses are deductible in 2026 and within the limits for meals, vehicles, a home office and equipment.|Period=year
+step|ownBusiness||0||||Shown=assumption|Label=Your customers treat you as an independent business, and rightly so: you are not their employee.|Period=year
+step|ownPayments||0||||Shown=assumption|Label=The payments are your own estimated tax for 2026, with any overpayment from 2025 that was applied to it.|Period=year
+step|noPenalty||0||||Shown=assumption|Label=The penalty for paying too little estimated tax during the year (Form 1040, line 38) is not worked out.|Period=year
+step|federalOnly||0||||Shown=assumption|Label=State and local taxes are not included.|Period=year
+step|roundedLines||0||||Shown=assumption|Label=Every line is rounded to whole dollars, as the instructions for Form 1040 allow. A return with cents can differ by a few dollars.|Period=year

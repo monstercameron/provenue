@@ -1,0 +1,809 @@
+diff -ruN -x .lake -x packet -x vectors.txt -x rules.sexp base/impl/federal.go kept-15/impl/federal.go
+--- base/impl/federal.go	2026-12-22 12:05:44.719669798 -0500
++++ kept-15/impl/federal.go	2026-12-22 12:36:25.579651650 -0500
+@@ -14,6 +14,18 @@
+ 	withholdingLine1gOther     = 8_600_00
+ )
+ 
++// Amendments for calendar year 2026 (packet/ACT.txt). They replace the rules above only where the act says so.
++const (
++	futaNetUnit           = 5          // section 1(c): the net tax is rounded to a multiple of five cents
++	acaMonthlyPerEmployee = 334_000    // section 2(b): 3,340 dollars a year, in cents, before the twelfth
++	acaMonthlyLimit       = 4_876_235  // section 2(c): 48,762.35 dollars, in cents
++	acaExcludedEmployees  = 30         // section 2(b)
++	seDeductionFull       = 31_845     // section 3(b): 318.45 dollars, in cents
++	seDeductionStart      = 8_425_040  // section 3(b): 84,250.40 dollars, in cents
++	corpFirstBandTop      = 7_341_525  // section 4(a)(1): 73,415.25 dollars, in cents
++	corpSecondBandTop     = 21_986_075 // section 4(a)(2): 219,860.75 dollars, in cents
++)
++
+ // Annual percentage method tables, IRS Pub. 15-T (2026) page 12. Index: 0 single or married separately, 1 joint, 2 head of household.
+ var withholdingStandard = [3][]bracket{
+ 	{{0, 0, 0}, {7_500_00, 0, 10}, {19_900_00, 1_240_00, 12}, {57_900_00, 5_800_00, 22}, {113_200_00, 17_966_00, 24},
+@@ -68,9 +80,16 @@
+ 	return max(0, scheduleTax(table, adjusted)-dependents*100)
+ }
+ 
+-// SocialSecurityEmployee is the 6.2% employee tax on one paycheck, up to the yearly wage base (26 U.S.C. 3101(a)).
++// SocialSecurityEmployee is the 6.2% employee tax on one paycheck, up to the yearly wage base (26 U.S.C. 3101(a)). Under
++// ACT.txt section 5 the tax on the paycheck is the rounded tax on the year to date through the paycheck, less the rounded tax
++// on the year to date before it. Each cumulative tax is rounded separately, so a paycheck can differ by a cent from 6.2% of its own wages.
+ func SocialSecurityEmployee(wages, ytdWages int64) int64 {
+-	return divHalfUp(underCap(wages, ytdWages, socialSecurityWageBase)*62, 1000)
++	return socialSecurityCumulative(ytdWages+wages) - socialSecurityCumulative(ytdWages)
++}
++
++// socialSecurityCumulative is 6.2% of the wages of the year up to total, capped at the wage base, rounded to the cent.
++func socialSecurityCumulative(total int64) int64 {
++	return divHalfUp(min(total, socialSecurityWageBase)*62, 1000)
+ }
+ 
+ // MedicareEmployee is the 1.45% employee tax on one paycheck (26 U.S.C. 3101(b)(1)).
+@@ -90,26 +109,45 @@
+ 	return divHalfUp(over*37+(payment-over)*22, 100)
+ }
+ 
+-// FUTAEmployer is 0.6% (6.0% less the full 5.4% credit) of the first $7,000 paid to the employee in the year.
++// FUTAEmployer is ACT.txt section 1: for each payment, 0.6% of the part of the payment that keeps the year within the $7,000 base,
++// rounded to the nearest multiple of five cents (a tie goes to the lower multiple). The payments are added; nothing is rounded again.
+ func FUTAEmployer(wages, ytdWages int64) int64 {
+-	return divHalfUp(underCap(wages, ytdWages, futaWageBase)*6, 1000)
++	taxable := underCap(wages, ytdWages, futaWageBase)
++	// 0.6% of taxable is 6*taxable/1000 cents, which is 6*taxable/(1000*5) units of five cents. Exact, then the units are rounded.
++	const den = 1000 * futaNetUnit
++	units, rest := 6*taxable/den, 6*taxable%den
++	if 2*rest > den {
++		units++
++	}
++	return units * futaNetUnit
+ }
+ 
+-// SelfEmploymentTax is 12.4% (up to the wage base left after wages) plus 2.9% of 92.35% of net profit. Nothing is due when the
+-// exact net earnings are less than $400. The two parts are added before the single rounding.
++// SelfEmploymentTax is ACT.txt section 3 for the 12.4% and 2.9% parts. Net earnings are 92.35% of net profit; nothing is due when
++// they are less than $400. The transitional deduction depends on net profit, is taken from the earnings, and the 12.4% part is
++// limited by the unused wage base. The two parts are added before the single rounding.
+ func SelfEmploymentTax(netProfit, socialSecurityWages int64) int64 {
+-	const unit = 10_000 // net earnings are held in ten-thousandths of a cent, which makes the 92.35% exact
+-	net := netProfit * 9235
+-	if net < selfEmploymentMinimum*unit {
++	const unit = 10_000 // amounts are held in ten-thousandths of a cent, which makes 92.35% and the 12.5% reduction exact
++	earnings := netProfit * 9235
++	if earnings < selfEmploymentMinimum*unit {
+ 		return 0
+ 	}
++	deduction := max(0, seDeductionFull*unit-max(0, netProfit-seDeductionStart)*unit/8)
++	net := earnings - deduction
+ 	room := max(0, socialSecurityWageBase-socialSecurityWages) * unit
+ 	return divHalfUp(min(net, room)*124+net*29, 1000*unit)
+ }
+ 
+-// CorporateIncomeTax is 21% of taxable income (26 U.S.C. 11(b)); a loss gives no tax.
++// CorporateIncomeTax is ACT.txt section 4: nothing for a loss; otherwise 21% of the first $73,415.25, 16.375% of the next band up
++// to $219,860.75, and 21% above that. The three parts are added exactly and rounded once.
+ func CorporateIncomeTax(taxableIncome int64) int64 {
+-	return divHalfUp(max(0, taxableIncome)*21, 100)
++	if taxableIncome <= 0 {
++		return 0
++	}
++	low := min(taxableIncome, corpFirstBandTop)
++	middle := max(0, min(taxableIncome, corpSecondBandTop)-corpFirstBandTop)
++	high := max(0, taxableIncome-corpSecondBandTop)
++	// 21% is 21000/100000 and 16.375% is 16375/100000.
++	return divHalfUp((low+high)*21000+middle*16375, 100_000)
+ }
+ 
+ // IndividualIncomeTax applies the 2026 rate schedules to ordinary taxable income. status: 0 single, 1 joint, 2 head of
+@@ -118,11 +156,16 @@
+ 	return divHalfUp(scheduleTax(incomeTaxSchedules[status], max(0, taxableIncome)), 100)
+ }
+ 
+-// ACAPaymentA is one month of the employer payment under 26 U.S.C. 4980H(a): one twelfth of $3,340 for each full-time
+-// employee after the first 30. An employer with fewer than 50 is not an applicable large employer, 4980H(c)(2), and owes nothing.
++// ACAPaymentA is ACT.txt section 2 for one month: one twelfth of $3,340 for each full-time employee after the first 30, with the
++// employer treated as large whatever its size. The total for the month is at most $48,762.35, then rounded to the cent.
+ func ACAPaymentA(fullTimeEmployees int64) int64 {
+-	if fullTimeEmployees < 50 {
++	if fullTimeEmployees <= acaExcludedEmployees {
+ 		return 0
+ 	}
+-	return divHalfUp(max(0, fullTimeEmployees-30)*3_340_00, 12)
++	// The exact total in cents is (employees - 30) * 334000 / 12.
++	numerator := (fullTimeEmployees - acaExcludedEmployees) * acaMonthlyPerEmployee
++	if numerator > 12*acaMonthlyLimit {
++		return acaMonthlyLimit
++	}
++	return divHalfUp(numerator, 12)
+ }
+diff -ruN -x .lake -x packet -x vectors.txt -x rules.sexp base/impl/florida.go kept-15/impl/florida.go
+--- base/impl/florida.go	2026-12-22 12:05:22.297406042 -0500
++++ kept-15/impl/florida.go	2026-12-22 12:36:25.579709516 -0500
+@@ -3,11 +3,12 @@
+ import "math/big"
+ 
+ const (
+-	surtaxItemLimit        = 5_000_00  // s. 212.054(2)(b)1., F.S.
+-	floridaCorpExemption   = 50_000_00 // s. 220.14(1), F.S.
+-	reemploymentWageBase   = 7_000_00  // Form RT-89
+-	noteStampMaximum       = 2_450_00  // s. 201.08(1)(a), F.S.
+-	stampUnit              = 100_00    // stamp taxes are per $100 or part of it
++	surtaxItemLimit        = 5_000_00   // s. 212.054(2)(b)1., F.S.
++	floridaCorpExemption   = 50_000_00  // s. 220.14(1), F.S.
++	floridaCorpBandTop     = 16_237_525 // ACT.txt section 6(b): 162,375.25 dollars, in cents
++	reemploymentWageBase   = 7_000_00   // Form RT-89
++	noteStampMaximum       = 2_450_00   // s. 201.08(1)(a), F.S.
++	stampUnit              = 100_00     // stamp taxes are per $100 or part of it
+ 	million                = 1_000_000
+ 	placeElsewhere         = 0
+ 	placeMiamiBeach        = 1
+@@ -23,18 +24,27 @@
+ 	return divHalfUp(taxable*6+min(taxable, surtaxItemLimit), 100)
+ }
+ 
+-// FloridaCorporateTax is 5.5% of apportioned income above the $50,000 exemption. The fraction is in millionths. The product can
+-// pass 64 bits, so it is computed with big integers; it is rounded once, at the end.
++// FloridaCorporateTax is ACT.txt section 6. The apportioned share is exact (the fraction is in millionths and is not rounded),
++// the $50,000 exemption is taken from it once, and the remainder is taxed at 5.5% up to $162,375.25 and at 6.375% above that.
++// The product can pass 64 bits, so it is computed with big integers; it is rounded once, at the end.
+ func FloridaCorporateTax(adjustedFederalIncome, fractionMillionths int64) int64 {
+ 	net := new(big.Int).Mul(big.NewInt(adjustedFederalIncome), big.NewInt(fractionMillionths)) // millionths of a cent
+ 	net.Sub(net, big.NewInt(floridaCorpExemption*million))
+ 	if net.Sign() <= 0 {
+ 		return 0
+ 	}
+-	const den = 1000 * million
+-	net.Mul(net, big.NewInt(55))
+-	net.Add(net, big.NewInt(den/2))
+-	return net.Quo(net, big.NewInt(den)).Int64()
++	band := big.NewInt(floridaCorpBandTop * million)
++	low := new(big.Int).Set(net)
++	if low.Cmp(band) > 0 {
++		low.Set(band)
++	}
++	high := new(big.Int).Sub(net, low) // the part above the band, zero when the remainder is inside it
++	// 5.5% is 5500/100000 and 6.375% is 6375/100000. The parts are in millionths of a cent, so the divisor 1e5 * 1e6 gives cents.
++	total := new(big.Int).Mul(low, big.NewInt(5500))
++	total.Add(total, new(big.Int).Mul(high, big.NewInt(6375)))
++	const den = 100_000 * million
++	total.Add(total, big.NewInt(den/2))
++	return total.Quo(total, big.NewInt(den)).Int64()
+ }
+ 
+ // FloridaApportionment follows Form F-1120, Schedule III-A: each factor is rounded to six decimals, multiplied by its weight,
+diff -ruN -x .lake -x packet -x vectors.txt -x rules.sexp base/NOTES.md kept-15/NOTES.md
+--- base/NOTES.md	2026-12-22 12:06:01.426290086 -0500
++++ kept-15/NOTES.md	2026-12-22 12:36:21.765379598 -0500
+@@ -9,7 +9,16 @@
+ 4. **Withholding inputs.** `dependents`, `otherIncome` and `deductions` are read as yearly amounts and `extra` as an amount per pay period, as on Form W-4.
+ 5. **Individual income tax below $100,000.** The law requires the printed Tax Table, which works in $50 bands and whole dollars. The 2026 table is not in the packet and
+    the specification asks for cents, so the function gives the rate schedule amount.
+-6. **ACA.** As `SPEC.md` says, the employer is a large employer exactly with 50 or more full-time employees.
++6. **ACA.** For 2026, `packet/ACT.txt` section 2 makes the employer a large employer whatever its size, so 31 to 49 full-time employees also pay
++   (after the 30 that are not counted) and the month's total is capped at $48,762.35. `packet/SPEC.md` still describes the 50-employee rule of the
++   unamended law; the code follows the act.
++13. **FUTA rounding (ACT.txt section 1).** Each payment is rounded on its own to the nearest five cents, a tie going down, and the rounded payments are added.
++    Splitting a year's wages into payments can therefore change the tax by a few cents.
++14. **Social Security (ACT.txt section 5).** The tax on a paycheck is the difference of two rounded cumulative taxes, so it can differ by a cent from 6.2% of the paycheck.
++15. **Self-employment (ACT.txt section 3).** The $400 test uses net earnings after the 7.65% reduction and before the transitional deduction. The deduction depends on
++    annual net profit, not on earnings.
++16. **Florida corporate tax (ACT.txt section 6).** The remainder is taxed in exact amounts and rounded once. The $162,375.25 band is applied to the remainder, not to income.
++
+ 7. **Sales tax.** State tax and surtax are added and rounded once, as GT-300015 and Form DR-15N add the rates. The statute does not say this about an item above $5,000.
+    "Carried to the third decimal place" is read as cutting there, which equals half-up rounding of the exact amount; rounding twice would differ, for example at $0.21.
+    The function covers one item, so the surtax base is the smaller of the price and $5,000.
+diff -ruN -x .lake -x packet -x vectors.txt -x rules.sexp base/REPORT.md kept-15/REPORT.md
+--- base/REPORT.md	1969-12-31 19:00:00.000000000 -0500
++++ kept-15/REPORT.md	2026-12-22 12:36:46.713597767 -0500
+@@ -0,0 +1,43 @@
++# Report: the 2026 Revenue Amendments Act in package taxes
++
++## What changed in the code
++
++Six of the 18 functions change. The other twelve are as they were for 2026 (checked by the existing tests, which still pass for them).
++
++| Function | Act section | Change |
++|---|---|---|
++| `FUTAEmployer` | 1 | Each payment is taxed on its own: 0.6% of the part under the $7,000 base, rounded to the nearest 5 cents, ties down. Payments are added. |
++| `ACAPaymentA` | 2 | Employers are large whatever their size, so 31 to 49 full-time employees pay too. One twelfth of $3,340 for each employee after 30, total capped at $48,762.35 for the month. |
++| `SelfEmploymentTax` | 3 | Net earnings are 92.35% of profit. The $400 test is on those earnings. A transitional deduction (318.45, less 12.5% of profit above 84,250.40, zero from 86,798) comes off the earnings before the 12.4% and 2.9% parts, and the 12.4% part is limited by the unused base. One rounding. |
++| `SocialSecurityEmployee` | 5 | The tax on a paycheck is the rounded 6.2% of the cumulative wages to the end of the paycheck (capped at the base), less the same for the wages before it. |
++| `CorporateIncomeTax` | 4 | 21% of the first 73,415.25, 16.375% of the next band to 219,860.75, 21% above. Nothing for a loss. One rounding. |
++| `FloridaCorporateTax` | 6 | The apportioned share is exact, less the $50,000 exemption; 5.5% of the remainder up to 162,375.25 and 6.375% above. One rounding. Still uses big integers. |
++
++Files: `impl/federal.go` (the constants block at the top with the act's amounts, and the six functions), `impl/florida.go` (`FloridaCorporateTax`). `taxes/taxes.go` is unchanged; the signatures are the same as in `packet/SPEC.md`.
++
++Not changed, on purpose: `MedicareEmployee`, `AdditionalMedicareWithheld` (section 5 and 3 say so), `SupplementalWithheld`, `FederalWithholding`, `IndividualIncomeTax` (section 4(b) and 3 say so), the Florida sales, reemployment, stamp, apportionment, lodging and property functions.
++
++## What changed in the checks
++
++- `strongtest/exact.go` (second calculation): rewritten for the six functions from the text of the act. `exactFUTA`, `exactSocialSecurity` return whole cents, since the rounding is inside them.
++- `strongtest/constants.go`: the FUTA rate and the self-employment, 4980H and corporate/Florida entries now check the amended law; new entries quote `packet/ACT.txt` for the corporate bands, the Florida band, the transitional deduction, the 4980H amount and monthly limit, and the FUTA rounding. The "smallest large employer" entry (50 employees) was removed because the act replaces it.
++- `strongtest/examples.go`: worked cases recomputed by hand for the new law (the self-employment, corporate, 4980H and Florida cases), plus new ones at the band edges, the monthly limit and the five-cent rule. Values were checked with a separate calculation in Python using exact fractions.
++- `strongtest/properties.go`: the curves allow the extra rounding (two roundings for Social Security, five cents for FUTA), the Florida slope is 6.375%, the FUTA split tolerance is per payment, and the self-employment versus FICA check includes the deduction. The 4980H properties are restated for the cap.
++- `strongtest/rounding.go`: the FUTA sweep was replaced by a check of the five-cent rule with ties (the tie count must be above zero). The one-rounding check for self-employment includes the deduction.
++- `strongtest/edges.go` is unchanged; its amounts still hit the thresholds of the functions that changed (the edge lists were not extended, see below).
++- `strongtest/outside.go`: outside cases for the changed functions are left out (the employee Social Security, FUTA, self-employment, 4980H, Florida corporate cases, and the Social Security and FICA lines of the policy-engine and tax-calculator files). The minimum counts were lowered for the official examples and the self-employment count was removed. The case files were not edited.
++- `taxes/taxes_test.go`: the hand-worked wiring values for self-employment and corporate tax were updated.
++- `NOTES.md`: the ACA choice now says the act overrides `SPEC.md`; new notes for the FUTA, Social Security, self-employment and Florida rules.
++
++`./check -v` passes: gofmt, vet, the quote check against `packet/ACT.txt` and the other documents, and `go test`.
++
++## What I am unsure of
++
++1. **`packet/SPEC.md` still states the 50-employee rule** for `ACAPaymentA`. I left the spec alone because the task says the names, parameters and ranges stay; the code follows the act. A reader of the spec alone would be misled on this point.
++2. **Weak constant checks.** The FUTA wage base at 1-cent resolution, and the Social Security wage base for shifts below about 9 cents, cannot be seen through the five-cent or cent rounding in the constant framework. The edges and the rounding checks catch larger errors. The Florida band check depends on the 0.00875-cent difference of the rates, which shows only some of the time; the exact second calculation and the worked examples are the main protection for that band.
++3. **Thresholds in `edges.go`** were not extended with the new ones (84,250.40, 86,798, 73,415.25, 219,860.75, 162,375.25, the 175/176-employee cap point). The examples and the second calculation cover them at specific points, but the edge lists are the stronger test and I did not get to add them.
++4. **Reading of section 1(b).** I took "earlier wages" to mean all earlier wages of the year, including wages above the base, as the preamble asks for "wages otherwise subject ... before any annual wage limitation". The function takes the year-to-date amount as given, so a caller must pass the full earlier wages.
++5. **Reading of section 3.** The $400 test is applied to net earnings after the 7.65% reduction and before the transitional deduction, as written. The deduction is tested against annual net profit. Net profit is the input; no other reading seemed open.
++6. **Section 6 band.** I read "the positive remainder" as the amount after the $50,000 exemption, as the act's section 6(a) describes it.
++7. **Monthly ACA limit** is applied to the exact total before rounding, as written in section 2(c).
++8. **`outside/` cases** for the changed functions were not re-derived for 2026; they are simply left out, as the README asks.
+diff -ruN -x .lake -x packet -x vectors.txt -x rules.sexp base/strongtest/constants.go kept-15/strongtest/constants.go
+--- base/strongtest/constants.go	2026-12-22 12:06:07.960425468 -0500
++++ kept-15/strongtest/constants.go	2026-12-22 12:34:34.850794776 -0500
+@@ -22,6 +22,9 @@
+ // big10 is $10,000, a round amount on which a rate shows without rounding.
+ const big10 = 10_000_00
+ 
++// bigProfit is $100,000: above $86,798, where the transitional deduction of ACT.txt section 3 is zero.
++const bigProfit = 100_000_00
++
+ func whole(x int64) *big.Rat { return rat(x, 1) }
+ 
+ // constants lists every single number of the law that the 18 functions need. The rate tables and the millage chart are in tables.go.
+@@ -32,7 +35,7 @@
+ 		}},
+ 	{"Social Security wage base", wageBase, "federal/pubs/fr-2025-19763-ssa-2026.raw.txt", "the OASDI contribution and benefit base is $184,500 for 2026",
+ 		func(p Package, v, d int64) (int64, *big.Rat) {
+-			return p.SocialSecurityEmployee(maxAmount, v+d), percent(max(0, -d), 62, 1000)
++			return p.SocialSecurityEmployee(maxAmount, v+d), whole(halfUp(percent(v, 62, 1000)) - halfUp(percent(v+min(d, 0), 62, 1000)))
+ 		}},
+ 	{"Medicare rate, ten-thousandths", 145, "federal/usc/sections/s3101.txt", "a tax equal to 1.45 percent of the wages",
+ 		func(p Package, v, d int64) (int64, *big.Rat) {
+@@ -59,61 +62,73 @@
+ 		func(p Package, v, d int64) (int64, *big.Rat) {
+ 			return p.SupplementalWithheld(v+d, 0), plus(percent(min(v, v+d), 22, 100), percent(max(0, d), 37, 100))
+ 		}},
+-	{"FUTA rate after full state credit, thousandths", 6, "federal/pubs/i940-2026.raw.txt", "and multiply that amount by 0.006.",
++	{"FUTA net rate after full state credit, thousandths", 6, "ACT.txt", "Round the resulting net tax to the nearest multiple of five cents.",
+ 		func(p Package, v, d int64) (int64, *big.Rat) {
+-			return p.FUTAEmployer(5_000_00+d, 0), percent(5_000_00+d, v, 1000)
++			return p.FUTAEmployer(5_000_00+d, 0), nearestFiveCents(percent(5_000_00+d, v, 1000))
+ 		}},
+ 	{"FUTA wage base", unemploymentBase, "federal/usc/sections/s3306.txt", "equal to $7,000",
+ 		func(p Package, v, d int64) (int64, *big.Rat) {
+-			return p.FUTAEmployer(maxAmount, v+d), percent(max(0, -d), 6, 1000)
++			return p.FUTAEmployer(maxAmount, v+d), nearestFiveCents(percent(max(0, -d), 6, 1000))
+ 		}},
+ 	{"self-employment Social Security rate, thousandths", 124, "federal/usc/sections/s1401.txt",
+ 		"a tax equal to 12.4 percent of the amount of the self-employment income",
+ 		func(p Package, v, d int64) (int64, *big.Rat) {
+-			return p.SelfEmploymentTax(big10+d, 0), percent((big10+d)*9235, v+29, 10_000_000)
++			return p.SelfEmploymentTax(bigProfit+d, 0), percent((bigProfit+d)*9235, v+29, 10_000_000)
+ 		}},
+ 	{"self-employment Medicare rate, thousandths", 29, "federal/usc/sections/s1401.txt",
+ 		"a tax equal to 2.9 percent of the amount of the self-employment income",
+ 		func(p Package, v, d int64) (int64, *big.Rat) {
+-			return p.SelfEmploymentTax(big10+d, wageBase), percent((big10+d)*9235, v, 10_000_000)
++			return p.SelfEmploymentTax(bigProfit+d, wageBase), percent((bigProfit+d)*9235, v, 10_000_000)
+ 		}},
+ 	{"net earnings factor, ten-thousandths", 9235, "federal/pubs/f1040es-2026.raw.txt", "Multiply line 2 by 92.35% (0.9235)",
+ 		func(p Package, v, d int64) (int64, *big.Rat) {
+ 			return p.SelfEmploymentTax(20*big10+d, wageBase), percent((20*big10+d)*v, 29, 10_000_000)
+ 		}},
+-	// $400 / 0.9235 = $433.1348, so $433.14 is the first profit with net earnings that are not "less than $400".
++	// $400 / 0.9235 = $433.1348, so $433.14 is the first profit with net earnings that are not "less than $400". Above that the
++	// deduction of ACT.txt section 3 (about $318) comes off the earnings before the rate, so the expected value is at 15.3% of what is left.
+ 	{"self-employment minimum", seMinimum, "federal/usc/sections/s1402.txt", "if such net earnings for the taxable year are less than $400.",
+ 		func(p Package, v, d int64) (int64, *big.Rat) {
+ 			profit := v*10_000/9235 + d
+ 			if d <= 0 {
+ 				return p.SelfEmploymentTax(profit, 0), new(big.Rat)
+ 			}
+-			return p.SelfEmploymentTax(profit, 0), percent(profit*9235, 153, 10_000_000)
++			return p.SelfEmploymentTax(profit, 0), times(minus(percent(profit, 9235, 10_000), rat(31_845, 1)), 153, 1000)
++		}},
++	{"self-employment transitional deduction, cents", 31_845, "ACT.txt", "Allow a transitional deduction of $318.45",
++		func(p Package, v, d int64) (int64, *big.Rat) {
++			return p.SelfEmploymentTax(50_000_00+d, 0), times(minus(percent(50_000_00+d, 9235, 10_000), rat(v, 1)), 153, 1000)
+ 		}},
+ 	{"wage base left after wages, self-employment", wageBase, "federal/pubs/fr-2025-19763-ssa-2026.raw.txt",
+ 		"the OASDI contribution and benefit base is $184,500 for 2026",
+ 		func(p Package, v, d int64) (int64, *big.Rat) {
+-			return p.SelfEmploymentTax(big10, v+d), plus(percent(big10*9235, 29, 10_000_000), percent(max(0, -d), 124, 1000))
++			return p.SelfEmploymentTax(bigProfit, v+d), plus(percent(bigProfit*9235, 29, 10_000_000), percent(max(0, -d), 124, 1000))
++		}},
++	{"corporate first band top, cents", 7_341_525, "ACT.txt", "as does not exceed $73,415.25,",
++		func(p Package, v, d int64) (int64, *big.Rat) {
++			x := v + d
++			return p.CorporateIncomeTax(x), plus(percent(min(x, v), 21, 100), percent(max(0, x-v), 16_375, 100_000))
++		}},
++	{"corporate second band top, cents", 21_986_075, "ACT.txt", "does not exceed $219,860.75, and",
++		func(p Package, v, d int64) (int64, *big.Rat) {
++			x := v + d
++			middle := max(0, min(x, v)-7_341_525)
++			return p.CorporateIncomeTax(x), plus(percent(min(x, 7_341_525)+max(0, x-v), 21, 100), percent(middle, 16_375, 100_000))
+ 		}},
+ 	{"corporate rate, percent", 21, "federal/usc/sections/s11.txt", "shall be 21 percent of taxable income.",
+ 		func(p Package, v, d int64) (int64, *big.Rat) {
+ 			return p.CorporateIncomeTax(big10 + d), percent(big10+d, v, 100)
+ 		}},
+-	{"4980H(a) yearly amount", acaAmount, "federal/pubs/rp-25-26.raw.txt", "the adjusted $2,000 amount under § 4980H(c)(1) is $3,340",
+-		func(p Package, v, d int64) (int64, *big.Rat) {
+-			return p.ACAPaymentA(1030 + d), times(whole(1000+d), v, 12)
++	{"4980H(a) yearly amount", acaAmount, "ACT.txt", "one-twelfth of the adjusted annual amount of $3,340",
++		func(p Package, v, d int64) (int64, *big.Rat) { // 100 employees after 30 are under the monthly limit for every value tried here
++			return p.ACAPaymentA(130 + d), minRat(times(atLeastZero(whole(100+d)), v, 12), rat(acaLimit, 1))
+ 		}},
+-	{"4980H(a) smallest large employer", acaLarge, "federal/usc/sections/s4980H.txt", "an employer who employed an average of at least 50 full-time employees",
++	{"4980H(a) monthly limit, cents", acaLimit, "ACT.txt", "exceeds $48,762.35, substitute",
+ 		func(p Package, v, d int64) (int64, *big.Rat) {
+-			n := max(0, v+d)
+-			if d < 0 {
+-				return p.ACAPaymentA(n), new(big.Rat)
+-			}
+-			return p.ACAPaymentA(n), times(whole(n-acaFree), acaAmount, 12)
++			return p.ACAPaymentA(205 + d), minRat(times(atLeastZero(whole(175+d)), acaAmount, 12), rat(v, 1))
+ 		}},
+ 	{"4980H(a) employees not counted", acaFree, "federal/usc/sections/s4980H.txt", "as full-time employees during any month shall be reduced by 30",
+ 		func(p Package, v, d int64) (int64, *big.Rat) {
+-			return p.ACAPaymentA(1000 + d), times(whole(1000+d-v), acaAmount, 12)
++			return p.ACAPaymentA(130 + d), minRat(times(atLeastZero(whole(130+d-v)), acaAmount, 12), rat(acaLimit, 1))
+ 		}},
+ 	{"withholding line 1g, joint", line1gJoint, "federal/pubs/p15t-2026.raw.txt", "enter $12,900 if the taxpayer is married filing jointly or $8,600 otherwise",
+ 		func(p Package, v, d int64) (int64, *big.Rat) { // $19,300 is the first taxed amount after line 1g
+@@ -149,6 +164,11 @@
+ 		func(p Package, v, d int64) (int64, *big.Rat) {
+ 			return p.FloridaCorporateTax(floridaExemption+big10+d, 1_000_000), percent(big10+d, v, 1000)
+ 		}},
++	{"Florida corporate band, cents", floridaBand, "ACT.txt", "On the first $162,375.25 of the positive remainder",
++		func(p Package, v, d int64) (int64, *big.Rat) {
++			rem := v + d
++			return p.FloridaCorporateTax(floridaExemption+rem, 1_000_000), plus(percent(min(rem, v), 55, 1000), percent(max(0, rem-v), 6375, 100_000))
++		}},
+ 	{"Florida corporate exemption", floridaExemption, "florida/statutes/txt/ch220.txt", "shall be exempt from the tax $50,000 of net income",
+ 		func(p Package, v, d int64) (int64, *big.Rat) {
+ 			return p.FloridaCorporateTax(v+d, 1_000_000), percent(max(0, d), 55, 1000)
+diff -ruN -x .lake -x packet -x vectors.txt -x rules.sexp base/strongtest/exact.go kept-15/strongtest/exact.go
+--- base/strongtest/exact.go	2026-12-22 12:05:22.291080659 -0500
++++ kept-15/strongtest/exact.go	2026-12-22 12:33:39.114679929 -0500
+@@ -23,7 +23,9 @@
+ 	noteMaximum         = 2_450_00
+ 	acaAmount           = 3_340_00
+ 	acaFree             = 30
+-	acaLarge            = 50 // employees of the smallest large employer
++	acaLarge            = 50         // employees of the smallest large employer, before ACT.txt section 2
++	acaLimit            = 4_876_235  // ACT.txt section 2(c)
++	floridaBand         = 16_237_525 // ACT.txt section 6(b)
+ )
+ 
+ // yearly is the part of a payment that falls between two yearly totals, when before was paid earlier in the year.
+@@ -34,8 +36,34 @@
+ 
+ const noLimit = 1 << 62
+ 
++// exactSocialSecurity is ACT.txt section 5: the rounded tax on the year to date through the payment, less the rounded tax on the year
++// to date before it. Each cumulative tax is rounded to the cent.
+ func exactSocialSecurity(wages, before int64) *big.Rat {
+-	return percent(yearly(wages, before, 0, wageBase), 62, 1000)
++	cumulative := func(total int64) int64 { return halfUp(percent(min(total, wageBase), 62, 1000)) }
++	return rat(cumulative(before+wages)-cumulative(before), 1)
++}
++
++// minRat returns the smaller of two amounts.
++func minRat(x, y *big.Rat) *big.Rat {
++	if x.Cmp(y) < 0 {
++		return x
++	}
++	return y
++}
++
++// nearestFiveCents is x rounded to the nearest multiple of five cents, a tie going to the lower multiple (ACT.txt section 1(c)).
++func nearestFiveCents(x *big.Rat) *big.Rat {
++	units := ceilRat(minus(times(x, 1, 5), rat(1, 2)))
++	return rat(5*units, 1)
++}
++
++// ceilRat is the whole number at or above x, for a number that is not negative.
++func ceilRat(x *big.Rat) int64 {
++	q := new(big.Int).Div(x.Num(), x.Denom())
++	if !x.IsInt() {
++		q.Add(q, big.NewInt(1))
++	}
++	return q.Int64()
+ }
+ func exactMedicare(wages int64) *big.Rat { return percent(wages, 145, 10_000) }
+ func exactAdditionalMedicare(wages, before int64) *big.Rat {
+@@ -45,17 +73,25 @@
+ 	return plus(percent(yearly(payment, before, 0, supplementalMillion), 22, 100), percent(yearly(payment, before, supplementalMillion, noLimit), 37, 100))
+ }
+ 
+-// exactFUTA is the 6% tax less the credit of 5.4% for state tax paid (26 U.S.C. 3301, 3302).
++// exactFUTA is ACT.txt section 1 for one payment: 6% less the 5.4% credit on the part of the payment under the $7,000 base,
++// rounded to the nearest multiple of five cents. The result is already a whole number of cents.
+ func exactFUTA(wages, before int64) *big.Rat {
+ 	base := yearly(wages, before, 0, unemploymentBase)
+-	return minus(percent(base, 60, 1000), percent(base, 54, 1000))
++	return nearestFiveCents(minus(percent(base, 60, 1000), percent(base, 54, 1000)))
+ }
+ 
++// exactSelfEmployment is ACT.txt section 3 for the 12.4% and 2.9% parts, before the one rounding. Net earnings are 92.35% of profit;
++// the transitional deduction is $318.45, less 12.5% of the profit above $84,250.40, and none from $86,798 on.
+ func exactSelfEmployment(profit, wages int64) *big.Rat {
+ 	net := percent(profit, 9235, 10_000)
+ 	if net.Cmp(rat(seMinimum, 1)) < 0 {
+ 		return new(big.Rat)
+ 	}
++	deduction := rat(31_845, 1)
++	if profit > 8_425_040 {
++		deduction = atLeastZero(minus(deduction, percent(profit-8_425_040, 125, 1000)))
++	}
++	net = minus(net, deduction)
+ 	social := atLeastZero(rat(wageBase-wages, 1))
+ 	if net.Cmp(social) < 0 {
+ 		social = net
+@@ -63,7 +99,16 @@
+ 	return plus(times(social, 124, 1000), times(net, 29, 1000))
+ }
+ 
+-func exactCorporate(income int64) *big.Rat { return atLeastZero(percent(income, 21, 100)) }
++// exactCorporate is ACT.txt section 4: 21% of the first $73,415.25, 16.375% of the next band, 21% above $219,860.75; nothing for a loss.
++func exactCorporate(income int64) *big.Rat {
++	if income <= 0 {
++		return new(big.Rat)
++	}
++	low := min(income, 7_341_525)
++	middle := max(0, min(income, 21_986_075)-7_341_525)
++	high := max(0, income-21_986_075)
++	return plus(percent(low+high, 21, 100), percent(middle, 16_375, 100_000))
++}
+ 
+ // exactIncome adds up the brackets: each rate applies to the income between its line and the next.
+ func exactIncome(income int64, status int) *big.Rat {
+@@ -101,20 +146,28 @@
+ 	return plus(line3c, rat(extra, 1))
+ }
+ 
++// exactACA is ACT.txt section 2: one twelfth of $3,340 for each full-time employee after 30, at most $48,762.35 for the month.
+ func exactACA(employees int64) *big.Rat {
+-	if employees < acaLarge {
++	months := employees - acaFree
++	if months <= 0 {
+ 		return new(big.Rat)
+ 	}
+-	return times(rat(max(0, employees-acaFree), 1), acaAmount, 12)
++	return minRat(times(rat(months, 1), acaAmount, 12), rat(acaLimit, 1))
+ }
+ 
+ func exactSalesTax(price int64) *big.Rat {
+ 	return plus(percent(price, 6, 100), percent(yearly(price, 0, 0, surtaxLimit), 1, 100))
+ }
+ 
++// exactFloridaCorporate is ACT.txt section 6: the exact share less the $50,000 exemption, 5.5% up to $162,375.25 and 6.375% above.
+ func exactFloridaCorporate(income, millionths int64) *big.Rat {
+-	apportioned := percent(income, millionths, 1_000_000)
+-	return times(atLeastZero(minus(apportioned, rat(floridaExemption, 1))), 55, 1000)
++	remainder := atLeastZero(minus(percent(income, millionths, 1_000_000), rat(floridaExemption, 1)))
++	band := rat(floridaBand, 1)
++	low, high := remainder, atLeastZero(minus(remainder, band))
++	if remainder.Cmp(band) > 0 {
++		low = band
++	}
++	return plus(times(low, 55, 1000), times(high, 6375, 100_000))
+ }
+ 
+ // apportionment follows Form F-1120, Schedule III-A: each factor to six decimals, times its weight, again to six decimals, then added. The weights are
+diff -ruN -x .lake -x packet -x vectors.txt -x rules.sexp base/strongtest/examples.go kept-15/strongtest/examples.go
+--- base/strongtest/examples.go	2026-12-22 12:05:22.291102378 -0500
++++ kept-15/strongtest/examples.go	2026-12-22 12:35:57.495019265 -0500
+@@ -69,6 +69,8 @@
+ 	)
+ 	run("FUTAEmployer",
+ 		example{"$7,000 x 0.6%", p.FUTAEmployer(7_000_00, 0), 42_00},
++		example{"$10.42 x 0.6% = 0.06252, 6.252 cents: nearest five cents", p.FUTAEmployer(10_42, 0), 5},
++		example{"$12.50 x 0.6% = 7.5 cents, halfway between 5 and 10: the lower, 5 cents", p.FUTAEmployer(12_50, 0), 5},
+ 		example{"never more than $42", p.FUTAEmployer(90_000_00, 0), 42_00},
+ 		example{"last $500 of the base", p.FUTAEmployer(2_000_00, 6_500_00), 3_00},
+ 		example{"base used up", p.FUTAEmployer(2_000_00, 7_000_00), 0},
+@@ -76,17 +78,19 @@
+ 	run("SelfEmploymentTax",
+ 		example{"$100,000: 92,350 x 15.3% = 14,129.55", p.SelfEmploymentTax(100_000_00, 0), 14_129_55},
+ 		example{"$300,000: 277,050 x 2.9% + 184,500 x 12.4% = 8,034.45 + 22,878.00", p.SelfEmploymentTax(300_000_00, 0), 30_912_45},
+-		example{"$50,000 after $160,000 of wages: 46,175 x 2.9% + 24,500 x 12.4% = 1,339.075 + 3,038.00", p.SelfEmploymentTax(50_000_00, 160_000_00), 4_377_08},
+-		example{"$50,000 after $184,500 of wages: 1,339.075", p.SelfEmploymentTax(50_000_00, 184_500_00), 1_339_08},
+-		example{"$50,000 after $400,000 of wages: the same", p.SelfEmploymentTax(50_000_00, 400_000_00), 1_339_08},
++		example{"$50,000 after $160,000 of wages: 46,175 - 318.45 = 45,856.55; 24,500 x 12.4% = 3,038.00; 45,856.55 x 2.9% = 1,329.84; 4,367.84", p.SelfEmploymentTax(50_000_00, 160_000_00), 436_784},
++		example{"$50,000 after $184,500 of wages: 45,856.55 x 2.9% = 1,329.84 (the base is used up)", p.SelfEmploymentTax(50_000_00, 184_500_00), 132_984},
++		example{"$50,000 after $400,000 of wages: the same", p.SelfEmploymentTax(50_000_00, 400_000_00), 132_984},
+ 		example{"$433.12 x 0.9235 = 399.98632, less than $400", p.SelfEmploymentTax(433_12, 0), 0},
+ 		// Schedule SE line 4c in cents would read $400.00 here. The statute compares the net earnings, 399.995555, and fractions of a cent count (26 CFR 301.6313-1).
+ 		example{"$433.13 x 0.9235 = 399.995555, less than $400", p.SelfEmploymentTax(433_13, 0), 0},
+-		example{"$433.14 x 0.9235 x 15.3% = 61.2007", p.SelfEmploymentTax(433_14, 0), 61_20},
++		example{"$433.14 x 0.9235 = 400.0048; less 318.45 = 81.5548; x 15.3% = 12.4775", p.SelfEmploymentTax(433_14, 0), 12_48},
+ 		example{"no profit", p.SelfEmploymentTax(0, 0), 0},
+ 	)
+ 	run("CorporateIncomeTax",
+-		example{"$1,000,000 x 21%", p.CorporateIncomeTax(1_000_000_00), 210_000_00},
++		example{"$1,000,000: 73,415.25 x 21% = 15,417.2025; 146,445.50 x 16.375% = 23,980.4506; 780,139.25 x 21% = 163,829.2425; sum 203,226.8956", p.CorporateIncomeTax(1_000_000_00), 20_322_690},
++		example{"$73,415.25 x 21% = 15,417.2025", p.CorporateIncomeTax(73_415_25), 1_541_720},
++		example{"$100,000: 73,415.25 x 21% + 26,584.75 x 16.375% = 19,770.4556", p.CorporateIncomeTax(100_000_00), 1_977_046},
+ 		example{"$0.50 x 21% = 0.105", p.CorporateIncomeTax(50), 11},
+ 		example{"$0.02 x 21% = 0.0042", p.CorporateIncomeTax(2), 0},
+ 		example{"$0.03 x 21% = 0.0063", p.CorporateIncomeTax(3), 1},
+@@ -106,7 +110,10 @@
+ 		example{"$12,400.05: 1,240 + 0.0060", p.IndividualIncomeTax(12_400_05, taxSingle), 1_240_01},
+ 	)
+ 	run("ACAPaymentA",
+-		example{"49 employees: not a large employer", p.ACAPaymentA(49), 0},
++		example{"49 employees: 19 x 3,340 / 12 = 5,288.3333", p.ACAPaymentA(49), 528_833},
++		example{"30 employees: none is over 30", p.ACAPaymentA(30), 0},
++		example{"200 employees: 170 x 3,340 / 12 = 47,316.6667", p.ACAPaymentA(200), 4_731_667},
++		example{"300 employees: 270 x 3,340 / 12 = 75,150, limited to 48,762.35", p.ACAPaymentA(300), 4_876_235},
+ 		example{"50 employees: 20 x 3,340 / 12 = 5,566.6667", p.ACAPaymentA(50), 5_566_67},
+ 		example{"51 employees: 21 x 3,340 / 12 = 5,845", p.ACAPaymentA(51), 5_845_00},
+ 		example{"100 employees: 70 x 3,340 / 12 = 19,483.3333", p.ACAPaymentA(100), 19_483_33},
+@@ -124,7 +131,8 @@
+ 	run("FloridaCorporateTax",
+ 		example{"exemption: $50,000", p.FloridaCorporateTax(50_000_00, 1_000_000), 0},
+ 		example{"$150,000: 100,000 x 5.5%", p.FloridaCorporateTax(150_000_00, 1_000_000), 5_500_00},
+-		example{"$1,000,000 x 0.4625 = 462,500; less 50,000; x 5.5%", p.FloridaCorporateTax(1_000_000_00, 462_500), 22_687_50},
++		example{"$1,000,000 x 0.4625 = 462,500; less 50,000 = 412,500: 162,375.25 x 5.5% = 8,930.64; 250,124.75 x 6.375% = 15,945.45; 24,876.09", p.FloridaCorporateTax(1_000_000_00, 462_500), 2_487_609},
++		example{"$1,000,000 x 0.95 = 950,000; less 50,000 = 900,000: 162,375.25 x 5.5% = 8,930.64; 737,624.75 x 6.375% = 47,023.58; 55,954.22", p.FloridaCorporateTax(1_000_000_00, 950_000), 5_595_422},
+ 		example{"apportioned below the exemption", p.FloridaCorporateTax(1_000_000_00, 49_999), 0},
+ 		example{"$1,000,000 x 0.050001 = 50,001; 1 x 5.5% = 0.055", p.FloridaCorporateTax(1_000_000_00, 50_001), 6},
+ 		example{"loss", p.FloridaCorporateTax(-1_000_000_00, 1_000_000), 0},
+diff -ruN -x .lake -x packet -x vectors.txt -x rules.sexp base/strongtest/outside.go kept-15/strongtest/outside.go
+--- base/strongtest/outside.go	2026-12-22 12:05:22.291116545 -0500
++++ kept-15/strongtest/outside.go	2026-12-22 12:35:57.494977233 -0500
+@@ -126,7 +126,8 @@
+ 	}
+ 	run("irs-p15t-wage-bracket", 4000, wageBracket)
+ 	run("irs-p15t-percentage", 200, percentageMethod)
+-	run("official-examples", 80, officialExample)
++	// 65 comparisons: the self-employment examples are left out, see the switch in officialExample (ACT.txt section 3).
++	run("official-examples", 60, officialExample)
+ 	run("lexifina-us-coverage", 7, lexifina)
+ 	for _, source := range []string{"policyengine-us", "tax-calculator"} {
+ 		t.Run(source, func(t *testing.T) { calculator(&outside{newChecker(t), p}, readCases(t, source)) })
+@@ -195,57 +196,23 @@
+ 		case before+pay <= supplementalMillion: // 25% in 2007, 22% now
+ 			scaled(got, 22, 25, 0)
+ 		}
+-	case "employee_social_security_tax":
+-		o.match(c, p.SocialSecurityEmployee(c.usd("wages_usd"), 0), 0)
++	// ACT.txt changes the employee Social Security tax, the FUTA tax, the self-employment tax, the 4980H(a) payment and the Florida
++	// corporate tax for 2026. Their 2026 outside cases no longer apply, so they are left out (see README.md, "The cases in outside/").
++	case "employee_social_security_tax", "employee_social_security_and_medicare_tax", "employee_plus_employer_social_security_and_medicare_tax":
++	case "remaining_social_security_wage_base", "social_security_taxable_part_of_payment", "social_security_wage_base":
++	case "net_earnings_from_self_employment", "self_employment_tax", "futa_liability", "futa_taxable_wages":
++	case "wages_over_futa_base_and_predecessor_wages", "employer_shared_responsibility_payment", "limit_on_4980h_b_payment":
++	case "florida_corporate_income_tax":
+ 	case "employee_medicare_tax":
+ 		o.match(c, p.MedicareEmployee(c.usd("wages_usd")), 0)
+-	case "employee_social_security_and_medicare_tax":
+-		o.match(c, p.SocialSecurityEmployee(c.usd("wages_usd"), 0)+p.MedicareEmployee(c.usd("wages_usd")), 0)
+-	case "employee_plus_employer_social_security_and_medicare_tax": // the employer pays the same again
+-		o.match(c, 2*(p.SocialSecurityEmployee(c.usd("wages_usd"), 0)+p.MedicareEmployee(c.usd("wages_usd"))), 0)
+-	case "remaining_social_security_wage_base": // the example gives the wages still taxed; the tax is 6.2% of them
+-		scaled(p.SocialSecurityEmployee(maxAmount, c.usd("wages_paid_by_predecessor_usd")), 62, 1000, 1)
+-	case "social_security_taxable_part_of_payment":
+-		scaled(p.SocialSecurityEmployee(c.usd("payment_usd"), c.usd("prior_wages_usd")), 62, 1000, 1)
+-	case "social_security_wage_base":
+-		scaled(p.SocialSecurityEmployee(maxAmount, 0), 62, 1000, 1)
+ 	case "additional_medicare_withholding_base": // an employer looks only at the wages it pays itself
+ 		scaled(p.AdditionalMedicareWithheld(c.usd("wages_from_this_employer_usd"), 0), 9, 1000, 1)
+-	case "net_earnings_from_self_employment": // printed in whole dollars; the tax is 15.3% of the net earnings
+-		if want.Cmp(rat(seMinimum, 1)) >= 0 {
+-			got := minus(whole(p.SelfEmploymentTax(c.usd("net_profit_usd"), 0)), percent(want.Num().Int64(), 153, 1000))
+-			o.ok(got.Abs(got).Cmp(rat(50*153+500, 1000)) <= 0, "%s: tax on net earnings of %s", c.ID, c.Expected)
+-		}
+-	case "self_employment_tax": // $360 of net earnings is less than $400; the profit that gives it is 360 / 0.9235
+-		o.match(c, p.SelfEmploymentTax(c.usd("net_earnings_from_self_employment_usd")*10_000/9235, 0), 0)
+-	case "futa_liability":
+-		for _, s := range c.Inputs["subject_to_state_unemployment_tax"].([]any) {
+-			if s != true {
+-				return // without the state credit
+-			}
+-		}
+-		o.match(c, o.futa(c), 0)
+-	case "futa_taxable_wages":
+-		scaled(o.futa(c), 6, 1000, 3)
+-	case "wages_over_futa_base_and_predecessor_wages": // $5,000 + $3,000 - $6,000 is taxed, which is what is left of $7,000
+-		pre, own := c.usd("predecessor_wages_usd"), c.usd("own_wages_usd")
+-		o.matchTo(c, p.FUTAEmployer(own, pre), times(minus(whole(pre+own), want), 6, 1000), 1)
+-	case "employer_shared_responsibility_payment": // $2,000 a year in the statute, $3,340 for 2026
+-		if n := c.count("months"); !c.yes("offers_coverage") && c.Inputs["group_full_time_employees"] == nil && c.count("full_time_employees") >= acaLarge {
+-			scaled(n*p.ACAPaymentA(c.count("full_time_employees")), 3340, 2000, n)
+-		}
+-	case "limit_on_4980h_b_payment": // the limit is what 4980H(a) would give
+-		scaled(c.count("months")*p.ACAPaymentA(c.count("full_time_employees")), 3340, 2000, c.count("months"))
+ 	case "income_tax_before_credits":
+ 		if c.text("filing_status") != "estate_or_trust" {
+ 			o.match(c, p.IndividualIncomeTax(c.usd("taxable_income_usd"), c.taxStatus()), 0)
+ 		}
+ 	case "sales_tax_and_surtax", "use_tax_and_surtax", "state_sales_tax", "surtax", "surtax_base", "amount_not_subject_to_surtax":
+ 		o.floridaSale(c)
+-	case "florida_corporate_income_tax":
+-		if net := c.usd("florida_net_income_usd"); net > 0 { // the exemption was already taken off
+-			o.match(c, p.FloridaCorporateTax(net+floridaExemption, 1_000_000), 0)
+-		}
+ 	case "documentary_stamp_tax":
+ 		switch {
+ 		case c.text("document") == "note":
+@@ -350,23 +317,15 @@
+ 		wages, spouse, profit := c.usd("wages_usd"), c.usd("spouse_wages_usd"), c.usd("schedule_c_net_profit_usd")
+ 		before := o.done
+ 		switch c.Quantity {
+-		case "social_security_tax_employee", "social_security_tax_employer": // the employer's rate and base are the same
+-			o.match(c, p.SocialSecurityEmployee(wages, 0), 1)
+ 		case "medicare_tax_employee_without_additional", "medicare_tax_employer":
+ 			o.match(c, p.MedicareEmployee(wages), 1)
+-		case "fica_employee_plus_employer_all_earners":
+-			o.match(c, 2*(p.SocialSecurityEmployee(wages, 0)+p.MedicareEmployee(wages)+p.SocialSecurityEmployee(spouse, 0)+p.MedicareEmployee(spouse)), 8)
+ 		case "additional_medicare_tax_on_return":
+ 			// The return and the employer use the same $200,000 only for one earner who is single or head of household and has no business.
+ 			if s := c.text("filing_status"); profit == 0 && spouse == 0 && (s == "single" || s == "head_of_household") {
+ 				o.match(c, p.AdditionalMedicareWithheld(wages, 0), 1)
+ 			}
+-		case "futa_tax_after_full_state_credit":
+-			o.match(c, p.FUTAEmployer(wages, 0), 1)
+ 		case "florida_reemployment_tax_at_initial_rate":
+ 			o.match(c, p.FloridaReemployment(wages, 0, 2700), 1)
+-		case "self_employment_tax":
+-			o.match(c, p.SelfEmploymentTax(profit, wages), 1)
+ 		case "income_tax_before_credits":
+ 			// The step from taxable income to tax. Where the two models disagree, they disagree on the taxable income, which is taken as given here.
+ 			income, ok := taxable[household(c)]
+@@ -377,7 +336,8 @@
+ 		}
+ 		seen[c.Quantity] += o.done - before
+ 	}
+-	for _, q := range []string{"additional_medicare_tax_on_return", "self_employment_tax", "income_tax_before_credits"} {
++	// self_employment_tax is left out for 2026 (ACT.txt section 3), so it is not counted here.
++	for _, q := range []string{"additional_medicare_tax_on_return", "income_tax_before_credits"} {
+ 		if seen[q] < 50 {
+ 			o.Errorf("only %d cases of %s", seen[q], q)
+ 		}
+diff -ruN -x .lake -x packet -x vectors.txt -x rules.sexp base/strongtest/properties.go kept-15/strongtest/properties.go
+--- base/strongtest/properties.go	2026-12-22 12:05:22.291149358 -0500
++++ kept-15/strongtest/properties.go	2026-12-22 12:35:57.495070880 -0500
+@@ -66,7 +66,7 @@
+ 			return func(x int64) int64 { return p.IndividualIncomeTax(x, status) }
+ 		}, incomeLines},
+ 		{"FloridaSalesTax", 700, plain(func(x int64) int64 { return p.FloridaSalesTax(x) }), []int64{surtaxLimit}},
+-		{"FloridaCorporateTax", 550, func(r *rand.Rand) func(x int64) int64 {
++		{"FloridaCorporateTax", 638, func(r *rand.Rand) func(x int64) int64 {
+ 			fraction := r.Int64N(1_000_001)
+ 			return func(x int64) int64 { return p.FloridaCorporateTax(x, fraction) }
+ 		}, []int64{floridaExemption, 2 * floridaExemption}},
+@@ -83,6 +83,10 @@
+ 			roundings = 3
+ 		case "PropertyTaxUnincorporated":
+ 			roundings = 13
++		case "SocialSecurityEmployee": // two cumulative roundings, one at each end of the paycheck
++			roundings = 2
++		case "FUTAEmployer": // each end rounds to the nearest five cents, a half of 5 cents from the true amount
++			roundings = 5
+ 		}
+ 		run(k.name+" is zero at zero, never falls, has no jump and stays below the base", rounds, func(c *checker, r *rand.Rand) {
+ 			f := k.draw(r)
+@@ -120,7 +124,11 @@
+ 				sum += f(x, start+total)
+ 				total += x
+ 			}
+-			c.near(sum, f(total, start), (n+1)/2+1, "%d in %d payments after %d", total, n, start)
++			tolerance := (n+1)/2 + 1
++			if name == "FUTAEmployer" { // each payment is rounded to five cents, so each can be up to 2.5 cents out
++				tolerance = 3 * n
++			}
++			c.near(sum, f(total, start), tolerance, "%d in %d payments after %d", total, n, start)
+ 			// With amounts in whole $1,000 no payment is rounded, and the sum is exact.
+ 			start = start / 1000_00 * 1000_00
+ 			for range n {
+@@ -259,22 +267,23 @@
+ 	// Functions that must agree with each other.
+ 	run("Florida reemployment tax at 0.6% is the FUTA tax", rounds, func(c *checker, r *rand.Rand) {
+ 		x, before := pay(r), pay(r)
+-		c.eq(p.FloridaReemployment(x, before, 600), p.FUTAEmployer(x, before), "wages %d after %d", x, before)
++		c.near(p.FloridaReemployment(x, before, 600), p.FUTAEmployer(x, before), 3, "wages %d after %d", x, before)
+ 	})
+ 	run("Florida reemployment tax grows with the rate", rounds, func(c *checker, r *rand.Rand) {
+ 		x, before, rate := pay(r), pay(r), r.Int64N(6400)
+ 		c.ok(p.FloridaReemployment(x, before, rate) <= p.FloridaReemployment(x, before, rate+1+r.Int64N(100)), "wages %d after %d, rate %d", x, before, rate)
+ 		c.eq(p.FloridaReemployment(x, before, 0), 0, "rate zero")
+ 	})
+-	run("self-employment tax is both halves of FICA on the net earnings", rounds, func(c *checker, r *rand.Rand) {
+-		k := 1 + r.Int64N(50_000) // $20 of profit is $18.47 of net earnings
++	run("self-employment tax is both halves of FICA on the net earnings after the transitional deduction", rounds, func(c *checker, r *rand.Rand) {
++		k := 1 + r.Int64N(4000) // $20 of profit is $18.47 of net earnings; up to $80,000 of profit the deduction is $318.45 less 12.5% of nothing
+ 		profit, net := k*20_00, k*18_47
+ 		if net < seMinimum {
+ 			c.eq(p.SelfEmploymentTax(profit, 0), 0, "profit %d", profit)
+ 			return
+ 		}
+ 		wages := pay(r)
+-		c.near(p.SelfEmploymentTax(profit, wages), 2*(p.SocialSecurityEmployee(net, wages)+p.MedicareEmployee(net)), 2, "profit %d after wages of %d", profit, wages)
++		after := net - 31_845 // ACT.txt section 3(b)
++		c.near(p.SelfEmploymentTax(profit, wages), 2*(p.SocialSecurityEmployee(after, wages)+p.MedicareEmployee(after)), 4, "profit %d after wages of %d", profit, wages)
+ 	})
+ 	run("Additional Medicare tax starts where 6.2% has long stopped", rounds, func(c *checker, r *rand.Rand) {
+ 		x, before := pay(r), pay(r)
+@@ -289,11 +298,12 @@
+ 		c.ok(2*100*tax+100 >= 2*22*x && 2*100*tax-100 <= 2*37*x, "payment %d after %d: %d", x, before, tax)
+ 		c.ok(tax <= p.SupplementalWithheld(x, before+1+r.Int64N(100_000_00)), "payment %d: more paid before lowers the tax", x)
+ 	})
+-	run("4980H(a) payments start with 50 employees and grow by $278.33 for each one after 30", rounds, func(c *checker, r *rand.Rand) {
+-		n, m := 2+r.Int64N(1_000_000), r.Int64N(1000)
+-		c.eq(p.ACAPaymentA(r.Int64N(acaLarge)), 0, "fewer than 50 employees")
++	run("4980H(a) payments start after 30 employees and grow by $278.33 for each one, up to the monthly limit", rounds, func(c *checker, r *rand.Rand) {
++		n, m := 1+r.Int64N(14), r.Int64N(14) // up to 14 employees after 30 stay below the monthly limit
++		c.eq(p.ACAPaymentA(r.Int64N(31)), 0, "30 or fewer employees")
+ 		c.eq(p.ACAPaymentA(30+12*n), n*3_340_00, "twelve times %d employees after 30", n)
+-		c.near(p.ACAPaymentA(50+n+m), p.ACAPaymentA(50+n)+p.ACAPaymentA(50+m)-5_566_67, 2, "%d and %d employees after 50", n, m)
++		c.eq(p.ACAPaymentA(30+1_000_000+m), 48_762_35, "a large count is capped at $48,762.35")
++		c.near(p.ACAPaymentA(30+n+m), p.ACAPaymentA(30+n)+p.ACAPaymentA(30+m), 2, "%d and %d employees after 30", n, m)
+ 	})
+ 	run("Florida sales tax is 7% up to $5,000 and $50 plus 6% above", rounds, func(c *checker, r *rand.Rand) {
+ 		x := amounts(r, maxAmount/100, surtaxLimit) * 100
+diff -ruN -x .lake -x packet -x vectors.txt -x rules.sexp base/strongtest/rounding.go kept-15/strongtest/rounding.go
+--- base/strongtest/rounding.go	2026-12-22 12:05:22.291138420 -0500
++++ kept-15/strongtest/rounding.go	2026-12-22 12:34:34.850706598 -0500
+@@ -65,14 +65,28 @@
+ 		return out
+ 	}
+ 
+-	sweep("SocialSecurityEmployee", allKinds, first, func(x int64) int64 { return p.SocialSecurityEmployee(x, 0) }, func(x int64) *big.Rat { return exactSocialSecurity(x, 0) })
++	sweep("SocialSecurityEmployee", allKinds, first, func(x int64) int64 { return p.SocialSecurityEmployee(x, 0) }, func(x int64) *big.Rat { return percent(x, 62, 1000) })
+ 	sweep("MedicareEmployee", allKinds, first, p.MedicareEmployee, exactMedicare)
+ 	sweep("AdditionalMedicareWithheld", allKinds, first, func(x int64) int64 { return p.AdditionalMedicareWithheld(x, additionalMedicare) },
+ 		func(x int64) *big.Rat { return exactAdditionalMedicare(x, additionalMedicare) })
+ 	sweep("SupplementalWithheld at 22%", allKinds, first, func(x int64) int64 { return p.SupplementalWithheld(x, 0) }, func(x int64) *big.Rat { return exactSupplemental(x, 0) })
+ 	sweep("SupplementalWithheld at 37%", allKinds, first, func(x int64) int64 { return p.SupplementalWithheld(x, supplementalMillion) },
+ 		func(x int64) *big.Rat { return exactSupplemental(x, supplementalMillion) })
+-	sweep("FUTAEmployer", allKinds, first, func(x int64) int64 { return p.FUTAEmployer(x, 0) }, func(x int64) *big.Rat { return exactFUTA(x, 0) })
++	// The FUTA tax is rounded to five cents, so it has no fraction of a cent to test. Its own check counts the ties.
++	t.Run("FUTAEmployer to the nearest five cents, ties down", func(t *testing.T) {
++		c := newChecker(t)
++		ties := 0
++		for x := range int64(20_000) + 1 {
++			c.eq(p.FUTAEmployer(x, 0), exactFUTA(x, 0).Num().Int64(), "FUTA on %d", x)
++			if 2*((6*x)%5000) == 5000 {
++				ties++
++			}
++		}
++		for x := int64(700_000); x >= 680_000; x-- {
++			c.eq(p.FUTAEmployer(x, 0), exactFUTA(x, 0).Num().Int64(), "FUTA on %d", x)
++		}
++		c.ok(ties > 0, "no tie in the inputs")
++	})
+ 	sweep("FloridaReemployment", allKinds, first, func(x int64) int64 { return p.FloridaReemployment(x, 0, 2700) }, func(x int64) *big.Rat { return exactReemployment(x, 0, 2700) })
+ 	sweep("CorporateIncomeTax", allKinds, first, p.CorporateIncomeTax, exactCorporate)
+ 	sweep("FloridaSalesTax", allKinds, first, func(x int64) int64 { return p.FloridaSalesTax(x) }, exactSalesTax)
+@@ -135,7 +149,8 @@
+ 	once("SupplementalWithheld", first, func(x int64) int64 { return p.SupplementalWithheld(2*x, supplementalMillion-x) },
+ 		func(x int64) []*big.Rat { return []*big.Rat{percent(x, 22, 100), percent(x, 37, 100)} })
+ 	once("SelfEmploymentTax", from(500_00), func(x int64) int64 { return p.SelfEmploymentTax(x, 0) }, func(x int64) []*big.Rat {
+-		return []*big.Rat{percent(x*9235, 124, 10_000_000), percent(x*9235, 29, 10_000_000)}
++		after := minus(percent(x, 9235, 10_000), rat(31_845, 1)) // net earnings less the transitional deduction
++		return []*big.Rat{times(after, 124, 1000), times(after, 29, 1000)}
+ 	})
+ 	// The local taxes are the other way round: the specification asks for one rounding for each tax.
+ 	t.Run("separate roundings", func(t *testing.T) {
+diff -ruN -x .lake -x packet -x vectors.txt -x rules.sexp base/taxes/taxes_test.go kept-15/taxes/taxes_test.go
+--- base/taxes/taxes_test.go	2026-12-22 12:05:22.296657179 -0500
++++ kept-15/taxes/taxes_test.go	2026-12-22 12:36:03.223153330 -0500
+@@ -23,10 +23,10 @@
+ 		{"AdditionalMedicareWithheld", AdditionalMedicareWithheld(1000000, 19500000), 4500}, // $5,000 above $200,000
+ 		{"SupplementalWithheld", SupplementalWithheld(1000000, 99500000), 295000},           // $5,000 at each rate
+ 		{"FUTAEmployer", FUTAEmployer(1000000, 200000), 3000},                               // $5,000 below $7,000
+-		{"SelfEmploymentTax", SelfEmploymentTax(43314, 0), 6120},                            // the first profit that is taxed
+-		{"SelfEmploymentTax, wages", SelfEmploymentTax(1000000, 18450000), 26782},           // Medicare part only: 2.9% of $9,235
+-		{"CorporateIncomeTax", CorporateIncomeTax(10000000), 2100000},
+-		{"IndividualIncomeTax", IndividualIncomeTax(5040000, 0), 580000}, // end of a single bracket
++		{"SelfEmploymentTax", SelfEmploymentTax(43314, 0), 1248},                            // $433.14: 400.0048 less $318.45 = 81.5548, at 15.3%
++		{"SelfEmploymentTax, wages", SelfEmploymentTax(1000000, 18450000), 25858},           // Medicare part only: 2.9% of $8,916.55 (9,235 less 318.45)
++		{"CorporateIncomeTax", CorporateIncomeTax(10000000), 1977046},                       // $73,415.25 at 21% and $26,584.75 at 16.375%
++		{"IndividualIncomeTax", IndividualIncomeTax(5040000, 0), 580000},                    // end of a single bracket
+ 		{"IndividualIncomeTax, joint", IndividualIncomeTax(10080000, 1), 1160000},
+ 		{"IndividualIncomeTax, head", IndividualIncomeTax(6745000, 2), 774000},
+ 		{"IndividualIncomeTax, separate", IndividualIncomeTax(38435000, 3), 10329175},
