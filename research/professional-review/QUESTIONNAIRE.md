@@ -12,6 +12,11 @@ Law we rely on: s. 212.12(2)(b), Fla. Stat. (2026)
 - 10 percent: "with an additional 10 percent of any such unpaid tax or fee for each additional 30 days, or fraction thereof, while the failure continues" (s. 212.12(2)(b), Fla. Stat. (2026))
 - 50 percent: "not to exceed a total penalty of 50 percent, in the aggregate, of any unpaid tax or fee" (s. 212.12(2)(b), Fla. Stat. (2026))
 
+The rule does not test these facts. Its result is the tax only if all of them are true:
+
+- Tax was left off a return, or no return showed it, by the due date: "fails to disclose the tax or fee on the return within the time required" (s. 212.12(2)(b), Fla. Stat. (2026))
+- The tax was not left off by fraud, and the state has not reduced the penalty: "a specific penalty of 100 percent of any unreported tax or fee." (s. 212.12(2)(d), Fla. Stat. (2026))
+
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
 | Tax that was due and not paid on time | $1,250.00 | $87,654.32 | $2,400,000.00 |
@@ -86,6 +91,11 @@ Law we rely on: Rule 12A-15.012(3)(a), F.A.C.
 - .0773: "1 1/4% .0773" (Rule 12A-15.012(3)(a)1., F.A.C.)
 - .0795: "1 1/2% .0795" (Rule 12A-15.012(3)(a)1., F.A.C.)
 - .0817: "1 3/4% .0817" (Rule 12A-15.012(3)(a)1., F.A.C.)
+
+The rule does not test these facts. Its result is the tax only if all of them are true:
+
+- The dealer sells mixed drinks, with or without packaged alcohol: "sells mixed drinks or both mixed drinks and package goods" (Rule 12A-15.012(3), F.A.C.)
+- Customers are not told that prices include the tax, and the tax is not shown separately on receipts: "does not put the public on notice that tax is included in the total charge" (Rule 12A-15.012(2)(a) and (3)(a), F.A.C.)
 
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
@@ -163,18 +173,21 @@ Law we rely on: IRC 5000B(a); 26 CFR 49.5000B-1(d)(1)(i), (g) Example 1
 
 ## 8. ACA payment for unaffordable or inadequate coverage
 
-Our description: the payment for one month in which a large employer offered coverage but some full-time employees got a premium tax credit instead: one-twelfth of $5,010 for each of them, never more than the payment for offering no coverage at all.
+Our description: the payment for one month in which a large employer offered coverage but some full-time employees got a premium tax credit instead: one-twelfth of $5,010 (2026) or $5,670 (2027) for each of them, never more than the payment for offering no coverage at all.
 
-Law we rely on: IRC 4980H(b); Rev. Proc. 2025-26
+Law we rely on: IRC 4980H(b); Rev. Proc. 2025-26; Rev. Proc. 2026-22
 
+- $5,670: "the adjusted $3,000 amount under § 4980H(b)(1) is $5,670" (Rev. Proc. 2026-22, sec. 2; IRC 4980H(b)(1))
 - $5,010: "the adjusted $3,000 amount under § 4980H(b)(1) is $5,010" (Rev. Proc. 2025-26, sec. 2; IRC 4980H(b)(1))
-- 30: "full-time employees during any month shall be reduced by 30 solely for purposes of calculating" (IRC 4980H(c)(2)(D)(i))
+- $3,780: "For calendar year 2027, the adjusted $2,000 amount under § 4980H(c)(1) is $3,780" (Rev. Proc. 2026-22, sec. 2; IRC 4980H(c)(1))
 - $3,340: "the adjusted $2,000 amount under § 4980H(c)(1) is $3,340" (Rev. Proc. 2025-26, sec. 2; IRC 4980H(c)(1))
+- 30: "full-time employees during any month shall be reduced by 30 solely for purposes of calculating" (IRC 4980H(c)(2)(D)(i))
 
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
 | Full-time employees in the month | 1 | 12 | 60 |
 | Full-time employees who received a premium tax credit that month | 1 | 12 | 60 |
+| Calendar year of the month without coverage | 2026 | 2026 | 2027 |
 | **Your result** | | | |
 
 1. Is the description right for an ordinary business? 
@@ -401,9 +414,15 @@ Law we rely on: s. 213.24(3), Fla. Stat. (2026)
 - $10: "or $10 for each collection event, whichever is greater." (s. 213.24(3)(c), Fla. Stat. (2026))
 - 10 percent: "The fee is equal to 10 percent of the total amount of tax, penalty, and interest which remains unpaid after 90 days" (s. 213.24(3)(c), Fla. Stat. (2026))
 
+The rule does not test these facts. Its result is the tax only if all of them are true:
+
+- The debt comes from a return not filed on time, or from reported or audited tax not paid on time, for a tax the Department of Revenue administers: "Timely file a complete return" (s. 213.24(3)(a), Fla. Stat. (2026))
+- The full amount was not paid within 90 days after the first notice: "within 90 days following initial notification of the collection event" (s. 213.24(3)(b), Fla. Stat. (2026))
+- The department has not waived or reduced the fee because of extraordinary circumstances: "may waive or reduce the fee" (s. 213.24(3)(b), Fla. Stat. (2026))
+
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
-| Tax, penalty and interest still unpaid after 90 days | $1,250.00 | $87,654.32 | $2,400,000.00 |
+| Tax, penalty and interest of one unpaid return, payment or audit result, as still unpaid after 90 days; each one has its own fee | $1,250.00 | $87,654.32 | $2,400,000.00 |
 | **Your result** | | | |
 
 1. Is the description right for an ordinary business? 

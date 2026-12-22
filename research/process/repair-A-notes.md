@@ -35,6 +35,15 @@ Other amounts change only when a new input is not at its ordinary value: a short
 - Reverse mortgages (part of one lead) are not covered: they are loans to homeowners.
 - Many `input` repairs change what an existing input asks for, not the formula: the user must bring the right figure. The rule cannot check it.
 
+## Checks
+
+- `make verify` passed on the merge with `main` at 902277b: 0 problems in the law check, 0 of 3,761 quotes not found, only the standard axioms, all Go tests.
+- Outside cases (`make compare`): 1 of 26,770 differs. No expected value was changed.
+- `bench/differential`: the only differences are the 28,032 known ones of `FloridaApportionmentFraction` against team B, all with no factor at all.
+- `bench/hard20/compare.py 20000`: no difference in the six Florida rules. Its stored result (100,000 points) was left as it was.
+- Every amount in the table above was calculated with the old and the new kernel.
+- `EVIDENCE.md` and the files in `research/professional-review/` also change for rules of others (for example the health insurance payment, $8,350 to $9,450): the copies on `main` were older than its own rules.
+
 ## Two findings about the proofs
 
 - **A plan may contain no number except 0 and 1** (`Plan.wellFormed`). The first version of the new inputs broke this: it passed $50,000 and 365 days from the plan. The check was right and was not loosened. The inputs now have 0 for the ordinary case: exemption that other members of the group have, days of a short year, value of other security.
