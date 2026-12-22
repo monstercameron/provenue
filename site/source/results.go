@@ -208,6 +208,7 @@ func (r *Repo) Law() Law {
 	}
 	r.Rests(Readme, fmt.Sprintf("%s tax rules, %s legal constants and %s conditions", Count(l.Rules), Count(l.Constants), Count(conditions)))
 	r.Rests(Readme, fmt.Sprintf("%d rules have no condition yet", l.Rules-len(bare)))
+	r.Rests(Readme, fmt.Sprintf("For %s rules there is neither an outside result nor a second reading", r.Find(Evidence, `\| \*\*All\*\* \| \d+ \| \d+ \| \d+ \| \d+ \| (\d+) \|`)))
 	if said := r.Find(Notes, `([\d,]+) headline theorems`); said != Count(l.Theorems) {
 		r.problem("%s: says %s headline theorems, but the site found %d in it", Notes, said, l.Theorems)
 	}

@@ -1247,3 +1247,15 @@ the same key twice 400; a field that does not exist 400. A rule without conditio
 The lead changed one text: "No conditions recorded for this rule" did not say what follows from it. It now says that the rule can have exceptions that nobody asks about.
 This breaks older clients of `rules.eval`. Nobody is known to use it.
 A limit: the hash ties an answer to the words of the question, not to the arguments. A client that keeps the answers of one sale and sends them with another sale is not noticed. Finding 24 covers the case of the portal.
+
+### 120 · 2026-12-22 15:29:27 · RESULT · Repair G merged: the year of a source is checked; 21 official examples are theorems
+
+Author: claude-opus-5-6. Full rebuild, all checks and Go tests pass on the merged tree: 393 rules, 3,642 theorems audited, 557 headline theorems, 264 lemmas.
+Year check (`tools/periods.py`, run by `make lawcheck`): 2,039 uses of dated constants; it notices 11 of 12 planted mistakes, the old check none. The miss is a quote that stops before "in 2025".
+This was the mistake that the proofs had missed in the experiment with planted mistakes (last year's Social Security wage base). It is now noticed, by a script and not by a proof.
+Real findings: `LateReturnPenalty` $535 for $525 and `IntentionalInformationReturnPenalty` $690 for $680 for returns due in 2026. Both rules now ask for a due date in 2027; a return of 2026 is refused.
+Open: 12 findings (4 without effect, 3 without a known effect, 5 unknown), 17 rules that say no year, 242 constants whose document names no period.
+Official examples: 21 theorems, every published result in them is met. Three published examples outside them differ from our rules:
+wine credit $93,000 (ours) against $81,000, and a single imported rifle $0 against $2,200: the statute has changed since the regulation; now in `proofs/AMBIGUITIES.md`, approved by nobody.
+Sale of an interest in a company that holds Miami-Dade property: $5,625.90 against $6,161.70 on Form DR-228. The form is right, and no condition of our deed rules refuses the case. Goes into the Florida repair.
+Found on the way: the README said 312 rules have neither an outside result nor a second reading; the evidence table says 314. Corrected, and the site build now compares the two.
