@@ -99,7 +99,7 @@ var (
 	Closing      = rpc.Query[tax.ClosingInput, tax.Closing](Registry, "tax.closing")
 	BusinessYear = rpc.Query[tax.YearInput, tax.Year](Registry, "tax.year")
 	// FreelancerReturn answers for one kind of taxpayer and refuses everyone else with reasons. A new version gets a new procedure name.
-	FreelancerReturn = rpc.Query[freelancer.Request, freelancer.Response](Registry, "freelancer.return.v1")
+	FreelancerReturn = rpc.Query[freelancer.Request, freelancer.Response](Registry, "freelancer.return.v2")
 	// FreelancerQuestions lists what FreelancerReturn must be told.
-	FreelancerQuestions = rpc.Query[Empty, QuestionList](Registry, "freelancer.questions.v1")
+	FreelancerQuestions = rpc.Query[Empty, QuestionList](Registry, "freelancer.questions.v2")
 )

@@ -11,7 +11,7 @@ An API and a small tax portal sit on top.
 The question behind it: if AI agents can now write proofs, should ordinary business software be backed by them?
 
 **[Project site](https://monstercameron.github.io/provenue/)** · **[Demo in the browser](https://monstercameron.github.io/provenue/demo/)**: run an invented company whose software asks the proved rules before it hires, buys or pays ([how it works](demo/README.md))
-**[A freelancer's federal return for 2026](https://monstercameron.github.io/provenue/freelancer/)**: three amounts and 33 questions in, every line of the return with its reasons out, or a refusal ([how it was checked](bench/return/README.md))
+**[A freelancer's federal return for 2026](https://monstercameron.github.io/provenue/freelancer/)**: three amounts and 38 questions in, every line of the return with its reasons out, or a refusal ([how it was checked](bench/return/README.md))
 
 > **Not tax advice, and not for filing.** A proof shows that code matches a written specification. It cannot show that the specification reads the
 > law the way a court or tax agency would. No tax professional has reviewed this work.

@@ -884,3 +884,13 @@ Review 005 of the proved business layer, by a model of another provider: 6 numbe
 Of seven faults planted in the plans, Lean caught five and the Go tests four. One passed everything: a whole tax line removed from the plan. The theorem "the total is the sum of all lines" cannot see a missing line.
 
 What this says about the method: moving decisions into proved plans did not make them right. The two findings with wrong amounts are again questions that nobody asked.
+
+### 085 · 2026-12-22 13:26:03 · FINDING · The freelancer return let 33 of 200 out-of-scope people through; five questions added
+
+Test: 240 people described in plain words by the blind author; a model of the same provider, in a fresh session, read each one without the label and ticked our 33 questions. Of 200 people out of scope 155 were refused by a question and 12 by the amounts. 17 got a result beside a sentence that was not true for them ("the expenses are deductible"), and 16 got a result with no warning at all. One of 40 people in scope was refused by mistake.
+
+The page was published for these minutes with that gap. The proof `freelancer_refuses` was valid all the time: it says that every question is enforced, not that the list of questions is complete. The comparison with 166 facts, which the lead made by reading both lists, had missed the same gaps; reading a list is weaker than letting somebody use it.
+
+Changes: 38 questions, version `us-freelancer-2026.v2`, procedures `freelancer.return.v2` and `freelancer.questions.v2`. No proof had to be changed, because the theorems speak about the list and not about 33 entries. Details: `bench/return/reader/README.md`.
+
+A second set of 240 people is being written by a model of another provider's family that has seen neither the questions nor round 1.

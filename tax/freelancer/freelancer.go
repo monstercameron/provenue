@@ -9,7 +9,7 @@ package freelancer
 import "github.com/monstercameron/provenue/kernel"
 
 // Version names the meaning of requests and answers. It changes when a question is added or an amount can come out differently.
-const Version = "us-freelancer-2026.v1"
+const Version = "us-freelancer-2026.v2"
 
 // TaxYear is the only year supported.
 const TaxYear = 2026

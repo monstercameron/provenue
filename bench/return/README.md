@@ -22,9 +22,9 @@ calculator could share a misreading with us. No tax professional has reviewed th
 
 ## The questions
 
-The engine asks 33 questions, and a yes to any of them is refused. Whether these are the right questions is the weak point: a missing one gives a wrong
+The engine asks 38 questions, and a yes to any of them is refused. Whether these are the right questions is the weak point: a missing one gives a wrong
 amount without a warning. `blind/facts.json` is a list of 166 facts that would make the simple calculation wrong, written by the same second author before
-seeing our questions. We compared our questions with it afterwards and changed the wording of several. `blind/outscope.json` holds 240 people in plain words:
+seeing our questions. We compared our questions with it afterwards and changed the wording of several. The first test with plain descriptions then showed 33 of 200 people who should have been refused and were not; five questions were added ([reader](reader/README.md)). `blind/outscope.json` holds 240 people in plain words:
 200 out of scope, 40 unusual but in scope. `reader/` tests whether the questions catch them.
 
 ## Run it again

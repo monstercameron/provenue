@@ -136,7 +136,7 @@ func TestBusinessProcedures(t *testing.T) {
 func TestFreelancerReturn(t *testing.T) {
 	call := start(t)
 	var list api.QuestionList
-	if code, raw := call("freelancer.questions.v1", api.Empty{}, &list); code != http.StatusOK || len(list.Questions) == 0 {
+	if code, raw := call("freelancer.questions.v2", api.Empty{}, &list); code != http.StatusOK || len(list.Questions) == 0 {
 		t.Fatalf("questions: %d %.200s", code, raw)
 	}
 	in := freelancer.Request{Version: list.Version, TaxYear: 2026, GrossReceipts: 12_000_000, Expenses: 2_000_000, Answers: map[string]bool{}}
@@ -144,16 +144,16 @@ func TestFreelancerReturn(t *testing.T) {
 		in.Answers[q.ID] = false
 	}
 	var out freelancer.Response
-	code, first := call("freelancer.return.v1", in, &out)
+	code, first := call("freelancer.return.v2", in, &out)
 	if code != http.StatusOK || out.Status != freelancer.Calculated || *out.Result != *freelancer.Run(in).Result || len(out.Lines) == 0 {
 		t.Errorf("%d %.300s", code, first)
 	}
-	if _, again := call("freelancer.return.v1", in, nil); again != first {
+	if _, again := call("freelancer.return.v2", in, nil); again != first {
 		t.Error("the same request gave two answers")
 	}
 	in.Answers["spouseItemizes"] = true
 	out = freelancer.Response{}
-	if code, raw := call("freelancer.return.v1", in, &out); code != http.StatusOK || out.Status != freelancer.Refused || out.Lines != nil || out.Result != nil || len(out.Refusals) != 1 {
+	if code, raw := call("freelancer.return.v2", in, &out); code != http.StatusOK || out.Status != freelancer.Refused || out.Lines != nil || out.Result != nil || len(out.Refusals) != 1 {
 		t.Errorf("a refusal: %d %.300s", code, raw)
 	}
 }

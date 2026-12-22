@@ -292,6 +292,11 @@ input|formerEmployer|0|2
 input|cooperative|0|2
 input|lossesCarried|0|2
 input|foreign|0|2
+input|inventory|0|2
+input|specialIncome|0|2
+input|receiptsWrong|0|2
+input|expensesWrong|0|2
+input|paymentsWrong|0|2
 input|wages|0|2
 input|investments|0|2
 input|otherIncome|0|2
@@ -325,6 +330,11 @@ step|askFormerEmployer||formerEmployer|0:0|||Shown=hidden|Period=year
 step|askCooperative||cooperative|0:0|||Shown=hidden|Period=year
 step|askLossesCarried||lossesCarried|0:0|||Shown=hidden|Period=year
 step|askForeign||foreign|0:0|||Shown=hidden|Period=year
+step|askInventory||inventory|0:0|||Shown=hidden|Period=year
+step|askSpecialIncome||specialIncome|0:0|||Shown=hidden|Period=year
+step|askReceiptsWrong||receiptsWrong|0:0|||Shown=hidden|Period=year
+step|askExpensesWrong||expensesWrong|0:0|||Shown=hidden|Period=year
+step|askPaymentsWrong||paymentsWrong|0:0|||Shown=hidden|Period=year
 step|askWages||wages|0:0|||Shown=hidden|Period=year
 step|askInvestments||investments|0:0|||Shown=hidden|Period=year
 step|askOtherIncome||otherIncome|0:0|||Shown=hidden|Period=year
