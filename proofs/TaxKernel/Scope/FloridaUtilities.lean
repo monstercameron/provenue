@@ -1,0 +1,30 @@
+import TaxKernel.Common
+/-! Conditions of the rules in `Florida/Utilities.lean` that came out of the comparison with the blind lists of facts. See `Scope.lean`. -/
+namespace TaxKernel.Scope
+open TaxKernel
+/-- A condition quoted from a chapter of the Florida Statutes. -/
+private def fla (chapter text cite quote : String) : Condition := ⟨text, cite ++ ", Fla. Stat. (2026)", "florida/statutes/txt/ch" ++ chapter ++ ".txt", quote⟩
+/-- A condition quoted from another archived Florida document. -/
+private def doc (file text cite quote : String) : Condition := ⟨text, cite, "florida/" ++ file, quote⟩
+def floridaUtilities : List (String × List Condition) :=
+  [("FloridaLocalCommunicationsTax",
+     [fla "202" "The service begins or ends in Florida and is billed to an address in the city or county; for a mobile phone, where it is mainly used" "s. 202.19(4)" "Originate or terminate in this state",
+      fla "202" "The charge is not for satellite television or radio received directly by the customer" "s. 202.19(6)" "does not apply to any direct-to-home satellite service",
+      fla "202" "The customer has no direct-pay permit, which limits the local tax on calls from other states to $25,000 a year" "s. 202.19(7)" "shall not exceed $25,000 per calendar year"]),
+   ("FloridaGasIndexTax",
+     [fla "203" "The company is paid for selling or carrying gas to a final customer in Florida" "s. 203.01(1)(e)1."
+        "receives payment for the sale or transportation of natural or manufactured gas to a retail consumer in this state",
+      fla "203" "The company runs local gas distribution lines and is not an interstate pipeline under federal regulation" "s. 203.012(1)" "owning or operating local electric or natural or manufactured gas utility distribution facilities"]),
+   ("FloridaFuelTax",
+     [fla "206" "The fuel leaves a terminal by truck, enters Florida or is blended here, so that tax falls due; fuel in the tank of an arriving vehicle does not count" "ss. 206.41, 206.87(2)"
+        "removal of diesel fuel in this state from a terminal",
+      doc "rules/12B-5.050.txt" "The sale is not exempt, such as at least 500 gallons to the federal government or fuel for farm equipment" "Rule 12B-5.050(3), F.A.C." "500 gallons or more per delivery",
+      fla "206" "The diesel is not dyed for untaxed use" "s. 206.874(1)(a)" "satisfies the dyeing and marking requirements",
+      doc "pubs/fuel_2026_chart.txt" "The gasoline is sold or used in Miami-Dade County" "2026 Fuel Tax Rates, Exhibit B" "Miami-Dade   $0.220    $0.00125    $0.01     $0.06      $0.03     $0.099    $0.199    $0.159    $0.040       $0.42025"]),
+   ("FloridaSurplusLinesTax",
+     [fla "626" "The policy is placed by a licensed Florida surplus lines agent with an insurer that is not admitted in Florida" "s. 626.932(1)" "surplus lines agent shall collect from the insured",
+      fla "626" "If the policy covers risks in several states, Florida is the home state of the insured" "s. 626.932(3)" "state is the home state",
+      fla "626" "The policy does not insure a state agency, county or city, nor certain ships, cargo or aircraft" "s. 626.932(4)" "risks of the state government or its agencies, or of any county or municipality"]),
+   ("FloridaSurplusLinesServiceFee",
+     [fla "626" "The policy is placed by a licensed surplus lines agent and reported to the Florida Surplus Lines Service Office" "s. 626.921(3)(f)" "each surplus lines policy or document reported"])]
+end TaxKernel.Scope
