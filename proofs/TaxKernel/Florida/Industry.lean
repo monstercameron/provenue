@@ -405,19 +405,20 @@ def citrusWeight : Rule :=
 /-- **Citrus: whole boxes cost whole cents, by box or by weight, and no rate passes the statutory maximum.**
 Law: s. 601.15(3)(a): "may not exceed 36 cents per box" (grapefruit), "7 cents" and "25 cents" (oranges, fresh and processed), "16 cents" and "25 cents" (tangerines and hybrids, fresh and processed); (3)(b): the weights "deemed the equivalent of
 one standard-packed box".
-Says: n boxes of processed oranges cost 12n cents, fresh ones 5n, any other fruit 7n; the same fruit by weight (90, 85, 95 or 90 pounds a box) costs the same. Each set rate is at or below its maximum.
+Says: n boxes of processed oranges cost 12n cents, fresh ones 5n, and grapefruit, tangerines and hybrids 7n, fresh or processed; the same fruit by weight (90, 85, 95 or 90 pounds a box) costs the same. Both rules are checked for all eight combinations of fruit and use. Each set rate is at or below its maximum.
 Why: a packer may count boxes and a processor weighs trucks; the two routes must agree. The comparison with the maximum checks figures that come from a budget table against the statute.
 Limits: the 2026-27 column is headed "Proposed"; the order that sets the rates was not found, so the rates are a condition of both rules. Under s. 601.15(3)(e) last year's equal rates continue if none is made. Imported citrus products (s. 601.155) are not covered. -/
 theorem citrus_correct (n : Int) :
-    citrus.run [100 * n, 0, 1] = 12 * n ∧ citrus.run [100 * n, 0, 0] = 5 * n ∧ citrus.run [100 * n, 1, 0] = 7 * n ∧ citrus.run [100 * n, 2, 1] = 7 * n ∧
-    citrusWeight.run [90 * n, 0, 1] = 12 * n ∧ citrusWeight.run [90 * n, 0, 0] = 5 * n ∧ citrusWeight.run [85 * n, 1, 0] = 7 * n ∧ citrusWeight.run [95 * n, 2, 1] = 7 * n ∧ citrusWeight.run [90 * n, 3, 0] = 7 * n ∧
+    citrus.run [100 * n, 0, 0] = 5 * n ∧ citrus.run [100 * n, 0, 1] = 12 * n ∧ (∀ use, use = 0 ∨ use = 1 → citrus.run [100 * n, 1, use] = 7 * n ∧ citrus.run [100 * n, 2, use] = 7 * n ∧ citrus.run [100 * n, 3, use] = 7 * n) ∧
+    citrusWeight.run [90 * n, 0, 0] = 5 * n ∧ citrusWeight.run [90 * n, 0, 1] = 12 * n ∧
+    (∀ use, use = 0 ∨ use = 1 → citrusWeight.run [85 * n, 1, use] = 7 * n ∧ citrusWeight.run [95 * n, 2, use] = 7 * n ∧ citrusWeight.run [90 * n, 3, use] = 7 * n) ∧
     orangeFresh.value ≤ 7 ∧ orangeProcessed.value ≤ 25 ∧ grapefruitFresh.value ≤ 36 ∧ grapefruitProcessed.value ≤ 36 ∧ specialtyFresh.value ≤ 16 ∧ specialtyProcessed.value ≤ 25 := by
-  have e : ∀ q, citrus.run [q, 0, 1] = (q * 12 + 100 / 2) / 100 ∧ citrus.run [q, 0, 0] = (q * 5 + 100 / 2) / 100 ∧ citrus.run [q, 1, 0] = (q * 7 + 100 / 2) / 100 ∧ citrus.run [q, 2, 1] = (q * 7 + 100 / 2) / 100 :=
-    fun _ => ⟨rfl, rfl, rfl, rfl⟩
-  have w : ∀ q, citrusWeight.run [q, 0, 1] = (q * 12 + 90 / 2) / 90 ∧ citrusWeight.run [q, 0, 0] = (q * 5 + 90 / 2) / 90 ∧ citrusWeight.run [q, 1, 0] = (q * 7 + 85 / 2) / 85 ∧
-      citrusWeight.run [q, 2, 1] = (q * 7 + 95 / 2) / 95 ∧ citrusWeight.run [q, 3, 0] = (q * 7 + 90 / 2) / 90 := fun _ => ⟨rfl, rfl, rfl, rfl, rfl⟩
-  rw [(e _).1, (e _).2.1, (e _).2.2.1, (e _).2.2.2, (w _).1, (w _).2.1, (w _).2.2.1, (w _).2.2.2.1, (w _).2.2.2.2]
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide, by decide, by decide, by decide, by decide⟩ <;> omega
+  have boxes : ∀ r : Int, (100 * n * r + 100 / 2) / 100 = r * n := fun r => by rw [Int.mul_assoc, Int.mul_comm n r]; omega
+  have pounds : ∀ r w : Int, (w = 90 ∨ w = 85 ∨ w = 95) → (w * n * r + w / 2) / w = r * n := fun r w h => by
+    rw [Int.mul_assoc, Int.mul_comm n r]; rcases h with h | h | h <;> subst h <;> omega
+  refine ⟨boxes 5, boxes 12, ?_, pounds 5 90 (by decide), pounds 12 90 (by decide), ?_, by decide, by decide, by decide, by decide, by decide, by decide⟩
+  · rintro use (h | h) <;> subst h <;> exact ⟨boxes 7, boxes 7, boxes 7⟩
+  · rintro use (h | h) <;> subst h <;> exact ⟨pounds 7 85 (by decide), pounds 7 95 (by decide), pounds 7 90 (by decide)⟩
 
 /-! ## Insurers -/
 

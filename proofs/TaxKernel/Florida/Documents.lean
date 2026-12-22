@@ -141,6 +141,15 @@ theorem document_rates :
     deedOther.rule.run [10000000] = 70000 ∧ deedOther.rule.run [10000001] = 70070 ∧ mortgage.run [10000000, 0] = 35000 ∧
     intangible.run [10000000, 0, 10000000, 0] = 20000 ∧ intangible.run [10000000, 0, 8000000, 0] = 16000 := by decide +kernel
 
+/-- **Official example: the note, the bond and the deeds of Form DR-228.**
+Law: worksheet of Form DR-228 (florida/pubs/dr228.txt): "A note of $252,150 is executed" with "2,522 (taxable $100 units) x $.35 = $882.70"; "A corporate bond in the amount of $100,000" with "1,000 (taxable $100 units) x $.35 = $350.00"; a deed to property in any other
+county than Miami-Dade "is delivered for consideration of $404,105" with "4,042 (taxable $100 units) x $.70 = $2,829.40"; a transfer for "$535,750" with "5,358 (taxable $100 units) x $.70 = $3,750.60".
+Says: the rules give $882.70, $350.00, $2,829.40 and $3,750.60.
+Why: all inputs and results are copied from the form. Three of the four amounts are not whole hundreds, so they test that a started $100 counts in full.
+Limits: the last amount is the form's example for the sale of an interest in a conduit entity, a company that received the real property without full payment. Such a sale is taxed at 70 cents also in Miami-Dade (s. 201.02(1)(b)2., Fla. Stat.). Our Miami-Dade deed rules are about deeds and do not cover it. -/
+theorem documents_official :
+    note.run [25215000] = 88270 ∧ note.run [10000000] = 35000 ∧ deedOther.rule.run [40410500] = 282940 ∧ deedOther.rule.run [53575000] = 375060 := by decide +kernel
+
 def documentRules : List Rule := [deedOther.rule, mortgage, note, intangible]
 def documentParams : List Param := [deedRate, noteRate, noteCap, intangibleRate]
 end TaxKernel.Florida

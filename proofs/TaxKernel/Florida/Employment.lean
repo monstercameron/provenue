@@ -51,6 +51,15 @@ theorem reemployment_official (w : Int) (h : 700000 ≤ w) :
     (min w (max 0 (700000 - 0)) * 2700 + 100000 / 2) / 100000 = 18900 ∧ (min w (max 0 (700000 - 0)) * 5400 + 100000 / 2) / 100000 = 37800
   omega
 
+/-- **Official example: $5,000 paid before the business changed hands leaves $2,000 to tax.**
+Law: Department of Revenue, Reemployment Tax Employer Handbook, RT-800002 (florida/pubs/rt800002.txt): "One of the employees has been paid $5,000 in the first quarter and will earn $5,000 in the second quarter", "the successor will only have to pay reemployment tax on $2,000 for the second quarter"; and for an
+employee who moved from New York and "earns $4,000 in the second quarter": "the tax payment to Florida would be based on wages of $2,000".
+Says: at every rate, the tax on $5,000 after $5,000, and the tax on $4,000 after $5,000, is the tax on $2,000 with nothing before.
+Why: the handbook prints the taxable wages and not the tax, so the statement compares two runs of the rule and holds for every assigned rate.
+Limits: that wages paid by the previous owner or reported to another state count as earlier wages is a matter for the caller; the input asks for wages of this employer and of the previous owner only. -/
+theorem reemployment_handbook (r : Int) :
+    reemployment.run [500000, 500000, r] = reemployment.run [200000, 0, r] ∧ reemployment.run [400000, 500000, r] = reemployment.run [200000, 0, r] := ⟨rfl, rfl⟩
+
 def employmentRules : List Rule := [reemployment, reemploymentNew]
 def employmentParams : List Param := [rtWageBase, rtInitialRate]
 end TaxKernel.Florida

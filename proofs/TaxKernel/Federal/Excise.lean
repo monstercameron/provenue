@@ -398,14 +398,20 @@ def truckParts : Rule :=
     inputs := [amt "partsAndLabor" "Total price of parts and installation in the six months"]
     body := .ifLe (v 0) truckPartsFrom 0 (atRate (v 0) truckPartsRate) }
 
-/-- **Heavy truck tax: 12% of the price to the nearest cent, less the tire tax, never below zero.**
-Law: IRC 4051(a)(1): "12 percent of the amount for which the article is so sold"; 4051(d): the tire tax is "allowed as a credit".
-Says: with t the nearest cent to 12% of the price, the tax is t minus the tire tax, or zero if the tire tax is larger; a dollar of tire tax never saves more than a dollar.
-Why: the credit is taken off the tax, not off the price. Deducting it from the price would lose 88% of it. -/
+/-- **Heavy truck tax: 12% of the price, or of the price plus 4%, less the tire tax, never below zero.**
+Law: IRC 4051(a)(1): "12 percent of the amount for which the article is so sold"; 4051(d): the tire tax is "allowed as a credit". IRC 4052(b) and Publication 510, Presumptive retail sales price: "The presumed markup percentage to be used for trucks and truck-tractors is 4%."
+Says: let t be the nearest cent to 12% of the price, and m the nearest cent to 12.48%, which is 12% of the price plus 4%. Without the markup the tax is t minus the tire tax, with the markup m minus the tire tax, or zero if the tire tax is larger. In both cases a dollar of tire tax never saves more than a dollar.
+A price of $100,000 with the markup and no tire tax costs $12,480.
+Why: the credit is taken off the tax, not off the price. Deducting it from the price would lose 88% of it. The markup applies to some sales by a maker or importer and is easy to forget; without it the example would come out at $12,000.
+Limits: whether the markup applies is an input. -/
 theorem truckSale_correct (p c : Int) (hp : 0 ≤ p) (hc : 0 ≤ c) :
-    ∃ t, Nearest t (p * 12000) 100000 ∧ truckSale.run [p, c, 0] = max 0 (t - c) ∧ truckSale.run [p, 0, 0] = t ∧ truckSale.run [p, 0, 0] - c ≤ truckSale.run [p, c, 0] := by
+    ∃ t m, Nearest t (p * 12000) 100000 ∧ Nearest m (p * 12480) 100000 ∧ truckSale.run [p, c, 0] = max 0 (t - c) ∧ truckSale.run [p, c, 1] = max 0 (m - c) ∧
+      truckSale.run [p, 0, 0] = t ∧ truckSale.run [p, 0, 1] = m ∧ truckSale.run [p, 0, 0] - c ≤ truckSale.run [p, c, 0] ∧ truckSale.run [p, 0, 1] - c ≤ truckSale.run [p, c, 1] ∧
+      truckSale.run [10000000, 0, 1] = 1248000 := by
   have e : ∀ c, truckSale.run [p, c, 0] = max 0 ((p * 12000 + 100000 / 2) / 100000 - c) := fun _ => rfl
-  refine ⟨(p * 12000 + 100000 / 2) / 100000, halfUp_nearest _ 100000 (by decide), e c, ?_, ?_⟩ <;> simp only [e] <;> omega
+  have f : ∀ c, truckSale.run [p, c, 1] = max 0 ((p * 12480 + 100000 / 2) / 100000 - c) := fun _ => rfl
+  refine ⟨(p * 12000 + 100000 / 2) / 100000, (p * 12480 + 100000 / 2) / 100000, halfUp_nearest _ 100000 (by decide), halfUp_nearest _ 100000 (by decide), e c, f c, ?_, ?_, ?_, ?_, by decide +kernel⟩ <;>
+    simp only [e, f] <;> omega
 
 /-- **Truck parts: the $1,000 allowance is a cliff, not a deduction.**
 Law: IRC 4051(b)(2)(B): no tax if the total "does not exceed $1,000"; Publication 510 example: $850 and $300 of parts, "Tax of $138 (12% of $1,150)".
@@ -1191,6 +1197,22 @@ theorem excise_examples :
     tires.run [1,3501,0] = 1 := by decide +kernel
 
 /-! ## Lists for the library -/
+
+/-- **Official example: a $9 prepaid telephone card bears 27 cents of tax.**
+Law: 26 CFR 49.4251-4(e), Example 3 (federal/cfr/t26/part49.txt): "The amount of the tax is $0.27 (3% × the $9 face amount). Thus, the total paid by P is $9.27".
+Says: the rule gives $0.27 on $9.00, and price and tax together are $9.27.
+Why: the inputs and the result are copied from the regulation. The card is taxed when it is sold, on its face value. -/
+theorem phone_official : phone.rule.run [900] = 27 ∧ 900 + phone.rule.run [900] = 927 := by decide +kernel
+
+/-- **Official example: 75 pistols, 300 shotguns and a lot of cartridges.**
+Law: 27 CFR 53.159(k), Examples 2, 3 and 4 (federal/cfr/t27/part53.txt): "B sells 75 pistols which have a taxable sale price of $500 each" and the tax "is $3,750, 10 percent"; "D sold 300 shotguns which had a taxable sales price of $210 each" and the tax "is $6,930, 11 percent"; taxable sales of shells or
+cartridges "amounting to $25,500.00, incurring a tax liability of $2805".
+Says: the rule gives $3,750, $6,930 and $2,805.
+Why: one published amount for each of the three kinds of article, with its rate.
+Limits: Example 1 of the same regulation is not reproduced. There one imported rifle worth $20,000 bears $2,200. The example is from 1995; since then IRC 4182(c) frees makers and importers of fewer than 50 firearms a year, and the rule gives nothing for a single rifle. With 50 or more it gives the $2,200. -/
+theorem guns_official :
+    guns.run [75 * 50000, 0, 75, 0] = 375000 ∧ guns.run [300 * 21000, 1, 300, 0] = 693000 ∧ guns.run [2550000, 2, 0, 0] = 280500 ∧
+    guns.run [2000000, 1, 1, 0] = 0 ∧ guns.run [2000000, 1, 50, 0] = 220000 := by decide +kernel
 
 def exciseRules : List Rule :=
   [highwayFuel.rule, aviationFuel.rule, equivalents, alternativeTax, waterway.rule, heavyAnnual, heavyUse, truckSale, truckParts, tires, guzzler,
