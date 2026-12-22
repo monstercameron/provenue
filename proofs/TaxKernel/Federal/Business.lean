@@ -989,7 +989,7 @@ theorem beat_bounds (m r c re o k : Int) (hr : 0 ≤ r) (ho : 0 ≤ o) :
 /-- **At the ordinary 10.5% rate, twice taxable income is a zero-tax boundary without credits.**
 Law: IRC 59A(b)(1)(A) (10.5 percent) and 11(b) (21 percent).
 Says: for a group with no section 581 bank or registered securities dealer, no credits and regular tax of 21%, modified taxable income at most twice taxable income gives zero base erosion tax.
-Why: 10.5% is exactly half of 21%. The additional percentage point in section 59A(b)(3) changes that comparison. -/
+Why: 10.5% is exactly half of 21%. The additional percentage point in section 59A(b)(2) changes that comparison. -/
 theorem beat_zero_when (m i : Int) (h : m ≤ 2 * i) : beat.run [m, corporate.run [i], 0, 0, 0, 0] = 0 := by
   rw [beat_eval]; unfold beatSpec
   show max 0 ((max 0 m * 10500 + 100000 / 2) / 100000 - max 0 ((max 0 i * 21000 + 100000 / 2) / 100000 - max 0 (0 - (0 + (min 0 (max 0 ((max 0 m * 10500 + 100000 / 2) / 100000 - max 0 ((max 0 i * 21000 + 100000 / 2) / 100000 - max 0 (0 - (0 + 0))))) * 80000 + 100000 / 2) / 100000)))) = 0
