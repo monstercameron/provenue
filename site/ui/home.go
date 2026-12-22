@@ -118,6 +118,7 @@ func (s *Site) faultSummary() h.Node {
 	r.Rests(source.Mutation, "The rows do not compare proofs with tests.")
 	r.Rests(source.Readme, "On this measure proofs show no advantage over good tests.")
 	r.Rests(source.Mutation, "It misses none of the 410 and 459 faults")
+	more := func(pattern string) string { return r.Find(source.Mutation, pattern) }
 	first, _ := r.FirstFaults()
 	latest, _ := r.Faults()
 	proved, _ := split(first)
@@ -125,7 +126,9 @@ func (s *Site) faultSummary() h.Node {
 	return s.md("We put one small fault at a time into the code, for example a plus sign in place of a minus sign, and looked whether a check noticed. In the first run the theorems missed %s of the faults that change an answer. "+
 		"The quick tests of the two ordinary versions missed %s.\n\n"+
 		"Both sides were then improved. The repaired theorems and [a strong set of tests](repo:bench/control/STRONG.md) for the ordinary versions miss **no** planted fault that changes an answer. "+
-		"The strong tests took an agent about ten minutes to write. Their author had seen the faults that the quick tests missed, as we had for the theorems.", shares(proved), shares(ordinary))
+		"The author of the strong tests had seen the faults that the quick tests missed, as we had for the theorems.\n\n"+
+		"A reviewer then tried %s faults of other kinds. %s of them passed the strong tests. The %s that can be written in our rule language all broke the proofs, but so did %s edits that change nothing ([review](repo:research/reviews/004-additions.md)).",
+		shares(proved), shares(ordinary), more(`then planted (\d+) faults`), more(`(\d+) passed the strong tests`), more(`the (\d+) that can be written`), more(`so did (\d+ of \d+) harmless`))
 }
 
 // entry is a line of the account: a description and a figure.

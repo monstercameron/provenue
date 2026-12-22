@@ -179,7 +179,7 @@ func (c *Company) advisePayroll(d *desk, p *Payroll) {
 			steps[1].Money(), len(steps)-1, steps[len(steps)-1].Money(), steps[len(steps)-1].Args[1]), steps...)
 	}
 	person := d.ask("Nothing of the withheld tax is paid over, and the owner is responsible", "trustFund_correct", "TrustFundRecoveryPenalty", int64(p.withheldIncomeTaxes), int64(p.employeeShare), 0, 1)
-	p.find(fmt.Sprintf("%s of this money is the employees'. If it were spent on something else, the owner would owe %s in person. That is why it leaves the free cash today.", p.Withheld, person.Money()), person)
+	p.find(fmt.Sprintf("%s of this money is the employees'. If it were spent on something else, a person who is responsible for paying it over and willfully does not could owe %s in person. That is why it leaves the free cash today.", p.Withheld, person.Money()), person)
 }
 
 // steps asks a rule about every value of one argument from lo to hi and keeps the first answer and each answer that differs from the one before. This is how

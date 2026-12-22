@@ -712,3 +712,26 @@ Both are in `research/federal.json` and were made on the first morning, before a
 1. The note on the $400 test for self-employment tax said that $433.13 is the first profit that is taxed. 0.9235 x 433.13 = 399.995555, so it is $433.14. The rule had already been corrected (`research/process/se400/`); the record from which the error came had not.
 2. The record on the ACA employer payment said that no 2027 amount was to be found. It is $3,780, in the Internal Revenue Bulletin 2026-22, which is archived. The preparation of the law-change experiment found it.
 The old statements stay visible in the correction.
+
+### 069 · 2026-12-22 12:29:18 · RESULT · Review 004 answered: 8 points accepted, 0 rejected, 1 of them open; the demo had used the wrong year
+
+Fourth adversarial review (`research/reviews/004-additions.md`), by a model of the Claude Sonnet line, about everything added since review 003.
+
+**The error in the demo.** Its best decision, "wait with hiring until December", priced the possible health coverage payment of 2027 with the amount of 2026: $70,140 instead of $79,380. The rule was proved, the question to it was about another year, and nothing in the rule asked for the year. The demo and our notes even said that no 2027 amount was to be had;
+it was in our own archive. Fix: the year is an input of both payment rules, with the four published amounts derived from the statute's formula in one theorem. General consequence, now in `proofs/PROCESS.md`: a rule with an amount that changes over time asks for the year or states the dates for which it holds.
+
+**What "caught" means.** The reviewer made five harmless edits to proved rules; all five broke the build. So a broken proof is not evidence of a wrong answer. Our own table had said this (68 of 74 harmless changes rejected, against 5 of 46 for the quick tests), but the summary sentences had not.
+
+**In favour of proofs.** Of 20 new faults of kinds that the strong tests' author had not seen, 6 passed the strong tests. All 12 that can be written in the rule language broke a proof, and three kinds (clock, shared state, floating point) cannot be written in it at all.
+
+Other corrections: closing date of the instalment plan (April 30, not June); "outside reviewer" is now "another AI agent"; `PROCESS.md` starts with a table of what exists.
+
+One mistake while fixing: the first version of the new rule used a choice inside a product. The proofs passed, but the Go printer refused it ("statement form in value position"). The choice now has its own line.
+
+### 070 · 2026-12-22 12:29:18 · FINDING · First comparison of blind fact lists with the rules: one wrong result in 92 rules, hundreds of silent conditions
+
+Lists 3 and 4 (92 rules, 1,214 facts, conditions and exceptions), compared by one agent (`research/facts/compare/`): 428 covered, 271 only in a description, 463 missing, 1 wrong, 51 not our concern. After merging those that need the same repair: 261 repairs, of which 206 are a condition to state, 48 a further input, 6 a new rule and 1 a formula.
+
+The wrong one: `PensionStartupCredit` grants the $500 minimum to a plan without any eligible lower-paid employee; IRC 45E gives nothing there.
+
+This supports what review 003 found in its sample: the arithmetic is rarely wrong, the scope often goes unsaid. The comparison's author did not reread the law around most quotes, so each repair has to read the passage first. Lists 1, 2, 5, 6 and 7 are being compared.

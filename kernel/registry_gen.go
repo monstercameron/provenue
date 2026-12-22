@@ -326,24 +326,26 @@ var Rules = []Rule{
 	},
 	{
 		Name: "AcaPaymentNoCoverage", Title: "ACA payment for not offering coverage", Jurisdiction: "federal", Category: "payroll",
-		Unit: "cents", Doc: "the payment for one month in which a large employer did not offer coverage to at least 95% of full-time employees and at least one of them got a premium tax credit: one-twelfth of $3,340 for each full-time employee after the first 30.",
-		Law:     "IRC 4980H(a), (c)(1), (c)(2)(D); Rev. Proc. 2025-26",
+		Unit: "cents", Doc: "the payment for one month in which a large employer did not offer coverage to at least 95% of full-time employees and at least one of them got a premium tax credit: one-twelfth of $3,340 (2026) or $3,780 (2027) for each full-time employee after the first 30.",
+		Law:     "IRC 4980H(a), (c)(1), (c)(2)(D); Rev. Proc. 2025-26; Rev. Proc. 2026-22",
 		Records: []string{"fed-aca-4980h-a"},
 		Inputs: []Input{
 			{Name: "fullTime", Unit: "count", Min: 0, Max: 5_000_000, Doc: "Full-time employees in the month"},
+			{Name: "year", Unit: "choice:2026,2027", Min: 0, Max: 1, Doc: "Calendar year of the month without coverage"},
 		},
-		call: func(a []int64) (int64, error) { return AcaPaymentNoCoverage(a[0]) },
+		call: func(a []int64) (int64, error) { return AcaPaymentNoCoverage(a[0], a[1]) },
 	},
 	{
 		Name: "AcaPaymentInadequateCoverage", Title: "ACA payment for unaffordable or inadequate coverage", Jurisdiction: "federal", Category: "payroll",
-		Unit: "cents", Doc: "the payment for one month in which a large employer offered coverage but some full-time employees got a premium tax credit instead: one-twelfth of $5,010 for each of them, never more than the payment for offering no coverage at all.",
-		Law:     "IRC 4980H(b); Rev. Proc. 2025-26",
+		Unit: "cents", Doc: "the payment for one month in which a large employer offered coverage but some full-time employees got a premium tax credit instead: one-twelfth of $5,010 (2026) or $5,670 (2027) for each of them, never more than the payment for offering no coverage at all.",
+		Law:     "IRC 4980H(b); Rev. Proc. 2025-26; Rev. Proc. 2026-22",
 		Records: []string{"fed-aca-4980h-b"},
 		Inputs: []Input{
 			{Name: "fullTime", Unit: "count", Min: 0, Max: 5_000_000, Doc: "Full-time employees in the month"},
 			{Name: "credited", Unit: "count", Min: 0, Max: 5_000_000, Doc: "Full-time employees who received a premium tax credit that month"},
+			{Name: "year", Unit: "choice:2026,2027", Min: 0, Max: 1, Doc: "Calendar year of the month without coverage"},
 		},
-		call: func(a []int64) (int64, error) { return AcaPaymentInadequateCoverage(a[0], a[1]) },
+		call: func(a []int64) (int64, error) { return AcaPaymentInadequateCoverage(a[0], a[1], a[2]) },
 	},
 	{
 		Name: "LateDepositPenalty", Title: "Penalty for a late payroll tax deposit", Jurisdiction: "federal", Category: "penalty",
@@ -4499,8 +4501,8 @@ var Rules = []Rule{
 	},
 	{
 		Name: "AcaPaymentNoCoverageYear", Title: "Yearly payment for not offering health coverage", Jurisdiction: "federal", Category: "payroll",
-		Unit: "cents", Doc: "twelve monthly payments for not offering health coverage, for an employer with the same number of full-time employees in every month of this year and last year; zero below 50 employees.",
-		Law:     "IRC 4980H(a), (c)(1), (c)(2)(D); Rev. Proc. 2025-26",
+		Unit: "cents", Doc: "twelve monthly payments for not offering health coverage, for an employer with the same number of full-time employees in every month of 2025 and 2026; zero below 50 employees.",
+		Law:     "IRC 4980H(a), (c)(1), (c)(2)(D); Rev. Proc. 2025-26; Rev. Proc. 2026-22",
 		Records: []string{"fed-aca-4980h-a", "fed-aca-ale-status"},
 		Inputs: []Input{
 			{Name: "fullTime", Unit: "count", Min: 0, Max: 5_000_000, Doc: "Full-time employees, the same number in every month"},

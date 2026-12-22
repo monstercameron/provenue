@@ -4,6 +4,23 @@ Written 2026-12-22 after the project owner's second critique and three outside r
 
 **No proof reaches the law, because the law is English.** What we can do is make each link between the English and the program explicit, use the strongest check available for that link, and show the reader which checks a rule has passed.
 
+## What exists today
+
+This page describes the process we want. Step by step, on 2026-12-22:
+
+| Step | State |
+|---|---|
+| 1 Blind lists of facts | written for 322 rules; the comparison with our rules is under way |
+| 2 Inputs and conditions | 62 conditions with passages, asked by the portal; most rules have none yet |
+| 3 Second specifications | twenty hard rules by an earlier method, one rule by this one; `proofs/Spec/` is being built on a branch |
+| 4 Theorem that fixes the answer | being written on the same branch |
+| 5 Official answers held back | done for the outside comparison; it reaches 59 rules |
+| 6 Way to the rule | proved plans for city, period and totals; the calendar of due dates is ordinary code |
+| 7 Ambiguities | started |
+| 8 Professional review | nobody yet |
+
+The marks below are shown nowhere yet.
+
 ## What went wrong under version 1
 
 | Error | Theorems were valid? | Who found it | Which step would have stopped it |
@@ -12,6 +29,7 @@ Written 2026-12-22 after the project owner's second critique and three outside r
 | 17 of 1,323 planted faults not noticed | yes, but they allowed more than one answer | fault planting | a theorem that fixes the answer (step 4) |
 | Wrong city, wrong period in the portal | no theorem there | a person looking at the page | proved rules for places and periods (step 6) |
 | Minimum tax input that did not say which line of the form it means | yes | a second specification | agreed facts (step 2) |
+| Health coverage payment of 2027 computed with the amount of 2026 | yes | a reviewer of the demo | the year as an input (step 2) |
 | 20 of 40 random rules leave out a condition | yes | an outside reader of the law | the blind list of facts (step 1) |
 
 The last line is the important one. The second specifications of twenty hard rules ([bench/hard20](../bench/hard20/README.md)) found no wrong calculation and no missing condition, although the reviewer then found missing conditions in half of another sample. The reason: we had given the second author **our list of inputs**. Whoever
@@ -22,10 +40,12 @@ gets our inputs inherits our blind spots. So the second author must start earlie
 1. **Blind list of facts.** A second author gets the name of the tax and the citation, nothing else of ours. They list from the law: every fact that changes the amount, every condition for the rule to apply, every exception, who pays, the period, effective and end dates, and every step of rounding, each with the
    words of the law. The list is compared with our inputs and conditions. Every difference is settled by the text and recorded.
 2. **Agreed interface.** What a user can state becomes an **input**. What decides whether the rule applies at all becomes a **condition**: a yes-or-no statement with its passage, which the portal asks before it shows an amount. Nothing that matters may live only in a description.
+   **The year is part of the interface**: a rule with an amount that changes over time takes the year or period as an input, or states as a condition for which dates it holds.
 3. **Second specification.** The second author writes the rule in plain Lean (`proofs/Spec/`), clause by clause in the order of the law, each clause with its words. They see the interface and the law, not our rule, our theorems or our notes. A rule
    with a threshold or a rounding step gets two second authors from two providers. Files in `Spec/` cannot import ours; the build checks this.
 4. **One theorem that fixes the answer.** For every accepted input, our rule equals a function that does not mention our rule or our constants. If the function is the second specification, this is an *agreement*; if it is our own restatement of the law, the rule is only *fixed*. If Lean finds a counterexample, the counterexample
-   says which passage to read. Whoever was wrong corrects their side, and the case is logged. The two
+   says which passage to read. Whoever was wrong corrects their side, and the case is logged. An exception that the second
+   specification knows and our rule does not ask about must be an input or a condition of our rule; an agreement that is proved with the exceptions switched off does not count. The two
    **lists of doubtful points** are compared as well: a choice that only one author names is a difference even when all amounts agree, because two authors can make the same mistake.
 5. **Official answers held back.** Tables and worked examples of the authorities are collected by somebody else and are not shown to the authors of the rule or of the specification before both are finished.
 6. **The same for the way to the rule.** Which city, which period, which rounding: these choices are rules too and go through steps 1 to 4.
@@ -35,7 +55,7 @@ gets our inputs inherits our blind spots. So the second author must start earlie
 ## First test: the $400 rule
 
 Five authors wrote the self-employment tax from the law alone. Compared in Lean with our old rule, four of the five specifications expose the error at $433.13. The fifth, a small model, makes **the same error as we did** and would have confirmed the wrong rule; only its list of doubtful points shows that a choice was
-made. The current rule is proved equal to two of the specifications for every input. The task was written after the error was known, so this is a check that the process can work and not a measurement ([the trial](../research/process/se400/README.md)).
+made. A hand copy of the current rule is proved equal to two of the specifications for all amounts of zero or more, for a person to whom no personal exception applies (clergy, some religious groups, nonresident aliens). The task was written after the error was known, so this is a check that the process can work and not a measurement ([the trial](../research/process/se400/README.md)).
 
 ## What a rule may claim
 

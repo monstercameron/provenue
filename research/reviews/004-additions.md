@@ -90,7 +90,7 @@ Ran `research/process/se400/run.sh`: exit 0, output identical to `result.txt`.
 | `demo/engine/month.go:182` | "the owner would owe $32,120.16 in person" | 26 U.S.C. 6672 needs a responsible person who acts willfully; the engine passes `willful = 1` | "a person responsible for paying it over who willfully did not could owe $32,120.16" |
 | `README.md:29` | "An outside reviewer drew 40 rules … and worked them by hand" | Reads as a person. It was an AI model running scripts | "Another AI agent drew 40 rules … and worked them from the statutes" |
 | `README.md:32` | "The errors that reached a page were in the code that calls the rules …, where there was no proof." | False: the $433.13 error was in a proved rule shown by the portal; review 003 found errors in proved rules now online; finding 1 reaches a page through a proved rule | "Some errors that reached a page were in calling code; others were in proved rules." |
-| `README.md:31` | "the proofs 1.3%" then "([details](bench/mutation/RESULTS.md))" | The linked file shows 0.0% and no 1.3%; that figure is in `RESULTS-first-run.md` | Link both |
+| `README.md:31` | "the proofs 1.3%" then a link to `bench/mutation/RESULTS.md` | The linked file shows 0.0% and no 1.3%; that figure is in `RESULTS-first-run.md` | Link both |
 | `bench/mutation/RESULTS.md` | "On this measure strong tests and proofs are equal." | Different samples, different meaning of "caught" (findings 3, 4) | "Neither missed a visible fault of the planted kinds." |
 
 ### 9. Fact lists: 12 random quotes
@@ -112,3 +112,18 @@ Drawn: apportionment exceptions; recurring item exception; FIRPTA maximum liabil
 ## Not done
 
 Go wrapper code and hand edits to printed Go were not fault tested. The demo's payroll amounts and price search were run but not recomputed.
+
+## Answers of the lead
+
+Answered the same day. 8 points accepted, 0 rejected; points 9 and 10 ask for nothing.
+
+1. **Accepted.** `AcaPaymentNoCoverage` and `AcaPaymentInadequateCoverage` now ask for the year. The amounts for 2027 ($3,780 and $5,670) carry quotes from Rev. Proc. 2026-22, and `aca_amounts` derives all four amounts from the formula of the statute. The demo asks about 2027 and gives $79,380. Its headline says that the
+   cost arises only without health coverage. The words that no 2027 amount exists are gone. The theorem `aca_correct` was valid for the wrong question all along: the lead had read this rule, its notes and the text of the demo, and noticed nothing.
+2. **Accepted.** `PROCESS.md` now opens with a table of what exists and what does not. Since the reviewed commit, conditions with passages exist (62, asked by the portal) and the 20 rules of review 003 have been repaired. The separate directory for second specifications and the marks are still being written on a branch.
+3. **Accepted.** README, `bench/mutation/RESULTS.md` and the site now say that "caught" has a different meaning on the two sides, with the numbers for harmless edits (68 of 74 against 5 of 46, and 5 of 5 here).
+4. **Accepted.** The six survivors are reported in README, RESULTS and on the site, together with the sentence that the author of the strong tests had seen the earlier misses. The strong tests themselves stay as they are, because they are frozen as the starting point of the running experiment. The finding is in favour of proofs for these kinds of fault;
+   it is a set of 20 chosen by one reviewer and not a sample.
+5. **Accepted.** Two sentences were added to the process: the year is an input or a condition of every rule with an amount that changes, and an agreement proved with the exceptions switched off does not count. Applying the first to all rules is part of the repair that follows the comparison of the fact lists. **Still open** until then.
+6. **Accepted.** The sentence in `PROCESS.md` now says "a hand copy of the current rule", "zero or more" and "no personal exception". The proof about the rule itself is on the branch with the second specifications.
+7. **Accepted.** April 30, in the engine and on the page, with the remark about next year.
+8. **Accepted**, all six sentences changed.
