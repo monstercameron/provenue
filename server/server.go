@@ -117,8 +117,34 @@ func evalRule(_ context.Context, in api.EvalRequest) (api.EvalResponse, error) {
 	if err := checkChoices(r, in); err != nil {
 		return api.EvalResponse{}, err
 	}
-	v, err := r.Eval(in.Args...)
-	return api.EvalResponse{Value: v, Unit: r.Unit}, asStatus(err)
+	if len(in.Args) != len(r.Inputs) {
+		return api.EvalResponse{}, asStatus(fmt.Errorf("%s requires %d arguments", r.Name, len(r.Inputs)))
+	}
+	for i, x := range r.Inputs {
+		if v := in.Args[i]; v < x.Min || v > x.Max {
+			return api.EvalResponse{}, asStatus(&kernel.RangeError{Rule: r.Name, Input: x.Name, Got: v, Min: x.Min, Max: x.Max})
+		}
+	}
+	out := api.EvalResponse{Unit: r.Unit, FormulaOnly: in.FormulaOnly}
+	if in.FormulaOnly {
+		out.Notice = "Formula value only. This does not establish the tax."
+	} else {
+		rule := describe(r)
+		for i, c := range rule.Conditions {
+			if !rule.Applies(c, in.Args) {
+				continue
+			}
+			yes, ok := in.Answers[i]
+			if !ok {
+				return api.EvalResponse{}, rpc.Error(http.StatusUnprocessableEntity, "condition_missing", fmt.Sprintf("Answer question %d: %s", i, c.Text))
+			}
+			if !yes {
+				return api.EvalResponse{}, rpc.Error(http.StatusUnprocessableEntity, "condition_failed", fmt.Sprintf("%s — %s “%s”", c.Text, c.Cite, c.Quote))
+			}
+		}
+	}
+	out.Value, err = r.Eval(in.Args...)
+	return out, asStatus(err)
 }
 
 // checkChoices refuses a choice that comes as a bare number or whose label means another number in this rule.

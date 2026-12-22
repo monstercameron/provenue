@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os/exec"
+	"reflect"
 	"slices"
 	"strings"
 	"testing"
@@ -66,7 +67,9 @@ func TestEvalEqualsKernel(t *testing.T) {
 			t.Fatal(err)
 		}
 		var got api.EvalResponse
-		if code, raw := call("rules.eval", api.Eval(describe(r), args), &got); code != http.StatusOK || got.Value != want || got.Unit != r.Unit {
+		req := api.Eval(describe(r), args)
+		req.FormulaOnly = true
+		if code, raw := call("rules.eval", req, &got); !got.FormulaOnly || got.Notice == "" || code != http.StatusOK || got.Value != want || got.Unit != r.Unit {
 			t.Errorf("%s%v: got %d %.200s, want %d %s", r.Name, args, code, raw, want, r.Unit)
 		}
 	}
@@ -125,7 +128,7 @@ func TestBusinessProcedures(t *testing.T) {
 			continue
 		}
 		for i, c := range r.Conditions {
-			if why.Rule.Conditions[i] != api.Condition(c) {
+			if !reflect.DeepEqual(why.Rule.Conditions[i], api.Condition(c)) {
 				t.Errorf("rules.explain %s: condition %+v, want %+v", r.Name, why.Rule.Conditions[i], c)
 			}
 		}
@@ -227,6 +230,7 @@ func TestCityKeepsItsName(t *testing.T) {
 		t.Fatalf("numbers %d and %d, errors %v and %v", there, here, err1, err2)
 	}
 	in := api.Eval(water, []int64{100_00, here})
+	in.FormulaOnly = true
 	if code, raw := call("rules.eval", in, nil); code != http.StatusOK || in.Choices["place"] != "Miami Beach" {
 		t.Errorf("by its name: %d %s", code, raw)
 	}

@@ -8,6 +8,7 @@ import (
 
 	"github.com/monstercameron/GoWebFrameWerks/rpc"
 	"github.com/monstercameron/provenue/explain"
+	"github.com/monstercameron/provenue/kernel"
 	"github.com/monstercameron/provenue/tax"
 	"github.com/monstercameron/provenue/tax/freelancer"
 )
@@ -29,8 +30,9 @@ type Condition struct {
 	Text string `json:"text"`
 	Cite string `json:"cite"`
 	// Source is the archived file and Quote its words.
-	Source string `json:"source"`
-	Quote  string `json:"quote"`
+	Source string         `json:"source"`
+	Quote  string         `json:"quote"`
+	Branch *kernel.Branch `json:"branch,omitempty"`
 }
 
 // Rule describes one kernel rule.
@@ -44,6 +46,20 @@ type Rule struct {
 	Law          string      `json:"law"`
 	Inputs       []RuleInput `json:"inputs"`
 	Conditions   []Condition `json:"conditions,omitempty"`
+}
+
+// Applies reports whether a question is open. With no arguments (an aggregate
+// line in the portal), keep every possibility visible.
+func (r Rule) Applies(c Condition, args []int64) bool {
+	if c.Branch == nil {
+		return true
+	}
+	for i, in := range r.Inputs {
+		if in.Name == c.Branch.Input {
+			return i >= len(args) || slices.Contains(c.Branch.Values, args[i])
+		}
+	}
+	return true
 }
 
 // AreaList names the rows of the property tax chart: the labels that tax.YearInput.Area accepts.
@@ -66,6 +82,10 @@ type EvalRequest struct {
 	// Choices repeats every choice input by the label that Args means. The same number can stand for another city in another rule, so a number alone is
 	// refused.
 	Choices map[string]string `json:"choices,omitempty"`
+	// Answers uses zero-based positions in the full list, including skipped branches.
+	Answers map[int]bool `json:"answers,omitempty"`
+	// FormulaOnly requests arithmetic without an applicability decision.
+	FormulaOnly bool `json:"formulaOnly,omitempty"`
 }
 
 // Choose returns the number of a label in one choice input of this rule. A program that carries a choice from one rule to another carries the label and asks
@@ -99,8 +119,10 @@ func Eval(r Rule, args []int64) EvalRequest {
 
 // EvalResponse is the exact result, in the rule's unit.
 type EvalResponse struct {
-	Value int64  `json:"value"`
-	Unit  string `json:"unit"`
+	Value       int64  `json:"value"`
+	FormulaOnly bool   `json:"formulaOnly"`
+	Notice      string `json:"notice,omitempty"`
+	Unit        string `json:"unit"`
 }
 
 // QuestionList is the questions of the freelancer return in the order in which they should be asked.

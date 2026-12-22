@@ -50,12 +50,19 @@ func (in Input) Option(label string) (int64, error) {
 	return 0, fmt.Errorf("%s: %q is not one of its choices", in.Name, label)
 }
 
+// Branch lists the argument values on which a condition applies.
+type Branch struct {
+	Input  string  `json:"input"`
+	Values []int64 `json:"values"`
+}
+
 // Condition is a fact that decides whether a rule applies at all and that the rule does not test.
 type Condition struct {
 	// Text is a statement that is true when the rule applies.
 	Text string
 	// Cite names the passage, Source the archived file that holds it, and Quote gives its words.
 	Cite, Source, Quote string
+	Branch              *Branch
 }
 
 // Rule describes one exported rule so that callers can list and evaluate rules by name.

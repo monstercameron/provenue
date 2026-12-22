@@ -35,6 +35,15 @@ def Rule.allConditions (r : Rule) : List Condition := r.conditions ++ (scopes.fi
 def scopeProblems : List String :=
   let names := Rules.map (·.fn)
   (scopes.filter fun s => !names.contains s.1).map (s!"{·.1}: no such rule") ++
+  (Rules.flatMap fun r => r.allConditions.filterMap fun c =>
+    match c.branch with
+    | .always => none
+    | .on name vs =>
+      if !vs.isEmpty && r.inputs.any (fun i =>
+          i.name == name && (i.unit == "flag" || i.unit.startsWith "choice:") &&
+          vs.all (fun v => i.lo ≤ v && v ≤ i.hi &&
+            (i.unit == "flag" || v < (i.unit.splitOn ",").length))) then none
+      else some s!"{r.fn}: invalid branch {name} {vs}") ++
   (Rules.filter fun r => let ts := r.allConditions.map (·.text); ts.eraseDups.length ≠ ts.length).map (s!"{·.fn}: the same condition twice")
 
 end TaxKernel
