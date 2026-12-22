@@ -920,3 +920,15 @@ The owner had another assistant test the public kernel and build its own freelan
 5. **351 of 380 rules record no conditions.** True of that version. Today 246 of 391 rules have conditions, 711 in all. That is not the same as having all of them.
 
 It also advises to add the self-employed health insurance and retirement deductions first. That is the next step for the freelancer return. Its package is not on this machine, so its 766 comparisons were not repeated here.
+
+### 088 · 2026-12-22 13:33:41 · RESULT · Audit of the law-change experiment: scores stand, twelve sentences corrected, one failure was partly our tool's fault
+
+An agent of another provider that had not run the experiment read all 19 differences (`bench/update2027/runs/AUDIT.md`). No contract was broken and no score changed.
+
+Corrections in `bench/update2027/RESULTS.md`:
+- Run 16 (proofs, weaker model, counted as failed) was refused by our overflow check. We had written that the refusal might be right. It is not: all steps of the three rules fit in int64 over their whole ranges. The check forgets that a remainder is smaller than its divisor. So one of the two counted failures is partly a fault of the tool that we gave the participant.
+- Three runs with tests (11, 14, 15) passed with a property test that states a wrong bound for the self-employment tax under the act. The code was right, the test was wrong, and the fixed samples did not reach the range.
+- Runs with tests dropped outside cases that still applied. With proofs that is not possible without a trace, since a false statement stops the build.
+- Twelve wordings claimed more than was measured, for example "nothing wrong would have been shipped" (there was no shipping) and "proofs did not prevent a single mistake" (we did not count mistakes on the way).
+
+The word "preliminary" is removed from README and results.
