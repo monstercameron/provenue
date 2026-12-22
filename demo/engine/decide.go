@@ -255,7 +255,7 @@ func (c *Company) ConsiderJob(wanted Money) (Quote, error) {
 	var at Ask
 	q.Left, at = left(q.Piece)
 	more := q.Net - q.Cost
-	q.FloridaTax = d.money("FloridaCorporateIncomeTax", int64(profit+more), wholeYear) - d.money("FloridaCorporateIncomeTax", int64(profit), wholeYear)
+	q.FloridaTax = d.money("FloridaCorporateIncomeTax", int64(profit+more), wholeYear, noGroup, fullYear, 0) - d.money("FloridaCorporateIncomeTax", int64(profit), wholeYear, noGroup, fullYear, 0)
 	q.FederalTax = d.money("FederalCorporateTaxAfterFlorida", int64(profit+more), wholeYear) - d.money("FederalCorporateTaxAfterFlorida", int64(profit), wholeYear)
 
 	// Sales tax is worked out for each piece, because the county's part stops at a price per item. Asking about the whole job as one item would charge too
@@ -420,7 +420,7 @@ func (c *Company) ConsiderProperty() (Property, error) {
 	bill := c.PropertyBill()
 	out.Bill = bill
 	pay := func(m int, amount Money) Ask {
-		return d.ask("Paid in "+short(m), "discounted_correct", "FloridaPropertyTaxPayment", int64(amount), noticeDay, propertyDay(m))
+		return d.ask("Paid in "+short(m), "discounted_correct", "FloridaPropertyTaxPayment", int64(amount), noticeDay, propertyDay(m), 0)
 	}
 	var asks []Ask
 	const march = 5
@@ -472,7 +472,7 @@ func (d *desk) plan(lastYear, bill Money) (total Money, asks []Ask) {
 		if n <= 2 {
 			actual = lastYear // the first two payments come before the bill
 		}
-		a := d.ask(fmt.Sprintf("Instalment %d of 4", n), "plan_total", "FloridaPropertyInstallment", int64(lastYear), int64(actual), n)
+		a := d.ask(fmt.Sprintf("Instalment %d of 4", n), "plan_total", "FloridaPropertyInstallment", int64(lastYear), int64(actual), n, 0)
 		asks = append(asks, a)
 		total += a.Money()
 	}

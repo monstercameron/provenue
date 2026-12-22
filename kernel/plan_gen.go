@@ -325,13 +325,13 @@ func (p ClosingPlan) Run() (*ClosingAnswer, error) {
 	}
 	var mortgageTax int64
 	if mortgage != 0 {
-		mortgageTax = floridaMortgageStampTax(mortgage)
-		a.tax(2, mortgageTax, mortgage, mortgage)
+		mortgageTax = floridaMortgageStampTax(mortgage, 0)
+		a.tax(2, mortgageTax, mortgage, mortgage, 0)
 	}
 	var intangibleTax int64
 	if mortgage != 0 {
-		intangibleTax = floridaIntangibleTax(mortgage)
-		a.tax(3, intangibleTax, mortgage, mortgage)
+		intangibleTax = floridaIntangibleTax(mortgage, 0, mortgage, 0)
+		a.tax(3, intangibleTax, mortgage, mortgage, 0, mortgage, 0)
 	}
 	var sellerTax int64
 	if foreignSeller == 1 {
@@ -738,8 +738,8 @@ type BusinessYearPlan struct {
 	MultiState       int64 // Is the corporation also taxable in another state?: 0 No, 1 Yes
 	SalesFl          int64 // Sales in Florida
 	SalesAll         int64 // Sales everywhere
-	PropertyFl       int64 // Average property owned or rented (at 8 times rent) in Florida
-	PropertyAll      int64 // Average property everywhere
+	PropertyFl       int64 // Average property used in Florida: owned property at original cost, rented property at 8 times the yearly rent less rent received from subtenants; without certified sponsored-research property
+	PropertyAll      int64 // Average property used everywhere, valued the same way
 	PayrollFl        int64 // Compensation paid in Florida
 	PayrollAll       int64 // Compensation paid everywhere
 	// Groups may be empty.
@@ -1335,12 +1335,12 @@ func (p BusinessYearPlan) Run() (*BusinessYearAnswer, error) {
 	a.assume(55)
 	var fraction int64
 	if entity == 2 {
-		fraction = floridaApportionmentFraction(salesFl, salesAll, propertyFl, propertyAll, payrollFl, payrollAll)
+		fraction = floridaApportionmentFraction(salesFl, salesAll, propertyFl, propertyAll, payrollFl, payrollAll, 0, 0, 0)
 	}
 	var floridaCorporate int64
 	if entity == 2 {
-		floridaCorporate = floridaCorporateIncomeTax(profit, fraction)
-		a.tax(57, floridaCorporate, profit, profit, fraction)
+		floridaCorporate = floridaCorporateIncomeTax(profit, fraction, 0, 0, 0)
+		a.tax(57, floridaCorporate, profit, profit, fraction, 0, 0, 0)
 	}
 	var lessFlorida int64
 	if entity == 2 {

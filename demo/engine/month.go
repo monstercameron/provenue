@@ -35,7 +35,7 @@ func (c *Company) PropertyBill() Money {
 func (c *Company) planProperty(m int, text string) {
 	v := int64(c.Facts.Building)
 	bill := c.desk.ask("This year's bill", "bill_near_exact", "PropertyTaxBill2026", v, v, c.Facts.Area)
-	need := c.desk.ask("The bill, paid at the end of "+short(m), "discounted_correct", "FloridaPropertyTaxPayment", bill.Value, noticeDay, propertyDay(m))
+	need := c.desk.ask("The bill, paid at the end of "+short(m), "discounted_correct", "FloridaPropertyTaxPayment", bill.Value, noticeDay, propertyDay(m), 0)
 	have, _ := c.due("property")
 	c.owe(c.propertyDue().because(bill, need), PropertyTaxCost, need.Money()-have.Amount, text)
 }
@@ -288,7 +288,7 @@ func (c *Company) payUntil(day string) {
 func (c *Company) bill(d Due) Money {
 	switch d.ID {
 	case "property":
-		return c.desk.money("FloridaPropertyTaxPayment", int64(c.PropertyBill()), noticeDay, propertyDay(c.Month))
+		return c.desk.money("FloridaPropertyTaxPayment", int64(c.PropertyBill()), noticeDay, propertyDay(c.Month), 0)
 	case "futa":
 		var sum Money
 		if c.HireMonth < Months && c.HireMonth != NoHire {
