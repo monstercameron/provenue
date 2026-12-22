@@ -278,9 +278,9 @@ macro_rules
   | `(tactic| law) => `(tactic| law [Spec.percentOf])
   | `(tactic| law [$ds,*]) => `(tactic| (
       (try rounding)
-      (try simp only [$[$ds:ident],*, Spec.percentOf, Spec.brackets, Spec.slice, Spec.excess, Spec.upTo, Spec.atLeast])
+      (try simp only [$[$ds:ident],*, Spec.percentOf, Spec.brackets, Spec.slice, excess_eq, upTo_eq, atLeast_eq])
       (try settle)
-      (try simp only [Spec.roundHalfUp, Spec.roundUp, Spec.cutOff, Spec.brackets, Spec.slice, Spec.excess, Spec.upTo])
+      (try simp only [Spec.roundHalfUp, Spec.roundUp, Spec.cutOff, Spec.brackets, Spec.slice, excess_eq, upTo_eq])
       first | done | rfl | omega | ((repeat' split) <;> omega) | grind))
 
 /-- Write both sides with roundings, minimum and maximum only, and work out known choices. For rules where `law` needs help. -/
@@ -298,9 +298,9 @@ macro_rules
   | `(tactic| fraction) => `(tactic| fraction [Spec.percentOf])
   | `(tactic| fraction [$ds,*]) => `(tactic| (
       (try rounding)
-      (try simp only [$[$ds:ident],*, Spec.percentOf])
+      (try simp only [$[$ds:ident],*, Spec.percentOf, excess_eq, upTo_eq, atLeast_eq])
       (try settle)
       refine round_scale (by decide) (by decide) ?_
-      grind))
+      first | omega | grind))
 
 end Agreement

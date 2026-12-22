@@ -5,6 +5,7 @@ A rule stands here if we could not write a theorem that allows exactly one answe
 -/
 namespace Agreement
 
-def notFixed : List (String × String) := []
+def notFixed : List (String × String) := [
+  ("PensionContributionCredit", "the rule and the words of IRC 45E(f)(2)(A) differ; see research/notes-fixing.md")]
 
 end Agreement
