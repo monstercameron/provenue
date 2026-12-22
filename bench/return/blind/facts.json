@@ -1,0 +1,1498 @@
+[
+  {
+    "id": "year",
+    "fact": "The applicable tax year differs from calendar 2026.",
+    "changes": "1040 12e and 16 need the applicable deduction and tax table.",
+    "weight": "rare",
+    "file": "f1040-2026.raw.txt",
+    "quote": "For the year Jan. 1–Dec. 31, 2026, or other tax year beginning                                                , 2026, ending                                            , 20                See separate instructions.",
+    "line": 5
+  },
+  {
+    "id": "short_year",
+    "fact": "A change of accounting period requires a short return.",
+    "changes": "1040 12e can be zero under section 63(c)(6).",
+    "weight": "rare",
+    "file": "usc-63.txt",
+    "quote": "(C) an individual making a return under section 443(a)(1) for a period of less than 12 months on account of a change in his annual accounting period, or",
+    "line": 45
+  },
+  {
+    "id": "status",
+    "fact": "Filing jointly, separately, as head of household or as a qualifying surviving spouse instead of single.",
+    "changes": "1040 12e and 16 use status-specific rules, as does 8959.",
+    "weight": "common",
+    "file": "f1040-2026.raw.txt",
+    "quote": "Filing Status                Single           Married filing jointly (even if only one had income)               Married filing separately (MFS). Enter",
+    "line": 24
+  },
+  {
+    "id": "spouse_itemizes",
+    "fact": "Married filing separately and either spouse itemizes.",
+    "changes": "1040 12e loses the standard deduction.",
+    "weight": "sometimes",
+    "file": "usc-63.txt",
+    "quote": "(A) a married individual filing a separate return where either spouse itemizes deductions,",
+    "line": 43
+  },
+  {
+    "id": "nonresident",
+    "fact": "Nonresident or dual-status treatment applies.",
+    "changes": "1040 12e generally loses the standard deduction and SE coverage can differ.",
+    "weight": "sometimes",
+    "file": "f1040-2026.raw.txt",
+    "quote": "                      12b      Spouse itemizes on a separate return                        12c              You were a dual-status alien",
+    "line": 92
+  },
+  {
+    "id": "territory",
+    "fact": "Territorial sourcing or residency requires special tax treatment, exclusion or allocation.",
+    "changes": "1040 8 or 31 and SE 2 can differ, including Puerto Rico income and Virgin Islands tax.",
+    "weight": "rare",
+    "file": "i1040gi-2026-draft.txt",
+    "quote": "in or had income from a U.S. territory",
+    "line": 679
+  },
+  {
+    "id": "community",
+    "fact": "Income or deductions must be split under community property rules, including a registered partnership.",
+    "changes": "1040 8 and 10 may differ from the SE 2 allocation to the operator.",
+    "weight": "rare",
+    "file": "i1040gi-2026-draft.txt",
+    "quote": "the combined community income of the",
+    "line": 2591
+  },
+  {
+    "id": "dependent",
+    "fact": "Another taxpayer can claim the filer as a dependent, even if they do not.",
+    "changes": "1040 12e uses the dependent worksheet and credits can change.",
+    "weight": "sometimes",
+    "file": "f1040-2026.raw.txt",
+    "quote": " Credits              12a    Someone can claim          You as a dependent                             Your spouse as a dependent",
+    "line": 91
+  },
+  {
+    "id": "senior",
+    "fact": "Born before January 2, 1962.",
+    "changes": "1040 12e increases and Schedule 1-A 42a may add a senior deduction.",
+    "weight": "sometimes",
+    "file": "f1040-2026.raw.txt",
+    "quote": "                      12d    You:        Were born before January 2, 1962                              Are blind",
+    "line": 93
+  },
+  {
+    "id": "blind",
+    "fact": "Qualifies as blind for the standard deduction.",
+    "changes": "1040 12e uses the increased deduction chart.",
+    "weight": "sometimes",
+    "file": "f1040-2026.raw.txt",
+    "quote": "                      12d    You:        Were born before January 2, 1962                              Are blind",
+    "line": 93
+  },
+  {
+    "id": "itemize",
+    "fact": "Elects itemized deductions.",
+    "changes": "1040 12e uses Schedule A.",
+    "weight": "common",
+    "file": "f1040-2026.raw.txt",
+    "quote": "deduction for—        12e    Standard deduction or itemized deductions (from Schedule A) . .                             .    .   .     .    .   .   .   .   .     12e",
+    "line": 96
+  },
+  {
+    "id": "disaster",
+    "fact": "Claims a net qualified disaster loss on top of the standard deduction.",
+    "changes": "1040 12e includes the extra amount via Schedule A.",
+    "weight": "rare",
+    "file": "i1040gi-2026-draft.txt",
+    "quote": "loss. If you had a net qualified disaster",
+    "line": 4293
+  },
+  {
+    "id": "charity",
+    "fact": "Has a qualifying current cash contribution to deduct without itemizing.",
+    "changes": "1040 12f adds a deduction before the QBI limit.",
+    "weight": "common",
+    "file": "f1040-2026.raw.txt",
+    "quote": "• Single or           12f    Charitable contribution deduction for non-itemizers (see instructions)                      .    .   .     .    .   .   .   .   .     12f",
+    "line": 97
+  },
+  {
+    "id": "wages",
+    "fact": "Has ordinary wages including a second job, household wages or other employee compensation.",
+    "changes": "1040 1a, 1b or 1h raises income. SE 8 and 8959 may also change.",
+    "weight": "common",
+    "file": "f1040-2026.raw.txt",
+    "quote": "Income                  1a     Total amount from Form(s) W-2, box 1 (see instructions) .                           .     .       .   .     .     .     .   .    .   .   .      .           1a",
+    "line": 55
+  },
+  {
+    "id": "employee_tips",
+    "fact": "Has employee tips not already in W-2 taxable pay.",
+    "changes": "1040 1c adds tips and Schedule 2 16a may collect payroll tax.",
+    "weight": "sometimes",
+    "file": "f1040-2026.raw.txt",
+    "quote": "W-2 here. Also          1c     Tip income not reported on line 1a (see instructions) . . . . . . .                                               .     .   .    .   .   .      .           1c",
+    "line": 57
+  },
+  {
+    "id": "waiver",
+    "fact": "Receives reportable Medicaid waiver payments or elects to include them for credits.",
+    "changes": "1040 1a/1d and Schedule 1 8s may offset but change reported lines and EIC.",
+    "weight": "rare",
+    "file": "f1040-2026.raw.txt",
+    "quote": "W-2G and                1d     Medicaid waiver payments not reported on Form(s) W-2 (see instructions) .                                         .     .   .    .   .   .      .           1d",
+    "line": 59
+  },
+  {
+    "id": "fringe",
+    "fact": "Has taxable dependent-care or employer adoption benefits.",
+    "changes": "1040 1e or 1f adds taxable benefits.",
+    "weight": "rare",
+    "file": "f1040-2026.raw.txt",
+    "quote": "1099-R if tax           1e     Taxable dependent care benefits from Form 2441, line 26    . . . . .                                              .     .   .    .   .   .      .           1e",
+    "line": 60
+  },
+  {
+    "id": "misclassified",
+    "fact": "Compensation described as contracting is actually employee pay requiring Form 8919.",
+    "changes": "1040 1g replaces Schedule C income and Schedule 2 16b adds employee tax.",
+    "weight": "sometimes",
+    "file": "f1040-2026.raw.txt",
+    "quote": "get a Form              1g     Wages from Form 8919, line 6 . . . . . . . . . . .                                                .   .     .     .     .   .    .   .   .      .           1g",
+    "line": 64
+  },
+  {
+    "id": "combat",
+    "fact": "Elects nontaxable combat pay for the earned income credit.",
+    "changes": "1040 1i and 27a use different earned income.",
+    "weight": "rare",
+    "file": "f1040-2026.raw.txt",
+    "quote": "                        1i     Nontaxable combat pay election (see instructions) .                        .    .   .     .       . .       1i",
+    "line": 68
+  },
+  {
+    "id": "interest",
+    "fact": "Has reportable bank, bond or other interest, even tax-exempt interest.",
+    "changes": "1040 2a or 2b reports it, with taxable interest increasing line 9.",
+    "weight": "common",
+    "file": "f1040-2026.raw.txt",
+    "quote": "Attach Sch. B           2a     Tax-exempt interest . . .       2a                                                      2b        Taxable interest               .   .   .      .           2b",
+    "line": 70
+  },
+  {
+    "id": "dividends",
+    "fact": "Receives ordinary or qualified dividends.",
+    "changes": "1040 3a/b, 9, 16 and possibly 8995 12 change.",
+    "weight": "common",
+    "file": "f1040-2026.raw.txt",
+    "quote": "if required.            3a     Qualified dividends . . .          3a                                                   3b        Ordinary dividends .               .   .      .           3b",
+    "line": 71
+  },
+  {
+    "id": "child_income",
+    "fact": "Elects to report a child's investment income.",
+    "changes": "1040 2–3, 7 or 16 includes amounts from Form 8814.",
+    "weight": "rare",
+    "file": "i1040gi-2026-draft.txt",
+    "quote": "• Tax from Form(s) 8814 (relating to",
+    "line": 4439
+  },
+  {
+    "id": "retirement",
+    "fact": "Has a reportable IRA distribution, rollover, pension, annuity or conversion.",
+    "changes": "1040 4a/b or 5a/b reports gross and taxable amounts. Form 4972 can change 16.",
+    "weight": "sometimes",
+    "file": "f1040-2026.raw.txt",
+    "quote": "                        4a     IRA distributions . . . .          4a                                                   4b        Taxable amount . .                 .   .      .           4b",
+    "line": 73
+  },
+  {
+    "id": "benefits",
+    "fact": "Receives reportable Social Security or equivalent railroad benefits.",
+    "changes": "1040 6a/b reports benefits and any taxable portion.",
+    "weight": "sometimes",
+    "file": "f1040-2026.raw.txt",
+    "quote": "                        6a     Social security benefits . .           6a                             6b Taxable amount . . . . .                                                           6b",
+    "line": 78
+  },
+  {
+    "id": "capital",
+    "fact": "Has reportable capital gains, distributions or losses including carryovers or digital asset disposals.",
+    "changes": "1040 7a changes income, gains can change 8995 12 and 1040 16.",
+    "weight": "common",
+    "file": "f1040-2026.raw.txt",
+    "quote": "                        7a     Capital gain or (loss). Attach Schedule D if required     . . . . . . . . .                                                 .    .   .   .      .           7a",
+    "line": 81
+  },
+  {
+    "id": "platform_error",
+    "fact": "Has an erroneous 1099-K amount or one for personal items sold at a loss to report separately.",
+    "changes": "Schedule 1 top entry separates nonbusiness amounts from C 1.",
+    "weight": "sometimes",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": "For 2026, enter the amount reported to you on Form(s) 1099-K that was included in error or for personal items",
+    "line": 11
+  },
+  {
+    "id": "state_refund",
+    "fact": "Has a taxable state or local income tax refund or offset.",
+    "changes": "Schedule 1 1 adds the taxable recovery.",
+    "weight": "sometimes",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": "  1  Taxable refunds, credits, or offsets of state and local income taxes . . . . . . . . . .                .   .        1",
+    "line": 16
+  },
+  {
+    "id": "alimony_in",
+    "fact": "Receives taxable alimony under an applicable agreement.",
+    "changes": "Schedule 1 2a adds income.",
+    "weight": "rare",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": "  2a Alimony received . . . . . . . . . . . . . . . . . . . . . . . . . .                                    .   .       2a",
+    "line": 17
+  },
+  {
+    "id": "asset_sale",
+    "fact": "Has other reportable gains or losses, including business asset dispositions, casualty or recapture.",
+    "changes": "Schedule 1 4 adds Form 4797 or 4684 amounts outside ordinary C profit.",
+    "weight": "sometimes",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": "  4  Other gains or (losses). Check if any from Form(s):       4797          4684     . . . . . . .          . .         4",
+    "line": 20
+  },
+  {
+    "id": "rental",
+    "fact": "Has reportable real estate rental or royalty income or loss outside this business.",
+    "changes": "Schedule 1 5 adds Schedule E and can change QBI.",
+    "weight": "sometimes",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": "  5  Rental real estate, royalties, partnerships, S corporations, trusts, etc. Attach Schedule E . . .       .  .        5",
+    "line": 21
+  },
+  {
+    "id": "passthrough",
+    "fact": "Has reportable partnership, S corporation, trust or estate shares.",
+    "changes": "Schedule 1 5 adds Schedule E amounts and K-1 items may change SE 2 or 8995.",
+    "weight": "sometimes",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": "  5  Rental real estate, royalties, partnerships, S corporations, trusts, etc. Attach Schedule E . . .       .  .        5",
+    "line": 21
+  },
+  {
+    "id": "farm",
+    "fact": "Has farm or farm partnership income or loss, including affected conservation payments.",
+    "changes": "Schedule 1 6 or 5 and SE 1a/b add a separate earnings calculation.",
+    "weight": "sometimes",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": "  6  Farm income or (loss). Attach Schedule F . . . . . . . . . . . . . . . . . .                            . .         6",
+    "line": 22
+  },
+  {
+    "id": "unemployment",
+    "fact": "Received taxable unemployment compensation net of any current-year repayment.",
+    "changes": "Schedule 1 7 adds benefits.",
+    "weight": "sometimes",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": "  7  Unemployment compensation. If you repaid a 2026 overpayment (see instructions), check here               and",
+    "line": 23
+  },
+  {
+    "id": "nol",
+    "fact": "Uses a net operating loss carryover.",
+    "changes": "Schedule 1 8a reduces income without a corresponding SE deduction.",
+    "weight": "sometimes",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": "  8a Net operating loss . . . . . . . . . . . . . . . . . . . .                           8a (                       )",
+    "line": 26
+  },
+  {
+    "id": "gambling",
+    "fact": "Has gambling winnings outside a business.",
+    "changes": "Schedule 1 8b adds winnings.",
+    "weight": "sometimes",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": "  8b Gambling . . . . . . . . . . . . . . . . . . . . . . .                               8b",
+    "line": 27
+  },
+  {
+    "id": "debt",
+    "fact": "Has taxable canceled debt not in the business total.",
+    "changes": "Schedule 1 8c adds the discharge.",
+    "weight": "sometimes",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": "  8c Cancellation of debt . . . . . . . . . . . . . . . . . . .                           8c",
+    "line": 28
+  },
+  {
+    "id": "foreign_exclusion",
+    "fact": "Claims a Form 2555 foreign earnings or housing exclusion or housing deduction.",
+    "changes": "Schedule 1 8d or 24j and 1040 16 use special rules while SE can still apply.",
+    "weight": "sometimes",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": "  8d Foreign earned income exclusion from Form 2555 . . . . . . . . .                     8d (                       )",
+    "line": 29
+  },
+  {
+    "id": "medical_distribution",
+    "fact": "Has income from a health or medical savings account or long-term care contract.",
+    "changes": "Schedule 1 8e/f adds taxable amounts from 8853 or 8889.",
+    "weight": "sometimes",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": "  8f Income from Form 8889 . . . . . . . . . . . . . . . . . .                             8f",
+    "line": 31
+  },
+  {
+    "id": "alaska",
+    "fact": "Receives an Alaska Permanent Fund dividend.",
+    "changes": "Schedule 1 8g adds income.",
+    "weight": "rare",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": "  8g Alaska Permanent Fund dividends         . . . . . . . . . . . . . .                  8g",
+    "line": 32
+  },
+  {
+    "id": "jury",
+    "fact": "Receives jury duty pay, even if remitted to an employer.",
+    "changes": "Schedule 1 8h reports it and 24a can deduct amounts turned over.",
+    "weight": "sometimes",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": "  8h Jury duty pay . . . . . . . . . . . . . . . . . . . . .                              8h",
+    "line": 33
+  },
+  {
+    "id": "prize",
+    "fact": "Has taxable awards or prizes outside business receipts, including reportable sports awards.",
+    "changes": "Schedule 1 8i/m adds income, with possible 24c offset.",
+    "weight": "sometimes",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": "  8i Prizes and awards . . . . . . . . . . . . . . . . . . . .                             8i",
+    "line": 34
+  },
+  {
+    "id": "hobby",
+    "fact": "Has hobby income or sporadic receipts that do not constitute a regular profit-seeking trade.",
+    "changes": "Schedule 1 8j or 8z replaces or supplements C and does not support the assumed deductions.",
+    "weight": "sometimes",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": "  8j Activity not engaged in for profit income     . . . . . . . . . . . .                 8j",
+    "line": 35
+  },
+  {
+    "id": "options",
+    "fact": "Has taxable stock option income outside ordinary wages.",
+    "changes": "Schedule 1 8k adds income.",
+    "weight": "rare",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": "  8k Stock options . . . . . . . . . . . . . . . . . . . . .                              8k",
+    "line": 36
+  },
+  {
+    "id": "property_rent",
+    "fact": "Rents personal property for profit outside a rental business.",
+    "changes": "Schedule 1 8l and 24b separately report rents and expenses.",
+    "weight": "rare",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": "  8l Income from the rental of personal property if you engaged in the rental for",
+    "line": 37
+  },
+  {
+    "id": "foreign_company",
+    "fact": "Has a foreign corporation income inclusion or section 962 election.",
+    "changes": "Schedule 1 8n/o and potentially 1040 16 require separate computations.",
+    "weight": "rare",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": "  8n Section 951(a) inclusion (see instructions) . . . . . . . . . . . .                  8n",
+    "line": 40
+  },
+  {
+    "id": "excess_loss",
+    "fact": "Has a section 461(l) excess business loss adjustment.",
+    "changes": "Schedule 1 8p adds back disallowed losses.",
+    "weight": "rare",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": "  8p Section 461(l) excess business loss adjustment . . . . . . . . . .                   8p",
+    "line": 42
+  },
+  {
+    "id": "able",
+    "fact": "Has taxable ABLE distributions.",
+    "changes": "Schedule 1 8q adds taxable income.",
+    "weight": "rare",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": "  8q Taxable distributions from an ABLE account (see instructions) . . . . .              8q",
+    "line": 43
+  },
+  {
+    "id": "grant",
+    "fact": "Has taxable nonwage scholarships or fellowships.",
+    "changes": "Schedule 1 8r adds income.",
+    "weight": "sometimes",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": "  8r Scholarship and fellowship grants not reported on Form W-2 . . . . . .                8r",
+    "line": 44
+  },
+  {
+    "id": "deferred",
+    "fact": "Receives reportable nonqualified deferred compensation or nongovernmental 457 benefits.",
+    "changes": "Schedule 1 8t adds amounts outside regular pension lines.",
+    "weight": "rare",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": "  8t Pension or annuity from a nonqualifed deferred compensation plan or a",
+    "line": 47
+  },
+  {
+    "id": "inmate",
+    "fact": "Has wages earned while incarcerated.",
+    "changes": "Schedule 1 8u adds wages.",
+    "weight": "rare",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": "  8u Wages earned while incarcerated . . . . . . . . . . . . . . .                        8u",
+    "line": 49
+  },
+  {
+    "id": "digital",
+    "fact": "Receives ordinary digital asset income not already reported elsewhere.",
+    "changes": "Schedule 1 8v adds income distinct from business payments.",
+    "weight": "sometimes",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": "  8v Digital assets received as ordinary income not reported elsewhere. See",
+    "line": 50
+  },
+  {
+    "id": "other_income",
+    "fact": "Has remaining reportable other income, such as taxable recoveries.",
+    "changes": "Schedule 1 8z adds income.",
+    "weight": "sometimes",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": "  8z Other income. List type and amount:",
+    "line": 52
+  },
+  {
+    "id": "educator",
+    "fact": "Claims eligible educator expenses.",
+    "changes": "Schedule 1 11 reduces AGI.",
+    "weight": "sometimes",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": " 11     Educator expenses       . . . . . . . . . . . . . . . . . . . . . . . . . . .                                11",
+    "line": 61
+  },
+  {
+    "id": "special_expense",
+    "fact": "Deducts eligible reservist, performing artist or fee-based official expenses.",
+    "changes": "Schedule 1 12 subtracts Form 2106 expenses.",
+    "weight": "rare",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": " 12     Certain business expenses of reservists, performing artists, and fee-basis government officials. Attach",
+    "line": 62
+  },
+  {
+    "id": "hsa",
+    "fact": "Has deductible personal health savings account contributions.",
+    "changes": "Schedule 1 13 reduces AGI.",
+    "weight": "common",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": " 13     Health savings account deduction. Attach Form 8889 . . . . . . . . . . . . . . . .                           13",
+    "line": 64
+  },
+  {
+    "id": "move",
+    "fact": "Claims eligible military or intelligence moving or storage expenses.",
+    "changes": "Schedule 1 14 reduces AGI.",
+    "weight": "rare",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": " 14     Moving expenses for members of the Armed Forces and the intelligence community. Attach Form 3903.",
+    "line": 65
+  },
+  {
+    "id": "plan",
+    "fact": "Deducts owner SEP, SIMPLE or other qualified plan contributions.",
+    "changes": "Schedule 1 16 reduces AGI and attributable contributions reduce QBI.",
+    "weight": "common",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": " 16     Self-employed SEP, SIMPLE, and qualified plans . . . . . . . . . . . . . . . . . .                           16",
+    "line": 68
+  },
+  {
+    "id": "health",
+    "fact": "Claims self-employed health, dental or qualifying long-term care insurance premiums.",
+    "changes": "Schedule 1 17 reduces AGI and attributable premiums reduce QBI.",
+    "weight": "common",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": " 17     Self-employed health insurance deduction . . . . . . . . . . . . . . . . . . . .                             17",
+    "line": 69
+  },
+  {
+    "id": "savings_penalty",
+    "fact": "Has a deductible early withdrawal penalty on savings.",
+    "changes": "Schedule 1 18 reduces AGI.",
+    "weight": "sometimes",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": " 18     Penalty on early withdrawal of savings . . . . . . . . . . . . . . . . . . . . .                             18",
+    "line": 70
+  },
+  {
+    "id": "alimony_out",
+    "fact": "Pays deductible alimony.",
+    "changes": "Schedule 1 19a reduces AGI.",
+    "weight": "rare",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": " 19a    Alimony paid . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                    19a",
+    "line": 71
+  },
+  {
+    "id": "ira",
+    "fact": "Claims a traditional IRA deduction.",
+    "changes": "Schedule 1 20 reduces AGI.",
+    "weight": "common",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": " 20     IRA deduction. If you are married filing separately and lived apart from your spouse for the entire year",
+    "line": 74
+  },
+  {
+    "id": "student",
+    "fact": "Has deductible student loan interest.",
+    "changes": "Schedule 1 21 reduces AGI.",
+    "weight": "common",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": " 21     Student loan interest deduction . . . . . . . . . . . . . . . . . . . . . . .                                21",
+    "line": 76
+  },
+  {
+    "id": "msa",
+    "fact": "Claims an Archer MSA deduction.",
+    "changes": "Schedule 1 23 reduces AGI.",
+    "weight": "rare",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": " 23     Archer MSA deduction . . . . . . . . . . . . . . . . . . . . . . . . . .                                     23",
+    "line": 78
+  },
+  {
+    "id": "forest",
+    "fact": "Claims reforestation expenses or amortization separately.",
+    "changes": "Schedule 1 24d reduces AGI.",
+    "weight": "rare",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": " 24d    Reforestation amortization and expenses . . . . . . . . . . . .                   24d",
+    "line": 85
+  },
+  {
+    "id": "trade_repay",
+    "fact": "Repays qualifying Trade Act supplemental unemployment benefits.",
+    "changes": "Schedule 1 24e reduces AGI.",
+    "weight": "rare",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": " 24e    Repayment of supplemental unemployment benefits under the Trade Act of",
+    "line": 86
+  },
+  {
+    "id": "special_plan",
+    "fact": "Deducts section 501(c)(18)(D) or eligible chaplain contributions.",
+    "changes": "Schedule 1 24f/g reduces AGI.",
+    "weight": "rare",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": " 24f    Contributions to section 501(c)(18)(D) pension plans . . . . . . . . .            24f",
+    "line": 88
+  },
+  {
+    "id": "legal",
+    "fact": "Has allowable discrimination or whistleblower legal expenses outside C.",
+    "changes": "Schedule 1 24h/i reduces AGI.",
+    "weight": "rare",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": " 24h    Attorney fees and court costs for actions involving certain unlawful",
+    "line": 90
+  },
+  {
+    "id": "estate",
+    "fact": "Has deductible estate or trust termination expenses.",
+    "changes": "Schedule 1 24k reduces AGI.",
+    "weight": "rare",
+    "file": "f1040s1-2026.raw.txt",
+    "quote": " 24k    Excess deductions of section 67(e) expenses from Schedule K-1 (Form 1041)         24k",
+    "line": 95
+  },
+  {
+    "id": "tips",
+    "fact": "Has qualified tips allowable under section 224, including tips inside business receipts.",
+    "changes": "Schedule 1-A 6–15 feeds 1040 13a and allowable tips are excluded from QBI under section 199A(c)(4)(D).",
+    "weight": "common",
+    "file": "f1040s1a-2026.raw.txt",
+    "quote": "  6  Qualified tips received in the course of a trade or business.",
+    "line": 36
+  },
+  {
+    "id": "overtime",
+    "fact": "Has qualified overtime compensation including qualifying amounts on a 1099.",
+    "changes": "Schedule 1-A 16–27 can raise 1040 13a.",
+    "weight": "sometimes",
+    "file": "f1040s1a-2026.raw.txt",
+    "quote": " 18  Qualified overtime compensation reported on Form 1099-MISC or 1099-NEC.",
+    "line": 91
+  },
+  {
+    "id": "car",
+    "fact": "Has deductible qualified passenger vehicle loan interest after subtracting business deductions.",
+    "changes": "Schedule 1-A 28–36 increases 1040 13a.",
+    "weight": "sometimes",
+    "file": "f1040s1a-2026.raw.txt",
+    "quote": "(QPVLI). Certain vehicle loan interest paid in 2026 should be reported to you on Form 1098-VLI, box 1. Column (iii) is the total QPVLI",
+    "line": 118
+  },
+  {
+    "id": "entity",
+    "fact": "The business actually files as a partnership or corporation, or the return is for an estate or trust.",
+    "changes": "C 31 cannot be treated as the individual's sole profit.",
+    "weight": "sometimes",
+    "file": "f1040sc-2026.raw.txt",
+    "quote": "Department of the Treasury Attach to Form 1040, 1040-SR, 1040-SS, 1040-NR, or 1041; partnerships must generally file Form 1065.                                    Attachment",
+    "line": 6
+  },
+  {
+    "id": "multiple",
+    "fact": "More than one separate business contributes income or loss.",
+    "changes": "C 31 requires separate computations and SE 2 and 8995 1 combine results.",
+    "weight": "sometimes",
+    "file": "f1040sse-2026.raw.txt",
+    "quote": "  2     Net profit or (loss) from Schedule C, line 31; and Schedule K-1 (Form 1065), box 14, code A (other than",
+    "line": 20
+  },
+  {
+    "id": "no_profit",
+    "fact": "Receipts minus expenses is zero or negative.",
+    "changes": "C 31 is outside the positive-profit model and losses may require line 32.",
+    "weight": "common",
+    "file": "f1040sc-2026.raw.txt",
+    "quote": " 31       Net profit or (loss). Subtract line 30 from line 29.",
+    "line": 71,
+    "from_amounts": true
+  },
+  {
+    "id": "method",
+    "fact": "Receipts or costs are in the wrong tax period under the chosen accounting method.",
+    "changes": "C 1 or 28 needs recognition or timing adjustments.",
+    "weight": "sometimes",
+    "file": "f1040sc-2026.raw.txt",
+    "quote": "F       Accounting method:        (1)     Cash       (2)     Accrual      (3)     Other (specify)",
+    "line": 21
+  },
+  {
+    "id": "receipts",
+    "fact": "The amount given omits or duplicates business receipts, including cash, barter, platform fees netted from sales or payments in digital assets.",
+    "changes": "C 1 must contain all gross business sales once.",
+    "weight": "common",
+    "file": "f1040sc-2026.raw.txt",
+    "quote": "    1     Gross receipts or sales. See instructions for line 1 and check the box if this income was reported to you on",
+    "line": 27
+  },
+  {
+    "id": "statutory",
+    "fact": "Has W-2 statutory employee income reported on Schedule C.",
+    "changes": "C 1 requires special treatment and the normal C 31 transfer to SE 2 cannot be assumed.",
+    "weight": "sometimes",
+    "file": "f1040sc-2026.raw.txt",
+    "quote": "          Form W-2 and the “Statutory employee” box on that form was checked . . . . . . . . . . .                                                        1",
+    "line": 28
+  },
+  {
+    "id": "returns",
+    "fact": "Returns or allowances must still be subtracted from the reported gross receipts.",
+    "changes": "C 2–3 reduce gross sales before expenses.",
+    "weight": "sometimes",
+    "file": "f1040sc-2026.raw.txt",
+    "quote": "    2     Returns and allowances . . . . . . . . . . . . . . . . . . . . . . . . . .                                                                      2",
+    "line": 29
+  },
+  {
+    "id": "goods",
+    "fact": "Has cost of goods sold requiring a separate inventory or purchase calculation.",
+    "changes": "C 4 and 33–42 reduce gross profit outside C 28.",
+    "weight": "sometimes",
+    "file": "f1040sc-2026.raw.txt",
+    "quote": "    4     Cost of goods sold (from line 42) . .         .   .   .   .   .     .   .   .   .     .    .     .   .   .   .   .   .   .    .   .    .        4",
+    "line": 31
+  },
+  {
+    "id": "extra_c",
+    "fact": "Has other business income outside gross receipts such as a fuel tax refund.",
+    "changes": "C 6 adds to gross income.",
+    "weight": "sometimes",
+    "file": "f1040sc-2026.raw.txt",
+    "quote": "    6     Other income, including federal and state gasoline or fuel tax credit or refund (see instructions) .                     .    .   .    .        6",
+    "line": 33
+  },
+  {
+    "id": "expenses",
+    "fact": "Expense input is not the total of allowable 2026 C 8–27b costs, including omitted costs, personal spending, duplicates or miscellaneous expenses.",
+    "changes": "C 28 and 31 need corrected deductions.",
+    "weight": "common",
+    "file": "f1040sc-2026.raw.txt",
+    "quote": " 28       Total expenses before expenses for business use of home. Add lines 8 through 27b . . . . . . . .                                               28",
+    "line": 59
+  },
+  {
+    "id": "vehicle",
+    "fact": "Car expense includes commuting, other personal use or otherwise needs business allocation or substantiation.",
+    "changes": "C 9 and Part IV distinguish business miles.",
+    "weight": "common",
+    "file": "f1040sc-2026.raw.txt",
+    "quote": " 44a    Business                                          44b Commuting (see instructions)                                                    44c Other",
+    "line": 119
+  },
+  {
+    "id": "capital_cost",
+    "fact": "Equipment, section 179, depreciation or depletion needs computation instead of the cost used.",
+    "changes": "C 12–13 require the allowable deduction.",
+    "weight": "sometimes",
+    "file": "f1040sc-2026.raw.txt",
+    "quote": " 13       Depreciation and section 179                                                        22         Supplies (not included in Part III)             22",
+    "line": 42
+  },
+  {
+    "id": "meals",
+    "fact": "The meal total includes amounts not deductible for business.",
+    "changes": "C 24b takes only deductible meals.",
+    "weight": "common",
+    "file": "f1040sc-2026.raw.txt",
+    "quote": "                                                                                              24b        Deductible meals (see instructions)             24b",
+    "line": 49
+  },
+  {
+    "id": "payroll",
+    "fact": "Wages or benefit costs need an adjustment for employment credits, owner compensation or plan classification.",
+    "changes": "C 14, 19 or 26 needs allowable net costs.",
+    "weight": "sometimes",
+    "file": "f1040sc-2026.raw.txt",
+    "quote": "                                                                                              26         Wages (less employment credits)                 26",
+    "line": 53
+  },
+  {
+    "id": "interest_cost",
+    "fact": "Interest needs allocation or limitation rather than the expense included.",
+    "changes": "C 16a–c and possibly Schedule 1-A 28 change.",
+    "weight": "sometimes",
+    "file": "f1040sc-2026.raw.txt",
+    "quote": " 16       Interest (see instructions):",
+    "line": 52
+  },
+  {
+    "id": "building",
+    "fact": "Has a separate energy efficient commercial buildings deduction missing from expenses.",
+    "changes": "C 27a requires Form 7205.",
+    "weight": "rare",
+    "file": "f1040sc-2026.raw.txt",
+    "quote": "                                                                                              27a        Energy     efficient  commercial",
+    "line": 55
+  },
+  {
+    "id": "home",
+    "fact": "Claims a business-use-of-home deduction beyond the ordinary expense amount.",
+    "changes": "C 30 subtracts a separate amount from tentative profit.",
+    "weight": "common",
+    "file": "f1040sc-2026.raw.txt",
+    "quote": " 30       Expenses for business use of your home. Do not report these expenses elsewhere. Attach Form 8829 unless",
+    "line": 61
+  },
+  {
+    "id": "suspended",
+    "fact": "Previously suspended business deductions become allowed or current amounts are limited by at-risk, passive or other rules.",
+    "changes": "C 31 or Schedule 1 3 and 8995 1/3 require timing and loss tracking.",
+    "weight": "sometimes",
+    "file": "i8995.txt",
+    "quote": "losses or deductions previously suspended by other Code                1040), your net capital gain is the amount reported on Form",
+    "line": 281
+  },
+  {
+    "id": "optional",
+    "fact": "Elects the nonfarm optional method when eligible.",
+    "changes": "SE 2 is skipped and SE 4b uses Part II rather than regular earnings.",
+    "weight": "sometimes",
+    "file": "f1040sse-2026.raw.txt",
+    "quote": "Skip line 2 if you use the nonfarm optional method in Part II. See instructions.",
+    "line": 19
+  },
+  {
+    "id": "notary",
+    "fact": "Some receipts are fees for services as a notary public.",
+    "changes": "Schedule 2 4 and SE 2 exclude the notarial earnings even though C reports them.",
+    "weight": "sometimes",
+    "file": "i1040gi-2026-draft.txt",
+    "quote": "If you received fees for services performed as a notary public and you had",
+    "line": 46103
+  },
+  {
+    "id": "clergy",
+    "fact": "Ministerial or religious-order earnings need special treatment such as a housing allowance.",
+    "changes": "SE 2 can include compensation excluded from income tax.",
+    "weight": "rare",
+    "file": "usc-1402.txt",
+    "quote": "(8) an individual who is a duly ordained, commissioned, or licensed minister of a church or a member of a religious order shall compute his net earnings from self-employment derived from the performance of service described in subsection (c)(4) without regard to section 107 (relating to rental value of parsonages), section 119 (relating to meals and lodging furnished for the convenience of the employer), and section 911 (relating to citizens or residents of the United States living abroad), but shall not include in such net earnings from self-employment the rental value of any parsonage or any parsonage allowance (whether or not excludable under section 107) provided after the individual retires, or any other retirement benefit received by such individual from a church plan (as defined in section 414(e)) after the individual retires;",
+    "line": 21
+  },
+  {
+    "id": "religious",
+    "fact": "Has an effective approved Form 4361 or 4029 exemption covering any earnings.",
+    "changes": "Schedule 2 4 and SE exclude the covered work.",
+    "weight": "rare",
+    "file": "f1040s2-2026.raw.txt",
+    "quote": "      1      4361         2       4029          3                         . . . . . . . . . . . .                            4",
+    "line": 35
+  },
+  {
+    "id": "church",
+    "fact": "Has church employee income subject to special SE rules.",
+    "changes": "SE 5a–b add a separate base with its own floor.",
+    "weight": "rare",
+    "file": "f1040sse-2026.raw.txt",
+    "quote": "  5a Enter your church employee income from Form W-2. See instructions for",
+    "line": 28
+  },
+  {
+    "id": "foreign_se",
+    "fact": "An international social security agreement exempts some earnings from US SE tax.",
+    "changes": "SE 2 and Schedule 2 4 exclude covered income.",
+    "weight": "rare",
+    "file": "usc-1401.txt",
+    "quote": "During any period in which there is in effect an agreement entered into pursuant to section 233 of the Social Security Act with any foreign country, the self-employment income of an individual shall be exempt from the taxes imposed by this section to the extent that such self-employment income is subject under such agreement exclusively to the laws applicable to the social security system of such foreign country.",
+    "line": 16
+  },
+  {
+    "id": "office",
+    "fact": "Public office service is excluded or special fee-based coverage applies.",
+    "changes": "SE 2 cannot be taken directly from gross official compensation.",
+    "weight": "rare",
+    "file": "usc-1402.txt",
+    "quote": "(1) the performance of the functions of a public office, other than the functions of a public office of a State or a political subdivision thereof with respect to fees received in any period in which the functions are performed in a position compensated solely on a fee basis and in which such functions are not covered under an agreement entered into by such State and the Commissioner of Social Security pursuant to section 218 of the Social Security Act;",
+    "line": 56
+  },
+  {
+    "id": "fishing",
+    "fact": "Tribal fishing rights rules apply to income.",
+    "changes": "SE 2 requires special section 7873 treatment.",
+    "weight": "rare",
+    "file": "usc-1402.txt",
+    "quote": "(15) in the case of a member of an Indian tribe, the special rules of section 7873 (relating to income derived by Indians from exercise of fishing rights) shall apply;",
+    "line": 35
+  },
+  {
+    "id": "insurance_end",
+    "fact": "Receives qualifying post-termination insurance sales payments.",
+    "changes": "SE 2 must exclude qualifying amounts.",
+    "weight": "rare",
+    "file": "usc-1402.txt",
+    "quote": "Nothing in subsection (a) shall be construed as including in the net earnings from self-employment of an individual any amount received during the taxable year from an insurance company on account of services performed by such individual as an insurance salesman for such company if—",
+    "line": 132
+  },
+  {
+    "id": "se_exclusion",
+    "fact": "Profit includes other items excluded from SE, such as qualifying real estate rentals, investment returns or noninventory property gains.",
+    "changes": "SE 2 differs from C 31 under section 1402(a)(1)–(3).",
+    "weight": "rare",
+    "file": "usc-1402.txt",
+    "quote": "(1) there shall be excluded rentals from real estate and from personal property leased with the real estate (including such rentals paid in crop shares, and including payments under section 1233(a)(2) of the Food Security Act of 1985 (16 U.S.C. 3833(a)(2)) to individuals receiving benefits under section 202 or 223 of the Social Security Act) together with the deductions attributable thereto, unless such rentals are received in the course of a trade or business as a real estate dealer; except that the preceding provisions of this paragraph shall not apply to any income derived by the owner or tenant of land if (A) such income is derived under an arrangement, between the owner or tenant and another individual, which provides that such other individual shall produce agricultural or horticultural commodities (including livestock, bees, poultry, and fur-bearing animals and wildlife) on such land, and that there shall be material participation by the owner or tenant (as determined without regard to any activities of an agent of such owner or tenant) in the production or the management of the production of such agricultural or horticultural commodities, and (B) there is material participation by the owner or tenant (as determined without regard to any activities of an agent of such owner or tenant) with respect to any such agricultural or horticultural commodity;",
+    "line": 4
+  },
+  {
+    "id": "se_other",
+    "fact": "Has other earnings subject to SE outside the one C, including specially covered services or dealer gains.",
+    "changes": "SE 2 must add other covered amounts.",
+    "weight": "rare",
+    "file": "f1040sse-2026.raw.txt",
+    "quote": "        farming). See instructions for other income to report or if you are a minister or member of a religious order  2",
+    "line": 21
+  },
+  {
+    "id": "wage_base",
+    "fact": "Has Social Security wages or tips, unreported covered pay or tier 1 railroad compensation, even without taxable wages.",
+    "changes": "SE 8a–d reduces the remaining wage base for line 10.",
+    "weight": "sometimes",
+    "file": "f1040sse-2026.raw.txt",
+    "quote": "  8a Total social security wages and tips (total of boxes 3 and 7 on Form(s) W-2)",
+    "line": 34
+  },
+  {
+    "id": "medicare_wage",
+    "fact": "Has Medicare wages or tips or railroad pay subject to the extra Medicare tax calculation.",
+    "changes": "8959 1–12 and 15–18 change the threshold or add employment tax.",
+    "weight": "sometimes",
+    "file": "f8959-2026.raw.txt",
+    "quote": "Medicare wages and tips from Form W-2, box 5. If you have more than one",
+    "line": 94
+  },
+  {
+    "id": "over_limit",
+    "fact": "Taxable income before QBI exceeds $201,750 under the otherwise simple assumptions.",
+    "changes": "8995 is unavailable and 8995-A is needed for 1040 13b.",
+    "weight": "common",
+    "file": "f8995-2026-draft.raw.txt",
+    "quote": "                      Use this form if your taxable income, before your qualified business income deduction, is at or below $201,750 ($201,775 if married",
+    "line": 45,
+    "from_amounts": true
+  },
+  {
+    "id": "cooperative",
+    "fact": "Is a patron of a specified agricultural or horticultural cooperative.",
+    "changes": "8995 is unavailable and cooperative adjustments may affect 1040 13b.",
+    "weight": "rare",
+    "file": "f8995-2026-draft.raw.txt",
+    "quote": "                      filing separately; $403,500 if married filing jointly), and you aren’t a patron of an agricultural or horticultural cooperative.",
+    "line": 46
+  },
+  {
+    "id": "inactive",
+    "fact": "Does not materially participate in the business.",
+    "changes": "8995 16 cannot use this business toward the active $1,000 test, even if ordinary QBI qualifies.",
+    "weight": "sometimes",
+    "file": "usc-199A.txt",
+    "quote": "The term “active qualified trade or business” means, with respect to any taxpayer for any taxable year, any qualified trade or business of the taxpayer in which the taxpayer materially participates (within the meaning of section 469(h)).",
+    "line": 259
+  },
+  {
+    "id": "former",
+    "fact": "Provides substantially the same services to a former employer within the three-year presumption period without rebuttal.",
+    "changes": "8995 1 excludes employee services.",
+    "weight": "sometimes",
+    "file": "i8995.txt",
+    "quote": "a presumption that you’re providing services as an employee for",
+    "line": 92
+  },
+  {
+    "id": "foreign_qbi",
+    "fact": "Some business items are not effectively connected to a US trade or business.",
+    "changes": "8995 1 excludes nonqualifying foreign income and related costs.",
+    "weight": "sometimes",
+    "file": "usc-199A.txt",
+    "quote": "(i) effectively connected with the conduct of a trade or business within the United States (within the meaning of section 864(c), determined by substituting “qualified trade or business (within the meaning of section 199A)” for “nonresident alien individual or a foreign corporation” or for “a 1",
+    "line": 73
+  },
+  {
+    "id": "qbi_items",
+    "fact": "Other nonqualified items or separately attributable deductions make net QBI different from C profit less half SE tax.",
+    "changes": "8995 1 must adjust capital, investment, compensation, guaranteed payment or related amounts.",
+    "weight": "rare",
+    "file": "usc-199A.txt",
+    "quote": "The following items shall not be taken into account as a qualified item of income, gain, deduction, or loss:",
+    "line": 77
+  },
+  {
+    "id": "qbi_loss",
+    "fact": "Has a prior qualified business net loss carryforward.",
+    "changes": "8995 3 reduces line 4 and may change line 18.",
+    "weight": "sometimes",
+    "file": "f8995-2026-draft.raw.txt",
+    "quote": "                        3      Qualified business net (loss) carryforward from the prior year . . . . . . . . . . . . . .                       3 (                        )",
+    "line": 67
+  },
+  {
+    "id": "reit",
+    "fact": "Has qualified REIT dividends or publicly traded partnership income or loss.",
+    "changes": "8995 6–10 add a separate component.",
+    "weight": "sometimes",
+    "file": "f8995-2026-draft.raw.txt",
+    "quote": "                        6      Qualified REIT dividends and publicly traded partnership (PTP) income or (loss) (see instructions) . .           6",
+    "line": 70
+  },
+  {
+    "id": "ptp_loss",
+    "fact": "Has a prior qualified REIT or PTP loss carryforward.",
+    "changes": "8995 7–9 and 19 require separate loss tracking.",
+    "weight": "rare",
+    "file": "f8995-2026-draft.raw.txt",
+    "quote": "                        7      Qualified REIT dividends and qualified PTP (loss) carryforward from the prior year . . . . . . .                 7 (                        )",
+    "line": 71
+  },
+  {
+    "id": "averaging",
+    "fact": "Elects income averaging for qualifying fishing or farming income.",
+    "changes": "1040 16 uses Schedule J.",
+    "weight": "rare",
+    "file": "i1040gi-2026-draft.txt",
+    "quote": "Schedule J. If you had income from",
+    "line": 4538
+  },
+  {
+    "id": "child_tax_method",
+    "fact": "Must compute tax on a young filer's unearned income using Form 8615.",
+    "changes": "1040 16 requires a different method.",
+    "weight": "rare",
+    "file": "i1040gi-2026-draft.txt",
+    "quote": "be used to figure the tax on your unearned income over $2,700 if you are",
+    "line": 4477
+  },
+  {
+    "id": "education_recapture",
+    "fact": "Must recapture an earlier education credit after a refund or tax-free aid.",
+    "changes": "1040 16 adds recaptured tax.",
+    "weight": "sometimes",
+    "file": "i1040gi-2026-draft.txt",
+    "quote": "• Recapture of an education credit.",
+    "line": 4452
+  },
+  {
+    "id": "fund",
+    "fact": "Has passive foreign investment company tax or interest from Form 8621.",
+    "changes": "1040 16 or Schedule 2 19 adds tax or interest.",
+    "weight": "rare",
+    "file": "i1040gi-2026-draft.txt",
+    "quote": "• Any tax from Form 8621, line 16e,",
+    "line": 4459
+  },
+  {
+    "id": "audit",
+    "fact": "Has a partnership audit adjustment on Form 8978.",
+    "changes": "1040 16, Schedule 3 6l or Schedule 2 13z changes with the sign.",
+    "weight": "rare",
+    "file": "i1040gi-2026-draft.txt",
+    "quote": "• Tax from Form 8978, line 14 (relating to partner’s audit liability under",
+    "line": 4464
+  },
+  {
+    "id": "transition",
+    "fact": "Has a section 965 triggering event, installment liability or deferral.",
+    "changes": "1040 16, Schedule 2 12 or Schedule 3 13d needs separate reporting.",
+    "weight": "rare",
+    "file": "f1040s2-2026.raw.txt",
+    "quote": " 12  Section 965 net tax liability installment from Form 965-A . . . . . . .               12",
+    "line": 44
+  },
+  {
+    "id": "market",
+    "fact": "Marketplace premium credit reconciliation yields a repayment or net premium tax credit.",
+    "changes": "Schedule 2 1a adds excess advances or Schedule 3 9 adds a payment.",
+    "weight": "common",
+    "file": "i1040gi-2026-draft.txt",
+    "quote": "claim exceeds your advance credit payments, your net premium tax credit will",
+    "line": 46740
+  },
+  {
+    "id": "dealer",
+    "fact": "Must repay a transferred new or used clean vehicle credit.",
+    "changes": "Schedule 2 1b/c adds repayment.",
+    "weight": "rare",
+    "file": "f1040s2-2026.raw.txt",
+    "quote": "  1b Repayment of new clean vehicle credit(s) transferred to a registered dealer from",
+    "line": 14
+  },
+  {
+    "id": "elective_repay",
+    "fact": "Has elective payment recapture, excessive payments or related penalties.",
+    "changes": "Schedule 2 1d–f, 10 or 13z adds Form 4255 amounts.",
+    "weight": "rare",
+    "file": "f1040s2-2026.raw.txt",
+    "quote": "  1e Excessive payments (EPs) on gross EPE from Form 4255. Check applicable",
+    "line": 20
+  },
+  {
+    "id": "other_add",
+    "fact": "Has other additions such as refueling property recapture.",
+    "changes": "Schedule 2 1y increases 1040 17.",
+    "weight": "rare",
+    "file": "f1040s2-2026.raw.txt",
+    "quote": "  1y Other additions to tax (see instructions):                                                 1y",
+    "line": 28
+  },
+  {
+    "id": "amt",
+    "fact": "Has alternative minimum tax due, including from preference items or timing differences.",
+    "changes": "Schedule 2 2 increases 1040 17.",
+    "weight": "sometimes",
+    "file": "f1040s2-2026.raw.txt",
+    "quote": "  2  Alternative minimum tax. Attach Form 6251 . . . . . . . . . . . .                          . .   .    .   .    .   .   2",
+    "line": 30
+  },
+  {
+    "id": "early",
+    "fact": "Owes additional tax on early or taxable distributions from retirement, education, ABLE or other favored accounts.",
+    "changes": "Schedule 2 5 adds distribution tax.",
+    "weight": "sometimes",
+    "file": "f1040s2-2026.raw.txt",
+    "quote": "  5  Additional tax on IRAs or other tax-favored accounts. Attach Form 5329 if required. If not required,",
+    "line": 36
+  },
+  {
+    "id": "niit",
+    "fact": "Owes net investment income tax.",
+    "changes": "Schedule 2 6 adds Form 8960 tax.",
+    "weight": "sometimes",
+    "file": "f1040s2-2026.raw.txt",
+    "quote": "  6  Net investment income tax. Attach Form 8960         . . . . . . . . . . . . . . . . . .                                 6",
+    "line": 38
+  },
+  {
+    "id": "installment",
+    "fact": "Owes interest on covered installment sales, including residential lots or timeshares.",
+    "changes": "Schedule 2 7–8 adds interest.",
+    "weight": "rare",
+    "file": "f1040s2-2026.raw.txt",
+    "quote": "  8  Interest on the deferred tax on gain from certain installment sales with a sales price over $150,000 .                  8",
+    "line": 40
+  },
+  {
+    "id": "recapture",
+    "fact": "Has low-income housing or other credit recapture such as new markets or employer childcare.",
+    "changes": "Schedule 2 9 or 13a adds recapture.",
+    "weight": "rare",
+    "file": "f1040s2-2026.raw.txt",
+    "quote": " 13a Recapture of other credits. List type, form number, and amount:",
+    "line": 46
+  },
+  {
+    "id": "subsidy",
+    "fact": "Must recapture a federal mortgage subsidy on sale of a home.",
+    "changes": "Schedule 2 13b increases tax.",
+    "weight": "rare",
+    "file": "f1040s2-2026.raw.txt",
+    "quote": " 13b Recapture of federal mortgage subsidy. If you sold your home, see instructions 13b",
+    "line": 48
+  },
+  {
+    "id": "health_tax",
+    "fact": "Owes tax on HSA or MSA distributions or a lapse of HSA eligibility.",
+    "changes": "Schedule 2 13c–f increases tax.",
+    "weight": "sometimes",
+    "file": "f1040s2-2026.raw.txt",
+    "quote": " 13c Additional tax on HSA distributions. Attach Form 8889 . . . . . . . .                13c",
+    "line": 49
+  },
+  {
+    "id": "fraction",
+    "fact": "Must recapture a fractional charitable gift deduction.",
+    "changes": "Schedule 2 13g adds recapture.",
+    "weight": "rare",
+    "file": "f1040s2-2026.raw.txt",
+    "quote": " 13g Recapture of a charitable contribution deduction related to a fractional interest",
+    "line": 54
+  },
+  {
+    "id": "comp_tax",
+    "fact": "Has special compensation tax under 409A, 457A or 72(m)(5), on parachute payments or insider stock.",
+    "changes": "Schedule 2 13h–k or 13m adds tax.",
+    "weight": "rare",
+    "file": "f1040s2-2026.raw.txt",
+    "quote": "     to meet the requirements of section 409A . . . . . . . . . . . .                     13h",
+    "line": 57
+  },
+  {
+    "id": "trust_tax",
+    "fact": "Owes tax on a trust accumulation distribution.",
+    "changes": "Schedule 2 13l adds tax.",
+    "weight": "rare",
+    "file": "f1040s2-2026.raw.txt",
+    "quote": " 13l Tax on accumulation distribution of trusts . . . . . . . . . . . .                   13l",
+    "line": 62
+  },
+  {
+    "id": "lookback",
+    "fact": "Owes look-back interest on contracts or property.",
+    "changes": "Schedule 2 13n adds interest.",
+    "weight": "rare",
+    "file": "f1040s2-2026.raw.txt",
+    "quote": " 13n Look-back interest under section 167(g) or 460(b) from Form 8697 or 8866 .  13n",
+    "line": 69
+  },
+  {
+    "id": "other_tax",
+    "fact": "Has other additional income taxes such as prevailing wage penalties or nonresident-period tax.",
+    "changes": "Schedule 2 13o/z adds tax.",
+    "weight": "rare",
+    "file": "f1040s2-2026.raw.txt",
+    "quote": " 13z Any other taxes. List type and amount:",
+    "line": 72
+  },
+  {
+    "id": "household",
+    "fact": "Owes household employment taxes on Schedule H.",
+    "changes": "Schedule 2 17a adds employment tax.",
+    "weight": "sometimes",
+    "file": "f1040s2-2026.raw.txt",
+    "quote": " 17a Household employment taxes. Attach Schedule H . . . . . . . . .                  17a",
+    "line": 83
+  },
+  {
+    "id": "uncollected",
+    "fact": "Has uncollected payroll tax on tips or group-term life insurance.",
+    "changes": "Schedule 2 17c adds W-2 box 12 amounts.",
+    "weight": "rare",
+    "file": "f1040s2-2026.raw.txt",
+    "quote": " 17c Uncollected social security and Medicare or RRTA tax on tips or group-term",
+    "line": 86
+  },
+  {
+    "id": "excess_account",
+    "fact": "Owes tax on excess contributions or accumulations in a tax-favored account.",
+    "changes": "Schedule 2 18 adds Form 5329 tax.",
+    "weight": "sometimes",
+    "file": "f1040s2-2026.raw.txt",
+    "quote": " 18  Additional tax on excess contributions or accumulations in IRAs or other tax-favored accounts. Attach",
+    "line": 89
+  },
+  {
+    "id": "children",
+    "fact": "Claims a child tax credit, additional child tax credit or credit for other dependents.",
+    "changes": "1040 19 or 28 changes tax or payments.",
+    "weight": "common",
+    "file": "f1040-2026.raw.txt",
+    "quote": "                      19     Child tax credit or credit for other dependents from Schedule 8812 .                        .    .   .     .    .   .   .   .   .     19",
+    "line": 111
+  },
+  {
+    "id": "foreign_credit",
+    "fact": "Claims a foreign tax credit, including a carryover.",
+    "changes": "Schedule 3 1 reduces tax via 1040 20.",
+    "weight": "sometimes",
+    "file": "i1040gi-2026-draft.txt",
+    "quote": "Foreign Tax Credit",
+    "line": 46455
+  },
+  {
+    "id": "care",
+    "fact": "Claims child or dependent care credit.",
+    "changes": "Schedule 3 2 reduces tax via 1040 20.",
+    "weight": "sometimes",
+    "file": "i1040gi-2026-draft.txt",
+    "quote": "Credit for Child and Dependent",
+    "line": 46498
+  },
+  {
+    "id": "education",
+    "fact": "Claims American opportunity or lifetime learning credits.",
+    "changes": "Schedule 3 3 or 1040 29 credits education costs.",
+    "weight": "sometimes",
+    "file": "f1040-2026.raw.txt",
+    "quote": "                      29     Refundable American opportunity credit from Form 8863, line 8 .                         .   .        29",
+    "line": 134
+  },
+  {
+    "id": "saver",
+    "fact": "Claims the retirement savings contributions credit, including eligible Roth or ABLE contributions.",
+    "changes": "Schedule 3 4 reduces tax via 1040 20.",
+    "weight": "sometimes",
+    "file": "i1040gi-2026-draft.txt",
+    "quote": "Credit (Saver’s Credit)",
+    "line": 46704
+  },
+  {
+    "id": "energy",
+    "fact": "Uses a residential clean energy credit carryforward.",
+    "changes": "Schedule 3 5a reduces tax via 1040 20.",
+    "weight": "sometimes",
+    "file": "i1040gi-2026-draft.txt",
+    "quote": "claim it only if you have a credit carryforward from 2025. See Form 5695 and",
+    "line": 46624
+  },
+  {
+    "id": "business_credit",
+    "fact": "Claims a general business credit including a carryforward.",
+    "changes": "Schedule 3 6a reduces tax via 1040 20.",
+    "weight": "sometimes",
+    "file": "i1040gi-2026-draft.txt",
+    "quote": "Line 6a. The general business credit",
+    "line": 46631
+  },
+  {
+    "id": "prior_amt",
+    "fact": "Claims a prior-year minimum tax credit.",
+    "changes": "Schedule 3 6b reduces tax via 1040 20.",
+    "weight": "rare",
+    "file": "i1040gi-2026-draft.txt",
+    "quote": "Line 6b. Enter any credit for prior-year",
+    "line": 46641
+  },
+  {
+    "id": "adoption",
+    "fact": "Claims an adoption credit.",
+    "changes": "Schedule 3 6c or 1040 30 credits adoption costs.",
+    "weight": "sometimes",
+    "file": "f1040-2026.raw.txt",
+    "quote": "                      30     Refundable adoption credit from Form 8839, line 13  . . . .                             .   .        30",
+    "line": 135
+  },
+  {
+    "id": "disability",
+    "fact": "Claims the elderly or disabled credit.",
+    "changes": "Schedule 3 6d reduces tax via 1040 20.",
+    "weight": "rare",
+    "file": "i1040gi-2026-draft.txt",
+    "quote": "Line 6d. Enter any credit for the elderly",
+    "line": 46689
+  },
+  {
+    "id": "clean_car",
+    "fact": "Claims an eligible delayed-delivery clean vehicle credit or old passive electric vehicle credit.",
+    "changes": "Schedule 3 6f/i/m reduces tax via 1040 20.",
+    "weight": "rare",
+    "file": "i1040gi-2026-draft.txt",
+    "quote": "any credit for new clean vehicles. See",
+    "line": 46694
+  },
+  {
+    "id": "mortgage",
+    "fact": "Claims a mortgage interest credit based on a mortgage credit certificate.",
+    "changes": "Schedule 3 6g reduces tax via 1040 20.",
+    "weight": "sometimes",
+    "file": "i1040gi-2026-draft.txt",
+    "quote": "you a mortgage credit certificate. See",
+    "line": 46659
+  },
+  {
+    "id": "dc",
+    "fact": "Claims a DC first-time homebuyer credit carryover.",
+    "changes": "Schedule 3 6h reduces tax via 1040 20.",
+    "weight": "rare",
+    "file": "i1040gi-2026-draft.txt",
+    "quote": "of Columbia first-time homebuyer credit for a home you bought after 2011.",
+    "line": 46662
+  },
+  {
+    "id": "charger",
+    "fact": "Claims an eligible alternative fuel refueling property credit.",
+    "changes": "Schedule 3 6j reduces tax via 1040 20.",
+    "weight": "rare",
+    "file": "i1040gi-2026-draft.txt",
+    "quote": "Line 6j. Enter any alternative fuel vehicle refueling property credit. See Form",
+    "line": 46670
+  },
+  {
+    "id": "bonds",
+    "fact": "Claims a tax credit bond holder credit.",
+    "changes": "Schedule 3 6k reduces tax via 1040 20.",
+    "weight": "rare",
+    "file": "i1040gi-2026-draft.txt",
+    "quote": "tax credit bonds. See Form 8912.",
+    "line": 46680
+  },
+  {
+    "id": "farmland",
+    "fact": "Makes a section 1062 election for qualifying farmland.",
+    "changes": "1040 24b/c and Schedule 3 13e account for installment and total liability.",
+    "weight": "rare",
+    "file": "i1040gi-2026-draft.txt",
+    "quote": "Enter your total section 1062 applicable net tax liability from Form 1062,",
+    "line": 46800
+  },
+  {
+    "id": "withholding",
+    "fact": "Has federal tax withheld on any form, including 1099 backup withholding or additional Medicare withholding.",
+    "changes": "1040 25a–d adds payments.",
+    "weight": "common",
+    "file": "f1040-2026.raw.txt",
+    "quote": " Refundable           25b    Form(s) 1099 . . . . . .                .     .   .   .   .   .       .     .   .   .   .   .        25b",
+    "line": 123
+  },
+  {
+    "id": "prior_payment",
+    "fact": "A 2025 overpayment applied to 2026 is missing from the payment input.",
+    "changes": "1040 26 includes that credit.",
+    "weight": "sometimes",
+    "file": "f1040-2026.raw.txt",
+    "quote": "                      26     2026 estimated tax payments and amount applied from 2025 return .                           .    .   .     .    .   .   .   .   .      26",
+    "line": 126
+  },
+  {
+    "id": "joint_payment",
+    "fact": "Joint estimated payments have yet to be allocated with a spouse or former spouse.",
+    "changes": "1040 26 takes only the filer's share.",
+    "weight": "sometimes",
+    "file": "i1040gi-2026-draft.txt",
+    "quote": "If you and your spouse paid joint estimated tax but are now filing separate",
+    "line": 4864
+  },
+  {
+    "id": "bad_payment",
+    "fact": "Payments supplied include amounts other than applicable federal 2026 estimates or omit some estimates.",
+    "changes": "1040 26 needs the correct year's total.",
+    "weight": "sometimes",
+    "file": "f1040-2026.raw.txt",
+    "quote": "                      26     2026 estimated tax payments and amount applied from 2025 return .                           .    .   .     .    .   .   .   .   .      26",
+    "line": 126
+  },
+  {
+    "id": "eic",
+    "fact": "Claims or wants the IRS to compute the earned income credit, including without children.",
+    "changes": "1040 27a affects payments. Check earnings, AGI, age, child status, residency, SSN and other eligibility separately.",
+    "weight": "common",
+    "file": "f1040-2026.raw.txt",
+    "quote": "you may need to       27a    Earned income credit (EIC) . . . . . . . . . . . . .                                        .        27a",
+    "line": 130
+  },
+  {
+    "id": "public_benefit",
+    "fact": "An affected refundable credit must be reduced on Schedule 3-A or the filer opts out of its refund portion.",
+    "changes": "1040 32b subtracts from 32a before line 33.",
+    "weight": "sometimes",
+    "file": "f1040-2026.raw.txt",
+    "quote": "line 27a, 28, 29,     32b    Amount from Schedule 3-A . . . . . . . . . .                                    .   .   .   .      32b",
+    "line": 139
+  },
+  {
+    "id": "extension",
+    "fact": "Paid with an extension or a payment serving as one.",
+    "changes": "Schedule 3 10 adds a payment to 1040 31.",
+    "weight": "sometimes",
+    "file": "i1040gi-2026-draft.txt",
+    "quote": "with Form 4868. If you paid a fee when",
+    "line": 46841
+  },
+  {
+    "id": "excess_ss",
+    "fact": "Claims excess Social Security or tier 1 railroad withholding.",
+    "changes": "Schedule 3 11 adds a payment to 1040 31.",
+    "weight": "rare",
+    "file": "i1040gi-2026-draft.txt",
+    "quote": "Excess Social Security and Tier 1",
+    "line": 46750
+  },
+  {
+    "id": "fuel",
+    "fact": "Claims federal fuel excise tax credit for nontaxable uses.",
+    "changes": "Schedule 3 12 adds a payment to 1040 31.",
+    "weight": "sometimes",
+    "file": "i1040gi-2026-draft.txt",
+    "quote": "Enter any credit for federal excise taxes",
+    "line": 46774
+  },
+  {
+    "id": "claim_right",
+    "fact": "Claims a credit for repaying prior income under a claim of right.",
+    "changes": "Schedule 3 13b adds a payment to 1040 31.",
+    "weight": "rare",
+    "file": "i1040gi-2026-draft.txt",
+    "quote": "If you are claiming a credit for repayment of amounts you included in your",
+    "line": 46787
+  },
+  {
+    "id": "elective",
+    "fact": "Claims a net elective payment election from Form 3800.",
+    "changes": "Schedule 3 13c adds a payment to 1040 31.",
+    "weight": "rare",
+    "file": "i1040gi-2026-draft.txt",
+    "quote": "Enter any net elective payment election",
+    "line": 46792
+  },
+  {
+    "id": "other_payment",
+    "fact": "Claims a section 960(c) excess limitation credit or other remaining refundable payment.",
+    "changes": "Schedule 3 13z adds a payment to 1040 31.",
+    "weight": "rare",
+    "file": "i1040gi-2026-draft.txt",
+    "quote": "to report the credit under section 960(c)",
+    "line": 46804
+  },
+  {
+    "id": "apply_next",
+    "fact": "Wants an overpayment applied to next year's estimates rather than fully refunded.",
+    "changes": "1040 35a and 36 divide line 34.",
+    "weight": "sometimes",
+    "file": "f1040-2026.raw.txt",
+    "quote": "                   36        Amount of line 34 you want applied to your 2027 estimated tax . . .               36",
+    "line": 148
+  },
+  {
+    "id": "penalty",
+    "fact": "Reports an estimated tax penalty on the return or requires separate Form 2210 handling.",
+    "changes": "1040 38 can raise 37 or reduce 35a/36 even if line 34 is positive.",
+    "weight": "sometimes",
+    "file": "i1040gi-2026-draft.txt",
+    "quote": "Enter any penalty on line 38. Add the",
+    "line": 25564
+  }
+]

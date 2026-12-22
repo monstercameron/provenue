@@ -18,12 +18,13 @@ var planTypes = map[string]struct {
 	plan  any
 	steps []planStep
 }{
-	"Paycheck":     {PaycheckPlan{}, paycheckSteps},
-	"Sale":         {SalePlan{}, saleSteps},
-	"Closing":      {ClosingPlan{}, closingSteps},
-	"PropertyBill": {PropertyBillPlan{}, propertyBillSteps},
-	"PayrollYear":  {PayrollYearPlan{}, payrollYearSteps},
-	"BusinessYear": {BusinessYearPlan{}, businessYearSteps},
+	"Paycheck":         {PaycheckPlan{}, paycheckSteps},
+	"Sale":             {SalePlan{}, saleSteps},
+	"Closing":          {ClosingPlan{}, closingSteps},
+	"PropertyBill":     {PropertyBillPlan{}, propertyBillSteps},
+	"PayrollYear":      {PayrollYearPlan{}, payrollYearSteps},
+	"BusinessYear":     {BusinessYearPlan{}, businessYearSteps},
+	"FreelancerReturn": {FreelancerReturnPlan{}, freelancerReturnSteps},
 }
 
 // TestPlanRoundTrip parses the Run method of every plan, rebuilds the text of the plan from the Go source and compares it line by line with the text

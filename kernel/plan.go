@@ -37,6 +37,20 @@ type IncomeLine struct {
 	// Result marks a subtotal.
 	Result bool
 	Note   string
+	// ID is the name of the step. Form is the line of a form, and Rule and Law the proved rule behind the amount; they may be empty.
+	ID, Form, Rule, Law string
+}
+
+// ScopeQuestion is a yes-or-no question whose answer yes puts a case outside a plan. Refusal is the sentence for that case. Cite, Source and Quote name
+// the passage that makes the fact matter.
+type ScopeQuestion struct {
+	ID       string `json:"id"`
+	Group    string `json:"group"`
+	Question string `json:"question"`
+	Refusal  string `json:"refusal"`
+	Cite     string `json:"cite"`
+	Source   string `json:"source"`
+	Quote    string `json:"quote"`
 }
 
 // Answer is what every plan returns: the lines to show and all values the plan computed.
@@ -78,7 +92,8 @@ func (a *Answer) income(step int, amount int64) {
 	if s.Shown == "incomeIfAny" && amount == 0 {
 		return
 	}
-	a.Income = append(a.Income, IncomeLine{Label: s.Label, Amount: amount, Result: s.Shown == "result", Note: s.Note})
+	r, _ := Lookup(s.Rule)
+	a.Income = append(a.Income, IncomeLine{Label: s.Label, Amount: amount, Result: s.Shown == "result", Note: s.Note, ID: s.ID, Form: s.Form, Rule: s.Rule, Law: r.Law})
 }
 
 func (a *Answer) assume(step int) { a.Assumptions = append(a.Assumptions, a.plan[step].Label) }

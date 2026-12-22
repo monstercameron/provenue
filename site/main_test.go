@@ -21,7 +21,7 @@ func overlay(t *testing.T, replaced map[string]string) string {
 		t.Fatal(err)
 	}
 	root := t.TempDir()
-	own := map[string]bool{"docs": true, "demo": true}
+	own := map[string]bool{"docs": true, "demo": true, "freelancer": true}
 	for _, e := range entries {
 		if !own[e.Name()] {
 			if err := os.Symlink(filepath.Join(repo, e.Name()), filepath.Join(root, e.Name())); err != nil {
@@ -75,7 +75,7 @@ func TestSite(t *testing.T) {
 		}
 		name, _ := filepath.Rel(out, file)
 		if d.IsDir() {
-			if name == "demo" {
+			if name == "demo" || name == "freelancer" {
 				return filepath.SkipDir
 			}
 			return nil
@@ -139,13 +139,18 @@ func TestWithoutDemoAndReport(t *testing.T) {
 
 func TestWithDemoAndReport(t *testing.T) {
 	_, read := built(t, overlay(t, map[string]string{
-		"demo/dist/index.html":                           "<!doctype html><title>Demo</title>",
-		"demo/dist/sub/a.wasm":                           "x",
-		"demo/screenshots/property-tax-desktop-dark.png": "x",
-		"docs/REPORT.md":                                 "# What we learned\n\nSee [the design](../bench/update2027/DESIGN.md) and [the method](#method).\n\n## Method\n\nText.\n",
+		"demo/dist/index.html":                            "<!doctype html><title>Demo</title>",
+		"demo/dist/sub/a.wasm":                            "x",
+		"demo/screenshots/property-tax-desktop-dark.png":  "x",
+		"freelancer/dist/index.html":                      "<!doctype html><title>Return</title>",
+		"freelancer/screenshots/result-desktop-light.png": "x",
+		"docs/REPORT.md":                                  "# What we learned\n\nSee [the design](../bench/update2027/DESIGN.md) and [the method](#method).\n\n## Method\n\nText.\n",
 	}))
 	if !strings.Contains(read("try/index.html"), `href="/provenue/demo/"`) {
 		t.Error("the demo page does not link to the demo")
+	}
+	if !strings.Contains(read("try/index.html"), `href="/provenue/freelancer/"`) || !strings.Contains(read("freelancer/index.html"), "Return") {
+		t.Error("the freelancer return is not there or not linked")
 	}
 	if read("demo/sub/a.wasm") != "x" {
 		t.Error("the demo was not copied")

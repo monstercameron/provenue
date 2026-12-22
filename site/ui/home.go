@@ -3,6 +3,7 @@ package ui
 import (
 	"context"
 	"fmt"
+	"strconv"
 	"strings"
 
 	"github.com/monstercameron/GoWebFrameWerks/h"
@@ -40,7 +41,7 @@ func (s *Site) home(context.Context) h.Node {
 				entry("Fewer mistakes when the law changes", s.experiment().short))),
 			h.P(cls("total"), h.Span(h.T("Benefit for the main question")), h.Strong(h.T("not shown yet")))),
 
-		section("reading", "The weak side is the reading of the law", s.sample(), s.md("[What was found](page:evidence/#reading)")),
+		section("reading", "Many proved rules were wrong about the law", s.misread(), s.md("[How the rules were checked](page:evidence/#reading)")),
 
 		section("accuracy", "Ordinary code was as accurate",
 			s.md("Two AI agents wrote %s of the tax functions as ordinary Go code with ordinary tests, in about %s minutes each, without seeing the proofs. "+
@@ -48,6 +49,9 @@ func (s *Site) home(context.Context) h.Node {
 				words(o.Functions), controlMinutes(c), source.Count(o.Points), capital(words(o.Same)), s.differences(o)),
 			s.md("The proved code needed %s corrections to get there. One was a rule that was wrong although its proof was valid: a proof shows that the code matches "+
 				"our reading of the law, not that the reading is right. [The comparison](page:evidence/#ordinary)", fixes)),
+
+		section("law-change", "When the law changes: no benefit seen", s.updated(),
+			s.md("%s [The experiment](page:evidence/#law-change)", s.experiment().long)),
 
 		section("faults", "Planted faults: good tests did as well", s.faultSummary(),
 			s.md("[Results by kind of fault](page:evidence/#faults)")),
@@ -84,10 +88,28 @@ func (s *Site) home(context.Context) h.Node {
 		section("found", "Oddities in the law",
 			s.md("The proofs document some cliffs in the law and small breaks in official tables. We noticed most of them while reading and calculating, and proved them afterwards."),
 			s.findings(true),
-			s.md("[All of them](page:proofs/#findings)")),
+			s.md("[All of them](page:proofs/#findings)")))
 
-		section("next", "What comes next", s.next(),
-			s.md("%s [The experiment](page:evidence/#law-change)", s.experiment().long)))
+}
+
+// misread gives the strongest finding of the project: how often a proved rule was false as a statement about the law.
+func (s *Site) misread() h.Node {
+	r := s.Repo
+	facts := r.Entry("All 322 blind fact lists compared")
+	number := func(p, pattern string) int {
+		n, err := strconv.Atoi(r.Find(p, pattern))
+		if err != nil {
+			return 0
+		}
+		return n
+	}
+	const first, second = "research/theorem-checks/round-01.md", "research/theorem-checks/round-02.md"
+	wrong := number(first, `(\d+) of \d+ randomly drawn theorems force`) + number(second, `\*\*(\d+) false`)
+	drawn := number(first, `\d+ of (\d+) randomly drawn theorems force`) + number(second, `Reviewed (\d+) statements`)
+	return s.md("**At least %s of %s proved rules gave a wrong amount for some real case, without a warning.** Other AI agents had listed the facts in the law that matter for each rule, without seeing the rule. The comparison found the gaps.\n\n"+
+		"Then we drew theorems at random and tried to refute each one with a case from the statute. **%s of %s are false as statements about the law.** Example: one gives every company of a group the whole tax exemption that the group must share.\n\n"+
+		"The proofs of all these theorems are valid. A proof shows that the code does what was written down. In these cases, what was written down was not the law. Nearly always an exception or a condition was missing. The repairs are in progress.",
+		r.In(facts, `So at least (\d+) of`), r.In(facts, `So at least \d+ of (\d+) rules`), source.Count(wrong), source.Count(drawn))
 }
 
 // sample tells what an outside reader of the law found.
@@ -102,14 +124,19 @@ func (s *Site) sample() h.Node {
 		source.Count(v.Checked), source.Count(v.Right), source.Count(v.Wrong), capital(words(v.Unclear)))
 }
 
-// next describes the law-change experiment in the words that its design allows.
-func (s *Site) next() h.Node {
+// updated tells how the law-change experiment came out, in the words that its results allow.
+func (s *Site) updated() h.Node {
 	r := s.Repo
-	r.Rests(source.Design, "we will not name a winner")
-	r.Rests(source.Design, "The spread we see tells how large a real study must be.")
-	pairs := strings.ToLower(r.Find(source.Design, `(\w+) pairs of runs cannot settle the question`))
-	return s.md("Tax law changes every year. In the next experiment, agents bring ordinary code with strong tests and proved code up to changed law, and we count the functions that come out wrong. "+
-		"It is a pilot: %s pairs of runs are too few to name a winner. They show how large a real study has to be.", pairs)
+	r.Rests(source.LawChange, "all ten runs got all 18 functions right, with proofs and with tests.")
+	r.Rests(source.LawChange, "all four runs with strong tests got everything right.")
+	r.Rests(source.LawChange, "**The failed runs had the tax rules right.**")
+	pairs := strings.ToLower(r.Find(source.LawChange, `A pilot of (\w+) pairs names no winner`))
+	failed := r.Find(source.LawChange, `the weaker model failed in (\d+) of \d+ counted runs`)
+	of := r.Find(source.LawChange, `the weaker model failed in \d+ of (\d+) counted runs`)
+	return s.md("Tax law changes every year. This is where proofs should pay off. We let %s pairs of AI agents bring the same functions up to a changed law, one with proofs and one with strong tests.\n\n"+
+		"- **The real new law**, mostly new numbers: every run got everything right.\n"+
+		"- **An invented act** that changes how taxes are computed: every run with strong tests got everything right. With proofs the stronger model did too, but the weaker one did not finish in %s of %s runs. Its rules were almost all right. It could not get the proofs through.\n\n"+
+		"So few pairs name no winner. They do show no sign of the benefit we had hoped for.", pairs, failed, of)
 }
 
 // faultSummary gives the shares of missed faults with the reasons why they do not rank the methods.

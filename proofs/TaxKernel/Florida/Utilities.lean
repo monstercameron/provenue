@@ -39,7 +39,8 @@ def localCommunications : Rule :=
     records := ["fl-communications-services-tax-local"], cite := "ss. 202.19, 202.16(3)(b), Fla. Stat. (2026)"
     doc := "the city or county communications services tax on one charge, always rounded on its own. Satellite service bears no local tax."
     conditions := [exemptCallerIf]
-    inputs := [amt "charge" "Sales price of the service", ⟨"localRate", "rate", 0, 10000, "Total local rate per 100,000 from the Department of Revenue's address table (5.72% is 5720)"⟩], body := atRate (v 0) (v 1) }
+    inputs := [amt "charge" "Sales price of the service, with everything sold together with it that is not itemized or shown separately in the seller's records, such as internet access. For a private line that leaves the area: half of a separately billed segment, or the share of its end points in the area",
+      ⟨"localRate", "rate", 0, 10000, "Total local rate per 100,000 for the service address on the date of the bill, from the Department of Revenue's address table (5.72% is 5720). Rates change every January"⟩], body := atRate (v 0) (v 1) }
 
 /-- **The published communications rates, 7.44% and 11.44%, are the sums of their statutory parts.**
 Law: s. 202.12(1)(a) 4.92 percent, s. 203.01(1)(b)3. 0.15 percent, s. 203.01(1)(b)2. 2.37 percent; s. 202.12(1)(b) 9.07 percent.
@@ -110,7 +111,7 @@ def gasIndex : Rule :=
   { fn := "FloridaGasIndexTax", title := "Gross receipts tax on natural gas", jur := "florida", cat := "excise", records := ["fl-gross-receipts-tax-gas-index"]
     cite := "s. 203.01(1)(e), Fla. Stat. (2026); TIPs 25B06-01 and 26B06-01R"
     doc := "the tax a gas distribution company owes on gas sold or transported to a retail customer: cubic feet ÷ 1,000, times the state's index price for the customer class, times 2.5%. The price on the bill does not matter."
-    inputs := [⟨"cubicFeet", "qty", 0, 1000000000000, "Cubic feet delivered"⟩, choice "class" "Customer class" (gasAfter.map (·.label)),
+    inputs := [⟨"cubicFeet", "qty", 0, 1000000000000, "Cubic feet delivered to final customers, without gas that was documented as sold for resale, as fuel to make electricity, for producing or moving gas or oil, or for another exempt use"⟩, choice "class" "Customer class" (gasAfter.map (·.label)),
       choice "period" "Date of the customer's bill" ["July 2025 to June 2026", "July 2026 to June 2027"]]
     body := .letE "indexPrice" (.ifEq (v 2) 0 (pickE (v 1) 0 (firstLine gasBefore) gasBefore.tail) (pickE (v 1) 0 (firstLine gasAfter) gasAfter.tail)) <|
       halfUp.app [v 0 * v 3 * grossReceiptsRate, rateScale * gasUnit] }
@@ -176,7 +177,7 @@ def fuel : Rated :=
   { fn := "FloridaFuelTax", title := "Florida fuel tax (gasoline in Miami-Dade, diesel anywhere)", jur := "florida", cat := "excise", records := ["fl-motor-fuel-tax", "fl-diesel-fuel-tax"]
     cite := "ss. 206.41(1), 206.87(1), Fla. Stat. (2026); Department of Revenue fuel tax rate charts for 2026 and 2027"
     doc := "all state and local fuel taxes per gallon: gasoline and gasohol in Miami-Dade County, or undyed diesel in any county. The federal tax and the state pollutants tax come on top."
-    input := ⟨"hundredthGallons", "qty", 0, maxAmt, "Gallons times 100, so 12.5 gallons is 1250"⟩, kind := ("fuel", "Fuel and calendar year")
+    input := ⟨"hundredthGallons", "qty", 0, maxAmt, "Taxable gallons times 100, so 12.5 gallons is 1250. For blended diesel, without the gallons on which the tax was already paid"⟩, kind := ("fuel", "Fuel and calendar year")
     first := gasoline26, rest := [diesel26, gasoline27, diesel27], per := ucentsPerCentHundredths }
 
 /-- **The parts of the fuel tax add up to every printed total.**
@@ -209,14 +210,16 @@ def surplusRate : Param := ⟨"flSurplusLinesRate", 4940, "rate", "4.94 percent"
   "subject to a premium receipts tax of 4.94 percent of all gross premiums charged for such insurance."⟩
 def surplusFeeMax : Param := ⟨"flSurplusLinesFeeMaximum", 300, "rate", "0.3 percent", "s. 626.921(3)(f), Fla. Stat. (2026)", "florida/statutes/txt/ch626.txt",
   "a service fee of up to 0.3 percent, as determined by the office, of the total gross premium"⟩
+def surplusPremium : Input :=
+  amt "premium" "Gross premium for the whole policy, including assessments and policy, membership, survey, inspection or service charges for the insurance, but not the service fee of the Surplus Lines Service Office"
 def surplusLines : Flat :=
   { fn := "FloridaSurplusLinesTax", title := "Surplus lines insurance tax", jur := "florida", cat := "excise", records := ["fl-surplus-lines-tax"], cite := "s. 626.932(1), Fla. Stat. (2026)"
     doc := "the 4.94% tax the insured pays on insurance bought from a surplus lines (non-admitted) insurer."
-    input := amt "premium" "Gross premium, including policy fees", rate := surplusRate }
+    input := surplusPremium, rate := surplusRate }
 def surplusFee : Rule :=
   { fn := "FloridaSurplusLinesServiceFee", title := "Surplus lines service fee", jur := "florida", cat := "fee", records := ["fl-surplus-lines-tax"], cite := "s. 626.921(3)(f), Fla. Stat. (2026)"
     doc := "the service fee on a surplus lines policy, at the rate set by the insurance regulator. A rate above the statutory maximum of 0.3% is cut to the maximum."
-    inputs := [amt "premium" "Gross premium", ⟨"feeRate", "rate", 0, 5000, "Fee rate per 100,000 shown on the policy (0.06% is 60)"⟩], body := atRate (v 0) (.min (v 1) surplusFeeMax) }
+    inputs := [surplusPremium, ⟨"feeRate", "rate", 0, 5000, "Fee rate per 100,000 shown on the policy (0.06% is 60)"⟩], body := atRate (v 0) (.min (v 1) surplusFeeMax) }
 
 /-- **The surplus lines service fee follows the set rate and stops at 0.3%.**
 Law: s. 626.921(3)(f): "a service fee of up to 0.3 percent, as determined by the office, of the total gross premium".

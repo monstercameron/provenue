@@ -1,0 +1,288 @@
+package ui
+
+import (
+	"context"
+	"html"
+	"net/http/httptest"
+	"regexp"
+	"slices"
+	"strings"
+	"testing"
+
+	"github.com/monstercameron/provenue/freelancer/reasons"
+	"github.com/monstercameron/provenue/tax/freelancer"
+)
+
+func TestParseMoney(t *testing.T) {
+	good := map[string]int64{"85,000": 85_000_00, "$85,000.50": 85_000_50, "$ 2000": 2000_00, " 7.5 ": 7_50, ".05": 5, "0": 0, "1,000,000": 1_000_000_00, "3.": 3_00}
+	for text, want := range good {
+		if got, err := parseMoney(text); err != nil || got != want {
+			t.Errorf("parseMoney(%q) = %d, %v; want %d", text, got, err, want)
+		}
+	}
+	bad := map[string]error{"": errEmpty, "  ": errEmpty, "$": errAmount, ".": errAmount, "-5": errNegative, "$-5": errNegative, "(5)": errNegative, "1,00": errAmount, "1,0000": errAmount,
+		",100": errAmount, "1.234": errAmount, "1.2.3": errAmount, "1e3": errAmount, "abc": errAmount, "85k": errAmount, "1 000": errAmount, "٣": errAmount, "92233720368547758079": errLarge}
+	for text, want := range bad {
+		if got, err := parseMoney(text); err != want {
+			t.Errorf("parseMoney(%q) = %d, %v; want %v", text, got, err, want)
+		}
+	}
+	for _, v := range []int64{0, 5, 2000_00, 8029_01} {
+		if got, err := parseMoney(plain(v)); err != nil || got != v {
+			t.Errorf("%d written as %q is read as %d, %v", v, plain(v), got, err)
+		}
+	}
+}
+
+// render returns the whole page and the part with the result, after act changed the form.
+func render(t *testing.T, act func(*form)) (page, result string) {
+	t.Helper()
+	w := httptest.NewRecorder()
+	build(func(ctx context.Context) *form {
+		f := newForm(ctx)
+		act(f)
+		return f
+	}).Handler().ServeHTTP(w, httptest.NewRequest("GET", "/", nil))
+	if w.Code != 200 {
+		t.Fatalf("status %d", w.Code)
+	}
+	page = html.UnescapeString(comment.ReplaceAllString(w.Body.String(), ""))
+	_, rest, ok := strings.Cut(page, `data-part="result"`)
+	result, _, ok2 := strings.Cut(rest, `id="developers"`)
+	if !ok || !ok2 {
+		t.Fatal("the page has no result section")
+	}
+	for _, want := range []string{"An engine demo, not tax advice.", "No tax professional has reviewed it.", "Nothing you type leaves this browser.", "does not mean “correct”"} {
+		if !strings.Contains(page, want) {
+			t.Errorf("%q is missing", want)
+		}
+	}
+	for _, wrong := range []string{"The program made an error", "%!"} {
+		if strings.Contains(page, wrong) {
+			t.Errorf("the page says %q", wrong)
+		}
+	}
+	return page, result
+}
+
+var (
+	amountShown = regexp.MustCompile(`\$\d`)
+	// comment is a mark of the framework, such as <!--$91-->, which a reader does not see.
+	comment = regexp.MustCompile(`(?s)<!--.*?-->`)
+)
+
+func TestEveryQuestionIsOnThePage(t *testing.T) {
+	page, _ := render(t, func(*form) {})
+	groups := map[string]bool{}
+	for _, q := range freelancer.Questions() {
+		groups[q.Group] = true
+		if !strings.Contains(page, q.Question) || !strings.Contains(page, `data-question="`+q.ID+`"`) {
+			t.Errorf("the question %s is missing", q.ID)
+		}
+	}
+	for g := range groups {
+		if !strings.Contains(page, `data-none="`+g+`"`) {
+			t.Errorf("the group %q cannot be confirmed", g)
+		}
+	}
+}
+
+func TestUnanswered(t *testing.T) {
+	page, result := render(t, func(*form) {})
+	if !strings.Contains(result, "No result yet") || amountShown.MatchString(result) {
+		t.Error("an empty form must show that there is no result, and no amount")
+	}
+	f := newForm(t.Context())
+	for _, name := range f.now.missing() {
+		if !strings.Contains(result, name) {
+			t.Errorf("the result does not say that %q is missing", name)
+		}
+	}
+	if len(f.now.missing()) != len(f.groups)+3 || !strings.Contains(page, "There is no request yet") {
+		t.Error("the empty form is not wholly unanswered")
+	}
+
+	// All amounts and all groups but one: only that one is named, and the request leaves its questions out.
+	_, result = render(t, func(f *form) {
+		f.fill(examples[0])
+		f.confirm(f.groups[1], false)
+		if got := f.now.missing(); !slices.Equal(got, []string{f.groups[1].name}) {
+			t.Errorf("missing: %v", got)
+		}
+		for _, q := range f.groups[1].questions {
+			if _, ok := f.now.request.Answers[q.ID]; ok {
+				t.Errorf("%s was not answered but is in the request", q.ID)
+			}
+		}
+	})
+	if !strings.Contains(result, "No result yet") || strings.Contains(result, `data-result="refused"`) || amountShown.MatchString(result) {
+		t.Error("a missing answer must be shown as missing, without amounts")
+	}
+}
+
+func TestCalculated(t *testing.T) {
+	var answer freelancer.Response
+	page, result := render(t, func(f *form) {
+		f.fill(examples[0])
+		answer = f.now.answer
+		for _, l := range answer.Lines {
+			open, _ := f.state(l.ID)
+			open.Set(true)
+		}
+	})
+	if answer.Status != freelancer.Calculated {
+		t.Fatalf("the first example is refused: %v", answer.Refusals)
+	}
+	for _, want := range []string{dollars(answer.Result.TotalTax), "Total tax", "Taken for granted"} {
+		if !strings.Contains(result, want) {
+			t.Errorf("%q is missing", want)
+		}
+	}
+	for _, l := range answer.Lines {
+		if _, ok := reasons.For(l.Rule); ok && !strings.Contains(result, "It does not mean that they read the law correctly") {
+			t.Error("the limits of the proofs are missing")
+		}
+	}
+	at := 0
+	known := map[string]bool{}
+	for _, l := range answer.Lines {
+		i := strings.Index(result, `data-line="`+l.ID+`"`)
+		if i < at {
+			t.Errorf("line %s is missing or not in order", l.ID)
+			continue
+		}
+		at = i
+		for _, want := range []string{l.Label, dollars(l.Amount), l.How, l.Law} {
+			if !strings.Contains(result[i:], want) {
+				t.Errorf("line %s: %q is missing", l.ID, want)
+			}
+		}
+		for _, id := range l.From {
+			if !known[id] {
+				t.Errorf("line %s uses %s, which is not above it", l.ID, id)
+			}
+		}
+		known[l.ID] = true
+	}
+	if !strings.Contains(page, `"status": "calculated"`) || !strings.Contains(page, `"grossReceiptsCents": 9000000`) || !strings.Contains(page, Procedure) {
+		t.Error("the developers' part does not show the request and the response")
+	}
+}
+
+// TestRulesHaveReasons checks that no line of any example uses a rule outside the list, and that the page can explain it.
+func TestRulesHaveReasons(t *testing.T) {
+	var missing []string
+	f := newForm(t.Context())
+	for _, e := range examples {
+		for _, receipts := range []int64{e.receipts, 25_000_00, 240_000_00} {
+			e.receipts, e.yes = receipts, nil
+			f.fill(e)
+			for _, l := range f.now.answer.Lines {
+				if l.Rule == "" {
+					continue
+				}
+				if !slices.Contains(reasons.Rules, l.Rule) {
+					t.Errorf("line %s uses %s, which is not in reasons.Rules", l.ID, l.Rule)
+				} else if _, ok := reasons.For(l.Rule); !ok && !slices.Contains(missing, l.Rule) {
+					missing = append(missing, l.Rule)
+				}
+			}
+		}
+	}
+	if len(missing) > 0 {
+		t.Errorf("no theorem yet for %v; run go run ./freelancer/gen after explain.json is renewed", missing)
+	}
+}
+
+func TestRefused(t *testing.T) {
+	for _, e := range examples[1:] {
+		t.Run(e.label, func(t *testing.T) {
+			var o outcome
+			_, result := render(t, func(f *form) { f.fill(e); o = f.now })
+			if !o.refused() || !strings.Contains(result, `data-result="refused"`) {
+				t.Fatalf("not refused: %s", o.summary())
+			}
+			codes := map[string]string{}
+			for _, r := range o.reasons {
+				codes[r.Question] = r.Code
+				for _, want := range []string{r.Reason, r.Quote, r.Cite} {
+					if !strings.Contains(result, want) {
+						t.Errorf("%s: %q is missing", r.Question, want)
+					}
+				}
+			}
+			for _, id := range e.yes {
+				if codes[id] != "out_of_scope" {
+					t.Errorf("no reason for the answer yes to %s", id)
+				}
+			}
+			for _, wrong := range []string{`data-result="calculated"`, "Total tax", "Balance due", "Overpaid", "data-line="} {
+				if strings.Contains(result, wrong) {
+					t.Errorf("a refusal shows %q", wrong)
+				}
+			}
+			// Only the words of a reason or of the law may name an amount, such as a limit.
+			for _, r := range o.reasons {
+				result = strings.NewReplacer(sentence(r.Reason), "", r.Quote, "").Replace(result)
+			}
+			if a := amountShown.FindString(result); a != "" {
+				i := strings.Index(result, a)
+				t.Errorf("there is an amount next to a refusal: %q", result[max(0, i-60):i+20])
+			}
+			if s := o.summary(); amountShown.MatchString(s) {
+				t.Errorf("the summary of a refusal has an amount: %s", s)
+			}
+		})
+	}
+}
+
+func TestBadAmount(t *testing.T) {
+	for text, want := range map[string]error{"eighty": errAmount, "-5": errNegative, "": errEmpty} {
+		page, result := render(t, func(f *form) {
+			f.fill(examples[0])
+			f.receipts.text.Set(text)
+			f.receipts.read()
+			f.changed()
+		})
+		if !strings.Contains(page, want.Error()) || !strings.Contains(page, `aria-invalid="true"`) {
+			t.Errorf("%q: the field does not say %q", text, want)
+		}
+		if !strings.Contains(result, "Gross receipts (cannot be read)") || strings.Contains(result, "Total tax") || !strings.Contains(page, "There is no request yet") {
+			t.Errorf("%q: there must be no result", text)
+		}
+	}
+}
+
+// TestInvalidInput checks that an amount beyond the engine's limit is refused as an input and not as a case without a rule.
+func TestInvalidInput(t *testing.T) {
+	_, result := render(t, func(f *form) {
+		f.fill(examples[0])
+		f.receipts.set(9_000_000_000_000_00)
+		f.changed()
+	})
+	if !strings.Contains(result, "does not accept this input") || strings.Contains(result, "lacks a rule") || strings.Contains(result, "Total tax") {
+		t.Error("the refusal of an input is not shown as one")
+	}
+}
+
+// TestTicks checks that "none of these" and the questions of a group exclude each other, and that nothing counts as an answer by itself.
+func TestTicks(t *testing.T) {
+	f := newForm(t.Context())
+	g := f.groups[0]
+	if g.answered() {
+		t.Error("a new group is answered")
+	}
+	f.confirm(g, true)
+	f.tick(g, 0, true)
+	if g.none.Peek() || g.ticked() != 1 || !g.answered() {
+		t.Error("a tick must take back that nothing applies")
+	}
+	f.confirm(g, true)
+	if g.ticked() != 0 || !g.answered() {
+		t.Error("to confirm that nothing applies must take back the ticks")
+	}
+	f.confirm(g, false)
+	if g.answered() {
+		t.Error("the group is answered without an answer")
+	}
+}

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "app": {
+    "serverPkg": "./freelancer/server",
+    "clientPkg": "./freelancer/client",
+    "outDir": "./freelancer/build"
+  },
+  "build": {
+    "compiler": "go",
+    "wasmOpt": "auto",
+    "compress": ["br", "gz"]
+  },
+  "security": {
+    "strictCSP": true
+  }
+}

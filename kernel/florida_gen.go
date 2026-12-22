@@ -110,18 +110,22 @@ func apportionmentFactor(inside, everywhere int64) int64 {
 
 // FloridaApportionmentFraction computes the share of a multistate corporation's income taxed by
 // Florida, to six decimals (1,000,000 is 100%): sales factor 50%, property 25%, payroll 25%,
-// reweighted when a factor does not exist. 100% when there are no sales, property or payroll anywhere.
+// reweighted when a factor does not exist or the Department of Revenue has found it insignificant.
+// 100% when no factor is left.
 //
 // Law: s. 220.15(1), Fla. Stat. (2026); Form F-1120 instructions, Schedule III-A
 //
 // Arguments:
 //   - salesFl: Sales in Florida (cents)
 //   - salesAll: Sales everywhere (cents)
-//   - propertyFl: Average property owned or rented (at 8 times rent) in Florida (cents)
-//   - propertyAll: Average property everywhere (cents)
+//   - propertyFl: Average property used in Florida: owned property at original cost, rented property at 8 times the yearly rent less rent received from subtenants; without certified sponsored-research property (cents)
+//   - propertyAll: Average property used everywhere, valued the same way (cents)
 //   - payrollFl: Compensation paid in Florida (cents)
 //   - payrollAll: Compensation paid everywhere (cents)
-func FloridaApportionmentFraction(salesFl, salesAll, propertyFl, propertyAll, payrollFl, payrollAll int64) (int64, error) {
+//   - salesMinor: Has the Department of Revenue decided that the corporation's sales everywhere are too small to count? (0 No, 1 Yes)
+//   - propertyMinor: Has the Department of Revenue decided that the corporation's property values everywhere are too small to count? (0 No, 1 Yes)
+//   - payrollMinor: Has the Department of Revenue decided that the corporation's payroll amounts everywhere are too small to count? (0 No, 1 Yes)
+func FloridaApportionmentFraction(salesFl, salesAll, propertyFl, propertyAll, payrollFl, payrollAll, salesMinor, propertyMinor, payrollMinor int64) (int64, error) {
 	if salesFl < 0 || salesFl > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaApportionmentFraction", "salesFl", salesFl, 0, 1_000_000_000_000}
 	}
@@ -140,58 +144,104 @@ func FloridaApportionmentFraction(salesFl, salesAll, propertyFl, propertyAll, pa
 	if payrollAll < 0 || payrollAll > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaApportionmentFraction", "payrollAll", payrollAll, 0, 1_000_000_000_000}
 	}
-	return floridaApportionmentFraction(salesFl, salesAll, propertyFl, propertyAll, payrollFl, payrollAll), nil
+	if salesMinor < 0 || salesMinor > 1 {
+		return 0, &RangeError{"FloridaApportionmentFraction", "salesMinor", salesMinor, 0, 1}
+	}
+	if propertyMinor < 0 || propertyMinor > 1 {
+		return 0, &RangeError{"FloridaApportionmentFraction", "propertyMinor", propertyMinor, 0, 1}
+	}
+	if payrollMinor < 0 || payrollMinor > 1 {
+		return 0, &RangeError{"FloridaApportionmentFraction", "payrollMinor", payrollMinor, 0, 1}
+	}
+	return floridaApportionmentFraction(salesFl, salesAll, propertyFl, propertyAll, payrollFl, payrollAll, salesMinor, propertyMinor, payrollMinor), nil
 }
 
-func floridaApportionmentFraction(salesFl, salesAll, propertyFl, propertyAll, payrollFl, payrollAll int64) int64 {
+func floridaApportionmentFraction(salesFl, salesAll, propertyFl, propertyAll, payrollFl, payrollAll, salesMinor, propertyMinor, payrollMinor int64) int64 {
+	var salesBase int64
+	if salesMinor == 0 {
+		salesBase = salesAll
+	} else {
+		salesBase = 0
+	}
+	var propertyBase int64
+	if propertyMinor == 0 {
+		propertyBase = propertyAll
+	} else {
+		propertyBase = 0
+	}
+	var payrollBase int64
+	if payrollMinor == 0 {
+		payrollBase = payrollAll
+	} else {
+		payrollBase = 0
+	}
 	sales := apportionmentFactor(salesFl, salesAll)
 	property := apportionmentFactor(propertyFl, propertyAll)
 	payroll := apportionmentFactor(payrollFl, payrollAll)
-	if salesAll == 0 {
-		if propertyAll == 0 {
-			if payrollAll == 0 {
+	if salesBase == 0 {
+		if propertyBase == 0 {
+			if payrollBase == 0 {
 				return fractionOne
 			}
 			return payroll
 		}
-		if payrollAll == 0 {
+		if payrollBase == 0 {
 			return property
 		}
 		return halfUp(property, 2) + halfUp(payroll, 2)
 	}
-	if propertyAll == 0 {
-		if payrollAll == 0 {
+	if propertyBase == 0 {
+		if payrollBase == 0 {
 			return sales
 		}
 		return halfUp(sales*2, 3) + halfUp(payroll, 3)
 	}
-	if payrollAll == 0 {
+	if payrollBase == 0 {
 		return halfUp(sales*2, 3) + halfUp(property, 3)
 	}
 	return halfUp(sales*flSalesWeight, 100) + halfUp(property*flPropertyWeight, 100) + halfUp(payroll*flPayrollWeight, 100)
 }
 
 // FloridaCorporateIncomeTax computes the 5.5% Florida corporate income tax on adjusted federal income
-// apportioned to Florida, after the $50,000 exemption. Computed exactly and rounded once. Zero for a
-// loss.
+// apportioned to Florida, plus nonbusiness income allocated to Florida, after the exemption of up to
+// $50,000. Rounded once, after a short year's exemption has been rounded to the cent. Zero for a loss.
 //
 // Law: ss. 220.11(2), 220.1105(5), 220.12, 220.14, Fla. Stat. (2026)
 //
 // Arguments:
 //   - income: Adjusted federal income: federal taxable income with Florida additions (including Florida tax deducted) and subtractions (cents)
 //   - fraction: Apportionment fraction to six decimals; 1,000,000 for a corporation doing business only in Florida (millionths: 1,000,000 is all)
-func FloridaCorporateIncomeTax(income, fraction int64) (int64, error) {
+//   - exemptionOfOthers: Part of the $50,000 exemption that belongs to other corporations of the same controlled group: 0 without a group, $25,000 if two members share it. The Florida members share it equally unless they all agree on another split (cents)
+//   - shortYearDays: Days in the tax year if it has less than 12 months; 0 for a full year (whole number)
+//   - nonbusiness: Nonbusiness income allocated to Florida; 0 if there is none, negative for a loss (cents)
+func FloridaCorporateIncomeTax(income, fraction, exemptionOfOthers, shortYearDays, nonbusiness int64) (int64, error) {
 	if income < -1_000_000_000_000 || income > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaCorporateIncomeTax", "income", income, -1_000_000_000_000, 1_000_000_000_000}
 	}
 	if fraction < 0 || fraction > 1_000_000 {
 		return 0, &RangeError{"FloridaCorporateIncomeTax", "fraction", fraction, 0, 1_000_000}
 	}
-	return floridaCorporateIncomeTax(income, fraction), nil
+	if exemptionOfOthers < 0 || exemptionOfOthers > 5_000_000 {
+		return 0, &RangeError{"FloridaCorporateIncomeTax", "exemptionOfOthers", exemptionOfOthers, 0, 5_000_000}
+	}
+	if shortYearDays < 0 || shortYearDays > 365 {
+		return 0, &RangeError{"FloridaCorporateIncomeTax", "shortYearDays", shortYearDays, 0, 365}
+	}
+	if nonbusiness < -1_000_000_000_000 || nonbusiness > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaCorporateIncomeTax", "nonbusiness", nonbusiness, -1_000_000_000_000, 1_000_000_000_000}
+	}
+	return floridaCorporateIncomeTax(income, fraction, exemptionOfOthers, shortYearDays, nonbusiness), nil
 }
 
-func floridaCorporateIncomeTax(income, fraction int64) int64 {
-	scaled := max(0, max(0, income)*fraction-flCorporateExemption*fractionOne)
+func floridaCorporateIncomeTax(income, fraction, exemptionOfOthers, shortYearDays, nonbusiness int64) int64 {
+	var days int64
+	if shortYearDays == 0 {
+		days = flCorporateFullYearDays
+	} else {
+		days = shortYearDays
+	}
+	allowed := halfUp((flCorporateExemption-exemptionOfOthers)*days, flCorporateFullYearDays)
+	scaled := max(0, income*fraction+nonbusiness*fractionOne-allowed*fractionOne)
 	whole := scaled / fractionOne
 	part := min(fractionOne, max(0, scaled-whole*fractionOne))
 	return (whole*flCorporateRate + (part*flCorporateRate+rateScale*fractionOne/2)/fractionOne) / rateScale
@@ -203,8 +253,8 @@ func floridaCorporateIncomeTax(income, fraction int64) int64 {
 // Law: ss. 443.1217(2), 443.131(1)-(3), Fla. Stat. (2026)
 //
 // Arguments:
-//   - wages: Gross wages in this paycheck (cents)
-//   - ytdWages: Wages already paid to this employee this year by this employer (cents)
+//   - wages: Wages in this paycheck, without payments that the law leaves out, such as workers' compensation and some insurance, sickness and death benefits (cents)
+//   - ytdWages: Such wages already paid to this employee this year by this employer, or by the previous owner of a business that it took over (cents)
 //   - rate: Assigned tax rate per 100,000: 2700 (2.7%) for a new employer, otherwise from the yearly rate notice (0.1% to 5.4%, or 6.4% with a short-time compensation plan) (per 100,000: 1% is 1000)
 func FloridaReemploymentTax(wages, ytdWages, rate int64) (int64, error) {
 	if wages < 0 || wages > 10_000_000_000 {
@@ -230,8 +280,8 @@ func floridaReemploymentTax(wages, ytdWages, rate int64) int64 {
 // Law: ss. 443.1217(2), 443.131(1)-(3), Fla. Stat. (2026)
 //
 // Arguments:
-//   - wages: Gross wages in this paycheck (cents)
-//   - ytdWages: Wages already paid to this employee this year by this employer (cents)
+//   - wages: Wages in this paycheck, without payments that the law leaves out, such as workers' compensation and some insurance, sickness and death benefits (cents)
+//   - ytdWages: Such wages already paid to this employee this year by this employer, or by the previous owner of a business that it took over (cents)
 func FloridaReemploymentTaxNewEmployer(wages, ytdWages int64) (int64, error) {
 	if wages < 0 || wages > 10_000_000_000 {
 		return 0, &RangeError{"FloridaReemploymentTaxNewEmployer", "wages", wages, 0, 10_000_000_000}
@@ -252,7 +302,7 @@ func floridaReemploymentTaxNewEmployer(wages, ytdWages int64) int64 {
 // Law: s. 201.02(1)(a), Fla. Stat. (2026)
 //
 // Arguments:
-//   - consideration: Price paid, including any mortgage on the property (cents)
+//   - consideration: Price paid, including any mortgage on the property; for anything given instead of money, its fair market value or, if unknown, that of the property (cents)
 func FloridaDeedTax(consideration int64) (int64, error) {
 	if consideration < 0 || consideration > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaDeedTax", "consideration", consideration, 0, 1_000_000_000_000}
@@ -265,21 +315,26 @@ func floridaDeedTax(consideration int64) int64 {
 }
 
 // FloridaMortgageStampTax computes documentary stamp tax on a mortgage or other recorded lien: 35
-// cents for each $100 of debt or fraction of it, with no maximum.
+// cents for each $100 of debt or fraction of it, with no maximum. Only debt on which the tax was not
+// paid before is taxed.
 //
 // Law: s. 201.08(1)(b), Fla. Stat. (2026)
 //
 // Arguments:
 //   - debt: Amount secured (cents)
-func FloridaMortgageStampTax(debt int64) (int64, error) {
+//   - alreadyTaxed: Part of it on which stamp tax was already paid, for example on the note or on the debt that this mortgage renews; 0 if none (cents)
+func FloridaMortgageStampTax(debt, alreadyTaxed int64) (int64, error) {
 	if debt < 0 || debt > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaMortgageStampTax", "debt", debt, 0, 1_000_000_000_000}
 	}
-	return floridaMortgageStampTax(debt), nil
+	if alreadyTaxed < 0 || alreadyTaxed > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaMortgageStampTax", "alreadyTaxed", alreadyTaxed, 0, 1_000_000_000_000}
+	}
+	return floridaMortgageStampTax(debt, alreadyTaxed), nil
 }
 
-func floridaMortgageStampTax(debt int64) int64 {
-	return ceilDiv(debt, hundredDollars) * flNoteRate
+func floridaMortgageStampTax(debt, alreadyTaxed int64) int64 {
+	return ceilDiv(max(0, debt-alreadyTaxed), hundredDollars) * flNoteRate
 }
 
 // FloridaNoteStampTax computes documentary stamp tax on a promissory note not secured by Florida real
@@ -297,25 +352,39 @@ func FloridaNoteStampTax(debt int64) (int64, error) {
 }
 
 func floridaNoteStampTax(debt int64) int64 {
-	return min(floridaMortgageStampTax(debt), flNoteCap)
+	return min(ceilDiv(debt, hundredDollars)*flNoteRate, flNoteCap)
 }
 
 // FloridaIntangibleTax computes the one-time 2-mill (0.2%) tax on new debt secured by Florida real
-// estate.
+// estate: on the part of the debt that the Florida real estate secures, and never on more than its
+// value.
 //
-// Law: s. 199.133(1), Fla. Stat. (2026)
+// Law: ss. 199.133, 199.145(4), Fla. Stat. (2026)
 //
 // Arguments:
-//   - debt: Amount secured by Florida real property (cents)
-func FloridaIntangibleTax(debt int64) (int64, error) {
+//   - debt: Principal of the new loan (cents)
+//   - alreadyTaxed: Unpaid balance and accrued interest of a taxed loan that the same lender refinances with this one while the first borrower stays liable; 0 otherwise (cents)
+//   - floridaValue: Value of the Florida real property that secures the loan (cents)
+//   - otherValue: Value of all other property that secures the loan; 0 if there is none (cents)
+func FloridaIntangibleTax(debt, alreadyTaxed, floridaValue, otherValue int64) (int64, error) {
 	if debt < 0 || debt > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaIntangibleTax", "debt", debt, 0, 1_000_000_000_000}
 	}
-	return floridaIntangibleTax(debt), nil
+	if alreadyTaxed < 0 || alreadyTaxed > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaIntangibleTax", "alreadyTaxed", alreadyTaxed, 0, 1_000_000_000_000}
+	}
+	if floridaValue < 0 || floridaValue > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaIntangibleTax", "floridaValue", floridaValue, 0, 1_000_000_000_000}
+	}
+	if otherValue < 0 || otherValue > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaIntangibleTax", "otherValue", otherValue, 0, 1_000_000_000_000}
+	}
+	return floridaIntangibleTax(debt, alreadyTaxed, floridaValue, otherValue), nil
 }
 
-func floridaIntangibleTax(debt int64) int64 {
-	return halfUp(debt*flIntangibleRate, rateScale)
+func floridaIntangibleTax(debt, alreadyTaxed, floridaValue, otherValue int64) int64 {
+	portion := halfUp(max(0, debt-alreadyTaxed)*apportionmentFactor(floridaValue, floridaValue+otherValue), fractionOne)
+	return halfUp(min(portion, floridaValue)*flIntangibleRate, rateScale)
 }
 
 // FloridaTangibleTaxableValue computes the assessed value of furniture, machines and tools at one site
@@ -501,7 +570,7 @@ func floridaUndisclosedSalesTaxPenalty(tax, periods int64) int64 {
 // Law: s. 212.05(1)(h)1., Fla. Stat. (2026); Rule 12A-15.011(1), F.A.C.
 //
 // Arguments:
-//   - receipts: Total coin receipts of the machines in the county for the period (cents)
+//   - receipts: Total coin receipts of the machines in the county for the period, before any rent or share for the owner of the place is taken off (cents)
 //   - surtax: County surtax rate (Miami-Dade: 1%) (0 No surtax, 1 1/4%, 2 1/2%, 3 3/4%, 4 1%, 5 1 1/4%, 6 1 1/2%, 7 1 3/4%, 8 2%)
 func FloridaAmusementMachineTax(receipts, surtax int64) (int64, error) {
 	if receipts < 0 || receipts > 1_000_000_000_000 {
@@ -1065,21 +1134,28 @@ func floridaCommercialRentTax(rent, surtaxRate, occupancy int64) int64 {
 }
 
 // FloridaRemoteSellerMustRegister computes whether an out-of-state seller must collect Florida sales
-// tax: 1 if its taxable remote sales into Florida in the previous calendar year exceeded $100,000,
-// otherwise 0.
+// tax: 1 if it has a physical presence in Florida or if its taxable remote sales into Florida in the
+// previous calendar year exceeded $100,000, otherwise 0.
 //
-// Law: s. 212.0596(1)(b) and (2), Fla. Stat. (2026)
+// Law: ss. 212.0596(1)(b) and (2), 212.05965(4)(b), Fla. Stat. (2026)
 //
 // Arguments:
-//   - remoteSales: Taxable remote sales delivered to Florida in the previous calendar year (cents)
-func FloridaRemoteSellerMustRegister(remoteSales int64) (int64, error) {
+//   - remoteSales: Taxable remote sales delivered to Florida in the previous calendar year, without sales through a marketplace that collects the tax. Count services sold with the goods, payment in kind and coupons that somebody refunds to the seller; leave out discounts and trade-ins (cents)
+//   - presence: Does the seller have a physical presence in Florida, such as an office, employees or stock in a warehouse? (0 No, 1 Yes)
+func FloridaRemoteSellerMustRegister(remoteSales, presence int64) (int64, error) {
 	if remoteSales < 0 || remoteSales > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaRemoteSellerMustRegister", "remoteSales", remoteSales, 0, 1_000_000_000_000}
 	}
-	return floridaRemoteSellerMustRegister(remoteSales), nil
+	if presence < 0 || presence > 1 {
+		return 0, &RangeError{"FloridaRemoteSellerMustRegister", "presence", presence, 0, 1}
+	}
+	return floridaRemoteSellerMustRegister(remoteSales, presence), nil
 }
 
-func floridaRemoteSellerMustRegister(remoteSales int64) int64 {
+func floridaRemoteSellerMustRegister(remoteSales, presence int64) int64 {
+	if presence == 1 {
+		return 1
+	}
 	if remoteSales <= flRemoteSellerThreshold {
 		return 0
 	}
@@ -1088,31 +1164,39 @@ func floridaRemoteSellerMustRegister(remoteSales int64) int64 {
 
 // FloridaRentalCarSurcharge computes the daily surcharge on renting a passenger car: $2 a day from a
 // rental company and $1 a day through a peer-to-peer program, for at most 30 days; $1 per use for a
-// car-sharing member under 24 hours, otherwise $2 a day. A day is 24 consecutive hours and a started
-// day counts. The surcharge is itself subject to sales tax.
+// car-sharing member under 24 hours, otherwise $2 a day, but nothing for a member's car from an
+// airport location. A day is 24 consecutive hours and a started day counts. The surcharge is itself
+// subject to sales tax.
 //
 // Law: s. 212.0606(2)-(4), Fla. Stat. (2026); Rule 12A-16.002, F.A.C.
 //
 // Arguments:
-//   - minutes: Length of the rental in minutes, up to ten years (whole number)
+//   - minutes: Length of the rental in minutes, up to ten years. An extension counts as part of the same rental unless it needs a new contract or some action by the rental company (whole number)
 //   - kind: Who provides the car (0 Rental company, 1 Peer-to-peer car-sharing program, 2 Car-sharing service member)
-func FloridaRentalCarSurcharge(minutes, kind int64) (int64, error) {
+//   - airport: For a car-sharing member: is the car taken from a place that an airport owns, operates or leases? (0 No, 1 Yes)
+func FloridaRentalCarSurcharge(minutes, kind, airport int64) (int64, error) {
 	if minutes < 1 || minutes > 5_270_400 {
 		return 0, &RangeError{"FloridaRentalCarSurcharge", "minutes", minutes, 1, 5_270_400}
 	}
 	if kind < 0 || kind > 2 {
 		return 0, &RangeError{"FloridaRentalCarSurcharge", "kind", kind, 0, 2}
 	}
-	return floridaRentalCarSurcharge(minutes, kind), nil
+	if airport < 0 || airport > 1 {
+		return 0, &RangeError{"FloridaRentalCarSurcharge", "airport", airport, 0, 1}
+	}
+	return floridaRentalCarSurcharge(minutes, kind, airport), nil
 }
 
-func floridaRentalCarSurcharge(minutes, kind int64) int64 {
+func floridaRentalCarSurcharge(minutes, kind, airport int64) int64 {
 	days := ceilDiv(minutes, flRentalCarDayHours*60)
 	if kind == 0 {
 		return flRentalCarPerDay * min(days, flRentalCarMaxDays)
 	}
 	if kind == 1 {
 		return flPeerCarPerDay * min(days, flRentalCarMaxDays)
+	}
+	if airport == 1 {
+		return 0
 	}
 	if flRentalCarDayHours*60 <= minutes {
 		return flCarSharePerDay * days
@@ -1126,7 +1210,7 @@ func floridaRentalCarSurcharge(minutes, kind int64) int64 {
 // Law: s. 403.718(1), Fla. Stat. (2026)
 //
 // Arguments:
-//   - count: New tires sold at retail (whole number)
+//   - count: New motor vehicle tires sold at retail, including those on a vehicle that is sold and the spare (whole number)
 func FloridaNewTireFee(count int64) (int64, error) {
 	if count < 0 || count > 1_000_000_000 {
 		return 0, &RangeError{"FloridaNewTireFee", "count", count, 0, 1_000_000_000}
@@ -1139,21 +1223,25 @@ func floridaNewTireFee(count int64) int64 {
 }
 
 // FloridaBatteryFee computes the $1.50 state fee on each new or remanufactured lead-acid battery sold
-// at retail.
+// at retail, unless the state's tax on pollutants was already paid on it.
 //
 // Law: s. 403.7185(1), Fla. Stat. (2026)
 //
 // Arguments:
-//   - count: Batteries sold at retail (whole number)
-func FloridaBatteryFee(count int64) (int64, error) {
+//   - count: New or remanufactured lead-acid batteries sold at retail, also to governments, plus those a dealer took from stock for its own use or to put into a vehicle for sale. Leave out sales refunded in full and free exchanges (whole number)
+//   - alreadyTaxed: How many of them bore the pollutants tax of s. 206.9935(2) before, with proof of payment; 0 if none (whole number)
+func FloridaBatteryFee(count, alreadyTaxed int64) (int64, error) {
 	if count < 0 || count > 1_000_000_000 {
 		return 0, &RangeError{"FloridaBatteryFee", "count", count, 0, 1_000_000_000}
 	}
-	return floridaBatteryFee(count), nil
+	if alreadyTaxed < 0 || alreadyTaxed > 1_000_000_000 {
+		return 0, &RangeError{"FloridaBatteryFee", "alreadyTaxed", alreadyTaxed, 0, 1_000_000_000}
+	}
+	return floridaBatteryFee(count, alreadyTaxed), nil
 }
 
-func floridaBatteryFee(count int64) int64 {
-	return halfUp(count*flBatteryFee, microsPerCent)
+func floridaBatteryFee(count, alreadyTaxed int64) int64 {
+	return halfUp(max(0, count-alreadyTaxed)*flBatteryFee, microsPerCent)
 }
 
 // FloridaPrepaidWirelessFee computes the 40-cent emergency-call fee on each retail sale of prepaid
@@ -1162,7 +1250,7 @@ func floridaBatteryFee(count int64) int64 {
 // Law: s. 365.172(8)(f) and (9)(a), Fla. Stat. (2026)
 //
 // Arguments:
-//   - count: Retail sales of prepaid wireless service (whole number)
+//   - count: Prepaid wireless services sold at retail; each service in one purchase counts. Leave out sales to the state and local governments, and small plans (10 minutes or $5 at most) sold with a phone for one price if you choose not to charge the fee (whole number)
 func FloridaPrepaidWirelessFee(count int64) (int64, error) {
 	if count < 0 || count > 1_000_000_000 {
 		return 0, &RangeError{"FloridaPrepaidWirelessFee", "count", count, 0, 1_000_000_000}
@@ -1502,7 +1590,7 @@ func floridaLeaseFactor2026(years int64) int64 {
 // Law: Rule 12C-2.010(1)(a), F.A.C.; TIP 26C02-01
 //
 // Arguments:
-//   - yearlyRent: Rent for one year, without taxes, insurance, utilities or franchise fees (cents)
+//   - yearlyRent: Rent for one year for the government's property alone, without taxes, interest, insurance, repairs, utilities, franchise or concession fees and the tenant's own improvements. For rent that depends on sales, the average of up to five earlier years; for a rent far below the market, the market rent (cents)
 //   - years: Years left on January 1, without renewal options; the last, partial year counts as one (whole number)
 func FloridaLeaseholdValue(yearlyRent, years int64) (int64, error) {
 	if yearlyRent < 0 || yearlyRent > 1_000_000_000_000 {
@@ -1519,26 +1607,36 @@ func floridaLeaseholdValue(yearlyRent, years int64) int64 {
 }
 
 // FloridaLeaseholdIntangibleTax computes the annual 0.5-mill tax on the value of a business's lease of
-// government-owned property, before the early payment discount. Nothing is due if the tax is under
-// $60.
+// government-owned property, before the early payment discount. In the last year of a lease only the
+// months in which it runs count. Nothing is due if the tax is under $60.
 //
 // Law: Rules 12C-2.005(1), 12C-2.010(1), F.A.C.; TIP 26C02-01; 2026 Florida Tax Handbook
 //
 // Arguments:
-//   - yearlyRent: Rent for one year, without taxes, insurance, utilities or franchise fees (cents)
+//   - yearlyRent: Rent for one year for the government's property alone, without taxes, interest, insurance, repairs, utilities, franchise or concession fees and the tenant's own improvements. For rent that depends on sales, the average of up to five earlier years; for a rent far below the market, the market rent (cents)
 //   - years: Years left on January 1, without renewal options; the last, partial year counts as one (whole number)
-func FloridaLeaseholdIntangibleTax(yearlyRent, years int64) (int64, error) {
+//   - months: If the lease ends this year, with 1 year left: the number of months it runs in the year. Otherwise 12 (whole number)
+func FloridaLeaseholdIntangibleTax(yearlyRent, years, months int64) (int64, error) {
 	if yearlyRent < 0 || yearlyRent > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaLeaseholdIntangibleTax", "yearlyRent", yearlyRent, 0, 1_000_000_000_000}
 	}
 	if years < 1 || years > 100 {
 		return 0, &RangeError{"FloridaLeaseholdIntangibleTax", "years", years, 1, 100}
 	}
-	return floridaLeaseholdIntangibleTax(yearlyRent, years), nil
+	if months < 1 || months > 12 {
+		return 0, &RangeError{"FloridaLeaseholdIntangibleTax", "months", months, 1, 12}
+	}
+	return floridaLeaseholdIntangibleTax(yearlyRent, years, months), nil
 }
 
-func floridaLeaseholdIntangibleTax(yearlyRent, years int64) int64 {
-	tax := halfUp(floridaLeaseholdValue(yearlyRent, years)*flLeaseholdIntangibleRate, rateScale)
+func floridaLeaseholdIntangibleTax(yearlyRent, years, months int64) int64 {
+	var taxedMonths int64
+	if years == 1 {
+		taxedMonths = months
+	} else {
+		taxedMonths = 12
+	}
+	tax := halfUp(floridaLeaseholdValue(yearlyRent, years)*taxedMonths*flLeaseholdIntangibleRate, 12*rateScale)
 	if flLeaseholdMinimumTax <= tax {
 		return tax
 	}
@@ -1547,35 +1645,41 @@ func floridaLeaseholdIntangibleTax(yearlyRent, years int64) int64 {
 
 // FloridaLeaseholdTaxPayment computes what to pay for the annual intangible tax on a lease of
 // government property: the tax less 4% in January or February, 3% in March, 2% in April, 1% in May and
-// nothing in June.
+// nothing in June. The discount is that of the month in which both the return and the payment have
+// been made.
 //
 // Law: Rule 12C-2.005(1)(a)3., F.A.C.
 //
 // Arguments:
 //   - tax: Annual tax before discount (cents)
-//   - month: Month of payment (0 January or February, 1 March, 2 April, 3 May, 4 June)
-func FloridaLeaseholdTaxPayment(tax, month int64) (int64, error) {
+//   - month: Month of payment; for mail the postmark counts, or without one the date beside the signature or the day of delivery (0 January or February, 1 March, 2 April, 3 May, 4 June)
+//   - returnMonth: Month in which the return was filed, counted the same way (0 January or February, 1 March, 2 April, 3 May, 4 June)
+func FloridaLeaseholdTaxPayment(tax, month, returnMonth int64) (int64, error) {
 	if tax < 0 || tax > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaLeaseholdTaxPayment", "tax", tax, 0, 1_000_000_000_000}
 	}
 	if month < 0 || month > 4 {
 		return 0, &RangeError{"FloridaLeaseholdTaxPayment", "month", month, 0, 4}
 	}
-	return floridaLeaseholdTaxPayment(tax, month), nil
+	if returnMonth < 0 || returnMonth > 4 {
+		return 0, &RangeError{"FloridaLeaseholdTaxPayment", "returnMonth", returnMonth, 0, 4}
+	}
+	return floridaLeaseholdTaxPayment(tax, month, returnMonth), nil
 }
 
-func floridaLeaseholdTaxPayment(tax, month int64) int64 {
+func floridaLeaseholdTaxPayment(tax, month, returnMonth int64) int64 {
+	later := max(month, returnMonth)
 	var discount int64
-	if month == 4 {
+	if later == 4 {
 		discount = 0
 	} else {
-		if month == 0 {
+		if later == 0 {
 			discount = flLeaseholdDiscountFebruary
 		} else {
-			if month == 1 {
+			if later == 1 {
 				discount = flLeaseholdDiscountMarch
 			} else {
-				if month == 2 {
+				if later == 2 {
 					discount = flLeaseholdDiscountApril
 				} else {
 					discount = flLeaseholdDiscountMay
@@ -1630,8 +1734,8 @@ func floridaCommunicationsTax(charge, service int64) int64 {
 // Law: ss. 202.19, 202.16(3)(b), Fla. Stat. (2026)
 //
 // Arguments:
-//   - charge: Sales price of the service (cents)
-//   - localRate: Total local rate per 100,000 from the Department of Revenue's address table (5.72% is 5720) (per 100,000: 1% is 1000)
+//   - charge: Sales price of the service, with everything sold together with it that is not itemized or shown separately in the seller's records, such as internet access. For a private line that leaves the area: half of a separately billed segment, or the share of its end points in the area (cents)
+//   - localRate: Total local rate per 100,000 for the service address on the date of the bill, from the Department of Revenue's address table (5.72% is 5720). Rates change every January (per 100,000: 1% is 1000)
 //
 // Applies only if:
 //   - The customer is not a government body, an exempt religious or educational institution or an exempt home for the aged (s. 202.125(2) to (4), Fla. Stat. (2026))
@@ -1674,7 +1778,7 @@ func floridaGrossReceiptsTax(receipts int64) int64 {
 // Law: s. 203.01(1)(e), Fla. Stat. (2026); TIPs 25B06-01 and 26B06-01R
 //
 // Arguments:
-//   - cubicFeet: Cubic feet delivered (in hundredths: 12.5 is 1250)
+//   - cubicFeet: Cubic feet delivered to final customers, without gas that was documented as sold for resale, as fuel to make electricity, for producing or moving gas or oil, or for another exempt use (in hundredths: 12.5 is 1250)
 //   - class: Customer class (0 Residential, 1 Commercial, 2 Industrial)
 //   - period: Date of the customer's bill (0 July 2025 to June 2026, 1 July 2026 to June 2027)
 func FloridaGasIndexTax(cubicFeet, class, period int64) (int64, error) {
@@ -1724,7 +1828,7 @@ func floridaGasIndexTax(cubicFeet, class, period int64) int64 {
 // 2026 and 2027
 //
 // Arguments:
-//   - hundredthGallons: Gallons times 100, so 12.5 gallons is 1250 (in hundredths: 12.5 is 1250)
+//   - hundredthGallons: Taxable gallons times 100, so 12.5 gallons is 1250. For blended diesel, without the gallons on which the tax was already paid (in hundredths: 12.5 is 1250)
 //   - fuel: Fuel and calendar year (0 Gasoline 2026, 1 Diesel 2026, 2 Gasoline 2027, 3 Diesel 2027)
 func FloridaFuelTax(hundredthGallons, fuel int64) (int64, error) {
 	if hundredthGallons < 0 || hundredthGallons > 1_000_000_000_000 {
@@ -1760,7 +1864,7 @@ func floridaFuelTax(hundredthGallons, fuel int64) int64 {
 // Law: s. 626.932(1), Fla. Stat. (2026)
 //
 // Arguments:
-//   - premium: Gross premium, including policy fees (cents)
+//   - premium: Gross premium for the whole policy, including assessments and policy, membership, survey, inspection or service charges for the insurance, but not the service fee of the Surplus Lines Service Office (cents)
 func FloridaSurplusLinesTax(premium int64) (int64, error) {
 	if premium < 0 || premium > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaSurplusLinesTax", "premium", premium, 0, 1_000_000_000_000}
@@ -1778,7 +1882,7 @@ func floridaSurplusLinesTax(premium int64) int64 {
 // Law: s. 626.921(3)(f), Fla. Stat. (2026)
 //
 // Arguments:
-//   - premium: Gross premium (cents)
+//   - premium: Gross premium for the whole policy, including assessments and policy, membership, survey, inspection or service charges for the insurance, but not the service fee of the Surplus Lines Service Office (cents)
 //   - feeRate: Fee rate per 100,000 shown on the policy (0.06% is 60) (per 100,000: 1% is 1000)
 func FloridaSurplusLinesServiceFee(premium, feeRate int64) (int64, error) {
 	if premium < 0 || premium > 1_000_000_000_000 {
@@ -1824,7 +1928,7 @@ func floridaDailyInterestFactor(annualRate, daysInYear int64) int64 {
 //
 // Arguments:
 //   - tax: Tax paid late (at most $100 million) (cents)
-//   - days: Days late inside the period: from the day after the late-after date to the day of payment, both included (whole number)
+//   - days: Days late inside the period: from the day after the late-after date to the day of payment, both included. If the Department sent a bill and it is paid within 30 days of its date, count only to the date of the bill (whole number)
 //   - period: When those days fall (0 January to December 2025, 1 January to June 2026, 2 July to December 2026, 3 January to June 2027)
 func FloridaInterest(tax, days, period int64) (int64, error) {
 	if tax < 0 || tax > 10_000_000_000 {
@@ -1863,7 +1967,7 @@ func floridaInterest(tax, days, period int64) int64 {
 // Law: s. 213.24(3), Fla. Stat. (2026)
 //
 // Arguments:
-//   - unpaid: Tax, penalty and interest still unpaid after 90 days (cents)
+//   - unpaid: Tax, penalty and interest of one unpaid return, payment or audit result, as still unpaid after 90 days; each one has its own fee (cents)
 func FloridaCollectionFee(unpaid int64) (int64, error) {
 	if unpaid < 0 || unpaid > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaCollectionFee", "unpaid", unpaid, 0, 1_000_000_000_000}
@@ -1928,26 +2032,45 @@ func floridaCorporateInstallment(estimate, number, firstExpected int64) int64 {
 	return 0
 }
 
-// FloridaCorporateUnderpayment computes how much one of four instalments fell short: a quarter of 90%
-// of the tax on the return, less what was paid by the due date. Ignores the prior-year exception.
+// FloridaCorporateUnderpayment computes how much one instalment fell short: an equal part of 90% of
+// the tax for the year, less what was paid by the due date. The parts are four, three, two or one,
+// depending on when the company could first expect to owe more than $2,500.
 //
 // Law: s. 220.34(2)(b), Fla. Stat. (2026)
 //
 // Arguments:
-//   - finalTax: Tax shown on the return for the year (cents)
-//   - paid: Paid on time for this instalment, with any overpayment carried forward (cents)
-func FloridaCorporateUnderpayment(finalTax, paid int64) (int64, error) {
+//   - finalTax: Tax for the year after credits: as shown on the return, or the tax actually owed if no return was filed (cents)
+//   - paid: Paid on time for this instalment, with any overpayment carried forward. If the last day of June is a Saturday or Sunday, a June instalment is on time only by the last Friday (cents)
+//   - firstExpected: Month of the tax year in which the company could first expect to owe more than $2,500 (0 Month 1 to 3, 1 Month 4 or 5, 2 Month 6 to 8, 3 Month 9 to 11)
+func FloridaCorporateUnderpayment(finalTax, paid, firstExpected int64) (int64, error) {
 	if finalTax < 0 || finalTax > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaCorporateUnderpayment", "finalTax", finalTax, 0, 1_000_000_000_000}
 	}
 	if paid < 0 || paid > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaCorporateUnderpayment", "paid", paid, 0, 1_000_000_000_000}
 	}
-	return floridaCorporateUnderpayment(finalTax, paid), nil
+	if firstExpected < 0 || firstExpected > 3 {
+		return 0, &RangeError{"FloridaCorporateUnderpayment", "firstExpected", firstExpected, 0, 3}
+	}
+	return floridaCorporateUnderpayment(finalTax, paid, firstExpected), nil
 }
 
-func floridaCorporateUnderpayment(finalTax, paid int64) int64 {
-	return max(0, halfUp(finalTax*flEstimatedTaxRequiredShare, flEstimatedTaxInstallments*rateScale)-paid)
+func floridaCorporateUnderpayment(finalTax, paid, firstExpected int64) int64 {
+	var parts int64
+	if firstExpected == 0 {
+		parts = flEstimatedTaxInstallments
+	} else {
+		if firstExpected == 1 {
+			parts = flEstimatedTaxInstallmentsMonth4
+		} else {
+			if firstExpected == 2 {
+				parts = flEstimatedTaxInstallmentsMonth6
+			} else {
+				parts = 1
+			}
+		}
+	}
+	return max(0, halfUp(finalTax*flEstimatedTaxRequiredShare, parts*rateScale)-paid)
 }
 
 // FloridaEstimatedTaxPenalty computes the penalty on an underpaid instalment of Florida corporate
@@ -1956,8 +2079,8 @@ func floridaCorporateUnderpayment(finalTax, paid int64) int64 {
 // Law: s. 220.34(2)(a), Fla. Stat. (2026)
 //
 // Arguments:
-//   - underpayment: Amount underpaid (cents)
-//   - days: Days from the instalment date to payment or to the 1st day of the 5th month after the year, whichever is earlier (whole number)
+//   - underpayment: Amount underpaid during these days. A later payment first covers its own instalment; only the rest of it reduces this amount, and then the days before and after it are calculated separately (cents)
+//   - days: Days from the instalment date to payment or to the 1st day of the 5th month after the year, whichever is earlier. For a year that ends on June 30 and began before 2026, it is the 4th month (whole number)
 func FloridaEstimatedTaxPenalty(underpayment, days int64) (int64, error) {
 	if underpayment < 0 || underpayment > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaEstimatedTaxPenalty", "underpayment", underpayment, 0, 1_000_000_000_000}
@@ -1973,26 +2096,48 @@ func floridaEstimatedTaxPenalty(underpayment, days int64) int64 {
 }
 
 // FloridaEstimatedTaxInterest computes interest on an underpaid instalment of Florida corporate income
-// tax at the 12% a year written in the statute. Form F-2220 uses the floating rate instead: see
-// FloridaInterest.
+// tax. The statute says 12% a year; the Department's Form F-2220 uses its floating rate, which changes
+// in January and July. With the floating rate, calculate the days of each period separately and add.
 //
 // Law: s. 220.34(2)(a), Fla. Stat. (2026)
 //
 // Arguments:
-//   - underpayment: Amount underpaid (cents)
-//   - days: Days from the instalment date to payment or to the 1st day of the 5th month after the year, whichever is earlier (whole number)
-func FloridaEstimatedTaxInterest(underpayment, days int64) (int64, error) {
+//   - underpayment: Amount underpaid during these days. A later payment first covers its own instalment; only the rest of it reduces this amount, and then the days before and after it are calculated separately (cents)
+//   - days: Days from the instalment date to payment or to the 1st day of the 5th month after the year, whichever is earlier. For a year that ends on June 30 and began before 2026, it is the 4th month (whole number)
+//   - basis: Which rate to use: the statute's, or the form's for the period in which the days fall (0 12% a year (statute), 1 Form F-2220: January to December 2025, 2 Form F-2220: January to June 2026, 3 Form F-2220: July to December 2026, 4 Form F-2220: January to June 2027)
+func FloridaEstimatedTaxInterest(underpayment, days, basis int64) (int64, error) {
 	if underpayment < 0 || underpayment > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaEstimatedTaxInterest", "underpayment", underpayment, 0, 1_000_000_000_000}
 	}
 	if days < 0 || days > 500 {
 		return 0, &RangeError{"FloridaEstimatedTaxInterest", "days", days, 0, 500}
 	}
-	return floridaEstimatedTaxInterest(underpayment, days), nil
+	if basis < 0 || basis > 4 {
+		return 0, &RangeError{"FloridaEstimatedTaxInterest", "basis", basis, 0, 4}
+	}
+	return floridaEstimatedTaxInterest(underpayment, days, basis), nil
 }
 
-func floridaEstimatedTaxInterest(underpayment, days int64) int64 {
-	return halfUp(underpayment*days*flEstimatedTaxInterestRate, rateScale*flInterestYearDays)
+func floridaEstimatedTaxInterest(underpayment, days, basis int64) int64 {
+	var annualRate int64
+	if basis == 0 {
+		annualRate = flEstimatedTaxInterestRate
+	} else {
+		if basis == 1 {
+			annualRate = flInterestRate2025
+		} else {
+			if basis == 2 {
+				annualRate = flInterestRate2026H1
+			} else {
+				if basis == 3 {
+					annualRate = flInterestRate2026H2
+				} else {
+					annualRate = flInterestRate2027H1
+				}
+			}
+		}
+	}
+	return halfUp(underpayment*days*annualRate, rateScale*flInterestYearDays)
 }
 
 // FloridaCorporateLatePenaltyOnTax computes the penalty for a late Florida corporate return on which
@@ -2001,7 +2146,7 @@ func floridaEstimatedTaxInterest(underpayment, days int64) int64 {
 // Law: s. 220.801(1), Fla. Stat. (2026)
 //
 // Arguments:
-//   - tax: Tax that was due and not paid on time (cents)
+//   - tax: Tax due with the return, less payments made by the original due date and less credits that could be claimed on the date the return was due; 0 if none is left (cents)
 //   - months: Months late, counting a started month as a whole one (whole number)
 func FloridaCorporateLatePenaltyOnTax(tax, months int64) (int64, error) {
 	if tax < 0 || tax > 1_000_000_000_000 {
@@ -2024,7 +2169,7 @@ func floridaCorporateLatePenaltyOnTax(tax, months int64) int64 {
 // Law: s. 220.801(1)-(3), Fla. Stat. (2026)
 //
 // Arguments:
-//   - tax: Tax due with the return and not paid on time (cents)
+//   - tax: Tax due with the return, less payments made by the original due date and less credits that could be claimed on the date the return was due; 0 if none is left (cents)
 //   - months: Months late, counting a started month as a whole one (whole number)
 func FloridaCorporateLatePenalty(tax, months int64) (int64, error) {
 	if tax < 0 || tax > 1_000_000_000_000 {
@@ -2049,7 +2194,7 @@ func floridaCorporateLatePenalty(tax, months int64) int64 {
 // Law: s. 443.141(1)(b)1., Fla. Stat. (2026)
 //
 // Arguments:
-//   - days: Days late (whole number)
+//   - days: Days from the due date to the day the report was filed. If it is still missing when the state issues its final assessment, count to that day; filing it later adds the rest (whole number)
 func FloridaReemploymentLatePenalty(days int64) (int64, error) {
 	if days < 0 || days > 36_500 {
 		return 0, &RangeError{"FloridaReemploymentLatePenalty", "days", days, 0, 36_500}
@@ -2068,8 +2213,8 @@ func floridaReemploymentLatePenalty(days int64) int64 {
 // Law: ss. 443.1216(1)(a)2., 443.1217(2), 443.131, Fla. Stat. (2026)
 //
 // Arguments:
-//   - wages: Gross wages in this paycheck (cents)
-//   - ytdWages: Wages already paid to this worker this year by the same reporting employer (cents)
+//   - wages: Wages in this paycheck, without payments that the law leaves out, such as workers' compensation and some insurance, sickness and death benefits (cents)
+//   - ytdWages: Such wages already paid to this worker this year by the same reporting employer or its predecessor (cents)
 //   - ownRate: The leasing company's own rate per 100,000 (per 100,000: 1% is 1000)
 //   - clientRate: The client's rate per 100,000; 2700 for a client without history (per 100,000: 1% is 1000)
 //   - method: Reporting method (0 Leasing company's rate, 1 Client method)
@@ -2177,17 +2322,19 @@ func floridaPropertyLevy(taxableValue, millage int64) int64 {
 
 // FloridaNonHomesteadAssessedValue computes the assessed value, for all levies except school levies,
 // of real property that is not a homestead: market value, but at most last year's assessed value plus
-// 10% (2026 roll) or 5% (2027 roll). After a sale or a major improvement the cap does not apply; use
-// market value.
+// 10% (2026 roll) or 5% (2027 roll), plus the full value of what was added. After a change of
+// ownership or, for larger and commercial property, a major improvement it is the market value.
 //
 // Law: ss. 193.1554, 193.1555, Fla. Stat. (2026); art. VII, s. 4(g) and (h), Fla. Const. (as amended
 // November 3, 2026)
 //
 // Arguments:
 //   - justValue: Just (market) value on January 1 (cents)
-//   - priorAssessed: Last year's assessed value for non-school levies (cents)
+//   - priorAssessed: Last year's assessed value for non-school levies, less the part for anything removed or destroyed since (cents)
 //   - roll: Tax roll (0 2026, 1 2027)
-func FloridaNonHomesteadAssessedValue(justValue, priorAssessed, roll int64) (int64, error) {
+//   - added: Market value of additions and improvements completed last year, and of the gain from splitting or joining parcels. Leave out rebuilding after a disaster within the size limit of the law (cents)
+//   - reset: Did ownership or control change last year (a sale, foreclosure or transfer, or more than 50% of the owning company), or did work on commercial property or on ten or more homes raise its value by at least 25%? Answer No for the correction of an error, a transfer between legal and equitable owner, trading of a public company's shares, or a transfer between spouses of a property with up to nine homes (0 No, 1 Yes)
+func FloridaNonHomesteadAssessedValue(justValue, priorAssessed, roll, added, reset int64) (int64, error) {
 	if justValue < 0 || justValue > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaNonHomesteadAssessedValue", "justValue", justValue, 0, 1_000_000_000_000}
 	}
@@ -2197,39 +2344,58 @@ func FloridaNonHomesteadAssessedValue(justValue, priorAssessed, roll int64) (int
 	if roll < 0 || roll > 1 {
 		return 0, &RangeError{"FloridaNonHomesteadAssessedValue", "roll", roll, 0, 1}
 	}
-	return floridaNonHomesteadAssessedValue(justValue, priorAssessed, roll), nil
+	if added < 0 || added > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaNonHomesteadAssessedValue", "added", added, 0, 1_000_000_000_000}
+	}
+	if reset < 0 || reset > 1 {
+		return 0, &RangeError{"FloridaNonHomesteadAssessedValue", "reset", reset, 0, 1}
+	}
+	return floridaNonHomesteadAssessedValue(justValue, priorAssessed, roll, added, reset), nil
 }
 
-func floridaNonHomesteadAssessedValue(justValue, priorAssessed, roll int64) int64 {
+func floridaNonHomesteadAssessedValue(justValue, priorAssessed, roll, added, reset int64) int64 {
 	var cap int64
 	if roll == 0 {
 		cap = flNonHomesteadCap2026
 	} else {
 		cap = flNonHomesteadCap2027
 	}
-	return min(justValue, priorAssessed+halfUp(priorAssessed*cap, rateScale))
+	if reset == 1 {
+		return justValue
+	}
+	return min(justValue, priorAssessed+halfUp(priorAssessed*cap, rateScale)+added)
 }
 
 // FloridaTangiblePropertyTax computes the property tax one authority levies on the business equipment
-// at one site, after the $25,000 exemption.
+// at one site, after the $25,000 exemption if the return was filed on time or waived.
 //
 // Law: ss. 192.001(6), 196.183(1), Fla. Stat. (2026)
 //
 // Arguments:
-//   - assessedValue: Value set by the property appraiser for the site (cents)
+//   - assessedValue: Value set by the property appraiser for one owner's equipment at the site; separate owners who file separate returns are calculated separately (cents)
 //   - millage: Millage in ten-thousandths of a mill (ten-thousandths of a mill)
-func FloridaTangiblePropertyTax(assessedValue, millage int64) (int64, error) {
+//   - exempt: Was this year's return filed on time, or did it not have to be filed because an earlier return claimed the exemption and the value has stayed at $25,000 or less, or because the appraiser waived it? (0 No, 1 Yes)
+func FloridaTangiblePropertyTax(assessedValue, millage, exempt int64) (int64, error) {
 	if assessedValue < 0 || assessedValue > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaTangiblePropertyTax", "assessedValue", assessedValue, 0, 1_000_000_000_000}
 	}
 	if millage < 0 || millage > 1_000_000 {
 		return 0, &RangeError{"FloridaTangiblePropertyTax", "millage", millage, 0, 1_000_000}
 	}
-	return floridaTangiblePropertyTax(assessedValue, millage), nil
+	if exempt < 0 || exempt > 1 {
+		return 0, &RangeError{"FloridaTangiblePropertyTax", "exempt", exempt, 0, 1}
+	}
+	return floridaTangiblePropertyTax(assessedValue, millage, exempt), nil
 }
 
-func floridaTangiblePropertyTax(assessedValue, millage int64) int64 {
-	return floridaPropertyLevy(floridaTangibleTaxableValue(assessedValue), millage)
+func floridaTangiblePropertyTax(assessedValue, millage, exempt int64) int64 {
+	var taxable int64
+	if exempt == 1 {
+		taxable = floridaTangibleTaxableValue(assessedValue)
+	} else {
+		taxable = assessedValue
+	}
+	return floridaPropertyLevy(taxable, millage)
 }
 
 // FloridaTangibleNoReturnPenalty computes the penalty for filing no tangible personal property return
@@ -2238,7 +2404,7 @@ func floridaTangiblePropertyTax(assessedValue, millage int64) int64 {
 // Law: s. 193.072(1)(a), Fla. Stat. (2026)
 //
 // Arguments:
-//   - tax: Total tax levied on the property for the year (cents)
+//   - tax: Total property tax on the equipment for the year, with penalties and interest already charged on it (cents)
 func FloridaTangibleNoReturnPenalty(tax int64) (int64, error) {
 	if tax < 0 || tax > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaTangibleNoReturnPenalty", "tax", tax, 0, 1_000_000_000_000}
@@ -2256,7 +2422,7 @@ func floridaTangibleNoReturnPenalty(tax int64) int64 {
 // Law: s. 193.072(1)(b), Fla. Stat. (2026)
 //
 // Arguments:
-//   - tax: Tax that was due and not paid on time (cents)
+//   - tax: Total property tax on the equipment for the year, with penalties and interest already charged on it (cents)
 //   - months: Months late, counting a started month as a whole one (whole number)
 func FloridaTangibleLatePenalty(tax, months int64) (int64, error) {
 	if tax < 0 || tax > 1_000_000_000_000 {
@@ -2292,34 +2458,40 @@ func floridaTangibleOmittedPenalty(tax int64) int64 {
 
 // FloridaPropertyDiscountRate computes the discount rate for paying a property tax bill on a given day
 // before delinquency: 4% in November or within 30 days of the notice, then 3% in December, 2% in
-// January, 1% in February and none in March. For a February of 28 days.
+// January, 1% in February and none in March. A period that ends on a weekend or holiday runs to the
+// next working day for payment at the office. For a February of 28 days.
 //
 // Law: s. 197.162(1), Fla. Stat. (2026); Rule 12D-13.002(4), F.A.C.
 //
 // Arguments:
-//   - noticeDay: Day the tax notice was sent, counted from November 1 as day 1 (use 1 for an earlier day) (whole number)
-//   - payDay: Day of payment, counted the same way: December 1 is 31, January 1 is 62, February 1 is 93, March 1 is 121, March 31 is 151 (whole number)
-func FloridaPropertyDiscountRate(noticeDay, payDay int64) (int64, error) {
+//   - noticeDay: Day the tax notice was sent, counted from November 1 as day 1 (use 1 for an earlier day). After a decision of the value adjustment board, the day the corrected notice was sent (whole number)
+//   - payDay: Day of payment, counted the same way: December 1 is 31, January 1 is 62, February 1 is 93, March 1 is 121, March 31 is 151. For mail the postmark counts, online the day of submission. If you asked for a correction of the notice and pay within 30 days after the corrected one, the day you asked (whole number)
+//   - daysClosed: If the last day of a discount period was a Saturday, Sunday or legal holiday and you pay at the collector's office on the next working day: the days from that last day to the payment. Otherwise 0 (whole number)
+func FloridaPropertyDiscountRate(noticeDay, payDay, daysClosed int64) (int64, error) {
 	if noticeDay < 1 || noticeDay > 121 {
 		return 0, &RangeError{"FloridaPropertyDiscountRate", "noticeDay", noticeDay, 1, 121}
 	}
-	if payDay < 1 || payDay > 151 {
-		return 0, &RangeError{"FloridaPropertyDiscountRate", "payDay", payDay, 1, 151}
+	if payDay < 1 || payDay > 156 {
+		return 0, &RangeError{"FloridaPropertyDiscountRate", "payDay", payDay, 1, 156}
 	}
-	return floridaPropertyDiscountRate(noticeDay, payDay), nil
+	if daysClosed < 0 || daysClosed > 5 {
+		return 0, &RangeError{"FloridaPropertyDiscountRate", "daysClosed", daysClosed, 0, 5}
+	}
+	return floridaPropertyDiscountRate(noticeDay, payDay, daysClosed), nil
 }
 
-func floridaPropertyDiscountRate(noticeDay, payDay int64) int64 {
-	if payDay <= max(30, noticeDay+(flPropertyDiscountNoticeDays-1)) {
+func floridaPropertyDiscountRate(noticeDay, payDay, daysClosed int64) int64 {
+	day := payDay - daysClosed
+	if day <= max(30, noticeDay+(flPropertyDiscountNoticeDays-1)) {
 		return flPropertyDiscountNovember
 	}
-	if payDay <= 61 {
+	if day <= 61 {
 		return flPropertyDiscountDecember
 	}
-	if payDay <= 92 {
+	if day <= 92 {
 		return flPropertyDiscountJanuary
 	}
-	if payDay <= 120 {
+	if day <= 120 {
 		return flPropertyDiscountFebruary
 	}
 	return flPropertyDiscountMarch
@@ -2332,36 +2504,41 @@ func floridaPropertyDiscountRate(noticeDay, payDay int64) int64 {
 //
 // Arguments:
 //   - tax: Total of the tax notice (cents)
-//   - noticeDay: Day the tax notice was sent, counted from November 1 as day 1 (use 1 for an earlier day) (whole number)
-//   - payDay: Day of payment, counted the same way: December 1 is 31, January 1 is 62, February 1 is 93, March 1 is 121, March 31 is 151 (whole number)
-func FloridaPropertyTaxPayment(tax, noticeDay, payDay int64) (int64, error) {
+//   - noticeDay: Day the tax notice was sent, counted from November 1 as day 1 (use 1 for an earlier day). After a decision of the value adjustment board, the day the corrected notice was sent (whole number)
+//   - payDay: Day of payment, counted the same way: December 1 is 31, January 1 is 62, February 1 is 93, March 1 is 121, March 31 is 151. For mail the postmark counts, online the day of submission. If you asked for a correction of the notice and pay within 30 days after the corrected one, the day you asked (whole number)
+//   - daysClosed: If the last day of a discount period was a Saturday, Sunday or legal holiday and you pay at the collector's office on the next working day: the days from that last day to the payment. Otherwise 0 (whole number)
+func FloridaPropertyTaxPayment(tax, noticeDay, payDay, daysClosed int64) (int64, error) {
 	if tax < 0 || tax > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaPropertyTaxPayment", "tax", tax, 0, 1_000_000_000_000}
 	}
 	if noticeDay < 1 || noticeDay > 121 {
 		return 0, &RangeError{"FloridaPropertyTaxPayment", "noticeDay", noticeDay, 1, 121}
 	}
-	if payDay < 1 || payDay > 151 {
-		return 0, &RangeError{"FloridaPropertyTaxPayment", "payDay", payDay, 1, 151}
+	if payDay < 1 || payDay > 156 {
+		return 0, &RangeError{"FloridaPropertyTaxPayment", "payDay", payDay, 1, 156}
 	}
-	return floridaPropertyTaxPayment(tax, noticeDay, payDay), nil
+	if daysClosed < 0 || daysClosed > 5 {
+		return 0, &RangeError{"FloridaPropertyTaxPayment", "daysClosed", daysClosed, 0, 5}
+	}
+	return floridaPropertyTaxPayment(tax, noticeDay, payDay, daysClosed), nil
 }
 
-func floridaPropertyTaxPayment(tax, noticeDay, payDay int64) int64 {
-	return tax - halfUp(tax*floridaPropertyDiscountRate(noticeDay, payDay), rateScale)
+func floridaPropertyTaxPayment(tax, noticeDay, payDay, daysClosed int64) int64 {
+	return tax - halfUp(tax*floridaPropertyDiscountRate(noticeDay, payDay, daysClosed), rateScale)
 }
 
 // FloridaPropertyInstallment computes one payment of the property tax instalment plan: a quarter of
 // last year's tax less 6% in June and 4.5% in September; a quarter plus half of the change in tax,
-// less 3% in December and without discount in March. For taxes estimated above $100.
+// less 3% in December and without discount in March, plus instalments missed before.
 //
 // Law: s. 197.222(1), Fla. Stat. (2026)
 //
 // Arguments:
 //   - priorTax: Actual tax on the property last year (cents)
 //   - actualTax: Actual tax this year, known from November (use last year's for payments 1 and 2) (cents)
-//   - number: 1 for June 30, 2 for September 30, 3 for December 31, 4 for March 31 (whole number)
-func FloridaPropertyInstallment(priorTax, actualTax, number int64) (int64, error) {
+//   - number: 1 for June 30, 2 for September 30, 3 for December 31, 4 for March 31. If that day is a Saturday, Sunday or legal holiday, payment at the office on the next working day is on time (whole number)
+//   - arrears: Earlier instalments that were not paid, each at its full amount without discount; 0 if none (cents)
+func FloridaPropertyInstallment(priorTax, actualTax, number, arrears int64) (int64, error) {
 	if priorTax < 0 || priorTax > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaPropertyInstallment", "priorTax", priorTax, 0, 1_000_000_000_000}
 	}
@@ -2371,20 +2548,28 @@ func FloridaPropertyInstallment(priorTax, actualTax, number int64) (int64, error
 	if number < 1 || number > 4 {
 		return 0, &RangeError{"FloridaPropertyInstallment", "number", number, 1, 4}
 	}
-	return floridaPropertyInstallment(priorTax, actualTax, number), nil
+	if arrears < 0 || arrears > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaPropertyInstallment", "arrears", arrears, 0, 1_000_000_000_000}
+	}
+	return floridaPropertyInstallment(priorTax, actualTax, number, arrears), nil
 }
 
-func floridaPropertyInstallment(priorTax, actualTax, number int64) int64 {
+func floridaPropertyInstallment(priorTax, actualTax, number, arrears int64) int64 {
+	var current int64
 	if number == 1 {
-		return halfUp(priorTax*(rateScale-flInstallmentDiscountJune), 4*rateScale)
+		current = halfUp(priorTax*(rateScale-flInstallmentDiscountJune), 4*rateScale)
+	} else {
+		if number == 2 {
+			current = halfUp(priorTax*(rateScale-flInstallmentDiscountSeptember), 4*rateScale)
+		} else {
+			if number == 3 {
+				current = halfUp(max(0, 2*actualTax-priorTax)*(rateScale-flInstallmentDiscountDecember), 4*rateScale)
+			} else {
+				current = halfUp(max(0, 2*actualTax-priorTax), 4)
+			}
+		}
 	}
-	if number == 2 {
-		return halfUp(priorTax*(rateScale-flInstallmentDiscountSeptember), 4*rateScale)
-	}
-	if number == 3 {
-		return halfUp(max(0, 2*actualTax-priorTax)*(rateScale-flInstallmentDiscountDecember), 4*rateScale)
-	}
-	return halfUp(max(0, 2*actualTax-priorTax), 4)
+	return arrears + current
 }
 
 // FloridaPropertyDelinquencyInterest computes interest on property tax still unpaid on April 1: 18% a
@@ -2395,7 +2580,7 @@ func floridaPropertyInstallment(priorTax, actualTax, number int64) int64 {
 //
 // Arguments:
 //   - tax: Unpaid property tax (cents)
-//   - months: Calendar months started since April 1, counting the current one: 1 in April, 2 in May (whole number)
+//   - months: Calendar months started since April 1, counting the current one: 1 in April, 2 in May. If the tax notice was mailed so late that 60 days from the mailing end after April 1, count from the day after those 60 days (whole number)
 //   - kind: Kind of property (0 Real property, 1 Tangible personal property)
 func FloridaPropertyDelinquencyInterest(tax, months, kind int64) (int64, error) {
 	if tax < 0 || tax > 1_000_000_000_000 {
@@ -2422,19 +2607,20 @@ func floridaPropertyDelinquencyInterest(tax, months, kind int64) int64 {
 
 // FloridaAnnualReportFee computes the yearly fee a registered business pays the Division of
 // Corporations with its annual report, including the supplemental fee, and the $400 late charge after
-// May 1. Nonprofit corporations owe neither of the last two.
+// May 1. A check that arrives counts from its postmark. Nonprofit corporations owe neither of the last
+// two.
 //
 // Law: ss. 605.0213(5), 607.0122(17), 607.193, 617.0122(17), 620.1109(7), Fla. Stat. (2026)
 //
 // Arguments:
 //   - entity: Kind of business (0 Limited liability company, 1 Profit corporation, 2 Limited partnership, 3 Nonprofit corporation)
-//   - late: When the report and fee are received (0 By May 1, 1 After May 1)
+//   - late: When the report and fee are received (0 By May 1, 1 After May 1, 2 A check that arrived after May 1 in an envelope postmarked by May 1)
 func FloridaAnnualReportFee(entity, late int64) (int64, error) {
 	if entity < 0 || entity > 3 {
 		return 0, &RangeError{"FloridaAnnualReportFee", "entity", entity, 0, 3}
 	}
-	if late < 0 || late > 1 {
-		return 0, &RangeError{"FloridaAnnualReportFee", "late", late, 0, 1}
+	if late < 0 || late > 2 {
+		return 0, &RangeError{"FloridaAnnualReportFee", "late", late, 0, 2}
 	}
 	return floridaAnnualReportFee(entity, late), nil
 }
@@ -2454,27 +2640,34 @@ func floridaAnnualReportFee(entity, late int64) int64 {
 			}
 		}
 	}
+	var lateCharge int64
+	if late == 1 {
+		lateCharge = flAnnualReportLateCharge
+	} else {
+		lateCharge = 0
+	}
 	if entity == 3 {
 		return filing
 	}
-	return filing + flAnnualReportSupplement + late*flAnnualReportLateCharge
+	return filing + flAnnualReportSupplement + lateCharge
 }
 
-// FloridaPollutantsTax computes the coastal protection, water quality and inland protection taxes on a
-// pollutant produced in or imported into Florida, at the rates in force. Exports are left out of the
-// quantity.
+// FloridaPollutantsTax computes the coastal protection, water quality and inland protection taxes for
+// one product and one combination of taxes. Use coastal only for qualifying first-storage exports and
+// vessel bunkering exempt from both other taxes. Exclude direct producer exports of crude by pipeline,
+// truck or rail without intermediate storage or stops.
 //
 // Law: ss. 206.9935, 206.9941 and 376.75, Fla. Stat. (2026); Form DR-904
 //
 // Arguments:
-//   - quantity: Gallons (solvents and lubricants) or barrels of 42 gallons (everything else) taxed for the first time, in hundredths (in hundredths: 12.5 is 1250)
-//   - product: Kind of pollutant (0 Gasoline or diesel or other petroleum product (barrels), 1 Pesticide or chlorine or a petroleum product exempt from the inland tax (barrels), 2 Ammonia (barrels), 3 Solvent (gallons), 4 Motor oil or other lubricant (gallons), 5 Perchloroethylene for a dry-cleaning facility (gallons))
+//   - quantity: Gallons (solvents and lubricants) or barrels of 42 US gallons at 60°F (everything else) taxed for the first time, in hundredths (in hundredths: 12.5 is 1250)
+//   - product: Kind of pollutant (0 Gasoline or diesel or other petroleum product (barrels), 1 Pesticide or chlorine or inland-exempt petroleum such as grade 5 or 6 residual oil or asphalt oil (barrels), 2 Ammonia (barrels), 3 Solvent (gallons), 4 Motor oil or other lubricant (gallons), 5 Perchloroethylene for a dry-cleaning facility (gallons), 6 Coastal only including taxable crude and qualifying exports or bunkering (barrels))
 func FloridaPollutantsTax(quantity, product int64) (int64, error) {
 	if quantity < 0 || quantity > 100_000_000_000 {
 		return 0, &RangeError{"FloridaPollutantsTax", "quantity", quantity, 0, 100_000_000_000}
 	}
-	if product < 0 || product > 5 {
-		return 0, &RangeError{"FloridaPollutantsTax", "product", product, 0, 5}
+	if product < 0 || product > 6 {
+		return 0, &RangeError{"FloridaPollutantsTax", "product", product, 0, 6}
 	}
 	return floridaPollutantsTax(quantity, product), nil
 }
@@ -2496,7 +2689,11 @@ func floridaPollutantsTax(quantity, product int64) int64 {
 					if product == 4 {
 						unitRate = flPollutantWaterMotorOil
 					} else {
-						unitRate = flPollutantWaterSolvent + flPerchloroethyleneRate
+						if product == 5 {
+							unitRate = flPollutantWaterSolvent + flPerchloroethyleneRate
+						} else {
+							unitRate = flPollutantCoastal
+						}
 					}
 				}
 			}
@@ -2512,7 +2709,7 @@ func floridaPollutantsTax(quantity, product int64) int64 {
 // Law: s. 206.9935(2), Fla. Stat. (2026)
 //
 // Arguments:
-//   - quantity: Gallons or barrels taxed for the first time, in hundredths (in hundredths: 12.5 is 1250)
+//   - quantity: Gallons or barrels of 42 US gallons at 60°F taxed for the first time, in hundredths (in hundredths: 12.5 is 1250)
 //   - product: Kind of pollutant (0 Solvent (gallons), 1 Motor oil or other lubricant (gallons), 2 Petroleum product or pesticide or chlorine (barrels), 3 Ammonia (barrels))
 //   - level: Level in force (0 Higher rates (in force in 2026), 1 Lower rates, 2 Tax discontinued)
 func FloridaWaterQualityTax(quantity, product, level int64) (int64, error) {
@@ -2577,7 +2774,7 @@ func floridaWaterQualityTax(quantity, product, level int64) int64 {
 // Law: s. 206.9935(3)(b), Fla. Stat. (2026)
 //
 // Arguments:
-//   - barrels: Barrels of 42 gallons taxed for the first time, in hundredths (in hundredths: 12.5 is 1250)
+//   - barrels: Barrels of 42 US gallons at 60°F taxed for the first time, in hundredths (in hundredths: 12.5 is 1250)
 //   - fundBalance: Unobligated balance of the Inland Protection Trust Fund (cents)
 //   - discontinued: Was the tax discontinued because the fund had passed $150 million (0 No, 1 Yes)
 func FloridaInlandProtectionTax(barrels, fundBalance, discontinued int64) (int64, error) {
@@ -2639,14 +2836,13 @@ func floridaPerchloroethyleneTax(gallons int64) int64 {
 }
 
 // FloridaOilTax computes the monthly tax on oil taken from Florida wells, as a percentage of its gross
-// value at the well. A small well yields less than 100 barrels on the days it produces. Escaped oil
-// that was recovered bears its rate in addition.
+// value at the well.
 //
 // Law: ss. 211.02(1)(a), (c) and 211.04, Fla. Stat. (2026); Form DR-145, Schedules I, II and IV
 //
 // Arguments:
 //   - grossValue: Taxable barrels times the price per barrel at the well (cents)
-//   - oil: Kind of oil (0 Ordinary oil, 1 Small well oil (under 100 barrels a day), 2 Escaped oil: additional tax)
+//   - oil: Kind of oil (0 Ordinary oil, 1 Small well oil (under 100 barrels per producing day this month), 2 Recovered escaped oil with actual source undisclosed on the monthly report (additional tax))
 func FloridaOilTax(grossValue, oil int64) (int64, error) {
 	if grossValue < 0 || grossValue > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaOilTax", "grossValue", grossValue, 0, 1_000_000_000_000}
@@ -2671,9 +2867,8 @@ func floridaOilTax(grossValue, oil int64) int64 {
 	return halfUp(grossValue*unitRate, rateScale)
 }
 
-// FloridaTieredOilTax computes the monthly tax on the extra barrels won by tertiary recovery, and on
-// oil from wells begun after July 1, 2012 in fields found before 1981: 1% of the first $60 of the
-// price of a barrel, 7% of the part above $60 and below $80 (at most $19.99) and 9% of the rest.
+// FloridaTieredOilTax computes the monthly tax on qualifying recovery oil at 1% of the first $60 of
+// the price of a barrel, 7% of the part above $60 and below $80 (at most $19.99) and 9% of the rest.
 //
 // Law: s. 211.02(1)(b), Fla. Stat. (2026); Rule 12B-7.004(1)(c), F.A.C.; Form DR-145, Schedule III
 //
@@ -2700,7 +2895,7 @@ func floridaTieredOilTax(barrels, price int64) int64 {
 // Law: s. 211.025, Fla. Stat. (2026); TIPs 25B07-02 and 26B07-02
 //
 // Arguments:
-//   - mcf: Taxable gas in thousands of cubic feet, in hundredths (in hundredths: 12.5 is 1250)
+//   - mcf: Taxable gas in thousands of cubic feet at 60°F and 14.65 pounds per square inch absolute, in hundredths (in hundredths: 12.5 is 1250)
 //   - period: When the product was taken from the ground (0 July 2026 to June 2027, 1 July 2025 to June 2026)
 func FloridaGasProductionTax(mcf, period int64) (int64, error) {
 	if mcf < 0 || mcf > 100_000_000_000 {
@@ -2751,14 +2946,12 @@ func floridaSulfurProductionTax(tons, period int64) int64 {
 }
 
 // FloridaSolidMineralsTax computes the yearly tax on limestone, sand, clay and other solid minerals
-// taken for commercial use, 8% of their value where they leave the ground. Leave out sales to Florida
-// governments, minerals on which sales tax is paid, material used to improve an approved reclamation
-// site, and material spread on farm land.
+// taken for commercial use, 8% of their value where they leave the ground.
 //
 // Law: ss. 211.31(1) and 211.3108, Fla. Stat. (2026); Form DR-142, Schedule III
 //
 // Arguments:
-//   - value: Taxable value at the point of severance (cents)
+//   - value: Sales price or true market price at the point of severance, before further processing (cents)
 func FloridaSolidMineralsTax(value int64) (int64, error) {
 	if value < 0 || value > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaSolidMineralsTax", "value", value, 0, 1_000_000_000_000}
@@ -2776,7 +2969,7 @@ func floridaSolidMineralsTax(value int64) int64 {
 // Law: ss. 211.3103 and 211.3106, Fla. Stat. (2026); TIP 26B07-01
 //
 // Arguments:
-//   - tons: Bone-dry tons produced in the year, in hundredths (in hundredths: 12.5 is 1250)
+//   - tons: Bone-dry 2,000-pound tons at the wet rock bin for phosphate or dredge discharge pump for heavy minerals, in hundredths (in hundredths: 12.5 is 1250)
 //   - mineral: Mineral (0 Phosphate rock, 1 Heavy minerals)
 func FloridaMineralTonnageTax(tons, mineral int64) (int64, error) {
 	if tons < 0 || tons > 100_000_000_000 {
@@ -2799,12 +2992,12 @@ func floridaMineralTonnageTax(tons, mineral int64) int64 {
 }
 
 // MiamiDadeLakeBeltFee computes the fee on limerock and sand mined in the Miami-Dade County Lake Belt
-// area and sold, 5 cents a ton. Material used inside the same mine is exempt.
+// area and sold, 5 cents a ton.
 //
 // Law: s. 373.41492(2), Fla. Stat. (2026); Form DR-146
 //
 // Arguments:
-//   - tons: Tons of limerock and sand sold, in hundredths (in hundredths: 12.5 is 1250)
+//   - tons: Tons of limerock and sand sold raw, processed or manufactured, in hundredths (in hundredths: 12.5 is 1250)
 func MiamiDadeLakeBeltFee(tons int64) (int64, error) {
 	if tons < 0 || tons > 100_000_000_000 {
 		return 0, &RangeError{"MiamiDadeLakeBeltFee", "tons", tons, 0, 100_000_000_000}
@@ -3018,12 +3211,12 @@ func floridaCitrusAssessmentByWeight(pounds, fruit, use int64) int64 {
 }
 
 // FloridaInsurancePremiumTax computes the yearly tax an insurer pays on premiums for Florida persons
-// and property, before credits. Leave out reinsurance accepted and returned premiums.
+// and property, before credits.
 //
 // Law: s. 624.509(1), Fla. Stat. (2026); Form DR-908, Schedules I and II
 //
 // Arguments:
-//   - premiums: Taxable premiums received in the calendar year (cents)
+//   - premiums: Annual premiums including policy and membership fees and subscriber deposits, less returns and accepted reinsurance. For bail use direct written premiums. Exclude eligible agent retentions on bail and title policies. (cents)
 //   - line: Kind of premium (0 Life or health or property or casualty or other insurance, 1 Annuities, 2 Bail bonds, 3 Self-insurance fund or assessable mutual insurer)
 func FloridaInsurancePremiumTax(premiums, line int64) (int64, error) {
 	if premiums < 0 || premiums > 1_000_000_000_000 {
@@ -3063,7 +3256,7 @@ func floridaInsurancePremiumTax(premiums, line int64) int64 {
 //   - salaries: Eligible Florida salaries (cents)
 //   - premiumTax: Premium tax before credits (cents)
 //   - cityTaxes: City and fire district premium taxes paid (cents)
-//   - incomeTax: Florida corporate income tax paid (cents)
+//   - incomeTax: Florida corporate income tax paid this year, counting estimates on the earlier of annual filing or its due date (cents)
 func FloridaInsurerSalaryCredit(salaries, premiumTax, cityTaxes, incomeTax int64) (int64, error) {
 	if salaries < 0 || salaries > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaInsurerSalaryCredit", "salaries", salaries, 0, 1_000_000_000_000}
@@ -3093,9 +3286,9 @@ func floridaInsurerSalaryCredit(salaries, premiumTax, cityTaxes, incomeTax int64
 //
 // Arguments:
 //   - premiumTax: Premium tax before credits (cents)
-//   - compAssessments: Workers' compensation administration assessments allowed as a deduction (cents)
+//   - compAssessments: Workers' compensation assessment credit from DR-908 Schedule III line 1, limited to the lesser of the two amounts on the assessment schedule (cents)
 //   - cityTaxes: City and fire district premium taxes paid (cents)
-//   - incomeTax: Florida corporate income tax paid (cents)
+//   - incomeTax: Florida corporate income tax paid this year, counting estimates on the earlier of annual filing or its due date (cents)
 //   - salaryCredit: Salary credit (cents)
 func FloridaPremiumTaxAfterCredits(premiumTax, compAssessments, cityTaxes, incomeTax, salaryCredit int64) (int64, error) {
 	if premiumTax < 0 || premiumTax > 1_000_000_000_000 {
@@ -3197,7 +3390,7 @@ func floridaFirePremiumPart(premiums, line int64) int64 {
 // Law: s. 624.515(1), Fla. Stat. (2026)
 //
 // Arguments:
-//   - firePremiums: Fire part of the premiums, all lines together (cents)
+//   - firePremiums: Fire shares from DR-908 Schedule X by line after section 624.509(1) deductions, added together (cents)
 func FloridaFireMarshalAssessment(firePremiums int64) (int64, error) {
 	if firePremiums < 0 || firePremiums > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaFireMarshalAssessment", "firePremiums", firePremiums, 0, 1_000_000_000_000}
@@ -3421,10 +3614,10 @@ func floridaCigaretteStampDiscount(packs int64) int64 {
 // snuff, chewing, pipe and loose tobacco. Cigarettes and cigars are not included. The wholesale price
 // contains the federal tax.
 //
-// Law: ss. 210.276 and 210.30, Fla. Stat. (2026)
+// Law: ss. 210.25, 210.276 and 210.30, Fla. Stat. (2026)
 //
 // Arguments:
-//   - wholesalePrice: Wholesale sales price, before any discount and including federal excise tax (cents)
+//   - wholesalePrice: Wholesale price first subject to both levies, before discounts and including federal excise tax (cents)
 func FloridaTobaccoProductsTax(wholesalePrice int64) (int64, error) {
 	if wholesalePrice < 0 || wholesalePrice > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaTobaccoProductsTax", "wholesalePrice", wholesalePrice, 0, 1_000_000_000_000}
@@ -3443,7 +3636,7 @@ func floridaTobaccoProductsTax(wholesalePrice int64) int64 {
 // Law: ss. 561.50(2), 563.05, 564.06 and 565.12, Fla. Stat. (2026)
 //
 // Arguments:
-//   - quantity: Gallons or litres sold, in hundredths (in hundredths: 12.5 is 1250)
+//   - quantity: Taxable gallons or litres sold including in-state losses, theft and unexplained shortages, in hundredths (in hundredths: 12.5 is 1250)
 //   - measure: Unit of the quantity (0 Gallons, 1 Litres)
 //   - kind: Kind of drink (0 Wine or wine cooler, 1 Natural sparkling wine, 2 Apple or pear cider, 3 Liquor or other drink that is not wine or beer, 4 Beer in bulk or kegs or barrels)
 //   - strength: Alcohol by volume, per 100,000 (40% is 40000) (per 100,000: 1% is 1000)
@@ -3558,7 +3751,7 @@ func floridaBeerMetricContainerTax(containers, millilitres int64) int64 {
 }
 
 // FloridaDistributorAllowance computes the part of the tax a distributor keeps for keeping records and
-// paying on time. A late payment loses it.
+// paying on time. The allowance is calculated on the eligible tax only.
 //
 // Law: ss. 210.55(7), 563.07, 564.06(7) and 565.13, Fla. Stat. (2026)
 //
@@ -3594,8 +3787,7 @@ func floridaDistributorAllowance(taxDue, product int64) int64 {
 }
 
 // FloridaBreakageDeduction computes the flat deduction from a distributor's monthly drinks tax for
-// breakage, spoilage, evaporation and expiry. A beer distributor may choose the actual loss instead,
-// for a calendar year at a time.
+// breakage, spoilage, evaporation and expiry.
 //
 // Law: s. 561.1215, Fla. Stat. (2026)
 //
@@ -3632,7 +3824,7 @@ func floridaBreakageDeduction(grossTax, product int64) int64 {
 // Law: s. 551.106(2)(a), Fla. Stat. (2026); ch. 2026-239, s. 36, Laws of Fla.
 //
 // Arguments:
-//   - revenue: Slot machine revenue of the facility (cents)
+//   - revenue: Cash and property received excluding nonredeemable credits, less cash, cash equivalents, credits and prizes paid to winners (cents)
 //   - period: When the revenue was earned (0 From July 1 2026, 1 Before July 1 2026)
 func FloridaSlotMachineTax(revenue, period int64) (int64, error) {
 	if revenue < 0 || revenue > 1_000_000_000_000 {
@@ -3654,9 +3846,8 @@ func floridaSlotMachineTax(revenue, period int64) int64 {
 	return halfUp(revenue*unitRate, rateScale)
 }
 
-// FloridaSlotMachineYearlyFees computes the $2 million yearly licence fee of a slot machine facility
-// and the $250,000 fee for the compulsive gambling programme. Thoroughbred permitholders in
-// compliance, and some others from July 2026, are free of the licence fee.
+// FloridaSlotMachineYearlyFees computes the annual slot licence renewal fee plus the $250,000
+// compulsive gambling programme fee.
 //
 // Law: ss. 551.106(1)(a) and 551.118(3), Fla. Stat. (2026)
 //
@@ -3687,7 +3878,7 @@ func floridaSlotMachineYearlyFees(exempt int64) int64 {
 //
 // Arguments:
 //   - baseTax: Tax all licensees paid for state fiscal year 2008-2009 (cents)
-//   - yearTax: Tax all licensees paid for the fiscal year (cents)
+//   - yearTax: Tax all Broward and Miami-Dade licensees paid for the fiscal year (cents)
 //   - facilities: Facilities licensed to operate slot machines in the year (whole number)
 func FloridaSlotShortfallShare(baseTax, yearTax, facilities int64) (int64, error) {
 	if baseTax < 0 || baseTax > 1_000_000_000_000 {
@@ -3712,7 +3903,7 @@ func floridaSlotShortfallShare(baseTax, yearTax, facilities int64) int64 {
 // Law: s. 849.086(13)(a), Fla. Stat. (2026); ch. 2026-239, s. 40, Laws of Fla.
 //
 // Arguments:
-//   - receipts: Gross receipts of the cardroom for the month (cents)
+//   - receipts: Monthly receipts for participation in authorized games only (cents)
 //   - period: When the revenue was earned (0 From July 1 2026, 1 Before July 1 2026)
 func FloridaCardroomTax(receipts, period int64) (int64, error) {
 	if receipts < 0 || receipts > 1_000_000_000_000 {
@@ -3741,7 +3932,7 @@ func floridaCardroomTax(receipts, period int64) int64 {
 // Law: s. 849.086(13)(b), Fla. Stat. (2026)
 //
 // Arguments:
-//   - people: People admitted, with guests on free passes (whole number)
+//   - people: People admitted including free guests but excluding authorized tax-free passes for staff, working press and qualifying officials (whole number)
 //   - charge: Regular admission charge for the cardroom (cents)
 func FloridaCardroomAdmissionTax(people, charge int64) (int64, error) {
 	if people < 0 || people > 100_000_000 {
@@ -3781,14 +3972,12 @@ func floridaCardroomTableFee(tables int64) int64 {
 }
 
 // FloridaVehicleWarrantyFee computes the $2 fee a dealer or leasing company collects from the consumer
-// on each new motor vehicle sold or leased. Demonstrators and leased vehicles count if a
-// manufacturer's warranty came with the sale or the customer pays for repairs. Used vehicles, trucks
-// over 10,000 pounds, motorcycles, mopeds, off-road vehicles and electric bicycles do not count.
+// on each new motor vehicle sold or leased.
 //
-// Law: s. 681.102(14), 681.117(1), Fla. Stat. (2026)
+// Law: s. 681.102(4), (10), (14), 681.117(1), Fla. Stat. (2026)
 //
 // Arguments:
-//   - vehicles: New cars, light trucks and motor homes sold or leased to consumers (whole number)
+//   - vehicles: Covered new vehicles sold or leased to qualifying consumers, excluding trucks over 10,000 pounds gross vehicle weight (whole number)
 func FloridaVehicleWarrantyFee(vehicles int64) (int64, error) {
 	if vehicles < 0 || vehicles > 1_000_000_000 {
 		return 0, &RangeError{"FloridaVehicleWarrantyFee", "vehicles", vehicles, 0, 1_000_000_000}
@@ -3806,7 +3995,7 @@ func floridaVehicleWarrantyFee(vehicles int64) int64 {
 // Law: s. 212.0601(1), Fla. Stat. (2026)
 //
 // Arguments:
-//   - plates: Dealer licence plates bought in the year (whole number)
+//   - plates: Dealer licence plates purchased under section 320.08(12), excluding repeat uses (whole number)
 func FloridaDealerPlateTax(plates int64) (int64, error) {
 	if plates < 0 || plates > 1_000_000_000 {
 		return 0, &RangeError{"FloridaDealerPlateTax", "plates", plates, 0, 1_000_000_000}
@@ -3921,8 +4110,6 @@ func floridaCommunicationsAllowance(taxDue, method int64) int64 {
 }
 
 // FloridaStorageTankFee computes state registration fees for petroleum and chemical storage tanks.
-// Tanks of 110 gallons or less away from homes and farm tanks of 550 gallons or less owe no renewal
-// fee. Bulk product facilities have their own fee and are not covered.
 //
 // Law: s. 376.303(1)(b)2., Fla. Stat. (2026)
 //

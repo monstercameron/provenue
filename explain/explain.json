@@ -2817,7 +2817,7 @@
     "title": "Railroad tier 1 is Social Security and Medicare under another name, to within a cent",
     "says": "for every paycheck, the employee's tier 1 tax differs by at most one cent from the sum of the three separately rounded FICA amounts, and the railroad's from the sum of its two. Each is the nearest cent to the exact sum.",
     "why": "tier 1 is one tax with one rate, so it is rounded once; FICA is two or three taxes, each rounded. Payroll software that reuses its FICA code can therefore be a cent off per paycheck.",
-    "limits": "pay as defined by section 3231(e), which is not quite the same as FICA wages.",
+    "limits": "the comparison is for 2026 pay as defined by section 3231(e), which is not quite the same as FICA wages.",
     "file": "proofs/TaxKernel/Federal/Special.lean"
    },
    {
@@ -2877,7 +2877,7 @@
     "title": "Railroad tier 1 is Social Security and Medicare under another name, to within a cent",
     "says": "for every paycheck, the employee's tier 1 tax differs by at most one cent from the sum of the three separately rounded FICA amounts, and the railroad's from the sum of its two. Each is the nearest cent to the exact sum.",
     "why": "tier 1 is one tax with one rate, so it is rounded once; FICA is two or three taxes, each rounded. Payroll software that reuses its FICA code can therefore be a cent off per paycheck.",
-    "limits": "pay as defined by section 3231(e), which is not quite the same as FICA wages.",
+    "limits": "the comparison is for 2026 pay as defined by section 3231(e), which is not quite the same as FICA wages.",
     "file": "proofs/TaxKernel/Federal/Special.lean"
    },
    {
@@ -2953,7 +2953,7 @@
     "title": "Railroad tier 1 is Social Security and Medicare under another name, to within a cent",
     "says": "for every paycheck, the employee's tier 1 tax differs by at most one cent from the sum of the three separately rounded FICA amounts, and the railroad's from the sum of its two. Each is the nearest cent to the exact sum.",
     "why": "tier 1 is one tax with one rate, so it is rounded once; FICA is two or three taxes, each rounded. Payroll software that reuses its FICA code can therefore be a cent off per paycheck.",
-    "limits": "pay as defined by section 3231(e), which is not quite the same as FICA wages.",
+    "limits": "the comparison is for 2026 pay as defined by section 3231(e), which is not quite the same as FICA wages.",
     "file": "proofs/TaxKernel/Federal/Special.lean"
    },
    {
@@ -3006,7 +3006,7 @@
     "title": "Railroad tier 1 is Social Security and Medicare under another name, to within a cent",
     "says": "for every paycheck, the employee's tier 1 tax differs by at most one cent from the sum of the three separately rounded FICA amounts, and the railroad's from the sum of its two. Each is the nearest cent to the exact sum.",
     "why": "tier 1 is one tax with one rate, so it is rounded once; FICA is two or three taxes, each rounded. Payroll software that reuses its FICA code can therefore be a cent off per paycheck.",
-    "limits": "pay as defined by section 3231(e), which is not quite the same as FICA wages.",
+    "limits": "the comparison is for 2026 pay as defined by section 3231(e), which is not quite the same as FICA wages.",
     "file": "proofs/TaxKernel/Federal/Special.lean"
    },
    {
@@ -3075,8 +3075,16 @@
     "title": "Railroad tier 1 is Social Security and Medicare under another name, to within a cent",
     "says": "for every paycheck, the employee's tier 1 tax differs by at most one cent from the sum of the three separately rounded FICA amounts, and the railroad's from the sum of its two. Each is the nearest cent to the exact sum.",
     "why": "tier 1 is one tax with one rate, so it is rounded once; FICA is two or three taxes, each rounded. Payroll software that reuses its FICA code can therefore be a cent off per paycheck.",
-    "limits": "pay as defined by section 3231(e), which is not quite the same as FICA wages.",
+    "limits": "the comparison is for 2026 pay as defined by section 3231(e), which is not quite the same as FICA wages.",
     "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
+    "name": "freelancer_correct",
+    "title": "If the engine answers, every line is what the 2026 forms say",
+    "says": "take any accepted input whose amounts are r, c and p cents. Round them to whole dollars and work through `returnByForms`, which is written from the forms in plain arithmetic and uses none of the kernel's rules or rounding functions. Each of the 19 lines of the engine's answer is that number of dollars: profit, the lines of Schedule SE, both limits of the business income deduction, taxable income, tax, total, overpayment and balance due.",
+    "why": "this fixes the answer. A theorem about bounds or single lines would leave room for a line taken from the wrong place; here nothing is left open.",
+    "limits": "\"what the forms say\" is our transcription in `returnByForms`. It was compared with the calculator of an author who saw only the forms, and with every cell of the official Tax Table. The answer supposes that all scope questions were answered truthfully.",
+    "file": "proofs/TaxKernel/Business/Freelancer.lean"
    }
   ],
   "constants": [
@@ -4757,8 +4765,16 @@
    {
     "name": "apportionment_correct",
     "title": "The apportionment fraction uses the statutory weights, including the special cases",
-    "says": "for all eight combinations of missing factors, the rule gives the sum of the weighted factors, each rounded half up.",
-    "why": "the reweighting cases are rarely tested in practice because few taxpayers hit them; a proof covers them at no extra cost. The one-third weights are used exactly, not as 0.33.",
+    "says": "for all eight combinations of missing factors, the rule gives the sum of the weighted factors, each rounded half up. A factor that the Department has set aside is treated like one that does not exist, whatever its amounts.",
+    "why": "the reweighting cases are rarely tested in practice because few taxpayers hit them; a proof covers them at no extra cost. The one-third weights are used exactly, not as 0.33. An earlier version knew only denominators of zero and was false about the law: with $1 of property that the Department ignores it gave 0.500000 instead of 0.666667.",
+    "limits": "with no factor left the rule answers 100%. The law says so only for a business that is not taxed outside Florida; for another one it is silent.",
+    "file": "proofs/TaxKernel/Florida/Corporate.lean"
+   },
+   {
+    "name": "apportionment_set_aside",
+    "title": "A property factor that the Department ignores leaves two thirds for sales",
+    "says": "with $1 million of sales, all in Florida, and $1 of property and $100,000 of payroll, all elsewhere, the fraction is 0.666667 if the Department has found the property insignificant, and 0.500000 if it has not.",
+    "why": "a worked case from the standing check of theorems against the law. It was wrong in the earlier version.",
     "limits": "",
     "file": "proofs/TaxKernel/Florida/Corporate.lean"
    },
@@ -4807,16 +4823,24 @@
   "theorems": [
    {
     "name": "corporateTax_correct",
-    "title": "Florida corporate tax: 5.5% of apportioned income above $50,000, rounded once",
-    "says": "the tax is the nearest cent to 5.5% of (income x fraction - $50,000), computed on exact fractions of a cent; zero when that is negative.",
-    "why": "the order matters. The exemption comes off after apportionment, so a multistate taxpayer keeps the full $50,000. An earlier version rounded the apportioned income first; comparison with the control group showed one-cent differences in about 1 of 700 random cases, so the rule now follows the round-once policy.",
-    "limits": "a full taxable year. The exemption is prorated for a short year, and losses carried forward, credits and nonbusiness income are not covered.",
+    "title": "Florida corporate tax: 5.5% of Florida income above the exemption this corporation may use",
+    "says": "if other members of a controlled group have the part o of the $50,000 exemption, there is one allowed exemption E, the nearest cent to ($50,000 - o) x days / 365 (a full year counts as 365 days), and the tax is the nearest cent to 5.5% of (income x fraction + nonbusiness income - E), computed on exact fractions of a cent; zero when that is negative. A loss on either side reduces the other.",
+    "why": "the order matters. The exemption comes off after apportionment, so a multistate taxpayer keeps the full $50,000. An earlier version rounded the apportioned income first; comparison with the control group showed one-cent differences in about 1 of 700 random cases, so the rule now follows the round-once policy. An earlier version always took off $50,000 and was false about the law for a group and for a short year.",
+    "limits": "the law does not say how to round a short year's exemption; the rule rounds it to the cent. Losses carried forward and credits are not covered.",
+    "file": "proofs/TaxKernel/Florida/Corporate.lean"
+   },
+   {
+    "name": "corporateTax_cases",
+    "title": "A group shares one exemption, a short year has part of it, and nonbusiness income is added",
+    "says": "two members of a controlled group with $50,000 of income each and half of the exemption owe $1,375.00 each, not zero. A tax year of 73 days has an exemption of $10,000, so $50,000 of income owes $2,200.00. A loss of $100,000 of which half belongs to Florida, with $120,000 of nonbusiness income allocated to Florida, leaves $20,000 after the exemption and owes $1,100.00.",
+    "why": "one worked case for each input that the earlier version did not have. The first comes from the standing check of theorems against the law.",
+    "limits": "",
     "file": "proofs/TaxKernel/Florida/Corporate.lean"
    },
    {
     "name": "corporateTax_exemption",
-    "title": "A Florida-only corporation earning $50,000 or less owes nothing; above that, the tax starts from zero",
-    "says": "with fraction 100%, tax is zero up to $50,000 (and for losses), and 5.5% of the excess beyond, to the nearest cent. There is no jump at $50,000.",
+    "title": "A Florida-only corporation with the whole exemption and $50,000 or less owes nothing; above that, the tax starts from zero",
+    "says": "with fraction 100%, the whole exemption, a full year and no nonbusiness income, tax is zero up to $50,000 (and for losses), and 5.5% of the excess beyond, to the nearest cent. There is no jump at $50,000.",
     "why": "an exemption (first $50,000 free) is often confused with a threshold (everything taxed once you pass it). This settles which one was coded.",
     "limits": "",
     "file": "proofs/TaxKernel/Florida/Corporate.lean"
@@ -4839,6 +4863,13 @@
    }
   ],
   "constants": [
+   {
+    "name": "flCorporateFullYearDays",
+    "shown": "365",
+    "cite": "s. 220.14(2), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch220.txt",
+    "quote": "the exemption allowed by this section shall be prorated on the basis of the number of days in such year to 365."
+   },
    {
     "name": "flCorporateExemption",
     "shown": "$50,000",
@@ -4949,9 +4980,9 @@
    {
     "name": "document_rates",
     "title": "Each document tax uses the rate of its own law",
-    "says": "worked amounts, written from the words of the law and not from the constants: a $100,000.00 deed owes $700.00, and one cent more of price owes $700.70; a $100,000.00 mortgage owes $350.00 stamp tax and $200.00 intangible tax.",
+    "says": "worked amounts, written from the words of the law and not from the constants: a $100,000.00 deed owes $700.00, and one cent more of price owes $700.70; a new $100,000.00 mortgage owes $350.00 stamp tax, and $200.00 intangible tax if it is secured only by Florida real property worth at least as much. If that property is worth $80,000, the intangible tax is $160.00.",
     "why": "deed and mortgage share a proof that holds for any rate per $100. It would accept a deed taxed at the mortgage rate, half of what is owed. The need was found by planting that fault (bench/mutation).",
-    "limits": "",
+    "limits": "the whole price is taxable consideration, and the debt was not taxed before.",
     "file": "proofs/TaxKernel/Florida/Documents.lean"
    },
    {
@@ -5000,6 +5031,14 @@
  "FloridaMortgageStampTax": {
   "theorems": [
    {
+    "name": "mortgage_correct",
+    "title": "A recorded mortgage: 35 cents per started $100 of debt that was not taxed before, without a maximum",
+    "says": "the tax is 35 cents times the number of started hundreds of the untaxed part, and zero if everything was taxed before. A mortgage of $100,000 that renews $60,000 of taxed debt owes $140.00, not $350.00.",
+    "why": "a business that renews or increases a loan would otherwise pay twice on the old part.",
+    "limits": "whether the earlier tax counts for this mortgage is decided before calling the rule.",
+    "file": "proofs/TaxKernel/Florida/Documents.lean"
+   },
+   {
     "name": "note_le_mortgage",
     "title": "A note never costs more than a mortgage for the same amount",
     "says": "capped tax is at most uncapped tax, and equal up to $700,000.",
@@ -5010,34 +5049,18 @@
    {
     "name": "document_rates",
     "title": "Each document tax uses the rate of its own law",
-    "says": "worked amounts, written from the words of the law and not from the constants: a $100,000.00 deed owes $700.00, and one cent more of price owes $700.70; a $100,000.00 mortgage owes $350.00 stamp tax and $200.00 intangible tax.",
+    "says": "worked amounts, written from the words of the law and not from the constants: a $100,000.00 deed owes $700.00, and one cent more of price owes $700.70; a new $100,000.00 mortgage owes $350.00 stamp tax, and $200.00 intangible tax if it is secured only by Florida real property worth at least as much. If that property is worth $80,000, the intangible tax is $160.00.",
     "why": "deed and mortgage share a proof that holds for any rate per $100. It would accept a deed taxed at the mortgage rate, half of what is owed. The need was found by planting that fault (bench/mutation).",
-    "limits": "",
+    "limits": "the whole price is taxable consideration, and the debt was not taxed before.",
     "file": "proofs/TaxKernel/Florida/Documents.lean"
    },
    {
     "name": "closing_total",
     "title": "Buying property: which taxes, and what they add up to",
-    "says": "for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt; and the amount withheld is ForeignSellerWithholding if the seller is a foreign person, otherwise zero.",
+    "says": "for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt, taken as new debt that is fully secured by the property; and the amount withheld is ForeignSellerWithholding if the seller is a foreign person, otherwise zero.",
     "why": "MiamiDadeDeedTax was proved on the county's official examples with and without the surtax. The plan must agree with it.",
     "limits": "",
     "file": "proofs/TaxKernel/Business/Cases.lean"
-   },
-   {
-    "name": "PerHundred.correct",
-    "title": "\"On each $100 or fraction thereof\": a started hundred counts in full",
-    "says": "the tax is the rate times the number of hundreds, where that number is the amount divided by $100 rounded up.",
-    "why": "multiplying by a percentage instead (0.7% rather than 70 cents per started $100) is the standard mistake with stamp taxes; it undercharges by up to one unit rate.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
-   },
-   {
-    "name": "PerHundred.bounds",
-    "title": "The rounding-up in \"$100 or fraction thereof\" costs less than one unit rate",
-    "says": "the tax is at least rate × amount / $100 and exceeds it by less than one unit rate.",
-    "why": "bounds the difference between the stamp-tax wording and a plain percentage.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
    }
   ],
   "constants": [
@@ -5071,29 +5094,37 @@
   ],
   "constants": [
    {
-    "name": "flNoteCap",
-    "shown": "$2,450",
-    "cite": "s. 201.08(1)(a), Fla. Stat. (2026)",
-    "source": "florida/statutes/txt/ch201.txt",
-    "quote": "The tax on any document described in this paragraph [note 1]may not exceed $2,450."
-   },
-   {
     "name": "flNoteRate",
     "shown": "35 cents",
     "cite": "s. 201.08(1)(a), Fla. Stat. (2026)",
     "source": "florida/statutes/txt/ch201.txt",
     "quote": "the tax shall be 35 cents on each $100 or fraction thereof of the indebtedness or obligation evidenced thereby"
+   },
+   {
+    "name": "flNoteCap",
+    "shown": "$2,450",
+    "cite": "s. 201.08(1)(a), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch201.txt",
+    "quote": "The tax on any document described in this paragraph [note 1]may not exceed $2,450."
    }
   ]
  },
  "FloridaIntangibleTax": {
   "theorems": [
    {
+    "name": "intangible_correct",
+    "title": "The intangible tax follows the Florida share of the security and stops at the value of the Florida property",
+    "says": "let s be the value of the Florida real property divided by the value of all security, to six decimals, and p the nearest cent to the new debt times s. Without other security s is exactly 1. The tax is the nearest cent to 0.2% of the smaller of p and the value of the Florida property.",
+    "why": "the earlier version taxed the whole loan. The first three worked cases are the state's own: $151,250 of debt bears $300.00 if the property is worth $150,000, and $151.25 if half of the security is in Florida; $1,000,000 bears $500.00 if $250,000 of $1,000,000 of security is Florida real property. $100,000 on property worth $80,000 bears $160.00, and $100,000 that refinances $60,000 bears $80.00.",
+    "limits": "if all security is Florida real property and personal property, the owner may choose another split. How the value limit works together with an old balance is not said; the rule applies it to the new part.",
+    "file": "proofs/TaxKernel/Florida/Documents.lean"
+   },
+   {
     "name": "document_rates",
     "title": "Each document tax uses the rate of its own law",
-    "says": "worked amounts, written from the words of the law and not from the constants: a $100,000.00 deed owes $700.00, and one cent more of price owes $700.70; a $100,000.00 mortgage owes $350.00 stamp tax and $200.00 intangible tax.",
+    "says": "worked amounts, written from the words of the law and not from the constants: a $100,000.00 deed owes $700.00, and one cent more of price owes $700.70; a new $100,000.00 mortgage owes $350.00 stamp tax, and $200.00 intangible tax if it is secured only by Florida real property worth at least as much. If that property is worth $80,000, the intangible tax is $160.00.",
     "why": "deed and mortgage share a proof that holds for any rate per $100. It would accept a deed taxed at the mortgage rate, half of what is owed. The need was found by planting that fault (bench/mutation).",
-    "limits": "",
+    "limits": "the whole price is taxable consideration, and the debt was not taxed before.",
     "file": "proofs/TaxKernel/Florida/Documents.lean"
    },
    {
@@ -5107,34 +5138,10 @@
    {
     "name": "closing_total",
     "title": "Buying property: which taxes, and what they add up to",
-    "says": "for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt; and the amount withheld is ForeignSellerWithholding if the seller is a foreign person, otherwise zero.",
+    "says": "for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt, taken as new debt that is fully secured by the property; and the amount withheld is ForeignSellerWithholding if the seller is a foreign person, otherwise zero.",
     "why": "MiamiDadeDeedTax was proved on the county's official examples with and without the surtax. The plan must agree with it.",
     "limits": "",
     "file": "proofs/TaxKernel/Business/Cases.lean"
-   },
-   {
-    "name": "Flat.correct",
-    "title": "Every flat-rate tax is its rate times the amount, to the nearest cent",
-    "says": "for every amount, the result is the unique whole number of cents nearest to amount times rate, halves up.",
-    "why": "one proof covers every present and future member, so the only thing left to check for a new flat tax is its citation.",
-    "limits": "says nothing about what belongs in the amount.",
-    "file": "proofs/TaxKernel/Families.lean"
-   },
-   {
-    "name": "Flat.nonneg_mono",
-    "title": "Flat-rate taxes are never negative and grow with the amount",
-    "says": "a non-negative amount gives a non-negative tax, and a larger amount never gives a smaller tax.",
-    "why": "these are the two properties published studies of tax software test for (\"metamorphic\" properties); here they are proved for all inputs.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
-   },
-   {
-    "name": "Flat.split",
-    "title": "Splitting an invoice moves a flat-rate tax by at most one cent",
-    "says": "tax on a + b differs from tax on a plus tax on b by no more than one cent.",
-    "why": "shows that splitting transactions is not a way to avoid (or be overcharged) tax, and quantifies the choice that Florida law leaves open.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
    }
   ],
   "constants": [
@@ -5176,7 +5183,7 @@
    {
     "name": "closing_total",
     "title": "Buying property: which taxes, and what they add up to",
-    "says": "for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt; and the amount withheld is ForeignSellerWithholding if the seller is a foreign person, otherwise zero.",
+    "says": "for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt, taken as new debt that is fully secured by the property; and the amount withheld is ForeignSellerWithholding if the seller is a foreign person, otherwise zero.",
     "why": "MiamiDadeDeedTax was proved on the county's official examples with and without the surtax. The plan must agree with it.",
     "limits": "",
     "file": "proofs/TaxKernel/Business/Cases.lean"
@@ -7152,6 +7159,13 @@
     "quote": "The amount of the tax imposed by subsection (a) shall be 21 percent of taxable income."
    },
    {
+    "name": "flCorporateFullYearDays",
+    "shown": "365",
+    "cite": "s. 220.14(2), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch220.txt",
+    "quote": "the exemption allowed by this section shall be prorated on the basis of the number of days in such year to 365."
+   },
+   {
     "name": "flCorporateExemption",
     "shown": "$50,000",
     "cite": "s. 220.14(1), Fla. Stat. (2026)",
@@ -7187,6 +7201,13 @@
    }
   ],
   "constants": [
+   {
+    "name": "flCorporateFullYearDays",
+    "shown": "365",
+    "cite": "s. 220.14(2), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch220.txt",
+    "quote": "the exemption allowed by this section shall be prorated on the basis of the number of days in such year to 365."
+   },
    {
     "name": "flCorporateExemption",
     "shown": "$50,000",
@@ -7328,9 +7349,9 @@
    {
     "name": "tpp_exemption",
     "title": "Equipment worth $25,000 or less bears no tax, and the exemption counts once per site",
-    "says": "the tax is zero up to $25,000.00 and otherwise is the levy on the excess only. Two sites filed separately never have a larger taxable value than one return for both, and at most $25,000 less.",
+    "says": "with a return on time or waived, the tax is zero up to $25,000.00 and otherwise is the levy on the excess only. Without it, the tax is the levy on the whole value: at 10 mills, equipment worth $50,000 owes $500.00 instead of $250.00. Two sites filed separately never have a larger taxable value than one return for both, and at most $25,000 less.",
     "why": "a business with several shops loses up to $25,000 of exemption per shop if it files one return for all of them. The theorem prices the mistake.",
-    "limits": "vending machines, leased equipment and similar items spread over many places share one exemption. An exemption not claimed on the return is waived for the year; the rule assumes it was claimed.",
+    "limits": "vending machines, leased equipment and similar items spread over many places share one exemption. The rule assumes that the return claimed it.",
     "file": "proofs/TaxKernel/Florida/Filing.lean"
    },
    {
@@ -9293,7 +9314,7 @@
    {
     "name": "closing_total",
     "title": "Buying property: which taxes, and what they add up to",
-    "says": "for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt; and the amount withheld is ForeignSellerWithholding if the seller is a foreign person, otherwise zero.",
+    "says": "for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt, taken as new debt that is fully secured by the property; and the amount withheld is ForeignSellerWithholding if the seller is a foreign person, otherwise zero.",
     "why": "MiamiDadeDeedTax was proved on the county's official examples with and without the surtax. The plan must agree with it.",
     "limits": "",
     "file": "proofs/TaxKernel/Business/Cases.lean"
@@ -9416,6 +9437,895 @@
     "cite": "IRC 1446(f)(1)",
     "source": "federal/usc/sections/s1446.txt",
     "quote": "a tax equal to 10 percent of the amount realized on the disposition."
+   }
+  ]
+ },
+ "WholeDollars": {
+  "theorems": [
+   {
+    "name": "lineWhole_correct",
+    "title": "A line in whole dollars is the nearest whole dollar, and 50 cents go up",
+    "says": "the result is a multiple of a dollar, at most half a dollar away, with halves going up; the two examples of the instructions come out; and an amount already in whole dollars does not change.",
+    "why": "every line of the return passes through this rounding, and a rule that dropped cents would lose up to a dollar on every line.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Federal/Return.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "wholeDollar",
+    "shown": "$1",
+    "cite": "IRC 6102(a)(2)",
+    "source": "federal/usc/sections/s6102.txt",
+    "quote": "in which case the amount (determined without regard to the fractional part of a dollar) shall be increased by $1."
+   }
+  ]
+ },
+ "ScheduleSeNetEarnings": {
+  "theorems": [
+   {
+    "name": "lineSe_correct",
+    "title": "Schedule SE in whole dollars: each line is the nearest dollar to what the law says of the line before",
+    "says": "net earnings are the nearest dollar to 92.35% of the profit, and zero exactly when 92.35% is less than $400 before rounding; the Social Security part is 12.4% of the smaller of net earnings and $184,500 less wages; the Medicare part is 2.9% of net earnings; the deduction is half of the tax. Each to the nearest dollar, halves up.",
+    "why": "this is how a return is filed. It fixes all four results for every input.",
+    "limits": "the farm and nonfarm optional methods and church employee income are not here. At a profit of $433 the printed form, rounded line by line, would call $400 of net earnings taxable; the statute does not.",
+    "file": "proofs/TaxKernel/Federal/Return.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "selfEmploymentSsRate",
+    "shown": "12.4 percent",
+    "cite": "IRC 1401(a)",
+    "source": "federal/usc/sections/s1401.txt",
+    "quote": "a tax equal to 12.4 percent of the amount of the self-employment income"
+   },
+   {
+    "name": "selfEmploymentMedicareRate",
+    "shown": "2.9 percent",
+    "cite": "IRC 1401(b)(1)",
+    "source": "federal/usc/sections/s1401.txt",
+    "quote": "a tax equal to 2.9 percent of the amount of the self-employment income"
+   },
+   {
+    "name": "selfEmploymentFloor",
+    "shown": "$400",
+    "cite": "IRC 1402(b)(2)",
+    "source": "federal/usc/sections/s1402.txt",
+    "quote": "the net earnings from self-employment, if such net earnings for the taxable year are less than $400."
+   },
+   {
+    "name": "wholeDollar",
+    "shown": "$1",
+    "cite": "IRC 6102(a)(2)",
+    "source": "federal/usc/sections/s6102.txt",
+    "quote": "in which case the amount (determined without regard to the fractional part of a dollar) shall be increased by $1."
+   }
+  ]
+ },
+ "ScheduleSeSocialSecurity": {
+  "theorems": [
+   {
+    "name": "lineSe_correct",
+    "title": "Schedule SE in whole dollars: each line is the nearest dollar to what the law says of the line before",
+    "says": "net earnings are the nearest dollar to 92.35% of the profit, and zero exactly when 92.35% is less than $400 before rounding; the Social Security part is 12.4% of the smaller of net earnings and $184,500 less wages; the Medicare part is 2.9% of net earnings; the deduction is half of the tax. Each to the nearest dollar, halves up.",
+    "why": "this is how a return is filed. It fixes all four results for every input.",
+    "limits": "the farm and nonfarm optional methods and church employee income are not here. At a profit of $433 the printed form, rounded line by line, would call $400 of net earnings taxable; the statute does not.",
+    "file": "proofs/TaxKernel/Federal/Return.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "ssWageBase",
+    "shown": "$184,500",
+    "cite": "Social Security Act 230; 90 FR (Nov. 2025), SSA notice for 2026",
+    "source": "federal/pubs/fr-2025-19763-ssa-2026.raw.txt",
+    "quote": "The OASDI contribution and benefit base is $184,500 for remuneration paid in 2026 and self-employment income earned in tax years beginning in 2026."
+   },
+   {
+    "name": "selfEmploymentSsRate",
+    "shown": "12.4 percent",
+    "cite": "IRC 1401(a)",
+    "source": "federal/usc/sections/s1401.txt",
+    "quote": "a tax equal to 12.4 percent of the amount of the self-employment income"
+   },
+   {
+    "name": "wholeDollar",
+    "shown": "$1",
+    "cite": "IRC 6102(a)(2)",
+    "source": "federal/usc/sections/s6102.txt",
+    "quote": "in which case the amount (determined without regard to the fractional part of a dollar) shall be increased by $1."
+   }
+  ]
+ },
+ "ScheduleSeMedicare": {
+  "theorems": [
+   {
+    "name": "lineSe_correct",
+    "title": "Schedule SE in whole dollars: each line is the nearest dollar to what the law says of the line before",
+    "says": "net earnings are the nearest dollar to 92.35% of the profit, and zero exactly when 92.35% is less than $400 before rounding; the Social Security part is 12.4% of the smaller of net earnings and $184,500 less wages; the Medicare part is 2.9% of net earnings; the deduction is half of the tax. Each to the nearest dollar, halves up.",
+    "why": "this is how a return is filed. It fixes all four results for every input.",
+    "limits": "the farm and nonfarm optional methods and church employee income are not here. At a profit of $433 the printed form, rounded line by line, would call $400 of net earnings taxable; the statute does not.",
+    "file": "proofs/TaxKernel/Federal/Return.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "selfEmploymentMedicareRate",
+    "shown": "2.9 percent",
+    "cite": "IRC 1401(b)(1)",
+    "source": "federal/usc/sections/s1401.txt",
+    "quote": "a tax equal to 2.9 percent of the amount of the self-employment income"
+   },
+   {
+    "name": "wholeDollar",
+    "shown": "$1",
+    "cite": "IRC 6102(a)(2)",
+    "source": "federal/usc/sections/s6102.txt",
+    "quote": "in which case the amount (determined without regard to the fractional part of a dollar) shall be increased by $1."
+   }
+  ]
+ },
+ "ScheduleSeDeduction": {
+  "theorems": [
+   {
+    "name": "lineSe_correct",
+    "title": "Schedule SE in whole dollars: each line is the nearest dollar to what the law says of the line before",
+    "says": "net earnings are the nearest dollar to 92.35% of the profit, and zero exactly when 92.35% is less than $400 before rounding; the Social Security part is 12.4% of the smaller of net earnings and $184,500 less wages; the Medicare part is 2.9% of net earnings; the deduction is half of the tax. Each to the nearest dollar, halves up.",
+    "why": "this is how a return is filed. It fixes all four results for every input.",
+    "limits": "the farm and nonfarm optional methods and church employee income are not here. At a profit of $433 the printed form, rounded line by line, would call $400 of net earnings taxable; the statute does not.",
+    "file": "proofs/TaxKernel/Federal/Return.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "wholeDollar",
+    "shown": "$1",
+    "cite": "IRC 6102(a)(2)",
+    "source": "federal/usc/sections/s6102.txt",
+    "quote": "in which case the amount (determined without regard to the fractional part of a dollar) shall be increased by $1."
+   }
+  ]
+ },
+ "Form8959SelfEmployment": {
+  "theorems": [
+   {
+    "name": "lineAddMed_correct",
+    "title": "Additional Medicare Tax of a single business owner: 0.9% of net earnings above $200,000, to the nearest dollar",
+    "says": "exactly that, for every amount; so nothing is due up to $200,000.",
+    "why": "an owner whose taxable income is still low enough for the simple business deduction can be above this limit, so the return needs the line.",
+    "limits": "not married and no wages. Wages use up part of the $200,000.",
+    "file": "proofs/TaxKernel/Federal/Return.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "additionalMedicareFromOther",
+    "shown": "$200,000",
+    "cite": "IRC 3101(b)(2)(C), 1401(b)(2)(A)(iii)",
+    "source": "federal/usc/sections/s3101.txt",
+    "quote": "(C) in any other case, $200,000."
+   },
+   {
+    "name": "additionalMedicareRate",
+    "shown": "0.9 percent",
+    "cite": "IRC 3101(b)(2)",
+    "source": "federal/usc/sections/s3101.txt",
+    "quote": "a tax equal to 0.9 percent of wages which are received with respect to employment"
+   },
+   {
+    "name": "wholeDollar",
+    "shown": "$1",
+    "cite": "IRC 6102(a)(2)",
+    "source": "federal/usc/sections/s6102.txt",
+    "quote": "in which case the amount (determined without regard to the fractional part of a dollar) shall be increased by $1."
+   }
+  ]
+ },
+ "Form8995TwentyPercent": {
+  "theorems": [
+   {
+    "name": "line8995_correct",
+    "title": "The lines of Form 8995: 20% to the nearest dollar, $400 at least from $1,000 of business income, and only up to the income limit",
+    "says": "lines 5 and 14 are the nearest dollar to a fifth; line 16 is $400 exactly when business income is at least $1,000 and zero otherwise; the form may be used exactly when taxable income does not exceed the limit of the filing status.",
+    "why": "one dollar over the limit starts another computation, with wages and property. The answer must change there and nowhere else.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Federal/Return.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "qbiRate",
+    "shown": "20 percent",
+    "cite": "IRC 199A(a), (b)(2)(A)",
+    "source": "federal/usc/sections/s199A.txt",
+    "quote": "20 percent of the taxpayer’s qualified business income with respect to the qualified trade or business"
+   },
+   {
+    "name": "wholeDollar",
+    "shown": "$1",
+    "cite": "IRC 6102(a)(2)",
+    "source": "federal/usc/sections/s6102.txt",
+    "quote": "in which case the amount (determined without regard to the fractional part of a dollar) shall be increased by $1."
+   }
+  ]
+ },
+ "Form8995Minimum": {
+  "theorems": [
+   {
+    "name": "line8995_correct",
+    "title": "The lines of Form 8995: 20% to the nearest dollar, $400 at least from $1,000 of business income, and only up to the income limit",
+    "says": "lines 5 and 14 are the nearest dollar to a fifth; line 16 is $400 exactly when business income is at least $1,000 and zero otherwise; the form may be used exactly when taxable income does not exceed the limit of the filing status.",
+    "why": "one dollar over the limit starts another computation, with wages and property. The answer must change there and nowhere else.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Federal/Return.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "qbiMinimumFrom",
+    "shown": "$1,000",
+    "cite": "IRC 199A(i)(2)(A)",
+    "source": "federal/usc/sections/s199A.txt",
+    "quote": "all active qualified trades or businesses of the taxpayer for such taxable year is at least $1,000"
+   },
+   {
+    "name": "qbiMinimumDeduction",
+    "shown": "$400",
+    "cite": "IRC 199A(i)(1)(B)",
+    "source": "federal/usc/sections/s199A.txt",
+    "quote": "(A) the amount of such deduction determined without regard to this subsection, or (B) $400."
+   }
+  ]
+ },
+ "Form8995Allowed": {
+  "theorems": [
+   {
+    "name": "line8995_correct",
+    "title": "The lines of Form 8995: 20% to the nearest dollar, $400 at least from $1,000 of business income, and only up to the income limit",
+    "says": "lines 5 and 14 are the nearest dollar to a fifth; line 16 is $400 exactly when business income is at least $1,000 and zero otherwise; the form may be used exactly when taxable income does not exceed the limit of the filing status.",
+    "why": "one dollar over the limit starts another computation, with wages and property. The answer must change there and nowhere else.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Federal/Return.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "qbiThresholdMfj",
+    "shown": "$403,500",
+    "cite": "Rev. Proc. 2025-32, sec. 4.26; IRC 199A(e)(2)",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Married Individuals Filing Joint Returns $403,500"
+   },
+   {
+    "name": "qbiThresholdOther",
+    "shown": "$201,750",
+    "cite": "Rev. Proc. 2025-32, sec. 4.26; IRC 199A(e)(2)",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "All Other Returns $201,750"
+   },
+   {
+    "name": "qbiThresholdMfs",
+    "shown": "$201,775",
+    "cite": "Rev. Proc. 2025-32, sec. 4.26; IRC 199A(e)(2)",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Married Individuals Filing Separate $201,775"
+   }
+  ]
+ },
+ "EarnedIncomeCreditPossible": {
+  "theorems": [
+   {
+    "name": "lineEic_correct",
+    "title": "An earned income credit is ruled out exactly from $19,540 of income on",
+    "says": "the answer is 1 below $19,540 and 0 from there on.",
+    "why": "a calculator that does not compute this credit must notice when it could be due. Below the limit it refuses.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Federal/Return.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "earnedIncomeCreditNoChildLimit",
+    "shown": "$19,540",
+    "cite": "Rev. Proc. 2025-32, sec. 4.06; IRC 32(b)",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Completed Phaseout $51,593 $58,629 $62,974 $19,540"
+   }
+  ]
+ },
+ "Form1040Tax": {
+  "theorems": [
+   {
+    "name": "lineTax_correct",
+    "title": "Income tax on Form 1040, line 16: below $100,000 the tax on the middle of the table row, from there on the exact tax, to the nearest dollar",
+    "says": "a taxable income below $100,000 lies in its row, and the tax is the rate schedule applied to the middle of that row, to the nearest dollar with halves up; from $100,000 on it is the schedule applied to the income itself. The example printed in the table comes out: $2,543 for a couple with $25,300, and $2,791 for a single person.",
+    "why": "a filer without itemized deductions must use the table, so an exact computation gives a wrong line 16, by up to $6 at 24%.",
+    "limits": "that the official table is computed this way is confirmed by comparing all of its cells (bench/return), not by the statute, which leaves the form of the table to the Secretary.",
+    "file": "proofs/TaxKernel/Federal/Return.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "wholeDollar",
+    "shown": "$1",
+    "cite": "IRC 6102(a)(2)",
+    "source": "federal/usc/sections/s6102.txt",
+    "quote": "in which case the amount (determined without regard to the fractional part of a dollar) shall be increased by $1."
+   },
+   {
+    "name": "taxTableBelow",
+    "shown": "$100,000",
+    "cite": "Instructions for Form 1040 (2026), line 16; IRC 3(a)(2)",
+    "source": "federal/pubs/i1040gi-2026-draft.txt",
+    "quote": "If the amount on line 5 is less than $100,000, use the Tax Table"
+   },
+   {
+    "name": "taxTableWideRowsFrom",
+    "shown": "3,000",
+    "cite": "Tax Table (Pub. 1040, 2026); IRC 3(a)",
+    "source": "federal/pubs/i1040tt-2026.raw.txt",
+    "quote": "3,000 3,050 303 303 303 303"
+   },
+   {
+    "name": "taxTableRow50",
+    "shown": "50",
+    "cite": "Tax Table (Pub. 1040, 2026); IRC 3(a)",
+    "source": "federal/pubs/i1040tt-2026.raw.txt",
+    "quote": "25 50 4 4 4 4"
+   },
+   {
+    "name": "taxTableRow25",
+    "shown": "25",
+    "cite": "Tax Table (Pub. 1040, 2026); IRC 3(a)",
+    "source": "federal/pubs/i1040tt-2026.raw.txt",
+    "quote": "25 50 4 4 4 4"
+   },
+   {
+    "name": "taxTableRow15",
+    "shown": "15",
+    "cite": "Tax Table (Pub. 1040, 2026); IRC 3(a)",
+    "source": "federal/pubs/i1040tt-2026.raw.txt",
+    "quote": "15 25 2 2 2 2"
+   },
+   {
+    "name": "taxTableRow5",
+    "shown": "5",
+    "cite": "Tax Table (Pub. 1040, 2026); IRC 3(a)",
+    "source": "federal/pubs/i1040tt-2026.raw.txt",
+    "quote": "0 5 5 15 0 1 0 1 0 1 0 1"
+   },
+   {
+    "name": "inMfjFrom7",
+    "shown": "$768,700",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 1 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $768,700 $206,583.50 plus 37% of"
+   },
+   {
+    "name": "inMfjBase7",
+    "shown": "$206,583.50",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 1 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $768,700 $206,583.50 plus 37% of"
+   },
+   {
+    "name": "inMfjRate7",
+    "shown": "37%",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 1 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $768,700 $206,583.50 plus 37% of"
+   },
+   {
+    "name": "inMfjFrom6",
+    "shown": "$512,450",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 1 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $512,450 but not over $116,896 plus 35% of"
+   },
+   {
+    "name": "inMfjBase6",
+    "shown": "$116,896",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 1 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $512,450 but not over $116,896 plus 35% of"
+   },
+   {
+    "name": "inMfjRate6",
+    "shown": "35%",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 1 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $512,450 but not over $116,896 plus 35% of"
+   },
+   {
+    "name": "inMfjFrom5",
+    "shown": "$403,550",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 1 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $403,550 but not over $82,048 plus 32% of"
+   },
+   {
+    "name": "inMfjBase5",
+    "shown": "$82,048",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 1 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $403,550 but not over $82,048 plus 32% of"
+   },
+   {
+    "name": "inMfjRate5",
+    "shown": "32%",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 1 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $403,550 but not over $82,048 plus 32% of"
+   },
+   {
+    "name": "inMfjFrom4",
+    "shown": "$211,400",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 1 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $211,400 but not over $35,932 plus 24% of"
+   },
+   {
+    "name": "inMfjBase4",
+    "shown": "$35,932",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 1 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $211,400 but not over $35,932 plus 24% of"
+   },
+   {
+    "name": "inMfjRate4",
+    "shown": "24%",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 1 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $211,400 but not over $35,932 plus 24% of"
+   },
+   {
+    "name": "inMfjFrom3",
+    "shown": "$100,800",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 1 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $100,800 but not over $11,600 plus 22% of"
+   },
+   {
+    "name": "inMfjBase3",
+    "shown": "$11,600",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 1 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $100,800 but not over $11,600 plus 22% of"
+   },
+   {
+    "name": "inMfjRate3",
+    "shown": "22%",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 1 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $100,800 but not over $11,600 plus 22% of"
+   },
+   {
+    "name": "inMfjFrom2",
+    "shown": "$24,800",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 1 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $24,800 but not over $2,480 plus 12% of"
+   },
+   {
+    "name": "inMfjBase2",
+    "shown": "$2,480",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 1 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $24,800 but not over $2,480 plus 12% of"
+   },
+   {
+    "name": "inMfjRate2",
+    "shown": "12%",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 1 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $24,800 but not over $2,480 plus 12% of"
+   },
+   {
+    "name": "inMfjRate1",
+    "shown": "10%",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 1 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Not over $24,800 10% of the taxable income"
+   },
+   {
+    "name": "inHohFrom7",
+    "shown": "$640,600",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 2 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $640,600 $191,171 plus 37% of"
+   },
+   {
+    "name": "inHohBase7",
+    "shown": "$191,171",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 2 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $640,600 $191,171 plus 37% of"
+   },
+   {
+    "name": "inHohRate7",
+    "shown": "37%",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 2 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $640,600 $191,171 plus 37% of"
+   },
+   {
+    "name": "inHohFrom6",
+    "shown": "$256,200",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 2 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $256,200 but $56,631 plus 35% of"
+   },
+   {
+    "name": "inHohBase6",
+    "shown": "$56,631",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 2 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $256,200 but $56,631 plus 35% of"
+   },
+   {
+    "name": "inHohRate6",
+    "shown": "35%",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 2 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $256,200 but $56,631 plus 35% of"
+   },
+   {
+    "name": "inHohFrom5",
+    "shown": "$201,750",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 2 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $201,750 but $39,207 plus 32% of"
+   },
+   {
+    "name": "inHohBase5",
+    "shown": "$39,207",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 2 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $201,750 but $39,207 plus 32% of"
+   },
+   {
+    "name": "inHohRate5",
+    "shown": "32%",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 2 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $201,750 but $39,207 plus 32% of"
+   },
+   {
+    "name": "inHohFrom4",
+    "shown": "$105,700",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 2 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $105,700 but $16,155 plus 24% of"
+   },
+   {
+    "name": "inHohBase4",
+    "shown": "$16,155",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 2 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $105,700 but $16,155 plus 24% of"
+   },
+   {
+    "name": "inHohRate4",
+    "shown": "24%",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 2 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $105,700 but $16,155 plus 24% of"
+   },
+   {
+    "name": "inHohFrom3",
+    "shown": "$67,450",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 2 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $67,450 but $7,740 plus 22% of"
+   },
+   {
+    "name": "inHohBase3",
+    "shown": "$7,740",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 2 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $67,450 but $7,740 plus 22% of"
+   },
+   {
+    "name": "inHohRate3",
+    "shown": "22%",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 2 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $67,450 but $7,740 plus 22% of"
+   },
+   {
+    "name": "inHohFrom2",
+    "shown": "$17,700",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 2 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $17,700 but $1,770 plus 12% of"
+   },
+   {
+    "name": "inHohBase2",
+    "shown": "$1,770",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 2 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $17,700 but $1,770 plus 12% of"
+   },
+   {
+    "name": "inHohRate2",
+    "shown": "12%",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 2 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $17,700 but $1,770 plus 12% of"
+   },
+   {
+    "name": "inHohRate1",
+    "shown": "10%",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 2 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Not over $17,700 10% of the taxable income"
+   },
+   {
+    "name": "inMfsFrom7",
+    "shown": "$384,350",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 4 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $384,350 $103,291.75 plus 37% of"
+   },
+   {
+    "name": "inMfsBase7",
+    "shown": "$103,291.75",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 4 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $384,350 $103,291.75 plus 37% of"
+   },
+   {
+    "name": "inMfsRate7",
+    "shown": "37%",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 4 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $384,350 $103,291.75 plus 37% of"
+   },
+   {
+    "name": "inMfsFrom6",
+    "shown": "$256,225",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 4 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $256,225 but $58,448 plus 35% of"
+   },
+   {
+    "name": "inMfsBase6",
+    "shown": "$58,448",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 4 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $256,225 but $58,448 plus 35% of"
+   },
+   {
+    "name": "inMfsRate6",
+    "shown": "35%",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 4 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $256,225 but $58,448 plus 35% of"
+   },
+   {
+    "name": "inMfsFrom5",
+    "shown": "$201,775",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 4 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $201,775 but $41,024 plus 32% of"
+   },
+   {
+    "name": "inMfsBase5",
+    "shown": "$41,024",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 4 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $201,775 but $41,024 plus 32% of"
+   },
+   {
+    "name": "inMfsRate5",
+    "shown": "32%",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 4 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $201,775 but $41,024 plus 32% of"
+   },
+   {
+    "name": "inMfsFrom4",
+    "shown": "$105,700",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 4 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $105,700 but $17,966 plus 24% of"
+   },
+   {
+    "name": "inMfsBase4",
+    "shown": "$17,966",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 4 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $105,700 but $17,966 plus 24% of"
+   },
+   {
+    "name": "inMfsRate4",
+    "shown": "24%",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 4 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $105,700 but $17,966 plus 24% of"
+   },
+   {
+    "name": "inMfsFrom3",
+    "shown": "$50,400",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 4 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $50,400 but $5,800 plus 22% of"
+   },
+   {
+    "name": "inMfsBase3",
+    "shown": "$5,800",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 4 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $50,400 but $5,800 plus 22% of"
+   },
+   {
+    "name": "inMfsRate3",
+    "shown": "22%",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 4 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $50,400 but $5,800 plus 22% of"
+   },
+   {
+    "name": "inMfsFrom2",
+    "shown": "$12,400",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 4 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $12,400 but $1,240 plus 12% of"
+   },
+   {
+    "name": "inMfsBase2",
+    "shown": "$1,240",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 4 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $12,400 but $1,240 plus 12% of"
+   },
+   {
+    "name": "inMfsRate2",
+    "shown": "12%",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 4 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $12,400 but $1,240 plus 12% of"
+   },
+   {
+    "name": "inMfsRate1",
+    "shown": "10%",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 4 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Not over $12,400 10% of the taxable income"
+   },
+   {
+    "name": "inSingleFrom7",
+    "shown": "$640,600",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 3 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $640,600 $192,979.25 plus 37% of"
+   },
+   {
+    "name": "inSingleBase7",
+    "shown": "$192,979.25",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 3 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $640,600 $192,979.25 plus 37% of"
+   },
+   {
+    "name": "inSingleRate7",
+    "shown": "37%",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 3 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $640,600 $192,979.25 plus 37% of"
+   },
+   {
+    "name": "inSingleFrom6",
+    "shown": "$256,225",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 3 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $256,225 but $58,448 plus 35% of"
+   },
+   {
+    "name": "inSingleBase6",
+    "shown": "$58,448",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 3 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $256,225 but $58,448 plus 35% of"
+   },
+   {
+    "name": "inSingleRate6",
+    "shown": "35%",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 3 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $256,225 but $58,448 plus 35% of"
+   },
+   {
+    "name": "inSingleFrom5",
+    "shown": "$201,775",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 3 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $201,775 but $41,024 plus 32% of"
+   },
+   {
+    "name": "inSingleBase5",
+    "shown": "$41,024",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 3 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $201,775 but $41,024 plus 32% of"
+   },
+   {
+    "name": "inSingleRate5",
+    "shown": "32%",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 3 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $201,775 but $41,024 plus 32% of"
+   },
+   {
+    "name": "inSingleFrom4",
+    "shown": "$105,700",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 3 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $105,700 but $17,966 plus 24% of"
+   },
+   {
+    "name": "inSingleBase4",
+    "shown": "$17,966",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 3 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $105,700 but $17,966 plus 24% of"
+   },
+   {
+    "name": "inSingleRate4",
+    "shown": "24%",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 3 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $105,700 but $17,966 plus 24% of"
+   },
+   {
+    "name": "inSingleFrom3",
+    "shown": "$50,400",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 3 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $50,400 but $5,800 plus 22% of"
+   },
+   {
+    "name": "inSingleBase3",
+    "shown": "$5,800",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 3 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $50,400 but $5,800 plus 22% of"
+   },
+   {
+    "name": "inSingleRate3",
+    "shown": "22%",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 3 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $50,400 but $5,800 plus 22% of"
+   },
+   {
+    "name": "inSingleFrom2",
+    "shown": "$12,400",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 3 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $12,400 but $1,240 plus 12% of"
+   },
+   {
+    "name": "inSingleBase2",
+    "shown": "$1,240",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 3 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $12,400 but $1,240 plus 12% of"
+   },
+   {
+    "name": "inSingleRate2",
+    "shown": "12%",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 3 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Over $12,400 but $1,240 plus 12% of"
+   },
+   {
+    "name": "inSingleRate1",
+    "shown": "10%",
+    "cite": "Rev. Proc. 2025-32, sec. 4.01, Table 3 (IRC 1(j)(2))",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "Not over $12,400 10% of the taxable income"
    }
   ]
  },
@@ -10050,19 +10960,19 @@
  "AccuracyOrFraudPenalty": {
   "theorems": [
    {
-    "name": "accuracy_correct",
+    "name": "accuracy_rates_correct",
     "title": "Accuracy and fraud penalties: six causes, one rate each, fraud always the highest",
-    "says": "the penalty is the nearest cent to the underpayment times 20, 40, 40, 40, 50 or 75% in the order of the table, and no cause costs more than fraud.",
+    "says": "once the annual threshold applies, the rate table gives the nearest cent to the underpayment times 20, 40, 40, 40, 50 or 75% in the order of the table, and no cause costs more than fraud.",
     "why": "the cause is chosen once for each part of the underpayment, so rates cannot be added up by mistake.",
-    "limits": "the 1% test for disallowed energy credits, transfer pricing and the section 6676 overlap are for the caller.",
+    "limits": "use the separate understatement rule for the energy credit percentage. Check transfer pricing and the section 6676 overlap separately.",
     "file": "proofs/TaxKernel/Federal/Special.lean"
    },
    {
-    "name": "special_rates",
-    "title": "What each percentage in this file comes to on $1,000",
-    "says": "on $1,000 the six accuracy and fraud penalties are $200, $400, $400, $400, $500 and $750. The eight retirement plan taxes are $100, $100, $100, $50, $100, $1,000, $200 and $500. The nine taxes on charities are $300, $100, $100, $200, $250, $50, $100, $200 and $1,250. The seven single-rate taxes, in the order listed above, are $200, $13.90, $200, $250, $40, $100 and $20.",
-    "why": "the family theorems hold for any rate, so they would still pass with a wrong one. These amounts were worked out from the statute's words and not from the constants, so a wrong rate, or two table lines in the wrong order, fails here.",
-    "limits": "",
+    "name": "accuracy_correct",
+    "title": "Gross valuation penalties require an annual underpayment above the applicable limit",
+    "says": "the gross income tax valuation rate is zero through $5,000 or $10,000 for a corporation other than an S corporation or personal holding company.",
+    "why": "a claim of twice the correct basis alone does not establish the dollar test.",
+    "limits": "the annual total includes all substantial chapter 1 valuation misstatements.",
     "file": "proofs/TaxKernel/Federal/Special.lean"
    },
    {
@@ -10083,6 +10993,20 @@
    }
   ],
   "constants": [
+   {
+    "name": "valuationPenaltyCorporateThreshold",
+    "shown": "$10,000",
+    "cite": "IRC 6662(e)(2)",
+    "source": "federal/usc/sections/s6662.txt",
+    "quote": "$10,000 in the case of a corporation other than an S corporation or a personal holding company"
+   },
+   {
+    "name": "valuationPenaltyThreshold",
+    "shown": "$5,000",
+    "cite": "IRC 6662(e)(2)",
+    "source": "federal/usc/sections/s6662.txt",
+    "quote": "attributable to substantial valuation misstatements under chapter 1 exceeds $5,000"
+   },
    {
     "name": "accuracyPenaltyRate",
     "shown": "20 percent",
@@ -10144,9 +11068,24 @@
     "why": "a concrete case for the difference between the three tests.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
+    "name": "substantial_all",
+    "title": "The understatement threshold follows the filer and the disallowed credit",
+    "says": "compare without rounding, using the ordinary floor for personal holding companies and overriding either percentage for a qualifying energy disallowance.",
+    "why": "the corporate floor alone would protect a personal holding company with a $7,500 understatement on $30,000 of tax.",
+    "limits": "the caller supplies the adjusted understatement.",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
    }
   ],
   "constants": [
+   {
+    "name": "understatementEnergyShare",
+    "shown": "1 percent",
+    "cite": "IRC 6662(m)",
+    "source": "federal/usc/sections/s6662.txt",
+    "quote": "by substituting “1 percent” for “10 percent” each place it appears"
+   },
    {
     "name": "understatementShareQbi",
     "shown": "5 percent",
@@ -10397,11 +11336,11 @@
  "ExcessParachutePayment": {
   "theorems": [
    {
-    "name": "golden_correct",
+    "name": "golden_single_correct",
     "title": "Golden parachute: nothing below three times base pay, everything above one times base pay from there",
     "says": "if the value is below three times the base, or the company is exempt, there is no excess and no tax. Otherwise the excess is the payments less the larger of the base amount and the reasonable pay for past work, and the tax is the nearest cent to 20% of it.",
     "why": "the test uses 3, the tax uses 1. Mixing them up (taxing only what is above three times) understates the tax most when it matters.",
-    "limits": "all payments together. The regulation spreads the base over the payments by value, which gives the same total as long as each payment is at least its share of the base. The company also loses its deduction for the excess.",
+    "limits": "one payment with no other contingent payments. See golden_correct for multiple payments.",
     "file": "proofs/TaxKernel/Federal/Special.lean"
    },
    {
@@ -10410,6 +11349,14 @@
     "says": "with a base of $100,000, payments of $400,000 are parachute payments (excess $300,000) and $290,000 are not. Payments of $200,000 now and $400,000 later, worth $500,000 on the day of the change, have an excess of $160,000 + $340,000. A $600,000 payment with $300,000 of proven reasonable pay has an excess of $300,000; with $600,000 of it, none.",
     "why": "official worked examples, including the order in which base amount and reasonable pay are used.",
     "limits": "",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
+    "name": "golden_correct",
+    "title": "Apply the parachute test jointly and the compensation offset separately",
+    "says": "for each payment above the joint trigger, subtract its allocated share or its proven past pay, whichever is larger, before applying 20%.",
+    "why": "two equal $150,000 payments with $100,000 of past pay in just one yield $30,000 tax.",
+    "limits": "enter each payment separately. The allocation rounds to cents. The high and low parts of the base are split at one million cents. Because the payment value is at most the total, the quotient cannot exceed the high part, the carry is below the total and the low part is below one million. The range guards therefore leave the amounts unchanged.",
     "file": "proofs/TaxKernel/Federal/Special.lean"
    }
   ],
@@ -10426,11 +11373,11 @@
  "GoldenParachuteTax": {
   "theorems": [
    {
-    "name": "golden_correct",
+    "name": "golden_single_correct",
     "title": "Golden parachute: nothing below three times base pay, everything above one times base pay from there",
     "says": "if the value is below three times the base, or the company is exempt, there is no excess and no tax. Otherwise the excess is the payments less the larger of the base amount and the reasonable pay for past work, and the tax is the nearest cent to 20% of it.",
     "why": "the test uses 3, the tax uses 1. Mixing them up (taxing only what is above three times) understates the tax most when it matters.",
-    "limits": "all payments together. The regulation spreads the base over the payments by value, which gives the same total as long as each payment is at least its share of the base. The company also loses its deduction for the excess.",
+    "limits": "one payment with no other contingent payments. See golden_correct for multiple payments.",
     "file": "proofs/TaxKernel/Federal/Special.lean"
    },
    {
@@ -10439,6 +11386,14 @@
     "says": "with a base of $100,000, a payment of $299,999.99 bears no tax and a payment of $300,000 bears $40,000. In general, for any payment from three times to three and a half times the base, the executive keeps no more after this tax than three times the base.",
     "why": "\"a higher payment leaves the executive better off\" is false in that range, before income tax is even counted. This is why contracts cut payments back to just under three times the base.",
     "limits": "",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
+    "name": "golden_correct",
+    "title": "Apply the parachute test jointly and the compensation offset separately",
+    "says": "for each payment above the joint trigger, subtract its allocated share or its proven past pay, whichever is larger, before applying 20%.",
+    "why": "two equal $150,000 payments with $100,000 of past pay in just one yield $30,000 tax.",
+    "limits": "enter each payment separately. The allocation rounds to cents. The high and low parts of the base are split at one million cents. Because the payment value is at most the total, the quotient cannot exceed the high part, the carry is below the total and the low part is below one million. The range guards therefore leave the amounts unchanged.",
     "file": "proofs/TaxKernel/Federal/Special.lean"
    }
   ],
@@ -10627,6 +11582,14 @@
     "says": "with x the value on the day of the act and h the highest value in the taxable period, the self-dealer pays the nearest cent to x × 10% × started years, plus 200% of max(x, h) if uncorrected; the person who got an excess benefit 25%, plus 200% if uncorrected. Foundation managers pay 5% of x per started year, at most $20,000, and nothing of it if the participation was not willful and had reasonable cause; for refusing to correct they pay 50% of max(x, h), again at most $20,000, whether or not the first tax was excused. So one act costs them at most $40,000. A public charity's managers pay 10%, at most $20,000.",
     "why": "the two sets of rules look alike but differ in the first rate, in whether time counts and in who is taxed for refusing. The excuse in 4941(a)(2) is \"not willful and is due to reasonable cause\": both, not one of them.",
     "limits": "knowledge is a condition of the rule. All managers together share one limit for an act (4941(c)(1), (2)).",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
+    "name": "special_defenses",
+    "title": "Defenses and exceptions to manager and health plan taxes",
+    "says": "the manager defense and the COBRA exclusions cancel the tax. Church plans keep the daily charge but have no examination minimum. Deduct only the waiver granted.",
+    "why": "the minimum otherwise reinstates $2,500 even where every day was excused.",
+    "limits": "the workforce test is for the event year, preserving earlier rights. A waiver here is the amount allocated to this failure.",
     "file": "proofs/TaxKernel/Federal/Special.lean"
    }
   ],
@@ -10937,6 +11900,14 @@
     "why": "the per-person tax of 4980D has no family limit, so a plan defect that touches 50 people for 30 days costs $150,000, where one missed COBRA notice for a family costs $6,000.",
     "limits": "the yearly limits for honest mistakes are in `failureCap`. The statute states the minimum for each person; for a COBRA family the $200 a day is shared equally here to apply it. Church plans and insured small employers have exceptions.",
     "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
+    "name": "special_defenses",
+    "title": "Defenses and exceptions to manager and health plan taxes",
+    "says": "the manager defense and the COBRA exclusions cancel the tax. Church plans keep the daily charge but have no examination minimum. Deduct only the waiver granted.",
+    "why": "the minimum otherwise reinstates $2,500 even where every day was excused.",
+    "limits": "the workforce test is for the event year, preserving earlier rights. A waiver here is the amount allocated to this failure.",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
    }
   ],
   "constants": [
@@ -10986,6 +11957,14 @@
     "says": "one person, 100 days, all excused, found by the IRS: the minimum is $2,500. An employer that spent $10,000 on health plans last year still pays only $1,000, because the yearly limit applies after the minimum.",
     "why": "reading \"shall not be less than\" as final would overcharge the smallest employers.",
     "limits": "",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
+    "name": "special_defenses",
+    "title": "Defenses and exceptions to manager and health plan taxes",
+    "says": "the manager defense and the COBRA exclusions cancel the tax. Church plans keep the daily charge but have no examination minimum. Deduct only the waiver granted.",
+    "why": "the minimum otherwise reinstates $2,500 even where every day was excused.",
+    "limits": "the workforce test is for the event year, preserving earlier rights. A waiver here is the amount allocated to this failure.",
     "file": "proofs/TaxKernel/Federal/Special.lean"
    }
   ],
@@ -11125,33 +12104,49 @@
     "why": "someone who takes $100,000 in hand to roll it over within 60 days receives $80,000 and must find the other $20,000 elsewhere, or the missing part is taxed. The direct transfer avoids that.",
     "limits": "a person can ask for any higher rate on Form W-4R, and payments abroad cannot go below 10%. Regular pension payments use the wage tables.",
     "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
+    "name": "pension_all",
+    "title": "Nonperiodic withholding elections and identification",
+    "says": "pay direct rollovers gross. Enforce the 20% minimum for eligible cash rollovers and the 10% minimum when the election is barred. Otherwise honor the chosen whole percentage.",
+    "why": "an absent or rejected taxpayer number defeats a request for zero withholding.",
+    "limits": "only designated cash distributions, after any foreign withholding exclusions.",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
    }
   ],
   "constants": [
-   {
-    "name": "pensionLumpWithholdRate",
-    "shown": "10 percent",
-    "cite": "IRC 3405(b)(1)",
-    "source": "federal/usc/sections/s3405.txt",
-    "quote": "shall withhold from such distribution an amount equal to 10 percent of such distribution."
-   },
    {
     "name": "pensionRolloverWithholdRate",
     "shown": "20 percent",
     "cite": "IRC 3405(c)(1)(B)",
     "source": "federal/usc/sections/s3405.txt",
     "quote": "shall withhold from such distribution an amount equal to 20 percent of such distribution."
+   },
+   {
+    "name": "pensionLumpWithholdRate",
+    "shown": "10 percent",
+    "cite": "IRC 3405(b)(1)",
+    "source": "federal/usc/sections/s3405.txt",
+    "quote": "shall withhold from such distribution an amount equal to 10 percent of such distribution."
    }
   ]
  },
  "RailroadTier1Employee": {
   "theorems": [
    {
+    "name": "railTier1_years",
+    "title": "Tier 1 uses the Social Security base for the year of payment",
+    "says": "apply the 6.2% component until $184,500 in 2026 or $192,300 in 2027. Neither Medicare component uses that limit.",
+    "why": "the railroad uses two different annual limits and neither limits the Medicare tax.",
+    "limits": "the caller combines covered compensation from qualifying predecessors and common paymasters.",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
     "name": "railTier1_correct",
     "title": "Railroad tier 1 is Social Security and Medicare under another name, to within a cent",
     "says": "for every paycheck, the employee's tier 1 tax differs by at most one cent from the sum of the three separately rounded FICA amounts, and the railroad's from the sum of its two. Each is the nearest cent to the exact sum.",
     "why": "tier 1 is one tax with one rate, so it is rounded once; FICA is two or three taxes, each rounded. Payroll software that reuses its FICA code can therefore be a cent off per paycheck.",
-    "limits": "pay as defined by section 3231(e), which is not quite the same as FICA wages.",
+    "limits": "the comparison is for 2026 pay as defined by section 3231(e), which is not quite the same as FICA wages.",
     "file": "proofs/TaxKernel/Federal/Special.lean"
    }
   ],
@@ -11162,6 +12157,13 @@
     "cite": "Social Security Act 230; 90 FR (Nov. 2025), SSA notice for 2026",
     "source": "federal/pubs/fr-2025-19763-ssa-2026.raw.txt",
     "quote": "The OASDI contribution and benefit base is $184,500 for remuneration paid in 2026 and self-employment income earned in tax years beginning in 2026."
+   },
+   {
+    "name": "railroadTier1Base2027",
+    "shown": "$192,300",
+    "cite": "IRC 3231(e)(2)(B)(i), Social Security notice for 2027",
+    "source": "federal/pubs/fr-2026-21796-ssa-2027.raw.txt",
+    "quote": "The OASDI contribution and benefit base is $192,300 for remuneration paid in 2027"
    },
    {
     "name": "ssRateEmployee",
@@ -11196,11 +12198,19 @@
  "RailroadTier1Employer": {
   "theorems": [
    {
+    "name": "railTier1_years",
+    "title": "Tier 1 uses the Social Security base for the year of payment",
+    "says": "apply the 6.2% component until $184,500 in 2026 or $192,300 in 2027. Neither Medicare component uses that limit.",
+    "why": "the railroad uses two different annual limits and neither limits the Medicare tax.",
+    "limits": "the caller combines covered compensation from qualifying predecessors and common paymasters.",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
     "name": "railTier1_correct",
     "title": "Railroad tier 1 is Social Security and Medicare under another name, to within a cent",
     "says": "for every paycheck, the employee's tier 1 tax differs by at most one cent from the sum of the three separately rounded FICA amounts, and the railroad's from the sum of its two. Each is the nearest cent to the exact sum.",
     "why": "tier 1 is one tax with one rate, so it is rounded once; FICA is two or three taxes, each rounded. Payroll software that reuses its FICA code can therefore be a cent off per paycheck.",
-    "limits": "pay as defined by section 3231(e), which is not quite the same as FICA wages.",
+    "limits": "the comparison is for 2026 pay as defined by section 3231(e), which is not quite the same as FICA wages.",
     "file": "proofs/TaxKernel/Federal/Special.lean"
    }
   ],
@@ -11211,6 +12221,13 @@
     "cite": "Social Security Act 230; 90 FR (Nov. 2025), SSA notice for 2026",
     "source": "federal/pubs/fr-2025-19763-ssa-2026.raw.txt",
     "quote": "The OASDI contribution and benefit base is $184,500 for remuneration paid in 2026 and self-employment income earned in tax years beginning in 2026."
+   },
+   {
+    "name": "railroadTier1Base2027",
+    "shown": "$192,300",
+    "cite": "IRC 3231(e)(2)(B)(i), Social Security notice for 2027",
+    "source": "federal/pubs/fr-2026-21796-ssa-2027.raw.txt",
+    "quote": "The OASDI contribution and benefit base is $192,300 for remuneration paid in 2027"
    },
    {
     "name": "ssRateEmployer",
@@ -11235,7 +12252,15 @@
     "title": "Railroad tier 2: 4.9% and 13.1% on pay up to $137,100, a lower limit than for tier 1",
     "says": "the tax is the rate times the increase in \"year-to-date pay below $137,100\", to the nearest cent. In a full year it comes to $6,717.90 for the employee and $17,960.10 for the railroad, and pay above the limit adds nothing.",
     "why": "two limits run side by side in a railroad payroll: tier 2 stops at $137,100 while tier 1 goes on to $184,500.",
-    "limits": "2026 only, like the other payroll rules. For 2027 the published rates are the same and the limit is $142,800 (Social Security notice for 2027).",
+    "limits": "this comparison is for 2026. For 2027 the published rates are the same and the limit is $142,800 (Social Security notice for 2027).",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
+    "name": "special_years",
+    "title": "Year-specific thresholds and credit limits",
+    "says": "year index zero selects 2026 and one selects 2027. The pension contribution credit ends above $110,000 of wages. Setup costs require at least one eligible lower-paid employee.",
+    "why": "a wage or premium between consecutive years’ thresholds changes which dollars qualify.",
+    "limits": "contribution amounts are for one employee. Child care limits apply to the group. Section 45F(c)(4) applies the section 448(c) receipts limit to a five-year average.",
     "file": "proofs/TaxKernel/Federal/Special.lean"
    }
   ],
@@ -11267,6 +12292,13 @@
     "cite": "IRC 3231(e)(2)(B)(ii); SSA notice for 2026",
     "source": "federal/pubs/fr-2025-19763-ssa-2026.raw.txt",
     "quote": "The old-law contribution and benefit base for 2026 is $137,100."
+   },
+   {
+    "name": "railroadBase2027",
+    "shown": "$142,800",
+    "cite": "SSA old-law base for 2027",
+    "source": "federal/pubs/fr-2026-21796-ssa-2027.raw.txt",
+    "quote": "The old-law contribution and benefit base for 2027 is $142,800."
    }
   ]
  },
@@ -11279,6 +12311,14 @@
     "why": "a threshold like this is a cliff, not an exemption: the last cent of wages brings $459 of tax. A household that hires near the line should know before December.",
     "limits": "pay to a spouse, a child under 21 and, in most cases, a parent or a worker under 18 is left out by law. The $3,000 is for each worker, the $1,000 for all workers together.",
     "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
+    "name": "special_years",
+    "title": "Year-specific thresholds and credit limits",
+    "says": "year index zero selects 2026 and one selects 2027. The pension contribution credit ends above $110,000 of wages. Setup costs require at least one eligible lower-paid employee.",
+    "why": "a wage or premium between consecutive years’ thresholds changes which dollars qualify.",
+    "limits": "contribution amounts are for one employee. Child care limits apply to the group. Section 45F(c)(4) applies the section 448(c) receipts limit to a five-year average.",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
    }
   ],
   "constants": [
@@ -11288,6 +12328,13 @@
     "cite": "IRC 3121(a)(7)(B), (x); IRS Pub. 15 (2026)",
     "source": "federal/pubs/p15-2026.raw.txt",
     "quote": "Social security and Medicare taxes apply to the wages of household workers you pay $3,000 or more in cash wages in 2026."
+   },
+   {
+    "name": "householdWagesFrom2027",
+    "shown": "$3,100",
+    "cite": "IRS Publication 926 (2027)",
+    "source": "federal/pubs/p926.txt",
+    "quote": "Pay cash wages of $3,100 or more in 2027 to any one household"
    }
   ]
  },
@@ -11321,6 +12368,14 @@
     "why": "the limit is a cliff of up to 21% of the whole underwriting profit. The statute prints $2,200,000; the 2026 figure is indexed, so code that copies the statute shuts out companies that qualify.",
     "limits": "diversification and the abuse rules for captives are for the caller. An underwriting loss is lost under the election.",
     "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
+    "name": "special_years",
+    "title": "Year-specific thresholds and credit limits",
+    "says": "year index zero selects 2026 and one selects 2027. The pension contribution credit ends above $110,000 of wages. Setup costs require at least one eligible lower-paid employee.",
+    "why": "a wage or premium between consecutive years’ thresholds changes which dollars qualify.",
+    "limits": "contribution amounts are for one employee. Child care limits apply to the group. Section 45F(c)(4) applies the section 448(c) receipts limit to a five-year average.",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
    }
   ],
   "constants": [
@@ -11330,6 +12385,13 @@
     "cite": "IRC 831(b)(2)(A)(i); Rev. Proc. 2025-32, sec. 4.37",
     "source": "federal/pubs/rp-25-32.raw.txt",
     "quote": "(whichever is greater) is $2,900,000 to elect the alternative tax for certain small companies"
+   },
+   {
+    "name": "smallInsurerPremiumsMost2027",
+    "shown": "$3,000,000",
+    "cite": "Rev. Proc. 2026-35, IRC 831",
+    "source": "federal/pubs/rp-26-35.txt",
+    "quote": "premiums or direct written premiums (whichever is greater) is $3,000,000 to elect"
    },
    {
     "name": "corporateRate",
@@ -11521,6 +12583,14 @@
     "why": "a REIT must pay out 90% to keep its status but only 85% to avoid this tax, and a fund 98%. Using one set of shares for both is wrong by up to 13 points of income.",
     "limits": "which dividends count as distributed (some paid in January do) is for the caller.",
     "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
+    "name": "payout_all",
+    "title": "Distribution shortfalls after losses and earlier excess distributions",
+    "says": "ordinary losses offset gains before the percentage applies. Prior excess distributions increase distributions, dollar for dollar.",
+    "why": "both adjustments can remove a shortfall entirely.",
+    "limits": "the caller prepares the statutory income periods and election adjustments.",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
    }
   ],
   "constants": [
@@ -11555,6 +12625,14 @@
     "says": "the tax is the nearest cent to 4% of (the share of ordinary income + the share of gains + last year's shortfall - distributions), or zero if enough was distributed. Whenever a REIT and a fund have the same figures, the fund's tax is at least the REIT's.",
     "why": "a REIT must pay out 90% to keep its status but only 85% to avoid this tax, and a fund 98%. Using one set of shares for both is wrong by up to 13 points of income.",
     "limits": "which dividends count as distributed (some paid in January do) is for the caller.",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
+    "name": "payout_all",
+    "title": "Distribution shortfalls after losses and earlier excess distributions",
+    "says": "ordinary losses offset gains before the percentage applies. Prior excess distributions increase distributions, dollar for dollar.",
+    "why": "both adjustments can remove a shortfall entirely.",
+    "limits": "the caller prepares the statutory income periods and election adjustments.",
     "file": "proofs/TaxKernel/Federal/Special.lean"
    }
   ],
@@ -11705,6 +12783,14 @@
     "why": "the break points are not printed anywhere; they tell an importer when splitting or combining shipments changes the fee.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
+    "name": "customs_all",
+    "title": "Customs exemptions remove the minimum and any manual surcharge too",
+    "says": "the fee is zero on an exempt entry, otherwise use the fiscal year's bounds or flat fee.",
+    "why": "entering a value of zero would still incur the minimum.",
+    "limits": "for mixed entries only nonexempt value is entered.",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
    }
   ],
   "constants": [
@@ -11768,6 +12854,14 @@
     "why": "the break points are not printed anywhere; they tell an importer when splitting or combining shipments changes the fee.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
+    "name": "customs_all",
+    "title": "Customs exemptions remove the minimum and any manual surcharge too",
+    "says": "the fee is zero on an exempt entry, otherwise use the fiscal year's bounds or flat fee.",
+    "why": "entering a value of zero would still incur the minimum.",
+    "limits": "for mixed entries only nonexempt value is entered.",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
    }
   ],
   "constants": [
@@ -11818,11 +12912,19 @@
  "SmallEmployerHealthCredit": {
   "theorems": [
    {
+    "name": "healthCredit_all",
+    "title": "The small employer credit after subsidies and the payroll tax limit",
+    "says": "use the exact annual benchmark, then limit the result to net premiums and, for exempt employers, payroll taxes.",
+    "why": "rounding the 2027 benchmark to whole hundreds loses the published cents.",
+    "limits": "the 2027 calculation measures wages in four-cent units and rates in twentieths. Both conversions are exact. The positive divisor guards return the unchanged values 20 and 879051.",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
     "name": "healthCredit_correct",
-    "title": "Small employer health credit: two reductions measured on the full credit, added, then rounded once",
-    "says": "with up to 25 employees and average wages up to twice $34,100, the credit is the nearest cent to 50% (35% if tax-exempt) of premiums x (1 - (employees above 10)/15 - (wages above $34,100)/$34,100), never below zero. With up to 10 employees and wages up to $34,000 it is the full 50%. Outside the limits it is zero.",
-    "why": "applying the second reduction to what the first one left is a natural mistake and gives too much.",
-    "limits": "for tax-exempt employers the credit cannot exceed payroll taxes, and for all it cannot exceed the employer's own premiums after state help; both are for the caller. Two years only, through a SHOP marketplace.",
+    "title": "Both section 45R reductions apply to the same premium base",
+    "says": "for 2026 the gross award rounds once, before the net premium and payroll caps. Outside the workforce or pay limits the final credit vanishes.",
+    "why": "reducing an already reduced credit overstates the result.",
+    "limits": "",
     "file": "proofs/TaxKernel/Federal/Special.lean"
    },
    {
@@ -11876,15 +12978,30 @@
     "cite": "IRC 45R(d)(1)(A)",
     "source": "federal/usc/sections/s45R.txt",
     "quote": "(A) which has no more than 25 full-time equivalent employees for the taxable year,"
+   },
+   {
+    "name": "smallHealthCreditWage2027",
+    "shown": "$35,162.04",
+    "cite": "Rev. Proc. 2026-35, IRC 45R",
+    "source": "federal/pubs/rp-26-35.txt",
+    "quote": "beginning in 2027, the dollar amount in effect under § 45R(d)(3)(B) is $35,162.04."
    }
   ]
  },
  "PensionStartupCredit": {
   "theorems": [
    {
+    "name": "special_years",
+    "title": "Year-specific thresholds and credit limits",
+    "says": "year index zero selects 2026 and one selects 2027. The pension contribution credit ends above $110,000 of wages. Setup costs require at least one eligible lower-paid employee.",
+    "why": "a wage or premium between consecutive years’ thresholds changes which dollars qualify.",
+    "limits": "contribution amounts are for one employee. Child care limits apply to the group. Section 45F(c)(4) applies the section 448(c) receipts limit to a five-year average.",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
     "name": "startupCredit_correct",
     "title": "Credit for starting a retirement plan: all of the cost up to 50 employees, half up to 100, within a band",
-    "says": "the credit is the smaller of the cost share (100%, 50% or nothing, to the nearest cent) and a limit that is $250 for each eligible lower-paid employee, but at least $500 and at most $5,000. The limit is $500 up to two such employees and $5,000 from twenty.",
+    "says": "with no eligible lower-paid employee the credit is zero. Otherwise the credit is the smaller of the cost share (100%, 50% or nothing, to the nearest cent) and a limit that is $250 for each eligible lower-paid employee, but at least $500 and at most $5,000. The limit is $500 up to two such employees and $5,000 from twenty.",
     "why": "the band has a floor and a ceiling for the limit, not for the credit: costs of $300 give $300, not $500.",
     "limits": "first credit year and the two after it. An owner alone, without other employees, does not qualify.",
     "file": "proofs/TaxKernel/Federal/Special.lean"
@@ -11945,6 +13062,14 @@
  "PensionContributionCredit": {
   "theorems": [
    {
+    "name": "special_years",
+    "title": "Year-specific thresholds and credit limits",
+    "says": "year index zero selects 2026 and one selects 2027. The pension contribution credit ends above $110,000 of wages. Setup costs require at least one eligible lower-paid employee.",
+    "why": "a wage or premium between consecutive years’ thresholds changes which dollars qualify.",
+    "limits": "contribution amounts are for one employee. Child care limits apply to the group. Section 45F(c)(4) applies the section 448(c) receipts limit to a five-year average.",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
     "name": "contribCredit_correct",
     "title": "Credit for plan contributions: the yearly share, cut by 2% for each employee above 50, and exact",
     "says": "for one employee the credit is the nearest cent to the contribution (at most $1,000) x the share of the year (100, 100, 75, 50, 25%, then nothing) x (100% less 2% for each employee above 50). The product of the two percentages is a whole number per 100,000, so no second rounding is hidden in it. At 100 employees and from the sixth year the credit is zero.",
@@ -11954,6 +13079,13 @@
    }
   ],
   "constants": [
+   {
+    "name": "planContributionWageLimit",
+    "shown": "$110,000",
+    "cite": "IRC 45E(f)(2)(C), Notice 2025-67",
+    "source": "federal/pubs/n-25-67.txt",
+    "quote": "credit for certain employer contributions is increased from $105,000 to $110,000."
+   },
    {
     "name": "planContributionShareFirst",
     "shown": "100%",
@@ -12010,9 +13142,17 @@
    {
     "name": "leaveCredit_correct",
     "title": "Paid leave credit: 12.5% at half pay, 25% at full pay, a straight line between",
-    "says": "from 50% to 100% of normal wages the credit rate is a quarter of the pay rate, so the credit is the nearest cent to wages x pay percent / 400; above 100% it stays at 25%; below 50% there is none.",
+    "says": "from 50% to 100% of normal wages the credit rate is a quarter of the pay rate, so the credit is the nearest cent to eligible wages capped at normal pay (or elected premiums) x pay percent / 400; above 100% it stays at 25%; below 50% there is none.",
     "why": "\"a quarter of the pay rate\" is not in the statute but follows from its three numbers, and it shows a cliff: a policy that pays 49% earns nothing.",
     "limits": "pay percent in whole points. Leave required by state law, highly paid employees and more than 12 weeks are for the caller.",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
+    "name": "leaveCredit_all",
+    "title": "Normal pay caps wages independently of the percentage cap",
+    "says": "cap each employee's wages at normal wages for the leave hours. The insurance election instead uses premiums.",
+    "why": "120% pay for 40 hours at $25 gives a $250 credit rather than $300.",
+    "limits": "",
     "file": "proofs/TaxKernel/Federal/Special.lean"
    }
   ],
@@ -12050,6 +13190,14 @@
  "ChildCareCredit": {
   "theorems": [
    {
+    "name": "special_years",
+    "title": "Year-specific thresholds and credit limits",
+    "says": "year index zero selects 2026 and one selects 2027. The pension contribution credit ends above $110,000 of wages. Setup costs require at least one eligible lower-paid employee.",
+    "why": "a wage or premium between consecutive years’ thresholds changes which dollars qualify.",
+    "limits": "contribution amounts are for one employee. Child care limits apply to the group. Section 45F(c)(4) applies the section 448(c) receipts limit to a five-year average.",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
     "name": "careDuty_correct",
     "title": "Child care and military pay credits: a percentage up to a limit",
     "says": "the child care credit is the nearest cent to 40% (small business 50%) of care costs plus 10% of referral costs, at most $500,000 ($600,000). The limit is reached at $1,250,000 of care costs, or $1,200,000 for a small business. The military pay credit is the nearest cent to 20% of at most $20,000 for each employee, so at most $4,000.",
@@ -12059,6 +13207,20 @@
    }
   ],
   "constants": [
+   {
+    "name": "childCareReceipts2026",
+    "shown": "$32,000,000",
+    "cite": "IRC 45F(c)(4), 448(c), Rev. Proc. 2025-32",
+    "source": "federal/pubs/rp-25-32.txt",
+    "quote": "period ending with the taxable year which precedes such taxable year does not exceed $32,000,000."
+   },
+   {
+    "name": "childCareReceipts2027",
+    "shown": "$33,000,000",
+    "cite": "Rev. Proc. 2026-35, IRC 45F(c)(4), 448(c)",
+    "source": "federal/pubs/rp-26-35.txt",
+    "quote": "period ending with the taxable year which precedes such taxable year does not exceed $33,000,000."
+   },
    {
     "name": "childCareCreditRateSmall",
     "shown": "50 percent",
@@ -12086,6 +13248,20 @@
     "cite": "IRC 45F(b)(1)",
     "source": "federal/usc/sections/s45F.txt",
     "quote": "shall not exceed $500,000 ($600,000 in the case of an eligible small business)."
+   },
+   {
+    "name": "childCareSmallLimit2027",
+    "shown": "$619,132.40",
+    "cite": "Rev. Proc. 2026-35, IRC 45F",
+    "source": "federal/pubs/rp-26-35.txt",
+    "quote": "$619,132.40 in the case of an eligible small business"
+   },
+   {
+    "name": "childCareLimit2027",
+    "shown": "$515,943.67",
+    "cite": "Rev. Proc. 2026-35, IRC 45F",
+    "source": "federal/pubs/rp-26-35.txt",
+    "quote": "maximum allowable credit under § 45F(b) is $515,943.67"
    },
    {
     "name": "childCareReferralRate",
@@ -12292,6 +13468,14 @@
     "file": "proofs/TaxKernel/Federal/Excise.lean"
    },
    {
+    "name": "fuel_all",
+    "title": "Aviation, alternative fuels and the tank charge",
+    "says": "the sixth aviation option charges the full kerosene rate. Alternative fuels have seven basic rates including two natural gas alcohol rates. Some exempt uses still pay the tank charge.",
+    "why": "adding a blanket tank charge would overtax LPG, CNG and LNG.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Federal/Excise.lean"
+   },
+   {
     "name": "Rated.correct",
     "title": "Table-rate taxes: the chosen line's rate times the amount, to the nearest cent",
     "says": "for category number n, the tax is the unique whole number of cents nearest to amount times the rate of line n, where that rate is the sum of its cited parts.",
@@ -12343,6 +13527,13 @@
     "cite": "IRC 4043(b)",
     "source": "federal/usc/sections/s4043.txt",
     "quote": "The rate of tax imposed by subsection (a) is 14.1 cents per gallon."
+   },
+   {
+    "name": "fuelDieselRate",
+    "shown": "24.3 cents",
+    "cite": "IRC 4081(a)(2)(A)(iii)",
+    "source": "federal/usc/sections/s4081.txt",
+    "quote": "in the case of diesel fuel or kerosene, 24.3 cents per gallon."
    }
   ]
  },
@@ -12421,10 +13612,10 @@
     "file": "proofs/TaxKernel/Federal/Excise.lean"
    },
    {
-    "name": "lng_example",
-    "title": "The IRS example for liquefied natural gas, and why the order of rounding matters",
-    "says": "the two rules reproduce 5,848 and $1,421.06; multiplying first and rounding once would give $1,421.05.",
-    "why": "an official example settles a rounding question that the statute leaves open.",
+    "name": "fuel_all",
+    "title": "Aviation, alternative fuels and the tank charge",
+    "says": "the sixth aviation option charges the full kerosene rate. Alternative fuels have seven basic rates including two natural gas alcohol rates. Some exempt uses still pay the tank charge.",
+    "why": "adding a blanket tank charge would overtax LPG, CNG and LNG.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Excise.lean"
    },
@@ -12487,6 +13678,20 @@
     "cite": "IRC 4041(a)(2)(B)(iii)",
     "source": "federal/usc/sections/s4041.txt",
     "quote": "liquid hydrocarbons derived from biomass (as defined in section 45K(c)(3)), 24.3 cents per gallon"
+   },
+   {
+    "name": "naturalMethanolRate",
+    "shown": "9.15 cents",
+    "cite": "IRC 4041(m)(1)(A)(i)",
+    "source": "federal/usc/sections/s4041.txt",
+    "quote": "in the case of fuel none of the alcohol in which consists of ethanol, 9.15 cents per gallon"
+   },
+   {
+    "name": "naturalEthanolRate",
+    "shown": "11.3 cents",
+    "cite": "IRC 4041(m)(1)(A)(ii)",
+    "source": "federal/usc/sections/s4041.txt",
+    "quote": "in any other case, 11.3 cents per gallon"
    }
   ]
  },
@@ -12631,6 +13836,14 @@
     "why": "these are the only worked examples the government publishes for this tax. Months of ownership before a sale use the same fraction.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Excise.lean"
+   },
+   {
+    "name": "heavyUse_all",
+    "title": "Mileage suspension, proration and prior tax for heavy vehicles",
+    "says": "a claimed suspension lasts through the applicable mileage limit. When lost, start again at first use. Exclude months after qualifying disposition or covered by a private seller, then credit prior payments.",
+    "why": "exceeding the limit in May does not turn a July vehicle into a two-month liability.",
+    "limits": "use the inclusive mileage test in the form instructions. Tax here is the unpaid balance, not a refund claim.",
+    "file": "proofs/TaxKernel/Federal/Excise.lean"
    }
   ],
   "constants": [
@@ -12640,6 +13853,20 @@
     "cite": "IRC 4483(e)(1)",
     "source": "federal/usc/sections/s4483.txt",
     "quote": "The tax imposed by section 4481 shall be reduced by 25 percent"
+   },
+   {
+    "name": "heavyFarmSuspensionMiles",
+    "shown": "7,500 miles",
+    "cite": "Form 2290 instructions (July 2026)",
+    "source": "federal/pubs/i2290.raw.txt",
+    "quote": "to be used 5,000 miles or less (7,500 miles or less for agricultural vehicles) during the period."
+   },
+   {
+    "name": "heavySuspensionMiles",
+    "shown": "5,000 miles",
+    "cite": "Form 2290 instructions (July 2026)",
+    "source": "federal/pubs/i2290.raw.txt",
+    "quote": "to be used 5,000 miles or less (7,500 miles or less for agricultural vehicles) during the period."
    },
    {
     "name": "heavyVehicleFromPounds",
@@ -12694,6 +13921,14 @@
     "why": "the credit is taken off the tax, not off the price. Deducting it from the price would lose 88% of it.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Excise.lean"
+   },
+   {
+    "name": "excise_eligibility",
+    "title": "Retail markup, military purchases, small firearm producers and cash remittances",
+    "says": "the presumptive markup produces a combined 12.48% before the tire credit. The annual production test excludes ammunition. A qualifying military purchase exempts both. Only physical funding incurs remittance tax.",
+    "why": "a small gun maker can still owe tax on cartridges.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Federal/Excise.lean"
    }
   ],
   "constants": [
@@ -12703,6 +13938,13 @@
     "cite": "IRC 4051(a)(1)",
     "source": "federal/usc/sections/s4051.txt",
     "quote": "a tax of 12 percent of the amount for which the article is so sold"
+   },
+   {
+    "name": "truckPresumedMarkup",
+    "shown": "4%",
+    "cite": "IRS Publication 510, IRC 4052",
+    "source": "federal/pubs/p510.raw.txt",
+    "quote": "The presumed markup percentage to be used for trucks and truck-tractors is 4%."
    }
   ]
  },
@@ -12741,7 +13983,7 @@
     "title": "Tire tax: 9.45 cents (4.725) per 10 pounds of rated load above 3,500, for all tires together, to the nearest cent",
     "says": "the tax is the nearest cent to tires × (rated load − 3,500) × rate ÷ 10; a tire rated 3,500 pounds or less is free.",
     "why": "one tire's tax is usually not a whole number of cents, so rounding per tire and then multiplying would be off by up to half a cent for every tire in the shipment.",
-    "limits": "the Code does not say what happens to a part of 10 pounds; see `tires_part_step`.",
+    "limits": "proportional treatment of a partial ten is an assumption. See `tires_part_step` and `proofs/AMBIGUITIES.md`.",
     "file": "proofs/TaxKernel/Federal/Excise.lean"
    }
   ],
@@ -12968,22 +14210,37 @@
     "why": "the charter example shows that segments are counted per passenger, not per aircraft.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Excise.lean"
+   },
+   {
+    "name": "excise_years",
+    "title": "Indexed travel and arrow taxes",
+    "says": "the second year raises the domestic charge from $5.30 to $5.50 per segment, international charges to $24.10 or $12.10 and shaft tax from 65 to 67 cents.",
+    "why": "the passenger charge follows the payment year, which can precede travel.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Federal/Excise.lean"
    }
   ],
   "constants": [
-   {
-    "name": "airTicketRate",
-    "shown": "7.5 percent",
-    "cite": "IRC 4261(a)",
-    "source": "federal/usc/sections/s4261.txt",
-    "quote": "on the amount paid for taxable transportation of any person a tax equal to 7.5 percent of the amount so paid"
-   },
    {
     "name": "airSegmentTax",
     "shown": "$5.30",
     "cite": "Rev. Proc. 2025-32, sec. 4.44; IRC 4261(b)(1)",
     "source": "federal/pubs/rp-25-32.raw.txt",
     "quote": "on the amount paid for each domestic segment of taxable air transportation is $5.30."
+   },
+   {
+    "name": "airSegmentTax2027",
+    "shown": "$5.50",
+    "cite": "Rev. Proc. 2026-35, IRC 4261(b)",
+    "source": "federal/pubs/rp-26-35.txt",
+    "quote": "each domestic segment of taxable air transportation is $5.50."
+   },
+   {
+    "name": "airTicketRate",
+    "shown": "7.5 percent",
+    "cite": "IRC 4261(a)",
+    "source": "federal/usc/sections/s4261.txt",
+    "quote": "on the amount paid for taxable transportation of any person a tax equal to 7.5 percent of the amount so paid"
    }
   ]
  },
@@ -12998,20 +14255,12 @@
     "file": "proofs/TaxKernel/Federal/Excise.lean"
    },
    {
-    "name": "Rated.correct",
-    "title": "Table-rate taxes: the chosen line's rate times the amount, to the nearest cent",
-    "says": "for category number n, the tax is the unique whole number of cents nearest to amount times the rate of line n, where that rate is the sum of its cited parts.",
-    "why": "the two things that can go wrong with a rate table are reading the wrong line and rounding the parts separately. Both are excluded for every table at once.",
-    "limits": "that the business picked the right category is outside the kernel.",
-    "file": "proofs/TaxKernel/Tables.lean"
-   },
-   {
-    "name": "Rated.nonneg_mono",
-    "title": "Table-rate taxes are never negative and grow with the amount",
-    "says": "in any category, a non-negative amount gives a non-negative tax and a larger amount never gives a smaller one.",
-    "why": "as for flat-rate taxes.",
+    "name": "excise_years",
+    "title": "Indexed travel and arrow taxes",
+    "says": "the second year raises the domestic charge from $5.30 to $5.50 per segment, international charges to $24.10 or $12.10 and shaft tax from 65 to 67 cents.",
+    "why": "the passenger charge follows the payment year, which can precede travel.",
     "limits": "",
-    "file": "proofs/TaxKernel/Tables.lean"
+    "file": "proofs/TaxKernel/Federal/Excise.lean"
    }
   ],
   "constants": [
@@ -13028,6 +14277,20 @@
     "cite": "Rev. Proc. 2025-32, sec. 4.44; IRC 4261(c)(3)",
     "source": "federal/pubs/rp-25-32.raw.txt",
     "quote": "beginning or ending in Alaska or Hawaii, and the tax applies only to departures. For calendar year 2026, the rate of tax is $11.70."
+   },
+   {
+    "name": "airInternationalTax2027",
+    "shown": "$24.10",
+    "cite": "Rev. Proc. 2026-35, IRC 4261(c)",
+    "source": "federal/pubs/rp-26-35.txt",
+    "quote": "if the transportation begins or ends in the United States, generally is $24.10."
+   },
+   {
+    "name": "airAlaskaHawaiiTax2027",
+    "shown": "$12.10",
+    "cite": "Rev. Proc. 2026-35, IRC 4261(c)",
+    "source": "federal/pubs/rp-26-35.txt",
+    "quote": "departures. For calendar year 2027, the rate of tax is $12.10."
    }
   ]
  },
@@ -13264,9 +14527,9 @@
    {
     "name": "petroleum_correct",
     "title": "Petroleum tax: 18 cents a barrel, part barrels by the gallon",
-    "says": "the tax is the nearest cent to 18 cents × gallons ÷ 42, whole barrels cost exactly 18 cents each, and one more gallon never lowers the tax.",
+    "says": "documented prior tax means zero additional tax. Otherwise the tax is the nearest cent to 18 cents × gallons ÷ 42, whole barrels cost exactly 18 cents each, and one more gallon never lowers the tax.",
     "why": "a gallon bears 0.43 cents, so rounding part barrels separately, or rounding barrels to two decimals, would drift.",
-    "limits": "Rev. Proc. 2025-32, sec. 4.45 prints $0.27 for 2026. That figure still contains the expired 9-cent oil spill rate (IRC 4611(f)(2)); see `research/notes-excise.md`.",
+    "limits": "first taxable event only. Documented prior section 4611 tax removes that volume under section 4612(b). Rev. Proc. 2025-32, sec. 4.45 prints $0.27 for 2026. That figure still contains the expired 9-cent oil spill rate (IRC 4611(f)(2)); see `research/notes-excise.md`.",
     "file": "proofs/TaxKernel/Federal/Excise.lean"
    }
   ],
@@ -13289,6 +14552,14 @@
  },
  "SuperfundChemicalTax": {
   "theorems": [
+   {
+    "name": "chemicalTax_all",
+    "title": "Qualifying chemical uses are excluded before the per-ton calculation",
+    "says": "every taxable line uses the printed rate in millionths of a dollar per ton. Every exempt line returns zero.",
+    "why": "a chemical can be taxable in one process and exempt in another.",
+    "limits": "exemption eligibility, certifications and any later diversion must be checked separately.",
+    "file": "proofs/TaxKernel/Federal/Excise.lean"
+   },
    {
     "name": "chemicals_correct",
     "title": "The chemicals table has 42 lines, from 44 cents to $9.74 a ton, and every line rounds correctly",
@@ -13880,20 +15151,12 @@
     "file": "proofs/TaxKernel/Federal/Excise.lean"
    },
    {
-    "name": "PerUnit.correct",
-    "title": "Every per-unit tax is its rate times the quantity, to the nearest cent",
-    "says": "quantity times unit rate, rounded once, halves up. Rates are held in millionths of a dollar, so rates like 18.4 cents or $1.0725 are exact.",
-    "why": "rounding the unit rate itself to cents (for example 18 cents for 18.4) is a real source of error in fuel and excise software.",
+    "name": "excise_years",
+    "title": "Indexed travel and arrow taxes",
+    "says": "the second year raises the domestic charge from $5.30 to $5.50 per segment, international charges to $24.10 or $12.10 and shaft tax from 65 to 67 cents.",
+    "why": "the passenger charge follows the payment year, which can precede travel.",
     "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
-   },
-   {
-    "name": "PerUnit.nonneg_mono",
-    "title": "Per-unit taxes are never negative and grow with the quantity",
-    "says": "as for flat-rate taxes.",
-    "why": "as for flat-rate taxes.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
+    "file": "proofs/TaxKernel/Federal/Excise.lean"
    }
   ],
   "constants": [
@@ -13903,6 +15166,13 @@
     "cite": "Rev. Proc. 2025-32, sec. 4.43; IRC 4161(b)(2)",
     "source": "federal/pubs/rp-25-32.raw.txt",
     "quote": "of a type used in the manufacture of certain arrows is $0.65 per shaft."
+   },
+   {
+    "name": "arrowShaftRate2027",
+    "shown": "$0.67",
+    "cite": "Rev. Proc. 2026-35, IRC 4161(b)",
+    "source": "federal/pubs/rp-26-35.txt",
+    "quote": "of a type used in the manufacture of certain arrows is $0.67 per shaft."
    }
   ]
  },
@@ -13917,36 +15187,35 @@
     "file": "proofs/TaxKernel/Federal/Excise.lean"
    },
    {
-    "name": "Rated.correct",
-    "title": "Table-rate taxes: the chosen line's rate times the amount, to the nearest cent",
-    "says": "for category number n, the tax is the unique whole number of cents nearest to amount times the rate of line n, where that rate is the sum of its cited parts.",
-    "why": "the two things that can go wrong with a rate table are reading the wrong line and rounding the parts separately. Both are excluded for every table at once.",
-    "limits": "that the business picked the right category is outside the kernel.",
-    "file": "proofs/TaxKernel/Tables.lean"
-   },
-   {
-    "name": "Rated.nonneg_mono",
-    "title": "Table-rate taxes are never negative and grow with the amount",
-    "says": "in any category, a non-negative amount gives a non-negative tax and a larger amount never gives a smaller one.",
-    "why": "as for flat-rate taxes.",
+    "name": "excise_eligibility",
+    "title": "Retail markup, military purchases, small firearm producers and cash remittances",
+    "says": "the presumptive markup produces a combined 12.48% before the tire credit. The annual production test excludes ammunition. A qualifying military purchase exempts both. Only physical funding incurs remittance tax.",
+    "why": "a small gun maker can still owe tax on cartridges.",
     "limits": "",
-    "file": "proofs/TaxKernel/Tables.lean"
+    "file": "proofs/TaxKernel/Federal/Excise.lean"
    }
   ],
   "constants": [
-   {
-    "name": "pistolRate",
-    "shown": "10 percent",
-    "cite": "IRC 4181",
-    "source": "federal/usc/sections/s4181.txt",
-    "quote": "Articles taxable at 10 percent— Pistols. Revolvers."
-   },
    {
     "name": "otherFirearmRate",
     "shown": "11 percent",
     "cite": "IRC 4181",
     "source": "federal/usc/sections/s4181.txt",
     "quote": "Articles taxable at 11 percent— Firearms (other than pistols and revolvers). Shells, and cartridges."
+   },
+   {
+    "name": "firearmSmallProducerLimit",
+    "shown": "50",
+    "cite": "IRC 4182(c)",
+    "source": "federal/usc/sections/s4182.txt",
+    "quote": "less than an aggregate of 50 of such articles during the calendar year."
+   },
+   {
+    "name": "pistolRate",
+    "shown": "10 percent",
+    "cite": "IRC 4181",
+    "source": "federal/usc/sections/s4181.txt",
+    "quote": "Articles taxable at 10 percent— Pistols. Revolvers."
    }
   ]
  },
@@ -14216,28 +15485,12 @@
     "file": "proofs/TaxKernel/Federal/Excise.lean"
    },
    {
-    "name": "Flat.correct",
-    "title": "Every flat-rate tax is its rate times the amount, to the nearest cent",
-    "says": "for every amount, the result is the unique whole number of cents nearest to amount times rate, halves up.",
-    "why": "one proof covers every present and future member, so the only thing left to check for a new flat tax is its citation.",
-    "limits": "says nothing about what belongs in the amount.",
-    "file": "proofs/TaxKernel/Families.lean"
-   },
-   {
-    "name": "Flat.nonneg_mono",
-    "title": "Flat-rate taxes are never negative and grow with the amount",
-    "says": "a non-negative amount gives a non-negative tax, and a larger amount never gives a smaller tax.",
-    "why": "these are the two properties published studies of tax software test for (\"metamorphic\" properties); here they are proved for all inputs.",
+    "name": "excise_eligibility",
+    "title": "Retail markup, military purchases, small firearm producers and cash remittances",
+    "says": "the presumptive markup produces a combined 12.48% before the tire credit. The annual production test excludes ammunition. A qualifying military purchase exempts both. Only physical funding incurs remittance tax.",
+    "why": "a small gun maker can still owe tax on cartridges.",
     "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
-   },
-   {
-    "name": "Flat.split",
-    "title": "Splitting an invoice moves a flat-rate tax by at most one cent",
-    "says": "tax on a + b differs from tax on a plus tax on b by no more than one cent.",
-    "why": "shows that splitting transactions is not a way to avoid (or be overcharged) tax, and quantifies the choice that Florida law leaves open.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
+    "file": "proofs/TaxKernel/Federal/Excise.lean"
    }
   ],
   "constants": [
@@ -14719,9 +15972,17 @@
    {
     "name": "sticks_correct",
     "title": "Cigarettes and small cigars: the rate per thousand, prorated to the single piece",
-    "says": "the tax is the nearest cent to pieces × rate ÷ 1,000; exactly $50.33 for a thousand small cigarettes, $105.69 for a thousand large ones, and $10.07 for a carton of 200.",
+    "says": "for ordinary lengths the tax is the nearest cent to pieces × rate ÷ 1,000; exactly $50.33 for a thousand small cigarettes, $105.69 for a thousand large ones, and $10.07 for a carton of 200.",
     "why": "a pack of 20 bears $1.0066. Rounding per pack and multiplying would overcharge a truckload of 500,000 packs by $1,700, so the rule takes the total count.",
     "limits": "",
+    "file": "proofs/TaxKernel/Federal/Alcohol.lean"
+   },
+   {
+    "name": "length_tax",
+    "title": "Long cigarettes, papers and tubes count by started lengths",
+    "says": "long large cigarettes use the small rate on the expanded count. Expand papers and tubes before rounding to packs of fifty.",
+    "why": "crossing 6½ inches triples the count. Only large cigarettes change rate.",
+    "limits": "each entry contains pieces of one length measured in hundredths of an inch. The guarded divisor is 275. The long cigarette rate converts exactly to 5033 cents per thousand.",
     "file": "proofs/TaxKernel/Federal/Alcohol.lean"
    }
   ],
@@ -14746,6 +16007,20 @@
     "cite": "IRC 5701(b)(2)",
     "source": "federal/usc/sections/s5701.txt",
     "quote": "On cigarettes, weighing more than 3 pounds per thousand, $105.69 per thousand"
+   },
+   {
+    "name": "tobaccoLengthLimit",
+    "shown": "6½",
+    "cite": "IRC 5701(b)(2), (c), (d)",
+    "source": "federal/usc/sections/s5701.txt",
+    "quote": "if more than 6½ inches in length, they shall be taxable"
+   },
+   {
+    "name": "tobaccoLengthPiece",
+    "shown": "2¾",
+    "cite": "IRC 5701(b)(2), (c), (d)",
+    "source": "federal/usc/sections/s5701.txt",
+    "quote": "counting each 2¾ inches, or fraction thereof, of the length of each as one cigarette"
    }
   ]
  },
@@ -14782,13 +16057,35 @@
    {
     "name": "papers_correct",
     "title": "Papers and tubes: a started fifty counts in full",
-    "says": "the tax is the nearest cent to k × 3.15 cents (tubes 6.30), where k is the number of pieces divided by 50, rounded up; one paper costs as much as fifty.",
+    "says": "the tax is the nearest cent to k × 3.15 cents (tubes 6.30), where k is the number of ordinary-length pieces divided by 50, rounded up; one paper costs as much as fifty.",
     "why": "the other tobacco taxes are prorated, this one is not.",
     "limits": "",
+    "file": "proofs/TaxKernel/Federal/Alcohol.lean"
+   },
+   {
+    "name": "length_tax",
+    "title": "Long cigarettes, papers and tubes count by started lengths",
+    "says": "long large cigarettes use the small rate on the expanded count. Expand papers and tubes before rounding to packs of fifty.",
+    "why": "crossing 6½ inches triples the count. Only large cigarettes change rate.",
+    "limits": "each entry contains pieces of one length measured in hundredths of an inch. The guarded divisor is 275. The long cigarette rate converts exactly to 5033 cents per thousand.",
     "file": "proofs/TaxKernel/Federal/Alcohol.lean"
    }
   ],
   "constants": [
+   {
+    "name": "tobaccoLengthLimit",
+    "shown": "6½",
+    "cite": "IRC 5701(b)(2), (c), (d)",
+    "source": "federal/usc/sections/s5701.txt",
+    "quote": "if more than 6½ inches in length, they shall be taxable"
+   },
+   {
+    "name": "tobaccoLengthPiece",
+    "shown": "2¾",
+    "cite": "IRC 5701(b)(2), (c), (d)",
+    "source": "federal/usc/sections/s5701.txt",
+    "quote": "counting each 2¾ inches, or fraction thereof, of the length of each as one cigarette"
+   },
    {
     "name": "cigarettePaperStep",
     "shown": "50 papers",
@@ -15071,7 +16368,7 @@
     "title": "A late sales tax return costs $50 or 10%, whichever is more; the $50 governs up to $500.04 of tax",
     "says": "the penalty is the larger of $50 and the nearest cent to 10% of the tax, and it is exactly $50 when the tax is $500.04 or less.",
     "why": "the minimum applies to a return that shows no tax. A dormant business that forgets twelve monthly returns owes $600 in penalties on zero tax.",
-    "limits": "",
+    "limits": "before any reduction by the Department, which is a condition of the rule.",
     "file": "proofs/TaxKernel/Florida/SalesMore.lean"
    },
    {
@@ -16058,10 +17355,10 @@
   "theorems": [
    {
     "name": "remoteSeller_correct",
-    "title": "The remote seller duty starts one cent above $100,000",
-    "says": "the answer is 1 exactly when sales are above $100,000.00, and 0 otherwise.",
-    "why": "\"exceeded\" and \"at least\" differ by one cent, and a threshold test is the easiest place to write the wrong comparison.",
-    "limits": "",
+    "title": "The remote seller duty starts one cent above $100,000, and at once with a place in Florida",
+    "says": "the answer is 1 exactly when the seller has a physical presence or its sales are above $100,000.00, and 0 otherwise. With a warehouse in Florida and $50,000 of sales the answer is 1.",
+    "why": "\"exceeded\" and \"at least\" differ by one cent, and a threshold test is the easiest place to write the wrong comparison. The earlier version told a seller with a Florida warehouse that it need not register.",
+    "limits": "what counts as a physical presence is for the user to judge.",
     "file": "proofs/TaxKernel/Florida/SalesMore.lean"
    }
   ],
@@ -16091,6 +17388,14 @@
     "says": "under 24 hours the surcharge is $1; from 24 hours it is $2 for each started day, and it is always at least what a peer-to-peer rental would pay. The 30-day limit is not in subsection (4), so a member's 31-day use costs $62.00 where a rental company's customer pays $60.00.",
     "why": "the step at 24 hours doubles or quadruples the charge, and the missing limit is easy to add by habit.",
     "limits": "subsection (4) says \"as provided in subsection (2)\", which could be read to bring in the 30-day limit. The rule follows Rule 12A-16.002(4)(b), which states no limit.",
+    "file": "proofs/TaxKernel/Florida/SalesMore.lean"
+   },
+   {
+    "name": "carSurcharge_airport",
+    "title": "A car-sharing member pays no surcharge at an airport; everybody else does",
+    "says": "for a member the surcharge at an airport location is zero for every length of use, for example two hours. The surcharge of a rental company and of a peer-to-peer program is the same at an airport as elsewhere.",
+    "why": "the exception says \"under this subsection\", which is the one about car-sharing members. The earlier version charged the member $1.00.",
+    "limits": "",
     "file": "proofs/TaxKernel/Florida/SalesMore.lean"
    }
   ],
@@ -16144,8 +17449,8 @@
    {
     "name": "itemFees_exact",
     "title": "The three per-item fees are exact: $1.00 a tire, $1.50 a battery, 40 cents a prepaid sale",
-    "says": "for every count the fee is the count times 100, 150 or 40 cents, with no rounding, so charging per sale or per month gives the same total.",
-    "why": "the general per-unit theorem only promises the nearest cent. Here nothing is ever rounded.",
+    "says": "for every count the fee is the count times 100, 150 or 40 cents, with no rounding, so charging per sale or per month gives the same total. A battery that bore the pollutants tax before is not counted: s. 403.7185(1), \"the fee shall not be imposed on any battery which has previously been taxed pursuant to s. 206.9935(2)\". One such battery owes nothing.",
+    "why": "the general per-unit theorem only promises the nearest cent. Here nothing is ever rounded. The earlier version charged $1.50 again on a battery taxed before.",
     "limits": "",
     "file": "proofs/TaxKernel/Florida/SalesMore.lean"
    },
@@ -16181,26 +17486,10 @@
    {
     "name": "itemFees_exact",
     "title": "The three per-item fees are exact: $1.00 a tire, $1.50 a battery, 40 cents a prepaid sale",
-    "says": "for every count the fee is the count times 100, 150 or 40 cents, with no rounding, so charging per sale or per month gives the same total.",
-    "why": "the general per-unit theorem only promises the nearest cent. Here nothing is ever rounded.",
+    "says": "for every count the fee is the count times 100, 150 or 40 cents, with no rounding, so charging per sale or per month gives the same total. A battery that bore the pollutants tax before is not counted: s. 403.7185(1), \"the fee shall not be imposed on any battery which has previously been taxed pursuant to s. 206.9935(2)\". One such battery owes nothing.",
+    "why": "the general per-unit theorem only promises the nearest cent. Here nothing is ever rounded. The earlier version charged $1.50 again on a battery taxed before.",
     "limits": "",
     "file": "proofs/TaxKernel/Florida/SalesMore.lean"
-   },
-   {
-    "name": "PerUnit.correct",
-    "title": "Every per-unit tax is its rate times the quantity, to the nearest cent",
-    "says": "quantity times unit rate, rounded once, halves up. Rates are held in millionths of a dollar, so rates like 18.4 cents or $1.0725 are exact.",
-    "why": "rounding the unit rate itself to cents (for example 18 cents for 18.4) is a real source of error in fuel and excise software.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
-   },
-   {
-    "name": "PerUnit.nonneg_mono",
-    "title": "Per-unit taxes are never negative and grow with the quantity",
-    "says": "as for flat-rate taxes.",
-    "why": "as for flat-rate taxes.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
    }
   ],
   "constants": [
@@ -16218,8 +17507,8 @@
    {
     "name": "itemFees_exact",
     "title": "The three per-item fees are exact: $1.00 a tire, $1.50 a battery, 40 cents a prepaid sale",
-    "says": "for every count the fee is the count times 100, 150 or 40 cents, with no rounding, so charging per sale or per month gives the same total.",
-    "why": "the general per-unit theorem only promises the nearest cent. Here nothing is ever rounded.",
+    "says": "for every count the fee is the count times 100, 150 or 40 cents, with no rounding, so charging per sale or per month gives the same total. A battery that bore the pollutants tax before is not counted: s. 403.7185(1), \"the fee shall not be imposed on any battery which has previously been taxed pursuant to s. 206.9935(2)\". One such battery owes nothing.",
+    "why": "the general per-unit theorem only promises the nearest cent. Here nothing is ever rounded. The earlier version charged $1.50 again on a battery taxed before.",
     "limits": "",
     "file": "proofs/TaxKernel/Florida/SalesMore.lean"
    },
@@ -16308,9 +17597,9 @@
    {
     "name": "leaseholdTax_cliff",
     "title": "The $60 minimum is a cliff: $59.99 of tax is forgiven, $60.00 is due in full",
-    "says": "the tax is either zero or at least $60.00, and it is the full 0.5 mill of the value whenever that reaches $60.00, which happens at a value of $119,990.00.",
-    "why": "it is a threshold, not an exemption. One more dollar of rent can turn a zero bill into $60.",
-    "limits": "",
+    "says": "let k be the months of the lease in the year if this is its last one, and 12 otherwise. The tax is the nearest cent to 0.5 mill of the value times k / 12 if that reaches $60.00, and otherwise zero. For a whole year that happens at a value of $119,990.00. A rent of $400,000 with six months left bears $95.47, not $190.94; a rent of $200,000 with six months left would bear $47.74, so nothing is due.",
+    "why": "it is a threshold, not an exemption. One more dollar of rent can turn a zero bill into $60. The earlier version charged a whole year for a lease that ends in June.",
+    "limits": "two readings are assumptions. The $60 test is applied to the tax for the months, and to the tax rounded to the cent: at a value of $119,990.43 the exact tax is $59.9952, and the rule charges $60.00. The text says only \"the tax due\".",
     "file": "proofs/TaxKernel/Florida/SalesMore.lean"
    }
   ],
@@ -17022,9 +18311,9 @@
    {
     "name": "leaseholdTax_cliff",
     "title": "The $60 minimum is a cliff: $59.99 of tax is forgiven, $60.00 is due in full",
-    "says": "the tax is either zero or at least $60.00, and it is the full 0.5 mill of the value whenever that reaches $60.00, which happens at a value of $119,990.00.",
-    "why": "it is a threshold, not an exemption. One more dollar of rent can turn a zero bill into $60.",
-    "limits": "",
+    "says": "let k be the months of the lease in the year if this is its last one, and 12 otherwise. The tax is the nearest cent to 0.5 mill of the value times k / 12 if that reaches $60.00, and otherwise zero. For a whole year that happens at a value of $119,990.00. A rent of $400,000 with six months left bears $95.47, not $190.94; a rent of $200,000 with six months left would bear $47.74, so nothing is due.",
+    "why": "it is a threshold, not an exemption. One more dollar of rent can turn a zero bill into $60. The earlier version charged a whole year for a lease that ends in June.",
+    "limits": "two readings are assumptions. The $60 test is applied to the tax for the months, and to the tax rounded to the cent: at a value of $119,990.43 the exact tax is $59.9952, and the rule charges $60.00. The text says only \"the tax due\".",
     "file": "proofs/TaxKernel/Florida/SalesMore.lean"
    }
   ],
@@ -17750,7 +19039,7 @@
    {
     "name": "leaseholdPayment_correct",
     "title": "Paying the lease tax early saves 4, 3, 2, 1 or 0 percent, and waiting never saves money",
-    "says": "the amount to pay is the tax less the nearest cent to 4, 3, 2, 1 or 0 percent of it, and it never falls from one period to the next.",
+    "says": "the amount to pay is the tax less the nearest cent to 4, 3, 2, 1 or 0 percent of it, by the later of the two months, and it never falls from one period to the next. $100.00 paid in May with a return filed in June has no discount.",
     "why": "the discount comes off the tax after the $60 test, which the rule makes \"before discount\". A tax of $60.00 paid in January is $57.60 and still due.",
     "limits": "",
     "file": "proofs/TaxKernel/Florida/SalesMore.lean"
@@ -17891,6 +19180,14 @@
     "why": "both rules share a proof that holds for any rate. It would accept the electricity tax at 9.07%, the state rate for satellite television. The need was found by planting that fault (bench/mutation).",
     "limits": "",
     "file": "proofs/TaxKernel/Florida/Utilities.lean"
+   },
+   {
+    "name": "freelancer_correct",
+    "title": "If the engine answers, every line is what the 2026 forms say",
+    "says": "take any accepted input whose amounts are r, c and p cents. Round them to whole dollars and work through `returnByForms`, which is written from the forms in plain arithmetic and uses none of the kernel's rules or rounding functions. Each of the 19 lines of the engine's answer is that number of dollars: profit, the lines of Schedule SE, both limits of the business income deduction, taxable income, tax, total, overpayment and balance due.",
+    "why": "this fixes the answer. A theorem about bounds or single lines would leave room for a line taken from the wrong place; here nothing is left open.",
+    "limits": "\"what the forms say\" is our transcription in `returnByForms`. It was compared with the calculator of an author who saw only the forms, and with every cell of the official Tax Table. The answer supposes that all scope questions were answered truthfully.",
+    "file": "proofs/TaxKernel/Business/Freelancer.lean"
    },
    {
     "name": "Flat.correct",
@@ -18335,9 +19632,9 @@
    {
     "name": "estimate_charges",
     "title": "Short estimates cost 24% a year under the statute; the Department's form charges less",
-    "says": "penalty and interest are each the nearest cent to 12% × underpayment × days / 365. On $10,000 short for 335 days each is $1,101.37, while interest at the floating 2026 rate is $1,009.59: $91.78 less.",
-    "why": "a finding. Statute and form disagree about the interest rate, and s. 220.807 also points to a floating rate \"applicable to this chapter\" of at most 12%. The kernel offers both and shows the price of the question.",
-    "limits": "neither source says whether to divide by 365 or 366 days; 2026 and 2027 have 365.",
+    "says": "penalty and interest are each the nearest cent to 12% × underpayment × days / 365. On $10,000 short for 335 days each is $1,101.37, while interest at the floating 2026 rate is $1,009.59: $91.78 less. With the form's rate the interest is the nearest cent to 12% (days in 2025) or 11% (days from January 2026 to June 2027) × underpayment × days / 365.",
+    "why": "a finding. Statute and form disagree about the interest rate, and s. 220.807 also points to a floating rate \"applicable to this chapter\" of at most 12%. The kernel asks which one to use and shows the price of the question.",
+    "limits": "neither source says whether to divide by 365 or 366 days; 2025 to 2027 have 365. The form does not say whether to use the nine-decimal daily factor of `FloridaInterest`, which can differ by a cent on large amounts.",
     "file": "proofs/TaxKernel/Florida/Filing.lean"
    }
   ],
@@ -18477,27 +19774,41 @@
   "theorems": [
    {
     "name": "underpayment_correct",
-    "title": "Paying 22.5% of the final tax by each date is always enough",
-    "says": "the shortfall is zero exactly when the payment reaches the nearest cent to a quarter of 90% of the tax, and otherwise payment plus shortfall equals that amount.",
-    "why": "the safe share is 90%, not 100%, so a business that estimates 10% too low owes nothing extra.",
-    "limits": "the other escape, paying what last year's income would give at this year's rates, is not modelled.",
+    "title": "Paying an equal part of 90% of the final tax by each date is always enough",
+    "says": "the shortfall is zero exactly when the payment reaches the nearest cent to 90% of the tax divided by the number of instalments, and otherwise payment plus shortfall equals that amount. On $10,000 of tax an instalment must reach $2,250, $3,000, $4,500 or $9,000 for a company that first expects the tax in month 1 to 3, 4 or 5, 6 to 8, or later.",
+    "why": "the safe share is 90%, not 100%, so a business that estimates 10% too low owes nothing extra. An earlier version always divided by four and found no shortfall where a company that started late had paid too little.",
+    "limits": "the other escape, paying what last year's income would give at this year's rates, is a condition of the penalty and interest rules.",
     "file": "proofs/TaxKernel/Florida/Filing.lean"
    }
   ],
   "constants": [
-   {
-    "name": "flEstimatedTaxRequiredShare",
-    "shown": "90 percent",
-    "cite": "s. 220.34(2)(b)1., Fla. Stat. (2026)",
-    "source": "florida/statutes/txt/ch220.txt",
-    "quote": "if the estimated tax were equal to 90 percent of the tax shown on the return for the taxable year"
-   },
    {
     "name": "flEstimatedTaxInstallments",
     "shown": "four",
     "cite": "s. 220.33(1), Fla. Stat. (2026)",
     "source": "florida/statutes/txt/ch220.txt",
     "quote": "the estimated tax shall be paid in four equal installments"
+   },
+   {
+    "name": "flEstimatedTaxInstallmentsMonth4",
+    "shown": "three",
+    "cite": "s. 220.33(2), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch220.txt",
+    "quote": "the estimated tax shall be paid in three equal installments"
+   },
+   {
+    "name": "flEstimatedTaxInstallmentsMonth6",
+    "shown": "two",
+    "cite": "s. 220.33(3), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch220.txt",
+    "quote": "the estimated tax shall be paid in two equal installments"
+   },
+   {
+    "name": "flEstimatedTaxRequiredShare",
+    "shown": "90 percent",
+    "cite": "s. 220.34(2)(b)1., Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch220.txt",
+    "quote": "if the estimated tax were equal to 90 percent of the tax shown on the return for the taxable year"
    }
   ]
  },
@@ -18506,9 +19817,9 @@
    {
     "name": "estimate_charges",
     "title": "Short estimates cost 24% a year under the statute; the Department's form charges less",
-    "says": "penalty and interest are each the nearest cent to 12% × underpayment × days / 365. On $10,000 short for 335 days each is $1,101.37, while interest at the floating 2026 rate is $1,009.59: $91.78 less.",
-    "why": "a finding. Statute and form disagree about the interest rate, and s. 220.807 also points to a floating rate \"applicable to this chapter\" of at most 12%. The kernel offers both and shows the price of the question.",
-    "limits": "neither source says whether to divide by 365 or 366 days; 2026 and 2027 have 365.",
+    "says": "penalty and interest are each the nearest cent to 12% × underpayment × days / 365. On $10,000 short for 335 days each is $1,101.37, while interest at the floating 2026 rate is $1,009.59: $91.78 less. With the form's rate the interest is the nearest cent to 12% (days in 2025) or 11% (days from January 2026 to June 2027) × underpayment × days / 365.",
+    "why": "a finding. Statute and form disagree about the interest rate, and s. 220.807 also points to a floating rate \"applicable to this chapter\" of at most 12%. The kernel asks which one to use and shows the price of the question.",
+    "limits": "neither source says whether to divide by 365 or 366 days; 2025 to 2027 have 365. The form does not say whether to use the nine-decimal daily factor of `FloridaInterest`, which can differ by a cent on large amounts.",
     "file": "proofs/TaxKernel/Florida/Filing.lean"
    }
   ],
@@ -18534,9 +19845,9 @@
    {
     "name": "estimate_charges",
     "title": "Short estimates cost 24% a year under the statute; the Department's form charges less",
-    "says": "penalty and interest are each the nearest cent to 12% × underpayment × days / 365. On $10,000 short for 335 days each is $1,101.37, while interest at the floating 2026 rate is $1,009.59: $91.78 less.",
-    "why": "a finding. Statute and form disagree about the interest rate, and s. 220.807 also points to a floating rate \"applicable to this chapter\" of at most 12%. The kernel offers both and shows the price of the question.",
-    "limits": "neither source says whether to divide by 365 or 366 days; 2026 and 2027 have 365.",
+    "says": "penalty and interest are each the nearest cent to 12% × underpayment × days / 365. On $10,000 short for 335 days each is $1,101.37, while interest at the floating 2026 rate is $1,009.59: $91.78 less. With the form's rate the interest is the nearest cent to 12% (days in 2025) or 11% (days from January 2026 to June 2027) × underpayment × days / 365.",
+    "why": "a finding. Statute and form disagree about the interest rate, and s. 220.807 also points to a floating rate \"applicable to this chapter\" of at most 12%. The kernel asks which one to use and shows the price of the question.",
+    "limits": "neither source says whether to divide by 365 or 366 days; 2025 to 2027 have 365. The form does not say whether to use the nine-decimal daily factor of `FloridaInterest`, which can differ by a cent on large amounts.",
     "file": "proofs/TaxKernel/Florida/Filing.lean"
    }
   ],
@@ -18547,6 +19858,34 @@
     "cite": "s. 220.34(2)(a), Fla. Stat. (2026)",
     "source": "florida/statutes/txt/ch220.txt",
     "quote": "the taxpayer shall be liable for interest at the rate of 12 percent per year"
+   },
+   {
+    "name": "flInterestRate2025",
+    "shown": "12%",
+    "cite": "TIP 26ADM-06",
+    "source": "florida/pubs/TIP_26ADM-06.txt",
+    "quote": "01/01/25 – 12/31/25 12% 0.000328767"
+   },
+   {
+    "name": "flInterestRate2026H1",
+    "shown": "11%",
+    "cite": "Department of Revenue, Tax and Interest Rates",
+    "source": "florida/pubs/page_tax_interest_rates.txt",
+    "quote": "The floating rate of interest is 11% for January 1, 2026 through June 30, 2026."
+   },
+   {
+    "name": "flInterestRate2026H2",
+    "shown": "11%",
+    "cite": "Department of Revenue, Tax and Interest Rates",
+    "source": "florida/pubs/page_tax_interest_rates.txt",
+    "quote": "floating rate of interest is 11% for July 1, 2026 through December 31, 2026."
+   },
+   {
+    "name": "flInterestRate2027H1",
+    "shown": "11%",
+    "cite": "TIP 26ADM-06",
+    "source": "florida/pubs/TIP_26ADM-06.txt",
+    "quote": "The rate of interest for the period January 1, 2027, through June 30, 2027, is 11%."
    },
    {
     "name": "flInterestYearDays",
@@ -18821,9 +20160,9 @@
    {
     "name": "tpp_exemption",
     "title": "Equipment worth $25,000 or less bears no tax, and the exemption counts once per site",
-    "says": "the tax is zero up to $25,000.00 and otherwise is the levy on the excess only. Two sites filed separately never have a larger taxable value than one return for both, and at most $25,000 less.",
+    "says": "with a return on time or waived, the tax is zero up to $25,000.00 and otherwise is the levy on the excess only. Without it, the tax is the levy on the whole value: at 10 mills, equipment worth $50,000 owes $500.00 instead of $250.00. Two sites filed separately never have a larger taxable value than one return for both, and at most $25,000 less.",
     "why": "a business with several shops loses up to $25,000 of exemption per shop if it files one return for all of them. The theorem prices the mistake.",
-    "limits": "vending machines, leased equipment and similar items spread over many places share one exemption. An exemption not claimed on the return is waived for the year; the rule assumes it was claimed.",
+    "limits": "vending machines, leased equipment and similar items spread over many places share one exemption. The rule assumes that the return claimed it.",
     "file": "proofs/TaxKernel/Florida/Filing.lean"
    },
    {
@@ -18842,9 +20181,9 @@
    {
     "name": "nonHomestead_correct",
     "title": "Business property: assessed value never exceeds market value, nor last year's plus 10% (5% from 2027)",
-    "says": "for a prior value in whole dollars, the assessed value is exactly the smaller of market value and 110% (2026) or 105% (2027) of the prior value. The 2027 result is never above the 2026 one.",
+    "says": "for a prior value in whole dollars and no change of ownership, the assessed value is exactly the smaller of market value and 110% (2026) or 105% (2027) of the prior value plus the value of additions. The 2027 result is never above the 2026 one. After a change of ownership or control it is the market value.",
     "why": "the voters halved the cap in November 2026, but the 2026 bills now being paid still use 10%, and the statute book still says 10%. The roll year must be an input.",
-    "limits": "school levies use market value. A change of ownership or control, or an improvement adding 25% or more, removes the cap; that decision is made before calling the rule. A Department bulletin treats the amendment as adopted; certified vote totals were not archived.",
+    "limits": "school levies use market value. A Department bulletin treats the amendment as adopted; certified vote totals were not archived.",
     "file": "proofs/TaxKernel/Florida/Filing.lean"
    },
    {
@@ -18852,6 +20191,14 @@
     "title": "The assessed value can rise in a year when the market value falls",
     "says": "a building assessed at $500,000 last year whose market value drops from $1,000,000 to $900,000 is assessed at $550,000 in 2026. On the 2027 roll it would be $525,000.",
     "why": "a counterexample to \"my value went down, so my tax goes down\". The cap defers increases; it does not cancel them. Owners who budget from market trends are caught by this.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Filing.lean"
+   },
+   {
+    "name": "nonHomestead_reset",
+    "title": "A sale lifts the cap, and an extension comes on top of it",
+    "says": "a building assessed at $500,000 with a market value of $900,000 is assessed at $900,000 after a sale. If it was not sold and got an extension worth $80,000, it is assessed at $630,000 on the 2026 roll and at $605,000 on the 2027 roll.",
+    "why": "a buyer who budgets with the seller's tax bill is surprised in the next year. Both facts were only sentences in the description of the rule before.",
     "limits": "",
     "file": "proofs/TaxKernel/Florida/Filing.lean"
    }
@@ -18878,9 +20225,9 @@
    {
     "name": "tpp_exemption",
     "title": "Equipment worth $25,000 or less bears no tax, and the exemption counts once per site",
-    "says": "the tax is zero up to $25,000.00 and otherwise is the levy on the excess only. Two sites filed separately never have a larger taxable value than one return for both, and at most $25,000 less.",
+    "says": "with a return on time or waived, the tax is zero up to $25,000.00 and otherwise is the levy on the excess only. Without it, the tax is the levy on the whole value: at 10 mills, equipment worth $50,000 owes $500.00 instead of $250.00. Two sites filed separately never have a larger taxable value than one return for both, and at most $25,000 less.",
     "why": "a business with several shops loses up to $25,000 of exemption per shop if it files one return for all of them. The theorem prices the mistake.",
-    "limits": "vending machines, leased equipment and similar items spread over many places share one exemption. An exemption not claimed on the return is waived for the year; the rule assumes it was claimed.",
+    "limits": "vending machines, leased equipment and similar items spread over many places share one exemption. The rule assumes that the return claimed it.",
     "file": "proofs/TaxKernel/Florida/Filing.lean"
    }
   ],
@@ -19047,6 +20394,14 @@
     "file": "proofs/TaxKernel/Florida/Filing.lean"
    },
    {
+    "name": "discount_weekend",
+    "title": "A discount period that ends on a weekend runs to the next working day",
+    "says": "paying c days after a period that ended on a closed day gives the rate of that last day. January 31, 2027 is a Sunday: on a bill of $1,000.00 the owner who pays at the office on Monday, February 1 (day 93) pays $980.00. By mail on that day it is $990.00.",
+    "why": "the earlier version took the discount away a day too early. One day is worth 1% of the bill.",
+    "limits": "whether the last day was a legal holiday, and which day was the next working day, is for the user to say.",
+    "file": "proofs/TaxKernel/Florida/Filing.lean"
+   },
+   {
     "name": "discounted_correct",
     "title": "Waiting never lowers a property tax bill, and a late notice never costs the taxpayer discount",
     "says": "the amount to pay is the tax less the nearest cent to rate × tax; it never falls as the payment day moves later, and never rises when the notice was sent later. With notices sent by November 1 the rates at the ends of the five months are 4, 3, 2, 1 and 0 percent.",
@@ -19102,6 +20457,14 @@
  },
  "FloridaPropertyTaxPayment": {
   "theorems": [
+   {
+    "name": "discount_weekend",
+    "title": "A discount period that ends on a weekend runs to the next working day",
+    "says": "paying c days after a period that ended on a closed day gives the rate of that last day. January 31, 2027 is a Sunday: on a bill of $1,000.00 the owner who pays at the office on Monday, February 1 (day 93) pays $980.00. By mail on that day it is $990.00.",
+    "why": "the earlier version took the discount away a day too early. One day is worth 1% of the bill.",
+    "limits": "whether the last day was a legal holiday, and which day was the next working day, is for the user to say.",
+    "file": "proofs/TaxKernel/Florida/Filing.lean"
+   },
    {
     "name": "discounted_correct",
     "title": "Waiting never lowers a property tax bill, and a late notice never costs the taxpayer discount",
@@ -19166,6 +20529,14 @@
  },
  "FloridaPropertyInstallment": {
   "theorems": [
+   {
+    "name": "plan_arrears",
+    "title": "A missed instalment is added to the next one at its full amount",
+    "says": "for every payment, what is due is the ordinary instalment plus the arrears, unchanged. If last year's and this year's tax are $4,000 and the September payment was missed, December costs $970.00 + $1,000.00 = $1,970.00.",
+    "why": "the discount of the missed payment is lost, but no interest is added before April 1.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Filing.lean"
+   },
    {
     "name": "plan_total",
     "title": "The four instalments of the plan add up to 98.5% of this year's tax less 1.875% of last year's",
@@ -19239,9 +20610,17 @@
    {
     "name": "annualReport_printed",
     "title": "Annual report fees: seven totals on the state's price list equal the sums of the statutory parts",
-    "says": "on time $138.75 (LLC), $150.00 (corporation), $500.00 (limited partnership), $61.25 (nonprofit); after May 1 $538.75, $550.00 and $900.00, and still $61.25 for a nonprofit.",
+    "says": "on time $138.75 (LLC), $150.00 (corporation), $500.00 (limited partnership), $61.25 (nonprofit); received after May 1, and not by a check with a postmark of May 1 or earlier, $538.75, $550.00 and $900.00, and still $61.25 for a nonprofit.",
     "why": "the late charge is about three times the fee and falls on every LLC that forgets, with or without income. The parts come from four chapters; the printed totals confirm that they were combined correctly.",
-    "limits": "the statute excuses the late charge for an entity that was dissolved for not filing and is being reinstated; reinstatement fees are not covered.",
+    "limits": "reinstatement is excluded by a condition of the rule; its fees are not covered.",
+    "file": "proofs/TaxKernel/Florida/Filing.lean"
+   },
+   {
+    "name": "annualReport_postmark",
+    "title": "A check posted by May 1 is on time, even if it arrives later",
+    "says": "for each kind of business the fee with such a check equals the fee by May 1: $138.75 for a limited liability company, not $538.75.",
+    "why": "the earlier version looked only at the day of arrival, which costs $400.",
+    "limits": "the envelope must arrive; the rule is only for checks.",
     "file": "proofs/TaxKernel/Florida/Filing.lean"
    }
   ],
@@ -19275,18 +20654,18 @@
     "quote": "Annual report: $61.25."
    },
    {
-    "name": "flAnnualReportSupplement",
-    "shown": "$88.75",
-    "cite": "s. 607.193(1), Fla. Stat. (2026)",
-    "source": "florida/statutes/txt/ch607.txt",
-    "quote": "an annual supplemental corporate fee of $88.75 is imposed on each business entity"
-   },
-   {
     "name": "flAnnualReportLateCharge",
     "shown": "$400",
     "cite": "s. 607.193(2)(b), Fla. Stat. (2026)",
     "source": "florida/statutes/txt/ch607.txt",
     "quote": "a late charge of $400 shall be imposed if the supplemental corporate fee is remitted after May 1"
+   },
+   {
+    "name": "flAnnualReportSupplement",
+    "shown": "$88.75",
+    "cite": "s. 607.193(1), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch607.txt",
+    "quote": "an annual supplemental corporate fee of $88.75 is imposed on each business entity"
    }
   ]
  },
@@ -19295,7 +20674,7 @@
    {
     "name": "pollutants_correct",
     "title": "Pollutants: the parts add up to 87 cents a barrel of petroleum and $5.059 a gallon of dry-cleaning fluid",
-    "says": "the rates of the six product lines are 87, 7 and 4 cents a barrel and 5.9 cents, 2.5 cents and $5.059 a gallon, and the tax is the nearest cent to quantity times that rate.",
+    "says": "the rates of the seven product lines are 87, 7 and 4 cents a barrel and 5.9 cents, 2.5 cents and $5.059 a gallon, plus a coastal-only category at 2 cents per barrel for qualifying exports and bunkering under s. 206.9941(2), (6), (7). The tax is the nearest cent to quantity times that rate.",
     "why": "which of the four taxes a product bears is the hard part of the return. Adding the wrong ones is the error this rules out: solvents do not bear the barrel taxes, and dry-cleaning fluid is taxed twice.",
     "limits": "the rates are those the Department of Revenue lists as in force; they move with the balances of three trust funds.",
     "file": "proofs/TaxKernel/Florida/Industry.lean"
@@ -20671,7 +22050,7 @@
    {
     "name": "tobaccoProducts_correct",
     "title": "Other tobacco: 85% of the wholesale price, whether tax and surcharge are rounded together or apart, to a cent",
-    "says": "the total is the nearest cent to 85% of the price; tax and surcharge rounded separately differ from it by at most one cent; it never falls as the price rises.",
+    "says": "on first taxable distribution the total is the nearest cent to 85% of the price; tax and surcharge rounded separately differ from it by at most one cent; it never falls as the price rises.",
     "why": "the federal tax is part of the base, so a rise of $1 in federal tax raises the Florida bill by 85 cents. Leaving it out of the price is the expensive mistake here.",
     "limits": "",
     "file": "proofs/TaxKernel/Florida/Industry.lean"
@@ -20701,7 +22080,7 @@
     "title": "Florida drinks tax: gallons times the rate for kind and strength, with each strength limit on the side the statute puts it",
     "says": "the tax is the nearest cent to quantity × rate, in gallons or in litres × 0.26417. 100 gallons of liquor cost $225.00 at 17.258%, $650.00 at 17.259%, still $650.00 at 55.780% and $953.00 at 55.781%. A nine-litre case of 40% liquor costs $15.45 and a case of table wine $5.35.",
     "why": "three limits, two of them inclusive on opposite sides. The Florida Tax Handbook prints the last one as \"55.780% or more\", which the statute does not say; the theorem follows the statute.",
-    "limits": "rounding happens once, on the total entered.",
+    "limits": "rounding happens once on taxable volume. Section 565.12(3) excludes qualifying military exchange sales, so those gallons do not enter the calculation.",
     "file": "proofs/TaxKernel/Florida/Industry.lean"
    },
    {
@@ -21002,7 +22381,7 @@
     "title": "Gaming fees: $2,250,000 a year for slots, $1,000 a card table, and equal shares of any shortfall",
     "says": "the yearly slot fees are $2,250,000, or $250,000 when the licence fee is waived. The shortfall share is the nearest cent to shortfall ÷ facilities and zero when there is no shortfall; all shares together differ from the shortfall by at most half a cent per facility.",
     "why": "a share is by head and not by revenue, so a small casino pays as much of the surcharge as a large one.",
-    "limits": "the statute also prints \"$3 million\" in the sentence before, about the first application; the $2 million follows the Florida Tax Handbook. The amount for 2008-2009 is not in the archive and is an input.",
+    "limits": "the statute also prints \"$3 million\" in the preceding sentence about both initial applications and renewals; the $2 million follows the Florida Tax Handbook. The amount for 2008-2009 is not in the archive and is an input.",
     "file": "proofs/TaxKernel/Florida/Industry.lean"
    }
   ],
@@ -21030,7 +22409,7 @@
     "title": "Gaming fees: $2,250,000 a year for slots, $1,000 a card table, and equal shares of any shortfall",
     "says": "the yearly slot fees are $2,250,000, or $250,000 when the licence fee is waived. The shortfall share is the nearest cent to shortfall ÷ facilities and zero when there is no shortfall; all shares together differ from the shortfall by at most half a cent per facility.",
     "why": "a share is by head and not by revenue, so a small casino pays as much of the surcharge as a large one.",
-    "limits": "the statute also prints \"$3 million\" in the sentence before, about the first application; the $2 million follows the Florida Tax Handbook. The amount for 2008-2009 is not in the archive and is an input.",
+    "limits": "the statute also prints \"$3 million\" in the preceding sentence about both initial applications and renewals; the $2 million follows the Florida Tax Handbook. The amount for 2008-2009 is not in the archive and is an input.",
     "file": "proofs/TaxKernel/Florida/Industry.lean"
    }
   ],
@@ -21115,7 +22494,7 @@
     "title": "Gaming fees: $2,250,000 a year for slots, $1,000 a card table, and equal shares of any shortfall",
     "says": "the yearly slot fees are $2,250,000, or $250,000 when the licence fee is waived. The shortfall share is the nearest cent to shortfall ÷ facilities and zero when there is no shortfall; all shares together differ from the shortfall by at most half a cent per facility.",
     "why": "a share is by head and not by revenue, so a small casino pays as much of the surcharge as a large one.",
-    "limits": "the statute also prints \"$3 million\" in the sentence before, about the first application; the $2 million follows the Florida Tax Handbook. The amount for 2008-2009 is not in the archive and is an input.",
+    "limits": "the statute also prints \"$3 million\" in the preceding sentence about both initial applications and renewals; the $2 million follows the Florida Tax Handbook. The amount for 2008-2009 is not in the archive and is an input.",
     "file": "proofs/TaxKernel/Florida/Industry.lean"
    }
   ],
@@ -21136,7 +22515,7 @@
     "title": "Vehicle dealers: $2 a vehicle and $27 a plate, exactly",
     "says": "500 vehicles cost $1,000 and 10 plates $270; counts of two periods can be added before or after the calculation.",
     "why": "both are plain counts, so what matters is the unit and that returns for parts of a year add up.",
-    "limits": "which vehicles count is decided by whoever types the number.",
+    "limits": "the counts include only covered consumers and dealer plates purchased under s. 320.08(12). An ordinary six-month lease with repair liability alone does not qualify. A lease-purchase agreement qualifies without the one-year test.",
     "file": "proofs/TaxKernel/Florida/Industry.lean"
    }
   ],
@@ -21157,7 +22536,7 @@
     "title": "Vehicle dealers: $2 a vehicle and $27 a plate, exactly",
     "says": "500 vehicles cost $1,000 and 10 plates $270; counts of two periods can be added before or after the calculation.",
     "why": "both are plain counts, so what matters is the unit and that returns for parts of a year add up.",
-    "limits": "which vehicles count is decided by whoever types the number.",
+    "limits": "the counts include only covered consumers and dealer plates purchased under s. 320.08(12). An ordinary six-month lease with repair liability alone does not qualify. A lease-purchase agreement qualifies without the one-year test.",
     "file": "proofs/TaxKernel/Florida/Industry.lean"
    }
   ],
@@ -24245,39 +25624,30 @@
  "MiamiBeachResortTaxRooms": {
   "theorems": [
    {
+    "name": "resort_amount",
+    "title": "The minimum applies to each transaction before cent rounding",
+    "says": "each of the three cities charges zero below 50 cents, then 4% on rent or 2% on food rounded to the nearest cent.",
+    "why": "at 49 cents the old rules charged two cents or one cent. The tests also guard the first taxable price.",
+    "limits": "",
+    "file": "proofs/TaxKernel/MiamiDade/Local.lean"
+   },
+   {
     "name": "city_rates",
     "title": "Each city's resort tax, credit and fraud penalty uses the rate of its own code",
     "says": "worked amounts on $1,000.00, written from the words of the codes and not from the constants: $40.00 on rooms and $20.00 on food and drink in each of the three cities; $20.00 kept by a Bal Harbour operator who pays on time; $250.00 for fraud in Surfside and in Bal Harbour. A deed for $1,000.00 owes $6.00 state tax and $4.50 surtax.",
     "why": "these rules share proofs that hold for any rate. They would accept 4% on a restaurant meal, twice the tax. The need was found by planting such faults (bench/mutation).",
     "limits": "",
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
-   },
-   {
-    "name": "Flat.correct",
-    "title": "Every flat-rate tax is its rate times the amount, to the nearest cent",
-    "says": "for every amount, the result is the unique whole number of cents nearest to amount times rate, halves up.",
-    "why": "one proof covers every present and future member, so the only thing left to check for a new flat tax is its citation.",
-    "limits": "says nothing about what belongs in the amount.",
-    "file": "proofs/TaxKernel/Families.lean"
-   },
-   {
-    "name": "Flat.nonneg_mono",
-    "title": "Flat-rate taxes are never negative and grow with the amount",
-    "says": "a non-negative amount gives a non-negative tax, and a larger amount never gives a smaller tax.",
-    "why": "these are the two properties published studies of tax software test for (\"metamorphic\" properties); here they are proved for all inputs.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
-   },
-   {
-    "name": "Flat.split",
-    "title": "Splitting an invoice moves a flat-rate tax by at most one cent",
-    "says": "tax on a + b differs from tax on a plus tax on b by no more than one cent.",
-    "why": "shows that splitting transactions is not a way to avoid (or be overcharged) tax, and quantifies the choice that Florida law leaves open.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
    }
   ],
   "constants": [
+   {
+    "name": "mdcResortMinimum",
+    "shown": "$0.50",
+    "cite": "Miami Beach resort tax guide (2024), exemptions; Bal Harbour packet item 4(a); Surfside s. 70-110",
+    "source": "miami-dade/pubs/miamibeach-resort-tax-2024.txt",
+    "quote": "Any transaction involving rent or sales price of less than $0.50"
+   },
    {
     "name": "mdcMiamiBeachRoomRate",
     "shown": "4%",
@@ -24290,39 +25660,30 @@
  "MiamiBeachResortTaxFood": {
   "theorems": [
    {
+    "name": "resort_amount",
+    "title": "The minimum applies to each transaction before cent rounding",
+    "says": "each of the three cities charges zero below 50 cents, then 4% on rent or 2% on food rounded to the nearest cent.",
+    "why": "at 49 cents the old rules charged two cents or one cent. The tests also guard the first taxable price.",
+    "limits": "",
+    "file": "proofs/TaxKernel/MiamiDade/Local.lean"
+   },
+   {
     "name": "city_rates",
     "title": "Each city's resort tax, credit and fraud penalty uses the rate of its own code",
     "says": "worked amounts on $1,000.00, written from the words of the codes and not from the constants: $40.00 on rooms and $20.00 on food and drink in each of the three cities; $20.00 kept by a Bal Harbour operator who pays on time; $250.00 for fraud in Surfside and in Bal Harbour. A deed for $1,000.00 owes $6.00 state tax and $4.50 surtax.",
     "why": "these rules share proofs that hold for any rate. They would accept 4% on a restaurant meal, twice the tax. The need was found by planting such faults (bench/mutation).",
     "limits": "",
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
-   },
-   {
-    "name": "Flat.correct",
-    "title": "Every flat-rate tax is its rate times the amount, to the nearest cent",
-    "says": "for every amount, the result is the unique whole number of cents nearest to amount times rate, halves up.",
-    "why": "one proof covers every present and future member, so the only thing left to check for a new flat tax is its citation.",
-    "limits": "says nothing about what belongs in the amount.",
-    "file": "proofs/TaxKernel/Families.lean"
-   },
-   {
-    "name": "Flat.nonneg_mono",
-    "title": "Flat-rate taxes are never negative and grow with the amount",
-    "says": "a non-negative amount gives a non-negative tax, and a larger amount never gives a smaller tax.",
-    "why": "these are the two properties published studies of tax software test for (\"metamorphic\" properties); here they are proved for all inputs.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
-   },
-   {
-    "name": "Flat.split",
-    "title": "Splitting an invoice moves a flat-rate tax by at most one cent",
-    "says": "tax on a + b differs from tax on a plus tax on b by no more than one cent.",
-    "why": "shows that splitting transactions is not a way to avoid (or be overcharged) tax, and quantifies the choice that Florida law leaves open.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
    }
   ],
   "constants": [
+   {
+    "name": "mdcResortMinimum",
+    "shown": "$0.50",
+    "cite": "Miami Beach resort tax guide (2024), exemptions; Bal Harbour packet item 4(a); Surfside s. 70-110",
+    "source": "miami-dade/pubs/miamibeach-resort-tax-2024.txt",
+    "quote": "Any transaction involving rent or sales price of less than $0.50"
+   },
    {
     "name": "mdcMiamiBeachFoodRate",
     "shown": "2%",
@@ -24335,39 +25696,30 @@
  "BalHarbourResortTaxRooms": {
   "theorems": [
    {
+    "name": "resort_amount",
+    "title": "The minimum applies to each transaction before cent rounding",
+    "says": "each of the three cities charges zero below 50 cents, then 4% on rent or 2% on food rounded to the nearest cent.",
+    "why": "at 49 cents the old rules charged two cents or one cent. The tests also guard the first taxable price.",
+    "limits": "",
+    "file": "proofs/TaxKernel/MiamiDade/Local.lean"
+   },
+   {
     "name": "city_rates",
     "title": "Each city's resort tax, credit and fraud penalty uses the rate of its own code",
     "says": "worked amounts on $1,000.00, written from the words of the codes and not from the constants: $40.00 on rooms and $20.00 on food and drink in each of the three cities; $20.00 kept by a Bal Harbour operator who pays on time; $250.00 for fraud in Surfside and in Bal Harbour. A deed for $1,000.00 owes $6.00 state tax and $4.50 surtax.",
     "why": "these rules share proofs that hold for any rate. They would accept 4% on a restaurant meal, twice the tax. The need was found by planting such faults (bench/mutation).",
     "limits": "",
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
-   },
-   {
-    "name": "Flat.correct",
-    "title": "Every flat-rate tax is its rate times the amount, to the nearest cent",
-    "says": "for every amount, the result is the unique whole number of cents nearest to amount times rate, halves up.",
-    "why": "one proof covers every present and future member, so the only thing left to check for a new flat tax is its citation.",
-    "limits": "says nothing about what belongs in the amount.",
-    "file": "proofs/TaxKernel/Families.lean"
-   },
-   {
-    "name": "Flat.nonneg_mono",
-    "title": "Flat-rate taxes are never negative and grow with the amount",
-    "says": "a non-negative amount gives a non-negative tax, and a larger amount never gives a smaller tax.",
-    "why": "these are the two properties published studies of tax software test for (\"metamorphic\" properties); here they are proved for all inputs.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
-   },
-   {
-    "name": "Flat.split",
-    "title": "Splitting an invoice moves a flat-rate tax by at most one cent",
-    "says": "tax on a + b differs from tax on a plus tax on b by no more than one cent.",
-    "why": "shows that splitting transactions is not a way to avoid (or be overcharged) tax, and quantifies the choice that Florida law leaves open.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
    }
   ],
   "constants": [
+   {
+    "name": "mdcResortMinimum",
+    "shown": "$0.50",
+    "cite": "Miami Beach resort tax guide (2024), exemptions; Bal Harbour packet item 4(a); Surfside s. 70-110",
+    "source": "miami-dade/pubs/miamibeach-resort-tax-2024.txt",
+    "quote": "Any transaction involving rent or sales price of less than $0.50"
+   },
    {
     "name": "mdcBalHarbourRoomRate",
     "shown": "4%",
@@ -24380,39 +25732,30 @@
  "BalHarbourResortTaxFood": {
   "theorems": [
    {
+    "name": "resort_amount",
+    "title": "The minimum applies to each transaction before cent rounding",
+    "says": "each of the three cities charges zero below 50 cents, then 4% on rent or 2% on food rounded to the nearest cent.",
+    "why": "at 49 cents the old rules charged two cents or one cent. The tests also guard the first taxable price.",
+    "limits": "",
+    "file": "proofs/TaxKernel/MiamiDade/Local.lean"
+   },
+   {
     "name": "city_rates",
     "title": "Each city's resort tax, credit and fraud penalty uses the rate of its own code",
     "says": "worked amounts on $1,000.00, written from the words of the codes and not from the constants: $40.00 on rooms and $20.00 on food and drink in each of the three cities; $20.00 kept by a Bal Harbour operator who pays on time; $250.00 for fraud in Surfside and in Bal Harbour. A deed for $1,000.00 owes $6.00 state tax and $4.50 surtax.",
     "why": "these rules share proofs that hold for any rate. They would accept 4% on a restaurant meal, twice the tax. The need was found by planting such faults (bench/mutation).",
     "limits": "",
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
-   },
-   {
-    "name": "Flat.correct",
-    "title": "Every flat-rate tax is its rate times the amount, to the nearest cent",
-    "says": "for every amount, the result is the unique whole number of cents nearest to amount times rate, halves up.",
-    "why": "one proof covers every present and future member, so the only thing left to check for a new flat tax is its citation.",
-    "limits": "says nothing about what belongs in the amount.",
-    "file": "proofs/TaxKernel/Families.lean"
-   },
-   {
-    "name": "Flat.nonneg_mono",
-    "title": "Flat-rate taxes are never negative and grow with the amount",
-    "says": "a non-negative amount gives a non-negative tax, and a larger amount never gives a smaller tax.",
-    "why": "these are the two properties published studies of tax software test for (\"metamorphic\" properties); here they are proved for all inputs.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
-   },
-   {
-    "name": "Flat.split",
-    "title": "Splitting an invoice moves a flat-rate tax by at most one cent",
-    "says": "tax on a + b differs from tax on a plus tax on b by no more than one cent.",
-    "why": "shows that splitting transactions is not a way to avoid (or be overcharged) tax, and quantifies the choice that Florida law leaves open.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
    }
   ],
   "constants": [
+   {
+    "name": "mdcResortMinimum",
+    "shown": "$0.50",
+    "cite": "Miami Beach resort tax guide (2024), exemptions; Bal Harbour packet item 4(a); Surfside s. 70-110",
+    "source": "miami-dade/pubs/miamibeach-resort-tax-2024.txt",
+    "quote": "Any transaction involving rent or sales price of less than $0.50"
+   },
    {
     "name": "mdcBalHarbourFoodRate",
     "shown": "2%",
@@ -24425,39 +25768,30 @@
  "SurfsideResortTaxRooms": {
   "theorems": [
    {
+    "name": "resort_amount",
+    "title": "The minimum applies to each transaction before cent rounding",
+    "says": "each of the three cities charges zero below 50 cents, then 4% on rent or 2% on food rounded to the nearest cent.",
+    "why": "at 49 cents the old rules charged two cents or one cent. The tests also guard the first taxable price.",
+    "limits": "",
+    "file": "proofs/TaxKernel/MiamiDade/Local.lean"
+   },
+   {
     "name": "city_rates",
     "title": "Each city's resort tax, credit and fraud penalty uses the rate of its own code",
     "says": "worked amounts on $1,000.00, written from the words of the codes and not from the constants: $40.00 on rooms and $20.00 on food and drink in each of the three cities; $20.00 kept by a Bal Harbour operator who pays on time; $250.00 for fraud in Surfside and in Bal Harbour. A deed for $1,000.00 owes $6.00 state tax and $4.50 surtax.",
     "why": "these rules share proofs that hold for any rate. They would accept 4% on a restaurant meal, twice the tax. The need was found by planting such faults (bench/mutation).",
     "limits": "",
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
-   },
-   {
-    "name": "Flat.correct",
-    "title": "Every flat-rate tax is its rate times the amount, to the nearest cent",
-    "says": "for every amount, the result is the unique whole number of cents nearest to amount times rate, halves up.",
-    "why": "one proof covers every present and future member, so the only thing left to check for a new flat tax is its citation.",
-    "limits": "says nothing about what belongs in the amount.",
-    "file": "proofs/TaxKernel/Families.lean"
-   },
-   {
-    "name": "Flat.nonneg_mono",
-    "title": "Flat-rate taxes are never negative and grow with the amount",
-    "says": "a non-negative amount gives a non-negative tax, and a larger amount never gives a smaller tax.",
-    "why": "these are the two properties published studies of tax software test for (\"metamorphic\" properties); here they are proved for all inputs.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
-   },
-   {
-    "name": "Flat.split",
-    "title": "Splitting an invoice moves a flat-rate tax by at most one cent",
-    "says": "tax on a + b differs from tax on a plus tax on b by no more than one cent.",
-    "why": "shows that splitting transactions is not a way to avoid (or be overcharged) tax, and quantifies the choice that Florida law leaves open.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
    }
   ],
   "constants": [
+   {
+    "name": "mdcResortMinimum",
+    "shown": "$0.50",
+    "cite": "Miami Beach resort tax guide (2024), exemptions; Bal Harbour packet item 4(a); Surfside s. 70-110",
+    "source": "miami-dade/pubs/miamibeach-resort-tax-2024.txt",
+    "quote": "Any transaction involving rent or sales price of less than $0.50"
+   },
    {
     "name": "mdcSurfsideRoomRate",
     "shown": "four percent",
@@ -24470,39 +25804,30 @@
  "SurfsideResortTaxFood": {
   "theorems": [
    {
+    "name": "resort_amount",
+    "title": "The minimum applies to each transaction before cent rounding",
+    "says": "each of the three cities charges zero below 50 cents, then 4% on rent or 2% on food rounded to the nearest cent.",
+    "why": "at 49 cents the old rules charged two cents or one cent. The tests also guard the first taxable price.",
+    "limits": "",
+    "file": "proofs/TaxKernel/MiamiDade/Local.lean"
+   },
+   {
     "name": "city_rates",
     "title": "Each city's resort tax, credit and fraud penalty uses the rate of its own code",
     "says": "worked amounts on $1,000.00, written from the words of the codes and not from the constants: $40.00 on rooms and $20.00 on food and drink in each of the three cities; $20.00 kept by a Bal Harbour operator who pays on time; $250.00 for fraud in Surfside and in Bal Harbour. A deed for $1,000.00 owes $6.00 state tax and $4.50 surtax.",
     "why": "these rules share proofs that hold for any rate. They would accept 4% on a restaurant meal, twice the tax. The need was found by planting such faults (bench/mutation).",
     "limits": "",
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
-   },
-   {
-    "name": "Flat.correct",
-    "title": "Every flat-rate tax is its rate times the amount, to the nearest cent",
-    "says": "for every amount, the result is the unique whole number of cents nearest to amount times rate, halves up.",
-    "why": "one proof covers every present and future member, so the only thing left to check for a new flat tax is its citation.",
-    "limits": "says nothing about what belongs in the amount.",
-    "file": "proofs/TaxKernel/Families.lean"
-   },
-   {
-    "name": "Flat.nonneg_mono",
-    "title": "Flat-rate taxes are never negative and grow with the amount",
-    "says": "a non-negative amount gives a non-negative tax, and a larger amount never gives a smaller tax.",
-    "why": "these are the two properties published studies of tax software test for (\"metamorphic\" properties); here they are proved for all inputs.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
-   },
-   {
-    "name": "Flat.split",
-    "title": "Splitting an invoice moves a flat-rate tax by at most one cent",
-    "says": "tax on a + b differs from tax on a plus tax on b by no more than one cent.",
-    "why": "shows that splitting transactions is not a way to avoid (or be overcharged) tax, and quantifies the choice that Florida law leaves open.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
    }
   ],
   "constants": [
+   {
+    "name": "mdcResortMinimum",
+    "shown": "$0.50",
+    "cite": "Miami Beach resort tax guide (2024), exemptions; Bal Harbour packet item 4(a); Surfside s. 70-110",
+    "source": "miami-dade/pubs/miamibeach-resort-tax-2024.txt",
+    "quote": "Any transaction involving rent or sales price of less than $0.50"
+   },
    {
     "name": "mdcSurfsideFoodRate",
     "shown": "two percent",
@@ -24524,6 +25849,13 @@
    }
   ],
   "constants": [
+   {
+    "name": "mdcResortMinimum",
+    "shown": "$0.50",
+    "cite": "Miami Beach resort tax guide (2024), exemptions; Bal Harbour packet item 4(a); Surfside s. 70-110",
+    "source": "miami-dade/pubs/miamibeach-resort-tax-2024.txt",
+    "quote": "Any transaction involving rent or sales price of less than $0.50"
+   },
    {
     "name": "mdcMiamiBeachRoomRate",
     "shown": "4%",
@@ -24624,7 +25956,7 @@
    {
     "name": "room_total_rates",
     "title": "All taxes on a room: 13% in most of the county, 14% in Miami Beach, 11% in Bal Harbour and Surfside",
-    "says": "the sum of the separately rounded taxes is within two cents of 13% of the rent in most of the county, one and a half cents of 14% in Miami Beach and one cent of 11% in Bal Harbour and Surfside.",
+    "says": "the sum of the separately rounded taxes is within two cents of 13% of the rent in most of the county, one and a half cents of 14% in Miami Beach and one cent of 11% in Bal Harbour and Surfside. Below 50 cents the city rates drop out, leaving 10% and 7% respectively.",
     "why": "these are the rates a hotel quotes. Two of the three differ from the usual 13%.",
     "limits": "the state tax and surtax are rounded together here, as in the state's rule for one sale.",
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
@@ -24659,6 +25991,13 @@
     "cite": "s. 212.05(1)(a)1.a., Fla. Stat. (2026)",
     "source": "florida/statutes/txt/ch212.txt",
     "quote": "At the rate of 6 percent of the sales price of each item or article of tangible personal property when sold at retail in this state"
+   },
+   {
+    "name": "mdcResortMinimum",
+    "shown": "$0.50",
+    "cite": "Miami Beach resort tax guide (2024), exemptions; Bal Harbour packet item 4(a); Surfside s. 70-110",
+    "source": "miami-dade/pubs/miamibeach-resort-tax-2024.txt",
+    "quote": "Any transaction involving rent or sales price of less than $0.50"
    },
    {
     "name": "mdcMiamiBeachRoomRate",
@@ -24707,11 +26046,19 @@
  "HomelessDomesticViolenceTax": {
   "theorems": [
    {
+    "name": "homeless_period",
+    "title": "Which food sales bear the one percent tax",
+    "says": "the annual branch tests last year's revenue. January uses the prior status. Startups collect through day 45 and then use the projection result. Resort cities remain excluded in all periods.",
+    "why": "a formerly exempt restaurant with $500,000 last year owes zero on a $100 January sale, then $1 in February.",
+    "limits": "",
+    "file": "proofs/TaxKernel/MiamiDade/Local.lean"
+   },
+   {
     "name": "homelessTax_correct",
     "title": "The 1% tax starts one cent above $400,000 of last year's revenue, and only outside the resort-tax cities",
     "says": "at $400,000.00 or less nothing is due; at $400,000.01 the tax is the nearest cent to 1% of the sales; in Miami Beach, Bal Harbour and Surfside it is always zero.",
     "why": "the threshold is a cliff on revenue, not on taxable sales: crossing it by a cent makes every later sale taxable. \"Less than\" instead of \"or less\" would be wrong at the edge.",
-    "limits": "a change of status takes effect on February 1 of the next year; the caller supplies the revenue year that governs the sale.",
+    "limits": "this is the annual branch effective February 1. January and startup periods are covered by homeless_period.",
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
    },
    {
@@ -24725,18 +26072,18 @@
   ],
   "constants": [
    {
-    "name": "mdcHomelessTaxRevenueLimit",
-    "shown": "$400,000",
-    "cite": "s. 212.0306(2)(a)1., Fla. Stat. (2026)",
-    "source": "florida/statutes/txt/ch212.txt",
-    "quote": "that had gross annual revenues of $400,000 or less in the previous calendar year, are exempt from the tax authorized by paragraph (1)(b)"
-   },
-   {
     "name": "mdcHomelessTaxRate",
     "shown": "1 percent",
     "cite": "s. 212.0306(1)(b), Fla. Stat. (2026)",
     "source": "florida/statutes/txt/ch212.txt",
     "quote": "At the rate of 1 percent on the sale of food, beverages, or alcoholic beverages in establishments that are licensed by the state to sell alcoholic beverages for consumption on the premises, except for hotels and motels"
+   },
+   {
+    "name": "mdcHomelessTaxRevenueLimit",
+    "shown": "$400,000",
+    "cite": "s. 212.0306(2)(a)1., Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch212.txt",
+    "quote": "that had gross annual revenues of $400,000 or less in the previous calendar year, are exempt from the tax authorized by paragraph (1)(b)"
    }
   ]
  },
@@ -25243,7 +26590,7 @@
    {
     "name": "closing_total",
     "title": "Buying property: which taxes, and what they add up to",
-    "says": "for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt; and the amount withheld is ForeignSellerWithholding if the seller is a foreign person, otherwise zero.",
+    "says": "for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt, taken as new debt that is fully secured by the property; and the amount withheld is ForeignSellerWithholding if the seller is a foreign person, otherwise zero.",
     "why": "MiamiDadeDeedTax was proved on the county's official examples with and without the surtax. The plan must agree with it.",
     "limits": "",
     "file": "proofs/TaxKernel/Business/Cases.lean"
@@ -26660,8 +28007,24 @@
    {
     "name": "fuelOil_correct",
     "title": "Fuel oil above 40 cents a gallon: the 10% rate never matters, the tax is 4 cents a gallon",
-    "says": "the tax is the smaller of the reported percentage of the price and 4 cents a gallon, each to the nearest cent. In the unincorporated area (10%), once the price is at least 40 cents a gallon, it equals the 4-cent amount, the same as in the cities that reported \"$.04/gal\".",
+    "says": "for non-engine use the tax is the smaller of the reported percentage of the price and 4 cents a gallon, each to the nearest cent. In the unincorporated area (10%), once the price is at least 40 cents a gallon, it equals the 4-cent amount, the same as in the cities that reported \"$.04/gal\".",
     "why": "taking the database's \"10%\" at face value would overcharge fuel oil about tenfold at current prices.",
+    "limits": "",
+    "file": "proofs/TaxKernel/MiamiDade/Local.lean"
+   },
+   {
+    "name": "fuelOil_amount",
+    "title": "Engine fuel is exempt before applying the gallon cap",
+    "says": "every engine purchase owes zero. Otherwise the table percentage and four-cent cap apply.",
+    "why": "100 gallons of kerosene costing $300 for a Miami engine formerly incurred $4.",
+    "limits": "",
+    "file": "proofs/TaxKernel/MiamiDade/Local.lean"
+   },
+   {
+    "name": "fuelOil_by_place",
+    "title": "Fuel oil across all 26 percentage locations",
+    "says": "engine fuel is free, five places charge zero, Surfside charges 5% and all others charge 10%, subject to the gallon ceiling.",
+    "why": "fixes the result without using the implementation’s rate table in the statement.",
     "limits": "",
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
    }
@@ -26871,7 +28234,7 @@
    {
     "name": "fuelOil_correct",
     "title": "Fuel oil above 40 cents a gallon: the 10% rate never matters, the tax is 4 cents a gallon",
-    "says": "the tax is the smaller of the reported percentage of the price and 4 cents a gallon, each to the nearest cent. In the unincorporated area (10%), once the price is at least 40 cents a gallon, it equals the 4-cent amount, the same as in the cities that reported \"$.04/gal\".",
+    "says": "for non-engine use the tax is the smaller of the reported percentage of the price and 4 cents a gallon, each to the nearest cent. In the unincorporated area (10%), once the price is at least 40 cents a gallon, it equals the 4-cent amount, the same as in the cities that reported \"$.04/gal\".",
     "why": "taking the database's \"10%\" at face value would overcharge fuel oil about tenfold at current prices.",
     "limits": "",
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
@@ -27328,9 +28691,9 @@
    },
    {
     "name": "transfer_county",
-    "title": "For county receipts the $3 minimum never applies",
-    "says": "for every category, area and size in the schedule, the transfer fee is above the $3 minimum: the smaller of $25 and 10% of the tax.",
-    "why": "connects two rules. It shows that one branch of the transfer fee is dead for the county and exists only for other governments' receipts.",
+    "title": "The maximum county transfer fee clears the $3 floor",
+    "says": "for every category, area and size in the schedule, the maximum transfer fee is the smaller of $25 and 10% of the tax rounded to cents.",
+    "why": "the county schedule already puts the maximum charge above the floor. A lower local charge can still trigger the floor.",
     "limits": "relies on the 2012 amounts.",
     "file": "proofs/TaxKernel/MiamiDade/BusinessTax.lean"
    }
@@ -27926,8 +29289,16 @@
  "LocalBusinessTaxTransferFee": {
   "theorems": [
    {
+    "name": "transfer_amount",
+    "title": "A lower local transfer fee applies within the statutory bounds",
+    "says": "the local charge is bounded below by $3 and above by the greater of $3 and the lesser of $25 and a tenth of the tax rounded to cents.",
+    "why": "applying the maximum automatically would overcharge a transfer where the county sets a smaller fee. The next two theorems cover the maximum.",
+    "limits": "",
+    "file": "proofs/TaxKernel/MiamiDade/BusinessTax.lean"
+   },
+   {
     "name": "transfer_correct",
-    "title": "Transfer fee: 10% of the tax, held between $3 and $25",
+    "title": "Maximum transfer fee: 10% of the tax, held between $3 and $25",
     "says": "the fee is the nearest cent to 10% of the tax, raised to $3 or cut to $25. The minimum matters only for a tax below $29.95 and the maximum from $249.95 on. A $20 tax still pays $3, which is 15% of it.",
     "why": "the minimum overrides the 10% limit in the same sentence of the statute; the reading matters only for very small municipal receipts.",
     "limits": "the county may charge less than 10%.",
@@ -27935,21 +29306,14 @@
    },
    {
     "name": "transfer_county",
-    "title": "For county receipts the $3 minimum never applies",
-    "says": "for every category, area and size in the schedule, the transfer fee is above the $3 minimum: the smaller of $25 and 10% of the tax.",
-    "why": "connects two rules. It shows that one branch of the transfer fee is dead for the county and exists only for other governments' receipts.",
+    "title": "The maximum county transfer fee clears the $3 floor",
+    "says": "for every category, area and size in the schedule, the maximum transfer fee is the smaller of $25 and 10% of the tax rounded to cents.",
+    "why": "the county schedule already puts the maximum charge above the floor. A lower local charge can still trigger the floor.",
     "limits": "relies on the 2012 amounts.",
     "file": "proofs/TaxKernel/MiamiDade/BusinessTax.lean"
    }
   ],
   "constants": [
-   {
-    "name": "mdcLbtTransferRate",
-    "shown": "10 percent",
-    "cite": "s. 205.033(2), (3), Fla. Stat. (2026)",
-    "source": "florida/statutes/txt/ch205.txt",
-    "quote": "upon payment of a transfer fee of up to 10 percent of the annual business tax, but not less than $3 nor more than $25"
-   },
    {
     "name": "mdcLbtTransferLeast",
     "shown": "$3",
@@ -27960,6 +29324,13 @@
    {
     "name": "mdcLbtTransferMost",
     "shown": "$25",
+    "cite": "s. 205.033(2), (3), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch205.txt",
+    "quote": "upon payment of a transfer fee of up to 10 percent of the annual business tax, but not less than $3 nor more than $25"
+   },
+   {
+    "name": "mdcLbtTransferRate",
+    "shown": "10 percent",
     "cite": "s. 205.033(2), (3), Fla. Stat. (2026)",
     "source": "florida/statutes/txt/ch205.txt",
     "quote": "upon payment of a transfer fee of up to 10 percent of the annual business tax, but not less than $3 nor more than $25"

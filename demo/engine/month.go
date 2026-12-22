@@ -35,7 +35,7 @@ func (c *Company) PropertyBill() Money {
 func (c *Company) planProperty(m int, text string) {
 	v := int64(c.Facts.Building)
 	bill := c.desk.ask("This year's bill", "bill_near_exact", "PropertyTaxBill2026", v, v, c.Facts.Area)
-	need := c.desk.ask("The bill, paid at the end of "+short(m), "discounted_correct", "FloridaPropertyTaxPayment", bill.Value, noticeDay, propertyDay(m))
+	need := c.desk.ask("The bill, paid at the end of "+short(m), "discounted_correct", "FloridaPropertyTaxPayment", bill.Value, noticeDay, propertyDay(m), 0)
 	have, _ := c.due("property")
 	c.owe(c.propertyDue().because(bill, need), PropertyTaxCost, need.Money()-have.Amount, text)
 }
@@ -225,6 +225,25 @@ func (c *Company) RunPayroll() error {
 	return c.err()
 }
 
+// regular is what the present month's regular orders bring and what their materials cost.
+func (c *Company) regular() (sales, materials Money) {
+	sales, materials = c.Facts.Sales[c.Month+1], c.Facts.Materials[c.Month]
+	if c.HireMonth != NoHire && c.HireMonth <= c.Month {
+		sales, materials = sales+c.Facts.HireSales, materials+c.Facts.HireMaterials
+	}
+	return sales, materials
+}
+
+// ToCome is what the end of this month will still book: the orders to be invoiced, without sales tax, and the materials, rent, power and insurance to be
+// paid. Both are zero when the year is closed. Until then the profit lacks them, and after the payroll it looks much too low.
+func (c *Company) ToCome() (orders, costs Money) {
+	if c.Month >= Settled {
+		return 0, 0
+	}
+	orders, materials := c.regular()
+	return orders, materials + c.Facts.Overheads
+}
+
 // FinishMonth delivers the month's orders, pays the ordinary costs and every tax that falls due, and brings the reserve for income tax up to date. After
 // December it also pays what is left.
 func (c *Company) FinishMonth() error {
@@ -232,10 +251,7 @@ func (c *Company) FinishMonth() error {
 		return ErrNotNow
 	}
 	m := c.Month
-	sales, materials := c.Facts.Sales[m+1], c.Facts.Materials[m]
-	if c.HireMonth != NoHire && c.HireMonth <= m {
-		sales, materials = sales+c.Facts.HireSales, materials+c.Facts.HireMaterials
-	}
+	sales, materials := c.regular()
 	c.post("Materials, rent, power and insurance", Posting{Materials, materials}, Posting{Overheads, c.Facts.Overheads}, Posting{Bank, -materials - c.Facts.Overheads})
 	c.invoice(short(m)+" orders", sales, c.ordersTax(m, sales), 1)
 	if m == 0 {
@@ -288,7 +304,7 @@ func (c *Company) payUntil(day string) {
 func (c *Company) bill(d Due) Money {
 	switch d.ID {
 	case "property":
-		return c.desk.money("FloridaPropertyTaxPayment", int64(c.PropertyBill()), noticeDay, propertyDay(c.Month))
+		return c.desk.money("FloridaPropertyTaxPayment", int64(c.PropertyBill()), noticeDay, propertyDay(c.Month), 0)
 	case "futa":
 		var sum Money
 		if c.HireMonth < Months && c.HireMonth != NoHire {

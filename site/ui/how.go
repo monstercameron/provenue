@@ -25,8 +25,8 @@ func (s *Site) how(context.Context) h.Node {
 				"misreading shared by all of them would not show."), s.lanes(),
 			s.md("[All results, with files and commands](page:evidence/)")),
 		section("change", "What happens when the law changes",
-			s.md("This is the case for which proofs should be worth their cost, and the case we have not measured yet. Each step says what has to happen, and what follows if someone gets it wrong."), s.lawChange(),
-			s.md("[The experiment that will measure it](page:evidence/#law-change)")),
+			s.md("This is the case for which proofs should be worth their cost, so we measured it in a small pilot and saw no such benefit. Each step says what has to happen, and what follows if someone gets it wrong."), s.lawChange(),
+			s.md("[The pilot and its results](page:evidence/#law-change)")),
 		section("trust", "What must be trusted", s.md("The proofs rest on these parts. If one of them is wrong, a proof can be valid and the number still wrong."), s.doc(source.Strategy, s.Repo.Section(source.Strategy, "What is trusted"), "trust"),
 			h.H3(h.T("What the project does not decide")), s.doc(source.Strategy, s.Repo.Section(source.Strategy, "What is not covered"), "covered")))
 }

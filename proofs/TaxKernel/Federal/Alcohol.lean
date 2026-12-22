@@ -114,7 +114,7 @@ def wineGallons (doc : String) : Input := hundredths "gallons" doc
 def wine : Rule :=
   { fn := "WineTax", title := "Wine tax before credit", jur := "federal", cat := "excise"
     records := ["fed-wine"], cite := "IRC 5041(b), (d); 27 CFR 24.270"
-    doc := "the tax on wine or hard cider removed for sale, before the producer's credit. The quantity is first rounded to a tenth of a gallon, five hundredths going up, as the law requires. Wine over 24% alcohol is taxed as spirits."
+    doc := "the tax on wine or hard cider removed for sale, before the producer's credit. The quantity is first rounded to a tenth of a gallon, five hundredths going up, as the law requires."
     inputs := [wineGallons "Wine gallons (231 cubic inches) of this class removed", choice "class" "Tax class" (wineItems.map (·.label))]
     body := .letE "unitRate" (pickE (v 1) 0 wineFirst wineRest) <| halfUp.app [halfUp.app [v 0, 10] * v 2, 10 * ucentsPerCent.e] }
 def earlierWine : Input := hundredths "earlierGallons" "Wine gallons of all classes and cider already counted for the credit this year"
@@ -394,20 +394,29 @@ def stickFirst : Item := ⟨"Small cigars (up to 3 pounds per thousand)", tob "s
 def stickRest : List Item :=
   [⟨"Small cigarettes (up to 3 pounds per thousand)", tob "smallCigaretteRate" "$50.33" 50330000 "IRC 5701(b)(1)" "On cigarettes, weighing not more than 3 pounds per thousand, $50.33 per thousand", []⟩,
    ⟨"Large cigarettes (over 3 pounds per thousand)", tob "largeCigaretteRate" "$105.69" 105690000 "IRC 5701(b)(2)" "On cigarettes, weighing more than 3 pounds per thousand, $105.69 per thousand", []⟩]
+/-- As in the fuel conversion factors, store the printed fractions at scale 100,000.
+Dividing by 1,000 converts both exactly to hundredths of an inch. -/
+def tobaccoLength := tob "tobaccoLengthLimit" "6½" 650000 "IRC 5701(b)(2), (c), (d)" "if more than 6½ inches in length, they shall be taxable" (unit := "rate")
+def tobaccoPiece := tob "tobaccoLengthPiece" "2¾" 275000 "IRC 5701(b)(2), (c), (d)" "counting each 2¾ inches, or fraction thereof, of the length of each as one cigarette" (unit := "rate")
+def lengthInput := hundredths "length" "Length of each item in inches" 10000
+def lengthCount : Expr := v 0 * ceilDiv.app [v 2, .max 1 (tobaccoPiece.e / 1000)]
 def sticks : Rule :=
   { fn := "SmallCigarCigaretteTax", title := "Cigarette and small cigar tax", jur := "federal", cat := "excise"
     records := ["fed-tobacco"], cite := "IRC 5701(a)(1), (b)"
-    doc := "the tax per thousand on cigarettes and small cigars. A large cigarette longer than 6 1/2 inches counts as one small cigarette for each started 2 3/4 inches of its length."
-    inputs := [whole "sticks" "Number of cigars or cigarettes removed" 50000000000, choice "kind" "Kind" ((stickFirst :: stickRest).map (·.label))]
-    body := .letE "unitRate" (pickE (v 1) 0 stickFirst stickRest) <| halfUp.app [v 0 * v 2, 1000 * ucentsPerCent.e] }
+    doc := "the tax per thousand on cigarettes and small cigars. Enter one length per batch."
+    inputs := [whole "sticks" "Number of cigars or cigarettes removed" 50000000000, choice "kind" "Kind" ((stickFirst :: stickRest).map (·.label)), lengthInput]
+    body := .letE "unitRate" (pickE (v 1) 0 stickFirst stickRest) <|
+      .letE "regular" (halfUp.app [v 0 * v 3, 1000 * ucentsPerCent.e]) <|
+      .ifLe (v 2) (tobaccoLength.e / 1000) (v 4)
+        (.ifEq (v 1) 2 (halfUp.app [lengthCount * ((stickRest[0]).first.e / ucentsPerCent.e), 1000]) (v 4)) }
 
 /-- **Cigarettes and small cigars: the rate per thousand, prorated to the single piece.**
 Law: IRC 5701(a)(1), (b).
-Says: the tax is the nearest cent to pieces × rate ÷ 1,000; exactly $50.33 for a thousand small cigarettes, $105.69 for a thousand large ones, and $10.07 for a carton of 200.
+Says: for ordinary lengths the tax is the nearest cent to pieces × rate ÷ 1,000; exactly $50.33 for a thousand small cigarettes, $105.69 for a thousand large ones, and $10.07 for a carton of 200.
 Why: a pack of 20 bears $1.0066. Rounding per pack and multiplying would overcharge a truckload of 500,000 packs by $1,700, so the rule takes the total count. -/
 theorem sticks_correct (x : Int) (n : Nat) (h : n < (stickFirst :: stickRest).length) :
-    Nearest (sticks.run [x, n]) (x * ((stickFirst :: stickRest)[n]).value) 10000000 ∧ sticks.run [1000, 1] = 5033 ∧ sticks.run [1000, 2] = 10569 ∧ sticks.run [200, 1] = 1007 ∧
-    500000 * sticks.run [20, 1] - sticks.run [500000 * 20, 1] = 170000 := by
+    Nearest (sticks.run [x, n, 0]) (x * ((stickFirst :: stickRest)[n]).value) 10000000 ∧ sticks.run [1000, 1, 0] = 5033 ∧ sticks.run [1000, 2, 0] = 10569 ∧ sticks.run [200, 1, 0] = 1007 ∧
+    500000 * sticks.run [20, 1, 0] - sticks.run [500000 * 20, 1, 0] = 170000 := by
   refine ⟨?_, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   have e := eval_pick [x, (n : Int)] (v 1) stickRest 0 stickFirst
   show Nearest (halfUp.run [x * TaxKernel.eval [x, (n : Int)] (pickE (v 1) 0 stickFirst stickRest), 10000000]) _ _
@@ -420,7 +429,7 @@ def cigarCap : Param := tob "largeCigarMaxTax" "40.26 cents" 402600 "IRC 5701(a)
 def cigars : Rule :=
   { fn := "LargeCigarTax", title := "Large cigar tax", jur := "federal", cat := "excise"
     records := ["fed-tobacco"], cite := "IRC 5701(a)(2); 27 CFR 40.21, 40.22"
-    doc := "the tax on cigars weighing more than 3 pounds per thousand: 52.75% of the manufacturer's or importer's sale price, at most 40.26 cents a cigar."
+    doc := "the tax on large cigars at 52.75% of the manufacturer's or importer's sale price, at most 40.26 cents a cigar."
     inputs := [whole "cigars" "Number of cigars sold at this price" 1000000000, amt "pricePerThousand" "Sale price of 1,000 of these cigars" 100000000000]
     body := halfUp.app [v 0 * .min (v 1 * cigarRate) (cigarCap.e * (1000 * rateScale.e / ucentsPerCent.e)), 1000 * rateScale.e] }
 
@@ -441,17 +450,36 @@ def tubeStep : Param := tob "cigaretteTubeStep" "50 tubes" 50 "IRC 5701(d)" tube
 def papers : Rule :=
   { fn := "CigarettePaperTubeTax", title := "Cigarette paper and tube tax", jur := "federal", cat := "excise"
     records := ["fed-tobacco"], cite := "IRC 5701(c), (d); 27 CFR 40.351, 40.352"
-    doc := "the tax on cigarette papers (3.15 cents) or tubes (6.30 cents) for each 50 or part of 50. Pieces longer than 6 1/2 inches count once for each started 2 3/4 inches."
-    inputs := [whole "pieces" "Number of papers or tubes" 100000000000, choice "kind" "Papers or tubes" ["Papers", "Tubes"]]
-    body := .letE "scaled" (.ifEq (v 1) 0 (ceilDiv.app [v 0, paperStep] * paperRate) (ceilDiv.app [v 0, tubeStep] * tubeRate)) <| halfUp.app [v 2, ucentsPerCent] }
+    doc := "the tax on cigarette papers (3.15 cents) or tubes (6.30 cents) for each 50 or part of 50. Enter one length per batch."
+    inputs := [whole "pieces" "Number of papers or tubes" 100000000000, choice "kind" "Papers or tubes" ["Papers", "Tubes"], lengthInput]
+    body := .letE "units" (.ifLe (v 2) (tobaccoLength.e / 1000) (v 0) lengthCount) <|
+      .letE "scaled" (.ifEq (v 1) 0 (ceilDiv.app [v 3, paperStep] * paperRate) (ceilDiv.app [v 3, tubeStep] * tubeRate)) <|
+      halfUp.app [v 4, ucentsPerCent] }
 
 /-- **Papers and tubes: a started fifty counts in full.**
 Law: IRC 5701(c), (d): "for each 50 papers or fractional part thereof"; 27 CFR 40.351: "Tax rate for less than 50 papers is the same. The tax is not prorated."
-Says: the tax is the nearest cent to k × 3.15 cents (tubes 6.30), where k is the number of pieces divided by 50, rounded up; one paper costs as much as fifty.
+Says: the tax is the nearest cent to k × 3.15 cents (tubes 6.30), where k is the number of ordinary-length pieces divided by 50, rounded up; one paper costs as much as fifty.
 Why: the other tobacco taxes are prorated, this one is not. -/
 theorem papers_correct (x : Int) :
-    ∃ k, Ceil k x 50 ∧ Nearest (papers.run [x, 0]) (k * 31500) 10000 ∧ Nearest (papers.run [x, 1]) (k * 63000) 10000 ∧ papers.run [1, 0] = papers.run [50, 0] :=
+    ∃ k, Ceil k x 50 ∧ Nearest (papers.run [x, 0, 0]) (k * 31500) 10000 ∧ Nearest (papers.run [x, 1, 0]) (k * 63000) 10000 ∧ papers.run [1, 0, 0] = papers.run [50, 0, 0] :=
   ⟨ceilDiv.run [x, 50], ceilDiv_ceil x 50 (by decide), halfUp_nearest (ceilDiv.run [x, 50] * 31500) 10000 (by decide), halfUp_nearest (ceilDiv.run [x, 50] * 63000) 10000 (by decide), by decide +kernel⟩
+
+/-- **Long cigarettes, papers and tubes count by started lengths.**
+Law: IRC 5701(b)(2), (c), (d). Above 6½ inches count “each 2¾ inches, or fraction thereof” of the full length.
+Says: long large cigarettes use the small rate on the expanded count. Expand papers and tubes before rounding to packs of fifty.
+Why: crossing 6½ inches triples the count. Only large cigarettes change rate.
+Limits: each entry contains pieces of one length measured in hundredths of an inch. The guarded divisor is 275. The long cigarette rate converts exactly to 5033 cents per thousand. -/
+theorem length_tax (q k length : Int) :
+    sticks.run [q,k,length] =
+      (let regular := (q * (if k = 0 then 50330000 else if k = 1 then 50330000 else 105690000) + 5000000) / 10000000
+       if length ≤ 650 then regular else if k = 2 then (q * ((length + 274) / 275) * 5033 + 500) / 1000 else regular) ∧
+    papers.run [q,k,length] =
+      (let pieces := if length ≤ 650 then q else q * ((length + 274) / 275)
+       ((if k = 0 then (pieces + 49) / 50 * 31500 else (pieces + 49) / 50 * 63000) + 5000) / 10000) := ⟨rfl,rfl⟩
+
+theorem length_examples :
+    sticks.run [1000,2,650] = 10569 ∧ sticks.run [1000,2,651] = 15099 ∧
+    papers.run [50,0,825] = 9 ∧ papers.run [50,0,826] = 13 := by decide +kernel
 
 def tobaccoWeight : Rated :=
   { fn := "TobaccoByWeightTax", title := "Snuff, chewing, pipe and roll-your-own tobacco tax", jur := "federal", cat := "excise"
@@ -472,7 +500,7 @@ def tobaccoYear : Rule :=
     records := ["fed-tobacco-occupational"], cite := "IRC 5731, 4901(b); 27 CFR 40.31, 40.32"
     doc := "the yearly tax (July to June) on each premises of a tobacco manufacturer or export warehouse: $1,000, or $500 if last year's gross receipts were under $500,000. In the first year only the months from the start of business through June count."
     inputs := [whole "premises" "Number of premises" 1000000, ⟨"months", "count", 1, 12, "Months from the month of starting through June: 12 for July or a renewal, 1 for June"⟩,
-      choice "size" "Gross receipts in the last tax year" ["$500000 or more", "Under $500000"]]
+      choice "size" "Gross receipts in the last tax year (new qualifying businesses select the lower bracket)" ["$500000 or more", "Under $500000"]]
     body := .letE "yearly" (.ifEq (v 2) 0 tobaccoYearFull tobaccoYearSmall) <| halfUp.app [v 0 * v 3 * v 1, 12] }
 
 /-- **Tobacco occupational tax: per premises, prorated by the month in the first year.**
@@ -492,7 +520,7 @@ theorem tobaccoYear_correct (n m : Int) :
 
 def alcoholTobaccoRules : List Rule := [spirits, wine, wineCredit, wineAfter, beer, sticks, cigars, papers, tobaccoWeight.rule, tobaccoYear]
 def alcoholTobaccoParams : List Param :=
-  [spiritsFull, spiritsLowRate, spiritsLow, spiritsNextRate, spiritsNext] ++ wineItems.map (·.first) ++ [creditFirst, creditSecond, creditThird, ciderFirst, ciderSecond, ciderThird, creditA, creditB, creditC,
+  [tobaccoLength, tobaccoPiece, spiritsFull, spiritsLowRate, spiritsLow, spiritsNextRate, spiritsNext] ++ wineItems.map (·.first) ++ [creditFirst, creditSecond, creditThird, ciderFirst, ciderSecond, ciderThird, creditA, creditB, creditC,
    beerSmallRate, beerSmall, beerFirstRate, beerFirst, beerFull] ++ (stickFirst :: stickRest).map (·.first) ++ [cigarRate, cigarCap, paperRate, paperStep, tubeRate, tubeStep] ++ tobaccoWeight.params ++
   [tobaccoYearFull, tobaccoYearSmall]
 

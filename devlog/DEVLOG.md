@@ -807,3 +807,104 @@ Examples: `latePayment_correct` charges the penalty on the tax shown on the retu
 8 of 25 is 32%, with a 95% interval from 15% to 54%. Accepted: 16 of 16 findings. Repairs were handed to the agents that already work on those files. Details: `research/theorem-checks/round-01.md`.
 
 The lead's note: this is the clearest number so far on the main question. A machine-checked theorem written by one AI author from one reading of the law is false about the law in roughly one case of three, at the level of exceptions and special taxpayers.
+
+### 078 · 2026-12-22 12:54:58 · RESULT · The law changes: strong tests 9 of 9 right, proofs 7 of 9; real law no difference
+
+All runs of `bench/update2027/` ended between 12:08 and 12:50 (19 runs, one of them a replacement). Scored with the frozen judges; tables and every run in `bench/update2027/RESULTS.md`.
+
+- Real law of 2027 (5 pairs, 2 models): 0 of 18 functions wrong in all ten runs. The task was too easy to separate the arms.
+- Invented act (4 pairs): strong tests 0 of 18 wrong in all four runs. Proofs: strong model 0 wrong; weaker model 0, 18 and 18 wrong. 18 is the score the design gives to a package that does not build. The replaced run 13 failed in the same way.
+- Median proofs/tests over the pairs: 1.20 for minutes, 1.13 for tokens written.
+- Fisher's exact test, one side, for 2 of 3 against 0 of 3: 0.2. The design forbids naming a winner and this does not name one.
+
+**Afterwards, not in the design:** the broken proofs of runs 13, 16 and 19 were replaced by `sorry`, the Go printed and scored on the same points: 0, 0 and 1 of 18 wrong. The one (`FloridaCorporateTax`, run 19) had been left on the old law because its proof ran out of time; three constants of run 19 were added by hand. So the weaker model read the act correctly and was stopped by the proving. The refusals were loud: nothing wrong would have been shipped, and nothing at all.
+
+**Mistake in our own scoring:** `finish.py` scored the Go file lying in a package even after its Lean build had failed (6 wrong, the untouched code of 2026). The design says 18. The published table follows the design and names both numbers.
+
+What it means for the question of the project: the case that was expected to favour proofs showed no benefit. No run on either side delivered a wrong function whose own checks passed. An agent of another provider still reads all differences; the table is preliminary until then.
+
+### 079 · 2026-12-22 12:54:58 · DECISION · The check of theorems against the law is now a standing rule
+
+Requested by the project owner. `AGENTS.md` has a section "Theorems against the law": every 30 minutes of work, 25 random theorems, a fresh agent, rotating provider, every finding answered. It also says that a rule with a changing amount asks for the year or states its dates (review 004, point 5), and that a false theorem is repaired by an input or condition, not by a weaker sentence. The file was not changed while the experiment ran, because participants could have seen it.
+
+### 080 · 2026-12-22 12:55:35 · PHASE · Theorems against the law: round 2 started
+
+Round 1 is answered in `research/theorem-checks/round-01.md` (15 findings, all accepted, handed to the repair branches). Round 2 went to a fresh agent of another provider than round 1. It draws from the theorems on `main`, where the repairs are not merged yet, so it may meet gaps that are already known; it names them as such.
+
+### 081 · 2026-12-22 13:19:27 · RESULT · Freelancer return: proved, generated, and equal to three outside calculators
+
+The engine for one narrow case (US freelancer, single, under 65, one business with a profit, 2026) is built: `proofs/TaxKernel/Federal/Return.lean`
+(whole-dollar lines, Tax Table), plan `FreelancerReturn` in `Business/Plans.lean` (33 questions, then the lines), `Business/Freelancer.lean`
+(theorems), `tax/freelancer` (JSON in, amounts or refusals out), and the procedures `freelancer.return.v1` and `freelancer.questions.v1`.
+
+What is proved: `freelancer_correct` says that 19 lines of every accepted answer equal a second calculation written from the forms in plain arithmetic;
+`freelancer_refuses` says that any answer other than "no" to any question gives no result. Audit: 3,218 theorems, only the three standard axioms.
+lawcheck: 1,817 constants and 95 conditions, 0 problems.
+
+What was measured (`go test -v ./tax/freelancer`):
+- official Tax Table: 2,059 rows, four columns, both ends of each row: all equal. The first three rows are printed in another layout and not read.
+- blind calculator: 2,527 returns, 50,540 lines, 0 different; 473 returns refused because an earned income credit is possible.
+- Tax-Calculator 6.8.5 and PolicyEngine-US 2.239.25: 2,527 returns each, 6 amounts each, 0 outside limits fixed before the run; largest difference $6.17, on
+  income tax, which is the Tax Table against the exact schedule.
+
+An exact calculation, which is what the kernel had before, would have given a wrong line 16 for most returns below $100,000: IRC 3 replaces the rate
+schedule by the table. No test of ours had asked for the table.
+
+### 082 · 2026-12-22 13:19:27 · PROBLEM · Freelancer proofs: the kernel ran out of recursion on a harmless rfl
+
+`forms_follow` seemed to fail with "(kernel) deep recursion detected". Removing it did not remove the error. The cause was a small lemma before it, which
+closed an equation between two forms of the rate schedule by `rfl`, so that the kernel unfolded integer division on unknown numbers. Rewriting the three
+branches with `ite_eq_right (by decide)` solved it. Time lost: about an hour, most of it because build output was filtered with grep and the line number of
+the error was not looked at first. Also found by the first test run: the vectors for this plan accepted 0 of 400 random points, since random answers to 33
+questions are never all "no". Every second point now answers no.
+
+### 083 · 2026-12-22 13:22:21 · RESULT · Page for a freelancer's return is built; the home page now leads with the wrong rules
+
+`freelancer/` (written by one agent against the contract of `tax/freelancer` before the engine existed) works with the real engine. Published at `/provenue/freelancer/` by the pages workflow; the site's Demos page leads to it and to the company game.
+
+Changed after its author's report: a refusal used to carry `totalTaxCents: 0` in the JSON, which a careless caller could read as a tax of zero. The three totals now stand in `result`, which is absent in a refusal.
+
+Following the owner's review of the site: the home page and README now say first that at least 40 of 322 proved rules gave a wrong amount for some real case, and that 14 of 50 randomly drawn theorems (two rounds) are false as statements about the law. Before, the home page showed the older sample of 40 rules, and the stronger finding stood only in the devlog.
+
+The five findings of the owner's play-through of the company demo are fixed (`research/notes-demo.md`): stale price after a wrong entry, no saved game, no undo, the profit that seems to collapse on payday, and the year of the health coverage amount.
+
+Not done: review by a tax professional; Firefox, Safari and a real phone; the test whether the 33 questions catch 200 out-of-scope people is running.
+
+### 084 · 2026-12-22 13:23:06 · FINDING · Review 005 and theorem round 2 answered: all accepted, two wrong amounts in the business layer
+
+Theorem round 2 (`research/theorem-checks/round-02.md`): 25 theorems, 6 false, 4 without scope, 2 texts, 3 undecided, 10 hold. 15 of 15 findings accepted. The six false ones were already in the list of repairs. New: the property plan puts one taxable value into all four levies, although the cap on commercial assessments does not count for schools; and the yearly payroll assumes four quarterly returns, which a small employer on Form 944 does not file. Both rounds: 14 of 50 false (28%, 95% interval 16% to 42%).
+
+Review 005 of the proved business layer, by a model of another provider: 6 numbered findings and 10 wordings, all accepted, 0 rejected, all still open in code:
+1. A business year charges $66,800.04 for missing health coverage without asking whether any employee got a subsidy, which is what triggers the payment.
+2. The conditions of a rule stop at the rule page. The business pages, the API, Go callers and the company demo give amounts without them.
+3. The same single property value: $662.30 too little tax on a possible Miami building.
+4. The company demo multiplies rounded paychecks by the headcount.
+5. A request for the year 2027 is answered with 2026 amounts without a word.
+6. The review packet for a professional has no whole scenario.
+Of seven faults planted in the plans, Lean caught five and the Go tests four. One passed everything: a whole tax line removed from the plan. The theorem "the total is the sum of all lines" cannot see a missing line.
+
+What this says about the method: moving decisions into proved plans did not make them right. The two findings with wrong amounts are again questions that nobody asked.
+
+### 085 · 2026-12-22 13:26:03 · FINDING · The freelancer return let 33 of 200 out-of-scope people through; five questions added
+
+Test: 240 people described in plain words by the blind author; a model of the same provider, in a fresh session, read each one without the label and ticked our 33 questions. Of 200 people out of scope 155 were refused by a question and 12 by the amounts. 17 got a result beside a sentence that was not true for them ("the expenses are deductible"), and 16 got a result with no warning at all. One of 40 people in scope was refused by mistake.
+
+The page was published for these minutes with that gap. The proof `freelancer_refuses` was valid all the time: it says that every question is enforced, not that the list of questions is complete. The comparison with 166 facts, which the lead made by reading both lists, had missed the same gaps; reading a list is weaker than letting somebody use it.
+
+Changes: 38 questions, version `us-freelancer-2026.v2`, procedures `freelancer.return.v2` and `freelancer.questions.v2`. No proof had to be changed, because the theorems speak about the list and not about 33 entries. Details: `bench/return/reader/README.md`.
+
+A second set of 240 people is being written by a model of another provider's family that has seen neither the questions nor round 1.
+
+### 086 · 2026-12-22 13:31:16 · RESULT · Three of four repairs merged: 711 conditions in place of 62, and about 20 wrong amounts corrected
+
+Merged: repair A (Florida filing, sales, small files, 196 decisions), B (Miami-Dade and Florida industry, 275), D (federal excise, alcohol, special, 271). Repair C (federal payroll, income, business) is still running.
+
+After the merge (full build and all Go tests, run by the lead): 391 rules, 1,844 constants and 711 conditions, all quotes found; before the repairs there were 62 conditions. Audit: 3,352 theorems, standard axioms only. The outside comparison has not changed: one case of 26,770 differs.
+
+Amounts that changed for the same facts, from the reports of the repairers, for example: Florida late equipment return $250 to $500; weekend discount for early property tax $980 for $990; annual report of an LLC with a check postmarked in time $538.75 to $138.75; last six months of a lease $95.47 for $190.94; a group sharing one exemption $0 to $1,375; a loan above the value of the property $200 to $160.
+
+None of these was found by a proof. All came from comparing a list of facts, written from the law without seeing the rule, with the rule.
+
+Repairer A reports a slip against its order: it ran one of its own helper scripts from the session's scratchpad. It read no experiment files.
+
+Not merged yet: the statements that fix the answer of each rule (`proofs/Agreement/`), because the repairs changed the inputs of many rules. Their author brings them up to date.

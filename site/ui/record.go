@@ -9,17 +9,19 @@ import (
 	"github.com/monstercameron/provenue/site/source"
 )
 
-// demo frames the demo, which another part of the repository builds.
+// demo frames the two demos, which other parts of the repository build.
 func (s *Site) demo(context.Context) h.Node {
 	items := []h.Item{cls("page")}
-	if s.Demo {
-		items = append(items,
-			h.Div(cls("lead"), s.md("Run an invented company from October to December: hire, set a price, buy a van, pay the property tax. Before each decision the software asks the tax rules of this project, then recommends, warns or refuses. Every amount can show the words of the law and the statement that was proved.")),
-			h.P(cls("go"), h.A(cls("button"), h.Href(s.url("demo/")), h.T("Open the demo"))),
+	if s.Built["freelancer"] {
+		items = append(items, s.freelancer())
+	}
+	if s.Built["demo"] {
+		items = append(items, section("company", "Run a company for three months",
+			s.md("Run an invented company from October to December: hire, set a price, buy a van, pay the property tax. Before each decision the software asks the tax rules of this project, then recommends, warns or refuses. Every amount can show the words of the law and the statement that was proved."),
+			h.P(cls("go"), h.A(cls("button"), h.Href(s.url("demo/")), h.T("Run the company"))),
 			s.md("It runs in your browser. This site only hands out files, so there is no server that could receive what you do."),
-			section("demo", "Which part is proved",
-				s.md("The tax rules are proved. The code that chooses which rule to ask, and what follows from the answer, is ordinary tested code. [All mistakes found while building the demo](repo:research/notes-demo.md) were in that part, and no proof could have caught them."),
-				s.picture("demo/screenshots/property-tax-desktop-dark.png", "The month of November in dark colours, with the decision about the property tax open.", "November: pay the property tax now, later or in parts?")))
+			s.md("The tax rules are proved. The code that chooses which rule to ask, and what follows from the answer, is ordinary tested code. [All mistakes found while building the demo](repo:research/notes-demo.md) were in that part, and no proof could have caught them."),
+			s.picture("demo/screenshots/property-tax-desktop-dark.png", "The month of November in dark colours, with the decision about the property tax open.", "November: pay the property tax now, later or in parts?")))
 	} else {
 		items = append(items, h.P(cls("status"), h.T("The demo is not part of this build of the site. Until it is, you can run the portal on your own computer.")))
 	}
@@ -32,6 +34,21 @@ func (s *Site) demo(context.Context) h.Node {
 		section("run", "Run the portal yourself", s.md("You need the tools pinned in [mise.toml](repo:mise.toml) and the [source code](%s).", source.GitHub),
 			h.Pre(h.Attr("tabindex", "0"), h.Code(h.T(s.Repo.Command(source.Readme, "mise install")+"\n"+s.Repo.Command(source.Readme, s.Repo.Find(source.Readme, `(make portal && bin/provenue -addr \S+)`)))))))
 	return h.Div(items...)
+}
+
+// freelancer introduces the narrow engine: one kind of taxpayer, every line, or a refusal.
+func (s *Site) freelancer() h.Node {
+	r := s.Repo
+	const checks = "bench/return/README.md"
+	r.Rests(checks, "No tax professional has reviewed the engine.")
+	lines, compared := r.Find(checks, `all ([\d,]+) lines equal`), r.Find(checks, `([\d,]+) returns calculated`)
+	return section("freelancer", "A freelancer's federal return",
+		h.Div(cls("lead"), s.md("Type three amounts and answer some questions. You get every line of the return with its place on the form, the words of the law and what is proved. If your case needs a rule that is not there, the program says so and gives no amount.")),
+		h.P(cls("go"), h.A(cls("button"), h.Href(s.url("freelancer/")), h.T("Work out a return"))),
+		s.md("It covers one kind of person: a single US freelancer under sixty-five with one profitable business and nothing else that changes the tax. "+
+			"On %s returns all %s lines agreed with a calculator that another AI model wrote from the tax forms alone, and nothing contradicted two open-source tax programs or the printed Tax Table ([how it was checked](repo:bench/return/README.md)). "+
+			"**This is a demo of an engine. Do not use it for a real return:** no tax professional has reviewed it.", compared, lines),
+		s.picture("freelancer/screenshots/result-desktop-light.png", "The page with three amounts and the questions on the left, and the lines of the return on the right. The line for the net profit is open and shows the two amounts it uses.", "Every line opens and shows where its amount comes from."))
 }
 
 func (s *Site) picture(file, alt, caption string) h.Node {
@@ -165,7 +182,7 @@ func (s *Site) reviews(context.Context) h.Node {
 func (s *Site) report(context.Context) h.Node {
 	if !s.Repo.Has(source.Report) {
 		return h.Div(cls("page"), h.Div(cls("lead"), s.md("The report will say what proofs cost and what they bought here, with the method, all results and what speaks against them. "+
-			"It waits for the experiment on a change of the law. %s", s.experiment().long)), s.md("Until then, read [the evidence so far](page:evidence/) or [the design of the experiment](page:evidence/#law-change)."))
+			"%s", s.experiment().long)), s.md("Until then, read [the evidence so far](page:evidence/)."))
 	}
 	return h.Div(cls("page"), s.doc(source.Report, s.Repo.Text(source.Report), ""), s.origin(source.Report, ""))
 }

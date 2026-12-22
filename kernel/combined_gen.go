@@ -135,7 +135,8 @@ func employerPayrollTaxes(wages, ytdWages, futaCreditReduction, reemploymentRate
 }
 
 // FederalCorporateTaxAfterFlorida computes the 21% federal corporate income tax on income left after
-// deducting the Florida corporate income tax.
+// deducting the Florida corporate income tax, for a full year with the whole $50,000 Florida exemption
+// and no nonbusiness income.
 //
 // Law: IRC 11(b), 164(a)(3); s. 220.13(1)(a)1., Fla. Stat. (2026)
 //
@@ -153,7 +154,7 @@ func FederalCorporateTaxAfterFlorida(income, fraction int64) (int64, error) {
 }
 
 func federalCorporateTaxAfterFlorida(income, fraction int64) int64 {
-	return federalCorporateIncomeTax(income - floridaCorporateIncomeTax(income, fraction))
+	return federalCorporateIncomeTax(income - floridaCorporateIncomeTax(income, fraction, 0, 0, 0))
 }
 
 // CorporateIncomeTaxesCombined computes Florida corporate income tax plus the federal tax on what
@@ -175,5 +176,5 @@ func CorporateIncomeTaxesCombined(income, fraction int64) (int64, error) {
 }
 
 func corporateIncomeTaxesCombined(income, fraction int64) int64 {
-	return floridaCorporateIncomeTax(income, fraction) + federalCorporateTaxAfterFlorida(income, fraction)
+	return floridaCorporateIncomeTax(income, fraction, 0, 0, 0) + federalCorporateTaxAfterFlorida(income, fraction)
 }
