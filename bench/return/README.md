@@ -45,8 +45,8 @@ calculator could share a misreading with us. No tax professional has reviewed th
 
 The engine asks 56 questions, and a yes to any of them is refused. Whether these are the right questions is the weak point: a missing one gives a wrong
 amount without a warning. `blind/facts.json` is a list of 166 facts that would make the simple calculation wrong, written by the same second author before
-seeing our questions. We compared our questions with it afterwards and changed the wording of several. The first test with plain descriptions then showed 33 of 200 people who should have been refused and were not; five questions were added. In a second test with 240 new people by another author, 2 of 180 still got a result, and 16 of 60 people in scope were refused by mistake ([reader](reader/README.md)). `blind/outscope.json` holds 240 people in plain words:
-200 out of scope, 40 unusual but in scope. `reader/` tests whether the questions catch them. Those tests were made with versions 1 and 2. **Version 3 has 20 new questions and dropped two, and nobody had tested them with new people when this was written.**
+seeing our questions. We compared our questions with it afterwards and changed the wording of several. The first test with plain descriptions then showed 33 of 200 people who should have been refused and were not; five questions were added. In a second test with 240 new people by another author, 2 of 180 still got a result, and 16 of 60 people in scope were refused by mistake ([reader](reader/README.md)). In a third test with version 3 and 240 more people, 6 of 180 still got a result, each because an amount they typed was wrong, and 9 of 60 in scope were refused by mistake. `blind/outscope.json` holds 240 people in plain words:
+200 out of scope, 40 unusual but in scope. `reader/` tests whether the questions catch them. Version 3 has 20 new questions and dropped two.
 15 of the new ones are about the health insurance and the SEP; the others follow from the second test and from review 006.
 
 ## Run it again

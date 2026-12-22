@@ -66,6 +66,6 @@ All 9 findings accepted, none rejected. "Handed over" is not "repaired": this ta
 | `boatTax_correct` | false | accepted: a condition about tax already paid in another state, with s. 212.06(7) | repair F |
 | `storageTanks_correct` | false | accepted: the rule is limited to petroleum tanks, and a condition excludes hazardous substance and mineral acid tanks | repair F |
 | `nonHomestead_correct` | scope | accepted: the question asks about all transfers since the property was last assessed at market value | repair F |
-| `fuel_rates_match_form` | text | accepted: the five missing lines are compared, and the limits name alcohol fuel from natural gas | repair E |
+| `fuel_rates_match_form` | text | accepted: the five missing lines are compared, and the limits name alcohol fuel from natural gas | repair E, **merged** |
 
 **Six rounds together:** 35 of 150 theorems drawn at random were false as statements about the law when they were first judged (23%; 95% interval 17% to 31%, exact binomial), 36 with the second look at round 4. By round: 8, 6, 8, 2, 5, 6. The share is not falling. Three of the six gaps of this round were already in the lists of facts and wait for a repair that is not merged; the other three were unknown.

@@ -1119,3 +1119,21 @@ a415761541ea73f62c894c5419f2a3c00615b2c6ecc331f3dfb491e8b660816e    people.json
 
 Reviewer: gpt-6.3-astra (codex), its own checkout, wrote none of the engine. Focus: the law of the two new deductions, the 56 questions, what the theorems leave out, odd requests, texts that promise too much.
 It is told not to open the material of the reader test that is running. Review 008 is answered; no other review waits.
+
+### 105 · 2026-12-22 14:38:06 · RESULT · Third test of the questions: 174 of 180 people out of scope refused, 6 got a result
+
+240 new people with five amounts, written before version 3 was delivered (digest in the entry of the merge); reader claude-sonnet-5-6 without the labels; 56 questions, unchanged between the two.
+Out of scope: 174 refused, 6 calculated (3.3%, exact 95% interval 1.2% to 7.1%). In scope: 51 calculated, 9 refused by mistake.
+The requirement "every out-of-scope case refused" is NOT met, and the result is not better than round 2 (2 of 180) with fewer amounts.
+All six typed a wrong amount and no question made them check it: growth, returned shares, a bounced check and a savings account as a SEP contribution; an insurance quote instead of what was paid;
+political spending among the expenses. So the next version needs questions about what the two new amounts consist of, and one more example in the question about expenses.
+It waits for review 009 so that one new version answers both. Then a fourth group of new people is needed, because we have read these.
+
+### 106 · 2026-12-22 14:40:15 · RESULT · Repair E merged: 388 of 394 rules have a theorem that fixes the answer; the README's counts are now checked
+
+Merged t3/tax-round-three-repairs (excise, pension credit, Florida intangible tax, county business tax, corporate interest, petroleum by year; findings 5, 6, 9 of review 008 and one of theorem round 6).
+Amounts that changed, from its notes: pension credit in year three at 50 employees $750 -> $1,000; a ton of cadmium marked as fuel $0 -> $8.90; 100 gallons of LPG for a school bus $0 -> $18.30;
+county receipt with one additional employee $150 -> $154.50; interest on a corporate underpayment of $10,000 for 100 days in 2026: one answer, $301.37, instead of a choice between two.
+Audit: 3,416 theorems, standard axioms only. Lawcheck: 1,856 constants, 757 conditions, 0 problems. All Go tests pass.
+The six rules that are still not fixed are not missing theorems: for each we know an input for which rule and law differ (earnings under $400 four times, rounding of whole-dollar withholding, additional Medicare). They are with repair C.
+Mistake of mine: after two merges the README said 1,848 constants while the kernel had 1,856. The site build now fails when the README's counts of rules, constants, conditions or rules without a condition are old.

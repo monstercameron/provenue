@@ -43,3 +43,23 @@ nothing else. We prefer that to asking a second question for each.
 
 2 of 180 is 1.1%, and with 95% confidence the share is below 4% **for people like these**. Descriptions by a model and answers by a model are not real users. A real person can misunderstand a question,
 or not know the fact at all.
+
+## Round 3 (version `us-freelancer-2026.v3`, 56 questions)
+
+240 new people with all five amounts, by an author that knew neither our questions nor the earlier rounds ([its brief](round3/BRIEF-author.md), [people](round3/people.json),
+[cases it was least sure of](round3/check.md)). The list was finished before version 3 was delivered. A fresh session of another model answered without the labels ([its brief](round3/BRIEF-reader.md),
+[answers](round3/answers.json)). `go test -v -run People ./tax/freelancer` puts the answers through the engine. The questions were not changed in between.
+
+| | Refused | Got a result |
+|---|---:|---:|
+| 180 people out of scope | 174 | **6** |
+| 60 people in scope | 9 | 51 |
+
+In all six the amount that the person typed is wrong, and no question made them look at it again. Five are about the two new deductions: investment growth counted as a SEP contribution (66), shares that the broker sent back (79),
+a check to the SEP that bounced (98), a savings account that is only called a SEP (132), and an insurance quote for a year of which two months were free (83). The sixth put a political advertisement and lobbying dues into the expenses (150).
+None of the six would see a warning.
+
+6 of 180 is 3.3% (95% interval 1.2% to 7.1%). Version 2 let 2 of 180 other people through, so version 3 is not better on this test, and it may be worse: two more amounts are two more things to get wrong.
+The nine refused by mistake have a fact that turns out not to matter, such as a car loan from 2024 or a gift to a donor-advised fund.
+
+These people are now known to us and cannot test the next version.
