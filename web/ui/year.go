@@ -3,6 +3,7 @@ package ui
 import (
 	"context"
 	"slices"
+	"strings"
 
 	"github.com/monstercameron/GoWebFrameWerks/h"
 	"github.com/monstercameron/GoWebFrameWerks/router"
@@ -24,17 +25,25 @@ type yearData struct {
 
 func loadYear(ctx context.Context, rc *router.Context) (yearData, error) {
 	d := yearData{}
-	d.In = tax.YearInput{Entity: tax.SoleProprietor, Place: tax.Elsewhere}
+	d.In = tax.YearInput{Entity: tax.SoleProprietor, Place: tax.Elsewhere, Area: unchosen}
 	// Without the list of areas the page still works for a business that owns no property.
 	if areas, err := api.ListAreas.Call(ctx, api.Empty{}); err == nil {
 		d.Areas = areas.Areas
 	}
 	if e, ok := findExample(rc.PeekPathValue("id")); ok {
 		in := e.in
-		in.Area = int64(max(0, slices.Index(d.Areas, e.area)))
+		in.Area = areaIndex(d.Areas, e.area)
 		d.loaded, d.Example = load(ctx, api.BusinessYear, in), e.name
 	}
 	return d, nil
+}
+
+// areaIndex finds a place by its name in the county's chart, where a code stands before the name: "0200 Miami Beach".
+func areaIndex(areas []string, name string) int64 {
+	return int64(slices.IndexFunc(areas, func(a string) bool {
+		_, rest, _ := strings.Cut(a, " ")
+		return rest == name
+	}))
 }
 
 func yearPage(ctx context.Context, rc *router.Context, data rx.Read[yearData]) h.Node {
@@ -51,7 +60,7 @@ func yearPage(ctx context.Context, rc *router.Context, data rx.Read[yearData]) h
 
 	finish := func() {
 		for s := stepBusiness; s < stepReview; s++ {
-			if !readAll(form.fields(s)...) {
+			if !form.valid(s) {
 				step.Set(s)
 				return
 			}
@@ -106,11 +115,22 @@ func exampleLinks(title string) h.Node {
 }
 
 func wizard(ctx context.Context, f *yearForm, step *rx.Signal[int], busy *rx.Signal[bool], finish func()) h.Node {
-	one := func(i int, title, question string, body func(context.Context) h.Node) widgets.Step {
-		return widgets.Step{Title: kit.Lit(title), Valid: func() bool { return readAll(f.fields(i)...) },
-			Body: func(ctx context.Context) h.Node { return h.Div(stepBody, h.H2(h2Style, h.T(question)), body(ctx)) }}
+	// A new step takes the focus at its heading, so that nobody starts reading at the button below it. The first one leaves the page as it is.
+	started := false
+	heading := func(question string) h.Node {
+		return h.H2(h2Style, h.Attr("tabindex", "-1"), h.OnMount(func(_ context.Context, el *h.ElRef) {
+			if started {
+				el.Focus()
+				el.ScrollIntoView(h.ScrollOpts{Block: "nearest"})
+			}
+			started = true
+		}), h.T(question))
 	}
-	return widgets.Stepper(ctx, widgets.StepperOpts{Label: kit.Lit("Steps"), Value: step, Compact: widgets.StepperCompactNarrow,
+	one := func(i int, title, question string, body func(context.Context) h.Node) widgets.Step {
+		return widgets.Step{Title: kit.Lit(title), Valid: func() bool { return f.valid(i) },
+			Body: func(ctx context.Context) h.Node { return h.Div(stepBody, heading(question), body(ctx)) }}
+	}
+	return widgets.Stepper(ctx, widgets.StepperOpts{Label: kit.Lit("Steps"), Value: step, Compact: widgets.StepperCompactNarrow, ActionLayout: widgets.StepActionsSplit,
 		BackLabel: kit.Lit("Back"), NextLabel: kit.Lit("Continue"), FinishLabel: kit.Fn(func(t *rx.Track) string {
 			if busy.Get(t) {
 				return "Working it out…"
@@ -160,7 +180,7 @@ func yearView(ctx context.Context, heading *h.ElRef, in tax.YearInput, out tax.Y
 	for _, g := range governments {
 		items = append(items, governmentLines(ctx, g, out))
 	}
-	items = append(items, h.Section(stackTight, h.H3(h2Style, h.T("From income to taxable income")), incomeNode(out.Income)),
+	items = append(items, h.Section(stackTight, h.H3(h2Style, h.T("From income to taxable income")), h.Div(narrowList, incomeNode(out.Income))),
 		h.Section(stack, h.H3(h2Style, h.T("When each return is due")),
 			h.P(small, h.T("These dates cover the taxes above. The government can change a date, for example after a storm.")), calendarNode(out.Calendar)),
 		h.Section(stackTight, h.H3(h2Style, h.T("What we assumed")), assumptionsNode(out.Assumptions)))
@@ -224,7 +244,7 @@ func governmentLines(ctx context.Context, g tax.Government, out tax.Year) h.Node
 	if len(items) == 0 {
 		items = append(items, h.P(para, h.T("Nothing is owed to this government.")))
 	}
-	return governmentNode(g, items...)
+	return governmentNode(g, h.Div(append([]h.Item{governmentParts}, items...)...))
 }
 
 func incomeNode(steps []tax.Step) h.Node {

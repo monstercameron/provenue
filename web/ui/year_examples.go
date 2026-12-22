@@ -22,7 +22,7 @@ var examples = []example{
 			FoodSales: 1_350_000_00, Place: tax.MiamiBeach, ServesAlcohol: true, RevenueLastYear: 1_250_000_00, Equipment: 180_000_00},
 	},
 	{
-		id: "consultant", name: "A consultant who works alone", area: "",
+		id: "consultant", name: "A consultant who works alone", area: "Uninc. County",
 		text: "One person without employees or a separate company, who sells advice. No sales tax is due on it.",
 		in: tax.YearInput{Entity: tax.SoleProprietor, Revenue: 165_000_00, Expenses: 38_000_00, Place: tax.Elsewhere, Equipment: 9_000_00,
 			OwnerStatus: 1, OwnerOtherIncome: 48_000_00, ServiceBusiness: true},

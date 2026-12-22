@@ -129,6 +129,20 @@ func (d dim) sample(r *rand.Rand) int64 {
 	return max(d.lo, min(d.hi, v))
 }
 
+// point draws one value for each argument.
+func (s subject) point(r *rand.Rand) []int64 {
+	x := make([]int64, len(s.dims))
+	for i, d := range s.dims {
+		x[i] = d.sample(r)
+	}
+	if s.name == "FloridaApportionment" { // a Florida amount is part of the total
+		for i := 0; i < 6; i += 2 {
+			x[i] = min(x[i], x[i+1])
+		}
+	}
+	return x
+}
+
 type diff struct {
 	n, worst int64
 	example  []int64
@@ -153,22 +167,28 @@ func main() {
 	n := flag.Int("n", 1_000_000, "points per function")
 	seed := flag.Uint64("seed", 1, "random seed")
 	md := flag.String("md", "", "write a Markdown table to this file")
+	print1 := flag.String("fingerprint", "", "teama or teamb: print only a hash of that package's answers for each function (used by bench/mutation/gomut)")
 	flag.Parse()
+	if *print1 != "" {
+		for _, s := range append(subjects(), localSubjects()...) {
+			f, r, h := s.a, rand.New(rand.NewPCG(*seed, 7)), uint64(7)
+			if *print1 == "teamb" {
+				f = s.b
+			}
+			for range *n {
+				h = h*1_000_003 + uint64(f(s.point(r)))
+			}
+			fmt.Println(s.name, h)
+		}
+		return
+	}
 	var b strings.Builder
 	fmt.Fprintf(&b, "| Function | Points | Differs from team A | Largest gap (cents) | Differs from team B | Largest gap (cents) |\n|---|---|---|---|---|---|\n")
 	for _, s := range append(subjects(), localSubjects()...) {
 		r := rand.New(rand.NewPCG(*seed, 7))
 		var da, db diff
-		x := make([]int64, len(s.dims))
 		for range *n {
-			for i, d := range s.dims {
-				x[i] = d.sample(r)
-			}
-			if s.name == "FloridaApportionment" { // a Florida amount is part of the total
-				for i := 0; i < 6; i += 2 {
-					x[i] = min(x[i], x[i+1])
-				}
-			}
+			x := s.point(r)
 			kv := s.kernel(x)
 			da.see(x, kv, s.a(x))
 			db.see(x, kv, s.b(x))

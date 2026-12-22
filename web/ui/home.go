@@ -16,7 +16,7 @@ import (
 )
 
 // homeRule is the rule shown as an example on the first page: short, well known, and with one number from the law.
-const homeRule = "SocialSecurityEmployer"
+const homeRule = "SocialSecurityEmployee"
 
 // homeData is the worked example of the first page.
 type homeData struct {
@@ -35,12 +35,12 @@ func loadHome(ctx context.Context, _ *router.Context) (homeData, error) {
 	if err != nil {
 		return homeData{Problem: explainProblem(ctx, err)}, nil
 	}
-	return homeData{Why: why, Line: tax.Line{Name: why.Rule.Title, Government: tax.Federal, PaidBy: tax.Business, Amount: tax.Money(out.Value), Base: args[0],
+	return homeData{Why: why, Line: tax.Line{Name: why.Rule.Title, Government: tax.Federal, PaidBy: tax.Employee, Amount: tax.Money(out.Value), Base: args[0],
 		Rule: homeRule, Args: args, Law: why.Rule.Law}}, nil
 }
 
 func homePage(ctx context.Context, _ *router.Context, data rx.Read[homeData]) h.Node {
-	return h.Div(pageStyle, head.Title("Business taxes in Miami-Dade County, with proofs"),
+	return h.Div(pageStyle, homeGap, head.Title("Business taxes in Miami-Dade County, with proofs"),
 		h.Div(hero,
 			h.Div(stack, h.H1(h1Style, h.T("Business taxes, with the reason for every number")),
 				h.P(lead, h.T("Provenue works out the 2026 taxes that a business in Miami-Dade County owes to the United States, to Florida and to the county.")),

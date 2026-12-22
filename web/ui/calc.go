@@ -43,7 +43,7 @@ func rangeProblem(ctx context.Context, se *rpc.StatusError) *problem {
 	if err == nil {
 		for _, in := range out.Rule.Inputs {
 			if in.Name == input {
-				return &problem{Title: title, Text: "The rule “" + out.Rule.Title + "” takes this input: " + in.Doc + ". " + rangeText(in) +
+				return &problem{Title: title, Text: "The rule “" + out.Rule.Title + "” takes this input: " + sentence(inputLabel(in)) + " " + rangeText(in) +
 					" Outside that range we give no answer, because the proof does not cover it."}
 			}
 		}
@@ -53,7 +53,7 @@ func rangeProblem(ctx context.Context, se *rpc.StatusError) *problem {
 
 // rangeText says which values an input may have.
 func rangeText(in api.RuleInput) string {
-	return "It must be between " + formatArg(in.Unit, in.Choices, in.Min) + " and " + formatArg(in.Unit, in.Choices, in.Max) + "."
+	return "It must be between " + formatInput(in, in.Min) + " and " + formatInput(in, in.Max) + "."
 }
 
 // loaded is what a page starts with: an input and its answer, computed before the page is sent. A failed computation is data too, so that the page

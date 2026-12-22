@@ -20,8 +20,10 @@ import (
 // New builds the Wire server with every procedure of package api. The procedures are public: they compute from their input alone, store nothing and
 // know no users. Put the service behind your own authentication before giving it private data in a shared environment, because access logs and
 // proxies are outside its control.
-func New(logger *slog.Logger) (*wire.Server, error) {
-	return wire.New(
+func New(logger *slog.Logger) (*wire.Server, error) { return wire.New(options(logger)...) }
+
+func options(logger *slog.Logger) []wire.Option {
+	return []wire.Option{
 		wire.WithLogger(logger),
 		wire.WithDrainDelay(time.Second),
 		wire.WithRegistry(api.Registry),
@@ -33,7 +35,7 @@ func New(logger *slog.Logger) (*wire.Server, error) {
 		wire.WithPublicProcedure(api.Sale, compute(tax.ComputeSale)),
 		wire.WithPublicProcedure(api.Closing, compute(tax.ComputeClosing)),
 		wire.WithPublicProcedure(api.BusinessYear, compute(tax.ComputeYear)),
-	)
+	}
 }
 
 // Routes mounts the RPC endpoints and health checks on mux.

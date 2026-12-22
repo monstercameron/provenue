@@ -1,0 +1,150 @@
+package server
+
+import (
+	"bytes"
+	"encoding/json"
+	"io"
+	"log/slog"
+	"net/http"
+	"net/http/httptest"
+	"os/exec"
+	"strings"
+	"testing"
+
+	"github.com/monstercameron/GoWebFrameWire/wiretest"
+	"github.com/monstercameron/provenue/api"
+	"github.com/monstercameron/provenue/kernel"
+	"github.com/monstercameron/provenue/tax"
+)
+
+// start serves the real routes. call posts one request the way a client outside Go would.
+func start(t *testing.T) (call func(name string, in, out any) (int, string)) {
+	t.Helper()
+	s := wiretest.New(t, options(slog.New(slog.DiscardHandler))...)
+	mux := http.NewServeMux()
+	Routes(mux, s)
+	srv := httptest.NewServer(s.Wrap(mux))
+	t.Cleanup(srv.Close)
+	for _, p := range []string{"/healthz", "/readyz"} {
+		if res, err := http.Get(srv.URL + p); err != nil || res.StatusCode != http.StatusNoContent {
+			t.Fatalf("%s: %v %v", p, res, err)
+		}
+	}
+	return func(name string, in, out any) (int, string) {
+		t.Helper()
+		body, ok := in.([]byte)
+		if !ok {
+			body, _ = json.Marshal(in)
+		}
+		res, err := http.Post(srv.URL+"/_fw/rpc/"+name, "application/json", bytes.NewReader(body))
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer res.Body.Close()
+		raw, _ := io.ReadAll(res.Body)
+		if out != nil && res.StatusCode == http.StatusOK {
+			if err := json.Unmarshal(raw, out); err != nil {
+				t.Fatalf("%s: %v in %.200s", name, err, raw)
+			}
+		}
+		return res.StatusCode, string(raw)
+	}
+}
+
+// Every rule answers over HTTP exactly what the kernel answers in process.
+func TestEvalEqualsKernel(t *testing.T) {
+	call := start(t)
+	for _, r := range kernel.Rules {
+		args := make([]int64, len(r.Inputs))
+		for i, in := range r.Inputs {
+			args[i] = in.Min + (in.Max-in.Min)/3
+		}
+		want, err := r.Eval(args...)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var got api.EvalResponse
+		if code, raw := call("rules.eval", api.EvalRequest{Rule: r.Name, Args: args}, &got); code != http.StatusOK || got.Value != want || got.Unit != r.Unit {
+			t.Errorf("%s%v: got %d %.200s, want %d %s", r.Name, args, code, raw, want, r.Unit)
+		}
+	}
+}
+
+func TestRejects(t *testing.T) {
+	call := start(t)
+	for _, c := range []struct {
+		name, proc string
+		in         any
+		code       int
+		text       string
+	}{
+		{"unknown rule", "rules.eval", api.EvalRequest{Rule: "Nothing"}, 404, "unknown_rule"},
+		{"below the range", "rules.eval", api.EvalRequest{Rule: "MedicareEmployee", Args: []int64{-1}}, 422, "out_of_range"},
+		{"above the range", "rules.eval", api.EvalRequest{Rule: "MedicareEmployee", Args: []int64{1 << 62}}, 422, "out_of_range"},
+		{"too few arguments", "rules.eval", api.EvalRequest{Rule: "FutaTax", Args: []int64{1}}, 422, "invalid_input"},
+		{"fraction of a cent", "rules.eval", []byte(`{"rule":"MedicareEmployee","args":[1.5]}`), 400, ""},
+		{"number too large for int64", "rules.eval", []byte(`{"rule":"MedicareEmployee","args":[9223372036854775808]}`), 400, ""},
+		{"not JSON", "rules.eval", []byte(`{`), 400, ""},
+		{"negative wages", "tax.paycheck", tax.PaycheckInput{Wages: -5, Frequency: tax.Biweekly}, 422, ""},
+		{"unknown procedure", "rules.nothing", api.Empty{}, 404, ""},
+	} {
+		code, raw := call(c.proc, c.in, nil)
+		if code != c.code || !strings.Contains(raw, c.text) {
+			t.Errorf("%s: got %d %.200s, want %d %s", c.name, code, raw, c.code, c.text)
+		}
+	}
+}
+
+func TestBusinessProcedures(t *testing.T) {
+	call := start(t)
+	in := tax.PaycheckInput{Wages: 3_000_00, Frequency: tax.Biweekly, ReemploymentRate: 2700}
+	want, err := tax.ComputePaycheck(in)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got tax.Paycheck
+	if code, raw := call("tax.paycheck", in, &got); code != http.StatusOK || got.Net != want.Net || len(got.Lines) != len(want.Lines) {
+		t.Errorf("paycheck: %d %.300s, want net %v", code, raw, want.Net)
+	}
+	var rules api.RuleList
+	if code, _ := call("rules.list", api.Empty{}, &rules); code != http.StatusOK || len(rules.Rules) != len(kernel.Rules) {
+		t.Errorf("rules.list: %d with %d rules", code, len(rules.Rules))
+	}
+	var why api.ExplainResponse
+	for _, r := range kernel.Rules {
+		if code, raw := call("rules.explain", api.ExplainRequest{Rule: r.Name}, &why); code != http.StatusOK || len(why.Why.Theorems) == 0 {
+			t.Errorf("rules.explain %s: %d %.200s: a rule without a theorem", r.Name, code, raw)
+		}
+	}
+	var areas api.AreaList
+	if code, _ := call("areas.list", api.Empty{}, &areas); code != http.StatusOK || len(areas.Areas) != 38 {
+		t.Errorf("areas.list: %d with %d areas", code, len(areas.Areas))
+	}
+}
+
+// The layers of AGENTS.md rule 5: the kernel knows only the standard library, and the business layer knows no server, framework or page.
+func TestLayers(t *testing.T) {
+	const mod = "github.com/monstercameron/"
+	for pkg, allowed := range map[string][]string{"kernel": {"provenue/kernel"}, "tax": {"provenue/kernel", "provenue/tax"}} {
+		out, err := exec.Command("go", "list", "-deps", mod+"provenue/"+pkg).Output()
+		if err != nil {
+			t.Fatal(err)
+		}
+	deps:
+		for d := range strings.Lines(string(out)) {
+			d = strings.TrimSpace(d)
+			if first, _, _ := strings.Cut(d, "/"); !strings.Contains(first, ".") || strings.HasPrefix(d, "vendor/") {
+				if strings.HasPrefix(d, "net/http") {
+					t.Errorf("%s depends on %s", pkg, d)
+				}
+				continue
+			}
+			for _, a := range allowed {
+				if d == mod+a {
+					continue deps
+				}
+			}
+			t.Errorf("%s depends on %s", pkg, d)
+		}
+	}
+}

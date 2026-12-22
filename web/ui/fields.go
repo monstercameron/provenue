@@ -30,7 +30,7 @@ func newNumField(u unit, v, minimum, maximum int64) *numField {
 func moneyField(v int64) *numField { return newNumField(unitMoney, v, 0, math.MaxInt64) }
 
 func (f *numField) set(v int64) {
-	f.text.Set(formatFixed(v, f.unit.scale, f.unit.trim))
+	f.text.Set(f.unit.digits(v))
 	f.problem.Set("")
 }
 
@@ -110,17 +110,35 @@ func (f *numField) value() int64 {
 
 // choiceField is a pick from a fixed list whose value is the position in the list, as the kernel counts.
 type choiceField struct {
-	labels []string
-	pick   *rx.Signal[string]
+	labels  []string
+	pick    *rx.Signal[string]
+	problem *rx.Signal[string]
 }
 
+// unchosen is the value of a choiceField that starts empty, for a question where a silent default could be wrong.
+const unchosen = -1
+
 func newChoiceField(labels []string, v int64) *choiceField {
-	return &choiceField{labels: labels, pick: rx.New(strconv.FormatInt(v, 10))}
+	f := &choiceField{labels: labels, pick: rx.New(""), problem: rx.New("")}
+	if v != unchosen {
+		f.pick.Set(strconv.FormatInt(v, 10))
+	}
+	return f
 }
 
 func (f *choiceField) value() int64 {
 	v, _ := strconv.ParseInt(f.pick.Peek(), 10, 64)
 	return v
+}
+
+// read reports whether something is chosen, and says so beside the field if not.
+func (f *choiceField) read() bool {
+	wrong := ""
+	if f.pick.Peek() == "" {
+		wrong = "Choose one from the list."
+	}
+	f.problem.Set(wrong)
+	return wrong == ""
 }
 
 func (f *choiceField) label() string { return formatArg("choice", f.labels, f.value()) }
@@ -135,7 +153,8 @@ func (f *choiceField) options() []kit.Option {
 
 func (f *choiceField) node(ctx context.Context, label, help string) h.Node {
 	return kit.Select(ctx, kit.SelectOpts{Common: kit.Common{Description: lit(help)}, Label: kit.Lit(label), Value: f.pick, Options: f.options(),
-		Searchable: len(f.labels) > 12})
+		Searchable: len(f.labels) > 12, Placeholder: kit.Lit("Choose one"), Invalid: func(t *rx.Track) bool { return f.problem.Get(t) != "" }, Error: kit.Fn(f.problem.Get),
+		OnChange: func(string) { f.problem.Set("") }})
 }
 
 // pickOne offers a few named values as a drop-down list.
@@ -146,5 +165,5 @@ func pickOne(ctx context.Context, label, help string, value *rx.Signal[string], 
 func option(value, label string) kit.Option { return kit.Option{Value: value, Label: kit.Lit(label)} }
 
 func check(ctx context.Context, label, help string, on *rx.Signal[bool]) h.Node {
-	return kit.Checkbox(ctx, kit.CheckboxOpts{Common: kit.Common{Description: lit(help)}, Label: kit.Lit(label), Checked: on, LabelPos: kit.CheckLabelEnd})
+	return kit.Checkbox(ctx, kit.CheckboxOpts{Common: kit.Common{Description: lit(help)}, Label: kit.Lit(label), Checked: on, LabelPos: kit.CheckLabelStart})
 }

@@ -355,3 +355,26 @@ What this says about the main question: on these 18 functions, ordinary code wri
 correct as the proved kernel. The proofs did not find a defect in it. Two limits on that reading: all three were written by the same kind of
 language model from the same records, so a shared misreading of the law would not show; and the task was narrow and precisely specified.
 The benefit of proofs has to be shown elsewhere: in what happens when code is changed later (the mutation benchmark, next).
+
+### 035 · 2026-12-22 10:15:43 · PROBLEM · The law checker accepted parts of numbers; the mutation test found it
+
+`tools/lawcheck.py` checks that the printed form of each constant occurs in its quote. It searched for plain text, so "2%" was found inside "22%",
+"$25" inside "$25,000" and "0" inside "0.1". No shipped constant was wrong, but a wrong one of that kind would have passed.
+
+Found by `bench/mutation/constants.py`, which plants wrong numbers. Before the fix: off by one 1,513 of 1,513 caught; two digits swapped 1,137 of
+1,139; number taken from another constant 1,454 of 1,513. The checker now requires a whole number. All 1,513 real constants still pass.
+The planted faults that remain uncaught are all in quotes that print several numbers in a row (a table line), where the quote alone cannot say which
+column is meant. Results after the fix are in `bench/RESULTS.md`.
+
+### 036 · 2026-12-22 10:16:35 · DECISION · A second round of rules for taxes that only one industry or special case owes
+
+260 research records, 167 with a rule. The first pass left out the rest, each with a written reason; most reasons are "one industry only". The project
+owner asked for all taxes, and with proof families most of these are a rate times a quantity. Two more rule writers were started at 10:21: Florida
+industries (pollutants, severance, insurance, tobacco, alcohol, gambling, 23 records) and federal special cases (penalties for fault, benefit plan
+excises, railroad, foreign corporations, 22 records). Whatever needs a judgement becomes an input of the rule, not a guess.
+
+Rejected: listing them as "out of scope" in the final table. It would have been honest but cheaper than the task deserves.
+
+### 037 · 2026-12-22 10:16:39 · FINDING · Correction to 'A second round of rules': the start time
+
+That entry says the two rule writers were started at 10:21. They were started at 10:16. The time was written from memory instead of from the clock.

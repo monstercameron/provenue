@@ -33,6 +33,7 @@ var theme = ds.Config{
 		{Name: "--fw-cyan", Light: "#17603F", Dark: "#8FD0AE"},
 		{Name: "--fw-cyan-hi", Light: "#0F4A30", Dark: "#ACE0C5"},
 		{Name: "--fw-cyan-ink", Light: "#FFFFFF", Dark: "#0E1F17"},
+		{Name: "--fw-shadow-current", Light: "inset 0 -2px 0 var(--fw-cyan)"},
 		{Name: "--fw-text-xs", Light: "0.8125rem"},
 		{Name: "--fw-text-sm", Light: "0.875rem"},
 		{Name: "--fw-text-md", Light: "0.9375rem"},
@@ -84,14 +85,21 @@ var (
 	ledgerRow = style("display: flex; justify-content: space-between; align-items: baseline; gap: var(--fw-space-md); padding: 0.55rem 0; border-block-end: 1px solid var(--fw-border)",
 		css.AttrSel(`[data-total="true"]`, css.Decls("border-block-start: 1px solid var(--fw-fg); border-block-end: 3px double var(--fw-fg); margin-block-start: -1px; font-weight: 650")),
 		css.AttrSel(`[data-main="true"]`, css.Decls("font-size: 1.375rem; letter-spacing: -0.01em")))
-	figure = style("margin: 0; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; text-align: end")
-	term   = style("margin: 0; min-width: 0")
+	figure = style("margin: 0; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; text-align: end",
+		css.AttrSel(`[data-words="true"]`, css.Decls("white-space: normal; max-inline-size: 60%")))
+	term = style("margin: 0; min-width: 0")
 
 	// A tax line: name and amount on the first row, where it is reported and the question on the second.
 	taxLine = style("display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.15rem var(--fw-space-md); padding: 0.8rem 0; border-block-end: 1px solid var(--fw-border)")
 	taxName = style("font-weight: 600; min-width: 0")
 	taxInfo = style("grid-column: 1; margin: 0; font-size: var(--fw-text-sm); color: var(--fw-muted); min-width: 0")
 	taxWhy  = style("grid-column: 1 / -1; justify-self: start")
+	homeGap = style("gap: 3rem")
+	// governmentParts puts what the business pays beside what it collects.
+	governmentParts = style("display: grid; gap: var(--fw-space-md) 3rem; min-width: 0; align-items: start; grid-template-columns: minmax(0, 1fr)",
+		css.Media(wide, css.Decls("grid-template-columns: repeat(2, minmax(0, 1fr))")))
+	narrowList  = style("max-inline-size: 48rem; min-width: 0")
+	sectionHead = style("margin: 0; font-size: 1.1875rem; line-height: 1.3; font-weight: 650")
 	// government carries the colour of one of the three governments as a rule in the margin. The heading beside it always says the name too.
 	government = style("--gov: var(--fw-border-strong); display: grid; gap: var(--fw-space-xs); min-width: 0; padding-inline-start: var(--fw-space-md); border-inline-start: 3px solid var(--gov); grid-template-columns: minmax(0, 1fr)",
 		css.AttrSel(`[data-gov="federal"]`, css.Decls("--gov: var(--gov-federal)")),
@@ -106,10 +114,10 @@ var (
 	code      = style("font-family: var(--fw-font-code); font-size: 0.875em; overflow-wrap: anywhere")
 
 	formStyle = style("display: grid; gap: var(--fw-space-md); min-width: 0; grid-template-columns: minmax(0, 1fr)")
-	pair      = style("display: grid; gap: var(--fw-space-md); min-width: 0; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); align-items: start")
+	pair      = style("display: grid; gap: var(--fw-space-md); min-width: 0; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); align-items: start")
 
 	// Home.
-	hero = style("display: grid; gap: 2rem; align-items: center; padding-block: clamp(1rem, 4vw, 2.75rem); grid-template-columns: minmax(0, 1fr)",
+	hero = style("display: grid; gap: 2rem; align-items: center; padding-block: 0 0.5rem; grid-template-columns: minmax(0, 1fr)",
 		css.Media(wide, css.Decls("grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 3.5rem")))
 	specimen = style("background: var(--fw-surface-elev); border: 1px solid var(--fw-border); border-radius: var(--fw-radius-lg); padding: clamp(1.1rem, 0.8rem + 1.4vw, 1.75rem); display: grid; gap: var(--fw-space-md); min-width: 0; grid-template-columns: minmax(0, 1fr); box-shadow: 0 1px 0 var(--fw-border)")
 	taskRow  = style("display: grid; gap: 0.2rem; padding: 1.05rem 0; border-block-end: 1px solid var(--fw-border)",
@@ -152,8 +160,8 @@ var (
 
 // The year page.
 var (
-	wizardStyle  = style("display: grid; gap: var(--fw-space-lg); max-inline-size: 48rem; min-width: 0; grid-template-columns: minmax(0, 1fr)", css.Focus(css.Decls("outline: none")))
-	stepBody     = style("display: grid; gap: var(--fw-space-lg); padding-block: var(--fw-space-md); min-width: 0; grid-template-columns: minmax(0, 1fr)")
+	wizardStyle  = style("display: grid; gap: var(--fw-space-lg); max-inline-size: 58rem; min-width: 0; grid-template-columns: minmax(0, 1fr)", css.Focus(css.Decls("outline: none")))
+	stepBody     = style("display: grid; max-inline-size: 48rem; gap: var(--fw-space-lg); padding-block: var(--fw-space-md); min-width: 0; grid-template-columns: minmax(0, 1fr)")
 	reviewGrid   = style("display: grid; gap: 1.75rem 2.5rem; min-width: 0; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr))")
 	reviewHead   = style("display: flex; align-items: center; justify-content: space-between; gap: var(--fw-space-md)")
 	partStyle    = style("display: grid; gap: 0; padding-block-start: var(--fw-space-md); min-width: 0; grid-template-columns: minmax(0, 1fr)")

@@ -3,6 +3,7 @@ package ui
 import (
 	"context"
 	"strconv"
+	"strings"
 
 	"github.com/monstercameron/GoWebFrameWerks/h"
 	"github.com/monstercameron/GoWebFrameWerks/rx"
@@ -67,7 +68,7 @@ func newYearForm(in tax.YearInput, areas []string) *yearForm {
 		hasPeople: rx.New(len(in.Payroll) > 0), teams: rx.NewEqual[[]*team](nil, nil), rate: reemploymentField(newEmployerRate), coverage: rx.New(in.OffersCoverage),
 		goods: moneyField(int64(in.TaxableGoods)), rooms: moneyField(int64(in.RoomSales)), food: moneyField(int64(in.FoodSales)),
 		place: rx.New(string(in.Place)), inHotel: rx.New(in.InHotel), alcohol: rx.New(in.ServesAlcohol), lastYear: moneyField(int64(in.RevenueLastYear)),
-		area: newChoiceField(areas, in.Area), property: moneyField(int64(in.RealProperty)), equipment: moneyField(int64(in.Equipment)),
+		area: newChoiceField(areaLabels(areas), in.Area), property: moneyField(int64(in.RealProperty)), equipment: moneyField(int64(in.Equipment)),
 		ownerStatus: newChoiceField(ownerStatuses, in.OwnerStatus), ownerIncome: moneyField(int64(in.OwnerOtherIncome)), ownerSalary: moneyField(int64(in.OwnerWages))}
 	var m tax.Factors
 	if in.MultiState != nil {
@@ -84,6 +85,15 @@ func newYearForm(in tax.YearInput, areas []string) *yearForm {
 		f.addTeam(tax.PayrollYearInput{Employees: 1, Frequency: tax.Biweekly})
 	}
 	return f
+}
+
+// areaLabels writes out the one abbreviation in the county's list.
+func areaLabels(areas []string) []string {
+	out := make([]string, len(areas))
+	for i, a := range areas {
+		out[i] = strings.Replace(a, "Uninc. County", "Unincorporated county", 1)
+	}
+	return out
 }
 
 func (f *yearForm) addTeam(g tax.PayrollYearInput) {
@@ -169,6 +179,19 @@ func (f *yearForm) fields(step int) []*numField {
 	return nil
 }
 
+// valid checks a step and shows what is wrong with it.
+func (f *yearForm) valid(step int) bool {
+	ok := readAll(f.fields(step)...)
+	if step == stepProperty && f.asksArea() && !f.area.read() {
+		return false
+	}
+	return ok
+}
+
+func (f *yearForm) asksArea() bool {
+	return len(f.areas) > 0 && (f.property.value() != 0 || f.equipment.value() != 0)
+}
+
 func (f *yearForm) usesFactors() bool {
 	return f.multiState.Peek() && f.entity.Peek() == string(tax.CCorporation)
 }
@@ -182,7 +205,10 @@ func (f *yearForm) input() tax.YearInput {
 	money := func(n *numField) tax.Money { return tax.Money(n.value()) }
 	in := tax.YearInput{Entity: tax.Entity(f.entity.Peek()), Revenue: money(f.revenue), Expenses: money(f.expenses),
 		TaxableGoods: money(f.goods), RoomSales: money(f.rooms), FoodSales: money(f.food), Place: tax.Place(f.place.Peek()),
-		Area: f.area.value(), RealProperty: money(f.property), Equipment: money(f.equipment)}
+		RealProperty: money(f.property), Equipment: money(f.equipment)}
+	if f.asksArea() {
+		in.Area = f.area.value()
+	}
 	if f.usesFactors() {
 		n := f.factors
 		in.MultiState = &tax.Factors{SalesFlorida: money(n[0]), SalesEverywhere: money(n[1]), PropertyFlorida: money(n[2]), PropertyEverywhere: money(n[3]),
@@ -290,7 +316,7 @@ func (f *yearForm) salesStep(ctx context.Context) h.Node {
 func (f *yearForm) propertyStep(ctx context.Context) h.Node {
 	area := h.Node(h.P(small, h.T("The list of places is not available, so property tax cannot be computed now.")))
 	if len(f.areas) > 0 {
-		area = f.area.node(ctx, "Where is the property?", "Tax rates differ between cities. Areas outside any city are called unincorporated.")
+		area = f.area.node(ctx, "Where is the property?", "Tax rates differ between cities. Areas outside any city are called unincorporated. The number is the code printed on the tax bill.")
 	}
 	return h.Div(formStyle,
 		f.property.node(ctx, "Taxable value of land and buildings the business owns", "It is on the yearly notice from the Property Appraiser, the county office that values property. Enter zero if you rent."),

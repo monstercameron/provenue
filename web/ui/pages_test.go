@@ -5,15 +5,19 @@ import (
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
+	"reflect"
+	"regexp"
 	"strings"
 	"sync"
 	"testing"
 
 	"github.com/monstercameron/GoWebFrameWidgets/ds/dstest"
 
+	"github.com/monstercameron/provenue/api"
 	"github.com/monstercameron/provenue/explain"
 	"github.com/monstercameron/provenue/kernel"
 	"github.com/monstercameron/provenue/server"
+	"github.com/monstercameron/provenue/tax"
 )
 
 // portal is the app the way the server runs it, with the real procedures behind it. All tests share it: stopping a server waits for a second.
@@ -47,7 +51,7 @@ func TestPages(t *testing.T) {
 		"/year/example/consultant":      {"A consultant who works alone", "Taxes for 2026", "Self-employment tax", "Nothing is owed"},
 		"/year/example/none":            {"Example not found"},
 		"/rules":                        {"Find a rule", "United States", "Florida", "Social Security, employer share"},
-		"/rules/SocialSecurityEmployer": {"What the law says", "What is proved", "What the proof does not cover", "Social Security wages in this paycheck"},
+		"/rules/SocialSecurityEmployer": {"What the law says", "What is proved", "What the proof does not cover", "Social Security wages in this paycheck", "Theorem"},
 		"/rules/NoSuchRule":             {"Rule not found"},
 		"/nowhere":                      {"Page not found"},
 	} {
@@ -84,6 +88,82 @@ func TestSources(t *testing.T) {
 			if !strings.HasPrefix(sources[c.Source], "http") {
 				t.Errorf("%s: no address for %s; run go run ./web/gensources", r.Name, c.Source)
 			}
+		}
+	}
+}
+
+// TestPlainLabels checks that no text beside a number speaks of the form in which the kernel stores it. A reader who followed such a text would type a
+// number that is wrong by a factor of 100 or more.
+func TestPlainLabels(t *testing.T) {
+	stored := regexp.MustCompile(`hundredths|thousandths|per 100,000|times 100|1,000,000 (for|is)|\b[0-9]{4,}\b`)
+	years := regexp.MustCompile(`\b(19|20)[0-9]{2}\b|code 0201`)
+	for _, r := range kernel.Rules {
+		texts := map[string]string{}
+		if r.Unit != "cents" && r.Unit != "count" {
+			texts["result"] = ruleDoc(api.Rule{Unit: r.Unit, Doc: r.Doc})
+		}
+		for _, in := range r.Inputs {
+			if in.Unit != "cents" && in.Unit != "count" && !strings.HasPrefix(in.Unit, "choice") {
+				texts[in.Name] = inputLabel(api.RuleInput{Name: in.Name, Unit: in.Unit, Doc: in.Doc})
+			}
+		}
+		for name, text := range texts {
+			if m := stored.FindString(years.ReplaceAllString(text, "")); m != "" {
+				t.Errorf("%s, %s: %q still says %q", r.Name, name, text, m)
+			}
+		}
+	}
+}
+
+func TestQuotations(t *testing.T) {
+	c := func(name, shown, quote string) explain.Constant {
+		return explain.Constant{Name: name, Shown: shown, Cite: "Table 1", Source: "a.txt", Quote: quote}
+	}
+	got := quotations([]explain.Constant{c("a", "$10", "$10 and 5%"), c("b", "$20", "$20"), c("d", "5%", "$10 and 5%"), c("e", "$10", "$10 and 5%")})
+	if len(got) != 2 || got[0].numbers != "$10; 5%" || got[1].numbers != "$20" {
+		t.Errorf("got %+v", got)
+	}
+}
+
+// TestExamples checks that each example names a place that is in the county's chart, and that it can be computed.
+func TestExamples(t *testing.T) {
+	for _, e := range examples {
+		i := areaIndex(tax.Areas(), e.area)
+		if i < 0 {
+			t.Errorf("%s: no area %q", e.id, e.area)
+		}
+		e.in.Area = i
+		if _, err := tax.ComputeYear(e.in); err != nil {
+			t.Errorf("%s: %v", e.id, err)
+		}
+	}
+}
+
+// TestAreaIsAsked checks that a reader with property has to choose its place. A silent default would give the rates of the first city in the list.
+func TestAreaIsAsked(t *testing.T) {
+	f := newYearForm(tax.YearInput{Entity: tax.CCorporation, Area: unchosen}, tax.Areas())
+	if !f.valid(stepProperty) {
+		t.Error("without property no place is needed")
+	}
+	f.equipment.set(50_000_00)
+	if f.valid(stepProperty) || f.area.problem.Peek() == "" {
+		t.Error("with property a place is needed")
+	}
+	f.area.pick.Set("2")
+	if !f.valid(stepProperty) || f.input().Area != 2 {
+		t.Error("the chosen place is not used")
+	}
+}
+
+// TestYearForm checks that an example survives the way through the form unchanged, so that what the reader sees is what is sent.
+func TestYearForm(t *testing.T) {
+	multi := examples[0].in
+	multi.MultiState = &tax.Factors{SalesFlorida: 1, SalesEverywhere: 200, PropertyFlorida: 3, PropertyEverywhere: 4, PayrollFlorida: 5, PayrollEverywhere: 6}
+	hotel := tax.YearInput{Entity: tax.SCorporation, Revenue: 123_45, RoomSales: 100_00, FoodSales: 50_01, Place: tax.Surfside, InHotel: true, Area: 2,
+		RealProperty: 9, OwnerStatus: 3, OwnerOtherIncome: 7, OwnerWages: 6}
+	for _, in := range []tax.YearInput{examples[0].in, examples[1].in, multi, hotel} {
+		if got := newYearForm(in, tax.Areas()).input(); !reflect.DeepEqual(got, in) {
+			t.Errorf("got  %+v\nwant %+v", got, in)
 		}
 	}
 }

@@ -90,6 +90,8 @@ type unit struct {
 	scale          int
 	prefix, suffix string
 	trim           bool
+	// plain leaves out the thousands separators.
+	plain bool
 	// hint is a sentence for the help text under a field.
 	hint string
 }
@@ -98,16 +100,19 @@ var (
 	unitMoney   = unit{scale: 2, prefix: "$"}
 	unitCount   = unit{trim: true}
 	unitPercent = unit{scale: 3, suffix: "%", trim: true}
+	unitYear    = unit{plain: true}
 )
 
 // units maps the kernel's unit names to the way people write them. Rates are stored per 100,000, so one percent is 1,000.
 var units = map[string]unit{
-	"cents":    unitMoney,
-	"count":    unitCount,
-	"rate":     {scale: 3, suffix: "%", trim: true, hint: "Enter a percentage, for example 2.7."},
-	"fraction": {scale: 6, trim: true, hint: "Enter a share between 0 and 1. All of it is 1."},
-	"mill4":    {scale: 4, suffix: "mills", trim: true, hint: "One mill is $1 of tax for each $1,000 of value."},
-	"qty":      {scale: 2, trim: true, hint: "Up to two digits after the point."},
+	"cents":      unitMoney,
+	"count":      unitCount,
+	"rate":       {scale: 3, suffix: "%", trim: true, hint: "Enter a percentage, for example 2.7."},
+	"fraction":   {scale: 6, trim: true, hint: "Enter a share between 0 and 1. All of it is 1."},
+	"mill4":      {scale: 4, suffix: "mills", trim: true, hint: "One mill is $1 of tax for each $1,000 of value."},
+	"billionths": {scale: 9, trim: true},
+	"hundredths": {scale: 2, trim: true, hint: "Up to two digits after the point."},
+	"qty":        {scale: 2, trim: true, hint: "Up to two digits after the point."},
 }
 
 // unitOf returns the unit with this name. A unit the portal does not know is shown as a plain whole number followed by its name.
@@ -118,9 +123,18 @@ func unitOf(name string) unit {
 	return unit{suffix: name, trim: true}
 }
 
+// digits writes a value without its prefix and suffix.
+func (u unit) digits(v int64) string {
+	s := formatFixed(v, u.scale, u.trim)
+	if u.plain {
+		s = strings.ReplaceAll(s, ",", "")
+	}
+	return s
+}
+
 // format writes a value with its sign, prefix and suffix, for example "$1,234.50", "2.7%" or "-$3.00".
 func (u unit) format(v int64) string {
-	s := formatFixed(v, u.scale, u.trim)
+	s := u.digits(v)
 	if neg, ok := strings.CutPrefix(s, "-"); ok {
 		s = "-" + u.prefix + neg
 	} else {

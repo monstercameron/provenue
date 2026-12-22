@@ -11,6 +11,7 @@ import (
 	"github.com/monstercameron/GoWebFrameWidgets/kit"
 
 	"github.com/monstercameron/provenue/api"
+	"github.com/monstercameron/provenue/tax"
 )
 
 type rulesData = loaded[api.Empty, api.RuleList]
@@ -61,7 +62,7 @@ func rulesPage(ctx context.Context, _ *router.Context, data rx.Read[rulesData]) 
 		list := []h.Item{plainList}
 		for _, r := range rs {
 			list = append(list, h.Li(ruleRow, h.BindBoolAttr("hidden", func(t *rx.Track) bool { return !matches(r, query.Get(t)) }),
-				h.P(term, router.Link(rulePath(r.Name), ruleLink, h.T(r.Title))), h.P(small, h.T(capital(sentence(r.Doc))))))
+				h.P(term, router.Link(rulePath(r.Name), ruleLink, h.T(r.Title))), h.P(small, h.T(capital(ruleDoc(r))))))
 		}
 		items = append(items, h.Section(government, h.Data("gov", g), h.BindBoolAttr("hidden", func(t *rx.Track) bool { return countMatches(rs, query.Get(t)) == 0 }),
 			h.H2(h2Style, govName, h.T(govTitle(g))), h.Ul(list...)))
@@ -95,17 +96,39 @@ func loadRule(ctx context.Context, rc *router.Context) (ruleData, error) {
 	if err != nil {
 		return ruleData{Problem: explainProblem(ctx, err)}, nil
 	}
-	args := make([]int64, len(why.Rule.Inputs))
-	for i, in := range why.Rule.Inputs {
-		args[i] = exampleArg(in)
-	}
+	args := exampleArgs(why.Rule.Inputs)
 	return ruleData{Why: why, Example: load(ctx, api.EvalRule, api.EvalRequest{Rule: name, Args: args})}, nil
 }
 
-// exampleArg is a small round number in the range of an input, so that the page of a rule starts with an answer.
-func exampleArg(in api.RuleInput) int64 {
-	v := map[string]int64{"cents": 1_000_00, "count": 1, "rate": newEmployerRate, "fraction": 1_000_000, "mill4": 10_000, "qty": 100}[in.Unit]
-	return min(max(v, in.Min), in.Max)
+// exampleArgs are small round numbers in the range of each input, so that the page of a rule starts with an answer. The first amount is $1,000 and the
+// others are as near to zero as the rule allows.
+func exampleArgs(ins []api.RuleInput) []int64 {
+	args := make([]int64, len(ins))
+	money := false
+	for i, in := range ins {
+		var v int64
+		switch in.Unit {
+		case "cents":
+			if !money {
+				v, money = 1_000_00, true
+			}
+		case "count":
+			v = 1
+			if in.Name == "periods" {
+				v = int64(tax.Biweekly)
+			}
+		case "rate":
+			v = newEmployerRate
+		case "fraction":
+			v = 1_000_000
+		case "mill4":
+			v = 10_000
+		case "qty", "hundredths":
+			v = 100
+		}
+		args[i] = min(max(v, in.Min), in.Max)
+	}
+	return args
 }
 
 func rulePage(ctx context.Context, _ *router.Context, data rx.Read[ruleData]) h.Node {
@@ -122,14 +145,13 @@ func rulePage(ctx context.Context, _ *router.Context, data rx.Read[ruleData]) h.
 			c.run(ctx, api.EvalRequest{Rule: r.Name, Args: args}, c.reveal)
 		}
 	}
-	return page(r.Title, govTitle(r.Jurisdiction)+": "+sentence(r.Doc), back,
+	return page(r.Title, govTitle(r.Jurisdiction)+": "+ruleDoc(r), back,
 		h.Div(columns,
 			h.Form(formStyle, h.Submit(submit), h.Aria("label", "Try this rule"), h.H2(h2Style, h.T("Try this rule")), in.node(ctx), submitButton(ctx, "Work it out", c.busy)),
 			c.result(ctx, "Result", func(_ context.Context, in api.EvalRequest, out api.EvalResponse) h.Node {
-				unitName, choices := unitChoices(out.Unit)
-				return h.Div(stack, resultHeading(c.heading, "Result: "+formatArg(unitName, choices, out.Value)), argsNode(r, in.Args, out))
+				return h.Div(stack, resultHeading(c.heading, "Result: "+formatResult(out.Unit, out.Value)), argsNode(r, in.Args, out))
 			})),
-		h.H2(h2Style, h.T("Why it is right")), h.Div(readingWidth, reasons(ctx, d.Why)))
+		h.H2(h2Style, h.T("The law and the proof")), h.Div(readingWidth, reasons(ctx, d.Why)))
 }
 
 // ruleInputs is a form made from the description of a rule.
@@ -149,7 +171,7 @@ func newRuleInputs(r api.Rule, args []int64) *ruleInputs {
 		case "choice":
 			f.picks[i] = newChoiceField(in.Choices, args[i])
 		default:
-			f.numbers[i] = newNumField(unitOf(in.Unit), args[i], in.Min, in.Max)
+			f.numbers[i] = newNumField(inputUnit(in), args[i], in.Min, in.Max)
 		}
 	}
 	return f
@@ -161,14 +183,14 @@ func (f *ruleInputs) node(ctx context.Context) h.Node {
 		items = append(items, h.P(para, h.T("This rule takes no input.")))
 	}
 	for i, in := range f.inputs {
-		label := capital(inputLabel(in))
+		label := inputLabel(in)
 		switch in.Unit {
 		case "flag":
 			items = append(items, check(ctx, label, "", f.flags[i]))
 		case "choice":
 			items = append(items, f.picks[i].node(ctx, label, ""))
 		default:
-			help := "From " + formatArg(in.Unit, nil, in.Min) + " to " + formatArg(in.Unit, nil, in.Max) + "."
+			help := "From " + formatInput(in, in.Min) + " to " + formatInput(in, in.Max) + "."
 			if hint := unitOf(in.Unit).hint; hint != "" {
 				help = hint + " " + help
 			}

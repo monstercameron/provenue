@@ -15,6 +15,7 @@ test:              ## Go tests, including the printer check
 	go test ./...
 notes: generate     ## write proofs/PROOF_NOTES.md and fail if a rule or theorem is unexplained
 	python3 tools/proofnotes.py
+	python3 tools/coverage.py
 compare:            ## run 27,071 outside cases (IRS tables, official examples, two open-source calculators)
 	go run ./bench/compare -write
 verify: generate audit lawcheck notes test compare   ## everything

@@ -1,0 +1,2216 @@
+[
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 32,
+  "rule": "spirits",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 2779,
+  "b": 2780,
+  "changed": [
+   "DistilledSpiritsTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "spirits_edges",
+   "spirits_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 33,
+  "rule": "spirits",
+  "op": "branches swapped",
+  "from": "(.min (v 0) (100 * spiritsLow.e) * spiritsLowRate + .min (.max 0 (v 0 - 100 * spiritsLow.e)) (100 * spiritsNext.e) * spiritsNextRate +\n        .max 0 (v 0 - 100 * spiritsLow.e - 100 * spiritsNext.e) * spiritsFull)\n      (v 0 * spiritsFull)",
+  "to": "(v 0 * spiritsFull) (.min (v 0) (100 * spiritsLow.e) * spiritsLowRate + .min (.max 0 (v 0 - 100 * spiritsLow.e)) (100 * spiritsNext.e) * spiritsNextRate +\n        .max 0 (v 0 - 100 * spiritsLow.e - 100 * spiritsNext.e) * spiritsFull)",
+  "a": 2787,
+  "b": 3026,
+  "changed": [
+   "DistilledSpiritsTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "spirits_edges",
+   "spirits_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 33,
+  "rule": "spirits",
+  "op": "wrong constant",
+  "from": "spiritsLow",
+  "to": "creditC",
+  "a": 2806,
+  "b": 2816,
+  "changed": [
+   "BeerTax",
+   "CigarettePaperTubeTax",
+   "DistilledSpiritsTax",
+   "LargeCigarTax",
+   "SmallCigarCigaretteTax",
+   "TobaccoByWeightTax",
+   "TobaccoOccupationalTax",
+   "WineProducerCredit",
+   "WineTax",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 33,
+  "rule": "spirits",
+  "op": "wrong constant",
+  "from": "spiritsLowRate",
+  "to": "beerFull",
+  "a": 2822,
+  "b": 2836,
+  "changed": [
+   "BeerTax",
+   "CigarettePaperTubeTax",
+   "DistilledSpiritsTax",
+   "LargeCigarTax",
+   "SmallCigarCigaretteTax",
+   "TobaccoByWeightTax",
+   "TobaccoOccupationalTax",
+   "WineProducerCredit",
+   "WineTax",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 33,
+  "rule": "spirits",
+  "op": "min/max",
+  "from": "min",
+  "to": "max",
+  "a": 2840,
+  "b": 2843,
+  "changed": [
+   "DistilledSpiritsTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "spirits_edges",
+   "spirits_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 33,
+  "rule": "spirits",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 2846,
+  "b": 2849,
+  "changed": [
+   "DistilledSpiritsTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "spirits_edges",
+   "spirits_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 33,
+  "rule": "spirits",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "2",
+  "a": 2855,
+  "b": 2856,
+  "changed": [
+   "DistilledSpiritsTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "spirits_edges",
+   "spirits_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 33,
+  "rule": "spirits",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 2857,
+  "b": 2858,
+  "changed": [
+   "DistilledSpiritsTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "spirits_edges",
+   "spirits_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 33,
+  "rule": "spirits",
+  "op": "number off by one",
+  "from": "100",
+  "to": "101",
+  "a": 2859,
+  "b": 2862,
+  "changed": [
+   "DistilledSpiritsTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "spirits_edges",
+   "spirits_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 33,
+  "rule": "spirits",
+  "op": "wrong constant",
+  "from": "spiritsLow",
+  "to": "beerSmall",
+  "a": 2865,
+  "b": 2875,
+  "changed": [
+   "BeerTax",
+   "CigarettePaperTubeTax",
+   "DistilledSpiritsTax",
+   "LargeCigarTax",
+   "SmallCigarCigaretteTax",
+   "TobaccoByWeightTax",
+   "TobaccoOccupationalTax",
+   "WineProducerCredit",
+   "WineTax",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 33,
+  "rule": "spirits",
+  "op": "number off by one",
+  "from": "100",
+  "to": "101",
+  "a": 2881,
+  "b": 2884,
+  "changed": [
+   "DistilledSpiritsTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "spirits_edges",
+   "spirits_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 33,
+  "rule": "spirits",
+  "op": "wrong constant",
+  "from": "spiritsNext",
+  "to": "beerFirst",
+  "a": 2887,
+  "b": 2898,
+  "changed": [
+   "BeerTax",
+   "CigarettePaperTubeTax",
+   "DistilledSpiritsTax",
+   "LargeCigarTax",
+   "SmallCigarCigaretteTax",
+   "TobaccoByWeightTax",
+   "TobaccoOccupationalTax",
+   "WineProducerCredit",
+   "WineTax",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 33,
+  "rule": "spirits",
+  "op": "wrong constant",
+  "from": "spiritsNextRate",
+  "to": "beerFirstRate",
+  "a": 2904,
+  "b": 2919,
+  "changed": [
+   "BeerTax",
+   "CigarettePaperTubeTax",
+   "DistilledSpiritsTax",
+   "LargeCigarTax",
+   "SmallCigarCigaretteTax",
+   "TobaccoByWeightTax",
+   "TobaccoOccupationalTax",
+   "WineProducerCredit",
+   "WineTax",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 34,
+  "rule": "spirits",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 2931,
+  "b": 2934,
+  "changed": [
+   "DistilledSpiritsTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "spirits_edges",
+   "spirits_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 34,
+  "rule": "spirits",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 2935,
+  "b": 2936,
+  "changed": [
+   "DistilledSpiritsTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "spirits_edges",
+   "spirits_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 34,
+  "rule": "spirits",
+  "op": "wrong constant",
+  "from": "spiritsLow",
+  "to": "spiritsNext",
+  "a": 2950,
+  "b": 2960,
+  "changed": [
+   "DistilledSpiritsTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "spirits_edges",
+   "spirits_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 34,
+  "rule": "spirits",
+  "op": "wrong constant",
+  "from": "spiritsNext",
+  "to": "beerFirst",
+  "a": 2971,
+  "b": 2982,
+  "changed": [
+   "BeerTax",
+   "CigarettePaperTubeTax",
+   "DistilledSpiritsTax",
+   "LargeCigarTax",
+   "SmallCigarCigaretteTax",
+   "TobaccoByWeightTax",
+   "TobaccoOccupationalTax",
+   "WineProducerCredit",
+   "WineTax",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 34,
+  "rule": "spirits",
+  "op": "wrong constant",
+  "from": "spiritsFull",
+  "to": "beerSmallRate",
+  "a": 2988,
+  "b": 2999,
+  "changed": [
+   "BeerTax",
+   "CigarettePaperTubeTax",
+   "DistilledSpiritsTax",
+   "LargeCigarTax",
+   "SmallCigarCigaretteTax",
+   "TobaccoByWeightTax",
+   "TobaccoOccupationalTax",
+   "WineProducerCredit",
+   "WineTax",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 35,
+  "rule": "spirits",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 3010,
+  "b": 3011,
+  "changed": [
+   "DistilledSpiritsTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "spirits_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 35,
+  "rule": "spirits",
+  "op": "wrong rounding",
+  "from": "halfUp.app",
+  "to": "ceilDiv.app",
+  "a": 3031,
+  "b": 3041,
+  "changed": [
+   "DistilledSpiritsTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "spirits_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 104,
+  "rule": "wine",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "2",
+  "a": 10334,
+  "b": 10335,
+  "changed": [
+   "WineTax",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "wineAfter_small",
+   "wine_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 104,
+  "rule": "wine",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 10337,
+  "b": 10338,
+  "changed": [
+   "WineTax",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineAfter_small",
+   "wine_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 104,
+  "rule": "wine",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "0",
+  "a": 10399,
+  "b": 10400,
+  "changed": [
+   "WineTax",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "wineAfter_small",
+   "wine_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 110,
+  "rule": "wineCredit",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 11072,
+  "b": 11073,
+  "changed": [
+   "WineProducerCredit",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineAfter_small",
+   "wineCredit_edges",
+   "wineCredit_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 110,
+  "rule": "wineCredit",
+  "op": "number off by one",
+  "from": "10",
+  "to": "11",
+  "a": 11075,
+  "b": 11077,
+  "changed": [
+   "WineProducerCredit",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineAfter_small",
+   "wineCredit_edges",
+   "wineCredit_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 111,
+  "rule": "wineCredit",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "5",
+  "a": 11113,
+  "b": 11114,
+  "changed": [
+   "WineProducerCredit",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "wineAfter_small",
+   "wineCredit_edges",
+   "wineCredit_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 111,
+  "rule": "wineCredit",
+  "op": "branches swapped",
+  "from": "creditFirst ciderFirst",
+  "to": "ciderFirst creditFirst",
+  "a": 11118,
+  "b": 11140,
+  "changed": [
+   "WineProducerCredit",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineAfter_small",
+   "wineCredit_edges",
+   "wineCredit_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 111,
+  "rule": "wineCredit",
+  "op": "boundary by one",
+  "from": "(v 1)",
+  "to": "((v 1) + 1)",
+  "a": 11167,
+  "b": 11172,
+  "changed": [
+   "WineProducerCredit",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineCredit_edges",
+   "wineCredit_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 111,
+  "rule": "wineCredit",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "5",
+  "a": 11170,
+  "b": 11171,
+  "changed": [
+   "WineProducerCredit",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "wineCredit_edges",
+   "wineCredit_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 111,
+  "rule": "wineCredit",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 11173,
+  "b": 11174,
+  "changed": [
+   "WineProducerCredit",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineCredit_edges",
+   "wineCredit_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 111,
+  "rule": "wineCredit",
+  "op": "branches swapped",
+  "from": "creditSecond ciderSecond",
+  "to": "ciderSecond creditSecond",
+  "a": 11175,
+  "b": 11199,
+  "changed": [
+   "WineProducerCredit",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineCredit_edges",
+   "wineCredit_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 111,
+  "rule": "wineCredit",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "4",
+  "a": 11228,
+  "b": 11229,
+  "changed": [
+   "WineProducerCredit",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineCredit_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 111,
+  "rule": "wineCredit",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 11231,
+  "b": 11232,
+  "changed": [
+   "WineProducerCredit",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineCredit_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 112,
+  "rule": "wineCredit",
+  "op": "wrong rounding",
+  "from": "halfUp.app",
+  "to": "ceilDiv.app",
+  "a": 11266,
+  "b": 11276,
+  "changed": [
+   "WineProducerCredit",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineCredit_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 112,
+  "rule": "wineCredit",
+  "op": "min/max",
+  "from": "min",
+  "to": "max",
+  "a": 11279,
+  "b": 11282,
+  "changed": [
+   "WineProducerCredit",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineCredit_edges",
+   "wineCredit_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 112,
+  "rule": "wineCredit",
+  "op": "wrong variable",
+  "from": "3",
+  "to": "2",
+  "a": 11310,
+  "b": 11311,
+  "changed": [
+   "WineProducerCredit",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineAfter_small",
+   "wineCredit_edges",
+   "wineCredit_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 112,
+  "rule": "wineCredit",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "a": 11312,
+  "b": 11313,
+  "changed": [
+   "WineProducerCredit",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "wineCredit_edges",
+   "wineCredit_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 112,
+  "rule": "wineCredit",
+  "op": "min/max",
+  "from": "min",
+  "to": "max",
+  "a": 11315,
+  "b": 11318,
+  "changed": [
+   "WineProducerCredit",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineAfter_small",
+   "wineCredit_edges",
+   "wineCredit_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 112,
+  "rule": "wineCredit",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 11321,
+  "b": 11324,
+  "changed": [
+   "WineProducerCredit",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "wineCredit_edges",
+   "wineCredit_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 112,
+  "rule": "wineCredit",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 11332,
+  "b": 11333,
+  "changed": [
+   "WineProducerCredit",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineAfter_small",
+   "wineCredit_edges",
+   "wineCredit_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 112,
+  "rule": "wineCredit",
+  "op": "number off by one",
+  "from": "10",
+  "to": "11",
+  "a": 11334,
+  "b": 11336,
+  "changed": [
+   "WineProducerCredit",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineCredit_edges",
+   "wineCredit_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 112,
+  "rule": "wineCredit",
+  "op": "wrong constant",
+  "from": "creditB",
+  "to": "creditA",
+  "a": 11357,
+  "b": 11364,
+  "changed": [
+   "WineProducerCredit",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineCredit_edges",
+   "wineCredit_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 112,
+  "rule": "wineCredit",
+  "op": "wrong variable",
+  "from": "4",
+  "to": "0",
+  "a": 11372,
+  "b": 11373,
+  "changed": [
+   "WineProducerCredit",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineCredit_edges",
+   "wineCredit_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 113,
+  "rule": "wineCredit",
+  "op": "min/max",
+  "from": "min",
+  "to": "max",
+  "a": 11383,
+  "b": 11386,
+  "changed": [
+   "WineProducerCredit",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineAfter_small",
+   "wineCredit_edges",
+   "wineCredit_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 113,
+  "rule": "wineCredit",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 11389,
+  "b": 11392,
+  "changed": [
+   "WineProducerCredit",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "wineAfter_small",
+   "wineCredit_edges",
+   "wineCredit_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 113,
+  "rule": "wineCredit",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "5",
+  "a": 11398,
+  "b": 11399,
+  "changed": [
+   "WineProducerCredit",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineAfter_bounds",
+   "wineCredit_correct",
+   "wineCredit_edges",
+   "wineCredit_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 113,
+  "rule": "wineCredit",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 11400,
+  "b": 11401,
+  "changed": [
+   "WineProducerCredit",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineCredit_edges",
+   "wineCredit_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 113,
+  "rule": "wineCredit",
+  "op": "number off by one",
+  "from": "10",
+  "to": "11",
+  "a": 11402,
+  "b": 11404,
+  "changed": [
+   "WineProducerCredit",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineAfter_bounds",
+   "wineCredit_correct",
+   "wineCredit_edges",
+   "wineCredit_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 113,
+  "rule": "wineCredit",
+  "op": "wrong constant",
+  "from": "creditA",
+  "to": "beerFirst",
+  "a": 11407,
+  "b": 11414,
+  "changed": [
+   "BeerTax",
+   "CigarettePaperTubeTax",
+   "DistilledSpiritsTax",
+   "LargeCigarTax",
+   "SmallCigarCigaretteTax",
+   "TobaccoByWeightTax",
+   "TobaccoOccupationalTax",
+   "WineProducerCredit",
+   "WineTax",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 113,
+  "rule": "wineCredit",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 11417,
+  "b": 11418,
+  "changed": [
+   "WineProducerCredit",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineAfter_small",
+   "wineCredit_edges",
+   "wineCredit_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 113,
+  "rule": "wineCredit",
+  "op": "number off by one",
+  "from": "10",
+  "to": "11",
+  "a": 11419,
+  "b": 11421,
+  "changed": [
+   "WineProducerCredit",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineCredit_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 113,
+  "rule": "wineCredit",
+  "op": "wrong constant",
+  "from": "creditB",
+  "to": "creditA",
+  "a": 11424,
+  "b": 11431,
+  "changed": [
+   "WineProducerCredit",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineCredit_edges",
+   "wineCredit_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 113,
+  "rule": "wineCredit",
+  "op": "number off by one",
+  "from": "10",
+  "to": "11",
+  "a": 11437,
+  "b": 11439,
+  "changed": [
+   "WineProducerCredit",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineCredit_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 113,
+  "rule": "wineCredit",
+  "op": "wrong constant",
+  "from": "creditC",
+  "to": "spiritsLow",
+  "a": 11442,
+  "b": 11449,
+  "changed": [
+   "WineProducerCredit",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineCredit_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 119,
+  "rule": "wineAfter",
+  "op": "boundary by one",
+  "from": "(v 1)",
+  "to": "((v 1) + 1)",
+  "a": 12065,
+  "b": 12070,
+  "changed": [
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineAfter_bounds",
+   "wineAfter_small"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 119,
+  "rule": "wineAfter",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 12068,
+  "b": 12069,
+  "changed": [
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineAfter_bounds",
+   "wineAfter_small"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 119,
+  "rule": "wineAfter",
+  "op": "number off by one",
+  "from": "5",
+  "to": "6",
+  "a": 12071,
+  "b": 12072,
+  "changed": [
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineAfter_bounds",
+   "wineAfter_small"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 119,
+  "rule": "wineAfter",
+  "op": "number off by one",
+  "from": "1",
+  "to": "2",
+  "a": 12073,
+  "b": 12074,
+  "changed": [],
+  "outcome": "proof",
+  "theorems": [
+   "wineAfter_bounds"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 119,
+  "rule": "wineAfter",
+  "op": "branches swapped",
+  "from": "1 0",
+  "to": "0 1",
+  "a": 12073,
+  "b": 12076,
+  "changed": [
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineAfter_bounds",
+   "wineAfter_small"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 119,
+  "rule": "wineAfter",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 12093,
+  "b": 12094,
+  "changed": [
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineAfter_bounds",
+   "wineAfter_small"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 119,
+  "rule": "wineAfter",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "0",
+  "a": 12126,
+  "b": 12127,
+  "changed": [
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineAfter_bounds",
+   "wineAfter_small"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 270,
+  "rule": "beer",
+  "op": "boundary by one",
+  "from": "(v 1)",
+  "to": "((v 1) + 1)",
+  "a": 25323,
+  "b": 25328,
+  "changed": [
+   "BeerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beer_edges",
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 270,
+  "rule": "beer",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 25326,
+  "b": 25327,
+  "changed": [
+   "BeerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beer_edges",
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 270,
+  "rule": "beer",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 25329,
+  "b": 25330,
+  "changed": [
+   "BeerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beer_edges",
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 271,
+  "rule": "beer",
+  "op": "branches swapped",
+  "from": "(.min (v 0) (100 * beerSmall.e) * beerSmallRate + .min (.max 0 (v 0 - 100 * beerSmall.e)) (100 * (beerFirst.e - beerSmall.e)) * beerFirstRate + .max 0 (v 0 - 100 * beerFirst.e) * beerFull)\n      (.ifEq (v 1) 1 (.min (v 0) (100 * beerFirst.e) * beerFirstRate + .max 0 (v 0 - 100 * beerFirst.e) * beerFull) (v 0 * beerFull))",
+  "to": "(.ifEq (v 1) 1 (.min (v 0) (100 * beerFirst.e) * beerFirstRate + .max 0 (v 0 - 100 * beerFirst.e) * beerFull) (v 0 * beerFull)) (.min (v 0) (100 * beerSmall.e) * beerSmallRate + .min (.max 0 (v 0 - 100 * beerSmall.e)) (100 * (beerFirst.e - beerSmall.e)) * beerFirstRate + .max 0 (v 0 - 100 * beerFirst.e) * beerFull)",
+  "a": 25337,
+  "b": 25659,
+  "changed": [
+   "BeerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beer_edges",
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 271,
+  "rule": "beer",
+  "op": "min/max",
+  "from": "min",
+  "to": "max",
+  "a": 25339,
+  "b": 25342,
+  "changed": [
+   "BeerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beer_edges",
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 271,
+  "rule": "beer",
+  "op": "number off by one",
+  "from": "100",
+  "to": "101",
+  "a": 25350,
+  "b": 25353,
+  "changed": [
+   "BeerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beer_edges",
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 271,
+  "rule": "beer",
+  "op": "wrong constant",
+  "from": "beerSmall",
+  "to": "spiritsNext",
+  "a": 25356,
+  "b": 25365,
+  "changed": [
+   "BeerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beer_edges",
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 271,
+  "rule": "beer",
+  "op": "wrong constant",
+  "from": "beerSmallRate",
+  "to": "spiritsNextRate",
+  "a": 25371,
+  "b": 25384,
+  "changed": [
+   "BeerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beer_edges",
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 271,
+  "rule": "beer",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "a": 25385,
+  "b": 25386,
+  "changed": [
+   "BeerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "beer_edges",
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 271,
+  "rule": "beer",
+  "op": "min/max",
+  "from": "min",
+  "to": "max",
+  "a": 25388,
+  "b": 25391,
+  "changed": [
+   "BeerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beer_edges",
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 271,
+  "rule": "beer",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 25394,
+  "b": 25397,
+  "changed": [
+   "BeerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "beer_edges",
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 271,
+  "rule": "beer",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 25398,
+  "b": 25399,
+  "changed": [
+   "BeerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beer_edges",
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 271,
+  "rule": "beer",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "2",
+  "a": 25403,
+  "b": 25404,
+  "changed": [
+   "BeerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "beer_edges",
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 271,
+  "rule": "beer",
+  "op": "wrong constant",
+  "from": "beerFirst",
+  "to": "spiritsNext",
+  "a": 25435,
+  "b": 25444,
+  "changed": [
+   "BeerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 271,
+  "rule": "beer",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "a": 25479,
+  "b": 25480,
+  "changed": [
+   "BeerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 271,
+  "rule": "beer",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 25486,
+  "b": 25487,
+  "changed": [
+   "BeerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beer_edges",
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 271,
+  "rule": "beer",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 25491,
+  "b": 25492,
+  "changed": [
+   "BeerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 271,
+  "rule": "beer",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 25493,
+  "b": 25494,
+  "changed": [
+   "BeerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beer_edges",
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 271,
+  "rule": "beer",
+  "op": "number off by one",
+  "from": "100",
+  "to": "101",
+  "a": 25495,
+  "b": 25498,
+  "changed": [
+   "BeerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 271,
+  "rule": "beer",
+  "op": "wrong constant",
+  "from": "beerFirst",
+  "to": "creditA",
+  "a": 25501,
+  "b": 25510,
+  "changed": [
+   "BeerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beer_edges",
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 271,
+  "rule": "beer",
+  "op": "wrong constant",
+  "from": "beerFull",
+  "to": "spiritsFull",
+  "a": 25516,
+  "b": 25524,
+  "changed": [
+   "BeerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 272,
+  "rule": "beer",
+  "op": "boundary by one",
+  "from": "(v 1)",
+  "to": "((v 1) + 1)",
+  "a": 25539,
+  "b": 25544,
+  "changed": [
+   "BeerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beer_edges",
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 272,
+  "rule": "beer",
+  "op": "min/max",
+  "from": "min",
+  "to": "max",
+  "a": 25549,
+  "b": 25552,
+  "changed": [
+   "BeerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beer_edges",
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 272,
+  "rule": "beer",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "2",
+  "a": 25556,
+  "b": 25557,
+  "changed": [
+   "BeerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "beer_edges",
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 272,
+  "rule": "beer",
+  "op": "number off by one",
+  "from": "100",
+  "to": "101",
+  "a": 25560,
+  "b": 25563,
+  "changed": [
+   "BeerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beer_edges",
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 272,
+  "rule": "beer",
+  "op": "wrong constant",
+  "from": "beerFirstRate",
+  "to": "beerFull",
+  "a": 25581,
+  "b": 25594,
+  "changed": [
+   "BeerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beer_edges",
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 272,
+  "rule": "beer",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "a": 25595,
+  "b": 25596,
+  "changed": [
+   "BeerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "beer_edges",
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 272,
+  "rule": "beer",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 25602,
+  "b": 25603,
+  "changed": [
+   "BeerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beer_edges",
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 272,
+  "rule": "beer",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "2",
+  "a": 25607,
+  "b": 25608,
+  "changed": [
+   "BeerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "beer_edges",
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 272,
+  "rule": "beer",
+  "op": "number off by one",
+  "from": "100",
+  "to": "101",
+  "a": 25611,
+  "b": 25614,
+  "changed": [
+   "BeerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beer_edges",
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 272,
+  "rule": "beer",
+  "op": "wrong constant",
+  "from": "beerFirst",
+  "to": "beerSmall",
+  "a": 25617,
+  "b": 25626,
+  "changed": [
+   "BeerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beer_edges",
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 272,
+  "rule": "beer",
+  "op": "wrong constant",
+  "from": "beerFull",
+  "to": "beerSmallRate",
+  "a": 25632,
+  "b": 25640,
+  "changed": [
+   "BeerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beer_edges",
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 272,
+  "rule": "beer",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "2",
+  "a": 25645,
+  "b": 25646,
+  "changed": [
+   "BeerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 272,
+  "rule": "beer",
+  "op": "wrong rounding",
+  "from": "halfUp.app",
+  "to": "ceilDiv.app",
+  "a": 25664,
+  "b": 25674,
+  "changed": [],
+  "outcome": "proof",
+  "theorems": [
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 272,
+  "rule": "beer",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "0",
+  "a": 25678,
+  "b": 25679,
+  "changed": [
+   "BeerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beer_edges",
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 331,
+  "rule": "sticks",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 31467,
+  "b": 31468,
+  "changed": [
+   "SmallCigarCigaretteTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "sticks_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 331,
+  "rule": "sticks",
+  "op": "number off by one",
+  "from": "1000",
+  "to": "1001",
+  "a": 31476,
+  "b": 31480,
+  "changed": [
+   "SmallCigarCigaretteTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "sticks_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 354,
+  "rule": "cigars",
+  "op": "wrong rounding",
+  "from": "halfUp.app",
+  "to": "ceilDiv.app",
+  "a": 33567,
+  "b": 33577,
+  "changed": [
+   "LargeCigarTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "cigars_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 354,
+  "rule": "cigars",
+  "op": "min/max",
+  "from": "min",
+  "to": "max",
+  "a": 33586,
+  "b": 33589,
+  "changed": [
+   "LargeCigarTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "cigars_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 354,
+  "rule": "cigars",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 33593,
+  "b": 33594,
+  "changed": [
+   "LargeCigarTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "cigars_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 354,
+  "rule": "cigars",
+  "op": "number off by one",
+  "from": "1000",
+  "to": "1001",
+  "a": 33623,
+  "b": 33627,
+  "changed": [
+   "LargeCigarTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "cigars_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 354,
+  "rule": "cigars",
+  "op": "number off by one",
+  "from": "1000",
+  "to": "1001",
+  "a": 33663,
+  "b": 33667,
+  "changed": [
+   "LargeCigarTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "cigars_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 375,
+  "rule": "papers",
+  "op": "boundary by one",
+  "from": "(v 1)",
+  "to": "((v 1) + 1)",
+  "a": 35826,
+  "b": 35831,
+  "changed": [
+   "CigarettePaperTubeTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 375,
+  "rule": "papers",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 35829,
+  "b": 35830,
+  "changed": [
+   "CigarettePaperTubeTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 375,
+  "rule": "papers",
+  "op": "branches swapped",
+  "from": "(ceilDiv.app [v 0, paperStep] * paperRate) (ceilDiv.app [v 0, tubeStep] * tubeRate)",
+  "to": "(ceilDiv.app [v 0, tubeStep] * tubeRate) (ceilDiv.app [v 0, paperStep] * paperRate)",
+  "a": 35834,
+  "b": 35917,
+  "changed": [
+   "CigarettePaperTubeTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 375,
+  "rule": "papers",
+  "op": "wrong rounding",
+  "from": "ceilDiv.app",
+  "to": "halfUp.app",
+  "a": 35835,
+  "b": 35846,
+  "changed": [
+   "CigarettePaperTubeTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "papers_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 375,
+  "rule": "papers",
+  "op": "wrong rounding",
+  "from": "ceilDiv.app",
+  "to": "halfUp.app",
+  "a": 35878,
+  "b": 35889,
+  "changed": [
+   "CigarettePaperTubeTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "papers_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 375,
+  "rule": "papers",
+  "op": "wrong rounding",
+  "from": "halfUp.app",
+  "to": "ceilDiv.app",
+  "a": 35922,
+  "b": 35932,
+  "changed": [
+   "CigarettePaperTubeTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "papers_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 375,
+  "rule": "papers",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "0",
+  "a": 35936,
+  "b": 35937,
+  "changed": [
+   "CigarettePaperTubeTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "papers_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 405,
+  "rule": "tobaccoYear",
+  "op": "boundary by one",
+  "from": "(v 2)",
+  "to": "((v 2) + 1)",
+  "a": 39001,
+  "b": 39006,
+  "changed": [
+   "TobaccoOccupationalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "tobaccoYear_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 405,
+  "rule": "tobaccoYear",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "3",
+  "a": 39004,
+  "b": 39005,
+  "changed": [
+   "TobaccoOccupationalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "tobaccoYear_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 405,
+  "rule": "tobaccoYear",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 39007,
+  "b": 39008,
+  "changed": [
+   "TobaccoOccupationalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "tobaccoYear_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 405,
+  "rule": "tobaccoYear",
+  "op": "wrong constant",
+  "from": "tobaccoYearFull",
+  "to": "tobaccoYearSmall",
+  "a": 39009,
+  "b": 39024,
+  "changed": [
+   "TobaccoOccupationalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "tobaccoYear_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 405,
+  "rule": "tobaccoYear",
+  "op": "branches swapped",
+  "from": "tobaccoYearFull tobaccoYearSmall",
+  "to": "tobaccoYearSmall tobaccoYearFull",
+  "a": 39009,
+  "b": 39041,
+  "changed": [
+   "TobaccoOccupationalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "tobaccoYear_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 405,
+  "rule": "tobaccoYear",
+  "op": "wrong constant",
+  "from": "tobaccoYearSmall",
+  "to": "tobaccoYearFull",
+  "a": 39025,
+  "b": 39041,
+  "changed": [
+   "TobaccoOccupationalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "tobaccoYear_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 405,
+  "rule": "tobaccoYear",
+  "op": "wrong rounding",
+  "from": "halfUp.app",
+  "to": "ceilDiv.app",
+  "a": 39046,
+  "b": 39056,
+  "changed": [
+   "TobaccoOccupationalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "tobaccoYear_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 405,
+  "rule": "tobaccoYear",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "2",
+  "a": 39060,
+  "b": 39061,
+  "changed": [
+   "TobaccoOccupationalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "tobaccoYear_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 405,
+  "rule": "tobaccoYear",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "2",
+  "a": 39072,
+  "b": 39073,
+  "changed": [
+   "TobaccoOccupationalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "tobaccoYear_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 405,
+  "rule": "tobaccoYear",
+  "op": "number off by one",
+  "from": "12",
+  "to": "13",
+  "a": 39075,
+  "b": 39077,
+  "changed": [
+   "TobaccoOccupationalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "tobaccoYear_correct"
+  ]
+ }
+]

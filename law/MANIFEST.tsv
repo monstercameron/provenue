@@ -693,3 +693,5 @@ OK	florida/rules/12A-15.0035.doc	32256	3e33af0dcb4bba275c677b0300c90885fa7a3d263
 OK	federal/cfr/t26/part51.xml	53246	3346f4de766256c43654845b00441af6a0afb25cb73bd81ce21f8fba44f8f818	2026-12-22T14:25:42Z	https://www.ecfr.gov/api/versioner/v1/full/2026-12-18/title-26.xml?part=51
 BLOCKED	federal/pubs/ssa-05-10022.pdf	0	-	2026-12-22T14:34:50Z	https://www.ssa.gov/pubs/EN-05-10022.pdf
 BLOCKED	federal/pubs/ssa-05-10003.pdf	0	-	2026-12-22T14:34:51Z	https://www.ssa.gov/pubs/EN-05-10003.pdf
+OK	federal/pubs/fr-2025-21000-tier2-2026.htm	1852	242b90e8469cffa08b2a5611b1183b9afd73b58b95c895ea57a0f17bed9fb843	2026-12-22T15:17:57Z	https://www.govinfo.gov/content/pkg/FR-2025-11-25/html/2025-21000.htm
+OK	federal/pubs/fr-2026-23384-tier2-2027.htm	1845	836245a40d9a21cc15174e2a655b71ec0761f5b13aed7c272628a7d35a941a7c	2026-12-22T15:17:57Z	https://www.govinfo.gov/content/pkg/FR-2026-11-17/html/2026-23384.htm

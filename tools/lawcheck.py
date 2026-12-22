@@ -4,7 +4,7 @@
 For each constant exported from Lean (kernel/testdata/params.json):
   1. the archived file exists and its SHA-256 matches law/MANIFEST.tsv when it was downloaded directly;
   2. the quote occurs in that file, word for word (whitespace, and hyphenation at line breaks, are ignored);
-  3. the human form of the number ("6.2 percent", "$184,500") occurs in the quote;
+  3. the human form of the number ("6.2 percent", "$184,500") occurs in the quote as a whole number, not as part of a longer one;
   4. converting that human form gives exactly the integer used in the proofs and in the Go code.
 Exit status 1 if anything fails.
 """
@@ -45,6 +45,26 @@ def convert(shown, unit):
         return number(re.sub(r"[^\d.,/ ].*$", "", s) or s) if re.match(r"[\d$]", s) else number(s)
     raise ValueError(f"unknown unit {unit}")
 
+def stands_in(shown, quote):
+    """`shown` occurs in `quote` as a whole number: "2%" does not stand in "22%", nor "$25" in "$25,000", nor "0" in "0.1"."""
+    before, after = r"(?<![\d.,$])" if shown[:1].isdigit() or shown[:1] == "." else r"(?<![\w])", r"(?![\d]|[.,]\d)"
+    return re.search((before if shown[:1] != "$" else "") + re.escape(shown) + (after if shown[-1:].isdigit() else r"(?!\w)"), quote) is not None
+
+def check(p, texts):
+    """The reasons why one constant does not match its source; empty if it does. `texts` caches the archived files."""
+    f, bad = ROOT / "law" / p["source"], []
+    if p["source"] not in texts:
+        if not f.is_file(): return [f"missing file {p['source']}"]
+        texts[p["source"]] = norm(f.read_text(errors="replace"))
+    q = norm(p["quote"])
+    if q not in texts[p["source"]]: bad.append(f"quote not found in {p['source']}: {q[:90]!r}")
+    if not stands_in(norm(p["shown"]), q): bad.append(f"{p['shown']!r} is not in the quote")
+    try:
+        got = convert(p["shown"], p["unit"])
+        if got != p["value"]: bad.append(f"{p['shown']!r} converts to {got} {p['unit']}, but the kernel uses {p['value']}")
+    except Exception as e: bad.append(f"cannot convert {p['shown']!r} to {p['unit']}: {e}")
+    return bad
+
 def main():
     params = json.loads((ROOT / "kernel/testdata/params.json").read_text())
     manifest = {}
@@ -52,19 +72,7 @@ def main():
         st, path, _, sha, *_ = line.split("\t")
         if st == "OK": manifest[path] = sha
     texts, bad = {}, []
-    for p in params:
-        def fail(why): bad.append(f"{p['name']}: {why}")
-        f = ROOT / "law" / p["source"]
-        if p["source"] not in texts:
-            if not f.is_file(): fail(f"missing file {p['source']}"); continue
-            texts[p["source"]] = norm(f.read_text(errors="replace"))
-        q = norm(p["quote"])
-        if q not in texts[p["source"]]: fail(f"quote not found in {p['source']}: {q[:90]!r}")
-        if norm(p["shown"]) not in q: fail(f"{p['shown']!r} is not in the quote")
-        try:
-            got = convert(p["shown"], p["unit"])
-            if got != p["value"]: fail(f"{p['shown']!r} converts to {got} {p['unit']}, but the kernel uses {p['value']}")
-        except Exception as e: fail(f"cannot convert {p['shown']!r} to {p['unit']}: {e}")
+    for p in params: bad += [f"{p['name']}: {why}" for why in check(p, texts)]
     for path in sorted(manifest):
         f = ROOT / "law" / path
         if not f.is_file(): bad.append(f"archive: {path} is in the manifest but missing")

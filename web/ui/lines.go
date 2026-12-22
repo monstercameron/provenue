@@ -2,6 +2,7 @@ package ui
 
 import (
 	"context"
+	"strings"
 
 	"github.com/monstercameron/GoWebFrameWerks/h"
 	"github.com/monstercameron/GoWebFrameWerks/rx"
@@ -11,11 +12,14 @@ import (
 
 // ledgerItem is a label with a figure at the end of the row. A total has the bookkeeper's rules above and below.
 func ledgerItem(label, figureText string, total bool) h.Node {
-	mark := h.Item(nil)
+	var mark, words h.Item
 	if total {
 		mark = h.Data("total", "true")
 	}
-	return h.Div(ledgerRow, mark, h.Dt(term, h.T(label)), h.Dd(figure, h.T(figureText)))
+	if !strings.ContainsAny(figureText, "0123456789") {
+		words = h.Data("words", "true")
+	}
+	return h.Div(ledgerRow, mark, h.Dt(term, h.T(label)), h.Dd(figure, words, h.T(figureText)))
 }
 
 // mainItem is the one figure of an answer that the reader came for.

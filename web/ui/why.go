@@ -3,6 +3,7 @@ package ui
 import (
 	"context"
 	"path"
+	"slices"
 	"strings"
 
 	"github.com/monstercameron/GoWebFrameWerks/app"
@@ -118,7 +119,7 @@ func (p *whyPanel) body(ctx context.Context) h.Node {
 // howComputed lists the arguments of the kernel call and its result.
 func howComputed(l tax.Line, s whyState) h.Node {
 	r := s.why.Rule
-	items := []h.Item{stack, h.P(para, h.T("The rule “"+r.Title+"” computes "+sentence(r.Doc)))}
+	items := []h.Item{stack, h.P(para, h.T("The rule “"+r.Title+"” computes "+ruleDoc(r)))}
 	if len(l.Args) == 0 {
 		items = append(items, h.P(para, h.T("This line is a sum over the year. The rule was applied to every paycheck, and the results were added.")),
 			h.Dl(ledger, ledgerItem("Yearly amount it was computed on", formatArg(firstUnit(r), nil, l.Base), false), ledgerItem("Sum of the results", l.Amount.String(), true)))
@@ -146,11 +147,10 @@ func argsNode(r api.Rule, args []int64, out api.EvalResponse) h.Node {
 	items := []h.Item{ledger}
 	for i, in := range r.Inputs {
 		if i < len(args) {
-			items = append(items, ledgerItem(capital(inputLabel(in)), formatArg(in.Unit, in.Choices, args[i]), false))
+			items = append(items, ledgerItem(inputLabel(in), formatInput(in, args[i]), false))
 		}
 	}
-	unitName, choices := unitChoices(out.Unit)
-	return h.Dl(append(items, ledgerItem("Result", formatArg(unitName, choices, out.Value), true))...)
+	return h.Dl(append(items, ledgerItem("Result", formatResult(out.Unit, out.Value), true))...)
 }
 
 // unitChoices splits "choice:a,b" into its name and labels.
@@ -159,11 +159,6 @@ func unitChoices(u string) (string, []string) {
 		return "choice", strings.Split(labels, ",")
 	}
 	return u, nil
-}
-
-// inputLabel is the text beside an input. A yes-or-no input is described in the kernel as "1 if ...", which a person does not need to see.
-func inputLabel(in api.RuleInput) string {
-	return strings.TrimPrefix(in.Doc, "1 if ")
 }
 
 func capital(s string) string {
@@ -212,28 +207,54 @@ func lawNode(ctx context.Context, law string, cs []explain.Constant) h.Node {
 	switch {
 	case len(cs) == 0:
 		items = append(items, h.P(para, h.T("This rule takes no number of its own from the law.")))
-	case len(cs) <= quotesShown:
-		for _, c := range cs {
-			items = append(items, quoteNode(ctx, c))
-		}
 	default:
-		items = append(items, widgets.ShowMore(ctx, widgets.ShowMoreOpts[explain.Constant]{Items: func(*rx.Track) []explain.Constant { return cs },
-			Key: func(c explain.Constant) string { return c.Name }, Limit: quotesShown, Render: quoteNode}))
+		qs := quotations(cs)
+		if len(qs) > quotesShown {
+			items = append(items, widgets.ShowMore(ctx, widgets.ShowMoreOpts[quotation]{Items: func(*rx.Track) []quotation { return qs },
+				Key: func(q quotation) string { return q.key }, Limit: quotesShown, Render: quoteNode}))
+			break
+		}
+		for _, q := range qs {
+			items = append(items, quoteNode(ctx, q))
+		}
 	}
 	return h.Div(items...)
 }
 
-// quoteNode shows one number from the law with the words it was taken from.
-func quoteNode(ctx context.Context, c explain.Constant) h.Node {
-	source := h.Node(h.T("Archived copy: " + path.Base(c.Source)))
-	if url := sources[c.Source]; url != "" {
+// quotation is a passage of the law with the numbers that were taken from it.
+type quotation struct {
+	key, numbers, quote, cite, source string
+}
+
+// quotations puts numbers from the same words together, in the order of their first number. A row of a tax table holds several.
+func quotations(cs []explain.Constant) []quotation {
+	var out []quotation
+	at := map[string]int{}
+	for _, c := range cs {
+		key := c.Source + "|" + c.Cite + "|" + c.Quote
+		if i, ok := at[key]; ok {
+			if !slices.Contains(strings.Split(out[i].numbers, "; "), c.Shown) {
+				out[i].numbers += "; " + c.Shown
+			}
+			continue
+		}
+		at[key] = len(out)
+		out = append(out, quotation{key: key, numbers: c.Shown, quote: c.Quote, cite: c.Cite, source: c.Source})
+	}
+	return out
+}
+
+// quoteNode shows numbers from the law with the words they were taken from.
+func quoteNode(ctx context.Context, q quotation) h.Node {
+	source := h.Node(h.T("Archived copy: " + path.Base(q.source)))
+	if url := sources[q.source]; url != "" {
 		source = kit.Link(ctx, kit.LinkOpts{Label: kit.Lit("Read the source"), Href: url, External: true, Inherit: true})
 	}
-	return h.Div(quoteItem, h.P(term, h.Strong(h.T(c.Shown))), h.Blockquote(quote, h.T("“"+c.Quote+"”")),
-		h.P(cite, h.T(c.Cite+". "), source))
+	return h.Div(quoteItem, h.P(term, h.Strong(h.T(q.numbers))), h.Blockquote(quote, h.T("“"+q.quote+"”")),
+		h.P(cite, h.T(sentence(q.cite)+" "), source))
 }
 
 // section is a heading with its content.
 func section(title string, body ...h.Item) h.Node {
-	return h.Section(append([]h.Item{stack, h.H3(h2Style, h.T(title))}, body...)...)
+	return h.Section(append([]h.Item{stack, h.H3(sectionHead, h.T(title))}, body...)...)
 }
