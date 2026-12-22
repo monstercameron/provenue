@@ -286,3 +286,81 @@ func TestTicks(t *testing.T) {
 		t.Error("the group is answered without an answer")
 	}
 }
+
+// headline finds the two figures at the top of a result with their names.
+var headline = regexp.MustCompile(`(?s)<dt[^>]*>([^<]*)</dt><dd[^>]*>([^<]*)</dd>`)
+
+// TestHeadline types two cases into the fields and looks for the figures where a reader looks for them. The expected amounts are written here by hand from the
+// blind calculator in bench/return/blind, which shares nothing with this program.
+func TestHeadline(t *testing.T) {
+	const warning = "Demo only. Do not use it for filing. A penalty for paying too little during the year is not included."
+	for _, c := range []struct {
+		receipts, expenses, payments string
+		request                      [3]int64
+		figures                      [][2]string
+		summary                      string
+	}{
+		{"90,000", "10,000", "12,000", [3]int64{90_000_00, 10_000_00, 12_000_00}, [][2]string{{"Total tax", "$16,645"}, {"Balance due", "$4,645"}},
+			"Demo only, not for filing. Total tax $16,645. Balance due $4,645."},
+		{"120000", "$20,000", "23,000.00", [3]int64{120_000_00, 20_000_00, 23_000_00}, [][2]string{{"Total tax", "$22,366"}, {"Overpaid", "$634"}},
+			"Demo only, not for filing. Total tax $22,366. Overpaid $634."},
+	} {
+		var o outcome
+		page, result := render(t, func(f *form) {
+			f.fill(examples[0])
+			for i, text := range []string{c.receipts, c.expenses, c.payments} {
+				a := f.amounts()[i]
+				a.text.Set(text)
+				a.read()
+			}
+			f.changed()
+			o = f.now
+		})
+		if got := [3]int64{o.request.GrossReceipts, o.request.Expenses, o.request.EstimatedPayments}; got != c.request {
+			t.Errorf("the request has %v, want %v", got, c.request)
+		}
+		top, _, _ := strings.Cut(result, "Open a line to see")
+		var figures [][2]string
+		for _, m := range headline.FindAllStringSubmatch(top, -1) {
+			figures = append(figures, [2]string{m[1], m[2]})
+		}
+		if !slices.Equal(figures, c.figures) {
+			t.Errorf("the figures are %v, want %v", figures, c.figures)
+		}
+		if !strings.Contains(top, warning) {
+			t.Error("the warning beside the figures is missing")
+		}
+		if o.summary() != c.summary || !strings.Contains(page, c.summary) {
+			t.Errorf("the summary is %q, want %q", o.summary(), c.summary)
+		}
+	}
+}
+
+// TestEveryTick ticks each box alone. The request must hold a yes for that question and a no for all others, and the engine must see it.
+func TestEveryTick(t *testing.T) {
+	f := newForm(t.Context())
+	for _, g := range f.groups {
+		for i, q := range g.questions {
+			f.fill(examples[0])
+			f.tick(g, i, true)
+			for id, yes := range f.now.request.Answers {
+				if yes != (id == q.ID) {
+					t.Errorf("only %s is ticked, and the request says %t to %s", q.ID, yes, id)
+				}
+			}
+			if len(f.now.request.Answers) != len(freelancer.Questions()) {
+				t.Errorf("%d answers in the request", len(f.now.request.Answers))
+			}
+			request := f.now.request
+			request.Answers = map[string]bool{}
+			for _, other := range freelancer.Questions() {
+				request.Answers[other.ID] = other.ID == q.ID
+			}
+			if want := freelancer.Run(request); f.now.refused() != (want.Status == freelancer.Refused) {
+				t.Errorf("%s: the page and the engine disagree about a refusal", q.ID)
+			} else if f.now.calculated() && q.ID != "married" {
+				t.Errorf("%s is ticked and there is still a result", q.ID)
+			}
+		}
+	}
+}

@@ -71,3 +71,23 @@ I used the applicable entries in `kernel/testdata/conditions.json` to decide whi
 | `remoteSeller_correct` | text | Tested the $100,000 edge, presence flag, excluded exhibitors and a platform collection error. |
 | `rod_correct` | false | Ran the unit cap edge and a 100-rod invoice with exact tax of $9.004 per rod. |
 | `stdSingle_marginal` | holds | Matched all eight printed rows and recomputed the bases at all seven changes of rate on adjusted annual wages. |
+
+## Answers of the lead
+
+All 18 findings accepted, none rejected. "Handed over" means that the agent who repairs that file has the finding in its order; the round is closed when the repair is merged.
+
+| Theorem | Verdict | Answer | Handed over to |
+|---|---|---|---|
+| `deposit_edges` | false | accepted: the input becomes the liability since the last time the $100,000 rule reset it | repair C |
+| `passiveTax_correct`, `passThrough_correct`, `backup_correct` | false | accepted: waiver, reasonable cause, and the exemption while a taxpayer number is awaited become conditions or inputs | repair C |
+| `camt_correct`, `corpInstallment_edges`, `qbi_phase_in`, `qbi_service` | scope | accepted: conditions for the status and the annualized method, and the year for the thresholds | repair C |
+| `line8995_correct`, `lineSe_correct` | false | accepted. The freelancer return itself asks about farm income, passive business and cooperatives and refuses, so its totals are not touched; the two rules can be called alone, and there they are wrong. They get conditions | freelancer version 3 |
+| `lineEic_correct` | scope | accepted: the year goes into the rule | freelancer version 3 |
+| `delinquency_correct` | false | accepted: the question asks for months after the last day on which payment was free of interest, not for the name of the month | repair E |
+| `rod_correct` | false | accepted: the tax is worked out on the whole sale and rounded once. This was repaired once already for exemptions, and the rounding stayed wrong | repair E |
+| `PerHundred.bounds` | empty | accepted: the bounds stay as a lemma and leave the list of headline theorems; `PerHundred.correct` fixes the answer | repair E |
+| `remoteSeller_correct` | text | accepted | repair E |
+| `equal_employees` | text | accepted: the equality is about Social Security alone, and the Florida form is not used in it | business layer |
+| `gas_sulfur_correct`, `pollutants_correct` | unclear | stay open. The condition on sulfur loses the words about the unit, which the archive does not support; the rounding of the columns of DR-904 goes to the list of open readings | repair E |
+
+**Three rounds together:** 22 of 75 theorems drawn at random are false as statements about the law (29%; 95% interval 19% to 41%, exact binomial). This round drew from the rules after repairs A, B and D, and conditions counted in our favor. Still 8 of 25 are false: six of them are in files whose repair had not been merged, two (`delinquency_correct`, `rod_correct`) in rules that had just been repaired. A repair that adds conditions from a list does not find what is not on the list.

@@ -1,7 +1,7 @@
 # Engine demo: a freelancer's federal tax for 2026
 
-One page that works out the 2026 federal return of a US freelancer, line by line. It gives the reason for every number. When a case needs a rule that the engine does not have, it refuses,
-says why and shows no amount.
+One page that works out a simplified 2026 federal return of a US freelancer in 24 rows, with the reason for each. It asks about the cases that it does not cover, refuses them,
+says why and shows no amount. A case that no question asks about can still get a wrong amount.
 
 This is an engine demo and not tax advice. Do not use it for a real return. No tax professional has reviewed it. Nothing that a visitor types leaves the browser.
 
@@ -9,7 +9,7 @@ This is an engine demo and not tax advice. Do not use it for a real return. No t
 
 1. **The case.** Three amounts, and the questions of the engine in groups. The visitor ticks what applies, or confirms for each group that nothing applies. A group without either is unanswered, and
    then there is no result. If something in a group is ticked, the other questions of that group count as no. Such a case is refused in any event.
-2. **The result.** The total tax and the balance, then every line, by form. A line opens to show the lines it uses, how the amount follows from them, the words of the law, and what is proved.
+2. **The result.** The total tax and the balance, then the rows of the calculation, by form. Lines of Form 1040 that only repeat an amount are left out. A line opens to show the lines it uses, how the amount follows from them, the words of the law, and what is proved.
 3. **A refusal.** Every reason, with the passage of the law or the form behind it.
 4. **For developers.** The exact JSON request and response of the calculation on the page.
 

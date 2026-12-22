@@ -49,10 +49,10 @@ var blindLines = map[string]string{
 	"8995.5": "fifthOfBusiness", "8995.14": "fifthOfTaxable", "8995.16": "smallestDeduction", "8995.17": "businessDeduction",
 	"1040.11a": "adjustedIncome", "1040.12e": "standardAmount", "1040.13b": "businessDeduction", "1040.15": "taxableAmount", "1040.16": "taxLine",
 	"1040.23": "otherTaxesLine", "1040.24a": "totalTax", "1040.26": "paymentsLine", "1040.34": "overpaid", "1040.37": "balanceDue",
-	"8959.18": "additionalMedicare",
+	"8959.13": "netEarnings", "8959.18": "additionalMedicare", "8995.11": "taxableBefore",
 }
 
-// TestBlindCases compares every line of 3,000 returns with the independent calculator. A return that we refuse must be one that might get the earned
+// TestBlindCases compares 22 amounts of each of 3,000 returns with the independent calculator. A return that we refuse must be one that might get the earned
 // income credit, which the brief for that calculator left out.
 func TestBlindCases(t *testing.T) {
 	var cases []struct {
@@ -80,10 +80,13 @@ func TestBlindCases(t *testing.T) {
 				}
 			}
 		}
+		if want := (Result{c.Lines["1040.24a"] * 100, c.Lines["1040.37"] * 100, c.Lines["1040.34"] * 100}); *out.Result != want {
+			t.Errorf("receipts %d, expenses %d: result %+v, the independent calculator has %+v", c.Receipts, c.Expenses, *out.Result, want)
+		}
 	}
 	t.Logf("%d returns and %d lines compared, %d differ, %d returns refused because of the earned income credit", compared, lines, wrong, refused)
-	if compared < 2000 {
-		t.Errorf("only %d returns compared", compared)
+	if compared != 2527 || refused != 473 {
+		t.Errorf("%d returns compared and %d refused, want 2527 and 473", compared, refused)
 	}
 }
 
@@ -104,22 +107,28 @@ func TestTaxTable(t *testing.T) {
 		return n
 	}
 	rows := map[int64]bool{}
+	check := func(lo, hi int64, want [4]int64) {
+		rows[lo] = true
+		// The table prints single, joint, separate, head of household. The kernel numbers the last two the other way round.
+		for column, status := range []int64{0, 1, 3, 2} {
+			for _, income := range []int64{lo * 100, hi*100 - 100} {
+				if got, err := kernel.Form1040Tax(income, status); err != nil || got != want[column]*100 {
+					t.Fatalf("income %d, column %d: %d (%v), the table has %d dollars", income, column+1, got, err, want[column])
+				}
+			}
+		}
+	}
+	// The first three rows are set in another layout. They were read by eye: $0 for 0 to 5, $1 for 5 to 15, $2 for 15 to 25.
+	check(0, 5, [4]int64{0, 0, 0, 0})
+	check(5, 15, [4]int64{1, 1, 1, 1})
+	check(15, 25, [4]int64{2, 2, 2, 2})
 	for line := range strings.Lines(text) {
 		for _, m := range tableRow.FindAllStringSubmatch(line, -1) {
 			lo, hi := num(m[1]), num(m[2])
 			if hi-lo != 50 && hi-lo != 25 || lo >= 100000 {
 				continue
 			}
-			rows[lo] = true
-			// The table prints single, joint, separate, head of household. The kernel numbers the last two the other way round.
-			for column, status := range []int64{0, 1, 3, 2} {
-				want := num(m[3+column]) * 100
-				for _, income := range []int64{lo * 100, hi*100 - 100} {
-					if got, err := kernel.Form1040Tax(income, status); err != nil || got != want {
-						t.Fatalf("income %d, column %d: %d (%v), the table has %d", income, column+1, got, err, want)
-					}
-				}
-			}
+			check(lo, hi, [4]int64{num(m[3]), num(m[4]), num(m[5]), num(m[6])})
 		}
 	}
 	// The rows are 25 dollars wide up to 3,000 and 50 dollars above. The sample table repeats rows.

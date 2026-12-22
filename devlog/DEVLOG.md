@@ -946,3 +946,15 @@ Version 2 (38 questions) against 240 new people written by a model that had not 
 The two misses: a penalty for underpaid estimates that the person wants to include, and a K-1 from a closed estate, which our question names in the middle of a long list. Both wordings go into version 3, which is being written.
 
 The owner's test "every out-of-scope case is refused" is therefore still not passed, only nearly. The set is spent once more: version 3 needs a third one.
+
+### 091 · 2026-12-22 13:48:02 · RESULT · Review 006 answered (9 of 9 accepted) and theorem round 3: 8 of 25 false
+
+**Review 006, the freelancer return.** Accepted 9, rejected 0. Repaired today: findings 2 and 9, and most of 6, 7 and 8. Open for version 3: 1, 3, 4, 5.
+
+- The most serious finding is not repaired yet: with all 38 questions honestly answered no, a divorce during the year in a community property state, or a spouse who died in June, gives a wrong tax without a warning. Our two hidden sets of invented people did not contain these cases.
+- JSON: a request without `estimatedPaymentsCents` was read as zero and moved the balance by $20,000. Go's decoder does that silently, and we had not thought of it. `tax/freelancer/decode.go` now refuses what is missing, null, repeated, misspelled or not a whole number (13 cases as raw bytes in `TestFreelancerJSON`).
+- Four planted faults of the page had passed all tests (a ticked wage box sent as no, payments taken from the expenses field, the total shown as the balance, the warning deleted). Two new tests catch all four, tried again one by one. The old tests asked the page to agree with itself. A swap of "overpaid" and "balance due", and "overpaid" always zero, are caught now too.
+- "50,540 lines equal" counted one row twice. It is now 22 comparisons on each of 2,527 returns, 55,594, with 21 different rows. The program that drew the 3,000 cases was not kept: our mistake, now said in `bench/return/README.md`.
+- `tools/choicecheck.py` read only half of what it claimed to. It now follows aliases, conditions and plans: 58 handovers, no problem, and six planted faults in itself.
+
+**Theorem round 3** (`research/theorem-checks/round-03.md`): 8 false, 5 scope, 2 text, 1 empty, 7 hold, 2 unclear. All 18 accepted. Six of the false ones are in files whose repair is still being written. Two, `delinquency_correct` and `rod_correct`, are in rules that had just been repaired: the repair followed a list of missing facts, and what is not on the list stays wrong. All three rounds: 22 of 75 false (29%; 95% interval 19% to 41%).
