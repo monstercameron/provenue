@@ -31,7 +31,7 @@ The question behind it: if AI agents can now write proofs, should ordinary busin
 - The errors that reached a page were in the code that calls the rules (wrong city, wrong period), where there was no proof.
 - Proofs document some cliffs in the law and small breaks in official tables ([notes](proofs/PROOF_NOTES.md)). We noticed most of them while reading and calculating, and proved them afterwards.
 
-**The next test decides:** update both kinds of code to the law of 2027 and count what goes wrong. The [design](bench/update2027/DESIGN.md) was published before the first run. A result against proofs will be published as well.
+**The next test:** update both kinds of code to the law of 2027 and count what goes wrong. The [design](bench/update2027/DESIGN.md) was published before the first run. It is a pilot of nine pairs and names no winner. A result against proofs will be published as well.
 
 **Scope.** 363 tax rules and 1,781 legal constants, each constant with a quote that a script finds in the archived law. 219 of 260 researched taxes, fees and penalties have at least one rule ([list](research/COVERAGE.md)); many rules share a few simple
 shapes. Of 26,770 outside results, 13,843 are equal to the cent, 12,758 lie within the rounding of their source, one differs, and on 168 the two outside programs contradict each other ([report](bench/compare/REPORT.md)). They reach 59 of the rules. For 284 rules there is neither an outside result nor a second reading of the law by somebody else ([evidence for each rule](research/EVIDENCE.md)). This is not the first tax law in Lean ([prior work](research/prior-work.md)).
