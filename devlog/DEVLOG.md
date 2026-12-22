@@ -1232,3 +1232,8 @@ So seven rounds of 25 random theorems had shown a small part of what was missing
 Not known: how many of the 160 are right. The amounts of the law come from one reader. Review 011 draws gaps and "no effect" entries and tries to refute both.
 Repair waits for that review and for repair F, which works in the same files. Plan for the exemptions: a list in Lean with one passage for each item, taken from the ledger, that the owner can go through; not one question
 "does an exemption apply?", and not 104 separate questions.
+
+### 118 · 2026-12-22 15:22:46 · PHASE · Theorem round 8 and review 011 started
+
+Round 8 (25 theorems against the law): claude-opus-5-6; round 7 was read by gpt-6.2-sol. It is the first round after repair C, so it can draw rewritten federal rules.
+Review 011: gpt-6.2-sol draws 30 gaps and 30 harmless entries of the Florida ledger and tries to refute them. No finished round or review waits for an answer.
