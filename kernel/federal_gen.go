@@ -3528,13 +3528,11 @@ func accuracyOrFraudPenalty(underpayment, cause, annualValuation, corporation in
 // Law: IRC 6662(d)(1)
 //
 // Arguments:
-//   - understatement: Correct tax less tax shown net of rebates before reductions, without section 6662A items (cents)
+//   - understatement: Correct tax less tax shown net of rebates, excluding section 6662A items and permitted reductions (cents)
 //   - correctTax: Tax required to be shown on the return (cents)
 //   - taxpayer: Who filed the return (0 Individual or other, 1 Claims the QBI deduction, 2 C corporation other than a personal holding company, 3 Personal holding company)
 //   - energyDisallowed: Was a 45X, 45Y or 48E credit disallowed for overstating the material assistance cost ratio? (0 No, 1 Yes)
-//   - reduction: Portion supported by the penalty worksheet, counted once (cents)
-//   - basis: Ground for the reduction on the penalty worksheet (0 No reduction, 1 Substantial authority, 2 Disclosure with reasonable basis, 3 Both on separate items)
-func IsSubstantialUnderstatement(understatement, correctTax, taxpayer, energyDisallowed, reduction, basis int64) (int64, error) {
+func IsSubstantialUnderstatement(understatement, correctTax, taxpayer, energyDisallowed int64) (int64, error) {
 	if understatement < 0 || understatement > 1_000_000_000_000 {
 		return 0, &RangeError{"IsSubstantialUnderstatement", "understatement", understatement, 0, 1_000_000_000_000}
 	}
@@ -3547,16 +3545,10 @@ func IsSubstantialUnderstatement(understatement, correctTax, taxpayer, energyDis
 	if energyDisallowed < 0 || energyDisallowed > 1 {
 		return 0, &RangeError{"IsSubstantialUnderstatement", "energyDisallowed", energyDisallowed, 0, 1}
 	}
-	if reduction < 0 || reduction > 1_000_000_000_000 {
-		return 0, &RangeError{"IsSubstantialUnderstatement", "reduction", reduction, 0, 1_000_000_000_000}
-	}
-	if basis < 0 || basis > 3 {
-		return 0, &RangeError{"IsSubstantialUnderstatement", "basis", basis, 0, 3}
-	}
-	return isSubstantialUnderstatement(understatement, correctTax, taxpayer, energyDisallowed, reduction, basis), nil
+	return isSubstantialUnderstatement(understatement, correctTax, taxpayer, energyDisallowed), nil
 }
 
-func isSubstantialUnderstatement(understatement, correctTax, taxpayer, energyDisallowed, reduction, basis int64) int64 {
+func isSubstantialUnderstatement(understatement, correctTax, taxpayer, energyDisallowed int64) int64 {
 	var share int64
 	if energyDisallowed == 1 {
 		share = understatementEnergyShare
@@ -3580,13 +3572,7 @@ func isSubstantialUnderstatement(understatement, correctTax, taxpayer, energyDis
 	} else {
 		limit = general
 	}
-	var adjusted int64
-	if basis == 0 {
-		adjusted = understatement
-	} else {
-		adjusted = understatement - reduction
-	}
-	if adjusted*rateScale <= limit {
+	if understatement*rateScale <= limit {
 		return 0
 	}
 	return 1
@@ -4233,8 +4219,8 @@ func cobraFailureTax(beneficiaries, days, excusedDays, foundByIrs, smallAtEvent,
 	return max(counted, min(beneficiaries*least, full))
 }
 
-// HealthPlanFailureTax computes the daily plan tax after excused days, examination minimum, waiver and
-// the insured small employer exception under IRC 4980D(d).
+// HealthPlanFailureTax computes the daily group health plan tax after excused days, any applicable
+// examination minimum and IRS waiver.
 //
 // Law: IRC 4980D(b), (c)(1), (c)(2)
 //
@@ -4245,11 +4231,7 @@ func cobraFailureTax(beneficiaries, days, excusedDays, foundByIrs, smallAtEvent,
 //   - foundByIrs: Did the failure occur or continue during the examined period and remain uncorrected when notice was sent? (0 No, 1 Yes and minor, 2 Yes and more than minor)
 //   - churchPlan: Is this a church plan under section 414(e)? (0 No, 1 Yes)
 //   - waiver: Amount the IRS waived for this failure for reasonable cause without willful neglect (cents)
-//   - insured: Does one insurer contract provide all plan coverage? (0 No, 1 Yes)
-//   - issuer: Did only the insurer’s coverage cause the failure? (0 No, 1 Yes)
-//   - staff: Counting related employers together, was the prior business-day average 2 to 50 employees with at least two on plan day one? New employers use this year’s expected average. (0 No, 1 Yes)
-//   - newborn: Does the failure concern childbirth hospital stays under section 9811? (0 No, 1 Yes)
-func HealthPlanFailureTax(individuals, days, excusedDays, foundByIrs, churchPlan, waiver, insured, issuer, staff, newborn int64) (int64, error) {
+func HealthPlanFailureTax(individuals, days, excusedDays, foundByIrs, churchPlan, waiver int64) (int64, error) {
 	if individuals < 0 || individuals > 5_000_000 {
 		return 0, &RangeError{"HealthPlanFailureTax", "individuals", individuals, 0, 5_000_000}
 	}
@@ -4268,22 +4250,10 @@ func HealthPlanFailureTax(individuals, days, excusedDays, foundByIrs, churchPlan
 	if waiver < 0 || waiver > 1_000_000_000_000 {
 		return 0, &RangeError{"HealthPlanFailureTax", "waiver", waiver, 0, 1_000_000_000_000}
 	}
-	if insured < 0 || insured > 1 {
-		return 0, &RangeError{"HealthPlanFailureTax", "insured", insured, 0, 1}
-	}
-	if issuer < 0 || issuer > 1 {
-		return 0, &RangeError{"HealthPlanFailureTax", "issuer", issuer, 0, 1}
-	}
-	if staff < 0 || staff > 1 {
-		return 0, &RangeError{"HealthPlanFailureTax", "staff", staff, 0, 1}
-	}
-	if newborn < 0 || newborn > 1 {
-		return 0, &RangeError{"HealthPlanFailureTax", "newborn", newborn, 0, 1}
-	}
-	return healthPlanFailureTax(individuals, days, excusedDays, foundByIrs, churchPlan, waiver, insured, issuer, staff, newborn), nil
+	return healthPlanFailureTax(individuals, days, excusedDays, foundByIrs, churchPlan, waiver), nil
 }
 
-func healthPlanFailureTax(individuals, days, excusedDays, foundByIrs, churchPlan, waiver, insured, issuer, staff, newborn int64) int64 {
+func healthPlanFailureTax(individuals, days, excusedDays, foundByIrs, churchPlan, waiver int64) int64 {
 	perDay := individuals * healthPlanFailurePerDay
 	full := days * perDay
 	counted := max(0, days-excusedDays) * perDay
@@ -4302,25 +4272,10 @@ func healthPlanFailureTax(individuals, days, excusedDays, foundByIrs, churchPlan
 		}
 	}
 	charge := max(counted, min(individuals*least, full))
-	var net int64
 	if waiver == 0 {
-		net = charge
-	} else {
-		net = max(0, charge-waiver)
+		return charge
 	}
-	if insured == 1 {
-		if issuer == 1 {
-			if staff == 1 {
-				if newborn == 1 {
-					return net
-				}
-				return 0
-			}
-			return net
-		}
-		return net
-	}
-	return net
+	return max(0, charge-waiver)
 }
 
 // HealthPlanFailureYearLimit computes the annual cap on a single employer’s eligible health plan
@@ -4494,7 +4449,7 @@ func railroadTier1Employer(wages, ytdWages, year int64) int64 {
 
 // RailroadTier2 computes tier 2 tax on railroad compensation up to the annual old-law base.
 //
-// Law: IRC 3201(b), 3211(b), 3221(b), 3241; 90 FR 53444 (2026), 91 FR 73872 (2027)
+// Law: IRC 3201(b), 3211(b), 3221(b), 3241; 90 FR 53444
 //
 // Arguments:
 //   - wages: Covered railroad compensation in this paycheck (cents)
@@ -4923,13 +4878,12 @@ func importedSubstanceFallbackTax(entryValue int64) int64 {
 	return halfUp(entryValue*importedSubstanceFallbackRate, rateScale)
 }
 
-// ForeignProcurementTax computes 2% withholding on the prepared share of a federal procurement
-// payment.
+// ForeignProcurementTax computes the 2% withholding on a covered procurement payment.
 //
 // Law: IRC 5000C(a)
 //
 // Arguments:
-//   - payment: Payment share from the agency worksheet after applying the Section 5000C Certificate ratio or identified contract lines (cents)
+//   - payment: Nonexempt portion after origin allocation and contractor certification (cents)
 func ForeignProcurementTax(payment int64) (int64, error) {
 	if payment < 0 || payment > 1_000_000_000_000 {
 		return 0, &RangeError{"ForeignProcurementTax", "payment", payment, 0, 1_000_000_000_000}
@@ -5158,15 +5112,16 @@ func pensionStartupCredit(startupCosts, employees, eligibleLowerPaid int64) int6
 	return min(halfUp(startupCosts*rate, rateScale), max(planStartupCreditFloor, min(eligibleLowerPaid*planStartupCreditPerEmployee, planStartupCreditMost)))
 }
 
-// PensionContributionCredit computes the employer contribution credit for one eligible employee in the
-// first five plan years.
+// PensionContributionCredit computes the credit on one employee’s contributions for an employer
+// eligible in both the first plan year and the current year. Apply the annual percentage, cap at
+// $1,000, then reduce for headcount.
 //
-// Law: IRC 45E(f)
+// Law: IRC 45E(f), Form 8881 lines 6a–6g, Notice 2024-2 B-2, B-3 and B-7
 //
 // Arguments:
-//   - contribution: Employer contribution for this employee, without the employee's own deferrals (cents)
-//   - planYear: Year of the plan: 1 for the year it was set up (whole number)
-//   - employees: Employees paid at least $5,000 last year (whole number)
+//   - contribution: Employer contributions deductible for this employee for this tax year under section 404(a), before the credit adjustment and excluding elective deferrals (cents)
+//   - planYear: Tax year of the plan, counting from 1 in the year it became effective for this employer (whole number)
+//   - employees: All employees during the preceding tax year (Form 8881 line 6a). The $5,000 test concerns employer eligibility (whole number)
 //   - wages: Employee’s section 3121(a) wages for the tax year (cents)
 func PensionContributionCredit(contribution, planYear, employees, wages int64) (int64, error) {
 	if contribution < 0 || contribution > 1_000_000_000_000 {
@@ -5204,9 +5159,9 @@ func pensionContributionCredit(contribution, planYear, employees, wages int64) i
 				}
 			}
 		}
-		left := max(0, rateScale-max(0, employees-planStartupSmallEmployees)*planContributionCutPerEmployee)
-		rate := share * left / rateScale
-		return halfUp(min(contribution, planContributionMostPerEmployee)*rate, rateScale)
+		capped := min(contribution*(share/1_000), planContributionMostPerEmployee*100)
+		left := max(0, 100-max(0, employees-planContributionReductionAbove)*(planContributionCutPerEmployee/1_000))
+		return halfUp(capped*left, 10_000)
 	}
 	return 0
 }
@@ -5335,7 +5290,7 @@ func militaryDifferentialPayCredit(differentialPay int64) int64 {
 //
 // Arguments:
 //   - researchExpenses: Qualified research expenses this year (cents)
-//   - fixedBase: Prepared research credit worksheet fixed-base percentage under section 41(c)(3), at most 16% (per 100,000: 1% is 1000)
+//   - fixedBase: Fixed-base percentage, at most 16% (per 100,000: 1% is 1000)
 //   - averageReceipts: Average gross receipts of the last four years (cents)
 func ResearchCredit(researchExpenses, fixedBase, averageReceipts int64) (int64, error) {
 	if researchExpenses < 0 || researchExpenses > 1_000_000_000_000 {
@@ -5390,9 +5345,9 @@ func researchCreditSimplified(researchExpenses, oneYearAgo, twoYearsAgo, threeYe
 	return simplified
 }
 
-// CharitableDeductionAfterFloor computes the current-year itemized gift amount above the floor before
-// other limits and carryovers from 2026: only what exceeds half a percent of adjusted gross income.
-// Gifts made by a partnership or S corporation count at the owner's level.
+// CharitableDeductionAfterFloor computes the part of an individual's itemized charitable gifts that
+// can be deducted from 2026: only what exceeds half a percent of adjusted gross income. Gifts made by
+// a partnership or S corporation count at the owner's level.
 //
 // Law: IRC 170(b)(1)(H), (I)
 //
@@ -5545,12 +5500,12 @@ func alternativeFuelEquivalents(quantity, measure int64) int64 {
 // AlternativeFuelTax computes the federal tax on alternative fuel put into a highway vehicle or
 // motorboat. For LPG, CNG and LNG first convert the quantity with AlternativeFuelEquivalents.
 //
-// Law: IRC 4041(a)(2), (a)(3), (d)(1)
+// Law: IRC 4041(a)(2)–(3), (b), (d), (f)–(g), (m)
 //
 // Arguments:
 //   - equivalents: Gallon equivalents (LPG, CNG, LNG) or gallons (other fuels) (whole number)
-//   - fuel: Kind of fuel (0 LPG (propane): gasoline gallon equivalents, 1 Compressed natural gas: gasoline gallon equivalents, 2 Liquefied natural gas: diesel gallon equivalents, 3 P-series fuel or liquefied hydrogen, 4 Liquid fuel from coal or biomass, 5 Qualifying natural gas alcohol fuel without ethanol, 6 Qualifying natural gas alcohol fuel containing ethanol)
-//   - use: Use under section 4041 (0 Taxable, 1 Farm or off-highway business or other base exemption, 2 Qualifying CNG school or intracity bus or full exemption)
+//   - fuel: Kind of fuel (0 LPG (propane): gasoline gallon equivalents, 1 Compressed natural gas: gasoline gallon equivalents, 2 Liquefied natural gas: diesel gallon equivalents, 3 P-series fuel or liquefied hydrogen, 4 Coal liquid other than ethanol or methanol or liquid hydrocarbons from biomass, 5 Qualifying natural gas alcohol fuel without ethanol, 6 Qualifying natural gas alcohol fuel containing ethanol)
+//   - use: Use under section 4041 (0 Taxable, 1 Farm or off-highway business or other base exemption, 2 School or intracity bus under 6427(b)(2)(B) or (C) with no other exemption (CNG only), 3 Qualifying export or vessel in foreign or possession trade)
 func AlternativeFuelTax(equivalents, fuel, use int64) (int64, error) {
 	if equivalents < 0 || equivalents > 1_000_000_000_000 {
 		return 0, &RangeError{"AlternativeFuelTax", "equivalents", equivalents, 0, 1_000_000_000_000}
@@ -5558,49 +5513,81 @@ func AlternativeFuelTax(equivalents, fuel, use int64) (int64, error) {
 	if fuel < 0 || fuel > 6 {
 		return 0, &RangeError{"AlternativeFuelTax", "fuel", fuel, 0, 6}
 	}
-	if use < 0 || use > 2 {
-		return 0, &RangeError{"AlternativeFuelTax", "use", use, 0, 2}
+	if use < 0 || use > 3 {
+		return 0, &RangeError{"AlternativeFuelTax", "use", use, 0, 3}
 	}
 	return alternativeFuelTax(equivalents, fuel, use), nil
 }
 
 func alternativeFuelTax(equivalents, fuel, use int64) int64 {
 	var rate int64
-	if use == 0 {
-		if fuel == 0 {
-			rate = fuelLpgRate
+	if use == 1 {
+		if fuel <= 2 {
+			rate = 0
 		} else {
-			if fuel == 1 {
-				rate = fuelCngRate
-			} else {
-				if fuel == 2 {
-					rate = fuelLngRate
+			rate = fuelLustRate
+		}
+	} else {
+		if use == 3 {
+			rate = 0
+		} else {
+			if use == 2 {
+				if fuel == 1 {
+					rate = 0
 				} else {
-					if fuel == 3 {
-						rate = fuelGasolineRate + fuelLustRate
+					if fuel == 0 {
+						rate = fuelLpgRate
 					} else {
-						if fuel == 4 {
-							rate = fuelCoalOrBiomassLiquidRate + fuelLustRate
+						if fuel == 1 {
+							rate = fuelCngRate
 						} else {
-							if fuel == 5 {
-								rate = naturalMethanolRate + fuelLustRate
+							if fuel == 2 {
+								rate = fuelLngRate
 							} else {
-								rate = naturalEthanolRate + fuelLustRate
+								if fuel == 3 {
+									rate = fuelGasolineRate + fuelLustRate
+								} else {
+									if fuel == 4 {
+										rate = fuelCoalOrBiomassLiquidRate + fuelLustRate
+									} else {
+										if fuel == 5 {
+											rate = naturalMethanolRate + fuelLustRate
+										} else {
+											rate = naturalEthanolRate + fuelLustRate
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			} else {
+				if fuel == 0 {
+					rate = fuelLpgRate
+				} else {
+					if fuel == 1 {
+						rate = fuelCngRate
+					} else {
+						if fuel == 2 {
+							rate = fuelLngRate
+						} else {
+							if fuel == 3 {
+								rate = fuelGasolineRate + fuelLustRate
+							} else {
+								if fuel == 4 {
+									rate = fuelCoalOrBiomassLiquidRate + fuelLustRate
+								} else {
+									if fuel == 5 {
+										rate = naturalMethanolRate + fuelLustRate
+									} else {
+										rate = naturalEthanolRate + fuelLustRate
+									}
+								}
 							}
 						}
 					}
 				}
 			}
-		}
-	} else {
-		if use == 1 {
-			if fuel <= 2 {
-				rate = 0
-			} else {
-				rate = fuelLustRate
-			}
-		} else {
-			rate = 0
 		}
 	}
 	return halfUp(equivalents*rate, microsPerCent)
@@ -5659,9 +5646,8 @@ func heavyVehicleAnnualTax(weight int64) int64 {
 	return 0
 }
 
-// HeavyVehicleUseTax computes the first-use amount for one vehicle in a July-to-June period, before
-// any later increase in weight. If mileage suspension ends, use the original first-use month. A refund
-// needs a separate claim.
+// HeavyVehicleUseTax computes the unpaid use tax for one vehicle in the July-to-June tax period. A
+// negative balance requires a separate refund claim.
 //
 // Law: IRC 4481(a), (c), 4483(d), (e); 26 CFR 41.4481-1(c); Instructions for Form 2290 (Rev. July
 // 2026), Tables I and II
@@ -5797,8 +5783,7 @@ func heavyTruckPartsTax(partsAndLabor int64) int64 {
 
 // HighwayTireTax computes the manufacturer's or importer's tax on highway tires rated for more than
 // 3,500 pounds: 9.45 cents for each 10 pounds of rated load above that, or half for bias ply and most
-// super single tires. The sources do not settle partial ten-pound units. We prorate them. At 3,501
-// pounds one standard tire costs 1 cent here and zero counting only full units.
+// super single tires. This estimate assumes proportional tax on partial ten-pound units.
 //
 // Law: IRC 4071(a); Instructions for Form 720, IRS Nos. 108, 109, 113
 //
@@ -6061,13 +6046,13 @@ func coalTax(tons, price, mine int64) int64 {
 	return min(halfUp(tons*unitRate, microsPerCentHundredths), halfUp(price*coalPriceCapRate, rateScale))
 }
 
-// VaccineTax computes the gross tax before credits, at 75 cents per whole dose for each listed vaccine
-// in it (MMR contains three).
+// VaccineTax computes the manufacturer's or importer's tax of 75 cents a dose for each taxable vaccine
+// contained in the dose (MMR contains three).
 //
 // Law: IRC 4131(b)
 //
 // Arguments:
-//   - doses: Whole doses sold or used before returns or destruction credits (whole number)
+//   - doses: Doses sold (whole number)
 //   - vaccines: Taxable vaccines combined in one dose (whole number)
 func VaccineTax(doses, vaccines int64) (int64, error) {
 	if doses < 0 || doses > 10_000_000_000 {
@@ -6086,13 +6071,15 @@ func vaccineTax(doses, vaccines int64) int64 {
 // SuperfundPetroleumTax computes the Superfund tax per barrel of petroleum, including fractional
 // barrels.
 //
-// Law: IRC 4611(a)-(c), 4612(a)(8), (9), (b); Instructions for Form 6627 (Rev. January 2026)
+// Law: IRC 4611(a)-(c), 4612(a)(8), (9), (b); Instructions for Form 6627 (Rev. January 2026), Rev.
+// Proc. 2026-35, sec. 3.49
 //
 // Arguments:
 //   - barrels: Whole barrels of 42 gallons (whole number)
 //   - gallons: Gallons beyond the whole barrels (whole number)
 //   - priorTax: Can you establish that section 4611 tax was already imposed on this product? (0 No, 1 Yes)
-func SuperfundPetroleumTax(barrels, gallons, priorTax int64) (int64, error) {
+//   - year: Calendar year of the taxable event (0 2026, 1 2027)
+func SuperfundPetroleumTax(barrels, gallons, priorTax, year int64) (int64, error) {
 	if barrels < 0 || barrels > 10_000_000_000 {
 		return 0, &RangeError{"SuperfundPetroleumTax", "barrels", barrels, 0, 10_000_000_000}
 	}
@@ -6102,25 +6089,34 @@ func SuperfundPetroleumTax(barrels, gallons, priorTax int64) (int64, error) {
 	if priorTax < 0 || priorTax > 1 {
 		return 0, &RangeError{"SuperfundPetroleumTax", "priorTax", priorTax, 0, 1}
 	}
-	return superfundPetroleumTax(barrels, gallons, priorTax), nil
+	if year < 0 || year > 1 {
+		return 0, &RangeError{"SuperfundPetroleumTax", "year", year, 0, 1}
+	}
+	return superfundPetroleumTax(barrels, gallons, priorTax, year), nil
 }
 
-func superfundPetroleumTax(barrels, gallons, priorTax int64) int64 {
+func superfundPetroleumTax(barrels, gallons, priorTax, year int64) int64 {
 	if priorTax == 1 {
 		return 0
 	}
-	return halfUp((barrels*gallonsPerOilBarrel+gallons)*petroleumSuperfundRate, gallonsPerOilBarrel*microsPerCent)
+	var rate int64
+	if year == 0 {
+		rate = petroleumSuperfundRate
+	} else {
+		rate = petroleumSuperfundRate2027
+	}
+	return halfUp((barrels*gallonsPerOilBarrel+gallons)*rate, gallonsPerOilBarrel*microsPerCent)
 }
 
 // SuperfundChemicalTax computes the manufacturer's or importer's tax on one of the 42 listed
 // chemicals, per ton of 2,000 pounds, part tons in proportion.
 //
-// Law: IRC 4661(b), 4662(a)(4), (5)
+// Law: IRC 4661(b), 4662(a)–(c), (e)
 //
 // Arguments:
 //   - tons: Tons of 2,000 pounds (gases: the equivalent volume), in hundredths (in hundredths: 12.5 is 1250)
 //   - chemical: Chemical (0 Acetylene, 1 Benzene, 2 Butane, 3 Butylene, 4 Butadiene, 5 Ethylene, 6 Methane, 7 Naphthalene, 8 Propylene, 9 Toluene, 10 Xylene, 11 Ammonia, 12 Antimony, 13 Antimony trioxide, 14 Arsenic, 15 Arsenic trioxide, 16 Barium sulfide, 17 Bromine, 18 Cadmium, 19 Chlorine, 20 Chromium, 21 Chromite, 22 Potassium dichromate, 23 Sodium dichromate, 24 Cobalt, 25 Cupric sulfate, 26 Cupric oxide, 27 Cuprous oxide, 28 Hydrochloric acid, 29 Hydrogen fluoride, 30 Lead oxide, 31 Mercury, 32 Nickel, 33 Phosphorus, 34 Stannous chloride, 35 Stannic chloride, 36 Zinc chloride, 37 Zinc sulfate, 38 Potassium hydroxide, 39 Sodium hydroxide, 40 Sulfuric acid, 41 Nitric acid)
-//   - use: Use or sale recorded for this lot (choose a listed special use before ordinary sale) (0 Ordinary domestic sale or use, 1 Fuel or fuel production, 2 Fertilizer, 3 Animal feed, 4 Documented export, 5 Recovered US metal)
+//   - use: Which section 4662 use applies? A use outside its listed chemicals gets the regular rate (0 Taxable, 1 Motor or diesel or aviation or jet fuel or its production, 2 Qualified fertilizer (methane only to make ammonia), 3 Qualified animal feed (methane only to make ammonia), 4 Manufacturer or producer sale for export with proof, 5 Qualifying US recycling of chromium or cobalt or nickel, 6 Portion derived from coal, 7 Registered inventory exchange with notice, 8 Sulfuric acid solely from on-site air pollution control, 9 Transitory presence in qualifying extraction without removal, 10 Separated xylene isomer neither imported nor exported, 11 Registered intermediate hydrocarbon stream before separation, 12 Other fuel use (methane or butane only))
 func SuperfundChemicalTax(tons, chemical, use int64) (int64, error) {
 	if tons < 0 || tons > 100_000_000_000 {
 		return 0, &RangeError{"SuperfundChemicalTax", "tons", tons, 0, 100_000_000_000}
@@ -6128,140 +6124,287 @@ func SuperfundChemicalTax(tons, chemical, use int64) (int64, error) {
 	if chemical < 0 || chemical > 41 {
 		return 0, &RangeError{"SuperfundChemicalTax", "chemical", chemical, 0, 41}
 	}
-	if use < 0 || use > 5 {
-		return 0, &RangeError{"SuperfundChemicalTax", "use", use, 0, 5}
+	if use < 0 || use > 12 {
+		return 0, &RangeError{"SuperfundChemicalTax", "use", use, 0, 12}
 	}
 	return superfundChemicalTax(tons, chemical, use), nil
 }
 
 func superfundChemicalTax(tons, chemical, use int64) int64 {
-	if use == 0 {
-		var unitRate int64
-		if chemical == 0 {
-			unitRate = chemAcetylene
+	var relief int64
+	if use == 1 {
+		if chemical <= 10 {
+			relief = 1
 		} else {
-			if chemical == 1 {
-				unitRate = chemBenzene
+			relief = 0
+		}
+	} else {
+		if use == 2 {
+			if chemical == 6 {
+				relief = 1
 			} else {
-				if chemical == 2 {
-					unitRate = chemButane
+				if chemical == 11 {
+					relief = 1
 				} else {
-					if chemical == 3 {
-						unitRate = chemButylene
+					if chemical == 40 {
+						relief = 1
 					} else {
-						if chemical == 4 {
-							unitRate = chemButadiene
+						if chemical == 41 {
+							relief = 1
 						} else {
-							if chemical == 5 {
-								unitRate = chemEthylene
+							relief = 0
+						}
+					}
+				}
+			}
+		} else {
+			if use == 3 {
+				if chemical == 6 {
+					relief = 1
+				} else {
+					if chemical == 11 {
+						relief = 1
+					} else {
+						if chemical == 40 {
+							relief = 1
+						} else {
+							if chemical == 41 {
+								relief = 1
 							} else {
-								if chemical == 6 {
-									unitRate = chemMethane
+								relief = 0
+							}
+						}
+					}
+				}
+			} else {
+				if use == 4 {
+					relief = 1
+				} else {
+					if use == 5 {
+						if chemical == 20 {
+							relief = 1
+						} else {
+							if chemical == 24 {
+								relief = 1
+							} else {
+								if chemical == 32 {
+									relief = 1
 								} else {
-									if chemical == 7 {
-										unitRate = chemNaphthalene
+									relief = 0
+								}
+							}
+						}
+					} else {
+						if use == 6 {
+							relief = 1
+						} else {
+							if use == 7 {
+								relief = 1
+							} else {
+								if use == 8 {
+									if chemical == 40 {
+										relief = 1
 									} else {
-										if chemical == 8 {
-											unitRate = chemPropylene
+										relief = 0
+									}
+								} else {
+									if use == 9 {
+										if chemical == 16 {
+											relief = 1
 										} else {
-											if chemical == 9 {
-												unitRate = chemToluene
+											if chemical == 25 {
+												relief = 1
 											} else {
-												if chemical == 10 {
-													unitRate = chemXylene
+												if chemical == 26 {
+													relief = 1
 												} else {
-													if chemical == 11 {
-														unitRate = chemAmmonia
+													if chemical == 27 {
+														relief = 1
 													} else {
-														if chemical == 12 {
-															unitRate = chemAntimony
+														if chemical == 30 {
+															relief = 1
 														} else {
-															if chemical == 13 {
-																unitRate = chemAntimonyTrioxide
+															if chemical == 36 {
+																relief = 1
 															} else {
-																if chemical == 14 {
-																	unitRate = chemArsenic
+																if chemical == 37 {
+																	relief = 1
 																} else {
-																	if chemical == 15 {
-																		unitRate = chemArsenicTrioxide
+																	relief = 0
+																}
+															}
+														}
+													}
+												}
+											}
+										}
+									} else {
+										if use == 10 {
+											if chemical == 10 {
+												relief = 1
+											} else {
+												relief = 0
+											}
+										} else {
+											if use == 11 {
+												if chemical <= 10 {
+													relief = 1
+												} else {
+													relief = 0
+												}
+											} else {
+												if use == 12 {
+													if chemical == 2 {
+														relief = 1
+													} else {
+														if chemical == 6 {
+															relief = 1
+														} else {
+															relief = 0
+														}
+													}
+												} else {
+													relief = 0
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	if relief == 1 {
+		return 0
+	}
+	var unitRate int64
+	if chemical == 0 {
+		unitRate = chemAcetylene
+	} else {
+		if chemical == 1 {
+			unitRate = chemBenzene
+		} else {
+			if chemical == 2 {
+				unitRate = chemButane
+			} else {
+				if chemical == 3 {
+					unitRate = chemButylene
+				} else {
+					if chemical == 4 {
+						unitRate = chemButadiene
+					} else {
+						if chemical == 5 {
+							unitRate = chemEthylene
+						} else {
+							if chemical == 6 {
+								unitRate = chemMethane
+							} else {
+								if chemical == 7 {
+									unitRate = chemNaphthalene
+								} else {
+									if chemical == 8 {
+										unitRate = chemPropylene
+									} else {
+										if chemical == 9 {
+											unitRate = chemToluene
+										} else {
+											if chemical == 10 {
+												unitRate = chemXylene
+											} else {
+												if chemical == 11 {
+													unitRate = chemAmmonia
+												} else {
+													if chemical == 12 {
+														unitRate = chemAntimony
+													} else {
+														if chemical == 13 {
+															unitRate = chemAntimonyTrioxide
+														} else {
+															if chemical == 14 {
+																unitRate = chemArsenic
+															} else {
+																if chemical == 15 {
+																	unitRate = chemArsenicTrioxide
+																} else {
+																	if chemical == 16 {
+																		unitRate = chemBariumSulfide
 																	} else {
-																		if chemical == 16 {
-																			unitRate = chemBariumSulfide
+																		if chemical == 17 {
+																			unitRate = chemBromine
 																		} else {
-																			if chemical == 17 {
-																				unitRate = chemBromine
+																			if chemical == 18 {
+																				unitRate = chemCadmium
 																			} else {
-																				if chemical == 18 {
-																					unitRate = chemCadmium
+																				if chemical == 19 {
+																					unitRate = chemChlorine
 																				} else {
-																					if chemical == 19 {
-																						unitRate = chemChlorine
+																					if chemical == 20 {
+																						unitRate = chemChromium
 																					} else {
-																						if chemical == 20 {
-																							unitRate = chemChromium
+																						if chemical == 21 {
+																							unitRate = chemChromite
 																						} else {
-																							if chemical == 21 {
-																								unitRate = chemChromite
+																							if chemical == 22 {
+																								unitRate = chemPotassiumDichromate
 																							} else {
-																								if chemical == 22 {
-																									unitRate = chemPotassiumDichromate
+																								if chemical == 23 {
+																									unitRate = chemSodiumDichromate
 																								} else {
-																									if chemical == 23 {
-																										unitRate = chemSodiumDichromate
+																									if chemical == 24 {
+																										unitRate = chemCobalt
 																									} else {
-																										if chemical == 24 {
-																											unitRate = chemCobalt
+																										if chemical == 25 {
+																											unitRate = chemCupricSulfate
 																										} else {
-																											if chemical == 25 {
-																												unitRate = chemCupricSulfate
+																											if chemical == 26 {
+																												unitRate = chemCupricOxide
 																											} else {
-																												if chemical == 26 {
-																													unitRate = chemCupricOxide
+																												if chemical == 27 {
+																													unitRate = chemCuprousOxide
 																												} else {
-																													if chemical == 27 {
-																														unitRate = chemCuprousOxide
+																													if chemical == 28 {
+																														unitRate = chemHydrochloricAcid
 																													} else {
-																														if chemical == 28 {
-																															unitRate = chemHydrochloricAcid
+																														if chemical == 29 {
+																															unitRate = chemHydrogenFluoride
 																														} else {
-																															if chemical == 29 {
-																																unitRate = chemHydrogenFluoride
+																															if chemical == 30 {
+																																unitRate = chemLeadOxide
 																															} else {
-																																if chemical == 30 {
-																																	unitRate = chemLeadOxide
+																																if chemical == 31 {
+																																	unitRate = chemMercury
 																																} else {
-																																	if chemical == 31 {
-																																		unitRate = chemMercury
+																																	if chemical == 32 {
+																																		unitRate = chemNickel
 																																	} else {
-																																		if chemical == 32 {
-																																			unitRate = chemNickel
+																																		if chemical == 33 {
+																																			unitRate = chemPhosphorus
 																																		} else {
-																																			if chemical == 33 {
-																																				unitRate = chemPhosphorus
+																																			if chemical == 34 {
+																																				unitRate = chemStannousChloride
 																																			} else {
-																																				if chemical == 34 {
-																																					unitRate = chemStannousChloride
+																																				if chemical == 35 {
+																																					unitRate = chemStannicChloride
 																																				} else {
-																																					if chemical == 35 {
-																																						unitRate = chemStannicChloride
+																																					if chemical == 36 {
+																																						unitRate = chemZincChloride
 																																					} else {
-																																						if chemical == 36 {
-																																							unitRate = chemZincChloride
+																																						if chemical == 37 {
+																																							unitRate = chemZincSulfate
 																																						} else {
-																																							if chemical == 37 {
-																																								unitRate = chemZincSulfate
+																																							if chemical == 38 {
+																																								unitRate = chemPotassiumHydroxide
 																																							} else {
-																																								if chemical == 38 {
-																																									unitRate = chemPotassiumHydroxide
+																																								if chemical == 39 {
+																																									unitRate = chemSodiumHydroxide
 																																								} else {
-																																									if chemical == 39 {
-																																										unitRate = chemSodiumHydroxide
+																																									if chemical == 40 {
+																																										unitRate = chemSulfuricAcid
 																																									} else {
-																																										if chemical == 40 {
-																																											unitRate = chemSulfuricAcid
-																																										} else {
-																																											unitRate = chemNitricAcid
-																																										}
+																																										unitRate = chemNitricAcid
 																																									}
 																																								}
 																																							}
@@ -6302,9 +6445,8 @@ func superfundChemicalTax(tons, chemical, use int64) int64 {
 				}
 			}
 		}
-		return halfUp(tons*unitRate, microsPerCentHundredths)
 	}
-	return 0
+	return halfUp(tons*unitRate, microsPerCentHundredths)
 }
 
 // OzoneChemicalTax computes the manufacturer's or importer's tax on ozone-depleting chemicals: pounds
@@ -6598,25 +6740,21 @@ func nfaOccupationalTax(places, business int64) int64 {
 	return halfUp(places*unitRate, microsPerCent)
 }
 
-// ShipPassengerTax computes the $3 tax for each passenger, once per voyage, on overnight passenger
-// voyages or commercial voyages with offshore gambling.
+// ShipPassengerTax computes the $3 tax for each passenger, once per voyage, on ships with more than 16
+// berths that sail over one or more nights or offer gambling beyond U.S. waters.
 //
 // Law: IRC 4471, 4472
 //
 // Arguments:
-//   - passengers: Passengers counted once at first US embarkation or disembarkation (whole number)
-//   - voyage: Voyage and sleeping capacity (0 Overnight passenger service, 1 Offshore gambling with sleeping space for at most 16, 2 Offshore gambling with sleeping space for more than 16)
-func ShipPassengerTax(passengers, voyage int64) (int64, error) {
+//   - passengers: Passengers on covered voyages (whole number)
+func ShipPassengerTax(passengers int64) (int64, error) {
 	if passengers < 0 || passengers > 1_000_000_000 {
 		return 0, &RangeError{"ShipPassengerTax", "passengers", passengers, 0, 1_000_000_000}
 	}
-	if voyage < 0 || voyage > 2 {
-		return 0, &RangeError{"ShipPassengerTax", "voyage", voyage, 0, 2}
-	}
-	return shipPassengerTax(passengers, voyage), nil
+	return shipPassengerTax(passengers), nil
 }
 
-func shipPassengerTax(passengers, voyage int64) int64 {
+func shipPassengerTax(passengers int64) int64 {
 	return halfUp(passengers*shipPassengerRate, microsPerCent)
 }
 

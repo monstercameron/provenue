@@ -110,7 +110,7 @@
 |---:|---:|---:|
 | $0.29 | $3.48 | $17.46 |
 
-- Proved: Fuel rates built from the Code equal the rates printed on Form 720. Limits: buses (IRC 4041(a)(1)(C)(iii)) have no printed line, so that rate rests on the statute alone.
+- Proved: Fuel rates built from the Code equal the rates printed on Form 720. Limits: buses (IRC 4041(a)(1)(C)(iii)) and alcohol fuel made from natural gas (IRC 4041(m)) have no separate printed rate lines. The bus rate rests on the statute. Methanol and ethanol are compared with the instructions for line 79, Other fuels.
 - Proved: Table-rate taxes: the chosen line's rate times the amount, to the nearest cent. Limits: that the business picked the right category is outside the kernel.
 - Proved: Table-rate taxes are never negative and grow with the amount.
 

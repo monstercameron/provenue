@@ -563,16 +563,18 @@ def contribFull := pct "planContributionShareFirst" 100000 "100%" "45E" "45E(f)(
 def contrib2 := pct "planContributionShareYear3" 75000 "75%" "45E" "45E(f)(3)" contribQuote
 def contrib3 := pct "planContributionShareYear4" 50000 "50%" "45E" "45E(f)(3)" contribQuote
 def contrib4 := pct "planContributionShareYear5" 25000 "25%" "45E" "45E(f)(3)" contribQuote
+def contribStart := ircP "planContributionReductionAbove" 50 "count" "50 employees" "45E" "45E(f)(2)(B)(ii)" "for each employee of the employer for the preceding taxable year in excess of 50 employees."
 def contribCut := pct "planContributionCutPerEmployee" 2000 "2 percentage points" "45E" "45E(f)(2)(B)(ii)" "a percentage equal to 2 percentage points for each employee of the employer for the preceding taxable year in excess of 50 employees."
 def contribEach := usd "planContributionMostPerEmployee" 100000 "$1,000" "45E" "45E(f)(2)(A)" "with respect to any employee of the employer shall not exceed $1,000."
 def contribCredit : Rule :=
-  { fn := "PensionContributionCredit", title := "Credit for employer contributions to a new retirement plan", jur := "federal", cat := "income", records := ["fed-employer-credits"], cite := "IRC 45E(f)"
-    doc := "the employer contribution credit for one eligible employee in the first five plan years."
-    inputs := [amt "contribution" "Employer contribution for this employee, without the employee's own deferrals", ⟨"planYear", "count", 1, 100, "Year of the plan: 1 for the year it was set up"⟩, headcount "employees" "Employees paid at least $5,000 last year", amt "wages" "Employee’s section 3121(a) wages for the tax year"]
+  { fn := "PensionContributionCredit", title := "Credit for employer contributions to a new retirement plan", jur := "federal", cat := "income", records := ["fed-employer-credits"], cite := "IRC 45E(f), Form 8881 lines 6a–6g, Notice 2024-2 B-2, B-3 and B-7"
+    doc := "the credit on one employee’s contributions for an employer eligible in both the first plan year and the current year. Apply the annual percentage, cap at $1,000, then reduce for headcount."
+    inputs := [amt "contribution" "Employer contributions deductible for this employee for this tax year under section 404(a), before the credit adjustment and excluding elective deferrals", ⟨"planYear", "count", 1, 100, "Tax year of the plan, counting from 1 in the year it became effective for this employer"⟩, headcount "employees" "All employees during the preceding tax year (Form 8881 line 6a). The $5,000 test concerns employer eligibility", amt "wages" "Employee’s section 3121(a) wages for the tax year"]
     body := .ifLe (v 3) contribWageLimit (.letE "share" (.ifLe (v 1) 2 contribFull (.ifEq (v 1) 3 contrib2 (.ifEq (v 1) 4 contrib3 (.ifEq (v 1) 5 contrib4 0)))) <|
-      .letE "left" (.max 0 (rateScale.e - .max 0 (v 2 - startSmall) * contribCut)) <|
-      .letE "rate" (v 4 * v 5 / rateScale) <|
-      atRate (.min (v 0) contribEach) (v 6)) 0 }
+      -- Both statutory rates are whole percentages. Keep the credit in hundredths of a cent through the cap.
+      .letE "capped" (.min (v 0 * (v 4 / 1000)) (contribEach.e * 100)) <|
+      .letE "left" (.max 0 (100 - .max 0 (v 2 - contribStart) * (contribCut.e / 1000))) <|
+      halfUp.app [v 5 * v 6, 10000]) 0 }
 
 def leaveRate := pct "paidLeaveCreditRate" 12500 "12.5 percent" "45S" "45S(a)(2)" "the term “applicable percentage” means 12.5 percent increased (but not above 25 percent) by 0.25 percentage points for each percentage point"
 def leaveMost := pct "paidLeaveCreditRateMost" 25000 "25 percent" "45S" "45S(a)(2)" "the term “applicable percentage” means 12.5 percent increased (but not above 25 percent) by 0.25 percentage points for each percentage point"
@@ -1249,7 +1251,7 @@ theorem special_years (x y k yr i j p e c r n : Int) :
     contribCredit.run [x,y,e,p] =
       (if p ≤ 11000000 then
          (let rate := if y ≤ 2 then 100000 else if y = 3 then 75000 else if y = 4 then 50000 else if y = 5 then 25000 else 0
-          (min x 100000 * (rate * max 0 (100000 - max 0 (e - 50) * 2000) / 100000) + 50000) / 100000)
+          (min (x * (rate / 1000)) (100000 * 100) * max 0 (100 - max 0 (e - 50) * 2) + 5000) / 10000)
        else 0) := ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
 
 theorem careReceipt_limit :
@@ -1338,42 +1340,31 @@ theorem startupCredit_correct (c e n : Int) :
 
 /-- The share of section 45E(f)(3) for each year of the plan. -/
 def contribShare (y : Int) : Int := if y ≤ 2 then 100000 else if y = 3 then 75000 else if y = 4 then 50000 else if y = 5 then 25000 else 0
-/-- **Credit for plan contributions: the yearly share, cut by 2% for each employee above 50, and exact.**
-Law: IRC 45E(f)(1), (f)(2)(A), (f)(2)(B), (f)(3).
-Says: for one employee the credit is the nearest cent to the contribution (at most $1,000) x the share of the year (100, 100, 75, 50, 25%, then nothing) x (100% less 2% for each employee above 50). The product of the two percentages is a whole number
-per 100,000, so no second rounding is hidden in it. At 100 employees and from the sixth year the credit is zero.
-Why: the year the plan starts and the year after both count at 100%, which is easy to read as one year only.
-Limits: employees paid above an indexed limit do not count, and defined benefit plans have no such credit. -/
-theorem contribCredit_correct (x y e : Int) :
-    Nearest (contribCredit.run [x, y, e, 0]) (min x 100000 * (contribShare y * max 0 (100000 - max 0 (e - 50) * 2000))) (100000 * 100000) ∧
-    (∃ k, contribShare y * max 0 (100000 - max 0 (e - 50) * 2000) = 100000 * k) ∧ (100 ≤ e ∨ 6 ≤ y → contribCredit.run [x, y, e, 0] = 0) := by
-  have q : ∃ k, contribShare y * max 0 (100000 - max 0 (e - 50) * 2000) = 100000 * k := by
-    have hm : ∃ j, max 0 (100000 - max 0 (e - 50) * 2000) = 2000 * j := ⟨max 0 (50 - max 0 (e - 50)), by omega⟩
-    obtain ⟨j, hj⟩ := hm
-    rw [hj]; unfold contribShare; split
-    · exact ⟨2000 * j, by omega⟩
-    · split
-      · exact ⟨1500 * j, by omega⟩
-      · split
-        · exact ⟨1000 * j, by omega⟩
-        · split
-          · exact ⟨500 * j, by omega⟩
-          · exact ⟨0, by omega⟩
-  obtain ⟨k, hk⟩ := q
-  have ev : contribCredit.run [x, y, e, 0] = halfUp.run [min x 100000 * (contribShare y * max 0 (100000 - max 0 (e - 50) * 2000) / 100000), 100000] := rfl
-  refine ⟨?_, ⟨k, hk⟩, fun h => ?_⟩
-  rotate_left
-  · have z : contribShare y * max 0 (100000 - max 0 (e - 50) * 2000) = 0 := by
-      rcases h with h | h
-      · rw [show max 0 (100000 - max 0 (e - 50) * 2000) = 0 by omega, Int.mul_zero]
-      · have : contribShare y = 0 := by unfold contribShare; repeat' split
-                                        all_goals omega
-        rw [this, Int.zero_mul]
-    rw [ev, z, show (0:Int) / 100000 = 0 by decide, Int.mul_zero]; rfl
-  rw [ev, hk, Int.mul_ediv_cancel_left k (by decide)]
-  have := halfUp_nearest (min x 100000 * k) 100000 (by decide)
-  have a : min x 100000 * (100000 * k) = 100000 * (min x 100000 * k) := by ac_rfl
-  rw [a]; unfold Nearest at *; omega
+/-- **The $1,000 ceiling limits the credit after applying the plan-year percentage.**
+Law: IRC 45E(f)(1)–(3) and Form 8881 instructions, line 6c. The limit applies to "The amount determined under paragraph (1)" before the reduction for employee count.
+Says: for an employee within the wage limit, take 100%, 100%, 75%, 50% or 25% of contributions by year, cap at $1,000 and reduce that credit by 2% per employee above 50. Round once. At 100 employees or from year six on the result is zero.
+Why: $2,000 in year three gives a capped $1,000 at 50 employees and $980 at 51. Limiting the contribution itself would give only $750 at 50.
+Limits: a single employee’s share, before adding across employees. The third-year shortcut in the instructions allows $1,334 of contributions, which at 75% exceeds the statutory ceiling by 50 cents. -/
+theorem contribCredit_correct (x y e w : Int) :
+    (w ≤ 11000000 → Nearest (contribCredit.run [x, y, e, w])
+      (min (x * (contribShare y / 1000)) 10000000 * max 0 (100 - max 0 (e - 50) * 2)) 10000) ∧
+    (11000000 < w ∨ 100 ≤ e ∨ 6 ≤ y → contribCredit.run [x, y, e, w] = 0) := by
+  have ev : contribCredit.run [x, y, e, w] = if w ≤ 11000000 then
+      halfUp.run [min (x * (contribShare y / 1000)) 10000000 * max 0 (100 - max 0 (e - 50) * 2), 10000] else 0 := rfl
+  rw [ev]
+  refine ⟨fun h => ?_, fun h => ?_⟩
+  · rw [ite_eq_left h]; exact halfUp_nearest _ _ (by decide)
+  · split
+    · rcases h with h | h | h
+      · omega
+      · rw [show max 0 (100 - max 0 (e - 50) * 2) = 0 by omega, Int.mul_zero]; rfl
+      · rw [show contribShare y / 1000 = 0 by unfold contribShare; (repeat' split) <;> omega, Int.mul_zero,
+          show min (0:Int) 10000000 = 0 by decide, Int.zero_mul]; rfl
+    · rfl
+
+theorem contribCredit_examples :
+    contribCredit.run [200000, 3, 50, 11000000] = 100000 ∧ contribCredit.run [200000, 3, 51, 0] = 98000 ∧
+    contribCredit.run [200000, 3, 50, 11000001] = 0 ∧ contribCredit.run [400000, 5, 99, 0] = 2000 := by decide +kernel
 
 /-- **Paid leave credit: 12.5% at half pay, 25% at full pay, a straight line between.**
 Law: IRC 45S(a)(2): "12.5 percent increased (but not above 25 percent) by 0.25 percentage points for each percentage point by which the rate of payment ... exceeds 50 percent"; (c)(1)(B) at least 50 percent.
@@ -1556,7 +1547,7 @@ def specialParams : List Param :=
    cobraFamily, cobraLeast, cobraLeastMore, cobraCapRate, cobraCapMost, planDay, planLeast, planLeastMore, planCapRate, planCapMost, nonconformRate, pensionOnce, pensionRoll, railEmployee, railEmployer, railRep, railBase,
    houseFrom, houseFutaFrom, smallPremium, highestRate, electPoint, electLeast, branchRate, transportRate, reitRate, reitOrdinary, reitGain, fundRate, fundOrdinary, fundGain, importRate, procureRate, mpfRate, mpfLeast26, mpfMost26,
    mpfManual26, informalAuto26, informalManual26, informalCbp26, mpfLeast27, mpfMost27, mpfManual27, informalAuto27, informalManual27, informalCbp27, hcRate, hcRateExempt, hcFree, hcSpan, hcMost, hcWage, startRate, startRateSmall,
-   startSmall, startMost, startLeast, startEach, startCap, contribFull, contrib2, contrib3, contrib4, contribCut, contribEach, leaveRate, leaveMost, leaveStep, leaveLeast, careRate, careRateSmall, careRefer, careMost,
+   startSmall, startMost, startLeast, startEach, startCap, contribFull, contrib2, contrib3, contrib4, contribStart, contribCut, contribEach, leaveRate, leaveMost, leaveStep, leaveLeast, careRate, careRateSmall, careRefer, careMost,
    careMostSmall, dutyRate, dutyMost, resRate, resLeast, resSimple, resSimpleBase, resNew, ownerGiftFloor]
 
 example : specialRules.all (·.safe) = true := by decide +kernel

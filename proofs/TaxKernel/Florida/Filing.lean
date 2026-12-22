@@ -166,7 +166,6 @@ theorem collectionFee_edge (x : Int) : (∃ t, Nearest t (x * 10000) 100000 ∧ 
 def estimateThreshold : Param := ⟨"flEstimatedTaxThreshold", 250000, "cents", "$2,500", fs "s. 220.24(1)", ch220, "if the amount payable as estimated tax can reasonably be expected to be more than $2,500."⟩
 def estimateParts : Param := ⟨"flEstimatedTaxInstallments", 4, "count", "four", fs "s. 220.33(1)", ch220, "the estimated tax shall be paid in four equal installments"⟩
 def estimateShare : Param := ⟨"flEstimatedTaxRequiredShare", 90000, "rate", "90 percent", fs "s. 220.34(2)(b)1.", ch220, "if the estimated tax were equal to 90 percent of the tax shown on the return for the taxable year"⟩
-def estimateInterestRate : Param := ⟨"flEstimatedTaxInterestRate", 12000, "rate", "12 percent", fs "s. 220.34(2)(a)", ch220, "the taxpayer shall be liable for interest at the rate of 12 percent per year"⟩
 def estimatePenaltyRate : Param := ⟨"flEstimatedTaxPenaltyRate", 12000, "rate", "12 percent", fs "s. 220.34(2)(a)", ch220,
   "for a penalty in an amount determined at the rate of 12 percent per year upon the amount of any underpayment of estimated tax"⟩
 
@@ -197,10 +196,15 @@ def estimatePenalty : Rule :=
     doc := "the penalty on an underpaid instalment of Florida corporate income tax: 12% a year for the days it was short. Interest comes on top.", inputs := estimateInputs
     body := halfUp.app [v 0 * v 1 * estimatePenaltyRate, rateScale * interestYear] }
 def estimateInterest : Rule :=
-  { fn := "FloridaEstimatedTaxInterest", title := "Interest on underpaid Florida corporate estimates", jur := "florida", cat := "penalty", records := ["fl-corporate-estimated-tax"], cite := fs "s. 220.34(2)(a)"
-    doc := "interest on an underpaid instalment of Florida corporate income tax. The statute says 12% a year; the Department's Form F-2220 uses its floating rate, which changes in January and July. With the floating rate, calculate the days of each period separately and add."
-    inputs := estimateInputs ++ [choice "basis" "Which rate to use: the statute's, or the form's for the period in which the days fall" ("12% a year (statute)" :: (interestFirst :: interestRest).map fun i => "Form F-2220: " ++ i.label)]
-    body := .letE "annualRate" (.ifEq (v 2) 0 estimateInterestRate (pickE (v 2) 1 interestFirst interestRest)) <| halfUp.app [v 0 * v 1 * v 3, rateScale * interestYear] }
+  { fn := "FloridaEstimatedTaxInterest", title := "Interest on underpaid Florida corporate estimates", jur := "florida", cat := "penalty", records := ["fl-corporate-estimated-tax"], cite := "s. 220.807, Fla. Stat. (2026), Rules 12C-1.034(9)(i), 12C-1.343(5)–(6), TIP 26ADM-06"
+    doc := "interest for one rate period on an underpaid instalment. Multiply by days in the period and the published daily factor. Calculate each period separately."
+    inputs := estimateInputs ++ [choice "period" "When the days of underpayment fall" ((interestFirst :: interestRest).map (·.label))]
+    -- Split the product before applying the nine-decimal factor to keep trillion-cent inputs in range.
+    body := .letE "annualRate" (pickE (v 2) 0 interestFirst interestRest) <|
+      .letE "factor" (interestFactor.app [v 3, interestYear]) <|
+      .letE "amountDays" (v 0 * v 1) <|
+      .letE "blocks" (v 5 / nineDecimals.e) <|
+      v 6 * v 4 + halfUp.app [.min (nineDecimals.e - 1) (.max 0 (v 5 - v 6 * nineDecimals.e)) * v 4, nineDecimals] }
 
 /-- Number of instalments for each answer: month 1 to 3, 4 or 5, 6 to 8, 9 to 11. -/
 def partsFrom (k : Int) : Int := if k = 0 then 4 else if k = 1 then 3 else if k = 2 then 2 else 1
@@ -241,20 +245,31 @@ theorem underpayment_correct (x p k : Int) : (∃ q, Nearest q (x * 90000) (part
   refine ⟨⟨halfUp.run [x * 90000, partsFrom k * 100000], halfUp_nearest _ _ (by unfold partsFrom; omega), e, ?_⟩, by decide +kernel⟩
   rw [e]; omega
 
-/-- **Short estimates cost 24% a year under the statute; the Department's form charges less.**
-Law: s. 220.34(2)(a): "interest at the rate of 12 percent per year and for a penalty in an amount determined at the rate of 12 percent per year"; Form F-2220, line 13: "A floating rate of interest applies".
-Says: penalty and interest are each the nearest cent to 12% × underpayment × days / 365. On $10,000 short for 335 days each is $1,101.37, while interest at the floating 2026 rate is $1,009.59: $91.78 less.
-With the form's rate the interest is the nearest cent to 12% (days in 2025) or 11% (days from January 2026 to June 2027) × underpayment × days / 365.
-Why: a finding. Statute and form disagree about the interest rate, and s. 220.807 also points to a floating rate "applicable to this chapter" of at most 12%. The kernel asks which one to use and shows the price of the
-question.
-Limits: neither source says whether to divide by 365 or 366 days; 2025 to 2027 have 365. The form does not say whether to use the nine-decimal daily factor of `FloridaInterest`, which can differ by a cent on large amounts. -/
-theorem estimate_charges (x d : Int) :
-    Nearest (estimatePenalty.run [x, d]) (x * d * 12000) (100000 * 365) ∧ estimateInterest.run [x, d, 0] = estimatePenalty.run [x, d] ∧
-    Nearest (estimateInterest.run [x, d, 1]) (x * d * 12000) (100000 * 365) ∧ (∀ k ∈ [(2 : Int), 3, 4], Nearest (estimateInterest.run [x, d, k]) (x * d * 11000) (100000 * 365)) ∧
-    estimatePenalty.run [1000000, 335] = 110137 ∧ estimateInterest.run [1000000, 335, 2] = 100959 ∧ interest.run [1000000, 335, 1, 0] = 100959 := by
-  refine ⟨halfUp_nearest (x * d * 12000) 36500000 (by decide), rfl, halfUp_nearest (x * d * 12000) 36500000 (by decide), fun k hk => ?_, by decide +kernel, by decide +kernel, by decide +kernel⟩
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hk
-  rcases hk with rfl | rfl | rfl <;> exact halfUp_nearest (x * d * 11000) 36500000 (by decide)
+theorem estimated_interest_eval (x d k : Int) :
+    estimateInterest.run [x, d, k] = halfUp.run [x * d * (if k = 0 then 328767 else 301370), 1000000000] := by
+  let n := x * d
+  let f := interestFactor.run [if k = 0 then 12000 else if k = 1 then 11000 else if k = 2 then 11000 else 11000, 365]
+  have rate : f = if k = 0 then 328767 else 301370 := by
+    unfold f
+    split <;> (repeat' split) <;> rfl
+  change n / 1000000000 * f + halfUp.run [min 999999999 (max 0 (n - n / 1000000000 * 1000000000)) * f, 1000000000] = _
+  rw [← rate, show min 999999999 (max 0 (n - n / 1000000000 * 1000000000)) = n - n / 1000000000 * 1000000000 by omega]
+  change n / 1000000000 * f + ((n - n / 1000000000 * 1000000000) * f + 500000000) / 1000000000 = (n * f + 500000000) / 1000000000
+  rw [Int.sub_mul, show n / 1000000000 * 1000000000 * f = n / 1000000000 * f * 1000000000 by grind]
+  omega
+
+/-- **Underpaid estimates draw a fixed penalty and floating interest.**
+Law: Rule 12C-1.034(9)(i) directs interest to s. 220.807 and the 12% penalty to s. 220.34(2)(a). Rule 12C-1.343(5) specifies nine decimals for the daily interest rate. See Form F-2220 lines 12–13.
+Says: the penalty is 12% a year. Interest uses 0.000328767 a day in 2025 and 0.000301370 from January 2026 through June 2027. Round each charge to cents.
+Why: on $10,000 for 100 days in 2026 the penalty is $328.77 and interest $301.37. The two charges differ even though s. 220.34(2)(a) names 12% for both.
+Limits: one rate period per calculation. All listed years have 365 days. -/
+theorem estimate_charges (x d k : Int) :
+    Nearest (estimatePenalty.run [x, d]) (x * d * 12000) (100000 * 365) ∧
+    Nearest (estimateInterest.run [x, d, k]) (x * d * (if k = 0 then 328767 else 301370)) 1000000000 ∧
+    estimatePenalty.run [1000000, 100] = 32877 ∧ estimateInterest.run [1000000, 100, 1] = 30137 ∧
+    estimateInterest.run [1000000000000, 100, 1] = 30137000000 := by
+  rw [estimated_interest_eval]
+  exact ⟨halfUp_nearest (x * d * 12000) 36500000 (by decide), halfUp_nearest _ _ (by decide), by decide +kernel⟩
 
 def corpLateRate : Param := ⟨"flCorporateLateRate", 10000, "rate", "10 percent", fs "s. 220.801(1)", ch220, "plus an additional 10 percent for each additional month or fraction thereof during which such failure continues"⟩
 def corpLateCeiling : Param := ⟨"flCorporateLateCeiling", 50000, "rate", "50 percent", fs "s. 220.801(1)", ch220, "during which such failure continues, not exceeding 50 percent in the aggregate."⟩
@@ -787,7 +802,7 @@ def LateLeast.params (f : LateLeast) : List Param := [f.rate, f.ceiling, f.least
 /-- `nineDecimals` and `millageScale` are scales, not law; they are listed because the generated Go code names them. -/
 def filingParams : List Param :=
   [nineDecimals, millageScale, interestYear, reemploymentCap] ++ (interestFirst :: interestRest).flatMap Item.params ++
-  [feeRate, feeLeast, estimateThreshold, estimateParts, estimateThree, estimateTwo, estimateShare, estimateInterestRate, estimatePenaltyRate, corpLateRate, corpLateCeiling, corpNoTaxMonthly, corpNoTaxCeiling, rtLateAmount, rtLateDays,
+  [feeRate, feeLeast, estimateThreshold, estimateParts, estimateThree, estimateTwo, estimateShare, estimatePenaltyRate, corpLateRate, corpLateCeiling, corpNoTaxMonthly, corpNoTaxCeiling, rtLateAmount, rtLateDays,
    leasingInitial] ++ stampLate.params ++ grossLate.params ++
   [cap26, cap27, tppNoReturnRate, tppLateRate, tppLateCeiling, tppOmittedRate, discNov, discDec, discJan, discFeb, discMar, discDays, planFirst, planSecond, planThird, lateReal, lateRealLeast,
    lateTangible, reportLlc, reportCorp, reportLp, reportNonprofit, reportSupplement, reportLate, printedLlc, printedLlcLate, printedCorp, printedCorpLate, printedLp, printedLpLate, printedNonprofit]

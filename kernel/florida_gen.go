@@ -363,7 +363,7 @@ func floridaNoteStampTax(debt int64) int64 {
 //
 // Arguments:
 //   - debt: Principal of the new loan (cents)
-//   - alreadyTaxed: Unpaid balance and accrued interest of a taxed loan that the same lender refinances with this one while the first borrower stays liable; 0 otherwise (cents)
+//   - alreadyTaxed: For a previously taxed loan refinanced with the original lender or its assignee, unpaid principal plus accrued unpaid interest. Enter zero if the debt increases and the original borrower is released, or for any other loan (cents)
 //   - floridaValue: Value of the Florida real property that secures the loan (cents)
 //   - otherValue: Value of all other property that secures the loan; 0 if there is none (cents)
 func FloridaIntangibleTax(debt, alreadyTaxed, floridaValue, otherValue int64) (int64, error) {
@@ -383,8 +383,16 @@ func FloridaIntangibleTax(debt, alreadyTaxed, floridaValue, otherValue int64) (i
 }
 
 func floridaIntangibleTax(debt, alreadyTaxed, floridaValue, otherValue int64) int64 {
-	portion := halfUp(max(0, debt-alreadyTaxed)*apportionmentFactor(floridaValue, floridaValue+otherValue), fractionOne)
-	return halfUp(min(portion, floridaValue)*flIntangibleRate, rateScale)
+	newDebt := max(0, debt-alreadyTaxed)
+	total := max(1, floridaValue+otherValue)
+	if newDebt <= floridaValue+otherValue {
+		high := newDebt / 1_000_000
+		low := min(999_999, max(0, newDebt-high*1_000_000))
+		whole := min(high, high*floridaValue/total)
+		carry := min(2_000_000_000_000, max(0, high*floridaValue-whole*total))
+		return whole*(1_000_000*flIntangibleRate/rateScale) + halfUp(carry*1_000_000+low*floridaValue, total*max(1, rateScale/flIntangibleRate))
+	}
+	return halfUp(floridaValue*flIntangibleRate, rateScale)
 }
 
 // FloridaTangibleTaxableValue computes the assessed value of furniture, machines and tools at one site
@@ -2147,49 +2155,47 @@ func floridaEstimatedTaxPenalty(underpayment, days int64) int64 {
 	return halfUp(underpayment*days*flEstimatedTaxPenaltyRate, rateScale*flInterestYearDays)
 }
 
-// FloridaEstimatedTaxInterest computes interest on an underpaid instalment of Florida corporate income
-// tax. The statute says 12% a year; the Department's Form F-2220 uses its floating rate, which changes
-// in January and July. With the floating rate, calculate the days of each period separately and add.
+// FloridaEstimatedTaxInterest computes interest for one rate period on an underpaid instalment.
+// Multiply by days in the period and the published daily factor. Calculate each period separately.
 //
-// Law: s. 220.34(2)(a), Fla. Stat. (2026)
+// Law: s. 220.807, Fla. Stat. (2026), Rules 12C-1.034(9)(i), 12C-1.343(5)–(6), TIP 26ADM-06
 //
 // Arguments:
 //   - underpayment: Amount underpaid during these days. A later payment first covers its own instalment; only the rest of it reduces this amount, and then the days before and after it are calculated separately (cents)
 //   - days: Days from the instalment date to payment or to the 1st day of the 5th month after the year, whichever is earlier. For a year that ends on June 30 and began before 2026, it is the 4th month (whole number)
-//   - basis: Which rate to use: the statute's, or the form's for the period in which the days fall (0 12% a year (statute), 1 Form F-2220: January to December 2025, 2 Form F-2220: January to June 2026, 3 Form F-2220: July to December 2026, 4 Form F-2220: January to June 2027)
-func FloridaEstimatedTaxInterest(underpayment, days, basis int64) (int64, error) {
+//   - period: When the days of underpayment fall (0 January to December 2025, 1 January to June 2026, 2 July to December 2026, 3 January to June 2027)
+func FloridaEstimatedTaxInterest(underpayment, days, period int64) (int64, error) {
 	if underpayment < 0 || underpayment > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaEstimatedTaxInterest", "underpayment", underpayment, 0, 1_000_000_000_000}
 	}
 	if days < 0 || days > 500 {
 		return 0, &RangeError{"FloridaEstimatedTaxInterest", "days", days, 0, 500}
 	}
-	if basis < 0 || basis > 4 {
-		return 0, &RangeError{"FloridaEstimatedTaxInterest", "basis", basis, 0, 4}
+	if period < 0 || period > 3 {
+		return 0, &RangeError{"FloridaEstimatedTaxInterest", "period", period, 0, 3}
 	}
-	return floridaEstimatedTaxInterest(underpayment, days, basis), nil
+	return floridaEstimatedTaxInterest(underpayment, days, period), nil
 }
 
-func floridaEstimatedTaxInterest(underpayment, days, basis int64) int64 {
+func floridaEstimatedTaxInterest(underpayment, days, period int64) int64 {
 	var annualRate int64
-	if basis == 0 {
-		annualRate = flEstimatedTaxInterestRate
+	if period == 0 {
+		annualRate = flInterestRate2025
 	} else {
-		if basis == 1 {
-			annualRate = flInterestRate2025
+		if period == 1 {
+			annualRate = flInterestRate2026H1
 		} else {
-			if basis == 2 {
-				annualRate = flInterestRate2026H1
+			if period == 2 {
+				annualRate = flInterestRate2026H2
 			} else {
-				if basis == 3 {
-					annualRate = flInterestRate2026H2
-				} else {
-					annualRate = flInterestRate2027H1
-				}
+				annualRate = flInterestRate2027H1
 			}
 		}
 	}
-	return halfUp(underpayment*days*annualRate, rateScale*flInterestYearDays)
+	factor := floridaDailyInterestFactor(annualRate, flInterestYearDays)
+	amountDays := underpayment * days
+	blocks := amountDays / flNineDecimals
+	return blocks*factor + halfUp(min(flNineDecimals-1, max(0, amountDays-blocks*flNineDecimals))*factor, flNineDecimals)
 }
 
 // FloridaCorporateLatePenaltyOnTax computes the penalty for a late Florida corporate return on which
