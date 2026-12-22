@@ -52,7 +52,7 @@ func New(repo *source.Repo, base string, demo bool) *Site {
 		{"proofs/", "Proofs", "What is proved about the tax rules and why, how much a theorem says, and findings in the law.", s.proofs},
 		{"proofs/theorems/", "All theorems", "Every headline theorem in plain words: the law, what it says, why it was chosen and what it leaves open.", s.theorems},
 		{"proofs/rules/", "All rules", "Every tax rule of the kernel, with the words of the law behind it and what is proved about it.", s.rules},
-		{"try/", "Demo", "Try the tax portal of the project in your browser.", s.demo},
+		{"try/", "Demo", "Run an invented company whose software asks proved tax rules before each decision.", s.demo},
 		{"devlog/", "Devlog and effort", "The work as it happened, with times, decisions and mistakes, and what each agent took.", s.devlog},
 		{"devlog/reviews/", "Reviews", "What reviewers objected to, and the answer to every point.", s.reviews},
 		{"report/", "Report", "The final report of the project.", s.report},

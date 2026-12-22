@@ -621,3 +621,13 @@ Not possible for agents: the review by a tax professional. The package for it is
 ### 058 · 2026-12-22 11:52:00 · RESULT · GitHub Pages site merged
 
 `make site` writes 374 pages (4.9 MB, no Wasm) in about one second; built by a sub-agent from 11:25 to 11:51 (`research/notes-site.md`). A page for the report is kept free and fills itself when `docs/REPORT.md` exists. The home page leads with the measured cost and with review 003. The tests fail when a page states a number that the results no longer support. They cannot notice a new finding: a person has to reread the home page.
+
+### 059 · 2026-12-22 11:57:02 · RESULT · The business demo is merged; the demo page of the site now opens it
+
+`demo/` (3,887 lines with tests) was written by one agent in 27 minutes. An invented company with 50 employees goes through October to December 2026: hire, price, van, payroll, property tax, late return, year end. Each decision asks some of 26 kernel rules through one door (`demo/engine/ask.go`) that records question and answer.
+
+Checked before the merge: `make demo` (9,834,344 bytes, 2,407,694 with gzip), `make site` (374 pages, links checked), `go vet` and `go test` for both. The agent clicked the main path in headless Chrome at 1280 and 360 pixels.
+
+What it says about the main question: `research/notes-demo.md` lists eight wrong uses of proved rules that were avoided and eight bugs that were made. **No rule failed. All mistakes were in the choice of the question, the numbers passed to the rule, or the bookkeeping around it.** One example: the October sales tax bill also counted September; the engine noticed because it recalculates each bill before paying it. This is one program by one agent, an example and not a measurement.
+
+Changed in the merge: the page "Demo" of the site described the portal; it now describes the demo first and the portal second.

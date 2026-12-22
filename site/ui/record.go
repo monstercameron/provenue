@@ -11,19 +11,25 @@ import (
 
 // demo frames the demo, which another part of the repository builds.
 func (s *Site) demo(context.Context) h.Node {
-	items := []h.Item{cls("page"), h.Div(cls("lead"), s.md("The portal answers one question about every amount: why this number? It shows the words of the law, the rule and what is proved."))}
+	items := []h.Item{cls("page")}
 	if s.Demo {
-		items = append(items, h.P(cls("go"), h.A(cls("button"), h.Href(s.url("demo/")), h.T("Open the demo"))),
-			s.md("The demo runs in your browser. This site only hands out files, so there is no server that could receive what you type."))
+		items = append(items,
+			h.Div(cls("lead"), s.md("Run an invented company from October to December: hire, set a price, buy a van, pay the property tax. Before each decision the software asks the tax rules of this project, then recommends, warns or refuses. Every amount can show the words of the law and the statement that was proved.")),
+			h.P(cls("go"), h.A(cls("button"), h.Href(s.url("demo/")), h.T("Open the demo"))),
+			s.md("It runs in your browser. This site only hands out files, so there is no server that could receive what you do."),
+			section("demo", "Which part is proved",
+				s.md("The tax rules are proved. The code that chooses which rule to ask, and what follows from the answer, is ordinary tested code. [All mistakes found while building the demo](repo:research/notes-demo.md) were in that part, and no proof could have caught them."),
+				s.picture("demo/screenshots/property-tax-desktop-dark.png", "The month of November in dark colours, with the decision about the property tax open.", "November: pay the property tax now, later or in parts?")))
 	} else {
 		items = append(items, h.P(cls("status"), h.T("The demo is not part of this build of the site. Until it is, you can run the portal on your own computer.")))
 	}
-	items = append(items, section("look", "What it looks like",
+	items = append(items, section("look", "The tax portal",
+		s.md("The portal is a second program, for one business year or one paycheck. It answers one question about every amount: why this number?"),
 		s.picture("web/screenshots/why-this-number.png", "The page for one paycheck. A panel beside it shows two passages of the law and two proved statements for the Social Security tax.", "The answer to “Why this number?” for the Social Security tax of one paycheck."),
 		s.picture("web/screenshots/business-year.png", "The result page for one business year, with the taxes grouped by government.", "All taxes of an invented business for one year.")),
 		section("limits", "Before you use a number",
 			s.md("Do not file or pay from it. The demo is part of a research project, and no tax professional has reviewed it. The amounts depend on the answers you give: the program does not check whether a worker is an employee or an item is exempt.")),
-		section("run", "Run it yourself", s.md("You need the tools pinned in [mise.toml](repo:mise.toml) and the [source code](%s).", source.GitHub),
+		section("run", "Run the portal yourself", s.md("You need the tools pinned in [mise.toml](repo:mise.toml) and the [source code](%s).", source.GitHub),
 			h.Pre(h.Attr("tabindex", "0"), h.Code(h.T(s.Repo.Command(source.Readme, "mise install")+"\n"+s.Repo.Command(source.Readme, s.Repo.Find(source.Readme, `(make portal && bin/provenue -addr \S+)`)))))))
 	return h.Div(items...)
 }

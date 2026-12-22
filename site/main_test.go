@@ -139,9 +139,10 @@ func TestWithoutDemoAndReport(t *testing.T) {
 
 func TestWithDemoAndReport(t *testing.T) {
 	_, read := built(t, overlay(t, map[string]string{
-		"demo/dist/index.html": "<!doctype html><title>Demo</title>",
-		"demo/dist/sub/a.wasm": "x",
-		"docs/REPORT.md":       "# What we learned\n\nSee [the design](../bench/update2027/DESIGN.md) and [the method](#method).\n\n## Method\n\nText.\n",
+		"demo/dist/index.html":                           "<!doctype html><title>Demo</title>",
+		"demo/dist/sub/a.wasm":                           "x",
+		"demo/screenshots/property-tax-desktop-dark.png": "x",
+		"docs/REPORT.md":                                 "# What we learned\n\nSee [the design](../bench/update2027/DESIGN.md) and [the method](#method).\n\n## Method\n\nText.\n",
 	}))
 	if !strings.Contains(read("try/index.html"), `href="/provenue/demo/"`) {
 		t.Error("the demo page does not link to the demo")
