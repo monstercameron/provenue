@@ -15,7 +15,7 @@ This is an engine demo and not tax advice. Do not use it for a real return. No t
 
 ![The result for the first example](screenshots/result-desktop-light.png)
 
-More pictures: [a refusal on a phone](screenshots/refusal-phone-dark.png), [the questions on a phone](screenshots/questions-phone-light.png).
+The pictures still show version 2, with three amounts and fewer questions. More pictures: [a refusal on a phone](screenshots/refusal-phone-dark.png), [the questions on a phone](screenshots/questions-phone-light.png).
 
 Five invented people can be filled in with one click. Two are in scope, one of them with health insurance and a SEP. The other three are refused: a married person, a solo 401(k), and a high income.
 

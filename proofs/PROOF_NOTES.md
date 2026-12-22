@@ -86,7 +86,7 @@ inputs. Each record in `research/` states when a tax applies; a tax professional
 
 # The theorems
 
-499 headline theorems with notes, 243 supporting lemmas, 391 shipped rules.
+505 headline theorems with notes, 248 supporting lemmas, 394 shipped rules.
 
 ## The rule language and its two meanings
 
@@ -2263,7 +2263,8 @@ The other rules answer to the cent. A filed return is different in two ways. Fil
 IRC 6102(a)(2)), so an amount that a later line uses is already rounded. And a person who does not itemize and has less than $100,000 of taxable income must take the tax from the official Tax Table (IRC 3(a)),
 which taxes the middle of a row, not the exact income.
 
-Every rule here is one such line. Amounts stay in cents, as everywhere in the kernel; the results are multiples of 100. The instructions quoted are the IRS draft of November 2026, the forms and the Tax Table are final.
+Every rule here is one such line. Amounts stay in cents, as everywhere in the kernel; the results are multiples of 100. The forms and the Tax Table quoted are final, with two exceptions: Form 8995 and the instructions for Form 1040 are
+IRS drafts of November 2026, and so is Pub. 560.
 
 ### A line in whole dollars is the nearest whole dollar, and 50 cents go up
 
@@ -2278,9 +2279,9 @@ theorem lineWhole_correct (a : Int) : WholeOf (lineWhole.run [a]) a 1 ∧ lineWh
 ### Schedule SE in whole dollars: each line is the nearest dollar to what the law says of the line before
 
 - **Law:** IRC 1402(a)(12), (b)(1), (b)(2); 1401(a), (b)(1); 164(f)(1); Schedule SE (2026), lines 4a to 13.
-- **Says:** net earnings are the nearest dollar to 92.35% of the profit, and zero exactly when 92.35% is less than $400 before rounding; the Social Security part is 12.4% of the smaller of net earnings and $184,500 less wages; the Medicare part is 2.9% of net earnings; the deduction is half of the tax. Each to the nearest dollar, halves up.
+- **Says:** for the profit on line 3, which adds all businesses and farms, net earnings are the nearest dollar to 92.35% of it, and zero exactly when 92.35% is less than $400 before rounding; the Social Security part is 12.4% of the smaller of net earnings and $184,500 less wages; the Medicare part is 2.9% of net earnings; the deduction is half of the tax. Each to the nearest dollar, halves up.
 - **Why:** this is how a return is filed. It fixes all four results for every input.
-- **Limits:** the farm and nonfarm optional methods and church employee income are not here. At a profit of $433 the printed form, rounded line by line, would call $400 of net earnings taxable; the statute does not.
+- **Limits:** the wage base of $184,500 is that of 2026. The farm and nonfarm optional methods and church employee income are not here. The conditions of the rules say so. At a profit of $433 the printed form, rounded line by line, would call $400 of net earnings taxable; the statute does not.
 
 ```lean
 theorem lineSe_correct (p n w t : Int) :
@@ -2304,6 +2305,7 @@ theorem lineAddMed_correct (n : Int) : WholeOf (lineAddMed.run [n]) (max 0 (n - 
 - **Law:** IRC 199A(a), (b)(3)(A), (i); Form 8995 (2026): "at or below $201,750 ($201,775 if married filing separately; $403,500 if married filing jointly)".
 - **Says:** lines 5 and 14 are the nearest dollar to a fifth; line 16 is $400 exactly when business income is at least $1,000 and zero otherwise; the form may be used exactly when taxable income does not exceed the limit of the filing status.
 - **Why:** one dollar over the limit starts another computation, with wages and property. The answer must change there and nowhere else.
+- **Limits:** the theorem fixes the test of the amounts. Two other facts decide as well and are conditions of the rules: a patron of an agricultural or horticultural cooperative may not use Form 8995 at any income, and the $400 need a business in which the person materially participates.
 
 ```lean
 theorem line8995_correct (a s : Int) :
@@ -2311,14 +2313,53 @@ theorem line8995_correct (a s : Int) :
     (lineQbiSimple.run [a, s] = 1 ↔ a ≤ if s = 1 then 40350000 else if s = 3 then 20177500 else 20175000) ∧ (lineQbiSimple.run [a, s] = 1 ∨ lineQbiSimple.run [a, s] = 0)
 ```
 
-### An earned income credit is ruled out exactly from $19,540 of income on
+### For 2026 and without children, an earned income credit is ruled out exactly when adjusted gross income or earned income reaches $19,540
 
-- **Law:** IRC 32(a)(2), (b); Rev. Proc. 2025-32, sec. 4.06: completed phaseout amount without children, not a joint return, $19,540.
-- **Says:** the answer is 1 below $19,540 and 0 from there on.
-- **Why:** a calculator that does not compute this credit must notice when it could be due. Below the limit it refuses.
+- **Law:** IRC 32(a)(2)(B): the credit falls with "the adjusted gross income (or, if greater, the earned income)"; Rev. Proc. 2025-32, sec. 4.06: completed phaseout amount without children, not a joint return, $19,540.
+- **Says:** the answer is 1 when both amounts are below $19,540 and 0 as soon as one of them is not.
+- **Why:** a calculator that does not compute this credit must notice when it could be due. Below the limit it refuses. Health insurance and a SEP lower adjusted gross income but not earned income, so looking at adjusted gross income alone would refuse people who cannot get the credit.
+- **Limits:** the amount of 2026, for a person without a qualifying child who does not file a joint return. The conditions of the rule say so.
 
 ```lean
-theorem lineEic_correct (a : Int) : lineEic.run [a] = if a < 1954000 then 1 else 0
+theorem lineEic_correct (a e : Int) : lineEic.run [a, e] = if a < 1954000 ∧ e < 1954000 then 1 else 0
+```
+
+### The SEP limit is 25% of what is left after the contribution, at most $72,000, to the nearest dollar
+
+- **Law:** IRC 404(h)(1)(C): "shall not exceed 25 percent of the compensation"; 404(a)(8)(D) and 401(c)(2)(A)(v): the compensation of an owner is earned income after this very deduction; 415(c)(1)(A) and Notice 2025-67: $72,000; Pub. 560 (2026), ch. 5: the worksheet, whose example rounds to whole dollars.
+- **Says:** for n cents of net profit less half of self-employment tax the limit is n/5 to the nearest dollar, or $72,000 if that is less. Every contribution in whole dollars that keeps to the words of the statute, that is c ≤ 25% of (n - c) and c ≤ $72,000, is within the limit. In the other direction, a contribution within the limit is at most 62.5 cents above 25% of (n - c), which is the rounding.
+- **Why:** the statute defines the limit through itself. The theorem shows that the 20% of the IRS worksheet is that limit and not another one.
+- **Limits:** one plan, for the owner only, at the full rate of 25%. The $360,000 of compensation that may be counted is in the rule and never decides, because 25% of it is $90,000.
+
+```lean
+theorem lineSep_correct (n : Int) :
+    (∃ m, WholeOf m n 5 ∧ lineSepLimit.run [n] = min m 7200000) ∧
+    (∀ k, 100 * (100 * k) ≤ 25 * (n - 100 * k) → 100 * k ≤ 7200000 → 100 * k ≤ lineSepLimit.run [n]) ∧
+    (∀ c, c ≤ lineSepLimit.run [n] → 1000 * c ≤ 250 * (n - c) + 62500 ∧ c ≤ 7200000)
+```
+
+### The health insurance deduction is the largest amount that neither the premiums nor the earned income is below
+
+- **Law:** IRC 162(l)(1), (l)(2)(A): no deduction "to the extent that the amount of such deduction exceeds the taxpayer's earned income"; 401(c)(2)(A)(v), (vi); Form 7206 (2026), lines 8 to 14.
+- **Says:** if the SEP deduction is at most the net profit less half of self-employment tax, the deduction is at most the premiums and at most what is left after the SEP, and no larger amount has both properties. If the SEP deduction were more than that, nothing would be deducted.
+- **Why:** a deduction above earned income is the usual mistake in a year with a small profit.
+- **Limits:** premiums for long-term care and policies with a premium tax credit follow other limits. The conditions of the rule name them.
+
+```lean
+theorem lineHealth_correct (p e s : Int) (hp : 0 ≤ p) :
+    (s ≤ e → lineHealth.run [p, e, s] ≤ p ∧ lineHealth.run [p, e, s] ≤ e - s ∧ ∀ c, c ≤ p → c ≤ e - s → c ≤ lineHealth.run [p, e, s]) ∧ (e < s → lineHealth.run [p, e, s] = 0)
+```
+
+### Qualified business income falls by each of the three deductions of the owner, dollar for dollar
+
+- **Law:** 26 CFR 1.199A-3(b)(1)(vi): the deductible part of self-employment tax, "the self-employed health insurance deduction under section 162(l), and the deduction for contributions to qualified retirement plans under section 404" belong to the business.
+- **Says:** business income plus the three deductions is the net profit, as long as the profit covers them; otherwise business income is zero.
+- **Why:** leaving one of them out makes the business income deduction too large by a fifth of it.
+- **Limits:** one business, so nothing has to be divided.
+
+```lean
+theorem lineQbiIncome_correct (p h s x : Int) :
+    (h + s + x ≤ p → lineQbiIncome.run [p, h, s, x] + h + s + x = p) ∧ (p < h + s + x → lineQbiIncome.run [p, h, s, x] = 0)
 ```
 
 ### Income tax on Form 1040, line 16: below $100,000 the tax on the middle of the table row, from there on the exact tax, to the nearest dollar
@@ -2326,7 +2367,7 @@ theorem lineEic_correct (a : Int) : lineEic.run [a] = if a < 1954000 then 1 else
 - **Law:** IRC 3(a)(1) ("In lieu of the tax imposed by section 1 ... a tax determined under tables"); Tax Table and Tax Computation Worksheet (Pub. 1040, 2026).
 - **Says:** a taxable income below $100,000 lies in its row, and the tax is the rate schedule applied to the middle of that row, to the nearest dollar with halves up; from $100,000 on it is the schedule applied to the income itself. The example printed in the table comes out: $2,543 for a couple with $25,300, and $2,791 for a single person.
 - **Why:** a filer without itemized deductions must use the table, so an exact computation gives a wrong line 16, by up to $6 at 24%.
-- **Limits:** that the official table is computed this way is confirmed by comparing all of its cells (bench/return), not by the statute, which leaves the form of the table to the Secretary.
+- **Limits:** that the official table is computed this way is confirmed by comparing the first and the last whole dollar of every row and status (bench/return), not by the statute, which leaves the form of the table to the Secretary.
 
 ```lean
 theorem lineTax_correct (t s : Int) (h : 0 ≤ t) :
@@ -6568,7 +6609,7 @@ The second specification below is written from the forms, line by line, in plain
 ### A plan that answers has kept every promise about its values
 
 - **Law:** none.
-- **Says:** if a plan accepts an input, then every step with a range that applies has a value inside that range, in the answer itself.
+- **Says:** if a plan accepts an input, then every step that has a range and no condition has a value inside that range, in the answer itself. A step with a condition, which some answers skip, is not covered; the freelancer's plan has none.
 - **Why:** a refusal is written as a range that a value must keep. This turns "the plan answered" into facts about the answer.
 
 ```lean
@@ -6588,35 +6629,74 @@ theorem freelancer_refuses (ρ : Env) (rows : List Env) (out : Env) (h : freelan
     ∀ q ∈ freelancerScope, freelancerPlan.get out q.id = 0
 ```
 
+### A SEP contribution above the limit is refused
+
+- **Law:** IRC 404(h)(1)(C) and 4972(a): what goes above the limit is not deductible this year and bears a tax of 10%; Pub. 560 (2026), ch. 5.
+- **Says:** whenever the engine answers, the SEP line in whole dollars is at most the limit line, which is 20% of net profit less half of self-employment tax and at most $72,000 (`lineSep_correct`).
+- **Why:** cutting the contribution down to the limit without a word would hide the tax on the excess and the amount that is carried to the next year.
+
+```lean
+theorem freelancer_sep_allowed (ρ : Env) (rows : List Env) (out : Env) (h : freelancerPlan.run ρ rows = some out) :
+    freelancerPlan.get out "sepLine" ≤ freelancerPlan.get out "sepLimit"
+```
+
 ### If the engine answers, every line is what the 2026 forms say
 
-- **Law:** Schedule C, Schedule SE, Form 8995, Form 8959 and Form 1040 (2026), with IRC 1(j)(2), 3(a), 63(c), 164(f), 199A, 1401 and 1402.
-- **Says:** take any accepted input whose amounts are r, c and p cents. Round them to whole dollars and work through `returnByForms`, which is written from the forms in plain arithmetic and uses none of the kernel's rules or rounding functions. Each of the 19 lines of the engine's answer is that number of dollars: profit, the lines of Schedule SE, both limits of the business income deduction, taxable income, tax, total, overpayment and balance due.
-- **Why:** this fixes the answer. A theorem about bounds or single lines would leave room for a line taken from the wrong place; here nothing is left open.
-- **Limits:** "what the forms say" is our transcription in `returnByForms`. It was compared with the calculator of an author who saw only the forms, and with every cell of the official Tax Table. The answer supposes that all scope questions were answered truthfully.
+- **Law:** Schedule C, Schedule SE, Schedule 1, Form 7206, Form 8995, Form 8959 and Form 1040 (2026) and the deduction worksheet of Pub. 560 (2026), with IRC 1(j)(2), 3(a), 63(c), 162(l), 164(f), 199A, 401(c), 404(h), 1401 and 1402.
+- **Says:** take the five amounts of any accepted input: receipts, expenses, estimated tax, health insurance premiums and SEP contribution. Round them to whole dollars and work through `returnByForms`, which is written from the forms in plain arithmetic and uses none of the kernel's rules or rounding functions. Each of the 30 lines of the engine's answer is that number of dollars: receipts, expenses, profit, the lines of Schedule SE, the SEP limit, the SEP and health insurance deductions, adjusted gross income, business income, the standard deduction, both limits of the business income deduction, taxable income, income tax, the other taxes, total, overpayment and balance due.
+- **Why:** this fixes the answer. A theorem about bounds or single lines would leave room for a line taken from the wrong place; here every line is fixed.
+- **Limits:** "what the forms say" is our transcription in `returnByForms`. Without the two deductions it was compared with the calculator of an author who saw only the forms, and the tax with the official Tax Table at the first and the last whole dollar of every row. For the two deductions there is no such second author yet; two tax models were compared instead (bench/return). The answer supposes that all scope questions were answered truthfully.
 
 ```lean
 theorem freelancer_correct (ρ : Env) (rows : List Env) (out : Env) (h : freelancerPlan.run ρ rows = some out) :
     let get := freelancerPlan.get out
     let f := returnByForms (nearestDollar (get "grossReceipts") 100) (nearestDollar (get "expenses") 100) (nearestDollar (get "estimatedPayments") 100)
-    get "netProfit" = 100 * f.c31 ∧ get "netEarnings" = 100 * f.se6 ∧ get "socialSecurityPart" = 100 * f.se10 ∧ get "medicarePart" = 100 * f.se11 ∧ get "selfEmployment" = 100 * f.se12 ∧
-    get "halfSelfEmployment" = 100 * f.se13 ∧ get "adjustedIncome" = 100 * f.agi ∧ get "fifthOfBusiness" = 100 * f.q5 ∧ get "taxableBefore" = 100 * f.q11 ∧ get "fifthOfTaxable" = 100 * f.q14 ∧
+      (nearestDollar (get "healthPremiums") 100) (nearestDollar (get "sepContribution") 100)
+    get "receiptsLine" = 100 * f.c1 ∧ get "expensesLine" = 100 * f.c28 ∧ get "standardAmount" = 100 * f.standard ∧ get "otherTaxesLine" = 100 * f.others ∧ get "netProfit" = 100 * f.c31 ∧ get "netEarnings" = 100 * f.se6 ∧ get "socialSecurityPart" = 100 * f.se10 ∧ get "medicarePart" = 100 * f.se11 ∧ get "selfEmployment" = 100 * f.se12 ∧
+    get "halfSelfEmployment" = 100 * f.se13 ∧ get "earnedIncome" = 100 * f.p3 ∧ get "sepLimit" = 100 * f.p21 ∧ get "sepLine" = 100 * f.s16 ∧ get "premiumsLine" = 100 * f.h3 ∧ get "healthLine" = 100 * f.s17 ∧
+    get "adjustments" = 100 * f.s26 ∧ get "adjustedIncome" = 100 * f.agi ∧ get "businessIncome" = 100 * f.q4 ∧ get "fifthOfBusiness" = 100 * f.q5 ∧ get "taxableBefore" = 100 * f.q11 ∧ get "fifthOfTaxable" = 100 * f.q14 ∧
     get "smallestDeduction" = 100 * f.q16 ∧ get "businessDeduction" = 100 * f.q17 ∧ get "taxableAmount" = 100 * f.taxable ∧ get "taxLine" = 100 * f.tax ∧ get "additionalMedicare" = 100 * f.medicare ∧
     get "totalTax" = 100 * f.total ∧ get "paymentsLine" = 100 * f.paid ∧ get "overpaid" = 100 * f.over ∧ get "balanceDue" = 100 * f.owe
 ```
 
+### The three amounts that a caller reads by name are the lines of the same name
+
+- **Law:** Form 1040 (2026), lines 24a, 34 and 37.
+- **Says:** the plan hands out exactly three values under a name of their own, and TotalTax is the step totalTax, Overpaid the step overpaid and BalanceDue the step balanceDue.
+- **Why:** `freelancer_correct` speaks about steps. A review swapped the names of two of these values: every line stayed right, the proof passed, and the summary showed a debt as an overpayment.
+- **Limits:** that the Go code and the page show these values in the right place is tested, not proved.
+
+```lean
+theorem freelancer_named : (freelancerPlan.steps.filter fun s => s.field ≠ "").map (fun s => (s.field, s.id)) = [("TotalTax", "totalTax"), ("Overpaid", "overpaid"), ("BalanceDue", "balanceDue")]
+```
+
+### The two deductions do not touch self-employment tax, and business income falls by both
+
+- **Law:** IRC 162(l)(4): the health insurance deduction "shall not be taken into account in determining an individual's net earnings from self-employment"; Pub. 560 (2026), ch. 2: contributions for the owner are not a business expense; 26 CFR 1.199A-3(b)(1)(vi) for business income.
+- **Says:** on the forms, a return with premiums m and a contribution k has the same self-employment tax, the same half of it and the same Additional Medicare Tax as the return without them. As long as earned income covers both, business income is lower by exactly the two deductions. Without both, adjusted gross income is the net profit less half of self-employment tax, as in version 2 of this return.
+- **Why:** treating the premiums as a business expense is the usual mistake. It lowers self-employment tax by about 14% of the premiums, which the law does not allow.
+
+```lean
+theorem forms_deductions (r c p m k : Int) :
+    (returnByForms r c p m k).se12 = (returnByForms r c p 0 0).se12 ∧ (returnByForms r c p m k).se13 = (returnByForms r c p 0 0).se13 ∧
+    (returnByForms r c p m k).medicare = (returnByForms r c p 0 0).medicare ∧
+    ((returnByForms r c p m k).q4 = max 0 ((returnByForms r c p 0 0).p3 - (returnByForms r c p m k).s16 - (returnByForms r c p m k).s17)) ∧
+    (0 ≤ (returnByForms r c p 0 0).p3 → (returnByForms r c p 0 0).agi = (returnByForms r c p 0 0).c31 - (returnByForms r c p 0 0).se13)
+```
+
 ### The amounts can also lead out of scope: a loss, a low income and a high income are refused
 
-- **Law:** IRC 32(b) and Rev. Proc. 2025-32, sec. 4.06 ($19,540); IRC 199A(e)(2) and sec. 4.26 ($201,750).
-- **Says:** whenever the engine answers, there is a profit of at least a dollar, adjusted gross income is at least $19,540, so that no earned income credit without children is possible, and taxable income before the business income deduction is at most $201,750, so that Form 8995 is the right form.
+- **Law:** IRC 32(a)(2)(B), (b) and Rev. Proc. 2025-32, sec. 4.06 ($19,540); IRC 199A(e)(2) and sec. 4.26 ($201,750).
+- **Says:** whenever the engine answers, there is a profit of at least a dollar; adjusted gross income or, if greater, earned income (net profit less half of self-employment tax) is at least $19,540, so that no earned income credit without children is possible; and taxable income before the business income deduction is at most $201,750, so that Form 8995 is the right form.
 - **Why:** the user does not know these limits and is not asked.
 
 ```lean
 theorem freelancer_amounts_in_scope (ρ : Env) (rows : List Env) (out : Env) (h : freelancerPlan.run ρ rows = some out) :
-    100 ≤ freelancerPlan.get out "netProfit" ∧ 1954000 ≤ freelancerPlan.get out "adjustedIncome" ∧ freelancerPlan.get out "taxableBefore" ≤ 20175000
+    100 ≤ freelancerPlan.get out "netProfit" ∧ 1954000 ≤ max (freelancerPlan.get out "adjustedIncome") (freelancerPlan.get out "netProfit" - freelancerPlan.get out "halfSelfEmployment") ∧
+    freelancerPlan.get out "taxableBefore" ≤ 20175000
 ```
 
-Supporting lemmas: `freelancer_mem`, `freelancer_value`, `guards_get`, `forms_lines`, `fl_whole`, `fl_net`, `fl_ss`, `fl_med`, `fl_half`, `fl_twenty`, `fl_least`, `fl_medicare`, `single_nonneg`, `single_is_schedule`, `whole_is_nearest`, `fl_tax`, `forms_follow`.
+Supporting lemmas: `freelancer_mem`, `freelancer_value`, `guards_get`, `forms_lines`, `fl_whole`, `fl_net`, `fl_ss`, `fl_med`, `fl_half`, `fl_sep`, `fl_fits`, `fl_health`, `fl_business`, `fl_twenty`, `fl_least`, `fl_medicare`, `single_nonneg`, `single_is_schedule`, `whole_is_nearest`, `fl_tax`, `forms_follow`, `freelancer_range`.
 
 
 ## Fast name checks
@@ -6727,6 +6807,9 @@ Rules built from a family are covered by the family's theorems, which hold for e
 | `ScheduleSeMedicare` | its own theorems |
 | `ScheduleSeDeduction` | its own theorems |
 | `Form8959SelfEmployment` | its own theorems |
+| `SepDeductionLimit` | its own theorems |
+| `Form7206Deduction` | its own theorems |
+| `Form8995BusinessIncome` | its own theorems |
 | `Form8995TwentyPercent` | its own theorems |
 | `Form8995Minimum` | its own theorems |
 | `Form8995Allowed` | its own theorems |
