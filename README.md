@@ -11,7 +11,7 @@ An API and a small tax portal sit on top.
 The question behind it: if AI agents can now write proofs, should ordinary business software be backed by them?
 
 **[Project site](https://monstercameron.github.io/provenue/)** · **[Demo in the browser](https://monstercameron.github.io/provenue/demo/)**: run an invented company whose software asks the proved rules before it hires, buys or pays ([how it works](demo/README.md))
-**[A freelancer's federal return for 2026](https://monstercameron.github.io/provenue/freelancer/)**: three amounts and 38 questions in, the calculation row by row with its reasons out, or a refusal for the exclusions it asks about ([how it was checked](bench/return/README.md))
+**[A freelancer's federal return for 2026](https://monstercameron.github.io/provenue/freelancer/)**: five amounts and 56 questions in, the calculation row by row with its reasons out, or a refusal for the exclusions it asks about ([how it was checked](bench/return/README.md))
 
 > **Not tax advice, and not for filing.** A proof shows that code matches a written specification. It cannot show that the specification reads the
 > law the way a court or tax agency would. No tax professional has reviewed this work.
@@ -45,7 +45,7 @@ The question behind it: if AI agents can now write proofs, should ordinary busin
 - No run on either side delivered a wrong function whose own checks passed. We compared finished work and did not count mistakes that a check caught on the way. Nine pairs are too few to name a winner.
 - Then 166 typical update mistakes were planted in finished programs. When the author repeats the mistake in the theorem or the expected value and quotes a real passage for it, the strong tests noticed all 156 comparable cases and the proofs all but one, last year's Social Security wage base ([planted mistakes](bench/update2027/planted/README.md)). The tests had an official worked example for it; the proofs did not.
 
-**Scope.** 391 tax rules, 1,844 legal constants and 679 conditions under which a rule applies, each constant and condition with a quote that a script finds in the archived law. 145 rules have no condition yet, and many conditions are worded so that an owner cannot answer them; they are being rewritten ([review 007](research/reviews/007-repairs-and-claims.md)). 219 of 260 researched topics (taxes, fees, penalties, due dates) have at least one rule ([list](research/COVERAGE.md)); many rules share a few simple
+**Scope.** 394 tax rules, 1,848 legal constants and 701 conditions under which a rule applies, each constant and condition with a quote that a script finds in the archived law. 139 rules have no condition yet, and many conditions are worded so that an owner cannot answer them; they are being rewritten ([review 007](research/reviews/007-repairs-and-claims.md)). 219 of 260 researched topics (taxes, fees, penalties, due dates) have at least one rule ([list](research/COVERAGE.md)); many rules share a few simple
 shapes. Of 26,770 outside results, 13,843 are equal to the cent, 12,745 lie within the rounding of their source, 13 are derived from a printed tax base, one differs, and 168 rows stand for 84 amounts on which the two outside programs contradict each other ([report](bench/compare/REPORT.md)). They reach 59 of the rules. For 312 rules there is neither an outside result nor a second reading of the law by somebody else ([evidence for each rule](research/EVIDENCE.md)). This is not the first tax law in Lean ([prior work](research/prior-work.md)).
 
 ## Try it

@@ -3081,9 +3081,9 @@
    {
     "name": "freelancer_correct",
     "title": "If the engine answers, every line is what the 2026 forms say",
-    "says": "take any accepted input whose amounts are r, c and p cents. Round them to whole dollars and work through `returnByForms`, which is written from the forms in plain arithmetic and uses none of the kernel's rules or rounding functions. Each of the 19 lines of the engine's answer is that number of dollars: profit, the lines of Schedule SE, both limits of the business income deduction, taxable income, tax, total, overpayment and balance due.",
-    "why": "this fixes the answer. A theorem about bounds or single lines would leave room for a line taken from the wrong place; here nothing is left open.",
-    "limits": "\"what the forms say\" is our transcription in `returnByForms`. It was compared with the calculator of an author who saw only the forms, and with every cell of the official Tax Table. The answer supposes that all scope questions were answered truthfully.",
+    "says": "take the five amounts of any accepted input: receipts, expenses, estimated tax, health insurance premiums and SEP contribution. Round them to whole dollars and work through `returnByForms`, which is written from the forms in plain arithmetic and uses none of the kernel's rules or rounding functions. Each of the 30 lines of the engine's answer is that number of dollars: receipts, expenses, profit, the lines of Schedule SE, the SEP limit, the SEP and health insurance deductions, adjusted gross income, business income, the standard deduction, both limits of the business income deduction, taxable income, income tax, the other taxes, total, overpayment and balance due.",
+    "why": "this fixes the answer. A theorem about bounds or single lines would leave room for a line taken from the wrong place; here every line is fixed.",
+    "limits": "\"what the forms say\" is our transcription in `returnByForms`. Without the two deductions it was compared with the calculator of an author who saw only the forms, and the tax with the official Tax Table at the first and the last whole dollar of every row. For the two deductions there is no such second author yet; two tax models were compared instead (bench/return). The answer supposes that all scope questions were answered truthfully.",
     "file": "proofs/TaxKernel/Business/Freelancer.lean"
    }
   ],
@@ -9458,9 +9458,9 @@
    {
     "name": "lineSe_correct",
     "title": "Schedule SE in whole dollars: each line is the nearest dollar to what the law says of the line before",
-    "says": "net earnings are the nearest dollar to 92.35% of the profit, and zero exactly when 92.35% is less than $400 before rounding; the Social Security part is 12.4% of the smaller of net earnings and $184,500 less wages; the Medicare part is 2.9% of net earnings; the deduction is half of the tax. Each to the nearest dollar, halves up.",
+    "says": "for the profit on line 3, which adds all businesses and farms, net earnings are the nearest dollar to 92.35% of it, and zero exactly when 92.35% is less than $400 before rounding; the Social Security part is 12.4% of the smaller of net earnings and $184,500 less wages; the Medicare part is 2.9% of net earnings; the deduction is half of the tax. Each to the nearest dollar, halves up.",
     "why": "this is how a return is filed. It fixes all four results for every input.",
-    "limits": "the farm and nonfarm optional methods and church employee income are not here. At a profit of $433 the printed form, rounded line by line, would call $400 of net earnings taxable; the statute does not.",
+    "limits": "the wage base of $184,500 is that of 2026. The farm and nonfarm optional methods and church employee income are not here. The conditions of the rules say so. At a profit of $433 the printed form, rounded line by line, would call $400 of net earnings taxable; the statute does not.",
     "file": "proofs/TaxKernel/Federal/Return.lean"
    }
   ],
@@ -9500,9 +9500,9 @@
    {
     "name": "lineSe_correct",
     "title": "Schedule SE in whole dollars: each line is the nearest dollar to what the law says of the line before",
-    "says": "net earnings are the nearest dollar to 92.35% of the profit, and zero exactly when 92.35% is less than $400 before rounding; the Social Security part is 12.4% of the smaller of net earnings and $184,500 less wages; the Medicare part is 2.9% of net earnings; the deduction is half of the tax. Each to the nearest dollar, halves up.",
+    "says": "for the profit on line 3, which adds all businesses and farms, net earnings are the nearest dollar to 92.35% of it, and zero exactly when 92.35% is less than $400 before rounding; the Social Security part is 12.4% of the smaller of net earnings and $184,500 less wages; the Medicare part is 2.9% of net earnings; the deduction is half of the tax. Each to the nearest dollar, halves up.",
     "why": "this is how a return is filed. It fixes all four results for every input.",
-    "limits": "the farm and nonfarm optional methods and church employee income are not here. At a profit of $433 the printed form, rounded line by line, would call $400 of net earnings taxable; the statute does not.",
+    "limits": "the wage base of $184,500 is that of 2026. The farm and nonfarm optional methods and church employee income are not here. The conditions of the rules say so. At a profit of $433 the printed form, rounded line by line, would call $400 of net earnings taxable; the statute does not.",
     "file": "proofs/TaxKernel/Federal/Return.lean"
    }
   ],
@@ -9535,9 +9535,9 @@
    {
     "name": "lineSe_correct",
     "title": "Schedule SE in whole dollars: each line is the nearest dollar to what the law says of the line before",
-    "says": "net earnings are the nearest dollar to 92.35% of the profit, and zero exactly when 92.35% is less than $400 before rounding; the Social Security part is 12.4% of the smaller of net earnings and $184,500 less wages; the Medicare part is 2.9% of net earnings; the deduction is half of the tax. Each to the nearest dollar, halves up.",
+    "says": "for the profit on line 3, which adds all businesses and farms, net earnings are the nearest dollar to 92.35% of it, and zero exactly when 92.35% is less than $400 before rounding; the Social Security part is 12.4% of the smaller of net earnings and $184,500 less wages; the Medicare part is 2.9% of net earnings; the deduction is half of the tax. Each to the nearest dollar, halves up.",
     "why": "this is how a return is filed. It fixes all four results for every input.",
-    "limits": "the farm and nonfarm optional methods and church employee income are not here. At a profit of $433 the printed form, rounded line by line, would call $400 of net earnings taxable; the statute does not.",
+    "limits": "the wage base of $184,500 is that of 2026. The farm and nonfarm optional methods and church employee income are not here. The conditions of the rules say so. At a profit of $433 the printed form, rounded line by line, would call $400 of net earnings taxable; the statute does not.",
     "file": "proofs/TaxKernel/Federal/Return.lean"
    }
   ],
@@ -9563,9 +9563,9 @@
    {
     "name": "lineSe_correct",
     "title": "Schedule SE in whole dollars: each line is the nearest dollar to what the law says of the line before",
-    "says": "net earnings are the nearest dollar to 92.35% of the profit, and zero exactly when 92.35% is less than $400 before rounding; the Social Security part is 12.4% of the smaller of net earnings and $184,500 less wages; the Medicare part is 2.9% of net earnings; the deduction is half of the tax. Each to the nearest dollar, halves up.",
+    "says": "for the profit on line 3, which adds all businesses and farms, net earnings are the nearest dollar to 92.35% of it, and zero exactly when 92.35% is less than $400 before rounding; the Social Security part is 12.4% of the smaller of net earnings and $184,500 less wages; the Medicare part is 2.9% of net earnings; the deduction is half of the tax. Each to the nearest dollar, halves up.",
     "why": "this is how a return is filed. It fixes all four results for every input.",
-    "limits": "the farm and nonfarm optional methods and church employee income are not here. At a profit of $433 the printed form, rounded line by line, would call $400 of net earnings taxable; the statute does not.",
+    "limits": "the wage base of $184,500 is that of 2026. The farm and nonfarm optional methods and church employee income are not here. The conditions of the rules say so. At a profit of $433 the printed form, rounded line by line, would call $400 of net earnings taxable; the statute does not.",
     "file": "proofs/TaxKernel/Federal/Return.lean"
    }
   ],
@@ -9614,6 +9614,81 @@
    }
   ]
  },
+ "SepDeductionLimit": {
+  "theorems": [
+   {
+    "name": "lineSep_correct",
+    "title": "The SEP limit is 25% of what is left after the contribution, at most $72,000, to the nearest dollar",
+    "says": "for n cents of net profit less half of self-employment tax the limit is n/5 to the nearest dollar, or $72,000 if that is less. Every contribution in whole dollars that keeps to the words of the statute, that is c ≤ 25% of (n - c) and c ≤ $72,000, is within the limit. In the other direction, a contribution within the limit is at most 62.5 cents above 25% of (n - c), which is the rounding.",
+    "why": "the statute defines the limit through itself. The theorem shows that the 20% of the IRS worksheet is that limit and not another one.",
+    "limits": "one plan, for the owner only, at the full rate of 25%. The $360,000 of compensation that may be counted is in the rule and never decides, because 25% of it is $90,000.",
+    "file": "proofs/TaxKernel/Federal/Return.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "sepOwnerRate",
+    "shown": "20%",
+    "cite": "Pub. 560 (2026), ch. 5; IRC 404(a)(8)(D), 401(c)(2)(A)(v)",
+    "source": "federal/pubs/p560-2026-draft.raw.txt",
+    "quote": "can’t be more than 20% of your net earnings (figured without deducting contributions for yourself) from the business that has the plan."
+   },
+   {
+    "name": "wholeDollar",
+    "shown": "$1",
+    "cite": "IRC 6102(a)(2)",
+    "source": "federal/usc/sections/s6102.txt",
+    "quote": "in which case the amount (determined without regard to the fractional part of a dollar) shall be increased by $1."
+   },
+   {
+    "name": "sepPayLimit",
+    "shown": "$360,000",
+    "cite": "Notice 2025-67; IRC 404(l), 408(k)(3)(C)",
+    "source": "federal/pubs/n-25-67.txt",
+    "quote": "sections 401(a)(17), 404(l), 408(k)(3)(C), and 408(k)(6)(D)(ii) is increased from $350,000 to $360,000."
+   },
+   {
+    "name": "sepRate",
+    "shown": "25 percent",
+    "cite": "IRC 404(h)(1)(C)",
+    "source": "federal/usc/sections/s404.txt",
+    "quote": "The amount deductible in a taxable year for a simplified employee pension shall not exceed 25 percent of the compensation paid to the employees"
+   },
+   {
+    "name": "sepDollarLimit",
+    "shown": "$72,000",
+    "cite": "Notice 2025-67; IRC 415(c)(1)(A)",
+    "source": "federal/pubs/n-25-67.txt",
+    "quote": "The limitation for defined contribution plans under section 415(c)(1)(A) is increased in 2026 from $70,000 to $72,000."
+   }
+  ]
+ },
+ "Form7206Deduction": {
+  "theorems": [
+   {
+    "name": "lineHealth_correct",
+    "title": "The health insurance deduction is the largest amount that neither the premiums nor the earned income is below",
+    "says": "if the SEP deduction is at most the net profit less half of self-employment tax, the deduction is at most the premiums and at most what is left after the SEP, and no larger amount has both properties. If the SEP deduction were more than that, nothing would be deducted.",
+    "why": "a deduction above earned income is the usual mistake in a year with a small profit.",
+    "limits": "premiums for long-term care and policies with a premium tax credit follow other limits. The conditions of the rule name them.",
+    "file": "proofs/TaxKernel/Federal/Return.lean"
+   }
+  ],
+  "constants": []
+ },
+ "Form8995BusinessIncome": {
+  "theorems": [
+   {
+    "name": "lineQbiIncome_correct",
+    "title": "Qualified business income falls by each of the three deductions of the owner, dollar for dollar",
+    "says": "business income plus the three deductions is the net profit, as long as the profit covers them; otherwise business income is zero.",
+    "why": "leaving one of them out makes the business income deduction too large by a fifth of it.",
+    "limits": "one business, so nothing has to be divided.",
+    "file": "proofs/TaxKernel/Federal/Return.lean"
+   }
+  ],
+  "constants": []
+ },
  "Form8995TwentyPercent": {
   "theorems": [
    {
@@ -9621,7 +9696,7 @@
     "title": "The lines of Form 8995: 20% to the nearest dollar, $400 at least from $1,000 of business income, and only up to the income limit",
     "says": "lines 5 and 14 are the nearest dollar to a fifth; line 16 is $400 exactly when business income is at least $1,000 and zero otherwise; the form may be used exactly when taxable income does not exceed the limit of the filing status.",
     "why": "one dollar over the limit starts another computation, with wages and property. The answer must change there and nowhere else.",
-    "limits": "",
+    "limits": "the theorem fixes the test of the amounts. Two other facts decide as well and are conditions of the rules: a patron of an agricultural or horticultural cooperative may not use Form 8995 at any income, and the $400 need a business in which the person materially participates.",
     "file": "proofs/TaxKernel/Federal/Return.lean"
    }
   ],
@@ -9649,7 +9724,7 @@
     "title": "The lines of Form 8995: 20% to the nearest dollar, $400 at least from $1,000 of business income, and only up to the income limit",
     "says": "lines 5 and 14 are the nearest dollar to a fifth; line 16 is $400 exactly when business income is at least $1,000 and zero otherwise; the form may be used exactly when taxable income does not exceed the limit of the filing status.",
     "why": "one dollar over the limit starts another computation, with wages and property. The answer must change there and nowhere else.",
-    "limits": "",
+    "limits": "the theorem fixes the test of the amounts. Two other facts decide as well and are conditions of the rules: a patron of an agricultural or horticultural cooperative may not use Form 8995 at any income, and the $400 need a business in which the person materially participates.",
     "file": "proofs/TaxKernel/Federal/Return.lean"
    }
   ],
@@ -9677,7 +9752,7 @@
     "title": "The lines of Form 8995: 20% to the nearest dollar, $400 at least from $1,000 of business income, and only up to the income limit",
     "says": "lines 5 and 14 are the nearest dollar to a fifth; line 16 is $400 exactly when business income is at least $1,000 and zero otherwise; the form may be used exactly when taxable income does not exceed the limit of the filing status.",
     "why": "one dollar over the limit starts another computation, with wages and property. The answer must change there and nowhere else.",
-    "limits": "",
+    "limits": "the theorem fixes the test of the amounts. Two other facts decide as well and are conditions of the rules: a patron of an agricultural or horticultural cooperative may not use Form 8995 at any income, and the $400 need a business in which the person materially participates.",
     "file": "proofs/TaxKernel/Federal/Return.lean"
    }
   ],
@@ -9709,10 +9784,10 @@
   "theorems": [
    {
     "name": "lineEic_correct",
-    "title": "An earned income credit is ruled out exactly from $19,540 of income on",
-    "says": "the answer is 1 below $19,540 and 0 from there on.",
-    "why": "a calculator that does not compute this credit must notice when it could be due. Below the limit it refuses.",
-    "limits": "",
+    "title": "For 2026 and without children, an earned income credit is ruled out exactly when adjusted gross income or earned income reaches $19,540",
+    "says": "the answer is 1 when both amounts are below $19,540 and 0 as soon as one of them is not.",
+    "why": "a calculator that does not compute this credit must notice when it could be due. Below the limit it refuses. Health insurance and a SEP lower adjusted gross income but not earned income, so looking at adjusted gross income alone would refuse people who cannot get the credit.",
+    "limits": "the amount of 2026, for a person without a qualifying child who does not file a joint return. The conditions of the rule say so.",
     "file": "proofs/TaxKernel/Federal/Return.lean"
    }
   ],
@@ -9733,7 +9808,7 @@
     "title": "Income tax on Form 1040, line 16: below $100,000 the tax on the middle of the table row, from there on the exact tax, to the nearest dollar",
     "says": "a taxable income below $100,000 lies in its row, and the tax is the rate schedule applied to the middle of that row, to the nearest dollar with halves up; from $100,000 on it is the schedule applied to the income itself. The example printed in the table comes out: $2,543 for a couple with $25,300, and $2,791 for a single person.",
     "why": "a filer without itemized deductions must use the table, so an exact computation gives a wrong line 16, by up to $6 at 24%.",
-    "limits": "that the official table is computed this way is confirmed by comparing all of its cells (bench/return), not by the statute, which leaves the form of the table to the Secretary.",
+    "limits": "that the official table is computed this way is confirmed by comparing the first and the last whole dollar of every row and status (bench/return), not by the statute, which leaves the form of the table to the Secretary.",
     "file": "proofs/TaxKernel/Federal/Return.lean"
    }
   ],
@@ -9748,9 +9823,9 @@
    {
     "name": "taxTableBelow",
     "shown": "$100,000",
-    "cite": "Instructions for Form 1040 (2026), line 16; IRC 3(a)(2)",
-    "source": "federal/pubs/i1040gi-2026-draft.txt",
-    "quote": "If the amount on line 5 is less than $100,000, use the Tax Table"
+    "cite": "Tax Computation Worksheet (Pub. 1040, 2026), line 16; IRC 3(a)(2)",
+    "source": "federal/pubs/i1040tt-2026.raw.txt",
+    "quote": "At least $100,000 but not over $105,700"
    },
    {
     "name": "taxTableWideRowsFrom",
@@ -19184,9 +19259,9 @@
    {
     "name": "freelancer_correct",
     "title": "If the engine answers, every line is what the 2026 forms say",
-    "says": "take any accepted input whose amounts are r, c and p cents. Round them to whole dollars and work through `returnByForms`, which is written from the forms in plain arithmetic and uses none of the kernel's rules or rounding functions. Each of the 19 lines of the engine's answer is that number of dollars: profit, the lines of Schedule SE, both limits of the business income deduction, taxable income, tax, total, overpayment and balance due.",
-    "why": "this fixes the answer. A theorem about bounds or single lines would leave room for a line taken from the wrong place; here nothing is left open.",
-    "limits": "\"what the forms say\" is our transcription in `returnByForms`. It was compared with the calculator of an author who saw only the forms, and with every cell of the official Tax Table. The answer supposes that all scope questions were answered truthfully.",
+    "says": "take the five amounts of any accepted input: receipts, expenses, estimated tax, health insurance premiums and SEP contribution. Round them to whole dollars and work through `returnByForms`, which is written from the forms in plain arithmetic and uses none of the kernel's rules or rounding functions. Each of the 30 lines of the engine's answer is that number of dollars: receipts, expenses, profit, the lines of Schedule SE, the SEP limit, the SEP and health insurance deductions, adjusted gross income, business income, the standard deduction, both limits of the business income deduction, taxable income, income tax, the other taxes, total, overpayment and balance due.",
+    "why": "this fixes the answer. A theorem about bounds or single lines would leave room for a line taken from the wrong place; here every line is fixed.",
+    "limits": "\"what the forms say\" is our transcription in `returnByForms`. Without the two deductions it was compared with the calculator of an author who saw only the forms, and the tax with the official Tax Table at the first and the last whole dollar of every row. For the two deductions there is no such second author yet; two tax models were compared instead (bench/return). The answer supposes that all scope questions were answered truthfully.",
     "file": "proofs/TaxKernel/Business/Freelancer.lean"
    },
    {

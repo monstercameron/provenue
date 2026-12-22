@@ -1656,10 +1656,6 @@ const FreelancerReturnNotUsResidentNotStated = 2
 // say. The plan refuses it if a tax depends on the answer.
 const FreelancerReturnMarriedNotStated = 2
 
-// FreelancerReturnSpouseItemizesNotStated is the value of FreelancerReturnPlan.SpouseItemizes when the
-// user did not say. The plan refuses it if a tax depends on the answer.
-const FreelancerReturnSpouseItemizesNotStated = 2
-
 // FreelancerReturnOtherStatusNotStated is the value of FreelancerReturnPlan.OtherStatus when the user
 // did not say. The plan refuses it if a tax depends on the answer.
 const FreelancerReturnOtherStatusNotStated = 2
@@ -1671,6 +1667,10 @@ const FreelancerReturnDependentNotStated = 2
 // FreelancerReturnOwnDependentsNotStated is the value of FreelancerReturnPlan.OwnDependents when the
 // user did not say. The plan refuses it if a tax depends on the answer.
 const FreelancerReturnOwnDependentsNotStated = 2
+
+// FreelancerReturnRelativeNotStated is the value of FreelancerReturnPlan.Relative when the user did
+// not say. The plan refuses it if a tax depends on the answer.
+const FreelancerReturnRelativeNotStated = 2
 
 // FreelancerReturnSeniorNotStated is the value of FreelancerReturnPlan.Senior when the user did not
 // say. The plan refuses it if a tax depends on the answer.
@@ -1691,6 +1691,10 @@ const FreelancerReturnOtherBusinessNotStated = 2
 // FreelancerReturnNotActiveNotStated is the value of FreelancerReturnPlan.NotActive when the user did
 // not say. The plan refuses it if a tax depends on the answer.
 const FreelancerReturnNotActiveNotStated = 2
+
+// FreelancerReturnOwnWorkNotStated is the value of FreelancerReturnPlan.OwnWork when the user did not
+// say. The plan refuses it if a tax depends on the answer.
+const FreelancerReturnOwnWorkNotStated = 2
 
 // FreelancerReturnSpecialWorkNotStated is the value of FreelancerReturnPlan.SpecialWork when the user
 // did not say. The plan refuses it if a tax depends on the answer.
@@ -1724,13 +1728,25 @@ const FreelancerReturnSpecialIncomeNotStated = 2
 // user did not say. The plan refuses it if a tax depends on the answer.
 const FreelancerReturnReceiptsWrongNotStated = 2
 
+// FreelancerReturnRefundsNotStated is the value of FreelancerReturnPlan.Refunds when the user did not
+// say. The plan refuses it if a tax depends on the answer.
+const FreelancerReturnRefundsNotStated = 2
+
 // FreelancerReturnExpensesWrongNotStated is the value of FreelancerReturnPlan.ExpensesWrong when the
 // user did not say. The plan refuses it if a tax depends on the answer.
 const FreelancerReturnExpensesWrongNotStated = 2
 
+// FreelancerReturnOwnCostsNotStated is the value of FreelancerReturnPlan.OwnCosts when the user did
+// not say. The plan refuses it if a tax depends on the answer.
+const FreelancerReturnOwnCostsNotStated = 2
+
 // FreelancerReturnPaymentsWrongNotStated is the value of FreelancerReturnPlan.PaymentsWrong when the
 // user did not say. The plan refuses it if a tax depends on the answer.
 const FreelancerReturnPaymentsWrongNotStated = 2
+
+// FreelancerReturnExtensionPaymentNotStated is the value of FreelancerReturnPlan.ExtensionPayment when
+// the user did not say. The plan refuses it if a tax depends on the answer.
+const FreelancerReturnExtensionPaymentNotStated = 2
 
 // FreelancerReturnWagesNotStated is the value of FreelancerReturnPlan.Wages when the user did not say.
 // The plan refuses it if a tax depends on the answer.
@@ -1744,6 +1760,62 @@ const FreelancerReturnInvestmentsNotStated = 2
 // did not say. The plan refuses it if a tax depends on the answer.
 const FreelancerReturnOtherIncomeNotStated = 2
 
+// FreelancerReturnScheduleK1NotStated is the value of FreelancerReturnPlan.ScheduleK1 when the user
+// did not say. The plan refuses it if a tax depends on the answer.
+const FreelancerReturnScheduleK1NotStated = 2
+
+// FreelancerReturnHealthEmployerNotStated is the value of FreelancerReturnPlan.HealthEmployer when the
+// user did not say. The plan refuses it if a tax depends on the answer.
+const FreelancerReturnHealthEmployerNotStated = 2
+
+// FreelancerReturnHealthPolicyNotStated is the value of FreelancerReturnPlan.HealthPolicy when the
+// user did not say. The plan refuses it if a tax depends on the answer.
+const FreelancerReturnHealthPolicyNotStated = 2
+
+// FreelancerReturnHealthOthersNotStated is the value of FreelancerReturnPlan.HealthOthers when the
+// user did not say. The plan refuses it if a tax depends on the answer.
+const FreelancerReturnHealthOthersNotStated = 2
+
+// FreelancerReturnHealthKindNotStated is the value of FreelancerReturnPlan.HealthKind when the user
+// did not say. The plan refuses it if a tax depends on the answer.
+const FreelancerReturnHealthKindNotStated = 2
+
+// FreelancerReturnLongTermCareNotStated is the value of FreelancerReturnPlan.LongTermCare when the
+// user did not say. The plan refuses it if a tax depends on the answer.
+const FreelancerReturnLongTermCareNotStated = 2
+
+// FreelancerReturnHealthYearNotStated is the value of FreelancerReturnPlan.HealthYear when the user
+// did not say. The plan refuses it if a tax depends on the answer.
+const FreelancerReturnHealthYearNotStated = 2
+
+// FreelancerReturnHealthRefundNotStated is the value of FreelancerReturnPlan.HealthRefund when the
+// user did not say. The plan refuses it if a tax depends on the answer.
+const FreelancerReturnHealthRefundNotStated = 2
+
+// FreelancerReturnSepStaffNotStated is the value of FreelancerReturnPlan.SepStaff when the user did
+// not say. The plan refuses it if a tax depends on the answer.
+const FreelancerReturnSepStaffNotStated = 2
+
+// FreelancerReturnSepRothNotStated is the value of FreelancerReturnPlan.SepRoth when the user did not
+// say. The plan refuses it if a tax depends on the answer.
+const FreelancerReturnSepRothNotStated = 2
+
+// FreelancerReturnSepRateBelowNotStated is the value of FreelancerReturnPlan.SepRateBelow when the
+// user did not say. The plan refuses it if a tax depends on the answer.
+const FreelancerReturnSepRateBelowNotStated = 2
+
+// FreelancerReturnSepSpecialNotStated is the value of FreelancerReturnPlan.SepSpecial when the user
+// did not say. The plan refuses it if a tax depends on the answer.
+const FreelancerReturnSepSpecialNotStated = 2
+
+// FreelancerReturnSepLateNotStated is the value of FreelancerReturnPlan.SepLate when the user did not
+// say. The plan refuses it if a tax depends on the answer.
+const FreelancerReturnSepLateNotStated = 2
+
+// FreelancerReturnSepOtherYearNotStated is the value of FreelancerReturnPlan.SepOtherYear when the
+// user did not say. The plan refuses it if a tax depends on the answer.
+const FreelancerReturnSepOtherYearNotStated = 2
+
 // FreelancerReturnItemizesNotStated is the value of FreelancerReturnPlan.Itemizes when the user did
 // not say. The plan refuses it if a tax depends on the answer.
 const FreelancerReturnItemizesNotStated = 2
@@ -1751,10 +1823,6 @@ const FreelancerReturnItemizesNotStated = 2
 // FreelancerReturnCharityNotStated is the value of FreelancerReturnPlan.Charity when the user did not
 // say. The plan refuses it if a tax depends on the answer.
 const FreelancerReturnCharityNotStated = 2
-
-// FreelancerReturnHealthInsuranceNotStated is the value of FreelancerReturnPlan.HealthInsurance when
-// the user did not say. The plan refuses it if a tax depends on the answer.
-const FreelancerReturnHealthInsuranceNotStated = 2
 
 // FreelancerReturnMarketplaceNotStated is the value of FreelancerReturnPlan.Marketplace when the user
 // did not say. The plan refuses it if a tax depends on the answer.
@@ -1788,6 +1856,10 @@ const FreelancerReturnCreditsNotStated = 2
 // did not say. The plan refuses it if a tax depends on the answer.
 const FreelancerReturnOtherTaxesNotStated = 2
 
+// FreelancerReturnLatePenaltyNotStated is the value of FreelancerReturnPlan.LatePenalty when the user
+// did not say. The plan refuses it if a tax depends on the answer.
+const FreelancerReturnLatePenaltyNotStated = 2
+
 // FreelancerReturnMinimumTaxItemsNotStated is the value of FreelancerReturnPlan.MinimumTaxItems when
 // the user did not say. The plan refuses it if a tax depends on the answer.
 const FreelancerReturnMinimumTaxItemsNotStated = 2
@@ -1803,18 +1875,21 @@ type FreelancerReturnPlan struct {
 	GrossReceipts     int64 // Gross receipts of the business for the year
 	Expenses          int64 // All deductible expenses of the business for the year
 	EstimatedPayments int64 // Estimated tax paid for 2026
+	HealthPremiums    int64 // Premiums paid in 2026 for the owner's own medical, dental and vision insurance
+	SepContribution   int64 // Contribution to the owner's own SEP for 2026
 	OtherPeriod       int64 // Is the return for anything other than the calendar year 2026?: 0 No, 1 Yes, 2 Not stated
 	NotUsResident     int64 // Were you a nonresident or dual-status alien, or a resident of a US territory, at any time in 2026, or did any of your income come from a territory?: 0 No, 1 Yes, 2 Not stated
-	Married           int64 // Were you married or in a registered domestic partnership on December 31, 2026?: 0 No, 1 Yes, 2 Not stated
-	SpouseItemizes    int64 // Does your spouse itemize deductions on a separate return?: 0 No, 1 Yes, 2 Not stated
-	OtherStatus       int64 // Do you file as head of household or as a qualifying surviving spouse?: 0 No, 1 Yes, 2 Not stated
+	Married           int64 // Were you married or in a registered domestic partnership at any time in 2026?: 0 No, 1 Yes, 2 Not stated
+	OtherStatus       int64 // Do you file with any status other than Single, such as head of household?: 0 No, 1 Yes, 2 Not stated
 	Dependent         int64 // Can someone else claim you as a dependent?: 0 No, 1 Yes, 2 Not stated
 	OwnDependents     int64 // Do you have a child or another dependent?: 0 No, 1 Yes, 2 Not stated
+	Relative          int64 // Did a brother, sister, niece, nephew or other younger relative, or a disabled relative of any age, live with you for more than half of 2026?: 0 No, 1 Yes, 2 Not stated
 	Senior            int64 // Were you born before January 2, 1962?: 0 No, 1 Yes, 2 Not stated
-	Blind             int64 // Are you blind?: 0 No, 1 Yes, 2 Not stated
+	Blind             int64 // On December 31, 2026, were you blind, or was your sight 20/200 or less in the better eye with glasses, or your field of vision 20 degrees or less?: 0 No, 1 Yes, 2 Not stated
 	NotSoleOwner      int64 // Is the business a partnership or a corporation, or is it taxed as one?: 0 No, 1 Yes, 2 Not stated
 	OtherBusiness     int64 // Do you have a second business, a farm, or a share in a partnership or S corporation?: 0 No, 1 Yes, 2 Not stated
 	NotActive         int64 // Is it a hobby, or a business in which you do not materially participate?: 0 No, 1 Yes, 2 Not stated
+	OwnWork           int64 // Does the business earn its money mainly from something other than your own work, such as equipment or money you invested?: 0 No, 1 Yes, 2 Not stated
 	SpecialWork       int64 // Are you a minister, a member of a religious order, a church or statutory employee, a notary public or a public official, or is part of your pay exempt from self-employment tax, or do you use an optional method for it?: 0 No, 1 Yes, 2 Not stated
 	FormerEmployer    int64 // Do you do the same work for a company that employed you in the last three years?: 0 No, 1 Yes, 2 Not stated
 	Cooperative       int64 // Are you a patron of an agricultural or horticultural cooperative?: 0 No, 1 Yes, 2 Not stated
@@ -1822,23 +1897,40 @@ type FreelancerReturnPlan struct {
 	Foreign           int64 // Did you earn any of the income outside the United States, or pay foreign tax?: 0 No, 1 Yes, 2 Not stated
 	Inventory         int64 // Do you make or resell goods and keep a stock of them?: 0 No, 1 Yes, 2 Not stated
 	SpecialIncome     int64 // Does a special tax rule apply to some of the income: tribal fishing rights, a long-term contract, gains on foreign currency, or averaging for farming and fishing?: 0 No, 1 Yes, 2 Not stated
-	ReceiptsWrong     int64 // Does your total of gross receipts leave out anything you earned in 2026 (cash, crypto, work without a Form 1099), or include refunds to customers or money that belongs to another year?: 0 No, 1 Yes, 2 Not stated
+	ReceiptsWrong     int64 // Does your total of gross receipts leave out anything you earned in 2026 (cash, crypto, work without a Form 1099), or include money that belongs to another year?: 0 No, 1 Yes, 2 Not stated
+	Refunds           int64 // Did you give any customer money back in 2026?: 0 No, 1 Yes, 2 Not stated
 	ExpensesWrong     int64 // Does your total of expenses include personal costs, private or commuting miles, meals in full, equipment that has to be depreciated, or anything twice? Or is a cost missing that you want to deduct, such as a home office?: 0 No, 1 Yes, 2 Not stated
-	PaymentsWrong     int64 // Does your total of estimated tax include state tax or payments made together with a former spouse? Or did you pay in another way that is missing, such as with a request for more time, or by leaving a refund from 2025 with the IRS?: 0 No, 1 Yes, 2 Not stated
+	OwnCosts          int64 // Did you count your own health insurance or retirement savings among the expenses?: 0 No, 1 Yes, 2 Not stated
+	PaymentsWrong     int64 // Does your total of estimated tax include state tax or payments made together with a former spouse, or leave out a refund from 2025 that you left with the IRS?: 0 No, 1 Yes, 2 Not stated
+	ExtensionPayment  int64 // Did you pay any 2026 tax together with a request for more time to file?: 0 No, 1 Yes, 2 Not stated
 	Wages             int64 // Did you have wages, tips or other pay from a job in 2026?: 0 No, 1 Yes, 2 Not stated
 	Investments       int64 // Did you have interest, dividends, or gains or losses from selling anything, digital assets included?: 0 No, 1 Yes, 2 Not stated
 	OtherIncome       int64 // Did you have any other income, taxed or not: rent, a pension, a withdrawal or rollover from a retirement account, Social Security, unemployment pay, alimony, prizes, cancelled debt?: 0 No, 1 Yes, 2 Not stated
+	ScheduleK1        int64 // Did you get a Schedule K-1 from anyone, such as an estate, a trust or a partnership?: 0 No, 1 Yes, 2 Not stated
+	HealthEmployer    int64 // Could you have joined a health plan that an employer helps to pay for in any month of the premiums you entered? A former employer or a spouse's employer counts too.: 0 No, 1 Yes, 2 Not stated
+	HealthPolicy      int64 // Is any of these health policies in someone else's name, or kept from a former job?: 0 No, 1 Yes, 2 Not stated
+	HealthOthers      int64 // Do the premiums cover anyone besides you?: 0 No, 1 Yes, 2 Not stated
+	HealthKind        int64 // Do the premiums include anything other than medical, dental or vision insurance?: 0 No, 1 Yes, 2 Not stated
+	LongTermCare      int64 // Do the premiums include long-term care insurance?: 0 No, 1 Yes, 2 Not stated
+	HealthYear        int64 // Were any of the premiums paid outside 2026, or for months outside 2026 or before the business began?: 0 No, 1 Yes, 2 Not stated
+	HealthRefund      int64 // Did someone else pay part of the premiums, or did you get any of the money back?: 0 No, 1 Yes, 2 Not stated
+	SepStaff          int64 // Do you have a SEP, and did you have employees in 2026?: 0 No, 1 Yes, 2 Not stated
+	SepRoth           int64 // Did any of the SEP contribution go into a Roth account?: 0 No, 1 Yes, 2 Not stated
+	SepRateBelow      int64 // Does your SEP agreement set a rate below 25%, and is your contribution higher than that rate allows?: 0 No, 1 Yes, 2 Not stated
+	SepSpecial        int64 // Does your SEP let you set aside salary (SARSEP), or does it run on a year other than the calendar year?: 0 No, 1 Yes, 2 Not stated
+	SepLate           int64 // Was or will any of the SEP contribution be paid after the due date of your 2026 return, with extensions?: 0 No, 1 Yes, 2 Not stated
+	SepOtherYear      int64 // Is any of the SEP contribution for another year, or left over from an earlier year?: 0 No, 1 Yes, 2 Not stated
 	Itemizes          int64 // Do you want to itemize deductions (mortgage interest, state taxes, medical costs) or claim a disaster loss?: 0 No, 1 Yes, 2 Not stated
 	Charity           int64 // Did you give money to charity that you want to deduct?: 0 No, 1 Yes, 2 Not stated
-	HealthInsurance   int64 // Did you pay for your own health insurance?: 0 No, 1 Yes, 2 Not stated
-	Marketplace       int64 // Did you have health insurance from the Marketplace (HealthCare.gov or a state exchange)?: 0 No, 1 Yes, 2 Not stated
-	Retirement        int64 // Did you pay, or will you pay, into a retirement plan or an IRA for 2026?: 0 No, 1 Yes, 2 Not stated
-	OtherAdjustments  int64 // Do you want to deduct anything else: a health savings account, student loan interest, alimony paid, an early withdrawal penalty, teaching supplies, a military move, travel as a reservist, repaid benefits, costs from an estate or trust, or anything else on Schedule 1?: 0 No, 1 Yes, 2 Not stated
+	Marketplace       int64 // Did you have Marketplace health insurance (HealthCare.gov or a state exchange) with a premium tax credit, or might you be entitled to one?: 0 No, 1 Yes, 2 Not stated
+	Retirement        int64 // Did you pay, or will you pay, into another retirement plan for 2026, such as a solo 401(k), a SIMPLE or an IRA?: 0 No, 1 Yes, 2 Not stated
+	OtherAdjustments  int64 // Do you want to deduct anything else: a health savings account, student loan interest, alimony paid, an early withdrawal penalty, teaching supplies, a military move, travel as a reservist, repaid benefits, or anything else on Schedule 1?: 0 No, 1 Yes, 2 Not stated
 	Tips              int64 // Did your customers pay you tips?: 0 No, 1 Yes, 2 Not stated
 	Overtime          int64 // Was any overtime pay reported to you on a Form 1099?: 0 No, 1 Yes, 2 Not stated
 	CarLoan           int64 // Did you pay interest on a loan for a new car?: 0 No, 1 Yes, 2 Not stated
-	Credits           int64 // Do you want to claim another credit: education, child care, energy, electric vehicle, adoption, retirement savings, business credits?: 0 No, 1 Yes, 2 Not stated
-	OtherTaxes        int64 // Do you owe another tax: for a household employee, an early withdrawal from a retirement or health account, the repayment of a credit, interest on a long-term contract, or anything else on Schedule 2?: 0 No, 1 Yes, 2 Not stated
+	Credits           int64 // Do you want to claim a credit: earned income, education, child care, energy, electric vehicle, adoption, retirement savings, business credits?: 0 No, 1 Yes, 2 Not stated
+	OtherTaxes        int64 // Do you owe a tax besides income tax, self-employment tax and Additional Medicare Tax: for a household employee, an early withdrawal from a retirement or health account, the repayment of a credit, interest on a long-term contract, or anything else on Schedule 2?: 0 No, 1 Yes, 2 Not stated
+	LatePenalty       int64 // Do you want the penalty for paying too little estimated tax (Form 2210) included in what you owe?: 0 No, 1 Yes, 2 Not stated
 	MinimumTaxItems   int64 // Did you exercise incentive stock options, or have other items for the alternative minimum tax?: 0 No, 1 Yes, 2 Not stated
 	Withheld          int64 // Did anyone withhold federal income tax from a payment to you?: 0 No, 1 Yes, 2 Not stated
 }
@@ -1856,18 +1948,21 @@ func (p FreelancerReturnPlan) Run() (*FreelancerReturnAnswer, error) {
 	grossReceipts := p.GrossReceipts
 	expenses := p.Expenses
 	estimatedPayments := p.EstimatedPayments
+	healthPremiums := p.HealthPremiums
+	sepContribution := p.SepContribution
 	otherPeriod := p.OtherPeriod
 	notUsResident := p.NotUsResident
 	married := p.Married
-	spouseItemizes := p.SpouseItemizes
 	otherStatus := p.OtherStatus
 	dependent := p.Dependent
 	ownDependents := p.OwnDependents
+	relative := p.Relative
 	senior := p.Senior
 	blind := p.Blind
 	notSoleOwner := p.NotSoleOwner
 	otherBusiness := p.OtherBusiness
 	notActive := p.NotActive
+	ownWork := p.OwnWork
 	specialWork := p.SpecialWork
 	formerEmployer := p.FormerEmployer
 	cooperative := p.Cooperative
@@ -1876,14 +1971,30 @@ func (p FreelancerReturnPlan) Run() (*FreelancerReturnAnswer, error) {
 	inventory := p.Inventory
 	specialIncome := p.SpecialIncome
 	receiptsWrong := p.ReceiptsWrong
+	refunds := p.Refunds
 	expensesWrong := p.ExpensesWrong
+	ownCosts := p.OwnCosts
 	paymentsWrong := p.PaymentsWrong
+	extensionPayment := p.ExtensionPayment
 	wages := p.Wages
 	investments := p.Investments
 	otherIncome := p.OtherIncome
+	scheduleK1 := p.ScheduleK1
+	healthEmployer := p.HealthEmployer
+	healthPolicy := p.HealthPolicy
+	healthOthers := p.HealthOthers
+	healthKind := p.HealthKind
+	longTermCare := p.LongTermCare
+	healthYear := p.HealthYear
+	healthRefund := p.HealthRefund
+	sepStaff := p.SepStaff
+	sepRoth := p.SepRoth
+	sepRateBelow := p.SepRateBelow
+	sepSpecial := p.SepSpecial
+	sepLate := p.SepLate
+	sepOtherYear := p.SepOtherYear
 	itemizes := p.Itemizes
 	charity := p.Charity
-	healthInsurance := p.HealthInsurance
 	marketplace := p.Marketplace
 	retirement := p.Retirement
 	otherAdjustments := p.OtherAdjustments
@@ -1892,6 +2003,7 @@ func (p FreelancerReturnPlan) Run() (*FreelancerReturnAnswer, error) {
 	carLoan := p.CarLoan
 	credits := p.Credits
 	otherTaxes := p.OtherTaxes
+	latePenalty := p.LatePenalty
 	minimumTaxItems := p.MinimumTaxItems
 	withheld := p.Withheld
 	if grossReceipts < 0 || grossReceipts > 10_000_000_000 {
@@ -1903,6 +2015,12 @@ func (p FreelancerReturnPlan) Run() (*FreelancerReturnAnswer, error) {
 	if estimatedPayments < 0 || estimatedPayments > 10_000_000_000 {
 		return nil, &RangeError{"FreelancerReturn", "estimatedPayments", estimatedPayments, 0, 10_000_000_000}
 	}
+	if healthPremiums < 0 || healthPremiums > 10_000_000_000 {
+		return nil, &RangeError{"FreelancerReturn", "healthPremiums", healthPremiums, 0, 10_000_000_000}
+	}
+	if sepContribution < 0 || sepContribution > 10_000_000_000 {
+		return nil, &RangeError{"FreelancerReturn", "sepContribution", sepContribution, 0, 10_000_000_000}
+	}
 	if otherPeriod < 0 || otherPeriod > 2 {
 		return nil, &RangeError{"FreelancerReturn", "otherPeriod", otherPeriod, 0, 2}
 	}
@@ -1912,9 +2030,6 @@ func (p FreelancerReturnPlan) Run() (*FreelancerReturnAnswer, error) {
 	if married < 0 || married > 2 {
 		return nil, &RangeError{"FreelancerReturn", "married", married, 0, 2}
 	}
-	if spouseItemizes < 0 || spouseItemizes > 2 {
-		return nil, &RangeError{"FreelancerReturn", "spouseItemizes", spouseItemizes, 0, 2}
-	}
 	if otherStatus < 0 || otherStatus > 2 {
 		return nil, &RangeError{"FreelancerReturn", "otherStatus", otherStatus, 0, 2}
 	}
@@ -1923,6 +2038,9 @@ func (p FreelancerReturnPlan) Run() (*FreelancerReturnAnswer, error) {
 	}
 	if ownDependents < 0 || ownDependents > 2 {
 		return nil, &RangeError{"FreelancerReturn", "ownDependents", ownDependents, 0, 2}
+	}
+	if relative < 0 || relative > 2 {
+		return nil, &RangeError{"FreelancerReturn", "relative", relative, 0, 2}
 	}
 	if senior < 0 || senior > 2 {
 		return nil, &RangeError{"FreelancerReturn", "senior", senior, 0, 2}
@@ -1938,6 +2056,9 @@ func (p FreelancerReturnPlan) Run() (*FreelancerReturnAnswer, error) {
 	}
 	if notActive < 0 || notActive > 2 {
 		return nil, &RangeError{"FreelancerReturn", "notActive", notActive, 0, 2}
+	}
+	if ownWork < 0 || ownWork > 2 {
+		return nil, &RangeError{"FreelancerReturn", "ownWork", ownWork, 0, 2}
 	}
 	if specialWork < 0 || specialWork > 2 {
 		return nil, &RangeError{"FreelancerReturn", "specialWork", specialWork, 0, 2}
@@ -1963,11 +2084,20 @@ func (p FreelancerReturnPlan) Run() (*FreelancerReturnAnswer, error) {
 	if receiptsWrong < 0 || receiptsWrong > 2 {
 		return nil, &RangeError{"FreelancerReturn", "receiptsWrong", receiptsWrong, 0, 2}
 	}
+	if refunds < 0 || refunds > 2 {
+		return nil, &RangeError{"FreelancerReturn", "refunds", refunds, 0, 2}
+	}
 	if expensesWrong < 0 || expensesWrong > 2 {
 		return nil, &RangeError{"FreelancerReturn", "expensesWrong", expensesWrong, 0, 2}
 	}
+	if ownCosts < 0 || ownCosts > 2 {
+		return nil, &RangeError{"FreelancerReturn", "ownCosts", ownCosts, 0, 2}
+	}
 	if paymentsWrong < 0 || paymentsWrong > 2 {
 		return nil, &RangeError{"FreelancerReturn", "paymentsWrong", paymentsWrong, 0, 2}
+	}
+	if extensionPayment < 0 || extensionPayment > 2 {
+		return nil, &RangeError{"FreelancerReturn", "extensionPayment", extensionPayment, 0, 2}
 	}
 	if wages < 0 || wages > 2 {
 		return nil, &RangeError{"FreelancerReturn", "wages", wages, 0, 2}
@@ -1978,14 +2108,53 @@ func (p FreelancerReturnPlan) Run() (*FreelancerReturnAnswer, error) {
 	if otherIncome < 0 || otherIncome > 2 {
 		return nil, &RangeError{"FreelancerReturn", "otherIncome", otherIncome, 0, 2}
 	}
+	if scheduleK1 < 0 || scheduleK1 > 2 {
+		return nil, &RangeError{"FreelancerReturn", "scheduleK1", scheduleK1, 0, 2}
+	}
+	if healthEmployer < 0 || healthEmployer > 2 {
+		return nil, &RangeError{"FreelancerReturn", "healthEmployer", healthEmployer, 0, 2}
+	}
+	if healthPolicy < 0 || healthPolicy > 2 {
+		return nil, &RangeError{"FreelancerReturn", "healthPolicy", healthPolicy, 0, 2}
+	}
+	if healthOthers < 0 || healthOthers > 2 {
+		return nil, &RangeError{"FreelancerReturn", "healthOthers", healthOthers, 0, 2}
+	}
+	if healthKind < 0 || healthKind > 2 {
+		return nil, &RangeError{"FreelancerReturn", "healthKind", healthKind, 0, 2}
+	}
+	if longTermCare < 0 || longTermCare > 2 {
+		return nil, &RangeError{"FreelancerReturn", "longTermCare", longTermCare, 0, 2}
+	}
+	if healthYear < 0 || healthYear > 2 {
+		return nil, &RangeError{"FreelancerReturn", "healthYear", healthYear, 0, 2}
+	}
+	if healthRefund < 0 || healthRefund > 2 {
+		return nil, &RangeError{"FreelancerReturn", "healthRefund", healthRefund, 0, 2}
+	}
+	if sepStaff < 0 || sepStaff > 2 {
+		return nil, &RangeError{"FreelancerReturn", "sepStaff", sepStaff, 0, 2}
+	}
+	if sepRoth < 0 || sepRoth > 2 {
+		return nil, &RangeError{"FreelancerReturn", "sepRoth", sepRoth, 0, 2}
+	}
+	if sepRateBelow < 0 || sepRateBelow > 2 {
+		return nil, &RangeError{"FreelancerReturn", "sepRateBelow", sepRateBelow, 0, 2}
+	}
+	if sepSpecial < 0 || sepSpecial > 2 {
+		return nil, &RangeError{"FreelancerReturn", "sepSpecial", sepSpecial, 0, 2}
+	}
+	if sepLate < 0 || sepLate > 2 {
+		return nil, &RangeError{"FreelancerReturn", "sepLate", sepLate, 0, 2}
+	}
+	if sepOtherYear < 0 || sepOtherYear > 2 {
+		return nil, &RangeError{"FreelancerReturn", "sepOtherYear", sepOtherYear, 0, 2}
+	}
 	if itemizes < 0 || itemizes > 2 {
 		return nil, &RangeError{"FreelancerReturn", "itemizes", itemizes, 0, 2}
 	}
 	if charity < 0 || charity > 2 {
 		return nil, &RangeError{"FreelancerReturn", "charity", charity, 0, 2}
-	}
-	if healthInsurance < 0 || healthInsurance > 2 {
-		return nil, &RangeError{"FreelancerReturn", "healthInsurance", healthInsurance, 0, 2}
 	}
 	if marketplace < 0 || marketplace > 2 {
 		return nil, &RangeError{"FreelancerReturn", "marketplace", marketplace, 0, 2}
@@ -2011,6 +2180,9 @@ func (p FreelancerReturnPlan) Run() (*FreelancerReturnAnswer, error) {
 	if otherTaxes < 0 || otherTaxes > 2 {
 		return nil, &RangeError{"FreelancerReturn", "otherTaxes", otherTaxes, 0, 2}
 	}
+	if latePenalty < 0 || latePenalty > 2 {
+		return nil, &RangeError{"FreelancerReturn", "latePenalty", latePenalty, 0, 2}
+	}
 	if minimumTaxItems < 0 || minimumTaxItems > 2 {
 		return nil, &RangeError{"FreelancerReturn", "minimumTaxItems", minimumTaxItems, 0, 2}
 	}
@@ -2030,10 +2202,6 @@ func (p FreelancerReturnPlan) Run() (*FreelancerReturnAnswer, error) {
 	if askMarried < 0 || askMarried > 0 {
 		return nil, &RangeError{"FreelancerReturn", "askMarried", askMarried, 0, 0}
 	}
-	var askSpouseItemizes int64 = spouseItemizes
-	if askSpouseItemizes < 0 || askSpouseItemizes > 0 {
-		return nil, &RangeError{"FreelancerReturn", "askSpouseItemizes", askSpouseItemizes, 0, 0}
-	}
 	var askOtherStatus int64 = otherStatus
 	if askOtherStatus < 0 || askOtherStatus > 0 {
 		return nil, &RangeError{"FreelancerReturn", "askOtherStatus", askOtherStatus, 0, 0}
@@ -2045,6 +2213,10 @@ func (p FreelancerReturnPlan) Run() (*FreelancerReturnAnswer, error) {
 	var askOwnDependents int64 = ownDependents
 	if askOwnDependents < 0 || askOwnDependents > 0 {
 		return nil, &RangeError{"FreelancerReturn", "askOwnDependents", askOwnDependents, 0, 0}
+	}
+	var askRelative int64 = relative
+	if askRelative < 0 || askRelative > 0 {
+		return nil, &RangeError{"FreelancerReturn", "askRelative", askRelative, 0, 0}
 	}
 	var askSenior int64 = senior
 	if askSenior < 0 || askSenior > 0 {
@@ -2065,6 +2237,10 @@ func (p FreelancerReturnPlan) Run() (*FreelancerReturnAnswer, error) {
 	var askNotActive int64 = notActive
 	if askNotActive < 0 || askNotActive > 0 {
 		return nil, &RangeError{"FreelancerReturn", "askNotActive", askNotActive, 0, 0}
+	}
+	var askOwnWork int64 = ownWork
+	if askOwnWork < 0 || askOwnWork > 0 {
+		return nil, &RangeError{"FreelancerReturn", "askOwnWork", askOwnWork, 0, 0}
 	}
 	var askSpecialWork int64 = specialWork
 	if askSpecialWork < 0 || askSpecialWork > 0 {
@@ -2098,13 +2274,25 @@ func (p FreelancerReturnPlan) Run() (*FreelancerReturnAnswer, error) {
 	if askReceiptsWrong < 0 || askReceiptsWrong > 0 {
 		return nil, &RangeError{"FreelancerReturn", "askReceiptsWrong", askReceiptsWrong, 0, 0}
 	}
+	var askRefunds int64 = refunds
+	if askRefunds < 0 || askRefunds > 0 {
+		return nil, &RangeError{"FreelancerReturn", "askRefunds", askRefunds, 0, 0}
+	}
 	var askExpensesWrong int64 = expensesWrong
 	if askExpensesWrong < 0 || askExpensesWrong > 0 {
 		return nil, &RangeError{"FreelancerReturn", "askExpensesWrong", askExpensesWrong, 0, 0}
 	}
+	var askOwnCosts int64 = ownCosts
+	if askOwnCosts < 0 || askOwnCosts > 0 {
+		return nil, &RangeError{"FreelancerReturn", "askOwnCosts", askOwnCosts, 0, 0}
+	}
 	var askPaymentsWrong int64 = paymentsWrong
 	if askPaymentsWrong < 0 || askPaymentsWrong > 0 {
 		return nil, &RangeError{"FreelancerReturn", "askPaymentsWrong", askPaymentsWrong, 0, 0}
+	}
+	var askExtensionPayment int64 = extensionPayment
+	if askExtensionPayment < 0 || askExtensionPayment > 0 {
+		return nil, &RangeError{"FreelancerReturn", "askExtensionPayment", askExtensionPayment, 0, 0}
 	}
 	var askWages int64 = wages
 	if askWages < 0 || askWages > 0 {
@@ -2118,6 +2306,62 @@ func (p FreelancerReturnPlan) Run() (*FreelancerReturnAnswer, error) {
 	if askOtherIncome < 0 || askOtherIncome > 0 {
 		return nil, &RangeError{"FreelancerReturn", "askOtherIncome", askOtherIncome, 0, 0}
 	}
+	var askScheduleK1 int64 = scheduleK1
+	if askScheduleK1 < 0 || askScheduleK1 > 0 {
+		return nil, &RangeError{"FreelancerReturn", "askScheduleK1", askScheduleK1, 0, 0}
+	}
+	var askHealthEmployer int64 = healthEmployer
+	if askHealthEmployer < 0 || askHealthEmployer > 0 {
+		return nil, &RangeError{"FreelancerReturn", "askHealthEmployer", askHealthEmployer, 0, 0}
+	}
+	var askHealthPolicy int64 = healthPolicy
+	if askHealthPolicy < 0 || askHealthPolicy > 0 {
+		return nil, &RangeError{"FreelancerReturn", "askHealthPolicy", askHealthPolicy, 0, 0}
+	}
+	var askHealthOthers int64 = healthOthers
+	if askHealthOthers < 0 || askHealthOthers > 0 {
+		return nil, &RangeError{"FreelancerReturn", "askHealthOthers", askHealthOthers, 0, 0}
+	}
+	var askHealthKind int64 = healthKind
+	if askHealthKind < 0 || askHealthKind > 0 {
+		return nil, &RangeError{"FreelancerReturn", "askHealthKind", askHealthKind, 0, 0}
+	}
+	var askLongTermCare int64 = longTermCare
+	if askLongTermCare < 0 || askLongTermCare > 0 {
+		return nil, &RangeError{"FreelancerReturn", "askLongTermCare", askLongTermCare, 0, 0}
+	}
+	var askHealthYear int64 = healthYear
+	if askHealthYear < 0 || askHealthYear > 0 {
+		return nil, &RangeError{"FreelancerReturn", "askHealthYear", askHealthYear, 0, 0}
+	}
+	var askHealthRefund int64 = healthRefund
+	if askHealthRefund < 0 || askHealthRefund > 0 {
+		return nil, &RangeError{"FreelancerReturn", "askHealthRefund", askHealthRefund, 0, 0}
+	}
+	var askSepStaff int64 = sepStaff
+	if askSepStaff < 0 || askSepStaff > 0 {
+		return nil, &RangeError{"FreelancerReturn", "askSepStaff", askSepStaff, 0, 0}
+	}
+	var askSepRoth int64 = sepRoth
+	if askSepRoth < 0 || askSepRoth > 0 {
+		return nil, &RangeError{"FreelancerReturn", "askSepRoth", askSepRoth, 0, 0}
+	}
+	var askSepRateBelow int64 = sepRateBelow
+	if askSepRateBelow < 0 || askSepRateBelow > 0 {
+		return nil, &RangeError{"FreelancerReturn", "askSepRateBelow", askSepRateBelow, 0, 0}
+	}
+	var askSepSpecial int64 = sepSpecial
+	if askSepSpecial < 0 || askSepSpecial > 0 {
+		return nil, &RangeError{"FreelancerReturn", "askSepSpecial", askSepSpecial, 0, 0}
+	}
+	var askSepLate int64 = sepLate
+	if askSepLate < 0 || askSepLate > 0 {
+		return nil, &RangeError{"FreelancerReturn", "askSepLate", askSepLate, 0, 0}
+	}
+	var askSepOtherYear int64 = sepOtherYear
+	if askSepOtherYear < 0 || askSepOtherYear > 0 {
+		return nil, &RangeError{"FreelancerReturn", "askSepOtherYear", askSepOtherYear, 0, 0}
+	}
 	var askItemizes int64 = itemizes
 	if askItemizes < 0 || askItemizes > 0 {
 		return nil, &RangeError{"FreelancerReturn", "askItemizes", askItemizes, 0, 0}
@@ -2125,10 +2369,6 @@ func (p FreelancerReturnPlan) Run() (*FreelancerReturnAnswer, error) {
 	var askCharity int64 = charity
 	if askCharity < 0 || askCharity > 0 {
 		return nil, &RangeError{"FreelancerReturn", "askCharity", askCharity, 0, 0}
-	}
-	var askHealthInsurance int64 = healthInsurance
-	if askHealthInsurance < 0 || askHealthInsurance > 0 {
-		return nil, &RangeError{"FreelancerReturn", "askHealthInsurance", askHealthInsurance, 0, 0}
 	}
 	var askMarketplace int64 = marketplace
 	if askMarketplace < 0 || askMarketplace > 0 {
@@ -2162,6 +2402,10 @@ func (p FreelancerReturnPlan) Run() (*FreelancerReturnAnswer, error) {
 	if askOtherTaxes < 0 || askOtherTaxes > 0 {
 		return nil, &RangeError{"FreelancerReturn", "askOtherTaxes", askOtherTaxes, 0, 0}
 	}
+	var askLatePenalty int64 = latePenalty
+	if askLatePenalty < 0 || askLatePenalty > 0 {
+		return nil, &RangeError{"FreelancerReturn", "askLatePenalty", askLatePenalty, 0, 0}
+	}
 	var askMinimumTaxItems int64 = minimumTaxItems
 	if askMinimumTaxItems < 0 || askMinimumTaxItems > 0 {
 		return nil, &RangeError{"FreelancerReturn", "askMinimumTaxItems", askMinimumTaxItems, 0, 0}
@@ -2171,84 +2415,103 @@ func (p FreelancerReturnPlan) Run() (*FreelancerReturnAnswer, error) {
 		return nil, &RangeError{"FreelancerReturn", "askWithheld", askWithheld, 0, 0}
 	}
 	var receiptsLine int64 = wholeDollars(grossReceipts)
-	a.income(38, receiptsLine)
+	a.income(56, receiptsLine)
 	var expensesLine int64 = wholeDollars(expenses)
-	a.income(39, expensesLine)
+	a.income(57, expensesLine)
 	var netProfit int64 = receiptsLine - expensesLine
 	if netProfit < 100 || netProfit > 10_000_000_000 {
 		return nil, &RangeError{"FreelancerReturn", "netProfit", netProfit, 100, 10_000_000_000}
 	}
-	a.income(40, netProfit)
+	a.income(58, netProfit)
 	var netEarnings int64 = scheduleSeNetEarnings(netProfit)
-	a.income(41, netEarnings)
+	a.income(59, netEarnings)
 	var socialSecurityPart int64 = scheduleSeSocialSecurity(netEarnings, 0)
-	a.income(42, socialSecurityPart)
+	a.income(60, socialSecurityPart)
 	var medicarePart int64 = scheduleSeMedicare(netEarnings)
-	a.income(43, medicarePart)
+	a.income(61, medicarePart)
 	var selfEmployment int64 = socialSecurityPart + medicarePart
-	a.income(44, selfEmployment)
+	a.income(62, selfEmployment)
 	var halfSelfEmployment int64 = scheduleSeDeduction(selfEmployment)
-	a.income(45, halfSelfEmployment)
-	var adjustedIncome int64 = netProfit - halfSelfEmployment
+	a.income(63, halfSelfEmployment)
+	var earnedIncome int64 = netProfit - halfSelfEmployment
+	if earnedIncome < 0 || earnedIncome > 10_000_000_000 {
+		return nil, &RangeError{"FreelancerReturn", "earnedIncome", earnedIncome, 0, 10_000_000_000}
+	}
+	a.income(64, earnedIncome)
+	var sepLimit int64 = sepDeductionLimit(earnedIncome)
+	a.income(65, sepLimit)
+	var sepLine int64 = wholeDollars(sepContribution)
+	a.income(66, sepLine)
+	var sepAboveLimit int64 = max(0, sepLine-sepLimit)
+	if sepAboveLimit < 0 || sepAboveLimit > 0 {
+		return nil, &RangeError{"FreelancerReturn", "sepAboveLimit", sepAboveLimit, 0, 0}
+	}
+	var premiumsLine int64 = wholeDollars(healthPremiums)
+	a.income(68, premiumsLine)
+	var healthLine int64 = form7206Deduction(premiumsLine, earnedIncome, sepLine)
+	a.income(69, healthLine)
+	var adjustments int64 = halfSelfEmployment + sepLine + healthLine
+	a.income(70, adjustments)
+	var adjustedIncome int64 = netProfit - adjustments
 	if adjustedIncome < 0 || adjustedIncome > 10_000_000_000 {
 		return nil, &RangeError{"FreelancerReturn", "adjustedIncome", adjustedIncome, 0, 10_000_000_000}
 	}
-	a.income(46, adjustedIncome)
-	var creditPossible int64 = earnedIncomeCreditPossible(adjustedIncome)
+	a.income(71, adjustedIncome)
+	var creditPossible int64 = earnedIncomeCreditPossible(adjustedIncome, earnedIncome)
 	if creditPossible < 0 || creditPossible > 0 {
 		return nil, &RangeError{"FreelancerReturn", "creditPossible", creditPossible, 0, 0}
 	}
 	var standardAmount int64 = standardDeduction(0)
-	a.income(48, standardAmount)
+	a.income(73, standardAmount)
 	var taxableBefore int64 = max(0, adjustedIncome-standardAmount)
-	a.income(49, taxableBefore)
+	a.income(74, taxableBefore)
 	var simpleForm int64 = form8995Allowed(taxableBefore, 0)
 	if simpleForm < 1 || simpleForm > 1 {
 		return nil, &RangeError{"FreelancerReturn", "simpleForm", simpleForm, 1, 1}
 	}
-	var businessIncome int64 = max(0, netProfit-halfSelfEmployment)
-	a.income(51, businessIncome)
+	var businessIncome int64 = form8995BusinessIncome(netProfit, halfSelfEmployment, sepLine, healthLine)
+	a.income(76, businessIncome)
 	var fifthOfBusiness int64 = form8995TwentyPercent(businessIncome)
-	a.income(52, fifthOfBusiness)
+	a.income(77, fifthOfBusiness)
 	var fifthOfTaxable int64 = form8995TwentyPercent(taxableBefore)
-	a.income(53, fifthOfTaxable)
+	a.income(78, fifthOfTaxable)
 	var smallestDeduction int64 = form8995Minimum(businessIncome)
-	a.income(54, smallestDeduction)
+	a.income(79, smallestDeduction)
 	var businessDeduction int64 = max(min(fifthOfBusiness, fifthOfTaxable), smallestDeduction)
-	a.income(55, businessDeduction)
+	a.income(80, businessDeduction)
 	var taxableAmount int64 = max(0, adjustedIncome-(standardAmount+businessDeduction))
-	a.income(56, taxableAmount)
+	a.income(81, taxableAmount)
 	var taxLine int64 = form1040Tax(taxableAmount, 0)
-	a.income(57, taxLine)
+	a.income(82, taxLine)
 	var minimumTax int64 = individualAlternativeMinimumTax(taxableAmount+standardAmount, taxLine, 0, 0)
 	if minimumTax < 0 || minimumTax > 0 {
 		return nil, &RangeError{"FreelancerReturn", "minimumTax", minimumTax, 0, 0}
 	}
 	var additionalMedicare int64 = form8959SelfEmployment(netEarnings)
-	a.income(59, additionalMedicare)
+	a.income(84, additionalMedicare)
 	var otherTaxesLine int64 = selfEmployment + additionalMedicare
-	a.income(60, otherTaxesLine)
+	a.income(85, otherTaxesLine)
 	var totalTax int64 = taxLine + otherTaxesLine
-	a.income(61, totalTax)
+	a.income(86, totalTax)
 	var paymentsLine int64 = wholeDollars(estimatedPayments)
-	a.income(62, paymentsLine)
+	a.income(87, paymentsLine)
 	var overpaid int64 = max(0, paymentsLine-totalTax)
-	a.income(63, overpaid)
+	a.income(88, overpaid)
 	var balanceDue int64 = max(0, totalTax-paymentsLine)
-	a.income(64, balanceDue)
+	a.income(89, balanceDue)
 	var expensesDeductible int64 = 0
-	a.assume(65)
+	a.assume(90)
 	var ownBusiness int64 = 0
-	a.assume(66)
+	a.assume(91)
 	var ownPayments int64 = 0
-	a.assume(67)
+	a.assume(92)
 	var noPenalty int64 = 0
-	a.assume(68)
+	a.assume(93)
 	var federalOnly int64 = 0
-	a.assume(69)
+	a.assume(94)
 	var roundedLines int64 = 0
-	a.assume(70)
-	a.Values = []int64{grossReceipts, expenses, estimatedPayments, otherPeriod, notUsResident, married, spouseItemizes, otherStatus, dependent, ownDependents, senior, blind, notSoleOwner, otherBusiness, notActive, specialWork, formerEmployer, cooperative, lossesCarried, foreign, inventory, specialIncome, receiptsWrong, expensesWrong, paymentsWrong, wages, investments, otherIncome, itemizes, charity, healthInsurance, marketplace, retirement, otherAdjustments, tips, overtime, carLoan, credits, otherTaxes, minimumTaxItems, withheld, askOtherPeriod, askNotUsResident, askMarried, askSpouseItemizes, askOtherStatus, askDependent, askOwnDependents, askSenior, askBlind, askNotSoleOwner, askOtherBusiness, askNotActive, askSpecialWork, askFormerEmployer, askCooperative, askLossesCarried, askForeign, askInventory, askSpecialIncome, askReceiptsWrong, askExpensesWrong, askPaymentsWrong, askWages, askInvestments, askOtherIncome, askItemizes, askCharity, askHealthInsurance, askMarketplace, askRetirement, askOtherAdjustments, askTips, askOvertime, askCarLoan, askCredits, askOtherTaxes, askMinimumTaxItems, askWithheld, receiptsLine, expensesLine, netProfit, netEarnings, socialSecurityPart, medicarePart, selfEmployment, halfSelfEmployment, adjustedIncome, creditPossible, standardAmount, taxableBefore, simpleForm, businessIncome, fifthOfBusiness, fifthOfTaxable, smallestDeduction, businessDeduction, taxableAmount, taxLine, minimumTax, additionalMedicare, otherTaxesLine, totalTax, paymentsLine, overpaid, balanceDue, expensesDeductible, ownBusiness, ownPayments, noPenalty, federalOnly, roundedLines}
+	a.assume(95)
+	a.Values = []int64{grossReceipts, expenses, estimatedPayments, healthPremiums, sepContribution, otherPeriod, notUsResident, married, otherStatus, dependent, ownDependents, relative, senior, blind, notSoleOwner, otherBusiness, notActive, ownWork, specialWork, formerEmployer, cooperative, lossesCarried, foreign, inventory, specialIncome, receiptsWrong, refunds, expensesWrong, ownCosts, paymentsWrong, extensionPayment, wages, investments, otherIncome, scheduleK1, healthEmployer, healthPolicy, healthOthers, healthKind, longTermCare, healthYear, healthRefund, sepStaff, sepRoth, sepRateBelow, sepSpecial, sepLate, sepOtherYear, itemizes, charity, marketplace, retirement, otherAdjustments, tips, overtime, carLoan, credits, otherTaxes, latePenalty, minimumTaxItems, withheld, askOtherPeriod, askNotUsResident, askMarried, askOtherStatus, askDependent, askOwnDependents, askRelative, askSenior, askBlind, askNotSoleOwner, askOtherBusiness, askNotActive, askOwnWork, askSpecialWork, askFormerEmployer, askCooperative, askLossesCarried, askForeign, askInventory, askSpecialIncome, askReceiptsWrong, askRefunds, askExpensesWrong, askOwnCosts, askPaymentsWrong, askExtensionPayment, askWages, askInvestments, askOtherIncome, askScheduleK1, askHealthEmployer, askHealthPolicy, askHealthOthers, askHealthKind, askLongTermCare, askHealthYear, askHealthRefund, askSepStaff, askSepRoth, askSepRateBelow, askSepSpecial, askSepLate, askSepOtherYear, askItemizes, askCharity, askMarketplace, askRetirement, askOtherAdjustments, askTips, askOvertime, askCarLoan, askCredits, askOtherTaxes, askLatePenalty, askMinimumTaxItems, askWithheld, receiptsLine, expensesLine, netProfit, netEarnings, socialSecurityPart, medicarePart, selfEmployment, halfSelfEmployment, earnedIncome, sepLimit, sepLine, sepAboveLimit, premiumsLine, healthLine, adjustments, adjustedIncome, creditPossible, standardAmount, taxableBefore, simpleForm, businessIncome, fifthOfBusiness, fifthOfTaxable, smallestDeduction, businessDeduction, taxableAmount, taxLine, minimumTax, additionalMedicare, otherTaxesLine, totalTax, paymentsLine, overpaid, balanceDue, expensesDeductible, ownBusiness, ownPayments, noPenalty, federalOnly, roundedLines}
 	return &FreelancerReturnAnswer{a, totalTax, overpaid, balanceDue}, nil
 }
 
@@ -2256,15 +2519,16 @@ var freelancerReturnSteps = []planStep{
 	{ID: "askOtherPeriod", Shown: "hidden", Period: "year"},
 	{ID: "askNotUsResident", Shown: "hidden", Period: "year"},
 	{ID: "askMarried", Shown: "hidden", Period: "year"},
-	{ID: "askSpouseItemizes", Shown: "hidden", Period: "year"},
 	{ID: "askOtherStatus", Shown: "hidden", Period: "year"},
 	{ID: "askDependent", Shown: "hidden", Period: "year"},
 	{ID: "askOwnDependents", Shown: "hidden", Period: "year"},
+	{ID: "askRelative", Shown: "hidden", Period: "year"},
 	{ID: "askSenior", Shown: "hidden", Period: "year"},
 	{ID: "askBlind", Shown: "hidden", Period: "year"},
 	{ID: "askNotSoleOwner", Shown: "hidden", Period: "year"},
 	{ID: "askOtherBusiness", Shown: "hidden", Period: "year"},
 	{ID: "askNotActive", Shown: "hidden", Period: "year"},
+	{ID: "askOwnWork", Shown: "hidden", Period: "year"},
 	{ID: "askSpecialWork", Shown: "hidden", Period: "year"},
 	{ID: "askFormerEmployer", Shown: "hidden", Period: "year"},
 	{ID: "askCooperative", Shown: "hidden", Period: "year"},
@@ -2273,14 +2537,30 @@ var freelancerReturnSteps = []planStep{
 	{ID: "askInventory", Shown: "hidden", Period: "year"},
 	{ID: "askSpecialIncome", Shown: "hidden", Period: "year"},
 	{ID: "askReceiptsWrong", Shown: "hidden", Period: "year"},
+	{ID: "askRefunds", Shown: "hidden", Period: "year"},
 	{ID: "askExpensesWrong", Shown: "hidden", Period: "year"},
+	{ID: "askOwnCosts", Shown: "hidden", Period: "year"},
 	{ID: "askPaymentsWrong", Shown: "hidden", Period: "year"},
+	{ID: "askExtensionPayment", Shown: "hidden", Period: "year"},
 	{ID: "askWages", Shown: "hidden", Period: "year"},
 	{ID: "askInvestments", Shown: "hidden", Period: "year"},
 	{ID: "askOtherIncome", Shown: "hidden", Period: "year"},
+	{ID: "askScheduleK1", Shown: "hidden", Period: "year"},
+	{ID: "askHealthEmployer", Shown: "hidden", Period: "year"},
+	{ID: "askHealthPolicy", Shown: "hidden", Period: "year"},
+	{ID: "askHealthOthers", Shown: "hidden", Period: "year"},
+	{ID: "askHealthKind", Shown: "hidden", Period: "year"},
+	{ID: "askLongTermCare", Shown: "hidden", Period: "year"},
+	{ID: "askHealthYear", Shown: "hidden", Period: "year"},
+	{ID: "askHealthRefund", Shown: "hidden", Period: "year"},
+	{ID: "askSepStaff", Shown: "hidden", Period: "year"},
+	{ID: "askSepRoth", Shown: "hidden", Period: "year"},
+	{ID: "askSepRateBelow", Shown: "hidden", Period: "year"},
+	{ID: "askSepSpecial", Shown: "hidden", Period: "year"},
+	{ID: "askSepLate", Shown: "hidden", Period: "year"},
+	{ID: "askSepOtherYear", Shown: "hidden", Period: "year"},
 	{ID: "askItemizes", Shown: "hidden", Period: "year"},
 	{ID: "askCharity", Shown: "hidden", Period: "year"},
-	{ID: "askHealthInsurance", Shown: "hidden", Period: "year"},
 	{ID: "askMarketplace", Shown: "hidden", Period: "year"},
 	{ID: "askRetirement", Shown: "hidden", Period: "year"},
 	{ID: "askOtherAdjustments", Shown: "hidden", Period: "year"},
@@ -2289,6 +2569,7 @@ var freelancerReturnSteps = []planStep{
 	{ID: "askCarLoan", Shown: "hidden", Period: "year"},
 	{ID: "askCredits", Shown: "hidden", Period: "year"},
 	{ID: "askOtherTaxes", Shown: "hidden", Period: "year"},
+	{ID: "askLatePenalty", Shown: "hidden", Period: "year"},
 	{ID: "askMinimumTaxItems", Shown: "hidden", Period: "year"},
 	{ID: "askWithheld", Shown: "hidden", Period: "year"},
 	{ID: "receiptsLine", Shown: "income", Label: "Gross receipts", Form: "Schedule C, line 1", Note: "Your total, rounded to whole dollars.", Period: "year", Rule: "WholeDollars", Settles: "year", PeriodLaw: "IRC 441(a)"},
@@ -2299,12 +2580,19 @@ var freelancerReturnSteps = []planStep{
 	{ID: "medicarePart", Shown: "income", Label: "Medicare part", Form: "Schedule SE, line 11", Note: "2.9% of net earnings.", Period: "year", Rule: "ScheduleSeMedicare", Settles: "year", PeriodLaw: "IRC 1401(a)"},
 	{ID: "selfEmployment", Shown: "result", Label: "Self-employment tax", Form: "Schedule SE, line 12", Note: "The two parts added.", Period: "year"},
 	{ID: "halfSelfEmployment", Shown: "income", Label: "Deductible half of self-employment tax", Form: "Schedule SE, line 13; Schedule 1, line 15", Note: "Half of the self-employment tax.", Period: "year", Rule: "ScheduleSeDeduction", Settles: "year", PeriodLaw: "IRC 441(a)"},
-	{ID: "adjustedIncome", Shown: "result", Label: "Adjusted gross income", Form: "Form 1040, line 11a", Note: "Net profit less the deductible half of self-employment tax.", Period: "year"},
+	{ID: "earnedIncome", Shown: "income", Label: "Earned income before the deductions", Form: "Pub. 560 worksheet, step 3; Form 7206, line 8", Note: "Net profit less the deductible half of self-employment tax. Self-employment tax itself does not change with a SEP or with health insurance.", Period: "year"},
+	{ID: "sepLimit", Shown: "income", Label: "Most that can go into a SEP", Form: "Pub. 560 worksheet, step 21", Note: "20% of earned income, at most $72,000. This is the same as 25% of what is left after the contribution.", Period: "year", Rule: "SepDeductionLimit", Settles: "year", PeriodLaw: "IRC 441(a)"},
+	{ID: "sepLine", Shown: "income", Label: "SEP contribution", Form: "Schedule 1, line 16; Form 7206, line 9", Note: "Your total, rounded to whole dollars. More than the limit is refused.", Period: "year", Rule: "WholeDollars", Settles: "year", PeriodLaw: "IRC 441(a)"},
+	{ID: "sepAboveLimit", Shown: "hidden", Period: "year"},
+	{ID: "premiumsLine", Shown: "income", Label: "Health insurance premiums", Form: "Form 7206, line 3", Note: "Your total, rounded to whole dollars.", Period: "year", Rule: "WholeDollars", Settles: "year", PeriodLaw: "IRC 441(a)"},
+	{ID: "healthLine", Shown: "income", Label: "Self-employed health insurance deduction", Form: "Form 7206, line 14; Schedule 1, line 17", Note: "The smaller of the premiums and the earned income after the SEP.", Period: "year", Rule: "Form7206Deduction", Settles: "year", PeriodLaw: "IRC 441(a)"},
+	{ID: "adjustments", Shown: "income", Label: "Adjustments to income", Form: "Schedule 1, line 26; Form 1040, line 10", Note: "Half of self-employment tax, the SEP contribution and the health insurance deduction added.", Period: "year"},
+	{ID: "adjustedIncome", Shown: "result", Label: "Adjusted gross income", Form: "Form 1040, line 11a", Note: "Net profit less the adjustments.", Period: "year"},
 	{ID: "creditPossible", Shown: "hidden", Period: "year", Rule: "EarnedIncomeCreditPossible", Settles: "year", PeriodLaw: "IRC 441(a)"},
 	{ID: "standardAmount", Shown: "income", Label: "Standard deduction", Form: "Form 1040, line 12e", Note: "The amount for a single person under 65.", Period: "year", Rule: "StandardDeduction", Settles: "year", PeriodLaw: "IRC 441(a)"},
 	{ID: "taxableBefore", Shown: "income", Label: "Taxable income before the business income deduction", Form: "Form 8995, line 11", Note: "Adjusted gross income less the standard deduction, not below zero.", Period: "year"},
 	{ID: "simpleForm", Shown: "hidden", Period: "year", Rule: "Form8995Allowed", Settles: "year", PeriodLaw: "IRC 441(a)"},
-	{ID: "businessIncome", Shown: "income", Label: "Qualified business income", Form: "Form 8995, lines 2 and 4", Note: "Net profit less the deductible half of self-employment tax.", Period: "year"},
+	{ID: "businessIncome", Shown: "income", Label: "Qualified business income", Form: "Form 8995, lines 2 and 4", Note: "Net profit less the deductible half of self-employment tax, the SEP contribution and the health insurance deduction. All three belong to the business.", Period: "year", Rule: "Form8995BusinessIncome", Settles: "year", PeriodLaw: "IRC 441(a)"},
 	{ID: "fifthOfBusiness", Shown: "income", Label: "20% of business income", Form: "Form 8995, line 5", Note: "A fifth of qualified business income.", Period: "year", Rule: "Form8995TwentyPercent", Settles: "year", PeriodLaw: "IRC 441(a)"},
 	{ID: "fifthOfTaxable", Shown: "income", Label: "20% of taxable income", Form: "Form 8995, line 14", Note: "A fifth of taxable income before the deduction. The deduction cannot be more, except for the minimum.", Period: "year", Rule: "Form8995TwentyPercent", Settles: "year", PeriodLaw: "IRC 441(a)"},
 	{ID: "smallestDeduction", Shown: "income", Label: "Minimum deduction", Form: "Form 8995, line 16", Note: "$400 for an active business with at least $1,000 of business income.", Period: "year", Rule: "Form8995Minimum", Settles: "year", PeriodLaw: "IRC 441(a)"},
@@ -2318,7 +2606,7 @@ var freelancerReturnSteps = []planStep{
 	{ID: "paymentsLine", Shown: "income", Label: "Estimated tax payments", Form: "Form 1040, line 26", Note: "Your total, rounded to whole dollars.", Period: "year", Rule: "WholeDollars", Settles: "year", PeriodLaw: "IRC 441(a)"},
 	{ID: "overpaid", Shown: "result", Label: "Overpaid", Form: "Form 1040, line 34", Note: "Payments less total tax, if that is more than zero.", Period: "year"},
 	{ID: "balanceDue", Shown: "result", Label: "Amount you owe", Form: "Form 1040, line 37", Note: "Total tax less payments, if that is more than zero.", Period: "year"},
-	{ID: "expensesDeductible", Shown: "assumption", Label: "The receipts are all of the business's income for 2026, less refunds to customers. The expenses are deductible in 2026 and within the limits for meals, vehicles, a home office and equipment.", Period: "year"},
+	{ID: "expensesDeductible", Shown: "assumption", Label: "The receipts are all of the business's income for 2026, and no customer got money back. The expenses are deductible in 2026 and within the limits for meals, vehicles, a home office and equipment.", Period: "year"},
 	{ID: "ownBusiness", Shown: "assumption", Label: "Your customers treat you as an independent business, and rightly so: you are not their employee.", Period: "year"},
 	{ID: "ownPayments", Shown: "assumption", Label: "The payments are your own estimated tax for 2026, with any overpayment from 2025 that was applied to it.", Period: "year"},
 	{ID: "noPenalty", Shown: "assumption", Label: "The penalty for paying too little estimated tax during the year (Form 1040, line 38) is not worked out.", Period: "year"},

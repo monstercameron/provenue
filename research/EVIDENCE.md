@@ -5,10 +5,10 @@ Not all proved rules are equally well supported. A theorem always gives three th
 
 | Shape | Rules | with a theorem about this rule or at most two others | reached by outside cases | second specification from the law | none of the last two |
 |---|---:|---:|---:|---:|---:|
-| compound | 223 | 197 | 35 | 18 | 170 |
+| compound | 226 | 200 | 35 | 18 | 173 |
 | table | 83 | 53 | 13 | 2 | 68 |
 | rate | 85 | 68 | 11 | 0 | 74 |
-| **All** | 391 | 318 | 59 | 20 | 312 |
+| **All** | 394 | 321 | 59 | 20 | 315 |
 
 The shape is read from the printed rule by a script (`tools/evidence.py`). "Second specification" means a program written from the law by an agent of another provider that saw our list of inputs, but neither the rule nor our research (`bench/hard20/`). Because of the inputs these twenty do not count as "independently specified" below.
 
@@ -18,11 +18,11 @@ They are defined in [PROCESS.md](../proofs/PROCESS.md). They are separate facts 
 
 | Mark | compound | table | rate | All rules |
 |---|---:|---:|---:|---:|
-| Go matches the rule | 223 | 83 | 85 | 391 of 391 |
-| Answer fixed | 215 | 83 | 84 | 382 of 391 |
-| Independently specified | 0 | 0 | 0 | 0 of 391 |
-| Checked against official results | 27 | 11 | 9 | 47 of 391 |
-| Professionally reviewed | 0 | 0 | 0 | 0 of 391 |
+| Go matches the rule | 226 | 83 | 85 | 394 of 394 |
+| Answer fixed | 218 | 83 | 84 | 385 of 394 |
+| Independently specified | 0 | 0 | 0 | 0 of 394 |
+| Checked against official results | 27 | 11 | 9 | 47 of 394 |
+| Professionally reviewed | 0 | 0 | 0 | 0 of 394 |
 
 - **Go matches the rule**: `make verify` checks it for every rule.
 - **Answer fixed**: a theorem in `proofs/Agreement/` says that the rule equals a second definition for every accepted input, and Lean checks that this definition does not reach the rule or its constants. The definitions were written by the agent that had read the rules. So the mark finds a wrong step in a calculation; it does not find a fact that the rule forgot to ask for or a passage that was misread. A rule for which somebody else found such a misreading loses the mark (`proofs/Agreement/Open.lean`).
@@ -137,6 +137,9 @@ They are defined in [PROCESS.md](../proofs/PROCESS.md). They are separate facts 
 | `ScheduleSeMedicare` | compound | yes | **no** | no | no | no | no list | 0 | 0 |  |
 | `ScheduleSeDeduction` | rate | yes | yes, [`lineSeHalf_fixed`](../proofs/Agreement/Federal/Return.lean) | no | no | no | no list | 0 | 0 |  |
 | `Form8959SelfEmployment` | compound | yes | yes, [`lineAddMed_fixed`](../proofs/Agreement/Federal/Return.lean) | no | no | no | no list | 1 | 0 |  |
+| `SepDeductionLimit` | compound | yes | yes, [`lineSepLimit_fixed`](../proofs/Agreement/Federal/Return.lean) | no | no | no | no list | 1 | 0 |  |
+| `Form7206Deduction` | compound | yes | yes, [`lineHealth_fixed`](../proofs/Agreement/Federal/Return.lean) | no | no | no | no list | 1 | 0 |  |
+| `Form8995BusinessIncome` | compound | yes | yes, [`lineQbiIncome_fixed`](../proofs/Agreement/Federal/Return.lean) | no | no | no | no list | 1 | 0 |  |
 | `Form8995TwentyPercent` | compound | yes | yes, [`lineTwenty_fixed`](../proofs/Agreement/Federal/Return.lean) | no | no | no | no list | 1 | 0 |  |
 | `Form8995Minimum` | compound | yes | yes, [`lineQbiMin_fixed`](../proofs/Agreement/Federal/Return.lean) | no | no | no | no list | 1 | 0 |  |
 | `Form8995Allowed` | compound | yes | yes, [`lineQbiSimple_fixed`](../proofs/Agreement/Federal/Return.lean) | no | no | no | no list | 1 | 0 |  |

@@ -100,6 +100,8 @@ def planPoint (p : Plan) : StateM Nat (List Int × List (List Int)) := do
     return ((p.inputs.zip ρ).map fun (i, v) => 
       if freelancerScope.any (·.id = i.name) then 0
       else if i.name = "grossReceipts" then 2000000 + v % 24000000
+      -- mostly below the limit for a SEP, or few points would be accepted
+      else if i.name = "sepContribution" then v % 1000000
       else v % 2000000, [])
   if p.rows = "" then return (ρ, [])
   let n ← modifyGet fun s => ((s / 65536) % 4, s)

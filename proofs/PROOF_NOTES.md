@@ -86,7 +86,7 @@ inputs. Each record in `research/` states when a tax applies; a tax professional
 
 # The theorems
 
-502 headline theorems with notes, 247 supporting lemmas, 391 shipped rules.
+505 headline theorems with notes, 248 supporting lemmas, 394 shipped rules.
 
 ## The rule language and its two meanings
 
@@ -1488,17 +1488,6 @@ theorem piece_taxes_exact (n : Int) :
     nfaYear.rule.run [n, 0] = 100000 * n ∧ nfaYear.rule.run [n, 1] = 50000 * n ∧ nfaYear.rule.run [n, 2] = 50000 * n
 ```
 
-### Passenger tax on either kind of voyage
-
-- **Law:** IRC 4471(a),(c), 4472(1).
-- **Says:** each passenger counted once costs $3, independently of the voyage branch.
-- **Why:** capacity changes which trips count but never the rate.
-- **Limits:** the itinerary, manifest and offshore games are conditions.
-
-```lean
-theorem ship_all (n k : Int) : ship.run [n,k] = shipBase.rule.run [n]
-```
-
 ### Foreign insurance: a started dollar of premium counts in full
 
 - **Law:** IRC 4371: "on each dollar, or fractional part thereof, of the premium paid".
@@ -1546,7 +1535,7 @@ theorem betting_correct (n m : Int) :
 ```lean
 theorem excise_rates :
     airCargo.rule.run [100000] = 6250 ∧ phone.rule.run [100000] = 3000 ∧ tanning.rule.run [100000] = 10000 ∧ ozoneProduct.rule.run [100000] = 1000 ∧
-    remittance.run [100000, 0] = 1000 ∧ harbor.rule.run [100000] = 125 ∧ ship.run [100,0] = 30000 ∧
+    remittance.run [100000, 0] = 1000 ∧ harbor.rule.run [100000] = 125 ∧ ship.rule.run [100] = 30000 ∧
     ([0, 1, 2, 3, 4].map fun k => sport.rule.run [100000, k]) = [10000, 3000, 3000, 11000, 11000] ∧
     ([0, 1].map fun k => guns.run [100000, k, 50, 0]) = [10000, 11000] ∧ ([0, 1].map fun k => wager.rule.run [100000, k]) = [250, 2000] ∧
     ([0, 1, 2].map fun k => foreignInsurance.run [100000, k]) = [4000, 1000, 1000]
@@ -2274,7 +2263,8 @@ The other rules answer to the cent. A filed return is different in two ways. Fil
 IRC 6102(a)(2)), so an amount that a later line uses is already rounded. And a person who does not itemize and has less than $100,000 of taxable income must take the tax from the official Tax Table (IRC 3(a)),
 which taxes the middle of a row, not the exact income.
 
-Every rule here is one such line. Amounts stay in cents, as everywhere in the kernel; the results are multiples of 100. The instructions quoted are the IRS draft of November 2026, the forms and the Tax Table are final.
+Every rule here is one such line. Amounts stay in cents, as everywhere in the kernel; the results are multiples of 100. The forms and the Tax Table quoted are final, with one exception: Form 8995 for 2026 exists only as an IRS draft
+(November 2026). Pub. 560 and the instructions for Form 1040, from which the SEP worksheet and the notes on rounding come, are drafts as well.
 
 ### A line in whole dollars is the nearest whole dollar, and 50 cents go up
 
@@ -2289,9 +2279,9 @@ theorem lineWhole_correct (a : Int) : WholeOf (lineWhole.run [a]) a 1 ∧ lineWh
 ### Schedule SE in whole dollars: each line is the nearest dollar to what the law says of the line before
 
 - **Law:** IRC 1402(a)(12), (b)(1), (b)(2); 1401(a), (b)(1); 164(f)(1); Schedule SE (2026), lines 4a to 13.
-- **Says:** net earnings are the nearest dollar to 92.35% of the profit, and zero exactly when 92.35% is less than $400 before rounding; the Social Security part is 12.4% of the smaller of net earnings and $184,500 less wages; the Medicare part is 2.9% of net earnings; the deduction is half of the tax. Each to the nearest dollar, halves up.
+- **Says:** for the profit on line 3, which adds all businesses and farms, net earnings are the nearest dollar to 92.35% of it, and zero exactly when 92.35% is less than $400 before rounding; the Social Security part is 12.4% of the smaller of net earnings and $184,500 less wages; the Medicare part is 2.9% of net earnings; the deduction is half of the tax. Each to the nearest dollar, halves up.
 - **Why:** this is how a return is filed. It fixes all four results for every input.
-- **Limits:** the farm and nonfarm optional methods and church employee income are not here. At a profit of $433 the printed form, rounded line by line, would call $400 of net earnings taxable; the statute does not.
+- **Limits:** the wage base of $184,500 is that of 2026. The farm and nonfarm optional methods and church employee income are not here. The conditions of the rules say so. At a profit of $433 the printed form, rounded line by line, would call $400 of net earnings taxable; the statute does not.
 
 ```lean
 theorem lineSe_correct (p n w t : Int) :
@@ -2315,6 +2305,7 @@ theorem lineAddMed_correct (n : Int) : WholeOf (lineAddMed.run [n]) (max 0 (n - 
 - **Law:** IRC 199A(a), (b)(3)(A), (i); Form 8995 (2026): "at or below $201,750 ($201,775 if married filing separately; $403,500 if married filing jointly)".
 - **Says:** lines 5 and 14 are the nearest dollar to a fifth; line 16 is $400 exactly when business income is at least $1,000 and zero otherwise; the form may be used exactly when taxable income does not exceed the limit of the filing status.
 - **Why:** one dollar over the limit starts another computation, with wages and property. The answer must change there and nowhere else.
+- **Limits:** the theorem fixes the test of the amounts. Two other facts decide as well and are conditions of the rules: a patron of an agricultural or horticultural cooperative may not use Form 8995 at any income, and the $400 need a business in which the person materially participates.
 
 ```lean
 theorem line8995_correct (a s : Int) :
@@ -2322,14 +2313,53 @@ theorem line8995_correct (a s : Int) :
     (lineQbiSimple.run [a, s] = 1 ↔ a ≤ if s = 1 then 40350000 else if s = 3 then 20177500 else 20175000) ∧ (lineQbiSimple.run [a, s] = 1 ∨ lineQbiSimple.run [a, s] = 0)
 ```
 
-### An earned income credit is ruled out exactly from $19,540 of income on
+### For 2026 and without children, an earned income credit is ruled out exactly when adjusted gross income or earned income reaches $19,540
 
-- **Law:** IRC 32(a)(2), (b); Rev. Proc. 2025-32, sec. 4.06: completed phaseout amount without children, not a joint return, $19,540.
-- **Says:** the answer is 1 below $19,540 and 0 from there on.
-- **Why:** a calculator that does not compute this credit must notice when it could be due. Below the limit it refuses.
+- **Law:** IRC 32(a)(2)(B): the credit falls with "the adjusted gross income (or, if greater, the earned income)"; Rev. Proc. 2025-32, sec. 4.06: completed phaseout amount without children, not a joint return, $19,540.
+- **Says:** the answer is 1 when both amounts are below $19,540 and 0 as soon as one of them is not.
+- **Why:** a calculator that does not compute this credit must notice when it could be due. Below the limit it refuses. Health insurance and a SEP lower adjusted gross income but not earned income, so looking at adjusted gross income alone would refuse people who cannot get the credit.
+- **Limits:** the amount of 2026, for a person without a qualifying child who does not file a joint return. The conditions of the rule say so.
 
 ```lean
-theorem lineEic_correct (a : Int) : lineEic.run [a] = if a < 1954000 then 1 else 0
+theorem lineEic_correct (a e : Int) : lineEic.run [a, e] = if a < 1954000 ∧ e < 1954000 then 1 else 0
+```
+
+### The SEP limit is 25% of what is left after the contribution, at most $72,000, to the nearest dollar
+
+- **Law:** IRC 404(h)(1)(C): "shall not exceed 25 percent of the compensation"; 404(a)(8)(D) and 401(c)(2)(A)(v): the compensation of an owner is earned income after this very deduction; 415(c)(1)(A) and Notice 2025-67: $72,000; Pub. 560 (2026), ch. 5: the worksheet, whose example rounds to whole dollars.
+- **Says:** for n cents of net profit less half of self-employment tax the limit is n/5 to the nearest dollar, or $72,000 if that is less. Every contribution in whole dollars that keeps to the words of the statute, that is c ≤ 25% of (n - c) and c ≤ $72,000, is within the limit. In the other direction, a contribution within the limit is at most 62.5 cents above 25% of (n - c), which is the rounding.
+- **Why:** the statute defines the limit through itself. The theorem shows that the 20% of the IRS worksheet is that limit and not another one.
+- **Limits:** one plan, for the owner only, at the full rate of 25%. The $360,000 of compensation that may be counted is in the rule and never decides, because 25% of it is $90,000.
+
+```lean
+theorem lineSep_correct (n : Int) :
+    (∃ m, WholeOf m n 5 ∧ lineSepLimit.run [n] = min m 7200000) ∧
+    (∀ k, 100 * (100 * k) ≤ 25 * (n - 100 * k) → 100 * k ≤ 7200000 → 100 * k ≤ lineSepLimit.run [n]) ∧
+    (∀ c, c ≤ lineSepLimit.run [n] → 1000 * c ≤ 250 * (n - c) + 62500 ∧ c ≤ 7200000)
+```
+
+### The health insurance deduction is the largest amount that neither the premiums nor the earned income is below
+
+- **Law:** IRC 162(l)(1), (l)(2)(A): no deduction "to the extent that the amount of such deduction exceeds the taxpayer's earned income"; 401(c)(2)(A)(v), (vi); Form 7206 (2026), lines 8 to 14.
+- **Says:** if the SEP deduction is at most the net profit less half of self-employment tax, the deduction is at most the premiums and at most what is left after the SEP, and no larger amount has both properties. If the SEP deduction were more than that, nothing would be deducted.
+- **Why:** a deduction above earned income is the usual mistake in a year with a small profit.
+- **Limits:** premiums for long-term care and policies with a premium tax credit follow other limits. The conditions of the rule name them.
+
+```lean
+theorem lineHealth_correct (p e s : Int) (hp : 0 ≤ p) :
+    (s ≤ e → lineHealth.run [p, e, s] ≤ p ∧ lineHealth.run [p, e, s] ≤ e - s ∧ ∀ c, c ≤ p → c ≤ e - s → c ≤ lineHealth.run [p, e, s]) ∧ (e < s → lineHealth.run [p, e, s] = 0)
+```
+
+### Qualified business income falls by each of the three deductions of the owner, dollar for dollar
+
+- **Law:** 26 CFR 1.199A-3(b)(1)(vi): the deductible part of self-employment tax, "the self-employed health insurance deduction under section 162(l), and the deduction for contributions to qualified retirement plans under section 404" belong to the business.
+- **Says:** business income plus the three deductions is the net profit, as long as the profit covers them; otherwise business income is zero.
+- **Why:** leaving one of them out makes the business income deduction too large by a fifth of it.
+- **Limits:** one business, so nothing has to be divided.
+
+```lean
+theorem lineQbiIncome_correct (p h s x : Int) :
+    (h + s + x ≤ p → lineQbiIncome.run [p, h, s, x] + h + s + x = p) ∧ (p < h + s + x → lineQbiIncome.run [p, h, s, x] = 0)
 ```
 
 ### Income tax on Form 1040, line 16: below $100,000 the tax on the middle of the table row, from there on the exact tax, to the nearest dollar
@@ -2337,7 +2367,7 @@ theorem lineEic_correct (a : Int) : lineEic.run [a] = if a < 1954000 then 1 else
 - **Law:** IRC 3(a)(1) ("In lieu of the tax imposed by section 1 ... a tax determined under tables"); Tax Table and Tax Computation Worksheet (Pub. 1040, 2026).
 - **Says:** a taxable income below $100,000 lies in its row, and the tax is the rate schedule applied to the middle of that row, to the nearest dollar with halves up; from $100,000 on it is the schedule applied to the income itself. The example printed in the table comes out: $2,543 for a couple with $25,300, and $2,791 for a single person.
 - **Why:** a filer without itemized deductions must use the table, so an exact computation gives a wrong line 16, by up to $6 at 24%.
-- **Limits:** that the official table is computed this way is confirmed by comparing all of its cells (bench/return), not by the statute, which leaves the form of the table to the Secretary.
+- **Limits:** that the official table is computed this way is confirmed by comparing the first and the last whole dollar of every row and status (bench/return), not by the statute, which leaves the form of the table to the Secretary.
 
 ```lean
 theorem lineTax_correct (t s : Int) (h : 0 ≤ t) :
@@ -2391,12 +2421,12 @@ theorem accuracy_rates_correct (x : Int) (n : Nat) (h : n < 6) :
 - **Law:** IRC 6662(d)(1)(A), (B), (C): "exceeds the greater of ... 10 percent of the tax required to be shown ... or $5,000"; for corporations "exceeds the lesser of" 10 percent (or, if greater, $10,000) and $10,000,000.
 - **Says:** the flag is 1 exactly when the understatement is above the larger of 10% (5% with a QBI deduction) of the correct tax and $5,000. For a corporation it is 1 exactly when the understatement is above the smaller of $10,000,000 and the larger of 10% and $10,000. The comparison is exact, without rounding.
 - **Why:** the QBI line matters most here: nearly every profitable small business owner claims that deduction and so has half the margin of an employee.
-- **Limits:** these three comparisons use zero reductions. The general theorem handles supported reductions.
+- **Limits:** amounts with substantial authority or disclosed on the return must be left out of the understatement first.
 
 ```lean
 theorem substantial_correct (u t : Int) :
-    (substantial.run [u, t, 0, 0,0,0] = 1 ↔ max (t * 10000) (500000 * 100000) < u * 100000) ∧ (substantial.run [u, t, 1, 0,0,0] = 1 ↔ max (t * 5000) (500000 * 100000) < u * 100000) ∧
-    (substantial.run [u, t, 2, 0,0,0] = 1 ↔ min (max (t * 10000) (1000000 * 100000)) (1000000000 * 100000) < u * 100000)
+    (substantial.run [u, t, 0, 0] = 1 ↔ max (t * 10000) (500000 * 100000) < u * 100000) ∧ (substantial.run [u, t, 1, 0] = 1 ↔ max (t * 5000) (500000 * 100000) < u * 100000) ∧
+    (substantial.run [u, t, 2, 0] = 1 ↔ min (max (t * 10000) (1000000 * 100000)) (1000000000 * 100000) < u * 100000)
 ```
 
 ### The QBI deduction halves the room for error
@@ -2406,7 +2436,7 @@ theorem substantial_correct (u t : Int) :
 - **Why:** a concrete case for the difference between the three tests.
 
 ```lean
-theorem substantial_examples : [0, 1, 2].map (fun k => substantial.run [600000, 10000000, k, 0,0,0]) = [0, 1, 0] ∧ [0, 1, 2].map (fun k => substantial.run [500000, 10000000, k, 0,0,0]) = [0, 0, 0]
+theorem substantial_examples : [0, 1, 2].map (fun k => substantial.run [600000, 10000000, k, 0]) = [0, 1, 0] ∧ [0, 1, 2].map (fun k => substantial.run [500000, 10000000, k, 0]) = [0, 0, 0]
 ```
 
 ### Bounced payment: never more than the payment, and no jump at $1,250
@@ -2594,10 +2624,10 @@ theorem factoring_correct (a p : Int) :
 
 ```lean
 theorem healthFailure_correct (n d x k : Int) (hn : 0 ≤ n) (hd : 0 ≤ d) (hx : 0 ≤ x) :
-    planFailure.run [n, d, 0, k, 0, 0,0,0,0,0] = d * (n * 10000) ∧ cobra.run [1, d, 0, k, 0, 0] = d * 10000 ∧ (2 ≤ n → cobra.run [n, d, 0, k, 0, 0] = d * 20000) ∧
-    planFailure.run [n, d, x, 0, 0, 0,0,0,0,0] = max 0 (d - x) * (n * 10000) ∧ planFailure.run [n, d, x, k, 0, 0,0,0,0,0] ≤ d * (n * 10000) ∧ cobra.run [n, d, x, k, 0, 0] ≤ d * min (n * 10000) 20000 ∧
-    (d ≤ x → planFailure.run [n, d, x, 1, 0, 0,0,0,0,0] = min (n * 250000) (d * (n * 10000)) ∧ planFailure.run [n, d, x, 2, 0, 0,0,0,0,0] = min (n * 1500000) (d * (n * 10000))) ∧
-    planFailure.run [50, 30, 0, 0, 0, 0,0,0,0,0] = 15000000 ∧ cobra.run [4, 30, 0, 0, 0, 0] = 600000
+    planFailure.run [n, d, 0, k, 0, 0] = d * (n * 10000) ∧ cobra.run [1, d, 0, k, 0, 0] = d * 10000 ∧ (2 ≤ n → cobra.run [n, d, 0, k, 0, 0] = d * 20000) ∧
+    planFailure.run [n, d, x, 0, 0, 0] = max 0 (d - x) * (n * 10000) ∧ planFailure.run [n, d, x, k, 0, 0] ≤ d * (n * 10000) ∧ cobra.run [n, d, x, k, 0, 0] ≤ d * min (n * 10000) 20000 ∧
+    (d ≤ x → planFailure.run [n, d, x, 1, 0, 0] = min (n * 250000) (d * (n * 10000)) ∧ planFailure.run [n, d, x, 2, 0, 0] = min (n * 1500000) (d * (n * 10000))) ∧
+    planFailure.run [50, 30, 0, 0, 0, 0] = 15000000 ∧ cobra.run [4, 30, 0, 0, 0, 0] = 600000
 ```
 
 ### Honest mistakes: at most 10% of last year's health plan cost, and at most $500,000
@@ -2620,7 +2650,7 @@ theorem failureCap_correct (t t' c c' : Int) (h : t ≤ t') (h' : c ≤ c') :
 - **Why:** reading "shall not be less than" as final would overcharge the smallest employers.
 
 ```lean
-theorem healthFailure_minimum_capped : planFailure.run [1, 100, 100, 1, 0, 0,0,0,0,0] = 250000 ∧ failureCap.run [250000, 1000000, 1] = 100000
+theorem healthFailure_minimum_capped : planFailure.run [1, 100, 100, 1, 0, 0] = 250000 ∧ failureCap.run [250000, 1000000, 1] = 100000
 ```
 
 ### Retirement plan payouts: 10% unless refused, 20% without a choice, nothing on a direct transfer
@@ -2841,37 +2871,35 @@ theorem customs_factor :
 - **Law:** IRC 6662(d)(1), (m). Personal holding companies are excluded from the corporate test. The material assistance rule substitutes “1 percent” and disregards the QBI substitution.
 - **Says:** compare without rounding, using the ordinary floor for personal holding companies and overriding either percentage for a qualifying energy disallowance.
 - **Why:** the corporate floor alone would protect a personal holding company with a $7,500 understatement on $30,000 of tax.
-- **Limits:** a prepared penalty worksheet must support any reduction, including both disclosure and reasonable basis for the disclosure route.
+- **Limits:** the caller supplies the adjusted understatement.
 
 ```lean
-theorem substantial_all (u t k energy reduction basis : Int) :
-    substantial.run [u,t,k,energy,reduction,basis] =
+theorem substantial_all (u t k energy : Int) :
+    substantial.run [u,t,k,energy] =
       (let r := if energy = 1 then 1000 else if k = 1 then 5000 else 10000
        let floor := if k = 2 then 1000000 else 500000
        let bound := max (t * r) (floor * 100000)
-       let adjusted := if basis = 0 then u else u - reduction
-       if adjusted * 100000 ≤ (if k = 2 then min bound (1000000000 * 100000) else bound) then 0 else 1)
+       if u * 100000 ≤ (if k = 2 then min bound (1000000000 * 100000) else bound) then 0 else 1)
 ```
 
 ### Defenses and exceptions to manager and health plan taxes
 
-- **Law:** IRC 4958(a)(2), 4980B(d), 4980D(b)(3)(C), (c)(4), (d).
-- **Says:** the manager defense and the COBRA exclusions cancel the tax. Church plans keep the daily charge but have no examination minimum. A fully insured small employer owes nothing for insurer-only failures outside section 9811. Deduct only the waiver granted.
+- **Law:** IRC 4958(a)(2), 4980B(d), 4980D(b)(3)(C), (c)(4).
+- **Says:** the manager defense and the COBRA exclusions cancel the tax. Church plans keep the daily charge but have no examination minimum. Deduct only the waiver granted.
 - **Why:** the minimum otherwise reinstates $2,500 even where every day was excused.
 - **Limits:** the workforce test is for the event year, preserving earlier rights. A waiver here is the amount allocated to this failure.
 
 ```lean
-theorem special_defenses (a n d x k defense small exempt church waiver insured issuer staff newborn : Int) :
+theorem special_defenses (a n d x k defense small exempt church waiver : Int) :
     excessBenefitManager.run [a,defense] = (if defense = 1 then 0 else min ((a * 10000 + 50000) / 100000) 2000000) ∧
     cobra.run [n,d,x,k,small,exempt] =
       (if small = 1 then 0 else if exempt = 1 then 0 else
        max (max 0 (d - x) * min (n * 10000) 20000)
          (min (n * (if k = 0 then 0 else if k = 1 then 250000 else 1500000)) (d * min (n * 10000) 20000))) ∧
-    planFailure.run [n,d,x,k,church,waiver,insured,issuer,staff,newborn] =
+    planFailure.run [n,d,x,k,church,waiver] =
       (let floor := if church = 1 then 0 else if k = 0 then 0 else if k = 1 then 250000 else 1500000
        let charge := max (max 0 (d - x) * (n * 10000)) (min (n * floor) (d * (n * 10000)))
-       let net := if waiver = 0 then charge else max 0 (charge - waiver)
-       if insured = 1 then (if issuer = 1 then (if staff = 1 then (if newborn = 1 then net else 0) else net) else net) else net)
+       if waiver = 0 then charge else max 0 (charge - waiver))
 ```
 
 ### Nonperiodic withholding elections and identification
@@ -3150,7 +3178,7 @@ theorem leaveCredit_all (w p normal premium : Int) :
       ((if premium = 1 then w else min w normal) * (if 50 ≤ p then min (12500 + (p - 50) * 250) 25000 else 0) + 50000) / 100000
 ```
 
-Supporting lemmas: `nearCent`, `parachute_eval`, `golden_eval`, `endowment_eval`, `cobra_eval`, `planFailure_eval`, `railTier1_year_example`, `electPay_eval`, `branchAmount_eval`, `payout_nearest`, `substantial_reduction_example`, `holdingCompany_example`, `planFailure_insurer_example`, `managerDefense_example`, `smallEmployerCobra_example`, `churchPlan_example`, `missingTin_example`, `careReceipt_limit`, `noParticipant_example`, `golden_split_example`, `valuation_example`, `leaveCredit_example`.
+Supporting lemmas: `nearCent`, `parachute_eval`, `golden_eval`, `endowment_eval`, `cobra_eval`, `planFailure_eval`, `railTier1_year_example`, `electPay_eval`, `branchAmount_eval`, `payout_nearest`, `holdingCompany_example`, `managerDefense_example`, `smallEmployerCobra_example`, `churchPlan_example`, `missingTin_example`, `careReceipt_limit`, `noParticipant_example`, `golden_split_example`, `valuation_example`, `leaveCredit_example`.
 
 
 ## Federal income tax withholding, 2026
@@ -3638,18 +3666,6 @@ Law: s. 213.235 with Rule 12-3.0015 and TIPs 26ADM-02 and 26ADM-06 (interest), s
 (reemployment reports), s. 201.17 (stamp tax), s. 203.01(2) (gross receipts), s. 192.001(6), 193.072, 193.1554, 193.1555, 196.183, 197.162, 197.172 and 197.222 (property tax), art. VII s. 4 of the
 Florida Constitution as amended in November 2026, and ss. 605.0213, 607.0122, 607.193, 617.0122, 620.1109 (annual reports). Millage rates are inputs; the Miami-Dade ones belong to `MiamiDade/`.
 
-### Reemployment interest cannot exceed one percent for a calendar month
-
-- **Law:** s. 443.141(1)(a), TIP 26ADM-06.
-- **Says:** use the daily factor for the chosen period, capping the accumulated factor at 0.01 only for reemployment. Round to cents after applying the factor.
-- **Why:** 31 days at the 2025 rate exceed the ceiling. In January 2026 the daily product is lower.
-- **Limits:** treats each calendar month independently, including rounding.
-
-```lean
-theorem interest_by_tax (x d k t : Int) :
-    interest.run [x,d,k,t] = halfUp.run [x * lateFactor d k t, 1000000000]
-```
-
 ### The kernel derives every daily interest factor the Department publishes
 
 - **Law:** Rule 12-3.0015(3): a year "based on 365 days, and 366 days in a leap year"; the daily rate "will be carried out to nine decimal places"; factors printed in TIP 26ADM-06.
@@ -3672,8 +3688,8 @@ theorem interestFactor_published :
 
 ```lean
 theorem interest_correct (x d e : Int) (hx : 0 ≤ x) (hd : d ≤ e) :
-    Nearest (interest.run [x, d, 0, 0]) (x * d * 328767) 1000000000 ∧ (∀ k, k ≠ 0 → Nearest (interest.run [x, d, k, 0]) (x * d * 301370) 1000000000) ∧
-    (∀ k, interest.run [x, 0, k, 0] = 0) ∧ (∀ k, interest.run [x, d, k, 0] ≤ interest.run [x, e, k, 0])
+    Nearest (interest.run [x, d, 0]) (x * d * 328767) 1000000000 ∧ (∀ k, k ≠ 0 → Nearest (interest.run [x, d, k]) (x * d * 301370) 1000000000) ∧
+    (∀ k, interest.run [x, 0, k] = 0) ∧ (∀ k, interest.run [x, d, k] ≤ interest.run [x, e, k])
 ```
 
 ### All four official interest examples
@@ -3684,8 +3700,8 @@ theorem interest_correct (x d e : Int) (hx : 0 ≤ x) (hd : d ≤ e) :
 
 ```lean
 theorem interest_official :
-    interest.run [200000, 21, 2, 0] = 1266 ∧ interest.run [400000, 11, 0, 0] = 1447 ∧ interest.run [400000, 97, 1, 0] = 11693 ∧ interest.run [400000, 11, 0, 0] + interest.run [400000, 97, 1, 0] = 13140 ∧
-    interest.run [200000, 47, 1, 0] = 2833 ∧ interest.run [500000, 72, 0, 0] = 11836 ∧ interest.run [500000, 43, 1, 0] = 6479 ∧ interest.run [500000, 72, 0, 0] + interest.run [500000, 43, 1, 0] = 18315
+    interest.run [200000, 21, 2] = 1266 ∧ interest.run [400000, 11, 0] = 1447 ∧ interest.run [400000, 97, 1] = 11693 ∧ interest.run [400000, 11, 0] + interest.run [400000, 97, 1] = 13140 ∧
+    interest.run [200000, 47, 1] = 2833 ∧ interest.run [500000, 72, 0] = 11836 ∧ interest.run [500000, 43, 1] = 6479 ∧ interest.run [500000, 72, 0] + interest.run [500000, 43, 1] = 18315
 ```
 
 ### Splitting a period at a date where the rate does not change moves the interest by at most a cent
@@ -3696,14 +3712,14 @@ theorem interest_official :
 
 ```lean
 theorem interest_split (x d e k : Int) :
-    interest.run [x, d, k, 0] + interest.run [x, e, k, 0] - 1 ≤ interest.run [x, d + e, k, 0] ∧ interest.run [x, d + e, k, 0] ≤ interest.run [x, d, k, 0] + interest.run [x, e, k, 0] + 1
+    interest.run [x, d, k] + interest.run [x, e, k] - 1 ≤ interest.run [x, d + e, k] ∧ interest.run [x, d + e, k] ≤ interest.run [x, d, k] + interest.run [x, e, k] + 1
 ```
 
 ### Reemployment tax: the 1% a month ceiling does not matter at 11%, but it did at 12% in every 31-day month
 
 - **Law:** s. 443.141(1)(a): interest "calculated in accordance with s. 213.235, except that the rate of interest may not exceed 1 percent per month".
 - **Says:** at the 2026 factor, a month of 28 to 31 days costs less than 1%. At the 2025 factor a 31-day month costs 1.0191777%, above the ceiling, while 30 days cost 0.986301%.
-- **Why:** a finding. The Department prints one factor table and lists reemployment tax among the taxes it covers, without mentioning the ceiling. The reemployment branch now caps that factor.
+- **Why:** a finding. The Department prints one factor table and lists reemployment tax among the taxes it covers, without mentioning the ceiling. For 2026 and early 2027 `FloridaInterest` can be used for reemployment tax as it is; for 2025 it can overcharge by up to 0.02% of the tax for each 31-day month.
 - **Limits:** reads "per month" as each calendar month taken alone.
 
 ```lean
@@ -3770,7 +3786,7 @@ theorem underpayment_correct (x p k : Int) : (∃ q, Nearest q (x * 90000) (part
 theorem estimate_charges (x d : Int) :
     Nearest (estimatePenalty.run [x, d]) (x * d * 12000) (100000 * 365) ∧ estimateInterest.run [x, d, 0] = estimatePenalty.run [x, d] ∧
     Nearest (estimateInterest.run [x, d, 1]) (x * d * 12000) (100000 * 365) ∧ (∀ k ∈ [(2 : Int), 3, 4], Nearest (estimateInterest.run [x, d, k]) (x * d * 11000) (100000 * 365)) ∧
-    estimatePenalty.run [1000000, 335] = 110137 ∧ estimateInterest.run [1000000, 335, 2] = 100959 ∧ interest.run [1000000, 335, 1, 0] = 100959
+    estimatePenalty.run [1000000, 335] = 110137 ∧ estimateInterest.run [1000000, 335, 2] = 100959 ∧ interest.run [1000000, 335, 1] = 100959
 ```
 
 ### A late corporate return with $1 of tax due is penalised less than one with none
@@ -4056,7 +4072,7 @@ theorem filing_rates :
     tppNoReturn.rule.run [100000] = 25000 ∧ ([1, 7].map fun m => tppLate.rule.run [100000, m]) = [5000, 25000] ∧ tppOmitted.rule.run [100000] = 15000
 ```
 
-Supporting lemmas: `interest_reemployment_boundary`, `interest_eval`, `nonHomestead_eval`, `discountRate_eval`, `plan_now`, `planTotal_eval`, `delinquency_extension`.
+Supporting lemmas: `interest_eval`, `nonHomestead_eval`, `discountRate_eval`, `plan_now`, `planTotal_eval`, `delinquency_extension`.
 
 
 ## Florida taxes that only one industry pays
@@ -4894,20 +4910,6 @@ theorem commercialRent_zero (x r : Int) : commercialRent.run [x, r, 0] = 0 ∧ N
 theorem remoteSeller_correct (x p : Int) : (remoteSeller.run [x, p] = 1 ↔ p = 1 ∨ 10000000 < x) ∧ (remoteSeller.run [x, p] = 0 ↔ p ≠ 1 ∧ x ≤ 10000000) ∧ remoteSeller.run [5000000, 1] = 1
 ```
 
-### Where the car is rented and evidence of the first thirty days
-
-- **Law:** Rule 12A-16.002(5)(a)-(b), F.A.C.
-- **Says:** outside Florida the normal amount applies only for a term of at least twelve months with Florida papers and no documentary rebuttal. Otherwise it is zero.
-- **Why:** bringing a short rental into Florida is insufficient, and collecting on all long rentals misses documented continuous use elsewhere.
-- **Limits:** the rental record supplies calendar months separately from elapsed minutes.
-
-```lean
-theorem carSurcharge_location (m k a o y f e : Int) :
-    carSurcharge.run [m,k,a,o,y,f,e] =
-      if o = 1 then (if y = 1 then (if f = 1 then (if e = 1 then 0 else carSurcharge.run [m,k,a,0,0,0,0]) else 0) else 0)
-      else carSurcharge.run [m,k,a,0,0,0,0]
-```
-
 ### Rental car surcharge: so much per started 24 hours, for at most 30 days
 
 - **Law:** s. 212.0606(2) ("$2 per day or any part of a day", "only the first 30 days"), (3) ($1, same limit); Rule 12A-16.002(1)(b) ("day" means 24 consecutive hours).
@@ -4916,8 +4918,8 @@ theorem carSurcharge_location (m k a o y f e : Int) :
 
 ```lean
 theorem carSurcharge_correct (m a : Int) (hm : 1 ≤ m) :
-    ∃ d, Ceil d m 1440 ∧ carSurcharge.run [m, 0, a, 0, 0, 0, 0] = 200 * min d 30 ∧ carSurcharge.run [m, 1, a, 0, 0, 0, 0] = 100 * min d 30 ∧ carSurcharge.run [m, 0, a, 0, 0, 0, 0] = 2 * carSurcharge.run [m, 1, a, 0, 0, 0, 0] ∧
-      carSurcharge.run [m, 0, a, 0, 0, 0, 0] ≤ 6000 ∧ (m < 1440 → carSurcharge.run [m, 1, a, 0, 0, 0, 0] = 100)
+    ∃ d, Ceil d m 1440 ∧ carSurcharge.run [m, 0, a] = 200 * min d 30 ∧ carSurcharge.run [m, 1, a] = 100 * min d 30 ∧ carSurcharge.run [m, 0, a] = 2 * carSurcharge.run [m, 1, a] ∧
+      carSurcharge.run [m, 0, a] ≤ 6000 ∧ (m < 1440 → carSurcharge.run [m, 1, a] = 100)
 ```
 
 ### A car-sharing member pays $1 for 23 hours 59 minutes, $2 for 24 hours and $4 one minute later
@@ -4929,8 +4931,8 @@ theorem carSurcharge_correct (m a : Int) (hm : 1 ≤ m) :
 
 ```lean
 theorem carSurcharge_member (m : Int) (hm : 1 ≤ m) :
-    (m < 1440 → carSurcharge.run [m, 2, 0, 0, 0, 0, 0] = 100) ∧ (1440 ≤ m → ∃ d, Ceil d m 1440 ∧ carSurcharge.run [m, 2, 0, 0, 0, 0, 0] = 200 * d) ∧ carSurcharge.run [m, 1, 0, 0, 0, 0, 0] ≤ carSurcharge.run [m, 2, 0, 0, 0, 0, 0] ∧
-    carSurcharge.run [1439, 2, 0, 0, 0, 0, 0] = 100 ∧ carSurcharge.run [1440, 2, 0, 0, 0, 0, 0] = 200 ∧ carSurcharge.run [1441, 2, 0, 0, 0, 0, 0] = 400 ∧ carSurcharge.run [31 * 1440, 2, 0, 0, 0, 0, 0] = 6200 ∧ carSurcharge.run [31 * 1440, 0, 0, 0, 0, 0, 0] = 6000
+    (m < 1440 → carSurcharge.run [m, 2, 0] = 100) ∧ (1440 ≤ m → ∃ d, Ceil d m 1440 ∧ carSurcharge.run [m, 2, 0] = 200 * d) ∧ carSurcharge.run [m, 1, 0] ≤ carSurcharge.run [m, 2, 0] ∧
+    carSurcharge.run [1439, 2, 0] = 100 ∧ carSurcharge.run [1440, 2, 0] = 200 ∧ carSurcharge.run [1441, 2, 0] = 400 ∧ carSurcharge.run [31 * 1440, 2, 0] = 6200 ∧ carSurcharge.run [31 * 1440, 0, 0] = 6000
 ```
 
 ### A car-sharing member pays no surcharge at an airport; everybody else does
@@ -4940,8 +4942,8 @@ theorem carSurcharge_member (m : Int) (hm : 1 ≤ m) :
 - **Why:** the exception says "under this subsection", which is the one about car-sharing members. The earlier version charged the member $1.00.
 
 ```lean
-theorem carSurcharge_airport (m a : Int) : carSurcharge.run [m, 2, 1, 0, 0, 0, 0] = 0 ∧ carSurcharge.run [120, 2, 1, 0, 0, 0, 0] = 0 ∧ carSurcharge.run [m, 0, a, 0, 0, 0, 0] = carSurcharge.run [m, 0, 0, 0, 0, 0, 0] ∧
-    carSurcharge.run [m, 1, a, 0, 0, 0, 0] = carSurcharge.run [m, 1, 0, 0, 0, 0, 0]
+theorem carSurcharge_airport (m a : Int) : carSurcharge.run [m, 2, 1] = 0 ∧ carSurcharge.run [120, 2, 1] = 0 ∧ carSurcharge.run [m, 0, a] = carSurcharge.run [m, 0, 0] ∧
+    carSurcharge.run [m, 1, a] = carSurcharge.run [m, 1, 0]
 ```
 
 ### The three per-item fees are exact: $1.00 a tire, $1.50 a battery, 40 cents a prepaid sale
@@ -5016,7 +5018,7 @@ theorem salesMore_rates :
     ([1, 7].map fun p => salesHidden.rule.run [100000, p]) = [10000, 50000]
 ```
 
-Supporting lemmas: `serviceTax_eval`, `IncludedBy.eval`, `included_le`, `electricity_eval`, `boatTax_eval`, `carSurcharge_outside_examples`, `leaseholdValue_eval`.
+Supporting lemmas: `serviceTax_eval`, `IncludedBy.eval`, `included_le`, `electricity_eval`, `boatTax_eval`, `leaseholdValue_eval`.
 
 
 ## Florida taxes on communications, utilities, fuel and surplus lines insurance
@@ -6607,7 +6609,7 @@ The second specification below is written from the forms, line by line, in plain
 ### A plan that answers has kept every promise about its values
 
 - **Law:** none.
-- **Says:** if a plan accepts an input, then every step with a range that applies has a value inside that range, in the answer itself.
+- **Says:** if a plan accepts an input, then every step that has a range and no condition has a value inside that range, in the answer itself. A step with a condition, which some answers skip, is not covered; the freelancer's plan has none.
 - **Why:** a refusal is written as a range that a value must keep. This turns "the plan answered" into facts about the answer.
 
 ```lean
@@ -6627,35 +6629,74 @@ theorem freelancer_refuses (ρ : Env) (rows : List Env) (out : Env) (h : freelan
     ∀ q ∈ freelancerScope, freelancerPlan.get out q.id = 0
 ```
 
+### A SEP contribution above the limit is refused
+
+- **Law:** IRC 404(h)(1)(C) and 4972(a): what goes above the limit is not deductible this year and bears a tax of 10%; Pub. 560 (2026), ch. 5.
+- **Says:** whenever the engine answers, the SEP line in whole dollars is at most the limit line, which is 20% of net profit less half of self-employment tax and at most $72,000 (`lineSep_correct`).
+- **Why:** cutting the contribution down to the limit without a word would hide the tax on the excess and the amount that is carried to the next year.
+
+```lean
+theorem freelancer_sep_allowed (ρ : Env) (rows : List Env) (out : Env) (h : freelancerPlan.run ρ rows = some out) :
+    freelancerPlan.get out "sepLine" ≤ freelancerPlan.get out "sepLimit"
+```
+
 ### If the engine answers, every line is what the 2026 forms say
 
-- **Law:** Schedule C, Schedule SE, Form 8995, Form 8959 and Form 1040 (2026), with IRC 1(j)(2), 3(a), 63(c), 164(f), 199A, 1401 and 1402.
-- **Says:** take any accepted input whose amounts are r, c and p cents. Round them to whole dollars and work through `returnByForms`, which is written from the forms in plain arithmetic and uses none of the kernel's rules or rounding functions. Each of the 19 lines of the engine's answer is that number of dollars: profit, the lines of Schedule SE, both limits of the business income deduction, taxable income, tax, total, overpayment and balance due.
-- **Why:** this fixes the answer. A theorem about bounds or single lines would leave room for a line taken from the wrong place; here nothing is left open.
-- **Limits:** "what the forms say" is our transcription in `returnByForms`. It was compared with the calculator of an author who saw only the forms, and with every cell of the official Tax Table. The answer supposes that all scope questions were answered truthfully.
+- **Law:** Schedule C, Schedule SE, Schedule 1, Form 7206, Form 8995, Form 8959 and Form 1040 (2026) and the deduction worksheet of Pub. 560 (2026), with IRC 1(j)(2), 3(a), 63(c), 162(l), 164(f), 199A, 401(c), 404(h), 1401 and 1402.
+- **Says:** take the five amounts of any accepted input: receipts, expenses, estimated tax, health insurance premiums and SEP contribution. Round them to whole dollars and work through `returnByForms`, which is written from the forms in plain arithmetic and uses none of the kernel's rules or rounding functions. Each of the 30 lines of the engine's answer is that number of dollars: receipts, expenses, profit, the lines of Schedule SE, the SEP limit, the SEP and health insurance deductions, adjusted gross income, business income, the standard deduction, both limits of the business income deduction, taxable income, income tax, the other taxes, total, overpayment and balance due.
+- **Why:** this fixes the answer. A theorem about bounds or single lines would leave room for a line taken from the wrong place; here every line is fixed.
+- **Limits:** "what the forms say" is our transcription in `returnByForms`. Without the two deductions it was compared with the calculator of an author who saw only the forms, and the tax with the official Tax Table at the first and the last whole dollar of every row. For the two deductions there is no such second author yet; two tax models were compared instead (bench/return). The answer supposes that all scope questions were answered truthfully.
 
 ```lean
 theorem freelancer_correct (ρ : Env) (rows : List Env) (out : Env) (h : freelancerPlan.run ρ rows = some out) :
     let get := freelancerPlan.get out
     let f := returnByForms (nearestDollar (get "grossReceipts") 100) (nearestDollar (get "expenses") 100) (nearestDollar (get "estimatedPayments") 100)
-    get "netProfit" = 100 * f.c31 ∧ get "netEarnings" = 100 * f.se6 ∧ get "socialSecurityPart" = 100 * f.se10 ∧ get "medicarePart" = 100 * f.se11 ∧ get "selfEmployment" = 100 * f.se12 ∧
-    get "halfSelfEmployment" = 100 * f.se13 ∧ get "adjustedIncome" = 100 * f.agi ∧ get "fifthOfBusiness" = 100 * f.q5 ∧ get "taxableBefore" = 100 * f.q11 ∧ get "fifthOfTaxable" = 100 * f.q14 ∧
+      (nearestDollar (get "healthPremiums") 100) (nearestDollar (get "sepContribution") 100)
+    get "receiptsLine" = 100 * f.c1 ∧ get "expensesLine" = 100 * f.c28 ∧ get "standardAmount" = 100 * f.standard ∧ get "otherTaxesLine" = 100 * f.others ∧ get "netProfit" = 100 * f.c31 ∧ get "netEarnings" = 100 * f.se6 ∧ get "socialSecurityPart" = 100 * f.se10 ∧ get "medicarePart" = 100 * f.se11 ∧ get "selfEmployment" = 100 * f.se12 ∧
+    get "halfSelfEmployment" = 100 * f.se13 ∧ get "earnedIncome" = 100 * f.p3 ∧ get "sepLimit" = 100 * f.p21 ∧ get "sepLine" = 100 * f.s16 ∧ get "premiumsLine" = 100 * f.h3 ∧ get "healthLine" = 100 * f.s17 ∧
+    get "adjustments" = 100 * f.s26 ∧ get "adjustedIncome" = 100 * f.agi ∧ get "businessIncome" = 100 * f.q4 ∧ get "fifthOfBusiness" = 100 * f.q5 ∧ get "taxableBefore" = 100 * f.q11 ∧ get "fifthOfTaxable" = 100 * f.q14 ∧
     get "smallestDeduction" = 100 * f.q16 ∧ get "businessDeduction" = 100 * f.q17 ∧ get "taxableAmount" = 100 * f.taxable ∧ get "taxLine" = 100 * f.tax ∧ get "additionalMedicare" = 100 * f.medicare ∧
     get "totalTax" = 100 * f.total ∧ get "paymentsLine" = 100 * f.paid ∧ get "overpaid" = 100 * f.over ∧ get "balanceDue" = 100 * f.owe
 ```
 
+### The three amounts that a caller reads by name are the lines of the same name
+
+- **Law:** Form 1040 (2026), lines 24a, 34 and 37.
+- **Says:** the plan hands out exactly three values under a name of their own, and TotalTax is the step totalTax, Overpaid the step overpaid and BalanceDue the step balanceDue.
+- **Why:** `freelancer_correct` speaks about steps. A review swapped the names of two of these values: every line stayed right, the proof passed, and the summary showed a debt as an overpayment.
+- **Limits:** that the Go code and the page show these values in the right place is tested, not proved.
+
+```lean
+theorem freelancer_named : (freelancerPlan.steps.filter fun s => s.field ≠ "").map (fun s => (s.field, s.id)) = [("TotalTax", "totalTax"), ("Overpaid", "overpaid"), ("BalanceDue", "balanceDue")]
+```
+
+### The two deductions do not touch self-employment tax, and business income falls by both
+
+- **Law:** IRC 162(l)(4): the health insurance deduction "shall not be taken into account in determining an individual's net earnings from self-employment"; Pub. 560 (2026), ch. 2: contributions for the owner are not a business expense; 26 CFR 1.199A-3(b)(1)(vi) for business income.
+- **Says:** on the forms, a return with premiums m and a contribution k has the same self-employment tax, the same half of it and the same Additional Medicare Tax as the return without them. As long as earned income covers both, business income is lower by exactly the two deductions. Without both, adjusted gross income is the net profit less half of self-employment tax, as in version 2 of this return.
+- **Why:** treating the premiums as a business expense is the usual mistake. It lowers self-employment tax by about 14% of the premiums, which the law does not allow.
+
+```lean
+theorem forms_deductions (r c p m k : Int) :
+    (returnByForms r c p m k).se12 = (returnByForms r c p 0 0).se12 ∧ (returnByForms r c p m k).se13 = (returnByForms r c p 0 0).se13 ∧
+    (returnByForms r c p m k).medicare = (returnByForms r c p 0 0).medicare ∧
+    ((returnByForms r c p m k).q4 = max 0 ((returnByForms r c p 0 0).p3 - (returnByForms r c p m k).s16 - (returnByForms r c p m k).s17)) ∧
+    (0 ≤ (returnByForms r c p 0 0).p3 → (returnByForms r c p 0 0).agi = (returnByForms r c p 0 0).c31 - (returnByForms r c p 0 0).se13)
+```
+
 ### The amounts can also lead out of scope: a loss, a low income and a high income are refused
 
-- **Law:** IRC 32(b) and Rev. Proc. 2025-32, sec. 4.06 ($19,540); IRC 199A(e)(2) and sec. 4.26 ($201,750).
-- **Says:** whenever the engine answers, there is a profit of at least a dollar, adjusted gross income is at least $19,540, so that no earned income credit without children is possible, and taxable income before the business income deduction is at most $201,750, so that Form 8995 is the right form.
+- **Law:** IRC 32(a)(2)(B), (b) and Rev. Proc. 2025-32, sec. 4.06 ($19,540); IRC 199A(e)(2) and sec. 4.26 ($201,750).
+- **Says:** whenever the engine answers, there is a profit of at least a dollar; adjusted gross income or, if greater, earned income (net profit less half of self-employment tax) is at least $19,540, so that no earned income credit without children is possible; and taxable income before the business income deduction is at most $201,750, so that Form 8995 is the right form.
 - **Why:** the user does not know these limits and is not asked.
 
 ```lean
 theorem freelancer_amounts_in_scope (ρ : Env) (rows : List Env) (out : Env) (h : freelancerPlan.run ρ rows = some out) :
-    100 ≤ freelancerPlan.get out "netProfit" ∧ 1954000 ≤ freelancerPlan.get out "adjustedIncome" ∧ freelancerPlan.get out "taxableBefore" ≤ 20175000
+    100 ≤ freelancerPlan.get out "netProfit" ∧ 1954000 ≤ max (freelancerPlan.get out "adjustedIncome") (freelancerPlan.get out "netProfit" - freelancerPlan.get out "halfSelfEmployment") ∧
+    freelancerPlan.get out "taxableBefore" ≤ 20175000
 ```
 
-Supporting lemmas: `freelancer_mem`, `freelancer_value`, `guards_get`, `forms_lines`, `fl_whole`, `fl_net`, `fl_ss`, `fl_med`, `fl_half`, `fl_twenty`, `fl_least`, `fl_medicare`, `single_nonneg`, `single_is_schedule`, `whole_is_nearest`, `fl_tax`, `forms_follow`.
+Supporting lemmas: `freelancer_mem`, `freelancer_value`, `guards_get`, `forms_lines`, `fl_whole`, `fl_net`, `fl_ss`, `fl_med`, `fl_half`, `fl_sep`, `fl_fits`, `fl_health`, `fl_business`, `fl_twenty`, `fl_least`, `fl_medicare`, `single_nonneg`, `single_is_schedule`, `whole_is_nearest`, `fl_tax`, `forms_follow`, `freelancer_range`.
 
 
 ## Fast name checks
@@ -6766,6 +6807,9 @@ Rules built from a family are covered by the family's theorems, which hold for e
 | `ScheduleSeMedicare` | its own theorems |
 | `ScheduleSeDeduction` | its own theorems |
 | `Form8959SelfEmployment` | its own theorems |
+| `SepDeductionLimit` | its own theorems |
+| `Form7206Deduction` | its own theorems |
+| `Form8995BusinessIncome` | its own theorems |
 | `Form8995TwentyPercent` | its own theorems |
 | `Form8995Minimum` | its own theorems |
 | `Form8995Allowed` | its own theorems |
