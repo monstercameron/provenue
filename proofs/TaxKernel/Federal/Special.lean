@@ -65,14 +65,17 @@ def energyShare := pct "understatementEnergyShare" 1000 "1 percent" "6662" "6662
 def substantial : Rule :=
   { fn := "IsSubstantialUnderstatement", title := "Is an income tax understatement substantial?", jur := "federal", cat := "penalty", unit := "flag", records := ["fed-accuracy-fraud-penalties"], cite := "IRC 6662(d)(1)"
     doc := "1 when the adjusted understatement strictly exceeds the applicable income tax threshold."
-    inputs := [amt "understatement" "Correct tax less tax shown net of rebates, excluding section 6662A items and permitted reductions", amt "correctTax" "Tax required to be shown on the return",
-      choice "taxpayer" "Who filed the return" ["Individual or other", "Claims the QBI deduction", "C corporation other than a personal holding company", "Personal holding company"], bizYesNo "energyDisallowed" "Was a 45X, 45Y or 48E credit disallowed for overstating the material assistance cost ratio?"]
+    inputs := [amt "understatement" "Correct tax less tax shown net of rebates before reductions, without section 6662A items", amt "correctTax" "Tax required to be shown on the return",
+      choice "taxpayer" "Who filed the return" ["Individual or other", "Claims the QBI deduction", "C corporation other than a personal holding company", "Personal holding company"], bizYesNo "energyDisallowed" "Was a 45X, 45Y or 48E credit disallowed for overstating the material assistance cost ratio?",
+      amt "reduction" "Portion supported by the penalty worksheet, counted once",
+      choice "basis" "Ground for the reduction on the penalty worksheet" ["No reduction", "Substantial authority", "Disclosure with reasonable basis", "Both on separate items"]]
     body :=
       .letE "share" (.ifEq (v 3) 1 energyShare (.ifEq (v 2) 1 subShareQbi subShare)) <|
       .letE "least" (.ifEq (v 2) 2 subLeastCorp subLeast) <|
-      .letE "general" (.max (v 1 * v 4) (v 5 * rateScale)) <|
-      .letE "limit" (.ifEq (v 2) 2 (.min (v 6) (subMostCorp * rateScale)) (v 6)) <|
-      .ifLe (v 0 * rateScale) (v 7) 0 1 }
+      .letE "general" (.max (v 1 * v 6) (v 7 * rateScale)) <|
+      .letE "limit" (.ifEq (v 2) 2 (.min (v 8) (subMostCorp * rateScale)) (v 8)) <|
+      .letE "adjusted" (.ifEq (v 5) 0 (v 0) (v 0 - v 4)) <|
+      .ifLe (v 10 * rateScale) (v 9) 0 1 }
 
 def checkRate := pct "badCheckRate" 2000 "2 percent" "6657" "6657" "an amount equal to 2 percent of the amount of such instrument, except that"
 def checkFrom := usd "badCheckRateFrom" 125000 "$1,250" "6657" "6657" "if the amount of such instrument is less than $1,250, the penalty under this section shall be $25 or the amount of such instrument, whichever is the lesser."
@@ -285,15 +288,20 @@ def cobra : Rule :=
       .max (v 8) (.min (v 0 * v 9) (v 7)) }
 def planFailure : Rule :=
   { fn := "HealthPlanFailureTax", title := "Tax for a group health plan that breaks federal rules", jur := "federal", cat := "excise", records := ["fed-health-plan-penalties"], cite := "IRC 4980D(b), (c)(1), (c)(2)"
-    doc := "the daily group health plan tax after excused days, any applicable examination minimum and IRS waiver."
-    inputs := [headcount "individuals" "People affected", failureDays, excusedDays, noticeInput, bizYesNo "churchPlan" "Is this a church plan under section 414(e)?", amt "waiver" "Amount the IRS waived for this failure for reasonable cause without willful neglect"]
+    doc := "the daily plan tax after excused days, examination minimum, waiver and the insured small employer exception under IRC 4980D(d)."
+    inputs := [headcount "individuals" "People affected", failureDays, excusedDays, noticeInput, bizYesNo "churchPlan" "Is this a church plan under section 414(e)?", amt "waiver" "Amount the IRS waived for this failure for reasonable cause without willful neglect",
+      bizYesNo "insured" "Does one insurer contract provide all plan coverage?",
+      bizYesNo "issuer" "Did only the insurer’s coverage cause the failure?",
+      bizYesNo "staff" "Counting related employers together, was the prior business-day average 2 to 50 employees with at least two on plan day one? New employers use this year’s expected average.",
+      bizYesNo "newborn" "Does the failure concern childbirth hospital stays under section 9811?"]
     body :=
       .letE "perDay" (v 0 * planDay) <|
-      .letE "full" (v 1 * v 6) <|
-      .letE "counted" (.max 0 (v 1 - v 2) * v 6) <|
+      .letE "full" (v 1 * v 10) <|
+      .letE "counted" (.max 0 (v 1 - v 2) * v 10) <|
       .letE "least" (.ifEq (v 4) 1 0 (.ifEq (v 3) 0 0 (.ifEq (v 3) 1 planLeast planLeastMore))) <|
-      .letE "charge" (.max (v 8) (.min (v 0 * v 9) (v 7))) <|
-      .ifEq (v 5) 0 (v 10) (.max 0 (v 10 - v 5)) }
+      .letE "charge" (.max (v 12) (.min (v 0 * v 13) (v 11))) <|
+      .letE "net" (.ifEq (v 5) 0 (v 14) (.max 0 (v 14 - v 5))) <|
+      .ifEq (v 6) 1 (.ifEq (v 7) 1 (.ifEq (v 8) 1 (.ifEq (v 9) 1 (v 15) 0) (v 15)) (v 15)) (v 15) }
 def failureCap : Rule :=
   { fn := "HealthPlanFailureYearLimit", title := "Yearly limit on health plan taxes for honest mistakes", jur := "federal", cat := "excise", records := ["fed-health-plan-penalties"], cite := "IRC 4980B(c)(4)(A), 4980D(c)(3)(A)"
     doc := "the annual cap on a single employer’s eligible health plan taxes."
@@ -462,8 +470,8 @@ def importedSubstance : Flat :=
 def procureRate := pct "foreignProcurementRate" 2000 "2 percent" "5000C" "5000C(a)" "a tax equal to 2 percent of the amount of such specified Federal procurement payment."
 def procurement : Flat :=
   { fn := "ForeignProcurementTax", title := "Tax on federal contract payments to foreign suppliers", jur := "federal", cat := "excise", records := ["fed-foreign-procurement"], cite := "IRC 5000C(a)"
-    doc := "the 2% withholding on a covered procurement payment."
-    input := amt "payment" "Nonexempt portion after origin allocation and contractor certification", rate := procureRate }
+    doc := "2% withholding on the prepared share of a federal procurement payment."
+    input := amt "payment" "Payment share from the agency worksheet after applying the Section 5000C Certificate ratio or identified contract lines", rate := procureRate }
 
 /-! ## Customs processing fees -/
 
@@ -602,7 +610,7 @@ def resNew := pct "researchNewcomerRate" 6000 "6 percent" "41" "41(c)(4)(B)(ii)"
 def research : Rule :=
   { fn := "ResearchCredit", title := "Research credit, regular method", jur := "federal", cat := "income", records := ["fed-employer-credits"], cite := "IRC 41(a)(1), (c)(1), (c)(2)"
     doc := "20% of research expenses above a base amount: the company's fixed-base percentage (3% for the first five years of a newer company) times its average receipts of the last four years, but at least half of this year's research expenses. Before the reduction that some companies elect under section 280C(c)."
-    inputs := [amt "researchExpenses" "Qualified research expenses this year", ⟨"fixedBase", "rate", 0, 16000, "Fixed-base percentage, at most 16%"⟩, amt "averageReceipts" "Average gross receipts of the last four years"]
+    inputs := [amt "researchExpenses" "Qualified research expenses this year", ⟨"fixedBase", "rate", 0, 16000, "Prepared Form 6765 fixed-base percentage under section 41(c)(3), at most 16%"⟩, amt "averageReceipts" "Average gross receipts of the last four years"]
     body := halfUp.app [.max 0 (v 0 * rateScale - .max (v 2 * v 1) (v 0 * resLeast)), rateScale.e * .max 1 (rateScale / resRate)] }
 /-- Half of the average of three years is a sixth of their sum. -/
 def sixYears : Expr := 3 * .max 1 (rateScale.e / resSimpleBase.e)
@@ -620,7 +628,7 @@ def researchSimple : Rule :=
 def ownerGiftFloor := pct "individualGiftFloor" 500 "0.5 percent" "170" "170(b)(1)(I)" "only to the extent that the aggregate of such contributions exceeds 0.5 percent of the taxpayer’s contribution base for the taxable year."
 def giftAfterFloor : Rule :=
   { fn := "CharitableDeductionAfterFloor", title := "Owner's charitable gifts after the 0.5% floor", jur := "federal", cat := "income", records := ["fed-individual-charitable-floor"], cite := "IRC 170(b)(1)(H), (I)"
-    doc := "the part of an individual's itemized charitable gifts that can be deducted from 2026: only what exceeds half a percent of adjusted gross income. Gifts made by a partnership or S corporation count at the owner's level."
+    doc := "the current-year itemized gift amount above the floor before other limits and carryovers from 2026: only what exceeds half a percent of adjusted gross income. Gifts made by a partnership or S corporation count at the owner's level."
     inputs := [amt "gifts" "Charitable gifts within the percentage limits", amt "contributionBase" "Adjusted gross income without any loss carryback"]
     body := halfUp.app [.max 0 (v 0 * rateScale - v 1 * ownerGiftFloor), rateScale] }
 
@@ -666,10 +674,10 @@ Law: IRC 6662(d)(1)(A), (B), (C): "exceeds the greater of ... 10 percent of the 
 Says: the flag is 1 exactly when the understatement is above the larger of 10% (5% with a QBI deduction) of the correct tax and $5,000. For a corporation it is 1 exactly when the understatement is above the smaller of $10,000,000 and the larger
 of 10% and $10,000. The comparison is exact, without rounding.
 Why: the QBI line matters most here: nearly every profitable small business owner claims that deduction and so has half the margin of an employee.
-Limits: amounts with substantial authority or disclosed on the return must be left out of the understatement first. -/
+Limits: these three comparisons use zero reductions. The general theorem handles supported reductions. -/
 theorem substantial_correct (u t : Int) :
-    (substantial.run [u, t, 0, 0] = 1 ↔ max (t * 10000) (500000 * 100000) < u * 100000) ∧ (substantial.run [u, t, 1, 0] = 1 ↔ max (t * 5000) (500000 * 100000) < u * 100000) ∧
-    (substantial.run [u, t, 2, 0] = 1 ↔ min (max (t * 10000) (1000000 * 100000)) (1000000000 * 100000) < u * 100000) := by
+    (substantial.run [u, t, 0, 0,0,0] = 1 ↔ max (t * 10000) (500000 * 100000) < u * 100000) ∧ (substantial.run [u, t, 1, 0,0,0] = 1 ↔ max (t * 5000) (500000 * 100000) < u * 100000) ∧
+    (substantial.run [u, t, 2, 0,0,0] = 1 ↔ min (max (t * 10000) (1000000 * 100000)) (1000000000 * 100000) < u * 100000) := by
   refine ⟨?_, ?_, ?_⟩
   · show (if u * 100000 ≤ max (t * 10000) (500000 * 100000) then (0:Int) else 1) = 1 ↔ _; split <;> omega
   · show (if u * 100000 ≤ max (t * 5000) (500000 * 100000) then (0:Int) else 1) = 1 ↔ _; split <;> omega
@@ -679,7 +687,7 @@ theorem substantial_correct (u t : Int) :
 Law: IRC 6662(d)(1)(A), (C).
 Says: on a correct tax of $100,000, an understatement of $6,000 is not substantial for most people, is substantial for someone who claims the QBI deduction, and is not for a corporation. Exactly $5,000 is not substantial for anybody.
 Why: a concrete case for the difference between the three tests. -/
-theorem substantial_examples : [0, 1, 2].map (fun k => substantial.run [600000, 10000000, k, 0]) = [0, 1, 0] ∧ [0, 1, 2].map (fun k => substantial.run [500000, 10000000, k, 0]) = [0, 0, 0] := by decide +kernel
+theorem substantial_examples : [0, 1, 2].map (fun k => substantial.run [600000, 10000000, k, 0,0,0]) = [0, 1, 0] ∧ [0, 1, 2].map (fun k => substantial.run [500000, 10000000, k, 0,0,0]) = [0, 0, 0] := by decide +kernel
 
 /-- **Bounced payment: never more than the payment, and no jump at $1,250.**
 Law: IRC 6657: 2 percent, "except that if the amount of such instrument is less than $1,250, the penalty under this section shall be $25 or the amount of such instrument, whichever is the lesser."
@@ -876,7 +884,7 @@ theorem factoring_correct (a p : Int) :
 /-- Minimum for each person when the IRS announced an examination first. -/
 def noticeLeast (k : Int) : Int := if k = 0 then 0 else if k = 1 then 250000 else 1500000
 theorem cobra_eval (n d x k : Int) : cobra.run [n, d, x, k, 0, 0] = max (max 0 (d - x) * min (n * 10000) 20000) (min (n * noticeLeast k) (d * min (n * 10000) 20000)) := rfl
-theorem planFailure_eval (n d x k : Int) : planFailure.run [n, d, x, k, 0, 0] = max (max 0 (d - x) * (n * 10000)) (min (n * noticeLeast k) (d * (n * 10000))) := rfl
+theorem planFailure_eval (n d x k : Int) : planFailure.run [n, d, x, k, 0, 0,0,0,0,0] = max (max 0 (d - x) * (n * 10000)) (min (n * noticeLeast k) (d * (n * 10000))) := rfl
 
 /-- **COBRA and group health plan failures: $100 a day, a family limit for COBRA only, and a minimum once the IRS has called.**
 Law: IRC 4980B(b)(1), (b)(3), (c)(1) to (c)(3); 4980D(b)(1), (b)(3), (c)(1), (c)(2).
@@ -885,10 +893,10 @@ the smaller of the full amount and $2,500 ($15,000) for each person. It is never
 Why: the per-person tax of 4980D has no family limit, so a plan defect that touches 50 people for 30 days costs $150,000, where one missed COBRA notice for a family costs $6,000.
 Limits: the yearly limits for honest mistakes are in `failureCap`. The statute states the minimum for each person; for a COBRA family the $200 a day is shared equally here to apply it. Church plans and insured small employers have exceptions. -/
 theorem healthFailure_correct (n d x k : Int) (hn : 0 ≤ n) (hd : 0 ≤ d) (hx : 0 ≤ x) :
-    planFailure.run [n, d, 0, k, 0, 0] = d * (n * 10000) ∧ cobra.run [1, d, 0, k, 0, 0] = d * 10000 ∧ (2 ≤ n → cobra.run [n, d, 0, k, 0, 0] = d * 20000) ∧
-    planFailure.run [n, d, x, 0, 0, 0] = max 0 (d - x) * (n * 10000) ∧ planFailure.run [n, d, x, k, 0, 0] ≤ d * (n * 10000) ∧ cobra.run [n, d, x, k, 0, 0] ≤ d * min (n * 10000) 20000 ∧
-    (d ≤ x → planFailure.run [n, d, x, 1, 0, 0] = min (n * 250000) (d * (n * 10000)) ∧ planFailure.run [n, d, x, 2, 0, 0] = min (n * 1500000) (d * (n * 10000))) ∧
-    planFailure.run [50, 30, 0, 0, 0, 0] = 15000000 ∧ cobra.run [4, 30, 0, 0, 0, 0] = 600000 := by
+    planFailure.run [n, d, 0, k, 0, 0,0,0,0,0] = d * (n * 10000) ∧ cobra.run [1, d, 0, k, 0, 0] = d * 10000 ∧ (2 ≤ n → cobra.run [n, d, 0, k, 0, 0] = d * 20000) ∧
+    planFailure.run [n, d, x, 0, 0, 0,0,0,0,0] = max 0 (d - x) * (n * 10000) ∧ planFailure.run [n, d, x, k, 0, 0,0,0,0,0] ≤ d * (n * 10000) ∧ cobra.run [n, d, x, k, 0, 0] ≤ d * min (n * 10000) 20000 ∧
+    (d ≤ x → planFailure.run [n, d, x, 1, 0, 0,0,0,0,0] = min (n * 250000) (d * (n * 10000)) ∧ planFailure.run [n, d, x, 2, 0, 0,0,0,0,0] = min (n * 1500000) (d * (n * 10000))) ∧
+    planFailure.run [50, 30, 0, 0, 0, 0,0,0,0,0] = 15000000 ∧ cobra.run [4, 30, 0, 0, 0, 0] = 600000 := by
   have p1 : 0 ≤ d * (n * 10000) := Int.mul_nonneg hd (by omega)
   have p2 : max 0 (d - x) * (n * 10000) ≤ d * (n * 10000) := Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
   have p3 : 0 ≤ max 0 (d - x) * (n * 10000) := Int.mul_nonneg (by omega) (by omega)
@@ -920,7 +928,7 @@ theorem failureCap_correct (t t' c c' : Int) (h : t ≤ t') (h' : c ≤ c') :
 Law: IRC 4980D(b)(3)(A) sets aside only paragraphs (1) and (2) of subsection (c); the yearly limit is in paragraph (3).
 Says: one person, 100 days, all excused, found by the IRS: the minimum is $2,500. An employer that spent $10,000 on health plans last year still pays only $1,000, because the yearly limit applies after the minimum.
 Why: reading "shall not be less than" as final would overcharge the smallest employers. -/
-theorem healthFailure_minimum_capped : planFailure.run [1, 100, 100, 1, 0, 0] = 250000 ∧ failureCap.run [250000, 1000000, 1] = 100000 := by decide +kernel
+theorem healthFailure_minimum_capped : planFailure.run [1, 100, 100, 1, 0, 0,0,0,0,0] = 250000 ∧ failureCap.run [250000, 1000000, 1] = 100000 := by decide +kernel
 
 /-- **Retirement plan payouts: 10% unless refused, 20% without a choice, nothing on a direct transfer.**
 Law: IRC 3405(b)(1), (b)(2), (c)(1)(B), (c)(2).
@@ -1162,35 +1170,43 @@ def healthCreditScaled (base rate D fte wage : Int) : Int := base * rate * max 0
 Law: IRC 6662(d)(1), (m). Personal holding companies are excluded from the corporate test. The material assistance rule substitutes “1 percent” and disregards the QBI substitution.
 Says: compare without rounding, using the ordinary floor for personal holding companies and overriding either percentage for a qualifying energy disallowance.
 Why: the corporate floor alone would protect a personal holding company with a $7,500 understatement on $30,000 of tax.
-Limits: the caller supplies the adjusted understatement. -/
-theorem substantial_all (u t k energy : Int) :
-    substantial.run [u,t,k,energy] =
+Limits: a prepared penalty worksheet must support any reduction, including both disclosure and reasonable basis for the disclosure route. -/
+theorem substantial_all (u t k energy reduction basis : Int) :
+    substantial.run [u,t,k,energy,reduction,basis] =
       (let r := if energy = 1 then 1000 else if k = 1 then 5000 else 10000
        let floor := if k = 2 then 1000000 else 500000
        let bound := max (t * r) (floor * 100000)
-       if u * 100000 ≤ (if k = 2 then min bound (1000000000 * 100000) else bound) then 0 else 1) := rfl
+       let adjusted := if basis = 0 then u else u - reduction
+       if adjusted * 100000 ≤ (if k = 2 then min bound (1000000000 * 100000) else bound) then 0 else 1) := rfl
 
-theorem holdingCompany_example : substantial.run [750000,3000000,3,0] = 1 := by decide +kernel
+theorem substantial_reduction_example :
+    substantial.run [600000,3000000,0,0,100000,1] = 0 ∧ substantial.run [600000,3000000,0,0,100000,0] = 1 := by decide +kernel
+
+theorem holdingCompany_example : substantial.run [750000,3000000,3,0,0,0] = 1 := by decide +kernel
 
 /-- **Defenses and exceptions to manager and health plan taxes.**
-Law: IRC 4958(a)(2), 4980B(d), 4980D(b)(3)(C), (c)(4).
-Says: the manager defense and the COBRA exclusions cancel the tax. Church plans keep the daily charge but have no examination minimum. Deduct only the waiver granted.
+Law: IRC 4958(a)(2), 4980B(d), 4980D(b)(3)(C), (c)(4), (d).
+Says: the manager defense and the COBRA exclusions cancel the tax. Church plans keep the daily charge but have no examination minimum. A fully insured small employer owes nothing for insurer-only failures outside section 9811. Deduct only the waiver granted.
 Why: the minimum otherwise reinstates $2,500 even where every day was excused.
 Limits: the workforce test is for the event year, preserving earlier rights. A waiver here is the amount allocated to this failure. -/
-theorem special_defenses (a n d x k defense small exempt church waiver : Int) :
+theorem special_defenses (a n d x k defense small exempt church waiver insured issuer staff newborn : Int) :
     excessBenefitManager.run [a,defense] = (if defense = 1 then 0 else min ((a * 10000 + 50000) / 100000) 2000000) ∧
     cobra.run [n,d,x,k,small,exempt] =
       (if small = 1 then 0 else if exempt = 1 then 0 else
        max (max 0 (d - x) * min (n * 10000) 20000)
          (min (n * (if k = 0 then 0 else if k = 1 then 250000 else 1500000)) (d * min (n * 10000) 20000))) ∧
-    planFailure.run [n,d,x,k,church,waiver] =
+    planFailure.run [n,d,x,k,church,waiver,insured,issuer,staff,newborn] =
       (let floor := if church = 1 then 0 else if k = 0 then 0 else if k = 1 then 250000 else 1500000
        let charge := max (max 0 (d - x) * (n * 10000)) (min (n * floor) (d * (n * 10000)))
-       if waiver = 0 then charge else max 0 (charge - waiver)) := ⟨rfl,rfl,rfl⟩
+       let net := if waiver = 0 then charge else max 0 (charge - waiver)
+       if insured = 1 then (if issuer = 1 then (if staff = 1 then (if newborn = 1 then net else 0) else net) else net) else net) := ⟨rfl,rfl,rfl⟩
+
+theorem planFailure_insurer_example :
+    planFailure.run [1,1,0,0,0,0,1,1,1,0] = 0 ∧ planFailure.run [1,1,0,0,0,0,1,1,1,1] = 10000 := by decide +kernel
 
 theorem managerDefense_example : excessBenefitManager.run [100000,1] = 0 := by decide +kernel
 theorem smallEmployerCobra_example : cobra.run [1,30,0,0,1,0] = 0 := by decide +kernel
-theorem churchPlan_example : planFailure.run [1,30,30,1,1,0] = 0 := by decide +kernel
+theorem churchPlan_example : planFailure.run [1,30,30,1,1,0,0,0,0,0] = 0 := by decide +kernel
 
 /-- **Nonperiodic withholding elections and identification.**
 Law: IRC 3405(b), (c), (e)(12) and (13), IRS Publication 15-A on Form W-4R.

@@ -14,7 +14,7 @@
 {"rule": "ShipPassengerTax", "args": [10, 1], "want": 3000, "ordinary": "Four-hour offshore casino boat, no berths, ten x $3", "no": "sponsor", "excluded": "Only a friendly game"},
 {"rule": "InlandWaterwayFuelTax", "args": [100, 0], "want": 2900, "ordinary": "Ordinary cargo for hire, tank levy paid, 100 x 29 cents", "no": "LASH", "excluded": "Tug solely moving international LASH barges"},
 {"rule": "SuperfundChemicalTax", "args": [100, 0, 0], "want": 974, "ordinary": "One US ton acetylene at $9.74", "no": "inventory exchange", "excluded": "Both parties registered and recipient supplied number and district"},
-{"rule": "IsSubstantialUnderstatement", "args": [600000, 3000000, 0, 0, 10000, 0], "want": 1, "ordinary": "Individual, $5900 after authority reduction exceeds $5000", "no": "shelter", "excluded": "Reduction for a shelter item"},
+{"rule": "IsSubstantialUnderstatement", "args": [600000, 3000000, 0, 0, 10000, 1], "want": 1, "ordinary": "Individual, $5900 after authority reduction exceeds $5000", "no": "shelter", "excluded": "Reduction for a shelter item"},
 {"rule": "FloridaSalesTax", "args": [10000, 1000, 1], "want": 700, "ordinary": "One $100 chair delivered in Miami, 6% plus 1%", "no": "prepaid", "excluded": "Prepaid minutes marked single item"},
 {"rule": "FloridaSalesTaxCountyPart", "args": [10000, 1000, 1], "want": 100, "ordinary": "One $100 chair, county 1%", "no": "prepaid", "excluded": "Prepaid minutes marked single item"},
 {"rule": "FloridaReemploymentTax", "args": [100000, 0, 2700], "want": 2700, "ordinary": "First wages $1000 at assigned 2.7%", "no": "reimburse", "excluded": "Public employer repays benefits directly"},
