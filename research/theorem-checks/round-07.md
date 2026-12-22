@@ -70,16 +70,16 @@ All 15 findings accepted, none rejected. "Handed over" is not "repaired": this t
 
 | Theorem | Verdict | Answer | Handed over to |
 |---|---|---|---|
-| `special_defenses` | false | accepted: the input asks for the days up to the statutory end of the period | repair F, second order |
-| `boatTax_binds` | false | accepted: a condition for vessels in interstate or foreign commerce, whose tax is prorated by mileage | repair F, second order |
-| `startupCredit_correct` | false | accepted: the grace period needs a plan that was established and kept | repair F, second order |
-| `branch_correct` | false | accepted: a condition excludes the transfer of a branch to a corporation in part | repair F, second order |
-| `mortgage_correct` | false | accepted: a condition for loans that chapter 201 exempts | repair F, second order |
+| `special_defenses` | false | accepted: the input asks for the days up to the statutory end of the period | repair F, second order, **merged** |
+| `boatTax_binds` | false | accepted: a condition for vessels in interstate or foreign commerce, whose tax is prorated by mileage | repair F, second order, **merged** |
+| `startupCredit_correct` | false | accepted: the grace period needs a plan that was established and kept | repair F, second order, **merged** |
+| `branch_correct` | false | accepted: a condition excludes the transfer of a branch to a corporation in part | repair F, second order, **merged** |
+| `mortgage_correct` | false | accepted: a condition for loans that chapter 201 exempts | repair F, second order, **merged** |
 | `flat_income_rates` | false | accepted: the gross repurchases of the year become an input | repair C had repaired it before the round ended, **merged** |
 | `ownerAnnual_correct`, `infoReturns_correct` | false | accepted; both gaps were in our lists of facts | repair C had repaired it before the round ended, **merged** |
 | `paycheck_adds_up` | false | accepted; the gap was in our lists of facts. The plan asks whether the employee claims exemption on Form W-4 | business layer |
 | `sale_total_is_right` | scope | accepted: the plan asks the conditions of the rules that it uses, or refuses the mobile home | business layer |
-| `bill_near_exact`, `carSurcharge_airport`, `factor_bounds`, `beat_zero_when`, `amt_marginal_42` | text | accepted: the notes say what the statements say | repair F, second order |
+| `bill_near_exact`, `carSurcharge_airport`, `factor_bounds`, `beat_zero_when`, `amt_marginal_42` | text | accepted: the notes say what the statements say | repair F, second order, **merged** |
 
 **Seven rounds together:** 44 of 175 theorems drawn at random were false as statements about the law when they were first judged (25%; 95% interval 19% to 32%, exact binomial), 45 with the second look at round 4. By round: 8, 6, 8, 2, 5, 6, 9.
 

@@ -31,6 +31,8 @@ jobs:
         run: make notes
       - name: Go tests
         run: make test
+      - name: The portal builds for the browser, in the release profile
+        run: make portal
       - name: Compare with outside results
         run: |
           make compare

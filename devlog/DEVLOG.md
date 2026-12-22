@@ -1301,3 +1301,25 @@ limited partner, tribal fishing: $1,412.96 instead of $0; unpaid state contribut
 Checked with the new tool: 5 quotes were too short to prove anything (one word or one number); the lead lengthened them. The bounds of the sections were set by the lead from the archived files.
 Doubt: 250 of 554 entries say `input`, in Florida 19 of 378. The federal author counts "FUTA wages in this paycheck" as asked, although the owner would have to know the 21 exceptions in 3306(c) and more in (b). Florida's author called such
 places gaps. So the number of gaps depends on the author, and 63 against 160 must not be compared. Review 013 (claude-opus-5-6) draws 40 of the `input` entries, and writes the list of known gaps before it opens the ledgers.
+
+### 126 · 2026-12-22 15:43:26 · RESULT · Repair F, second order, merged: 42 rules ask more, 172 pairs of cases
+
+Author: gpt-6.3-astra. Findings of theorem round 7 and findings 6 to 20 of review 010. 1,228 conditions on 333 rules (before: 1,148), six new inputs in five rules, 172 pairs of an ordinary and an excluded case on 94 rules, tested through the API.
+Rebuild and all checks pass on the merged tree: 3,649 theorems audited, 558 headline theorems, 391 of 393 rules fixed. Section 212.08 was surveyed by category and not read line by line; the ledger has that part.
+Cost: up to eight questions for a boat, a tire of the second class and a retail receipt.
+Not known: how complete the new questions are. The pairs come from the findings and from the author.
+
+### 127 · 2026-12-22 15:43:26 · PROBLEM · The portal did not build for the browser for about an hour
+
+The strict decoder of the API (merged with the interface repair) imports `encoding/json/v2`, which the release build for the browser leaves out. The lead had tested with an ordinary `go build` for js/wasm, which passed. Repair F found and fixed it.
+The public demos do not import that package and were not affected; the portal is not published. The portal's release build is now a step of the `verify` workflow.
+Also noticed: each push cancels the running `verify` workflow on GitHub. With pushes every few minutes the last complete run on a clean machine was `0cf7526`. The same steps ran here for each merge, but not on a clean machine.
+
+### 128 · 2026-12-22 15:47:38 · RESULT · Review 012: two thirds of our outside results came from the source of the rule itself
+
+Reviewer claude-sonnet-5-6. All nine points accepted.
+18,355 of 26,772 compared rows are IRS Pub. 15-T, from which the two withholding rules were written. Without rows of a rule's own source and the disputed ones: 8,213 rows, 55 rules, 35 rules with three rows or fewer. All rows together take about 700 different paths through the code.
+The reviewer planted 75 errors in a copy of the kernel. The comparison noticed 48; of 15 changes of rounding 4, of 3 changes of <= to < none. 30 of the 48 only through amounts that had matched to the cent.
+One difference of $7.69 (tax on amusement machines, another project) had passed under a tolerance of 0.5%. Several reasons for leaving cases out were false; none of the cases that can run disagrees.
+Held up: no official example had inputs fitted to the result; our three judgments against published examples follow from the statutes; the comparison of the freelancer return is much stronger (9 of 10 plants noticed).
+The README led with "26,770 outside results". This was misleading, and it was the lead's sentence. Rewritten today with the numbers of the review. The rest goes to repair J.
