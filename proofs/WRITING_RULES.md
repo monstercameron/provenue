@@ -11,7 +11,7 @@ Read `../AGENTS.md` first. This page is the practical part: what a rule file loo
    - `shown` is the number exactly as the source prints it ("6.2 percent", "$184,500") and must occur inside `quote`. `quote` must occur word for word in the file (whitespace ignored), be specific to this
      number, and stay under about 250 characters. `python3 tools/lawcheck.py` tests all of this after `make generate`.
    - A file other than a statute, regulation or code needs a line in `law/PERIODS.tsv`: from which day to which day its amounts hold, with the words of the document that say so ("?" if it names no period).
-     `tools/periods.py` compares this with the period of the rule: the dated choice, the year in the rule's name, a line in `law/RULE_PERIODS.tsv`, or else 2026.
+     `tools/periods.py` compares this with the period of the rule: the dated choice, the year in the rule's name, a line in `law/RULE_PERIODS.tsv`, or else 2026. A rule that says no year and uses such an amount fails, unless it is listed in `law/RULES_WITHOUT_YEAR.tsv`.
    - `goName` is unique in the whole library, lowerCamelCase, and starts with something specific to the rule. Never write a number from the law directly in a rule body. Structural numbers (0, 1, 2, 12 months) may
      be literals.
    - If a number is derived rather than printed, compute it in the rule from the printed parts.

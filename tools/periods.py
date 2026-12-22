@@ -15,16 +15,19 @@ means that the document does not name a period; such constants are listed, not j
      periods of all labels. A rule with two dated choices picks one of the two dates itself, so there it is enough that the document covers one of them;
   2. the year at the end of the rule's name;
   3. a line of `law/RULE_PERIODS.tsv`, with the words of the rule that say so. A rule without 1 and 2 whose text names a year other than 2026 must have such a line; `default` there means that somebody read
-     the words and they are not about the period. `Rule.choice` speaks of one choice of the rule, `Rule:constant` of one constant (a rate that the rule applies to one quarter only);
-  4. the calendar year 2026.
+     these words and they are not about the period; they are then left out of the text. `stated` means that the rule itself warns that its amounts are of the year in these words. `Rule.choice` speaks of one choice of the rule, `Rule:constant` of one constant (a rate that the rule applies to one quarter only);
+  4. the calendar year 2026, if the text of the rule or one of its conditions says "2026", and also if it says nothing. In the second case nobody warns the reader, and on January 1 the rule goes on
+     to give the old amount. So a rule that says nothing and uses an amount from a document whose period ends is a problem in itself: it needs a year input, or a condition with a year.
 A rule that calls another rule is followed into it, with the choice it hands on. A constant that no rule uses (a printed total in a theorem) has the year in its name or 2026.
 
 The period of the rule must lie inside the period of the document. Besides, a year in the name of a constant must touch the period of its document, a quote that names years must
 name one inside it, and in a quote of the form "from $1.16 to $1.19" the first amount needs a line of its own.
 
+`law/RULES_WITHOUT_YEAR.tsv` lists the rules of point 4 that say nothing and are known and open, with what changes in 2027. The check fails on any other, and on a line there that is no longer needed.
+
 `law/PERIOD_FINDINGS.tsv` lists contradictions that are known and open, with their effect. The check prints them and fails on any other, and on a line there that has become untrue.
 
-Not checked: an old amount that a new document repeats in other words ("the current base ($184,500)"), if the line for the document is `whole` (for the notices that do this the lines are `quote`); statutes, regulations and codes (they are archived in one edition); which year a plan or a Go caller hands to a rule; a wrong day in these tables whose year is right.
+Not checked: an old amount that a new document repeats in other words ("the current base ($184,500)"), if the line for the document is `whole` (for the notices that do this the lines are `quote`); statutes, regulations and codes (they are archived in one edition); which year a plan or a Go caller hands to a rule; whether the words "2026" in a rule are clear enough to warn a reader; a wrong day in these tables whose year is right.
 """
 import json, re, pathlib
 from datetime import date, timedelta
@@ -106,7 +109,7 @@ class Documents:
 class Rules:
     """The printed rules, their choices and their texts."""
     def __init__(self, norm, root=ROOT):
-        self.body, self.labels, self.text, self.memo, self.bad = {}, {}, {}, {}, []
+        self.body, self.labels, self.text, self.memo, self.bad, self.aside, self.stated = {}, {}, {}, {}, [], {}, {}
         for line in (root / "kernel/testdata/rules.sexp").read_text().splitlines():
             p = line.split("|", 3)
             if len(p) == 4: self.body[p[0]] = ([i.split(":")[0] for i in p[2].split(",") if i], parse(p[3])[0])
@@ -122,9 +125,11 @@ class Rules:
             if fn not in self.text: self.bad.append(where + "no such rule"); continue
             if constant and constant not in self.reach(fn, [None] * len(self.body[fn][0])): self.bad.append(where + "the rule does not use this constant")
             if norm(words) not in (",".join(self.labels[fn].get(choice, [])) if choice else self.text[fn]): self.bad.append(where + f"these words are not in the rule: {words[:80]!r}")
-            if (a == "default") != (b == "default"): self.bad.append(where + "one day is default and the other is not")
-            elif a != "default" and not names_years(words, a, b): self.bad.append(where + f"the words do not name the years {a} to {b}")
-            self.declared[rule] = None if a == "default" else (day(a, FIRST), day(b, LAST))
+            if a != b and {a, b} & {"default", "stated"}: self.bad.append(where + f"one day is {a} and the other is {b}")
+            elif a not in ("default", "stated") and not names_years(words, a, b): self.bad.append(where + f"the words do not name the years {a} to {b}")
+            if a == "stated": self.stated.setdefault(fn, []).extend(label_period(y) for y in re.findall(rf"\b{YEAR}\b", words))
+            if a in ("default", "stated") and not choice: self.aside.setdefault(fn, []).append(norm(words))
+            self.declared[rule] = None if a in ("default", "stated") else (day(a, FIRST), day(b, LAST))
 
     def reach(self, fn, args):
         """The constants that the rule reads when the arguments are known (a number) or not (None)."""
@@ -150,6 +155,12 @@ class Rules:
         self.memo[key] = out
         return out
 
+    def years(self, fn):
+        """The years in the text of the rule, without the words that somebody read and set aside."""
+        t = self.text[fn]
+        for words in self.aside.get(fn, []): t = t.replace(words, "")
+        return set(re.findall(rf"\b{YEAR}\b", t))
+
     def uses(self, fn, dated_constants):
         """For each constant of the rule: a list of alternatives; at every place in the list one of the periods must lie inside the document's period."""
         names, own = self.body[fn][0], self.labels[fn]
@@ -170,7 +181,7 @@ class Rules:
         elif self.declared.get(fn): use = self.declared[fn], "its own words"
         else:
             use = DEFAULT, "the default"
-            if set(re.findall(rf"\b{YEAR}\b", self.text[fn])) - {"2026"} and fn not in self.declared and self.reach(fn, [None] * len(names)) & dated_constants:
+            if self.years(fn) - {"2026"} and self.reach(fn, [None] * len(names)) & dated_constants:
                 self.bad.append(f"{fn}: its text names a year other than 2026; say in law/RULE_PERIODS.tsv for which period it holds")
         return {c: [[(self.declared[f"{fn}:{c}"], "its own words") if f"{fn}:{c}" in self.declared else use]] for c in got}
 
@@ -181,10 +192,10 @@ def name_year(name):
 
 
 def check(params, norm, root=ROOT):
-    """(problems, open findings, constants that cannot be decided, number of uses that were compared)"""
+    """(problems, open findings, rules without a year, constants that cannot be decided, number of uses that were compared)"""
     docs, rules = Documents(norm, root), Rules(norm, root)
     dated = {p["name"]: p for p in params if not STANDING.match(p["source"])}
-    bad, undecided, wrong, period, count, seen = docs.bad + rules.bad, {}, {}, {}, 0, set()
+    bad, undecided, wrong, period, silent, count, seen = docs.bad + rules.bad, {}, {}, {}, {}, 0, set()
     rules.bad = []
     for n, p in dated.items():
         try: period[n], words = docs.period(p)
@@ -209,6 +220,8 @@ def check(params, norm, root=ROOT):
         seen |= set(uses)
         for n, alternatives in uses.items():
             if n in dated: compare(fn, n, alternatives)
+        ends = sorted(n for n, alternatives in uses.items() if period.get(n) and period[n][1] != LAST and not any(y[0] <= period[n][1] and period[n][0] <= y[1] for y in rules.stated.get(fn, [])) and any(why == "the default" for any_of in alternatives for _, why in any_of))
+        if ends and "2026" not in rules.years(fn): silent[fn] = ends
     for n in dated:
         if n not in seen: compare("no rule", n, [[(name_year(n) or DEFAULT, "a printed amount in a theorem")]])
     bad += rules.bad
@@ -221,4 +234,10 @@ def check(params, norm, root=ROOT):
             if pattern and all(re.fullmatch(pattern, n) for n in names): open_.append(f"{line}. {effect}")
             else: bad.append(line)
     bad += [f"PERIOD_FINDINGS.tsv: {who} no longer contradicts {source}; remove the line" for who, source in known if (who, source) not in wrong]
-    return bad, open_, undecided, count
+    listed = {rule: effect for rule, effect in rows(root / "law/RULES_WITHOUT_YEAR.tsv", 2)}
+    for fn, names in silent.items():
+        if fn not in listed:
+            bad.append(f"{fn} says nowhere for which year it holds, but uses {', '.join(names[:3])}{f' and {len(names) - 3} more' if len(names) > 3 else ''} from {dated[names[0]]['source']}, which speaks for {show(period[names[0]])}: "
+                       "give it a year input or a condition with the year")
+    bad += [f"RULES_WITHOUT_YEAR.tsv: {fn} is no longer a rule without a year; remove the line" for fn in listed if fn not in silent]
+    return bad, open_, {fn: listed[fn] for fn in silent if fn in listed}, undecided, count

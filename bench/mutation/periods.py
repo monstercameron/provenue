@@ -5,11 +5,11 @@ usage: python3 bench/mutation/periods.py
 
 The first plant is mistake 141 of bench/update2027/planted, which the quote check accepted: the Social Security wage base of 2026, with the words of the notice for 2026, in a rule for 2027.
 The copy holds the tools, the tables of law/ and the printed kernel; the archived documents are links. The files that a plant changes are those that Lean prints, so a plant stands for the same mistake in
-the Lean source after `make generate`. "The quote check alone" is the check as it was before the year was added. The last plant shows what the year check still does not see.
+the Lean source after `make generate`. At the end, the 18 rules that review 008 found by reading are the test of the check for rules that say no year. "The quote check alone" is the check as it was before the year was added. The last plant shows what the year check still does not see.
 """
 import json, pathlib, re, shutil, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-FILES = ["kernel/testdata/params.json", "kernel/testdata/conditions.json", "kernel/testdata/rules.sexp", "kernel/registry_gen.go", "law/MANIFEST.tsv", "law/PERIODS.tsv", "law/RULE_PERIODS.tsv", "law/PERIOD_FINDINGS.tsv"]
+FILES = ["kernel/testdata/params.json", "kernel/testdata/conditions.json", "kernel/testdata/rules.sexp", "kernel/registry_gen.go", "law/MANIFEST.tsv", "law/PERIODS.tsv", "law/RULE_PERIODS.tsv", "law/PERIOD_FINDINGS.tsv", "law/RULES_WITHOUT_YEAR.tsv"]
 
 
 def constant(copy, name, value, shown, source, quote, unit="cents"):
@@ -37,6 +37,19 @@ def rule_for_2027(c):
     replace(c, FILES[3], "var Rules = []Rule{\n", 'var Rules = []Rule{\n\t{\n\t\tName: "PaycheckTax2027", Title: "Planted", Doc: "Planted",\n\t},\n')
 
 
+def condition(c, rule, text):
+    """Give a rule one more condition, as Lean would print it."""
+    f = c / FILES[3]
+    t, n = re.subn(r'(\n\t\tName: "%s",.*\n)' % rule, lambda m: m[1] + f'\t\tConditions: []Condition{{{{Text: "{text}", Cite: "planted", Source: "planted", Quote: "planted"}}}},\n', f.read_text())
+    assert n == 1, rule
+    f.write_text(t)
+
+
+def new_silent_rule(c):
+    with open(c / FILES[2], "a") as f: f.write("ThresholdNow|rule|wages:0:1000|(cst section179Max 256000000)\n")
+    replace(c, FILES[3], "var Rules = []Rule{\n", 'var Rules = []Rule{\n\t{\n\t\tName: "ThresholdNow", Title: "Planted", Doc: "Planted",\n\t},\n')
+
+
 def table_only(c):
     constant(c, "railroadTier1Base2027", *BASE)
     replace(c, "law/PERIODS.tsv", "ssa-2026.raw.txt\t2026-01-01\t2026-12-31", "ssa-2026.raw.txt\t2027-01-01\t2027-12-31")
@@ -55,8 +68,34 @@ PLANTS = [
     ("A new rule for 2027 that calls the Social Security rule of 2026", True, rule_for_2027),
     ("Case 141, and the table of periods changed to fit it", True, table_only),
     ("An amount \"in 2025\", quoted with these words from the employer's guide for 2026", True, lambda c: constant(c, "backupWithholdingRate", 60000, "$600", GUIDE, "worker are at least $600 in 2025")),
-    ("The same amount, and the quote ends before the year", False, lambda c: constant(c, "backupWithholdingRate", 60000, "$600", GUIDE, "worker are at least $600")),
+    ("A new rule with an amount for 2026 that says no year", True, new_silent_rule),
+    ("A listed rule without a year gets the condition \"The pay date is in 2026\", and its line in RULES_WITHOUT_YEAR.tsv stays", True, lambda c: condition(c, "FederalIncomeTaxWithheldOldForm", "The pay date is in 2026.")),
+    ("An amount \"in 2025\" as in 9, and the quote ends before the year", False, lambda c: constant(c, "backupWithholdingRate", 60000, "$600", GUIDE, "worker are at least $600")),
 ]
+
+
+# Review 008, finding 1: rules whose amounts change on January 1, 2027 and that do not say so. Found by a reader, without this check.
+REVIEW_008 = """SocialSecurityEmployee SocialSecurityEmployer SelfEmploymentTax SelfEmploymentSocialSecurity ScheduleSeSocialSecurity QuarterSocialSecurityWages MisclassifiedWorkerTax FederalIncomeTaxWithheld
+FederalIncomeTaxWithheldOldForm NonresidentAlienAddOn IndividualIncomeTaxWithGains IndividualAlternativeMinimumTax QbiDeduction EarnedIncomeCreditPossible ExcessBusinessLoss Section179Allowed LateReturnPenalty
+IntentionalInformationReturnPenalty""".split()
+
+
+def dated(rule):
+    """Whether the rule has a choice with years or a condition with a year; read from the printed rules, not with tools/periods.py."""
+    body = re.split(r"\n\t\tName: ", (ROOT / FILES[3]).read_text())
+    text = next(b for b in body if b.startswith(f'"{rule}"'))
+    return bool(re.search(r'Unit: "choice:[^"]*\b202\d\b(?! or )', text) or re.search(r'\{Text: "[^"]*\b202\d\b', text))
+
+
+def review_008():
+    """With an empty list of known rules, the check must report each rule of the review, except those that have been given a year since."""
+    _, _, lines = run(lambda c: (c / "law/RULES_WITHOUT_YEAR.tsv").write_text("rule\twhat changes in 2027\n"))
+    reported = {l.split()[0] for l in lines if "says nowhere for which year" in l}
+    repaired = [r for r in REVIEW_008 if dated(r)]
+    missed = [r for r in REVIEW_008 if r not in reported and r not in repaired]
+    print(f"Review 008: of its {len(REVIEW_008)} rules without a year, {len([r for r in REVIEW_008 if r in reported])} are reported, {len(repaired)} have been given a year, {len(missed)} are missed{': ' + ', '.join(missed) if missed else ''}. "
+          f"The check reports {len(reported - set(REVIEW_008))} rules that the review does not name.")
+    return len(missed)
 
 
 def run(plant):
@@ -84,7 +123,7 @@ def main():
         wrong += new != expected
         print(f"{i}. {what}.\n   Quote check alone: {'noticed' if old else 'missed'}. With the year: {'noticed' if new else 'missed'}{'' if new == expected else ' (UNEXPECTED)'}.")
         for l in lines[:2]: print(f"   {l[:330]}")
-    return 1 if wrong else 0
+    return 1 if wrong + review_008() else 0
 
 
 if __name__ == "__main__": sys.exit(main())

@@ -39,11 +39,28 @@ pages on employer organizations and on documentary stamps, its utility tax datab
 
 **A misprint of the IRS.** The table of Rev. Proc. 2025-32, sec. 4.57 is for returns due in 2027 but says "on or before August 1, 2026". The rule says August 1 without a year, which is right.
 
+### Rules that say no year (review 008, finding 1)
+
+The first version of this check took 2026 for every rule that names no year, and was silent about it. Review 008 found by reading 18 rules whose amounts change on January 1, 2027 and that do not say so. The check now reports a rule that names no year (in its name, choices, description or conditions)
+and uses an amount from a document whose period ends. The list of the review was its test: **all 18 are reported, and 29 more**. They stand in `law/RULES_WITHOUT_YEAR.tsv` with what changes in 2027; a new such rule fails the check, and so does a line that is no longer needed. As repair C gives a rule its year, its line must go.
+
+Of the 29 that the review does not name:
+
+- 9 have amounts that **do** change in 2027: `EmployerPayrollTaxes` (the only year in its text is about the credit reduction), `YearSocialSecurityWithheld`, `YearIncomeTaxWithheld`, `PaycheckTaxesWithheld`, `NetPay`, `FederalIncomeTaxWithheldWholeDollars`, `OwnerTaxableIncome` (standard deduction of a couple $32,200, in 2027 $33,200),
+  `Form8995Allowed` and `NetInvestmentIncomeTax` (estates and trusts only, up to $19.00).
+- 9 were compared with the documents for 2027 in the archive or with the statute and do not change: supplemental wages, backup withholding, two deposit rules, late payment, three rules with the county's 1% surtax, heavy vehicles.
+- 5 rest on the Bal Harbour fee schedule, which ends on September 30, 2027.
+- 6 cannot be settled from the archive, because the document for 2027 (or 2026) is not there: gambling, foreign partners, ozone, leasehold factors, inland protection, fire premiums.
+
+The four `LocalBusinessTax` rules are not in this list: they say themselves that their schedule is from 2012 (`stated` in `law/RULE_PERIODS.tsv`).
+
+**Editions that the file name hides** (review 008, finding 11). `law/PERIODS.tsv` now has a line for the texts of `p15.pdf`, `p15t.pdf`, `p15a.pdf` and `p926.pdf` (2027) and of `p15b.pdf`, `p515.pdf` and `i941.pdf` (2026), with the words of the document. `p15a.pdf` was not in the review's list.
+
 ### Planted mistakes
 
-`python3 bench/mutation/periods.py` puts ten mistakes, each with a true quote, into a disposable copy. The old check misses all ten. The new one notices nine: case 141; the same amount quoted from the new notice, which repeats it as "the current base"; a plan fee and a standard deduction of the year
-before, quoted from the new document; a millage of 2025 in the tax of 2026; customs fees of two years exchanged inside a rule; a new rule for 2027 that calls the Social Security rule of 2026; case 141 with the table of periods changed to fit; an amount "in 2025" from the guide for 2026. It misses the tenth, as expected:
-the last amount again, with a quote that ends before the words "in 2025".
+`python3 bench/mutation/periods.py` puts twelve mistakes into a disposable copy. The old check misses all twelve. The new one notices eleven: case 141; the same amount quoted from the new notice, which repeats it as "the current base"; a plan fee and a standard deduction of the year
+before, quoted from the new document; a millage of 2025 in the tax of 2026; customs fees of two years exchanged inside a rule; a new rule for 2027 that calls the Social Security rule of 2026; case 141 with the table of periods changed to fit; an amount "in 2025" from the guide for 2026; a new rule that says no year; a line of the list that is no longer needed. It misses the twelfth, as expected:
+the amount "in 2025" again, with a quote that ends before the words "in 2025".
 
 **Limits.** Statutes are archived in one edition and are not dated here. Which year a plan or a Go caller hands to a rule is not checked. The tables were filled by one reader; the check compares only the years of each day with the words, not the day and month.
 
