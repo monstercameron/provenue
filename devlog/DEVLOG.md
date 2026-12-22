@@ -778,3 +778,14 @@ Asked for by the project owner: every 30 minutes, an adversarial agent checks wh
 How: `tools/drawtheorems.py` draws 25 theorems at random from those that cite a law and have not been judged; the reviewer starts from the statute, works an input by hand and compares it with what the theorem forces. Verdicts: false, scope, text, empty, holds, unclear. Order: `research/process/theorem-law-task.md`. A random draw without repetition gives an error rate for all theorems, which a reviewer's free choice would not. Provider and model rotate.
 
 The rule will be written into AGENTS.md after the last run of the law-change experiment, because the participants see that file and it must stay the same for all of them.
+
+### 075 · 2026-12-22 12:40:09 · PROBLEM · Law-change experiment: run 13 (proofs, weak model, act) failed, and it had read this repository
+
+The participant reports both itself. Its Lean build breaks in five places, the Go was never printed again, and after 11 minutes it stopped. Two of its commands ran in the wrong directory and showed it a file list of `kernel/` and 30 lines of a test file of this repository.
+
+Score by the design: the package cannot be built from its sources, so **18 of 18 functions are wrong**. The Go that it left behind is the untouched code of 2026 and has 6 wrong functions, the same as doing nothing. The checks were loud: nobody would have shipped this by accident.
+
+The design says that a run that read this repository is replaced, and that replaced runs are listed with their scores. So run 19 repeats it. **This replacement can only help the proved side**, because the failed run is the first with any wrong function. What it read did not help it and has nothing to do with its failure.
+We therefore report the result both ways: with the replacement, as the design says, and with run 13 in its place.
+
+The scoring script had reported 6 and not 18, because it scored the delivered Go after the failed build. The table script now follows the design and shows both numbers.
