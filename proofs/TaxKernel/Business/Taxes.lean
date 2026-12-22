@@ -2,7 +2,7 @@ import TaxKernel.Business.Plan
 import TaxKernel.Business.Payroll
 import TaxKernel.Federal.Business
 import TaxKernel.Florida.SalesMore
-import TaxKernel.MiamiDade.Combined
+import TaxKernel.Business.Sales
 /-!
 # The period over which each tax is settled
 
@@ -34,6 +34,7 @@ def perRoom := settled "settledRoomTax" .sale "at the time of payment" "ss. 125.
 def perDeed := settled "settledDeed" .document "On deeds" "s. 201.02(1)(a), Fla. Stat. (2026)" (fla "201") "On deeds, instruments, or writings whereby any lands"
 def perMortgage := settled "settledMortgage" .document "On mortgages" "s. 201.08(1)(b), Fla. Stat. (2026)" (fla "201")
   "On mortgages, trust deeds, security agreements, or other evidences of indebtedness filed or recorded in this state"
+def perNote := settled "settledNote" .document "any document" "s. 201.08(1)(a), Fla. Stat. (2026)" (fla "201") "The tax on any document described in this paragraph"
 def perIntangible := settled "settledIntangible" .document "one-time" "s. 199.133(1), Fla. Stat. (2026)" (fla "199") "A one-time nonrecurring tax of 2 mills"
 def perFirpta := settled "settledFirpta" .document "any disposition" "IRC 1445(a)" (usc "1445") "in the case of any disposition of a United States real property interest"
 def perProperty := settled "settledPropertyTax" .bill "January 1 of each year" "s. 192.042(1), Fla. Stat. (2026)" (fla "192") "Real property, on January 1 of each year."
@@ -54,7 +55,6 @@ def tFitw := exactly federalWithholding .paycheck perWithholding
 def tSsEmployee := exactly ssEmployee .paycheck perFicaWithheld
 def tMedEmployee := exactly medicareEmployee .paycheck perFicaWithheld
 def tAddMed := exactly additionalMedicare .paycheck perFicaWithheld
-def tNetPay := exactly Composite.netPay .paycheck perFicaWithheld
 def tSsEmployer := perCheck ssEmployer .quarter per941
 def tMedEmployer := perCheck medicareEmployer .quarter per941
 def tFuta := perCheck futa .year perFuta
@@ -75,14 +75,15 @@ def tAcaYear := yearOf acaYear .month perAca
 
 /-! ### One sale -/
 def tSalesState := exactly Florida.salesTaxState .sale perSale
-def tSalesCounty := exactly MiamiDade.salesTaxCountyPart .sale perSale
+def tSalesCounty := exactly invoiceCountyPart .sale perSale
+def tSurtaxed := exactly surtaxedPart .sale perSale
 def tBoat := exactly MiamiDade.boatHere .sale perBoat
 def tCash := exactly Florida.cashTotal .sale perSale
 def tTourist := exactly MiamiDade.touristTax .sale perRoom
 def tSports := exactly MiamiDade.sportsTax .sale perRoom
 def tConvention := exactly MiamiDade.conventionTax .sale perRoom
 def tHotelFood := exactly MiamiDade.hotelFoodTax .sale perSale
-def tHomeless := exactly MiamiDade.homelessTax .sale perSale
+def tHomeless := exactly homelessSale .sale perSale
 def tBeachRooms := exactly MiamiDade.beachRooms.rule .sale perRoom
 def tBalRooms := exactly MiamiDade.balRooms.rule .sale perRoom
 def tSurfRooms := exactly MiamiDade.surfRooms.rule .sale perRoom
@@ -93,6 +94,7 @@ def tSurfFood := exactly MiamiDade.surfFood.rule .sale perSale
 /-! ### One document -/
 def tDeedState := exactly MiamiDade.deedState.rule .document perDeed
 def tDeedSurtax := exactly MiamiDade.deedSurtax.rule .document perDeed
+def tNote := exactly Florida.note .document perNote
 def tMortgage := exactly Florida.mortgage.rule .document perMortgage
 def tIntangible := exactly Florida.intangible.rule .document perIntangible
 def tFirpta := exactly firpta .document perFirpta
@@ -119,15 +121,15 @@ def tIndividual := exactly individual .year perIncome
 
 /-- Every rule that a plan may call, with its period. -/
 def Taxes : List Tax :=
-  [tFitw, tSsEmployee, tMedEmployee, tAddMed, tNetPay, tSsEmployer, tMedEmployer, tFuta, tRt, tYearFitw, tYearSs, tYearMed, tYearAddMed, tSsQuarter, tMedQuarter, tRtQuarter, tSsYear, tMedYear, tRtYear,
-   tFutaYear, tAcaMonth, tAcaYear, tSalesState, tSalesCounty, tBoat, tCash, tTourist, tSports, tConvention, tHotelFood, tHomeless, tBeachRooms, tBalRooms, tSurfRooms, tBeachFood, tBalFood, tSurfFood,
-   tDeedState, tDeedSurtax, tMortgage, tIntangible, tFirpta, tSchools, tCounty, tCity, tRegional, tTangible, tFraction, tFloridaCorporate, tFederalCorporate, tSelfEmployment, tNetEarnings, tAddMedOwed,
+  [tFitw, tSsEmployee, tMedEmployee, tAddMed, tSsEmployer, tMedEmployer, tFuta, tRt, tYearFitw, tYearSs, tYearMed, tYearAddMed, tSsQuarter, tMedQuarter, tRtQuarter, tSsYear, tMedYear, tRtYear,
+   tFutaYear, tAcaMonth, tAcaYear, tSalesState, tSalesCounty, tSurtaxed, tBoat, tCash, tTourist, tSports, tConvention, tHotelFood, tHomeless, tBeachRooms, tBalRooms, tSurfRooms, tBeachFood, tBalFood, tSurfFood,
+   tDeedState, tDeedSurtax, tNote, tMortgage, tIntangible, tFirpta, tSchools, tCounty, tCity, tRegional, tTangible, tFraction, tFloridaCorporate, tFederalCorporate, tSelfEmployment, tNetEarnings, tAddMedOwed,
    tQbiIncome, tExcessLoss, tTaxable, tQbi, tIndividual]
 /-- Rules that only measure one employee's wages for a period. They round nothing, so their results may be added up (`quarters_add_up`). -/
 def Measures : List Rule := [quarterWages, quarterSsWages, quarterRtWages, futaWages]
 
 def periodParams : List Param :=
-  [perWithholding, perFicaWithheld, per941, perRt6, perFuta, perAca, perSale, perBoat, perRoom, perDeed, perMortgage, perIntangible, perFirpta, perProperty, perCorporate, perFlorida, perSelfEmployed, perIncome]
+  [perWithholding, perFicaWithheld, per941, perRt6, perFuta, perAca, perSale, perBoat, perRoom, perDeed, perMortgage, perNote, perIntangible, perFirpta, perProperty, perCorporate, perFlorida, perSelfEmployed, perIncome]
 
 /-- The quoted word stands for the period claimed, and a rule that adds up a year calls only rules that give settled amounts for the parts. -/
 def Tax.consistent (ts : List Tax) (t : Tax) : Bool :=

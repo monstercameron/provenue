@@ -7,24 +7,43 @@ open TaxKernel TaxKernel.Federal
 
 /-! ## One paycheck -/
 
-/-- **A paycheck adds up, and its two totals are the ones proved for a single paycheck.**
-Law: IRC 3102, 3402, 3403 (withholding); 3111, 3301, s. 443.131, Fla. Stat. (the employer's taxes).
-Says: for every accepted paycheck, "withheld" equals the rule PaycheckTaxesWithheld, "employer tax" equals EmployerPayrollTaxes without a credit reduction, take-home pay plus the amount withheld is the gross pay
-whenever the taxes do not exceed it, and the cost to the employer is the gross pay plus the employer's taxes.
-Why: the lines are listed one by one and the totals were proved on composite rules. This says that both are the same sum, so no tax is missing from the list. -/
-theorem paycheck_adds_up (w p st bx o d c x y r : Int) (out : Env) (h : paycheckPlan.run [w, p, st, bx, o, d, c, x, y, r] [] = some out) (h0 : 0 ≤ w)
-    (h1 : 0 ≤ paycheckPlan.get out "withheld") (h2 : paycheckPlan.get out "withheld" ≤ w) :
-    paycheckPlan.get out "withheld" = Composite.withheld.run [w, p, st, bx, o, d, c, x, y] ∧
+/-- **A paycheck adds up, and a 401(k) deferral lowers the income tax base and nothing else.**
+Law: IRC 3102, 3402, 3403 (withholding); 3111, 3301, s. 443.131, Fla. Stat. (the employer's taxes); IRS Pub. 15 (2026), section 15, table 3: elective deferrals to a 401(k) plan are "Generally exempt" from income tax withholding
+and "Taxable" for Social Security, Medicare and FUTA; s. 443.1217(1), Fla. Stat. (all remuneration for employment).
+Says: for every accepted paycheck with gross pay w and deferral k, the income tax withheld is the one for a paycheck of w - k; the Social Security, Medicare and Additional Medicare lines and all four employer taxes are those for w, so
+the employer's total is EmployerPayrollTaxes of the gross pay and does not depend on k. Take-home pay is gross pay less the deferral less the tax withheld, or zero if the taxes are higher. Without a deferral, "withheld" is
+PaycheckTaxesWithheld and take-home pay is NetPay.
+Why: one number used to serve as gross pay and as the base of every tax. With a deferral either the income tax was too high or the Social Security tax too low (review 003, point 23).
+Limits: traditional deferrals up to the yearly limit of $24,500. Catch-up and Roth contributions, and other benefits taken from pay, are not modelled. -/
+theorem paycheck_adds_up (w p st bx o d c x y r k : Int) (out : Env) (h : paycheckPlan.run [w, p, st, bx, o, d, c, x, y, r, k] [] = some out) :
+    paycheckPlan.get out "incomeTax" = federalWithholding.run [w - k, p, st, bx, o, d, c, x] ∧
+    paycheckPlan.get out "withheld" = federalWithholding.run [w - k, p, st, bx, o, d, c, x] + ssEmployee.run [w, y] + medicareEmployee.run [w] + additionalMedicare.run [w, y] ∧
     paycheckPlan.get out "employerTax" = Composite.employerTaxes.run [w, y, 0, r] ∧
-    paycheckPlan.get out "net" + paycheckPlan.get out "withheld" = w ∧
-    paycheckPlan.get out "employerCost" = w + paycheckPlan.get out "employerTax" := by
+    paycheckPlan.get out "net" = max 0 (w - k - paycheckPlan.get out "withheld") ∧
+    paycheckPlan.get out "employerCost" = w + paycheckPlan.get out "employerTax" ∧
+    (k = 0 → paycheckPlan.get out "withheld" = Composite.withheld.run [w, p, st, bx, o, d, c, x, y] ∧ paycheckPlan.get out "net" = Composite.netPay.run [w, p, st, bx, o, d, c, x, y]) := by
   have e := run_vals _ _ _ h
-  have a : paycheckPlan.get out "withheld" = Composite.withheld.run [w, p, st, bx, o, d, c, x, y] := by rw [e]; kernel_rfl
+  have i : paycheckPlan.get out "incomeTax" = federalWithholding.run [w - k, p, st, bx, o, d, c, x] := by rw [e]; kernel_rfl
+  have a : paycheckPlan.get out "withheld" = federalWithholding.run [w - k, p, st, bx, o, d, c, x] + ssEmployee.run [w, y] + medicareEmployee.run [w] + additionalMedicare.run [w, y] := by rw [e]; kernel_rfl
   have b : paycheckPlan.get out "employerTax" = Composite.employerTaxes.run [w, y, 0, r] := by rw [e]; kernel_rfl
-  have n : paycheckPlan.get out "net" = Composite.netPay.run [w, p, st, bx, o, d, c, x, y] := by rw [e]; kernel_rfl
-  have k : paycheckPlan.get out "employerCost" = w + Composite.employerTaxes.run [w, y, 0, r] := by rw [e]; kernel_rfl
-  rw [a] at h1 h2
-  exact ⟨a, b, by rw [n, a]; exact (Composite.paycheck_conserved w p st bx o d c x y h0 h1).2.2 h2, by rw [k, b]⟩
+  have n : paycheckPlan.get out "net" = max 0 (w - k - (federalWithholding.run [w - k, p, st, bx, o, d, c, x] + ssEmployee.run [w, y] + medicareEmployee.run [w] + additionalMedicare.run [w, y])) := by rw [e]; kernel_rfl
+  have m : paycheckPlan.get out "employerCost" = w + Composite.employerTaxes.run [w, y, 0, r] := by rw [e]; kernel_rfl
+  refine ⟨i, a, b, by rw [n, a], by rw [m, b], fun z => ?_⟩
+  have t : Composite.withheld.run [w, p, st, bx, o, d, c, x, y] = federalWithholding.run [w, p, st, bx, o, d, c, x] + ssEmployee.run [w, y] + medicareEmployee.run [w] + additionalMedicare.run [w, y] := rfl
+  have u : Composite.netPay.run [w, p, st, bx, o, d, c, x, y] = w - min w (Composite.withheld.run [w, p, st, bx, o, d, c, x, y]) := rfl
+  subst z
+  rw [Int.sub_zero] at a n
+  exact ⟨by rw [a, t], by rw [n, u, t]; omega⟩
+
+/-- **The reviewer's paycheck: $1,000 a week with $100 for the 401(k) plan.**
+Law: as above; IRS Pub. 15-T (2026) for the income tax.
+Says: single, no year-to-date pay, a Florida rate of 2.7%: $66.08 income tax, $62.00 Social Security, $14.50 Medicare, take-home pay $757.42; the employer owes $62.00, $14.50, $6.00 of FUTA and $27.00 to Florida. A deferral above the
+gross pay is refused.
+Why: these amounts were worked out by the reviewer from the archived publications and not by this program (research/reviews/003-reading-of-the-law.md, point 23). -/
+theorem deferral_example :
+    (paycheckPlan.run [100000, 52, 0, 0, 0, 0, 0, 0, 0, 2700, 10000] []).map (fun o => ["incomeTax", "socialSecurity", "medicare", "net", "employerSocialSecurity", "employerMedicare", "futa", "reemployment"].map (paycheckPlan.get o)) =
+      some [6608, 6200, 1450, 75742, 6200, 1450, 600, 2700] ∧
+    paycheckPlan.run [100000, 52, 0, 0, 0, 0, 0, 0, 0, 2700, 100001] [] = none := by decide +kernel
 
 /-! ## One sale -/
 
@@ -35,7 +54,7 @@ theorem paycheck_adds_up (w p st bx o d c x y r : Int) (out : Env) (h : paycheck
 * the resort tax of the city itself, on rooms and on food. -/
 def lawful (kind place : Nat) (exempt hotel alcohol : Bool) : List String :=
   if exempt then [] else
-  let salesTax := ["FloridaSalesTaxStatePart", "MiamiDadeSalesTaxCountyPart"]
+  let salesTax := ["FloridaSalesTaxStatePart", "MiamiDadeSalesTaxInvoiceCountyPart"]
   match kind with
   | 0 | 1 => salesTax
   | 2 => salesTax ++ (match place with
@@ -44,7 +63,7 @@ def lawful (kind place : Nat) (exempt hotel alcohol : Bool) : List String :=
     | 2 => ["BalHarbourResortTaxRooms"]
     | _ => ["SurfsideResortTaxRooms"])
   | 3 => salesTax ++ (match place with
-    | 0 => if hotel then ["HotelFoodBeverageTax"] else if alcohol then ["HomelessDomesticViolenceTax"] else []
+    | 0 => if hotel then ["HotelFoodBeverageTax"] else if alcohol then ["HomelessTaxOnSale"] else []
     | 1 => ["MiamiBeachResortTaxFood"]
     | 2 => ["BalHarbourResortTaxFood"]
     | _ => ["SurfsideResortTaxFood"])
@@ -55,20 +74,20 @@ theorem fin5 (k : Fin 5) : k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4 := by o
 theorem fin4 (k : Fin 4) : k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 := by omega
 
 /-- One of the 160 cases. -/
-def SaleCase (kind place : Nat) (exempt hotel alcohol : Bool) : Prop := ∀ price last : Int,
-  applied [(kind : Int), price, (place : Int), bit01 exempt, bit01 hotel, bit01 alcohol, last] salePlan.steps = lawful kind place exempt hotel alcohol
+def SaleCase (kind place : Nat) (exempt hotel alcohol : Bool) : Prop := ∀ price status last first veterans : Int,
+  applied ([(kind : Int), price, (place : Int), bit01 exempt, bit01 hotel, bit01 alcohol, status, last, first, veterans] ++ salePlan.start) salePlan.steps = lawful kind place exempt hotel alcohol
 theorem sale_cases (kind : Fin 5) (place : Fin 4) (exempt hotel alcohol : Bool) : SaleCase kind place exempt hotel alcohol := by
-  rcases fin5 kind with rfl | rfl | rfl | rfl | rfl <;> rcases fin4 place with rfl | rfl | rfl | rfl <;> cases exempt <;> cases hotel <;> cases alcohol <;> (intro price last; kernel_rfl)
+  rcases fin5 kind with rfl | rfl | rfl | rfl | rfl <;> rcases fin4 place with rfl | rfl | rfl | rfl <;> cases exempt <;> cases hotel <;> cases alcohol <;> (intro price status last first veterans; kernel_rfl)
 
 /-- **On every sale exactly the taxes that the law puts there, and never another city's.**
 Law: ss. 212.05, 212.054, 125.0104(3)(b) and (l), 212.0305(4)(b), 212.0306(1) and (2)(d), Fla. Stat.; the resort tax codes of Miami Beach, Bal Harbour and Surfside.
-Says: for each of the 5 kinds of sale, 4 kinds of place, exempt or not, in a hotel or not, with or without alcohol, and for every price and every revenue of last year, the rules that apply are the ones in the table `lawful`,
+Says: for each of the 5 kinds of sale, 4 kinds of place, exempt or not, in a hotel or not, with or without alcohol, and for every price, age and revenue of the place, the rules that apply are the ones in the table `lawful`,
 in this order. The table is written from the statutes, next to this theorem.
 Why: this choice was made by `switch` statements in Go. Now it is compared with an independent table in all 160 cases, for all amounts.
-Limits: the homeless and domestic violence tax is listed as applying wherever alcohol is served outside hotels; the $400,000 revenue test is inside its rule (`homelessTax_correct`), and the line is left out when the tax is zero. -/
-theorem sale_has_exactly_the_lawful_taxes (kind : Fin 5) (place : Fin 4) (exempt hotel alcohol : Bool) (price last : Int) :
-    applied [(kind : Nat), price, (place : Nat), bit01 exempt, bit01 hotel, bit01 alcohol, last] salePlan.steps = lawful kind place exempt hotel alcohol := by
-  exact sale_cases kind place exempt hotel alcohol price last
+Limits: the homeless and domestic violence tax is listed as applying wherever alcohol is served outside hotels; the tests of revenue and opening date are inside its rule (`homelessSale_correct`), and the line is left out when the tax is zero. -/
+theorem sale_has_exactly_the_lawful_taxes (kind : Fin 5) (place : Fin 4) (exempt hotel alcohol : Bool) (price status last first veterans : Int) :
+    applied ([((kind : Nat) : Int), price, ((place : Nat) : Int), bit01 exempt, bit01 hotel, bit01 alcohol, status, last, first, veterans] ++ salePlan.start) salePlan.steps = lawful kind place exempt hotel alcohol := by
+  exact sale_cases kind place exempt hotel alcohol price status last first veterans
 
 /-- The resort tax a city takes on food, by place. -/
 def cityFood (place : Nat) (x : Int) : Int := match place with
@@ -78,59 +97,57 @@ def cityFood (place : Nat) (x : Int) : Int := match place with
   | _ => MiamiDade.surfFood.rule.run [x]
 
 /-- The county's part of the sales tax is what the state's part leaves. -/
-theorem county_part (x i : Int) : Florida.salesTaxState.run [x] + MiamiDade.salesTaxCountyPart.run [x, i] = MiamiDade.salesTaxHere.run [x, i] := by
-  have : MiamiDade.salesTaxCountyPart.run [x, i] = MiamiDade.salesTaxHere.run [x, i] - Florida.salesTaxState.run [x] := rfl
-  omega
+theorem county_part (x i : Int) : Florida.salesTaxState.run [x] + invoiceCountyPart.run [x, i] = invoiceTax.run [x, i] := (invoice_correct x i).2.2.2.1
 /-- The total tax of a sale, by kind and place, as the sum of its lines. -/
-def saleTax (kind place : Nat) (hotel alcohol : Bool) (x last : Int) : Int := match kind with
-  | 0 => Florida.salesTaxState.run [x] + MiamiDade.salesTaxCountyPart.run [x, 1]
-  | 1 => Florida.salesTaxState.run [x] + MiamiDade.salesTaxCountyPart.run [x, 0]
-  | 2 => Florida.salesTaxState.run [x] + MiamiDade.salesTaxCountyPart.run [x, 0] + (match place with
+def saleTax (kind place : Nat) (hotel alcohol : Bool) (x status last first veterans : Int) : Int := match kind with
+  | 0 => Florida.salesTaxState.run [x] + invoiceCountyPart.run [x, min x 500000]
+  | 1 => Florida.salesTaxState.run [x] + invoiceCountyPart.run [x, x]
+  | 2 => Florida.salesTaxState.run [x] + invoiceCountyPart.run [x, x] + (match place with
     | 0 => MiamiDade.touristTax.run [x, 0] + MiamiDade.sportsTax.run [x, 0] + MiamiDade.conventionTax.run [x, 0]
     | 1 => MiamiDade.conventionTax.run [x, 1] + MiamiDade.beachRooms.rule.run [x]
     | 2 => MiamiDade.balRooms.rule.run [x]
     | _ => MiamiDade.surfRooms.rule.run [x])
-  | 3 => Florida.salesTaxState.run [x] + MiamiDade.salesTaxCountyPart.run [x, 0] + (match place with
-    | 0 => if hotel then MiamiDade.hotelFoodTax.run [x, 0] else if alcohol then MiamiDade.homelessTax.run [x, last, 0] else 0
+  | 3 => Florida.salesTaxState.run [x] + invoiceCountyPart.run [x, x] + (match place with
+    | 0 => if hotel then MiamiDade.hotelFoodTax.run [x, 0] else if alcohol then homelessSale.run [x, status, last, first, veterans, 0] else 0
     | _ => 0) + cityFood place x
   | _ => MiamiDade.boatHere.run [x]
 /-- The fourteen possible tax lines of a sale, added up. -/
-def saleLines (kind place : Nat) (hotel alcohol : Bool) (x last : Int) : Int :=
+def saleLines (kind place : Nat) (hotel alcohol : Bool) (x status last first veterans : Int) : Int :=
   let on (b : Bool) (z : Int) : Int := if b then z else 0
   let room := Nat.beq kind 2; let food := Nat.beq kind 3; let z := Nat.beq place
-  on (Nat.ble kind 3) (Florida.salesTaxState.run [x]) + on (Nat.ble kind 3) (MiamiDade.salesTaxCountyPart.run [x, on (Nat.beq kind 0) 1]) + on (Nat.beq kind 4) (MiamiDade.boatHere.run [x]) +
+  on (Nat.ble kind 3) (Florida.salesTaxState.run [x + 0]) + on (Nat.ble kind 3) (invoiceCountyPart.run [x + 0, on (Nat.beq kind 0) (min x 500000) + on (!Nat.beq kind 0) x + 0]) + on (Nat.beq kind 4) (MiamiDade.boatHere.run [x]) +
   on (room && z 0) (MiamiDade.touristTax.run [x, 0]) + on (room && z 0) (MiamiDade.sportsTax.run [x, 0]) + on (room && Nat.ble place 1) (MiamiDade.conventionTax.run [x, (place : Int)]) +
   on (room && z 1) (MiamiDade.beachRooms.rule.run [x]) + on (room && z 2) (MiamiDade.balRooms.rule.run [x]) + on (room && z 3) (MiamiDade.surfRooms.rule.run [x]) +
-  on (food && z 0 && hotel) (MiamiDade.hotelFoodTax.run [x, 0]) + on (food && z 0 && !hotel && alcohol) (MiamiDade.homelessTax.run [x, last, 0]) +
+  on (food && z 0 && hotel) (MiamiDade.hotelFoodTax.run [x, 0]) + on (food && z 0 && !hotel && alcohol) (homelessSale.run [x, status, last, first, veterans, 0]) +
   on (food && z 1) (MiamiDade.beachFood.rule.run [x]) + on (food && z 2) (MiamiDade.balFood.rule.run [x]) + on (food && z 3) (MiamiDade.surfFood.rule.run [x])
-def SaleSum (kind place : Nat) (hotel alcohol : Bool) (id : String) (f : Int → Int → Int) : Prop := ∀ price last : Int,
-  salePlan.get (vals ([(kind : Int), price, (place : Int), 0, bit01 hotel, bit01 alcohol, last] ++ salePlan.start) salePlan.steps) id = f price (saleLines kind place hotel alcohol price last)
-theorem sale_sums (kind : Fin 5) (place : Fin 4) (hotel alcohol : Bool) : SaleSum kind place hotel alcohol "tax" (fun _ t => t) ∧ SaleSum kind place hotel alcohol "total" (fun x t => x + t) := by
-  rcases fin5 kind with rfl | rfl | rfl | rfl | rfl <;> rcases fin4 place with rfl | rfl | rfl | rfl <;> cases hotel <;> cases alcohol <;> constructor <;> (intro price last; kernel_rfl)
+def SaleSum (kind place : Nat) (hotel alcohol : Bool) (id : String) (f : Int → Int → Int) : Prop := ∀ price status last first veterans : Int,
+  salePlan.get (vals ([(kind : Int), price, (place : Int), 0, bit01 hotel, bit01 alcohol, status, last, first, veterans] ++ salePlan.start) salePlan.steps) id = f price (saleLines kind place hotel alcohol price status last first veterans)
+theorem sale_sums (kind : Fin 5) (place : Fin 4) (hotel alcohol : Bool) : SaleSum kind place hotel alcohol "tax" (fun _ t => t) ∧ SaleSum kind place hotel alcohol "total" (fun x t => x + 0 + t) := by
+  rcases fin5 kind with rfl | rfl | rfl | rfl | rfl <;> rcases fin4 place with rfl | rfl | rfl | rfl <;> cases hotel <;> cases alcohol <;> constructor <;> (intro price status last first veterans; kernel_rfl)
 /-- The lines that do not apply are zero. -/
-theorem sale_lines (k p : Nat) (hk : k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4) (hp : p = 0 ∨ p = 1 ∨ p = 2 ∨ p = 3) (hotel alcohol : Bool) (x last : Int) :
-    saleLines k p hotel alcohol x last = saleTax k p hotel alcohol x last := by
+theorem sale_lines (k p : Nat) (hk : k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4) (hp : p = 0 ∨ p = 1 ∨ p = 2 ∨ p = 3) (hotel alcohol : Bool) (x status last first veterans : Int) :
+    saleLines k p hotel alcohol x status last first veterans = saleTax k p hotel alcohol x status last first veterans := by
   rcases hk with rfl | rfl | rfl | rfl | rfl <;> rcases hp with rfl | rfl | rfl | rfl <;> cases hotel <;> cases alcohol <;>
     simp only [saleLines, saleTax, cityFood, Nat.beq, Nat.ble, Bool.and_true, Bool.and_false, Bool.not_true, Bool.not_false, ite_true, ite_false, Int.add_zero, Int.zero_add,
       Bool.false_eq_true, Int.add_assoc, Int.ofNat_zero, Int.ofNat_one] <;> rfl
 
 /-- The total tax by independent composite rules. -/
-def saleTotal (kind place : Nat) (hotel alcohol : Bool) (price last : Int) : Int := match kind with
+def saleTotal (kind place : Nat) (hotel alcohol : Bool) (price status last first veterans : Int) : Int := match kind with
   | 0 => MiamiDade.salesTaxHere.run [price, 1]
   | 1 => MiamiDade.salesTaxHere.run [price, 0]
   | 2 => MiamiDade.roomTaxesAll.run [price, place]
-  | 3 => MiamiDade.salesTaxHere.run [price, 0] + (if hotel then MiamiDade.hotelFoodTax.run [price, place] else if alcohol then MiamiDade.homelessTax.run [price, last, place] else 0) + cityFood place price
+  | 3 => MiamiDade.salesTaxHere.run [price, 0] + (if hotel then MiamiDade.hotelFoodTax.run [price, place] else if alcohol then homelessSale.run [price, status, last, first, veterans, place] else 0) + cityFood place price
   | _ => MiamiDade.boatHere.run [price]
 
-theorem sale_composite (k p : Nat) (hk : k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4) (hp : p = 0 ∨ p = 1 ∨ p = 2 ∨ p = 3) (hotel alcohol : Bool) (x last : Int) :
-    saleTax k p hotel alcohol x last = saleTotal k p hotel alcohol x last := by
+theorem sale_composite (k p : Nat) (hk : k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4) (hp : p = 0 ∨ p = 1 ∨ p = 2 ∨ p = 3) (hotel alcohol : Bool) (x status last first veterans : Int) :
+    saleTax k p hotel alcohol x status last first veterans = saleTotal k p hotel alcohol x status last first veterans := by
   have s := fun i => county_part x i
   rcases hk with rfl | rfl | rfl | rfl | rfl
-  · exact s 1
-  · exact s 0
+  · exact (s _).trans (invoice_correct x 0).2.1
+  · exact (s x).trans (invoice_correct x 0).2.2.1
   · have r := fun p => MiamiDade.roomTaxesLocal_eval x p
     have a : ∀ p, MiamiDade.roomTaxesAll.run [x, p] = MiamiDade.salesTaxHere.run [x, 0] + MiamiDade.roomTaxesLocal.run [x, p] := fun _ => rfl
-    have z := s 0
+    have z := (s x).trans (invoice_correct x 0).2.2.1
     have b0 := a 0; have b1 := a 1; have b2 := a 2; have b3 := a 3
     have r0 := r 0; have r1 := r 1; have r2 := r 2; have r3 := r 3
     have t : ∀ p : Int, p ≠ 0 → MiamiDade.touristTax.run [x, p] = 0 ∧ MiamiDade.sportsTax.run [x, p] = 0 := fun p h => ⟨by rw [MiamiDade.touristTax_eval, ite_eq_right h], by rw [MiamiDade.sportsTax_eval, ite_eq_right h]⟩
@@ -146,9 +163,11 @@ theorem sale_composite (k p : Nat) (hk : k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 ∨
     · show _ + _ + (_ + _) = MiamiDade.roomTaxesAll.run [x, 1]; omega
     · show _ + _ + MiamiDade.balRooms.rule.run [x] = MiamiDade.roomTaxesAll.run [x, 2]; omega
     · show _ + _ + MiamiDade.surfRooms.rule.run [x] = MiamiDade.roomTaxesAll.run [x, 3]; omega
-  · show Florida.salesTaxState.run [x] + MiamiDade.salesTaxCountyPart.run [x, 0] + _ + _ = MiamiDade.salesTaxHere.run [x, 0] + _ + _
-    rw [county_part]
-    rcases hp with rfl | rfl | rfl | rfl <;> cases hotel <;> cases alcohol <;> rfl
+  · show Florida.salesTaxState.run [x] + invoiceCountyPart.run [x, x] + _ + _ = MiamiDade.salesTaxHere.run [x, 0] + _ + _
+    rw [county_part, (invoice_correct x 0).2.2.1]
+    have h0 : ∀ p : Int, p ≠ 0 → homelessSale.run [x, status, last, first, veterans, p] = 0 := fun p h => (homelessSale_correct x last first).2.2.2.2.2 status veterans p h
+    have h1 := h0 ((1 : Nat) : Int) (by decide); have h2 := h0 ((2 : Nat) : Int) (by decide); have h3 := h0 ((3 : Nat) : Int) (by decide)
+    rcases hp with rfl | rfl | rfl | rfl <;> cases hotel <;> cases alcohol <;> first | rfl | (simp only [h1, h2, h3]; rfl)
   · rfl
 
 /-- **The tax on a sale is the sum computed by the independent composite rules.**
@@ -156,25 +175,95 @@ Law: as for the lines; s. 212.12(10), Fla. Stat., for one rounding of the sales 
 Says: for every accepted sale that is not exempt, the total tax is: on one item, MiamiDadeSalesTax for a single item; on a service, the same without the $5,000 limit; on a room, AllRoomTaxes for that place; on food,
 MiamiDadeSalesTax plus the hotel tax or the homeless tax of that place plus the city's own food tax; on a boat, MiamiDadeBoatTax. The total price is the price plus this tax.
 Why: AllRoomTaxes was proved against the published total rates (13%, 14% and 11%) before plans existed. Agreement ties the list of lines to those totals. -/
-theorem sale_total_is_right (place : Fin 4) (hotel alcohol : Bool) (kind : Fin 5) (price last : Int) (out : Env)
-    (h : salePlan.run [(kind : Nat), price, (place : Nat), 0, bit01 hotel, bit01 alcohol, last] [] = some out) :
-    salePlan.get out "tax" = saleTotal kind place hotel alcohol price last ∧ salePlan.get out "total" = price + salePlan.get out "tax" := by
+theorem sale_total_is_right (place : Fin 4) (hotel alcohol : Bool) (kind : Fin 5) (price status last first veterans : Int) (out : Env)
+    (h : salePlan.run [(kind : Nat), price, (place : Nat), 0, bit01 hotel, bit01 alcohol, status, last, first, veterans] [] = some out) :
+    salePlan.get out "tax" = saleTotal kind place hotel alcohol price status last first veterans ∧ salePlan.get out "total" = price + salePlan.get out "tax" := by
   have e := run_vals _ _ _ h
   have hk : (kind : Nat) = 0 ∨ (kind : Nat) = 1 ∨ (kind : Nat) = 2 ∨ (kind : Nat) = 3 ∨ (kind : Nat) = 4 := by omega
   have hp : (place : Nat) = 0 ∨ (place : Nat) = 1 ∨ (place : Nat) = 2 ∨ (place : Nat) = 3 := by omega
   obtain ⟨a, b⟩ := sale_sums kind place hotel alcohol
-  have t := a price last
-  have u := b price last
+  have t := a price status last first veterans
+  have u := b price status last first veterans
   rw [← e] at t u
-  exact ⟨by rw [t, sale_lines _ _ hk hp, sale_composite _ _ hk hp], by rw [u, t]⟩
+  exact ⟨by rw [t, sale_lines _ _ hk hp, sale_composite _ _ hk hp], by rw [u, t]; simp only [Int.add_zero]⟩
+
+/-- The rows of an invoice: how many, and the price of one. -/
+def itemRows (items : List (Int × Int)) : List Env := items.map fun i => [i.1, i.2]
+
+/-- **On an invoice, the $5,000 surtax limit counts for each item, and one rounding for the whole.**
+Law: s. 212.054(2)(b)1., Fla. Stat. ("on any item of tangible personal property"); s. 212.12(10) (one calculation for the sale).
+Says: for every accepted sale that is not exempt and not a boat, with any list of further items (quantity and price of one), the two sales tax lines add up to MiamiDadeSalesTaxInvoice on two sums. The first is the price of everything. The
+second is the part under the surtax: for each item its price up to $5,000, times the quantity, and a service, room or meal in full. Two items of $3,000 owe $420.00; one of $6,000 owes $410.00.
+Why: the plan had room for one price. A user with two items had to enter their sum, and $10 too little was collected (review 003, point 20).
+Limits: which things form one item (sold in bulk or as one working unit) is for the user to say. -/
+theorem surtax_limit_per_item (kind price place hotel alcohol status last first veterans : Int) (hk : kind ≤ 3) (h0 : 0 ≤ kind) (items : List (Int × Int)) (out : Env)
+    (h : salePlan.run [kind, price, place, 0, hotel, alcohol, status, last, first, veterans] (itemRows items) = some out) :
+    salePlan.get out "salesStateTax" + salePlan.get out "salesCountyTax" =
+      invoiceTax.run [price + (items.map fun i => i.1 * i.2).sum, (if kind = 0 then min price 500000 else price) + (items.map fun i => i.1 * min i.2 500000).sum] := by
+  have hp : salePlan ∈ Plans := by simp [Plans]
+  have v := fun id k => value_of salePlan hp h id k
+  -- the inputs and the totals over the rows
+  obtain ⟨t, ht, e, hl, nn⟩ := run_parts salePlan hp h
+  replace hl : t.length = 3 := hl
+  have s0 := addRows_get salePlan _ 0 (salePlan.sums[0]?.getD default) (by rfl) _ _ t rfl ht
+  have s1 := addRows_get salePlan _ 1 (salePlan.sums[1]?.getD default) (by rfl) _ _ t rfl ht
+  have a0 : ∀ i : Int × Int, (salePlan.sums[0]?.getD default).adds ([kind, price, place, 0, hotel, alcohol, status, last, first, veterans] ++ [i.1, i.2]) = i.1 * i.2 := by intro i; kernel_rfl
+  have a1 : ∀ i : Int × Int, (salePlan.sums[1]?.getD default).adds ([kind, price, place, 0, hotel, alcohol, status, last, first, veterans] ++ [i.1, i.2]) = i.1 * min i.2 500000 := by intro i; kernel_rfl
+  have at_ : ∀ i, i < 13 → out.getD i 0 = ([kind, price, place, 0, hotel, alcohol, status, last, first, veterans] ++ t).getD i 0 := fun i hi => by rw [e, vals_prefix _ _ _ (by simp [hl]; omega)]
+  match t, hl with
+  | [t0, t1, t2], _ =>
+  simp only [itemRows, List.map_map, Function.comp_def, a0, a1] at s0 s1
+  have z : ∀ i, salePlan.start.getD i 0 = 0 := fun i => by
+    have : salePlan.start = [0, 0, 0] := rfl
+    rw [this]; match i with | 0 | 1 | 2 => rfl | n + 3 => rfl
+  rw [z, Int.zero_add] at s0 s1
+  have g0 : salePlan.get out "kind" = kind := at_ 0 (by decide)
+  have g1 : salePlan.get out "price" = price := at_ 1 (by decide)
+  have g3 : salePlan.get out "exempt" = 0 := at_ 3 (by decide)
+  have gm : salePlan.get out "moreItemsPrice" = t0 := at_ 10 (by decide)
+  have gs : salePlan.get out "moreItemsSurtaxed" = t1 := at_ 11 (by decide)
+  have gc : salePlan.get out "moreItemsCount" = t2 := at_ 12 (by decide)
+  have b1 := v "mainPrice" (by decide +kernel)
+  have b2 := v "mainItemSurtaxed" (by decide +kernel)
+  have b3 := v "mainOtherSurtaxed" (by decide +kernel)
+  have b4 := v "invoicePrice" (by decide +kernel)
+  have b5 := v "invoiceSurtaxed" (by decide +kernel)
+  have b6 := v "general" (by decide +kernel)
+  have b7 := v "withSalesTax" (by decide +kernel)
+  have b8 := v "salesStateTax" (by decide +kernel)
+  have b9 := v "salesCountyTax" (by decide +kernel)
+  rw [show (salePlan.stepOf "mainPrice").value out = if (decide (salePlan.get out "kind" ≤ 3) && true) = true then salePlan.get out "price" else 0 by kernel_rfl, g0, g1] at b1
+  rw [show (salePlan.stepOf "mainItemSurtaxed").value out = if (decide (salePlan.get out "kind" = 0) && true) = true then min (salePlan.get out "price") 500000 else 0 by kernel_rfl, g0, g1] at b2
+  rw [show (salePlan.stepOf "mainOtherSurtaxed").value out = if (decide (1 ≤ salePlan.get out "kind") && (decide (salePlan.get out "kind" ≤ 3) && true)) = true then salePlan.get out "price" else 0 by kernel_rfl, g0, g1] at b3
+  rw [show (salePlan.stepOf "invoicePrice").value out = salePlan.get out "mainPrice" + salePlan.get out "moreItemsPrice" by kernel_rfl, gm] at b4
+  rw [show (salePlan.stepOf "invoiceSurtaxed").value out = salePlan.get out "mainItemSurtaxed" + salePlan.get out "mainOtherSurtaxed" + salePlan.get out "moreItemsSurtaxed" by kernel_rfl, gs] at b5
+  rw [show (salePlan.stepOf "general").value out = if (decide (salePlan.get out "kind" ≤ 3) && true) = true then 1 else 0 by kernel_rfl, g0] at b6
+  rw [show (salePlan.stepOf "withSalesTax").value out = salePlan.get out "general" + salePlan.get out "moreItemsCount" by kernel_rfl, gc] at b7
+  rw [show (salePlan.stepOf "salesStateTax").value out = if (decide (salePlan.get out "exempt" = 0) && (decide (1 ≤ salePlan.get out "withSalesTax") && true)) = true then
+    Florida.salesTaxState.run [salePlan.get out "invoicePrice"] else 0 by kernel_rfl, g3] at b8
+  rw [show (salePlan.stepOf "salesCountyTax").value out = if (decide (salePlan.get out "exempt" = 0) && (decide (1 ≤ salePlan.get out "withSalesTax") && true)) = true then
+    invoiceCountyPart.run [salePlan.get out "invoicePrice", salePlan.get out "invoiceSurtaxed"] else 0 by kernel_rfl, g3] at b9
+  have c0 : 0 ≤ t2 := nn 2
+  rw [show decide (kind ≤ 3) = true from decide_eq_true hk] at b1 b6
+  simp only [Bool.and_true, ite_true] at b1 b6
+  have one_ : decide (1 ≤ salePlan.get out "withSalesTax") = true := decide_eq_true (by rw [b7, b6]; omega)
+  rw [one_] at b8 b9
+  simp only [decide_true, Bool.and_true, ite_true] at b8 b9
+  have sur : salePlan.get out "invoiceSurtaxed" = (if kind = 0 then min price 500000 else price) + t1 := by
+    rw [b5, b2, b3]
+    by_cases c : kind = 0
+    · subst c; simp
+    · simp [c, hk, show 1 ≤ kind by omega]
+  rw [b8, b9, (invoice_correct _ _).2.2.2.1, sur, b4, b1]
+  rw [show t0 = _ from s0, show t1 = _ from s1]
 
 /-- **A room or food tax without a place is refused, not guessed.**
 Law: none.
 Says: if the place is "Not stated" (4) and the sale is a room or food and not exempt, the plan gives no answer at all.
 Why: an unknown place used to count as "elsewhere in the county", which charges the tourist taxes and leaves out the city's. -/
-theorem place_must_be_stated (kind : Int) (hk : kind = 2 ∨ kind = 3) (price hotel alcohol last : Int) :
-    salePlan.run [kind, price, 4, 0, hotel, alcohol, last] [] = none := by
-  have g : guardsOk ([kind, price, 4, 0, hotel, alcohol, last] ++ salePlan.start) salePlan.steps = false := by rcases hk with rfl | rfl <;> kernel_rfl
+theorem place_must_be_stated (kind : Int) (hk : kind = 2 ∨ kind = 3) (price hotel alcohol status last first veterans : Int) :
+    salePlan.run [kind, price, 4, 0, hotel, alcohol, status, last, first, veterans] [] = none := by
+  have g : guardsOk ([kind, price, 4, 0, hotel, alcohol, status, last, first, veterans] ++ salePlan.start) salePlan.steps = false := by rcases hk with rfl | rfl <;> kernel_rfl
   unfold Plan.run
   split
   · simp only [addRows, g]; simp
@@ -183,28 +272,29 @@ theorem place_must_be_stated (kind : Int) (hk : kind = 2 ∨ kind = 3) (price ho
 /-! ## One property purchase -/
 
 /-- **Buying property: which taxes, and what they add up to.**
-Law: ss. 201.02, 201.031 and 125.0167 (deed), 201.08 and 199.133 (mortgage), Fla. Stat.; IRC 1445 (foreign seller).
-Says: for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt; and the amount withheld is ForeignSellerWithholding if the
+Law: ss. 201.02, 201.031 and 125.0167 (deed), 201.08(1)(b) and 199.133 (mortgage), 201.08(1)(a) (separate note), Fla. Stat.; IRC 1445 (foreign seller).
+Says: for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt, plus the stamp tax on a separate unsecured note; and the amount withheld is ForeignSellerWithholding if the
 seller is a foreign person, otherwise zero.
-Why: MiamiDadeDeedTax was proved on the county's official examples with and without the surtax. The plan must agree with it. -/
-theorem closing_total (price debt home foreign_ lives : Int) (hh : home = 0 ∨ home = 1) (hf : foreign_ = 0 ∨ foreign_ = 1) (out : Env)
-    (h : closingPlan.run [price, debt, home, foreign_, lives] [] = some out) :
-    closingPlan.get out "total" = MiamiDade.deedTotal.run [price, home] + Florida.mortgage.rule.run [debt] + Florida.intangible.rule.run [debt] ∧
+Why: MiamiDadeDeedTax was proved on the county's official examples with and without the surtax. The plan must agree with it. A note beside the mortgage was left out before (review 003, point 22).
+Limits: every party to the documents can be made to pay the stamp taxes; the plan shows them as the buyer's. One note only: the limit of $2,450 counts for each document. -/
+theorem closing_total (price debt home foreign_ lives note : Int) (hh : home = 0 ∨ home = 1) (hf : foreign_ = 0 ∨ foreign_ = 1) (out : Env)
+    (h : closingPlan.run [price, debt, home, foreign_, lives, note] [] = some out) :
+    closingPlan.get out "total" = MiamiDade.deedTotal.run [price, home] + Florida.mortgage.rule.run [debt] + Florida.intangible.rule.run [debt] + Florida.note.run [note] ∧
     closingPlan.get out "withheld" = if foreign_ = 1 then firpta.run [price, lives] else 0 := by
   have e := run_vals _ _ _ h
   have m0 : Florida.mortgage.rule.run [0] = 0 := by decide +kernel
   have i0 : Florida.intangible.rule.run [0] = 0 := by decide +kernel
-  have t : ∀ d f l, closingPlan.get (vals ([price, debt, d, f, l] ++ closingPlan.start) closingPlan.steps) "total" =
+  have n0 : Florida.note.run [0] = 0 := by decide +kernel
+  have t : ∀ d f l, closingPlan.get (vals ([price, debt, d, f, l, note] ++ closingPlan.start) closingPlan.steps) "total" =
       MiamiDade.deedState.rule.run [price] + (if ((decide (d = 0)) && true) = true then MiamiDade.deedSurtax.rule.run [price] else 0) +
-      (if ((!decide (debt = 0)) && true) = true then Florida.mortgage.rule.run [debt] else 0) + (if ((!decide (debt = 0)) && true) = true then Florida.intangible.rule.run [debt] else 0) := by
+      (if ((!decide (debt = 0)) && true) = true then Florida.mortgage.rule.run [debt] else 0) + (if ((!decide (debt = 0)) && true) = true then Florida.intangible.rule.run [debt] else 0) +
+      (if ((!decide (note = 0)) && true) = true then Florida.note.run [note] else 0) := by
     intro d f l; kernel_rfl
   have d0 : MiamiDade.deedTotal.run [price, 0] = MiamiDade.deedState.rule.run [price] + MiamiDade.deedSurtax.rule.run [price] := rfl
   have d1 : MiamiDade.deedTotal.run [price, 1] = MiamiDade.deedState.rule.run [price] := rfl
   constructor
   · rw [e, t]
-    by_cases z : debt = 0
-    · subst z; rcases hh with rfl | rfl <;> simp [m0, i0, d0, d1]
-    · rcases hh with rfl | rfl <;> simp [z, d0, d1]
+    by_cases z : debt = 0 <;> by_cases y : note = 0 <;> (try subst z) <;> (try subst y) <;> rcases hh with rfl | rfl <;> simp [*]
   · rw [e]; rcases hf with rfl | rfl <;> kernel_rfl
 
 /-! ## The yearly property tax bill -/
@@ -253,49 +343,66 @@ theorem payroll_vals (rate : Int) (rows : List Env) (out : Env) (h : payrollPlan
   · exact absurd h (by simp)
 
 /-- The seven settled amounts of the payroll plan, from the totals over the groups. -/
-theorem payroll_lines (rate n w i s m d s1 s2 s3 s4 q1 q2 q3 q4 f r1 r2 r3 r4 : Int) :
+theorem payroll_lines (rate n w i s m d s1 s2 s3 s4 q1 q2 q3 q4 f r1 r2 r3 r4 k j : Int) :
     (fun o => [payrollPlan.get o "yearIncomeTax", payrollPlan.get o "yearSocialSecurity", payrollPlan.get o "yearMedicare", payrollPlan.get o "yearEmployerSocialSecurity",
       payrollPlan.get o "yearEmployerMedicare", payrollPlan.get o "yearFuta", payrollPlan.get o "yearReemployment"])
-      (vals ([rate] ++ [n, w, i, s, m, d, s1, s2, s3, s4, q1, q2, q3, q4, f, r1, r2, r3, r4]) payrollPlan.steps) =
+      (vals ([rate] ++ [n, w, i, s, m, d, s1, s2, s3, s4, q1, q2, q3, q4, f, r1, r2, r3, r4, k, j]) payrollPlan.steps) =
     (fun on : Int → Int => [on i, on s, on m, on (ssYear.run [s1, s2, s3, s4]), on (medicareYear.run [q1, q2, q3, q4]), on (futaYear.run [f, 0]), on (rtYear.run [r1, r2, r3, r4, on rate])])
       (fun z => if (decide (1 ≤ n) && true) = true then z else 0) := by kernel_rfl
 /-- What one group adds to the totals. -/
-theorem payroll_group (rate n a p st bx o d c x : Int) : addRow ([rate] ++ [n, a, p, st, bx, o, d, c, x]) payrollPlan.sums payrollPlan.start =
-    [0 + n * 1, 0 + n * a, 0 + n * yearIncomeTax.run [a, p, st, bx, o, d, c, x], 0 + n * yearSs.run [a, p], 0 + n * yearMedicare.run [a, p], 0 + n * yearAdditional.run [a, p],
-     0 + n * quarterSsWages.run [a, p, 0], 0 + n * quarterSsWages.run [a, p, 1], 0 + n * quarterSsWages.run [a, p, 2], 0 + n * quarterSsWages.run [a, p, 3],
-     0 + n * quarterWages.run [a, p, 0], 0 + n * quarterWages.run [a, p, 1], 0 + n * quarterWages.run [a, p, 2], 0 + n * quarterWages.run [a, p, 3], 0 + n * futaWages.run [a],
-     0 + n * quarterRtWages.run [a, p, 0], 0 + n * quarterRtWages.run [a, p, 1], 0 + n * quarterRtWages.run [a, p, 2], 0 + n * quarterRtWages.run [a, p, 3]] := by kernel_rfl
+theorem payroll_group (rate n a p st bx o d c x k b : Int) : addRow ([rate] ++ [n, a, p, st, bx, o, d, c, x, k, b]) payrollPlan.sums payrollPlan.start =
+    [0 + n * 1, 0 + n * a, 0 + n * yearIncomeTax.run [max 0 (a - k), p, st, bx, o, d, c, x], 0 + n * yearSs.run [a, p, b], 0 + n * yearMedicare.run [a, p], 0 + n * yearAdditional.run [a, p, b],
+     0 + n * quarterSsWages.run [a, p, 0, b], 0 + n * quarterSsWages.run [a, p, 1, b], 0 + n * quarterSsWages.run [a, p, 2, b], 0 + n * quarterSsWages.run [a, p, 3, b],
+     0 + n * quarterWages.run [a, p, 0], 0 + n * quarterWages.run [a, p, 1], 0 + n * quarterWages.run [a, p, 2], 0 + n * quarterWages.run [a, p, 3], 0 + n * futaWages.run [a, b],
+     0 + n * quarterRtWages.run [a, p, 0, b], 0 + n * quarterRtWages.run [a, p, 1, b], 0 + n * quarterRtWages.run [a, p, 2, b], 0 + n * quarterRtWages.run [a, p, 3, b], 0 + n * k, 0 + n * max 0 (k - a)] := by kernel_rfl
 
 /-- **A year of payroll for one group: withholding is per employee, the employer's taxes are per return.**
 Law: IRC 3102(a) and 3402(a) (withholding from each payment); Forms 941 and RT-6 (each quarter) and 940 (the year) on the wages of all employees.
-Says: for n employees with yearly pay a on p paydays, the Social Security, Medicare and income tax withheld are n times one employee's paychecks added up. The employer's taxes are computed on n times one employee's taxable wages:
+Says: for n employees with yearly pay a on p paydays, each of whom defers k into a 401(k) plan, the Social Security and Medicare withheld are n times one employee's paychecks added up; the income tax withheld is n times that on a year's
+pay of a - k. The deferral changes no other tax. An amount b that a predecessor paid to each of them counts against the yearly limits. The employer's taxes are computed on n times one employee's taxable wages:
 four quarters for Social Security and Florida, one year for FUTA.
 Why: this is the correction of the old code, which multiplied one employee's rounded employer taxes by n. `headcount_counterexample` shows the difference. -/
-theorem payroll_year_settles (rate n a p st bx o d c x : Int) (hn : 1 ≤ n) (out : Env) (h : payrollPlan.run [rate] [[n, a, p, st, bx, o, d, c, x]] = some out) :
-    payrollPlan.get out "yearIncomeTax" = n * yearIncomeTax.run [a, p, st, bx, o, d, c, x] ∧
-    payrollPlan.get out "yearSocialSecurity" = n * yearSs.run [a, p] ∧ payrollPlan.get out "yearMedicare" = n * yearMedicare.run [a, p] ∧
-    payrollPlan.get out "yearEmployerSocialSecurity" = ssYear.run ([0, 1, 2, 3].map fun q => n * quarterSsWages.run [a, p, q]) ∧
+theorem payroll_year_settles (rate n a p st bx o d c x k b : Int) (hn : 1 ≤ n) (out : Env) (h : payrollPlan.run [rate] [[n, a, p, st, bx, o, d, c, x, k, b]] = some out) :
+    payrollPlan.get out "yearIncomeTax" = n * yearIncomeTax.run [max 0 (a - k), p, st, bx, o, d, c, x] ∧
+    payrollPlan.get out "yearSocialSecurity" = n * yearSs.run [a, p, b] ∧ payrollPlan.get out "yearMedicare" = n * yearMedicare.run [a, p] ∧
+    payrollPlan.get out "yearEmployerSocialSecurity" = ssYear.run ([0, 1, 2, 3].map fun q => n * quarterSsWages.run [a, p, q, b]) ∧
     payrollPlan.get out "yearEmployerMedicare" = medicareYear.run ([0, 1, 2, 3].map fun q => n * quarterWages.run [a, p, q]) ∧
-    payrollPlan.get out "yearFuta" = futaYear.run [n * futaWages.run [a], 0] ∧
-    payrollPlan.get out "yearReemployment" = rtYear.run ([0, 1, 2, 3].map (fun q => n * quarterRtWages.run [a, p, q]) ++ [rate]) := by
+    payrollPlan.get out "yearFuta" = futaYear.run [n * futaWages.run [a, b], 0] ∧
+    payrollPlan.get out "yearReemployment" = rtYear.run ([0, 1, 2, 3].map (fun q => n * quarterRtWages.run [a, p, q, b]) ++ [rate]) := by
   obtain ⟨t, ht, ho⟩ := payroll_vals rate _ _ h
   simp only [addRows] at ht
   split at ht
   · have e := (Option.some.inj ht).symm
     rw [payroll_group] at e
     simp only [Int.zero_add] at e
-    have l := payroll_lines rate (n * 1) (n * a) (n * yearIncomeTax.run [a, p, st, bx, o, d, c, x]) (n * yearSs.run [a, p]) (n * yearMedicare.run [a, p]) (n * yearAdditional.run [a, p])
-      (n * quarterSsWages.run [a, p, 0]) (n * quarterSsWages.run [a, p, 1]) (n * quarterSsWages.run [a, p, 2]) (n * quarterSsWages.run [a, p, 3])
-      (n * quarterWages.run [a, p, 0]) (n * quarterWages.run [a, p, 1]) (n * quarterWages.run [a, p, 2]) (n * quarterWages.run [a, p, 3]) (n * futaWages.run [a])
-      (n * quarterRtWages.run [a, p, 0]) (n * quarterRtWages.run [a, p, 1]) (n * quarterRtWages.run [a, p, 2]) (n * quarterRtWages.run [a, p, 3])
+    have l := payroll_lines rate (n * 1) (n * a) (n * yearIncomeTax.run [max 0 (a - k), p, st, bx, o, d, c, x]) (n * yearSs.run [a, p, b]) (n * yearMedicare.run [a, p]) (n * yearAdditional.run [a, p, b])
+      (n * quarterSsWages.run [a, p, 0, b]) (n * quarterSsWages.run [a, p, 1, b]) (n * quarterSsWages.run [a, p, 2, b]) (n * quarterSsWages.run [a, p, 3, b])
+      (n * quarterWages.run [a, p, 0]) (n * quarterWages.run [a, p, 1]) (n * quarterWages.run [a, p, 2]) (n * quarterWages.run [a, p, 3]) (n * futaWages.run [a, b])
+      (n * quarterRtWages.run [a, p, 0, b]) (n * quarterRtWages.run [a, p, 1, b]) (n * quarterRtWages.run [a, p, 2, b]) (n * quarterRtWages.run [a, p, 3, b]) (n * k) (n * max 0 (k - a))
     rw [← e, ← ho] at l
     simp only [show decide (1 ≤ n * 1) = true from decide_eq_true (by omega), Bool.and_true, ite_true, List.cons.injEq, and_true] at l
     exact l
   · exact absurd ht (by simp)
 
+/-- **Take-home pay of a year, with 401(k) deferrals.**
+Law: IRS Pub. 15 (2026), section 15, table 3; IRC 402(g)(1) and Notice 2025-67 for the yearly limit of $24,500.
+Says: for every accepted payroll, the year's take-home pay is wages less deferrals less the tax withheld, or zero if that is negative. For ten employees at $1,000 a week who each defer $100 a week, $34,361.60 of income tax, $32,240.00
+of Social Security and $7,540.00 of Medicare are withheld and $393,858.40 is left; the employer owes the same $32,240.00 and $7,540.00 as without deferrals. A group that defers more than its pay, or more than the limit, is refused.
+Why: 52 paychecks of the example `deferral_example`, times ten. It ties the yearly plan to the single paycheck. -/
+theorem payroll_year_net :
+    (∀ (rate : Int) (rows : List Env) (out : Env), payrollPlan.run [rate] rows = some out →
+      payrollPlan.get out "net" = max 0 (payrollPlan.get out "totalWages" - payrollPlan.get out "deferredTotal" - payrollPlan.get out "withheld")) ∧
+    (payrollPlan.run [2700] [[10, 5200000, 52, 0, 0, 0, 0, 0, 0, 520000, 0]]).map (fun o => ["yearIncomeTax", "yearSocialSecurity", "yearMedicare", "net", "yearEmployerSocialSecurity", "yearEmployerMedicare"].map (payrollPlan.get o)) =
+      some [3436160, 3224000, 754000, 39385840, 3224000, 754000] ∧
+    payrollPlan.run [2700] [[1, 100000, 52, 0, 0, 0, 0, 0, 0, 100001, 0]] = none ∧ payrollPlan.run [2700] [[1, 5200000, 52, 0, 0, 0, 0, 0, 0, 2450001, 0]] = none := by
+  refine ⟨fun rate rows out h => ?_, by decide +kernel, by decide +kernel, by decide +kernel⟩
+  rw [value_of payrollPlan (by simp [Plans]) h "net" (by decide +kernel)]
+  show _ = _
+  kernel_rfl
+
 /-- What a group adds is its number of employees times one employee's amounts. -/
-theorem group_adds (rate a p st bx o d c x : Int) (n : Int) : ∀ s ∈ payrollPlan.sums, s.adds ([rate] ++ [n, a, p, st, bx, o, d, c, x]) = n * eval ([rate] ++ [1, a, p, st, bx, o, d, c, x]) s.each := by
-  have h : payrollPlan.sums.map (fun s => s.adds ([rate] ++ [n, a, p, st, bx, o, d, c, x])) = payrollPlan.sums.map fun s => n * eval ([rate] ++ [1, a, p, st, bx, o, d, c, x]) s.each := by kernel_rfl
+theorem group_adds (rate a p st bx o d c x k b : Int) (n : Int) : ∀ s ∈ payrollPlan.sums, s.adds ([rate] ++ [n, a, p, st, bx, o, d, c, x, k, b]) = n * eval ([rate] ++ [1, a, p, st, bx, o, d, c, x, k, b]) s.each := by
+  have h : payrollPlan.sums.map (fun s => s.adds ([rate] ++ [n, a, p, st, bx, o, d, c, x, k, b])) = payrollPlan.sums.map fun s => n * eval ([rate] ++ [1, a, p, st, bx, o, d, c, x, k, b]) s.each := by kernel_rfl
   exact List.map_inj_left.1 h
 
 theorem addRow_twice (σ τ υ : Env) : ∀ (ss : List RowSum) (acc : Env), (∀ s ∈ ss, s.adds σ = s.adds τ + s.adds υ) → addRow σ ss acc = addRow υ ss (addRow τ ss acc)
@@ -309,11 +416,11 @@ theorem addRow_twice (σ τ υ : Env) : ∀ (ss : List RowSum) (acc : Env), (∀
 Law: Forms 941, 940 and RT-6 ask for the wages of all employees; nothing depends on how a business groups them.
 Says: a group of m + n equal employees adds exactly the same to every total of the payroll plan as a group of m followed by a group of n. All taxes of the year are computed from these totals.
 Why: here "n equal employees count n times" is true without any rounding error, because the totals are exact and rounding comes after them. In the old code the split could change the answer. -/
-theorem groups_can_be_split (rate m n a p st bx o d c x : Int) (acc : Env) :
-    addRow ([rate] ++ [m + n, a, p, st, bx, o, d, c, x]) payrollPlan.sums acc =
-    addRow ([rate] ++ [n, a, p, st, bx, o, d, c, x]) payrollPlan.sums (addRow ([rate] ++ [m, a, p, st, bx, o, d, c, x]) payrollPlan.sums acc) :=
+theorem groups_can_be_split (rate m n a p st bx o d c x k b : Int) (acc : Env) :
+    addRow ([rate] ++ [m + n, a, p, st, bx, o, d, c, x, k, b]) payrollPlan.sums acc =
+    addRow ([rate] ++ [n, a, p, st, bx, o, d, c, x, k, b]) payrollPlan.sums (addRow ([rate] ++ [m, a, p, st, bx, o, d, c, x, k, b]) payrollPlan.sums acc) :=
   addRow_twice _ _ _ _ _ fun s hs => by
-    rw [group_adds rate a p st bx o d c x (m + n) s hs, group_adds rate a p st bx o d c x m s hs, group_adds rate a p st bx o d c x n s hs, Int.add_mul]
+    rw [group_adds rate a p st bx o d c x k b (m + n) s hs, group_adds rate a p st bx o d c x k b m s hs, group_adds rate a p st bx o d c x k b n s hs, Int.add_mul]
 
 /-- **The restaurant of the examples: nine employees, one year.**
 Law: Forms 941, 940 and RT-6 for 2026.
@@ -322,7 +429,7 @@ Florida reemployment tax; $23,807.94 of Social Security and $5,567.90 of Medicar
 Why: a complete case that can be checked by hand: 6.2% and 1.45% of $384,000, and 0.6% and 2.7% of nine times $7,000. The amounts withheld differ by a few cents, which is what line 7 of Form 941 is for. The old code
 gave the rounded paychecks also as the employer's share, and FUTA of $378.01 in its first version. -/
 theorem restaurant_year :
-    (payrollPlan.run [2700] [[8, 3900000, 26, 0, 0, 0, 0, 0, 0], [1, 7200000, 26, 1, 0, 0, 0, 0, 0]]).map (fun o => ["yearEmployerSocialSecurity", "yearEmployerMedicare", "yearFuta", "yearReemployment",
+    (payrollPlan.run [2700] [[8, 3900000, 26, 0, 0, 0, 0, 0, 0, 0, 0], [1, 7200000, 26, 1, 0, 0, 0, 0, 0, 0, 0]]).map (fun o => ["yearEmployerSocialSecurity", "yearEmployerMedicare", "yearFuta", "yearReemployment",
       "yearSocialSecurity", "yearMedicare"].map (payrollPlan.get o)) = some [2380800, 556800, 37800, 170100, 2380794, 556790] := by decide +kernel
 
 /-! ## A business year -/
@@ -333,6 +440,32 @@ theorem year_value {ρ : Env} {rows : List Env} {out : Env} (h : yearPlan.run ρ
 
 /-- The condition "the business is a C corporation" in the plan, for an answer. -/
 def isCorporation (out : Env) : Prop := yearPlan.get out "entity" = 2
+
+/-- **A corporation that may owe the corporate minimum tax gets no total.**
+Law: IRC 55(b)(2) (15% of adjusted financial statement income for an applicable corporation, zero for any other); 59(k)(1)(B) (three-year average above $1,000,000,000).
+Says: whenever the plan gives an answer for a C corporation, the user has answered "No" to the question about such a group. "Yes" and "Not stated" are refused, whatever the other inputs.
+Why: the plan does not compute this tax, because it needs the group's financial statements. A total without it looked complete (review 003, point 21).
+Limits: the answer is taken as given. The base erosion tax for groups with receipts of $500,000,000 or more is named in the answer's list of things left out and is not asked. -/
+theorem minimum_tax_is_asked (ρ : Env) (rows : List Env) (out : Env) (h : yearPlan.run ρ rows = some out) (hc : isCorporation out) : yearPlan.get out "minimumTaxGroup" = 0 := by
+  have g := guard_of yearPlan (by simp [Plans]) h "minimumTaxCheck" (by decide +kernel)
+  rw [show (yearPlan.stepOf "minimumTaxCheck").passes out ((yearPlan.stepOf "minimumTaxCheck").value out) =
+    (!(decide (yearPlan.get out "entity" = 2) && true) || (fun z => decide (0 ≤ z ∧ z ≤ 0)) (if (decide (yearPlan.get out "entity" = 2) && true) = true then yearPlan.get out "minimumTaxGroup" else 0)) by kernel_rfl] at g
+  unfold isCorporation at hc
+  simp only [hc, decide_true, Bool.and_true, ite_true, Bool.not_true, Bool.false_or, decide_eq_true_eq] at g
+  omega
+
+/-- The year of a restaurant that serves alcohol outside the resort cities, with $500,000 of food sales. -/
+def restaurantInputs (more : List (String × Int)) : Env := yearPlan.given ([("foodSales", 50000000), ("servesAlcohol", 1)] ++ more)
+/-- **A restaurant that opens during the year owes the homeless and domestic violence tax from its first day.**
+Law: s. 212.0306(2)(a)3., Fla. Stat.
+Says: with $500,000 of food and drink sales in the year, $60,000 of them in the first 45 days: the first 45 days cost $600.00. The projection from $60,000 is $486,666.67 a year, so the rest costs $4,400.00 more. With $45,000 in the first
+45 days the projection is $365,000, and only $450.00 is due. If the user does not say when the place opened, there is no answer.
+Why: with last year's revenue as the only question, a new restaurant entered zero and got no tax at all (review 003, point 20). -/
+theorem new_restaurant :
+    (yearPlan.run (restaurantInputs [("opened", 1), ("first45Days", 6000000), ("first45DaysFood", 6000000)]) []).map (fun o => ["foodHomeless", "foodHomelessStart", "foodHomelessLater"].map (yearPlan.get o)) = some [0, 60000, 440000] ∧
+    (yearPlan.run (restaurantInputs [("opened", 1), ("first45Days", 4500000), ("first45DaysFood", 4500000)]) []).map (fun o => ["foodHomeless", "foodHomelessStart", "foodHomelessLater"].map (yearPlan.get o)) = some [0, 45000, 0] ∧
+    (yearPlan.run (restaurantInputs [("opened", 0), ("revenueLastYear", 40000001)]) []).map (fun o => yearPlan.get o "foodHomeless") = some 500000 ∧
+    yearPlan.run (restaurantInputs [("opened", 2)]) [] = none := by decide +kernel
 
 /-- **Florida first, then federal: the order of a corporation's income taxes.**
 Law: IRC 164(a)(3) (state income tax is deductible); s. 220.13(1)(a)1., Fla. Stat. (added back for Florida's own tax).

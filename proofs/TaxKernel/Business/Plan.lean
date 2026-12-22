@@ -484,6 +484,44 @@ theorem vals_get : ∀ (ss : List Step) (ρ : Env) (k : Nat) (s : Step), ss[k]? 
     rw [e] at a b c
     exact ⟨σ, a, b, c⟩
 
+theorem guards_get : ∀ (ss : List Step) (ρ : Env) (k : Nat) (s : Step), guardsOk ρ ss = true → ss[k]? = some s →
+    ∃ σ : Env, s.passes σ (s.value σ) = true ∧ ∀ i, i < ρ.length + k → σ.getD i 0 = (vals ρ ss).getD i 0
+  | [], _, _, _, _, h => by simp at h
+  | t :: ss, ρ, 0, s, g, h => by
+    obtain rfl : t = s := by simpa using h
+    simp only [guardsOk, Bool.and_eq_true] at g
+    refine ⟨ρ, g.1, fun i hi => ?_⟩
+    rw [vals, vals_prefix ss _ i (by simp; omega)]
+    simp only [List.getD_eq_getElem?_getD, List.getElem?_append_left hi]
+  | t :: ss, ρ, k + 1, s, g, h => by
+    simp only [guardsOk, Bool.and_eq_true] at g
+    obtain ⟨σ, a, b⟩ := guards_get ss (ρ ++ [t.value ρ]) k s g.2 (by simpa using h)
+    refine ⟨σ, a, fun i hi => ?_⟩
+    rw [vals]; exact b i (by simp; omega)
+
+theorem addRow_len (σ : Env) : ∀ (ss : List RowSum) (a : Env), a.length = ss.length → (addRow σ ss a).length = ss.length
+  | [], _, _ => rfl
+  | _ :: ss, _ :: as, h => by simp [addRow, addRow_len σ ss as (by simpa using h)]
+  | _ :: _, [], h => by simp at h
+/-- What the rows add to the total in position `j`. -/
+theorem addRow_get (σ : Env) : ∀ (ss : List RowSum) (acc : Env) (j : Nat) (s : RowSum), acc.length = ss.length → ss[j]? = some s → (addRow σ ss acc).getD j 0 = acc.getD j 0 + s.adds σ
+  | [], _, _, _, _, h => by simp at h
+  | _ :: _, [], _, _, l, _ => by simp at l
+  | t :: ss, a :: acc, 0, s, _, h => by
+    obtain rfl : t = s := by simpa using h
+    rfl
+  | t :: ss, a :: acc, j + 1, s, l, h => by
+    have := addRow_get σ ss acc j s (by simpa using l) (by simpa using h)
+    simpa [addRow] using this
+theorem addRows_get (p : Plan) (ρ : Env) (j : Nat) (s : RowSum) (hs : p.sums[j]? = some s) : ∀ (rows : List Env) (acc t : Env), acc.length = p.sums.length → addRows p ρ acc rows = some t →
+    t.getD j 0 = acc.getD j 0 + (rows.map fun r => s.adds (ρ ++ r)).sum
+  | [], acc, t, _, e => by cases e; simp
+  | r :: rows, acc, t, l, e => by
+    simp only [addRows] at e
+    split at e
+    · rw [addRows_get p ρ j s hs rows _ t (addRow_len _ _ _ l) e, addRow_get _ _ _ j s l hs, List.map_cons, List.sum_cons]; omega
+    · cases e
+
 /-- `x + y + ...` over positions. -/
 def sumVars : List Nat → Expr
   | [] => 0
@@ -516,16 +554,12 @@ def Plan.totals (p : Plan) (k : Nat) (pick : Step → Bool) : Bool := match p.st
   | some s => (match s.val with | .tax .. => false | .amount e => same e (sumVars (linesAt pick p.first p.steps))) && s.conds.isEmpty &&
       (linesAt pick p.first p.steps).all fun i => decide (i < p.first + k)
 
-theorem addRow_length (σ : Env) : ∀ (ss : List RowSum) (a : Env), a.length = ss.length → (addRow σ ss a).length = ss.length
-  | [], _, _ => rfl
-  | _ :: ss, _ :: as, h => by simp [addRow, addRow_length σ ss as (by simpa using h)]
-  | _ :: _, [], h => by simp at h
 theorem addRows_length (p : Plan) (ρ : Env) : ∀ (rows : List Env) (a t : Env), a.length = p.sums.length → addRows p ρ a rows = some t → t.length = p.sums.length
   | [], a, t, h, e => by cases e; exact h
   | r :: rows, a, t, h, e => by
     simp only [addRows] at e
     split at e
-    · exact addRows_length p ρ rows _ t (addRow_length _ _ _ h) e
+    · exact addRows_length p ρ rows _ t (addRow_len _ _ _ h) e
     · cases e
 theorem inDom_length : ∀ (is : List Input) (ρ : Env), inDom is ρ = true → ρ.length = is.length
   | [], [], _ => rfl
@@ -670,13 +704,15 @@ structure RowE where
 def _root_.TaxKernel.Rule.onRow (r : Rule) (args : List RowE) : RowE := ⟨r.app (args.map (·.e))⟩
 /-- A choice inside a row, such as the number of a quarter. -/
 def RowE.lit (n : Int) : RowE := ⟨.lit n⟩
+/-- `a - b`, or zero if that is negative. -/
+def RowE.less (a b : RowE) : RowE := ⟨.max 0 (a.e - b.e)⟩
 
 def input (i : Input) : B Expr := fun d =>
   (.var d.inputs.length, { d with inputs := d.inputs ++ [i], ok := d.ok && d.rowInputs.isEmpty && d.sums.isEmpty && d.steps.isEmpty })
 def rowInput (i : Input) : B RowE := fun d =>
   (⟨.var (d.inputs.length + d.rowInputs.length)⟩, { d with rowInputs := d.rowInputs ++ [i], ok := d.ok && d.sums.isEmpty && d.steps.isEmpty })
-def rowSum (id doc : String) (hi : Int) (count each : RowE) : B Expr := fun d =>
-  (.var (d.inputs.length + d.sums.length), { d with sums := d.sums ++ [{ id := id, doc := doc, hi := hi, count := count.e, each := each.e }], ok := d.ok && d.steps.isEmpty })
+def rowSum (id doc : String) (hi : Int) (count each : RowE) (per : Period := .year) (cap : Int := 1000000000000) : B Expr := fun d =>
+  (.var (d.inputs.length + d.sums.length), { d with sums := d.sums ++ [{ id := id, doc := doc, hi := hi, count := count.e, each := each.e, cap := cap, per := per }], ok := d.ok && d.steps.isEmpty })
 def step (s : Step) : B Expr := fun d => (.var (d.inputs.length + d.sums.length + d.steps.length), { d with steps := d.steps ++ [s] })
 def step_ (s : Step) : B Unit := fun d => ((), (step s d).2)
 /-- The sum of the tax lines so far that `pick` selects. -/

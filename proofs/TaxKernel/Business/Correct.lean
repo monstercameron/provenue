@@ -51,19 +51,21 @@ theorem plainL_congr {ρ σ : Env} (n : Nat) (h : ∀ i, i < n → ρ.getD i 0 =
     simp only [List.all_cons, scopedL, Bool.and_eq_true] at p s
     simp only [evalArgs, plain_congr n h e p.1 s.1, plainL_congr n h es p.2 s.2]
 
+theorem applies_congr {ρ σ : Env} (n : Nat) (h : ∀ i, i < n → ρ.getD i 0 = σ.getD i 0) (s : Step) (c : s.scoped n = true) : s.applies ρ = s.applies σ := by
+  simp only [Step.scoped, Bool.and_eq_true] at c
+  have k : ∀ cs : List Cond, cs.all (fun c => decide (c.var < n)) = true → cs.all (·.holds ρ) = cs.all (·.holds σ) := by
+    intro cs
+    induction cs with
+    | nil => intro _; rfl
+    | cons d ds ih =>
+      intro q
+      simp only [List.all_cons, Bool.and_eq_true, decide_eq_true_eq] at q
+      have d1 : d.holds ρ = d.holds σ := by unfold Cond.holds; rw [h _ q.1]
+      simp only [List.all_cons, d1, ih q.2]
+  exact k _ c.1.2
 theorem value_congr {ρ σ : Env} (n : Nat) (h : ∀ i, i < n → ρ.getD i 0 = σ.getD i 0) (s : Step) (p : s.plain = true) (c : s.scoped n = true) : s.value ρ = s.value σ := by
   simp only [Step.plain, Step.scoped, Bool.and_eq_true] at p c
-  have a : s.applies ρ = s.applies σ := by
-    have k : ∀ cs : List Cond, cs.all (fun c => decide (c.var < n)) = true → cs.all (·.holds ρ) = cs.all (·.holds σ) := by
-      intro cs
-      induction cs with
-      | nil => intro _; rfl
-      | cons d ds ih =>
-        intro q
-        simp only [List.all_cons, Bool.and_eq_true, decide_eq_true_eq] at q
-        have d1 : d.holds ρ = d.holds σ := by unfold Cond.holds; rw [h _ q.1]
-        simp only [List.all_cons, d1, ih q.2]
-    exact k _ c.1.2
+  have a := applies_congr n h s (by simpa only [Step.scoped, Bool.and_eq_true] using c)
   have v : eval ρ s.val.expr = eval σ s.val.expr := by
     cases hv : s.val with
     | amount e => rw [hv] at p c; exact plain_congr n h e p.1 c.1.1
@@ -110,6 +112,55 @@ theorem answer_explains_itself (p : Plan) (hp : p ∈ Plans) (ρ : Env) (rows : 
       · exact absurd hr (by simp)
   · exact absurd hr (by simp)
 
+/-- An accepted answer starts with the inputs and the totals over the rows, and no total is negative. -/
+theorem run_parts (p : Plan) (hp : p ∈ Plans) {ρ : Env} {rows : List Env} {out : Env} (h : p.run ρ rows = some out) :
+    ∃ t, addRows p ρ p.start rows = some t ∧ out = vals (ρ ++ t) p.steps ∧ t.length = p.sums.length ∧ ∀ i, 0 ≤ t.getD i 0 := by
+  have safe := (plans_checked p hp).1
+  simp only [Plan.safe, Bool.and_eq_true] at safe
+  obtain ⟨⟨⟨⟨-, hi⟩, hr⟩, hs⟩, -⟩ := safe
+  unfold Plan.run at h
+  split at h
+  · rename_i d
+    split at h
+    · exact absurd h (by simp)
+    · rename_i t ht
+      split at h
+      · have k := (addRows_sound p ρ (inDom_range _ _ d) (fits_of_all hi) (fits_of_all hr) hs rows p.start (start_range p _ hs)).2 t ht
+        have l := addRows_length p ρ rows _ t (by simp [Plan.start]) ht
+        refine ⟨t, ht, (Option.some.inj h).symm, l, fun i => ?_⟩
+        by_cases c : i < p.sums.length
+        · have q := (k.2 i ⟨0, (p.sums[i]'c).hi⟩ (by simp [Plan.sumIvals, List.getElem?_eq_getElem c])).1
+          simpa [List.getD_eq_getElem?_getD] using q
+        · simp [List.getD_eq_getElem?_getD, List.getElem?_eq_none (show t.length ≤ i by omega)]
+      · exact absurd h (by simp)
+  · exact absurd h (by simp)
+
+/-- An accepted input lies in the range of every step that applies. -/
+theorem guard_holds (p : Plan) (hp : p ∈ Plans) (ρ : Env) (rows : List Env) (out : Env) (hr : p.run ρ rows = some out) (k : Nat) (s : Step) (hs : p.steps[k]? = some s) :
+    s.passes out (s.value out) = true := by
+  have w := (plans_checked p hp).2.1
+  simp only [Plan.wellFormed, Bool.and_eq_true] at w
+  have pl := List.all_eq_true.1 w.1.1.1 s (List.mem_of_getElem? hs)
+  have sc := stepsScoped_get _ _ _ _ w.1.1.2 hs
+  unfold Plan.run at hr
+  split at hr
+  · rename_i d
+    split at hr
+    · exact absurd hr (by simp)
+    · rename_i t ht
+      split at hr
+      · rename_i g
+        cases hr
+        have len : (ρ ++ t).length = p.first := by
+          rw [List.length_append, inDom_length _ _ d, addRows_length p ρ rows _ t (by simp [Plan.start]) ht]; rfl
+        obtain ⟨σ, b, c⟩ := guards_get p.steps (ρ ++ t) k s g hs
+        rw [len] at c
+        rw [← value_congr _ c s pl sc]
+        unfold Step.passes at b ⊢
+        rw [← applies_congr _ c s sc]; exact b
+      · exact absurd hr (by simp)
+  · exact absurd hr (by simp)
+
 /-- The step with a given name. -/
 def Plan.stepOf (p : Plan) (id : String) : Step := (p.steps[p.pos id - p.first]?).getD default
 /-- The same, for a step given by name. -/
@@ -119,6 +170,16 @@ theorem value_of (p : Plan) (hp : p ∈ Plans) {ρ : Env} {rows : List Env} {out
   have e : p.steps[p.pos id - p.first]? = some (p.stepOf id) := by unfold Plan.stepOf; rw [List.getElem?_eq_getElem h.2]; rfl
   have := answer_explains_itself p hp ρ rows out hr _ _ e
   rwa [show p.first + (p.pos id - p.first) = p.pos id by omega] at this
+
+theorem guard_of (p : Plan) (hp : p ∈ Plans) {ρ : Env} {rows : List Env} {out : Env} (hr : p.run ρ rows = some out) (id : String)
+    (h : (decide (p.first ≤ p.pos id) && decide (p.pos id - p.first < p.steps.length)) = true) : (p.stepOf id).passes out ((p.stepOf id).value out) = true := by
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at h
+  exact guard_holds p hp ρ rows out hr _ _ (by unfold Plan.stepOf; rw [List.getElem?_eq_getElem h.2]; rfl)
+
+/-- Inputs of a plan by name; those that are not named are zero, or the end of their range that is closest to zero. For examples. -/
+def Plan.given (p : Plan) (xs : List (String × Int)) : Env := p.inputs.map fun i => match xs.find? fun x => Nat.beq (key x.1) (key i.name) with
+  | some x => x.2
+  | none => max i.lo (min 0 i.hi)
 
 def planCalls (p : Plan) : List (String × Expr) := p.steps.flatMap (fun s => s.val.expr.calls) ++ p.sums.flatMap fun s => s.each.calls ++ s.count.calls
 
@@ -179,7 +240,7 @@ Why: the reader sees this mark. The list is written out here so that it cannot c
 theorem estimates_listed : Plans.map (fun p => (p.name, p.estimates)) =
     [("Paycheck", ["employerSocialSecurity", "employerMedicare", "futa", "reemployment", "employerTax", "employerCost"]), ("Sale", []), ("Closing", []), ("PropertyBill", []), ("PayrollYear", []),
      ("BusinessYear", ["goodsStateTax", "goodsCountyTax", "roomsStateTax", "roomsCountyTax", "roomTourist", "roomSports", "roomConvention", "roomMiamiBeach", "roomBalHarbour", "roomSurfside",
-       "foodStateTax", "foodCountyTax", "foodHotel", "foodHomeless", "foodMiamiBeach", "foodBalHarbour", "foodSurfside", "floridaCollected", "countyCollected", "allCollected"])] := by decide +kernel
+       "foodStateTax", "foodCountyTax", "foodHotel", "foodHomeless", "foodHomelessStart", "foodHomelessLater", "foodMiamiBeach", "foodBalHarbour", "foodSurfside", "floridaCollected", "countyCollected", "allCollected"])] := by decide +kernel
 
 /-- A year of FUTA added up from paychecks, as the business layer once did it: groups of paychecks, each multiplied and added to a yearly total. -/
 def addsPaychecks : Plan := B.plan "AddsPaychecks" "" "Checks" do
