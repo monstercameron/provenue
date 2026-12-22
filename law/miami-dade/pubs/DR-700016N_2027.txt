@@ -1,0 +1,434 @@
+               Draft 12/1/26
+                         Instructions for Completing the Florida                                                                        DR-700016N
+                                                                                                                                       R. 02/27 01/26
+                   Communications Services Tax Return (Form DR-700016)                                                            Rule 12A-19.100, F.A.C.
+                                                                                                                                    Effective 02/27 01/26
+                                                                                                                                              Page 1 of 6
+
+
+
+
+    General Information and Instructions                                     the tax. Residential service is subject to the 2.37% gross receipts tax
+                                                                             and local tax. This partial exemption does not apply to the sale of mobile
+Who must file a return?                                                      communications service, video service, direct-to-home satellite service,
+All registered dealers of communications services must file a Florida        or any residence that constitutes all or part of a transient public lodging
+Communications Services Tax Return (Form DR-700016).                         establishment as defined in Chapter 509, F.S.
+
+What is the communications services tax?                                     Tax Rates
+Communications services tax is imposed on voice, data, audio, video,         The rate for the state portion is 4.92% (0.0492). The total rate for the
+or any other information or signal transmitted by any medium. The tax        gross receipts portion is 2.52% (0.0252), which is composed of 0.15%
+includes:                                                                    (0.0015) and 2.37% (0.0237). The rate for direct-to-home satellite
+• a state portion imposed by section (s.) 202.12, Florida Statutes (F.S.);   services is 11.44% (0.1144). Each taxing jurisdiction (municipality,
+• a gross receipts portion imposed by s. 203.01, F.S., but collected         charter county, or unincorporated county) has a specific local tax rate.
+    and administered under Chapter 202, F.S.; and                            To verify current local tax rates, visit the Department’s website at
+• a local portion imposed by s. 202.19, F.S.                                 floridarevenue.com/taxes/cst.
+Services subject to tax                                                      When are returns due?
+Examples of services subject to the tax include:                             Returns are due on the 1st and late after the 20th day of the
+• Local, long distance, and toll telephone                                   month following each reporting period. If the 20th falls on a
+• Voice over Internet Protocol (VoIP) telephone                              Saturday, Sunday, or state or federal holiday, your return must be
+• Video service (e.g., television programming and streaming)
+                                                                             postmarked or hand delivered on the first business day following
+• Direct-to-home satellite
+• Mobile communications
+                                                                             the 20th.
+• Private communications                                                     Electronic Payment of Tax
+• Pager and beeper                                                           If you paid $5,000 or more in tax during the State of Florida’s
+• Telephone charge made at a hotel or motel
+                                                                             prior fiscal year (July 1 - June 30), you must electronically
+• Facsimiles (fax), when not provided in the course of professional or
+   advertising services
+                                                                             file and pay taxes in the next calendar year. You may use
+• Telex, telegram, and teletypewriter                                        the Department’s free and secure website to file and pay tax
+                                                                             electronically. Visit floridarevenue.com/taxes/filepay for
+Services not subject to tax                                                  information on paying tax electronically.
+Examples of services not subject to the tax include:
+• Information services (these services may include electronic                When is payment due?
+   publishing, web-hosting services, or end user 900-number services)        To avoid penalty and interest, you must initiate electronic
+• Internet access services, electronic mail services, electronic bulletin    payments and receive a confirmation number no later than
+   board services, or similar online computer services                       5 p.m. ET on the business day prior to the 20th day of the
+• Sale or recharge of prepaid calling arrangements                           month. Keep the confirmation number in your records. For a list
+• Pay telephone charges                                                      of payment deadlines for initiating electronic payments on time,
+Bundled Services: Generally, when taxable and nontaxable                     visit floridarevenue.com/forms, select the eServices section,
+services or goods are bundled together and sold for one sales price,         and then select the current year Florida eServices Calendar of
+the entire charge is subject to tax. However, any portion of a charge        Electronic Payment Deadlines (Form DR-659).
+for other services or goods that are not communications services (such
+as Internet access) are not subject to the tax, if the charge can be         Payments mailed to the Department are due on the 1st and late
+reasonably identified in your books and records. Please note that such       after the 20th day of the month following each reporting period. If
+charges may be subject to sales and use tax pursuant to Chapter 212,         the 20th falls on a Saturday, Sunday, or state or federal holiday,
+F.S. Also, charges for items described in s. 202.11(13)(a), F.S., are        your return must be postmarked or hand delivered on the first
+always subject to communications services tax.                               business day following the 20th day of the month.
+Exemptions                                                                   Where to send payments and returns
+Transactions exempt from the tax include:                                    Make check payable to and send with return to:
+• Sales for resale.                                                            Florida Department of Revenue
+• Sales to federal government agencies.                                        PO Box 6520
+• Sales to state, local, and municipal governments.                            Tallahassee FL 32314-6520
+• Sales to religious and educational organizations, and homes for the
+                                                                             You may electronically file and pay using the Department’s website at
+   aged that are currently exempt from federal income tax under section
+                                                                             floridarevenue.com/taxes/filepay.
+   501(c)(3) of the Internal Revenue Code.
+• Sales to holders of a direct pay permit for communications services.       Penalty for late payments
+                                                                             A 10% penalty is due for each 30-day period, or fraction thereof, that
+Partial exemption for residential service
+                                                                             your return or payment is late. The maximum penalty is 50% of the total
+Communications services sold to a residential household are exempt
+                                                                             amount due. See chart on next page.
+from the 4.92% state portion and the 0.15% gross receipts portion of
+                                                                                                                                              DR-700016N
+                                                                                                                                             R. 02/27 01/26
+                                                                                                                                               Page 2 of 6
+
+Late payments include additional tax due as a result of changes in             Line 1 - Tax due on sales subject to 4.92% state and 0.15% gross
+situsing of previously reported sales from a local jurisdiction with a lower   receipts portions of communications services tax. Enter the amount
+tax rate to a local jurisdiction with a higher tax rate, if the provider has   from Summary of Schedule I, Column F, Line 3 (Page 15).
+not used an address database that meets the requirements of
+s. 202.22, F.S.                                                                Line 2 - Tax due on sales subject to 2.37% gross receipts portion
+                                                                               of communications services tax. Enter the amount from Summary of
+              Days Late                                     Rate               Schedule I, Column G, Line 6 (Page 15).
+                   1-30                                     10%                Line 3 - Tax due for sales subject to local portion of
+                  31-60                                     20%                communications services tax. Enter the amount from Summary of
+                  61-90                                     30%                Schedule I, Column H, Line 7 (Page 15).
+                 91-120                                     40%                Line 4 - Tax due for direct-to-home satellite services. Enter total from
+                over 120                                    50%                Schedule II, Column C (Page 16).
+Interest on late payments                                                      Line 5 - Total communications services tax. Add Lines 1 through 4
+Interest is due on late payments and is accrued from the date tax is           and enter the result.
+late until it is paid. A floating rate of interest applies to underpayments
+and late payments of tax. The rate is updated January 1 and July 1 of          Line 6 - Collection allowance. If the collection allowance rate is not
+each year by using the formula established in s. 213.235, F.S. To obtain       preprinted on the return, check the box for the collection allowance that
+interest rates, visit floridarevenue.com/taxes/rates.                          applies to this filing period. Multiply the collection allowance rate by the
+                                                                               amount on Line 5 and enter the result.
+If you change your business name, mailing address, or close or
+sell your business, immediately notify the Department.                         Determining the collection allowance:
+The quickest way to notify us is online at                                     •   Only timely filed returns with payments are entitled to a collection
+floridarevenue.com/taxes/updateaccount.                                            allowance.
+                                                                               •   If you submit a timely filed return and payment and use the
+How can I get more information?                                                    Department of Revenue (DOR) database, a database certified by
+If you have questions about this form or the filing requirements for this          DOR, or a ZIP+4 database in compliance with s. 202.22, F.S., to situs
+tax, call Taxpayer Services at 850-488-6800, Monday through Friday,                customers you may apply a 0.75% (0.0075) collection allowance.
+excluding holidays.                                                            •   Direct-to-home satellite providers who file a timely return and
+                                                                                   payment may apply a 0.75% (0.0075) collection allowance.
+                 Completing the Return                                         •   If you file a timely return and payment and do not use the DOR
+Business partner number - This is a unique identifier assigned by the              database, a database certified by DOR, or a ZIP+4 database in
+Department when you register. The business partner number appears on               compliance with s. 202.22, F.S., you must apply a 0.25% (0.0025)
+your Communications Services Tax Certificate of Registration                       collection allowance.
+(DR-700014). Please be sure that this number is recorded on the return         •   Direct pay permit holders do not receive a collection allowance on
+and all schedules before submission.                                               amounts accrued but not collected from customers.
+
+Proper collection of tax - “Tax due” is not a straight percentage              Line 7 - Net communications services tax due. Subtract Line 6 from
+calculation using the “Taxable sales” columns of Schedule I. The tax           Line 5 and enter the result.
+rates are preprinted on the schedule as a convenience, but the amount          Line 8 - Penalty. A 10% penalty is due for each 30-day period, or
+of tax entered in the “tax due” columns should never be less than the          fraction thereof, that your return or payment is late. The maximum
+actual amount of tax charged.                                                  penalty is 50% of the amount due. Multiply Line 5 by the applicable
+Supporting schedules - All supporting schedules are required to                penalty percentage and enter the result.
+process the return. Failure to submit supporting schedules will delay          Line 9 - Interest. Interest is due on late payments, from the date tax
+the processing of the return and/or any refund that may be associated          is late until paid. A floating rate of interest applies to underpayments
+with the return. Florida law imposes a $5,000 penalty if you fail to report    and late payments of tax. The rate is updated January 1 and July 1
+and identify local communications services tax on the appropriate return       of each year by using the formula established in s. 213.235, F.S. See
+schedule. Failure to include Schedule I or the use of an unapproved            “Interest on late payments” above for more information. Multiply Line
+alternative format for Schedule I (such as a spreadsheet) will result in       5 by the applicable interest rate and enter the result.
+this penalty.
+                                                                               Line 10 - Adjustments. Enter the Total Adjustments from Schedule III,
+Signature - The return must be signed by a person who is authorized to         Column G (Page 16) and/or the Total Adjustments from Schedule IV,
+sign on behalf of the dealer. Failure to include an authorized signature       Column U (Page 17). Enter negative numbers in parentheses (amount).
+will delay the processing of the return and/or any refund that may be
+associated with the return.                                                    Line 11 - Multistate credits. Enter the Total Credits from Schedule V,
+                                                                               Column H (Page 18).
+               Line-by-Line Instructions                                       Line 12 - Amount due with return. Add lines 7 through 9, add or
+Enter all demographic information requested on Page 1 of the return, if        subtract Line 10, subtract Line 11 and enter the result.
+the return is not personalized.
+                                                                               Note: Line 12 cannot be a negative number. The sum of credits
+Note: Complete Schedules I through V, if applicable, before completing         taken on Lines 10 and 11 cannot exceed the sum of
+Lines 1-12 of the return.                                                      Lines 7 through 9.
+                                                                                                                                           DR-700016N
+                                                                                                                                          R. 02/27 01/26
+                                                                                                                                            Page 3 of 6
+Signature. The return must be signed by a person who is authorized            Column E - Local tax due. Enter the total local tax collected
+to sign on behalf of the provider. Failure to include an authorized           and/or accrued for taxable transactions reported in Column C, on the line
+signature on Page 1 of the return will delay the processing of the            corresponding to the appropriate local jurisdiction.
+return and/or any refund that may be associated with the return.
+                                                                              Summary of Schedule I, Columns F-H (Page 15)
+      Schedule I - State, Gross Receipts,                                     Column F - 4.92% state tax and 0.15% gross receipts tax.
+            and Local Taxes Due                                               Line 1 - Taxable sales. Enter the grand total from Schedule I, Column B.
+Who must complete this schedule?                                              Line 2 - State tax rate (0.0492) and gross receipts tax rate
+Communications services providers, including cable service providers,
+                                                                              (0.0015). The state tax rate of 0.0507 is preprinted. This rate is
+direct pay permit holders, and mobile communications providers, must
+                                                                              comprised of both the 4.92% state portion and the 0.15% gross
+complete this schedule and send it with the tax return. (Direct-to-home
+                                                                              receipts portion.
+satellite service providers should not complete Schedule I, but must
+complete Schedule II.) Florida law imposes a $5,000 penalty if you            Line 3 - State tax due. Enter the total 4.92% state tax plus the 0.15%
+fail to report and identify local communications services tax on the          gross receipts tax collected and/or accrued for sales reported on
+appropriate return schedule. Failure to include Schedule I or the use of      Summary of Schedule I, Column F, Line 1. Also enter the amount on
+an unapproved alternative format for Schedule I (such as a spreadsheet)       Page 1, Line 1.
+will result in this penalty.
+                                                                              Column G - 2.37% gross receipts tax.
+Important Notes about Schedule I:
+• This Schedule must not contain any negative numbers.                        Line 4 - Taxable sales. Enter the grand total from Schedule I, Column C.
+• Eligible bad debt credits may be netted on this Schedule; however,          Line 5 - Gross receipts tax rate. The gross receipts tax rate of 0.0237
+   the result must not be less than zero.                                     is preprinted.
+• This Schedule must not be used to report other credits or
+   adjustments. Use Schedule IV to report other credits, make                 Line 6 - Gross receipts tax due. Enter the gross receipts tax collected
+   adjustments to prior periods, and take credit for tax paid on services     and/or accrued for sales reported on Summary of Schedule I, Column G,
+   that are resold.                                                           Line 4. Also enter the amount on Page 1, Line 2.
+
+Note on bad debts: Communications services providers may                      Column H - Local tax.
+report credits for bad debts by netting the credit directly against
+                                                                              Line 7 - Local tax due. Enter the grand total from Schedule I,
+communications services tax due on Schedule I, or may report credits
+                                                                              Column E. Also enter the amount on Page 1, Line 3.
+for bad debts on Schedule IV. Providers using Schedule I may use a
+proportional allocation method based on current gross sales or other          Schedule II - Direct-to-Home Satellite Services
+reasonable allocation method approved by the Department to determine
+the amount of bad debt attributable to the state or local jurisdiction. The   Who must complete this schedule?
+credit must be taken within 12 months after the last day of the calendar      Direct-to-home satellite service providers must complete this schedule
+year for which the bad debt was charged off on the federal return.            and send it with the tax return.
+Regardless of the method used to report bad debt credits, providers
+                                                                              Important Notes about Schedule II:
+must keep records to support all credit amounts reported.
+                                                                              • This Schedule must not contain any negative numbers.
+Schedule I, Columns A through E (Pages 3-14)                                  • Eligible bad debt credits may be netted on this Schedule; however,
+                                                                                 the result must not be less than zero.
+Column A - Local jurisdiction. You must report the amount of taxable          • This Schedule must not be used to report other credits or
+sales and tax collected and/or accrued for each county and municipality          adjustments. Use Schedule III to report other credits, make
+in which you provide or use communications services.                             adjustments to prior periods, and take credit for tax paid on services
+Column B - Taxable sales subject to 4.92% state tax and 0.15%                    that are resold.
+gross receipts tax. Enter total sales of all taxable communications           Note on bad debts: Direct-to-home satellite service providers may
+services and/or all purchases subject to tax under a direct pay permit.       report credits for bad debts by netting the credit directly against
+Note: Communications services sold to a residential household are             communications services tax due on Schedule II, or may report credits
+exempt from the 4.92% state portion and the 0.15% gross receipts              for bad debts on Schedule III. Providers using Schedule II may use a
+portions of the tax. This exemption does not apply to the sale of mobile      proportional allocation method based on current gross sales or other
+communications service, cable service, direct-to-home satellite service,      reasonable allocation method approved by the Department to determine
+or any residence that constitutes all or part of a transient public lodging   the amount of bad debt. The credit must be taken within 12 months after
+establishment as defined in Chapter 509, F.S. Residential service is          the last day of the calendar year for which the bad debt was charged
+subject to the 2.37% gross receipts tax and local tax.                        off on the federal return. Regardless of the method used to report bad
+                                                                              debt credits, providers must keep records to support all credit amounts
+Column C - Taxable sales subject to 2.37% gross receipts and local            reported.
+taxes. Enter total sales of all taxable communications services and/or all
+purchases subject to tax under a direct pay permit.                           Column A - Taxable sales. Enter total taxable sales of direct-to-home
+                                                                              satellite communications services.
+Column D - Local tax rates. A list of local rates by jurisdiction is
+preprinted. Note: Local rates can change. You may verify current rates        Column B - Tax rate. The direct-to-home satellite services tax rate of
+at floridarevenue.com/taxes/cst.                                              0.1144 is preprinted.
+                                                                                                                                             DR-700016N
+                                                                                                                                            R. 02/27 01/26
+                                                                                                                                              Page 4 of 6
+
+Column C - Net tax due. Enter the total communications services tax                        Schedule IV - Adjustments
+collected and/or accrued for taxable sales reported on Schedule II,
+Column A. Also enter the amount on Page 1, Line 4.                           Who must complete this schedule?
+                                                                             Communications services providers (except direct-to-home satellite
+           Schedule III - Direct-to-Home                                     service providers) must use this schedule to:
+                                                                             • Report corrections or adjustments to previous reporting periods. This
+          Satellite Services Adjustments                                        schedule must be used to correct state or local tax situsing errors
+Who must complete this schedule?                                                (revenue reported in the wrong jurisdiction) and to adjust amounts
+Direct-to-home satellite service providers must complete this schedule to       reported incorrectly on previous returns.
+report adjustments to previous filing periods.                               • Report adjustments in taxable sales due to credits.
+                                                                             • Take credit for tax paid to a vendor on services that have been resold.
+Important notes about Schedule III:
+• Complete a separate Schedule III for each applied period that you          Important notes about Schedule IV:
+   are adjusting.                                                            • Complete a separate Schedule IV for each applied period that you
+• Make photocopies of Schedule III as needed.                                   are adjusting.
+• The amount of credit claimed on Schedule III cannot exceed the             • Make photocopies of Schedule IV as needed.
+   amount of tax reported on Schedule II. If the credit claimed is greater   • The amount of credit claimed on Schedule IV cannot exceed the
+   than the tax collected, report the additional amount on a subsequent         amount of tax reported on Schedule I. If the credit claimed is greater
+   return.                                                                      than the tax collected, report the additional amount on a subsequent
+                                                                                return.
+Note on bad debts: Providers may choose to report bad debt credits
+on Schedule III instead of netting them on Schedule II. The credit           Note on bad debts: Providers may choose to report bad debt credits
+amount should be reported as a reduction in taxable sales in Column A.       on Schedule IV instead of netting them on Schedule I. The credit amount
+The credit must be taken within 12 months after the last day of the          should be reported as a reduction in taxable sales in Column B. The credit
+calendar year for which the bad debt was charged off on the federal          must be taken within 12 months after the last day of the calendar year for
+return. Providers must keep records to support all credit amounts            which the bad debt was charged off on the federal return. Providers must
+reported.                                                                    keep records to support all credit amounts reported.
+
+Column A - Change in reported taxable sales. Enter the net change            Column A - Local jurisdiction. Enter the names of the jurisdiction(s) for
+in taxable sales. This is the total of the taxable sales which are either    which you have adjustments. Attach additional sheets as needed.
+being added to or deleted from transactions previously reported. Report
+                                                                             State Tax Calculation
+negative amounts in parentheses (amount).
+                                                                             Column B - Change in reported taxable sales. Enter the net change
+Column B - Rate. Enter the appropriate rate for the applied period that
+                                                                             in taxable sales on the line corresponding to the appropriate county
+you are adjusting.
+                                                                             jurisdiction(s). The net change in taxable sales may include a reduction
+Column C - Collection allowance adjustment. Collection allowance             for eligible bad debts. Report negative amounts in parentheses
+adjustments are required for all transactions that result in a decrease      (amount).
+in taxable sales. If Column A (Change in reported taxable sales) is
+                                                                             Column C - Rate. Enter the appropriate rate for the applied period you
+a decrease (negative number), multiply 0.0075 by the amount of tax
+                                                                             are adjusting. For periods July 2015 and later, the state rate is 5.07%,
+collected and/or accrued on the amount in Column A. The result should
+                                                                             which is a combination of the 4.92% state portion and the 0.15% gross
+be entered as a positive number in Column C. If a collection allowance
+                                                                             receipts portion.
+was not taken on the original return or the adjustment results in an
+increase in taxable sales, this section does not apply. Enter 0 (zero) in    Column D - Collection allowance adjustment. Collection allowance
+Column C.                                                                    adjustments for state tax are required for transactions that result in a
+                                                                             decrease in taxable sales for a prior applied period. If the original filing
+Column D - Adjustment amount. Subtract Column C from the amount
+                                                                             was not eligible for a collection allowance, or if this schedule is being
+of tax collected and/or accrued for sales transactions reported in
+                                                                             used to report an increase in taxable sales for a prior applied period or
+Column A. Enter the result. Report negative amounts in parentheses
+                                                                             a change in jurisdiction only (no change in taxable sales), this section
+(amount).
+                                                                             does not apply. Enter 0 (zero) in Column D.
+Penalty and Interest Calculation
+                                                                             If Column B (change in reported taxable sales) is a decrease (negative
+Penalty and interest are due on all adjustments which result in an           number), the collection allowance must be recouped by one of the
+increase in tax due.                                                         following methods. The result should be entered as a positive number in
+                                                                             Column D.
+Column E - Penalty. See “Penalty for late payments” on Page 1 for            • If you are using the DOR database, a database certified by DOR, or
+information on calculating the penalty due.                                       a ZIP+4 database in compliance with s. 202.22, F.S., multiply 0.0075
+Column F - Interest. See “Interest on late payments” on Page 2 for                by the tax collected and/or accrued for sales being decreased in
+information on calculating the interest due.                                      Column B.
+                                                                             • If you are not using the DOR database, a database certified by DOR,
+Column G - Total adjustments. Sum the totals of Columns D, E, and F.              or a ZIP+4 database in compliance with s. 202.22, F.S., multiply
+Enter the result in Column G and on Page 1, Line 10.                              0.0025 by the tax collected and/or accrued for sales being decreased
+                                                                                  in Column B.
+                                                                                                                                                  DR-700016N
+                                                                                                                                                 R. 02/27 01/26
+                                                                                                                                                   Page 5 of 6
+
+Column E - Adjustment amount. Subtract Column D from the tax                     If the rate of the correct jurisdiction is the same as or lower than the
+collected and/or accrued for the sales reported in Column B, and enter           original (incorrect) jurisdiction, the tax due amount reported should
+the result.                                                                      be used to claim a credit in the original (incorrect) jurisdiction and this
+                                                                                 same tax due amount reported in the correct jurisdiction. Taxable sales
+Local Tax Calculation                                                            amounts should be calculated by dividing the tax amount by the tax rate
+Column F - Change in reported taxable sales. Enter the net change                for each affected jurisdiction. When tax is transferred to a jurisdiction
+in taxable sales for the appropriate jurisdiction(s). The net change in          with a lower rate, calculated taxable sales will not match actual sales
+taxable sales may include a reduction for eligible debts. Report negative        to customers but will provide the information needed to correct the
+amounts in parentheses (amount).                                                 allocation of tax reported.
+
+When changes in taxable sales are due to situsing or reporting errors            Example 4: $1,113.09 in local tax due was originally reported in
+and tax has not been refunded to the customer, use the following                 Jurisdiction B (tax rate 2.10%), but should have been reported in
+calculations to determine the change in taxable sales.                           Jurisdiction A (tax rate 1.10%). Calculate the change (decrease) in
+                                                                                 taxable sales for Jurisdiction B by dividing the tax due originally reported
+If you are using the DOR database, a database certified by DOR, or               in Jurisdiction B by its current tax rate. (EX: $1,113.09 divided by
+a ZIP+4 database in compliance with s. 202.22, F.S., adjustments to              0.0210 = $53,004.29). Report the decrease in parentheses. Calculate
+taxable sales should be made by reallocating the original local tax due          the change (increase) in taxable sales to Jurisdiction A by dividing the
+amount reported in the wrong jurisdiction to the correct jurisdiction. The       tax due originally reported in Jurisdiction B by the current tax rate for
+tax should be reallocated regardless of the tax rate originally used or          Jurisdiction A. (EX: $1,113.09 divided by 0.0110 = $101,190.00).
+the tax rate of the correct jurisdiction. Taxable sales amounts should be
+calculated by dividing the tax amount by the tax rate for each affected          Column G - Rate. Enter the appropriate local rate for the applied period
+jurisdiction.                                                                    you are adjusting.
+
+Example 1: $1,113.09 in local tax due was originally reported in                 Column H - Collection allowance adjustment. Collection allowance
+Jurisdiction A (tax rate 1.10%), but should have been reported in                adjustments are required for all transfers of tax between jurisdictions
+Jurisdiction B (tax rate 2.10%). Calculate the change (decrease) in              and any transactions that result in a decrease in taxable sales for a
+taxable sales for Jurisdiction A by dividing the tax due originally reported     prior applied period. If the original filing was not eligible for a collection
+in Jurisdiction A by its current tax rate. (EX: $1,113.09 divided by 0.0110      allowance or if this schedule is being used to report only an increase in
+= $101,190.00). Report the decrease in parentheses. Calculate the                taxable sales for a prior applied period, this section does not apply. Enter
+change (increase) in taxable sales to Jurisdiction B by dividing the tax due     0 (zero) in Column H.
+originally reported in Jurisdiction A by the current tax rate for Jurisdiction   When a jurisdictional transfer results in a transfer to a jurisdiction with
+B. (EX: $1,113.09 divided by 0.0210 = $53,004.29).                               the same or higher tax rate, the collection allowance adjustment must be
+Example 2: $1,113.09 in local tax due was originally reported in                 capped at the amount claimed on the original return (i.e., no additional
+Jurisdiction B (tax rate 2.10%), but should have been reported in                collection allowance will be granted on additional tax due as a result of
+Jurisdiction A (tax rate 1.10%). Calculate the change (decrease) in              the transfer).
+taxable sales for Jurisdiction B by dividing the tax due originally reported     If Column F (Change in reported taxable sales) is a decrease (negative
+in Jurisdiction B by its current tax rate. (EX: $1,113.09 divided by             number), the collection allowance must be recouped by one of the
+0.0210 = $53,004.29). Report the decrease in parentheses. Calculate              following methods. The result should be entered as a positive number in
+the change (increase) in taxable sales to Jurisdiction A by dividing the         Column H.
+tax due originally reported in Jurisdiction B by the current tax rate for        • If you are using the DOR database, a database certified by DOR, or
+Jurisdiction A. (EX: $1,113.09 divided by 0.0110 = $101,190.00).                     a ZIP+4 database in compliance with s. 202.22, F.S., multiply 0.0075
+If you are using a database that does not meet the requirements                      by the tax collected and/or accrued for sales being decreased in
+of s. 202.22, F.S., you should identify the taxable sales and local tax              Column F.
+due amounts to be reallocated, the tax rates for the jurisdictions where         • If you are not using the DOR database, a database certified by DOR,
+the tax was originally reported (incorrect jurisdiction), and where the tax          or a ZIP+4 database in compliance with s. 202.22, F.S., multiply
+should be reported (correct jurisdiction).                                           0.0025 by the tax collected and/or accrued for sales being decreased
+                                                                                     in Column F.
+If the correct jurisdiction has a higher tax rate, the original taxable sales
+amount will be used to claim a credit in the incorrect jurisdiction. This        Column I - Adjustment amount. Subtract Column H from the tax
+same taxable sales amount will be used in the correct jurisdiction to            collected and/or accrued for the sales reported in Column F, and enter
+calculate tax due. When multiplied by the tax rates, a higher local tax          the result. Report negative amounts in parentheses (amount).
+due amount in the correct jurisdiction will result. Note that additional
+                                                                                 Penalty and Interest Calculation
+local tax resulting from the transfer to a jurisdiction with a higher tax rate
+will be due, along with penalty and interest. See “Penalty and Interest          Penalty and interest are due on all adjustments which result in additional
+Calculation.”                                                                    tax due, except corrections of state or local tax situsing errors (revenue
+                                                                                 reported in the wrong jurisdiction). If you are using the DOR database,
+Example 3: $101,190.00 in taxable sales was originally reported
+                                                                                 a database certified by DOR, or a ZIP+4 database in compliance with s.
+in Jurisdiction A (tax rate 1.10%) but should have been reported in
+                                                                                 202.22, F.S., you will be held harmless for tax, penalty, and interest that
+Jurisdiction B (tax rate 2.10%). Report the change (decrease) in taxable
+                                                                                 would have accrued otherwise as a result of the additional tax due on
+sales ($101,190.00) in Jurisdiction A and the tax rate (1.10%) in the
+                                                                                 transfers between jurisdictions. If you do not use a database as specified
+appropriate columns. Report the decrease in parentheses. Report the
+                                                                                 in the previous sentence you will not be held harmless and the additional
+change (increase) in taxable sales ($101,190.00) in Jurisdiction B and the
+                                                                                 tax due from the transfer to the jurisdiction with the higher tax rate will be
+tax rate (2.10%) in the appropriate columns. The additional tax will be due,
+                                                                                 due, along with penalty and interest.
+along with penalty and interest.
+                                                                                                                                                 DR-700016N
+                                                                                                                                                R. 02/27 01/26
+                                                                                                                                                  Page 6 of 6
+
+Column J - Penalty. See “Penalty for late payments” on Page 1 for                        Schedule V - Multistate Credits
+information on calculating the penalty due.
+                                                                               Who may complete this schedule?
+Column K - Interest. See “Interest on late payments” on Page 2 for
+                                                                               Upon proof that you have paid a communications services tax legally
+information on calculating the interest due.
+                                                                               imposed on a provider by another state or local jurisdiction, you may
+Gross Receipts Calculation                                                     take a credit against the Florida communications services tax imposed
+                                                                               on the provider for the same services not to exceed your Florida tax
+Column L - Change in reported taxable sales. Enter the net change              liability in the relevant local jurisdiction for the current filing period. Any
+in taxable sales. The net change in taxable sales may include a                credit amount exceeding the current month’s tax liability must be claimed
+reduction for eligible bad debts. Report negative amounts in parentheses       on a subsequent return. Complete Columns A through F. Direct-to-home
+(amount).                                                                      satellite service providers must complete only Column G.
+Column M - Rate. Enter the 2.37% gross receipts rate.                          Note: Proof of communications services tax legally imposed on the
+Column N - Collection allowance adjustment. Collection allowance               provider by another state must be submitted at the time the credit is
+adjustments are required for all transactions that result in a decrease        claimed. Copies of supporting documents must be included with your
+in taxable sales. If the original filing was not eligible for a collection     return or faxed to 850-410-2816, attention CST Return Reconciliation.
+allowance or if this schedule is being used to report only an increase in      Failure to submit proof will result in the denial of the credit claimed.
+taxable sales for a prior applied period, this section does not apply. Enter   Column A - Local jurisdiction. Enter the county(ies) or municipality(ies)
+0 (zero) in Column N.                                                          for which multistate credits apply.
+If Column L F (change in reported taxable sales), is a decrease                Columns B and C - Applied period. Enter the month, day, and year
+(negative number), the collection allowance must be recouped by one            for the beginning and ending dates of the original filing period for which
+of the following methods. The result should be entered as a positive           the credit applies in the row corresponding to the appropriate local
+number in Column N.                                                            jurisdiction(s). Separate entries are required for each applied period.
+• If you are using the DOR database, a database certified by DOR, or
+    a ZIP+4 database in compliance with s. 202.22, F.S., multiply 0.0075       Local Tax Credits
+    by the tax collected and/or accrued for sales being decreased in
+                                                                               Column D - Multistate credits. Enter the amount of the eligible
+    Column L F.
+                                                                               multistate credit in each jurisdiction. Report negative amounts in
+• If you are not using the DOR database, a database certified by DOR,
+                                                                               parentheses (amount).
+    or a ZIP+4 database in compliance with s. 202.22, F.S., multiply
+    0.0025 by the tax collected and/or accrued for sales being decreased       State Tax Credits
+    in Column L F.
+                                                                               Column E - Multistate credits. Enter the amount of the eligible
+Column O - Adjustment amount. Subtract Column N from the tax                   multistate credits in each county. Report negative amounts in
+accrued on the transactions reported in Column L and enter the                 parentheses (amount).
+result. Report negative amounts in parentheses (amount).
+                                                                               Gross Receipts Credits
+Column P - Penalty. See “Penalty for late payments” on Page 1
+for information on calculating the penalty due.                                Column F - Multistate credits. Enter the amount of the eligible
+                                                                               multistate credit. Report negative amounts in parentheses (amount).
+Column Q - Interest. See “Interest on late payments” on Page 2 for
+information on calculating the interest due.                                   Direct-to-Home Satellite
+Column R - Net tax adjustments. Add the totals of Columns E, I,                Column G - Multistate credits. Enter the amount of the eligible
+and O and enter the result. Report negative amounts in parentheses             multistate credit. Report negative amounts in parentheses (amount).
+(amount).
+                                                                               Column H - Total credits. Add the totals of Columns D through G and
+Column S - Penalty. Add the totals of Columns J and P and enter the            enter the result in Column H and on Page 1, Line 11.
+result.
+                                                                               To speak with a Department of Revenue representative, call Taxpayer
+Column T - Interest. Add the totals of Columns K and Q and enter the           Services at 850-488-6800, Monday through Friday, excluding holidays.
+result.
+                                                                               For a written reply to tax questions, email Taxpayer Services at
+Column U - Total adjustments. Add Columns R, S, and T and enter                fdortaxpayerservices@floridarevenue.com.
+the result in Column U and on Page 1, Line 10 of the return. Report
+negative amounts in parentheses (amount).
+
+
+                                                             Reference
+ The following document is mentioned in this form and is incorporated by reference in the rule indicated below. The form is available
+ online at floridarevenue.com/forms.
+      DR-700016                                     Florida Communications Services Tax Return                             Rule 12A-19.100, F.A.C.
+

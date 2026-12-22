@@ -1,0 +1,69 @@
+﻿73B-10.037 Public Use Forms. 
+(1) The following forms and instructions are employed by DOR in its dealings with the public related to Chapter 443, F.S. These forms are hereby incorporated by reference in this rule.
+(2) Copies of these forms are available, without cost, by one or more of the following methods: 1) downloading the form from the DOR’s Internet site at floridarevenue.com; or, 2) calling DOR at (850)488-6800, Monday through Friday, excluding holidays; or, 3) visiting any local Department of Revenue Service Center; or, 4) writing the Florida Department of Revenue, Taxpayer Services, 5050 West Tennessee Street, Tallahassee, Florida 32399-0112. Persons with hearing or speech impairments may call the Florida Relay Service at 1(800)955-8770 (Voice) and 1(800)955-8771 (TTY).
+Form Number	Title	Effective Date
+(3)(a): RT-6 	Employer’s Quarterly Report (R. 01/15)
+(http://www.flrules.org/Gateway/reference.asp?No=Ref-04755)	11/25/14
+(b): RT-6A	Employer’s Quarterly Report Continuation Sheet (R. 01/15)
+(http://www.flrules.org/Gateway/reference.asp?No=Ref-04755)	11/25/14
+(c): RT-6EW	Employer’s Quarterly Report for Employees Contracted to Governmental or Nonprofit Educational Institutions (R. 07/16)
+(http://www.flrules.org/Gateway/reference.asp?No=Ref-07137)	7/25/16
+(d): RT-6N	Employer’s Quarterly Report Instructions (R. 06/21)
+(http://www.flrules.org/Gateway/reference.asp?No=Ref-13269)	07/21
+(e): RT-6NF	Employer’s Quarterly Report for Out-of-State Taxable Wages (R. 06/21)
+(http://www.flrules.org/Gateway/reference.asp?No=Ref-13270)	07/21
+(4)(a): RT-7	Employer’s Reemployment Tax Annual Report for Employers of Domestic Employees Only (R. 10/17)
+(http://www.flrules.org/Gateway/reference.asp?No=Ref-08722)	10/17
+(b): RT-7A	Application for Annual Filing for Employers of Domestic Employees (R. 01/13)
+(http://www.flrules.org/Gateway/reference.asp?No=Ref-03951)	11/25/14
+(5): RT-8A	Correction to Employer’s Quarterly or Annual Domestic Report (R. 06/21) 
+(http://www.flrules.org/Gateway/reference.asp?No=Ref-13271)	07/21
+(6): RT-19	Reemployment Tax Data Release Agreement (R. 04/14)
+(http://www.flrules.org/Gateway/reference.asp?No=Ref-04755)	11/25/14
+(6)(a): RT-28	Election of Nonprofit Organization Method of Payment Under the Florida Reemployment Tax Law (R. 12/15)
+(http://www.flrules.org/Gateway/reference.asp?No=Ref-06224)	12/15
+(b): RT-28G	Election of Public Employer Method of Payment Under the Florida Reemployment Tax Law (R. 12/15)
+(http://www.flrules.org/Gateway/reference.asp?No=Ref-06224)	12/15
+(c): RT-28T	Indian Tribe Election of Payment Method Under the Florida Reemployment Tax Law (R. 12/15)
+(http://www.flrules.org/Gateway/reference.asp?No=Ref-06224)	12/15
+(7): RT-40	Indian Tribe Reemployment Tax Surety Bond (R. 01/13)
+(http://www.flrules.org/Gateway/reference.asp?No=Ref-03952)	11/25/14
+(8): RT-89	Reemployment Tax Instructions for Excess Wage Computation (R. 06/21)
+(http://www.flrules.org/Gateway/reference.asp?No=Ref-13272)	07/21
+(9): RTS-1C	Information for Nonprofit Organizations (R. 10/17)
+(http://www.flrules.org/Gateway/reference.asp?No=Ref-08722)	10/17
+(10)(a): RTS-1S	Report to Determine Succession and Application for Transfer of Experience Rating Records (R. 6/21)
+(http://www.flrules.org/Gateway/reference.asp?No=Ref-13273)	07/21
+(b): RTS-1SA	List of Employees to be Transferred (R. 12/15)
+(http://www.flrules.org/Gateway/reference.asp?No=Ref-06224)	12/15
+(11): RTS-2	Voluntary Election to Become an Employer Under the Florida Reemployment Tax Law (R. 01/13)
+(http://www.flrules.org/Gateway/reference.asp?No=Ref-03952)	11/25/14
+(12): RTS-3	Employer Account Change Form (R. 6/21)
+(http://www.flrules.org/Gateway/reference.asp?No=Ref-13274)	07/21
+(13): RTS-5 	Application to Terminate Reemployment Tax Account (R. 01/13) 
+(http://www.flrules.org/Gateway/reference.asp?No=Ref-03952)	11/25/14
+(14)(a): RTS-6	Employer’s Reciprocal Coverage Election (R. 01/13)
+(http://www.flrules.org/Gateway/reference.asp?No=Ref-03953)	11/25/14
+(b): RTS-6A	Employer’s Reciprocal Coverage Election Supplemental Attachment (R. 01/13)
+(http://www.flrules.org/Gateway/reference.asp?No=Ref-03953)	11/25/14
+(c): RTS-6B	Employee Notice for Reemployment Tax Coverage (Employer’s Reciprocal Coverage Election) (R. 01/13)
+(http://www.flrules.org/Gateway/reference.asp?No=Ref-03953)	11/25/14
+(d): RTS-6C	Employee’s Consent Form Reciprocal Coverage Election (R. 01/13)
+(http://www.flrules.org/Gateway/reference.asp?No=Ref-03953)	11/25/14
+(15): RTS-8	Firm’s Statement of Claimant’s Work and Earnings (R. 01/13) 
+(http://www.flrules.org/Gateway/reference.asp?No=Ref-03953)	11/25/14
+(16): RTS-9	Reemployment Tax Application for Agent Registration (R. 01/13)
+(http://www.flrules.org/Gateway/reference.asp?No=Ref-03953)	11/25/14
+(17): RTS-10	Reemployment Tax Agent/Client Change Form (R. 01/13)
+(http://www.flrules.org/Gateway/reference.asp?No=Ref-03953)	11/25/14
+(18): RTS-70	Application for Common Paymaster (R. 06/21)
+(http://www.flrules.org/Gateway/reference.asp?No=Ref-13275)	07/21
+(19): RTS-71	Quarterly Concurrent Employment Report (R. 06/21)
+(http://www.flrules.org/Gateway/reference.asp?No=Ref-13276)	07/21
+(20): RTS-72	Affidavit of Concurrent Employment (R. 06/21)
+(http://www.flrules.org/Gateway/reference.asp?No=Ref-13277)	07/21
+(21): RTS-6061	Independent Contractor Analysis (R. 07/16) 
+(http://www.flrules.org/Gateway/reference.asp?No=Ref-07137)	7/25/16
+(3) This rule is subject to sunset in accordance with the Governor’s November 11, 2019 directive. Within five years after the effective date, DEO shall review this rule and determine whether this rule is still necessary. If this rule is determined to no longer be necessary, then DEO will repeal the rule.
+Rulemaking Authority 443.1317 FS. Law Implemented 443.131, 443.141, 443.171(5) FS. History–New 1-19-03, Amended 7-8-04, 7-18-06, 12-27-06, Formerly 60BB-2.037, Amended 6-2-14, 11-25-14, 12-27-15, 7-25-16, 10-16-17, 2-24-21, 7-7-21.
+

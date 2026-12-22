@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Check every statutory constant in the kernel against the archived law.
+
+For each constant exported from Lean (kernel/testdata/params.json):
+  1. the archived file exists and its SHA-256 matches law/MANIFEST.tsv when it was downloaded directly;
+  2. the quote occurs in that file, word for word (whitespace, and hyphenation at line breaks, are ignored);
+  3. the human form of the number ("6.2 percent", "$184,500") occurs in the quote;
+  4. converting that human form gives exactly the integer used in the proofs and in the Go code.
+Exit status 1 if anything fails.
+"""
+import json, re, sys, hashlib, pathlib
+from fractions import Fraction as F
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+WORDS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve".split())}
+
+def norm(s):
+    s = s.replace("\u00ad", "").replace("\u2019", "'").replace("\u2018", "'").replace("\u201c", '"').replace("\u201d", '"')
+    return re.sub(r"\s+", " ", s).strip()
+
+def number(s):
+    """'$2,480.00' -> 2480, '1/2' -> 1/2, '12 1/2' -> 25/2, 'six' -> 6, '$1 million' -> 1000000"""
+    s = s.strip().lower().replace("\u2044", "/").replace(",", "").replace("$", "").replace("½", " 1/2").replace("¼", " 1/4").replace("¾", " 3/4").strip()
+    mult = 1
+    for word, k in (("billion", 10**9), ("million", 10**6), ("trillion", 10**12)):
+        if s.endswith(word): s, mult = s[: -len(word)].strip(), k
+    if s in WORDS: return F(WORDS[s]) * mult
+    return sum((F(p) for p in s.split()), F(0)) * mult
+
+def convert(shown, unit):
+    s = shown.strip()
+    pct = re.fullmatch(r"(.+?)\s*(?:%|percent|per cent|percentage points?)", s)
+    mills = re.fullmatch(r"(.+?)\s*mills?", s)
+    cents = re.fullmatch(r"(.+?)\s*(?:cents?|¢)", s)
+    if unit == "rate":            # per 100,000
+        if pct: return number(pct[1]) * 1000
+        if mills: return number(mills[1]) * 100
+        return number(s) * 100000
+    if unit == "mill4":           # 1/10,000 mill
+        return number(mills[1] if mills else s) * 10000
+    if unit == "cents":
+        return number(cents[1]) if cents else number(s) * 100
+    if unit == "ucents":          # 1/1,000,000 dollar
+        return number(cents[1]) * 10000 if cents else number(s) * 1000000
+    if unit == "count":
+        return number(re.sub(r"[^\d.,/ ].*$", "", s) or s) if re.match(r"[\d$]", s) else number(s)
+    raise ValueError(f"unknown unit {unit}")
+
+def main():
+    params = json.loads((ROOT / "kernel/testdata/params.json").read_text())
+    manifest = {}
+    for line in (ROOT / "law/MANIFEST.tsv").read_text().splitlines()[1:]:
+        st, path, _, sha, *_ = line.split("\t")
+        if st == "OK": manifest[path] = sha
+    texts, bad = {}, []
+    for p in params:
+        def fail(why): bad.append(f"{p['name']}: {why}")
+        f = ROOT / "law" / p["source"]
+        if p["source"] not in texts:
+            if not f.is_file(): fail(f"missing file {p['source']}"); continue
+            texts[p["source"]] = norm(f.read_text(errors="replace"))
+        q = norm(p["quote"])
+        if q not in texts[p["source"]]: fail(f"quote not found in {p['source']}: {q[:90]!r}")
+        if norm(p["shown"]) not in q: fail(f"{p['shown']!r} is not in the quote")
+        try:
+            got = convert(p["shown"], p["unit"])
+            if got != p["value"]: fail(f"{p['shown']!r} converts to {got} {p['unit']}, but the kernel uses {p['value']}")
+        except Exception as e: fail(f"cannot convert {p['shown']!r} to {p['unit']}: {e}")
+    for path in sorted(manifest):
+        f = ROOT / "law" / path
+        if not f.is_file(): bad.append(f"archive: {path} is in the manifest but missing")
+        elif hashlib.sha256(f.read_bytes()).hexdigest() != manifest[path]: bad.append(f"archive: {path} changed since download")
+    print("\n".join(bad))
+    print(f"lawcheck: {len(params)} constants, {len(texts)} source files, {len(manifest)} archived downloads, {len(bad)} problems")
+    return 1 if bad else 0
+
+if __name__ == "__main__": sys.exit(main())

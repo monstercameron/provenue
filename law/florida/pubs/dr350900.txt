@@ -1,0 +1,152 @@
+                                                                                                                  DR-350900
+                                                                                                                    R. 01/26
+                     2025 Insurance Premium Tax Information                                               Rule 12B-8.003, F.A.C.
+                                                                                                                 Effective 01/26
+
+                                       for                                                                           Page 1 of 3
+
+
+                       Schedules XII and XIII, Form DR-908
+The Department of Revenue has created a database                 reported on your 2024 and 2025 returns. A
+that insurers may use in assigning premiums and                  significant variance is considered an increase or
+policies to the various participating local taxing               decrease of greater than 10% for any municipality
+jurisdictions. It is available for free at floridarevenue.       or fire control district.
+com/taxes/pointmatch. This database was created
+                                                                 Your explanation should contain specific information.
+pursuant to sections (ss.) 175.1015 and 185.085,
+                                                                 All explanations are subject to review by the
+Florida Statutes (F.S.). In addition to completing
+                                                                 Department of Management Services and the
+Schedules XII and XIII, you must answer Question
+                                                                 Department of Financial Services. Generally, more
+B on Form DR-908, Page 2, about your use of the
+                                                                 precise information than explanations such as “shift
+Department’s database.
+                                                                 of business” or “business transfers” is required. If you
+These statutes provide that insurers who exercise                are not sure your explanation will be acceptable, call
+due diligence in using the Department’s database                 the Department of Management Services at
+to assign premiums to the participating local taxing             850-922-0667.
+jurisdictions shall be held harmless from any liability,
+                                                                 Give careful attention to the amounts reported on
+including but not limited to liability for taxes, interest,
+                                                                 Schedules XII and XIII. The monies reported by
+or penalties that would otherwise be due as a result
+                                                                 your company for each of these cities and districts
+of an assignment of premiums to an incorrect local
+                                                                 fund retirement benefits for their police officers and
+taxing jurisdiction. Sections 175.1015 and 185.085,
+                                                                 firefighters. The money is distributed back to each
+F.S., specify that insurance companies that do
+                                                                 local taxing jurisdiction based on the information
+not use the electronic database provided by the
+                                                                 reported.
+Department and do not exercise due diligence in
+applying the electronic database, are subject to a               When completing Schedules XII and XIII:
+0.5% (.005) penalty on the total premium per policy              P Report premiums based on the actual physical
+that is improperly assigned.                                       location of the property.
+We review the figures reported on Schedules XII                  P Do not use ZIP codes to report premiums as they
+and XIII of your 2025 Insurance Premium Taxes                      may not identify the appropriate city or district
+and Fees Return (Form DR-908). You should                          and can result in an inaccurate allocation of
+include a written explanation with your return if                  premiums.
+                                                                                              (Continued on back)
+a significant variance exists between the figures
+
+                     2025 Additions, Deletions, and Changes to Schedules XII and XIII
+                                                          Additions
+Code City/District                                                       County                       Type
+189 Bowling Green                                                        Hardee County                Police
+                                                          Deletions
+Code City/District                                                       County                       Type
+                                                              None
+                                            District Name Corrections/Changes
+Code City/District                                                      County                        Type
+                                                              None
+                                                                                                                         DR-350900
+                                                                                                                           R. 01/26
+                                                                                                                         Page 2 of 3
+Premiums must be reported accurately and                              • The Florida Department of Management Services,
+timely. The Department of Financial Services, in                        Division of Retirement, Municipal Police Officers’
+Informational Memorandum 99-111M, reminded                              and Firefighters’ Retirement Trust Funds Office:
+insurers authorized to write property and casualty                        Administers the retirement trust funds.
+                                                                          o
+insurance in the State of Florida of the requirements
+                                                                        o Distributes monies to the local taxing
+contained in Chapters 175 and 185, F.S. Insurers
+                                                                          jurisdictions.
+are required to keep an accurate account of all
+                                                                        o Notifies the Office of Insurance Regulation
+premiums sold within the city limits or fire control
+district boundaries for those cities and districts listed                 when insurers fail to comply.
+on Schedules XII and XIII. Each risk required to                      • The Florida Department of Revenue:
+be reported to the Department of Revenue must                           o Administers the database.
+be coded with the proper identifying fire district                      o Produces, distributes, and processes the
+or municipality code in order for the Department                          insurance premium tax forms.
+of Management Services to accurately distribute
+                                                                        o Collects Chapters 175 and 185, F.S., taxes on
+premium tax allocations to the participating pension
+funds. Sections 175.151 and 185.13, F.S., provide                         Forms DR-907 and DR-908.
+that an insurer’s certificate of authority may be                       o Contacts insurers when there is a variance in
+cancelled or revoked if an insurer fails to comply with                   reported premiums between the current year
+the provisions of Chapters 175 and 185, F.S.                              and prior year for the local taxing jurisdictions.
+                                                                          This review helps ensure that the proper
+Chapters 175 and 185, F.S., taxes are administered                        amount(s) are reported by the insurer to the
+by three different state agencies:                                        proper local taxing jurisdiction.
+• The Florida Department of Financial Services,
+   Office of Insurance Regulation has the authority
+   to impose the 0.5% (.005) penalty relating to the
+   address database and insured risks not properly
+   assigned to participating local taxing jurisdictions.
+
+
+Types of Premiums subject to Form DR-908 Schedules XII (Firefighters’ Pension Trust Funds)
+and XIII (Police Officers’ Retirement Trust Funds)
+Annual Statement Line Number & Line of Business                       Premiums Subject to           Premiums Subject to Police
+                                                                      Firefighters’ Pension Trust   Officers’ Retirement Trust
+                                                                      Fund (DR-908, Schedule XII)   Fund (DR-908, Schedule XIII)
+ 1     Fire                                                                      YES
+ 2.1   Allied Lines                                                              YES
+ 3     Farmowners multiple peril                                               YES (70%)                     YES (30%)
+ 4     Homeowners multiple peril                                               YES (70%)                     YES (30%)
+ 5.1   Commercial multiple peril (non-liability portion)                       YES (70%)                     YES (30%)
+ 5.2   Commercial multiple peril (liability portion)                           YES (70%)                     YES (30%)
+12     Earthquake                                                                YES
+19.1   Private passenger auto no-fault (personal injury protection)                                            YES
+19.2   Other private passenger auto liability                                                                  YES
+19.3   Commercial auto no-fault (personal injury protection)                                                   YES
+19.4   Other commercial auto liability                                                                         YES
+21.1   Private passenger auto physical damage                                                                  YES
+21.2   Commercial auto physical damage                                                                         YES
+22     Aircraft (all perils)                                                      YES
+23     Fidelity                                                                                                YES
+26     Burglary and theft                                                                                      YES
+34     Aggregate write-ins for other lines of business (meeting the
+       definition of property insurance in s. 624.604, F.S.).                     YES
+                                                                                                     DR-350900
+                                                                                                       R. 01/26
+                                                                                                     Page 3 of 3
+
+
+
+
+Contact Us
+Information and tutorials are available at floridarevenue.com/taxes/education.
+Tax forms and publications are available at floridarevenue.com/forms.
+To speak with a Department of Revenue representative, call Taxpayer Services at 850-488-6800,
+Monday through Friday, excluding holidays.
+For a written reply to tax questions, email Taxpayer Services at
+fdortaxpayerservices@floridarevenue.com.
+Subscribe to Receive Updates by Email from the Department.
+Subscribe to receive an email for due date reminders, Tax Information Publications (TIPs), or proposed rules.
+Subscribe today at floridarevenue.com/dor/subscribe.
+
+
+
+
+                                                References
+  The following documents were mentioned in this form and are incorporated by reference in the rules
+  indicated below. The forms are available online at floridarevenue.com/forms.
+
+  Form DR-908		          Insurance Premium Taxes and Fees Return                  Rule 12B-8.003, F.A.C.
+
+  Form DR-907            Florida Insurance Premium Installment Payment            Rule 12B-8.003, F.A.C.
+

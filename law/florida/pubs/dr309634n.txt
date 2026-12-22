@@ -1,0 +1,328 @@
+                                                                                                                        DR-309634N
+                                             Instructions for Filing                                                        R. 01/24
+                                 Local Government User of Diesel Fuel Tax Return                                  Rule 12B-5.150, F.A.C.
+                                                                                                                         Effective 01/24
+                                                                                                                             Page 1 of 5
+
+                                                  For Calendar Year 202423
+
+General Information                                                 correct any identified errors. After the three-month period
+                                                                    ends, a penalty of $5,000 will be imposed each month the
+Who must file?                                                      identified error(s) remain(s) uncorrected.
+Licensed local government users must use this return                Electronic Submission Penalty – This penalty is imposed
+monthly to report acquisitions, inventory, and use of gasoline,     if a licensed local government user of diesel fuel remitted
+undyed diesel, dyed diesel, and biodiesel fuel. This return         more than $5,000 in tax during the State of Florida’s prior
+is also used to report credits of tax-paid gasoline, undyed         fiscal year (July 1 through June 30) and did not file or pay
+diesel, and biodiesel fuel used on the highway, and to pay tax      electronically in the current year. Any taxpayer who operates
+for the use of dyed diesel on the highway as defined under          two or more places of business for which returns are required
+section (s.) 206.87(1) (a), (b), (c), and (d), Florida Statutes     to be filed with the Department must combine the tax
+(F.S.).                                                             payments for all such locations to determine whether they
+                                                                    are obligated under the $5,000 threshold. A $10.00 penalty
+Counties or municipalities that use fuel for both highway use
+                                                                    per month may be assessed if a retailer has tax remittance
+as a mass transit system provider and as a local government
+                                                                    greater than $5,000 and did not file or pay electronically.
+user must have separate licenses for each function and
+file separate returns. Fuel used by a mass transit system           Enroll to file and pay electronically at
+provider must be reported on the Mass Transit System                floridarevenue.com/taxes/eEnroll.
+Provider Fuel Tax Return (DR-309633). Fuel for county
+                                                                    Payment Due Date: You must initiate your electronic
+and municipal highway use must be filed on the Local
+                                                                    payment and receive a confirmation number no later than
+Government User of Diesel Fuel Tax Return (DR-309634).
+                                                                    5 p.m. ET on the business day prior to the 20th. You
+A county or municipality that uses fuel for highway use may         must send electronic payments on or before the initiation
+report that activity and school district activity on the same       deadlines. Check the Florida eServices Calendar of
+return if the FEIN for the county or municipality and school        Electronic Payment Deadlines (Form DR-659). Visit the
+district are the same. If the school district has a different       Department’s website at floridarevenue.com/forms in the
+FEIN, the school district must file a separate return.              eServices section for information on filing and paying taxes
+                                                                    electronically.
+Return Due Date: Your tax return is due to the Department
+on the 1st day of the month following the collection period.        Late Returns: If your payment or return is late, a
+Returns filed electronically will be considered late if they are    delinquency penalty of 10% of any tax due will be added for
+not received by the Department or its agent on or before            each month, or portion of a month, the return is late. The
+the 20th day of each month. If you do not file your return          maximum penalty is 50% and the minimum is $10, even if
+electronically, it must be post marked or hand-delivered            you file a tax return with no tax due. Florida law provides a
+to the Department on or before the 20th day of the month            floating interest rate for late payments of taxes due. Interest
+following the collection month. If the 20th day is a Saturday,      rates, including daily rates are published in Tax Information
+Sunday, state or federal holiday, electronic and paper returns      Publications (TIPs) that are updated semiannually on
+will be accepted as timely if filed on the next business day.       January 1 and July 1 of each year and posted online at
+                                                                    floridarevenue.com/taxes/rates.
+Electronic Filing: File your Local Government User of
+Diesel Fuel Tax Return by using the Department’s online             Supplemental Returns: If you must correct a previously filed
+application. You may enroll to file electronically on our           fuel tax return or supporting schedule information, please
+website at floridarevenue.com/taxes/eEnroll.                        contact Taxpayer Services at 850-488-6800 to obtain specific
+                                                                    supplemental return instructions and blank forms.
+File and Pay Electronically: Licensed local government
+users of diesel fuel are required to file and pay electronically.   Note: A supplemental return is any data reported to the
+There are two different penalties that may be assessed under        Florida Department of Revenue that adjusts or corrects
+Florida law that pertain to the electronic submission of a          an original return. The values listed within a supplemental
+return or payment. Each penalty stands on its own and is in         return must reflect the difference between the original and
+addition to any other penalty imposed by Florida law.               any previously filed supplemental return(s) and the corrected
+                                                                    return. Corrections to understated gallons or additional
+Tracking Systems Reporting Requirements Penalty –
+                                                                    transactions not included on the original return must be
+This penalty is assessed if a licensed local government user
+                                                                    reported as positive values. Erroneously reported gallons or
+of diesel fuel does not use the Department’s web
+                                                                    overstated transactions included on the original return must
+application to file their return, or if the information submitted
+                                                                    be reported as negative values.
+with the return is incorrect or not in the proper format. A
+licensed local government user of diesel fuel who does not          Tax and Credit Rates: The applicable tax and credit rates
+file properly will be notified by the Department in writing. The    are entered by the Department. The state tax rate on fuel and
+licensed local government user of diesel fuel will have three       the county fuel tax rates imposed by counties as provided in
+months from the date of notification to file electronically or      ss. 206.41, 206.87, 206.9825, 212.05, and 212.08(4), F.S.,
+                                                                                                                       DR-309634N
+                                                                                                                           R. 01/24
+                                                                                                                        Page 2 of 5
+
+are published annually in TIPs on the Department’s website        Line-by-Line Instructions
+at floridarevenue.com/taxes/rates.
+                                                                  Do not make entries in shaded areas.
+Reporting of Biodiesel Product Types
+                                                                  When reporting less than 0.50 gallons, round down to the
+Biodiesel (B100): Biodiesel and products labeled or               nearest whole gallon, if 0.50 or more, round up to the nearest
+marketed as biodiesel, including products known as “B100,”        whole gallon.
+that have not been blended with petroleum diesel, are
+included in the definition of diesel. These products are          Counties, municipalities, and school districts must report
+taxable at the diesel fuel rate when produced in or imported      information in the appropriate columns in Part I and Part II of
+into this state in the same manner as petroleum diesel.           the return.
+Report unblended biodiesel as Product Type B00. Report            Part I - Gasoline
+tax paid fuel on Schedule 1A, and carry the total gallons to
+Part II, Line 2, Column D, F, or H. Report tax unpaid fuel on     Line 1: Beginning physical inventory – The amounts
+Schedule 2A, and carry the total gallons to Page 4, Part II,      entered on Line 1 must be the same as the ending physical
+Line 2, Column E, G, or I.                                        inventory amounts from Line 5 of your previous month’s
+                                                                  return.
+Note: Municipalities, counties, and school districts that
+produce biodiesel for sale must obtain a wholesalers              Line 2: Receipts – Report the total gallons of gasoline and
+license and report inventory, production and sales on the         gasohol from the Local Government User - Schedule of
+Wholesaler/Importer Fuel Tax Return (DR-309632).                  Receipts on Line 2, Column A, B, or C of your return based
+                                                                  on your filing entity type. Report only the gallons of gasoline
+Dyed Biodiesel (B100): Biodiesel dyed to the specifications       and gasohol received during the reporting period.
+of s. 206.8741, F.S., is exempt from diesel fuel tax. Report
+dyed biodiesel as Product Type D00. Report tax unpaid fuel        Line 3: Disbursements – Report the total gallons of
+on Schedule 2A, and carry the total gallons to Page 4, Part II,   gasoline and gasohol from the Local Government User -
+Line 2, Column E, G, or I.                                        Schedule of Disbursements on Line 3, Column A, B, or C
+                                                                  of your return based on your filing entity type. Report only
+Biodiesel Blends (167): A biodiesel blend is defined as           the gallons of gasoline and gasohol disbursed during the
+undyed biodiesel blended with petroleum diesel (i.e., B05).       reporting period.
+Report all biodiesel blends as undyed diesel fuel (Product
+Type 167). Report tax paid fuel on Schedule 1A, and carry         Line 3a: Off-highway use – Report gallons of fuel used for
+the total gallons to Page 4, Part II, Line 2, Columns D, F, and   “off-road” purposes. These gallons do not qualify for a refund.
+H. Report tax unpaid fuel on Schedule 2A, and carry the total     Line 3b: Sales – Report gallons of fuel you held in storage
+gallons to Page 4, Part II, Line 2, Column E, G, or I.            and sold. These gallons do not qualify for refund.
+Dyed Biodiesel Blends (227): A dyed biodiesel blend is            Line 3c: On-highway use – Report gallons of fuel used in
+defined as dyed biodiesel blended with dyed petroleum             motor vehicles operated by the municipality, county, or school
+diesel (i.e., D05). Dyed biodiesel blends must be dyed to the     district, which qualify for refund.
+specifications of s. 206.8741, F.S., to be exempt from diesel
+fuel tax. Report dyed biodiesel blends as Product Type 227.       Line 4: Gain or loss – Enter the number of gallons of
+Report tax unpaid fuel on Schedule 2A, and carry the total        gasoline and gasohol gained or lost in storage due to
+gallons to Page 4, Part II, Line 2, Column E, G, or I.            changes in temperature or spillage on Line 4, Columns A, B,
+                                                                  and C of your return based on your filing entity type. Do not
+Ethanol Blends: Ethanol blends are taxable products               report gallons lost as a result of theft.
+resulting from a blend of gasoline and ethanol to create a
+fuel grade ethanol. Fuel grade ethanol is defined as ethanol      Line 5: Ending physical inventory – Enter the actual
+blended with at least 1.97% gasoline by volume to render the      physical inventory as of the end of the last day of the
+product unsuitable for human consumption. Report tax paid         collection period. Line 5 must equal Line 1 plus Line 2 minus
+fuel on Schedule 1A, and carry the total gallons to Page 4,       Lines 3a, 3b, and 3c plus or minus Line 4.
+Part I, Line 2, Column A, B, or C.
+                                                                  Line 6A: Gallons entitled to credit – Enter the total of
+Note: Motor fuel tax is due on all gallons of fuel grade          Line 3c minus any gain reported on Line 4.
+ethanol.
+                                                                  Line 6B: Credit Rate – The credit rate is entered by the
+Gasohol (124): “Gasohol” means a mixture of gasoline              Department.
+blended with ethanol and includes what is commonly known
+                                                                  Line 7: Gasoline credit – Multiply Line 6A, Columns A, B,
+and sold as ethanol blended fuel which contains not more
+                                                                  and C by the credit rate (Line 6B) and enter the results in
+than 91% gasoline by volume, and the ethanol content must
+                                                                  Columns A, B, and C.
+not be less than 9% by volume. Gasohol is a reportable
+product liable for the motor fuel tax administered under Part     Line 8: Total gasoline credit – Add Line 7, Columns A, B,
+I, Chapter 206, F.S. Report gasohol as Product Type 124,          and C.
+and include it on your tax return on Page 4, Part I, Line 2,
+Column A, B, or C.
+                                                                                                                        DR-309634N
+                                                                                                                            R. 01/24
+                                                                                                                         Page 3 of 5
+
+Part II - Diesel                                                    Line 8: Diesel fuel credit (Off-highway use) – Multiply
+                                                                    Line 3a, Columns D, F, and H by the credit rate and enter the
+Line 1: Beginning physical inventory – The amounts
+                                                                    results in Columns D, F, and H.
+entered on Line 1 must be the same as the ending physical
+inventory amounts reported on Line 5 of your previous               Line 9: Diesel fuel credit (On-highway use) – Subtract any
+month’s return.                                                     gain reported on Line 4 from Line 3c for Columns D, F, and
+• Report gallons of tax paid diesel fuel in inventory in            H. Multiply the results by the credit rate and enter the credit
+   Columns D, F, and H based on your filing entity type.            in Columns D, F, and H.
+• Report gallons of tax unpaid diesel fuel in inventory in
+                                                                    Line 10: Total diesel fuel credit – Add Line 8 to Line 9,
+   Columns E, G, and I based on your filing entity type.
+                                                                    Columns D, F, and H and enter the results.
+Note: See biodiesel and biodiesel blends.
+                                                                    Line 11: Total diesel fuel tax due – Enter the sum of
+Line 2: Receipts – Report the total gallons of diesel from          Columns E, G, and I from Part II, Line 7.
+the Local Government User - Schedule of Receipts on Line
+                                                                    Line 12a: Part II diesel fuel tax credit – Enter the sum of
+2, Columns D, E, F, G, H, and I of your return based on your
+                                                                    Columns D, F, and H from Part II, Line 10.
+filing entity type. Report only the gallons of tax paid or unpaid
+diesel received during the reporting period.                        Line 12b: Part I gasoline fuel tax credit – Enter the amount
+                                                                    from Part I, Line 8.
+Line 3: Disbursements – Report the total gallons of
+diesel from the Local Government User - Schedule of                 Line 13: Combined credits – Enter the sum of Line 12a
+Disbursements on Line 3, Columns D, E, F, G, H, and I of            plus Line 12b.
+your return based on your filing entity type. Report only the
+                                                                    Line 14: Net tax due – Subtract Line 13 from Line 11.
+gallons of tax paid or unpaid diesel disbursed during the
+reporting period.                                                   Note: If Line 13 exceeds Line 11, enter the difference in
+                                                                    brackets on Line 14.
+Line 3a:Off-highway use – Report gallons of fuel used for
+“off-road” purposes. These gallons qualify for refund.              If your return and payment are submitted on time, you
+                                                                    may skip to Line 17.
+Line 3b: Sales – Report gallons of fuel you held in storage
+and sold. These gallons do not qualify for refund.                  Line 15: Penalty – If your return or payment is late, compute
+                                                                    penalty as indicated on Page 1 under “Late Returns” and
+Line 3c: On-highway use – Report gallons of fuel used in
+                                                                    enter the result.
+motor vehicles operated by the municipality, county, or school
+district, which qualify for refund.                                 Line 16: Interest – If your tax payment is late, compute
+• Report gallons of tax-paid diesel fuel in Columns D, F,           interest as indicated on Page 1 under “Late Returns” and
+   and H. These gallons qualify for a refund.                       enter the result.
+• Report gallons of untaxed diesel fuel in Columns E, G,
+   and I. These gallons are subject to tax.                         Line 17: Total due with return – If Line 11 is greater than
+                                                                    Line 13; enter the result of Line 11 minus Line 13 plus
+Line 4: Gain or loss – Enter the number of gallons of               Lines 15 and 16 on Line 17. This is the amount of tax,
+tax paid or unpaid diesel gained or lost in storage due to          penalty, and interest you owe with your return.
+changes in temperature or spillage, on Line 4, Columns D,
+E, F, G, H, and I based on the filing entity type. Do not report    Line 18: Amount to be refunded – If Line 13 is greater than
+gallons lost as a result of theft.                                  Line 11, enter the result of Line 13 minus Line 11 on Line 18.
+
+Line 5: Ending physical inventory – Enter the actual                Schedule Instructions
+physical inventory as of the end of the last day of the
+collection period. Line 5 must equal Line 1 plus Line 2 minus       You must provide a completed schedule(s) of receipts for all
+Line 3a, 3b, and 3c plus or minus Line 4.                           gasoline, gasohol, and diesel transactions. You must file a
+• Report gallons of tax paid diesel fuel in Columns D, F, and       separate schedule for each type of fuel received or sold. If
+    H based on your filing entity type.                             you need additional copies of schedules, you may make as
+• Report gallons of tax unpaid diesel fuel in Columns E, G,         many copies as you need to provide the required information.
+    and I based on your filing entity type.                         You must submit required schedule information in the same
+                                                                    format as the schedules provided.
+Note: See biodiesel and biodiesel blends.
+                                                                    Schedule of Receipts (Pages 5 and 6)
+Line 6A: Taxable gallons – Enter the total gallons of tax
+unpaid diesel fuel from Part II, Line 3c, Columns E, G, and I.      The following schedule types provide detail in support of the
+                                                                    amounts shown as receipts on your return. Use this schedule
+Line 6B: Tax Rate – The tax rate is entered by the                  to report receipts of gasoline, gasohol, and diesel on a
+Department.                                                         transaction-by-transaction basis. You must fill out Columns 1
+Line 7: Diesel fuel tax due – Multiply Line 6A, Columns E,          through 5 for each receipt before your return is considered
+G, and I by the tax rate (Line 6B) and enter the results in         complete.
+Columns E, G, and I.
+                                                                                                                       DR-309634N
+                                                                                                                           R. 01/24
+                                                                                                                        Page 4 of 5
+
+If you submit a fuel management report for the detail required    Schedule Type/Product Type
+on the Schedule of Receipts, it must include a summary total      Complete a separate schedule type for each product type
+entry for each supplier you acquire product from. The fuel        you report. Enter one of the following disbursement schedule
+management report must be in the same format and provide          types with the appropriate product type.
+the same information as the schedules provided.
+                                                                  5A: Gallons Disbursed – Tax Paid
+Schedule Type/Product Type
+                                                                  6B: Gallons of Dyed Diesel Disbursed –
+Complete a separate schedule type for each product type           Florida Tax Unpaid
+you report. Enter one of the following receipt schedule types
+                                                                  Name of Local Government User, FEIN, and Collection
+with the appropriate product type.
+                                                                  Period Ending
+1A: Gallons Received – Florida Tax Paid (Gasoline or tax          Enter the appropriate information on each schedule page for
+paid diesel including tax paid biodiesel)                         the reporting local government user shown on the front of the
+2A: Gallons Received – Tax Unpaid (Dyed Diesel and any            tax return.
+untaxed biodiesel)
+                                                                  Column Instructions
+Name of Local Government User, FEIN, and Collection
+                                                                  Column (1): Name of Purchaser – Enter the name of the
+Period Ending
+                                                                  purchaser that bought the product from you.
+Enter the appropriate information on each schedule page for       Column (2): Purchaser FEIN – Enter the FEIN of the
+the reporting local government user shown on the front of the     purchaser that bought the product from you.
+tax return.
+                                                                  Column (3): Date Sold – Enter the date you sold the
+Column Instructions                                               product.
+Column (1): Name of Supplier – Enter the name of the              Column (4): Document Number – Enter the invoice or other
+supplier that sold you the product.                               document number you issued to the purchaser.
+Column (2): Supplier’s FEIN/DEPN – Enter the FEIN or              Column (5): Gallons Sold – Enter the net amount of whole
+Department of Environmental Protection (DEP) number of            gallons sold.
+the supplier that sold you the product. Visit                     Schedule Type Identifying Information
+floridarevenue.com/taxes/fuel for the tank facility database
+to obtain the DEPN (Department of Environmental Protection        Schedule 5A Gallons of Undyed Diesel, Gasoline or
+Number) for your supplier.                                        Gasohol Delivered – All Taxes Collected
+Column (3): Date Received – Enter the date you received           Use this schedule to report sales of undyed diesel, gasoline,
+the product.                                                      gasohol, or biodiesel fuel.
+Column (4): Invoice Number – Enter the invoice or other           Schedule 6B Gallons of Dyed Diesel Delivered – Florida
+document number issued by the supplier.                           Tax Unpaid
+Column (5): Gallons Received – Enter the net amount of            Use this schedule to report sales of dyed diesel fuel or
+whole gallons received.                                           untaxed biodiesel.
+Biodiesel Production – Report all biodiesel produced during       Biodiesel Producers - Municipalities, counties, and school
+the month on Schedule 2A (Schedule of Receipts – Local            districts that manufacture biodiesel are not authorized to
+Government User). Summarize biodiesel production by               sell biodiesel to anyone, including other local government
+entering your name and FEIN in Columns 1 and 2, the last          entities, unless all of the following apply:
+day of the month in Column 3, sum in Column 4, and the
+total gallons produced for the month in Column 5.                 1. The municipality, county, or school district is licensed as a
+                                                                     wholesaler.
+Schedule of Disbursements (Pages 7 and 8)                         2. The municipality, county, or school district reported
+The following schedule types provide detail in support               production, sales, and inventory of biofuel on a
+of the amounts shown as disbursements to other local                 Wholesaler/Importer Fuel Tax Return (DR-309632).
+government users on your return. Use this schedule to report
+                                                                  3. The municipality, county, or school district paid state
+disbursements of gasoline, gasohol, and diesel (including
+                                                                     and local option taxes on all biofuel produced during the
+biodiesel) on a transaction-by-transaction basis. You must fill
+                                                                     collection period.
+out Columns 1 through 5 for each disbursement before your
+return is considered complete.
+                                                                             You Must Sign and Date Your Return.
+                                                                                                             DR-309634N
+                                                                                                                 R. 01/24
+                                                                                                              Page 5 of 5
+
+          Table of Schedule Types                                         Table of Product Types
+                                                             The following table lists the reportable product types and
+Schedule of Receipts - Use one of the following                      the appropriate columns on the tax return.
+schedule types for each product type reported.
+                                                                Part I         Part II               Part III
+1A      Gallons Received - Florida Tax Paid
+                                                                            Columns D, F,         Columns E, G,
+2A      Gallons Received - Tax Unpaid                                           and H                 and I
+Schedule of Disbursements - Use one of the
+following schedule types for each product type               065 -        167 - Low Sulfur      226 - High Sulfur
+reported.                                                    Gasoline     Diesel                Diesel Fuel - Dyed
+5A      Gallons Disbursed - Tax Paid                                      #2/Undyed/
+                                                             124 -                              227 - Low Sulfur
+                                                                          Blended Biodiesel
+        Gallons of Dyed Diesel Disbursed -                   Gasohol                            Diesel Fuel - Dyed
+6B                                                                        (B20, B10, B5, B2)
+        Florida Tax Unpaid
+                                                                          B00 - Undyed          D00 - Dyed Biodiesel
+                                                                          Unblended             (B100)
+                                                                          Biodiesel (B100)
+
+
+
+
+Tax forms and publications are available at floridarevenue.com/forms.
+To speak with a Department of Revenue representative, call Taxpayer Services at
+850-488-6800, Monday through Friday, excluding holidays.
+For more information on Fuel Tax, visit floridarevenue.com/taxes/fuel. Information is available on
+Temporary Fuel Tax Licenses during a Disaster or Declared State of Emergency, Tax Incentives,
+Refunds, Rate Charts, and the Florida Department of Environmental Protection Tank Facility
+Database.
+
+                                                References
+ The following documents were mentioned in this form and are incorporated by reference in the rules indicated below.
+            The forms are available at floridarevenue.com/forms in the Fuel and Pollutant Taxes section.
+
+      Form DR-309632 - Wholesaler/Importer Fuel Tax Return - Rule 12B-5.150, F.A.C.
+      Form DR-309633 - Mass Transit System Provider Fuel Tax Return - Rule 12B-5.150, F.A.C.
+      Form DR-309634 - Local Government User of Diesel Fuel Tax Return - Rule 12B-5.150, F.A.C.
+

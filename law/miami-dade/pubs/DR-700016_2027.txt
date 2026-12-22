@@ -1,0 +1,1044 @@
+Draft 12/1/26
+                                                                                                                        Florida Communications                                               DR-700016
+                                                                                                                                                                                          R. 02/27 01/26
+                                                                                                                        Services Tax Return                                    Rule 12A-19.100, F.A.C.
+                                                                                                                                                                                 Effective 02/27 01/26
+                                                                                                                                                                                         Page 1 of 17
+                                                                                                                     Name
+                                                                                                                     Address
+           BUSINESS PARTNER NUMBER                                                                 FEIN              City/State/ZIP
+
+
+
+                           FROM:              REPORTING PERIOD                           TO:                                       Handwritten Example                    Typed Example
+                                                                                                                               0 1 2 3 4 5 6 7 8 9                      0123456789
+                                                                                                                                                         Use black ink.
+      M      M      D     D       Y      Y     Y      Y          M      M     D      D         Y      Y    Y     Y                               US Dollars                                Cents
+ 1.       Tax due on sales subject to 4.92% state and 0.15% gross receipts portions
+          of communications services tax (from Summary of Schedule I, Line 3)........ 1.                                                   ,                  ,                     .
+ 2.       Tax due on sales subject to 2.37% gross receipts portion of
+          communications services tax (from Summary of Schedule I, Line 6)............ 2.                                                  ,                  ,                     .
+ 3.       Tax due on sales subject to local portion of communications
+          services tax (from Summary of Schedule I, Line 7)....................................... 3.                                      ,                  ,                     .
+ 4.       Tax due for direct-to-home satellite services (from Schedule II, Column C) 4.                                                    ,                  ,                     .
+ 5.       Total communications services tax (add Lines 1 through 4).......................... 5.                                           ,                  ,                     .
+ 6.       Collection allowance. Rate:________________............................................ 6.
+          (If rate above is blank, check one) q None applies q 0.0025 q 0.0075
+                                                                                                                                           ,                  ,                     .
+ 7.       Net communications services tax due (subtract Line 6 from Line 5). ............ 7.                                               ,                  ,                     .
+ 8.       Penalty........................................................................................................... 8.            ,                  ,                     .
+ 9.       Interest........................................................................................................... 9.           ,                  ,                     .
+ 10. Adjustments (from Schedule III, Column G and/or
+                                                                                       Check here
+     Schedule IV, Column U).............................................................if negative                        10.             ,                  ,                     .
+ 11. Multistate credits (from Schedule V)............................................................ 11.                                  ,                  ,                     .
+ 12. Amount due with return................................................................................ 12.
+                                                                                                                                           ,                  ,                     .
+ AUTHORIZATION Under penalties of perjury, I declare that I have read this return and that the facts stated in it are true [ss. 92.525(2), 202.27(5), and 837.06, Florida Statutes].
+ Type or print name                                                                        Authorized signature                                                                  Date
+
+ Preparer (type or print name)                                                             Preparer’s signature                                                                  Date
+
+ Contact name (type or print name)                                                         Contact phone number                                Contact email address
+
+
+
+
+Payment Coupon                                                                 DO NOT DETACH                                                                                               DR-700016
+                                                   To ensure proper credit to your account, attach your check to this                                                                   R. 02/27 01/26
+                                                     payment coupon. Mail with tax return and all schedules.                                                         DOR USE ONLY
+
+
+   Business Partner Number                          Reporting Period                                                                                              postmark or hand delivery date
+
+                                                                                                               Check here if your address or business information
+                                                                                                               changed and enter changes below.
+Business Address
+                                                                                                          New location address: _______________________________________
+                                                                                                          _________________________________________________________
+                                                                                                          _________________________________________________________
+                                                                                                          Telephone number: (______)__________________________________
+                                                                                                          New mailing address: ________________________________________
+                                                                                                          _________________________________________________________
+                                                                                                          _________________________________________________________
+
+      Check here if payment was transmitted electronically.
+                                                                                                                 Amount due
+Payment is due on the 1st and LATE
+if postmarked or hand delivered after
+                                                                                                                                                ,                   ,                      .
+                                                                                                     DR-700016
+                                                                                                  R. 02/27 01/26
+                                                                                                    Page 2 of 17
+
+
+
+
+Where to send payments and returns
+Make check payable to and send with return to:
+ Florida Department of Revenue
+ PO Box 6520
+ Tallahassee FL 32314-6520
+    or
+ File online using the Department’s website at floridarevenue.com/taxes/filepay.
+
+
+
+
+File electronically . . .
+it’s easy!
+The Department maintains a free and secure website to file and pay communications services tax.
+To file and pay, go to the Department’s website at floridarevenue.com/taxes/filepay.
+
+
+
+Instructions for Form DR-700016
+Instructions for Completing the Florida Communications Services Tax Return (Form
+DR-700016N) are available online at floridarevenue.com/forms in the Communications
+Services Tax section.
+                                                                                                                                  DR-700016
+                                            Complete Columns B, C, and E for all jurisdictions in which you                    R. 02/27 01/26
+                                                                                                                                Page 3 of 17
+                                            provide or use communications services. Attach Schedule I and
+                                            all other supporting schedules to the tax return.
+
+                         Schedule I - State, Gross Receipts, and Local Taxes Due
+Business name                                                                              Business partner number
+
+
+                              B. B.  Taxable
+                                Taxable  salessales  subjectC.
+                                                subject      to Taxable
+                                                                   C. Taxable
+                                                                          sales sales subject
+                                                                                subject
+      A. Local jurisdiction     to 4.92%
+                                     6.65%state taxtax
+                                            state   andand .15%to 2.37%    grossgross
+                                                                      to 2.37%   receipts
+                                                                                       receipts D. Local tax rate    E. Local tax due
+                                0.15%  gross
+                                     gross    receiptstax
+                                            receipts    tax     tax and
+                                                                      taxlocal
+                                                                           and tax
+                                                                               local tax
+ALACHUA
+Unincorporated area                                                                                  0.0770
+Alachua                                                                                              0.0602
+Archer                                                                                               0.0602
+Gainesville                                                                                          0.0637
+Hawthorne                                                                                            0.0602
+High Springs                                                                                         0.0602
+La Crosse                                                                                            0.0422
+Micanopy                                                                                             0.0590
+Newberry                                                                                             0.0602
+Waldo                                                                                                0.0602
+BAKER
+Unincorporated area                                                                                  0.0234
+Glen St. Mary                                                                                        0.0580
+Macclenny                                                                                            0.0652
+BAY
+Unincorporated area                                                                                  0.0234
+Callaway                                                                                             0.0572
+Lynn Haven                                                                                           0.0572
+Mexico Beach                                                                                         0.0338
+Panama City                                                                                          0.0572
+Panama City Beach                                                                                    0.0572
+Parker                                                                                               0.0572
+Springfield                                                                                          0.0572
+BRADFORD
+Unincorporated area                                                                                  0.0124
+Brooker                                                                                              0.0360
+Hampton                                                                                              0.0280
+Lawtey                                                                                               0.0170
+Starke                                                                                               0.0582
+BREVARD
+Unincorporated area                                                                                  0.0582
+Cape Canaveral                                                                                       0.0582
+Cocoa                                                                                                0.0582
+Cocoa Beach                                                                                          0.0582
+Grant-Valkaria                                                                                       0.0582
+Indialantic                                                                                          0.0640
+Indian Harbour Beach                                                                                 0.0582
+Malabar                                                                                              0.0582
+Melbourne                                                                                            0.0653
+Melbourne Beach                                                                                      0.0582
+Melbourne Village                                                                                    0.0582
+Palm Bay                                                                                             0.0582
+Palm Shores                                                                                          0.0582
+Rockledge                                                                                            0.0582
+Satellite Beach                                                                                      0.0582
+Titusville                                                                                           0.0582
+West Melbourne                                                                                       0.0612
+
+PAGE TOTAL
+                                                                                                                                  DR-700016
+                                             Complete Columns B, C, and E for all jurisdictions in which you                   R. 02/27 01/26
+                                             provide or use communications services. Attach Schedule I and                      Page 4 of 17
+                                             all other supporting schedules to the tax return.
+
+                           Schedule I - State, Gross Receipts, and Local Taxes Due
+Business name                                                                              Business partner number
+
+
+                                B. Taxable sales subject      C. Taxable sales subject
+        A. Local jurisdiction      to 4.92% state tax and        to 2.37% gross receipts       D. Local tax rate     E. Local tax due
+                                   0.15% gross receipts tax      tax and local tax
+BROWARD
+Unincorporated area                                                                                 0.0572
+Coconut Creek                                                                                       0.0572
+Cooper City                                                                                         0.0572
+Coral Springs                                                                                       0.0572
+Dania Beach                                                                                         0.0582
+Davie                                                                                               0.0570
+Deerfield Beach                                                                                     0.0572
+Fort Lauderdale                                                                                     0.0572
+Hallandale Beach                                                                                    0.0572
+Hillsboro Beach                                                                                     0.0170
+Hollywood                                                                                           0.0572
+Lauderdale Lakes                                                                                    0.0582
+Lauderdale-by-the-Sea                                                                               0.0572
+Lauderhill                                                                                          0.0572
+Lazy Lake                                                                                           0.0110
+Lighthouse Point                                                                                    0.0672
+Margate                                                                                             0.0582
+Miramar                                                                                             0.0572
+North Lauderdale                                                                                    0.0572
+Oakland Park                                                                                        0.0592
+Parkland                                                                                            0.0572
+Pembroke Park                                                                                       0.0572
+Pembroke Pines                                                                                      0.0592
+Plantation                                                                                          0.0572
+Pompano Beach                                                                                       0.0572
+Sea Ranch Lakes                                                                                     0.0572
+Southwest Ranches                                                                                   0.0572
+Sunrise                                                                                             0.0572
+Tamarac                                                                                             0.0572
+West Park                                                                                           0.0572
+Weston                                                                                              0.0572
+Wilton Manors                                                                                       0.0612
+CALHOUN
+Unincorporated area                                                                                 0.0264
+Altha                                                                                               0.0602
+Blountstown                                                                                         0.0602
+CHARLOTTE
+Unincorporated area                                                                                 0.0582
+Punta Gorda                                                                                         0.0582
+CITRUS
+Unincorporated area                                                                                 0.0224
+Crystal River                                                                                       0.0522
+Inverness                                                                                           0.0532
+
+PAGE TOTAL
+                                                                                                                                    DR-700016
+                                                Complete Columns B, C, and E for all jurisdictions in which you                  R. 02/27 01/26
+                                                provide or use communications services. Attach Schedule I and                     Page 5 of 17
+                                                all other supporting schedules to the tax return.
+
+                         Schedule I - State, Gross Receipts, and Local Taxes Due
+Business name                                                                                 Business partner number
+
+
+                                   B. Taxable sales subject      C. Taxable sales subject
+     A. Local jurisdiction            to 4.92% state tax and        to 2.37% gross receipts       D. Local tax rate     E. Local tax due
+                                      0.15% gross receipts tax      tax and local tax
+CLAY
+Unincorporated area                                                                                    0.0672
+Green Cove Springs                                                                                     0.0602
+Keystone Heights                                                                                       0.0602
+Orange Park                                                                                            0.0602
+Penney Farms                                                                                           0.0602
+COLLIER
+Unincorporated area                                                                                    0.0210
+Everglades City                                                                                        0.0390
+Marco Island                                                                                           0.0210
+Naples                                                                                                 0.0522
+COLUMBIA
+Unincorporated area                                                                                    0.0612
+Fort White                                                                                             0.0150
+Lake City                                                                                              0.0612
+DESOTO
+Unincorporated area                                                                                    0.0314
+Arcadia                                                                                                0.0602
+DIXIE
+Unincorporated area                                                                                    0.0234
+Cross City                                                                                             0.0300
+Horseshoe Beach                                                                                        0.0670
+DUVAL
+Atlantic Beach                                                                                         0.0602
+Baldwin                                                                                                0.0702
+Jacksonville Beach                                                                                     0.0602
+Jax Duval (City of Jacksonville)                                                                       0.0602
+Neptune Beach                                                                                          0.0602
+ESCAMBIA
+Unincorporated area                                                                                    0.0274
+Century                                                                                                0.0300
+Pensacola                                                                                              0.0612
+FLAGLER
+Unincorporated area                                                                                    0.0254
+Beverly Beach                                                                                          0.0580
+Bunnell                                                                                                0.0645
+Flagler Beach                                                                                          0.0580
+Marineland                                                                                             0.0110
+Palm Coast                                                                                             0.0592
+FRANKLIN
+Unincorporated area                                                                                    0.0180
+Apalachicola                                                                                           0.0450
+Carrabelle                                                                                             0.0672
+
+PAGE TOTAL
+                                                                                                                                  DR-700016
+                                            Complete Columns B, C, and E for all jurisdictions in which you                    R. 02/27 01/26
+                                            provide or use communications services. Attach Schedule I and                       Page 6 of 17
+                                            all other supporting schedules to the tax return.
+
+                          Schedule I - State, Gross Receipts, and Local Taxes Due
+Business name                                                                             Business partner number
+
+
+                               B. Taxable sales subject      C. Taxable sales subject
+       A. Local jurisdiction      to 4.92% state tax and        to 2.37% gross receipts       D. Local tax rate     E. Local tax due
+                                  0.15% gross receipts tax      tax and local tax
+GADSDEN
+Unincorporated area                                                                                0.0264
+Chattahoochee                                                                                      0.0602
+Greensboro                                                                                         0.0592
+Gretna                                                                                             0.0482
+Havana                                                                                             0.0602
+Midway                                                                                             0.0450
+Quincy                                                                                             0.0602
+GILCHRIST
+Unincorporated area                                                                                0.0234
+Bell                                                                                               0.0500
+Fanning Springs                                                                                    0.0612
+Trenton                                                                                            0.0572
+GLADES
+Unincorporated area                                                                                0.0244
+Moore Haven                                                                                        0.0180
+GULF
+Unincorporated area                                                                                0.0234
+Port St. Joe                                                                                       0.0572
+Wewahitchka                                                                                        0.0572
+HAMILTON
+Unincorporated area                                                                                0.0090
+Jasper                                                                                             0.0540
+Jennings                                                                                           0.0570
+White Springs                                                                                      0.0560
+HARDEE
+Unincorporated area                                                                                0.0184
+Bowling Green                                                                                      0.0560
+Wauchula                                                                                           0.0560
+Zolfo Springs                                                                                      0.0282
+HENDRY
+Unincorporated area                                                                                0.0274
+Clewiston                                                                                          0.0612
+La Belle                                                                                           0.0512
+HERNANDO
+Unincorporated area                                                                                0.0214
+Brooksville                                                                                        0.0552
+HIGHLANDS
+Unincorporated area                                                                                0.0274
+Avon Park                                                                                          0.0612
+Lake Placid                                                                                        0.0612
+Sebring                                                                                            0.0612
+
+PAGE TOTAL
+                                                                                                                               DR-700016
+                                            Complete Columns B, C, and E for all jurisdictions in which you                  R. 02/27 01/26
+                                            provide or use communications services. Attach Schedule I and                     Page 7 of 17
+                                            all other supporting schedules to the tax return.
+
+                          Schedule I - State, Gross Receipts, and Local Taxes Due
+Business name                                                                             Business partner number
+
+
+                               B. Taxable sales subject      C. Taxable sales subject
+       A. Local jurisdiction      to 4.92% state tax and        to 2.37% gross receipts       D. Local tax rate     E. Local tax due
+                                  0.15% gross receipts tax      tax and local tax
+HILLSBOROUGH
+Unincorporated area                                                                                0.0480
+Plant City                                                                                         0.0652
+Tampa                                                                                              0.0602
+Temple Terrace                                                                                     0.0620
+HOLMES
+Unincorporated area                                                                                0.0264
+Bonifay                                                                                            0.0662
+Esto                                                                                               0.0160
+Noma                                                                                               0.0090
+Ponce De Leon                                                                                      0.0350
+Westville                                                                                          0.0170
+INDIAN RIVER
+Unincorporated area                                                                                0.0244
+Fellsmere                                                                                          0.0582
+Indian River Shores                                                                                0.0582
+Orchid                                                                                             0.0270
+Sebastian                                                                                          0.0582
+Vero Beach                                                                                         0.0572
+JACKSON
+Unincorporated area                                                                                0.0254
+Alford                                                                                             0.0220
+Bascom                                                                                             0.0202
+Campbellton                                                                                        0.0592
+Cottondale                                                                                         0.0592
+Graceville                                                                                         0.0592
+Grand Ridge                                                                                        0.0592
+Greenwood                                                                                          0.0592
+Jacob City                                                                                         0.0592
+Malone                                                                                             0.0592
+Marianna                                                                                           0.0592
+Sneads                                                                                             0.0592
+JEFFERSON
+Unincorporated area                                                                                0.0164
+Monticello                                                                                         0.0500
+LAFAYETTE
+Unincorporated area                                                                                0.0234
+Mayo                                                                                               0.0250
+LAKE
+Unincorporated area                                                                                0.0254
+Astatula                                                                                           0.0582
+Clermont                                                                                           0.0582
+Eustis                                                                                             0.0582
+Fruitland Park                                                                                     0.0582
+Groveland                                                                                          0.0582
+Howey-in-the-Hills                                                                                 0.0582
+Lady Lake                                                                                          0.0582
+
+PAGE TOTAL
+                                                                                                                                  DR-700016
+                                              Complete Columns B, C, and E for all jurisdictions in which you                  R. 02/27 01/26
+                                              provide or use communications services. Attach Schedule I and                     Page 8 of 17
+                                              all other supporting schedules to the tax return.
+
+                            Schedule I - State, Gross Receipts, and Local Taxes Due
+Business name                                                                               Business partner number
+
+
+                                 B. Taxable sales subject      C. Taxable sales subject
+         A. Local jurisdiction      to 4.92% state tax and        to 2.37% gross receipts       D. Local tax rate     E. Local tax due
+                                    0.15% gross receipts tax      tax and local tax
+LAKE - continued
+Leesburg                                                                                             0.0582
+Mascotte                                                                                             0.0582
+Minneola                                                                                             0.0582
+Montverde                                                                                            0.0570
+Mount Dora                                                                                           0.0582
+Tavares                                                                                              0.0592
+Umatilla                                                                                             0.0582
+LEE
+Unincorporated area                                                                                  0.0391
+Bonita Springs                                                                                       0.0391
+Cape Coral                                                                                           0.0552
+Estero                                                                                               0.0391
+Fort Myers                                                                                           0.0552
+Fort Myers Beach                                                                                     0.0552
+Sanibel                                                                                              0.0552
+LEON
+Unincorporated area                                                                                  0.0602
+Tallahassee                                                                                          0.0690
+LEVY
+Unincorporated area                                                                                  0.0234
+Bronson                                                                                              0.0300
+Cedar Key                                                                                            0.0260
+Chiefland                                                                                            0.0572
+Fanning Springs                                                                                      0.0612
+Inglis                                                                                               0.0572
+Otter Creek                                                                                          0.0120
+Williston                                                                                            0.0572
+Yankeetown                                                                                           0.0622
+LIBERTY
+Unincorporated area                                                                                  0.0140
+Bristol                                                                                              0.0602
+MADISON
+Unincorporated area                                                                                  0.0264
+Greenville                                                                                           0.0542
+Lee                                                                                                  0.0602
+Madison                                                                                              0.0602
+MANATEE
+Unincorporated area                                                                                  0.0244
+Anna Maria                                                                                           0.0582
+Bradenton                                                                                            0.0632
+Bradenton Beach                                                                                      0.0632
+Holmes Beach                                                                                         0.0582
+Longboat Key                                                                                         0.0582
+Palmetto                                                                                             0.0602
+
+PAGE TOTAL
+                                                                                                                                 DR-700016
+                                             Complete Columns B, C, and E for all jurisdictions in which you
+                                                                                                                              R. 02/27 01/26
+                                             provide or use communications services. Attach Schedule I and                     Page 9 of 17
+                                             all other supporting schedules to the tax return.
+
+                           Schedule I - State, Gross Receipts, and Local Taxes Due
+Business name                                                                              Business partner number
+
+
+                                B. Taxable sales subject      C. Taxable sales subject
+        A. Local jurisdiction      to 4.92% state tax and        to 2.37% gross receipts       D. Local tax rate     E. Local tax due
+                                   0.15% gross receipts tax      tax and local tax
+MARION
+Unincorporated area                                                                                0.02235
+Belleview                                                                                           0.0562
+Dunnellon                                                                                           0.0572
+McIntosh                                                                                            0.0572
+Ocala                                                                                               0.0572
+Reddick                                                                                             0.0180
+MARTIN
+Unincorporated area                                                                                 0.0184
+Indiantown                                                                                          0.0522
+Jupiter Island                                                                                      0.0522
+Ocean Breeze                                                                                        0.0220
+Sewalls Point                                                                                       0.0312
+Stuart                                                                                              0.0522
+MIAMI-DADE
+Unincorporated area                                                                                 0.0572
+Aventura                                                                                            0.0570
+Bal Harbour Village                                                                                 0.0572
+Bay Harbor Islands                                                                                  0.0572
+Biscayne Park                                                                                       0.0572
+Coral Gables                                                                                        0.0572
+Cutler Bay                                                                                          0.0572
+Doral                                                                                               0.0572
+El Portal                                                                                           0.0610
+Florida City                                                                                        0.0592
+Golden Beach                                                                                        0.0262
+Hialeah                                                                                             0.0637
+Hialeah Gardens                                                                                     0.0572
+Homestead                                                                                           0.0592
+Indian Creek Village                                                                                0.0120
+Key Biscayne                                                                                        0.0572
+Medley                                                                                              0.0672
+Miami                                                                                               0.0572
+Miami Beach                                                                                         0.0572
+Miami Gardens                                                                                       0.0572
+Miami Lakes                                                                                         0.0572
+Miami Shores Village                                                                                0.0622
+Miami Springs                                                                                       0.0572
+North Bay Village                                                                                   0.0540
+North Miami                                                                                         0.0572
+North Miami Beach                                                                                   0.0572
+Opa-locka                                                                                           0.0572
+Palmetto Bay                                                                                        0.0572
+Pinecrest                                                                                           0.0602
+South Miami                                                                                         0.0572
+Sunny Isles Beach                                                                                   0.0572
+Surfside                                                                                            0.0572
+
+PAGE TOTAL
+                                                                                                                              DR-700016
+                                          Complete Columns B, C, and E for all jurisdictions in which you
+                                                                                                                           R. 02/27 01/26
+                                          provide or use communications services. Attach Schedule I and                    Page 10 of 17
+                                          all other supporting schedules to the tax return.
+
+                        Schedule I - State, Gross Receipts, and Local Taxes Due
+Business name                                                                           Business partner number
+
+
+                             B. Taxable sales subject      C. Taxable sales subject
+     A. Local jurisdiction      to 4.92% state tax and        to 2.37% gross receipts       D. Local tax rate     E. Local tax due
+                                0.15% gross receipts tax      tax and local tax
+MIAMI-DADE - continued
+Sweetwater                                                                                       0.0572
+Virginia Gardens                                                                                 0.0572
+West Miami                                                                                       0.0572
+MONROE
+Unincorporated area                                                                              0.0254
+Islamorada                                                                                       0.0612
+Key Colony Beach                                                                                 0.0600
+Key West                                                                                         0.0612
+Layton                                                                                           0.0090
+Marathon                                                                                         0.0612
+NASSAU
+Unincorporated area                                                                              0.0244
+Callahan                                                                                         0.0510
+Fernandina Beach                                                                                 0.0572
+Hilliard                                                                                         0.0582
+OKALOOSA
+Unincorporated area                                                                              0.0290
+Cinco Bayou                                                                                      0.0572
+Crestview                                                                                        0.0582
+Destin                                                                                           0.0582
+Fort Walton Beach                                                                                0.0622
+Laurel Hill                                                                                      0.0340
+Mary Esther                                                                                      0.0562
+Niceville                                                                                        0.0610
+Shalimar                                                                                         0.0560
+Valparaiso                                                                                       0.0582
+OKEECHOBEE
+Unincorporated area                                                                              0.0140
+Okeechobee                                                                                       0.0570
+ORANGE
+Unincorporated area                                                                              0.0528
+Apopka                                                                                           0.0642
+Bay Lake                                                                                         0.0030
+Belle Isle                                                                                       0.0552
+Eatonville                                                                                       0.0552
+Edgewood                                                                                         0.0552
+Lake Buena Vista                                                                                 0.0030
+Maitland                                                                                         0.0552
+Oakland                                                                                          0.0552
+Ocoee                                                                                            0.0552
+Orlando                                                                                          0.0552
+Windermere                                                                                       0.0552
+Winter Garden                                                                                    0.0552
+Winter Park                                                                                      0.0602
+OSCEOLA
+Unincorporated area                                                                              0.0602
+Kissimmee                                                                                        0.0602
+St. Cloud                                                                                        0.0590
+
+PAGE TOTAL
+                                                                                                                              DR-700016
+                                          Complete Columns B, C, and E for all jurisdictions in which you
+                                                                                                                           R. 02/27 01/26
+                                          provide or use communications services. Attach Schedule I and                    Page 11 of 17
+                                          all other supporting schedules to the tax return.
+
+                        Schedule I - State, Gross Receipts, and Local Taxes Due
+Business name                                                                           Business partner number
+
+
+                             B. Taxable sales subject      C. Taxable sales subject
+     A. Local jurisdiction      to 4.92% state tax and        to 2.37% gross receipts       D. Local tax rate     E. Local tax due
+                                0.15% gross receipts tax      tax and local tax
+PALM BEACH
+Unincorporated area                                                                              0.0572
+Atlantis                                                                                         0.0510
+Belle Glade                                                                                      0.0512
+Boca Raton                                                                                       0.0542
+Boynton Beach                                                                                    0.0522
+Briny Breezes                                                                                    0.0522
+Cloud Lake                                                                                       0.0232
+Delray Beach                                                                                     0.0522
+Glen Ridge                                                                                       0.0522
+Golf                                                                                             0.0522
+Greenacres                                                                                       0.0644
+Gulf Stream                                                                                      0.0522
+Haverhill                                                                                        0.0260
+Highland Beach                                                                                   0.0522
+Hypoluxo                                                                                         0.0592
+Juno Beach                                                                                       0.0522
+Jupiter                                                                                          0.0522
+Jupiter Inlet Colony                                                                             0.0522
+Lake Clarke Shores                                                                               0.0522
+Lake Park                                                                                        0.0532
+Lake Worth Beach                                                                                 0.0522
+Lantana                                                                                          0.0542
+Loxahatchee Groves                                                                               0.0522
+Manalapan                                                                                        0.0160
+Mangonia Park                                                                                    0.0562
+North Palm Beach                                                                                 0.0522
+Ocean Ridge                                                                                      0.0200
+Pahokee                                                                                          0.0522
+Palm Beach                                                                                       0.0522
+Palm Beach Gardens                                                                               0.0350
+Palm Beach Shores                                                                                0.0552
+Palm Springs                                                                                     0.0532
+Riviera Beach                                                                                    0.0522
+Royal Palm Beach                                                                                 0.0522
+South Bay                                                                                        0.0510
+South Palm Beach                                                                                 0.0560
+Tequesta                                                                                         0.0522
+Wellington                                                                                       0.0522
+Westlake                                                                                         0.0522
+West Palm Beach                                                                                  0.0542
+PASCO
+Unincorporated area                                                                              0.0244
+Dade CIty                                                                                        0.0582
+New Port Richey                                                                                  0.0622
+Port Richey                                                                                      0.0570
+San Antonio                                                                                      0.0140
+St. Leo                                                                                          0.0582
+Zephyrhills                                                                                      0.0612
+
+PAGE TOTAL
+                                                                                                                               DR-700016
+                                           Complete Columns B, C, and E for all jurisdictions in which you
+                                                                                                                            R. 02/27 01/26
+                                           provide or use communications services. Attach Schedule I and                    Page 12 of 17
+                                           all other supporting schedules to the tax return.
+
+                         Schedule I - State, Gross Receipts, and Local Taxes Due
+Business name                                                                            Business partner number
+
+
+                              B. Taxable sales subject      C. Taxable sales subject
+      A. Local jurisdiction      to 4.92% state tax and        to 2.37% gross receipts       D. Local tax rate     E. Local tax due
+                                 0.15% gross receipts tax      tax and local tax
+PINELLAS
+Unincorporated area                                                                               0.0582
+Belleair                                                                                          0.0582
+Belleair Beach                                                                                    0.0660
+Belleair Bluffs                                                                                   0.0582
+Belleair Shore                                                                                    0.0300
+Clearwater                                                                                        0.0572
+Dunedin                                                                                           0.0592
+Gulfport                                                                                          0.0672
+Indian Rocks Beach                                                                                0.0290
+Indian Shores                                                                                     0.0582
+Kenneth City                                                                                      0.0570
+Largo                                                                                             0.0622
+Madeira Beach                                                                                     0.0632
+North Redington Beach                                                                             0.0572
+Oldsmar                                                                                           0.0642
+Pinellas Park                                                                                     0.0600
+Redington Beach                                                                                   0.0600
+Redington Shores                                                                                  0.0582
+Safety Harbor                                                                                     0.0712
+Seminole                                                                                          0.0582
+South Pasadena                                                                                    0.0632
+St. Petersburg                                                                                    0.0622
+St. Pete Beach                                                                                    0.0630
+Tarpon Springs                                                                                    0.0632
+Treasure Island                                                                                   0.0582
+POLK
+Unincorporated area                                                                               0.0582
+Auburndale                                                                                        0.0582
+Bartow                                                                                            0.0672
+Davenport                                                                                         0.0412
+Dundee                                                                                            0.0632
+Eagle Lake                                                                                        0.0602
+Fort Meade                                                                                        0.0592
+Frostproof                                                                                        0.0592
+Haines City                                                                                       0.0582
+Highland Park                                                                                     0.0060
+Hillcrest Heights                                                                                 0.0170
+Lake Alfred                                                                                       0.0582
+Lake Hamilton                                                                                     0.0432
+Lake Wales                                                                                        0.0582
+Lakeland                                                                                          0.0703
+Mulberry                                                                                          0.0582
+Polk City                                                                                         0.0582
+Winter Haven                                                                                      0.0692
+
+PAGE TOTAL
+                                                                                                                               DR-700016
+                                           Complete Columns B, C, and E for all jurisdictions in which you
+                                                                                                                            R. 02/27 01/26
+                                           provide or use communications services. Attach Schedule I and                    Page 13 of 17
+                                           all other supporting schedules to the tax return.
+
+                         Schedule I - State, Gross Receipts, and Local Taxes Due
+Business name                                                                            Business partner number
+
+
+                              B. Taxable sales subject      C. Taxable sales subject
+      A. Local jurisdiction      to 4.92% state tax and        to 2.37% gross receipts       D. Local tax rate     E. Local tax due
+                                 0.15% gross receipts tax      tax and local tax
+PUTNAM
+Unincorporated area                                                                               0.0244
+Crescent City                                                                                     0.0570
+Interlachen                                                                                       0.0582
+Palatka                                                                                           0.0582
+Pomona Park                                                                                       0.0582
+Welaka                                                                                            0.0582
+ST. JOHNS
+Unincorporated area                                                                               0.0214
+Marineland                                                                                        0.0070
+St. Augustine                                                                                     0.0552
+St. Augustine Beach                                                                               0.0552
+ST. LUCIE
+Unincorporated area                                                                               0.0244
+Fort Pierce                                                                                       0.0582
+Port St. Lucie                                                                                    0.0582
+St. Lucie Village                                                                                 0.0220
+SANTA ROSA
+Unincorporated area                                                                               0.0218
+Gulf Breeze                                                                                       0.0582
+Jay                                                                                               0.0570
+Milton                                                                                            0.0642
+SARASOTA
+Unincorporated area                                                                               0.0542
+Longboat Key                                                                                      0.0582
+North Port                                                                                        0.0632
+Sarasota                                                                                          0.0592
+Venice                                                                                            0.0582
+SEMINOLE
+Unincorporated area                                                                               0.0572
+Altamonte Springs                                                                                 0.0654
+Casselberry                                                                                       0.0602
+Lake Mary                                                                                         0.0582
+Longwood                                                                                          0.0612
+Oviedo                                                                                            0.0616
+Sanford                                                                                           0.0760
+Winter Springs                                                                                    0.0652
+SUMTER
+Unincorporated area                                                                               0.0234
+Bushnell                                                                                          0.0562
+Center Hill                                                                                       0.0572
+Coleman                                                                                           0.0572
+Webster                                                                                           0.0572
+Wildwood                                                                                          0.0572
+
+PAGE TOTAL
+                                                                                                                                DR-700016
+                                            Complete Columns B, C, and E for all jurisdictions in which you
+                                                                                                                             R. 02/27 01/26
+                                            provide or use communications services. Attach Schedule I and                    Page 14 of 17
+                                            all other supporting schedules to the tax return.
+
+                          Schedule I - State, Gross Receipts, and Local Taxes Due
+Business name                                                                             Business partner number
+
+
+                               B. Taxable sales subject      C. Taxable sales subject
+      A. Local jurisdiction       to 4.92% state tax and        to 2.37% gross receipts       D. Local tax rate     E. Local tax due
+                                  0.15% gross receipts tax      tax and local tax
+SUWANNEE
+Unincorporated area                                                                                0.0244
+Branford                                                                                           0.0520
+Live Oak                                                                                           0.0620
+TAYLOR
+Unincorporated area                                                                                0.0244
+Perry                                                                                              0.0622
+UNION
+Unincorporated area                                                                                0.0234
+Lake Butler                                                                                        0.0560
+Raiford                                                                                            0.0572
+Worthington Springs                                                                                0.0550
+VOLUSIA
+Unincorporated area                                                                                0.0030
+Daytona Beach                                                                                      0.0552
+Daytona Beach Shores                                                                               0.0552
+DeBary                                                                                             0.0552
+DeLand                                                                                             0.0552
+Deltona                                                                                            0.0652
+Edgewater                                                                                          0.0552
+Flagler Beach                                                                                      0.0540
+Holly Hill                                                                                         0.0552
+Lake Helen                                                                                         0.0552
+New Smyrna Beach                                                                                   0.0552
+Oak Hill                                                                                           0.0552
+Orange City                                                                                        0.0552
+Ormond Beach                                                                                       0.0552
+Pierson                                                                                            0.0540
+Ponce Inlet                                                                                        0.0572
+Port Orange                                                                                        0.0552
+South Daytona                                                                                      0.0602
+WAKULLA
+Unincorporated area                                                                                0.0612
+Sopchoppy                                                                                          0.0210
+St. Marks                                                                                          0.0600
+WALTON
+Unincorporated area                                                                                0.0130
+DeFuniak Springs                                                                                   0.0542
+Freeport                                                                                           0.0190
+Paxton                                                                                             0.0320
+WASHINGTON
+Unincorporated area                                                                                0.0264
+Caryville                                                                                          0.0602
+Chipley                                                                                            0.0622
+Ebro                                                                                               0.0140
+Vernon                                                                                             0.0620
+Wausau                                                                                             0.0602
+PAGE TOTAL
+GRAND TOTAL
+(carry forward to next page)
+                                                                                                                                           DR-700016
+                                          If you complete Schedule I, then you must also complete
+                                                                                                                                        R. 02/27 01/26
+                                          Summary of Schedule I. Attach the schedule, summary, and                                      Page 15 of 17
+                                          all other supporting schedules to the tax return.
+
+
+             Summary of Schedule I - State, Gross Receipts, and Local Taxes Due
+Business name                                                                                      Business partner number
+
+
+
+                   F.
+                                                              G.                                                         H.
+           4.92% State Tax and
+                                                    2.37% Gross Receipts Tax                                          Local Tax
+        0.15% Gross Receipts Tax
+
+
+ 1.   Taxable sales                         4.   Taxable sales
+      (Col. B grand                              (Col. C grand
+      total)                                     total)
+
+
+ 2.   State tax rate
+      (0.0492) and                          5.   Gross receipts
+                                0.0507                                            0.0237
+      gross receipts                             tax rate (0.0237)
+      tax rate (0.0015)
+
+ 3.   State 4.92%
+                                                                                                   7. Local tax due
+      plus 0.15%                            6.   Gross receipts
+                                                                                                     (Column E grand
+      gross receipts                             tax due (Enter
+                                                                                                     total). (Enter
+      tax due (Enter                             this amount on
+                                                                                                     this amount on
+      this amount on                             Page 1, Line 2)
+                                                                                                     Page 1, Line 3)
+      Page 1, Line 1)
+
+
+
+Direct-to-home satellite service providers must complete Schedule II (and Schedule III, if needed) and attach to the tax
+return.
+
+
+                                Schedule II - Direct-to-Home Satellite Services
+ Business name                                                                                     Business partner number
+
+
+
+                                                                                                                  C. Net Tax Due
+                 A. Taxable Sales                          B. 11.44% Tax Rate
+                                                                                                       Enter this amount on Page 1, Line 4.
+
+
+                                                                    0.1144
+
+
+
+
+                      Schedule III - Direct-to-Home Satellite Services Adjustments
+ Business name                             Reporting period                                        Business partner number
+                                           (Use last day of reporting period in MM/DD/YY format)
+
+
+
+
+    A. Change in                                 C. Collection               D. Adjustment
+  Reported Taxable              B. Rate           Allowance                     Amount                  E. Penalty                F. Interest
+                                                                             (Report credits in
+        Sales                                    Adjustment                    parentheses)
+
+
+
+
+ G. TOTAL ADJUSTMENTS (Add Columns D, E, and F. Enter this amount on Page 1, Line 10)
+                                                                         Schedule IV - Adjustments
+Business name                                                      Reporting period                                                         Business partner number
+                                                                   (Use last day of reporting period in MM/DD/YY format)
+
+
+
+                                                 State Tax Calculation                                                     Local Tax Calculation                                 Penalty and Interest
+
+                             B. Change                                               E. Adjustment                                              H.           I. Adjustment
+                                                                   D. Collection                          F. Change
+                            in Reported                                                 Amount                                              Collection           Amount
+  A. Local Jurisdiction                        C. Rate     +/–      Allowance                            in Reported       G. Rate   +/–                                         J. Penalty        K. Interest
+                              Taxable                                                 (Report credits                                       Allowance       (Report credits
+                                                                   Adjustment        in parentheses)    Taxable Sales                                       in parentheses)
+                                Sales                                                                                                       Adjustment
+
+
+COUNTY:
+Unincorporated Area:
+CITY:
+CITY:
+CITY:
+COUNTY:
+Unincorporated Area:
+CITY:
+CITY:
+CITY:
+COUNTY:
+Unincorporated Area:
+CITY:
+CITY:
+                                                                                                                                                                                                                 If you complete Schedule IV, attach it to the tax return.
+
+CITY:
+COUNTY:
+Unincorporated Area:
+CITY:
+CITY:
+CITY:
+TOTAL:
+
+
+                            L. Change In                                             N. Collection                    O. Adjustment
+                              Reported                                                Allowance
+                                                                                                                                                                                                                      See Instructions for completing this Schedule.
+
+
+                                                         M. Rate    +/–                                                  Amount                          P. Penalty                       Q. Interest
+Gross Receipts             Taxable Sales                                             Adjustment                       (Report credits in
+  Calculation             (See Instructions)                                       (See Instructions)                   parentheses)
+
+
+
+
+                                                                                                                                                                               U. Total Adjustments
+                                     R. Net Tax Adjustments                +                  S. Penalty                   +               T. Interest                  (Add Cols. R, S, and T. Enter this
+  Penalty and Interest                    (Add Cols. E, I and O)                         (Add Cols. J and P)                           (Add Cols. K and Q)                amount on Page 1, Line 10.)                                          DR-700016
+                                                                                                                                                                              (Report credits in parentheses)
+     Calculation
+                                                                                                                                                                                                                                            R. 02/27 01/26
+
+                                                                                                                                                                                                                                            Page 16 of 17
+                                                                                                                                      DR-700016
+                                                                                                                                   R. 02/27 01/26
+                                                If you complete Schedule V, attach it to the tax return.                           Page 17 of 17
+                                                     See Instructions for completing this Schedule.
+
+
+
+                                             Schedule V - Multistate Credits
+Business name                                                                                            Business partner number
+
+
+
+                                                                      Local Tax           State Tax       Gross Receipts     Direct-to-Home
+                                     Applied Period
+                                                                       Credits             Credits           Credits             Satellite
+                            B. Beginning
+       A. Local                                C. Ending Date       D. Multistate        E. Multistate     F. Multistate       G. Multistate
+                                Date
+     Jurisdiction                               (MMDDYYYY)             Credits              Credits           Credits             Credits
+                            (MMDDYYYY)
+
+COUNTY:
+Unincorporated Area:
+CITY:
+CITY:
+CITY:
+COUNTY:
+Unincorporated Area:
+CITY:
+CITY:
+CITY:
+COUNTY:
+Unincorporated Area:
+CITY:
+CITY:
+CITY:
+COUNTY:
+Unincorporated Area:
+CITY:
+CITY:
+CITY:
+COUNTY:
+Unincorporated Area:
+CITY:
+CITY:
+CITY:
+COUNTY:
+Unincorporated Area:
+CITY:
+CITY:
+CITY:
+
+COLUMN TOTALS:
+
+H. TOTAL CREDITS: (Add totals of Columns D through G. Enter this amount on Page 1, Line 11.)
+
+
+
+
+                                                 Reference
+The following document was mentioned in this form and is incorporated by reference in the rule
+indicated below. Forms are available online at floridarevenue.com/forms.
+DR-700016N          Instructions for Completing the Florida Communications       Rule 12A-19.100, F.A.C.
+                    Services Tax Return (Form DR-700016)
+

@@ -1,0 +1,123 @@
+                                                                                                      GT-800041
+                                                                                                        R. 06/26
+                                   Sales Tax on Vending Machines                                       Page 1 of 3
+
+                                        Tax Rates and Divisors
+
+
+
+What is a Vending Machine and a Vending Machine Operator?
+A vending machine is a machine operated by coin, currency, credit card, slug, token, coupon, or similar device
+that dispenses food, beverages, or other items of tangible personal property.
+A vending machine operator is any person who possesses a vending machine to generate sales, maintains the
+inventory in the machine, and removes the total receipts.
+What is Taxable?
+  • Sales of food, beverages, and other items with a selling price of 10 cents or more from a vending
+       machine are taxable unless specifically exempt.
+  • Vending machines purchased, leased, or rented for use by an operator are taxable.
+  • Parts and repairs for vending machines are taxable.
+What is Exempt?
+  • Drinking Water – Drinking water sold through a vending machine in bottles, cans, or other containers
+       is exempt.
+  • Churches and Synagogues – Sales from vending machines owned and operated by churches and
+       synagogues are exempt.
+  • Charitable Organizations – Food and drinks sold for 25 cents or less through a vending machine
+       sponsored by a nonprofit or charitable organization qualified under sections 501(c)(3) or 501(c)(4) of
+       the Internal Revenue Code are exempt.
+  • Schools – Food and beverages sold through vending machines in student dining areas in schools
+       offering grades Kindergarten (K) through 12 are exempt. However, sales from machines located in
+       areas accessible to the public such as gymnasiums, shops, teacher lounges, or corridors, are taxable.
+Who Reports and Pays the Sales and Use Tax and Discretionary Sales Surtax?
+Vending machine operators are responsible for reporting and remitting sales tax and discretionary sales surtax
+on the gross (total) receipts removed from their vending machines.
+How is Tax Calculated and Reported on Vending Machine Receipts?
+Use the total receipts from the vending machines and the tax rate divisor for the county where the machine is
+located to compute gross sales, taxable amount, tax due, and discretionary sales surtax due.
+
+
+                                 Sales and        Food and           Other
+                               Discretionary      Beverage          Vended
+                               Sales Surtax        Divisor           Items
+                                   Rate                             Divisor
+                                    6%              1.0645          1.0659
+                                    6.5%            1.0686          1.0707
+                                     7%             1.0726          1.0749
+                                    7.5%            1.0767          1.0791
+                                     8%             1.0808          1.0833
+                                    8.5%            1.0849          1.0875
+                                                                                                     GT-800041
+                                                                                                       R. 06/26
+                                                                                                     Page 2 of 3
+
+
+
+To calculate the sales tax and surtax on sales from vending machines without exempt items:
+   1. Divide total receipts by the tax rate divisor for the county where the machines are located to determine
+      gross sales and taxable amount.
+   2. Subtract gross sales from total receipts to determine tax due (sales tax and surtax due).
+   3. Multiply taxable amount by the surtax rate to determine surtax due.
+
+
+                                      Example - Without Exempt Items
+                             Total receipts of $100 are received from a soft drink
+                           vending machine in a county with a combined sales tax
+                                 and discretionary sales surtax rate of 6.5%.
+
+                                The food and beverage rate divisor is 1.0686.
+
+                                   $100 ÷ 1.0686 ꞊ $93.58 (gross sales)
+                           $100 – $93.58 ꞊ $6.42 (tax due – sales tax and surtax)
+                                    $93.58 × 0.005 ꞊ $0.47 (surtax due)
+
+
+
+To calculate the sales tax and discretionary sales surtax on sales from vending machines with exempt items:
+   1. Subtract exempt sales from total receipts and divide by the tax rate divisor for the
+      county where the machines are located to determine taxable amount.
+   2. Subtract taxable amount from total receipts to determine tax due (sales tax and surtax due).
+   3. Add taxable amount and exempt sales to determine gross sales.
+   4. Multiply taxable amount by the surtax rate to determine surtax due.
+
+                                       Example - With Exempt Items
+                             Total receipts of $100 are received from a soft drink
+                            vending machine located in a county with a combined
+                            sales tax and discretionary sales surtax rate of 6.5%.
+                                    Exempt sales of bottled water total $5.
+
+                                  The food and beverage divisor is 1.0686.
+                          $100 – $5 (exempt sales) = $95 ÷ 1.0686 = $88.90 (taxable amount)
+                              $100 – $5 (exempt sales) = $95 – $88.90 = $6.10 (tax due)
+                          $88.90 (taxable amount) + $5 (exempt sales) = $93.90 (gross sales)
+                                          $88.90 × 0.005 = $0.44 (surtax due)
+                                                                                                  GT-800041
+                                                                                                    R. 06/26
+                                                                                                  Page 3 of 3
+
+
+
+
+        On Line A, report vending machine sales of items other than food and beverage.
+        On Line E, report the amount calculated as gross sales of food and beverage items
+        (Column 1), exempt sales (Column 2), taxable sales (Column 3), and tax due (Column 4).
+                              On Line 15(d), report the amount of surtax due.
+
+
+
+
+Other Helpful Publications and Resources
+The following publications and others are available at floridarevenue.com/forms:
+    •   Business Owner’s Guide (GT-300015)
+    •   Sales Tax on Alcoholic Beverages – Tax Rates and Divisors (GT-800046)
+    •   Sales Tax on Amusement Machines – Tax Rates and Divisors (GT-800020)
+    •   Sales Tax on Concession Sales – Tax Rates and Divisors (GT-800003)
+Tutorials are available at floridarevenue.com/taxes/education.
+Contact Us
+To speak with a Department of Revenue representative, call Taxpayer Services at 850-488-6800,
+Monday through Friday, excluding holidays.
+For a written reply to tax questions, email Taxpayer Services at
+fdortaxpayerservices@floridarevenue.com.
+Subscribe to Receive Updates by Email from the Department. Subscribe to receive an email for filing
+due date reminders, Tax Information Publications (TIPs), or proposed rules, including notices of rule
+development workshops and emergency rulemaking. Subscribe today at
+floridarevenue.com/dor/subscribe.
+

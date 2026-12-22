@@ -1,0 +1,1200 @@
+                                                                                                                                DR-908N
+                                Instructions for Preparing Form DR-908                                                           R. 01/26
+                          Florida Insurance Premium Taxes and Fees Return                                             Rule 12B-8.003, F.A.C.
+                                                                                                                             Effective 01/26
+                                                                                                                               Page 1 of 15
+                                    For Taxable Year Beginning on or After January 1, 2025
+
+
+                                                     General Instructions
+                                                                      Payment of Tax
+                             Part One                                 The balance of tax shown to be due on the return must be paid
+Taxpayers Required to File Form DR-908                                in full with the return. Failure to pay the tax on time will subject
+Under Chapter 624, Florida Statutes (F.S.), every authorized          the taxpayer to assessment of penalties and interest.
+domestic, foreign, and alien insurer engaged as indemnitor,           Electronic Filing
+surety, or contractor in the business of entering into contracts      You are able to file and pay insurance premium tax electronically
+of insurance or annuity in Florida shall annually remit a tax         using the Department’s secure website. Online electronic filing
+on insurance premiums, premiums for title insurance, or               offers the uploading of Schedule XII, Firefighters’ Pension Trust
+assessments, including membership fees and policy fees                Fund, and Schedule XIII, Municipal Police Officers’ Retirement
+and gross deposits received from subscribers to reciprocal            Trust Fund, automatic calculations, and automatic entry for data
+or interinsurance agreements, and on annuity premiums or              appearing in more than one schedule. If you paid $5,000 or
+considerations issued in the State of Florida. Additionally, every    more in tax during the State of Florida’s prior fiscal year
+authorized domestic, foreign, and alien insurer shall report          (July 1 – June 30), you are required to file and pay electronically.
+its gross underwriting profit on wet marine and transportation        Insurers are encouraged to file electronically and take advantage
+insurance, as defined in section (s.) 624.607(2), F.S., written       of the opportunity to save resources. Insurers may request a
+in the State of Florida during the preceding calendar year. In        waiver by calling 850-488-6800. Please visit the Department’s
+addition to the premium/underwriting profit taxes imposed under       website at floridarevenue.com/taxes/eservices for more
+Chapter 624, F.S., an excise tax is levied by each municipality       information.
+or special fire control district described and classified in ss.
+175.041 and 185.03, F.S., on every authorized insurer engaged         Important: Please verify that the Federal Employer
+in the business of property insurance and casualty insurance,         Identification Number (FEIN) is correct on your tax return and
+respectively, in the State of Florida. Every domestic, foreign,       that it exactly matches the FEIN under which your funds are
+and alien insurer authorized to engage in the business of fire        electronically transmitted. If you are transmitting funds for more
+insurance in the State of Florida shall be subject to a regulatory    than one account, ensure accurate credit by making separate
+assessment on policies of fire insurance issued and insuring          transmissions for each account.
+property in the State of Florida.
+                                                                      Attachments and Statements
+The premium/underwriting profit taxes, excise taxes, and              A copy of the Florida State Page from the Annual Statement
+regulatory assessment must be reported and filed on the               must be attached to Form DR-908 when it is filed. If you are
+Insurance Premium Taxes and Fees Return (Form DR-908).                claiming the salary tax credit, you must also submit copies of
+Form DR-908 should NOT be filed for each Florida location             the Department of Revenue Form RT-6 (Employer’s Quarterly
+of an insurer unless the location has its own Federal                 Report) for each quarter of credit claimed and a copy of
+Employer Identification Number (FEIN). If you need additional         Form RTS-71 (Quarterly Concurrent Employment Report), if
+assistance in completing Form DR-908, please call                     applicable. If you electronically file Forms RT-6 and RTS-71,
+850-488-6800.                                                         you may substitute printouts of your quarterly electronic filings
+                                                                      when those printouts include the company name, FEIN, and
+When and Where to File Form DR-908                                    reemployment tax number of the entity for which the electronic
+Form DR-908 is due on or before March 1 each year.                    filing was submitted; the name of each employee; and each
+Mail your completed Form DR-908 and payment to:                       employee’s gross wages, excess wages not subject to tax,
+  Florida Department of Revenue                                       and net taxable wages. If Form RTS-71 is electronically filed
+  5050 W Tennessee St                                                 for concurrent employees, a breakout by company should be
+  Tallahassee FL 32399-0150                                           included. Department of Financial Services’ Carrier and Self
+                                                                      Insurance Fund Quarterly Premium Reports must be attached if
+If there is an overpayment to be refunded (Line 17), mail your        you wrote workers’ compensation insurance.
+completed Form DR-908 to:
+    Florida Department of Revenue                                     Several credits, in addition to the salary tax credit and workers’
+    PO Box 6440                                                       compensation administrative assessment credit, require
+    Tallahassee FL 32314-6440                                         certifications and/or other documents to be attached to Form
+                                                                      DR-908 in order to claim that particular credit (see Part Two,
+A return will be considered timely filed if it is postmarked by the   “Specific Instructions”).
+U.S. Postal Service on or before the applicable due date. If the
+due date falls on a Saturday, Sunday, or state or federal holiday,    For any insurer required to compute retaliatory tax, a copy of
+the return will be considered timely filed if it is postmarked the    the state of incorporation’s Insurance Premium Tax Return,
+next business day.                                                    Corporate Income Tax Return, and any other applicable
+                                                                      returns or schedules calculated using Florida premium volume,
+Taxable Year                                                          personnel, and property should be attached.
+The taxable year for Form DR-908 is based on a calendar year
+ending December 31.
+                    Florida Department of Revenue Form DR-908 Instructions                                                     DR-908N
+                                                                                                                                R. 01/26
+                                                                                                                            Page 2 of 15
+
+
+Signature and Verification                                           installment amounts that must be paid to meet the prior year
+All returns must be signed.                                          exception are decreased by the amount of Strong Families
+                                                                     Tax Credits, Live Local Program Credits, Florida Tax Credit
+Any person, firm, or corporation who prepares a return for
+                                                                     Scholarship Program Credits, and New Worlds Reading
+compensation must also sign the return and provide:
+                                                                     Initiative Credits earned with contributions made for the current
+• Federal employer identification number (FEIN), if applicable,
+                                                                     year. The installment amounts that must be paid to meet the
+  and
+                                                                     prior year exception are also decreased by any Child Care Tax
+• Preparer tax identification number (PTIN).
+                                                                     Credits earned during the tax year.
+Account Changes
+                                                                     Where to Mail Your Form DR-907 and Payment:
+If you change your business name, location or mailing
+                                                                             Florida Department of Revenue
+address, or close or sell your business, immediately notify the
+                                                                             5050 W Tennessee Street
+Department. The quickest way to notify us is online. Go to
+                                                                             Tallahassee FL 32399-0150
+floridarevenue.com/taxes/updateaccount, then select the
+type of change(s) you are requesting.                                Penalty
+                                                                     Any taxpayer who fails to report and timely pay any installment
+To Amend a Return
+                                                                     of tax, who estimates any installment of tax to be less than 90%
+Amended returns must include all schedules and attachments,
+                                                                     (0.90) of the amount finally shown to be due in any quarter, and/or
+even those not affected by the amendment. Be sure to check
+                                                                     who fails to report and timely pay any tax due with the final return
+the “Amended Return” box on Form DR-908, list the reason(s)
+                                                                     is subject to a penalty of 10% (0.10) on any underpayment of
+for amending the return, and sign the return.
+                                                                     taxes or delinquent taxes due and payable for that quarter and/or
+Declaration of Estimated Tax                                         on any delinquent taxes due and payable with the final return.
+Taxpayers are required to make three installment payments            Interest
+(Form DR-907) based on prior year tax due or current taxes           Interest accrues when a taxpayer fails to pay any amount due
+due. You are able to file and pay insurance premium tax              or any portion thereof, on or before the due date. A floating rate
+installments electronically using the Department’s secure            of interest applies to underpayments and late payments of tax.
+website.                                                             The rate is updated January 1 and July 1 of each year by using
+When is the installment payment due and payable?                     the formula established in s. 213.235, F.S. For current and
+Installments of tax are due and payable on April 15, June 15,        prior year interest rates, visit
+and October 15 of each year. A final payment of tax due for          floridarevenue.com/taxes/rates.
+the year must be made at the time the taxpayer files the return
+(Form DR-908) for the year.                                          Contact Us:
+                                                                     Information and tutorials are available at
+An installment will be considered timely filed if it is postmarked   floridarevenue.com/taxes/education.
+by the U.S. Postal Service on or before the applicable due
+date. If the due date falls on a Saturday, Sunday, or state          Tax forms and publications are available at
+or federal holiday, the installment will be considered timely        floridarevenue.com/forms.
+filed if it is postmarked the next business day. When you            If you have any questions, contact Taxpayer Services at
+electronically pay, or electronically file and pay at the            850-488-6800, Monday through Friday, excluding holidays.
+same time, you must initiate your electronic payment and
+receive a confirmation number no later than 5 p.m. ET on             For a written reply to tax questions, enail Taxpayer Services at
+the business day prior to the due date to avoid penalty              fdortaxpayerservices@floridarevenue.com.
+and interest. Keep the confirmation number in your records.
+                                                                     Subscribe to Receive Email Alerts from the Department.
+See the Florida eServices Calendar of Electronic Payment
+                                                                     Subscribe to receive an email for due date reminders, Tax
+Deadlines (Form DR-659) at floridarevenue.com/forms in the
+                                                                     Information Publications (TIPs), or proposed rules. Subscribe
+eServices section for a list of deadlines.
+                                                                     today at floridarevenue.com/dor/subscribe.
+What are the installment payments based on?
+Installments are based on the estimated gross amount of                                         Part Two
+receipts of insurance premiums or assessments received                                     Specific Instructions
+during the immediately preceding calendar quarter. The
+                                                                     General Information Questions
+second quarter installment due June 15 (not July 15) requires
+                                                                     Your name, address, FEIN, and Florida code must be entered
+the estimate to be through June 30. All of the taxes reported
+                                                                     on the return and payment coupon. Check the appropriate
+on Form DR-908 are subject to installment payment
+                                                                     box: “Original,” “Amended,” or “Final.” List the reason(s) for
+requirements, not just the insurance premium tax reported
+                                                                     amending the return. If you check the “Final Return” box,
+on Schedule I of Form DR-908. Because of the complexities
+                                                                     include a reason and attach appropriate documentation.
+of computing the standard 90% (0.90) installment payment
+                                                                     Provide your state of domicile, the location of your corporate
+for all of the taxes reported on Form DR-908, most insurers
+                                                                     books, and the phone number, fax number, email address,
+use the safe harbor of paying 27% (0.27) of the tax due in
+                                                                     and name of the individual to be contacted if the Department
+the preceding year for each installment payment. If each
+                                                                     requires additional information.
+installment is 27% (0.27) of the amount of the annual tax
+reported on the preceding year’s Form DR-908 (Line 11 minus          Chapter 624, F.S., provides that a tax on insurance premiums,
+Line 9 and Line 10), there will be no installment penalty. The       premiums for title insurance, or assessments, including
+                                                                     membership fees, policy fees, and gross deposits received
+                     Florida Department of Revenue Form DR-908 Instructions                                                     DR-908N
+                                                                                                                                 R. 01/26
+                                                                                                                             Page 3 of 15
+
+from subscribers to reciprocal or interinsurance agreements,         4) total premium related to policies, contracts, or endorsements
+annuity premiums, or considerations, and the gross                      providing personal or commercial lines of coverage for
+underwriting profit on wet marine and transportation insurance         the peril of flood or excess coverage for the peril of flood on
+be paid to the Department of Revenue for the following:                any structure or the contents of personal property contained
+a) Life and health insurance policies covering persons resident        therein.
+   in the State of Florida and all other types of policies and       Attach a schedule and explanation if there are any differences
+   contracts (except annuity policies or contracts) covering         between the amount entered on this line and the amounts
+   property, subjects, or risks located, resident, or to be          reported in the Annual Statement to the Florida Office of
+   performed in the State of Florida, omitting premiums on           Insurance Regulation.
+   reinsurance assumed and deducting return premiums
+                                                                     Line 4. State Fire Marshal Regulatory Assessment and
+   or assessments. No deductions shall be allowed for
+                                                                     Surcharge on Commercial Properties
+   reinsurance ceded to other insurers, for monies paid upon
+                                                                     Compute your regulatory assessment under the provisions of
+   surrender of policies or certificates for cash surrender value,
+                                                                     s. 624.515, F.S., using Schedule X. Compute the amount due
+   for discounts or refunds for direct or prompt payment of
+                                                                     for the surcharge under the provisions of s. 624.515(2), F.S.,
+   premiums or assessments, for dividends of any nature or
+                                                                     using Schedule X. Enter the total from Schedule X.
+   amount paid and credited or allowed to holders of insurance
+   policies, certificates, or surety, indemnity, reciprocal, or      Line 5. Wet Marine and Transportation Tax
+   interinsurance contracts or agreements.                           Compute the tax imposed by s. 624.510(1), F.S., on wet
+                                                                     marine and transportation insurance using Schedule XI and
+b) Gross receipts on annuity policies or contracts paid by
+                                                                     enter the total.
+   holders in the State of Florida. The premium tax authorized
+   by s. 624.509(1)(b), F.S., shall not be imposed upon              Lines 6 and 7. Firefighters’ and Municipal Police Officers’
+   receipts of annuity premiums or considerations paid by            Retirement Trust Funds
+   holders in the State of Florida if the tax savings derived are    Compute the total excise tax due imposed under ss. 175.101
+   credited to annuity holders.                                      and 185.08, F.S., for the Firefighters’ Pension Trust Fund
+                                                                     and the Municipal Police Officers’ Retirement Trust Fund,
+c) Gross underwriting profit on wet marine and transportation
+                                                                     respectively, using Schedules XII and XIII and enter the totals
+   insurance written in the State of Florida. Such gross
+                                                                     on Lines 6 and 7, respectively.
+   underwriting profit shall be ascertained by deducting from
+   the net premiums (gross premiums less all return premiums         Line 8. Retaliatory Tax
+   and premiums for reinsurance) the net losses paid (gross          Compute any applicable retaliatory tax pursuant to s.
+   losses paid less salvage and recoveries on reinsurance            624.5091, F.S., using Schedule XIV, and enter the retaliatory
+   ceded) during such calendar year under such contracts.            tax due. A copy of the state of incorporation’s Insurance
+                                                                     Premium Tax Return, Corporate Income Tax Return and any
+    Computation of Insurance Premium Taxes and Fees                  other applicable returns or schedules calculated using Florida
+                Line-By-Line Instructions                            premium volume, personnel, and property should be attached
+                                                                     for any insurer required to compute retaliatory tax.
+Line 1. Total Premium Tax Due
+Compute your total premium tax due from Schedule I on the            Line 9. Filing Fees
+basis of the applicable tax rates imposed by or subject to           Per s. 624.501(4), F.S., a $250 quarterly/annual filing fee
+s. 624.509(1) and (2), F.S.                                          is imposed for those insurers required to file the annual
+This calculation does not include wet marine and                     statement. The 4th quarter annual statement filing fee is
+transportation tax. (See Line 5 and Schedule XI instructions.)       due with this return. Total all quarterly filing fees for the year
+Enter the total from Schedule I, Line 12.                            (should be $1,000) and enter this amount here, on Page 1,
+                                                                     Line 9, and on Schedule XIV, Line 9, in Column A.
+Line 2. Credits Against the Tax
+Enter the total credits against the tax from Line 15, Schedule       Note: Prepaid limited health service organizations,
+III. However, in no event shall the total credits against the tax    fraternal benefit societies, and legal expense insurance
+entered here exceed the total premium tax due.                       corporations must report and pay their quarterly/annual
+                                                                     statement filing fees to the Office of Insurance Regulation.
+Line 3. Net Premium Tax Due
+                                                                     Therefore, their filing fees are zero for the purposes of
+Subtract Line 2 from Line 1 to arrive at net premium tax due.
+                                                                     Page 1, Line 9, of this return.
+This line cannot be less than zero.
+                                                                     Line 10. Insurance Policy Surcharge and Payment Due
+Line 3.5 Property Insurance Discount to Policyholders
+                                                                     From FLAHIGA Refund
+Credit
+                                                                     Add the surcharge due from Schedule XVI and the payment
+Enter the net amount of deductions provided to policyholders
+                                                                     due from Schedule XVII and enter the result on Line 10.
+during the taxable year under s. 624.5108(8), F.S.
+Attach a copy of the Quarterly and Annual Statement                  Line 11. Total Tax Due
+information required by s. 624.5108(8), F.S., which includes:        Enter the total of Line 3 minus Line 3.5, plus the sum of Lines
+1) the number of policies that received a deduction during the       4 through 10 on Line 11 as total tax due.
+   period covered by the statement;
+                                                                     Line 12. Installment Payments
+2) the total amount of deductions provided by the insurer
+                                                                     Include on Line 12 all amounts paid on Line 6 of Form DR-907
+   during the period covered by the statement;
+                                                                     for the taxable year, including penalty and interest.
+3) total premium related to insurance policies providing
+   residential coverage on a dwelling; and
+                    Florida Department of Revenue Form DR-908 Instructions                                                 DR-908N
+                                                                                                                            R. 01/26
+                                                                                                                        Page 4 of 15
+
+
+If filing an amended return, be sure to add (on the line               s. 400.352 of Chapter IV of Title 7 of the Code of Federal
+provided) the amount paid or deduct the amount refunded                Regulations; free premiums (uncollected premiums from
+when you filed your original return.                                   policies where insurance coverage was provided without
+                                                                       being paid by policyholder - net of subsequent collected
+Line 13. Net Tax Due or Overpayment
+                                                                       amounts); federally preempted federal employee health
+Subtract the amount on Line 12 from Line 11 and enter the
+                                                                       benefit plan premiums; and federally preempted Medicare
+difference of tax due or overpayment.
+                                                                       part D and Medicare Choice Plus premiums.
+Lines 14 and 15. Penalty and Interest                               c) Total Taxable Premiums - Enter the total taxable premiums,
+If payment with this return includes interest which has accrued        after adding Line (a) additional taxable premiums and
+or penalty which has been incurred, the respective amounts             subtracting Line (b) excluded premiums, for property/
+should be entered on these lines. If a taxpayer has underpaid          casualty and miscellaneous policies issued to holders in the
+installment payments, penalty and interest should be computed          State of Florida. Multiply the total taxable premiums by the
+and included on these lines.                                           tax rate of 1.75% (0.0175). Enter this figure in the
+A penalty of 10% (0.10) is imposed on any underpayment of              “Tax Due” column.
+taxes or delinquent taxes. A floating rate of interest applies to   * Be sure to include a copy of the Florida State Page from the
+underpayments and late payments of tax. The rate is updated         Florida Annual Statement (Exhibit of Premiums and Losses)
+January 1 and July 1 of each year by using the formula              and a reconciliation of Florida premiums on the Annual
+established in s. 213.235, F.S. For current and prior period        Statement to total taxable premiums.
+interest rates, visit floridarevenue.com/taxes/rates or contact
+Taxpayer Services (see “Contact Us” on Page 2).                     Line 2. Life
+                                                                    Enter the Florida direct premiums written (gross premiums
+Line 16. Amount Due With This Return                                minus reinsurance assumed and returned premiums), which
+Add the total of Lines 13 through 15 to reflect the amount due      are reported on the Florida State Page from the Florida Annual
+with the return. Enter the amount here and on the payment           Statement.
+coupon.                                                             a) Additional Taxable Premiums - Enter additional taxable
+                                                                       premiums. Some examples of additional taxable premiums
+Line 17. Amount of Overpayment to be Refunded
+                                                                       are: finance and service charges, and managing general
+Enter the amount of overpayment to be refunded. Enter the
+                                                                       agent fees.
+amount here and on the payment coupon.
+                                                                    b) Excluded Premiums - Enter excluded premiums which were
+The Department will pay interest on requested refunds not
+                                                                       included in direct written premiums.
+refunded by the later of:
+• The July 31st immediately following the March 1st due date        c) Total Taxable Premiums - Enter the total taxable premiums,
+   of the insurance premium tax return (Form DR-908); or               after adding Line (a) additional taxable premiums and
+• 90 days from receipt of a complete return.                           subtracting Line (b) excluded premiums, for life policies
+                                                                       issued to holders in the State of Florida. Multiply the total
+A complete return (Form DR-908) should contain all necessary
+                                                                       taxable premiums by the tax rate of 1.75% (0.0175). Enter
+documentation establishing the overpayment. Interest paid
+                                                                       this figure in the “Tax Due” column.
+by the Department will be based upon a statutory floating rate
+that may not exceed 11% (0.11). For current and prior year          * Be sure to include a copy of the Florida State Page from the
+interest rates, visit floridarevenue.com/taxes/rates or contact     Florida Annual Statement (Direct Business in this State) and a
+Taxpayer Services (see “Contact Us” on Page 2).                     reconciliation of Florida premiums on the Annual Statement to
+                                                                    total taxable premiums.
+                       Schedule I
+                                                                    Line 3. Accident and Health
+          Computation of Insurance Premium Tax
+                                                                    Enter the Florida direct premiums written (gross premiums
+Line 1. Property/Casualty/Miscellaneous                             minus reinsurance assumed and returned premiums), which
+Enter the Florida direct premiums written (gross premiums           are reported on the Florida State Page from the Florida Annual
+minus reinsurance assumed and returned premiums), which             Statement.
+are reported on the Florida State Page from the Florida Annual      a) Additional Taxable Premiums – Enter additional taxable
+Statement.                                                             premiums. Some examples of additional taxable premiums
+a) Additional Taxable Premiums - Enter additional taxable              are: finance and service charges, and managing general
+   premiums. Some examples of additional taxable premiums              agent fees.
+   are: finance and service charges, and managing general           b) Excluded Premiums - Enter excluded premiums which
+   agent fees.                                                         were included in direct written premiums. This includes any
+b) Excluded Premiums - Enter excluded premiums which                   premium that is federally preempted from state taxation
+   were included in direct written premiums. This includes any         and any shared savings incentive amounts under sections
+   premium that is federally preempted from state taxation.            627.6387 and 627.6648, F.S., returned to policy holders
+   Some examples of excluded premiums that are included                as a return of premium or a reduction of premium that is
+   in direct written premiums are: Motor Vehicle Service               a direct written premium. Some examples of excluded
+   Agreement premiums and Service Warranty Association                 premiums that are included in direct premiums written are:
+   premiums under Chapter 634, F.S., that are subject to               federally preempted federal employee health benefit plan
+   sales tax; Federal Crop Insurance Corporation premiums              premiums; federally preempted Medicare part D premiums;
+   and premiums reinsured by the Federal Crop Insurance                and federally preempted Medicare Choice Plus premiums.
+   Corporation that are preempted from state taxation under
+                    Florida Department of Revenue Form DR-908 Instructions                                                  DR-908N
+                                                                                                                             R. 01/26
+                                                                                                                         Page 5 of 15
+
+
+c) Total Taxable Premiums - Enter the total taxable premiums,      Line 11. Annuity Premiums
+   after adding Line (a) additional taxable premiums and           Enter the total from Schedule II, Line 3 in the “Tax Due” column
+   subtracting Line (b) excluded premiums, for accident and        on Line 11.
+   health policies issued to holders in the State of Florida.      Line 12. Total Premium Tax Due
+   Multiply the total taxable premiums by the tax rate of 1.75%    Add Lines 1c, 2c, 3c, and 4 through 11 and enter the total
+   (0.0175). Enter this figure in the “Tax Due” column.            premium tax due on Line 12. The total premium tax due is then
+* Be sure to include a copy of the Florida State Page from the     entered on Page 1, Line 1 of the return. If zero or less, enter -0-.
+Florida Annual Statement (Direct Business in this State) and a
+reconciliation of Florida premiums on the Annual Statement to                               Schedule II
+total taxable premiums.                                                           Annuity Consideration Premiums
+Line 4. Prepaid Limited Health Service Organizations               Line 1. Total Annuity Premiums
+Premiums, contributions, and assessments received by               Enter the amount of gross receipts on annuity policies or
+prepaid limited health service organizations under Chapter         contracts paid by holders in the State of Florida. Multiply the
+636, F.S., are taxable at a rate of 1.75% (0.0175). Enter the      total premiums by the rate of 1% (0.01), and enter the tax due in
+taxable premiums, contributions, and assessments and then          the corresponding column.
+multiply this amount by the tax rate of 1.75% (0.0175). Enter      This tax must be assessed when the annuity premium is
+the result in the “Tax Due” column.                                received, not when the annuity matures or is otherwise
+Line 5. Commercial Self-Insurance Funds                            terminated.
+Premiums, contributions, and assessments received by               Line 2. Tax Savings Credited to Annuity Holders
+commercial self-insurers under s. 624.475, F.S., are taxable       Per s. 624.509(8), F.S., the premium tax shall not be imposed
+at a rate of 1.6% (0.016). Enter the taxable premiums,             upon receipts of annuity premiums or considerations paid by
+contributions, and assessments and then multiply this amount       holders in the State of Florida if the tax savings derived are
+by the tax rate of 1.6% (0.016). Enter the result in the           credited to the annuity holders. Upon request by the Department
+“Tax Due” column.                                                  of Revenue, any insurer availing itself of this provision shall
+                                                                   submit to the Department evidence which establishes that the
+Line 6. Group Self-Insurance Funds
+                                                                   tax savings derived have been credited to annuity holders. The
+Premiums, contributions, and assessments received by group
+                                                                   term “holders” includes employers contributing to an employee’s
+self-insurers under s. 624.4621, F.S., are taxable at a rate of
+                                                                   pension, annuity, or profit-sharing plan.
+1.6% (0.016). Enter the taxable premiums, contributions, and
+assessments and then multiply this amount by the tax rate of       Enter the amount of the tax savings, if any, in the appropriate
+1.6% (0.016). Enter the result in the “Tax Due” column.            column.
+Line 7. Medical Malpractice Self-Insurance                         Line 3. Total Annuity Premiums Due
+Premiums, contributions, and assessments received by a             Subtract Line 2 from Line 1; enter the difference on Line 3, and
+medical malpractice self-insurance fund under s. 627.357,          on Schedule I, Line 11. If zero or less, enter -0-.
+F.S., are taxable at a rate of 1.6% (0.016). Enter the taxable
+premiums, contributions, and assessments and then multiply                                 Schedule III
+this amount by the tax rate of 1.6% (0.016). Enter the result in                 Credits Against The Premium Tax
+the “Tax Due” column.
+                                                                   Line 1. Workers’ Compensation Administrative Assessment
+Line 8. Assessable Mutual Insurers                                 Credit
+Premiums, contributions, and assessments received by               Enter the amount from Schedule VI, Line 4.
+an assessable mutual insurer under s. 628.6015, F.S., are
+                                                                   Line 2. Firefighters’ Pension Trust Fund Credit
+taxable at a rate of 1.6% (0.016). Enter the taxable premiums,
+                                                                   Enter the amount from Schedule XII - B, Line 3 minus any
+contributions, and assessments and then multiply this amount
+                                                                   Firefighters’ Pension Trust Fund credit used on Schedule XI,
+by the tax rate of 1.6% (0.016). Enter the result in the
+                                                                   Line 6.
+“Tax Due” column.
+                                                                   Line 3. Municipal Police Officers’ Retirement Trust Fund
+Line 9. Corporation Not-for-Profit Self-Insurance Funds
+                                                                   Credit
+Premiums, contributions, and assessments received by a
+                                                                   Enter the amount from Schedule XIII - B, Line 3 minus any
+corporation not for profit self-insurance fund under
+                                                                   Municipal Police Officers’ Retirement Trust Fund credit used on
+s. 624.4625, F.S., are taxable at a rate of 1.6% (0.016). Enter
+                                                                   Schedule XI, Line 7.
+the taxable premiums, contributions, and assessments and
+then multiply this amount by the tax rate of 1.6% (0.016). Enter   Line 4. Eligible Corporate Income Tax Credit
+the result in the “Tax Due” column.                                Enter the amount from Schedule V, Line 11.
+Line 10. Public Housing Authorities Self-Insurance Funds           Line 5. Salary Tax Credit
+Premiums, contributions, and assessments received by public        Enter the amount from Schedule V, Line 12.
+housing authorities self-insurance funds under s. 624.46226,
+                                                                   Line 6. Strong Families Tax Credit (credit for contributions
+F.S., are taxable at a rate of 1.6% (0.016) under s. 624.46226,
+                                                                   to eligible charitable organizations)
+624.4621, or 624.475, F.S. Enter the taxable premium,
+                                                                   Enter the amount from Schedule V, Line 13.
+contributions, and assessments and then multiply this amount
+by the tax rate of 1.6% (0.016). Enter the result in the           Line 7. Live Local Program Credit
+“Tax Due” column.                                                  Enter the amount from Schedule V, Line 14.
+                     Florida Department of Revenue Form DR-908 Instructions                                                   DR-908N
+                                                                                                                               R. 01/26
+                                                                                                                           Page 6 of 15
+
+
+Line 8. Child Care Tax Credits                                                              Schedule IV
+Enter the amount from Schedule V, Line 15.                                           Computation of Salary Credit
+Line 9. Rural Community Investment Program Credit Enter              In addition to completing Schedule IV, you must answer
+20% (0.20) of the Rural Community Investment Program Credit          Question A on Form DR-908, Page 2.
+approved under s. 288.062, F.S., in each of the tax years
+containing the first through fifth credit certification dates. A     Under s. 624.509(5), F.S., a credit is allowed against the net
+copy of the final order issued by the Florida Department of          tax imposed under s. 624.509, F.S., equal to 15% (0.15) of
+Commerce must be attached to the Form DR-908 on which                the amount paid by an insurer in salaries to employees within
+any credit is claimed. Unused credit may be carried forward          the State of Florida, and who are covered by the provisions of
+for use in subsequent tax years until the tax year containing        Chapter 443, F.S., by the insurer filing this return.
+the 11th credit certification date.                                  The term “salaries” does not include amounts paid as
+                                                                     commissions. The term “employees” does not include
+Line 10 . Florida Life and Health Insurance Guaranty                 independent contractors or any person whose duties require
+Association Credit                                                   that the person hold a valid license under the Florida Insurance
+Enter the amount from Schedule VII, Line 1.                          Code, except “adjusters,” “managing general agents,” and
+Line 11. Community Contribution Credit                               “service representatives,” as defined in s. 626.015, F.S.
+Enter the amount of Community Contribution Credit approved           When claiming a salary tax credit, there are certain
+for the tax year under s. 624.5105, F.S., less any Community         requirements the insurer must meet to qualify for the credit.
+Contribution Credit taken against the Wet Marine and                 These requirements are:
+Transportation Tax from Schedule XI, Line 8.                         • The employees claimed are not excluded under
+A copy of the approval letter must be attached to the Form              s. 624.509(5), F.S.
+DR-908 on which the credit is claimed. Any Community                 • The wages used in the credit calculation must be wages paid
+Contribution Credit not used in any single year may be                  to the insurer’s employees by the insurer claiming the credit.
+carried forward for a period not to exceed five (5) years. If        • Those employees must be located or based in Florida.
+credit carryovers are used, attach a schedule reconciling all        • The insurer claiming the credit is the employer, and
+carryovers.                                                             the employees are covered by the unemployment
+                                                                        compensation provisions contained in Chapter 443, F.S.
+Line 12. Capital Investment Tax Credit
+Enter the amount of the Capital Investment Tax Credit                An affiliated group of corporations that created a service
+approved for the tax year.                                           company within its affiliated group on July 30, 2002, may
+Per s. 220.191(2), F.S., an annual investment tax credit is          allocate the salary of the service company employees under
+available to a qualifying business that establishes a qualifying     certain circumstances. See s. 624.509(5)(b)4., F.S.
+project, as defined in s. 220.191(1)(g)1. and 2., F.S. Attach        Net tax is defined as the tax imposed after deductions from the
+a copy of the certification indicating that the insurer              total premium tax due for the Firefighters’ Pension Trust Fund
+has been approved to receive this credit. A pro forma                Credit, the Municipal Police Officers’ Retirement Trust Fund
+insurance premium tax return indicating the qualifying               Credit, and the total corporate tax paid.
+project’s Florida premium tax liability for the year must
+                                                                     An insurer that made an irrevocable election on or before
+also be attached to be able to claim this credit. This credit
+                                                                     August 1, 2005, for the alternative salary credit calculation
+is granted against only the portion of the Florida insurance
+                                                                     under s. 624.509(5)(a)2., F.S., may allocate the eligible
+premium tax liability generated by or arising out of a qualifying
+                                                                     salaries of the affiliated group to the members of the affiliated
+project. Insurers may apply for this credit with the Department
+                                                                     group that are covered by the election. The amount of salary
+of Commerce.
+                                                                     credit allowed under this exception is limited to the combined
+The Capital Investment Tax Credit for qualifying projects            Florida salary tax credits allowed for all insurance companies
+defined in s. 220.191(1)(g)3., F.S., may not be claimed against      that were members of the affiliated group of corporations
+the insurance premium tax.                                           for the tax year ending December 31, 2002, divided by the
+                                                                     combined Florida taxable premiums written by all insurance
+Line 13. Florida Tax Credit Scholarship Program Credit
+                                                                     companies that were members of the affiliated group of
+Enter the amount from Schedule V, Line 16.
+                                                                     corporations for the tax year ending December 31, 2002,
+Line 14. New Markets Tax Credit                                      multiplied by the combined Florida taxable premiums of the
+Per s. 288.9916, F.S., a credit is available for a qualified         affiliated group of corporations for the current year. Insurers
+investment under the Florida New Markets Development                 who are covered by an election under s. 624.509(5)(a)2.,
+Program administered by the Florida Department of                    F.S., must include a calculation of the current year Salary
+Commerce. Attach a copy of the credit certification.                 Credit Cap for the Affiliated Group (Total Florida Taxable
+You may carry forward any unused credit for a period not to          Premiums for the Tax Year times Affiliated Group 2002
+exceed five (5) years.                                               Factor), an allocation of the affiliated group’s eligible
+                                                                     salaries to the individual entities in the affiliated group,
+Line 15. New Worlds Reading Initiative Credit                        and the amount of salary credit that is being claimed by
+Enter the amount from Schedule V, Line 17.                           each individual entity covered under the election. The
+Line 16. Total Credits                                               sum of the salary credits taken by all members of the affiliated
+Enter the total of Lines 1 through 15. The total from this line is   group must not exceed the yearly salary credit cap. A reduction
+then entered on Page 1, Line 2 of the return.                        in salary credit for one or more of the entities in the affiliated
+                    Florida Department of Revenue Form DR-908 Instructions                                                    DR-908N
+                                                                                                                               R. 01/26
+                                                                                                                           Page 7 of 15
+
+
+group may be required should the total salary credits claimed        ($50,000 loss after Florida additions and subtractions and
+by all members exceed the allowed cap. The reduced credit            before apportionment) filed a Florida consolidated corporate
+amount should be placed on Line 12 of Schedule V.                    income tax return and paid $5,000 in tax. Company C is not
+The exception to the standard salary tax credit requirements         allocated any of the consolidated corporate income tax paid
+for mutual insurance holding companies that were in existence        because it did not have any positive income. Company A is
+on or before January 1, 2000, in s. 624.509(5)(b)5., F.S.,           allocated $2,500 ($100,000/ $200,000 X $5,000). Company B
+is NOT VALID because the associated funding provision in             is allocated $2,500 ($100,000/ $200,000 X $5,000).
+s. 28 of House Bill 1813 was vetoed by Governor Bush on              Line 5. Total (Net Tax)
+June 20, 2005. (See ss. 26 and 28 of Chapter 2005-280, Laws          Subtract Lines 2 through 4 from Line 1 and enter the
+of Florida [L.O.F.] and Governor Bush’s veto letter of               difference. This is the net tax figure to be used for comparison
+SB 1813, s. 28 dated June 20, 2005.) No other funding has            purposes. If zero or less, enter -0-.
+been provided at this time.
+                                                                     Line 6. Eligible Florida Salaries
+Insurers claiming this credit must attach a copy of their            Enter the total eligible Florida salaries. The insurer claiming
+quarterly Form RT-6 to their annual insurance premium tax            the credit must be the employer of the claimed employees and
+return, Form DR-908. Form RTS-71 must also be attached               must have satisfied the filing requirements of Chapter 73B-10,
+with the corresponding RT-6 forms, when a portion of                 F.A.C.
+concurrent employees’ wages are claimed as eligible
+salaries. If you electronically file Forms RT-6 and RTS-71,          If the taxpayer is covered by an election for the alternative
+you may substitute printouts of your quarterly electronic            salary credit calculation under s. 624.509(5)(a)2., F.S., enter
+filings when those printouts include the company name,               the allocated amount of the affiliated group’s eligible salaries to
+FEIN, and reemployment tax number of the entity for                  the individual entity on Line 6.
+which the electronic filing was submitted; the name                  Line 7. Computation of Credit
+of each employee; and each employee’s gross wages,                   Multiply the total eligible Florida salaries from Line 6 by 15%
+excess wages not subject to tax, and net taxable wages.              (0.15). Enter the result.
+If Form RTS-71 is electronically filed for concurrent
+employees, a breakout by company should be included. If              Line 8. Salary Credit (Available)
+an insurer is claiming a salary tax credit, Form DR-908 is           Enter the lesser of Line 5 or Line 7 here and on Schedule V,
+considered incomplete without this documentation.                    Line 4, as the total available salary credit cannot exceed the
+                                                                     net tax as computed on Line 5. If zero or less, enter -0-.
+Line 1. Total Premium Tax Due
+Enter the total from Schedule I, Line 12.                                                   Schedule V
+Lines 2 and 3. Firefighters’ and Municipal Police Officers’                Corporate Income, Salary and Credit Limitations
+Retirement Fund Credits                                              Under s. 624.509(4) and (5), F.S., the corporate income tax
+Enter the total taxes computed from Schedules XII - B and            paid by an insurer shall be credited against, and to the extent
+XIII - B, respectively, onto Lines 2 and 3 respectively.             thereof shall discharge, the liability for the insurance premium
+Line 4. Corporate Income Tax Paid                                    tax, and a credit of 15% (0.15) of the amount paid by an insurer
+Enter the total amount paid from Florida Form F-1120,                in salaries to employees located or based within the State of
+Line 13 for corporate income tax reported on the return due          Florida and who are covered by the provisions of Chapter 443,
+during calendar year 2025. The credit granted for corporate          F.S., by the insurer filing this return, shall be allowed against
+income tax is available for the annual period in which such tax      the net tax imposed by s. 624.509, F.S.
+payments are made. Payments of estimated income tax under
+Chapter 220, F.S., shall be deemed paid either at the time the       The total of the credit granted for the corporate income tax paid
+insurer actually files its annual returns under Chapter 220, F.S.,   by an insurer and the salary tax credit granted shall not exceed
+or at the time such returns are required to be filed, whichever      65% (0.65) of the premium tax due after deductions taken for
+occurs first.                                                        the excise taxes paid to fund the Firefighters’ and Municipal
+                                                                     Police Officers’ Retirement Trust Funds, and for the Workers’
+If a consolidated corporate income tax return is filed, enter
+                                                                     Compensation Assessment.
+the insurance company’s pro rata share of the consolidated
+income tax paid. Each company in the affiliated group with           Line 1. Total Corporate Income Tax Paid
+positive income is allocated a share of the income tax paid.         Enter the total corporate income tax paid from Florida Form
+An insurance company with positive income is allocated part          F-1120, Line 13. For corporations filing on a consolidated
+of the consolidated income tax paid based on its positive            basis, each individual corporation’s share of the consolidated
+Florida income after additions and subtractions (before              income tax paid must be computed. A schedule of how
+apportionment) over the total income of all companies within         the consolidated income tax paid is allocated among
+the affiliated group with positive Florida income after additions    the consolidated filers should be attached to the return.
+and subtractions (before apportionment). This ratio is used          The individual credits claimed cannot exceed the total
+to allocate the consolidated income tax paid by the affiliated       corporate income tax paid on a consolidated basis. For more
+group to the members of the group with positive income.              information, see the instructions for Schedule IV, Line 4.
+For example, Company A ($100,000 positive income after               Line 2. Corporate Income Tax Credit Taken Against Wet
+Florida additions and subtractions and before apportionment),        Marine and Transportation Insurance Tax
+Company B ($100,000 positive income after Florida additions          Enter the credit taken on Schedule XI, Line 5, for corporate
+and subtractions and before apportionment), and Company C            income tax.
+                     Florida Department of Revenue Form DR-908 Instructions                                                 DR-908N
+                                                                                                                             R. 01/26
+                                                                                                                         Page 8 of 15
+
+
+Line 3. Eligible Net Corporate Income Tax                            Attach a copy of the certificate of contribution from each
+Subtract Line 2 from Line 1 in order to determine the eligible       eligible charitable organization to your Insurance Premium
+net corporate income tax.                                            Taxes and Fees Return (Form DR-908).
+Line 4. Salary Credit                                                Line 14. Live Local Program Credit
+Enter the salary credit computed on Schedule IV, Line 8.             A credit is available against the insurance premium tax for
+Line 5. Total Premium Tax Due                                        contributions to the Florida Housing Finance Corporation under
+Enter the total premium tax due from Schedule I, Line 12.            the Live Local Program. Section 624.51058, F.S., governs the
+                                                                     credit against the insurance premium tax and provides for a
+Line 6. Workers’ Compensation Administrative                         credit of 100% of an eligible contribution made to the Florida
+Assessment Credit                                                    Housing Finance Corporation as provided in
+Enter the credit computed on Schedule VI, Line 4.                    s. 420.50872, F.S.
+Lines 7 and 8. Firefighters’ and Municipal Police Officers’          However, the credit may not exceed the tax due under
+Retirement Trust Fund Credit                                         s. 624.509(1), F.S., after deducting from such tax:
+Enter the total excise taxes from Schedules XII - B and XIII - B     1. deductions for assessments made pursuant to s. 440.51,
+onto Lines 7 and 8, respectively.                                       F.S. (workers’ compensation administrative assessments);
+Line 9. Premium Tax Due After Deductions                             2. credits for taxes paid under ss.175.101 and 185.08, F.S.
+Subtract the amounts on Lines 6, 7, and 8 from the Total                (firefighters’ and police officers’ pension trust funds);
+Premium Tax Due on Line 5.                                           3. credits for income tax paid under Chapter 220, F.S., and
+                                                                        the salary credit allowed under s. 624.509(5), F.S., as such
+Line 10. Limitation of 65 Percent                                       credit is limited by s. 624.509(6), F.S.; and
+Multiply Line 9 by 65% (0.65) and enter the result.                  4. credits for the Strong Families Tax Credit Program.
+Line 11. Eligible Corporate Income Tax
+                                                                     To learn more about this credit, or to submit your application
+Enter the lesser of Line 3 or the limitation computed on
+                                                                     (Form DR-446000) for an allocation of credit, go to the
+Schedule V, Line 10. If zero or less, enter -0-.
+                                                                     Department’s website. The Department of Revenue must
+Line 12. Salary Tax Credit                                           approve an allocation of this credit before it can be taken. If
+Enter the lesser of Line 4 or the difference between Lines 10        the credit granted is not fully used in any one year, the unused
+and 11. Lines 11 and 12 are to be entered on Schedule III,           credit can be carried forward no more than ten (10) years.
+Lines 4 and 5 respectively. If zero or less, enter -0-. If the
+                                                                     Enter the lesser of your eligible contributions to the Florida
+taxpayer is covered by an election for the alternative salary
+                                                                     Housing Finance Corporation plus carry forwards under
+credit calculation under s. 624.509(5)(a)2., F.S., and a
+                                                                     ss. 624.51058 and 420.50872, F.S., during the 2025 calendar
+reduction to the amount of salary tax credit is required, enter
+                                                                     year, or the result of Schedule V, Line 9 less Schedule V, Lines
+the reduced salary credit amount here.
+                                                                     11, 12, and 13.
+Line 13. Strong Families Tax Credit (credit for
+                                                                     Attach a copy of the certificate of contribution from the
+contributions to eligible charitable organizations)
+                                                                     Florida Housing Finance Corporation to your Insurance
+A credit is available against the insurance premium tax
+                                                                     Premium Taxes and Fees Return (Form DR-908).
+for contributions to eligible charitable organizations under
+the Florida Strong Families Tax Credit Program. Section              LIne 15. Child Care Tax Credits
+624.51057, F.S., governs the credit against the insurance            A credit is available against the insurance premium tax for
+premium tax and provides for a credit of 100% of an eligible         insurers that:
+contribution made to an eligible charitable organization as          1) establish an eligible child care facility for employees;
+provided in s. 402.62, F.S.                                          2) operate a child care facility for employees; or
+                                                                     3) pay an eligible child care facility in the name and for the
+However, the credit may not exceed the tax due under
+                                                                        benefit of an employee. Section 624.5107, F.S., governs the
+s. 624.509(1), F.S., after deducting from such tax:
+                                                                        credit against the insurance premium tax.
+1. deductions for assessments made pursuant to s. 440.51,
+    F.S. (workers’ compensation administrative assessments);         However, the credit may not exceed the tax due under
+2. credits for taxes paid under ss. 175.101 and 185.08, F.S.         s. 624.509(1), F.S., after deducting from such tax:
+    (firefighters’ and police officers’ pension trust funds); and,   1. deductions for assessments made pursuant to s. 440.51,
+3. credits for income tax paid under Chapter 220, F.S., and             F.S. (workers’ compensation administrative assessments);
+    the salary credit allowed under s. 624.509(5), F.S., as such     2. credits for taxes paid under ss. 175.101 and 185.08, F.S.
+    credit is limited by s. 624.509(6), F.S.                            (firefighters’ and police officers’ pension trust funds);
+                                                                     3. credits for income tax paid under Chapter 220, F.S., and the
+To learn more about this credit, or to submit your application
+                                                                        salary credit allowed under s. 624.509(5), F.S., as such
+(Form DR-226000) for an allocation of credit, go to the
+                                                                        credit is limited by s. 624.509(6), F.S.;
+Department’s website. The Department of Revenue must
+                                                                     4. credits for the Strong Families Tax Credit Program; and
+approve an allocation of this credit before it can be taken. If
+                                                                     5. credits for the Live Local Program.
+the credit granted is not fully used in any one year, the unused
+credit can be carried forward no more than ten (10) years.           To learn more about this credit, or to submit your application
+                                                                     (Form DR-556000) for the credit, go to the Department’s
+Enter the lesser of your eligible contributions to an eligible
+                                                                     website. The Department of Revenue must approve this credit
+charitable organization plus carry forwards under ss. 624.51057
+                                                                     before it can be taken. If the credit granted is not fully used
+and 402.62, F.S., during the 2025 calendar year, or the result of
+                                                                     in any one year, the unused credit can be carried forward no
+Schedule V, Line 9 less Schedule V, Lines 11 and 12.
+                                                                     more than five (5) years.
+                    Florida Department of Revenue Form DR-908 Instructions                                                 DR-908N
+                                                                                                                            R. 01/26
+                                                                                                                        Page 9 of 15
+
+
+Enter the lesser of the amount of Child Care Tax Credits plus      6. the amount of any Child Care Tax Credits;
+carry forwards under ss. 624.5107 and 402.261, F.S. approved       7. credits for the Rural Community Investment Program; and
+for this taxable year by the Department of Revenue or the          8. credits for the Florida Tax Credit Scholarship Program.
+result of Schedule V, Line 9 less Schedule V, Lines 11, 12, 13,
+                                                                   To learn more about this credit, or to submit your application
+and 14.
+                                                                   (Form DR-336000) for an allocation of credit, go to the
+Attach a copy of the approval letter to your Insurance
+                                                                   Department’s website. The Department of Revenue must
+Premium Taxes and Fees Return (Form DR-908).
+                                                                   approve an allocation of this credit before it can be taken. If
+Line 16. Florida Tax Credit Scholarship Program Credit             the credit granted is not fully used in any one year, the unused
+A credit is available against the insurance premium tax for        credit can be carried forward no more than ten (10) years.
+contributions to nonprofit scholarship funding organizations
+                                                                   Enter the lesser of your eligible contributions to the
+(SFO) under the Florida Tax Credit Scholarship Program.
+                                                                   administrator plus carry forwards under ss. 624.51056 and
+Section 624.51055, F.S., governs the credit against the
+                                                                   1003.485, F.S., during the 2025 calendar year, or the result of
+insurance premium tax and provides for a credit of 100% of
+                                                                   Schedule V, Line 9 less Schedule V, Lines 11, 12, 13, 14, 15,
+an eligible contribution made to an eligible SFO as provided in
+                                                                   and 16.
+s. 1002.395, F.S., against any net tax due for a taxable year
+under s. 624.509(1), F.S.                                          Attach a copy of the certificate of contribution from the
+                                                                   administrator to your Insurance Premium Taxes and Fees
+However, the credit may not exceed the tax due under
+                                                                   Return (Form DR-908).
+s. 624.509(1), F.S., after deducting from such tax:
+1. deductions for assessments made pursuant to s. 440.51,
+   F.S. (workers compensation administrative assessments);                             Schedule VI
+2. credits for taxes paid under ss. 175.101 and 185.08, F.S.          Workers’ Compensation Administrative Assessment
+   (firefighters’ and police officers’ pension trust funds);                         Credit Limitation
+3. credits for income tax paid under Chapter 220, F.S., and        Line 1. Premiums Written
+   the salary credit allowed under s. 624.509(5), F.S., as such    Enter the total workers’ compensation premiums written from
+   credit is limited by s. 624.509(6), F.S.;                       the Florida State Page from the Florida Annual Statement filed
+4. credits for the Strong Families Tax Credit Program;             with the State of Florida. If zero or less, enter -0-.
+5. credits for the Live Local Program;
+6. the amount of any Child Care Tax Credits, and                   Line 2. Tax Rate of 1.75 Percent
+7. Credits for the Rural Community Investment Program.             Multiply the total workers’ compensation premiums written by
+                                                                   the tax rate of 1.75% (0.0175), or 1.6% (0.016) for self-insurers.
+To learn more about this credit or to submit your application
+(Form DR-116000) for an allocation of credit, go to the            Line 3. Administrative Assessments Paid to Workers’
+Department’s website. The Department of Revenue must               Compensation Trust Fund
+approve an allocation of this credit before it can be taken. If    The credits for the administrative assessments paid to the
+the credit granted is not fully used in any one year, the unused   Workers’ Compensation Trust Fund should relate to the four
+credit can be carried forward no more than ten (10) years.         quarterly writings for which the assessments are levied. Only
+                                                                   four assessments may be claimed for each tax year. The fourth
+Enter the lesser of your eligible contributions to a nonprofit     quarter assessment must be paid by March 1 of the next year
+scholarship funding organization plus carry forwards under         in order to receive credit.
+ss. 624.51055 and 1002.395, F.S., during the 2025 calendar         3a - d. Enter the amount of the administrative assessment paid
+year, or the result of Schedule V, Line 9 less Schedule V, Lines   to the Workers’ Compensation Trust Fund for each calendar
+11, 12, 13, 14, and 15.                                            quarter.
+Attach a copy of the certificate of contribution from              Enter the total amount of the administrative assessments
+each nonprofit scholarship funding organization to your            paid to the Workers’ Compensation Trust Fund pursuant to
+Insurance Premium Taxes and Fees Return (Form DR-908).             s. 440.51, F.S. Copies of Department of Financial Services’
+Line 17. New Worlds Reading Initiative Credit                      Carrier and Self Insurance Fund Quarterly Premium
+A credit is available against the insurance premium tax for        Reports must be attached. If total assessments paid are zero
+contributions to the administrator under the New Worlds            or less, enter -0-.
+Reading Initiative. Section 624.51056, F.S., governs the credit    Line 4. Workers’ Compensation Administrative
+against the insurance premium tax and provides for a credit of     Assessment Credit
+100% of an eligible contribution made to the administrator as      Enter the lesser of Line 2 or 3 here and on Schedule III, Line 1.
+provided in s. 1003.485, F.S.
+However, the credit may not exceed the tax due under                                       Schedule VII
+s. 624.509(1), F.S., after deducting from such tax:                        Florida Life and Health Insurance Guaranty
+1. deductions for assessments made pursuant to s. 440.51,                         Association (FLAHIGA) Credit
+    F.S. (workers’ compensation administrative assessments);       Under s. 631.72, F.S., for each year following the year in which
+2. credits for taxes paid under ss. 175.101 and 185.08, F.S.       the assessment was paid, a member insurer of FLAHIGA may
+    (firefighters’ and police officers’ pension trust funds);      take a credit against its insurance premium tax or corporate
+3. credits for income tax paid under Chapter 220, F.S., and        income tax liabilities. However, if a member insurer should
+    credit allowed under s. 624.509(5), F.S., as such credit is    cease doing business, all uncredited assessments may be
+    limited by s. 624.509(6), F.S.;                                credited against its insurance premium tax or corporate income
+4. credits for the Strong Families Tax Credit Program;             tax liability for the year it ceases doing business. Uncredited
+5. credits for the Live Local Program;
+                    Florida Department of Revenue Form DR-908 Instructions                                                       DR-908N
+                                                                                                                                  R. 01/26
+                                                                                                                             Page 10 of 15
+
+
+assessments cannot be transferred to another entity. Attach a        Lines 1 through 13.
+copy of the Assessment Levy and a copy of the certificate            Enter the amounts of premiums written for the types of policies
+of contribution for each assessment claimed as a credit.             listed. Multiply the total premiums by the percentage applicable
+Enter the amounts of Class B and C assessments paid and the          to the peril of fire (Fire Percentage). Please see Lines 3 and 4
+refunds received for each year and then total. Multiply the total    for commercial multiple peril policies to facilitate proper reporting
+assessments paid by the applicable rate for each year.               using the correct fire percentage on commercial multiple peril
+                                                                     policy premiums for rental condo units. For Crop on Line 6,
+Line 1. Total FLAHIGA Credit
+                                                                     combine the premiums for multiple peril crop and private crop.
+Enter the total credit amount here and on Schedule III, Line 9.
+If zero or less, enter -0-.                                          For Inland Marine on Line 11, include only the inland marine
+                                                                     premiums shown on Line 9.1 of the Florida State Page.
+                     Schedules VIII and IX
+                                                                     Note: When the books, records, and percentage assessment
+Not Used                                                             methodology used by an insurer clearly demonstrate, without
+                                                                     exception, a lesser fire percentage than those listed, the
+                        Schedule X                                   insurer may apply the lesser fire percentages. The Department
+         State Fire Marshal Regulatory Assessment                    will audit the insurer’s return when a fire percentage used is
+                       Tax/Surcharge                                 less than the percentage listed.
+
+A regulatory assessment of 1% (0.01) is imposed on every             Line 14. Total Taxable Premiums
+domestic, foreign, and alien insurer issuing policies of fire        Add the taxable premiums on Lines 1 through 13 and enter the
+insurance in Florida. In addition, each insurer authorized to        total. If zero or less, enter -0-.
+transact insurance business in Florida must remit a 0.1%             Line 15. State Fire Marshal Tax Due
+(0.001) surcharge on all gross direct fire, allied lines, and        Multiply the total on Line 14 by the rate of 1% (0.01) and enter
+multiple peril insurance premiums written on commercial              the result.
+property located within Florida. (See s. 624.515, F.S.)
+                                                                     Line 16. Additional Premiums Subject to Surcharge
+Total Premiums                                                       Enter any additional premiums not included in the amounts on
+The amount of premiums to be entered in Schedule X in the            the lines marked with an asterisk (*) (Lines 2, 3, 4, 5, 6, and 8)
+column titled “Total Premiums” is:                                   above that are subject to the surcharge. Attach a schedule with
+1. The Florida direct premiums written (gross premiums minus         an explanation to your Form DR-908.
+   reinsurance assumed and returned premiums) which are              Line 17. Total Premiums Subject to Surcharge
+   reported on the Florida State Page of the                         Enter the total premiums from the lines marked with an asterisk
+   Florida Annual Statement;                                         (*) (Lines 2, 3, 4, 5, 6, 8, and 16) indicating commercial fire,
+2. Plus additional taxable premiums (some examples of                commercial multiple peril, farmowners multiple peril, crop, and
+   additional taxable premiums are finance and service               commercial allied lines, plus the premiums from any other policy
+   charges, and managing agent fees);                                of fire, allied lines, or multiperil insurance that insures commercial
+3. Less excluded premiums (some examples of excludable               property located in this state. If zero or less, enter -0-.
+   premiums are any premiums that are federally preempted            Line 18. Surcharge Due
+   from state taxation and free premiums [uncollected                Multiply the total on Line 17 by the rate of 0.1% (0.001) and
+   premiums from policies where insurance coverage was               enter the result.
+   provided without being paid by a policyholder – net of
+   subsequent collected amounts]).                                   Line 19. Total State Fire Marshal Tax Due Plus Total
+                                                                     Surcharge Due
+Be sure to include a reconciliation of Florida premiums on           Enter the sum of the State Fire Marshal Tax and the Surcharge
+the Annual Statement to the amount in the “Total Premiums”           here and on Page 1, Line 4 of the return.
+column.
+Attach a copy of the Florida State Page from the Annual                                       Schedule XI
+Statement filed with Florida to Form DR-908.                                       Wet Marine and Transportation Tax
+Types of Fire Premiums                                               Under s. 624.510, F.S., an insurer writing policies of wet marine
+“Fire insurance” means the insurance of structures or other          and transportation insurance as defined in s. 624.607(2), F.S.,
+property, including real and tangible property, at fixed locations   shall pay a tax of 0.75% (0.0075) of the gross underwriting
+against loss or damage to such structures or other described         profit.
+properties from the risks of fire and lightning.                     Wet marine and transportation insurers are entitled to a credit
+“Allied lines” means the insurance of structures or other            for corporate income tax imposed under Chapter 220, F.S., for
+property against loss or damage to such structures or other          the year paid, the community contribution credit and the excise
+properties from the risks of tornado, windstorm, hail, sprinkler     taxes levied under ss. 175.101 and 185.08, F.S. If the credits
+or water damage, explosion, riot or civil commotion, flood, rain,    available exceed the tax, only include the amount of credits
+and damage from aircraft or vehicle.                                 necessary to eliminate the tax. Total excise tax credits
+                                                                     available for the insurance premium tax levied under s.
+                                                                     624.509, F.S., must be reduced by credits that are applied
+                                                                     against the wet marine and transportation tax.
+                     Florida Department of Revenue Form DR-908 Instructions                                                        DR-908N
+                                                                                                                                    R. 01/26
+                                                                                                                               Page 11 of 15
+
+
+Line 1. Net Premiums                                                    In addition to completing Schedules XII and XIII, you must
+Enter the net premiums (gross premiums less return premiums             answer Question B on Form DR-908, Page 2.
+and reinsurance) for wet marine and transportation policies
+written in the State of Florida during the calendar year.               Sections 175.101 and 185.08, F.S., provide for each
+                                                                        municipality and/or fire district having a lawfully established
+Line 2. Net Losses Paid
+                                                                        firefighters’ pension trust fund and/or a lawfully established
+Enter the net losses paid (gross losses paid less salvage and
+                                                                        municipal police officers’ retirement trust fund, respectively, to
+recoveries on reinsurance ceded) during the calendar year for
+                                                                        assess against an insurer engaged in the business of property
+any such contracts.
+                                                                        insurance and/or casualty insurance, respectively, an excise tax
+Line 3. Gross Underwriting Profit                                       on all premiums collected on property within the corporate limits
+Subtract Line 2 from Line 1, and enter the difference. Note: If         of any such municipality or within the boundaries of any special
+zero or less, enter -0- on this line and on Lines 4 through 8,          fire control district.
+and go to Line 9.
+                                                                        Regarding the Firefighters’ Pension Trust Fund, premiums are
+Line 4. Wet Marine and Transportation Tax                               to be reported on the gross amount of receipts of premiums
+Multiply the total on Line 3 times the rate of 0.75% (0.0075)           from policy holders on all premiums collected on property
+and enter the tax.                                                      insurance as defined in s. 624.604, F.S., and includes the
+                                                                        following lines: fire, allied lines, flood, earthquake, aircraft, and
+Line 5. Corporate Income Tax Credit
+                                                                        aggregate write-ins for other lines of business meeting the
+Enter the corporate income tax paid from Florida Form F-1120
+                                                                        definition of property insurance.
+(Line 13) or a lesser amount necessary to eliminate the tax due
+on Line 4.                                                              Regarding the Municipal Police Officers’ Retirement Trust Fund,
+                                                                        premiums are to be reported on the gross amount of receipts
+If Line 4 minus Line 5 totals zero, enter zero on Lines 6 through
+                                                                        of premiums from policy holders on all premiums collected on
+8, and go to Line 9.
+                                                                        casualty insurance as defined in s. 185.02(2), F.S., and
+Line 6. Firefighters’ Pension Trust Fund Credit                         includes the following lines: private passenger auto no-fault
+Enter the amount computed on Schedule Xll - B, Line 3 or a              (personal injury protection), other private passenger auto
+lesser amount necessary to eliminate the remaining tax due              liability, commercial auto no-fault (personal injury protection),
+from Line 4 after subtracting the amount on Line 5.                     other commercial auto liability, private passenger auto physical
+                                                                        damage, commercial auto physical damage, fidelity, burglary
+If Line 4 minus Line 5 and Line 6 totals zero, enter zero on            and theft.
+Lines 7 and 8, and go to Line 9.
+                                                                        Additionally, in the case of multiple peril policies which include
+Line 7. Municipal Police Officers’ Retirement Trust Fund                both property and casualty coverage for a single premium,
+Credit                                                                  70% (0.70) of such premium shall be used as the basis for
+Enter the amount computed on Schedule Xlll - B, Line 3 or a             the Firefighters’ Pension Trust Fund assessment reported on
+lesser amount necessary to eliminate the remaining tax due              Schedule XII and 30% (0.30) of such premium shall be used as
+from Line 4 after subtracting the amounts on Lines 5 and 6.             the basis for the Municipal Police Officers’ Retirement Trust Fund
+If Line 4 minus Line 5, Line 6, and Line 7 totals zero, enter zero      reported on Schedule XIII. Such multi-peril insurance includes the
+on Line 8 and go to Line 9.                                             following lines: farm owners’ multiple peril, homeowners’ multiple
+                                                                        peril, and commercial multiple peril.
+Line 8. Community Contribution Credit
+Enter the total credits approved under s. 624.5105, F.S., for           For Schedules XII and XIII, report all premiums received under
+the tax year or a lesser amount necessary to eliminate the              property insurance policies and/or casualty insurance policies,
+remaining tax due from Line 4 after subtracting the amounts on          respectively, covering or insuring property located within the
+Lines 5, 6, and 7.                                                      corporate limits of the municipalities and/or fire control districts
+                                                                        listed for the calendar year ended December 31, 2024. This
+Line 9. Net Tax Due                                                     must include any business being written in a pool or association
+Subtract Lines 5 through 8 from Line 4. Enter the result here           arrangement. Multiply the total premiums by the applicable rate
+and on Page 1, Line 5 of the return.                                    of 1.85% (0.0185) for property policies reported on Schedule
+Note: This amount cannot be less than zero.                             XII - B, and by 0.85% (0.0085) for casualty policies reported on
+                                                                        Schedule XIII - B. Enter the total tax for each excise tax on
+                                                                        Line 3 of Schedules XII - B and XIII - B, respectively, and on
+                   Schedules XII and XIII                               Page 1, Lines 6 and 7, respectively.
+  Firefighters’ and Municipal Police Officers’ Retirement
+                       Trust Funds                                      If a significant variance exists between the figures reported on
+                                                                        your prior year return and your current year return, a written
+Use the physical location of the property when allocating               explanation will be required. A significant variance is considered
+premiums to the appropriate fire control district or                    an increase or decrease of greater than 10% (0.10) for any
+municipality. Do not use ZIP codes as a means of identifying            municipality or fire control district. Please review the figures on
+the location of the risk, as they do not provide a sufficient level     Schedules XII and XIII of your 2025 return and the information
+of detail to identify the appropriate city or district and may result   you reported last year. If a significant variance exists, you
+in an inaccurate allocation of premiums.                                must attach a detailed explanation clarifying the variance
+                                                                        between your 2024 and 2025 returns.
+                    Florida Department of Revenue Form DR-908 Instructions                                                  DR-908N
+                                                                                                                             R. 01/26
+                                                                                                                        Page 12 of 15
+
+
+The Department of Revenue created a database that insurers           such laws of such other state or country continue in force or
+may use in assigning their premiums and policies to the              are so applied, the same taxes, licenses, and other fees, in the
+various participating local taxing jurisdictions. This database is   aggregate, or fines, penalties, deposit requirements, or other
+available for free at floridarevenue.com/taxes/pointmatch.           material obligations, prohibitions, or restrictions of whatever
+This database was created pursuant to ss. 175.1015 and               kind shall be imposed by the Department of Revenue upon
+185.085, F.S. These statutes provide that insurers who               the insurers, or upon the agents or representatives of such
+exercise due diligence in using the Department’s database            insurers, of such other state or country doing business or
+to assign their premiums to the participating local taxing           seeking to do business in this state.
+jurisdictions shall be held harmless from any liability, including
+                                                                     For any insurer required to compute retaliatory tax, a copy
+but not limited to, liability for taxes, interest, or penalties
+                                                                     of the state of incorporation’s Insurance Premium Tax
+that would otherwise be due as a result of an assignment of
+                                                                     Return, Corporate Income Tax Return, and any other
+premiums to an incorrect local taxing jurisdiction. Insurance
+                                                                     applicable returns or schedules calculated using Florida
+companies that do not use the electronic database provided
+                                                                     premium volume, personnel, and property should be
+by the Department of Revenue and do not exercise due
+                                                                     attached.
+diligence in applying the electronic database, are subject to
+a 0.5% (0.005) penalty on the total premium per policy that is       The calculations should be based on the state of
+improperly assigned.                                                 incorporation’s tax laws, licenses, and fees using the level
+                                                                     of premiums written in Florida by the alien or foreign insurer
+The Department of Revenue; the Department of Financial
+                                                                     and their Florida personnel and property. Subsection
+Services, Office of Insurance Regulation; and the Department
+                                                                     624.5091(3), F.S., provides that the retaliatory provisions
+of Management Services, Division of Retirement, Municipal
+                                                                     do not apply as to personal income taxes, nor as to sales or
+Police Officers’ and Firefighters’ Retirement Trust Funds Office,
+                                                                     use taxes, nor as to reimbursement premiums paid to the
+administer the Chapter 175 and 185, F.S., taxes.
+                                                                     Florida Hurricane Catastrophe Fund, nor as to emergency
+* The Department of Financial Services, Office of Insurance
+                                                                     assessments paid to the Florida Hurricane Catastrophe Fund,
+   Regulation has authority to impose the 0.5% (0.005) penalty
+                                                                     nor as to ad valorem taxes on real or personal property, nor
+   relating to the address database and insured risks not
+                                                                     as to special purpose obligations or assessments imposed
+   properly assigned to participating local taxing jurisdictions.
+                                                                     in connection with particular kinds of insurance other than
+* The Department of Management Services, Division of                 property insurance. Therefore, no calculations should be
+  Retirement, Municipal Police Officers’ and Firefighters’           included for Workers’ Compensation Assessments, the Florida
+  Retirement Trust Funds Office administers the retirement           Comprehensive Health Association Assessment, or any other
+  trust funds, distributes monies to the local taxing                special purpose obligations or assessments in connection with
+  jurisdictions, and notifies the Office of Insurance Regulation     particular kinds of insurance other than property insurance. If
+  when insurers fail to comply.                                      the state of incorporation allows, for example, a credit or tax
+* The Department of Revenue creates and maintains the                rate reduction or abatement based on personnel or property,
+  database and collects the Chapter 175 and 185, F.S., taxes         the foreign or alien insurer’s Florida personnel or property must
+  on its forms. When processing the Insurance Premium                be used to calculate the credit or rate reduction or abatement.
+  Tax returns, the Department of Revenue often contacts              Note: New York insurers must amend Form DR-908 if the
+  insurers about variances between the current year and              computation of the CT33/CT33M changes from the amount
+  prior year amount of premium reported for the various local        estimated when the original Form DR-908 was filed.
+  taxing jurisdictions, to help ensure that the proper amounts
+  are reported by the insurer to the proper local taxing             Line 1. Net Premium Tax Due
+  jurisdictions.                                                     The net premium tax due is used as a starting point for
+                                                                     retaliatory calculations (gross premium tax due less credits).
+Sections 175.151 and 185.13, F.S., provide that an insurer’s
+                                                                     Add the net premium tax due from Page 1, Line 3 to the
+certificate of authority may be canceled or revoked if an
+                                                                     wet marine and transportation tax from Page 1, Line 5.
+insurer fails to comply with the provisions of Chapters 175 and
+                                                                     Enter the result in Column A. For Column B, calculate what
+185, F.S.
+                                                                     the net premium tax due would be if the volume of Florida
+                                                                     premiums were written in the state of incorporation and the
+                         Schedule XIV                                insurer’s Florida personnel and property were in the state of
+                 Retaliatory Tax Computation                         incorporation.
+Per s. 624.5091(1), F.S., when by or pursuant to the laws of         Line 2. 80 Percent of Salary Tax Credit Taken
+any other state or foreign country any taxes, licenses, and          Per s. 624.5091(1), F.S., 80% (0.80) of the credit provided by
+other fees, in the aggregate, and any fines, penalties, deposit      s. 624.509(5), F.S., (salary credit subject to the limitations)
+requirements, or other material obligations, prohibitions, or        shall not be taken into consideration. Calculate 80% (0.80) of
+restrictions are or would be imposed upon Florida insurers or        the Salary Tax Credit (Page 3, Schedule III, Line 5) and enter
+upon the agents or representatives of such insurers, which           the result in Column A. If a salary credit is given against the
+are in excess of such taxes, licenses, and other fees, in the        premium tax in the state of incorporation, enter 80% (0.80)
+aggregate, or which are in excess of the fines, penalties,           of that salary credit in Column B based on Florida premium
+deposit requirements, or other obligations, prohibitions, or         volume and Florida personnel and property.
+restrictions directly imposed upon similar insurers, or upon
+the agents or representatives of such insurers, of such other        Line 3. Total Corporate Income Tax
+state or country under the statutes of this state, so long as        Enter the total corporate income tax paid (Florida Form F-1120,
+                                                                     Line 13) in Column A. For corporations filing on a consolidated
+                    Florida Department of Revenue Form DR-908 Instructions                                                   DR-908N
+                                                                                                                              R. 01/26
+                                                                                                                         Page 13 of 15
+
+
+basis, each individual corporation’s share of the consolidated       Line 8. Fire Marshal Taxes
+income tax paid must be computed. A schedule of how the              Enter the amount from Page 1, Line 4 in Column A. Enter any
+consolidated income tax paid is allocated among the                  fire marshal tax which may be imposed upon insurers writing
+consolidated filers should be attached to the return. If a           premiums in the state of incorporation, using the level of
+corporate income tax is imposed on insurers writing premiums         premiums written in Florida, in Column B.
+in the state of incorporation, calculate the amount of corporate
+                                                                     Line 9. Annual and Quarterly Statement Filing Fee
+income tax based on the laws of that state and using the level
+                                                                     Enter the total annual and quarterly statement filing fees
+of premiums written in Florida, and enter the amount computed
+                                                                     from Page 1, Line 9 in Column A. Enter any like or similar
+in Column B.
+                                                                     fee imposed upon insurers writing premiums in the state of
+Note: When calculating corporate income tax for the state of         incorporation in Column B.
+incorporation, use the income, apportionment factor, and other
+                                                                     Line 10. Annual License Tax and Certificate of Authority
+facts that existed for the taxable year whose return would have
+                                                                     Enter the amount paid to the State of Florida for the annual
+been filed in the calendar year 2025 calculated by using your
+                                                                     license tax and the certificate of authority of the insurer in
+Florida business.
+                                                                     Column A. Enter any like or similar fee imposed upon insurers
+Line 4. Intentionally Left Blank                                     writing premiums in the state of incorporation in Column B.
+Line 5. Firefighters’ Pension Trust Fund                             Line 11. Agents’ Fees
+Enter the amount from Page 1, Line 6 in Column A. If an excise       Enter the agents’ fees paid by the insurer or agent to the State
+tax on property insurance is imposed upon insurers writing           of Florida in Column A. Enter any like or similar fee imposed
+premiums in the state of incorporation, then recalculate the tax     upon insurers or agents writing premiums in the state of
+using Florida premium volume and enter the amount computed           incorporation using the insurer’s Florida agents, in Column B.
+in Column B.
+                                                                     Line 12. Other Taxes and Fees
+Line 6. Municipal Police Officers’ Retirement Trust Fund             Enter any other taxes and fees which may be imposed upon
+Enter the amount from Page 1, Line 7 in Column A. If an excise       insurers writing premiums in the State of Florida or the state of
+tax on casualty insurance is imposed upon insurers writing           incorporation in Column A and Column B, respectively. Please
+premiums in the state of incorporation, then recalculate the tax     include a schedule itemizing each of these taxes or fees.
+using Florida premium volume and enter the amount computed
+                                                                     Any Strong Families Tax Credit claimed on Schedule III,
+in Column B.
+                                                                     Line 6, should be included in the amount on this line in Column
+Line 7. Florida Insurance Guaranty Association (FIGA)                A. Include any similar credit against the state of incorporation’s
+(Assessments on the Property Portion of Insurance                    insurance premium tax on this line in
+Premiums only)                                                       Column B.
+Only the property portion of the FIGA assessments may be
+                                                                     Any Live Local Program Credit claimed on Schedule III,
+added to the retaliatory schedule per s. 624.5091, F.S., and
+                                                                     Line 7, should be included in the amount on this line in Column
+Rule 12B-8.016(3), F.A.C. Enter the calculated property portion
+                                                                     A. Include any similar credit against the state of incorporation’s
+of FIGA assessments allowed using the method described
+                                                                     insurance premium tax on this line in
+below. Provide your computation schedule and copies of FIGA
+                                                                     Column B.
+certificates. Property insurance as defined in s. 624.604, F.S.,
+includes the following lines: fire, flood, earthquake, aircraft,     Any Child Care Tax Credits claimed on Schedule III, Line 8,
+industrial fire, industrial extended coverage, mobile home           should be included in the amount on this line in Column A.
+physical damage, and aggregate write-ins for other lines of          Include any similar credit against the state of incorporation’s
+business meeting the definition of property insurance.               insurance premium tax on this line in Column B.
+Calculation: Determine the property portion of each type of          Any Rural Community Investment Program Credit claimed
+premium subject to the FIGA assessment, and total the results.       on Schedule III, Line 9, should be included in the amount on
+Next, divide the total property portion by the total premiums        this line in Column A. Include any similar credit against the
+(property and casualty) subject to the FIGA assessment. Take         state of incorporation’s insurance premium tax on this line in
+the resulting ratio (carried to six decimal places) times the FIGA   Column B.
+assessment paid. Perform this computation for each FIGA
+assessment paid and add the results for the total allowable          Any Community Contribution Tax Credit claimed on
+FIGA assessment to be included on Line 7, Column A.                  Schedule III, Line 11, should be included in the amount on
+                                                                     this line in Column A. Include any similar credit against the
+The Formula to Calculate the Property Portions of the FIGA           state of incorporation’s insurance premium tax on this line in
+Assessment is:                                                       Column B.
+A÷B×C                                                                Any Capital Investment Tax Credit claimed on Schedule III,
+                                                                     Line 12, should be included in the amount on this line in
+A= Property Insurance Premiums Subject to FIGA Assessment
+                                                                     Column A. Include any similar credit against the state of
+B= Total Insurance Premiums Subject to FIGA Assessment
+                                                                     incorporation’s insurance premium tax on this line in Column B.
+C= FIGA Assessment levied by Florida Insurance Guaranty
+   Association                                                       Any Florida Tax Credit Scholarship Program Credit claimed
+                                                                     on Schedule III, Line 13, should be included in the amount on
+Enter any guaranty assessment related to property insurance
+                                                                     this line in Column A. Include any similar credit against the
+that may be imposed in the state of incorporation in Column B,
+                                                                     state of incorporation’s insurance premium tax on this line in
+by calculating the assessment a similar Florida insurer would
+                                                                     Column B.
+have been assessed.
+                    Florida Department of Revenue Form DR-908 Instructions                                                 DR-908N
+                                                                                                                            R. 01/26
+                                                                                                                       Page 14 of 15
+
+
+Any New Markets Tax Credit claimed on Schedule III, Line            Add Lines A and B to determine the total surcharge due. Add
+14, should be included in the amount on this line in Column A.      this amount to the total payment due from Schedule XVII and
+Include any similar credit against the state of incorporation’s     enter the result on Page 1, Line 10.
+insurance premium tax on this line in Column B.
+                                                                                        Schedule XVII
+Any New Worlds Reading Initiative Credit claimed on
+                                                                       Payment Due from Florida Life and Health Insurance
+Schedule III, Line 15, should be included in the amount on
+                                                                           Guaranty Association (FLAHIGA) Refund
+this line in Column A. Include any similar credit against the
+state of incorporation’s insurance premium tax on this line in      Subsection 631.72(3), F.S., provides that any sums acquired
+Column B.                                                           by refund pursuant to s. 631.718(6), F.S., from the association
+                                                                    (FLAHIGA) which have until now been written off by
+For the Strong Families Tax Credit, Live Local Program Credit,
+                                                                    contributing insurers and offset against insurance premium
+Child Care Tax Credits, Rural Community Investment Program
+                                                                    or corporate income taxes as provided in subsection (1) and
+Credit, Community Contribution Tax Credit, Capital Investment
+                                                                    which are not needed for purposes of this part shall be paid by
+Tax Credit, Florida Tax Credit Scholarship Program Credit, New
+                                                                    the insurer to the Department of Revenue for deposit with the
+Markets Tax Credit, and New Worlds Reading Initiative Credit,
+                                                                    Chief Financial Officer to the credit of the General Revenue
+only include amounts on this line to the extent they reduced the
+                                                                    Fund.
+insurance premium tax and wet marine and transportation tax
+on Line 1.                                                          When FLAHIGA refunds money to an insurer from a previous
+                                                                    assessment that was paid by the insurer, and the insurer had
+Line 13. Workers’ Compensation Credit
+                                                                    claimed credit or partial credit against its insurance premium
+Enter the workers’ compensation credit claimed from Schedule
+                                                                    tax or corporate income tax for that previous payment to
+III, Line 1, in Column A. Enter any similar credit against the
+                                                                    FLAHIGA, the insurer is required to pay part of that refund to
+state of incorporation premium tax, in Column B.
+                                                                    the Department of Revenue.
+Line 14. Total
+                                                                    Line 1. Total Payment Due from FLAHIGA Refund
+Enter the sum of Lines 1 through 13 for both Column A and
+                                                                    Enter any payment due as a result of FLAHIGA assessments
+Column B.
+                                                                    claimed as credits against Florida insurance premium tax
+Line 15. Retaliatory Tax Due                                        (Form DR-908, Schedule VII) or Florida corporate income tax
+Subtract the total on Line 14 for the State of Florida (Column A)   (Florida Form F-1120, Schedule V) subsequently refunded by
+from the total on Line 14 for the state of incorporation            FLAHIGA in calendar year 2025. If no refund was received
+(Column B), and enter the total tax here and on Page 1, Line 8.     from FLAHIGA during the tax year, the amount on
+If zero or less, enter -0-.                                         Schedule XVII, Line 1, should be zero. Add this amount to
+                                                                    the total surcharge from Schedule XVI and enter the result on
+                         Schedule XV                                Page 1, Line 10.
+
+Not Used                                                            Example 0.001 Rate
+                                                                    ABC Insurance Company paid a $200,000 Class B FLAHIGA
+                        Schedule XVI                                assessment in 1995. On its 1997 – 2004 insurance premium
+                 Insurance Policy Surcharge                         tax returns, ABC claimed FLAHIGA credits of $200 ($200,000
+                                                                    X 0.001) each year for its 1995 payment to FLAHIGA. The total
+Section 252.372, F.S., imposes a $2 and $4 surcharge on             FLAHIGA credit taken by ABC, based on the 1995 FLAHIGA
+policies issued or renewed covering Florida residential or          assessment, was $1,600 ($200 for 8 years). In 2005 FLAHIGA
+commercial real property.                                           issued ABC a refund of $40,000 from the 1995 assessment.
+Every insurer, must collect a surcharge from the policy holders     Per s. 631.72(3) F.S., a $320 payment is due the Department
+of certain types of property insurance. The surcharge does not      of Revenue in 2005 from that refund ($40,000 X 0.001 X 8
+apply to policies on tangible personal property, except multiple    years). The $320 that is due to the Department of Revenue in
+peril type policies on residential or commercial properties and     2005 is a repayment of the FLAHIGA credits that the insurer
+mobile homes.                                                       had already claimed in tax years 1997 through 2004 against
+                                                                    its insurance premium tax or corporate income tax for the
+The figures used in this schedule are for the entire                $40,000 that was refunded by FLAHIGA. For tax years 2005
+calendar year and not just the fourth quarter.                      and thereafter, ABC should only use a payment of $160,000
+                                                                    to FLAHIGA for its 1995 assessment when computing its
+Line A. Commercial
+                                                                    FLAHIGA credit.
+For the 2025 calendar year, enter the total number of
+commercial fire, commercial multiple peril, business owner’s        Example 0.05 Rate
+property, and all other policies covering commercial real           ABC Insurance Company paid a $300,000 Class B FLAHIGA
+property in Florida. Multiply by $4 to determine the total amount   assessment in 1998. On its 1999 – 2004 insurance premium
+due for commercial policies for the calendar year.                  tax returns, ABC claimed FLAHIGA credits of $15,000
+                                                                    ($300,000 X 0.05) each year for its 1998 payment to FLAHIGA.
+Line B. Residential
+                                                                    The total FLAHIGA credit taken by ABC, based on the 1998
+For the 2025 calendar year, enter the total number of
+                                                                    FLAHIGA assessment, was $90,000 ($15,000 for 6 years).
+residential fire, homeowners, mobile homeowners, tenant
+                                                                    In 2005, FLAHIGA issued ABC a refund of $30,000 from the
+homeowners, condominium unit owners, and all other policies
+                                                                    1998 assessment. Per s. 631.72(3), F.S., a $9,000 payment
+covering residential property in Florida. Multiply by $2 to
+                                                                    is due to the Department of Revenue in 2005 from that
+determine the total amount due for residential policies for the
+calendar year.
+                     Florida Department of Revenue Form DR-908 Instructions                                                  DR-908N
+                                                                                                                              R. 01/26
+                                                                                                                         Page 15 of 15
+
+
+refund ($30,000 X 0.05 X 6 years). The $9,000 that is due                  corporate income tax that were the result of the previous
+to the Department of Revenue in 2005 is a repayment of the                 corresponding FLAHIGA assessment(s). If an insurer
+FLAHIGA credits that the insurer had already claimed in tax                did not claim a FLAHIGA credit based upon the previous
+years 1999 through 2004 against its insurance premium tax                  corresponding FLAHIGA assessment(s), no payment is
+or corporate income tax for the $30,000 that was refunded                  required.
+by FLAHIGA. For tax years 2005 and thereafter, ABC should
+                                                                      •    The amount of the payment due from FLAHIGA refunds
+only use a payment of $270,000 to FLAHIGA for its 1998
+                                                                           is not considered when determining whether the proper
+assessment when computing its FLAHIGA credit.
+                                                                           installments of tax were paid for the tax year.
+From the examples above, the total amount that ABC is
+                                                                      •    The amount of the payment due from FLAHIGA refunds
+required to pay under s. 631.72(3), F.S., to the Department of
+                                                                           is not included in the computation of the 27% (0.27)
+Revenue in 2005 is:
+                                                                           exception for installment payments in the following tax
+    $40,000 (1995 FLAHIGA refund) X 0.001 X 8 years = $ 320.00             year.
+    $30,000 (1998 FLAHIGA refund) X 0.05 X 6 years = $9,000.00
+                                                                      Like the FLAHIGA assessments, the FLAHIGA refund and the
+    TOTAL DUE                                       = $9,320.00
+                                                                      payment due from the FLAHIGA refund may not be included in
+                                                                      the retaliatory tax computation.
+•     The amount of payment due from FLAHIGA refunds
+      should be based on the actual FLAHIGA credits taken
+      by the insurer against its insurance premium tax or
+
+
+
+
+                                                         References
+     The following documents were mentioned in this form and are incorporated by reference in the rules indicated below.
+                              The forms are available online at floridarevenue.com/forms.
+
+           Form DR-908             Insurance Premium Taxes and Fees Return                       Rule 12B-8.003, F.A.C.
+
+           Form RT-6               Employer’s Quarterly Report                                   Rule 73B-10.037, F.A.C.
+
+           Form RTS-71             Quarterly Concurrent Employment Report                        Rule 73B-10.037, F.A.C.
+
+           Form DR-907             Florida Insurance Premium Installment Payment                 Rule 12B-8.003, F.A.C.
+
+           Form F-1120             Florida Corporate Income/Franchise Tax Return                 Rule 12C-1.051, F.A.C.
+
+           Form DR-116000          Florida Tax Credit Scholarship Program – Application          Rule 12-29.003, F.A.C.
+                                   for Tax Credit Allocation for Contributions to Nonprofit
+                                   Scholarship-Funding Organizations
+
+           Form DR-226000          Strong Families Tax Credit – Application for Tax Credit       Rule 12-29.003, F.A.C.
+                                   Allocation for Contributions to Eligible Charitable
+                                   Organizations
+
+           Form DR-336000          The New Worlds Reading Initiative – Application for           Rule 12-29.003, F.A.C.
+                                   Tax Credit Allocation for Contributions to the
+                                   Administrator
+
+           Form DR-446000          Live Local Program – Application for Tax Credit               Rule 12-29.003, F.A.C.
+                                   Allocation for Contributions to the Florida Housing
+                                   Finance Corporation
+
+           Form DR-556000          Child Care Tax Credits Program – Application                  Rule 12-29.003, F.A.C.
+                                   for Tax Credit Allocation
+

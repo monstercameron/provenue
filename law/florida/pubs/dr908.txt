@@ -1,0 +1,743 @@
+                                                                                                                                                                                                                      DR-908
+                                                                             Florida Department of Revenue                                                                                                            R. 01/26
+                                                                       Insurance Premium Taxes and Fees Return                                                                                         Rule 12B-8.003, F.A.C.
+                                                                                                                                                                                                              Effective 01/26
+                                                                                 For Calendar Year 2025                                                                                                         Page 1 of 12
+                                                                                                   Return is due March 1, 2026                                            DOR USE ONLY
+
+
+                                                                                                                                                                   POSTMARK OR HAND-DELIVERY DATE
+
+
+                                                                              Florida
+FEIN                                                                                                                                  Business Partner No.
+                                                                              Code
+                                                                                                                                                                       Original Return		             Final Return
+Name
+                                                                                                                                                                       Amended Return
+Address
+
+City/St/ZIP                                                                                                                                                         Reason for amended or final return:______________
+                                                                                                                                                                    __________________________________________
+
+
+                                                                                                                                                                                 US Dollars                            Cents
+                              Computation of Insurance Premium Taxes and Fees
+        1.    Total Premium Tax Due (Schedule I) ...................................................................................................... 1                      ,                ,                 ●
+
+
+        2.    Credits Against the Tax (Schedule III) . ................................................................................................... 2                   ,                ,                 ●
+
+     3. Net Premium Tax Due (If Line 1 minus Line 2
+     		equals less than zero, enter zero) . ......................................................................................................... 3                        ,                ,                 ●
+
+
+        3.5    Property Insurance Discount to Policyholders Credit............................................................................. 3.5                            ,                ,                 ●
+
+
+        4.    State Fire Marshal Regulatory Assessment (Schedule X)....................................................................... 4                                   ,                ,
+                                                                                               DR-908
+                                                                                                                                                                                                                  ●
+
+
+        5.    Wet Marine and Transportation Tax (Schedule XI).................................................................................. 5                              ,                ,                 ●
+
+
+
+        6.    Firefighters’ Pension Trust Fund (Schedule XII)...................................................................................... 6                          ,                ,                 ●
+
+
+        7.    Municipal Police Officers’ Retirement Trust Fund (Schedule XIII)........................................................... 7                                    ,                ,                 ●
+
+
+        8.    Retaliatory Tax (Schedule XIV)................................................................................................................ 8                 ,                ,                 ●
+
+        9.       Filing Fees (Note: Prepaid limited health service organizations, legal expense insurance corporations, and
+                 fraternal benefit societies must report and pay all filing fees to the Office of Insurance Regulation).......................... 9                            ,                ,                 ●
+
+     10. Commercial/Residential Policy Surcharge (Schedule XVI)
+     		 plus Payment Due from Refund (Schedule XVII). ................................................................................... 10                                   ,                ,                 ●
+
+       11.    Total Tax Due (Line 3 minus Line 3.5 plus sum of Line 4 through Line 10)............................................
+                                                                                                                                                              11               ,                ,                 ●
+
+
+               Form DR-908 is a machine-readable form. Please follow the hand print or machine print instructions. Use black ink.
+ If hand printing this document, print your numbers as shown
+ and write one number per box. Write within the boxes.                     0 1 2 34 5 6789
+                                                                                                                              If typing this document, type through the boxes and type all of
+                                                                                                                              your numbers together.                                                0123456789
+       Payment Coupon 2025 Insurance Premium Taxes and Fees                                                                                                        Do not detach coupon.                              DR-908
+                                                                                                                                                                                                                      R. 01/26
+                                        To ensure proper credit to your account, enclose your check with tax return when mailing.
+     Check here if you transmitted funds electronically
+    Enter name and address, if not pre-addressed:
+                                                                         t
+                                                                                       DR-908                                                 Return is due March 1, 2026
+                                                                                                                                                                               US Dollars                             Cents
+                                                                                                                               Total amount due from
+                                                                                                                                      Line 16                               ,                   ,             ●
+
+
+Name
+
+Address
+                                                                                                                                Overpayment to be
+                                                                                                                               Refunded from Line 17                        ,                   ,             ●
+
+                                                                                                                                           FEIN
+City/St/ZIP                                                                                                                     Enter FEIN if not pre-addressed
+
+                                                                                                                                   Business Partner
+                                                                                                                                       Number
+
+
+                                                                                     Do not write in the space below.
+
+
+                                                                                                       9100 0 20259999 0016045031 3 3999999999 0000 2
+                                                                                                                                                                                                                DR-908
+                                                                                                                                                                                                               R. 01/26
+                                                                                                                                                                                                            Page 2 of 12
+
+12. Less: Installments Paid (include quarterly statement filing fees and surcharges). See instructions.
+    1st Quarter _ _______________________ 2nd Quarter___________________________ 3rd Quarter_ __________________________
+    If amended return: Add amount paid with the original return______________________                             US Dollars                                                                                       Cents
+		                    Deduct amount refunded with the original return (______________ )
+ Total Installment Payments............................................................................................................................. 12                    ,                    ,
+13.
+                                                                                                                   Check here
+       Net Tax Due or Overpayment (Line 11 minus Line 12). ........................................................ if negative                              13                ,                    ,
+14. Penalty (10% Late Penalty). ........................................................................................................................... 14                 ,                    ,
+15. Interest (See instructions)............................................................................................................................... 15              ,                    ,
+                                                                                                                                                                               ,                    ,
+16. Amount Due With This Return. Enter on payment coupon also.
+    (Sum of Lines 13, 14, and 15. If less than zero, enter on Line 17) . ............................................................... 16
+
+
+17. Overpayment to be Refunded. Enter on payment coupon also................................................................... 17                                             ,                    ,
+ Contact person                                                                        Phone number                                                                   Fax number
+
+
+ E-mail address                                                                        State of domicile                                                              Location of corporate books
+
+
+
+                                                       All Taxpayers Are Required to Answer Questions A and B Below as Appropriate.
+A.     Is the insurer a member of an affiliated group whose parent company                                                         B.     Did you use the Department’s address database or third party software,
+       made a timely election, which included the insurer, for the alternative                                                            where the software company indicated that they used the Department’s
+       salary credit calculation under section (s.) 624.509(5)(a)2., Florida                                                              address database, when you sourced your premiums to the local taxing
+       Statutes (F.S.)? (Refer to Schedule IV instructions for more information.)                                                         jurisdictions reported on Schedule XII and/or Schedule XIII? (Refer to
+       o YES                                                                                                                              Schedule XII and XIII instructions for more information.)
+       o NO                                                                                                                               o Department’s database
+                                                                                                                                          o Software company’s product where the software company
+                                                                                                                                              indicated that they used the Department’s address database
+                                                                                                                                          o NO
+                               Under penalties of perjury, I declare that I have examined this return, including accompanying schedules and statements, and to the best of my knowledge and belief, it is true, correct, and
+                               complete. Declaration of preparer (other than taxpayer) is based on all information of which preparer has any knowledge.
+
+
+ Sign here                                                                                                                                         Title
+                         Signature of officer                                                                        Date
+                                                                                                                                                 Preparer              Preparer’s
+                     Preparer’s                                                                                                                  check if self-        PTIN
+ Paid                signature                                                                                                                   employed
+                                                                                                                     Date
+ preparers
+ only                Firm’s name (or yours                                                                                                          FEIN
+                     if self-employed)
+                     and address                                                                                                                    ZIP
+
+
+
+
+ 1. Have you signed your check?                                                  Make check payable and mail to:                                                    For refunds, mail to:
+ 2. Have you signed your return?                                                 Florida Department of Revenue                                                      Florida Department of Revenue
+ 3. Have you attached the Florida                                                5050 W Tennessee St                                                                PO Box 6440
+       State Page of the Annual                                                  Tallahassee FL 32399-0150                                                          Tallahassee FL 32314-6440
+       Statement filed with the Florida
+       Department of Financial Services?
+                                                                                                                         DR-908
+                                                                                                                        R. 01/26
+                                                                                                                     Page 3 of 12
+
+Name__________________________________ FEIN_ _____________________________ Taxable Year ____________
+SCHEDULE I          COMPUTATION OF INSURANCE PREMIUM TAX (Not To Be Used for Wet Marine and Transportation Tax)
+                           *** Include the Florida State Page of Your Florida Annual Statement ***
+                               Types of Insurance                      Total Premiums             Tax Rate        Tax Due
+   1.   Property/Casualty/Miscellaneous
+        a. Plus: Additional Taxable Premiums
+        b. Less: Excluded Premiums
+        c. Total Taxable Premiums                                                              1.75%
+   2.   Life
+        a. Plus: Additional Taxable Premiums
+        b. Less: Excluded Premiums
+        c. Total Taxable Premiums                                                              1.75%
+   3.   Accident and Health
+        a. Plus: Additional Taxable Premiums
+        b. Less: Excluded Premiums
+        c. Total Taxable Premiums                                                              1.75%
+   4.   Prepaid Limited Health Service Organizations                                           1.75%
+   5.   Commercial Self-Insurance Funds                                                        1.60%
+   6.   Group Self-Insurance Funds                                                             1.60%
+   7.   Medical Malpractice Self-Insurance                                                     1.60%
+   8.   Assessable Mutual Insurers                                                             1.60%
+   9.   Corporation Not-for-Profit Self-Insurance Funds                                        1.60%
+        Public Housing Authorities Self-Insurance Funds
+ 10.                                                                                           1.60%
+        (see instructions)
+ 11.    Annuity Premiums (Schedule II, Line 3)
+ 12.    Total Premium Tax Due (Add Lines 1c, 2c, 3c, and 4 through 11. Enter here and on Page 1, Line 1)*
+
+* If zero or less, enter -0-
+SCHEDULE II                                         ANNUITY CONSIDERATION PREMIUMS
+                               Types of Insurance                      Total Premiums             Tax Rate        Tax Due
+   1.   Annuity Premiums                                                                            1.00%
+   2.   Premium Tax Savings Derived and Credited to the “Holders” (If none, enter zero “0”)
+   3.   Total Annuity Premiums Due (Line 1 minus Line 2. Enter here and on Schedule I, Line 11)*
+* If zero or less, enter -0-
+SCHEDULE III                                        CREDITS AGAINST THE PREMIUM TAX
+   1.   Workers’ Compensation Administrative Assessment Credit (Schedule VI, Line 4)
+   2.   Firefighters’ Pension Trust Fund Credit (Schedule XII - B, Line 3, minus credit used Schedule XI, Line
+        Municipal Police Officers’ Retirement Trust Fund Credit
+   3.
+        (Schedule XIII - B, Line 3 minus credit used Schedule XI, Line 7)
+   4.   Eligible Corporate Income Tax Credit (Schedule V, Line 11)
+   5.   Salary Tax Credit (Schedule V, Line 12)
+        Strong Families Tax Credit (credit for contributions to eligible charitable organizations) (Schedule V,
+   6.
+        Line 13) (Enter here and include on Schedule XIV, Line 12, Column A)
+        Live Local Program Credit (Schedule V, Line 14) (Enter here and include on Schedule XIV, Line 12,
+   7.
+        Column A)
+        Child Care Tax Credits (Schedule V, Line 15) (Enter here and include on Schedule XIV, Line 12,
+   8.
+        Column A)
+        Rural Community Investment Program Credit (Enter here and include on Schedule XIV, Line 12,
+   9.
+        Column A)
+ 10.    Florida Life and Health Insurance Guaranty Association Credit (Schedule VII, Line 1)
+        Community Contribution Credit (Total credits approved under s. 624.5105, F.S., minus credit used
+ 11.
+        Schedule XI, Line 8) (Enter here and include on Schedule XIV, Line 12, Column A)
+ 12.    Capital Investment Tax Credit (Enter here and include on Schedule XIV, Line 12, Column A)
+        Florida Tax Credit Scholarship Program Credit (Schedule V, Line 16), (Enter here and include on
+ 13.
+        Schedule XIV, Line 12, Column A)
+ 14.    New Markets Tax Credit (Enter here and include on Schedule XIV, Line 12, Column A)
+        New Worlds Reading Initiative Credit (Schedule V, Line 17), (Enter here and include on Schedule XIV,
+ 15.
+        Line 12, Column A)
+ 16.    Total Credits (Sum of Line 1 through Line 15. Enter here and on Page 1, Line 2)
+                                                                                                                           DR-908
+                                                                                                                          R. 01/26
+                                                                                                                       Page 4 of 12
+
+
+Name__________________________________ FEIN_ _____________________________ Taxable Year ____________
+
+SCHEDULE IV COMPUTATION OF SALARY CREDIT
+    *** Include Your Florida Department of Revenue Forms RT-6 and RTS-71 if Claiming this Credit ***
+   1.   Total Premium Tax Due (Schedule I, Line 12)
+   2.   Less:     Firefighters’ Pension Trust Fund Credit (Schedule XII - B, Line 3)
+   3.             Municipal Police Officers’ Retirement Trust Fund Credit (Schedule XIII - B, Line 3)
+   4.             Corporate Income Tax Paid (Florida Form F-1120, Line 13)
+   5.   Total (Line 1 minus Line 2 through Line 4)*
+   6.   Eligible Florida Salaries (See Instructions)
+   7.   Multiply Line 6 by 0.15
+   8.   Salary Credit - (Enter the lesser of Line 5 or Line 7 here and on Schedule V, Line 4)*
+* If zero or less, enter -0-
+SCHEDULE V                            CORPORATE INCOME, SALARY AND CREDIT LIMITATIONS
+   1.   Total Corporate Income Tax Paid (Florida Form F-1120, Line 13)**
+        Less: Corporate Income Tax Credit Taken against Wet Marine and Transportation Insurance Tax
+   2.
+        (Schedule XI, Line 5)
+  3.    Eligible Net Corporate Income Tax (Line 1 minus Line 2)
+  4.    Salary Credit (Schedule IV, Line 8)
+  5.    Total Premium Tax Due (Schedule I, Line 12)
+  6.    Less:     Workers’ Compensation Administrative Assessment Credit (Schedule VI, Line 4)
+  7.              Firefighters’ Pension Trust Fund Credit (Schedule XII - B, Line 3)
+  8.              Municipal  Police Officers’ Retirement Trust Fund Credit (Schedule XIII - B, Line 3 )
+  9.    Premium Tax Due After Deductions (Line 5 minus Lines 6 through 8)
+ 10.    Corporate Income Tax and Salary Credit Limitation (Multiply Line 9 by 0.65)
+        Eligible Net Corporate Income Tax Credit
+ 11.
+        (Enter the lesser of Line 3 or Line 10 here and on Schedule III, Line 4)*
+        Salary Tax Credit (Enter the lesser of Line 4 or the difference between Lines 10 and 11 here and
+ 12.    on Schedule III, Line 5)* A reduction to the salary credit may be required if the election under
+        s. 624.509(5)(a)2., F.S., applies (See Instructions).
+        Strong Families Tax Credit (credit for contributions to eligible charitable organizations) (Enter the lesser
+        of your 2025 eligible contribution plus carry forward credits or the result of [Schedule V, Line 9 less
+ 13.
+        Lines 11 and 12] here and on Schedule III, Line 6.)  Attach copies of the certificates of contribution from
+        the eligible charitable organization(s).
+        Live Local Program Credit (Enter the lesser of your 2025 eligible contribution plus carry forward credits
+ 14.    or the result of [Schedule V, Line 9 less Lines 11, 12, and 13] here and on Schedule III, Line 7.) Attach
+        copies of the certificates of contribution from the Florida Housing Finance Corporation.
+        Child Care Tax Credits (Enter the lesser of your approved tax credit under s. 402.261, F.S. plus carry
+ 15.    forward credits, or the result of [Schedule V, Line 9 less Lines 11, 12, 13, and 14] here and on Schedule
+        III, Line 8.) Attach a copy of your credit approval letter.
+        Florida Tax Credit Scholarship Program Credit (Enter the lesser of your 2025 eligible contributions plus
+        carry forward credits or the result of [Schedule V, Line 9 less Lines 11, 12, 13, 14, and 15] here and on
+ 16.
+        Schedule III, Line 13.)  Attach copies of the certificates of contribution from each nonprofit scholarship
+        funding organization.
+        New Worlds Reading Initiative Credit (Enter the lesser of your 2025 eligible contribution plus carry
+ 17.    forward credits or the result of [Schedule V, Line 9 less Lines 11, 12, 13, 14, 15, and 16] here and on
+        Schedule III, Line 15.)  Attach copies of the certificates of contribution from the Administrator.
+
+* If zero or less, enter -0-
+** If you filed on a consolidated basis for corporate income tax, you MUST include a schedule showing how the credit is
+  claimed by each subsidiary.
+                                                                                                                        DR-908
+                                                                                                                       R. 01/26
+                                                                                                                    Page 5 of 12
+
+
+Name__________________________________ FEIN_ _____________________________ Taxable Year ____________
+SCHEDULE VI             WORKERS' COMPENSATION ADMINISTRATIVE ASSESSMENT CREDIT LIMITATION
+   *** Include Your Florida Carrier and Self Insurance Fund Quarterly Premium Reports if Claiming this Credit***
+  1.   Workers’ Compensation Premiums Written (Annual Statement - Florida State Page)*
+  2.   Multiply Line 1 by 0.0175 (Self Insurers multiply by 0.016)
+       Administrative Assessments Paid to Workers’ Compensation Trust Fund (Florida Carrier and Self
+  3.
+       Insurance Fund Quarterly Premium Reports must be attached)
+       a.    First Quarter Assessment ____________________ b. Second Quarter Assessment __________
+       c.     Third Quarter Assessment ___________________ d. Fourth Quarter Assessment ___________
+       Total Administrative Assessments Paid*
+       Workers’ Compensation Administrative Assessment Credit
+  4.
+       (Enter the lesser of Line 2 or 3 here and on Schedule III, Line 1)*
+* If zero or less, enter -0-
+SCHEDULE VII           FLORIDA LIFE & HEALTH INSURANCE GUARANTY ASSOCIATION CREDIT (FLAHIGA)
+            *** Be Sure To Include Your FLAHIGA Certificates of Contribution if Claiming this Credit ***
+                  Total Class B and C                                    = Total
+    Year                                      - Refunds                                 x Rate   = Credit Amount       Year
+                  Assessments Paid                                   Assessments Paid
+   1983                                                                                 .001                           1983
+   1984                                                                                 .001                           1984
+   1985                                                                                 .001                           1985
+   1986                                                                                 .001                           1986
+   1987                                                                                 .001                           1987
+   1988                                                                                 .001                           1988
+   1989                                                                                 .001                           1989
+   1990                                                                                 .001                           1990
+   1991                                                                                 .001                           1991
+   1992                                                                                 .001                           1992
+   1993                                                                                 .001                           1993
+   1994                                                                                 .001                           1994
+   1995                           *                                                     .001                           1995
+   1996                                                                                 .001                           1996
+   2005                                                                                 .050                           2005
+   2006                                                                                 .050                           2006
+   2007                                                                                 .050                           2007
+   2008                                                                                 .050                           2008
+   2009                                                                                 .050                           2009
+   2010                                                                                 .050                           2010
+   2011                                                                                 .050                           2011
+   2012                                                                                 .050                           2012
+   2013                                                                                 .050                           2013
+   2014                                                                                 .050                           2014
+   2015                                                                                 .050                           2015
+   2016                                                                                 .050                           2016
+   2017                                                                                 .050                           2017
+   2018                                                                                 .050                           2018
+   2019                                                                                 .050                           2019
+   2020                                                                                 .050                           2020
+   2021                                                                                 .050                           2021
+   2022                                                                                 .050                           2022
+   2023                                                                                 .050                           2023
+   2024                                                                                 .050                           2024
+1. Total FLAHIGA Credit (Enter here and on Schedule III, Line 10)(1)
+* In 2002, refunds were issued by FLAHIGA from 1995 assessments. These refunds must be subtracted from the original assessments
+to properly calculate the amount of FLAHIGA credit.
+(1)
+    If zero or less, enter -0-
+                                                                                                                          DR-908
+                                                                                                                         R. 01/26
+                                                                                                                      Page 6 of 12
+
+
+Name__________________________________ FEIN_ _____________________________ Taxable Year ____________
+
+SCHEDULES VIII AND IX                                               NOT USED
+
+
+
+SCHEDULE X                     STATE FIRE MARSHAL REGULATORY ASSESSMENT TAX/SURCHARGE
+                         Types of Fire Premiums                            Total Premiums    Fire Percentage   Taxable Premiums
+   1. Fire - Residential                                                                           93%
+   2. *Fire - Commercial                                               *                           93%
+   3. *Commercial Multiple Peril (1)                                   *                           15%
+   4. *Commercial Multiple Peril – Rental Condo Units (1)              *                           25%
+   5. *Farmowners Multiple Peril                                       *                           15%
+   6. *Crop                                                            *                            0%
+   7. Residential Allied Lines                                                                      5%
+   8. *Commercial Allied Lines                                         *                            5%
+   9. Homeowners Multiple Peril                                                                    25%
+ 10. Ocean Marine                                                                                  10%
+ 11. Inland Marine                                                                                 12%
+ 12. Earthquake                                                                                     5%
+ 13. Other
+ 14. Total Taxable Premiums (Sum of Line 1 through Line 13)
+ 15. State Fire Marshal Tax Due (Multiply Line 14 by 0.01) (2)
+ 16. *Additional Premiums Subject to Surcharge (See Instructions)
+ 17. *Total Premiums Subject to Surcharge (See Instructions)
+ 18. Surcharge Due (Multiply Line 17 by 0.001) (2)
+       Total State Fire Marshal Tax Due Plus Total Surcharge Due (Line 15 plus Line 18)
+ 19.
+       (Enter here and on Page 1, Line 4)
+(1)    Report the combined total for both the “non-liability” and “liability” portions.
+(2)    If zero or less, enter -0-
+
+
+
+SCHEDULE XI                                      WET MARINE AND TRANSPORTATION TAX
+   1. Net Premiums (See Instructions)
+   2. Less: Net Losses Paid
+   3. Gross Underwriting Profit (Line 1 minus Line 2)*
+   4. Wet Marine and Transportation Tax (Multiply Line 3 by 0.0075)
+   5. Corporate Income Tax Credit (Florida Form F-1120, Line 13. See Instructions)
+   6. Firefighters’ Pension Trust Fund Credit (Schedule XII - B, Line 3. See Instructions)
+   7. Municipal Police Officers’ Retirement Trust Fund Credit (Schedule XIII - B, Line 3. See Instructions)
+   8. Community Contribution Credit (Total credits approved under s. 624.5105, F.S. See Instructions)
+   9. Net Tax Due (Line 4 minus Lines 5 through 8. Enter here and on Page 1, Line 5)*
+* If zero or less, enter -0-
+                                                                                                                         DR-908
+                                                                                                                        R. 01/26
+                                                                                                                     Page 7 of 12
+
+
+Name__________________________________ FEIN_ _____________________________ Florida Code ____________
+SCHEDULE XII - A		                             FIREFIGHTERS’ PENSION TRUST FUND
+                                                   Total Taxable                                                 Total Taxable
+Code     Municipality/ Fire Control District                       Code    Municipality/ Fire Control District
+                                                    Premiums                                                      Premiums
+015    Boca Grande Fire Control District                           290 Davenport
+017    Bonita Springs Fire Cont. & Rescue Dist.                    292 Davie
+021    Destin Fire Control District                                293 Daytona Beach
+023    East Lake Tarpon Spec. Fire Cont. Dist.                     296 Deerfield Beach
+024    Greater Naples Fire Rescue District                         298 Deland
+025    East Niceville Fire District                                301 Delray Beach
+027    Englewood Area Fire Control District                        303 Deltona
+029    Estero Fire Rescue District                                 316 Dunedin
+033    Holley-Navarre Fire Protection District                     326 Eatonville
+043    Midway Fire District                                        331 Edgewater
+046    Navarre Beach Fire Rescue District                          349 Eustis
+047    North Bay Fire District                                     359 Fernandina Beach
+050    North Collier Fire Ctrl & Rescue District                   361 Flagler Beach
+053    North River Fire District                                   371 Fort Lauderdale
+055    Ocean City-Wright Fire Control District                     374 Fort Myers
+057    Okaloosa Island Fire Control District                       379 Fort Walton Beach
+059    Pace Fire Rescue District                                   385 Fruitland Park
+       Palm Harbor Spec. Fire Control &                            387 Gainesville
+060    Rescue District
+                                                                   402 Golf
+       San Carlos Park Fire Protection &
+064    Rescue Service District                                     416 Greenacres
+067    South Walton Fire District                                  427 Gulfport
+069    Southern Manatee Fire & Resc. District                      428 Gulf Stream
+073    St. Lucie County Fire District                              431 Haines City
+094    West Manatee Fire & Rescue Dist.                            432 Hallandale Beach
+118    Apopka                                                      438 Havana
+119    Arcadia                                                     442 Hialeah
+128    Atlantic Beach                                              446 Highland Beach
+129    Atlantis                                                    452 Hillsboro Beach
+130    Auburndale                                                  458 Holly Hill
+134    Avon Park                                                   459 Hollywood
+140    Baldwin                                                     464 Homestead
+148    Bartow                                                      475 Hypoluxo
+167    Belleair                                                    477 Indialantic
+171    Belleair Bluffs                                             480 Indian River Shores
+183    Boca Raton                                                  491 Jacksonville (Consol.)
+191    Boynton Beach                                               492 Jacksonville Beach
+192    Bradenton                                                   502 Jupiter Inlet Colony
+198    Briny Breezes                                               504 Kenneth City
+203    Brooksville                                                 505 Key Biscayne
+222    Cape Coral                                                  506 Key Colony Beach
+229    Casselberry                                                 509 Key West
+238    Chattahoochee                                               515 Kissimmee
+251    Clearwater                                                  521 LaBelle
+253    Clermont                                                    526 Lake Alfred
+255    Clewiston                                                   530 Lake City
+257    Cocoa                                                       539 Lake Mary
+258    Cocoa Beach                                                 544 Lake Wales
+265    Cooper City                                                 545 Lake Worth Beach
+268    Coral Gables                                                546 Lakeland
+270    Coral Springs                                               551 Lauderhill
+278    Crescent City                                               552 Lantana
+279    Crestview                                                   553 Largo
+287    Dade City                                                   554 Lauderdale-by-the-Sea
+288    Dania Beach                                                 Subtotal
+                                                                                                                                    DR-908
+                                                                                                                                   R. 01/26
+                                                                                                                                Page 8 of 12
+
+Name__________________________________ FEIN_ _____________________________ Florida Code_____________
+SCHEDULE XII - B		                             FIREFIGHTERS’ PENSION TRUST FUND
+                                                  Total Taxable                                                             Total Taxable
+Code     Municipality/ Fire Control District                      Code       Municipality/ Fire Control District
+                                                   Premiums                                                                  Premiums
+560    Leesburg                                                   831    Riviera Beach
+579    Longwood                                                   836    Rockledge
+590    Lynn Haven                                                 844    Safety Harbor
+595    Madison                                                    846    St. Augustine
+596    Maitland                                                   849    St. Cloud
+602    Mangonia Park                                              855    St. Petersburg
+603    Marathon                                                   856    St. Pete Beach
+604    Marco Island                                               865    Sanford
+607    Marianna                                                   869    Sarasota
+620    Melbourne                                                  870    Satellite Beach
+626    Miami                                                      871    Sea Ranch Lakes
+627    Miami Beach                                                874    Sebring
+640    Milton                                                     875    Seminole
+645    Miramar                                                    896    South Pasadena
+649    Monticello                                                 900    Starke
+655    Mount Dora                                                 909    Sunrise
+666    Naples                                                     916    Tallahassee
+671    Neptune Beach                                              918    Tampa
+675    New Port Richey                                            919    Tamarac
+676    New Smyrna Beach                                           920    Tarpon Springs
+687    North Miami Beach                                          921    Tavares
+690    North Port                                                 925    Temple Terrace
+691    North Redington Beach                                      926    Tequesta
+693    Oakland Park                                               930    Titusville
+695    Ocala                                                      938    Valparaiso
+698    Ocean Ridge                                                941    Venice
+701    Ocoee                                                      944    Vero Beach
+706    Okeechobee                                                 946    Village of North Palm Beach
+709    Oldsmar                                                    966    West Palm Beach
+722    Orange Park                                                978    Wilton Manors
+725    Orlando                                                    980    Windermere
+728    Ormond Beach                                               984    Winter Garden
+736    Oviedo                                                     985    Winter Haven
+743    Palatka                                                    986    Winter Park
+744    Palm Bay
+746    Palm Beach Gardens
+                                                                  In addition to completing Schedule XII, you must answer
+747    Palm Beach Shores
+                                                                  Question B on Page 2.
+748    Palm Coast
+754    Panama City
+                                                                  Subtotal from Page 7.......................1.
+755    Panama City Beach
+761    Parkland
+                                                                  Subtotal from Page 8.......................2.
+770    Pembroke Pines
+773    Pensacola                                                  Total Tax . .........................................3.
+776    Perry                                                      [Line 1 plus Line 2 times 1.85% (0.0185).
+787    Pinellas Park                                              Enter here and on Page 1, Line 6] (If zero or less, enter 0)
+789    Plantation
+790    Plant City
+796    Pompano Beach                                               Use the physical location of the property when
+801    Port Orange                                                 allocating premiums to the fire control district or
+811    Punta Gorda
+816    Quincy                                                      municipality. Do NOT use ZIP codes. For more
+824    Redington Beach                                             information, see instructions.
+825    Redington Shores
+                                                                                                   DR-908
+                                                                                                  R. 01/26
+                                                                                               Page 9 of 12
+
+
+Name__________________________________ FEIN_ _____________________________ Florida Code ____________
+SCHEDULE XIII - A			             MUNICIPAL POLICE OFFICERS' RETIREMENT TRUST FUND
+                                          Total Taxable                                   Total Taxable
+Code              Municipality                            Code             Municipality
+                                           Premiums                                        Premiums
+ 106   Altamonte Springs                                  432 Hallandale Beach
+ 118   Apopka                                             442 Hialeah
+ 119   Arcadia                                            443 Hialeah Gardens
+ 128   Atlantic Beach                                     458 Holly Hill
+ 130   Auburndale                                         459 Hollywood
+ 132   Aventura                                           461 Holmes Beach
+ 134   Avon Park                                          464 Homestead
+ 141   Bal Harbour Village                                472 Howey-in-the-Hills
+ 148   Bartow                                             477 Indialantic
+ 151   Bay Harbor Island                                  479 Indian Harbour Beach
+ 167   Belleair                                           480 Indian River Shores
+ 169   Belleview                                          481 Indian Shores
+ 183   Boca Raton                                         491 Jacksonville (Consol.)
+ 189   Bowling Green                                      492 Jacksonville Beach
+ 191   Boynton Beach                                      501 Jupiter
+ 192   Bradenton                                          505 Key Biscayne
+ 203   Brooksville                                        509 Key West
+ 222   Cape Coral                                         515 Kissimmee
+ 229   Casselberry                                        524 Lady Lake
+ 251   Clearwater                                         526 Lake Alfred
+ 253   Clermont                                           530 Lake City
+ 257   Cocoa                                              536 Lake Helen
+ 258   Cocoa Beach                                        539 Lake Mary
+ 265   Cooper City                                        544 Lake Wales
+ 268   Coral Gables                                       545 Lake Worth Beach
+ 270   Coral Springs                                      546 Lakeland
+ 278   Crescent City                                      551 Lauderhill
+ 279   Crestview                                          552 Lantana
+ 287   Dade City                                          553 Largo
+ 288   Dania Beach                                        560 Leesburg
+ 290   Davenport                                          579 Longwood
+ 292   Davie                                              590 Lynn Haven
+ 293   Daytona Beach                                      595 Madison
+ 296   Deerfield Beach                                    596 Maitland
+ 298   Deland                                             604 Marco Island
+ 301   Delray Beach                                       607 Marianna
+ 317   Dunnellon                                          618 Medley
+ 326   Eatonville                                         620 Melbourne
+ 331   Edgewater                                          621 Melbourne Beach
+ 349   Eustis                                             626 Miami
+ 359   Fernandina Beach                                   627 Miami Beach
+ 361   Flagler Beach                                      628 Miami Shores Village
+ 371   Fort Lauderdale                                    629 Miami Springs
+ 374   Fort Myers                                         640 Milton
+ 377   Fort Pierce                                        645 Miramar
+ 379   Fort Walton Beach                                  649 Monticello
+ 384   Frostproof                                         655 Mount Dora
+ 387   Gainesville                                        666 Naples
+ 400   Golden Beach                                       671 Neptune Beach
+ 415   Green Cove Springs                                 675 New Port Richey
+ 416   Greenacres                                         676 New Smyrna Beach
+ 425   Gulf Breeze                                        686 North Miami
+ 427   Gulfport                                           Subtotal
+ 431   Haines City
+                                                                                                                             DR-908
+                                                                                                                            R. 01/26
+                                                                                                                       Page 10 of 12
+
+Name__________________________________ FEIN_ _____________________________ Florida Code_____________
+SCHEDULE XIII - B			            MUNICIPAL POLICE OFFICERS' RETIREMENT TRUST FUND
+                                         Total Taxable                                                             Total Taxable
+Code             Municipality                            Code                      Municipality
+                                          Premiums                                                                  Premiums
+ 687   North Miami Beach                                 926     Tequesta
+ 690   North Port                                        930     Titusville
+ 693   Oakland Park                                      936     Umatilla
+ 695   Ocala                                             938     Valparaiso
+ 701   Ocoee                                             941     Venice
+ 706   Okeechobee                                        944     Vero Beach
+ 722   Orange Park                                       946     Village of North Palm Beach
+ 725   Orlando                                           947     Village of Palm Springs
+ 728   Ormond Beach                                      954     Wauchula
+ 736   Oviedo                                            963     West Melbourne
+ 743   Palatka                                           966     West Palm Beach
+ 744   Palm Bay                                          976     Williston
+ 746   Palm Beach Gardens                                978     Wilton Manors
+ 752   Palmetto                                          984     Winter Garden
+ 754   Panama City                                       985     Winter Haven
+ 755   Panama City Beach                                 986     Winter Park
+ 761   Parkland
+ 770   Pembroke Pines
+ 773   Pensacola
+                                                         In addition to completing Schedule XIII, you must answer
+ 776   Perry
+                                                         Question B on Page 2.
+ 787   Pinellas Park
+ 789   Plantation
+                                                         Subtotal from Page 9.......................1.
+ 790   Plant City
+ 796   Pompano Beach
+                                                         Subtotal from Page 10.....................2.
+ 801   Port Orange
+ 807   Port St. Lucie                                    Total Tax ...........................................3.
+ 811   Punta Gorda                                       [Line 1 plus Line 2 times 0.85% (0.0085).
+ 816   Quincy                                            Enter here and on Page 1, Line 7] (If zero or less, enter 0)
+ 831   Riviera Beach
+ 836   Rockledge
+ 839   Royal Palm Beach
+ 846   St. Augustine
+ 849   St. Cloud
+ 855   St. Petersburg
+ 856   St. Pete Beach
+ 865   Sanford
+ 867   Sanibel
+ 869   Sarasota
+ 870   Satellite Beach
+ 873   Sebastian
+ 874   Sebring
+ 894   South Miami
+ 900   Starke
+ 909   Sunrise
+ 911   Surfside                                                   Use the physical location of
+ 912   Sweetwater
+ 916   Tallahassee
+                                                                  the property when allocating
+ 918   Tampa                                                      premiums. Do NOT use ZIP
+ 919   Tamarac
+ 920   Tarpon Springs
+                                                                  codes. For more information,
+ 921   Tavares                                                    see instructions.
+ 925   Temple Terrace
+                                                                                                                             DR-908
+                                                                                                                             R. 01/26
+                                                                                                                        Page 11 of 12
+
+
+Name__________________________________ FEIN_ _____________________________ Taxable Year ____________
+SCHEDULE XIV                                     RETALIATORY TAX COMPUTATION
+                                                                                                      Column A        Column B
+                                                                                                       State of        State of
+                                                                                                       Florida*     Incorporation*
+   1. Net Premium Tax Due (Page 1, Line 3 plus Line 5. See note below)
+   2. 80% of Salary Tax Credit Taken (Page 3, Schedule III, Line 5)
+   3. Total Corporate Income Tax (See note below)
+   4. Intentionally Left Blank
+   5. Firefighters’ Pension Trust Fund
+   6. Municipal Police Officers' Retirement Trust Fund
+        Florida Insurance Guaranty Association (FIGA) (Assessments on the Property Portion of
+   7.
+        Insurance Premiums only)
+   8. Fire Marshal Taxes
+   9. Annual and Quarterly Statement Filing Fees
+ 10. Annual License Tax and Certificate of Authority
+ 11. Agents' Fees
+ 12. Other Taxes and Fees (Include Schedule)
+ 13. Workers' Compensation Credit
+ 14. Total (Sum of Lines 1 through Line 13)
+        Retaliatory Tax Due [Line 14, Column B (State of Incorporation) minus Line 14, Column A
+ 15.
+        (State of Florida). Enter here and on Page 1, Line 8.]*
+NOTE: Compute Column B using the state of incorporation’s tax law to determine tax owed using Florida premiums,
+      personnel, and property. Attach all applicable returns and schedules.
+* If zero or less, enter -0-
+
+SCHEDULE XV                                                  NOT USED
+
+
+
+SCHEDULE XVI                             SURCHARGE ON COMMERCIAL/RESIDENTIAL POLICIES
+
+                                          Policies Subject to Surcharge
+         Type of Policy                         (sum of 4 quarters)                          Rate                 Surcharge Due
+
+
+A.      Commercial                                                                         X $ 4.00          A.
+
+
+B.      Residential                                                                        X $ 2.00          B.
+
+Total Surcharge Due for the Calendar Year (Total A + B). *Enter here and include on Page 1, Line 10
+with total from Schedule XVII.
+* The Total Surcharge Due should be greater than the sum of the first three quarters reported on Forms DR-907.
+
+SCHEDULE XVII                         PAYMENT DUE FROM FLORIDA LIFE AND HEALTH
+                                  INSURANCE GUARANTY ASSOCIATION (FLAHIGA) REFUND
+  1. Total payment due from FLAHIGA refunds received this year, if any, and previously claimed as credit.
+     Enter here and include on Page 1, Line 10 with total from Schedule XVI. (See Instructions)
+                                                                                                                 DR-908
+                                                                                                                R. 01/26
+                                                                                                           Page 12 of 12
+
+
+
+
+                                               References
+The following documents were mentioned in this form and are incorporated by reference in the rules indicated below.
+                         The forms are available online at floridarevenue.com/forms.
+
+     Form RT-6             Employer’s Quarterly Report                            Rule 73B-10.037, F.A.C.
+
+     Form RTS-71           Quarterly Concurrent Employment Report                 Rule 73B-10.037, F.A.C.
+
+     Form F-1120           Florida Corporate Income/Franchise Tax Return          Rule 12C-1.051, F.A.C.
+
+     Form DR-907           Florida Insurance Premium Installment Payment          Rule 12B-8.003, F.A.C.
+

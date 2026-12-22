@@ -1,0 +1,933 @@
+                                                 Instructions for Filing                                               DR-309631N
+                                                                                                                           R. 01/24
+                                                                                                                 Rule 12B-5.150, F.A.C.
+                                       Terminal Supplier Fuel Tax Return                                                Effective 01/24
+                                                                                                                          Page 1 of 14
+                                                    For Calendar Year 2024023
+
+
+
+General Information                                                Electronic Submission Penalty - This penalty is imposed if
+                                                                   a licensed terminal supplier remitted more than $5,000 in tax
+Who Must File? - Terminal suppliers with facilities in             during the State of Florida’s prior fiscal year (July 1 through
+Florida who transfer, exchange, loan, sell, or blend gasoline,     June 30) and did not file or pay electronically in the current
+gasohol, denatured ethanol, diesel, or aviation fuel and           year. Any taxpayer who operates two or more places of
+terminal suppliers with facilities outside Florida who sell fuel   business for which returns are required to be filed with the
+destined for sale or use in Florida.                               Department must combine the tax payments for all such
+                                                                   locations to determine whether they are obligated under
+Generally, terminal suppliers are those fuel tax licensees         the $5,000 threshold. A $10 penalty per month may be
+who import gasoline, gasohol, denatured ethanol, diesel, or        assessed if a terminal supplier has tax remittance greater
+aviation fuel into Florida by vessel or pipeline; who place fuel   than $5,000 and did not file or pay electronically.
+products into storage at a terminal registered under
+(s.) 4101 of the Internal Revenue Code; and sell fuel through      Enroll to file and pay electronically at
+the loading rack at such terminal to their customers.              floridarevenue.com/taxes/eEnroll.
+Terminal suppliers may:                                            Licensed Terminal Suppliers must file their return using
+1. Receive fuel from, or exchange fuel with, other terminal        Extensible Markup Language (XML), as provided in the
+   suppliers above the rack.                                       Motor Fuel Taxes XML User Guide for efile Developers and
+2. Sell fuel to wholesalers.                                       Transmitters (Form DR-309652). This guide is available at
+3. Sell fuel to licensed wholesalers, wholesalers who              floridarevenue.com/forms in the Fuel and Pollutant
+   import or export, or exporters.                                 Taxes section.
+4. Export fuel direct from the terminal.
+5. Sell fuel to retail dealers or end-users.                       Upon receipt of your electronic file the Department will
+6. Sell fuel to the U.S. Government.                               provide two documents on Secure Net:
+7. Sell fuel to farmers and commercial fishermen.                  •   File Receipt
+8. Blend products at the loading rack where the blended            •   Manifest
+   product is used to propel a vehicle, vessel, or aircraft.
+                                                                   File Receipt will be provided immediately and notify you that
+Terminal suppliers can import tax-free gasoline, gasohol,          your file has been uploaded into Secure Net.
+denatured ethanol, diesel, or aviation fuel products by
+vessel or pipeline; place the tax-free fuel in storage at a        Manifest will be available within 24 to 48 hours of the file
+terminal; and collect state taxes as the fuel is removed           receipt. This document provides a detailed list of exceptions
+through the loading rack. Terminal suppliers must not collect      that were discovered during the review of your receipt
+county taxes above the minimum on gasoline, gasohol, or            and disbursement schedules. Exceptions are listed as
+denatured ethanol sold, except on sales to retail dealers or       compliance notices or critical errors.
+end-users. A terminal supplier must have a pollutants license
+to conduct business in Florida.                                    Return Due Date: Your tax return is due to the Department
+                                                                   on the 1st day of the month following the collection period.
+File and Pay Electronically: Licensed terminal suppliers           Returns filed electronically will be considered late if they are
+are required to file and pay electronically. There are two         not received by the Department or its agent on or before
+different penalties that may be assessed under Florida             the 20th day of each month. If the Department has issued
+law that pertain to the electronic submission of a return or       you a waiver from filing electronically, your return must be
+payment. Each penalty stands on its own and is in addition         postmarked or delivered in person to the Department on
+to any other penalty imposed by Florida law.                       or before the 20th day of the month following the collection
+                                                                   period. If the 20th day is a Saturday, Sunday, state or federal
+Tracking Systems Reporting Requirements Penalty -                  holiday, electronic and paper returns will be accepted as
+This penalty is assessed if a licensed terminal supplier does      timely if filed on the next business day.
+not use the Department’s web application to file their return,
+or if the information submitted with the return is incorrect or    Payment Due Date: You must initiate your electronic
+not in the proper format. A licensed terminal supplier who         payment and receive a confirmation number no later
+does not file properly will be notified by the Department in       than 5 p.m. ET on the business day prior to the 20th.
+writing. The licensed terminal supplier will have three months     You must send electronic payments on or before the
+from the date of notification to file electronically or correct    initiation deadlines. Check the Florida eServices Calendar
+any identified errors. After the three-month period ends, a        of Electronic Payment Deadlines, Form DR-659. Visit
+penalty of $5,000 will be imposed each month the identified        floridarevenue.com/taxes/filepay for information on filing
+error(s) remain(s) uncorrected.                                    and paying taxes electronically.
+                                                                                                                     DR-309631N
+                                                                                                                         R. 01/24
+                                                                                                                     Page 2 of 14
+
+Late Returns: If your payment or return is late, no collection   Biodiesel (B100): Except for local governments who
+allowance is authorized. In addition to all other penalties, a   produce biodiesel for self-consumption, biodiesel
+delinquency penalty of 10% of any tax due will be added for      manufacturers must be licensed and file returns as
+each month, or portion of a month, the return is late. The       wholesalers. Any person importing untaxed biodiesel must
+maximum penalty is 50% and the minimum is $10, even if           be licensed as an importer. Licensed terminal suppliers
+you file a tax return with no tax due. Florida law provides a    meet the licensing requirements to manufacture or import
+floating interest rate for late payment of taxes due. Interest   biodiesel, and report their biodiesel imports or production
+rates, including daily rates, are updated semiannually on        on the terminal supplier return. Biodiesel is defined as diesel
+January 1 and July 1 of each year. The updated rates are         and products labeled or marketed as biodiesel, including
+published in Tax Information Publications (TIPs) and posted      products known as “B100,” that have not been blended
+at floridarevenue.com/taxes/rates.                               with petroleum diesel. These products are taxable at the
+                                                                 diesel fuel rate when produced in or imported into Florida
+Tax Rates: The applicable tax rates are entered by the           in the same manner as petroleum diesel. Report unblended
+Department. The state tax rate on fuel and the county fuel       biodiesel as Product Type B00, and include it on your tax
+tax rates imposed by counties, as provided in sections (ss.)     return in Column B with undyed petroleum diesel.
+206.41, 206.87, 206.9825, 212.05, and 212.08(4), Florida
+Statutes (F.S.), are published annually in TIPs and posted at    Dyed Biodiesel (B100): Biodiesel dyed to the specifications
+floridarevenue.com/taxes/rates.                                  of s. 206.8741, F.S., is exempt from diesel fuel tax. Report
+                                                                 dyed biodiesel as Product Type D00. Include totals from the
+Collection Allowance: If you timely file your return and         receipts and disbursements schedules on the tax return in
+pay the tax due, you are entitled to receive a collection        Column C, with the totals of dyed petroleum diesel products
+allowance, as provided in ss. 206.43, 206.97, and 206.91,        and dyed kerosene.
+F.S. The rate factors used to calculate the collection
+allowance are entered by the Department and published            Biodiesel Blends (167): A biodiesel blend is defined as
+annually in TIPs. Rates are posted at                            undyed biodiesel blended with petroleum diesel (i.e., B05).
+floridarevenue.com/taxes/rates.                                  Report all biodiesel blends as undyed diesel fuel (Product
+                                                                 Type 167), on the tax return in Column B with pure undyed
+Supplemental Returns: If you must correct a previously           petroleum diesel and pure undyed biodiesel. See Schedule
+filed fuel tax return or supporting schedule information,        2B (“Diesel Blends”) for instructions on reporting undyed
+please contact Taxpayer Services at 850-488-6800 to              biodiesel and undyed diesel blends.
+obtain specific supplemental return instructions and forms.
+                                                                 Dyed Biodiesel Blends (227): A dyed biodiesel blend is
+Note: A supplemental return is any data reported to the          defined as dyed biodiesel blended with dyed petroleum
+Florida Department of Revenue that adjusts or corrects           diesel (i.e., D05). Dyed biodiesel blends must be dyed to the
+an original return. The values listed within a supplemental      specifications of s. 206.8741, F.S., to be exempt from diesel
+return must reflect the difference between the original and      fuel tax. Report dyed biodiesel blends as Product Type 227.
+any previously filed supplemental return(s) and the corrected    Report totals from the receipts and disbursements
+return. Corrections to understated gallons or additional         schedules on the tax return in Column C, with the totals of
+transactions not included on the original return must be         dyed petroleum and dyed kerosene products.
+reported as positive values. Erroneously reported gallons or
+overstated transactions included on the original return must     Ethanol Blends: Ethanol blends are taxable products
+be reported as negative values.                                  resulting from a blend of gasoline and ethanol to create
+                                                                 a fuel grade ethanol. Fuel grade ethanol is defined as
+Reporting of Kerosene, Biodiesel, and Ethanol                    ethanol blended with at least 1.97% gasoline by volume to
+Product Types                                                    render the product unsuitable for human consumption. See
+                                                                 Schedule 2B (Gasoline Blends) for instructions on reporting
+Undyed Kerosene: Undyed kerosene is taxable at the               gasoline and ethanol blends.
+aviation fuel tax rate at the time it is removed from the
+terminal rack. Report all grades of undyed kerosene              Note: Report denatured ethanol as Product Type E00 on
+(except jet fuel) as Product Type 142. Report totals from the    the tax return in Column A with gasoline and gasohol.
+receipts and disbursements schedules on the tax return in
+Column D with jet fuel and aviation gasoline.                    Gasohol (124): “Gasohol” means a mixture of gasoline
+                                                                 blended with ethanol and includes what is commonly known
+Dyed Kerosene: Kerosene dyed to the specifications of            and sold as ethanol blended fuel, which contains not more
+s. 206.8741, F.S., is exempt from aviation fuel tax. Report      than 91% gasoline by volume, and the ethanol content must
+dyed kerosene as Product Type 072. Include totals from           not be less than 9% by volume. Gasohol is a reportable
+the receipts and disbursements schedules for Product Type        product liable for the motor fuel tax administered under Part I,
+072 on the tax return in Column C with dyed diesel products      Chapter 206, F.S. Report gasohol as Product Type 124,
+and dyed biodiesel.                                              and include it on your tax return in Column A with gasoline.
+                                                                 See Schedule 2B for instructions on reporting gasohol.
+                                                                                                                       DR-309631N
+                                                                                                                           R. 01/24
+                                                                                                                       Page 3 of 14
+
+Line-by-Line Instructions
+                                                                   Line 6: Ending Physical Inventory – The total for each
+Lines 1 through 26 are on Page 4 of the return.                    product in storage must agree with the physical inventory at
+Do not make entries in shaded areas.                               the end of the month.
+
+When reporting less than 0.50 gallons, round down to               Line 7: Net Gallons – Enter the amounts from Page 5,
+the nearest whole gallon, if 0.50 or more, round up to the         Section II, Line 14 (Columns A, B, and D).
+nearest whole gallon.
+                                                                   Line 8: Tax-Paid Purchases – Enter the amounts from
+Line 1: Beginning Physical Inventory – Report the                  Page 5, Section I, Line 2 (Columns A, B, and D). Total tax-
+beginning inventory of:                                            paid purchases must agree with the detail information shown
+•   Gasoline and gasohol in Column A.                              on Schedule 1A.
+•   Undyed diesel fuel, including biodiesel products, in
+    Column B.                                                      Line 9: Taxable Gallons – Subtract Line 8 from Line 7 and
+•   Dyed diesel fuel, dyed biodiesel, and dyed kerosene in         enter the results in Columns A, B, and D.
+    Column C.
+•   And aviation fuel and undyed kerosene in Column D.             Line 10: Gasoline and Diesel – Multiply the gallons on
+                                                                   Page 4, Line 9, Columns A and B, by the tax rate and enter
+The amounts entered on Line 1 must be the same as the              the result in the appropriate column.
+amounts from Line 6 of the previous month’s return.
+Note: Chapter 206, F.S., defines all undyed kerosene, or           Note: The minimum local option tax has been added to
+diesel #1, as an aviation fuel, subject to the aviation fuel       the state taxes to create a statewide tax rate. This rate for
+tax. Any undyed kerosene, diesel #1, jet fuel, or similar          gasoline includes both state taxes and the minimum local
+product is subject to aviation fuel tax when removed from          option tax in all counties.
+storage through the terminal rack or upon import into Florida
+other than by bulk transfer. Terminal suppliers beginning          Line 11: Aviation – Multiply the gallons on Page 4, Line 9,
+and ending inventory of aviation fuel must reflect gallons of      Column D, by the tax rate and enter the result.
+undyed kerosene, diesel #1, jet fuel or similar product.
+                                                                   Line 12: Collection Allowance
+Do not include inventories of fuel stored at retail service        •   Gasoline – Multiply the tax due on gasoline from
+stations in the beginning or ending inventories on the tax             Page 4, Line 10, Column A, by the gasoline collection
+return. The local option taxes are collected at the time of            allowance rate on Line 12 and enter the result in
+sale, delivery, or consignment to retail dealers, resellers,           Column A.
+and end-users. Local option taxes are reported on                  Note: The collection allowance rate on Line 12 takes into
+Schedule 11 (Pages 11 and 12).                                     account both state tax and minimum local option tax on
+                                                                   gasoline.
+Line 2: Receipts – Enter the amounts from Page 5,                  •   Aviation – Multiply the tax due on aviation fuel from
+Section 1, Line 8 (Columns A, B, C, and D). Total receipts             Page 4, Line 11, Column D, by the aviation fuel tax rate
+must agree with the detail information provided in                     on Line 12 and enter the result in Column D.
+Schedules 1A, 1B, 2A, 2B, 3A, and 3B (Pages 7 and 8).
+                                                                   Note: Terminal suppliers and importers must share 50% of
+Line 3: Disbursements – Enter the amounts from Page 5,             the collection allowance with purchasers who have a valid
+Section II, Line 15 (Columns A, B, C, and D). Total                wholesaler’s or terminal supplier’s license.
+disbursements must agree with the detail information shown
+in Schedules 5A, 5B, 5HW, 5LO, 6A, 6B, 6C, 7A, 7B, 7C, 7D,         Line 13: Collection Allowance – Diesel – Multiply the tax
+8, 10 (Pages 9 and 10), and Schedule 11 (Pages 11 and 12).         due on undyed diesel from Page 4, Line 10, Column B, by
+                                                                   the collection allowance rate on Line 13 and enter the result
+The total receipts of dyed diesel fuel (in Column C) will equal    in Column B.
+the combined total of high sulfur diesel - dyed (Product
+Type 226) and low sulfur diesel, biodiesel, and kerosene           Note: Terminal Suppliers and Importers must share 50% of
+which has been dyed at the terminal rack and converted             the collection allowance with purchasers who have a valid
+from undyed products to dyed products and reported as a            wholesaler’s or terminal supplier’s license.
+disbursement of undyed product on Schedule 6A.
+                                                                   Line 14: Net State Fuel Tax Due
+Line 4: Transfers – Not required for Florida reporting             •   Gasoline or gasohol (Column A) – Subtract Line 12 from
+purposes.                                                              Line 10 and enter the result in Column A.
+                                                                   •   Undyed diesel fuel (Column B) – Subtract Line 13 from
+Line 5: Gain or Loss – Enter the number of gallons gained              Line 10 and enter the result in Column B.
+or lost as a result of temperature variation in terminal storage   •   Aviation fuel (Column D) – Subtract Line 12 from Line 11
+for each product sold. This is for inventory reconciliation            and enter the result in Column D.
+only. The tax is computed on net whole gallons.
+                                                                                                                   DR-309631N
+                                                                                                                       R. 01/24
+                                                                                                                   Page 4 of 14
+
+Note: If you are filing a paper return, once you complete      Lines 27 through 33 are found on Page 3 of the Terminal
+Schedule 5LO (Pages 9 and 10), carry the information           Supplier Fuel Tax Return.
+by product type (065 – Gasoline, 124 – Gasohol, E00 –
+Denatured Ethanol) to the appropriate county listed on         Line 27: Ultimate Vendor Credits – Enter the amount from
+Schedule 11 before you complete Lines 15 through 18.           Schedule 12, Page 13, Line 25.
+
+See Page 9 of these instructions for completing                Line 28: Credit Memos Issued by DOR – If you have
+Schedule 5LO and Page 11 of these instructions for             received a Credit Memorandum(s) from the Department
+completing Schedule 11.                                        for overpayment of prior taxes, enter the total from such
+                                                               memorandum(s).
+If you file your return by Extensible Markup Language (XML)
+we will transfer the information reported on each Schedule     Line 29: Other Allowed Credits – Enter the amount from
+5LO to Schedule 11 for you.                                    Schedule 13B, Page 17, Line 15.
+
+Line 15: Local Option Tax Entitled to Collection               Line 30: Tax Due with Return – Add Lines 27, 28, and 29,
+Allowance – Gasoline – Enter the total amount of tax from      and subtract the total from Line 26. Enter the result here.
+Schedule 11, Page 12, Column C.
+                                                               Line 31: Penalty – If your return is late, compute penalty
+Line 16: Collection Allowance – Gasoline Local Option          as indicated on Page 1 under “Late Returns” and enter the
+Tax – Multiply Line 15 by the collection allowance rate and    result.
+enter the result in Column A.
+                                                               Line 32: Interest – If your tax payment is late, compute
+Line 17: Local Option Tax Not Entitled to Collection           interest as indicated on Page 1 under “Late Returns” and
+Allowance – Enter the total amount of tax from                 enter the result.
+Schedule 11, Page 12, Column E.
+                                                               Line 33: Total Due with Return – Add the amounts from
+Line 18: Total Local Option Tax Due – Subtract Line 16         Lines 30, 31, and 32, and enter the result. This is the amount
+from Line 15, add Line 17, and enter the result in Column A.   due with the return.
+
+Line 19: Local Option Tax Entitled to Collection                         You Must Sign and Date Your Return.
+Allowance – Diesel – Multiply Line 9, Column B, by the tax
+rate and enter the result in Column B.                                         Schedule Instructions
+Line 20: Collection Allowance – Diesel Local Option Tax        Complete your receipt and disbursement schedules prior to
+– Multiply the tax from Line 19, Column B, by the collection   completing Sections I and II of your return.
+allowance rate and enter the result in Column B.               You are required to file a separate receipt and disbursement
+                                                               schedule for each schedule and product type combination
+Line 21: Local Option Tax Not Entitled to Collection           you report. If you do not file a complete return, including
+Allowance – Diesel – Multiply the taxable gallons from         all schedules, a $200 penalty will be assessed. This
+Line 9, Column B, by the tax rate and enter the result in      penalty is in addition to all other penalties.
+Column B.
+                                                               Note: Do not enter information in shaded areas. If you
+Line 22: Total Local Option Tax Due – Diesel – Subtract        report:
+Line 20 from Line 19, add Line 21, and enter the result in     •   Less than 0.50 gallons, round down to the nearest whole
+Column B.                                                          gallon.
+                                                               •   0.50 gallons or more, round up to the nearest whole
+Line 23: Total Tax Due – Gasoline – Add Line 14, Column            gallon.
+A, to Line 18, Column A, and enter the result in Column A.
+                                                               Schedule of Receipts (Pages 7 and 8)
+Line 24: Total Tax Due – Diesel – Add Line 14, Column B,       Use this schedule to report receipts of fuel for the collection
+to Line 22, Column B and enter the result in Column B.         period on a transaction-by-transaction basis.
+
+Line 25: Total Tax Due – Aviation – Enter the amount from      Schedule Type/Product Type
+Line 14, Column D.                                             Complete a separate schedule type for each product type
+                                                               you report. Enter one of the receipt schedule types from the
+Line 26: Combined Gasoline, Diesel, and Aviation Fuel          Schedule of Receipts Table with the appropriate product
+Tax Due – Add Line 23, Column A, Line 24, Column B, and        type found in the Table of Product Types. Both tables are
+Line 25, Column D, and enter the result in Column D. Enter     located on page 13 of these instructions.
+this total on Page 3, Line 26.                                 Company Name, FEIN, and Collection Period Ending
+                                                               Enter the appropriate information on each schedule page for
+                                                               the terminal supplier shown on the front of the tax return.
+                                                                                                                         DR-309631N
+                                                                                                                             R. 01/24
+                                                                                                                         Page 5 of 14
+
+Column Instructions                                                  •   Enter the invoice number if the product was not shipped
+                                                                         from one location to another but placed directly into a
+Columns (1) and (2): Carrier – Enter the name and FEIN of                supply tank of a motor vehicle or mobile tank.
+the company that transports the product.
+                                                                     Column (9): Net Gallons
+Column (3): Mode of Transport – Enter the mode of                    •  Enter the net amount of whole gallons received.
+transport using one of the following:                                •  Calculate and enter a grand total for Column 9 on the
+     B = Barge                                                          last page of each schedule.
+     BA = Book Adjustment (change in product type, e.g.,             •  Carry the total of each receipt to Page 5, Section I, and
+           gasoline to gasohol)                                         enter in the box matching the appropriate schedule and
+     J = Truck                                                          product type.
+     PL = Pipeline
+                                                                     Columns (10) and (11): Not required for Florida reporting
+     R = Rail
+                                                                     purposes.
+     S = Ship
+     ST = Stock Transfer-Exchanges (Use ST to report
+           a transfer of ownership of reportable product             Schedule Type Identifying Information
+           from one terminal supplier to another terminal
+           supplier or position holder within a terminal or          Schedule 1A – Gallons Received – Florida Tax Paid
+           bulk plant.)                                              Use this schedule to provide transaction detail on over
+                                                                     the rack receipts of tax-paid fuel from wholesalers and
+Column (4): Point of Origin/Destination – Select and enter           terminal suppliers.
+one of the following to report the point of origin and the point     •    Complete this schedule for all gasoline, gasohol,
+of destination.                                                           denatured ethanol, diesel, and aviation fuel acquired,
+                                                                          blended, or transported into Florida.
+Option 1. When the origin or destination is a terminal               •    List the receipt of all fuel on which Florida tax was
+(either inside or outside Florida), use the Internal Revenue              charged or accrued at the time of purchase.
+Service (IRS) terminal code to identify the point of origin or       •    Carry the total to Page 5, Section I, Line 2.
+destination.
+                                                                     Schedule 1B – Gallons Received from Supplier for
+Option 2. When the origin or destination is a non-terminal           Export – Other State’s Taxes Paid
+(bulk storage) location in Florida, use the Florida Department       Complete this schedule in detail if you purchased fuel from
+of Environmental Protection (DEP) facility number to identify        a licensed terminal supplier, paid the other states tax to your
+the point of origin or destination. If the origin or destination     supplier, and immediately sold the product to a licensed
+is a location in Florida, but is neither a terminal nor a facility   exporter for export to a destination outside of Florida.
+required to be registered with the DEP (such as a portable
+storage tank), use the standard state abbreviation, “FL.”            Note - The exemption provided in this schedule is valid only
+                                                                     under the following circumstances:
+Option 3. When the origin or destination is a non-terminal           •   You notified your supplier and the terminal operator 		
+(bulk storage) location outside Florida, use the standard                that the fuel was being exported outside of Florida.
+state abbreviation to identify the point of origin or destination    •   You are licensed in the state of destination and the
+if the point of origin or destination is within the U.S. or a U.S.       license number was provided to your supplier.
+protectorate; all other non-U.S. points use “ZZ.”                    •   The licensed exporter has not been barred from making
+                                                                         tax-free exports.
+Columns (5) and (6): Acquired From/Seller’s Name/FEIN                •   A corresponding entry for each transaction reported on
+– Enter the name and FEIN of the company from which the                  this schedule was entered on schedule 6C.
+  product was acquired.                                              Carry the total to Page 5, Section 1, Line 3.
+
+Column (7): Date Received – Enter the date you received              Schedule 2A – Gallons Received from Licensed
+the product.                                                         Supplier – Florida Tax Unpaid (Imports/Internal
+                                                                     Exchanges)
+Column (8): Document Number                                          Terminal suppliers who receive fuel products through
+•  Enter the identifying number from the manifest issued             purchases, exchanges, or loans with other terminal
+   at the terminal if the product was removed over the               suppliers, or from their out-of-state terminals are required
+   rack. If a manifest was not issued by the terminal, use           to complete and include this schedule with the Terminal
+   the identifying number from the manifest issued by the            Supplier Fuel Tax Return (Form DR-309631).
+   seller.
+•  Enter the pipeline ticket number if the product was               Use this schedule to report the gallons of dyed diesel,
+   moved by pipeline.                                                dyed biodiesel, dyed kerosene, or dyed jet fuel converted
+•  Enter the voyage number if the product was moved by               from your inventory of undyed diesel, undyed biodiesel,
+   ship or barge.                                                    undyed kerosene, or undyed jet fuel by injection of dye
+                                                                                                                      DR-309631N
+                                                                                                                          R. 01/24
+                                                                                                                      Page 6 of 14
+
+at the rack during the reporting period. The gallons of            1a.   Report the receipt of untaxed denatured ethanol to be
+undyed product converted to dyed product are reported                    blended with gasoline on Schedule 2B as Product
+as a disbursement on Schedule 6A with your FEIN as the                   Type E00.
+purchaser. Report corresponding receipts of dyed product
+                                                                         Or
+on Schedule 2A, with your FEIN as the seller. Report the
+mode of transportation on both schedules as BA for Book            1b.   Report the receipt of tax-paid denatured ethanol to
+Adjustment. The document number for both receipts and                    be blended with gasoline on Schedule 1A as Product
+disbursements will be the new product type.                              Type E00.
+
+In addition, use this schedule to report the gallons of aviation   2.    Report the disbursement of denatured ethanol to be
+gasoline converted to highway use gasoline. The gallons of               blended with gasoline on Schedule 6A as Product
+aviation gasoline converted to highway use are reported on               Type E00. This internal disbursement/exchange shows
+Schedule 2A as a receipt of gasoline (Product Type 065)                  the conversion of ethanol (disbursed for blending) to
+and shown as an internal disbursement/exchange of aviation               gasohol for inventory reporting purposes. Report the
+gasoline (Product Type 125) on Schedule 5HW.                             disbursement as a summary roll-up by entering “BA”
+                                                                         in Column 3, “SUM” in Column 9, and the net gallons
+For receipts in out-of-state terminals, report a roll-up total           converted to gasohol in Column 1. Enter 999999991
+of transactions by product type for the month. On Schedule               for all other columns.
+2A, enter “BA” in Column 3, “SUM” in Column 8, and the
+total net gallons converted or transferred in Column 9. Enter            Note: Report denatured ethanol in Column A with
+999999996 for all other columns.                                         gasoline and gasohol (Pages 4 and 5 of the return).
+
+For conversions of untaxed aviation gasoline to highway use,       3.    Report the receipt of denatured ethanol, which is
+report a roll-up total of transactions by product type for the           blended with gasoline, on Schedule 2B as Product
+month. On Schedule 2A, enter “BA” in Column 3, “SUM” in                  Type 124. Report the receipt as a summary roll-up by
+Column 8, and the total net gallons converted or transferred             entering “BA” in Column 3, “SUM” in Column 8, and
+in Column 9. Enter 999999915 for all other columns.                      the net gallons converted to Product Type 124 in
+                                                                         Column 9. Enter 999999991 for all other columns.
+The ultimate sale of aviation gasoline converted to highway              The net gallons reported on Schedule 2B must
+use gasoline will be reported as the sale of gasoline product.           equal the internal disbursement gallons reported on
+For sales to retail stations and end-users, report the total             Schedule 6A.
+gallons on Schedule 5LO and the Retail Local Option Tax
+Worksheet (Schedule 11, Pages 11 and 12). For sales to             4.    Report the disbursement of gasoline, to be blended
+wholesalers and other suppliers, use Schedule 5B.                        with denatured ethanol, on Schedule 6A as Product
+                                                                         Type 065. This internal disbursement/exchange shows
+Complete this schedule in detail for purchases, exchanges,               the conversion of gasoline to gasohol for inventory
+and loans received from other terminal suppliers. Carry the              reporting purposes. Report the disbursement as a
+Schedule 2A total, by product type, to Page 5, Section I,                summary roll-up by entering “BA” in Column 3, “SUM”
+Line 4 of the return.                                                    in Column 9, and the net gallons converted to gasohol
+                                                                         in Column 10. Enter 999999991 for all other columns.
+Schedule 2B – Total Product Received or Blended
+– Florida Tax Unpaid                                               5.    Report the receipt of gasoline, blended with denatured
+You must submit this schedule with your return if you are                ethanol, on Schedule 2B as Product Type 124. Report
+a licensed terminal supplier who adds untaxed products,                  the receipt as a summary roll-up by entering “BA” in
+such as alcohol, natural gasoline, toluene, benzene, and                 Column 3, “SUM” in Column 8, and the net gallons
+waste oil, to increase the volume of motor fuel, diesel fuel,            converted to gasohol in Column 9. The net gallons
+or aviation fuel.                                                        reported on Schedule 2B must equal the internal
+                                                                         disbursement gallons reported on Schedule 6A. Enter
+Report a roll-up total by product type for the month by                  999999991 for all other columns.
+entering “BA” in Column 3, “SUM” in Column 8, and the
+total net gallons transferred or converted to gasoline,            6.    Report the disbursement of the combined gasoline
+diesel, or aviation fuel in Column 9. Enter 999999991 for                and ethanol blend (gasohol) on the appropriate
+all other columns.                                                       disbursement schedule as Product Type 124.
+                                                                         Report this information in detail on a transaction-by-
+Carry the Schedule 2B total, by product type, to Page 5,                 transaction basis.
+Section I, Line 5 of the return.
+                                                                   Gasoline Blends (Other than Gasohol) – Use the following
+Gasohol – Use the following instructions if you blend              instructions if you blend gasoline with untaxed blend
+denatured ethanol with gasoline to expand the gallons              products to expand the gallons of gasoline available for sale
+available for sale or use.                                         or use.
+                                                                                                                      DR-309631N
+                                                                                                                          R. 01/24
+                                                                                                                      Page 7 of 14
+
+1.   Report the receipt of untaxed blend products on                   undyed diesel. Report this information in detail on a
+     Schedule 2B as Product Type 065. Report the receipt               transaction-by-transaction basis.
+     as a summary roll-up by entering “BA” in Column 3,
+     “SUM” in Column 8, and the net gallons in Column 9.         2.    Report the disbursement of the undyed diesel and
+     Enter 999999991 for all other columns.                            untaxed blend product on the appropriate schedule as
+                                                                       Product Type 167. Report this information in detail on
+2.   Report the disbursement of the gasoline and blend
+                                                                       a transaction-by-transaction basis.
+     stock on the appropriate disbursement schedule as
+     Product Type 065. Report this information in detail on
+                                                                 Schedule 3A – Gallons Imported Direct to Customer
+     a transaction-by-transaction basis.
+                                                                 – Florida Tax Unpaid
+                                                                 Terminal suppliers who import and deliver untaxed gasoline,
+Undyed Diesel and Biodiesel Blends – Use the following
+                                                                 gasohol, denatured ethanol, undyed diesel, undyed
+instructions if you blend biodiesel with undyed diesel fuel to
+                                                                 biodiesel, or aviation fuel directly to Florida customers
+expand the gallons of undyed diesel available for sale or use.
+                                                                 without first storing the fuel in a terminal must complete this
+1.    Report the receipt of biodiesel to be blended with
+                                                                 schedule in detail for each receipt. Carry the total from this
+      undyed diesel fuel on the appropriate receipt schedule
+                                                                 schedule to Page 5, Section I, Line 6 of the return.
+      as Product Type B00. Report this information in detail
+      on a transaction-by-transaction basis.
+                                                                 Schedule 3B – Gallons Imported by Bulk Transfer into
+                                                                 Tax-free Storage
+2.   Report the disbursement of biodiesel to be blended
+                                                                 Terminal suppliers who import untaxed gasoline, gasohol,
+     with undyed diesel fuel on Schedule 6A as Product
+                                                                 denatured ethanol, undyed diesel, undyed biodiesel, dyed
+     Type B00. This internal disbursement/exchange shows
+                                                                 diesel, and aviation fuel by vessel or pipeline, directly to a
+     the conversion of biodiesel to undyed diesel fuel for
+                                                                 Florida terminal, must complete this schedule in detail for
+     inventory reporting purposes. Report the disbursement
+                                                                 each receipt. Carry the total from this schedule to Page 5,
+     as a summary roll-up by entering “BA” in Column 3,
+                                                                 Section I, Line 7 of the return.
+     “SUM” in Column 9, and the net gallons converted to
+     undyed diesel in Column 10. Enter 999999991 for all
+     other columns.                                              Schedule of Disbursements (Pages 9 and 10)
+                                                                 Use this schedule to report disbursements of fuel for the
+3.   Report the receipt of biodiesel, which is blended           collection period.
+     with undyed diesel fuel, on Schedule 2B as Product
+     Type 167. Report the receipt as a summary roll-up by        Schedule Type/Product Type
+     entering “BA” in Column 3, “SUM” in Column 8, and the       Complete a separate schedule type for each product
+     net gallons converted to Product Type 167 in Column 9.      type you report. Enter one of the disbursement schedule
+     The net gallons reported on Schedule 2B must equal          types from the Schedule of Disbursements Table with the
+     the internal disbursement gallons reported on Schedule      appropriate product type found in the Table of Product
+     6A. Enter 999999991 for all other columns.                  Types. Both tables are located on page 13 of these
+                                                                 instructions.
+4.   Report the receipt of undyed diesel fuel, which is
+     blended with biodiesel, on the appropriate schedule of      Company Name, FEIN, and Collection Period Ending
+     receipts as Product Type 167. Report this information       Enter the appropriate information on each schedule page
+     in detail on a transaction-by-transaction basis.            for the reporting terminal supplier shown on the front of the
+                                                                 tax return.
+5.   Report the disbursement of the biodiesel and undyed
+     diesel fuel blend on the appropriate disbursement                            Column Instructions
+     schedule as Product Type 167. Report this information
+     in detail on a transaction-by-transaction basis.            Columns (1) and (2): Carrier – Enter the name and FEIN of
+                                                                 the company that transports the product.
+Diesel Blends Other Than Biodiesel – Use the following
+instructions if you blend tax-paid undyed diesel fuel with an    Column (3): Mode of Transport – Enter the mode of
+untaxed product, such as waste oil, to expand the gallons of     transport. Use one of the following:
+diesel fuel available for use or sale.                                B = Barge
+1.    Report the receipt of untaxed blend products on                 BA = Book Adjustment (change in product type, e.g.,
+      Schedule 2B as Product Type 167. Report the receipt                    gasoline to gasohol)
+      as a summary roll-up by entering “BA” in Column 3,              J = Truck
+      “SUM” in Column 8, and the net gallons in Column 9.             PL = Pipeline
+      Enter 999999991 for all other columns.                          R = Rail
+                                                                      S = Ship
+     Note: No internal transfer of diesel fuel is required,           ST = Stock Transfer-Exchanges (Use ST to report
+     as in the case of gasoline blended with alcohol, since                 a transfer of ownership of reportable product from
+     the blending of the untaxed product with the tax paid                  one terminal supplier to another terminal supplier
+     undyed diesel does not change the product type from                    or position holder within a terminal or bulk plant.)
+                                                                                                                         DR-309631N
+                                                                                                                             R. 01/24
+                                                                                                                         Page 8 of 14
+
+Column (4): Point of Origin/Destination – Enter the                  consumers, or who use it for fueling their own vehicles must
+location the product was transported from/to. There are              complete this schedule.
+three options you may select from for reporting the point of
+origin or the point of destination.                                  Note: Terminal suppliers who hold inventory of undyed
+                                                                     diesel including undyed biodiesel (B100) below the terminal
+Option 1. When the origin or destination is a terminal
+                                                                     rack (on consignment in retail service stations or in company
+(either inside or outside Florida), use the Internal Revenue
+                                                                     owned stations) must report this fuel as a disbursement
+Service (IRS) terminal code to identify the point of origin or
+                                                                     when it is removed from the terminal.
+destination.
+                                                                     Report sales of undyed diesel to wholesalers, other terminal
+Option 2. When the origin or destination is a non-terminal           suppliers (below the terminal rack), retailers, or end-users in
+(bulk storage) location in Florida, use the DEP facility             detail on a transaction-by-transaction basis.
+number to identify the point of origin or destination. If the
+origin or destination is a location in Florida, but is neither a     Carry the total from this schedule to Page 5, Section II,
+terminal nor a facility required to be registered with the DEP       Line 2 of the return.
+(such as a portable storage tank), use the standard state
+abbreviation, “FL.” Visit floridarevenue.com/taxes/fuel for          Schedule 5B – Gallons Delivered – Florida State Tax
+the Florida Department of Environmental Protection Tank              Only Collected (Gasoline/Aviation)
+Facility Database.                                                   Terminal suppliers who sell gasoline, gasohol, denatured
+Option 3. When the origin or destination is a non-terminal           ethanol, gasoline-blended products, jet fuel, aviation
+(bulk storage) location outside Florida, use the standard            gasoline or kerosene to other terminal supplier, importers,
+state abbreviation to identify the point of origin or destination    or wholesalers must collect state taxes only (including
+if the point of origin or destination is within the U.S. or a U.S.   equalized local option tax), and report these transactions in
+protectorate; all other non-U.S. points use “ZZ.”                    detail as disbursements on this schedule.
+
+Column (5): Not required for Florida reporting purposes.             Carry the total from this schedule to Page 5, Section II,
+                                                                     Line 3 of the return.
+Columns (6) and (7): Sold to/Purchaser’s Name/FEIN
+– Enter the name and FEIN of the company the product                 Note: Do not use Schedule 5B to report disbursements if:
+was sold to.                                                         •  Gasoline, gasohol, denatured ethanol, or any gasoline-
+                                                                        blended product is delivered, sold, or consigned to retail
+Column (8): Date Shipped – Enter the date the product was               service stations; instead use Schedule 5LO.
+shipped.                                                             •  Aviation gasoline is converted to highway use, whether
+                                                                        for sale or use by the supplier in their own vehicles;
+Column (9): Document Number –                                           instead use Schedule 5HW.
+•  Enter the identifying number from the manifest issued at          •  Jet fuel, undyed kerosene, or aviation gasoline is
+   the terminal if the product was removed over the rack.               converted from aviation fuel to diesel for highway use,
+   If a manifest was not issued by the terminal, use the                whether for sale or use by the supplier in their own
+   identifying number from the manifest issued by the seller.           vehicles; instead use Schedule 5HW.
+•  Enter the pipeline ticket number if the product was
+   moved by pipeline.                                                Schedule 5HW – Aviation Fuel Converted for Highway Use
+•  Enter the voyage number if the product was moved by               Use Schedule 5HW to report aviation gasoline for use other
+   ship or barge.                                                    than in an aircraft; and jet fuel or undyed kerosene that is
+•  Enter the invoice number if the product was not shipped           blended with diesel, for highway use. Complete a separate
+   from one location to another but placed directly into a           Schedule 5HW for each product type reported.
+   supply tank of a motor vehicle or mobile tank.
+                                                                     Conversion of Aviation Gasoline for Use Other Than in
+Column (10): Net Gallons – Enter the net amount of whole
+                                                                     an Aircraft: Complete the following steps if you used or sold
+gallons disbursed. Provide a grand total for Column 10 on
+                                                                     aviation gasoline, with an octane rating greater than or equal
+the last page for each schedule type/product type schedule.
+                                                                     to 75 and a lead content less than or equal to 0.05 grams
+Carry the total forward to Page 5, Section II, and enter on
+                                                                     per gallon, for use other than in an aircraft. These steps will
+the line matching the appropriate schedule type total.
+                                                                     allow you to receive a credit of aviation fuel tax and pay the
+Columns (11) and (12): Not required for Florida                      motor fuel tax required by Part 1 of Chapter 206, F.S.
+reporting purposes.                                                  •   Report an internal disbursement of aviation gasoline
+                                                                         (Product Type 125) on Schedule 5HW to show a
+                                                                         reduction of aviation gasoline in inventory.
+Schedule Type Identifying Information                                •   Report internal disbursements used to convert aviation
+Schedule 5A – Diesel Gallons Delivered – All Taxes
+                                                                         gasoline on Schedule 5HW as a roll-up by entering
+Collected (State and Local)
+                                                                         “BA” in Column 3, “SUM” in Column 9, and the total net
+                                                                         gallons converted in Column 10. Enter 999999915 for all
+Terminal suppliers who sell undyed diesel fuel including
+                                                                         other columns.
+undyed biodiesel (B100) to wholesalers, retail dealers, retail
+                                                                                                                            DR-309631N
+                                                                                                                                R. 01/24
+                                                                                                                            Page 9 of 14
+
+•      Carry the Schedule 5HW total to Page 5, Section II,              •   When selling to licensed wholesalers or end-users
+       Line 4, Column D of the return.                                      report the sale/disbursement of undyed diesel (Product
+•      Calculate a credit for Schedule 5HW, aviation fuel                   Type 167) on Schedule 5A.
+       converted for use other than in an aircraft by using
+       Line 4, of the Ultimate Vendor Credits Worksheet                 Schedule 5LO – Gasoline/Gasohol Delivered to Retail
+       (Schedule 12, Page 13).                                          Locations and End-users
+•      Report a receipt of the converted product as gasoline            Report disbursements of gasoline, gasohol, or denatured
+       (Product Type 065) on Schedule 2A.                               ethanol sold through the rack (on consignment in retail
+•      When selling to licensed terminal suppliers or                   service stations or in company-owned stations) on Schedule
+       wholesalers report the sale/disbursement of gasoline             5LO. List in detail, each disbursement of gasoline, gasohol,
+       (Product Type 065) on Schedule 5B.                               and/or denatured ethanol for the month in which it is
+•      When selling to end-users report the sale/disbursement           removed from the terminal. Complete a separate Schedule
+       of gasoline (Product Type 065) on Schedule 5LO                   5LO for these gasoline and gasohol product disbursements.
+       and summarize on the Retail Local Option Worksheet
+       (Schedule 11, Pages 11 and 12).                                  If you are filing a paper return, complete Schedule 5LO and
+                                                                        transfer the information by product type (065 – Gasoline,
+Note: The rate of tax on aviation gasoline is determined by             E00 – Denatured Ethanol, and 124 – Gasohol) to the
+the octane level, lead content, and use of fuel. The chart              appropriate county listed on the Retail Local Option
+on the bottom of Page 9 defines the tax rates on aviation               Worksheet (Schedule 11, Pages 11 and 12). The gallon total
+gasoline by product and use.                                            from Schedule 5LO disbursements should equal the gallon
+                                                                        total reflected on the Retail Local Option Tax Worksheet
+Jet Fuel or Undyed Kerosene Converted from Aviation                     (Schedule 11, Page 12).
+to Undyed Diesel Fuel: If you blend jet fuel or undyed
+kerosene with undyed diesel to produce diesel fuel for                  If you file your return by Extensible Markup Language
+highway use:                                                            (XML) you are not required to transfer the Schedule 5LO
+•   Report an internal disbursement of jet fuel (Product                transaction information to the Retail Local Option Tax
+    Type 130) or undyed kerosene (Product Type 142) on                  Worksheet (Schedule 11), the computer software will do this
+    Schedule 5HW to show a reduction of jet fuel or undyed              for you. The software will also transfer the total Schedule
+    kerosene in inventory.                                              5LO gallons to Page 5, Section II, Line 1, Column A for you,
+•   Report internal disbursements used to convert products              if you have included a valid DEP facility number of the retail
+    on Schedule 5HW as a roll-up for each product type                  dealer or end-user location where the gasoline, gasohol, or
+    by entering “BA” in Column 3, “SUM” in Column 9, and                denatured ethanol was delivered. The DEP facility number
+    the total net gallons converted in Column 10. Enter                 consists of nine (9) digits. The first two (2) are the county
+    999999915 for all other columns.                                    code, followed by the seven (7) digit facility number. If you do
+•   Carry the Schedule 5HW total to Page 5, Section II, Line            not have the complete nine (9) digit DEP facility number, you
+    4, Column D of the return.                                          must insert the two (2) digit county code followed by seven
+•   Calculate a credit for Schedule 5HW, jet fuel or undyed             1’s (e.g., Alachua = 011111111).
+    kerosene converted for highway use by using Line 4, of
+    the Ultimate Vendor Credits Worksheet (Schedule 12,                 If you do not provide a valid DEP facility number or two digit
+    Page 13).                                                           county code followed by seven ones, the Department will
+•   Report a receipt of the undyed diesel (Product Type                 select the county with the highest local option tax rate to
+    167) on Schedule 2A.                                                assign your incomplete destination delivery transactions and
+                                                                        a notice of additional tax due will be issued. Your collection
+                                                                        allowance will be denied for failure to file a complete return.
+
+
+                                       Tax Rate on Aviation Gasoline by Product and Use
+
+                               Used in an Aircraft            Used in a Motor Vehicle              Used for Any Other Purpose
+
+                                                          Chapter 206, Part I, F.S.              Chapter 206, Part I, F.S.
+    Gasoline (Octane ≥ 75                                 Rates vary by county. Tax rates        Rates vary by county. Tax rates
+                              Chapter 206, Part III, F.S.
+    and Lead Content ≤ 0.05                               on motor fuel are published annually   on motor fuel are published annually
+                              ($0.0427 per gallon)
+    grams per gallon)                                     and available at                       and available at
+                                                          floridarevenue.com/taxes/rates.        floridarevenue.com/taxes/rates.
+
+                                                          Chapter 206, Part I, F.S.
+    Not Gasoline (Octane                                  Rates vary by county. Tax rates
+                              Chapter 206, Part III, F.S.                                        Chapter 212, F.S.
+    < 75 or Lead Content >                                on motor fuel are published annually
+                              ($0.0427 per gallon)                                               6% + Surtax on the total sales price.
+    0.05 grams per gallon)                                and available at
+                                                          floridarevenue.com/taxes/rates.
+                                                                                                                          DR-309631N
+                                                                                                                              R. 01/24
+                                                                                                                         Page 10 of 14
+
+Carry the total from this schedule to Page 5, Section II,           Carry the total from this schedule to Page 5, Section II,
+Line 1, Column A.                                                   Line 6 of the return.
+
+Note: The local option taxes you report on this schedule            Schedule 6C – Gallons Delivered – Tax Collected by
+are due at the time of sale, delivery, or consignment to retail     Supplier for Another State
+dealers, resellers, or end-users.                                   Use this schedule if you sell gasoline, gasohol, denatured
+                                                                    ethanol, undyed diesel, undyed biodiesel, or aviation fuel
+Schedule 6A – Gallons Delivered to Licensed Dealers                 within this state to licensed exporters or terminal suppliers and
+– Florida Tax – Unpaid (Exchanges/Sales Above Rack)                 you collect taxes for the state to which the fuel is exported. List
+Terminal suppliers who exchange with or loan to themselves          in detail each disbursement transaction for gasoline, gasohol,
+or other terminal suppliers, gasoline, gasohol, denatured           diesel, and aviation fuel sold.
+ethanol, diesel, or aviation fuel must complete this schedule.
+                                                                    Carry the total from this schedule to Page 5, Section II,
+Each exchange or loan to another terminal supplier must be          Line 7 of the return.
+reported in detail. Enter the name and FEIN of the supplier
+receiving the fuel by exchange from the reporting supplier          Schedule 7A – Gallons Exported by Other Than Bulk
+in Columns 6 and 7. The reporting supplier and receiving            Transfer – Florida Tax Paid
+supplier are the same if you have blended or converted a            Use this schedule if you export gasoline, gasohol, denatured
+product type to a different product type.                           ethanol, undyed diesel, undyed biodiesel, dyed diesel,
+                                                                    dyed biodiesel, dyed kerosene, or aviation fuel by common,
+Blending – Gasohol                                                  contract, or private carrier; and you self-assess and remit
+Use this schedule to show the internal transfer/disbursement        Florida taxes on the exported gallons. Complete this
+(BA) of gallons from gasoline inventory if you are blending         schedule in detail listing each export.
+alcohol or other blend stock with gasoline (Product Type
+065) to produce gasohol.                                            Carry the total from this schedule to Page 5, Section II,
+                                                                    Line 8 of the return.
+Blending and Converting – Diesel
+If you convert or blend a product (listed in the Table of           Schedule 7B – Gallons Exported by Supplier –
+Product Types) above the rack to increase your inventory            Tax Self-accrued for Another State
+of undyed diesel fuel, you must use this schedule to show           Use this schedule if you export gasoline, undyed diesel,
+an internal transfer/disbursement (BA) of the gallons of the        undyed biodiesel, or aviation fuel; self-accrue tax at a rate
+listed product. See instructions for Schedule 2B for reporting      imposed by another state; and remit the tax directly to that
+the receipt of listed products.                                     state. Complete this schedule in detail listing each export. A
+                                                                    copy of the state of export’s tax return is required to support
+Converting Aviation Jet Fuel/Kerosene to Dyed Diesel                the gallons of fuel reported as exported on Schedule 7B.
+Use this schedule to report the gallons of dyed aviation jet fuel
+or dyed kerosene converted from your inventory of undyed            Carry the total from this schedule to Page 5, Section II,
+aviation jet fuel (Product Type 130) or undyed kerosene             Line 9 of the return.
+(Product Type 142) by injection of dye at the rack during the
+reporting period. The gallons of undyed aviation jet fuel and       Schedule 7C – Gallons Delivered/Placed into Bonded
+undyed kerosene converted to dyed product are reported              Storage (Aviation Fuel Only)
+as a disbursement on this schedule with your FEIN as the            Use this schedule if you sell aviation fuel placed in storage
+purchaser. This adjustment will reduce your inventory of undyed     under the care, custody, and control of the United States
+product. Report corresponding receipts of dyed kerosene             Customs Service (bonded fuel). Complete this schedule in
+(Product Type 072) on Schedule 2A with your FEIN as the             detail for each disbursement.
+seller. Report the mode of transportation on both schedules
+as BA for Book Adjustment. The document number for both             Carry the total from this schedule to Page 5, Section II,
+receipts and disbursements will be the new product type.            Line 10 of the return.
+
+Carry the total from this schedule to Page 5, Section II, Line      Schedule 7D – Gallons Exported by Supplier through
+5 of the return.                                                    Bulk Transfer
+                                                                    Use this schedule if you export gasoline, gasohol, denatured
+Schedule 6B – Gallons Delivered – Florida – Tax Unpaid              ethanol, diesel, biodiesel, or aviation fuel exclusively by
+(Dyed Diesel Only)                                                  vessel or pipeline. Complete this schedule in detail for each
+Use this schedule to report sales of dyed diesel fuel,              disbursement. Do not include fuel sold where tax is collected
+dyed biodiesel, or dyed kerosene; and provide summary               for another state.
+information by purchaser’s name and FEIN. To summarize
+by purchaser, enter the purchaser’s name and FEIN in                Carry the total from this schedule to Page 5, Section II,
+Columns 6 and 7, enter “SUM” in Column 9, and enter the             Line 11 of the return.
+total net gallons sold to that purchaser in Column 10.
+                                                                                                                       DR-309631N
+                                                                                                                           R. 01/24
+                                                                                                                      Page 11 of 14
+
+Schedule 8 – Gallons Delivered to U.S. Government –               report in this manner. Include a list of the farmer’s DEP
+Tax Exempt (500 Gallons or More)                                  facility numbers from that county that will be rolled-up under
+Use this schedule if you sell gasoline, gasohol, denatured        one DEP facility number.
+ethanol, diesel, biodiesel, or aviation fuel to the U.S.
+government or its agencies in quantities of 500 gallons           To summarize, enter the selected DEP facility number in
+or more. Complete this schedule in detail and list each           Column 4, Point of Destination; the purchaser name and
+destination state.                                                FEIN in Columns 6 and 7; the word “SUM” in Column 9; and
+                                                                  the total net gallons delivered to that DEP facility number in
+Also use this schedule to report sales to foreign diplomats       Column 10. Enter 999999995 for all other columns.
+on which tax was charged. Report these sales as a single
+                                                                  Deliveries to Facilities Not Registered With the DEP.
+transaction for the month with “DIP” noted in the document
+                                                                  If the undyed diesel, biodiesel, kerosene, or jet fuel is
+number field, a customer name of “Diplomat,” and an FEIN of
+                                                                  delivered to a storage tank that is not required to be
+“999999992.” Report the total gallons of fuel sold to qualified
+                                                                  registered with DEP, the deliveries may be summarized by
+foreign diplomats during the collection period as a negative
+                                                                  roll-up total of all such disbursements during the month.
+value (reversing transaction) on Schedules 5A or 5B.
+                                                                  To summarize by roll-up total, enter the word “SUM” in
+                                                                  Column 9, and enter the total net gallons delivered to non-
+Carry the total from this schedule to Page 5, Section II,
+                                                                  DEP locations in Column 10. Enter 999999993 for all other
+Line 12 of the return.
+                                                                  columns.
+Schedule 10 – Gallons of Undyed Diesel, Jet Fuel or
+                                                                  Aviation Gasoline Delivered or Used – Use Schedule 10
+Aviation Gasoline Delivered to Other Tax-exempt
+                                                                  to report sales or use of aviation gasoline, with an octane
+Entities
+                                                                  rating less than 75 or a lead content greater than 0.05 grams
+Use this schedule if you:
+                                                                  per gallon, for use other than in an aircraft. The use of this
+•   Sell undyed diesel fuel or undyed biodiesel to farmers
+                                                                  schedule will allow you to receive a credit of aviation fuel tax.
+    for agricultural purposes.
+                                                                  However, sales tax administered under Chapter 212, F.S.,
+•   Sell prepackaged containers of undyed kerosene in
+                                                                  is due if the fuel meets the specifications and use defined
+    quantities of five (5) gallons or less.
+                                                                  above. Please reference schedule 5HW instructions for
+•   Deliver undyed kerosene to residential addresses for
+                                                                  additional information on aviation gasoline.
+    home heating.
+•   Deliver to retail dealers for home heating where the
+                                                                  Carry the total from this schedule for undyed diesel
+    retail dealer cannot fuel vehicles with undyed kerosene
+                                                                  (Product Type 167) or undyed biodiesel (Product Type
+    from exempt storage tanks.
+                                                                  B00) to Page 5, Section II, Line 13, Column B of the return.
+•   Sales of aviation fuel to the federal government when
+    used in a governmental aircraft.
+                                                                  Carry the total from this schedule for jet fuel (Product Type
+•   Sales of aviation fuel to qualified air carriers who hold
+                                                                  130) or undyed kerosene (Product Type 142) sold for
+    a valid air carrier exemption certificate issued by the
+                                                                  home heating fuel to Page 5, Section II, Line 13, Column D
+    Department.
+                                                                  of the return.
+•   Sell or use aviation gasoline with an octane rating less
+    than 75 or a lead content greater than 0.05 grams per
+                                                                  To calculate the qualifying credit offset for taxes owed but
+    gallon, for use other than in an aircraft.
+                                                                  not paid, carry the total gallons from this schedule (Page 10)
+                                                                  to Schedule 12, Page 13, Line 1 (Ultimate Vendor Credits
+If you deliver undyed diesel, undyed biodiesel, jet fuel, or
+                                                                  Worksheet).
+undyed kerosene to a storage tank not required to be
+registered with DEP, you may summarize the deliveries by
+roll-up total for the month. To summarize by roll-up total,       Other Schedules
+enter the word “SUM” in Column 9 and the total net
+gallons delivered in Column 10. Enter 999999994 for all           Retail Local Option Tax Worksheet – Summary by
+other columns.                                                    County (Schedule 11, Pages 11 and 12)
+                                                                  Use Schedule 5LO to report sales of gasoline, gasohol,
+Special Provision for Sales to Farmers: If you make               or denatured ethanol to retail dealers or end-users, and
+deliveries of undyed diesel or undyed biodiesel to farmers        gasoline or gasohol you use in your own vehicles before
+who have multiple tank locations in the same county, all of       completing this worksheet.
+which must be registered with the DEP, you may select one of
+the farmer’s DEP facility numbers in each county and report       When filing your return electronically, do not transfer the
+all deliveries in that county under one DEP facility number.      Schedule 5LO transaction information to the Retail Local
+                                                                  Option Tax Worksheet (Schedule 11), the filing system will
+If you choose to summarize multiple transactions under one        do this for you. The system also transfers the total gallons
+DEP number, you must write to the Department of Revenue,          from Schedule 5LO to Page 5, Section II, Line 1, Column A
+Compliance Campaigns, P.O. Box 6417, Tallahassee FL               for you, if you have included a valid DEP facility number of
+32314-6417, or call 850-617-8594, telling us that you will        the retail dealer or end-user location where the gasoline,
+                                                                                                                        DR-309631N
+                                                                                                                            R. 01/24
+                                                                                                                       Page 12 of 14
+
+gasohol, or denatured ethanol was delivered. The DEP                Note: The local option taxes you report on this worksheet
+facility number consists of nine (9) digits. The first two (2)      (Schedule 11) are due at the time of sale, delivery, or
+are the county code, followed by the seven (7) digit facility       consignment to retail dealers, resellers, or end-users.
+number. If you do not have the complete nine (9) digit DEP
+facility number, you must insert the two (2) digit county code      Ultimate Vendor Credits Worksheet – Schedule 12
+followed by seven 1’s (e.g., Alachua = 011111111).                  (Page 13)
+                                                                    You must complete and submit this schedule to claim a credit
+Note: If you are filing a paper return, once Schedule 5LO           for transactions that are tax exempt or taxable at a greater
+is completed, you must transfer the information by product          rate (e.g., aviation fuel converted to highway use) if you:
+type (065 – Gasoline, 124 – Gasohol, or E00 – Denatured             •    Sell undyed diesel fuel or undyed biodiesel to farmers
+Ethanol) to the appropriate county listed on this schedule.              that is used for agricultural purposes.
+The gallon total from Schedule 5LO disbursements should             •    Sell gasoline, gasohol, denatured ethanol, undyed
+equal the gallon total shown on the Retail Local Option Tax              diesel, undyed biodiesel, undyed kerosene, or aviation
+Worksheet (Schedule 11, Page 12).                                        fuel to the U.S. government in quantities of 500 gallons
+                                                                         or more per delivery.
+If you do not provide a valid DEP facility number or two            •    Export tax-paid fuel.
+digit county code followed by seven ones, the Department            •    Sell jet fuel (Product Type 130) or undyed kerosene
+will select the county with the highest local option tax rate            (Product Type 142) converted to home heating fuel in
+to assign your incomplete destination delivery transactions              quantities of five (5) gallons or less.
+and will issue a notice of additional tax due. Your collection      •    Deliver kerosene to residential addresses for home
+allowance will be denied for failure to file a complete return.          heating.
+                                                                    •    Deliver to retail dealers for home heating where the
+Carry the total from this schedule to Page 5, Section II,                retail dealer is not capable of fueling vehicles with
+Line 1, Column A of the return.                                          kerosene from exempt storage tanks.
+                                                                    •    Convert and sell aviation gasoline or jet fuel for use
+Note: The rates on this schedule have been reduced by the                other than in an aircraft.
+minimum local option tax. The minimum local option tax is
+defined as the smallest local option tax imposed in all 67          Carry the total from this worksheet (Schedule 12,
+Florida counties. This tax is added to the state tax to create      Page 13) to Line 27 of the return.
+a combined rate, which is used in the calculation on                Use this worksheet to claim an offsetting credit against
+Page 4, Line 10 of the return. The remaining portion                tax previously paid or a reported tax liability for taxable
+above the minimum local option tax is used as part of the           transactions occurring during the same reporting month. You
+calculation on Schedule 11.                                         may apply for a refund by filing Form DR-26, Application For
+                                                                    Refund, with the Department.
+You must prepare a separate Local Option Tax Worksheet
+for each product type (065 – Gasoline, 124 – Gasohol,               You may also use this worksheet to claim a credit for aviation
+E00 – Denatured Ethanol) sold to end-users and retail               fuel tax:
+stations.                                                           •    Paid to your Florida supplier, at the time of purchase.
+                                                                    •    Self-accrued on imported undyed kerosene for aviation
+Report the total gallons of motor fuel in Column A based on              fuel which is converted to highway use and reported on
+the county where the end-user or retail dealer is located.               Schedule 5HW.
+Gallons must be reported for each county even if the rate
+indicated on this worksheet is zero.                                Schedule 12 Instructions for Shared Collection
+                                                                    Allowance Add-back
+Multiply Column A gallons by the Column B rate to determine         The Ultimate Vendor Credits Worksheet (Schedule 12) will
+the portion of local option tax entitled to collection allowance.   allow a terminal supplier who is claiming a credit to calculate
+Enter the result in Column C for the appropriate county.            a “shared collection allowance add-back” amount on
+                                                                    qualifying sales of fuel on which tax was paid at the time of
+Multiply Column A gallons by the Column D rate to                   purchase.
+determine the portion of local option tax not entitled to
+collection allowance. Enter the result in Column E for the          The Ultimate Vendor Credits Worksheet requires you
+appropriate county.                                                 to calculate the full collection allowance on the gallons
+                                                                    qualifying for credit. This amount will be subtracted from the
+Carry the total of all individual Column C entries to the           state tax due, resulting in a reduction to your credit. This
+bottom of Schedule 11, Page 12 and to Page 4, Line 15,              calculation is required even though you shared the collection
+Column A of the return.                                             allowance with a Florida licensed terminal supplier.
+
+Carry the total of all individual Column E entries to the           Lines 17 through 23 will assist you in calculating the “shared
+bottom of Schedule 11, Page 12 and to Page 4, Line 17,              collection allowance add-back” for one-half of the collection
+Column A of the return.                                             allowance. The “shared collection allowance add-back” is
+                                                                                                                       DR-309631N
+                                                                                                                           R. 01/24
+                                                                                                                      Page 13 of 14
+
+then added to Line 16 (Ultimate Vendor Credit Calculation) to    Table of Schedule Types
+arrive at the Line 24 (Allowable Ultimate Vendor Credit).
+                                                                  Schedule of Receipts Table – Use one of the following
+                                                                  schedule types for each product type reported.
+The calculations for Lines 6 through 24 allow you to
+calculate the net tax credit taken against Line 24, “Combined     1A.    Gallons Received – Florida Tax – Paid
+Net Tax Due” (Page 4, Line 26, of the return), after all
+collection allowances for state and local option taxes have              Gallons received from supplier for export - Other States
+                                                                  1B.
+                                                                         Taxes Paid
+been subtracted.
+                                                                         Gallons Received from Licensed Supplier – Florida Tax –
+Schedule 13F (Pages 15 and 16) – EFT Bad Debt Credit              2A.
+                                                                         Unpaid (Exchange)
+Schedule for Reporting Gallons Delivered to EFT
+Wholesalers                                                              Total Product Received or Blended – Florida Tax –
+                                                                  2B.
+Complete this schedule if you have sold fuel to licensed                 Unpaid
+wholesalers authorized to defer payment and remit tax by                 Gallons Imported Direct to Customer – Florida Tax –
+electronic funds transfer (EFT) and you are unable to collect     3A.
+                                                                         Unpaid
+the tax due to the state from the wholesalers. You must
+provide detail information using this schedule to support         3B.    Gallons Imported by Bulk Transfer into Tax-free Storage
+the bad debt credit claimed. Carry the total from this detail
+schedule to Schedule 13B, Page 17, Line 1.
+Schedule 13B (Page 17) – EFT Bad Debt Credits                     Schedule of Disbursements Table – Use one of the
+Use this schedule to calculate credits for uncollected tax on     following schedule types for each product type reported.
+fuel sold to wholesalers. Carry the total from this schedule               Diesel Gallons Delivered all Taxes Collected
+to Page 3, Line 29 of the return.                                 5A.
+                                                                           (State and Local)
+Note: To qualify for the bad debt credit, you must notify the              Gallons Delivered Florida State Tax Only Collected
+Department of Revenue, Compliance Campaigns,                      5B.
+                                                                           (Gasoline/Aviation)
+P.O. Box 6417, Tallahassee, FL 32314-6417, 850-617-8594,
+within ten (10) days of the payment due date that the             5HW.     Gallons of Aviation Fuel Converted for Highway Use
+wholesaler failed to pay. The Department will then notify all              Gallons of Gasoline/Gasohol Delivered to Retail
+terminal suppliers that the wholesaler’s deferral privilege is    5LO.
+                                                                           Locations and End-users
+rescinded, and no further bad debt credits will be allowed
+for that wholesaler.                                                       Gallons Delivered to Licensed Dealers – Florida Tax
+                                                                  6A.
+                                                                           Unpaid (Exchanges/Sales Above Rack)
+                                                                           Gallons Delivered – Florida Tax Unpaid
+                                                                  6B.
+                                                                           (Dyed Diesel Only)
+Table of Product Types                                                     Gallons Delivered – Tax Collected by Supplier for
+          Column A                        Column B                6C.
+                                                                           Another State
+ 065 – Gasoline                167 – Undyed Diesel
+                                                                           Gallons Exported by Other Than Bulk Transfer –
+ 124 – Gasohol                 B00 – Undyed Biodiesel             7A.
+                                                                           Florida Tax Paid
+ E00 – Denatured Ethanol       (B100)
+                                                                           Gallons Exported by Supplier – Tax Self-accrued by
+                                                                  7B.
+          Column C                        Column D                         Supplier for Another State
+
+ 226 – High Sulfur Dyed Diesel 125 – Aviation Gasoline                     Gallons Delivered/Placed into Bonded Storage
+                                                                  7C.
+ 227 – Low Sulfur Dyed Diesel 130 – Jet Fuel                               (Aviation Fuel Only)
+
+ D00 – Dyed Biodiesel (B100)   142 – Undyed Kerosene              7D.      Gallons Exported by Supplier Through Bulk Transfer
+ 072 – Dyed Kerosene                                                       Gallons Delivered to U.S. Government – Tax Exempt
+                                                                  8.
+                                                                           (500 Gallons or more)
+                                                                           Gallons of Undyed Diesel/Jet Fuel Delivered to
+                                                                  10.
+                                                                           Other Tax-exempt Entities
+
+
+Tax forms and publications are available at floridarevenue.com/forms.
+
+To speak with a Department of Revenue representative, call Taxpayer Services at 850-488-6800, Monday through
+Friday, excluding holidays.
+
+For more information on Fuel Tax, visit floridarevenue.com/taxes/fuel. Information is available on Temporary Fuel
+Tax Licenses during a Disaster or Declared State of Emergency, Tax Incentives, Refunds, Rate Charts, and the Florida
+Department of Environmental Protection Tank Facility Database.
+                                                                                                             DR-309631N
+                                                                                                                 R. 01/24
+                                                                                                            Page 14 of 14
+
+
+
+
+                                               References
+The following documents were mentioned in this form and are incorporated by reference in the rules indicated below.
+                         The forms are available online at floridarevenue.com/forms.
+
+     Form DR-309631                 Terminal Supplier Fuel Tax Return              Rule 12B-5.150, F.A.C.
+
+     Form DR-309652                 Motor Fuel Taxes XML User Guide for eFile      Rule 12B-5.150, F.A.C.
+                                    Developers and Transmitters
+
+     Form DR-26                     Application for Refund                         Rule 12-26.008, F.A.C.
+

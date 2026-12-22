@@ -1,0 +1,1148 @@
+                                                                        Future Developments
+Publication 926                                                         For the latest information about developments related
+                                                                        to Pub. 926, such as legislation enacted after it was
+
+Household
+                                                                        published, go to IRS.gov/Pub926.
+
+
+
+
+Employer’s Tax What’s New                                               Social security and Medicare taxes for 2027. The so­
+
+Guide                                                                   cial security tax rate is 6.2% each for the employee and
+                                                                        employer. The social security wage base limit is $192,300.
+                                                                           The Medicare tax rate is 1.45% each for the employee
+
+                   2027
+                                                                        and employer, unchanged from 2026. There is no wage
+For use in                                                              base limit for Medicare tax.
+                                                                           Social security and Medicare taxes apply to the wages
+                                                                        of household workers you pay $3,100 or more in cash
+                                                                        wages in 2027. For more information, see Cash wages,
+                                                                        later.
+                                                                        Qualified parking exclusion and commuter transpor­
+                                                                        tation benefit. For 2027, the monthly exclusion for quali­
+                                                                        fied parking is $350 and the monthly exclusion for com­
+                                                                        muter highway vehicle transportation and transit passes is
+                                                                        $350.
+
+
+
+                                                                        Reminders
+                                                                        References applicable to other forms. Unless other­
+                                                                        wise noted, references throughout this publication to Form
+                                                                        W-2, Wage and Tax Statement, include Forms W-2AS,
+                                                                        W-2CM, W-2GU, W-2VI, and Form 499R-2/W-2PR; ref­
+                                                                        erences to Form W-2c, Corrected Wage and Tax State­
+                                                                        ment, include Form 499R-2c/W-2cPR; references to Form
+                                                                        W-3, Transmittal of Wage and Tax Statements, include
+                                                                        Form W-3SS and Form W-3 (PR); and references to Form
+                                                                        W-3c, Transmittal of Corrected Wage and Tax Statements,
+                                                                        include Form W-3C (PR).
+                                                                        Forms in Spanish. Many forms and instructions dis­
+                                                                        cussed in this publication have Spanish-language ver­
+                                                                        sions available for employers and employees. Some ex­
+                                                                        amples include Schedule H (Form 1040) (sp), Form 941
+                                                                        (sp), Form 944 (sp), Form SS-4 (sp), and Form W-4 (sp).
+                                                                        Although this publication doesn’t reference Spanish-lan­
+                                                                        guage forms and instructions in each instance that one
+                                                                        is available, you can see Pub. 15 (sp) and go to IRS.gov/
+                                                                        SpanishForms to determine if a Spanish-language version
+                                                                        is available.
+                                                                        2027 withholding tables. The federal income tax with­
+                                                                        holding tables are included in Pub. 15-T, Federal Income
+                                                                        Tax Withholding Methods, available at IRS.gov/Pub15T.
+                                                                        2027 federal income tax withholding. You’re not re­
+                                                                        quired to withhold federal income tax from wages you
+                                                                        pay a household employee. You should withhold federal
+ Get forms and other information faster and easier at:                  income tax only if your household employee asks you to
+ • IRS.gov (English)             • IRS.gov/Korean (한국어)
+ • IRS.gov/Spanish (Español)
+                                                                        withhold it and you agree. Employers will figure withhold­
+                                 • IRS.gov/Russian (Pусский)
+ • IRS.gov/Chinese (中文)          • IRS.gov/Vietnamese (Tiếng Việt)      ing based on the information from the employee’s most
+                                                                        recently submitted Form W-4, Employee’s Withholding
+                                               Publication 926 (2027) Catalog Number 64286A
+Dec 14, 2026                           Department of the Treasury Internal Revenue Service www.irs.gov
+Certificate. Form W-4 was redesigned for 2020 and sub­             Disaster tax relief. Disaster tax relief is available for
+sequent years. All newly hired employees must use the              those impacted by disasters. For more information about
+redesigned Form W-4. Similarly, any other employees who            disaster tax relief, go to IRS.gov/DisasterTaxRelief.
+wish to adjust their withholding must use the redesigned           Certification program for professional employer or­
+form. An employee who submitted Form W-4 in any year               ganizations (PEOs). The Stephen Beck, Jr., Achieving
+before 2020 isn’t required to submit a new form merely be­         a Better Life Experience (ABLE) Act of 2014 required
+cause of the redesign. You will continue to figure withhold­       the IRS to establish a voluntary certification program for
+ing based on the information from the employee’s most              PEOs. PEOs handle various payroll administration and tax
+recently submitted Form W-4. For the latest information            reporting responsibilities for their business clients and are
+about developments related to Form W-4, go to IRS.gov/             typically paid a fee based on payroll costs. To become
+FormW4.                                                            and remain certified under the certification program, certi­
+Filing due date for 2027 Forms W-2 and W-3. Both                   fied professional employer organizations (CPEOs) must
+paper and electronically filed 2027 Forms W-2 and W-3              meet various requirements described in sections 3511
+must be filed with the Social Security Administration (SSA)        and 7705 and related published guidance. Certification
+by January 31, 2028.                                               as a CPEO may affect the employment tax liabilities of
+Withholding on qualified overtime compensation.                    both the CPEO and its customers. A CPEO is generally
+For tax years beginning after 2024, and ending before              treated for employment tax purposes as the employer
+2029, P.L. 119-21, commonly known as the One Big                   of any individual who performs services for a customer
+Beautiful Bill Act, allows individuals (employees and other        of the CPEO and is covered by a contract described in
+workers not treated as employees) to deduct up to                  section 7705(e)(2) between the CPEO and the customer
+$12,500 ($25,000 if married filing jointly) of qualified over­     (CPEO contract), but only for wages and other compen­
+time compensation on their income tax returns. Go to               sation paid to the individual by the CPEO. To become a
+IRS.gov/OTfaqs for frequently asked questions about the            CPEO, the organization must apply through the IRS On­
+deduction for qualified overtime compensation. Qualified           line Registration System. For more information or to apply
+overtime is compensation that exceeds the regular rate of          to become a CPEO, go to IRS.gov/CPEO. Also see Reve­
+pay (such as the “half” portion of time-and-a-half compen­         nue Procedure 2023-18, 2023-13 I.R.B. 605, available at
+sation) that is required to be paid to an individual under         IRS.gov/irb/2023-13_IRB#REV-PROC-2023-18.
+section 7 of the Fair Labor Standards Act (FLSA) of 1938.          Outsourcing payroll duties. Generally, as an employer,
+The FLSA provides that employers must generally pay                you’re responsible to ensure that tax returns are filed and
+covered, nonexempt employees at least one-and-a-half               deposits and payments are made, even if you contract
+times their regular rate of pay for hours worked over 40           with a third party to perform these acts. You remain re­
+hours per week. These protections generally extend to              sponsible if the third party fails to perform any required
+domestic service employees, but the FLSA provides an               action. Before you choose to outsource any of your payroll
+exemption from its overtime compensation requirements              and related tax duties (that is, withholding, reporting, and
+for live-in domestic service employees and domestic serv­          paying over social security, Medicare, federal unemploy­
+ice employees who provide companionship services. For              ment, and income taxes) to a third-party payer, such as a
+more information about these exemptions, including who             payroll service provider or reporting agent, go to IRS.gov/
+may claim them, go to dol.gov/agencies/whd/direct-care.            OutsourcingPayrollDuties for helpful information on this
+Employers must use an employee’s updated Form W-4,                 topic. If a CPEO pays wages and other compensation
+if one is submitted by the employee, and the federal in­           to an individual performing services for you, and the serv­
+come tax withholding procedures in Pub. 15-T to allow              ices are covered by a CPEO contract, then the CPEO is
+the employee to account for their expected deduction and           generally treated as the employer, but only for wages and
+receive more money in each paycheck instead of waiting             other compensation paid to the individual by the CPEO.
+until filing their income tax return to receive the full benefit   However, with respect to certain employees covered by a
+of this deduction. Overtime compensation is still generally        CPEO contract, you may also be treated as an employer
+subject to both the employer share and employee share of           of the employees and, consequently, may also be liable for
+social security tax and Medicare tax.                              federal employment taxes imposed on wages and other
+    Employers and other payers must file information               compensation paid by the CPEO to such employees. For
+returns (for example, Forms W-2, 1099-MISC, and                    more information on the different types of third-party payer
+1099-NEC) with the SSA or IRS, as applicable, and fur­             arrangements, see section 16 of Pub. 15.
+nish statements to overtime recipients showing qualified           Credit reduction states. A state that hasn’t repaid
+overtime compensation paid during the year.                        money it borrowed from the federal government to pay
+Electronic payments and direct deposit. If you have                unemployment benefits is a “credit reduction state.” The
+access to U.S. banking services or electronic payment              U.S. Department of Labor determines these states. If an
+systems, you should use direct deposit for any refunds.            employer pays wages that are subject to the unemploy­
+The IRS requires paying electronically whenever possi­             ment tax laws of a credit reduction state, that employer
+ble. Options to pay electronically include using your              must pay additional federal unemployment tax. See the
+bank account with Direct Pay, your debit or credit card,           Instructions for Schedule H (Form 1040) for more informa­
+your digital wallet, or your online account. Go to IRS.gov/        tion.
+Payments to see all your payment options. Also see                 Medicaid waiver payments. Notice 2014-7 provides
+IRS.gov/ModernPayments.                                            that certain Medicaid waiver payments are excludable
+
+2                                                                                                     Publication 926 (2027)
+from income for federal income tax purposes. See No­           forms, instructions, and publications. Some forms availa­
+tice 2014-7, 2014-4 I.R.B. 445, available at IRS.gov/irb/      ble for download are for your records or reference only
+2014-04_IRB#NOT-2014-7. For more information, includ­          and should not be used for filing or furnishing, including
+ing questions and answers related to Notice 2014-7, go to      certain forms that require special red ink. You can go to
+IRS.gov/MedicaidWaiverPayments.                                IRS.gov/OrderForms to order current forms, instructions,
+Bicycle commuting reimbursements. P.L. 119-21 per­             and publications or call 800-829-3676 to order prior-year
+manently eliminates the exclusion of qualified bicycle         forms and instructions. The IRS will process your order for
+commuting reimbursements from your employee’s income           forms and publications as soon as possible. Don’t resub­
+for tax years beginning after 2025.                            mit requests you’ve already sent us.
+Photographs of missing children. The IRS is a proud
+partner with the National Center for Missing & Exploited
+Children® (NCMEC). Photographs of missing children se­         Do You Have a Household
+lected by the Center may appear in this publication on
+pages that would otherwise be blank. You can help bring        Employee?
+these children home by looking at the photographs and
+calling 1-800-THE-LOST (1-800-843-5678) if you recog­          You have a household employee if you hired someone to
+nize a child.                                                  do household work and that worker is your employee. The
+                                                               worker is your employee if you can control not only what
+                                                               work is done, but how it is done. If the worker is your
+                                                               employee, it doesn’t matter whether the work is full time or
+Introduction                                                   part time, or that you hired the worker through an agency
+                                                               or from a list provided by an agency or association. Also, it
+The information in this publication applies to you only if
+                                                               doesn’t matter if the wages paid are for work done hourly,
+you have a household employee. If you have a household
+                                                               daily, weekly, or by the job.
+employee in 2027, you may need to pay state and federal
+employment taxes for 2027. You must generally add your            Example. You pay Peyton Shore to babysit your child
+federal employment taxes to the income tax that you will       and do light housework 4 days a week in your home. Pey­
+report on your 2027 federal income tax return.                 ton follows your specific instructions about household and
+   This publication will help you decide whether you have      childcare duties. You provide the household equipment
+a household employee and, if you do, whether you need          and supplies that Peyton needs to do the work. Peyton is
+to pay federal employment taxes (social security tax, Med­     your household employee.
+icare tax, federal unemployment tax under the Federal
+Unemployment Tax Act (FUTA), and federal income tax            Household work. Household work is work done in or
+withholding). It explains how to figure, pay, and report       around your home. Some examples of workers who do
+these taxes for your household employee. It also explains      household work are:
+what records you need to keep.
+   This publication also tells you where to find out whether
+                                                                • Babysitters,
+you need to pay state unemployment tax for your house­          • Butlers,
+hold employee.                                                  • Caretakers,
+Comments and suggestions. We welcome your com­                  • Cooks,
+ments about this publication and suggestions for future
+                                                                • Domestic workers,
+editions.
+   You can send us comments through IRS.gov/                    • Drivers,
+FormComments. Or, you can write to the Internal Revenue         • Health aides,
+Service, Tax Forms and Publications, 1111 Constitution
+Ave. NW, IR-6526, Washington, DC 20224.                         • Housecleaning workers,
+   Although we can’t respond individually to each com­          • Housekeepers,
+ment received, we do appreciate your feedback and will
+consider your comments and suggestions as we revise             • Maids,
+our tax forms, instructions, and publications. Don’t send       • Nannies,
+tax questions, tax returns, or payments to the above ad­
+dress.
+                                                                • Private nurses, and
+                                                                • Yard workers.
+   Getting answers to your tax questions. If you have
+a tax question not answered by this publication or the How         Household work doesn’t include services performed by
+To Get Tax Help section at the end of this publication,        these workers unless the services are performed in or
+go to the IRS Interactive Tax Assistant page at IRS.gov/       around your private home. A separate and distinct dwell­
+Help/ITA where you can find topics by using the search         ing unit maintained by you in an apartment house, ho­
+feature or viewing the categories listed.                      tel, or other similar establishment is considered a private
+                                                               home. Services not of a household nature, such as serv­
+  Getting tax forms, instructions, and publications.           ices performed as a private secretary, tutor, or librarian,
+Go to IRS.gov/Forms to download current- and prior-year
+
+Publication 926 (2027)                                                                                                    3
+even though performed in your home, aren’t considered             If you have questions about the employment eligibil­
+household work.                                                ity verification process or other immigration-related em­
+                                                               ployment matters, contact the USCIS Office of Busi­
+Workers who aren’t your employees. If only the worker          ness Liaison at 800-357-2099. For specific questions
+can control how the work is done, the worker isn’t your        about Form I-9, contact the Form I-9 Contact Center at
+employee but is self-employed. A self-employed worker          888-464-4218, 571-293-7538 (international caller; not toll
+usually provides their own tools and offers services to the    free), or 877-875-6028 (TTY).
+general public in an independent business.
+   A worker who performs childcare services for you in            You may use the Social Security Number Verification
+their home generally isn’t your employee.                      Service (SSNVS) at SSA.gov/employer/ssnv.htm to verify
+   If an agency provides the worker and controls what          that an employee name matches a social security number
+work is done and how it is done, the worker isn’t your         (SSN). A person may have a valid SSN but not be author­
+employee.                                                      ized to work in the United States. You may use E-Verify at
+                                                               E-Verify.gov to confirm the employment eligibility of newly
+   Example. You made an agreement with a worker to             hired employees.
+care for your lawn. The worker runs a lawn care business
+and offers their services to the general public. The worker
+hires their own helpers, provides their own tools and sup­
+plies, and instructs the helpers how to do their jobs. Nei­
+                                                               Do You Need To Pay
+ther the worker nor their helpers are your employees.          Employment Taxes?
+More information. For more information about who is an         If you have a household employee, you may need to
+employee, see section 1 of Pub. 15-A.                          withhold and pay social security and Medicare taxes, pay
+                                                               FUTA tax, or both. To find out, read Table 1.
+
+Can Your Employee Legally                                        You don’t need to withhold federal income tax from your
+                                                               household employee’s wages. But if your employee asks
+Work in the United States?                                     you to withhold it, you can. See Do You Need To Withhold
+                                                               Federal Income Tax, later.
+   Caution: It is unlawful for you to knowingly hire or con­      If you need to pay social security, Medicare, or FUTA
+tinue to employ a person who can’t legally work in the         tax or choose to withhold federal income tax, read Table 2
+United States.                                                 for an overview of what you may need to do.
+   When you hire a household employee to work for you             Tip: If you don’t need to pay social security, Medicare,
+on a regular basis, you and the employee must each com­        or FUTA tax and don’t choose to withhold federal income
+plete the U.S. Citizenship and Immigration Services (US­       tax, read State employment taxes next. The rest of this
+CIS) Form I-9, Employment Eligibility Verification. No later   publication doesn’t apply to you.
+than the first day of work, the employee must complete the
+employee section of the form by providing certain required     State employment taxes. You should contact your
+information and attesting to their current work eligibility    state unemployment tax agency to find out whether you
+status in the United States. You must complete the em­         need to pay state unemployment tax for your household
+ployer section by examining documents presented by the         employee. For a list of state unemployment tax agen­
+employee as evidence of their identity and employment          cies, go to the U.S. Department of Labor’s website at
+eligibility. Acceptable documents to establish identity and    oui.doleta.gov/unemploy/agencies.asp. You should also
+employment eligibility are listed on Form I-9. You should      determine if you need to pay or collect other state employ­
+keep the completed Form I-9 in your own records. Don’t         ment taxes or carry workers’ compensation insurance.
+submit it to the IRS, the USCIS, or any other government
+or other entity. The form must be kept available for review    Consequences of not paying employment taxes. If
+upon notice by an authorized U.S. Government official.         you have a household employee and you’re required to
+                                                               withhold and pay employment taxes and you don’t, you
+   For more information on completing Form I-9, see            will generally be liable for the employment taxes that you
+M-274, Handbook for Employers, published by the USCIS.         should’ve withheld and paid. See section 2 of Pub. 15 for
+You can get Form I-9 and the USCIS Handbook for Em­            additional information. Interest and penalties may also be
+ployers by going to the USCIS website at USCIS.gov/I-9-        charged. You may have to pay a penalty if you don’t give
+Central.                                                       Forms W-2 to your employees or file Copy A of the forms
+                                                               with the SSA by the due dates. You may also have to pay
+   Note: Form I-9 is available in Spanish. Only employ­
+                                                               a penalty if you don’t show your employee’s SSN on Form
+ers located in Puerto Rico may complete the Spanish
+                                                               W-2 or don’t provide correct information on the form.
+version of Form I-9 instead of the English version. Go to
+USCIS.gov/I-9 to get the English and Spanish versions of
+Form I-9 and their separate instructions.
+
+
+
+4                                                                                                Publication 926 (2027)
+Table 1. Do You Need To Pay Employment Taxes?
+IF you ...                                                                         THEN you need to ...
+A        Pay cash wages of $3,100 or more in 2027 to any one household Withhold and pay social security and Medicare taxes.
+         employee.                                                      • The taxes are 15.3%1 of cash wages.
+         Don’t count wages you pay to:                                  • Your employee’s share is 7.65%.1 (You can choose to pay it
+                                                                           yourself and not withhold it.)
+          • Your spouse,
+             •
+             Your child under the age of 21,                            •  Your share is 7.65%.
+             • Your parent (see Wages not counted, later, for an
+               exception), or
+             • Any employee under the age of 18 at any time in 2027 (see
+               Wages not counted, later, for an exception).
+B        Pay total cash wages of $1,000 or more in any calendar quarter            Pay FUTA tax.
+         of 2026 or 2027 to household employees.                                    • The tax is 6% of cash wages.
+         Don’t count wages you pay to:                                              • Wages over $7,000 a year per employee aren’t taxed.
+          • Your spouse,                                                            • You may also owe state unemployment tax.
+          • Your child under the age of 21, or
+          • Your parent.
+1
+  In addition to withholding Medicare tax at 1.45%, you must withhold a 0.9% Additional Medicare Tax from wages you pay to an employee in excess of
+$200,000 in a calendar year. You’re required to begin withholding Additional Medicare Tax in the pay period in which you pay wages in excess of $200,000
+to an employee and continue to withhold it each pay period until the end of the calendar year. Additional Medicare Tax is only imposed on the employee.
+There is no employer share of Additional Medicare Tax. All wages that are subject to Medicare tax are subject to Additional Medicare Tax withholding if paid
+in excess of the $200,000 withholding threshold.
+Note: If neither A nor B above applies, you don’t need to pay any federal employment taxes. But you may still need to pay state employment taxes.
+
+Table 2. Household Employer’s Checklist
+              You may need to do the following things when you have a household employee.
+
+When you hire a household employee:                      Find out if the person can legally work in the United States.
+                                                         Find out if you need to withhold and pay federal taxes.
+                                                         Find out if you need to withhold and pay state taxes.
+When you pay your household                              Withhold social security and Medicare taxes.
+employee:                                                Withhold federal income tax.
+                                                         Decide how you will make tax payments.
+                                                         Keep records.
+By January 31, 2028:                                      Get an employer identification number (EIN).
+                                                          Give your employee Copies B, C, and 2 of Form W-2.
+                                                          Send Copy A of Form W-2 with Form W-3 to the SSA. Don’t send Form W-2 to the SSA
+                                                      if you didn’t withhold federal income tax and the social security and Medicare wages were
+                                                      below $3,100 for 2027.
+By April 18, 2028:                                        File Schedule H (Form 1040) with your 2027 federal income tax return (Form 1040,
+                                                      1040-SR, 1040-SS, 1040-NR, or 1041).
+                                                      If you don’t have to file a return, file Schedule H by itself.
+
+Social Security and Medicare Taxes                                               an employee in excess of $200,000 in a calendar year.
+                                                                                 You’re required to begin withholding Additional Medicare
+The Federal Insurance Contributions Act (FICA) provides                          Tax in the pay period in which you pay wages in excess of
+for a federal system of old-age, survivors, disability, and                      $200,000 to an employee and continue to withhold it each
+hospital insurance. The old-age, survivors, and disability                       pay period until the end of the calendar year. Additional
+insurance part is financed by the social security tax. The                       Medicare Tax is only imposed on the employee. There is
+hospital insurance part is financed by the Medicare tax.                         no employer share of Additional Medicare Tax. All wages
+Each of these taxes is reported separately.                                      that are subject to Medicare tax are subject to Additional
+   Both you and your household employee may owe so­                              Medicare Tax withholding if paid in excess of the $200,000
+cial security and Medicare taxes. Your share is 7.65%                            withholding threshold. For more information on Additional
+(6.2% for social security tax and 1.45% for Medicare tax)                        Medicare Tax, go to IRS.gov/ADMTfaqs.
+of the employee’s social security and Medicare wages.                               Tip: Generally, you can use Table 3 to figure the
+Your employee’s share is also 7.65% (6.2% for social                             amount of social security and Medicare taxes to withhold
+security tax and 1.45% for Medicare tax). In addition to                         from each wage payment.
+withholding Medicare tax at 1.45%, you must withhold
+a 0.9% Additional Medicare Tax from wages you pay to
+
+Publication 926 (2027)                                                                                                                                         5
+   You’re responsible for payment of your employee’s              a. Your parent cares for your child (including an
+share of the taxes as well as your own. You can either               adopted child or stepchild) who is either of the
+withhold your employee’s share from the employee’s wa­               following.
+ges or pay it from your own funds. If you decide to pay
+                                                                       i. Under the age of 18.
+the employee’s share from your own funds, see Not with­
+holding the employee’s share, later. Pay the taxes as dis­            ii. Has a physical or mental condition that re­
+cussed under How Do You Make Tax Payments, later.                         quires the personal care of an adult for at least
+Also see What Forms Must You File, later.                                 4 continuous weeks in the calendar quarter
+                                                                          services were performed.
+Social security and Medicare wages. Figure social se­
+curity and Medicare taxes on the social security and Medi­        b. Your marital status is one of the following.
+care wages you pay your employee.                                      i. You’re divorced and haven’t remarried.
+   If you pay your household employee cash wages of
+$3,100 or more in 2027, all cash wages you pay to that                ii. You’re a widow or widower.
+employee in 2027 (regardless of when the wages were                   iii. You’re living with a spouse whose physical or
+earned) up to $192,300 are social security wages and all                   mental condition prevents them from caring for
+cash wages are Medicare wages. However, any noncash                        your child for at least 4 continuous weeks in
+wages you pay don’t count as social security and Medi­                     the calendar quarter services were performed.
+care wages.
+   If you pay the employee less than $3,100 in cash wa­        4. An employee who is under the age of 18 at any time
+ges in 2027, none of the wages you pay the employee               during the year. Exception: Count these wages if pro­
+are social security or Medicare wages and neither you nor         viding household services is the employee’s principal
+your employee will owe social security or Medicare tax on         occupation. If the employee is a student, providing
+those wages.                                                      household services isn’t considered to be their princi­
+                                                                  pal occupation.
+   Cash wages. Cash wages include wages you pay by
+check, money order, gift cards, and any kind of money or          If your employee’s cash wages reach $192,300 (maxi­
+cash. Cash wages don’t include the value of food, lodging,    mum wages subject to social security tax) in 2027, don’t
+clothing, transit passes, and other noncash items you give    count any wages you pay that employee during the rest
+your household employee. However, cash you give your          of the year as social security wages to figure social secur­
+employee in place of these items is included in cash wa­      ity tax. Continue to count the employee’s cash wages as
+ges.                                                          Medicare wages to figure Medicare tax.
+   Noncash wages paid to household employees aren’t              Transportation (commuting) benefits. If you reim­
+subject to social security or Medicare taxes; however, they   burse your employee for qualified parking, transportation
+are subject to federal income tax unless a specific exclu­    in a commuter highway vehicle, or transit passes, you may
+sion applies. Report the value of taxable noncash wages       be able to exclude the cash reimbursement amounts from
+in box 1 of Form W-2 (box 7 of Form 499R-2/W-2PR)             counting as cash wages subject to social security and
+together with cash wages. Don’t show noncash wages in         Medicare taxes. Qualified parking is parking at or near
+box 3 or in box 5 of Form W-2 (boxes 20 and 22 of Form        your home or at or near a location from which your em­
+499R-2/W-2PR). See Do You Need To Withhold Federal            ployee commutes to your home. It doesn’t include park­
+Income Tax, later. Also see section 5 of Pub. 15 for more     ing at or near your employee’s home. For 2027, you can
+information on cash and noncash wages, and Pub. 15-B          reimburse your employee up to $350 per month for quali­
+for more information on fringe benefits.                      fied parking and $350 per month for combined commuter
+   State disability payments treated as wages. Cer­           highway vehicle transportation and transit passes. See
+tain state disability plan payments that your household       Transportation (Commuting) Benefits in section 2 of Pub.
+employee may receive are treated as social security and       15-B for more information. Any cash reimbursement over
+Medicare wages. For more information about these pay­         these amounts is included as wages.
+ments, see the Instructions for Schedule H (Form 1040)
+and the notice issued by the state.                           Withholding the employee’s share. You should with­
+                                                              hold the employee’s share of social security and Medicare
+   Wages not counted. Don’t count wages you pay to            taxes if you expect to pay your household employee cash
+any of the following individuals as social security or Med­   wages of $3,100 or more in 2027. However, if you prefer
+icare wages, even if these wages are $3,100 or more           to pay the employee’s share yourself, see Not withholding
+during the year.                                              the employee’s share, later.
+ 1. Your spouse.                                                 You can withhold the employee’s share of the taxes
+                                                              even if you’re not sure your employee’s cash wages will
+ 2. Your child who is under the age of 21.                    be $3,100 or more in 2027. If you withhold the taxes but
+                                                              then pay the employee less than $3,100 in cash wages
+ 3. Your parent. Exception: Count these wages if both
+                                                              for the year, you should repay the employee. Don’t report
+    the following conditions apply.
+                                                              withheld taxes that you repaid to the employee on Form
+                                                              W-2.
+
+
+6                                                                                                Publication 926 (2027)
+   Withhold 7.65% (6.2% for social security tax and 1.45%                 Not withholding the employee’s share. If you prefer to
+for Medicare tax) from each payment of social security                    pay your employee’s social security and Medicare taxes
+and Medicare wages. Generally, you can use Table 3 to                     from your own funds, don’t withhold them from your em­
+figure the proper amount to withhold. You will pay the                    ployee’s wages. The social security and Medicare taxes
+amount withheld to the IRS with your share of the taxes.                  you pay to cover your employee’s share must be included
+Don’t withhold any social security tax after your employ­                 in the employee’s wages for income tax purposes. How­
+ee’s social security wages for the year reach $192,300.                   ever, they aren’t counted as social security and Medicare
+   If you make an error by withholding too little, you should             wages or as FUTA wages. Report the social security and
+withhold additional taxes from a later payment. If you with­              Medicare taxes that you paid in boxes 4 and 6 of your
+hold too much, you should repay the employee.                             employee’s Form W-2 (boxes 21 and 23 of Form 499R-2/
+                                                                          W-2PR). Also add the taxes to your employee’s wages
+   Note: Employers located in Puerto Rico, see the In­                    reported in box 1 of Form W-2 (box 7 of Form 499R-2/
+structions for Form W-3 (PR).                                             W-2PR).
+   Caution: In addition to withholding Medicare tax at                       Example. In 2027, you hire a household employee
+1.45%, you must withhold a 0.9% Additional Medicare                       (who is an unrelated individual over age 18) to care for
+Tax from wages you pay to an employee in excess of                        your child and agree to pay cash wages of $100 every Fri­
+$200,000 in a calendar year. You’re required to begin with­               day. You expect to pay your employee $3,100 or more for
+holding Additional Medicare Tax in the pay period in which                the year. You decide to pay your employee’s share of so­
+you pay wages in excess of $200,000 to an employee and                    cial security and Medicare taxes from your own funds. You
+continue to withhold it each pay period until the end of the              pay your employee $100 every Friday without withholding
+calendar year. Additional Medicare Tax is only imposed on                 any social security or Medicare taxes.
+the employee. There is no employer share of Additional                       For social security and Medicare tax purposes, your
+Medicare Tax. All wages that are subject to Medicare tax                  employee’s wages each payday are $100. For each wage
+are subject to Additional Medicare Tax withholding if paid                payment, you will pay $15.30 when you pay the taxes.
+in excess of the $200,000 withholding threshold. For more                 This is $7.65 ($6.20 for social security tax plus $1.45 for
+information on Additional Medicare Tax, go to IRS.gov/                    Medicare tax) to cover your employee’s share plus $7.65
+ADMTfaqs.                                                                 ($6.20 for social security tax plus $1.45 for Medicare tax)
+                                                                          for your share. For income tax purposes, your employee’s
+   Example. On January 31, 2027, Mary Brown hired                         wages each payday are $107.65 ($100 + the $7.65 you
+Jane A. Oak (who is an unrelated individual over age 18)                  will pay to cover your employee’s share of social security
+to care for Mary’s child 4 hours a week and agreed to                     and Medicare taxes).
+pay cash wages of $100 every Friday. Jane worked for the
+remainder of the year (a total of 48 weeks). Jane didn’t
+give Mary a Form W-4 to request federal income tax with­                  Federal Unemployment (FUTA) Tax
+holding. The following is the information Mary will need to
+complete Schedule H (Form 1040), Form W-2, and Form                       The FUTA tax is part of the federal and state program
+W-3.                                                                      under the Federal Unemployment Tax Act that pays unem­
+                                                                          ployment compensation to workers who lose their jobs.
+                                                                          Like most employers, you may owe both the FUTA tax
+Total cash wages paid to Jane . . . . . $4,800.00                         and a state unemployment tax. Or you may owe only the
+                                            ($100 x 48 weeks)             FUTA tax or only the state unemployment tax. To find
+Jane’s share of:                                                          out whether you will owe state unemployment tax, contact
+        Social security tax . . . . . . . . $297.60
+                                                                          your state’s unemployment tax agency. For a list of state
+                                             ($4,800 x 6.2% (0.062))
+                                                                          unemployment tax agencies, go to the U.S. Department of
+       Medicare tax . . . . . . . . . . .   $69.60                        Labor’s website at oui.doleta.gov/unemploy/agencies.asp.
+                                            ($4,800 x 1.45% (0.0145))     You should also find out if you need to pay or collect other
+Mary’s share of:                                                          state employment taxes or carry workers’ compensation
+       Social security tax . . . . . . . . $297.60                        insurance.
+                                           ($4,800 x 6.2% (0.062))
+       Medicare tax . . . . . . . . . . . $69.60                              The FUTA tax is 6.0% of your employee’s FUTA wages.
+                                           ($4,800 x 1.45% (0.0145))      However, you may be able to take a credit of up to 5.4%
+                                                                          against the FUTA tax, resulting in a net tax rate of 0.6%.
+Amount reported on Form W-2 and Form W-3:
+                                                                          Your credit for 2027 is limited unless you pay all the re­
+     Box 1: Wages, tips . . . . . . . . . . . . . . . . . . . $4,800.00
+                                                                          quired contributions for 2027 to your state unemployment
+     Box 3: Social security wages . . . . . . . . . . . . . $4,800.00
+                                                                          fund by April 18, 2028. The credit you can take for any
+     Box 4: Social security tax withheld . . . . . . . . .      $297.60
+                                                                          contributions for 2027 that you pay after April 18, 2028,
+     Box 5: Medicare wages and tips . . . . . . . . . . . $4,800.00
+                                                                          is limited to 90% of the credit that would have been allow­
+     Box 6: Medicare tax withheld . . . . . . . . . . . . .      $69.60
+                                                                          able if the contributions were paid on or before that day.
+   For information on withholding and reporting federal
+                                                                          Note: The 5.4% credit is reduced for wages paid in a
+income taxes, see Pub. 15 and Pub. 15-T.
+                                                                          credit reduction state. See the Instructions for Schedule H
+                                                                          (Form 1040).
+
+Publication 926 (2027)                                                                                                              7
+Table 3. Employee Social Security (6.2%) and Medicare (1.45%1) Tax Withholding Table
+(See Pub. 15-T for federal income tax withholding tables.)
+Use this table to figure the amount of social security and Medicare taxes to withhold from each wage payment. For example, on a wage payment of $180, the employee
+social security tax is $11.16 ($6.20 tax on $100 plus $4.96 on $80 wages). The employee Medicare tax is $2.61 ($1.45 tax on $100 plus $1.16 on $80 wages).
+
+                                         The social                   The Medicare                                                     The social                    The Medicare
+           If wage                     security tax to                  tax to be                        If wage                     security tax to                   tax to be
+         payment is:                   be withheld is:                 withheld is:                    payment is:                   be withheld is:                  withheld is:
+         $ 1.00 . . . . . . .                            $ .06                         $ .01          $ 51.00 . . . . . . . .                         $ 3.16                          $ .74
+           2.00 . . . . . . .                              .12                           .03            52.00 . . . . . . . .                           3.22                            .75
+           3.00 . . . . . . .                              .19                           .04            53.00 . . . . . . . .                           3.29                            .77
+           4.00 . . . . . . .                              .25                           .06            54.00 . . . . . . . .                           3.35                            .78
+           5.00 . . . . . . .                              .31                           .07            55.00 . . . . . . . .                           3.41                            .80
+          6.00 . . . . . . .                               .37                           .09            56.00 . . . . . . . .                           3.47                            .81
+          7.00 . . . . . . .                               .43                           .10            57.00 . . . . . . . .                           3.53                            .83
+          8.00 . . . . . . .                               .50                           .12            58.00 . . . . . . . .                           3.60                            .84
+          9.00 . . . . . . .                               .56                           .13            59.00 . . . . . . . .                           3.66                            .86
+         10.00 . . . . . . .                               .62                           .15            60.00 . . . . . . . .                           3.72                            .87
+         11.00 . . . . . . .                               .68                           .16            61.00 . . . . . . . .                           3.78                            .88
+         12.00 . . . . . . .                               .74                           .17            62.00 . . . . . . . .                           3.84                            .90
+         13.00 . . . . . . .                               .81                           .19            63.00 . . . . . . . .                           3.91                            .91
+         14.00 . . . . . . .                               .87                           .20            64.00 . . . . . . . .                           3.97                            .93
+         15.00 . . . . . . .                               .93                           .22            65.00 . . . . . . . .                           4.03                            .94
+         16.00 . . . . . . .                              .99                            .23            66.00 . . . . . . . .                           4.09                            .96
+         17.00 . . . . . . .                             1.05                            .25            67.00 . . . . . . . .                           4.15                            .97
+         18.00 . . . . . . .                             1.12                            .26            68.00 . . . . . . . .                           4.22                            .99
+         19.00 . . . . . . .                             1.18                            .28            69.00 . . . . . . . .                           4.28                           1.00
+         20.00 . . . . . . .                             1.24                            .29            70.00 . . . . . . . .                           4.34                           1.02
+         21.00 . . . . . . .                             1.30                            .30            71.00 . . . . . . . .                           4.40                           1.03
+         22.00 . . . . . . .                             1.36                            .32            72.00 . . . . . . . .                           4.46                           1.04
+         23.00 . . . . . . .                             1.43                            .33            73.00 . . . . . . . .                           4.53                           1.06
+         24.00 . . . . . . .                             1.49                            .35            74.00 . . . . . . . .                           4.59                           1.07
+         25.00 . . . . . . .                             1.55                            .36            75.00 . . . . . . . .                           4.65                           1.09
+         26.00 . . . . . . .                             1.61                            .38            76.00 . . . . . . . .                           4.71                           1.10
+         27.00 . . . . . . .                             1.67                            .39            77.00 . . . . . . . .                           4.77                           1.12
+         28.00 . . . . . . .                             1.74                            .41            78.00 . . . . . . . .                           4.84                           1.13
+         29.00 . . . . . . .                             1.80                            .42            79.00 . . . . . . . .                           4.90                           1.15
+         30.00 . . . . . . .                             1.86                            .44            80.00 . . . . . . . .                           4.96                           1.16
+         31.00 . . . . . . .                             1.92                            .45            81.00 . . . . . . . .                           5.02                           1.17
+         32.00 . . . . . . .                             1.98                            .46            82.00 . . . . . . . .                           5.08                           1.19
+         33.00 . . . . . . .                             2.05                            .48            83.00 . . . . . . . .                           5.15                           1.20
+         34.00 . . . . . . .                             2.11                            .49            84.00 . . . . . . . .                           5.21                           1.22
+         35.00 . . . . . . .                             2.17                            .51            85.00 . . . . . . . .                           5.27                           1.23
+         36.00 . . . . . . .                             2.23                            .52            86.00 . . . . . . . .                           5.33                           1.25
+         37.00 . . . . . . .                             2.29                            .54            87.00 . . . . . . . .                           5.39                           1.26
+         38.00 . . . . . . .                             2.36                            .55            88.00 . . . . . . . .                           5.46                           1.28
+         39.00 . . . . . . .                             2.42                            .57            89.00 . . . . . . . .                           5.52                           1.29
+         40.00 . . . . . . .                             2.48                            .58            90.00 . . . . . . . .                           5.58                           1.31
+         41.00 . . . . . . .                             2.54                            .59            91.00 . . . . . . . .                           5.64                           1.32
+         42.00 . . . . . . .                             2.60                            .61            92.00 . . . . . . . .                           5.70                           1.33
+         43.00 . . . . . . .                             2.67                            .62            93.00 . . . . . . . .                           5.77                           1.35
+         44.00 . . . . . . .                             2.73                            .64            94.00 . . . . . . . .                           5.83                           1.36
+         45.00 . . . . . . .                             2.79                            .65            95.00 . . . . . . . .                           5.89                           1.38
+         46.00 . . . . . . .                             2.85                            .67           96.00 . . . . . . . .                            5.95                           1.39
+         47.00 . . . . . . .                             2.91                            .68           97.00 . . . . . . . .                            6.01                           1.41
+         48.00 . . . . . . .                             2.98                            .70           98.00 . . . . . . . .                            6.08                           1.42
+         49.00 . . . . . . .                             3.04                            .71           99.00 . . . . . . . .                            6.14                           1.44
+         50.00 . . . . . . .                             3.10                            .73          100.00 . . . . . . . .                            6.20                           1.45
+1
+  In addition to withholding Medicare tax at 1.45%, you must withhold a 0.9% Additional Medicare Tax from wages you pay to an employee in excess of $200,000 in a calendar year. You’re
+required to begin withholding Additional Medicare Tax in the pay period in which you pay wages in excess of $200,000 to an employee and continue to withhold it each pay period until the
+end of the calendar year. Additional Medicare Tax is only imposed on the employee. There is no employer share of Additional Medicare Tax. All wages that are subject to Medicare tax are
+subject to Additional Medicare Tax withholding if paid in excess of the $200,000 withholding threshold.
+
+
+
+
+8                                                                                                                                                     Publication 926 (2027)
+   Caution: Don’t withhold the FUTA tax from your em­           • Lodging provided to your employee at your home for
+ployee’s wages. You must pay it from your own funds.               your convenience and as a condition of employment.
+
+FUTA wages. Figure the FUTA tax on the FUTA wages               • Up to $350 a month for 2027 for transit passes you
+you pay. If you pay cash wages to all your household em­           give your employee or for any cash reimbursement
+ployees totaling $1,000 or more in any calendar quarter            you make for the amount your employee pays for
+of 2026 or 2027, the first $7,000 of cash wages you pay            transit passes used to commute to your home if
+to each household employee in 2027 are FUTA wages. (A              you qualify for this exclusion. (See Pub. 15-B for spe­
+calendar quarter is January through March, April through           cial requirements for this exclusion.) A transit pass
+June, July through September, or October through De­               includes any pass, token, fare card, voucher, or similar
+cember.) If your employee’s cash wages reach $7,000                item entitling a person to ride on mass transit, such as
+during the year, don’t figure the FUTA tax on any wages            a bus or train.
+you pay that employee during the rest of the year. For an       • Up to $350 a month for 2027 for the value of parking
+explanation of cash wages, see Social security and Med­            you provide your employee or for any cash reimburse­
+icare wages under Social Security and Medicare Taxes,              ment you make for the amount your employee pays
+earlier.                                                           and substantiates for parking at or near your home
+                                                                   or at or near a location from which your employee
+  Wages not counted. Don’t count wages you pay to
+                                                                   commutes to your home.
+any of the following individuals as FUTA wages.
+                                                                 See section 5 of Pub. 15 for more information on cash
+ • Your spouse.                                                and noncash wages, and Pub. 15-B for more information
+ • Your child who is under the age of 21.                      on fringe benefits.
+ • Your parent.                                                Paying tax without withholding. Any income tax you
+                                                               pay for your employee without withholding it from the em­
+                                                               ployee’s wages must be included in the employee’s wages
+Do You Need To Withhold                                        for federal income tax purposes. It must also be included
+                                                               in social security, Medicare, and FUTA wages.
+Federal Income Tax?
+You’re not required to withhold federal income tax from
+wages you pay a household employee. You should with­
+                                                               What Do You Need To Know
+hold federal income tax only if your household employee
+asks you to withhold it and you agree. The employee must
+                                                               About the Earned Income
+give you a completed Form W-4.                                 Credit?
+   If you and your employee have agreed to withholding,        Certain workers can take the earned income credit (EIC)
+either of you may end the agreement by letting the other       on their federal income tax return. This credit reduces their
+know in writing.                                               tax or allows them to receive a payment from the IRS.
+  If you agree to withhold federal income tax, you’re re­      Notice about the EIC. You must give your household
+sponsible for paying it to the IRS. Pay the tax as discussed   employee a notice about the EIC if you agree to with­
+under How Do You Make Tax Payments, later. Also see            hold federal income tax from the employee’s wages (as
+What Forms Must You File, later.                               discussed under Do You Need To Withhold Federal In­
+   Use the federal income tax withholding tables in Pub.       come Tax, earlier) and the federal income tax withholding
+15-T to find out how much to withhold. Figure federal in­      tables show that no tax should be withheld. Even if not
+come tax withholding on taxable wages before you deduct        required, you’re encouraged to give the employee a notice
+any amounts for other withheld taxes. Withhold federal         about the EIC if their 2026 wages were less than $62,974
+income tax from each payment of wages based on the             ($70,244 if married filing jointly). This is because eligible
+information included on your employee’s Form W-4. Pub.         employees may get a refund of the amount of the EIC that
+15-T contains detailed instructions.                           is more than the tax they owe.
+                                                                  You’ll meet this notification requirement if you issue the
+Wages. Figure federal income tax withholding on both           employee Form W-2 with the EIC notice on the back of
+cash and noncash wages you pay. Although wages paid            Copy B, or a substitute Form W-2 with the same state­
+to a child, spouse, or parent may be excluded from social      ment. You’ll also meet the requirement by providing Notice
+security, Medicare, and FUTA taxes as described earlier,       797, Possible Federal Tax Refund Due to the Earned In­
+these wages are still subject to federal income tax. Deter­    come Credit (EIC), or your own statement that contains
+mine the value of wages you pay in any form other than         the same wording.
+cash by the fair market value of the noncash item.                If a substitute Form W-2 is given to the employee on
+   Don’t count as wages any of the following items.            time but doesn’t have the required EIC information, you
+                                                               must notify the employee within 1 week of the date the
+ • Meals provided to your employee at your home for            substitute for Form W-2 is given. If Form W-2 is required
+   your convenience.
+
+Publication 926 (2027)                                                                                                    9
+but isn’t given on time, you must give the employee No­        See Pub. 505 to make sure you will have the right
+tice 797 or your written statement about the EIC by the     amount withheld. It will help you compare your total ex­
+date Form W-2 is required to be given. If Form W-2 isn’t    pected withholding for 2027 with the combined income tax
+required, you must notify the employee by February 8,       and employment taxes that you can expect to figure on
+2027.                                                       your 2027 tax return. You may also use the IRS Tax With­
+                                                            holding Estimator available at IRS.gov/W4app to estimate
+                                                            the amount of your federal income taxes.
+How Do You Make Tax                                         Paying estimated tax. If you want to make estimated
+Payments?                                                   tax payments to cover household employment taxes, get
+                                                            Form 1040-ES. You can use its payment vouchers to
+                                                            make your payments by check or money order. The IRS
+When you file your 2027 federal income tax return in
+                                                            recommends paying your estimated tax payments elec­
+2028, attach Schedule H (Form 1040) to your Form 1040,
+                                                            tronically whenever possible. For details, see the form in­
+1040-SR, 1040-SS, 1040-NR, or 1041. Use Schedule H
+                                                            structions or go to IRS.gov/Pay.
+to figure your total household employment taxes (social
+                                                               You can pay all the employment taxes at once or you
+security, Medicare, FUTA, and withheld federal income
+                                                            can pay them in installments. If you have already made
+taxes). Add these household employment taxes to your
+                                                            some estimated tax payments for 2027, you should in­
+income tax. The IRS recommends paying electronically
+                                                            crease your remaining payments to cover the employment
+whenever possible. Go to IRS.gov/Pay to see all your
+                                                            taxes. Estimated tax payments for 2027 are due April 15,
+payment options. Pay the amount due by April 18, 2028.
+                                                            June 15, and September 15, 2027, and January 18, 2028.
+For more information about using Schedule H, see Sched­
+ule H under What Forms Must You File, later.                Payment option for business employers. If you own
+   You can avoid owing tax with your return if you pay      a business or a farm operated for profit, you can choose
+enough tax during the year to cover your household em­      either of two ways to pay your 2027 household employ­
+ployment taxes, as well as your income tax. You can pay     ment taxes. You can pay them with your federal income
+the additional tax in any of the following ways.            tax as previously described, or you can include them with
+                                                            your federal employment tax deposits or other payments
+ • Ask your employer to withhold more federal income
+     tax from your wages in 2027.                           for your business or farm employees. For information on
+                                                            depositing employment taxes, see section 11 of Pub. 15.
+ • Ask the payer of your pension or annuity to withhold        If you pay your household employment taxes with your
+     more federal income tax from your benefits.            business or farm employment taxes, you must report your
+ • Make estimated tax payments for 2027 to the IRS.         household employment taxes with those other employ­
+                                                            ment taxes on Form 941, Employer’s QUARTERLY Fed­
+ • Increase your payments if you already make estimated     eral Tax Return; Form 944, Employer’s ANNUAL Federal
+     tax payments.                                          Tax Return; or Form 943, Employer’s Annual Federal Tax
+    Caution: You may be subject to the estimated tax un­    Return for Agricultural Employees, and Form 940, Employ­
+derpayment penalty if you didn’t pay enough income and      er’s Annual Federal Unemployment (FUTA) Tax Return.
+household employment taxes during the year. See Pub.        See Business employment tax returns, later.
+505 for information about the underpayment penalty. How­       Caution: The deduction that can be taken on Sched­
+ever, you won’t be subject to the penalty if both of the    ules C and F (Form 1040) for wages and employment
+following situations apply to you.                          taxes applies only to wages and taxes paid for business
+ • You won’t have federal income tax withheld from wa­      and farm employees. You can’t deduct the wages and
+     ges, pensions, or any other payments you receive.      employment taxes paid for your household employees on
+                                                            your Schedule C or F.
+ • Your income taxes, excluding your household employ­
+     ment taxes, wouldn’t be enough to require payment of   More information. For more information about paying
+     estimated taxes.                                       taxes through federal income tax withholding and estima­
+Asking for more federal income tax withholding. If          ted tax payments, and figuring the estimated tax penalty,
+you’re employed and want more federal income tax with­      see Pub. 505.
+held from your wages to cover your household employ­
+ment taxes, give your employer a new Form W-4. Com­
+plete Form W-4 and enter the additional amount you want     What Forms Must You File?
+withheld from each paycheck on the appropriate line of
+Form W-4.                                                   You must file certain forms to report your household em­
+   If you receive a pension or annuity and want more fed­   ployee’s wages and the federal employment taxes for the
+eral income tax withheld to cover household employment      employee if you pay any of the following wages to the
+taxes, give the payer a new Form W-4P (or a similar form    employee.
+provided by the payer). Complete Form W-4P and enter         • Social security and Medicare wages.
+the additional amount you want withheld from each benefit
+payment on the appropriate line of Form W-4P.                • FUTA wages.
+
+10                                                                                            Publication 926 (2027)
+ • Wages from which you withhold federal income tax.               File Schedule H (Form 1040) with your 2027 federal in­
+  For information on getting employment tax forms, see          come tax return by April 18, 2028. If you get an extension
+How To Get Tax Help, later.                                     to file your return, the extension will also apply to your
+                                                                Schedule H.
+Employer identification number (EIN). You must in­
+                                                                   Filing options when no return is required. If you’re
+clude your EIN on the forms you file for your household
+                                                                not required to file a 2027 tax return, you have the follow­
+employee. An EIN is a 9-digit number issued by the IRS. It
+                                                                ing two options.
+isn’t the same as an SSN.
+                                                                 1. You can file Schedule H (Form 1040) by itself. See the
+   Tip: You will ordinarily have an EIN if you previously           Schedule H (Form 1040) instructions for details.
+paid taxes for employees, either as a household employer
+or as a sole proprietor of a business you own. If you al­        2. If, besides your household employee, you have other
+ready have an EIN, use that number.                                 employees for whom you report employment taxes
+                                                                    on Form 941, Form 944, or Form 943 and on Form
+   If you don’t have an EIN, you may apply for one online           940, you can include your taxes for your household
+by going to IRS.gov/EIN. You may also apply for an EIN              employee on those forms. See Business employment
+by faxing or mailing Form SS-4 to the IRS. If you are an            tax returns, later.
+international applicant, you may apply for an EIN by calling
+267-941-1099 (not toll free), Monday through Friday from           Employers having the options previously listed include
+6:00 a.m. to 11:00 p.m. Eastern time.                           certain tax-exempt organizations that don’t have to file a
+                                                                tax return, such as churches that pay a household worker
+Form W-2. File a separate 2027 Form W-2 for each                to take care of a minister’s home.
+household employee to whom you pay either of the follow­
+ing wages during the year.                                      Business employment tax returns. Don’t use Sched­
+                                                                ule H (Form 1040) if you choose to pay the employment
+ • Social security and Medicare wages of $3,100 or              taxes for your household employee with business or farm
+    more.
+                                                                employment taxes. (See Payment option for business em­
+ • Wages from which you withhold federal income tax.            ployers, earlier.) Instead, include the social security, Medi­
+    You must complete Form W-2 and give Copies B, C,            care, and withheld federal income taxes for the employee
+and 2 to your employee by January 31, 2028. You must            on the Form 941 or Form 944 you file for your business or
+also send Copy A of Form W-2 with Form W-3 to the               on the Form 943 you file for your farm. Include the FUTA
+SSA by January 31, 2028. We encourage you to file Form          tax for the employee on your Form 940.
+W-2 electronically. Electronic filing is available to all em­       If you report the employment taxes for your household
+ployers and is free, fast, and secure. Go to the SSA’s          employee on Form 941, Form 943, or Form 944, file Form
+Employer W-2 Filing Instructions & Information website at       W-2 for that employee with the Form(s) W-2 and Form
+SSA.gov/employer for guidelines on filing electronically.       W-3 for your business or farm employees.
+If filing electronically via the SSA’s W-2 Online service,          For information on filing Form 941, Form 943, or Form
+the SSA will generate Form W-3 data from the electronic         944, see Pub. 15. Pub. 15 also provides information about
+submission of Form(s) W-2; no separate Form W-3 is re­          filing Form 940.
+quired.
+    If you’re not required to file Form W-2, we encourage
+you to provide your household employee with a receipt           What Records Must You Keep?
+for services that includes the dates worked, wages paid,
+and a general description of work completed. This receipt       Keep your copies of Schedule H (Form 1040) or other
+will help the household employee to report their wages on       employment tax forms you file and related Forms W-2,
+Form 1040 or 1040-SR.                                           W-3, and W-4. You must also keep records to support the
+   Employee who leaves during the year. If an em­               information you enter on the forms you file. If you must
+ployee stops working for you before the end of 2027, you        file Form W-2, you will need to keep a record of your
+can file Form W-2 and provide copies to your employee           employee’s name, address, and SSN.
+immediately after you make your final payment of wages.
+                                                                Wage and tax records. On each payday, you should
+You don’t need to wait until 2028. If the employee asks
+                                                                record the date and amounts of all the following items.
+you for Form W-2, give it to them within 30 days after the
+request or the last wage payment, whichever is later.            • Your employee’s cash and noncash wages.
+Schedule H. Use Schedule H (Form 1040) to report                 • Any employee social security tax you withhold or
+                                                                    agree to pay for your employee.
+household employment taxes if you pay any of the follow­
+ing wages to the employee.                                       • Any employee Medicare tax you withhold or agree to
+                                                                    pay for your employee.
+ • Social security and Medicare wages of $3,100 or
+    more.                                                        • Any federal income tax you withhold.
+ • FUTA wages.                                                   • Any state employment taxes you withhold.
+ • Wages from which you withhold federal income tax.
+Publication 926 (2027)                                                                                                     11
+Employee’s SSN. You must keep a record of your em­              Schedule H attached to another form. If Schedule H
+ployee’s name and SSN exactly as they appear on their           was attached to another form, file an amended Sched­
+social security card if you pay the employee either of the      ule H when you discover an error as follows.
+following.
+                                                                 • File Form 1040-X, Amended U.S. Individual Income
+ • Social security and Medicare wages of $3,100 or                 Tax Return, and attach a corrected Schedule H if
+     more.                                                         your original Schedule H was attached to Form 1040,
+                                                                   1040-SR, or 1040-NR.
+ • Wages from which you withhold federal income tax.
+    You must ask for your employee’s SSN no later than the       • File a new Form 1040-SS and attach a corrected
+first day on which you pay the wages. You may consider             Schedule H if your original Schedule H was attached
+asking for it when you hire your employee. You should ask          to Form 1040-SS.
+your employee to show you their social security card. The        • File an “Amended” Form 1041 and attach a corrected
+employee may show the card if it is available. You may,            Schedule H if your original Schedule H was attached
+but aren’t required to, photocopy the card if the employee         to Form 1041.
+provides it.
+    An employee who doesn’t have an SSN must apply for          Schedule H filed by itself. If you discover an error on a
+one on Form SS-5, Application for a Social Security Card.       Schedule H that you filed as a stand-alone return, file an­
+An employee who has lost their social security card or          other stand-alone Schedule H with the corrected informa­
+whose name isn’t correctly shown on the card may apply          tion. Include the following information with your corrected
+for a replacement card. You can download Form SS-5              stand-alone Schedule H.
+from the SSA website at SSA.gov/online/ss-5.pdf.                 • In the top margin of your corrected Schedule H, write
+                                                                   (in bold letters) “CORRECTED” followed by the date
+  Note: Employees can also get Form SS-5 from any
+                                                                   you discovered the error.
+SSA office or by calling 800-772-1213 or 800-325-0778
+(TTY).                                                           • If you have an overpayment, also write “ADJUS­
+                                                                   TED” or “REFUND” in the top margin, depending on
+How long to keep records. Keep your employment tax                 whether you want to adjust your overpayment or claim
+records for at least 4 years after the due date of the return      a refund. See Overpayment of tax, later.
+on which you report the taxes or the date the taxes were
+paid, whichever is later.                                        • Explain the reason for your correction and the date the
+                                                                   error was discovered in a statement attached to the
+                                                                   corrected Schedule H.
+Can You Claim a Credit for                                      When to file. File a corrected Schedule H when you dis­
+                                                                cover an error on a previously filed Schedule H. If you’re
+Child and Dependent Care                                        correcting an underpayment, file a corrected Schedule H
+Expenses?                                                       no later than the due date of your next tax return (gen­
+                                                                erally, April 15 of the following calendar year) after you
+                                                                discover the error. If you’re correcting an overpayment,
+If your household employee cares for your dependent who         file a corrected Schedule H within the refund period of
+is under age 13 or for your spouse or dependent who isn’t       limitations (generally, 3 years from the date your original
+capable of self-care, you may be able to take an income         form was filed or within 2 years from the date you paid the
+tax credit against some of your expenses. To qualify, you       tax, whichever is later).
+must pay these expenses so you can work or look for
+work. If you can take the credit, you can include in your       Underpayment of tax. You must pay any underpayment
+qualifying expenses your share of the federal and state         of social security and Medicare taxes by the time you
+employment taxes you pay, as well as the employee’s wa­         file the corrected Schedule H. Generally, by filing on time
+ges. For information about the credit, see Pub. 503.            and paying by the time you file the return, you won’t be
+                                                                charged interest (and won’t be subject to failure-to-pay
+                                                                or estimated tax penalties) on the balance due. However,
+How Can You Correct                                             underreported FUTA taxes will be subject to interest.
+
+Schedule H?                                                     Overpayment of tax. You may either adjust or claim a
+                                                                refund of an overpayment of social security and Medicare
+If you discover that you made an error on a Schedule H          taxes on a previously filed Schedule H. However, if you’re
+(Form 1040), the forms used to correct the error depend         correcting an overpayment and are filing the corrected
+on whether the Schedule H was attached to another form          Schedule H within 90 days of the expiration of the period
+or whether it was filed by itself.                              of limitations, you can only claim a refund of the overpay­
+                                                                ment.
+                                                                   Adjust the overpayment. If the corrected Sched­
+                                                                ule H is filed with a Form 1040-X or an amended Form
+                                                                1041, adjust your return by indicating on line 23 of the
+
+12                                                                                                Publication 926 (2027)
+Form 1040-X or on line 30a of the Form 1041 that you            Any excess Additional Medicare Tax withholding must be
+would like the overpayment applied to your estimated            repaid or reimbursed to employees before the end of the
+taxes on Form 1040, 1040-SR, 1040-SS, 1040-NR, or               calendar year in which it was withheld.
+1041 for the year in which you’re filing the corrected
+Schedule H. If the corrected Schedule H is filed as a           Additional information. For more information about cor­
+stand-alone return, adjust your return by writing “ADJUS­       recting errors on a previously filed Schedule H, see Form
+TED” in the top margin (in bold letters). If you adjust your    944-X: Which process should you use? on the last
+return, you won’t receive interest on your overpayment.         page of Form 944-X, and the Instructions for Form 944-X
+If the corrected Schedule H will be filed within 90 days        (substitute “Schedule H” for “Form 944-X”). Also go to
+of the expiration of the refund period of limitations, you      IRS.gov/CorrectingEmploymentTaxes for general informa­
+may not adjust the return and must claim a refund for the       tion about correcting employment taxes.
+overpayment. You may not adjust your return to correct
+overpayments of FUTA tax.
+    Claim for refund process. If the corrected Sched­           How To Get Tax Help
+ule H is filed with a Form 1040-X or an amended Form
+1041, claim a refund by indicating that you would like the      If you have questions about a tax issue; need help prepar­
+overpayment refunded to you on Form 1040-X, line 22,            ing your tax return; or want to view, download, or print
+or Form 1041, line 30b. If the corrected Schedule H is          forms, instructions, and publications you may need, go to
+filed as a stand-alone return, claim a refund by writing        IRS.gov to find resources that can help you right away. Or
+“REFUND” in the top margin (in bold letters). You will re­      you can go to IRS.gov/OrderForms to place an order.
+ceive interest on any overpayment refunded, unless the          Free File Program. Go to IRS.gov/FFPubs to see if you
+overpayment is for FUTA tax because you were entitled to        qualify for no-cost online federal tax preparation, e-filing,
+increased credits for state contributions.                      and direct deposit or payment options.
+Required repayment or consent. If you previously                Online account. Go to IRS.gov/Account to create an
+overreported social security and Medicare taxes, you may        Individual, Business, or Tax Pro Account. Individual and
+adjust your overpayment only after you’ve repaid or reim­       Business Tax Accounts allow you to securely access infor­
+bursed your employees the amount of the overcollection          mation about your federal tax account. A Tax Pro Account
+of employee tax. You reimburse your employees by apply­         allows tax professionals to securely request and manage
+ing the overwithheld amount against taxes to be withheld        authorizations and access taxpayer information. Depend­
+on future wages. You may claim a refund for the overpay­        ing on the type of account, you can:
+ment only after you’ve repaid or reimbursed your employ­
+ees the amount of the overcollection or you’ve obtained          • View the amount you owe and a breakdown by tax
+consents from your employees to file the claim for refund           year.
+for the employee tax. Include a statement that you repaid        • See payment plan details or apply for a new payment
+or reimbursed your employees, or obtained their written             plan.
+consents in the case of a claim for refund, in Part II of
+Form 1040-X or in a statement attached to the amended            • Make a payment or view 5 years of payment history
+Form 1041 or the stand-alone corrected Schedule H.                  and any pending or scheduled payments.
+                                                                 • Access your tax records, including key data from your
+Filing required for Forms W-2 or Forms W-2c.                        most recent tax return, and transcripts.
+Whether you previously underreported tax or overreported
+tax, you will generally be required to file Form W-2, or         • View digital copies of select notices from the IRS.
+their territorial equivalents (if none was previously filed),    • Approve or reject authorization requests from tax pro­
+or Form W-2c to reflect the changes reported on your                fessionals.
+corrected Schedule H.
+                                                                IRS app. Use the IRS app to securely access selected
+Additional Medicare Tax. Generally, you may not correct         tax information and routine services from your phone.
+an error in Additional Medicare Tax withholding for wages       Learn about the IRS app at IRS.gov/App.
+paid to employees in a prior year unless it is an adminis­
+trative error. An administrative error occurs if the amount     Electronic payments and direct deposit. If you have
+you entered on Schedule H isn’t the amount you actually         access to U.S. banking services or electronic payment
+withheld. For example, if the Additional Medicare Tax ac­       systems, you should use direct deposit for any re­
+tually withheld was incorrectly reported on Schedule H          funds. If you don’t have a bank account, go to IRS.gov/
+due to a mathematical or transposition error, this would be     DirectDeposit for more information on where to find a bank
+an administrative error. If a prior year error was a nonadmi­   or credit union that can open an account online.
+nistrative error, you may correct only the wages subject to        The IRS recommends paying electronically whenever
+Additional Medicare Tax withholding.                            possible. You can pay directly from your bank account
+   Any underwithheld Additional Medicare Tax must be            or use a debit card, credit card, or digital wallet. Visit
+recovered from employees on or before the last day of           IRS.gov/Payments to review all available payment options
+the calendar year in which the underwithholding occurred.       and instructions.
+
+
+Publication 926 (2027)                                                                                                    13
+Tax law changes. Legislation affecting federal taxes,                 check. See how your withholding affects your refund,
+credits, and deductions was enacted in P.L. 119-21 on                 take-home pay, or tax due.
+July 4, 2025. Go to IRS.gov/OBBB for more information
+                                                                   • The Sales Tax Deduction Calculator (IRS.gov/
+and updates on how this legislation affects your taxes.
+                                                                      SalesTax) figures the amount you can claim if you
+Preparing and filing your tax return. After receiving all             itemize deductions on Schedule A (Form 1040).
+your wage and earnings statements (Forms W-2, W-2G,
+                                                                   • Getting answers to your tax questions. On IRS.gov,
+1099-R, 1099-MISC, 1099-NEC, etc.); unemployment                      you can get up-to-date information on current events
+compensation statements (by mail or in a digital format)              and changes in tax law.
+or other government payment statements (Form 1099-G);
+and interest, dividend, and retirement statements from             • IRS.gov/LetUsHelp: A variety of tools to help you get
+banks and investment firms (Forms 1099), you have sev­                answers to some of the most common tax questions.
+eral options to choose from to prepare and file your tax           • IRS.gov/ITA: The Interactive Tax Assistant, a tool that
+return. You can prepare the tax return yourself, see if you           will ask you questions and, based on your input, pro­
+qualify for free tax preparation, or hire a tax professional to       vide answers on a number of tax topics.
+prepare your return.
+                                                                   • IRS.gov/Forms: Find forms, instructions, and publica­
+Other free options for tax preparation. In addition to                tions. You will find details on the most recent tax
+the Free File Program, you have other options for prepar­             changes and interactive links to help you find answers
+ing and filing your return online or in your local community,         to your questions.
+if you qualify, including the following.                           • You may also be able to access tax information in your
+ • VITA. The Volunteer Income Tax Assistance (VITA)                   e-filing software.
+     program offers free tax help to people with
+     low-to-moderate incomes, persons with disabilities,          Need someone to prepare your tax return? There are
+     and limited-English-speaking taxpayers who need              various types of tax return preparers, including enrolled
+     help preparing their own tax returns. Go to                  agents, certified public accountants (CPAs), accountants,
+     IRS.gov/VITA, download the free IRS app, or call             and many others who don’t have professional credentials.
+     800-906-9887 for information on free tax return prepa­       If you choose to have someone prepare your tax return,
+     ration.                                                      choose that preparer wisely. A paid tax preparer is:
+ • TCE. The Tax Counseling for the Elderly (TCE) pro­              • Primarily responsible for the overall substantive accu­
+     gram offers free tax help for all taxpayers, particularly        racy of your return,
+     those who are 60 years of age and older. TCE vol­             • Required to sign the return, and
+     unteers specialize in answering questions about pen­
+     sions and retirement-related issues unique to seniors.        • Required to include their preparer tax identification
+     Go to IRS.gov/TCE or download the free IRS app for               number (PTIN).
+     information on free tax return preparation.                  Caution: Although the tax preparer always signs the re­
+ • MilTax. Members of the U.S. Armed Forces and                   turn, you’re ultimately responsible for providing all the in­
+     qualified veterans may use MilTax, a free tax serv­          formation required for the preparer to accurately prepare
+     ice offered by the Department of Defense through             your return and for the accuracy of every item reported on
+     Military OneSource. For more information, go to              the return. Anyone paid to prepare tax returns for others
+     MilitaryOneSource (MilitaryOneSource.mil/MilTax).            should have a thorough understanding of tax matters. For
+                                                                  more information on how to choose a tax preparer, go to
+ • Free File Fillable Forms. The IRS offers Free File             Tips for Choosing a Tax Preparer on IRS.gov.
+     Fillable Forms for you to prepare and e-file your cur­
+     rent-year federal tax return at no cost using online         Employers can register to use Business Services On­
+     IRS forms. This option is for people who are comfort­        line. The SSA offers online service at SSA.gov/employer
+     able preparing their own return using IRS forms and          for fast, free, and secure W-2 filing options to CPAs, ac­
+     instructions, regardless of income.                          countants, enrolled agents, and individuals who process
+                                                                  Form W-2 and Form W-2c.
+Using online tools to help prepare your return. Go to
+IRS.gov/Tools for the following.                                  IRS social media. Go to IRS.gov/SocialMedia to see the
+ • The Earned Income Tax Credit Assistant (IRS.gov/               various social media tools the IRS uses to share the latest
+     EITCAssistant) determines if you’re eligible for the         information on tax changes, scam alerts, initiatives, prod­
+     earned income tax credit (EITC).                             ucts, and services. At the IRS, privacy and security are
+                                                                  our highest priority. We use these tools to share public in­
+ • The Online EIN Application (IRS.gov/EIN) helps you             formation with you. Don’t post your social security number
+     get an EIN at no cost.                                       (SSN) or other confidential information on social media
+ • The Tax Withholding Estimator (IRS.gov/W4App)                  sites. Always protect your identity when using any social
+     makes it easier for you to estimate the federal income       networking site. The IRS.gov/DirtyDozen lists a variety of
+     tax you want your employer to withhold from your pay­        common scams that taxpayers may encounter anytime,
+                                                                  but many of these schemes peak during filing season as
+
+14                                                                                                   Publication 926 (2027)
+people prepare their returns or hire someone to help with       instructions (including the Instructions for Form 1040) on
+their taxes. Don’t fall prey.                                   mobile devices as eBooks at IRS.gov/eBooks.
+   The following IRS YouTube channels provide short, in­           IRS eBooks have been tested using Apple’s iBooks for
+formative videos on various tax-related topics in English       iPad. Our eBooks haven’t been tested on other dedicated
+and ASL.                                                        eBook readers, and eBook functionality may not operate
+                                                                as intended.
+ • Youtube.com/irsvideos.
+ • Youtube.com/irsvideosASL.                                    Get your tax records and transcripts. Go to IRS.gov/
+                                                                Transcripts to see how you can access your personal tax
+Over-the-Phone Interpreter (OPI) Service. The IRS of­           records online or by mail, including transcripts of past tax
+fers the OPI Service to taxpayers needing language in­          returns, tax account information, wage and income state­
+terpretation. The OPI Service is available at Taxpayer          ments, and verification of non-filing letters.
+Assistance Centers (TACs), most IRS offices, and every
+VITA/TCE tax return site. This service is available in Span­    Reporting and resolving your tax-related identity
+ish, Mandarin, Cantonese, Korean, Vietnamese, Russian,          theft issues.
+and Haitian Creole.                                              • Tax-related identity theft happens when someone
+                                                                    steals your personal information to commit tax fraud.
+Accessibility Helpline available for taxpayers with
+                                                                    Your taxes can be affected if your SSN is used to file a
+disabilities. Taxpayers who need information about ac­
+                                                                    fraudulent return or to claim a refund or credit.
+cessibility services can call 833-690-0598. The Accessi­
+bility Helpline can answer questions related to current          • The IRS doesn’t initiate contact with taxpayers by
+and future accessibility products and services available            email, text messages (including shortened links), tel­
+in alternative media formats (for example, braille-ready,           ephone calls, or social media channels to request or
+large print, audio, etc.). The Accessibility Helpline does          verify personal or financial information. This includes
+not have access to your IRS account. For help with tax              requests for personal identification numbers (PINs),
+law, refunds, or account-related issues, go to IRS.gov/             passwords, or similar information for credit cards,
+LetUsHelp.                                                          banks, or other financial accounts.
+
+Alternative media preference. Form 9000, Alternative             • Go to IRS.gov/IdentityTheft, the IRS Identity Theft
+Media Preference, or Form 9000(SP) allows you to elect              Central webpage, for information on identity theft and
+to receive certain types of written correspondence in the           data security protection for taxpayers, tax professio­
+following formats.                                                  nals, and businesses. If your SSN has been lost or
+                                                                    stolen or you suspect you’re a victim of tax-related
+ • Standard Print.                                                  identity theft, you can learn what steps you should
+ • Large Print.                                                     take.
+ • Braille.                                                      • Get an Identity Protection PIN (IP PIN). IP PINs are
+                                                                    6-digit numbers assigned to taxpayers to help prevent
+ • Audio (MP3).                                                     the misuse of their SSNs on fraudulent federal income
+ • Plain Text File (TXT).                                           tax returns. When you have an IP PIN, it prevents
+                                                                    someone else from filing a tax return with your SSN.
+ • Braille-Ready File (BRF).                                        To learn more, go to IRS.gov/IPPIN.
+Schedule LEP. You can use Schedule LEP (Form 1040),
+                                                                Ways to check on the status of your refund.
+Request for Change in Language Preference, to state a
+preference to receive notices, letters, or other written com­    • Go to IRS.gov/Refunds.
+munications from the IRS in an alternative language. You         • Go to the IRS app to check your refund status.
+may not immediately receive written communications in
+the requested language. You will continue to receive com­        • Call the automated refund hotline at 800-829-1954.
+munications, including notices and letters, in English until
+                                                                Caution: The IRS can’t issue refunds before mid-Febru­
+they are translated to your preferred language.
+                                                                ary for returns that claimed the EITC or the additional child
+Disasters. Go to IRS.gov/DisasterRelief to review the           tax credit (ACTC). This applies to the entire refund, not
+available disaster tax relief.                                  just the portion associated with these credits.
+
+Mobile-friendly forms. You’ll need an IRS Online Ac­            What if I can’t pay now? Go to IRS.gov/Payments for
+count to complete mobile-friendly forms that require sig­       more information about your options.
+natures. You’ll have the option to submit your form(s) on­       • Go to IRS.gov/TaxDebtHelp for information on how to
+line or download a copy for your records. Go to IRS.gov/            resolve your debt and manage your account.
+MobileFriendlyForms for more information.
+                                                                 • Apply for an online payment agreement (IRS.gov/
+Getting tax publications and instructions in eBook                  OPA) to meet your tax obligation in monthly install­
+format. Download and view most tax publications and                 ments if you can’t pay your taxes in full today. Once
+                                                                    you complete the online process, you will receive
+
+
+Publication 926 (2027)                                                                                                      15
+     immediate notification of whether your agreement has      TAS helps taxpayers resolve problems with the IRS,
+     been approved.                                            makes administrative and legislative recommendations to
+                                                               prevent or correct the problems, and protects taxpayer
+ • Use the Offer in Compromise Pre-Qualifier to see if
+                                                               rights. We work to ensure that every taxpayer is treated
+     you can settle your tax debt for less than the full
+                                                               fairly and that you know and understand your rights under
+     amount you owe. For more information on the Offer
+                                                               the Taxpayer Bill of Rights. We are Your Voice at the IRS.
+     in Compromise program, go to IRS.gov/OIC.
+
+Filing an amended return. Go to IRS.gov/1040X for in­          How Can TAS Help Me?
+formation and updates.
+                                                               TAS can help you resolve problems that you haven’t been
+Checking the status of your amended return. Go to              able to resolve with the IRS on your own. Always try to
+IRS.gov/WMAR to track the status of Form 1040-X amen­          resolve your problem with the IRS first, but if you can’t,
+ded returns.                                                   then come to TAS. Our services are free.
+
+Caution: It can take up to 3 weeks from the date you filed      • TAS helps all taxpayers (and their representatives),
+your amended return for it to show up in our system, and          including individuals, businesses, and exempt organi­
+processing it can take up to 16 weeks.                            zations. You may be eligible for TAS help if your IRS
+                                                                  problem is causing financial difficulty, if you’ve tried
+Understanding an IRS notice or letter you’ve re­                  and been unable to resolve your issue with the IRS,
+ceived. Go to IRS.gov/Notices to find additional informa­         or if you believe an IRS system, process, or procedure
+tion about responding to an IRS notice or letter.                 just isn’t working as it should.
+
+IRS Document Upload Tool. You may be able to use
+                                                                • To get help any time with general tax topics, visit
+                                                                   www.TaxpayerAdvocate.IRS.gov. The site can help
+the Document Upload Tool to respond digitally to eligible
+                                                                   you with common tax issues and situations, such as
+IRS notices and letters by securely uploading required
+                                                                   what to do if you make a mistake on your return or if
+documents online through IRS.gov. For more information,
+                                                                   you get a notice from the IRS.
+go to IRS.gov/DUT.
+                                                                • TAS works to resolve large-scale (systemic) problems
+Contacting your local TAC. Keep in mind, many ques­                that affect many taxpayers. You can report systemic
+tions can be answered on IRS.gov without visiting a TAC.           issues at www.IRS.gov/SystemicIssue. (Be sure not to
+Go to IRS.gov/LetUsHelp for the topics people ask about            include any personal identifiable information.)
+most. If you still need help, TACs provide tax help when
+a tax issue can’t be handled online or by phone. All TACs      How Do I Contact TAS?
+now provide service by appointment, so you’ll know in
+advance that you can get the service you need without          TAS has offices in every state, the District of Columbia,
+long wait times. Before you visit, go to IRS.gov/TAC to find   and Puerto Rico. To find your local advocate’s number:
+the nearest TAC and to check hours, available services,
+and appointment options. Or, on the IRS app, click on
+                                                                • Go to www.TaxpayerAdvocate.IRS.gov/Contact-Us,
+the “More” tab, and under the Contact Us option, click on       • Check your local directory, or
+“Local IRS offices.”                                            • Call TAS toll free at 877-777-4778.
+     ————————————————————————
+   Below is a message to you from the Taxpayer Advocate
+                                                               What Are My Rights as a Taxpayer?
+Service, an independent organization established by Con­       The Taxpayer Bill of Rights describes ten basic rights
+gress.                                                         that all taxpayers have when dealing with the IRS. Go
+                                                               to www.TaxpayerAdvocate.IRS.gov/Taxpayer-Rights for
+The Taxpayer Advocate Service (TAS)                            more information about the rights, what they mean to you,
+Is Here To Help You                                            and how they apply to specific situations you may encoun­
+                                                               ter with the IRS. TAS strives to protect taxpayer rights and
+What Is the Taxpayer Advocate Service?                         ensure the IRS is administering the tax law in a fair and
+                                                               equitable way.
+The Taxpayer Advocate Service (TAS) is an independent
+organization within the Internal Revenue Service (IRS).
+
+
+
+
+16                                                                                               Publication 926 (2027)
+                    To help us develop a more useful index, please let us know if you have ideas for index entries.
+Index               See “Comments and Suggestions” in the “Introduction” for the ways you can reach us.
+
+                                          940 11
+A                                         941 11                                  R
+Additional Medicare Tax 5, 7              943 11                                  Records you must keep 11
+Assistance (See Tax help)                 944 11
+                                          I-9 4                                   S
+B                                         Schedule H (Form 1040) 10, 11
+                                                                                  Schedule H (Form 1040) 10, 11
+                                          SS-4 11
+Baby-sitting costs (See Child and                                                 Schedule H attached to another
+  dependent care expenses)                SS-5 12                                   form 12
+Babysitters (See Household employee)      W-2 9, 11                               Schedule H filed by itself 12
+Business employers, employment tax        W-4 9, 10                               Self-employed workers
+  payment option 10                       W-4P 10                                   (See Nonemployees)
+Butlers (See Household employee)        Forms you must file 10                    Social security and Medicare:
+                                        FUTA (See Federal Unemployment (FUTA)       Taxes 5
+C                                         Tax)                                      Wages 6
+Caretakers (See Household employee)                                               Social security number, employee’s 12
+                                        H                                         State:
+Certified professional employer
+  organizations (CPEOs) 2               Health aides (See Household employee)       Disability payments 6
+Child and dependent care expenses,      House cleaning workers                      Employment taxes 4
+  credit for 12                           (See Household employee)
+Cooks (See Household employee)          Household employee 3                      T
+Correcting Schedule H 12                Housekeepers (See Household
+                                          employee)                               Tax credits:
+Credit reduction states 2                                                           Child and dependent care expenses 12
+                                        How to increase withholding 10
+                                        How to pay estimated tax 10                 Earned income 9
+D                                                                                 Tax help 13
+Dependent care expenses 12              I                                         Taxes:
+Disability payments, state 6                                                        How to make payments 10
+Domestic worker (See Household          Income tax withholding, increasing          Medicare 5
+   employee)                               (See How to increase withholding)
+                                                                                    Social security 5
+Drivers (See Household employee)
+                                        L
+                                                                                  U
+E                                       Legal employee 4
+                                                                                  Unemployment taxes:
+Earned income credit (EIC) 9                                                        Federal 7
+EIC notice 9                            M
+                                                                                    State 4
+Employer identification number          Maids (See Household employee)            USCIS website 4
+  (EIN) 11                              Medicaid waiver payments 2
+Employing an alien legally (See Legal   Medicare (See Social security and         W
+  employee)                               Medicare taxes)
+Employment eligibility verification                                               Wages:
+  form 4                                N                                           Cash 6
+Employment taxes:                                                                   FUTA 9
+                                        Nannies (See Household employee)
+  Need to pay 4                                                                     Medicare 6
+                                        Nonemployees 4
+  Payment options 10                                                                Social security 6
+                                        Nurses, private (See Household
+  Tax returns 11                                                                    State disability payments 6
+                                          employee)
+Estimated tax, paying 10                                                          Withholding:
+                                        O                                           Employee’s share 6
+F                                                                                   Federal income tax 9
+                                        Outsourcing payroll duties 2                How to increase 10
+Federal income tax withholding,         Overtime compensation 2
+  increasing (See How to increase                                                   Wages 9
+  withholding)
+Federal unemployment (FUTA) tax 7
+                                        P                                         Y
+Form:                                   Publications (See Tax help)               Yard workers (See Household employee)
+  1040-ES 10
+
+
+
+
+Publication 926 (2027)                                                                                                17
+

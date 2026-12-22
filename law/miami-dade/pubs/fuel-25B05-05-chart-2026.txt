@@ -1,0 +1,486 @@
+                      2026
+    Florida Fuel Tax, Collection Allowance,
+       Refund, and Pollutants Tax Rates
+
+Page   Exhibit                             Description of Exhibit
+2      A         Rate Changes for 2026
+
+                 2026 State Taxes, Inspection Fee, Ninth-Cent, Local Option, Additional
+2      B         Local Option, and State Comprehensive Enhanced Transportation System
+                 Tax (SCETS) on Products Defined as Motor Fuel
+
+4      C         Tax and Collection Allowance Rates by Tax Return and Line Item
+                 Local Option Tax Entitled and Not Entitled to Collection Allowance
+5      D
+                 (Gasoline, Gasohol, and Fuel Grade Ethanol)
+6      E         Pollutants Tax Rates
+7      F         Refund Rates
+                 Licensed Mass Transit System Provider Credit/Refund Rate (Gasoline,
+7      G
+                 Gasohol, and Fuel Grade Ethanol)
+
+                 Refundable Portion of Local Option and State Comprehensive Enhanced
+                 Transportation System (SCETS) Tax. This schedule is used by qualified
+8      H         mass transit system providers, farmers, commercial fishermen, and
+                 aviation ground support companies to determine the refund rate on
+                 gasoline (Part II of Form DR-138 and DR-160).
+
+                 Shared Collection Allowance Rates – Terminal suppliers and importers
+                 may not offset tax by the collection allowance unless 50% of the collection
+9      I         allowance is shared with any purchaser licensed as a wholesaler or
+                 terminal supplier in Florida. The rates in this exhibit can be multiplied by
+                 the fuel tax paid to calculate the shared collection allowance.
+
+
+
+
+                 Florida Department of Revenue, 2026 Fuel Tax Rates, Page 1
+                                                      Exhibit A
+                                                Rate Changes for 2026
+
+               Statewide Fuel Taxes on Motor Fuel (Gasoline, Gasohol, and Fuel Grade Ethanol)
+                      Excise    Sales     Ninth-     Inspection Fee Local Option        SCETS     Total
+                                           Cent
+     All Counties $0.040 $0.180            $0.00        $0.00125            $0.06       $0.099 *$0.38025
+     *Total does not include local option taxes above the statewide minimum collected and remitted by
+     licensed wholesalers and terminal suppliers on each sale, delivery, or consignment to retail
+     dealers, resellers, and end users. See Exhibit B for the local option tax above the minimum on
+     motor fuel.
+
+                                    Statewide Fuel Taxes on Undyed Diesel Fuel
+                          Excise         Sales      Ninth-Cent       Local             SCETS         Total
+                                                                    Option
+     All Counties        $0.040         $0.180         $0.01        $0.06             $0.099        $0.389
+
+                                  Statewide Fuel Taxes on Aviation Fuel
+                     State Tax   Effective Date of Tax Rate
+     All Counties     $0.0000    Repealed January 1, 2026
+     New Taxes Imposed/Repealed:
+     1. Baker County – New ordinance increases Additional Local Option Tax from zero to 5 cents.
+     2. Seminole County – New ordinance increases Additional Local Option Tax from zero to 5 cents.
+
+
+                                                     Exhibit B
+                            2026 State Taxes, Inspection Fee, Ninth-Cent, Local Option,
+                               Additional Local Option and SCETS Motor Fuel Taxes
+
+                                                                                                LOCAL
+                                                     ADDITIONAL                      MINIMUM             **TOTAL
+             STATE    INSPECTION   NINTH-   LOCAL                          *COUNTY              OPTION
+ COUNTY                                                LOCAL      SCETS               LOCAL                TAX
+             TAXES        FEE       CENT    OPTION                          TOTAL               ABOVE
+                                                       OPTION                         OPTION             IMPOSED
+                                                                                               MINIMUM
+  Alachua    $0.220    $0.00125    $0.01     $0.06      $0.05     $0.099    $0.219    $0.159    $0.060       $0.44025
+   Baker     $0.220    $0.00125    $0.01     $0.06      $0.05     $0.099    $0.219    $0.159    $0.060       $0.44025
+     Bay     $0.220    $0.00125    $0.01     $0.06      $0.00     $0.099    $0.169    $0.159    $0.010       $0.39025
+ Bradford    $0.220    $0.00125    $0.01     $0.06      $0.05     $0.099    $0.219    $0.159    $0.060       $0.44025
+  Brevard    $0.220    $0.00125    $0.00     $0.06      $0.00     $0.099    $0.159    $0.159    $0.000       $0.38025
+ Broward     $0.220    $0.00125    $0.01     $0.06      $0.05     $0.099    $0.219    $0.159    $0.060       $0.44025
+ Calhoun     $0.220    $0.00125    $0.00     $0.06      $0.00     $0.099    $0.159    $0.159    $0.000       $0.38025
+ Charlotte   $0.220    $0.00125    $0.01     $0.06      $0.05     $0.099    $0.219    $0.159    $0.060       $0.44025
+   Citrus    $0.220    $0.00125    $0.01     $0.06      $0.05     $0.099    $0.219    $0.159    $0.060       $0.44025
+    Clay     $0.220    $0.00125    $0.01     $0.06      $0.05     $0.099    $0.219    $0.159    $0.060       $0.44025
+   Collier   $0.220    $0.00125    $0.01     $0.06      $0.05     $0.099    $0.219    $0.159    $0.060       $0.44025
+ Columbia    $0.220    $0.00125    $0.01     $0.06      $0.00     $0.099    $0.169    $0.159    $0.010       $0.39025
+Miami-Dade   $0.220    $0.00125    $0.01     $0.06      $0.03     $0.099    $0.199    $0.159    $0.040       $0.42025
+  DeSoto     $0.220    $0.00125    $0.01     $0.06      $0.05     $0.099    $0.219    $0.159    $0.060       $0.44025
+    Dixie    $0.220    $0.00125    $0.00     $0.06      $0.00     $0.099    $0.159    $0.159    $0.000       $0.38025
+   Duval     $0.220    $0.00125    $0.01     $0.06      $0.05     $0.099    $0.219    $0.159    $0.060       $0.44025
+ Escambia    $0.220    $0.00125    $0.01     $0.06      $0.04     $0.099    $0.209    $0.159    $0.050       $0.43025
+   Flagler   $0.220    $0.00125    $0.01     $0.06      $0.00     $0.099    $0.169    $0.159    $0.010       $0.39025
+  Franklin   $0.220    $0.00125    $0.00     $0.06      $0.00     $0.099    $0.159    $0.159    $0.000       $0.38025
+ Gadsden     $0.220    $0.00125    $0.00     $0.06      $0.00     $0.099    $0.159    $0.159    $0.000       $0.38025
+ Gilchrist   $0.220    $0.00125    $0.01     $0.06      $0.00     $0.099    $0.169    $0.159    $0.010       $0.39025
+
+
+                            Florida Department of Revenue, 2026 Fuel Tax Rates, Page 2
+                                                                                                  LOCAL
+                                                       ADDITIONAL                      MINIMUM             **TOTAL
+               STATE    INSPECTION   NINTH-   LOCAL                          *COUNTY              OPTION
+ COUNTY                                                  LOCAL      SCETS               LOCAL                TAX
+               TAXES        FEE       CENT    OPTION                          TOTAL               ABOVE
+                                                         OPTION                         OPTION             IMPOSED
+                                                                                                 MINIMUM
+    Glades     $0.220    $0.00125    $0.01     $0.06      $0.00     $0.099    $0.169    $0.159    $0.010   $0.39025
+      Gulf     $0.220    $0.00125    $0.01     $0.06      $0.00     $0.099    $0.169    $0.159    $0.010   $0.39025
+  Hamilton     $0.220    $0.00125    $0.00     $0.06      $0.00     $0.099    $0.159    $0.159    $0.000   $0.38025
+   Hardee      $0.220    $0.00125    $0.01     $0.06      $0.05     $0.099    $0.219    $0.159    $0.060   $0.44025
+   Hendry      $0.220    $0.00125    $0.01     $0.06      $0.02     $0.099    $0.189    $0.159    $0.030   $0.41025
+ Hernando      $0.220    $0.00125    $0.01     $0.06      $0.05     $0.099    $0.219    $0.159    $0.060   $0.44025
+ Highlands     $0.220    $0.00125    $0.01     $0.06      $0.05     $0.099    $0.219    $0.159    $0.060   $0.44025
+Hillsborough   $0.220    $0.00125    $0.01     $0.06      $0.00     $0.099    $0.169    $0.159    $0.010   $0.39025
+   Holmes      $0.220    $0.00125    $0.01     $0.06      $0.00     $0.099    $0.169    $0.159    $0.010   $0.39025
+Indian River   $0.220    $0.00125    $0.00     $0.06      $0.00     $0.099    $0.159    $0.159    $0.000   $0.38025
+   Jackson     $0.220    $0.00125    $0.01     $0.06      $0.05     $0.099    $0.219    $0.159    $0.060   $0.44025
+  Jefferson    $0.220    $0.00125    $0.01     $0.06      $0.05     $0.099    $0.219    $0.159    $0.060   $0.44025
+  Lafayette    $0.220    $0.00125    $0.00     $0.06      $0.00     $0.099    $0.159    $0.159    $0.000   $0.38025
+     Lake      $0.220    $0.00125    $0.01     $0.06      $0.00     $0.099    $0.169    $0.159    $0.010   $0.39025
+      Lee      $0.220    $0.00125    $0.01     $0.06      $0.05     $0.099    $0.219    $0.159    $0.060   $0.44025
+     Leon      $0.220    $0.00125    $0.01     $0.06      $0.05     $0.099    $0.219    $0.159    $0.060   $0.44025
+     Levy      $0.220    $0.00125    $0.00     $0.06      $0.05     $0.099    $0.209    $0.159    $0.050   $0.43025
+    Liberty    $0.220    $0.00125    $0.01     $0.06      $0.00     $0.099    $0.169    $0.159    $0.010   $0.39025
+  Madison      $0.220    $0.00125    $0.01     $0.06      $0.05     $0.099    $0.219    $0.159    $0.060   $0.44025
+  Manatee      $0.220    $0.00125    $0.01     $0.06      $0.05     $0.099    $0.219    $0.159    $0.060   $0.44025
+   Marion      $0.220    $0.00125    $0.01     $0.06      $0.05     $0.099    $0.219    $0.159    $0.060   $0.44025
+    Martin     $0.220    $0.00125    $0.01     $0.06      $0.05     $0.099    $0.219    $0.159    $0.060   $0.44025
+   Monroe      $0.220    $0.00125    $0.01     $0.06      $0.05     $0.099    $0.219    $0.159    $0.060   $0.44025
+    Nassau     $0.220    $0.00125    $0.01     $0.06      $0.05     $0.099    $0.219    $0.159    $0.060   $0.44025
+  Okaloosa     $0.220    $0.00125    $0.01     $0.06      $0.03     $0.099    $0.199    $0.159    $0.040   $0.42025
+Okeechobee     $0.220    $0.00125    $0.01     $0.06      $0.05     $0.099    $0.219    $0.159    $0.060   $0.44025
+   Orange      $0.220    $0.00125    $0.00     $0.06      $0.00     $0.099    $0.159    $0.159    $0.000   $0.38025
+   Osceola     $0.220    $0.00125    $0.01     $0.06      $0.05     $0.099    $0.219    $0.159    $0.060   $0.44025
+Palm Beach     $0.220    $0.00125    $0.01     $0.06      $0.05     $0.099    $0.219    $0.159    $0.060   $0.44025
+     Pasco     $0.220    $0.00125    $0.01     $0.06      $0.05     $0.099    $0.219    $0.159    $0.060   $0.44025
+   Pinellas    $0.220    $0.00125    $0.01     $0.06      $0.00     $0.099    $0.169    $0.159    $0.010   $0.39025
+      Polk     $0.220    $0.00125    $0.01     $0.06      $0.05     $0.099    $0.219    $0.159    $0.060   $0.44025
+   Putnam      $0.220    $0.00125    $0.01     $0.06      $0.05     $0.099    $0.219    $0.159    $0.060   $0.44025
+  St. Johns    $0.220    $0.00125    $0.00     $0.06      $0.00     $0.099    $0.159    $0.159    $0.000   $0.38025
+   St. Lucie   $0.220    $0.00125    $0.01     $0.06      $0.05     $0.099    $0.219    $0.159    $0.060   $0.44025
+ Santa Rosa    $0.220    $0.00125    $0.01     $0.06      $0.05     $0.099    $0.219    $0.159    $0.060   $0.44025
+  Sarasota     $0.220    $0.00125    $0.01     $0.06      $0.05     $0.099    $0.219    $0.159    $0.060   $0.44025
+  Seminole     $0.220    $0.00125    $0.01     $0.06      $0.05     $0.099    $0.219    $0.159    $0.060   $0.44025
+   Sumter      $0.220    $0.00125    $0.01     $0.06      $0.00     $0.099    $0.169    $0.159    $0.010   $0.39025
+ Suwannee      $0.220    $0.00125    $0.01     $0.06      $0.05     $0.099    $0.219    $0.159    $0.060   $0.44025
+    Taylor     $0.220    $0.00125    $0.00     $0.06      $0.00     $0.099    $0.159    $0.159    $0.000   $0.38025
+    Union      $0.220    $0.00125    $0.01     $0.06      $0.00     $0.099    $0.169    $0.159    $0.010   $0.39025
+   Volusia     $0.220    $0.00125    $0.01     $0.06      $0.05     $0.099    $0.219    $0.159    $0.060   $0.44025
+   Wakulla     $0.220    $0.00125    $0.01     $0.06      $0.00     $0.099    $0.169    $0.159    $0.010   $0.39025
+   Walton      $0.220    $0.00125    $0.01     $0.06      $0.00     $0.099    $0.169    $0.159    $0.010   $0.39025
+Washington     $0.220    $0.00125    $0.01     $0.06      $0.00     $0.099    $0.169    $0.159    $0.010   $0.39025
+    * County Total = Ninth-Cent + Local Option + Additional Local Option + SCETS
+    ** Total Tax Imposed = County Total + State Taxes + Inspection Fee
+
+
+
+
+                              Florida Department of Revenue, 2026 Fuel Tax Rates, Page 3
+                                                  Exhibit C
+                                     Tax and Collection Allowance Rates
+                                           By Form and Line Item
+
+                                                                                         Blender/Retailer of
+                        Terminal Supplier                Wholesaler/Importer
+                                                                                           Alternative Fuel
+                           DR-309631                           DR-309632                      DR-309635
+
+                                      State Tax, Inspection Fee, and Minimum Local Option Tax
+  Gasoline        Page 4 (Line 10)                     Page 4 (Line 8)
+ (State and       Page 13 (Line 5)                    Page 13 (Line 5)
+ Minimum          Page 13 (Line 19)      $0.38025     Page 13 (Line 19)   $0.38025    Page 4 (Line 8)    $0.38025
+Local Option
+                  Page 17 (Line 2)
+    Tax)
+                  Page 4 (Line 10)                     Page 4 (Line 8)
+                  Page 13 (Line 5)                    Page 13 (Line 5)
+Undyed Diesel                             $0.220                           $0. 220    Page 4 (Line 8)     $0. 220
+                  Page 13 (Line 19)                   Page 13 (Line 19)
+                  Page 17 (Line 2)
+  Collection      Page 4 (Line 11)                    Page 4 (Line 9)
+  Allowance       Page 13 (Line 7)       0.00289      Page 13 (Line 7)     0.00289    Page 4 (Line 9)     0.00289
+  (Gasoline)      Page 17 (Line 4)
+  Collection      Page 4 (Line 12)                    Page 4 (Line 10)
+  Allowance       Page 13 (Line 7)                    Page 13 (Line 7)
+                                          0.0067                           0.0067     Page 4 (Line 10)    0.0067
+   (Undyed
+                  Page 17 (Line 4)
+    Diesel)
+
+
+                                             Local Option Tax (Gasoline)
+ Local Option
+Tax Entitled to                         See Exhibit                         See                            See
+  Collection                                D                             Exhibit D                      Exhibit D
+  Allowance
+  Collection
+                  Page 4 (Line 15)        0.011       Page 4 (Line 13)      0.011     Page 4 (Line 13)     0.011
+  Allowance
+ Local Option
+   Tax Not
+                                        See Exhibit                         See                            See
+  Entitled to
+                                            D                             Exhibit D                      Exhibit D
+  Collection
+  Allowance
+
+
+                                          Local Option Tax (Undyed Diesel)
+
+ Local Option     Page 4 (Line 18)                    Page 4 (Line 16)
+Tax Entitled to
+                                          $0.07                             $0.07     Page 4 (Line 16)     $0.07
+  Collection      Page 13 (Line 9)
+  Allowance                                           Page 13 (Line 9)
+                  Page 17 (Line 6)
+                  Page 4 (Line 19)                    Page 4 (Line 17)
+  Collection
+                  Page 13 (Line 11)       0.011                             0.011     Page 4 (Line 17)     0.011
+  Allowance                                           Page 13 (Line 11)
+                  Page 17 (Line 8)
+Local Option      Page 4 (Line 20)                    Page 4 (Line 18)
+  Tax Not
+ Entitled to                              $0.099                           $0.099     Page 4 (Line 18)    $0.099
+                  Page 13 (Line 13)
+ Collection                                           Page 13 (Line 13)
+ Allowance        Page 17 (Line 10)
+
+
+                         Shared Collection Allowance Add-Back Rates (Schedule 12)
+  Gasoline        Page 13 (Line 21)      0.000579     Page 13 (Line 21)   0.000579         N/A             N/A
+Undyed Diesel     Page 13 (Line 21)       0.00335     Page 13 (Line 21)   0.00335          N/A             N/A
+
+
+
+
+                  Florida Department of Revenue, 2026 Fuel Tax Rates, Page 4
+                                     Exhibit D
+         Local Option Tax Entitled and Not Entitled to Collection Allowance
+                    (Gasoline, Gasohol, and Fuel Grade Ethanol)
+
+County   County Name          Local Option Tax Entitled to    Local Option Tax Not Entitled
+ Code                            Collection Allowance           to Collection Allowance
+   1           Alachua                   $0.010                           $0.050
+   2             Baker                   $0.010                           $0.050
+   3              Bay                    $0.010                           $0.000
+   4          Bradford                   $0.010                           $0.050
+   5           Brevard                   $0.000                           $0.000
+   6          Broward                    $0.010                           $0.050
+   7           Calhoun                   $0.000                           $0.000
+   8          Charlotte                  $0.010                           $0.050
+   9             Citrus                  $0.010                           $0.050
+  10              Clay                   $0.010                           $0.050
+  11            Collier                  $0.010                           $0.050
+  12          Columbia                   $0.010                           $0.000
+  13        Miami-Dade                   $0.010                           $0.030
+  14           DeSoto                    $0.010                           $0.050
+  15             Dixie                   $0.000                           $0.000
+  16             Duval                   $0.010                           $0.050
+  17          Escambia                   $0.010                           $0.040
+  18            Flagler                  $0.010                           $0.000
+  19           Franklin                  $0.000                           $0.000
+  20          Gadsden                    $0.000                           $0.000
+  21           Gilchrist                 $0.010                           $0.000
+  22            Glades                   $0.010                           $0.000
+  23              Gulf                   $0.010                           $0.000
+  24          Hamilton                   $0.000                           $0.000
+  25           Hardee                    $0.010                           $0.050
+  26           Hendry                    $0.010                           $0.020
+  27         Hernando                    $0.010                           $0.050
+  28         Highlands                   $0.010                           $0.050
+  29        Hillsborough                 $0.010                           $0.000
+  30           Holmes                    $0.010                           $0.000
+  31        Indian River                 $0.000                           $0.000
+  32           Jackson                   $0.010                           $0.050
+  33          Jefferson                  $0.010                           $0.050
+  34          Lafayette                  $0.000                           $0.000
+  35             Lake                    $0.010                           $0.000
+  36              Lee                    $0.010                           $0.050
+  37             Leon                    $0.010                           $0.050
+  38              Levy                   $0.000                           $0.050
+  39            Liberty                  $0.010                           $0.000
+  40          Madison                    $0.010                           $0.050
+  41          Manatee                    $0.010                           $0.050
+  42           Marion                    $0.010                           $0.050
+  43            Martin                   $0.010                           $0.050
+  44           Monroe                    $0.010                           $0.050
+  45            Nassau                   $0.010                           $0.050
+  46          Okaloosa                   $0.010                           $0.030
+  47        Okeechobee                   $0.010                           $0.050
+  48           Orange                    $0.000                           $0.000
+  49           Osceola                   $0.010                           $0.050
+  50        Palm Beach                   $0.010                           $0.050
+  51             Pasco                   $0.010                           $0.050
+  52           Pinellas                  $0.010                           $0.000
+  53              Polk                   $0.010                           $0.050
+  54           Putnam                    $0.010                           $0.050
+  55          St. Johns                  $0.000                           $0.000
+  56           St. Lucie                 $0.010                           $0.050
+  57         Santa Rosa                  $0.010                           $0.050
+
+
+            Florida Department of Revenue, 2026 Fuel Tax Rates, Page 5
+      County              County Name                  Local Option Tax Entitled to              Local Option Tax Not Entitled
+       Code                                               Collection Allowance                     to Collection Allowance
+         58                   Sarasota                               $0.010                                       $0.050
+         59                   Seminole                               $0.010                                       $0.050
+         60                    Sumter                                $0.010                                       $0.000
+         61                  Suwannee                                $0.010                                       $0.050
+         62                    Taylor                                $0.000                                       $0.000
+         63                     Union                                $0.010                                       $0.000
+         64                    Volusia                               $0.010                                       $0.050
+         65                    Wakulla                               $0.010                                       $0.000
+         66                    Walton                                $0.010                                       $0.000
+         67                  Washington                              $0.010                                       $0.000
+
+
+
+
+                                                               Exhibit E
+                                                         Pollutants Tax Rates
+
+                                                            Coastal Protection
+              Statute                  Barrel               Gallon                                 Products
+  206.9935(1)                          $0.02      $0.00048                  Rate applies to all applicable product types
+
+                                                         Water Quality
+  206.9935(2)                          $0.00      $0.025           Motor Oil and Other Lubricants
+                                       $0.00      $0.059           Solvents
+                                       $0.05      $0.00119         Petroleum Products, Chlorine, and Pesticides
+                                       $0.00      $5.00            Perchloroethylene
+                                       $0.02      $0.00048         Ammonia
+
+                                                        Inland Protection
+  206.9935(3)                          $0.80      $0.01904           Rate applies to all applicable product types
+
+
+
+
+                                                                Exhibit F
+                                                              Refund Rates
+                                                                                  Application for Fuel Tax Refund
+                          Mass Transit              Local          Non-       Municipalities,     Agriculture, Aquacultural,      Mass
+                             System             Government         Public      Counties, and      Commercial Fishing, and        Transit
+                          Provider Fuel         User of Diesel    Schools     School Districts      Commercial Aviation          System
+                           Tax Return          Fuel Tax Return                                            Purposes                Users
+Form Number                DR-309633            DR-309634        DR-190          DR-189                    DR-138                DR-160
+
+                                                         Gasoline – State Tax
+Credit/Refund Rate         See Exhibit G          $0.190          $0.180          $0.190              $0.190/$0.180**             $0.180
+**$0.180 applies to commercial aviation purposes only.
+                                                    Gasoline – Local Option tax
+Credit/Refund Rate         See Exhibit G            NA              NA              NA                  See Exhibit H          See Exhibit H
+                                                              Undyed Diesel
+Credit/Refund Rate            $0.339               $0.190         $0.180          $0.190                     NA                   $0.180
+(On-Road Use)
+Credit/Refund Rate              NA                 $0.389           NA              NA                       NA                     NA
+(Off-Road Use)
+
+                             Florida Department of Revenue, 2026 Fuel Tax Rates, Page 6
+                                                                        Application for Fuel Tax Refund
+                                           Undyed Diesel – Local Option Tax
+Credit/Refund Rate            NA               NA           NA              NA                   NA                  $0.159
+(On-Road Use)
+                                                    Dyed Diesel (Tax Due)
+Tax Rate (On-Road            $0.05            $0.199         NA             NA                   NA                   NA
+Use)
+ NA – Refund, credit or tax rate does not apply.
+
+
+
+
+                                                    Exhibit G
+                                      Licensed Mass Transit System Provider
+                          Credit/Refund Rate (Gasoline, Gasohol, and Fuel Grade Ethanol)
+  County            County Name       Credit/Refund            County            County Name          Credit/Refund Rate
+   Code                                   Rate                  Code                                    (State and Local
+                                                                                                         Option taxes)
+     1                 Alachua             $0.389                 26                 Hendry                 $0.359
+     2                  Baker              $0.389                 27               Hernando                 $0.389
+     3                    Bay              $0.339                 28               Highlands                $0.389
+     4                Bradford             $0.389                 29              Hillsborough              $0.339
+     5                 Brevard             $0.339                 30                 Holmes                 $0.339
+     6                Broward              $0.389                 31              Indian River              $0.339
+     7                Calhoun              $0.339                 32                 Jackson                $0.389
+     8                Charlotte            $0.389                 33                Jefferson               $0.389
+     9                  Citrus             $0.389                 34                Lafayette               $0.339
+     10                  Clay              $0.389                 35                   Lake                 $0.339
+     11                 Collier            $0.389                 36                    Lee                 $0.389
+     12               Columbia             $0.339                 37                   Leon                 $0.389
+     13              Miami-Dade            $0.369                 38                   Levy                 $0.389
+     14                DeSoto              $0.389                 39                  Liberty               $0.339
+     15                  Dixie             $0.339                 40                Madison                 $0.389
+     16                 Duval              $0.389                 41                Manatee                 $0.389
+     17               Escambia             $0.379                 42                 Marion                 $0.389
+     18                 Flagler            $0.339                 43                  Martin                $0.389
+     19                Franklin            $0.339                 44                 Monroe                 $0.389
+     20               Gadsden              $0.339                 45                 Nassau                 $0.389
+     21               Gilchrist            $0.339                 46                Okaloosa                $0.369
+     22                 Glades             $0.339                 47              Okeechobee                $0.389
+     23                  Gulf              $0.339                 48                 Orange                 $0.339
+     24               Hamilton             $0.339                 49                 Osceola                $0.389
+     25                Hardee              $0.389                 50              Palm Beach                $0.389
+
+
+
+
+                            Florida Department of Revenue, 2026 Fuel Tax Rates, Page 7
+ County        County Name        Credit/Refund           County           County Name         Credit/Refund Rate
+  Code                                Rate                 Code                                  (State and Local
+                                                                                                  Option taxes)
+    51              Pasco              $0.389                  60             Sumter                  $0.339
+    52             Pinellas            $0.339                  61            Suwannee                 $0.389
+    53               Polk              $0.389                  62              Taylor                 $0.339
+    54             Putnam              $0.389                  63              Union                  $0.339
+    55            St. Johns            $0.339                  64             Volusia                 $0.389
+    56            St. Lucie            $0.389                  65             Wakulla                 $0.339
+    57           Santa Rosa            $0.389                  66             Walton                  $0.339
+    58            Sarasota             $0.389                  67            Washington               $0.339
+    59            Seminole             $0.389
+
+
+
+
+                                              Exhibit H
+                                Refundable Portion of Local Option and
+                    State Comprehensive Enhanced Transportation System (SCETS) Tax
+
+County      County Name        Credit/Refund            County         County Name          Credit/Refund Rate
+ Code                              Rate                  Code                             (State and Local Option
+                                                                                                   taxes)
+    1            Alachua            $0.209                35                  Lake                 $0.159
+    2             Baker             $0.209                36                   Lee                 $0.209
+    3               Bay             $0.159                37                  Leon                 $0.209
+    4           Bradford            $0.209                38                  Levy                 $0.209
+    5            Brevard            $0.159                39                Liberty                $0.159
+    6           Broward             $0.209                40               Madison                 $0.209
+    7            Calhoun            $0.159                41               Manatee                 $0.209
+    8          Charlotte            $0.209                42                Marion                 $0.209
+    9             Citrus            $0.209                43                Martin                 $0.209
+   10              Clay             $0.209                44                Monroe                 $0.209
+   11             Collier           $0.209                45                Nassau                 $0.209
+   12          Columbia             $0.159                46               Okaloosa                $0.189
+   13         Miami-Dade            $0.189                47             Okeechobee                $0.209
+   14            DeSoto             $0.209                48                Orange                 $0.159
+   15              Dixie            $0.159                49                Osceola                $0.209
+   16             Duval             $0.209                50             Palm Beach                $0.209
+   17          Escambia             $0.199                51                 Pasco                 $0.209
+   18             Flagler           $0.159                52                Pinellas               $0.159
+   19            Franklin           $0.159                53                  Polk                 $0.209
+   20           Gadsden             $0.159                54                Putnam                 $0.209
+   21            Gilchrist          $0.159                55               St. Johns               $0.159
+   22             Glades            $0.159                56               St. Lucie               $0.209
+   23              Gulf             $0.159                57              Santa Rosa               $0.209
+   24           Hamilton            $0.159                58               Sarasota                $0.209
+   25            Hardee             $0.209                59               Seminole                $0.209
+   26            Hendry             $0.179                60                Sumter                 $0.159
+   27          Hernando             $0.209                61              Suwannee                 $0.209
+   28          Highlands            $0.209                62                 Taylor                $0.159
+   29         Hillsborough          $0.159                63                 Union                 $0.159
+   30            Holmes             $0.159                64                Volusia                $0.209
+   31         Indian River          $0.159                65                Wakulla                $0.159
+   32            Jackson            $0.209                66                Walton                 $0.159
+   33           Jefferson           $0.209                67             Washington                $0.159
+   34          Lafayette            $0.159
+This schedule must be used to determine the refund rate for the gasoline portion of Part II (DR-138 and DR-160).
+
+                         Florida Department of Revenue, 2026 Fuel Tax Rates, Page 8
+                                  Exhibit I
+                     Shared Collection Allowance Rates
+
+                                     Gasoline            Undyed Diesel Fuel
+Fuel Tax Paid * Shared Collection    0.000579            0.00335
+Allowance Rate = Shared Collection
+Allowance
+
+Example
+ Gallons                             50,000              50,000
+ State Fuel Tax Rate                 $0.38025            $0.220
+ Fuel Tax Paid                       $19,012.50          $11,000.00
+ Shared Collection Allowance Rate    0.000579            0.00335
+ Shared Collection Allowance         $11.00              $36.85
+
+
+
+
+         Florida Department of Revenue, 2026 Fuel Tax Rates, Page 9
+

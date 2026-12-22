@@ -1,0 +1,160 @@
+                                     Communications Services Use Tax Return                                                                                   DR-700019
+                                                                                                                                                                R. 01/18
+                                                                                                                                                            Rule 12A-19.100
+                                                      General Information and Instructions                                                       Florida Administrative Code
+                              This form is for reporting use tax only. For more information, see “Who must file a use tax return?”                           Effective 01/18
+                                            Registered communications services providers should not use this form.
+                                                         Registered providers must file Form DR-700016.
+
+Who must file a use tax return?                                                      Partial exemption for residential service
+If you purchase communications services from a seller that does not collect          Communications services sold to a residential household are exempt
+tax, you are required to report and remit use tax. Complete this form,               from the state portion (4.92 percent) and the .15 percent gross receipts
+detach the coupon, and send it with your payment to the Department of                portion of the tax. This exemption does not apply to the sale of mobile
+Revenue. If you are no longer purchasing taxable services, check the box             communications service, video service, direct-to-home satellite service,
+on the reverse side of the coupon to indicate that this is your final return.        or any residence that constitutes all or part of a transient public lodging
+                                                                                     establishment as defined in Chapter 509, F.S. Residential service is
+Note: Registered communications services providers should not
+                                                                                     subject to the 2.37 percent gross receipts tax and local tax.
+use this form. Registered providers must file Form DR-700016
+Florida Communications Services Return, to report tax.                               What is the tax rate?
+What is the communications services tax?                                             Except for direct-to-home satellite services, the communications
+Communications services tax is imposed on voice, data, audio, video,                 services tax rate includes a state portion, a gross receipts portion,
+or any other information or signal transmitted by any medium. The tax                and a local portion. The rate for the state portion is 4.92 percent
+includes:                                                                            (.0492). The total rate for the gross receipts portion is 2.52 percent
+                                                                                     (.0252), which is composed of .15 percent (.0015) and 2.37 percent
+   • a state portion imposed by section (s.) 202.12, Florida Statutes (F.S.);
+                                                                                     (.0237). Each local taxing jurisdiction (municipality, charter county, or
+   • a gross receipts portion imposed by s. 203.01, F.S., but collected              unincorporated county) has a specific local tax rate. To verify the current
+      and administered under Chapter 202; and
+                                                                                     local rate for your service address, visit the Department’s website at
+   • a local portion imposed by s. 202.19, F.S.                                      floridarevenue.com/taxes/pointmatch, and input the address. You may
+Examples of services subject to the tax include:                                     also call Taxpayer Services at 850-488-6800. Direct-to-home satellite
+   • Local, long distance, and toll telephone                                        services are taxed at 11.44 percent (.1144).
+   • Voice over Internet Protocol (VoIP) telephone
+                                                                                     When is the use tax return due and payable?
+   • Video service (e.g., television programming and streaming)
+                                                                                     The filing frequency is semiannual (June and December). Returns and
+   • Direct-to-home satellite
+                                                                                     payments for the reporting period ending June 30 are due on July 1 and
+   • Mobile communications
+                                                                                     late after July 20. Returns and payments for the reporting period ending
+   • Private communications                                                          December 31 are due on January 1 and late after January 20. However,
+   • Pager and beeper                                                                if the 20th falls on a Saturday, Sunday, or state or federal holiday, returns
+   • Telephone charge made at a hotel or motel                                       and payments are not considered late if postmarked on the first business
+   • Facsimiles (fax), when not provided in the course of professional or            day following the 20th. Penalty and interest are due on late payments.
+      advertising services                                                           See line-by-line instructions for more information.
+   • Telex, telegram, and teletypewriter
+Examples of services not subject to the tax include:
+                                                                                     Where to send payments and returns
+  • Information services (these services may include electronic publishing,          Make check payable to and send with return to:
+    web-hosting services, or end user 900-number services)                           Florida Department of Revenue
+  • Internet access services, electronic mail services, electronic bulletin          PO Box 6520
+    board services, or similar online computer services                              Tallahassee FL 32314-6520
+  • Sale or recharge of prepaid calling arrangements
+  • Pay telephone charges
+
+
+
+Florida Communications Services Use Tax Return                                                                             DOR USE ONLY                       DR-700019
+                                                                                                                                                                R. 01/18
+Detach coupon and mail with check.
+                                                                                                                        postmark or hand-delivery date
+                FROM:            REPORTING PERIOD              TO:
+                                                                                                                                          US DOLLARS               CENTS
+
+
+ M    M    D    D    Y    Y      Y    Y      M    M    D   D         Y   Y   Y   Y
+                                                                                     7. Amount due from 		
+                                                                                             Line 7 on reverse side                          ,
+                                                                                     8. Penalty
+                                                                                                                                             ,
+                                                                                     9. Interest
+                                                                                                                                             ,
+                                                                                     10. Total amount due with return
+                                                                                                                                             ,
+                                                                                            FEIN
+Name
+Address                                                                               SSN (if no FEIN)
+City/St/ZIP
+                                                                                      Business Partner Number
+
+
+
+                                                            9100 0 99999999 0063004043 8 4000009999 0000 2
+                                                                                                                                                                     DR-700019
+                                                                                                                                                                       R. 01/18
+                                                                                                                                                                        Page 2
+How can I get more information?                                                 Lines 5a and 5b - Local tax for jurisdiction. Multiply your total
+If you have questions about this form or the filing requirements for            purchases of communications services (excluding direct-to-home
+this tax, contact Taxpayer Services at 850-488-6800, Monday through             satellite services, if any) by the local tax rate of the jurisdiction where
+Friday (excluding holidays).                                                    the services were used. To verify the current local rate for your service
+                                                                                address, visit the Department’s website at:
+Completing the Return                                                           floridarevenue.com/taxes/pointmatch, and input the address. You
+This form is machine-readable. Please follow the hand print or machine          may also call Taxpayer Services at 850-488-6800. Write the name
+print instructions. Use black ink.                                              of the taxing jurisdiction and the tax amount on Line 5a. If you have
+                                                                                locations in more than one jurisdiction, you must calculate the tax for
+                 Handwritten Example                    Typed Example           each one separately and report the local tax on a separate line (Line
+             0 1 2 3 4 5 6 7 8 9                        0123456789              5b). If you need to report more than two locations, contact Taxpayer
+                                       Use black ink.
+                                                                                Services.
+Business partner number - This is a unique identifier assigned by the
+Department.                                                                     Line 6 - Total local tax. Enter the total of Lines 5a and 5b.
+
+Rounding rule - All dollar amounts should be rounded up to the nearest          Line 7 - Total tax due. Add lines 2, 3, 4, and 6. This is the total amount
+hundredth (.01).                                                                of communications services tax due. Enter this amount in Line 7 on the
+                                                                                front and back of the coupon.
+Line-by-Line Instructions                                                       Line 8 - Penalty. A 10 percent (.10) penalty is due for each 30-day
+Enter all demographic information requested on the front of the coupon.         period, or fraction thereof, that your return or payment is late. The
+Line 1 - Total purchases. Enter the total amount of communications              maximum penalty is 50 percent of the amount due. Multiply Line 7 by
+services purchased during this reporting period. Note that                      the applicable penalty percentage and enter the result.
+direct-to-home satellite services have a different tax rate than other          Line 9 - Interest. Interest is due on late payments, from the date tax
+services. If part of your total purchases includes direct-to-home satellite     is due until paid. A floating rate of interest applies to underpayments
+services, you must calculate this tax separately and report it on Line 2.       and late payments of tax. The rate is updated January 1 and July 1 of
+Line 2 - Tax due on direct-to-home satellite services. Multiply your            each year by using the formula established in s. 213.235, F.S. Obtain
+total purchases of direct-to-home satellite services by the tax rate of         current interest rates from our website. Multiply Line 7 by the applicable
+11.44 percent (.1144). Enter the result on Line 2. If all your purchases        interest rate and enter the result.
+were direct-to-home satellite services, do not complete lines 3, 4, 5, or 6.    Line 10 - Total amount due with return. Add lines 7, 8, and 9 and
+Line 3 - 4.92% state plus .15% gross receipts tax. Multiply your total          enter the result. Enclose a check for this amount, payable to the Florida
+purchases of communications services (excluding direct-to-home satellite        Department of Revenue.
+services, if any) by the 5.07 percent (.0507) rate, which is comprised of       Signature. The return must be signed. Failure to sign the return will
+the 4.92 percent state and .15 percent gross receipts tax rates. Enter the      delay processing.
+result on Line 3. If your purchases qualify for the partial exemption for
+                                                                                Social security numbers (SSNs) are used by the Florida Department
+residential services, enter zero.
+                                                                                of Revenue as unique identifiers for the administration of Florida’s
+Line 4 - Gross receipts tax. Multiply your total purchases of                   taxes. SSNs obtained for tax administration purposes are confidential
+communications services (excluding direct-to-home satellite services,           under sections 213.053 and 119.071, Florida Statutes, and not subject
+if any) by the gross receipts tax rate of 2.37 percent (.0237). Enter the       to disclosure as public records. Collection of your SSN is authorized
+result on Line 4.                                                               under state and federal law. Visit our website at: floridarevenue.com
+                                                                                and select “Privacy Notice” for more information regarding the state and
+                                                                                federal law governing the collection, use, or release of SSNs, including
+                                                                                authorized exceptions.
+
+
+                                                         US DOLLARS     CENTS
+                                                                                    Check here if this is your final return.
+1. Total purchases
+                                                              ,
+                                                              ,
+                                                                                Under penalties of perjury, I hereby certify that this return has been examined by me and to the best
+                                                                                of my knowledge and belief is a true and complete return.
+2. Tax due on direct-to-home satellite
+   services                                                                      Taxpayer’s name (type or print)                                Telephone number
+
+3. 4.92% state plus .15% gross receipts
+   tax (combined 5.07%)                                       ,                  Taxpayer’s signature                                                         Date
+
+4. Gross receipts tax
+                                                              ,                  Address
+5.a. Local tax for jurisdiction
+     ______________________                                   ,                  City/State/ZIP
+5.b. Local tax for jurisdiction
+     ______________________                                   ,                  Preparer’s name (type or print)                                Telephone number
+6.   Total local tax
+     (add Lines 5a and 5b)
+                                                              ,                  Preparer’s signature                                                         Date
+7. Total tax due (add Lines 2, 3, 4, and 6).
+   Enter this amount in Line 7 on 		
+   front of coupon.
+                                                              ,
+

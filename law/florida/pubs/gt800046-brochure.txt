@@ -1,0 +1,161 @@
+                                                                                                          GT-800046
+                                                                                                            R. 06/26
+                            Sales Tax on Alcoholic Beverages                                              Page 1 of 4
+
+                                           Tax Rates and Divisors
+
+
+What Is Taxable?
+Alcoholic beverages, including mixed drinks, beer, ale, and wine, are subject to sales tax in Florida, plus any
+applicable discretionary sales surtax imposed by the county where the beverage is sold.
+Alcoholic beverages also include packaged goods sold in original sealed containers for consumption off the
+premises of the business establishment.
+Complimentary alcoholic beverages provided free of charge as promotional or courtesy items are subject to use
+tax and surtax based on the total cost of the beverage, including labor cost and overhead cost to prepare and
+serve it.
+
+What Is Exempt?
+Public lodging establishments that advertise complimentary food and drinks are not required to pay tax on
+those items when all of the following conditions are met:
+  •   The food or drinks are furnished as part of a packaged room rate;
+  •   No separate charge is stated to the guest;
+  •   The establishment holds a valid license with the Florida Department of Business and Professional
+      Regulation’s Division of Hotels and Restaurants; and
+  •   The establishment rents or leases transient accommodations subject to sales tax.
+Wine, liquor, and distilled spirits provided by distributors or vendors for wine or spirituous beverage tastings
+are exempt from sales and use tax. However, any charges for admission or participation in tastings open to
+the general public are subject to sales tax and any applicable surtax.
+
+How Is Tax Calculated on Alcoholic Beverages?
+When it is impractical to separately itemize tax on a charge ticket, sales slip, or other customer receipt,
+businesses must use one of the following methods based on whether customers are notified that tax is included
+in the total charge.
+
+Method 1 - No Public Notice That Tax is Included
+Use this method when you do not inform customers that tax is included in the total charge for alcoholic
+beverages.
+To calculate sales tax and surtax due, multiply the total receipts from sales of alcoholic beverages by the
+effective tax rate for the county where the alcoholic beverages are sold and for the type of beverages sold.
+                                                                                                      GT-800046
+                                                                                                        R. 06/26
+                                                                                                      Page 2 of 4
+
+
+                               Method 1 - No Public Notice to Customers
+                                 That Tax is Included in Total Charge
+                                       for Alcoholic Beverages
+
+                                                                          Effective Rate for Mixed
+                                           Effective Rate for
+         Sales and Surtax Rate                                           Drinks or Mixed Drinks and
+                                         Packaged Goods Only
+                                                                              Packaged Goods
+
+                  6%                              0.0635                            0.0659
+
+                  6.5%                            0.0677                            0.0697
+
+                  7%                              0.0730                            0.0751
+
+                  7.5%                            0.0776                            0.0795
+
+                  8%                              0.0822                            0.0839
+
+
+                                     Example - Packaged Goods Only:
+                Total receipts of $2,000 are collected by a package store in a county with a
+                                    combined sales and surtax rate of 7%.
+
+                             $2,000 × 0.0730 = $146 (sales tax and surtax due)
+
+                                      $2,000 × 0.01 = $20 (surtax due)
+
+
+                              Example - Mixed Drinks and Packaged Goods:
+                Total receipts of $2,000 are collected by a business that sells both packaged
+               goods and mixed drinks and does not separate the sales. The business is in a
+                             county with a combined sales and surtax rate of 7%.
+
+                            $2,000 × 0.0751 = $150.20 (sales tax and surtax due)
+
+                                      $2,000 × 0.01 = $20 (surtax due)
+
+
+Method 2 – Public Notice That Tax is Included
+Use this method to calculate sales tax and surtax due on sales of alcoholic beverages when you post
+price lists or display signs prominently throughout your business establishment notifying customers
+that tax is included in the total charge for alcoholic beverages.
+To calculate the sales tax, plus any applicable surtax, due on alcoholic beverage sales:
+   1. Divide total receipts from alcoholic beverage sales by the tax rate divisor for the county where
+        the beverages are sold to determine gross sales.
+   2. Subtract gross sales from total receipts to determine tax due (sales tax and surtax due).
+   3. Multiply taxable amount by the surtax rate for the county where the beverages are sold to
+        determine surtax due.
+                                                                                                         GT-800046
+                                                                                                           R. 06/26
+                                                                                                         Page 3 of 4
+
+
+                          Method 2 - For When There Is Public Notice to Customers
+                                     That Tax Is Included in Total Charge
+                                           for Alcoholic Beverages
+
+                                                                                 Divisor for Mixed
+                                                 Divisor for
+          Sales and Surtax Rate                                             Drinks or Mixed Drinks and
+                                            Packaged Goods Only
+                                                                                 Packaged Goods
+
+                    6%                               1.0635                            1.0659
+
+                   6.5%                              1.0677                            1.0697
+
+                    7%                               1.0730                            1.0751
+
+                   7.5%                              1.0776                            1.0795
+
+                    8%                               1.0822                            1.0839
+
+
+                                      Example - Packaged Goods Only:
+           Total receipts of $2,000 are collected by a package store that does not sell mixed drinks.
+                The package store is in a county with a combined sales and surtax rate of 7%.
+                                   $2,000 ÷ 1.0730 = $1,863.93 (gross sales)
+                             $2,000 − $1,863.93 = $136.07 (sales tax and surtax due)
+                              $1,863.93 × 0.01 = $18.64 (discretionary sales surtax)
+
+
+                              Example - Mixed Drinks and Packaged Goods:
+                     Total receipts of $2,000 are collected by a business that sells both
+                  packaged goods and mixed drinks without separating sales. The business
+                        is in a county with a combined sales and surtax rate of 7%.
+                                   $2,000 ÷ 1.0751 = $1,860.29 (gross sales)
+                             $2,000 − $1,860.29 = $139.71 (sales tax and surtax due)
+                              $1,860.29 × 0.01 = $18.60 (discretionary sales surtax)
+
+Learn More and Stay Informed
+Visit the Department’s Taxpayer Education webpage at floridarevenue.com/taxes/education for additional
+information. The Taxpayer Education page has sales and use tax tutorials on how to complete your tax return,
+calculate discretionary sales surtax, electronically file and remit your taxes, and pay estimated tax.
+
+Other Helpful Publications and Resources
+The following publications and others are available at floridarevenue.com/forms:
+     • Sales Tax on Concession Sales - Tax Rates and Divisors (GT-800003)
+     • Sales Tax on Amusement Machines - Tax Rates and Divisors (GT-800020)
+     • Business Owner’s Guide (GT-300015)
+     • Discretionary Sales Surtax (GT-800019)
+     • Filing and Paying Taxes Electronically (GT-800001)
+     • Florida eServices Calendar of Electronic Payment Deadlines (Form DR-659)
+
+Tutorials are available at floridarevenue.com/taxes/education.
+                                                                                                        GT-800046
+                                                                                                          R. 06/26
+                                                                                                        Page 4 of 4
+Contact Us
+To speak with a Department of Revenue representative, call Taxpayer Services at 850-488-6800,
+Monday through Friday, excluding holidays.
+For a written reply to tax questions, email Taxpayer Services at fdortaxpayerservices@floridarevenue.com.
+Subscribe to Receive Updates by Email from the Department. Subscribe to receive an email for filing due
+date reminders, Tax Information Publications (TIPs), or proposed rules, including notices of rule development
+workshops and emergency rulemaking. Subscribe today at floridarevenue.com/dor/subscribe.
+

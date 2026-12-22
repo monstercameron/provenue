@@ -104,3 +104,41 @@ existing entry's body. License: MIT for code; government documents in law/ carry
 ### 012 · 2026-12-22 09:11:27 · DECISION · Lean 4 confirmed as the only theorem language
 
 Owner stated a preference for Lean 4. It was already the working choice; now it is a rule in AGENTS.md, not a judgement call to revisit.
+
+### 013 · 2026-12-22 09:14:08 · DECISION · Independence of the external test set
+
+A separate agent collects expected values and is forbidden to read proofs/, kernel/ and tax/. If its numbers and ours agree, that is evidence; if I had
+chosen the cases myself, agreement would show little. Same idea is planned for a control group: agents that implement the same taxes the ordinary way
+(Go plus unit tests, no proofs), so defect rates can be compared rather than asserted.
+
+### 014 · 2026-12-22 09:14:08 · RESULT · Pipeline works end to end on two helper rules
+
+`make generate`: Lean checks proofs -> emits Go -> gofmt. `go test ./kernel`: parses the generated Go back into expression trees and compares with the
+proved trees, checks the range guards, and replays vectors computed in Lean. Lean build from clean takes a few seconds (no Mathlib).
+go vet 1.28 flagged two bufio.Scanner loops in my tests that never checked Err(); fixed (a truncated file would have passed silently).
+
+### 015 · 2026-12-22 09:15:31 · FINDING · The IRS percentage-method table is not exactly continuous
+
+Pub 15-T (2026) p.12, Form W-4 Step 2 checkbox schedule, Single: the $60,900 row gives 8,983.00 + 24% x (108,938 - 60,900) = 20,512.12 at the next threshold, but
+the next row's base is printed as 20,512.00 (and 96,489.63 is printed where the row above reaches 96,489.45). Cause: the IRS halves the standard schedule and
+rounds thresholds to whole dollars (217,875 / 2 = 108,937.50 -> 108,938). Consequence for the proofs: "official table = marginal rates" is a theorem for some
+schedules and false for at least this one. We implement the table as printed (it is the authority) and prove the exact size of the jumps.
+
+### 016 · 2026-12-22 09:19:20 · PROBLEM · Safety proof refused the supplemental-wage rule
+
+`all_safe` failed for SupplementalWageWithheld. Cause: the rule used (payment - over) as a numerator; the interval analysis treats the two values as unrelated and
+concludes it might be negative, where Go's truncating division and mathematical floor division disagree. The value is in fact never negative, so this was a
+limit of the checker, not a bug. Fix: compute "under" and "over" as two independently bounded amounts. The rule reads closer to the regulation as a result.
+Cost: one failed build, about 3 minutes.
+
+### 017 · 2026-12-22 09:20:29 · RESULT · Federal payroll, withholding and self-employment tax: first 21 tax rules proved and printed as Go
+
+State: 23 rules (2 helpers), 146 constants, 4,130 Lean-computed vectors, all passing in Go. Audit: 429 theorems incl. compiler-generated ones, only standard axioms.
+lawcheck: 145 of 145 constants match a verbatim quote in the archived law. (It also reports two archive files missing: the federal researcher is still moving files.)
+Coverage: Pub 15-T percentage method (6 schedules, W-4 steps 2-4, cents and whole-dollar), Social Security and Medicare both shares, Additional Medicare withholding, FUTA with
+credit reduction, supplemental wages, backup withholding, self-employment tax.
+Notable proofs: a year of paychecks sums to the annual tax within half a cent per check, for any split of pay; the 92.35% self-employment factor is derived from the
+statutory rates instead of copied; ticking the W-4 Step 2 box never lowers withholding; the IRS Single/checkbox table drops by 12 cents at $108,938.
+Surprise: most proofs needed one attempt. Lean's `omega` (linear integer arithmetic) decides bracket tables with 7 rows outright. Total check time about 18 s.
+Failures on the way: supplemental-wage rule refused by the safety check (see above); derived equality on nested types does not compute in Lean's kernel, so I wrote a
+structural equality with its own proof; audit script needed three attempts because the Lean meta-programming API differs from what I remembered.

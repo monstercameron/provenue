@@ -1,0 +1,145 @@
+                                                                                                      GT-800020
+                                                                                                        R. 10/26
+                            Sales Tax on Amusement Machines                                           Page 1 of 4
+
+                                           Tax Rates and Divisors
+
+
+What Is a Coin-Operated Amusement Machine and an Amusement Machine Operator?
+A coin-operated amusement machine is any machine operated by coin, slug, token, coupon, or similar
+device for entertainment or amusement purposes. Examples include:
+
+      •   Arcade or video games
+      •   Billiard or pool tables
+      •   Coin-operated radios, televisions, or moving picture viewers
+      •   Jukeboxes or music machines
+      •   Mechanical rides
+      •   Pinball machines
+      •   Shooting galleries
+      •   Telescopes
+The amusement machine operator (operator) is the person who possesses a coin-operated amusement
+machine for the purpose of generating sales and who is responsible for removing receipts from the machine.
+
+Determining the Operator
+If the owner of the business where the machines are located also owns the machines, the business owner is
+the operator.
+If the owner of the business does not own the machines, a written agreement may specify whether the
+business owner or the machine owner is the operator.
+If no agreement exists, the owner of the business where the machine is located is deemed the operator.
+
+What Is Taxable?
+Charges for the use of coin-operated amusement machines – except machines owned and operated by
+churches or synagogues – are subject to sales tax at the rate of 4% plus any applicable discretionary sales
+surtax.
+The operator is responsible for calculating and paying the tax due on receipts from the amusement machine.
+Operators must also pay sales tax and any applicable surtax on purchases, rentals, or leases of amusement
+machines; purchases of parts and repairs for amusement machines; and items purchased as prizes.
+
+Do Amusement Machines Have to Be Registered?
+Yes. Every location with amusement machines must display a certificate authorizing operation of a specified
+number of machines.
+The operator is required to purchase and display an annual Amusement Machine Certificate (Form DR-18C).
+To obtain the required annual certificates, submit an Application for Amusement Machine Certificate
+(Form DR-18).
+The annual cost of the certificate is $30 per machine at each location.
+Certificates expire on June 30 each year and must be renewed before that date. Renewal notices are mailed
+30 to 60 days prior to expiration.
+Penalties                                                                                              GT-800020
+                                                                                                         R. 10/26
+A $250-per-machine penalty may be imposed if:                                                          Page 2 of 4
+   • A current Amusement Machine Certificate is not obtained and properly displayed;
+   • The number of machines at a location exceeds the number listed on the certificate; or
+   • Any machine is operated without a current certificate.
+How Is Tax Calculated and Reported on Amusement Machine Receipts?
+Use total receipts from the amusement machines and the tax rate divisor for the county where the machine is
+located to compute gross sales, taxable amount, sales tax due, and discretionary sales surtax due.
+
+                                                            Amusement
+                                       Surtax Rate
+                                                              Divisor
+                                         No surtax              1.040
+                                           0.5%                 1.045
+                                            1%                  1.050
+                                           1.5%                 1.055
+                                            2%                  1.060
+                                           2.5%                 1.065
+
+To calculate the sales tax and discretionary sales surtax due on amusement machine receipts:
+
+   1. Divide total receipts from charges for the use of coin-operated amusement machines by the tax rate
+      divisor for the county where the machines are located to determine gross sales and taxable amount.
+   2. Subtract gross sales from total receipts to determine tax due (sales tax and surtax due).
+   3. Multiply taxable amount by the surtax rate for the county where the machines are located to determine
+      surtax due.
+
+                                                     Example
+                             The total receipts from amusement machines located in a
+                            county with a combined 4.5% sales tax and surtax rate on
+                            amusement machines is $100. The amusement machine
+                            tax rate divisor is 1.045.
+                                      $100 ÷1.045 = $95.69 (gross sales)
+                             $100 − $95.69 = $4.31 (tax due – sales tax and surtax)
+
+                             $95.69 × 0.005 = $0.48 (discretionary sales surtax due)
+                                                                                                                             GT-800020
+                                                                                                                               R. 10/26
+                                                                                                                             Page 3 of 4
+
+
+
+
+             On Line A, report the amount calculated as gross sales (Column 1) and as taxable sales (Column 3).
+             Report the amount calculated as tax and surtax due in Column 4, Tax Due. On Line 19 (on the back
+             of a paper return), report taxable sales from amusement machines. On Line 15(d), report the amount of
+             surtax due on sales from amusement machines.
+
+
+
+
+What Is the Family Amusement Games Act?
+The Family Amusement Games Act (section 546.10, Florida Statutes) requires the Florida Department of
+Revenue to annually adjust the maximum redemption value of a coupon or point for defining an amusement
+game or machine.1 The adjusted maximum becomes effective the following January 1.
+
+                                  Effective Dates                                  Adjusted Maximum
+               January 1, 2027 through December 31, 2027                                    $7.35
+
+               January 1, 2026 through December 31, 2026                                    $7.10
+
+               January 1, 2025 through December 31, 2025                                    $6.90
+
+               January 1, 2024 through December 31, 2024                                    $6.75
+
+               January 1, 2023 through December 31, 2023                                    $6.50
+
+               January 1, 2022 through December 31, 2022                                      $6
+1
+ The maximum value is adjusted annually by the rate of inflation for the 12 months preceding September 1, rounded to the nearest five
+cents. Calculation: Multiply the previous maximum value by one plus the percentage change in the Consumer Price Index for All Urban
+Consumers, U.S. City Average, All Items (not seasonally adjusted), as calculated by the U.S. Department of Labor.
+
+
+Learn More and Stay Informed
+Visit the Department’s Taxpayer Education webpage at floridarevenue.com/taxes/education for additional
+information. The Taxpayer Education page has sales and use tax tutorials on how to complete your tax return,
+calculate discretionary sales surtax, electronically file and remit your taxes, and pay estimated tax.
+Other Helpful Publications and Resources                                                                GT-800020
+                                                                                                          R. 10/26
+The following publications and other resources are available at floridarevenue.com/forms:               Page 4 of 4
+
+    •   Business Owner’s Guide (GT-300015)
+    •   Sales Tax on Concession Sales – Tax Rates and Divisors (GT-800003)
+    •   Sales Tax on Vending Machines – Tax Rates and Divisors (GT-800041)
+    •   Sales Tax on Alcoholic Beverages – Tax Rates and Divisors (GT-800046)
+
+Tutorials are available at floridarevenue.com/taxes/education.
+
+Contact Us
+To speak with a Department of Revenue representative, call Taxpayer Services at (850) 488-6800,
+Monday through Friday, excluding holidays.
+For a written reply to tax questions, email Taxpayer Services at
+fdortaxpayerservices@floridarevenue.com.
+Subscribe to Receive Updates by Email from the Department. Subscribe to receive an email for filing due
+date reminders, Tax Information Publications (TIPs), or proposed rules, including notices of rule development
+workshops and emergency rulemaking. Subscribe today at floridarevenue.com/dor/subscribe.
+

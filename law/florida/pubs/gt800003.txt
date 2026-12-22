@@ -1,0 +1,157 @@
+                                                                                                         GT-800003
+                                                                                                           R. 06/26
+                                     Sales Tax on Concession Sales                                        Page 1 of 4
+
+                                         Tax Rates and Divisors
+
+What is Taxable?
+Sales of food, drinks, tobacco products, and other items with a sales price of 10 cents or more are taxable
+when made from concession stands at arenas, auditoriums, carnivals, fairs, stadiums, theaters, street corners,
+and similar locations.
+For example, sales of food and beverages from hot dog, ice cream, yogurt, or snow cone stands are taxable.
+Sales of tobacco products from tobacco stands are also taxable.
+Sales of food, drinks, and other items sold at fundraisers and similar events are taxable, including those sold
+by nonprofit organizations that hold a valid Florida Consumer’s Certificate of Exemption (Form DR-14), unless
+a specific exemption applies.
+What is Exempt?
+Drinking Water
+Drinking water sold in bottles, cans, or other containers is exempt. This includes water enhanced with added
+minerals, but not water with carbonation or flavorings added during manufacturing.
+Religious Institutions
+Churches, synagogues, and other religious institutions with an established physical place for worship,
+at which nonprofit religious services and activities are regularly conducted and carried out, may sell items of
+tangible personal property tax exempt, including sales made at concession stands. To qualify, the religious
+institution must hold a valid Florida Consumer’s Certificate of Exemption as a religious institution with an
+established physical place for worship.
+Veterans’ Organizations
+Qualified veterans’ organizations may sell food and drink, including alcoholic beverages, tax-exempt when
+sales are made to members as part of customary activities.
+To qualify, the organization must be nationally chartered or recognized, be exempt from federal income tax
+under section 501(c)(4) or (19) of the Internal Revenue Code, and hold a valid Florida Consumer’s Certificate
+of Exemption.
+Fundraisers by Nonprofit Organizations
+Sales made at concession stands by organizations that hold a valid Florida Consumer’s Certificate of
+Exemption are not subject to sales tax or discretionary sales surtax when all of the following conditions are
+met:
+  • The organization holds no more than two fundraising events during any 12-month period;
+  • Each fundraising event lasts fewer than 31 consecutive days;
+  • The concession stand is not located on the same premises as other businesses required to
+      collect sales tax; and
+  • Florida sales tax and any discretionary surtax are paid on the cost of taxable food, drinks,
+      supplies, and other items sold at the concession stand.
+This exemption does not apply to schools offering grades Kindergarten (K) through 12th or to their parent-
+teacher organizations or associations.
+                                                                                                             GT-800003
+                                                                                                               R. 06/26
+                                                                                                             Page 2 of 4
+
+Fundraisers by Schools and Parent-Teacher Organizations and Associations
+Schools offering grades K through 12, and their parent-teacher organizations and associations (PTOs and
+PTAs), may choose to pay sales tax and surtax to suppliers when purchasing taxable items to sell for resale at
+fundraising events, including concession stand sales.
+If sales tax and surtax are paid to the supplier, the school, PTO, or PTA is not required to collect tax during the
+fundraiser.
+Items purchased for resale may not be purchased tax-exempt using a Florida Consumer’s Certificate of
+Exemption issued to the school, PTO, or PTA.
+Example: A PTA operates the only concession stand selling food, drinks, and school T-shirts at an elementary
+school fall festival held for students and parents. The PTA holds a valid Florida Consumer’s Certificate of
+Exemption but does not have a sales and use tax Certificate of Registration (Form DR-11). The PTA pays tax
+when purchasing drinks, food, serving supplies, and T-shirts. As a result, the PTA may sell these items without
+collecting sales tax or surtax.
+Food and Drink Fundraisers by School Support Organizations
+A school support organization is an organization whose sole purpose is to raise funds to support extracurricular
+activities at public, parochial, or nonprofit schools that teach students in grades K through 12.
+School support organizations may pay tax to their suppliers on the cost price of taxable food, drinks, and
+supplies needed to prepare and serve those items.
+If sales tax and surtax are paid to the supplier, the organization is not required to collect or remit tax to the
+Florida Department of Revenue.
+The organization is not required to pay sales tax when purchasing items that are already tax-exempt.
+Example: A high school booster club sells drinks, hamburgers, hot dogs, chips, ice cream, and similar items at
+a football game. The booster club pays tax when purchasing the drinks, food, and serving supplies. As a result,
+the booster club may sell these items without collecting sales tax or discretionary sales surtax.
+How Is Tax Calculated on Concession Sales?
+Use total receipts from concession sales and the tax rate divisor for the county where the sales are made to
+compute the amount of gross sales, taxable amount, tax due, and discretionary sales surtax due.
+
+                                           Sales and          Concession
+                                          Surtax Rate        Stand Divisor
+                                              6%                1.0659
+                                             6.5%               1.0697
+                                              7%                1.0751
+                                             7.5%               1.0795
+                                              8%                1.0839
+                                             8.5%               1.0883
+
+To calculate the sales tax and discretionary sales surtax on concession sales without exempt sales:
+  1. Divide total receipts for the sale of taxable food, beverages, and other items at the concession
+     stand by the tax rate divisor for the county where the sales are made to determine gross sales and
+     taxable amount.
+  2. Subtract gross sales from total receipts to determine tax due (sales tax and surtax due).
+  3. Multiply taxable amount by the surtax rate to determine surtax due.
+                                                                                                        GT-800003
+                                                                                                          R. 06/26
+                                                                                                        Page 3 of 4
+                                      Example - Without Exempt Items
+                             Total receipts of $100 are received from a concession
+                              stand located in a county with a combined sales and
+                                                surtax rate of 7%.
+                                  The concession stand rate divisor is 1.0751.
+
+                              $100 ÷ 1.0751 = $93.01 (gross sales and taxable
+                                                  amount)
+                            $100 − $93.01 = $6.99 (tax due − sales tax and surtax)
+                                     $93.01 x 0.01 = $0.93 (surtax due)
+
+
+To calculate the sales tax and any discretionary sales surtax on concession sales with exempt sales:
+  1. Subtract exempt sales amount from total receipts and divide the result by the tax rate divisor for the
+     county where the concession sales are made to determine taxable amount.
+  2. Subtract taxable amount from total receipts to determine tax due (sales tax and surtax due).
+  3. Add taxable amount and exempt sales to determine gross sales.
+  4. Multiply taxable amount by the surtax rate to determine surtax due.
+
+                                         Example - With Exempt Items
+                           The concession stand’s total receipts of $100 include $25
+                           in bottled water sales. The concession stand is located in
+                             a county with a combined sales and surtax rate of 7%.
+                                   The concession stand rate divisor is 1.0751.
+
+                                     $100 − $25 = $75 (taxable gross receipts)
+
+                                   $75 ÷ 1.0751 = $69.76 (taxable amount)
+                             $75 − $69.76 = $5.24 (tax due − sales tax and surtax)
+                                     $69.76 + $25 = $94.76 (gross sales)
+                                        $69.76 x 0.01 = $0.70 (surtax)
+
+Rentals of Tangible Personal Property
+The rental or lease of items of tangible personal property used to operate a concession stand, such as a table,
+display case, or cash register, are subject to the state tax rate of 6%, plus any applicable discretionary sales
+surtax. The item is subject to discretionary sales surtax at the rate imposed by the county where the item is
+used.
+Learn More and Stay Informed
+Visit the Department’s Taxpayer Education webpage at floridarevenue.com/taxes/education for additional
+information. The Taxpayer Education page has sales and use tax tutorials on how to complete your tax return,
+calculate discretionary sales surtax, electronically file and remit your taxes, and pay estimated tax.
+Other Helpful Publications and Resources
+The following publications and other resources are available at floridarevenue.com/forms:
+   •   Business Owner’s Guide (GT-300015)
+   •   Sales Tax on Alcoholic Beverages –Tax Rates and Divisors (GT-800046)
+   •   Sales Tax on Amusement Machines – Tax Rates and Divisors (GT-800020)
+   •   Sales Tax on Vending Machines – Tax Rates and Divisors (GT-800041)
+Tutorials are available at floridarevenue.com/taxes/education.
+                                                                                                  GT-800003
+                                                                                                    R. 06/26
+                                                                                                  Page 4 of 4
+
+
+
+Contact Us
+To speak with a Department of Revenue representative, call Taxpayer Services at 850-488-6800,
+Monday through Friday, excluding holidays.
+For a written reply to tax questions, email Taxpayer Services at
+fdortaxpayerservices@floridarevenue.com.
+Subscribe to Receive Updates by Email from the Department. Subscribe to receive an email for filing
+due date reminders, Tax Information Publications (TIPs), or proposed rules, including notices of rule
+development workshops and emergency rulemaking. Subscribe today at
+floridarevenue.com/dor/subscribe.
+

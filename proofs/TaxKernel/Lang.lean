@@ -33,7 +33,7 @@ inductive Expr where
   /-- Call of another rule. The callee's body is carried along so its meaning is unambiguous; `Expr.callsOk`
       checks that the body really is the library rule of that name. -/
   | call (fn : String) (body : Expr) (args : List Expr)
-  deriving Repr, Inhabited, BEq
+  deriving Repr, Inhabited
 
 abbrev Env := List Int
 
@@ -56,6 +56,50 @@ def eval (ρ : Env) : Expr → Int
 def evalArgs (ρ : Env) : List Expr → Env
   | [] => []
   | a :: as => eval ρ a :: evalArgs ρ as
+end
+
+mutual
+/-- Structural equality test, written out so that Lean's kernel can compute it. -/
+def same : Expr → Expr → Bool
+  | .lit a, .lit b => decide (a = b)
+  | .cst n a, .cst m b => decide (n = m) && decide (a = b)
+  | .var a, .var b => decide (a = b)
+  | .add a b, .add c d | .sub a b, .sub c d | .mul a b, .mul c d | .div a b, .div c d
+  | .min a b, .min c d | .max a b, .max c d => same a c && same b d
+  | .ifLe a b t e, .ifLe a' b' t' e' | .ifEq a b t e, .ifEq a' b' t' e' => same a a' && same b b' && same t t' && same e e'
+  | .letE n v b, .letE m w c => decide (n = m) && same v w && same b c
+  | .call f b as, .call g c bs => decide (f = g) && same b c && sameL as bs
+  | _, _ => false
+def sameL : List Expr → List Expr → Bool
+  | [], [] => true
+  | a :: as, b :: bs => same a b && sameL as bs
+  | _, _ => false
+end
+
+mutual
+theorem same_eq (a b : Expr) (h : same a b = true) : a = b := by
+  match a, b with
+  | .lit _, .lit _ | .cst _ _, .cst _ _ | .var _, .var _ => simp_all [same]
+  | .add a b, .add c d | .sub a b, .sub c d | .mul a b, .mul c d | .div a b, .div c d
+  | .min a b, .min c d | .max a b, .max c d =>
+    simp only [same, Bool.and_eq_true] at h
+    rw [same_eq _ _ h.1, same_eq _ _ h.2]
+  | .ifLe a b t e, .ifLe a' b' t' e' | .ifEq a b t e, .ifEq a' b' t' e' =>
+    simp only [same, Bool.and_eq_true] at h
+    rw [same_eq _ _ h.1.1.1, same_eq _ _ h.1.1.2, same_eq _ _ h.1.2, same_eq _ _ h.2]
+  | .letE n v b, .letE m w c =>
+    simp only [same, Bool.and_eq_true, decide_eq_true_eq] at h
+    rw [h.1.1, same_eq _ _ h.1.2, same_eq _ _ h.2]
+  | .call f b as, .call g c bs =>
+    simp only [same, Bool.and_eq_true, decide_eq_true_eq] at h
+    rw [h.1.1, same_eq _ _ h.1.2, sameL_eq _ _ h.2]
+  | .lit _, .cst _ _ => simp [same] at h
+theorem sameL_eq (a b : List Expr) (h : sameL a b = true) : a = b := by
+  match a, b with
+  | [], [] => rfl
+  | a :: as, b :: bs =>
+    simp only [sameL, Bool.and_eq_true] at h
+    rw [same_eq _ _ h.1, sameL_eq _ _ h.2]
 end
 
 /-! ## Go's int64 -/
