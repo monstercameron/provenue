@@ -441,8 +441,7 @@ def salesTaxHere : Rule :=
   { fn := "MiamiDadeSalesTax", title := "Sales tax on a sale in Miami-Dade", jur := "miami-dade", cat := "sales", records := ["mdc-discretionary-sales-surtax", "fl-sales-tax-general", "fl-discretionary-surtax"]
     cite := "ss. 212.05, 212.054, 212.055, 212.12(10), Fla. Stat. (2026); Form DR-15DSS (2026)"
     doc := "state sales tax of 6% plus Miami-Dade's 1% surtax on one sale that is taxed at the general rate. On a single item of tangible property the surtax stops at $5,000. A boat has a rule of its own."
-    conditions := [⟨"The state taxes this sale at its general rate of 6%: it is not electricity, a new mobile home or the use of a coin-operated amusement machine", "s. 212.05(1)(e)1.c., (h), (n), Fla. Stat. (2026)", "florida/statutes/txt/ch212.txt",
-      "Electrical power or energy, except that the tax rate for charges for electrical power or energy is 4.35 percent."⟩]
+    conditions := [⟨"The sales record is for a general-rate retail sale, outside electricity, new mobile homes and coin-operated amusement machines.", "Fla. Stat. § 212.05(1)(a)1.a.", "florida/statutes/txt/ch212.txt", "[note 1](a)1.a. At the rate of 6 percent of the sales price of each item or article of tangible personal property when sold at retail in this state, computed on each taxable sale for the purpose of remitting the amount of tax due the state, and including each and every retail sale."⟩]
     inputs := [amt "price" "Taxable sales price of the item, service or rental", ⟨"singleItem", "choice:No,Yes", 0, 1, "Is this a single item of tangible property, or items sold together that are normally sold in bulk or form one working unit?"⟩]
     body := Florida.salesTax.app [v 0, salesSurtax, v 1] }
 def roomTaxesAll : Rule :=
@@ -786,15 +785,15 @@ theorem dealerCredit_correct (t : Int) (ht : 0 ≤ t) :
 
 /-- **Surfside caps the operator's 2% at $50 a month; Bal Harbour does not.**
 Law: Surfside Town Code s. 70-115 ("not to exceed $50.00 per monthly remittance per registered business"); Bal Harbour resort tax packet, item 5 (no maximum).
-Says: Surfside's credit is the smaller of $50 and the nearest cent to 2% of the tax, and reaches $50 from $2,499.75 of monthly tax. Bal Harbour's is the same 2%, so the two are equal up to that point and Bal Harbour's
-is never smaller.
-Why: the two codes share most of their wording. Copying one city's rule to the other is wrong for every operator with more than $2,500 of tax a month. -/
+Says: Surfside's credit is the smaller of $50 and the nearest cent to 2% of the tax, and is $50 from $2,499.75 of monthly tax on. Bal Harbour's is the same 2% without the cap. It is larger than Surfside's exactly from $2,500.25 on; up to $2,500.24 both round to the same amount.
+Why: the two codes share most of their wording. Copying one city's rule to the other gives a wrong credit to every operator with at least $2,500.25 of tax a month.
+Limits: the return is filed and paid on time, and the credit is computed on one amount for the month. -/
 theorem operator_credits (t : Int) :
     (∃ k, Nearest k (t * 2000) 100000 ∧ surfCredit.run [t] = min k 5000 ∧ balCredit.rule.run [t] = k) ∧ (surfCredit.run [t] = 5000 ↔ 249975 ≤ t) ∧
-    surfCredit.run [t] ≤ balCredit.rule.run [t] := by
+    (surfCredit.run [t] < balCredit.rule.run [t] ↔ 250025 ≤ t) ∧ surfCredit.run [t] ≤ balCredit.rule.run [t] := by
   have a : surfCredit.run [t] = min ((t * 2000 + 100000 / 2) / 100000) 5000 := rfl
   have b : balCredit.rule.run [t] = (t * 2000 + 100000 / 2) / 100000 := rfl
-  exact ⟨⟨_, halfUp_nearest (t * 2000) 100000 (by decide), a, b⟩, by rw [a]; omega, by rw [a, b]; omega⟩
+  exact ⟨⟨_, halfUp_nearest (t * 2000) 100000 (by decide), a, b⟩, by rw [a]; omega, by rw [a, b]; omega, by rw [a, b]; omega⟩
 
 /-- **Late resort tax: 10%, then another 10% of the tax itself.**
 Law: Surfside Town Code s. 70-117(a), (b): the second penalty applies to an operator who fails to pay "on or before the 30th day following the date on which the tax first became delinquent"; Bal Harbour packet, item
@@ -1007,6 +1006,15 @@ theorem utility_tables :
        (32, [("El Portal", 0), ("Golden Beach", 8000), ("Indian Creek", 0), ("North Miami Beach", 0), ("Virginia Gardens", 0)])] ∧
     ([electricTax, waterTax, naturalGasTax, lpGasTax, madeGasTax].map fun f => [f.rule.run [100000, 0], f.rule.run [100000, 9]]) =
       [[10000, 8000], [10000, 8000], [10000, 8000], [10000, 8000], [10000, 8000]] := by decide +kernel
+
+/-- **Official example: the Miami-Dade deed of Form DR-228, $3,214.80 of state tax and $2,411.10 of surtax.**
+Law: worksheet of Form DR-228 (florida/pubs/dr228.txt): "Miami-Dade County is delivered for consideration of $535,750", "5,358 (taxable $100 units) x $.60 = $3,214.80"; for land that is not a single-family dwelling "5,358 (taxable $100 units) x $.45 = $2,411.10".
+Says: the state rule gives $3,214.80, the surtax rule $2,411.10, and the rule for the whole deed their sum, or the first alone for a home.
+Why: the price is not a whole number of hundreds, unlike the $500,000 lot of the department's web page, so the rounding up to 5,358 units is tested for both parts.
+Limits: the form taxes the sale of an interest in a conduit entity (s. 201.02(1)(b), Fla. Stat.) at 70 cents and not 60 cents in this county too. These rules are for deeds and do not cover such a sale. -/
+theorem deed_form_official :
+    deedState.rule.run [53575000] = 321480 ∧ deedSurtax.rule.run [53575000] = 241110 ∧
+    deedTotal.run [53575000, 0] = 321480 + 241110 ∧ deedTotal.run [53575000, 1] = 321480 := by decide +kernel
 
 def localRules : List Rule :=
   [touristTax, sportsTax, conventionTax, beachRooms.rule, beachFood.rule, balRooms.rule, balFood.rule, surfRooms.rule, surfFood.rule, roomTaxesLocal, salesTaxHere, roomTaxesAll,

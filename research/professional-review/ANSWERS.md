@@ -72,6 +72,7 @@
 |---:|---:|---:|
 | $0.00 | $0.00 | $9,450.00 |
 
+- Proved: The ACA amounts of 2026 and 2027 follow from the statute's formula.
 - Proved: ACA payments: the first 30 employees are free, each year has its own amount, and partial coverage never costs more than none.
 
 ## 9. One employee's FUTA wages for the year (`YearFutaWages`)
@@ -100,8 +101,8 @@
 |---:|---:|---:|
 | $18.13 | $1,270.99 | $34,800.00 |
 
-- Proved: Medicare: the employer pays exactly what the employee pays (before Additional Medicare Tax).
-- Proved: A self-employed person pays both halves of FICA.
+- Proved: Medicare: on one paycheck the employer's share is computed as the same amount as the employee's, before Additional Medicare Tax. Limits: sums over a quarter can differ by cents, which line 7 of Form 941 (fractions of cents) takes up.
+- Proved: A self-employed person pays both halves of FICA. Limits: below $400 a self-employed person owes nothing, while an employee and an employer do.
 - Proved: Personal penalty for unpaid payroll tax: everything withheld, nothing of the employer's own share. Limits: who was responsible and willful is a question of fact and an input. Several people can each be liable for the full amount, but the IRS collects it once.
 
 ## 12. Inland waterways fuel tax (`InlandWaterwayFuelTax`)
@@ -122,7 +123,7 @@
 
 - Proved: Eight more percentage taxes: rate times amount, to the nearest cent. Limits: whether the tax applies at all (reasonable cause, a treaty or reciprocal exemption, a qualified order, a country with a procurement agreement) is for the caller.
 - Proved: What each percentage in this file comes to on $1,000.
-- Proved: Every flat-rate tax is its rate times the amount, to the nearest cent. Limits: says nothing about what belongs in the amount.
+- Proved: Arithmetic of flat-rate taxes: the stored rate times the amount, to the nearest cent. Limits: it does not say that the stored rate is the legal one. A member that stores 10% where the law says 20% satisfies it too. Each member needs a statement with its own rate as a number; most are in `FlatRates.lean`.
 
 ## 14. Lake Belt mitigation fee (`MiamiDadeLakeBeltFee`)
 
@@ -151,13 +152,13 @@
 - Proved: A pack of 11 is taxed like a pack of 20, and "other" sizes are taxed less than ordinary ones.
 - Proved: The stamp discount is 0.48 cents a pack, not 2% of the stamp.
 
-## 17. Storage tank registration fees (`FloridaStorageTankFee`)
+## 17. Petroleum storage tank registration fees (`FloridaStorageTankFee`)
 
 | Case a | Case b | Case c |
 |---:|---:|---:|
 | $120.00 | $1,440.00 | $7,200.00 |
 
-- Proved: Storage tanks: $50 new, $25 replaced, $25 a year and $20 more when late.
+- Proved: Petroleum storage tanks: $50 new, $25 replaced, $25 a year and $20 more when late. Limits: petroleum only. The facility ceilings in ss. 376.303(1)(c) and 376.323 concern separate schedules.
 
 ## 18. National Firearms Act occupational tax (`NfaOccupationalTax`)
 

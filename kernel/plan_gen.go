@@ -69,8 +69,8 @@ func (p PaycheckPlan) Run() (*PaycheckAnswer, error) {
 		return nil, &RangeError{"Paycheck", "rate", rate, 100, 6_400}
 	}
 	a := Answer{plan: paycheckSteps}
-	var incomeTax int64 = federalIncomeTaxWithheld(wages, periods, status, box, otherIncome, deductions, credits, extra)
-	a.tax(0, incomeTax, wages, wages, periods, status, box, otherIncome, deductions, credits, extra)
+	var incomeTax int64 = federalIncomeTaxWithheld(wages, periods, status, box, otherIncome, deductions, credits, extra, 0)
+	a.tax(0, incomeTax, wages, wages, periods, status, box, otherIncome, deductions, credits, extra, 0)
 	var socialSecurity int64 = socialSecurityEmployee(wages, ytdWages)
 	a.tax(1, socialSecurity, wages, wages, ytdWages)
 	var medicare int64 = medicareEmployee(wages)
@@ -86,7 +86,7 @@ func (p PaycheckPlan) Run() (*PaycheckAnswer, error) {
 	var reemployment int64 = floridaReemploymentTax(wages, ytdWages, rate)
 	a.tax(7, reemployment, wages, wages, ytdWages, rate)
 	var withheld int64 = incomeTax + socialSecurity + medicare + additionalMedicare
-	var net int64 = netPay(wages, periods, status, box, otherIncome, deductions, credits, extra, ytdWages)
+	var net int64 = netPay(wages, periods, status, box, otherIncome, deductions, credits, extra, ytdWages, 0, 0, 0)
 	var employerTax int64 = employerSocialSecurity + employerMedicare + futa + reemployment
 	var employerCost int64 = wages + employerTax
 	a.Values = []int64{wages, periods, status, box, otherIncome, deductions, credits, extra, ytdWages, rate, incomeTax, socialSecurity, medicare, additionalMedicare, employerSocialSecurity, employerMedicare, futa, reemployment, withheld, net, employerTax, employerCost}
@@ -1364,8 +1364,8 @@ func (p BusinessYearPlan) Run() (*BusinessYearAnswer, error) {
 	}
 	var federalCorporate int64
 	if entity == 2 {
-		federalCorporate = federalCorporateTaxAfterFlorida(profit, fraction)
-		a.tax(61, federalCorporate, profit, profit, fraction)
+		federalCorporate = federalCorporateTaxAfterFlorida(profit, fraction, 0, 0, 0, 0, 0)
+		a.tax(61, federalCorporate, profit, profit, fraction, 0, 0, 0, 0, 0)
 	}
 	var lessFederal int64
 	if entity == 2 {
@@ -1409,8 +1409,8 @@ func (p BusinessYearPlan) Run() (*BusinessYearAnswer, error) {
 	}
 	var ownAdditionalMedicare int64
 	if entity <= 1 {
-		ownAdditionalMedicare = additionalMedicareLiability(ownerWages, netEarnings, ownerStatus)
-		a.tax(70, ownAdditionalMedicare, ownerWages, ownerWages, netEarnings, ownerStatus)
+		ownAdditionalMedicare = additionalMedicareLiability(ownerWages, netEarnings, ownerStatus, 0)
+		a.tax(70, ownAdditionalMedicare, ownerWages, ownerWages, netEarnings, ownerStatus, 0)
 	}
 	var lessSelfEmployment int64
 	if entity == 0 {
@@ -1441,12 +1441,12 @@ func (p BusinessYearPlan) Run() (*BusinessYearAnswer, error) {
 	}
 	var beforeDeduction int64
 	if entity <= 1 {
-		beforeDeduction = ownerTaxableIncome(ownerIncome, ownSelfEmployment, 0, ownerStatus)
+		beforeDeduction = ownerTaxableIncome(ownerIncome, ownSelfEmployment, 0, ownerStatus, 0, 0, 0, 0, 0)
 		a.income(76, beforeDeduction)
 	}
 	var qualifiedSole int64
 	if entity == 0 {
-		qualifiedSole = qualifiedBusinessIncome(profit, ownSelfEmployment)
+		qualifiedSole = qualifiedBusinessIncome(profit, ownSelfEmployment, 0, 0, 0)
 	}
 	var qualifiedShare int64
 	if entity == 1 {
@@ -1455,8 +1455,8 @@ func (p BusinessYearPlan) Run() (*BusinessYearAnswer, error) {
 	var qualified int64
 	if entity <= 1 {
 		qualified = qualifiedSole + qualifiedShare
-		if qualified < 0 || qualified > 25_000_000_000 {
-			return nil, &RangeError{"BusinessYear", "qualified", qualified, 0, 25_000_000_000}
+		if qualified < -25_000_000_000 || qualified > 25_000_000_000 {
+			return nil, &RangeError{"BusinessYear", "qualified", qualified, -25_000_000_000, 25_000_000_000}
 		}
 	}
 	var wagesPaid int64
@@ -1468,7 +1468,7 @@ func (p BusinessYearPlan) Run() (*BusinessYearAnswer, error) {
 	}
 	var businessDeduction int64
 	if entity <= 1 {
-		businessDeduction = qbiDeduction(qualified, wagesPaid, 0, beforeDeduction, 0, ownerStatus, serviceBusiness, 1)
+		businessDeduction = qbiDeduction(qualified, wagesPaid, 0, beforeDeduction, 0, ownerStatus, serviceBusiness, 1, 0, 0)
 	}
 	var lessDeduction int64
 	if entity <= 1 {
@@ -1477,12 +1477,12 @@ func (p BusinessYearPlan) Run() (*BusinessYearAnswer, error) {
 	}
 	var ownerTaxable int64
 	if entity <= 1 {
-		ownerTaxable = ownerTaxableIncome(ownerIncome, ownSelfEmployment, businessDeduction, ownerStatus)
+		ownerTaxable = ownerTaxableIncome(ownerIncome, ownSelfEmployment, businessDeduction, ownerStatus, 0, 0, 0, 0, 0)
 		a.income(83, ownerTaxable)
 	}
 	var taxableWithout int64
 	if entity <= 1 {
-		taxableWithout = ownerTaxableIncome(ownerOtherIncome, 0, 0, ownerStatus)
+		taxableWithout = ownerTaxableIncome(ownerOtherIncome, 0, 0, ownerStatus, 0, 0, 0, 0, 0)
 	}
 	var taxWithout int64
 	if entity <= 1 {
@@ -2327,7 +2327,7 @@ func (p FreelancerReturnPlan) Run() (*FreelancerReturnAnswer, error) {
 	if creditPossible < 0 || creditPossible > 0 {
 		return nil, &RangeError{"FreelancerReturn", "creditPossible", creditPossible, 0, 0}
 	}
-	var standardAmount int64 = standardDeduction(0)
+	var standardAmount int64 = standardDeduction(0, 0, 0, 0, 0)
 	a.income(83, standardAmount)
 	var taxableBefore int64 = max(0, adjustedIncome-standardAmount)
 	a.income(84, taxableBefore)

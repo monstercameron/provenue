@@ -1,0 +1,54 @@
+rule	from	to	words of the rule
+FederalIncomeTaxWithheld	default	default	for a 2020 or later Form W-4
+FederalIncomeTaxWithheldOldForm	default	default	Federal income tax withheld, 2019 or earlier Form W-4
+FederalIncomeTaxWithheldOldForm	default	default	an employee whose Form W-4 is from 2019 or earlier
+NonresidentAlienAddOn.formW4	default	default	2019 or earlier
+IsSemiweeklyDepositor	2026-01-01	2026-12-31	for 2026: July 1, 2024 to June 30, 2025
+EstimatedTaxAddition	2026-01-01	2026-12-31	one installment for calendar year 2026
+EstimatedTaxAddition:irsRateQ2of2026	2026-04-01	2026-06-30	Days unpaid in April to June 2026
+EstimatedTaxAddition:irsRateQ3of2026	2026-07-01	2026-09-30	Days unpaid in July to September 2026
+EstimatedTaxAddition:irsRateQ4of2026	2026-10-01	2026-12-31	Days unpaid in October to December 2026
+EstimatedTaxAddition:irsRateQ1of2027	2027-01-01	2027-03-31	Days unpaid in January to March 2027
+LatePassThroughReturn	2027-01-01	2027-12-31	when Form 1065 or Form 1120-S due in 2027 is late
+InformationReturnPenalty	2027-01-01	2027-12-31	information returns due in 2027
+HouseholdOwesFuta	default	default	Highest total of cash wages in one quarter of 2025
+PensionContributionCredit	2026-01-01	2027-12-31	The tax year begins in 2026 or 2027.
+SuperfundPetroleumTax	2026-01-01	2027-12-31	The refinery receipt, entry, use or export is dated in 2026 or 2027.
+FloridaWaterQualityTax.level	default	default	Higher rates (in force in 2026)
+FloridaCitrusAssessment	2026-08-01	2027-07-31	first handled in the season from August 2026 to July 2027
+FloridaCitrusAssessmentByWeight	2026-08-01	2027-07-31	The rates per box are those proposed in the 2026-27 budget
+CountyTouristTaxDealerCredit	default	default	this is the code text printed in a 2024 ordinance
+MiamiDadeStormwaterFee	2025-10-01	2026-12-31	The service period begins between October 1, 2025 and December 22, 2026 inclusive
+MiamiDadeWaterSewerConnectionCharge	2026-10-01	-	under the schedule effective October 1, 2026.
+LocalBusinessTax	stated	stated	The fees come from Appendix E of a February 2012 draft report
+LocalBusinessTax	stated	stated	I am pricing the published 2012 receipt schedule including the additional 50% levy.
+LocalBusinessTaxEatingPlace	stated	stated	The fees come from Appendix E of a February 2012 draft report
+LocalBusinessTaxEatingPlace	stated	stated	I am pricing the published 2012 receipt schedule including the additional 50% levy.
+LocalBusinessTaxParking	stated	stated	The fees come from Appendix E of a February 2012 draft report
+LocalBusinessTaxParking	stated	stated	I am pricing the published 2012 receipt schedule including the additional 50% levy.
+LocalBusinessTaxOfficeSpace	stated	stated	The fees come from Appendix E of a February 2012 draft report
+LocalBusinessTaxOfficeSpace	stated	stated	I am pricing the published 2012 receipt schedule including the additional 50% levy.
+AcaPaymentNoCoverageYear	2026-01-01	2026-12-31	full-time employees in every month of 2025 and 2026
+EmployerPayrollTaxes	default	default	zero for Florida in 2026
+BalHarbourResortTaxCommission	default	default	Only the 2023 packet supports this rate.
+BalHarbourResortTaxInterest	default	default	Only the 2023 packet supports this rate.
+BalHarbourResortTaxFraudPenalty	default	default	Only the 2023 packet supports this rate.
+BalHarbourResortTaxLatePenalty	default	default	The 2023 packet bases both penalties on tax alone
+BalHarbourResortTaxLatePenalty	default	default	The FY 2027 fee schedule could include the first penalty in the second base
+BalHarbourResortTaxRooms	2026-10-01	2027-09-30	The receipt is for the village’s fiscal 2027 fee schedule, October 1, 2026 through September 30, 2027
+BalHarbourResortTaxFood	2026-10-01	2027-09-30	The receipt is for the village’s fiscal 2027 fee schedule, October 1, 2026 through September 30, 2027
+BalHarbourResortTaxCommission	default	default	The 2023 packet was checked through December 22, 2026.
+BalHarbourResortTaxLatePenalty	default	default	The 2023 packet was checked through December 22, 2026.
+BalHarbourResortTaxInterest	default	default	The 2023 packet was checked through December 22, 2026.
+BalHarbourResortTaxFraudPenalty	default	default	The 2023 packet was checked through December 22, 2026.
+CountyTouristTaxDealerCredit	default	default	this is the code text printed in a 2024 ordinance
+CountyTouristTaxDealerCredit	default	default	The 2024–25 ordinance was the latest text found through December 22, 2026.
+FederalIncomeTaxWithheld	2026-01-01	2026-12-31	The wages are paid in 2026
+FederalIncomeTaxWithheldWholeDollars	2026-01-01	2026-12-31	The wages are paid in 2026
+FederalIncomeTaxWithheldOldForm	2026-01-01	2026-12-31	The wages are paid in 2026
+PaycheckTaxesWithheld	2026-01-01	2026-12-31	The wages are paid in 2026
+NetPay	2026-01-01	2026-12-31	The wages are paid in 2026
+NonresidentAlienAddOn	2026-01-01	2026-12-31	The wages are paid in 2026
+LateReturnPenalty	2027-01-01	2027-12-31	The return had to be filed in 2027
+IntentionalInformationReturnPenalty	2027-01-01	2027-12-31	The return had to be filed in 2027
+LatePaymentPenalty	default	default	as it does since July 2026 for most taxpayers

@@ -56,7 +56,9 @@ func (p *whyPanel) show(l tax.Line) {
 		var err error
 		if s.why, err = api.ExplainRule.Call(ctx, api.ExplainRequest{Rule: l.Rule}); err == nil && len(l.Args) > 0 {
 			s.repeated = true
-			s.again, err = api.EvalRule.Call(ctx, api.Eval(s.why.Rule, l.Args))
+			req := api.Eval(s.why.Rule, l.Args)
+			req.FormulaOnly = true
+			s.again, err = api.EvalRule.Call(ctx, req)
 		}
 		if err != nil {
 			s.problem = explainProblem(ctx, err)
@@ -105,11 +107,21 @@ func (p *whyPanel) body(ctx context.Context) h.Node {
 	top := h.Div(stackTight, h.P(term, h.T(l.Name)), h.P(bigFigure, h.T(l.Amount.String())), h.P(small, h.T(govTitle(string(l.Government))+". "+paidBy(l.PaidBy)+".")))
 	switch {
 	case s.loading:
-		return h.Div(stackWide, top, widgets.Spinner(ctx, widgets.SpinnerOpts{Label: kit.Lit("Fetching the proof and the law…"), ShowLabel: true}))
+		return h.Div(stackWide, widgets.Spinner(ctx, widgets.SpinnerOpts{Label: kit.Lit("Fetching the proof and the law…"), ShowLabel: true}))
 	case s.problem != nil:
-		return h.Div(stackWide, top, problemNode(ctx, s.problem))
+		return h.Div(stackWide, problemNode(ctx, s.problem))
 	}
-	return h.Div(stackWide, top,
+	var open []api.Condition
+	for _, c := range s.why.Rule.Conditions {
+		if s.why.Rule.Applies(c, l.Args) {
+			open = append(open, c)
+		}
+	}
+	facts := h.Node(h.Fragment())
+	if len(open) > 0 {
+		facts = section("This rule applies only if", conditionsNode(ctx, open))
+	}
+	return h.Div(stackWide, top, facts,
 		section("How it was computed", howComputed(l, s)),
 		reasons(ctx, s.why),
 		h.P(term, kit.Link(ctx, kit.LinkOpts{Label: kit.Lit("Open this rule and try other numbers"), Href: rulePath(l.Rule), Standalone: true,
@@ -143,7 +155,11 @@ func argsNode(r api.Rule, args []int64, out api.EvalResponse) h.Node {
 			items = append(items, ledgerItem(inputLabel(in), formatInput(in, args[i]), false))
 		}
 	}
-	return h.Dl(append(items, ledgerItem("Result", formatResult(out.Unit, out.Value), true))...)
+	label := "Result"
+	if out.FormulaOnly {
+		label = out.Notice
+	}
+	return h.Dl(append(items, ledgerItem(label, formatResult(out.Unit, out.Value), true))...)
 }
 
 // unitChoices splits "choice:a,b" into its name and labels.
@@ -172,9 +188,6 @@ func sentence(s string) string {
 // reasons is the part of an explanation that belongs to the rule and not to one number: what is proved, what is not, and the words of the law.
 func reasons(ctx context.Context, e api.ExplainResponse) h.Node {
 	items := []h.Item{stackWide}
-	if len(e.Rule.Conditions) > 0 {
-		items = append(items, section("This rule applies only if", conditionsNode(ctx, e.Rule.Conditions)))
-	}
 	return h.Div(append(items,
 		section("What the law says", lawNode(ctx, e.Rule.Law, e.Why.Constants)),
 		section("What is proved", theoremsNode(e.Why.Theorems)),

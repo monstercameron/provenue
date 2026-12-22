@@ -24,13 +24,22 @@ type RuleInput struct {
 	Doc     string   `json:"doc"`
 }
 
+// Branch is the set of choices or flag values that make a question apply.
+type Branch struct {
+	Input  string  `json:"input"`
+	Values []int64 `json:"values"`
+}
+
 // Condition is a fact that must be true for the result of a rule to be the tax. The rule does not test it, so the user must be asked.
 type Condition struct {
+	// ID is the lowercase hexadecimal SHA-256 digest of Text.
+	ID   string `json:"id"`
 	Text string `json:"text"`
 	Cite string `json:"cite"`
 	// Source is the archived file and Quote its words.
-	Source string `json:"source"`
-	Quote  string `json:"quote"`
+	Source string  `json:"source"`
+	Quote  string  `json:"quote"`
+	Branch *Branch `json:"branch,omitempty"`
 }
 
 // Rule describes one kernel rule.
@@ -44,6 +53,20 @@ type Rule struct {
 	Law          string      `json:"law"`
 	Inputs       []RuleInput `json:"inputs"`
 	Conditions   []Condition `json:"conditions,omitempty"`
+}
+
+// Applies reports whether a question is open. With no arguments (an aggregate
+// line in the portal), keep every possibility visible.
+func (r Rule) Applies(c Condition, args []int64) bool {
+	if c.Branch == nil {
+		return true
+	}
+	for i, in := range r.Inputs {
+		if in.Name == c.Branch.Input {
+			return i >= len(args) || slices.Contains(c.Branch.Values, args[i])
+		}
+	}
+	return true
 }
 
 // AreaList names the rows of the property tax chart: the labels that tax.YearInput.Area accepts.
@@ -66,6 +89,10 @@ type EvalRequest struct {
 	// Choices repeats every choice input by the label that Args means. The same number can stand for another city in another rule, so a number alone is
 	// refused.
 	Choices map[string]string `json:"choices,omitempty"`
+	// Answers is keyed by condition ID. Every applicable condition needs an answer for ordinary evaluation.
+	Answers map[string]bool `json:"answers,omitempty"`
+	// FormulaOnly requests arithmetic without an applicability decision.
+	FormulaOnly bool `json:"formulaOnly,omitempty"`
 }
 
 // Choose returns the number of a label in one choice input of this rule. A program that carries a choice from one rule to another carries the label and asks
@@ -97,10 +124,25 @@ func Eval(r Rule, args []int64) EvalRequest {
 	return in
 }
 
+// ConditionStatus states what was checked for a successful rule evaluation.
+type ConditionStatus string
+
+const (
+	// FormulaOnly skips condition checks.
+	FormulaOnly ConditionStatus = "formula_only"
+	// NoConditionsRecorded means the rule's list of conditions is empty.
+	NoConditionsRecorded ConditionStatus = "no_conditions_recorded"
+	// ConditionsSatisfied means every applicable recorded condition was answered yes.
+	ConditionsSatisfied ConditionStatus = "conditions_satisfied"
+)
+
 // EvalResponse is the exact result, in the rule's unit.
 type EvalResponse struct {
-	Value int64  `json:"value"`
-	Unit  string `json:"unit"`
+	Value           int64           `json:"value"`
+	FormulaOnly     bool            `json:"formulaOnly"`
+	ConditionStatus ConditionStatus `json:"conditionStatus"`
+	Notice          string          `json:"notice"`
+	Unit            string          `json:"unit"`
 }
 
 // QuestionList is the questions of the freelancer return in the order in which they should be asked.

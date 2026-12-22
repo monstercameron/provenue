@@ -58,14 +58,14 @@ All 9 findings accepted, none rejected. "Handed over" is not "repaired": this ta
 
 | Theorem | Verdict | Answer | Handed over to |
 |---|---|---|---|
-| `seTax_correct` | false | accepted. The year gap is also finding 1 of [review 008](../reviews/008-law-archive-and-constants.md), found independently an hour earlier. The question about wages will also name railroad pay | repair C |
-| `withheld_bounds` | false | accepted. Notice 1392 is now archived (`law/federal/pubs/n1392.txt`). It does not remove the case: a nonresident alien with two jobs may check the box in Step 2(c) on both forms, and marks only the better paid job as "NRA". So the box and the added $309.60 can meet on one paycheck. The bound gets the condition that no pay is added for a nonresident alien, or a bound that allows for it | repair C |
-| `additionalMedicare_correct` | false | accepted. Same case as `additionalMedicare_year` in round 05: tips without money to withhold from | repair C |
-| `futaAdjust_correct` | false | accepted: a condition that the late payer is not a trustee under title 11 who was late without fault | repair C |
-| `futa_creditReduction` | scope | accepted: a condition that the wages were also subject to state unemployment tax | repair C |
-| `boatTax_correct` | false | accepted: a condition about tax already paid in another state, with s. 212.06(7) | repair F |
-| `storageTanks_correct` | false | accepted: the rule is limited to petroleum tanks, and a condition excludes hazardous substance and mineral acid tanks | repair F |
-| `nonHomestead_correct` | scope | accepted: the question asks about all transfers since the property was last assessed at market value | repair F |
+| `seTax_correct` | false | accepted. The year gap is also finding 1 of [review 008](../reviews/008-law-archive-and-constants.md), found independently an hour earlier. The question about wages will also name railroad pay | repair C, **merged** |
+| `withheld_bounds` | false | accepted. Notice 1392 is now archived (`law/federal/pubs/n1392.txt`). It does not remove the case: a nonresident alien with two jobs may check the box in Step 2(c) on both forms, and marks only the better paid job as "NRA". So the box and the added $309.60 can meet on one paycheck. The bound gets the condition that no pay is added for a nonresident alien, or a bound that allows for it | repair C, **merged** |
+| `additionalMedicare_correct` | false | accepted. Same case as `additionalMedicare_year` in round 05: tips without money to withhold from | repair C, **merged** |
+| `futaAdjust_correct` | false | accepted: a condition that the late payer is not a trustee under title 11 who was late without fault | repair C, **merged** |
+| `futa_creditReduction` | scope | accepted: a condition that the wages were also subject to state unemployment tax | repair C, **merged** |
+| `boatTax_correct` | false | accepted: a condition about tax already paid in another state, with s. 212.06(7) | repair F, **merged** |
+| `storageTanks_correct` | false | accepted: the rule is limited to petroleum tanks, and a condition excludes hazardous substance and mineral acid tanks | repair F, **merged** |
+| `nonHomestead_correct` | scope | accepted: the question asks about all transfers since the property was last assessed at market value | repair F, **merged** |
 | `fuel_rates_match_form` | text | accepted: the five missing lines are compared, and the limits name alcohol fuel from natural gas | repair E, **merged** |
 
 **Six rounds together:** 35 of 150 theorems drawn at random were false as statements about the law when they were first judged (23%; 95% interval 17% to 31%, exact binomial), 36 with the second look at round 4. By round: 8, 6, 8, 2, 5, 6. The share is not falling. Three of the six gaps of this round were already in the lists of facts and wait for a repair that is not merged; the other three were unknown.

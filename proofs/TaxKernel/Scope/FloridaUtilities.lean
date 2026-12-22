@@ -14,17 +14,20 @@ def floridaUtilities : List (String × List Condition) :=
    ("FloridaGasIndexTax",
      [fla "203" "The company is paid for selling or carrying gas to a final customer in Florida" "s. 203.01(1)(e)1."
         "receives payment for the sale or transportation of natural or manufactured gas to a retail consumer in this state",
-      fla "203" "The company runs local gas distribution lines and is not an interstate pipeline under federal regulation" "s. 203.012(1)" "owning or operating local electric or natural or manufactured gas utility distribution facilities"]),
+      ⟨"The company owns or operates local gas distribution lines in Florida", "Fla. Stat. § 203.012(1)", "florida/statutes/txt/ch203.txt", "(1) “Distribution company” means any person owning or operating local electric or natural or manufactured gas utility distribution facilities within this state for the transmission, delivery, and sale of electricity or natural or manufactured gas. The term does not include natural gas transmission companies that are subject to the jurisdiction of the Federal Energy Regulatory Commission."⟩,
+      ⟨"The company is not a natural gas transmission company under Federal Energy Regulatory Commission jurisdiction", "Fla. Stat. § 203.012(1)", "florida/statutes/txt/ch203.txt", "(1) “Distribution company” means any person owning or operating local electric or natural or manufactured gas utility distribution facilities within this state for the transmission, delivery, and sale of electricity or natural or manufactured gas. The term does not include natural gas transmission companies that are subject to the jurisdiction of the Federal Energy Regulatory Commission."⟩]),
    ("FloridaFuelTax",
      [fla "206" "The fuel leaves a terminal by truck, enters Florida or is blended here, so that tax falls due; fuel in the tank of an arriving vehicle does not count" "ss. 206.41, 206.87(2)"
         "removal of diesel fuel in this state from a terminal",
-      doc "rules/12B-5.050.txt" "The sale is not exempt, such as at least 500 gallons to the federal government or fuel for farm equipment" "Rule 12B-5.050(3), F.A.C." "500 gallons or more per delivery",
-      fla "206" "The diesel is not dyed for untaxed use" "s. 206.874(1)(a)" "satisfies the dyeing and marking requirements",
-      doc "pubs/fuel_2026_chart.txt" "The gasoline is sold or used in Miami-Dade County" "2026 Fuel Tax Rates, Exhibit B" "Miami-Dade   $0.220    $0.00125    $0.01     $0.06      $0.03     $0.099    $0.199    $0.159    $0.040       $0.42025"]),
+      doc "rules/12B-5.050.txt" "This is not a terminal supplier’s delivery of 500 gallons or more to the US government" "Rule 12B-5.050(3), F.A.C." "500 gallons or more per delivery",
+      whenInput "fuel" [1, 3] <| doc "rules/12B-5.050.txt" "This is not a terminal supplier’s sale for farm equipment on a farm" "Rule 12B-5.050" "sale of undyed diesel fuel by a terminal supplier to a farmer for use in farm equipment on a farm",
+      whenInput "fuel" [1, 3] <| fla "206" "The diesel is not dyed for untaxed use" "s. 206.874(1)(a)" "satisfies the dyeing and marking requirements",
+      whenInput "fuel" [0, 2] <| doc "pubs/fuel_2026_chart.txt" "The gasoline is sold or used in Miami-Dade County" "2026 Fuel Tax Rates, Exhibit B" "Miami-Dade   $0.220    $0.00125    $0.01     $0.06      $0.03     $0.099    $0.199    $0.159    $0.040       $0.42025"]),
    ("FloridaSurplusLinesTax",
      [fla "626" "The policy is placed by a licensed Florida surplus lines agent with an insurer that is not admitted in Florida" "s. 626.932(1)" "surplus lines agent shall collect from the insured",
       fla "626" "If the policy covers risks in several states, Florida is the home state of the insured" "s. 626.932(3)" "state is the home state",
-      fla "626" "The policy does not insure a state agency, county or city, nor certain ships, cargo or aircraft" "s. 626.932(4)" "risks of the state government or its agencies, or of any county or municipality"]),
+      ⟨"The insured is neither Florida, a county, a municipality nor one of their agencies.", "Fla. Stat. § 626.932(4)", "florida/statutes/txt/ch626.txt", "(4) This section does not apply as to insurance of, or with respect to, vessels, cargo, or aircraft written under s. 626.917, or as to insurance of risks of the state government or its agencies, or of any county or municipality or of any agency thereof."⟩,
+      ⟨"The agent’s binder does not place vessels, cargo or aircraft under section 626.917.", "Fla. Stat. § 626.932(4)", "florida/statutes/txt/ch626.txt", "(4) This section does not apply as to insurance of, or with respect to, vessels, cargo, or aircraft written under s. 626.917, or as to insurance of risks of the state government or its agencies, or of any county or municipality or of any agency thereof."⟩]),
    ("FloridaSurplusLinesServiceFee",
      [fla "626" "The policy is placed by a licensed surplus lines agent and reported to the Florida Surplus Lines Service Office" "s. 626.921(3)(f)" "each surplus lines policy or document reported"])]
 end TaxKernel.Scope

@@ -29,7 +29,7 @@ def Own.twentyPercent (amount : Int) : Int := wholeDollars (20 * amount) 100
 /-- IRC 199A(i): business income of "at least $1,000": not less than $400. -/
 def Own.leastDeduction (businessIncome : Int) : Int := if businessIncome < 100000 then 0 else 40000
 /-- IRC 199A(b)(3)(A): the limits by wages and property and the rule for listed services do not apply to a taxpayer "whose taxable income ... does not exceed the threshold amount". -/
-def Own.shortForm (taxableIncome status : Int) : Int := if taxableIncome > FederalIncome.Own.qbiThreshold status then 0 else 1
+def Own.shortForm (taxableIncome status : Int) : Int := if taxableIncome > FederalIncome.Own.qbiThreshold status 0 then 0 else 1
 /-- IRC 32(a)(2)(B): the credit falls with "the adjusted gross income (or, if greater, the earned income)". Rev. Proc. 2025-32 sec. 4.06: without children and not on a joint return it is phased out
 completely at $19,540. -/
 def Own.creditPossible (adjustedIncome earnedIncome : Int) : Int := if (if earnedIncome > adjustedIncome then earnedIncome else adjustedIncome) < 1954000 then 1 else 0

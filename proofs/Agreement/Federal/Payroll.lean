@@ -20,9 +20,12 @@ credit reduction state (3302(c)(2)). -/
 def Own.futa (wages ytdWages creditReduction : Int) : Int :=
   let credit := 5400 - creditReduction
   percentOf (Own.under 700000 wages ytdWages) (6000 - credit)
-/-- 26 CFR 31.3402(g)-1(a)(2), (7): "a flat 22%" on supplemental wages; when they exceed $1 million in the year, "the excess is subject to withholding at 37%". -/
-def Own.supplemental (payment ytdSupplemental : Int) : Int :=
-  roundHalfUp (22 * Own.under 100000000 payment ytdSupplemental + 37 * Own.over 100000000 payment ytdSupplemental) 100
+/-- 26 CFR 31.3402(g)-1(a)(2), (7): "a flat 22%" on supplemental wages; when they exceed $1 million in the year, "the excess is subject to withholding at 37%", also for an employee who claims
+to be exempt. An employer may treat the whole payment that passes $1 million as excess. The flat 22% is for employees from whose regular wages income tax is withheld, so not for an exempt one. -/
+def Own.supplemental (payment ytdSupplemental exempt highRateOnAll : Int) : Int :=
+  let excessPart := Own.over 100000000 payment ytdSupplemental
+  let lowPercent := if Yes highRateOnAll ∧ excessPart > 0 then 37 else if Yes exempt then 0 else 22
+  roundHalfUp (lowPercent * Own.under 100000000 payment ytdSupplemental + 37 * excessPart) 100
 /-- IRC 3406(a)(1): "The backup withholding rate remains 24%". -/
 def Own.backup (payment : Int) : Int := roundHalfUp (24 * payment) 100
 
@@ -31,10 +34,10 @@ def Own.backup (payment : Int) : Int := roundHalfUp (24 * payment) 100
 def Own.netEarnings (profit : Int) : Int :=
   let exact := 9235 * profit
   if exact < 40000 * 10000 then 0 else roundHalfUp exact 10000
-/-- IRC 1401(a): "12.4 percent"; 1402(b)(1): net earnings count only up to the base "minus the amount of the wages paid". -/
-def Own.seSocialSecurity (netEarnings ssWages : Int) : Int := percentOf (Own.under 18450000 netEarnings ssWages) 12400
-/-- IRC 1401(b)(1): "2.9 percent". -/
-def Own.seMedicare (netEarnings : Int) : Int := percentOf netEarnings 2900
+/-- IRC 1401(a): "12.4 percent"; 1402(b)(1): net earnings count only up to the base "minus the amount of the wages paid"; (b)(2): not at all if they "are less than $400". -/
+def Own.seSocialSecurity (netEarnings ssWages : Int) : Int := if netEarnings < 400 * 100 then 0 else percentOf (Own.under 18450000 netEarnings ssWages) 12400
+/-- IRC 1401(b)(1): "2.9 percent", with the same limit of $400. -/
+def Own.seMedicare (netEarnings : Int) : Int := if netEarnings < 400 * 100 then 0 else percentOf netEarnings 2900
 
 theorem ssEmployee_fixed : Fixes ssEmployee Own.socialSecurity := by inputs w y; law [Own.socialSecurity, Own.under]
 theorem ssEmployer_fixed : Fixes ssEmployer Own.socialSecurity := by inputs w y; law [Own.socialSecurity, Own.under]
@@ -44,7 +47,8 @@ theorem additionalMedicare_fixed : Fixes additionalMedicare Own.additionalMedica
 theorem futa_fixed : Fixes futa Own.futa := fixes fun w hw _ y _ _ r _ _ => by
   rw [Own.futa, show Own.under 700000 w y = below 700000 (y + w) - below 700000 y by unfold Own.under upTo below; omega]
   exact near (futa_correct w y r hw)
-theorem supplemental_fixed : Fixes supplemental Own.supplemental := by inputs p y; law [Own.supplemental, Own.under, Own.over]
+theorem supplemental_fixed : Fixes supplemental Own.supplemental := by
+  inputs p y e h; each_choice e <;> each_choice h <;> law [Own.supplemental, Own.under, Own.over]
 theorem backup_fixed : Fixes backup Own.backup := by inputs p; law [Own.backup]
 theorem seNet_fixed : Fixes seNet Own.netEarnings := by inputs p; law [Own.netEarnings]
 theorem seSs_fixed : Fixes seSs Own.seSocialSecurity := by inputs n w; law [Own.seSocialSecurity, Own.under]

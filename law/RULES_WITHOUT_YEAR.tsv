@@ -1,0 +1,18 @@
+rule	what changes in 2027
+SupplementalWageWithheld	Nothing: Pub. 15 (2027) (p15.txt) says that the rate "remains 22%" and names 37% above $1 million.
+BackupWithholding	Nothing: Pub. 15 (2027) (p15.txt) says that the rate "remains 24%".
+IsNextDayDepositDue	Nothing: Pub. 15 (2027) (p15.txt) has the same $100,000.
+MayPayWithForm941	Nothing: Pub. 15 (2027) (p15.txt) has the same $2,500.
+LatePaymentPenalty	Nothing: Pub. 15 (2027) (p15.txt) has the same 0.25% for an installment plan, which is also IRC 6651(h).
+GamblingWinningsWithheld	None known: 24% is the fourth lowest rate of IRC 1(j), which has no end date. Pub. 505 for 2027 is not archived.
+ForeignPartnerWithholding	None known: 37% is the highest rate of IRC 1(j), which has no end date. Pub. 515 for 2027 is not archived.
+HeavyVehicleUseTax	Nothing: IRC 4483(d) sets 5,000 and 7,500 miles without a date.
+OzoneImportedProductTax	Not known: the 1% stands in the instructions for 2026; those for 2027 are not archived.
+FloridaInlandProtectionTax	None known: the rate follows the balance of the fund that the user gives; the two amounts are quoted from the 2026 handbook.
+FloridaFirePremiumPart	Not known: the shares are those of the return for 2025. The return for 2026 is not archived.
+MiamiDadeSalesTax	Nothing: the table for 2027 (dr15dss_27.txt) has the same 1%.
+MiamiDadeSalesTaxCountyPart	Nothing: the table for 2027 (dr15dss_27.txt) has the same 1%.
+MiamiDadeBoatTax	Nothing: the table for 2027 (dr15dss_27.txt) has the same 1%.
+BalHarbourResortTaxLatePenalty	Nothing until September 30, 2027, when the village's fee schedule ends.
+LocalRoomTaxes	Nothing until September 30, 2027, when the village's fee schedule ends.
+AllRoomTaxes	Nothing until September 30, 2027, when the village's fee schedule ends. The state's table for 2027 has the same 1% surtax.

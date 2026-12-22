@@ -76,11 +76,11 @@ All 15 findings accepted, none rejected. "Handed over" means that the agent who 
 |---|---|---|---|
 | `bill_is_for_one_place` | scope | accepted, and first in line: this is a wrong bill in the portal, not only a loose sentence. The plan gets one value for schools and one for the other levies | business layer |
 | `employer_year` | scope | accepted: Form 944 becomes a condition; the promise of two cents is limited to Social Security | business layer |
-| `ss_shares_equal` | text | accepted: the title says "on one paycheck" and the text names the line of Form 941 for the difference | repair C |
-| `healthFailure_correct` | false | accepted: church plans and small employers become inputs | repair C |
-| `gifts_correct` | false | accepted: conservation gifts become a condition, and the bounds are replaced by an equation | repair C |
-| `seSs_correct` | false | accepted: the $400 floor and the year | repair C |
-| `ownerInstallment_correct` | scope | accepted: condition (not a farmer or fisherman, no annualized income) | repair C |
+| `ss_shares_equal` | text | accepted: the title says "on one paycheck" and the text names the line of Form 941 for the difference | repair C, **merged** |
+| `healthFailure_correct` | false | accepted: church plans and small employers become inputs | repair C, **merged** |
+| `gifts_correct` | false | accepted: conservation gifts become a condition, and the bounds are replaced by an equation | repair C, **merged** |
+| `seSs_correct` | false | accepted: the $400 floor and the year | repair C, **merged** |
+| `ownerInstallment_correct` | scope | accepted: condition (not a farmer or fisherman, no annualized income) | repair C, **merged** |
 | `beer_edges` | false | accepted: the brewer's share of the quantity becomes an input | repair D |
 | `coal_correct` | scope | accepted: conditions for lignite and exports | repair D |
 | `annualReport_printed` | false | accepted: the question names the postmark | repair A |

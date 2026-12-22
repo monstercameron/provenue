@@ -65,14 +65,17 @@ def energyShare := pct "understatementEnergyShare" 1000 "1 percent" "6662" "6662
 def substantial : Rule :=
   { fn := "IsSubstantialUnderstatement", title := "Is an income tax understatement substantial?", jur := "federal", cat := "penalty", unit := "flag", records := ["fed-accuracy-fraud-penalties"], cite := "IRC 6662(d)(1)"
     doc := "1 when the adjusted understatement strictly exceeds the applicable income tax threshold."
-    inputs := [amt "understatement" "Correct tax less tax shown net of rebates, excluding section 6662A items and permitted reductions", amt "correctTax" "Tax required to be shown on the return",
-      choice "taxpayer" "Who filed the return" ["Individual or other", "Claims the QBI deduction", "C corporation other than a personal holding company", "Personal holding company"], bizYesNo "energyDisallowed" "Was a 45X, 45Y or 48E credit disallowed for overstating the material assistance cost ratio?"]
+    inputs := [amt "understatement" "Correct tax less tax shown net of rebates before reductions, without section 6662A items", amt "correctTax" "Tax required to be shown on the return",
+      choice "taxpayer" "Who filed the return" ["Individual or other", "Claims the QBI deduction", "C corporation other than a personal holding company", "Personal holding company"], bizYesNo "energyDisallowed" "Was a 45X, 45Y or 48E credit disallowed for overstating the material assistance cost ratio?",
+      amt "reduction" "Portion supported by the penalty worksheet, counted once",
+      choice "basis" "Ground for the reduction on the penalty worksheet" ["No reduction", "Substantial authority", "Disclosure with reasonable basis", "Both on separate items"]]
     body :=
       .letE "share" (.ifEq (v 3) 1 energyShare (.ifEq (v 2) 1 subShareQbi subShare)) <|
       .letE "least" (.ifEq (v 2) 2 subLeastCorp subLeast) <|
-      .letE "general" (.max (v 1 * v 4) (v 5 * rateScale)) <|
-      .letE "limit" (.ifEq (v 2) 2 (.min (v 6) (subMostCorp * rateScale)) (v 6)) <|
-      .ifLe (v 0 * rateScale) (v 7) 0 1 }
+      .letE "general" (.max (v 1 * v 6) (v 7 * rateScale)) <|
+      .letE "limit" (.ifEq (v 2) 2 (.min (v 8) (subMostCorp * rateScale)) (v 8)) <|
+      .letE "adjusted" (.ifEq (v 5) 0 (v 0) (v 0 - v 4)) <|
+      .ifLe (v 10 * rateScale) (v 9) 0 1 }
 
 def checkRate := pct "badCheckRate" 2000 "2 percent" "6657" "6657" "an amount equal to 2 percent of the amount of such instrument, except that"
 def checkFrom := usd "badCheckRateFrom" 125000 "$1,250" "6657" "6657" "if the amount of such instrument is less than $1,250, the penalty under this section shall be $25 or the amount of such instrument, whichever is the lesser."
@@ -99,8 +102,11 @@ def prohibited : Rule :=
   { fn := "ProhibitedTransactionTax", title := "Tax on dealings between a retirement plan and its insiders", jur := "federal", cat := "excise", records := ["fed-retirement-plan-excises"], cite := "IRC 4975(a), (b), (f)(4)"
     doc := "the tax when a retirement plan lends to, buys from or otherwise deals with its sponsor or another insider, or when employee deferrals are deposited late: 15% of the amount involved, valued on the day of the transaction, for each year or part of a year; plus 100% of its highest value in the period if it is not corrected in time."
     conditions :=
-      [ircIf "The person took part as a disqualified person, and not only as a fiduciary of the plan" "4975" "4975(a)" "shall be paid by any disqualified person who participates in the prohibited transaction (other than a fiduciary acting only as such).",
-       ircIf "No exemption covers the transaction" "4975" "4975(d)" "Except as provided in subsection (f)(6), the prohibitions provided in subsection (c) shall not apply to—"]
+      [⟨"The plan’s Form 5330 worksheet names this participant in the transaction beyond acting solely as a fiduciary.", "IRC 4975", "federal/usc/sections/s4975.txt", "There is hereby imposed a tax on each prohibited transaction. The rate of tax shall be equal to 15 percent of the amount involved with respect to the prohibited transaction for each year (or part thereof) in the taxable period. The tax imposed by this subsection shall be paid by any disqualified person who participates in the prohibited transaction (other than a fiduciary acting only as such)."⟩,
+       ⟨"The transaction schedule lists a sale, lease, loan, goods, services, personal benefit from plan assets or fiduciary payment.", "IRC 4975", "federal/usc/sections/s4975.txt", "(A) sale or exchange, or leasing, of any property between a plan and a disqualified person; (B) lending of money or other extension of credit between a plan and a disqualified person; (C) furnishing of goods, services, or facilities between a plan and a disqualified person; (D) transfer to, or use by or for the benefit of, a disqualified person of the income or assets of a plan; (E) act by a disqualified person who is a fiduciary whereby he deals with the income or assets of a plan in his own interest or for his own account; or (F) receipt of any consideration for his own personal account by any disqualified person who is a fiduciary from any party dealing with the plan in connection with a transaction involving the income or assets of the plan."⟩,
+       ⟨"The plan file contains no individual or class exemption covering this transaction.", "IRC 4975", "federal/usc/sections/s4975.txt", "(2) Special exemption The Secretary shall establish an exemption procedure for purposes of this subsection. Pursuant to such procedure, he may grant a conditional or unconditional exemption of any disqualified person or transaction, orders of disqualified persons or transactions, from all or part of the restrictions imposed by paragraph (1) of this subsection. Action under this subparagraph may be taken only after consultation and coordination with the Secretary of Labor. The Secretary may not grant an exemption under this paragraph unless he finds that such exemption is—"⟩,
+       ⟨"This is not an ordinary secured participant loan made under plan terms on equal terms at reasonable interest.", "IRC 4975", "federal/usc/sections/s4975.txt", "Except as provided in subsection (f)(6), the prohibitions provided in subsection (c) shall not apply to— (1) any loan made by the plan to a disqualified person who is a participant or beneficiary of the plan if such loan— (A) is available to all such participants or beneficiaries on a reasonably equivalent basis, (B) is not made available to highly compensated employees (within the meaning of section 414(q)) in an amount greater than the amount made available to other employees, (C) is made in accordance with specific provisions regarding such loans set forth in the plan, (D) bears a reasonable rate of interest, and (E) is adequately secured;"⟩,
+       ⟨"The charge is not reasonable pay for necessary office space or plan services.", "IRC 4975", "federal/usc/sections/s4975.txt", "(2) any contract, or reasonable arrangement, made with a disqualified person for office space, or legal, accounting, or other services necessary for the establishment or operation of the plan, if no more than reasonable compensation is paid therefor;"⟩]
     inputs := [amt "amountInvolved" "Amount involved on the day of the transaction (for a loan, the interest)", startedYears, bizYesNo "notCorrected" "Was it left uncorrected at the end of the taxable period?", highestValue]
     body := .letE "second" (.ifEq (v 2) 1 (.max (v 0) (v 3) * ptSecond) 0) <| halfUp.app [v 0 * (v 1 * ptFirst) + v 4, rateScale] }
 
@@ -160,18 +166,22 @@ def dealSecond := pct "selfDealingRateUncorrected" 200000 "200 percent" "4941" "
 def dealManager := pct "selfDealingManagerRate" 5000 "5 percent" "4941" "4941(a)(2)" "a tax equal to 5 percent of the amount involved with respect to the act of self-dealing for each year (or part thereof) in the taxable period"
 def dealRefuse := pct "selfDealingManagerRateRefusal" 50000 "50 percent" "4941" "4941(b)(2)" "a tax equal to 50 percent of the amount involved."
 def dealCap := usd "selfDealingManagerMost" 2000000 "$20,000" "4941" "4941(c)(2)" "the maximum amount of the tax imposed by subsection (a)(2) shall not exceed $20,000, and the maximum amount of the tax imposed by subsection (b)(2) shall not exceed $20,000."
-def dealIf : Condition :=
-  ircIf "The act is self-dealing as the law defines it, and none of its exceptions applies" "4941" "4941(d)(1), (2)" "For purposes of this section, the term “self-dealing” means any direct or indirect—"
+def dealConditions : List Condition :=
+  [⟨"The foundation’s Form 4720 transaction schedule identifies a property deal, credit, goods, services, compensation, use of assets or payment agreement with a government official.", "IRC 4941", "federal/usc/sections/s4941.txt", "For purposes of this section, the term “self-dealing” means any direct or indirect— (A) sale or exchange, or leasing, of property between a private foundation and a disqualified person; (B) lending of money or other extension of credit between a private foundation and a disqualified person; (C) furnishing of goods, services, or facilities between a private foundation and a disqualified person; (D) payment of compensation (or payment or reimbursement of expenses) by a private foundation to a disqualified person; (E) transfer to, or use by or for the benefit of, a disqualified person of the income or assets of a private foundation; and (F) agreement by a private foundation to make any payment of money or other property to a government official (as defined in section 4946(c)), other than an agreement to employ such individual for any period after the termination of his government service if such individual is terminating his government service within a 90-day period."⟩,
+   ⟨"This was not free credit, goods, services or space provided to the foundation solely for its charitable work.", "IRC 4941", "federal/usc/sections/s4941.txt", "(B) the lending of money by a disqualified person to a private foundation shall not be an act of self-dealing if the loan is without interest or other charge (determined without regard to section 7872) and if the proceeds of the loan are used exclusively for purposes specified in section 501(c)(3); (C) the furnishing of goods, services, or facilities by a disqualified person to a private foundation shall not be an act of self-dealing if the furnishing is without charge and if the goods, services, or facilities so furnished are used exclusively for purposes specified in section 501(c)(3);"⟩,
+   ⟨"The foundation did not offer the same goods, services or facilities to the public on equal terms.", "IRC 4941", "federal/usc/sections/s4941.txt", "(D) the furnishing of goods, services, or facilities by a private foundation to a disqualified person shall not be an act of self-dealing if such furnishing is made on a basis no more favorable than that on which such goods, services, or facilities are made available to the general public;"⟩,
+   ⟨"The payment is not ordinary compensation or reimbursement to a nonofficial for necessary personal services at reasonable rates.", "IRC 4941", "federal/usc/sections/s4941.txt", "(E) except in the case of a government official (as defined in section 4946(c)), the payment of compensation (and the payment or reimbursement of expenses) by a private foundation to a disqualified person for personal services which are reasonable and necessary to carrying out the exempt purpose of the private foundation shall not be an act of self-dealing if the compensation (or payment or reimbursement) is not excessive;"⟩,
+   ⟨"This was not an equal-terms corporate reorganization or redemption at fair market value.", "IRC 4941", "federal/usc/sections/s4941.txt", "(F) any transaction between a private foundation and a corporation which is a disqualified person (as defined in section 4946(a)), pursuant to any liquidation, merger, redemption, recapitalization, or other corporate adjustment, organization, or reorganization, shall not be an act of self-dealing if all of the securities of the same class as that held by the foundation are subject to the same terms and such terms provide for receipt by the foundation of no less than fair market value;"⟩]
 def selfDeal : Rule :=
   { fn := "SelfDealingTax", title := "Tax on dealing with one's own private foundation", jur := "federal", cat := "excise", records := ["fed-exempt-organization-excises"], cite := "IRC 4941(a)(1), (b)(1), (e)(2)"
     doc := "the tax on a founder, relative or business that deals with a private foundation it is connected to: 10% of the amount involved, valued on the day of the act, for each year or part of a year; plus 200% of its highest value in the period if the act is not undone in time."
-    conditions := [dealIf, ircIf "The person took part as a disqualified person, and not only as a manager of the foundation" "4941" "4941(a)(1)" "shall be paid by any disqualified person (other than a foundation manager acting only as such) who participates in the act of self-dealing."]
+    conditions := dealConditions ++ [ircIf "The Form 4720 schedule names this person as participating beyond managing the foundation" "4941" "4941(a)(1)" "shall be paid by any disqualified person (other than a foundation manager acting only as such) who participates in the act of self-dealing."]
     inputs := [amt "amountInvolved" "Amount involved on the day of the act", startedYears, bizYesNo "notCorrected" "Was it left uncorrected at the end of the taxable period?", highestValue]
     body := .letE "second" (.ifEq (v 2) 1 (.max (v 0) (v 3) * dealSecond) 0) <| halfUp.app [v 0 * (v 1 * dealFirst) + v 4, rateScale] }
 def selfDealManager : Rule :=
   { fn := "SelfDealingManagerTax", title := "Tax on a foundation manager who approved self-dealing", jur := "federal", cat := "excise", records := ["fed-exempt-organization-excises"], cite := "IRC 4941(a)(2), (b)(2), (c), (e)(2)"
     doc := "the tax on the managers who took part, for one act: 5% of the amount involved for each year or part of a year, at most $20,000, unless the participation was not willful and had reasonable cause; plus 50% of its highest value in the period, again at most $20,000, for refusing to undo the act. Managers who are liable for the same act owe this amount together, not each."
-    conditions := [dealIf, ircIf "The manager took part knowing that it was self-dealing" "4941" "4941(a)(2)" "there is hereby imposed on the participation of any foundation manager in an act of self-dealing between a disqualified person and a private foundation, knowing that it is such an act, a tax equal to 5 percent"]
+    conditions := dealConditions ++ [ircIf "The manager knew about and participated in the transaction identified as self-dealing on Form 4720" "4941" "4941(a)(2)" "there is hereby imposed on the participation of any foundation manager in an act of self-dealing between a disqualified person and a private foundation, knowing that it is such an act, a tax equal to 5 percent"]
     inputs := [amt "amountInvolved" "Amount involved on the day of the act", startedYears, bizYesNo "excused" "Was the participation not willful and due to reasonable cause?",
       bizYesNo "refused" "Was the act left uncorrected and did the manager refuse to agree to all or part of the correction?", highestValue]
     body :=
@@ -285,15 +295,20 @@ def cobra : Rule :=
       .max (v 8) (.min (v 0 * v 9) (v 7)) }
 def planFailure : Rule :=
   { fn := "HealthPlanFailureTax", title := "Tax for a group health plan that breaks federal rules", jur := "federal", cat := "excise", records := ["fed-health-plan-penalties"], cite := "IRC 4980D(b), (c)(1), (c)(2)"
-    doc := "the daily group health plan tax after excused days, any applicable examination minimum and IRS waiver."
-    inputs := [headcount "individuals" "People affected", failureDays, excusedDays, noticeInput, bizYesNo "churchPlan" "Is this a church plan under section 414(e)?", amt "waiver" "Amount the IRS waived for this failure for reasonable cause without willful neglect"]
+    doc := "the daily plan tax after excused days, examination minimum, waiver and the insured small employer exception under IRC 4980D(d)."
+    inputs := [headcount "individuals" "People affected", failureDays, excusedDays, noticeInput, bizYesNo "churchPlan" "Is this a church plan under section 414(e)?", amt "waiver" "Amount the IRS waived for this failure for reasonable cause without willful neglect",
+      bizYesNo "insured" "Does one insurer contract provide all plan coverage?",
+      bizYesNo "issuer" "Did only the insurer’s coverage cause the failure?",
+      bizYesNo "staff" "Counting related employers together, was the prior business-day average 2 to 50 employees with at least two on plan day one? New employers use this year’s expected average.",
+      bizYesNo "newborn" "Does the failure concern childbirth hospital stays under section 9811?"]
     body :=
       .letE "perDay" (v 0 * planDay) <|
-      .letE "full" (v 1 * v 6) <|
-      .letE "counted" (.max 0 (v 1 - v 2) * v 6) <|
+      .letE "full" (v 1 * v 10) <|
+      .letE "counted" (.max 0 (v 1 - v 2) * v 10) <|
       .letE "least" (.ifEq (v 4) 1 0 (.ifEq (v 3) 0 0 (.ifEq (v 3) 1 planLeast planLeastMore))) <|
-      .letE "charge" (.max (v 8) (.min (v 0 * v 9) (v 7))) <|
-      .ifEq (v 5) 0 (v 10) (.max 0 (v 10 - v 5)) }
+      .letE "charge" (.max (v 12) (.min (v 0 * v 13) (v 11))) <|
+      .letE "net" (.ifEq (v 5) 0 (v 14) (.max 0 (v 14 - v 5))) <|
+      .ifEq (v 6) 1 (.ifEq (v 7) 1 (.ifEq (v 8) 1 (.ifEq (v 9) 1 (v 15) 0) (v 15)) (v 15)) (v 15) }
 def failureCap : Rule :=
   { fn := "HealthPlanFailureYearLimit", title := "Yearly limit on health plan taxes for honest mistakes", jur := "federal", cat := "excise", records := ["fed-health-plan-penalties"], cite := "IRC 4980B(c)(4)(A), 4980D(c)(3)(A)"
     doc := "the annual cap on a single employer’s eligible health plan taxes."
@@ -325,9 +340,9 @@ def pension : Rule :=
 /-! ## Railroads and household workers -/
 
 def railNotice : String := "federal/pubs/fr-2025-21000-tier2-2026.htm"
-def railEmployee : Param := ⟨"railroadTier2Employee", 4900, "rate", "4.9 percent", "IRC 3201(b), 3241; 90 FR 53444", railNotice, "The tier 2 tax rate for 2026 under section 3201(b) on employees is 4.9 percent of compensation."⟩
-def railEmployer : Param := ⟨"railroadTier2Employer", 13100, "rate", "13.1 percent", "IRC 3221(b), 3241; 90 FR 53444", railNotice, "The tier 2 tax rate for 2026 under section 3221(b) on employers is 13.1 percent of compensation."⟩
-def railRep : Param := ⟨"railroadTier2Representative", 13100, "rate", "13.1 percent", "IRC 3211(b), 3241; 90 FR 53444", railNotice, "The tier 2 tax rate for 2026 under section 3211(b) on employee representatives is 13.1 percent of compensation."⟩
+def railEmployee : Param := ⟨"railroadTier2Employee", 4900, "rate", "4.9 percent", "IRC 3201(b), 3241; 90 FR 53444 (2026), 91 FR 73872 (2027)", railNotice, "The tier 2 tax rate for 2026 under section 3201(b) on employees is 4.9 percent of compensation."⟩
+def railEmployer : Param := ⟨"railroadTier2Employer", 13100, "rate", "13.1 percent", "IRC 3221(b), 3241; 90 FR 53444 (2026), 91 FR 73872 (2027)", railNotice, "The tier 2 tax rate for 2026 under section 3221(b) on employers is 13.1 percent of compensation."⟩
+def railRep : Param := ⟨"railroadTier2Representative", 13100, "rate", "13.1 percent", "IRC 3211(b), 3241; 90 FR 53444 (2026), 91 FR 73872 (2027)", railNotice, "The tier 2 tax rate for 2026 under section 3211(b) on employee representatives is 13.1 percent of compensation."⟩
 def railBase : Param := ⟨"railroadTier2Base", 13710000, "cents", "$137,100", "IRC 3231(e)(2)(B)(ii); SSA notice for 2026", "federal/pubs/fr-2025-19763-ssa-2026.raw.txt", "The old-law contribution and benefit base for 2026 is $137,100."⟩
 def specialYear : Input := choice "year" "Year of payment or start of tax year" ["2026", "2027"]
 def railTier1Base27 : Param := ⟨"railroadTier1Base2027", 19230000, "cents", "$192,300", "IRC 3231(e)(2)(B)(i), Social Security notice for 2027", "federal/pubs/fr-2026-21796-ssa-2027.raw.txt", "The OASDI contribution and benefit base is $192,300 for remuneration paid in 2027"⟩
@@ -354,7 +369,7 @@ def careMost27 := special27 "childCareLimit2027" 51594367 "$515,943.67" "45F" "m
 def careSmall27 := special27 "childCareSmallLimit2027" 61913240 "$619,132.40" "45F" "$619,132.40 in the case of an eligible small business"
 def contribWageLimit : Param := ⟨"planContributionWageLimit", 11000000, "cents", "$110,000", "IRC 45E(f)(2)(C), Notice 2025-67", "federal/pubs/n-25-67.txt", "credit for certain employer contributions is increased from $105,000 to $110,000."⟩
 def rail2 : Rule :=
-  { fn := "RailroadTier2", title := "Railroad retirement tax, tier 2", jur := "federal", cat := "payroll", records := ["fed-railroad-retirement"], cite := "IRC 3201(b), 3211(b), 3221(b), 3241; 90 FR 53444"
+  { fn := "RailroadTier2", title := "Railroad retirement tax, tier 2", jur := "federal", cat := "payroll", records := ["fed-railroad-retirement"], cite := "IRC 3201(b), 3211(b), 3221(b), 3241; 90 FR 53444 (2026), 91 FR 73872 (2027)"
     doc := "tier 2 tax on railroad compensation up to the annual old-law base."
     inputs := railroadPay ++ [choice "payer" "Who pays" ["Employee", "Railroad", "Employee representative"], specialYear]
     body :=
@@ -462,8 +477,8 @@ def importedSubstance : Flat :=
 def procureRate := pct "foreignProcurementRate" 2000 "2 percent" "5000C" "5000C(a)" "a tax equal to 2 percent of the amount of such specified Federal procurement payment."
 def procurement : Flat :=
   { fn := "ForeignProcurementTax", title := "Tax on federal contract payments to foreign suppliers", jur := "federal", cat := "excise", records := ["fed-foreign-procurement"], cite := "IRC 5000C(a)"
-    doc := "the 2% withholding on a covered procurement payment."
-    input := amt "payment" "Nonexempt portion after origin allocation and contractor certification", rate := procureRate }
+    doc := "2% withholding on the prepared share of a federal procurement payment."
+    input := amt "payment" "Payment share from the agency worksheet after applying the Section 5000C Certificate ratio or identified contract lines", rate := procureRate }
 
 /-! ## Customs processing fees -/
 
@@ -537,11 +552,14 @@ def startLeast := usd "planStartupCreditFloor" 50000 "$500" "45E" "45E(b)(1)(A)"
 def startEach := usd "planStartupCreditPerEmployee" 25000 "$250" "45E" "45E(b)(1)(B)(i)" "(i) $250 for each employee of the eligible employer who is not a highly compensated employee"
 def startCap := usd "planStartupCreditMost" 500000 "$5,000" "45E" "45E(b)(1)(B)(ii)" "to participate in the eligible employer plan maintained by the eligible employer, or (ii) $5,000, and"
 def startupCredit : Rule :=
-  { fn := "PensionStartupCredit", title := "Credit for starting a retirement plan", jur := "federal", cat := "income", records := ["fed-employer-credits"], cite := "IRC 45E(a), (b), (c), (e)(4)"
-    doc := "the annual credit for qualified plan startup costs, with a cap based on eligible lower-paid employees."
-    inputs := [amt "startupCosts" "Ordinary costs to set up and run the plan this year", headcount "employees" "Employees paid at least $5,000 last year", headcount "eligibleLowerPaid" "Employees who may join the plan and are not highly compensated"]
-    body := .ifEq (v 2) 0 0 (.letE "rate" (.ifLe (v 1) startSmall startRateSmall (.ifLe (v 1) startMost startRate 0)) <|
-      .min (atRate (v 0) (v 3)) (.max startLeast (.min (v 2 * startEach) startCap))) }
+  { fn := "PensionStartupCredit", title := "Credit for starting a retirement plan", jur := "federal", cat := "income", records := ["fed-employer-credits"], cite := "IRC 45E(a), (b), (c), (e)(4), Notice 2024-2 B-4 and footnote 1"
+    doc := "the annual plan startup credit in the first three credit years. The first-year headcount sets the rate during the two-year growth period unless a business transaction caused the increase."
+    inputs := [amt "startupCosts" "Ordinary costs to set up and run the plan this year", headcount "employees" "Employees paid at least $5,000 last year", headcount "eligibleLowerPaid" "Employees who may join the plan and are not highly compensated",
+      headcount "initial" "Employees paid at least $5,000 in the year before the first startup credit year",
+      bizYesNo "transaction" "Did an acquisition, disposition or similar transaction cause the increase in that count since the first credit year?"]
+    body := .letE "size" (.ifEq (v 4) 1 (.max (v 1) (v 3)) (v 3)) <|
+      .ifEq (v 2) 0 0 (.letE "rate" (.ifLe (v 5) startSmall startRateSmall (.ifLe (v 5) startMost startRate 0)) <|
+      .min (atRate (v 0) (v 6)) (.max startLeast (.min (v 2 * startEach) startCap))) }
 
 def contribQuote : String := "1st | 100% | 2nd | 75% | 3rd | 50% | 4th | 25% |"
 def contribFull := pct "planContributionShareFirst" 100000 "100%" "45E" "45E(f)(3)" contribQuote
@@ -553,13 +571,15 @@ def contribCut := pct "planContributionCutPerEmployee" 2000 "2 percentage points
 def contribEach := usd "planContributionMostPerEmployee" 100000 "$1,000" "45E" "45E(f)(2)(A)" "with respect to any employee of the employer shall not exceed $1,000."
 def contribCredit : Rule :=
   { fn := "PensionContributionCredit", title := "Credit for employer contributions to a new retirement plan", jur := "federal", cat := "income", records := ["fed-employer-credits"], cite := "IRC 45E(f), Form 8881 lines 6a–6g, Notice 2024-2 B-2, B-3 and B-7"
-    doc := "the credit on one employee’s contributions for an employer eligible in both the first plan year and the current year. Apply the annual percentage, cap at $1,000, then reduce for headcount."
-    inputs := [amt "contribution" "Employer contributions deductible for this employee for this tax year under section 404(a), before the credit adjustment and excluding elective deferrals", ⟨"planYear", "count", 1, 100, "Tax year of the plan, counting from 1 in the year it became effective for this employer"⟩, headcount "employees" "All employees during the preceding tax year (Form 8881 line 6a). The $5,000 test concerns employer eligibility", amt "wages" "Employee’s section 3121(a) wages for the tax year"]
-    body := .ifLe (v 3) contribWageLimit (.letE "share" (.ifLe (v 1) 2 contribFull (.ifEq (v 1) 3 contrib2 (.ifEq (v 1) 4 contrib3 (.ifEq (v 1) 5 contrib4 0)))) <|
+    doc := "the credit on one employee’s contributions. More than 100 employees paid at least $5,000 before the first plan year rule out the credit. Apply the annual percentage, cap at $1,000, then reduce for headcount."
+    inputs := [amt "contribution" "Employer contributions deductible for this employee for this tax year under section 404(a), before the credit adjustment and excluding elective deferrals", ⟨"planYear", "count", 1, 100, "Tax year of the plan, counting from 1 in the year it became effective for this employer"⟩, headcount "employees" "All employees during the preceding tax year (Form 8881 line 6a). The $5,000 test concerns employer eligibility", amt "wages" "Employee’s section 3121(a) wages for the tax year",
+      headcount "initial" "Employees paid at least $5,000 in the year before the first plan year"]
+    body := .ifLe (v 4) startMost (
+      .ifLe (v 3) contribWageLimit (.letE "share" (.ifLe (v 1) 2 contribFull (.ifEq (v 1) 3 contrib2 (.ifEq (v 1) 4 contrib3 (.ifEq (v 1) 5 contrib4 0)))) <|
       -- Both statutory rates are whole percentages. Keep the credit in hundredths of a cent through the cap.
-      .letE "capped" (.min (v 0 * (v 4 / 1000)) (contribEach.e * 100)) <|
+      .letE "capped" (.min (v 0 * (v 5 / 1000)) (contribEach.e * 100)) <|
       .letE "left" (.max 0 (100 - .max 0 (v 2 - contribStart) * (contribCut.e / 1000))) <|
-      halfUp.app [v 5 * v 6, 10000]) 0 }
+      halfUp.app [v 6 * v 7, 10000]) 0) 0 }
 
 def leaveRate := pct "paidLeaveCreditRate" 12500 "12.5 percent" "45S" "45S(a)(2)" "the term “applicable percentage” means 12.5 percent increased (but not above 25 percent) by 0.25 percentage points for each percentage point"
 def leaveMost := pct "paidLeaveCreditRateMost" 25000 "25 percent" "45S" "45S(a)(2)" "the term “applicable percentage” means 12.5 percent increased (but not above 25 percent) by 0.25 percentage points for each percentage point"
@@ -604,7 +624,7 @@ def resNew := pct "researchNewcomerRate" 6000 "6 percent" "41" "41(c)(4)(B)(ii)"
 def research : Rule :=
   { fn := "ResearchCredit", title := "Research credit, regular method", jur := "federal", cat := "income", records := ["fed-employer-credits"], cite := "IRC 41(a)(1), (c)(1), (c)(2)"
     doc := "20% of research expenses above a base amount: the company's fixed-base percentage (3% for the first five years of a newer company) times its average receipts of the last four years, but at least half of this year's research expenses. Before the reduction that some companies elect under section 280C(c)."
-    inputs := [amt "researchExpenses" "Qualified research expenses this year", ⟨"fixedBase", "rate", 0, 16000, "Fixed-base percentage, at most 16%"⟩, amt "averageReceipts" "Average gross receipts of the last four years"]
+    inputs := [amt "researchExpenses" "Qualified research expenses this year", ⟨"fixedBase", "rate", 0, 16000, "Prepared research credit worksheet fixed-base percentage under section 41(c)(3), at most 16%"⟩, amt "averageReceipts" "Average gross receipts of the last four years"]
     body := halfUp.app [.max 0 (v 0 * rateScale - .max (v 2 * v 1) (v 0 * resLeast)), rateScale.e * .max 1 (rateScale / resRate)] }
 /-- Half of the average of three years is a sixth of their sum. -/
 def sixYears : Expr := 3 * .max 1 (rateScale.e / resSimpleBase.e)
@@ -622,7 +642,7 @@ def researchSimple : Rule :=
 def ownerGiftFloor := pct "individualGiftFloor" 500 "0.5 percent" "170" "170(b)(1)(I)" "only to the extent that the aggregate of such contributions exceeds 0.5 percent of the taxpayer’s contribution base for the taxable year."
 def giftAfterFloor : Rule :=
   { fn := "CharitableDeductionAfterFloor", title := "Owner's charitable gifts after the 0.5% floor", jur := "federal", cat := "income", records := ["fed-individual-charitable-floor"], cite := "IRC 170(b)(1)(H), (I)"
-    doc := "the part of an individual's itemized charitable gifts that can be deducted from 2026: only what exceeds half a percent of adjusted gross income. Gifts made by a partnership or S corporation count at the owner's level."
+    doc := "the current-year itemized gift amount above the floor before other limits and carryovers from 2026: only what exceeds half a percent of adjusted gross income. Gifts made by a partnership or S corporation count at the owner's level."
     inputs := [amt "gifts" "Charitable gifts within the percentage limits", amt "contributionBase" "Adjusted gross income without any loss carryback"]
     body := halfUp.app [.max 0 (v 0 * rateScale - v 1 * ownerGiftFloor), rateScale] }
 
@@ -668,10 +688,10 @@ Law: IRC 6662(d)(1)(A), (B), (C): "exceeds the greater of ... 10 percent of the 
 Says: the flag is 1 exactly when the understatement is above the larger of 10% (5% with a QBI deduction) of the correct tax and $5,000. For a corporation it is 1 exactly when the understatement is above the smaller of $10,000,000 and the larger
 of 10% and $10,000. The comparison is exact, without rounding.
 Why: the QBI line matters most here: nearly every profitable small business owner claims that deduction and so has half the margin of an employee.
-Limits: amounts with substantial authority or disclosed on the return must be left out of the understatement first. -/
+Limits: these three comparisons use zero reductions. The general theorem handles supported reductions. -/
 theorem substantial_correct (u t : Int) :
-    (substantial.run [u, t, 0, 0] = 1 ↔ max (t * 10000) (500000 * 100000) < u * 100000) ∧ (substantial.run [u, t, 1, 0] = 1 ↔ max (t * 5000) (500000 * 100000) < u * 100000) ∧
-    (substantial.run [u, t, 2, 0] = 1 ↔ min (max (t * 10000) (1000000 * 100000)) (1000000000 * 100000) < u * 100000) := by
+    (substantial.run [u, t, 0, 0,0,0] = 1 ↔ max (t * 10000) (500000 * 100000) < u * 100000) ∧ (substantial.run [u, t, 1, 0,0,0] = 1 ↔ max (t * 5000) (500000 * 100000) < u * 100000) ∧
+    (substantial.run [u, t, 2, 0,0,0] = 1 ↔ min (max (t * 10000) (1000000 * 100000)) (1000000000 * 100000) < u * 100000) := by
   refine ⟨?_, ?_, ?_⟩
   · show (if u * 100000 ≤ max (t * 10000) (500000 * 100000) then (0:Int) else 1) = 1 ↔ _; split <;> omega
   · show (if u * 100000 ≤ max (t * 5000) (500000 * 100000) then (0:Int) else 1) = 1 ↔ _; split <;> omega
@@ -681,7 +701,7 @@ theorem substantial_correct (u t : Int) :
 Law: IRC 6662(d)(1)(A), (C).
 Says: on a correct tax of $100,000, an understatement of $6,000 is not substantial for most people, is substantial for someone who claims the QBI deduction, and is not for a corporation. Exactly $5,000 is not substantial for anybody.
 Why: a concrete case for the difference between the three tests. -/
-theorem substantial_examples : [0, 1, 2].map (fun k => substantial.run [600000, 10000000, k, 0]) = [0, 1, 0] ∧ [0, 1, 2].map (fun k => substantial.run [500000, 10000000, k, 0]) = [0, 0, 0] := by decide +kernel
+theorem substantial_examples : [0, 1, 2].map (fun k => substantial.run [600000, 10000000, k, 0,0,0]) = [0, 1, 0] ∧ [0, 1, 2].map (fun k => substantial.run [500000, 10000000, k, 0,0,0]) = [0, 0, 0] := by decide +kernel
 
 /-- **Bounced payment: never more than the payment, and no jump at $1,250.**
 Law: IRC 6657: 2 percent, "except that if the amount of such instrument is less than $1,250, the penalty under this section shall be $25 or the amount of such instrument, whichever is the lesser."
@@ -878,7 +898,7 @@ theorem factoring_correct (a p : Int) :
 /-- Minimum for each person when the IRS announced an examination first. -/
 def noticeLeast (k : Int) : Int := if k = 0 then 0 else if k = 1 then 250000 else 1500000
 theorem cobra_eval (n d x k : Int) : cobra.run [n, d, x, k, 0, 0] = max (max 0 (d - x) * min (n * 10000) 20000) (min (n * noticeLeast k) (d * min (n * 10000) 20000)) := rfl
-theorem planFailure_eval (n d x k : Int) : planFailure.run [n, d, x, k, 0, 0] = max (max 0 (d - x) * (n * 10000)) (min (n * noticeLeast k) (d * (n * 10000))) := rfl
+theorem planFailure_eval (n d x k : Int) : planFailure.run [n, d, x, k, 0, 0,0,0,0,0] = max (max 0 (d - x) * (n * 10000)) (min (n * noticeLeast k) (d * (n * 10000))) := rfl
 
 /-- **COBRA and group health plan failures: $100 a day, a family limit for COBRA only, and a minimum once the IRS has called.**
 Law: IRC 4980B(b)(1), (b)(3), (c)(1) to (c)(3); 4980D(b)(1), (b)(3), (c)(1), (c)(2).
@@ -887,10 +907,10 @@ the smaller of the full amount and $2,500 ($15,000) for each person. It is never
 Why: the per-person tax of 4980D has no family limit, so a plan defect that touches 50 people for 30 days costs $150,000, where one missed COBRA notice for a family costs $6,000.
 Limits: the yearly limits for honest mistakes are in `failureCap`. The statute states the minimum for each person; for a COBRA family the $200 a day is shared equally here to apply it. Church plans and insured small employers have exceptions. -/
 theorem healthFailure_correct (n d x k : Int) (hn : 0 ≤ n) (hd : 0 ≤ d) (hx : 0 ≤ x) :
-    planFailure.run [n, d, 0, k, 0, 0] = d * (n * 10000) ∧ cobra.run [1, d, 0, k, 0, 0] = d * 10000 ∧ (2 ≤ n → cobra.run [n, d, 0, k, 0, 0] = d * 20000) ∧
-    planFailure.run [n, d, x, 0, 0, 0] = max 0 (d - x) * (n * 10000) ∧ planFailure.run [n, d, x, k, 0, 0] ≤ d * (n * 10000) ∧ cobra.run [n, d, x, k, 0, 0] ≤ d * min (n * 10000) 20000 ∧
-    (d ≤ x → planFailure.run [n, d, x, 1, 0, 0] = min (n * 250000) (d * (n * 10000)) ∧ planFailure.run [n, d, x, 2, 0, 0] = min (n * 1500000) (d * (n * 10000))) ∧
-    planFailure.run [50, 30, 0, 0, 0, 0] = 15000000 ∧ cobra.run [4, 30, 0, 0, 0, 0] = 600000 := by
+    planFailure.run [n, d, 0, k, 0, 0,0,0,0,0] = d * (n * 10000) ∧ cobra.run [1, d, 0, k, 0, 0] = d * 10000 ∧ (2 ≤ n → cobra.run [n, d, 0, k, 0, 0] = d * 20000) ∧
+    planFailure.run [n, d, x, 0, 0, 0,0,0,0,0] = max 0 (d - x) * (n * 10000) ∧ planFailure.run [n, d, x, k, 0, 0,0,0,0,0] ≤ d * (n * 10000) ∧ cobra.run [n, d, x, k, 0, 0] ≤ d * min (n * 10000) 20000 ∧
+    (d ≤ x → planFailure.run [n, d, x, 1, 0, 0,0,0,0,0] = min (n * 250000) (d * (n * 10000)) ∧ planFailure.run [n, d, x, 2, 0, 0,0,0,0,0] = min (n * 1500000) (d * (n * 10000))) ∧
+    planFailure.run [50, 30, 0, 0, 0, 0,0,0,0,0] = 15000000 ∧ cobra.run [4, 30, 0, 0, 0, 0] = 600000 := by
   have p1 : 0 ≤ d * (n * 10000) := Int.mul_nonneg hd (by omega)
   have p2 : max 0 (d - x) * (n * 10000) ≤ d * (n * 10000) := Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
   have p3 : 0 ≤ max 0 (d - x) * (n * 10000) := Int.mul_nonneg (by omega) (by omega)
@@ -922,7 +942,7 @@ theorem failureCap_correct (t t' c c' : Int) (h : t ≤ t') (h' : c ≤ c') :
 Law: IRC 4980D(b)(3)(A) sets aside only paragraphs (1) and (2) of subsection (c); the yearly limit is in paragraph (3).
 Says: one person, 100 days, all excused, found by the IRS: the minimum is $2,500. An employer that spent $10,000 on health plans last year still pays only $1,000, because the yearly limit applies after the minimum.
 Why: reading "shall not be less than" as final would overcharge the smallest employers. -/
-theorem healthFailure_minimum_capped : planFailure.run [1, 100, 100, 1, 0, 0] = 250000 ∧ failureCap.run [250000, 1000000, 1] = 100000 := by decide +kernel
+theorem healthFailure_minimum_capped : planFailure.run [1, 100, 100, 1, 0, 0,0,0,0,0] = 250000 ∧ failureCap.run [250000, 1000000, 1] = 100000 := by decide +kernel
 
 /-- **Retirement plan payouts: 10% unless refused, 20% without a choice, nothing on a direct transfer.**
 Law: IRC 3405(b)(1), (b)(2), (c)(1)(B), (c)(2).
@@ -1002,7 +1022,7 @@ Law: IRC 3302(c)(2)(A): the credits are reduced "by 5 percent of the tax imposed
 Says: `FutaTax` with a reduction r differs from `FutaTax` without one by the nearest cent to r times the wages below $7,000, give or take one cent of rounding, and never falls as r grows. One yearly step is 5% of 6%, or 0.3 percentage points, and five steps are
 California's 1.5% for 2026.
 Why: this proves that the existing rule already charges the credit reduction as the form does, on the same wages and with no second limit, so no separate rule is needed.
-Limits: the further additions of 3302(c)(2)(B) and (C) are part of the rate the Labor Department publishes. -/
+Limits: the further additions of 3302(c)(2)(B) and (C) are part of the rate the Labor Department publishes. The reduction applies only to wages that were also subject to state unemployment tax; a condition of `FutaTax` says that these wages were. -/
 theorem futa_creditReduction (w y r s : Int) (hw : 0 ≤ w) (hrs : r ≤ s) :
     (∃ e, Nearest e ((below 700000 (y + w) - below 700000 y) * r) 100000 ∧ futa.run [w, y, 0] + e - 1 ≤ futa.run [w, y, r] ∧ futa.run [w, y, r] ≤ futa.run [w, y, 0] + e + 1) ∧
     futa.run [w, y, r] ≤ futa.run [w, y, s] ∧ futaStep.value * futaRate.value = 300 * 100000 ∧ futaCalifornia.value = 5 * 300 := by
@@ -1164,35 +1184,43 @@ def healthCreditScaled (base rate D fte wage : Int) : Int := base * rate * max 0
 Law: IRC 6662(d)(1), (m). Personal holding companies are excluded from the corporate test. The material assistance rule substitutes “1 percent” and disregards the QBI substitution.
 Says: compare without rounding, using the ordinary floor for personal holding companies and overriding either percentage for a qualifying energy disallowance.
 Why: the corporate floor alone would protect a personal holding company with a $7,500 understatement on $30,000 of tax.
-Limits: the caller supplies the adjusted understatement. -/
-theorem substantial_all (u t k energy : Int) :
-    substantial.run [u,t,k,energy] =
+Limits: a prepared penalty worksheet must support any reduction, including both disclosure and reasonable basis for the disclosure route. -/
+theorem substantial_all (u t k energy reduction basis : Int) :
+    substantial.run [u,t,k,energy,reduction,basis] =
       (let r := if energy = 1 then 1000 else if k = 1 then 5000 else 10000
        let floor := if k = 2 then 1000000 else 500000
        let bound := max (t * r) (floor * 100000)
-       if u * 100000 ≤ (if k = 2 then min bound (1000000000 * 100000) else bound) then 0 else 1) := rfl
+       let adjusted := if basis = 0 then u else u - reduction
+       if adjusted * 100000 ≤ (if k = 2 then min bound (1000000000 * 100000) else bound) then 0 else 1) := rfl
 
-theorem holdingCompany_example : substantial.run [750000,3000000,3,0] = 1 := by decide +kernel
+theorem substantial_reduction_example :
+    substantial.run [600000,3000000,0,0,100000,1] = 0 ∧ substantial.run [600000,3000000,0,0,100000,0] = 1 := by decide +kernel
+
+theorem holdingCompany_example : substantial.run [750000,3000000,3,0,0,0] = 1 := by decide +kernel
 
 /-- **Defenses and exceptions to manager and health plan taxes.**
-Law: IRC 4958(a)(2), 4980B(d), 4980D(b)(3)(C), (c)(4).
-Says: the manager defense and the COBRA exclusions cancel the tax. Church plans keep the daily charge but have no examination minimum. Deduct only the waiver granted.
+Law: IRC 4958(a)(2), 4980B(d), 4980D(b)(3)(C), (c)(4), (d).
+Says: the manager defense and the COBRA exclusions cancel the tax. Church plans keep the daily charge but have no examination minimum. A fully insured small employer owes nothing for insurer-only failures outside section 9811. Deduct only the waiver granted.
 Why: the minimum otherwise reinstates $2,500 even where every day was excused.
 Limits: the workforce test is for the event year, preserving earlier rights. A waiver here is the amount allocated to this failure. -/
-theorem special_defenses (a n d x k defense small exempt church waiver : Int) :
+theorem special_defenses (a n d x k defense small exempt church waiver insured issuer staff newborn : Int) :
     excessBenefitManager.run [a,defense] = (if defense = 1 then 0 else min ((a * 10000 + 50000) / 100000) 2000000) ∧
     cobra.run [n,d,x,k,small,exempt] =
       (if small = 1 then 0 else if exempt = 1 then 0 else
        max (max 0 (d - x) * min (n * 10000) 20000)
          (min (n * (if k = 0 then 0 else if k = 1 then 250000 else 1500000)) (d * min (n * 10000) 20000))) ∧
-    planFailure.run [n,d,x,k,church,waiver] =
+    planFailure.run [n,d,x,k,church,waiver,insured,issuer,staff,newborn] =
       (let floor := if church = 1 then 0 else if k = 0 then 0 else if k = 1 then 250000 else 1500000
        let charge := max (max 0 (d - x) * (n * 10000)) (min (n * floor) (d * (n * 10000)))
-       if waiver = 0 then charge else max 0 (charge - waiver)) := ⟨rfl,rfl,rfl⟩
+       let net := if waiver = 0 then charge else max 0 (charge - waiver)
+       if insured = 1 then (if issuer = 1 then (if staff = 1 then (if newborn = 1 then net else 0) else net) else net) else net) := ⟨rfl,rfl,rfl⟩
+
+theorem planFailure_insurer_example :
+    planFailure.run [1,1,0,0,0,0,1,1,1,0] = 0 ∧ planFailure.run [1,1,0,0,0,0,1,1,1,1] = 10000 := by decide +kernel
 
 theorem managerDefense_example : excessBenefitManager.run [100000,1] = 0 := by decide +kernel
 theorem smallEmployerCobra_example : cobra.run [1,30,0,0,1,0] = 0 := by decide +kernel
-theorem churchPlan_example : planFailure.run [1,30,30,1,1,0] = 0 := by decide +kernel
+theorem churchPlan_example : planFailure.run [1,30,30,1,1,0,0,0,0,0] = 0 := by decide +kernel
 
 /-- **Nonperiodic withholding elections and identification.**
 Law: IRC 3405(b), (c), (e)(12) and (13), IRS Publication 15-A on Form W-4R.
@@ -1224,8 +1252,8 @@ theorem special_years (x y k yr i j p e c r n : Int) :
       (let threshold := if yr = 0 then 3200000000 else 3300000000
        min ((c * (if k ≤ threshold then 50000 else 40000) + r * 10000 + 50000) / 100000)
          (if yr = 0 then (if k ≤ threshold then 60000000 else 50000000) else if k ≤ threshold then 61913240 else 51594367)) ∧
-    startupCredit.run [c,e,n] = (if n = 0 then 0 else min ((c * (if e ≤ 50 then 100000 else if e ≤ 100 then 50000 else 0) + 50000) / 100000) (max 50000 (min (n * 25000) 500000))) ∧
-    contribCredit.run [x,y,e,p] =
+    startupCredit.run [c,e,n,e,0] = (if n = 0 then 0 else min ((c * (if e ≤ 50 then 100000 else if e ≤ 100 then 50000 else 0) + 50000) / 100000) (max 50000 (min (n * 25000) 500000))) ∧
+    contribCredit.run [x,y,e,p,50] =
       (if p ≤ 11000000 then
          (let rate := if y ≤ 2 then 100000 else if y = 3 then 75000 else if y = 4 then 50000 else if y = 5 then 25000 else 0
           (min (x * (rate / 1000)) (100000 * 100) * max 0 (100 - max 0 (e - 50) * 2) + 5000) / 10000)
@@ -1236,7 +1264,7 @@ theorem careReceipt_limit :
     careCredit.run [150000000,0,3300000000,1] = 61913240 ∧
     careCredit.run [150000000,0,3300000001,1] = 51594367 := by decide +kernel
 
-theorem noParticipant_example : startupCredit.run [100000,10,0] = 0 := by decide +kernel
+theorem noParticipant_example : startupCredit.run [100000, 10, 0, 10, 0] = 0 := by decide +kernel
 
 /-- **Customs exemptions remove the minimum and any manual surcharge too.**
 Law: 19 CFR 24.23(b), (c) and the fiscal year fee notices.
@@ -1306,29 +1334,39 @@ theorem healthCredit_examples : halfUp.run [healthCreditScaled 7200000 50000 250
     healthCredit.run [9600000, 9600000, 18, 51, 0, 0, 10000000, 10000000] = 0 ∧ 0 < healthCredit.run [9600000, 9600000, 17, 51, 0, 0, 10000000, 10000000] := by decide +kernel
 
 /-- **Credit for starting a retirement plan: all of the cost up to 50 employees, half up to 100, within a band.**
-Law: IRC 45E(a), (b)(1), (e)(4).
-Says: with no eligible lower-paid employee the credit is zero. Otherwise the credit is the smaller of the cost share (100%, 50% or nothing, to the nearest cent) and a limit that is $250 for each eligible lower-paid employee, but at least $500 and at most $5,000. The limit is $500 up to two such employees and $5,000 from twenty.
+Law: IRC 45E(a), (b)(1), (e)(4), 408(p)(2)(C)(i) and Notice 2024-2 B-4.
+Says: use the initial count, or the higher of the initial and current counts for transaction-driven growth. With no eligible lower-paid employee the credit is zero. Otherwise the credit is the smaller of the cost share (100%, 50% or nothing, to the nearest cent) and a limit that is $250 for each eligible lower-paid employee, but at least $500 and at most $5,000. The limit is $500 up to two such employees and $5,000 from twenty.
 Why: the band has a floor and a ceiling for the limit, not for the credit: costs of $300 give $300, not $500.
 Limits: first credit year and the two after it. An owner alone, without other employees, does not qualify. -/
-theorem startupCredit_correct (c e n : Int) :
-    (∃ s, Nearest s (c * (if e ≤ 50 then 100000 else if e ≤ 100 then 50000 else 0)) 100000 ∧ startupCredit.run [c, e, n] = (if n = 0 then 0 else min s (max 50000 (min (n * 25000) 500000)))) ∧
-    (n ≤ 2 → max 50000 (min (n * 25000) 500000) = 50000) ∧ (20 ≤ n → max 50000 (min (n * 25000) 500000) = 500000) ∧ startupCredit.run [30000, 5, 1] = 30000 ∧ startupCredit.run [1000000, 51, 30] = 500000 ∧ startupCredit.run [600000, 51, 30] = 300000 :=
+theorem startupCredit_correct (c current n initial transaction : Int) :
+    let e := if transaction = 1 then max current initial else initial
+    (∃ s, Nearest s (c * (if e ≤ 50 then 100000 else if e ≤ 100 then 50000 else 0)) 100000 ∧ startupCredit.run [c, current, n, initial, transaction] = (if n = 0 then 0 else min s (max 50000 (min (n * 25000) 500000)))) ∧
+    (n ≤ 2 → max 50000 (min (n * 25000) 500000) = 50000) ∧ (20 ≤ n → max 50000 (min (n * 25000) 500000) = 500000) ∧ startupCredit.run [30000, 5, 1, 5, 0] = 30000 ∧ startupCredit.run [1000000, 51, 30, 51, 0] = 500000 ∧ startupCredit.run [600000, 51, 30, 51, 0] = 300000 :=
   ⟨⟨_, nearCent rfl, rfl⟩, fun h => by omega, fun h => by omega, by decide +kernel, by decide +kernel, by decide +kernel⟩
 
 /-- The share of section 45E(f)(3) for each year of the plan. -/
 def contribShare (y : Int) : Int := if y ≤ 2 then 100000 else if y = 3 then 75000 else if y = 4 then 50000 else if y = 5 then 25000 else 0
 /-- **The $1,000 ceiling limits the credit after applying the plan-year percentage.**
-Law: IRC 45E(f)(1)–(3) and Form 8881 instructions, line 6c. The limit applies to "The amount determined under paragraph (1)" before the reduction for employee count.
-Says: for an employee within the wage limit, take 100%, 100%, 75%, 50% or 25% of contributions by year, cap at $1,000 and reduce that credit by 2% per employee above 50. Round once. At 100 employees or from year six on the result is zero.
+Law: IRC 45E(f)(1)–(3), Notice 2024-2 B-3 and Form 8881 instructions, line 6c. The limit applies to "The amount determined under paragraph (1)" before the reduction for employee count.
+Says: no credit if more than 100 employees met the pay threshold before the first plan year. Otherwise for an employee within the wage limit, take 100%, 100%, 75%, 50% or 25% of contributions by year, cap at $1,000 and reduce that credit by 2% per employee above 50. Round once. At 100 employees or from year six on the result is zero.
 Why: $2,000 in year three gives a capped $1,000 at 50 employees and $980 at 51. Limiting the contribution itself would give only $750 at 50.
 Limits: a single employee’s share, before adding across employees. The third-year shortcut in the instructions allows $1,334 of contributions, which at 75% exceeds the statutory ceiling by 50 cents. -/
-theorem contribCredit_correct (x y e w : Int) :
-    (w ≤ 11000000 → Nearest (contribCredit.run [x, y, e, w])
+theorem contribCredit_correct (x y e w initial : Int) :
+    (initial ≤ 100 →
+    (w ≤ 11000000 → Nearest (contribCredit.run [x, y, e, w, initial])
       (min (x * (contribShare y / 1000)) 10000000 * max 0 (100 - max 0 (e - 50) * 2)) 10000) ∧
-    (11000000 < w ∨ 100 ≤ e ∨ 6 ≤ y → contribCredit.run [x, y, e, w] = 0) := by
-  have ev : contribCredit.run [x, y, e, w] = if w ≤ 11000000 then
-      halfUp.run [min (x * (contribShare y / 1000)) 10000000 * max 0 (100 - max 0 (e - 50) * 2), 10000] else 0 := rfl
+    (11000000 < w ∨ 100 ≤ e ∨ 6 ≤ y → contribCredit.run [x, y, e, w, initial] = 0)) ∧
+    (100 < initial → contribCredit.run [x, y, e, w, initial] = 0) := by
+  have ev : contribCredit.run [x, y, e, w, initial] = if initial ≤ 100 then
+      (if w ≤ 11000000 then
+        halfUp.run [min (x * (contribShare y / 1000)) 10000000 * max 0 (100 - max 0 (e - 50) * 2), 10000] else 0) else 0 := rfl
   rw [ev]
+  constructor
+  case right =>
+    intro hi
+    rw [if_neg (by omega)]
+  intro hi
+  rw [if_pos hi]
   refine ⟨fun h => ?_, fun h => ?_⟩
   · rw [ite_eq_left h]; exact halfUp_nearest _ _ (by decide)
   · split
@@ -1340,8 +1378,8 @@ theorem contribCredit_correct (x y e w : Int) :
     · rfl
 
 theorem contribCredit_examples :
-    contribCredit.run [200000, 3, 50, 11000000] = 100000 ∧ contribCredit.run [200000, 3, 51, 0] = 98000 ∧
-    contribCredit.run [200000, 3, 50, 11000001] = 0 ∧ contribCredit.run [400000, 5, 99, 0] = 2000 := by decide +kernel
+    contribCredit.run [200000, 3, 50, 11000000, 50] = 100000 ∧ contribCredit.run [200000, 3, 51, 0, 50] = 98000 ∧
+    contribCredit.run [200000, 3, 50, 11000001, 50] = 0 ∧ contribCredit.run [400000, 5, 99, 0, 50] = 2000 := by decide +kernel
 
 /-- **Paid leave credit: 12.5% at half pay, 25% at full pay, a straight line between.**
 Law: IRC 45S(a)(2): "12.5 percent increased (but not above 25 percent) by 0.25 percentage points for each percentage point by which the rate of payment ... exceeds 50 percent"; (c)(1)(B) at least 50 percent.
@@ -1510,6 +1548,33 @@ theorem leaveCredit_all (w p normal premium : Int) :
       ((if premium = 1 then w else min w normal) * (if 50 ≤ p then min (12500 + (p - 50) * 250) 25000 else 0) + 50000) / 100000 := rfl
 
 theorem leaveCredit_example : leaveCredit.run [120000,120,100000,0] = 25000 ∧ leaveCredit.run [120000,120,100000,1] = 30000 := by decide +kernel
+
+/-- **Official example: understatements of $8,163 and $5,775 are substantial.**
+Law: 26 CFR 1.6662-4(b)(6), Example 1, and (c)(5), Example 3 (federal/cfr/t26/part1.txt): a return with "tax liability of $2,734" and a correct tax of "$12,339"; because of an item with substantial authority "the amount of tax that is treated as shown on A's return is $4,176"; "Because the $8,163 understatement exceeds the greater of 10 percent of the tax
+required to be shown on the return for the year, i.e., $1,234 ($12,339 × .10) or $5,000, A has a substantial understatement"; an understatement of "$5,775" with a correct tax of "$7,279" is substantial too.
+Says: in the first example the understatement before the reduction is $9,605 ($12,339 less $2,734), the reduction for substantial authority is $1,442 ($4,176 less $2,734), and $8,163 remain. The rule answers yes for both individuals.
+Why: the inputs and answers are copied from the regulation, and the two differences are taken from its figures. In both cases the $5,000 floor decides and not the 10 percent.
+Limits: the regulation prints no example with the answer no, so the examples alone would accept a rule that always says yes. The theorems above fix the limit from both sides. -/
+theorem substantial_official :
+    1233900 - 273400 = (960500 : Int) ∧ 417600 - 273400 = (144200 : Int) ∧ 960500 - 144200 = (816300 : Int) ∧
+    substantial.run [960500, 1233900, 0, 0, 144200, 1] = 1 ∧ substantial.run [577500, 727900, 0, 0, 0, 0] = 1 := by decide +kernel
+
+/-- **Official example: 2% of a $50 million federal purchase, and of the taxed part of two payments of $5 million.**
+Law: 26 CFR 1.5000C-6, Examples 3, 4 and 5 (federal/cfr/t26/part1.txt): "Agency M must withhold $1 million (2 percent of $50 million) on the payment"; with a contract price of $10 million of which $3 million is not exempt, "Agency N withholds $30,000 on each payment"; the tax on both payments together
+"is $60,000".
+Says: the rule gives $1,000,000 on $50,000,000. Of each payment of $5,000,000 the part 3/10 is taxed, which is $1,500,000, and gives $30,000; the $3,000,000 of both payments give $60,000.
+Why: the inputs and results are copied from the regulation. The second example shows what the input means: the part of the payment that is not exempt, and not the whole payment. -/
+theorem procurement_official :
+    procurement.rule.run [5000000000] = 100000000 ∧ procurement.rule.run [500000000 * 3 / 10] = 3000000 ∧ procurement.rule.run [300000000] = 6000000 := by decide +kernel
+
+/-- **Official example: income deferred by a fiscal year, $40,000, $137,500 and $150,000.**
+Law: 26 CFR 1.7519-1T(b)(5)(vi), Examples 3 and 4, and (d), Example 1 (federal/cfr/t26/part1.txt): "D has net base year income of $40,000"; "E's net base year income is $137,500"; "G's net base year income is $150,000 ($300,000 × 6/12)".
+Says: income of $140,000 with $60,000 of owner pay, $10,000 of it in the three deferral months, gives $40,000. Income of $120,000 with $90,000 of owner pay, $55,000 of it in eleven deferral months, gives $137,500. Income of $300,000 with six months and no owner pay gives $150,000.
+Why: these are the examples of the regulation that the theorem on this rule above does not use. The second has a bonus paid after the deferral months, which makes the deferred income larger than the income itself.
+Limits: the deposit printed in the last example ($13,500) uses the rates of 1987. Another example has a base year of two months; the rule is for twelve months and does not cover it. -/
+theorem baseIncome_official :
+    baseIncome.run [14000000, 3, 6000000, 1000000] = 4000000 ∧ baseIncome.run [12000000, 11, 9000000, 5500000] = 13750000 ∧
+    baseIncome.run [30000000, 6, 0, 0] = 15000000 := by decide +kernel
 
 def specialRules : List Rule :=
   [trustFund, accuracy, substantial, badCheck, excessRefund.rule, prohibited, planExcise.rule, parachute, golden, foundation.rule, selfDeal, selfDealManager, excessBenefit, excessBenefitManager, execPay, endowment, exemptExcise.rule,

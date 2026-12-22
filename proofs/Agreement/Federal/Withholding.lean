@@ -50,13 +50,17 @@ def Own.adjustedAnnualWage (wages periods status box otherIncome deductions : In
 def Own.yearAfterCredits (wages periods status box otherIncome deductions credits : Int) : Int :=
   excess (Own.schedule (Own.adjustedAnnualWage wages periods status box otherIncome deductions) status box) (credits * 100000)
 
-/-- Lines 2h, 3b and 4b: divided by the number of pay periods, plus the extra amount of Step 4(c). Rounded once, to the nearest cent. -/
-def Own.withholding (wages periods status box otherIncome deductions credits extra : Int) : Int :=
+/-- Lines 2h, 3b and 4b: divided by the number of pay periods, plus the extra amount of Step 4(c). Rounded once, to the nearest cent. IRC 3402(n): nothing is withheld from an employee who certifies
+to have had no tax last year and to expect none this year. -/
+def Own.withholding (wages periods status box otherIncome deductions credits extra exempt : Int) : Int :=
+  if Yes exempt then 0 else
   roundHalfUp (Own.yearAfterCredits wages periods status box otherIncome deductions credits) (100000 * periods) + extra
 
-/-- "Rounding": withholding may be rounded to whole dollars, "dropping amounts under 50 cents and increasing amounts from 50 to 99 cents to the next dollar". -/
-def Own.withholdingDollars (wages periods status box otherIncome deductions credits extra : Int) : Int :=
-  100 * roundHalfUp (Own.yearAfterCredits wages periods status box otherIncome deductions credits) (100 * 100000 * periods) + extra
+/-- "Rounding": withholding may be rounded to whole dollars, "dropping amounts under 50 cents and increasing amounts from 50 to 99 cents to the next dollar".
+What is withheld is line 4b, so the extra amount is added before the rounding. -/
+def Own.withholdingDollars (wages periods status box otherIncome deductions credits extra exempt : Int) : Int :=
+  if Yes exempt then 0 else
+  100 * roundHalfUp (Own.yearAfterCredits wages periods status box otherIncome deductions credits + extra * (100000 * periods)) (100 * 100000 * periods)
 
 /-- Form W-4 of 2019 or earlier, lines 1j to 1l: "Multiply line 1j by $4,300"; subtract from annual wages, not below zero; always the standard schedule. -/
 def Own.oldForm (wages periods married allowances extra : Int) : Int :=
@@ -84,20 +88,26 @@ theorem due_eq (w p st bx o d c : Int) : dueSpec w p st bx o d c = Own.yearAfter
   unfold dueSpec Own.yearAfterCredits
   rw [schedule_eq, this]; unfold excess; omega
 
-theorem withholding_fixed : Fixes federalWithholding Own.withholding := fixes fun w _ _ p hp _ st _ _ bx _ _ o _ _ d _ _ c _ _ e _ _ => by
+theorem withholding_fixed : Fixes federalWithholding Own.withholding := fixes fun w _ _ p hp _ st _ _ bx _ _ o _ _ d _ _ c _ _ e _ _ x _ _ => by
   have hp : (1 : Int) ≤ p := hp
-  have := near (withholding_correct w p st bx o d c e hp) (by omega)
-  rw [due_eq, Int.mul_comm p] at this
-  show federalWithholding.run [w, p, st, bx, o, d, c, e] = _
-  rw [Own.withholding, ← this]; omega
+  show federalWithholding.run [w, p, st, bx, o, d, c, e, x] = _
+  unfold Own.withholding Yes
+  split
+  · exact (withholding_correct w p st bx o d c e x hp).1 ‹_›
+  · have := near ((withholding_correct w p st bx o d c e x hp).2 ‹_›) (by omega)
+    rw [due_eq, Int.mul_comm p] at this
+    rw [← this]; omega
 
-theorem withholdingDollars_fixed : Fixes federalWithholdingDollars Own.withholdingDollars := fixes fun w _ _ p hp _ st _ _ bx _ _ o _ _ d _ _ c _ _ e _ _ => by
+theorem withholdingDollars_fixed : Fixes federalWithholdingDollars Own.withholdingDollars := fixes fun w _ _ p hp _ st _ _ bx _ _ o _ _ d _ _ c _ _ e _ _ x _ _ => by
   have hp : (1 : Int) ≤ p := hp
-  obtain ⟨t, h, n⟩ := withholdingDollars_correct w p st bx o d c e hp
-  have := near n (by omega)
-  rw [due_eq, show p * 100000 * 100 = 100 * 100000 * p by omega] at this
-  show federalWithholdingDollars.run [w, p, st, bx, o, d, c, e] = _
-  rw [h, this]; rfl
+  show federalWithholdingDollars.run [w, p, st, bx, o, d, c, e, x] = _
+  unfold Own.withholdingDollars Yes
+  split
+  · exact (withholdingDollars_correct w p st bx o d c e x hp).1 ‹_›
+  · obtain ⟨t, h, n⟩ := (withholdingDollars_correct w p st bx o d c e x hp).2 ‹_›
+    have := near n (by omega)
+    rw [due_eq, show p * 100000 * 100 = 100 * 100000 * p by omega, Int.mul_comm p] at this
+    rw [h, this]
 
 theorem oldForm_fixed : Fixes federalWithholdingOldForm Own.oldForm := fixes fun w _ _ p hp _ m _ _ a _ _ e _ _ => by
   have hp : (1 : Int) ≤ p := hp

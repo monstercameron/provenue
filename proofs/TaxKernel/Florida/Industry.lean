@@ -342,7 +342,7 @@ def acresInput : Input := qty100 "acres" "Acres in agricultural use" 100000000
 def evergladesFarm : Rule :=
   { fn := "FloridaEvergladesFarmTax", title := "Everglades agricultural privilege tax", jur := "florida", cat := "property"
     records := ["fl-everglades-agricultural-privilege-tax"], cite := fsa "373.4592(6)"
-    doc := "the yearly tax on farming land in the Everglades Agricultural Area, per acre. A part of an acre counts as a whole one. It is on the property tax notice mailed in November."
+    doc := "the gross yearly schedule per acre in the Everglades Agricultural Area before incentive credits, relief or deferral. A part of an acre counts as a whole one. It is on the property tax notice mailed in November."
     inputs := [acresInput, choice "notice" "When the tax notice is mailed" ((farmFirst :: farmRest).map (·.label))]
     body := .letE "perAcre" (pickE (v 1) 0 farmFirst farmRest) <| ceilDiv.app [v 0, 100] * v 2 }
 def basinFarm : Rule :=
@@ -405,19 +405,20 @@ def citrusWeight : Rule :=
 /-- **Citrus: whole boxes cost whole cents, by box or by weight, and no rate passes the statutory maximum.**
 Law: s. 601.15(3)(a): "may not exceed 36 cents per box" (grapefruit), "7 cents" and "25 cents" (oranges, fresh and processed), "16 cents" and "25 cents" (tangerines and hybrids, fresh and processed); (3)(b): the weights "deemed the equivalent of
 one standard-packed box".
-Says: n boxes of processed oranges cost 12n cents, fresh ones 5n, any other fruit 7n; the same fruit by weight (90, 85, 95 or 90 pounds a box) costs the same. Each set rate is at or below its maximum.
+Says: n boxes of processed oranges cost 12n cents, fresh ones 5n, and grapefruit, tangerines and hybrids 7n, fresh or processed; the same fruit by weight (90, 85, 95 or 90 pounds a box) costs the same. Both rules are checked for all eight combinations of fruit and use. Each set rate is at or below its maximum.
 Why: a packer may count boxes and a processor weighs trucks; the two routes must agree. The comparison with the maximum checks figures that come from a budget table against the statute.
 Limits: the 2026-27 column is headed "Proposed"; the order that sets the rates was not found, so the rates are a condition of both rules. Under s. 601.15(3)(e) last year's equal rates continue if none is made. Imported citrus products (s. 601.155) are not covered. -/
 theorem citrus_correct (n : Int) :
-    citrus.run [100 * n, 0, 1] = 12 * n ∧ citrus.run [100 * n, 0, 0] = 5 * n ∧ citrus.run [100 * n, 1, 0] = 7 * n ∧ citrus.run [100 * n, 2, 1] = 7 * n ∧
-    citrusWeight.run [90 * n, 0, 1] = 12 * n ∧ citrusWeight.run [90 * n, 0, 0] = 5 * n ∧ citrusWeight.run [85 * n, 1, 0] = 7 * n ∧ citrusWeight.run [95 * n, 2, 1] = 7 * n ∧ citrusWeight.run [90 * n, 3, 0] = 7 * n ∧
+    citrus.run [100 * n, 0, 0] = 5 * n ∧ citrus.run [100 * n, 0, 1] = 12 * n ∧ (∀ use, use = 0 ∨ use = 1 → citrus.run [100 * n, 1, use] = 7 * n ∧ citrus.run [100 * n, 2, use] = 7 * n ∧ citrus.run [100 * n, 3, use] = 7 * n) ∧
+    citrusWeight.run [90 * n, 0, 0] = 5 * n ∧ citrusWeight.run [90 * n, 0, 1] = 12 * n ∧
+    (∀ use, use = 0 ∨ use = 1 → citrusWeight.run [85 * n, 1, use] = 7 * n ∧ citrusWeight.run [95 * n, 2, use] = 7 * n ∧ citrusWeight.run [90 * n, 3, use] = 7 * n) ∧
     orangeFresh.value ≤ 7 ∧ orangeProcessed.value ≤ 25 ∧ grapefruitFresh.value ≤ 36 ∧ grapefruitProcessed.value ≤ 36 ∧ specialtyFresh.value ≤ 16 ∧ specialtyProcessed.value ≤ 25 := by
-  have e : ∀ q, citrus.run [q, 0, 1] = (q * 12 + 100 / 2) / 100 ∧ citrus.run [q, 0, 0] = (q * 5 + 100 / 2) / 100 ∧ citrus.run [q, 1, 0] = (q * 7 + 100 / 2) / 100 ∧ citrus.run [q, 2, 1] = (q * 7 + 100 / 2) / 100 :=
-    fun _ => ⟨rfl, rfl, rfl, rfl⟩
-  have w : ∀ q, citrusWeight.run [q, 0, 1] = (q * 12 + 90 / 2) / 90 ∧ citrusWeight.run [q, 0, 0] = (q * 5 + 90 / 2) / 90 ∧ citrusWeight.run [q, 1, 0] = (q * 7 + 85 / 2) / 85 ∧
-      citrusWeight.run [q, 2, 1] = (q * 7 + 95 / 2) / 95 ∧ citrusWeight.run [q, 3, 0] = (q * 7 + 90 / 2) / 90 := fun _ => ⟨rfl, rfl, rfl, rfl, rfl⟩
-  rw [(e _).1, (e _).2.1, (e _).2.2.1, (e _).2.2.2, (w _).1, (w _).2.1, (w _).2.2.1, (w _).2.2.2.1, (w _).2.2.2.2]
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide, by decide, by decide, by decide, by decide⟩ <;> omega
+  have boxes : ∀ r : Int, (100 * n * r + 100 / 2) / 100 = r * n := fun r => by rw [Int.mul_assoc, Int.mul_comm n r]; omega
+  have pounds : ∀ r w : Int, (w = 90 ∨ w = 85 ∨ w = 95) → (w * n * r + w / 2) / w = r * n := fun r w h => by
+    rw [Int.mul_assoc, Int.mul_comm n r]; rcases h with h | h | h <;> subst h <;> omega
+  refine ⟨boxes 5, boxes 12, ?_, pounds 5 90 (by decide), pounds 12 90 (by decide), ?_, by decide, by decide, by decide, by decide, by decide, by decide⟩
+  · rintro use (h | h) <;> subst h <;> exact ⟨boxes 7, boxes 7, boxes 7⟩
+  · rintro use (h | h) <;> subst h <;> exact ⟨pounds 7 85 (by decide), pounds 7 95 (by decide), pounds 7 90 (by decide)⟩
 
 /-! ## Insurers -/
 
@@ -796,7 +797,7 @@ def allowTobacco : Param := alc "flTobaccoAllowanceRate" "1 percent" 1000 "210.5
 def distributorAllowance : Rated :=
   { fn := "FloridaDistributorAllowance", title := "Distributor's allowance for collecting drinks and tobacco tax", jur := "florida", cat := "excise"
     records := ["fl-alcohol-excise", "fl-other-tobacco-tax"], cite := "ss. 210.55(7), 563.07, 564.06(7) and 565.13, Fla. Stat. (2026)"
-    doc := "the part of the tax a distributor keeps for keeping records and paying on time. The allowance is calculated on the eligible tax only."
+    doc := "the amount before any reduction for an incomplete report that a distributor keeps for keeping records and paying on time. The allowance is calculated on the eligible tax only."
     input := amt "taxDue" "Tax due and paid on time", kind := ("product", "Kind of product"), first := ⟨"Beer", allowBeer, []⟩
     rest := [⟨"Wine", allowWine, []⟩, ⟨"Liquor", allowLiquor, []⟩, ⟨"Tobacco products other than cigarettes and cigars", allowTobacco, []⟩], per := rateScale }
 def breakWine : Param := alc "flWineBreakageRate" "0.49 percent" 490 "561.1215(1)(a)1." "561" "For vinous beverage sales, 0.49 percent of gross tax." "rate"
@@ -875,7 +876,7 @@ def slotFees : Rule :=
   { fn := "FloridaSlotMachineYearlyFees", title := "Yearly fees of a slot machine licence", jur := "florida", cat := "fee"
     records := ["fl-slot-machine-tax"], cite := "ss. 551.106(1)(a) and 551.118(3), Fla. Stat. (2026)"
     doc := "the annual slot licence renewal fee plus the $250,000 compulsive gambling programme fee."
-    inputs := [choice "exempt" "Is the facility free of the yearly licence fee" ["No", "Yes"]]
+    inputs := [choice "exempt" "Does the commission’s renewal notice waive the yearly licence fee" ["No", "Yes"]]
     body := .letE "licence" (.ifEq (v 0) 1 0 slotLicence) <| v 1 + slotProgramme }
 def slotShare : Rule :=
   { fn := "FloridaSlotShortfallShare", title := "Slot machine shortfall surcharge", jur := "florida", cat := "excise"
@@ -1042,16 +1043,17 @@ def tankYearly : Param := tankParam "flTankRenewalFee" "$25" 2500 "c." "An annua
 def tankLate : Param := tankParam "flTankLateFee" "$20" 2000 "d." "the registrant must pay an additional fee of $20 for each tank with respect to which any payment is delinquent."
 def tankInput (name doc : String) : Input := number name doc 1000000
 def storageTanks : Rule :=
-  { fn := "FloridaStorageTankFee", title := "Storage tank registration fees", jur := "florida", cat := "fee"
+  { fn := "FloridaStorageTankFee", title := "Petroleum storage tank registration fees", jur := "florida", cat := "fee"
     records := ["fl-storage-tank-fees"], cite := fsa "376.303(1)(b)2."
-    doc := "state registration fees for petroleum and chemical storage tanks."
+    doc := "state registration fees for petroleum storage tanks. Aboveground hazardous substance tanks and mineral acid tanks have separate schedules with a $2,500 annual facility limit."
     inputs := [tankInput "newTanks" "Tanks registered at a new facility", tankInput "replacedTanks" "Tanks replaced", tankInput "renewedTanks" "Tanks renewed on July 1", tankInput "lateTanks" "Tanks with a payment more than 30 days late"]
     body := v 0 * tankNew + v 1 * tankReplaced + v 2 * tankYearly + v 3 * tankLate }
 
-/-- **Storage tanks: $50 new, $25 replaced, $25 a year and $20 more when late.**
+/-- **Petroleum storage tanks: $50 new, $25 replaced, $25 a year and $20 more when late.**
 Law: s. 376.303(1)(b)2.: "$50 per tank", "$25 per tank", "An annual renewal fee of $25 per tank", "an additional fee of $20 for each tank with respect to which any payment is delinquent".
 Says: the total is the exact sum of the four; a station with four tanks pays $200 to register and $100 a year, or $180 if the renewal is late.
-Why: being late costs 80% of the yearly fee, a flat sum per tank and not interest. -/
+Why: being late costs 80% of the yearly fee, a flat sum per tank and not interest.
+Limits: petroleum only. The facility ceilings in ss. 376.303(1)(c) and 376.323 concern separate schedules. -/
 theorem storageTanks_correct (a b c d : Int) :
     storageTanks.run [a, b, c, d] = 5000 * a + 2500 * b + 2500 * c + 2000 * d ∧ storageTanks.run [4, 0, 0, 0] = 20000 ∧ storageTanks.run [0, 0, 4, 0] = 10000 ∧ storageTanks.run [0, 0, 4, 4] = 18000 := by
   have e : storageTanks.run [a, b, c, d] = a * 5000 + b * 2500 + c * 2500 + d * 2000 := rfl
@@ -1059,9 +1061,9 @@ theorem storageTanks_correct (a b c d : Int) :
 
 def parkingCeiling : Param := ⟨"flParkingSurchargeCeiling", 15000, "rate", "15 percent", fsa "166.271(1)", stat "166", "a discretionary per vehicle surcharge of up to 15 percent of the amount charged for the sale, lease, or rental of space at parking facilities within the municipality"⟩
 def miamiParking : Rule :=
-  { fn := "MiamiParkingSurcharge", title := "City of Miami parking surcharge", jur := "miami-dade", cat := "sales"
+  { fn := "MiamiParkingSurcharge", title := "City of Miami parking surcharge estimate", jur := "miami-dade", cat := "sales"
     records := ["mdc-miami-parking-surcharge"], cite := fsa "166.271"
-    doc := "the surcharge a city may add to what a public parking facility charges for one vehicle. Enter the rate the city ordinance sets; state law allows at most 15%, and the rule never goes above that."
+    doc := "an estimate at the ordinance percentage before any city collection brackets, for one vehicle at a public parking facility. Enter the rate the city ordinance sets; state law allows at most 15%, and the rule never goes above that."
     inputs := [amt "charge" "Amount charged for one vehicle", ⟨"cityRate", "rate", 0, 100000, "Rate in the city ordinance per 100,000 (15% is 15000)"⟩]
     body := atRate (v 0) (.min (v 1) parkingCeiling) }
 

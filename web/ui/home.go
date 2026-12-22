@@ -12,31 +12,32 @@ import (
 
 	"github.com/monstercameron/provenue/api"
 	"github.com/monstercameron/provenue/explain"
-	"github.com/monstercameron/provenue/tax"
 )
 
 // homeRule is the rule shown as an example on the first page: short, well known, and with one number from the law.
 const homeRule = "SocialSecurityEmployee"
 
-// homeData is the worked example of the first page.
+// homeArgs supplies only editable inputs. The public site's worked trace
+// reads the same example. The portal calculates nothing until submission.
+func homeArgs() []int64 {
+	args := []int64{2_000_00, 24_000_00}
+	return args
+}
+
+// homeData contains the example's sources.
 type homeData struct {
-	Why     api.ExplainResponse `json:"why"`
-	Line    tax.Line            `json:"line"`
-	Problem *problem            `json:"problem,omitempty"`
+	Why api.ExplainResponse `json:"why"`
+
+	Problem *problem `json:"problem,omitempty"`
 }
 
 func loadHome(ctx context.Context, _ *router.Context) (homeData, error) {
-	args := []int64{2_000_00, 24_000_00}
+
 	why, err := api.ExplainRule.Call(ctx, api.ExplainRequest{Rule: homeRule})
-	var out api.EvalResponse
-	if err == nil {
-		out, err = api.EvalRule.Call(ctx, api.Eval(why.Rule, args))
-	}
 	if err != nil {
 		return homeData{Problem: explainProblem(ctx, err)}, nil
 	}
-	return homeData{Why: why, Line: tax.Line{Name: why.Rule.Title, Government: tax.Federal, PaidBy: tax.Employee, Amount: tax.Money(out.Value), Base: args[0],
-		Rule: homeRule, Args: args, Law: why.Rule.Law}}, nil
+	return homeData{Why: why}, nil
 }
 
 func homePage(ctx context.Context, _ *router.Context, data rx.Read[homeData]) h.Node {
@@ -73,21 +74,20 @@ func step(title, text string) h.Node {
 	return h.Li(chainOne, h.H3(h3Style, h.T(title)), h.P(small, h.T(text)))
 }
 
-// specimenNode shows one real number with its law and its proof, computed when the page is made.
+// specimenNode links to the questions before any calculation.
 func specimenNode(ctx context.Context, d homeData) h.Node {
 	if d.Problem != nil {
 		return problemNode(ctx, d.Problem)
 	}
-	items := []h.Item{specimen, h.Aria("label", "An example"),
-		h.Div(stackTight, h.P(small, h.T("An example: you pay an employee $2,000.00")),
-			h.Div(ledgerRow, h.Data("total", "true"), h.Data("main", "true"), h.P(term, h.T(d.Line.Name)), h.P(figure, h.T(d.Line.Amount.String()))))}
+	items := []h.Item{specimen, h.Aria("label", "An example"), h.H2(h2Style, h.T(d.Why.Rule.Title)),
+		h.P(para, router.Link(rulePath(homeRule), ruleLink, h.T("Try this rule")))}
 	if c := rateConstant(d.Why.Why.Constants); c != nil {
 		items = append(items, h.Div(stackTight, h.P(small, h.T("The law")), h.Blockquote(quote, h.T("“"+c.Quote+"”")), h.P(cite, h.T(c.Cite))))
 	}
 	if ts := d.Why.Why.Theorems; len(ts) > 0 {
 		items = append(items, h.Div(stackTight, h.P(small, h.T("Proved for every paycheck")), h.P(para, h.T(capital(sentence(ts[0].Says))))))
 	}
-	return h.Section(append(items, h.P(term, rx.MustUse(ctx, whyKey).link(d.Line)))...)
+	return h.Section(items...)
 }
 
 // rateConstant finds the constant that holds a rate.

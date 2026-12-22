@@ -22,14 +22,15 @@ def cstPrinted : Param := ⟨"flCstPrintedTotal", 7440, "rate", "7.44%", "GT-300
   "communications services tax rate is 7.44%, which includes the state tax rate and gross receipts tax rate"⟩
 def cstSatellitePrinted : Param := ⟨"flCstSatellitePrintedTotal", 11440, "rate", "11.44 percent", "Form DR-700019", "florida/pubs/dr700019.raw.txt", "services are taxed at 11.44 percent (.1144)."⟩
 
-def exemptCallerIf : Condition :=
-  ⟨"The customer is not a government body, an exempt religious or educational institution or an exempt home for the aged", "s. 202.125(2) to (4), Fla. Stat. (2026)", ch202,
-    "any entity that is exempt from state taxes under federal law is exempt from the taxes imposed or administered pursuant to ss. 202.12 and 202.19."⟩
+def callerConditions : List Condition :=
+  [⟨"The customer is neither the US government nor a federal agency and has presented no federal immunity certificate.", "Fla. Stat. § 202.125(2)", "florida/statutes/txt/ch202.txt", "(2) The sale of communications services provided to the Federal Government, any agency or instrumentality of the Federal Government, or any entity that is exempt from state taxes under federal law is exempt from the taxes imposed or administered pursuant to ss. 202.12 and 202.19."⟩,
+   ⟨"No Florida government body pays this bill directly to the provider. A reimbursed employee pays personally.", "Fla. Stat. § 202.125(3)", "florida/statutes/txt/ch202.txt", "(3) The sale of communications services to the state or any county, municipality, or political subdivision of the state when payment is made directly to the dealer by the governmental entity is exempt from the taxes imposed or administered pursuant to ss. 202.12 and 202.19. This exemption does not inure to any transaction otherwise taxable under this chapter when payment is made by a government employee by any means, including, but not limited to, cash, check, or credit card even when that employee is subsequently reimbursed by the governmental entity."⟩,
+   ⟨"No section 501(c)(3) home for the aged, school or religious institution is buying, and no such place of worship is selling.", "Fla. Stat. § 202.125(4)", "florida/statutes/txt/ch202.txt", "(4) The sale of communications services to a home for the aged, religious institution or educational institution that is exempt from federal income tax under s. 501(c)(3) of the Internal Revenue Code, or by a religious institution that is exempt from federal income tax under s. 501(c)(3) of the Internal Revenue Code having an established physical place for worship at which nonprofit religious services and activities are regularly conducted and carried on, is exempt from the taxes imposed or administered pursuant to ss. 202.12 and 202.19. As used in this subsection, the term:"⟩]
 def communications : Rated :=
   { fn := "FloridaCommunicationsTax", title := "Communications services tax, state part", jur := "florida", cat := "excise"
     records := ["fl-communications-services-tax-state", "fl-communications-services-tax-satellite"], cite := "ss. 202.12(1), (3), 202.125, 202.16(3), 203.01(1)(b)2. and 3., Fla. Stat. (2026)"
     doc := "the state's tax on an ordinary bill for phone, mobile, video or satellite service, including the gross receipts tax: 7.44% in general, 2.37% on a landline in a private home, 11.44% on satellite. Hotels and other lodging for guests do not count as a home. The local tax is separate."
-    conditions := [exemptCallerIf, ⟨"The customer does not pay the tax directly to the state with a direct-pay permit for calls from other states, for which the yearly tax is limited", "s. 202.12(3), Fla. Stat. (2026)", ch202,
+    conditions := callerConditions ++ [⟨"The customer does not pay the tax directly to the state with a direct-pay permit for calls from other states, for which the yearly tax is limited", "s. 202.12(3), Fla. Stat. (2026)", ch202,
       "shall not exceed $100,000 per calendar year on charges to any person for interstate communications services that originate outside this state and terminate within this state. This subsection applies only to holders of a direct-pay permit issued under this subsection."⟩]
     input := amt "charge" "Sales price of the service, without internet access", kind := ("service", "Kind of service")
     first := ⟨"Most services", cstState, [cstExtra, cstGross]⟩, rest := [⟨"Landline phone in a private home", cstGross, []⟩, ⟨"Direct-to-home satellite", cstSatellite, [cstGross]⟩], per := rateScale }
@@ -38,7 +39,7 @@ def localCommunications : Rule :=
   { fn := "FloridaLocalCommunicationsTax", title := "Communications services tax, local part", jur := "florida", cat := "excise"
     records := ["fl-communications-services-tax-local"], cite := "ss. 202.19, 202.16(3)(b), Fla. Stat. (2026)"
     doc := "the city or county communications services tax on one charge, always rounded on its own. Satellite service bears no local tax."
-    conditions := [exemptCallerIf]
+    conditions := callerConditions
     inputs := [amt "charge" "Sales price of the service, with everything sold together with it that is not itemized or shown separately in the seller's records, such as internet access. For a private line that leaves the area: half of a separately billed segment, or the share of its end points in the area",
       ⟨"localRate", "rate", 0, 10000, "Total local rate per 100,000 for the service address on the date of the bill, from the Department of Revenue's address table (5.72% is 5720). Rates change every January"⟩], body := atRate (v 0) (v 1) }
 
@@ -245,6 +246,22 @@ Law: s. 203.01(1)(b)1. ("2.5 percent"); s. 626.932(1) ("4.94 percent"), quoted a
 Says: worked amounts, written from the words of the law and not from the constants: on $1,000.00 the taxes are $25.00 and $49.40.
 Why: both rules share a proof that holds for any rate. It would accept the electricity tax at 9.07%, the state rate for satellite television. The need was found by planting that fault (bench/mutation). -/
 theorem utility_flat_rates : grossReceipts.rule.run [100000] = 2500 ∧ surplusLines.rule.run [100000] = 4940 := by decide +kernel
+
+/-- **Official example: fuel tax on 50,000 gallons in 2026 and 2027.**
+Law: Department of Revenue, 2026 Fuel Tax Rates, Exhibit I (florida/pubs/fuel_2026_chart.txt), and the same exhibit for 2027 in TIP 26B05-04 (florida/pubs/TIP_26B05-04.txt): "Gallons 50,000 50,000", "State Fuel Tax Rate $0.38025 $0.220", "Fuel Tax Paid $19,012.50 $11,000.00"; for 2027 "$0.39025 $0.226" and "$19,512.50 $11,300.00".
+Says: for 50,000 gallons our tax is the printed amount plus exactly the parts that the printed rate leaves out. For gasoline in Miami-Dade those are the ninth cent and the additional local option tax, 1 + 3 cents a gallon. For diesel they are the ninth cent, the local option tax and
+the enhanced transportation tax: 16.9 cents in 2026 and 17.3 cents in 2027.
+Why: the state prints the product of gallons and rate for a large delivery, so this checks the unit (hundredths of a gallon, millionths of a dollar) against an outside amount.
+Limits: the example is about the state's part and says so ("Total does not include local option taxes above the statewide minimum"). The other parts are added here from the columns of Exhibits A and B. -/
+theorem fuel_official :
+    fuel.rule.run [5000000, 0] = 1901250 + 50000 * (1 + 3) ∧ fuel.rule.run [5000000, 1] = 1100000 + 50000 * (10 + 60 + 99) / 10 ∧
+    fuel.rule.run [5000000, 2] = 1951250 + 50000 * (1 + 3) ∧ fuel.rule.run [5000000, 3] = 1130000 + 50000 * (10 + 60 + 103) / 10 := by decide +kernel
+
+/-- **Official example: $1,113.09 of local communications tax at 1.10% and at 2.10%.**
+Law: Instructions for Form DR-700016 (miami-dade/pubs/DR-700016N_2027.txt), Examples 1 and 2: "$1,113.09 divided by 0.0110 = $101,190.00" and "$1,113.09 divided by 0.0210 = $53,004.29".
+Says: the rule gives $1,113.09 on sales of $101,190.00 at 1.10%, and the same $1,113.09 on sales of $53,004.29 at 2.10%.
+Why: the state computes the sales from the tax. Running the rule on these sales must lead back to the tax, to the cent. -/
+theorem localCommunications_official : localCommunications.run [10119000, 1100] = 111309 ∧ localCommunications.run [5300429, 2100] = 111309 := by decide +kernel
 
 def utilityRules : List Rule := [communications.rule, localCommunications, grossReceipts.rule, gasIndex, fuel.rule, surplusLines.rule, surplusFee]
 def utilityParams : List Param :=

@@ -85,9 +85,9 @@ func rulesPage(ctx context.Context, _ *router.Context, data rx.Read[rulesData]) 
 
 // ruleData is everything the page of one rule starts with.
 type ruleData struct {
-	Why     api.ExplainResponse                       `json:"why"`
-	Example loaded[api.EvalRequest, api.EvalResponse] `json:"example"`
-	Problem *problem                                  `json:"problem,omitempty"`
+	Why api.ExplainResponse `json:"why"`
+
+	Problem *problem `json:"problem,omitempty"`
 }
 
 func loadRule(ctx context.Context, rc *router.Context) (ruleData, error) {
@@ -96,11 +96,10 @@ func loadRule(ctx context.Context, rc *router.Context) (ruleData, error) {
 	if err != nil {
 		return ruleData{Problem: explainProblem(ctx, err)}, nil
 	}
-	args := exampleArgs(why.Rule.Inputs)
-	return ruleData{Why: why, Example: load(ctx, api.EvalRule, api.Eval(why.Rule, args))}, nil
+	return ruleData{Why: why}, nil
 }
 
-// exampleArgs are small round numbers in the range of each input, so that the page of a rule starts with an answer. The first amount is $1,000 and the
+// exampleArgs are small round numbers in the range of each input, for editing before submission. The first amount is $1,000 and the
 // others are as near to zero as the rule allows.
 func exampleArgs(ins []api.RuleInput) []int64 {
 	args := make([]int64, len(ins))
@@ -147,24 +146,57 @@ func rulePage(ctx context.Context, _ *router.Context, data rx.Read[ruleData]) h.
 		return page("Rule not found", "We have no page for this rule.", problemNode(ctx, d.Problem), back)
 	}
 	r := d.Why.Rule
-	c := newCalc(api.EvalRule, d.Example)
-	in := newRuleInputs(r, d.Example.In.Args)
-	c.watch(ctx, in.track)
+	c := newCalc(api.EvalRule, loaded[api.EvalRequest, api.EvalResponse]{})
+	args := exampleArgs(r.Inputs)
+	if r.Name == homeRule && len(args) == len(homeArgs()) {
+		args = homeArgs()
+	}
+	in := newRuleInputs(r, args)
 	conds := newConditionList(r.Conditions)
+	conds.bind(r, in)
+	c.watch(ctx, func(t *rx.Track) {
+		in.track(t)
+		for _, a := range conds.answers {
+			a.Get(t)
+		}
+	})
 	submit := func() {
 		args, ok := in.read()
 		if answered := conds.read(); ok && answered {
-			c.run(ctx, api.Eval(r, args), c.reveal)
+			req := api.Eval(r, args)
+			req.Answers = conds.responses()
+			c.run(ctx, req, c.reveal)
 		}
 	}
+	result := conds.guard(c.heading, func() h.Node {
+		return h.Div(stack, c.status(), h.Key(func(t *rx.Track) int {
+			if c.busy.Get(t) {
+				return -1
+			}
+			if c.changed.Get(t) {
+				return 0
+			}
+			return c.last.Get(t).Seq
+		}, func(ctx context.Context, seq int) h.Node {
+			if seq < 0 {
+				return h.P(para, h.T("Working it out…"))
+			}
+			if seq == 0 {
+				return h.P(para, h.T("Choose “Work it out” for your result."))
+			}
+			a := c.last.Peek()
+			if a.Problem != nil {
+				return problemNode(ctx, a.Problem)
+			}
+			items := []h.Item{stack, resultHeading(c.heading, "Result: "+formatResult(a.Out.Unit, a.Out.Value))}
+			if a.Out.ConditionStatus == api.ConditionsSatisfied {
+				items = append(items, h.P(para, h.T(a.Out.Notice)))
+			}
+			return h.Div(append(items, argsNode(r, a.In.Args, a.Out))...)
+		}))
+	})
 	return page(r.Title, govTitle(r.Jurisdiction)+": "+ruleDoc(r), back,
-		h.Div(columns,
-			h.Div(stackWide, conds.node(ctx), c.form("Try this rule", submit, h.H2(h2Style, h.T("Try this rule")), in.node(ctx), submitButton(ctx, "Work it out", c.busy))),
-			c.result(ctx, "Result", func(_ context.Context, in api.EvalRequest, out api.EvalResponse) h.Node {
-				return conds.guard(c.heading, func() h.Node {
-					return h.Div(stack, resultHeading(c.heading, "Result: "+formatResult(out.Unit, out.Value)), argsNode(r, in.Args, out))
-				})
-			})),
+		h.Div(columns, c.form("Try this rule", submit, h.H2(h2Style, h.T("Try this rule")), in.node(ctx), conds.node(ctx), submitButton(ctx, "Work it out", c.busy)), result),
 		h.H2(h2Style, h.T("The law and the proof")), h.Div(readingWidth, reasons(ctx, d.Why)))
 }
 

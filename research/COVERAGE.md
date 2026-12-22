@@ -35,10 +35,10 @@ One line per research record. A record is a tax, a fee, a penalty or a piece of 
 | Farm employer payroll taxes | 26 U.S.C. § 3121(a)(8)(B) | `FarmWagesTaxable` |
 | Railroad Retirement Tax Act taxes | 26 U.S.C. § 3221(a) | `RailroadTier1Employee`, `RailroadTier1Employer`, `RailroadTier2` |
 | Corporate income tax | 26 U.S.C. § 11(b) | `FederalCorporateIncomeTax`, `FederalCorporateTaxAfterFlorida`, `CorporateIncomeTaxesCombined` |
-| Individual income tax on business income (sole proprietors, partners, S corporation owners) | Form 1040-ES (2026), 2026 Tax Rate Schedules, text line 581 | `IndividualIncomeTax`, `StandardDeduction`, `OwnerTaxableIncome`, `IndividualIncomeTaxWithGains`, `WholeDollars`, `SepDeductionLimit` and 3 more |
+| Individual income tax on business income (sole proprietors, partners, S corporation owners) | Form 1040-ES (2026), 2026 Tax Rate Schedules, text line 581 | `IndividualIncomeTax`, `StandardDeduction`, `OwnerTaxableIncome`, `IndividualIncomeTaxWithGains`, `WholeDollars`, `SepDeductionLimit` and 4 more |
 | Individual net capital gain rates (0/15/20/25/28%) | Rev. Proc. 2025-32 (2026 amounts) section 4.03 | `IndividualIncomeTaxWithGains` |
 | Alternative minimum tax for individuals | Rev. Proc. 2025-32 (2026 amounts) section 4.10 | `IndividualAlternativeMinimumTax` |
-| Qualified business income deduction (section 199A) | 26 U.S.C. § 199A(a)(2) | `QbiDeductionBelowThreshold`, `QbiThreshold`, `QualifiedBusinessIncome`, `QbiDeduction`, `Form8995BusinessIncome`, `Form8995TwentyPercent` and 2 more |
+| Qualified business income deduction (section 199A) | 26 U.S.C. § 199A(a)(2) | `QbiThreshold`, `QualifiedBusinessIncome`, `QbiDeduction`, `Form8995BusinessIncome`, `Form8995TwentyPercent`, `Form8995Minimum` and 1 more |
 | Net investment income tax (NIIT) | 26 U.S.C. § 1411(a)(1) | `NetInvestmentIncomeTax` |
 | S corporation built-in gains tax | 26 U.S.C. § 1374(b)(1) | `BuiltInGainTaxed`, `BuiltInGainCarriedForward`, `BuiltInGainsTax` |
 | S corporation tax on excess net passive income | 26 U.S.C. § 1375(a) | `ExcessNetPassiveIncome`, `ExcessPassiveIncomeTax` |

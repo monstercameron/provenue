@@ -6,11 +6,11 @@
 | irs-p15t-percentage | 416 | 416 | 197 | 219 | 0 | 0 | 0 (kernel agrees with 0) | 0 |
 | irs-p15t-wage-bracket | 17939 | 17939 | 6123 | 11816 | 0 | 0 | 0 (kernel agrees with 0) | 0 |
 | lexifina-us-coverage | 43 | 16 | 15 | 1 | 0 | 0 | 0 (kernel agrees with 0) | 27 |
-| official-examples | 318 | 175 | 104 | 57 | 13 | 1 | 0 (kernel agrees with 0) | 143 |
+| official-examples | 318 | 177 | 106 | 57 | 13 | 1 | 0 (kernel agrees with 0) | 141 |
 | policyengine-us | 4672 | 4672 | 4174 | 414 | 0 | 0 | 84 (kernel agrees with 84) | 0 |
 | sara | 131 | 0 | 0 | 0 | 0 | 0 | 0 (kernel agrees with 0) | 131 |
 | tax-calculator | 3552 | 3552 | 3230 | 238 | 0 | 0 | 84 (kernel agrees with 0) | 0 |
-| **All** | 27071 | 26770 | 13843 | 12745 | 13 | 1 | 168 (kernel agrees with 84) | 301 |
+| **All** | 27071 | 26772 | 13845 | 12745 | 13 | 1 | 168 (kernel agrees with 84) | 299 |
 
 The adapters called 59 kernel rules. Some of them only gave a step on the way to the compared amount, and a right total does not prove every step right.
 
@@ -42,7 +42,6 @@ The same 28 households in both programs, three amounts each. Which program is ri
 - 2: lexifina-us-coverage | needs a school and a non-school levy on two values and the millage is not always given; the kernel has no rule for this
 - 1: lexifina-us-coverage | no adapter
 - 6: lexifina-us-coverage | the question is what counts as the taxable amount; the kernel takes that amount as an input
-- 2: official-examples | REIT or publicly traded partnership income; the kernel has no rule for this
 - 1: official-examples | a refund claim; the kernel has the tax on this fuel and not the claim
 - 1: official-examples | a short tax year; the kernel has no rule for this
 - 1: official-examples | a tax shown on the bill is itself part of the receipts; the rule takes the full receipts, which the example does not state

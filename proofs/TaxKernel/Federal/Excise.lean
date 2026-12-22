@@ -94,9 +94,9 @@ def alternativeFuel : Rated :=
 
 def alternativeTax : Rule :=
   { alternativeFuel.rule with
-    inputs := alternativeFuel.rule.inputs ++ [choice "use" "Use under section 4041"
-      ["Taxable", "Farm or off-highway business or other base exemption", "School or intracity bus under 6427(b)(2)(B) or (C) with no other exemption (CNG only)",
-       "Qualifying export or vessel in foreign or possession trade"]]
+    inputs := alternativeFuel.rule.inputs ++ [choice "use" "Use on the order or trip log"
+      ["Ordinary road or motorboat use", "Farm or off-highway business or other listed customer or use", "School or intracity bus with no other listed use (only CNG gets a reduction)",
+       "Export or vessel in foreign or possession trade"]]
     body := .letE "rate" (.ifEq (v 2) 1 (.ifLe (v 1) 2 0 lust)
       (.ifEq (v 2) 3 0 (.ifEq (v 2) 2 (.ifEq (v 1) 1 0 (pickE (v 1) 0 alternativeFuel.first alternativeFuel.rest))
         (pickE (v 1) 0 alternativeFuel.first alternativeFuel.rest)))) <| halfUp.app [v 0 * v 3, ucentsPerCent] }
@@ -223,7 +223,7 @@ def farmMiles : Param := ⟨"heavyFarmSuspensionMiles", 7500, "count", "7,500 mi
 def heavyUse : Rule :=
   { fn := "HeavyVehicleUseTax", title := "Heavy vehicle use tax (Form 2290)", jur := "federal", cat := "excise"
     records := ["fed-heavy-highway-vehicle-use"], cite := "IRC 4481(a), (c), 4483(d), (e); 26 CFR 41.4481-1(c); Instructions for Form 2290 (Rev. July 2026), Tables I and II"
-    doc := "the unpaid use tax for one vehicle in the July-to-June tax period. A negative balance requires a separate refund claim."
+    doc := "the first-use amount for one vehicle in a July-to-June period, before any later increase in weight. If mileage suspension ends, use the original first-use month. A refund needs a separate claim."
     inputs := [hvWeight, ⟨"months", "count", 1, 12, "Months from the month of first use through June: 12 for July, 1 for June"⟩, choice "logging" "Used only to haul logs from the forest and registered for that?" ["No", "Yes"], whole "expectedMiles" "Expected public highway miles in the period",
       whole "actualMiles" "Actual miles to date including earlier owners", exciseFlag "agricultural" "Registered for farm use and used primarily for farming?",
       exciseFlag "suspension" "Was mileage suspension claimed?",
@@ -398,14 +398,20 @@ def truckParts : Rule :=
     inputs := [amt "partsAndLabor" "Total price of parts and installation in the six months"]
     body := .ifLe (v 0) truckPartsFrom 0 (atRate (v 0) truckPartsRate) }
 
-/-- **Heavy truck tax: 12% of the price to the nearest cent, less the tire tax, never below zero.**
-Law: IRC 4051(a)(1): "12 percent of the amount for which the article is so sold"; 4051(d): the tire tax is "allowed as a credit".
-Says: with t the nearest cent to 12% of the price, the tax is t minus the tire tax, or zero if the tire tax is larger; a dollar of tire tax never saves more than a dollar.
-Why: the credit is taken off the tax, not off the price. Deducting it from the price would lose 88% of it. -/
+/-- **Heavy truck tax: 12% of the price, or of the price plus 4%, less the tire tax, never below zero.**
+Law: IRC 4051(a)(1): "12 percent of the amount for which the article is so sold"; 4051(d): the tire tax is "allowed as a credit". IRC 4052(b) and Publication 510, Presumptive retail sales price: "The presumed markup percentage to be used for trucks and truck-tractors is 4%."
+Says: let t be the nearest cent to 12% of the price, and m the nearest cent to 12.48%, which is 12% of the price plus 4%. Without the markup the tax is t minus the tire tax, with the markup m minus the tire tax, or zero if the tire tax is larger. In both cases a dollar of tire tax never saves more than a dollar.
+A price of $100,000 with the markup and no tire tax costs $12,480.
+Why: the credit is taken off the tax, not off the price. Deducting it from the price would lose 88% of it. The markup applies to some sales by a maker or importer and is easy to forget; without it the example would come out at $12,000.
+Limits: whether the markup applies is an input. -/
 theorem truckSale_correct (p c : Int) (hp : 0 ≤ p) (hc : 0 ≤ c) :
-    ∃ t, Nearest t (p * 12000) 100000 ∧ truckSale.run [p, c, 0] = max 0 (t - c) ∧ truckSale.run [p, 0, 0] = t ∧ truckSale.run [p, 0, 0] - c ≤ truckSale.run [p, c, 0] := by
+    ∃ t m, Nearest t (p * 12000) 100000 ∧ Nearest m (p * 12480) 100000 ∧ truckSale.run [p, c, 0] = max 0 (t - c) ∧ truckSale.run [p, c, 1] = max 0 (m - c) ∧
+      truckSale.run [p, 0, 0] = t ∧ truckSale.run [p, 0, 1] = m ∧ truckSale.run [p, 0, 0] - c ≤ truckSale.run [p, c, 0] ∧ truckSale.run [p, 0, 1] - c ≤ truckSale.run [p, c, 1] ∧
+      truckSale.run [10000000, 0, 1] = 1248000 := by
   have e : ∀ c, truckSale.run [p, c, 0] = max 0 ((p * 12000 + 100000 / 2) / 100000 - c) := fun _ => rfl
-  refine ⟨(p * 12000 + 100000 / 2) / 100000, halfUp_nearest _ 100000 (by decide), e c, ?_, ?_⟩ <;> simp only [e] <;> omega
+  have f : ∀ c, truckSale.run [p, c, 1] = max 0 ((p * 12480 + 100000 / 2) / 100000 - c) := fun _ => rfl
+  refine ⟨(p * 12000 + 100000 / 2) / 100000, (p * 12480 + 100000 / 2) / 100000, halfUp_nearest _ 100000 (by decide), halfUp_nearest _ 100000 (by decide), e c, f c, ?_, ?_, ?_, ?_, by decide +kernel⟩ <;>
+    simp only [e, f] <;> omega
 
 /-- **Truck parts: the $1,000 allowance is a cliff, not a deduction.**
 Law: IRC 4051(b)(2)(B): no tax if the total "does not exceed $1,000"; Publication 510 example: $850 and $300 of parts, "Tax of $138 (12% of $1,150)".
@@ -428,7 +434,7 @@ def tireFloor : Param := ⟨"tireUntaxedPounds", 3500, "count", "3,500 pounds", 
 def tires : Rule :=
   { fn := "HighwayTireTax", title := "Heavy tire tax", jur := "federal", cat := "excise"
     records := ["fed-tires"], cite := "IRC 4071(a); Instructions for Form 720, IRS Nos. 108, 109, 113"
-    doc := "the manufacturer's or importer's tax on highway tires rated for more than 3,500 pounds: 9.45 cents for each 10 pounds of rated load above that, or half for bias ply and most super single tires. This estimate assumes proportional tax on partial ten-pound units."
+    doc := "the manufacturer's or importer's tax on highway tires rated for more than 3,500 pounds: 9.45 cents for each 10 pounds of rated load above that, or half for bias ply and most super single tires. The sources do not settle partial ten-pound units. We prorate them. At 3,501 pounds one standard tire costs 1 cent here and zero counting only full units."
     inputs := [whole "tires" "Number of tires of this rating" 10000000, whole "ratedLoad" "Maximum rated load of one tire, in pounds" 100000,
       choice "kind" "Kind of tire" ["Standard tire or super single for steering", "Bias ply or other super single"]]
     body := .letE "unitRate" (.ifEq (v 2) 0 tireRate tireHalfRate) <| halfUp.app [v 0 * .max 0 (v 1 - tireFloor) * v 3, tirePounds.e * ucentsPerCent.e] }
@@ -639,8 +645,8 @@ def vaccineRate : Param := ⟨"vaccineTaxPerDose", 75, "cents", "75 cents", "IRC
 def vaccine : Rule :=
   { fn := "VaccineTax", title := "Vaccine tax", jur := "federal", cat := "excise"
     records := ["fed-vaccines"], cite := "IRC 4131(b)"
-    doc := "the manufacturer's or importer's tax of 75 cents a dose for each taxable vaccine contained in the dose (MMR contains three)."
-    inputs := [whole "doses" "Doses sold" 10000000000, whole "vaccines" "Taxable vaccines combined in one dose" 20 1]
+    doc := "the gross tax before credits, at 75 cents per whole dose for each listed vaccine in it (MMR contains three)."
+    inputs := [whole "doses" "Whole doses sold or used before returns or destruction credits" 10000000000, whole "vaccines" "Taxable vaccines combined in one dose" 20 1]
     body := v 0 * v 1 * vaccineRate }
 
 /-- **Vaccine tax: 75 cents per dose for each vaccine in it, with nothing to round.**
@@ -775,12 +781,12 @@ def chemicalRelief (c u : Int) : Int :=
 
 def chemicalTax : Rule :=
   { chemicals.rule with
-    inputs := chemicals.rule.inputs ++ [choice "use" "Which section 4662 use applies? A use outside its listed chemicals gets the regular rate"
-      ["Taxable", "Motor or diesel or aviation or jet fuel or its production",
-       "Qualified fertilizer (methane only to make ammonia)", "Qualified animal feed (methane only to make ammonia)",
-       "Manufacturer or producer sale for export with proof", "Qualifying US recycling of chromium or cobalt or nickel",
+    inputs := chemicals.rule.inputs ++ [choice "use" "Use or origin in the order, production log or shipping record (choose a listed special case before ordinary sale)"
+      ["Ordinary domestic sale or use", "Motor or diesel or aviation or jet fuel or its production",
+       "Fertilizer (methane only to make ammonia)", "Animal feed (methane only to make ammonia)",
+       "Manufacturer or producer sale for export with proof", "US metal recovery from solid waste",
        "Portion derived from coal", "Registered inventory exchange with notice", "Sulfuric acid solely from on-site air pollution control",
-       "Transitory presence in qualifying extraction without removal", "Separated xylene isomer neither imported nor exported",
+       "Temporary presence in extraction without removal", "Separated xylene isomer neither imported nor exported",
        "Registered intermediate hydrocarbon stream before separation", "Other fuel use (methane or butane only)"]]
     body := .letE "relief" chemicalReliefE <| .ifEq (v 3) 1 0
       (.letE "unitRate" (pickE (v 1) 0 chemicals.first chemicals.rest) <| halfUp.app [v 0 * v 4, ucentsPerCentHundredths]) }
@@ -1004,7 +1010,19 @@ theorem piece_taxes_exact (n : Int) :
 
 def shipRate : Param := ⟨"shipPassengerRate", 3000000, "ucents", "$3", "IRC 4471(a)", irc "4471", "There is hereby imposed a tax of $3 per passenger on a covered voyage."⟩
 def harborRate : Param := ⟨"harborMaintenanceRate", 125, "rate", "0.125 percent", "IRC 4461(b)", irc "4461", "shall be an amount equal to 0.125 percent of the value of the commercial cargo involved."⟩
-def ship : PerUnit := { fn := "ShipPassengerTax", title := "Ship passenger tax", jur := "federal", cat := "excise", records := ["fed-ship-passenger"], cite := "IRC 4471, 4472", doc := "the $3 tax for each passenger, once per voyage, on ships with more than 16 berths that sail over one or more nights or offer gambling beyond U.S. waters.", input := whole "passengers" "Passengers on covered voyages", rate := shipRate }
+def shipBase : PerUnit := { fn := "ShipPassengerTax", title := "Ship passenger tax", jur := "federal", cat := "excise", records := ["fed-ship-passenger"], cite := "IRC 4471, 4472", doc := "the $3 tax for each passenger, once per voyage, on overnight passenger voyages or commercial voyages with offshore gambling.", input := whole "passengers" "Passengers counted once at first US embarkation or disembarkation", rate := shipRate }
+def ship : Rule :=
+  { shipBase.rule with
+    inputs := shipBase.rule.inputs ++ [choice "voyage" "Voyage and sleeping capacity"
+      ["Overnight passenger service", "Offshore gambling with sleeping space for at most 16", "Offshore gambling with sleeping space for more than 16"]] }
+
+/-- **Passenger tax on either kind of voyage.**
+Law: IRC 4471(a),(c), 4472(1).
+Says: each passenger counted once costs $3, independently of the voyage branch.
+Why: capacity changes which trips count but never the rate.
+Limits: the itinerary, manifest and offshore games are conditions. -/
+theorem ship_all (n k : Int) : ship.run [n,k] = shipBase.rule.run [n] := rfl
+
 def harbor : Flat := { fn := "HarborMaintenanceTax", title := "Harbor maintenance tax", jur := "federal", cat := "excise", records := ["fed-harbor-maintenance"], cite := "IRC 4461(b); 19 CFR 24.24(a)", doc := "the 0.125% tax on the value of commercial cargo imported or moved between U.S. ports by ship (for passengers, on the fare). Exports are exempt.", input := amt "value" "Value of the cargo, or passenger fares", rate := harborRate }
 
 def insCasualty : Param := ⟨"foreignCasualtyInsuranceRate", 4, "cents", "4 cents", "IRC 4371(1)", irc "4371", "4 cents on each dollar, or fractional part thereof, of the premium paid on the policy of casualty insurance or the indemnity bond"⟩
@@ -1105,7 +1123,7 @@ Why: these rules share proofs that hold for any rate. Those proofs would accept 
 The need was found by planting such faults (bench/mutation). -/
 theorem excise_rates :
     airCargo.rule.run [100000] = 6250 ∧ phone.rule.run [100000] = 3000 ∧ tanning.rule.run [100000] = 10000 ∧ ozoneProduct.rule.run [100000] = 1000 ∧
-    remittance.run [100000, 0] = 1000 ∧ harbor.rule.run [100000] = 125 ∧ ship.rule.run [100] = 30000 ∧
+    remittance.run [100000, 0] = 1000 ∧ harbor.rule.run [100000] = 125 ∧ ship.run [100,0] = 30000 ∧
     ([0, 1, 2, 3, 4].map fun k => sport.rule.run [100000, k]) = [10000, 3000, 3000, 11000, 11000] ∧
     ([0, 1].map fun k => guns.run [100000, k, 50, 0]) = [10000, 11000] ∧ ([0, 1].map fun k => wager.rule.run [100000, k]) = [250, 2000] ∧
     ([0, 1, 2].map fun k => foreignInsurance.run [100000, k]) = [4000, 1000, 1000] := by decide +kernel
@@ -1180,10 +1198,26 @@ theorem excise_examples :
 
 /-! ## Lists for the library -/
 
+/-- **Official example: a $9 prepaid telephone card bears 27 cents of tax.**
+Law: 26 CFR 49.4251-4(e), Example 3 (federal/cfr/t26/part49.txt): "The amount of the tax is $0.27 (3% × the $9 face amount). Thus, the total paid by P is $9.27".
+Says: the rule gives $0.27 on $9.00, and price and tax together are $9.27.
+Why: the inputs and the result are copied from the regulation. The card is taxed when it is sold, on its face value. -/
+theorem phone_official : phone.rule.run [900] = 27 ∧ 900 + phone.rule.run [900] = 927 := by decide +kernel
+
+/-- **Official example: 75 pistols, 300 shotguns and a lot of cartridges.**
+Law: 27 CFR 53.159(k), Examples 2, 3 and 4 (federal/cfr/t27/part53.txt): "B sells 75 pistols which have a taxable sale price of $500 each" and the tax "is $3,750, 10 percent"; "D sold 300 shotguns which had a taxable sales price of $210 each" and the tax "is $6,930, 11 percent"; taxable sales of shells or
+cartridges "amounting to $25,500.00, incurring a tax liability of $2805".
+Says: the rule gives $3,750, $6,930 and $2,805.
+Why: one published amount for each of the three kinds of article, with its rate.
+Limits: Example 1 of the same regulation is not reproduced. There one imported rifle worth $20,000 bears $2,200. The example is from 1995; since then IRC 4182(c) frees makers and importers of fewer than 50 firearms a year, and the rule gives nothing for a single rifle. With 50 or more it gives the $2,200. -/
+theorem guns_official :
+    guns.run [75 * 50000, 0, 75, 0] = 375000 ∧ guns.run [300 * 21000, 1, 300, 0] = 693000 ∧ guns.run [2550000, 2, 0, 0] = 280500 ∧
+    guns.run [2000000, 1, 1, 0] = 0 ∧ guns.run [2000000, 1, 50, 0] = 220000 := by decide +kernel
+
 def exciseRules : List Rule :=
   [highwayFuel.rule, aviationFuel.rule, equivalents, alternativeTax, waterway.rule, heavyAnnual, heavyUse, truckSale, truckParts, tires, guzzler,
    airTicket, airInternational, airCargo.rule, phone.rule, tanning.rule, tanningIncluded, coal, vaccine, petroleum, chemicalTax, ozone, ozoneProduct.rule,
-   sport.rule, rod, arrowShaft, guns, nfa.rule, nfaYear.rule, ship.rule, harbor.rule, foreignInsurance, bearer, remittance, wager.rule, betting]
+   sport.rule, rod, arrowShaft, guns, nfa.rule, nfaYear.rule, ship, harbor.rule, foreignInsurance, bearer, remittance, wager.rule, betting]
 def exciseParams : List Param :=
   once (highwayFuel.params ++ aviationFuel.params ++ alternativeFuel.params ++ waterway.params) ++ (equivFirst :: equivRest).map (·.first) ++
   [segment27, intl27, alaska27, arrow27, truckMarkup, regularMiles, farmMiles, hvBase, hvStep, hvPounds, hvFrom, hvTop, hvFlat, loggingCut, truckRate, truckPartsRate, truckPartsFrom, tireRate, tireHalfRate, tirePounds, tireFloor] ++
