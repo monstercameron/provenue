@@ -1401,6 +1401,7 @@ const (
 	mdcMill25Total3400                          = 223_921         // 22.3921 — Miami-Dade Property Appraiser, 2025 Adopted Millage Rates
 	mdcMill25Total3500                          = 172_203         // 17.2203 — Miami-Dade Property Appraiser, 2025 Adopted Millage Rates
 	mdcMill25Total3600                          = 178_559         // 17.8559 — Miami-Dade Property Appraiser, 2025 Adopted Millage Rates
+	mdcResortMinimum                            = 50              // $0.50 — Miami Beach resort tax guide (2024), exemptions; Bal Harbour packet item 4(a); Surfside s. 70-110
 	mdcSalesSurtaxRate                          = 1_000           // 1% — Form DR-15DSS, Discretionary Sales Surtax Information for Calendar Year 2026
 	mdcTouristDevelopmentRate                   = 2_000           // 2% — Miami-Dade County FY 2026-27 Adopted Budget, Appendix N
 	mdcProfessionalSportsRate                   = 1_000           // 1% — Miami-Dade County FY 2026-27 Adopted Budget, Appendix N

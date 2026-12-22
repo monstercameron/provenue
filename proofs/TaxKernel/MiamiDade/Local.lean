@@ -297,6 +297,11 @@ def yearDays : Param := ⟨"mdcHomelessTaxYearDays", 365, "count", "365", "s. 21
 def hotelFoodRate : Param := ⟨"mdcHotelFoodRate", 2000, "rate", "2 percent", "s. 212.0306(1)(a), Fla. Stat. (2026)", ch212,
   "At the rate of 2 percent on the sale of food, beverages, or alcoholic beverages in hotels and motels only."⟩
 
+/-- All three municipalities use the same transaction minimum. Bal Harbour item 4(a)
+writes “less than fifty (.50¢) cents”. Surfside s. 70-110 uses “less than fifty cents ($.50)”. -/
+def resortMinimum : Param := ⟨"mdcResortMinimum", 50, "cents", "$0.50",
+  "Miami Beach resort tax guide (2024), exemptions; Bal Harbour packet item 4(a); Surfside s. 70-110",
+  "miami-dade/pubs/miamibeach-resort-tax-2024.txt", "Any transaction involving rent or sales price of less than $0.50"⟩
 def beachRoomRate : Param := ⟨"mdcMiamiBeachRoomRate", 4000, "rate", "4%", "City of Miami Beach, File/Pay Resort Tax (read December 2026)", beachPage,
   "There is a 4% tax on the rent of a room or rooms in any hotel, motel, rooming house or apartment house"⟩
 def beachFoodRate : Param := ⟨"mdcMiamiBeachFoodRate", 2000, "rate", "2%", "City of Miami Beach, File/Pay Resort Tax (read December 2026)", beachPage,
@@ -373,7 +378,7 @@ def sewerGrayCharge : Param := ⟨"mdcSewerGraywaterConnectionRate", 2800000, "u
 
 /-- 0 elsewhere, 1 Miami Beach, 2 Bal Harbour, 3 Surfside. -/
 def placeInput : Input := choice "place" "Where the property is" ["Elsewhere in the county", "Miami Beach", "Bal Harbour", "Surfside"]
-def rentInput : Input := amt "rent" "Charge for the room or other lodging rented for six months or less, before taxes"
+def rentInput : Input := amt "rent" "Rent for one stay of up to six months before taxes, including the fair market value of noncash payments, credits, property and services"
 
 /-- Who is exempt from the state's tax on lodging is exempt from the county's three taxes too: ss. 125.0104(3)(a)1. and 212.0305 refer to chapter 212. -/
 def lodgingIf (cite quote text : String) : Condition := ⟨text, s!"s. {cite}, Fla. Stat. (2026)", "florida/statutes/txt/ch212.txt", quote⟩
@@ -404,16 +409,22 @@ def conventionTax : Rule :=
     doc := "the county's 3% convention development tax on lodging. It is due in Miami Beach, on top of the city's resort tax, but not in Bal Harbour or Surfside."
     inputs := [rentInput, placeInput], body := .ifLe (v 1) 1 (atRate (v 0) conventionRate) 0 }
 
-def resortFlat (fn title city record cite what doc : String) (rate : Param) (conditions : List Condition := []) : Flat :=
-  { fn := fn, title := title, jur := "miami-dade", cat := "excise", records := [record], cite := cite, doc := s!"the {city} resort tax on {doc}", input := amt what (if what = "rent" then rentInput.doc else "Price of the food and drink sold, before taxes"), rate := rate, conditions := conditions }
-def beachRooms : Flat := resortFlat "MiamiBeachResortTaxRooms" "Miami Beach resort tax: rooms" "City of Miami Beach's 4%" "mdc-miami-beach-resort-tax" "Miami Beach City Code ch. 102, art. IV" "rent" "room rent for six months or less." beachRoomRate
-def beachFood : Flat := resortFlat "MiamiBeachResortTaxFood" "Miami Beach resort tax: food and drink" "City of Miami Beach's 2%" "mdc-miami-beach-resort-tax" "Miami Beach City Code ch. 102, art. IV" "sales" "food and drink sold in restaurants, bars and nightclubs." beachFoodRate
-def balRooms : Flat := resortFlat "BalHarbourResortTaxRooms" "Bal Harbour resort tax: rooms" "Village of Bal Harbour's 4%" "mdc-bal-harbour-resort-tax" "Bal Harbour Village Code s. 18-29" "rent" "room rent." balRoomRate
-def balFood : Flat := resortFlat "BalHarbourResortTaxFood" "Bal Harbour resort tax: food and drink" "Village of Bal Harbour's 2%" "mdc-bal-harbour-resort-tax" "Bal Harbour Village Code s. 18-29" "sales" "food and drink sold at retail. Alcohol sold for consumption elsewhere is not taxed." balFoodRate
+structure ResortTax where
+  base : Flat
+
+def ResortTax.rule (f : ResortTax) : Rule :=
+  { f.base.rule with body := .ifLe resortMinimum (v 0) (atRate (v 0) f.base.rate) 0 }
+
+def resortFlat (fn title city record cite what doc : String) (rate : Param) (conditions : List Condition := []) : ResortTax :=
+  ⟨{ fn := fn, title := title, jur := "miami-dade", cat := "excise", records := [record], cite := cite, doc := s!"the {city} resort tax on {doc}", input := amt what (if what = "rent" then rentInput.doc else "Price of one food and drink transaction before taxes"), rate := rate, conditions := conditions }⟩
+def beachRooms : ResortTax := resortFlat "MiamiBeachResortTaxRooms" "Miami Beach resort tax: rooms" "City of Miami Beach's 4%" "mdc-miami-beach-resort-tax" "Miami Beach City Code ch. 102, art. IV" "rent" "room rent for six months or less." beachRoomRate
+def beachFood : ResortTax := resortFlat "MiamiBeachResortTaxFood" "Miami Beach resort tax: food and drink" "City of Miami Beach's 2%" "mdc-miami-beach-resort-tax" "Miami Beach City Code ch. 102, art. IV" "sales" "food and drink." beachFoodRate
+def balRooms : ResortTax := resortFlat "BalHarbourResortTaxRooms" "Bal Harbour resort tax: rooms" "Village of Bal Harbour's 4%" "mdc-bal-harbour-resort-tax" "Bal Harbour Village Code s. 18-29" "rent" "room rent." balRoomRate
+def balFood : ResortTax := resortFlat "BalHarbourResortTaxFood" "Bal Harbour resort tax: food and drink" "Village of Bal Harbour's 2%" "mdc-bal-harbour-resort-tax" "Bal Harbour Village Code s. 18-29" "sales" "retail food and drink." balFoodRate
   [⟨"The law requires this place of business to have a license from the Florida Department of Business and Professional Regulation", "Bal Harbour Village Code s. 18-29; Village schedule of fees, fiscal year 2027", "miami-dade/pubs/balharbour-fees-fy2027.txt",
     "Resort Tax on Food & Beverage 2% retail sale price of all items of food or beverages sold at retail, Sec. 18-29 at any place of business in the Village required by law to be licensed by the Florida Department of Business and Professional Regulation"⟩]
-def surfRooms : Flat := resortFlat "SurfsideResortTaxRooms" "Surfside resort tax: rooms" "Town of Surfside's 4%" "mdc-surfside-resort-tax" "Surfside Town Code s. 70-109" "rent" "room rent." surfRoomRate
-def surfFood : Flat := resortFlat "SurfsideResortTaxFood" "Surfside resort tax: food and drink" "Town of Surfside's 2%" "mdc-surfside-resort-tax" "Surfside Town Code s. 70-109" "sales" "food and drink sold at retail, including alcohol to take away." surfFoodRate
+def surfRooms : ResortTax := resortFlat "SurfsideResortTaxRooms" "Surfside resort tax: rooms" "Town of Surfside's 4%" "mdc-surfside-resort-tax" "Surfside Town Code s. 70-109" "rent" "room rent." surfRoomRate
+def surfFood : ResortTax := resortFlat "SurfsideResortTaxFood" "Surfside resort tax: food and drink" "Town of Surfside's 2%" "mdc-surfside-resort-tax" "Surfside Town Code s. 70-109" "sales" "retail food and drink." surfFoodRate
 
 def lodgingRecords : List String :=
   ["mdc-tourist-development-tax", "mdc-professional-sports-tax", "mdc-convention-development-tax", "mdc-miami-beach-resort-tax", "mdc-bal-harbour-resort-tax", "mdc-surfside-resort-tax"]
@@ -429,7 +440,7 @@ def roomTaxesLocal : Rule :=
 def salesTaxHere : Rule :=
   { fn := "MiamiDadeSalesTax", title := "Sales tax on a sale in Miami-Dade", jur := "miami-dade", cat := "sales", records := ["mdc-discretionary-sales-surtax", "fl-sales-tax-general", "fl-discretionary-surtax"]
     cite := "ss. 212.05, 212.054, 212.055, 212.12(10), Fla. Stat. (2026); Form DR-15DSS (2026)"
-    doc := "state sales tax of 6% plus Miami-Dade's 1% surtax on one sale that is taxed at the general rate. On a single item of tangible property the surtax stops at $5,000. Items sold together to one buyer count as a single item if they are normally sold in bulk or make up a working unit. A boat has a rule of its own."
+    doc := "state sales tax of 6% plus Miami-Dade's 1% surtax on one sale that is taxed at the general rate. On a single item of tangible property the surtax stops at $5,000. A boat has a rule of its own."
     conditions := [⟨"The state taxes this sale at its general rate of 6%: it is not electricity, a new mobile home or the use of a coin-operated amusement machine", "s. 212.05(1)(e)1.c., (h), (n), Fla. Stat. (2026)", "florida/statutes/txt/ch212.txt",
       "Electrical power or energy, except that the tax rate for charges for electrical power or energy is 4.35 percent."⟩]
     inputs := [amt "price" "Taxable sales price of the item, service or rental", ⟨"singleItem", "choice:No,Yes", 0, 1, "Is this a single item of tangible property, or items sold together that are normally sold in bulk or form one working unit?"⟩]
@@ -437,29 +448,37 @@ def salesTaxHere : Rule :=
 def roomTaxesAll : Rule :=
   { fn := "AllRoomTaxes", title := "State, county and city taxes on a room", jur := "miami-dade", cat := "excise", records := lodgingRecords ++ ["mdc-discretionary-sales-surtax", "fl-sales-tax-general"]
     cite := "ss. 125.0104, 212.03, 212.0305, 212.054, Fla. Stat. (2026); municipal resort tax codes"
-    doc := "the taxes on an ordinary taxable stay of six months or less: state sales tax with the county surtax (rounded together), plus each local lodging tax rounded separately. No tax is charged on another tax."
+    doc := "the taxes on an ordinary taxable stay: state sales tax with the county surtax (rounded together), plus each local lodging tax rounded separately. No tax is charged on another tax."
     conditions := lodgingConditions
     inputs := [rentInput, placeInput], body := salesTaxHere.app [v 0, 0] + roomTaxesLocal.app [v 0, v 1] }
 
 /-! ## Rules: food and drink -/
 
 def foodInput : Input := amt "sales" "Taxable sales of food and drink, before taxes"
+def foodPeriod : Input := choice "foodPeriod" "Which collection period applies to this sale? Annual changes take effect February 1. Skip the first review if open fewer than 45 days at year-end."
+  ["Annual test in force from February 1", "January with prior exemption", "January with prior collection",
+   "First 45 days of business", "After day 45 and exempt under the projection", "After day 45 and continuing collection"]
+
 def homelessTax : Rule :=
   { fn := "HomelessDomesticViolenceTax", title := "Homeless and domestic violence tax on food and drink", jur := "miami-dade", cat := "excise"
     records := ["mdc-food-beverage-homeless-tax"], cite := "s. 212.0306(1)(b), (2), Fla. Stat. (2026)"
-    doc := "the county's 1% tax on all food and drink sold by a place licensed to serve alcohol on the premises, other than a hotel or motel. Nothing is due if last calendar year's gross revenue was $400,000 or less, or in a resort-tax city."
-    inputs := [foodInput, amt "lastYearRevenue" "Gross revenue of the establishment in the previous calendar year", placeInput]
-    body := .ifEq (v 2) 0 (.ifLe (v 1) homelessLimit 0 (atRate (v 0) homelessRate)) 0 }
+    doc := "the county’s 1% food and drink tax. For the period after day 45 and before the first annual review, use the new business projection test."
+    inputs := [{ foodInput with doc := "Taxable food and drink sales excluding packaged alcohol for off-premises consumption and sales exempt from state tax" },
+      amt "lastYearRevenue" "Previous calendar year gross revenue for the annual test", placeInput, foodPeriod]
+    body := .ifEq (v 2) 0
+      (.letE "tax" (atRate (v 0) homelessRate) <|
+        .ifEq (v 3) 0 (.ifLe (v 1) homelessLimit 0 (v 4))
+          (.ifEq (v 3) 1 0 (.ifEq (v 3) 4 0 (v 4)))) 0 }
 def homelessStart : Rule :=
   { fn := "HomelessTaxNewBusinessMustContinue", title := "New restaurant: must it keep collecting the 1% tax?", jur := "miami-dade", cat := "excise", unit := "flag"
     records := ["mdc-food-beverage-homeless-tax"], cite := "s. 212.0306(2)(a)3., Fla. Stat. (2026)"
-    doc := "the start-up test for the 1% tax: 1 if a new establishment must keep collecting after its first 45 days, 0 if it may stop because its projected yearly revenue (45-day revenue / 45 x 365) is $400,000 or less."
+    doc := "the 1% startup projection. A result of 1 means continue collecting and 0 means collection may stop."
     inputs := [amt "first45Days" "Gross revenue of the first 45 days of business"]
     body := .ifLe (v 0 * yearDays) (homelessLimit * startDays) 0 1 }
 def hotelFoodTax : Rule :=
   { fn := "HotelFoodBeverageTax", title := "Tourist development surtax on hotel food and drink", jur := "miami-dade", cat := "excise"
     records := ["mdc-food-beverage-hotel-tax"], cite := "s. 212.0306(1)(a), (2)(d), Fla. Stat. (2026)"
-    doc := "the county's 2% tax on food and drink sold in a hotel or motel, with no revenue threshold. Not due in a resort-tax city."
+    doc := "the county’s 2% hotel food tax with no revenue threshold."
     inputs := [foodInput, placeInput], body := .ifEq (v 1) 0 (atRate (v 0) hotelFoodRate) 0 }
 
 /-! ## Rules: credits and penalties of collectors -/
@@ -467,7 +486,7 @@ def hotelFoodTax : Rule :=
 def dealerCredit : Rule :=
   { fn := "CountyTouristTaxDealerCredit", title := "Dealer's credit on county tourist and food taxes (low confidence)", jur := "miami-dade", cat := "excise"
     records := ["mdc-lodging-dealer-credit"], cite := "Miami-Dade County Code s. 29-51.4, as shown in the FY 2024-25 budget ordinance, item H"
-    doc := "the amount a dealer may keep for filing the county tourist tax return on time: 3% of the first $1,000 of tax and 1% of the rest. LOW CONFIDENCE: this is the code text printed in a 2024 ordinance; a county page that could not be opened is reported to apply the state rule instead (2.5% of the first $1,200). Confirm before relying on it."
+    doc := "the county dealer allowance of 3% of the first $1,000 of tax and 1% of the rest. LOW CONFIDENCE: this is the code text printed in a 2024 ordinance; a county page that could not be opened is reported to apply the state rule instead (2.5% of the first $1,200). Confirm before relying on it."
     inputs := [amt "taxDue" "County tax due on the return"]
     body := halfUp.app [.min (v 0) dealerLimit * (dealerFirst * (rateScale / 100)) + .max 0 (v 0 - dealerLimit) * dealerRest, rateScale] }
 def surfCredit : Rule :=
@@ -479,8 +498,8 @@ def surfCredit : Rule :=
     inputs := [amt "taxDue" "Resort tax due for the month"], body := .min (atRate (v 0) surfCreditRate) surfCreditCap }
 def balCredit : Flat :=
   { fn := "BalHarbourResortTaxCommission", title := "Bal Harbour resort tax: operator's commission", jur := "miami-dade", cat := "excise", records := ["mdc-bal-harbour-resort-tax"]
-    cite := "Bal Harbour Village resort tax packet (2023), item 5", doc := "the 2% of resort tax a Bal Harbour operator may keep for paying by the 20th, with no maximum. Nothing if the payment is late."
-    input := amt "taxDue" "Resort tax due for the month", rate := balCommission }
+    cite := "Bal Harbour Village resort tax packet (2023), item 5", doc := "the Bal Harbour commission of 2% per tax column, with no maximum."
+    input := amt "taxDue" "Monthly tax from one Line D column only, rooms or food and drink", rate := balCommission }
 
 /-- 0 on time, 1 late, 2 later than the 30th day after the tax became delinquent. -/
 def latenessInput : Input := choice "lateness" "When the tax was paid; the second penalty starts after the 30th day following the date it became delinquent" ["On time", "Up to 30 days delinquent", "More than 30 days delinquent"]
@@ -493,8 +512,8 @@ def surfPenalty : Rule := resortPenalty "SurfsideResortTaxLatePenalty" "Surfside
 def balPenalty : Rule := resortPenalty "BalHarbourResortTaxLatePenalty" "Bal Harbour" "mdc-bal-harbour-resort-tax" "Bal Harbour Village Code s. 18-38; resort tax packet (2023), item 7" balLateFirst balLateSecond
 def resortInterest (fn city record cite : String) (rate : Param) : Rule :=
   { fn := fn, title := city ++ " resort tax: interest", jur := "miami-dade", cat := "penalty", records := [record], cite := cite
-    doc := s!"{city} interest on late resort tax: 1% of the tax, without penalties, for each month or part of a month since it became delinquent. Rounded once."
-    inputs := [amt "tax" "Resort tax that was not paid on time", ⟨"months", "count", 0, 600, "Months of delinquency; a started month counts in full"⟩]
+    doc := s!"{city} interest on late resort tax: 1% of the tax for each month or part of a month since it became delinquent. Rounded once."
+    inputs := [amt "tax" "Unpaid resort tax excluding penalties", ⟨"months", "count", 0, 600, "Months of delinquency; a started month counts in full"⟩]
     body := atRate (v 0) (v 1 * rate) }
 def surfInterestRule : Rule := resortInterest "SurfsideResortTaxInterest" "Surfside" "mdc-surfside-resort-tax" "Surfside Town Code s. 70-117(d)" surfInterest
 def balInterestRule : Rule := resortInterest "BalHarbourResortTaxInterest" "Bal Harbour" "mdc-bal-harbour-resort-tax" "Bal Harbour Village resort tax packet (2023), item 7(d)" balInterest
@@ -510,25 +529,25 @@ def balFraudRule : Flat :=
 def deedState : PerHundred :=
   { fn := "MiamiDadeDeedStateTax", title := "Miami-Dade deed: state documentary stamp tax", jur := "miami-dade", cat := "transfer", records := ["mdc-documentary-surtax"], cite := "s. 201.02, Fla. Stat. (2026); Rule 12B-4.012, Fla. Admin. Code"
     doc := "the state documentary stamp tax on a deed to Miami-Dade property: 60 cents for each $100 of consideration or fraction of it (70 cents in every other county)."
-    input := amt "consideration" "Price paid, including any mortgage on the property", rate := deedStateRate }
+    input := amt "consideration" "Total consideration including promised payments, discharged obligations and encumbering debt, without double counting", rate := deedStateRate }
 def deedSurtax : PerHundred :=
   { fn := "MiamiDadeDeedSurtax", title := "Miami-Dade deed: county surtax", jur := "miami-dade", cat := "transfer", records := ["mdc-documentary-surtax", "fl-doc-stamp-miami-dade-surtax"], cite := "ss. 125.0167(1), 201.031(1), Fla. Stat. (2026)"
-    doc := "the county surtax on a deed to Miami-Dade property: 45 cents for each $100 of consideration or fraction of it. Not due if the deed transfers only a single-family residence. The surtax law is repealed from October 1, 2031."
-    input := amt "consideration" "Price paid, including any mortgage on the property", rate := deedSurtaxRate }
+    doc := "the county surtax of 45 cents per $100 of consideration or fraction thereof."
+    input := amt "consideration" "Total consideration including promised payments, discharged obligations and encumbering debt, without double counting", rate := deedSurtaxRate }
 def deedTotal : Rule :=
   { fn := "MiamiDadeDeedTax", title := "All stamp taxes on a Miami-Dade deed", jur := "miami-dade", cat := "transfer", records := ["mdc-documentary-surtax", "fl-doc-stamp-miami-dade-surtax"], cite := "ss. 125.0167(1), 201.02, 201.031(1), Fla. Stat. (2026); Rule 12B-4.012, Fla. Admin. Code"
     doc := "state stamp tax plus county surtax on a deed to Miami-Dade property: $1.05 for each $100 or fraction, or 60 cents if the deed transfers only a single-family residence (house, condominium or co-op unit)."
-    inputs := [amt "consideration" "Price paid, including any mortgage on the property", ⟨"onlyHome", "choice:No,Yes", 0, 1, "Does the deed transfer only a single-family residence?"⟩]
+    inputs := [amt "consideration" "Total consideration including promised payments, discharged obligations and encumbering debt, without double counting", ⟨"onlyHome", "choice:No,Yes", 0, 1, "Does the deed transfer only a single-family residence?"⟩]
     body := .ifEq (v 1) 1 (deedState.rule.app [v 0]) (deedState.rule.app [v 0] + deedSurtax.rule.app [v 0]) }
 
 def localFuel : Rated :=
   { fn := "MiamiDadeLocalFuelTax", title := "Miami-Dade local option fuel taxes", jur := "miami-dade", cat := "excise", records := ["mdc-local-option-gasoline-tax", "mdc-local-option-diesel-tax"]
     cite := "ss. 206.41, 206.87, 336.021, 336.025, Fla. Stat. (2026); Dept. of Revenue, 2026 Fuel Tax Rates"
     doc := "the county's local option taxes inside the pump price: 10 cents a gallon on gasoline (1 + 6 + 3) and 7 cents on undyed diesel (1 + 6). The county budget prints 5 cents for the last gasoline part; that is the legal maximum, and 3 cents is levied."
-    input := ⟨"gallons", "qty", 0, 1000000000000, "Gallons sold in the county, in hundredths of a gallon"⟩, kind := ("fuel", "Kind of fuel")
+    input := ⟨"gallons", "qty", 0, 1000000000000, "Net gallons for Miami-Dade delivery in hundredths of a gallon"⟩, kind := ("fuel", "Kind of fuel")
     first := ⟨"Gasoline", gasNinth, [gasOption, gasAdditional]⟩, rest := [⟨"Undyed diesel", dieselNinth, [dieselOption]⟩], per := ucentsPerCentHundredths }
 
-def chargesInput : Input := amt "charges" "Charges for the service on the bill, without the separately stated fuel adjustment charge"
+def chargesInput : Input := amt "charges" "Taxable payments received by the seller, excluding separately stated fuel adjustment charges"
 def utility (fn what : String) (rows : Item × List Item) (missing : String) : Rated :=
   { fn := fn, title := "Utility tax on " ++ what, jur := "miami-dade", cat := "excise", records := ["mdc-public-service-tax-unincorporated", "mdc-public-service-tax-municipal"]
     cite := "s. 166.231(1), Fla. Stat. (2026); Dept. of Revenue, Municipal Public Service Tax Database (November 24, 2026)"
@@ -544,9 +563,10 @@ def fuelOilTax : Rule :=
   { fn := "MiamiDadeUtilityTaxFuelOil", title := "Utility tax on fuel oil (places with a percentage rate)", jur := "miami-dade", cat := "excise", records := ["mdc-public-service-tax-unincorporated", "mdc-public-service-tax-municipal"]
     cite := "s. 166.231(2), Fla. Stat. (2026); Dept. of Revenue, Municipal Public Service Tax Database (November 24, 2026)"
     doc := "the public service tax on fuel oil or kerosene where the reported rate is a percentage: that percentage of the price, but never more than 4 cents a gallon. North Bay Village and South Miami have no entry and are left out."
-    inputs := [amt "charges" "Price of the fuel oil", ⟨"gallons", "qty", 0, 1000000000000, "Gallons bought, in hundredths of a gallon"⟩,
-      choice "place" "Municipality where the fuel oil is used" ((fuelOilRows.1 :: fuelOilRows.2).map (·.label))]
-    body := .letE "unitRate" (pickE (v 2) 0 fuelOilRows.1 fuelOilRows.2) (.min (atRate (v 0) (v 3)) (halfUp.app [v 1 * fuelOilCap, ucentsPerCentHundredths])) }
+    inputs := [amt "charges" "Taxable payments received for fuel oil or kerosene", ⟨"gallons", "qty", 0, 1000000000000, "Gallons bought, in hundredths of a gallon"⟩,
+      choice "place" "Municipality where the fuel oil is used" ((fuelOilRows.1 :: fuelOilRows.2).map (·.label)),
+      choice "engineUse" "Is this fuel oil or kerosene for an aircraft engine, aircraft propulsion or an internal combustion engine?" ["No", "Yes"]]
+    body := .ifEq (v 3) 1 0 <| .letE "unitRate" (pickE (v 2) 0 fuelOilRows.1 fuelOilRows.2) (.min (atRate (v 0) (v 4)) (halfUp.app [v 1 * fuelOilCap, ucentsPerCentHundredths])) }
 def fuelOilGallons : Rated :=
   { fn := "MiamiDadeUtilityTaxFuelOilPerGallon", title := "Utility tax on fuel oil (places with a rate per gallon)", jur := "miami-dade", cat := "excise", records := ["mdc-public-service-tax-municipal"]
     cite := "s. 166.231(2), Fla. Stat. (2026); Dept. of Revenue, Municipal Public Service Tax Database (November 24, 2026)", doc := "the public service tax on fuel oil or kerosene in the municipalities that reported 4 cents a gallon."
@@ -561,12 +581,12 @@ def communications : Rated :=
 
 def stormwater : Rule :=
   { fn := "MiamiDadeStormwaterFee", title := "Stormwater utility fee", jur := "miami-dade", cat := "fee", records := ["mdc-stormwater-utility-fee"], cite := "Miami-Dade County Implementing Order 4-87 (effective October 1, 2025)"
-    doc := "the county stormwater fee in the unincorporated area and El Portal: $7.50 a month for each equivalent residential unit (ERU). Take the number of units from the bill; the county's rule for fractions could not be read."
+    doc := "the county stormwater fee of $7.50 a month for each equivalent residential unit (ERU). Take the number of units from the bill; the county's rule for fractions could not be read."
     inputs := [⟨"units", "qty", 0, 1000000000, "Equivalent residential units on the bill, in hundredths of a unit"⟩, ⟨"months", "count", 0, 12, "Number of months"⟩]
     body := halfUp.app [v 0 * v 1 * stormRate, 100] }
 def connection : Rated :=
   { fn := "MiamiDadeWaterSewerConnectionCharge", title := "Water and sewer connection charge", jur := "miami-dade", cat := "fee", records := ["mdc-water-sewer-connection-charge"], cite := io110
-    doc := "the one-time county charge for new or increased water and sewer use, for each gallon of average daily use added. The county's table of gallons per day for each kind of building is not included."
+    doc := "the one-time charge for new or increased water and sewer use, for each gallon of average daily use added. The county's table of gallons per day for each kind of building is not included."
     input := ⟨"gallonsPerDay", "count", 0, 1000000000, "Average daily gallons added"⟩, kind := ("service", "What is being connected")
     first := ⟨"Water and sewer", waterCharge, [sewerCharge]⟩
     rest := [⟨"Water only", waterCharge, []⟩, ⟨"Sewer only", sewerCharge, []⟩, ⟨"Sewer with a graywater system", sewerGrayCharge, []⟩, ⟨"Water and sewer with a graywater system", waterCharge, [sewerGrayCharge]⟩]
@@ -577,8 +597,25 @@ def connection : Rated :=
 theorem touristTax_eval (x p : Int) : touristTax.run [x, p] = if p = 0 then (x * 2000 + 100000 / 2) / 100000 else 0 := rfl
 theorem sportsTax_eval (x p : Int) : sportsTax.run [x, p] = if p = 0 then (x * 1000 + 100000 / 2) / 100000 else 0 := rfl
 theorem conventionTax_eval (x p : Int) : conventionTax.run [x, p] = if p ≤ 1 then (x * 3000 + 100000 / 2) / 100000 else 0 := rfl
+/-- **The minimum applies to each transaction before cent rounding.**
+Law: Miami Beach resort tax exemptions, Bal Harbour packet item 4(a), Surfside Code s. 70-110.
+Says: each of the three cities charges zero below 50 cents, then 4% on rent or 2% on food rounded to the nearest cent.
+Why: at 49 cents the old rules charged two cents or one cent. The tests also guard the first taxable price.
+Covers: MiamiBeachResortTaxRooms, MiamiBeachResortTaxFood, BalHarbourResortTaxRooms, BalHarbourResortTaxFood, SurfsideResortTaxRooms, SurfsideResortTaxFood -/
+theorem resort_amount (x : Int) :
+    let rooms := if 50 ≤ x then (x * 4000 + 100000 / 2) / 100000 else 0
+    let food := if 50 ≤ x then (x * 2000 + 100000 / 2) / 100000 else 0
+    beachRooms.rule.run [x] = rooms ∧ balRooms.rule.run [x] = rooms ∧ surfRooms.rule.run [x] = rooms ∧
+    beachFood.rule.run [x] = food ∧ balFood.rule.run [x] = food ∧ surfFood.rule.run [x] = food := by
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem resort_edges :
+    beachRooms.rule.run [49] = 0 ∧ beachFood.rule.run [49] = 0 ∧ balRooms.rule.run [49] = 0 ∧
+    balFood.rule.run [49] = 0 ∧ surfRooms.rule.run [49] = 0 ∧ surfFood.rule.run [49] = 0 ∧
+    beachRooms.rule.run [50] = 2 ∧ surfFood.rule.run [50] = 1 := by decide +kernel
+
 theorem roomTaxesLocal_eval (x p : Int) : roomTaxesLocal.run [x, p] = touristTax.run [x, p] + sportsTax.run [x, p] + conventionTax.run [x, p] +
-    (if p = 1 then (x * 4000 + 100000 / 2) / 100000 else if p = 2 then (x * 4000 + 100000 / 2) / 100000 else if p = 3 then (x * 4000 + 100000 / 2) / 100000 else 0) := by
+    (if p = 1 then (if 50 ≤ x then (x * 4000 + 100000 / 2) / 100000 else 0) else if p = 2 then (if 50 ≤ x then (x * 4000 + 100000 / 2) / 100000 else 0) else if p = 3 then (if 50 ≤ x then (x * 4000 + 100000 / 2) / 100000 else 0) else 0) := by
   have e : roomTaxesLocal.run [x, p] = touristTax.run [x, p] + sportsTax.run [x, p] + conventionTax.run [x, p] +
       eval [x, p] (.ifEq (v 1) 1 (beachRooms.rule.app [v 0]) (.ifEq (v 1) 2 (balRooms.rule.app [v 0]) (.ifEq (v 1) 3 (surfRooms.rule.app [v 0]) 0))) := rfl
   rw [e]; rfl
@@ -601,20 +638,20 @@ theorem room_tax_areas (x : Int) :
 
 /-- **All taxes on a room: 13% in most of the county, 14% in Miami Beach, 11% in Bal Harbour and Surfside.**
 Law: 6% state tax (s. 212.03), 1% surtax (s. 212.054), and the local taxes above.
-Says: the sum of the separately rounded taxes is within two cents of 13% of the rent in most of the county, one and a half cents of 14% in Miami Beach and one cent of 11% in Bal Harbour and Surfside.
+Says: the sum of the separately rounded taxes is within two cents of 13% of the rent in most of the county, one and a half cents of 14% in Miami Beach and one cent of 11% in Bal Harbour and Surfside. Below 50 cents the city rates drop out, leaving 10% and 7% respectively.
 Why: these are the rates a hotel quotes. Two of the three differ from the usual 13%.
 Limits: the state tax and surtax are rounded together here, as in the state's rule for one sale. -/
 theorem room_total_rates (x : Int) :
     (100 * roomTaxesAll.run [x, 0] ≤ 13 * x + 200 ∧ 13 * x ≤ 100 * roomTaxesAll.run [x, 0] + 200) ∧
-    (100 * roomTaxesAll.run [x, 1] ≤ 14 * x + 150 ∧ 14 * x ≤ 100 * roomTaxesAll.run [x, 1] + 150) ∧
-    (100 * roomTaxesAll.run [x, 2] ≤ 11 * x + 100 ∧ 11 * x ≤ 100 * roomTaxesAll.run [x, 2] + 100) ∧ roomTaxesAll.run [x, 3] = roomTaxesAll.run [x, 2] := by
+    (100 * roomTaxesAll.run [x, 1] ≤ (10 * x + (if 50 ≤ x then 4 * x else 0)) + 150 ∧ (10 * x + (if 50 ≤ x then 4 * x else 0)) ≤ 100 * roomTaxesAll.run [x, 1] + 150) ∧
+    (100 * roomTaxesAll.run [x, 2] ≤ (7 * x + (if 50 ≤ x then 4 * x else 0)) + 100 ∧ (7 * x + (if 50 ≤ x then 4 * x else 0)) ≤ 100 * roomTaxesAll.run [x, 2] + 100) ∧ roomTaxesAll.run [x, 3] = roomTaxesAll.run [x, 2] := by
   have e0 : roomTaxesAll.run [x, 0] = (x * 6000 + x * 1000 + 100000 / 2) / 100000 +
       ((x * 2000 + 100000 / 2) / 100000 + (x * 1000 + 100000 / 2) / 100000 + (x * 3000 + 100000 / 2) / 100000 + 0) := rfl
-  have e1 : roomTaxesAll.run [x, 1] = (x * 6000 + x * 1000 + 100000 / 2) / 100000 + (0 + 0 + (x * 3000 + 100000 / 2) / 100000 + (x * 4000 + 100000 / 2) / 100000) := rfl
-  have e2 : roomTaxesAll.run [x, 2] = (x * 6000 + x * 1000 + 100000 / 2) / 100000 + (0 + 0 + 0 + (x * 4000 + 100000 / 2) / 100000) := rfl
-  have e3 : roomTaxesAll.run [x, 3] = (x * 6000 + x * 1000 + 100000 / 2) / 100000 + (0 + 0 + 0 + (x * 4000 + 100000 / 2) / 100000) := rfl
+  have e1 : roomTaxesAll.run [x, 1] = (x * 6000 + x * 1000 + 100000 / 2) / 100000 + (0 + 0 + (x * 3000 + 100000 / 2) / 100000 + (if 50 ≤ x then (x * 4000 + 100000 / 2) / 100000 else 0)) := rfl
+  have e2 : roomTaxesAll.run [x, 2] = (x * 6000 + x * 1000 + 100000 / 2) / 100000 + (0 + 0 + 0 + (if 50 ≤ x then (x * 4000 + 100000 / 2) / 100000 else 0)) := rfl
+  have e3 : roomTaxesAll.run [x, 3] = (x * 6000 + x * 1000 + 100000 / 2) / 100000 + (0 + 0 + 0 + (if 50 ≤ x then (x * 4000 + 100000 / 2) / 100000 else 0)) := rfl
   rw [e0, e1, e2, e3]
-  omega
+  split <;> omega
 
 /-- **Finding: three county taxes rounded separately are not one 6% tax. They differ by up to a cent, both ways.**
 Law: three separate levies (ss. 125.0104(3)(c), 125.0104(3)(l), 212.0305(4)(b)); no text found on rounding them together.
@@ -672,15 +709,30 @@ theorem salesTaxHere_correct (p s : Int) :
 
 /-! ## Theorems: food and drink -/
 
-theorem homelessTax_eval (x r p : Int) : homelessTax.run [x, r, p] = if p = 0 then (if r ≤ 40000000 then 0 else (x * 1000 + 100000 / 2) / 100000) else 0 := rfl
+/-- **Which food sales bear the one percent tax.**
+Law: s. 212.0306(2)(a)1.–3., (d). Annual changes start February 1. New businesses collect for 45 days.
+Says: the annual branch tests last year's revenue. January uses the prior status. Startups collect through day 45 and then use the projection result. Resort cities remain excluded in all periods.
+Why: a formerly exempt restaurant with $500,000 last year owes zero on a $100 January sale, then $1 in February. -/
+theorem homeless_period (x r p period : Int) :
+    homelessTax.run [x, r, p, period] =
+      if p = 0 then
+        if period = 0 then (if r ≤ 40000000 then 0 else (x * 1000 + 50000) / 100000)
+        else if period = 1 then 0 else if period = 4 then 0 else (x * 1000 + 50000) / 100000
+      else 0 := rfl
+
+theorem homeless_change :
+    homelessTax.run [10000, 50000000, 0, 1] = 0 ∧ homelessTax.run [10000, 50000000, 0, 0] = 100 ∧
+    homelessTax.run [10000, 0, 0, 2] = 100 ∧ homelessTax.run [10000, 0, 0, 3] = 100 := by decide +kernel
+
+theorem homelessTax_eval (x r p : Int) : homelessTax.run [x, r, p, 0] = if p = 0 then (if r ≤ 40000000 then 0 else (x * 1000 + 100000 / 2) / 100000) else 0 := rfl
 
 /-- **The 1% tax starts one cent above $400,000 of last year's revenue, and only outside the resort-tax cities.**
 Law: s. 212.0306(2)(a)1.: "gross annual revenues of $400,000 or less in the previous calendar year, are exempt"; (2)(d) for the cities.
 Says: at $400,000.00 or less nothing is due; at $400,000.01 the tax is the nearest cent to 1% of the sales; in Miami Beach, Bal Harbour and Surfside it is always zero.
 Why: the threshold is a cliff on revenue, not on taxable sales: crossing it by a cent makes every later sale taxable. "Less than" instead of "or less" would be wrong at the edge.
-Limits: a change of status takes effect on February 1 of the next year; the caller supplies the revenue year that governs the sale. -/
+Limits: this is the annual branch effective February 1. January and startup periods are covered by homeless_period. -/
 theorem homelessTax_correct (x r : Int) :
-    (r ≤ 40000000 → homelessTax.run [x, r, 0] = 0) ∧ (40000001 ≤ r → Nearest (homelessTax.run [x, r, 0]) (x * 1000) 100000) ∧ (∀ p, p ≠ 0 → homelessTax.run [x, r, p] = 0) := by
+    (r ≤ 40000000 → homelessTax.run [x, r, 0, 0] = 0) ∧ (40000001 ≤ r → Nearest (homelessTax.run [x, r, 0, 0]) (x * 1000) 100000) ∧ (∀ p, p ≠ 0 → homelessTax.run [x, r, p, 0] = 0) := by
   refine ⟨fun h => ?_, fun h => ?_, fun p h => ?_⟩
   · rw [homelessTax_eval, ite_eq_left rfl, ite_eq_left h]
   · rw [homelessTax_eval, ite_eq_left rfl, ite_eq_right (by omega)]
@@ -701,9 +753,9 @@ Law: s. 212.0306(2)(d): "Sales in cities or towns presently imposing a municipal
 Says: in the three cities both county food taxes are zero, whatever the sales and revenue. Elsewhere the hotel tax is the nearest cent to 2%.
 Why: charging both is an overcharge of up to 2% on every meal in those cities.
 Limits: a city may opt in to the 1% tax by ordinance and referendum. None was found for 2026. -/
-theorem food_tax_exclusive (x r p : Int) :
-    (p ≠ 0 → homelessTax.run [x, r, p] = 0 ∧ hotelFoodTax.run [x, p] = 0) ∧ Nearest (hotelFoodTax.run [x, 0]) (x * 2000) 100000 := by
-  refine ⟨fun h => ⟨(homelessTax_correct x r).2.2 p h, ?_⟩, halfUp_nearest (x * 2000) 100000 (by decide)⟩
+theorem food_tax_exclusive (x r p period : Int) :
+    (p ≠ 0 → homelessTax.run [x, r, p, period] = 0 ∧ hotelFoodTax.run [x, p] = 0) ∧ Nearest (hotelFoodTax.run [x, 0]) (x * 2000) 100000 := by
+  refine ⟨fun h => ⟨by rw [homeless_period, ite_eq_right h], ?_⟩, halfUp_nearest (x * 2000) 100000 (by decide)⟩
   show (if p = 0 then _ else (0 : Int)) = 0
   exact ite_eq_right h
 
@@ -833,26 +885,53 @@ theorem utility_rates_legal :
     (∀ f ∈ [electricTax, waterTax, naturalGasTax, lpGasTax, madeGasTax], ∀ i ∈ f.items, 0 ≤ i.value ∧ i.value ≤ utilityLimit.value) ∧
     (∀ i ∈ fuelOilRows.1 :: fuelOilRows.2, 0 ≤ i.value ∧ i.value ≤ utilityLimit.value) ∧ (∀ i ∈ fuelOilGallons.items, 0 ≤ i.value ∧ i.value ≤ fuelOilCap.value) := by decide +kernel
 
-theorem fuelOil_eval (c g s : Int) : fuelOilTax.run [c, g, s] =
+theorem fuelOil_eval (c g s : Int) : fuelOilTax.run [c, g, s, 0] =
     min (halfUp.run [c * pickV s 0 fuelOilRows.1 fuelOilRows.2, 100000]) (halfUp.run [g * 40000, 1000000]) := by
-  have h := eval_pick [c, g, s] (v 2) fuelOilRows.2 0 fuelOilRows.1
-  show min (halfUp.run [c * TaxKernel.eval [c, g, s] (pickE (v 2) 0 fuelOilRows.1 fuelOilRows.2), 100000]) _ = _
+  have h := eval_pick [c, g, s, 0] (v 2) fuelOilRows.2 0 fuelOilRows.1
+  show min (halfUp.run [c * TaxKernel.eval [c, g, s, 0] (pickE (v 2) 0 fuelOilRows.1 fuelOilRows.2), 100000]) _ = _
   rw [h]; rfl
 
 /-- **Fuel oil above 40 cents a gallon: the 10% rate never matters, the tax is 4 cents a gallon.**
 Law: s. 166.231(2): "fuel oil shall be taxed at a rate not to exceed 4 cents per gallon".
-Says: the tax is the smaller of the reported percentage of the price and 4 cents a gallon, each to the nearest cent. In the unincorporated area (10%), once the price is at least 40 cents a gallon, it equals the 4-cent amount, the
+Says: for non-engine use the tax is the smaller of the reported percentage of the price and 4 cents a gallon, each to the nearest cent. In the unincorporated area (10%), once the price is at least 40 cents a gallon, it equals the 4-cent amount, the
 same as in the cities that reported "$.04/gal".
 Why: taking the database's "10%" at face value would overcharge fuel oil about tenfold at current prices. -/
 theorem fuelOil_correct (c g : Int) (n : Nat) (h : n < (fuelOilRows.1 :: fuelOilRows.2).length) :
-    (∃ a b, Nearest a (c * ((fuelOilRows.1 :: fuelOilRows.2)[n]).value) 100000 ∧ Nearest b (g * 40000) 1000000 ∧ fuelOilTax.run [c, g, n] = min a b) ∧
-    (40 * g ≤ 100 * c → fuelOilTax.run [c, g, 0] = fuelOilGallons.rule.run [g, 0]) := by
+    (∃ a b, Nearest a (c * ((fuelOilRows.1 :: fuelOilRows.2)[n]).value) 100000 ∧ Nearest b (g * 40000) 1000000 ∧ fuelOilTax.run [c, g, n, 0] = min a b) ∧
+    (40 * g ≤ 100 * c → fuelOilTax.run [c, g, 0, 0] = fuelOilGallons.rule.run [g, 0]) := by
   have hg := pickV_get fuelOilRows.2 0 fuelOilRows.1 n h
   rw [Int.zero_add] at hg
   refine ⟨⟨_, _, halfUp_nearest _ _ (by decide), halfUp_nearest _ _ (by decide), by rw [fuelOil_eval, hg]⟩, fun hc => ?_⟩
-  have a : fuelOilTax.run [c, g, 0] = min ((c * 10000 + 100000 / 2) / 100000) ((g * 40000 + 1000000 / 2) / 1000000) := rfl
+  have a : fuelOilTax.run [c, g, 0, 0] = min ((c * 10000 + 100000 / 2) / 100000) ((g * 40000 + 1000000 / 2) / 1000000) := rfl
   have b : fuelOilGallons.rule.run [g, 0] = (g * 40000 + 1000000 / 2) / 1000000 := rfl
   rw [a, b]; omega
+
+/-- **Engine fuel is exempt before applying the gallon cap.**
+Law: s. 166.231(4)(a), aircraft engine fuel, propellant and internal combustion engine use.
+Says: every engine purchase owes zero. Otherwise the table percentage and four-cent cap apply.
+Why: 100 gallons of kerosene costing $300 for a Miami engine formerly incurred $4. -/
+theorem fuelOil_amount (c g s engine : Int) :
+    fuelOilTax.run [c, g, s, engine] =
+      if engine = 1 then 0 else
+        min ((c * pickV s 0 fuelOilRows.1 fuelOilRows.2 + 50000) / 100000) ((g * 40000 + 500000) / 1000000) := by
+  have h := eval_pick [c, g, s, engine] (v 2) fuelOilRows.2 0 fuelOilRows.1
+  show (if engine = 1 then 0 else min (halfUp.run [c * TaxKernel.eval [c, g, s, engine] (pickE (v 2) 0 fuelOilRows.1 fuelOilRows.2), 100000]) _) = _
+  rw [h]; rfl
+
+/-- **Fuel oil across all 26 percentage locations.**
+Law: Florida municipal public service tax table, November 24, 2026, and s. 166.231(2), (4)(a).
+Says: engine fuel is free, five places charge zero, Surfside charges 5% and all others charge 10%, subject to the gallon ceiling.
+Why: fixes the result without using the implementation’s rate table in the statement. -/
+theorem fuelOil_by_place (c g engine : Int) (n : Fin 26) :
+    fuelOilTax.run [c, g, n.val, engine] =
+      if engine = 1 then 0 else
+        let rate : Int := if n.val ∈ [3, 6, 7, 8, 11] then 0 else if n.val = 23 then 5000 else 10000
+        min ((c * rate + 50000) / 100000) ((g * 40000 + 500000) / 1000000) := by
+  have table : ∀ i : Fin 26, pickV i.val 0 fuelOilRows.1 fuelOilRows.2 =
+      (if i.val ∈ [3, 6, 7, 8, 11] then 0 else if i.val = 23 then 5000 else 10000) := by decide +kernel
+  rw [fuelOil_amount, table n]
+
+theorem fuelOil_engine_example : fuelOilTax.run [30000, 10000, 14, 1] = 0 := by decide +kernel
 
 /-- **Every row of the communications tax table adds up, and the rates run from 1.2% to 6.72%.**
 Law: Dept. of Revenue, TIP 25A19-02, Local Communications Services Tax Rate Table January 2026.
@@ -918,7 +997,7 @@ def localRules : List Rule :=
    deedState.rule, deedSurtax.rule, deedTotal, localFuel.rule, electricTax.rule, waterTax.rule, naturalGasTax.rule, lpGasTax.rule, madeGasTax.rule, fuelOilTax, fuelOilGallons.rule,
    communications.rule, stormwater, connection.rule]
 def localParams : List Param :=
-  [salesSurtax, touristRate, sportsRate, conventionRate, homelessRate, homelessLimit, startDays, yearDays, hotelFoodRate, beachRoomRate, beachFoodRate, balRoomRate, balFoodRate, surfRoomRate, surfFoodRate,
+  [resortMinimum, salesSurtax, touristRate, sportsRate, conventionRate, homelessRate, homelessLimit, startDays, yearDays, hotelFoodRate, beachRoomRate, beachFoodRate, balRoomRate, balFoodRate, surfRoomRate, surfFoodRate,
    surfCreditRate, surfCreditCap, surfLateFirst, surfLateSecond, surfFraud, surfInterest, balCommission, balLateFirst, balLateSecond, balFraud, balInterest, dealerFirst, dealerLimit, dealerRest,
    deedStateRate, deedSurtaxRate, gasNinth, gasOption, gasAdditional, dieselNinth, dieselOption, fuelOilCap, utilityLimit, stormRate, waterCharge, sewerCharge, sewerGrayCharge, cstConversion] ++
   cstRows.map (·.2.1) ++ cstRows.map (·.2.2) ++ electricTax.params ++ waterTax.params ++ naturalGasTax.params ++ lpGasTax.params ++ madeGasTax.params ++

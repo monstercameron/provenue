@@ -14,14 +14,14 @@ open TaxKernel
 def salesTaxCountyPart : Rule :=
   { salesTaxHere with
     fn := "MiamiDadeSalesTaxCountyPart", title := "County part of the sales tax in Miami-Dade"
-    doc := "the county's 1% surtax in the tax on one sale: tax collected less the state's 6% part. On a single item of tangible property, or items sold in bulk or as one working unit, it stops at $5,000 of the price."
+    doc := "the county's 1% surtax in the tax on one sale: tax collected less the state's 6% part. The single-item limit caps the surtax base at $5,000."
     body := salesTaxHere.app [v 0, v 1] - Florida.salesTaxState.app [v 0] }
 
 def boatHere : Rule :=
   { fn := "MiamiDadeBoatTax", title := "Sales tax on a boat in Miami-Dade", jur := "miami-dade", cat := "sales", records := ["fl-sales-boats", "mdc-discretionary-sales-surtax"]
     cite := Florida.boatTax.cite
     doc := "state sales tax and the county's 1% surtax on one boat sold in Miami-Dade. The surtax stops at $5,000 of the price and the whole tax at $18,000."
-    inputs := [amt "price" "Price of the boat, with a trailer on the same invoice"], body := Florida.boatTax.app [v 0, salesSurtax, 0] }
+    inputs := [amt "price" "Taxable price including any qualifying trailer"], body := Florida.boatTax.app [v 0, salesSurtax, 0] }
 
 /-- **The state's part and the county's part add up to the tax on the receipt, and the county's part is never negative.**
 Law: ss. 212.05(1)(a), 212.054, 212.12(10), Fla. Stat.: one rounding for the whole tax.

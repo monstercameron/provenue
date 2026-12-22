@@ -35,6 +35,8 @@ type SaleInput struct {
 	InHotel         bool  `json:"inHotel"`
 	ServesAlcohol   bool  `json:"servesAlcohol"`
 	RevenueLastYear Money `json:"revenueLastYear"`
+	// FoodPeriod selects the annual test (zero), January status or startup collection period.
+	FoodPeriod int64 `json:"foodPeriod,omitempty"`
 }
 
 // Sale is the tax to add to one sale.

@@ -20287,7 +20287,7 @@
    {
     "name": "pollutants_correct",
     "title": "Pollutants: the parts add up to 87 cents a barrel of petroleum and $5.059 a gallon of dry-cleaning fluid",
-    "says": "the rates of the six product lines are 87, 7 and 4 cents a barrel and 5.9 cents, 2.5 cents and $5.059 a gallon, and the tax is the nearest cent to quantity times that rate.",
+    "says": "the rates of the seven product lines are 87, 7 and 4 cents a barrel and 5.9 cents, 2.5 cents and $5.059 a gallon, plus a coastal-only category at 2 cents per barrel for qualifying exports and bunkering under s. 206.9941(2), (6), (7). The tax is the nearest cent to quantity times that rate.",
     "why": "which of the four taxes a product bears is the hard part of the return. Adding the wrong ones is the error this rules out: solvents do not bear the barrel taxes, and dry-cleaning fluid is taxed twice.",
     "limits": "the rates are those the Department of Revenue lists as in force; they move with the balances of three trust funds.",
     "file": "proofs/TaxKernel/Florida/Industry.lean"
@@ -21663,7 +21663,7 @@
    {
     "name": "tobaccoProducts_correct",
     "title": "Other tobacco: 85% of the wholesale price, whether tax and surcharge are rounded together or apart, to a cent",
-    "says": "the total is the nearest cent to 85% of the price; tax and surcharge rounded separately differ from it by at most one cent; it never falls as the price rises.",
+    "says": "on first taxable distribution the total is the nearest cent to 85% of the price; tax and surcharge rounded separately differ from it by at most one cent; it never falls as the price rises.",
     "why": "the federal tax is part of the base, so a rise of $1 in federal tax raises the Florida bill by 85 cents. Leaving it out of the price is the expensive mistake here.",
     "limits": "",
     "file": "proofs/TaxKernel/Florida/Industry.lean"
@@ -21693,7 +21693,7 @@
     "title": "Florida drinks tax: gallons times the rate for kind and strength, with each strength limit on the side the statute puts it",
     "says": "the tax is the nearest cent to quantity × rate, in gallons or in litres × 0.26417. 100 gallons of liquor cost $225.00 at 17.258%, $650.00 at 17.259%, still $650.00 at 55.780% and $953.00 at 55.781%. A nine-litre case of 40% liquor costs $15.45 and a case of table wine $5.35.",
     "why": "three limits, two of them inclusive on opposite sides. The Florida Tax Handbook prints the last one as \"55.780% or more\", which the statute does not say; the theorem follows the statute.",
-    "limits": "rounding happens once, on the total entered.",
+    "limits": "rounding happens once on taxable volume. Section 565.12(3) excludes qualifying military exchange sales, so those gallons do not enter the calculation.",
     "file": "proofs/TaxKernel/Florida/Industry.lean"
    },
    {
@@ -21994,7 +21994,7 @@
     "title": "Gaming fees: $2,250,000 a year for slots, $1,000 a card table, and equal shares of any shortfall",
     "says": "the yearly slot fees are $2,250,000, or $250,000 when the licence fee is waived. The shortfall share is the nearest cent to shortfall ÷ facilities and zero when there is no shortfall; all shares together differ from the shortfall by at most half a cent per facility.",
     "why": "a share is by head and not by revenue, so a small casino pays as much of the surcharge as a large one.",
-    "limits": "the statute also prints \"$3 million\" in the sentence before, about the first application; the $2 million follows the Florida Tax Handbook. The amount for 2008-2009 is not in the archive and is an input.",
+    "limits": "the statute also prints \"$3 million\" in the preceding sentence about both initial applications and renewals; the $2 million follows the Florida Tax Handbook. The amount for 2008-2009 is not in the archive and is an input.",
     "file": "proofs/TaxKernel/Florida/Industry.lean"
    }
   ],
@@ -22022,7 +22022,7 @@
     "title": "Gaming fees: $2,250,000 a year for slots, $1,000 a card table, and equal shares of any shortfall",
     "says": "the yearly slot fees are $2,250,000, or $250,000 when the licence fee is waived. The shortfall share is the nearest cent to shortfall ÷ facilities and zero when there is no shortfall; all shares together differ from the shortfall by at most half a cent per facility.",
     "why": "a share is by head and not by revenue, so a small casino pays as much of the surcharge as a large one.",
-    "limits": "the statute also prints \"$3 million\" in the sentence before, about the first application; the $2 million follows the Florida Tax Handbook. The amount for 2008-2009 is not in the archive and is an input.",
+    "limits": "the statute also prints \"$3 million\" in the preceding sentence about both initial applications and renewals; the $2 million follows the Florida Tax Handbook. The amount for 2008-2009 is not in the archive and is an input.",
     "file": "proofs/TaxKernel/Florida/Industry.lean"
    }
   ],
@@ -22107,7 +22107,7 @@
     "title": "Gaming fees: $2,250,000 a year for slots, $1,000 a card table, and equal shares of any shortfall",
     "says": "the yearly slot fees are $2,250,000, or $250,000 when the licence fee is waived. The shortfall share is the nearest cent to shortfall ÷ facilities and zero when there is no shortfall; all shares together differ from the shortfall by at most half a cent per facility.",
     "why": "a share is by head and not by revenue, so a small casino pays as much of the surcharge as a large one.",
-    "limits": "the statute also prints \"$3 million\" in the sentence before, about the first application; the $2 million follows the Florida Tax Handbook. The amount for 2008-2009 is not in the archive and is an input.",
+    "limits": "the statute also prints \"$3 million\" in the preceding sentence about both initial applications and renewals; the $2 million follows the Florida Tax Handbook. The amount for 2008-2009 is not in the archive and is an input.",
     "file": "proofs/TaxKernel/Florida/Industry.lean"
    }
   ],
@@ -22128,7 +22128,7 @@
     "title": "Vehicle dealers: $2 a vehicle and $27 a plate, exactly",
     "says": "500 vehicles cost $1,000 and 10 plates $270; counts of two periods can be added before or after the calculation.",
     "why": "both are plain counts, so what matters is the unit and that returns for parts of a year add up.",
-    "limits": "which vehicles count is decided by whoever types the number.",
+    "limits": "the counts include only covered consumers and dealer plates purchased under s. 320.08(12). An ordinary six-month lease with repair liability alone does not qualify. A lease-purchase agreement qualifies without the one-year test.",
     "file": "proofs/TaxKernel/Florida/Industry.lean"
    }
   ],
@@ -22149,7 +22149,7 @@
     "title": "Vehicle dealers: $2 a vehicle and $27 a plate, exactly",
     "says": "500 vehicles cost $1,000 and 10 plates $270; counts of two periods can be added before or after the calculation.",
     "why": "both are plain counts, so what matters is the unit and that returns for parts of a year add up.",
-    "limits": "which vehicles count is decided by whoever types the number.",
+    "limits": "the counts include only covered consumers and dealer plates purchased under s. 320.08(12). An ordinary six-month lease with repair liability alone does not qualify. A lease-purchase agreement qualifies without the one-year test.",
     "file": "proofs/TaxKernel/Florida/Industry.lean"
    }
   ],
@@ -25237,39 +25237,30 @@
  "MiamiBeachResortTaxRooms": {
   "theorems": [
    {
+    "name": "resort_amount",
+    "title": "The minimum applies to each transaction before cent rounding",
+    "says": "each of the three cities charges zero below 50 cents, then 4% on rent or 2% on food rounded to the nearest cent.",
+    "why": "at 49 cents the old rules charged two cents or one cent. The tests also guard the first taxable price.",
+    "limits": "",
+    "file": "proofs/TaxKernel/MiamiDade/Local.lean"
+   },
+   {
     "name": "city_rates",
     "title": "Each city's resort tax, credit and fraud penalty uses the rate of its own code",
     "says": "worked amounts on $1,000.00, written from the words of the codes and not from the constants: $40.00 on rooms and $20.00 on food and drink in each of the three cities; $20.00 kept by a Bal Harbour operator who pays on time; $250.00 for fraud in Surfside and in Bal Harbour. A deed for $1,000.00 owes $6.00 state tax and $4.50 surtax.",
     "why": "these rules share proofs that hold for any rate. They would accept 4% on a restaurant meal, twice the tax. The need was found by planting such faults (bench/mutation).",
     "limits": "",
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
-   },
-   {
-    "name": "Flat.correct",
-    "title": "Every flat-rate tax is its rate times the amount, to the nearest cent",
-    "says": "for every amount, the result is the unique whole number of cents nearest to amount times rate, halves up.",
-    "why": "one proof covers every present and future member, so the only thing left to check for a new flat tax is its citation.",
-    "limits": "says nothing about what belongs in the amount.",
-    "file": "proofs/TaxKernel/Families.lean"
-   },
-   {
-    "name": "Flat.nonneg_mono",
-    "title": "Flat-rate taxes are never negative and grow with the amount",
-    "says": "a non-negative amount gives a non-negative tax, and a larger amount never gives a smaller tax.",
-    "why": "these are the two properties published studies of tax software test for (\"metamorphic\" properties); here they are proved for all inputs.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
-   },
-   {
-    "name": "Flat.split",
-    "title": "Splitting an invoice moves a flat-rate tax by at most one cent",
-    "says": "tax on a + b differs from tax on a plus tax on b by no more than one cent.",
-    "why": "shows that splitting transactions is not a way to avoid (or be overcharged) tax, and quantifies the choice that Florida law leaves open.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
    }
   ],
   "constants": [
+   {
+    "name": "mdcResortMinimum",
+    "shown": "$0.50",
+    "cite": "Miami Beach resort tax guide (2024), exemptions; Bal Harbour packet item 4(a); Surfside s. 70-110",
+    "source": "miami-dade/pubs/miamibeach-resort-tax-2024.txt",
+    "quote": "Any transaction involving rent or sales price of less than $0.50"
+   },
    {
     "name": "mdcMiamiBeachRoomRate",
     "shown": "4%",
@@ -25282,39 +25273,30 @@
  "MiamiBeachResortTaxFood": {
   "theorems": [
    {
+    "name": "resort_amount",
+    "title": "The minimum applies to each transaction before cent rounding",
+    "says": "each of the three cities charges zero below 50 cents, then 4% on rent or 2% on food rounded to the nearest cent.",
+    "why": "at 49 cents the old rules charged two cents or one cent. The tests also guard the first taxable price.",
+    "limits": "",
+    "file": "proofs/TaxKernel/MiamiDade/Local.lean"
+   },
+   {
     "name": "city_rates",
     "title": "Each city's resort tax, credit and fraud penalty uses the rate of its own code",
     "says": "worked amounts on $1,000.00, written from the words of the codes and not from the constants: $40.00 on rooms and $20.00 on food and drink in each of the three cities; $20.00 kept by a Bal Harbour operator who pays on time; $250.00 for fraud in Surfside and in Bal Harbour. A deed for $1,000.00 owes $6.00 state tax and $4.50 surtax.",
     "why": "these rules share proofs that hold for any rate. They would accept 4% on a restaurant meal, twice the tax. The need was found by planting such faults (bench/mutation).",
     "limits": "",
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
-   },
-   {
-    "name": "Flat.correct",
-    "title": "Every flat-rate tax is its rate times the amount, to the nearest cent",
-    "says": "for every amount, the result is the unique whole number of cents nearest to amount times rate, halves up.",
-    "why": "one proof covers every present and future member, so the only thing left to check for a new flat tax is its citation.",
-    "limits": "says nothing about what belongs in the amount.",
-    "file": "proofs/TaxKernel/Families.lean"
-   },
-   {
-    "name": "Flat.nonneg_mono",
-    "title": "Flat-rate taxes are never negative and grow with the amount",
-    "says": "a non-negative amount gives a non-negative tax, and a larger amount never gives a smaller tax.",
-    "why": "these are the two properties published studies of tax software test for (\"metamorphic\" properties); here they are proved for all inputs.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
-   },
-   {
-    "name": "Flat.split",
-    "title": "Splitting an invoice moves a flat-rate tax by at most one cent",
-    "says": "tax on a + b differs from tax on a plus tax on b by no more than one cent.",
-    "why": "shows that splitting transactions is not a way to avoid (or be overcharged) tax, and quantifies the choice that Florida law leaves open.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
    }
   ],
   "constants": [
+   {
+    "name": "mdcResortMinimum",
+    "shown": "$0.50",
+    "cite": "Miami Beach resort tax guide (2024), exemptions; Bal Harbour packet item 4(a); Surfside s. 70-110",
+    "source": "miami-dade/pubs/miamibeach-resort-tax-2024.txt",
+    "quote": "Any transaction involving rent or sales price of less than $0.50"
+   },
    {
     "name": "mdcMiamiBeachFoodRate",
     "shown": "2%",
@@ -25327,39 +25309,30 @@
  "BalHarbourResortTaxRooms": {
   "theorems": [
    {
+    "name": "resort_amount",
+    "title": "The minimum applies to each transaction before cent rounding",
+    "says": "each of the three cities charges zero below 50 cents, then 4% on rent or 2% on food rounded to the nearest cent.",
+    "why": "at 49 cents the old rules charged two cents or one cent. The tests also guard the first taxable price.",
+    "limits": "",
+    "file": "proofs/TaxKernel/MiamiDade/Local.lean"
+   },
+   {
     "name": "city_rates",
     "title": "Each city's resort tax, credit and fraud penalty uses the rate of its own code",
     "says": "worked amounts on $1,000.00, written from the words of the codes and not from the constants: $40.00 on rooms and $20.00 on food and drink in each of the three cities; $20.00 kept by a Bal Harbour operator who pays on time; $250.00 for fraud in Surfside and in Bal Harbour. A deed for $1,000.00 owes $6.00 state tax and $4.50 surtax.",
     "why": "these rules share proofs that hold for any rate. They would accept 4% on a restaurant meal, twice the tax. The need was found by planting such faults (bench/mutation).",
     "limits": "",
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
-   },
-   {
-    "name": "Flat.correct",
-    "title": "Every flat-rate tax is its rate times the amount, to the nearest cent",
-    "says": "for every amount, the result is the unique whole number of cents nearest to amount times rate, halves up.",
-    "why": "one proof covers every present and future member, so the only thing left to check for a new flat tax is its citation.",
-    "limits": "says nothing about what belongs in the amount.",
-    "file": "proofs/TaxKernel/Families.lean"
-   },
-   {
-    "name": "Flat.nonneg_mono",
-    "title": "Flat-rate taxes are never negative and grow with the amount",
-    "says": "a non-negative amount gives a non-negative tax, and a larger amount never gives a smaller tax.",
-    "why": "these are the two properties published studies of tax software test for (\"metamorphic\" properties); here they are proved for all inputs.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
-   },
-   {
-    "name": "Flat.split",
-    "title": "Splitting an invoice moves a flat-rate tax by at most one cent",
-    "says": "tax on a + b differs from tax on a plus tax on b by no more than one cent.",
-    "why": "shows that splitting transactions is not a way to avoid (or be overcharged) tax, and quantifies the choice that Florida law leaves open.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
    }
   ],
   "constants": [
+   {
+    "name": "mdcResortMinimum",
+    "shown": "$0.50",
+    "cite": "Miami Beach resort tax guide (2024), exemptions; Bal Harbour packet item 4(a); Surfside s. 70-110",
+    "source": "miami-dade/pubs/miamibeach-resort-tax-2024.txt",
+    "quote": "Any transaction involving rent or sales price of less than $0.50"
+   },
    {
     "name": "mdcBalHarbourRoomRate",
     "shown": "4%",
@@ -25372,39 +25345,30 @@
  "BalHarbourResortTaxFood": {
   "theorems": [
    {
+    "name": "resort_amount",
+    "title": "The minimum applies to each transaction before cent rounding",
+    "says": "each of the three cities charges zero below 50 cents, then 4% on rent or 2% on food rounded to the nearest cent.",
+    "why": "at 49 cents the old rules charged two cents or one cent. The tests also guard the first taxable price.",
+    "limits": "",
+    "file": "proofs/TaxKernel/MiamiDade/Local.lean"
+   },
+   {
     "name": "city_rates",
     "title": "Each city's resort tax, credit and fraud penalty uses the rate of its own code",
     "says": "worked amounts on $1,000.00, written from the words of the codes and not from the constants: $40.00 on rooms and $20.00 on food and drink in each of the three cities; $20.00 kept by a Bal Harbour operator who pays on time; $250.00 for fraud in Surfside and in Bal Harbour. A deed for $1,000.00 owes $6.00 state tax and $4.50 surtax.",
     "why": "these rules share proofs that hold for any rate. They would accept 4% on a restaurant meal, twice the tax. The need was found by planting such faults (bench/mutation).",
     "limits": "",
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
-   },
-   {
-    "name": "Flat.correct",
-    "title": "Every flat-rate tax is its rate times the amount, to the nearest cent",
-    "says": "for every amount, the result is the unique whole number of cents nearest to amount times rate, halves up.",
-    "why": "one proof covers every present and future member, so the only thing left to check for a new flat tax is its citation.",
-    "limits": "says nothing about what belongs in the amount.",
-    "file": "proofs/TaxKernel/Families.lean"
-   },
-   {
-    "name": "Flat.nonneg_mono",
-    "title": "Flat-rate taxes are never negative and grow with the amount",
-    "says": "a non-negative amount gives a non-negative tax, and a larger amount never gives a smaller tax.",
-    "why": "these are the two properties published studies of tax software test for (\"metamorphic\" properties); here they are proved for all inputs.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
-   },
-   {
-    "name": "Flat.split",
-    "title": "Splitting an invoice moves a flat-rate tax by at most one cent",
-    "says": "tax on a + b differs from tax on a plus tax on b by no more than one cent.",
-    "why": "shows that splitting transactions is not a way to avoid (or be overcharged) tax, and quantifies the choice that Florida law leaves open.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
    }
   ],
   "constants": [
+   {
+    "name": "mdcResortMinimum",
+    "shown": "$0.50",
+    "cite": "Miami Beach resort tax guide (2024), exemptions; Bal Harbour packet item 4(a); Surfside s. 70-110",
+    "source": "miami-dade/pubs/miamibeach-resort-tax-2024.txt",
+    "quote": "Any transaction involving rent or sales price of less than $0.50"
+   },
    {
     "name": "mdcBalHarbourFoodRate",
     "shown": "2%",
@@ -25417,39 +25381,30 @@
  "SurfsideResortTaxRooms": {
   "theorems": [
    {
+    "name": "resort_amount",
+    "title": "The minimum applies to each transaction before cent rounding",
+    "says": "each of the three cities charges zero below 50 cents, then 4% on rent or 2% on food rounded to the nearest cent.",
+    "why": "at 49 cents the old rules charged two cents or one cent. The tests also guard the first taxable price.",
+    "limits": "",
+    "file": "proofs/TaxKernel/MiamiDade/Local.lean"
+   },
+   {
     "name": "city_rates",
     "title": "Each city's resort tax, credit and fraud penalty uses the rate of its own code",
     "says": "worked amounts on $1,000.00, written from the words of the codes and not from the constants: $40.00 on rooms and $20.00 on food and drink in each of the three cities; $20.00 kept by a Bal Harbour operator who pays on time; $250.00 for fraud in Surfside and in Bal Harbour. A deed for $1,000.00 owes $6.00 state tax and $4.50 surtax.",
     "why": "these rules share proofs that hold for any rate. They would accept 4% on a restaurant meal, twice the tax. The need was found by planting such faults (bench/mutation).",
     "limits": "",
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
-   },
-   {
-    "name": "Flat.correct",
-    "title": "Every flat-rate tax is its rate times the amount, to the nearest cent",
-    "says": "for every amount, the result is the unique whole number of cents nearest to amount times rate, halves up.",
-    "why": "one proof covers every present and future member, so the only thing left to check for a new flat tax is its citation.",
-    "limits": "says nothing about what belongs in the amount.",
-    "file": "proofs/TaxKernel/Families.lean"
-   },
-   {
-    "name": "Flat.nonneg_mono",
-    "title": "Flat-rate taxes are never negative and grow with the amount",
-    "says": "a non-negative amount gives a non-negative tax, and a larger amount never gives a smaller tax.",
-    "why": "these are the two properties published studies of tax software test for (\"metamorphic\" properties); here they are proved for all inputs.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
-   },
-   {
-    "name": "Flat.split",
-    "title": "Splitting an invoice moves a flat-rate tax by at most one cent",
-    "says": "tax on a + b differs from tax on a plus tax on b by no more than one cent.",
-    "why": "shows that splitting transactions is not a way to avoid (or be overcharged) tax, and quantifies the choice that Florida law leaves open.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
    }
   ],
   "constants": [
+   {
+    "name": "mdcResortMinimum",
+    "shown": "$0.50",
+    "cite": "Miami Beach resort tax guide (2024), exemptions; Bal Harbour packet item 4(a); Surfside s. 70-110",
+    "source": "miami-dade/pubs/miamibeach-resort-tax-2024.txt",
+    "quote": "Any transaction involving rent or sales price of less than $0.50"
+   },
    {
     "name": "mdcSurfsideRoomRate",
     "shown": "four percent",
@@ -25462,39 +25417,30 @@
  "SurfsideResortTaxFood": {
   "theorems": [
    {
+    "name": "resort_amount",
+    "title": "The minimum applies to each transaction before cent rounding",
+    "says": "each of the three cities charges zero below 50 cents, then 4% on rent or 2% on food rounded to the nearest cent.",
+    "why": "at 49 cents the old rules charged two cents or one cent. The tests also guard the first taxable price.",
+    "limits": "",
+    "file": "proofs/TaxKernel/MiamiDade/Local.lean"
+   },
+   {
     "name": "city_rates",
     "title": "Each city's resort tax, credit and fraud penalty uses the rate of its own code",
     "says": "worked amounts on $1,000.00, written from the words of the codes and not from the constants: $40.00 on rooms and $20.00 on food and drink in each of the three cities; $20.00 kept by a Bal Harbour operator who pays on time; $250.00 for fraud in Surfside and in Bal Harbour. A deed for $1,000.00 owes $6.00 state tax and $4.50 surtax.",
     "why": "these rules share proofs that hold for any rate. They would accept 4% on a restaurant meal, twice the tax. The need was found by planting such faults (bench/mutation).",
     "limits": "",
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
-   },
-   {
-    "name": "Flat.correct",
-    "title": "Every flat-rate tax is its rate times the amount, to the nearest cent",
-    "says": "for every amount, the result is the unique whole number of cents nearest to amount times rate, halves up.",
-    "why": "one proof covers every present and future member, so the only thing left to check for a new flat tax is its citation.",
-    "limits": "says nothing about what belongs in the amount.",
-    "file": "proofs/TaxKernel/Families.lean"
-   },
-   {
-    "name": "Flat.nonneg_mono",
-    "title": "Flat-rate taxes are never negative and grow with the amount",
-    "says": "a non-negative amount gives a non-negative tax, and a larger amount never gives a smaller tax.",
-    "why": "these are the two properties published studies of tax software test for (\"metamorphic\" properties); here they are proved for all inputs.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
-   },
-   {
-    "name": "Flat.split",
-    "title": "Splitting an invoice moves a flat-rate tax by at most one cent",
-    "says": "tax on a + b differs from tax on a plus tax on b by no more than one cent.",
-    "why": "shows that splitting transactions is not a way to avoid (or be overcharged) tax, and quantifies the choice that Florida law leaves open.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
    }
   ],
   "constants": [
+   {
+    "name": "mdcResortMinimum",
+    "shown": "$0.50",
+    "cite": "Miami Beach resort tax guide (2024), exemptions; Bal Harbour packet item 4(a); Surfside s. 70-110",
+    "source": "miami-dade/pubs/miamibeach-resort-tax-2024.txt",
+    "quote": "Any transaction involving rent or sales price of less than $0.50"
+   },
    {
     "name": "mdcSurfsideFoodRate",
     "shown": "two percent",
@@ -25516,6 +25462,13 @@
    }
   ],
   "constants": [
+   {
+    "name": "mdcResortMinimum",
+    "shown": "$0.50",
+    "cite": "Miami Beach resort tax guide (2024), exemptions; Bal Harbour packet item 4(a); Surfside s. 70-110",
+    "source": "miami-dade/pubs/miamibeach-resort-tax-2024.txt",
+    "quote": "Any transaction involving rent or sales price of less than $0.50"
+   },
    {
     "name": "mdcMiamiBeachRoomRate",
     "shown": "4%",
@@ -25616,7 +25569,7 @@
    {
     "name": "room_total_rates",
     "title": "All taxes on a room: 13% in most of the county, 14% in Miami Beach, 11% in Bal Harbour and Surfside",
-    "says": "the sum of the separately rounded taxes is within two cents of 13% of the rent in most of the county, one and a half cents of 14% in Miami Beach and one cent of 11% in Bal Harbour and Surfside.",
+    "says": "the sum of the separately rounded taxes is within two cents of 13% of the rent in most of the county, one and a half cents of 14% in Miami Beach and one cent of 11% in Bal Harbour and Surfside. Below 50 cents the city rates drop out, leaving 10% and 7% respectively.",
     "why": "these are the rates a hotel quotes. Two of the three differ from the usual 13%.",
     "limits": "the state tax and surtax are rounded together here, as in the state's rule for one sale.",
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
@@ -25651,6 +25604,13 @@
     "cite": "s. 212.05(1)(a)1.a., Fla. Stat. (2026)",
     "source": "florida/statutes/txt/ch212.txt",
     "quote": "At the rate of 6 percent of the sales price of each item or article of tangible personal property when sold at retail in this state"
+   },
+   {
+    "name": "mdcResortMinimum",
+    "shown": "$0.50",
+    "cite": "Miami Beach resort tax guide (2024), exemptions; Bal Harbour packet item 4(a); Surfside s. 70-110",
+    "source": "miami-dade/pubs/miamibeach-resort-tax-2024.txt",
+    "quote": "Any transaction involving rent or sales price of less than $0.50"
    },
    {
     "name": "mdcMiamiBeachRoomRate",
@@ -25699,11 +25659,19 @@
  "HomelessDomesticViolenceTax": {
   "theorems": [
    {
+    "name": "homeless_period",
+    "title": "Which food sales bear the one percent tax",
+    "says": "the annual branch tests last year's revenue. January uses the prior status. Startups collect through day 45 and then use the projection result. Resort cities remain excluded in all periods.",
+    "why": "a formerly exempt restaurant with $500,000 last year owes zero on a $100 January sale, then $1 in February.",
+    "limits": "",
+    "file": "proofs/TaxKernel/MiamiDade/Local.lean"
+   },
+   {
     "name": "homelessTax_correct",
     "title": "The 1% tax starts one cent above $400,000 of last year's revenue, and only outside the resort-tax cities",
     "says": "at $400,000.00 or less nothing is due; at $400,000.01 the tax is the nearest cent to 1% of the sales; in Miami Beach, Bal Harbour and Surfside it is always zero.",
     "why": "the threshold is a cliff on revenue, not on taxable sales: crossing it by a cent makes every later sale taxable. \"Less than\" instead of \"or less\" would be wrong at the edge.",
-    "limits": "a change of status takes effect on February 1 of the next year; the caller supplies the revenue year that governs the sale.",
+    "limits": "this is the annual branch effective February 1. January and startup periods are covered by homeless_period.",
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
    },
    {
@@ -25717,18 +25685,18 @@
   ],
   "constants": [
    {
-    "name": "mdcHomelessTaxRevenueLimit",
-    "shown": "$400,000",
-    "cite": "s. 212.0306(2)(a)1., Fla. Stat. (2026)",
-    "source": "florida/statutes/txt/ch212.txt",
-    "quote": "that had gross annual revenues of $400,000 or less in the previous calendar year, are exempt from the tax authorized by paragraph (1)(b)"
-   },
-   {
     "name": "mdcHomelessTaxRate",
     "shown": "1 percent",
     "cite": "s. 212.0306(1)(b), Fla. Stat. (2026)",
     "source": "florida/statutes/txt/ch212.txt",
     "quote": "At the rate of 1 percent on the sale of food, beverages, or alcoholic beverages in establishments that are licensed by the state to sell alcoholic beverages for consumption on the premises, except for hotels and motels"
+   },
+   {
+    "name": "mdcHomelessTaxRevenueLimit",
+    "shown": "$400,000",
+    "cite": "s. 212.0306(2)(a)1., Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch212.txt",
+    "quote": "that had gross annual revenues of $400,000 or less in the previous calendar year, are exempt from the tax authorized by paragraph (1)(b)"
    }
   ]
  },
@@ -27652,8 +27620,24 @@
    {
     "name": "fuelOil_correct",
     "title": "Fuel oil above 40 cents a gallon: the 10% rate never matters, the tax is 4 cents a gallon",
-    "says": "the tax is the smaller of the reported percentage of the price and 4 cents a gallon, each to the nearest cent. In the unincorporated area (10%), once the price is at least 40 cents a gallon, it equals the 4-cent amount, the same as in the cities that reported \"$.04/gal\".",
+    "says": "for non-engine use the tax is the smaller of the reported percentage of the price and 4 cents a gallon, each to the nearest cent. In the unincorporated area (10%), once the price is at least 40 cents a gallon, it equals the 4-cent amount, the same as in the cities that reported \"$.04/gal\".",
     "why": "taking the database's \"10%\" at face value would overcharge fuel oil about tenfold at current prices.",
+    "limits": "",
+    "file": "proofs/TaxKernel/MiamiDade/Local.lean"
+   },
+   {
+    "name": "fuelOil_amount",
+    "title": "Engine fuel is exempt before applying the gallon cap",
+    "says": "every engine purchase owes zero. Otherwise the table percentage and four-cent cap apply.",
+    "why": "100 gallons of kerosene costing $300 for a Miami engine formerly incurred $4.",
+    "limits": "",
+    "file": "proofs/TaxKernel/MiamiDade/Local.lean"
+   },
+   {
+    "name": "fuelOil_by_place",
+    "title": "Fuel oil across all 26 percentage locations",
+    "says": "engine fuel is free, five places charge zero, Surfside charges 5% and all others charge 10%, subject to the gallon ceiling.",
+    "why": "fixes the result without using the implementation’s rate table in the statement.",
     "limits": "",
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
    }
@@ -27863,7 +27847,7 @@
    {
     "name": "fuelOil_correct",
     "title": "Fuel oil above 40 cents a gallon: the 10% rate never matters, the tax is 4 cents a gallon",
-    "says": "the tax is the smaller of the reported percentage of the price and 4 cents a gallon, each to the nearest cent. In the unincorporated area (10%), once the price is at least 40 cents a gallon, it equals the 4-cent amount, the same as in the cities that reported \"$.04/gal\".",
+    "says": "for non-engine use the tax is the smaller of the reported percentage of the price and 4 cents a gallon, each to the nearest cent. In the unincorporated area (10%), once the price is at least 40 cents a gallon, it equals the 4-cent amount, the same as in the cities that reported \"$.04/gal\".",
     "why": "taking the database's \"10%\" at face value would overcharge fuel oil about tenfold at current prices.",
     "limits": "",
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
@@ -28320,9 +28304,9 @@
    },
    {
     "name": "transfer_county",
-    "title": "For county receipts the $3 minimum never applies",
-    "says": "for every category, area and size in the schedule, the transfer fee is above the $3 minimum: the smaller of $25 and 10% of the tax.",
-    "why": "connects two rules. It shows that one branch of the transfer fee is dead for the county and exists only for other governments' receipts.",
+    "title": "The maximum county transfer fee clears the $3 floor",
+    "says": "for every category, area and size in the schedule, the maximum transfer fee is the smaller of $25 and 10% of the tax rounded to cents.",
+    "why": "the county schedule already puts the maximum charge above the floor. A lower local charge can still trigger the floor.",
     "limits": "relies on the 2012 amounts.",
     "file": "proofs/TaxKernel/MiamiDade/BusinessTax.lean"
    }
@@ -28918,8 +28902,16 @@
  "LocalBusinessTaxTransferFee": {
   "theorems": [
    {
+    "name": "transfer_amount",
+    "title": "A lower local transfer fee applies within the statutory bounds",
+    "says": "the local charge is bounded below by $3 and above by the greater of $3 and the lesser of $25 and a tenth of the tax rounded to cents.",
+    "why": "applying the maximum automatically would overcharge a transfer where the county sets a smaller fee. The next two theorems cover the maximum.",
+    "limits": "",
+    "file": "proofs/TaxKernel/MiamiDade/BusinessTax.lean"
+   },
+   {
     "name": "transfer_correct",
-    "title": "Transfer fee: 10% of the tax, held between $3 and $25",
+    "title": "Maximum transfer fee: 10% of the tax, held between $3 and $25",
     "says": "the fee is the nearest cent to 10% of the tax, raised to $3 or cut to $25. The minimum matters only for a tax below $29.95 and the maximum from $249.95 on. A $20 tax still pays $3, which is 15% of it.",
     "why": "the minimum overrides the 10% limit in the same sentence of the statute; the reading matters only for very small municipal receipts.",
     "limits": "the county may charge less than 10%.",
@@ -28927,21 +28919,14 @@
    },
    {
     "name": "transfer_county",
-    "title": "For county receipts the $3 minimum never applies",
-    "says": "for every category, area and size in the schedule, the transfer fee is above the $3 minimum: the smaller of $25 and 10% of the tax.",
-    "why": "connects two rules. It shows that one branch of the transfer fee is dead for the county and exists only for other governments' receipts.",
+    "title": "The maximum county transfer fee clears the $3 floor",
+    "says": "for every category, area and size in the schedule, the maximum transfer fee is the smaller of $25 and 10% of the tax rounded to cents.",
+    "why": "the county schedule already puts the maximum charge above the floor. A lower local charge can still trigger the floor.",
     "limits": "relies on the 2012 amounts.",
     "file": "proofs/TaxKernel/MiamiDade/BusinessTax.lean"
    }
   ],
   "constants": [
-   {
-    "name": "mdcLbtTransferRate",
-    "shown": "10 percent",
-    "cite": "s. 205.033(2), (3), Fla. Stat. (2026)",
-    "source": "florida/statutes/txt/ch205.txt",
-    "quote": "upon payment of a transfer fee of up to 10 percent of the annual business tax, but not less than $3 nor more than $25"
-   },
    {
     "name": "mdcLbtTransferLeast",
     "shown": "$3",
@@ -28952,6 +28937,13 @@
    {
     "name": "mdcLbtTransferMost",
     "shown": "$25",
+    "cite": "s. 205.033(2), (3), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch205.txt",
+    "quote": "upon payment of a transfer fee of up to 10 percent of the annual business tax, but not less than $3 nor more than $25"
+   },
+   {
+    "name": "mdcLbtTransferRate",
+    "shown": "10 percent",
     "cite": "s. 205.033(2), (3), Fla. Stat. (2026)",
     "source": "florida/statutes/txt/ch205.txt",
     "quote": "upon payment of a transfer fee of up to 10 percent of the annual business tax, but not less than $3 nor more than $25"
