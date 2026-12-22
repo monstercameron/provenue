@@ -29,6 +29,7 @@ var saleCases = map[string]SaleInput{
 var closingCases = map[string]ClosingInput{
 	"land":             {Price: 500_000_00},
 	"a home on credit": {Price: 500_000_00, SingleFamily: true, Mortgage: 300_000_00, UnsecuredNote: 10_000_00},
+	"a foreign seller": {Price: 500_000_00, ForeignSeller: true},
 }
 
 // checkQuestions answers one case in every way. run gives the questions asked and the total.

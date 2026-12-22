@@ -3,7 +3,37 @@
 
 Please work out the amounts yourself before you open [ANSWERS.md](ANSWERS.md). Tax year 2026 unless the title says otherwise.
 
-## 1. Sales tax: penalty for tax not disclosed on the return
+## 1. Homeless and domestic violence tax, new and older restaurants
+
+Our description: the county's 1% tax on a sale of food and drink by a place licensed to serve alcohol on the premises, other than a hotel or motel. An older place owes it if last calendar year's gross revenue was above $400,000, a new one always in its first 45 days, and after that if its projected yearly revenue is above $400,000. Never due from a veterans' organization or in a resort-tax city.
+
+Law we rely on: s. 212.0306(1)(b), (2), Fla. Stat. (2026)
+
+- 1 percent: "At the rate of 1 percent on the sale of food, beverages, or alcoholic beverages in establishments that are licensed by the state to sell alcoholic beverages for consumption on the premises, except for hotels and motels" (s. 212.0306(1)(b), Fla. Stat. (2026))
+- $400,000: "that had gross annual revenues of $400,000 or less in the previous calendar year, are exempt from the tax authorized by paragraph (1)(b)" (s. 212.0306(2)(a)1., Fla. Stat. (2026))
+- 365: "Projected gross annual revenues shall be determined by dividing gross revenues for the first 45 days by 45, and multiplying the resulting quotient by 365." (s. 212.0306(2)(a)3., Fla. Stat. (2026))
+
+The rule does not test these facts. Its result is the tax only if all of them are true:
+
+- The food or drink is not alcohol sold by the package to be drunk elsewhere: "however, the tax shall not apply to any alcoholic beverage sold by the package for off-premises consumption." (s. 212.0306(1)(b), Fla. Stat. (2026))
+- In January, the revenue entered is that of the year before last, because a new status starts on February 1: "the establishment must cease or begin collection of the tax effective the following February 1, in accordance with its new exemption status." (s. 212.0306(2)(a)2., Fla. Stat. (2026))
+
+| Input | Case a | Case b | Case c |
+|---|---:|---:|---:|
+| Taxable sales of food and drink, before taxes | $1,250.00 | $87,654.32 | $2,400,000.00 |
+| How long the place has been open on the day of the sale. Choose "New" also if it opened fewer than 45 days before the end of last year | Open since last year or longer | In its first 45 days | New and past its first 45 days |
+| Gross revenue of the establishment in the previous calendar year, for a place open since then | $2,400,000.00 | $1,250.00 | $2,400,000.00 |
+| Gross revenue of the first 45 days of business, for a new place that is past them | $1,250.00 | $87,654.32 | $2,400,000.00 |
+| Is the seller a veterans' organization? | No | No | Yes |
+| Where the property is | Elsewhere in the county | Miami Beach | Surfside |
+| **Your result** | | | |
+
+1. Is the description right for an ordinary business? 
+2. What would you have to ask the client that this rule does not ask? 
+3. Is a rate, threshold, order of steps or rounding wrong? 
+4. How sure are you (certain, fairly, not my field)? 
+
+## 2. Sales tax: penalty for tax not disclosed on the return
 
 Our description: the penalty on sales tax that was left off the return: 10% for each 30 days or part of 30 days, at most 50%. Interest is separate.
 
@@ -28,7 +58,7 @@ The rule does not test these facts. Its result is the tax only if all of them ar
 3. Is a rate, threshold, order of steps or rounding wrong? 
 4. How sure are you (certain, fairly, not my field)? 
 
-## 2. Communications dealer's collection allowance
+## 3. Communications dealer's collection allowance
 
 Our description: the part of the communications services tax a dealer keeps when it files and pays on time. The full allowance needs one of the address databases the statute approves.
 
@@ -54,7 +84,7 @@ The rule does not test these facts. Its result is the tax only if all of them ar
 3. Is a rate, threshold, order of steps or rounding wrong? 
 4. How sure are you (certain, fairly, not my field)? 
 
-## 3. Tax on a foundation manager who approved self-dealing
+## 4. Tax on a foundation manager who approved self-dealing
 
 Our description: the tax on the managers who took part, for one act: 5% of the amount involved for each year or part of a year, at most $20,000, unless the participation was not willful and had reasonable cause; plus 50% of its highest value in the period, again at most $20,000, for refusing to undo the act. Managers who are liable for the same act owe this amount together, not each.
 
@@ -87,7 +117,7 @@ The rule does not test these facts. Its result is the tax only if all of them ar
 3. Is a rate, threshold, order of steps or rounding wrong? 
 4. How sure are you (certain, fairly, not my field)? 
 
-## 4. Bar: effective rate, tax not included
+## 5. Bar: effective rate, tax not included
 
 Our description: sales tax and surtax, at the published effective rate, on the receipts of a dealer that sells mixed drinks and does not tell the public that tax is included.
 
@@ -118,7 +148,7 @@ The rule does not test these facts. Its result is the tax only if all of them ar
 3. Is a rate, threshold, order of steps or rounding wrong? 
 4. How sure are you (certain, fairly, not my field)? 
 
-## 5. Does a household employer owe FUTA tax?
+## 6. Does a household employer owe FUTA tax?
 
 Our description: 1 if cash wages to all household workers together reached $1,000 in any calendar quarter of this year or last year. Then FUTA tax is due on the first $7,000 of each worker's wages this year.
 
@@ -142,7 +172,7 @@ The rule does not test these facts. Its result is the tax only if all of them ar
 3. Is a rate, threshold, order of steps or rounding wrong? 
 4. How sure are you (certain, fairly, not my field)? 
 
-## 6. Utility tax on water service
+## 7. Utility tax on water service
 
 Our description: the public service tax on water service at the rate the municipality, or the county for the unincorporated area, reported to the state. Cutler Bay, Indian Creek, Medley, North Bay Village, Surfside and West Miami have no usable entry and are left out.
 
@@ -176,7 +206,7 @@ The rule does not test these facts. Its result is the tax only if all of them ar
 3. Is a rate, threshold, order of steps or rounding wrong? 
 4. How sure are you (certain, fairly, not my field)? 
 
-## 7. Indoor tanning tax inside a price
+## 8. Indoor tanning tax inside a price
 
 Our description: the tanning tax contained in a price when the salon did not state the tax separately: the law then presumes that the price includes it.
 
@@ -201,7 +231,7 @@ The rule does not test these facts. Its result is the tax only if all of them ar
 3. Is a rate, threshold, order of steps or rounding wrong? 
 4. How sure are you (certain, fairly, not my field)? 
 
-## 8. ACA payment for unaffordable or inadequate coverage
+## 9. ACA payment for unaffordable or inadequate coverage
 
 Our description: the payment for one month in which a large employer offered coverage but some full-time employees got a premium tax credit instead: one-twelfth of $5,010 (2026) or $5,670 (2027) for each of them, never more than the payment for offering no coverage at all.
 
@@ -233,9 +263,9 @@ The rule does not test these facts. Its result is the tax only if all of them ar
 3. Is a rate, threshold, order of steps or rounding wrong? 
 4. How sure are you (certain, fairly, not my field)? 
 
-## 9. One employee's FUTA wages for the year
+## 10. One employee's FUTA wages for the year
 
-Our description: the first $7,000 of one employee's pay for the year, on which federal unemployment tax is due. It does not matter how the pay is split over the year.
+Our description: the first $7,000 of one employee's pay for the year, on which federal unemployment tax is due. It does not matter how the pay is split over the year. Wages from a previous owner of the business count against the $7,000.
 
 Law we rely on: IRC 3306(b)(1); Instructions for Form 940 (2026), line 7
 
@@ -244,6 +274,7 @@ Law we rely on: IRC 3306(b)(1); Instructions for Form 940 (2026), line 7
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
 | One employee's pay for the year | $1,250.00 | $87,654.32 | $2,400,000.00 |
+| Paid to this employee earlier this year by the previous owner, if you took over the business and the employee came with it; otherwise 0 | $87,654.32 | $2,400,000.00 | $2,400,000.00 |
 | **Your result** | | | |
 
 1. Is the description right for an ordinary business? 
@@ -251,7 +282,7 @@ Law we rely on: IRC 3306(b)(1); Instructions for Form 940 (2026), line 7
 3. Is a rate, threshold, order of steps or rounding wrong? 
 4. How sure are you (certain, fairly, not my field)? 
 
-## 10. Penalty for a late tax return
+## 11. Penalty for a late tax return
 
 Our description: the penalty for filing an income, payroll or excise tax return late: 5% of the unpaid tax for each month or part of a month, at most 25%, reduced by the late payment penalty for the same months. An income tax return more than 60 days late costs at least $535, or the whole tax if that is less. The late payment penalty is extra.
 
@@ -284,7 +315,7 @@ The rule does not test these facts. Its result is the tax only if all of them ar
 3. Is a rate, threshold, order of steps or rounding wrong? 
 4. How sure are you (certain, fairly, not my field)? 
 
-## 11. Medicare, employer share
+## 12. Medicare, employer share
 
 Our description: the employer's own 1.45% Medicare tax on one paycheck. There is no wage limit.
 
@@ -307,7 +338,7 @@ The rule does not test these facts. Its result is the tax only if all of them ar
 3. Is a rate, threshold, order of steps or rounding wrong? 
 4. How sure are you (certain, fairly, not my field)? 
 
-## 12. Inland waterways fuel tax
+## 13. Inland waterways fuel tax
 
 Our description: the federal tax on fuel used by commercial cargo vessels on the listed inland waterways: 29 cents a gallon, plus 0.1 cent if the tank fund tax was not already paid when the fuel left the terminal.
 
@@ -336,7 +367,7 @@ The rule does not test these facts. Its result is the tax only if all of them ar
 3. Is a rate, threshold, order of steps or rounding wrong? 
 4. How sure are you (certain, fairly, not my field)? 
 
-## 13. Tax on a health plan that shifts costs to Medicare
+## 14. Tax on a health plan that shifts costs to Medicare
 
 Our description: 25% of an employer's yearly spending on all its group health plans if one of them ignores the rules on who pays first, the plan or Medicare.
 
@@ -354,7 +385,7 @@ Law we rely on: IRC 5000(a)
 3. Is a rate, threshold, order of steps or rounding wrong? 
 4. How sure are you (certain, fairly, not my field)? 
 
-## 14. Lake Belt mitigation fee
+## 15. Lake Belt mitigation fee
 
 Our description: the fee on limerock and sand mined in the Miami-Dade County Lake Belt area and sold, 5 cents a ton.
 
@@ -377,7 +408,7 @@ The rule does not test these facts. Its result is the tax only if all of them ar
 3. Is a rate, threshold, order of steps or rounding wrong? 
 4. How sure are you (certain, fairly, not my field)? 
 
-## 15. Tax on foreign insurance premiums
+## 16. Tax on foreign insurance premiums
 
 Our description: the tax on one premium paid to a foreign insurer or reinsurer for a U.S. risk: 4 cents for casualty insurance, or 1 cent for life, health, annuities and reinsurance, on each dollar or part of a dollar.
 
@@ -408,7 +439,7 @@ The rule does not test these facts. Its result is the tax only if all of them ar
 3. Is a rate, threshold, order of steps or rounding wrong? 
 4. How sure are you (certain, fairly, not my field)? 
 
-## 16. Florida cigarette tax and surcharge
+## 17. Florida cigarette tax and surcharge
 
 Our description: the Florida tax and surcharge on cigarettes, paid with stamps. For an ordinary pack of 20 it is 33.9 cents plus $1. A pack of 11 to 19 is taxed as 20, a smaller one as 10. The federal tax is separate.
 
@@ -443,7 +474,7 @@ The rule does not test these facts. Its result is the tax only if all of them ar
 3. Is a rate, threshold, order of steps or rounding wrong? 
 4. How sure are you (certain, fairly, not my field)? 
 
-## 17. Petroleum storage tank registration fees
+## 18. Petroleum storage tank registration fees
 
 Our description: state registration fees for petroleum storage tanks. Aboveground hazardous substance tanks and mineral acid tanks have separate schedules with a $2,500 annual facility limit.
 
@@ -475,7 +506,7 @@ The rule does not test these facts. Its result is the tax only if all of them ar
 3. Is a rate, threshold, order of steps or rounding wrong? 
 4. How sure are you (certain, fairly, not my field)? 
 
-## 18. National Firearms Act occupational tax
+## 19. National Firearms Act occupational tax
 
 Our description: the yearly tax (July to June) on dealing in, making or importing National Firearms Act firearms, per place of business. A part of a year costs as much as a full year.
 
@@ -501,7 +532,7 @@ The rule does not test these facts. Its result is the tax only if all of them ar
 3. Is a rate, threshold, order of steps or rounding wrong? 
 4. How sure are you (certain, fairly, not my field)? 
 
-## 19. Collection processing fee on old unpaid tax
+## 20. Collection processing fee on old unpaid tax
 
 Our description: the fee added when a tax bill is still unpaid 90 days after the first notice: 10% of the tax, penalty and interest still owed, at least $10.
 
@@ -519,30 +550,6 @@ The rule does not test these facts. Its result is the tax only if all of them ar
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
 | Tax, penalty and interest of one unpaid return, payment or audit result, as still unpaid after 90 days; each one has its own fee | $1,250.00 | $87,654.32 | $2,400,000.00 |
-| **Your result** | | | |
-
-1. Is the description right for an ordinary business? 
-2. What would you have to ask the client that this rule does not ask? 
-3. Is a rate, threshold, order of steps or rounding wrong? 
-4. How sure are you (certain, fairly, not my field)? 
-
-## 20. Slot machine revenue tax
-
-Our description: the monthly tax a licensed pari-mutuel facility in Miami-Dade or Broward pays on slot machine revenue: 34% from July 1, 2026 and 35% before.
-
-Law we rely on: s. 551.106(2)(a), Fla. Stat. (2026); ch. 2026-239, s. 36, Laws of Fla.
-
-- 34 percent: "The tax rate on slot machine revenues at each facility shall be 34 percent." (s. 551.106(2)(a), Fla. Stat. (2026))
-- 35 percent: "The tax rate on slot machine revenues at each facility shall be 34 35 percent." (s. 551.106(2)(a), Fla. Stat. (2025); ch. 2026-239, s. 36, Laws of Fla. (35 struck out))
-
-The rule does not test these facts. Its result is the tax only if all of them are true:
-
-- I am a licensed Florida pari-mutuel slot machine operator.: "a pari-mutuel permitholder who holds a license issued by the commission pursuant to this chapter" (s. 551.102, Fla. Stat.)
-
-| Input | Case a | Case b | Case c |
-|---|---:|---:|---:|
-| Cash and property received excluding nonredeemable credits, less cash, cash equivalents, credits and prizes paid to winners | $1,250.00 | $87,654.32 | $2,400,000.00 |
-| When the revenue was earned | From July 1 2026 | From July 1 2026 | Before July 1 2026 |
 | **Your result** | | | |
 
 1. Is the description right for an ordinary business? 

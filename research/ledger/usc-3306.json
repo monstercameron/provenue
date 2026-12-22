@@ -1,0 +1,1922 @@
+{
+  "section": "IRC 3306",
+  "source": "federal/usc/sections/s3306.txt",
+  "first": 1,
+  "last": 238,
+  "rules": [
+    "FutaTax",
+    "EmployerPayrollTaxes",
+    "FutaTaxForYear",
+    "HouseholdOwesFuta",
+    "YearFutaWages",
+    "FutaTaxYear"
+  ],
+  "entries": [
+    {
+      "lines": [
+        1,
+        7
+      ],
+      "what": "General quarterly wages or twenty distinct weeks in either year",
+      "fate": "gap",
+      "where": "YearFutaWages",
+      "note": "FutaTax checks coverage. YearFutaWages has no employer test.",
+      "case": {
+        "facts": "2026 annual pay, no conditions on this rule. A new store’s only worker earns $1,000 total for two weeks in one quarter. No prior payroll or other work.",
+        "rule": "YearFutaWages",
+        "args": [
+          100000,
+          0
+        ],
+        "gives": "$1,000.00",
+        "law": "$0.00",
+        "quote": "each day being in a different calendar week"
+      }
+    },
+    {
+      "lines": [
+        8,
+        8
+      ],
+      "what": "Disregard household work for general test",
+      "fate": "gap",
+      "where": "YearFutaWages",
+      "note": "Household coverage cannot qualify separate business pay.",
+      "case": {
+        "facts": "2026 annual pay, no conditions on this rule. A sole owner pays one store worker $1,000 for a single week and separately pays a household employee $5,000 each quarter. No other employees or prior year pay. Only the store pay is entered.",
+        "rule": "YearFutaWages",
+        "args": [
+          100000,
+          0
+        ],
+        "gives": "$1,000.00",
+        "law": "$0.00",
+        "quote": "there shall not be taken into account"
+      }
+    },
+    {
+      "lines": [
+        9,
+        12
+      ],
+      "what": "Separate farm dollar and headcount tests",
+      "fate": "gap",
+      "where": "YearFutaWages",
+      "note": "The general $1,500 test is insufficient.",
+      "case": {
+        "facts": "2026 annual pay, no conditions on this rule. A farmer pays one field worker $7,000 cash to harvest crops in one quarter, the entire payroll in both test years.",
+        "rule": "YearFutaWages",
+        "args": [
+          700000,
+          0
+        ],
+        "gives": "$7,000.00",
+        "law": "$0.00",
+        "quote": "at least 10 individuals"
+      }
+    },
+    {
+      "lines": [
+        13,
+        14
+      ],
+      "what": "Household quarterly cash test this or prior year",
+      "fate": "formula",
+      "where": "HouseholdOwesFuta",
+      "note": ""
+    },
+    {
+      "lines": [
+        15,
+        16
+      ],
+      "what": "Household status alone does not cover other work",
+      "fate": "condition",
+      "where": "FutaTax",
+      "note": "The employer paid wages of $1,500 or more"
+    },
+    {
+      "lines": [
+        17,
+        18
+      ],
+      "what": "Cash and fair value of noncash employment remuneration",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Enter covered remuneration before the annual cap."
+    },
+    {
+      "lines": [
+        19,
+        19
+      ],
+      "what": "Annual $7,000 limit including qualifying predecessor pay",
+      "fate": "input",
+      "where": "YearFutaWages.predecessorWages",
+      "note": "The rule now asks for the pay of a former owner and counts it against the $7,000. Its text does not ask whether the law counts the business as taken over."
+    },
+    {
+      "lines": [
+        20,
+        22
+      ],
+      "what": "Plan disability payments and workers’ compensation limitation",
+      "fate": "gap",
+      "where": "YearFutaWages",
+      "note": "Annual pay does not distinguish statutory compensation.",
+      "case": {
+        "facts": "2026 annual pay, no conditions on this rule. An employer pays only $3,000 of wage replacement required as statutory workers’ compensation for disability under its company-wide plan to an injured employee.",
+        "rule": "YearFutaWages",
+        "args": [
+          300000,
+          0
+        ],
+        "gives": "$3,000.00",
+        "law": "$0.00",
+        "quote": "received under a workmen’s compensation law"
+      }
+    },
+    {
+      "lines": [
+        23,
+        24
+      ],
+      "what": "Plan medical and death payments",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Exclude employer plan benefits before entry."
+    },
+    {
+      "lines": [
+        25,
+        25
+      ],
+      "what": "Repealed (3)",
+      "fate": "no effect",
+      "where": "",
+      "note": "Repeal leaves no payment category to remove."
+    },
+    {
+      "lines": [
+        26,
+        26
+      ],
+      "what": "Sick pay after six full calendar months",
+      "fate": "gap",
+      "where": "YearFutaWages",
+      "note": "No date of last work in annual rule.",
+      "case": {
+        "facts": "2026 annual pay, no conditions on this rule. An employee last worked in December 2025 and receives only $7,000 employer sick pay in August 2026.",
+        "rule": "YearFutaWages",
+        "args": [
+          700000,
+          0
+        ],
+        "gives": "$7,000.00",
+        "law": "$0.00",
+        "quote": "after the expiration of 6 calendar months"
+      }
+    },
+    {
+      "lines": [
+        27,
+        29
+      ],
+      "what": "Qualified exempt trust except employee service pay",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Exclude beneficiary payments, retain trust payroll."
+    },
+    {
+      "lines": [
+        30,
+        30
+      ],
+      "what": "Qualified annuity plans",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Exclude qualifying 403(a) annuity amounts."
+    },
+    {
+      "lines": [
+        31,
+        31
+      ],
+      "what": "Simplified employee pension with elective exception",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Exclude simplified employee pension amounts apart from elective reductions."
+    },
+    {
+      "lines": [
+        32,
+        32
+      ],
+      "what": "Annuity contract except salary reduction",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Remove eligible contract payments except salary reductions."
+    },
+    {
+      "lines": [
+        33,
+        33
+      ],
+      "what": "Exempt government deferral",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Remove plans meeting 3121(v)(3)."
+    },
+    {
+      "lines": [
+        34,
+        34
+      ],
+      "what": "Welfare plan cost of living supplements",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Remove qualifying welfare supplements measured by retirement cost increases."
+    },
+    {
+      "lines": [
+        35,
+        35
+      ],
+      "what": "Cafeteria amounts otherwise excluded without constructive receipt",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Check both benefit treatment and reasonable belief before entry."
+    },
+    {
+      "lines": [
+        36,
+        37
+      ],
+      "what": "SIMPLE arrangement except elective payments",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Retain elective contributions while excluding qualifying plan amounts."
+    },
+    {
+      "lines": [
+        38,
+        42
+      ],
+      "what": "Employer absorbs employee payroll taxes on farm or private domestic pay",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Remove undeducted employee FICA and state unemployment payments for these services."
+    },
+    {
+      "lines": [
+        43,
+        43
+      ],
+      "what": "Noncash remuneration outside trade",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Only cash can qualify here."
+    },
+    {
+      "lines": [
+        44,
+        44
+      ],
+      "what": "Repealed (8)",
+      "fate": "no effect",
+      "where": "",
+      "note": "There is no surviving exclusion under this number."
+    },
+    {
+      "lines": [
+        45,
+        45
+      ],
+      "what": "Reasonable belief in moving deduction ignoring meal restriction",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Check military or intelligence move eligibility without the meal restriction."
+    },
+    {
+      "lines": [
+        46,
+        50
+      ],
+      "what": "Plan payments triggered solely by death or disability retirement",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Remove qualifying class plan payments but retain amounts payable anyway."
+    },
+    {
+      "lines": [
+        51,
+        51
+      ],
+      "what": "Noncash agricultural labor pay",
+      "fate": "gap",
+      "where": "YearFutaWages",
+      "note": "Annual pay does not distinguish cash from produce.",
+      "case": {
+        "facts": "2026 annual pay, no conditions on this rule. A large covered farm pays a field hand solely in harvested produce worth $7,000.",
+        "rule": "YearFutaWages",
+        "args": [
+          700000,
+          0
+        ],
+        "gives": "$7,000.00",
+        "law": "$0.00",
+        "quote": "agricultural labor paid in any medium other than cash"
+      }
+    },
+    {
+      "lines": [
+        52,
+        52
+      ],
+      "what": "Repealed (12)",
+      "fate": "no effect",
+      "where": "",
+      "note": "The repealed paragraph supplies no current exclusion."
+    },
+    {
+      "lines": [
+        53,
+        53
+      ],
+      "what": "Education, dependent care and military exclusions",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Remove reasonably expected excluded program and military benefits."
+    },
+    {
+      "lines": [
+        54,
+        54
+      ],
+      "what": "Meals and lodging",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Remove benefits reasonably believed to satisfy 119."
+    },
+    {
+      "lines": [
+        55,
+        55
+      ],
+      "what": "Survivor or estate payment after death year",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Exclude amounts paid after that calendar year."
+    },
+    {
+      "lines": [
+        56,
+        56
+      ],
+      "what": "Awards, loan repayments, scholarships and fringe benefits",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Remove qualifying awards, repayment, scholarship and fringe amounts under the reasonable belief test."
+    },
+    {
+      "lines": [
+        57,
+        57
+      ],
+      "what": "Archer medical savings account",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Remove qualifying employer amounts under 106(b)."
+    },
+    {
+      "lines": [
+        58,
+        58
+      ],
+      "what": "Health savings account",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Remove qualifying employer amounts under 106(d)."
+    },
+    {
+      "lines": [
+        59,
+        62
+      ],
+      "what": "Qualifying option or employee stock purchase transfer and disposition",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Remove pay attributable to covered statutory option transfers and dispositions."
+    },
+    {
+      "lines": [
+        63,
+        63
+      ],
+      "what": "Volunteer responder benefit",
+      "fate": "unclear",
+      "where": "",
+      "note": "The archived 139B(b) addresses double benefits while 139B(a) contains the exclusion. Need confirmation of intended cross-reference."
+    },
+    {
+      "lines": [
+        64,
+        64
+      ],
+      "what": "Third-party sickness payer deemed employer and no automatic income withholding exclusions",
+      "fate": "input",
+      "where": "FutaTax.ytdWages",
+      "note": "Identify the liable payer before accumulating its FUTA wages separately."
+    },
+    {
+      "lines": [
+        65,
+        66
+      ],
+      "what": "Territorial, vessel and foreign service coverage",
+      "fate": "gap",
+      "where": "YearFutaWages",
+      "note": "Annual pay contains no citizenship or service location test.",
+      "case": {
+        "facts": "2026 annual pay, no conditions on this rule. An exclusively foreign citizen works entirely in a foreign land office of a domestic corporation for $7,000.",
+        "rule": "YearFutaWages",
+        "args": [
+          700000,
+          0
+        ],
+        "gives": "$7,000.00",
+        "law": "$0.00",
+        "quote": "by a citizen of the United States as an employee of an American employer"
+      }
+    },
+    {
+      "lines": [
+        67,
+        72
+      ],
+      "what": "Farm cash or worker count including admitted agricultural workers",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Apply both current and preceding year alternatives before entering covered farm pay. See employer test above."
+    },
+    {
+      "lines": [
+        73,
+        73
+      ],
+      "what": "Admitted temporary foreign agricultural labor excluded",
+      "fate": "gap",
+      "where": "YearFutaWages",
+      "note": "Counting the worker toward farm size does not cover the worker’s own pay.",
+      "case": {
+        "facts": "2026 annual pay, no conditions on this rule. An admitted H-2A alien earns $7,000 solely harvesting on a large farm meeting both farm thresholds.",
+        "rule": "YearFutaWages",
+        "args": [
+          700000,
+          0
+        ],
+        "gives": "$7,000.00",
+        "law": "$0.00",
+        "quote": "an alien admitted to the United States to perform agricultural labor"
+      }
+    },
+    {
+      "lines": [
+        74,
+        74
+      ],
+      "what": "Household services require quarterly cash threshold",
+      "fate": "gap",
+      "where": "YearFutaWages",
+      "note": "HouseholdOwesFuta tests this separately, but annual wages have no such screen.",
+      "case": {
+        "facts": "2026 annual pay, no conditions on this rule. A household pays one unrelated domestic worker $500 each quarter with no other domestic pay in either year.",
+        "rule": "YearFutaWages",
+        "args": [
+          200000,
+          0
+        ],
+        "gives": "$2,000.00",
+        "law": "$0.00",
+        "quote": "cash remuneration of $1,000 or more"
+      }
+    },
+    {
+      "lines": [
+        75,
+        78
+      ],
+      "what": "Nonbusiness work requires $50 cash and regular service in current or previous quarter",
+      "fate": "gap",
+      "where": "YearFutaWages",
+      "note": "An otherwise covered employer can have excluded personal work.",
+      "case": {
+        "facts": "2026 annual pay, no conditions on this rule. A covered sole proprietor separately employs a personal assistant for only one day of nonbusiness, nondomestic work at $1,000 cash. No earlier personal service.",
+        "rule": "YearFutaWages",
+        "args": [
+          100000,
+          0
+        ],
+        "gives": "$1,000.00",
+        "law": "$0.00",
+        "quote": "on each of some 24 days"
+      }
+    },
+    {
+      "lines": [
+        79,
+        79
+      ],
+      "what": "Non-American vessel or aircraft with foreign duty",
+      "fate": "gap",
+      "where": "YearFutaWages",
+      "note": "Annual pay has no vessel test.",
+      "case": {
+        "facts": "2026 annual pay, no conditions on this rule. A foreign-flagged ship’s crew member works aboard it inside and outside US waters for $7,000.",
+        "rule": "YearFutaWages",
+        "args": [
+          700000,
+          0
+        ],
+        "gives": "$7,000.00",
+        "law": "$0.00",
+        "quote": "not an American vessel or American aircraft"
+      }
+    },
+    {
+      "lines": [
+        80,
+        80
+      ],
+      "what": "Parent, spouse or child below 21",
+      "fate": "gap",
+      "where": "YearFutaWages",
+      "note": "HouseholdOwesFuta and FutaTax have family conditions. The annual wage rule does not.",
+      "case": {
+        "facts": "2026 annual pay, no conditions on this rule. A sole proprietor pays a 20-year-old child $7,000 for shop work entirely before the child turns 21.",
+        "rule": "YearFutaWages",
+        "args": [
+          700000,
+          0
+        ],
+        "gives": "$7,000.00",
+        "law": "$0.00",
+        "quote": "a child under the age of 21"
+      }
+    },
+    {
+      "lines": [
+        81,
+        84
+      ],
+      "what": "Federal employment or qualifying instrumentality",
+      "fate": "condition",
+      "where": "FutaTax",
+      "note": "The worker is not the owner's spouse"
+    },
+    {
+      "lines": [
+        85,
+        85
+      ],
+      "what": "State, local, tribal and qualifying instrumentality employment",
+      "fate": "gap",
+      "where": "YearFutaWages",
+      "note": "Annual wages omit the tribal exclusion. Check 3309(d) first.",
+      "case": {
+        "facts": "2026 annual pay, no conditions on this rule. A federally recognized tribe pays a clerk $7,000 and satisfies all state contribution and bonding obligations with no delinquency.",
+        "rule": "YearFutaWages",
+        "args": [
+          700000,
+          0
+        ],
+        "gives": "$7,000.00",
+        "law": "$0.00",
+        "quote": "in the employ of an Indian tribe"
+      }
+    },
+    {
+      "lines": [
+        86,
+        86
+      ],
+      "what": "Exempt 501(c)(3) organization",
+      "fate": "condition",
+      "where": "FutaTaxForYear",
+      "note": "The employer is not a charity"
+    },
+    {
+      "lines": [
+        87,
+        87
+      ],
+      "what": "Railroad unemployment coverage",
+      "fate": "unclear",
+      "where": "",
+      "note": "The employee and representative definitions in 45 USC 351 are missing."
+    },
+    {
+      "lines": [
+        88,
+        89
+      ],
+      "what": "Under $50 per quarter for certain exempt organizations",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Apply the exemption status, trust exception and quarterly limit before entry."
+    },
+    {
+      "lines": [
+        90,
+        90
+      ],
+      "what": "Student work for own school or notified spouse aid program",
+      "fate": "gap",
+      "where": "YearFutaWages",
+      "note": "No student or aid-program screen.",
+      "case": {
+        "facts": "2026 annual pay, no conditions on this rule. An enrolled student regularly attending a private college earns $7,000 in incidental campus work for that college.",
+        "rule": "YearFutaWages",
+        "args": [
+          700000,
+          0
+        ],
+        "gives": "$7,000.00",
+        "law": "$0.00",
+        "quote": "regularly attending classes at such school"
+      }
+    },
+    {
+      "lines": [
+        91,
+        91
+      ],
+      "what": "Certified full-time cooperative education outside employer-designed programs",
+      "fate": "gap",
+      "where": "YearFutaWages",
+      "note": "No co-op certification question.",
+      "case": {
+        "facts": "2026 annual pay, no conditions on this rule. A full-time student at a nonprofit college with regular faculty, campus classes and curriculum receives $7,000 from a private firm for integral work in a college-designed credit co-op certified to that firm, independent of any employer sponsorship.",
+        "rule": "YearFutaWages",
+        "args": [
+          700000,
+          0
+        ],
+        "gives": "$7,000.00",
+        "law": "$0.00",
+        "quote": "such institution has so certified"
+      }
+    },
+    {
+      "lines": [
+        92,
+        92
+      ],
+      "what": "Patient employed by hospital",
+      "fate": "gap",
+      "where": "YearFutaWages",
+      "note": "No patient status test.",
+      "case": {
+        "facts": "2026 annual pay, no conditions on this rule. A private hospital pays its inpatient $7,000 for work as an employee while a patient.",
+        "rule": "YearFutaWages",
+        "args": [
+          700000,
+          0
+        ],
+        "gives": "$7,000.00",
+        "law": "$0.00",
+        "quote": "by a patient of such hospital"
+      }
+    },
+    {
+      "lines": [
+        93,
+        93
+      ],
+      "what": "Foreign government employees",
+      "fate": "condition",
+      "where": "FutaTax",
+      "note": "The worker is not the owner's spouse"
+    },
+    {
+      "lines": [
+        94,
+        97
+      ],
+      "what": "Wholly owned foreign instrumentality with similar service and certified reciprocity",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Check ownership, similarity and certification before exclusion."
+    },
+    {
+      "lines": [
+        98,
+        98
+      ],
+      "what": "Qualifying student nurse or medical intern",
+      "fate": "gap",
+      "where": "YearFutaWages",
+      "note": "No hospital training status test.",
+      "case": {
+        "facts": "2026 annual pay, no conditions on this rule. A regularly attending student nurse enrolled at a state-approved nursing school earns $7,000 as a student nurse employed by a hospital.",
+        "rule": "YearFutaWages",
+        "args": [
+          700000,
+          0
+        ],
+        "gives": "$7,000.00",
+        "law": "$0.00",
+        "quote": "service performed as a student nurse"
+      }
+    },
+    {
+      "lines": [
+        99,
+        99
+      ],
+      "what": "Insurance agent or solicitor paid entirely by commission",
+      "fate": "gap",
+      "where": "YearFutaWages",
+      "note": "The annual rule does not ask how service is paid.",
+      "case": {
+        "facts": "2026 annual pay, no conditions on this rule. An employee earns $7,000 solely as commissions for soliciting insurance, doing no other work for this insurer.",
+        "rule": "YearFutaWages",
+        "args": [
+          700000,
+          0
+        ],
+        "gives": "$7,000.00",
+        "law": "$0.00",
+        "quote": "remuneration solely by way of commission"
+      }
+    },
+    {
+      "lines": [
+        100,
+        101
+      ],
+      "what": "Under-18 newspaper delivery to final recipients",
+      "fate": "gap",
+      "where": "YearFutaWages",
+      "note": "No age or distribution test.",
+      "case": {
+        "facts": "2026 annual pay, no conditions on this rule. A 17-year-old employee earns $7,000 solely delivering newspapers directly to subscribers before turning 18.",
+        "rule": "YearFutaWages",
+        "args": [
+          700000,
+          0
+        ],
+        "gives": "$7,000.00",
+        "law": "$0.00",
+        "quote": "under the age of 18"
+      }
+    },
+    {
+      "lines": [
+        102,
+        102
+      ],
+      "what": "Fixed-price newspaper or magazine retail margin",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Exclude qualifying resale margin even with minimum guarantees or returns."
+    },
+    {
+      "lines": [
+        103,
+        103
+      ],
+      "what": "International organization",
+      "fate": "gap",
+      "where": "YearFutaWages",
+      "note": "No organizational status question.",
+      "case": {
+        "facts": "2026 annual pay, no conditions on this rule. An employee earns $7,000 directly from a qualifying public international organization for US office work.",
+        "rule": "YearFutaWages",
+        "args": [
+          700000,
+          0
+        ],
+        "gives": "$7,000.00",
+        "law": "$0.00",
+        "quote": "in the employ of an international organization"
+      }
+    },
+    {
+      "lines": [
+        104,
+        107
+      ],
+      "what": "Aquatic harvesting except commercial salmon or halibut and larger vessels",
+      "fate": "gap",
+      "where": "YearFutaWages",
+      "note": "No species, tonnage or harvesting test.",
+      "case": {
+        "facts": "2026 annual pay, no conditions on this rule. A salaried worker earns $7,000 catching only crab commercially on a five-net-ton vessel.",
+        "rule": "YearFutaWages",
+        "args": [
+          700000,
+          0
+        ],
+        "gives": "$7,000.00",
+        "law": "$0.00",
+        "quote": "any kind of fish, shellfish, crustacea"
+      }
+    },
+    {
+      "lines": [
+        108,
+        108
+      ],
+      "what": "Share fishermen under 3121(b)(20)",
+      "fate": "gap",
+      "where": "YearFutaWages",
+      "note": "This exclusion can reach a larger vessel outside paragraph (17).",
+      "case": {
+        "facts": "2026 annual pay, no conditions on this rule. A common-law employee earns $7,000 solely as a proportional catch share aboard a 15-net-ton fishing vessel normally crewed by five unrelated adults, with no extra cash.",
+        "rule": "YearFutaWages",
+        "args": [
+          700000,
+          0
+        ],
+        "gives": "$7,000.00",
+        "law": "$0.00",
+        "quote": "service described in section 3121(b)(20)"
+      }
+    },
+    {
+      "lines": [
+        109,
+        109
+      ],
+      "what": "Nonresident alien carrying out F, J, M or Q purpose",
+      "fate": "gap",
+      "where": "YearFutaWages",
+      "note": "Annual pay lacks visa and purpose checks.",
+      "case": {
+        "facts": "2026 annual pay, no conditions on this rule. A temporary F-1 nonresident alien earns $7,000 in authorized practical training directly carrying out the visa purpose.",
+        "rule": "YearFutaWages",
+        "args": [
+          700000,
+          0
+        ],
+        "gives": "$7,000.00",
+        "law": "$0.00",
+        "quote": "performed to carry out the purpose"
+      }
+    },
+    {
+      "lines": [
+        110,
+        116
+      ],
+      "what": "Short camp service by full-time student at qualifying seasonal camp",
+      "fate": "gap",
+      "where": "YearFutaWages",
+      "note": "One seasonal test is sufficient with the student and week tests.",
+      "case": {
+        "facts": "2026 annual pay, no conditions on this rule. A full-time college student between terms with assured full-time return earns $7,000 over eight weeks at an organized camp operating only three months in each test year.",
+        "rule": "YearFutaWages",
+        "args": [
+          700000,
+          0
+        ],
+        "gives": "$7,000.00",
+        "law": "$0.00",
+        "quote": "less than 13 calendar weeks"
+      }
+    },
+    {
+      "lines": [
+        117,
+        117
+      ],
+      "what": "Person committed to penal institution",
+      "fate": "gap",
+      "where": "YearFutaWages",
+      "note": "No confinement question.",
+      "case": {
+        "facts": "2026 annual pay, no conditions on this rule. A person committed to a penal institution earns $7,000 as an employee of a private company during confinement.",
+        "rule": "YearFutaWages",
+        "args": [
+          700000,
+          0
+        ],
+        "gives": "$7,000.00",
+        "law": "$0.00",
+        "quote": "committed to a penal institution"
+      }
+    },
+    {
+      "lines": [
+        118,
+        119
+      ],
+      "what": "Half-period rule up to 31 days except railroad service",
+      "fate": "gap",
+      "where": "YearFutaWages",
+      "note": "No service split in annual wages.",
+      "case": {
+        "facts": "2026 annual pay, no conditions on this rule. An employee of a private hospital earns $1,000 for one ordinary weekly period. Three equal workdays as a patient and two after discharge, no railroad work. The entire period is excluded.",
+        "rule": "YearFutaWages",
+        "args": [
+          100000,
+          0
+        ],
+        "gives": "$1,000.00",
+        "law": "$0.00",
+        "quote": "more than one-half of any such pay period"
+      }
+    },
+    {
+      "lines": [
+        120,
+        121
+      ],
+      "what": "Authority administering the state fund",
+      "fate": "no effect",
+      "where": "",
+      "note": "The designated administrator does not alter wages or a credit already established."
+    },
+    {
+      "lines": [
+        122,
+        123
+      ],
+      "what": "Maintained unemployment fund and permitted uses",
+      "fate": "condition",
+      "where": "FutaTax",
+      "note": "State unemployment tax is due on these same wages"
+    },
+    {
+      "lines": [
+        124,
+        124
+      ],
+      "what": "Employee-funded disability benefits",
+      "fate": "no effect",
+      "where": "",
+      "note": "Permitted disability spending preserves fund status without changing employer payments."
+    },
+    {
+      "lines": [
+        125,
+        125
+      ],
+      "what": "Authorized administrative spending",
+      "fate": "unclear",
+      "where": "",
+      "note": "Social Security Act 903(c)(2) and (d)(4) are missing for the spending limits."
+    },
+    {
+      "lines": [
+        126,
+        126
+      ],
+      "what": "Approved elected insurance or tax withholding",
+      "fate": "no effect",
+      "where": "",
+      "note": "Benefit deductions are authorized uses that preserve fund status."
+    },
+    {
+      "lines": [
+        127,
+        127
+      ],
+      "what": "Recovery of benefit overpayments",
+      "fate": "unclear",
+      "where": "",
+      "note": "Missing Social Security Act 303(g) determines permitted recovery."
+    },
+    {
+      "lines": [
+        128,
+        129
+      ],
+      "what": "Permitted short-time and business assistance withdrawals",
+      "fate": "no effect",
+      "where": "",
+      "note": "Qualifying withdrawals preserve the fund used for the state credit."
+    },
+    {
+      "lines": [
+        130,
+        131
+      ],
+      "what": "Only employer-borne required state contributions",
+      "fate": "input",
+      "where": "FutaTaxForYear.paidOnTime",
+      "note": "Count qualifying payments only and put late amounts in paidLate."
+    },
+    {
+      "lines": [
+        132,
+        133
+      ],
+      "what": "Unemployment cash benefits",
+      "fate": "no effect",
+      "where": "",
+      "note": "These benefits define authorized outflows rather than employer contributions."
+    },
+    {
+      "lines": [
+        134,
+        135
+      ],
+      "what": "Employee definition with chapter 21 carveouts",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Do not count home workers, life salespeople or agreement workers solely by the omitted statutory categories."
+    },
+    {
+      "lines": [
+        136,
+        139
+      ],
+      "what": "States include DC, Puerto Rico and Virgin Islands",
+      "fate": "input",
+      "where": "FutaTax.creditReduction",
+      "note": "Use applicable jurisdiction’s rate."
+    },
+    {
+      "lines": [
+        140,
+        141
+      ],
+      "what": "Geographic United States includes listed territories",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Apply domestic coverage in included territories."
+    },
+    {
+      "lines": [
+        142,
+        147
+      ],
+      "what": "US employer by residence, partner ratio, trustees or incorporation",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "For foreign services classify the employer before including citizen pay."
+    },
+    {
+      "lines": [
+        148,
+        148
+      ],
+      "what": "Territorial citizenship rule",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Treat specified territorial citizens as US citizens in the coverage test."
+    },
+    {
+      "lines": [
+        149,
+        151
+      ],
+      "what": "Agriculture includes group or cooperative handling majority own production",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Replace the usual group production and cooperative restrictions."
+    },
+    {
+      "lines": [
+        152,
+        152
+      ],
+      "what": "Repealed (l)",
+      "fate": "no effect",
+      "where": "",
+      "note": "No remaining definition changes coverage."
+    },
+    {
+      "lines": [
+        153,
+        154
+      ],
+      "what": "Vessel documentation, crew employer and aircraft registration",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Apply these definitions to cross-border service."
+    },
+    {
+      "lines": [
+        155,
+        158
+      ],
+      "what": "Federal vessels run through transportation general agents",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Retain otherwise covered crew and officer service despite federal ownership or bareboat charter."
+    },
+    {
+      "lines": [
+        159,
+        159
+      ],
+      "what": "Agent is distinct employer",
+      "fate": "input",
+      "where": "FutaTax.ytdWages",
+      "note": "Accumulate wages for that agency capacity separately."
+    },
+    {
+      "lines": [
+        160,
+        167
+      ],
+      "what": "Registered or mechanized crew leader is employer absent direct worker status",
+      "fate": "input",
+      "where": "FutaTax.ytdWages",
+      "note": "Use leader’s record when either test and the worker test hold."
+    },
+    {
+      "lines": [
+        168,
+        171
+      ],
+      "what": "Otherwise recipient is employer and deemed cash payer",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Attribute cash disbursed by the leader to the recipient."
+    },
+    {
+      "lines": [
+        172,
+        176
+      ],
+      "what": "Leader supplies and pays workers without written employee designation",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Determine who furnished and paid the crew before attribution."
+    },
+    {
+      "lines": [
+        177,
+        178
+      ],
+      "what": "Related corporations with common paymaster count actual disbursements",
+      "fate": "input",
+      "where": "FutaTax.ytdWages",
+      "note": "Use the disbursing corporation’s record for the annual limit."
+    },
+    {
+      "lines": [
+        179,
+        181
+      ],
+      "what": "Full-time enrollment during term",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Classify camp staff using actual enrollment in term."
+    },
+    {
+      "lines": [
+        182,
+        185
+      ],
+      "what": "Between terms require previous full-time status and reasonable assurance of return",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Apply to camp staff on break as in paragraph (c)(20)."
+    },
+    {
+      "lines": [
+        186,
+        189
+      ],
+      "what": "Qualified deferred elections counted subject to cap",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Restore qualified deferrals despite income tax treatment."
+    },
+    {
+      "lines": [
+        190,
+        190
+      ],
+      "what": "Salary-reduction pickup",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Retain governmental pickup contributions funded through salary reduction."
+    },
+    {
+      "lines": [
+        191,
+        195
+      ],
+      "what": "Nonqualified deferral counted at later of service and vesting",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Use the later event in selecting pay period."
+    },
+    {
+      "lines": [
+        196,
+        197
+      ],
+      "what": "No second inclusion or later income",
+      "fate": "gap",
+      "where": "YearFutaWages",
+      "note": "A payout can be annual pay even after the wage inclusion year.",
+      "case": {
+        "facts": "2026 annual pay, no conditions on this rule. The sole payment is $7,000 from a nonqualified account balance plan. The services, vesting and full wage inclusion occurred in 2025. No new deferral.",
+        "rule": "YearFutaWages",
+        "args": [
+          700000,
+          0
+        ],
+        "gives": "$7,000.00",
+        "law": "$0.00",
+        "quote": "shall not thereafter be treated as wages"
+      }
+    },
+    {
+      "lines": [
+        198,
+        199
+      ],
+      "what": "Nonqualified plan excludes (b)(5) plans",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Check plan type before applying special timing."
+    },
+    {
+      "lines": [
+        200,
+        203
+      ],
+      "what": "Covered tips included on written report",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Include qualifying reported tips under 6053(a)."
+    },
+    {
+      "lines": [
+        204,
+        206
+      ],
+      "what": "Allowance to start a business in lieu of regular benefits",
+      "fate": "no effect",
+      "where": "",
+      "note": "Qualifying substitute benefits are authorized fund uses and do not change individual taxable pay."
+    },
+    {
+      "lines": [
+        207,
+        212
+      ],
+      "what": "Ordinary allowance terms with work and income exceptions",
+      "fate": "no effect",
+      "where": "",
+      "note": "Search and self-employment exceptions govern recipients and preserve permitted spending."
+    },
+    {
+      "lines": [
+        213,
+        216
+      ],
+      "what": "Regular eligibility and profiling for exhaustion",
+      "fate": "no effect",
+      "where": "",
+      "note": "Recipient screening sets access to benefits without assessing an employer contribution."
+    },
+    {
+      "lines": [
+        217,
+        221
+      ],
+      "what": "Approved training, counseling and full-time business activity",
+      "fate": "no effect",
+      "where": "",
+      "note": "Participation determines allowance eligibility without changing the wage base."
+    },
+    {
+      "lines": [
+        222,
+        222
+      ],
+      "what": "Five percent participant limit",
+      "fate": "no effect",
+      "where": "",
+      "note": "The program headcount limit does not change wages or the value of a certified credit."
+    },
+    {
+      "lines": [
+        223,
+        224
+      ],
+      "what": "Cost neutrality and additional Labor requirements",
+      "fate": "no effect",
+      "where": "",
+      "note": "Program approval governs allowed withdrawals, with fund qualification assumed in the full credit condition."
+    },
+    {
+      "lines": [
+        225,
+        226
+      ],
+      "what": "Tribe includes wholly owned subdivisions and businesses",
+      "fate": "unclear",
+      "where": "",
+      "note": "Need 25 USC 5304(e) for underlying recognition. The employer case stipulates recognized status."
+    },
+    {
+      "lines": [
+        227,
+        230
+      ],
+      "what": "Voluntary reduced hours instead of layoffs",
+      "fate": "no effect",
+      "where": "",
+      "note": "Plan participation governs unemployment benefits rather than a separate payroll charge."
+    },
+    {
+      "lines": [
+        231,
+        231
+      ],
+      "what": "Workweek reductions of 10 to at most 60 percent",
+      "fate": "no effect",
+      "where": "",
+      "note": "The hours test governs continued benefit eligibility while actual remuneration remains the input."
+    },
+    {
+      "lines": [
+        232,
+        232
+      ],
+      "what": "Pro rata benefits",
+      "fate": "no effect",
+      "where": "",
+      "note": "The ratio sets benefits payable to workers, not employer taxable wages."
+    },
+    {
+      "lines": [
+        233,
+        234
+      ],
+      "what": "Availability and training",
+      "fate": "no effect",
+      "where": "",
+      "note": "These participation requirements do not modify the employer’s taxable payroll."
+    },
+    {
+      "lines": [
+        235,
+        235
+      ],
+      "what": "Continued health and retirement benefits",
+      "fate": "no effect",
+      "where": "",
+      "note": "Certification preserves plan eligibility and leaves the separate wage exclusions intact."
+    },
+    {
+      "lines": [
+        236,
+        236
+      ],
+      "what": "Written plan, notice and estimated layoffs",
+      "fate": "no effect",
+      "where": "",
+      "note": "Submitting estimates is procedural and does not calculate a tax."
+    },
+    {
+      "lines": [
+        237,
+        238
+      ],
+      "what": "Legal compliance and further approved terms",
+      "fate": "no effect",
+      "where": "",
+      "note": "These terms control program acceptance with no change to already qualified employer contributions."
+    }
+  ],
+  "outside": [
+    {
+      "cite": "IRC 3301",
+      "source": "federal/usc/sections/s3301.txt",
+      "quote": "6 percent of the total wages",
+      "fate": "formula",
+      "where": "FutaTaxYear",
+      "note": "Applies to covered employment of qualifying employers only."
+    },
+    {
+      "cite": "IRC 3302(a)(1)–(3)",
+      "source": "federal/usc/sections/s3302.txt",
+      "quote": "90 percent of the amount",
+      "fate": "input",
+      "where": "FutaTaxForYear.paidLate",
+      "note": "Use contributions for the year in a certified fund. Late credit is limited."
+    },
+    {
+      "cite": "IRC 3302(a)(4)",
+      "source": "federal/usc/sections/s3302.txt",
+      "quote": "at the time of the erroneous payment",
+      "fate": "input",
+      "where": "FutaTaxForYear.paidOnTime",
+      "note": "Apply the deemed date after correction to the proper fund."
+    },
+    {
+      "cite": "IRC 3302(a)(5)",
+      "source": "federal/usc/sections/s3302.txt",
+      "quote": "without fault by the trustee",
+      "fate": "condition",
+      "where": "FutaTaxForYear",
+      "note": "The wages were not paid by the trustee"
+    },
+    {
+      "cite": "IRC 3302(b)",
+      "source": "federal/usc/sections/s3302.txt",
+      "quote": "or to a rate of 5.4 percent",
+      "fate": "gap",
+      "where": "FutaTaxYear",
+      "note": "Annual simplified tax assumes full credit without a payment condition.",
+      "case": {
+        "facts": "One covered employer has $7,000 taxable FUTA wages in a state with no credit reduction. All are also state taxable at the maximum 5.4% rate. It never pays the state contribution. Neither paid nor additional experience credit exists. No rule conditions.",
+        "rule": "FutaTaxYear",
+        "args": [
+          700000,
+          0
+        ],
+        "gives": "$42.00",
+        "law": "$420.00",
+        "quote": "or to a rate of 5.4 percent"
+      }
+    },
+    {
+      "cite": "IRC 3302(c)(1)",
+      "source": "federal/usc/sections/s3302.txt",
+      "quote": "shall not exceed 90 percent of the tax",
+      "fate": "formula",
+      "where": "FutaTax",
+      "note": ""
+    },
+    {
+      "cite": "IRC 3302(c)(2)",
+      "source": "federal/usc/sections/s3302.txt",
+      "quote": "balance of such advances",
+      "fate": "input",
+      "where": "FutaTax.creditReduction",
+      "note": "Enter applicable reduction for outstanding federal advances."
+    },
+    {
+      "cite": "IRC 3304(c)",
+      "source": "federal/usc/sections/s3304.txt",
+      "quote": "On October 31 of each taxable year",
+      "fate": "condition",
+      "where": "FutaTax",
+      "note": "State unemployment tax is due on these same wages"
+    },
+    {
+      "cite": "IRC 3309(d)",
+      "source": "federal/usc/sections/s3309.txt",
+      "quote": "until any such failure is corrected",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Restore coverage if the tribal employer fails bonding or remains delinquent after the notice period."
+    },
+    {
+      "cite": "IRC 3121(d)(1)–(2)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "any officer of a corporation",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Include officers and common law employees subject to FUTA exceptions."
+    },
+    {
+      "cite": "IRC 3121(d)(3)(A), (D)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "substantially all of such services are to be performed personally",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Check qualifying drivers and traveling sellers for personal performance, facilities investment and continuity."
+    },
+    {
+      "cite": "IRC 3121(g)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "in connection with cultivating the soil",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Apply ordinary farm categories, adjusted by 3306(k)."
+    },
+    {
+      "cite": "IRC 3121(g)(4)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "commercial canning or commercial freezing",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Handling rule excludes these operations and post-terminal-market activity."
+    },
+    {
+      "cite": "IRC 3121(b)(20)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "normally made up of fewer than 10 individuals",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Check catch share and permitted incidental cash before excluding fishing crew."
+    },
+    {
+      "cite": "IRC 3121(v)(3)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "any plan providing for deferral of compensation",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Check governmental sponsorship and enumerated exceptions, including the Thrift Savings Fund."
+    },
+    {
+      "cite": "IRC 457(a)",
+      "source": "federal/usc/sections/s457.txt",
+      "quote": "compensation deferred under an eligible deferred compensation plan",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Do not use the 3121(v)(3) exclusion for plans subject to 457(a)."
+    },
+    {
+      "cite": "IRC 3101(a), (b)",
+      "source": "federal/usc/sections/s3101.txt",
+      "quote": "6.2 percent of the wages",
+      "fate": "no effect",
+      "where": "",
+      "note": "For household and farm workers the employer’s payment of employee tax without deduction does not augment FUTA wages."
+    },
+    {
+      "cite": "IRC 401(a)",
+      "source": "federal/usc/sections/s401.txt",
+      "quote": "exclusive benefit of his employees or their beneficiaries",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Check trust qualification separately from exemption and employee service."
+    },
+    {
+      "cite": "IRC 401(k)",
+      "source": "federal/usc/sections/s401.txt",
+      "quote": "qualified cash or deferred arrangement",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Include qualifying deferrals under 3306(r)."
+    },
+    {
+      "cite": "IRC 402(e)(3)",
+      "source": "federal/usc/sections/s402.txt",
+      "quote": "shall not be treated as distributed or made available",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Income deferral does not remove wages here."
+    },
+    {
+      "cite": "IRC 125(a)",
+      "source": "federal/usc/sections/s125.txt",
+      "quote": "participant in a cafeteria plan",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Check constructive receipt and separate benefit exclusion."
+    },
+    {
+      "cite": "IRC 274(n)",
+      "source": "federal/usc/sections/s274.txt",
+      "quote": "50 percent of the amount",
+      "fate": "no effect",
+      "where": "",
+      "note": "The moving reimbursement test expressly disregards the meal limit."
+    },
+    {
+      "cite": "IRC 127(a)",
+      "source": "federal/usc/sections/s127.txt",
+      "quote": "$5,250 of educational assistance",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Check program qualification and exclusion ceiling."
+    },
+    {
+      "cite": "IRC 129(a)",
+      "source": "federal/usc/sections/s129.txt",
+      "quote": "dependent care assistance provided to such employee",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Remove qualifying assistance within the applicable limits."
+    },
+    {
+      "cite": "IRC 119(a)",
+      "source": "federal/usc/sections/s119.txt",
+      "quote": "for the convenience of the employer",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Check business premises and lodging conditions."
+    },
+    {
+      "cite": "IRC 108(f)(4)",
+      "source": "federal/usc/sections/s108.txt",
+      "quote": "under section 338B(g) of the Public Health Service Act",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Check covered health service repayment programs."
+    },
+    {
+      "cite": "IRC 117(a)",
+      "source": "federal/usc/sections/s117.txt",
+      "quote": "candidate for a degree",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Check qualified scholarship expenses and services."
+    },
+    {
+      "cite": "IRC 132(d)",
+      "source": "federal/usc/sections/s132.txt",
+      "quote": "working condition fringe",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Check applicable fringe category and limits."
+    },
+    {
+      "cite": "IRC 106(b)",
+      "source": "federal/usc/sections/s106.txt",
+      "quote": "to any Archer MSA",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Check employee eligibility and contribution ceiling."
+    },
+    {
+      "cite": "IRC 220(b)",
+      "source": "federal/usc/sections/s220.txt",
+      "quote": "sum of the monthly limitations",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Apply eligible months to the Archer limit."
+    },
+    {
+      "cite": "IRC 106(d)",
+      "source": "federal/usc/sections/s106.txt",
+      "quote": "to any health savings account",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Check health savings eligibility and ceiling."
+    },
+    {
+      "cite": "IRC 223(b)",
+      "source": "federal/usc/sections/s223.txt",
+      "quote": "sum of the monthly limitations",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Determine the covered contribution before entry."
+    },
+    {
+      "cite": "IRC 6053(a)",
+      "source": "federal/usc/sections/s6053.txt",
+      "quote": "one or more written statements",
+      "fate": "input",
+      "where": "FutaTax.wages",
+      "note": "Include covered tips reported by the employee."
+    },
+    {
+      "cite": "IRC 403(a)",
+      "source": "federal/usc/sections/s3306.txt",
+      "quote": "section 403(a)",
+      "where": "FutaTax.wages",
+      "fate": "input",
+      "note": "Check qualification when the payment is made.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s403/a",
+        "quote": "meets the requirements of section 404(a)(2)"
+      }
+    },
+    {
+      "cite": "IRC 408(k)(1)",
+      "source": "federal/usc/sections/s3306.txt",
+      "quote": "section 408(k)(1)",
+      "where": "FutaTax.wages",
+      "fate": "input",
+      "note": "Verify simplified pension requirements.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s408/k/1",
+        "quote": "an individual retirement account or individual retirement annuity"
+      }
+    },
+    {
+      "cite": "IRC 408(k)(6)",
+      "source": "federal/usc/sections/s3306.txt",
+      "quote": "section 408(k)(6)",
+      "where": "FutaTax.wages",
+      "fate": "input",
+      "note": "Keep the salary reduction contributions in wages.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s408/k/6",
+        "quote": "Employee may elect salary reduction arrangement"
+      }
+    },
+    {
+      "cite": "IRC 403(b)",
+      "source": "federal/usc/sections/s3306.txt",
+      "quote": "section 403(b)",
+      "where": "FutaTax.wages",
+      "fate": "input",
+      "note": "Test contract and employer eligibility, then retain salary reductions.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s403/b",
+        "quote": "purchased by section 501(c)(3) organization or public school"
+      }
+    },
+    {
+      "cite": "ERISA 3(2)(B)(ii)",
+      "source": "federal/usc/sections/s3306.txt",
+      "quote": "section 3(2)(B)(ii)",
+      "where": "FutaTax.wages",
+      "fate": "input",
+      "note": "Require qualifying welfare treatment of cost of living supplements.",
+      "target": {
+        "source": "federal/usc/usc29.zip",
+        "member": "usc29.xml",
+        "identifier": "/us/usc/t29/s1002/2/B/ii",
+        "quote": "supplemental retirement income payments"
+      }
+    },
+    {
+      "cite": "IRC 408(p)(2)(A)(i)",
+      "source": "federal/usc/sections/s3306.txt",
+      "quote": "section 408(p)",
+      "where": "FutaTax.wages",
+      "fate": "input",
+      "note": "Do not remove employee-elected SIMPLE amounts.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s408/p/2/A/i",
+        "quote": "elective employer contributions"
+      }
+    },
+    {
+      "cite": "IRC 217(k)",
+      "source": "federal/usc/sections/s3306.txt",
+      "quote": "section 217",
+      "where": "FutaTax.wages",
+      "fate": "input",
+      "note": "For 2026 check the military and intelligence relocation exceptions to suspension.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s217/k",
+        "quote": "Members of the intelligence community"
+      }
+    },
+    {
+      "cite": "IRC 134(b)(4)",
+      "source": "federal/usc/sections/s3306.txt",
+      "quote": "127, 129, 134(b)(4), or 134(b)(5)",
+      "where": "FutaTax.wages",
+      "fate": "input",
+      "note": "Check qualifying military care.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s134/b/4",
+        "quote": "dependent care assistance program"
+      }
+    },
+    {
+      "cite": "IRC 134(b)(5)",
+      "source": "federal/usc/sections/s3306.txt",
+      "quote": "127, 129, 134(b)(4), or 134(b)(5)",
+      "where": "FutaTax.wages",
+      "fate": "input",
+      "note": "Check qualifying military travel.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s134/b/5",
+        "quote": "a travel benefit provided under section 2613"
+      }
+    },
+    {
+      "cite": "IRC 74(c)",
+      "source": "federal/usc/sections/s3306.txt",
+      "quote": "section 74(c)",
+      "where": "FutaTax.wages",
+      "fate": "input",
+      "note": "Check award and employer cost limits.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s74/c",
+        "quote": "value of an employee achievement award"
+      }
+    },
+    {
+      "cite": "IRC 422(b)",
+      "source": "federal/usc/sections/s3306.txt",
+      "quote": "section 422(b)",
+      "where": "FutaTax.wages",
+      "fate": "input",
+      "note": "Check qualifying employee stock option terms.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s422/b",
+        "quote": "an option granted to an individual"
+      }
+    },
+    {
+      "cite": "IRC 423(b)",
+      "source": "federal/usc/sections/s3306.txt",
+      "quote": "section 423(b)",
+      "where": "FutaTax.wages",
+      "fate": "input",
+      "note": "Check purchase plan conditions.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s423/b",
+        "quote": "options are to be granted only to employees"
+      }
+    },
+    {
+      "cite": "IRC 501(a)",
+      "source": "federal/usc/sections/s3306.txt",
+      "quote": "section 501(a)",
+      "where": "FutaTax.wages",
+      "fate": "input",
+      "note": "Check exempt status, including qualified trusts.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s501/a",
+        "quote": "unless such exemption is denied"
+      }
+    },
+    {
+      "cite": "IRC 501(c)(3)",
+      "source": "federal/usc/sections/s3306.txt",
+      "quote": "section 501(c)(3)",
+      "where": "FutaTax.wages",
+      "fate": "input",
+      "note": "Test qualifying purposes and operational restrictions.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s501/c/3",
+        "quote": "organized and operated exclusively"
+      }
+    },
+    {
+      "cite": "IRC 521",
+      "source": "federal/usc/sections/s3306.txt",
+      "quote": "section 521",
+      "where": "FutaTax.wages",
+      "fate": "input",
+      "note": "Determine whether low quarterly pay qualifies for the cooperative exception.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s521",
+        "quote": "A farmers’ cooperative organization"
+      }
+    },
+    {
+      "cite": "IRC 414(h)(2)",
+      "source": "federal/usc/sections/s3306.txt",
+      "quote": "section 414(h)(2)",
+      "where": "FutaTax.wages",
+      "fate": "input",
+      "note": "Restore salary reduction pickups under 3306(r).",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s414/h/2",
+        "quote": "any employing unit picks up the contributions"
+      }
+    },
+    {
+      "cite": "IRC 139B(b)",
+      "source": "federal/usc/sections/s3306.txt",
+      "quote": "section 139B(b)",
+      "where": "",
+      "fate": "unclear",
+      "note": "The cited paragraph denies double benefits. Exclusion appears in 139B(a). Need authority reconciling the reference.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s139B/b",
+        "quote": "Denial of double benefits"
+      }
+    },
+    {
+      "cite": "IRC 3303(a)",
+      "source": "federal/usc/sections/s3302.txt",
+      "quote": "certified as provided in section 3303",
+      "where": "FutaTaxForYear.experienceRate",
+      "fate": "input",
+      "note": "Use reduced state rates only after certification.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s3303/a",
+        "quote": "only if the Secretary of Labor finds"
+      }
+    }
+  ]
+}

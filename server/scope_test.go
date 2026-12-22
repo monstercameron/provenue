@@ -36,11 +36,11 @@ func TestScopeCases(t *testing.T) {
 			}
 			r := describe(rule)
 			req := api.Eval(r, tc.Args)
-			req.Answers = map[int]bool{}
+			req.Answers = map[string]bool{}
 			no := -1
 			for i, c := range r.Conditions {
 				if r.Applies(c, tc.Args) {
-					req.Answers[i] = true
+					req.Answers[c.ID] = true
 					if strings.Contains(strings.ToLower(c.Text), strings.ToLower(tc.No)) {
 						if no >= 0 {
 							t.Fatalf("ambiguous refusal %q matches questions %d and %d", tc.No, no, i)
@@ -64,12 +64,13 @@ func TestScopeCases(t *testing.T) {
 					t.Errorf("%s: got %d %s", tc.Excluded, status, body)
 				}
 			}
-			req.Answers[no] = false
+			id := r.Conditions[no].ID
+			req.Answers[id] = false
 			reject("condition_failed", r.Conditions[no].Quote)
-			delete(req.Answers, no)
+			delete(req.Answers, id)
 			reject("condition_missing", r.Conditions[no].Text)
 			// A client may stop asking questions at the first exclusion.
-			req.Answers = map[int]bool{no: false}
+			req.Answers = map[string]bool{id: false}
 			reject("condition_failed", r.Conditions[no].Quote)
 		})
 	}
@@ -101,21 +102,22 @@ func TestBranchAnswers(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		req := api.Eval(describe(r), tc.args)
-		req.Answers = map[int]bool{}
+		rule := describe(r)
+		req := api.Eval(rule, tc.args)
+		req.Answers = map[string]bool{}
 		for _, i := range tc.open {
-			req.Answers[i] = true
+			req.Answers[rule.Conditions[i].ID] = true
 		}
 		var res api.EvalResponse
 		if status, body := call("rules.eval", req, &res); status != 200 || res.Value != tc.want {
 			t.Fatalf("%s %v with %v: want %d, got %d %s", tc.rule, tc.args, tc.open, tc.want, status, body)
 		}
 		for _, i := range tc.open {
-			delete(req.Answers, i)
+			delete(req.Answers, rule.Conditions[i].ID)
 			if status, body := call("rules.eval", req, nil); status != 422 || !strings.Contains(body, "condition_missing") {
 				t.Fatalf("%s %v missing %d: got %d %s", tc.rule, tc.args, i, status, body)
 			}
-			req.Answers[i] = true
+			req.Answers[rule.Conditions[i].ID] = true
 		}
 	}
 }

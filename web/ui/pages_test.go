@@ -85,7 +85,7 @@ func TestRulePages(t *testing.T) {
 			t.Errorf("%s: status %d", r.Name, code)
 		}
 		asks := len(r.Conditions) > 0
-		for text, want := range map[string]bool{"Result: ": false, `"example":`: false, "Does this rule apply?</h2>": asks, "Answer the questions first": hasOpen(r)} {
+		for text, want := range map[string]bool{"Result: ": false, `"example":`: false, "Does this rule apply?</h2>": asks, "We have not recorded any condition for this rule. It can still have exceptions that nobody asks about here.": !asks, "Answer the questions first": hasOpen(r)} {
 			if strings.Contains(body, text) != want {
 				t.Errorf("%s has %d conditions: the page contains %q: %v, want %v", r.Name, len(r.Conditions), text, !want, want)
 			}
@@ -105,8 +105,8 @@ func TestRulePages(t *testing.T) {
 
 // TestConditions answers the questions of a rule: the amount appears only when every answer is yes, and one no gives the passage of the law instead.
 func TestConditions(t *testing.T) {
-	cs := []api.Condition{{Text: "the first fact holds", Cite: "section 1", Source: "a.txt", Quote: "words of section 1"},
-		{Text: "the second fact holds", Cite: "section 2", Source: "b.txt", Quote: "words of section 2"}}
+	cs := []api.Condition{{ID: "first", Text: "the first fact holds", Cite: "section 1", Source: "a.txt", Quote: "words of section 1"},
+		{ID: "second", Text: "the second fact holds", Cite: "section 2", Source: "b.txt", Quote: "words of section 2"}}
 	l := newConditionList(cs)
 	dom := testkit.Mount(t, func(ctx context.Context) h.Node {
 		return h.Div(l.node(ctx), h.Div(h.TestID("result"), l.guard(nil, func() h.Node { return h.T("$124.00") })))
@@ -148,6 +148,9 @@ func TestConditions(t *testing.T) {
 	}
 	if !l.read() {
 		t.Error("every question is answered, but read reports a problem")
+	}
+	if got := l.responses(); !reflect.DeepEqual(got, map[string]bool{"first": true, "second": true}) {
+		t.Errorf("answers by question ID: %v", got)
 	}
 	if none := newConditionList(nil); !none.read() {
 		t.Error("a rule without conditions waits for an answer")
@@ -343,15 +346,15 @@ func hasOpen(r kernel.Rule) bool {
 }
 
 // The branch selector and the answer sent to the server must change together.
-// The hidden no must neither veto a new branch nor change question numbers.
+// The hidden no must neither veto a new branch nor change question IDs.
 func TestBranchQuestions(t *testing.T) {
 	r := api.Rule{Inputs: []api.RuleInput{
 		{Name: "provider", Unit: "choice", Choices: []string{"Company", "Member"}},
 		{Name: "ticket", Unit: "flag"},
 	}, Conditions: []api.Condition{
-		{Text: "Company only", Branch: &api.Branch{Input: "provider", Values: []int64{0}}},
-		{Text: "Member only", Branch: &api.Branch{Input: "provider", Values: []int64{1}}},
-		{Text: "Ticket only", Branch: &api.Branch{Input: "ticket", Values: []int64{1}}},
+		{ID: "company", Text: "Company only", Branch: &api.Branch{Input: "provider", Values: []int64{0}}},
+		{ID: "member", Text: "Member only", Branch: &api.Branch{Input: "provider", Values: []int64{1}}},
+		{ID: "ticket", Text: "Ticket only", Branch: &api.Branch{Input: "ticket", Values: []int64{1}}},
 	}}
 	f := newRuleInputs(r, []int64{0, 0})
 	l := newConditionList(r.Conditions)
@@ -359,7 +362,7 @@ func TestBranchQuestions(t *testing.T) {
 	dom := testkit.Mount(t, func(ctx context.Context) h.Node {
 		return h.Div(h.Div(h.TestID("questions"), l.node(ctx)), h.Div(h.TestID("result"), l.guard(nil, func() h.Node { return h.T("$124.00") })))
 	})
-	check := func(show, hide string, ok bool, answers map[int]bool) {
+	check := func(show, hide string, ok bool, answers map[string]bool) {
 		t.Helper()
 		dom.Flush()
 		q := dom.ByTestID("questions").Text()
@@ -368,15 +371,15 @@ func TestBranchQuestions(t *testing.T) {
 		}
 	}
 	l.answers[0].Set(answerNo)
-	check("Company only", "Member only", false, map[int]bool{0: false})
+	check("Company only", "Member only", false, map[string]bool{"company": false})
 	f.picks[0].pick.Set("1")
-	check("Member only", "Company only", false, map[int]bool{})
+	check("Member only", "Company only", false, map[string]bool{})
 	l.answers[1].Set(answerYes)
-	check("Member only", "Ticket only", true, map[int]bool{1: true})
+	check("Member only", "Ticket only", true, map[string]bool{"member": true})
 	f.flags[1].Set(true)
-	check("Ticket only", "Company only", false, map[int]bool{1: true})
+	check("Ticket only", "Company only", false, map[string]bool{"member": true})
 	l.answers[2].Set(answerYes)
-	check("Ticket only", "Company only", true, map[int]bool{1: true, 2: true})
+	check("Ticket only", "Company only", true, map[string]bool{"member": true, "ticket": true})
 }
 
 func TestNoExampleResultInHTML(t *testing.T) {

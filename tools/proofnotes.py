@@ -14,7 +14,7 @@ OUT = ROOT / "proofs/PROOF_NOTES.md"
 EXPLAIN = ROOT / "explain/explain.json"
 PARTS = ("Law", "Says", "Why", "Limits", "Covers")
 FAMILIES = ("Flat", "PerUnit", "PerHundred", "Rated", "Late", "Included", "AtLeast", "IncludedBy", "LateLeast")
-ORDER = ["Lang", "Sound", "Rule", "Common", "Families", "Tables", "Library", "Federal/", "Florida/", "MiamiDade/", "Composite",
+ORDER = ["Lang", "Sound", "Rule", "Common", "Families", "Tables", "Library", "Federal/", "Florida/", "MiamiDade/", "OfficialExamples", "Composite",
          "Business/Sales", "Business/Estimates", "Business/Taxes", "Business/Payroll", "Business/Places", "Business/Plan", "Business/Questions", "Business/Correct", "Business/Duties", "Business/Asked", "Business/Cases", "Business/Freelancer", "Business/Days", "Business/Calendar"]
 
 def key(p):

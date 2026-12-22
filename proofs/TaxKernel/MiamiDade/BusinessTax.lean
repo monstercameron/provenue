@@ -266,21 +266,68 @@ theorem tariff_facts : ∀ c : Fin 91,
     (3750 ≤ lbtBase.run [lbtTariff.run [(c.val : Int)], 0] ∨ (lbtIncluded.run [lbtTariff.run [(c.val : Int)]] = 0 ∧ lbtBase.run [lbtTariff.run [(c.val : Int)], 0] = 0 ∧
       lbtExtra.run [lbtTariff.run [(c.val : Int)], 0] = 12000)) := by decide +kernel
 
-/-- **The receipt costs a fixed amount up to the included size, then exactly the printed step for each further unit.**
-Law: 2012 schedule, for example "$45.00 $75.00 1 to 10 emp." and "$4.50 $7.50 Each add'l emp."
-Says: for each of the 91 categories, in either area, one more unit changes nothing while the size is below the included number, and adds exactly the extra amount from there on.
-Why: the edge is the tenth employee, not the eleventh or the ninth. Charging the step on all employees instead of those beyond ten is the likely mistake.
-Limits: the 2012 lodging and mobile home rows start at five. A dealer in intangible property supplies the confirmed additional count directly.
+/-- The size column of the schedule, copied from the print and not from the tariffs above: how many units the first amount covers, and the amount for each further unit in a city and in the unincorporated area, in cents, with all categories that have it.
+"Same as above" is written out. "Per day" and "Per ship" count from the first. A category without a size column has zeros. For dealers in intangible property the print does not say how many employees are covered; the rule takes the additional employees directly, so their count starts at the first. -/
+def printedSteps : List ((Int × Int × Int) × List String) :=
+  [((10, 450, 750),
+    ["Administrative Office/Operation Center", "Adult Day Care Facility", "Advertising Space Rental", "Attorney Branch Office", "Auctioneering Service",
+     "Auto / Truck / Van Sales", "Auto / Truck / Van Service", "Barber / Beauty Shop / Service", "Body / Paint / Repair Shop", "Catering Service",
+     "Child Day Care Facility", "Cleaner / Laundry / Alterations", "Collection / Credit Service",
+     "Educational / Training Institution", "Electrolysis Service", "Funeral Home",
+     "Guard Patrol Agency", "Health Testing - Invasive", "Health Testing - Non Invasive", "Locksmith Service", "Manufacturing", "Massage Establishment",
+     "Moving / Storage (Local)", "Packing / Processing (Farm Products)", "Passenger Transportation Service", "Pest Control Service", "Pharmacy Retail",
+     "Physical / Occupational Therapy Ctr", "Prescription Drug Wholesaler", "Private Investigative Agency", "Professional Assn./ Branch Office", "Repossessing Service",
+     "Sales (Non-Retail)", "Sales (Retail)", "Service Industry", "Slaughter House", "Tangible Property Dealer", "Tattoo Studio"]),
+   ((0, 450, 750),
+    ["Dealer in Intangible Personal Property (confirmed additional employees only)"]),
+   ((1, 2250, 3750),
+    ["Amusement Facility / Device (non coin)", "Carnival / Circus (sponsored)", "Courier Drop Box"]),
+   ((10, 300, 500),
+    ["Apartments / Hotel / Motel / Boarding Home", "Contractors / Construction Industry", "Hospital / Emergency Room", "Mobile Home Park", "Time Share Property",
+     "Towing Truck"]),
+   ((0, 0, 0),
+    ["Assisted Living Facility", "Attorney", "Auditorium / Playhouse / Stadium", "Auto Tag Branch", "Bail Bonds Business", "Automated Teller Machine",
+     "Bank/Savings/Trust Co.", "Banking Facility", "Blood Bank", "Cable TV Franchise", "Cemetery / Crematories", "Clinic / Medical Center / Dialysis", "Consultant",
+     "Dealer Used Motor Vehicle Parts", "Employee Leasing Service", "Farmers Market", "Film Industry", "Flea Market", "Fortune Teller", "Hall for Hire",
+     "Health / Dental (Prepaid) Maintenance Organization", "Home Health Care Agency", "Home Health Care Provider", "Ice Cream Vendor", "Insurance Adjuster",
+     "Junk Dealer / Junk Yard", "Lunch Wagon / Truck", "Multiple Service Business", "Nursing / Convalescent Home", "Pari-Mutuel Wagering", "Pawnbroker", "Peddler",
+     "Permanent Exhibit / Admission Facility", "Satellite TV", "Scrap Metal Processing", "Self Storage", "Temporary Employment Agency", "Title Insurance / Abstract Co.",
+     "Traveling Junk Dealer", "Used Motor Vehicle Parts Dealer", "Veterinary Clinic"]),
+   ((0, 12000, 20000),
+    ["Carnival / Circus (not sponsored) - per day", "Cruise Line / Dinner Cruise - per ship"])]
+
+/-- The printed units and steps of a category, found by its name. A name that is not in the print gets numbers that no rule returns. -/
+def printedStep (name : String) : Int × Int × Int := ((printedSteps.find? (·.2.contains name)).map (·.1)).getD (-1, -1, -1)
+def categoryName (c : Fin 91) : String := (categories[c.val]?.getD default).1
+
+theorem steps_printed : ∀ c : Fin 91, lbtIncluded.run [lbtTariff.run [(c.val : Int)]] = (printedStep (categoryName c)).1 ∧
+    lbtExtra.run [lbtTariff.run [(c.val : Int)], 0] = (printedStep (categoryName c)).2.1 ∧ lbtExtra.run [lbtTariff.run [(c.val : Int)], 1] = (printedStep (categoryName c)).2.2 := by decide +kernel
+
+/-- **The receipt costs a fixed amount up to the printed size, then exactly the printed step for each further unit, for all 91 categories.**
+Law: 2012 schedule, for example "$45.00 $75.00 1 to 10 emp." and "$4.50 $7.50 Each add'l emp."; for contractors "$3.00 $5.00 Each add'l emp."
+Says: the receipt depends on one count, which `receiptSize` picks: rooms or spaces for lodging and mobile home parks, additional employees for dealers in intangible property, and otherwise the general count. `printedSteps` is a copy of the size column of the schedule. For each category one more unit changes nothing while the size is below the printed number. From there on it adds the printed city amount inside a municipality and the printed amount for the unincorporated area elsewhere.
+Why: the edge is the tenth employee, not the eleventh or the ninth. The steps are compared with the print by the name of the category: a contractor in a city who hires an eleventh employee pays $3.00 more and not the $4.50 of an office. An earlier form of this theorem took the step from the rule's own table and would
+have accepted the office tariff for contractors; a check of theorems against the law found that.
+Limits: the amounts are from 2012. The 2012 lodging and mobile home rows start at five. For dealers in intangible property the county must confirm how many employees are chargeable. The first amounts are compared in `receipt_examples` and `receipt_ratio` only; the separate specification in
+`Agreement/MiamiDade/BusinessTax.lean` has all of them.
 Covers: LocalBusinessTax -/
-theorem receipt_steps (c : Fin 91) (a u : Int) :
-    (u < lbtIncluded.run [lbtTariff.run [(c.val : Int)]] → receiptAt (c.val : Int) a (u + 1) = receiptAt (c.val : Int) a u) ∧
-    (lbtIncluded.run [lbtTariff.run [(c.val : Int)]] ≤ u → receiptAt (c.val : Int) a (u + 1) = receiptAt (c.val : Int) a u + lbtExtra.run [lbtTariff.run [(c.val : Int)], a]) := by
-  rw [receipt_eval, receipt_eval]
+theorem receipt_steps (c : Fin 91) (u : Int) :
+    (∀ a rooms extra, receipt.run [(c.val : Int), a, u, rooms, extra] = receiptAt (c.val : Int) a (receiptSize (c.val : Int) u rooms extra)) ∧
+    (u < (printedStep (categoryName c)).1 → ∀ a, receiptAt (c.val : Int) a (u + 1) = receiptAt (c.val : Int) a u) ∧
+    ((printedStep (categoryName c)).1 ≤ u →
+      receiptAt (c.val : Int) 0 (u + 1) = receiptAt (c.val : Int) 0 u + (printedStep (categoryName c)).2.1 ∧
+      receiptAt (c.val : Int) 1 (u + 1) = receiptAt (c.val : Int) 1 u + (printedStep (categoryName c)).2.2) := by
+  refine ⟨fun a rooms extra => receipt_run _ a u rooms extra, ?_⟩
+  obtain ⟨hi, h0, h1⟩ := steps_printed c
+  rw [← hi, ← h0, ← h1]
+  simp only [receipt_eval]
   generalize lbtIncluded.run [lbtTariff.run [(c.val : Int)]] = i
-  generalize lbtExtra.run [lbtTariff.run [(c.val : Int)], a] = e
-  constructor <;> intro h
-  · rw [show max 0 (u + 1 - i) = 0 by omega, show max 0 (u - i) = 0 by omega]
-  · rw [show max 0 (u + 1 - i) = max 0 (u - i) + 1 by omega, Int.add_mul, Int.one_mul, Int.add_assoc]
+  constructor
+  · intro h a
+    rw [show max 0 (u + 1 - i) = 0 by omega, show max 0 (u - i) = 0 by omega]
+  · intro h
+    rw [show max 0 (u + 1 - i) = max 0 (u - i) + 1 by omega]
+    constructor <;> rw [Int.add_mul, Int.one_mul, Int.add_assoc]
 
 /-- **Four receipts worked out by hand from the schedule.**
 Law: 2012 schedule.

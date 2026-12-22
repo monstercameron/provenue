@@ -309,10 +309,27 @@ Table 1, decided:
 | Sale | "restaurants, coffee shops, snack bars, wet bars, night clubs, banquet halls, catering or room services" | input inHotel |
 | Closing | "made, executed, delivered, sold, transferred, or assigned in the state" | the text of input unsecuredNote |
 | Closing | "mortgage, deed of trust, or other lien upon real property situated in this state" | input mortgage and question elsewhere |
+| Closing | "the transferor’s United States taxpayer identification number and that the transferor is not a foreign person" | input foreignSeller: a buyer who says yes knows that such a statement is false |
 | PropertyBill | "against all appropriately located property" | input area |
 | EstimatedTax | "Clause (ii) shall not apply if the preceding taxable year was not a taxable year of 12 months, or the corporat…" | input lastYearCounts and the refusal of a year without tax |
 | EstimatedTax | "clause (ii) of paragraph (1)(B) shall not apply in the case of a large corporation" | the input about large corporations |
 | EstimatedTax | "on the basis of the facts shown on the return for, and the law applicable to, the preceding taxable year" | input lastYearCounts |
+| BusinessYear | "Federal Income Tax Withholding Methods For use in 2026" | input year |
+| BusinessYear | "$184,500 for remuneration paid in 2026" | input year |
+| BusinessYear | "self-employment income earned in tax years beginning in 2026" | input year |
+| BusinessYear | "SECTION 4. 2026 ADJUSTED ITEMS .01 Tax Rate Tables. For taxable years beginning in 2026" | input year |
+| BusinessYear | "employed an average of at least 50 full-time employees on business days during the preceding calendar year" | input averageLastYear |
+| BusinessYear | "has been certified to the employer under section 1411 of the Patient Protection and Affordable Care Act" | input subsidyMonths |
+| BusinessYear | "all but five percent (or, if greater, five) of its full-time employees" | input offersCoverage |
+| BusinessYear | "not in existence on any business day in the prior calendar year" | the text of input averageLastYear |
+| BusinessYear | "a proportionate share of the tax shall be paid with each installment" | the plan gives the tax of the whole year, and installments change only when it is paid |
+| BusinessYear | "A mobile home that is not taxed as real property shall have a current license plate properly affixed" | the text of input equipment |
+| BusinessYear | "privilege of conducting business, earning or receiving income in this state" | input entity; the plan is for a business in Miami-Dade County |
+| BusinessYear | "shall be the greater of the tax determined under subsection (2)" | input minimumTaxGroup |
+| BusinessYear | "In the case of a taxpayer other than a corporation" | input entity |
+| BusinessYear | "individual who does not elect to itemize" | the sentence simpleReturn |
+| BusinessYear | "The person is not a nonresident alien, an estate or a trust, and the return covers a full year" | the condition of OwnerTaxableIncome that says the same about the owner |
+| BusinessYear | "(A) is not a capital gain dividend, as defined in section 857(b)(3)" | the plan has no such dividends: the owner's other income is ordinary income |
 | BusinessYear | "normally sold in bulk or are items that, when assembled, comprise a working unit or part of a working unit" | the surtax is on the whole amount, and the sentence salesOnTotal says so |
 | BusinessYear | "However, charges for prepaid calling arrangements, as defined in s. 212.05(1)(e)1.a., shall be subject to the …" | the surtax is on the whole amount |
 | BusinessYear | "first $5,000 of the lease or rental payment when the lease or rental payment is due" | the surtax is on the whole amount, and the sentence salesOnTotal says so |
@@ -331,6 +348,18 @@ Table 2, open:
 
 | Plan | Condition | Passage | Lines |
 |---|---|---|---|
+| Paycheck | The wages are paid in 2026 | IRS Pub. 15-T (2026) | `FederalIncomeTaxWithheld` |
+| Paycheck | The Form W-4 answers are the ones in force: those of the employee's last valid form, those the IRS ordered in a letter, or, for an employee hired since 2020 who gave no form, single and nothing else | IRS Pub. 15-T (2026) | `FederalIncomeTaxWithheld` |
+| Paycheck | The employee is a U.S. citizen or resident, or a student or business apprentice from India; for any other nonresident alien, the wages entered already include the extra amount of Pub. 15-T | IRS Pub. 15-T (2026), Withholding Adjustment for Nonresident Alien Employees | `FederalIncomeTaxWithheld` |
+| Paycheck | The employee is paid at regular intervals, such as every week or every month, and this payment is for one such period | IRC 3402(b)(1), (2) | `FederalIncomeTaxWithheld` |
+| Paycheck | None of the wages entered are retirement contributions made before tax, health premiums under a cafeteria plan, or cash tips of less than $20 a month | IRC 3401(a) | `FederalIncomeTaxWithheld` |
+| Paycheck | The wages are paid in 2026. The limit of $184,500 holds for that year only | Social Security Administration notice for 2026 | `SocialSecurityEmployee`, `SocialSecurityEmployer` |
+| Paycheck | The worker is not the owner's child under 18, a student working for the school, a minister, someone who pays into another country's social security under an agreement, or in another group that section 3121(b) leaves out | IRC 3121(b) | `SocialSecurityEmployee`, `MedicareEmployee`, `AdditionalMedicareWithheld`, `SocialSecurityEmployer`, `MedicareEmployer` |
+| Paycheck | None of the wages entered are health premiums under a cafeteria plan, cash tips of less than $20 a month, or other pay that section 3121(a) leaves out | IRC 3121(a)(5)(G), (a)(12) and the other exclusions of 3121(a) | `SocialSecurityEmployee`, `MedicareEmployee`, `AdditionalMedicareWithheld`, `SocialSecurityEmployer`, `MedicareEmployer` |
+| Paycheck | If the wages include tips, the employee reported them in writing, and the employer holds enough of the employee's other pay to take the tax from it | IRC 3102(c)(1) | `SocialSecurityEmployee`, `MedicareEmployee`, `AdditionalMedicareWithheld` |
+| Paycheck | The employer paid wages of $1,500 or more in some quarter of this or last year, or had an employee in 20 different weeks of one of these years (farms and households have other tests) | IRC 3306(a) | `FutaTax` |
+| Paycheck | The worker is not the owner's spouse, parent or child under 21, and the employer is not a charity or a government | IRC 3306(c)(5), (8) | `FutaTax` |
+| Paycheck | State unemployment tax is due on these same wages and will be paid in full by the due date of Form 940, so that the full credit is allowed | IRC 3302(a)(3) | `FutaTax` |
 | Paycheck | Florida Revenue opened a reemployment account for this employer, or its ordinary business payroll reached $1,500 in a quarter or employed someone in 20 weeks this year | Florida Revenue, Reemployment Tax | `FloridaReemploymentTax` |
 | Paycheck | The employer did not elect to reimburse benefit payments directly | Florida Revenue, Reemployment Tax | `FloridaReemploymentTax` |
 | Sale | My local return instructions or notice for this period still show 4% on rooms. The archive was checked through December 22, 2026, including the October budget change | City of Miami Beach, File/Pay Resort Tax (read December 2026) | `MiamiBeachResortTaxRooms` |
@@ -342,11 +371,40 @@ Table 2, open:
 | Sale | My local return instructions or notice for this period still show 2% on food and drinks. The archive was checked through December 22, 2026, including the October budget change | Surfside Town Code s. 70-109(a) | `SurfsideResortTaxFood` |
 | Sale | I included takeout alcohol under the wording of the tax levy | Surfside Town Code s. 70-109(b) | `SurfsideResortTaxFood` |
 | Closing | This transfer predates the October 1, 2031 surtax repeal | s. 125.0167, Fla. Stat | `MiamiDadeDeedSurtax` |
+| PayrollYear | The employee has not claimed to be exempt from income tax withholding for this year | IRC 3402(n) | `YearIncomeTaxWithheld` |
+| PayrollYear | The wages are paid in 2026 | IRS Pub. 15-T (2026) | `YearIncomeTaxWithheld` |
+| PayrollYear | The Form W-4 answers are the ones in force: those of the employee's last valid form, those the IRS ordered in a letter, or, for an employee hired since 2020 who gave no form, single and nothing else | IRS Pub. 15-T (2026) | `YearIncomeTaxWithheld` |
+| PayrollYear | The employee is a U.S. citizen or resident, or a student or business apprentice from India; for any other nonresident alien, the wages entered already include the extra amount of Pub. 15-T | IRS Pub. 15-T (2026), Withholding Adjustment for Nonresident Alien Employees | `YearIncomeTaxWithheld` |
+| PayrollYear | The employee is paid at regular intervals, such as every week or every month, and this payment is for one such period | IRC 3402(b)(1), (2) | `YearIncomeTaxWithheld` |
+| PayrollYear | None of the wages entered are retirement contributions made before tax, health premiums under a cafeteria plan, or cash tips of less than $20 a month | IRC 3401(a) | `YearIncomeTaxWithheld` |
+| PayrollYear | The wages are paid in 2026. The limit of $184,500 holds for that year only | Social Security Administration notice for 2026 | `YearSocialSecurityWithheld`, `SocialSecurityEmployerYear` |
+| PayrollYear | The worker is not the owner's child under 18, a student working for the school, a minister, someone who pays into another country's social security under an agreement, or in another group that section 3121(b) leaves out | IRC 3121(b) | `YearSocialSecurityWithheld`, `YearMedicareWithheld`, `YearAdditionalMedicareWithheld`, `SocialSecurityEmployerYear`, `MedicareEmployerYear` |
+| PayrollYear | None of the wages entered are health premiums under a cafeteria plan, cash tips of less than $20 a month, or other pay that section 3121(a) leaves out | IRC 3121(a)(5)(G), (a)(12) and the other exclusions of 3121(a) | `YearSocialSecurityWithheld`, `YearMedicareWithheld`, `YearAdditionalMedicareWithheld`, `SocialSecurityEmployerYear`, `MedicareEmployerYear` |
+| PayrollYear | If the wages include tips, the employee reported them in writing, and the employer holds enough of the employee's other pay to take the tax from it | IRC 3102(c)(1) | `YearSocialSecurityWithheld`, `YearMedicareWithheld`, `YearAdditionalMedicareWithheld` |
 | PayrollYear | You file Form 941 every quarter. The IRS has not told you in writing to file Form 944 once a year | 26 CFR 31.6011(a)-1(a)(5)(i) | `SocialSecurityEmployerYear`, `MedicareEmployerYear` |
+| PayrollYear | The employer paid wages of $1,500 or more in some quarter of this or last year, or had an employee in 20 different weeks of one of these years (farms and households have other tests) | IRC 3306(a) | `FutaTaxYear` |
+| PayrollYear | The worker is not the owner's spouse, parent or child under 21, and the employer is not a charity or a government | IRC 3306(c)(5), (8) | `FutaTaxYear` |
+| PayrollYear | State unemployment tax is due on these same wages and will be paid in full by the due date of Form 940, so that the full credit is allowed | IRC 3302(a)(3) | `FutaTaxYear` |
 | PayrollYear | Florida Revenue opened a reemployment account for this employer, or its ordinary business payroll reached $1,500 in a quarter or employed someone in 20 weeks this year | Florida Revenue, Reemployment Tax | `FloridaReemploymentTaxYear` |
 | PayrollYear | The employer did not elect to reimburse benefit payments directly | Florida Revenue, Reemployment Tax | `FloridaReemploymentTaxYear` |
+| BusinessYear | The employee has not claimed to be exempt from income tax withholding for this year | IRC 3402(n) | `YearIncomeTaxWithheld` |
+| BusinessYear | The Form W-4 answers are the ones in force: those of the employee's last valid form, those the IRS ordered in a letter, or, for an employee hired since 2020 who gave no form, single and nothing else | IRS Pub. 15-T (2026) | `YearIncomeTaxWithheld` |
+| BusinessYear | The employee is a U.S. citizen or resident, or a student or business apprentice from India; for any other nonresident alien, the wages entered already include the extra amount of Pub. 15-T | IRS Pub. 15-T (2026), Withholding Adjustment for Nonresident Alien Employees | `YearIncomeTaxWithheld` |
+| BusinessYear | The employee is paid at regular intervals, such as every week or every month, and this payment is for one such period | IRC 3402(b)(1), (2) | `YearIncomeTaxWithheld` |
+| BusinessYear | None of the wages entered are retirement contributions made before tax, health premiums under a cafeteria plan, or cash tips of less than $20 a month | IRC 3401(a) | `YearIncomeTaxWithheld` |
+| BusinessYear | The worker is not the owner's child under 18, a student working for the school, a minister, someone who pays into another country's social security under an agreement, or in another group that section 3121(b) leaves out | IRC 3121(b) | `YearSocialSecurityWithheld`, `YearMedicareWithheld`, `YearAdditionalMedicareWithheld`, `SocialSecurityEmployerYear`, `MedicareEmployerYear` |
+| BusinessYear | None of the wages entered are health premiums under a cafeteria plan, cash tips of less than $20 a month, or other pay that section 3121(a) leaves out | IRC 3121(a)(5)(G), (a)(12) and the other exclusions of 3121(a) | `YearSocialSecurityWithheld`, `YearMedicareWithheld`, `YearAdditionalMedicareWithheld`, `SocialSecurityEmployerYear`, `MedicareEmployerYear` |
+| BusinessYear | If the wages include tips, the employee reported them in writing, and the employer holds enough of the employee's other pay to take the tax from it | IRC 3102(c)(1) | `YearSocialSecurityWithheld`, `YearMedicareWithheld`, `YearAdditionalMedicareWithheld` |
+| BusinessYear | The employer paid wages of $1,500 or more in some quarter of this or last year, or had an employee in 20 different weeks of one of these years (farms and households have other tests) | IRC 3306(a) | `FutaTaxYear` |
+| BusinessYear | The worker is not the owner's spouse, parent or child under 21, and the employer is not a charity or a government | IRC 3306(c)(5), (8) | `FutaTaxYear` |
+| BusinessYear | State unemployment tax is due on these same wages and will be paid in full by the due date of Form 940, so that the full credit is allowed | IRC 3302(a)(3) | `FutaTaxYear` |
 | BusinessYear | Florida Revenue opened a reemployment account for this employer, or its ordinary business payroll reached $1,500 in a quarter or employed someone in 20 weeks this year | Florida Revenue, Reemployment Tax | `FloridaReemploymentTaxYear` |
 | BusinessYear | The employer did not elect to reimburse benefit payments directly | Florida Revenue, Reemployment Tax | `FloridaReemploymentTaxYear` |
+| BusinessYear | The numbers include the employees of every company under common control and of a business taken over, if there are any | IRC 4980H(c)(2)(C) | `AcaPaymentNoCoverageYear` |
+| BusinessYear | None of the people counted is a sole owner, a partner, an owner of more than 2% of an S corporation, a leased worker, or, in the months counted, covered by military or veterans health insurance | 26 CFR 54.4980H-1(a)(15); IRC 4980H(c)(2)(F) | `AcaPaymentNoCoverageYear` |
+| BusinessYear | The hours include paid leave, include no work outside the United States, and full time was counted from 30 hours a week or 130 hours a month | 26 CFR 54.4980H-1(a)(24) | `AcaPaymentNoCoverageYear` |
+| BusinessYear | The employer is not one of several companies under common control | 26 CFR 54.4980H-4(e) | `AcaPaymentNoCoverageYear` |
+| BusinessYear | None of the employees counted is in a waiting period for coverage, such as the first three months after being hired | 26 CFR 54.4980H-4(a) | `AcaPaymentNoCoverageYear` |
 | BusinessYear | The sales record is for a general-rate retail sale, outside electricity, new mobile homes and coin-operated amusement machines | Fla. Stat. § 212.05(1)(a)1.a | `MiamiDadeSalesTaxInvoiceCountyPart` |
 | BusinessYear | The delivery receipt or service record shows Miami-Dade, or for a vehicle the buyer’s home address on title or registration is in Miami-Dade | s. 212.054(3), Fla. Stat | `MiamiDadeSalesTaxInvoiceCountyPart` |
 | BusinessYear | The buyer is not claiming a mileage share for interstate vessel, rail or motor carrier purchases | s. 212.054(2)(b)4., Fla. Stat | `MiamiDadeSalesTaxInvoiceCountyPart` |
@@ -373,7 +431,6 @@ Table 2, open:
 | BusinessYear | The written lease does not run longer than six consecutive months | Surfside Code §70-110 | `SurfsideResortTaxRooms` |
 | BusinessYear | No federal, state or town government or agency is buying directly | Surfside Code §70-110 | `SurfsideResortTaxRooms`, `SurfsideResortTaxFood` |
 | BusinessYear | No religious, educational or charitable nonprofit is buying for its customary nonprofit work | Surfside Code §70-110 | `SurfsideResortTaxRooms`, `SurfsideResortTaxFood` |
-| BusinessYear | I need the tax on the whole rental. Any installments will carry proportionate shares of that tax | Surfside Town Code s. 70-109(c) | `SurfsideResortTaxRooms` |
 | BusinessYear | The room is in a Surfside hotel, motel or apartment house | Surfside Town Code s. 70-109(b) | `SurfsideResortTaxRooms` |
 | BusinessYear | The food or drink is not alcohol sold by the package to be drunk elsewhere | s. 212.0306(1)(b), Fla. Stat. (2026) | `HomelessTaxOnSale` |
 | BusinessYear | My local return instructions or notice for this period still show 2% on food and drinks. The archive was checked through December 22, 2026, including the October budget change | City of Miami Beach, File/Pay Resort Tax (read December 2026) | `MiamiBeachResortTaxFood` |
@@ -385,9 +442,36 @@ Table 2, open:
 | BusinessYear | My local return instructions or notice for this period still show 2% on food and drinks. The archive was checked through December 22, 2026, including the October budget change | Surfside Town Code s. 70-109(a) | `SurfsideResortTaxFood` |
 | BusinessYear | The Surfside outlet holds a state restaurant or beverage license | Surfside Town Code s. 70-109(b) | `SurfsideResortTaxFood` |
 | BusinessYear | I included takeout alcohol under the wording of the tax levy | Surfside Town Code s. 70-109(b) | `SurfsideResortTaxFood` |
+| BusinessYear | The return (Form DR-405) is filed on time, or the property appraiser needs no return this year because the last one stayed within the exemption | s. 196.183, Fla. Stat. (2026) | `PropertyTaxSchools2026`, `PropertyTaxCounty2026`, `PropertyTaxCity2026`, `PropertyTaxRegional2026` |
+| BusinessYear | The value covers one site where the owner does business. Machines placed at many sites, and railroad property, get one exemption for the whole county | s. 196.183, Fla. Stat. (2026) | `PropertyTaxSchools2026`, `PropertyTaxCounty2026`, `PropertyTaxCity2026`, `PropertyTaxRegional2026` |
 | BusinessYear | The corporation is not an insurer or transport company and has no approval for a sales-only fraction or another special method | ss. 220.15(1), 220.151 to 220.153, Fla. Stat. (2026) | `FloridaCorporateIncomeTax`, `FederalCorporateTaxAfterFlorida` |
+| BusinessYear | The corporation itself owes the Florida tax, and every Florida tax deducted this year was paid this year, or accrued this year under its method of accounting | 26 CFR 1.461-4(g)(6); IRC 164(a) | `FederalCorporateTaxAfterFlorida` |
+| BusinessYear | Income is federal taxable income before any deduction for state income tax, and Florida asks for no other adjustment, such as for depreciation | s. 220.13(1), Fla. Stat. (2026) | `FederalCorporateTaxAfterFlorida` |
+| BusinessYear | The owner is a U.S. citizen or resident, or an agreement between the United States and another country puts the owner under U.S. Social Security | IRC 1402(b) | `SelfEmploymentTax`, `AdditionalMedicareLiability` |
+| BusinessYear | The owner does not pay into the social security of another country instead of the U.S. one under an agreement between the two countries | IRC 1401(c) | `SelfEmploymentTax`, `AdditionalMedicareLiability` |
+| BusinessYear | The owner has no approved exemption as a minister, member of a religious order, Christian Science practitioner or member of a religious group opposed to insurance | IRC 1402(e), (g) | `SelfEmploymentTax`, `AdditionalMedicareLiability` |
+| BusinessYear | None of the income is an employee's pay from a church that chose not to pay Social Security tax; such pay is taxed from $100 on | IRC 1402(j) | `SelfEmploymentTax`, `AdditionalMedicareLiability` |
+| BusinessYear | The profit is the owner's own share from all businesses together, and none of it is rent from real estate, interest, dividends or gain from selling property | IRC 1402(a) | `SelfEmploymentTax`, `AdditionalMedicareLiability` |
+| BusinessYear | The owner does not use an optional method, which lets farmers and others with small profits report a share of gross income instead | IRC 1402(a), last sentences | `SelfEmploymentTax`, `AdditionalMedicareLiability` |
+| BusinessYear | Taxable income is $100,000 or more, or an estimate is enough. Below $100,000 a return must use the IRS Tax Table, which can differ by a few dollars | IRC 3(a) | `IndividualIncomeTax` |
+| BusinessYear | The owner is not a nonresident alien, and the return covers a full year | IRC 63(c)(6)(B), (C) | `IndividualIncomeTax` |
+| BusinessYear | The losses entered are only those that the passive loss rules allow this year | IRC 461(l)(6) | `IndividualIncomeTax` |
+| BusinessYear | The amounts entered include no pay as an employee, no losses of earlier years, no business income deduction and no losses on capital assets | IRC 461(l)(3)(A), (B) | `IndividualIncomeTax` |
+| BusinessYear | The owner has one qualified business, or groups several as one, and carries no business loss over from earlier years | IRC 199A(b)(1), (c)(2) | `IndividualIncomeTax` |
+| BusinessYear | The business did not sell through a farm cooperative that passes on payments to its members | IRC 199A(b)(7) | `IndividualIncomeTax` |
+| BusinessYear | Any wages entered were reported on Forms W-2 no later than 60 days after their due date, and any property entered was still held and in use at the end of the year | IRC 199A(b)(4)(C), (b)(6)(A) | `IndividualIncomeTax` |
+| BusinessYear | The profit comes from a business in the United States (Puerto Rico counts if all its income is taxed on this return) and is counted in this year's taxable income | IRC 199A(c)(3)(A), (f)(1)(C) | `IndividualIncomeTax` |
 | EstimatedTax | The corporation does business, has income or is organized in Florida, and files a corporate income tax return | s. 220.11(1), Fla. Stat. (2026) | `FloridaInstallmentFromLastYear` |
 | EstimatedTax | The federal corporate return shows no alternative minimum tax | s. 220.11(4), Fla. Stat. (2026) | `FloridaInstallmentFromLastYear` |
 
 Most of the open ones are in the business year. It asks for the year's *taxable* sales, so the user has already left out exempt guests and customers, or has not thought of them. To ask all questions of a sale for a whole year of sales would not
 help: some sales have the answer yes and some no. The city's own taxes are different. Whether the place is one that the city taxes has one answer for the year, and it should become an input of the year.
+
+## After the merge with repair C
+
+- The federal repair gave its rules many conditions, so the open conditions of the business year rose from 41 to 74, of a payroll year from 3 to 16 and of a paycheck from 2 to 14. The laws did not change; the list is longer because more is written down. Conditions that an input decides (the year, the wages of a former owner, the average number of employees last year, the legal form) are in `yearSettled` and are not shown.
+- The page used to show one long list. Now every fact stands under the names of the taxes that it can change, with their amounts. `openGroups` in `web/ui/lines.go` does this from the rules that `kernel.OpenConditions` names for each fact.
+- The yearly plans have no input for an employee who claims on Form W-4 to be exempt. `YearIncomeTaxWithheld` has this now as a condition of its own, so it stands in the answer of the API and on the page beside "Federal income tax withheld". The plan for one paycheck asks.
+- The purchase has a new question about a foreign seller: a letter of the IRS that allows a smaller amount, or a notice that the gain is not taxed now (IRC 1445(b)(4); 26 CFR 1.1445-2(d)(2)).
+- The question about health coverage named 95% only. The law allows the greater of 5% and five employees without an offer (26 CFR 54.4980H-4(a)), so an employer with 60 full-time employees and four without an offer was told that a payment is due. The wording is corrected.
+- One gap of the ledger for IRC 3306 is closed by an input that this branch already had: the wages of a former owner count against the $7,000.

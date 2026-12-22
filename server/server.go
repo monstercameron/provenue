@@ -3,10 +3,12 @@ package server
 
 import (
 	"context"
+	"crypto/sha256"
 	"errors"
 	"fmt"
 	"log/slog"
 	"net/http"
+	"slices"
 	"time"
 
 	"github.com/monstercameron/GoWebFrameWerks/rpc"
@@ -108,7 +110,10 @@ func describe(r kernel.Rule) api.Rule {
 		out.Inputs = append(out.Inputs, ri)
 	}
 	for _, c := range r.Conditions {
-		out.Conditions = append(out.Conditions, api.Condition{Text: c.Text, Cite: c.Cite, Source: c.Source, Quote: c.Quote, Branch: (*api.Branch)(c.Branch)})
+		out.Conditions = append(out.Conditions, api.Condition{
+			ID: fmt.Sprintf("%x", sha256.Sum256([]byte(c.Text))), Text: c.Text,
+			Cite: c.Cite, Source: c.Source, Quote: c.Quote, Branch: (*api.Branch)(c.Branch),
+		})
 	}
 	return out
 }
@@ -145,35 +150,68 @@ func evalRule(_ context.Context, in api.EvalRequest) (api.EvalResponse, error) {
 			return api.EvalResponse{}, asStatus(&kernel.RangeError{Rule: r.Name, Input: x.Name, Got: v, Min: x.Min, Max: x.Max})
 		}
 	}
+	rule := describe(r)
+	if err := checkAnswerIDs(rule, in.Answers); err != nil {
+		return api.EvalResponse{}, err
+	}
+
 	out := api.EvalResponse{Unit: r.Unit, FormulaOnly: in.FormulaOnly}
-	if in.FormulaOnly {
+	switch {
+	case in.FormulaOnly:
+		out.ConditionStatus = api.FormulaOnly
 		out.Notice = "Formula value only. This does not establish the tax."
-	} else {
-		rule := describe(r)
-		// A known exclusion already decides the case. Report it even if
-		// another question, earlier in the list, has not yet been answered.
-		missing := -1
-		for i, c := range rule.Conditions {
-			if !rule.Applies(c, in.Args) {
-				continue
-			}
-			yes, ok := in.Answers[i]
-			if !ok {
-				if missing == -1 {
-					missing = i
-				}
-				continue
-			}
-			if !yes {
-				return api.EvalResponse{}, rpc.Error(http.StatusUnprocessableEntity, "condition_failed", fmt.Sprintf("%s — %s “%s”", c.Text, c.Cite, c.Quote))
-			}
+	case len(rule.Conditions) == 0:
+		out.ConditionStatus = api.NoConditionsRecorded
+		out.Notice = "We have not recorded any condition for this rule. It can still have exceptions that nobody asks about here."
+	default:
+		if err := checkConditions(rule, in); err != nil {
+			return api.EvalResponse{}, err
 		}
-		if missing >= 0 {
-			return api.EvalResponse{}, rpc.Error(http.StatusUnprocessableEntity, "condition_missing", fmt.Sprintf("Answer question %d: %s", missing, rule.Conditions[missing].Text))
-		}
+		out.ConditionStatus = api.ConditionsSatisfied
+		out.Notice = "All applicable recorded conditions were satisfied."
 	}
 	out.Value, err = r.Eval(in.Args...)
 	return out, asStatus(err)
+}
+
+// checkAnswerIDs checks every supplied answer, including answers for closed branches and formula-only requests.
+func checkAnswerIDs(rule api.Rule, answers map[string]bool) error {
+	var unknown []string
+	for id := range answers {
+		if !slices.ContainsFunc(rule.Conditions, func(c api.Condition) bool { return c.ID == id }) {
+			unknown = append(unknown, id)
+		}
+	}
+	if len(unknown) != 0 {
+		slices.Sort(unknown)
+		return rpc.Error(http.StatusUnprocessableEntity, "condition_unknown",
+			fmt.Sprintf("%s does not have these condition IDs: %q. Fetch the current questions.", rule.Name, unknown))
+	}
+	return nil
+}
+
+func checkConditions(rule api.Rule, in api.EvalRequest) error {
+	// A known exclusion decides the case even if an earlier question is unanswered.
+	var missing *api.Condition
+	for i, c := range rule.Conditions {
+		if !rule.Applies(c, in.Args) {
+			continue
+		}
+		yes, answered := in.Answers[c.ID]
+		if !answered {
+			if missing == nil {
+				missing = &rule.Conditions[i]
+			}
+			continue
+		}
+		if !yes {
+			return rpc.Error(http.StatusUnprocessableEntity, "condition_failed", fmt.Sprintf("%s — %s “%s”", c.Text, c.Cite, c.Quote))
+		}
+	}
+	if missing != nil {
+		return rpc.Error(http.StatusUnprocessableEntity, "condition_missing", "Answer this question: "+missing.Text)
+	}
+	return nil
 }
 
 // checkChoices refuses a choice that comes as a bare number or whose label means another number in this rule.

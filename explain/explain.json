@@ -2,6 +2,14 @@
  "FederalIncomeTaxWithheld": {
   "theorems": [
    {
+    "name": "boxSingle_almost_mono",
+    "title": "Single, Step 2 checkbox: the drop is never more than 12 cents a year",
+    "says": "if annual wages rise, annual tentative withholding falls by at most 12 cents. The second part shows a biweekly paycheck: with the box checked and $11 of other yearly income, pay of $4,189.49 has $788.93 withheld and pay of $4,189.50 has $788.92.",
+    "why": "bounds the practical effect of the irregularity. Before rounding, 12 cents a year are under half a cent on a biweekly paycheck. After rounding to the cent this can still show as one whole cent less, as in the example.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Federal/Withholding.lean"
+   },
+   {
     "name": "withholding_correct",
     "title": "Withholding is the exact worksheet result to the nearest cent, and zero for an exempt employee",
     "says": "without a claim to be exempt, the amount withheld, less any extra the employee asked for, is the exact annual amount after credits divided by the number of pay periods, rounded to the nearest cent with halves up. With the claim it is zero, whatever the other answers are.",
@@ -3774,6 +3782,14 @@
     "why": "this rule once allowed the full $50,000 for the vehicle.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Income.lean"
+   },
+   {
+    "name": "s179_official",
+    "title": "Official example: $10,000 of equipment, but only $6,000 of income, so $6,000 is deducted",
+    "says": "with $10,000 of property and $6,000 of income the rule allows $6,000, and $4,000 is left to carry forward.",
+    "why": "the inputs and results are copied from the regulation. The example is from 1992, when the dollar limits were far lower. It can be compared because the income limit decides, and that limit has not changed.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Federal/Income.lean"
    }
   ],
   "constants": [
@@ -4831,6 +4847,14 @@
     "why": "only the state rate is halved. Halving the whole tax would lose half of the surtax.",
     "limits": "",
     "file": "proofs/TaxKernel/Florida/SalesMore.lean"
+   },
+   {
+    "name": "useTax_official",
+    "title": "Official example: a $7,500 vehicle bought in Alabama and brought to Florida owes $250",
+    "says": "with a price of $7,500, a county surtax of one half percent and $225 paid to Alabama, the tax before the credit is $475 and the use tax is $250.",
+    "why": "the inputs and both results are copied from the rule. The example shows two things at once: the surtax stops at $5,000, and Alabama's local tax counts toward the credit although it is larger than the Florida surtax.",
+    "limits": "the vehicle came to Florida within 6 months. After 6 months the rule presumes that it was not bought for use here.",
+    "file": "proofs/TaxKernel/Florida/SalesMore.lean"
    }
   ],
   "constants": [
@@ -5120,6 +5144,14 @@
     "file": "proofs/TaxKernel/Florida/Employment.lean"
    },
    {
+    "name": "reemployment_handbook",
+    "title": "Official example: $5,000 paid before the business changed hands leaves $2,000 to tax",
+    "says": "at every rate, the tax on $5,000 after $5,000, and the tax on $4,000 after $5,000, is the tax on $2,000 with nothing before.",
+    "why": "the handbook prints the taxable wages and not the tax, so the statement compares two runs of the rule and holds for every assigned rate.",
+    "limits": "that wages paid by the previous owner or reported to another state count as earlier wages is a matter for the caller; the input asks for wages of this employer and of the previous owner only.",
+    "file": "proofs/TaxKernel/Florida/Employment.lean"
+   },
+   {
     "name": "leased_correct",
     "title": "Leased workers bear the ordinary tax, and the client method is cheaper exactly when the client's rate is lower",
     "says": "each method gives the ordinary reemployment tax at the rate it selects; a client without history pays the new employer's 2.7%; and if the client's rate is not above the leasing company's, the client method never costs more.",
@@ -5206,6 +5238,14 @@
     "says": "worked amounts, written from the words of the law and not from the constants: a $100,000.00 deed owes $700.00, and one cent more of price owes $700.70; a new $100,000.00 mortgage owes $350.00 stamp tax, and $200.00 intangible tax if it is secured only by Florida real property worth at least as much. If that property is worth $80,000, the intangible tax is $160.00.",
     "why": "deed and mortgage share a proof that holds for any rate per $100. It would accept a deed taxed at the mortgage rate, half of what is owed. The need was found by planting that fault (bench/mutation).",
     "limits": "the whole price is taxable consideration, and the debt was not taxed before.",
+    "file": "proofs/TaxKernel/Florida/Documents.lean"
+   },
+   {
+    "name": "documents_official",
+    "title": "Official example: the note, the bond and the deeds of Form DR-228",
+    "says": "the rules give $882.70, $350.00, $2,829.40 and $3,750.60.",
+    "why": "all inputs and results are copied from the form. Three of the four amounts are not whole hundreds, so they test that a started $100 counts in full.",
+    "limits": "the last amount is the form's example for the sale of an interest in a conduit entity, a company that received the real property without full payment. Such a sale is taxed at 70 cents also in Miami-Dade (s. 201.02(1)(b)2., Fla. Stat.). Our Miami-Dade deed rules are about deeds and do not cover it.",
     "file": "proofs/TaxKernel/Florida/Documents.lean"
    },
    {
@@ -5304,6 +5344,14 @@
     "says": "capped tax is at most uncapped tax, and equal up to $700,000.",
     "why": "relates the two rules, which share a rate but differ in the cap.",
     "limits": "",
+    "file": "proofs/TaxKernel/Florida/Documents.lean"
+   },
+   {
+    "name": "documents_official",
+    "title": "Official example: the note, the bond and the deeds of Form DR-228",
+    "says": "the rules give $882.70, $350.00, $2,829.40 and $3,750.60.",
+    "why": "all inputs and results are copied from the form. Three of the four amounts are not whole hundreds, so they test that a started $100 counts in full.",
+    "limits": "the last amount is the form's example for the sale of an interest in a conduit entity, a company that received the real property without full payment. Such a sale is taxed at 70 cents also in Miami-Dade (s. 201.02(1)(b)2., Fla. Stat.). Our Miami-Dade deed rules are about deeds and do not cover it.",
     "file": "proofs/TaxKernel/Florida/Documents.lean"
    },
    {
@@ -7755,6 +7803,14 @@
     "why": "the threshold does not grow with inflation for people but does for estates and trusts, so a yearly update must change one number and not the others.",
     "limits": "which income is investment income is decided outside the kernel.",
     "file": "proofs/TaxKernel/Federal/Business.lean"
+   },
+   {
+    "name": "netInvestment_official",
+    "title": "Official example: 3.8% of $20,000 is $760",
+    "says": "the rule gives nothing in the first year and $760 in the second.",
+    "why": "the inputs and results are copied from the regulation. In the second year the income above $200,000 is less than the investment income, so the smaller amount is taxed.",
+    "limits": "",
+    "file": "proofs/TaxKernel/OfficialExamples.lean"
    }
   ],
   "constants": [
@@ -8742,6 +8798,14 @@
     "why": "losses reduce the base and credits reduce the tax. Mixing the two up changes the answer almost fivefold.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Business.lean"
+   },
+   {
+    "name": "builtIn_official",
+    "title": "Official example: of $20,000 built-in gain, $9,600 is taxed now and $10,400 next year",
+    "says": "the two rules give $9,600 and $10,400, and together they are the $20,000.",
+    "why": "the inputs and both results are copied from the regulation. It is the case in which taxable income is the least of the three limits.",
+    "limits": "",
+    "file": "proofs/TaxKernel/OfficialExamples.lean"
    }
   ],
   "constants": []
@@ -8763,6 +8827,14 @@
     "why": "this rule once carried $3,000 in the first case.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Business.lean"
+   },
+   {
+    "name": "builtIn_official",
+    "title": "Official example: of $20,000 built-in gain, $9,600 is taxed now and $10,400 next year",
+    "says": "the two rules give $9,600 and $10,400, and together they are the $20,000.",
+    "why": "the inputs and both results are copied from the regulation. It is the case in which taxable income is the least of the three limits.",
+    "limits": "",
+    "file": "proofs/TaxKernel/OfficialExamples.lean"
    }
   ],
   "constants": []
@@ -8805,6 +8877,14 @@
     "why": "most S corporations never were C corporations and owe nothing; the flag makes that explicit.",
     "limits": "the IRS may waive the tax when the old earnings are paid out soon after the mistake is found (1375(d)), and then nothing is owed. That there is no waiver is a condition of the rule.",
     "file": "proofs/TaxKernel/Federal/Business.lean"
+   },
+   {
+    "name": "passive_official",
+    "title": "Official example: excess net passive income of $45,000, and of $150 when taxable income is not lower",
+    "says": "the first example gives $45,000 for every taxable income of at least $45,000. The second gives $150.",
+    "why": "the inputs and results are copied from the regulation. The second example shows that income free of tax still counts as passive income here.",
+    "limits": "the first example does not print the taxable income. The law caps the result at taxable income, so the theorem says from which taxable income on the printed amount holds.",
+    "file": "proofs/TaxKernel/OfficialExamples.lean"
    }
   ],
   "constants": [
@@ -8989,6 +9069,14 @@
     "why": "the basis must be reduced by section 179 first. Taking both on the full cost deducts up to twice the price.",
     "limits": "the year in service, the date of the contract, the kind of property and an election out are conditions of the rule. The 40% election for the first year ending after January 19, 2025 cannot apply to calendar 2026 and is left out.",
     "file": "proofs/TaxKernel/Federal/Business.lean"
+   },
+   {
+    "name": "bonus_official",
+    "title": "Official example: $4,600,000 for a fuel station is deducted in full",
+    "says": "with a cost of $3,000,000 + $1,600,000 and nothing deducted under section 179, the rule deducts $4,600,000.",
+    "why": "the inputs and the result are copied from the regulation.",
+    "limits": "the example is about property placed in service in 2019. The rate of 100 percent went down after 2022 and came back for property acquired after January 19, 2025, which is a condition of the rule.",
+    "file": "proofs/TaxKernel/OfficialExamples.lean"
    }
   ],
   "constants": [
@@ -9432,6 +9520,14 @@
     "why": "section 3402(q)(1) itself still says \"third lowest\", which would be 22%. The archived law and the publication are tied together here.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Business.lean"
+   },
+   {
+    "name": "gambling_official",
+    "title": "Official example: when no tax is withheld from a winning bet",
+    "says": "nothing is withheld in the first three cases. In the fourth, tax is withheld.",
+    "why": "the inputs and the answers are copied from the regulation. Two cases fail the $5,000 test only because the bet is subtracted first, and one fails the test of 300 times.",
+    "limits": "the amounts that the regulation prints for the taxed cases use 20 and 25 percent. The rate is 24 percent today, so for the fourth case only the answer is compared and not the amount.",
+    "file": "proofs/TaxKernel/OfficialExamples.lean"
    }
   ],
   "constants": [
@@ -9582,6 +9678,14 @@
     "why": "$50,000.00 exactly is still monthly, while $100,000.00 exactly already triggers the other rule: the two edges go opposite ways.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Business.lean"
+   },
+   {
+    "name": "deposits_official",
+    "title": "Official example: who deposits payroll tax monthly, semiweekly or on the next day",
+    "says": "$42,000 in the lookback period makes a monthly depositor and $88,000 a semiweekly one. $110,000 on one day is due on the next business day, and makes the employer a semiweekly depositor whatever the lookback period shows. $115,000 is due on the next day; the later $30,000 is not.",
+    "why": "the inputs and answers are copied from the regulation. The last case shows that the count starts again after a next-day deposit.",
+    "limits": "",
+    "file": "proofs/TaxKernel/OfficialExamples.lean"
    }
   ],
   "constants": [
@@ -9610,6 +9714,14 @@
     "why": "the $2,500 test looks at either of two quarters, so one good quarter protects the next. The first input used to ask for all undeposited tax of the period, which made Tuesday's $30,000 due at once; the third check of theorems against the law found that.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Business.lean"
+   },
+   {
+    "name": "deposits_official",
+    "title": "Official example: who deposits payroll tax monthly, semiweekly or on the next day",
+    "says": "$42,000 in the lookback period makes a monthly depositor and $88,000 a semiweekly one. $110,000 on one day is due on the next business day, and makes the employer a semiweekly depositor whatever the lookback period shows. $115,000 is due on the next day; the later $30,000 is not.",
+    "why": "the inputs and answers are copied from the regulation. The last case shows that the count starts again after a next-day deposit.",
+    "limits": "",
+    "file": "proofs/TaxKernel/OfficialExamples.lean"
    }
   ],
   "constants": [
@@ -9775,6 +9887,14 @@
     "file": "proofs/TaxKernel/Federal/Business.lean"
    },
    {
+    "name": "partner_official",
+    "title": "Official example: $37 for a foreign partner's $100",
+    "says": "the rule gives $37 for the year, which is four times $9.25.",
+    "why": "the inputs and the result are copied from the regulation, which states the rate of 37 percent for a person.",
+    "limits": "",
+    "file": "proofs/TaxKernel/OfficialExamples.lean"
+   },
+   {
     "name": "Rated.correct",
     "title": "Table-rate taxes: the chosen line's rate times the amount, to the nearest cent",
     "says": "for category number n, the tax is the unique whole number of cents nearest to amount times the rate of line n, where that rate is the sum of its cited parts.",
@@ -9862,6 +9982,14 @@
     "why": "every line of the return passes through this rounding, and a rule that dropped cents would lose up to a dollar on every line.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Return.lean"
+   },
+   {
+    "name": "planExcise_official",
+    "title": "Official example: a pension contribution that is $85,918 short costs $8,592",
+    "says": "the rule gives $8,591.80, which is $8,592 in whole dollars.",
+    "why": "the inputs and the result are copied from the regulation, which prints whole dollars. The return is filled in with whole dollars too.",
+    "limits": "",
+    "file": "proofs/TaxKernel/OfficialExamples.lean"
    }
   ],
   "constants": [
@@ -10989,6 +11117,14 @@
     "file": "proofs/TaxKernel/Federal/Penalties.lean"
    },
    {
+    "name": "installments_official",
+    "title": "Official example: a corporation's four installments, small and large",
+    "says": "a corporation whose income was always under $1,000,000 owes $17,500 on each of the four dates. A corporation with $1,000,000 or more in one of the last three years owes $163,200, $413,100, $288,150 and $288,150.",
+    "why": "the inputs and results are copied from the regulation. In the large case the first installment may use last year's lower tax, and the second makes up for it.",
+    "limits": "the regulation says of the first corporation only that it is not large, and prints no income; the theorem covers every income under the limit. For the second it prints monthly incomes that add up to $1,920,000 for 2008. The regulation's own second method, for seasonal income, is not covered by the rule.",
+    "file": "proofs/TaxKernel/OfficialExamples.lean"
+   },
+   {
     "name": "safeInstallment_enough",
     "title": "Federal payments based on last year are enough for every possible tax of this year",
     "says": "for last year's tax p and every tax c of this year, four times the payment is at least the smaller of c and p. The payment is also at least what CorporateEstimatedInstallment asks on each of the four dates, if last year counts and the corporation is not large. It is never a cent more than needed: four times the payment is less than p plus four cents.",
@@ -11631,6 +11767,14 @@
     "why": "the corporate floor alone would protect a personal holding company with a $7,500 understatement on $30,000 of tax.",
     "limits": "a prepared penalty worksheet must support any reduction, including both disclosure and reasonable basis for the disclosure route.",
     "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
+    "name": "substantial_official",
+    "title": "Official example: understatements of $8,163 and $5,775 are substantial",
+    "says": "in the first example the understatement before the reduction is $9,605 ($12,339 less $2,734), the reduction for substantial authority is $1,442 ($4,176 less $2,734), and $8,163 remain. The rule answers yes for both individuals.",
+    "why": "the inputs and answers are copied from the regulation, and the two differences are taken from its figures. In both cases the $5,000 floor decides and not the 10 percent.",
+    "limits": "the regulation prints no example with the answer no, so the examples alone would accept a rule that always says yes. The theorems above fix the limit from both sides.",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
    }
   ],
   "constants": [
@@ -11811,6 +11955,14 @@
     "why": "the family theorems hold for any rate, so they would still pass with a wrong one. These amounts were worked out from the statute's words and not from the constants, so a wrong rate, or two table lines in the wrong order, fails here.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
+    "name": "planExcise_official",
+    "title": "Official example: a pension contribution that is $85,918 short costs $8,592",
+    "says": "the rule gives $8,591.80, which is $8,592 in whole dollars.",
+    "why": "the inputs and the result are copied from the regulation, which prints whole dollars. The return is filled in with whole dollars too.",
+    "limits": "",
+    "file": "proofs/TaxKernel/OfficialExamples.lean"
    },
    {
     "name": "Rated.correct",
@@ -12987,6 +13139,14 @@
     "why": "the second part stops a company from paying its owner only after December 31. Owner pay spread evenly over the year adds nothing, as the second example shows.",
     "limits": "the base year is taken as twelve months.",
     "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
+    "name": "baseIncome_official",
+    "title": "Official example: income deferred by a fiscal year, $40,000, $137,500 and $150,000",
+    "says": "income of $140,000 with $60,000 of owner pay, $10,000 of it in the three deferral months, gives $40,000. Income of $120,000 with $90,000 of owner pay, $55,000 of it in eleven deferral months, gives $137,500. Income of $300,000 with six months and no owner pay gives $150,000.",
+    "why": "these are the examples of the regulation that the theorem on this rule above does not use. The second has a bonus paid after the deferral months, which makes the deferred income larger than the income itself.",
+    "limits": "the deposit printed in the last example ($13,500) uses the rates of 1987. Another example has a base year of two months; the rule is for twelve months and does not cover it.",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
    }
   ],
   "constants": []
@@ -13283,6 +13443,14 @@
     "title": "What each percentage in this file comes to on $1,000",
     "says": "on $1,000 the six accuracy and fraud penalties are $200, $400, $400, $400, $500 and $750. The eight retirement plan taxes are $100, $100, $100, $50, $100, $1,000, $200 and $500. The nine taxes on charities are $300, $100, $100, $200, $250, $50, $100, $200 and $1,250. The seven single-rate taxes, in the order listed above, are $200, $13.90, $200, $250, $40, $100 and $20.",
     "why": "the family theorems hold for any rate, so they would still pass with a wrong one. These amounts were worked out from the statute's words and not from the constants, so a wrong rate, or two table lines in the wrong order, fails here.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
+    "name": "procurement_official",
+    "title": "Official example: 2% of a $50 million federal purchase, and of the taxed part of two payments of $5 million",
+    "says": "the rule gives $1,000,000 on $50,000,000. Of each payment of $5,000,000 the part 3/10 is taxed, which is $1,500,000, and gives $30,000; the $3,000,000 of both payments give $60,000.",
+    "why": "the inputs and results are copied from the regulation. The second example shows what the input means: the part of the payment that is not exempt, and not the whole payment.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Special.lean"
    },
@@ -14478,10 +14646,10 @@
   "theorems": [
    {
     "name": "truckSale_correct",
-    "title": "Heavy truck tax: 12% of the price to the nearest cent, less the tire tax, never below zero",
-    "says": "with t the nearest cent to 12% of the price, the tax is t minus the tire tax, or zero if the tire tax is larger; a dollar of tire tax never saves more than a dollar.",
-    "why": "the credit is taken off the tax, not off the price. Deducting it from the price would lose 88% of it.",
-    "limits": "",
+    "title": "Heavy truck tax: 12% of the price, or of the price plus 4%, less the tire tax, never below zero",
+    "says": "let t be the nearest cent to 12% of the price, and m the nearest cent to 12.48%, which is 12% of the price plus 4%. Without the markup the tax is t minus the tire tax, with the markup m minus the tire tax, or zero if the tire tax is larger. In both cases a dollar of tire tax never saves more than a dollar. A price of $100,000 with the markup and no tire tax costs $12,480.",
+    "why": "the credit is taken off the tax, not off the price. Deducting it from the price would lose 88% of it. The markup applies to some sales by a maker or importer and is easy to forget; without it the example would come out at $12,000.",
+    "limits": "whether the markup applies is an input.",
     "file": "proofs/TaxKernel/Federal/Excise.lean"
    },
    {
@@ -14916,6 +15084,14 @@
     "title": "Each single-rate excise uses the rate of its own law",
     "says": "worked amounts, written from the words of the law and not from the constants: on $1,000.00 the tax is $62.50 for air freight, $30 for local telephone, $100 for tanning, $10 for imported ozone products and for cash remittances, $1.25 for cargo in a harbor; $100, $30, $30, $110 and $110 for fishing equipment, electric outboard motors, tackle boxes, bows and archery parts; $100 for pistols and $110 for other firearms and ammunition; $2.50 for lawful and $20 for unlawful wagers; $40, $10 and $10 for foreign casualty insurance, life insurance and reinsurance. 100 ship passengers owe $300.",
     "why": "these rules share proofs that hold for any rate. Those proofs would accept the ship tax with the rate of crude oil. These amounts tie each tax to its own rate. The need was found by planting such faults (bench/mutation).",
+    "limits": "",
+    "file": "proofs/TaxKernel/Federal/Excise.lean"
+   },
+   {
+    "name": "phone_official",
+    "title": "Official example: a $9 prepaid telephone card bears 27 cents of tax",
+    "says": "the rule gives $0.27 on $9.00, and price and tax together are $9.27.",
+    "why": "the inputs and the result are copied from the regulation. The card is taxed when it is sold, on its face value.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Excise.lean"
    },
@@ -15793,6 +15969,14 @@
     "says": "the presumptive markup produces a combined 12.48% before the tire credit. The annual production test excludes ammunition. A qualifying military purchase exempts both. Only physical funding incurs remittance tax.",
     "why": "a small gun maker can still owe tax on cartridges.",
     "limits": "",
+    "file": "proofs/TaxKernel/Federal/Excise.lean"
+   },
+   {
+    "name": "guns_official",
+    "title": "Official example: 75 pistols, 300 shotguns and a lot of cartridges",
+    "says": "the rule gives $3,750, $6,930 and $2,805.",
+    "why": "one published amount for each of the three kinds of article, with its rate.",
+    "limits": "Example 1 of the same regulation is not reproduced. There one imported rifle worth $20,000 bears $2,200. The example is from 1995; since then IRC 4182(c) frees makers and importers of fewer than 50 firearms a year, and the rule gives nothing for a single rifle. With 50 or more it gives the $2,200.",
     "file": "proofs/TaxKernel/Federal/Excise.lean"
    }
   ],
@@ -16811,6 +16995,14 @@
     "says": "tax paid elsewhere plus Florida use tax equals the larger of the two taxes. With nothing paid elsewhere, use tax equals sales tax.",
     "why": "crediting the rate instead of the amount, or refunding the excess of a higher-taxed state, are the two usual errors. Buying from an out-of-state seller never costs less tax than buying at home.",
     "limits": "the credit is set against state tax and surtax together, because both are \"imposed by this chapter\". No official example confirms this for the surtax part.",
+    "file": "proofs/TaxKernel/Florida/SalesMore.lean"
+   },
+   {
+    "name": "useTax_official",
+    "title": "Official example: a $7,500 vehicle bought in Alabama and brought to Florida owes $250",
+    "says": "with a price of $7,500, a county surtax of one half percent and $225 paid to Alabama, the tax before the credit is $475 and the use tax is $250.",
+    "why": "the inputs and both results are copied from the rule. The example shows two things at once: the surtax stops at $5,000, and Alabama's local tax counts toward the credit although it is larger than the Florida surtax.",
+    "limits": "the vehicle came to Florida within 6 months. After 6 months the rule presumes that it was not bought for use here.",
     "file": "proofs/TaxKernel/Florida/SalesMore.lean"
    }
   ],
@@ -19792,6 +19984,14 @@
     "why": "a single combined percentage is what most invoicing software stores. The law forbids it here.",
     "limits": "",
     "file": "proofs/TaxKernel/Florida/Utilities.lean"
+   },
+   {
+    "name": "localCommunications_official",
+    "title": "Official example: $1,113.09 of local communications tax at 1.10% and at 2.10%",
+    "says": "the rule gives $1,113.09 on sales of $101,190.00 at 1.10%, and the same $1,113.09 on sales of $53,004.29 at 2.10%.",
+    "why": "the state computes the sales from the tax. Running the rule on these sales must lead back to the tax, to the cent.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Utilities.lean"
    }
   ],
   "constants": []
@@ -19951,6 +20151,14 @@
     "says": "with gallons counted in hundredths, the tax is the nearest cent to gallons × $0.42025, $0.389, $0.43025 or $0.399. For 1,000 gallons that is $420.25, $389.00, $430.25 and $399.00.",
     "why": "rates with five decimals are the reason for holding unit rates in millionths of a dollar. Rounding the gasoline rate to 42 cents would lose $2.50 on every 10,000 gallons.",
     "limits": "",
+    "file": "proofs/TaxKernel/Florida/Utilities.lean"
+   },
+   {
+    "name": "fuel_official",
+    "title": "Official example: fuel tax on 50,000 gallons in 2026 and 2027",
+    "says": "for 50,000 gallons our tax is the printed amount plus exactly the parts that the printed rate leaves out. For gasoline in Miami-Dade those are the ninth cent and the additional local option tax, 1 + 3 cents a gallon. For diesel they are the ninth cent, the local option tax and the enhanced transportation tax: 16.9 cents in 2026 and 17.3 cents in 2027.",
+    "why": "the state prints the product of gallons and rate for a large delivery, so this checks the unit (hundredths of a gallon, millionths of a dollar) against an outside amount.",
+    "limits": "the example is about the state's part and says so (\"Total does not include local option taxes above the statewide minimum\"). The other parts are added here from the columns of Exhibits A and B.",
     "file": "proofs/TaxKernel/Florida/Utilities.lean"
    },
    {
@@ -21983,7 +22191,7 @@
    {
     "name": "citrus_correct",
     "title": "Citrus: whole boxes cost whole cents, by box or by weight, and no rate passes the statutory maximum",
-    "says": "n boxes of processed oranges cost 12n cents, fresh ones 5n, any other fruit 7n; the same fruit by weight (90, 85, 95 or 90 pounds a box) costs the same. Each set rate is at or below its maximum.",
+    "says": "n boxes of processed oranges cost 12n cents, fresh ones 5n, and grapefruit, tangerines and hybrids 7n, fresh or processed; the same fruit by weight (90, 85, 95 or 90 pounds a box) costs the same. Both rules are checked for all eight combinations of fruit and use. Each set rate is at or below its maximum.",
     "why": "a packer may count boxes and a processor weighs trucks; the two routes must agree. The comparison with the maximum checks figures that come from a budget table against the statute.",
     "limits": "the 2026-27 column is headed \"Proposed\"; the order that sets the rates was not found, so the rates are a condition of both rules. Under s. 601.15(3)(e) last year's equal rates continue if none is made. Imported citrus products (s. 601.155) are not covered.",
     "file": "proofs/TaxKernel/Florida/Industry.lean"
@@ -22039,7 +22247,7 @@
    {
     "name": "citrus_correct",
     "title": "Citrus: whole boxes cost whole cents, by box or by weight, and no rate passes the statutory maximum",
-    "says": "n boxes of processed oranges cost 12n cents, fresh ones 5n, any other fruit 7n; the same fruit by weight (90, 85, 95 or 90 pounds a box) costs the same. Each set rate is at or below its maximum.",
+    "says": "n boxes of processed oranges cost 12n cents, fresh ones 5n, and grapefruit, tangerines and hybrids 7n, fresh or processed; the same fruit by weight (90, 85, 95 or 90 pounds a box) costs the same. Both rules are checked for all eight combinations of fruit and use. Each set rate is at or below its maximum.",
     "why": "a packer may count boxes and a processor weighs trucks; the two routes must agree. The comparison with the maximum checks figures that come from a budget table against the statute.",
     "limits": "the 2026-27 column is headed \"Proposed\"; the order that sets the rates was not found, so the rates are a condition of both rules. Under s. 601.15(3)(e) last year's equal rates continue if none is made. Imported citrus products (s. 601.155) are not covered.",
     "file": "proofs/TaxKernel/Florida/Industry.lean"
@@ -26872,9 +27080,9 @@
    {
     "name": "operator_credits",
     "title": "Surfside caps the operator's 2% at $50 a month; Bal Harbour does not",
-    "says": "Surfside's credit is the smaller of $50 and the nearest cent to 2% of the tax, and reaches $50 from $2,499.75 of monthly tax. Bal Harbour's is the same 2%, so the two are equal up to that point and Bal Harbour's is never smaller.",
-    "why": "the two codes share most of their wording. Copying one city's rule to the other is wrong for every operator with more than $2,500 of tax a month.",
-    "limits": "",
+    "says": "Surfside's credit is the smaller of $50 and the nearest cent to 2% of the tax, and is $50 from $2,499.75 of monthly tax on. Bal Harbour's is the same 2% without the cap. It is larger than Surfside's exactly from $2,500.25 on; up to $2,500.24 both round to the same amount.",
+    "why": "the two codes share most of their wording. Copying one city's rule to the other gives a wrong credit to every operator with at least $2,500.25 of tax a month.",
+    "limits": "the return is filed and paid on time, and the credit is computed on one amount for the month.",
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
    }
   ],
@@ -26900,9 +27108,9 @@
    {
     "name": "operator_credits",
     "title": "Surfside caps the operator's 2% at $50 a month; Bal Harbour does not",
-    "says": "Surfside's credit is the smaller of $50 and the nearest cent to 2% of the tax, and reaches $50 from $2,499.75 of monthly tax. Bal Harbour's is the same 2%, so the two are equal up to that point and Bal Harbour's is never smaller.",
-    "why": "the two codes share most of their wording. Copying one city's rule to the other is wrong for every operator with more than $2,500 of tax a month.",
-    "limits": "",
+    "says": "Surfside's credit is the smaller of $50 and the nearest cent to 2% of the tax, and is $50 from $2,499.75 of monthly tax on. Bal Harbour's is the same 2% without the cap. It is larger than Surfside's exactly from $2,500.25 on; up to $2,500.24 both round to the same amount.",
+    "why": "the two codes share most of their wording. Copying one city's rule to the other gives a wrong credit to every operator with at least $2,500.25 of tax a month.",
+    "limits": "the return is filed and paid on time, and the credit is computed on one amount for the month.",
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
    },
    {
@@ -27195,6 +27403,14 @@
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
    },
    {
+    "name": "deed_form_official",
+    "title": "Official example: the Miami-Dade deed of Form DR-228, $3,214.80 of state tax and $2,411.10 of surtax",
+    "says": "the state rule gives $3,214.80, the surtax rule $2,411.10, and the rule for the whole deed their sum, or the first alone for a home.",
+    "why": "the price is not a whole number of hundreds, unlike the $500,000 lot of the department's web page, so the rounding up to 5,358 units is tested for both parts.",
+    "limits": "the form taxes the sale of an interest in a conduit entity (s. 201.02(1)(b), Fla. Stat.) at 70 cents and not 60 cents in this county too. These rules are for deeds and do not cover such a sale.",
+    "file": "proofs/TaxKernel/MiamiDade/Local.lean"
+   },
+   {
     "name": "PerHundred.correct",
     "title": "\"On each $100 or fraction thereof\": a started hundred counts in full",
     "says": "the tax is the rate times the number of hundreds, where that number is the amount divided by $100 rounded up.",
@@ -27240,6 +27456,14 @@
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
    },
    {
+    "name": "deed_form_official",
+    "title": "Official example: the Miami-Dade deed of Form DR-228, $3,214.80 of state tax and $2,411.10 of surtax",
+    "says": "the state rule gives $3,214.80, the surtax rule $2,411.10, and the rule for the whole deed their sum, or the first alone for a home.",
+    "why": "the price is not a whole number of hundreds, unlike the $500,000 lot of the department's web page, so the rounding up to 5,358 units is tested for both parts.",
+    "limits": "the form taxes the sale of an interest in a conduit entity (s. 201.02(1)(b), Fla. Stat.) at 70 cents and not 60 cents in this county too. These rules are for deeds and do not cover such a sale.",
+    "file": "proofs/TaxKernel/MiamiDade/Local.lean"
+   },
+   {
     "name": "PerHundred.correct",
     "title": "\"On each $100 or fraction thereof\": a started hundred counts in full",
     "says": "the tax is the rate times the number of hundreds, where that number is the amount divided by $100 rounded up.",
@@ -27282,6 +27506,14 @@
     "says": "for every price, twice the Miami-Dade tax on other property is three times the tax in any other county, and seven times the tax on a home is six times it.",
     "why": "relates two rules with different sources, and gives the figure to use when comparing locations.",
     "limits": "",
+    "file": "proofs/TaxKernel/MiamiDade/Local.lean"
+   },
+   {
+    "name": "deed_form_official",
+    "title": "Official example: the Miami-Dade deed of Form DR-228, $3,214.80 of state tax and $2,411.10 of surtax",
+    "says": "the state rule gives $3,214.80, the surtax rule $2,411.10, and the rule for the whole deed their sum, or the first alone for a home.",
+    "why": "the price is not a whole number of hundreds, unlike the $500,000 lot of the department's web page, so the rounding up to 5,358 units is tested for both parts.",
+    "limits": "the form taxes the sale of an interest in a conduit entity (s. 201.02(1)(b), Fla. Stat.) at 70 cents and not 60 cents in this county too. These rules are for deeds and do not cover such a sale.",
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
    },
    {
@@ -29380,10 +29612,10 @@
   "theorems": [
    {
     "name": "receipt_steps",
-    "title": "The receipt costs a fixed amount up to the included size, then exactly the printed step for each further unit",
-    "says": "for each of the 91 categories, in either area, one more unit changes nothing while the size is below the included number, and adds exactly the extra amount from there on.",
-    "why": "the edge is the tenth employee, not the eleventh or the ninth. Charging the step on all employees instead of those beyond ten is the likely mistake.",
-    "limits": "the 2012 lodging and mobile home rows start at five. A dealer in intangible property supplies the confirmed additional count directly.",
+    "title": "The receipt costs a fixed amount up to the printed size, then exactly the printed step for each further unit, for all 91 categories",
+    "says": "the receipt depends on one count, which `receiptSize` picks: rooms or spaces for lodging and mobile home parks, additional employees for dealers in intangible property, and otherwise the general count. `printedSteps` is a copy of the size column of the schedule. For each category one more unit changes nothing while the size is below the printed number. From there on it adds the printed city amount inside a municipality and the printed amount for the unincorporated area elsewhere.",
+    "why": "the edge is the tenth employee, not the eleventh or the ninth. The steps are compared with the print by the name of the category: a contractor in a city who hires an eleventh employee pays $3.00 more and not the $4.50 of an office. An earlier form of this theorem took the step from the rule's own table and would have accepted the office tariff for contractors; a check of theorems against the law found that.",
+    "limits": "the amounts are from 2012. The 2012 lodging and mobile home rows start at five. For dealers in intangible property the county must confirm how many employees are chargeable. The first amounts are compared in `receipt_examples` and `receipt_ratio` only; the separate specification in `Agreement/MiamiDade/BusinessTax.lean` has all of them.",
     "file": "proofs/TaxKernel/MiamiDade/BusinessTax.lean"
    },
    {
