@@ -669,3 +669,9 @@ Starting packages: P (Lean rules, printed Go), Sa and Sb (versions A and B with 
 Preflight, in a namespace without network and with this repository hidden: `./check -v` passes for all three. Scored against the frozen answers, all three have 0 wrong functions under 2026 law, the same 5 wrong for 2027 and the same 6 wrong for the invented act. So both arms start equal.
 
 Decided before the first run: at most four runs at a time, in the drawn order; participants write their report to a file, so that the lead does not learn the act from a last message; checksums of the three packages are in `frozen.sha256`. The package sources will be published after the last run.
+
+### 064 · 2026-12-22 12:10:00 · RESULT · Blind fact lists for 322 rules: 766 conditions and 1,632 exceptions from the law
+
+Seven agents that had not seen our rules listed what the law makes each of 322 rules depend on. Saved in `research/facts/`. `python3 tools/factcheck.py`: 322 rules, 3,761 quotes, 0 not found (three quotes are inside the zipped U.S. Code; the checker was extended for that). Four authors had left out the leading `law/` in paths; added by script.
+
+For scale: our 363 rules had no field for a condition at all until today. The lists name 766 conditions and 1,632 exceptions. Many will be out of scope or already in an input's description; the comparison will tell. It starts when the typed conditions are merged.

@@ -5,8 +5,9 @@ proofs:            ## check every proof
 generate: proofs   ## print the Go kernel from the proved rules
 	$(LAKE) exe emit ../kernel
 	gofmt -w kernel/*_gen.go
-lawcheck:          ## compare every constant with the archived law
+lawcheck:          ## compare every constant, and every quote in the blind fact lists, with the archived law
 	python3 tools/lawcheck.py
+	python3 tools/factcheck.py
 audit: proofs      ## fail on sorry, axioms or native_decide
 	! grep -rnE '\b(sorry|native_decide|unsafe|axiom)\b' proofs/TaxKernel proofs/TaxKernel.lean
 	$(LAKE) env lean Audit.lean

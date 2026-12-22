@@ -1,0 +1,4294 @@
+[
+ {
+  "id": "FloridaRemoteSellerMustRegister",
+  "amount": [
+   {
+    "fact": "Add statutory sales prices of taxable remote sales only and require strictly more than $100,000 regardless of order count.",
+    "cite": "Fla. Stat. § 212.0596(1)(b)",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "sum of the sales prices, as defined in s. 212.02(16), exceeded $100,000"
+   },
+   {
+    "fact": "Include bundled services and noncash consideration without deducting costs.",
+    "cite": "Fla. Stat. § 212.02(16)",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "including any services that are a part of the sale"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "A customer orders tangible goods at retail by remote communication.",
+    "cite": "Fla. Stat. § 212.0596(1)(a)",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "retail sale of tangible personal property ordered by mail, telephone, the Internet, or other means of communication"
+   },
+   {
+    "statement": "The seller receives the order outside Florida.",
+    "cite": "Fla. Stat. § 212.0596(1)(a)",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "receives the order outside of this state"
+   },
+   {
+    "statement": "The seller arranges or makes delivery into Florida even if shipment starts in Florida.",
+    "cite": "Fla. Stat. § 212.0596(1)(a)",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "from any jurisdiction, including this state, to a location in this state"
+   },
+   {
+    "statement": "The seller meets the substantial sales test for dealer status under this provision.",
+    "cite": "Fla. Stat. § 212.0596(2)",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "Every person making a substantial number of remote sales is a dealer"
+   },
+   {
+    "statement": "A remote collector is subject to electronic registration.",
+    "cite": "Fla. Stat. § 212.18(3)(c)",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "application for a certificate of registration electronically"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "A marketplace seller counts only off-marketplace sales for its own threshold.",
+    "cite": "Fla. Stat. § 212.05965(4)(b)2",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "shall consider only those sales made outside of a marketplace"
+   },
+   {
+    "statement": "Florida physical presence independently requires a marketplace seller to register.",
+    "cite": "Fla. Stat. § 212.05965(4)(b)1",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "a physical presence in this state shall register"
+   },
+   {
+    "statement": "A marketplace provider also tests facilitated sales.",
+    "cite": "Fla. Stat. § 212.05965(2)",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "making or facilitating through a marketplace a substantial number of remote sales"
+   },
+   {
+    "statement": "Exclude qualifying trade-ins and discounts but retain face value of reimbursable coupons.",
+    "cite": "Fla. Stat. § 212.02(16)",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "Trade-ins or discounts allowed and taken at the time of sale"
+   },
+   {
+    "statement": "A trade-show exhibitor making a remote sale has a separate registration provision.",
+    "cite": "Fla. Stat. § 212.18(3)(g)4",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "An exhibitor who makes a remote sale"
+   }
+  ],
+  "payer": "The qualifying seller registers and collects from buyers for Florida, with certified marketplace sales generally collected by the provider.",
+  "period": "Previous calendar year, so use 2025 for 2026 and 2026 for 2027.",
+  "dates": "Effective July 1, 2021 per Florida DOR’s Taxes on Remote Sales guidance and applicable in 2026–27.",
+  "rounding": "silent",
+  "two_readings": [
+   "The exhibitor paragraph refers to a single remote sale, whereas the ordinary remote dealer test uses the substantial sales threshold."
+  ],
+  "missing_from_archive": []
+ },
+ {
+  "id": "FloridaRentalCarSurcharge",
+  "amount": [
+   {
+    "fact": "Ordinary rental costs $2 per started 24 hours for the first 30 days.",
+    "cite": "Fla. Stat. § 212.0606(2)",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "$2 per day or any part of a day"
+   },
+   {
+    "fact": "Peer sharing costs $1 per started day for the first 30 days, charged per use under 24 hours.",
+    "cite": "Fla. Stat. § 212.0606(3)",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "$1 per day or any part of a day"
+   },
+   {
+    "fact": "Qualifying membership use under 24 hours costs $1 per use.",
+    "cite": "Fla. Stat. § 212.0606(4)",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "less than 24 hours pursuant to an agreement with the car-sharing service shall pay a surcharge of $1 per usage"
+   },
+   {
+    "fact": "At 24 hours on the same car, use the $2 daily rate from the start.",
+    "cite": "Fla. Stat. § 212.0606(4)",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "same motor vehicle for 24 hours or more shall pay a surcharge of $2 per day or any part"
+   },
+   {
+    "fact": "Measure elapsed 24-hour blocks.",
+    "cite": "12A-16.002(1)(b)",
+    "file": "law/florida/rules/12A-16.002.txt",
+    "quote": "24 consecutive hours"
+   },
+   {
+    "fact": "Cap ordinary rentals at 30 days per term.",
+    "cite": "Fla. Stat. § 212.0606(2)",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "applies to only the first 30 days"
+   },
+   {
+    "fact": "Cap peer sharing at 30 days per period.",
+    "cite": "Fla. Stat. § 212.0606(3)",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "first 30 days only of a car-sharing period"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "Ordinary rentals are paid, without title transfer, of licensed for-hire vehicles designed for fewer than nine passengers.",
+    "cite": "Fla. Stat. § 212.0606(2)",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "licensed for hire and designed to carry fewer than nine passengers"
+   },
+   {
+    "statement": "Peer sharing requires a Florida-registered shared vehicle of that capacity for consideration without title transfer.",
+    "cite": "Fla. Stat. § 212.0606(3)",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "registered in this state and designed to carry fewer than nine passengers"
+   },
+   {
+    "statement": "The membership branch requires paid entry, qualifying locations, round-the-clock automated hourly or shorter access, controlled vehicles and no separate fuel or basic liability fees.",
+    "cite": "Fla. Stat. § 212.0606(1)(a)",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "requires the payment of an application fee or a membership fee"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "The listed motorcycles, trucks, trailers, living-equipped RVs and van conversions are outside the for-hire definition.",
+    "cite": "12A-16.002(1)(c)2",
+    "file": "law/florida/rules/12A-16.002.txt",
+    "quote": "motorcycle, moped, truck, truck trailer, travel trailer, camping trailer, recreational vehicle with living facilities, or van conversion"
+   },
+   {
+    "statement": "A required new agreement or lessor action restarts the rental cap, while an automatic extension does not.",
+    "cite": "12A-16.002(2)(c)",
+    "file": "law/florida/rules/12A-16.002.txt",
+    "quote": "require any action on the part of the lessor"
+   },
+   {
+    "statement": "Under 12 months, an out-of-state rental stays outside the surcharge even if driven into Florida.",
+    "cite": "12A-16.002(5)(a)2",
+    "file": "law/florida/rules/12A-16.002.txt",
+    "quote": "leased or rented outside Florida, the lease or rental is not subject"
+   },
+   {
+    "statement": "At 12 months or longer, Florida registration, licensing or title triggers a presumption on outside rentals rebuttable by documenting continuous outside use for 30 days.",
+    "cite": "12A-16.002(5)(b)2",
+    "file": "law/florida/rules/12A-16.002.txt",
+    "quote": "used outside Florida continuously for the first 30 days"
+   },
+   {
+    "statement": "Airport-related pickup locations are excluded under the membership subsection.",
+    "cite": "Fla. Stat. § 212.0606(4)",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "owned, operated, or leased by or for the benefit of an airport or airport authority"
+   },
+   {
+    "statement": "Free replacements from the business servicing the original vehicle are excluded.",
+    "cite": "Fla. Stat. § 212.0606(7)",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "provided at no charge to a person whose motor vehicle is being repaired"
+   },
+   {
+    "statement": "Peer vehicles exclude for-hire vehicles, ridesharing and carpools.",
+    "cite": "12A-16.002(1)(f)2",
+    "file": "law/florida/rules/12A-16.002.txt",
+    "quote": "motor vehicles used for ridesharing or carpools"
+   },
+   {
+    "statement": "No chapter 212 collection credit or inclusion in estimated taxes applies.",
+    "cite": "Fla. Stat. § 212.0606(6)(c)",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "dealer’s credit provided in s. 212.12 does not apply"
+   }
+  ],
+  "payer": "Renter owes the separately stated surcharge to the rental company, platform or service and is directly liable without proof of payment.",
+  "period": "Per agreement or sharing period at payment, per membership use regardless of billing. Ordinary and peer surcharges enter the sales and surtax base.",
+  "dates": "2026 and 2027 under the archived statute, with no stated sunset.",
+  "rounding": "Count any part of a day as a day.",
+  "two_readings": [
+   "The membership provision refers to subsection (2), arguably importing its 30-day limit as well as its rate, while the membership rule repeats only the rate."
+  ],
+  "missing_from_archive": [
+   "Section 627.7483(1) defining peer-to-peer programs."
+  ]
+ },
+ {
+  "id": "FloridaNewTireFee",
+  "amount": [
+   {
+    "fact": "Charge $1 per new tire as a separate invoice item subject to applicable chapter 212 taxes.",
+    "cite": "Fla. Stat. § 403.718(1)",
+    "file": "law/florida/statutes/txt/ch403.txt",
+    "quote": "$1 for each new tire sold"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "A business makes a Florida retail sale of new motor vehicle tires.",
+    "cite": "Fla. Stat. § 403.718(1)",
+    "file": "law/florida/statutes/txt/ch403.txt",
+    "quote": "retail sales of new motor vehicle tires within this state"
+   },
+   {
+    "statement": "Government purchases count.",
+    "cite": "Fla. Stat. § 403.718(1)",
+    "file": "law/florida/statutes/txt/ch403.txt",
+    "quote": "including those sold to any governmental entity"
+   },
+   {
+    "statement": "New tires sold with a motor vehicle count.",
+    "cite": "Fla. Stat. § 403.718(1)",
+    "file": "law/florida/statutes/txt/ch403.txt",
+    "quote": "sold as a component part of a motor vehicle"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "Pure resale with a subsequent fee-bearing Florida retail sale is excluded.",
+    "cite": "Fla. Stat. § 403.718(1)",
+    "file": "law/florida/statutes/txt/ch403.txt",
+    "quote": "solely for the purpose of resale provided the subsequent retail sale in this state is subject to the fee"
+   },
+   {
+    "statement": "Recaps are excluded.",
+    "cite": "Fla. Stat. § 403.718(1)",
+    "file": "law/florida/statutes/txt/ch403.txt",
+    "quote": "does not apply to recapped tires"
+   },
+   {
+    "statement": "No sales tax dealer credit or inclusion in estimated sales tax applies.",
+    "cite": "Fla. Stat. § 403.718(3)(a)",
+    "file": "law/florida/statutes/txt/ch403.txt",
+    "quote": "nor shall the dealer’s credit for collecting taxes or fees"
+   },
+   {
+    "statement": "The marketplace provider collects on covered marketplace sales.",
+    "cite": "Fla. Stat. § 212.05965(10)",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "marketplace provider is also responsible for collecting and remitting"
+   },
+   {
+    "statement": "A contract may shift collection back to a registered seller with over $1 billion in qualifying annual US sales, proof of registration and department notice.",
+    "cite": "Fla. Stat. § 212.05965(11)",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "contractually agree to have the marketplace seller collect and remit"
+   }
+  ],
+  "payer": "Retailer owes Florida and separately invoices purchaser, subject to marketplace collection.",
+  "period": "Per tire sold each month, due by the next 20th.",
+  "dates": "2026 and 2027 under the archived statute, with no stated sunset.",
+  "rounding": "silent",
+  "two_readings": [],
+  "missing_from_archive": []
+ },
+ {
+  "id": "FloridaBatteryFee",
+  "amount": [
+   {
+    "fact": "Charge $1.50 once per qualifying battery, subject to applicable chapter 212 taxes.",
+    "cite": "Fla. Stat. § 403.7185(1)",
+    "file": "law/florida/statutes/txt/ch403.txt",
+    "quote": "$1.50 for each new or remanufactured lead-acid battery sold"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "A Florida retailer sells new or remanufactured lead-acid batteries, including to government.",
+    "cite": "Fla. Stat. § 403.7185(1)",
+    "file": "law/florida/statutes/txt/ch403.txt",
+    "quote": "each new or remanufactured lead-acid battery sold at retail, including those sold to any governmental entity"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "Documented prior water quality tax exempts that battery.",
+    "cite": "Fla. Stat. § 403.7185(1)",
+    "file": "law/florida/statutes/txt/ch403.txt",
+    "quote": "previously been taxed pursuant to s. 206.9935(2)"
+   },
+   {
+    "statement": "Pure resale is excluded until retail sale.",
+    "cite": "Fla. Stat. § 403.7185(1)",
+    "file": "law/florida/statutes/txt/ch403.txt",
+    "quote": "sale of lead-acid batteries to a person solely for the purpose of resale"
+   },
+   {
+    "statement": "A vehicle, vessel or aircraft dealer withdrawing resale stock for installation, own use or giveaway owes the fee then.",
+    "cite": "Fla. Stat. § 403.7185(1)",
+    "file": "law/florida/statutes/txt/ch403.txt",
+    "quote": "dealer will owe the fee at the time the battery is withdrawn from inventory"
+   },
+   {
+    "statement": "Cancellation or return with full refund permits credit, partial refund or partial replacement credit does not.",
+    "cite": "Fla. Stat. § 403.7185(1)",
+    "file": "law/florida/statutes/txt/ch403.txt",
+    "quote": "sale price, taxes, and fees are refunded in full"
+   },
+   {
+    "statement": "Exchange instead of refund gives neither credit nor a new fee.",
+    "cite": "Fla. Stat. § 403.7185(1)",
+    "file": "law/florida/statutes/txt/ch403.txt",
+    "quote": "no fee is due on the new or remanufactured battery that is given in exchange"
+   },
+   {
+    "statement": "Sales tax exemptions and dealer credit do not carry over.",
+    "cite": "Fla. Stat. § 403.7185(3)(a)",
+    "file": "law/florida/statutes/txt/ch403.txt",
+    "quote": "or the exemptions in chapter 212 apply to this fee"
+   },
+   {
+    "statement": "The marketplace provider collects on covered marketplace sales.",
+    "cite": "Fla. Stat. § 212.05965(10)",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "marketplace provider is also responsible for collecting and remitting"
+   },
+   {
+    "statement": "A contract may shift collection back to a registered seller with over $1 billion in qualifying annual US sales, proof of registration and department notice.",
+    "cite": "Fla. Stat. § 212.05965(11)",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "contractually agree to have the marketplace seller collect and remit"
+   }
+  ],
+  "payer": "Retail dealer owes Florida, subject to marketplace collection.",
+  "period": "Per battery sale or taxable withdrawal, monthly by the next 20th unless quarterly authorized.",
+  "dates": "2026 and 2027 under the archived statute, with no stated sunset.",
+  "rounding": "silent",
+  "two_readings": [],
+  "missing_from_archive": []
+ },
+ {
+  "id": "FloridaPrepaidWirelessFee",
+  "amount": [
+   {
+    "fact": "Use 40 cents per prepaid retail transaction subject to adjustment.",
+    "cite": "Fla. Stat. § 365.172(8)(f)",
+    "file": "law/florida/statutes/txt/ch365.txt",
+    "quote": "fee shall be 40 cents"
+   },
+   {
+    "fact": "The maximum is 50 cents per transaction.",
+    "cite": "Fla. Stat. § 365.172(9)(b)",
+    "file": "law/florida/statutes/txt/ch365.txt",
+    "quote": "In no event shall the fee exceed 50 cents"
+   },
+   {
+    "fact": "Count each prepaid service for a single identifier even in one purchase.",
+    "cite": "Fla. Stat. § 365.172(9)(p)4",
+    "file": "law/florida/statutes/txt/ch365.txt",
+    "quote": "each individual prepaid wireless service shall be considered a separate retail transaction"
+   },
+   {
+    "fact": "Seller may retain 5% of collections.",
+    "cite": "Fla. Stat. § 365.172(9)(j)",
+    "file": "law/florida/statutes/txt/ch365.txt",
+    "quote": "retain 5 percent of the prepaid wireless fees"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "Service supports 911 and uses prepaid units or dollars that expire or are decremented.",
+    "cite": "Fla. Stat. § 365.172(3)(x)",
+    "file": "law/florida/statutes/txt/ch365.txt",
+    "quote": "service must be paid for in advance and is sold in predetermined units or dollars"
+   },
+   {
+    "statement": "Source to the Florida store for in-person sales, otherwise to shipping, or without shipment to consumer address or mobile number location.",
+    "cite": "Fla. Stat. § 365.172(9)(d)",
+    "file": "law/florida/statutes/txt/ch365.txt",
+    "quote": "at the consumer’s shipping address or, if no item is shipped, at the consumer’s address"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "Seller may waive the fee for a device bundled at one nonitemized price with service of at most 10 minutes or at most $5.",
+    "cite": "Fla. Stat. § 365.172(9)(e)",
+    "file": "law/florida/statutes/txt/ch365.txt",
+    "quote": "10 minutes or less or $5 or less"
+   },
+   {
+    "statement": "State and local governments are excluded.",
+    "cite": "Fla. Stat. § 365.172(9)(o)",
+    "file": "law/florida/statutes/txt/ch365.txt",
+    "quote": "state and local governments are not consumers"
+   },
+   {
+    "statement": "Separately stated collections are excluded from other state and local tax and fee bases.",
+    "cite": "Fla. Stat. § 365.172(9)(f)",
+    "file": "law/florida/statutes/txt/ch365.txt",
+    "quote": "may not be included in the base for imposition of any tax"
+   },
+   {
+    "statement": "The marketplace provider collects on covered marketplace sales.",
+    "cite": "Fla. Stat. § 212.05965(10)",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "marketplace provider is also responsible for collecting and remitting"
+   },
+   {
+    "statement": "A contract may shift collection back to a registered seller with over $1 billion in qualifying annual US sales, proof of registration and department notice.",
+    "cite": "Fla. Stat. § 212.05965(11)",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "contractually agree to have the marketplace seller collect and remit"
+   }
+  ],
+  "payer": "Seller collects from consumer and remits to Florida, subject to marketplace rules.",
+  "period": "Per service, generally monthly by next 20th, with quarterly option below $50 per month and certain sales tax filing frequencies allowed.",
+  "dates": "Since January 1, 2015, subject to board adjustment for 2026–27. Startup retention expired in 2015.",
+  "rounding": "silent",
+  "two_readings": [
+   "Without shipment the statute allows either customer address or number location and gives no priority if they differ."
+  ],
+  "missing_from_archive": []
+ },
+ {
+  "id": "FloridaLeaseholdValue",
+  "amount": [
+   {
+    "fact": "When less than one year remains, use the one-year factor and prorate tax for months in effect.",
+    "cite": "12C-2.010(1)(a)6",
+    "file": "law/florida/rules/12C-2.010.txt",
+    "quote": "1 year value factor and the tax apportioned based on the number of months"
+   },
+   {
+    "fact": "Multiply qualifying annualized rent by the published factor for years remaining.",
+    "cite": "12C-2.010(1)(a)4",
+    "file": "law/florida/rules/12C-2.010.txt",
+    "quote": "annualized lease payment required under the lease"
+   },
+   {
+    "fact": "Count years at January 1 excluding renewal options and counting the expiration year in full.",
+    "cite": "12C-2.010(1)(a)5",
+    "file": "law/florida/rules/12C-2.010.txt",
+    "quote": "exclusive of renewal options, as of January 1"
+   },
+   {
+    "fact": "Use the 2026 table based on the previous final business day Atlanta discount rate plus one percentage point.",
+    "cite": "TIP 26C02-01",
+    "file": "law/florida/pubs/TIP_26C02-01.txt",
+    "quote": "Valuation Factor Table – 2026 (4.75%)"
+   },
+   {
+    "fact": "Remove ancillary charges and value only use of government-provided property.",
+    "cite": "12C-2.010(1)(a)1",
+    "file": "law/florida/rules/12C-2.010.txt",
+    "quote": "taxes, interest, insurance, repairs, maintenance, exclusive franchise or concession fees, costs of utilities"
+   },
+   {
+    "fact": "Substitute comparable market rent for nominal or significantly below-market rent.",
+    "cite": "12C-2.010(1)(a)2",
+    "file": "law/florida/rules/12C-2.010.txt",
+    "quote": "significantly less than a fair market rental"
+   },
+   {
+    "fact": "For sales or other non-time rent average prior annual amounts over at most five years subject to the market test.",
+    "cite": "12C-2.010(1)(a)3",
+    "file": "law/florida/rules/12C-2.010.txt",
+    "quote": "period not to exceed the previous five years"
+   },
+   {
+    "fact": "For 2026 the one-year factor is 0.9547, with different factors for longer terms.",
+    "cite": "TIP 26C02-01, factor table",
+    "file": "law/florida/pubs/TIP_26C02-01.txt",
+    "quote": "1 0.9547 34 16.7068"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "The lessee holds Florida governmental property regardless of domicile.",
+    "cite": "12C-2.005(1)(a)1",
+    "file": "law/florida/rules/12C-2.005.txt",
+    "quote": "regardless of domicile, who leases property from a governmental entity in this state"
+   },
+   {
+    "statement": "The property is undeveloped or predominantly residential or commercial and rent is due.",
+    "cite": "TIP 26C02-01",
+    "file": "law/florida/pubs/TIP_26C02-01.txt",
+    "quote": "undeveloped or predominantly used for a residential or commercial purpose and rental payments are due"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "Qualifying public functions under section 196.012(6) are exempt.",
+    "cite": "Fla. Stat. § 196.199(2)(a)",
+    "file": "law/florida/statutes/txt/ch196.txt",
+    "quote": "lessee serves or performs a governmental, municipal, or public purpose or function"
+   },
+   {
+    "statement": "Exclusive literary, scientific, religious or charitable organizational use is exempt.",
+    "cite": "Fla. Stat. § 196.199(2)(c)",
+    "file": "law/florida/statutes/txt/ch196.txt",
+    "quote": "exclusively for literary, scientific, religious, or charitable purposes"
+   },
+   {
+    "statement": "Original leases of at least 100 years excluding options and specified chapter 159 bond properties are treated as ownership.",
+    "cite": "Fla. Stat. § 196.199(7)",
+    "file": "law/florida/statutes/txt/ch196.txt",
+    "quote": "originally leased for 100 years or more, exclusive of renewal options"
+   },
+   {
+    "statement": "Rent-free taxable interests fall under real property taxation.",
+    "cite": "Fla. Stat. § 196.199(2)(b)",
+    "file": "law/florida/statutes/txt/ch196.txt",
+    "quote": "If no rental payments are due"
+   },
+   {
+    "statement": "Exclude lessee-owned improvements, buildings and tangible property.",
+    "cite": "12C-2.010(1)(b)",
+    "file": "law/florida/rules/12C-2.010.txt",
+    "quote": "not includable in the value of the lessee’s interest"
+   }
+  ],
+  "payer": "Government lessee pays the Florida Department of Revenue.",
+  "period": "Per lease each January 1.",
+  "dates": "January 1 annual assessment, due June 30 or next workday. The 4.75% table covers 2026 only.",
+  "rounding": "silent",
+  "two_readings": [
+   "The rule counts expiration as a full year for valuation but separately prorates tax in the last short year. It does not specify how to count part-months as full or fractional."
+  ],
+  "missing_from_archive": [
+   "2027 valuation table, full DR-601G instructions and incorporated 2005 chapter 199."
+  ]
+ },
+ {
+  "id": "FloridaLeaseholdIntangibleTax",
+  "amount": [
+   {
+    "fact": "When less than one year remains, use the one-year factor and prorate tax for months in effect.",
+    "cite": "12C-2.010(1)(a)6",
+    "file": "law/florida/rules/12C-2.010.txt",
+    "quote": "1 year value factor and the tax apportioned based on the number of months"
+   },
+   {
+    "fact": "Apply 0.5 mill to taxable leasehold value.",
+    "cite": "2026 Florida Tax Handbook, Intangibles",
+    "file": "law/florida/pubs/taxhandbook2026.txt",
+    "quote": "annual 0.5 mill tax is imposed on non-exempt governmental leaseholds"
+   },
+   {
+    "fact": "Use the January 1 discounted remaining rent value.",
+    "cite": "12C-2.010(1)(a)",
+    "file": "law/florida/rules/12C-2.010.txt",
+    "quote": "remaining term of the lease on January 1"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "The lessee holds Florida governmental property regardless of domicile.",
+    "cite": "12C-2.005(1)(a)1",
+    "file": "law/florida/rules/12C-2.005.txt",
+    "quote": "regardless of domicile, who leases property from a governmental entity in this state"
+   },
+   {
+    "statement": "The property is undeveloped or predominantly residential or commercial and rent is due.",
+    "cite": "TIP 26C02-01",
+    "file": "law/florida/pubs/TIP_26C02-01.txt",
+    "quote": "undeveloped or predominantly used for a residential or commercial purpose and rental payments are due"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "Qualifying public functions under section 196.012(6) are exempt.",
+    "cite": "Fla. Stat. § 196.199(2)(a)",
+    "file": "law/florida/statutes/txt/ch196.txt",
+    "quote": "lessee serves or performs a governmental, municipal, or public purpose or function"
+   },
+   {
+    "statement": "Exclusive literary, scientific, religious or charitable organizational use is exempt.",
+    "cite": "Fla. Stat. § 196.199(2)(c)",
+    "file": "law/florida/statutes/txt/ch196.txt",
+    "quote": "exclusively for literary, scientific, religious, or charitable purposes"
+   },
+   {
+    "statement": "Original leases of at least 100 years excluding options and specified chapter 159 bond properties are treated as ownership.",
+    "cite": "Fla. Stat. § 196.199(7)",
+    "file": "law/florida/statutes/txt/ch196.txt",
+    "quote": "originally leased for 100 years or more, exclusive of renewal options"
+   },
+   {
+    "statement": "Rent-free taxable interests fall under real property taxation.",
+    "cite": "Fla. Stat. § 196.199(2)(b)",
+    "file": "law/florida/statutes/txt/ch196.txt",
+    "quote": "If no rental payments are due"
+   },
+   {
+    "statement": "Pre-discount tax strictly below $60 means no tax and normally no return.",
+    "cite": "12C-2.005(1)(b)",
+    "file": "law/florida/rules/12C-2.005.txt",
+    "quote": "tax due, before discount, is less than $60"
+   },
+   {
+    "statement": "A completed return remains mandatory during audit, examination or investigation.",
+    "cite": "12C-2.005(1)(b)",
+    "file": "law/florida/rules/12C-2.005.txt",
+    "quote": "under audit, examination, or investigation"
+   }
+  ],
+  "payer": "Government lessee pays the Florida Department of Revenue.",
+  "period": "Annual DR-601G tax before early discount.",
+  "dates": "January 1 annual assessment, due June 30 or next workday. The 4.75% table covers 2026 only.",
+  "rounding": "silent",
+  "two_readings": [],
+  "missing_from_archive": [
+   "2027 valuation table, full DR-601G instructions and incorporated 2005 chapter 199."
+  ]
+ },
+ {
+  "id": "FloridaLeaseholdTaxPayment",
+  "amount": [
+   {
+    "fact": "Deduct 4% in January or February, 3% in March, 2% in April, 1% in May and nothing in June.",
+    "cite": "12C-2.005(1)(a)3",
+    "file": "law/florida/rules/12C-2.005.txt",
+    "quote": "4% during January and February; b. 3% during March; c. 2% during April; d. 1% during May; e. No discount during June"
+   },
+   {
+    "fact": "For mailed payments use the postmark to select the discount.",
+    "cite": "12C-2.005(1)(a)4",
+    "file": "law/florida/rules/12C-2.005.txt",
+    "quote": "The postmark date will determine the date of payment"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "The lessee holds Florida governmental property regardless of domicile.",
+    "cite": "12C-2.005(1)(a)1",
+    "file": "law/florida/rules/12C-2.005.txt",
+    "quote": "regardless of domicile, who leases property from a governmental entity in this state"
+   },
+   {
+    "statement": "The property is undeveloped or predominantly residential or commercial and rent is due.",
+    "cite": "TIP 26C02-01",
+    "file": "law/florida/pubs/TIP_26C02-01.txt",
+    "quote": "undeveloped or predominantly used for a residential or commercial purpose and rental payments are due"
+   },
+   {
+    "statement": "Both return and payment must meet the applicable month-end cutoff.",
+    "cite": "12C-2.005(1)(a)3",
+    "file": "law/florida/rules/12C-2.005.txt",
+    "quote": "return and payment are postmarked or delivered"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "Qualifying public functions under section 196.012(6) are exempt.",
+    "cite": "Fla. Stat. § 196.199(2)(a)",
+    "file": "law/florida/statutes/txt/ch196.txt",
+    "quote": "lessee serves or performs a governmental, municipal, or public purpose or function"
+   },
+   {
+    "statement": "Exclusive literary, scientific, religious or charitable organizational use is exempt.",
+    "cite": "Fla. Stat. § 196.199(2)(c)",
+    "file": "law/florida/statutes/txt/ch196.txt",
+    "quote": "exclusively for literary, scientific, religious, or charitable purposes"
+   },
+   {
+    "statement": "Original leases of at least 100 years excluding options and specified chapter 159 bond properties are treated as ownership.",
+    "cite": "Fla. Stat. § 196.199(7)",
+    "file": "law/florida/statutes/txt/ch196.txt",
+    "quote": "originally leased for 100 years or more, exclusive of renewal options"
+   },
+   {
+    "statement": "Rent-free taxable interests fall under real property taxation.",
+    "cite": "Fla. Stat. § 196.199(2)(b)",
+    "file": "law/florida/statutes/txt/ch196.txt",
+    "quote": "If no rental payments are due"
+   },
+   {
+    "statement": "Pre-discount tax strictly below $60 means no tax and normally no return.",
+    "cite": "12C-2.005(1)(b)",
+    "file": "law/florida/rules/12C-2.005.txt",
+    "quote": "tax due, before discount, is less than $60"
+   },
+   {
+    "statement": "A completed return remains mandatory during audit, examination or investigation.",
+    "cite": "12C-2.005(1)(b)",
+    "file": "law/florida/rules/12C-2.005.txt",
+    "quote": "under audit, examination, or investigation"
+   },
+   {
+    "statement": "Mailed payments use postmark if available, otherwise return signature date or delivery.",
+    "cite": "12C-2.005(1)(a)4",
+    "file": "law/florida/rules/12C-2.005.txt",
+    "quote": "If no postmark is available"
+   }
+  ],
+  "payer": "Government lessee pays the Florida Department of Revenue.",
+  "period": "One annual payment and return.",
+  "dates": "January 1 annual assessment, due June 30 or next workday. The 4.75% table covers 2026 only.",
+  "rounding": "silent",
+  "two_readings": [
+   "If a postmark is missing the rule names signature date or delivery date without resolving a conflict."
+  ],
+  "missing_from_archive": [
+   "2027 valuation table, full DR-601G instructions and incorporated 2005 chapter 199."
+  ]
+ },
+ {
+  "id": "FloridaLocalCommunicationsTax",
+  "amount": [
+   {
+    "fact": "Use taxable retail sales price and the applicable municipal rate at the service address.",
+    "cite": "Fla. Stat. § 202.19(4)(a)1",
+    "file": "law/florida/statutes/txt/ch202.txt",
+    "quote": "Are charged to a service address in the municipality"
+   },
+   {
+    "fact": "Use the county levy for unincorporated service addresses.",
+    "cite": "Fla. Stat. § 202.19(4)(b)1",
+    "file": "law/florida/statutes/txt/ch202.txt",
+    "quote": "service address in the unincorporated area of the county"
+   },
+   {
+    "fact": "Include the applicable converted countywide surtax component once.",
+    "cite": "Fla. Stat. § 202.19(5)",
+    "file": "law/florida/statutes/txt/ch202.txt",
+    "quote": "a discretionary sales surtax that a county or school board has levied"
+   },
+   {
+    "fact": "The dealer can round by taxable item or invoice.",
+    "cite": "Fla. Stat. § 202.16(3)(d)",
+    "file": "law/florida/statutes/txt/ch202.txt",
+    "quote": "aggregate tax amount that is computed on all taxable items on an invoice"
+   },
+   {
+    "fact": "Include bundled property and services unless separately stated or validly allocated, without deducting dealer expenses.",
+    "cite": "Fla. Stat. § 202.11(13)",
+    "file": "law/florida/statutes/txt/ch202.txt",
+    "quote": "including any property or other service"
+   },
+   {
+    "fact": "Unincorporated Miami-Dade uses 5.720% including 0.500% converted surtax in the 2026 table.",
+    "cite": "TIP 25A19-02, Miami-Dade",
+    "file": "law/florida/pubs/TIP_25A19-02.txt",
+    "quote": "UNINCORPORATED MIAMI-DADE 5.220% 0.500% 5.720%"
+   },
+   {
+    "fact": "Miami Shores instead totals 6.220% in that table.",
+    "cite": "TIP 25A19-02, Miami Shores",
+    "file": "law/florida/pubs/TIP_25A19-02.txt",
+    "quote": "MIAMI SHORES 5.720% 0.500% 6.220%"
+   },
+   {
+    "fact": "Choose the effective local rate by bill issue date even if service was earlier.",
+    "cite": "TIP 25A19-02, effective date",
+    "file": "law/florida/pubs/TIP_25A19-02.txt",
+    "quote": "all bills issued on or after January 1, 2026"
+   },
+   {
+    "fact": "The City of Miami total is 5.720% in the 2026 table.",
+    "cite": "TIP 25A19-02, Miami",
+    "file": "law/florida/pubs/TIP_25A19-02.txt",
+    "quote": "45000 MIAMI 5.220% 0.500% 5.720%"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "A local levy or applicable converted surtax covers the location.",
+    "cite": "Fla. Stat. § 202.19(1)",
+    "file": "law/florida/statutes/txt/ch202.txt",
+    "quote": "by ordinance, levy a local communications services tax"
+   },
+   {
+    "statement": "Ordinary taxable retail communications originate or terminate in Florida and are charged to an in-area service address.",
+    "cite": "Fla. Stat. § 202.19(4)",
+    "file": "law/florida/statutes/txt/ch202.txt",
+    "quote": "Originate or terminate in this state"
+   },
+   {
+    "statement": "For mobile service use the primary-use street address inside the provider’s licensed area.",
+    "cite": "Fla. Stat. § 202.11(14)(c)",
+    "file": "law/florida/statutes/txt/ch202.txt",
+    "quote": "In the case of mobile communications services, the customer’s place of primary use"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "Direct-to-home satellite service is excluded.",
+    "cite": "Fla. Stat. § 202.19(6)",
+    "file": "law/florida/statutes/txt/ch202.txt",
+    "quote": "does not apply to any direct-to-home satellite service"
+   },
+   {
+    "statement": "Internet access, email, information services, equipment, on-site wiring installation, advertising and late charges are outside the definition.",
+    "cite": "Fla. Stat. § 202.11(1)",
+    "file": "law/florida/statutes/txt/ch202.txt",
+    "quote": "Internet access service, electronic mail service"
+   },
+   {
+    "statement": "For qualifying direct-pay permit holders cap inbound interstate tax at $25,000 per identified service address per year, with no pre-permit refund.",
+    "cite": "Fla. Stat. § 202.19(7)",
+    "file": "law/florida/statutes/txt/ch202.txt",
+    "quote": "shall not exceed $25,000 per calendar year"
+   },
+   {
+    "statement": "Allocate cross-border private circuits by half for separately billed segments or termination-point share for unsegmented billing.",
+    "cite": "Fla. Stat. § 202.19(4)",
+    "file": "law/florida/statutes/txt/ch202.txt",
+    "quote": "50 percent of such charge"
+   },
+   {
+    "statement": "Apply mobile sourcing to the home provider’s covered services using the customer service address.",
+    "cite": "Fla. Stat. § 202.19(11)",
+    "file": "law/florida/statutes/txt/ch202.txt",
+    "quote": "provided to a customer by a home service provider"
+   },
+   {
+    "statement": "Federal and qualifying nonprofit transactions and direct state or local government payments qualify for exemptions, unlike employee reimbursements.",
+    "cite": "Fla. Stat. § 202.125(2)-(4)",
+    "file": "law/florida/statutes/txt/ch202.txt",
+    "quote": "payment is made directly to the dealer by the governmental entity"
+   },
+   {
+    "statement": "The state residential exemption does not carry over locally.",
+    "cite": "Fla. Stat. § 202.19(9)",
+    "file": "law/florida/statutes/txt/ch202.txt",
+    "quote": "exemption set forth in s. 202.125(1) shall not apply"
+   },
+   {
+    "statement": "Covered overlapping franchise or ordinance charges give a provider credit.",
+    "cite": "Fla. Stat. § 202.19(10)",
+    "file": "law/florida/statutes/txt/ch202.txt",
+    "quote": "credit against the amount payable to the state"
+   },
+   {
+    "statement": "Qualifying nontaxable bundle components may be segregated from regular business records.",
+    "cite": "Fla. Stat. § 202.11(13)(b)8",
+    "file": "law/florida/statutes/txt/ch202.txt",
+    "quote": "reasonably identified from the selling dealer’s books and records"
+   },
+   {
+    "statement": "The permit must cover that address and jurisdiction based on majority inbound interstate use by a single legal entity.",
+    "cite": "Fla. Stat. § 202.19(7)",
+    "file": "law/florida/statutes/txt/ch202.txt",
+    "quote": "majority of such services used by such person and billed to a service address"
+   },
+   {
+    "statement": "Buyer remits on covered out-of-state purchases used here unless registered seller collects.",
+    "cite": "Fla. Stat. § 202.151",
+    "file": "law/florida/statutes/txt/ch202.txt",
+    "quote": "purchased and used"
+   }
+  ],
+  "payer": "Dealer collects from customer for Florida, unless the authorized direct payer remits.",
+  "period": "Sale, including full deferred price at transaction. Direct payment is monthly with an annual limit.",
+  "dates": "January 1, 2023 local rates and post-2022 surtax increases are subject to the increase freeze until January 1, 2031.",
+  "rounding": "Section 202.16(3) requires local computation separate from state taxes through the third decimal and rounding up at 5 or more to whole cents, by item or invoice.",
+  "two_readings": [],
+  "missing_from_archive": []
+ },
+ {
+  "id": "FloridaGasIndexTax",
+  "amount": [
+   {
+    "fact": "Tax delivered cubic feet divided by 1,000 times customer-class index at 2.5%.",
+    "cite": "12B-6.0015(1)(a)",
+    "file": "law/florida/rules/12B-6.0015.txt",
+    "quote": "÷ 1,000 × (the applicable gas index price) × (2.5 percent)"
+   },
+   {
+    "fact": "Through June 2026 residential, commercial and industrial prices are $26.02, $11.81 and $4.67.",
+    "cite": "TIP 25B06-01",
+    "file": "law/florida/pubs/TIP_25B06-01.txt",
+    "quote": "Residential Commercial Industrial $26.02 $11.81 $4.67"
+   },
+   {
+    "fact": "From July 2026 through June 2027 the corrected respective prices are $25.48, $12.19 and $6.94.",
+    "cite": "TIP 26B06-01R",
+    "file": "law/florida/pubs/TIP_26B06-01.txt",
+    "quote": "Residential Commercial Industrial $25.48 $12.19 $6.94"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "A distribution company receives payment for gas sold or transported to a Florida retail consumer.",
+    "cite": "Fla. Stat. § 203.01(1)(e)1",
+    "file": "law/florida/statutes/txt/ch203.txt",
+    "quote": "receives payment for the sale or transportation of natural or manufactured gas to a retail consumer in this state"
+   },
+   {
+    "statement": "The company owns or operates local distribution facilities and is outside the federal transmission-company exclusion.",
+    "cite": "Fla. Stat. § 203.012(1)",
+    "file": "law/florida/statutes/txt/ch203.txt",
+    "quote": "owning or operating local electric or natural or manufactured gas utility distribution facilities"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "Qualifying utility resale with documentation or electricity generation is exempt.",
+    "cite": "Fla. Stat. § 203.01(3)(a)1",
+    "file": "law/florida/statutes/txt/ch203.txt",
+    "quote": "for resale or for use as fuel in the generation of electricity"
+   },
+   {
+    "statement": "Production use or transporter consumption providing transport is excluded.",
+    "cite": "Fla. Stat. § 203.01(3)(c)",
+    "file": "law/florida/statutes/txt/ch203.txt",
+    "quote": "use of natural gas in the production of oil or gas"
+   },
+   {
+    "statement": "Eligible section 212.08(7)(ff)2 users qualify for energy or raw material exclusion.",
+    "cite": "Fla. Stat. § 203.01(3)(d)",
+    "file": "law/florida/statutes/txt/ch203.txt",
+    "quote": "for use as an energy source or a raw material"
+   },
+   {
+    "statement": "Delayed or discontinued publication keeps the previous index until replacement.",
+    "cite": "Fla. Stat. § 203.01(1)(e)2",
+    "file": "law/florida/statutes/txt/ch203.txt",
+    "quote": "last posted index shall be used"
+   },
+   {
+    "statement": "Own-use substitution by import or severance without payment proof uses cost multiplied by the tax rate, reduced by qualifying like taxes paid.",
+    "cite": "Fla. Stat. § 203.01(1)(f)",
+    "file": "law/florida/statutes/txt/ch203.txt",
+    "quote": "cannot demonstrate payment of the tax imposed by this chapter"
+   },
+   {
+    "statement": "Customers including governmental units owe the supplier any separately billed applicable tax.",
+    "cite": "Fla. Stat. § 203.01(4)",
+    "file": "law/florida/statutes/txt/ch203.txt",
+    "quote": "any person, including all governmental units, shall remit the tax"
+   }
+  ],
+  "payer": "Local distributor owes Florida and may separately bill customers, including government, under section 203.01(4).",
+  "period": "DR-133 aggregates volumes by class for the reporting month, then combines indexed amounts.",
+  "dates": "Select by customer bill date, July 1 to June 30. Revised May 26, 2026 table supersedes mislabeled issue.",
+  "rounding": "silent",
+  "two_readings": [],
+  "missing_from_archive": [
+   "July 2027 to June 2028 index publication."
+  ]
+ },
+ {
+  "id": "FloridaFuelTax",
+  "amount": [
+   {
+    "fact": "2026 Miami-Dade gasoline totals $0.42025 per net gallon including $0.00125 inspection.",
+    "cite": "2026 Fuel Tax Rates, Miami-Dade",
+    "file": "law/florida/pubs/fuel_2026_chart.txt",
+    "quote": "Miami-Dade $0.220 $0.00125 $0.01 $0.06 $0.03 $0.099 $0.199 $0.159 $0.040 $0.42025"
+   },
+   {
+    "fact": "2027 Miami-Dade gasoline totals $0.43025 per net gallon including inspection.",
+    "cite": "2027 Fuel Tax Rates, Miami-Dade",
+    "file": "law/florida/pubs/TIP_26B05-04.txt",
+    "quote": "Miami-Dade $0.226 $0.00125 $0.01 $0.06 $0.03 $0.103 $0.203 $0.163 $0.04 $0.43025"
+   },
+   {
+    "fact": "2026 statewide undyed diesel totals $0.389 per gallon.",
+    "cite": "2026 Fuel Tax Rates, undyed diesel",
+    "file": "law/florida/pubs/fuel_2026_chart.txt",
+    "quote": "All Counties $0.040 $0.180 $0.01 $0.06 $0.099 $0.389"
+   },
+   {
+    "fact": "2027 statewide undyed diesel totals $0.399 per gallon.",
+    "cite": "2027 Fuel Tax Rates, undyed diesel",
+    "file": "law/florida/pubs/TIP_26B05-04.txt",
+    "quote": "All Counties $0.04 $0.186 $0.01 $0.06 $0.103 $0.399"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "Gasoline is for Florida sale or use and the quoted county total requires Miami-Dade.",
+    "cite": "Fla. Stat. § 206.41(1)(h)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "per net gallon is levied on all motor fuel for sale or use in this state"
+   },
+   {
+    "statement": "Diesel undergoes a taxable rack, refinery, entry, unregistered removal or blending event.",
+    "cite": "Fla. Stat. § 206.87(2)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "removal of diesel fuel in this state from a terminal"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "Subtract previously taxed diesel inputs on taxable blends.",
+    "cite": "Fla. Stat. § 206.87(2)(e)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "previously taxed diesel fuel used to produce the blended diesel fuel"
+   },
+   {
+    "statement": "Properly marked dyed diesel with a registered liable person and approved terminal where applicable is excluded.",
+    "cite": "Fla. Stat. § 206.874(1)(a)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "satisfies the dyeing and marking requirements"
+   },
+   {
+    "statement": "Incoming tank fuel used to propel the entering vehicle is exempt.",
+    "cite": "Fla. Stat. § 206.41(3)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "fuel tanks of any motor vehicle entering this state"
+   },
+   {
+    "statement": "Compliant exports permit credit or refund.",
+    "cite": "Fla. Stat. § 206.051(4)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "licensed exporter shall be authorized to take a credit"
+   },
+   {
+    "statement": "Qualifying agricultural, aquaculture, fishing and aviation uses can recover specified components.",
+    "cite": "Fla. Stat. § 206.41(4)(c)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "agricultural, aquacultural, commercial fishing, or commercial aviation purposes"
+   },
+   {
+    "statement": "Temporary agricultural and commodity transport relief suspends enforcement for covered dyed diesel uses.",
+    "cite": "TIP 26B05-03 revised",
+    "file": "law/florida/pubs/TIP_26B05-03.txt",
+    "quote": "imposition of penalties, are suspended for the authorized uses of dyed diesel"
+   },
+   {
+    "statement": "Terminal supplier deliveries of at least 500 gallons to federal government qualify, unlike sales to retail dealers on installations.",
+    "cite": "12B-5.050(3)(a)",
+    "file": "law/florida/rules/12B-5.050.txt",
+    "quote": "500 gallons or more per delivery"
+   },
+   {
+    "statement": "Certified terminal sales of undyed diesel for farm equipment exclusively on farm are exempt to the documented extent.",
+    "cite": "12B-5.050(3)(c)",
+    "file": "law/florida/rules/12B-5.050.txt",
+    "quote": "obtain written certification from the farmer"
+   }
+  ],
+  "payer": "Ultimate gasoline consumer bears tax collected upstream by supplier, importer or wholesaler. Diesel liability depends on event under section 206.872.",
+  "period": "Per taxable gallon aggregated on applicable fuel return, before credits, allowances or separate pollutants tax.",
+  "dates": "Calendar years beginning January 1, 2026 and 2027. Dyed diesel emergency relief starts October 6, 2026 for duration of orders.",
+  "rounding": "DR-309631N rounds reported gallons to whole gallons, halves up. Preserve fractional-cent rates.",
+  "two_readings": [],
+  "missing_from_archive": [
+   "Full Executive Order 26-201 and emergency waiver 26-33-DOR-001 for ending date."
+  ]
+ },
+ {
+  "id": "FloridaSurplusLinesTax",
+  "amount": [
+   {
+    "fact": "Gross premium includes consideration under other names, assessments and related fees including the authorized per-policy fee.",
+    "cite": "Fla. Stat. § 626.932(6)",
+    "file": "law/florida/statutes/txt/ch626.txt",
+    "quote": "assessment, or any membership, policy, survey, inspection, service, or similar fee"
+   },
+   {
+    "fact": "Charge 4.94% of covered gross premium.",
+    "cite": "Fla. Stat. § 626.932(1)",
+    "file": "law/florida/statutes/txt/ch626.txt",
+    "quote": "4.94 percent of all gross premiums charged"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "The coverage is placed through a surplus lines agent.",
+    "cite": "Fla. Stat. § 626.932(1)",
+    "file": "law/florida/statutes/txt/ch626.txt",
+    "quote": "surplus lines agent shall collect from the insured"
+   },
+   {
+    "statement": "For partly Florida risk the whole premium applies when Florida is the federal home state.",
+    "cite": "Fla. Stat. § 626.932(3)",
+    "file": "law/florida/statutes/txt/ch626.txt",
+    "quote": "state is the home state"
+   },
+   {
+    "statement": "Ordinary surplus placement requires export-eligible coverage, an eligible insurer and licensed Florida agent.",
+    "cite": "Fla. Stat. § 626.915(1)-(3)",
+    "file": "law/florida/statutes/txt/ch626.txt",
+    "quote": "placed through a licensed Florida surplus lines agent"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "State, county, municipal and related agency risks are excluded.",
+    "cite": "Fla. Stat. § 626.932(4)",
+    "file": "law/florida/statutes/txt/ch626.txt",
+    "quote": "risks of the state government or its agencies, or of any county or municipality"
+   },
+   {
+    "statement": "Independent procurement under section 626.938 follows separate insured withholding rules.",
+    "cite": "Fla. Stat. § 626.938(3)",
+    "file": "law/florida/statutes/txt/ch626.txt",
+    "quote": "5 percent of the gross amount of such premium and a 0.3 percent service fee"
+   },
+   {
+    "statement": "Exclude the statutory service fee from the premium tax base.",
+    "cite": "Fla. Stat. § 626.932(6)",
+    "file": "law/florida/statutes/txt/ch626.txt",
+    "quote": "service fee imposed pursuant to s. 626.9325 is excluded"
+   },
+   {
+    "statement": "Section 626.917 marine, cargo and aircraft coverage is excluded from this tax.",
+    "cite": "Fla. Stat. § 626.932(4)",
+    "file": "law/florida/statutes/txt/ch626.txt",
+    "quote": "vessels, cargo, or aircraft written under s. 626.917"
+   },
+   {
+    "statement": "Boats or aircraft used solely for pleasure, family use or transporting insured executives, employees and guests do not qualify via section 626.917.",
+    "cite": "Fla. Stat. § 626.917(2)",
+    "file": "law/florida/statutes/txt/ch626.txt",
+    "quote": "boats or aircraft used solely for personal pleasure"
+   }
+  ],
+  "payer": "Insured pays in addition to premium at initial confirmation. Agent cannot absorb or rebate and remits through Florida Surplus Lines Service Office.",
+  "period": "Per policy, quarterly remittance by day 45 following quarter.",
+  "dates": "2026 and 2027 under the archived statute, with no stated sunset.",
+  "rounding": "silent",
+  "two_readings": [
+   "The handbook groups independently procured coverage at 4.94%, while section 626.938(3) separately states 5% subject to its risk-location cap."
+  ],
+  "missing_from_archive": [
+   "Federal NRRA home-state definition."
+  ]
+ },
+ {
+  "id": "FloridaSurplusLinesServiceFee",
+  "amount": [
+   {
+    "fact": "Gross premium includes consideration under other names, assessments and related fees including the authorized per-policy fee.",
+    "cite": "Fla. Stat. § 626.9325(6)",
+    "file": "law/florida/statutes/txt/ch626.txt",
+    "quote": "assessment, or any membership, policy, survey, inspection, service, or similar fee"
+   },
+   {
+    "fact": "Use the office-determined rate up to 0.3% of each reported gross premium.",
+    "cite": "Fla. Stat. § 626.921(3)(f)",
+    "file": "law/florida/statutes/txt/ch626.txt",
+    "quote": "up to 0.3 percent, as determined by the office"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "The coverage is placed through a surplus lines agent.",
+    "cite": "Fla. Stat. § 626.9325(1)",
+    "file": "law/florida/statutes/txt/ch626.txt",
+    "quote": "surplus lines agent shall collect from the insured"
+   },
+   {
+    "statement": "For partly Florida risk the whole premium applies when Florida is the federal home state.",
+    "cite": "Fla. Stat. § 626.9325(3)",
+    "file": "law/florida/statutes/txt/ch626.txt",
+    "quote": "state is the home state"
+   },
+   {
+    "statement": "The policy or document is reportable to the service office.",
+    "cite": "Fla. Stat. § 626.921(3)(f)",
+    "file": "law/florida/statutes/txt/ch626.txt",
+    "quote": "each surplus lines policy or document reported"
+   },
+   {
+    "statement": "Ordinary surplus placement requires export-eligible coverage, an eligible insurer and licensed Florida agent.",
+    "cite": "Fla. Stat. § 626.915(1)-(3)",
+    "file": "law/florida/statutes/txt/ch626.txt",
+    "quote": "placed through a licensed Florida surplus lines agent"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "State, county, municipal and related agency risks are excluded.",
+    "cite": "Fla. Stat. § 626.9325(4)",
+    "file": "law/florida/statutes/txt/ch626.txt",
+    "quote": "risks of the state government or its agencies, or of any county or municipality"
+   },
+   {
+    "statement": "Independent procurement under section 626.938 follows separate insured withholding rules.",
+    "cite": "Fla. Stat. § 626.938(3)",
+    "file": "law/florida/statutes/txt/ch626.txt",
+    "quote": "5 percent of the gross amount of such premium and a 0.3 percent service fee"
+   }
+  ],
+  "payer": "Insured pays in addition to premium at initial confirmation. Agent cannot absorb or rebate and remits through Florida Surplus Lines Service Office.",
+  "period": "Per policy, quarterly remittance by day 45 following quarter.",
+  "dates": "2026 and 2027 under the archived statute, with no stated sunset.",
+  "rounding": "silent",
+  "two_readings": [],
+  "missing_from_archive": [
+   "Federal NRRA home-state definition.",
+   "Office determination of actual service fee for each effective period."
+  ]
+ },
+ {
+  "id": "FloridaDailyInterestFactor",
+  "amount": [
+   {
+    "fact": "Use rounded adjusted prime plus four percentage points, redetermined semiannually.",
+    "cite": "Fla. Stat. § 213.235(2)",
+    "file": "law/florida/statutes/txt/ch213.txt",
+    "quote": "rounded to the nearest full percent, plus 4 percentage points"
+   },
+   {
+    "fact": "Divide the annual decimal rate by 365 or 366 in a leap year.",
+    "cite": "12-3.0015(3)",
+    "file": "law/florida/rules/12-3.0015.txt",
+    "quote": "365 days, and 366 days in a leap year"
+   },
+   {
+    "fact": "Use 11% and daily factor 0.000301370 from January 2026 through June 2027.",
+    "cite": "TIP 26ADM-06",
+    "file": "law/florida/pubs/TIP_26ADM-06.txt",
+    "quote": "01/01/26 – 06/30/27 11% 0.000301370"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "The tax is in section 213.05 and the deficiency is covered by the floating rate.",
+    "cite": "12-3.0015(1)",
+    "file": "law/florida/rules/12-3.0015.txt",
+    "quote": "all taxes listed in Section 213.05"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "Corporate income tax follows separate authority.",
+    "cite": "12-3.0015(1)",
+    "file": "law/florida/rules/12-3.0015.txt",
+    "quote": "except those taxes imposed by chapter 220"
+   },
+   {
+    "statement": "A specific lower statutory rate controls.",
+    "cite": "Fla. Stat. § 213.235(1)",
+    "file": "law/florida/statutes/txt/ch213.txt",
+    "quote": "unless a lower rate for the particular tax is specifically provided"
+   },
+   {
+    "statement": "Refund interest has a separate 11% ceiling.",
+    "cite": "12-3.0015(2)(c)",
+    "file": "law/florida/rules/12-3.0015.txt",
+    "quote": "cannot exceed 11 percent annually"
+   }
+  ],
+  "payer": "Taxpayer pays Florida Department of Revenue on covered unpaid tax.",
+  "period": "Per calendar day using the applicable half-year rate.",
+  "dates": "For covered deficiencies since 2000, revisit each January 1 and July 1. Published 11% through June 30, 2027.",
+  "rounding": "Carry daily decimal to nine places per Rule 12-3.0015(3), with published factors showing rounding to nearest.",
+  "two_readings": [],
+  "missing_from_archive": [
+   "July–December 2027 interest notice."
+  ]
+ },
+ {
+  "id": "FloridaInterest",
+  "amount": [
+   {
+    "fact": "Use rounded adjusted prime plus four percentage points, redetermined semiannually.",
+    "cite": "Fla. Stat. § 213.235(2)",
+    "file": "law/florida/statutes/txt/ch213.txt",
+    "quote": "rounded to the nearest full percent, plus 4 percentage points"
+   },
+   {
+    "fact": "Divide the annual decimal rate by 365 or 366 in a leap year.",
+    "cite": "12-3.0015(3)",
+    "file": "law/florida/rules/12-3.0015.txt",
+    "quote": "365 days, and 366 days in a leap year"
+   },
+   {
+    "fact": "Use 11% and daily factor 0.000301370 from January 2026 through June 2027.",
+    "cite": "TIP 26ADM-06",
+    "file": "law/florida/pubs/TIP_26ADM-06.txt",
+    "quote": "01/01/26 – 06/30/27 11% 0.000301370"
+   },
+   {
+    "fact": "Multiply unpaid tax by days and daily factor separately for each rate period and sum.",
+    "cite": "TIP 26ADM-06",
+    "file": "law/florida/pubs/TIP_26ADM-06.txt",
+    "quote": "Multiply the amount of tax due by the number of days late"
+   },
+   {
+    "fact": "Count from the day after the late-after date through postmark or hand delivery inclusive.",
+    "cite": "TIP 26ADM-06",
+    "file": "law/florida/pubs/TIP_26ADM-06.txt",
+    "quote": "Include the day the return and payment are postmarked or hand-delivered"
+   },
+   {
+    "fact": "The published deficiency schedule states a 12% ceiling.",
+    "cite": "TIP 26ADM-06",
+    "file": "law/florida/pubs/TIP_26ADM-06.txt",
+    "quote": "Rates may not exceed 12%"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "The tax is in section 213.05 and the deficiency is covered by the floating rate.",
+    "cite": "12-3.0015(1)",
+    "file": "law/florida/rules/12-3.0015.txt",
+    "quote": "all taxes listed in Section 213.05"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "Corporate income tax follows separate authority.",
+    "cite": "12-3.0015(1)",
+    "file": "law/florida/rules/12-3.0015.txt",
+    "quote": "except those taxes imposed by chapter 220"
+   },
+   {
+    "statement": "A specific lower statutory rate controls.",
+    "cite": "Fla. Stat. § 213.235(1)",
+    "file": "law/florida/statutes/txt/ch213.txt",
+    "quote": "unless a lower rate for the particular tax is specifically provided"
+   },
+   {
+    "statement": "Refund interest has a separate 11% ceiling.",
+    "cite": "12-3.0015(2)(c)",
+    "file": "law/florida/rules/12-3.0015.txt",
+    "quote": "cannot exceed 11 percent annually"
+   },
+   {
+    "statement": "Timely payment within 30 days of notice avoids additional post-notice accrual under this provision.",
+    "cite": "Fla. Stat. § 213.24(1)",
+    "file": "law/florida/statutes/txt/ch213.txt",
+    "quote": "paid within 30 days after the date of such billing or notice and demand"
+   }
+  ],
+  "payer": "Taxpayer pays Florida Department of Revenue on covered unpaid tax.",
+  "period": "Daily by outstanding balance and rate interval.",
+  "dates": "For covered deficiencies since 2000, revisit each January 1 and July 1. Published 11% through June 30, 2027.",
+  "rounding": "Carry daily decimal to nine places per Rule 12-3.0015(3), with published factors showing rounding to nearest. TIP example 2 shows cents by interval before summing.",
+  "two_readings": [],
+  "missing_from_archive": [
+   "July–December 2027 interest notice."
+  ]
+ },
+ {
+  "id": "FloridaCollectionFee",
+  "amount": [
+   {
+    "fact": "Take 10% of tax, penalty and interest still outstanding after 90 days.",
+    "cite": "Fla. Stat. § 213.24(3)(c)",
+    "file": "law/florida/statutes/txt/ch213.txt",
+    "quote": "10 percent of the total amount of tax, penalty, and interest which remains unpaid after 90 days"
+   },
+   {
+    "fact": "Use the greater of that result and $10 per event in addition to other charges.",
+    "cite": "Fla. Stat. § 213.24(3)(c)",
+    "file": "law/florida/statutes/txt/ch213.txt",
+    "quote": "$10 for each collection event, whichever is greater"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "A collection event involves failure to timely file a complete return, pay reported tax fully or pay a final audit liability.",
+    "cite": "Fla. Stat. § 213.24(3)(a)1",
+    "file": "law/florida/statutes/txt/ch213.txt",
+    "quote": "Timely file a complete return"
+   },
+   {
+    "statement": "A balance survives 90 days after initial notification of the event.",
+    "cite": "Fla. Stat. § 213.24(3)(b)",
+    "file": "law/florida/statutes/txt/ch213.txt",
+    "quote": "within 90 days following initial notification of the collection event"
+   },
+   {
+    "statement": "The department administers the listed tax or fee, including reemployment.",
+    "cite": "Fla. Stat. § 213.24(3)(b)",
+    "file": "law/florida/statutes/txt/ch213.txt",
+    "quote": "listed in s. 213.05 and chapter 443 and administered by the department"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "The department may reduce or waive for demonstrated extraordinary circumstances causing failure.",
+    "cite": "Fla. Stat. § 213.24(3)(b)",
+    "file": "law/florida/statutes/txt/ch213.txt",
+    "quote": "may waive or reduce the fee"
+   },
+   {
+    "statement": "Employee or representative fault requires principals to have lacked actual knowledge of both event and notice.",
+    "cite": "Fla. Stat. § 213.24(3)(a)2",
+    "file": "law/florida/statutes/txt/ch213.txt",
+    "quote": "principals of the business lacked actual knowledge"
+   }
+  ],
+  "payer": "Delinquent taxpayer pays the department.",
+  "period": "Per collection event after its own notice clock.",
+  "dates": "2026 and 2027 under the archived statute, with no stated sunset.",
+  "rounding": "silent",
+  "two_readings": [
+   "For multiple events the text can compare 10% of combined debt with combined minima or calculate a separate maximum per event."
+  ],
+  "missing_from_archive": []
+ },
+ {
+  "id": "FloridaCorporateUnderpayment",
+  "amount": [
+   {
+    "fact": "Use the installment share of 90% of current return tax or actual year tax if no return.",
+    "cite": "Fla. Stat. § 220.34(2)(b)1",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "90 percent of the tax shown on the return"
+   },
+   {
+    "fact": "Compute tax net of properly allowable credits.",
+    "cite": "Fla. Stat. § 220.34(2)(e)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "over all amounts properly credited"
+   },
+   {
+    "fact": "Take only the positive excess over timely payments including applicable overpayment credits.",
+    "cite": "Fla. Stat. § 220.34(2)(b)2",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "installment paid on or before the last date prescribed"
+   },
+   {
+    "fact": "Ordinarily divide equally among four payments due by the ends of months five, six, nine and twelve.",
+    "cite": "Fla. Stat. § 220.33(1)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "four equal installments"
+   },
+   {
+    "fact": "Reprice prior-year facts under prior law using the current year’s rates for the exception.",
+    "cite": "Fla. Stat. § 220.34(2)(d)1",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "tax computed at the rates applicable to the taxable year"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "Reasonably expected estimated tax exceeds $2,500.",
+    "cite": "Fla. Stat. § 220.24(1)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "can reasonably be expected to be more than $2,500"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "First crossing in months 4–5, 6–8 or 9–11 gives three, two or one installments respectively under section 220.33.",
+    "cite": "Fla. Stat. § 220.241(1)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "if the minimum tax requirement of s. 220.24(1) is first met"
+   },
+   {
+    "statement": "An amendment changes remaining installments ratably.",
+    "cite": "Fla. Stat. § 220.33(6)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "remaining installments, if any, shall be ratably increased or decreased"
+   },
+   {
+    "statement": "Move a last-weekend June deadline back to the last Friday.",
+    "cite": "Fla. Stat. § 220.33(7)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "last Saturday or Sunday of June"
+   },
+   {
+    "statement": "Short years require special rules.",
+    "cite": "Fla. Stat. § 220.34(2)(f)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "taxable years of less than 12 months"
+   },
+   {
+    "statement": "Charges are excused if cumulative timely payments meet the lesser schedule based on prior facts and law at current rates or 90% of final tax.",
+    "cite": "Fla. Stat. § 220.34(2)(d)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "total amount of all such payments made on or before the last date"
+   },
+   {
+    "statement": "No prior-year exception in year one or after a short year except for accounting-period change.",
+    "cite": "F-2220 instructions",
+    "file": "law/florida/pubs/f2220.txt",
+    "quote": "exception in your first year of operation"
+   },
+   {
+    "statement": "Annualizing income to compute individual installments is disallowed.",
+    "cite": "F-2220 instructions",
+    "file": "law/florida/pubs/f2220.txt",
+    "quote": "allow annualizing taxable income"
+   },
+   {
+    "statement": "Only June 30 years starting before 2026 use the earlier default declaration deadline at the end of month four.",
+    "cite": "Fla. Stat. § 220.241(2)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "taxable years beginning before January 1, 2026"
+   }
+  ],
+  "payer": "Chapter 220 taxpayer pays Florida Department of Revenue.",
+  "period": "Compute the gap per installment and test cumulative exception separately.",
+  "dates": "June 30 years starting before January 1, 2026 retain earlier first declaration and fourth-month cutoff. Later years use standard dates.",
+  "rounding": "F-1120N permits whole dollars on return and schedules, dropping under 50 cents and rounding 50 cents or more up, required if used federally.",
+  "two_readings": [
+   "F-2220 describes the earlier first payment for June 30 years generally, but section 220.241(2) limits it to years starting before 2026."
+  ],
+  "missing_from_archive": [
+   "Implementing short-year regulations and Rule 12C-1.343 on corporate interest."
+  ]
+ },
+ {
+  "id": "FloridaEstimatedTaxPenalty",
+  "amount": [
+   {
+    "fact": "Use the installment share of 90% of current return tax or actual year tax if no return.",
+    "cite": "Fla. Stat. § 220.34(2)(b)1",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "90 percent of the tax shown on the return"
+   },
+   {
+    "fact": "Compute tax net of properly allowable credits.",
+    "cite": "Fla. Stat. § 220.34(2)(e)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "over all amounts properly credited"
+   },
+   {
+    "fact": "Take only the positive excess over timely payments including applicable overpayment credits.",
+    "cite": "Fla. Stat. § 220.34(2)(b)2",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "installment paid on or before the last date prescribed"
+   },
+   {
+    "fact": "Ordinarily divide equally among four payments due by the ends of months five, six, nine and twelve.",
+    "cite": "Fla. Stat. § 220.33(1)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "four equal installments"
+   },
+   {
+    "fact": "Measure from the original installment due date until each part is paid or the statutory cutoff, whichever comes first.",
+    "cite": "Fla. Stat. § 220.34(2)(c)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "determined without regard to any extensions of time"
+   },
+   {
+    "fact": "Ordinarily stop on day one of the fifth month after year end.",
+    "cite": "Fla. Stat. § 220.34(2)(c)1",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "1st day of the 5th month after the close"
+   },
+   {
+    "fact": "Only excess over the new installment cures a prior shortfall on that due date.",
+    "cite": "Fla. Stat. § 220.34(2)(c)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "only to the extent such payment exceeds the amount of the installment"
+   },
+   {
+    "fact": "Compute a separate annual 12% penalty for the underpaid days.",
+    "cite": "Fla. Stat. § 220.34(2)(a)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "penalty in an amount determined at the rate of 12 percent per year"
+   },
+   {
+    "fact": "Reprice prior-year facts under prior law using the current year’s rates for the exception.",
+    "cite": "Fla. Stat. § 220.34(2)(d)1",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "tax computed at the rates applicable to the taxable year"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "Reasonably expected estimated tax exceeds $2,500.",
+    "cite": "Fla. Stat. § 220.24(1)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "can reasonably be expected to be more than $2,500"
+   },
+   {
+    "statement": "An actual shortfall remains outside the cumulative exception.",
+    "cite": "Fla. Stat. § 220.34(2)(a)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "Except as provided in paragraph (d)"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "First crossing in months 4–5, 6–8 or 9–11 gives three, two or one installments respectively under section 220.33.",
+    "cite": "Fla. Stat. § 220.241(1)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "if the minimum tax requirement of s. 220.24(1) is first met"
+   },
+   {
+    "statement": "An amendment changes remaining installments ratably.",
+    "cite": "Fla. Stat. § 220.33(6)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "remaining installments, if any, shall be ratably increased or decreased"
+   },
+   {
+    "statement": "Move a last-weekend June deadline back to the last Friday.",
+    "cite": "Fla. Stat. § 220.33(7)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "last Saturday or Sunday of June"
+   },
+   {
+    "statement": "Short years require special rules.",
+    "cite": "Fla. Stat. § 220.34(2)(f)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "taxable years of less than 12 months"
+   },
+   {
+    "statement": "Charges are excused if cumulative timely payments meet the lesser schedule based on prior facts and law at current rates or 90% of final tax.",
+    "cite": "Fla. Stat. § 220.34(2)(d)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "total amount of all such payments made on or before the last date"
+   },
+   {
+    "statement": "No prior-year exception in year one or after a short year except for accounting-period change.",
+    "cite": "F-2220 instructions",
+    "file": "law/florida/pubs/f2220.txt",
+    "quote": "exception in your first year of operation"
+   },
+   {
+    "statement": "For those June 30 years stop by day one of month four.",
+    "cite": "Fla. Stat. § 220.34(2)(c)2",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "taxable years beginning before January 1, 2026, for taxpayers with a taxable year ending June 30"
+   },
+   {
+    "statement": "Only June 30 years starting before 2026 use the earlier default declaration deadline at the end of month four.",
+    "cite": "Fla. Stat. § 220.241(2)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "taxable years beginning before January 1, 2026"
+   }
+  ],
+  "payer": "Chapter 220 taxpayer pays Florida Department of Revenue.",
+  "period": "For each underpaid installment use elapsed days per unpaid portion, with separate calculations for partial payments.",
+  "dates": "June 30 years starting before January 1, 2026 retain earlier first declaration and fourth-month cutoff. Later years use standard dates.",
+  "rounding": "F-1120N permits whole dollars on return and schedules, dropping under 50 cents and rounding 50 cents or more up, required if used federally.",
+  "two_readings": [
+   "F-2220 describes the earlier first payment for June 30 years generally, but section 220.241(2) limits it to years starting before 2026."
+  ],
+  "missing_from_archive": [
+   "Implementing short-year regulations and Rule 12C-1.343 on corporate interest."
+  ]
+ },
+ {
+  "id": "FloridaEstimatedTaxInterest",
+  "amount": [
+   {
+    "fact": "Use the installment share of 90% of current return tax or actual year tax if no return.",
+    "cite": "Fla. Stat. § 220.34(2)(b)1",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "90 percent of the tax shown on the return"
+   },
+   {
+    "fact": "Compute tax net of properly allowable credits.",
+    "cite": "Fla. Stat. § 220.34(2)(e)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "over all amounts properly credited"
+   },
+   {
+    "fact": "Take only the positive excess over timely payments including applicable overpayment credits.",
+    "cite": "Fla. Stat. § 220.34(2)(b)2",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "installment paid on or before the last date prescribed"
+   },
+   {
+    "fact": "Ordinarily divide equally among four payments due by the ends of months five, six, nine and twelve.",
+    "cite": "Fla. Stat. § 220.33(1)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "four equal installments"
+   },
+   {
+    "fact": "Measure from the original installment due date until each part is paid or the statutory cutoff, whichever comes first.",
+    "cite": "Fla. Stat. § 220.34(2)(c)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "determined without regard to any extensions of time"
+   },
+   {
+    "fact": "Ordinarily stop on day one of the fifth month after year end.",
+    "cite": "Fla. Stat. § 220.34(2)(c)1",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "1st day of the 5th month after the close"
+   },
+   {
+    "fact": "Only excess over the new installment cures a prior shortfall on that due date.",
+    "cite": "Fla. Stat. § 220.34(2)(c)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "only to the extent such payment exceeds the amount of the installment"
+   },
+   {
+    "fact": "The specific estimated tax paragraph states 12% annual interest.",
+    "cite": "Fla. Stat. § 220.34(2)(a)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "interest at the rate of 12 percent per year"
+   },
+   {
+    "fact": "The chapter-wide provision instead sets an adjusted rate capped at 12%.",
+    "cite": "Fla. Stat. § 220.807(1)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "annual rate of interest applicable to this chapter shall be the adjusted rate"
+   },
+   {
+    "fact": "The form directs use of floating interest and separate calculations by rate period.",
+    "cite": "F-2220 line 13",
+    "file": "law/florida/pubs/f2220.txt",
+    "quote": "A floating rate of interest applies"
+   },
+   {
+    "fact": "The published floating deficiency rate is 11% through June 2027.",
+    "cite": "TIP 26ADM-06",
+    "file": "law/florida/pubs/TIP_26ADM-06.txt",
+    "quote": "01/01/26 – 06/30/27 11% 0.000301370"
+   },
+   {
+    "fact": "Reprice prior-year facts under prior law using the current year’s rates for the exception.",
+    "cite": "Fla. Stat. § 220.34(2)(d)1",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "tax computed at the rates applicable to the taxable year"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "Reasonably expected estimated tax exceeds $2,500.",
+    "cite": "Fla. Stat. § 220.24(1)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "can reasonably be expected to be more than $2,500"
+   },
+   {
+    "statement": "An actual shortfall remains outside the cumulative exception.",
+    "cite": "Fla. Stat. § 220.34(2)(a)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "Except as provided in paragraph (d)"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "First crossing in months 4–5, 6–8 or 9–11 gives three, two or one installments respectively under section 220.33.",
+    "cite": "Fla. Stat. § 220.241(1)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "if the minimum tax requirement of s. 220.24(1) is first met"
+   },
+   {
+    "statement": "An amendment changes remaining installments ratably.",
+    "cite": "Fla. Stat. § 220.33(6)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "remaining installments, if any, shall be ratably increased or decreased"
+   },
+   {
+    "statement": "Move a last-weekend June deadline back to the last Friday.",
+    "cite": "Fla. Stat. § 220.33(7)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "last Saturday or Sunday of June"
+   },
+   {
+    "statement": "Short years require special rules.",
+    "cite": "Fla. Stat. § 220.34(2)(f)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "taxable years of less than 12 months"
+   },
+   {
+    "statement": "Charges are excused if cumulative timely payments meet the lesser schedule based on prior facts and law at current rates or 90% of final tax.",
+    "cite": "Fla. Stat. § 220.34(2)(d)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "total amount of all such payments made on or before the last date"
+   },
+   {
+    "statement": "No prior-year exception in year one or after a short year except for accounting-period change.",
+    "cite": "F-2220 instructions",
+    "file": "law/florida/pubs/f2220.txt",
+    "quote": "exception in your first year of operation"
+   },
+   {
+    "statement": "For those June 30 years stop by day one of month four.",
+    "cite": "Fla. Stat. § 220.34(2)(c)2",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "taxable years beginning before January 1, 2026, for taxpayers with a taxable year ending June 30"
+   },
+   {
+    "statement": "Only June 30 years starting before 2026 use the earlier default declaration deadline at the end of month four.",
+    "cite": "Fla. Stat. § 220.241(2)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "taxable years beginning before January 1, 2026"
+   }
+  ],
+  "payer": "Chapter 220 taxpayer pays Florida Department of Revenue.",
+  "period": "For each underpaid installment use elapsed days per unpaid portion, with separate calculations for partial payments.",
+  "dates": "June 30 years starting before January 1, 2026 retain earlier first declaration and fourth-month cutoff. Later years use standard dates. Floating rates reset January and July.",
+  "rounding": "F-1120N permits whole dollars on return and schedules, dropping under 50 cents and rounding 50 cents or more up, required if used federally.",
+  "two_readings": [
+   "Specific section 220.34 reads as fixed 12%, while section 220.807 and F-2220 support floating interest capped at 12%.",
+   "F-2220 describes the earlier first payment for June 30 years generally, but section 220.241(2) limits it to years starting before 2026."
+  ],
+  "missing_from_archive": [
+   "Implementing short-year regulations and Rule 12C-1.343 on corporate interest.",
+   "July–December 2027 interest notice."
+  ]
+ },
+ {
+  "id": "FloridaCorporateLatePenaltyOnTax",
+  "amount": [
+   {
+    "fact": "Charge 10% for the first month or part and 10% per additional started month.",
+    "cite": "Fla. Stat. § 220.801(1)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "10 percent for each additional month or fraction thereof"
+   },
+   {
+    "fact": "Cap the percentage penalty at 50%.",
+    "cite": "Fla. Stat. § 220.801(1)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "not exceeding 50 percent in the aggregate"
+   },
+   {
+    "fact": "Deduct amounts paid by the payment deadline.",
+    "cite": "Fla. Stat. § 220.801(1)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "paid on or before the date prescribed for payment"
+   },
+   {
+    "fact": "Deduct credits properly available by the filing deadline.",
+    "cite": "Fla. Stat. § 220.801(1)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "credit against the tax which was properly allowable"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "A required chapter 220 return is filed late or missing after valid extensions.",
+    "cite": "Fla. Stat. § 220.801(1)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "failure to file any tax return required under this chapter on the date prescribed therefor, including any extensions"
+   },
+   {
+    "statement": "Positive net tax remains for the percentage calculation.",
+    "cite": "Fla. Stat. § 220.801(1)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "amount of tax due with such return"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "The rule includes required notices of federal change.",
+    "cite": "Fla. Stat. § 220.801(4)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "notice of federal change"
+   },
+   {
+    "statement": "Qualifying federal disaster extensions with tentative tax compliance move filing to 15 days after the extended federal date.",
+    "cite": "Fla. Stat. § 220.222(2)(c)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "15 calendar days after the due date"
+   },
+   {
+    "statement": "The department can compromise the penalty.",
+    "cite": "Fla. Stat. § 220.801(1)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "may settle or compromise such penalties"
+   },
+   {
+    "statement": "S corporations generally file when subject to federal entity tax.",
+    "cite": "12C-1.022(1)(b)1",
+    "file": "law/florida/rules/12C-1.022.txt",
+    "quote": "except for taxable years when they are liable for the federal tax"
+   },
+   {
+    "statement": "Disregarded single-member LLCs and qualifying disregarded subsidiaries do not separately file.",
+    "cite": "12C-1.022(1)(b)2",
+    "file": "law/florida/rules/12C-1.022.txt",
+    "quote": "not required to file a separate Florida corporate income tax return"
+   },
+   {
+    "statement": "Covered tax-exempt organizations file for unrelated business taxable income or a federal 990-T filing.",
+    "cite": "12C-1.022(1)(e)",
+    "file": "law/florida/rules/12C-1.022.txt",
+    "quote": "unrelated trade or business taxable income"
+   }
+  ],
+  "payer": "Chapter 220 taxpayer pays Florida Department of Revenue.",
+  "period": "Each late return, measured in started months.",
+  "dates": "Ordinary corporate filing uses the later of day one of month five after close and 15 days after the unextended federal deadline, subject to valid extensions. June 30 years starting before 2026 use month four instead of five.",
+  "rounding": "F-1120N permits whole dollars on return and schedules, dropping under 50 cents and rounding 50 cents or more up, required if used federally.",
+  "two_readings": [
+   "F-1120N describes month four for June 30 year ends generally, while section 220.222(1)(b) limits that exception to tax years starting before 2026."
+  ],
+  "missing_from_archive": []
+ },
+ {
+  "id": "FloridaCorporateLatePenalty",
+  "amount": [
+   {
+    "fact": "Charge 10% for the first month or part and 10% per additional started month.",
+    "cite": "Fla. Stat. § 220.801(1)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "10 percent for each additional month or fraction thereof"
+   },
+   {
+    "fact": "Cap the percentage penalty at 50%.",
+    "cite": "Fla. Stat. § 220.801(1)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "not exceeding 50 percent in the aggregate"
+   },
+   {
+    "fact": "Deduct amounts paid by the payment deadline.",
+    "cite": "Fla. Stat. § 220.801(1)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "paid on or before the date prescribed for payment"
+   },
+   {
+    "fact": "Deduct credits properly available by the filing deadline.",
+    "cite": "Fla. Stat. § 220.801(1)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "credit against the tax which was properly allowable"
+   },
+   {
+    "fact": "When no tax is shown due charge $50 per started month up to $300 per return.",
+    "cite": "Fla. Stat. § 220.801(2)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "$50 for each month or portion thereof, not to exceed $300"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "A required chapter 220 return is filed late or missing after valid extensions.",
+    "cite": "Fla. Stat. § 220.801(1)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "failure to file any tax return required under this chapter on the date prescribed therefor, including any extensions"
+   },
+   {
+    "statement": "The no-tax branch requires a corporation also required to file federally.",
+    "cite": "Fla. Stat. § 220.801(2)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "also are required to file a federal income tax return"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "The rule includes required notices of federal change.",
+    "cite": "Fla. Stat. § 220.801(4)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "notice of federal change"
+   },
+   {
+    "statement": "Qualifying federal disaster extensions with tentative tax compliance move filing to 15 days after the extended federal date.",
+    "cite": "Fla. Stat. § 220.222(2)(c)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "15 calendar days after the due date"
+   },
+   {
+    "statement": "The department can compromise the penalty.",
+    "cite": "Fla. Stat. § 220.801(1)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "may settle or compromise such penalties"
+   },
+   {
+    "statement": "An assessed percentage penalty precludes the flat penalty for that return.",
+    "cite": "Fla. Stat. § 220.801(3)",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "no penalty under subsection (2)"
+   },
+   {
+    "statement": "S corporations generally file when subject to federal entity tax.",
+    "cite": "12C-1.022(1)(b)1",
+    "file": "law/florida/rules/12C-1.022.txt",
+    "quote": "except for taxable years when they are liable for the federal tax"
+   },
+   {
+    "statement": "Disregarded single-member LLCs and qualifying disregarded subsidiaries do not separately file.",
+    "cite": "12C-1.022(1)(b)2",
+    "file": "law/florida/rules/12C-1.022.txt",
+    "quote": "not required to file a separate Florida corporate income tax return"
+   },
+   {
+    "statement": "Covered tax-exempt organizations file for unrelated business taxable income or a federal 990-T filing.",
+    "cite": "12C-1.022(1)(e)",
+    "file": "law/florida/rules/12C-1.022.txt",
+    "quote": "unrelated trade or business taxable income"
+   }
+  ],
+  "payer": "Chapter 220 taxpayer pays Florida Department of Revenue.",
+  "period": "Per late return and started month.",
+  "dates": "Ordinary corporate filing uses the later of day one of month five after close and 15 days after the unextended federal deadline, subject to valid extensions. June 30 years starting before 2026 use month four instead of five.",
+  "rounding": "F-1120N permits whole dollars on return and schedules, dropping under 50 cents and rounding 50 cents or more up, required if used federally.",
+  "two_readings": [
+   "F-1120N describes month four for June 30 year ends generally, while section 220.222(1)(b) limits that exception to tax years starting before 2026."
+  ],
+  "missing_from_archive": []
+ },
+ {
+  "id": "FloridaReemploymentLatePenalty",
+  "amount": [
+   {
+    "fact": "Charge $25 per started 30 days per report regardless of tax due.",
+    "cite": "Fla. Stat. § 443.141(1)(b)1",
+    "file": "law/florida/statutes/txt/ch443.txt",
+    "quote": "$25 for each 30 days or fraction thereof"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "A required report is delinquent even if payment was timely.",
+    "cite": "Fla. Stat. § 443.141(1)(b)1",
+    "file": "law/florida/statutes/txt/ch443.txt",
+    "quote": "fails to file any report required by the Department of Commerce or its tax collection service provider"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "Good reason accepted by the requiring agency excuses the charge.",
+    "cite": "Fla. Stat. § 443.141(1)(b)1",
+    "file": "law/florida/statutes/txt/ch443.txt",
+    "quote": "has good reason for failing to file"
+   },
+   {
+    "statement": "Assessment stops at final notice but additional penalties accrue if subsequently filed.",
+    "cite": "Fla. Stat. § 443.141(1)(b)1",
+    "file": "law/florida/statutes/txt/ch443.txt",
+    "quote": "only through the date of the issuance of the final assessment notice"
+   },
+   {
+    "statement": "Deficient reports face a distinct penalty and limited correction waiver.",
+    "cite": "Fla. Stat. § 443.141(1)(b)2",
+    "file": "law/florida/statutes/txt/ch443.txt",
+    "quote": "ERRONEOUS, INCOMPLETE, OR INSUFFICIENT REPORT"
+   },
+   {
+    "statement": "Qualifying domestic-only employers may elect annual reporting due by January 31 subject to business-day adjustment.",
+    "cite": "Fla. Stat. § 443.131(1)",
+    "file": "law/florida/statutes/txt/ch443.txt",
+    "quote": "Employers of employees performing domestic services may report wages and pay contributions annually"
+   }
+  ],
+  "payer": "Employing unit pays collection service provider.",
+  "period": "Per required report, normally quarterly RT-6.",
+  "dates": "For 2026–27 the usual last timely day is the last day of the month following the quarter, moved to next business day for weekend or holiday.",
+  "rounding": "silent",
+  "two_readings": [],
+  "missing_from_archive": []
+ },
+ {
+  "id": "FloridaLeasedWorkerReemploymentTax",
+  "amount": [
+   {
+    "fact": "Tax only remaining calendar-year wages up to $7,000 per employee per employer including predecessor wages.",
+    "cite": "Fla. Stat. § 443.1217(2)(a)2",
+    "file": "law/florida/statutes/txt/ch443.txt",
+    "quote": "first $7,000 of remuneration paid to the individual by an employer or his or her predecessor"
+   },
+   {
+    "fact": "Account for wages reported elsewhere by the same employer when finding excess.",
+    "cite": "RT-6N line 3",
+    "file": "law/florida/pubs/rt6n.txt",
+    "quote": "wages reported to another state by"
+   },
+   {
+    "fact": "Multiply total quarterly taxable wages by assigned account rate.",
+    "cite": "RT-6N line 5",
+    "file": "law/florida/pubs/rt6n.txt",
+    "quote": "Multiply Line 4 by tax rate"
+   },
+   {
+    "fact": "The initial client rate is 2.7% pending earned experience, generally fewer than eight chargeable quarters.",
+    "cite": "Florida DOR, client method",
+    "file": "law/florida/pubs/page_rt_elc.txt",
+    "quote": "initial tax rate of .0270 (2.7%)"
+   },
+   {
+    "fact": "Round contribution payments to the nearest cent with halves up.",
+    "cite": "Fla. Stat. § 443.131(1)",
+    "file": "law/florida/statutes/txt/ch443.txt",
+    "quote": "a fractional part of at least one-half cent shall be increased to 1 cent"
+   },
+   {
+    "fact": "Once chargeable for at least eight quarters apply the standard or experience-adjusted rate.",
+    "cite": "Fla. Stat. § 443.131(2)(b)",
+    "file": "law/florida/statutes/txt/ch443.txt",
+    "quote": "chargeable for benefits during at least 8 calendar quarters"
+   },
+   {
+    "fact": "Start with remuneration including commissions, bonuses and back pay, net of statutory exclusions.",
+    "cite": "Fla. Stat. § 443.1217(1)",
+    "file": "law/florida/statutes/txt/ch443.txt",
+    "quote": "including commissions, bonuses, back pay awards"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "A qualifying licensed leasing company maintains records and reports for its clients.",
+    "cite": "Fla. Stat. § 443.036(18)",
+    "file": "law/florida/statutes/txt/ch443.txt",
+    "quote": "valid and active license under chapter 468"
+   },
+   {
+    "statement": "A qualifying client contracts for supplied employees treated as leasing company employees.",
+    "cite": "Fla. Stat. § 443.1216(1)(a)2",
+    "file": "law/florida/statutes/txt/ch443.txt",
+    "quote": "contracted with an employee leasing company to supply it with workers"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "A newly licensed company has 30 days for written client-method election, otherwise use leasing-company account and rate.",
+    "cite": "Fla. Stat. § 443.1216(1)(a)2.a(IX)",
+    "file": "law/florida/statutes/txt/ch443.txt",
+    "quote": "30 days after the date the license is granted"
+   },
+   {
+    "statement": "The irrevocable client election covers all current and future clients, with separate electronic reporting at client rates.",
+    "cite": "Fla. Stat. § 443.1216(1)(a)2.a(I),(III)",
+    "file": "law/florida/statutes/txt/ch443.txt",
+    "quote": "all of the employee leasing company’s current and future clients"
+   },
+   {
+    "statement": "Client retains direct staff and leasing company reports internal staff under their respective own rates.",
+    "cite": "Fla. Stat. § 443.1216(1)(a)2.a(V)",
+    "file": "law/florida/statutes/txt/ch443.txt",
+    "quote": "client company shall continue to report the nonleased employees"
+   },
+   {
+    "statement": "Related-company transfers may require prior experience transfer.",
+    "cite": "Florida DOR, client method",
+    "file": "law/florida/pubs/page_rt_elc.txt",
+    "quote": "transferred from a related PEO"
+   },
+   {
+    "statement": "Federal creditable wage tax and federal advance repayment years can override the usual wage cap.",
+    "cite": "Fla. Stat. § 443.1217(2)(a)2",
+    "file": "law/florida/statutes/txt/ch443.txt",
+    "quote": "unless that part of the remuneration is subject to a tax, under a federal law"
+   },
+   {
+    "statement": "Common ownership, management or control triggers transfer rules even outside the client election.",
+    "cite": "Fla. Stat. § 443.1216(1)(a)2.a(X)",
+    "file": "law/florida/statutes/txt/ch443.txt",
+    "quote": "common ownership, management, or control"
+   },
+   {
+    "statement": "Qualifying employer-convenience meals on business premises and certain other benefits are excluded.",
+    "cite": "Fla. Stat. § 443.1217(2)(e)",
+    "file": "law/florida/statutes/txt/ch443.txt",
+    "quote": "Meals furnished to an employee"
+   }
+  ],
+  "payer": "Leasing company reports and pays Florida contributions for leased staff even under client election.",
+  "period": "Accumulate covered remuneration per employee and applicable employer each calendar year and remit quarterly.",
+  "dates": "$7,000 baseline since 2015 subject to statutory suspension. Existing firm election deadline was July 1, 2012. New licensing window still applies.",
+  "rounding": "Section 443.131(1) drops less than half a cent and rounds a half cent or more up on contribution payments.",
+  "two_readings": [],
+  "missing_from_archive": []
+ },
+ {
+  "id": "FloridaStampTaxLatePenalty",
+  "amount": [
+   {
+    "fact": "Apply 10% of unpaid tax for each started 30 days including the first.",
+    "cite": "Fla. Stat. § 201.17(2)(b)",
+    "file": "law/florida/statutes/txt/ch201.txt",
+    "quote": "10 percent of any unpaid tax for each additional 30 days, or fraction thereof"
+   },
+   {
+    "fact": "The ordinary percentage maximum is 50%.",
+    "cite": "Fla. Stat. § 201.17(2)(b)",
+    "file": "law/florida/statutes/txt/ch201.txt",
+    "quote": "50 percent, in the aggregate"
+   },
+   {
+    "fact": "Apply a $10 minimum for late required filing even without tax.",
+    "cite": "Fla. Stat. § 201.17(2)(b)",
+    "file": "law/florida/statutes/txt/ch201.txt",
+    "quote": "less than $10 for failure to timely file a tax return required"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "A taxable instrument shows short payment at audit or recording, or was not timely reported and paid under section 201.133.",
+    "cite": "Fla. Stat. § 201.17(2)",
+    "file": "law/florida/statutes/txt/ch201.txt",
+    "quote": "upon audit or at time of recordation"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "Clear and convincing evidence of fraud in any part substitutes 200% of the deficiency.",
+    "cite": "Fla. Stat. § 201.17(2)(b)",
+    "file": "law/florida/statutes/txt/ch201.txt",
+    "quote": "200 percent of the deficiency"
+   },
+   {
+    "statement": "Department may settle or compromise.",
+    "cite": "Fla. Stat. § 201.17(3)",
+    "file": "law/florida/statutes/txt/ch201.txt",
+    "quote": "settle or compromise any interest or penalties"
+   },
+   {
+    "statement": "Department may set quarterly, semiannual or annual periods for prior four-quarter tax up to $1,000, $500 or $100 respectively.",
+    "cite": "Fla. Stat. § 201.133(8)",
+    "file": "law/florida/statutes/txt/ch201.txt",
+    "quote": "preceding four calendar quarters did not exceed $1,000"
+   }
+  ],
+  "payer": "Persons liable for instrument tax owe Florida.",
+  "period": "Per deficiency or required return, successive 30-day blocks.",
+  "dates": "In 2026–27 check recording date or unrecorded-document reporting deadline, generally next 20th adjusted for weekends and holidays.",
+  "rounding": "silent",
+  "two_readings": [
+   "Statute specifies 30-day blocks while DR-225 and DR-228 say months.",
+   "Statute and DR-225 tie $10 to late filing, while DR-228 and the department webpage suggest it also applies to payment alone."
+  ],
+  "missing_from_archive": []
+ },
+ {
+  "id": "FloridaGrossReceiptsLatePenalty",
+  "amount": [
+   {
+    "fact": "Charge 10% of unpaid tax through 30 days and another 10% per additional started 30 days.",
+    "cite": "Fla. Stat. § 203.01(2)(a)",
+    "file": "law/florida/statutes/txt/ch203.txt",
+    "quote": "10 percent of any unpaid tax, if the failure is for less than 31 days"
+   },
+   {
+    "fact": "Ordinary bounds are $10 minimum and 50% of unpaid tax maximum.",
+    "cite": "Fla. Stat. § 203.01(2)(a)",
+    "file": "law/florida/statutes/txt/ch203.txt",
+    "quote": "less than $10 or exceed a total of 50 percent"
+   },
+   {
+    "fact": "The form applies the minimum even at zero due.",
+    "cite": "DR-133 line 7",
+    "file": "law/florida/pubs/dr133.txt",
+    "quote": "The minimum penalty is $10, even if no tax is due"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "Utility gross receipts reporting or payment is late under the applicable schedule.",
+    "cite": "Fla. Stat. § 203.01(2)(a)",
+    "file": "law/florida/statutes/txt/ch203.txt",
+    "quote": "fails to timely report and pay any tax imposed on gross receipts from utility services"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "False or fraudulent reporting or unlawful evasion incurs a separate 100% charge.",
+    "cite": "Fla. Stat. § 203.01(2)(b)",
+    "file": "law/florida/statutes/txt/ch203.txt",
+    "quote": "100 percent of any tax due"
+   },
+   {
+    "statement": "Department may assign quarterly, semiannual or annual periods at prior four-quarter totals up to $1,000, $500 or $100 respectively.",
+    "cite": "Fla. Stat. § 203.01(1)(j)",
+    "file": "law/florida/statutes/txt/ch203.txt",
+    "quote": "quarterly return and payment"
+   }
+  ],
+  "payer": "Utility taxpayer pays Florida Department of Revenue.",
+  "period": "Per return on unpaid net tax, ordinarily monthly.",
+  "dates": "For 2026–27 normally late after the following 20th, shifted to next business day for closures specified on DR-133.",
+  "rounding": "silent",
+  "two_readings": [
+   "DR-133 uses months while statute uses 30-day blocks.",
+   "At tax below $20 a strict 50% ceiling conflicts with the minimum, which DR-133 applies even at zero.",
+   "Statute joins reporting and payment with ‘and’ while DR-133 charges either failure."
+  ],
+  "missing_from_archive": []
+ },
+ {
+  "id": "FloridaNonHomesteadAssessedValue",
+  "amount": [
+   {
+    "fact": "For 2026 the annual increase limit is 10% of previous assessed value.",
+    "cite": "Fla. Const. art. VII §4(g),(h)",
+    "file": "law/florida/sessionlaws/hjr1F_2026.txt",
+    "quote": "Before January 1, 2027, ten percent (10%)"
+   },
+   {
+    "fact": "The limit falls to 5% of prior assessment in 2027.",
+    "cite": "Fla. Const. art. VII §4(g),(h)",
+    "file": "law/florida/sessionlaws/hjr1F_2026.txt",
+    "quote": "Beginning January 1, 2027, five percent (5%)"
+   },
+   {
+    "fact": "Never exceed current just value, even if that requires a reduction.",
+    "cite": "Fla. Stat. § 193.1555(4)",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "lowered to the just value"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "The residential branch covers nonhomestead property up to nine units including qualifying vacant residential lots.",
+    "cite": "Fla. Stat. § 193.1554(1)",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "nine or fewer dwelling units, including vacant property zoned and platted for residential use"
+   },
+   {
+    "statement": "The other branch covers eligible nonresidential and remaining residential realty outside other applicable limits.",
+    "cite": "Fla. Stat. § 193.1555(2)",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "residential real property that is not assessed under s. 193.155 or s. 193.1554"
+   },
+   {
+    "statement": "Only nonschool assessments qualify.",
+    "cite": "Fla. Stat. § 193.1554(2)",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "all levies other than school district levies"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "First eligible January 1 assessment is at just value.",
+    "cite": "Fla. Stat. § 193.1555(2)",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "year that the property becomes eligible"
+   },
+   {
+    "statement": "Sale, foreclosure, title transfer, control shift or cumulative majority ownership change resets to just value next January in both branches.",
+    "cite": "Fla. Stat. § 193.1554(5)",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "cumulative transfer of control or of more than 50 percent"
+   },
+   {
+    "statement": "Title corrections, legal-equitable transfers and qualifying public exchange trading except acquisitions or mergers avoid reset, with spousal transfers also excepted in the small residential branch.",
+    "cite": "Fla. Stat. § 193.1554(5)(a)-(d)",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "between husband and wife"
+   },
+   {
+    "statement": "A substantially completed qualifying improvement increasing just value at least 25% resets the whole section 193.1555 property.",
+    "cite": "Fla. Stat. § 193.1555(5)(a)",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "increases the just value of the property by at least 25 percent"
+   },
+   {
+    "statement": "Ordinarily add newly completed changes at just value separately, subject to special exclusions.",
+    "cite": "Fla. Stat. § 193.1554(6)(a)",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "first January 1 after the changes, additions, or improvements are substantially completed"
+   },
+   {
+    "statement": "Timely calamity replacements have special protection to 110% of prior area or 1,500 square feet for small residential property.",
+    "cite": "Fla. Stat. § 193.1554(6)(b)",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "does not exceed 1,500 square feet"
+   },
+   {
+    "statement": "Nonresidential calamity relief requires unchanged use and character and applies up to 110% area, generally with work begun within three years after the following January 1.",
+    "cite": "Fla. Stat. § 193.1555(6)(b)",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "do not change the property’s character or use"
+   },
+   {
+    "statement": "Assess parcel combination or split gain at just value and remove the assessment attributable to unreplaced destruction.",
+    "cite": "Fla. Stat. § 193.1555(7)-(8)",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "attributable to combining or dividing parcels"
+   },
+   {
+    "statement": "Allocate just value of directly beneficial common improvements among benefited small residential parcels.",
+    "cite": "Fla. Stat. § 193.1554(6)(c)",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "apportioned among the parcels benefiting from the improvement"
+   }
+  ],
+  "payer": "Property owner pays the county tax collector. The property appraiser determines value.",
+  "period": "Per parcel each January 1, distinguishing school and nonschool rolls.",
+  "dates": "Amendment 3 approved November 3, 2026, effective January 1, 2027 per PTO 26-21 despite older statutory 10% wording.",
+  "rounding": "silent",
+  "two_readings": [
+   "A ceiling alone can be read as allowing smaller increases or as requiring the maximum increase until just value is reached."
+  ],
+  "missing_from_archive": [
+   "Post-amendment implementing rules for the 2027 roll."
+  ]
+ },
+ {
+  "id": "FloridaTangiblePropertyTax",
+  "amount": [
+   {
+    "fact": "Multiply that authority’s taxable value by its millage divided by 1,000.",
+    "cite": "Fla. Stat. § 192.001(6)",
+    "file": "law/florida/statutes/txt/ch192.txt",
+    "quote": "one one-thousandth of a dollar and then multiplied by the taxable value"
+   },
+   {
+    "fact": "Reduce assessment by up to $25,000 per eligible return.",
+    "cite": "Fla. Stat. § 196.183(1)",
+    "file": "law/florida/statutes/txt/ch196.txt",
+    "quote": "up to $25,000 of assessed value"
+   },
+   {
+    "fact": "Allocate the single multisite freestanding or centrally assessed exemption by just-value share across authorities, fixed after roll extension.",
+    "cite": "Fla. Stat. § 196.183(1)",
+    "file": "law/florida/statutes/txt/ch196.txt",
+    "quote": "based on the proportion of just value"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "The goods are taxable tangible personal property in the taxing district.",
+    "cite": "Fla. Stat. § 192.001(11)(d)",
+    "file": "law/florida/statutes/txt/ch192.txt",
+    "quote": "capable of manual possession and whose chief value is intrinsic"
+   },
+   {
+    "statement": "Use one return per county business site including storage, shipping or staffed facilities.",
+    "cite": "Fla. Stat. § 196.183(1)",
+    "file": "law/florida/statutes/txt/ch196.txt",
+    "quote": "single return must be filed for each site"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "An initial qualifying return permits annual filing waiver while value stays at or below the exemption, with filing resumed above it.",
+    "cite": "Fla. Stat. § 196.183(3)",
+    "file": "law/florida/statutes/txt/ch196.txt",
+    "quote": "must file an initial return on which the exemption is taken"
+   },
+   {
+    "statement": "Previously assessed property without an initial return may qualify at appraiser discretion.",
+    "cite": "Fla. Stat. § 196.183(4)",
+    "file": "law/florida/statutes/txt/ch196.txt",
+    "quote": "At the option of the property appraiser"
+   },
+   {
+    "statement": "Untimely required filing forfeits that year’s exemption.",
+    "cite": "Fla. Stat. § 196.183(5)",
+    "file": "law/florida/statutes/txt/ch196.txt",
+    "quote": "fails to timely file a return that is not waived"
+   },
+   {
+    "statement": "Freestanding equipment at nonbusiness locations shares one county return, and centrally assessed companies receive one exemption per allocation county.",
+    "cite": "Fla. Stat. § 196.183(1)",
+    "file": "law/florida/statutes/txt/ch196.txt",
+    "quote": "including all such property located in the county"
+   },
+   {
+    "statement": "Inventory, household goods and constitutionally excluded vehicles are outside this base.",
+    "cite": "Fla. Stat. § 192.001(11)(d)",
+    "file": "law/florida/statutes/txt/ch192.txt",
+    "quote": "Inventory and household goods are expressly excluded"
+   },
+   {
+    "statement": "Presumed tangible mobile homes do not qualify for this exemption.",
+    "cite": "Fla. Stat. § 196.183(6)",
+    "file": "law/florida/statutes/txt/ch196.txt",
+    "quote": "does not apply to a mobile home"
+   },
+   {
+    "statement": "Excess claims can trigger recapture plus 15% annual interest and a 50% penalty.",
+    "cite": "Fla. Stat. § 196.183(5)",
+    "file": "law/florida/statutes/txt/ch196.txt",
+    "quote": "claiming more exemptions than allowed"
+   },
+   {
+    "statement": "Distinct owners within one business may each qualify if separately recognized and filing separately.",
+    "cite": "Florida DOR, multiple owners",
+    "file": "law/florida/pubs/page_property_tpp.txt",
+    "quote": "separate and distinct owners and each files a return"
+   },
+   {
+    "statement": "For the discretionary no-initial-return exception the department looks to assessment without filing in the prior year.",
+    "cite": "Florida DOR, previously assessed accounts",
+    "file": "law/florida/pubs/page_property_tpp.txt",
+    "quote": "assessed the taxpayer without a filed return in the prior year"
+   }
+  ],
+  "payer": "Property owner pays the county tax collector. The property appraiser determines value.",
+  "period": "Annual January 1 assessment, per return and authority before collection discounts.",
+  "dates": "2026 and 2027. Ordinary returns due April 1 unless extended or waived.",
+  "rounding": "silent",
+  "two_readings": [],
+  "missing_from_archive": []
+ },
+ {
+  "id": "FloridaTangibleNoReturnPenalty",
+  "amount": [
+   {
+    "fact": "Use the combined personal property levies including penalties and interest described in subsection (2).",
+    "cite": "Fla. Stat. § 193.072(2)",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "total of all ad valorem personal property taxes, penalties and interest levied"
+   },
+   {
+    "fact": "Charge 25% for each unfiled year.",
+    "cite": "Fla. Stat. § 193.072(1)(a)",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "25 percent of the total tax levied against the property for each year"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "A required tangible property return passed its April 1 deadline as validly extended.",
+    "cite": "Fla. Stat. § 193.062(1)",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "Tangible personal property—April 1"
+   },
+   {
+    "statement": "The required return remains unfiled.",
+    "cite": "Fla. Stat. § 193.072(1)(a)",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "no return is filed"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "An initial qualifying return permits annual filing waiver while value stays at or below the exemption, with filing resumed above it.",
+    "cite": "Fla. Stat. § 196.183(3)",
+    "file": "law/florida/statutes/txt/ch196.txt",
+    "quote": "must file an initial return on which the exemption is taken"
+   },
+   {
+    "statement": "Previously assessed property without an initial return may qualify at appraiser discretion.",
+    "cite": "Fla. Stat. § 196.183(4)",
+    "file": "law/florida/statutes/txt/ch196.txt",
+    "quote": "At the option of the property appraiser"
+   },
+   {
+    "statement": "Untimely required filing forfeits that year’s exemption.",
+    "cite": "Fla. Stat. § 196.183(5)",
+    "file": "law/florida/statutes/txt/ch196.txt",
+    "quote": "fails to timely file a return that is not waived"
+   },
+   {
+    "statement": "A timely extension request gives 30 days with up to 15 additional discretionary days.",
+    "cite": "Fla. Stat. § 193.063",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "up to 15 additional days"
+   },
+   {
+    "statement": "Unlisted property has a separate 15% charge on the omitted portion.",
+    "cite": "Fla. Stat. § 193.072(1)(c)",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "15 percent of the tax attributable to the omitted property"
+   },
+   {
+    "statement": "Good cause and a finding of no intent or evasion permit reduction or waiver for unlisting or late filing.",
+    "cite": "Fla. Stat. § 193.072(4)",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "not intentional or made with the intent to evade"
+   },
+   {
+    "statement": "The appraiser may estimate value when no required return was filed.",
+    "cite": "Fla. Stat. § 193.073(2)",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "estimate from the best information available"
+   },
+   {
+    "statement": "For the discretionary no-initial-return exception the department looks to assessment without filing in the prior year.",
+    "cite": "Florida DOR, previously assessed accounts",
+    "file": "law/florida/pubs/page_property_tpp.txt",
+    "quote": "assessed the taxpayer without a filed return in the prior year"
+   }
+  ],
+  "payer": "Property owner pays the county tax collector. The property appraiser determines value.",
+  "period": "Each unfiled annual return across authorities.",
+  "dates": "2026 and 2027 under the archived statute, with no stated sunset.",
+  "rounding": "silent",
+  "two_readings": [
+   "Subsection (1) and DR-405 mention total tax, while subsection (2) expressly adds penalties and interest without specifying ordering or whether only prior charges enter."
+  ],
+  "missing_from_archive": []
+ },
+ {
+  "id": "FloridaTangibleLatePenalty",
+  "amount": [
+   {
+    "fact": "Use the combined personal property levies including penalties and interest described in subsection (2).",
+    "cite": "Fla. Stat. § 193.072(2)",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "total of all ad valorem personal property taxes, penalties and interest levied"
+   },
+   {
+    "fact": "Charge 5% per started late month capped at 25% of total tax.",
+    "cite": "Fla. Stat. § 193.072(1)(b)",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "5 percent of the total tax levied"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "A required tangible property return passed its April 1 deadline as validly extended.",
+    "cite": "Fla. Stat. § 193.062(1)",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "Tangible personal property—April 1"
+   },
+   {
+    "statement": "The return is actually filed late.",
+    "cite": "Fla. Stat. § 193.072(1)(b)",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "filing returns after the due date"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "An initial qualifying return permits annual filing waiver while value stays at or below the exemption, with filing resumed above it.",
+    "cite": "Fla. Stat. § 196.183(3)",
+    "file": "law/florida/statutes/txt/ch196.txt",
+    "quote": "must file an initial return on which the exemption is taken"
+   },
+   {
+    "statement": "Previously assessed property without an initial return may qualify at appraiser discretion.",
+    "cite": "Fla. Stat. § 196.183(4)",
+    "file": "law/florida/statutes/txt/ch196.txt",
+    "quote": "At the option of the property appraiser"
+   },
+   {
+    "statement": "Untimely required filing forfeits that year’s exemption.",
+    "cite": "Fla. Stat. § 196.183(5)",
+    "file": "law/florida/statutes/txt/ch196.txt",
+    "quote": "fails to timely file a return that is not waived"
+   },
+   {
+    "statement": "A timely extension request gives 30 days with up to 15 additional discretionary days.",
+    "cite": "Fla. Stat. § 193.063",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "up to 15 additional days"
+   },
+   {
+    "statement": "Unlisted property has a separate 15% charge on the omitted portion.",
+    "cite": "Fla. Stat. § 193.072(1)(c)",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "15 percent of the tax attributable to the omitted property"
+   },
+   {
+    "statement": "Good cause and a finding of no intent or evasion permit reduction or waiver for unlisting or late filing.",
+    "cite": "Fla. Stat. § 193.072(4)",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "not intentional or made with the intent to evade"
+   },
+   {
+    "statement": "Specified transport companies have a separate incomplete-return rule.",
+    "cite": "Fla. Stat. § 193.072(1)(d)",
+    "file": "law/florida/statutes/txt/ch193.txt",
+    "quote": "incomplete returns by railroad and railroad terminal companies"
+   },
+   {
+    "statement": "For the discretionary no-initial-return exception the department looks to assessment without filing in the prior year.",
+    "cite": "Florida DOR, previously assessed accounts",
+    "file": "law/florida/pubs/page_property_tpp.txt",
+    "quote": "assessed the taxpayer without a filed return in the prior year"
+   }
+  ],
+  "payer": "Property owner pays the county tax collector. The property appraiser determines value.",
+  "period": "Each annual return, per month or fraction late.",
+  "dates": "2026 and 2027 under the archived statute, with no stated sunset.",
+  "rounding": "silent",
+  "two_readings": [
+   "Subsection (1) and DR-405 mention total tax, while subsection (2) expressly adds penalties and interest without specifying ordering or whether only prior charges enter."
+  ],
+  "missing_from_archive": []
+ },
+ {
+  "id": "FloridaPropertyDiscountRate",
+  "amount": [
+   {
+    "fact": "Ordinary discounts are November 4%, December 3%, January 2%, February 1% and March zero.",
+    "cite": "12D-13.002(4)(a)",
+    "file": "law/florida/rules/12D-13.002.txt",
+    "quote": "Four percent in November, 2. Three percent in December, 3. Two percent in January, 4. One percent in February"
+   },
+   {
+    "fact": "Allow the full original 30-day 4% window and zero for the final 30 days before delayed delinquency.",
+    "cite": "Fla. Stat. § 197.162(1)",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "within 30 days after the sending of the original tax notice"
+   },
+   {
+    "fact": "Apply the applicable reduction to eligible taxes including covered back taxes and non-ad valorem assessments.",
+    "cite": "12D-13.002(4)(b)",
+    "file": "law/florida/rules/12D-13.002.txt",
+    "quote": "Back taxes and non-ad valorem assessments"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "The county collects a qualifying roll payment before delinquency.",
+    "cite": "Fla. Stat. § 197.162(1)",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "assessed on the county tax rolls and collected by the county tax collector"
+   },
+   {
+    "statement": "Use postmark for mail and submission date for designated electronic payments.",
+    "cite": "12D-13.002(1)(a)",
+    "file": "law/florida/rules/12D-13.002.txt",
+    "quote": "postmark for mailed tax payments"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "Early notices permit 4% from sending through November.",
+    "cite": "12D-13.002(4)(d)",
+    "file": "law/florida/rules/12D-13.002.txt",
+    "quote": "even if sent before November 1"
+   },
+   {
+    "statement": "Late notices displace elapsed periods without moving the entire sequence.",
+    "cite": "12D-13.002(4)(c)2",
+    "file": "law/florida/rules/12D-13.002.txt",
+    "quote": "any expired discount must not be allowed"
+   },
+   {
+    "statement": "Taxpayer-requested corrections preserve the request-date rate for 30 days after corrected notice.",
+    "cite": "Fla. Stat. § 197.162(2)",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "discount rate for early payment applicable at the time of the request"
+   },
+   {
+    "statement": "A board correction issued before delinquency gives 4% for 30 days under the statute.",
+    "cite": "Fla. Stat. § 197.162(3)",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "4 percent applies for 30 days"
+   },
+   {
+    "statement": "Weekend or holiday ends extend through next working day for designated-office delivery, including zero period.",
+    "cite": "Fla. Stat. § 197.162(4)",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "next working day, if payment is delivered"
+   },
+   {
+    "statement": "Ordinary partial payments receive no discount, though shortfalls up to $10 can be treated as full payment.",
+    "cite": "Fla. Stat. § 197.374(3)",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "partial payment is not eligible"
+   },
+   {
+    "statement": "Installment participants have separate discounts.",
+    "cite": "Fla. Stat. § 197.222(2)",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "not entitled to the discounts provided in s. 197.162"
+   }
+  ],
+  "payer": "Property owner pays the county tax collector. The property appraiser determines value.",
+  "period": "Per notice and qualifying payment date.",
+  "dates": "Use assessment-year November and December and following January–March. Delinquency is the later of April 1 or expiration of 60 days from original notice.",
+  "rounding": "silent",
+  "two_readings": [
+   "For a board correction section 197.162(3) gives 4% while Rule 12D-13.002(5) preserves the request-date rate.",
+   "Statute says after sending while rule examples count sending day as day one."
+  ],
+  "missing_from_archive": []
+ },
+ {
+  "id": "FloridaPropertyTaxPayment",
+  "amount": [
+   {
+    "fact": "Ordinary discounts are November 4%, December 3%, January 2%, February 1% and March zero.",
+    "cite": "12D-13.002(4)(a)",
+    "file": "law/florida/rules/12D-13.002.txt",
+    "quote": "Four percent in November, 2. Three percent in December, 3. Two percent in January, 4. One percent in February"
+   },
+   {
+    "fact": "Allow the full original 30-day 4% window and zero for the final 30 days before delayed delinquency.",
+    "cite": "Fla. Stat. § 197.162(1)",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "within 30 days after the sending of the original tax notice"
+   },
+   {
+    "fact": "Apply the applicable reduction to eligible taxes including covered back taxes and non-ad valorem assessments.",
+    "cite": "12D-13.002(4)(b)",
+    "file": "law/florida/rules/12D-13.002.txt",
+    "quote": "Back taxes and non-ad valorem assessments"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "The county collects a qualifying roll payment before delinquency.",
+    "cite": "Fla. Stat. § 197.162(1)",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "assessed on the county tax rolls and collected by the county tax collector"
+   },
+   {
+    "statement": "Use postmark for mail and submission date for designated electronic payments.",
+    "cite": "12D-13.002(1)(a)",
+    "file": "law/florida/rules/12D-13.002.txt",
+    "quote": "postmark for mailed tax payments"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "Early notices permit 4% from sending through November.",
+    "cite": "12D-13.002(4)(d)",
+    "file": "law/florida/rules/12D-13.002.txt",
+    "quote": "even if sent before November 1"
+   },
+   {
+    "statement": "Late notices displace elapsed periods without moving the entire sequence.",
+    "cite": "12D-13.002(4)(c)2",
+    "file": "law/florida/rules/12D-13.002.txt",
+    "quote": "any expired discount must not be allowed"
+   },
+   {
+    "statement": "Taxpayer-requested corrections preserve the request-date rate for 30 days after corrected notice.",
+    "cite": "Fla. Stat. § 197.162(2)",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "discount rate for early payment applicable at the time of the request"
+   },
+   {
+    "statement": "A board correction issued before delinquency gives 4% for 30 days under the statute.",
+    "cite": "Fla. Stat. § 197.162(3)",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "4 percent applies for 30 days"
+   },
+   {
+    "statement": "Weekend or holiday ends extend through next working day for designated-office delivery, including zero period.",
+    "cite": "Fla. Stat. § 197.162(4)",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "next working day, if payment is delivered"
+   },
+   {
+    "statement": "Ordinary partial payments receive no discount, though shortfalls up to $10 can be treated as full payment.",
+    "cite": "Fla. Stat. § 197.374(3)",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "partial payment is not eligible"
+   },
+   {
+    "statement": "Installment participants have separate discounts.",
+    "cite": "Fla. Stat. § 197.222(2)",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "not entitled to the discounts provided in s. 197.162"
+   }
+  ],
+  "payer": "Property owner pays the county tax collector. The property appraiser determines value.",
+  "period": "Per notice and qualifying payment date.",
+  "dates": "Use assessment-year November and December and following January–March. Delinquency is the later of April 1 or expiration of 60 days from original notice.",
+  "rounding": "silent",
+  "two_readings": [
+   "For a board correction section 197.162(3) gives 4% while Rule 12D-13.002(5) preserves the request-date rate.",
+   "Statute says after sending while rule examples count sending day as day one."
+  ],
+  "missing_from_archive": []
+ },
+ {
+  "id": "FloridaPropertyInstallment",
+  "amount": [
+   {
+    "fact": "Use last year’s actual levy as estimated tax.",
+    "cite": "Fla. Stat. § 197.222(1)",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "actual taxes levied upon the subject property in the prior year"
+   },
+   {
+    "fact": "June 30 installment is one quarter of estimate with 6% off if timely.",
+    "cite": "Fla. Stat. § 197.222(1)(a)",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "A 6 percent discount"
+   },
+   {
+    "fact": "September 30 installment is one quarter with 4.5% off if timely.",
+    "cite": "Fla. Stat. § 197.222(1)(b)",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "A 4.5 percent discount"
+   },
+   {
+    "fact": "December 31 installment is one quarter plus half the signed actual-minus-estimate adjustment with 3% off if timely.",
+    "cite": "Fla. Stat. § 197.222(1)(c)",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "plus one-half of any adjustment"
+   },
+   {
+    "fact": "March 31 installment uses the same adjusted amount without discount.",
+    "cite": "Fla. Stat. § 197.222(1)(d)",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "A discount may not be granted for such payment"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "Each elected notice exceeds $100 estimated tax.",
+    "cite": "Fla. Stat. § 197.222(1)",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "taxes estimated to be more than $100"
+   },
+   {
+    "statement": "Apply per notice by April 30 unless continuously participating.",
+    "cite": "Fla. Stat. § 197.222(1)",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "on or before April 30"
+   },
+   {
+    "statement": "Participation requires first payment and then binds for the year without ordinary discounts.",
+    "cite": "Fla. Stat. § 197.222(2)",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "must pay the first installment payment"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "Late first payment is accepted through July 31, otherwise participation is lost and reapplication required.",
+    "cite": "Fla. Stat. § 197.222(1)(a)",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "accept a late payment of the first installment through July 31"
+   },
+   {
+    "statement": "Holiday and weekend extensions preserve discount on next-working-day designated-office delivery.",
+    "cite": "Fla. Stat. § 197.222(1)(e)",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "next working day, if the installment payment is delivered"
+   },
+   {
+    "statement": "Carry later missed amounts forward without discount and subject outstanding balance to regular delinquency rules.",
+    "cite": "Fla. Stat. § 197.222(2)",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "current installment amount plus any installment amount due but unpaid"
+   }
+  ],
+  "payer": "Property owner pays the county tax collector. The property appraiser determines value.",
+  "period": "Four payments per annual notice with actual adjustment split over final two.",
+  "dates": "June, September and December of assessment year and March of following year.",
+  "rounding": "silent",
+  "two_readings": [
+   "July acceptance is explicit, but the first-payment discount language can mean any accepted first payment or only timely June payment given the denial for delinquent payments."
+  ],
+  "missing_from_archive": []
+ },
+ {
+  "id": "FloridaPropertyDelinquencyInterest",
+  "amount": [
+   {
+    "fact": "Real property accrues 18% annually up to certificate sale.",
+    "cite": "Fla. Stat. § 197.172(1)",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "18 percent per year from the date of delinquency until a certificate is sold"
+   },
+   {
+    "fact": "Real tax paid before sale carries a 3% minimum.",
+    "cite": "Fla. Stat. § 197.172(1)",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "minimum charge for delinquent taxes paid prior to the sale of a tax certificate shall be 3 percent"
+   },
+   {
+    "fact": "Personal property accrues 18% annually until paid or barred without that minimum.",
+    "cite": "Fla. Stat. § 197.172(3)",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "18 percent per year from the date of delinquency until paid or barred"
+   },
+   {
+    "fact": "Compute monthly from the first day at 1.5% per month.",
+    "cite": "Fla. Stat. § 197.172(4)",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "calculated from the first day of each month"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "Taxes remain unpaid after the applicable notice-adjusted deadline.",
+    "cite": "Fla. Stat. § 197.333",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "immediately after 60 days have expired from the mailing"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "Timely postmark or designated submission protects payments received later.",
+    "cite": "12D-13.002(1)(b)",
+    "file": "law/florida/rules/12D-13.002.txt",
+    "quote": "postmarked or electronically submitted"
+   },
+   {
+    "statement": "Once late, receipt controls whether payment preceded certificate sale.",
+    "cite": "12D-13.002(1)(c)",
+    "file": "law/florida/rules/12D-13.002.txt",
+    "quote": "date the tax payment is received"
+   },
+   {
+    "statement": "Certificate interest follows separate terms with first-60-day restrictions except the 3% charge.",
+    "cite": "Fla. Stat. § 197.172(2)",
+    "file": "law/florida/statutes/txt/ch197.txt",
+    "quote": "during the 60-day period following the date of delinquency"
+   }
+  ],
+  "payer": "Property owner pays the county tax collector. The property appraiser determines value.",
+  "period": "Monthly on delinquent property taxes, separating pre-sale from certificate redemption.",
+  "dates": "Use assessment-year November and December and following January–March. Delinquency is the later of April 1 or expiration of 60 days from original notice.",
+  "rounding": "silent",
+  "two_readings": [],
+  "missing_from_archive": []
+ },
+ {
+  "id": "FloridaAnnualReportFee",
+  "amount": [
+   {
+    "fact": "LLC base fee is $50.",
+    "cite": "Fla. Stat. § 605.0213(5)",
+    "file": "law/florida/statutes/txt/ch605.txt",
+    "quote": "For filing an annual report, $50"
+   },
+   {
+    "fact": "Profit corporation base fee is $61.25.",
+    "cite": "Fla. Stat. § 607.0122(17)",
+    "file": "law/florida/statutes/txt/ch607.txt",
+    "quote": "Annual report: $61.25"
+   },
+   {
+    "fact": "Nonprofit corporation pays $61.25.",
+    "cite": "Fla. Stat. § 617.0122(17)",
+    "file": "law/florida/statutes/txt/ch617.txt",
+    "quote": "Annual report: $61.25"
+   },
+   {
+    "fact": "Limited partnership base fee is $411.25.",
+    "cite": "Fla. Stat. § 620.1109(7)",
+    "file": "law/florida/statutes/txt/ch620.txt",
+    "quote": "For filing an annual report: $411.25"
+   },
+   {
+    "fact": "Add $88.75 for a covered LLC, profit corporation or limited partnership.",
+    "cite": "Fla. Stat. § 607.193(1)",
+    "file": "law/florida/statutes/txt/ch607.txt",
+    "quote": "annual supplemental corporate fee of $88.75"
+   },
+   {
+    "fact": "Add $400 when the supplemental fee is remitted after May 1.",
+    "cite": "Fla. Stat. § 607.193(2)(b)",
+    "file": "law/florida/statutes/txt/ch607.txt",
+    "quote": "late charge of $400"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "Supplement requires Florida authorization and annual reporting under the enumerated statutes.",
+    "cite": "Fla. Stat. § 607.193(1)",
+    "file": "law/florida/statutes/txt/ch607.txt",
+    "quote": "authorized to transact business in this state and is required to file an annual report"
+   },
+   {
+    "statement": "First regular report starts in the year following formation effectiveness or foreign authorization.",
+    "cite": "Fla. Stat. § 605.0212(3)",
+    "file": "law/florida/statutes/txt/ch605.txt",
+    "quote": "year following the calendar year"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "Chapter 617 nonprofits fall outside the supplement and its late charge.",
+    "cite": "Fla. Stat. § 607.193(1)",
+    "file": "law/florida/statutes/txt/ch607.txt",
+    "quote": "s. 605.0212, s. 607.1622, or s. 620.1210"
+   },
+   {
+    "statement": "Administrative dissolution or revocation for nonfiling with reinstatement application and fee removes the late charge.",
+    "cite": "Fla. Stat. § 607.193(2)(b)",
+    "file": "law/florida/statutes/txt/ch607.txt",
+    "quote": "subsequently applied for reinstatement and paid the applicable reinstatement fee"
+   },
+   {
+    "statement": "Subsequent same-year LLC reports are amendments with separate pricing.",
+    "cite": "Fla. Stat. § 605.0212(3)",
+    "file": "law/florida/statutes/txt/ch605.txt",
+    "quote": "treated as an amended report"
+   },
+   {
+    "statement": "A limited liability partnership has a separate $25 report distinct from the limited partnership fee.",
+    "cite": "Sunbiz fees, partnerships",
+    "file": "law/florida/pubs/sunbiz_fees.txt",
+    "quote": "Limited Liability Partnership Annual Report"
+   },
+   {
+    "statement": "Received mailed LLC checks use the envelope postmark for fee remittance.",
+    "cite": "Fla. Stat. § 605.0118(3)",
+    "file": "law/florida/statutes/txt/ch605.txt",
+    "quote": "postmark date appearing on the envelope"
+   },
+   {
+    "statement": "Received mailed corporation checks likewise use postmark for annual or supplemental fees.",
+    "cite": "Fla. Stat. § 607.05032(3)",
+    "file": "law/florida/statutes/txt/ch607.txt",
+    "quote": "postmark date appearing on the envelope"
+   }
+  ],
+  "payer": "Domestic or authorized foreign entity pays Department of State.",
+  "period": "Once per annual report, amendments and reinstatement separate.",
+  "dates": "January 1 through May 1 each year following formation or authorization, including 2026 and 2027.",
+  "rounding": "silent",
+  "two_readings": [],
+  "missing_from_archive": []
+ },
+ {
+  "id": "FloridaPollutantsTax",
+  "amount": [
+   {
+    "fact": "Use 42 US gallons at 60°F per barrel.",
+    "cite": "Fla. Stat. § 206.9925(2)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "42 U.S. gallons at 60°F"
+   },
+   {
+    "fact": "Ordinary coastal protection is 2 cents per applicable barrel.",
+    "cite": "Fla. Stat. § 206.9935(1)(b)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "2 cents per barrel of pollutant"
+   },
+   {
+    "fact": "For fully taxable gasoline and diesel combine $0.02 coastal, $0.05 water and $0.80 inland per barrel under the printed schedule.",
+    "cite": "DR-904 schedules D and E",
+    "file": "law/florida/pubs/dr904.txt",
+    "quote": "0.02 0.05 0.80"
+   },
+   {
+    "fact": "Water tax is 5 cents per barrel for petroleum products, pesticides and chlorine and 2 cents for ammonia.",
+    "cite": "Florida DOR, pollutants",
+    "file": "law/florida/pubs/page_tax_interest_rates.txt",
+    "quote": "5 cents per barrel of petroleum products, pesticides, and chlorine 2 cents per barrel of ammonia"
+   },
+   {
+    "fact": "Water tax is 2.5 cents per gallon on motor oil and lubricants and 5.9 cents on solvents.",
+    "cite": "Florida DOR, pollutants",
+    "file": "law/florida/pubs/page_tax_interest_rates.txt",
+    "quote": "2.5 cents per gallon of motor oil and other lubricants 5.9 cents per gallon of solvents"
+   },
+   {
+    "fact": "Drycleaning perchloroethylene bears the additional $5 per gallon.",
+    "cite": "DR-904 schedule A",
+    "file": "law/florida/pubs/dr904.txt",
+    "quote": "5.9 cents per gallon as a solvent and $5.00 per gallon when"
+   },
+   {
+    "fact": "Ordinary coastal 2 cents suspends next fiscal year at $50 million and resumes next fiscal year at $40 million or less, subject to special triggers.",
+    "cite": "Fla. Stat. § 206.9935(1)(b)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "balance in the Coastal Protection Trust Fund equals or exceeds $50 million"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "A covered pollutant is produced in Florida or brought into Florida.",
+    "cite": "Fla. Stat. § 206.9935(2)(a)1",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "producing in, importing into, or causing to be imported into this state"
+   },
+   {
+    "statement": "Product qualifies under the statutory definitions excluding LPG, medicinal oils, waxes and products for body application, hygiene or ingestion.",
+    "cite": "Fla. Stat. § 206.9925(7)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "excludes liquefied petroleum gas, medicinal oils, and waxes"
+   },
+   {
+    "statement": "Tax once at first sale or removal for nonpetroleum products, with petroleum handled under fuel procedures.",
+    "cite": "Fla. Stat. § 206.9935(2)(a)2",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "first sold or first removed from storage"
+   },
+   {
+    "statement": "Inland tax applies once using motor fuel procedures.",
+    "cite": "Fla. Stat. § 206.9935(3)(a)2",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "only once on each barrel of pollutant produced in or imported into this state"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "Qualifying pre-rack equal exchanges or loans and same-owner terminal transfers are outside first sale.",
+    "cite": "Fla. Stat. § 206.9935(4)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "exchanges or loans, gallon-for-gallon"
+   },
+   {
+    "statement": "Licensed first-storage petroleum exports are exempt from water and inland taxes.",
+    "cite": "Fla. Stat. § 206.9941(2)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "exported from the first storage facility"
+   },
+   {
+    "statement": "Qualifying licensed first-storage interstate or foreign marine bunkering escapes water and inland taxes.",
+    "cite": "Fla. Stat. § 206.9941(7)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "marine vessels engaged in interstate or foreign commerce"
+   },
+   {
+    "statement": "Later qualifying export, bunkering or processing credits and refunds require proof.",
+    "cite": "Fla. Stat. § 206.9942(7)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "affirmatively demonstrate to the satisfaction of the department"
+   },
+   {
+    "statement": "Producer or importer licensed exports from manufacturing or first holding site are exempt for water tax.",
+    "cite": "Fla. Stat. § 206.9941(3)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "manufacturing plant, first storage tank system, or first warehouse"
+   },
+   {
+    "statement": "Solvents consumed making nonpollutants are water-tax exempt.",
+    "cite": "Fla. Stat. § 206.9941(4)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "Solvents consumed in the manufacture or production"
+   },
+   {
+    "statement": "Inland excludes grades 5 and 6 residual oils, marine bunkering intermediate fuel oil of viscosity at least 30, asphalt oil and petrochemical feedstocks.",
+    "cite": "Fla. Stat. § 206.9941(1)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "grades No. 5 and No. 6 residual oils"
+   },
+   {
+    "statement": "Pesticides, ammonia, chlorine and their derivatives are inland-exempt.",
+    "cite": "Fla. Stat. § 206.9941(1)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "pesticides, ammonia, chlorine, and derivatives thereof"
+   },
+   {
+    "statement": "Solvents, motor oil and lubricants escape coastal and inland taxes.",
+    "cite": "Fla. Stat. § 206.9941(5)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "Solvents, motor oil, and lubricants are exempt"
+   },
+   {
+    "statement": "Catastrophic discharge permits up to 10 cents, unpaid proven claims can trigger 5 cents and outstanding general revenue advances can continue the levy.",
+    "cite": "Fla. Stat. § 206.9935(1)(b)2-4",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "not to exceed 10 cents per barrel"
+   },
+   {
+    "statement": "Qualifying federal offshore oil approval replaces the normal coastal schedule with a 2-cent levy and $100 million fund cap subject to catastrophe rules.",
+    "cite": "Fla. Stat. § 206.9935(1)(c)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "offshore oil drilling activity is approved"
+   },
+   {
+    "statement": "Crude counts only for coastal, with direct qualifying producer exports from regulated wells by pipeline, truck or rail exempt.",
+    "cite": "Fla. Stat. § 206.9941(6)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "without intermediate storage or stoppage"
+   },
+   {
+    "statement": "The return excludes lead-acid batteries from coastal tax.",
+    "cite": "DR-904 deductions",
+    "file": "law/florida/pubs/dr904.txt",
+    "quote": "lead-acid batteries are exempt from the tax for coastal protection"
+   },
+   {
+    "statement": "Pure nonpetroleum B100 is outside pollutants tax, while blends are taxable excluding previously taxed petroleum inputs.",
+    "cite": "DR-904 biodiesel",
+    "file": "law/florida/pubs/dr904.txt",
+    "quote": "has not been blended with petroleum diesel"
+   }
+  ],
+  "payer": "Licensed producer or importer remits to Florida, including the terminal supplier owning the product before rack removal. Non-final purchasers lacking tax-paid documentation must pay directly.",
+  "period": "DR-904 net taxable units by product and levy monthly, due first and payable by next 20th unless less frequent reporting authorized.",
+  "dates": "Schedules for 2026 and 2027 subject to statutory fund triggers and notices.",
+  "rounding": "DR-904 uses barrels where specified. Published per-gallon equivalents have limited precision.",
+  "two_readings": [
+   "DR-904 provides export lines even in the coastal column, but the general petroleum export exemption names water and inland only.",
+   "Batteries appear in the pollutant definition and credit provisions, but the water rate list supplies no battery rate."
+  ],
+  "missing_from_archive": [
+   "Agency fund determinations, rate-change notices and prior rate history for any change after the archived schedules."
+  ]
+ },
+ {
+  "id": "FloridaWaterQualityTax",
+  "amount": [
+   {
+    "fact": "Use 42 US gallons at 60°F per barrel.",
+    "cite": "Fla. Stat. § 206.9925(2)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "42 U.S. gallons at 60°F"
+   },
+   {
+    "fact": "Standard rates are 2.36 cents per gallon of solvent and 1 cent per gallon of oil or lubricant.",
+    "cite": "Fla. Stat. § 206.9935(2)(b)1",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "2.36 cents per gallon of solvents, 1 cent per gallon of motor oil or other lubricants"
+   },
+   {
+    "fact": "Standard barrel rate is 2 cents on petroleum products, pesticides, ammonia and chlorine.",
+    "cite": "Fla. Stat. § 206.9935(2)(b)1",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "2 cents per barrel of petroleum products, pesticides, ammonia, and chlorine"
+   },
+   {
+    "fact": "High rates are 5.9 cents per solvent gallon and 2.5 cents per oil or lubricant gallon.",
+    "cite": "Fla. Stat. § 206.9935(2)(b)2",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "5.9 cents per gallon of solvents, 2.5 cents per gallon of motor oil or other lubricants"
+   },
+   {
+    "fact": "High rate keeps ammonia at 2 cents and raises other covered barrels to 5 cents.",
+    "cite": "Fla. Stat. § 206.9935(2)(b)2",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "2 cents per barrel of ammonia, and 5 cents per barrel of petroleum products, pesticides, and chlorine"
+   },
+   {
+    "fact": "At or below $3 million enter high rates and stay there until above $5 million.",
+    "cite": "Fla. Stat. § 206.9935(2)(b)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "is or falls below $3 million"
+   },
+   {
+    "fact": "Above $12 million suspend until below $5 million, then resume standard rates.",
+    "cite": "Fla. Stat. § 206.9935(2)(b)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "exceeds $12 million"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "A covered pollutant is produced in Florida or brought into Florida.",
+    "cite": "Fla. Stat. § 206.9935(2)(a)1",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "producing in, importing into, or causing to be imported into this state"
+   },
+   {
+    "statement": "Product qualifies under the statutory definitions excluding LPG, medicinal oils, waxes and products for body application, hygiene or ingestion.",
+    "cite": "Fla. Stat. § 206.9925(7)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "excludes liquefied petroleum gas, medicinal oils, and waxes"
+   },
+   {
+    "statement": "Tax once at first sale or removal for nonpetroleum products, with petroleum handled under fuel procedures.",
+    "cite": "Fla. Stat. § 206.9935(2)(a)2",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "first sold or first removed from storage"
+   },
+   {
+    "statement": "Use the official annual unobligated fund calculation excluding reserved and specified program funds and accounting for projections.",
+    "cite": "Fla. Stat. § 206.9935(2)(b)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "performed annually subsequent to the annual legislative appropriations becoming law"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "Qualifying pre-rack equal exchanges or loans and same-owner terminal transfers are outside first sale.",
+    "cite": "Fla. Stat. § 206.9935(4)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "exchanges or loans, gallon-for-gallon"
+   },
+   {
+    "statement": "Licensed first-storage petroleum exports are exempt from water and inland taxes.",
+    "cite": "Fla. Stat. § 206.9941(2)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "exported from the first storage facility"
+   },
+   {
+    "statement": "Qualifying licensed first-storage interstate or foreign marine bunkering escapes water and inland taxes.",
+    "cite": "Fla. Stat. § 206.9941(7)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "marine vessels engaged in interstate or foreign commerce"
+   },
+   {
+    "statement": "Later qualifying export, bunkering or processing credits and refunds require proof.",
+    "cite": "Fla. Stat. § 206.9942(7)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "affirmatively demonstrate to the satisfaction of the department"
+   },
+   {
+    "statement": "Producer or importer licensed exports from manufacturing or first holding site are exempt for water tax.",
+    "cite": "Fla. Stat. § 206.9941(3)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "manufacturing plant, first storage tank system, or first warehouse"
+   },
+   {
+    "statement": "Solvents consumed making nonpollutants are water-tax exempt.",
+    "cite": "Fla. Stat. § 206.9941(4)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "Solvents consumed in the manufacture or production"
+   },
+   {
+    "statement": "Mixture exclusions require evidence from producer or importer.",
+    "cite": "Fla. Stat. § 206.9935(2)(c)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "bear the burden of demonstrating"
+   }
+  ],
+  "payer": "Licensed producer or importer remits to Florida, including the terminal supplier owning the product before rack removal. Non-final purchasers lacking tax-paid documentation must pay directly.",
+  "period": "DR-904 net taxable units by product and levy monthly, due first and payable by next 20th unless less frequent reporting authorized.",
+  "dates": "Changes take effect first day of month after 30 days’ notification to Revenue. DR-904 and 2027 fuel chart show high rates.",
+  "rounding": "silent",
+  "two_readings": [],
+  "missing_from_archive": [
+   "Agency fund determinations, rate-change notices and prior rate history for any change after the archived schedules."
+  ]
+ },
+ {
+  "id": "FloridaInlandProtectionTax",
+  "amount": [
+   {
+    "fact": "Use 42 US gallons at 60°F per barrel.",
+    "cite": "Fla. Stat. § 206.9925(2)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "42 U.S. gallons at 60°F"
+   },
+   {
+    "fact": "An active levy uses 30 cents per barrel in the $100–150 million band.",
+    "cite": "Fla. Stat. § 206.9935(3)(b)1.a",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "Thirty cents if the unobligated balance of the fund is between $100 million and $150 million"
+   },
+   {
+    "fact": "Use 60 cents strictly between $50 million and $100 million.",
+    "cite": "Fla. Stat. § 206.9935(3)(b)1.b",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "Sixty cents if the unobligated balance of the fund is above $50 million, but below $100 million"
+   },
+   {
+    "fact": "Use 80 cents at or below $50 million.",
+    "cite": "Fla. Stat. § 206.9935(3)(b)1.c",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "Eighty cents if the unobligated balance of the fund is $50 million or less"
+   },
+   {
+    "fact": "Above $150 million discontinue until balance reaches $100 million.",
+    "cite": "Fla. Stat. § 206.9935(3)(b)3",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "exceeds $150 million"
+   },
+   {
+    "fact": "The 2027 chart publishes $0.80 per barrel and a limited-precision $0.01904 per gallon equivalent.",
+    "cite": "2027 fuel chart, pollutants",
+    "file": "law/florida/pubs/TIP_26B05-04.txt",
+    "quote": "206.9935(3) $0.80 $0.01904"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "A covered pollutant is produced in Florida or brought into Florida.",
+    "cite": "Fla. Stat. § 206.9935(3)(a)1",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "producing in, importing into, or causing to be imported into this state"
+   },
+   {
+    "statement": "Product qualifies under the statutory definitions excluding LPG, medicinal oils, waxes and products for body application, hygiene or ingestion.",
+    "cite": "Fla. Stat. § 206.9925(7)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "excludes liquefied petroleum gas, medicinal oils, and waxes"
+   },
+   {
+    "statement": "Inland tax applies once using motor fuel procedures.",
+    "cite": "Fla. Stat. § 206.9935(3)(a)2",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "only once on each barrel of pollutant produced in or imported into this state"
+   },
+   {
+    "statement": "Use annual official unobligated balance with reservations excluded, adjusted for forecasts, appropriations and budget.",
+    "cite": "Fla. Stat. § 206.9935(3)(b)4",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "shall exclude any required reservations of fund balance"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "Qualifying pre-rack equal exchanges or loans and same-owner terminal transfers are outside first sale.",
+    "cite": "Fla. Stat. § 206.9935(4)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "exchanges or loans, gallon-for-gallon"
+   },
+   {
+    "statement": "Licensed first-storage petroleum exports are exempt from water and inland taxes.",
+    "cite": "Fla. Stat. § 206.9941(2)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "exported from the first storage facility"
+   },
+   {
+    "statement": "Qualifying licensed first-storage interstate or foreign marine bunkering escapes water and inland taxes.",
+    "cite": "Fla. Stat. § 206.9941(7)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "marine vessels engaged in interstate or foreign commerce"
+   },
+   {
+    "statement": "Later qualifying export, bunkering or processing credits and refunds require proof.",
+    "cite": "Fla. Stat. § 206.9942(7)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "affirmatively demonstrate to the satisfaction of the department"
+   },
+   {
+    "statement": "Inland excludes grades 5 and 6 residual oils, marine bunkering intermediate fuel oil of viscosity at least 30, asphalt oil and petrochemical feedstocks.",
+    "cite": "Fla. Stat. § 206.9941(1)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "grades No. 5 and No. 6 residual oils"
+   },
+   {
+    "statement": "Pesticides, ammonia, chlorine and their derivatives are inland-exempt.",
+    "cite": "Fla. Stat. § 206.9941(1)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "pesticides, ammonia, chlorine, and derivatives thereof"
+   },
+   {
+    "statement": "Solvents, motor oil and lubricants escape coastal and inland taxes.",
+    "cite": "Fla. Stat. § 206.9941(5)",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "Solvents, motor oil, and lubricants are exempt"
+   },
+   {
+    "statement": "Hold changes at least six months unless a higher rate is required.",
+    "cite": "Fla. Stat. § 206.9935(3)(b)2",
+    "file": "law/florida/statutes/txt/ch206.txt",
+    "quote": "minimum of 6 months"
+   }
+  ],
+  "payer": "Licensed producer or importer remits to Florida, including the terminal supplier owning the product before rack removal. Non-final purchasers lacking tax-paid documentation must pay directly.",
+  "period": "DR-904 net taxable units by product and levy monthly, due first and payable by next 20th unless less frequent reporting authorized.",
+  "dates": "First day of month after 30 days’ notification to Revenue. Printed schedules show 80 cents.",
+  "rounding": "silent",
+  "two_readings": [
+   "‘Between’ could exclude the endpoints or include them. Adjacent strict thresholds support including both while active.",
+   "A jump from above $150 million to below $100 million may count as reaching $100 million or require exact equality under a literal reading."
+  ],
+  "missing_from_archive": [
+   "Agency fund determinations, rate-change notices and prior rate history for any change after the archived schedules."
+  ]
+ },
+ {
+  "id": "FloridaPerchloroethyleneTax",
+  "amount": [
+   {
+    "fact": "Charge $5 per taxable gallon.",
+    "cite": "Fla. Stat. § 376.75(1)",
+    "file": "law/florida/statutes/txt/ch376.txt",
+    "quote": "$5 per gallon"
+   },
+   {
+    "fact": "The printed schedule also charges general solvent water tax of 5.9 cents per gallon when applicable.",
+    "cite": "DR-904 schedule A",
+    "file": "law/florida/pubs/dr904.txt",
+    "quote": "5.9 cents per gallon as a solvent and $5.00 per gallon when"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "A Florida sale to a Florida drycleaning facility or an import by one is covered.",
+    "cite": "Fla. Stat. § 376.75(1)",
+    "file": "law/florida/statutes/txt/ch376.txt",
+    "quote": "to a drycleaning facility located in this state or the import of perchloroethylene into this state by a drycleaning facility"
+   },
+   {
+    "statement": "Facility status includes solvent-using laundries and current or former qualifying commercial drycleaners.",
+    "cite": "Fla. Stat. § 376.301(15)",
+    "file": "law/florida/statutes/txt/ch376.txt",
+    "quote": "includes laundry facilities that use drycleaning solvents"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "Current or former uniform rental or linen supply operations are excluded from the facility definition.",
+    "cite": "Fla. Stat. § 376.301(15)",
+    "file": "law/florida/statutes/txt/ch376.txt",
+    "quote": "uniform rental company or a linen supply company"
+   },
+   {
+    "statement": "A sworn transferee certificate of no facility ownership or operation or no Florida drycleaning use can rebut presumed taxability.",
+    "cite": "Fla. Stat. § 376.75(6)",
+    "file": "law/florida/statutes/txt/ch376.txt",
+    "quote": "certificate signed under penalty of perjury"
+   },
+   {
+    "statement": "Exclude this charge from sales and use tax.",
+    "cite": "Fla. Stat. § 376.75(1)",
+    "file": "law/florida/statutes/txt/ch376.txt",
+    "quote": "not subject to sales and use tax"
+   },
+   {
+    "statement": "No sales tax dealer credit or estimated sales tax inclusion applies.",
+    "cite": "Fla. Stat. § 376.75(9)(a)",
+    "file": "law/florida/statutes/txt/ch376.txt",
+    "quote": "nor shall the dealer’s credit"
+   }
+  ],
+  "payer": "Seller or importer remits to Florida. Facility buyer must document prior payment or pay directly.",
+  "period": "Monthly, due first and payable by next 20th. Authorized quarterly, semiannual or annual reporting at prior corresponding totals up to $100, $200 or $400.",
+  "dates": "Since October 1, 1994, including 2026–27.",
+  "rounding": "silent",
+  "two_readings": [],
+  "missing_from_archive": []
+ },
+ {
+  "id": "FloridaOilTax",
+  "amount": [
+   {
+    "fact": "Use 42-gallon barrels at 60°F net of tested sediment, water and impurities.",
+    "cite": "Fla. Stat. § 211.01(1)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "42 U.S. gallons of 231 cubic inches per gallon"
+   },
+   {
+    "fact": "Value unrefined oil at wellhead using comparable local quality prices for barter, non-wellhead or unrepresentative sales.",
+    "cite": "Fla. Stat. § 211.02(2)(a)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "sale price or market price of a barrel of oil at the mouth of the well"
+   },
+   {
+    "fact": "Deduct covered delivery charges for delivered-price sales.",
+    "cite": "Fla. Stat. § 211.02(2)(b)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "charges prepaid by the producer or included in the invoice price for delivery"
+   },
+   {
+    "fact": "Exclude federal production taxes to the extent they give no credit or deduction for Florida tax.",
+    "cite": "Fla. Stat. § 211.02(2)(c)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "wellhead or other production taxes imposed by the United States"
+   },
+   {
+    "fact": "Small-well oil bears 5% of gross value.",
+    "cite": "Fla. Stat. § 211.02(1)(a)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "Small well oil, 5 percent of gross value"
+   },
+   {
+    "fact": "Other ordinary oil bears 8%.",
+    "cite": "Fla. Stat. § 211.02(1)(c)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "All other oil, 8 percent of gross value"
+   },
+   {
+    "fact": "Add 12.5% on qualifying escaped oil, held in escrow for 12 months for royalty claims.",
+    "cite": "Fla. Stat. § 211.04(1)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "additional amount equal to 12.5 percent of the gross value"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "Florida oil is severed for sale, transport, storage, profit or commercial use and saved or sold, including royalty interests regardless of delivery destination.",
+    "cite": "Fla. Stat. § 211.02",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "severs oil in the state for sale, transport, storage, profit, or commercial use"
+   },
+   {
+    "statement": "Small-well status requires under 100 barrels daily counting only actual production days in that month for that well.",
+    "cite": "Fla. Stat. § 211.01(21)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "less than 100 barrels of oil per day"
+   },
+   {
+    "statement": "The addition requires unidentified well source on monthly report and escaped oil recovered from streams, lakes, ravines or other natural depressions.",
+    "cite": "Fla. Stat. § 211.04(1)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "does not disclose the actual source"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "Onshore same-lease or same-unit operations use is exempt.",
+    "cite": "Fla. Stat. § 211.027(1)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "lease operations on the lease or unit where produced"
+   },
+   {
+    "statement": "Exclude qualifying imported gas-phase hydrocarbons stored in permitted facilities and recovered as liquids.",
+    "cite": "Fla. Stat. § 211.02(7)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "later recovered as a liquid hydrocarbon"
+   },
+   {
+    "statement": "Tertiary and mature recovery follow a separate tier schedule.",
+    "cite": "Fla. Stat. § 211.02(1)(b)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "tertiary oil and mature field recovery oil"
+   }
+  ],
+  "payer": "Producer owes by ownership at severance. Operator withholds and remits to Florida unless direct-owner payment contract shifts withholding to purchaser.",
+  "period": "Monthly by county and production class, payable by next 25th. DR-145 credits reduce combined gross tax separately.",
+  "dates": "2026 and 2027 under the archived statute, with no stated sunset.",
+  "rounding": "DR-145 rounds value per barrel to nearest hundredth before extension.",
+  "two_readings": [
+   "Section 211.01 tests actual production on producing days while Rule 12B-7.004(1)(b) describes capacity below 100 barrels per day.",
+   "The definition may test average daily output over producing days or require every producing day below 100."
+  ],
+  "missing_from_archive": []
+ },
+ {
+  "id": "FloridaTieredOilTax",
+  "amount": [
+   {
+    "fact": "Use 42-gallon barrels at 60°F net of tested sediment, water and impurities.",
+    "cite": "Fla. Stat. § 211.01(1)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "42 U.S. gallons of 231 cubic inches per gallon"
+   },
+   {
+    "fact": "Value unrefined oil at wellhead using comparable local quality prices for barter, non-wellhead or unrepresentative sales.",
+    "cite": "Fla. Stat. § 211.02(2)(a)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "sale price or market price of a barrel of oil at the mouth of the well"
+   },
+   {
+    "fact": "Deduct covered delivery charges for delivered-price sales.",
+    "cite": "Fla. Stat. § 211.02(2)(b)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "charges prepaid by the producer or included in the invoice price for delivery"
+   },
+   {
+    "fact": "Exclude federal production taxes to the extent they give no credit or deduction for Florida tax.",
+    "cite": "Fla. Stat. § 211.02(2)(c)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "wellhead or other production taxes imposed by the United States"
+   },
+   {
+    "fact": "Apply 1% to the first $60 of value per barrel.",
+    "cite": "12B-7.004(1)(c)1",
+    "file": "law/florida/rules/12B-7.004.txt",
+    "quote": "1 percent of the gross value of oil $60 and below"
+   },
+   {
+    "fact": "Apply 7% on the next $19.99 per barrel.",
+    "cite": "12B-7.004(1)(c)4",
+    "file": "law/florida/rules/12B-7.004.txt",
+    "quote": "200 barrels x $19.99 x 7%"
+   },
+   {
+    "fact": "Apply 9% starting with the cent at $80, so a $90 barrel has $10.01 in this tier.",
+    "cite": "12B-7.004(1)(c)4",
+    "file": "law/florida/rules/12B-7.004.txt",
+    "quote": "200 barrels x $10.01 x 9%"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "Florida oil is severed for sale, transport, storage, profit or commercial use and saved or sold, including royalty interests regardless of delivery destination.",
+    "cite": "Fla. Stat. § 211.02",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "severs oil in the state for sale, transport, storage, profit, or commercial use"
+   },
+   {
+    "statement": "The tertiary branch covers only incremental barrels from actual qualified enhanced recovery above continued maximum feasible prior production.",
+    "cite": "Fla. Stat. § 211.02(3)(a)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "excess barrels of oil produced, or estimated to be produced"
+   },
+   {
+    "statement": "The alternative mature branch requires a new well starting after July 1, 2012 in a field discovered before 1981.",
+    "cite": "Fla. Stat. § 211.02(4)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "new wells that begin production after July 1, 2012, in fields that were discovered prior to 1981"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "Onshore same-lease or same-unit operations use is exempt.",
+    "cite": "Fla. Stat. § 211.027(1)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "lease operations on the lease or unit where produced"
+   },
+   {
+    "statement": "Exclude qualifying imported gas-phase hydrocarbons stored in permitted facilities and recovered as liquids.",
+    "cite": "Fla. Stat. § 211.02(7)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "later recovered as a liquid hydrocarbon"
+   },
+   {
+    "statement": "Small wells are separately classified.",
+    "cite": "Fla. Stat. § 211.02(1)(a)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "Small well oil, 5 percent"
+   }
+  ],
+  "payer": "Producer owes by ownership at severance. Operator withholds and remits to Florida unless direct-owner payment contract shifts withholding to purchaser.",
+  "period": "Monthly by county and production class, payable by next 25th. DR-145 credits reduce combined gross tax separately.",
+  "dates": "Mature-field cutoff is strictly after July 1, 2012. Tier schedule applies in 2026–27.",
+  "rounding": "DR-145 rounds value per barrel to nearest hundredth before extension.",
+  "two_readings": [
+   "Statutory gross-value wording can suggest one rate on the entire barrel versus marginal tiers. Rule and DR-145 examples explicitly use marginal tiers.",
+   "A well meeting small and recovery tests could fit either category, with no express priority in the rate list."
+  ],
+  "missing_from_archive": []
+ },
+ {
+  "id": "FloridaGasProductionTax",
+  "amount": [
+   {
+    "fact": "One Mcf is 1,000 cubic feet at statutory conditions.",
+    "cite": "Fla. Stat. § 211.01(10)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "1000 cubic feet"
+   },
+   {
+    "fact": "Correct full meter volume to 60°F and 14.65 psia.",
+    "cite": "Fla. Stat. § 211.01(4)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "60 degrees Fahrenheit and a base pressure of 14.65 pounds per square inch absolute"
+   },
+   {
+    "fact": "Use $0.171 per Mcf through June 2026.",
+    "cite": "TIP 25B07-02",
+    "file": "law/florida/pubs/TIP_25B07-02.txt",
+    "quote": "Effective July 1, 2025 $0.171 per MCF"
+   },
+   {
+    "fact": "Use $0.203 per Mcf from July 2026 through June 2027.",
+    "cite": "TIP 26B07-02",
+    "file": "law/florida/pubs/TIP_26B07-02.txt",
+    "quote": "Effective July 1, 2026 $0.203 per MCF"
+   },
+   {
+    "fact": "Monthly estimated remittance is 90% of the estimate, distinct from quarterly tax.",
+    "cite": "Fla. Stat. § 211.075(3)(a)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "90 percent of the estimated tax"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "Florida gas is produced and sold or used, measured when identifiable and transportable, including royalties.",
+    "cite": "Fla. Stat. § 211.025(1)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "gas produced and sold or used by a producer during the month"
+   },
+   {
+    "statement": "Only native Florida gas qualifies, excluding imported injected storage gas.",
+    "cite": "Fla. Stat. § 211.025(6)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "applies only to native gas"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "Casinghead gas counts but hydrogen sulfide and recovered sulfur do not.",
+    "cite": "Fla. Stat. § 211.01(7)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "excludes any hydrogen sulfide gas or sulfur"
+   },
+   {
+    "statement": "Onshore same-lease or unit operations use is exempt.",
+    "cite": "Fla. Stat. § 211.027(1)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "lease operations on the lease or unit where produced"
+   },
+   {
+    "statement": "Onshore gas reinjected in its producing field is exempt even on another lease.",
+    "cite": "Fla. Stat. § 211.027(2)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "Gas returned to a horizon or horizons in the field where produced"
+   },
+   {
+    "statement": "Unsold onshore gas directly vented or flared is exempt.",
+    "cite": "Fla. Stat. § 211.027(3)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "vented or flared directly into the atmosphere"
+   },
+   {
+    "statement": "Purchaser withholds instead of operator on direct-owner payment contracts.",
+    "cite": "Fla. Stat. § 211.09(1)(c)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "contracts requiring the purchaser to pay the owners of the taxable products directly"
+   }
+  ],
+  "payer": "Producer owes by ownership at severance. Operator withholds and remits to Florida unless direct-owner payment contract shifts withholding to purchaser.",
+  "period": "Monthly production by county, 90% estimated tax by next 25th, quarterly settlement by 25th of second following month under section 211.075.",
+  "dates": "Fiscal rates July 1, 2025–June 30, 2026 and July 1, 2026–June 30, 2027.",
+  "rounding": "TIPs publish rates to $0.001 per Mcf. Final tax rounding silent.",
+  "two_readings": [],
+  "missing_from_archive": [
+   "Rate notice for July 2027–June 2028."
+  ]
+ },
+ {
+  "id": "FloridaSulfurProductionTax",
+  "amount": [
+   {
+    "fact": "Measure sulfur in 2,240-pound long tons.",
+    "cite": "Fla. Stat. § 211.01(9)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "2240 pounds"
+   },
+   {
+    "fact": "Published rate is $6.38 per long ton through June 2026.",
+    "cite": "TIP 25B07-02",
+    "file": "law/florida/pubs/TIP_25B07-02.txt",
+    "quote": "Effective July 1, 2025 $6.38 per ton"
+   },
+   {
+    "fact": "Published rate is $6.31 per long ton from July 2026 through June 2027.",
+    "cite": "TIP 26B07-02",
+    "file": "law/florida/pubs/TIP_26B07-02.txt",
+    "quote": "Effective July 1, 2026 $6.31 per ton"
+   },
+   {
+    "fact": "Statute states a $2.71 base before the fiscal adjustment.",
+    "cite": "Fla. Stat. § 211.026(2)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "$2.71 per long ton"
+   },
+   {
+    "fact": "The department instead uses $2.43 before adjustment.",
+    "cite": "TIP 26B07-02",
+    "file": "law/florida/pubs/TIP_26B07-02.txt",
+    "quote": "$2.43 (Base Rate)"
+   },
+   {
+    "fact": "Monthly estimated remittance is 90% of the estimate, distinct from quarterly tax.",
+    "cite": "Fla. Stat. § 211.075(3)(a)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "90 percent of the estimated tax"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "Sulfur is recovered from hydrogen sulfide in Florida oil or gas well production.",
+    "cite": "Fla. Stat. § 211.026(1)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "from the hydrogen sulfide gas contained in oil or gas production from a well"
+   },
+   {
+    "statement": "Measure when molten and elemental and capable of sale, delivery, transport or storage.",
+    "cite": "Fla. Stat. § 211.026(1)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "in its molten, elemental state"
+   },
+   {
+    "statement": "Accrual follows gas severance and covers royalties even for deliveries outside Florida.",
+    "cite": "Fla. Stat. § 211.026",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "time of severance of the gas from which the sulfur is produced"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "The onshore operations exemption names oil or gas, without extending it expressly to sulfur.",
+    "cite": "Fla. Stat. § 211.027(1)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "Oil or gas production used for lease operations"
+   },
+   {
+    "statement": "Purchaser withholds instead of operator on direct-owner payment contracts.",
+    "cite": "Fla. Stat. § 211.09(1)(c)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "contracts requiring the purchaser to pay the owners of the taxable products directly"
+   }
+  ],
+  "payer": "Producer owes by ownership at severance. Operator withholds and remits to Florida unless direct-owner payment contract shifts withholding to purchaser.",
+  "period": "Monthly production by county, 90% estimated tax by next 25th, quarterly settlement by 25th of second following month under section 211.075.",
+  "dates": "Fiscal rates July 1, 2025–June 30, 2026 and July 1, 2026–June 30, 2027.",
+  "rounding": "TIPs publish cents per ton. Final tax rounding silent.",
+  "two_readings": [
+   "Both TIPs and the handbook use a $2.43 base, while the archived statute says $2.71. Indexing the statutory base gives different results.",
+   "Rule 12B-7.004(3) refers to sulfur sold or used while the statute and DR-144 measure all qualifying production or recovery."
+  ],
+  "missing_from_archive": [
+   "Rate notice for July 2027–June 2028.",
+   "Authority reconciling the two sulfur base rates."
+  ]
+ },
+ {
+  "id": "FloridaSolidMineralsTax",
+  "amount": [
+   {
+    "fact": "Apply 8% to total taxable severance value after exemptions.",
+    "cite": "Fla. Stat. § 211.31(1)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "8 percent of the value at the point of severance"
+   },
+   {
+    "fact": "Use sales or true market price at severance.",
+    "cite": "Fla. Stat. § 211.30(5)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "sales price or true market price"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "A producer extracts covered minerals from Florida soil or water for commercial use.",
+    "cite": "Fla. Stat. § 211.30(2)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "extraction or withdrawal from the soil or water of this state"
+   },
+   {
+    "statement": "The measurement point is where kind and quality are identifiable and transport for use or processing is possible.",
+    "cite": "Fla. Stat. § 211.30(6)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "identifiable as to kind and quality and is capable of being transported"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "Florida governmental agency sales including cities and counties are exempt.",
+    "cite": "Fla. Stat. § 211.3108(1)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "sold to governmental agencies in this state"
+   },
+   {
+    "statement": "Owner extraction to improve the same site qualifies only with a government-approved restoration or reclamation program.",
+    "cite": "Fla. Stat. § 211.3108(3)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "extracted by the owner of the site of severance for the purpose of improving the site"
+   },
+   {
+    "statement": "Live shellfish are excluded.",
+    "cite": "Fla. Stat. § 211.30(1)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "shells (excluding live shellfish)"
+   },
+   {
+    "statement": "Phosphate rock and heavy minerals follow tonnage rules.",
+    "cite": "Fla. Stat. § 211.31(1)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "except phosphate rock and heavy minerals"
+   },
+   {
+    "statement": "Exclude other solid minerals on which Florida chapter 212 tax is ultimately paid.",
+    "cite": "Fla. Stat. § 211.3108(2)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "sales tax is ultimately paid to the state"
+   },
+   {
+    "statement": "Exclude minerals severed solely for direct agricultural application from this value-based tax.",
+    "cite": "Fla. Stat. § 211.3108(4)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "severed solely for direct application in agricultural uses"
+   }
+  ],
+  "payer": "Producer pays Florida Department of Revenue.",
+  "period": "Calendar-year production, four estimated installments and annual DR-142 settlement by following April 1.",
+  "dates": "2026 and 2027 under the archived statute, with no stated sunset.",
+  "rounding": "silent",
+  "two_readings": [
+   "DR-142 line 12b says sales tax imposed, while section 211.3108(2) says ultimately paid. A billed but unremitted tax could differ."
+  ],
+  "missing_from_archive": []
+ },
+ {
+  "id": "FloridaMineralTonnageTax",
+  "amount": [
+   {
+    "fact": "Use short tons of 2,000 pounds.",
+    "cite": "Fla. Stat. § 211.30(19)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "2,000 pounds"
+   },
+   {
+    "fact": "Phosphate is $1.61 per bone-dry ton in 2026 and under standing law in 2027.",
+    "cite": "Fla. Stat. § 211.3103(2)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "$1.61 per ton severed"
+   },
+   {
+    "fact": "Heavy minerals use $1.34 per bone-dry ton times the annual adjustment based on five-year titanium dioxide producer prices.",
+    "cite": "Fla. Stat. § 211.3106(2)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "base rate of $1.34 per ton severed"
+   },
+   {
+    "fact": "Heavy minerals use the carried-forward $3.80 per ton in 2026.",
+    "cite": "TIP 26B07-01",
+    "file": "law/florida/pubs/TIP_26B07-01.txt",
+    "quote": "January 1, 2026 – December 31, 2026 $3.80 per ton"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "A producer extracts covered minerals from Florida soil or water for commercial use.",
+    "cite": "Fla. Stat. § 211.30(2)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "extraction or withdrawal from the soil or water of this state"
+   },
+   {
+    "statement": "Measure phosphate at the wet rock bin and heavy minerals at production dredge discharge, using bone-dry weight in both cases.",
+    "cite": "Fla. Stat. § 211.30(6)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "wet rock bin"
+   },
+   {
+    "statement": "Covered marine phosphate deposits include pebble concentrates but exclude colloidal phosphatic clays.",
+    "cite": "Fla. Stat. § 211.30(9)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "fluorapatite as the dominant phosphatic mineral"
+   },
+   {
+    "statement": "Heavy minerals must occur with sand deposits and have specific gravity at least 2.8.",
+    "cite": "Fla. Stat. § 211.30(10)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "specific gravity of not less than 2.8"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "Florida governmental agency sales including cities and counties are exempt.",
+    "cite": "Fla. Stat. § 211.3108(1)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "sold to governmental agencies in this state"
+   },
+   {
+    "statement": "Owner extraction to improve the same site qualifies only with a government-approved restoration or reclamation program.",
+    "cite": "Fla. Stat. § 211.3108(3)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "extracted by the owner of the site of severance for the purpose of improving the site"
+   },
+   {
+    "statement": "Payment of sales tax does not exempt either tonnage class.",
+    "cite": "Fla. Stat. § 211.3108(2)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "except phosphate rock and heavy minerals"
+   },
+   {
+    "statement": "Sole direct agricultural use can exempt heavy minerals but not phosphate rock.",
+    "cite": "Fla. Stat. § 211.3108(4)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "except phosphate rock"
+   },
+   {
+    "statement": "When the index cannot be calculated or ceases, substitute a comparable index by rule or carry prior rate if none exists.",
+    "cite": "Fla. Stat. § 211.3106(3)(e)",
+    "file": "law/florida/statutes/txt/ch211.txt",
+    "quote": "If there is no comparable index"
+   }
+  ],
+  "payer": "Producer pays Florida Department of Revenue.",
+  "period": "Calendar-year production, four estimated installments and annual DR-142 settlement by following April 1.",
+  "dates": "Calendar 2026 heavy rate expressly confirmed, 2027 requires its annual determination. Temporary phosphate $1.80 ended in 2022.",
+  "rounding": "TIP shows heavy rate to cents. No specific rounding of production found.",
+  "two_readings": [
+   "DR-142 shows exemption lines on Schedule III only, while statute applies government and site-improvement exemptions to the entire part."
+  ],
+  "missing_from_archive": [
+   "2027 heavy minerals rate determination and guidance for tonnage exemptions on DR-142."
+  ]
+ },
+ {
+  "id": "MiamiDadeLakeBeltFee",
+  "amount": [
+   {
+    "fact": "Charge $0.05 per qualifying ton of limerock and sand.",
+    "cite": "Fla. Stat. § 373.41492(2)",
+    "file": "law/florida/statutes/txt/ch373.txt",
+    "quote": "5 cents per ton beginning on January 1, 2018, and thereafter"
+   },
+   {
+    "fact": "Deduct department-issued fee credit memos in computing the net return.",
+    "cite": "DR-146 line 4",
+    "file": "law/florida/pubs/dr146.txt",
+    "quote": "Less DOR Credit Memo"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "The miner is in the extraction business.",
+    "cite": "Fla. Stat. § 373.41492(2)",
+    "file": "law/florida/statutes/txt/ch373.txt",
+    "quote": "engages in the business of extracting limerock or sand"
+   },
+   {
+    "statement": "Check the exact statutory Lake Belt boundary with its added and removed sections or the specific fee extensions.",
+    "cite": "Fla. Stat. § 373.4149(3)",
+    "file": "law/florida/statutes/txt/ch373.txt",
+    "quote": "bounded by the Ronald Reagan Turnpike to the east"
+   },
+   {
+    "statement": "The fee area adds the east halves of 24 and 25 and all of 35 and 36 in Township 53 South Range 39 East.",
+    "cite": "Fla. Stat. § 373.41492(2)",
+    "file": "law/florida/statutes/txt/ch373.txt",
+    "quote": "east one-half of sections 24 and 25 and all of sections 35 and 36, Township 53 South, Range 39 East"
+   },
+   {
+    "statement": "Sales from covered properties include incorporated material in aggregate, asphalt, cement and concrete.",
+    "cite": "Fla. Stat. § 373.41492(2)",
+    "file": "law/florida/statutes/txt/ch373.txt",
+    "quote": "raw, processed, or manufactured form"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "Use within the extracting mine is exempt.",
+    "cite": "Fla. Stat. § 373.41492(2)",
+    "file": "law/florida/statutes/txt/ch373.txt",
+    "quote": "used within the mine from which the limerock or sand is extracted"
+   },
+   {
+    "statement": "No separate six-cent water treatment plant fee remains.",
+    "cite": "Fla. Stat. § 373.41492(2)",
+    "file": "law/florida/statutes/txt/ch373.txt",
+    "quote": "expires July 1, 2018"
+   },
+   {
+    "statement": "No dealer collection credit or inclusion in estimated sales tax applies.",
+    "cite": "Fla. Stat. § 373.41492(4)(a)",
+    "file": "law/florida/statutes/txt/ch373.txt",
+    "quote": "dealer’s credit for collecting taxes or fees"
+   }
+  ],
+  "payer": "Selling miner, subsidiary or affiliate separately invoices and collects from purchaser and remits to Florida.",
+  "period": "DR-146 totals tons extracted and sold or transferred during the month, normally due by next 20th with weekend and holiday extension.",
+  "dates": "Current mitigation rate since January 1, 2018, covering 2026–27. Index escalation ended in 2011.",
+  "rounding": "silent",
+  "two_readings": [
+   "Section 373.41492(2) refers to extraction and sale, Rule 12B-7.030 says extraction and DR-146 includes transfers. Unsold inventory and no-price transfers require distinguishing these triggers.",
+   "The findings in subsection (1) describe broader sections than the operative geography in (2). Use the levy language with section 373.4149(3)."
+  ],
+  "missing_from_archive": []
+ },
+ {
+  "id": "FloridaEvergladesFarmTax",
+  "amount": [
+   {
+    "fact": "Use taxable acreage by parcel including portions of acres.",
+    "cite": "Fla. Stat. § 373.4592(6)(c)1",
+    "file": "law/florida/statutes/txt/ch373.txt",
+    "quote": "each acre of real property or portion thereof"
+   },
+   {
+    "fact": "The November 2026 notice rate is $25 per acre.",
+    "cite": "Fla. Stat. § 373.4592(6)(c)6",
+    "file": "law/florida/statutes/txt/ch373.txt",
+    "quote": "November 2014 through November 2026, $25 per acre"
+   },
+   {
+    "fact": "The November 2027 notice rate is $20 per acre.",
+    "cite": "Fla. Stat. § 373.4592(6)(c)6",
+    "file": "law/florida/statutes/txt/ch373.txt",
+    "quote": "November 2027 through 2029, $20 per acre"
+   },
+   {
+    "fact": "The older incentive provisions name a $24.89 minimum subject to adjustment.",
+    "cite": "Fla. Stat. § 373.4592(6)(c)4",
+    "file": "law/florida/statutes/txt/ch373.txt",
+    "quote": "less than $24.89 per acre"
+   },
+   {
+    "fact": "If the minimum regime applies, a drop from 1994 roll acres may raise the minimum after district acreage adjustments and accumulated excess offsets.",
+    "cite": "Fla. Stat. § 373.4592(6)(e)",
+    "file": "law/florida/statutes/txt/ch373.txt",
+    "quote": "subtracting the remaining excess tax amount from $12,367,000"
+   }
+  ],
+  "conditions": [
+   {
+    "statement": "Land is within the legally described Everglades Agricultural Area.",
+    "cite": "Fla. Stat. § 373.4592(15)",
+    "file": "law/florida/statutes/txt/ch373.txt",
+    "quote": "DEFINITION OF EVERGLADES AGRICULTURAL AREA"
+   },
+   {
+    "statement": "Private realty has agricultural classification for the agricultural business privilege.",
+    "cite": "Fla. Stat. § 373.4592(6)(a)1",
+    "file": "law/florida/statutes/txt/ch373.txt",
+    "quote": "classified as agricultural under the provisions of chapter 193"
+   }
+  ],
+  "exceptions": [
+   {
+    "statement": "Interests in property owned by the US, Florida or their agencies allowing qualifying agricultural use count even without actual classification.",
+    "cite": "Fla. Stat. § 373.4592(6)(a)2",
+    "file": "law/florida/statutes/txt/ch373.txt",
+    "quote": "whether or not such property is actually classified as agricultural"
+   },
+   {
+    "statement": "Government interests use a separate section 196.31 notice due by next April 1, while ordinary parcels follow chapter 197 including discounts.",
+    "cite": "Fla. Stat. § 373.4592(6)(b)",
+    "file": "law/florida/statutes/txt/ch373.txt",
+    "quote": "due and collected on or prior to the next April 1"
+   },
+   {
+    "statement": "The old incentive credit carryforward ended with the 2013 roll.",
+    "cite": "Fla. Stat. § 373.4592(6)(c)4",
+    "file": "law/florida/statutes/txt/ch373.txt",
+    "quote": "remaining after certification of the Everglades agricultural privilege tax roll for the tax notices mailed in November 2013 shall be canceled"
+   },
+   {
+    "statement": "Vegetable classification requires proof of at least eight months in the year ending the preceding September 30, including sweet corn, and application before July 1.",
+    "cite": "Fla. Stat. § 373.4592(6)(d)",
+    "file": "law/florida/statutes/txt/ch373.txt",
+    "quote": "not less than 8 months for the production of vegetable crops"
+   },
+   {
+    "statement": "Vegetable acreage has special minimum language without incentive credits.",
+    "cite": "Fla. Stat. § 373.4592(6)(d)1",
+    "file": "law/florida/statutes/txt/ch373.txt",
+    "quote": "vegetable acreage shall be the minimum tax"
+   },
+   {
+    "statement": "Qualifying declared extreme natural disasters impairing vegetables defer one year and shift later payments, starting with unpaid current notice for November–March declarations or next notice otherwise.",
+    "cite": "Fla. Stat. § 373.4592(6)(d)2",
+    "file": "law/florida/statutes/txt/ch373.txt",
+    "quote": "deferred for a period of 1 year"
+   },
+   {
+    "statement": "Loss of agricultural status or tax coverage triggers collection of all deferrals on first out-of-scope November notice.",
+    "cite": "Fla. Stat. § 373.4592(6)(d)3",
+    "file": "law/florida/statutes/txt/ch373.txt",
+    "quote": "all deferred amounts must be included"
+   },
+   {
+    "statement": "The C-139 agricultural privilege levy has a separate schedule.",
+    "cite": "Fla. Stat. § 373.4592(7)(c)3",
+    "file": "law/florida/statutes/txt/ch373.txt",
+    "quote": "$1.80 per acre"
+   },
+   {
+    "statement": "The older parcel minimum provision also describes a 50 ppb annual flow-weighted concentration test at each structure, requiring application before July 1.",
+    "cite": "Fla. Stat. § 373.4592(6)(c)5",
+    "file": "law/florida/statutes/txt/ch373.txt",
+    "quote": "50 parts per billion (ppb) of phosphorus at each discharge structure"
+   }
+  ],
+  "payer": "Owner or appropriate lessee or interestholder pays, with county collection for the South Florida Water Management District and separate government-interest billing.",
+  "period": "Annual per parcel by November notice year. Lien begins January 1 of that year.",
+  "dates": "$25 through November 2026, $20 for November 2027–29, $15 for 2030–35 and $10 from 2036.",
+  "rounding": "No explicit acre or money rounding. Historical phosphorus reductions round to whole percentage points.",
+  "two_readings": [
+   "‘Each acre ... or portion thereof’ can mean prorating fractions or charging each started acre.",
+   "The vegetable and phosphorus minimum overrides refer to the older (c)1 schedule, while (c)6 gives later fixed rates below the old minimum. Continuing the minimum versus applying the new schedule changes 2027 results."
+  ],
+  "missing_from_archive": [
+   "District certified annual rolls, minimum determinations and implementation guidance under chapter 40E-63."
+  ]
+ }
+]

@@ -1,0 +1,3057 @@
+[
+  {
+    "id": "ArrowShaftTax",
+    "payer": "The manufacturer, producer, or importer making the first sale.",
+    "period": "Per qualifying shaft on its first sale. Report the quarter’s total on Form 720.",
+    "dates": "The 65-cent rate applies January 1 through December 31, 2026. The 67-cent rate applies January 1 through December 31, 2027.",
+    "rounding": "IRC §4161(b)(2)(C)(ii) rounds the calculated inflation increase to the nearest whole cent as specified there. The published rates are already in whole cents.",
+    "two_readings": [],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "The 2026 rate is $0.65 per qualifying shaft.",
+        "cite": "Rev. Proc. 2025-32 §4.43",
+        "file": "law/federal/pubs/rp-25-32.raw.txt",
+        "quote": "is $0.65 per shaft."
+      },
+      {
+        "fact": "The 2027 rate is $0.67 per qualifying shaft.",
+        "cite": "Rev. Proc. 2026-35 §3.47",
+        "file": "law/federal/pubs/rp-26-35.raw.txt",
+        "quote": "is $0.67 per shaft."
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The sale is the first sale by the manufacturer, producer, or importer, including a shaft incorporated in a product.",
+        "cite": "IRC §4161(b)(2)(A)",
+        "file": "law/federal/usc/sections/s4161.txt",
+        "quote": "whether sold separately or incorporated as part of a finished or unfinished product"
+      },
+      {
+        "statement": "The shaft is for an arrow measuring at least 18 inches when assembled, or for a shorter arrow suitable for a bow with at least 30 pounds of peak draw weight.",
+        "cite": "IRC §4161(b)(1)(A), (2)(A)",
+        "file": "law/federal/usc/sections/s4161.txt",
+        "quote": "measures less than 18 inches overall in length but is suitable for use with a bow described in paragraph (1)(A)"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "A shaft made entirely of natural wood is exempt only if it has no laminations or artificial spine enhancement and the assembled arrow is no more than 5/16 inch in diameter and unsuitable for a qualifying bow.",
+        "cite": "IRC §4161(b)(2)(B)",
+        "file": "law/federal/usc/sections/s4161.txt",
+        "quote": "measures 5⁄16 of an inch or less in diameter, and (ii) is not suitable for use with a bow described in paragraph (1)(A)."
+      }
+    ]
+  },
+  {
+    "id": "FirearmsAmmunitionTax",
+    "payer": "The manufacturer, producer, or importer making the taxable sale.",
+    "period": "Tax is determined on each sale or deemed sale. The small-producer firearm count is for the calendar year across the controlled group.",
+    "dates": "The NFA coordination amendment applies starting January 1, 2026. The archived rates apply in 2026 and 2027.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "Pistols and revolvers are taxed at 10% of the taxable price.",
+        "cite": "IRC §4181",
+        "file": "law/federal/usc/sections/s4181.txt",
+        "quote": "Articles taxable at 10 percent— Pistols. Revolvers."
+      },
+      {
+        "fact": "Other firearms, shells, and cartridges are taxed at 11% of the taxable price.",
+        "cite": "IRC §4181",
+        "file": "law/federal/usc/sections/s4181.txt",
+        "quote": "Articles taxable at 11 percent— Firearms (other than pistols and revolvers). Shells, and cartridges."
+      },
+      {
+        "fact": "A retail, consignment, or below-market non-arm’s-length sale can require a constructive sale price.",
+        "cite": "IRC §4216(b)(1); 27 CFR §53.95(a)",
+        "file": "law/federal/cfr/t27/part53.txt",
+        "quote": "the conditions that require the Secretary to construct a sale price"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The taxable sale is by the manufacturer, producer, or importer.",
+        "cite": "IRC §4181",
+        "file": "law/federal/usc/sections/s4181.txt",
+        "quote": "upon the sale by the manufacturer, producer, or importer"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "The fewer-than-50 annual exemption covers firearms, pistols, and revolvers across the controlled group and the exemption does not extend to ammunition.",
+        "cite": "IRC §4182(c)",
+        "file": "law/federal/usc/sections/s4182.txt",
+        "quote": "less than an aggregate of 50 of such articles during the calendar year."
+      },
+      {
+        "statement": "A firearm escapes this tax if its NFA transfer tax has been paid or if it falls in the NFA zero-rate transfer category.",
+        "cite": "IRC §4182(a)",
+        "file": "law/federal/usc/sections/s4182.txt",
+        "quote": "shall be deemed to be a firearm on which the tax provided by section 5811 has been paid."
+      },
+      {
+        "statement": "Purchases with funds appropriated for the military department are exempt.",
+        "cite": "IRC §4182(b)",
+        "file": "law/federal/usc/sections/s4182.txt",
+        "quote": "purchased with funds appropriated for the military department"
+      }
+    ]
+  },
+  {
+    "id": "NfaTransferMakingTax",
+    "payer": "The transferor pays the transfer tax. The maker pays the making tax.",
+    "period": "Per covered firearm transferred or made.",
+    "dates": "The amended rates apply to calendar quarters beginning January 1, 2026, and later.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "The transfer rate is $200 per machinegun or destructive device and $0 for other firearms within the NFA definition.",
+        "cite": "IRC §5811(a)",
+        "file": "law/federal/usc/sections/s5811.txt",
+        "quote": "$200 for each firearm transferred in the case of a machinegun or a destructive device"
+      },
+      {
+        "fact": "The making rate is $200 per machinegun or destructive device and $0 for other firearms within the NFA definition.",
+        "cite": "IRC §5821(a)",
+        "file": "law/federal/usc/sections/s5821.txt",
+        "quote": "$200 for each firearm made in the case of a machinegun or a destructive device"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The article falls within the NFA’s own statutory firearm definition, which excludes antique firearms.",
+        "cite": "IRC §5845(a)",
+        "file": "law/federal/usc/sections/s5845.txt",
+        "quote": "The term “firearm” shall not include an antique firearm"
+      },
+      {
+        "statement": "A transfer can be a lease, loan, or gift without a sale.",
+        "cite": "IRC §5845(j)",
+        "file": "law/federal/usc/sections/s5845.txt",
+        "quote": "selling, assigning, pledging, leasing, loaning, giving away, or otherwise disposing of."
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "A qualified manufacturer can make a firearm of the type covered by its qualification without the making tax.",
+        "cite": "IRC §5852(c)",
+        "file": "law/federal/usc/sections/s5852.txt",
+        "quote": "the type of firearm which he is qualified to manufacture without payment of the making tax"
+      },
+      {
+        "statement": "A registered firearm can be transferred tax-free between qualifying businesses authorized for the type of firearm.",
+        "cite": "IRC §5852(d)",
+        "file": "law/federal/usc/sections/s5852.txt",
+        "quote": "to any other person qualified under this chapter to manufacture, import, or deal in that type of firearm."
+      },
+      {
+        "statement": "Qualifying transfers to government and qualifying making by or for government can receive a tax exemption.",
+        "cite": "IRC §§5852(a)–(b), 5853",
+        "file": "law/federal/usc/sections/s5852.txt",
+        "quote": "may be made by, or on behalf of, the United States"
+      },
+      {
+        "statement": "An unserviceable firearm transferred as a curio or ornament can be exempt under prescribed requirements.",
+        "cite": "IRC §5852(e)",
+        "file": "law/federal/usc/sections/s5852.txt",
+        "quote": "An unserviceable firearm may be transferred as a curio or ornament without payment of the transfer tax"
+      }
+    ]
+  },
+  {
+    "id": "NfaOccupationalTax",
+    "payer": "The importer, manufacturer, or dealer engaged in a covered US business.",
+    "period": "Full July 1 through June 30 tax year per place of business, including a first year that starts partway through. The receipts test uses the preceding completed income tax year.",
+    "dates": "Applies in 2026 and 2027 under the archived text.",
+    "rounding": "No proration of the tax for a partial year under 27 CFR §479.31(a).",
+    "two_readings": [],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "Importers and manufacturers generally pay $1,000 per place for a year or fraction of a year.",
+        "cite": "IRC §5801(a)(1)",
+        "file": "law/federal/usc/sections/s5801.txt",
+        "quote": "Importers and manufacturers: $1,000 a year or fraction thereof."
+      },
+      {
+        "fact": "Dealers pay $500 per place for a year or fraction of a year.",
+        "cite": "IRC §5801(a)(2)",
+        "file": "law/federal/usc/sections/s5801.txt",
+        "quote": "Dealers: $500 a year or fraction thereof."
+      },
+      {
+        "fact": "The importer or manufacturer rate drops to $500 if gross receipts for the latest qualifying year were below $500,000.",
+        "cite": "IRC §5801(b)(1)",
+        "file": "law/federal/usc/sections/s5801.txt",
+        "quote": "by substituting “$500” for “$1,000”"
+      },
+      {
+        "fact": "The reduced-rate test includes all receipts of the taxpayer and controlled group, annualizes short years, and deducts returns and allowances.",
+        "cite": "27 CFR §479.32a(a)–(d)",
+        "file": "law/federal/cfr/t27/part479.txt",
+        "quote": "All gross receipts of the taxpayer shall be included"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The person is in the US business of importing, manufacturing, or dealing in NFA firearms, including as a pawnbroker.",
+        "cite": "27 CFR §479.31(a)",
+        "file": "law/federal/cfr/t27/part479.txt",
+        "quote": "the business of importing, manufacturing, or dealing in (including pawnbrokers) firearms in the United States"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "A new activity can qualify for the reduced rate before the first income tax year ends, subject to the controlled-group rule.",
+        "cite": "27 CFR §479.32a(a)",
+        "file": "law/federal/cfr/t27/part479.txt",
+        "quote": "proprietors of existing businesses that have not yet ended a taxable year"
+      },
+      {
+        "statement": "An exclusively federal-government business can obtain relief from the tax.",
+        "cite": "27 CFR §479.33(a)",
+        "file": "law/federal/cfr/t27/part479.txt",
+        "quote": "his business is conducted exclusively with, or on behalf of, the United States"
+      },
+      {
+        "statement": "Otherwise contiguous premises under the same proprietorship count as one location even if a street or similar feature divides them.",
+        "cite": "27 CFR §479.31(b)",
+        "file": "law/federal/cfr/t27/part479.txt",
+        "quote": "if the divisions of the premises are otherwise contiguous."
+      },
+      {
+        "statement": "A storage-only location does not add a tax if the principal business location is covered.",
+        "cite": "27 CFR §479.38",
+        "file": "law/federal/cfr/t27/part479.txt",
+        "quote": "may utilize other locations solely for storage of firearms without incurring special (occupational) tax liability"
+      },
+      {
+        "statement": "Different taxable businesses at one location can owe separate taxes, but qualified manufacturers or importers do not incur a separate dealer tax for dealing there.",
+        "cite": "27 CFR §479.39",
+        "file": "law/federal/cfr/t27/part479.txt",
+        "quote": "does not require a qualified manufacturer or importer to qualify as a dealer"
+      }
+    ]
+  },
+  {
+    "id": "ShipPassengerTax",
+    "payer": "The provider of the covered voyage pays.",
+    "period": "Once per passenger per covered voyage at the first US embarkation or disembarkation. Aggregate passengers for the quarter on Form 720.",
+    "dates": "Applies in 2026 and 2027 under the archived text.",
+    "rounding": "silent",
+    "two_readings": [
+      "A trip crossing midnight but lasting 24 hours or less could count as extending over one night on a literal reading of §4472. Form 720 instructions define that phrase as a trip lasting longer than 24 hours."
+    ],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "The tax is $3 per passenger on a covered voyage.",
+        "cite": "IRC §4471(a)",
+        "file": "law/federal/usc/sections/s4471.txt",
+        "quote": "$3 per passenger on a covered voyage."
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "Passengers embark or disembark in the United States during the voyage.",
+        "cite": "IRC §4472(1)(A)",
+        "file": "law/federal/usc/sections/s4472.txt",
+        "quote": "during which passengers embark or disembark the vessel in the United States."
+      },
+      {
+        "statement": "The ordinary voyage branch requires a commercial vessel with berth or stateroom accommodation for more than 16 passengers and an overnight voyage.",
+        "cite": "IRC §4472(1)(A)(i), (2)",
+        "file": "law/federal/usc/sections/s4472.txt",
+        "quote": "berth or stateroom accommodations for more than 16 passengers."
+      },
+      {
+        "statement": "A commercial ship carrying passengers who gamble aboard beyond US territorial waters can qualify independently of the overnight branch.",
+        "cite": "IRC §4472(1)(A)(ii)",
+        "file": "law/federal/usc/sections/s4472.txt",
+        "quote": "a commercial vessel transporting passengers engaged in gambling aboard the vessel beyond the territorial waters of the United States"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "A voyage on a vessel owned or operated by a federal, state, or covered governmental agency or subdivision is excluded.",
+        "cite": "IRC §4472(1)(A)",
+        "file": "law/federal/usc/sections/s4472.txt",
+        "quote": "owned or operated by the United States, a State, or any agency or subdivision thereof."
+      },
+      {
+        "statement": "A passenger-vessel voyage under 12 hours between two US ports is excluded.",
+        "cite": "IRC §4472(1)(B)",
+        "file": "law/federal/usc/sections/s4472.txt",
+        "quote": "a voyage of a passenger vessel of less than 12 hours between 2 ports in the United States."
+      },
+      {
+        "statement": "Crew and other persons engaged in vessel business are excluded from the passenger count.",
+        "cite": "IRS Pub. 510, ch. 7",
+        "file": "law/federal/pubs/p510.raw.txt",
+        "quote": "other than the master or a crew member or other individual engaged in the business"
+      },
+      {
+        "statement": "Casual passenger games do not trigger the gambling voyage branch if the operator or its representatives do not conduct, sponsor, or operate the games.",
+        "cite": "IRS Pub. 510, ch. 7",
+        "file": "law/federal/pubs/p510.raw.txt",
+        "quote": "A casual, friendly game of chance with other passengers"
+      }
+    ]
+  },
+  {
+    "id": "HarborMaintenanceTax",
+    "payer": "Importer for import cargo, admission applicant for foreign-trade-zone cargo, freight-paying shipper for domestic movement, and vessel operator for passenger movements.",
+    "period": "Once per applicable cargo movement, generally when unloaded, or once per passenger per cruise. Formal imports normally pay at entry and domestic, passenger, and zone fees generally settle quarterly.",
+    "dates": "Applies in 2026 and 2027 under the archived text.",
+    "rounding": "silent",
+    "two_readings": [
+      "The regulation retains an older, narrower in-bond export exception with Canada/Mexico language. The later statutory text excludes any commercial cargo to be exported."
+    ],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "The fee is 0.125% of commercial cargo value.",
+        "cite": "IRC §4461(b)",
+        "file": "law/federal/usc/sections/s4461.txt",
+        "quote": "0.125 percent of the value of the commercial cargo involved."
+      },
+      {
+        "fact": "Hire passengers are valued at the actual fare or the prevailing charge for comparable service if no fare is paid.",
+        "cite": "IRC §4462(a)(5)(B)",
+        "file": "law/federal/usc/sections/s4462.txt",
+        "quote": "the actual charge paid for such service or the prevailing charge for comparable service"
+      },
+      {
+        "fact": "Formal import cargo uses the customs appraised value used for duty.",
+        "cite": "19 CFR §24.24(e)(2)(i)",
+        "file": "law/federal/cfr/t19/part24.txt",
+        "quote": "the CBP appraised value of the shipment pursuant to 19 U.S.C. 1401a"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "Commercial cargo is loaded onto or unloaded from a commercial vessel at a covered port.",
+        "cite": "19 CFR §24.24(a)",
+        "file": "law/federal/cfr/t19/part24.txt",
+        "quote": "if the loading or unloading occurs at a port within the definition of this section"
+      },
+      {
+        "statement": "The harbor is open to public navigation, outside inland waterways, federally funded since 1977 for a covered purpose, and not deauthorized before 1985.",
+        "cite": "19 CFR §24.24(b)(1)",
+        "file": "law/federal/cfr/t19/part24.txt",
+        "quote": "is open to public navigation and at which Federal funds have been used since 1977"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Export cargo and mere within-port movements are exempt.",
+        "cite": "IRC §4462(d), (g)(2)",
+        "file": "law/federal/usc/sections/s4462.txt",
+        "quote": "commercial cargo to be exported from the United States."
+      },
+      {
+        "statement": "Domestic shipments of $1,000 or less and imports eligible for informal entry escape assessment.",
+        "cite": "19 CFR §24.24(d)(3)",
+        "file": "law/federal/cfr/t19/part24.txt",
+        "quote": "For domestic cargo: The value of the shipment does not exceed $1,000."
+      },
+      {
+        "statement": "There is no quarterly payment when the combined value of assessed shipments in the quarter is $10,000 or less.",
+        "cite": "19 CFR §24.24(d)(4)",
+        "file": "law/federal/cfr/t19/part24.txt",
+        "quote": "Quarterly payment is not required if the total value of all shipments for which a fee was assessed for the quarter does not exceed $10,000."
+      },
+      {
+        "statement": "Cargo on a vessel with fuel subject to the inland waterway fuel tax escapes this fee.",
+        "cite": "IRC §4462(c)",
+        "file": "law/federal/usc/sections/s4462.txt",
+        "quote": "if any fuel of such vessel has been (or will be) subject to the tax imposed by section 4042"
+      },
+      {
+        "statement": "Specified mainland, Alaska, Hawaii, and US possession movements can be exempt, with an Alaska crude oil carveout.",
+        "cite": "IRC §4462(b)",
+        "file": "law/federal/usc/sections/s4462.txt",
+        "quote": "the term “cargo” does not include crude oil with respect to Alaska."
+      },
+      {
+        "statement": "Qualifying primarily passenger ferries, vessel supplies, and fish not previously landed are excluded.",
+        "cite": "19 CFR §24.24(c)(1)–(3)",
+        "file": "law/federal/cfr/t19/part24.txt",
+        "quote": "Ferries engaged primarily in the transport of passengers and their vehicles"
+      }
+    ]
+  },
+  {
+    "id": "ForeignInsuranceTax",
+    "payer": "The premium payer to the foreign insurer or foreign intermediary generally pays and reports. Otherwise look to the issuer, seller, or insured under Form 720 instructions and §4374.",
+    "period": "On each premium payment, with premiums paid during the quarter reported on Form 720.",
+    "dates": "Applies in 2026 and 2027 under the archived text.",
+    "rounding": "IRC §4371 charges the stated cents for each dollar or fractional dollar of premium. Form 720 instructions say to multiply quarterly premiums by the listed rates.",
+    "two_readings": [
+      "Section 4371 expressly counts a fractional dollar as a dollar. The Form 720 worksheet instructions read as applying percentages to aggregate quarterly premiums. The two methods can differ with fractional-dollar payments."
+    ],
+    "missing_from_archive": [
+      "The text of any treaty and the applicable treaty relief or closing agreement for the specific insurer or risk."
+    ],
+    "amount": [
+      {
+        "fact": "Casualty insurance and indemnity bond premiums are taxed at four cents per dollar or fractional dollar.",
+        "cite": "IRC §4371(1)",
+        "file": "law/federal/usc/sections/s4371.txt",
+        "quote": "4 cents on each dollar, or fractional part thereof"
+      },
+      {
+        "fact": "Life, sickness, accident insurance, annuity, and covered reinsurance premiums are taxed at one cent per dollar or fractional dollar.",
+        "cite": "IRC §4371(2)–(3)",
+        "file": "law/federal/usc/sections/s4371.txt",
+        "quote": "1 cent on each dollar, or fractional part thereof"
+      },
+      {
+        "fact": "Premium includes consideration for the risk and additional charges paid under the contract, including installment payments.",
+        "cite": "26 CFR §46.4371-3(b)",
+        "file": "law/federal/cfr/t26/part46.xml",
+        "quote": "includes any additional assessment or charge paid under the contract, whether payable in one sum or installments."
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The insurer is a covered foreign person, not a foreign government or entity exercising taxing power.",
+        "cite": "IRC §4372(a)",
+        "file": "law/federal/usc/sections/s4372.txt",
+        "quote": "a nonresident alien individual, or a foreign partnership, or a foreign corporation."
+      },
+      {
+        "statement": "Casualty coverage involves at least some US risk for a domestic business or US resident, or US risk for a foreign insured engaged in a US trade or business.",
+        "cite": "IRC §4372(d)",
+        "file": "law/federal/usc/sections/s4372.txt",
+        "quote": "hazards, risks, losses, or liabilities wholly or partly within the United States"
+      },
+      {
+        "statement": "Life, sickness, accident, or annuity coverage relates to a US citizen or resident.",
+        "cite": "IRC §4372(e)",
+        "file": "law/federal/usc/sections/s4372.txt",
+        "quote": "the life or hazards to the person of a citizen or resident of the United States."
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Effectively connected premiums generally are exempt, subject to the statutory treaty carveout and any applicable treaty provision.",
+        "cite": "IRC §4373(1)",
+        "file": "law/federal/usc/sections/s4373.txt",
+        "quote": "unless such amount is exempt from the application of section 882(a) pursuant to a treaty obligation of the United States."
+      },
+      {
+        "statement": "The IRS does not apply the reinsurance tax to the foreign-to-foreign reinsurance situations described in its rulings.",
+        "cite": "Instructions for Form 720, IRS No. 30",
+        "file": "law/federal/pubs/i720.raw.txt",
+        "quote": "issued by one foreign reinsurer to another foreign insurer or reinsurer"
+      },
+      {
+        "statement": "Specified bonds to secure US government payments or instruments are exempt.",
+        "cite": "IRC §4373(2)",
+        "file": "law/federal/usc/sections/s4373.txt",
+        "quote": "to secure payment of any pension, allowance, allotment, relief, or insurance by the United States"
+      }
+    ]
+  },
+  {
+    "id": "UnregisteredObligationTax",
+    "payer": "The issuer pays on issuance.",
+    "period": "Compute on each issue using all touched calendar years through maturity. Report qualifying issues for the quarter on Form 720.",
+    "dates": "Applies in 2026 and 2027 under the archived text.",
+    "rounding": "A partial calendar year counts as a whole year. The cited provision is silent on rounding the resulting money amount.",
+    "two_readings": [],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "The tax is 1% of principal for each calendar year or part of a calendar year from issuance through maturity.",
+        "cite": "IRC §4701(a)",
+        "file": "law/federal/usc/sections/s4701.txt",
+        "quote": "the number of calendar years (or portions thereof) during the period beginning on the date of issuance of such obligation"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The issuer issues an obligation required to be registered that is not in registered form.",
+        "cite": "IRC §4701(a)",
+        "file": "law/federal/usc/sections/s4701.txt",
+        "quote": "issues a registration-required obligation which is not in registered form"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Obligations issued by natural persons, types not offered to the public, and maturities at issue of at most one year fall outside the registration definition.",
+        "cite": "IRC §§4701(b)(1)(A), 163(f)(2)(A)",
+        "file": "law/federal/usc/sections/s163.txt",
+        "quote": "is not of a type offered to the public"
+      },
+      {
+        "statement": "Obligations required to be registered under §149(a) are outside this issuer tax.",
+        "cite": "IRC §4701(b)(1)(A)(i)",
+        "file": "law/federal/usc/sections/s4701.txt",
+        "quote": "is required to be registered under section 149(a)"
+      },
+      {
+        "statement": "The nonpublic and short-term exceptions can be overridden for obligation types designated by regulation under §163(f)(2)(B).",
+        "cite": "IRC §163(f)(2)(B)",
+        "file": "law/federal/usc/sections/s163.txt",
+        "quote": "Clauses (ii) and (iii) of subparagraph (A) shall not apply to any obligation if"
+      },
+      {
+        "statement": "The foreign-offering exception requires non-US purchasers at original distribution, interest payable only outside the US and possessions, and a prescribed legend on the instrument.",
+        "cite": "IRC §4701(b)(1)(B)",
+        "file": "law/federal/usc/sections/s4701.txt",
+        "quote": "interest on such obligation is payable only outside the United States and its possessions"
+      }
+    ]
+  },
+  {
+    "id": "RemittanceTransferTax",
+    "payer": "The sender owes the tax. The provider collects and remits it and owes any tax it fails to collect at transfer.",
+    "period": "Per transfer. Form 720 instructions specify semimonthly deposits and quarterly returns.",
+    "dates": "Applies to covered transfers after December 31, 2025. Notice 2026-52 extends conditional deposit penalty relief to semimonthly periods ending before the applicability date of final regulations.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": [
+      "Electronic Fund Transfer Act §919(g) and the incorporated definitions in 15 USC §§1693o-1 and 1693o-2, including the consumer and foreign-recipient criteria.",
+      "Complete text of REG-114499-25 and any final §4475 rule, to resolve fees, funding splits, and similar physical instruments."
+    ],
+    "amount": [
+      {
+        "fact": "The rate is 1% of the amount of the transfer.",
+        "cite": "IRC §4475(a)",
+        "file": "law/federal/usc/sections/s4475.txt",
+        "quote": "1 percent of the amount of such transfer."
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The transfer is a remittance transfer by a covered sender through a covered provider under the cross-referenced Electronic Fund Transfer Act definitions.",
+        "cite": "IRC §4475(e)(1)",
+        "file": "law/federal/usc/sections/s4475.txt",
+        "quote": "shall each have the respective meanings given such terms by section 919(g)"
+      },
+      {
+        "statement": "The sender provides cash, a money order, a cashier’s check, or another Treasury-designated similar physical instrument to the provider.",
+        "cite": "IRC §4475(c)",
+        "file": "law/federal/usc/sections/s4475.txt",
+        "quote": "cash, a money order, a cashier’s check, or any other similar physical instrument"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Funds withdrawn from a qualifying financial institution account subject to the specified Bank Secrecy Act rules are exempt.",
+        "cite": "IRC §4475(d)(1)",
+        "file": "law/federal/usc/sections/s4475.txt",
+        "quote": "withdrawn from an account held in or by a financial institution"
+      },
+      {
+        "statement": "Transfers funded with a US-issued debit or credit card are exempt.",
+        "cite": "IRC §4475(d)(2)",
+        "file": "law/federal/usc/sections/s4475.txt",
+        "quote": "funded with a debit card or a credit card which is issued in the United States."
+      }
+    ]
+  },
+  {
+    "id": "WageringTax",
+    "payer": "The business accepting bets or conducting the pool or lottery pays. An agent that receives bets without the required registration of its principal also owes the tax.",
+    "period": "Per taxable wager on gross amounts accepted, accumulated for the monthly Form 730.",
+    "dates": "Applies in 2026 and 2027 under the archived text.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "A wager authorized under the law of the state where accepted is taxed at 0.25%.",
+        "cite": "IRC §4401(a)(1)",
+        "file": "law/federal/usc/sections/s4401.txt",
+        "quote": "authorized under the law of the State in which accepted"
+      },
+      {
+        "fact": "An otherwise taxable unauthorized wager is taxed at 2%.",
+        "cite": "IRC §4401(a)(2)",
+        "file": "law/federal/usc/sections/s4401.txt",
+        "quote": "an excise tax equal to 2 percent of the amount of such wager."
+      },
+      {
+        "fact": "Charges incident to placing a wager are included, except for a separately collected tax charge that the taxpayer substantiates.",
+        "cite": "IRC §4401(b)",
+        "file": "law/federal/usc/sections/s4401.txt",
+        "quote": "all charges incident to the placing of such wager shall be included"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The wager is with a sports or contest betting business or in a for-profit sports or contest pool or lottery.",
+        "cite": "IRC §4421(1)",
+        "file": "law/federal/usc/sections/s4421.txt",
+        "quote": "any wager placed in a lottery conducted for profit."
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Wagers with a state-licensed parimutuel enterprise and covered state-conducted lottery wagers taken by the agency or its authorized agents are exempt.",
+        "cite": "IRC §4402(1), (3)",
+        "file": "law/federal/usc/sections/s4402.txt",
+        "quote": "a parimutuel wagering enterprise licensed under State law"
+      },
+      {
+        "statement": "Qualifying coin-operated device wagers or equivalent payments to operate one are exempt.",
+        "cite": "IRC §4402(2)",
+        "file": "law/federal/usc/sections/s4402.txt",
+        "quote": "On any wager placed in a coin-operated device"
+      },
+      {
+        "statement": "A qualifying in-person game and a qualifying exempt-organization drawing with no private inurement are outside the definition of lottery.",
+        "cite": "IRC §4421(2)",
+        "file": "law/federal/usc/sections/s4421.txt",
+        "quote": "in the presence of all persons placing wagers in such game"
+      }
+    ]
+  },
+  {
+    "id": "WageringOccupationalTax",
+    "payer": "Each person liable for federal wagering tax and each person accepting wagers on behalf of such a liable person pays for their own status.",
+    "period": "July 1 through June 30. A new business or agent pays starting with the first day of the starting month, counting through June.",
+    "dates": "Applies in 2026 and 2027 under the archived text.",
+    "rounding": "Use the Form 11-C line 2 monthly table. Its amounts truncate repeating fractional cents, for example $416.66 or $41.66 for a September start at the $500 or $50 annual rate.",
+    "two_readings": [],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "The default annual rate is $500 per liable person.",
+        "cite": "IRC §4411(a)",
+        "file": "law/federal/usc/sections/s4411.txt",
+        "quote": "a special tax of $500 per year to be paid by each person"
+      },
+      {
+        "fact": "The annual rate is $50 for exclusively state-authorized liability or agents that take bets exclusively for persons in that category.",
+        "cite": "IRC §4411(b)",
+        "file": "law/federal/usc/sections/s4411.txt",
+        "quote": "by substituting “$50” for “$500”"
+      },
+      {
+        "fact": "For a business beginning midyear, prorate by months, counting the whole first month.",
+        "cite": "IRC §4901(b)",
+        "file": "law/federal/usc/sections/s4901.txt",
+        "quote": "from the first day of the month in which the liability to a special tax commenced"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The person either owes the federal wagering tax or receives bets for someone who owes it.",
+        "cite": "IRC §4411(a)",
+        "file": "law/federal/usc/sections/s4411.txt",
+        "quote": "who is engaged in receiving wagers for or on behalf of any person so liable."
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Any non-state-authorized wagering activity can move a liable person out of the lower bracket.",
+        "cite": "Form 11-C instructions, line 2",
+        "file": "law/federal/pubs/i11c.txt",
+        "quote": "that aren’t authorized by the state, the $500 tax applies."
+      }
+    ]
+  },
+  {
+    "id": "WineTax",
+    "payer": "The person liable on the taxable removal, generally the bonded premises proprietor or importer.",
+    "period": "Determine on removal for consumption or sale, by tax class and volume. Domestic deferred payment may be annual, quarterly, or semimonthly under §24.271.",
+    "dates": "The archived base rates apply in 2026 and 2027. Imported foreign wine removed after December 31, 2022 pays the base tax first and may qualify for refunds.",
+    "rounding": "For bottled or container wine use the nearest tenth US wine gallon, with .05 up. For bulk pipeline removals use the nearest whole gallon, with .5 up.",
+    "two_readings": [],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "Still wine through 16% ABV is $1.07 per wine gallon.",
+        "cite": "IRC §5041(b)(1)",
+        "file": "law/federal/usc/sections/s5041.txt",
+        "quote": "not more than 16 percent of alcohol by volume, $1.07 per wine gallon"
+      },
+      {
+        "fact": "Still wine over 16% and through 21% ABV is $1.57 per wine gallon.",
+        "cite": "IRC §5041(b)(2)",
+        "file": "law/federal/usc/sections/s5041.txt",
+        "quote": "more than 16 percent and not exceeding 21 percent of alcohol by volume, $1.57 per wine gallon"
+      },
+      {
+        "fact": "Still wine over 21% and through 24% ABV is $3.15 per wine gallon.",
+        "cite": "IRC §5041(b)(3)",
+        "file": "law/federal/usc/sections/s5041.txt",
+        "quote": "more than 21 percent and not exceeding 24 percent of alcohol by volume, $3.15 per wine gallon"
+      },
+      {
+        "fact": "Champagne and other sparkling wines are $3.40 per wine gallon.",
+        "cite": "IRC §5041(b)(4)",
+        "file": "law/federal/usc/sections/s5041.txt",
+        "quote": "On champagne and other sparkling wines, $3.40 per wine gallon"
+      },
+      {
+        "fact": "Artificially carbonated wines are $3.30 per wine gallon.",
+        "cite": "IRC §5041(b)(5)",
+        "file": "law/federal/usc/sections/s5041.txt",
+        "quote": "On artificially carbonated wines, $3.30 per wine gallon"
+      },
+      {
+        "fact": "Qualifying hard cider is 22.6 cents per wine gallon.",
+        "cite": "IRC §5041(b)(6)",
+        "file": "law/federal/usc/sections/s5041.txt",
+        "quote": "On hard cider, 22.6 cents per wine gallon."
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "A domestic or imported wine product generally must be at least 0.5% and no more than 24% alcohol by volume for the wine tax classes.",
+        "cite": "27 CFR §24.270(a)",
+        "file": "law/federal/cfr/t27/part24.txt",
+        "quote": "less than one-half of one percent alcohol by volume is not taxable as wine"
+      },
+      {
+        "statement": "Hard cider must derive primarily from apple or pear or their concentrates and water, contain no other fruit product or flavoring, satisfy the carbon dioxide limit, and have 0.5% to under 8.5% ABV.",
+        "cite": "IRC §5041(g)",
+        "file": "law/federal/usc/sections/s5041.txt",
+        "quote": "which contains no fruit product or fruit flavoring other than apple or pear"
+      },
+      {
+        "statement": "Ordinary still wine contains at most 0.392 gram of carbon dioxide per 100 mL, subject to the statute’s exceptions and authorized tolerances.",
+        "cite": "IRC §5041(a), (h)",
+        "file": "law/federal/usc/sections/s5041.txt",
+        "quote": "not more than 0.392 gram of carbon dioxide per hundred milliliters of wine"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Qualifying mead and low-ABV grape wine fall in the lowest still class even at carbonation up to 0.64 gram per 100 mL, subject to the statutory ingredients and ABV tests.",
+        "cite": "IRC §5041(h)",
+        "file": "law/federal/usc/sections/s5041.txt",
+        "quote": "mead and low alcohol by volume wine shall be deemed to be still wines"
+      },
+      {
+        "statement": "Unbonded production is generally taxed when produced, even without a sale or removal, subject to the tax-free production rule.",
+        "cite": "IRC §5041(f)",
+        "file": "law/federal/usc/sections/s5041.txt",
+        "quote": "at the time of production and whether or not removed for consumption or sale."
+      },
+      {
+        "statement": "Eligible domestic wine may receive a separate credit and eligible imported wine may qualify for a later refund based on foreign producer assignment and importer election.",
+        "cite": "IRC §5041(c)(1), (5)–(7)",
+        "file": "law/federal/usc/sections/s5041.txt",
+        "quote": "only if the importer is an electing importer under paragraph (6)"
+      }
+    ]
+  },
+  {
+    "id": "BeerTax",
+    "payer": "The brewer pays on domestic taxable removals. The importer pays on import and may claim a qualifying subsequent refund.",
+    "period": "Group domestic taxable removals by day for volume rounding. Calendar-year brewer production and taxable removals determine the tier.",
+    "dates": "Foreign beer removed after December 31, 2022 is taxed at the full rate up front, with eligible refunds later.",
+    "rounding": "Compute keg or bottled quantities to five decimals, sum the day and round barrel quantity to two decimals. At payment, a half cent or more rounds up to a cent.",
+    "two_readings": [],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "Beer outside a reduced tier is $18 per barrel.",
+        "cite": "IRC §5051(a)(1)(A)(ii)",
+        "file": "law/federal/usc/sections/s5051.txt",
+        "quote": "$18 on any barrels of beer to which clause (i) does not apply."
+      },
+      {
+        "fact": "The first 6 million qualifying barrels of a brewer’s own beer removed in the calendar year can receive the $16 rate.",
+        "cite": "IRC §5051(a)(1)(A)(i)",
+        "file": "law/federal/usc/sections/s5051.txt",
+        "quote": "$16 on the first 6,000,000 barrels of beer"
+      },
+      {
+        "fact": "A domestic brewer producing at most 2 million barrels can apply $3.50 to the first 60,000 qualifying barrels it produces at qualified US breweries and removes in the year.",
+        "cite": "IRC §5051(a)(2)(A)",
+        "file": "law/federal/usc/sections/s5051.txt",
+        "quote": "$3.50 on the first 60,000 barrels of beer"
+      },
+      {
+        "fact": "A tax barrel is up to 31 gallons, with proportional tax on fractional volume.",
+        "cite": "IRC §5051(a)(1)(B)",
+        "file": "law/federal/usc/sections/s5051.txt",
+        "quote": "a barrel shall contain not more than 31 gallons of beer"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The beer is brewed or produced and removed for consumption or sale in the United States, or imported into the United States.",
+        "cite": "IRC §5051(a)(1)(A)",
+        "file": "law/federal/usc/sections/s5051.txt",
+        "quote": "removed for consumption or sale, within the United States, or imported into the United States."
+      },
+      {
+        "statement": "The beer meets the federal beer definition, including at least 0.5% ABV.",
+        "cite": "IRC §5052(a); 27 CFR §25.11",
+        "file": "law/federal/cfr/t27/part25.txt",
+        "quote": "containing one-half of one percent or more of alcohol by volume"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Controlled-group and single-taxpayer rules can require pooling limits and allocations, including for license or franchise arrangements.",
+        "cite": "IRC §5051(a)(5)",
+        "file": "law/federal/usc/sections/s5051.txt",
+        "quote": "produce beer under a license, franchise, or other arrangement shall be treated as a single taxpayer"
+      },
+      {
+        "statement": "Eligible foreign-produced beer may receive the $16 benefit only as a subsequent refund after election and assignment.",
+        "cite": "IRC §5051(a)(6)",
+        "file": "law/federal/usc/sections/s5051.txt",
+        "quote": "the barrels of beer have been assigned to the importer pursuant to such paragraph."
+      },
+      {
+        "statement": "An authorized keg more than 2% over its rated capacity is taxed on its actual volume.",
+        "cite": "27 CFR §25.156(b)",
+        "file": "law/federal/cfr/t27/part25.txt",
+        "quote": "more than 2 percent in excess of its rated capacity"
+      },
+      {
+        "statement": "Qualifying removals without payment include export in bond and other covered transfers.",
+        "cite": "IRC §5053(a)",
+        "file": "law/federal/usc/sections/s5053.txt",
+        "quote": "without payment of tax"
+      },
+      {
+        "statement": "US production outside a qualified brewery is taxable at production unless it meets the personal or family use exemption.",
+        "cite": "IRC §5051(c); §5053(e)",
+        "file": "law/federal/usc/sections/s5051.txt",
+        "quote": "such production is exempt from tax under section 5053(e)"
+      }
+    ]
+  },
+  {
+    "id": "SmallCigarCigaretteTax",
+    "payer": "The domestic manufacturer or importer is generally liable. Liability can shift to a qualifying bonded transferee.",
+    "period": "Determine at taxable removal or release from customs, then aggregate for the applicable return.",
+    "dates": "The archived current rates apply to removals in 2026 and 2027.",
+    "rounding": "For large cigarettes over 6½ inches, count each 2¾-inch increment or portion per cigarette as one small cigarette.",
+    "two_readings": [],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "Small cigars and small cigarettes are each $50.33 per thousand.",
+        "cite": "IRC §5701(a)(1), (b)(1)",
+        "file": "law/federal/usc/sections/s5701.txt",
+        "quote": "weighing not more than 3 pounds per thousand, $50.33 per thousand;"
+      },
+      {
+        "fact": "Large cigarettes through 6½ inches are $105.69 per thousand.",
+        "cite": "IRC §5701(b)(2)",
+        "file": "law/federal/usc/sections/s5701.txt",
+        "quote": "weighing more than 3 pounds per thousand, $105.69 per thousand"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The tobacco roll is a cigarette under the statutory wrapper and presentation tests or a cigar that weighs no more than three pounds per thousand.",
+        "cite": "IRC §§5701(a)(1), (b), 5702(a)–(b)",
+        "file": "law/federal/usc/sections/s5702.txt",
+        "quote": "likely to be offered to, or purchased by, consumers as a cigarette"
+      },
+      {
+        "statement": "The product was manufactured in or imported into the United States.",
+        "cite": "IRC §5701(a)–(b)",
+        "file": "law/federal/usc/sections/s5701.txt",
+        "quote": "manufactured in or imported into the United States"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "A large cigarette over 6½ inches uses the small-cigarette rate on the per-piece equivalent count.",
+        "cite": "IRC §5701(b)(2)",
+        "file": "law/federal/usc/sections/s5701.txt",
+        "quote": "counting each 2¾ inches, or fraction thereof, of the length of each as one cigarette."
+      },
+      {
+        "statement": "A tobacco-containing wrapper can still enclose a cigarette if appearance, filler, or packaging and labeling make it likely to be marketed or bought as one.",
+        "cite": "IRC §5702(b)(2)",
+        "file": "law/federal/usc/sections/s5702.txt",
+        "quote": "because of its appearance, the type of tobacco used in the filler, or its packaging and labeling"
+      },
+      {
+        "statement": "Qualifying in-bond transfers and qualifying export removals can proceed without tax payment subject to requirements.",
+        "cite": "IRC §5704(b)–(d)",
+        "file": "law/federal/usc/sections/s5704.txt",
+        "quote": "may transfer tobacco products and cigarette papers and tubes, without payment of tax"
+      },
+      {
+        "statement": "Authorized furnishing by a manufacturer for employee use or experimental purposes may be tax-free.",
+        "cite": "IRC §5704(a)",
+        "file": "law/federal/usc/sections/s5704.txt",
+        "quote": "for use or consumption by employees or for experimental purposes"
+      }
+    ]
+  },
+  {
+    "id": "LargeCigarTax",
+    "payer": "The domestic manufacturer or importer is generally liable. Liability can shift to a qualifying bonded transferee.",
+    "period": "Determine at taxable removal or release from customs, then aggregate for the applicable return.",
+    "dates": "The archived current rates apply to removals in 2026 and 2027.",
+    "rounding": "Cap the tax at $0.4026 per cigar. The cited price and rate rules are silent on cent rounding.",
+    "two_readings": [],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "The tax is 52.75% of taxable selling price up to 40.26 cents per cigar.",
+        "cite": "IRC §5701(a)(2)",
+        "file": "law/federal/usc/sections/s5701.txt",
+        "quote": "52.75 percent of the price for which sold but not more than 40.26 cents per cigar."
+      },
+      {
+        "fact": "The base is the manufacturer’s selling price and can include barter.",
+        "cite": "27 CFR §40.22(a)",
+        "file": "law/federal/cfr/t27/part40.txt",
+        "quote": "goods or services exchanged for cigars may be considered as part of the sale price."
+      },
+      {
+        "fact": "Include charges to put a cigar in condition for use and exclude the federal tax and separately stated state or local retail sales tax.",
+        "cite": "IRC §5702(l)",
+        "file": "law/federal/usc/sections/s5702.txt",
+        "quote": "there shall be included any charge incident to placing the article in condition ready for use"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The product is a cigar under §5702(a), weighs more than three pounds per thousand, and was manufactured in or imported into the United States.",
+        "cite": "IRC §§5701(a)(2), 5702(a)",
+        "file": "law/federal/usc/sections/s5701.txt",
+        "quote": "On cigars weighing more than 3 pounds per thousand"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Use the price of comparable cigars sold if taxable cigars are removed without an intent to sell.",
+        "cite": "IRC §5701(a)(2); 27 CFR §40.21(c)",
+        "file": "law/federal/cfr/t27/part40.txt",
+        "quote": "removed but not intended for sale shall be taxed at the same rate as similar cigars removed for sale."
+      },
+      {
+        "statement": "Retail, consignment, or below-market non-arm’s-length sales can trigger a constructive sale price.",
+        "cite": "27 CFR §40.22(b)(1)",
+        "file": "law/federal/cfr/t27/part40.txt",
+        "quote": "sold by a manufacturer at retail, sold on consignment"
+      },
+      {
+        "statement": "Qualifying seconds with their own bona fide price and clear labeling can have a different base.",
+        "cite": "27 CFR §40.22(b)(4)",
+        "file": "law/federal/cfr/t27/part40.txt",
+        "quote": "The manufacturer has a separate sale price for such cigars"
+      },
+      {
+        "statement": "Later sale price changes require a corresponding tax adjustment.",
+        "cite": "27 CFR §40.22(b)(2)",
+        "file": "law/federal/cfr/t27/part40.txt",
+        "quote": "the manufacturer must make conforming changes to the tax"
+      },
+      {
+        "statement": "Qualifying in-bond transfers and qualifying export removals can proceed without tax payment subject to requirements.",
+        "cite": "IRC §5704(b)–(d)",
+        "file": "law/federal/usc/sections/s5704.txt",
+        "quote": "may transfer tobacco products and cigarette papers and tubes, without payment of tax"
+      },
+      {
+        "statement": "Authorized furnishing by a manufacturer for employee use or experimental purposes may be tax-free.",
+        "cite": "IRC §5704(a)",
+        "file": "law/federal/usc/sections/s5704.txt",
+        "quote": "for use or consumption by employees or for experimental purposes"
+      }
+    ]
+  },
+  {
+    "id": "CigarettePaperTubeTax",
+    "payer": "The domestic manufacturer or importer is generally liable. Liability can shift to a qualifying bonded transferee.",
+    "period": "Determine at taxable removal or release from customs, then aggregate for the applicable return.",
+    "dates": "The archived current rates apply to removals in 2026 and 2027.",
+    "rounding": "Count 50-unit blocks or fractions separately for papers and tubes. A partial block pays the full block rate. For items over 6½ inches first round the equivalent count up by 2¾-inch increments per item.",
+    "two_readings": [],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "Papers are taxed at 3.15 cents per 50 or part of 50.",
+        "cite": "IRC §5701(c)",
+        "file": "law/federal/usc/sections/s5701.txt",
+        "quote": "3.15 cents for each 50 papers or fractional part thereof"
+      },
+      {
+        "fact": "Tubes are taxed at 6.30 cents per 50 or part of 50.",
+        "cite": "IRC §5701(d)",
+        "file": "law/federal/usc/sections/s5701.txt",
+        "quote": "6.30 cents for each 50 tubes or fractional part thereof"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "A paper is prepared non-tobacco wrapper material, and a tube is such paper formed into a hollow cylinder.",
+        "cite": "IRC §5702(e)–(f)",
+        "file": "law/federal/usc/sections/s5702.txt",
+        "quote": "cigarette paper made into a hollow cylinder for use in making cigarettes."
+      },
+      {
+        "statement": "The papers or tubes are manufactured in or imported into the United States and removed subject to tax.",
+        "cite": "IRC §5701(c)–(d); 27 CFR §40.354",
+        "file": "law/federal/cfr/t27/part40.txt",
+        "quote": "Except for removals without payment of tax and transfers in bond"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Long papers or tubes over 6½ inches count multiple units based on 2¾-inch increments including partial increments.",
+        "cite": "IRC §5701(c)–(d)",
+        "file": "law/federal/usc/sections/s5701.txt",
+        "quote": "each 2¾ inches, or fraction thereof, of the length of each as one cigarette paper."
+      },
+      {
+        "statement": "Qualifying in-bond transfers and qualifying export removals can proceed without tax payment subject to requirements.",
+        "cite": "IRC §5704(b)–(d)",
+        "file": "law/federal/usc/sections/s5704.txt",
+        "quote": "may transfer tobacco products and cigarette papers and tubes, without payment of tax"
+      }
+    ]
+  },
+  {
+    "id": "TobaccoByWeightTax",
+    "payer": "The domestic manufacturer or importer is generally liable. Liability can shift to a qualifying bonded transferee.",
+    "period": "Determine at taxable removal or release from customs, then aggregate for the applicable return.",
+    "dates": "The archived current rates apply to removals in 2026 and 2027.",
+    "rounding": "Prorate the statutory rate for fractions of a pound. The cited classification and rate rules are silent on final cent rounding.",
+    "two_readings": [
+      "The statute’s extracted rate reads “$2.8311 cents” for pipe tobacco. The dollar sign suggests $2.8311 per pound and the trailing word suggests cents. The regulation lists $2.8311."
+    ],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "Snuff is $1.51 a pound.",
+        "cite": "IRC §5701(e)(1)",
+        "file": "law/federal/usc/sections/s5701.txt",
+        "quote": "On snuff, $1.51 per pound"
+      },
+      {
+        "fact": "Chewing tobacco is $0.5033 a pound.",
+        "cite": "IRC §5701(e)(2)",
+        "file": "law/federal/usc/sections/s5701.txt",
+        "quote": "On chewing tobacco, 50.33 cents per pound"
+      },
+      {
+        "fact": "Pipe tobacco is $2.8311 a pound under the regulatory rate table.",
+        "cite": "27 CFR §40.25a(a)",
+        "file": "law/federal/cfr/t27/part40.txt",
+        "quote": "$ 2.8311"
+      },
+      {
+        "fact": "Roll-your-own tobacco is $24.78 a pound.",
+        "cite": "IRC §5701(g)",
+        "file": "law/federal/usc/sections/s5701.txt",
+        "quote": "$24.78 per pound"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "Snuff is finely cut, ground, or powdered tobacco not intended for smoking.",
+        "cite": "IRC §5702(m)(2)",
+        "file": "law/federal/usc/sections/s5702.txt",
+        "quote": "finely cut, ground, or powdered tobacco that is not intended to be smoked."
+      },
+      {
+        "statement": "Chewing tobacco is leaf tobacco not intended for smoking.",
+        "cite": "IRC §5702(m)(3)",
+        "file": "law/federal/usc/sections/s5702.txt",
+        "quote": "any leaf tobacco that is not intended to be smoked."
+      },
+      {
+        "statement": "Appearance, type, packaging, and labeling determine likely intended use for pipe or roll-your-own tobacco.",
+        "cite": "IRC §5702(n)–(o)",
+        "file": "law/federal/usc/sections/s5702.txt",
+        "quote": "because of its appearance, type, packaging, or labeling"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Packaged processed tobacco without the required smokeless or pipe notice defaults to roll-your-own.",
+        "cite": "27 CFR §40.25a(b)(2)",
+        "file": "law/federal/cfr/t27/part40.txt",
+        "quote": "is deemed to be roll-your-own tobacco and subject to tax at the rate applicable to roll-your-own tobacco."
+      },
+      {
+        "statement": "Even with a pipe notice, inadequate prominence or accompanying materials suggesting another use can trigger the roll-your-own rate.",
+        "cite": "27 CFR §40.25a(b)(3)",
+        "file": "law/federal/cfr/t27/part40.txt",
+        "quote": "bear any representation that would suggest a use other than as pipe tobacco."
+      },
+      {
+        "statement": "Qualifying in-bond transfers and qualifying export removals can proceed without tax payment subject to requirements.",
+        "cite": "IRC §5704(b)–(d)",
+        "file": "law/federal/usc/sections/s5704.txt",
+        "quote": "may transfer tobacco products and cigarette papers and tubes, without payment of tax"
+      },
+      {
+        "statement": "Authorized furnishing by a manufacturer for employee use or experimental purposes may be tax-free.",
+        "cite": "IRC §5704(a)",
+        "file": "law/federal/usc/sections/s5704.txt",
+        "quote": "for use or consumption by employees or for experimental purposes"
+      }
+    ]
+  },
+  {
+    "id": "TobaccoOccupationalTax",
+    "payer": "The tobacco-products manufacturer, cigarette paper or tube manufacturer, or export warehouse proprietor pays for each business premises.",
+    "period": "July 1 through June 30, per premises. Prorate a new business from the first day of its start month through June 30. Use the preceding completed income-tax year for the gross receipts test.",
+    "dates": "Applies in 2026 and 2027 under the archived text.",
+    "rounding": "The cited statute and regulation specify monthly proration for a first year and are silent on final cent rounding.",
+    "two_readings": [
+      "Section 4901(b) supplies a general special-tax convention. Section 5732(b) supplies the tobacco-specific convention and is the more direct citation."
+    ],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "The regular annual amount is $1,000 per premises.",
+        "cite": "IRC §5731(a)",
+        "file": "law/federal/usc/sections/s5731.txt",
+        "quote": "$1,000 per year in respect of each premises"
+      },
+      {
+        "fact": "The annual amount is $500 if qualifying gross receipts were below $500,000.",
+        "cite": "IRC §5731(b)(1)",
+        "file": "law/federal/usc/sections/s5731.txt",
+        "quote": "by substituting “$500” for “$1,000”"
+      },
+      {
+        "fact": "All taxpayer receipts count, net of returns and allowances, using annualized receipts for short tax years and controlled-group aggregation.",
+        "cite": "27 CFR §40.32(b)–(e)",
+        "file": "law/federal/cfr/t27/part40.txt",
+        "quote": "All gross receipts of the taxpayer shall be included"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The business manufactures tobacco products or cigarette papers or tubes, or operates an export warehouse.",
+        "cite": "IRC §5731(a)",
+        "file": "law/federal/usc/sections/s5731.txt",
+        "quote": "a manufacturer of cigarette papers and tubes, or (3) an export warehouse proprietor"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "A business that starts before completing its first relevant year generally qualifies for the reduced rate unless controlled-group rules govern.",
+        "cite": "27 CFR §40.32(b)",
+        "file": "law/federal/cfr/t27/part40.txt",
+        "quote": "unless the business is a member of a “controlled group”"
+      },
+      {
+        "statement": "A contiguous location under the same proprietor is one premises even when divided by a street, partition, or similar feature.",
+        "cite": "27 CFR §40.31(c)",
+        "file": "law/federal/cfr/t27/part40.txt",
+        "quote": "if the divisions of the premises are otherwise contiguous."
+      },
+      {
+        "statement": "Personal-use producers generally are outside the manufacturer definition, subject to the commercial consumer-use machine rule.",
+        "cite": "IRC §5702(d)",
+        "file": "law/federal/usc/sections/s5702.txt",
+        "quote": "solely for the person’s own personal consumption or use"
+      }
+    ]
+  },
+  {
+    "id": "FloridaSalesTax",
+    "payer": "The purchaser pays and the selling or collecting dealer generally collects and remits.",
+    "period": "Per transaction, with rounding permitted at the invoice or item level, aggregated for the dealer’s reporting period.",
+    "dates": "The archived tables publish 1% Miami-Dade surtax for calendar years 2026 and 2027.",
+    "rounding": "Carry the tax to the third decimal place and round to a whole cent, up when the third digit exceeds four. The dealer may apply this to the invoice aggregate or individual taxable items.",
+    "two_readings": [
+      "The statute permits invoice-total or item-level rounding. For a state/county split it does not expressly choose between rounding components separately and allocating a rounded combined amount."
+    ],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "Florida’s general state rate is 6% of the taxable retail selling price.",
+        "cite": "Fla. Stat. §212.05(1)(a)1.a.",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "6 percent of the sales price of each item or article of tangible personal property"
+      },
+      {
+        "fact": "Miami-Dade’s combined discretionary surtax rate is 1% for 2026.",
+        "cite": "2026 Form DR-15DSS, Miami-Dade row",
+        "file": "law/florida/pubs/dr15dss_26.txt",
+        "quote": "Miami-Dade 1%"
+      },
+      {
+        "fact": "Miami-Dade’s combined discretionary surtax rate is 1% for 2027.",
+        "cite": "2027 Form DR-15DSS, Miami-Dade row",
+        "file": "law/florida/pubs/dr15dss_27.txt",
+        "quote": "Miami-Dade 1%"
+      },
+      {
+        "fact": "The county surtax generally applies only to the first $5,000 per item of tangible personal property.",
+        "cite": "Fla. Stat. §212.054(2)(b)1.",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "The sales amount above $5,000 on any item of tangible personal property shall not be subject to the surtax."
+      },
+      {
+        "fact": "The state tax uses the full taxable sales price even above $5,000.",
+        "cite": "Fla. Stat. §§212.05(1)(a)1.a., 212.054(2)(b)1.",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "computed on each taxable sale for the purpose of remitting the amount of tax due the state"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The sale is a taxable retail sale in Florida.",
+        "cite": "Fla. Stat. §212.05(1)(a)1.a.",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "when sold at retail in this state"
+      },
+      {
+        "statement": "Florida generally sources the sale to the county of delivery, with separate statutory rules for certain titled property and other transactions.",
+        "cite": "Fla. Stat. §212.054(3)(a)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "is delivered within the county."
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "A documented purchase for resale is outside the retail-sale base.",
+        "cite": "Fla. Stat. §212.02(14)(a)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "for any purpose other than for resale"
+      },
+      {
+        "statement": "Qualifying bulk items or components of a working unit bought together on evidence of a single sale share one $5,000 surtax cap.",
+        "cite": "Fla. Stat. §212.054(2)(b)1.a.",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "are normally sold in bulk or are items that, when assembled, comprise a working unit or part of a working unit"
+      },
+      {
+        "statement": "Prepaid calling arrangements remain subject to surtax beyond the ordinary tangible property cap.",
+        "cite": "Fla. Stat. §212.054(2)(b)1.",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "charges for prepaid calling arrangements, as defined in s. 212.05(1)(e)1.a., shall be subject to the surtax."
+      },
+      {
+        "statement": "The new mobile home retail sale has a separate 3% state rate.",
+        "cite": "Fla. Stat. §212.05(1)(n)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "At the rate of 3 percent of the sales price on the retail sale of a new mobile home."
+      }
+    ]
+  },
+  {
+    "id": "FloridaSalesTaxStatePart",
+    "payer": "The purchaser pays and the selling or collecting dealer generally collects and remits.",
+    "period": "Per transaction, with rounding permitted at the invoice or item level, aggregated for the dealer’s reporting period.",
+    "dates": "Applies in 2026 and 2027 under the archived text.",
+    "rounding": "Carry the tax to the third decimal place and round to a whole cent, up when the third digit exceeds four. The dealer may apply this to the invoice aggregate or individual taxable items. Section 212.12(10) gives no method for allocating a rounded combined cent between state and county.",
+    "two_readings": [
+      "The statute permits invoice-total or item-level rounding. For a state/county split it does not expressly choose between rounding components separately and allocating a rounded combined amount."
+    ],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "Florida’s general state rate is 6% of the taxable retail selling price.",
+        "cite": "Fla. Stat. §212.05(1)(a)1.a.",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "6 percent of the sales price of each item or article of tangible personal property"
+      },
+      {
+        "fact": "The state tax uses the full taxable sales price even above $5,000.",
+        "cite": "Fla. Stat. §§212.05(1)(a)1.a., 212.054(2)(b)1.",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "computed on each taxable sale for the purpose of remitting the amount of tax due the state"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The sale is a taxable retail sale in Florida.",
+        "cite": "Fla. Stat. §212.05(1)(a)1.a.",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "when sold at retail in this state"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "A documented purchase for resale is outside the retail-sale base.",
+        "cite": "Fla. Stat. §212.02(14)(a)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "for any purpose other than for resale"
+      },
+      {
+        "statement": "The new mobile home retail sale has a separate 3% state rate.",
+        "cite": "Fla. Stat. §212.05(1)(n)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "At the rate of 3 percent of the sales price on the retail sale of a new mobile home."
+      }
+    ]
+  },
+  {
+    "id": "FloridaSalesTaxCountyPart",
+    "payer": "The purchaser pays and the selling or collecting dealer generally collects and remits.",
+    "period": "Per transaction, with rounding permitted at the invoice or item level, aggregated for the dealer’s reporting period.",
+    "dates": "The archived tables publish 1% Miami-Dade surtax for calendar years 2026 and 2027.",
+    "rounding": "Carry the tax to the third decimal place and round to a whole cent, up when the third digit exceeds four. The dealer may apply this to the invoice aggregate or individual taxable items. Section 212.12(10) gives no method for allocating a rounded combined cent between state and county.",
+    "two_readings": [
+      "The statute permits invoice-total or item-level rounding. For a state/county split it does not expressly choose between rounding components separately and allocating a rounded combined amount."
+    ],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "Miami-Dade’s combined discretionary surtax rate is 1% for 2026.",
+        "cite": "2026 Form DR-15DSS, Miami-Dade row",
+        "file": "law/florida/pubs/dr15dss_26.txt",
+        "quote": "Miami-Dade 1%"
+      },
+      {
+        "fact": "Miami-Dade’s combined discretionary surtax rate is 1% for 2027.",
+        "cite": "2027 Form DR-15DSS, Miami-Dade row",
+        "file": "law/florida/pubs/dr15dss_27.txt",
+        "quote": "Miami-Dade 1%"
+      },
+      {
+        "fact": "The county surtax generally applies only to the first $5,000 per item of tangible personal property.",
+        "cite": "Fla. Stat. §212.054(2)(b)1.",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "The sales amount above $5,000 on any item of tangible personal property shall not be subject to the surtax."
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The sale is a taxable retail sale in Florida.",
+        "cite": "Fla. Stat. §212.05(1)(a)1.a.",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "when sold at retail in this state"
+      },
+      {
+        "statement": "Florida generally sources the sale to the county of delivery, with separate statutory rules for certain titled property and other transactions.",
+        "cite": "Fla. Stat. §212.054(3)(a)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "is delivered within the county."
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "A documented purchase for resale is outside the retail-sale base.",
+        "cite": "Fla. Stat. §212.02(14)(a)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "for any purpose other than for resale"
+      },
+      {
+        "statement": "Qualifying bulk items or components of a working unit bought together on evidence of a single sale share one $5,000 surtax cap.",
+        "cite": "Fla. Stat. §212.054(2)(b)1.a.",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "are normally sold in bulk or are items that, when assembled, comprise a working unit or part of a working unit"
+      },
+      {
+        "statement": "Prepaid calling arrangements remain subject to surtax beyond the ordinary tangible property cap.",
+        "cite": "Fla. Stat. §212.054(2)(b)1.",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "charges for prepaid calling arrangements, as defined in s. 212.05(1)(e)1.a., shall be subject to the surtax."
+      }
+    ]
+  },
+  {
+    "id": "FloridaApportionmentFraction",
+    "payer": "A corporate taxpayer with income to apportion completes the fraction for its Florida return.",
+    "period": "One apportionment fraction per taxable year or short taxable period, using Florida and everywhere totals.",
+    "dates": "Applies in 2026 and 2027 under the archived text.",
+    "rounding": "F-1120 Schedule III-A rounds each Florida/everywhere ratio to six decimals, then each weighted product to six decimals, then adds those weighted products.",
+    "two_readings": [
+      "The statute and instructions describe redistribution when one or two denominators are absent. They do not give an arithmetic fallback when all three are absent."
+    ],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "The ordinary weights are 50% sales, 25% property, and 25% payroll.",
+        "cite": "Fla. Stat. §220.15(1)",
+        "file": "law/florida/statutes/txt/ch220.txt",
+        "quote": "a sales factor representing 50 percent of the fraction, a property factor representing 25 percent of the fraction"
+      },
+      {
+        "fact": "When the sales denominator is zero or DOR determines it insignificant, the other two weights are 50% each unless another denominator also fails.",
+        "cite": "Fla. Stat. §220.15(1)(b)",
+        "file": "law/florida/statutes/txt/ch220.txt",
+        "quote": "the weighted percentage for the property and payroll factors shall change from 25 percent to 50 percent"
+      },
+      {
+        "fact": "If only the property or payroll denominator is zero or insignificant, apply one third to the other and two thirds to sales.",
+        "cite": "Fla. Stat. §220.15(1)(c)",
+        "file": "law/florida/statutes/txt/ch220.txt",
+        "quote": "the weighted percentage for the sales factor shall be 66 2/3 percent."
+      },
+      {
+        "fact": "If two denominators are zero or insignificant, assign 100% to the remaining factor.",
+        "cite": "Fla. Stat. §220.15(1)(a)",
+        "file": "law/florida/statutes/txt/ch220.txt",
+        "quote": "the weighted percentage for the remaining factor shall be 100 percent."
+      },
+      {
+        "fact": "Use original cost for owned property and eight times the annual rental net of subrentals for rented property.",
+        "cite": "Fla. Stat. §220.15(2)(a)",
+        "file": "law/florida/statutes/txt/ch220.txt",
+        "quote": "valued at 8 times the net annual rental rate paid by the taxpayer less any annual rental rate received from subrentals."
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The ordinary three-factor rule applies to taxpayers doing business both in and outside Florida unless a special method applies.",
+        "cite": "Fla. Stat. §220.15(1)",
+        "file": "law/florida/statutes/txt/ch220.txt",
+        "quote": "taxpayers doing business within and without this state"
+      },
+      {
+        "statement": "A missing factor depends on a zero everywhere denominator or an insignificance determination by DOR, even if the Florida numerator alone is zero.",
+        "cite": "Fla. Stat. §220.15(1)",
+        "file": "law/florida/statutes/txt/ch220.txt",
+        "quote": "has a denominator that is zero or is determined by the department to be insignificant"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Insurance, transportation, and qualifying single-sales-factor or other approved special apportionment methods can replace the general method.",
+        "cite": "Fla. Stat. §§220.151–220.153",
+        "file": "law/florida/statutes/txt/ch220.txt",
+        "quote": "Except as provided in ss. 220.151, 220.152, and 220.153"
+      },
+      {
+        "statement": "Allocated nonbusiness income is excluded from apportionment factors.",
+        "cite": "F-1120 instructions for Schedule III-A",
+        "file": "law/florida/pubs/f1120n.raw.txt",
+        "quote": "must be excluded from the apportionment factors."
+      },
+      {
+        "statement": "Certified Florida property dedicated to qualifying sponsored university research is excluded from the property factor, with a related payroll rule for covered compensation.",
+        "cite": "Fla. Stat. §220.15(2)(c), (4)(c)",
+        "file": "law/florida/statutes/txt/ch220.txt",
+        "quote": "dedicated exclusively to research and development activities performed pursuant to sponsored research contracts"
+      }
+    ]
+  },
+  {
+    "id": "FloridaCorporateIncomeTax",
+    "payer": "The corporation or other entity treated as a corporation for applicable tax purposes generally pays. Group rules apply where relevant.",
+    "period": "Per corporate income taxable year, including short-year returns.",
+    "dates": "The 5.5% general rate applies to taxable years beginning January 1, 2022, or later under the archived law.",
+    "rounding": "F-1120 permits whole dollars on the return and schedules and requires that method if used federally. Drop amounts below 50 cents and round 50 through 99 cents up.",
+    "two_readings": [],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "The ordinary tax rate is 5.5% of Florida net income.",
+        "cite": "Fla. Stat. §220.1105(5)",
+        "file": "law/florida/statutes/txt/ch220.txt",
+        "quote": "the tax rate imposed for purposes of s. 220.11(2) and 220.63(2) is 5.5 percent."
+      },
+      {
+        "fact": "Florida net income includes adjusted federal income apportioned to Florida plus allocated Florida nonbusiness income and less the Florida exemption.",
+        "cite": "Fla. Stat. §220.12",
+        "file": "law/florida/statutes/txt/ch220.txt",
+        "quote": "plus nonbusiness income allocated to this state pursuant to s. 220.16, less the exemption allowed by s. 220.14."
+      },
+      {
+        "fact": "The ordinary exemption is $50,000, subject to the statutory lesser amount language.",
+        "cite": "Fla. Stat. §220.14(1)",
+        "file": "law/florida/statutes/txt/ch220.txt",
+        "quote": "there shall be exempt from the tax $50,000 of net income"
+      },
+      {
+        "fact": "A short year prorates the exemption using days in the year over 365.",
+        "cite": "Fla. Stat. §220.14(2)",
+        "file": "law/florida/statutes/txt/ch220.txt",
+        "quote": "prorated on the basis of the number of days in such year to 365."
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The taxpayer is within Florida’s income tax jurisdiction through qualifying business, income, residence, or citizenship.",
+        "cite": "Fla. Stat. §220.11(1)",
+        "file": "law/florida/statutes/txt/ch220.txt",
+        "quote": "conducting business, earning or receiving income in this state, or being a resident or citizen of this state."
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Only one exemption is allowed for a consolidated return.",
+        "cite": "Fla. Stat. §220.14(3)",
+        "file": "law/florida/statutes/txt/ch220.txt",
+        "quote": "Only one exemption shall be allowed to taxpayers filing a consolidated return"
+      },
+      {
+        "statement": "Florida controlled-group members filing separately also share one exemption, equally unless a valid unequal allocation is elected.",
+        "cite": "Fla. Stat. §220.14(4)",
+        "file": "law/florida/statutes/txt/ch220.txt",
+        "quote": "shall be divided equally among such Florida members of the group"
+      },
+      {
+        "statement": "Statutory alternative minimum tax provisions can require comparing the ordinary tax with a 3.3% amount for taxpayers in their scope.",
+        "cite": "Fla. Stat. §220.11(3)–(4)",
+        "file": "law/florida/statutes/txt/ch220.txt",
+        "quote": "the greater of the tax determined under subsection (2)"
+      }
+    ]
+  },
+  {
+    "id": "FloridaReemploymentTax",
+    "payer": "The covered employer pays. Reemployment tax is an employer contribution.",
+    "period": "Apply the annual wage base to each employee in payment order, then report taxable wages and tax for each calendar quarter.",
+    "dates": "Applies in 2026 and 2027 under the archived text.",
+    "rounding": "Form RT-6 computes tax on the quarterly taxable wage total at the assigned rate. The cited statute is silent on fractional-cent rounding.",
+    "two_readings": [
+      "The statute uses eight quarters chargeable for benefits for the initial-to-variable transition and 12 quarters for ordinary annual ratings. Florida DOR describes the initial rate as lasting until 10 quarters have been reported. Chargeable and reported quarters may describe separate milestones. Use the assigned rate to resolve an actual return."
+    ],
+    "missing_from_archive": [
+      "The employer’s rate notice is taxpayer-specific. The archive does not provide a published 2027 minimum experience rate."
+    ],
+    "amount": [
+      {
+        "fact": "Only the first $7,000 of covered wages paid to each employee in a calendar year is taxable.",
+        "cite": "Fla. Stat. §443.1217(2)(a); Form RT-6N, line 12a",
+        "file": "law/florida/pubs/rt6n.raw.txt",
+        "quote": "Only the first $7,000 paid to each employee per calendar year is subject to the Florida reemployment tax."
+      },
+      {
+        "fact": "Use the employer’s assigned experience rate once it qualifies, subject to statutory limits and adjustments.",
+        "cite": "Fla. Stat. §443.131(2)(b), (3)",
+        "file": "law/florida/statutes/txt/ch443.txt",
+        "quote": "except as otherwise varied through experience rating under subsection (3)."
+      },
+      {
+        "fact": "The standard rate is 5.4%.",
+        "cite": "Fla. Stat. §443.131(3)(c)",
+        "file": "law/florida/statutes/txt/ch443.txt",
+        "quote": "The standard rate of contributions payable by each employer shall be 5.4 percent."
+      },
+      {
+        "fact": "Florida DOR publishes a 2026 experience-rate minimum of 0.1%.",
+        "cite": "DOR Reemployment Tax Rate Information",
+        "file": "law/florida/pubs/page_rt_rate.txt",
+        "quote": "Effective January 1, 2026, the minimum rate is 0.0010 (0.1%)."
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "General coverage includes at least $1,500 of quarterly payroll or an employee for part of a day in 20 distinct weeks of the current or preceding calendar year, with special employer triggers.",
+        "cite": "Fla. Stat. §§443.1215–443.1216; DOR Reemployment Tax",
+        "file": "law/florida/pubs/page_reemployment.txt",
+        "quote": "At least one quarterly payroll totaling $1,500 or more"
+      },
+      {
+        "statement": "The employment is covered and the wages were paid during the quarter.",
+        "cite": "Fla. Stat. §443.131(1)",
+        "file": "law/florida/statutes/txt/ch443.txt",
+        "quote": "for wages paid during each calendar quarter for employment."
+      },
+      {
+        "statement": "A record chargeable for eight quarters meets the statutory variable-rate threshold, with separate eligibility for an assigned experience rate.",
+        "cite": "Fla. Stat. §443.131(2)(b)",
+        "file": "law/florida/statutes/txt/ch443.txt",
+        "quote": "whose employment record is chargeable for benefits during at least 8 calendar quarters"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Qualifying predecessor wages during the same calendar year count against the worker wage base after a covered acquisition.",
+        "cite": "Fla. Stat. §§443.1217(2)(a), 443.131(2)(b)",
+        "file": "law/florida/statutes/txt/ch443.txt",
+        "quote": "by a single employer or his or her predecessor to an individual in any state during a single calendar year"
+      },
+      {
+        "statement": "Specified benefits and employer payments are excluded from wages, including qualifying workers’ compensation.",
+        "cite": "Fla. Stat. §443.1217(2)(b)1.",
+        "file": "law/florida/statutes/txt/ch443.txt",
+        "quote": "only those payments received under a workers’ compensation law."
+      },
+      {
+        "statement": "Eligible nonprofits, governmental agencies, and Indian tribes can use reimbursement of benefits instead of tax contributions.",
+        "cite": "DOR Reemployment Tax, Who is liable?",
+        "file": "law/florida/pubs/page_reemployment.txt",
+        "quote": "the tax-paying method or the reimbursement method."
+      },
+      {
+        "statement": "Established annual ratings generally use 12 chargeable quarters ending the preceding June 30. A separate transition applies to certain initial-rate employers after eight quarters.",
+        "cite": "Fla. Stat. §443.131(3)(b)3.–4., (d)",
+        "file": "law/florida/statutes/txt/ch443.txt",
+        "quote": "throughout the 12 consecutive quarters ending on June 30 of the preceding calendar year."
+      },
+      {
+        "statement": "An employer with eight consecutive quarters of insufficient payroll can revert to the initial rate.",
+        "cite": "Fla. Stat. §443.131(3)(d)",
+        "file": "law/florida/statutes/txt/ch443.txt",
+        "quote": "at least 8 consecutive quarters of payroll insufficient to be chargeable for benefits"
+      },
+      {
+        "statement": "An approved short-time compensation plan can raise the maximum rate by one percentage point where benefits are charged.",
+        "cite": "Fla. Stat. §443.131(3)(e)2.a.(V)",
+        "file": "law/florida/statutes/txt/ch443.txt",
+        "quote": "a maximum contribution rate that is 1 percent greater"
+      }
+    ]
+  },
+  {
+    "id": "FloridaReemploymentTaxNewEmployer",
+    "payer": "The covered employer pays. Reemployment tax is an employer contribution.",
+    "period": "Apply the annual wage base to each employee in payment order, then report taxable wages and tax for each calendar quarter.",
+    "dates": "Applies in 2026 and 2027 under the archived text.",
+    "rounding": "Form RT-6 computes tax on the quarterly taxable wage total at the assigned rate. The cited statute is silent on fractional-cent rounding.",
+    "two_readings": [
+      "The statute uses eight quarters chargeable for benefits for the initial-to-variable transition and 12 quarters for ordinary annual ratings. Florida DOR describes the initial rate as lasting until 10 quarters have been reported. Chargeable and reported quarters may describe separate milestones. Use the assigned rate to resolve an actual return."
+    ],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "Only the first $7,000 of covered wages paid to each employee in a calendar year is taxable.",
+        "cite": "Fla. Stat. §443.1217(2)(a); Form RT-6N, line 12a",
+        "file": "law/florida/pubs/rt6n.raw.txt",
+        "quote": "Only the first $7,000 paid to each employee per calendar year is subject to the Florida reemployment tax."
+      },
+      {
+        "fact": "The initial contribution rate is 2.7%.",
+        "cite": "Fla. Stat. §443.131(2)(a)",
+        "file": "law/florida/statutes/txt/ch443.txt",
+        "quote": "shall pay contributions at the initial rate of 2.7 percent."
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "General coverage includes at least $1,500 of quarterly payroll or an employee for part of a day in 20 distinct weeks of the current or preceding calendar year, with special employer triggers.",
+        "cite": "Fla. Stat. §§443.1215–443.1216; DOR Reemployment Tax",
+        "file": "law/florida/pubs/page_reemployment.txt",
+        "quote": "At least one quarterly payroll totaling $1,500 or more"
+      },
+      {
+        "statement": "The employment is covered and the wages were paid during the quarter.",
+        "cite": "Fla. Stat. §443.131(1)",
+        "file": "law/florida/statutes/txt/ch443.txt",
+        "quote": "for wages paid during each calendar quarter for employment."
+      },
+      {
+        "statement": "The employer’s employment record is chargeable for fewer than eight calendar quarters.",
+        "cite": "Fla. Stat. §443.131(2)(a)",
+        "file": "law/florida/statutes/txt/ch443.txt",
+        "quote": "whose employment record is chargeable with benefits for less than 8 calendar quarters"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Qualifying predecessor wages during the same calendar year count against the worker wage base after a covered acquisition.",
+        "cite": "Fla. Stat. §§443.1217(2)(a), 443.131(2)(b)",
+        "file": "law/florida/statutes/txt/ch443.txt",
+        "quote": "by a single employer or his or her predecessor to an individual in any state during a single calendar year"
+      },
+      {
+        "statement": "Specified benefits and employer payments are excluded from wages, including qualifying workers’ compensation.",
+        "cite": "Fla. Stat. §443.1217(2)(b)1.",
+        "file": "law/florida/statutes/txt/ch443.txt",
+        "quote": "only those payments received under a workers’ compensation law."
+      },
+      {
+        "statement": "Eligible nonprofits, governmental agencies, and Indian tribes can use reimbursement of benefits instead of tax contributions.",
+        "cite": "DOR Reemployment Tax, Who is liable?",
+        "file": "law/florida/pubs/page_reemployment.txt",
+        "quote": "the tax-paying method or the reimbursement method."
+      },
+      {
+        "statement": "A successor can inherit experience under the transfer rules, so a newly formed business is not always assigned the initial rate.",
+        "cite": "Fla. Stat. §443.131(3)(e)2.b., (g)",
+        "file": "law/florida/statutes/txt/ch443.txt",
+        "quote": "recompute a benefit ratio for the successor employer based on the combined employment records"
+      }
+    ]
+  },
+  {
+    "id": "FloridaDeedTax",
+    "payer": "Parties to the taxable document are liable under chapter 201. The clerk generally collects on recording and the responsible party remits directly for taxable unrecorded documents.",
+    "period": "Per taxable Florida conveyance, usually collected when recorded.",
+    "dates": "Applies in 2026 and 2027 under the archived text.",
+    "rounding": "Round the taxable base up to the next $100 increment before multiplying by the statutory cents per increment.",
+    "two_readings": [
+      "The first sentence of §201.02(1)(a) says “on each $100” and the next expressly includes partial $100 when full consideration is absent from the deed face. DOR gives the partial-$100 rule generally."
+    ],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "The usual outside-Miami-Dade deed rate is 70 cents for each $100 or partial $100 of consideration.",
+        "cite": "Fla. Stat. §201.02(1)(a); DOR Documentary Stamp Tax",
+        "file": "law/florida/pubs/page_doc_stamp.txt",
+        "quote": "70 cents on each $100 or portion thereof"
+      },
+      {
+        "fact": "Consideration includes cash, discharged obligations, and encumbrances whether or not the buyer assumes the debt.",
+        "cite": "Fla. Stat. §201.02(1)(a)",
+        "file": "law/florida/statutes/txt/ch201.txt",
+        "quote": "other encumbrance, whether or not the underlying indebtedness is assumed."
+      },
+      {
+        "fact": "Noncash consideration creates a presumption that the consideration equals fair market value of the conveyed property or interest.",
+        "cite": "Fla. Stat. §201.02(1)(a)",
+        "file": "law/florida/statutes/txt/ch201.txt",
+        "quote": "it is presumed that the consideration is equal to the fair market value"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The instrument conveys Florida real estate or an interest in it.",
+        "cite": "Fla. Stat. §201.02(1)(a)",
+        "file": "law/florida/statutes/txt/ch201.txt",
+        "quote": "any lands, tenements, or other real property, or any interest therein"
+      },
+      {
+        "statement": "The deed concerns property outside Miami-Dade for the standard outside-county rate.",
+        "cite": "DOR Documentary Stamp Tax, Deeds",
+        "file": "law/florida/pubs/page_doc_stamp.txt",
+        "quote": "all Florida counties except Miami-Dade"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "A qualifying transfer of a marital-home interest between spouses can be exempt.",
+        "cite": "Fla. Stat. §201.02(7)",
+        "file": "law/florida/statutes/txt/ch201.txt",
+        "quote": "marital home"
+      },
+      {
+        "statement": "A transfer for consideration of an interest in a conduit entity within three years of the original conveyance can itself be taxable.",
+        "cite": "Fla. Stat. §201.02(1)(b)2.",
+        "file": "law/florida/statutes/txt/ch201.txt",
+        "quote": "subsequently transferred for consideration within 3 years of such conveyance"
+      },
+      {
+        "statement": "Miami-Dade deed transfers use a separate 60-cent rate and may carry a surtax, with the single-family residence surtax exclusion.",
+        "cite": "DOR Documentary Stamp Tax, Miami-Dade County",
+        "file": "law/florida/pubs/page_doc_stamp.txt",
+        "quote": "60 cents on each $100, or portion thereof"
+      }
+    ]
+  },
+  {
+    "id": "FloridaMortgageStampTax",
+    "payer": "Parties to the taxable document are liable under chapter 201. The clerk generally collects on recording and the responsible party remits directly for taxable unrecorded documents.",
+    "period": "Per taxable recorded instrument or debt and specified renewals. Future advances can have separate payment events.",
+    "dates": "Applies in 2026 and 2027 under the archived text.",
+    "rounding": "Round the taxable base up to the next $100 increment before multiplying by the statutory cents per increment.",
+    "two_readings": [],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "The recorded debt rate is 35 cents per $100 or partial $100 evidenced.",
+        "cite": "Fla. Stat. §201.08(1)(b)",
+        "file": "law/florida/statutes/txt/ch201.txt",
+        "quote": "35 cents on each $100 or fraction thereof of the indebtedness or obligation evidenced thereby."
+      },
+      {
+        "fact": "The $2,450 cap for unrecorded debt instruments does not cap the tax on recorded mortgages.",
+        "cite": "DOR Documentary Stamp Tax, Mortgages",
+        "file": "law/florida/pubs/page_doc_stamp.txt",
+        "quote": "There is no cap on the amount of tax due."
+      },
+      {
+        "fact": "If note tax was already paid, a later recorded mortgage is taxable only on any excess debt evidenced.",
+        "cite": "Fla. Stat. §201.08(1)(b)",
+        "file": "law/florida/statutes/txt/ch201.txt",
+        "quote": "exceeds the aggregate amount upon which tax was previously paid"
+      },
+      {
+        "fact": "If a mortgage secures future advances, the initial stamp tax is on the initial debt and later advances trigger additional tax.",
+        "cite": "Fla. Stat. §201.08(1)(b)",
+        "file": "law/florida/statutes/txt/ch201.txt",
+        "quote": "on the initial debt or obligation secured, excluding future advances"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The document is a mortgage, trust deed, security agreement, or other evidence of indebtedness filed or recorded in Florida.",
+        "cite": "Fla. Stat. §201.08(1)(b)",
+        "file": "law/florida/statutes/txt/ch201.txt",
+        "quote": "mortgages, trust deeds, security agreements, or other evidences of indebtedness filed or recorded in this state"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "When the note and mortgage evidence the same debt, pay on the mortgage at recording and note the payment on the note.",
+        "cite": "Fla. Stat. §201.08(1)(b), (7)–(8)",
+        "file": "law/florida/statutes/txt/ch201.txt",
+        "quote": "the tax shall be paid on the mortgage, trust deed, or security agreement at the time of recordation."
+      },
+      {
+        "statement": "Corrective and qualifying renewal documents can avoid additional tax to the extent the statutory requirements are met.",
+        "cite": "Fla. Stat. §201.08(5)",
+        "file": "law/florida/statutes/txt/ch201.txt",
+        "quote": "are not renewals and are not subject to tax pursuant to this section."
+      },
+      {
+        "statement": "A qualifying reverse mortgage uses the borrower’s principal limit rather than the stated maximum claim or mortgage amount.",
+        "cite": "Fla. Stat. §201.08(6)",
+        "file": "law/florida/statutes/txt/ch201.txt",
+        "quote": "only the principal limit available to the borrower is subject to the tax"
+      }
+    ]
+  },
+  {
+    "id": "FloridaNoteStampTax",
+    "payer": "Parties to the taxable document are liable under chapter 201. The clerk generally collects on recording and the responsible party remits directly for taxable unrecorded documents.",
+    "period": "Per taxable note or obligation and taxable renewals, generally when made or otherwise transacted in Florida.",
+    "dates": "Applies in 2026 and 2027 under the archived text.",
+    "rounding": "Round the taxable base up to the next $100 increment before multiplying by the statutory cents per increment.",
+    "two_readings": [],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "The note rate is 35 cents per $100 or partial $100 of indebtedness evidenced.",
+        "cite": "Fla. Stat. §201.08(1)(a)",
+        "file": "law/florida/statutes/txt/ch201.txt",
+        "quote": "35 cents on each $100 or fraction thereof of the indebtedness or obligation evidenced thereby."
+      },
+      {
+        "fact": "The tax on a covered unrecorded note document is capped at $2,450.",
+        "cite": "Fla. Stat. §201.08(1)(a)",
+        "file": "law/florida/statutes/txt/ch201.txt",
+        "quote": "may not exceed $2,450."
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The promissory note or other covered written obligation is made, executed, delivered, sold, transferred, or assigned in Florida.",
+        "cite": "Fla. Stat. §201.08(1)(a)",
+        "file": "law/florida/statutes/txt/ch201.txt",
+        "quote": "made, executed, delivered, sold, transferred, or assigned in the state"
+      },
+      {
+        "statement": "Determine taxability from the face of the obligation and documents it expressly incorporates.",
+        "cite": "Fla. Stat. §201.08(7)",
+        "file": "law/florida/statutes/txt/ch201.txt",
+        "quote": "solely from the face of the document and any separate document expressly incorporated into the document."
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "A recorded mortgage securing the same debt generally takes the stamp payment at recordation, with credit for tax already paid on the note.",
+        "cite": "Fla. Stat. §201.08(1)(b)",
+        "file": "law/florida/statutes/txt/ch201.txt",
+        "quote": "exceeds the aggregate amount upon which tax was previously paid"
+      },
+      {
+        "statement": "Credit, charge, and debit card transaction records are exempt.",
+        "cite": "Fla. Stat. §201.08(2)(b)",
+        "file": "law/florida/statutes/txt/ch201.txt",
+        "quote": "credit card, charge card, or debit card shall be exempt"
+      },
+      {
+        "statement": "Qualifying student aid notes are exempt.",
+        "cite": "Fla. Stat. §201.08(3)(a)",
+        "file": "law/florida/statutes/txt/ch201.txt",
+        "quote": "promissory notes executed for students to receive financial aid"
+      },
+      {
+        "statement": "A qualifying renewal extending or continuing previously taxed identical obligations without enlargement can be exempt if the original note and tax notation requirements are met.",
+        "cite": "Fla. Stat. §201.09(1)",
+        "file": "law/florida/statutes/txt/ch201.txt",
+        "quote": "only extends or continues the identical contractual obligations of the original promissory note"
+      }
+    ]
+  },
+  {
+    "id": "FloridaIntangibleTax",
+    "payer": "The lender or holder is solely liable and may pass the cost through to the borrower. The person recording pays the clerk, or payment goes to DOR if unrecorded.",
+    "period": "One-time tax per qualifying obligation, payable upon presentation for recording or within 30 days of creation if unrecorded or presented later. Future advances can trigger tax separately.",
+    "dates": "Applies in 2026 and 2027 under the archived text.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "The one-time rate is two mills, or $0.002 per dollar of just valuation.",
+        "cite": "Fla. Stat. §199.133(1)",
+        "file": "law/florida/statutes/txt/ch199.txt",
+        "quote": "A one-time nonrecurring tax of 2 mills is hereby imposed on each dollar of the just valuation"
+      },
+      {
+        "fact": "If also secured by out-of-state realty or personal property, allocate principal based on the value of Florida real property relative to all security, subject to the Florida collateral value limit.",
+        "cite": "Fla. Stat. §199.133(2)",
+        "file": "law/florida/statutes/txt/ch199.txt",
+        "quote": "as the value of the real property situated in this state bears to the value of all of the security"
+      },
+      {
+        "fact": "The tax base cannot exceed the Florida real estate collateral’s fair market value.",
+        "cite": "DOR Nonrecurring Intangible Tax",
+        "file": "law/florida/pubs/page_nonrecurring_intangible_tax.txt",
+        "quote": "In no event will the tax be calculated on an amount greater than the fair market value of the collateralized Florida real property."
+      },
+      {
+        "fact": "For a secured line of credit use the maximum line amount subject to the collateral limitation, with no additional tax on draws.",
+        "cite": "Fla. Stat. §199.143(3)",
+        "file": "law/florida/statutes/txt/ch199.txt",
+        "quote": "on the maximum amount of the line of credit, except as limited by s. 199.133"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "A payment obligation is secured in whole or part by a lien on real property situated in Florida.",
+        "cite": "Fla. Stat. §199.133(1)–(2)",
+        "file": "law/florida/statutes/txt/ch199.txt",
+        "quote": "mortgage, deed of trust, or other lien upon real property situated in this state."
+      },
+      {
+        "statement": "The obligation is generally unconditional, with a statutory provision for secured lines of credit.",
+        "cite": "DOR Nonrecurring Intangible Tax; Fla. Stat. §199.143(3)",
+        "file": "law/florida/pubs/page_nonrecurring_intangible_tax.txt",
+        "quote": "Generally, only unconditional obligations to pay money are subject to the tax."
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "The ordinary future-advance mortgage initially excludes unadvanced sums and generally taxes each advance as made.",
+        "cite": "Fla. Stat. §199.143(1)",
+        "file": "law/florida/statutes/txt/ch199.txt",
+        "quote": "Each time a future advance is made, additional nonrecurring tax shall be paid on the amount of the advance."
+      },
+      {
+        "statement": "A previously taxed assignment, unchanged assumption, or qualifying same-lender refinancing can avoid additional tax.",
+        "cite": "Fla. Stat. §199.145(2)–(4)",
+        "file": "law/florida/statutes/txt/ch199.txt",
+        "quote": "No additional nonrecurring tax shall be due upon the assignment by the obligee"
+      },
+      {
+        "statement": "A same-lender refinance over the allowed unpaid balance and accrued interest can tax the excess, or the entire new principal when the original obligor is not liable on the new obligation.",
+        "cite": "Fla. Stat. §199.145(4)(b)",
+        "file": "law/florida/statutes/txt/ch199.txt",
+        "quote": "If the original obligor is not liable to the obligee under the new obligation"
+      }
+    ]
+  },
+  {
+    "id": "FloridaTangibleTaxableValue",
+    "payer": "The owner reports the property. The county property appraiser determines assessed and exempt value.",
+    "period": "Annual January 1 assessment. Apply the exemption to the assessed value covered by each eligible county return.",
+    "dates": "Applies in 2026 and 2027 under the archived text.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "An eligible return receives an exemption of up to $25,000 of assessed value.",
+        "cite": "Fla. Stat. §196.183(1)",
+        "file": "law/florida/statutes/txt/ch196.txt",
+        "quote": "an exemption from ad valorem taxation of up to $25,000 of assessed value."
+      },
+      {
+        "fact": "Each county business site normally files its own return and only one return covers the owner’s freestanding equipment scattered at non-business sites within the county.",
+        "cite": "Fla. Stat. §196.183(1)–(2)",
+        "file": "law/florida/statutes/txt/ch196.txt",
+        "quote": "Owners of freestanding property placed at multiple sites, other than sites where the owner transacts business, must file a single return"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The property is taxable tangible personal property and is assessed in the relevant county.",
+        "cite": "Fla. Stat. §196.183(1)",
+        "file": "law/florida/statutes/txt/ch196.txt",
+        "quote": "each site in the county where the owner of tangible personal property transacts business"
+      },
+      {
+        "statement": "The owner files a timely return when required or qualifies for the waiver after an initial return or the appraiser’s prior-assessment exception.",
+        "cite": "Fla. Stat. §196.183(3)–(5)",
+        "file": "law/florida/statutes/txt/ch196.txt",
+        "quote": "does not apply in any year a taxpayer fails to timely file a return that is not waived"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Inventory is exempt independently of the equipment exemption.",
+        "cite": "Fla. Stat. §196.185",
+        "file": "law/florida/statutes/txt/ch196.txt",
+        "quote": "All items of inventory are exempt from ad valorem taxation."
+      },
+      {
+        "statement": "The exemption excludes mobile homes presumed to be tangible personal property under §193.075(2).",
+        "cite": "Fla. Stat. §196.183(6)",
+        "file": "law/florida/statutes/txt/ch196.txt",
+        "quote": "does not apply to a mobile home that is presumed to be tangible personal property"
+      },
+      {
+        "statement": "Centrally assessed carriers and similar companies have one exemption per county to which assessed value is allocated.",
+        "cite": "Fla. Stat. §196.183(1)",
+        "file": "law/florida/statutes/txt/ch196.txt",
+        "quote": "Railroads, private carriers, and other companies assessed pursuant to s. 193.085"
+      }
+    ]
+  },
+  {
+    "id": "FloridaUseTax",
+    "payer": "The user, consumer, or purchaser generally pays if the selling dealer or marketplace did not collect Florida tax.",
+    "period": "Per property purchase or conversion to Florida use, accumulated for the reporting period when applicable.",
+    "dates": "The archived tables publish 1% Miami-Dade surtax for calendar years 2026 and 2027.",
+    "rounding": "Carry the tax to the third decimal place and round to a whole cent, up when the third digit exceeds four. The dealer may apply this to the invoice aggregate or individual taxable items.",
+    "two_readings": [],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "The general state use tax rate is 6% of the cost price.",
+        "cite": "Fla. Stat. §212.05(1)(b)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "At the rate of 6 percent of the cost price"
+      },
+      {
+        "fact": "Credit legally imposed and paid like tax from another state, US territory, or DC and pay only the shortfall.",
+        "cite": "Fla. Stat. §212.06(7)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "a like tax equal to or greater than the amount imposed by this chapter has been lawfully imposed and paid"
+      },
+      {
+        "fact": "Miami-Dade’s combined discretionary surtax rate is 1% for 2026.",
+        "cite": "2026 Form DR-15DSS, Miami-Dade row",
+        "file": "law/florida/pubs/dr15dss_26.txt",
+        "quote": "Miami-Dade 1%"
+      },
+      {
+        "fact": "Miami-Dade’s combined discretionary surtax rate is 1% for 2027.",
+        "cite": "2027 Form DR-15DSS, Miami-Dade row",
+        "file": "law/florida/pubs/dr15dss_27.txt",
+        "quote": "Miami-Dade 1%"
+      },
+      {
+        "fact": "The county surtax generally applies only to the first $5,000 per item of tangible personal property.",
+        "cite": "Fla. Stat. §212.054(2)(b)1.",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "The sales amount above $5,000 on any item of tangible personal property shall not be subject to the surtax."
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The property is used, consumed, distributed, or stored for use or consumption in Florida.",
+        "cite": "Fla. Stat. §212.05(1)(b)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "used, consumed, distributed, or stored for use or consumption in this state"
+      },
+      {
+        "statement": "The property has come to rest in the state for the ordinary in-state use tax rule.",
+        "cite": "Fla. Stat. §212.06(6)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "after it has come to rest in this state"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Prior use outside Florida for at least six months generally creates a presumption against Florida use tax, with a special licensed saltwater fishing boat rule and separate treatment for leases.",
+        "cite": "Fla. Stat. §212.06(8)(a)–(b)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "for 6 months or longer before being imported into this state"
+      },
+      {
+        "statement": "Conversion of tax-exempt rental inventory to the owner’s use may use fair market value, subject to the acquisition-cost backstop and total tax floor.",
+        "cite": "Fla. Stat. §212.05(1)(b)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "tax may be paid on the fair market value of the property at the time of conversion."
+      }
+    ]
+  },
+  {
+    "id": "FloridaServiceAndRentalTax",
+    "payer": "The customer pays tax to the service dealer, admissions dealer, warranty seller, or person collecting the rental, who remits it.",
+    "period": "Per taxable charge or admission, warranty payment, or rental payment, then group for the reporting period.",
+    "dates": "The archived tables publish 1% Miami-Dade surtax for calendar years 2026 and 2027.",
+    "rounding": "Carry the tax to the third decimal place and round to a whole cent, up when the third digit exceeds four. The dealer may apply this to the invoice aggregate or individual taxable items.",
+    "two_readings": [],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "The state applies 6% to charges for the specified services, including covered security, nonresidential cleaning, and nonresidential building pest control.",
+        "cite": "Fla. Stat. §212.05(1)(i)1.",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "Nonresidential cleaning, excluding cleaning of the interiors of transportation equipment, and nonresidential building pest control services"
+      },
+      {
+        "fact": "The state applies 6% to the taxable transient lodging rental.",
+        "cite": "Fla. Stat. §212.03(1)(a)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "6 percent of and on the total rental charged"
+      },
+      {
+        "fact": "The state applies 6% to the total taxable parking, boat docking or storage, or aircraft tie-down or storage rental.",
+        "cite": "Fla. Stat. §212.03(6)(a)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "a tax is hereby levied at the rate of 6 percent on the total rental charged."
+      },
+      {
+        "fact": "The state applies 6% to the taxable admissions price or actual value received.",
+        "cite": "Fla. Stat. §212.04(1)(b)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "a tax is levied at the rate of 6 percent of sales price, or the actual value received from such admissions"
+      },
+      {
+        "fact": "The state applies 6% to consideration for taxable service warranties.",
+        "cite": "Fla. Stat. §212.0506(2)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "at the rate of 6 percent on the total consideration received or to be received"
+      },
+      {
+        "fact": "Taxable covered services, admissions, warranties, lodging, and parking or storage charges are subject to county surtax on the full taxable amount.",
+        "cite": "Rule 12A-15.004(2)(a), F.A.C.",
+        "file": "law/florida/rules/12A-15.004.txt",
+        "quote": "The surtax applies, without limitation, to sales of admissions; sales and uses of services; sales of service warranties"
+      },
+      {
+        "fact": "Miami-Dade’s combined discretionary surtax rate is 1% for 2026.",
+        "cite": "2026 Form DR-15DSS, Miami-Dade row",
+        "file": "law/florida/pubs/dr15dss_26.txt",
+        "quote": "Miami-Dade 1%"
+      },
+      {
+        "fact": "Miami-Dade’s combined discretionary surtax rate is 1% for 2027.",
+        "cite": "2027 Form DR-15DSS, Miami-Dade row",
+        "file": "law/florida/pubs/dr15dss_27.txt",
+        "quote": "Miami-Dade 1%"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The charge is for a specifically taxed service or category rather than a general unlisted service.",
+        "cite": "Fla. Stat. §212.05(1)(i)1.",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "Detective, burglar protection, and other protection services"
+      },
+      {
+        "statement": "Locate an admission by the event location and other covered transactions by their applicable delivery or rental situs.",
+        "cite": "Fla. Stat. §212.054(3)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "The event for which an admission is charged is located in the county."
+      },
+      {
+        "statement": "A taxable service warranty indemnifies for maintaining, repairing, or replacing qualifying tangible personal property.",
+        "cite": "Fla. Stat. §212.0506(3)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "for the cost of maintaining, repairing, or replacing tangible personal property."
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "A bona fide written continuous-residence lease for longer than six months and qualifying continuing residence after six taxed months can escape the lodging tax.",
+        "cite": "Fla. Stat. §212.03(4)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "a bona fide written lease for longer than 6 months in duration for continuous residence"
+      },
+      {
+        "statement": "Qualifying permanent residential facilities, full-time postsecondary student residents, and active duty military residents can be exempt.",
+        "cite": "Fla. Stat. §212.03(7)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "military personnel currently on active duty who reside in the facilities described in subsection (1)"
+      },
+      {
+        "statement": "A qualifying lawful impoundment storage charge is exempt.",
+        "cite": "Fla. Stat. §212.03(6)(b)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "Charges for parking, docking, tie-down, or storage arising from a lawful impoundment"
+      },
+      {
+        "statement": "Covered protection services used outside Florida are exempt even when performed in Florida, while the reverse is taxable.",
+        "cite": "Fla. Stat. §212.05(1)(i)3.",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "performed in this state but used outside this state are exempt from taxation."
+      },
+      {
+        "statement": "Failure to separately state taxable and exempt consideration can make the whole bundled service or warranty transaction taxable.",
+        "cite": "Fla. Stat. §§212.05(1)(i)4., 212.0506(8)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "the entire transaction shall be presumed taxable."
+      },
+      {
+        "statement": "Warranties on property that becomes real property, tax-exempt property, or covered exempt repair parts and labor can be outside this warranty tax.",
+        "cite": "Fla. Stat. §212.0506(3)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "covering tangible personal property which becomes a part of real property."
+      },
+      {
+        "statement": "Qualifying admissions by §501(c)(3) sponsors and other listed events can be exempt.",
+        "cite": "Fla. Stat. §212.04(2)(a)2.",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "Dues, membership fees, and admission charges imposed by not-for-profit sponsoring organizations."
+      }
+    ]
+  },
+  {
+    "id": "FloridaCashTotal",
+    "payer": "The dealer may apply the rule to an eligible in-person payment or change given to the customer.",
+    "period": "Per eligible in-person cash transaction or amount of cash change tendered.",
+    "dates": "Chapter 2026-68 took effect May 11, 2026. The statutory authorization applies only once the 1-cent piece is no longer in production.",
+    "rounding": "After determining exact sales price and tax, round the final cash amount or change to the nearest nickel. Last digits 1–2 go down to 0, 3–4 up to 5, 6–7 down to 5, 8–9 up to 10, and 0 or 5 remain the same.",
+    "two_readings": [
+      "The statutory trigger can be read as ending all production of one-cent pieces or ending production for circulation. The section does not distinguish collector issues."
+    ],
+    "missing_from_archive": [
+      "Official production record or Florida implementation guidance addressing when the production trigger is satisfied, including treatment of collector issues."
+    ],
+    "amount": [
+      {
+        "fact": "The cash adjustment leaves sales price, tax, surcharges, assessments, and fees at their calculated amounts.",
+        "cite": "Fla. Stat. §212.12(10)(c)4.",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "does not alter the sales price; the amount of tax collected under this chapter"
+      },
+      {
+        "fact": "The dealer can apply the adjustment to the total transaction or to cash change.",
+        "cite": "Fla. Stat. §212.12(10)(c)5.",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "may apply to the amount of the transaction or to the amount of change tendered to the purchaser."
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The 1-cent piece is no longer in production.",
+        "cite": "Fla. Stat. §212.12(10)(c)2.",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "If the 1-cent piece is no longer in production"
+      },
+      {
+        "statement": "The transaction is in-person and the amount rounded is eligible cash.",
+        "cite": "Fla. Stat. §212.12(10)(c)2.–3.",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "an in-person cash transaction may be rounded to the nearest nickel"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Noncash and mixed tender generally cannot be rounded, except to the extent cash is dispersed to the purchaser.",
+        "cite": "Fla. Stat. §212.12(10)(c)3.",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "or mixed tender, except to the extent that cash is dispersed to the purchaser."
+      },
+      {
+        "statement": "The optional nearest-nickel retail method is distinct from the cash payment provision for covered secondary metals purchases, which permits full amount or rounding up.",
+        "cite": "Ch. 2026-68 §3, Laws of Florida",
+        "file": "law/florida/sessionlaws/ch2026-68.txt",
+        "quote": "in the full amount due or rounded up to the nearest nickel"
+      }
+    ]
+  },
+  {
+    "id": "FloridaSalesTaxLatePenalty",
+    "payer": "The person with the return or payment obligation, ordinarily the dealer.",
+    "period": "One penalty per noncompliant event for the return period, including when both filing and payment are late.",
+    "dates": "Applies in 2026 and 2027 under the archived text.",
+    "rounding": "silent",
+    "two_readings": [
+      "When both filing and partial payment are late, the statute clearly requires one penalty. The alternative bases in its first sentence leave a question about which amount controls in every mixed case."
+    ],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "The late penalty is 10% of the tax or fee on a late return or the amount paid late, as applicable.",
+        "cite": "Fla. Stat. §212.12(2)(a)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "10 percent of either the tax or fee shown on the return that is not timely filed"
+      },
+      {
+        "fact": "A required §212.11(1) late return or late payment has a $50 minimum subject to compromise, even for a zero-tax late return.",
+        "cite": "Fla. Stat. §212.12(2)(a)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "The penalty may not be less than $50 for failure to timely file a tax return"
+      },
+      {
+        "fact": "Late filing and late payment together produce one penalty, not two.",
+        "cite": "Fla. Stat. §212.12(2)(a)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "only one penalty of 10 percent, which may not be less than $50, shall be imposed."
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The required return was late or tax or fees shown due were unpaid by the deadline.",
+        "cite": "Fla. Stat. §212.12(2)(a)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "either fails to timely file such return or fails to pay the tax or fee shown due on the return"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "DOR compromises qualifying penalties based on filing frequency, prior events, cure, and whether liabilities remain unresolved.",
+        "cite": "Fla. Stat. §213.21(10)(b)–(c)",
+        "file": "law/florida/statutes/txt/ch213.txt",
+        "quote": "has no noncompliant filing event in the immediately preceding 12-month period and no unresolved liability"
+      },
+      {
+        "statement": "A separate penalty paragraph covers tax omitted from a return outside the late-filing and late-payment event.",
+        "cite": "Fla. Stat. §212.12(2)(b)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "excluding a noncompliant filing event generated by situations covered in paragraph (a)"
+      }
+    ]
+  },
+  {
+    "id": "FloridaUndisclosedSalesTaxPenalty",
+    "payer": "The taxpayer who was required to disclose and pay the tax or fee.",
+    "period": "Per omitted and unpaid amount, charged for each 30-day interval or part thereof while the failure continues, up to the cap.",
+    "dates": "Applies in 2026 and 2027 under the archived text.",
+    "rounding": "A started additional 30-day interval counts as a full increment. The subsection is silent on money rounding.",
+    "two_readings": [],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "For up to 30 days the penalty is 10% of the additional unpaid amount.",
+        "cite": "Fla. Stat. §212.12(2)(b)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "10 percent of any such unpaid tax or fee not paid timely if the failure is for not more than 30 days"
+      },
+      {
+        "fact": "Add 10% per additional 30 days or fraction, with a maximum of 50% of the unpaid amount.",
+        "cite": "Fla. Stat. §212.12(2)(b)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "not to exceed a total penalty of 50 percent, in the aggregate, of any unpaid tax or fee."
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "Tax or a fee was not disclosed on the return within the required time and the amount was not timely paid.",
+        "cite": "Fla. Stat. §212.12(2)(b)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "fails to disclose the tax or fee on the return within the time required"
+      },
+      {
+        "statement": "The event is outside the separate late-return or reported-tax late-payment provision.",
+        "cite": "Fla. Stat. §212.12(2)(b)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "excluding a noncompliant filing event generated by situations covered in paragraph (a)"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Willful evasion through a false or fraudulent return can incur a separate 100% penalty.",
+        "cite": "Fla. Stat. §212.12(2)(d)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "a specific penalty of 100 percent of any unreported tax or fee."
+      },
+      {
+        "statement": "A qualifying good-faith collection failure can be compromised if the tax and interest are paid and the tax can no longer be collected from the purchaser.",
+        "cite": "Fla. Stat. §213.21(9)",
+        "file": "law/florida/statutes/txt/ch213.txt",
+        "quote": "the taxpayer is now unable to charge and collect the tax"
+      }
+    ]
+  },
+  {
+    "id": "FloridaAmusementMachineTax",
+    "payer": "The operator pays. A location proprietor that does not own the machine is deemed the operator unless a written agreement assigns responsibility otherwise.",
+    "period": "Compute on gross receipts for the applicable reporting period, grouped by the county of the machine.",
+    "dates": "The archived tables publish 1% Miami-Dade surtax for calendar years 2026 and 2027.",
+    "rounding": "Rule 12A-15.011 gives no special rounding for the division. DR-15N machine example reports the quotient and tax to cents.",
+    "two_readings": [],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "The state rate on coin-operated amusement charges is 4%.",
+        "cite": "Fla. Stat. §212.05(1)(h)1.",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "4 percent on the charges for the use of coin-operated amusement machines."
+      },
+      {
+        "fact": "In Miami-Dade divide gross amusement receipts by 1.050, then subtract the resulting taxable sales from receipts.",
+        "cite": "Fla. Stat. §212.05(1)(h)1.; Rule 12A-15.011(1)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "for counties that impose a 1 percent discretionary sales surtax, the divisor is equal to 1.050"
+      },
+      {
+        "fact": "An owner-operator cannot deduct rent or license fees paid to the location owner from the tax base.",
+        "cite": "Fla. Stat. §212.05(1)(h)2.a.",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "without any deduction for rent or a license fee paid to a location owner"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "Use the surtax from the county where the machine is located.",
+        "cite": "Rule 12A-15.011(1)(a), F.A.C.",
+        "file": "law/florida/rules/12A-15.011.txt",
+        "quote": "at the rate imposed by the county where the machine is located."
+      },
+      {
+        "statement": "The equipment is a statutory amusement machine operated by coin, slug, token, coupon, or similar device.",
+        "cite": "Fla. Stat. §212.02(24)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "operated by coin, slug, token, coupon, or similar device for the purposes of entertainment or amusement."
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Over-the-counter tokens and comparable items are taxed on the selling price using the seller’s business location rule.",
+        "cite": "Rule 12A-15.011(1)(c), F.A.C.",
+        "file": "law/florida/rules/12A-15.011.txt",
+        "quote": "from the customer on the sales price at the rate of tax imposed by the county where the business is located."
+      },
+      {
+        "statement": "Receipts from leasing the machine are subject to separate rules tied to where the machine is operated by the lessee.",
+        "cite": "Rule 12A-15.011(3)(a), F.A.C.",
+        "file": "law/florida/rules/12A-15.011.txt",
+        "quote": "the rate imposed in the county where the machine is located and operated by the lessee."
+      }
+    ]
+  },
+  {
+    "id": "FloridaVendingFoodTax",
+    "payer": "The vending machine operator who maintains stock and removes receipts pays.",
+    "period": "Compute gross food and beverage vending receipts by machine county and applicable reporting period.",
+    "dates": "The archived tables publish 1% Miami-Dade surtax for calendar years 2026 and 2027.",
+    "rounding": "The rule gives no special rounding for the division. DR-15N examples report the resulting dollar amounts to cents.",
+    "two_readings": [],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "The Miami-Dade food and drink divisor is 1.0726. Divide gross receipts by it and subtract the quotient from gross receipts for the tax on fully taxable receipts.",
+        "cite": "Fla. Stat. §212.0515(2); Rule 12A-15.011(2)(b), F.A.C.",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "1.0726 for beverage and food items or 1.0749 for other items of tangible personal property"
+      },
+      {
+        "fact": "Use the higher divisor on all machine receipts when the operator cannot distinguish different product types.",
+        "cite": "Rule 12A-15.011(2)(c), F.A.C.",
+        "file": "law/florida/rules/12A-15.011.txt",
+        "quote": "the highest divisor rate must be used"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "Food or beverages are dispensed by a vending machine, including a card-operated machine.",
+        "cite": "Fla. Stat. §212.0515(1)(a)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "operated by coin, currency, credit card, slug, token, coupon, or similar device"
+      },
+      {
+        "statement": "The machine is located in the relevant surtax county.",
+        "cite": "Rule 12A-15.011(2)(a), F.A.C.",
+        "file": "law/florida/rules/12A-15.011.txt",
+        "quote": "at the rate imposed by the county where the machine is located."
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Qualifying nonprofit or charitable vending of food or drink at 25 cents or less is exempt.",
+        "cite": "Fla. Stat. §§212.0515(4), 212.08(7)(z)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "food or drinks for human consumption sold for 25 cents or less"
+      },
+      {
+        "statement": "Sales of goods other than food and beverages use the applicable other-goods divisor when accounted for separately.",
+        "cite": "Rule 12A-15.011(2)(b), F.A.C.",
+        "file": "law/florida/rules/12A-15.011.txt",
+        "quote": "Divisor for Other Items of Tangible Personal Property"
+      },
+      {
+        "statement": "DR-15N directs dealers to deduct exempt sales when computing the taxable amount on the return.",
+        "cite": "Form DR-15N, Line E",
+        "file": "law/florida/pubs/dr15n.raw.txt",
+        "quote": "Subtract total exempt sales from total gross sales and enter the taxable amount."
+      }
+    ]
+  },
+  {
+    "id": "FloridaConcessionStandTax",
+    "payer": "The concessionaire accounts for and remits the sales tax and surtax.",
+    "period": "Use total gross receipts in the reporting period for eligible concession sales.",
+    "dates": "The archived tables publish 1% Miami-Dade surtax for calendar years 2026 and 2027.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "The Miami-Dade divisor is 1.0751 for eligible concession gross receipts.",
+        "cite": "Rule 12A-15.010(1)(b), F.A.C.",
+        "file": "law/florida/rules/12A-15.010.txt",
+        "quote": "1% 1.0751"
+      },
+      {
+        "fact": "Tax due is eligible gross receipts less the taxable sales calculated by division.",
+        "cite": "Rule 12A-15.010(1)(a), F.A.C.",
+        "file": "law/florida/rules/12A-15.010.txt",
+        "quote": "Subtract taxable sales from the total gross receipts"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The seller is a concessionaire at an arena, auditorium, carnival, fair, stadium, theater, or similar place.",
+        "cite": "Rule 12A-15.010(1)(a), F.A.C.",
+        "file": "law/florida/rules/12A-15.010.txt",
+        "quote": "Concessionaires at arenas, auditoriums, carnivals, fairs, stadiums, theaters, and similar places of business"
+      },
+      {
+        "statement": "It is impracticable to state sales tax separately on the evidence of sale.",
+        "cite": "Rule 12A-15.010(1)(a), F.A.C.",
+        "file": "law/florida/rules/12A-15.010.txt",
+        "quote": "where it is impracticable to separately state Florida sales tax"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Concessionaires who separately state the sales tax remit the actual tax collected and due.",
+        "cite": "Rule 12A-15.010(2), F.A.C.",
+        "file": "law/florida/rules/12A-15.010.txt",
+        "quote": "must remit to the State the amount of tax collected and due on their sales."
+      },
+      {
+        "statement": "Operators who customarily award property as prizes may elect a separate rule for tax on the prizes.",
+        "cite": "Fla. Stat. §212.05(1)(m)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "in lieu of paying tax on the cost price of such property, pay tax on 25 percent of the gross receipts"
+      }
+    ]
+  },
+  {
+    "id": "FloridaPackageStoreTaxIncluded",
+    "payer": "The beverage dealer accounts for and remits the amount.",
+    "period": "Aggregate gross receipts from package goods for the reporting period.",
+    "dates": "The archived tables publish 1% Miami-Dade surtax for calendar years 2026 and 2027.",
+    "rounding": "The regulatory example reports to whole cents. The rule specifies no special rounding algorithm.",
+    "two_readings": [],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "Miami-Dade uses divisor 1.0730 on gross receipts from package goods, then tax is the gross receipts less the quotient.",
+        "cite": "Rule 12A-15.012(2)(b), F.A.C.",
+        "file": "law/florida/rules/12A-15.012.txt",
+        "quote": "1% 1.0730"
+      },
+      {
+        "fact": "The subtraction gives the state tax plus county surtax.",
+        "cite": "Rule 12A-15.012(2)(b), F.A.C.",
+        "file": "law/florida/rules/12A-15.012.txt",
+        "quote": "Subtract taxable sales from the total gross receipts"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The dealer sells package goods and does not sell mixed drinks.",
+        "cite": "Rule 12A-15.012(2)(b), F.A.C.",
+        "file": "law/florida/rules/12A-15.012.txt",
+        "quote": "who sells package goods but does not sell mixed drinks"
+      },
+      {
+        "statement": "The dealer gives prominent notice through posted price lists or signs throughout the establishment that the total includes tax.",
+        "cite": "Rule 12A-15.012(2)(b), F.A.C.",
+        "file": "law/florida/rules/12A-15.012.txt",
+        "quote": "the posting of price lists or signs prominently throughout the business establishment"
+      },
+      {
+        "statement": "The business is located in the relevant surtax county.",
+        "cite": "Rule 12A-15.012(1)(a), F.A.C.",
+        "file": "law/florida/rules/12A-15.012.txt",
+        "quote": "at the rate imposed by the county where the business is located."
+      },
+      {
+        "statement": "Separate itemization is impractical and the dealer keeps records that substantiate its selected method.",
+        "cite": "Rule 12A-15.012(1)(c), F.A.C.",
+        "file": "law/florida/rules/12A-15.012.txt",
+        "quote": "the dealer’s records must substantiate the method chosen."
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "If the price and tax are separately stated, the ordinary per-sale charge generally applies.",
+        "cite": "Rule 12A-15.012(1)(b)–(c), F.A.C.",
+        "file": "law/florida/rules/12A-15.012.txt",
+        "quote": "a dealer will add the sales tax, plus the applicable surtax, to the sales price of each sale"
+      },
+      {
+        "statement": "If the required notice is missing, the effective multiplier branch governs instead.",
+        "cite": "Rule 12A-15.012(2)(a), F.A.C.",
+        "file": "law/florida/rules/12A-15.012.txt",
+        "quote": "does not put the public on notice"
+      },
+      {
+        "statement": "A dealer that also sells mixed drinks uses the mixed-drink methods even for its package sales.",
+        "cite": "Rule 12A-15.012(3), F.A.C.",
+        "file": "law/florida/rules/12A-15.012.txt",
+        "quote": "sells mixed drinks or both mixed drinks and package goods"
+      }
+    ]
+  },
+  {
+    "id": "FloridaMixedDrinksTaxIncluded",
+    "payer": "The beverage dealer accounts for and remits the amount.",
+    "period": "Aggregate gross receipts from mixed drinks and package goods for the reporting period.",
+    "dates": "The archived tables publish 1% Miami-Dade surtax for calendar years 2026 and 2027.",
+    "rounding": "The regulatory example reports to whole cents. The rule specifies no special rounding algorithm.",
+    "two_readings": [],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "Miami-Dade uses divisor 1.0751 on gross receipts from mixed drinks and package goods, then tax is the gross receipts less the quotient.",
+        "cite": "Rule 12A-15.012(3)(b), F.A.C.",
+        "file": "law/florida/rules/12A-15.012.txt",
+        "quote": "1% 1.0751"
+      },
+      {
+        "fact": "The subtraction gives the state tax plus county surtax.",
+        "cite": "Rule 12A-15.012(3)(b), F.A.C.",
+        "file": "law/florida/rules/12A-15.012.txt",
+        "quote": "Subtract taxable sales from the total gross receipts"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The dealer sells mixed drinks, alone or with package goods.",
+        "cite": "Rule 12A-15.012(3)(b), F.A.C.",
+        "file": "law/florida/rules/12A-15.012.txt",
+        "quote": "sells mixed drinks or both mixed drinks and package goods"
+      },
+      {
+        "statement": "The dealer gives prominent notice through posted price lists or signs throughout the establishment that the total includes tax.",
+        "cite": "Rule 12A-15.012(3)(b), F.A.C.",
+        "file": "law/florida/rules/12A-15.012.txt",
+        "quote": "the posting of price lists or signs prominently throughout the business establishment"
+      },
+      {
+        "statement": "The business is located in the relevant surtax county.",
+        "cite": "Rule 12A-15.012(1)(a), F.A.C.",
+        "file": "law/florida/rules/12A-15.012.txt",
+        "quote": "at the rate imposed by the county where the business is located."
+      },
+      {
+        "statement": "Separate itemization is impractical and the dealer keeps records that substantiate its selected method.",
+        "cite": "Rule 12A-15.012(1)(c), F.A.C.",
+        "file": "law/florida/rules/12A-15.012.txt",
+        "quote": "the dealer’s records must substantiate the method chosen."
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "If the price and tax are separately stated, the ordinary per-sale charge generally applies.",
+        "cite": "Rule 12A-15.012(1)(b)–(c), F.A.C.",
+        "file": "law/florida/rules/12A-15.012.txt",
+        "quote": "a dealer will add the sales tax, plus the applicable surtax, to the sales price of each sale"
+      },
+      {
+        "statement": "If the required notice is missing, the effective multiplier branch governs instead.",
+        "cite": "Rule 12A-15.012(3)(a), F.A.C.",
+        "file": "law/florida/rules/12A-15.012.txt",
+        "quote": "does NOT put the public on notice"
+      },
+      {
+        "statement": "The mixed-drink dealer method includes package goods sold by that dealer in the same receipt base.",
+        "cite": "Rule 12A-15.012(3), F.A.C.",
+        "file": "law/florida/rules/12A-15.012.txt",
+        "quote": "sells mixed drinks or both mixed drinks and package goods"
+      }
+    ]
+  },
+  {
+    "id": "FloridaPackageStoreTax",
+    "payer": "The beverage dealer accounts for and remits the amount.",
+    "period": "Aggregate gross receipts from package goods for the reporting period.",
+    "dates": "The archived tables publish 1% Miami-Dade surtax for calendar years 2026 and 2027.",
+    "rounding": "The regulatory example reports to whole cents. The rule specifies no special rounding algorithm.",
+    "two_readings": [],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "Miami-Dade applies effective rate .0730 to the full gross receipts from package goods.",
+        "cite": "Rule 12A-15.012(2)(a), F.A.C.",
+        "file": "law/florida/rules/12A-15.012.txt",
+        "quote": "1% .0730"
+      },
+      {
+        "fact": "Multiply total qualifying gross receipts by the published effective rate to get state tax plus surtax.",
+        "cite": "Rule 12A-15.012(2)(a), F.A.C.",
+        "file": "law/florida/rules/12A-15.012.txt",
+        "quote": "to compute the amount of sales tax, plus surtax, due."
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The dealer sells package goods and does not sell mixed drinks.",
+        "cite": "Rule 12A-15.012(2)(a), F.A.C.",
+        "file": "law/florida/rules/12A-15.012.txt",
+        "quote": "who sells package goods but does not sell mixed drinks"
+      },
+      {
+        "statement": "The dealer does not notify the public that tax is included in the total charge.",
+        "cite": "Rule 12A-15.012(2)(a), F.A.C.",
+        "file": "law/florida/rules/12A-15.012.txt",
+        "quote": "does not put the public on notice that tax is included"
+      },
+      {
+        "statement": "The business is located in the relevant surtax county.",
+        "cite": "Rule 12A-15.012(1)(a), F.A.C.",
+        "file": "law/florida/rules/12A-15.012.txt",
+        "quote": "at the rate imposed by the county where the business is located."
+      },
+      {
+        "statement": "Separate itemization is impractical and the dealer keeps records that substantiate its selected method.",
+        "cite": "Rule 12A-15.012(1)(c), F.A.C.",
+        "file": "law/florida/rules/12A-15.012.txt",
+        "quote": "the dealer’s records must substantiate the method chosen."
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "If the price and tax are separately stated, the ordinary per-sale charge generally applies.",
+        "cite": "Rule 12A-15.012(1)(b)–(c), F.A.C.",
+        "file": "law/florida/rules/12A-15.012.txt",
+        "quote": "a dealer will add the sales tax, plus the applicable surtax, to the sales price of each sale"
+      },
+      {
+        "statement": "If prominent notice states that the total includes tax, the gross-receipts divisor branch governs instead.",
+        "cite": "Rule 12A-15.012(2)(b), F.A.C.",
+        "file": "law/florida/rules/12A-15.012.txt",
+        "quote": "the posting of price lists or signs prominently throughout the business establishment"
+      },
+      {
+        "statement": "A dealer that also sells mixed drinks uses the mixed-drink methods even for its package sales.",
+        "cite": "Rule 12A-15.012(3), F.A.C.",
+        "file": "law/florida/rules/12A-15.012.txt",
+        "quote": "sells mixed drinks or both mixed drinks and package goods"
+      }
+    ]
+  },
+  {
+    "id": "FloridaMixedDrinksTax",
+    "payer": "The beverage dealer accounts for and remits the amount.",
+    "period": "Aggregate gross receipts from mixed drinks and package goods for the reporting period.",
+    "dates": "The archived tables publish 1% Miami-Dade surtax for calendar years 2026 and 2027.",
+    "rounding": "The regulatory example reports to whole cents. The rule specifies no special rounding algorithm.",
+    "two_readings": [],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "Miami-Dade applies effective rate .0751 to the full gross receipts from mixed drinks and package goods.",
+        "cite": "Rule 12A-15.012(3)(a), F.A.C.",
+        "file": "law/florida/rules/12A-15.012.txt",
+        "quote": "1% .0751"
+      },
+      {
+        "fact": "Multiply total qualifying gross receipts by the published effective rate to get state tax plus surtax.",
+        "cite": "Rule 12A-15.012(3)(a), F.A.C.",
+        "file": "law/florida/rules/12A-15.012.txt",
+        "quote": "to compute the amount of sales tax, plus surtax, due."
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The dealer sells mixed drinks, alone or with package goods.",
+        "cite": "Rule 12A-15.012(3)(a), F.A.C.",
+        "file": "law/florida/rules/12A-15.012.txt",
+        "quote": "sells mixed drinks or both mixed drinks and package goods"
+      },
+      {
+        "statement": "The dealer does not notify the public that tax is included in the total charge.",
+        "cite": "Rule 12A-15.012(3)(a), F.A.C.",
+        "file": "law/florida/rules/12A-15.012.txt",
+        "quote": "does NOT put the public on notice that tax is included"
+      },
+      {
+        "statement": "The business is located in the relevant surtax county.",
+        "cite": "Rule 12A-15.012(1)(a), F.A.C.",
+        "file": "law/florida/rules/12A-15.012.txt",
+        "quote": "at the rate imposed by the county where the business is located."
+      },
+      {
+        "statement": "Separate itemization is impractical and the dealer keeps records that substantiate its selected method.",
+        "cite": "Rule 12A-15.012(1)(c), F.A.C.",
+        "file": "law/florida/rules/12A-15.012.txt",
+        "quote": "the dealer’s records must substantiate the method chosen."
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "If the price and tax are separately stated, the ordinary per-sale charge generally applies.",
+        "cite": "Rule 12A-15.012(1)(b)–(c), F.A.C.",
+        "file": "law/florida/rules/12A-15.012.txt",
+        "quote": "a dealer will add the sales tax, plus the applicable surtax, to the sales price of each sale"
+      },
+      {
+        "statement": "If prominent notice states that the total includes tax, the gross-receipts divisor branch governs instead.",
+        "cite": "Rule 12A-15.012(3)(b), F.A.C.",
+        "file": "law/florida/rules/12A-15.012.txt",
+        "quote": "the posting of price lists or signs prominently throughout the business establishment"
+      },
+      {
+        "statement": "The mixed-drink dealer method includes package goods sold by that dealer in the same receipt base.",
+        "cite": "Rule 12A-15.012(3), F.A.C.",
+        "file": "law/florida/rules/12A-15.012.txt",
+        "quote": "sells mixed drinks or both mixed drinks and package goods"
+      }
+    ]
+  },
+  {
+    "id": "FloridaCommercialElectricityTax",
+    "payer": "The seller generally collects from the consumer and remits the sales tax and additional gross receipts component, with separate utility gross receipts obligations for providers.",
+    "period": "Per customer bill or covered untaxed use, accumulated on the applicable return.",
+    "dates": "The archived tables publish 1% Miami-Dade surtax for calendar years 2026 and 2027.",
+    "rounding": "Carry the tax to the third decimal place and round to a whole cent, up when the third digit exceeds four. The dealer may apply this to the invoice aggregate or individual taxable items.",
+    "two_readings": [
+      "Section 212.054(2)(b)2. taxes the entire charge for utility services. Rule 12A-15.004 expressly treats electricity as tangible personal property subject to the $5,000 cap and illustrates a commercial bill. The classification of the charge determines which language is being applied."
+    ],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "The chapter 212 rate on taxable electrical power or energy is 4.35%.",
+        "cite": "Fla. Stat. §212.05(1)(e)1.c.",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "the tax rate for charges for electrical power or energy is 4.35 percent."
+      },
+      {
+        "fact": "The additional chapter 203 component is 2.6%.",
+        "cite": "Fla. Stat. §203.01(1)(b)4.",
+        "file": "law/florida/statutes/txt/ch203.txt",
+        "quote": "The rate applied to electrical power or energy taxed under subparagraph (a)3. shall be 2.6 percent."
+      },
+      {
+        "fact": "The seller may collect the 6.95% combined rate if it properly reflects both components on the return.",
+        "cite": "Fla. Stat. §203.0011",
+        "file": "law/florida/statutes/txt/ch203.txt",
+        "quote": "may collect a combined rate of 6.95 percent"
+      },
+      {
+        "fact": "The administrative rule applies the county surtax to the first $5,000 of the commercial electric sales amount on a customer bill.",
+        "cite": "Rule 12A-15.004(2)(a), (c)2., F.A.C.",
+        "file": "law/florida/rules/12A-15.004.txt",
+        "quote": "The first $5,000 of the sales amount is subject to the surtax"
+      },
+      {
+        "fact": "Miami-Dade’s combined discretionary surtax rate is 1% for 2026.",
+        "cite": "2026 Form DR-15DSS, Miami-Dade row",
+        "file": "law/florida/pubs/dr15dss_26.txt",
+        "quote": "Miami-Dade 1%"
+      },
+      {
+        "fact": "Miami-Dade’s combined discretionary surtax rate is 1% for 2027.",
+        "cite": "2027 Form DR-15DSS, Miami-Dade row",
+        "file": "law/florida/pubs/dr15dss_27.txt",
+        "quote": "Miami-Dade 1%"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The customer incurs a chapter 212 taxable charge or use of electrical power or energy.",
+        "cite": "Fla. Stat. §203.01(1)(a)3.",
+        "file": "law/florida/statutes/txt/ch203.txt",
+        "quote": "The tax shall be applied to the same transactions or uses as are subject to taxation"
+      },
+      {
+        "statement": "The county rate follows the location of the consumer.",
+        "cite": "Fla. Stat. §212.054(3)(c); Form DR-15N, Line 17",
+        "file": "law/florida/pubs/dr15n.raw.txt",
+        "quote": "where the consumer of the electricity is located."
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "The additional 2.6% also falls away if the transaction is exempt from the chapter 212 electricity tax.",
+        "cite": "Fla. Stat. §203.01(1)(a)3.",
+        "file": "law/florida/statutes/txt/ch203.txt",
+        "quote": "the transaction or use is also exempt from the tax imposed under this subparagraph."
+      },
+      {
+        "statement": "Qualifying household electricity and some agricultural or industrial electricity are exempt under separate statutory requirements.",
+        "cite": "Fla. Stat. §212.08(5)(e), (7)(j), (7)(ff)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "sales of utilities to residential households or owners of residential models"
+      },
+      {
+        "statement": "The sales-tax base excludes the specified municipal and additional gross receipts taxes. The ordinary utility gross receipts levy is a separate provision.",
+        "cite": "Fla. Stat. §§212.05(1)(e)1.c., 203.01(1)(a)1., (b)1.",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "Charges for electrical power and energy do not include taxes imposed under ss. 166.231 and 203.01(1)(a)3."
+      }
+    ]
+  },
+  {
+    "id": "FloridaNewMobileHomeTax",
+    "payer": "The purchaser pays and the selling or collecting dealer generally collects and remits.",
+    "period": "Per taxable retail sale, grouped on the dealer’s return.",
+    "dates": "The archived tables publish 1% Miami-Dade surtax for calendar years 2026 and 2027.",
+    "rounding": "Carry the tax to the third decimal place and round to a whole cent, up when the third digit exceeds four. The dealer may apply this to the invoice aggregate or individual taxable items.",
+    "two_readings": [],
+    "missing_from_archive": [
+      "Chapter 319, including the cross-referenced §319.001 definition of new mobile home, was not found in the archived statute chapters."
+    ],
+    "amount": [
+      {
+        "fact": "The state rate is 3% of the taxable sales price on retail sale of a new mobile home.",
+        "cite": "Fla. Stat. §212.05(1)(n)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "At the rate of 3 percent of the sales price on the retail sale of a new mobile home."
+      },
+      {
+        "fact": "The county surtax generally applies only to the first $5,000 per item of tangible personal property.",
+        "cite": "Fla. Stat. §212.054(2)(b)1.",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "The sales amount above $5,000 on any item of tangible personal property shall not be subject to the surtax."
+      },
+      {
+        "fact": "Miami-Dade’s combined discretionary surtax rate is 1% for 2026.",
+        "cite": "2026 Form DR-15DSS, Miami-Dade row",
+        "file": "law/florida/pubs/dr15dss_26.txt",
+        "quote": "Miami-Dade 1%"
+      },
+      {
+        "fact": "Miami-Dade’s combined discretionary surtax rate is 1% for 2027.",
+        "cite": "2027 Form DR-15DSS, Miami-Dade row",
+        "file": "law/florida/pubs/dr15dss_27.txt",
+        "quote": "Miami-Dade 1%"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The transaction is a retail sale of a new mobile home as defined in §319.001.",
+        "cite": "Fla. Stat. §212.05(1)(n)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "the term “new mobile home” has the same meaning as in s. 319.001."
+      },
+      {
+        "statement": "For a mobile home of a class required to be registered, the county location is the purchaser’s residence address on the registration or title.",
+        "cite": "Fla. Stat. §212.054(3)(a)2.",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "the residence address of the purchaser on the registration or title document"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "A used mobile home does not qualify for the new mobile home rate and registered types can be taxed on occasional sales.",
+        "cite": "Fla. Stat. §212.05(1)(a)1.b., (n)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "Each occasional or isolated sale of an aircraft, boat, mobile home, or motor vehicle"
+      },
+      {
+        "statement": "Qualifying purchases for resale fall outside the retail sale base.",
+        "cite": "Fla. Stat. §212.02(14)(a)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "for any purpose other than for resale"
+      }
+    ]
+  },
+  {
+    "id": "FloridaBoatTax",
+    "payer": "The selling dealer or repair dealer generally collects. The responsible purchaser or user pays when no dealer collects, including taxable title or registration transactions.",
+    "period": "Per taxable boat sale, use, or repair. Determine the applicable cap for that transaction.",
+    "dates": "The archived tables publish 1% Miami-Dade surtax for calendar years 2026 and 2027.",
+    "rounding": "Carry the tax to the third decimal place and round to a whole cent, up when the third digit exceeds four. The dealer may apply this to the invoice aggregate or individual taxable items.",
+    "two_readings": [
+      "The dealer-sale nonresident rule cross-references §212.08(7)(eee) for a return within six months, but that paragraph is captioned for aircraft. The general temporarily docked boat provision is §212.08(7)(t). The archive does not show a boat-specific administrative resolution of the cross-reference."
+    ],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "The general state rate is 6% on a taxable boat sale.",
+        "cite": "Fla. Stat. §212.05(1)(a)1.a.",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "At the rate of 6 percent of the sales price"
+      },
+      {
+        "fact": "Florida caps tax under chapter 212 at $18,000 for each sale or use of a boat and $60,000 for each repair.",
+        "cite": "Fla. Stat. §212.05(5)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "may not exceed $18,000 and on each repair of a boat in this state may not exceed $60,000."
+      },
+      {
+        "fact": "The county surtax generally applies only to the first $5,000 per item of tangible personal property.",
+        "cite": "Fla. Stat. §212.054(2)(b)1.",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "The sales amount above $5,000 on any item of tangible personal property shall not be subject to the surtax."
+      },
+      {
+        "fact": "Miami-Dade’s combined discretionary surtax rate is 1% for 2026.",
+        "cite": "2026 Form DR-15DSS, Miami-Dade row",
+        "file": "law/florida/pubs/dr15dss_26.txt",
+        "quote": "Miami-Dade 1%"
+      },
+      {
+        "fact": "Miami-Dade’s combined discretionary surtax rate is 1% for 2027.",
+        "cite": "2027 Form DR-15DSS, Miami-Dade row",
+        "file": "law/florida/pubs/dr15dss_27.txt",
+        "quote": "Miami-Dade 1%"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The transaction is a taxable Florida boat sale, use, or repair. An isolated sale of a boat required to be registered, titled, licensed, or documented can be taxable.",
+        "cite": "Fla. Stat. §212.05(1)(a)1.b., (5)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "Each occasional or isolated sale of an aircraft, boat, mobile home, or motor vehicle"
+      },
+      {
+        "statement": "For a separate boat sale the county generally follows delivery, subject to the combined trailer and special use rules.",
+        "cite": "Fla. Stat. §212.054(3)(a)3., (d), (h)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "The delivery of any aircraft or boat of a class or type"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "A nonresident buying from or through a registered dealer can receive a conditional exemption if the purchaser qualifies and timely removes and documents the boat.",
+        "cite": "Fla. Stat. §212.05(1)(a)2.",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "the nonresident purchaser removes a nonqualifying boat or an aircraft from this state within 10 days"
+      },
+      {
+        "statement": "A boat and corresponding eligible trailer sold together to the same purchaser on one invoice share one surtax cap and use registration or title residence for situs.",
+        "cite": "Fla. Stat. §212.054(2)(b)1.b., (3)(a)3.",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "must be taxed as a single item when sold to the same purchaser, at the same time, and included in the same invoice."
+      },
+      {
+        "statement": "A qualifying temporarily docked boat can be exempt for up to 20 days in a calendar year, with tolling during documented work at a registered facility.",
+        "cite": "Fla. Stat. §212.08(7)(t)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "a boat upon which the state sales or use tax has not been paid is exempt from the use tax"
+      },
+      {
+        "statement": "The usual six-month out-of-state use presumption has a carveout for boats subject to the specified noncommercial saltwater fishing fee.",
+        "cite": "Fla. Stat. §212.06(8)(b)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "does not apply to any boat for which a saltwater fishing license fee is required"
+      }
+    ]
+  },
+  {
+    "id": "FloridaCommercialRentTax",
+    "payer": "For taxable legacy commercial occupancy the tenant pays and the lessor or collecting agent remits.",
+    "period": "Apply the rule to the rental or occupancy period to which each payment relates, including prepayments and arrears.",
+    "dates": "The repeal is effective October 1, 2025. Qualifying commercial occupancy in 2026 and 2027 has neither state sales tax nor discretionary sales surtax.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": [],
+    "amount": [
+      {
+        "fact": "The state and discretionary county tax is zero for covered rent or license fees for occupancy periods beginning on or after October 1, 2025.",
+        "cite": "Ch. 2025-208; TIP 25A01-04",
+        "file": "law/florida/pubs/TIP_25A01-04.txt",
+        "quote": "no state sales tax or discretionary sales surtax applies to rent or license fees"
+      },
+      {
+        "fact": "Through September 2025, ordinary taxable commercial rent was subject to 2% state tax plus applicable county surtax even if paid late.",
+        "cite": "TIP 25A01-04, Excluded from Repeal",
+        "file": "law/florida/pubs/TIP_25A01-04.txt",
+        "quote": "state sales tax of 2% plus any applicable discretionary sales surtax"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The charge is for occupancy or the right to occupy real property formerly covered by §212.031, such as offices, retail space, warehouses, or self-storage.",
+        "cite": "TIP 25A01-04",
+        "file": "law/florida/pubs/TIP_25A01-04.txt",
+        "quote": "include rentals of commercial office or retail space, warehouses, and self-storage units."
+      },
+      {
+        "statement": "The relevant date is the occupancy period rather than its payment date.",
+        "cite": "TIP 25A01-04, Questions 1–2",
+        "file": "law/florida/pubs/TIP_25A01-04.txt",
+        "quote": "Rent or license fee payments for rental periods through September 2025 are taxable even if payment is made on or after October 1, 2025."
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Tax may still apply to transient accommodation and vehicle parking or storage, boat docking or storage, and aircraft tie-down or storage under §212.03.",
+        "cite": "TIP 25A01-04, Excluded from Repeal",
+        "file": "law/florida/pubs/TIP_25A01-04.txt",
+        "quote": "Sales tax imposed under s. 212.03, F.S., on:"
+      },
+      {
+        "statement": "A qualifying post-repeal occupancy period is untaxed even if paid in advance before the repeal.",
+        "cite": "TIP 25A01-04, Question 2",
+        "file": "law/florida/pubs/TIP_25A01-04.txt",
+        "quote": "Payments made before October 1, 2025, for rental periods on or after that date are not"
+      }
+    ]
+  }
+]
