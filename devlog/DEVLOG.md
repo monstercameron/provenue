@@ -789,3 +789,11 @@ The design says that a run that read this repository is replaced, and that repla
 We therefore report the result both ways: with the replacement, as the design says, and with run 13 in its place.
 
 The scoring script had reported 6 and not 18, because it scored the delivered Go after the failed build. The table script now follows the design and shows both numbers.
+
+### 076 · 2026-12-22 12:44:58 · PROBLEM · Disk quota of /tmp exceeded at 12:40 during runs 16 and 17; how these runs will be treated, written before their scores
+
+At 12:40:23 a command of run 16 and at 12:40:25 one of run 17 got "disk quota exceeded". The temporary directory is shared with other sessions of this computer and has a limit per user. Run 16 (proofs, weak model, act) went on and ended at about 12:44 with failing checks: three rules do not pass the interval check. Run 17 is still working.
+
+The lead should have watched the space after the first incident at 12:11. Finished runs have now been moved to another disk (about 1.9 GB freed).
+
+**Rule, fixed before looking at the scores:** the design replaces a run that is "stopped by a fault of the machine". A run that lost the output of a command and went on was not stopped, so it stays in the table and the fault is named beside it. It is replaced only if its log shows that a file of its own was lost or cut off by the fault and never written again. For run 16 the log can be read only after the last act run ends, because the lead must not see the act.
