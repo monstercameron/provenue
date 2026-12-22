@@ -485,7 +485,7 @@ def boatRepairCap : Param := ⟨"flBoatRepairCap", 6000000, "cents", "$60,000", 
 def boatTax : Rule :=
   { fn := "FloridaBoatTax", title := "Sales tax on a boat or a boat repair", jur := "florida", cat := "sales"
     records := ["fl-sales-boats"], cite := "ss. 212.05(5), 212.05(1)(a), 212.054(2)(b)1., Fla. Stat. (2026)"
-    doc := "sales or use tax on one boat, or on one boat repair, with the county surtax on the first $5,000. The total is limited to $18,000 for a sale or use and to $60,000 for a repair."
+    doc := "sales or use tax on one boat with no credit for prior sales or use tax paid elsewhere, or on one boat repair, with the county surtax on the first $5,000. The total is limited to $18,000 for a sale or use and to $60,000 for a repair."
     inputs := [amt "price" "Price of the boat (with a trailer on the same invoice) or of the repair", surtaxInput, choice "kind" "Sale or use of a boat, or repair" ["Sale or use", "Repair"]]
     body := .letE "limit" (.ifEq (v 2) 0 boatSaleCap boatRepairCap) <| .min (salesTax.app [v 0, v 1, 1]) (v 3) }
 
@@ -495,7 +495,7 @@ theorem boatTax_eval (p r k : Int) : boatTax.run [p, r, k] = min (salesTax.run [
 Law: s. 212.05(5): "the maximum amount of tax imposed under this chapter and collected on each sale or use of a boat in this state may not exceed $18,000 and on each repair ... $60,000".
 Says: the tax is the smaller of the ordinary tax on one item and the limit, and it never falls when the price rises.
 Why: the limit covers "tax imposed under this chapter", which includes the county surtax, so the surtax is not added on top of $18,000.
-Limits: for a repair the surtax is taken on the first $5,000, as the research record reads the law; no official example was found. The two readings differ only below the limit. -/
+Limits: the sale or use amount assumes no like tax was paid elsewhere under s. 212.06(7). For a repair the surtax is taken on the first $5,000, as the research record reads the law; no official example was found. The two readings differ only below the limit. -/
 theorem boatTax_correct (p q r k : Int) (hr : 0 ≤ r) (h : p ≤ q) :
     (∃ t, Nearest t (p * 6000 + min p 500000 * r) 100000 ∧ boatTax.run [p, r, k] = min t (if k = 0 then 1800000 else 6000000)) ∧ boatTax.run [p, r, k] ≤ boatTax.run [q, r, k] := by
   have hm := salesTax_mono p q r 1 hr h
@@ -559,16 +559,42 @@ def memberPerDay : Param := ⟨"flCarSharePerDay", 200, "cents", "$2", stat26 "s
 def carMaxDays : Param := ⟨"flRentalCarMaxDays", 30, "count", "30 days", stat26 "s. 212.0606(2)", ch212, "The surcharge applies to only the first 30 days of the term of a lease or rental"⟩
 def carDayHours : Param := ⟨"flRentalCarDayHours", 24, "count", "24 consecutive hours", "Rule 12A-16.002(1)(b), F.A.C.", "florida/rules/12A-16.002.txt", "The term “day” means 24 consecutive hours."⟩
 
+/-- Rule 12A-16.002(5). The outside rental presumption needs all three facts.
+The evidence is continuous outside use, not just pickup outside Florida. -/
 def carSurcharge : Rule :=
   { fn := "FloridaRentalCarSurcharge", title := "Rental car surcharge", jur := "florida", cat := "fee"
     records := ["fl-rental-car-surcharge"], cite := "s. 212.0606(2)-(4), Fla. Stat. (2026); Rule 12A-16.002, F.A.C."
     doc := "the daily surcharge on renting a passenger car: $2 a day from a rental company and $1 a day through a peer-to-peer program, for at most 30 days; $1 per use for a car-sharing member under 24 hours, otherwise $2 a day, but nothing for a member's car from an airport location. A day is 24 consecutive hours and a started day counts. The surcharge is itself subject to sales tax."
     inputs := [⟨"minutes", "count", 1, 5270400, "Length of the rental in minutes, up to ten years. An extension counts as part of the same rental unless it needs a new contract or some action by the rental company"⟩,
       choice "kind" "Who provides the car" ["Rental company", "Peer-to-peer car-sharing program", "Car-sharing service member"],
-      choice "airport" "For a car-sharing member: is the car taken from a place that an airport owns, operates or leases?" ["No", "Yes"]]
-    body := .letE "days" (ceilDiv.app [v 0, carDayHours * 60]) <|
-      .ifEq (v 1) 0 (carPerDay * .min (v 3) carMaxDays) <| .ifEq (v 1) 1 (peerPerDay * .min (v 3) carMaxDays) <|
-      .ifEq (v 2) 1 0 <| .ifLe (carDayHours * 60) (v 0) (memberPerDay * v 3) memberPerUse }
+      choice "airport" "For a car-sharing member: is the car taken from a place that an airport owns, operates or leases, including for its benefit?" ["No", "Yes"],
+      choice "outside" "Was the car rented outside Florida?" ["No", "Yes"],
+      choice "fullYear" "For an outside rental, does the contract run for at least 12 months?" ["No", "Yes"],
+      choice "flTitle" "For a long outside rental, is the car registered, licensed or titled in Florida?" ["No", "Yes"],
+      choice "outsideProof" "Do documents show continuous use outside Florida for the first 30 days before entry?" ["No", "Yes"]]
+    body := .letE "collect" (.ifEq (v 3) 1 (.ifEq (v 4) 1 (.ifEq (v 5) 1 (.ifEq (v 6) 1 0 1) 0) 0) 1) <|
+      .ifEq (v 7) 0 0 <| .letE "days" (ceilDiv.app [v 0, carDayHours * 60]) <|
+      .ifEq (v 1) 0 (carPerDay * .min (v 8) carMaxDays) <| .ifEq (v 1) 1 (peerPerDay * .min (v 8) carMaxDays) <|
+      .ifEq (v 2) 1 0 <| .ifLe (carDayHours * 60) (v 0) (memberPerDay * v 8) memberPerUse }
+
+/-- **Where the car is rented and evidence of the first thirty days.**
+Law: Rule 12A-16.002(5)(a)-(b), F.A.C.
+Says: outside Florida the normal amount applies only for a term of at least twelve months with Florida papers and no documentary rebuttal. Otherwise it is zero.
+Why: bringing a short rental into Florida is insufficient, and collecting on all long rentals misses documented continuous use elsewhere.
+Limits: the rental record supplies calendar months separately from elapsed minutes. -/
+theorem carSurcharge_location (m k a o y f e : Int) :
+    carSurcharge.run [m,k,a,o,y,f,e] =
+      if o = 1 then (if y = 1 then (if f = 1 then (if e = 1 then 0 else carSurcharge.run [m,k,a,0,0,0,0]) else 0) else 0)
+      else carSurcharge.run [m,k,a,0,0,0,0] := by
+  have h : carSurcharge.run [m,k,a,o,y,f,e] =
+      if (if o = 1 then (if y = 1 then (if f = 1 then (if e = 1 then (0:Int) else 1) else 0) else 0) else 1) = 0
+      then 0 else carSurcharge.run [m,k,a,0,0,0,0] := rfl
+  rw [h]
+  by_cases ho : o = 1 <;> by_cases hy : y = 1 <;> by_cases hf : f = 1 <;> by_cases he : e = 1 <;> simp [ho, hy, hf, he]
+
+theorem carSurcharge_outside_examples :
+    carSurcharge.run [525600,0,0,1,1,1,0] = 6000 ∧ carSurcharge.run [525600,0,0,1,1,1,1] = 0 ∧
+    carSurcharge.run [480000,0,0,1,0,1,0] = 0 := by decide +kernel
 
 /-- **Rental car surcharge: so much per started 24 hours, for at most 30 days.**
 Law: s. 212.0606(2) ("$2 per day or any part of a day", "only the first 30 days"), (3) ($1, same limit); Rule 12A-16.002(1)(b) ("day" means 24 consecutive hours).
@@ -576,8 +602,8 @@ Says: with d the number of started 24-hour days, a rental company charges $2 × 
 peer-to-peer use under 24 hours is what the daily formula gives anyway.
 Why: counting calendar dates instead of 24-hour periods overcharges overnight rentals: 6 p.m. to 9 a.m. is one day, not two. -/
 theorem carSurcharge_correct (m a : Int) (hm : 1 ≤ m) :
-    ∃ d, Ceil d m 1440 ∧ carSurcharge.run [m, 0, a] = 200 * min d 30 ∧ carSurcharge.run [m, 1, a] = 100 * min d 30 ∧ carSurcharge.run [m, 0, a] = 2 * carSurcharge.run [m, 1, a] ∧
-      carSurcharge.run [m, 0, a] ≤ 6000 ∧ (m < 1440 → carSurcharge.run [m, 1, a] = 100) := by
+    ∃ d, Ceil d m 1440 ∧ carSurcharge.run [m, 0, a, 0, 0, 0, 0] = 200 * min d 30 ∧ carSurcharge.run [m, 1, a, 0, 0, 0, 0] = 100 * min d 30 ∧ carSurcharge.run [m, 0, a, 0, 0, 0, 0] = 2 * carSurcharge.run [m, 1, a, 0, 0, 0, 0] ∧
+      carSurcharge.run [m, 0, a, 0, 0, 0, 0] ≤ 6000 ∧ (m < 1440 → carSurcharge.run [m, 1, a, 0, 0, 0, 0] = 100) := by
   refine ⟨ceilDiv.run [m, 1440], ceilDiv_ceil m 1440 (by decide), rfl, rfl, ?_, ?_, ?_⟩
   · show 200 * min ((m + (1440 - 1)) / 1440) 30 = 2 * (100 * min ((m + (1440 - 1)) / 1440) 30); omega
   · show 200 * min ((m + (1440 - 1)) / 1440) 30 ≤ 6000; omega
@@ -590,10 +616,10 @@ Says: under 24 hours the surcharge is $1; from 24 hours it is $2 for each starte
 Why: the step at 24 hours doubles or quadruples the charge, and the missing limit is easy to add by habit.
 Limits: subsection (4) says "as provided in subsection (2)", which could be read to bring in the 30-day limit. The rule follows Rule 12A-16.002(4)(b), which states no limit. -/
 theorem carSurcharge_member (m : Int) (hm : 1 ≤ m) :
-    (m < 1440 → carSurcharge.run [m, 2, 0] = 100) ∧ (1440 ≤ m → ∃ d, Ceil d m 1440 ∧ carSurcharge.run [m, 2, 0] = 200 * d) ∧ carSurcharge.run [m, 1, 0] ≤ carSurcharge.run [m, 2, 0] ∧
-    carSurcharge.run [1439, 2, 0] = 100 ∧ carSurcharge.run [1440, 2, 0] = 200 ∧ carSurcharge.run [1441, 2, 0] = 400 ∧ carSurcharge.run [31 * 1440, 2, 0] = 6200 ∧ carSurcharge.run [31 * 1440, 0, 0] = 6000 := by
-  have e : carSurcharge.run [m, 2, 0] = if 1440 ≤ m then 200 * ((m + (1440 - 1)) / 1440) else 100 := rfl
-  have e1 : carSurcharge.run [m, 1, 0] = 100 * min ((m + (1440 - 1)) / 1440) 30 := rfl
+    (m < 1440 → carSurcharge.run [m, 2, 0, 0, 0, 0, 0] = 100) ∧ (1440 ≤ m → ∃ d, Ceil d m 1440 ∧ carSurcharge.run [m, 2, 0, 0, 0, 0, 0] = 200 * d) ∧ carSurcharge.run [m, 1, 0, 0, 0, 0, 0] ≤ carSurcharge.run [m, 2, 0, 0, 0, 0, 0] ∧
+    carSurcharge.run [1439, 2, 0, 0, 0, 0, 0] = 100 ∧ carSurcharge.run [1440, 2, 0, 0, 0, 0, 0] = 200 ∧ carSurcharge.run [1441, 2, 0, 0, 0, 0, 0] = 400 ∧ carSurcharge.run [31 * 1440, 2, 0, 0, 0, 0, 0] = 6200 ∧ carSurcharge.run [31 * 1440, 0, 0, 0, 0, 0, 0] = 6000 := by
+  have e : carSurcharge.run [m, 2, 0, 0, 0, 0, 0] = if 1440 ≤ m then 200 * ((m + (1440 - 1)) / 1440) else 100 := rfl
+  have e1 : carSurcharge.run [m, 1, 0, 0, 0, 0, 0] = 100 * min ((m + (1440 - 1)) / 1440) 30 := rfl
   refine ⟨fun h => ?_, fun h => ⟨ceilDiv.run [m, 1440], ceilDiv_ceil m 1440 (by decide), ?_⟩, ?_, ?_⟩
   · rw [e, ite_eq_right (by omega)]
   · rw [e, ite_eq_left h]; rfl
@@ -604,8 +630,8 @@ theorem carSurcharge_member (m : Int) (hm : 1 ≤ m) :
 Law: s. 212.0606(4): "The surcharge imposed under this subsection does not apply to the lease, rental, or use of a motor vehicle from a location owned, operated, or leased by or for the benefit of an airport or airport authority."
 Says: for a member the surcharge at an airport location is zero for every length of use, for example two hours. The surcharge of a rental company and of a peer-to-peer program is the same at an airport as elsewhere.
 Why: the exception says "under this subsection", which is the one about car-sharing members. The earlier version charged the member $1.00. -/
-theorem carSurcharge_airport (m a : Int) : carSurcharge.run [m, 2, 1] = 0 ∧ carSurcharge.run [120, 2, 1] = 0 ∧ carSurcharge.run [m, 0, a] = carSurcharge.run [m, 0, 0] ∧
-    carSurcharge.run [m, 1, a] = carSurcharge.run [m, 1, 0] := ⟨rfl, by decide +kernel, rfl, rfl⟩
+theorem carSurcharge_airport (m a : Int) : carSurcharge.run [m, 2, 1, 0, 0, 0, 0] = 0 ∧ carSurcharge.run [120, 2, 1, 0, 0, 0, 0] = 0 ∧ carSurcharge.run [m, 0, a, 0, 0, 0, 0] = carSurcharge.run [m, 0, 0, 0, 0, 0, 0] ∧
+    carSurcharge.run [m, 1, a, 0, 0, 0, 0] = carSurcharge.run [m, 1, 0, 0, 0, 0, 0] := ⟨rfl, by decide +kernel, rfl, rfl⟩
 
 /-! ## Fees per item, dry cleaning -/
 

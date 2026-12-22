@@ -39,9 +39,9 @@ Law we rely on: ss. 202.22(6)(b) and 202.28(1), Fla. Stat. (2026)
 
 The rule does not test these facts. Its result is the tax only if all of them are true:
 
-- I chose the full allowance only for a department database, a certified dealer or vendor database, or compliant enhanced ZIP code assignment.: "as set forth in paragraph (1)(a), paragraph (1)(b), or paragraph (1)(c)" (s. 202.22(1), (6), Fla. Stat.)
-- I filed on time and paid the tax included here on time.: "if the required tax return or tax is delinquent at the time of payment" (s. 202.28(1), Fla. Stat.)
-- I excluded the delinquent share and the department has not denied the allowance for an incomplete return.: "limited to the percentage of the total tax due which was delinquent" (s. 202.28, Fla. Stat.)
+- Our address records use the department database, a certified dealer or vendor database, or enhanced ZIP assignment.: "as set forth in paragraph (1)(a), paragraph (1)(b), or paragraph (1)(c)" (s. 202.22(1), (6), Fla. Stat.)
+- I filed on time and the payment receipt shows these amounts paid on time.: "if the required tax return or tax is delinquent at the time of payment" (s. 202.28(1), Fla. Stat.)
+- The department has not denied the allowance for an incomplete return.: "(b) The department may deny the collection allowance if a taxpayer files an incomplete return." (Fla. Stat. § 202.28)
 
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
@@ -66,8 +66,12 @@ Law we rely on: IRC 4941(a)(2), (b)(2), (c), (e)(2)
 
 The rule does not test these facts. Its result is the tax only if all of them are true:
 
-- The act is self-dealing as the law defines it, and none of its exceptions applies: "For purposes of this section, the term “self-dealing” means any direct or indirect—" (IRC 4941(d)(1), (2))
-- The manager took part knowing that it was self-dealing: "there is hereby imposed on the participation of any foundation manager in an act of self-dealing between a disqualified person and a private foundation, knowing that it is such an act, a tax equal to 5 percent" (IRC 4941(a)(2))
+- The foundation’s Form 4720 transaction schedule identifies a property deal, credit, goods, services, compensation, use of assets or payment agreement with a government official.: "For purposes of this section, the term “self-dealing” means any direct or indirect— (A) sale or exchange, or leasing, of property between a private foundation and a disqualified person; (B) lending of money or other extension of credit between a private foundation and a disqualified person; (C) furnishing of goods, services, or facilities between a private foundation and a disqualified person; (D) payment of compensation (or payment or reimbursement of expenses) by a private foundation to a disqualified person; (E) transfer to, or use by or for the benefit of, a disqualified person of the income or assets of a private foundation; and (F) agreement by a private foundation to make any payment of money or other property to a government official (as defined in section 4946(c)), other than an agreement to employ such individual for any period after the termination of his government service if such individual is terminating his government service within a 90-day period." (IRC 4941)
+- This was not free credit, goods, services or space provided to the foundation solely for its charitable work.: "(B) the lending of money by a disqualified person to a private foundation shall not be an act of self-dealing if the loan is without interest or other charge (determined without regard to section 7872) and if the proceeds of the loan are used exclusively for purposes specified in section 501(c)(3); (C) the furnishing of goods, services, or facilities by a disqualified person to a private foundation shall not be an act of self-dealing if the furnishing is without charge and if the goods, services, or facilities so furnished are used exclusively for purposes specified in section 501(c)(3);" (IRC 4941)
+- The foundation did not offer the same goods, services or facilities to the public on equal terms.: "(D) the furnishing of goods, services, or facilities by a private foundation to a disqualified person shall not be an act of self-dealing if such furnishing is made on a basis no more favorable than that on which such goods, services, or facilities are made available to the general public;" (IRC 4941)
+- The payment is not ordinary compensation or reimbursement to a nonofficial for necessary personal services at reasonable rates.: "(E) except in the case of a government official (as defined in section 4946(c)), the payment of compensation (and the payment or reimbursement of expenses) by a private foundation to a disqualified person for personal services which are reasonable and necessary to carrying out the exempt purpose of the private foundation shall not be an act of self-dealing if the compensation (or payment or reimbursement) is not excessive;" (IRC 4941)
+- This was not an equal-terms corporate reorganization or redemption at fair market value.: "(F) any transaction between a private foundation and a corporation which is a disqualified person (as defined in section 4946(a)), pursuant to any liquidation, merger, redemption, recapitalization, or other corporate adjustment, organization, or reorganization, shall not be an act of self-dealing if all of the securities of the same class as that held by the foundation are subject to the same terms and such terms provide for receipt by the foundation of no less than fair market value;" (IRC 4941)
+- The manager knew about and participated in the transaction identified as self-dealing on Form 4720: "there is hereby imposed on the participation of any foundation manager in an act of self-dealing between a disqualified person and a private foundation, knowing that it is such an act, a tax equal to 5 percent" (IRC 4941(a)(2))
 
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
@@ -124,8 +128,8 @@ Law we rely on: IRC 3306(a)(3); IRS Pub. 15 (2026), sec. 14
 
 The rule does not test these facts. Its result is the tax only if all of them are true:
 
-- Exclude wages paid to a parent, spouse or child under 21.: "of his son, daughter, or spouse, and service performed by a child under the age of 21 in the employ of his father or mother;" (IRC 3306)
-- Count only cash domestic wages in private homes, local college clubs or local fraternity or sorority chapters.: "(2) domestic service in a private home, local college club, or local chapter of a college fraternity or sorority unless performed for a person who" (IRC 3306)
+- Neither quarterly total contains wages to the employer’s spouse, parent or child under 21.: "of his son, daughter, or spouse, and service performed by a child under the age of 21 in the employ of his father or mother;" (IRC 3306)
+- The amounts are cash pay for domestic work in a private home, local college club, fraternity or sorority.: "(2) domestic service in a private home, local college club, or local chapter of a college fraternity or sorority unless performed for a person who" (IRC 3306)
 
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
@@ -155,10 +159,11 @@ Law we rely on: s. 166.231(1), Fla. Stat. (2026); Dept. of Revenue, Municipal Pu
 
 The rule does not test these facts. Its result is the tax only if all of them are true:
 
-- I confirmed that the November 24, 2026 state table rate was in force locally on the purchase date.: "Public Service Taxed | Tax Rate | Effective Date | Repeal Date" (Florida Department of Revenue, Municipal Public Service Tax Database)
-- No government, exclusive church use or other public body exemption applies.: "this state, and all counties, school districts, and municipalities of the state" (s. 166.231(5), Fla. Stat.)
-- I selected the taxing jurisdiction after checking any pre-March 31, 2000 written agreement covering a regional development outside city limits.: "if agreed to in writing by the developer of such property and the municipality prior to March 31, 2000" (s. 166.231(1)(c), Fla. Stat.)
-- No consular exemption applies to this county water purchase.: "governmental agencies, houses of public worship and certain consulates" (Miami-Dade Implementing Order 4-110)
+- The bill’s service date falls between the effective and repeal dates in the November 2026 Florida Revenue municipal table for this service address: "Municipal Public Service Tax Database as of 11/24/2026 | | | | | | Municipality | County | Public Service Taxed | Tax Rate | Effective Date | Repeal Date | Comments" (Florida Revenue, Municipal Public Service Tax Database)
+- The buyer is not the US, Florida, a Florida county, city or school district, or a public body with a tax relief order: "(5) Purchases by the United States Government, this state, and all counties, school districts, and municipalities of the state, and by public bodies exempted by law or court order, are exempt from the tax authorized by this section. A municipality may exempt from the tax imposed by this section the purchase of taxable items by any other public body as defined in s. 1.01, or by a nonprofit corporation or cooperative association organized under chapter 617 which provides water utility services to no more than 13,500 equivalent residential units, ownership of which will revert to a political subdivision upon retirement of all outstanding indebtedness, and shall exempt purchases by any recognized church in this state for use exclusively for church purposes." (Fla. Stat. § 166.231(5))
+- This is not a Florida church buying solely for church purposes: "shall exempt purchases by any recognized church in this state for use exclusively for church purposes." (Fla. Stat. § 166.231(5))
+- The selected water provider’s municipality matches the service agreement, including any regional development agreement signed before March 31, 2000.: "if agreed to in writing by the developer of such property and the municipality prior to March 31, 2000" (s. 166.231(1)(c), Fla. Stat.)
+- The county account has no consular waiver.: "governmental agencies, houses of public worship and certain consulates" (Miami-Dade Implementing Order 4-110)
 
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
@@ -181,10 +186,10 @@ Law we rely on: IRC 5000B(a); 26 CFR 49.5000B-1(d)(1)(i), (g) Example 1
 
 The rule does not test these facts. Its result is the tax only if all of them are true:
 
-- The price excludes tanning included at no extra charge in a qualifying fitness club membership.: "(4) Exemption; qualified physical fitness facilities. No portion of a payment to a qualified physical fitness facility (within the meaning of paragraph (c)(5) of this" (26 CFR part 49)
+- The customer did not get tanning at no extra charge from a club mainly selling fitness access without advertising tanning.: "(4) Exemption; qualified physical fitness facilities. No portion of a payment to a qualified physical fitness facility (within the meaning of paragraph (c)(5) of this" (26 CFR part 49)
 - This is paid ultraviolet tanning, excluding medical phototherapy.: "The term indoor tanning service means a service employing any electronic product designed to incorporate one or more ultraviolet lamps" (26 CFR part 49)
-- Include membership and suspension fees and the tanning share of bundles. Exclude separately priced goods.: "paid for indoor tanning services. Similarly, amounts paid to a provider that temporarily suspend a periodic membership program are amounts paid for indoor tanning services." (26 CFR part 49)
-- Exclude free services and free rewards. Count undesignated gift cards when redeemed for tanning.: "(ii) Free services and reduced rates. The tax does not apply to indoor tanning services that are provided free of charge. Indoor tanning services are" (26 CFR part 49)
+- The receipt includes membership and suspension fees and the tanning share of any package, without separately priced goods.: "paid for indoor tanning services. Similarly, amounts paid to a provider that temporarily suspend a periodic membership program are amounts paid for indoor tanning services." (26 CFR part 49)
+- No session here was free or a free reward. Any general gift card was redeemed for tanning.: "(ii) Free services and reduced rates. The tax does not apply to indoor tanning services that are provided free of charge. Indoor tanning services are" (26 CFR part 49)
 
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
@@ -292,8 +297,12 @@ Law we rely on: IRC 4042(b)(1)-(3)
 
 The rule does not test these facts. Its result is the tax only if all of them are true:
 
-- No deep-draft, passenger, government, cargo carrier vessel, own catch or other section 4042 exemption applies.: "shall not apply with respect to any vessel designed primarily for use on the high seas which has a draft of more than 12 feet." (IRC 4042)
-- Fuel propels a commercial vessel on a listed waterway, including empty positioning trips.: "on the use of liquid fuel in the propulsion system of commercial transportation vessels while traveling on certain inland and intracoastal waterways (see § 48.4042-1" (26 CFR part 48)
+- The fuel log covers propulsion on a route listed in section 206 of the Inland Waterways Revenue Act (33 USC 1804): "For purposes of this section— (1) Commercial waterway transportation The term “commercial waterway transportation” means any use of a vessel on any inland or intracoastal waterway of the United States— (A) in the business of transporting property for compensation or hire, or (B) in transporting property in the business of the owner, lessee, or operator of the vessel (other than fish or other aquatic animal life caught on the voyage). (2) Inland or intracoastal waterway of the United States The term “inland or intracoastal waterway of the United States” means any inland or intracoastal waterway of the United States which is described in section 206 of the Inland Waterways Revenue Act of 1978. (3) Person" (IRC 4042)
+- The trip carries property for hire or for the vessel business, or positions the vessel for that work. It does not carry only its own catch.: "(1) Commercial waterway transportation The term “commercial waterway transportation” means any use of a vessel on any inland or intracoastal waterway of the United States— (A) in the business of transporting property for compensation or hire, or (B) in transporting property in the business of the owner, lessee, or operator of the vessel (other than fish or other aquatic animal life caught on the voyage)." (IRC 4042)
+- Any state or local government operator transports the property for hire: "(3) Use by State or local government in transporting property in a state or local business Subparagraph (B) of subsection (d)(1) shall not apply with respect to use by a State or political subdivision thereof. (4) Use in moving lash and seabee ocean-going barges The tax imposed by subsection (a) shall not apply with respect to use for movement by tug of exclusively LASH (Lighter-aboard-ship) and SEABEE ocean-going barges released by their ocean-going carriers solely to pick up or deliver international cargoes. (d) Definitions For purposes of this section— (1) Commercial waterway transportation The term “commercial waterway transportation” means any use of a vessel on any inland or intracoastal waterway of the United States— (A) in the business of transporting property for compensation or hire, or" (IRC 4042)
+- The vessel is not both designed mainly for high seas and drawing more than twelve feet: "The tax imposed by subsection (a) shall not apply with respect to any vessel designed primarily for use on the high seas which has a draft of more than 12 feet." (IRC 4042)
+- The vessel is not used primarily for passengers: "The tax imposed by subsection (a) shall not apply with respect to any vessel used primarily for the transportation of persons." (IRC 4042)
+- The tug is not moving exclusively LASH or SEABEE barges released by ocean carriers solely for international cargo pickup or delivery: "The tax imposed by subsection (a) shall not apply with respect to use for movement by tug of exclusively LASH (Lighter-aboard-ship) and SEABEE ocean-going barges released by their ocean-going carriers solely to pick up or deliver international cargoes." (IRC 4042)
 
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
@@ -334,8 +343,8 @@ Law we rely on: s. 373.41492(2), Fla. Stat. (2026); Form DR-146
 
 The rule does not test these facts. Its result is the tax only if all of them are true:
 
-- My business extracts this limerock or sand within the statutory Miami-Dade Lake Belt boundaries.: "east one-half of sections 24 and 25 and all of sections 35 and 36, Township 53 South, Range 39 East" (s. 373.41492, Fla. Stat.)
-- I excluded material used within the mine where it was extracted.: "used within the mine from which the limerock or sand is extracted" (s. 373.41492, Fla. Stat.)
+- My mine survey puts the extraction site inside the Miami-Dade Lake Belt sections listed here.: "east one-half of sections 24 and 25 and all of sections 35 and 36, Township 53 South, Range 39 East" (s. 373.41492, Fla. Stat.)
+- The material was used outside the mine where it was extracted.: "used within the mine from which the limerock or sand is extracted" (s. 373.41492, Fla. Stat.)
 
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
@@ -359,8 +368,13 @@ Law we rely on: IRC 4371; 26 CFR 46.4371-3(a)
 
 The rule does not test these facts. Its result is the tax only if all of them are true:
 
-- A foreign insurer covers a qualifying U.S. risk or insured person without treaty relief.: "a nonresident alien individual, or a foreign partnership, or a foreign corporation." (IRC 4372)
-- Exclude exempt effectively connected income, qualifying government payment bonds and foreign-to-foreign reinsurance.: "unless such amount is exempt from the application of section 882(a) pursuant to a treaty obligation of the United States." (IRC 4373)
+- The policy names a nonresident individual, foreign partnership or foreign corporation as insurer, outside a government or taxing body.: "For purposes of section 4371, the term “foreign insurer or reinsurer” means an insurer or reinsurer who is a nonresident alien individual, or a foreign partnership, or a foreign corporation. The term includes a nonresident alien individual, foreign partnership, or foreign corporation which shall become bound by an obligation of the nature of an indemnity bond. The term does not include a foreign government, or municipal or other corporation exercising the taxing power." (IRC 4372)
+- The insured is a US business or resident with at least part of the risk here, or a foreign person doing business here with the risk in the US.: "For purposes of section 4371(1), the term “insured” means— (1) a domestic corporation or partnership, or an individual resident of the United States, against, or with respect to, hazards, risks, losses, or liabilities wholly or partly within the United States, or (2) a foreign corporation, foreign partnership, or nonresident individual, engaged in a trade or business within the United States, against, or with respect to, hazards, risks, losses, or liabilities within the United States." (IRC 4372)
+- The person covered is a US citizen or resident.: "For the purpose of section 4371(2), the term “policy of life, sickness, or accident insurance, or annuity contract” means any policy or other instrument by whatever name called whereby a contract of insurance or an annuity contract is made, continued, or renewed with respect to the life or hazards to the person of a citizen or resident of the United States." (IRC 4372)
+- The underlying contract covers the US risks or people listed here.: "For purposes of section 4371(1), the term “insured” means— (1) a domestic corporation or partnership, or an individual resident of the United States, against, or with respect to, hazards, risks, losses, or liabilities wholly or partly within the United States, or (2) a foreign corporation, foreign partnership, or nonresident individual, engaged in a trade or business within the United States, against, or with respect to, hazards, risks, losses, or liabilities within the United States. (e) Policy of life, sickness, or accident insurance, or annuity contract For the purpose of section 4371(2), the term “policy of life, sickness, or accident insurance, or annuity contract” means any policy or other instrument by whatever name called whereby a contract of insurance or an annuity contract is made, continued, or renewed with respect to the life or hazards to the person of a citizen or resident of the United States. (f) Policy of reinsurance For the purpose of section 4371(3), the term “policy of reinsurance” means any policy or other instrument by whatever name called whereby a contract of reinsurance is made, continued, or renewed against, or with respect to, any of the hazards, risks, losses, or liabilities covered by contracts taxable under paragraph (1) or (2) of section 4371." (IRC 4372)
+- The insurer’s premium statement claims no treaty relief from US excise tax.: "Treaty-based positions under I.R.C 6114. You may have to file an annual report disclosing the amount of premiums exempt from U.S. excise tax as a result of the application of a treaty with the United States that overrides (or otherwise modifies) any provision of the Internal Revenue Code. Attach any disclosure statement to the first quarter Form 720. You may be able to use Form 8833, Treaty-Based Return Position Disclosure Under Section 6114 or 7701(b), as a disclosure" (IRS Publication 510)
+- The insurer has not certified this premium as US business income subject to US income tax.: "Any amount which is effectively connected with the conduct of a trade or business within the United States unless such amount is exempt from the application of section 882(a) pursuant to a treaty obligation of the United States." (IRC 4373)
+- No indemnity bond here secures a federal benefit, replacement security or government payment.: "Any indemnity bond required to be filed by any person to secure payment of any pension, allowance, allotment, relief, or insurance by the United States, or to secure a duplicate for, or the payment of, any bond, note, certificate of indebtedness, war-saving certificate, warrant or check, issued by the United States." (IRC 4373)
 
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
@@ -390,9 +404,11 @@ Law we rely on: ss. 210.011 and 210.02, Fla. Stat. (2026)
 
 The rule does not test these facts. Its result is the tax only if all of them are true:
 
-- This is a taxable Florida cigarette transaction.: "sale, receipt, purchase, possession, consumption, handling, distribution, and use of cigarettes in this state" (s. 210.02, Fla. Stat.)
-- I excluded authorized manufacturer sample packages taxed by the unit.: "The surcharge and tax on cigarettes in sample packages shall be based on a unit" (s. 210.04(9), Fla. Stat.)
-- I excluded exempt military distributions, qualifying charity distributions to veterans’ hospital patients and other exempt cigarettes.: "to bona fide patients in regularly established government veterans’ hospitals in Florida" (s. 210.04, Fla. Stat.)
+- The sale, receipt, purchase, possession or use of these cigarettes is in Florida.: "sale, receipt, purchase, possession, consumption, handling, distribution, and use of cigarettes in this state" (s. 210.02, Fla. Stat.)
+- None are manufacturer sample packs.: "The surcharge and tax on cigarettes in sample packages shall be based on a unit" (s. 210.04(9), Fla. Stat.)
+- These are not military exchange, ship store or slop chest sales to service members for personal use.: "(a) Upon cigarettes sold at post exchanges, ship service stores, ship stores, slop chests, or base exchanges to members of the Armed Services of the United States when such post exchanges, ship service stores, or base exchanges are operated under regulations of the Army, Navy, Air Force, or Space Force of the United States on military, naval, space force, or air force reservations in this state or when such ship stores or slop chests are operated under the regulations of the United States Navy on ships of the United States Navy; however, it is unlawful for anyone, including members of the Armed Services of the United States, to purchase such tax-exempt cigarettes for purposes of resale. Any person who resells, or offers for resale, tax-exempt cigarettes purchased at post exchanges, ship service stores, ship stores, slop chests, or base exchanges is guilty of a violation of the cigarette tax law, punishable as provided in s. 210.18(1)." (Fla. Stat. § 210.04(4)(a))
+- No charity supplied these to patients in Florida government veterans’ hospitals for personal use.: "(b) Upon the sale or gift of cigarettes by charitable organizations to bona fide patients in regularly established government veterans’ hospitals in Florida for the personal use or consumption of such patients." (Fla. Stat. § 210.04(4)(b))
+- No tribal member bought these on a reservation for personal use.: "(1) Notwithstanding any provision of this chapter to the contrary, a member of an Indian tribe recognized in this state who purchases cigarettes on an Indian reservation for his or her own use is exempt from paying a cigarette tax and surcharge. However, such member purchasing cigarettes outside of an Indian reservation or a nontribal member purchasing cigarettes on an Indian reservation is not exempt from paying the cigarette tax or surcharge when purchasing cigarettes within this state. Accordingly, the tax and surcharge shall apply to all cigarettes sold on an Indian reservation to a nontribal member, and evidence of such tax or surcharge shall be by means of an affixed cigarette tax and surcharge stamp." (Fla. Stat. § 210.1801)
 
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
@@ -406,9 +422,9 @@ The rule does not test these facts. Its result is the tax only if all of them ar
 3. Is a rate, threshold, order of steps or rounding wrong? 
 4. How sure are you (certain, fairly, not my field)? 
 
-## 17. Storage tank registration fees
+## 17. Petroleum storage tank registration fees
 
-Our description: state registration fees for petroleum and chemical storage tanks.
+Our description: state registration fees for petroleum storage tanks. Aboveground hazardous substance tanks and mineral acid tanks have separate schedules with a $2,500 annual facility limit.
 
 Law we rely on: s. 376.303(1)(b)2., Fla. Stat. (2026)
 
@@ -419,9 +435,11 @@ Law we rely on: s. 376.303(1)(b)2., Fla. Stat. (2026)
 
 The rule does not test these facts. Its result is the tax only if all of them are true:
 
+- The department’s registration notice identifies every tank here as a petroleum storage system.: "(b) Establish by rule a registration fee schedule for all storage systems regulated under this act sufficient to cover all costs associated with registration. 1. Revenues derived from fees imposed upon petroleum storage systems shall be deposited in the Inland Protection Trust Fund. All other revenues derived from such fees shall be deposited into the Water Quality Assurance Trust Fund. 2. The fee schedule shall provide as follows:" (Fla. Stat. § 376.303(1)(b))
+- No tank here is an aboveground hazardous substance tank or compression vessel.: "(c) Establish a registration program for aboveground hazardous substance tanks and compression vessels. 1. Owners or operators shall register their tanks and vessels with the department by December 31, 1992, pay initial registration fees by July 1, 1993, and pay annual renewal registration fees by July 1, 1994, in accordance with the requirements of this subsection. Flow-through process tanks, liquefied petroleum gas tanks, hydraulic lift tanks, electrical equipment tanks, storage tanks containing sodium hypochlorite, storage tanks containing hazardous wastes as defined under Subtitle C of the Resource Recovery and Conservation Act, stormwater tanks, wastewater collection or discharge systems, or storage tanks located entirely within a building or portion of a building with an impervious floor that contains no valves or drains that would allow a discharge from the system are not required to register. Pollutant tanks required to be registered under paragraph (b) or s. 376.323 shall not be required to be registered under this paragraph. The department shall, whenever possible, accept electronically transmitted registration data. 2. Registration fees.— a. Owners of tanks or vessels shall submit to the department an initial registration fee of $50 per tank or vessel. The fee shall be paid within 30 days after receipt of billing by the department. b. Owners of tanks or vessels shall submit an annual renewal registration fee of $25 per tank or vessel within 30 days after receipt of billing from the department. c. Total annual registration fees for initial fees or renewals shall not exceed $2,500 per facility." (Fla. Stat. § 376.303(1)(c))
+- No tank here stores a specified mineral acid.: "376.320 Applicability.—The provisions of ss. 376.320-376.326 apply only to specified mineral acids when stored in aboveground tanks. The purpose of ss. 376.320-376.326 is to prevent the release of specified mineral acids from aboveground tanks and to register the aboveground tanks in which specified mineral acids are stored." (Fla. Stat. § 376.320, 376.323)
 - This is not a bulk product facility.: "not to exceed $1,000 per tank" (s. 376.303, Fla. Stat.)
-- I counted regulated tanks only, using 30 days from department notice for initial and replacement fees and July 1 for renewals.: "for all storage systems regulated under this act" (s. 376.303, Fla. Stat.)
-- I excluded from renewals nonresidential stationary tanks up to 110 gallons and agricultural tanks up to 550 gallons.: "stationary tanks of 110 gallons or less at nonresidential locations and agricultural tanks of 550 gallons or less" (s. 376.303, Fla. Stat.)
+- No renewal is for a nonresidential stationary tank of 110 gallons or less or an agricultural tank of 550 gallons or less.: "stationary tanks of 110 gallons or less at nonresidential locations and agricultural tanks of 550 gallons or less" (s. 376.303, Fla. Stat.)
 
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
@@ -448,8 +466,8 @@ Law we rely on: IRC 5801; 27 CFR 479.31, 479.32, 479.32a
 
 The rule does not test these facts. Its result is the tax only if all of them are true:
 
-- The taxpayer is in business and tests reduced rate eligibility using annualized group receipts from all sources.: "All gross receipts of the taxpayer shall be included" (27 CFR part 479)
-- Exclude government-only and storage-only operations where exempt. Count contiguous premises once and apply new business and multiple activity rules.: "proprietors of existing businesses that have not yet ended a taxable year" (27 CFR part 479)
+- Last year’s gross receipts include all activities of the business and related firms, annualized for a short year.: "All gross receipts of the taxpayer shall be included" (27 CFR part 479)
+- The count covers operating sites, without storage-only locations or a manufacturer’s sample-only head office.: "A person shall pay the special (occupational) tax for each location where he engages in any business taxable under 26 U.S.C. 5801. However, a person paying a special (occupational) tax covering his principal place of business may utilize other locations solely for storage of firearms without incurring special (occupational) tax liability at such locations. A manufacturer, upon the single payment of the appropriate special (occupational) tax, may sell firearms, if such firearms are of his own manufacture, at the place of manufacture and at his principal office or place of business if no such firearms, except samples, are kept at such office or place of business. When a person changes the location of a business for which he has paid the special (occupational) tax, he will be liable for another such tax unless the change is properly registered with the Chief, National Firearms Act Branch for the region in which the special tax stamp was issued, as provided in § 479.46." (27 CFR 479.38)
 
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|

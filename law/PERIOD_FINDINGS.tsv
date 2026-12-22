@@ -1,8 +1,6 @@
 rule	source	constants	effect
 AllRoomTaxes	miami-dade/pubs/balharbour-fees-fy2027.txt	mdcBalHarbourRoomRate	Effect none known: the older resort tax packet of the village (balharbour-btr-2023.txt) prints the same rates, 4%, 2% and 10%, but no period.
 LocalRoomTaxes	miami-dade/pubs/balharbour-fees-fy2027.txt	mdcBalHarbourRoomRate	Effect none known: the older resort tax packet of the village (balharbour-btr-2023.txt) prints the same rates, 4%, 2% and 10%, but no period.
-BalHarbourResortTaxFood	miami-dade/pubs/balharbour-fees-fy2027.txt	mdcBalHarbourFoodRate	Effect none known: the older resort tax packet of the village (balharbour-btr-2023.txt) prints the same rates, 4%, 2% and 10%, but no period.
-BalHarbourResortTaxRooms	miami-dade/pubs/balharbour-fees-fy2027.txt	mdcBalHarbourRoomRate	Effect none known: the older resort tax packet of the village (balharbour-btr-2023.txt) prints the same rates, 4%, 2% and 10%, but no period.
 BalHarbourResortTaxLatePenalty	miami-dade/pubs/balharbour-fees-fy2027.txt	mdcBalHarbourLateFirst	Effect none known: the older resort tax packet of the village (balharbour-btr-2023.txt) prints the same rates, 4%, 2% and 10%, but no period.
 LocalBusinessTax	miami-dade/pubs/citt-reo-2012-lbt-fees.txt	mdcLbt\w+	Effect unknown: no newer complete schedule could be opened. The rule says so and asks the user to confirm the amount.
 LocalBusinessTaxEatingPlace	miami-dade/pubs/citt-reo-2012-lbt-fees.txt	mdcLbt\w+	Effect unknown: no newer complete schedule could be opened. The rule says so and asks the user to confirm the amount.

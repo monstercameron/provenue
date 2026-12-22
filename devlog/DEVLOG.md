@@ -1149,3 +1149,27 @@ Reviewer gpt-6.3-astra, about 25 minutes. The arithmetic, the order of the deduc
 - two planted faults in the handwritten Go passed all tests.
 Together with the third reader test (6 of 180 got a result) the pattern is the same as before: the proved part holds, the collection of facts does not.
 Next: version 4 by the same author, then a fourth group of new people and a check of the ten points by somebody else.
+
+### 108 · 2026-12-22 14:53:43 · PHASE · Theorems against the law: round 07 started
+
+Round 6 is answered; no other round waits. Reader: gpt-6.2-sol in its own checkout of 4daba0e, the first commit with the rewritten conditions of repair F. This is the first round that can show whether these repairs help.
+Repair C (federal payroll, income, business) is still not merged.
+
+### 109 · 2026-12-22 14:54:13 · RESULT · Repair F merged: conditions of 227 rules rewritten, and the API refuses an amount without answers
+
+Merged t3/repair-tax-conditions-api. 418 of 625 conditions rewritten or retired; now 884 conditions (without the 56 questions of the freelancer return) on 258 rules, 125 of them only for certain choices.
+104 pairs of an ordinary and an excluded case for 73 rules run through the HTTP procedure; the first 76 pairs were committed before the rewriting. 15 new inputs on seven rules.
+Amounts the notes name: a boat with $4,000 of tax paid in another state no longer gets the gross $6,050; 120 hazardous substance tanks no longer get $3,000; $6,000 understated on $30,000 with a supported
+reduction of $1,000 is not a substantial understatement any more.
+Findings answered by it: review 007 nos. 1 to 4 (4 in part), review 008 nos. 6 and 8, theorem round 6 (boatTax, storageTanks, nonHomestead).
+Not shown yet: that owners can answer the new wording. The author wrote conditions and cases. The next general review draws conditions at random, as review 007 did.
+Checks: 3,432 theorems, standard axioms only; lawcheck 1,857 constants and 940 conditions, 0 problems; all Go tests pass. The rule pages of the site now say for which answers a condition counts.
+
+### 110 · 2026-12-22 14:58:21 · PHASE · Fourth group of 240 people is ready for version 4 of the freelancer return
+
+By gpt-6.2-sol with the brief of round 3 and nothing else: 180 out of scope, 60 in scope. Counted by a script; I have not read them, and the author of version 4 was not told where they are.
+They are held back until version 4 is delivered. Digests:
+```
+1668a74e5210695d747aae02f29ba528300d2eef18e5776584cec0c614de3ec9  people.json
+18760768f44fb59be4090ffd58bbc6c61d284997b138c6f4d12331645b484b2e  check.md
+```

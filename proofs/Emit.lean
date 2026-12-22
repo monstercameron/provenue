@@ -18,6 +18,11 @@ def goParams : String := Id.run do
     out := out ++ s!"\t{p.name} = {goInt p.value} // {why}\n"
   return out ++ ")\n"
 
+def goBranch (c : Condition) : String :=
+  match c.branch with
+  | .always => ""
+  | .on name vs => s!", Branch: &Branch\{Input: {goStr name}, Values: []int64\{{", ".intercalate (vs.map goInt)}}}"
+
 def goRegistry : String := Id.run do
   let mut out := header ++ "// Rules lists every exported rule, in a stable order.\nvar Rules = []Rule{\n"
   for r in Rules do
@@ -25,7 +30,7 @@ def goRegistry : String := Id.run do
     let ins := String.join (r.inputs.map fun i =>
       s!"\t\t\t\{Name: {goStr i.name}, Unit: {goStr i.unit}, Min: {goInt i.lo}, Max: {goInt i.hi}, Doc: {goStr i.doc}},\n")
     let conds := if r.allConditions.isEmpty then "" else "\t\tConditions: []Condition{\n" ++ String.join (r.allConditions.map fun c =>
-      s!"\t\t\t\{Text: {goStr c.text}, Cite: {goStr c.cite},\n\t\t\t\tSource: {goStr c.source}, Quote: {goStr c.quote}},\n") ++ "\t\t},\n"
+      s!"\t\t\t\{Text: {goStr c.text}, Cite: {goStr c.cite},\n\t\t\t\tSource: {goStr c.source}, Quote: {goStr c.quote}{goBranch c}},\n") ++ "\t\t},\n"
     let args := ", ".intercalate ((List.range r.inputs.length).map fun i => s!"a[{i}]")
     out := out ++ s!"\t\{\n\t\tName: {goStr r.fn}, Title: {goStr r.title}, Jurisdiction: {goStr r.jur}, Category: {goStr r.cat},\n\t\tUnit: {goStr r.unit}, Doc: {goStr r.doc},\n\t\tLaw: {goStr r.cite},\n\t\tRecords: []string\{{", ".intercalate (r.records.map goStr)}},\n\t\tInputs: []Input\{\n{ins}\t\t},\n{conds}\t\tcall: func(a []int64) (int64, error) \{ return {r.fn}({args}) },\n\t},\n"
   return out ++ "}\n"
@@ -37,10 +42,15 @@ def paramsJson : String :=
   "[\n" ++ ",\n".intercalate (((Params ++ CrossChecks).filter (·.shown ≠ "")).map fun p =>
     s!"\{\"name\":{json p.name},\"value\":{p.value},\"unit\":{json p.unit},\"shown\":{json p.shown},\"cite\":{json p.cite},\"source\":{json p.source},\"quote\":{json p.quote}}") ++ "\n]\n"
 
+def branchJson (c : Condition) : String :=
+  match c.branch with
+  | .always => ""
+  | .on name vs => s!",\"branch\":\{\"input\":{json name},\"values\":[{",".intercalate (vs.map toString)}]}"
+
 /-- Every condition with its rule, so that `tools/lawcheck.py` can compare the quotes with the archived law. -/
 def conditionsJson : String :=
   "[\n" ++ ",\n".intercalate (Rules.flatMap fun r => r.allConditions.map fun c =>
-    s!"\{\"rule\":{json r.fn},\"text\":{json c.text},\"cite\":{json c.cite},\"source\":{json c.source},\"quote\":{json c.quote}}") ++ ",\n" ++ ",\n".intercalate (freelancerScope.map fun q =>
+    s!"\{\"rule\":{json r.fn},\"text\":{json c.text},\"cite\":{json c.cite},\"source\":{json c.source},\"quote\":{json c.quote}{branchJson c}}") ++ ",\n" ++ ",\n".intercalate (freelancerScope.map fun q =>
     s!"\{\"rule\":{json freelancerPlan.name},\"text\":{json q.question},\"cite\":{json q.cite},\"source\":{json q.source},\"quote\":{json q.quote}}") ++ "\n]\n"
 
 /-- Values worth trying for one input: ends of the range and both sides of every constant in the rule. -/

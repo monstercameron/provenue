@@ -441,8 +441,7 @@ def salesTaxHere : Rule :=
   { fn := "MiamiDadeSalesTax", title := "Sales tax on a sale in Miami-Dade", jur := "miami-dade", cat := "sales", records := ["mdc-discretionary-sales-surtax", "fl-sales-tax-general", "fl-discretionary-surtax"]
     cite := "ss. 212.05, 212.054, 212.055, 212.12(10), Fla. Stat. (2026); Form DR-15DSS (2026)"
     doc := "state sales tax of 6% plus Miami-Dade's 1% surtax on one sale that is taxed at the general rate. On a single item of tangible property the surtax stops at $5,000. A boat has a rule of its own."
-    conditions := [⟨"The state taxes this sale at its general rate of 6%: it is not electricity, a new mobile home or the use of a coin-operated amusement machine", "s. 212.05(1)(e)1.c., (h), (n), Fla. Stat. (2026)", "florida/statutes/txt/ch212.txt",
-      "Electrical power or energy, except that the tax rate for charges for electrical power or energy is 4.35 percent."⟩]
+    conditions := [⟨"The sales record is for a general-rate retail sale, outside electricity, new mobile homes and coin-operated amusement machines.", "Fla. Stat. § 212.05(1)(a)1.a.", "florida/statutes/txt/ch212.txt", "[note 1](a)1.a. At the rate of 6 percent of the sales price of each item or article of tangible personal property when sold at retail in this state, computed on each taxable sale for the purpose of remitting the amount of tax due the state, and including each and every retail sale."⟩]
     inputs := [amt "price" "Taxable sales price of the item, service or rental", ⟨"singleItem", "choice:No,Yes", 0, 1, "Is this a single item of tangible property, or items sold together that are normally sold in bulk or form one working unit?"⟩]
     body := Florida.salesTax.app [v 0, salesSurtax, v 1] }
 def roomTaxesAll : Rule :=

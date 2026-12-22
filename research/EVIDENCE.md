@@ -232,7 +232,7 @@ They are defined in [PROCESS.md](../proofs/PROCESS.md). They are separate facts 
 | `FirearmsAmmunitionTax` | compound | yes | yes, [`guns_fixed`](../proofs/Agreement/Federal/Excise.lean) | no | no | no | none | 2 | 0 |  |
 | `NfaTransferMakingTax` | table | yes | yes, [`nfa_fixed`](../proofs/Agreement/Federal/Excise.lean) | no | no | no | none | 0 | 0 |  |
 | `NfaOccupationalTax` | table | yes | yes, [`nfaYear_fixed`](../proofs/Agreement/Federal/Excise.lean) | no | no | no | none | 0 | 0 |  |
-| `ShipPassengerTax` | rate | yes | yes, [`ship_fixed`](../proofs/Agreement/Federal/Excise.lean) | no | no | no | none | 2 | 0 |  |
+| `ShipPassengerTax` | rate | yes | yes, [`ship_fixed`](../proofs/Agreement/Federal/Excise.lean) | no | no | no | none | 3 | 0 |  |
 | `HarborMaintenanceTax` | rate | yes | yes, [`harbor_fixed`](../proofs/Agreement/Federal/Excise.lean) | no | no | no | none | 0 | 0 |  |
 | `ForeignInsuranceTax` | table | yes | yes, [`foreignInsurance_fixed`](../proofs/Agreement/Federal/Excise.lean) | no | no | no | none | 1 | 0 |  |
 | `UnregisteredObligationTax` | rate | yes | yes, [`bearer_fixed`](../proofs/Agreement/Federal/Excise.lean) | no | no | no | none | 1 | 0 |  |
@@ -268,7 +268,7 @@ They are defined in [PROCESS.md](../proofs/PROCESS.md). They are separate facts 
 | `FloridaBoatTax` | compound | yes | yes, [`boatTax_fixed`](../proofs/Agreement/Florida/SalesMore.lean) | no | no | no | none | 2 | 2 |  |
 | `FloridaCommercialRentTax` | table | yes | yes, [`commercialRent_fixed`](../proofs/Agreement/Florida/SalesMore.lean) | no | no | no | none | 1 | 0 |  |
 | `FloridaRemoteSellerMustRegister` | compound | yes | yes, [`remoteSeller_fixed`](../proofs/Agreement/Florida/SalesMore.lean) | no | no | no | none | 1 | 0 |  |
-| `FloridaRentalCarSurcharge` | compound | yes | yes, [`carSurcharge_fixed`](../proofs/Agreement/Florida/SalesMore.lean) | no | no | no | none | 3 | 0 |  |
+| `FloridaRentalCarSurcharge` | compound | yes | yes, [`carSurcharge_fixed`](../proofs/Agreement/Florida/SalesMore.lean) | no | no | no | none | 4 | 0 |  |
 | `FloridaNewTireFee` | rate | yes | yes, [`tires_fixed`](../proofs/Agreement/Florida/SalesMore.lean) | no | no | no | none | 3 | 0 |  |
 | `FloridaBatteryFee` | rate | yes | yes, [`batteries_fixed`](../proofs/Agreement/Florida/SalesMore.lean) | no | no | no | none | 1 | 0 |  |
 | `FloridaPrepaidWirelessFee` | rate | yes | yes, [`wireless_fixed`](../proofs/Agreement/Florida/SalesMore.lean) | no | no | no | none | 3 | 0 |  |
@@ -284,7 +284,7 @@ They are defined in [PROCESS.md](../proofs/PROCESS.md). They are separate facts 
 | `FloridaSurplusLinesTax` | rate | yes | yes, [`surplusLines_fixed`](../proofs/Agreement/Florida/Utilities.lean) | no | no | no | none | 2 | 0 |  |
 | `FloridaSurplusLinesServiceFee` | rate | yes | yes, [`surplusFee_fixed`](../proofs/Agreement/Florida/Utilities.lean) | no | no | no | none | 1 | 0 |  |
 | `FloridaDailyInterestFactor` | rate | yes | yes, [`interestFactor_fixed`](../proofs/Agreement/Florida/Filing.lean) | no | no | no | none | 2 | 0 |  |
-| `FloridaInterest` | compound | yes | yes, [`interest_fixed`](../proofs/Agreement/Florida/Filing.lean) | no | no | no | none | 3 | 0 |  |
+| `FloridaInterest` | compound | yes | yes, [`interest_fixed`](../proofs/Agreement/Florida/Filing.lean) | no | no | no | none | 4 | 0 |  |
 | `FloridaCollectionFee` | rate | yes | yes, [`collectionFee_fixed`](../proofs/Agreement/Florida/Filing.lean) | no | no | no | none | 1 | 0 |  |
 | `FloridaCorporateInstallment` | compound | yes | yes, [`installment_fixed`](../proofs/Agreement/Florida/Filing.lean) | no | no | no | no list | 2 | 0 |  |
 | `FloridaCorporateUnderpayment` | table | yes | yes, [`underpayment_fixed`](../proofs/Agreement/Florida/Filing.lean) | no | no | no | none | 1 | 0 |  |

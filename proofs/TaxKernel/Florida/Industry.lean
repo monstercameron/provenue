@@ -342,7 +342,7 @@ def acresInput : Input := qty100 "acres" "Acres in agricultural use" 100000000
 def evergladesFarm : Rule :=
   { fn := "FloridaEvergladesFarmTax", title := "Everglades agricultural privilege tax", jur := "florida", cat := "property"
     records := ["fl-everglades-agricultural-privilege-tax"], cite := fsa "373.4592(6)"
-    doc := "the yearly tax on farming land in the Everglades Agricultural Area, per acre. A part of an acre counts as a whole one. It is on the property tax notice mailed in November."
+    doc := "the gross yearly schedule per acre in the Everglades Agricultural Area before incentive credits, relief or deferral. A part of an acre counts as a whole one. It is on the property tax notice mailed in November."
     inputs := [acresInput, choice "notice" "When the tax notice is mailed" ((farmFirst :: farmRest).map (·.label))]
     body := .letE "perAcre" (pickE (v 1) 0 farmFirst farmRest) <| ceilDiv.app [v 0, 100] * v 2 }
 def basinFarm : Rule :=
@@ -797,7 +797,7 @@ def allowTobacco : Param := alc "flTobaccoAllowanceRate" "1 percent" 1000 "210.5
 def distributorAllowance : Rated :=
   { fn := "FloridaDistributorAllowance", title := "Distributor's allowance for collecting drinks and tobacco tax", jur := "florida", cat := "excise"
     records := ["fl-alcohol-excise", "fl-other-tobacco-tax"], cite := "ss. 210.55(7), 563.07, 564.06(7) and 565.13, Fla. Stat. (2026)"
-    doc := "the part of the tax a distributor keeps for keeping records and paying on time. The allowance is calculated on the eligible tax only."
+    doc := "the amount before any reduction for an incomplete report that a distributor keeps for keeping records and paying on time. The allowance is calculated on the eligible tax only."
     input := amt "taxDue" "Tax due and paid on time", kind := ("product", "Kind of product"), first := ⟨"Beer", allowBeer, []⟩
     rest := [⟨"Wine", allowWine, []⟩, ⟨"Liquor", allowLiquor, []⟩, ⟨"Tobacco products other than cigarettes and cigars", allowTobacco, []⟩], per := rateScale }
 def breakWine : Param := alc "flWineBreakageRate" "0.49 percent" 490 "561.1215(1)(a)1." "561" "For vinous beverage sales, 0.49 percent of gross tax." "rate"
@@ -876,7 +876,7 @@ def slotFees : Rule :=
   { fn := "FloridaSlotMachineYearlyFees", title := "Yearly fees of a slot machine licence", jur := "florida", cat := "fee"
     records := ["fl-slot-machine-tax"], cite := "ss. 551.106(1)(a) and 551.118(3), Fla. Stat. (2026)"
     doc := "the annual slot licence renewal fee plus the $250,000 compulsive gambling programme fee."
-    inputs := [choice "exempt" "Is the facility free of the yearly licence fee" ["No", "Yes"]]
+    inputs := [choice "exempt" "Does the commission’s renewal notice waive the yearly licence fee" ["No", "Yes"]]
     body := .letE "licence" (.ifEq (v 0) 1 0 slotLicence) <| v 1 + slotProgramme }
 def slotShare : Rule :=
   { fn := "FloridaSlotShortfallShare", title := "Slot machine shortfall surcharge", jur := "florida", cat := "excise"
@@ -1043,16 +1043,17 @@ def tankYearly : Param := tankParam "flTankRenewalFee" "$25" 2500 "c." "An annua
 def tankLate : Param := tankParam "flTankLateFee" "$20" 2000 "d." "the registrant must pay an additional fee of $20 for each tank with respect to which any payment is delinquent."
 def tankInput (name doc : String) : Input := number name doc 1000000
 def storageTanks : Rule :=
-  { fn := "FloridaStorageTankFee", title := "Storage tank registration fees", jur := "florida", cat := "fee"
+  { fn := "FloridaStorageTankFee", title := "Petroleum storage tank registration fees", jur := "florida", cat := "fee"
     records := ["fl-storage-tank-fees"], cite := fsa "376.303(1)(b)2."
-    doc := "state registration fees for petroleum and chemical storage tanks."
+    doc := "state registration fees for petroleum storage tanks. Aboveground hazardous substance tanks and mineral acid tanks have separate schedules with a $2,500 annual facility limit."
     inputs := [tankInput "newTanks" "Tanks registered at a new facility", tankInput "replacedTanks" "Tanks replaced", tankInput "renewedTanks" "Tanks renewed on July 1", tankInput "lateTanks" "Tanks with a payment more than 30 days late"]
     body := v 0 * tankNew + v 1 * tankReplaced + v 2 * tankYearly + v 3 * tankLate }
 
-/-- **Storage tanks: $50 new, $25 replaced, $25 a year and $20 more when late.**
+/-- **Petroleum storage tanks: $50 new, $25 replaced, $25 a year and $20 more when late.**
 Law: s. 376.303(1)(b)2.: "$50 per tank", "$25 per tank", "An annual renewal fee of $25 per tank", "an additional fee of $20 for each tank with respect to which any payment is delinquent".
 Says: the total is the exact sum of the four; a station with four tanks pays $200 to register and $100 a year, or $180 if the renewal is late.
-Why: being late costs 80% of the yearly fee, a flat sum per tank and not interest. -/
+Why: being late costs 80% of the yearly fee, a flat sum per tank and not interest.
+Limits: petroleum only. The facility ceilings in ss. 376.303(1)(c) and 376.323 concern separate schedules. -/
 theorem storageTanks_correct (a b c d : Int) :
     storageTanks.run [a, b, c, d] = 5000 * a + 2500 * b + 2500 * c + 2000 * d ∧ storageTanks.run [4, 0, 0, 0] = 20000 ∧ storageTanks.run [0, 0, 4, 0] = 10000 ∧ storageTanks.run [0, 0, 4, 4] = 18000 := by
   have e : storageTanks.run [a, b, c, d] = a * 5000 + b * 2500 + c * 2500 + d * 2000 := rfl
@@ -1060,9 +1061,9 @@ theorem storageTanks_correct (a b c d : Int) :
 
 def parkingCeiling : Param := ⟨"flParkingSurchargeCeiling", 15000, "rate", "15 percent", fsa "166.271(1)", stat "166", "a discretionary per vehicle surcharge of up to 15 percent of the amount charged for the sale, lease, or rental of space at parking facilities within the municipality"⟩
 def miamiParking : Rule :=
-  { fn := "MiamiParkingSurcharge", title := "City of Miami parking surcharge", jur := "miami-dade", cat := "sales"
+  { fn := "MiamiParkingSurcharge", title := "City of Miami parking surcharge estimate", jur := "miami-dade", cat := "sales"
     records := ["mdc-miami-parking-surcharge"], cite := fsa "166.271"
-    doc := "the surcharge a city may add to what a public parking facility charges for one vehicle. Enter the rate the city ordinance sets; state law allows at most 15%, and the rule never goes above that."
+    doc := "an estimate at the ordinance percentage before any city collection brackets, for one vehicle at a public parking facility. Enter the rate the city ordinance sets; state law allows at most 15%, and the rule never goes above that."
     inputs := [amt "charge" "Amount charged for one vehicle", ⟨"cityRate", "rate", 0, 100000, "Rate in the city ordinance per 100,000 (15% is 15000)"⟩]
     body := atRate (v 0) (.min (v 1) parkingCeiling) }
 

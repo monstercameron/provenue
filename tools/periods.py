@@ -159,6 +159,7 @@ class Rules:
         """The years in the text of the rule, without the words that somebody read and set aside."""
         t = self.text[fn]
         for words in self.aside.get(fn, []): t = t.replace(words, "")
+        t = re.sub(rf"\bchecked (through )?[A-Z][a-z]+ \d+, {YEAR}\b", "", t)  # the day of our look into the archive is no period of the rule
         return set(re.findall(rf"\b{YEAR}\b", t))
 
     def uses(self, fn, dated_constants):
