@@ -35,6 +35,12 @@ def Rule.allConditions (r : Rule) : List Condition := r.conditions ++ (scopes.fi
 def scopeProblems : List String :=
   let names := Rules.map (·.fn)
   (scopes.filter fun s => !names.contains s.1).map (s!"{·.1}: no such rule") ++
+  -- Go splits choice labels on commas. A stray comma shifts later questions
+  -- onto the wrong display labels even if the branch numbers are in range.
+  (Rules.flatMap fun r => r.inputs.filterMap fun i =>
+    if i.unit.startsWith "choice:" && (i.lo != 0 || i.hi + 1 != Int.ofNat (i.unit.splitOn ",").length)
+    then some s!"{r.fn}: choice labels disagree with the range of {i.name}"
+    else none) ++
   (Rules.flatMap fun r => r.allConditions.filterMap fun c =>
     match c.branch with
     | .always => none

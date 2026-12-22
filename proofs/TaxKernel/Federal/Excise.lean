@@ -95,7 +95,7 @@ def alternativeFuel : Rated :=
 def alternativeTax : Rule :=
   { alternativeFuel.rule with
     inputs := alternativeFuel.rule.inputs ++ [choice "use" "Use on the order or trip log"
-      ["Ordinary road or motorboat use", "Farm, off-highway business or other listed customer or use", "School or intracity bus with no other listed use (only CNG gets a reduction)",
+      ["Ordinary road or motorboat use", "Farm or off-highway business or other listed customer or use", "School or intracity bus with no other listed use (only CNG gets a reduction)",
        "Export or vessel in foreign or possession trade"]]
     body := .letE "rate" (.ifEq (v 2) 1 (.ifLe (v 1) 2 0 lust)
       (.ifEq (v 2) 3 0 (.ifEq (v 2) 2 (.ifEq (v 1) 1 0 (pickE (v 1) 0 alternativeFuel.first alternativeFuel.rest))
