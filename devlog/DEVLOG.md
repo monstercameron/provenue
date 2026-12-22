@@ -1033,3 +1033,31 @@ a415761541ea73f62c894c5419f2a3c00615b2c6ecc331f3dfb491e8b660816e  people.json
 The one that the proofs accept is the Social Security wage base of 2026 with a true quote from the notice of 2026. Both test suites hold a payroll example published for 2027 and fail. Three more mistakes passed the proofs in cases that could not be run with the tests (Medicare rate 0.9% for 1.45%; the two supplemental withholding rates exchanged).
 
 **What we learn.** A proof and a quote made by the same person do not protect from that person's misreading; we had hoped that the quote would. An official worked example does. Two consequences for the process: the quote check should compare the year of the document with the year of the rule, and every rule that has an official worked example should state it as a theorem. Both are open.
+
+### 098 · 2026-12-22 14:07:22 · RESULT · Theorem round 5: 5 of 25 false; the second look at round 4 finds one more
+
+Round 5 (`research/theorem-checks/round-05.md`): 5 false, 1 scope, 2 text, 1 empty, 16 hold. All 9 findings accepted. Five rounds: 29 of 125 false (23%; 95% interval 16% to 32%).
+
+**Second look at round 4.** The 18 theorems that a smaller model had passed were judged again by a model of another provider, which wrote down its verdicts before it read the earlier reasons. 14 agree. One is false (a scholarship paid by a grantor for whom the lower withholding rate does not count), three promise more in their text than the statement says. The smaller model was a little too kind; that explains one of the five or six missing cases, not all.
+
+Four of the five false ones were already in the fact lists that repair C works from. This is the third round in a row in which a finding was known and not yet repaired. The repair of the federal files is the bottleneck now.
+
+Started: repair G. It gives the quote check the year of each source, states official worked examples as theorems, and repairs five small findings.
+
+### 099 · 2026-12-22 14:10:09 · RESULT · 382 of 391 rules have a theorem that allows one answer only; what that found and what it cannot find
+
+The branch with `proofs/Agreement/` is merged and the whole chain passes, with a new step `make agreement` in `make verify` and on GitHub: for each rule a second definition from the passage, a theorem that both agree for every accepted input, and an audit that the second definition does not reach the rule or its constants. The audit is tested itself: six worthless theorems, one partial theorem and one forbidden import are turned down.
+
+**What it found:** rules that differ from the law although all older theorems about them were valid.
+
+| Rule | Case | Law | Rule |
+|---|---|---:|---:|
+| `PensionContributionCredit` | $2,000 contribution, third year | $1,000 | $750 |
+| `FloridaIntangibleTax` | $100,000,000 of new debt, one third of the security in Florida | $66,666.67 | $66,666.60 |
+| `ScheduleSeSocialSecurity`, `ScheduleSeMedicare`, called alone | net earnings of $399 | $0 | $49 and $12 |
+
+`LocalBusinessTax` answers in four categories where the county's schedule prints no amount. The other rules without the mark were known from other checks. Nine in all; they are handed over.
+
+**What it cannot find.** The second definitions were written by the agent that had read the rules, and they repeated at least 15 mistakes that outside readers of the law found. All of those rules had the mark "answer fixed". The mark "independently specified" is held by 0 of 391 rules. That is the honest state of the main question.
+
+The site now shows the five marks on the page of each rule, "No" included.

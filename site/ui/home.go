@@ -96,25 +96,14 @@ func (s *Site) home(context.Context) h.Node {
 func (s *Site) misread() h.Node {
 	r := s.Repo
 	facts := r.Entry("All 322 blind fact lists compared")
-	number := func(p, pattern string) int {
-		n, err := strconv.Atoi(r.Find(p, pattern))
-		if err != nil {
-			return 0
-		}
-		return n
-	}
-	const first = "research/theorem-checks/round-01.md"
-	wrong, drawn := number(first, `(\d+) of \d+ randomly drawn theorems force`), number(first, `\d+ of (\d+) randomly drawn theorems force`)
-	each := []string{strconv.Itoa(wrong)}
-	for _, p := range r.Glob("research/theorem-checks/round-*.md") {
-		if p == first {
-			continue
-		}
-		n := number(p, `\*\*(\d+) false`)
-		wrong, drawn, each = wrong+n, drawn+number(p, `Reviewed (?:the )?(\d+) statements`), append(each, strconv.Itoa(n))
+	wrong, drawn := 0, 0
+	var each []string
+	for _, p := range r.Glob("research/theorem-checks/round-??.json") {
+		wrongHere, drawnHere := r.Judged(p)
+		wrong, drawn, each = wrong+wrongHere, drawn+drawnHere, append(each, strconv.Itoa(wrongHere))
 	}
 	return s.md("**At least %s of %s proved rules gave a wrong amount for some real case, without a warning.** Other AI agents had listed the facts in the law that matter for each rule, without seeing the rule. The comparison found the gaps.\n\n"+
-		"Then we drew theorems at random and tried to refute each one with a case from the statute. **%s of %s are false as statements about the law** (round by round: %s). Example: one gives every company of a group the whole tax exemption that the group must share.\n\n"+
+		"Then we drew theorems at random and tried to refute each one with a case from the statute. **%s of %s were false as statements about the law** when they were drawn (round by round: %s). Example: one gives every company of a group the whole tax exemption that the group must share.\n\n"+
 		"The proofs of all these theorems are valid. A proof shows that the code does what was written down. In these cases, what was written down was not the law. Nearly always an exception or a condition was missing. The repairs are in progress.",
 		r.In(facts, `So at least (\d+) of`), r.In(facts, `So at least \d+ of (\d+) rules`), source.Count(wrong), source.Count(drawn), strings.Join(each, ", "))
 }
