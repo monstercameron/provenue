@@ -26,9 +26,10 @@ names both deductions (`plan`, `health`), the Marketplace credit (`market`), the
 | Year of the coverage | "paid in 2026 for health insurance coverage established under your business ... for 2026" (Form 7206, line 1) | question `healthYear` |
 | Who is covered | the taxpayer, spouse, dependents, a child under 27 (162(l)(1)(A) to (D)) | question `healthOthers`: only the own cover is supported |
 | Whose policy | "a policy can be either in the name of the business or in the name of the individual" (Instructions for Form 7206) | question `healthPolicy` |
-| Access to a subsidized plan, by month, also without joining | "eligible to participate in any subsidized health plan maintained by any employer of the taxpayer or of the spouse of" (162(l)(2)(B)); "even if you didn’t actually participate" | question `healthEmployer` |
-| A reimbursement arrangement of a small employer | "is considered to be a subsidized health plan maintained by an employer" (Instructions for Form 1040) | part of `healthEmployer`, but not named there, to keep the question short |
+| Access to a subsidized plan of the own employer, of the spouse's, of a dependent's or of the employer of a child under 27, by month, also without joining | "eligible to participate in any subsidized health plan maintained by any employer of the taxpayer or of the spouse of" (162(l)(2)(B)); "even if you didn’t actually participate" | question `healthEmployer` |
+| A reimbursement arrangement of a small employer | "is considered to be a subsidized health plan maintained by an employer" (Instructions for Form 1040) | part of `healthEmployer`, named there since version 4 |
 | Money that somebody else paid or gave back | "the amount paid during the taxable year" (162(l)(1)) | question `healthRefund` |
+| Money that was never paid: a free month, an open bill, a quote | the same words | question `healthPaid` (version 4) |
 | Long-term care | "only eligible long-term care premiums (as defined in section 213(d)(10)) shall be taken into account" (162(l)(2)(C)); $500 to $6,200 by age (Form 7206, line 2) | refused, question `longTermCare` |
 | Limit by earned income of the same business | "exceeds the taxpayer’s earned income (within the meaning of section 401(c))" (162(l)(2)(A)) | rule `Form7206Deduction` |
 | Earned income is after both other deductions | "with regard to the deductions allowed by section 404 ... and ... section 164(f)" (401(c)(2)(A)(v), (vi)); Form 7206, lines 7 to 10 | net profit less half of self-employment tax less the SEP deduction |
@@ -50,10 +51,15 @@ names both deductions (`plan`, `health`), the Marketplace credit (`market`), the
 | Compensation counted | $360,000 for 2026 (404(l), 408(k)(3)(C); Notice 2025-67) | in the rule; 25% of it is $90,000 and never decides |
 | Dollar limit | $72,000 for 2026 (415(c)(1)(A); Notice 2025-67) | in the rule |
 | Rounding | the example of Pub. 560 prints 7.8% of $186,404, which is $14,539.51, as $14,540 | the limit is a whole-dollar line, halves up |
-| Contribution above the limit | carried to later years (404(h)(1)(C)) and "a tax equal to 10 percent of the nondeductible contributions" (4972(a)) | refused, because Form 5330 and a carryover are not supported |
-| A carryover from an earlier year | "deductible in the succeeding taxable years in order of time" (404(h)(1)(C)) | question `sepOtherYear` |
+| Contribution above the limit, to the cent | carried to later years (404(h)(1)(C)) and "a tax equal to 10 percent of the nondeductible contributions" (4972(a)) | rule `SepExcess`; refused, because Form 5330 and a carryover are not supported |
+| A carryover from an earlier year | "deductible in the succeeding taxable years in order of time" (404(h)(1)(C)) | question `sepCarried` |
 | Employees | "the employer contributes to the simplified employee pension of each employee who" is 21, has worked in three of five years and earned $800 in 2026 (408(k)(2); Notice 2025-67) | question `sepStaff` |
-| Written formula, perhaps with a lower rate | "determined under a definite written allocation formula" (408(k)(5)) | question `sepRateBelow` |
+| Written agreement | "determined under a definite written allocation formula" (408(k)(5)); "You must execute a formal written agreement" (Pub. 560); it can be signed until the return is due | question `sepAgreement` (version 4) |
+| Fixed rate below 25% | "the manner in which the amount allocated is computed" (408(k)(5)(B)); Rate Table of Pub. 560 | question `sepLowRate` (version 4): refused, also if the rate is not known |
+| Kind of account | "means an individual retirement account or individual retirement annuity" (408(k)(1)) | question `sepAccount` (version 4) |
+| Money, not property or growth | "no contribution will be accepted unless it is in cash" (408(a)(1)); "You can’t contribute property" (Pub. 560) | question `sepMoney` (version 4) |
+| Payment that bounced or came back | "are made not later than the time prescribed by law" (404(h)(1)(B)) | question `sepReturned` (version 4) |
+| Personal IRA deposit, also into the same account | 404(h)(1) is about employer contributions; the deposit goes to Schedule 1, line 20, with limits of its own (219) | question `personalIra` (version 4) |
 | Roth account | 408(k)(7) | question `sepRoth` |
 | Elective deferrals, other plan year | 408(k)(6), 404(h)(1)(A)(ii) | question `sepSpecial` |
 | Other plans of the same owner share the limits | Pub. 560, "More than one plan" | question `retirement` |
@@ -94,5 +100,25 @@ the layout of Form 8995. The passages of the instructions in the table above wer
 ## Not confirmed
 
 - Whether cover kept from a former job (COBRA) can be "established under" the business. No archived text says so. Refused.
-- Whether a plan of a former employer, such as a plan for retirees, counts as one of "any employer of the taxpayer". We take it as yes, so such months must be left out.
+- Whether a plan of a former employer, such as a plan for retirees, counts as one of "any employer of the taxpayer". Version 3 took it as yes and asked the person to leave such months out. Version 4 refuses and says that the law does not settle it.
 - Whether the final Pub. 560 for 2026 keeps the words of the draft. The numbers come from Notice 2025-67, which is final.
+
+## Version 4 (review 009 and the third reader test)
+
+Version 4 changes what is asked and what is refused. No formula of a line changed. Six people of the third reader test got a wrong result because an amount was wrong. The new questions are about the class of the mistake: what the
+amount consists of, whether it was money, whether it arrived, whether there is a written agreement, whether it was really paid. The author of version 4 knew these six people, so they cannot show that the questions work.
+
+| Question | Change | Words |
+|---|---|---|
+| `expensesBarred` | new: costs that the law bars although they are for the business | "No deduction shall be allowed under subsection (a) for any amount paid or incurred in connection with" political activity and lobbying (162(e)); fines (162(f)), entertainment and club dues (274(a)), gifts above $25 (274(b)) |
+| `expensesMissing` | was the second half of `expensesWrong` | Schedule C, lines 28 and 30 |
+| `expensesWrong`, `receiptsWrong`, `paymentsWrong` | name money that was never paid or that bounced | "paid or incurred during the taxable year" (162(a)) |
+| `healthFormer` | was a sentence in `healthEmployer`. The refusal no longer tells the person to leave the month out, because the law does not say so | "any employer of the taxpayer" (162(l)(2)(B)) |
+| `healthEmployer` | names whose employer counts, one day in a month, and the reimbursement arrangement | Form 7206, line 1; "for any month or part of a month" (Instructions for Form 1040) |
+| `ownWork` | "little work of your own" instead of "mainly from something other than your own work" | "a material income-producing factor" (401(c)(2)(A)(i)) |
+| `relative` | younger than the person and under 24, or disabled. A healthy grown-up brother no longer leads to a refusal | 152(c)(3), which 32(c)(3) uses |
+
+The limit of the SEP is now checked in cents (`SepExcess`), before anything is rounded. Pub. 560 rounds the limit itself to a whole dollar in its example, so a person who pays in exactly the printed limit can be up to 50 cents above the exact
+one. We refuse this. It is the cautious reading, and `proofs/AMBIGUITIES.md` lists it.
+
+Still open: a person who does not know what lobbying part their dues contain; the $25 limit for gifts, which has exceptions that the question does not name; an owner who reports on the accrual method and counts open bills rightly, who is refused.

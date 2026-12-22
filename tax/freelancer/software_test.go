@@ -59,7 +59,7 @@ func TestSoftware(t *testing.T) {
 					allowed float64
 				}{
 					"agi": {"adjustedIncome", 2}, "self_employment": {"selfEmployment", 2}, "business_deduction": {"businessDeduction", 2},
-					"taxable": {"taxableAmount", 3}, "additional_medicare": {"additionalMedicare", 2}, "income_tax": {"taxLine", rowError},
+					"taxable": {"taxableAmount", 3}, "additional_medicare": {"additionalMedicare", 2}, "income_tax": {"taxLine", rowError}, "business_income": {"businessIncome", 2},
 				} {
 					d := math.Abs(float64(got[line.ours])/100 - v(theirs))
 					largest[theirs] = max(largest[theirs], d)
@@ -87,8 +87,8 @@ func TestSoftware(t *testing.T) {
 // only cases that are clearly below them.
 func TestSoftwareDeductions(t *testing.T) {
 	want := map[string]map[string]int{
-		"tax-calculator":  {"compared": 1089, "amounts": 6534, "creditPossible": 99, "simpleForm": 397},
-		"policyengine-us": {"compared": 1249, "amounts": 11241, "creditPossible": 126, "simpleForm": 424, "sepAboveLimit": 1201, "premiums cut to earned income": 100},
+		"tax-calculator":  {"compared": 1089, "amounts": 7623, "creditPossible": 99, "simpleForm": 397},
+		"policyengine-us": {"compared": 1249, "amounts": 12490, "creditPossible": 126, "simpleForm": 424, "sepAboveLimit": 1201, "premiums cut to earned income": 100},
 	}
 	for _, name := range []string{"tax-calculator", "policyengine-us"} {
 		t.Run(name, func(t *testing.T) {
@@ -143,7 +143,7 @@ func TestSoftwareDeductions(t *testing.T) {
 				}{
 					"agi": {"adjustedIncome", 2}, "self_employment": {"selfEmployment", 2}, "business_deduction": {"businessDeduction", 2},
 					"taxable": {"taxableAmount", 3}, "additional_medicare": {"additionalMedicare", 2}, "income_tax": {"taxLine", rowError},
-					"sep_limit": {"sepLimit", 1}, "sep": {"sepLine", 1}, "health": {"healthLine", 2},
+					"sep_limit": {"sepLimit", 1}, "sep": {"sepLine", 1}, "health": {"healthLine", 2}, "business_income": {"businessIncome", 2},
 				} {
 					want, ok := c[theirs].(float64)
 					if !ok {

@@ -13,7 +13,7 @@ import (
 )
 
 // Procedure is the name under which the project's server answers the same request.
-const Procedure = "freelancer.return.v3"
+const Procedure = "freelancer.return.v4"
 
 // developers shows the request and the response of the calculation on the page.
 func (f *form) developers(ctx context.Context) h.Node {

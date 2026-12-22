@@ -3107,7 +3107,15 @@
     "title": "If the engine answers, every line is what the 2026 forms say",
     "says": "take the five amounts of any accepted input: receipts, expenses, estimated tax, health insurance premiums and SEP contribution. Round them to whole dollars and work through `returnByForms`, which is written from the forms in plain arithmetic and uses none of the kernel's rules or rounding functions. Each of the 30 lines of the engine's answer is that number of dollars: receipts, expenses, profit, the lines of Schedule SE, the SEP limit, the SEP and health insurance deductions, adjusted gross income, business income, the standard deduction, both limits of the business income deduction, taxable income, income tax, the other taxes, total, overpayment and balance due.",
     "why": "this fixes the answer. A theorem about bounds or single lines would leave room for a line taken from the wrong place; here every line is fixed.",
-    "limits": "\"what the forms say\" is our transcription in `returnByForms`. Without the two deductions it was compared with the calculator of an author who saw only the forms, and the tax with the official Tax Table at the first and the last whole dollar of every row. For the two deductions there is no such second author yet; two tax models were compared instead (bench/return). The answer supposes that all scope questions were answered truthfully.",
+    "limits": "\"what the forms say\" is our transcription in `returnByForms`. It was compared with the calculators of two authors who saw only the forms, the second one with both deductions, and the tax with the official Tax Table at the first and the last whole dollar of every row (bench/return). The answer supposes that all scope questions were answered truthfully and that the five amounts are what they are meant to be. The line sepLimit is the limit of the law, not that of an agreement with a lower rate.",
+    "file": "proofs/TaxKernel/Business/Freelancer.lean"
+   },
+   {
+    "name": "freelancer_rows",
+    "title": "The answer shows these 30 lines, in this order, each under its place on the forms",
+    "says": "the steps that a reader sees as lines are exactly the 30 in the list, with these names and these places on the forms.",
+    "why": "`freelancer_correct` fixes the value behind each name. It would also hold if a line were hidden, shown twice or printed under another line of the form.",
+    "limits": "the captions and the explanations in words are not part of the statement.",
     "file": "proofs/TaxKernel/Business/Freelancer.lean"
    }
   ],
@@ -10066,7 +10074,7 @@
     "title": "The SEP limit is 25% of what is left after the contribution, at most $72,000, to the nearest dollar",
     "says": "for n cents of net profit less half of self-employment tax the limit is n/5 to the nearest dollar, or $72,000 if that is less. Every contribution in whole dollars that keeps to the words of the statute, that is c ≤ 25% of (n - c) and c ≤ $72,000, is within the limit. In the other direction, a contribution within the limit is at most 62.5 cents above 25% of (n - c), which is the rounding.",
     "why": "the statute defines the limit through itself. The theorem shows that the 20% of the IRS worksheet is that limit and not another one.",
-    "limits": "one plan, for the owner only, at the full rate of 25%. The $360,000 of compensation that may be counted is in the rule and never decides, because 25% of it is $90,000.",
+    "limits": "this bounds the rounded line of the worksheet, up to half a dollar beside the exact limit. Whether the money really paid in keeps to the exact limit is `lineSepExcess_correct`. One plan, for the owner only, at the full rate of 25%; an agreement can set less. The $360,000 of compensation that may be counted is in the rule and never decides, because 25% of it is $90,000.",
     "file": "proofs/TaxKernel/Federal/Return.lean"
    }
   ],
@@ -10108,6 +10116,34 @@
    }
   ]
  },
+ "SepExcess": {
+  "theorems": [
+   {
+    "name": "lineSepExcess_correct",
+    "title": "A SEP contribution has a part above the limit unless it keeps to the words of the statute, to the cent",
+    "says": "for a contribution of c cents and n cents of net profit less half of self-employment tax, the part above the limit is zero exactly when c is at most 25% of (n - c) and at most $72,000. Otherwise, taking the part away leaves the largest number of cents that satisfies both.",
+    "why": "a review paid in $72,000.49. The rounded line showed $72,000, and nobody was told that 49 cents were too much.",
+    "limits": "n is made of whole-dollar lines of the return, so the percentage is that of the return and not of the unrounded books. One plan, for the owner only, at the full rate of 25%.",
+    "file": "proofs/TaxKernel/Federal/Return.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "sepOwnerRate",
+    "shown": "20%",
+    "cite": "Pub. 560 (2026), ch. 5; IRC 404(a)(8)(D), 401(c)(2)(A)(v)",
+    "source": "federal/pubs/p560-2026-draft.raw.txt",
+    "quote": "can’t be more than 20% of your net earnings (figured without deducting contributions for yourself) from the business that has the plan."
+   },
+   {
+    "name": "sepDollarLimit",
+    "shown": "$72,000",
+    "cite": "Notice 2025-67; IRC 415(c)(1)(A)",
+    "source": "federal/pubs/n-25-67.txt",
+    "quote": "The limitation for defined contribution plans under section 415(c)(1)(A) is increased in 2026 from $70,000 to $72,000."
+   }
+  ]
+ },
  "Form7206Deduction": {
   "theorems": [
    {
@@ -10127,7 +10163,7 @@
     "name": "lineQbiIncome_correct",
     "title": "Qualified business income falls by each of the three deductions of the owner, dollar for dollar",
     "says": "business income plus the three deductions is the net profit, as long as the profit covers them; otherwise business income is zero.",
-    "why": "leaving one of them out makes the business income deduction too large by a fifth of it.",
+    "why": "the deduction is a fifth of the smaller of business income and taxable income. Where business income decides, leaving one of the three out makes the deduction too large by a fifth of it. In a return with one business and nothing else taxable income usually decides, so the mistake would not show in the tax; the line itself would still be wrong.",
     "limits": "one business, so nothing has to be divided.",
     "file": "proofs/TaxKernel/Federal/Return.lean"
    }
@@ -10250,10 +10286,10 @@
   "theorems": [
    {
     "name": "lineEic_correct",
-    "title": "For 2026 and without children, an earned income credit is ruled out exactly when adjusted gross income or earned income reaches $19,540",
+    "title": "For 2026 and without children, the earned income credit is phased out completely once adjusted gross income or earned income reaches $19,540",
     "says": "the answer is 1 when both amounts are below $19,540 and 0 as soon as one of them is not.",
     "why": "a calculator that does not compute this credit must notice when it could be due. Below the limit it refuses. Health insurance and a SEP lower adjusted gross income but not earned income, so looking at adjusted gross income alone would refuse people who cannot get the credit.",
-    "limits": "the amount of 2026, for a person without a qualifying child who does not file a joint return. The conditions of the rule say so.",
+    "limits": "this is the test of the completed phase-out and nothing more. An answer of 1 does not say that a credit is due: a person below 25 or without earned income gets none at any income, and the rule does not ask. The amount is that of 2026, for a person without a qualifying child who does not file a joint return. The conditions of the rule say so.",
     "file": "proofs/TaxKernel/Federal/Return.lean"
    }
   ],
@@ -19891,7 +19927,7 @@
     "title": "If the engine answers, every line is what the 2026 forms say",
     "says": "take the five amounts of any accepted input: receipts, expenses, estimated tax, health insurance premiums and SEP contribution. Round them to whole dollars and work through `returnByForms`, which is written from the forms in plain arithmetic and uses none of the kernel's rules or rounding functions. Each of the 30 lines of the engine's answer is that number of dollars: receipts, expenses, profit, the lines of Schedule SE, the SEP limit, the SEP and health insurance deductions, adjusted gross income, business income, the standard deduction, both limits of the business income deduction, taxable income, income tax, the other taxes, total, overpayment and balance due.",
     "why": "this fixes the answer. A theorem about bounds or single lines would leave room for a line taken from the wrong place; here every line is fixed.",
-    "limits": "\"what the forms say\" is our transcription in `returnByForms`. Without the two deductions it was compared with the calculator of an author who saw only the forms, and the tax with the official Tax Table at the first and the last whole dollar of every row. For the two deductions there is no such second author yet; two tax models were compared instead (bench/return). The answer supposes that all scope questions were answered truthfully.",
+    "limits": "\"what the forms say\" is our transcription in `returnByForms`. It was compared with the calculators of two authors who saw only the forms, the second one with both deductions, and the tax with the official Tax Table at the first and the last whole dollar of every row (bench/return). The answer supposes that all scope questions were answered truthfully and that the five amounts are what they are meant to be. The line sepLimit is the limit of the law, not that of an agreement with a lower rate.",
     "file": "proofs/TaxKernel/Business/Freelancer.lean"
    },
    {

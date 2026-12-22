@@ -15,7 +15,10 @@ func (r *Request) UnmarshalJSON(data []byte) error {
 	bad := func(field, format string, args ...any) {
 		r.problems = append(r.problems, invalid(field, fmt.Sprintf(format, args...)))
 	}
-	seen := map[string]bool{}
+	seen, known := map[string]bool{}, map[string]bool{}
+	for _, q := range Questions() {
+		known[q.ID] = true
+	}
 	amount := func(name string, raw json.RawMessage, to *int64) {
 		if err := json.Unmarshal(raw, to); err != nil || isNull(raw) {
 			bad(name, "This must be a whole number of cents.")
@@ -57,6 +60,11 @@ func (r *Request) UnmarshalJSON(data []byte) error {
 					return nil
 				}
 				given[id] = true
+				// The name is checked before the value: a misspelled question with the answer null is still a misspelled question.
+				if !known[id] {
+					bad(id, noSuchQuestion)
+					return nil
+				}
 				var yes bool
 				if isNull(raw) {
 					return nil
@@ -79,6 +87,23 @@ func (r *Request) UnmarshalJSON(data []byte) error {
 		}
 	}
 	return err
+}
+
+// MarshalJSON refuses to write a request that was read from faulty JSON. Its problems have no place in the JSON, so the copy would look complete: a missing
+// amount would arrive as zero. Whoever passes a request on must pass on the bytes that came in, or build a new request.
+func (r Request) MarshalJSON() ([]byte, error) {
+	if len(r.problems) > 0 {
+		return nil, fmt.Errorf("freelancer: this request was read from faulty JSON (%s: %s) and cannot be written again", r.problems[0].Question, r.problems[0].Reason)
+	}
+	type plain Request
+	return json.Marshal(plain(r))
+}
+
+// UnmarshalJSON empties the response before it reads the new one, so that a refusal never keeps the amounts of an earlier answer.
+func (r *Response) UnmarshalJSON(data []byte) error {
+	*r = Response{}
+	type plain Response
+	return json.Unmarshal(data, (*plain)(r))
 }
 
 func isNull(raw json.RawMessage) bool { return string(bytes.TrimSpace(raw)) == "null" }

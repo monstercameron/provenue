@@ -2,6 +2,7 @@ package ui
 
 import (
 	"context"
+	"fmt"
 	"path"
 	"slices"
 	"strings"
@@ -65,8 +66,11 @@ func (f *form) refused(o outcome) h.Node {
 	list := []h.Item{plainList}
 	for _, r := range o.reasons {
 		about := "Because of the amounts"
-		if r.Code == "invalid" {
+		switch r.Code {
+		case "invalid":
 			about = "Because of what was entered"
+		case "internal":
+			about = "Because of a fault in this program"
 		}
 		if q := asked[r.Question]; q != "" {
 			about = "You answered yes to: " + q
@@ -83,6 +87,9 @@ func (f *form) refused(o outcome) h.Node {
 	title, why := "Refused: this case is not supported", "This is an answer, not an error. The engine lacks a rule that this case needs, so it gives no amounts instead of amounts that may be wrong."
 	if !slices.ContainsFunc(o.reasons, func(r freelancer.Refusal) bool { return r.Code != "invalid" }) {
 		title, why = "Refused: the engine does not accept this input", "Change what is named here, and the engine will try again."
+	}
+	if slices.ContainsFunc(o.reasons, func(r freelancer.Refusal) bool { return r.Code == "internal" }) {
+		title, why = "Refused: the program has a fault", "This is not about your case. Please report it with the request below, under “For developers”."
 	}
 	items := []h.Item{panel, h.Data("result", "refused"), h.P(verdict, h.Data("verdict", "refused"), h.T(title)), h.P(para, h.T(why)),
 		h.Ul(list...)}
@@ -118,6 +125,10 @@ func (f *form) calculated(ctx context.Context, r freelancer.Response) h.Node {
 	items := []h.Item{stackWide, h.Data("result", "calculated"),
 		h.Div(panel, h.Dl(figures, h.Div(figureOne, h.Dt(small, h.T("Total tax")), h.Dd(bigFigure, h.T(dollars(r.Result.TotalTax)))), h.Div(last...)),
 			h.P(small, h.T("Demo only. Do not use it for filing. A penalty for paying too little during the year is not included.")))}
+	if n := f.inherited(); n > 0 {
+		items = append(items, h.P(para, h.Data("inherited", "true"), h.Strong(h.T("These are the answers of the example. ")),
+			h.T(fmt.Sprintf("In %d groups of questions the answers still belong to the invented person. If you put in your own amounts, go through the questions again.", n))))
+	}
 	lines := []h.Item{stackWide, h.P(small, h.T("Open a line to see where its amount comes from. A line uses only lines above it."))}
 	byID := map[string]freelancer.Line{}
 	for _, l := range r.Lines {
@@ -149,6 +160,17 @@ func (f *form) calculated(ctx context.Context, r freelancer.Response) h.Node {
 		items = append(items, h.Section(stackTight, h.H3(h3Style, h.T("Taken for granted")), h.P(small, h.T("Nobody asked you about these. The amounts are right only if they hold.")), h.Ul(list...)))
 	}
 	return h.Div(items...)
+}
+
+// inherited counts the groups whose answers come from an example.
+func (f *form) inherited() int {
+	n := 0
+	for _, g := range f.groups {
+		if g.inherited {
+			n++
+		}
+	}
+	return n
 }
 
 // place divides "Schedule SE, line 10" into the form and the line.
@@ -214,6 +236,9 @@ func (f *form) reason(ctx context.Context, l freelancer.Line, byID map[string]fr
 		slices.SortStableFunc(qs, func(a, b quotation) int { return rank(b, shown) - rank(a, shown) })
 		law = append(law, widgets.ShowMore(ctx, widgets.ShowMoreOpts[quotation]{Items: func(*rx.Track) []quotation { return qs }, Key: func(q quotation) string { return q.key }, Limit: 2, Render: quoteNode}))
 	}
+	for _, p := range reasons.Passages(l.Rule) {
+		law = append(law, h.Div(quoteItem, h.Blockquote(quote, h.T("“"+p.Quote+"”")), h.P(cite, h.T(sentence(p.Cite)+" "), sourceLink(p.Source))))
+	}
 	items = append(items, h.Section(law...))
 	if !ok {
 		return h.Div(append(items, h.P(para, h.T("The explanation of the rule “"+l.Rule+"” is missing from this page.")))...)
@@ -227,7 +252,7 @@ func (f *form) reason(ctx context.Context, l freelancer.Line, byID map[string]fr
 		name = l.Rule
 	}
 	return h.Div(append(items, h.Section(stackTight, h.H4(h4Style, h.T("What is proved")), h.P(small, h.T("Theorems in which the rule “"+name+"” occurs.")), h.Ul(proofs...),
-		h.P(small, h.T("Proved means: the code does what these sentences say, for every amount it accepts. It does not mean that they read the law correctly. No tax professional has checked that."))))...)
+		h.P(small, h.T("Proved means: the code does what these sentences say, for every amount it accepts. It does not mean that they read the law correctly. No tax professional has checked that. The proofs are about the part that works out the lines, which was printed from the proved rules. This page, which shows them, was written by hand and tested."))))...)
 }
 
 func theoremNode(t explain.Theorem) h.Node {
