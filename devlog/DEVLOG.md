@@ -1214,3 +1214,10 @@ railroad pay is part of the input `ssWages`. What the mark does not say: the kin
 One rule of 393 is a proof that the method can be carried out. It is not evidence about the others.
 Not done in this repair: amounts of 2027 (the rules ask for the year instead), the carry of excess business losses, the character of built-in gain, relief for late 1065 and 1120-S returns.
 Not known: whether the 188 conditions are good. Review 010 found that 10 of 25 conditions of the sister repair let a wrong amount through. The next theorem round draws from these files too.
+
+### 116 · 2026-12-22 15:18:55 · PHASE · Interface repair and the federal ledger started
+
+Pushed: repair C and the answers to review 010 (82d7219); the README and PROCESS.md now give the result of review 010 instead of "nobody else has checked the new wording".
+Started: (1) gpt-6.2-sol repairs findings 21 to 23 of review 010: an answer carries the question that it answers, unknown answers and duplicate keys are refused, "no conditions recorded" is its own state.
+(2) gpt-6.3-astra writes ledgers for IRC 3102, 1402, 3306 and 3402 without seeing the known gaps. The Florida ledger is by a model of the other provider, so the two also show whether the method depends on the author.
+Running besides: freelancer version 4, business layer, repair F second order, year check, Florida ledger.
