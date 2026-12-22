@@ -94,9 +94,9 @@ def alternativeFuel : Rated :=
 
 def alternativeTax : Rule :=
   { alternativeFuel.rule with
-    inputs := alternativeFuel.rule.inputs ++ [choice "use" "Use under section 4041"
-      ["Taxable", "Farm or off-highway business or other base exemption", "School or intracity bus under 6427(b)(2)(B) or (C) with no other exemption (CNG only)",
-       "Qualifying export or vessel in foreign or possession trade"]]
+    inputs := alternativeFuel.rule.inputs ++ [choice "use" "Use on the order or trip log"
+      ["Ordinary road or motorboat use", "Farm, off-highway business or other listed customer or use", "School or intracity bus with no other listed use (only CNG gets a reduction)",
+       "Export or vessel in foreign or possession trade"]]
     body := .letE "rate" (.ifEq (v 2) 1 (.ifLe (v 1) 2 0 lust)
       (.ifEq (v 2) 3 0 (.ifEq (v 2) 2 (.ifEq (v 1) 1 0 (pickE (v 1) 0 alternativeFuel.first alternativeFuel.rest))
         (pickE (v 1) 0 alternativeFuel.first alternativeFuel.rest)))) <| halfUp.app [v 0 * v 3, ucentsPerCent] }
@@ -775,12 +775,12 @@ def chemicalRelief (c u : Int) : Int :=
 
 def chemicalTax : Rule :=
   { chemicals.rule with
-    inputs := chemicals.rule.inputs ++ [choice "use" "Which section 4662 use applies? A use outside its listed chemicals gets the regular rate"
-      ["Taxable", "Motor or diesel or aviation or jet fuel or its production",
-       "Qualified fertilizer (methane only to make ammonia)", "Qualified animal feed (methane only to make ammonia)",
-       "Manufacturer or producer sale for export with proof", "Qualifying US recycling of chromium or cobalt or nickel",
+    inputs := chemicals.rule.inputs ++ [choice "use" "Use or origin in the order, production log or shipping record (choose a listed special case before ordinary sale)"
+      ["Ordinary domestic sale or use", "Motor or diesel or aviation or jet fuel or its production",
+       "Fertilizer (methane only to make ammonia)", "Animal feed (methane only to make ammonia)",
+       "Manufacturer or producer sale for export with proof", "US metal recovery from solid waste",
        "Portion derived from coal", "Registered inventory exchange with notice", "Sulfuric acid solely from on-site air pollution control",
-       "Transitory presence in qualifying extraction without removal", "Separated xylene isomer neither imported nor exported",
+       "Temporary presence in extraction without removal", "Separated xylene isomer neither imported nor exported",
        "Registered intermediate hydrocarbon stream before separation", "Other fuel use (methane or butane only)"]]
     body := .letE "relief" chemicalReliefE <| .ifEq (v 3) 1 0
       (.letE "unitRate" (pickE (v 1) 0 chemicals.first chemicals.rest) <| halfUp.app [v 0 * v 4, ucentsPerCentHundredths]) }
