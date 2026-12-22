@@ -1668,7 +1668,7 @@ var Rules = []Rule{
 		Law:     "26 CFR 31.6302-1(b)(2), (3); IRS Pub. 15 (2026), sec. 11",
 		Records: []string{"fed-employment-tax-deposits"},
 		Inputs: []Input{
-			{Name: "lookbackTax", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Form 941 taxes reported for the lookback period (for 2026: July 1, 2024 to June 30, 2025)"},
+			{Name: "lookbackTax", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Form 941 taxes reported for the lookback period (for 2026: July 1, 2024 to June 30, 2025); 0 for quarters before the business had employees"},
 			{Name: "largestDay", Unit: "cents", Min: 0, Max: 1_000_000_000_000, Doc: "Largest amount of tax built up within one deposit period on any earlier day of this year or last year"},
 		},
 		Conditions: []Condition{

@@ -2569,7 +2569,7 @@ func farmWagesTaxable(workerCash, farmTotal, handHarvest, ownChild int64) int64 
 // Law: 26 CFR 31.6302-1(b)(2), (3); IRS Pub. 15 (2026), sec. 11
 //
 // Arguments:
-//   - lookbackTax: Form 941 taxes reported for the lookback period (for 2026: July 1, 2024 to June 30, 2025) (cents)
+//   - lookbackTax: Form 941 taxes reported for the lookback period (for 2026: July 1, 2024 to June 30, 2025); 0 for quarters before the business had employees (cents)
 //   - largestDay: Largest amount of tax built up within one deposit period on any earlier day of this year or last year (cents)
 func IsSemiweeklyDepositor(lookbackTax, largestDay int64) (int64, error) {
 	if lookbackTax < 0 || lookbackTax > 1_000_000_000_000 {

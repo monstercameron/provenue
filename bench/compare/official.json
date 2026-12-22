@@ -200,12 +200,12 @@
   "alone": 51
  },
  "QbiDeduction": {
-  "agree": 8,
+  "agree": 10,
   "differ": 0,
   "alone": 0
  },
  "QbiThreshold": {
-  "agree": 8,
+  "agree": 10,
   "differ": 0,
   "alone": 0
  },

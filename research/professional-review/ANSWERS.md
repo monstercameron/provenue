@@ -72,6 +72,7 @@
 |---:|---:|---:|
 | $0.00 | $0.00 | $9,450.00 |
 
+- Proved: The ACA amounts of 2026 and 2027 follow from the statute's formula.
 - Proved: ACA payments: the first 30 employees are free, each year has its own amount, and partial coverage never costs more than none.
 
 ## 9. One employee's FUTA wages for the year (`YearFutaWages`)
