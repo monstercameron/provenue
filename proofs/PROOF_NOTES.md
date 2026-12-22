@@ -6654,7 +6654,7 @@ theorem freelancer_correct (ρ : Env) (rows : List Env) (out : Env) (h : freelan
       (nearestDollar (get "healthPremiums") 100) (nearestDollar (get "sepContribution") 100)
     get "receiptsLine" = 100 * f.c1 ∧ get "expensesLine" = 100 * f.c28 ∧ get "standardAmount" = 100 * f.standard ∧ get "otherTaxesLine" = 100 * f.others ∧ get "netProfit" = 100 * f.c31 ∧ get "netEarnings" = 100 * f.se6 ∧ get "socialSecurityPart" = 100 * f.se10 ∧ get "medicarePart" = 100 * f.se11 ∧ get "selfEmployment" = 100 * f.se12 ∧
     get "halfSelfEmployment" = 100 * f.se13 ∧ get "earnedIncome" = 100 * f.p3 ∧ get "sepLimit" = 100 * f.p21 ∧ get "sepLine" = 100 * f.s16 ∧ get "premiumsLine" = 100 * f.h3 ∧ get "healthLine" = 100 * f.s17 ∧
-    get "adjustments" = 100 * f.s26 ∧ get "adjustedIncome" = 100 * f.agi ∧ get "businessIncome" = 100 * f.q4 ∧ get "fifthOfBusiness" = 100 * f.q5 ∧ get "taxableBefore" = 100 * f.q11 ∧ get "fifthOfTaxable" = 100 * f.q14 ∧
+    get "adjustments" = 100 * f.s26 ∧ get "adjustedIncome" = 100 * f.agi ∧ get "businessIncome" = 100 * f.q4 ∧ get "fifthOfBusiness" = 100 * f.q5 ∧ get "taxableBefore" = 100 * f.q13 ∧ get "fifthOfTaxable" = 100 * f.q14 ∧
     get "smallestDeduction" = 100 * f.q16 ∧ get "businessDeduction" = 100 * f.q17 ∧ get "taxableAmount" = 100 * f.taxable ∧ get "taxLine" = 100 * f.tax ∧ get "additionalMedicare" = 100 * f.medicare ∧
     get "totalTax" = 100 * f.total ∧ get "paymentsLine" = 100 * f.paid ∧ get "overpaid" = 100 * f.over ∧ get "balanceDue" = 100 * f.owe
 ```
