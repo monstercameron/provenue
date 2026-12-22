@@ -20,6 +20,7 @@ import TaxKernel.Scope.FloridaIndustry
 import TaxKernel.Scope.FederalSpecial
 import TaxKernel.Scope.FederalExcise
 import TaxKernel.Scope.FederalAlcohol
+import TaxKernel.Scope.Business
 /-!
 # When a rule applies: conditions added after the proofs
 
@@ -31,10 +32,11 @@ A condition is not proved and changes no amount. The portal asks it before it sh
 namespace TaxKernel
 open Scope
 
-def scopes : List (String × List Condition) :=
+private def listed : List (String × List Condition) :=
   federalPayroll ++ federalWithholding ++ federalIncome ++ federalBusiness ++ federalPenalties ++ Scope.composite ++
   floridaFiling ++ floridaSalesMore ++ floridaSales ++ floridaCorporate ++ floridaDocuments ++ floridaEmployment ++ floridaUtilities ++ floridaIndustry ++
   miamiDadeProperty ++ miamiDadeBusinessTax ++ miamiDadeCombined ++ miamiDadeLocal ++ federalSpecial ++ federalExcise ++ federalAlcohol
+def scopes : List (String × List Condition) := listed ++ business listed
 
 /-- All conditions of a rule: its own, then those listed here. -/
 def Rule.allConditions (r : Rule) : List Condition := r.conditions ++ (scopes.filter (·.1 = r.fn)).flatMap (·.2)

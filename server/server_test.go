@@ -118,6 +118,14 @@ func TestRejects(t *testing.T) {
 		{"a city as a bare number", "rules.eval", api.EvalRequest{Rule: "MiamiDadeUtilityTaxWater", Args: []int64{100_00, 16}}, 422, "choice_missing"},
 		{"a number that is another city", "rules.eval", api.EvalRequest{Rule: "MiamiDadeUtilityTaxWater", Args: []int64{100_00, 16}, Choices: map[string]string{"place": "Miami"}}, 422, "choice_mismatch"},
 		{"a city without this tax", "rules.eval", api.EvalRequest{Rule: "MiamiDadeUtilityTaxWater", Args: []int64{100_00, 16}, Choices: map[string]string{"place": "Medley"}}, 422, "choice_unknown"},
+		{"a sale with an unknown member", "tax.sale", []byte(`{"kind":"goods","price":10000,"exemptt":true}`), 400, ""},
+		{"a sale with the old free text for conditions", "tax.sale", []byte(`{"kind":"room","price":10000,"place":"Miami","conditions":[false]}`), 400, ""},
+		{"a purchase with an unknown member", "tax.closing", []byte(`{"price":10000,"singlefamilyhome":true}`), 400, ""},
+		{"a paycheck with an unknown member", "tax.paycheck", []byte(`{"wages":10000,"frequency":26,"w4":{"credit":5}}`), 400, ""},
+		{"a business year without a year", "tax.year", []byte(`{"entity":"s_corporation","revenue":10000000}`), 422, "2026"},
+		{"a business year in 2027", "tax.year", []byte(`{"entity":"c_corporation","minimumTaxGroup":"no","revenue":10000000,"year":2027}`), 422, "2026"},
+		{"a business year with a misspelled fact", "tax.year", []byte(`{"year":2026,"entity":"s_corporation","offerCoverage":true}`), 400, ""},
+		{"an answer to an unknown question", "tax.sale", []byte(`{"kind":"goods","price":10000,"answers":{"student":"no"}}`), 422, "invalid_input"},
 		{"unknown procedure", "rules.nothing", api.Empty{}, 404, ""},
 	} {
 		code, raw := call(c.proc, c.in, nil)
@@ -166,6 +174,47 @@ func TestBusinessProcedures(t *testing.T) {
 	var areas api.AreaList
 	if code, _ := call("areas.list", api.Empty{}, &areas); code != http.StatusOK || len(areas.Areas) != 38 {
 		t.Errorf("areas.list: %d with %d areas", code, len(areas.Areas))
+	}
+}
+
+// TestQuestionsOfASale makes the journey of a client that starts without answers: the refusal names the questions, the list has their texts, and the answers give
+// the amount. The room is the case of review 005, finding 2: $13 were charged without asking whether the guest is a student.
+func TestQuestionsOfASale(t *testing.T) {
+	call := start(t)
+	for proc, in := range map[string]map[string]any{"tax.sale": {"kind": "room", "price": 100_00, "place": "Miami"}, "tax.closing": {"price": 500_000_00}} {
+		code, raw := call(proc, in, nil)
+		var refusal struct {
+			Code   string            `json:"code"`
+			Fields map[string]string `json:"fields"`
+		}
+		if err := json.Unmarshal([]byte(raw), &refusal); err != nil || code != http.StatusUnprocessableEntity || refusal.Code != api.CodeQuestions || len(refusal.Fields) == 0 {
+			t.Fatalf("%s without answers: %d %.500s", proc, code, raw)
+		}
+		var list api.QuestionList
+		if code, raw := call(proc+".questions", api.Empty{}, &list); code != http.StatusOK || len(list.Questions) == 0 {
+			t.Fatalf("%s.questions: %d %.200s", proc, code, raw)
+		}
+		answers := map[string]string{}
+		last := ""
+		for id, state := range refusal.Fields {
+			if state != tax.NotAnswered || !slices.ContainsFunc(list.Questions, func(q tax.Question) bool { return q.ID == id && q.Question != "" && q.Refusal != "" }) {
+				t.Errorf("%s: question %q is %q or not in the list", proc, id, state)
+			}
+			answers[id], last = "no", id
+		}
+		in["answers"] = answers
+		var out struct {
+			Tax   tax.Money `json:"tax"`
+			Total tax.Money `json:"total"`
+			Asked []string  `json:"asked"`
+		}
+		if code, raw := call(proc, in, &out); code != http.StatusOK || out.Total == 0 || len(out.Asked) != len(answers) || proc == "tax.sale" && out.Tax != 13_00 {
+			t.Errorf("%s with answers: %d %.500s", proc, code, raw)
+		}
+		answers[last] = "yes"
+		if code, raw := call(proc, in, nil); code != http.StatusUnprocessableEntity || !strings.Contains(raw, tax.OutOfScope) || strings.Contains(raw, "lines") {
+			t.Errorf("%s with a yes to %s: %d %.500s", proc, last, code, raw)
+		}
 	}
 }
 

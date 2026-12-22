@@ -518,7 +518,7 @@ func (c *Company) ConsiderLateReturn(months int64) (LateReturn, error) {
 	}
 	d := &desk{}
 	taxes := x.incomeTaxes(x.Profit())
-	out.Due = taxes[1].year - 4*taxes[1].instalment
+	out.Due = taxes[1].year - taxes[1].estimates
 	ask := func(about string, due Money) Ask {
 		return d.ask(about, "corpLate_not_monotone", "FloridaCorporateLatePenalty", int64(due), months)
 	}

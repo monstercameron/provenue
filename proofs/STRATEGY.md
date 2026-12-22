@@ -56,10 +56,12 @@ Go, and the later bugs were all there. It is now data in Lean too (`TaxKernel/Bu
 - **Plans.** A plan lists its inputs and its steps: a value, the condition under which it applies, who pays, to whom, on which form. Its arithmetic may only add, subtract and compare; every rate and every
   rounding is inside a rule. The interval check of the rules covers plans as well, so a plan never calls a rule outside the range for which the rule was proved. Go methods are printed from the plans, and a test
   reads them back.
+- **Dates.** For each return, the day that the law names and the passage that moves it off a weekend or holiday. The weekday formula is proved against counting day by day. The results are compared with tax calendars
+  that the IRS and Florida publish.
 - **Places.** One list of places holds every spelling that the tables use. A label belongs to one place, and an unknown label is an error.
 
 What stays outside: whether the user's answers are true, whether the conditions of a plan are a correct reading of the law (they are written next to the citations, and some are proved equal to an independent table),
-and the calendar of due dates, which is still Go.
+and which returns exist that no tax line of a plan points to.
 
 ## Rounding
 

@@ -145,9 +145,9 @@ type EvalResponse struct {
 	Unit            string          `json:"unit"`
 }
 
-// QuestionList is the questions of the freelancer return in the order in which they should be asked.
+// QuestionList is the questions of one calculation in the order in which they should be asked. Version is set where the procedure has one.
 type QuestionList struct {
-	Version   string                `json:"version"`
+	Version   string                `json:"version,omitempty"`
 	Questions []freelancer.Question `json:"questions"`
 }
 
@@ -162,19 +162,30 @@ type ExplainResponse struct {
 	Why  explain.Rule `json:"why"`
 }
 
+// CodeQuestions is the error code of a request that needs answers first. The fields of the error name every question that the case raises: tax.NotAnswered where
+// the answer is missing, tax.OutOfScope where it puts the case outside the calculator, and Answered otherwise.
+const (
+	CodeQuestions = "questions"
+	Answered      = "answered"
+)
+
 // Registry lists all procedures.
 var Registry = rpc.NewRegistry()
 
 // The procedures. All are queries: the service computes and stores nothing.
 var (
-	ListAreas    = rpc.Query[Empty, AreaList](Registry, "areas.list")
-	ListRules    = rpc.Query[Empty, RuleList](Registry, "rules.list")
-	EvalRule     = rpc.Query[EvalRequest, EvalResponse](Registry, "rules.eval")
-	ExplainRule  = rpc.Query[ExplainRequest, ExplainResponse](Registry, "rules.explain")
-	Paycheck     = rpc.Query[tax.PaycheckInput, tax.Paycheck](Registry, "tax.paycheck")
-	Sale         = rpc.Query[tax.SaleInput, tax.Sale](Registry, "tax.sale")
-	Closing      = rpc.Query[tax.ClosingInput, tax.Closing](Registry, "tax.closing")
-	BusinessYear = rpc.Query[tax.YearInput, tax.Year](Registry, "tax.year")
+	ListAreas   = rpc.Query[Empty, AreaList](Registry, "areas.list")
+	ListRules   = rpc.Query[Empty, RuleList](Registry, "rules.list")
+	EvalRule    = rpc.Query[EvalRequest, EvalResponse](Registry, "rules.eval")
+	ExplainRule = rpc.Query[ExplainRequest, ExplainResponse](Registry, "rules.explain")
+	Paycheck    = rpc.Query[tax.PaycheckInput, tax.Paycheck](Registry, "tax.paycheck")
+	Sale        = rpc.Query[tax.SaleInput, tax.Sale](Registry, "tax.sale")
+	Closing     = rpc.Query[tax.ClosingInput, tax.Closing](Registry, "tax.closing")
+	// SaleQuestions and ClosingQuestions list everything that Sale and Closing may ask. A request that leaves out an answer which its case needs is refused with
+	// the code CodeQuestions.
+	SaleQuestions    = rpc.Query[Empty, QuestionList](Registry, "tax.sale.questions")
+	ClosingQuestions = rpc.Query[Empty, QuestionList](Registry, "tax.closing.questions")
+	BusinessYear     = rpc.Query[tax.YearInput, tax.Year](Registry, "tax.year")
 	// FreelancerReturn answers for one kind of taxpayer and refuses everyone else with reasons. A new version gets a new procedure name.
 	FreelancerReturn = rpc.Query[freelancer.Request, freelancer.Response](Registry, "freelancer.return.v4")
 	// FreelancerQuestions lists what FreelancerReturn must be told.

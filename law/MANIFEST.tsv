@@ -697,6 +697,17 @@ OK	federal/pubs/fr-2025-21000-tier2-2026.htm	1852	242b90e8469cffa08b2a5611b1183b
 OK	federal/pubs/fr-2026-23384-tier2-2027.htm	1845	836245a40d9a21cc15174e2a655b71ec0761f5b13aed7c272628a7d35a941a7c	2026-12-22T15:17:57Z	https://www.govinfo.gov/content/pkg/FR-2026-11-17/html/2026-23384.htm
 OK	federal/pubs/fr-2025-13869-cbp-fees-2026.htm	18212	3d18055e24d531144a0de5d7401bdb1169d2a9f9fe8caaaaa30f7880b7ec017d	2026-12-22T15:17:58Z	https://www.govinfo.gov/content/pkg/FR-2025-07-23/html/2025-13869.htm
 OK	federal/pubs/fr-2026-15530-cbp-fees-2027.htm	18488	811981109b5c89a9d654538350d0f21e46c1e7d7f70002a97e59ce9c4f50f283	2026-12-22T15:18:04Z	https://www.govinfo.gov/content/pkg/FR-2026-07-31/html/2026-15530.htm
+BLOCKED	federal/usc/t5-s6103.html	0	-	2026-12-22T18:28:50Z	https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title5-section6103&num=0&edition=prelim
+OK	florida/statutes/ch683.html	83915	357eaeedeb3af58efd2529355ab2cf1206e0df010e203cbf1d85e286a854a108	2026-12-22T18:28:50Z	http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0683/0683.html
+OK	florida/statutes/ch110.html	447519	a3a00423f3171879a47325c4c754ce073b53e78ccd360c4cef4370f59129c4f2	2026-12-22T18:28:51Z	http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0110/0110.html
+OK	federal/dc/dc-28-2701.html	17513	e22a2ef1c538020bf0a29baf919ef83183191f24547c75897c3d2e0daa269c60	2026-12-22T18:28:53Z	https://code.dccouncil.gov/us/dc/council/code/sections/28-2701
+OK	federal/pubs/p509-2026.pdf	1195405	d7d7e3f816bb3e08782d4628efeee1505ae9740fa0a4633aa8746f02f3f4a0cb	2026-12-22T18:28:53Z	https://www.irs.gov/pub/irs-prior/p509--2026.pdf
+OK	federal/pubs/p509.pdf	1294362	113c00c2b9101182cfe9b07a4bd523a81c73300265dfd5a333c58884820b18ba	2026-12-22T18:28:53Z	https://www.irs.gov/pub/irs-pdf/p509.pdf
+OK	florida/pubs/dr659.pdf	195469	edcbaef9ed3781b11701590b44c8c482227386e2ad1228d5353d294551a194f6	2026-12-22T18:28:54Z	https://floridarevenue.com/Forms_library/current/dr659.pdf
+OK	florida/pubs/page_cit_duedates.html	177539	76a9d8cae756e1e0ff79e11ea735b1426647d3b3d5676737ee8f1af1a02cf834	2026-12-22T18:28:55Z	https://floridarevenue.com/taxes/cit/duedates
+OK	federal/pubs/iw2w3-2026.pdf	527838	d16b9f506f039f5af24f01fad699b0b60d392ac7920fcff528c7d97740c792b6	2026-12-22T18:28:55Z	https://www.irs.gov/pub/irs-prior/iw2w3--2026.pdf
+BLOCKED	federal/usc/t5-s6103.html	0	-	2026-12-22T18:29:03Z	https://uscode.house.gov/view.xhtml?req=(title:5%20section:6103%20edition:prelim)
+OK	federal/usc/t5-s6103.html	17224	6909183aef19c2e16b1540ff3058f3a1bbb2c5ca13f249dee494f059604ea28f	2026-12-22T18:29:03Z	https://www.govinfo.gov/content/pkg/USCODE-2024-title5/html/USCODE-2024-title5-partIII-subpartE-chap61-subchapI-sec6103.htm
 OK	federal/pubs/i1040tt-2026.pdf	2343192	c2d2ddd8a3f7a6b4cf7d77b468ff69931e3ef134d855335580e61095b78fe0e9	2026-12-22T17:59:04Z	https://www.irs.gov/pub/irs-pdf/i1040tt.pdf
 OK	federal/pubs/f1040-2026.pdf	279773	b9c7d6f6027374fdd5dc4688bd9c8b1098084fabe719910aa2607c8e897ee2ef	2026-12-22T17:59:04Z	https://www.irs.gov/pub/irs-pdf/f1040.pdf
 OK	federal/pubs/f1040s1a-2026.pdf	133777	d9fa8bcd087b92d10cad7be644b7369e18ecd719d9524f5b0849d2a9a2840b54	2026-12-22T17:59:05Z	https://www.irs.gov/pub/irs-pdf/f1040s1a.pdf

@@ -25,21 +25,6 @@ theorem freelancer_value {ρ : Env} {rows : List Env} {out : Env} (h : freelance
 
 /-! ## Refusals -/
 
-theorem guards_get : ∀ (ss : List Step) (ρ : Env) (k : Nat) (s : Step), guardsOk ρ ss = true → ss[k]? = some s →
-    ∃ σ : Env, σ.length = ρ.length + k ∧ s.passes σ (s.value σ) = true ∧ ∀ i, i < ρ.length + k → σ.getD i 0 = (vals ρ ss).getD i 0
-  | [], _, _, _, _, h => by simp at h
-  | t :: ss, ρ, 0, s, g, h => by
-    obtain rfl : t = s := by simpa using h
-    simp only [guardsOk, Bool.and_eq_true] at g
-    refine ⟨ρ, rfl, g.1, fun i hi => ?_⟩
-    rw [vals, vals_prefix ss _ i (by simp; omega)]
-    simp only [List.getD_eq_getElem?_getD, List.getElem?_append_left hi]
-  | t :: ss, ρ, k + 1, s, g, h => by
-    simp only [guardsOk, Bool.and_eq_true] at g
-    obtain ⟨σ, a, b, c⟩ := guards_get ss (ρ ++ [t.value ρ]) k s g.2 (by simpa using h)
-    simp only [List.length_append, List.length_singleton] at a c
-    exact ⟨σ, by omega, b, fun i hi => c i (by omega)⟩
-
 /-- **A plan that answers has kept every promise about its values.**
 Law: none.
 Says: if a plan accepts an input, then every step that has a range and no condition has a value inside that range, in the answer itself. A step with a condition, which some answers skip, is not covered; the freelancer's plan has none.
@@ -62,7 +47,7 @@ theorem answered_in_range (p : Plan) (hp : p ∈ Plans) (ρ : Env) (rows : List 
         cases hr
         have len : (ρ ++ t).length = p.first := by
           rw [List.length_append, inDom_length _ _ d, addRows_length p ρ rows _ t (by simp [Plan.start]) ht]; rfl
-        obtain ⟨σ, -, b, c⟩ := guards_get p.steps (ρ ++ t) k s ok hs
+        obtain ⟨σ, b, c⟩ := guards_get p.steps (ρ ++ t) k s ok hs
         rw [len] at c
         rw [← value_congr _ c s pl sc]
         have ap : s.applies σ = true := by unfold Step.applies; rw [hc]; rfl
@@ -528,7 +513,7 @@ theorem guards_of : ∀ (ss : List Step) (ρ : Env),
 
 theorem freelancer_inputs : freelancerPlan.inputs = [amt "grossReceipts" "Gross receipts of the business for the year" maxPay, amt "expenses" "Schedule C, lines 28 and 30, and cost of goods: the lines of the form added up, each in whole dollars" maxPay,
     amt "estimatedPayments" "Estimated tax paid for 2026" maxPay, amt "healthPremiums" "Premiums paid in 2026 for the owner's own medical, dental and vision insurance" maxPay,
-    amt "sepContribution" "Money that the business pays into the owner's own SEP IRA for 2026 under a written SEP agreement" maxPay] ++ freelancerScope.map ScopeQuestion.input := by kernel_rfl
+    amt "sepContribution" "Money that the business pays into the owner's own SEP IRA for 2026 under a written SEP agreement" maxPay] ++ freelancerScope.map ScopeQuestion.returnInput := by kernel_rfl
 
 /-- The steps of the plan that can refuse, besides the questions. -/
 def freelancerLimits : List (String × Ival) :=
@@ -614,9 +599,9 @@ theorem freelancer_answers (r c p m k : Int) (hr : 0 ≤ r ∧ r ≤ maxPay) (hc
   generalize hρ : ([r, c, p, m, k] ++ freelancerScope.map fun _ => (1 : Int)) = ρ
   have dom : inDom freelancerPlan.inputs ρ = true := by
     rw [freelancer_inputs, ← hρ]
-    have rest : inDom (freelancerScope.map ScopeQuestion.input) (freelancerScope.map fun _ => 1) = true := by decide +kernel
+    have rest : inDom (freelancerScope.map ScopeQuestion.returnInput) (freelancerScope.map fun _ => 1) = true := by decide +kernel
     show (decide (0 ≤ r ∧ r ≤ maxPay) && (decide (0 ≤ c ∧ c ≤ maxPay) && (decide (0 ≤ p ∧ p ≤ maxPay) && (decide (0 ≤ m ∧ m ≤ maxPay) && (decide (0 ≤ k ∧ k ≤ maxPay) &&
-      inDom (freelancerScope.map ScopeQuestion.input) (freelancerScope.map fun _ => 1)))))) = true
+      inDom (freelancerScope.map ScopeQuestion.returnInput) (freelancerScope.map fun _ => 1)))))) = true
     rw [rest, decide_eq_true hr, decide_eq_true hc, decide_eq_true hp, decide_eq_true hm, decide_eq_true hk]; rfl
   have len : ρ.length = freelancerPlan.first := by rw [inDom_length _ _ dom]; kernel_rfl
   generalize ho : vals ρ freelancerPlan.steps = out

@@ -67,8 +67,10 @@ structure Found where
   row : Option Nat
 /-- The label of the API for "in the county, but in none of the three cities with a resort tax". It names no single place, so it has no row of the chart. -/
 def elsewhere : Found := ⟨"elsewhere", 0, none⟩
-/-- The row for one label of a place: the row with exactly this label, else the only row of the place, else none. -/
-def Place.rowFor (p : Place) (l : String) : Option Nat := match p.rows.find? fun k => match MiamiDade.areas[k]? with | some a => Nat.beq (key a) (key l) | none => false with
+/-- The first five characters: for a label with an official code, the four digits of the code and a space. A name without a code never starts like that. -/
+def codeOf (l : String) : Nat := bytesKey (l.toByteArray.data.toList.take 5)
+/-- The row for one label of a place: the row with the same official code, else the only row of the place, else none. -/
+def Place.rowFor (p : Place) (l : String) : Option Nat := match p.rows.find? fun k => match MiamiDade.areas[k]? with | some a => Nat.beq (codeOf a) (codeOf l) | none => false with
   | some k => some k
   | none => match p.rows with | [k] => some k | _ => none
 /-- The table that is printed as Go. -/
@@ -147,14 +149,41 @@ theorem zones_are_the_resort_cities :
     MiamiDade.placeInput.unit = "choice:Elsewhere in the county,Miami Beach,Bal Harbour,Surfside" := by
   constructor <;> rfl
 
+/-- **Every spelling of a place gets the room and food taxes of that place.**
+Law: as above.
+Says: for each of the 35 places and each of its spellings, the lookup has an entry with this spelling, and every entry with this spelling has the zone of the place.
+Why: a planted fault that gave zone 0 to the one spelling "miami-beach" passed all proofs, and a room there was taxed as if it stood outside the city (review 005, planted faults). -/
+theorem spellings_share_the_zone : ∀ p ∈ Places, ∀ l ∈ p.all, (∃ f ∈ Lookup, f.label = l) ∧ ∀ f ∈ Lookup, f.label = l → f.zone = p.zone := by
+  have zones : Lookup.map (fun f => (key f.label, f.zone)) = (key "elsewhere", 0) :: Places.flatMap (fun p => p.all.map fun l => (key l, p.zone)) := by decide +kernel
+  intro p hp l hl
+  have here : (key l, p.zone) ∈ Lookup.map (fun f => (key f.label, f.zone)) := by
+    rw [zones]; exact List.mem_cons_of_mem _ (List.mem_flatMap.2 ⟨p, hp, List.mem_map.2 ⟨l, hl, rfl⟩⟩)
+  obtain ⟨g, hg, e⟩ := List.mem_map.1 here
+  simp only [Prod.mk.injEq] at e
+  have gl : g.label = l := key_injective e.1
+  refine ⟨⟨g, hg, gl⟩, fun f hf fl => ?_⟩
+  have u : ∀ (xs : List Found), (xs.map (·.label)).Nodup → ∀ x ∈ xs, ∀ y ∈ xs, x.label = y.label → x = y := by
+    intro xs
+    induction xs with
+    | nil => intro _ x hx; cases hx
+    | cons z zs ih =>
+      intro n x hx y hy k
+      rw [List.map_cons, List.nodup_cons] at n
+      rcases List.mem_cons.1 hx with ex | mx <;> rcases List.mem_cons.1 hy with ey | my
+      · rw [ex, ey]
+      · refine absurd ?_ n.1; rw [← ex, k]; exact List.mem_map_of_mem my
+      · refine absurd ?_ n.1; rw [← ey, ← k]; exact List.mem_map_of_mem mx
+      · exact ih n.2 x mx y my k
+  rw [u _ labels_are_unique f hf g hg (fl.trans gl.symm), e.2]
+
 /-- **The lookup never guesses.**
 Law: none.
 Says: whenever the lookup gives a row of the property tax chart for a label, some place carries that label and has that row. For the labels "Miami", "Miami Beach" and "North Miami Beach", which have
-two rows each, and for "elsewhere" it gives none.
-Why: the Go function returns an error where this table has no row. -/
+two rows each, and for "elsewhere" it gives none. A label with an official code always gives the row with this code.
+Why: the Go function returns an error where this table has no row. The first version compared whole labels and refused "0201 Miami Beach", the code and name exactly as the county prints them (review 005, finding 5). -/
 theorem lookup_is_right : (∀ f ∈ Lookup, ∀ k, f.row = some k → ∃ p ∈ Places, f.label ∈ p.all ∧ k ∈ p.rows) ∧
-    (Lookup.filter fun f => f.row.isNone).map (·.label) = ["elsewhere", "Miami", "MIAMI", "Miami Beach", "MIAMI BEACH", "0201 Miami Beach", "miami-beach", "North Miami Beach", "NORTH MIAMI BEACH", "0701 North Miami Beach"] := by
-  refine ⟨fun f hf k hk => ?_, by decide +kernel⟩
+    (∀ f ∈ Lookup, ∀ a ∈ MiamiDade.areas.zipIdx, codeOf f.label = codeOf a.1 → f.row = some a.2) ∧ (Lookup.filter fun f => f.row.isNone).map (·.label) = ["elsewhere", "Miami", "MIAMI", "Miami Beach", "MIAMI BEACH", "miami-beach", "North Miami Beach", "NORTH MIAMI BEACH"] := by
+  refine ⟨fun f hf k hk => ?_, by decide +kernel, by decide +kernel⟩
   rcases List.mem_cons.1 hf with rfl | hf
   · cases hk
   · obtain ⟨p, hp, h⟩ := List.mem_flatMap.1 hf

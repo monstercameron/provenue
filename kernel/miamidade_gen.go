@@ -3294,3 +3294,135 @@ func MiamiDadeBoatTax(price int64) (int64, error) {
 func miamiDadeBoatTax(price int64) int64 {
 	return floridaBoatTax(price, mdcSalesSurtaxRate, 0)
 }
+
+// HomelessTaxOnSale computes the county's 1% tax on a sale of food and drink by a place licensed to
+// serve alcohol on the premises, other than a hotel or motel. An older place owes it if last calendar
+// year's gross revenue was above $400,000, a new one always in its first 45 days, and after that if
+// its projected yearly revenue is above $400,000. Never due from a veterans' organization or in a
+// resort-tax city.
+//
+// Law: s. 212.0306(1)(b), (2), Fla. Stat. (2026)
+//
+// Arguments:
+//   - sales: Taxable sales of food and drink, before taxes (cents)
+//   - opened: How long the place has been open on the day of the sale. Choose "New" also if it opened fewer than 45 days before the end of last year (0 Open since last year or longer, 1 In its first 45 days, 2 New and past its first 45 days)
+//   - lastYearRevenue: Gross revenue of the establishment in the previous calendar year, for a place open since then (cents)
+//   - first45Days: Gross revenue of the first 45 days of business, for a new place that is past them (cents)
+//   - veterans: Is the seller a veterans' organization? (0 No, 1 Yes)
+//   - place: Where the property is (0 Elsewhere in the county, 1 Miami Beach, 2 Bal Harbour, 3 Surfside)
+//
+// Applies only if:
+//   - The food or drink is not alcohol sold by the package to be drunk elsewhere (s. 212.0306(1)(b), Fla. Stat. (2026))
+//   - In January, the revenue entered is that of the year before last, because a new status starts on February 1 (s. 212.0306(2)(a)2., Fla. Stat. (2026))
+func HomelessTaxOnSale(sales, opened, lastYearRevenue, first45Days, veterans, place int64) (int64, error) {
+	if sales < 0 || sales > 1_000_000_000_000 {
+		return 0, &RangeError{"HomelessTaxOnSale", "sales", sales, 0, 1_000_000_000_000}
+	}
+	if opened < 0 || opened > 2 {
+		return 0, &RangeError{"HomelessTaxOnSale", "opened", opened, 0, 2}
+	}
+	if lastYearRevenue < 0 || lastYearRevenue > 1_000_000_000_000 {
+		return 0, &RangeError{"HomelessTaxOnSale", "lastYearRevenue", lastYearRevenue, 0, 1_000_000_000_000}
+	}
+	if first45Days < 0 || first45Days > 1_000_000_000_000 {
+		return 0, &RangeError{"HomelessTaxOnSale", "first45Days", first45Days, 0, 1_000_000_000_000}
+	}
+	if veterans < 0 || veterans > 1 {
+		return 0, &RangeError{"HomelessTaxOnSale", "veterans", veterans, 0, 1}
+	}
+	if place < 0 || place > 3 {
+		return 0, &RangeError{"HomelessTaxOnSale", "place", place, 0, 3}
+	}
+	return homelessTaxOnSale(sales, opened, lastYearRevenue, first45Days, veterans, place), nil
+}
+
+func homelessTaxOnSale(sales, opened, lastYearRevenue, first45Days, veterans, place int64) int64 {
+	if veterans == 1 {
+		return 0
+	}
+	if opened == 0 {
+		return homelessDomesticViolenceTax(sales, lastYearRevenue, place, 0)
+	}
+	if place == 0 {
+		if opened == 1 {
+			return halfUp(sales*mdcHomelessTaxRate, rateScale)
+		}
+		if homelessTaxNewBusinessMustContinue(first45Days) == 1 {
+			return halfUp(sales*mdcHomelessTaxRate, rateScale)
+		}
+		return 0
+	}
+	return 0
+}
+
+// SurtaxedPartOfItem computes the first $5,000 of the price of one item of tangible property. The
+// county surtax does not reach the rest.
+//
+// Law: s. 212.054(2)(b)1., Fla. Stat. (2026)
+//
+// Arguments:
+//   - price: Taxable price of one item (cents)
+//
+// Applies only if:
+//   - Things that are normally sold in bulk, or that form one working unit, and are sold together to one buyer were entered as one item (s. 212.054(2)(b)1.a., Fla. Stat. (2026))
+func SurtaxedPartOfItem(price int64) (int64, error) {
+	if price < 0 || price > 1_000_000_000_000 {
+		return 0, &RangeError{"SurtaxedPartOfItem", "price", price, 0, 1_000_000_000_000}
+	}
+	return surtaxedPartOfItem(price), nil
+}
+
+func surtaxedPartOfItem(price int64) int64 {
+	return min(price, flSurtaxItemLimit)
+}
+
+// MiamiDadeSalesTaxInvoice computes state sales tax of 6% on everything on one invoice plus
+// Miami-Dade's 1% surtax on the part that the surtax reaches, rounded once. The $5,000 limit counts
+// for each item, so the surtaxed parts are added up item by item (SurtaxedPartOfItem).
+//
+// Law: ss. 212.05, 212.054, 212.055, 212.12(10), Fla. Stat. (2026); Form DR-15DSS (2026)
+//
+// Arguments:
+//   - price: Taxable price of everything on the invoice (cents)
+//   - surtaxed: The part of it that the surtax reaches: at most $5,000 of each item, and services, rentals and admissions in full (cents)
+//
+// Applies only if:
+//   - The sales record is for a general-rate retail sale, outside electricity, new mobile homes and coin-operated amusement machines. (Fla. Stat. § 212.05(1)(a)1.a.)
+func MiamiDadeSalesTaxInvoice(price, surtaxed int64) (int64, error) {
+	if price < 0 || price > 1_000_000_000_000 {
+		return 0, &RangeError{"MiamiDadeSalesTaxInvoice", "price", price, 0, 1_000_000_000_000}
+	}
+	if surtaxed < 0 || surtaxed > 1_000_000_000_000 {
+		return 0, &RangeError{"MiamiDadeSalesTaxInvoice", "surtaxed", surtaxed, 0, 1_000_000_000_000}
+	}
+	return miamiDadeSalesTaxInvoice(price, surtaxed), nil
+}
+
+func miamiDadeSalesTaxInvoice(price, surtaxed int64) int64 {
+	return halfUp(price*flSalesTaxRate+min(surtaxed, price)*mdcSalesSurtaxRate, rateScale)
+}
+
+// MiamiDadeSalesTaxInvoiceCountyPart computes the county's 1% surtax in the tax on one invoice: tax
+// collected less the state's 6% part. It reaches at most $5,000 of each item of tangible property.
+//
+// Law: ss. 212.05, 212.054, 212.055, 212.12(10), Fla. Stat. (2026); Form DR-15DSS (2026)
+//
+// Arguments:
+//   - price: Taxable price of everything on the invoice (cents)
+//   - surtaxed: The part of it that the surtax reaches: at most $5,000 of each item, and services, rentals and admissions in full (cents)
+//
+// Applies only if:
+//   - The sales record is for a general-rate retail sale, outside electricity, new mobile homes and coin-operated amusement machines. (Fla. Stat. § 212.05(1)(a)1.a.)
+func MiamiDadeSalesTaxInvoiceCountyPart(price, surtaxed int64) (int64, error) {
+	if price < 0 || price > 1_000_000_000_000 {
+		return 0, &RangeError{"MiamiDadeSalesTaxInvoiceCountyPart", "price", price, 0, 1_000_000_000_000}
+	}
+	if surtaxed < 0 || surtaxed > 1_000_000_000_000 {
+		return 0, &RangeError{"MiamiDadeSalesTaxInvoiceCountyPart", "surtaxed", surtaxed, 0, 1_000_000_000_000}
+	}
+	return miamiDadeSalesTaxInvoiceCountyPart(price, surtaxed), nil
+}
+
+func miamiDadeSalesTaxInvoiceCountyPart(price, surtaxed int64) int64 {
+	return miamiDadeSalesTaxInvoice(price, surtaxed) - floridaSalesTaxStatePart(price)
+}

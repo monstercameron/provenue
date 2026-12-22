@@ -7808,7 +7808,8 @@ func quarterWages(annualWages, periods, quarter int64) int64 {
 }
 
 // QuarterSocialSecurityWages computes the part of one quarter's pay that is still below the yearly
-// Social Security wage base. This is the employee's share of line 5a of Form 941.
+// Social Security wage base. This is the employee's share of line 5a of Form 941. Wages from a
+// previous owner of the business count against the base.
 //
 // Law: IRC 3121(a)(1); Instructions for Form 941 (2026), line 5a
 //
@@ -7816,7 +7817,8 @@ func quarterWages(annualWages, periods, quarter int64) int64 {
 //   - annualWages: One employee's pay for the year (cents)
 //   - periods: Pay periods in the year (26 = every two weeks) (whole number)
 //   - quarter: Quarter of the year (0 January to March, 1 April to June, 2 July to September, 3 October to December)
-func QuarterSocialSecurityWages(annualWages, periods, quarter int64) (int64, error) {
+//   - predecessorWages: Paid to this employee earlier this year by the previous owner, if you took over the business and the employee came with it; otherwise 0 (cents)
+func QuarterSocialSecurityWages(annualWages, periods, quarter, predecessorWages int64) (int64, error) {
 	if annualWages < 0 || annualWages > 10_000_000_000 {
 		return 0, &RangeError{"QuarterSocialSecurityWages", "annualWages", annualWages, 0, 10_000_000_000}
 	}
@@ -7826,29 +7828,37 @@ func QuarterSocialSecurityWages(annualWages, periods, quarter int64) (int64, err
 	if quarter < 0 || quarter > 3 {
 		return 0, &RangeError{"QuarterSocialSecurityWages", "quarter", quarter, 0, 3}
 	}
-	return quarterSocialSecurityWages(annualWages, periods, quarter), nil
+	if predecessorWages < 0 || predecessorWages > 10_000_000_000 {
+		return 0, &RangeError{"QuarterSocialSecurityWages", "predecessorWages", predecessorWages, 0, 10_000_000_000}
+	}
+	return quarterSocialSecurityWages(annualWages, periods, quarter, predecessorWages), nil
 }
 
-func quarterSocialSecurityWages(annualWages, periods, quarter int64) int64 {
-	return max(0, min(ssWageBase, paidBefore(annualWages, periods, paydaysBefore(periods, quarter+1)))-min(ssWageBase, paidBefore(annualWages, periods, paydaysBefore(periods, quarter))))
+func quarterSocialSecurityWages(annualWages, periods, quarter, predecessorWages int64) int64 {
+	return max(0, min(ssWageBase, predecessorWages+paidBefore(annualWages, periods, paydaysBefore(periods, quarter+1)))-min(ssWageBase, predecessorWages+paidBefore(annualWages, periods, paydaysBefore(periods, quarter))))
 }
 
 // YearFutaWages computes the first $7,000 of one employee's pay for the year, on which federal
-// unemployment tax is due. It does not matter how the pay is split over the year.
+// unemployment tax is due. It does not matter how the pay is split over the year. Wages from a
+// previous owner of the business count against the $7,000.
 //
 // Law: IRC 3306(b)(1); Instructions for Form 940 (2026), line 7
 //
 // Arguments:
 //   - annualWages: One employee's pay for the year (cents)
-func YearFutaWages(annualWages int64) (int64, error) {
+//   - predecessorWages: Paid to this employee earlier this year by the previous owner, if you took over the business and the employee came with it; otherwise 0 (cents)
+func YearFutaWages(annualWages, predecessorWages int64) (int64, error) {
 	if annualWages < 0 || annualWages > 10_000_000_000 {
 		return 0, &RangeError{"YearFutaWages", "annualWages", annualWages, 0, 10_000_000_000}
 	}
-	return yearFutaWages(annualWages), nil
+	if predecessorWages < 0 || predecessorWages > 10_000_000_000 {
+		return 0, &RangeError{"YearFutaWages", "predecessorWages", predecessorWages, 0, 10_000_000_000}
+	}
+	return yearFutaWages(annualWages, predecessorWages), nil
 }
 
-func yearFutaWages(annualWages int64) int64 {
-	return min(annualWages, futaWageBase)
+func yearFutaWages(annualWages, predecessorWages int64) int64 {
+	return min(annualWages, max(0, futaWageBase-predecessorWages))
 }
 
 // SocialSecurityEmployerQuarter computes the employer's own 6.2% on the Social Security wages of all
@@ -7897,6 +7907,9 @@ func medicareEmployerQuarter(wages int64) int64 {
 //   - quarter2: Social Security wages of all employees, April to June (cents)
 //   - quarter3: Social Security wages of all employees, July to September (cents)
 //   - quarter4: Social Security wages of all employees, October to December (cents)
+//
+// Applies only if:
+//   - You file Form 941 every quarter. The IRS has not told you in writing to file Form 944 once a year (26 CFR 31.6011(a)-1(a)(5)(i))
 func SocialSecurityEmployerYear(quarter1, quarter2, quarter3, quarter4 int64) (int64, error) {
 	if quarter1 < 0 || quarter1 > 1_000_000_000_000_000 {
 		return 0, &RangeError{"SocialSecurityEmployerYear", "quarter1", quarter1, 0, 1_000_000_000_000_000}
@@ -7927,6 +7940,9 @@ func socialSecurityEmployerYear(quarter1, quarter2, quarter3, quarter4 int64) in
 //   - quarter2: Medicare wages of all employees, April to June (cents)
 //   - quarter3: Medicare wages of all employees, July to September (cents)
 //   - quarter4: Medicare wages of all employees, October to December (cents)
+//
+// Applies only if:
+//   - You file Form 941 every quarter. The IRS has not told you in writing to file Form 944 once a year (26 CFR 31.6011(a)-1(a)(5)(i))
 func MedicareEmployerYear(quarter1, quarter2, quarter3, quarter4 int64) (int64, error) {
 	if quarter1 < 0 || quarter1 > 1_000_000_000_000_000 {
 		return 0, &RangeError{"MedicareEmployerYear", "quarter1", quarter1, 0, 1_000_000_000_000_000}
@@ -7977,20 +7993,24 @@ func futaTaxYear(futaWages, creditReduction int64) int64 {
 // Arguments:
 //   - annualWages: One employee's pay for the year (cents)
 //   - periods: Pay periods in the year (26 = every two weeks) (whole number)
-func YearSocialSecurityWithheld(annualWages, periods int64) (int64, error) {
+//   - predecessorWages: Paid to this employee earlier this year by the previous owner, if you took over the business and the employee came with it; otherwise 0 (cents)
+func YearSocialSecurityWithheld(annualWages, periods, predecessorWages int64) (int64, error) {
 	if annualWages < 0 || annualWages > 10_000_000_000 {
 		return 0, &RangeError{"YearSocialSecurityWithheld", "annualWages", annualWages, 0, 10_000_000_000}
 	}
 	if periods < 1 || periods > 366 {
 		return 0, &RangeError{"YearSocialSecurityWithheld", "periods", periods, 1, 366}
 	}
-	return yearSocialSecurityWithheld(annualWages, periods), nil
+	if predecessorWages < 0 || predecessorWages > 10_000_000_000 {
+		return 0, &RangeError{"YearSocialSecurityWithheld", "predecessorWages", predecessorWages, 0, 10_000_000_000}
+	}
+	return yearSocialSecurityWithheld(annualWages, periods, predecessorWages), nil
 }
 
-func yearSocialSecurityWithheld(annualWages, periods int64) int64 {
+func yearSocialSecurityWithheld(annualWages, periods, predecessorWages int64) int64 {
 	var sum int64
 	for payday := range periods {
-		sum += socialSecurityEmployee(payOf(annualWages, periods, payday), paidBefore(annualWages, periods, payday))
+		sum += socialSecurityEmployee(payOf(annualWages, periods, payday), paidBefore(annualWages, periods, payday)+predecessorWages)
 	}
 	return sum
 }
@@ -8029,20 +8049,24 @@ func yearMedicareWithheld(annualWages, periods int64) int64 {
 // Arguments:
 //   - annualWages: One employee's pay for the year (cents)
 //   - periods: Pay periods in the year (26 = every two weeks) (whole number)
-func YearAdditionalMedicareWithheld(annualWages, periods int64) (int64, error) {
+//   - predecessorWages: Paid to this employee earlier this year by the previous owner, if you took over the business and the employee came with it; otherwise 0 (cents)
+func YearAdditionalMedicareWithheld(annualWages, periods, predecessorWages int64) (int64, error) {
 	if annualWages < 0 || annualWages > 10_000_000_000 {
 		return 0, &RangeError{"YearAdditionalMedicareWithheld", "annualWages", annualWages, 0, 10_000_000_000}
 	}
 	if periods < 1 || periods > 366 {
 		return 0, &RangeError{"YearAdditionalMedicareWithheld", "periods", periods, 1, 366}
 	}
-	return yearAdditionalMedicareWithheld(annualWages, periods), nil
+	if predecessorWages < 0 || predecessorWages > 10_000_000_000 {
+		return 0, &RangeError{"YearAdditionalMedicareWithheld", "predecessorWages", predecessorWages, 0, 10_000_000_000}
+	}
+	return yearAdditionalMedicareWithheld(annualWages, periods, predecessorWages), nil
 }
 
-func yearAdditionalMedicareWithheld(annualWages, periods int64) int64 {
+func yearAdditionalMedicareWithheld(annualWages, periods, predecessorWages int64) int64 {
 	var sum int64
 	for payday := range periods {
-		sum += additionalMedicareWithheld(payOf(annualWages, periods, payday), paidBefore(annualWages, periods, payday))
+		sum += additionalMedicareWithheld(payOf(annualWages, periods, payday), paidBefore(annualWages, periods, payday)+predecessorWages)
 	}
 	return sum
 }
@@ -8061,6 +8085,9 @@ func yearAdditionalMedicareWithheld(annualWages, periods int64) int64 {
 //   - deductions: Form W-4 Step 4(b), deductions, per year (cents)
 //   - credits: Form W-4 Step 3, dependents and credits, per year (cents)
 //   - extra: Form W-4 Step 4(c), extra withholding each pay period (cents)
+//
+// Applies only if:
+//   - The employee has not claimed to be exempt from income tax withholding for this year (IRC 3402(n))
 func YearIncomeTaxWithheld(annualWages, periods, status, box, otherIncome, deductions, credits, extra int64) (int64, error) {
 	if annualWages < 0 || annualWages > 10_000_000_000 {
 		return 0, &RangeError{"YearIncomeTaxWithheld", "annualWages", annualWages, 0, 10_000_000_000}
@@ -8097,24 +8124,56 @@ func yearIncomeTaxWithheld(annualWages, periods, status, box, otherIncome, deduc
 	return sum
 }
 
-// AcaPaymentNoCoverageYear computes twelve monthly payments for not offering health coverage, for an
-// employer with the same number of full-time employees in every month of 2025 and 2026; zero below 50
-// employees.
+// AcaPaymentNoCoverageYear computes the payment for 2026 of an employer that did not offer health
+// coverage: one monthly payment for each month in which a full-time employee was certified as having a
+// subsidized plan, for the same number of full-time employees in each of these months. Zero without
+// such a month, and zero if last year's average was below 50.
 //
 // Law: IRC 4980H(a), (c)(1), (c)(2)(D); Rev. Proc. 2025-26; Rev. Proc. 2026-22
 //
 // Arguments:
-//   - fullTime: Full-time employees, the same number in every month (whole number)
-func AcaPaymentNoCoverageYear(fullTime int64) (int64, error) {
+//   - fullTime: Full-time employees (30 hours a week or more) in each of these months (whole number)
+//   - averageLastYear: Average number of full-time employees last year, with part-time hours counted as full-time equivalents, rounded down (whole number)
+//   - months: Months of 2026 without an offer of coverage in which the Marketplace certified to the employer that a full-time employee had a subsidized plan (whole number)
+func AcaPaymentNoCoverageYear(fullTime, averageLastYear, months int64) (int64, error) {
 	if fullTime < 0 || fullTime > 5_000_000 {
 		return 0, &RangeError{"AcaPaymentNoCoverageYear", "fullTime", fullTime, 0, 5_000_000}
 	}
-	return acaPaymentNoCoverageYear(fullTime), nil
+	if averageLastYear < 0 || averageLastYear > 5_000_000 {
+		return 0, &RangeError{"AcaPaymentNoCoverageYear", "averageLastYear", averageLastYear, 0, 5_000_000}
+	}
+	if months < 0 || months > 12 {
+		return 0, &RangeError{"AcaPaymentNoCoverageYear", "months", months, 0, 12}
+	}
+	return acaPaymentNoCoverageYear(fullTime, averageLastYear, months), nil
 }
 
-func acaPaymentNoCoverageYear(fullTime int64) int64 {
-	if acaIsLargeEmployer(fullTime*12, 0, 0, 0, 0) == 1 {
-		return acaPaymentNoCoverage(fullTime, 0) * 12
+func acaPaymentNoCoverageYear(fullTime, averageLastYear, months int64) int64 {
+	if acaIsLargeEmployer(averageLastYear*12, 0, 0, 0, 0) == 1 {
+		return acaPaymentNoCoverage(fullTime, 0) * months
 	}
 	return 0
+}
+
+// FederalInstallmentFromLastYear computes a quarter of the tax on last year's return, rounded up to a
+// cent. A corporation that pays this on each of the four dates owes no addition to tax for
+// underpayment, whatever this year's tax turns out to be.
+//
+// Law: IRC 6655(c)(1), (d)(1)
+//
+// Arguments:
+//   - priorTax: Total tax shown on last year's federal return (cents)
+//
+// Applies only if:
+//   - Last year had 12 months, and the corporation filed a return for it that showed a tax (IRC 6655(d)(1), last sentence)
+//   - The corporation, with any predecessor, had less than $1,000,000 of taxable income in each of the last three years (IRC 6655(d)(2)(A), (g)(2))
+func FederalInstallmentFromLastYear(priorTax int64) (int64, error) {
+	if priorTax < 0 || priorTax > 1_000_000_000_000 {
+		return 0, &RangeError{"FederalInstallmentFromLastYear", "priorTax", priorTax, 0, 1_000_000_000_000}
+	}
+	return federalInstallmentFromLastYear(priorTax), nil
+}
+
+func federalInstallmentFromLastYear(priorTax int64) int64 {
+	return ceilDiv(priorTax*estimatedInstallmentShare, rateScale)
 }

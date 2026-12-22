@@ -23,7 +23,7 @@ PERIODS = {
     2: ("each calendar year", "each taxable year", "taxable year"),
     3: ("any month",),
     4: ("each taxable transaction", "each sale", "at the time of payment"),
-    5: ("On deeds", "On mortgages", "one-time", "any disposition"),
+    5: ("On deeds", "any document", "On mortgages", "one-time", "any disposition"),
     6: ("January 1 of each year",),
 }
 
@@ -93,6 +93,7 @@ def check(p, texts):
 def main():
     params = json.loads((ROOT / "kernel/testdata/params.json").read_text())
     conditions = json.loads((ROOT / "kernel/testdata/conditions.json").read_text())
+    calendar = json.loads((ROOT / "kernel/testdata/calendar.json").read_text())
     manifest = {}
     for line in (ROOT / "law/MANIFEST.tsv").read_text().splitlines()[1:]:
         st, path, _, sha, *_ = line.split("\t")
@@ -102,6 +103,9 @@ def main():
     for c in conditions:
         bad += [f"condition of {c['rule']}: {why}" for why in quoted(c, texts)]
         if not c["text"].strip() or not c["cite"].strip(): bad.append(f"condition of {c['rule']}: no text or no citation")
+    for c in calendar:
+        bad += [f"calendar, {c['for']}: {why}" for why in quoted(c, texts)]
+        if not c["cite"].strip(): bad.append(f"calendar, {c['for']}: no citation")
     for path in sorted(manifest):
         f = ROOT / "law" / path
         if not f.is_file(): bad.append(f"archive: {path} is in the manifest but missing")
@@ -114,7 +118,7 @@ def main():
         for fn, effect in silent.items(): print(f"no year in the rule: {fn}. {effect}")
         for (source, words), names in sorted(undecided.items()): print(f"no period: {source} ({words[:100]!r}): {', '.join(names)}")
     print(f"periods: {uses} uses of dated constants compared, {len(findings)} open findings, {len(silent)} rules that say no year though their amounts have one, {sum(map(len, undecided.values()))} constants from {len({s for s, _ in undecided})} documents that name no period (list: --periods)")
-    print(f"lawcheck: {len(params)} constants, {len(conditions)} conditions, {len(texts)} source files, {len(manifest)} archived downloads, {len(bad)} problems")
+    print(f"lawcheck: {len(params)} constants, {len(conditions)} conditions, {len(calendar)} calendar passages, {len(texts)} source files, {len(manifest)} archived downloads, {len(bad)} problems")
     return 1 if bad else 0
 
 if __name__ == "__main__": sys.exit(main())

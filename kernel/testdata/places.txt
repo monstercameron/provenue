@@ -65,7 +65,7 @@ Miami Beach|1|-1
 MIAMI BEACH|1|-1
 0200 Miami Beach|1|2
 0201 Miami Beach (special district)|1|3
-0201 Miami Beach|1|-1
+0201 Miami Beach|1|3
 miami-beach|1|-1
 Miami Gardens|0|35
 MIAMI GARDENS|0|35
@@ -90,7 +90,7 @@ North Miami Beach|0|-1
 NORTH MIAMI BEACH|0|-1
 0700 North Miami Beach|0|8
 0701 North Miami Beach (city debt levy only)|0|9
-0701 North Miami Beach|0|-1
+0701 North Miami Beach|0|9
 Opa-Locka|0|10
 OPA-LOCKA|0|10
 0800 Opa-Locka|0|10

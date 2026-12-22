@@ -53,6 +53,12 @@ type ScopeQuestion struct {
 	Quote    string `json:"quote"`
 }
 
+// OpenCondition is a fact on which some lines of a plan rest and which the plan neither asks nor decides. Rules names these lines by their rule.
+type OpenCondition struct {
+	Rules     []string
+	Condition Condition
+}
+
 // Answer is what every plan returns: the lines to show and all values the plan computed.
 type Answer struct {
 	Lines       []Line

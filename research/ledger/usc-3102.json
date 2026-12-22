@@ -48,7 +48,8 @@
         "rule": "YearSocialSecurityWithheld",
         "args": [
           2400000,
-          12
+          12,
+          0
         ],
         "gives": "$1,488.00",
         "law": "$744.00",
@@ -302,7 +303,8 @@
         "rule": "YearSocialSecurityWithheld",
         "args": [
           240000,
-          12
+          12,
+          0
         ],
         "gives": "$148.80",
         "law": "$0.00",

@@ -24,6 +24,12 @@ def maxTotal : Int := 1000000000000000
 
 def annualInput : Input := amt "annualWages" "One employee's pay for the year" maxPay
 def periodsInput : Input := ⟨"periods", "count", 1, 366, "Pay periods in the year (26 = every two weeks)"⟩
+/-- The largest amount an employee can defer. It is the upper end of the plans' inputs, so a larger deferral is refused. -/
+def deferralLimit : Param := ⟨"electiveDeferralLimit", 2450000, "cents", "$24,500", "IRC 402(g)(1); Notice 2025-67", "federal/pubs/n-25-67.txt",
+  "described in section 402(g)(3), which includes elective deferrals made to the Thrift Savings Plan, is increased from $23,500 to $24,500."⟩
+/-- Wages count against the yearly limits as if one employer had paid them all, when a business changes hands during the year. -/
+def predecessorInput : Input :=
+  amt "predecessorWages" "Paid to this employee earlier this year by the previous owner, if you took over the business and the employee came with it; otherwise 0" maxPay
 def quarterInput : Input := choice "quarter" "Quarter of the year" ["January to March", "April to June", "July to September", "October to December"]
 
 /-! ### Splitting a year's pay into paychecks -/
@@ -55,29 +61,35 @@ def quarterWages : Rule :=
     inputs := [annualInput, periodsInput, quarterInput]
     body := .max 0 (paidToQuarter (v 2 + 1) - paidToQuarter (v 2)) }
 /-- Pay of the quarter that lies under a yearly limit. -/
-def quarterBelow (base : Param) : Expr := .max 0 (.min base (paidToQuarter (v 2 + 1)) - .min base (paidToQuarter (v 2)))
+def quarterBelow (base : Param) : Expr := .max 0 (.min base (v 3 + paidToQuarter (v 2 + 1)) - .min base (v 3 + paidToQuarter (v 2)))
 def quarterSsWages : Rule :=
   { quarterWages with
     fn := "QuarterSocialSecurityWages", title := "One employee's Social Security wages in a quarter", records := ["fed-social-security-employer"]
     cite := "IRC 3121(a)(1); Instructions for Form 941 (2026), line 5a"
-    doc := "the part of one quarter's pay that is still below the yearly Social Security wage base. This is the employee's share of line 5a of Form 941."
+    doc := "the part of one quarter's pay that is still below the yearly Social Security wage base. This is the employee's share of line 5a of Form 941. Wages from a previous owner of the business count against the base."
+    inputs := quarterWages.inputs ++ [predecessorInput]
     body := quarterBelow ssWageBase }
 def quarterRtWages : Rule :=
   { quarterWages with
     fn := "QuarterReemploymentWages", title := "One employee's Florida taxable wages in a quarter", jur := "florida", records := ["fl-reemployment-tax"]
-    cite := "s. 443.1217(2)(b)2., Fla. Stat. (2026); Form RT-6, line 4"
-    doc := "the part of one quarter's pay that is still below the $7,000 a year on which Florida reemployment tax is due. This is the employee's share of line 4 of Form RT-6."
+    cite := "s. 443.1217(2)(a)2., Fla. Stat. (2026); Form RT-6, line 4"
+    doc := "the part of one quarter's pay that is still below the $7,000 a year on which Florida reemployment tax is due. This is the employee's share of line 4 of Form RT-6. Wages from a previous owner of the business count against the $7,000."
+    inputs := quarterWages.inputs ++ [predecessorInput]
     body := quarterBelow Florida.rtWageBase }
 def futaWages : Rule :=
   { fn := "YearFutaWages", title := "One employee's FUTA wages for the year", jur := "federal", cat := "payroll", records := ["fed-futa"], cite := "IRC 3306(b)(1); Instructions for Form 940 (2026), line 7"
-    doc := "the first $7,000 of one employee's pay for the year, on which federal unemployment tax is due. It does not matter how the pay is split over the year."
-    inputs := [annualInput], body := .min (v 0) futaWageBase }
+    doc := "the first $7,000 of one employee's pay for the year, on which federal unemployment tax is due. It does not matter how the pay is split over the year. Wages from a previous owner of the business count against the $7,000."
+    inputs := [annualInput, predecessorInput], body := .min (v 0) (.max 0 (futaWageBase - v 1)) }
 
 /-! ### The employer's own taxes, rounded once per return -/
 
 def total (name doc : String) : Input := amt name doc maxTotal
 def quarterTotals (what : String) : List Input :=
   ["January to March", "April to June", "July to September", "October to December"].zipIdx.map fun (q, i) => total s!"quarter{i + 1}" s!"{what} of all employees, {q}"
+/-- A small employer that the IRS has told so files one yearly Form 944 with one rounding instead of four. -/
+def files941 : Condition :=
+  ⟨"You file Form 941 every quarter. The IRS has not told you in writing to file Form 944 once a year", "26 CFR 31.6011(a)-1(a)(5)(i)", "federal/cfr/t26/part31.txt",
+   "Employers notified of their qualification for the Employers' Annual Federal Tax Program (Form 944) are required to file Form 944"⟩
 /-- Four quarterly returns added up. -/
 def fourQuarters (r : Rule) (more : List Expr := []) : Expr := r.app (v 0 :: more) + r.app (v 1 :: more) + r.app (v 2 :: more) + r.app (v 3 :: more)
 
@@ -95,12 +107,12 @@ def ssYear : Rule :=
   { ssQuarter with
     fn := "SocialSecurityEmployerYear", title := "Employer's Social Security tax for a year"
     doc := "the employer's own 6.2% Social Security tax on the four quarterly returns of a year added up. Each return is rounded once, on the wages of all employees."
-    inputs := quarterTotals "Social Security wages", body := fourQuarters ssQuarter }
+    conditions := [files941], inputs := quarterTotals "Social Security wages", body := fourQuarters ssQuarter }
 def medicareYear : Rule :=
   { medicareQuarter with
     fn := "MedicareEmployerYear", title := "Employer's Medicare tax for a year"
     doc := "the employer's own 1.45% Medicare tax on the four quarterly returns of a year added up. Each return is rounded once, on the wages of all employees."
-    inputs := quarterTotals "Medicare wages", body := fourQuarters medicareQuarter }
+    conditions := [files941], inputs := quarterTotals "Medicare wages", body := fourQuarters medicareQuarter }
 /-- The employer's rate, as in the paycheck rule. Zero stands for an employer without employees. -/
 def rateInput : Input := { (Florida.reemployment.inputs[2]?).getD default with lo := 0 }
 def rtQuarter : Rule :=
@@ -129,7 +141,7 @@ def yearSs : Rule :=
   { ssEmployee with
     fn := "YearSocialSecurityWithheld", title := "Social Security withheld in a year"
     doc := "the Social Security tax withheld from one employee in a year: every paycheck's rounded amount added up, for equal pay on every payday."
-    inputs := [annualInput, periodsInput], body := overPaydays (fun w y => ssEmployee.app [w, y]) 2 }
+    inputs := [annualInput, periodsInput, predecessorInput], body := overPaydays (fun w y => ssEmployee.app [w, y + v 2]) 3 }
 def yearMedicare : Rule :=
   { medicareEmployee with
     fn := "YearMedicareWithheld", title := "Medicare tax withheld in a year"
@@ -139,7 +151,7 @@ def yearAdditional : Rule :=
   { additionalMedicare with
     fn := "YearAdditionalMedicareWithheld", title := "Additional Medicare Tax withheld in a year"
     doc := "the Additional Medicare Tax withheld from one employee in a year: every paycheck's rounded amount added up, for equal pay on every payday."
-    inputs := [annualInput, periodsInput], body := overPaydays (fun w y => additionalMedicare.app [w, y]) 2 }
+    inputs := [annualInput, periodsInput, predecessorInput], body := overPaydays (fun w y => additionalMedicare.app [w, y + v 2]) 3 }
 /-- The Form W-4 answers of a payroll rule, without wages and pay periods. -/
 def w4Inputs : List Input := whInputs.drop 2
 def yearIncomeTax : Rule :=
@@ -147,6 +159,9 @@ def yearIncomeTax : Rule :=
     fn := "YearIncomeTaxWithheld", title := "Federal income tax withheld in a year"
     doc := "the federal income tax withheld from one employee in a year: every paycheck's rounded amount added up, for equal pay on every payday."
     inputs := [annualInput, periodsInput] ++ w4Inputs
+    -- The withholding rule asks for this claim. The yearly rule has no place for the answer yet and always computes the tax of an employee who did not make it.
+    conditions := federalWithholding.conditions ++ [ircIf "The employee has not claimed to be exempt from income tax withholding for this year" "3402" "3402(n)"
+      "incurred no liability for income tax imposed under subtitle A for his preceding taxable year, and (2) anticipates that he will incur no liability"]
     body := overPaydays (fun w _ => federalWithholding.app [w, v 1, v 2, v 3, v 4, v 5, v 6, v 7, 0]) 8 }
 
 /-! ### Health coverage -/
@@ -154,9 +169,11 @@ def yearIncomeTax : Rule :=
 def acaYear : Rule :=
   { fn := "AcaPaymentNoCoverageYear", title := "Yearly payment for not offering health coverage", jur := "federal", cat := "payroll", records := ["fed-aca-4980h-a", "fed-aca-ale-status"]
     cite := acaNoOffer.cite
-    doc := "twelve monthly payments for not offering health coverage, for an employer with the same number of full-time employees in every month of 2025 and 2026; zero below 50 employees."
-    inputs := [⟨"fullTime", "count", 0, 5000000, "Full-time employees, the same number in every month"⟩]
-    body := .ifEq (aleTest.app [v 0 * 12, 0, 0, 0, 0]) 1 (acaNoOffer.app [v 0, 0] * 12) 0 }
+    doc := "the payment for 2026 of an employer that did not offer health coverage: one monthly payment for each month in which a full-time employee was certified as having a subsidized plan, for the same number of full-time employees in each of these months. Zero without such a month, and zero if last year's average was below 50."
+    inputs := [headcount "fullTime" "Full-time employees (30 hours a week or more) in each of these months",
+      headcount "averageLastYear" "Average number of full-time employees last year, with part-time hours counted as full-time equivalents, rounded down",
+      ⟨"months", "count", 0, 12, "Months of 2026 without an offer of coverage in which the Marketplace certified to the employer that a full-time employee had a subsidized plan"⟩]
+    body := .ifEq (aleTest.app [v 1 * 12, 0, 0, 0, 0]) 1 (acaNoOffer.app [v 0, 0] * v 2) 0 }
 
 /-! ## Theorems -/
 
@@ -226,8 +243,8 @@ theorem pay_split (a : Int) (n : Nat) (ha : 0 ≤ a) (hn : 1 ≤ n) :
 def paidBy (a n q : Int) : Int := paidBefore.run [a, n, (n * q + 3) / 4]
 
 theorem quarter_eval (a n q : Int) : quarterWages.run [a, n, q] = max 0 (paidBy a n (q + 1) - paidBy a n q) := rfl
-theorem quarterSs_eval (a n q : Int) : quarterSsWages.run [a, n, q] = max 0 (min 18450000 (paidBy a n (q + 1)) - min 18450000 (paidBy a n q)) := rfl
-theorem quarterRt_eval (a n q : Int) : quarterRtWages.run [a, n, q] = max 0 (min 700000 (paidBy a n (q + 1)) - min 700000 (paidBy a n q)) := rfl
+theorem quarterSs_eval (a n q b : Int) : quarterSsWages.run [a, n, q, b] = max 0 (min 18450000 (b + paidBy a n (q + 1)) - min 18450000 (b + paidBy a n q)) := rfl
+theorem quarterRt_eval (a n q b : Int) : quarterRtWages.run [a, n, q, b] = max 0 (min 700000 (b + paidBy a n (q + 1)) - min 700000 (b + paidBy a n q)) := rfl
 
 theorem paidBy_facts {a n : Int} (ha : 0 ≤ a) (hn : 1 ≤ n) :
     paidBy a n 0 = 0 ∧ paidBy a n 0 ≤ paidBy a n 1 ∧ paidBy a n 1 ≤ paidBy a n 2 ∧ paidBy a n 2 ≤ paidBy a n 3 ∧ paidBy a n 3 ≤ paidBy a n 4 ∧ paidBy a n 4 = a := by
@@ -238,19 +255,24 @@ theorem paidBy_facts {a n : Int} (ha : 0 ≤ a) (hn : 1 ≤ n) :
   · show paidBefore.run [a, n, (n * 4 + 3) / 4] = a
     rw [show (n * 4 + 3) / 4 = n by omega]; exact w
 
-/-- **The four quarters of a year add up to the year, whatever the pay schedule.**
-Law: IRC 3121(a)(1) and s. 443.1217(2)(b)2., Fla. Stat., set yearly limits; Forms 941 and RT-6 ask for the part that falls in each quarter.
-Says: for any yearly pay and any number of paydays, one employee's quarterly wages add up to the yearly pay, the quarterly Social Security wages to min(pay, $184,500) and the quarterly Florida
-wages to min(pay, $7,000).
-Why: the limits are yearly and the returns quarterly. If a quarter forgot the pay of the quarters before it, the limit would be applied four times.
-Limits: which payday falls in which quarter is an assumption of the model (see the top of this file). The total does not depend on it. -/
-theorem quarters_add_up (a n : Int) (ha : 0 ≤ a) (hn : 1 ≤ n) :
+/-- **The four quarters of a year add up to the year, whatever the pay schedule, and each yearly limit is used once, also when the business changed hands.**
+Law: IRC 3121(a)(1) and s. 443.1217(2)(a)2., Fla. Stat., set yearly limits, and both count wages of a predecessor: "any remuneration ... paid ... to such individual by such predecessor during such calendar year and prior to such acquisition shall
+be considered as having been paid by such successor employer"; "paid to the individual by an employer or his or her predecessor". Forms 941 and RT-6 ask for the part that falls in each quarter.
+Says: for any yearly pay, any number of paydays and any amount b paid earlier in the year by a predecessor, one employee's quarterly wages add up to the yearly pay; the quarterly Social Security wages to what is left of $184,500 after b, at
+most the pay; and the quarterly Florida wages to what is left of $7,000 after b, at most the pay. If the predecessor paid $184,500 and the successor $10,000, all of the $10,000 is wages and none of it is taxable under either limit.
+Why: the limits are yearly and the returns quarterly. If a quarter forgot the pay of the quarters before it, the limit would be applied four times. The first version of this theorem had no predecessor, and was false for a buyer of a business
+(research/theorem-checks/round-01.md).
+Limits: which payday falls in which quarter is an assumption of the model (see the top of this file). The total does not depend on it. Whether the seller is a predecessor (substantially all the property of the business or of a separate unit was
+acquired, and the employee worked there right before) is for the user to say. -/
+theorem quarters_add_up (a n b : Int) (ha : 0 ≤ a) (hn : 1 ≤ n) :
     quarterWages.run [a, n, 0] + quarterWages.run [a, n, 1] + quarterWages.run [a, n, 2] + quarterWages.run [a, n, 3] = a ∧
-    quarterSsWages.run [a, n, 0] + quarterSsWages.run [a, n, 1] + quarterSsWages.run [a, n, 2] + quarterSsWages.run [a, n, 3] = min a 18450000 ∧
-    quarterRtWages.run [a, n, 0] + quarterRtWages.run [a, n, 1] + quarterRtWages.run [a, n, 2] + quarterRtWages.run [a, n, 3] = min a 700000 := by
+    quarterSsWages.run [a, n, 0, b] + quarterSsWages.run [a, n, 1, b] + quarterSsWages.run [a, n, 2, b] + quarterSsWages.run [a, n, 3, b] = min a (max 0 (18450000 - b)) ∧
+    quarterRtWages.run [a, n, 0, b] + quarterRtWages.run [a, n, 1, b] + quarterRtWages.run [a, n, 2, b] + quarterRtWages.run [a, n, 3, b] = min a (max 0 (700000 - b)) ∧
+    ([0, 1, 2, 3].map fun q => (quarterWages.run [1000000, 26, q], quarterSsWages.run [1000000, 26, q, 18450000], quarterRtWages.run [1000000, 26, q, 18450000])) = [(269234, 0, 0), (230772, 0, 0), (269228, 0, 0), (230766, 0, 0)] := by
   obtain ⟨h0, h1, h2, h3, h4, h5⟩ := paidBy_facts ha hn
-  simp only [quarter_eval, quarterSs_eval, quarterRt_eval, show (0 : Int) + 1 = 1 from rfl, show (1 : Int) + 1 = 2 from rfl, show (2 : Int) + 1 = 3 from rfl, show (3 : Int) + 1 = 4 from rfl]
-  omega
+  refine ⟨?_, ?_, ?_, by decide +kernel⟩ <;>
+    simp only [quarter_eval, quarterSs_eval, quarterRt_eval, show (0 : Int) + 1 = 1 from rfl, show (1 : Int) + 1 = 2 from rfl, show (2 : Int) + 1 = 3 from rfl, show (3 : Int) + 1 = 4 from rfl] <;>
+    omega
 
 /-- The part of each payment that is still below a yearly limit, added up over any sequence of payments. -/
 theorem taxable_adds_up (base : Int) (ws : List Int) (hw : ∀ w ∈ ws, 0 ≤ w) :
@@ -263,20 +285,29 @@ theorem taxable_adds_up (base : Int) (ws : List Int) (hw : ∀ w ∈ ws, 0 ≤ w
     have := ih (fun x hx => hw x (by simp [hx])) (y + w) (by omega)
     simp only [overYear, List.sum_cons, this, ← Int.add_assoc]; omega
 
-/-- **The yearly federal unemployment tax does not depend on how pay is split into paychecks.**
-Law: IRC 3301 imposes the tax "for each calendar year"; 3306(b)(1) limits it to the first $7,000 paid "during any calendar year"; Form 940 multiplies the year's taxable wages once.
-Says: take any two sequences of payments to an employee with the same total, equal or not, weekly or once. The taxable parts of the payments add up to the same amount, namely YearFutaWages of the
-total, so FutaTaxYear returns the same tax for both.
+/-- **The yearly federal unemployment tax does not depend on how pay is split into paychecks, and a predecessor's wages use up the limit.**
+Law: IRC 3301 imposes the tax "for each calendar year"; 3306(b)(1) limits it to the first $7,000 paid "during any calendar year", counting remuneration paid by a predecessor; Form 940 multiplies the year's taxable wages once.
+Says: take any two sequences of payments to an employee with the same total, equal or not, weekly or once, after the same amount b from a predecessor. The taxable parts of the payments add up to the same amount, namely YearFutaWages of the
+total and b, so FutaTaxYear returns the same tax for both. After $7,000 from the predecessor nothing is taxable.
 Why: this is what "a yearly tax" means. The first version of the business layer added up 26 rounded paychecks and got $378.01 where Form 940 gives $378.00. -/
-theorem futa_split_independent (ws vs : List Int) (hw : ∀ w ∈ ws, 0 ≤ w) (hv : ∀ v ∈ vs, 0 ≤ v) (h : ws.sum = vs.sum) (r : Int) :
-    let taxable := overYear (fun w y => min w (max 0 (700000 - y))) 0
-    taxable ws = futaWages.run [ws.sum] ∧ futaYear.run [taxable ws, r] = futaYear.run [taxable vs, r] := by
-  have a := taxable_adds_up 700000 ws hw 0 (by omega)
-  have b := taxable_adds_up 700000 vs hv 0 (by omega)
-  have e : futaWages.run [ws.sum] = min ws.sum 700000 := rfl
+theorem futa_split_independent (ws vs : List Int) (hw : ∀ w ∈ ws, 0 ≤ w) (hv : ∀ v ∈ vs, 0 ≤ v) (h : ws.sum = vs.sum) (r b : Int) (hb : 0 ≤ b) :
+    let taxable := overYear (fun w y => min w (max 0 (700000 - y))) b
+    taxable ws = futaWages.run [ws.sum, b] ∧ futaYear.run [taxable ws, r] = futaYear.run [taxable vs, r] ∧ (700000 ≤ b → taxable ws = 0) := by
+  have a := taxable_adds_up 700000 ws hw b hb
+  have c := taxable_adds_up 700000 vs hv b hb
+  have e : futaWages.run [ws.sum, b] = min ws.sum (max 0 (700000 - b)) := rfl
+  have p : 0 ≤ ws.sum := by
+    clear h a c e
+    induction ws with
+    | nil => simp
+    | cons w ws ih =>
+      have := hw w (by simp)
+      have := ih fun x hx => hw x (by simp [hx])
+      rw [List.sum_cons]; omega
   simp only at *
-  rw [e, a, b, h]
-  exact ⟨by omega, rfl⟩
+  rw [e, a, c, h]
+  rw [h] at p
+  exact ⟨by omega, rfl, fun k => by omega⟩
 
 /-- **Quarterly payroll taxes depend only on what was paid by the end of each quarter.**
 Law: Form 941, lines 5a and 7, and Form RT-6, lines 4 and 5: one multiplication per quarter, on the wages that are still below the yearly limit.
@@ -298,10 +329,13 @@ theorem employer_return_correct (t r : Int) :
     Nearest (futaYear.run [t, r]) (t * (6000 - (5400 - r))) 100000 :=
   ⟨halfUp_nearest (t * 6200) 100000 (by decide), halfUp_nearest (t * 1450) 100000 (by decide), halfUp_nearest (t * r) 100000 (by decide), halfUp_nearest (t * (6000 - (5400 - r))) 100000 (by decide)⟩
 
-/-- **A year is four quarterly returns, not one yearly product.**
-Law: 26 CFR 31.6011(a)-1 and s. 443.131(1), Fla. Stat.: a return for each calendar quarter.
-Says: the yearly employer amounts are the four quarterly taxes added up, so they lie within two cents of the rate on the year's taxable wages.
-Why: the four returns are the settled amounts. The year is their sum, and this bounds what the four roundings can add. -/
+/-- **For an employer that files Form 941, a year is four quarterly returns, not one yearly product.**
+Law: 26 CFR 31.6011(a)-1(a)(1) and s. 443.131(1), Fla. Stat.: a return for each calendar quarter; 26 CFR 31.6011(a)-1(a)(5)(i): employers "notified of their qualification for the Employers' Annual Federal Tax Program (Form 944) are
+required to file Form 944" once a year instead.
+Says: the yearly employer amounts for Social Security, Medicare and Florida's reemployment tax are the four quarterly taxes added up. For Social Security the sum lies within two cents of 6.2% of the year's taxable wages.
+Why: the four returns are the settled amounts. The year is their sum, and this bounds what the four roundings can add.
+Limits: not for a Form 944 employer. It rounds once, so its tax can differ by up to two cents: on $1,000.25 a quarter the four returns give $248.08 and one yearly return $248.06. The two federal rules carry this as a condition, after
+a check of random theorems against the law found the first version, which said "a year is four quarterly returns" without exception, too wide (research/theorem-checks/round-02.md). The bound is stated for Social Security only. -/
 theorem employer_year (a b c d r : Int) :
     ssYear.run [a, b, c, d] = ssQuarter.run [a] + ssQuarter.run [b] + ssQuarter.run [c] + ssQuarter.run [d] ∧
     medicareYear.run [a, b, c, d] = medicareQuarter.run [a] + medicareQuarter.run [b] + medicareQuarter.run [c] + medicareQuarter.run [d] ∧
@@ -365,32 +399,32 @@ theorem sumTo_drift (f : Nat → Int) (g : Int → Int) : ∀ n : Nat, (∀ i, i
     rw [sumTo, Int.natCast_add]; simp only [Int.natCast_one] at *
     omega
 
-theorem yearSs_eval (a n : Int) : yearSs.run [a, n] = sumTo (fun i => ssEmployee.run [payOf.run [a, n, i], paidBefore.run [a, n, i]]) n.toNat := rfl
+theorem yearSs_eval (a n b : Int) : yearSs.run [a, n, b] = sumTo (fun i => ssEmployee.run [payOf.run [a, n, i], paidBefore.run [a, n, i] + b]) n.toNat := rfl
 theorem yearMedicare_eval (a n : Int) : yearMedicare.run [a, n] = sumTo (fun i => medicareEmployee.run [payOf.run [a, n, i]]) n.toNat := rfl
-theorem yearAdditional_eval (a n : Int) : yearAdditional.run [a, n] = sumTo (fun i => additionalMedicare.run [payOf.run [a, n, i], paidBefore.run [a, n, i]]) n.toNat := rfl
+theorem yearAdditional_eval (a n b : Int) : yearAdditional.run [a, n, b] = sumTo (fun i => additionalMedicare.run [payOf.run [a, n, i], paidBefore.run [a, n, i] + b]) n.toNat := rfl
 
 /-- **What is withheld in a year is the paychecks added up, within half a cent per paycheck of the yearly rate.**
-Law: IRC 3102(a) (deduct "as and when paid"); 26 CFR 31.3102-1(d) (round each deduction); IRC 3121(a)(1) and 3102(f)(1) (yearly limits).
-Says: for n paydays, the Social Security, Medicare and Additional Medicare Tax withheld in the year differ from 6.2% of min(pay, $184,500), 1.45% of the pay and 0.9% of the pay above $200,000 by at
+Law: IRC 3102(a) (deduct "as and when paid"); 26 CFR 31.3102-1(d) (round each deduction); IRC 3121(a)(1) and 3102(f)(1) (yearly limits); IRS Pub. 15 (2026), section 9: wages of a predecessor count for the wage base and for the $200,000 threshold.
+Says: for n paydays, the Social Security, Medicare and Additional Medicare Tax withheld in the year after an amount b from a predecessor, differ from 6.2% of the part of the pay that lies between b and $184,500, 1.45% of the pay and 0.9% of the part above $200,000 by at
 most n half-cents.
 Why: this difference is the one Form 941 line 7 calls "fractions of cents". It is real money that was withheld, so the sum of paychecks is the right answer here, and the bound says how far from the
 yearly product it can be. -/
-theorem withheld_year (a : Int) (n : Nat) (ha : 0 ≤ a) (hn : 1 ≤ n) :
-    (2 * (100000 * yearSs.run [a, n] - min a 18450000 * 6200) ≤ 100000 * n ∧ -(100000 * n) ≤ 2 * (100000 * yearSs.run [a, n] - min a 18450000 * 6200)) ∧
+theorem withheld_year (a b : Int) (n : Nat) (ha : 0 ≤ a) (hn : 1 ≤ n) :
+    (2 * (100000 * yearSs.run [a, n, b] - (min (a + b) 18450000 - min b 18450000) * 6200) ≤ 100000 * n ∧ -(100000 * n) ≤ 2 * (100000 * yearSs.run [a, n, b] - (min (a + b) 18450000 - min b 18450000) * 6200)) ∧
     (2 * (100000 * yearMedicare.run [a, n] - a * 1450) ≤ 100000 * n ∧ -(100000 * n) ≤ 2 * (100000 * yearMedicare.run [a, n] - a * 1450)) ∧
-    (2 * (100000 * yearAdditional.run [a, n] - max 0 (a - 20000000) * 900) ≤ 100000 * n ∧ -(100000 * n) ≤ 2 * (100000 * yearAdditional.run [a, n] - max 0 (a - 20000000) * 900)) := by
+    (2 * (100000 * yearAdditional.run [a, n, b] - (max 0 (a + b - 20000000) - max 0 (b - 20000000)) * 900) ≤ 100000 * n ∧ -(100000 * n) ≤ 2 * (100000 * yearAdditional.run [a, n, b] - (max 0 (a + b - 20000000) - max 0 (b - 20000000)) * 900)) := by
   obtain ⟨z, w⟩ := paid_ends (n := (n : Int)) ha (by omega)
   have p0 : ∀ i : Nat, i < n → 0 ≤ payOf.run [a, n, i] := fun i hi => Int.le_trans (split_facts ha (by omega)).1 ((pay_split a n ha hn).2.2 i hi).1
   have e := (pay_split a n ha hn).2.1
-  have s := sumTo_drift (fun i => ssEmployee.run [payOf.run [a, n, i], paidBefore.run [a, n, i]]) (fun x => below 18450000 (paidBefore.run [a, n, x]) * 6200) n fun i hi => by
-    have := ssEmployee_correct (payOf.run [a, n, i]) (paidBefore.run [a, n, i]) (p0 i hi)
-    rwa [← e i hi, Int.sub_mul] at this
+  have s := sumTo_drift (fun i => ssEmployee.run [payOf.run [a, n, i], paidBefore.run [a, n, i] + b]) (fun x => below 18450000 (paidBefore.run [a, n, x] + b) * 6200) n fun i hi => by
+    have := ssEmployee_correct (payOf.run [a, n, i]) (paidBefore.run [a, n, i] + b) (p0 i hi)
+    rwa [show paidBefore.run [a, n, i] + b + payOf.run [a, n, i] = paidBefore.run [a, n, (i : Int) + 1] + b by rw [e i hi]; omega, Int.sub_mul] at this
   have m := sumTo_drift (fun i => medicareEmployee.run [payOf.run [a, n, i]]) (fun x => paidBefore.run [a, n, x] * 1450) n fun i hi => by
     have := medicare_correct (payOf.run [a, n, i])
     rwa [show payOf.run [a, n, i] * 1450 = paidBefore.run [a, n, (i : Int) + 1] * 1450 - paidBefore.run [a, n, i] * 1450 by rw [e i hi]; omega] at this
-  have d := sumTo_drift (fun i => additionalMedicare.run [payOf.run [a, n, i], paidBefore.run [a, n, i]]) (fun x => above 20000000 (paidBefore.run [a, n, x]) * 900) n fun i hi => by
-    have := additionalMedicare_correct (payOf.run [a, n, i]) (paidBefore.run [a, n, i]) (p0 i hi)
-    rwa [← e i hi, Int.sub_mul] at this
+  have d := sumTo_drift (fun i => additionalMedicare.run [payOf.run [a, n, i], paidBefore.run [a, n, i] + b]) (fun x => above 20000000 (paidBefore.run [a, n, x] + b) * 900) n fun i hi => by
+    have := additionalMedicare_correct (payOf.run [a, n, i]) (paidBefore.run [a, n, i] + b) (p0 i hi)
+    rwa [show paidBefore.run [a, n, i] + b + payOf.run [a, n, i] = paidBefore.run [a, n, (i : Int) + 1] + b by rw [e i hi]; omega, Int.sub_mul] at this
   simp only [z, w] at s m d
   rw [yearSs_eval, yearMedicare_eval, yearAdditional_eval, Int.toNat_natCast]
   unfold below at s; unfold above at d
@@ -409,10 +443,10 @@ $27,900.00.
 Why: this is the reason why per-paycheck employer taxes are marked as estimates and may not be added up. The bound says how wrong such a sum can be, the examples that it happens with ordinary numbers. -/
 theorem paychecks_drift :
     (∀ (a : Int) (n : Nat), 0 ≤ a → 1 ≤ n →
-      200000 * (futaPaychecks a n - futaYear.run [futaWages.run [a], 0]) ≤ 100000 * (n + 1) ∧
-      -(100000 * (n + 1)) ≤ 200000 * (futaPaychecks a n - futaYear.run [futaWages.run [a], 0])) ∧
-    futaPaychecks 3600000 26 = 4201 ∧ futaYear.run [futaWages.run [3600000], 0] = 4200 ∧
-    9 * ssPaychecks 5000000 26 = 2789982 ∧ ssYear.run ([0, 1, 2, 3].map fun q => 9 * quarterSsWages.run [5000000, 26, q]) = 2790000 := by
+      200000 * (futaPaychecks a n - futaYear.run [futaWages.run [a, 0], 0]) ≤ 100000 * (n + 1) ∧
+      -(100000 * (n + 1)) ≤ 200000 * (futaPaychecks a n - futaYear.run [futaWages.run [a, 0], 0])) ∧
+    futaPaychecks 3600000 26 = 4201 ∧ futaYear.run [futaWages.run [3600000, 0], 0] = 4200 ∧
+    9 * ssPaychecks 5000000 26 = 2789982 ∧ ssYear.run ([0, 1, 2, 3].map fun q => 9 * quarterSsWages.run [5000000, 26, q, 0]) = 2790000 := by
   refine ⟨fun a n ha hn => ?_, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   obtain ⟨z, w⟩ := paid_ends (n := (n : Int)) ha (by omega)
   have p0 : ∀ i : Nat, i < n → 0 ≤ payOf.run [a, n, i] := fun i hi => Int.le_trans (split_facts ha (by omega)).1 ((pay_split a n ha hn).2.2 i hi).1
@@ -421,22 +455,25 @@ theorem paychecks_drift :
     have := futa_correct (payOf.run [a, n, i]) (paidBefore.run [a, n, i]) 0 (p0 i hi)
     rwa [← e i hi, show (6000 - (5400 - 0) : Int) = 600 from rfl, Int.sub_mul] at this
   simp only [z, w] at s
-  have t := (employer_return_correct (futaWages.run [a]) 0).2.2.2
-  rw [show futaWages.run [a] = min a 700000 from rfl, show (6000 - (5400 - 0) : Int) = 600 from rfl] at t
-  rw [show futaWages.run [a] = min a 700000 from rfl]
+  have t := (employer_return_correct (futaWages.run [a, 0]) 0).2.2.2
+  rw [show futaWages.run [a, 0] = min a 700000 from rfl, show (6000 - (5400 - 0) : Int) = 600 from rfl] at t
+  rw [show futaWages.run [a, 0] = min a 700000 from rfl]
   unfold Nearest at t; unfold below at s; unfold futaPaychecks
   omega
 
 /-- **n equal employees owe n times the tax only where the tax is rounded per person.**
-Law: Forms 941, 940 and RT-6 multiply the wages of all employees together; withholding is per employee (IRC 3102(a)).
-Says: for n employees with taxable wages t each, the employer's tax on the return differs from n times the tax on one employee by at most n half-cents plus half a cent, for Social Security, Medicare and FUTA.
-It is equal whenever the tax on one employee is a whole number of cents.
-Why: multiplying one employee's rounded tax by the headcount is the obvious shortcut, and the business layer took it. The next theorem shows that it is wrong. -/
+Law: Instructions for Form 941 (2026), lines 5a and 5c, and for Form 940 (2026), line 8: the rate is multiplied by the wages of all employees together. Withholding is per employee (IRC 3102(a)).
+Says: for n employees with taxable wages t each, the employer's tax on the return differs from n times the tax on one employee by at most n half-cents plus half a cent, for Social Security, Medicare and FUTA (at the
+basic rate of 0.6%). For each of these three, it is equal whenever the tax on one employee is a whole number of cents before rounding.
+Why: multiplying one employee's rounded tax by the headcount is the obvious shortcut, and the business layer took it. The next theorem shows that it is wrong. The equality was once stated and proved for Social Security alone while the text
+named no limit (research/theorem-checks/round-03.md).
+Limits: nothing is said about Florida's tax here. -/
 theorem equal_employees (n t : Int) (hn : 0 ≤ n) :
     (200000 * (ssQuarter.run [n * t] - n * ssQuarter.run [t]) ≤ 100000 * (n + 1) ∧ -(100000 * (n + 1)) ≤ 200000 * (ssQuarter.run [n * t] - n * ssQuarter.run [t])) ∧
     (200000 * (medicareQuarter.run [n * t] - n * medicareQuarter.run [t]) ≤ 100000 * (n + 1) ∧ -(100000 * (n + 1)) ≤ 200000 * (medicareQuarter.run [n * t] - n * medicareQuarter.run [t])) ∧
     (200000 * (futaYear.run [n * t, 0] - n * futaYear.run [t, 0]) ≤ 100000 * (n + 1) ∧ -(100000 * (n + 1)) ≤ 200000 * (futaYear.run [n * t, 0] - n * futaYear.run [t, 0])) ∧
-    ∀ k, t * 6200 = 100000 * k → ssQuarter.run [n * t] = n * ssQuarter.run [t] := by
+    (∀ k, t * 6200 = 100000 * k → ssQuarter.run [n * t] = n * ssQuarter.run [t]) ∧ (∀ k, t * 1450 = 100000 * k → medicareQuarter.run [n * t] = n * medicareQuarter.run [t]) ∧
+    (∀ k, t * 600 = 100000 * k → futaYear.run [n * t, 0] = n * futaYear.run [t, 0]) := by
   have key : ∀ r x y : Int, Nearest x (n * t * r) 100000 → Nearest y (t * r) 100000 → 200000 * (x - n * y) ≤ 100000 * (n + 1) ∧ -(100000 * (n + 1)) ≤ 200000 * (x - n * y) := by
     intro r x y h1 h2
     unfold Nearest at h1 h2
@@ -448,14 +485,15 @@ theorem equal_employees (n t : Int) (hn : 0 ≤ n) :
     rw [e1, e2] at u; rw [e2, e3] at w
     omega
   have c := employer_return_correct
-  refine ⟨key 6200 _ _ (c (n * t) 0).1 (c t 0).1, key 1450 _ _ (c (n * t) 0).2.1 (c t 0).2.1, key 600 _ _ (c (n * t) 0).2.2.2 (c t 0).2.2.2, fun k hk => ?_⟩
-  have h1 := (c t 0).1
-  have h2 := (c (n * t) 0).1
-  have e : n * t * 6200 = 100000 * (n * k) := by rw [Int.mul_assoc, hk, Int.mul_left_comm]
-  rw [e] at h2; rw [hk] at h1
-  unfold Nearest at h1 h2
-  have : ssQuarter.run [t] = k := by omega
-  rw [this]; omega
+  have whole : ∀ r x y k : Int, Nearest x (n * t * r) 100000 → Nearest y (t * r) 100000 → t * r = 100000 * k → x = n * y := by
+    intro r x y k h2 h1 hk
+    have e : n * t * r = 100000 * (n * k) := by rw [Int.mul_assoc, hk, Int.mul_left_comm]
+    rw [e] at h2; rw [hk] at h1
+    unfold Nearest at h1 h2
+    have : y = k := by omega
+    rw [this]; omega
+  exact ⟨key 6200 _ _ (c (n * t) 0).1 (c t 0).1, key 1450 _ _ (c (n * t) 0).2.1 (c t 0).2.1, key 600 _ _ (c (n * t) 0).2.2.2 (c t 0).2.2.2,
+    fun k => whole 6200 _ _ k (c (n * t) 0).1 (c t 0).1, fun k => whole 1450 _ _ k (c (n * t) 0).2.1 (c t 0).2.1, fun k => whole 600 _ _ k (c (n * t) 0).2.2.2 (c t 0).2.2.2⟩
 
 /-- **Nine employees do not always owe nine times the tax of one.**
 Law: line 8 of Form 940 and line 5a of Form 941 multiply the total for all employees.
@@ -465,21 +503,32 @@ theorem headcount_counterexample :
     futaYear.run [9 * 100090, 0] = 5405 ∧ 9 * futaYear.run [100090, 0] = 5409 ∧
     ssQuarter.run [9 * 100090] = 55850 ∧ 9 * ssQuarter.run [100090] = 55854 := by decide +kernel
 
-/-- **The yearly payment for not offering health coverage starts at 50 employees and is twelve monthly payments.**
-Law: IRC 4980H(a), (c)(1), (c)(2)(A), (c)(2)(D).
-Says: with n full-time employees in every month, nothing is due below 50; from 50 on it is twelve times the monthly payment, each month rounded to the cent.
-Why: the size test looks at last year and the payment at each month of this year. This states the simple case where both are the same.
-Limits: the amounts of 2026. -/
-theorem acaYear_correct (n : Int) :
-    (n < 50 → acaYear.run [n] = 0) ∧ (50 ≤ n → acaYear.run [n] = 12 * acaNoOffer.run [n, 0]) := by
-  have e : acaYear.run [n] = if (if (0 : Int) = 1 then 0 else if 50 ≤ (n * 12 * 120 + 0) / (120 * 12) then (1 : Int) else 0) = 1 then acaNoOffer.run [n, 0] * 12 else 0 := rfl
-  rw [e]; constructor <;> intro h
-  · rw [ite_eq_right (t := (1 : Int)) (by omega)]; rfl
-  · rw [ite_eq_left (t := (1 : Int)) (by omega)]; exact Int.mul_comm _ _
+/-- **No health coverage payment without a certified employee, and none below an average of 50 last year.**
+Law: IRC 4980H(a): a payment for a month in which "at least one full-time employee of the applicable large employer has been certified to the employer ... as having enrolled" in a subsidized plan, times the employees "during such month";
+(c)(1) (a twelfth of the yearly amount); (c)(2)(A) ("an average of at least 50 full-time employees on business days during the preceding calendar year"); (c)(2)(D) (less 30).
+Says: with n full-time employees in each of m months with a certified employee and an average of a last year, the payment is zero if m is zero, zero if a is below 50, zero if n is at most 30, and otherwise m times the payment for one month,
+rounded to the cent. Fifty employees and no certified employee: nothing. The same employer with twelve such months: $66,800.04.
+Why: the first version asked for one headcount and charged twelve months. It took this year's payroll for last year's average and never asked whether anybody had a subsidized plan, so it charged $66,800.04 to an employer that owed nothing
+(review 005, finding 1).
+Limits: the amounts of 2026; the same number of full-time employees in each of the months; no transition or seasonal worker relief (IRC 4980H(c)(2)(B)). An employer that offers coverage which is too expensive or too thin can owe the other
+payment, AcaPaymentInadequateCoverage. -/
+theorem acaYear_correct (n a m : Int) :
+    acaYear.run [n, a, 0] = 0 ∧ (a < 50 → acaYear.run [n, a, m] = 0) ∧ (n ≤ 30 → acaYear.run [n, a, m] = 0) ∧ (50 ≤ a → acaYear.run [n, a, m] = m * acaNoOffer.run [n, 0]) ∧
+    acaYear.run [50, 50, 0] = 0 ∧ acaYear.run [50, 50, 12] = 6680004 := by
+  have e : ∀ m, acaYear.run [n, a, m] = if (if (0 : Int) = 1 then 0 else if 50 ≤ (a * 12 * 120 + 0) / (120 * 12) then (1 : Int) else 0) = 1 then acaNoOffer.run [n, 0] * m else 0 := fun _ => rfl
+  have big : 50 ≤ a → ∀ m, acaYear.run [n, a, m] = acaNoOffer.run [n, 0] * m := fun h m => by rw [e, ite_eq_left (t := (1 : Int)) (by omega)]; rfl
+  have small : a < 50 → ∀ m, acaYear.run [n, a, m] = 0 := fun h m => by rw [e, ite_eq_right (t := (1 : Int)) (by omega)]; rfl
+  refine ⟨?_, fun h => small h m, fun h => ?_, fun h => by rw [big h, Int.mul_comm], by decide +kernel, by decide +kernel⟩
+  · by_cases h : a < 50
+    · exact small h 0
+    · rw [big (by omega), Int.mul_zero]
+  · by_cases k : a < 50
+    · exact small k m
+    · rw [big (by omega), (aca_correct n 0 0).2.1 h, Int.zero_mul]
 
 def payrollPeriodRules : List Rule :=
   [paidBefore, payOf, paydaysBefore, quarterWages, quarterSsWages, quarterRtWages, futaWages, ssQuarter, medicareQuarter, ssYear, medicareYear, rtQuarter, rtYear, futaYear,
    yearSs, yearMedicare, yearAdditional, yearIncomeTax, acaYear]
-def payrollPeriodCrossChecks : List Param := [line5a, line5c, form940Rate]
+def payrollPeriodCrossChecks : List Param := [line5a, line5c, form940Rate, deferralLimit]
 example : payrollPeriodRules.all (·.safe) = true := by decide +kernel
 end TaxKernel.Business

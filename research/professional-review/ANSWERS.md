@@ -1,7 +1,16 @@
 <!-- Written by `go run ./tools/reviewpack`. Do not edit. -->
 # What the kernel answers, and what is proved about it
 
-## 1. Sales tax: penalty for tax not disclosed on the return (`FloridaUndisclosedSalesTaxPenalty`)
+## 1. Homeless and domestic violence tax, new and older restaurants (`HomelessTaxOnSale`)
+
+| Case a | Case b | Case c |
+|---:|---:|---:|
+| $12.50 | $0.00 | $0.00 |
+
+- Proved: The 1% tax on a new restaurant: always for 45 days, then by its own projection, and last year's revenue only once there is a last year. Limits: a new place may stop collecting, it need not; the rule takes it that it does. The notices to the tax collector are not checked.
+- Proved: The two rules for the 1% tax agree, whichever way the age of a restaurant is asked. Limits: January has periods of its own in the other rule. Here the user enters the revenue of the year before last, which gives the status that is still in force.
+
+## 2. Sales tax: penalty for tax not disclosed on the return (`FloridaUndisclosedSalesTaxPenalty`)
 
 | Case a | Case b | Case c |
 |---:|---:|---:|
@@ -11,7 +20,7 @@
 - Proved: Each table of divisors and rates belongs to its own kind of business, and dry-cleaning is taxed at 2%.
 - Proved: Late penalties: so much per started period, up to the ceiling, to the nearest cent.
 
-## 2. Communications dealer's collection allowance (`FloridaCommunicationsAllowance`)
+## 3. Communications dealer's collection allowance (`FloridaCommunicationsAllowance`)
 
 | Case a | Case b | Case c |
 |---:|---:|---:|
@@ -21,7 +30,7 @@
 - Proved: Table-rate taxes: the chosen line's rate times the amount, to the nearest cent. Limits: that the business picked the right category is outside the kernel.
 - Proved: Table-rate taxes are never negative and grow with the amount.
 
-## 3. Tax on a foundation manager who approved self-dealing (`SelfDealingManagerTax`)
+## 4. Tax on a foundation manager who approved self-dealing (`SelfDealingManagerTax`)
 
 | Case a | Case b | Case c |
 |---:|---:|---:|
@@ -30,7 +39,7 @@
 - Proved: Self-dealing and excess benefits: the insider's tax has no limit, the manager's stops at $20,000. Limits: knowledge is a condition of the rule. All managers together share one limit for an act (4941(c)(1), (2)).
 - Proved: The later value counts only for the second tax: $1,000 that rose to $1,500.
 
-## 4. Bar: effective rate, tax not included (`FloridaMixedDrinksTax`)
+## 5. Bar: effective rate, tax not included (`FloridaMixedDrinksTax`)
 
 | Case a | Case b | Case c |
 |---:|---:|---:|
@@ -40,7 +49,7 @@
 - Proved: Each table of divisors and rates belongs to its own kind of business, and dry-cleaning is taxed at 2%.
 - Proved: Table-rate taxes: the chosen line's rate times the amount, to the nearest cent. Limits: that the business picked the right category is outside the kernel.
 
-## 5. Does a household employer owe FUTA tax? (`HouseholdOwesFuta`)
+## 6. Does a household employer owe FUTA tax? (`HouseholdOwesFuta`)
 
 | Case a | Case b | Case c |
 |---:|---:|---:|
@@ -48,7 +57,7 @@
 
 - Proved: Household workers: $2,999.99 costs nothing, $3,000 costs $459. Limits: pay to a spouse, a child under 21 and, in most cases, a parent or a worker under 18 is left out by law. The $3,000 is for each worker, the $1,000 for all workers together.
 
-## 6. Utility tax on water service (`MiamiDadeUtilityTaxWater`)
+## 7. Utility tax on water service (`MiamiDadeUtilityTaxWater`)
 
 | Case a | Case b | Case c |
 |---:|---:|---:|
@@ -58,7 +67,7 @@
 - Proved: Each utility tax reads its own table, for the county and for a city. Limits: the tables of electricity and natural gas report the same rates for the same places, so exchanging those two changes no amount.
 - Proved: Table-rate taxes: the chosen line's rate times the amount, to the nearest cent. Limits: that the business picked the right category is outside the kernel.
 
-## 7. Indoor tanning tax inside a price (`IndoorTanningTaxIncluded`)
+## 8. Indoor tanning tax inside a price (`IndoorTanningTaxIncluded`)
 
 | Case a | Case b | Case c |
 |---:|---:|---:|
@@ -66,7 +75,7 @@
 
 - Proved: Tanning tax inside a price: price and tax always add up.
 
-## 8. ACA payment for unaffordable or inadequate coverage (`AcaPaymentInadequateCoverage`)
+## 9. ACA payment for unaffordable or inadequate coverage (`AcaPaymentInadequateCoverage`)
 
 | Case a | Case b | Case c |
 |---:|---:|---:|
@@ -75,17 +84,17 @@
 - Proved: The ACA amounts of 2026 and 2027 follow from the statute's formula.
 - Proved: ACA payments: the first 30 employees are free, each year has its own amount, and partial coverage never costs more than none.
 
-## 9. One employee's FUTA wages for the year (`YearFutaWages`)
+## 10. One employee's FUTA wages for the year (`YearFutaWages`)
 
 | Case a | Case b | Case c |
 |---:|---:|---:|
-| $1,250.00 | $7,000.00 | $7,000.00 |
+| $0.00 | $0.00 | $0.00 |
 
-- Proved: The yearly federal unemployment tax does not depend on how pay is split into paychecks.
+- Proved: The yearly federal unemployment tax does not depend on how pay is split into paychecks, and a predecessor's wages use up the limit.
 - Proved: Adding up rounded paychecks misses the settled tax by at most half a cent per paycheck, and it does miss.
 - Proved: A year of payroll for one group: withholding is per employee, the employer's taxes are per return.
 
-## 10. Penalty for a late tax return (`LateReturnPenalty`)
+## 11. Penalty for a late tax return (`LateReturnPenalty`)
 
 | Case a | Case b | Case c |
 |---:|---:|---:|
@@ -95,7 +104,7 @@
 - Proved: The regulation's two examples come out to the cent. Limits: the archived text of example 1 prints $50 in its table, but its words say "$58" and $60 less $2 is $58, so the table has a misprint.
 - Proved: Late filing costs ten times as much as late payment, and both together cost 5% a month at first.
 
-## 11. Medicare, employer share (`MedicareEmployer`)
+## 12. Medicare, employer share (`MedicareEmployer`)
 
 | Case a | Case b | Case c |
 |---:|---:|---:|
@@ -105,7 +114,7 @@
 - Proved: A self-employed person pays both halves of FICA. Limits: below $400 a self-employed person owes nothing, while an employee and an employer do.
 - Proved: Personal penalty for unpaid payroll tax: everything withheld, nothing of the employer's own share. Limits: who was responsible and willful is a question of fact and an input. Several people can each be liable for the full amount, but the IRS collects it once.
 
-## 12. Inland waterways fuel tax (`InlandWaterwayFuelTax`)
+## 13. Inland waterways fuel tax (`InlandWaterwayFuelTax`)
 
 | Case a | Case b | Case c |
 |---:|---:|---:|
@@ -115,7 +124,7 @@
 - Proved: Table-rate taxes: the chosen line's rate times the amount, to the nearest cent. Limits: that the business picked the right category is outside the kernel.
 - Proved: Table-rate taxes are never negative and grow with the amount.
 
-## 13. Tax on a health plan that shifts costs to Medicare (`NonconformingHealthPlanTax`)
+## 14. Tax on a health plan that shifts costs to Medicare (`NonconformingHealthPlanTax`)
 
 | Case a | Case b | Case c |
 |---:|---:|---:|
@@ -125,7 +134,7 @@
 - Proved: What each percentage in this file comes to on $1,000.
 - Proved: Arithmetic of flat-rate taxes: the stored rate times the amount, to the nearest cent. Limits: it does not say that the stored rate is the legal one. A member that stores 10% where the law says 20% satisfies it too. Each member needs a statement with its own rate as a number; most are in `FlatRates.lean`.
 
-## 14. Lake Belt mitigation fee (`MiamiDadeLakeBeltFee`)
+## 15. Lake Belt mitigation fee (`MiamiDadeLakeBeltFee`)
 
 | Case a | Case b | Case c |
 |---:|---:|---:|
@@ -133,7 +142,7 @@
 
 - Proved: Mining: value or tons times the rate in force, to the nearest cent, and the heavy minerals rate follows from its index. Limits: whether sales tax was paid on the stone, which removes the 8% tax, is for the business to determine.
 
-## 15. Tax on foreign insurance premiums (`ForeignInsuranceTax`)
+## 16. Tax on foreign insurance premiums (`ForeignInsuranceTax`)
 
 | Case a | Case b | Case c |
 |---:|---:|---:|
@@ -142,7 +151,7 @@
 - Proved: Foreign insurance: a started dollar of premium counts in full. Limits: the rounding applies to each premium payment; feed payments one by one, not as a quarterly total.
 - Proved: Each single-rate excise uses the rate of its own law.
 
-## 16. Florida cigarette tax and surcharge (`FloridaCigaretteTax`)
+## 17. Florida cigarette tax and surcharge (`FloridaCigaretteTax`)
 
 | Case a | Case b | Case c |
 |---:|---:|---:|
@@ -152,7 +161,7 @@
 - Proved: A pack of 11 is taxed like a pack of 20, and "other" sizes are taxed less than ordinary ones.
 - Proved: The stamp discount is 0.48 cents a pack, not 2% of the stamp.
 
-## 17. Petroleum storage tank registration fees (`FloridaStorageTankFee`)
+## 18. Petroleum storage tank registration fees (`FloridaStorageTankFee`)
 
 | Case a | Case b | Case c |
 |---:|---:|---:|
@@ -160,7 +169,7 @@
 
 - Proved: Petroleum storage tanks: $50 new, $25 replaced, $25 a year and $20 more when late. Limits: petroleum only. The facility ceilings in ss. 376.303(1)(c) and 376.323 concern separate schedules.
 
-## 18. National Firearms Act occupational tax (`NfaOccupationalTax`)
+## 19. National Firearms Act occupational tax (`NfaOccupationalTax`)
 
 | Case a | Case b | Case c |
 |---:|---:|---:|
@@ -170,7 +179,7 @@
 - Proved: Table-rate taxes: the chosen line's rate times the amount, to the nearest cent. Limits: that the business picked the right category is outside the kernel.
 - Proved: Table-rate taxes are never negative and grow with the amount.
 
-## 19. Collection processing fee on old unpaid tax (`FloridaCollectionFee`)
+## 20. Collection processing fee on old unpaid tax (`FloridaCollectionFee`)
 
 | Case a | Case b | Case c |
 |---:|---:|---:|
@@ -179,13 +188,3 @@
 - Proved: The collection fee is $10 up to a debt of $100.04 and 10% above.
 - Proved: Each Florida late penalty uses the percentage, ceiling and minimum of its own law.
 - Proved: Percentage with a minimum.
-
-## 20. Slot machine revenue tax (`FloridaSlotMachineTax`)
-
-| Case a | Case b | Case c |
-|---:|---:|---:|
-| $425.00 | $29,802.47 | $840,000.00 |
-
-- Proved: Slot machines 34% and cardrooms 5% since July 1, 2026, down from 35% and 8%.
-- Proved: Table-rate taxes: the chosen line's rate times the amount, to the nearest cent. Limits: that the business picked the right category is outside the kernel.
-- Proved: Table-rate taxes are never negative and grow with the amount.

@@ -114,11 +114,23 @@ func linesOf(a kernel.Answer) []Line {
 
 // missing gives a readable error for the values that a plan refuses because the user did not state something. The key is the name of the step.
 var missing = map[string]string{
-	"zone":      "tax: say where the sale takes place",
-	"zoneRooms": "tax: say where the rooms are",
-	"zoneFood":  "tax: say where the food is sold",
-	"row":       "tax: say where the property is",
-	"rateUsed":  "tax: give the employer's Florida reemployment tax rate, 100 (0.1%) to 6400 (6.4%)",
+	"year":                "tax: say for which year; only 2026 is covered",
+	"schoolsStated":       "tax: give the taxable value for school taxes too; it is often higher than the one for the other taxes",
+	"landSchoolValue":     "tax: give the taxable value of land and buildings for school taxes too; it is often higher than the one for the other taxes",
+	"zone":                "tax: say where the sale takes place",
+	"zoneRooms":           "tax: say where the rooms are",
+	"zoneFood":            "tax: say where the food is sold",
+	"row":                 "tax: say where the property is",
+	"foodOpened":          "tax: say how long the place that serves alcohol has been open",
+	"foodLater":           "tax: the food sales of the first 45 days are more than those of the whole year",
+	"minimumTaxCheck":     "tax: say whether the corporation belongs to a group with more than $1,000,000,000 a year of financial statement income. If it does, it may owe the federal corporate minimum tax, which is not computed here, so no total is given",
+	"incomeTaxWages":      "tax: the 401(k) deferral is more than the pay",
+	"deferredTooMuchEach": "tax: the 401(k) deferral is more than the pay",
+	"deferral":            "tax: a 401(k) deferral above $24,500 a year is not covered; catch-up contributions are not included",
+	"lastYearCheck":       "tax: estimated payments can rely on last year only if it had 12 months and its returns were filed; this corporation needs an estimate of this year's tax",
+	"taxShown":            "tax: last year's federal return showed no tax, so the payments must be based on an estimate of this year's tax",
+	"notLarge":            "tax: a corporation with $1,000,000 or more of taxable income in one of the last three years must base its payments on this year's tax",
+	"rateUsed":            "tax: give the employer's Florida reemployment tax rate, 100 (0.1%) to 6400 (6.4%)",
 }
 
 // readable replaces the error for a missing answer; every other error is passed on.
@@ -142,12 +154,28 @@ func choice[T ~string](what string, name T, names ...T) (int64, error) {
 	return 0, fmt.Errorf("tax: unknown %s %q", what, name)
 }
 
+// orNotStated is choice for a question that may have been left open; the plan then gets the number that means "not stated".
+func orNotStated[T ~string](notStated int64, what string, name T, names ...T) (int64, error) {
+	if name == "" {
+		return notStated, nil
+	}
+	return choice(what, name, names...)
+}
+
 // zone looks a place up in the kernel's list. An empty place is passed on as "not stated", and an unknown one is an error.
 func (p Place) zone(notStated int64) (int64, error) {
 	if p == "" {
 		return notStated, nil
 	}
 	return kernel.PlaceZone(string(p))
+}
+
+// orMinus gives the number that a plan reads as "not stated" for nil.
+func orMinus[T ~int64](v *T) int64 {
+	if v == nil {
+		return -1
+	}
+	return int64(*v)
 }
 
 func flag(v bool) int64 {

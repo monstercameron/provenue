@@ -29,6 +29,25 @@ func newNumField(u unit, v, minimum, maximum int64) *numField {
 // moneyField is a field for dollars and cents that cannot be negative. The service checks the upper end.
 func moneyField(v int64) *numField { return newNumField(unitMoney, v, 0, math.MaxInt64) }
 
+// newOptionalField is a field that says "not stated" when it is empty, which is not the same as zero.
+func newOptionalField(u unit, v *int64, maximum int64) *numField {
+	f := newNumField(u, 0, 0, maximum)
+	f.text.Set("")
+	if v != nil {
+		f.set(*v)
+	}
+	return f
+}
+
+// stated is the number of an optional field, or nil when it is empty.
+func (f *numField) stated() *int64 {
+	if f.text.Peek() == "" {
+		return nil
+	}
+	v := f.value()
+	return &v
+}
+
 func (f *numField) set(v int64) {
 	f.text.Set(f.unit.digits(v))
 	f.problem.Set("")

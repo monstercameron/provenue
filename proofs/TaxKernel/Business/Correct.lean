@@ -51,19 +51,21 @@ theorem plainL_congr {ρ σ : Env} (n : Nat) (h : ∀ i, i < n → ρ.getD i 0 =
     simp only [List.all_cons, scopedL, Bool.and_eq_true] at p s
     simp only [evalArgs, plain_congr n h e p.1 s.1, plainL_congr n h es p.2 s.2]
 
+theorem applies_congr {ρ σ : Env} (n : Nat) (h : ∀ i, i < n → ρ.getD i 0 = σ.getD i 0) (s : Step) (c : s.scoped n = true) : s.applies ρ = s.applies σ := by
+  simp only [Step.scoped, Bool.and_eq_true] at c
+  have k : ∀ cs : List Cond, cs.all (fun c => decide (c.var < n)) = true → cs.all (·.holds ρ) = cs.all (·.holds σ) := by
+    intro cs
+    induction cs with
+    | nil => intro _; rfl
+    | cons d ds ih =>
+      intro q
+      simp only [List.all_cons, Bool.and_eq_true, decide_eq_true_eq] at q
+      have d1 : d.holds ρ = d.holds σ := by unfold Cond.holds; rw [h _ q.1]
+      simp only [List.all_cons, d1, ih q.2]
+  exact k _ c.1.2
 theorem value_congr {ρ σ : Env} (n : Nat) (h : ∀ i, i < n → ρ.getD i 0 = σ.getD i 0) (s : Step) (p : s.plain = true) (c : s.scoped n = true) : s.value ρ = s.value σ := by
   simp only [Step.plain, Step.scoped, Bool.and_eq_true] at p c
-  have a : s.applies ρ = s.applies σ := by
-    have k : ∀ cs : List Cond, cs.all (fun c => decide (c.var < n)) = true → cs.all (·.holds ρ) = cs.all (·.holds σ) := by
-      intro cs
-      induction cs with
-      | nil => intro _; rfl
-      | cons d ds ih =>
-        intro q
-        simp only [List.all_cons, Bool.and_eq_true, decide_eq_true_eq] at q
-        have d1 : d.holds ρ = d.holds σ := by unfold Cond.holds; rw [h _ q.1]
-        simp only [List.all_cons, d1, ih q.2]
-    exact k _ c.1.2
+  have a := applies_congr n h s (by simpa only [Step.scoped, Bool.and_eq_true] using c)
   have v : eval ρ s.val.expr = eval σ s.val.expr := by
     cases hv : s.val with
     | amount e => rw [hv] at p c; exact plain_congr n h e p.1 c.1.1
@@ -110,6 +112,55 @@ theorem answer_explains_itself (p : Plan) (hp : p ∈ Plans) (ρ : Env) (rows : 
       · exact absurd hr (by simp)
   · exact absurd hr (by simp)
 
+/-- An accepted answer starts with the inputs and the totals over the rows, and no total is negative. -/
+theorem run_parts (p : Plan) (hp : p ∈ Plans) {ρ : Env} {rows : List Env} {out : Env} (h : p.run ρ rows = some out) :
+    ∃ t, addRows p ρ p.start rows = some t ∧ out = vals (ρ ++ t) p.steps ∧ t.length = p.sums.length ∧ ∀ i, 0 ≤ t.getD i 0 := by
+  have safe := (plans_checked p hp).1
+  simp only [Plan.safe, Bool.and_eq_true] at safe
+  obtain ⟨⟨⟨⟨-, hi⟩, hr⟩, hs⟩, -⟩ := safe
+  unfold Plan.run at h
+  split at h
+  · rename_i d
+    split at h
+    · exact absurd h (by simp)
+    · rename_i t ht
+      split at h
+      · have k := (addRows_sound p ρ (inDom_range _ _ d) (fits_of_all hi) (fits_of_all hr) hs rows p.start (start_range p _ hs)).2 t ht
+        have l := addRows_length p ρ rows _ t (by simp [Plan.start]) ht
+        refine ⟨t, ht, (Option.some.inj h).symm, l, fun i => ?_⟩
+        by_cases c : i < p.sums.length
+        · have q := (k.2 i ⟨0, (p.sums[i]'c).hi⟩ (by simp [Plan.sumIvals, List.getElem?_eq_getElem c])).1
+          simpa [List.getD_eq_getElem?_getD] using q
+        · simp [List.getD_eq_getElem?_getD, List.getElem?_eq_none (show t.length ≤ i by omega)]
+      · exact absurd h (by simp)
+  · exact absurd h (by simp)
+
+/-- An accepted input lies in the range of every step that applies. -/
+theorem guard_holds (p : Plan) (hp : p ∈ Plans) (ρ : Env) (rows : List Env) (out : Env) (hr : p.run ρ rows = some out) (k : Nat) (s : Step) (hs : p.steps[k]? = some s) :
+    s.passes out (s.value out) = true := by
+  have w := (plans_checked p hp).2.1
+  simp only [Plan.wellFormed, Bool.and_eq_true] at w
+  have pl := List.all_eq_true.1 w.1.1.1 s (List.mem_of_getElem? hs)
+  have sc := stepsScoped_get _ _ _ _ w.1.1.2 hs
+  unfold Plan.run at hr
+  split at hr
+  · rename_i d
+    split at hr
+    · exact absurd hr (by simp)
+    · rename_i t ht
+      split at hr
+      · rename_i g
+        cases hr
+        have len : (ρ ++ t).length = p.first := by
+          rw [List.length_append, inDom_length _ _ d, addRows_length p ρ rows _ t (by simp [Plan.start]) ht]; rfl
+        obtain ⟨σ, b, c⟩ := guards_get p.steps (ρ ++ t) k s g hs
+        rw [len] at c
+        rw [← value_congr _ c s pl sc]
+        unfold Step.passes at b ⊢
+        rw [← applies_congr _ c s sc]; exact b
+      · exact absurd hr (by simp)
+  · exact absurd hr (by simp)
+
 /-- The step with a given name. -/
 def Plan.stepOf (p : Plan) (id : String) : Step := (p.steps[p.pos id - p.first]?).getD default
 /-- The same, for a step given by name. -/
@@ -119,6 +170,16 @@ theorem value_of (p : Plan) (hp : p ∈ Plans) {ρ : Env} {rows : List Env} {out
   have e : p.steps[p.pos id - p.first]? = some (p.stepOf id) := by unfold Plan.stepOf; rw [List.getElem?_eq_getElem h.2]; rfl
   have := answer_explains_itself p hp ρ rows out hr _ _ e
   rwa [show p.first + (p.pos id - p.first) = p.pos id by omega] at this
+
+theorem guard_of (p : Plan) (hp : p ∈ Plans) {ρ : Env} {rows : List Env} {out : Env} (hr : p.run ρ rows = some out) (id : String)
+    (h : (decide (p.first ≤ p.pos id) && decide (p.pos id - p.first < p.steps.length)) = true) : (p.stepOf id).passes out ((p.stepOf id).value out) = true := by
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at h
+  exact guard_holds p hp ρ rows out hr _ _ (by unfold Plan.stepOf; rw [List.getElem?_eq_getElem h.2]; rfl)
+
+/-- Inputs of a plan by name; those that are not named are zero, or the end of their range that is closest to zero. For examples. -/
+def Plan.given (p : Plan) (xs : List (String × Int)) : Env := p.inputs.map fun i => match xs.find? fun x => Nat.beq (key x.1) (key i.name) with
+  | some x => x.2
+  | none => max i.lo (min 0 i.hi)
 
 def planCalls (p : Plan) : List (String × Expr) := p.steps.flatMap (fun s => s.val.expr.calls) ++ p.sums.flatMap fun s => s.each.calls ++ s.count.calls
 
@@ -154,32 +215,15 @@ def Plan.estimates (p : Plan) : List String := p.steps.zipIdx.filterMap fun (s, 
   | some m => if m.estimate then some s.id else none
   | none => none
 
-/-- **An estimate is never added up into the tax of a longer period.**
-Law: the settlement periods quoted in `Taxes.lean`.
-Says: in every plan, whenever a step reads a value that is an estimate, the step covers the same period as that value and is itself marked as an estimate. So a chain from a paycheck estimate can never end
-in a yearly amount, and an amount that is not marked depends on settled amounts only.
-Why: this is the defect that started the work: a yearly tax added up from rounded paychecks looked like a settled amount. -/
-theorem no_estimate_added_up : ∀ p ∈ Plans, ∀ (k : Nat) (s : Step), p.steps[k]? = some s → ∀ i ∈ reads s.val.expr, ∀ m, (p.marks[i]?).getD none = some m → m.estimate = true →
-    m.per = s.per ∧ ∃ n, p.markOf k = some n ∧ n.estimate = true := by
-  have h : Plans.all readsMarked = true := by decide +kernel
-  intro p hp k s hs i hi m hm he
-  have := List.all_eq_true.1 (List.all_eq_true.1 h p hp) (s, k) (List.mk_mem_zipIdx_iff_getElem?.2 hs)
-  have := List.all_eq_true.1 this i hi
-  simp only [hm, he, Bool.not_true, Bool.false_or, Bool.and_eq_true, decide_eq_true_eq] at this
-  refine ⟨this.1, ?_⟩
-  cases hk : p.markOf k with
-  | none => rw [hk] at this; exact absurd this.2 (by simp)
-  | some n => rw [hk] at this; exact ⟨n, rfl, this.2⟩
-
 /-- **Which amounts are estimates.**
 Law: Forms 941, 940 and RT-6 for the employer's taxes on a paycheck; ss. 212.05 and 125.0104, Fla. Stat., for sales taxes, which are due on each sale.
-Says: on a paycheck the estimates are the employer's four taxes, their total and the cost that includes it. A sale, a purchase, a property tax bill and a year of payroll have none. In the business year they
+Says: on a paycheck the estimates are the employer's four taxes, their total and the cost that includes it. A sale, a purchase, a property tax bill, a year of payroll and the estimated payments of a corporation have none: a payment on account is fixed when it is due. In the business year they
 are the sales, room and food taxes, which are computed on the year's total instead of each receipt, and the totals of money collected that include them; the business's and the owner's own taxes are not among them.
 Why: the reader sees this mark. The list is written out here so that it cannot change unnoticed. -/
 theorem estimates_listed : Plans.map (fun p => (p.name, p.estimates)) =
     [("Paycheck", ["employerSocialSecurity", "employerMedicare", "futa", "reemployment", "employerTax", "employerCost"]), ("Sale", []), ("Closing", []), ("PropertyBill", []), ("PayrollYear", []),
      ("BusinessYear", ["goodsStateTax", "goodsCountyTax", "roomsStateTax", "roomsCountyTax", "roomTourist", "roomSports", "roomConvention", "roomMiamiBeach", "roomBalHarbour", "roomSurfside",
-       "foodStateTax", "foodCountyTax", "foodHotel", "foodHomeless", "foodMiamiBeach", "foodBalHarbour", "foodSurfside", "floridaCollected", "countyCollected", "allCollected"]), ("FreelancerReturn", [])] := by decide +kernel
+       "foodStateTax", "foodCountyTax", "foodHotel", "foodHomeless", "foodHomelessStart", "foodHomelessLater", "foodMiamiBeach", "foodBalHarbour", "foodSurfside", "floridaCollected", "countyCollected", "allCollected"]), ("EstimatedTax", []), ("FreelancerReturn", [])] := by decide +kernel
 
 /-- A year of FUTA added up from paychecks, as the business layer once did it: groups of paychecks, each multiplied and added to a yearly total. -/
 def addsPaychecks : Plan := B.plan "AddsPaychecks" "" "Checks" do
@@ -198,6 +242,77 @@ def usesPaycheck : Plan := B.plan "UsesPaycheck" "" "" do
 def outOfRange : Plan := B.plan "OutOfRange" "" "" do
   let w ← input (amt "wages" "")
   step_ (line "tax" "" .federal .business "" "" .paycheck tSsEmployer [w, 0])
+
+/-- A plan adds up settled amounts only. For the totals over rows: each row is multiplied by a plain number, and every rule called for a row gives what a return settles (`Taxes` says so with the passage) or only measures wages. For the steps:
+one that reads an estimate covers the same period as the estimate and is marked as an estimate itself. -/
+def AddsSettledOnly (p : Plan) : Prop :=
+  (∀ s ∈ p.sums, s.count.calls = [] ∧ ∀ c ∈ s.each.calls, (∃ t ∈ Taxes, t.rule.fn = c.1 ∧ t.estimate = false) ∨ ∃ r ∈ Measures, r.fn = c.1) ∧
+  ∀ (k : Nat) (s : Step), p.steps[k]? = some s → ∀ i ∈ reads s.val.expr, ∀ m, (p.marks[i]?).getD none = some m → m.estimate = true → m.per = s.per ∧ ∃ n, p.markOf k = some n ∧ n.estimate = true
+
+theorem rows_settled {p : Plan} (h : p.periodsOk Taxes Measures = true) :
+    ∀ s ∈ p.sums, s.count.calls = [] ∧ ∀ c ∈ s.each.calls, (∃ t ∈ Taxes, t.rule.fn = c.1 ∧ t.estimate = false) ∨ ∃ r ∈ Measures, r.fn = c.1 := by
+  intro s hs
+  simp only [Plan.periodsOk, Bool.and_eq_true] at h
+  have a := List.all_eq_true.1 h.2 s hs
+  simp only [Bool.and_eq_true] at a
+  refine ⟨List.isEmpty_iff.1 a.2, fun c hc => ?_⟩
+  have b := List.all_eq_true.1 a.1 c hc
+  cases f : findTax Taxes (key c.1) with
+  | some t =>
+    rw [f] at b
+    exact .inl ⟨t, List.mem_of_find?_eq_some f, key_injective (Nat.eq_of_beq_eq_true (List.find?_some (p := fun t : Tax => Nat.beq (key t.rule.fn) (key c.1)) f)), by simpa using b⟩
+  | none =>
+    rw [f] at b
+    obtain ⟨r, hr, e⟩ := List.any_eq_true.1 b
+    exact .inr ⟨r, hr, key_injective (Nat.eq_of_beq_eq_true e)⟩
+
+theorem steps_settled {p : Plan} (h : readsMarked p = true) :
+    ∀ (k : Nat) (s : Step), p.steps[k]? = some s → ∀ i ∈ reads s.val.expr, ∀ m, (p.marks[i]?).getD none = some m → m.estimate = true → m.per = s.per ∧ ∃ n, p.markOf k = some n ∧ n.estimate = true := by
+  intro k s hs i hi m hm he
+  have := List.all_eq_true.1 h (s, k) (List.mk_mem_zipIdx_iff_getElem?.2 hs)
+  have := List.all_eq_true.1 this i hi
+  simp only [hm, he, Bool.not_true, Bool.false_or, Bool.and_eq_true, decide_eq_true_eq] at this
+  refine ⟨this.1, ?_⟩
+  cases hk : p.markOf k with
+  | none => rw [hk] at this; exact absurd this.2 (by simp)
+  | some n => rw [hk] at this; exact ⟨n, rfl, this.2⟩
+
+/-- No listed tax with the name of the FUTA rule for one paycheck gives a settled amount, and no measuring rule has that name. -/
+theorem futa_of_a_paycheck_is_open : (∀ t ∈ Taxes, t.rule.fn = futa.fn → t.estimate = true) ∧ ∀ r ∈ Measures, r.fn ≠ futa.fn := by
+  have a : Taxes.all (fun t => !Nat.beq (key t.rule.fn) (key futa.fn) || t.estimate) = true := by decide +kernel
+  have b : Measures.all (fun r => !Nat.beq (key r.fn) (key futa.fn)) = true := by decide +kernel
+  have refl : ∀ n : Nat, Nat.beq n n = true := fun n => Nat.beq_refl n
+  refine ⟨fun t ht e => ?_, fun r hr e => ?_⟩
+  · have := List.all_eq_true.1 a t ht
+    rw [e, refl] at this; simpa using this
+  · have := List.all_eq_true.1 b r hr
+    rw [e, refl] at this; simp at this
+
+/-- **Every plan adds up settled amounts only, and a plan that adds up paychecks fails this test.**
+Law: the settlement periods quoted in `Taxes.lean`, among them the Instructions for Form 941 (a quarter) and Form 940 (a year).
+Says: every plan passes the period check, which means two things. A total over rows (the employees of a year) is made of taxes for a period that a return settles, or of wages, never of estimates. And a step that reads an estimate
+covers the same period and is marked as an estimate itself. The plan `addsPaychecks`, which adds up the unemployment tax of single paychecks over rows into a year, fails the check and the first part. The plan `usesPaycheck`, which does the
+same inside its steps, fails the check and the second part.
+Why: a yearly tax added up from rounded paychecks looked like a settled amount, and this defect started the work. An earlier theorem, `no_estimate_added_up`, had the second part alone. It was also true of `addsPaychecks`, because totals over
+rows are never marked as estimates, so it did not exclude the very mistake its note named (research/theorem-checks/round-04.md).
+Limits: which period a rule covers and which one the law settles is stated in `Taxes`, with a quote for the second. The theorem relies on both. -/
+theorem only_settled_amounts_add_up :
+    (∀ p ∈ Plans, p.periodsOk Taxes Measures = true ∧ AddsSettledOnly p) ∧
+    (addsPaychecks.periodsOk Taxes Measures = false ∧ ¬ AddsSettledOnly addsPaychecks) ∧ (usesPaycheck.periodsOk Taxes Measures = false ∧ ¬ AddsSettledOnly usesPaycheck) := by
+  have h : Plans.all readsMarked = true := by decide +kernel
+  refine ⟨fun p hp => ⟨(plans_checked p hp).2.2, rows_settled (plans_checked p hp).2.2, steps_settled (List.all_eq_true.1 h p hp)⟩, ⟨by decide +kernel, fun k => ?_⟩, by decide +kernel, fun k => ?_⟩
+  · have n : 0 < addsPaychecks.sums.length := by decide +kernel
+    have c : ∃ c ∈ (addsPaychecks.sums[0]).each.calls, c.1 = futa.fn := by
+      have x : (addsPaychecks.sums[0]).each.calls.any (fun c => Nat.beq (key c.1) (key futa.fn)) = true := by decide +kernel +revert
+      obtain ⟨c, hc, e⟩ := List.any_eq_true.1 x
+      exact ⟨c, hc, key_injective (Nat.eq_of_beq_eq_true e)⟩
+    obtain ⟨c, hc, e⟩ := c
+    rcases (k.1 _ (List.getElem_mem n)).2 c hc with ⟨t, ht, e1, e2⟩ | ⟨r, hr, e1⟩
+    · rw [futa_of_a_paycheck_is_open.1 t ht (e1.trans e)] at e2; exact absurd e2 (by decide)
+    · exact futa_of_a_paycheck_is_open.2 r hr (e1.trans e)
+  · have n : 2 < usesPaycheck.steps.length := by decide +kernel
+    have x := k.2 2 _ (List.getElem?_eq_getElem n) 1 (by decide +kernel +revert) ⟨.paycheck, true⟩ (by decide +kernel) rfl
+    exact absurd x.1 (by decide +kernel +revert)
 
 /-- **The checks reject the mistakes they were made for.**
 Law: none; these are planted errors.

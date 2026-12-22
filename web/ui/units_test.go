@@ -3,6 +3,7 @@ package ui
 import (
 	"errors"
 	"math"
+	"slices"
 	"testing"
 
 	"github.com/monstercameron/provenue/tax"
@@ -150,6 +151,28 @@ func TestDates(t *testing.T) {
 	} {
 		if month, day := monthOf(c.iso), dayOf(c.iso); month != c.month || day != c.day {
 			t.Errorf("%q: got %q and %q, want %q and %q", c.iso, month, day, c.month, c.day)
+		}
+	}
+}
+
+// Facts stand under the taxes that they can change, in the order of the taxes, and every fact stands there once.
+func TestOpenGroups(t *testing.T) {
+	lines := []tax.Line{{Name: "Income tax", Rule: "A", Amount: 100}, {Name: "Sales tax", Rule: "B", Amount: 200}, {Name: "Sales tax", Rule: "C", Amount: 50}}
+	got := openGroups(lines, []tax.OpenCondition{{Text: "on sales", Rules: []string{"B", "C"}}, {Text: "on income", Rules: []string{"A"}}, {Text: "on both", Rules: []string{"A", "B"}}, {Text: "on income too", Rules: []string{"A"}}})
+	want := []struct {
+		taxes string
+		facts []string
+	}{{"Income tax $1.00", []string{"on income", "on income too"}}, {"Income tax $1.00; Sales tax $2.00", []string{"on both"}}, {"Sales tax $2.50", []string{"on sales"}}}
+	if len(got) != len(want) {
+		t.Fatalf("%d groups, want %d: %v", len(got), len(want), got)
+	}
+	for i, w := range want {
+		var facts []string
+		for _, f := range got[i].facts {
+			facts = append(facts, f.Text)
+		}
+		if got[i].taxes != w.taxes || !slices.Equal(facts, w.facts) {
+			t.Errorf("group %d is %q with %q, want %q with %q", i, got[i].taxes, facts, w.taxes, w.facts)
 		}
 	}
 }

@@ -53,7 +53,7 @@ One line per research record. A record is a tax, a fee, a penalty or a piece of 
 | Individual charitable deduction floor (0.5%) | 26 U.S.C. § 170(b)(1)(I) | `CharitableDeductionAfterFloor` |
 | Net operating loss deduction (80% limit) | 26 U.S.C. § 172(a)(2)(A) | `NetOperatingLossDeduction` |
 | Excess business loss limit (section 461(l)) | Rev. Proc. 2025-32 (2026 amounts) section 4.31 | `ExcessBusinessLoss` |
-| Corporate estimated tax and underpayment addition | 26 U.S.C. § 6655(d)(1)(A) | `CorporateEstimatedInstallment`, `EstimatedTaxAddition` |
+| Corporate estimated tax and underpayment addition | 26 U.S.C. § 6655(d)(1)(A) | `CorporateEstimatedInstallment`, `EstimatedTaxAddition`, `FederalInstallmentFromLastYear` |
 | Individual estimated tax and underpayment addition | 26 U.S.C. § 6654(d)(1)(B)(i) | `OwnerEstimatedTaxRequired`, `OwnerEstimatedInstallment`, `EstimatedTaxAddition` |
 | Unrelated business income tax | 26 U.S.C. § 511(a)(1) | `UnrelatedBusinessIncomeTax` |
 | Small and captive insurance company alternative tax | Rev. Proc. 2025-32 (2026 amounts) section 4.37 | `SmallInsuranceCompanyTax` |
@@ -139,9 +139,9 @@ One line per research record. A record is a tax, a fee, a penalty or a piece of 
 
 | Tax or topic | Law | Proved rules |
 |---|---|---|
-| Sales tax, general 6% rate | s. 212.05(1)(a)1.a., F.S. (2026) | `FloridaSalesTax`, `FloridaSalesTaxStatePart`, `FloridaSalesTaxCountyPart`, `MiamiDadeSalesTax`, `AllRoomTaxes`, `MiamiDadeSalesTaxCountyPart` |
+| Sales tax, general 6% rate | s. 212.05(1)(a)1.a., F.S. (2026) | `FloridaSalesTax`, `FloridaSalesTaxStatePart`, `FloridaSalesTaxCountyPart`, `MiamiDadeSalesTax`, `AllRoomTaxes`, `MiamiDadeSalesTaxCountyPart` and 2 more |
 | Use tax on untaxed purchases, 6% | s. 212.05(1)(b), F.S. (2026) | `FloridaUseTax` |
-| Discretionary sales surtax mechanics ($5,000 item limit and sourcing) | s. 212.054(2)(b)1., F.S. (2026) | `FloridaSalesTax`, `FloridaSalesTaxStatePart`, `FloridaSalesTaxCountyPart`, `MiamiDadeSalesTax`, `MiamiDadeSalesTaxCountyPart` |
+| Discretionary sales surtax mechanics ($5,000 item limit and sourcing) | s. 212.054(2)(b)1., F.S. (2026) | `FloridaSalesTax`, `FloridaSalesTaxStatePart`, `FloridaSalesTaxCountyPart`, `MiamiDadeSalesTax`, `MiamiDadeSalesTaxCountyPart`, `SurtaxedPartOfItem` and 2 more |
 | Rounding of cash totals to the nickel | s. 212.12(10)(c)2., F.S. (2026) | `FloridaCashTotal`, `FloridaCashChange` |
 | Dealer collection allowance | Rule 12A-1.056(2), F.A.C. | `FloridaCollectionAllowance` |
 | Sales tax penalty for late filing or payment | Form DR-15N, Line 12 | `FloridaSalesTaxLatePenalty`, `FloridaUndisclosedSalesTaxPenalty` |
@@ -172,7 +172,7 @@ One line per research record. A record is a tax, a fee, a penalty or a piece of 
 | Administrative collection processing fee | s. 213.24(3)(c), F.S. (2026) | `FloridaCollectionFee` |
 | Corporate income/franchise tax, 5.5% | s. 220.11(2)(a), F.S. (2026) | `FloridaCorporateIncomeTax`, `FederalCorporateTaxAfterFlorida`, `CorporateIncomeTaxesCombined` |
 | Corporate income tax apportionment fraction | s. 220.15(1), F.S. (2026) | `FloridaApportionmentFraction` |
-| Corporate estimated tax | s. 220.24(1), F.S. (2026) | `FloridaCorporateInstallment`, `FloridaCorporateUnderpayment`, `FloridaEstimatedTaxPenalty`, `FloridaEstimatedTaxInterest` |
+| Corporate estimated tax | s. 220.24(1), F.S. (2026) | `FloridaCorporateInstallment`, `FloridaCorporateUnderpayment`, `FloridaEstimatedTaxPenalty`, `FloridaEstimatedTaxInterest`, `FloridaInstallmentFromLastYear` |
 | Corporate income tax late penalties | Form F-1120N, Late-Filed Return | `FloridaCorporateLatePenaltyOnTax`, `FloridaCorporateLatePenalty` |
 | Reemployment (state unemployment) tax | Form RT-89 | `FloridaReemploymentTax`, `FloridaReemploymentTaxNewEmployer`, `EmployerPayrollTaxes`, `QuarterReemploymentWages`, `FloridaReemploymentTaxQuarter`, `FloridaReemploymentTaxYear` |
 | Reemployment tax late report penalty and interest | s. 443.141(1)(b), F.S. (2026) | `FloridaReemploymentLatePenalty` |
@@ -253,12 +253,12 @@ One line per research record. A record is a tax, a fee, a penalty or a piece of 
 
 | Tax or topic | Law | Proved rules |
 |---|---|---|
-| Discretionary sales surtax (county sales surtax), 1% total | Fla. Dept. of Revenue, DR-15DSS, Discretionary Sales Surtax Information for Calendar Year 2026 | `FloridaSalesTax`, `FloridaSalesTaxStatePart`, `FloridaSalesTaxCountyPart`, `MiamiDadeSalesTax`, `AllRoomTaxes`, `MiamiDadeSalesTaxCountyPart` and 1 more |
+| Discretionary sales surtax (county sales surtax), 1% total | Fla. Dept. of Revenue, DR-15DSS, Discretionary Sales Surtax Information for Calendar Year 2026 | `FloridaSalesTax`, `FloridaSalesTaxStatePart`, `FloridaSalesTaxCountyPart`, `MiamiDadeSalesTax`, `AllRoomTaxes`, `MiamiDadeSalesTaxCountyPart` and 4 more |
 | Tourist Development Tax (transient lodging), 2% | Fla. Stat. s. 125.0104(3)(c) (2026) | `TouristDevelopmentTax`, `LocalRoomTaxes`, `AllRoomTaxes` |
 | Professional Sports Franchise Facility Tax (transient lodging), 1% | Fla. Stat. s. 125.0104(3)(l) (2026) | `ProfessionalSportsTax`, `LocalRoomTaxes`, `AllRoomTaxes` |
 | Charter County Convention Development Tax (transient lodging), 3% | Fla. Stat. s. 212.0305(4)(b)1 (2026) | `ConventionDevelopmentTax`, `LocalRoomTaxes`, `AllRoomTaxes` |
 | Dealer's credit on county lodging and food and beverage tax returns | Miami-Dade County Code s. 29-51.4, as shown in the FY 2024-25 budget ordinance package, item H | `CountyTouristTaxDealerCredit` |
-| Homeless and Domestic Violence Tax on food and beverages, 1% | Fla. Stat. s. 212.0306(1)(b) (2026) | `HomelessDomesticViolenceTax`, `HomelessTaxNewBusinessMustContinue` |
+| Homeless and Domestic Violence Tax on food and beverages, 1% | Fla. Stat. s. 212.0306(1)(b) (2026) | `HomelessDomesticViolenceTax`, `HomelessTaxNewBusinessMustContinue`, `HomelessTaxOnSale` |
 | Tourist Development Surtax on food and beverages sold in hotels and motels, 2% | Fla. Stat. s. 212.0306(1)(a) (2026) | `HotelFoodBeverageTax` |
 | City of Miami Beach Resort Tax: 4% rooms, 2% food and beverage | City of Miami Beach, File/Pay Resort Tax | `MiamiBeachResortTaxRooms`, `MiamiBeachResortTaxFood`, `LocalRoomTaxes`, `AllRoomTaxes` |
 | Town of Surfside Resort Tax: 4% rooms, 2% food and beverage | Surfside Town Code s. 70-109(a) | `SurfsideResortTaxRooms`, `SurfsideResortTaxFood`, `LocalRoomTaxes`, `AllRoomTaxes`, `SurfsideResortTaxCredit`, `SurfsideResortTaxLatePenalty` and 2 more |

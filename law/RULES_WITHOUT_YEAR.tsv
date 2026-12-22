@@ -11,6 +11,8 @@ OzoneImportedProductTax	Not known: the 1% stands in the instructions for 2026; t
 FloridaInlandProtectionTax	None known: the rate follows the balance of the fund that the user gives; the two amounts are quoted from the 2026 handbook.
 FloridaFirePremiumPart	Not known: the shares are those of the return for 2025. The return for 2026 is not archived.
 MiamiDadeSalesTax	Nothing: the table for 2027 (dr15dss_27.txt) has the same 1%.
+MiamiDadeSalesTaxInvoice	Nothing: the table for 2027 (dr15dss_27.txt) has the same 1%.
+MiamiDadeSalesTaxInvoiceCountyPart	Nothing: the table for 2027 (dr15dss_27.txt) has the same 1%.
 MiamiDadeSalesTaxCountyPart	Nothing: the table for 2027 (dr15dss_27.txt) has the same 1%.
 MiamiDadeBoatTax	Nothing: the table for 2027 (dr15dss_27.txt) has the same 1%.
 BalHarbourResortTaxLatePenalty	Nothing until September 30, 2027, when the village's fee schedule ends.

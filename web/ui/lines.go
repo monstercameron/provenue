@@ -2,6 +2,7 @@ package ui
 
 import (
 	"context"
+	"slices"
 	"strings"
 
 	"github.com/monstercameron/GoWebFrameWerks/h"
@@ -69,6 +70,66 @@ func linesOf(ls []tax.Line, keep func(tax.Line) bool) []tax.Line {
 		}
 	}
 	return out
+}
+
+// openGroup is a set of taxes and the unchecked facts on which all of them rest.
+type openGroup struct {
+	taxes string
+	facts []tax.OpenCondition
+}
+
+// openGroups puts the unchecked facts under the taxes that they can change, each tax with its amount, in the order of the lines. Lines of one name are added up.
+func openGroups(ls []tax.Line, open []tax.OpenCondition) []openGroup {
+	type group struct {
+		openGroup
+		lines []int
+	}
+	var groups []group
+	for _, o := range open {
+		var names, labels []string
+		var on []int
+		for i, l := range ls {
+			if !slices.Contains(o.Rules, l.Rule) || slices.Contains(names, l.Name) {
+				continue
+			}
+			var sum tax.Money
+			for _, same := range ls {
+				if same.Name == l.Name && slices.Contains(o.Rules, same.Rule) {
+					sum += same.Amount
+				}
+			}
+			names, labels, on = append(names, l.Name), append(labels, l.Name+" "+sum.String()), append(on, i)
+		}
+		at := slices.IndexFunc(groups, func(g group) bool { return slices.Equal(g.lines, on) })
+		if at < 0 {
+			at = len(groups)
+			groups = append(groups, group{openGroup{taxes: strings.Join(labels, "; ")}, on})
+		}
+		groups[at].facts = append(groups[at].facts, o)
+	}
+	slices.SortStableFunc(groups, func(a, b group) int { return slices.Compare(a.lines, b.lines) })
+	var out []openGroup
+	for _, g := range groups {
+		out = append(out, g.openGroup)
+	}
+	return out
+}
+
+// openNode lists the facts that nobody checked, under the taxes that rest on them.
+func openNode(ls []tax.Line, open []tax.OpenCondition) h.Node {
+	if len(open) == 0 {
+		return h.None()
+	}
+	items := []h.Item{stack, h.H3(h2Style, h.T("What we did not check")),
+		h.P(small, h.T("We did not ask you about these facts. Each heading names a tax and the amount we give. If a fact below it is not true for you, that amount can be wrong."))}
+	for _, g := range openGroups(ls, open) {
+		facts := []h.Item{bullets}
+		for _, o := range g.facts {
+			facts = append(facts, h.Li(h.T(sentence(o.Text)), h.P(small, h.T(sentence(o.Cite)))))
+		}
+		items = append(items, h.Section(stackTight, h.H4(h3Style, h.T(g.taxes)), h.Ul(facts...)))
+	}
+	return h.Section(items...)
 }
 
 func byGovernment(l tax.Line) string { return govTitle(string(l.Government)) }

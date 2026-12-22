@@ -180,6 +180,14 @@ func dateParts(iso string) (month, day, year string, ok bool) {
 	return months[m-1], strconv.Itoa(d), iso[:4], true
 }
 
+// formatDate turns 2026-04-30 into "April 30, 2026". Text in another form is returned unchanged.
+func formatDate(iso string) string {
+	if m, d, y, ok := dateParts(iso); ok {
+		return m + " " + d + ", " + y
+	}
+	return iso
+}
+
 // monthOf turns 2026-04-30 into "April 2026". Text in another form is returned unchanged.
 func monthOf(iso string) string {
 	if m, _, y, ok := dateParts(iso); ok {

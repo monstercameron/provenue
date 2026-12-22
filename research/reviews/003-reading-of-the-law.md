@@ -98,9 +98,12 @@ Added by the lead on 2026-12-22, after the repairs were merged. The passages rea
 | 9 | **in part** | Exempt buyers and direct-pay permits are conditions. The $100,000 yearly limit has no rule of its own. |
 | 10 to 14 | accepted | New inputs with theorems for the reviewer's cases: $5,100, $1,800 and $1,435.20 are now proved amounts. |
 | 15 to 19 | accepted | The words of the inputs were corrected, and license, records, timely payment and kind of lodging are conditions. |
-| 20 to 23 | **open** | These are gaps in the scenarios of `tax/`, not in a rule. They are taken up after the proofs for periods and places are merged. |
+| 20 | accepted | A sale of food where alcohol is served now asks how long the place has been open, and refuses to answer without it. In the first 45 days the 1% tax is due ($8 on a $100 meal). Later the revenue of these days is projected to a year. Veterans' organizations are exempt. An invoice takes several items, and the $5,000 limit is applied to each: two items of $3,000 give $420, one of $6,000 gives $410. The rules are in `proofs/TaxKernel/Business/Sales.lean`. |
+| 21 | accepted | The minimum tax is not computed. A C corporation is asked whether its group's average financial statement income was ever above $1,000,000,000. Without a "no" there is no total, only an error that says why. The condition and its passage are shown with the result. The base erosion tax is only named under "Not included". |
+| 22 | accepted | A purchase takes the amount of a separate unsecured note. The stamp tax of 35 cents for each $100, at most $2,450, has its own line, form and date. The reviewer's warehouse gives $14,150. |
+| 23 | accepted | A paycheck takes a pre-tax 401(k) deferral. It lowers the wages for income tax withholding and nothing else: $66.08, $62.00 and $14.50 on the reviewer's paycheck, and net pay of $757.42. The year does the same for each employee. Roth and catch-up contributions are not covered, and more than $24,500 is refused. |
 | 24 | accepted, **open** | That the proposed rates were adopted is now a condition. The signed order is not in the archive. |
 
-Accepted 19, in part 1, open 4, rejected 0. The repair found two more rules with the fault of point 12 (`SelfDealingTax`, and `SelfDealingManagerTax` in its amount) and a missing 14% line in `ForeignPersonWithholding`.
+Accepted 23, in part 1, rejected 0. (Points 20 to 23 were answered in a second step on the same day.) The repair found two more rules with the fault of point 12 (`SelfDealingTax`, and `SelfDealingManagerTax` in its amount) and a missing 14% line in `ForeignPersonWithholding`.
 
 **What this does not say.** The repairs cover the rules of the sample and their close relatives. The rate found, 20 of 40, still describes the rules that nobody has read again. After the blind fact lists have been compared with the rules, a new random sample will be drawn and reviewed.

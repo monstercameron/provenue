@@ -28,7 +28,7 @@ LocalBusinessTaxParking	stated	stated	The fees come from Appendix E of a Februar
 LocalBusinessTaxParking	stated	stated	I am pricing the published 2012 receipt schedule including the additional 50% levy.
 LocalBusinessTaxOfficeSpace	stated	stated	The fees come from Appendix E of a February 2012 draft report
 LocalBusinessTaxOfficeSpace	stated	stated	I am pricing the published 2012 receipt schedule including the additional 50% levy.
-AcaPaymentNoCoverageYear	2026-01-01	2026-12-31	full-time employees in every month of 2025 and 2026
+AcaPaymentNoCoverageYear	2026-01-01	2026-12-31	the payment for 2026 of an employer that did not offer health coverage
 EmployerPayrollTaxes	default	default	zero for Florida in 2026
 BalHarbourResortTaxCommission	default	default	Only the 2023 packet supports this rate.
 BalHarbourResortTaxInterest	default	default	Only the 2023 packet supports this rate.

@@ -1,9 +1,14 @@
 import TaxKernel
 import TaxKernel.Business.Print
+import TaxKernel.Business.Asked
 /-!
 `lake exe emit OUT` writes the Go kernel, the round-trip file and test vectors from the proved library.
 -/
 open TaxKernel TaxKernel.Business
+
+/-- The plans that ask questions, with their questions. -/
+def questionsOf : List (Plan × List ScopeQuestion) :=
+  [(freelancerPlan, freelancerScope), (salePlan, saleQuestions.map (·.toScopeQuestion)), (closingPlan, closingQuestions.map (·.toScopeQuestion))]
 
 def header := "// Code generated from the Lean proofs by `make generate`. DO NOT EDIT.\n\npackage kernel\n\n"
 
@@ -50,8 +55,12 @@ def branchJson (c : Condition) : String :=
 /-- Every condition with its rule, so that `tools/lawcheck.py` can compare the quotes with the archived law. -/
 def conditionsJson : String :=
   "[\n" ++ ",\n".intercalate (Rules.flatMap fun r => r.allConditions.map fun c =>
-    s!"\{\"rule\":{json r.fn},\"text\":{json c.text},\"cite\":{json c.cite},\"source\":{json c.source},\"quote\":{json c.quote}{branchJson c}}") ++ ",\n" ++ ",\n".intercalate (freelancerScope.map fun q =>
-    s!"\{\"rule\":{json freelancerPlan.name},\"text\":{json q.question},\"cite\":{json q.cite},\"source\":{json q.source},\"quote\":{json q.quote}}") ++ "\n]\n"
+    s!"\{\"rule\":{json r.fn},\"text\":{json c.text},\"cite\":{json c.cite},\"source\":{json c.source},\"quote\":{json c.quote}{branchJson c}}") ++ ",\n" ++ ",\n".intercalate (questionsOf.flatMap fun (p, qs) => qs.map fun q =>
+    s!"\{\"rule\":{json p.name},\"text\":{json q.question},\"cite\":{json q.cite},\"source\":{json q.source},\"quote\":{json q.quote}}") ++ "\n]\n"
+
+def calendarJson : String :=
+  "[\n" ++ ",\n".intercalate (calendarPassages.map fun (what, p) =>
+    s!"\{\"for\":{json what},\"cite\":{json p.cite},\"source\":{json p.source},\"quote\":{json p.quote}}") ++ "\n]\n"
 
 /-- Values worth trying for one input: ends of the range and both sides of every constant in the rule. -/
 def probes (r : Rule) (i : Input) : List Int :=
@@ -103,6 +112,12 @@ def planPoint (p : Plan) : StateM Nat (List Int × List (List Int)) := do
       -- mostly below the limit for a SEP, or few points would be accepted
       else if i.name = "sepContribution" then v % 1000000
       else v % 2000000, [])
+  -- The same for the sale and the purchase, but with no answer left open and with both answers to a question that switches a line on or off.
+  let questions := if p.name = salePlan.name then saleQuestions else if p.name = closingPlan.name then closingQuestions else []
+  let ρ := if (← get) / 65536 % 2 = 0 then (p.inputs.zip ρ).map fun (i, v) => match questions.find? (·.id = i.name) with
+      | some q => if q.switches then v % 2 else 0
+      | none => v
+    else ρ
   if p.rows = "" then return (ρ, [])
   let n ← modifyGet fun s => ((s / 65536) % 4, s)
   let rows ← (List.replicate n ()).mapM fun _ => p.rowInputs.mapM planValue
@@ -112,6 +127,7 @@ def words (l : List Int) : String := " ".intercalate (l.map toString)
 
 def main (args : List String) : IO Unit := do
   unless scopeProblems.isEmpty do throw (IO.userError ("; ".intercalate scopeProblems))
+  unless questionProblems.isEmpty do throw (IO.userError ("\n".intercalate questionProblems))
   let out := args.headD "../kernel"
   IO.FS.createDirAll s!"{out}/testdata"
   let mut files : List (String × String) := []
@@ -137,9 +153,14 @@ def main (args : List String) : IO Unit := do
   for p in Plans do plans := plans ++ (← ok p.name p.go) ++ "\n" ++ p.goTable ++ "\n"
   IO.FS.writeFile s!"{out}/plan_gen.go" plans
   IO.FS.writeFile s!"{out}/places_gen.go" (header ++ goPlaces)
-  IO.FS.writeFile s!"{out}/scope_gen.go" (header ++ goScope freelancerPlan.name freelancerScope)
+  IO.FS.writeFile s!"{out}/scope_gen.go" (header ++ "\n".intercalate (questionsOf.map fun (p, qs) => goScope p.name qs) ++
+    "\n// OpenConditions lists, by plan, the conditions of its rules that the plan neither asks nor decides. Rules names the lines that rest on each.\nvar OpenConditions = map[string][]OpenCondition{\n" ++
+    String.join (conditionsOf.map fun (p, qs, settled) => goOpen p.name ((p.openConditions qs settled).map fun o => (o.cond, o.rules))) ++ "}\n")
   IO.FS.writeFile s!"{out}/testdata/plans.sexp" (String.join (Plans.map Plan.sexpLines))
   IO.FS.writeFile s!"{out}/testdata/places.txt" placeLines
+  IO.FS.writeFile s!"{out}/calendar_gen.go" (header ++ goCalendar 2026)
+  IO.FS.writeFile s!"{out}/testdata/calendar.txt" (calendarLines 2026)
+  IO.FS.writeFile s!"{out}/testdata/calendar.json" calendarJson
   let h ← IO.FS.Handle.mk s!"{out}/testdata/plan_vectors.txt" .write
   for p in Plans do
     let mut seed : Nat := 88172645463325252

@@ -25,7 +25,8 @@
         "facts": "2026 annual pay, no conditions on this rule. A new store’s only worker earns $1,000 total for two weeks in one quarter. No prior payroll or other work.",
         "rule": "YearFutaWages",
         "args": [
-          100000
+          100000,
+          0
         ],
         "gives": "$1,000.00",
         "law": "$0.00",
@@ -45,7 +46,8 @@
         "facts": "2026 annual pay, no conditions on this rule. A sole owner pays one store worker $1,000 for a single week and separately pays a household employee $5,000 each quarter. No other employees or prior year pay. Only the store pay is entered.",
         "rule": "YearFutaWages",
         "args": [
-          100000
+          100000,
+          0
         ],
         "gives": "$1,000.00",
         "law": "$0.00",
@@ -65,7 +67,8 @@
         "facts": "2026 annual pay, no conditions on this rule. A farmer pays one field worker $7,000 cash to harvest crops in one quarter, the entire payroll in both test years.",
         "rule": "YearFutaWages",
         "args": [
-          700000
+          700000,
+          0
         ],
         "gives": "$7,000.00",
         "law": "$0.00",
@@ -108,19 +111,9 @@
         19
       ],
       "what": "Annual $7,000 limit including qualifying predecessor pay",
-      "fate": "gap",
-      "where": "YearFutaWages",
-      "note": "FutaTax caps after prior wages and checks succession. YearFutaWages applies the cap afresh. EmployerPayrollTaxes shares one prior-pay field across taxes.",
-      "case": {
-        "facts": "2026 annual pay, no conditions on this rule. A successor acquires substantially all store assets, retains a clerk immediately across acquisition and pays $7,000. The predecessor had already paid the same worker $7,000 covered pay this year.",
-        "rule": "YearFutaWages",
-        "args": [
-          700000
-        ],
-        "gives": "$7,000.00",
-        "law": "$0.00",
-        "quote": "shall be considered as having been paid by such successor employer"
-      }
+      "fate": "input",
+      "where": "YearFutaWages.predecessorWages",
+      "note": "The rule now asks for the pay of a former owner and counts it against the $7,000. Its text does not ask whether the law counts the business as taken over."
     },
     {
       "lines": [
@@ -135,7 +128,8 @@
         "facts": "2026 annual pay, no conditions on this rule. An employer pays only $3,000 of wage replacement required as statutory workers’ compensation for disability under its company-wide plan to an injured employee.",
         "rule": "YearFutaWages",
         "args": [
-          300000
+          300000,
+          0
         ],
         "gives": "$3,000.00",
         "law": "$0.00",
@@ -175,7 +169,8 @@
         "facts": "2026 annual pay, no conditions on this rule. An employee last worked in December 2025 and receives only $7,000 employer sick pay in August 2026.",
         "rule": "YearFutaWages",
         "args": [
-          700000
+          700000,
+          0
         ],
         "gives": "$7,000.00",
         "law": "$0.00",
@@ -325,7 +320,8 @@
         "facts": "2026 annual pay, no conditions on this rule. A large covered farm pays a field hand solely in harvested produce worth $7,000.",
         "rule": "YearFutaWages",
         "args": [
-          700000
+          700000,
+          0
         ],
         "gives": "$7,000.00",
         "law": "$0.00",
@@ -445,7 +441,8 @@
         "facts": "2026 annual pay, no conditions on this rule. An exclusively foreign citizen works entirely in a foreign land office of a domestic corporation for $7,000.",
         "rule": "YearFutaWages",
         "args": [
-          700000
+          700000,
+          0
         ],
         "gives": "$7,000.00",
         "law": "$0.00",
@@ -475,7 +472,8 @@
         "facts": "2026 annual pay, no conditions on this rule. An admitted H-2A alien earns $7,000 solely harvesting on a large farm meeting both farm thresholds.",
         "rule": "YearFutaWages",
         "args": [
-          700000
+          700000,
+          0
         ],
         "gives": "$7,000.00",
         "law": "$0.00",
@@ -495,7 +493,8 @@
         "facts": "2026 annual pay, no conditions on this rule. A household pays one unrelated domestic worker $500 each quarter with no other domestic pay in either year.",
         "rule": "YearFutaWages",
         "args": [
-          200000
+          200000,
+          0
         ],
         "gives": "$2,000.00",
         "law": "$0.00",
@@ -515,7 +514,8 @@
         "facts": "2026 annual pay, no conditions on this rule. A covered sole proprietor separately employs a personal assistant for only one day of nonbusiness, nondomestic work at $1,000 cash. No earlier personal service.",
         "rule": "YearFutaWages",
         "args": [
-          100000
+          100000,
+          0
         ],
         "gives": "$1,000.00",
         "law": "$0.00",
@@ -535,7 +535,8 @@
         "facts": "2026 annual pay, no conditions on this rule. A foreign-flagged ship’s crew member works aboard it inside and outside US waters for $7,000.",
         "rule": "YearFutaWages",
         "args": [
-          700000
+          700000,
+          0
         ],
         "gives": "$7,000.00",
         "law": "$0.00",
@@ -555,7 +556,8 @@
         "facts": "2026 annual pay, no conditions on this rule. A sole proprietor pays a 20-year-old child $7,000 for shop work entirely before the child turns 21.",
         "rule": "YearFutaWages",
         "args": [
-          700000
+          700000,
+          0
         ],
         "gives": "$7,000.00",
         "law": "$0.00",
@@ -585,7 +587,8 @@
         "facts": "2026 annual pay, no conditions on this rule. A federally recognized tribe pays a clerk $7,000 and satisfies all state contribution and bonding obligations with no delinquency.",
         "rule": "YearFutaWages",
         "args": [
-          700000
+          700000,
+          0
         ],
         "gives": "$7,000.00",
         "law": "$0.00",
@@ -635,7 +638,8 @@
         "facts": "2026 annual pay, no conditions on this rule. An enrolled student regularly attending a private college earns $7,000 in incidental campus work for that college.",
         "rule": "YearFutaWages",
         "args": [
-          700000
+          700000,
+          0
         ],
         "gives": "$7,000.00",
         "law": "$0.00",
@@ -655,7 +659,8 @@
         "facts": "2026 annual pay, no conditions on this rule. A full-time student at a nonprofit college with regular faculty, campus classes and curriculum receives $7,000 from a private firm for integral work in a college-designed credit co-op certified to that firm, independent of any employer sponsorship.",
         "rule": "YearFutaWages",
         "args": [
-          700000
+          700000,
+          0
         ],
         "gives": "$7,000.00",
         "law": "$0.00",
@@ -675,7 +680,8 @@
         "facts": "2026 annual pay, no conditions on this rule. A private hospital pays its inpatient $7,000 for work as an employee while a patient.",
         "rule": "YearFutaWages",
         "args": [
-          700000
+          700000,
+          0
         ],
         "gives": "$7,000.00",
         "law": "$0.00",
@@ -715,7 +721,8 @@
         "facts": "2026 annual pay, no conditions on this rule. A regularly attending student nurse enrolled at a state-approved nursing school earns $7,000 as a student nurse employed by a hospital.",
         "rule": "YearFutaWages",
         "args": [
-          700000
+          700000,
+          0
         ],
         "gives": "$7,000.00",
         "law": "$0.00",
@@ -735,7 +742,8 @@
         "facts": "2026 annual pay, no conditions on this rule. An employee earns $7,000 solely as commissions for soliciting insurance, doing no other work for this insurer.",
         "rule": "YearFutaWages",
         "args": [
-          700000
+          700000,
+          0
         ],
         "gives": "$7,000.00",
         "law": "$0.00",
@@ -755,7 +763,8 @@
         "facts": "2026 annual pay, no conditions on this rule. A 17-year-old employee earns $7,000 solely delivering newspapers directly to subscribers before turning 18.",
         "rule": "YearFutaWages",
         "args": [
-          700000
+          700000,
+          0
         ],
         "gives": "$7,000.00",
         "law": "$0.00",
@@ -785,7 +794,8 @@
         "facts": "2026 annual pay, no conditions on this rule. An employee earns $7,000 directly from a qualifying public international organization for US office work.",
         "rule": "YearFutaWages",
         "args": [
-          700000
+          700000,
+          0
         ],
         "gives": "$7,000.00",
         "law": "$0.00",
@@ -805,7 +815,8 @@
         "facts": "2026 annual pay, no conditions on this rule. A salaried worker earns $7,000 catching only crab commercially on a five-net-ton vessel.",
         "rule": "YearFutaWages",
         "args": [
-          700000
+          700000,
+          0
         ],
         "gives": "$7,000.00",
         "law": "$0.00",
@@ -825,7 +836,8 @@
         "facts": "2026 annual pay, no conditions on this rule. A common-law employee earns $7,000 solely as a proportional catch share aboard a 15-net-ton fishing vessel normally crewed by five unrelated adults, with no extra cash.",
         "rule": "YearFutaWages",
         "args": [
-          700000
+          700000,
+          0
         ],
         "gives": "$7,000.00",
         "law": "$0.00",
@@ -845,7 +857,8 @@
         "facts": "2026 annual pay, no conditions on this rule. A temporary F-1 nonresident alien earns $7,000 in authorized practical training directly carrying out the visa purpose.",
         "rule": "YearFutaWages",
         "args": [
-          700000
+          700000,
+          0
         ],
         "gives": "$7,000.00",
         "law": "$0.00",
@@ -865,7 +878,8 @@
         "facts": "2026 annual pay, no conditions on this rule. A full-time college student between terms with assured full-time return earns $7,000 over eight weeks at an organized camp operating only three months in each test year.",
         "rule": "YearFutaWages",
         "args": [
-          700000
+          700000,
+          0
         ],
         "gives": "$7,000.00",
         "law": "$0.00",
@@ -885,7 +899,8 @@
         "facts": "2026 annual pay, no conditions on this rule. A person committed to a penal institution earns $7,000 as an employee of a private company during confinement.",
         "rule": "YearFutaWages",
         "args": [
-          700000
+          700000,
+          0
         ],
         "gives": "$7,000.00",
         "law": "$0.00",
@@ -905,7 +920,8 @@
         "facts": "2026 annual pay, no conditions on this rule. An employee of a private hospital earns $1,000 for one ordinary weekly period. Three equal workdays as a patient and two after discharge, no railroad work. The entire period is excluded.",
         "rule": "YearFutaWages",
         "args": [
-          100000
+          100000,
+          0
         ],
         "gives": "$1,000.00",
         "law": "$0.00",
@@ -1205,7 +1221,8 @@
         "facts": "2026 annual pay, no conditions on this rule. The sole payment is $7,000 from a nonqualified account balance plan. The services, vesting and full wage inclusion occurred in 2025. No new deferral.",
         "rule": "YearFutaWages",
         "args": [
-          700000
+          700000,
+          0
         ],
         "gives": "$7,000.00",
         "law": "$0.00",

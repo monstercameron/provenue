@@ -4221,14 +4221,16 @@ func floridaStorageTankFee(newTanks, replacedTanks, renewedTanks, lateTanks int6
 
 // QuarterReemploymentWages computes the part of one quarter's pay that is still below the $7,000 a
 // year on which Florida reemployment tax is due. This is the employee's share of line 4 of Form RT-6.
+// Wages from a previous owner of the business count against the $7,000.
 //
-// Law: s. 443.1217(2)(b)2., Fla. Stat. (2026); Form RT-6, line 4
+// Law: s. 443.1217(2)(a)2., Fla. Stat. (2026); Form RT-6, line 4
 //
 // Arguments:
 //   - annualWages: One employee's pay for the year (cents)
 //   - periods: Pay periods in the year (26 = every two weeks) (whole number)
 //   - quarter: Quarter of the year (0 January to March, 1 April to June, 2 July to September, 3 October to December)
-func QuarterReemploymentWages(annualWages, periods, quarter int64) (int64, error) {
+//   - predecessorWages: Paid to this employee earlier this year by the previous owner, if you took over the business and the employee came with it; otherwise 0 (cents)
+func QuarterReemploymentWages(annualWages, periods, quarter, predecessorWages int64) (int64, error) {
 	if annualWages < 0 || annualWages > 10_000_000_000 {
 		return 0, &RangeError{"QuarterReemploymentWages", "annualWages", annualWages, 0, 10_000_000_000}
 	}
@@ -4238,11 +4240,14 @@ func QuarterReemploymentWages(annualWages, periods, quarter int64) (int64, error
 	if quarter < 0 || quarter > 3 {
 		return 0, &RangeError{"QuarterReemploymentWages", "quarter", quarter, 0, 3}
 	}
-	return quarterReemploymentWages(annualWages, periods, quarter), nil
+	if predecessorWages < 0 || predecessorWages > 10_000_000_000 {
+		return 0, &RangeError{"QuarterReemploymentWages", "predecessorWages", predecessorWages, 0, 10_000_000_000}
+	}
+	return quarterReemploymentWages(annualWages, periods, quarter, predecessorWages), nil
 }
 
-func quarterReemploymentWages(annualWages, periods, quarter int64) int64 {
-	return max(0, min(flReemploymentWageBase, paidBefore(annualWages, periods, paydaysBefore(periods, quarter+1)))-min(flReemploymentWageBase, paidBefore(annualWages, periods, paydaysBefore(periods, quarter))))
+func quarterReemploymentWages(annualWages, periods, quarter, predecessorWages int64) int64 {
+	return max(0, min(flReemploymentWageBase, predecessorWages+paidBefore(annualWages, periods, paydaysBefore(periods, quarter+1)))-min(flReemploymentWageBase, predecessorWages+paidBefore(annualWages, periods, paydaysBefore(periods, quarter))))
 }
 
 // FloridaReemploymentTaxQuarter computes the employer's assigned rate on the taxable wages of all
@@ -4299,4 +4304,30 @@ func FloridaReemploymentTaxYear(quarter1, quarter2, quarter3, quarter4, rate int
 
 func floridaReemploymentTaxYear(quarter1, quarter2, quarter3, quarter4, rate int64) int64 {
 	return floridaReemploymentTaxQuarter(quarter1, rate) + floridaReemploymentTaxQuarter(quarter2, rate) + floridaReemploymentTaxQuarter(quarter3, rate) + floridaReemploymentTaxQuarter(quarter4, rate)
+}
+
+// FloridaInstallmentFromLastYear computes one of four equal instalments of the tax on last year's
+// income at this year's rate. Odd cents go into the earliest instalments. A corporation that pays them
+// on time owes no penalty or interest for underpayment, whatever this year's tax turns out to be.
+//
+// Law: ss. 220.33(1), 220.34(2)(d)1., Fla. Stat. (2026)
+//
+// Arguments:
+//   - priorTax: Tax on last year's income at this year's rate (cents)
+//   - number: Which instalment, 1 to 4 (whole number)
+//
+// Applies only if:
+//   - The corporation filed a Florida return for last year, and that was a full tax year or was short only because the accounting period changed (s. 220.34(2)(d)1., Fla. Stat. (2026); Form F-2220, instructions)
+func FloridaInstallmentFromLastYear(priorTax, number int64) (int64, error) {
+	if priorTax < 0 || priorTax > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaInstallmentFromLastYear", "priorTax", priorTax, 0, 1_000_000_000_000}
+	}
+	if number < 1 || number > 4 {
+		return 0, &RangeError{"FloridaInstallmentFromLastYear", "number", number, 1, 4}
+	}
+	return floridaInstallmentFromLastYear(priorTax, number), nil
+}
+
+func floridaInstallmentFromLastYear(priorTax, number int64) int64 {
+	return ceilDiv(priorTax*number, flEstimatedTaxInstallments) - ceilDiv(priorTax*(number-1), flEstimatedTaxInstallments)
 }

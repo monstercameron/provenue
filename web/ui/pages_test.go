@@ -15,6 +15,7 @@ import (
 	"testing"
 
 	"github.com/monstercameron/GoWebFrameWerks/h"
+	"github.com/monstercameron/GoWebFrameWerks/rpc"
 	"github.com/monstercameron/GoWebFrameWerks/testkit"
 	"github.com/monstercameron/GoWebFrameWidgets/ds/dstest"
 
@@ -49,10 +50,10 @@ func TestPages(t *testing.T) {
 	for path, wants := range map[string][]string{
 		"/":                             {"Business taxes, with the reason for every number", "Try this rule", "6.2 percent"},
 		"/paycheck":                     {"One paycheck", "The employee receives $", "The paycheck costs you $", "Pay before taxes", "Medicare"},
-		"/sale":                         {"One sale", "What are you selling?", "Add $87.50 of tax", "Florida sales tax", "Why this number?"},
-		"/property":                     {"Buying property", "Price of the property", "Taxes at closing: $"},
+		"/sale":                         {"One sale", "What are you selling?", "Answer the questions first", "Questions about this case", "outside Miami-Dade County?"},
+		"/property":                     {"Buying property", "Price of the property", "Answer the questions first", "Is any part of the property outside Miami-Dade County?"},
 		"/year":                         {"Your business year", "What is the legal form of the business?", "A café in Miami Beach"},
-		"/year/example/cafe":            {"A café in Miami Beach", "Taxes for 2026", "Totals by government", "Florida corporate income tax", "What we assumed", "April 2026"},
+		"/year/example/cafe":            {"A café in Miami Beach", "Taxes for 2026", "Totals by government", "Florida corporate income tax", "What we assumed", "April 2026", "An estimate. Money of customers", "(estimate)"},
 		"/year/example/consultant":      {"A consultant who works alone", "Taxes for 2026", "Self-employment tax", "Nothing is owed"},
 		"/year/example/none":            {"Example not found"},
 		"/rules":                        {"Find a rule", "United States", "Florida", "Social Security, employer share"},
@@ -234,13 +235,94 @@ func TestAreaIsAsked(t *testing.T) {
 	}
 }
 
+// TestSchoolValueIsAsked checks that land needs its value for school taxes. The other value is often lower, so it is not a safe default.
+func TestSchoolValueIsAsked(t *testing.T) {
+	f := newYearForm(tax.YearInput{Entity: tax.SCorporation, RealProperty: 200_000_00, Area: tax.Areas()[0]}, tax.Areas())
+	if f.valid(stepProperty) || f.schoolValue.problem.Peek() == "" {
+		t.Error("the form goes on without the value for school taxes")
+	}
+	f.schoolValue.set(300_000_00)
+	if in := f.input(); !f.valid(stepProperty) || in.RealPropertySchools == nil || *in.RealPropertySchools != 300_000_00 {
+		t.Error("the value for school taxes is not used")
+	}
+}
+
+// TestQuestionList follows the questions of a sale: they stand open at the start, an open one is marked when the form is sent again, and the answers go out with
+// the next request.
+func TestQuestionList(t *testing.T) {
+	refused := func(states map[string]string) *problem {
+		return &problem{Title: "Answer the questions first", Questions: states}
+	}
+	first := refused(map[string]string{"elsewhere": tax.NotAnswered, "otherRate": tax.NotAnswered})
+	l := newQuestionList(tax.SaleQuestions(), nil, raisedBy(first, nil))
+	dom := testkit.Mount(t, func(ctx context.Context) h.Node { return l.node(ctx) })
+	radios := dom.QueryAll("input")
+	if len(radios) != 4 || len(l.given()) != 0 {
+		t.Fatalf("%d buttons for two questions, answers %v", len(radios), l.given())
+	}
+	for _, r := range radios {
+		if r.Checked() {
+			t.Error("a question is answered at the start")
+		}
+	}
+	radios[1].Click() // no to the first question
+	dom.Flush()
+	if got := l.given(); len(got) != 1 || got["otherRate"] != tax.No {
+		t.Errorf("after one click: %v", got)
+	}
+	l.update(refused(map[string]string{"elsewhere": tax.NotAnswered, "otherRate": api.Answered, "itemsWrong": tax.NotAnswered}), nil)
+	dom.Flush()
+	if l.problems["elsewhere"].Peek() == "" || l.problems["otherRate"].Peek() != "" || l.problems["itemsWrong"].Peek() != "" {
+		t.Error("the mark belongs to the question that was on the page and is still open")
+	}
+	if n := len(dom.QueryAll("input")); n != 6 {
+		t.Errorf("%d buttons for three questions", n)
+	}
+	// Another refusal says nothing about the questions. An answer without questions takes them away.
+	l.update(&problem{Title: "This cannot be computed"}, nil)
+	if len(l.asked.Peek()) != 3 {
+		t.Error("the questions went away")
+	}
+	l.update(nil, nil)
+	dom.Flush()
+	if len(dom.QueryAll("input")) != 0 || len(l.given()) != 0 {
+		t.Error("an exempt sale still asks")
+	}
+	// A yes that puts the case outside is not an open question, and the reader sees the reason.
+	for state, want := range map[string]string{tax.NotAnswered: "Answer the questions first", tax.OutOfScope: "We cannot work this out"} {
+		p := explainProblem(t.Context(), rpc.Error(http.StatusUnprocessableEntity, api.CodeQuestions, "tax: the reason", map[string]string{"elsewhere": state}))
+		if p.Title != want || p.onlyOpen() != (state == tax.NotAnswered) || !p.onlyOpen() && p.Text != "the reason" {
+			t.Errorf("%s: %+v", state, p)
+		}
+	}
+}
+
+// TestGroupIsAsked checks that a C corporation has to answer the question about a very large group, and that a place that serves alcohol has to say how old it is.
+func TestGroupIsAsked(t *testing.T) {
+	f := newYearForm(tax.YearInput{Entity: tax.CCorporation, FoodSales: 1, Place: tax.Elsewhere, ServesAlcohol: true}, tax.Areas())
+	if f.valid(stepBusiness) || f.valid(stepSales) {
+		t.Error("the form goes on without these answers")
+	}
+	f.largeGroup.pick.Set("0")
+	f.open.opened.pick.Set("1")
+	if in := f.input(); !f.valid(stepBusiness) || !f.valid(stepSales) || in.MinimumTaxGroup != tax.No || in.Opened != tax.OpenNew {
+		t.Errorf("the answers are not used: %+v", in)
+	}
+}
+
 // TestYearForm checks that an example survives the way through the form unchanged, so that what the reader sees is what is sent.
 func TestYearForm(t *testing.T) {
 	multi := examples[0].in
 	multi.MultiState = &tax.Factors{SalesFlorida: 1, SalesEverywhere: 200, PropertyFlorida: 3, PropertyEverywhere: 4, PayrollFlorida: 5, PayrollEverywhere: 6}
 	hotel := tax.YearInput{Entity: tax.SCorporation, Revenue: 123_45, RoomSales: 100_00, FoodSales: 50_01, Place: tax.Surfside, InHotel: true, Area: "0200 Miami Beach",
-		RealProperty: 9, OwnerStatus: 3, OwnerOtherIncome: 7, OwnerWages: 6}
-	for _, in := range []tax.YearInput{examples[0].in, examples[1].in, multi, hotel} {
+		RealProperty: 9, RealPropertySchools: new(tax.Money(10)), OwnerStatus: 3, OwnerOtherIncome: 7, OwnerWages: 6}
+	bar := tax.YearInput{Entity: tax.SoleProprietor, FoodSales: 90_000_00, Place: tax.Elsewhere, ServesAlcohol: true, Opened: tax.OpenNew, First45Days: 5, First45DaysFood: 4, Veterans: true,
+		Payroll: []tax.PayrollYearInput{{Employees: 2, AnnualWages: 30_000_00, Deferral: 8, PredecessorWages: 9, Frequency: tax.Weekly, ReemploymentRate: 100}}}
+	old := tax.YearInput{Entity: tax.SoleProprietor, FoodSales: 90_000_00, Place: tax.Elsewhere, ServesAlcohol: true, Opened: tax.OpenBefore, RevenueLastYear: 7}
+	large := tax.YearInput{Entity: tax.SCorporation, SubsidyMonths: new(int64(0)), AverageLastYear: new(int64(51)),
+		Payroll: []tax.PayrollYearInput{{Employees: 60, AnnualWages: 30_000_00, Frequency: tax.Weekly, ReemploymentRate: 100}}}
+	for _, in := range []tax.YearInput{examples[0].in, examples[1].in, multi, hotel, bar, old, large} {
+		in.Year = 2026
 		if got := newYearForm(in, tax.Areas()).input(); !reflect.DeepEqual(got, in) {
 			t.Errorf("got  %+v\nwant %+v", got, in)
 		}

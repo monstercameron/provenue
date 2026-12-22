@@ -19,14 +19,15 @@ def Own.paidByQuarter (annual periods quarters : Int) : Int := Own.paid annual p
 
 /-- Form 941, line 5c: wages of the quarter; no limit applies to Medicare tax (IRC 3121(a)(1)). -/
 def Own.quarterWages (annual periods quarter : Int) : Int := Own.paidByQuarter annual periods (quarter + 1) - Own.paidByQuarter annual periods quarter
-/-- IRC 3121(a)(1): wages above the base "paid ... during any calendar year" do not count; $184,500 for 2026. -/
-def Own.quarterSsWages (annual periods quarter : Int) : Int :=
-  upTo (Own.paidByQuarter annual periods (quarter + 1)) 18450000 - upTo (Own.paidByQuarter annual periods quarter) 18450000
+/-- IRC 3121(a)(1): wages above the base "paid ... during any calendar year" do not count; $184,500 for 2026. What a previous owner of the business paid earlier in the year comes first, because it counts
+"for the purpose of determining whether the successor employer has paid" up to the base. -/
+def Own.quarterSsWages (annual periods quarter earlier : Int) : Int :=
+  upTo (earlier + Own.paidByQuarter annual periods (quarter + 1)) 18450000 - upTo (earlier + Own.paidByQuarter annual periods quarter) 18450000
 /-- s. 443.1217(2)(b)2.: the first $7,000 of a calendar year. -/
-def Own.quarterStateWages (annual periods quarter : Int) : Int :=
-  upTo (Own.paidByQuarter annual periods (quarter + 1)) 700000 - upTo (Own.paidByQuarter annual periods quarter) 700000
-/-- IRC 3306(b)(1): the first $7,000 "during any calendar year". -/
-def Own.futaWages (annual : Int) : Int := upTo annual 700000
+def Own.quarterStateWages (annual periods quarter earlier : Int) : Int :=
+  upTo (earlier + Own.paidByQuarter annual periods (quarter + 1)) 700000 - upTo (earlier + Own.paidByQuarter annual periods quarter) 700000
+/-- IRC 3306(b)(1): the first $7,000 "during any calendar year", again with the previous owner's wages first. -/
+def Own.futaWages (annual earlier : Int) : Int := upTo (earlier + annual) 700000 - upTo earlier 700000
 
 /-- IRC 3111(a): 6.2 percent; one product for all employees and one rounding, as on Form 941. -/
 def Own.ssQuarter (wages : Int) : Int := percentOf wages 6200
@@ -41,17 +42,17 @@ def Own.stateYear (q1 q2 q3 q4 rate : Int) : Int := Own.stateQuarter q1 rate + O
 def Own.futaYear (wages creditReduction : Int) : Int := percentOf wages (600 + creditReduction)
 
 /-- IRC 3102(a): the employer deducts the tax "from the wages as and when paid". The year is the sum of the paychecks, each rounded on its own. -/
-def Own.ssWithheld (annual periods : Int) : Int :=
-  Spec.total (fun i => FederalPayroll.Own.socialSecurity (Own.pay annual periods i) (Own.paid annual periods i)) periods.toNat
+def Own.ssWithheld (annual periods earlier : Int) : Int :=
+  Spec.total (fun i => FederalPayroll.Own.socialSecurity (Own.pay annual periods i) (Own.paid annual periods i + earlier)) periods.toNat
 def Own.medicareWithheld (annual periods : Int) : Int := Spec.total (fun i => FederalPayroll.Own.medicare (Own.pay annual periods i)) periods.toNat
-def Own.additionalWithheld (annual periods : Int) : Int :=
-  Spec.total (fun i => FederalPayroll.Own.additionalMedicare (Own.pay annual periods i) (Own.paid annual periods i)) periods.toNat
+def Own.additionalWithheld (annual periods earlier : Int) : Int :=
+  Spec.total (fun i => FederalPayroll.Own.additionalMedicare (Own.pay annual periods i) (Own.paid annual periods i + earlier)) periods.toNat
 /-- IRC 3402(a)(1): withheld by "every employer making payment of wages", on each payment. The employee has not claimed to be exempt. -/
 def Own.incomeTaxWithheld (annual periods status box otherIncome deductions credits extra : Int) : Int :=
   Spec.total (fun i => FederalWithholding.Own.withholding (Own.pay annual periods i) periods status box otherIncome deductions credits extra 0) periods.toNat
 
-/-- IRC 4980H(a), (c)(2)(A): twelve monthly payments of 2026, from "at least 50 full-time employees" on. -/
-def Own.noCoverageYear (fullTime : Int) : Int := if fullTime ≥ 50 then 12 * FederalIncome.Own.noCoverage fullTime 0 else 0
+/-- IRC 4980H(a): a payment for each month in which a full-time employee "has been certified to the employer"; (c)(2)(A): only for an employer with "an average of at least 50 full-time employees" in "the preceding calendar year". -/
+def Own.noCoverageYear (fullTime averageLastYear months : Int) : Int := if averageLastYear ≥ 50 then months * FederalIncome.Own.noCoverage fullTime 0 else 0
 
 theorem paid_same {a n i : Int} (ha : 0 ≤ a) (hn : 1 ≤ n) (h0 : 0 ≤ i) (hi : i ≤ n) : paidBefore.run [a, n, i] = Own.paid a n i := by
   rw [paid_eq ha hn h0 hi, Own.paid]; dsimp only; rw [upTo_eq]; rfl
@@ -71,15 +72,15 @@ theorem quarterWages_fixed : Fixes quarterWages Own.quarterWages := fixes fun a 
   have g := quarter_grows ha hn h0 h1
   show quarterWages.run [a, n, q] = _
   rw [quarter_eval, Own.quarterWages, ← paidBy_same ha hn h0 (Int.le_trans h1 (by decide)), ← paidBy_same ha hn (Int.le_add_one h0) (Int.add_le_add_right h1 1)]; omega
-theorem quarterSsWages_fixed : Fixes quarterSsWages Own.quarterSsWages := fixes fun a ha _ n hn _ q h0 h1 => by
+theorem quarterSsWages_fixed : Fixes quarterSsWages Own.quarterSsWages := fixes fun a ha _ n hn _ q h0 h1 b _ _ => by
   have g := quarter_grows ha hn h0 h1
-  show quarterSsWages.run [a, n, q] = _
+  show quarterSsWages.run [a, n, q, b] = _
   rw [quarterSs_eval, Own.quarterSsWages, ← paidBy_same ha hn h0 (Int.le_trans h1 (by decide)), ← paidBy_same ha hn (Int.le_add_one h0) (Int.add_le_add_right h1 1), upTo_eq, upTo_eq]; omega
-theorem quarterRtWages_fixed : Fixes quarterRtWages Own.quarterStateWages := fixes fun a ha _ n hn _ q h0 h1 => by
+theorem quarterRtWages_fixed : Fixes quarterRtWages Own.quarterStateWages := fixes fun a ha _ n hn _ q h0 h1 b _ _ => by
   have g := quarter_grows ha hn h0 h1
-  show quarterRtWages.run [a, n, q] = _
+  show quarterRtWages.run [a, n, q, b] = _
   rw [quarterRt_eval, Own.quarterStateWages, ← paidBy_same ha hn h0 (Int.le_trans h1 (by decide)), ← paidBy_same ha hn (Int.le_add_one h0) (Int.add_le_add_right h1 1), upTo_eq, upTo_eq]; omega
-theorem futaWages_fixed : Fixes futaWages Own.futaWages := by inputs a; law [Own.futaWages]
+theorem futaWages_fixed : Fixes futaWages Own.futaWages := by inputs a b; law [Own.futaWages]
 
 theorem ssQuarter_fixed : Fixes ssQuarter Own.ssQuarter := by inputs w; law [Own.ssQuarter]
 theorem medicareQuarter_fixed : Fixes medicareQuarter Own.medicareQuarter := by inputs w; law [Own.medicareQuarter]
@@ -101,14 +102,14 @@ theorem in_range {a n i : Int} (ha : 0 ≤ a) (hn : 1 ≤ n) (h0 : 0 ≤ i) (hi 
   obtain ⟨q0, _, _⟩ := split_facts ha hn
   rw [pay_eval, paid_eval]; omega
 
-theorem yearSs_fixed : Fixes yearSs Own.ssWithheld := fixes fun a ha hA n hn _ => by
-  show yearSs.run [a, n] = _
+theorem yearSs_fixed : Fixes yearSs Own.ssWithheld := fixes fun a ha hA n hn _ b hb hB => by
+  show yearSs.run [a, n, b] = _
   rw [yearSs_eval]; refine total_same _ fun i hi => ?_
   have h0 : (0 : Int) ≤ i := by omega
   have h1 : (i : Int) < n := by omega
   obtain ⟨p1, p2, p3, p4⟩ := in_range ha hn h0 h1
-  rw [show ssEmployee.run [payOf.run [a, n, i], paidBefore.run [a, n, i]] = _ from
-    FederalPayroll.ssEmployee_fixed.at _ p1 (Int.le_trans p2 hA) _ p3 (Int.le_trans p4 (Int.le_trans hA (by decide))), pay_same ha hn h0 h1, paid_same ha hn h0 (Int.le_of_lt h1)]
+  rw [show ssEmployee.run [payOf.run [a, n, i], paidBefore.run [a, n, i] + b] = _ from
+    FederalPayroll.ssEmployee_fixed.at _ p1 (Int.le_trans p2 hA) _ (Int.add_nonneg p3 hb) (Int.le_trans (Int.add_le_add (Int.le_trans p4 hA) hB) (by decide)), pay_same ha hn h0 h1, paid_same ha hn h0 (Int.le_of_lt h1)]
 theorem yearMedicare_fixed : Fixes yearMedicare Own.medicareWithheld := fixes fun a ha hA n hn _ => by
   show yearMedicare.run [a, n] = _
   rw [yearMedicare_eval]; refine total_same _ fun i hi => ?_
@@ -116,14 +117,14 @@ theorem yearMedicare_fixed : Fixes yearMedicare Own.medicareWithheld := fixes fu
   have h1 : (i : Int) < n := by omega
   obtain ⟨p1, p2, _, _⟩ := in_range ha hn h0 h1
   rw [show medicareEmployee.run [payOf.run [a, n, i]] = _ from FederalPayroll.medicareEmployee_fixed.at _ p1 (Int.le_trans p2 hA), pay_same ha hn h0 h1]
-theorem yearAdditional_fixed : Fixes yearAdditional Own.additionalWithheld := fixes fun a ha hA n hn _ => by
-  show yearAdditional.run [a, n] = _
+theorem yearAdditional_fixed : Fixes yearAdditional Own.additionalWithheld := fixes fun a ha hA n hn _ b hb hB => by
+  show yearAdditional.run [a, n, b] = _
   rw [yearAdditional_eval]; refine total_same _ fun i hi => ?_
   have h0 : (0 : Int) ≤ i := by omega
   have h1 : (i : Int) < n := by omega
   obtain ⟨p1, p2, p3, p4⟩ := in_range ha hn h0 h1
-  rw [show additionalMedicare.run [payOf.run [a, n, i], paidBefore.run [a, n, i]] = _ from
-    FederalPayroll.additionalMedicare_fixed.at _ p1 (Int.le_trans p2 hA) _ p3 (Int.le_trans p4 (Int.le_trans hA (by decide))), pay_same ha hn h0 h1, paid_same ha hn h0 (Int.le_of_lt h1)]
+  rw [show additionalMedicare.run [payOf.run [a, n, i], paidBefore.run [a, n, i] + b] = _ from
+    FederalPayroll.additionalMedicare_fixed.at _ p1 (Int.le_trans p2 hA) _ (Int.add_nonneg p3 hb) (Int.le_trans (Int.add_le_add (Int.le_trans p4 hA) hB) (by decide)), pay_same ha hn h0 h1, paid_same ha hn h0 (Int.le_of_lt h1)]
 theorem yearIncomeTax_fixed : Fixes yearIncomeTax Own.incomeTaxWithheld := fixes fun a ha hA n hn hN s s0 s1 b b0 b1 o o0 o1 d d0 d1 c c0 c1 e e0 e1 => by
   show sumTo (fun i => federalWithholding.run [payOf.run [a, n, i], n, s, b, o, d, c, e, 0]) n.toNat = _
   refine total_same _ fun i hi => ?_
@@ -134,10 +135,11 @@ theorem yearIncomeTax_fixed : Fixes yearIncomeTax Own.incomeTaxWithheld := fixes
     FederalWithholding.withholding_fixed.at _ p1 (Int.le_trans p2 hA) n hn hN s s0 s1 b b0 b1 o o0 o1 d d0 d1 c c0 c1 e e0 e1 0 (by decide) (by decide), pay_same ha hn h0 h1]
 
 theorem acaYear_fixed : Fixes acaYear Own.noCoverageYear := by
-  inputs n keeping aleTest acaNoOffer
+  inputs n average months keeping aleTest acaNoOffer
   known FederalIncome.aleTest_fixed FederalIncome.acaNoOffer_fixed
   unfold Own.noCoverageYear FederalIncome.Own.isLarge FederalIncome.Own.employeeHours
-  generalize FederalIncome.Own.noCoverage n 0 = p
+  rw [Int.mul_comm (FederalIncome.Own.noCoverage n 0) months]
+  generalize months * FederalIncome.Own.noCoverage n 0 = p
   law []
 
 end Agreement.BusinessPayroll

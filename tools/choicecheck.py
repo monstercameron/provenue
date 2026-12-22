@@ -68,6 +68,7 @@ def check(registry, rules, plans):
 
     def origin(x, env):
         if isinstance(x, str): return "number" if re.fullmatch(r"-?\d+", x) else env.get(x, "")
+        if x and x[0] in ("+", "-", "min", "max") and all(origin(y, {}) == "number" for y in x[1:]): return "number"  # a plan writes 2 as 1 + 1
         if x and x[0].startswith("if"):
             found = {origin(y, env) for y in x[3:]}
             return found.pop() if len(found) == 1 else None
@@ -108,7 +109,7 @@ if __name__ == "__main__":
     # Planted faults: a check that finds nothing must be able to find something.
     plant = "Planted|rule|x:0:1|"
     registry = '\n\t\tName: "A"\n{Name: "place", Unit: "choice:x,y"}\n\t\tName: "Planted"\n{Name: "p", Unit: "choice:y,x"}\n'
-    for body in ("(call A p)", "(let q p (call A q))", "(call A (+ p 0))", "(call A (min p 1))", "(call A (if== p 1 p 0))"):
+    for body in ("(call A p)", "(let q p (call A q))", "(call A (+ p 0))", "(call A (min p 1))", "(call A (if== p 1 p 0))", "(call A (+ 1 (min p 1)))"):
         if not check(registry, plant + body, "")[2]: bad.append(f"the check misses the planted fault {body}")
     if not check(registry.replace("y,x", "z"), "", "plan|P|\ninput|p|0|1\nstep|q||p\nstep|a||(call A p)\nstep|b||(call Planted q)\n")[2]: bad.append("the check misses the planted fault in a plan")
     registry = '\n\t\tName: "A"\n{Name: "s", Unit: "choice:x,y or w"}\n\t\tName: "Planted"\n{Name: "p", Unit: "choice:x or w,y"}\n'

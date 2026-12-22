@@ -165,10 +165,22 @@ func TestBooks(t *testing.T) {
 		}
 		three := Money(0)
 		for _, x := range c.incomeTaxes(c.Profit()) {
-			three += 3 * x.instalment
+			three += x.estimates - x.instalment
 		}
 		if booked+three != Money(taxes) {
 			t.Errorf("%v: income taxes booked %s, the rule says %s", p, booked+three, Money(taxes))
+		}
+	}
+}
+
+// TestEstimatesUseLastYear checks the fourth estimated payments against figures worked by hand from last year's $298,000: Florida takes 5.5% of $248,000 and the
+// United States 21% of the $284,360 that are left. This year's profit must not change them.
+func TestEstimatesUseLastYear(t *testing.T) {
+	c := newCompany(t)
+	for _, profit := range []Money{0, 100_000_00, 312_000_00, 900_000_00} {
+		x := c.incomeTaxes(profit)
+		if x[0].instalment != 14_928_90 || x[1].instalment != 3_410_00 || x[0].estimates != 59_715_60 || x[1].estimates != 13_640_00 {
+			t.Errorf("profit %v: payments %v and %v, in all %v and %v", profit, x[0].instalment, x[1].instalment, x[0].estimates, x[1].estimates)
 		}
 	}
 }
@@ -325,7 +337,8 @@ func TestJobPrice(t *testing.T) {
 			if q.Piece > q.Job.PieceCost && left(q, q.Piece-1) >= wanted {
 				t.Errorf("month %d, wanted %s: a cent less than %s is enough too", month, wanted, q.Piece)
 			}
-			one, err := tax.ComputeSale(tax.SaleInput{Kind: tax.Goods, Price: q.Piece, Place: tax.Elsewhere})
+			one, err := tax.ComputeSale(tax.SaleInput{Kind: tax.Goods, Price: q.Piece, Place: tax.Elsewhere,
+				Answers: map[string]tax.Answer{"otherRate": tax.No, "elsewhere": tax.No, "itemsWrong": tax.No, "prepaid": tax.No}})
 			must(t, err)
 			if q.SalesTax != one.Tax*Money(q.Job.Pieces) || q.Total != q.Net+q.SalesTax {
 				t.Errorf("month %d, wanted %s: sales tax %s, but one piece bears %s", month, wanted, q.SalesTax, one.Tax)

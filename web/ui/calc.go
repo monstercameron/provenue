@@ -3,6 +3,7 @@ package ui
 import (
 	"context"
 	"errors"
+	"strings"
 
 	"github.com/monstercameron/GoWebFrameWerks/app"
 	"github.com/monstercameron/GoWebFrameWerks/h"
@@ -12,12 +13,25 @@ import (
 	"github.com/monstercameron/GoWebFrameWidgets/widgets"
 
 	"github.com/monstercameron/provenue/api"
+	"github.com/monstercameron/provenue/tax"
 )
 
 // problem says in plain words why there is no answer.
 type problem struct {
 	Title string `json:"title"`
 	Text  string `json:"text"`
+	// Questions is set when answers stand between the reader and an amount. It holds the state of every question that the case raises.
+	Questions map[string]string `json:"questions,omitempty"`
+}
+
+// onlyOpen reports whether nothing is wrong except that questions are open.
+func (p *problem) onlyOpen() bool {
+	for _, state := range p.Questions {
+		if state == tax.OutOfScope {
+			return false
+		}
+	}
+	return len(p.Questions) > 0
 }
 
 // explainProblem turns an error of the service into words for the reader. For a number outside the range covered by the proofs it asks the service
@@ -30,6 +44,12 @@ func explainProblem(ctx context.Context, err error) *problem {
 	switch se.Code {
 	case "out_of_range":
 		return rangeProblem(ctx, se)
+	case api.CodeQuestions:
+		p := &problem{Title: "We cannot work this out", Text: strings.TrimPrefix(se.Message, "tax: "), Questions: se.FieldErrors()}
+		if p.onlyOpen() {
+			p.Title, p.Text = "Answer the questions first", "The law makes the tax depend on facts that we cannot see. The amount appears when you have answered the questions about this case."
+		}
+		return p
 	case "invalid_input":
 		return &problem{Title: "This cannot be computed", Text: se.Message}
 	}
@@ -170,7 +190,11 @@ func (c *calc[In, Out]) status() h.Node {
 }
 
 func problemNode(ctx context.Context, p *problem) h.Node {
-	return widgets.Alert(ctx, widgets.AlertOpts{Tone: widgets.ToneDanger, Variant: widgets.AlertAccent, Title: kit.Lit(p.Title), Text: kit.Lit(p.Text)})
+	tone := widgets.ToneDanger
+	if p.onlyOpen() {
+		tone = widgets.ToneInfo
+	}
+	return widgets.Alert(ctx, widgets.AlertOpts{Tone: tone, Variant: widgets.AlertAccent, Title: kit.Lit(p.Title), Text: kit.Lit(p.Text)})
 }
 
 // submitButton is the main button of a form. Before the program has started in the browser it says so and does nothing.

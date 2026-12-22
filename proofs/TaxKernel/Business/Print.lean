@@ -1,6 +1,7 @@
 import TaxKernel.Print
 import TaxKernel.Business.Plans
 import TaxKernel.Business.Places
+import TaxKernel.Business.Calendar
 /-!
 # Printing plans as Go
 
@@ -100,8 +101,13 @@ def Plan.goTable (p : Plan) : String :=
 
 /-- The questions behind a refusal, for the user interface. -/
 def goScope (plan : String) (qs : List ScopeQuestion) : String :=
-  s!"// {plan}Scope lists the questions that {plan}Plan asks before it answers. Yes, and no answer, are refused.\nvar {plan}Scope = []ScopeQuestion\{\n" ++
+  s!"// {plan}Scope lists the questions that {plan}Plan asks before it answers. No answer is refused, and so is yes, except where Refusal is empty: there the answer decides whether one line is due.\nvar {plan}Scope = []ScopeQuestion\{\n" ++
   String.join (qs.map fun q => s!"\t\{ID: {goStr q.id}, Group: {goStr q.group},\n\t\tQuestion: {goStr q.question},\n\t\tRefusal: {goStr q.refusal},\n\t\tCite: {goStr q.cite},\n\t\tSource: {goStr q.source}, Quote: {goStr q.quote}},\n") ++ "}\n"
+
+/-- The conditions that a plan neither asks nor decides, with the rules of the lines that rest on them. -/
+def goOpen (plan : String) (cs : List (Condition × List String)) : String :=
+  s!"\t{goStr plan}: \{\n" ++ String.join (cs.map fun (c, rules) =>
+    s!"\t\t\{Rules: []string\{{", ".intercalate (rules.map goStr)}},\n\t\t\tCondition: Condition\{Text: {goStr c.text}, Cite: {goStr c.cite},\n\t\t\t\tSource: {goStr c.source}, Quote: {goStr c.quote}}},\n") ++ "\t},\n"
 
 /-! ## The second text, for the comparison -/
 
@@ -124,5 +130,29 @@ def goPlaces : String :=
   "// placeTable has one row for every label of every place. Chart is the row of the Property Appraiser's millage chart, or -1 when the label does not name a single row.\nvar placeTable = []foundPlace{\n" ++
   String.join (Lookup.map fun f => s!"\t\{{goStr f.label}, {f.zone}, {match f.row with | some k => toString k | none => "-1"}},\n") ++ "}\n"
 def placeLines : String := String.join (Lookup.map fun f => bar [f.label, toString f.zone, match f.row with | some k => toString k | none => "-1"])
+
+/-! ## The calendar -/
+
+def Applies.go : Applies → String
+  | .always => ""
+  | .lines rs => s!" Rules: []string\{{", ".intercalate (rs.map goStr)}},"
+  | .choice i vs => s!" Input: {goStr i}, Values: []int64\{{", ".intercalate (vs.map toString)}},"
+  | .given i => s!" Input: {goStr i},"
+def Applies.line : Applies → String
+  | .always => "always"
+  | .lines rs => " ".intercalate ("rules" :: rs)
+  | .choice i vs => " ".intercalate ("input" :: i :: vs.map toString)
+  | .given i => "input " ++ i
+/-- The due dates for one tax year, one element for each date. -/
+def goCalendar (y : Int) : String :=
+  s!"// DueDates lists the returns and payments for the taxes of {y}, in the order of the calendar in proofs/TaxKernel/Business/Calendar.lean.\nvar DueDates = []DueDate\{\n" ++
+  String.join (Returns.flatMap fun e => (e.dates y).map fun (x, due, pay) =>
+    s!"\t\{Form: {goStr e.form}, What: {goStr e.what}, Government: {goStr e.gov.text},\n\t\tLawDay: {goStr x.iso}, Due: {goStr due.iso}, PayBy: {goStr pay.iso},{e.applies.go}\n\t\tLaw: {goStr e.law.cite}, MovedBy: {goStr ("; ".intercalate (e.move.passages.map (·.cite)).eraseDups)}, Note: {goStr e.move.note}},\n") ++ "}\n"
+/-- The same dates in another form, to compare the printed Go table with. -/
+def calendarLines (y : Int) : String := String.join (Returns.flatMap fun e => (e.dates y).map fun (x, due, pay) =>
+  bar [e.form, e.what, e.gov.text, x.iso, due.iso, pay.iso, e.applies.line, e.law.cite])
+/-- Every passage behind the calendar with what it is for. `tools/lawcheck.py` compares them with the archived law. -/
+def calendarPassages : List (String × Passage) :=
+  (Returns.flatMap fun e => (e.form, e.law) :: e.move.passages.map (e.form, ·)) ++ (dcHolidays ++ floridaHolidays).map fun h => (h.name, h.law)
 
 end TaxKernel.Business

@@ -22,6 +22,7 @@ var planTypes = map[string]struct {
 	"Sale":             {SalePlan{}, saleSteps},
 	"Closing":          {ClosingPlan{}, closingSteps},
 	"PropertyBill":     {PropertyBillPlan{}, propertyBillSteps},
+	"EstimatedTax":     {EstimatedTaxPlan{}, estimatedTaxSteps},
 	"PayrollYear":      {PayrollYearPlan{}, payrollYearSteps},
 	"BusinessYear":     {BusinessYearPlan{}, businessYearSteps},
 	"FreelancerReturn": {FreelancerReturnPlan{}, freelancerReturnSteps},

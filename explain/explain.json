@@ -56,6 +56,14 @@
     "why": "2 x $4,300 = $8,600 and 3 x $4,300 = $12,900. The equality explains the IRS \"computational bridge\" between the two forms and cross-checks three constants.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Withholding.lean"
+   },
+   {
+    "name": "paycheck_adds_up",
+    "title": "A paycheck adds up. A 401(k) deferral lowers the income tax base, an exempt Form W-4 ends income tax withholding, and neither touches the other taxes",
+    "says": "for every accepted paycheck with gross pay w and deferral k, the income tax withheld is the one for a paycheck of w - k, or zero if the employee claims exemption (e is not 0); the Social Security, Medicare and Additional Medicare lines and all four employer taxes are those for w, so the employer's total is EmployerPayrollTaxes of the gross pay and depends neither on k nor on e. Take-home pay is gross pay less the deferral less the tax withheld, or zero if the taxes are higher. Without a deferral and an exemption, \"withheld\" is PaycheckTaxesWithheld and take-home pay is NetPay.",
+    "why": "one number used to serve as gross pay and as the base of every tax. With a deferral either the income tax was too high or the Social Security tax too low (review 003, point 23). An earlier version of this theorem was false: the plan had no place for an employee who claims exemption and withheld $154.58 instead of $76.50 from $1,000 a week (theorem round 7).",
+    "limits": "traditional deferrals up to the yearly limit of $24,500. Catch-up and Roth contributions, and other benefits taken from pay, are not modelled. Whether the employee may claim exemption is the employee's statement.",
+    "file": "proofs/TaxKernel/Business/Cases.lean"
    }
   ],
   "constants": [
@@ -2851,6 +2859,14 @@
     "why": "a threshold like this is a cliff, not an exemption: the last cent of wages brings $459 of tax. A household that hires near the line should know before December.",
     "limits": "pay to a spouse, a child under 21 and, in most cases, a parent or a worker under 18 is left out by law. The $3,000 is for each worker, the $1,000 for all workers together.",
     "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
+    "name": "paycheck_adds_up",
+    "title": "A paycheck adds up. A 401(k) deferral lowers the income tax base, an exempt Form W-4 ends income tax withholding, and neither touches the other taxes",
+    "says": "for every accepted paycheck with gross pay w and deferral k, the income tax withheld is the one for a paycheck of w - k, or zero if the employee claims exemption (e is not 0); the Social Security, Medicare and Additional Medicare lines and all four employer taxes are those for w, so the employer's total is EmployerPayrollTaxes of the gross pay and depends neither on k nor on e. Take-home pay is gross pay less the deferral less the tax withheld, or zero if the taxes are higher. Without a deferral and an exemption, \"withheld\" is PaycheckTaxesWithheld and take-home pay is NetPay.",
+    "why": "one number used to serve as gross pay and as the base of every tax. With a deferral either the income tax was too high or the Social Security tax too low (review 003, point 23). An earlier version of this theorem was false: the plan had no place for an employee who claims exemption and withheld $154.58 instead of $76.50 from $1,000 a week (theorem round 7).",
+    "limits": "traditional deferrals up to the yearly limit of $24,500. Catch-up and Roth contributions, and other benefits taken from pay, are not modelled. Whether the employee may claim exemption is the employee's statement.",
+    "file": "proofs/TaxKernel/Business/Cases.lean"
    }
   ],
   "constants": [
@@ -2987,6 +3003,14 @@
     "why": "a threshold like this is a cliff, not an exemption: the last cent of wages brings $459 of tax. A household that hires near the line should know before December.",
     "limits": "pay to a spouse, a child under 21 and, in most cases, a parent or a worker under 18 is left out by law. The $3,000 is for each worker, the $1,000 for all workers together.",
     "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
+    "name": "paycheck_adds_up",
+    "title": "A paycheck adds up. A 401(k) deferral lowers the income tax base, an exempt Form W-4 ends income tax withholding, and neither touches the other taxes",
+    "says": "for every accepted paycheck with gross pay w and deferral k, the income tax withheld is the one for a paycheck of w - k, or zero if the employee claims exemption (e is not 0); the Social Security, Medicare and Additional Medicare lines and all four employer taxes are those for w, so the employer's total is EmployerPayrollTaxes of the gross pay and depends neither on k nor on e. Take-home pay is gross pay less the deferral less the tax withheld, or zero if the taxes are higher. Without a deferral and an exemption, \"withheld\" is PaycheckTaxesWithheld and take-home pay is NetPay.",
+    "why": "one number used to serve as gross pay and as the base of every tax. With a deferral either the income tax was too high or the Social Security tax too low (review 003, point 23). An earlier version of this theorem was false: the plan had no place for an employee who claims exemption and withheld $154.58 instead of $76.50 from $1,000 a week (theorem round 7).",
+    "limits": "traditional deferrals up to the yearly limit of $24,500. Catch-up and Roth contributions, and other benefits taken from pay, are not modelled. Whether the employee may claim exemption is the employee's statement.",
+    "file": "proofs/TaxKernel/Business/Cases.lean"
    }
   ],
   "constants": [
@@ -3103,6 +3127,14 @@
     "file": "proofs/TaxKernel/Federal/Special.lean"
    },
    {
+    "name": "paycheck_adds_up",
+    "title": "A paycheck adds up. A 401(k) deferral lowers the income tax base, an exempt Form W-4 ends income tax withholding, and neither touches the other taxes",
+    "says": "for every accepted paycheck with gross pay w and deferral k, the income tax withheld is the one for a paycheck of w - k, or zero if the employee claims exemption (e is not 0); the Social Security, Medicare and Additional Medicare lines and all four employer taxes are those for w, so the employer's total is EmployerPayrollTaxes of the gross pay and depends neither on k nor on e. Take-home pay is gross pay less the deferral less the tax withheld, or zero if the taxes are higher. Without a deferral and an exemption, \"withheld\" is PaycheckTaxesWithheld and take-home pay is NetPay.",
+    "why": "one number used to serve as gross pay and as the base of every tax. With a deferral either the income tax was too high or the Social Security tax too low (review 003, point 23). An earlier version of this theorem was false: the plan had no place for an employee who claims exemption and withheld $154.58 instead of $76.50 from $1,000 a week (theorem round 7).",
+    "limits": "traditional deferrals up to the yearly limit of $24,500. Catch-up and Roth contributions, and other benefits taken from pay, are not modelled. Whether the employee may claim exemption is the employee's statement.",
+    "file": "proofs/TaxKernel/Business/Cases.lean"
+   },
+   {
     "name": "freelancer_correct",
     "title": "If the engine answers, every line is what the 2026 forms say",
     "says": "take the five amounts of any accepted input: receipts, expenses, estimated tax, health insurance premiums and SEP contribution. Round them to whole dollars and work through `returnByForms`, which is written from the forms in plain arithmetic and uses none of the kernel's rules or rounding functions. Each of the 30 lines of the engine's answer is that number of dollars: receipts, expenses, profit, the lines of Schedule SE, the SEP limit, the SEP and health insurance deductions, adjusted gross income, business income, the standard deduction, both limits of the business income deduction, taxable income, income tax, the other taxes, total, overpayment and balance due.",
@@ -3181,10 +3213,18 @@
    {
     "name": "estimates_listed",
     "title": "Which amounts are estimates",
-    "says": "on a paycheck the estimates are the employer's four taxes, their total and the cost that includes it. A sale, a purchase, a property tax bill and a year of payroll have none. In the business year they are the sales, room and food taxes, which are computed on the year's total instead of each receipt, and the totals of money collected that include them; the business's and the owner's own taxes are not among them.",
+    "says": "on a paycheck the estimates are the employer's four taxes, their total and the cost that includes it. A sale, a purchase, a property tax bill, a year of payroll and the estimated payments of a corporation have none: a payment on account is fixed when it is due. In the business year they are the sales, room and food taxes, which are computed on the year's total instead of each receipt, and the totals of money collected that include them; the business's and the owner's own taxes are not among them.",
     "why": "the reader sees this mark. The list is written out here so that it cannot change unnoticed.",
     "limits": "",
     "file": "proofs/TaxKernel/Business/Correct.lean"
+   },
+   {
+    "name": "deferral_example",
+    "title": "The reviewer's paycheck: $1,000 a week with $100 for the 401(k) plan",
+    "says": "single, no year-to-date pay, a Florida rate of 2.7%: $66.08 income tax, $62.00 Social Security, $14.50 Medicare, take-home pay $757.42; the employer owes $62.00, $14.50, $6.00 of FUTA and $27.00 to Florida. A deferral above the gross pay is refused.",
+    "why": "these amounts were worked out by the reviewer from the archived publications and not by this program (research/reviews/003-reading-of-the-law.md, point 23).",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Cases.lean"
    }
   ],
   "constants": [
@@ -4613,11 +4653,19 @@
    },
    {
     "name": "acaYear_correct",
-    "title": "The yearly payment for not offering health coverage starts at 50 employees and is twelve monthly payments",
-    "says": "with n full-time employees in every month, nothing is due below 50; from 50 on it is twelve times the monthly payment, each month rounded to the cent.",
-    "why": "the size test looks at last year and the payment at each month of this year. This states the simple case where both are the same.",
-    "limits": "the amounts of 2026.",
+    "title": "No health coverage payment without a certified employee, and none below an average of 50 last year",
+    "says": "with n full-time employees in each of m months with a certified employee and an average of a last year, the payment is zero if m is zero, zero if a is below 50, zero if n is at most 30, and otherwise m times the payment for one month, rounded to the cent. Fifty employees and no certified employee: nothing. The same employer with twelve such months: $66,800.04.",
+    "why": "the first version asked for one headcount and charged twelve months. It took this year's payroll for last year's average and never asked whether anybody had a subsidized plan, so it charged $66,800.04 to an employer that owed nothing (review 005, finding 1).",
+    "limits": "the amounts of 2026; the same number of full-time employees in each of the months; no transition or seasonal worker relief (IRC 4980H(c)(2)(B)). An employer that offers coverage which is too expensive or too thin can owe the other payment, AcaPaymentInadequateCoverage.",
     "file": "proofs/TaxKernel/Business/Payroll.lean"
+   },
+   {
+    "name": "coverage_payment_needs_facts",
+    "title": "The payment for not offering health coverage is an amount only if its facts were stated",
+    "says": "in every answer for a business year, the payment is zero if coverage is offered, if the user stated no month with a certified employee or did not state the months, if last year's average was not stated or is below 50, or if the number of full-time employees was not stated. In every other case it is the number of months times the payment for one month.",
+    "why": "the plan used to charge $66,800.04 to an employer with 50 employees and nobody in a subsidized plan (review 005, finding 1). Here every way to an amount passes through the facts that the statute names. The answer says in a sentence what was not stated (`duties_are_the_law` lists when the line is there, and the plan's sentences say why it is not).",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Cases.lean"
    }
   ],
   "constants": [
@@ -4875,6 +4923,14 @@
     "why": "rounding the two parts separately can differ from the tax on the receipt by a cent, and the difference would sit in the books unexplained.",
     "limits": "",
     "file": "proofs/TaxKernel/MiamiDade/Combined.lean"
+   },
+   {
+    "name": "invoice_correct",
+    "title": "The $5,000 limit counts for each item on an invoice, not for the invoice",
+    "says": "the tax on an invoice is the nearest cent to 6% of the total plus 1% of its surtaxed part. For one item it is MiamiDadeSalesTax for a single item, and with everything surtaxed it is MiamiDadeSalesTax without the limit. Two items of $3,000 owe $420.00, while one item of $6,000 owes $410.00. State part and county part add up to the tax.",
+    "why": "the business layer took one price for a whole invoice, so two items of $3,000 were taxed as one of $6,000 and $10 too little was collected (review 003, point 20).",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Sales.lean"
    }
   ],
   "constants": [
@@ -5067,6 +5123,14 @@
     "why": "`corporate_order` proves this for the rules. This theorem says that the plan passes them the same profit and the same fraction, so that the lines on the screen belong together.",
     "limits": "",
     "file": "proofs/TaxKernel/Business/Cases.lean"
+   },
+   {
+    "name": "estimates_safe",
+    "title": "The four estimated payments of a corporation are based on last year, and no result of this year makes one of them short",
+    "says": "for every accepted input, each federal payment is at least a quarter of the smaller of last year's tax p and this year's tax c, for every c; the Florida payments up to date n reach n quarters of the smaller of 90% of this year's tax t and the tax on last year's income at this year's rate, for every t, and add up to the latter. The plan refuses a corporation without a full year and its returns before this one, one whose last return showed no tax, and one with $1,000,000 or more of income in one of the last three years.",
+    "why": "the choice of the year was made in ordinary code. Here it is a theorem about all possible outcomes, which this year's profit so far does not satisfy. A test may miss the wrong year; this statement would be false.",
+    "limits": "a large corporation needs an estimate of this year's tax (`corpInstallment_sum`).",
+    "file": "proofs/TaxKernel/Business/Cases.lean"
    }
   ],
   "constants": [
@@ -5138,10 +5202,18 @@
    {
     "name": "estimates_listed",
     "title": "Which amounts are estimates",
-    "says": "on a paycheck the estimates are the employer's four taxes, their total and the cost that includes it. A sale, a purchase, a property tax bill and a year of payroll have none. In the business year they are the sales, room and food taxes, which are computed on the year's total instead of each receipt, and the totals of money collected that include them; the business's and the owner's own taxes are not among them.",
+    "says": "on a paycheck the estimates are the employer's four taxes, their total and the cost that includes it. A sale, a purchase, a property tax bill, a year of payroll and the estimated payments of a corporation have none: a payment on account is fixed when it is due. In the business year they are the sales, room and food taxes, which are computed on the year's total instead of each receipt, and the totals of money collected that include them; the business's and the owner's own taxes are not among them.",
     "why": "the reader sees this mark. The list is written out here so that it cannot change unnoticed.",
     "limits": "",
     "file": "proofs/TaxKernel/Business/Correct.lean"
+   },
+   {
+    "name": "deferral_example",
+    "title": "The reviewer's paycheck: $1,000 a week with $100 for the 401(k) plan",
+    "says": "single, no year-to-date pay, a Florida rate of 2.7%: $66.08 income tax, $62.00 Social Security, $14.50 Medicare, take-home pay $757.42; the employer owes $62.00, $14.50, $6.00 of FUTA and $27.00 to Florida. A deferral above the gross pay is refused.",
+    "why": "these amounts were worked out by the reviewer from the archived publications and not by this program (research/reviews/003-reading-of-the-law.md, point 23).",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Cases.lean"
    }
   ],
   "constants": [
@@ -5272,9 +5344,9 @@
    {
     "name": "closing_total",
     "title": "Buying property: which taxes, and what they add up to",
-    "says": "for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt, taken as new debt that is fully secured by the property; and the amount withheld is ForeignSellerWithholding if the seller is a foreign person, otherwise zero.",
-    "why": "MiamiDadeDeedTax was proved on the county's official examples with and without the surtax. The plan must agree with it.",
-    "limits": "",
+    "says": "for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt, plus the stamp tax on a separate unsecured note; and the amount withheld is ForeignSellerWithholding if the seller is a foreign person, otherwise zero.",
+    "why": "MiamiDadeDeedTax was proved on the county's official examples with and without the surtax. The plan must agree with it. A note beside the mortgage was left out before (review 003, point 22).",
+    "limits": "every party to the documents can be made to pay the stamp taxes; the plan shows them as the buyer's. One note only: the limit of $2,450 counts for each document.",
     "file": "proofs/TaxKernel/Business/Cases.lean"
    }
   ],
@@ -5313,6 +5385,14 @@
     "why": "all inputs and results are copied from the form. Three of the four amounts are not whole hundreds, so they test that a started $100 counts in full.",
     "limits": "the last amount is the form's example for the sale of an interest in a conduit entity, a company that received the real property without full payment. Such a sale is taxed at 70 cents also in Miami-Dade (s. 201.02(1)(b)2., Fla. Stat.). Our Miami-Dade deed rules are about deeds and do not cover it.",
     "file": "proofs/TaxKernel/Florida/Documents.lean"
+   },
+   {
+    "name": "closing_total",
+    "title": "Buying property: which taxes, and what they add up to",
+    "says": "for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt, plus the stamp tax on a separate unsecured note; and the amount withheld is ForeignSellerWithholding if the seller is a foreign person, otherwise zero.",
+    "why": "MiamiDadeDeedTax was proved on the county's official examples with and without the surtax. The plan must agree with it. A note beside the mortgage was left out before (review 003, point 22).",
+    "limits": "every party to the documents can be made to pay the stamp taxes; the plan shows them as the buyer's. One note only: the limit of $2,450 counts for each document.",
+    "file": "proofs/TaxKernel/Business/Cases.lean"
    }
   ],
   "constants": [
@@ -5361,9 +5441,9 @@
    {
     "name": "closing_total",
     "title": "Buying property: which taxes, and what they add up to",
-    "says": "for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt, taken as new debt that is fully secured by the property; and the amount withheld is ForeignSellerWithholding if the seller is a foreign person, otherwise zero.",
-    "why": "MiamiDadeDeedTax was proved on the county's official examples with and without the surtax. The plan must agree with it.",
-    "limits": "",
+    "says": "for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt, plus the stamp tax on a separate unsecured note; and the amount withheld is ForeignSellerWithholding if the seller is a foreign person, otherwise zero.",
+    "why": "MiamiDadeDeedTax was proved on the county's official examples with and without the surtax. The plan must agree with it. A note beside the mortgage was left out before (review 003, point 22).",
+    "limits": "every party to the documents can be made to pay the stamp taxes; the plan shows them as the buyer's. One note only: the limit of $2,450 counts for each document.",
     "file": "proofs/TaxKernel/Business/Cases.lean"
    }
   ],
@@ -5405,17 +5485,33 @@
    },
    {
     "name": "paycheck_adds_up",
-    "title": "A paycheck adds up, and its two totals are the ones proved for a single paycheck",
-    "says": "for every accepted paycheck, \"withheld\" equals the rule PaycheckTaxesWithheld, \"employer tax\" equals EmployerPayrollTaxes without a credit reduction, take-home pay plus the amount withheld is the gross pay whenever the taxes do not exceed it, and the cost to the employer is the gross pay plus the employer's taxes.",
-    "why": "the lines are listed one by one and the totals were proved on composite rules. This says that both are the same sum, so no tax is missing from the list.",
+    "title": "A paycheck adds up. A 401(k) deferral lowers the income tax base, an exempt Form W-4 ends income tax withholding, and neither touches the other taxes",
+    "says": "for every accepted paycheck with gross pay w and deferral k, the income tax withheld is the one for a paycheck of w - k, or zero if the employee claims exemption (e is not 0); the Social Security, Medicare and Additional Medicare lines and all four employer taxes are those for w, so the employer's total is EmployerPayrollTaxes of the gross pay and depends neither on k nor on e. Take-home pay is gross pay less the deferral less the tax withheld, or zero if the taxes are higher. Without a deferral and an exemption, \"withheld\" is PaycheckTaxesWithheld and take-home pay is NetPay.",
+    "why": "one number used to serve as gross pay and as the base of every tax. With a deferral either the income tax was too high or the Social Security tax too low (review 003, point 23). An earlier version of this theorem was false: the plan had no place for an employee who claims exemption and withheld $154.58 instead of $76.50 from $1,000 a week (theorem round 7).",
+    "limits": "traditional deferrals up to the yearly limit of $24,500. Catch-up and Roth contributions, and other benefits taken from pay, are not modelled. Whether the employee may claim exemption is the employee's statement.",
+    "file": "proofs/TaxKernel/Business/Cases.lean"
+   },
+   {
+    "name": "exempt_example",
+    "title": "An employee who claims exemption on Form W-4: $76.50 is withheld from $1,000 a week, not $154.58",
+    "says": "single, weekly pay of $1,000, no pay earlier in the year. With the exemption no income tax is withheld, $76.50 of Social Security and Medicare is, and $923.50 is paid out. Without it $154.58 is withheld.",
+    "why": "both amounts are those of theorem round 7, whose author worked them out from the statute (research/theorem-checks/round-07.md).",
     "limits": "",
     "file": "proofs/TaxKernel/Business/Cases.lean"
    },
    {
     "name": "closing_total",
     "title": "Buying property: which taxes, and what they add up to",
-    "says": "for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt, taken as new debt that is fully secured by the property; and the amount withheld is ForeignSellerWithholding if the seller is a foreign person, otherwise zero.",
-    "why": "MiamiDadeDeedTax was proved on the county's official examples with and without the surtax. The plan must agree with it.",
+    "says": "for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt, plus the stamp tax on a separate unsecured note; and the amount withheld is ForeignSellerWithholding if the seller is a foreign person, otherwise zero.",
+    "why": "MiamiDadeDeedTax was proved on the county's official examples with and without the surtax. The plan must agree with it. A note beside the mortgage was left out before (review 003, point 22).",
+    "limits": "every party to the documents can be made to pay the stamp taxes; the plan shows them as the buyer's. One note only: the limit of $2,450 counts for each document.",
+    "file": "proofs/TaxKernel/Business/Cases.lean"
+   },
+   {
+    "name": "payroll_year_net",
+    "title": "Take-home pay of a year, with 401(k) deferrals",
+    "says": "for every accepted payroll, the year's take-home pay is wages less deferrals less the tax withheld, or zero if that is negative. For ten employees at $1,000 a week who each defer $100 a week, $34,361.60 of income tax, $32,240.00 of Social Security and $7,540.00 of Medicare are withheld and $393,858.40 is left; the employer owes the same $32,240.00 and $7,540.00 as without deferrals. A group that defers more than its pay, or more than the limit, is refused.",
+    "why": "52 paychecks of the example `deferral_example`, times ten. It ties the yearly plan to the single paycheck.",
     "limits": "",
     "file": "proofs/TaxKernel/Business/Cases.lean"
    }
@@ -6371,6 +6467,14 @@
     "why": "this rule once took $309.15 from the exempt employee as well.",
     "limits": "",
     "file": "proofs/TaxKernel/Composite.lean"
+   },
+   {
+    "name": "paycheck_adds_up",
+    "title": "A paycheck adds up. A 401(k) deferral lowers the income tax base, an exempt Form W-4 ends income tax withholding, and neither touches the other taxes",
+    "says": "for every accepted paycheck with gross pay w and deferral k, the income tax withheld is the one for a paycheck of w - k, or zero if the employee claims exemption (e is not 0); the Social Security, Medicare and Additional Medicare lines and all four employer taxes are those for w, so the employer's total is EmployerPayrollTaxes of the gross pay and depends neither on k nor on e. Take-home pay is gross pay less the deferral less the tax withheld, or zero if the taxes are higher. Without a deferral and an exemption, \"withheld\" is PaycheckTaxesWithheld and take-home pay is NetPay.",
+    "why": "one number used to serve as gross pay and as the base of every tax. With a deferral either the income tax was too high or the Social Security tax too low (review 003, point 23). An earlier version of this theorem was false: the plan had no place for an employee who claims exemption and withheld $154.58 instead of $76.50 from $1,000 a week (theorem round 7).",
+    "limits": "traditional deferrals up to the yearly limit of $24,500. Catch-up and Roth contributions, and other benefits taken from pay, are not modelled. Whether the employee may claim exemption is the employee's statement.",
+    "file": "proofs/TaxKernel/Business/Cases.lean"
    }
   ],
   "constants": [
@@ -7319,10 +7423,10 @@
    },
    {
     "name": "paycheck_adds_up",
-    "title": "A paycheck adds up, and its two totals are the ones proved for a single paycheck",
-    "says": "for every accepted paycheck, \"withheld\" equals the rule PaycheckTaxesWithheld, \"employer tax\" equals EmployerPayrollTaxes without a credit reduction, take-home pay plus the amount withheld is the gross pay whenever the taxes do not exceed it, and the cost to the employer is the gross pay plus the employer's taxes.",
-    "why": "the lines are listed one by one and the totals were proved on composite rules. This says that both are the same sum, so no tax is missing from the list.",
-    "limits": "",
+    "title": "A paycheck adds up. A 401(k) deferral lowers the income tax base, an exempt Form W-4 ends income tax withholding, and neither touches the other taxes",
+    "says": "for every accepted paycheck with gross pay w and deferral k, the income tax withheld is the one for a paycheck of w - k, or zero if the employee claims exemption (e is not 0); the Social Security, Medicare and Additional Medicare lines and all four employer taxes are those for w, so the employer's total is EmployerPayrollTaxes of the gross pay and depends neither on k nor on e. Take-home pay is gross pay less the deferral less the tax withheld, or zero if the taxes are higher. Without a deferral and an exemption, \"withheld\" is PaycheckTaxesWithheld and take-home pay is NetPay.",
+    "why": "one number used to serve as gross pay and as the base of every tax. With a deferral either the income tax was too high or the Social Security tax too low (review 003, point 23). An earlier version of this theorem was false: the plan had no place for an employee who claims exemption and withheld $154.58 instead of $76.50 from $1,000 a week (theorem round 7).",
+    "limits": "traditional deferrals up to the yearly limit of $24,500. Catch-up and Roth contributions, and other benefits taken from pay, are not modelled. Whether the employee may claim exemption is the employee's statement.",
     "file": "proofs/TaxKernel/Business/Cases.lean"
    }
   ],
@@ -9555,7 +9659,7 @@
    {
     "name": "payroll_year_settles",
     "title": "A year of payroll for one group: withholding is per employee, the employer's taxes are per return",
-    "says": "for n employees with yearly pay a on p paydays, the Social Security, Medicare and income tax withheld are n times one employee's paychecks added up. The employer's taxes are computed on n times one employee's taxable wages: four quarters for Social Security and Florida, one year for FUTA.",
+    "says": "for n employees with yearly pay a on p paydays, each of whom defers k into a 401(k) plan, the Social Security and Medicare withheld are n times one employee's paychecks added up; the income tax withheld is n times that on a year's pay of a - k. The deferral changes no other tax. An amount b that a predecessor paid to each of them counts against the yearly limits. The employer's taxes are computed on n times one employee's taxable wages: four quarters for Social Security and Florida, one year for FUTA.",
     "why": "this is the correction of the old code, which multiplied one employee's rounded employer taxes by n. `headcount_counterexample` shows the difference.",
     "limits": "",
     "file": "proofs/TaxKernel/Business/Cases.lean"
@@ -9799,9 +9903,9 @@
    {
     "name": "closing_total",
     "title": "Buying property: which taxes, and what they add up to",
-    "says": "for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt, taken as new debt that is fully secured by the property; and the amount withheld is ForeignSellerWithholding if the seller is a foreign person, otherwise zero.",
-    "why": "MiamiDadeDeedTax was proved on the county's official examples with and without the surtax. The plan must agree with it.",
-    "limits": "",
+    "says": "for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt, plus the stamp tax on a separate unsecured note; and the amount withheld is ForeignSellerWithholding if the seller is a foreign person, otherwise zero.",
+    "why": "MiamiDadeDeedTax was proved on the county's official examples with and without the surtax. The plan must agree with it. A note beside the mortgage was left out before (review 003, point 22).",
+    "limits": "every party to the documents can be made to pay the stamp taxes; the plan shows them as the buyer's. One note only: the limit of $2,450 counts for each document.",
     "file": "proofs/TaxKernel/Business/Cases.lean"
    }
   ],
@@ -11119,6 +11223,14 @@
     "why": "the inputs and results are copied from the regulation. In the large case the first installment may use last year's lower tax, and the second makes up for it.",
     "limits": "the regulation says of the first corporation only that it is not large, and prints no income; the theorem covers every income under the limit. For the second it prints monthly incomes that add up to $1,920,000 for 2008. The regulation's own second method, for seasonal income, is not covered by the rule.",
     "file": "proofs/TaxKernel/OfficialExamples.lean"
+   },
+   {
+    "name": "safeInstallment_enough",
+    "title": "Federal payments based on last year are enough for every possible tax of this year",
+    "says": "for last year's tax p and every tax c of this year, four times the payment is at least the smaller of c and p. The payment is also at least what CorporateEstimatedInstallment asks on each of the four dates, if last year counts and the corporation is not large. It is never a cent more than needed: four times the payment is less than p plus four cents.",
+    "why": "the year on which a payment is based used to be chosen in ordinary code, and no test would have noticed the wrong one. \"For every c\" is what makes last year the right choice in December, when this year's tax is still unknown.",
+    "limits": "a corporation whose tax falls may pay less, by the other rule. The annualized and seasonal methods (6655(e)) are not covered.",
+    "file": "proofs/TaxKernel/Business/Estimates.lean"
    }
   ],
   "constants": [
@@ -26778,6 +26890,14 @@
     "why": "it fixes the county rate inside the general Florida rule, so a Miami-Dade business cannot enter the wrong one.",
     "limits": "",
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
+   },
+   {
+    "name": "invoice_correct",
+    "title": "The $5,000 limit counts for each item on an invoice, not for the invoice",
+    "says": "the tax on an invoice is the nearest cent to 6% of the total plus 1% of its surtaxed part. For one item it is MiamiDadeSalesTax for a single item, and with everything surtaxed it is MiamiDadeSalesTax without the limit. Two items of $3,000 owe $420.00, while one item of $6,000 owes $410.00. State part and county part add up to the tax.",
+    "why": "the business layer took one price for a whole invoice, so two items of $3,000 were taxed as one of $6,000 and $10 too little was collected (review 003, point 20).",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Sales.lean"
    }
   ],
   "constants": [
@@ -26921,6 +27041,22 @@
     "why": "charging both is an overcharge of up to 2% on every meal in those cities.",
     "limits": "a city may opt in to the 1% tax by ordinance and referendum. None was found for 2026. The separate county discretionary sales surtax under s. 212.054(2)(a) can still apply.",
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
+   },
+   {
+    "name": "homelessSale_correct",
+    "title": "The 1% tax on a new restaurant: always for 45 days, then by its own projection, and last year's revenue only once there is a last year",
+    "says": "outside the resort-tax cities and for a seller that is no veterans' organization, the rule gives the tax by last year's revenue for an older place; the nearest cent to 1% in the first 45 days, whatever the revenue; and later 1% exactly if the revenue of the first 45 days, times 365 and divided by 45 without rounding, is above $400,000. It gives zero for a veterans' organization and in the cities.",
+    "why": "a new restaurant has no revenue last year. The earlier question about last year's revenue alone made every new restaurant exempt, although it owes the tax from the first day (review 003, point 20).",
+    "limits": "a new place may stop collecting, it need not; the rule takes it that it does. The notices to the tax collector are not checked.",
+    "file": "proofs/TaxKernel/Business/Sales.lean"
+   },
+   {
+    "name": "homelessSale_period",
+    "title": "The two rules for the 1% tax agree, whichever way the age of a restaurant is asked",
+    "says": "for a seller that is no veterans' organization, HomelessTaxOnSale is HomelessDomesticViolenceTax for the collection period that follows from the age: the annual test for an older place, \"first 45 days\" for a new one, and later \"continuing collection\" or \"exempt under the projection\", as HomelessTaxNewBusinessMustContinue decides.",
+    "why": "the two rules were written by different authors at the same time, one from the age and the revenue, the other from the period. Agreement in every case is a check on both.",
+    "limits": "January has periods of its own in the other rule. Here the user enters the revenue of the year before last, which gives the status that is still in force.",
+    "file": "proofs/TaxKernel/Business/Sales.lean"
    }
   ],
   "constants": [
@@ -26949,6 +27085,14 @@
     "why": "rounding the daily average to cents first, as a calculator would, can flip the answer near the edge. The rule multiplies both sides out, and the theorem turns the test into one number an owner can use.",
     "limits": "",
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
+   },
+   {
+    "name": "homelessSale_period",
+    "title": "The two rules for the 1% tax agree, whichever way the age of a restaurant is asked",
+    "says": "for a seller that is no veterans' organization, HomelessTaxOnSale is HomelessDomesticViolenceTax for the collection period that follows from the age: the annual test for an older place, \"first 45 days\" for a new one, and later \"continuing collection\" or \"exempt under the projection\", as HomelessTaxNewBusinessMustContinue decides.",
+    "why": "the two rules were written by different authors at the same time, one from the age and the revenue, the other from the period. Agreement in every case is a check on both.",
+    "limits": "January has periods of its own in the other rule. Here the user enters the revenue of the year before last, which gives the status that is still in force.",
+    "file": "proofs/TaxKernel/Business/Sales.lean"
    }
   ],
   "constants": [
@@ -27475,9 +27619,9 @@
    {
     "name": "closing_total",
     "title": "Buying property: which taxes, and what they add up to",
-    "says": "for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt, taken as new debt that is fully secured by the property; and the amount withheld is ForeignSellerWithholding if the seller is a foreign person, otherwise zero.",
-    "why": "MiamiDadeDeedTax was proved on the county's official examples with and without the surtax. The plan must agree with it.",
-    "limits": "",
+    "says": "for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt, plus the stamp tax on a separate unsecured note; and the amount withheld is ForeignSellerWithholding if the seller is a foreign person, otherwise zero.",
+    "why": "MiamiDadeDeedTax was proved on the county's official examples with and without the surtax. The plan must agree with it. A note beside the mortgage was left out before (review 003, point 22).",
+    "limits": "every party to the documents can be made to pay the stamp taxes; the plan shows them as the buyer's. One note only: the limit of $2,450 counts for each document.",
     "file": "proofs/TaxKernel/Business/Cases.lean"
    }
   ],
@@ -30342,16 +30486,16 @@
   "theorems": [
    {
     "name": "quarters_add_up",
-    "title": "The four quarters of a year add up to the year, whatever the pay schedule",
-    "says": "for any yearly pay and any number of paydays, one employee's quarterly wages add up to the yearly pay, the quarterly Social Security wages to min(pay, $184,500) and the quarterly Florida wages to min(pay, $7,000).",
-    "why": "the limits are yearly and the returns quarterly. If a quarter forgot the pay of the quarters before it, the limit would be applied four times.",
-    "limits": "which payday falls in which quarter is an assumption of the model (see the top of this file). The total does not depend on it.",
+    "title": "The four quarters of a year add up to the year, whatever the pay schedule, and each yearly limit is used once, also when the business changed hands",
+    "says": "for any yearly pay, any number of paydays and any amount b paid earlier in the year by a predecessor, one employee's quarterly wages add up to the yearly pay; the quarterly Social Security wages to what is left of $184,500 after b, at most the pay; and the quarterly Florida wages to what is left of $7,000 after b, at most the pay. If the predecessor paid $184,500 and the successor $10,000, all of the $10,000 is wages and none of it is taxable under either limit.",
+    "why": "the limits are yearly and the returns quarterly. If a quarter forgot the pay of the quarters before it, the limit would be applied four times. The first version of this theorem had no predecessor, and was false for a buyer of a business (research/theorem-checks/round-01.md).",
+    "limits": "which payday falls in which quarter is an assumption of the model (see the top of this file). The total does not depend on it. Whether the seller is a predecessor (substantially all the property of the business or of a separate unit was acquired, and the employee worked there right before) is for the user to say.",
     "file": "proofs/TaxKernel/Business/Payroll.lean"
    },
    {
     "name": "payroll_year_settles",
     "title": "A year of payroll for one group: withholding is per employee, the employer's taxes are per return",
-    "says": "for n employees with yearly pay a on p paydays, the Social Security, Medicare and income tax withheld are n times one employee's paychecks added up. The employer's taxes are computed on n times one employee's taxable wages: four quarters for Social Security and Florida, one year for FUTA.",
+    "says": "for n employees with yearly pay a on p paydays, each of whom defers k into a 401(k) plan, the Social Security and Medicare withheld are n times one employee's paychecks added up; the income tax withheld is n times that on a year's pay of a - k. The deferral changes no other tax. An amount b that a predecessor paid to each of them counts against the yearly limits. The employer's taxes are computed on n times one employee's taxable wages: four quarters for Social Security and Florida, one year for FUTA.",
     "why": "this is the correction of the old code, which multiplied one employee's rounded employer taxes by n. `headcount_counterexample` shows the difference.",
     "limits": "",
     "file": "proofs/TaxKernel/Business/Cases.lean"
@@ -30363,10 +30507,10 @@
   "theorems": [
    {
     "name": "quarters_add_up",
-    "title": "The four quarters of a year add up to the year, whatever the pay schedule",
-    "says": "for any yearly pay and any number of paydays, one employee's quarterly wages add up to the yearly pay, the quarterly Social Security wages to min(pay, $184,500) and the quarterly Florida wages to min(pay, $7,000).",
-    "why": "the limits are yearly and the returns quarterly. If a quarter forgot the pay of the quarters before it, the limit would be applied four times.",
-    "limits": "which payday falls in which quarter is an assumption of the model (see the top of this file). The total does not depend on it.",
+    "title": "The four quarters of a year add up to the year, whatever the pay schedule, and each yearly limit is used once, also when the business changed hands",
+    "says": "for any yearly pay, any number of paydays and any amount b paid earlier in the year by a predecessor, one employee's quarterly wages add up to the yearly pay; the quarterly Social Security wages to what is left of $184,500 after b, at most the pay; and the quarterly Florida wages to what is left of $7,000 after b, at most the pay. If the predecessor paid $184,500 and the successor $10,000, all of the $10,000 is wages and none of it is taxable under either limit.",
+    "why": "the limits are yearly and the returns quarterly. If a quarter forgot the pay of the quarters before it, the limit would be applied four times. The first version of this theorem had no predecessor, and was false for a buyer of a business (research/theorem-checks/round-01.md).",
+    "limits": "which payday falls in which quarter is an assumption of the model (see the top of this file). The total does not depend on it. Whether the seller is a predecessor (substantially all the property of the business or of a separate unit was acquired, and the employee worked there right before) is for the user to say.",
     "file": "proofs/TaxKernel/Business/Payroll.lean"
    },
    {
@@ -30380,7 +30524,7 @@
    {
     "name": "payroll_year_settles",
     "title": "A year of payroll for one group: withholding is per employee, the employer's taxes are per return",
-    "says": "for n employees with yearly pay a on p paydays, the Social Security, Medicare and income tax withheld are n times one employee's paychecks added up. The employer's taxes are computed on n times one employee's taxable wages: four quarters for Social Security and Florida, one year for FUTA.",
+    "says": "for n employees with yearly pay a on p paydays, each of whom defers k into a 401(k) plan, the Social Security and Medicare withheld are n times one employee's paychecks added up; the income tax withheld is n times that on a year's pay of a - k. The deferral changes no other tax. An amount b that a predecessor paid to each of them counts against the yearly limits. The employer's taxes are computed on n times one employee's taxable wages: four quarters for Social Security and Florida, one year for FUTA.",
     "why": "this is the correction of the old code, which multiplied one employee's rounded employer taxes by n. `headcount_counterexample` shows the difference.",
     "limits": "",
     "file": "proofs/TaxKernel/Business/Cases.lean"
@@ -30400,16 +30544,16 @@
   "theorems": [
    {
     "name": "quarters_add_up",
-    "title": "The four quarters of a year add up to the year, whatever the pay schedule",
-    "says": "for any yearly pay and any number of paydays, one employee's quarterly wages add up to the yearly pay, the quarterly Social Security wages to min(pay, $184,500) and the quarterly Florida wages to min(pay, $7,000).",
-    "why": "the limits are yearly and the returns quarterly. If a quarter forgot the pay of the quarters before it, the limit would be applied four times.",
-    "limits": "which payday falls in which quarter is an assumption of the model (see the top of this file). The total does not depend on it.",
+    "title": "The four quarters of a year add up to the year, whatever the pay schedule, and each yearly limit is used once, also when the business changed hands",
+    "says": "for any yearly pay, any number of paydays and any amount b paid earlier in the year by a predecessor, one employee's quarterly wages add up to the yearly pay; the quarterly Social Security wages to what is left of $184,500 after b, at most the pay; and the quarterly Florida wages to what is left of $7,000 after b, at most the pay. If the predecessor paid $184,500 and the successor $10,000, all of the $10,000 is wages and none of it is taxable under either limit.",
+    "why": "the limits are yearly and the returns quarterly. If a quarter forgot the pay of the quarters before it, the limit would be applied four times. The first version of this theorem had no predecessor, and was false for a buyer of a business (research/theorem-checks/round-01.md).",
+    "limits": "which payday falls in which quarter is an assumption of the model (see the top of this file). The total does not depend on it. Whether the seller is a predecessor (substantially all the property of the business or of a separate unit was acquired, and the employee worked there right before) is for the user to say.",
     "file": "proofs/TaxKernel/Business/Payroll.lean"
    },
    {
     "name": "payroll_year_settles",
     "title": "A year of payroll for one group: withholding is per employee, the employer's taxes are per return",
-    "says": "for n employees with yearly pay a on p paydays, the Social Security, Medicare and income tax withheld are n times one employee's paychecks added up. The employer's taxes are computed on n times one employee's taxable wages: four quarters for Social Security and Florida, one year for FUTA.",
+    "says": "for n employees with yearly pay a on p paydays, each of whom defers k into a 401(k) plan, the Social Security and Medicare withheld are n times one employee's paychecks added up; the income tax withheld is n times that on a year's pay of a - k. The deferral changes no other tax. An amount b that a predecessor paid to each of them counts against the yearly limits. The employer's taxes are computed on n times one employee's taxable wages: four quarters for Social Security and Florida, one year for FUTA.",
     "why": "this is the correction of the old code, which multiplied one employee's rounded employer taxes by n. `headcount_counterexample` shows the difference.",
     "limits": "",
     "file": "proofs/TaxKernel/Business/Cases.lean"
@@ -30429,8 +30573,8 @@
   "theorems": [
    {
     "name": "futa_split_independent",
-    "title": "The yearly federal unemployment tax does not depend on how pay is split into paychecks",
-    "says": "take any two sequences of payments to an employee with the same total, equal or not, weekly or once. The taxable parts of the payments add up to the same amount, namely YearFutaWages of the total, so FutaTaxYear returns the same tax for both.",
+    "title": "The yearly federal unemployment tax does not depend on how pay is split into paychecks, and a predecessor's wages use up the limit",
+    "says": "take any two sequences of payments to an employee with the same total, equal or not, weekly or once, after the same amount b from a predecessor. The taxable parts of the payments add up to the same amount, namely YearFutaWages of the total and b, so FutaTaxYear returns the same tax for both. After $7,000 from the predecessor nothing is taxable.",
     "why": "this is what \"a yearly tax\" means. The first version of the business layer added up 26 rounded paychecks and got $378.01 where Form 940 gives $378.00.",
     "limits": "",
     "file": "proofs/TaxKernel/Business/Payroll.lean"
@@ -30446,7 +30590,7 @@
    {
     "name": "payroll_year_settles",
     "title": "A year of payroll for one group: withholding is per employee, the employer's taxes are per return",
-    "says": "for n employees with yearly pay a on p paydays, the Social Security, Medicare and income tax withheld are n times one employee's paychecks added up. The employer's taxes are computed on n times one employee's taxable wages: four quarters for Social Security and Florida, one year for FUTA.",
+    "says": "for n employees with yearly pay a on p paydays, each of whom defers k into a 401(k) plan, the Social Security and Medicare withheld are n times one employee's paychecks added up; the income tax withheld is n times that on a year's pay of a - k. The deferral changes no other tax. An amount b that a predecessor paid to each of them counts against the yearly limits. The employer's taxes are computed on n times one employee's taxable wages: four quarters for Social Security and Florida, one year for FUTA.",
     "why": "this is the correction of the old code, which multiplied one employee's rounded employer taxes by n. `headcount_counterexample` shows the difference.",
     "limits": "",
     "file": "proofs/TaxKernel/Business/Cases.lean"
@@ -30482,10 +30626,10 @@
    },
    {
     "name": "employer_year",
-    "title": "A year is four quarterly returns, not one yearly product",
-    "says": "the yearly employer amounts are the four quarterly taxes added up, so they lie within two cents of the rate on the year's taxable wages.",
+    "title": "For an employer that files Form 941, a year is four quarterly returns, not one yearly product",
+    "says": "the yearly employer amounts for Social Security, Medicare and Florida's reemployment tax are the four quarterly taxes added up. For Social Security the sum lies within two cents of 6.2% of the year's taxable wages.",
     "why": "the four returns are the settled amounts. The year is their sum, and this bounds what the four roundings can add.",
-    "limits": "",
+    "limits": "not for a Form 944 employer. It rounds once, so its tax can differ by up to two cents: on $1,000.25 a quarter the four returns give $248.08 and one yearly return $248.06. The two federal rules carry this as a condition, after a check of random theorems against the law found the first version, which said \"a year is four quarterly returns\" without exception, too wide (research/theorem-checks/round-02.md). The bound is stated for Social Security only.",
     "file": "proofs/TaxKernel/Business/Payroll.lean"
    },
    {
@@ -30499,9 +30643,9 @@
    {
     "name": "equal_employees",
     "title": "n equal employees owe n times the tax only where the tax is rounded per person",
-    "says": "for n employees with taxable wages t each, the employer's tax on the return differs from n times the tax on one employee by at most n half-cents plus half a cent, for Social Security, Medicare and FUTA. It is equal whenever the tax on one employee is a whole number of cents.",
-    "why": "multiplying one employee's rounded tax by the headcount is the obvious shortcut, and the business layer took it. The next theorem shows that it is wrong.",
-    "limits": "",
+    "says": "for n employees with taxable wages t each, the employer's tax on the return differs from n times the tax on one employee by at most n half-cents plus half a cent, for Social Security, Medicare and FUTA (at the basic rate of 0.6%). For each of these three, it is equal whenever the tax on one employee is a whole number of cents before rounding.",
+    "why": "multiplying one employee's rounded tax by the headcount is the obvious shortcut, and the business layer took it. The next theorem shows that it is wrong. The equality was once stated and proved for Social Security alone while the text named no limit (research/theorem-checks/round-03.md).",
+    "limits": "nothing is said about Florida's tax here.",
     "file": "proofs/TaxKernel/Business/Payroll.lean"
    },
    {
@@ -30535,10 +30679,10 @@
    },
    {
     "name": "employer_year",
-    "title": "A year is four quarterly returns, not one yearly product",
-    "says": "the yearly employer amounts are the four quarterly taxes added up, so they lie within two cents of the rate on the year's taxable wages.",
+    "title": "For an employer that files Form 941, a year is four quarterly returns, not one yearly product",
+    "says": "the yearly employer amounts for Social Security, Medicare and Florida's reemployment tax are the four quarterly taxes added up. For Social Security the sum lies within two cents of 6.2% of the year's taxable wages.",
     "why": "the four returns are the settled amounts. The year is their sum, and this bounds what the four roundings can add.",
-    "limits": "",
+    "limits": "not for a Form 944 employer. It rounds once, so its tax can differ by up to two cents: on $1,000.25 a quarter the four returns give $248.08 and one yearly return $248.06. The two federal rules carry this as a condition, after a check of random theorems against the law found the first version, which said \"a year is four quarterly returns\" without exception, too wide (research/theorem-checks/round-02.md). The bound is stated for Social Security only.",
     "file": "proofs/TaxKernel/Business/Payroll.lean"
    },
    {
@@ -30552,9 +30696,9 @@
    {
     "name": "equal_employees",
     "title": "n equal employees owe n times the tax only where the tax is rounded per person",
-    "says": "for n employees with taxable wages t each, the employer's tax on the return differs from n times the tax on one employee by at most n half-cents plus half a cent, for Social Security, Medicare and FUTA. It is equal whenever the tax on one employee is a whole number of cents.",
-    "why": "multiplying one employee's rounded tax by the headcount is the obvious shortcut, and the business layer took it. The next theorem shows that it is wrong.",
-    "limits": "",
+    "says": "for n employees with taxable wages t each, the employer's tax on the return differs from n times the tax on one employee by at most n half-cents plus half a cent, for Social Security, Medicare and FUTA (at the basic rate of 0.6%). For each of these three, it is equal whenever the tax on one employee is a whole number of cents before rounding.",
+    "why": "multiplying one employee's rounded tax by the headcount is the obvious shortcut, and the business layer took it. The next theorem shows that it is wrong. The equality was once stated and proved for Social Security alone while the text named no limit (research/theorem-checks/round-03.md).",
+    "limits": "nothing is said about Florida's tax here.",
     "file": "proofs/TaxKernel/Business/Payroll.lean"
    }
   ],
@@ -30572,10 +30716,10 @@
   "theorems": [
    {
     "name": "employer_year",
-    "title": "A year is four quarterly returns, not one yearly product",
-    "says": "the yearly employer amounts are the four quarterly taxes added up, so they lie within two cents of the rate on the year's taxable wages.",
+    "title": "For an employer that files Form 941, a year is four quarterly returns, not one yearly product",
+    "says": "the yearly employer amounts for Social Security, Medicare and Florida's reemployment tax are the four quarterly taxes added up. For Social Security the sum lies within two cents of 6.2% of the year's taxable wages.",
     "why": "the four returns are the settled amounts. The year is their sum, and this bounds what the four roundings can add.",
-    "limits": "",
+    "limits": "not for a Form 944 employer. It rounds once, so its tax can differ by up to two cents: on $1,000.25 a quarter the four returns give $248.08 and one yearly return $248.06. The two federal rules carry this as a condition, after a check of random theorems against the law found the first version, which said \"a year is four quarterly returns\" without exception, too wide (research/theorem-checks/round-02.md). The bound is stated for Social Security only.",
     "file": "proofs/TaxKernel/Business/Payroll.lean"
    },
    {
@@ -30589,7 +30733,7 @@
    {
     "name": "payroll_year_settles",
     "title": "A year of payroll for one group: withholding is per employee, the employer's taxes are per return",
-    "says": "for n employees with yearly pay a on p paydays, the Social Security, Medicare and income tax withheld are n times one employee's paychecks added up. The employer's taxes are computed on n times one employee's taxable wages: four quarters for Social Security and Florida, one year for FUTA.",
+    "says": "for n employees with yearly pay a on p paydays, each of whom defers k into a 401(k) plan, the Social Security and Medicare withheld are n times one employee's paychecks added up; the income tax withheld is n times that on a year's pay of a - k. The deferral changes no other tax. An amount b that a predecessor paid to each of them counts against the yearly limits. The employer's taxes are computed on n times one employee's taxable wages: four quarters for Social Security and Florida, one year for FUTA.",
     "why": "this is the correction of the old code, which multiplied one employee's rounded employer taxes by n. `headcount_counterexample` shows the difference.",
     "limits": "",
     "file": "proofs/TaxKernel/Business/Cases.lean"
@@ -30609,16 +30753,16 @@
   "theorems": [
    {
     "name": "employer_year",
-    "title": "A year is four quarterly returns, not one yearly product",
-    "says": "the yearly employer amounts are the four quarterly taxes added up, so they lie within two cents of the rate on the year's taxable wages.",
+    "title": "For an employer that files Form 941, a year is four quarterly returns, not one yearly product",
+    "says": "the yearly employer amounts for Social Security, Medicare and Florida's reemployment tax are the four quarterly taxes added up. For Social Security the sum lies within two cents of 6.2% of the year's taxable wages.",
     "why": "the four returns are the settled amounts. The year is their sum, and this bounds what the four roundings can add.",
-    "limits": "",
+    "limits": "not for a Form 944 employer. It rounds once, so its tax can differ by up to two cents: on $1,000.25 a quarter the four returns give $248.08 and one yearly return $248.06. The two federal rules carry this as a condition, after a check of random theorems against the law found the first version, which said \"a year is four quarterly returns\" without exception, too wide (research/theorem-checks/round-02.md). The bound is stated for Social Security only.",
     "file": "proofs/TaxKernel/Business/Payroll.lean"
    },
    {
     "name": "payroll_year_settles",
     "title": "A year of payroll for one group: withholding is per employee, the employer's taxes are per return",
-    "says": "for n employees with yearly pay a on p paydays, the Social Security, Medicare and income tax withheld are n times one employee's paychecks added up. The employer's taxes are computed on n times one employee's taxable wages: four quarters for Social Security and Florida, one year for FUTA.",
+    "says": "for n employees with yearly pay a on p paydays, each of whom defers k into a 401(k) plan, the Social Security and Medicare withheld are n times one employee's paychecks added up; the income tax withheld is n times that on a year's pay of a - k. The deferral changes no other tax. An amount b that a predecessor paid to each of them counts against the yearly limits. The employer's taxes are computed on n times one employee's taxable wages: four quarters for Social Security and Florida, one year for FUTA.",
     "why": "this is the correction of the old code, which multiplied one employee's rounded employer taxes by n. `headcount_counterexample` shows the difference.",
     "limits": "",
     "file": "proofs/TaxKernel/Business/Cases.lean"
@@ -30654,10 +30798,10 @@
    },
    {
     "name": "employer_year",
-    "title": "A year is four quarterly returns, not one yearly product",
-    "says": "the yearly employer amounts are the four quarterly taxes added up, so they lie within two cents of the rate on the year's taxable wages.",
+    "title": "For an employer that files Form 941, a year is four quarterly returns, not one yearly product",
+    "says": "the yearly employer amounts for Social Security, Medicare and Florida's reemployment tax are the four quarterly taxes added up. For Social Security the sum lies within two cents of 6.2% of the year's taxable wages.",
     "why": "the four returns are the settled amounts. The year is their sum, and this bounds what the four roundings can add.",
-    "limits": "",
+    "limits": "not for a Form 944 employer. It rounds once, so its tax can differ by up to two cents: on $1,000.25 a quarter the four returns give $248.08 and one yearly return $248.06. The two federal rules carry this as a condition, after a check of random theorems against the law found the first version, which said \"a year is four quarterly returns\" without exception, too wide (research/theorem-checks/round-02.md). The bound is stated for Social Security only.",
     "file": "proofs/TaxKernel/Business/Payroll.lean"
    },
    {
@@ -30675,16 +30819,16 @@
   "theorems": [
    {
     "name": "employer_year",
-    "title": "A year is four quarterly returns, not one yearly product",
-    "says": "the yearly employer amounts are the four quarterly taxes added up, so they lie within two cents of the rate on the year's taxable wages.",
+    "title": "For an employer that files Form 941, a year is four quarterly returns, not one yearly product",
+    "says": "the yearly employer amounts for Social Security, Medicare and Florida's reemployment tax are the four quarterly taxes added up. For Social Security the sum lies within two cents of 6.2% of the year's taxable wages.",
     "why": "the four returns are the settled amounts. The year is their sum, and this bounds what the four roundings can add.",
-    "limits": "",
+    "limits": "not for a Form 944 employer. It rounds once, so its tax can differ by up to two cents: on $1,000.25 a quarter the four returns give $248.08 and one yearly return $248.06. The two federal rules carry this as a condition, after a check of random theorems against the law found the first version, which said \"a year is four quarterly returns\" without exception, too wide (research/theorem-checks/round-02.md). The bound is stated for Social Security only.",
     "file": "proofs/TaxKernel/Business/Payroll.lean"
    },
    {
     "name": "payroll_year_settles",
     "title": "A year of payroll for one group: withholding is per employee, the employer's taxes are per return",
-    "says": "for n employees with yearly pay a on p paydays, the Social Security, Medicare and income tax withheld are n times one employee's paychecks added up. The employer's taxes are computed on n times one employee's taxable wages: four quarters for Social Security and Florida, one year for FUTA.",
+    "says": "for n employees with yearly pay a on p paydays, each of whom defers k into a 401(k) plan, the Social Security and Medicare withheld are n times one employee's paychecks added up; the income tax withheld is n times that on a year's pay of a - k. The deferral changes no other tax. An amount b that a predecessor paid to each of them counts against the yearly limits. The employer's taxes are computed on n times one employee's taxable wages: four quarters for Social Security and Florida, one year for FUTA.",
     "why": "this is the correction of the old code, which multiplied one employee's rounded employer taxes by n. `headcount_counterexample` shows the difference.",
     "limits": "",
     "file": "proofs/TaxKernel/Business/Cases.lean"
@@ -30696,8 +30840,8 @@
   "theorems": [
    {
     "name": "futa_split_independent",
-    "title": "The yearly federal unemployment tax does not depend on how pay is split into paychecks",
-    "says": "take any two sequences of payments to an employee with the same total, equal or not, weekly or once. The taxable parts of the payments add up to the same amount, namely YearFutaWages of the total, so FutaTaxYear returns the same tax for both.",
+    "title": "The yearly federal unemployment tax does not depend on how pay is split into paychecks, and a predecessor's wages use up the limit",
+    "says": "take any two sequences of payments to an employee with the same total, equal or not, weekly or once, after the same amount b from a predecessor. The taxable parts of the payments add up to the same amount, namely YearFutaWages of the total and b, so FutaTaxYear returns the same tax for both. After $7,000 from the predecessor nothing is taxable.",
     "why": "this is what \"a yearly tax\" means. The first version of the business layer added up 26 rounded paychecks and got $378.01 where Form 940 gives $378.00.",
     "limits": "",
     "file": "proofs/TaxKernel/Business/Payroll.lean"
@@ -30729,9 +30873,9 @@
    {
     "name": "equal_employees",
     "title": "n equal employees owe n times the tax only where the tax is rounded per person",
-    "says": "for n employees with taxable wages t each, the employer's tax on the return differs from n times the tax on one employee by at most n half-cents plus half a cent, for Social Security, Medicare and FUTA. It is equal whenever the tax on one employee is a whole number of cents.",
-    "why": "multiplying one employee's rounded tax by the headcount is the obvious shortcut, and the business layer took it. The next theorem shows that it is wrong.",
-    "limits": "",
+    "says": "for n employees with taxable wages t each, the employer's tax on the return differs from n times the tax on one employee by at most n half-cents plus half a cent, for Social Security, Medicare and FUTA (at the basic rate of 0.6%). For each of these three, it is equal whenever the tax on one employee is a whole number of cents before rounding.",
+    "why": "multiplying one employee's rounded tax by the headcount is the obvious shortcut, and the business layer took it. The next theorem shows that it is wrong. The equality was once stated and proved for Social Security alone while the text named no limit (research/theorem-checks/round-03.md).",
+    "limits": "nothing is said about Florida's tax here.",
     "file": "proofs/TaxKernel/Business/Payroll.lean"
    },
    {
@@ -30745,7 +30889,7 @@
    {
     "name": "payroll_year_settles",
     "title": "A year of payroll for one group: withholding is per employee, the employer's taxes are per return",
-    "says": "for n employees with yearly pay a on p paydays, the Social Security, Medicare and income tax withheld are n times one employee's paychecks added up. The employer's taxes are computed on n times one employee's taxable wages: four quarters for Social Security and Florida, one year for FUTA.",
+    "says": "for n employees with yearly pay a on p paydays, each of whom defers k into a 401(k) plan, the Social Security and Medicare withheld are n times one employee's paychecks added up; the income tax withheld is n times that on a year's pay of a - k. The deferral changes no other tax. An amount b that a predecessor paid to each of them counts against the yearly limits. The employer's taxes are computed on n times one employee's taxable wages: four quarters for Social Security and Florida, one year for FUTA.",
     "why": "this is the correction of the old code, which multiplied one employee's rounded employer taxes by n. `headcount_counterexample` shows the difference.",
     "limits": "",
     "file": "proofs/TaxKernel/Business/Cases.lean"
@@ -30773,7 +30917,7 @@
    {
     "name": "withheld_year",
     "title": "What is withheld in a year is the paychecks added up, within half a cent per paycheck of the yearly rate",
-    "says": "for n paydays, the Social Security, Medicare and Additional Medicare Tax withheld in the year differ from 6.2% of min(pay, $184,500), 1.45% of the pay and 0.9% of the pay above $200,000 by at most n half-cents.",
+    "says": "for n paydays, the Social Security, Medicare and Additional Medicare Tax withheld in the year after an amount b from a predecessor, differ from 6.2% of the part of the pay that lies between b and $184,500, 1.45% of the pay and 0.9% of the part above $200,000 by at most n half-cents.",
     "why": "this difference is the one Form 941 line 7 calls \"fractions of cents\". It is real money that was withheld, so the sum of paychecks is the right answer here, and the bound says how far from the yearly product it can be.",
     "limits": "",
     "file": "proofs/TaxKernel/Business/Payroll.lean"
@@ -30781,7 +30925,7 @@
    {
     "name": "payroll_year_settles",
     "title": "A year of payroll for one group: withholding is per employee, the employer's taxes are per return",
-    "says": "for n employees with yearly pay a on p paydays, the Social Security, Medicare and income tax withheld are n times one employee's paychecks added up. The employer's taxes are computed on n times one employee's taxable wages: four quarters for Social Security and Florida, one year for FUTA.",
+    "says": "for n employees with yearly pay a on p paydays, each of whom defers k into a 401(k) plan, the Social Security and Medicare withheld are n times one employee's paychecks added up; the income tax withheld is n times that on a year's pay of a - k. The deferral changes no other tax. An amount b that a predecessor paid to each of them counts against the yearly limits. The employer's taxes are computed on n times one employee's taxable wages: four quarters for Social Security and Florida, one year for FUTA.",
     "why": "this is the correction of the old code, which multiplied one employee's rounded employer taxes by n. `headcount_counterexample` shows the difference.",
     "limits": "",
     "file": "proofs/TaxKernel/Business/Cases.lean"
@@ -30809,7 +30953,7 @@
    {
     "name": "withheld_year",
     "title": "What is withheld in a year is the paychecks added up, within half a cent per paycheck of the yearly rate",
-    "says": "for n paydays, the Social Security, Medicare and Additional Medicare Tax withheld in the year differ from 6.2% of min(pay, $184,500), 1.45% of the pay and 0.9% of the pay above $200,000 by at most n half-cents.",
+    "says": "for n paydays, the Social Security, Medicare and Additional Medicare Tax withheld in the year after an amount b from a predecessor, differ from 6.2% of the part of the pay that lies between b and $184,500, 1.45% of the pay and 0.9% of the part above $200,000 by at most n half-cents.",
     "why": "this difference is the one Form 941 line 7 calls \"fractions of cents\". It is real money that was withheld, so the sum of paychecks is the right answer here, and the bound says how far from the yearly product it can be.",
     "limits": "",
     "file": "proofs/TaxKernel/Business/Payroll.lean"
@@ -30817,8 +30961,16 @@
    {
     "name": "payroll_year_settles",
     "title": "A year of payroll for one group: withholding is per employee, the employer's taxes are per return",
-    "says": "for n employees with yearly pay a on p paydays, the Social Security, Medicare and income tax withheld are n times one employee's paychecks added up. The employer's taxes are computed on n times one employee's taxable wages: four quarters for Social Security and Florida, one year for FUTA.",
+    "says": "for n employees with yearly pay a on p paydays, each of whom defers k into a 401(k) plan, the Social Security and Medicare withheld are n times one employee's paychecks added up; the income tax withheld is n times that on a year's pay of a - k. The deferral changes no other tax. An amount b that a predecessor paid to each of them counts against the yearly limits. The employer's taxes are computed on n times one employee's taxable wages: four quarters for Social Security and Florida, one year for FUTA.",
     "why": "this is the correction of the old code, which multiplied one employee's rounded employer taxes by n. `headcount_counterexample` shows the difference.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Cases.lean"
+   },
+   {
+    "name": "payroll_year_net",
+    "title": "Take-home pay of a year, with 401(k) deferrals",
+    "says": "for every accepted payroll, the year's take-home pay is wages less deferrals less the tax withheld, or zero if that is negative. For ten employees at $1,000 a week who each defer $100 a week, $34,361.60 of income tax, $32,240.00 of Social Security and $7,540.00 of Medicare are withheld and $393,858.40 is left; the employer owes the same $32,240.00 and $7,540.00 as without deferrals. A group that defers more than its pay, or more than the limit, is refused.",
+    "why": "52 paychecks of the example `deferral_example`, times ten. It ties the yearly plan to the single paycheck.",
     "limits": "",
     "file": "proofs/TaxKernel/Business/Cases.lean"
    },
@@ -30846,7 +30998,7 @@
    {
     "name": "withheld_year",
     "title": "What is withheld in a year is the paychecks added up, within half a cent per paycheck of the yearly rate",
-    "says": "for n paydays, the Social Security, Medicare and Additional Medicare Tax withheld in the year differ from 6.2% of min(pay, $184,500), 1.45% of the pay and 0.9% of the pay above $200,000 by at most n half-cents.",
+    "says": "for n paydays, the Social Security, Medicare and Additional Medicare Tax withheld in the year after an amount b from a predecessor, differ from 6.2% of the part of the pay that lies between b and $184,500, 1.45% of the pay and 0.9% of the part above $200,000 by at most n half-cents.",
     "why": "this difference is the one Form 941 line 7 calls \"fractions of cents\". It is real money that was withheld, so the sum of paychecks is the right answer here, and the bound says how far from the yearly product it can be.",
     "limits": "",
     "file": "proofs/TaxKernel/Business/Payroll.lean"
@@ -30874,8 +31026,16 @@
    {
     "name": "payroll_year_settles",
     "title": "A year of payroll for one group: withholding is per employee, the employer's taxes are per return",
-    "says": "for n employees with yearly pay a on p paydays, the Social Security, Medicare and income tax withheld are n times one employee's paychecks added up. The employer's taxes are computed on n times one employee's taxable wages: four quarters for Social Security and Florida, one year for FUTA.",
+    "says": "for n employees with yearly pay a on p paydays, each of whom defers k into a 401(k) plan, the Social Security and Medicare withheld are n times one employee's paychecks added up; the income tax withheld is n times that on a year's pay of a - k. The deferral changes no other tax. An amount b that a predecessor paid to each of them counts against the yearly limits. The employer's taxes are computed on n times one employee's taxable wages: four quarters for Social Security and Florida, one year for FUTA.",
     "why": "this is the correction of the old code, which multiplied one employee's rounded employer taxes by n. `headcount_counterexample` shows the difference.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Cases.lean"
+   },
+   {
+    "name": "payroll_year_net",
+    "title": "Take-home pay of a year, with 401(k) deferrals",
+    "says": "for every accepted payroll, the year's take-home pay is wages less deferrals less the tax withheld, or zero if that is negative. For ten employees at $1,000 a week who each defer $100 a week, $34,361.60 of income tax, $32,240.00 of Social Security and $7,540.00 of Medicare are withheld and $393,858.40 is left; the employer owes the same $32,240.00 and $7,540.00 as without deferrals. A group that defers more than its pay, or more than the limit, is refused.",
+    "why": "52 paychecks of the example `deferral_example`, times ten. It ties the yearly plan to the single paycheck.",
     "limits": "",
     "file": "proofs/TaxKernel/Business/Cases.lean"
    }
@@ -31783,10 +31943,10 @@
   "theorems": [
    {
     "name": "acaYear_correct",
-    "title": "The yearly payment for not offering health coverage starts at 50 employees and is twelve monthly payments",
-    "says": "with n full-time employees in every month, nothing is due below 50; from 50 on it is twelve times the monthly payment, each month rounded to the cent.",
-    "why": "the size test looks at last year and the payment at each month of this year. This states the simple case where both are the same.",
-    "limits": "the amounts of 2026.",
+    "title": "No health coverage payment without a certified employee, and none below an average of 50 last year",
+    "says": "with n full-time employees in each of m months with a certified employee and an average of a last year, the payment is zero if m is zero, zero if a is below 50, zero if n is at most 30, and otherwise m times the payment for one month, rounded to the cent. Fifty employees and no certified employee: nothing. The same employer with twelve such months: $66,800.04.",
+    "why": "the first version asked for one headcount and charged twelve months. It took this year's payroll for last year's average and never asked whether anybody had a subsidized plan, so it charged $66,800.04 to an employer that owed nothing (review 005, finding 1).",
+    "limits": "the amounts of 2026; the same number of full-time employees in each of the months; no transition or seasonal worker relief (IRC 4980H(c)(2)(B)). An employer that offers coverage which is too expensive or too thin can owe the other payment, AcaPaymentInadequateCoverage.",
     "file": "proofs/TaxKernel/Business/Payroll.lean"
    }
   ],
@@ -31825,6 +31985,191 @@
     "cite": "IRC 4980H(c)(2)(D)(i)",
     "source": "federal/usc/sections/s4980H.txt",
     "quote": "full-time employees during any month shall be reduced by 30 solely for purposes of calculating"
+   }
+  ]
+ },
+ "HomelessTaxOnSale": {
+  "theorems": [
+   {
+    "name": "homelessSale_correct",
+    "title": "The 1% tax on a new restaurant: always for 45 days, then by its own projection, and last year's revenue only once there is a last year",
+    "says": "outside the resort-tax cities and for a seller that is no veterans' organization, the rule gives the tax by last year's revenue for an older place; the nearest cent to 1% in the first 45 days, whatever the revenue; and later 1% exactly if the revenue of the first 45 days, times 365 and divided by 45 without rounding, is above $400,000. It gives zero for a veterans' organization and in the cities.",
+    "why": "a new restaurant has no revenue last year. The earlier question about last year's revenue alone made every new restaurant exempt, although it owes the tax from the first day (review 003, point 20).",
+    "limits": "a new place may stop collecting, it need not; the rule takes it that it does. The notices to the tax collector are not checked.",
+    "file": "proofs/TaxKernel/Business/Sales.lean"
+   },
+   {
+    "name": "homelessSale_period",
+    "title": "The two rules for the 1% tax agree, whichever way the age of a restaurant is asked",
+    "says": "for a seller that is no veterans' organization, HomelessTaxOnSale is HomelessDomesticViolenceTax for the collection period that follows from the age: the annual test for an older place, \"first 45 days\" for a new one, and later \"continuing collection\" or \"exempt under the projection\", as HomelessTaxNewBusinessMustContinue decides.",
+    "why": "the two rules were written by different authors at the same time, one from the age and the revenue, the other from the period. Agreement in every case is a check on both.",
+    "limits": "January has periods of its own in the other rule. Here the user enters the revenue of the year before last, which gives the status that is still in force.",
+    "file": "proofs/TaxKernel/Business/Sales.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "mdcHomelessTaxRate",
+    "shown": "1 percent",
+    "cite": "s. 212.0306(1)(b), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch212.txt",
+    "quote": "At the rate of 1 percent on the sale of food, beverages, or alcoholic beverages in establishments that are licensed by the state to sell alcoholic beverages for consumption on the premises, except for hotels and motels"
+   },
+   {
+    "name": "mdcHomelessTaxRevenueLimit",
+    "shown": "$400,000",
+    "cite": "s. 212.0306(2)(a)1., Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch212.txt",
+    "quote": "that had gross annual revenues of $400,000 or less in the previous calendar year, are exempt from the tax authorized by paragraph (1)(b)"
+   },
+   {
+    "name": "mdcHomelessTaxYearDays",
+    "shown": "365",
+    "cite": "s. 212.0306(2)(a)3., Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch212.txt",
+    "quote": "Projected gross annual revenues shall be determined by dividing gross revenues for the first 45 days by 45, and multiplying the resulting quotient by 365."
+   },
+   {
+    "name": "mdcHomelessTaxStartDays",
+    "shown": "45",
+    "cite": "s. 212.0306(2)(a)3., Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch212.txt",
+    "quote": "Projected gross annual revenues shall be determined by dividing gross revenues for the first 45 days by 45, and multiplying the resulting quotient by 365."
+   }
+  ]
+ },
+ "SurtaxedPartOfItem": {
+  "theorems": [
+   {
+    "name": "invoice_correct",
+    "title": "The $5,000 limit counts for each item on an invoice, not for the invoice",
+    "says": "the tax on an invoice is the nearest cent to 6% of the total plus 1% of its surtaxed part. For one item it is MiamiDadeSalesTax for a single item, and with everything surtaxed it is MiamiDadeSalesTax without the limit. Two items of $3,000 owe $420.00, while one item of $6,000 owes $410.00. State part and county part add up to the tax.",
+    "why": "the business layer took one price for a whole invoice, so two items of $3,000 were taxed as one of $6,000 and $10 too little was collected (review 003, point 20).",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Sales.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flSurtaxItemLimit",
+    "shown": "$5,000",
+    "cite": "s. 212.054(2)(b)1., Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch212.txt",
+    "quote": "The sales amount above $5,000 on any item of tangible personal property shall not be subject to the surtax."
+   }
+  ]
+ },
+ "MiamiDadeSalesTaxInvoice": {
+  "theorems": [
+   {
+    "name": "invoice_correct",
+    "title": "The $5,000 limit counts for each item on an invoice, not for the invoice",
+    "says": "the tax on an invoice is the nearest cent to 6% of the total plus 1% of its surtaxed part. For one item it is MiamiDadeSalesTax for a single item, and with everything surtaxed it is MiamiDadeSalesTax without the limit. Two items of $3,000 owe $420.00, while one item of $6,000 owes $410.00. State part and county part add up to the tax.",
+    "why": "the business layer took one price for a whole invoice, so two items of $3,000 were taxed as one of $6,000 and $10 too little was collected (review 003, point 20).",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Sales.lean"
+   },
+   {
+    "name": "surtax_limit_per_item",
+    "title": "On an invoice, the $5,000 surtax limit counts for each item, and one rounding for the whole",
+    "says": "for every accepted sale that is not exempt and not a boat, with any list of further items (quantity and price of one), the two sales tax lines add up to MiamiDadeSalesTaxInvoice on two sums. The first is the price of everything. The second is the part under the surtax: for each item its price up to $5,000, times the quantity, and a service, room or meal in full. Two items of $3,000 owe $420.00; one of $6,000 owes $410.00.",
+    "why": "the plan had room for one price. A user with two items had to enter their sum, and $10 too little was collected (review 003, point 20).",
+    "limits": "which things form one item (sold in bulk or as one working unit) is for the user to say.",
+    "file": "proofs/TaxKernel/Business/Cases.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flSalesTaxRate",
+    "shown": "6 percent",
+    "cite": "s. 212.05(1)(a)1.a., Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch212.txt",
+    "quote": "At the rate of 6 percent of the sales price of each item or article of tangible personal property when sold at retail in this state"
+   },
+   {
+    "name": "mdcSalesSurtaxRate",
+    "shown": "1%",
+    "cite": "Form DR-15DSS, Discretionary Sales Surtax Information for Calendar Year 2026",
+    "source": "miami-dade/pubs/dr15dss_26.txt",
+    "quote": "Miami-Dade 1% (.5%) Jan 1, 1992 None"
+   }
+  ]
+ },
+ "MiamiDadeSalesTaxInvoiceCountyPart": {
+  "theorems": [
+   {
+    "name": "invoice_correct",
+    "title": "The $5,000 limit counts for each item on an invoice, not for the invoice",
+    "says": "the tax on an invoice is the nearest cent to 6% of the total plus 1% of its surtaxed part. For one item it is MiamiDadeSalesTax for a single item, and with everything surtaxed it is MiamiDadeSalesTax without the limit. Two items of $3,000 owe $420.00, while one item of $6,000 owes $410.00. State part and county part add up to the tax.",
+    "why": "the business layer took one price for a whole invoice, so two items of $3,000 were taxed as one of $6,000 and $10 too little was collected (review 003, point 20).",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Sales.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flSalesTaxRate",
+    "shown": "6 percent",
+    "cite": "s. 212.05(1)(a)1.a., Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch212.txt",
+    "quote": "At the rate of 6 percent of the sales price of each item or article of tangible personal property when sold at retail in this state"
+   },
+   {
+    "name": "mdcSalesSurtaxRate",
+    "shown": "1%",
+    "cite": "Form DR-15DSS, Discretionary Sales Surtax Information for Calendar Year 2026",
+    "source": "miami-dade/pubs/dr15dss_26.txt",
+    "quote": "Miami-Dade 1% (.5%) Jan 1, 1992 None"
+   }
+  ]
+ },
+ "FederalInstallmentFromLastYear": {
+  "theorems": [
+   {
+    "name": "safeInstallment_enough",
+    "title": "Federal payments based on last year are enough for every possible tax of this year",
+    "says": "for last year's tax p and every tax c of this year, four times the payment is at least the smaller of c and p. The payment is also at least what CorporateEstimatedInstallment asks on each of the four dates, if last year counts and the corporation is not large. It is never a cent more than needed: four times the payment is less than p plus four cents.",
+    "why": "the year on which a payment is based used to be chosen in ordinary code, and no test would have noticed the wrong one. \"For every c\" is what makes last year the right choice in December, when this year's tax is still unknown.",
+    "limits": "a corporation whose tax falls may pay less, by the other rule. The annualized and seasonal methods (6655(e)) are not covered.",
+    "file": "proofs/TaxKernel/Business/Estimates.lean"
+   },
+   {
+    "name": "safe_odd_cents",
+    "title": "Odd cents: $100.01 a year is $25.01 to the IRS each time, and $25.01, then three times $25.00, to Florida",
+    "says": "the four amounts for a tax of $100.01.",
+    "why": "figures that can be checked in the head. The IRS tests each payment, Florida the total so far.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Estimates.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "estimatedInstallmentShare",
+    "shown": "25 percent",
+    "cite": "IRC 6655(d)(1)(A), 6654(d)(1)(A)",
+    "source": "federal/usc/sections/s6655.txt",
+    "quote": "the amount of any required installment shall be 25 percent of the required annual payment."
+   }
+  ]
+ },
+ "FloridaInstallmentFromLastYear": {
+  "theorems": [
+   {
+    "name": "safe_odd_cents",
+    "title": "Odd cents: $100.01 a year is $25.01 to the IRS each time, and $25.01, then three times $25.00, to Florida",
+    "says": "the four amounts for a tax of $100.01.",
+    "why": "figures that can be checked in the head. The IRS tests each payment, Florida the total so far.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Estimates.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flEstimatedTaxInstallments",
+    "shown": "four",
+    "cite": "s. 220.33(1), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch220.txt",
+    "quote": "the estimated tax shall be paid in four equal installments"
    }
   ]
  }

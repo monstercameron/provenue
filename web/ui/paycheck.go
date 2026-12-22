@@ -49,30 +49,31 @@ func paycheckPage(ctx context.Context, _ *router.Context, data rx.Read[paycheckR
 	first := data.Peek()
 	in := first.In
 	c := newCalc(api.Paycheck, first)
-	wages, ytd := moneyField(int64(in.Wages)), moneyField(int64(in.YTDWages))
+	wages, ytd, deferral := moneyField(int64(in.Wages)), moneyField(int64(in.YTDWages)), moneyField(int64(in.Deferral))
 	payday, status := rx.New("26"), newChoiceField(filingStatuses, int64(in.W4.Status))
-	twoJobs := rx.New(in.W4.TwoJobs)
+	twoJobs, exempt := rx.New(in.W4.TwoJobs), rx.New(in.ClaimsExempt)
 	credits, other, deductions, extra := moneyField(0), moneyField(0), moneyField(0), moneyField(0)
 	rate := reemploymentField(in.ReemploymentRate)
 	more := rx.New(false)
-	c.watch(ctx, func(t *rx.Track) { twoJobs.Get(t) })
+	c.watch(ctx, func(t *rx.Track) { twoJobs.Get(t); exempt.Get(t) })
 
 	submit := func() {
-		if !readAll(wages, ytd, credits, other, deductions, extra, rate) {
+		if !readAll(wages, deferral, ytd, credits, other, deductions, extra, rate) {
 			if !readAll(credits, other, deductions, extra) {
 				more.Set(true)
 			}
 			return
 		}
-		c.run(ctx, tax.PaycheckInput{Wages: tax.Money(wages.value()), YTDWages: tax.Money(ytd.value()), Frequency: paydayCount(payday.Peek()),
+		c.run(ctx, tax.PaycheckInput{Wages: tax.Money(wages.value()), Deferral: tax.Money(deferral.value()), YTDWages: tax.Money(ytd.value()), Frequency: paydayCount(payday.Peek()),
 			W4: tax.W4{Status: tax.WithholdingStatus(status.value()), TwoJobs: twoJobs.Peek(), Credits: tax.Money(credits.value()), OtherIncome: tax.Money(other.value()),
-				Deductions: tax.Money(deductions.value()), Extra: tax.Money(extra.value())}, ReemploymentRate: rate.value()}, c.reveal)
+				Deductions: tax.Money(deductions.value()), Extra: tax.Money(extra.value())}, ClaimsExempt: exempt.Peek(), ReemploymentRate: rate.value()}, c.reveal)
 	}
 	return page("One paycheck", "See what is taken out of an employee's pay, what the employee receives, and what the paycheck costs you.",
 		h.Div(columns,
 			c.form("The paycheck", submit,
-				wages.node(ctx, "Pay before taxes", "Everything earned in this paycheck."),
-				ytd.node(ctx, "Already paid this year", "What you paid this employee earlier this year, before taxes. Some taxes stop once a yearly limit is reached."),
+				wages.node(ctx, "Pay before taxes", "Everything earned in this paycheck, also the part that goes into a retirement plan."),
+				deferral.node(ctx, "Part that goes into a 401(k) plan", "Only what the employee puts in before tax. It lowers the income tax taken out, but not the other taxes. Leave out Roth and catch-up contributions."),
+				ytd.node(ctx, "Already paid this year", "What you, or the previous owner of the business, paid this employee earlier this year, before taxes. Some taxes stop once a yearly limit is reached."),
 				pickOne(ctx, "How often you pay", "", payday, paydays()...),
 				status.node(ctx, "Filing status", "From the employee's Form W-4, step 1(c). Form W-4 tells you how much income tax to take out."),
 				kit.Disclosure(ctx, kit.DisclosureOpts{Summary: kit.Lit("The rest of Form W-4"), State: more, Quiet: true, Body: func(ctx context.Context) h.Node {
@@ -81,7 +82,8 @@ func paycheckPage(ctx context.Context, _ *router.Context, data rx.Read[paycheckR
 						credits.node(ctx, "Credits for children and other dependents", "Step 3, for the whole year."),
 						other.node(ctx, "Other income", "Step 4(a), for the whole year."),
 						deductions.node(ctx, "Deductions", "Step 4(b), for the whole year."),
-						extra.node(ctx, "Extra tax to take out", "Step 4(c), for each paycheck."))
+						extra.node(ctx, "Extra tax to take out", "Step 4(c), for each paycheck."),
+						check(ctx, "Exempt from withholding", "The employee claims exemption for this year. No income tax is taken out then.", exempt))
 				}}),
 				rate.node(ctx, "Your Florida reemployment tax rate", reemploymentHelp),
 				submitButton(ctx, "Work out this paycheck", c.busy)),
@@ -94,14 +96,19 @@ func paycheckView(ctx context.Context, heading *h.ElRef, _ tax.PaycheckInput, ou
 	of := func(p tax.Party) []tax.Line {
 		return linesOf(out.Lines, func(l tax.Line) bool { return l.PaidBy == p })
 	}
+	var saved h.Node
+	if out.Deferral != 0 {
+		saved = h.Dl(ledger, ledgerItem("Goes into the 401(k) plan", out.Deferral.String(), false))
+	}
 	return h.Div(stackWide,
 		h.Section(stackTight, resultHeading(heading, "The employee receives "+out.Net.String()),
 			h.Dl(ledger, ledgerItem("Pay before taxes", out.Gross.String(), false)),
-			linesNode(ctx, of(tax.Employee), byGovernment),
-			h.Dl(ledger, ledgerItem("Taken out in total", out.Withheld.String(), false), mainItem("Pay after taxes", out.Net)),
+			saved, linesNode(ctx, of(tax.Employee), byGovernment),
+			h.Dl(ledger, ledgerItem("Taxes taken out in total", out.Withheld.String(), false), mainItem("Pay after taxes", out.Net)),
 			h.P(small, h.T("You send the amounts taken out to the government. They are the employee's money, not a cost of yours."))),
 		h.Section(stackTight, h.H3(h2Style, h.T("The paycheck costs you "+out.EmployerCost.String())),
 			h.Dl(ledger, ledgerItem("Pay before taxes", out.Gross.String(), false)),
 			linesNode(ctx, of(tax.Business), byGovernment),
-			h.Dl(ledger, ledgerItem("Your own payroll taxes", out.EmployerTax.String(), false), mainItem("Total cost", out.EmployerCost))))
+			h.Dl(ledger, ledgerItem("Your own payroll taxes", out.EmployerTax.String(), false), mainItem("Total cost", out.EmployerCost))),
+		openNode(out.Lines, out.OpenConditions))
 }

@@ -26,8 +26,8 @@ var Rules = []string{
 	"FutaTax", "FloridaReemploymentTax",
 	"IsSemiweeklyDepositor", "IsNextDayDepositDue", "LateDepositPenalty", "TrustFundRecoveryPenalty",
 	"MiamiDadeSalesTax",
-	"FloridaCorporateIncomeTax", "FederalCorporateTaxAfterFlorida", "CorporateIncomeTaxesCombined", "CorporateEstimatedInstallment",
-	"FloridaCorporateInstallment", "FloridaCorporateLatePenalty",
+	"FloridaCorporateIncomeTax", "FederalCorporateTaxAfterFlorida", "CorporateIncomeTaxesCombined", "FederalInstallmentFromLastYear",
+	"FloridaInstallmentFromLastYear", "FloridaCorporateLatePenalty",
 	"PropertyTaxBill2025", "PropertyTaxBill2026", "FloridaPropertyTaxPayment", "FloridaPropertyInstallment", "FloridaPropertyDelinquencyInterest",
 }
 
