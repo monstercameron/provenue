@@ -958,3 +958,37 @@ The owner's test "every out-of-scope case is refused" is therefore still not pas
 - `tools/choicecheck.py` read only half of what it claimed to. It now follows aliases, conditions and plans: 58 handovers, no problem, and six planted faults in itself.
 
 **Theorem round 3** (`research/theorem-checks/round-03.md`): 8 false, 5 scope, 2 text, 1 empty, 7 hold, 2 unclear. All 18 accepted. Six of the false ones are in files whose repair is still being written. Two, `delinquency_correct` and `rod_correct`, are in rules that had just been repaired: the repair followed a list of missing facts, and what is not on the list stays wrong. All three rounds: 22 of 75 false (29%; 95% interval 19% to 41%).
+
+### 092 · 2026-12-22 13:49:28 · DECISION · Version 3 of the freelancer return gets its outside checks before it is finished
+
+Two participants without any view of the repository start now, while version 3 (own health insurance, own SEP) is still being written, so that neither side can adapt to the other. The briefs are in `bench/return/blind3/BRIEF.md` and `bench/return/reader/round3/BRIEF-author.md`.
+
+- **A calculator** for five amounts in cents. The last set was in whole dollars, so nothing outside had ever checked the rounding of cents. This time the program that draws the cases has to be kept.
+- **240 new people**, the third hidden set: 180 out of scope, at least 40 of them because of the insurance or the SEP, at least 15 because something changed in the middle of the year. Review 006 found two such cases (divorce, death of a spouse) that our earlier sets did not contain. A set of invented people only finds what its author thinks of; that limit stays.
+
+Also started: repair E (findings of theorem round 3 in the Florida and excise files), theorem round 4, general review 007 (merged repairs, visibility of conditions, public claims, tools).
+
+### 093 · 2026-12-22 13:54:19 · RESULT · Independent calculator for freelancer version 3 is finished before the version
+
+A participant that saw no part of the repository wrote `calc3.py` for five amounts in cents, the program that draws the cases (running it again gives the same file, byte for byte) and 3,000 cases: 2,464 with 33 amounts each and 536 to be refused (383 above the limit of Form 8995, 132 with a possible earned income credit, 33 above the most for a SEP; some for two reasons).
+
+The files are held back until version 3 is delivered, so that its author cannot adapt to them. Their SHA-256 values now, to be compared with the files when they are added in `bench/return/blind3/`:
+
+```
+fcfe6664fb80ca10f740978d915566e204c0f9c7776dd1adfbbdc345bc700bc9  calc3.py
+88fbda1918ef350858031b524e18d8bc3f988aec45d7344cfd267d663e10423d  cases.py
+aa8bd5a3522df3b0431af3d5770cf3613567fccac85c050f90eebd9a0f761dec  cases.json
+28cb2cf52c8d1dc378f884550b7ee50aa4ddf25cd99508c56888d58071ceeadb  notes.md
+```
+
+It names one choice that can make a difference to us: the most for a SEP is compared in cents there, and in whole dollars in the draft of version 3.
+
+### 094 · 2026-12-22 13:55:23 · RESULT · Theorem round 4: 2 of 25 false; the reviewer may be the reason, so its 18 'holds' are judged again
+
+Round 4 (`research/theorem-checks/round-04.md`): 2 false, 1 scope, 2 text, 2 empty, 18 hold. All 7 findings accepted and handed over. Four rounds: 24 of 100 false (24%; 95% interval 16% to 34%).
+
+- `additionalMedicareLiability_correct` charges the 0.9% tax on net earnings under $400, which the law does not tax. The same floor had been found for a neighboring rule and not carried over.
+- `excise_years` uses the year of payment for a flight segment; the law uses the year of the flight unless it was paid for earlier.
+- `no_estimate_added_up` is true of the faulty plan that it was written against. Our notes named it as the protection. The real protection is another definition, `periodsOk`, which was never stated as a theorem for all plans.
+
+The rounds before had 8, 6 and 8 false ones. This one was done by a smaller model. Before we read the drop as progress, a model of another provider judges the 18 theorems that held again, together with 25 new ones.
