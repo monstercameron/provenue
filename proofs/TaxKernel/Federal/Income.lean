@@ -201,10 +201,19 @@ def qbiThr (name : String) (val : Int) (shown quote : String) : Param := ⟨name
 def qtMfj := qbiThr "qbiThresholdMfj" 40350000 "$403,500" "Married Individuals Filing Joint Returns $403,500"
 def qtMfs := qbiThr "qbiThresholdMfs" 20177500 "$201,775" "Married Individuals Filing Separate $201,775"
 def qtOther := qbiThr "qbiThresholdOther" 20175000 "$201,750" "All Other Returns $201,750"
+def rp2635 : String := "federal/pubs/rp-26-35.raw.txt"
+def qbi27 (name : String) (val : Int) (shown quote : String) : Param := ⟨name, val, "cents", shown, "Rev. Proc. 2026-35, sec. 3.28; IRC 199A(e)(2), (i)(3)", rp2635, quote⟩
+def qtMfj27 := qbi27 "qbiThresholdMfj2027" 41660000 "$416,600" "Married Individuals Filing Joint Returns $416,600"
+def qtMfs27 := qbi27 "qbiThresholdMfs2027" 20832500 "$208,325" "Married Individuals Filing Separate Returns $208,325"
+def qtOther27 := qbi27 "qbiThresholdOther2027" 20830000 "$208,300" "All Other Returns $208,300"
+def qbiMin27 := qbi27 "qbiMinimumDeduction2027" 41500 "$415" "amount provided in § 199A(i)(1)(B) for active qualified business income is $415."
+def qbiMinFrom27 := qbi27 "qbiMinimumFrom2027" 103000 "$1,030" "necessary for a taxpayer to be an \"applicable taxpayer\" under § 199A(i)(2)(A) is $1,030."
+/-- The first day of the tax year decides which yearly amounts apply. -/
+def startYear : Input := { name := "year", unit := "choice:2026,2027", lo := 0, hi := 1, doc := "Year in which the tax year begins" }
 def qbiThreshold : Rule :=
-  { fn := "QbiThreshold", title := "Qualified business income threshold", jur := "federal", cat := "income", records := ["fed-qbi-deduction"], cite := "IRC 199A(e)(2); Rev. Proc. 2025-32, sec. 4.26"
-    doc := "the 2026 taxable income up to which the wage and property limits and the exclusion of service businesses do not touch the qualified business income deduction."
-    inputs := [statusSingleSurvivor], body := byStatus (v 0) qtOther qtMfj qtOther qtMfs }
+  { fn := "QbiThreshold", title := "Qualified business income threshold", jur := "federal", cat := "income", records := ["fed-qbi-deduction"], cite := "IRC 199A(e)(2); Rev. Proc. 2025-32, sec. 4.26; Rev. Proc. 2026-35, sec. 3.28"
+    doc := "the taxable income up to which the wage and property limits and the exclusion of service businesses do not touch the qualified business income deduction."
+    inputs := [statusSingleSurvivor, startYear], body := .ifEq (v 1) 1 (byStatus (v 0) qtOther27 qtMfj27 qtOther27 qtMfs27) (byStatus (v 0) qtOther qtMfj qtOther qtMfs) }
 
 /-! ## Health coverage payments by larger employers (4980H) -/
 
@@ -447,19 +456,21 @@ Why: this rule once gave $16,100 in the first case. -/
 theorem standardDeduction_examples : standardDeduction.run [3, 1, 0, 0, 0] = 0 ∧ standardDeduction.run [0, 0, 1, 0, 0] = 1815000 ∧
     standardDeduction.run [0, 0, 0, 1, 500000] = 545000 ∧ standardDeduction.run [0, 0, 0, 1, 0] = 135000 := by decide +kernel
 
-/-- **The business income threshold for each filing status, and the joint threshold is twice the single one.**
-Law: IRC 199A(e)(2); Rev. Proc. 2025-32, section 4.26.
-Says: status 0 (single) and 2 (head of household) use $201,750, 1 (joint) $403,500, 3 (married separately) $201,775.
-Why: the odd $25 for separate filers is easily lost by "halving the joint amount" ($201,750). -/
-theorem qbiThreshold_values : qbiThreshold.run [0] = 20175000 ∧ qbiThreshold.run [2] = 20175000 ∧ qbiThreshold.run [3] = 20177500 ∧
-    qbiThreshold.run [1] = 2 * qbiThreshold.run [0] := by decide +kernel
+/-- **The income up to which the business income deduction has no wage limit, for 2026 and 2027.**
+Law: IRC 199A(e)(2); Rev. Proc. 2025-32, sec. 4.26 (2026); Rev. Proc. 2026-35, sec. 3.28 (2027).
+Says: 2026: $201,750 for single persons and heads of household, $403,500 for a joint return, $201,775 for a married person filing separately. 2027: $208,300, $416,600 and $208,325.
+Why: the odd $25 for separate filers is easily lost by "halving the joint amount". -/
+theorem qbiThreshold_values : ([0, 1, 2, 3].map fun s => qbiThreshold.run [s, 0]) = [20175000, 40350000, 20175000, 20177500] ∧
+    ([0, 1, 2, 3].map fun s => qbiThreshold.run [s, 1]) = [20830000, 41660000, 20830000, 20832500] := by decide +kernel
 
 /-- **The ACA amounts of 2026 and 2027 follow from the statute's formula.**
 Law: IRC 4980H(c)(5): amounts grow by the premium adjustment percentage and are rounded down to a multiple of $10; Rev. Proc. 2025-26: factor 1.6726771319; Rev. Proc. 2026-22: factor 1.8916224814.
-Says: $2,000 and $3,000 times the factor of the year, rounded down to a multiple of $10, are $3,340 and $5,010 for 2026, $3,780 and $5,670 for 2027.
-Why: checks the four published amounts against their legal derivation. -/
-theorem aca_amounts : 2000 * 16726771319 / 10000000000 / 10 * 10 = (3340 : Int) ∧ 3000 * 16726771319 / 10000000000 / 10 * 10 = (5010 : Int) ∧
-    2000 * 18916224814 / 10000000000 / 10 * 10 = (3780 : Int) ∧ 3000 * 18916224814 / 10000000000 / 10 * 10 = (5670 : Int) := by decide
+Says: the four constants that the payment rules use equal $2,000 and $3,000 times the factor of the year, rounded down to a multiple of $10: $3,340 and $5,010 for 2026, $3,780 and $5,670 for 2027. One month without coverage costs the first amount for 42
+full-time employees (twelve above the first 30, one-twelfth each); one month with twelve employees who got a tax credit costs the second.
+Why: checks the four published amounts against their legal derivation, and that the rules charge them in the right year. An earlier version compared only written numbers with each other. -/
+theorem aca_amounts : acaA.value = 2000 * 16726771319 / 10000000000 / 10 * 10 * 100 ∧ acaB.value = 3000 * 16726771319 / 10000000000 / 10 * 10 * 100 ∧
+    acaA27.value = 2000 * 18916224814 / 10000000000 / 10 * 10 * 100 ∧ acaB27.value = 3000 * 18916224814 / 10000000000 / 10 * 10 * 100 ∧
+    acaNoOffer.run [42, 0] = 334000 ∧ acaNoOffer.run [42, 1] = 378000 ∧ acaOffer.run [1000, 12, 0] = 501000 ∧ acaOffer.run [1000, 12, 1] = 567000 := by decide +kernel
 
 /-- **An employer is "large" exactly when the 12-month average reaches 50.**
 Law: IRC 4980H(c)(2)(A) and (E); 26 CFR 54.4980H-2(b)(1): "rounded to the next lowest whole number".
@@ -537,7 +548,7 @@ def incomeRules : List Rule :=
    basicDeduction, standardDeduction, qbiThreshold, aleSize, aleTest, acaNoOffer, acaOffer, lateDeposit]
 def incomeParams : List Param :=
   [zeroFrom, corpRate, buybackRate, buybackLeast, accumRate, phcRate, nolPercent, interestPercent, giftFloor, giftCap, receiptsMax, s179Max, s179From, s179Suv, sdMfj, sdHoh, sdSingle, sdMfs, sdAge, sdAgeSingle, sdDependent, sdDependentPlus,
-   qbiRate, qbiMin, qbiMinFrom, qtMfj, qtMfs, qtOther, acaA, acaB, acaA27, acaB27, acaFree, acaSize, acaHours, late1, late2, late3, lateNotice, lateDirect] ++
+   qbiRate, qbiMin, qbiMinFrom, qtMfj, qtMfs, qtOther, qtMfj27, qtMfs27, qtOther27, qbiMin27, qbiMinFrom27, acaA, acaB, acaA27, acaB27, acaFree, acaSize, acaHours, late1, late2, late3, lateNotice, lateDirect] ++
   ((inMfj ++ inHoh ++ inSingle ++ inMfs).flatMap fun r => [r.lo, r.base, r.rate]).filter (·.shown ≠ "")
 
 end TaxKernel.Federal

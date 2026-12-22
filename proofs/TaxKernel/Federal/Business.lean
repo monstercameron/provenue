@@ -1,3 +1,4 @@
+import TaxKernel.Kernel
 import TaxKernel.Tables
 import TaxKernel.Federal.Payroll
 import TaxKernel.Federal.Income
@@ -25,12 +26,13 @@ def addMedJoint : Param := ⟨"additionalMedicareFromJoint", 25000000, "cents", 
 def addMedOther : Param := ⟨"additionalMedicareFromOther", 20000000, "cents", "$200,000", "IRC 3101(b)(2)(C), 1401(b)(2)(A)(iii)", usc "3101", "(C) in any other case, $200,000."⟩
 def additionalMedicareLiability : Rule :=
   { fn := "AdditionalMedicareLiability", title := "Additional Medicare Tax owed for the year", jur := "federal", cat := "income"
-    records := ["fed-additional-medicare-liability"], cite := "IRC 3101(b)(2), 1401(b)(2)(A), (B)"
-    doc := "the 0.9% Additional Medicare Tax a person owes for the year on Medicare wages and self-employment income above $250,000 (joint), $125,000 (married filing separately) or $200,000 (all others, including a surviving spouse). Railroad pay has a threshold of its own of the same size. Tax already withheld by employers is credited separately."
-    inputs := [amt "medicareWages" "Medicare wages of the year from all employers (of both spouses on a joint return)", amt "seIncome" "Net earnings from self-employment, or zero for a loss", statusSingleSurvivor,
+    records := ["fed-additional-medicare-liability"], cite := "IRC 3101(b)(2), 1401(b)(2)(A), (B), 1402(b)(2)"
+    doc := "the 0.9% Additional Medicare Tax a person owes for the year on Medicare wages and self-employment income above $250,000 (joint), $125,000 (married filing separately) or $200,000 (all others, including a surviving spouse). Net earnings under $400 do not count. Railroad pay has a threshold of its own of the same size. Tax already withheld by employers is credited separately."
+    inputs := [amt "medicareWages" "Medicare wages of the year from all employers (of both spouses on a joint return)", amt "seIncome" "Net earnings from self-employment, or zero for a loss; on a joint return leave out those of a spouse who earned less than $400", statusSingleSurvivor,
       amt "railroadPay" "Pay of the year under the Railroad Retirement Tax Act (Form W-2, box 14a)"]
     body := .letE "threshold" (byStatus (v 2) addMedOther addMedJoint addMedOther (addMedJoint / 2)) <|
-      atRate (.max 0 (v 0 - v 4) + .max 0 (v 1 - .max 0 (v 4 - v 0)) + .max 0 (v 3 - v 4)) addMedRate }
+      .letE "taxedEarnings" (.ifLe seFloor (v 1) (v 1) 0) <|
+      atRate (.max 0 (v 0 - v 4) + .max 0 (v 5 - .max 0 (v 4 - v 0)) + .max 0 (v 3 - v 4)) addMedRate }
 
 def niitRate : Param := ⟨"netInvestmentIncomeRate", 3800, "rate", "3.8 percent", "IRC 1411(a)(1)", usc "1411", "a tax equal to 3.8 percent of the lesser of— (A) net investment income for such taxable year"⟩
 def niitJoint : Param := ⟨"netInvestmentIncomeFromJoint", 25000000, "cents", "$250,000", "IRC 1411(b)(1)", usc "1411", "or a surviving spouse (as defined in section 2(a)), $250,000"⟩
@@ -126,24 +128,26 @@ def qbiWidthJoint : Param := ⟨"qbiPhaseInWidthJoint", 15000000, "cents", "$150
 
 def qbiFull : Rule :=
   { fn := "QbiDeduction", title := "Qualified business income deduction (any income)", jur := "federal", cat := "income", records := ["fed-qbi-deduction"]
-    cite := "IRC 199A(a), (b)(1) to (3), (d)(3), (i); 26 CFR 1.199A-1(d); Rev. Proc. 2025-32, sec. 4.26"
-    doc := "the owner's deduction for qualified business income, at any level of taxable income: 20% of the income of one business, cut back to a limit based on wages and property as taxable income passes through the phase-in range. A specified service business (health, law, accounting, consulting, finance and similar) loses the whole deduction over the same range. 20% of real estate trust dividends and publicly traded partnership income comes on top. The sum is at most 20% of taxable income less net capital gain, but at least $400 for an active business with an income of $1,000 or more. A business loss gives no deduction and counts in the next year."
+    cite := "IRC 199A(a), (b)(1) to (3), (d)(3), (i); 26 CFR 1.199A-1(d); Rev. Proc. 2025-32, sec. 4.26; Rev. Proc. 2026-35, sec. 3.28"
+    doc := "the owner's deduction for qualified business income, at any level of taxable income: 20% of the income of one business, cut back to a limit based on wages and property as taxable income passes through the phase-in range. A specified service business (health, law, accounting, consulting, finance and similar) loses the whole deduction over the same range. 20% of real estate trust dividends and publicly traded partnership income comes on top. The sum is at most 20% of taxable income less net capital gain, but at least $400 for an active business with an income of $1,000 or more ($415 and $1,030 in 2027). A business loss gives no deduction and counts in the next year."
     inputs := [⟨"businessIncome", "cents", -25000000000, 25000000000, "Qualified business income of the business, without tips that are deducted under section 224; negative for a loss"⟩, amt "wages" "Owner's share of Form W-2 wages paid by the business" 500000000000, amt "property" "Owner's share of the unadjusted basis of qualified property" 500000000000,
       amt "taxableIncome" "Taxable income before this deduction and before the limit on itemized deductions of section 68", amt "capitalGain" "Net capital gain and qualified dividends", statusSingleSurvivor,
       bizYesNo "serviceBusiness" "Is this a specified service business?", bizYesNo "active" "Does the owner materially participate, in general by working in the business more than 500 hours a year? (needed for the $400 minimum)",
-      signed "reitIncome" "Qualified dividends of real estate investment trusts and income of publicly traded partnerships, less losses"]
+      signed "reitIncome" "Qualified dividends of real estate investment trusts and income of publicly traded partnerships, less losses", startYear]
     body :=
       .letE "width" (.ifEq (v 5) 1 qbiWidthJoint qbiWidth) <|
-      .letE "over" (.min (v 9) (.max 0 (v 3 - qbiThreshold.app [v 5]))) <|
-      .letE "kept" (.ifEq (v 6) 1 (.max 0 (v 9 - v 10)) (v 9)) <|
-      .letE "income" (halfUp.app [.max 0 (v 0) * v 11, v 9]) <|
-      .letE "wagesKept" (halfUp.app [v 1 * v 11, v 9]) <|
-      .letE "propertyKept" (halfUp.app [v 2 * v 11, v 9]) <|
-      .letE "share" (v 12 * (qbiRate / qbiProperty)) <|
-      .letE "limit" (.max (v 13 * (qbiWage50 / qbiProperty)) (v 13 * (qbiWage25 / qbiProperty) + v 14)) <|
-      .letE "component" (halfUp.app [.max 0 (v 15 * v 9 - v 10 * .max 0 (v 15 - v 16)), .max 1 (v 9 * (rateScale / qbiProperty))]) <|
-      .letE "deduction" (.min (v 17 + atRate (.max 0 (v 8)) qbiRate) (atRate (.max 0 (v 3 - v 4)) qbiRate)) <|
-      .ifEq (v 7) 1 (.ifLe qbiMinFrom (v 12) (.max (v 18) qbiMin) (v 18)) (v 18) }
+      .letE "over" (.min (v 10) (.max 0 (v 3 - qbiThreshold.app [v 5, v 9]))) <|
+      .letE "kept" (.ifEq (v 6) 1 (.max 0 (v 10 - v 11)) (v 10)) <|
+      .letE "income" (halfUp.app [.max 0 (v 0) * v 12, v 10]) <|
+      .letE "wagesKept" (halfUp.app [v 1 * v 12, v 10]) <|
+      .letE "propertyKept" (halfUp.app [v 2 * v 12, v 10]) <|
+      .letE "share" (v 13 * (qbiRate / qbiProperty)) <|
+      .letE "limit" (.max (v 14 * (qbiWage50 / qbiProperty)) (v 14 * (qbiWage25 / qbiProperty) + v 15)) <|
+      .letE "component" (halfUp.app [.max 0 (v 16 * v 10 - v 11 * .max 0 (v 16 - v 17)), .max 1 (v 10 * (rateScale / qbiProperty))]) <|
+      .letE "deduction" (.min (v 18 + atRate (.max 0 (v 8)) qbiRate) (atRate (.max 0 (v 3 - v 4)) qbiRate)) <|
+      .letE "leastIncome" (.ifEq (v 9) 1 qbiMinFrom27 qbiMinFrom) <|
+      .letE "least" (.ifEq (v 9) 1 qbiMin27 qbiMin) <|
+      .ifEq (v 7) 1 (.ifLe (v 20) (v 13) (.max (v 19) (v 21)) (v 19)) (v 19) }
 
 /-! ## S corporations that used to be C corporations -/
 
@@ -382,12 +386,12 @@ def shortLeast : Param := ⟨"depositShortfallLeast", 10000, "cents", "$100", "2
 def semiweekly : Rule :=
   { fn := "IsSemiweeklyDepositor", title := "Must payroll taxes be deposited semiweekly?", jur := "federal", cat := "payroll", unit := "flag", records := ["fed-employment-tax-deposits"], cite := "26 CFR 31.6302-1(b)(2), (3); IRS Pub. 15 (2026), sec. 11"
     doc := "whether an employer deposits payroll taxes semiweekly (1) or monthly (0): semiweekly when more than $50,000 was reported for the lookback period, or once $100,000 has built up on any day this year or last year. New employers have a lookback amount of zero."
-    inputs := [amt "lookbackTax" "Form 941 taxes reported for the lookback period (for 2026: July 1, 2024 to June 30, 2025)", amt "largestDay" "Largest amount of undeposited tax on any earlier day of this year or last year"]
+    inputs := [amt "lookbackTax" "Form 941 taxes reported for the lookback period (for 2026: July 1, 2024 to June 30, 2025)", amt "largestDay" "Largest amount of tax built up within one deposit period on any earlier day of this year or last year"]
     body := .ifLe nextDayFrom (v 1) 1 (.ifLe (v 0) lookback 0 1) }
 def nextDay : Rule :=
   { fn := "IsNextDayDepositDue", title := "Is a next-day payroll tax deposit due?", jur := "federal", cat := "payroll", unit := "flag", records := ["fed-employment-tax-deposits"], cite := "26 CFR 31.6302-1(c)(3); IRS Pub. 15 (2026), sec. 11"
-    doc := "whether payroll taxes must be deposited by the next business day (1 = yes) because $100,000 or more has built up in the current deposit period."
-    inputs := [amt "accumulated" "Tax built up in the current monthly or semiweekly deposit period and not yet deposited"], body := .ifLe nextDayFrom (v 0) 1 0 }
+    doc := "whether payroll taxes must be deposited by the next business day (1 = yes) because $100,000 or more has built up since the current deposit period began, or since the last day on which $100,000 was reached."
+    inputs := [amt "accumulated" "Tax built up since the current monthly or semiweekly deposit period began, counted anew from the day after a day on which it reached $100,000"], body := .ifLe nextDayFrom (v 0) 1 0 }
 def withReturn : Rule :=
   { fn := "MayPayWithForm941", title := "May payroll tax be paid with the quarterly return?", jur := "federal", cat := "payroll", unit := "flag", records := ["fed-employment-tax-deposits"], cite := "26 CFR 31.6302-1(f)(4)(i), (ii); IRS Pub. 15 (2026), sec. 11"
     doc := "whether the tax of a quarter may be paid with a timely Form 941 instead of being deposited (1 = yes): the tax of this quarter or of the quarter before is under $2,500 and no next-day deposit was due this quarter."
@@ -450,20 +454,28 @@ def interestSale : Flat :=
 def addMedThreshold (st : Int) : Int := if st = 1 then 25000000 else if st = 3 then 12500000 else 20000000
 
 /-- **Additional Medicare Tax for the year: 0.9% of wages and self-employment income together above one threshold, and of railroad pay above its own.**
-Law: IRC 3101(b)(2) and 1401(b)(2)(A); 1401(b)(2)(B): the self-employment threshold is "reduced (but not below zero) by the amount of wages taken into account"; Form 8959 (2026), Parts I, II and IV, for railroad pay.
-Says: the statute's two separate taxes, one on wages and one on self-employment income with a threshold lowered by wages, always add up to 0.9% of (wages + self-employment income - threshold), and railroad pay adds 0.9% of what it exceeds
-the full threshold by; the total is to the nearest cent. The threshold is $250,000 for a joint return, $125,000 for married filing separately and $200,000 for all others.
-Why: people with both a job and a business are the ones who get this wrong, by using the full threshold twice or by letting a business loss reduce wages.
-Limits: a self-employment loss must be entered as zero, as the law requires. A surviving spouse uses $200,000 here (but $250,000 for the net investment income tax). Form 8959 rounds each part; this rule rounds once. -/
-theorem additionalMedicareLiability_correct (w s st r : Int) (hs : 0 ≤ s) :
-    Nearest (additionalMedicareLiability.run [w, s, st, r]) ((max 0 (w + s - addMedThreshold st) + max 0 (r - addMedThreshold st)) * 900) 100000 := by
+Law: IRC 3101(b)(2) and 1401(b)(2)(A); 1401(b)(2)(B): the self-employment threshold is "reduced (but not below zero) by the amount of wages taken into account"; Form 8959 (2026), Parts I, II and IV, for railroad pay; 1402(b)(2):
+self-employment income does not include net earnings of "less than $400".
+Says: net earnings under $400 count as zero. The statute's two separate taxes, one on wages and one on self-employment income with a threshold lowered by wages, always add up to 0.9% of (wages + self-employment income - threshold), and railroad pay adds 0.9% of what it exceeds
+the full threshold by; the total is to the nearest cent. The threshold is $250,000 for a joint return, $125,000 for married filing separately and $200,000 for all others. On wages
+of $300,000 and net earnings of $399.99 the tax is $900.00.
+Why: people with both a job and a business are the ones who get this wrong, by using the full threshold twice or by letting a business loss reduce wages. The floor of $400 was missing here until the fourth check of theorems against
+the law.
+Limits: the floor belongs to each person, so on a joint return the earnings of a spouse under $400 are left out before they are added. Pay from a church that opted out has a floor of its own ($100). A surviving spouse uses $200,000 here (but $250,000 for the net investment income tax). Form 8959 rounds each part; this rule rounds once. -/
+theorem additionalMedicareLiability_correct (w s st r : Int) :
+    Nearest (additionalMedicareLiability.run [w, s, st, r]) ((max 0 (w + (if s < 40000 then 0 else s) - addMedThreshold st) + max 0 (r - addMedThreshold st)) * 900) 100000 ∧
+    additionalMedicareLiability.run [30000000, 39999, 0, 0] = 90000 := by
+  refine ⟨?_, by decide +kernel⟩
+  generalize hg : (if s < 40000 then (0 : Int) else s) = g
+  have hs : 0 ≤ g := by omega
   have e : additionalMedicareLiability.run [w, s, st, r] =
-      halfUp.run [(max 0 (w - addMedThreshold st) + max 0 (s - max 0 (addMedThreshold st - w)) + max 0 (r - addMedThreshold st)) * 900, 100000] := by
+      halfUp.run [(max 0 (w - addMedThreshold st) + max 0 (g - max 0 (addMedThreshold st - w)) + max 0 (r - addMedThreshold st)) * 900, 100000] := by
     show (let t := if st = 1 then (25000000 : Int) else if st = 2 then 20000000 else if st = 3 then 25000000 / 2 else 20000000
-      halfUp.run [(max 0 (w - t) + max 0 (s - max 0 (t - w)) + max 0 (r - t)) * 900, 100000]) = _
+      halfUp.run [(max 0 (w - t) + max 0 ((if 40000 ≤ s then s else 0) - max 0 (t - w)) + max 0 (r - t)) * 900, 100000]) = _
+    have hf : (if 40000 ≤ s then s else (0 : Int)) = g := by omega
     have : (if st = 1 then (25000000 : Int) else if st = 2 then 20000000 else if st = 3 then 25000000 / 2 else 20000000) = addMedThreshold st := by unfold addMedThreshold; omega
-    simp only [this]
-  have h : max 0 (w - addMedThreshold st) + max 0 (s - max 0 (addMedThreshold st - w)) = max 0 (w + s - addMedThreshold st) := by omega
+    simp only [this, hf]
+  have h : max 0 (w - addMedThreshold st) + max 0 (g - max 0 (addMedThreshold st - w)) = max 0 (w + g - addMedThreshold st) := by omega
   rw [e, h]; exact halfUp_nearest _ _ (by decide)
 
 /-- **Railroad pay and wages each use the full threshold.**
@@ -665,17 +677,22 @@ def qbiPart (W q w p o k : Int) : Int :=
 /-- 20% of an amount, to the nearest cent. -/
 def qbiTwenty (x : Int) : Int := halfUp.run [x * 20000, 100000]
 theorem qbiTwenty_nearest (x : Int) : Nearest (qbiTwenty x) x 5 := by show Nearest ((x * 20000 + 100000 / 2) / 100000) _ _; unfold Nearest; omega
+/-- The minimum deduction and the business income it needs, 2026 and 2027. -/
+def qbiLeast (y : Int) : Int := if y = 1 then 41500 else 40000
+def qbiFrom (y : Int) : Int := if y = 1 then 103000 else 100000
+theorem qbiFrom_pos (y : Int) : 0 < qbiFrom y := by unfold qbiFrom; omega
+theorem qbiLeast_pos (y : Int) : 0 < qbiLeast y := by unfold qbiLeast; omega
 /-- The deduction as the statute describes it when taxable income is at or below the threshold: no wage limit, no property limit, no exclusion of service businesses. A second specification, not a rule. -/
-def qbiSimple (q t g act r : Int) : Int :=
+def qbiSimple (q t g act r y : Int) : Int :=
   let d := min (qbiTwenty (max 0 q) + qbiTwenty (max 0 r)) (qbiTwenty (max 0 (t - g)))
-  if act = 1 ∧ 100000 ≤ q then max d 40000 else d
+  if act = 1 ∧ qbiFrom y ≤ q then max d (qbiLeast y) else d
 def qbiW (st : Int) : Int := if st = 1 then 15000000 else 7500000
-def qbiOver (t st : Int) : Int := min (qbiW st) (max 0 (t - qbiThreshold.run [st]))
-def qbiKept (t st svc : Int) : Int := if svc = 1 then max 0 (qbiW st - qbiOver t st) else qbiW st
+def qbiOver (t st y : Int) : Int := min (qbiW st) (max 0 (t - qbiThreshold.run [st, y]))
+def qbiKept (t st svc y : Int) : Int := if svc = 1 then max 0 (qbiW st - qbiOver t st y) else qbiW st
 
-theorem qbiFull_eval (q w p t g st svc act r : Int) : qbiFull.run [q, w, p, t, g, st, svc, act, r] =
-    (let d := min (qbiPart (qbiW st) (max 0 q) w p (qbiOver t st) (qbiKept t st svc) + qbiTwenty (max 0 r)) (qbiTwenty (max 0 (t - g)))
-     if act = 1 then (if 100000 ≤ halfUp.run [max 0 q * qbiKept t st svc, qbiW st] then max d 40000 else d) else d) := rfl
+theorem qbiFull_eval (q w p t g st svc act r y : Int) : qbiFull.run [q, w, p, t, g, st, svc, act, r, y] =
+    (let d := min (qbiPart (qbiW st) (max 0 q) w p (qbiOver t st y) (qbiKept t st svc y) + qbiTwenty (max 0 r)) (qbiTwenty (max 0 (t - g)))
+     if act = 1 then (if qbiFrom y ≤ halfUp.run [max 0 q * qbiKept t st svc y, qbiW st] then max d (qbiLeast y) else d) else d) := by kernel_rfl
 
 theorem halfUp_exact (q W : Int) (h : 0 < W) : halfUp.run [q * W, W] = q := by
   show (q * W + W / 2) / W = q
@@ -689,14 +706,15 @@ theorem qbiPart_full (W q w p o : Int) (h : 0 < W) :
 Law: IRC 199A(a), (b)(1), (b)(2)(A), (i); (b)(3)(A): when taxable income "does not exceed the threshold amount", the deduction is computed "without regard to" the wage and property limit; (d)(3)(A): nor are service businesses excluded; (c)(2): a net loss
 counts in the next year.
 Says: when taxable income is at or below the threshold for the filing status, `QbiDeduction` equals the simple formula for every amount of wages and property and every kind of business. The formula: 20% of business income plus 20% of real estate
-trust and partnership income, a loss in either counting as zero, at most 20% of taxable income less capital gain, and at least $400 if the owner takes part and the business income is $1,000 or more.
+trust and partnership income, a loss in either counting as zero, at most 20% of taxable income less capital gain, and at least $400 ($415 in 2027) if the owner takes part and the business income is $1,000 or more ($1,030 in 2027).
 Why: the simple formula used to be an exported rule with the threshold as a sentence beside it. With $200,000 of business income and $300,000 of taxable income it gave $40,000, although without wages and property the law allows $400. It is now
 only a specification, and this theorem says exactly where it holds.
 Limits: the statute's minimum can exceed taxable income; the caller must not let the deduction create a loss. -/
-theorem qbi_at_threshold (q w p t g st svc act r : Int) (h : t ≤ qbiThreshold.run [st]) : qbiFull.run [q, w, p, t, g, st, svc, act, r] = qbiSimple q t g act r := by
+theorem qbi_at_threshold (q w p t g st svc act r y : Int) (h : t ≤ qbiThreshold.run [st, y]) : qbiFull.run [q, w, p, t, g, st, svc, act, r, y] = qbiSimple q t g act r y := by
   have hW := qbiW_pos st
-  have ho : qbiOver t st = 0 := by unfold qbiOver; omega
-  have hk : qbiKept t st svc = qbiW st := by unfold qbiKept; rw [ho]; split <;> omega
+  have hf := qbiFrom_pos y
+  have ho : qbiOver t st y = 0 := by unfold qbiOver; omega
+  have hk : qbiKept t st svc y = qbiW st := by unfold qbiKept; rw [ho]; split <;> omega
   rw [qbiFull_eval, hk, ho, qbiPart_full _ _ _ _ _ hW, halfUp_exact _ _ hW, Int.zero_mul]
   have hp : halfUp.run [max 0 (max 0 q * 8 * qbiW st - 0), qbiW st * 40] = qbiTwenty (max 0 q) := by
     show (max 0 (max 0 q * 8 * qbiW st - 0) + qbiW st * 40 / 2) / (qbiW st * 40) = (max 0 q * 20000 + 100000 / 2) / 100000
@@ -708,9 +726,9 @@ theorem qbi_at_threshold (q w p t g st svc act r : Int) (h : t ≤ qbiThreshold.
   simp only []
   by_cases k : act = 1
   · subst k; simp only [true_and, ite_true]
-    by_cases k2 : 100000 ≤ q
-    · rw [ite_eq_left (by omega : 100000 ≤ max 0 q), ite_eq_left k2]
-    · rw [ite_eq_right (by omega : ¬ 100000 ≤ max 0 q), ite_eq_right k2]
+    by_cases k2 : qbiFrom y ≤ q
+    · rw [ite_eq_left (by omega : qbiFrom y ≤ max 0 q), ite_eq_left k2]
+    · rw [ite_eq_right (by omega : ¬ qbiFrom y ≤ max 0 q), ite_eq_right k2]
   · simp only [k, false_and, ite_false]
 
 /-- **Business income deduction at any income, for a business that is not a service business: the statute's formula in one fraction.**
@@ -719,52 +737,53 @@ Says: let L be the larger of 50% of wages and 25% of wages plus 2.5% of property
 20% of taxable income less gain and the 20% of real estate trust and partnership income that comes on top, the deduction is the nearest cent to 20% of business income less f times the excess of that 20% over L. All in one rounding.
 Why: the statute describes a reduction of a reduction. Rounding f to a few decimals first, as some worksheets do, moves the deduction by up to several dollars.
 Limits: one business; several businesses are combined first under 26 CFR 1.199A-1(d)(2). A loss gives nothing this year. -/
-theorem qbi_phase_in (q w p t g st r : Int) :
-    ∃ part, Nearest part (max 0 (max 0 q * 8 * qbiW st - qbiOver t st * max 0 (max 0 q * 8 - max (w * 20) (w * 10 + p)))) (qbiW st * 40) ∧
-      qbiFull.run [q, w, p, t, g, st, 0, 0, r] = min (part + qbiTwenty (max 0 r)) (qbiTwenty (max 0 (t - g))) := by
+theorem qbi_phase_in (q w p t g st r y : Int) :
+    ∃ part, Nearest part (max 0 (max 0 q * 8 * qbiW st - qbiOver t st y * max 0 (max 0 q * 8 - max (w * 20) (w * 10 + p)))) (qbiW st * 40) ∧
+      qbiFull.run [q, w, p, t, g, st, 0, 0, r, y] = min (part + qbiTwenty (max 0 r)) (qbiTwenty (max 0 (t - g))) := by
   have hW := qbiW_pos st
   refine ⟨_, halfUp_nearest _ (qbiW st * 40) (by omega), ?_⟩
-  rw [qbiFull_eval, show qbiKept t st 0 = qbiW st from rfl, qbiPart_full _ _ _ _ _ hW]; rfl
+  rw [qbiFull_eval, show qbiKept t st 0 y = qbiW st from rfl, qbiPart_full _ _ _ _ _ hW]; rfl
 
 /-- **Inside the range a service business counts only the part of its income, wages and property that is left, and then the same formula applies.**
 Law: IRC 199A(d)(3)(B); 26 CFR 1.199A-1(d)(2)(i): the "applicable percentage" of each item is used first.
 Says: with k the part of the range not yet passed, income, wages and property are each multiplied by k / range and rounded to the cent; the formula of `qbi_phase_in` is then used on the three results.
 Why: the reduction works twice for a service business. Applying it only once overstates the deduction of a doctor or consultant inside the range.
 Limits: rounding the three items to the cent first follows the order of the regulation, but is a choice of this kernel: neither source fixes the rounding. It can move the result by about one cent. -/
-theorem qbi_service (q w p t g st r : Int) :
-    ∃ i a b part, Nearest i (max 0 q * max 0 (qbiW st - qbiOver t st)) (qbiW st) ∧ Nearest a (w * max 0 (qbiW st - qbiOver t st)) (qbiW st) ∧ Nearest b (p * max 0 (qbiW st - qbiOver t st)) (qbiW st) ∧
-      Nearest part (max 0 (i * 8 * qbiW st - qbiOver t st * max 0 (i * 8 - max (a * 20) (a * 10 + b)))) (qbiW st * 40) ∧
-      qbiFull.run [q, w, p, t, g, st, 1, 0, r] = min (part + qbiTwenty (max 0 r)) (qbiTwenty (max 0 (t - g))) := by
+theorem qbi_service (q w p t g st r y : Int) :
+    ∃ i a b part, Nearest i (max 0 q * max 0 (qbiW st - qbiOver t st y)) (qbiW st) ∧ Nearest a (w * max 0 (qbiW st - qbiOver t st y)) (qbiW st) ∧ Nearest b (p * max 0 (qbiW st - qbiOver t st y)) (qbiW st) ∧
+      Nearest part (max 0 (i * 8 * qbiW st - qbiOver t st y * max 0 (i * 8 - max (a * 20) (a * 10 + b)))) (qbiW st * 40) ∧
+      qbiFull.run [q, w, p, t, g, st, 1, 0, r, y] = min (part + qbiTwenty (max 0 r)) (qbiTwenty (max 0 (t - g))) := by
   have hW := qbiW_pos st
   refine ⟨_, _, _, _, halfUp_nearest _ _ hW, halfUp_nearest _ _ hW, halfUp_nearest _ _ hW, halfUp_nearest _ (qbiW st * 40) (by omega), ?_⟩
-  rw [qbiFull_eval, show qbiKept t st 1 = max 0 (qbiW st - qbiOver t st) from rfl]
+  rw [qbiFull_eval, show qbiKept t st 1 y = max 0 (qbiW st - qbiOver t st y) from rfl]
   unfold qbiPart; rw [show max 1 (qbiW st * 40) = qbiW st * 40 by omega]; rfl
 
 /-- **At the top of the range the full wage and property limit applies, and a service business gets nothing.**
-Law: IRC 199A(b)(2), (d)(3); Rev. Proc. 2025-32 with the $75,000 and $150,000 range: $553,500 joint, $276,775 separate, $276,750 other.
+Law: IRC 199A(b)(2), (d)(3); Rev. Proc. 2025-32 with the $75,000 and $150,000 range: $553,500 joint, $276,775 separate, $276,750 other in 2026; Rev. Proc. 2026-35 prints $566,600, $283,325 and $283,300 for 2027.
 Says: from threshold plus range on, the deduction of an ordinary business is the nearest cent to the smaller of 20% of income and the wage and property limit (before the overall limit); the deduction for a service business is
 zero, so that only the part for real estate trust and partnership income is left.
-Why: this is the second edge of the phase-in, and agreement there shows that the fraction is not off by one dollar. The derived tops are for 2026, when the range was widened from $50,000 and $100,000. -/
-theorem qbi_at_top (q w p t g st r : Int) (hq : 0 ≤ q) (hw : 0 ≤ w) (hp : 0 ≤ p) (h : qbiThreshold.run [st] + qbiW st ≤ t) :
-    (∃ part, Nearest part (min (q * 8) (max (w * 20) (w * 10 + p))) 40 ∧ qbiFull.run [q, w, p, t, g, st, 0, 0, r] = min (part + qbiTwenty (max 0 r)) (qbiTwenty (max 0 (t - g)))) ∧
-    (∀ act, qbiFull.run [q, w, p, t, g, st, 1, act, r] = min (qbiTwenty (max 0 r)) (qbiTwenty (max 0 (t - g)))) := by
+Why: this is the second edge of the phase-in, and agreement there shows that the fraction is not off by one dollar. The range was widened from $50,000 and $100,000 in 2026; the widths are fixed in the statute. -/
+theorem qbi_at_top (q w p t g st r y : Int) (hq : 0 ≤ q) (hw : 0 ≤ w) (hp : 0 ≤ p) (h : qbiThreshold.run [st, y] + qbiW st ≤ t) :
+    (∃ part, Nearest part (min (q * 8) (max (w * 20) (w * 10 + p))) 40 ∧ qbiFull.run [q, w, p, t, g, st, 0, 0, r, y] = min (part + qbiTwenty (max 0 r)) (qbiTwenty (max 0 (t - g)))) ∧
+    (∀ act, qbiFull.run [q, w, p, t, g, st, 1, act, r, y] = min (qbiTwenty (max 0 r)) (qbiTwenty (max 0 (t - g)))) := by
   have hW := qbiW_pos st
-  have ho : qbiOver t st = qbiW st := by unfold qbiOver; omega
+  have hf := qbiFrom_pos y
+  have ho : qbiOver t st y = qbiW st := by unfold qbiOver; omega
   have hq0 : max 0 q = q := by omega
   constructor
   · refine ⟨halfUp.run [min (q * 8) (max (w * 20) (w * 10 + p)), 40], halfUp_nearest _ _ (by decide), ?_⟩
-    rw [qbiFull_eval, hq0, show qbiKept t st 0 = qbiW st from rfl, qbiPart_full _ _ _ _ _ hW, ho]
+    rw [qbiFull_eval, hq0, show qbiKept t st 0 y = qbiW st from rfl, qbiPart_full _ _ _ _ _ hW, ho]
     have : halfUp.run [max 0 (q * 8 * qbiW st - qbiW st * max 0 (q * 8 - max (w * 20) (w * 10 + p))), qbiW st * 40] = halfUp.run [min (q * 8) (max (w * 20) (w * 10 + p)), 40] := by
       show (max 0 (q * 8 * qbiW st - qbiW st * max 0 (q * 8 - max (w * 20) (w * 10 + p))) + qbiW st * 40 / 2) / (qbiW st * 40) = (min (q * 8) (max (w * 20) (w * 10 + p)) + 40 / 2) / 40
       unfold qbiW; split <;> omega
     rw [this]; rfl
   · intro act
-    have hk : qbiKept t st 1 = 0 := by unfold qbiKept; rw [ho]; simp
+    have hk : qbiKept t st 1 y = 0 := by unfold qbiKept; rw [ho]; simp
     have z : ∀ y, halfUp.run [y * 0, qbiW st] = 0 := by
       intro y; show (y * 0 + qbiW st / 2) / qbiW st = 0; rw [Int.mul_zero]; exact Int.ediv_eq_zero_of_lt (by omega) (by omega)
-    have hpart : qbiPart (qbiW st) q w p (qbiOver t st) 0 = 0 := by
+    have hpart : qbiPart (qbiW st) q w p (qbiOver t st y) 0 = 0 := by
       unfold qbiPart; simp only [z, Int.zero_mul]
-      show (max 0 (0 - qbiOver t st * max 0 (0 - max 0 (0 + 0))) + max 1 (qbiW st * 40) / 2) / max 1 (qbiW st * 40) = 0
+      show (max 0 (0 - qbiOver t st y * max 0 (0 - max 0 (0 + 0))) + max 1 (qbiW st * 40) / 2) / max 1 (qbiW st * 40) = 0
       rw [show max 0 (0 - max (0:Int) (0 + 0)) = 0 by omega, Int.mul_zero]; exact Int.ediv_eq_zero_of_lt (by omega) (by omega)
     rw [qbiFull_eval, hq0, hk, hpart, z]
     simp only [Int.zero_add]; split
@@ -778,39 +797,40 @@ theorem halfUp_le_part (q k W : Int) (hq : 0 ≤ q) (hW : 0 < W) (hk : k ≤ W) 
 Law: IRC 199A(b)(2), (b)(3), (d)(3).
 Says: at any income, for any wages, property and kind of business, the deduction is between zero and the simple formula for the same owner, which ignores the limits.
 Why: gives a safe upper estimate, and shows that no combination of inputs turns the phase-in into a bonus. -/
-theorem qbi_le_simple (q w p t g st svc act r : Int) :
-    0 ≤ qbiFull.run [q, w, p, t, g, st, svc, act, r] ∧ qbiFull.run [q, w, p, t, g, st, svc, act, r] ≤ qbiSimple q t g act r := by
+theorem qbi_le_simple (q w p t g st svc act r y : Int) :
+    0 ≤ qbiFull.run [q, w, p, t, g, st, svc, act, r, y] ∧ qbiFull.run [q, w, p, t, g, st, svc, act, r, y] ≤ qbiSimple q t g act r y := by
   rw [qbiFull_eval]; unfold qbiSimple
-  have hc : (100000 ≤ q) ↔ 100000 ≤ max 0 q := by omega
+  have hf := qbiFrom_pos y; have hl := qbiLeast_pos y
+  have hc : (qbiFrom y ≤ q) ↔ qbiFrom y ≤ max 0 q := by omega
   simp only [hc]
   have hq : 0 ≤ max 0 q := by omega
   generalize max 0 q = q at *
   have hW := qbiW_pos st
-  have ho : 0 ≤ qbiOver t st := by unfold qbiOver; omega
-  have hk : qbiKept t st svc ≤ qbiW st := by unfold qbiKept; split <;> omega
+  have ho : 0 ≤ qbiOver t st y := by unfold qbiOver; omega
+  have hk : qbiKept t st svc y ≤ qbiW st := by unfold qbiKept; split <;> omega
   have hi := halfUp_le_part q _ _ hq hW hk
-  have hpart : 0 ≤ qbiPart (qbiW st) q w p (qbiOver t st) (qbiKept t st svc) ∧ qbiPart (qbiW st) q w p (qbiOver t st) (qbiKept t st svc) ≤ qbiTwenty q := by
+  have hpart : 0 ≤ qbiPart (qbiW st) q w p (qbiOver t st y) (qbiKept t st svc y) ∧ qbiPart (qbiW st) q w p (qbiOver t st y) (qbiKept t st svc y) ≤ qbiTwenty q := by
     unfold qbiPart
-    generalize halfUp.run [q * qbiKept t st svc, qbiW st] = i at *
+    generalize halfUp.run [q * qbiKept t st svc y, qbiW st] = i at *
     simp only []
-    generalize halfUp.run [w * qbiKept t st svc, qbiW st] = a
-    generalize halfUp.run [p * qbiKept t st svc, qbiW st] = b
-    have hm : 0 ≤ qbiOver t st * max 0 (i * 8 - max (a * 20) (a * 10 + b)) := Int.mul_nonneg ho (by omega)
-    generalize qbiOver t st * max 0 (i * 8 - max (a * 20) (a * 10 + b)) = c at *
+    generalize halfUp.run [w * qbiKept t st svc y, qbiW st] = a
+    generalize halfUp.run [p * qbiKept t st svc y, qbiW st] = b
+    have hm : 0 ≤ qbiOver t st y * max 0 (i * 8 - max (a * 20) (a * 10 + b)) := Int.mul_nonneg ho (by omega)
+    generalize qbiOver t st y * max 0 (i * 8 - max (a * 20) (a * 10 + b)) = c at *
     show 0 ≤ (max 0 (i * 8 * qbiW st - c) + max 1 (qbiW st * 40) / 2) / max 1 (qbiW st * 40) ∧ (max 0 (i * 8 * qbiW st - c) + max 1 (qbiW st * 40) / 2) / max 1 (qbiW st * 40) ≤ (q * 20000 + 100000 / 2) / 100000
     rw [show max 1 (qbiW st * 40) = qbiW st * 40 by omega]
     unfold qbiW; split <;> omega
   have hb : 0 ≤ qbiTwenty (max 0 (t - g)) := by show 0 ≤ (max 0 (t - g) * 20000 + 100000 / 2) / 100000; omega
   have hr : 0 ≤ qbiTwenty (max 0 r) := by show 0 ≤ (max 0 r * 20000 + 100000 / 2) / 100000; omega
-  generalize halfUp.run [q * qbiKept t st svc, qbiW st] = i at *
-  generalize qbiPart (qbiW st) q w p (qbiOver t st) (qbiKept t st svc) = x at *
+  generalize halfUp.run [q * qbiKept t st svc y, qbiW st] = i at *
+  generalize qbiPart (qbiW st) q w p (qbiOver t st y) (qbiKept t st svc y) = x at *
   generalize qbiTwenty (max 0 (t - g)) = b at *
   generalize qbiTwenty (max 0 r) = c at *
   generalize qbiTwenty q = a at *
   by_cases k : act = 1
   · subst k; simp only [true_and, ite_true]
-    by_cases k1 : 100000 ≤ i
-    · rw [ite_eq_left k1, ite_eq_left (by omega : 100000 ≤ q)]; omega
+    by_cases k1 : qbiFrom y ≤ i
+    · rw [ite_eq_left k1, ite_eq_left (by omega : qbiFrom y ≤ q)]; omega
     · rw [ite_eq_right k1]; split <;> omega
   · simp only [k, false_and, ite_false]; omega
 
@@ -819,9 +839,18 @@ Law: IRC 199A(b)(2)(B), (b)(3) (limits above the threshold); (i)(2) (the minimum
 Says: a single owner with $200,000 of business income, $300,000 of taxable income, no wages and no property gets $400, not $40,000. $1,500 of business income gives $400 if the owner takes part and $300 if not. A business loss of $5,000 beside
 $1,000 of real estate trust dividends gives $200.
 Why: the first case came from an outside check, the other two from the comparison with the blind lists of facts. -/
-theorem qbi_examples : qbiFull.run [20000000, 0, 0, 30000000, 0, 0, 0, 1, 0] = 40000 ∧ qbiSimple 20000000 30000000 0 1 0 = 4000000 ∧
-    qbiFull.run [150000, 0, 0, 5000000, 0, 0, 0, 1, 0] = 40000 ∧ qbiFull.run [150000, 0, 0, 5000000, 0, 0, 0, 0, 0] = 30000 ∧
-    qbiFull.run [-500000, 0, 0, 5000000, 0, 0, 0, 1, 100000] = 20000 := by decide +kernel
+theorem qbi_examples : qbiFull.run [20000000, 0, 0, 30000000, 0, 0, 0, 1, 0, 0] = 40000 ∧ qbiSimple 20000000 30000000 0 1 0 0 = 4000000 ∧
+    qbiFull.run [150000, 0, 0, 5000000, 0, 0, 0, 1, 0, 0] = 40000 ∧ qbiFull.run [150000, 0, 0, 5000000, 0, 0, 0, 0, 0, 0] = 30000 ∧
+    qbiFull.run [-500000, 0, 0, 5000000, 0, 0, 0, 1, 100000, 0] = 20000 := by decide +kernel
+
+/-- **The year decides the threshold: an income that is above it in 2026 is below it in 2027.**
+Law: IRC 199A(e)(2), (i)(3); Rev. Proc. 2025-32, sec. 4.26; Rev. Proc. 2026-35, sec. 3.28.
+Says: a single owner with $50,000 of business income, $205,000 of taxable income, no wages and no property may deduct $9,566.67 in 2026 ($9,152.11 for a service business) and $10,000 in 2027 for either kind. The smallest deduction of an active
+business rises from $400 to $415, and the income it needs from $1,000 to $1,030.
+Why: the rule once used the amounts of 2026 for every year without saying so. The third check of theorems against the law found these cases. -/
+theorem qbi_year_examples : qbiFull.run [5000000, 0, 0, 20500000, 0, 0, 0, 0, 0, 0] = 956667 ∧ qbiFull.run [5000000, 0, 0, 20500000, 0, 0, 1, 0, 0, 0] = 915211 ∧
+    qbiFull.run [5000000, 0, 0, 20500000, 0, 0, 0, 0, 0, 1] = 1000000 ∧ qbiFull.run [5000000, 0, 0, 20500000, 0, 0, 1, 0, 0, 1] = 1000000 ∧
+    qbiFull.run [103000, 0, 0, 5000000, 0, 0, 0, 1, 0, 1] = 41500 ∧ qbiFull.run [102900, 0, 0, 5000000, 0, 0, 0, 1, 0, 1] = 20580 := by decide +kernel
 
 /-- **The regulation's own examples come out to the dollar.**
 Law: 26 CFR 1.199A-1(c)(3), examples 1 to 3, and 1.199A-1(d)(4), examples 1 to 6.
@@ -829,11 +858,11 @@ Says: income below the threshold: $16,200, $13,400 (with $7,000 of gain) and $20
 Inside the range, 60% of the way: $36,000 for an ordinary business, $14,400 for a service business.
 Why: official worked examples, computed with this kernel.
 Limits: the examples use thresholds and the $100,000 joint range of earlier years; for examples 5 and 6 taxable income was moved to the point 60% into the 2026 range. The $400 minimum did not exist then and is switched off. -/
-theorem qbiFull_examples : qbiFull.run [10000000, 0, 0, 8100000, 0, 0, 0, 0, 0] = 1620000 ∧ qbiFull.run [10000000, 0, 0, 7400000, 700000, 0, 0, 0, 0] = 1340000 ∧
-    qbiFull.run [10000000, 15000000, 0, 27000000, 0, 1, 0, 0, 0] = 2000000 ∧ qbiFull.run [100000000, 0, 0, 98000000, 0, 0, 0, 0, 0] = 0 ∧
-    qbiFull.run [400000000, 0, 1000000000, 398000000, 0, 0, 0, 0, 0] = 25000000 ∧ qbiFull.run [90000000, 30000000, 3000000, 88000000, 0, 0, 0, 0, 0] = 15000000 ∧
-    qbiFull.run [300000000, 100000000, 10000000, 188000000, 0, 0, 0, 0, 0] = 37600000 ∧
-    qbiFull.run [30000000, 4000000, 0, 49350000, 0, 1, 0, 0, 0] = 3600000 ∧ qbiFull.run [30000000, 4000000, 0, 49350000, 0, 1, 1, 0, 0] = 1440000 := by decide +kernel
+theorem qbiFull_examples : qbiFull.run [10000000, 0, 0, 8100000, 0, 0, 0, 0, 0, 0] = 1620000 ∧ qbiFull.run [10000000, 0, 0, 7400000, 700000, 0, 0, 0, 0, 0] = 1340000 ∧
+    qbiFull.run [10000000, 15000000, 0, 27000000, 0, 1, 0, 0, 0, 0] = 2000000 ∧ qbiFull.run [100000000, 0, 0, 98000000, 0, 0, 0, 0, 0, 0] = 0 ∧
+    qbiFull.run [400000000, 0, 1000000000, 398000000, 0, 0, 0, 0, 0, 0] = 25000000 ∧ qbiFull.run [90000000, 30000000, 3000000, 88000000, 0, 0, 0, 0, 0, 0] = 15000000 ∧
+    qbiFull.run [300000000, 100000000, 10000000, 188000000, 0, 0, 0, 0, 0, 0] = 37600000 ∧
+    qbiFull.run [30000000, 4000000, 0, 49350000, 0, 1, 0, 0, 0, 0] = 3600000 ∧ qbiFull.run [30000000, 4000000, 0, 49350000, 0, 1, 1, 0, 0, 0] = 1440000 := by decide +kernel
 
 /-! ## Theorems: S corporations that used to be C corporations -/
 
@@ -892,7 +921,8 @@ theorem excessPassive_correct (r p n t : Int) (hr : 0 ≤ r) (hp : 0 < p) (hn : 
 /-- **The passive income tax is 21% of the excess, and only for a company with old C corporation earnings.**
 Law: IRC 1375(a)(1): the tax applies if the S corporation has "accumulated earnings and profits at the close of such taxable year".
 Says: without such earnings the tax is zero whatever the income; with them it is the corporate rate on the excess.
-Why: most S corporations never were C corporations and owe nothing; the flag makes that explicit. -/
+Why: most S corporations never were C corporations and owe nothing; the flag makes that explicit.
+Limits: the IRS may waive the tax when the old earnings are paid out soon after the mistake is found (1375(d)), and then nothing is owed. That there is no waiver is a condition of the rule. -/
 theorem passiveTax_correct (r p n t : Int) : passiveTax.run [r, p, n, t, 0] = 0 ∧ passiveTax.run [r, p, n, t, 1] = corporate.run [excessPassive.run [r, p, n, t]] := ⟨rfl, rfl⟩
 
 /-! ## Theorems: minimum taxes of very large corporations -/
@@ -910,7 +940,8 @@ theorem camtTest_iff (g o : Int) : (camtTest.run [g, 0, o] = 1 ↔ 300000000000 
 /-- **Corporate minimum tax: 15% of statement income, less regular tax, never below zero.**
 Law: IRC 55(a), (b)(2)(A).
 Says: the tax is max(0, X - foreign credit - regular tax - base erosion tax), with X the nearest cent to 15% of positive statement income. It is zero in a loss year.
-Why: like the individual tax, it only fills the gap up to a minimum. -/
+Why: like the individual tax, it only fills the gap up to a minimum.
+Limits: only an "applicable corporation" has a tentative minimum tax at all (55(b)(2)(B)). A corporation that never met the test of `MeetsCorporateAmtIncomeTest` owes nothing; that it met the test is a condition of this rule. -/
 theorem camt_correct (a f r b : Int) (hf : 0 ≤ f) (hr : 0 ≤ r) (hb : 0 ≤ b) :
     ∃ x, Nearest x (max 0 a * 15000) 100000 ∧ camt.run [a, f, r, b] = max 0 (x - f - r - b) ∧ (a ≤ 0 → camt.run [a, f, r, b] = 0) := by
   refine ⟨halfUp.run [max 0 a * 15000, 100000], halfUp_nearest _ _ (by decide), rfl, ?_⟩
@@ -919,7 +950,8 @@ theorem camt_correct (a f r b : Int) (hf : 0 ≤ f) (hr : 0 ≤ r) (hb : 0 ≤ b
 /-- **No corporate minimum tax unless book income is more than 1.4 times taxable income.**
 Law: IRC 11(b) and 55(b)(2)(A): 21% against 15%.
 Says: if 15 x statement income is at most 21 x taxable income, and no foreign credit is claimed, the minimum tax is zero.
-Why: a quick screen for whether the tax can matter, proved including both roundings. General business credits lower the regular tax and are not part of this statement. -/
+Why: a quick screen for whether the tax can matter, proved including both roundings.
+Limits: the regular tax is the tax before general business credits. Those credits are not subtracted first: section 38(c) limits them by the regular tax and the minimum tax together. -/
 theorem camt_zero_when (a i : Int) (h : 15 * a ≤ 21 * i) : camt.run [a, 0, corporate.run [i], 0] = 0 := by
   show max 0 ((max 0 a * 15000 + 100000 / 2) / 100000 - 0 - (max 0 i * 21000 + 100000 / 2) / 100000 - 0) = 0; omega
 
@@ -1203,11 +1235,16 @@ theorem semiweekly_iff (l d : Int) : (semiweekly.run [l, d] = 1 ↔ 5000000 < l 
   show (if 10000000 ≤ d then (1 : Int) else if l ≤ 5000000 then 0 else 1) = 1 ↔ _; omega
 
 /-- **Next-day deposits and small quarters.**
-Law: 26 CFR 31.6302-1(c)(3), (f)(4).
-Says: a next-day deposit is due exactly from $100,000. Tax may be paid with the return exactly when this quarter's or last quarter's tax is under $2,500 and no next-day deposit arose.
-Why: the $2,500 test looks at either of two quarters, so one good quarter protects the next. -/
-theorem deposit_edges (a q p f : Int) : (nextDay.run [a] = 1 ↔ 10000000 ≤ a) ∧ (withReturn.run [q, p, f] = 1 ↔ f ≠ 1 ∧ (q < 250000 ∨ p < 250000)) := by
-  show ((if 10000000 ≤ a then (1 : Int) else 0) = 1 ↔ _) ∧ ((if f = 1 then (0 : Int) else if 250000 ≤ min q p then 0 else 1) = 1 ↔ _); omega
+Law: 26 CFR 31.6302-1(c)(3) and (d), example 4; (f)(4); IRS Pub. 15 (2026), sec. 11: after a day on which $100,000 is reached, tax will "stop accumulating at the end of that day and begin to accumulate anew on the next day".
+Says: a next-day deposit is due exactly from $100,000 of tax built up since the deposit period began or, if later, since the day after the last day on which $100,000 was reached. The regulation's example: $115,000 on Monday is due the next
+business day; $30,000 more on Tuesday is not, even if Monday's tax is still unpaid. Tax may be paid with the return exactly when this quarter's or last quarter's tax is under $2,500 and no next-day deposit arose.
+Why: the $2,500 test looks at either of two quarters, so one good quarter protects the next. The first input used to ask for all undeposited tax of the period, which made Tuesday's $30,000 due at once; the third check of theorems against the
+law found that. -/
+theorem deposit_edges (a q p f : Int) : (nextDay.run [a] = 1 ↔ 10000000 ≤ a) ∧ (withReturn.run [q, p, f] = 1 ↔ f ≠ 1 ∧ (q < 250000 ∨ p < 250000)) ∧
+    nextDay.run [11500000] = 1 ∧ nextDay.run [3000000] = 0 := by
+  refine ⟨?_, ?_, by decide +kernel⟩
+  · show (if 10000000 ≤ a then (1 : Int) else 0) = 1 ↔ _; omega
+  · show (if f = 1 then (0 : Int) else if 250000 ≤ min q p then 0 else 1) = 1 ↔ _; omega
 
 /-- **Allowed shortfall: $100 up to a $5,000 deposit, 2% above it.**
 Law: 26 CFR 31.6302-1(f)(1)(i): "the greater of $100 or 2 percent".
@@ -1223,7 +1260,8 @@ theorem shortfall_correct (d : Int) : (∃ t, Nearest t (d * 2000) 100000 ∧ sh
 Law: IRC 1441(a), (b), 1442(a), 1443(b).
 Says: the tax is the nearest cent to the payment times the rate that applies, and never more than 30%; a treaty rate typed too high has no effect, and a treaty rate has no effect unless a claim is on file.
 Why: the payer is liable for tax not withheld, so the default must be the full 30%.
-Limits: the source of the income and the exceptions of 1441(c), such as portfolio interest and income of a U.S. business, are conditions of the rule. Whether a treaty claim is valid is decided outside the kernel. -/
+Limits: the source of the income and the exceptions of 1441(c), such as portfolio interest and income of a U.S. business, are conditions of the rule. Whether a treaty claim is valid is decided outside the kernel.
+The 14% for a scholarship depends on who pays it (1441(b)(2)); a business that gives one to a student who is not working for a degree withholds 30%. That is a condition too. -/
 theorem fdap_correct (p k r : Int) (hp : 0 ≤ p) :
     Nearest (fdap.run [p, k, r]) (p * (if k = 1 then min r 30000 else if k = 2 then 4000 else if k = 3 then 14000 else 30000)) 100000 ∧ 100000 * fdap.run [p, k, r] ≤ p * 30000 + 50000 := by
   have e : fdap.run [p, k, r] = halfUp.run [p * (if k = 1 then min r 30000 else if k = 2 then 4000 else if k = 3 then 14000 else 30000), 100000] := rfl

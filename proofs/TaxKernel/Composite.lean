@@ -151,9 +151,10 @@ theorem withheld_bounds (w p st bx d c y x b : Int) (hw : 0 ≤ w) (hp : 1 ≤ p
     omega
 
 /-- **The employer's payroll taxes are the sum of the four, never more than 20.05% of wages.**
-Law: 6.2% + 1.45% (IRC 3111), at most 6% FUTA (IRC 3301), at most 6.4% reemployment tax (s. 443.131: 5.4%, plus 1% with a short-time compensation plan).
+Law: 6.2% + 1.45% (IRC 3111), at most 6% FUTA (IRC 3301), at most 6.4% reemployment tax for an employer without a penalty rate (s. 443.131: 5.4%, plus 1% with a short-time compensation plan).
 Says: the total is non-negative and at most 20.05% of the paycheck plus two cents, for every year-to-date position, credit reduction and Florida rate.
-Why: gives a business a safe upper limit for budgeting, valid for any employee. -/
+Why: gives a business a safe upper limit for budgeting, valid for any employee.
+Limits: an employer who is already at the highest rate and broke the rules on moving employees to another employer's record pays 2% more (s. 443.131(3)(g)3.a.). The rule accepts no such rate, and that there is none is a condition. -/
 theorem employer_bounds (w y cr r : Int) (hw : 0 ≤ w) (hc : 0 ≤ cr ∧ cr ≤ 5400) (hr : 0 ≤ r ∧ r ≤ 6400) :
     0 ≤ employerTaxes.run [w, y, cr, r] ∧ 10000 * employerTaxes.run [w, y, cr, r] ≤ 2005 * w + 20000 := by
   have e : employerTaxes.run [w, y, cr, r] = ssEmployer.run [w, y] + medicareEmployer.run [w] + futa.run [w, y, cr] + Florida.reemployment.run [w, y, r] := rfl

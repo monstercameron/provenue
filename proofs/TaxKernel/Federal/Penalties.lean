@@ -339,7 +339,8 @@ theorem corpInstallment_sum (c p u i : Int) (h : 50000 ≤ c) :
 /-- **Corporate estimated tax edges: $500, and a year without tax gives no shelter.**
 Law: IRC 6655(f); (d)(1)(B), last sentence: last year counts only if its return showed "a liability for tax".
 Says: tax of $499.99 needs no installment; at $500 the first is $125. A corporation with $100,000 of tax now and zero last year must pay $25,000 each time, not zero.
-Why: the last case is the trap in the first profitable year of a start-up. For individuals the law is the opposite; see `owner_zero_prior`. -/
+Why: the last case is the trap in the first profitable year of a start-up. For individuals the law is the opposite; see `owner_zero_prior`.
+Limits: the ordinary method. A corporation whose income comes late in the year may pay less at first under the annualized income method of 6655(e), even nothing in April; that it does not use this method is a condition of the rule. -/
 theorem corpInstallment_edges : corpInstallment.run [49999, 0, 1, 0, 1] = 0 ∧ corpInstallment.run [50000, 0, 1, 0, 1] = 12500 ∧ corpInstallment.run [10000000, 0, 1, 0, 1] = 2500000 ∧
     corpInstallment.run [10000000, 1, 1, 0, 1] = 0 := by decide +kernel
 
@@ -469,7 +470,8 @@ theorem year_at_seven : 10725 * (36500000 : Nat) ^ 365 < 10000 * (36500000 + 700
 /-- **Late partnership or S corporation return: $260 per owner and month, twelve months at most, tax or no tax.**
 Law: IRC 6698, 6699; Rev. Proc. 2025-32, secs. 4.55 and 4.56.
 Says: the penalty is exactly 260 dollars x owners x months, the same for both kinds of business, and stays at $3,120 per owner from month 12 on.
-Why: owners expect no penalty when the business itself owes no tax. A two-member company one day late owes $520. -/
+Why: owners expect no penalty when the business itself owes no tax. A two-member company one day late owes $520.
+Limits: nothing is owed if the business shows reasonable cause for the delay (6698(a), 6699(a)); that it did not is a condition of the rule. -/
 theorem passThrough_correct (n m k : Int) : passThroughLate.run [n, m, k] = n * min m 12 * 26000 ∧ (12 ≤ m → passThroughLate.run [n, m, k] = n * 312000) ∧ passThroughLate.run [2, 1, 0] = 52000 := by
   have e : passThroughLate.run [n, m, k] = n * min m 12 * (if k = 0 then 26000 else 26000) := rfl
   rw [e]; refine ⟨by split <;> rfl, fun h => ?_, by decide +kernel⟩
@@ -557,7 +559,9 @@ theorem infoReturns_sooner_costs_more : infoReturns.run [0, 17000, 0, 0, 0, 0, 1
 /-- **Ignoring a return on purpose: 10% of the amount, at least $690.**
 Law: IRC 6721(e)(2)(A), 6722(e)(2)(A); Rev. Proc. 2025-32, sec. 4.57(3).
 Says: the penalty is the larger of $690 and the nearest cent to 10% of the unreported amount; it is $690 up to an amount of $6,900.
-Why: for a contractor paid $50,000 without a Form 1099 this is $5,000, against $340 for a mere oversight. -/
+Why: for a contractor paid $50,000 without a Form 1099 this is $5,000, against $340 for a mere oversight.
+Limits: returns required to be filed in 2027, and only kinds of return for which the law takes 10%. Broker, partnership interest and donated property returns have 5%, cash reports a floor of $25,000, and mortgage interest returns no percentage at all
+(6721(e)(2)(A) to (C)). Both are conditions of the rule. -/
 theorem infoIntentional_correct (x : Int) : (∃ t, Nearest t (x * 10000) 100000 ∧ infoIntentional.rule.run [x] = max 69000 t) ∧ (x ≤ 690000 → infoIntentional.rule.run [x] = 69000) ∧ infoIntentional.rule.run [5000000] = 500000 := by
   obtain ⟨t, h1, h2, _⟩ := AtLeast.correct infoIntentional x
   exact ⟨⟨t, h1, h2⟩, fun h => by show max 69000 ((x * 10000 + 100000 / 2) / 100000) = 69000; omega, by decide +kernel⟩

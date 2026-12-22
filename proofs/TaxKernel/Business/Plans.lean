@@ -282,7 +282,7 @@ def ownerSteps (profit wages status other ownerWages service entity : Expr) : B 
   let qualifiedShare ← step (hidden "qualifiedShare" .year (.amount (.max 0 profit)) [sCorp])
   let qualified ← step (hidden "qualified" .year (.amount (qualifiedSole + qualifiedShare)) [owned] (some ⟨-25000000000, 25000000000⟩))
   let wagesPaid ← step (hidden "wagesPaid" .year (.amount wages) [owned] (some ⟨0, 500000000000⟩))
-  let qbi ← step (hidden "businessDeduction" .year (.tax tQbi [qualified, wagesPaid, 0, before, 0, status, service, one, zero]) [owned])
+  let qbi ← step (hidden "businessDeduction" .year (.tax tQbi [qualified, wagesPaid, 0, before, 0, status, service, one, zero, zero]) [owned])
   step_ (income "lessDeduction" "Business income deduction" (0 - qbi) [owned] "Up to 20% of qualified business income.")
   let taxable ← step { id := "ownerTaxable", val := .tax tTaxable [all, se, qbi, status, zero, zero, zero, zero, zero], per := .year, conds := [owned], shown := .result, label := "Owner's taxable income" }
   let baseWithout ← step (hidden "taxableWithout" .year (.tax tTaxable [other, 0, 0, status, zero, zero, zero, zero, zero]) [owned])

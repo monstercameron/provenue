@@ -19,7 +19,7 @@ def withholdingPeriod : Condition :=
   ircIf "The employee is paid at regular intervals, such as every week or every month, and this payment is for one such period"
     "3402" "3402(b)(1), (2)" "a miscellaneous payroll period containing a number of days (including Sundays and holidays) equal to the number of days in the period with respect to which such wages are paid"
 private def withholdingWages : Condition :=
-  ircIf "The wages entered are those that bear income tax withholding: without retirement contributions made before tax, health premiums under a cafeteria plan, and cash tips of less than $20 a month"
+  ircIf "None of the wages entered are retirement contributions made before tax, health premiums under a cafeteria plan, or cash tips of less than $20 a month"
     "3401" "3401(a)" "(B) as cash tips to an employee in any calendar month in the course of his employment by an employer unless the amount of such cash tips is $20 or more"
 
 def federalWithholding : List (String × List Condition) :=

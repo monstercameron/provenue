@@ -46,10 +46,10 @@ def lineSeNet : Rule := returnRule "ScheduleSeNetEarnings" "Net earnings from se
   (.letE "scaled" (v 0 * (rateScale * 2 - (seSsRate + seMedRate))) <| .ifLe (seFloor * (rateScale * 2)) (v 1) (halfUp.app [v 1, rateScale * 2 * wholeDollar] * wholeDollar) 0) seRecords
 def lineSeSs : Rule := returnRule "ScheduleSeSocialSecurity" "Social Security part of self-employment tax, in whole dollars" "IRC 1401(a), 1402(b)(1); Schedule SE (2026), lines 7 to 10"
   "12.4% of net earnings up to $184,500 less wages that already bore Social Security tax, in whole dollars."
-  [amt "netEarnings" "Net earnings, Schedule SE, line 6" maxProfit, amt "ssWages" "Social Security wages received as an employee this year"]
+  [amt "netEarnings" "Net earnings, Schedule SE, line 6; 0 if line 4c is under $400" maxProfit, amt "ssWages" "Social Security wages received as an employee this year"]
   (atRateWhole (.min (v 0) (.max 0 (ssWageBase - v 1))) seSsRate) seRecords
 def lineSeMed : Rule := returnRule "ScheduleSeMedicare" "Medicare part of self-employment tax, in whole dollars" "IRC 1401(b)(1); Schedule SE (2026), line 11"
-  "2.9% of all net earnings, in whole dollars." [amt "netEarnings" "Net earnings, Schedule SE, line 6" maxProfit] (atRateWhole (v 0) seMedRate) seRecords
+  "2.9% of all net earnings, in whole dollars." [amt "netEarnings" "Net earnings, Schedule SE, line 6; 0 if line 4c is under $400" maxProfit] (atRateWhole (v 0) seMedRate) seRecords
 def lineSeHalf : Rule := returnRule "ScheduleSeDeduction" "Deductible half of self-employment tax, in whole dollars" "IRC 164(f)(1); Schedule SE (2026), line 13"
   "one-half of the self-employment tax, in whole dollars; half a dollar goes up." [amt "seTax" "Self-employment tax, Schedule SE, line 12"]
   (halfUp.app [v 0, 2 * wholeDollar] * wholeDollar) seRecords
@@ -65,7 +65,7 @@ def lineQbiMin : Rule := returnRule "Form8995Minimum" "Minimum deduction for an 
   (.ifLe qbiMinFrom (v 0) qbiMin 0) ["fed-qbi-deduction"]
 def lineQbiSimple : Rule := returnRule "Form8995Allowed" "May Form 8995 be used?" "IRC 199A(b)(3)(A), (e)(2); Form 8995 (2026); Rev. Proc. 2025-32, sec. 4.26"
   "1 if taxable income before the business income deduction is at or below the limit up to which wages and property do not matter, otherwise 0."
-  [amt "taxableIncome" "Taxable income before this deduction, Form 8995, line 11", statusSingleSurvivor] (.ifLe (v 0) (qbiThreshold.app [v 1]) 1 0) ["fed-qbi-deduction"] "flag"
+  [amt "taxableIncome" "Taxable income before this deduction, Form 8995, line 11", statusSingleSurvivor] (.ifLe (v 0) (qbiThreshold.app [v 1, 0]) 1 0) ["fed-qbi-deduction"] "flag"
 def lineEic : Rule := returnRule "EarnedIncomeCreditPossible" "Could an earned income credit without children be due?" "IRC 32(a), (b); Rev. Proc. 2025-32, sec. 4.06"
   "1 if adjusted gross income is below the amount at which the credit for a person without children ends (not a joint return), otherwise 0. It does not look at age or residence: 1 means that somebody has to check."
   [amt "adjustedIncome" "Adjusted gross income; for a business owner without other income also the earned income"] (.ifLe eicLimit (v 0) 0 1) ["fed-individual-income-tax"] "flag"

@@ -236,7 +236,9 @@ theorem supplemental_example : supplemental.run [30000000, 90000000, 0, 0] = 960
 /-- **Backup withholding: 24% to the nearest cent.**
 Law: IRC 3406(a)(1): the fourth lowest rate under section 1(c), stated as 24% in Pub. 15 (2026).
 Says: exactly that.
-Why: correctness statement. -/
+Why: correctness statement.
+Limits: whether anything must be withheld is decided by the conditions of the rule: a missing or wrong taxpayer number, a payment that must be reported, a payee that is not exempt, and no payee who has applied for a number and still has time to
+give it (26 CFR 31.3406(g)-3). -/
 theorem backup_correct (p : Int) : Nearest (backup.run [p]) (p * 24000) 100000 := by
   show Nearest ((p * 24000 + 100000 / 2) / 100000) _ _
   unfold Nearest; omega

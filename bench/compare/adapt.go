@@ -214,7 +214,7 @@ func (r *run) household() int64 {
 	qbi := func() int64 {
 		before := r.call("OwnerTaxableIncome", w+sp+profit, se(), 0, st, 0, 0, 0, 0, 0)
 		return r.call("QbiDeduction", r.call("QualifiedBusinessIncome", profit, se(), 0, 0, 0), r.opt("business_w2_wages_usd"), 0, before, 0, st,
-			r.yes("specified_service_trade_or_business"), 1, 0)
+			r.yes("specified_service_trade_or_business"), 1, 0, 0)
 	}
 	taxable := func() int64 {
 		if profit == 0 {
@@ -576,7 +576,7 @@ func (r *run) qbiExample() int64 {
 	}
 	st, ti := r.status(), r.usd("taxable_income_before_deduction_usd")
 	from := r.usd("threshold_usd")
-	now := r.call("QbiThreshold", st)
+	now := r.call("QbiThreshold", st, 0)
 	width := int64(75_000_00)
 	if st == 1 {
 		width = 150_000_00
@@ -588,5 +588,5 @@ func (r *run) qbiExample() int64 {
 	}
 	b, _ := bs[0].(map[string]any)
 	one := func(k string) int64 { return r.exact(fmt.Sprint(b[k]), 100) }
-	return r.call("QbiDeduction", one("qbi_usd"), one("w2_wages_usd"), one("ubia_usd"), ti, r.usd("net_capital_gain_usd"), st, r.yes("specified_service_business"), 0, r.opt("reit_and_ptp_income_usd")) // 0: the $400 minimum did not exist before 2026
+	return r.call("QbiDeduction", one("qbi_usd"), one("w2_wages_usd"), one("ubia_usd"), ti, r.usd("net_capital_gain_usd"), st, r.yes("specified_service_business"), 0, r.opt("reit_and_ptp_income_usd"), 0) // 0: the $400 minimum did not exist before 2026
 }

@@ -11,24 +11,24 @@ def taxYear2026 : Condition :=
 
 /-! ### Health coverage by larger employers -/
 private def acaGroupSize : Condition :=
-  ircIf "The numbers include the employees of all companies under common control and of a predecessor" "4980H" "4980H(c)(2)(C)" "shall be treated as 1 employer."
+  ircIf "The numbers include the employees of every company under common control and of a business taken over, if there are any" "4980H" "4980H(c)(2)(C)" "shall be treated as 1 employer."
 private def acaWho : Condition :=
-  ⟨"The numbers leave out sole owners, partners, owners of more than 2% of an S corporation, leased workers, and months in which an employee had military or veterans health coverage",
+  ⟨"None of the people counted is a sole owner, a partner, an owner of more than 2% of an S corporation, a leased worker, or, in the months counted, covered by military or veterans health insurance",
     "26 CFR 54.4980H-1(a)(15); IRC 4980H(c)(2)(F)", cfr54, "a sole proprietor, a partner in a partnership, a 2-percent S corporation shareholder, or a worker described in section 3508 is not an employee."⟩
 private def acaHoursCount : Condition :=
-  ⟨"Hours include paid leave and leave out work outside the United States. Full time means at least 30 hours a week, or 130 hours in the month",
+  ⟨"The hours include paid leave, include no work outside the United States, and full time was counted from 30 hours a week or 130 hours a month",
     "26 CFR 54.4980H-1(a)(24)", cfr54, "no duties are performed due to vacation, holiday, illness, incapacity (including disability), layoff, jury duty, military duty or leave of absence"⟩
 private def acaExisted : Condition :=
-  ⟨"The employer existed last year. A new employer is judged by the number of employees it expects and has this year", "26 CFR 54.4980H-2(b)(3)", cfr54,
+  ⟨"The employer already existed last year", "26 CFR 54.4980H-2(b)(3)", cfr54,
     "not in existence on any business day in the prior calendar year"⟩
 private def acaSizeConditions : List Condition := [acaGroupSize, acaWho, acaHoursCount, acaExisted]
 private def acaLarge : Condition :=
-  ircIf "The employer is large for this year: it had at least 50 full-time employees and equivalents on average last year" "4980H" "4980H(c)(2)(A)"
+  ircIf "The employer had at least 50 full-time employees and equivalents on average last year" "4980H" "4980H(c)(2)(A)"
     "employed an average of at least 50 full-time employees on business days during the preceding calendar year"
 private def acaAlone : Condition :=
-  ⟨"The employer is not one of several companies under common control. Such companies share one reduction of 30 employees", "26 CFR 54.4980H-4(e)", cfr54, "30 allocated ratably among all members"⟩
+  ⟨"The employer is not one of several companies under common control", "26 CFR 54.4980H-4(e)", cfr54, "30 allocated ratably among all members"⟩
 private def acaAssessable : Condition :=
-  ⟨"The employee numbers leave out those in a protected waiting period, such as the first three months after being hired", "26 CFR 54.4980H-4(a)", cfr54,
+  ⟨"None of the employees counted is in a waiting period for coverage, such as the first three months after being hired", "26 CFR 54.4980H-4(a)", cfr54,
     "(other than employees in a limited non-assessment period for certain employees and as adjusted in accordance with paragraph (e) of this section)"⟩
 
 def federalIncome : List (String × List Condition) :=
@@ -36,10 +36,10 @@ def federalIncome : List (String × List Condition) :=
     [ircIf "The company is a U.S. corporation whose stock is traded on an established securities market" "4501" "4501(b)" "domestic corporation the stock of which is traded on an established securities market",
      ⟨"Stock is valued at its market price on the day it was repurchased, and purchases by affiliates are included", "26 CFR 58.4501-2(h)(1); IRC 4501(c)(2)", "federal/cfr/t26/part58.txt",
        "market price of the stock on the date the stock is repurchased or acquired"⟩,
-     ircIf "The value leaves out repurchases that are exempt, such as those in a tax-free reorganization, for an employee retirement plan, or taxed as a dividend" "4501" "4501(e)"
+     ircIf "None of the stock entered was bought back in a tax-free reorganization, went to an employee retirement plan, or was taxed to the seller as a dividend" "4501" "4501(e)"
        "to the extent that the repurchase is part of a reorganization (within the meaning of section 368(a)) and no gain or loss is recognized on such repurchase by the shareholder"]),
    ("AccumulatedEarningsTax",
-    [ircIf "The corporation keeps its profits so that its shareholders avoid income tax. Profits beyond the reasonable needs of the business point to that, unless the corporation proves the contrary" "532" "532(a), 533(a)"
+    [ircIf "The corporation keeps profits beyond the reasonable needs of the business and cannot show that this has nothing to do with saving its shareholders tax" "532" "532(a), 533(a)"
        "purpose of avoiding the income tax with respect to its shareholders",
      ircIf "The corporation is not a personal holding company, a tax-exempt corporation or a passive foreign investment company" "532" "532(b)"
        "The accumulated earnings tax imposed by section 531 shall not apply to— (1) a personal holding company"]),
@@ -51,41 +51,40 @@ def federalIncome : List (String × List Condition) :=
      ircIf "The corporation is not a bank, insurer, lending company, foreign or tax-exempt corporation, or another corporation that section 542(c) leaves out" "542" "542(c)"
        "a corporation exempt from tax under subchapter F (sec. 501 and following); (2) a bank as defined in section 581"]),
    ("NetOperatingLossDeduction",
-    [ircIf "No losses from tax years before 2018 are left, or they are already taken off the income entered" "172" "172(a)(2)(A)" "the aggregate amount of net operating losses arising in taxable years beginning before January 1, 2018",
-     ircIf "If the ownership of the corporation changed, the losses entered are those that may still be used under section 382" "172" "172(g)(2)"
+    [ircIf "The income entered is already reduced by any losses left from tax years before 2018" "172" "172(a)(2)(A)" "the aggregate amount of net operating losses arising in taxable years beginning before January 1, 2018",
+     ircIf "If more than half of the corporation changed hands, the losses entered are only what the yearly limit after such a change still allows" "172" "172(g)(2)"
        "For special limitation on net operating loss carryovers in case of a corporate change of ownership, see section 382."]),
    ("BusinessInterestAllowed",
     [ircIf "The business is not an electing real estate or farming business, or a utility with regulated rates; those are outside the limit" "163" "163(j)(7)(A)"
        "any electing real property trade or business, (iii) any electing farming business",
-     ircIf "None of the interest has to be added to the cost of property or inventory. Such interest uses up the limit first" "163" "163(j)(10)(B)"
+     ircIf "None of the interest entered has to be added to the cost of property or inventory" "163" "163(j)(10)(B)"
        "shall be applied first to the aggregate amount of business interest which would otherwise be capitalized",
-     ircIf "The business is not a partnership or S corporation passing excess amounts to its owners, nor an owner who receives such amounts" "163" "163(j)(4)"
+     ircIf "The business is not a partnership or S corporation, and no such business passed unused interest limits or excess interest on to it" "163" "163(j)(4)"
        "this subsection shall be applied at the partnership level and any deduction for business interest shall be taken into account in determining the non-separately stated taxable income"]),
    ("CorporateCharitableDeduction",
-    [ircIf "The gifts went to organizations that qualify, such as U.S. charities or governments, and there is a written receipt for each gift of $250 or more" "170" "170(c), (f)(8)"
+    [ircIf "The gifts went to U.S. charities or governments, and there is a written receipt for each gift of $250 or more" "170" "170(c), (f)(8)"
        "No deduction shall be allowed under subsection (a) for any contribution of $250 or more unless the taxpayer substantiates the contribution by a contemporaneous written acknowledgment",
-     ircIf "The gifts were paid this year. A corporation on the accrual basis may add gifts its board approved this year and that it paid by the 15th day of the fourth month after it" "170" "170(a)(1), (2)"
+     ircIf "The gifts were paid this year, or, if the corporation uses the accrual method, approved by its board this year and paid by the 15th day of the fourth month after it" "170" "170(a)(1), (2)"
        "board of directors authorizes a charitable contribution",
-     ircIf "Unused gifts of earlier years are at most five years old, and are entered after the reductions the law makes to them" "170" "170(d)(2)"
+     ircIf "Any unused gifts of earlier years are at most five years old, and are the amounts that last year's return carried forward" "170" "170(d)(2)"
        "No charitable contribution may be carried forward under subparagraph (A) to any taxable year following the fifth taxable year",
-     ircIf "The gifts are not food from inventory or land for conservation by a farm or Native Corporation; these have limits of their own" "170" "170(b)(2)(B), (C), (e)(3)(C)"
+     ircIf "The gifts include no food from inventory, and no land given for conservation by a farm or Native Corporation" "170" "170(b)(2)(B), (C), (e)(3)(C)"
        "in the case of a C corporation, 15 percent of taxable income (as defined in subsection (b)(2)(D))"]),
    ("Section179Allowed",
     [taxYear2026,
-     ircIf "The property is equipment or other property that qualifies, bought from an unrelated seller for use in an active business" "179" "179(d)(1), (2)" "acquired by purchase for use in the active conduct of a trade or business",
-     ircIf "The taxpayer does not lease the property to others, or is a corporation, made the property itself, or leases it for a short term as the law allows" "179" "179(d)(5)" "Section not to apply to certain noncorporate lessors",
+     ircIf "The property is equipment, a vehicle, software or an improvement inside a business building, bought from an unrelated seller for use in an active business" "179" "179(d)(1), (2)" "acquired by purchase for use in the active conduct of a trade or business",
+     ircIf "The property is not rented out to others, unless the owner is a corporation, made the property, or rents it out for a short part of its life" "179" "179(d)(5)" "Section not to apply to certain noncorporate lessors",
      ircIf "The taxpayer shares the yearly limit with nobody: no group of companies, no spouse with a separate return, and no partnership or S corporation that passes on a deduction" "179" "179(b)(4), (d)(6), (8)"
        "all component members of a controlled group shall be treated as one taxpayer",
      ircIf "The taxpayer is not an estate or trust" "179" "179(d)(4)" "This section shall not apply to estates and trusts."]),
    ("IndividualIncomeTax",
     [taxYear2026,
-     ircIf "The return uses the rate schedules. Below a certain income the IRS Tax Table must be used instead; it is worked out from the same rates and can differ by a few dollars" "3" "3(a)"
+     ircIf "Taxable income is $100,000 or more, or an estimate is enough. Below $100,000 a return must use the IRS Tax Table, which can differ by a few dollars" "3" "3(a)"
        "In lieu of the tax imposed by section 1, there is hereby imposed for each taxable year on the taxable income of every individual"]),
    ("StandardDeduction",
     [taxYear2026,
      ircIf "The person is not a nonresident alien, an estate or a trust, and the return covers a full year" "63" "63(c)(6)(B) to (D)"
        "(B) a nonresident alien individual, (C) an individual making a return under section 443(a)(1) for a period of less than 12 months on account of a change in his annual accounting period"]),
-   ("QbiThreshold", [taxYear2026]),
    ("AcaAverageEmployees", acaSizeConditions),
    ("AcaIsLargeEmployer", acaSizeConditions),
    ("AcaPaymentNoCoverage",
@@ -99,13 +98,13 @@ def federalIncome : List (String × List Condition) :=
     [acaLarge,
      ⟨"In this month, no more than 5% of the full-time employees, or no more than five of them, had no offer of coverage for themselves and their children", "26 CFR 54.4980H-5(a)", cfr54,
        "(including an offer of coverage to all but five percent or less (or, if greater, five or less) of its full-time employees"⟩,
-     ⟨"The employees counted with a tax credit leave out those who were offered coverage of minimum value that passes one of the affordability tests", "26 CFR 54.4980H-5(a)", cfr54,
+     ⟨"None of the employees counted with a tax credit had been offered coverage of minimum value that passed one of the affordability tests", "26 CFR 54.4980H-5(a)", cfr54,
        "satisfied minimum value and met one or more of the affordability safe harbors"⟩,
      acaAlone, acaAssessable]),
    ("LateDepositPenalty",
     [ircIf "The lateness has no reasonable cause that the IRS accepts, and the IRS has not waived the penalty, for example for a first deposit" "6656" "6656(a), (c), (d)"
        "unless it is shown that such failure is due to reasonable cause and not due to willful neglect",
-     ircIf "The amount is what is still missing after your deposits were counted, which the IRS applies to the most recent period unless you choose another within 90 days of its notice" "6656" "6656(e)"
+     ircIf "The amount entered is what was still missing after the deposits that the employer did make were counted, the most recent period first or as the employer chose" "6656" "6656(e)"
        "shall be applied to the most recent period or periods within the specified tax period to which the deposit relates"])]
 
 end TaxKernel.Scope

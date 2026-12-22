@@ -19,7 +19,7 @@ private def paycheck : List Condition := [withholdingYear, paycheckForm, withhol
 
 /-! ### A corporation's year -/
 private def corporateYear : List Condition :=
-  [⟨"The corporation itself owes the Florida tax, and it deducts the tax of a year when that tax is paid, or accrued under its method of accounting", "26 CFR 1.461-4(g)(6); IRC 164(a)", "federal/cfr/t26/part1.txt",
+  [⟨"The corporation itself owes the Florida tax, and every Florida tax deducted this year was paid this year, or accrued this year under its method of accounting", "26 CFR 1.461-4(g)(6); IRC 164(a)", "federal/cfr/t26/part1.txt",
      "economic performance occurs as the tax is paid to the governmental authority that imposed the tax"⟩,
    flIncome "Income is federal taxable income before any deduction for state income tax, and Florida asks for no other adjustment, such as for depreciation" "s. 220.13(1)"
      "any tax upon or measured by income, excluding taxes based on gross receipts or revenues",
@@ -31,13 +31,15 @@ def composite : List (String × List Condition) :=
    ("NetPay", paycheck),
    ("EmployerPayrollTaxes",
     [wagesIn2026, coveredWork,
-     ircIf "The employer owes federal unemployment tax: it paid wages of $1,500 or more in some quarter of this or last year, or had an employee in 20 different weeks, and the work is not exempt" "3306" "3306(a), (c)"
+     ircIf "The employer paid wages of $1,500 or more in some quarter of this or last year, or had an employee in 20 different weeks, and is not a charity or a government" "3306" "3306(a), (c)"
        "during any calendar quarter in the calendar year or the preceding calendar year paid wages of $1,500 or more",
-     ⟨"The employer owes Florida reemployment tax on this work, as it does in the same cases, and has not chosen to pay back benefits instead", "s. 443.1215(1)(a), Fla. Stat. (2026)", "florida/statutes/txt/ch443.txt",
+     ⟨"The employer owes Florida reemployment tax on this work and has not chosen to pay back benefits instead", "s. 443.1215(1)(a), Fla. Stat. (2026)", "florida/statutes/txt/ch443.txt",
        "In a calendar quarter during the current or preceding calendar year paid wages of at least $1,500 for service in employment"⟩,
-     ⟨"Florida tax is due on these same wages and is paid in full and on time, so that the full credit is allowed. Tax paid late earns only 90% of the credit", "IRS Pub. 15 (2026), sec. 14; IRC 3302(a)(3)", "federal/pubs/p15-2026.txt",
+     ⟨"Florida tax is due on these same wages and is paid in full and on time", "IRS Pub. 15 (2026), sec. 14; IRC 3302(a)(3)", "federal/pubs/p15-2026.txt",
        "if you paid your state unemployment taxes in full"⟩,
-     ⟨"Florida owes the federal government no repayment of unemployment advances this year; its wage limit of $7,000 would change", "s. 443.1217(2)(a), Fla. Stat. (2026)", "florida/statutes/txt/ch443.txt",
+     ⟨"The state has not put a penalty rate on the employer for moving employees or a business to another employer's record in order to pay less", "s. 443.131(3)(g)3.a., Fla. Stat. (2026)", "florida/statutes/txt/ch443.txt",
+       "then a penalty rate of contribution of 2 percent of taxable wages shall be imposed for such year and the following 3 rate years"⟩,
+     ⟨"Florida owes the federal government no repayment of unemployment advances this year", "s. 443.1217(2)(a), Fla. Stat. (2026)", "florida/statutes/txt/ch443.txt",
        "wage base exemption adjustment authorized by this subparagraph shall be suspended"⟩]),
    ("FederalCorporateTaxAfterFlorida", corporateYear),
    ("CorporateIncomeTaxesCombined",
