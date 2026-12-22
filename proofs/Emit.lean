@@ -107,7 +107,7 @@ def planPoint (p : Plan) : StateM Nat (List Int × List (List Int)) := do
   -- Random answers to its many questions are never all "no", so every second point of this plan says no to each of them.
   if p.name = freelancerPlan.name ∧ (← get) / 65536 % 2 = 0 then
     return ((p.inputs.zip ρ).map fun (i, v) => 
-      if freelancerScope.any (·.id = i.name) then 0
+      if freelancerScope.any (·.id = i.name) then 1
       else if i.name = "grossReceipts" then 2000000 + v % 24000000
       -- mostly below the limit for a SEP, or few points would be accepted
       else if i.name = "sepContribution" then v % 1000000

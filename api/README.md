@@ -55,7 +55,7 @@ curl -fsS --json '{"rule":"FloridaBoatTax"}' "$rpc/rules.explain" |
 ## Request validation
 
 `rules.eval`, `rules.explain`, `rules.list`, `areas.list` and
-`freelancer.questions.v3` return HTTP 400 for unknown JSON fields or duplicate
+`freelancer.questions.v4` return HTTP 400 for unknown JSON fields or duplicate
 object keys, including keys inside `answers` and `choices`. Field names are
 case sensitive. The freelancer return reports duplicate inputs and unknown
 question IDs through its own refusal response.

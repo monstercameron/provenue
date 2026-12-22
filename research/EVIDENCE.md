@@ -5,10 +5,10 @@ Not all proved rules are equally well supported. A theorem always gives three th
 
 | Shape | Rules | with a theorem about this rule or at most two others | reached by outside cases | second specification from the law | none of the last two |
 |---|---:|---:|---:|---:|---:|
-| compound | 235 | 209 | 37 | 18 | 180 |
+| compound | 236 | 210 | 37 | 18 | 181 |
 | table | 81 | 52 | 12 | 2 | 67 |
 | rate | 83 | 67 | 10 | 0 | 73 |
-| **All** | 399 | 328 | 59 | 20 | 320 |
+| **All** | 400 | 329 | 59 | 20 | 321 |
 
 The shape is read from the printed rule by a script (`tools/evidence.py`). "Second specification" means a program written from the law by an agent of another provider that saw our list of inputs, but neither the rule nor our research (`bench/hard20/`). Because of the inputs these twenty do not count as "independently specified" below.
 
@@ -18,11 +18,11 @@ They are defined in [PROCESS.md](../proofs/PROCESS.md). They are separate facts 
 
 | Mark | compound | table | rate | All rules |
 |---|---:|---:|---:|---:|
-| Go matches the rule | 235 | 81 | 83 | 399 of 399 |
-| Answer fixed | 233 | 81 | 83 | 397 of 399 |
-| Independently specified | 1 | 0 | 0 | 1 of 399 |
-| Checked against official results | 28 | 10 | 9 | 47 of 399 |
-| Professionally reviewed | 0 | 0 | 0 | 0 of 399 |
+| Go matches the rule | 236 | 81 | 83 | 400 of 400 |
+| Answer fixed | 234 | 81 | 83 | 398 of 400 |
+| Independently specified | 1 | 0 | 0 | 1 of 400 |
+| Checked against official results | 28 | 10 | 9 | 47 of 400 |
+| Professionally reviewed | 0 | 0 | 0 | 0 of 400 |
 
 - **Go matches the rule**: `make verify` checks it for every rule.
 - **Answer fixed**: a theorem in `proofs/Agreement/` says that the rule equals a second definition for every accepted input, and Lean checks that this definition does not reach the rule or its constants. The definitions were written by the agent that had read the rules. So the mark finds a wrong step in a calculation; it does not find a fact that the rule forgot to ask for or a passage that was misread. A rule for which somebody else found such a misreading loses the mark (`proofs/Agreement/Open.lean`).
@@ -46,7 +46,7 @@ They are defined in [PROCESS.md](../proofs/PROCESS.md). They are separate facts 
 | `SocialSecurityEmployer` | compound | yes | yes, [`ssEmployer_fixed`](../proofs/Agreement/Federal/Payroll.lean) | no | yes, 1 (only in sums with other rules) | no | none | 1 | 449 |  |
 | `MedicareEmployee` | rate | yes | yes, [`medicareEmployee_fixed`](../proofs/Agreement/Federal/Payroll.lean) | no | yes, 4 | no | none | 3 | 452 |  |
 | `MedicareEmployer` | rate | yes | yes, [`medicareEmployer_fixed`](../proofs/Agreement/Federal/Payroll.lean) | no | yes, 1 (only in sums with other rules) | no | none | 1 | 449 |  |
-| `AdditionalMedicareWithheld` | compound | yes | yes, [`additionalMedicare_fixed`](../proofs/Agreement/Federal/Payroll.lean) | no | no | no | none | 5 | 1 |  |
+| `AdditionalMedicareWithheld` | compound | yes | yes, [`additionalMedicare_fixed`](../proofs/Agreement/Federal/Payroll.lean) | no | no | no | none | 6 | 1 |  |
 | `FutaTax` | compound | yes | yes, [`futa_fixed`](../proofs/Agreement/Federal/Payroll.lean) | no | yes, 1 | no | none | 7 | 225 |  |
 | `SupplementalWageWithheld` | compound | yes | yes, [`supplemental_fixed`](../proofs/Agreement/Federal/Payroll.lean) | no | yes, 1 | no | none | 2 | 1 |  |
 | `BackupWithholding` | rate | yes | yes, [`backup_fixed`](../proofs/Agreement/Federal/Payroll.lean) | no | no | no | none | 1 | 0 |  |
@@ -130,6 +130,7 @@ They are defined in [PROCESS.md](../proofs/PROCESS.md). They are separate facts 
 | `ScheduleSeDeduction` | rate | yes | yes, [`lineSeHalf_fixed`](../proofs/Agreement/Federal/Return.lean) | no | no | no | no list | 0 | 0 |  |
 | `Form8959SelfEmployment` | compound | yes | yes, [`lineAddMed_fixed`](../proofs/Agreement/Federal/Return.lean) | no | no | no | no list | 1 | 0 |  |
 | `SepDeductionLimit` | compound | yes | yes, [`lineSepLimit_fixed`](../proofs/Agreement/Federal/Return.lean) | no | no | no | no list | 1 | 0 |  |
+| `SepExcess` | compound | yes | yes, [`lineSepExcess_fixed`](../proofs/Agreement/Federal/Return.lean) | no | no | no | no list | 1 | 0 |  |
 | `Form7206Deduction` | compound | yes | yes, [`lineHealth_fixed`](../proofs/Agreement/Federal/Return.lean) | no | no | no | no list | 1 | 0 |  |
 | `Form8995BusinessIncome` | compound | yes | yes, [`lineQbiIncome_fixed`](../proofs/Agreement/Federal/Return.lean) | no | no | no | no list | 1 | 0 |  |
 | `Form8995TwentyPercent` | compound | yes | yes, [`lineTwenty_fixed`](../proofs/Agreement/Federal/Return.lean) | no | no | no | no list | 1 | 0 |  |

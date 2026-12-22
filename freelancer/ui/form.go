@@ -53,6 +53,25 @@ type group struct {
 	ticks     []*rx.Signal[bool]
 	none      *rx.Signal[bool]
 	ref       *h.ElRef
+	// about is the amount that the questions of the group are about, or nil. For an amount of zero the page does not show them and answers no to each.
+	about *amount
+	// inherited says that the answers were filled in with an example and not given by the visitor.
+	inherited bool
+}
+
+// aboutAmount names the groups whose questions are about one amount.
+var aboutAmount = map[string]func(*form) *amount{
+	"Your health insurance": func(f *form) *amount { return f.premiums },
+	"Your SEP":              func(f *form) *amount { return f.sep },
+}
+
+// shown says whether the questions are put to the visitor.
+func (g *group) shown() bool { return g.about == nil || g.about.known && g.about.value != 0 }
+
+// reopen takes back that nothing in the group applies. A tick stays, because it leads to a refusal in any event.
+func (g *group) reopen() {
+	g.none.Set(false)
+	g.inherited = false
 }
 
 func (g *group) ticked() int {
@@ -65,7 +84,9 @@ func (g *group) ticked() int {
 	return n
 }
 
-func (g *group) answered() bool { return g.none.Peek() || g.ticked() > 0 }
+// answered says whether every question of the group has an answer. If the group is about an amount of zero, the answer to each is no. While the amount is
+// missing, the amount is what has to be answered first.
+func (g *group) answered() bool { return !g.shown() || g.none.Peek() || g.ticked() > 0 }
 
 // form is the case on the page and what the page remembers about it.
 type form struct {
@@ -84,17 +105,20 @@ type form struct {
 
 func newForm(context.Context) *form {
 	f := &form{
-		receipts: newAmount("Gross receipts", "Everything your customers paid you in 2026, before expenses."),
-		expenses: newAmount("Expenses", "All deductible costs of the business in 2026, without your own health insurance and retirement savings. Type 0 if there were none."),
+		receipts: newAmount("Gross receipts", "Everything your customers paid you in 2026, before expenses. This is line 1 of Schedule C."),
+		expenses: newAmount("Expenses", "The sum of lines 28 and 30 and of the cost of goods on your Schedule C. Every line there is a whole-dollar amount: add the cents inside one line first, round it, then add the lines. Your own health insurance and retirement savings do not belong here. Type 0 if there were none."),
 		payments: newAmount("Estimated tax paid", "What you paid for 2026 with Form 1040-ES, and any overpayment from 2025 that was applied to 2026. Type 0 if there was nothing."),
-		premiums: newAmount("Health insurance premiums", "What you paid in 2026 for your own medical, dental and vision insurance. Leave out months in which you could have joined a plan that an employer helps to pay for. Type 0 if there was nothing."),
-		sep:      newAmount("SEP contribution", "What you pay into your own SEP for 2026, until your return is due. The most is 20% of your net profit less half of your self-employment tax. Type 0 if you have no SEP."),
+		premiums: newAmount("Health insurance premiums", "What you really paid in 2026 for your own medical, dental and vision insurance. Leave out a month only if you could have joined a health plan that is partly paid by your own employer, or by the employer of your spouse, your dependent or your child under 27. An offer through anybody else, such as a parent, does not matter. Type 0 if there was nothing."),
+		sep:      newAmount("SEP contribution", "The money that your business pays into your own SEP IRA for 2026 under a written SEP agreement, until your return is due. Growth and your personal IRA deposits do not count. The law allows at most 20% of your net profit less half of your self-employment tax, and never more than $72,000. Type 0 if you have no SEP."),
 		version:  rx.New(0), ready: rx.New(false), open: map[string]*rx.Signal[bool]{}, lines: map[string]*h.ElRef{}, resultRef: &h.ElRef{}, copied: rx.New("")}
 	at := map[string]*group{}
 	for _, q := range freelancer.Questions() {
 		g := at[q.Group]
 		if g == nil {
 			g = &group{name: q.Group, none: rx.New(false), ref: &h.ElRef{}}
+			if about := aboutAmount[q.Group]; about != nil {
+				g.about = about(f)
+			}
 			at[q.Group] = g
 			f.groups = append(f.groups, g)
 		}
@@ -109,6 +133,23 @@ func (f *form) amounts() []*amount {
 	return []*amount{f.receipts, f.expenses, f.payments, f.premiums, f.sep}
 }
 
+// typed takes over what the visitor typed into one field. The answers about an amount belong to that amount: if it changes, they have to be given again.
+func (f *form) typed(a *amount) {
+	value, known := a.value, a.known
+	a.read()
+	if a.value == value && a.known == known {
+		return
+	}
+	for _, g := range f.groups {
+		if g.about == a {
+			g.reopen()
+			if value == 0 {
+				g.untick()
+			}
+		}
+	}
+}
+
 // changed works out the case again and draws the result.
 func (f *form) changed() {
 	f.now = f.work()
@@ -118,6 +159,7 @@ func (f *form) changed() {
 
 // tick answers one question. An answer yes takes back "none of these".
 func (f *form) tick(g *group, i int, yes bool) {
+	g.inherited = false
 	g.ticks[i].Set(yes)
 	if yes {
 		g.none.Set(false)
@@ -128,12 +170,17 @@ func (f *form) tick(g *group, i int, yes bool) {
 // confirm says that nothing in the group applies, or takes that back.
 func (f *form) confirm(g *group, yes bool) {
 	g.none.Set(yes)
+	g.inherited = false
 	if yes {
-		for _, t := range g.ticks {
-			t.Set(false)
-		}
+		g.untick()
 	}
 	f.changed()
+}
+
+func (g *group) untick() {
+	for _, t := range g.ticks {
+		t.Set(false)
+	}
 }
 
 func (f *form) clear() {
@@ -141,10 +188,8 @@ func (f *form) clear() {
 		a.clear()
 	}
 	for _, g := range f.groups {
-		g.none.Set(false)
-		for _, t := range g.ticks {
-			t.Set(false)
-		}
+		g.reopen()
+		g.untick()
 	}
 	for _, o := range f.open {
 		o.Set(false)
@@ -183,7 +228,8 @@ func (f *form) fill(e example) {
 		for i, q := range g.questions {
 			g.ticks[i].Set(yes[q.ID])
 		}
-		g.none.Set(g.ticked() == 0)
+		g.none.Set(g.ticked() == 0 && g.shown())
+		g.inherited = g.shown()
 	}
 	f.changed()
 }
@@ -223,7 +269,7 @@ func (f *form) examples(ctx context.Context) h.Node {
 func (f *form) questions(ctx context.Context) h.Node {
 	fields := []h.Item{stack, h.Aria("label", "Amounts"), h.Submit(func() {
 		for _, a := range f.amounts() {
-			a.read()
+			f.typed(a)
 		}
 		f.changed()
 	})}
@@ -231,7 +277,7 @@ func (f *form) questions(ctx context.Context) h.Node {
 		fields = append(fields, kit.TextField(ctx, kit.TextFieldOpts{Label: kit.Lit(a.label), Prefix: kit.Lit("$"), Value: a.text, InputMode: "decimal", Autocomplete: "off", NoSpellcheck: true,
 			Common:  kit.Common{Description: kit.Lit(a.help), Attrs: []h.Item{h.Ref(a.ref)}},
 			Invalid: func(t *rx.Track) bool { return a.problem.Get(t) != "" }, Error: kit.Fn(a.problem.Get),
-			OnChange: func(string) { a.read(); f.changed() }}))
+			OnChange: func(string) { f.typed(a); f.changed() }}))
 	}
 	scope := []h.Item{stackWide}
 	for i, g := range f.groups {
@@ -252,22 +298,34 @@ func (f *form) questions(ctx context.Context) h.Node {
 
 func (f *form) group(g *group, n int) h.Node {
 	hint := fmt.Sprintf("g%d-hint", n)
+	state := h.P(groupState, h.ID(hint), h.BindAttr("data-state", func(t *rx.Track) string { f.version.Get(t); state, _ := g.state(); return state }),
+		h.Text(func(t *rx.Track) string { f.version.Get(t); _, text := g.state(); return text }))
+	return h.Fieldset(groupBox, h.Ref(g.ref), h.TabIndex(-1), h.Aria("describedby", hint), h.Legend(legend, h.T(g.name)), state,
+		h.If(func(t *rx.Track) bool { f.version.Get(t); return g.shown() }, func(context.Context) h.Node { return f.checks(g) }))
+}
+
+// checks is the list of questions of a group.
+func (f *form) checks(g *group) h.Node {
 	rows := []h.Item{plainList}
 	for i, q := range g.questions {
 		rows = append(rows, h.Li(h.Label(checkRow, h.Input(checkBox, h.Type("checkbox"), h.Data("question", q.ID), h.BindCheckedFn(g.ticks[i].Get, func(yes bool) { f.tick(g, i, yes) })), h.Span(h.T(q.Question)))))
 	}
 	rows = append(rows, h.Li(h.Label(checkRow, noneRow, h.Input(checkBox, h.Type("checkbox"), h.Data("none", g.name), h.BindCheckedFn(g.none.Get, func(yes bool) { f.confirm(g, yes) })),
 		h.Span(h.T("None of these apply to me"), h.Span(srOnly, h.T(" ("+g.name+")"))))))
-	return h.Fieldset(groupBox, h.Ref(g.ref), h.TabIndex(-1), h.Aria("describedby", hint),
-		h.Legend(legend, h.T(g.name)),
-		h.P(groupState, h.ID(hint), h.BindAttr("data-state", func(t *rx.Track) string { f.version.Get(t); state, _ := g.state(); return state }),
-			h.Text(func(t *rx.Track) string { f.version.Get(t); _, text := g.state(); return text })),
-		h.Ul(rows...))
+	return h.Ul(rows...)
 }
 
 // state says in words whether the group is answered.
 func (g *group) state() (mark, text string) {
 	switch n := g.ticked(); {
+	case !g.shown() && g.about.known:
+		return "none", "Not asked, because you typed 0 under “" + g.about.label + "”. If you change that amount, the questions appear here."
+	case !g.shown():
+		return "open", "These questions are about the amount under “" + g.about.label + "”. They appear here if you type more than 0."
+	case g.inherited && n > 0:
+		return "yes", fmt.Sprintf("Answered by the example, not by you: %d of %d apply. Check this for your own case.", n, len(g.questions))
+	case g.inherited:
+		return "example", "Answered by the example, not by you: none of these apply. Check this for your own case."
 	case g.none.Peek():
 		return "none", "Answered: none of these apply."
 	case n > 0:
@@ -302,7 +360,7 @@ func (f *form) work() outcome {
 			continue
 		}
 		for i, q := range g.questions {
-			answers[q.ID] = g.ticks[i].Peek()
+			answers[q.ID] = g.shown() && g.ticks[i].Peek()
 		}
 	}
 	if len(o.amounts) > 0 {

@@ -1,0 +1,332 @@
+[
+ {
+  "group": "You",
+  "id": "otherPeriod",
+  "question": "Is the return for anything other than the calendar year 2026?"
+ },
+ {
+  "group": "You",
+  "id": "notUsResident",
+  "question": "Were you a nonresident or dual-status alien, or a resident of a US territory, at any time in 2026, or did any of your income come from a territory?"
+ },
+ {
+  "group": "You",
+  "id": "married",
+  "question": "Were you married or in a registered domestic partnership at any time in 2026?"
+ },
+ {
+  "group": "You",
+  "id": "otherStatus",
+  "question": "Do you file with any status other than Single, such as head of household?"
+ },
+ {
+  "group": "You",
+  "id": "dependent",
+  "question": "Can someone else claim you as a dependent?"
+ },
+ {
+  "group": "You",
+  "id": "ownDependents",
+  "question": "Do you have a child or another dependent?"
+ },
+ {
+  "group": "You",
+  "id": "relative",
+  "question": "Did a brother, sister, niece, nephew, stepchild, grandchild or foster child who was younger than you and under 24, or one of any age who is permanently disabled, live with you for more than half of 2026?"
+ },
+ {
+  "group": "You",
+  "id": "senior",
+  "question": "Were you born before January 2, 1962?"
+ },
+ {
+  "group": "You",
+  "id": "blind",
+  "question": "On December 31, 2026, were you blind, or was your sight 20/200 or less in the better eye with glasses, or your field of vision 20 degrees or less?"
+ },
+ {
+  "group": "Your business",
+  "id": "notSoleOwner",
+  "question": "Is the business a partnership or a corporation, or is it taxed as one?"
+ },
+ {
+  "group": "Your business",
+  "id": "otherBusiness",
+  "question": "Do you have a second business, a farm, or a share in a partnership or S corporation?"
+ },
+ {
+  "group": "Your business",
+  "id": "notActive",
+  "question": "Is it a hobby, or a business in which you do not materially participate?"
+ },
+ {
+  "group": "Your business",
+  "id": "ownWork",
+  "question": "Does the business earn its money with little work of your own, for example from equipment, property or money you invested?"
+ },
+ {
+  "group": "Your business",
+  "id": "specialWork",
+  "question": "Are you a minister, a member of a religious order, a church or statutory employee, a notary public or a public official, or is part of your pay exempt from self-employment tax, or do you use an optional method for it?"
+ },
+ {
+  "group": "Your business",
+  "id": "formerEmployer",
+  "question": "Do you do the same work for a company that employed you in the last three years?"
+ },
+ {
+  "group": "Your business",
+  "id": "cooperative",
+  "question": "Are you a patron of an agricultural or horticultural cooperative?"
+ },
+ {
+  "group": "Your business",
+  "id": "lossesCarried",
+  "question": "Do you carry a loss from an earlier year into 2026?"
+ },
+ {
+  "group": "Your business",
+  "id": "foreign",
+  "question": "Did you earn any of the income outside the United States, or pay foreign tax?"
+ },
+ {
+  "group": "Your business",
+  "id": "inventory",
+  "question": "Do you make or resell goods and keep a stock of them?"
+ },
+ {
+  "group": "Your business",
+  "id": "specialIncome",
+  "question": "Does a special tax rule apply to some of the income: tribal fishing rights, a long-term contract, gains on foreign currency, or averaging for farming and fishing?"
+ },
+ {
+  "group": "Your totals",
+  "id": "receiptsWrong",
+  "question": "Does your total of gross receipts leave out anything you earned in 2026 (cash, crypto, work without a Form 1099)? Or does it include anything that is not income of 2026, such as a payment that bounced, a loan or money of another year?"
+ },
+ {
+  "group": "Your totals",
+  "id": "refunds",
+  "question": "Did you give any customer money back in 2026?"
+ },
+ {
+  "group": "Your totals",
+  "id": "expensesWrong",
+  "question": "Does your total of expenses include personal costs, private or commuting miles, meals in full, equipment that has to be depreciated, anything you did not really pay in 2026, or anything twice?"
+ },
+ {
+  "group": "Your totals",
+  "id": "expensesBarred",
+  "question": "Does your total of expenses include anything that the law does not let a business deduct: political or lobbying costs (also the part of association dues used for lobbying), fines, bribes, entertainment, club dues, or gifts above $25 per person?"
+ },
+ {
+  "group": "Your totals",
+  "id": "expensesMissing",
+  "question": "Is a cost missing from your total of expenses that you want to deduct, such as a home office?"
+ },
+ {
+  "group": "Your totals",
+  "id": "ownCosts",
+  "question": "Did you count your own health insurance or retirement savings among the expenses?"
+ },
+ {
+  "group": "Your totals",
+  "id": "paymentsWrong",
+  "question": "Does your total of estimated tax include state tax, a payment made together with a former spouse, or a payment that bounced or that you have not made yet? Or does it leave out a refund from 2025 that you left with the IRS?"
+ },
+ {
+  "group": "Your totals",
+  "id": "extensionPayment",
+  "question": "Did you pay any 2026 tax together with a request for more time to file?"
+ },
+ {
+  "group": "Other income",
+  "id": "wages",
+  "question": "Did you have wages, tips or other pay from a job in 2026?"
+ },
+ {
+  "group": "Other income",
+  "id": "investments",
+  "question": "Did you have interest, dividends, or gains or losses from selling anything, digital assets included?"
+ },
+ {
+  "group": "Other income",
+  "id": "otherIncome",
+  "question": "Did you have any other income, taxed or not: rent, a pension, a withdrawal or rollover from a retirement account, Social Security, unemployment pay, alimony, prizes, cancelled debt?"
+ },
+ {
+  "group": "Other income",
+  "id": "scheduleK1",
+  "question": "Did you get a Schedule K-1 from anyone, such as an estate, a trust or a partnership?"
+ },
+ {
+  "group": "Your health insurance",
+  "id": "healthEmployer",
+  "question": "In any month of the premiums you entered, could you have joined a health plan that is partly paid by your own employer, or by the employer of your dependent or of your child under 27? One day is enough, even if you did not join. A health reimbursement arrangement counts too."
+ },
+ {
+  "group": "Your health insurance",
+  "id": "healthFormer",
+  "question": "In any month of the premiums you entered, could you have joined a health plan that a former employer helps to pay for?"
+ },
+ {
+  "group": "Your health insurance",
+  "id": "healthPaid",
+  "question": "Do the premiums you entered include anything you did not really pay, such as a free month, an open bill, a payment that bounced, or part of a quote for a whole year?"
+ },
+ {
+  "group": "Your health insurance",
+  "id": "healthPolicy",
+  "question": "Is any of these health policies in the name of somebody else, or kept from a former job?"
+ },
+ {
+  "group": "Your health insurance",
+  "id": "healthOthers",
+  "question": "Do the premiums cover anyone besides you?"
+ },
+ {
+  "group": "Your health insurance",
+  "id": "healthKind",
+  "question": "Do the premiums include anything other than medical, dental or vision insurance?"
+ },
+ {
+  "group": "Your health insurance",
+  "id": "longTermCare",
+  "question": "Do the premiums include long-term care insurance?"
+ },
+ {
+  "group": "Your health insurance",
+  "id": "healthYear",
+  "question": "Were any of the premiums paid outside 2026, or for months outside 2026 or before the business began?"
+ },
+ {
+  "group": "Your health insurance",
+  "id": "healthRefund",
+  "question": "Did someone else pay part of the premiums, or did you get any of the money back?"
+ },
+ {
+  "group": "Your SEP",
+  "id": "sepAgreement",
+  "question": "Are you without a written SEP agreement, such as Form 5305-SEP, or not sure that you have one? If you will sign one before your 2026 return is due, the answer is no."
+ },
+ {
+  "group": "Your SEP",
+  "id": "sepAccount",
+  "question": "Is the money in anything other than a SEP IRA that a bank, a broker or an insurer keeps for you, such as an ordinary savings or investment account?"
+ },
+ {
+  "group": "Your SEP",
+  "id": "sepLowRate",
+  "question": "Does your SEP agreement set a fixed rate below 25%, or do you not know the rate? If the agreement lets you choose the rate each year, the answer is no."
+ },
+ {
+  "group": "Your SEP",
+  "id": "sepMoney",
+  "question": "Does your SEP amount include anything other than money that your business paid in, such as growth, interest, shares, or a transfer from another plan?"
+ },
+ {
+  "group": "Your SEP",
+  "id": "sepReturned",
+  "question": "Does your SEP amount include a payment that bounced, was refused or was sent back to you?"
+ },
+ {
+  "group": "Your SEP",
+  "id": "sepStaff",
+  "question": "Do you have a SEP, and did you have employees in 2026?"
+ },
+ {
+  "group": "Your SEP",
+  "id": "sepRoth",
+  "question": "Did any of the SEP contribution go into a Roth account?"
+ },
+ {
+  "group": "Your SEP",
+  "id": "sepSpecial",
+  "question": "Does your SEP let you set aside salary (SARSEP), or does it run on a year other than the calendar year?"
+ },
+ {
+  "group": "Your SEP",
+  "id": "sepLate",
+  "question": "Was or will any of the SEP contribution be paid after the due date of your 2026 return, with extensions?"
+ },
+ {
+  "group": "Your SEP",
+  "id": "sepOtherYear",
+  "question": "Is any of the SEP contribution for another year than 2026?"
+ },
+ {
+  "group": "Deductions and credits",
+  "id": "itemizes",
+  "question": "Do you want to itemize deductions (mortgage interest, state taxes, medical costs) or claim a disaster loss?"
+ },
+ {
+  "group": "Deductions and credits",
+  "id": "charity",
+  "question": "Did you give money to charity that you want to deduct?"
+ },
+ {
+  "group": "Deductions and credits",
+  "id": "marketplace",
+  "question": "Did you have Marketplace health insurance (HealthCare.gov or a state exchange) with a premium tax credit, or might you be entitled to one?"
+ },
+ {
+  "group": "Deductions and credits",
+  "id": "retirement",
+  "question": "Did you pay, or will you pay, into another retirement plan for 2026, such as a solo 401(k) or a SIMPLE?"
+ },
+ {
+  "group": "Deductions and credits",
+  "id": "personalIra",
+  "question": "Did you put, or will you put, your own yearly IRA savings into any IRA for 2026, even into the same account as a SEP? Such a deposit is separate from what the business pays under a SEP agreement."
+ },
+ {
+  "group": "Deductions and credits",
+  "id": "sepCarried",
+  "question": "Did you pay more into a SEP or another retirement plan in an earlier year than you could deduct then?"
+ },
+ {
+  "group": "Deductions and credits",
+  "id": "otherAdjustments",
+  "question": "Do you want to deduct anything else: a health savings account, student loan interest, alimony paid, an early withdrawal penalty, teaching supplies, a military move, travel as a reservist, repaid benefits, or anything else on Schedule 1?"
+ },
+ {
+  "group": "Deductions and credits",
+  "id": "tips",
+  "question": "Did your customers pay you tips?"
+ },
+ {
+  "group": "Deductions and credits",
+  "id": "overtime",
+  "question": "Was any overtime pay reported to you on a Form 1099?"
+ },
+ {
+  "group": "Deductions and credits",
+  "id": "carLoan",
+  "question": "Did you pay interest on a loan for a new car?"
+ },
+ {
+  "group": "Deductions and credits",
+  "id": "credits",
+  "question": "Do you want to claim a credit: earned income, education, child care, energy, electric vehicle, adoption, retirement savings, business credits?"
+ },
+ {
+  "group": "Other taxes and payments",
+  "id": "otherTaxes",
+  "question": "Do you owe a tax besides income tax, self-employment tax and Additional Medicare Tax: for a household employee, an early withdrawal from a retirement or health account, the repayment of a credit, interest on a long-term contract, or anything else on Schedule 2?"
+ },
+ {
+  "group": "Other taxes and payments",
+  "id": "latePenalty",
+  "question": "Do you want the penalty for paying too little estimated tax (Form 2210) included in what you owe?"
+ },
+ {
+  "group": "Other taxes and payments",
+  "id": "minimumTaxItems",
+  "question": "Did you exercise incentive stock options, or have other items for the alternative minimum tax?"
+ },
+ {
+  "group": "Other taxes and payments",
+  "id": "withheld",
+  "question": "Did anyone withhold federal income tax from a payment to you?"
+ }
+]

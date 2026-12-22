@@ -1,0 +1,2146 @@
+[
+{
+"n": 1,
+"yes": [],
+"unsure": [
+"otherTaxes",
+"otherIncome"
+],
+"notices": []
+},
+{
+"n": 2,
+"yes": [
+"notSoleOwner",
+"wages",
+"healthRefund"
+],
+"unsure": [
+"otherBusiness",
+"healthEmployer"
+],
+"notices": []
+},
+{
+"n": 3,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 4,
+"yes": [
+"married",
+"otherStatus"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 5,
+"yes": [
+"otherTaxes"
+],
+"unsure": [
+"credits"
+],
+"notices": []
+},
+{
+"n": 6,
+"yes": [
+"wages",
+"otherAdjustments"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 7,
+"yes": [
+"otherIncome"
+],
+"unsure": [
+"otherBusiness"
+],
+"notices": []
+},
+{
+"n": 8,
+"yes": [
+"investments"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 9,
+"yes": [
+"foreign"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 10,
+"yes": [
+"extensionPayment"
+],
+"unsure": [
+"paymentsWrong"
+],
+"notices": [
+2
+]
+},
+{
+"n": 11,
+"yes": [
+"otherIncome",
+"sepMoney"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 12,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 13,
+"yes": [
+"notSoleOwner",
+"otherBusiness",
+"scheduleK1"
+],
+"unsure": [
+"otherBusiness",
+"scheduleK1"
+],
+"notices": []
+},
+{
+"n": 14,
+"yes": [
+"foreign"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 15,
+"yes": [
+"otherIncome"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 16,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 17,
+"yes": [
+"otherIncome"
+],
+"unsure": [
+"investments"
+],
+"notices": []
+},
+{
+"n": 18,
+"yes": [
+"otherIncome"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 19,
+"yes": [
+"otherAdjustments"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 20,
+"yes": [
+"wages",
+"otherIncome"
+],
+"unsure": [
+"otherIncome",
+"otherAdjustments"
+],
+"notices": []
+},
+{
+"n": 21,
+"yes": [
+"expensesWrong"
+],
+"unsure": [],
+"notices": [
+0
+]
+},
+{
+"n": 22,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 23,
+"yes": [
+"investments"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 24,
+"yes": [
+"otherIncome",
+"otherAdjustments"
+],
+"unsure": [
+"wages",
+"otherAdjustments"
+],
+"notices": []
+},
+{
+"n": 25,
+"yes": [
+"otherTaxes"
+],
+"unsure": [
+"otherIncome"
+],
+"notices": []
+},
+{
+"n": 26,
+"yes": [
+"married",
+"otherStatus",
+"otherIncome"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 27,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 28,
+"yes": [
+"otherIncome",
+"otherTaxes",
+"withheld"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 29,
+"yes": [
+"investments",
+"otherTaxes"
+],
+"unsure": [
+"foreign"
+],
+"notices": []
+},
+{
+"n": 30,
+"yes": [
+"wages",
+"retirement"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 31,
+"yes": [
+"senior"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 32,
+"yes": [
+"longTermCare",
+"healthKind"
+],
+"unsure": [
+"healthKind"
+],
+"notices": []
+},
+{
+"n": 33,
+"yes": [
+"latePenalty"
+],
+"unsure": [
+"latePenalty"
+],
+"notices": []
+},
+{
+"n": 34,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 35,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 36,
+"yes": [
+"otherTaxes"
+],
+"unsure": [
+"otherIncome"
+],
+"notices": []
+},
+{
+"n": 37,
+"yes": [
+"longTermCare",
+"healthKind"
+],
+"unsure": [
+"healthKind"
+],
+"notices": []
+},
+{
+"n": 38,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 39,
+"yes": [
+"marketplace",
+"healthRefund"
+],
+"unsure": [
+"otherTaxes",
+"healthRefund"
+],
+"notices": []
+},
+{
+"n": 40,
+"yes": [
+"healthEmployer"
+],
+"unsure": [
+"ownDependents"
+],
+"notices": []
+},
+{
+"n": 41,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 42,
+"yes": [
+"notUsResident",
+"tips"
+],
+"unsure": [
+"foreign",
+"receiptsWrong"
+],
+"notices": []
+},
+{
+"n": 43,
+"yes": [
+"specialWork",
+"retirement"
+],
+"unsure": [
+"specialWork"
+],
+"notices": []
+},
+{
+"n": 44,
+"yes": [
+"otherTaxes"
+],
+"unsure": [
+"credits"
+],
+"notices": []
+},
+{
+"n": 45,
+"yes": [
+"otherIncome"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 46,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 47,
+"yes": [
+"longTermCare",
+"healthKind"
+],
+"unsure": [
+"healthKind"
+],
+"notices": []
+},
+{
+"n": 48,
+"yes": [
+"investments"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 49,
+"yes": [
+"ownDependents"
+],
+"unsure": [
+"otherStatus",
+"credits"
+],
+"notices": []
+},
+{
+"n": 50,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 51,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 52,
+"yes": [
+"otherIncome"
+],
+"unsure": [
+"otherBusiness",
+"notActive"
+],
+"notices": []
+},
+{
+"n": 53,
+"yes": [
+"wages"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 54,
+"yes": [
+"foreign",
+"wages",
+"carLoan",
+"otherAdjustments"
+],
+"unsure": [
+"carLoan",
+"otherAdjustments"
+],
+"notices": []
+},
+{
+"n": 55,
+"yes": [
+"otherIncome",
+"otherTaxes"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 56,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 57,
+"yes": [
+"investments",
+"foreign"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 58,
+"yes": [
+"charity"
+],
+"unsure": [
+"charity"
+],
+"notices": []
+},
+{
+"n": 59,
+"yes": [
+"otherIncome"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 60,
+"yes": [
+"healthKind",
+"healthOthers"
+],
+"unsure": [
+"healthOthers"
+],
+"notices": []
+},
+{
+"n": 61,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 62,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 63,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 64,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 65,
+"yes": [
+"wages",
+"otherIncome",
+"otherTaxes"
+],
+"unsure": [
+"otherIncome"
+],
+"notices": []
+},
+{
+"n": 66,
+"yes": [
+"ownDependents",
+"wages",
+"credits"
+],
+"unsure": [
+"otherStatus"
+],
+"notices": []
+},
+{
+"n": 67,
+"yes": [
+"otherIncome"
+],
+"unsure": [
+"wages"
+],
+"notices": []
+},
+{
+"n": 68,
+"yes": [
+"otherBusiness",
+"otherAdjustments"
+],
+"unsure": [
+"otherAdjustments"
+],
+"notices": []
+},
+{
+"n": 69,
+"yes": [
+"married",
+"otherStatus"
+],
+"unsure": [
+"healthEmployer"
+],
+"notices": []
+},
+{
+"n": 70,
+"yes": [
+"itemizes",
+"charity"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 71,
+"yes": [
+"notUsResident",
+"otherIncome"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 72,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 73,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 74,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 75,
+"yes": [
+"otherIncome"
+],
+"unsure": [
+"otherBusiness"
+],
+"notices": []
+},
+{
+"n": 76,
+"yes": [
+"wages",
+"healthEmployer"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 77,
+"yes": [
+"sepStaff"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 78,
+"yes": [
+"sepMoney",
+"personalIra"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 79,
+"yes": [],
+"unsure": [
+"receiptsWrong"
+],
+"notices": []
+},
+{
+"n": 80,
+"yes": [
+"tips"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 81,
+"yes": [
+"wages"
+],
+"unsure": [
+"withheld"
+],
+"notices": []
+},
+{
+"n": 82,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 83,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 84,
+"yes": [
+"wages",
+"otherAdjustments"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 85,
+"yes": [
+"sepRoth"
+],
+"unsure": [
+"otherIncome"
+],
+"notices": []
+},
+{
+"n": 86,
+"yes": [
+"ownDependents",
+"credits"
+],
+"unsure": [
+"credits",
+"otherStatus"
+],
+"notices": []
+},
+{
+"n": 87,
+"yes": [
+"married",
+"paymentsWrong"
+],
+"unsure": [],
+"notices": [
+2
+]
+},
+{
+"n": 88,
+"yes": [
+"otherAdjustments"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 89,
+"yes": [
+"ownDependents",
+"credits"
+],
+"unsure": [
+"otherStatus"
+],
+"notices": []
+},
+{
+"n": 90,
+"yes": [
+"investments"
+],
+"unsure": [
+"investments"
+],
+"notices": []
+},
+{
+"n": 91,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 92,
+"yes": [
+"married",
+"otherAdjustments"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 93,
+"yes": [
+"sepOtherYear"
+],
+"unsure": [
+"sepLate"
+],
+"notices": []
+},
+{
+"n": 94,
+"yes": [
+"wages",
+"healthEmployer"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 95,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 96,
+"yes": [
+"otherBusiness",
+"specialWork",
+"expensesMissing"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 97,
+"yes": [
+"healthPaid"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 98,
+"yes": [
+"ownCosts",
+"expensesWrong"
+],
+"unsure": [],
+"notices": [
+0
+]
+},
+{
+"n": 99,
+"yes": [],
+"unsure": [
+"sepStaff"
+],
+"notices": []
+},
+{
+"n": 100,
+"yes": [
+"otherBusiness"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 101,
+"yes": [
+"retirement",
+"sepAccount",
+"sepAgreement"
+],
+"unsure": [
+"sepAgreement",
+"sepMoney",
+"sepSpecial"
+],
+"notices": []
+},
+{
+"n": 102,
+"yes": [
+"investments",
+"otherAdjustments"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 103,
+"yes": [
+"otherIncome",
+"otherTaxes"
+],
+"unsure": [
+"wages",
+"foreign"
+],
+"notices": []
+},
+{
+"n": 104,
+"yes": [
+"otherIncome"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 105,
+"yes": [
+"healthYear"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 106,
+"yes": [
+"healthKind"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 107,
+"yes": [
+"retirement"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 108,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 109,
+"yes": [
+"sepStaff"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 110,
+"yes": [
+"senior",
+"otherIncome"
+],
+"unsure": [
+"otherTaxes"
+],
+"notices": []
+},
+{
+"n": 111,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 112,
+"yes": [
+"sepMoney"
+],
+"unsure": [
+"investments"
+],
+"notices": []
+},
+{
+"n": 113,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 114,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 115,
+"yes": [
+"blind"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 116,
+"yes": [
+"expensesMissing"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 117,
+"yes": [
+"otherTaxes"
+],
+"unsure": [
+"otherIncome",
+"otherAdjustments"
+],
+"notices": []
+},
+{
+"n": 118,
+"yes": [
+"wages"
+],
+"unsure": [
+"wages"
+],
+"notices": [
+1
+]
+},
+{
+"n": 119,
+"yes": [
+"otherIncome",
+"otherAdjustments"
+],
+"unsure": [
+"otherAdjustments"
+],
+"notices": []
+},
+{
+"n": 120,
+"yes": [
+"carLoan"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 121,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 122,
+"yes": [
+"notUsResident",
+"tips"
+],
+"unsure": [
+"foreign",
+"receiptsWrong"
+],
+"notices": []
+},
+{
+"n": 123,
+"yes": [
+"wages",
+"otherAdjustments"
+],
+"unsure": [
+"healthEmployer"
+],
+"notices": []
+},
+{
+"n": 124,
+"yes": [
+"otherIncome",
+"otherTaxes"
+],
+"unsure": [
+"otherTaxes"
+],
+"notices": []
+},
+{
+"n": 125,
+"yes": [
+"ownDependents",
+"otherStatus"
+],
+"unsure": [
+"otherStatus"
+],
+"notices": []
+},
+{
+"n": 126,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 127,
+"yes": [
+"specialWork"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 128,
+"yes": [
+"otherBusiness",
+"specialWork"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 129,
+"yes": [
+"sepLowRate"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 130,
+"yes": [
+"otherTaxes"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 131,
+"yes": [
+"otherIncome"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 132,
+"yes": [
+"otherIncome"
+],
+"unsure": [
+"investments"
+],
+"notices": []
+},
+{
+"n": 133,
+"yes": [
+"healthPolicy"
+],
+"unsure": [
+"healthEmployer",
+"healthRefund",
+"dependent"
+],
+"notices": []
+},
+{
+"n": 134,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 135,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 136,
+"yes": [
+"ownCosts",
+"expensesWrong"
+],
+"unsure": [],
+"notices": [
+0
+]
+},
+{
+"n": 137,
+"yes": [
+"ownDependents",
+"investments"
+],
+"unsure": [
+"investments",
+"otherIncome",
+"otherStatus"
+],
+"notices": []
+},
+{
+"n": 138,
+"yes": [
+"notActive",
+"ownWork",
+"lossesCarried",
+"investments"
+],
+"unsure": [
+"ownWork",
+"otherBusiness",
+"scheduleK1"
+],
+"notices": []
+},
+{
+"n": 139,
+"yes": [
+"lossesCarried"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 140,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 141,
+"yes": [
+"marketplace"
+],
+"unsure": [
+"healthRefund"
+],
+"notices": []
+},
+{
+"n": 142,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 143,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 144,
+"yes": [
+"otherTaxes"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 145,
+"yes": [
+"otherIncome"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 146,
+"yes": [
+"personalIra",
+"otherTaxes"
+],
+"unsure": [
+"otherTaxes"
+],
+"notices": []
+},
+{
+"n": 147,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 148,
+"yes": [
+"investments",
+"otherTaxes"
+],
+"unsure": [
+"inventory"
+],
+"notices": []
+},
+{
+"n": 149,
+"yes": [
+"sepStaff"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 150,
+"yes": [
+"sepCarried"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 151,
+"yes": [
+"sepAccount"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 152,
+"yes": [
+"otherIncome"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 153,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 154,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 155,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 156,
+"yes": [
+"otherTaxes"
+],
+"unsure": [
+"otherIncome"
+],
+"notices": []
+},
+{
+"n": 157,
+"yes": [
+"investments"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 158,
+"yes": [
+"scheduleK1",
+"otherAdjustments"
+],
+"unsure": [
+"otherAdjustments",
+"itemizes"
+],
+"notices": []
+},
+{
+"n": 159,
+"yes": [
+"investments",
+"scheduleK1"
+],
+"unsure": [
+"otherIncome",
+"otherTaxes"
+],
+"notices": []
+},
+{
+"n": 160,
+"yes": [
+"otherIncome",
+"otherAdjustments"
+],
+"unsure": [
+"otherAdjustments"
+],
+"notices": []
+},
+{
+"n": 161,
+"yes": [
+"investments",
+"otherTaxes"
+],
+"unsure": [
+"inventory",
+"otherBusiness"
+],
+"notices": []
+},
+{
+"n": 162,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 163,
+"yes": [
+"paymentsWrong"
+],
+"unsure": [],
+"notices": [
+2
+]
+},
+{
+"n": 164,
+"yes": [
+"investments",
+"otherIncome",
+"otherTaxes"
+],
+"unsure": [
+"foreign",
+"scheduleK1"
+],
+"notices": []
+},
+{
+"n": 165,
+"yes": [
+"otherIncome"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 166,
+"yes": [
+"otherBusiness"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 167,
+"yes": [
+"otherIncome"
+],
+"unsure": [
+"healthRefund",
+"otherAdjustments"
+],
+"notices": []
+},
+{
+"n": 168,
+"yes": [
+"otherIncome"
+],
+"unsure": [
+"wages"
+],
+"notices": []
+},
+{
+"n": 169,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 170,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 171,
+"yes": [],
+"unsure": [
+"foreign"
+],
+"notices": []
+},
+{
+"n": 172,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 173,
+"yes": [
+"married",
+"otherStatus"
+],
+"unsure": [
+"itemizes"
+],
+"notices": []
+},
+{
+"n": 174,
+"yes": [
+"sepLate"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 175,
+"yes": [
+"wages",
+"healthEmployer"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 176,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 177,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 178,
+"yes": [
+"wages",
+"withheld"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 179,
+"yes": [
+"cooperative",
+"inventory"
+],
+"unsure": [
+"inventory",
+"otherBusiness"
+],
+"notices": []
+},
+{
+"n": 180,
+"yes": [
+"otherIncome"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 181,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 182,
+"yes": [
+"sepLate"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 183,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 184,
+"yes": [
+"investments"
+],
+"unsure": [
+"investments"
+],
+"notices": []
+},
+{
+"n": 185,
+"yes": [
+"wages"
+],
+"unsure": [
+"wages"
+],
+"notices": []
+},
+{
+"n": 186,
+"yes": [
+"wages"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 187,
+"yes": [
+"healthOthers"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 188,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 189,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 190,
+"yes": [
+"investments",
+"otherTaxes"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 191,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 192,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 193,
+"yes": [
+"otherIncome"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 194,
+"yes": [
+"investments"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 195,
+"yes": [
+"investments"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 196,
+"yes": [
+"wages",
+"otherAdjustments"
+],
+"unsure": [
+"wages"
+],
+"notices": []
+},
+{
+"n": 197,
+"yes": [
+"otherBusiness",
+"foreign",
+"otherIncome"
+],
+"unsure": [
+"otherBusiness",
+"notSoleOwner",
+"investments"
+],
+"notices": []
+},
+{
+"n": 198,
+"yes": [
+"relative",
+"otherIncome",
+"credits"
+],
+"unsure": [
+"ownDependents",
+"otherIncome"
+],
+"notices": []
+},
+{
+"n": 199,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 200,
+"yes": [
+"otherTaxes"
+],
+"unsure": [
+"scheduleK1"
+],
+"notices": []
+},
+{
+"n": 201,
+"yes": [
+"personalIra"
+],
+"unsure": [
+"otherAdjustments"
+],
+"notices": []
+},
+{
+"n": 202,
+"yes": [
+"healthOthers"
+],
+"unsure": [
+"ownDependents"
+],
+"notices": []
+},
+{
+"n": 203,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 204,
+"yes": [
+"otherIncome"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 205,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 206,
+"yes": [
+"ownDependents",
+"wages",
+"credits"
+],
+"unsure": [
+"otherStatus",
+"healthEmployer"
+],
+"notices": []
+},
+{
+"n": 207,
+"yes": [
+"wages",
+"tips"
+],
+"unsure": [
+"tips",
+"otherIncome",
+"otherTaxes"
+],
+"notices": []
+},
+{
+"n": 208,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 209,
+"yes": [
+"specialWork",
+"otherBusiness",
+"wages",
+"otherIncome"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 210,
+"yes": [
+"otherTaxes"
+],
+"unsure": [
+"otherIncome"
+],
+"notices": []
+},
+{
+"n": 211,
+"yes": [
+"dependent"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 212,
+"yes": [
+"withheld"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 213,
+"yes": [
+"healthYear"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 214,
+"yes": [],
+"unsure": [
+"personalIra"
+],
+"notices": []
+},
+{
+"n": 215,
+"yes": [
+"wages",
+"otherTaxes"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 216,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 217,
+"yes": [
+"otherStatus",
+"ownDependents"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 218,
+"yes": [
+"investments"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 219,
+"yes": [
+"otherTaxes"
+],
+"unsure": [
+"wages",
+"otherIncome"
+],
+"notices": []
+},
+{
+"n": 220,
+"yes": [
+"otherAdjustments"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 221,
+"yes": [
+"otherBusiness",
+"investments",
+"scheduleK1",
+"otherTaxes"
+],
+"unsure": [
+"otherBusiness",
+"foreign"
+],
+"notices": []
+},
+{
+"n": 222,
+"yes": [
+"specialWork"
+],
+"unsure": [
+"otherBusiness"
+],
+"notices": []
+},
+{
+"n": 223,
+"yes": [
+"otherBusiness",
+"scheduleK1"
+],
+"unsure": [
+"scheduleK1"
+],
+"notices": []
+},
+{
+"n": 224,
+"yes": [
+"wages",
+"ownDependents"
+],
+"unsure": [
+"credits",
+"overtime",
+"otherAdjustments"
+],
+"notices": []
+},
+{
+"n": 225,
+"yes": [
+"lossesCarried"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 226,
+"yes": [
+"retirement",
+"otherAdjustments"
+],
+"unsure": [
+"retirement"
+],
+"notices": []
+},
+{
+"n": 227,
+"yes": [],
+"unsure": [],
+"notices": []
+},
+{
+"n": 228,
+"yes": [
+"otherTaxes",
+"scheduleK1"
+],
+"unsure": [
+"scheduleK1",
+"specialIncome"
+],
+"notices": []
+},
+{
+"n": 229,
+"yes": [
+"wages",
+"overtime"
+],
+"unsure": [],
+"notices": [
+1
+]
+},
+{
+"n": 230,
+"yes": [
+"sepOtherYear"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 231,
+"yes": [
+"receiptsWrong",
+"expensesMissing"
+],
+"unsure": [
+"inventory"
+],
+"notices": [
+0
+]
+},
+{
+"n": 232,
+"yes": [
+"credits"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 233,
+"yes": [
+"expensesMissing"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 234,
+"yes": [
+"sepAccount",
+"sepRoth",
+"personalIra"
+],
+"unsure": [
+"sepAgreement"
+],
+"notices": []
+},
+{
+"n": 235,
+"yes": [
+"otherBusiness",
+"scheduleK1"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 236,
+"yes": [
+"minimumTaxItems"
+],
+"unsure": [
+"otherTaxes"
+],
+"notices": []
+},
+{
+"n": 237,
+"yes": [
+"wages",
+"healthEmployer"
+],
+"unsure": [
+"healthEmployer"
+],
+"notices": []
+},
+{
+"n": 238,
+"yes": [
+"healthKind"
+],
+"unsure": [],
+"notices": []
+},
+{
+"n": 239,
+"yes": [
+"inventory",
+"refunds"
+],
+"unsure": [
+"expensesWrong",
+"receiptsWrong"
+],
+"notices": [
+0
+]
+},
+{
+"n": 240,
+"yes": [
+"healthKind"
+],
+"unsure": [],
+"notices": []
+}
+]

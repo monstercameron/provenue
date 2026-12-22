@@ -38,6 +38,8 @@ def Own.creditPossible (adjustedIncome earnedIncome : Int) : Int := if (if earne
 compensation and to 500 of earned income before it: a fifth, in whole dollars as in the example of Pub. 560. 415(c)(1)(A) and Notice 2025-67: at most $72,000 for 2026. The limit of $360,000 on compensation is left out here:
 25 percent of it is $90,000, more than $72,000. -/
 def Own.sepLimit (earnedIncome : Int) : Int := upTo (wholeDollars earnedIncome 5) 7200000
+/-- IRC 404(h)(1)(C): "The excess of the amount contributed over the amount deductible". The same fifth and the same $72,000, but the money really paid, so nothing is rounded up: only whole cents are left. -/
+def Own.sepExcess (contribution earnedIncome : Int) : Int := excess contribution (upTo (cutOff earnedIncome 5) 7200000)
 /-- IRC 162(l)(1), (2)(A): the amount paid, but not more than earned income, which 401(c)(2)(A)(v) takes after the deduction for the plan. -/
 def Own.healthInsurance (premiums earnedIncome plan : Int) : Int := upTo premiums (excess earnedIncome plan)
 /-- 26 CFR 1.199A-3(b)(1)(vi): "the deductible portion of the tax on self-employment income", "the self-employed health insurance deduction" and "the deduction for contributions to qualified retirement
@@ -70,6 +72,7 @@ theorem lineQbiSimple_fixed : Fixes lineQbiSimple Own.shortForm := by
   inputs i s keeping qbiThreshold; known FederalIncome.qbiThreshold_fixed; law [Own.shortForm]
 theorem lineEic_fixed : Fixes lineEic Own.creditPossible := by inputs a e; law [Own.creditPossible]
 theorem lineSepLimit_fixed : Fixes lineSepLimit Own.sepLimit := by inputs e; law [Own.sepLimit, wholeDollars]
+theorem lineSepExcess_fixed : Fixes lineSepExcess Own.sepExcess := by inputs c e; law [Own.sepExcess, cutOff]
 theorem lineHealth_fixed : Fixes lineHealth Own.healthInsurance := by inputs p e s; law [Own.healthInsurance]
 theorem lineQbiIncome_fixed : Fixes lineQbiIncome Own.businessIncome := by inputs p h s x; law [Own.businessIncome]
 

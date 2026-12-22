@@ -4,6 +4,7 @@ import (
 	"context"
 	"html"
 	"net/http/httptest"
+	"os"
 	"regexp"
 	"slices"
 	"strings"
@@ -72,7 +73,7 @@ var (
 )
 
 func TestEveryQuestionIsOnThePage(t *testing.T) {
-	page, _ := render(t, func(*form) {})
+	page, _ := render(t, func(f *form) { f.fill(examples[1]) })
 	groups := map[string]bool{}
 	for _, q := range freelancer.Questions() {
 		groups[q.Group] = true
@@ -98,7 +99,8 @@ func TestUnanswered(t *testing.T) {
 			t.Errorf("the result does not say that %q is missing", name)
 		}
 	}
-	if len(f.now.missing()) != len(f.groups)+5 || !strings.Contains(page, "There is no request yet") {
+	// The questions about the premiums and the SEP wait for their amounts, which are missing themselves.
+	if len(f.now.missing()) != len(f.groups)-2+5 || !strings.Contains(page, "There is no request yet") {
 		t.Error("the empty form is not wholly unanswered")
 	}
 
@@ -273,6 +275,160 @@ func TestInvalidInput(t *testing.T) {
 	}
 }
 
+// typeIn types into a field, as a visitor does.
+func (f *form) typeIn(a *amount, text string) {
+	a.text.Set(text)
+	f.typed(a)
+	f.changed()
+}
+
+// TestQuestionsAboutAnAmount follows the two groups that are about one amount. They are not asked while it is zero, and they are open again after each change.
+func TestQuestionsAboutAnAmount(t *testing.T) {
+	for name, about := range aboutAmount {
+		t.Run(name, func(t *testing.T) {
+			f := newForm(t.Context())
+			f.fill(examples[0])
+			a, g := about(f), f.groups[slices.IndexFunc(f.groups, func(g *group) bool { return g.name == name })]
+			if g.shown() || !f.now.calculated() {
+				t.Fatalf("with an amount of zero the questions must not be asked: %s", f.now.summary())
+			}
+			for _, q := range g.questions {
+				if yes, ok := f.now.request.Answers[q.ID]; yes || !ok {
+					t.Errorf("%s has no explicit answer in the request", q.ID)
+				}
+			}
+			for _, text := range []string{"5,000", "6000"} {
+				f.typeIn(a, text)
+				if !g.shown() || g.answered() || f.now.calculated() || !slices.Equal(f.now.missing(), []string{name}) {
+					t.Fatalf("after %s the questions must be open: %s", text, f.now.summary())
+				}
+				for _, q := range g.questions {
+					if _, ok := f.now.request.Answers[q.ID]; ok {
+						t.Errorf("%s was not answered but is in the request", q.ID)
+					}
+				}
+				if f.confirm(g, true); !f.now.calculated() {
+					t.Fatalf("answered and not calculated: %v", f.now.reasons)
+				}
+			}
+			if f.typeIn(a, "6,000.00"); !f.now.calculated() {
+				t.Error("the same amount, typed in another way, takes back the answers")
+			}
+			if f.tick(g, 0, true); !f.now.refused() {
+				t.Error("a yes does not lead to a refusal")
+			}
+			if f.typeIn(a, "7000"); !f.now.refused() {
+				t.Error("a yes is lost when the amount changes")
+			}
+			// A yes about money that is no longer entered says nothing about money that is entered later.
+			if f.typeIn(a, "0"); !f.now.calculated() {
+				t.Errorf("an amount of zero is refused: %v", f.now.reasons)
+			}
+			if f.typeIn(a, "1"); g.answered() {
+				t.Error("an old answer came back with a new amount")
+			}
+			f.confirm(g, true)
+			f.typeIn(a, "x")
+			if f.typeIn(a, "1"); g.answered() {
+				t.Error("the answers survived an amount that could not be read")
+			}
+		})
+	}
+	page, _ := render(t, func(f *form) { f.fill(examples[0]) })
+	if strings.Contains(page, `data-question="sepAgreement"`) || strings.Count(page, "Not asked, because you typed 0") != 2 {
+		t.Error("the page does not say that it leaves out questions")
+	}
+}
+
+// TestExamples checks the examples as they are loaded. The totals of the first two were worked out as in TestHeadline.
+func TestExamples(t *testing.T) {
+	want := []struct {
+		amounts [5]int64
+		summary string
+	}{
+		{[5]int64{90_000_00, 10_000_00, 12_000_00, 0, 0}, "Demo only, not for filing. Total tax $16,645. Balance due $4,645."},
+		{[5]int64{90_000_00, 10_000_00, 8_000_00, 7_200_00, 10_000_00}, "Demo only, not for filing. Total tax $14,995. Balance due $6,995."},
+		{[5]int64{72_000_00, 6_500_00, 9_000_00, 0, 0}, "Refused, for 2 reasons."},
+		{[5]int64{64_000_00, 14_000_00, 6_000_00, 0, 0}, "Refused, for one reason."},
+		{[5]int64{400_000_00, 20_000_00, 90_000_00, 0, 0}, "Refused, for one reason."},
+	}
+	if len(want) != len(examples) {
+		t.Fatalf("%d examples", len(examples))
+	}
+	f := newForm(t.Context())
+	for i, e := range examples {
+		f.fill(e)
+		r := f.now.request
+		if got := [5]int64{r.GrossReceipts, r.Expenses, r.EstimatedPayments, r.HealthPremiums, r.SepContribution}; got != want[i].amounts || f.now.summary() != want[i].summary {
+			t.Errorf("%s: %v %q", e.label, got, f.now.summary())
+		}
+	}
+}
+
+// TestInherited checks that the answers of an example are marked until the visitor gives their own.
+func TestInherited(t *testing.T) {
+	mark := `data-inherited="true"`
+	page, result := render(t, func(f *form) { f.fill(examples[1]) })
+	if !strings.Contains(result, mark) || !strings.Contains(page, "Answered by the example, not by you") {
+		t.Error("the answers of an example are not marked")
+	}
+	page, result = render(t, func(f *form) {
+		f.fill(examples[1])
+		for _, g := range f.groups {
+			f.confirm(g, true)
+		}
+	})
+	if strings.Contains(result, mark) || strings.Contains(page, "Answered by the example") {
+		t.Error("the visitor's own answers are marked as those of the example")
+	}
+}
+
+// TestPassages checks that the page shows words of the law for every line with a rule, and that they are in the archive.
+func TestPassages(t *testing.T) {
+	var lines []freelancer.Line
+	_, result := render(t, func(f *form) {
+		f.fill(examples[1])
+		lines = f.now.answer.Lines
+		for _, l := range lines {
+			open, _ := f.state(l.ID)
+			open.Set(true)
+		}
+	})
+	for i, l := range lines {
+		if l.Rule == "" {
+			continue
+		}
+		part := result[strings.Index(result, `data-line="`+l.ID+`"`):]
+		if i+1 < len(lines) {
+			part = part[:strings.Index(part, `data-line="`+lines[i+1].ID+`"`)]
+		}
+		if !strings.Contains(part, "<blockquote") || !strings.Contains(part, "Read the ") {
+			t.Errorf("%s: no words of the law behind %s", l.ID, l.Rule)
+		}
+	}
+	squeeze := func(s string) string { return strings.Join(strings.Fields(s), " ") }
+	for _, rule := range reasons.Rules {
+		for _, p := range reasons.Passages(rule) {
+			data, err := os.ReadFile("../../law/" + p.Source)
+			if err != nil || !strings.Contains(squeeze(string(data)), p.Quote) {
+				t.Errorf("%s: %q is not in %s (%v)", rule, p.Quote, p.Source, err)
+			}
+		}
+	}
+}
+
+// TestInternalFault checks that a disagreement inside the program is shown as a fault of the program.
+func TestInternalFault(t *testing.T) {
+	_, result := render(t, func(f *form) {
+		f.fill(examples[0])
+		f.now.answer = freelancer.Response{Status: freelancer.Refused, Refusals: []freelancer.Refusal{{Code: "internal", Question: "askWages", Reason: "The program has a fault."}}}
+		f.now.reasons = f.now.answer.Refusals
+	})
+	if !strings.Contains(result, "Refused: the program has a fault") || strings.Contains(result, "Total tax") {
+		t.Error("a fault of the program is not shown as one")
+	}
+}
+
 // TestTicks checks that "none of these" and the questions of a group exclude each other, and that nothing counts as an answer by itself.
 func TestTicks(t *testing.T) {
 	f := newForm(t.Context())
@@ -320,11 +476,11 @@ func TestHeadline(t *testing.T) {
 		page, result := render(t, func(f *form) {
 			f.fill(examples[0])
 			for i, text := range c.typed {
-				a := f.amounts()[i]
-				a.text.Set(text)
-				a.read()
+				f.typeIn(f.amounts()[i], text)
 			}
-			f.changed()
+			for _, g := range f.groups {
+				f.confirm(g, true)
+			}
 			o = f.now
 		})
 		if got := [5]int64{o.request.GrossReceipts, o.request.Expenses, o.request.EstimatedPayments, o.request.HealthPremiums, o.request.SepContribution}; got != c.request {
@@ -352,7 +508,7 @@ func TestEveryTick(t *testing.T) {
 	f := newForm(t.Context())
 	for _, g := range f.groups {
 		for i, q := range g.questions {
-			f.fill(examples[0])
+			f.fill(examples[1])
 			f.tick(g, i, true)
 			for id, yes := range f.now.request.Answers {
 				if yes != (id == q.ID) {

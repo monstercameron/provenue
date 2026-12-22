@@ -110,7 +110,7 @@ func TestReviewDuplicateRequestFields(t *testing.T) {
 		{"rules.explain", `{"rule":"FloridaBoatTax","Rule":"FutaTaxYear"}`},
 		{"rules.list", `{"extra":1,"extra":2}`},
 		{"areas.list", `{"extra":1,"extra":2}`},
-		{"freelancer.questions.v3", `{"extra":1,"extra":2}`},
+		{"freelancer.questions.v4", `{"extra":1,"extra":2}`},
 	} {
 		t.Run(tc.proc+"/"+tc.body, func(t *testing.T) {
 			if code, raw := call(tc.proc, []byte(tc.body), nil); code != 400 {

@@ -1332,3 +1332,45 @@ Gaps: 25 of 25 right (86% to 100%). Recall: 12 of 19 (63%, 38% to 84%); the six 
 28 of 63 gaps are one missing question of `YearFutaWages`. So counts of gaps measure the length of a list in the statute; causes are the better unit.
 Everyday cases that are open on the pages: contributions before tax ($4,060.16 instead of $3,436.16 a year), an exempt employee, a Form W-4 from before 2020, the owner's child under 18 ($765.18 instead of $0).
 What we learned about the method: two authors with the same order gave the words different meanings. The order now has a test for each fate that a second person can repeat. A ledger is a good list of gaps and no proof that the rest is covered.
+
+### 130 · 2026-12-22 15:52:47 · PHASE · Theorem round 9 started
+
+Reader: gpt-6.3-astra; round 8 was read by claude-opus-5-6. All eight earlier rounds are answered. The draw is from main at 1,228 conditions, with repair F's second order and before repairs H, I and K.
+So the share of this round says something about repair F and nothing about the ledgers yet. Some findings may repeat gaps that the ledgers already list; the answer will say which.
+
+### 131 · 2026-12-22 15:57:42 · DECISION · GPT-6.3 Astra is not used any more
+
+The project owner excluded this model. Two running tasks were stopped: repair H (Florida ledger) and theorem round 9. Both start again from main with other models: repair H with gpt-6.2-sol, round 9 with claude-sonnet-5-6.
+The unfinished edits of the stopped repair H are not used. They were not committed, built or reviewed.
+What stays: finished work of this model that is merged (both orders of repair F, the federal ledgers, reviews and some theorem rounds). It went through the same checks as all other work, and reviewers of other models have drawn from repair F's first order and from the ledgers.
+The second order of repair F has had no reviewer yet; theorem round 9 is the first that can draw from it.
+Consequence for the experiment: only one model of the second provider is left for repairs and reviews, so independence between author and reviewer now comes from Claude against gpt-6.2-sol, or from two Claude models.
+
+### 132 · 2026-12-22 16:00:34 · RESULT · Freelancer return version 4 merged: 66 questions, SEP limit to the cent
+
+Author: claude-opus-5-6. All ten findings of review 009 and the six people of round 3 were in view. Rebuild and all checks pass on the merged tree: 394 rules (new: SepExcess), 1,232 conditions and 66 questions, 392 of 394 rules fixed, 3,732 theorems audited.
+A forgotten answer is refused by the plan itself (0 not stated, 1 no, 2 yes; theorem `freelancer_answers`). Against the blind calculators: 76,353 amounts equal, 536 cases refused by both.
+The author disagrees with review 009, finding 5: the worksheet of Pub. 560 rounds a contribution of $14,539.51 up and deducts it. We refuse the cents above the limit; this is stricter than the law may ask, and stands in `proofs/AMBIGUITIES.md`.
+Known and not changed: accrual owners with open bills, gifts, alimony and notaries are refused although some of them would be in scope.
+Round 4 of the reader test starts now. Its 240 people were written before version 4 was finished; their digest was published on the same day (entry of review 009's answer) and is unchanged. Digests of what the reader gets, without the labels:
+2548e57a04b7b91952abd2e87275c1c067b7af49f35ce94745c799355efadc49  people.json
+4427b62aa1045d18fc46b1ae7c869d72a5ebebeb0ae0abf0dee67ff6e4975134  questions.json
+The questions and the program do not change until the answers are in. Version 3 refused 174 of 180.
+
+### 133 · 2026-12-22 16:04:11 · RESULT · Freelancer version 4 with 240 new people: 177 of 180 refused, two wrong results
+
+Reader claude-sonnet-5-6 without the labels; 66 questions; people and questions had the published digests when the test was scored.
+Out of scope: 177 refused, 3 got a result (1.7%, exact 95% interval 0.3% to 4.8%). In scope: 59 got a result, 1 was refused (version 3: 51 and 9).
+Wrong results: a premium paid out of a health savings account (1), a worker paid by a staffing agency beside a SEP (99). In case 34 the author expected a refusal because the premiums exceed the limit of Form 7206;
+the engine applies this limit and its amount is right. The label was not changed: 3 by the label, 2 by the amount.
+Version 3 had 6 of 180 with other people. The difference can be chance (Fisher's exact test p = 0.50). The drop in mistaken refusals, 9 of 60 to 1 of 60, is larger, but the people differ too.
+The goal of the project owner, every case out of scope refused, is not met. Texts of the page and READMEs say so.
+Next: version 5 after review 014 (check of version 4). Its author will know these two cases; round 5 needs new people, whose author starts before version 5 is written.
+
+### 134 · 2026-12-22 16:05:09 · RESULT · Theorem round 9: 3 false, 1 scope, 1 text, 1 empty, 19 hold; nine rounds: 54 of 225 false
+
+Reader claude-sonnet-5-6. All findings accepted. Handed over: three to repair I (second order), three and a note to repair H.
+Largest: $105,000 of federal corporate tax missing when a corporation has income that Florida allocates and does not apportion. The input for this income came with an earlier repair and reached only the Florida half of the rule:
+a repair that adds a question has to follow it through every formula that the question touches.
+By round 8, 6, 8, 2, 5, 6, 9, 7, 3 of 25: 24%, exact 95% interval 19% to 30%. With a true share of 25%, three or fewer happen in about one round of ten, so this is no evidence of progress.
+First draw from the tree after repair F's second order; two of the three false theorems stand in Florida rules.

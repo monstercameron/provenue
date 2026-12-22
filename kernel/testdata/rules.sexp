@@ -108,6 +108,7 @@ ScheduleSeMedicare|rule|netEarnings:0:10000000000|(* (call HalfUp (* netEarnings
 ScheduleSeDeduction|rule|seTax:0:1000000000000|(* (call HalfUp seTax (* 2 (cst wholeDollar 100))) (cst wholeDollar 100))
 Form8959SelfEmployment|rule|netEarnings:0:10000000000|(* (call HalfUp (* (max 0 (- netEarnings (cst additionalMedicareFromOther 20000000))) (cst additionalMedicareRate 900)) (* (cst rateScale 100000) (cst wholeDollar 100))) (cst wholeDollar 100))
 SepDeductionLimit|rule|earnedIncome:0:10000000000|(min (* (call HalfUp (* earnedIncome (cst sepOwnerRate 20000)) (* (cst rateScale 100000) (cst wholeDollar 100))) (cst wholeDollar 100)) (min (* (call HalfUp (* (cst sepPayLimit 36000000) (cst sepRate 25000)) (* (cst rateScale 100000) (cst wholeDollar 100))) (cst wholeDollar 100)) (cst sepDollarLimit 7200000)))
+SepExcess|rule|contribution:0:1000000000000,earnedIncome:0:10000000000|(max 0 (- contribution (min (/ (* earnedIncome (cst sepOwnerRate 20000)) (cst rateScale 100000)) (cst sepDollarLimit 7200000))))
 Form7206Deduction|rule|premiums:0:1000000000000,earnedIncome:0:10000000000,sepDeduction:0:1000000000000|(min premiums (max 0 (- earnedIncome sepDeduction)))
 Form8995BusinessIncome|rule|profit:0:10000000000,halfSeTax:0:1000000000000,sepDeduction:0:1000000000000,healthDeduction:0:1000000000000|(max 0 (- (- (- profit halfSeTax) sepDeduction) healthDeduction))
 Form8995TwentyPercent|rule|amount:0:1000000000000|(* (call HalfUp (* amount (cst qbiRate 20000)) (* (cst rateScale 100000) (cst wholeDollar 100))) (cst wholeDollar 100))

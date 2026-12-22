@@ -2937,7 +2937,8 @@ func form8959SelfEmployment(netEarnings int64) int64 {
 
 // SepDeductionLimit computes 20% of the net profit less half of self-employment tax, at most $72,000
 // for 2026, in whole dollars. The law says 25% of earned income after the contribution itself, which
-// is the same as 20% before it.
+// is the same as 20% before it. An agreement with a lower rate sets a lower limit, which this rule
+// does not know.
 //
 // Law: IRC 404(h)(1)(C), 404(a)(8)(D), 401(c)(2)(A)(v), 415(c)(1)(A); Pub. 560 (2026), ch. 5,
 // Deduction Worksheet for Self-Employed; Notice 2025-67
@@ -2948,7 +2949,7 @@ func form8959SelfEmployment(netEarnings int64) int64 {
 // Applies only if:
 //   - The contribution is for 2026. (Notice 2025-67)
 //   - The SEP is the owner's only retirement plan with this business. (Pub. 560 (2026), ch. 2, More than one plan)
-//   - The SEP agreement allows a contribution of 25% of compensation, or the contribution keeps to a lower rate that the agreement sets. (IRC 408(k)(5))
+//   - There is a written SEP agreement, and it allows a contribution of 25% of compensation. (IRC 408(k)(5))
 //   - The owner's own work is a material source of the income of the business. (IRC 401(c)(2)(A)(i))
 func SepDeductionLimit(earnedIncome int64) (int64, error) {
 	if earnedIncome < 0 || earnedIncome > 10_000_000_000 {
@@ -2959,6 +2960,35 @@ func SepDeductionLimit(earnedIncome int64) (int64, error) {
 
 func sepDeductionLimit(earnedIncome int64) int64 {
 	return min(halfUp(earnedIncome*sepOwnerRate, rateScale*wholeDollar)*wholeDollar, min(halfUp(sepPayLimit*sepRate, rateScale*wholeDollar)*wholeDollar, sepDollarLimit))
+}
+
+// SepExcess computes what an owner paid into a SEP for 2026 beyond 20% of net profit less half of
+// self-employment tax or beyond $72,000, to the cent; zero if the contribution keeps to both. Such a
+// part is not deductible this year, is carried to later years and can bear a tax of 10%.
+//
+// Law: IRC 404(h)(1)(C), 404(a)(8)(D), 401(c)(2)(A)(v), 415(c)(1)(A), 4972(a); Notice 2025-67
+//
+// Arguments:
+//   - contribution: Contribution to the owner's own SEP, in cents and not rounded (cents)
+//   - earnedIncome: Net profit less the deductible half of self-employment tax, before the contribution (cents)
+//
+// Applies only if:
+//   - The contribution is for 2026. (Notice 2025-67)
+//   - The SEP is the owner's only retirement plan with this business. (Pub. 560 (2026), ch. 2, More than one plan)
+//   - There is a written SEP agreement, and it allows a contribution of 25% of compensation. (IRC 408(k)(5))
+//   - The owner's own work is a material source of the income of the business. (IRC 401(c)(2)(A)(i))
+func SepExcess(contribution, earnedIncome int64) (int64, error) {
+	if contribution < 0 || contribution > 1_000_000_000_000 {
+		return 0, &RangeError{"SepExcess", "contribution", contribution, 0, 1_000_000_000_000}
+	}
+	if earnedIncome < 0 || earnedIncome > 10_000_000_000 {
+		return 0, &RangeError{"SepExcess", "earnedIncome", earnedIncome, 0, 10_000_000_000}
+	}
+	return sepExcess(contribution, earnedIncome), nil
+}
+
+func sepExcess(contribution, earnedIncome int64) int64 {
+	return max(0, contribution-min(earnedIncome*sepOwnerRate/rateScale, sepDollarLimit))
 }
 
 // Form7206Deduction computes the premiums paid, but not more than the net profit less half of
@@ -2973,7 +3003,7 @@ func sepDeductionLimit(earnedIncome int64) int64 {
 //   - sepDeduction: Deduction for the owner's SEP, Form 7206, line 9 (cents)
 //
 // Applies only if:
-//   - The premiums leave out every month in which the owner could have joined a health plan that an employer helps to pay for. (IRC 162(l)(2)(B))
+//   - The premiums leave out every month in which the owner could have joined a health plan that the employer of the owner, of the spouse, of a dependent or of a child under 27 helps to pay for. (IRC 162(l)(2)(B))
 //   - The policy is in the name of the owner or of the business. (Instructions for Form 7206 (2026))
 //   - No premium for long-term care insurance is included. (IRC 162(l)(2)(C))
 //   - No premium tax credit was paid in advance or is claimed for the policy. (Instructions for Form 7206 (2026))

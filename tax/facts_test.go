@@ -388,6 +388,19 @@ func TestOpenConditions(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	staff := PayrollYearInput{Employees: 1, AnnualWages: 52_000_00, Frequency: Weekly, ReemploymentRate: 2700}
+	payroll, err := ComputePayrollYear(staff)
+	if err != nil {
+		t.Fatal(err)
+	}
+	withStaff, err := ComputeYear(YearInput{Year: 2026, Entity: SCorporation, Revenue: 90_000_00, OffersCoverage: true, Payroll: []PayrollYearInput{staff}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	// The question of theorem round 8: a veterans' organization owes no homeless and domestic violence tax on a meal of $100.
+	if s, err := ComputeSale(ordinarySale(SaleInput{Kind: Food, Price: 100_00, Place: Elsewhere, ServesAlcohol: true, Veterans: true, Opened: OpenBefore, RevenueLastYear: 900_000_00})); err != nil || s.Tax != 7_00 {
+		t.Errorf("a veterans' organization: %v %v, want $7.00", s.Tax, err)
+	}
 	for _, c := range []struct {
 		name  string
 		in    []OpenCondition
@@ -397,6 +410,8 @@ func TestOpenConditions(t *testing.T) {
 	}{
 		{"rooms of a year", y.OpenConditions, "BalHarbourResortTaxRooms", "hotel, motel, or apartment house", true},
 		{"food of a year", y.OpenConditions, "BalHarbourResortTaxFood", "to have a license", true},
+		{"an employee of a business year who claims exemption", withStaff.OpenConditions, "YearIncomeTaxWithheld", "claimed to be exempt from income tax withholding", true},
+		{"an employee of a payroll year who claims exemption", payroll.OpenConditions, "YearIncomeTaxWithheld", "claimed to be exempt from income tax withholding", true},
 		{"a city that is not in the answer", y.OpenConditions, "SurfsideResortTaxFood", "", false},
 		{"one meal, where the licence was asked", s.OpenConditions, "BalHarbourResortTaxFood", "to have a license", false},
 		{"a paycheck", p.OpenConditions, "FloridaReemploymentTax", "At least one quarterly payroll", true},

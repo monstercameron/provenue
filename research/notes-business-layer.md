@@ -302,12 +302,14 @@ Table 1, decided:
 |---|---|---|
 | Sale | "At the rate of 6 percent of the sales price of each item or article of tangible personal property when sold at…" | input exempt |
 | Sale | "for any purpose other than for resale" | input exempt |
+| Sale | "The buyer is the final customer and is not purchasing the boat for resale" | input exempt |
 | Sale | "licensed by the state to sell alcoholic beverages for consumption on the premises, except for hotels and motel…" | inputs servesAlcohol, inHotel, veterans and place |
 | Sale | "for 45 days commencing with its first day of business" | input opened |
 | Sale | "less than 45 days as of the end of its first calendar year is exempt" | input opened |
 | Sale | "the establishment must cease or begin collection of the tax effective the following February 1, in accordance …" | the text of input revenueLastYear |
 | Sale | "restaurants, coffee shops, snack bars, wet bars, night clubs, banquet halls, catering or room services" | input inHotel |
-| Closing | "made, executed, delivered, sold, transferred, or assigned in the state" | the text of input unsecuredNote |
+| Closing | "The loan is a recorded lien for a Florida real estate purchase or transfer, or domestic financing without fore…" | the loan is secured by the property that changes hands |
+| Closing | "This is not an interest-free alarm system obligation of $3,500 or less given to the contractor" | the text of input unsecuredNote: a note for part of the price of real property |
 | Closing | "mortgage, deed of trust, or other lien upon real property situated in this state" | input mortgage and question elsewhere |
 | Closing | "the transferor’s United States taxpayer identification number and that the transferor is not a foreign person" | input foreignSeller: a buyer who says yes knows that such a statement is false |
 | PropertyBill | "against all appropriately located property" | input area |
@@ -360,6 +362,9 @@ Table 2, open:
 | Paycheck | The employer paid wages of $1,500 or more in some quarter of this or last year, or had an employee in 20 different weeks of one of these years (farms and households have other tests) | IRC 3306(a) | `FutaTax` |
 | Paycheck | The worker is not the owner's spouse, parent or child under 21, and the employer is not a charity or a government | IRC 3306(c)(5), (8) | `FutaTax` |
 | Paycheck | State unemployment tax is due on these same wages and will be paid in full by the due date of Form 940, so that the full credit is allowed | IRC 3302(a)(3) | `FutaTax` |
+| Paycheck | If the employer is an individual, this worker is neither their spouse, parent or stepparent, nor their child or stepchild under 21 | Fla. Stat. § 443.1216(13)(d) | `FloridaReemploymentTax` |
+| Paycheck | The pay record does not show commission-only work for a private business as an insurance agent or solicitor, real estate agent or salesperson, or barber | Fla. Stat. § 443.1216(13)(m)–(r) | `FloridaReemploymentTax` |
+| Paycheck | The worker is not a nonresident alien doing the work specified by an F or J visa | Fla. Stat. § 443.1216(13)(v) | `FloridaReemploymentTax` |
 | Paycheck | Florida Revenue opened a reemployment account for this employer, or its ordinary business payroll reached $1,500 in a quarter or employed someone in 20 weeks this year | Florida Revenue, Reemployment Tax | `FloridaReemploymentTax` |
 | Paycheck | The employer did not elect to reimburse benefit payments directly | Florida Revenue, Reemployment Tax | `FloridaReemploymentTax` |
 | Sale | My local return instructions or notice for this period still show 4% on rooms. The archive was checked through December 22, 2026, including the October budget change | City of Miami Beach, File/Pay Resort Tax (read December 2026) | `MiamiBeachResortTaxRooms` |
@@ -385,6 +390,9 @@ Table 2, open:
 | PayrollYear | The employer paid wages of $1,500 or more in some quarter of this or last year, or had an employee in 20 different weeks of one of these years (farms and households have other tests) | IRC 3306(a) | `FutaTaxYear` |
 | PayrollYear | The worker is not the owner's spouse, parent or child under 21, and the employer is not a charity or a government | IRC 3306(c)(5), (8) | `FutaTaxYear` |
 | PayrollYear | State unemployment tax is due on these same wages and will be paid in full by the due date of Form 940, so that the full credit is allowed | IRC 3302(a)(3) | `FutaTaxYear` |
+| PayrollYear | If the employer is an individual, this worker is neither their spouse, parent or stepparent, nor their child or stepchild under 21 | Fla. Stat. § 443.1216(13)(d) | `FloridaReemploymentTaxYear` |
+| PayrollYear | The pay record does not show commission-only work for a private business as an insurance agent or solicitor, real estate agent or salesperson, or barber | Fla. Stat. § 443.1216(13)(m)–(r) | `FloridaReemploymentTaxYear` |
+| PayrollYear | The worker is not a nonresident alien doing the work specified by an F or J visa | Fla. Stat. § 443.1216(13)(v) | `FloridaReemploymentTaxYear` |
 | PayrollYear | Florida Revenue opened a reemployment account for this employer, or its ordinary business payroll reached $1,500 in a quarter or employed someone in 20 weeks this year | Florida Revenue, Reemployment Tax | `FloridaReemploymentTaxYear` |
 | PayrollYear | The employer did not elect to reimburse benefit payments directly | Florida Revenue, Reemployment Tax | `FloridaReemploymentTaxYear` |
 | BusinessYear | The employee has not claimed to be exempt from income tax withholding for this year | IRC 3402(n) | `YearIncomeTaxWithheld` |
@@ -398,6 +406,9 @@ Table 2, open:
 | BusinessYear | The employer paid wages of $1,500 or more in some quarter of this or last year, or had an employee in 20 different weeks of one of these years (farms and households have other tests) | IRC 3306(a) | `FutaTaxYear` |
 | BusinessYear | The worker is not the owner's spouse, parent or child under 21, and the employer is not a charity or a government | IRC 3306(c)(5), (8) | `FutaTaxYear` |
 | BusinessYear | State unemployment tax is due on these same wages and will be paid in full by the due date of Form 940, so that the full credit is allowed | IRC 3302(a)(3) | `FutaTaxYear` |
+| BusinessYear | If the employer is an individual, this worker is neither their spouse, parent or stepparent, nor their child or stepchild under 21 | Fla. Stat. § 443.1216(13)(d) | `FloridaReemploymentTaxYear` |
+| BusinessYear | The pay record does not show commission-only work for a private business as an insurance agent or solicitor, real estate agent or salesperson, or barber | Fla. Stat. § 443.1216(13)(m)–(r) | `FloridaReemploymentTaxYear` |
+| BusinessYear | The worker is not a nonresident alien doing the work specified by an F or J visa | Fla. Stat. § 443.1216(13)(v) | `FloridaReemploymentTaxYear` |
 | BusinessYear | Florida Revenue opened a reemployment account for this employer, or its ordinary business payroll reached $1,500 in a quarter or employed someone in 20 weeks this year | Florida Revenue, Reemployment Tax | `FloridaReemploymentTaxYear` |
 | BusinessYear | The employer did not elect to reimburse benefit payments directly | Florida Revenue, Reemployment Tax | `FloridaReemploymentTaxYear` |
 | BusinessYear | The numbers include the employees of every company under common control and of a business taken over, if there are any | IRC 4980H(c)(2)(C) | `AcaPaymentNoCoverageYear` |
@@ -412,8 +423,8 @@ Table 2, open:
 | BusinessYear | The building mainly serves guests who stay for a short time, and is not meant as a permanent home for its tenants | s. 212.03(7)(a), (c), Fla. Stat. (2026) | `TouristDevelopmentTax`, `ProfessionalSportsTax`, `ConventionDevelopmentTax` |
 | BusinessYear | The guest has no written lease for more than 6 months and has not already lived there, and paid the tax, for 6 months | s. 212.03(4), Fla. Stat. (2026) | `TouristDevelopmentTax`, `ProfessionalSportsTax`, `ConventionDevelopmentTax` |
 | BusinessYear | Any timeshare charge is for a license or rental, not buying a property interest or staying as its owner | s. 125.0104(3), Fla. Stat | `TouristDevelopmentTax`, `ProfessionalSportsTax` |
-| BusinessYear | The guest ledger includes mandatory fees and occupancy deposits, without unused refundable security deposits | Fla. Admin. Code 12A-1.061 | `TouristDevelopmentTax`, `ProfessionalSportsTax`, `ConventionDevelopmentTax` |
 | BusinessYear | The operator is neither a migrant labor camp nor a public housing authority | F.A.C. 12A-1.061(2)(a) | `TouristDevelopmentTax`, `ProfessionalSportsTax`, `ConventionDevelopmentTax` |
+| BusinessYear | The guest file shows no documented official stay paid directly by government or billed directly to and paid by a charity or other organization with a Florida exemption certificate. This includes actual room costs reimbursed to federal employees, but excludes personal stays and personal payments later reimbursed by other employers | F.A.C. 12A-1.061(15) | `TouristDevelopmentTax`, `ProfessionalSportsTax`, `ConventionDevelopmentTax` |
 | BusinessYear | For a changing room block, only nights above the lowest number continuously rented for over six months are in this amount | F.A.C. 12A-1.061(16)(b)1.a | `TouristDevelopmentTax`, `ProfessionalSportsTax`, `ConventionDevelopmentTax` |
 | BusinessYear | Any timeshare charge is for a license or rental, not buying a property interest or staying as its owner | s. 212.0305(3), Fla. Stat | `ConventionDevelopmentTax` |
 | BusinessYear | My local return instructions or notice for this period still show 4% on rooms. The archive was checked through December 22, 2026, including the October budget change | City of Miami Beach, File/Pay Resort Tax (read December 2026) | `MiamiBeachResortTaxRooms` |
@@ -469,9 +480,21 @@ help: some sales have the answer yes and some no. The city's own taxes are diffe
 
 ## After the merge with repair C
 
-- The federal repair gave its rules many conditions, so the open conditions of the business year rose from 41 to 74, of a payroll year from 3 to 16 and of a paycheck from 2 to 14. The laws did not change; the list is longer because more is written down. Conditions that an input decides (the year, the wages of a former owner, the average number of employees last year, the legal form) are in `yearSettled` and are not shown.
+- The federal repair gave its rules many conditions, so the open conditions of the business year rose from 41 to 77, of a payroll year from 3 to 19 and of a paycheck from 2 to 17. The laws did not change; the list is longer because more is written down. Conditions that an input decides (the year, the wages of a former owner, the average number of employees last year, the legal form) are in `yearSettled` and are not shown.
 - The page used to show one long list. Now every fact stands under the names of the taxes that it can change, with their amounts. `openGroups` in `web/ui/lines.go` does this from the rules that `kernel.OpenConditions` names for each fact.
 - The yearly plans have no input for an employee who claims on Form W-4 to be exempt. `YearIncomeTaxWithheld` has this now as a condition of its own, so it stands in the answer of the API and on the page beside "Federal income tax withheld". The plan for one paycheck asks.
 - The purchase has a new question about a foreign seller: a letter of the IRS that allows a smaller amount, or a notice that the gain is not taxed now (IRC 1445(b)(4); 26 CFR 1.1445-2(d)(2)).
 - The question about health coverage named 95% only. The law allows the greater of 5% and five employees without an offer (26 CFR 54.4980H-4(a)), so an employer with 60 full-time employees and four without an offer was told that a payment is due. The wording is corrected.
 - One gap of the ledger for IRC 3306 is closed by an input that this branch already had: the wages of a former owner count against the $7,000.
+- The second order of repair F gave the taxes on a boat, a room, a deed, a mortgage and a note new conditions. The questions of the sale and the purchase cover them now; `specialLoan` is new.
+
+### Left open at the end of the project
+
+- No test reads the kernel and compares every condition of every rule behind a plan with the questions, the inputs and the list shown. For the sale and the purchase `questionProblems` stops `make generate`. For the other plans a condition without an
+  entry is shown by construction, and nothing else checks this.
+- The yearly plans have no input for a claim to be exempt on Form W-4, for contributions before tax other than a 401(k), for the old Form W-4, for nonresident employees, for the owner's children, for tips, or for an employer below the FUTA tests. These
+  facts are only shown (review 013, list A). The plan for one paycheck asks for the claim and for the 401(k) and shows the others.
+- The business year does not ask whether a spouse itemizes, whether the owner takes part in the business, how old the owner is or whether they are a dependent. It assumes the ordinary answers. The sentence `simpleReturn` in the answer says that the
+  owner takes part and uses the standard deduction; it does not say that no spouse itemizes or that nobody is 65 or older.
+- Theorem round 08: `sale_has_exactly_the_lawful_taxes` says too much. The plan does ask whether the seller is a veterans' organization, and then the 1% tax is not due, but the table of the theorem still lists the line. The $1 fee on a new tire
+  (s. 403.718(1), Fla. Stat.) is neither asked nor named. Until it is repaired, the theorem must not be shown as an example.
