@@ -70,6 +70,7 @@ READINGS = {
 
 # Inputs that a rule got after the task was written, with the value that gives the question of the task.
 LATER = {"WineProducerCredit": [0], "FloridaApportionmentFraction": [0, 0, 0], "FloridaPropertyInstallment": [0], "MiamiDadeUtilityTaxFuelOil": [0],
+         "FederalIncomeTaxWithheldWholeDollars": [0], "MisclassifiedWorkerTax": [0],
          "SmallEmployerHealthCredit": [0, 10**12, 10**12]}  # 2026, and limits by state help and payroll tax that do not bind
 
 rnd = random.Random(20261222)

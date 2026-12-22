@@ -32,8 +32,9 @@ def norm(s):
     return re.sub(r"\s+", " ", s).strip()
 
 def number(s):
-    """'$2,480.00' -> 2480, '1/2' -> 1/2, '12 1/2' -> 25/2, 'six' -> 6, '$1 million' -> 1000000"""
+    """'$2,480.00' -> 2480, '1/2' -> 1/2, '12 1/2' -> 25/2, 'six' -> 6, '$1 million' -> 1000000, 'one-half of 1' -> 1/2"""
     s = s.strip().lower().replace("\u2044", "/").replace(",", "").replace("$", "").replace("½", " 1/2").replace("¼", " 1/4").replace("¾", " 3/4").strip()
+    if s.startswith("one-half of "): return number(s[len("one-half of "):]) / 2
     mult = 1
     for word, k in (("billion", 10**9), ("million", 10**6), ("trillion", 10**12)):
         if s.endswith(word): s, mult = s[: -len(word)].strip(), k

@@ -18,8 +18,10 @@ package kernel
 //   - deductions: Form W-4 Step 4(b), deductions, per year (cents)
 //   - credits: Form W-4 Step 3, dependents and credits, per year (cents)
 //   - extra: Form W-4 Step 4(c), extra withholding each pay period (cents)
-//   - ytdWages: Wages already paid to this employee this year by this employer (cents)
-func PaycheckTaxesWithheld(wages, periods, status, box, otherIncome, deductions, credits, extra, ytdWages int64) (int64, error) {
+//   - ytdWages: Wages already paid to this employee this year by this employer, or by a former owner whose business it took over this year (cents)
+//   - exempt: Did the employee claim on this year's Form W-4 to be exempt from income tax withholding? (0 No, 1 Yes)
+//   - beforeTax: Part of these wages that is free of income tax withholding only, for example contributions to a 401(k) plan (cents)
+func PaycheckTaxesWithheld(wages, periods, status, box, otherIncome, deductions, credits, extra, ytdWages, exempt, beforeTax int64) (int64, error) {
 	if wages < 0 || wages > 10_000_000_000 {
 		return 0, &RangeError{"PaycheckTaxesWithheld", "wages", wages, 0, 10_000_000_000}
 	}
@@ -47,15 +49,21 @@ func PaycheckTaxesWithheld(wages, periods, status, box, otherIncome, deductions,
 	if ytdWages < 0 || ytdWages > 1_000_000_000_000 {
 		return 0, &RangeError{"PaycheckTaxesWithheld", "ytdWages", ytdWages, 0, 1_000_000_000_000}
 	}
-	return paycheckTaxesWithheld(wages, periods, status, box, otherIncome, deductions, credits, extra, ytdWages), nil
+	if exempt < 0 || exempt > 1 {
+		return 0, &RangeError{"PaycheckTaxesWithheld", "exempt", exempt, 0, 1}
+	}
+	if beforeTax < 0 || beforeTax > 10_000_000_000 {
+		return 0, &RangeError{"PaycheckTaxesWithheld", "beforeTax", beforeTax, 0, 10_000_000_000}
+	}
+	return paycheckTaxesWithheld(wages, periods, status, box, otherIncome, deductions, credits, extra, ytdWages, exempt, beforeTax), nil
 }
 
-func paycheckTaxesWithheld(wages, periods, status, box, otherIncome, deductions, credits, extra, ytdWages int64) int64 {
-	return federalIncomeTaxWithheld(wages, periods, status, box, otherIncome, deductions, credits, extra) + socialSecurityEmployee(wages, ytdWages) + medicareEmployee(wages) + additionalMedicareWithheld(wages, ytdWages)
+func paycheckTaxesWithheld(wages, periods, status, box, otherIncome, deductions, credits, extra, ytdWages, exempt, beforeTax int64) int64 {
+	return federalIncomeTaxWithheld(max(0, wages-beforeTax), periods, status, box, otherIncome, deductions, credits, extra, exempt) + socialSecurityEmployee(wages, ytdWages) + medicareEmployee(wages) + additionalMedicareWithheld(wages, ytdWages)
 }
 
-// NetPay computes wages less all taxes withheld, never below zero. Deductions agreed with the employee
-// (insurance, retirement) are not included.
+// NetPay computes wages paid in money less all taxes withheld, never below zero. Deductions agreed
+// with the employee, such as insurance and retirement contributions, still have to come off.
 //
 // Law: IRC 3101, 3102, 3402(a)
 //
@@ -68,8 +76,11 @@ func paycheckTaxesWithheld(wages, periods, status, box, otherIncome, deductions,
 //   - deductions: Form W-4 Step 4(b), deductions, per year (cents)
 //   - credits: Form W-4 Step 3, dependents and credits, per year (cents)
 //   - extra: Form W-4 Step 4(c), extra withholding each pay period (cents)
-//   - ytdWages: Wages already paid to this employee this year by this employer (cents)
-func NetPay(wages, periods, status, box, otherIncome, deductions, credits, extra, ytdWages int64) (int64, error) {
+//   - ytdWages: Wages already paid to this employee this year by this employer, or by a former owner whose business it took over this year (cents)
+//   - exempt: Did the employee claim on this year's Form W-4 to be exempt from income tax withholding? (0 No, 1 Yes)
+//   - beforeTax: Part of these wages that is free of income tax withholding only, for example contributions to a 401(k) plan (cents)
+//   - notCash: Part of these wages that is not paid in money, for example the private use of a company car (cents)
+func NetPay(wages, periods, status, box, otherIncome, deductions, credits, extra, ytdWages, exempt, beforeTax, notCash int64) (int64, error) {
 	if wages < 0 || wages > 10_000_000_000 {
 		return 0, &RangeError{"NetPay", "wages", wages, 0, 10_000_000_000}
 	}
@@ -97,11 +108,20 @@ func NetPay(wages, periods, status, box, otherIncome, deductions, credits, extra
 	if ytdWages < 0 || ytdWages > 1_000_000_000_000 {
 		return 0, &RangeError{"NetPay", "ytdWages", ytdWages, 0, 1_000_000_000_000}
 	}
-	return netPay(wages, periods, status, box, otherIncome, deductions, credits, extra, ytdWages), nil
+	if exempt < 0 || exempt > 1 {
+		return 0, &RangeError{"NetPay", "exempt", exempt, 0, 1}
+	}
+	if beforeTax < 0 || beforeTax > 10_000_000_000 {
+		return 0, &RangeError{"NetPay", "beforeTax", beforeTax, 0, 10_000_000_000}
+	}
+	if notCash < 0 || notCash > 10_000_000_000 {
+		return 0, &RangeError{"NetPay", "notCash", notCash, 0, 10_000_000_000}
+	}
+	return netPay(wages, periods, status, box, otherIncome, deductions, credits, extra, ytdWages, exempt, beforeTax, notCash), nil
 }
 
-func netPay(wages, periods, status, box, otherIncome, deductions, credits, extra, ytdWages int64) int64 {
-	return wages - min(wages, paycheckTaxesWithheld(wages, periods, status, box, otherIncome, deductions, credits, extra, ytdWages))
+func netPay(wages, periods, status, box, otherIncome, deductions, credits, extra, ytdWages, exempt, beforeTax, notCash int64) int64 {
+	return max(0, wages-notCash) - min(max(0, wages-notCash), paycheckTaxesWithheld(wages, periods, status, box, otherIncome, deductions, credits, extra, ytdWages, exempt, beforeTax))
 }
 
 // EmployerPayrollTaxes computes Social Security, Medicare, federal unemployment (FUTA) and Florida
@@ -111,7 +131,7 @@ func netPay(wages, periods, status, box, otherIncome, deductions, credits, extra
 //
 // Arguments:
 //   - wages: Taxable wages in this paycheck (cents)
-//   - ytdWages: Wages already paid to this employee this year by this employer (cents)
+//   - ytdWages: Wages already paid to this employee this year by this employer, or by a former owner whose business it took over this year (cents)
 //   - futaCreditReduction: FUTA credit reduction per 100,000; zero for Florida in 2026 (per 100,000: 1% is 1000)
 //   - reemploymentRate: Florida reemployment tax rate per 100,000: 2700 for a new employer (per 100,000: 1% is 1000)
 func EmployerPayrollTaxes(wages, ytdWages, futaCreditReduction, reemploymentRate int64) (int64, error) {
@@ -135,26 +155,52 @@ func employerPayrollTaxes(wages, ytdWages, futaCreditReduction, reemploymentRate
 }
 
 // FederalCorporateTaxAfterFlorida computes the 21% federal corporate income tax on income left after
-// deducting the Florida corporate income tax, for a full year with the whole $50,000 Florida exemption
-// and no nonbusiness income.
+// the deduction for Florida corporate income tax: the tax of this year unless it is deducted later,
+// and tax of other years that is deducted now.
 //
 // Law: IRC 11(b), 164(a)(3); s. 220.13(1)(a)1., Fla. Stat. (2026)
 //
 // Arguments:
 //   - income: Adjusted federal income: federal taxable income with Florida additions (including Florida tax deducted) and subtractions (cents)
 //   - fraction: Apportionment fraction to six decimals; 1,000,000 for a corporation doing business only in Florida (millionths: 1,000,000 is all)
-func FederalCorporateTaxAfterFlorida(income, fraction int64) (int64, error) {
+//   - exemptionOfOthers: Part of the $50,000 exemption that belongs to other corporations of the same controlled group: 0 without a group, $25,000 if two members share it. The Florida members share it equally unless they all agree on another split (cents)
+//   - shortYearDays: Days in the tax year if it has less than 12 months; 0 for a full year (whole number)
+//   - nonbusiness: Nonbusiness income allocated to Florida; 0 if there is none, negative for a loss (cents)
+//   - deductedLater: Is the Florida tax of this year deducted only in a later year, for example because it is paid then and the corporation uses the cash method? (0 No, 1 Yes)
+//   - otherYearsTax: Florida corporate income tax of other years that is deducted this year (cents)
+func FederalCorporateTaxAfterFlorida(income, fraction, exemptionOfOthers, shortYearDays, nonbusiness, deductedLater, otherYearsTax int64) (int64, error) {
 	if income < -1_000_000_000_000 || income > 1_000_000_000_000 {
 		return 0, &RangeError{"FederalCorporateTaxAfterFlorida", "income", income, -1_000_000_000_000, 1_000_000_000_000}
 	}
 	if fraction < 0 || fraction > 1_000_000 {
 		return 0, &RangeError{"FederalCorporateTaxAfterFlorida", "fraction", fraction, 0, 1_000_000}
 	}
-	return federalCorporateTaxAfterFlorida(income, fraction), nil
+	if exemptionOfOthers < 0 || exemptionOfOthers > 5_000_000 {
+		return 0, &RangeError{"FederalCorporateTaxAfterFlorida", "exemptionOfOthers", exemptionOfOthers, 0, 5_000_000}
+	}
+	if shortYearDays < 0 || shortYearDays > 365 {
+		return 0, &RangeError{"FederalCorporateTaxAfterFlorida", "shortYearDays", shortYearDays, 0, 365}
+	}
+	if nonbusiness < -1_000_000_000_000 || nonbusiness > 1_000_000_000_000 {
+		return 0, &RangeError{"FederalCorporateTaxAfterFlorida", "nonbusiness", nonbusiness, -1_000_000_000_000, 1_000_000_000_000}
+	}
+	if deductedLater < 0 || deductedLater > 1 {
+		return 0, &RangeError{"FederalCorporateTaxAfterFlorida", "deductedLater", deductedLater, 0, 1}
+	}
+	if otherYearsTax < 0 || otherYearsTax > 1_000_000_000_000 {
+		return 0, &RangeError{"FederalCorporateTaxAfterFlorida", "otherYearsTax", otherYearsTax, 0, 1_000_000_000_000}
+	}
+	return federalCorporateTaxAfterFlorida(income, fraction, exemptionOfOthers, shortYearDays, nonbusiness, deductedLater, otherYearsTax), nil
 }
 
-func federalCorporateTaxAfterFlorida(income, fraction int64) int64 {
-	return federalCorporateIncomeTax(income - floridaCorporateIncomeTax(income, fraction, 0, 0, 0))
+func federalCorporateTaxAfterFlorida(income, fraction, exemptionOfOthers, shortYearDays, nonbusiness, deductedLater, otherYearsTax int64) int64 {
+	var floridaTax int64
+	if deductedLater == 1 {
+		floridaTax = 0
+	} else {
+		floridaTax = floridaCorporateIncomeTax(income, fraction, exemptionOfOthers, shortYearDays, nonbusiness)
+	}
+	return federalCorporateIncomeTax(income - floridaTax - otherYearsTax)
 }
 
 // CorporateIncomeTaxesCombined computes Florida corporate income tax plus the federal tax on what
@@ -165,16 +211,36 @@ func federalCorporateTaxAfterFlorida(income, fraction int64) int64 {
 // Arguments:
 //   - income: Adjusted federal income: federal taxable income with Florida additions (including Florida tax deducted) and subtractions (cents)
 //   - fraction: Apportionment fraction to six decimals; 1,000,000 for a corporation doing business only in Florida (millionths: 1,000,000 is all)
-func CorporateIncomeTaxesCombined(income, fraction int64) (int64, error) {
+//   - exemptionOfOthers: Part of the $50,000 exemption that belongs to other corporations of the same controlled group: 0 without a group, $25,000 if two members share it. The Florida members share it equally unless they all agree on another split (cents)
+//   - shortYearDays: Days in the tax year if it has less than 12 months; 0 for a full year (whole number)
+//   - nonbusiness: Nonbusiness income allocated to Florida; 0 if there is none, negative for a loss (cents)
+//   - deductedLater: Is the Florida tax of this year deducted only in a later year, for example because it is paid then and the corporation uses the cash method? (0 No, 1 Yes)
+//   - otherYearsTax: Florida corporate income tax of other years that is deducted this year (cents)
+func CorporateIncomeTaxesCombined(income, fraction, exemptionOfOthers, shortYearDays, nonbusiness, deductedLater, otherYearsTax int64) (int64, error) {
 	if income < -1_000_000_000_000 || income > 1_000_000_000_000 {
 		return 0, &RangeError{"CorporateIncomeTaxesCombined", "income", income, -1_000_000_000_000, 1_000_000_000_000}
 	}
 	if fraction < 0 || fraction > 1_000_000 {
 		return 0, &RangeError{"CorporateIncomeTaxesCombined", "fraction", fraction, 0, 1_000_000}
 	}
-	return corporateIncomeTaxesCombined(income, fraction), nil
+	if exemptionOfOthers < 0 || exemptionOfOthers > 5_000_000 {
+		return 0, &RangeError{"CorporateIncomeTaxesCombined", "exemptionOfOthers", exemptionOfOthers, 0, 5_000_000}
+	}
+	if shortYearDays < 0 || shortYearDays > 365 {
+		return 0, &RangeError{"CorporateIncomeTaxesCombined", "shortYearDays", shortYearDays, 0, 365}
+	}
+	if nonbusiness < -1_000_000_000_000 || nonbusiness > 1_000_000_000_000 {
+		return 0, &RangeError{"CorporateIncomeTaxesCombined", "nonbusiness", nonbusiness, -1_000_000_000_000, 1_000_000_000_000}
+	}
+	if deductedLater < 0 || deductedLater > 1 {
+		return 0, &RangeError{"CorporateIncomeTaxesCombined", "deductedLater", deductedLater, 0, 1}
+	}
+	if otherYearsTax < 0 || otherYearsTax > 1_000_000_000_000 {
+		return 0, &RangeError{"CorporateIncomeTaxesCombined", "otherYearsTax", otherYearsTax, 0, 1_000_000_000_000}
+	}
+	return corporateIncomeTaxesCombined(income, fraction, exemptionOfOthers, shortYearDays, nonbusiness, deductedLater, otherYearsTax), nil
 }
 
-func corporateIncomeTaxesCombined(income, fraction int64) int64 {
-	return floridaCorporateIncomeTax(income, fraction, 0, 0, 0) + federalCorporateTaxAfterFlorida(income, fraction)
+func corporateIncomeTaxesCombined(income, fraction, exemptionOfOthers, shortYearDays, nonbusiness, deductedLater, otherYearsTax int64) int64 {
+	return floridaCorporateIncomeTax(income, fraction, exemptionOfOthers, shortYearDays, nonbusiness) + federalCorporateTaxAfterFlorida(income, fraction, exemptionOfOthers, shortYearDays, nonbusiness, deductedLater, otherYearsTax)
 }

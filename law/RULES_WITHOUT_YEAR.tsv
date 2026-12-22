@@ -1,28 +1,4 @@
 rule	what changes in 2027
-SocialSecurityEmployee	Social Security base $184,500; $192,300 in 2027. An employee paid $200,000: $483.60 too little.
-SocialSecurityEmployer	Social Security base $184,500; $192,300 in 2027. An employee paid $200,000: $483.60 too little.
-QuarterSocialSecurityWages	Social Security base $184,500; $192,300 in 2027.
-YearSocialSecurityWithheld	Social Security base $184,500; $192,300 in 2027. $483.60 too little for an employee paid $192,300 or more.
-EmployerPayrollTaxes	Social Security base $184,500; $192,300 in 2027. $483.60 too little for an employee paid $192,300 or more. The only year in the text is about the credit reduction.
-SelfEmploymentTax	Social Security base $184,500; $192,300 in 2027. An owner with $250,000 of profit: $967.20 too little.
-SelfEmploymentSocialSecurity	Social Security base $184,500; $192,300 in 2027. $967.20 too little above the new base.
-MisclassifiedWorkerTax	Social Security base $184,500; $192,300 in 2027.
-FederalIncomeTaxWithheld	The withholding tables and allowances of Pub. 15-T (2026); the edition for 2027 (p15t.txt) has other amounts. Single, $1,000 a week: $1.31 a week too much; single, $10,000 a month: $23.38 a month too much.
-FederalIncomeTaxWithheldWholeDollars	The withholding tables and allowances of Pub. 15-T (2026); the edition for 2027 (p15t.txt) has other amounts.
-FederalIncomeTaxWithheldOldForm	The withholding tables and allowances of Pub. 15-T (2026); the edition for 2027 (p15t.txt) has other amounts.
-NonresidentAlienAddOn	The amounts to add of Pub. 15-T (2026); the edition for 2027 (p15t.txt) has its own tables.
-PaycheckTaxesWithheld	The withholding tables and allowances of Pub. 15-T (2026); the edition for 2027 (p15t.txt) has other amounts; Social Security base $184,500; $192,300 in 2027.
-NetPay	The withholding tables and allowances of Pub. 15-T (2026); the edition for 2027 (p15t.txt) has other amounts; Social Security base $184,500; $192,300 in 2027.
-YearIncomeTaxWithheld	The withholding tables and allowances of Pub. 15-T (2026); the edition for 2027 (p15t.txt) has other amounts.
-IndividualIncomeTaxWithGains	The rate tables of Rev. Proc. 2025-32; Rev. Proc. 2026-35 sets others. Single, taxable income $100,000: $170.50 too much.
-IndividualAlternativeMinimumTax	Exemption of a couple $140,200; $144,700 in 2027. The other amounts change too.
-QbiDeduction	Threshold $201,750 ($403,500 joint); $208,300 ($416,600) in 2027. A single consultant with $210,000 of business income and $240,000 of taxable income: $3,914.98 of deduction missing.
-OwnerTaxableIncome	Standard deduction of a couple $32,200; $33,200 in 2027. The other amounts change too.
-NetInvestmentIncomeTax	For estates and trusts the tax starts at $16,000; at $16,500 in 2027. Up to $19.00 too much. For persons nothing changes.
-ExcessBusinessLoss	Limit $256,000 ($512,000 joint); $264,000 ($528,000) in 2027. A joint return with a loss of $600,000: $16,000 too much is put off.
-Section179Allowed	Limit $2,560,000; $2,640,000 in 2027. Equipment for $2,640,000: $80,000 of deduction missing.
-LateReturnPenalty	The amount $535 is for returns due in 2027 and the rule does not say so: $525 for returns due in 2026, $555 for returns due in 2028.
-IntentionalInformationReturnPenalty	The amount $690 is for returns due in 2027 and the rule does not say so: $680 for returns due in 2026, $720 for returns due in 2028.
 SupplementalWageWithheld	Nothing: Pub. 15 (2027) (p15.txt) says that the rate "remains 22%" and names 37% above $1 million.
 BackupWithholding	Nothing: Pub. 15 (2027) (p15.txt) says that the rate "remains 24%".
 IsNextDayDepositDue	Nothing: Pub. 15 (2027) (p15.txt) has the same $100,000.

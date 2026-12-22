@@ -17,7 +17,7 @@ carryover to 1997 of $10,400".
 Says: the two rules give $9,600 and $10,400, and together they are the $20,000.
 Why: the inputs and both results are copied from the regulation. It is the case in which taxable income is the least of the three limits. -/
 theorem builtIn_official :
-    builtInRecognized.run [5000000, 0, 2000000, 960000] = 960000 ∧ builtInCarry.run [2000000, 960000] = 1040000 := by decide +kernel
+    builtInRecognized.run [5000000, 0, 2000000, 960000] = 960000 ∧ builtInCarry.run [5000000, 0, 2000000, 960000] = 1040000 := by decide +kernel
 
 /-- **Official example: excess net passive income of $45,000, and of $150 when taxable income is not lower.**
 Law: 26 CFR 1.1375-1(f), Examples 1 and 2 (federal/cfr/t26/part1.txt): "total gross receipts of $200,000, passive investment income of $100,000", $10,000 of expenses, "The amount of excess net passive investment income is $45,000 ($90,000 × (50,000 / 100,000))"; "tax-exempt income of $400, its only

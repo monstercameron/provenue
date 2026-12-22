@@ -69,7 +69,7 @@ PLANTS = [
     ("Case 141, and the table of periods changed to fit it", True, table_only),
     ("An amount \"in 2025\", quoted with these words from the employer's guide for 2026", True, lambda c: constant(c, "backupWithholdingRate", 60000, "$600", GUIDE, "worker are at least $600 in 2025")),
     ("A new rule with an amount for 2026 that says no year", True, new_silent_rule),
-    ("A listed rule without a year gets the condition \"The pay date is in 2026\", and its line in RULES_WITHOUT_YEAR.tsv stays", True, lambda c: condition(c, "FederalIncomeTaxWithheldOldForm", "The pay date is in 2026.")),
+    ("A listed rule without a year gets the condition \"The pay date is in 2026\", and its line in RULES_WITHOUT_YEAR.tsv stays", True, lambda c: condition(c, "BackupWithholding", "The pay date is in 2026.")),
     ("An amount \"in 2025\" as in 9, and the quote ends before the year", False, lambda c: constant(c, "backupWithholdingRate", 60000, "$600", GUIDE, "worker are at least $600")),
 ]
 

@@ -141,17 +141,26 @@ def whInputs : List Input :=
     ⟨"credits", "cents", 0, 10000000000, "Form W-4 Step 3, dependents and credits, per year"⟩,
     ⟨"extra", "cents", 0, 10000000000, "Form W-4 Step 4(c), extra withholding each pay period"⟩ ]
 
+/-- Lines 1a to 3c: what is left of the yearly amount after the Step 3 credits. -/
+def dueForYear : Rule :=
+  { fn := "WithholdingForYear", title := "Withholding for the year after credits", jur := "federal", cat := "helper", unit := "scaled"
+    doc := "the tentative annual withholding less the credits of Form W-4 Step 3, never below zero, in units of 1/100,000 cent (Pub. 15-T, Worksheet 1A, lines 1a to 3c)."
+    inputs := whInputs.take 7
+    body :=
+      .letE "annual" (adjustedAnnual.app [v 0, v 1, v 2, v 3, v 4, v 5]) <|
+      .letE "tentative" (tentativeAnnual.app [v 7, v 2, v 3]) <|
+      .max 0 (v 8 - v 6 * rateScale) }
+
+/-- An exempt employee has nothing withheld, not even the extra amount of Step 4(c). -/
+def exemptInput : Input := ⟨"exempt", "choice:No,Yes", 0, 1, "Did the employee claim on this year's Form W-4 to be exempt from income tax withholding?"⟩
+
 /-- Worksheet 1A complete, for a 2020-or-later Form W-4. -/
 def federalWithholding : Rule :=
   { fn := "FederalIncomeTaxWithheld", title := "Federal income tax withheld from a paycheck", jur := "federal", cat := "payroll"
     records := ["fed-income-tax-withholding-automated"], cite := "IRC 3402(a); IRS Pub. 15-T (2026), Worksheet 1A"
     doc := "federal income tax to withhold from one paycheck by the percentage method for automated payroll, for a 2020 or later Form W-4. The worksheet is evaluated exactly and rounded once, to the nearest cent."
-    inputs := whInputs
-    body :=
-      .letE "annual" (adjustedAnnual.app [v 0, v 1, v 2, v 3, v 4, v 5]) <|
-      .letE "tentative" (tentativeAnnual.app [v 8, v 2, v 3]) <|
-      .letE "afterCredits" (.max 0 (v 9 - v 6 * rateScale)) <|
-      halfUp.app [v 10, v 1 * rateScale] + v 7 }
+    inputs := whInputs ++ [exemptInput]
+    body := .ifEq (v 8) 1 0 (halfUp.app [dueForYear.app [v 0, v 1, v 2, v 3, v 4, v 5, v 6], v 1 * rateScale] + v 7) }
 
 /-! ## What each schedule must satisfy -/
 
@@ -380,20 +389,30 @@ def tentativeSpec (annual status box : Int) : Int :=
 /-- Annual withholding after line 3 credits, in 1/100,000 cent. -/
 def dueSpec (w p st bx o d c : Int) : Int := max 0 (tentativeSpec (annualSpec w p st bx o d) st bx - c * 100000)
 
-theorem withholding_eval (w p st bx o d c e : Int) : federalWithholding.run [w, p, st, bx, o, d, c, e] =
-    halfUp.run [dueSpec w p st bx o d c, p * 100000] + e := rfl
+theorem withholding_eval (w p st bx o d c e x : Int) : federalWithholding.run [w, p, st, bx, o, d, c, e, x] =
+    if x = 1 then 0 else halfUp.run [dueSpec w p st bx o d c, p * 100000] + e := rfl
 
-/-- **Withholding is the exact worksheet result to the nearest cent.**
-Law: IRC 3402(a); Pub. 15-T (2026), Worksheet 1A, lines 1a to 4b.
-Says: the amount withheld, less any extra the employee asked for, is the exact annual amount after credits divided by the number of pay periods, rounded to the nearest
-cent with halves up.
+/-- **Withholding is the exact worksheet result to the nearest cent, and zero for an exempt employee.**
+Law: IRC 3402(a), (n); Pub. 15-T (2026), Worksheet 1A, lines 1a to 4b; the same, Form W-4 and exemption: employees who check the box "shall have no federal income tax withheld from their paychecks except in the case of certain supplemental wages".
+Says: without a claim to be exempt, the amount withheld, less any extra the employee asked for, is the exact annual amount after credits divided by the number of pay periods, rounded to the nearest
+cent with halves up. With the claim it is zero, whatever the other answers are.
 Why: this is the correctness statement. `Nearest.unique` shows only one number satisfies it.
-Limits: the publication permits, but does not define, rounding to cents. Rounding at every worksheet line instead of once can differ by a cent. -/
-theorem withholding_correct (w p st bx o d c e : Int) (hp : 1 ≤ p) :
-    Nearest (federalWithholding.run [w, p, st, bx, o, d, c, e] - e) (dueSpec w p st bx o d c) (p * 100000) := by
+Limits: the publication permits, but does not define, rounding to cents. Rounding at every worksheet line instead of once can differ by a cent. Whether the employee may claim to be exempt is not tested. -/
+theorem withholding_correct (w p st bx o d c e x : Int) (hp : 1 ≤ p) :
+    (x = 1 → federalWithholding.run [w, p, st, bx, o, d, c, e, x] = 0) ∧
+    (x ≠ 1 → Nearest (federalWithholding.run [w, p, st, bx, o, d, c, e, x] - e) (dueSpec w p st bx o d c) (p * 100000)) := by
   rw [withholding_eval]
+  refine ⟨fun h => ite_eq_left h, fun h => ?_⟩
+  rw [ite_eq_right h]
   have := halfUp_nearest (dueSpec w p st bx o d c) (p * 100000) (by omega)
   rwa [Int.add_sub_cancel]
+
+/-- **An exempt employee: $1,000 a week, single, nothing withheld instead of $78.08.**
+Law: IRC 3402(n); Pub. 15-T (2026): an employee who checks the box for exemption "shall have no federal income tax withheld".
+Says: the same weekly paycheck of $1,000 gives $78.08 without the claim and nothing with it, even if extra withholding is entered.
+Why: the first version of this rule did not ask; the comparison with a list of facts made from the law alone found it. -/
+theorem withholding_exempt_example : federalWithholding.run [100000, 52, 0, 0, 0, 0, 0, 0, 0] = 7808 ∧ federalWithholding.run [100000, 52, 0, 0, 0, 0, 0, 0, 1] = 0 ∧
+    federalWithholding.run [100000, 52, 0, 0, 0, 0, 0, 500, 1] = 0 := by decide +kernel
 
 theorem tentative_mono (x y st bx : Int) (hx : ¬(st ≠ 1 ∧ st ≠ 2 ∧ bx = 1)) (h : x ≤ y) :
     tentativeSpec x st bx ≤ tentativeSpec y st bx := by
@@ -406,9 +425,11 @@ theorem tentative_mono (x y st bx : Int) (hx : ¬(st ≠ 1 ∧ st ≠ 2 ∧ bx =
 Law: Pub. 15-T (2026), Worksheet 1A.
 Says: with the same Form W-4 and pay frequency, raising taxable wages cannot reduce federal withholding, for every schedule except Single with the Step 2 box.
 Why: the first thing an employee notices. The exception is real and comes from the printed table (`boxSingle_not_mono`). -/
-theorem withholding_mono (w w' p st bx o d c e : Int) (hp : 1 ≤ p) (h : w ≤ w') (hx : ¬(st ≠ 1 ∧ st ≠ 2 ∧ bx = 1)) :
-    federalWithholding.run [w, p, st, bx, o, d, c, e] ≤ federalWithholding.run [w', p, st, bx, o, d, c, e] := by
+theorem withholding_mono (w w' p st bx o d c e x : Int) (hp : 1 ≤ p) (h : w ≤ w') (hx : ¬(st ≠ 1 ∧ st ≠ 2 ∧ bx = 1)) :
+    federalWithholding.run [w, p, st, bx, o, d, c, e, x] ≤ federalWithholding.run [w', p, st, bx, o, d, c, e, x] := by
   rw [withholding_eval, withholding_eval]
+  split
+  · exact Int.le_refl _
   apply Int.add_le_add_right
   apply halfUp_mono (by omega)
   have hm : w * p ≤ w' * p := Int.mul_le_mul_of_nonneg_right h (by omega)
@@ -420,9 +441,11 @@ theorem withholding_mono (w w' p st bx o d c e : Int) (hp : 1 ≤ p) (h : w ≤ 
 Law: Form W-4 Step 3; Pub. 15-T (2026), Worksheet 1A, lines 3a to 3c.
 Says: withholding is non-increasing in the Step 3 amount.
 Why: guards the sign and position of the credit in the calculation, a classic transcription error. -/
-theorem withholding_credit_antitone (w p st bx o d c c' e : Int) (hp : 1 ≤ p) (h : c ≤ c') :
-    federalWithholding.run [w, p, st, bx, o, d, c', e] ≤ federalWithholding.run [w, p, st, bx, o, d, c, e] := by
+theorem withholding_credit_antitone (w p st bx o d c c' e x : Int) (hp : 1 ≤ p) (h : c ≤ c') :
+    federalWithholding.run [w, p, st, bx, o, d, c', e, x] ≤ federalWithholding.run [w, p, st, bx, o, d, c, e, x] := by
   rw [withholding_eval, withholding_eval]
+  split
+  · exact Int.le_refl _
   apply Int.add_le_add_right
   apply halfUp_mono (by omega)
   unfold dueSpec; omega
@@ -443,10 +466,12 @@ Law: Pub. 15-T (2026): 37% is the highest rate in every schedule.
 Says: with no Step 4(a) other income and no Step 4(c) extra amount, withholding is between zero and 37% of taxable wages (plus half a cent of rounding).
 Why: withholding that could exceed pay would be a payroll incident. It also shows no rounding or bracket path leaks above the top rate.
 Limits: other income or an extra amount can push withholding above this bound, and can even exceed the paycheck; that is what the employee asked for. -/
-theorem withholding_bounds (w p st bx d c : Int) (hw : 0 ≤ w) (hp : 1 ≤ p) (hd : 0 ≤ d) (hc : 0 ≤ c) :
-    0 ≤ federalWithholding.run [w, p, st, bx, 0, d, c, 0] ∧
-    100000 * federalWithholding.run [w, p, st, bx, 0, d, c, 0] ≤ 37000 * w + 50000 := by
+theorem withholding_bounds (w p st bx d c x : Int) (hw : 0 ≤ w) (hp : 1 ≤ p) (hd : 0 ≤ d) (hc : 0 ≤ c) :
+    0 ≤ federalWithholding.run [w, p, st, bx, 0, d, c, 0, x] ∧
+    100000 * federalWithholding.run [w, p, st, bx, 0, d, c, 0, x] ≤ 37000 * w + 50000 := by
   rw [withholding_eval, Int.add_zero]
+  split
+  · omega
   have hwp : 0 ≤ w * p := Int.mul_nonneg hw (by omega)
   have ha0 : 0 ≤ annualSpec w p st bx 0 d := by unfold annualSpec; omega
   have ha1 : annualSpec w p st bx 0 d ≤ w * p := by unfold annualSpec; omega
@@ -470,24 +495,32 @@ def federalWithholdingDollars : Rule :=
   { fn := "FederalIncomeTaxWithheldWholeDollars", title := "Federal income tax withheld, whole-dollar option", jur := "federal", cat := "payroll"
     records := ["fed-income-tax-withholding-automated"], cite := "IRC 3402(a); IRS Pub. 15-T (2026), Introduction (Rounding) and Worksheet 1A"
     doc := "federal income tax to withhold from one paycheck, rounded to the nearest whole dollar as Pub. 15-T permits when an employer does so consistently."
-    inputs := whInputs
-    body :=
-      .letE "annual" (adjustedAnnual.app [v 0, v 1, v 2, v 3, v 4, v 5]) <|
-      .letE "tentative" (tentativeAnnual.app [v 8, v 2, v 3]) <|
-      .letE "afterCredits" (.max 0 (v 9 - v 6 * rateScale)) <|
-      halfUp.app [v 10, v 1 * rateScale * 100] * 100 + v 7 }
+    inputs := whInputs ++ [exemptInput]
+    body := .ifEq (v 8) 1 0
+      (halfUp.app [dueForYear.app [v 0, v 1, v 2, v 3, v 4, v 5, v 6] + v 7 * (v 1 * rateScale), v 1 * rateScale * 100] * 100) }
 
-/-- **The whole-dollar option is the exact worksheet result to the nearest dollar.**
-Law: Pub. 15-T (2026), Rounding: "dropping amounts under 50 cents and increasing amounts from 50 to 99 cents to the next dollar".
-Says: the result less the extra amount is 100 cents times the exact amount rounded to the nearest dollar, halves up.
-Why: the IRS wage-bracket tables use whole dollars, so this version is the one compared with thousands of official table entries.
+/-- **The whole-dollar option is the exact worksheet result, extra amount included, to the nearest dollar.**
+Law: Pub. 15-T (2026), Rounding: "You may also round the tax for the pay period to the nearest dollar", by "dropping amounts under 50 cents and increasing amounts from 50 to 99 cents to the next dollar"; exempt employees: IRC 3402(n).
+Says: without a claim to be exempt, the result is 100 cents times the exact amount for the pay period plus the extra amount, rounded to the nearest dollar, halves up. With the claim it is zero.
+Why: the IRS wage-bracket tables use whole dollars, so this version is the one compared with thousands of official table entries. The first version rounded before it added the extra amount of Step 4(c),
+so the money withheld was not always a whole dollar.
 Limits: rounds the exact amount once. Rounding to cents first and then to dollars could differ when the exact amount is just under 50 cents. -/
-theorem withholdingDollars_correct (w p st bx o d c e : Int) (hp : 1 ≤ p) :
-    ∃ t, federalWithholdingDollars.run [w, p, st, bx, o, d, c, e] = 100 * t + e ∧
-      Nearest t (dueSpec w p st bx o d c) (p * 100000 * 100) := by
-  refine ⟨halfUp.run [dueSpec w p st bx o d c, p * 100000 * 100], ?_, halfUp_nearest _ _ (by omega)⟩
-  show halfUp.run [dueSpec w p st bx o d c, p * 100000 * 100] * 100 + e = _
-  rw [Int.mul_comm]
+theorem withholdingDollars_correct (w p st bx o d c e x : Int) (hp : 1 ≤ p) :
+    (x = 1 → federalWithholdingDollars.run [w, p, st, bx, o, d, c, e, x] = 0) ∧
+    (x ≠ 1 → ∃ t, federalWithholdingDollars.run [w, p, st, bx, o, d, c, e, x] = 100 * t ∧
+      Nearest t (dueSpec w p st bx o d c + e * (p * 100000)) (p * 100000 * 100)) := by
+  have r : federalWithholdingDollars.run [w, p, st, bx, o, d, c, e, x] =
+    if x = 1 then 0 else halfUp.run [dueSpec w p st bx o d c + e * (p * 100000), p * 100000 * 100] * 100 := rfl
+  rw [r]
+  refine ⟨fun h => ite_eq_left h, fun h => ⟨halfUp.run [dueSpec w p st bx o d c + e * (p * 100000), p * 100000 * 100], ?_, halfUp_nearest _ _ (by omega)⟩⟩
+  rw [ite_eq_right h, Int.mul_comm]
+
+/-- **Whole dollars: 75 cents of extra withholding on a paycheck too small for tax becomes one dollar.**
+Law: as above.
+Says: $100 a week, single, with $0.75 extra gives $1.00; a weekly paycheck of $1,000 gives $78 and, with a claim to be exempt, nothing.
+Why: the case in which the first version answered $0.75, which is not a whole dollar. -/
+theorem withholdingDollars_example : federalWithholdingDollars.run [10000, 52, 0, 0, 0, 0, 0, 75, 0] = 100 ∧
+    federalWithholdingDollars.run [100000, 52, 0, 0, 0, 0, 0, 0, 0] = 7800 ∧ federalWithholdingDollars.run [100000, 52, 0, 0, 0, 0, 0, 0, 1] = 0 := by decide +kernel
 
 def allowanceValue : Param := ⟨"withholdingAllowance", 430000, "cents", "$4,300", "IRS Pub. 15-T (2026), Worksheet 1A, line 1k", p15t,
   "Multiply line 1j by $4,300"⟩
@@ -524,15 +557,15 @@ Law: Pub. 15-T (2026): line 1g subtracts $8,600 or $12,900, and each allowance i
 Says: for the same pay, the two worksheets give the same cent.
 Why: 2 x $4,300 = $8,600 and 3 x $4,300 = $12,900. The equality explains the IRS "computational bridge" between the two forms and cross-checks three constants. -/
 theorem oldForm_bridge (w p e : Int) :
-    federalWithholdingOldForm.run [w, p, 0, 2, e] = federalWithholding.run [w, p, 0, 0, 0, 0, 0, e] ∧
-    federalWithholdingOldForm.run [w, p, 1, 3, e] = federalWithholding.run [w, p, 1, 0, 0, 0, 0, e] := by
+    federalWithholdingOldForm.run [w, p, 0, 2, e] = federalWithholding.run [w, p, 0, 0, 0, 0, 0, e, 0] ∧
+    federalWithholdingOldForm.run [w, p, 1, 3, e] = federalWithholding.run [w, p, 1, 0, 0, 0, 0, e, 0] := by
   have r : ∀ m a, federalWithholdingOldForm.run [w, p, m, a, e] = halfUp.run [max 0 (tentativeSpec (max 0 (w * p - a * 430000)) m 0), p * 100000] + e := fun _ _ => rfl
   rw [r, r, withholding_eval, withholding_eval]; unfold dueSpec annualSpec
   constructor <;> simp <;> congr 5 <;> omega
 
 /-- Everything in this file that is shipped. -/
 def withholdingRules : List Rule :=
-  [whStdMfj, whStdSingle, whStdHoh, whBoxMfj, whBoxSingle, whBoxHoh, adjustedAnnual, tentativeAnnual,
+  [whStdMfj, whStdSingle, whStdHoh, whBoxMfj, whBoxSingle, whBoxHoh, adjustedAnnual, tentativeAnnual, dueForYear,
    federalWithholding, federalWithholdingDollars, federalWithholdingOldForm]
 def withholdingParams : List Param :=
   [line1gMfj, line1gOther, allowanceValue] ++
