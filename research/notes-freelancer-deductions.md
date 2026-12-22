@@ -88,6 +88,9 @@ names both deductions (`plan`, `health`), the Marketplace credit (`market`), the
 
 A price of the first change: a person whose marriage ended in 2026 in a state without community property is refused as well, although nothing about their income is divided.
 
+Since review 008 (finding 10) every question quotes a final document. What still comes from a draft: the 20% of Pub. 560 for the owner's SEP, which is proved to be the 25% of the statute, one condition of that rule, and
+the layout of Form 8995. The passages of the instructions in the table above were read in the draft.
+
 ## Not confirmed
 
 - Whether cover kept from a former job (COBRA) can be "established under" the business. No archived text says so. Refused.

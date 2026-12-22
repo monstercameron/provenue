@@ -6,15 +6,14 @@ The other rules answer to the cent. A filed return is different in two ways. Fil
 IRC 6102(a)(2)), so an amount that a later line uses is already rounded. And a person who does not itemize and has less than $100,000 of taxable income must take the tax from the official Tax Table (IRC 3(a)),
 which taxes the middle of a row, not the exact income.
 
-Every rule here is one such line. Amounts stay in cents, as everywhere in the kernel; the results are multiples of 100. The forms and the Tax Table quoted are final, with two exceptions: Form 8995 and the instructions for Form 1040 are
-IRS drafts of November 2026, and so is Pub. 560.
+Every rule here is one such line. Amounts stay in cents, as everywhere in the kernel; the results are multiples of 100. The forms and the Tax Table quoted are final, with one exception: Form 8995 for 2026 exists only as an IRS draft
+(November 2026). Pub. 560 and the instructions for Form 1040, from which the SEP worksheet and the notes on rounding come, are drafts as well.
 -/
 namespace TaxKernel.Federal
 open TaxKernel
 
 /-- $100 million, the largest profit for which every product stays inside 64 bits. -/
 def maxProfit : Int := 10000000000
-def i1040gi : String := "federal/pubs/i1040gi-2026-draft.txt"
 def taxTable26 : String := "federal/pubs/i1040tt-2026.raw.txt"
 
 def wholeDollar : Param := ⟨"wholeDollar", 100, "cents", "$1", "IRC 6102(a)(2)", "federal/usc/sections/s6102.txt",
@@ -28,8 +27,8 @@ def row15 := tableRow "taxTableRow15" 1500 "15" "15 25 2 2 2 2"
 def row25 := tableRow "taxTableRow25" 2500 "25" "25 50 4 4 4 4"
 def row50 := tableRow "taxTableRow50" 5000 "50" "25 50 4 4 4 4"
 def rowWide := tableRow "taxTableWideRowsFrom" 300000 "3,000" "3,000 3,050 303 303 303 303"
-def tableTop : Param := ⟨"taxTableBelow", 10000000, "cents", "$100,000", "Instructions for Form 1040 (2026), line 16; IRC 3(a)(2)", i1040gi,
-  "If the amount on line 5 is less than $100,000, use the Tax Table"⟩
+def tableTop : Param := ⟨"taxTableBelow", 10000000, "cents", "$100,000", "Tax Computation Worksheet (Pub. 1040, 2026), line 16; IRC 3(a)(2)", taxTable26,
+  "At least $100,000 but not over $105,700"⟩
 def eicLimit : Param := ⟨"earnedIncomeCreditNoChildLimit", 1954000, "cents", "$19,540", "Rev. Proc. 2025-32, sec. 4.06; IRC 32(b)", rp2532, "Completed Phaseout $51,593 $58,629 $62,974 $19,540"⟩
 
 def p560 : String := "federal/pubs/p560-2026-draft.raw.txt"
@@ -88,7 +87,7 @@ def lineSepLimit : Rule := returnRule "SepDeductionLimit" "Largest SEP contribut
   "20% of the net profit less half of self-employment tax, at most $72,000 for 2026, in whole dollars. The law says 25% of earned income after the contribution itself, which is the same as 20% before it."
   [amt "earnedIncome" "Net profit less the deductible half of self-employment tax, before the contribution" maxProfit]
   (.min (atRateWhole (v 0) sepOwnerRate) (.min (atRateWhole sepPayLimit sepRate) sepDollarLimit)) ["fed-individual-income-tax"] "cents"
-  [⟨"The contribution is for 2026.", "Pub. 560 (2026)", p560, "for a participant in a defined contribution plan is $72,000 for 2026"⟩,
+  [⟨"The contribution is for 2026.", "Notice 2025-67", "federal/pubs/n-25-67.txt", "The limitation for defined contribution plans under section 415(c)(1)(A) is increased in 2026 from $70,000 to $72,000."⟩,
    ⟨"The SEP is the owner's only retirement plan with this business.", "Pub. 560 (2026), ch. 2, More than one plan", p560, "you must add your contributions to all defined contribution plans maintained by you."⟩,
    ircIf "The SEP agreement allows a contribution of 25% of compensation, or the contribution keeps to a lower rate that the agreement sets." "408" "408(k)(5)" "employer contributions to such pension are determined under a definite written allocation formula",
    ircIf "The owner's own work is a material source of the income of the business." "401" "401(c)(2)(A)(i)" "only with respect to a trade or business in which personal services of the taxpayer are a material income-producing factor"]
@@ -123,7 +122,7 @@ def lineQbiSimple : Rule := returnRule "Form8995Allowed" "May Form 8995 be used?
   "1 if taxable income before the business income deduction is at or below the limit up to which wages and property do not matter, otherwise 0."
   [amt "taxableIncome" "Taxable income before this deduction, Form 8995, line 11", statusInput] (.ifLe (v 0) (qbiThreshold.app [v 1]) 1 0) ["fed-qbi-deduction"] "flag"
   [yearOfAmounts "4.26" "For taxable years beginning in 2026, the threshold",
-   ⟨"The person is not a patron of an agricultural or horticultural cooperative.", "Form 8995 (2026); IRC 199A(b)(7), (g)", "federal/pubs/f8995-2026-draft.txt", "you aren’t a patron of an agricultural or horticultural cooperative."⟩]
+   ⟨"The person is not a patron of an agricultural or horticultural cooperative.", "IRC 199A(b)(7), (g); Form 8995 (2026)", "federal/usc/sections/s199A.txt", "In the case of any qualified trade or business of a patron of a specified agricultural or horticultural cooperative"⟩]
 def lineEic : Rule := returnRule "EarnedIncomeCreditPossible" "Could an earned income credit without children be due for 2026?" "IRC 32(a)(2)(B), (b); Rev. Proc. 2025-32, sec. 4.06"
   "1 if, for 2026, both adjusted gross income and earned income are below the amount at which the credit for a person without children ends (not a joint return), otherwise 0. The law looks at the larger of the two. It does not look at age or residence: 1 means that somebody has to check."
   [amt "adjustedIncome" "Adjusted gross income", amt "earnedIncome" "Earned income; for a business owner without wages the net profit less half of self-employment tax"] (.ifLe eicLimit (.max (v 0) (v 1)) 0 1)

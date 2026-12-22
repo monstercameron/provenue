@@ -74,7 +74,7 @@ func about() h.Node {
 				"“Proved” does not mean “correct”. A proof cannot show that the rule reads the law correctly. That is why each line shows the words it relies on."),
 			part("Tested, not proved", "This page: how it reads your amounts, which answers it sends to the engine, and how it shows the result. This is ordinary Go code with tests.",
 				"The engine also relies on your answers. It cannot see whether they are true."),
-			part("Not done", "No tax professional has reviewed the rules or this page. The Tax Table and most forms are final. The instructions for Form 1040 and Form 8995 are quoted from drafts of the IRS.",
+			part("Not done", "No tax professional has reviewed the rules or this page. Two parts of the return follow drafts of the IRS that are marked “not for filing”, because nothing final exists for 2026 yet: the business income deduction (Form 8995) and the worksheet for the SEP limit (Publication 560). Their amounts come from final sources.",
 				"State and local taxes are left out.")),
 		h.P(small, h.T("Everything runs in your browser. The page stores nothing and sends nothing. "),
 			h.A(textLink, h.Href(repository+"/tree/main/freelancer"), h.T("How this page is built")), h.T(".")))
