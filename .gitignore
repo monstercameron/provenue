@@ -2,6 +2,7 @@
 __pycache__/
 bin/
 /dist/
+/site/dist/
 .private-terms
 *.tmp
 .venv/
