@@ -198,7 +198,8 @@ def salesHidden : Late :=
 /-- **A late sales tax return costs $50 or 10%, whichever is more; the $50 governs up to $500.04 of tax.**
 Law: s. 212.12(2)(a): "10 percent"; "may not be less than $50"; "only one penalty".
 Says: the penalty is the larger of $50 and the nearest cent to 10% of the tax, and it is exactly $50 when the tax is $500.04 or less.
-Why: the minimum applies to a return that shows no tax. A dormant business that forgets twelve monthly returns owes $600 in penalties on zero tax. -/
+Why: the minimum applies to a return that shows no tax. A dormant business that forgets twelve monthly returns owes $600 in penalties on zero tax.
+Limits: before any reduction by the Department, which is a condition of the rule. -/
 theorem salesLate_edge (x : Int) : (∃ t, Nearest t (x * 10000) 100000 ∧ salesLate.rule.run [x] = max 5000 t) ∧
     (salesLate.rule.run [x] = 5000 ↔ x ≤ 50004) ∧ salesLate.rule.run [0] = 5000 := by
   obtain ⟨t, h1, h2, _⟩ := salesLate.correct x
@@ -330,7 +331,7 @@ def mixedRates : List Item := surtaxTable "flMixedDrinksRate" "Rule 12A-15.012(3
 def amusement : IncludedBy :=
   { fn := "FloridaAmusementMachineTax", title := "Tax in amusement machine receipts", records := ["fl-sales-amusement-machines"], cite := "s. 212.05(1)(h)1., Fla. Stat. (2026); Rule 12A-15.011(1), F.A.C."
     doc := "sales tax and surtax contained in the coin receipts of amusement machines (4% state rate): receipts less receipts divided by the published divisor."
-    receipts := "Total coin receipts of the machines in the county for the period", items := amusementDivisors }
+    receipts := "Total coin receipts of the machines in the county for the period, before any rent or share for the owner of the place is taken off", items := amusementDivisors }
 def vendingFood : IncludedBy :=
   { fn := "FloridaVendingFoodTax", title := "Tax in vending machine receipts, food and drink", records := ["fl-sales-vending-machines"], cite := "Rule 12A-15.011(2), F.A.C."
     doc := "sales tax and surtax contained in vending machine receipts from food and beverages: receipts less receipts divided by the published divisor."
@@ -535,17 +536,21 @@ def remoteThreshold : Param := ⟨"flRemoteSellerThreshold", 10000000, "cents", 
   "in which the sum of the sales prices, as defined in s. 212.02(16), exceeded $100,000."⟩
 def remoteSeller : Rule :=
   { fn := "FloridaRemoteSellerMustRegister", title := "Must an out-of-state seller register?", jur := "florida", cat := "sales", unit := "flag"
-    records := ["fl-sales-remote-sellers"], cite := stat26 "s. 212.0596(1)(b) and (2)"
-    doc := "whether an out-of-state seller must collect Florida sales tax: 1 if its taxable remote sales into Florida in the previous calendar year exceeded $100,000, otherwise 0."
-    inputs := [amt "remoteSales" "Taxable remote sales delivered to Florida in the previous calendar year"], body := .ifLe (v 0) remoteThreshold 0 1 }
+    records := ["fl-sales-remote-sellers"], cite := stat26 "ss. 212.0596(1)(b) and (2), 212.05965(4)(b)"
+    doc := "whether an out-of-state seller must collect Florida sales tax: 1 if it has a physical presence in Florida or if its taxable remote sales into Florida in the previous calendar year exceeded $100,000, otherwise 0."
+    inputs := [amt "remoteSales" "Taxable remote sales delivered to Florida in the previous calendar year, without sales through a marketplace that collects the tax. Count services sold with the goods, payment in kind and coupons that somebody refunds to the seller; leave out discounts and trade-ins",
+      choice "presence" "Does the seller have a physical presence in Florida, such as an office, employees or stock in a warehouse?" ["No", "Yes"]]
+    body := .ifEq (v 1) 1 1 (.ifLe (v 0) remoteThreshold 0 1) }
 
-/-- **The remote seller duty starts one cent above $100,000.**
-Law: s. 212.0596(1)(b): taxable remote sales in the previous calendar year "exceeded $100,000".
-Says: the answer is 1 exactly when sales are above $100,000.00, and 0 otherwise.
-Why: "exceeded" and "at least" differ by one cent, and a threshold test is the easiest place to write the wrong comparison. -/
-theorem remoteSeller_correct (x : Int) : (remoteSeller.run [x] = 1 ↔ 10000000 < x) ∧ (remoteSeller.run [x] = 0 ↔ x ≤ 10000000) := by
-  have e : remoteSeller.run [x] = if x ≤ 10000000 then 0 else 1 := rfl
-  rw [e]; split <;> omega
+/-- **The remote seller duty starts one cent above $100,000, and at once with a place in Florida.**
+Law: s. 212.0596(1)(b): taxable remote sales in the previous calendar year "exceeded $100,000"; s. 212.05965(4)(b)1.: "A marketplace seller who has a physical presence in this state shall register", 2.: only "sales made outside of a marketplace" count.
+Says: the answer is 1 exactly when the seller has a physical presence or its sales are above $100,000.00, and 0 otherwise. With a warehouse in Florida and $50,000 of sales the answer is 1.
+Why: "exceeded" and "at least" differ by one cent, and a threshold test is the easiest place to write the wrong comparison. The earlier version told a seller with a Florida warehouse that it need not register.
+Limits: what counts as a physical presence is for the user to judge. -/
+theorem remoteSeller_correct (x p : Int) : (remoteSeller.run [x, p] = 1 ↔ p = 1 ∨ 10000000 < x) ∧ (remoteSeller.run [x, p] = 0 ↔ p ≠ 1 ∧ x ≤ 10000000) ∧ remoteSeller.run [5000000, 1] = 1 := by
+  have e : remoteSeller.run [x, p] = if p = 1 then 1 else if x ≤ 10000000 then 0 else 1 := rfl
+  refine ⟨?_, ?_, by decide +kernel⟩ <;> rw [e] <;> repeat' split
+  all_goals omega
 
 def carPerDay : Param := ⟨"flRentalCarPerDay", 200, "cents", "$2", stat26 "s. 212.0606(2)", ch212, "a surcharge of $2 per day or any part of a day is imposed upon the lease or rental by a motor vehicle rental company"⟩
 def peerPerDay : Param := ⟨"flPeerCarPerDay", 100, "cents", "$1", stat26 "s. 212.0606(3)", ch212, "A surcharge of $1 per day or any part of a day is imposed upon each peer-to-peer car-sharing program agreement"⟩
@@ -557,21 +562,22 @@ def carDayHours : Param := ⟨"flRentalCarDayHours", 24, "count", "24 consecutiv
 def carSurcharge : Rule :=
   { fn := "FloridaRentalCarSurcharge", title := "Rental car surcharge", jur := "florida", cat := "fee"
     records := ["fl-rental-car-surcharge"], cite := "s. 212.0606(2)-(4), Fla. Stat. (2026); Rule 12A-16.002, F.A.C."
-    doc := "the daily surcharge on renting a passenger car: $2 a day from a rental company and $1 a day through a peer-to-peer program, for at most 30 days; $1 per use for a car-sharing member under 24 hours, otherwise $2 a day. A day is 24 consecutive hours and a started day counts. The surcharge is itself subject to sales tax."
-    inputs := [⟨"minutes", "count", 1, 5270400, "Length of the rental in minutes, up to ten years"⟩,
-      choice "kind" "Who provides the car" ["Rental company", "Peer-to-peer car-sharing program", "Car-sharing service member"]]
+    doc := "the daily surcharge on renting a passenger car: $2 a day from a rental company and $1 a day through a peer-to-peer program, for at most 30 days; $1 per use for a car-sharing member under 24 hours, otherwise $2 a day, but nothing for a member's car from an airport location. A day is 24 consecutive hours and a started day counts. The surcharge is itself subject to sales tax."
+    inputs := [⟨"minutes", "count", 1, 5270400, "Length of the rental in minutes, up to ten years. An extension counts as part of the same rental unless it needs a new contract or some action by the rental company"⟩,
+      choice "kind" "Who provides the car" ["Rental company", "Peer-to-peer car-sharing program", "Car-sharing service member"],
+      choice "airport" "For a car-sharing member: is the car taken from a place that an airport owns, operates or leases?" ["No", "Yes"]]
     body := .letE "days" (ceilDiv.app [v 0, carDayHours * 60]) <|
-      .ifEq (v 1) 0 (carPerDay * .min (v 2) carMaxDays) <| .ifEq (v 1) 1 (peerPerDay * .min (v 2) carMaxDays) <|
-      .ifLe (carDayHours * 60) (v 0) (memberPerDay * v 2) memberPerUse }
+      .ifEq (v 1) 0 (carPerDay * .min (v 3) carMaxDays) <| .ifEq (v 1) 1 (peerPerDay * .min (v 3) carMaxDays) <|
+      .ifEq (v 2) 1 0 <| .ifLe (carDayHours * 60) (v 0) (memberPerDay * v 3) memberPerUse }
 
 /-- **Rental car surcharge: so much per started 24 hours, for at most 30 days.**
 Law: s. 212.0606(2) ("$2 per day or any part of a day", "only the first 30 days"), (3) ($1, same limit); Rule 12A-16.002(1)(b) ("day" means 24 consecutive hours).
 Says: with d the number of started 24-hour days, a rental company charges $2 × min(d, 30) and a peer-to-peer program half of that; so at most $60.00 and $30.00. The statute's special $1 for a
 peer-to-peer use under 24 hours is what the daily formula gives anyway.
 Why: counting calendar dates instead of 24-hour periods overcharges overnight rentals: 6 p.m. to 9 a.m. is one day, not two. -/
-theorem carSurcharge_correct (m : Int) (hm : 1 ≤ m) :
-    ∃ d, Ceil d m 1440 ∧ carSurcharge.run [m, 0] = 200 * min d 30 ∧ carSurcharge.run [m, 1] = 100 * min d 30 ∧ carSurcharge.run [m, 0] = 2 * carSurcharge.run [m, 1] ∧
-      carSurcharge.run [m, 0] ≤ 6000 ∧ (m < 1440 → carSurcharge.run [m, 1] = 100) := by
+theorem carSurcharge_correct (m a : Int) (hm : 1 ≤ m) :
+    ∃ d, Ceil d m 1440 ∧ carSurcharge.run [m, 0, a] = 200 * min d 30 ∧ carSurcharge.run [m, 1, a] = 100 * min d 30 ∧ carSurcharge.run [m, 0, a] = 2 * carSurcharge.run [m, 1, a] ∧
+      carSurcharge.run [m, 0, a] ≤ 6000 ∧ (m < 1440 → carSurcharge.run [m, 1, a] = 100) := by
   refine ⟨ceilDiv.run [m, 1440], ceilDiv_ceil m 1440 (by decide), rfl, rfl, ?_, ?_, ?_⟩
   · show 200 * min ((m + (1440 - 1)) / 1440) 30 = 2 * (100 * min ((m + (1440 - 1)) / 1440) 30); omega
   · show 200 * min ((m + (1440 - 1)) / 1440) 30 ≤ 6000; omega
@@ -584,15 +590,22 @@ Says: under 24 hours the surcharge is $1; from 24 hours it is $2 for each starte
 Why: the step at 24 hours doubles or quadruples the charge, and the missing limit is easy to add by habit.
 Limits: subsection (4) says "as provided in subsection (2)", which could be read to bring in the 30-day limit. The rule follows Rule 12A-16.002(4)(b), which states no limit. -/
 theorem carSurcharge_member (m : Int) (hm : 1 ≤ m) :
-    (m < 1440 → carSurcharge.run [m, 2] = 100) ∧ (1440 ≤ m → ∃ d, Ceil d m 1440 ∧ carSurcharge.run [m, 2] = 200 * d) ∧ carSurcharge.run [m, 1] ≤ carSurcharge.run [m, 2] ∧
-    carSurcharge.run [1439, 2] = 100 ∧ carSurcharge.run [1440, 2] = 200 ∧ carSurcharge.run [1441, 2] = 400 ∧ carSurcharge.run [31 * 1440, 2] = 6200 ∧ carSurcharge.run [31 * 1440, 0] = 6000 := by
-  have e : carSurcharge.run [m, 2] = if 1440 ≤ m then 200 * ((m + (1440 - 1)) / 1440) else 100 := rfl
-  have e1 : carSurcharge.run [m, 1] = 100 * min ((m + (1440 - 1)) / 1440) 30 := rfl
+    (m < 1440 → carSurcharge.run [m, 2, 0] = 100) ∧ (1440 ≤ m → ∃ d, Ceil d m 1440 ∧ carSurcharge.run [m, 2, 0] = 200 * d) ∧ carSurcharge.run [m, 1, 0] ≤ carSurcharge.run [m, 2, 0] ∧
+    carSurcharge.run [1439, 2, 0] = 100 ∧ carSurcharge.run [1440, 2, 0] = 200 ∧ carSurcharge.run [1441, 2, 0] = 400 ∧ carSurcharge.run [31 * 1440, 2, 0] = 6200 ∧ carSurcharge.run [31 * 1440, 0, 0] = 6000 := by
+  have e : carSurcharge.run [m, 2, 0] = if 1440 ≤ m then 200 * ((m + (1440 - 1)) / 1440) else 100 := rfl
+  have e1 : carSurcharge.run [m, 1, 0] = 100 * min ((m + (1440 - 1)) / 1440) 30 := rfl
   refine ⟨fun h => ?_, fun h => ⟨ceilDiv.run [m, 1440], ceilDiv_ceil m 1440 (by decide), ?_⟩, ?_, ?_⟩
   · rw [e, ite_eq_right (by omega)]
   · rw [e, ite_eq_left h]; rfl
   · rw [e, e1]; split <;> omega
   · decide +kernel
+
+/-- **A car-sharing member pays no surcharge at an airport; everybody else does.**
+Law: s. 212.0606(4): "The surcharge imposed under this subsection does not apply to the lease, rental, or use of a motor vehicle from a location owned, operated, or leased by or for the benefit of an airport or airport authority."
+Says: for a member the surcharge at an airport location is zero for every length of use, for example two hours. The surcharge of a rental company and of a peer-to-peer program is the same at an airport as elsewhere.
+Why: the exception says "under this subsection", which is the one about car-sharing members. The earlier version charged the member $1.00. -/
+theorem carSurcharge_airport (m a : Int) : carSurcharge.run [m, 2, 1] = 0 ∧ carSurcharge.run [120, 2, 1] = 0 ∧ carSurcharge.run [m, 0, a] = carSurcharge.run [m, 0, 0] ∧
+    carSurcharge.run [m, 1, a] = carSurcharge.run [m, 1, 0] := ⟨rfl, by decide +kernel, rfl, rfl⟩
 
 /-! ## Fees per item, dry cleaning -/
 
@@ -606,13 +619,16 @@ def itemCount (doc : String) : Input := ⟨"count", "count", 0, 1000000000, doc�
 
 def tires : PerUnit :=
   { fn := "FloridaNewTireFee", title := "New tire fee", jur := "florida", cat := "fee", records := ["fl-new-tire-fee"], cite := stat26 "s. 403.718(1)"
-    doc := "the $1 state fee on each new motor vehicle tire sold at retail, including tires on a new vehicle. The fee is part of the price for sales tax.", input := itemCount "New tires sold at retail", rate := tireFee }
-def batteries : PerUnit :=
+    doc := "the $1 state fee on each new motor vehicle tire sold at retail, including tires on a new vehicle. The fee is part of the price for sales tax.", input := itemCount "New motor vehicle tires sold at retail, including those on a vehicle that is sold and the spare", rate := tireFee }
+def batteries : Rule :=
   { fn := "FloridaBatteryFee", title := "Lead-acid battery fee", jur := "florida", cat := "fee", records := ["fl-battery-fee"], cite := stat26 "s. 403.7185(1)"
-    doc := "the $1.50 state fee on each new or remanufactured lead-acid battery sold at retail.", input := itemCount "Batteries sold at retail", rate := batteryFee }
+    doc := "the $1.50 state fee on each new or remanufactured lead-acid battery sold at retail, unless the state's tax on pollutants was already paid on it."
+    inputs := [itemCount "New or remanufactured lead-acid batteries sold at retail, also to governments, plus those a dealer took from stock for its own use or to put into a vehicle for sale. Leave out sales refunded in full and free exchanges",
+      ⟨"alreadyTaxed", "count", 0, 1000000000, "How many of them bore the pollutants tax of s. 206.9935(2) before, with proof of payment; 0 if none"⟩]
+    body := halfUp.app [.max 0 (v 0 - v 1) * batteryFee, ucentsPerCent] }
 def wireless : PerUnit :=
   { fn := "FloridaPrepaidWirelessFee", title := "Prepaid wireless E911 fee", jur := "florida", cat := "fee", records := ["fl-prepaid-wireless-e911"], cite := stat26 "s. 365.172(8)(f) and (9)(a)"
-    doc := "the 40-cent emergency-call fee on each retail sale of prepaid wireless service.", input := itemCount "Retail sales of prepaid wireless service", rate := wirelessFee }
+    doc := "the 40-cent emergency-call fee on each retail sale of prepaid wireless service.", input := itemCount "Prepaid wireless services sold at retail; each service in one purchase counts. Leave out sales to the state and local governments, and small plans (10 minutes or $5 at most) sold with a phone for one price if you choose not to charge the fee", rate := wirelessFee }
 def dryCleaning : Flat :=
   { fn := "FloridaDryCleaningTax", title := "Dry-cleaning gross receipts tax", jur := "florida", cat := "excise", records := ["fl-dry-cleaning-gross-receipts"], cite := stat26 "s. 376.70(1)"
     doc := "the 2% tax on what a dry-cleaning plant or drop-off shop charges for dry-cleaning or laundering. Coin laundry and wash-dry-fold are not taxed.", input := amt "charges" "Dry-cleaning and laundering charges"
@@ -620,13 +636,14 @@ def dryCleaning : Flat :=
 
 /-- **The three per-item fees are exact: $1.00 a tire, $1.50 a battery, 40 cents a prepaid sale.**
 Law: ss. 403.718(1), 403.7185(1), 365.172(8)(f) and (9)(a).
-Says: for every count the fee is the count times 100, 150 or 40 cents, with no rounding, so charging per sale or per month gives the same total.
-Why: the general per-unit theorem only promises the nearest cent. Here nothing is ever rounded. -/
-theorem itemFees_exact (n : Int) : tires.rule.run [n] = 100 * n ∧ batteries.rule.run [n] = 150 * n ∧ wireless.rule.run [n] = 40 * n := by
+Says: for every count the fee is the count times 100, 150 or 40 cents, with no rounding, so charging per sale or per month gives the same total. A battery that bore the pollutants tax before is not counted: s. 403.7185(1), "the fee shall not be
+imposed on any battery which has previously been taxed pursuant to s. 206.9935(2)". One such battery owes nothing.
+Why: the general per-unit theorem only promises the nearest cent. Here nothing is ever rounded. The earlier version charged $1.50 again on a battery taxed before. -/
+theorem itemFees_exact (n t : Int) : tires.rule.run [n] = 100 * n ∧ batteries.run [n, t] = 150 * max 0 (n - t) ∧ wireless.rule.run [n] = 40 * n ∧ batteries.run [1, 1] = 0 := by
   have e1 : tires.rule.run [n] = (n * 1000000 + 10000 / 2) / 10000 := rfl
-  have e2 : batteries.rule.run [n] = (n * 1500000 + 10000 / 2) / 10000 := rfl
+  have e2 : batteries.run [n, t] = (max 0 (n - t) * 1500000 + 10000 / 2) / 10000 := rfl
   have e3 : wireless.rule.run [n] = (n * 400000 + 10000 / 2) / 10000 := rfl
-  rw [e1, e2, e3]; omega
+  refine ⟨by rw [e1]; omega, by rw [e2]; omega, by rw [e3]; omega, by decide +kernel⟩
 
 /-! ## Leases of government property -/
 
@@ -752,42 +769,43 @@ def leaseholdValue : Rule :=
   { fn := "FloridaLeaseholdValue", title := "Value of a lease of government property", jur := "florida", cat := "property"
     records := ["fl-governmental-leasehold-intangible-tax"], cite := "Rule 12C-2.010(1)(a), F.A.C.; TIP 26C02-01"
     doc := "the 2026 taxable value of a tenant's lease of government-owned property: yearly rent times the Department of Revenue's factor for the years left on the lease on January 1."
-    inputs := [amt "yearlyRent" "Rent for one year, without taxes, insurance, utilities or franchise fees", ⟨"years", "count", 1, 100, "Years left on January 1, without renewal options; the last, partial year counts as one"⟩]
+    inputs := [amt "yearlyRent" "Rent for one year for the government's property alone, without taxes, interest, insurance, repairs, utilities, franchise or concession fees and the tenant's own improvements. For rent that depends on sales, the average of up to five earlier years; for a rent far below the market, the market rent", ⟨"years", "count", 1, 100, "Years left on January 1, without renewal options; the last, partial year counts as one"⟩]
     body := halfUp.app [v 0 * leaseFactor.app [v 1], rateScale] }
 
 def leaseholdTax : Rule :=
   { leaseholdValue with
     fn := "FloridaLeaseholdIntangibleTax", title := "Annual intangible tax on a lease of government property"
     cite := "Rules 12C-2.005(1), 12C-2.010(1), F.A.C.; TIP 26C02-01; 2026 Florida Tax Handbook"
-    doc := "the annual 0.5-mill tax on the value of a business's lease of government-owned property, before the early payment discount. Nothing is due if the tax is under $60."
-    body := .letE "tax" (atRate (leaseholdValue.app [v 0, v 1]) leaseholdRate) <| .ifLe leaseholdLeast (v 2) (v 2) 0 }
+    doc := "the annual 0.5-mill tax on the value of a business's lease of government-owned property, before the early payment discount. In the last year of a lease only the months in which it runs count. Nothing is due if the tax is under $60."
+    inputs := leaseholdValue.inputs ++ [⟨"months", "count", 1, 12, "If the lease ends this year, with 1 year left: the number of months it runs in the year. Otherwise 12"⟩]
+    body := .letE "taxedMonths" (.ifEq (v 1) 1 (v 2) 12) <| .letE "tax" (halfUp.app [leaseholdValue.app [v 0, v 1] * v 3 * leaseholdRate, 12 * rateScale]) <| .ifLe leaseholdLeast (v 4) (v 4) 0 }
 
 def leaseDiscounts : List Item :=
   [⟨"January or February", ⟨"flLeaseholdDiscountFebruary", 4000, "rate", "4%", "Rule 12C-2.005(1)(a)3.a., F.A.C.", "florida/rules/12C-2.005.txt", "4% during January and February"⟩, []⟩,
    ⟨"March", ⟨"flLeaseholdDiscountMarch", 3000, "rate", "3%", "Rule 12C-2.005(1)(a)3.b., F.A.C.", "florida/rules/12C-2.005.txt", "3% during March"⟩, []⟩,
    ⟨"April", ⟨"flLeaseholdDiscountApril", 2000, "rate", "2%", "Rule 12C-2.005(1)(a)3.c., F.A.C.", "florida/rules/12C-2.005.txt", "2% during April"⟩, []⟩,
    ⟨"May", ⟨"flLeaseholdDiscountMay", 1000, "rate", "1%", "Rule 12C-2.005(1)(a)3.d., F.A.C.", "florida/rules/12C-2.005.txt", "1% during May"⟩, []⟩]
+def leaseMonths : List String := leaseDiscounts.map (·.label) ++ ["June"]
 def leaseholdPayment : Rule :=
   { leaseholdValue with
     fn := "FloridaLeaseholdTaxPayment", title := "Lease of government property: tax after early payment discount", cite := "Rule 12C-2.005(1)(a)3., F.A.C."
-    doc := "what to pay for the annual intangible tax on a lease of government property: the tax less 4% in January or February, 3% in March, 2% in April, 1% in May and nothing in June."
-    inputs := [amt "tax" "Annual tax before discount", choice "month" "Month of payment" (leaseDiscounts.map (·.label) ++ ["June"])]
-    body := .letE "discount" (.ifEq (v 1) 4 0 (pickE (v 1) 0 (headItem leaseDiscounts) leaseDiscounts.tail)) <| v 0 - atRate (v 0) (v 2) }
+    doc := "what to pay for the annual intangible tax on a lease of government property: the tax less 4% in January or February, 3% in March, 2% in April, 1% in May and nothing in June. The discount is that of the month in which both the return and the payment have been made."
+    inputs := [amt "tax" "Annual tax before discount", choice "month" "Month of payment; for mail the postmark counts, or without one the date beside the signature or the day of delivery" leaseMonths,
+      choice "returnMonth" "Month in which the return was filed, counted the same way" leaseMonths]
+    body := .letE "later" (.max (v 1) (v 2)) <| .letE "discount" (.ifEq (v 3) 4 0 (pickE (v 3) 0 (headItem leaseDiscounts) leaseDiscounts.tail)) <| v 0 - atRate (v 0) (v 4) }
 
 /-- **Paying the lease tax early saves 4, 3, 2, 1 or 0 percent, and waiting never saves money.**
-Law: Rule 12C-2.005(1)(a)3.: "4% during January and February; 3% during March; 2% during April; 1% during May; No discount during June".
-Says: the amount to pay is the tax less the nearest cent to 4, 3, 2, 1 or 0 percent of it, and it never falls from one period to the next.
+Law: Rule 12C-2.005(1)(a)3.: "4% during January and February; 3% during March; 2% during April; 1% during May; No discount during June", each "when the return and payment are postmarked or delivered to the Department on or before the last day of the month".
+Says: the amount to pay is the tax less the nearest cent to 4, 3, 2, 1 or 0 percent of it, by the later of the two months, and it never falls from one period to the next. $100.00 paid in May with a return filed in June has no discount.
 Why: the discount comes off the tax after the $60 test, which the rule makes "before discount". A tax of $60.00 paid in January is $57.60 and still due. -/
-theorem leaseholdPayment_correct (x : Int) (hx : 0 ≤ x) (n : Nat) (h : n < 5) :
-    Nearest (x - leaseholdPayment.run [x, n]) (x * ((4 - n) * 1000)) 100000 ∧ (n < 4 → leaseholdPayment.run [x, n] ≤ leaseholdPayment.run [x, n + 1]) ∧
-    leaseholdPayment.run [6000, 0] = 5760 := by
-  have e0 : leaseholdPayment.run [x, 0] = x - (x * 4000 + 100000 / 2) / 100000 := rfl
-  have e1 : leaseholdPayment.run [x, 1] = x - (x * 3000 + 100000 / 2) / 100000 := rfl
-  have e2 : leaseholdPayment.run [x, 2] = x - (x * 2000 + 100000 / 2) / 100000 := rfl
-  have e3 : leaseholdPayment.run [x, 3] = x - (x * 1000 + 100000 / 2) / 100000 := rfl
-  have e4 : leaseholdPayment.run [x, 4] = x - (x * 0 + 100000 / 2) / 100000 := rfl
+theorem leaseholdPayment_correct (x : Int) (hx : 0 ≤ x) (p r : Int) (n : Nat) (h : n < 5) (hn : max p r = n) :
+    Nearest (x - leaseholdPayment.run [x, p, r]) (x * ((4 - n) * 1000)) 100000 ∧ (n < 4 → leaseholdPayment.run [x, p, r] ≤ leaseholdPayment.run [x, n + 1, n + 1]) ∧
+    leaseholdPayment.run [6000, 0, 0] = 5760 ∧ leaseholdPayment.run [10000, 3, 4] = 10000 ∧ leaseholdPayment.run [10000, 3, 3] = 9900 := by
+  have e (p r : Int) : leaseholdPayment.run [x, p, r] =
+      x - (x * (if max p r = 4 then 0 else if max p r = 0 then 4000 else if max p r = 1 then 3000 else if max p r = 2 then 2000 else 1000) + 100000 / 2) / 100000 := rfl
+  rw [e, e, hn, show max ((n : Int) + 1) (n + 1) = n + 1 by omega]
   unfold Nearest
-  refine ⟨?_, ?_, by decide +kernel⟩ <;> rcases n with _ | _ | _ | _ | _ | n <;> simp_all <;> omega
+  refine ⟨?_, ?_, by decide +kernel, by decide +kernel, by decide +kernel⟩ <;> rcases n with _ | _ | _ | _ | _ | n <;> simp_all <;> omega
 
 /-- Running numerator of 1/1.0475 + ... + 1/1.0475^n over the denominator 419^n, since 1/1.0475 = 400/419. -/
 def annuityRows : Nat → Nat → Nat → Nat → List (Nat × Nat)
@@ -820,15 +838,20 @@ theorem leaseholdValue_correct (x : Int) (n : Nat) (h : n < (headItem leaseFacto
   exact halfUp_nearest _ _ (by decide)
 
 /-- **The $60 minimum is a cliff: $59.99 of tax is forgiven, $60.00 is due in full.**
-Law: Rule 12C-2.005(1)(b): "When the tax due, before discount, is less than $60 ... no tax is due."
-Says: the tax is either zero or at least $60.00, and it is the full 0.5 mill of the value whenever that reaches $60.00, which happens at a value of $119,990.00.
-Why: it is a threshold, not an exemption. One more dollar of rent can turn a zero bill into $60. -/
-theorem leaseholdTax_cliff (x y : Int) :
-    (leaseholdTax.run [x, y] = 0 ∨ 6000 ≤ leaseholdTax.run [x, y]) ∧ (11999000 ≤ leaseholdValue.run [x, y] → Nearest (leaseholdTax.run [x, y]) (leaseholdValue.run [x, y] * 50) 100000) ∧
-    (leaseholdValue.run [x, y] < 11999000 → leaseholdTax.run [x, y] = 0) := by
-  have e : leaseholdTax.run [x, y] = if 6000 ≤ (leaseholdValue.run [x, y] * 50 + 100000 / 2) / 100000 then (leaseholdValue.run [x, y] * 50 + 100000 / 2) / 100000 else 0 := rfl
-  rw [e]; unfold Nearest
-  refine ⟨by split <;> omega, fun h => ?_, fun h => ?_⟩
+Law: Rule 12C-2.005(1)(b): "When the tax due, before discount, is less than $60 ... no tax is due."; Rule 12C-2.010(1)(a)6.: in a final period of less than a year "the tax apportioned based on the number of months during the year that the lease is in effect".
+Says: let k be the months of the lease in the year if this is its last one, and 12 otherwise. The tax is the nearest cent to 0.5 mill of the value times k / 12 if that reaches $60.00, and otherwise zero. For a whole year that happens at a value of
+$119,990.00. A rent of $400,000 with six months left bears $95.47, not $190.94.
+Why: it is a threshold, not an exemption. One more dollar of rent can turn a zero bill into $60. The earlier version charged a whole year for a lease that ends in June.
+Limits: the rule applies the $60 test to the tax for the months; the text says "the tax due". -/
+theorem leaseholdTax_cliff (x y m k : Int) (hk : k = if y = 1 then m else 12) :
+    (leaseholdTax.run [x, y, m] = 0 ∨ 6000 ≤ leaseholdTax.run [x, y, m]) ∧
+    (12 * 11999000 ≤ leaseholdValue.run [x, y] * k → Nearest (leaseholdTax.run [x, y, m]) (leaseholdValue.run [x, y] * k * 50) (12 * 100000)) ∧
+    (leaseholdValue.run [x, y] * k < 12 * 11999000 → leaseholdTax.run [x, y, m] = 0) ∧ leaseholdTax.run [40000000, 1, 6] = 9547 ∧ leaseholdTax.run [40000000, 1, 12] = 19094 := by
+  have e : leaseholdTax.run [x, y, m] = if 6000 ≤ (leaseholdValue.run [x, y] * (if y = 1 then m else 12) * 50 + 1200000 / 2) / 1200000 then
+    (leaseholdValue.run [x, y] * (if y = 1 then m else 12) * 50 + 1200000 / 2) / 1200000 else 0 := rfl
+  rw [e, ← hk]; unfold Nearest
+  generalize leaseholdValue.run [x, y] * k = z
+  refine ⟨by split <;> omega, fun h => ?_, fun h => ?_, by decide +kernel, by decide +kernel⟩
   · rw [ite_eq_left (by omega)]; omega
   · rw [ite_eq_right (by omega)]
 
@@ -846,7 +869,7 @@ theorem salesMore_rates :
 
 def salesMoreRules : List Rule :=
   [useTax, serviceTax, cashTotal, cashChange, salesLate.rule, salesHidden.rule] ++ includedAll.map (·.rule) ++
-  [packageTax.rule, mixedTax.rule, electricity, mobileHome, boatTax, commercialRent, remoteSeller, carSurcharge, tires.rule, batteries.rule, wireless.rule, dryCleaning.rule, leaseFactor, leaseholdValue, leaseholdTax,
+  [packageTax.rule, mixedTax.rule, electricity, mobileHome, boatTax, commercialRent, remoteSeller, carSurcharge, tires.rule, batteries, wireless.rule, dryCleaning.rule, leaseFactor, leaseholdValue, leaseholdTax,
    leaseholdPayment]
 def salesMoreParams : List Param :=
   [useRate, warrantyRate, servicesRate, transientRate, parkingRate, admissionsRate, nickel, latePenaltyRate, latePenaltyLeast, hiddenRate, hiddenCeiling, amusementRate] ++
