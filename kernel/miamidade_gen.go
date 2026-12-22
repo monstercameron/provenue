@@ -849,7 +849,7 @@ func propertyTaxBill2025(schoolValue, value, area int64) int64 {
 // Law: s. 125.0104(3)(c), Fla. Stat. (2026); Miami-Dade County Code s. 29-51
 //
 // Arguments:
-//   - rent: Rent for one stay of up to six months before taxes, including the fair market value of noncash payments, credits, property and services (cents)
+//   - rent: Guest ledger total for one stay of up to six months before taxes, with mandatory fees, occupancy deposits and fair value of noncash payment, without unused refundable security deposits. (cents)
 //   - place: Where the property is (0 Elsewhere in the county, 1 Miami Beach, 2 Bal Harbour, 3 Surfside)
 //
 // Applies only if:
@@ -879,7 +879,7 @@ func touristDevelopmentTax(rent, place int64) int64 {
 // Law: s. 125.0104(3)(l), Fla. Stat. (2026); Miami-Dade County Code ss. 29-51, 29-54
 //
 // Arguments:
-//   - rent: Rent for one stay of up to six months before taxes, including the fair market value of noncash payments, credits, property and services (cents)
+//   - rent: Guest ledger total for one stay of up to six months before taxes, with mandatory fees, occupancy deposits and fair value of noncash payment, without unused refundable security deposits. (cents)
 //   - place: Where the property is (0 Elsewhere in the county, 1 Miami Beach, 2 Bal Harbour, 3 Surfside)
 //
 // Applies only if:
@@ -909,7 +909,7 @@ func professionalSportsTax(rent, place int64) int64 {
 // Law: s. 212.0305(4)(b), Fla. Stat. (2026); Miami-Dade County Code s. 29-60
 //
 // Arguments:
-//   - rent: Rent for one stay of up to six months before taxes, including the fair market value of noncash payments, credits, property and services (cents)
+//   - rent: Guest ledger total for one stay of up to six months before taxes, with mandatory fees, occupancy deposits and fair value of noncash payment, without unused refundable security deposits. (cents)
 //   - place: Where the property is (0 Elsewhere in the county, 1 Miami Beach, 2 Bal Harbour, 3 Surfside)
 //
 // Applies only if:
@@ -939,7 +939,7 @@ func conventionDevelopmentTax(rent, place int64) int64 {
 // Law: Miami Beach City Code ch. 102, art. IV
 //
 // Arguments:
-//   - rent: Rent for one stay of up to six months before taxes, including the fair market value of noncash payments, credits, property and services (cents)
+//   - rent: Guest ledger total for one stay of up to six months before taxes, with mandatory fees, occupancy deposits and fair value of noncash payment, without unused refundable security deposits. (cents)
 func MiamiBeachResortTaxRooms(rent int64) (int64, error) {
 	if rent < 0 || rent > 1_000_000_000_000 {
 		return 0, &RangeError{"MiamiBeachResortTaxRooms", "rent", rent, 0, 1_000_000_000_000}
@@ -979,7 +979,7 @@ func miamiBeachResortTaxFood(sales int64) int64 {
 // Law: Bal Harbour Village Code s. 18-29
 //
 // Arguments:
-//   - rent: Rent for one stay of up to six months before taxes, including the fair market value of noncash payments, credits, property and services (cents)
+//   - rent: Guest ledger total for one stay of up to six months before taxes, with mandatory fees, occupancy deposits and fair value of noncash payment, without unused refundable security deposits. (cents)
 func BalHarbourResortTaxRooms(rent int64) (int64, error) {
 	if rent < 0 || rent > 1_000_000_000_000 {
 		return 0, &RangeError{"BalHarbourResortTaxRooms", "rent", rent, 0, 1_000_000_000_000}
@@ -1023,7 +1023,7 @@ func balHarbourResortTaxFood(sales int64) int64 {
 // Law: Surfside Town Code s. 70-109
 //
 // Arguments:
-//   - rent: Rent for one stay of up to six months before taxes, including the fair market value of noncash payments, credits, property and services (cents)
+//   - rent: Guest ledger total for one stay of up to six months before taxes, with mandatory fees, occupancy deposits and fair value of noncash payment, without unused refundable security deposits. (cents)
 func SurfsideResortTaxRooms(rent int64) (int64, error) {
 	if rent < 0 || rent > 1_000_000_000_000 {
 		return 0, &RangeError{"SurfsideResortTaxRooms", "rent", rent, 0, 1_000_000_000_000}
@@ -1065,7 +1065,7 @@ func surfsideResortTaxFood(sales int64) int64 {
 // Law: ss. 125.0104, 212.0305(4)(b), Fla. Stat. (2026); municipal resort tax codes
 //
 // Arguments:
-//   - rent: Rent for one stay of up to six months before taxes, including the fair market value of noncash payments, credits, property and services (cents)
+//   - rent: Guest ledger total for one stay of up to six months before taxes, with mandatory fees, occupancy deposits and fair value of noncash payment, without unused refundable security deposits. (cents)
 //   - place: Where the property is (0 Elsewhere in the county, 1 Miami Beach, 2 Bal Harbour, 3 Surfside)
 //
 // Applies only if:
@@ -1133,7 +1133,7 @@ func miamiDadeSalesTax(price, singleItem int64) int64 {
 // Law: ss. 125.0104, 212.03, 212.0305, 212.054, Fla. Stat. (2026); municipal resort tax codes
 //
 // Arguments:
-//   - rent: Rent for one stay of up to six months before taxes, including the fair market value of noncash payments, credits, property and services (cents)
+//   - rent: Guest ledger total for one stay of up to six months before taxes, with mandatory fees, occupancy deposits and fair value of noncash payment, without unused refundable security deposits. (cents)
 //   - place: Where the property is (0 Elsewhere in the county, 1 Miami Beach, 2 Bal Harbour, 3 Surfside)
 //
 // Applies only if:
@@ -1453,7 +1453,7 @@ func balHarbourResortTaxFraudPenalty(tax int64) int64 {
 // Law: s. 201.02, Fla. Stat. (2026); Rule 12B-4.012, Fla. Admin. Code
 //
 // Arguments:
-//   - consideration: Total consideration including promised payments, discharged obligations and encumbering debt, without double counting (cents)
+//   - consideration: Closing statement total including promises, debt discharged or assumed and fair market value for exchanges, counting each once. For a judicial foreclosure certificate, the winning bid alone. (cents)
 func MiamiDadeDeedStateTax(consideration int64) (int64, error) {
 	if consideration < 0 || consideration > 1_000_000_000_000 {
 		return 0, &RangeError{"MiamiDadeDeedStateTax", "consideration", consideration, 0, 1_000_000_000_000}
@@ -1471,7 +1471,7 @@ func miamiDadeDeedStateTax(consideration int64) int64 {
 // Law: ss. 125.0167(1), 201.031(1), Fla. Stat. (2026)
 //
 // Arguments:
-//   - consideration: Total consideration including promised payments, discharged obligations and encumbering debt, without double counting (cents)
+//   - consideration: Closing statement total including promises, debt discharged or assumed and fair market value for exchanges, counting each once. For a judicial foreclosure certificate, the winning bid alone. (cents)
 func MiamiDadeDeedSurtax(consideration int64) (int64, error) {
 	if consideration < 0 || consideration > 1_000_000_000_000 {
 		return 0, &RangeError{"MiamiDadeDeedSurtax", "consideration", consideration, 0, 1_000_000_000_000}
@@ -1490,7 +1490,7 @@ func miamiDadeDeedSurtax(consideration int64) int64 {
 // Law: ss. 125.0167(1), 201.02, 201.031(1), Fla. Stat. (2026); Rule 12B-4.012, Fla. Admin. Code
 //
 // Arguments:
-//   - consideration: Total consideration including promised payments, discharged obligations and encumbering debt, without double counting (cents)
+//   - consideration: Closing statement total including promises, debt discharged or assumed and fair market value for exchanges, counting each once. For a judicial foreclosure certificate, the winning bid alone. (cents)
 //   - onlyHome: Does the deed transfer only a single-family residence? (0 No, 1 Yes)
 func MiamiDadeDeedTax(consideration, onlyHome int64) (int64, error) {
 	if consideration < 0 || consideration > 1_000_000_000_000 {
@@ -2485,19 +2485,23 @@ func miamiDadeUtilityTaxFuelOilPerGallon(gallons, place int64) int64 {
 // Law: ss. 202.16(3), 202.19, Fla. Stat. (2026); Dept. of Revenue, TIP 25A19-02
 //
 // Arguments:
-//   - sales: Taxable communications services (cents)
+//   - sales: Communications charges assigned to the service address, before tax (cents)
 //   - place: Municipality of the service address (0 Unincorporated Miami-Dade, 1 Aventura, 2 Bal Harbour, 3 Bay Harbor Islands, 4 Biscayne Park, 5 Coral Gables, 6 Cutler Bay, 7 Doral, 8 El Portal, 9 Florida City, 10 Golden Beach, 11 Hialeah, 12 Hialeah Gardens, 13 Homestead, 14 Indian Creek, 15 Key Biscayne, 16 Medley, 17 Miami, 18 Miami Beach, 19 Miami Gardens, 20 Miami Lakes, 21 Miami Shores, 22 Miami Springs, 23 North Bay Village, 24 North Miami, 25 North Miami Beach, 26 Opa-Locka, 27 Palmetto Bay, 28 Pinecrest, 29 South Miami, 30 Sunny Isles Beach, 31 Surfside, 32 Sweetwater, 33 Virginia Gardens, 34 West Miami)
-func MiamiDadeLocalCommunicationsTax(sales, place int64) (int64, error) {
+//   - service: Cross-boundary private circuit or inbound interstate calls at an address listed on a direct-pay permit? (0 Neither, 1 Private circuit, 2 Inbound calls on permit, 3 Both)
+func MiamiDadeLocalCommunicationsTax(sales, place, service int64) (int64, error) {
 	if sales < 0 || sales > 1_000_000_000_000 {
 		return 0, &RangeError{"MiamiDadeLocalCommunicationsTax", "sales", sales, 0, 1_000_000_000_000}
 	}
 	if place < 0 || place > 34 {
 		return 0, &RangeError{"MiamiDadeLocalCommunicationsTax", "place", place, 0, 34}
 	}
-	return miamiDadeLocalCommunicationsTax(sales, place), nil
+	if service < 0 || service > 3 {
+		return 0, &RangeError{"MiamiDadeLocalCommunicationsTax", "service", service, 0, 3}
+	}
+	return miamiDadeLocalCommunicationsTax(sales, place, service), nil
 }
 
-func miamiDadeLocalCommunicationsTax(sales, place int64) int64 {
+func miamiDadeLocalCommunicationsTax(sales, place, service int64) int64 {
 	var unitRate int64
 	if place == 0 {
 		unitRate = mdcCommUnincorporatedMiamiDade + mdcCommSurtaxConversion
@@ -3012,7 +3016,7 @@ func localBusinessTaxIncluded(tariff int64) int64 {
 // Miami-Dade County Citizens’ Independent Transportation Trust; Miami-Dade County Code ch. 8A
 //
 // Arguments:
-//   - category: Business category (0 Administrative Office/Operation Center, 1 Adult Day Care Facility, 2 Advertising Space Rental, 3 Amusement Facility / Device (non coin), 4 Apartments / Hotel / Motel / Boarding Home, 5 Assisted Living Facility, 6 Attorney, 7 Attorney Branch Office, 8 Auctioneering Service, 9 Auditorium / Playhouse / Stadium, 10 Auto / Truck / Van Sales, 11 Auto / Truck / Van Service, 12 Auto Tag Branch, 13 Bail Bonds Business, 14 Automated Teller Machine, 15 Bank/Savings/Trust Co., 16 Banking Facility, 17 Barber / Beauty Shop / Service, 18 Blood Bank, 19 Body / Paint / Repair Shop, 20 Cable TV Franchise, 21 Carnival / Circus (sponsored), 22 Carnival / Circus (not sponsored) - per day, 23 Catering Service, 24 Cemetery / Crematories, 25 Child Day Care Facility, 26 Cleaner / Laundry / Alterations, 27 Clinic / Medical Center / Dialysis, 28 Collection / Credit Service, 29 Contractors / Construction Industry, 30 Consultant, 31 Courier Drop Box, 32 Cruise Line / Dinner Cruise - per ship, 33 Dealer in Intangible Personal Property (confirmed additional employees only), 34 Dealer Used Motor Vehicle Parts, 35 Educational / Training Institution, 36 Electrolysis Service, 37 Employee Leasing Service, 38 Farmers Market, 39 Film Industry, 40 Flea Market, 41 Fortune Teller, 42 Funeral Home, 43 Guard Patrol Agency, 44 Hall for Hire, 45 Health / Dental (Prepaid) Maintenance Organization, 46 Health Testing - Invasive, 47 Health Testing - Non Invasive, 48 Home Health Care Agency, 49 Home Health Care Provider, 50 Hospital / Emergency Room, 51 Ice Cream Vendor, 52 Insurance Adjuster, 53 Junk Dealer / Junk Yard, 54 Locksmith Service, 55 Lunch Wagon / Truck, 56 Manufacturing, 57 Massage Establishment, 58 Mobile Home Park, 59 Moving / Storage (Local), 60 Multiple Service Business, 61 Nursing / Convalescent Home, 62 Packing / Processing (Farm Products), 63 Pari-Mutuel Wagering, 64 Passenger Transportation Service, 65 Pawnbroker, 66 Peddler, 67 Permanent Exhibit / Admission Facility, 68 Pest Control Service, 69 Pharmacy Retail, 70 Physical / Occupational Therapy Ctr, 71 Prescription Drug Wholesaler, 72 Private Investigative Agency, 73 Professional Assn./ Branch Office, 74 Repossessing Service, 75 Sales (Non-Retail), 76 Sales (Retail), 77 Satellite TV, 78 Scrap Metal Processing, 79 Self Storage, 80 Service Industry, 81 Slaughter House, 82 Tangible Property Dealer, 83 Tattoo Studio, 84 Temporary Employment Agency, 85 Time Share Property, 86 Title Insurance / Abstract Co., 87 Towing Truck, 88 Traveling Junk Dealer, 89 Used Motor Vehicle Parts Dealer, 90 Veterinary Clinic)
+//   - category: One business classification at one Miami-Dade location (0 Administrative Office/Operation Center, 1 Adult Day Care Facility, 2 Advertising Space Rental, 3 Amusement Facility / Device (non coin), 4 Apartments / Hotel / Motel / Boarding Home, 5 Assisted Living Facility, 6 Attorney, 7 Attorney Branch Office, 8 Auctioneering Service, 9 Auditorium / Playhouse / Stadium, 10 Auto / Truck / Van Sales, 11 Auto / Truck / Van Service, 12 Auto Tag Branch, 13 Bail Bonds Business, 14 Automated Teller Machine, 15 Bank/Savings/Trust Co., 16 Banking Facility, 17 Barber / Beauty Shop / Service, 18 Blood Bank, 19 Body / Paint / Repair Shop, 20 Cable TV Franchise, 21 Carnival / Circus (sponsored), 22 Carnival / Circus (not sponsored) - per day, 23 Catering Service, 24 Cemetery / Crematories, 25 Child Day Care Facility, 26 Cleaner / Laundry / Alterations, 27 Clinic / Medical Center / Dialysis, 28 Collection / Credit Service, 29 Contractors / Construction Industry, 30 Consultant, 31 Courier Drop Box, 32 Cruise Line / Dinner Cruise - per ship, 33 Dealer in Intangible Personal Property (confirmed additional employees only), 34 Dealer Used Motor Vehicle Parts, 35 Educational / Training Institution, 36 Electrolysis Service, 37 Employee Leasing Service, 38 Farmers Market, 39 Film Industry, 40 Flea Market, 41 Fortune Teller, 42 Funeral Home, 43 Guard Patrol Agency, 44 Hall for Hire, 45 Health / Dental (Prepaid) Maintenance Organization, 46 Health Testing - Invasive, 47 Health Testing - Non Invasive, 48 Home Health Care Agency, 49 Home Health Care Provider, 50 Hospital / Emergency Room, 51 Ice Cream Vendor, 52 Insurance Adjuster, 53 Junk Dealer / Junk Yard, 54 Locksmith Service, 55 Lunch Wagon / Truck, 56 Manufacturing, 57 Massage Establishment, 58 Mobile Home Park, 59 Moving / Storage (Local), 60 Multiple Service Business, 61 Nursing / Convalescent Home, 62 Packing / Processing (Farm Products), 63 Pari-Mutuel Wagering, 64 Passenger Transportation Service, 65 Pawnbroker, 66 Peddler, 67 Permanent Exhibit / Admission Facility, 68 Pest Control Service, 69 Pharmacy Retail, 70 Physical / Occupational Therapy Ctr, 71 Prescription Drug Wholesaler, 72 Private Investigative Agency, 73 Professional Assn./ Branch Office, 74 Repossessing Service, 75 Sales (Non-Retail), 76 Sales (Retail), 77 Satellite TV, 78 Scrap Metal Processing, 79 Self Storage, 80 Service Industry, 81 Slaughter House, 82 Tangible Property Dealer, 83 Tattoo Studio, 84 Temporary Employment Agency, 85 Time Share Property, 86 Title Insurance / Abstract Co., 87 Towing Truck, 88 Traveling Junk Dealer, 89 Used Motor Vehicle Parts Dealer, 90 Veterinary Clinic)
 //   - area: Where the business is (0 Inside a municipality, 1 Unincorporated area)
 //   - units: Peak employees during the tax year, trucks, days or ships. Enter 1 for flat fees, lodging, mobile home parks and dealers in intangible property (whole number)
 //   - roomsOrSpaces: Apartments, hotels, motels, boarding homes, mobile home parks or time shares only. The schedule starts at 5 units or spaces. Enter 5 for other categories (whole number)
