@@ -2,7 +2,8 @@
 """Download primary tax-law text into law/ and record it in law/MANIFEST.tsv.
 Usage: fetch.py            # built-in statute/regulation list
        fetch.py DEST URL   # one document (DEST relative to law/)
-Never bypasses bot challenges or logins: a blocked source is recorded as BLOCKED."""
+Never bypasses bot challenges or logins: a source that did not give the document is recorded as BLOCKED, whatever the reason.
+Changed by hand afterwards: NOT PUBLISHED, when the address belongs to an edition that did not exist yet; REMOVED, when the file was taken out of the archive again."""
 import sys, os, hashlib, datetime, urllib.request, urllib.error, concurrent.futures as cf, threading, fcntl
 ROOT = os.path.dirname(os.path.abspath(__file__)); MAN = os.path.join(ROOT, "MANIFEST.tsv")
 UA = "Mozilla/5.0 (compatible; tax-law-archive/1.0)"

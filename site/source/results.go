@@ -30,6 +30,7 @@ const (
 	Notes        = "proofs/PROOF_NOTES.md"
 	Explain      = "explain/explain.json"
 	Params       = "kernel/testdata/params.json"
+	Manifest     = "law/MANIFEST.tsv"
 	Report       = "docs/REPORT.md"
 )
 
@@ -197,6 +198,23 @@ func (r *Repo) Law() Law {
 		r.problem("%s: says %s headline theorems, but the site found %d in it", Notes, said, l.Theorems)
 	}
 	return l
+}
+
+// LawRead is the day of the last download in the archive of the law, in words. The README has to say the same day.
+func (r *Repo) LawRead() string {
+	last := ""
+	for line := range strings.Lines(r.Text(Manifest)) {
+		if f := strings.Split(line, "\t"); f[0] == "OK" {
+			last = max(last, f[4][:10])
+		}
+	}
+	t, err := time.Parse(time.DateOnly, last)
+	if err != nil {
+		r.problem("%s: no day of download: %v", Manifest, err)
+	}
+	day := t.Format("January 2, 2006")
+	r.Rests(Readme, "The law is the law as downloaded on "+day)
+	return day
 }
 
 // Support counts what stands behind the rules apart from their theorems.
