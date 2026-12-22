@@ -21,7 +21,7 @@ The theorems hold for all inputs. They say nothing about whether the caller aske
 | Offering the property tax instalment plan in November | The amounts are right, but the plan starts in June and can no longer be chosen | Shows the price and marks the plan as closed. The start in June is known to the engine, not to a rule |
 | Adding up the unemployment tax of rounded monthly amounts | A few cents away from the tax on the total | Asks about the pay since January and takes the difference |
 | Choosing the inputs of the estimated income tax payments | The rule accepts any "tax of last year". A wrong year gives a wrong payment without a warning | One function (`incomeTaxes`) chooses them. The tests would not notice a wrong year, because they take the payment from that same function |
-| Using the 2026 payment for health coverage in 2027 | The amount for 2027 will differ | Says so on the page |
+| Using the 2026 payment for health coverage in 2027 | The amount for 2027 will differ | Said so on the page. **Correction (review 004): the 2027 amount was already in `law/`.** The rule now asks for the year, and the demo uses $3,780 |
 
 The first four were seen while reading the rules' notes and the code of `tax/`, before they reached the engine. None was reported by a compiler, a theorem or a test.
 

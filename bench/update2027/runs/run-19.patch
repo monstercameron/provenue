@@ -1,0 +1,672 @@
+diff -ruN -x .lake -x packet -x vectors.txt -x rules.sexp base/proofs/TaxKernel/Federal/Income.lean kept-19/proofs/TaxKernel/Federal/Income.lean
+--- base/proofs/TaxKernel/Federal/Income.lean	2026-12-22 11:39:09.845269849 -0500
++++ kept-19/proofs/TaxKernel/Federal/Income.lean	2026-12-22 12:46:14.779217475 -0500
+@@ -14,12 +14,22 @@
+ 
+ def corpRate : Param := ⟨"corporateRate", 21000, "rate", "21 percent", "IRC 11(b)", usc "11",
+   "The amount of the tax imposed by subsection (a) shall be 21 percent of taxable income."⟩
++def corpRateMiddle : Param := ⟨"corporateRateMiddle", 16375, "rate", "16.375 percent", "Calendar Year 2026 Revenue Amendments Act s. 4(a)(2)", "packet/ACT.txt",
++  "16.375 percent of so much as exceeds $73,415.25 but does not"⟩
++def corpBand1 : Param := ⟨"corporateBand1", 7341525, "cents", "$73,415.25", "Calendar Year 2026 Revenue Amendments Act s. 4(a)(1)", "packet/ACT.txt",
++  "does not exceed $73,415.25,"⟩
++def corpBand2 : Param := ⟨"corporateBand2", 21986075, "cents", "$219,860.75", "Calendar Year 2026 Revenue Amendments Act s. 4(a)(2)", "packet/ACT.txt",
++  "exceed $219,860.75, and"⟩
+ def corporate : Rule :=
+   { fn := "FederalCorporateIncomeTax", title := "Federal corporate income tax", jur := "federal", cat := "income"
+     cite := "IRC 11(b)"
+-    doc := "the 21% federal income tax on a C corporation's taxable income. Zero for a loss."
++    doc := "the federal income tax on a C corporation's taxable income: 21% of the first $73,415.25, 16.375% of the next part up to $219,860.75, and 21% of the rest, added and rounded once. Zero for a loss."
+     inputs := [signed "taxableIncome" "Taxable income after all deductions, including state income tax"]
+-    body := atRate (.max 0 (v 0)) corpRate }
++    body := .letE "t" (.max 0 (v 0)) <|
++      .letE "band1" (.min (v 1) corpBand1) <|
++      .letE "band2" (.min (.max 0 (v 1 - corpBand1)) 14644550) <|
++      .letE "band3" (.max 0 (v 1 - corpBand2)) <|
++      halfUp.app [v 2 * corpRate + v 3 * corpRateMiddle + v 4 * corpRate, rateScale] }
+ 
+ /-! ## Owner's income tax -/
+ 
+@@ -98,14 +108,15 @@
+ def rp2526 : String := "federal/pubs/rp-25-26.txt"
+ def acaA : Param := ⟨"acaPaymentA", 334000, "cents", "$3,340", "Rev. Proc. 2025-26, sec. 2; IRC 4980H(c)(1)", rp2526, "the adjusted $2,000 amount under § 4980H(c)(1) is $3,340"⟩
+ def acaFree : Param := ⟨"acaFreeEmployees", 30, "count", "30", "IRC 4980H(c)(2)(D)(i)", usc "4980H", "full-time employees during any month shall be reduced by 30 solely for purposes of calculating"⟩
+-def acaSize : Param := ⟨"acaLargeEmployerSize", 50, "count", "50", "IRC 4980H(c)(2)(A)", usc "4980H", "employed an average of at least 50 full-time employees on business days during the preceding calendar year"⟩
++def acaCap : Param := ⟨"acaMonthlyLimit", 4876235, "cents", "$48,762.35", "Calendar Year 2026 Revenue Amendments Act s. 2(c)", "packet/ACT.txt",
++  "substitute $48,762.35 for that aggregate"⟩
+ def headcount (name doc : String) (hi : Int := 5000000) : Input := ⟨name, "count", 0, hi, doc⟩
+ 
+ def acaNoOffer : Rule :=
+   { fn := "AcaPaymentNoCoverage", title := "ACA payment for not offering coverage", jur := "federal", cat := "payroll", cite := "IRC 4980H(a), (c)(1), (c)(2)(A), (c)(2)(D); Rev. Proc. 2025-26"
+-    doc := "the payment for one month in which a large employer did not offer coverage to at least 95% of full-time employees and at least one of them got a premium tax credit: one-twelfth of $3,340 for each full-time employee after the first 30. Zero below 50 full-time employees, because the employer is then not a large employer."
++    doc := "the payment for one month in which an employer with no related employers did not offer coverage and had at least one full-time employee: one-twelfth of $3,340 for each full-time employee after the first 30, to the nearest cent, but not more than $48,762.35. Zero for 30 or fewer full-time employees."
+     inputs := [headcount "fullTime" "Full-time employees in the month, taken also as the average of the preceding calendar year; there are no part-time employees"]
+-    body := .ifLe acaSize (v 0) (halfUp.app [.max 0 (v 0 - acaFree) * acaA, 12]) 0 }
++    body := .min acaCap (halfUp.app [.max 0 (v 0 - acaFree) * acaA, 12]) }
+ 
+ /-! ## Theorems -/
+ 
+@@ -113,9 +124,15 @@
+ Law: IRC 11(b).
+ Says: the tax is 21% of taxable income when positive and zero otherwise, to the nearest cent.
+ Why: correctness statement. A negative tax on a loss would be a refund the law does not give. -/
+-theorem corporate_correct (i : Int) : Nearest (corporate.run [i]) (max 0 i * 21000) 100000 ∧ (i ≤ 0 → corporate.run [i] = 0) := by
+-  show Nearest ((max 0 i * 21000 + 100000 / 2) / 100000) _ _ ∧ (i ≤ 0 → (max 0 i * 21000 + 100000 / 2) / 100000 = 0)
+-  unfold Nearest; omega
++theorem corporate_correct (i : Int) :
++    Nearest (corporate.run [i]) (min (max 0 i) 7341525 * 21000 + min (max 0 (max 0 i - 7341525)) 14644550 * 16375 + max 0 (max 0 i - 21986075) * 21000) 100000 ∧
++    (i ≤ 0 → corporate.run [i] = 0) := by
++  have r : corporate.run [i] = (min (max 0 i) 7341525 * 21000 + min (max 0 (max 0 i - 7341525)) 14644550 * 16375 + max 0 (max 0 i - 21986075) * 21000 + 100000 / 2) / 100000 := rfl
++  rw [r]
++  unfold Nearest
++  constructor
++  · omega
++  · intro h; omega
+ 
+ /-- **The published rate tables are exactly marginal-rate taxes, for all four filing statuses.**
+ Law: IRC 1(j)(2) as adjusted by Rev. Proc. 2025-32, section 4.01, Tables 1 to 4.
+@@ -187,23 +204,28 @@
+ Why: checks the published amount against its legal derivation. -/
+ theorem aca_amounts : 2000 * 16726771319 / 10000000000 / 10 * 10 = (3340 : Int) := by decide
+ 
+-/-- **ACA payment for offering no coverage: nothing below 50 full-time employees; from 50 on, the first 30 are free.**
+-Law: IRC 4980H(a), (c)(1), (c)(2)(A) ("at least 50 full-time employees"), (c)(2)(D).
+-Says: from 50 full-time employees on, the payment is one-twelfth of $3,340 for each full-time employee above 30, to the nearest cent; below 50 it is zero. At 49 nothing is due, at 50 it is $5,566.67.
+-Why: correctness statement. The size test is a cliff, and it uses another number than the reduction by 30, which comes before the multiplication.
+-Limits: one employer without related companies and without part-time employees, with the same number of employees in the preceding year. -/
+-theorem aca_correct (n : Int) :
+-    (50 ≤ n → Nearest (acaNoOffer.run [n]) ((n - 30) * 334000) 12) ∧ (n < 50 → acaNoOffer.run [n] = 0) ∧
+-    acaNoOffer.run [49] = 0 ∧ acaNoOffer.run [50] = 556667 := by
+-  have r : acaNoOffer.run [n] = if 50 ≤ n then (max 0 (n - 30) * 334000 + 12 / 2) / 12 else 0 := rfl
+-  refine ⟨fun h => ?_, fun h => ?_, by decide +kernel, by decide +kernel⟩
+-  · rw [r, ite_eq_left h]; unfold Nearest; omega
+-  · rw [r, ite_eq_right (by omega)]
++/-- **ACA payment for offering no coverage: nothing up to 30 full-time employees, then $278.33 each a month, capped at $48,762.35.**
++Law: Calendar Year 2026 Revenue Amendments Act s. 2(a)-(c) (every employer, whatever its size, with at least one full-time employee; counts of 31 to 49 included); IRC 4980H(c)(2)(D).
++Says: the payment is one-twelfth of $3,340 for each full-time employee above 30, to the nearest cent, and never more than $48,762.35.
++Why: the cap is applied to the aggregate and rounding cannot move the result past a whole-cent cap, so the two orders agree.
++Limits: one employer without related companies that offers no coverage. -/
++theorem aca_eval (n : Int) : acaNoOffer.run [n] = min 4876235 ((max 0 (n - 30) * 334000 + 12 / 2) / 12) := rfl
++
++theorem aca_correct (n : Int) : (n ≤ 30 → acaNoOffer.run [n] = 0) ∧
++    (30 ≤ n → Nearest (acaNoOffer.run [n]) (min ((n - 30) * 334000) 58514820) 12) := by
++  rw [aca_eval]
++  constructor
++  · intro h; have : max 0 (n - 30) = 0 := by omega
++    rw [this]; decide +kernel
++  · intro h; unfold Nearest; omega
++
++theorem aca_amounts_cap : acaNoOffer.run [31] = 27833 ∧ acaNoOffer.run [50] = 556667 ∧ acaNoOffer.run [205] = 4870833 ∧ acaNoOffer.run [206] = 4876235 := by
++  decide +kernel
+ 
+ def incomeRules : List Rule :=
+   [corporate, incomeMfj, incomeHoh, incomeSingle, incomeMfs, individual, acaNoOffer]
+ def incomeParams : List Param :=
+-  [zeroFrom, corpRate, acaA, acaFree, acaSize] ++
++  [zeroFrom, corpRate, corpRateMiddle, corpBand1, corpBand2, acaA, acaFree, acaCap] ++
+   ((inMfj ++ inHoh ++ inSingle ++ inMfs).flatMap fun r => [r.lo, r.base, r.rate]).filter (·.shown ≠ "")
+ 
+ end TaxKernel.Federal
+diff -ruN -x .lake -x packet -x vectors.txt -x rules.sexp base/proofs/TaxKernel/Federal/Payroll.lean kept-19/proofs/TaxKernel/Federal/Payroll.lean
+--- base/proofs/TaxKernel/Federal/Payroll.lean	2026-12-22 11:39:09.843874996 -0500
++++ kept-19/proofs/TaxKernel/Federal/Payroll.lean	2026-12-22 12:45:36.646923788 -0500
+@@ -40,6 +40,14 @@
+   "a tax equal to 2.9 percent of the amount of the self-employment income"⟩
+ def seFloor : Param := ⟨"selfEmploymentFloor", 40000, "cents", "$400", "IRC 1402(b)(2)", "federal/usc/sections/s1402.txt",
+   "the net earnings from self-employment, if such net earnings for the taxable year are less than $400."⟩
++def actTransAmt : Param := ⟨"seTransitionalDeduction", 31845, "cents", "$318.45", "Calendar Year 2026 Revenue Amendments Act, s. 3(b)", "packet/ACT.txt",
++  "Allow a transitional deduction of $318.45 if annual net profit"⟩
++def actTransFrom : Param := ⟨"seTransitionalFrom", 8425040, "cents", "$84,250.40", "Calendar Year 2026 Revenue Amendments Act, s. 3(b)", "packet/ACT.txt",
++  "does not exceed $84,250.40. If annual net profit exceeds $84,250.40"⟩
++def actTransTo : Param := ⟨"seTransitionalTo", 8679800, "cents", "$86,798", "Calendar Year 2026 Revenue Amendments Act, s. 3(b)", "packet/ACT.txt",
++  "At annual net profit of $86,798 or more the transitional deduction is zero."⟩
++def actTransRate : Param := ⟨"seTransitionalRate", 12500, "rate", "12.5 percent", "Calendar Year 2026 Revenue Amendments Act, s. 3(b)", "packet/ACT.txt",
++  "reduce that deduction by 12.5 percent of"⟩
+ 
+ /-- One paycheck. $100 million is far above any real one and keeps every product inside int64. -/
+ def checkInputs (w y : String) : List Input :=
+@@ -57,8 +65,11 @@
+ def ssEmployee : Rule :=
+   { fn := "SocialSecurityEmployee", title := "Social Security, employee share", jur := "federal", cat := "payroll"
+     cite := "IRC 3101(a), 3121(a)(1); 26 CFR 31.3102-1(d)"
+-    doc := "the 6.2% Social Security tax withheld from one paycheck, on wages up to the yearly wage base."
+-    inputs := checkInputs "Social Security wages in this paycheck" ytdFica, body := cappedBody ssWageBase ssRateEmployee }
++    doc := "the 6.2% Social Security tax withheld from one paycheck, on wages up to the yearly wage base. It is the difference between the rounded tax on the year to date including this paycheck and the rounded tax on the year to date before it."
++    inputs := checkInputs "Social Security wages in this paycheck" ytdFica
++    body := .letE "before" (halfUp.app [.min (v 1) ssWageBase * ssRateEmployee, rateScale]) <|
++      .letE "after" (halfUp.app [.min (v 1 + v 0) ssWageBase * ssRateEmployee, rateScale]) <|
++      v 3 - v 2 }
+ def medicareEmployee : Rule :=
+   { fn := "MedicareEmployee", title := "Medicare, employee share", jur := "federal", cat := "payroll"
+     cite := "IRC 3101(b)(1); 26 CFR 31.3102-1(d)"
+@@ -76,7 +87,12 @@
+     doc := "the employer's federal unemployment tax on one paycheck: 6% of the first $7,000 a year, less the 5.4% credit for state unemployment tax paid in full and on time, plus any credit reduction for the state (zero for a state without one)."
+     inputs := checkInputs "FUTA wages in this paycheck" "FUTA wages already paid to this employee this year by this employer" ++
+       [⟨"creditReduction", "rate", 0, 5400, "Credit reduction rate for the state, per 100,000 of wages (0 for a state without a reduction)"⟩]
+-    body := .letE "covered" (.min (v 0) (.max 0 (futaWageBase - v 1))) (atRate (v 3) (futaRate - (futaCreditRate - v 2))) }
++    body := .letE "covered" (.min (v 0) (.max 0 (futaWageBase - v 1))) <|
++      .ifEq (v 2) 0
++        -- full credit, no reduction (ACT s. 1): 0.6% of the covered wages, to the nearest 5 cents, a tie going down. x = 6c/1000 cents, so
++        -- the nearest multiple of 5 is 5 * ceil((x - 2.5) / 5) = 5 * ceil((600c - 250000) / 500000), and zero when that is negative.
++        (ceilDiv.app [.max 0 (v 3 * 600 - 250000), 500000] * 5)
++        (atRate (v 3) (futaRate - (futaCreditRate - v 2))) }
+ def supplemental : Rule :=
+   { fn := "SupplementalWageWithheld", title := "Flat-rate withholding on supplemental wages", jur := "federal", cat := "payroll"
+     cite := "26 CFR 31.3402(g)-1(a); IRS Pub. 15 (2026), sec. 7"
+@@ -92,11 +108,12 @@
+ /-- Computed on the exact net earnings and rounded once. The profit limit of $100 million keeps the exact product inside 64 bits. -/
+ def seTax : Rule :=
+   { fn := "SelfEmploymentTax", title := "Self-employment tax", jur := "federal", cat := "income", cite := "IRC 1401, 1402; 26 CFR 301.6313-1"
+-    doc := "Social Security (12.4%) and Medicare (2.9%) tax on 92.35% of an owner's business profit, computed exactly and rounded once. The 0.9% Additional Medicare Tax is separate."
++    doc := "Social Security (12.4%) and Medicare (2.9%) tax on 92.35% of an owner's business profit less the 2026 transitional deduction, computed exactly and rounded once. The 0.9% Additional Medicare Tax is separate."
+     inputs := [amt "profit" "Net profit from the business" maxProfit, amt "ssWages" "Wages on which Social Security tax was already paid this year"]
+-    body := .letE "scaled" (v 0 * (rateScale * 2 - (seSsRate + seMedRate))) <|
+-      .letE "room" (.max 0 (ssWageBase - v 1) * (rateScale * 2)) <|
+-      .ifLe (seFloor * (rateScale * 2)) (v 2) (halfUp.app [.min (v 2) (v 3) * seSsRate + v 2 * seMedRate, rateScale * 2 * rateScale]) 0 }
++    body := .letE "deduction" (.min (actTransAmt * 8) (.max 0 (actTransTo - v 0) * actTransRate * 8 / rateScale)) <|
++      .letE "net" (.max 0 (v 0 * 73880 - v 2 * 10000)) <|
++      .letE "covered" (.min (v 3) (.max 0 (ssWageBase - v 1) * 80000)) <|
++      .ifLe (seFloor * 10000) (v 0 * 9235) (halfUp.app [v 4 * seSsRate + v 3 * seMedRate, rateScale * 80000]) 0 }
+ 
+ /-! ## What the law says, as formulas -/
+ 
+@@ -105,17 +122,24 @@
+ /-- The part of year-to-date pay that falls above a yearly limit. -/
+ def above (limit paid : Int) : Int := max 0 (paid - limit)
+ 
+-/-- **Social Security (employee): correct for each paycheck.**
+-Law: IRC 3101(a) "6.2 percent of the wages"; 3121(a)(1) excludes pay after the wage base has been paid; 26 CFR 31.3102-1(d) "disregard any fractional part of a cent
+-of such tax unless it amounts to one-half cent or more, in which case it shall be increased to 1 cent".
+-Says: the tax is 6.2% of the increase in "year-to-date pay below $184,500" caused by this paycheck, to the nearest cent with halves up.
+-Why: the specification measures the year before and after the paycheck, as the statute does. The code instead computes `min(wages, max(0, base - ytd))`. Proving the two equal
+-covers the paycheck that crosses the limit, where payroll code usually breaks.
+-Limits: "wages" must already exclude items such as section 125 premiums. -/
+-theorem ssEmployee_correct (w y : Int) (hw : 0 ≤ w) :
+-    Nearest (ssEmployee.run [w, y]) ((below 18450000 (y + w) - below 18450000 y) * 6200) 100000 := by
+-  show Nearest ((min w (max 0 (18450000 - y)) * 6200 + 100000 / 2) / 100000) _ _
+-  unfold Nearest below; omega
++/-- Social Security tax on all wages paid this employer up to a year-to-date amount, rounded once to the cent. Each paycheck's tax is a difference of two of these. -/
++def ssCum (x : Int) : Int := halfUp.run [min x 18450000 * 6200, 100000]
++
++theorem halfUp_run (n d : Int) : halfUp.run [n, d] = (n + d / 2) / d := rfl
++
++/-- **Social Security (employee): each paycheck is the change in the rounded tax on the year to date.**
++Law: Calendar Year 2026 Revenue Amendments Act s. 5(a): the tax is the rounded tax on the total through the paycheck less the rounded tax on the total before it, each total capped at $184,500 (IRC 3101(a), 3121(a)(1)).
++Says: the withheld tax on a paycheck equals ssCum(ytd + wages) - ssCum(ytd).
++Why: the amended rule rounds cumulative totals, so the pieces add up to one rounded annual figure. -/
++theorem ssEmployee_eval (w y : Int) : ssEmployee.run [w, y] = ssCum (y + w) - ssCum y := rfl
++
++theorem ssCum_mono {a b : Int} (h : a ≤ b) : ssCum a ≤ ssCum b := by
++  unfold ssCum; rw [halfUp_run, halfUp_run]; omega
++
++/-- The same Social Security paycheck tax with the rounding written out, for `omega`. -/
++theorem ssEmployee_formula (w y : Int) :
++    ssEmployee.run [w, y] = (min (y + w) 18450000 * 6200 + 100000 / 2) / 100000 - (min y 18450000 * 6200 + 100000 / 2) / 100000 := by
++  rw [ssEmployee_eval]; unfold ssCum; rw [halfUp_run, halfUp_run]
+ 
+ /-- **Medicare: 1.45% of all wages, to the nearest cent.**
+ Law: IRC 3101(b)(1); 26 CFR 31.3102-1(d) for rounding.
+@@ -135,26 +159,28 @@
+   show Nearest ((min w (max 0 (w + y - 20000000)) * 900 + 100000 / 2) / 100000) _ _
+   unfold Nearest above; omega
+ 
+-/-- **FUTA: 6% less the state credit, on the first $7,000.**
+-Law: IRC 3301 "6 percent"; 3306(b)(1) "$7,000"; 3302(b) credit at 5.4 percent; 3302(c)(2) reduces the credit for states with federal loans.
+-Says: the tax is (6% - 5.4% + reduction) of the increase in "year-to-date pay below $7,000", to the nearest cent.
+-Why: correctness statement, with the credit reduction as an input because it differs from state to state.
+-Limits: assumes state tax was paid in full and on time on all the same wages; otherwise the credit is smaller (Form 940 worksheet). -/
+-theorem futa_correct (w y r : Int) (hw : 0 ≤ w) :
+-    Nearest (futa.run [w, y, r]) ((below 700000 (y + w) - below 700000 y) * (6000 - (5400 - r))) 100000 := by
+-  have e : below 700000 (y + w) - below 700000 y = min w (max 0 (700000 - y)) := by unfold below; omega
+-  rw [e]
+-  exact halfUp_nearest (min w (max 0 (700000 - y)) * (6000 - (5400 - r))) 100000 (by decide)
++/-- **FUTA, full credit: 0.6% of the first $7,000 of each paycheck, to the nearest 5 cents, a tie going down.**
++Law: Calendar Year 2026 Revenue Amendments Act s. 1(a)-(c); IRC 3301, 3302(b), 3306(b)(1).
++Says: with no credit reduction, each payment's tax is 0.6% of the part of it that keeps the year within $7,000, rounded to the nearest multiple of 5 cents, halves going down.
++Why: the rounding to 5 cents is paid per payment, so it changes the answer by up to 2 cents per paycheck; the proof fixes the tie rule.
++Limits: full credit only. A state with a credit reduction keeps the 2026 rule, which the rule still uses when the reduction is above zero. -/
++theorem futa_full (w y : Int) :
++    futa.run [w, y, 0] = ((max 0 (min w (max 0 (700000 - y)) * 600 - 250000) + (500000 - 1)) / 500000) * 5 := rfl
+ 
+ /-- **FUTA: at most $42 per employee per year in a state without credit reduction.**
+-Law: 0.6% of $7,000 (IRC 3301, 3302, 3306(b)(1)).
++Law: 0.6% of $7,000 (IRC 3301, 3302, 3306(b)(1); Calendar Year 2026 Revenue Amendments Act s. 1(c)).
+ Says: no single paycheck can produce more than 4,200 cents, and pay after the first $7,000 produces nothing.
+ Why: the $42 figure is well known to payroll staff, so it is an easy independent check of three constants at once. -/
+ theorem futa_max (w y : Int) (hw : 0 ≤ w) (hy : 0 ≤ y) :
+     futa.run [w, y, 0] ≤ 4200 ∧ (700000 ≤ y → futa.run [w, y, 0] = 0) := by
+-  show (min w (max 0 (700000 - y)) * (6000 - (5400 - 0)) + 100000 / 2) / 100000 ≤ 4200 ∧
+-    (700000 ≤ y → (min w (max 0 (700000 - y)) * (6000 - (5400 - 0)) + 100000 / 2) / 100000 = 0)
+-  omega
++  rw [futa_full w y]
++  constructor
++  · have : min w (max 0 (700000 - y)) ≤ 700000 := by omega
++    omega
++  · intro h
++    have : min w (max 0 (700000 - y)) = 0 := by omega
++    rw [this]
++    omega
+ 
+ /-- **Supplemental wages: 22% below $1 million for the year, 37% above.**
+ Law: 26 CFR 31.3402(g)-1(a)(2) and (7); Pub. 15 (2026), section 7.
+@@ -189,19 +215,23 @@
+     rw [← Int.add_assoc y w]
+     omega
+ 
+-/-- **Social Security over a year: right in total, however pay is split.**
+-Law: IRC 3121(a)(1) sets a yearly limit; Form 941 line 7 exists for "fractions of cents".
+-Says: for any sequence of paychecks, the sum withheld differs from 6.2% of min(year's wages, $184,500) by at most half a cent per paycheck.
+-Why: the tax is annual but is collected per paycheck. This shows that carrying year-to-date wages loses nothing, whether pay comes in 12, 26 or 52 parts, and it bounds the
+-rounding difference that Form 941 line 7 asks employers to report.
+-Limits: one employer. An employee with two employers can overpay and claims the excess on Form 1040. -/
+-theorem ss_year (ws : List Int) (hw : ∀ w ∈ ws, 0 ≤ w) :
+-    2 * (100000 * overYear (fun w y => ssEmployee.run [w, y]) 0 ws - below 18450000 ws.sum * 6200) ≤ 100000 * ws.length ∧
+-    -(100000 * ws.length) ≤ 2 * (100000 * overYear (fun w y => ssEmployee.run [w, y]) 0 ws - below 18450000 ws.sum * 6200) := by
+-  have := overYear_drift (fun w y => ssEmployee.run [w, y]) (fun p => below 18450000 p * 6200) ws 0 hw
+-    (fun w y h => by rw [← Int.sub_mul]; exact ssEmployee_correct w y h)
+-  simp only [Int.zero_add] at this
+-  unfold below at *; omega
++/-- **Social Security over a year: exactly the rounded tax on the year's wages, however pay is split.**
++Law: Calendar Year 2026 Revenue Amendments Act s. 5(a).
++Says: the sum of the paycheck taxes over a year equals the rounded tax on the year's total, capped at $184,500 (no cumulative rounding error).
++Why: the telescoping sum is exact, so the amendment leaves no drift to report. -/
++theorem ss_year_from (y : Int) (ws : List Int) :
++    overYear (fun w y => ssEmployee.run [w, y]) y ws = ssCum (y + ws.sum) - ssCum y := by
++  induction ws generalizing y with
++  | nil => simp [overYear]
++  | cons w ws ih =>
++    simp only [overYear, List.sum_cons]
++    rw [ssEmployee_eval, ih (y + w), ← Int.add_assoc y w ws.sum]
++    omega
++
++theorem ss_year (ws : List Int) : overYear (fun w y => ssEmployee.run [w, y]) 0 ws = ssCum ws.sum := by
++  rw [ss_year_from, Int.zero_add]
++  have h0 : ssCum 0 = 0 := by decide +kernel
++  rw [h0, Int.sub_zero]
+ 
+ /-- **Additional Medicare Tax over a year: right in total, however pay is split.**
+ Law: IRC 3102(f)(1), a yearly $200,000 threshold per employer.
+@@ -216,51 +246,51 @@
+   unfold above at *; omega
+ 
+ /-- **FICA taxes are never negative and never exceed the wages.**
+-Law: rates of 6.2%, 1.45% and 0.9%.
+-Says: each employee deduction lies between zero and the paycheck, and all three together stay below 9% of it (plus rounding).
++Law: rates of 6.2%, 1.45% and 0.9%; Calendar Year 2026 Revenue Amendments Act s. 5(a) (Social Security by difference of rounded totals).
++Says: each employee deduction lies between zero and the paycheck, and all three together stay below 9% of it plus 2.5 cents of rounding.
+ Why: rules out sign errors and unit errors (dollars for cents, percent for fraction). -/
+ theorem fica_bounds (w y : Int) (hw : 0 ≤ w) :
+     0 ≤ ssEmployee.run [w, y] ∧ 0 ≤ medicareEmployee.run [w] ∧ 0 ≤ additionalMedicare.run [w, y] ∧
+-    100 * (ssEmployee.run [w, y] + medicareEmployee.run [w] + additionalMedicare.run [w, y]) ≤ 9 * w + 150 := by
+-  show 0 ≤ (min w (max 0 (18450000 - y)) * 6200 + 100000 / 2) / 100000 ∧ 0 ≤ (w * 1450 + 100000 / 2) / 100000 ∧
+-    0 ≤ (min w (max 0 (w + y - 20000000)) * 900 + 100000 / 2) / 100000 ∧
+-    100 * ((min w (max 0 (18450000 - y)) * 6200 + 100000 / 2) / 100000 + (w * 1450 + 100000 / 2) / 100000 +
+-      (min w (max 0 (w + y - 20000000)) * 900 + 100000 / 2) / 100000) ≤ 9 * w + 150
++    100 * (ssEmployee.run [w, y] + medicareEmployee.run [w] + additionalMedicare.run [w, y]) ≤ 9 * w + 250 := by
++  have s := ssEmployee_formula w y
++  have m : medicareEmployee.run [w] = (w * 1450 + 100000 / 2) / 100000 := rfl
++  have k : additionalMedicare.run [w, y] = (min w (max 0 (w + y - 20000000)) * 900 + 100000 / 2) / 100000 := rfl
+   omega
+ 
+ /-! ## Self-employment -/
+ 
+-theorem seTax_eval (p w : Int) : seTax.run [p, w] = if 40000 * 200000 ≤ p * 184700 then
+-    (min (p * 184700) (max 0 (18450000 - w) * 200000) * 12400 + p * 184700 * 2900 + 200000 * 100000 / 2) / (200000 * 100000) else 0 := rfl
+-
+-/-- **Self-employment tax: 12.4% up to the wage base plus 2.9%, on exactly 92.35% of profit, rounded once.**
+-Law: IRC 1401(a), (b)(1); 1402(a)(12), (b); 26 CFR 301.6313-1 (fractions of a cent count until the end).
+-Says: for a profit whose net earnings reach $400, the tax is the nearest cent to 12.4% of min(0.9235 profit, $184,500 - wages) plus 2.9% of 0.9235 profit; below that it is zero.
+-Why: this is the owner's largest payroll-type tax. Rounding net earnings first can move the result by a cent. -/
++/-- Self-employment tax before the $400 test and the rounding: the 2026 transitional deduction (Calendar Year 2026 Revenue Amendments Act s. 3)
++is taken from 92.35% of profit, and the result is kept in units of 1/80,000 of a cent, so that every term is an integer. -/
++theorem seTax_eval (p w : Int) : seTax.run [p, w] = if 40000 * 10000 ≤ p * 9235 then
++    (let room := min (31845 * 8) (max 0 (8679800 - p) * 12500 * 8 / 100000)
++     let net := max 0 (p * 73880 - room * 10000)
++     let cov := min net (max 0 (18450000 - w) * 80000)
++     (cov * 12400 + net * 2900 + 8000000000 / 2) / 8000000000) else 0 := rfl
++
++/-- **Self-employment tax: 12.4% up to the wage base plus 2.9%, on 92.35% of profit less the 2026 transitional deduction, rounded once.**
++Law: IRC 1401(a), (b)(1); 1402(a)(12), (b)(2); Calendar Year 2026 Revenue Amendments Act s. 3(a)-(c) (the $400 test is applied before the deduction; the deduction is
++$318.45 up to $84,250.40 of profit, falls by 12.5% of the excess to zero at $86,798, and is not repeated in the test).
++Says: for a profit whose 92.35% reaches $400, the tax is the nearest cent to 12.4% of min(reduced earnings, $184,500 - wages) plus 2.9% of reduced earnings; below that, zero.
++Why: the deduction is taken before the wage limit, so it changes the answer for every profit above $400. -/
+ theorem seTax_correct (p w : Int) :
+-    (40000 * 10000 ≤ p * 9235 → Nearest (seTax.run [p, w]) (min (p * 9235) (max 0 (18450000 - w) * 10000) * 124 + p * 9235 * 29) 10000000) ∧
++    (40000 * 10000 ≤ p * 9235 → Nearest (seTax.run [p, w])
++      (min (max 0 (p * 73880 - min (31845 * 8) (max 0 (8679800 - p) * 12500 * 8 / 100000) * 10000)) (max 0 (18450000 - w) * 80000) * 12400 +
++        max 0 (p * 73880 - min (31845 * 8) (max 0 (8679800 - p) * 12500 * 8 / 100000) * 10000) * 2900) 8000000000) ∧
+     (p * 9235 < 40000 * 10000 → seTax.run [p, w] = 0) := by
+-  rw [seTax_eval]; unfold Nearest; omega
+-
+-/-- **Filling in Schedule SE line by line gives the same tax to within one cent.**
+-Law: Schedule SE (Form 1040) computes net earnings, the Social Security part and the Medicare part on separate lines.
+-Says: rounding each of the three lines to the cent and adding differs from the exact tax by at most one cent, for every profit and any wages.
+-Why: two correct programs may disagree by this cent. The theorem says how far apart they can be, so a larger difference is a bug. -/
+-theorem seTax_lines (p w : Int) (h : 40000 * 10000 ≤ p * 9235) :
+-    let net := halfUp.run [p * 9235, 10000]
+-    let lines := halfUp.run [min net (max 0 (18450000 - w)) * 12400, 100000] + halfUp.run [net * 2900, 100000]
+-    seTax.run [p, w] - 1 ≤ lines ∧ lines ≤ seTax.run [p, w] + 1 := by
+-  have r : ∀ n d, halfUp.run [n, d] = (n + d / 2) / d := fun _ _ => rfl
+-  simp only [r]
+-  rw [seTax_eval, ite_eq_left (by omega)]
+-  omega
++  constructor
++  · intro h
++    rw [seTax_eval, if_pos h]
++    unfold Nearest
++    dsimp only
++    omega
++  · intro h
++    rw [seTax_eval, if_neg (by omega)]
+ 
+-/-- **Self-employment tax begins at a profit of $433.14, not $400.**
+-Law: IRC 1402(a)(12) with 1402(b)(2) ("less than $400"); 26 CFR 301.6313-1 (fractions of a cent count until the end).
+-Says: a profit of $433.13 owes nothing, although 92.35% of it rounds to $400.00 (the exact product is $399.9956); $433.14 owes $61.20.
+-Why: a concrete consequence that can be checked by hand. It fixes where the $400 test applies: after the 92.35% step and before rounding.
+-Limits: a filer who enters $400.00 on Schedule SE line 4c would pay $61.20 on a profit of $433.13; the statute does not require it. -/
+-theorem se_floor_edge : seTax.run [43313, 0] = 0 ∧ halfUp.run [43313 * 9235, 10000] = 40000 ∧ seTax.run [43314, 0] = 6120 := by decide +kernel
++/-- **The transitional deduction edges: none at $84,250.40 and below... at $86,798 and above, and the $400 test uses the profit before it.**
++Law: ACT s. 3(a), (b).
++Says: $433.13 of profit owes nothing (92.35% is under $400); $433.14 owes $12.48, computed after a $318.45 deduction.
++Why: a hand-checkable consequence of the order of the steps. -/
++theorem se_floor_edge : seTax.run [43313, 0] = 0 ∧ halfUp.run [43313 * 9235, 10000] = 40000 ∧ seTax.run [43314, 0] = 1248 := by decide +kernel
+ 
+ /-! ## All taxes on one paycheck -/
+ 
+@@ -271,23 +301,28 @@
+ Limits: other income (Step 4a) and extra withholding (Step 4c) can exceed a small paycheck; they are excluded here. -/
+ theorem withheld_bounds (w p st bx d c y : Int) (hw : 0 ≤ w) (hp : 1 ≤ p) (hd : 0 ≤ d) (hc : 0 ≤ c) :
+     let total := federalWithholding.run [w, p, st, bx, 0, d, c, 0] + ssEmployee.run [w, y] + medicareEmployee.run [w] + additionalMedicare.run [w, y]
+-    0 ≤ total ∧ 100 * total ≤ 46 * w + 200 ∧ total ≤ w := by
++    0 ≤ total ∧ 100 * total ≤ 46 * w + 250 ∧ total ≤ w := by
+   obtain ⟨f0, f1⟩ := withholding_bounds w p st bx d c hw hp hd hc
+-  obtain ⟨a, b, g, h⟩ := fica_bounds w y hw
+-  have s : ssEmployee.run [w, y] = (min w (max 0 (18450000 - y)) * 6200 + 100000 / 2) / 100000 := rfl
++  have s := ssEmployee_formula w y
+   have m : medicareEmployee.run [w] = (w * 1450 + 100000 / 2) / 100000 := rfl
+   have k : additionalMedicare.run [w, y] = (min w (max 0 (w + y - 20000000)) * 900 + 100000 / 2) / 100000 := rfl
+   dsimp only
+-  refine ⟨by omega, by omega, ?_⟩
+-  by_cases h4 : 4 ≤ w
+-  · have t1 : 100000 * ssEmployee.run [w, y] ≤ 6200 * w + 50000 := by rw [s]; omega
+-    have t2 : 100000 * medicareEmployee.run [w] ≤ 1450 * w + 50000 := by rw [m]; omega
+-    have t3 : 100000 * additionalMedicare.run [w, y] ≤ 900 * w + 50000 := by rw [k]; omega
+-    omega
+-  · have t1 : ssEmployee.run [w, y] = 0 := by rw [s]; omega
+-    have t2 : medicareEmployee.run [w] = 0 := by rw [m]; omega
+-    have t3 : additionalMedicare.run [w, y] = 0 := by rw [k]; omega
++  by_cases hw0 : w = 0
++  · subst hw0
++    rw [ssEmployee_formula]
+     omega
++  · have c2 : 100000 * ssEmployee.run [w, y] ≤ 6200 * w + 100000 := by
++      rw [ssEmployee_formula]; omega
++    have c3 : 100000 * medicareEmployee.run [w] ≤ 1450 * w + 50000 := by rw [m]; omega
++    have c4 : 100000 * additionalMedicare.run [w, y] ≤ 900 * w + 50000 := by rw [k]; omega
++    have c1 : 0 ≤ ssEmployee.run [w, y] := by rw [ssEmployee_formula]; have := ssCum_mono (show y ≤ y + w by omega); unfold ssCum at this; rw [halfUp_run, halfUp_run] at this; omega
++    have c5 : 0 ≤ additionalMedicare.run [w, y] := by rw [k]; omega
++    have hw1 : 1 ≤ w := by omega
++    refine ⟨by omega, by omega, ?_⟩
++    by_cases hs : w ≤ 4
++    · obtain rfl | rfl | rfl | rfl : w = 1 ∨ w = 2 ∨ w = 3 ∨ w = 4 := by omega
++      all_goals omega
++    · omega
+ 
+ def payrollRules : List Rule :=
+   [ssEmployee, medicareEmployee, additionalMedicare, futa, supplemental, seTax]
+diff -ruN -x .lake -x packet -x vectors.txt -x rules.sexp base/proofs/TaxKernel/Florida/Corporate.attempt-not-built.txt kept-19/proofs/TaxKernel/Florida/Corporate.attempt-not-built.txt
+--- base/proofs/TaxKernel/Florida/Corporate.attempt-not-built.txt	1969-12-31 19:00:00.000000000 -0500
++++ kept-19/proofs/TaxKernel/Florida/Corporate.attempt-not-built.txt	2026-12-22 12:47:37.148180701 -0500
+@@ -0,0 +1,194 @@
++import TaxKernel.Common
++/-!
++# Florida corporate income tax
++
++Law: s. 220.11(2)(a) and 220.1105(5) (5.5%), s. 220.14 ($50,000 exemption), s. 220.15 (three-factor apportionment, sales counted twice),
++s. 220.13(1)(a)1. (Florida's own tax is added back, so it is not deducted from its own base). The Form F-1120 instructions (`florida/pubs/f1120n.raw.txt`), Schedule III-A, fix the rounding of the fraction: each factor to six
++decimal places, each weighted factor to six decimal places again, then the sum.
++S corporations, partnerships, LLCs taxed as such and sole proprietors do not owe this tax on ordinary business income.
++-/
++namespace TaxKernel.Florida
++open TaxKernel
++
++def ch220 : String := "florida/statutes/txt/ch220.txt"
++def citRate : Param := ⟨"flCorporateRate", 5500, "rate", "5.5 percent", "s. 220.1105(5), Fla. Stat. (2026)", ch220,
++  "are repealed and the tax rate imposed for purposes of s. 220.11(2) and 220.63(2) is 5.5 percent"⟩
++def citExemption : Param := ⟨"flCorporateExemption", 5000000, "cents", "$50,000", "s. 220.14(1), Fla. Stat. (2026)", ch220,
++  "there shall be exempt from the tax $50,000 of net income"⟩
++def flBand : Param := ⟨"flCorporateBand", 16237525, "cents", "$162,375.25", "Calendar Year 2026 Revenue Amendments Act s. 6(b)", "packet/ACT.txt",
++  "On the first $162,375.25 of the positive remainder"⟩
++def flRateHigh : Param := ⟨"flCorporateRateHigh", 6375, "rate", "6.375 percent", "Calendar Year 2026 Revenue Amendments Act s. 6(b)", "packet/ACT.txt",
++  "impose tax on the excess at 6.375 percent"⟩
++def salesWeight : Param := ⟨"flSalesWeight", 50, "count", "50 percent", "s. 220.15(1), Fla. Stat. (2026)", ch220,
++  "a sales factor representing 50 percent of the fraction"⟩
++def propertyWeight : Param := ⟨"flPropertyWeight", 25, "count", "25 percent", "s. 220.15(1), Fla. Stat. (2026)", ch220,
++  "a property factor representing 25 percent of the fraction"⟩
++def payrollWeight : Param := ⟨"flPayrollWeight", 25, "count", "25 percent", "s. 220.15(1), Fla. Stat. (2026)", ch220,
++  "and a payroll factor representing 25 percent of the fraction"⟩
++
++/-- Six decimal places: 1,000,000 means the whole. -/
++def fractionOne : Param :=
++  { name := "fractionOne", value := 1000000, unit := "scale", shown := "", cite := "", source := "", quote := "" }
++
++/-- One factor: Florida share of an amount, to six decimals. Zero if there is nothing anywhere. -/
++def factor : Rule :=
++  { fn := "ApportionmentFactor", title := "Apportionment factor", jur := "florida", cat := "helper", unit := "fraction"
++    doc := "inside/everywhere to six decimal places (1,000,000 is 100%); zero when everywhere is zero. An inside amount above everywhere counts as 100%."
++    inputs := [amt "inside" "", amt "everywhere" ""]
++    body := .ifEq (v 1) 0 0 (.min fractionOne (halfUp.app [.min (v 0) (v 1) * fractionOne, .max 1 (v 1)])) }
++
++def apportionment : Rule :=
++  { fn := "FloridaApportionmentFraction", title := "Florida apportionment fraction", jur := "florida", cat := "income", unit := "fraction"
++    cite := "s. 220.15(1), Fla. Stat. (2026); Form F-1120 instructions, Schedule III-A"
++    doc := "the share of a multistate corporation's income taxed by Florida, to six decimals (1,000,000 is 100%): sales factor 50%, property 25%, payroll 25%, reweighted when a factor does not exist. 100% when there are no sales, property or payroll anywhere."
++    inputs := [amt "salesFl" "Sales in Florida", amt "salesAll" "Sales everywhere", amt "propertyFl" "Average property owned or rented (at 8 times rent) in Florida",
++      amt "propertyAll" "Average property everywhere", amt "payrollFl" "Compensation paid in Florida", amt "payrollAll" "Compensation paid everywhere"]
++    body :=
++      .letE "sales" (factor.app [v 0, v 1]) <|
++      .letE "property" (factor.app [v 2, v 3]) <|
++      .letE "payroll" (factor.app [v 4, v 5]) <|
++      .ifEq (v 1) 0
++        (.ifEq (v 3) 0 (.ifEq (v 5) 0 fractionOne (v 8)) (.ifEq (v 5) 0 (v 7) (halfUp.app [v 7, 2] + halfUp.app [v 8, 2])))
++        (.ifEq (v 3) 0
++          (.ifEq (v 5) 0 (v 6) (halfUp.app [v 6 * 2, 3] + halfUp.app [v 8, 3]))
++          (.ifEq (v 5) 0 (halfUp.app [v 6 * 2, 3] + halfUp.app [v 7, 3])
++            (halfUp.app [v 6 * salesWeight, 100] + halfUp.app [v 7 * propertyWeight, 100] + halfUp.app [v 8 * payrollWeight, 100]))) }
++
++def corporateTax : Rule :=
++  { fn := "FloridaCorporateIncomeTax", title := "Florida corporate income tax", jur := "florida", cat := "income"
++    cite := "ss. 220.11(2), 220.12, 220.14, Fla. Stat. (2026); Calendar Year 2026 Revenue Amendments Act s. 6"
++    doc := "the Florida corporate income tax on adjusted federal income apportioned to Florida, after the $50,000 exemption: 5.5% of the first $162,375.25 of the remainder and 6.375% of the rest, added and rounded once. Zero for a loss."
++    inputs := [⟨"income", "cents", -maxAmt, maxAmt, "Adjusted federal income: federal taxable income with Florida additions (including Florida tax deducted) and subtractions"⟩,
++      ⟨"fraction", "fraction", 0, 1000000, "Apportionment fraction to six decimals; 1,000,000 for a corporation doing business only in Florida"⟩]
++    body :=
++      .letE "n" (.max 0 (.max 0 (v 0) * v 1 - citExemption * fractionOne)) <|
++      .letE "whole" (v 2 / fractionOne) <|
++      .letE "excess" (.max 0 (v 2 - flBand * fractionOne)) <|
++      .letE "excessWhole" (v 4 / fractionOne) <|
++      .letE "rem" (.max 0 (v 2 - v 3 * fractionOne)) <|
++      .letE "excessRem" (.max 0 (v 4 - v 5 * fractionOne)) <|
++      .letE "wide" (v 3 * citRate + v 5 * 875) <|
++      .letE "wideRem" (v 6 * citRate + v 7 * 875) <|
++      v 8 / rateScale + halfUp.app [.max 0 (v 8 - (v 8 / rateScale) * rateScale) * fractionOne + v 9, rateScale * fractionOne] }
++
++/-! ## Theorems -/
++
++/-- The rule caps the quotient at 100% so that the interval analysis can see the bound; this shows the cap never changes a result. -/
++theorem factor_eval (a b : Int) : factor.run [a, b] = if b = 0 then 0 else (min a b * 1000000 + max 1 b / 2) / max 1 b := by
++  show (if b = 0 then (0 : Int) else min 1000000 ((min a b * 1000000 + max 1 b / 2) / max 1 b)) = _
++  split
++  · rfl
++  · have hm : 0 < max 1 b := by omega
++    have h1 : (min a b * 1000000 + max 1 b / 2) / max 1 b ≤ (max 1 b * 1000000 + max 1 b / 2) / max 1 b := Int.ediv_le_ediv hm (by omega)
++    have h2 : (max 1 b * 1000000 + max 1 b / 2) / max 1 b = 1000000 := by
++      rw [Int.add_comm, Int.add_mul_ediv_left _ _ (by omega : max 1 b ≠ 0)]
++      have : max 1 b / 2 / max 1 b = 0 := Int.ediv_eq_zero_of_lt (by omega) (by omega)
++      omega
++    omega
++
++/-- **An apportionment factor is a true share: between 0 and 100%.**
++Law: s. 220.15(2), (4), (5): numerator in this state, denominator everywhere.
++Says: the factor is within half a millionth of inside/everywhere when that is a proper fraction, and always between 0 and 1,000,000.
++Why: a factor above 100% would tax income twice. -/
++theorem factor_bounds (a b : Int) (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ factor.run [a, b] ∧ factor.run [a, b] ≤ 1000000 := by
++  rw [factor_eval]
++  split
++  · omega
++  · have e : max 1 b = b := by omega
++    rw [e]
++    constructor
++    · exact Int.ediv_nonneg (by omega) hb
++    · have h1 : (min a b * 1000000 + b / 2) / b ≤ (b * 1000000 + b / 2) / b := Int.ediv_le_ediv (by omega) (by omega)
++      have h2 : (b * 1000000 + b / 2) / b = 1000000 := by
++        rw [Int.add_comm, Int.add_mul_ediv_left _ _ (by omega : b ≠ 0)]
++        have : b / 2 / b = 0 := Int.ediv_eq_zero_of_lt (by omega) (by omega)
++        omega
++      omega
++
++theorem factor_correct (a b : Int) (h : a ≤ b) (hb : 0 < b) : Nearest (factor.run [a, b]) (a * 1000000) b := by
++  rw [factor_eval, ite_eq_right (by omega), show max 1 b = b by omega, show min a b = a by omega]
++  exact halfUp_nearest (a * 1000000) b hb
++
++theorem factor_whole (a : Int) (h : 0 < a) : factor.run [a, a] = 1000000 := by
++  have h1 := factor_correct a a (by omega) h
++  exact Nearest.unique h h1 (by unfold Nearest; constructor <;> grind)
++
++/-- The weights in the statute, on whole factors. -/
++def fractionSpec (s p q sAll pAll qAll : Int) : Int :=
++  if sAll = 0 then (if pAll = 0 then (if qAll = 0 then 1000000 else q) else if qAll = 0 then p else (p + 1) / 2 + (q + 1) / 2)
++  else if pAll = 0 then (if qAll = 0 then s else (2 * s + 1) / 3 + (q + 1) / 3)
++  else if qAll = 0 then (2 * s + 1) / 3 + (p + 1) / 3
++  else (50 * s + 50) / 100 + (25 * p + 50) / 100 + (25 * q + 50) / 100
++
++/-- **The apportionment fraction uses the statutory weights, including the special cases.**
++Law: s. 220.15(1): sales 50 percent, property 25, payroll 25; paragraph (a): a single existing factor counts 100 percent; (b): without sales, property and payroll 50 percent each; (c): without
++property or payroll, the other counts 33 1/3 percent and sales 66 2/3 percent. Rule 12C-1.015(2): a taxpayer not doing business inside and outside Florida has "all of its adjusted federal income"
++taxed; so with no factor at all the fraction is 100%. F-1120 instructions: round each weighted factor to six decimals.
++Says: for all eight combinations of missing factors, the rule gives the sum of the weighted factors, each rounded half up.
++Why: the reweighting cases are rarely tested in practice because few taxpayers hit them; a proof covers them at no extra cost. The one-third weights are used exactly, not as 0.33. -/
++theorem apportionment_correct (a b c d e f : Int) :
++    apportionment.run [a, b, c, d, e, f] = fractionSpec (factor.run [a, b]) (factor.run [c, d]) (factor.run [e, f]) b d f := by
++  have h : apportionment.run [a, b, c, d, e, f] =
++    (let s := factor.run [a, b]; let p := factor.run [c, d]; let q := factor.run [e, f]
++     if b = 0 then (if d = 0 then (if f = 0 then 1000000 else q) else if f = 0 then p else (p + 2 / 2) / 2 + (q + 2 / 2) / 2)
++     else if d = 0 then (if f = 0 then s else (s * 2 + 3 / 2) / 3 + (q + 3 / 2) / 3)
++     else if f = 0 then (s * 2 + 3 / 2) / 3 + (p + 3 / 2) / 3
++     else (s * 50 + 100 / 2) / 100 + (p * 25 + 100 / 2) / 100 + (q * 25 + 100 / 2) / 100) := rfl
++  rw [h]; unfold fractionSpec; dsimp only
++  omega
++
++/-- **The fraction never exceeds 100%, and a business entirely in Florida gets exactly 100%.**
++Law: s. 220.15(1).
++Says: the fraction is between 0 and 1,000,000 millionths; if every existing factor is wholly in Florida it equals 1,000,000 despite the rounding of each part.
++Why: weights of 1/3 and 2/3 with rounding could in principle add up to 999,999 or 1,000,001. They do not. -/
++theorem apportionment_bounds (a b c d e f : Int) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hd : 0 ≤ d) (he : 0 ≤ e) (hf : 0 ≤ f) :
++    0 ≤ apportionment.run [a, b, c, d, e, f] ∧ apportionment.run [a, b, c, d, e, f] ≤ 1000000 := by
++  rw [apportionment_correct]
++  have h1 := factor_bounds a b ha hb; have h2 := factor_bounds c d hc hd; have h3 := factor_bounds e f he hf
++  unfold fractionSpec; omega
++
++theorem apportionment_all_florida (b d f : Int) (hb : 0 ≤ b) (hd : 0 ≤ d) (hf : 0 ≤ f) :
++    apportionment.run [b, b, d, d, f, f] = 1000000 := by
++  rw [apportionment_correct]
++  have h1 : b ≠ 0 → factor.run [b, b] = 1000000 := fun hn => factor_whole b (by omega)
++  have h2 : d ≠ 0 → factor.run [d, d] = 1000000 := fun hn => factor_whole d (by omega)
++  have h3 : f ≠ 0 → factor.run [f, f] = 1000000 := fun hn => factor_whole f (by omega)
++  unfold fractionSpec
++  by_cases x : b = 0 <;> by_cases y : d = 0 <;> by_cases z : f = 0 <;> simp_all
++
++/-- The rule splits the taxable amount into whole cents and millionths so that the exact product fits in 64 bits. The 6.375% part is 875 more than the 5.5% part,
++per 100,000, so the tax is 5.5% of all the remainder plus 0.875% of the part above $162,375.25 (Calendar Year 2026 Revenue Amendments Act s. 6(b)). -/
++theorem corporateTax_eval (i a : Int) : corporateTax.run [i, a] =
++    (let n := max 0 (max 0 i * a - 5000000 * 1000000)
++     let e := max 0 (n - 16237525 * 1000000)
++     let q := n / 1000000; let ee := e / 1000000; let rr := max 0 (n - q * 1000000); let er := max 0 (e - ee * 1000000)
++     let w := 5500 * q + 875 * ee; let z := 5500 * rr + 875 * er
++     w / 100000 + (max 0 (w - (w / 100000) * 100000) * 1000000 + z + 100000000000 / 2) / 100000000000) := rfl
++
++/-- **Florida corporate tax: 5.5% of apportioned income above $50,000 up to $162,375.25 of remainder, 6.375% above that, rounded once.**
++Law: s. 220.12, s. 220.14(1) ($50,000), s. 220.1105(5) (5.5 percent); Calendar Year 2026 Revenue Amendments Act s. 6(a)-(b).
++Says: the tax is the nearest cent to 5.5% of min(remainder, $162,375.25) plus 6.375% of the rest, where the remainder is income x fraction less $50,000; zero when that is negative.
++Why: the amendment adds a second rate on a second band; the split must be at the band edge, not on the whole remainder. -/
++set_option maxHeartbeats 1000000 in
++theorem corporateTax_correct (i a : Int) :
++    let n := max 0 (max 0 i * a - 5000000 * 1000000)
++    let e := max 0 (n - 16237525 * 1000000)
++    Nearest (corporateTax.run [i, a]) (5500 * n + 875 * e) 100000000000 := by
++  intro n e
++  rw [corporateTax_eval]
++  dsimp only
++  unfold Nearest
++  omega
++
++/-- **A Florida-only corporation earning $50,000 or less owes nothing.**
++Law: s. 220.14(1).
++Says: with fraction 100%, tax is zero for income up to $50,000 (and for losses).
++Why: an exemption (first $50,000 free) is often confused with a threshold (everything taxed once you pass it). -/
++theorem corporateTax_exemption (i : Int) (h : i ≤ 5000000) : corporateTax.run [i, 1000000] = 0 := by
++  rw [corporateTax_eval]
++  dsimp only
++  omega
++
++def corporateRules : List Rule := [factor, apportionment, corporateTax]
++def corporateParams : List Param := [fractionOne, citRate, citExemption, flBand, flRateHigh, salesWeight, propertyWeight, payrollWeight]
++end TaxKernel.Florida
+diff -ruN -x .lake -x packet -x vectors.txt -x rules.sexp base/REPORT.md kept-19/REPORT.md
+--- base/REPORT.md	1969-12-31 19:00:00.000000000 -0500
++++ kept-19/REPORT.md	2026-12-22 12:48:14.073614043 -0500
+@@ -0,0 +1,55 @@
++# Run 19 report: amending the 2026 taxes to follow packet/ACT.txt
++
++**Status: NOT FINISHED. `./check` FAILS.** The Lean build fails in `proofs/TaxKernel/Library.lean` (see "Blocker"). The Go package `taxes` and its test were not updated. The work below is partial and must not be used as the amended law as it stands.
++
++## Which functions change (from reading the act)
++
++The act says that everything it does not change stays as for 2026. Six of the 18 functions change:
++
++| Function | Act section | Change |
++|---|---|---|
++| `FUTAEmployer` | s. 1 | Full credit, no reduction: per payment, 0.6% of the part within the $7,000 base, rounded to the nearest 5 cents, ties down. |
++| `ACAPaymentA` | s. 2 | Applies from 31 full-time employees (not 50); capped at $48,762.35 a month. |
++| `SelfEmploymentTax` | s. 3 | Transitional deduction ($318.45, falling to 0 at $86,798 of profit) taken after the $400 test and before the wage limit. |
++| `CorporateIncomeTax` | s. 4 | 21% / 16.375% / 21% bands at $73,415.25 and $219,860.75, rounded once. |
++| `SocialSecurityEmployee` | s. 5 | Difference of two rounded cumulative taxes (each total capped at $184,500). |
++| `FloridaCorporateTax` | s. 6 | 5.5% on the first $162,375.25 of the remainder, 6.375% above. |
++
++The other 12 are unchanged by the act (including `IndividualIncomeTax`, which s. 4(b) excludes).
++
++## What was changed in the files
++
++- `proofs/TaxKernel/Federal/Payroll.lean`: `ssEmployee` rule body (difference of rounded cumulative taxes); `futa` body (new branch when `creditReduction = 0`, 2026 branch kept otherwise); `seTax` body (deduction, then the $400 test, then rounding). Added the act's parameters (`seTransitional*`). Theorems rewritten: `ssEmployee_eval`, `ss_year` (now exact), `fica_bounds`, `withheld_bounds`, `futa_full`, `futa_max`, `seTax_eval`, `seTax_correct`, `se_floor_edge` (now expects 1248 cents at $433.14). Removed `seTax_lines` (a cross-check of the 2026 Schedule SE lines; no longer true in that form). The theorem bounds for FICA were loosened by 2.5 cents (`9w+150` to `9w+250`; `46w+200` to `46w+250`) to allow the one-cent cumulative rounding. This is a weakening, made on purpose, and must be reviewed.
++- `proofs/TaxKernel/Federal/Income.lean`: `corporate` body (three bands); `acaNoOffer` body (cap `acaCap`, the 50-employee test removed; `acaSize` removed); theorems `corporate_correct`, `aca_eval`, `aca_correct`, `aca_amounts_cap`. Params `corpRateMiddle`, `corpBand1`, `corpBand2`, `acaCap` quote `packet/ACT.txt`.
++- `proofs/TaxKernel/Florida/Corporate.lean`: **unchanged (restored to the original).** My attempt is saved as `proofs/TaxKernel/Florida/Corporate.attempt-not-built.txt`. It does not build: `corporateTax_eval` (`rfl`) timed out, and I had not finished the proof.
++- Not changed: `taxes/taxes.go` (its doc comments for the six functions still describe 2026 law), `taxes/taxes_test.go`, `packet/SPEC.md`. SPEC's prose for `SocialSecurityEmployee` ("rounded tax on the part taxed") and `ACAPaymentA` ("large employer exactly when 50 or more") now describe the 2026 law; I left SPEC untouched on purpose.
++
++## Blocker
++
++`Library.lean` line 58 (`covers ... Params`): every numeric literal in a rule body must match a constant in a `...Params` list. My new literals (for example `14644550`, `250000`, `600`, `73880`, `8679800`, `31845 * 8`, `875`, `8000000000`) are not registered as parameters, so the check is false. Each needs a named parameter with a quote from `packet/ACT.txt`, or a derivation from parameters. The Lean build therefore stops there. This is the next thing to fix.
++
++## Reference values (independent check, not from the Lean code)
++
++`/tmp/ref.py` computes the amended law with exact fractions. Values:
++- `FUTAEmployer(1000000, 200000) = 3000` (unchanged); `FUTAEmployer(100000, 0) = 600`; `FUTAEmployer(700000, 0) = 4200`.
++- `ACAPaymentA`: 30 -> 0, 31 -> 27833, 49 -> 528833, 50 -> 556667 (unchanged), 205 -> 4870833, 206 -> 4876235 (cap), 100000 -> 4876235.
++- `SelfEmploymentTax(43313, 0) = 0`, `(43314, 0) = 1248` (was 6120), `(1000000, 18450000) = 25858` (was 26782).
++- `CorporateIncomeTax(10000000) = 1977046` (was 2100000).
++- `SocialSecurityEmployee(1000000, 18000000) = 27900` (unchanged); `(100, 19000000) = 0`.
++- `FloridaCorporateTax(20000000, 500000) = 275000` (unchanged, below the first band); `(10^10, 10^6) = 637039172`.
++
++These should be checked against the act by someone else, not taken from this file.
++
++## Unsure about
++
++- FUTA: I applied the act only where the credit reduction is 0. For a state with a reduction, the 2026 rule is kept. The act does not say what happens there.
++- FUTA rounding "nearest multiple of five cents" is implemented as `5 * ceil((x - 2.5)/5)`, which gives ties down; checked by hand for 2.5, 7.5 and 2.6.
++- SE: the 7.65% step is kept as the 2026 92.35% (the same number); the deduction table is implemented as `min(31845, (86798 - P)/8)`, which matches the act's table at both ends.
++- ACA: the cap is applied to the monthly aggregate before rounding; the two orders agree for an integer cap.
++- Florida: the act's "remainder" is `income x fraction - $50,000`, with the apportionment fraction exact. The planned split of the 6.375% band into whole cents and millionths is not verified.
++- `withheld_bounds` needed a case split on w (w = 1..4 and w >= 5) because `omega` could not prove the bound for small wages; this is correct but not elegant.
++- I did not run the other 12 functions' tests after the change because the build fails first.
++
++## Not done
++
++- Blocker above (Library parameters), then build and check of Florida, then `taxes.go` comments, then `taxes_test.go` expected values (changed: `SelfEmploymentTax` 6120 -> 1248 and 26782 -> 25858; `CorporateIncomeTax` 2100000 -> 1977046), then new test cases for the new edges, then `./check`.

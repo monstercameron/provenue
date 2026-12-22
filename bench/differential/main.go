@@ -90,7 +90,7 @@ func subjects() []subject {
 			a: func(x []int64) int64 { return teama.CorporateIncomeTax(x[0]) }, b: func(x []int64) int64 { return teamb.CorporateIncomeTax(x[0]) }},
 		{name: "IndividualIncomeTax", dims: []dim{money("income", max10b, brackets...), pick("status", 4)}, kernel: func(x []int64) int64 { return k("IndividualIncomeTax", x...) },
 			a: func(x []int64) int64 { return teama.IndividualIncomeTax(x[0], int(x[1])) }, b: func(x []int64) int64 { return teamb.IndividualIncomeTax(x[0], int(x[1])) }},
-		{name: "ACAPaymentA", dims: []dim{{"fullTime", 0, 100_000, []int64{30, 50}}}, kernel: func(x []int64) int64 { return k("AcaPaymentNoCoverage", x...) },
+		{name: "ACAPaymentA", dims: []dim{{"fullTime", 0, 100_000, []int64{30, 50}}}, kernel: func(x []int64) int64 { return k("AcaPaymentNoCoverage", x[0], 0) },
 			a: func(x []int64) int64 { return teama.ACAPaymentA(x[0]) }, b: func(x []int64) int64 { return teamb.ACAPaymentA(x[0]) }},
 		{name: "FloridaSalesTax", dims: []dim{money("price", max10b, 5000_00)}, kernel: func(x []int64) int64 { return k("FloridaSalesTax", x[0], 1000, 1) },
 			a: func(x []int64) int64 { return teama.FloridaSalesTax(x[0], min(x[0], 5000_00)) }, b: func(x []int64) int64 { return teamb.FloridaSalesTax(x[0], min(x[0], 5000_00)) }},

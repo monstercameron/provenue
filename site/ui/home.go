@@ -49,6 +49,9 @@ func (s *Site) home(context.Context) h.Node {
 			s.md("The proved code needed %s corrections to get there. One was a rule that was wrong although its proof was valid: a proof shows that the code matches "+
 				"our reading of the law, not that the reading is right. [The comparison](page:evidence/#ordinary)", fixes)),
 
+		section("law-change", "When the law changes: no benefit seen", s.updated(),
+			s.md("%s [The experiment](page:evidence/#law-change)", s.experiment().long)),
+
 		section("faults", "Planted faults: good tests did as well", s.faultSummary(),
 			s.md("[Results by kind of fault](page:evidence/#faults)")),
 
@@ -84,10 +87,8 @@ func (s *Site) home(context.Context) h.Node {
 		section("found", "Oddities in the law",
 			s.md("The proofs document some cliffs in the law and small breaks in official tables. We noticed most of them while reading and calculating, and proved them afterwards."),
 			s.findings(true),
-			s.md("[All of them](page:proofs/#findings)")),
+			s.md("[All of them](page:proofs/#findings)")))
 
-		section("next", "What comes next", s.next(),
-			s.md("%s [The experiment](page:evidence/#law-change)", s.experiment().long)))
 }
 
 // sample tells what an outside reader of the law found.
@@ -102,14 +103,19 @@ func (s *Site) sample() h.Node {
 		source.Count(v.Checked), source.Count(v.Right), source.Count(v.Wrong), capital(words(v.Unclear)))
 }
 
-// next describes the law-change experiment in the words that its design allows.
-func (s *Site) next() h.Node {
+// updated tells how the law-change experiment came out, in the words that its results allow.
+func (s *Site) updated() h.Node {
 	r := s.Repo
-	r.Rests(source.Design, "we will not name a winner")
-	r.Rests(source.Design, "The spread we see tells how large a real study must be.")
-	pairs := strings.ToLower(r.Find(source.Design, `(\w+) pairs of runs cannot settle the question`))
-	return s.md("Tax law changes every year. In the next experiment, agents bring ordinary code with strong tests and proved code up to changed law, and we count the functions that come out wrong. "+
-		"It is a pilot: %s pairs of runs are too few to name a winner. They show how large a real study has to be.", pairs)
+	r.Rests(source.LawChange, "all ten runs got all 18 functions right, with proofs and with tests.")
+	r.Rests(source.LawChange, "all four runs with strong tests got everything right.")
+	r.Rests(source.LawChange, "**The failed runs had the tax rules right.**")
+	pairs := strings.ToLower(r.Find(source.LawChange, `A pilot of (\w+) pairs names no winner`))
+	failed := r.Find(source.LawChange, `the weaker model failed in (\d+) of \d+ counted runs`)
+	of := r.Find(source.LawChange, `the weaker model failed in \d+ of (\d+) counted runs`)
+	return s.md("Tax law changes every year. This is where proofs should pay off. We let %s pairs of AI agents bring the same functions up to a changed law, one with proofs and one with strong tests.\n\n"+
+		"- **The real new law**, mostly new numbers: every run got everything right.\n"+
+		"- **An invented act** that changes how taxes are computed: every run with strong tests got everything right. With proofs the stronger model did too, but the weaker one did not finish in %s of %s runs. Its rules were almost all right. It could not get the proofs through.\n\n"+
+		"So few pairs name no winner. They do show no sign of the benefit we had hoped for.", pairs, failed, of)
 }
 
 // faultSummary gives the shares of missed faults with the reasons why they do not rank the methods.
@@ -118,6 +124,7 @@ func (s *Site) faultSummary() h.Node {
 	r.Rests(source.Mutation, "The rows do not compare proofs with tests.")
 	r.Rests(source.Readme, "On this measure proofs show no advantage over good tests.")
 	r.Rests(source.Mutation, "It misses none of the 410 and 459 faults")
+	more := func(pattern string) string { return r.Find(source.Mutation, pattern) }
 	first, _ := r.FirstFaults()
 	latest, _ := r.Faults()
 	proved, _ := split(first)
@@ -125,7 +132,9 @@ func (s *Site) faultSummary() h.Node {
 	return s.md("We put one small fault at a time into the code, for example a plus sign in place of a minus sign, and looked whether a check noticed. In the first run the theorems missed %s of the faults that change an answer. "+
 		"The quick tests of the two ordinary versions missed %s.\n\n"+
 		"Both sides were then improved. The repaired theorems and [a strong set of tests](repo:bench/control/STRONG.md) for the ordinary versions miss **no** planted fault that changes an answer. "+
-		"The strong tests took an agent about ten minutes to write. Their author had seen the faults that the quick tests missed, as we had for the theorems.", shares(proved), shares(ordinary))
+		"The author of the strong tests had seen the faults that the quick tests missed, as we had for the theorems.\n\n"+
+		"A reviewer then tried %s faults of other kinds. %s of them passed the strong tests. The %s that can be written in our rule language all broke the proofs, but so did %s edits that change nothing ([review](repo:research/reviews/004-additions.md)).",
+		shares(proved), shares(ordinary), more(`then planted (\d+) faults`), more(`(\d+) passed the strong tests`), more(`the (\d+) that can be written`), more(`so did (\d+ of \d+) harmless`))
 }
 
 // entry is a line of the account: a description and a figure.

@@ -1,0 +1,1756 @@
+[
+ {
+  "id": "RailroadTier2",
+  "counts": {
+   "C": 9,
+   "D": 0,
+   "M": 3,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The rule has no year input and applies the 2026 base and rates to any paycheck, although the 2027 base is $142,800.",
+    "file": "law/federal/pubs/fr-2026-21796-ssa-2027.raw.txt",
+    "quote": "The old-law contribution and benefit\nbase for 2027 is $142,800. This base",
+    "repair": "input: add the calendar year, with the 2027 old-law base of $142,800.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Nothing says that stock options are outside railroad compensation or that related railroads under a common paymaster share the base.",
+    "file": "law/federal/pubs/p15b-2026.raw.txt",
+    "quote": "Employee stock options aren’t subject to Railroad\nRetirement Tax.",
+    "repair": "condition: pay excludes employee stock options, and common-paymaster groups count one base.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "HouseholdWagesTaxable",
+  "counts": {
+   "C": 4,
+   "D": 2,
+   "M": 8,
+   "W": 0,
+   "O": 2
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Family members and under-18 student workers are excluded from Social Security and Medicare, and the rule returns their wages as taxable.",
+    "file": "law/federal/usc/sections/s3121.txt",
+    "quote": "performed by an individual under the age of 21 in the employ of his father or mother, or performed by an individual in the employ",
+    "repair": "condition: the worker is not the employer's spouse, child under 21 or (except in the stated cases) parent, nor under 18 with domestic work not the principal occupation.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "The 2027 threshold of $3,100 is absent, so wages of $3,000 to $3,099 paid in 2027 are wrongly reported as taxable.",
+    "file": "law/federal/pubs/p926.txt",
+    "quote": "A        Pay cash wages of $3,100 or more in 2027 to any one household Withhold and pay social security and Medicare taxes.",
+    "repair": "input: add the year of payment and print the 2027 figure, or a condition limiting the rule to 2026.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Noncash pay is excluded and the nearest-dollar election is nowhere in the rule.",
+    "file": "law/federal/usc/sections/s3121.txt",
+    "quote": "(A) remuneration paid in any medium other than cash to an employee for service not in the course of the employer’s trade or business or",
+    "repair": "condition: count cash wages only (checks and money orders are cash, goods and lodging are not) and apply any whole-dollar election to every payment.",
+    "weight": "low"
+   },
+   {
+    "kind": "D",
+    "what": "That the worker is a household employee doing domestic work in a private home is only in the description.",
+    "file": "law/federal/pubs/p926.txt",
+    "quote": "worker is your employee if you can control not only what\n                                                               work is done, but how it is done.",
+    "repair": "condition: domestic service in the private home of an employer who controls the work.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "HouseholdOwesFuta",
+  "counts": {
+   "C": 5,
+   "D": 2,
+   "M": 1,
+   "W": 0,
+   "O": 3
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Wages of family members do not count for FUTA and nothing tells the user to leave them out of the quarterly total.",
+    "file": "law/federal/usc/sections/s3306.txt",
+    "quote": "of his son, daughter, or spouse, and service performed by a child under the age of 21 in the employ of his father or mother;",
+    "repair": "condition: leave out wages paid to the employer's parent, spouse and child under 21.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "The kind of service and the fact that household status does not cover other workers are stated only in part or in the description.",
+    "file": "law/federal/usc/sections/s3306.txt",
+    "quote": "(2) domestic service in a private home, local college club, or local chapter of a college fraternity or sorority unless performed for a person who",
+    "repair": "condition: domestic service in a private home, local college club or fraternity chapter; other workers are tested separately; noncash pay does not count.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "SmallInsuranceCompanyTax",
+  "counts": {
+   "C": 5,
+   "D": 6,
+   "M": 3,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "There is no year input, so a 2027 insurer with premiums between $2,900,000 and $3,000,000 is taxed on all taxable income instead of investment income.",
+    "file": "law/federal/pubs/rp-26-35.txt",
+    "quote": "premiums or direct written premiums (whichever is greater) is $3,000,000 to elect the",
+    "repair": "input: add the year of payment and print the 2027 figure, or a condition limiting the rule to 2026.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "The diversification test is one yes/no question and its terms, including the controlled-group premium pooling, are not stated.",
+    "file": "law/federal/usc/sections/s831.txt",
+    "quote": "(I) no more than 20 percent of the net written premiums (or, if greater, direct written premiums) of such company for the taxable year is",
+    "repair": "condition: the 20% policyholder test or the ownership alternative with its two-point margin, related holders counted as one, look-through of fronting and controlled-group premiums.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The continuing election and the bar on loss carryovers appear nowhere.",
+    "file": "law/federal/usc/sections/s831.txt",
+    "quote": "which the requirements of clauses (i) and (ii) are met. Such an election, once made, may be revoked only with the consent of the Secretary.",
+    "repair": "condition: the election stays in force until revoked with consent and no loss is carried into, out of or across an elected year.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "ImputedUnderpayment",
+  "counts": {
+   "C": 5,
+   "D": 1,
+   "M": 7,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "A partnership that elected out or pushed the adjustments out owes nothing, and the rule computes a payment without saying so.",
+    "file": "law/federal/usc/sections/s6221.txt",
+    "quote": "(A) the partnership elects the application of this subsection for such taxable year,",
+    "repair": "condition: the partnership has not elected out under section 6221(b) and has not made a push-out election under section 6226.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The netting limits and modifications that change the inputs are not stated.",
+    "file": "law/federal/usc/sections/s6225.txt",
+    "quote": "adjustments for any reviewed year shall first be separately determined (and netted as appropriate) within each category of items that are required to be taken",
+    "repair": "condition: inputs are netted within the statutory categories, without offsetting reallocations or limited decreases, with credit reductions only as the IRS allows and after approved partner amended returns.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "That this applies to a centralized-regime audit is only in the title and description.",
+    "file": "law/federal/usc/sections/s6225.txt",
+    "quote": "In the case of any adjustments by the Secretary to any partnership-related items with respect to any reviewed year of a partnership—\n(1) if such",
+    "repair": "condition: an audit adjustment under the centralized regime.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "NetBaseYearIncome",
+  "counts": {
+   "C": 4,
+   "D": 4,
+   "M": 5,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "The section 444 election and the definition of applicable payments are only in descriptions.",
+    "file": "law/federal/usc/sections/s7519.txt",
+    "quote": "This section applies to a partnership or S corporation for any taxable year, if—\n(1) an election under section 444 is in effect for the",
+    "repair": "condition: the entity has a section 444 election; applicable payments are deductible to it and income to owners in the base year.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Guaranteed payments, dividends and sale gains are not excluded from the owner payments, and credits and tax-exempt income are not excluded from net income.",
+    "file": "law/federal/cfr/t26/part1.txt",
+    "quote": "(B) Exceptions. The term applicable payment does not include any guaranteed payments under section 707(c).",
+    "repair": "input: separate or condition out guaranteed payments, dividends and owner sale gains, credits and tax-exempt income.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Short base years, a new S corporation that was a C corporation, and ignoring owner-level limits are not handled.",
+    "file": "law/federal/usc/sections/s7519.txt",
+    "quote": "tax-exempt income). If the S corporation was a C corporation for the base year, its taxable income for such year shall be treated as its",
+    "repair": "new rule: the short base year and new S corporation computations of 26 CFR 1.7519-1T(b)(5)(v) and section 7519(d)(2)(B), with a condition that partner-level limits are ignored.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "BranchProfitsTax",
+  "counts": {
+   "C": 8,
+   "D": 2,
+   "M": 6,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The treaty rate is accepted without any qualified-residence test.",
+    "file": "law/federal/usc/sections/s884.txt",
+    "quote": "(i) 50 percent or more (by value) of the stock of such foreign corporation is owned (within the meaning of section 883(c)(4)) by individuals who",
+    "repair": "condition: the treaty rate applies only to a qualified resident under the ownership, base-erosion or public-trading tests (else the subsidiary dividend rate rules).",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The excluded classes of earnings and international organizations are not mentioned.",
+    "file": "law/federal/usc/sections/s884.txt",
+    "quote": "or business within the United States under section 953(c)(3)(C), or\n(E) income treated as effectively connected with the conduct of a trade or business within",
+    "repair": "condition: earnings leave out the items excluded by section 884(d)(2) and international organizations do not pay.",
+    "weight": "low"
+   },
+   {
+    "kind": "D",
+    "what": "Foreign status and treaty qualification are only in the description and input text.",
+    "file": "law/federal/usc/sections/s884.txt",
+    "quote": "taxable year, there is hereby imposed on any foreign corporation a tax equal to 30 percent of the dividend equivalent amount for the taxable year.",
+    "repair": "condition: the taxpayer is a foreign corporation and any lower rate comes from an income tax treaty it qualifies for.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "ForeignTransportationIncomeTax",
+  "counts": {
+   "C": 3,
+   "D": 4,
+   "M": 5,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "The reciprocal exemption and the effectively-connected exclusion are only in the description.",
+    "file": "law/federal/cfr/t26/part1.txt",
+    "quote": "its international operation of ships or aircraft is excluded from gross income and exempt from United States Federal income tax. Paragraph (b) of this section",
+    "repair": "condition: the income is not exempt under section 883 (equivalent exemption and ownership tests) and is not effectively connected with a U.S. trade or business.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "The conditions that decide the exemption and effective connection are not stated.",
+    "file": "law/federal/cfr/t26/part1.txt",
+    "quote": "(2) Is the subject of an equivalent exemption, as defined in paragraph (h) of this section, granted by the qualified foreign country, as defined in",
+    "repair": "condition: the ownership or public-trading test and both tests of effective connection, with the possession exclusion.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "Who pays is only in the description.",
+    "file": "law/federal/usc/sections/s887.txt",
+    "quote": "In the case of any nonresident alien individual or foreign corporation, there is hereby imposed for each taxable year a tax equal to 4 percent",
+    "repair": "condition: the taxpayer is a nonresident alien or foreign corporation with vessel or aircraft transportation income.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "ReitDistributionTax",
+  "counts": {
+   "C": 7,
+   "D": 3,
+   "M": 4,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The ordinary-loss reduction of capital gain, the excluded part of ordinary income, deficiency dividends and the prior-year excess are missing.",
+    "file": "law/federal/usc/sections/s4981.txt",
+    "quote": "during such calendar year (but computed without regard to that portion of such deduction which is attributable to the amount excluded under section 857(b)(2)(D)), and",
+    "repair": "input: ordinary loss, the section 857(b)(2)(D) exclusion and deficiency dividends, and add last year's excess distribution to the distributed amount.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "What counts as distributed and as ordinary income is only loosely described.",
+    "file": "law/federal/usc/sections/s4981.txt",
+    "quote": "(B) any amount on which tax is imposed under subsection (b)(1) or (b)(3)(A) 1",
+    "repair": "condition: amounts taxed at entity level count as distributed, section 858 carryback dividends do not, and ordinary income excludes capital gains and losses.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FundDistributionTax",
+  "counts": {
+   "C": 7,
+   "D": 3,
+   "M": 7,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "A fund exempt because of who holds its shares is still charged.",
+    "file": "law/federal/usc/sections/s4982.txt",
+    "quote": "if at all times during such calendar year each shareholder in such company was—\n(1) a trust described in section 401(a) and exempt from tax",
+    "repair": "condition: the fund is not exempt under section 4982(f) (all shareholders exempt entities, ignoring up to $250,000 of organizer money).",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The capital gain period, loss offset, elections and carryover of excess distributions are missing.",
+    "file": "law/federal/usc/sections/s4982.txt",
+    "quote": "year, and\n(ii) the distributed amount with respect to such company for the following calendar year shall be reduced by the amount of such increase.",
+    "repair": "input: state the gain year ending October 31, the taxable-year election, the post-cutoff ordinary items, ordinary loss offset, estimated-tax election and prior excess distribution.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "What counts as distributed and as ordinary income is only loosely described.",
+    "file": "law/federal/usc/sections/s4982.txt",
+    "quote": "(B) any amount on which tax is imposed under subsection (b)(1) or (b)(3)(A) of section 852 for any taxable year ending in such calendar year.",
+    "repair": "condition: exempt-interest dividends and section 855 carrybacks do not count as distributed and ordinary income excludes capital items.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "ForeignProcurementTax",
+  "counts": {
+   "C": 1,
+   "D": 4,
+   "M": 10,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "The tests that make a payment taxable are only in the description.",
+    "file": "law/federal/usc/sections/s5000C.txt",
+    "quote": "For purposes of this section, the term “foreign person” means any person other than a United States person.",
+    "repair": "condition: foreign recipient, U.S. government contract entered after January 1, 2011, and goods or services from a country without a procurement agreement.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The common exemptions, above all simplified purchases, are missing.",
+    "file": "law/federal/cfr/t26/part1.txt",
+    "quote": "(1) Simplified acquisitions. Payments for purchases under the simplified acquisition procedures that do not exceed the simplified acquisition threshold as described in 48 CFR 2.101.",
+    "repair": "condition: none of the exemptions of 26 CFR 1.5000C-1(d) applies (simplified acquisitions, emergency, small individual services, humanitarian aid, international agreement).",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Allocating a mixed contract and the rules for where goods and services come from are not stated.",
+    "file": "law/federal/cfr/t26/part1.txt",
+    "quote": "services, a foreign contracting party may use a reasonable allocation method to determine the nonexempt amount. A reasonable allocation method would include taking into account",
+    "repair": "input: the nonexempt portion, with the origin rules for goods and services and the certificate.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "MerchandiseProcessingFee",
+  "counts": {
+   "C": 10,
+   "D": 1,
+   "M": 8,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Goods exempt from the fee (USMCA, listed beneficiary countries, de minimis and most mail) are charged, at least the minimum fee.",
+    "file": "law/federal/cfr/t19/part24.txt",
+    "quote": "ad valorem, surcharge, and specific fees will apply only to those goods which are not originating goods or are goods that do not qualify for",
+    "repair": "input: ask whether the goods qualify under USMCA or another exempting program or origin, or are a section 1321 or mail release.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "The special cases of value, manual filing, express hubs and monthly entries are missing.",
+    "file": "law/federal/cfr/t19/part24.txt",
+    "quote": "filed by an importer or broker who is operational for cargo release through the Automated Broker Interface (ABI) of the CBP Automated Commercial System (ACS)",
+    "repair": "condition: customs value is the dutiable value only for 9802.00.60/.80, ABI filings are not manual, chapter 98 rules, express waybill fee and monthly aggregation.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "That this is for formal entries is only in the title and description.",
+    "file": "law/federal/cfr/t19/part24.txt",
+    "quote": "paragraph (c) of this section, merchandise that is formally entered or released is subject to the payment to CBP of an ad valorem fee of",
+    "repair": "condition: the entry is a formal entry.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "InformalEntryFee",
+  "counts": {
+   "C": 7,
+   "D": 1,
+   "M": 7,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Goods exempt from the fee are charged the flat fee.",
+    "file": "law/federal/cfr/t19/part24.txt",
+    "quote": "ad valorem, surcharge, and specific fees will apply only to those goods which are not originating goods or are goods that do not qualify for",
+    "repair": "input: ask whether the goods are exempt (USMCA, listed origin, section 1321 or mail).",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "The manual-category and chapter 98 rules are not stated.",
+    "file": "law/federal/cfr/t19/part24.txt",
+    "quote": "Release filed at a part where cargo selectivity is fully implemented if filed by an importer or broker who is operational for ABI entry summary.",
+    "repair": "condition: the ABI, 9802 and chapter 98 rules.",
+    "weight": "low"
+   },
+   {
+    "kind": "D",
+    "what": "That this is for informal entries is only in the title and description.",
+    "file": "law/federal/cfr/t19/part24.txt",
+    "quote": "provided in paragraph (c) of this section, merchandise that is informally entered or released is subject to the payment to CBP of a fee of:",
+    "repair": "condition: an informal entry outside the small-airport and express-facility rules.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "SmallEmployerHealthCredit",
+  "counts": {
+   "C": 8,
+   "D": 4,
+   "M": 14,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "A tax-exempt employer's credit is not capped at its payroll taxes, so it can be overstated.",
+    "file": "law/federal/usc/sections/s45R.txt",
+    "quote": "(B) the amount of the payroll taxes of the employer during the calendar year in which the taxable year begins.",
+    "repair": "input: the payroll taxes of a tax-exempt employer as the credit limit.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "The 2027 wage benchmark is missing.",
+    "file": "law/federal/pubs/rp-26-35.txt",
+    "quote": "beginning in 2027, the dollar amount in effect under § 45R(d)(3)(B) is $35,162.04. This",
+    "repair": "input: the 2027 benchmark, or a year input.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "The contribution, marketplace and two-year conditions are only in the description.",
+    "file": "law/federal/usc/sections/s45R.txt",
+    "quote": "through an exchange in an amount equal to a uniform percentage (not less than 50 percent) of the premium cost of the qualified health plan.",
+    "repair": "condition: at least 50% uniform contribution, SHOP coverage and only two consecutive years.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "How to count employees and wages is only partly described.",
+    "file": "law/federal/cfr/t26/part1.txt",
+    "quote": "In general. All wages paid to employees (including overtime pay) are taken into account in computing an eligible small employer's average annual FTE wages. The",
+    "repair": "condition: the full-time-equivalent and wage counting rules (2,080 hours, overtime, no wage base, seasonal and leased workers, minimum of one, controlled groups).",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The net-of-subsidy limit and the exclusion of cafeteria-plan salary reductions are missing.",
+    "file": "law/federal/cfr/t26/part1.txt",
+    "quote": "(3) Credits may not exceed net premium payment. Regardless of the application of paragraphs (d)(1) and (2) of this section, in no event may the",
+    "repair": "input: state premium subsidies and exclude salary-reduction amounts from premiums paid.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "PensionStartupCredit",
+  "counts": {
+   "C": 4,
+   "D": 4,
+   "M": 5,
+   "W": 1,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "W",
+    "what": "With no eligible non-highly-compensated employee the rule still grants the $500 floor.",
+    "file": "law/federal/usc/sections/s45E.txt",
+    "quote": "Such term shall not include any expense in connection with a plan that does not have at least 1 employee eligible to participate who is not a highly compensated employee.",
+    "repair": "formula: give zero when no eligible employee is below highly compensated.",
+    "weight": "medium",
+    "input": "startupCosts=100000 cents, employees=10, eligibleLowerPaid=0",
+    "ours": "50000 cents ($500)",
+    "right": "0 cents"
+   },
+   {
+    "kind": "M",
+    "what": "A business that replaces an existing plan, or uses an arrangement that does not qualify, is still given the credit.",
+    "file": "law/federal/usc/sections/s45E.txt",
+    "quote": "employer plan with respect to which contributions were made, or benefits were accrued, for substantially the same employees as are in the qualified employer plan.",
+    "repair": "condition: no plan in the three preceding years for substantially the same employees, and the plan is a qualified one.",
+    "weight": "high"
+   },
+   {
+    "kind": "D",
+    "what": "The three-year limit and what counts as a cost are only in descriptions.",
+    "file": "law/federal/usc/sections/s45E.txt",
+    "quote": "to the eligible employer, or\n(B) at the election of the eligible employer, the taxable year preceding the taxable year referred to in subparagraph (A).",
+    "repair": "condition: only the first three credit years (optionally starting a year early), and ordinary setup, administration and education costs.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "The size conditions are only in the description, although the formula gives zero above 100.",
+    "file": "law/federal/usc/sections/s408.txt",
+    "quote": "any year, an employer which had no more than 100 employees who received at least $5,000 of compensation from the employer for the preceding year.",
+    "repair": "condition: no more than 100 employees with $5,000 pay, stated as eligibility.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Aggregation, the lost deduction and the election out are missing.",
+    "file": "law/federal/usc/sections/s45E.txt",
+    "quote": "All persons treated as a single employer under subsection (a) or (b) of section 52, or subsection (m) or (o) of section 414, shall be",
+    "repair": "condition: group members count as one employer, the credited cost is not deducted and the taxpayer may elect out.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "PensionContributionCredit",
+  "counts": {
+   "C": 5,
+   "D": 5,
+   "M": 6,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The wage cutoff is only a sentence, with the outdated $100,000, so a contribution for a highly paid employee earns a credit.",
+    "file": "law/federal/pubs/n-25-67.txt",
+    "quote": "excluded from the calculation of the additional small employer pension plan\n        startup cost credit for certain employer contributions is increased from $105,000\n        to $110,000. 1",
+    "repair": "input: ask the employee's wages and give zero above the indexed limit ($110,000 for 2026 and 2027).",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "A successor or replaced plan is still given the credit.",
+    "file": "law/federal/usc/sections/s45E.txt",
+    "quote": "employer plan with respect to which contributions were made, or benefits were accrued, for substantially the same employees as are in the qualified employer plan.",
+    "repair": "condition: no plan in the three years before establishment for substantially the same employees.",
+    "weight": "high"
+   },
+   {
+    "kind": "D",
+    "what": "The type of plan and contribution and the wage definition are only in descriptions or missing.",
+    "file": "law/federal/usc/sections/s45E.txt",
+    "quote": "For purposes of the preceding sentence, the term “wages” has the meaning given such term by section 3121(a).",
+    "repair": "condition: a qualified defined contribution plan, employer contributions only, FICA wages.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Aggregation, the lost deduction and the election out are missing.",
+    "file": "law/federal/usc/sections/s45E.txt",
+    "quote": "All persons treated as a single employer under subsection (a) or (b) of section 52, or subsection (m) or (o) of section 414, shall be",
+    "repair": "condition: controlled groups count as one, the credited contribution is not deducted and the taxpayer may elect out.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "PaidLeaveCredit",
+  "counts": {
+   "C": 2,
+   "D": 8,
+   "M": 9,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "The policy and employee eligibility rules are missing or only in the description, so a credit is computed for ineligible employers and employees.",
+    "file": "law/federal/usc/sections/s45S.txt",
+    "quote": "The term “eligible employer” means any employer who has in place a written policy that meets the following requirements:",
+    "repair": "condition: a written policy with at least two weeks (pro rata for part-time) at half pay or more, and only employees with the required service, hours and prior-year pay up to 60% of the benchmark ($96,000).",
+    "weight": "high"
+   },
+   {
+    "kind": "D",
+    "what": "The leave limits and purposes are only in the description or missing.",
+    "file": "law/federal/usc/sections/s45S.txt",
+    "quote": "medical leave that may be taken into account with respect to any employee under subsection (a) for any taxable year shall not exceed 12 weeks.",
+    "repair": "condition: at most 12 weeks per employee, capped at normal pay, for family and medical leave purposes and not vacation or ordinary sick leave.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "Mandated leave and double-credit exclusions are not enforced.",
+    "file": "law/federal/usc/sections/s45S.txt",
+    "quote": "medical leave provided by the employer, and\n(B) shall not be taken into account in determining the amount of the paid family and medical leave",
+    "repair": "condition: state-mandated leave does not count toward the credit and wages used for another credit cannot be reused.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Terms of the insurance alternative, aggregation and noninterference are missing.",
+    "file": "law/federal/usc/sections/s45S.txt",
+    "quote": "medical leave credit is an amount equal to either of the following (as elected by such employer):\n(A) The applicable percentage of the amount of",
+    "repair": "condition: premium alternative needs an in-force policy; related employers are tested together and added employers give the noninterference promise.",
+    "weight": "low"
+   },
+   {
+    "kind": "D",
+    "what": "The two-week minimum and its part-time proration are not stated.",
+    "file": "law/federal/usc/sections/s45S.txt",
+    "quote": "employee who is not a part-time employee (as defined in section 4980E(d)(4)(B)), not less than 2 weeks of annual paid family and medical leave, and",
+    "repair": "condition: elected part-time and six-month options.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "ChildCareCredit",
+  "counts": {
+   "C": 5,
+   "D": 7,
+   "M": 8,
+   "W": 0,
+   "O": 2
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "The smallBusiness answer is not defined: the receipts ceiling and five-year test are absent.",
+    "file": "law/federal/pubs/rp-25-32.txt",
+    "quote": "average annual gross receipts of such entity for the 3-taxable-year\n\nperiod ending with the taxable year which precedes such taxable year does not exceed\n\n$32,000,000.",
+    "repair": "condition: an eligible small business passes the five-year gross receipts test ($32 million for 2026).",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The 2027 caps of $515,943.67 and $619,132.40 and the $33 million ceiling are missing.",
+    "file": "law/federal/pubs/rp-26-35.txt",
+    "quote": "maximum allowable credit under § 45F(b) is $515,943.67 ($619,132.40 in the case of\n\nan eligible small business).",
+    "repair": "input: add the year, with the 2027 caps and receipts ceiling.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "The facility and referral qualification tests are not stated.",
+    "file": "law/federal/usc/sections/s45F.txt",
+    "quote": "(i) the principal use of which is to provide child care assistance, and\n(ii) which meets the requirements of all applicable laws and regulations of",
+    "repair": "condition: a qualified licensed facility open to employees without favouring the highly paid, and qualifying referral contracts.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Limits, recapture, double-benefit and aggregation rules are missing.",
+    "file": "law/federal/usc/sections/s45F.txt",
+    "quote": "The term “qualified child care expenditures” shall not include expenses in excess of the fair market value of such care.",
+    "repair": "condition: fair market value limit, 30% enrollment test for a child-care business, recapture on cessation and no double deduction; one cap per controlled group.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "MilitaryDifferentialPayCredit",
+  "counts": {
+   "C": 2,
+   "D": 2,
+   "M": 5,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "A recently hired employee's differential pay is given the credit.",
+    "file": "law/federal/usc/sections/s45P.txt",
+    "quote": "person who has been an employee of the taxpayer for the 91-day period immediately preceding the period for which any differential wage payment is made.",
+    "repair": "condition: the employee worked for the employer for the 91 days before the period.",
+    "weight": "high"
+   },
+   {
+    "kind": "D",
+    "what": "What a differential payment is appears only in the description.",
+    "file": "law/federal/usc/sections/s3401.txt",
+    "quote": "services (as defined in chapter 43 of title 38, United States Code) while on active duty for a period of more than 30 days, and",
+    "repair": "condition: active duty over 30 days and pay replacing lost wages.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "The disqualification for violating service members' rights, aggregation and coordination are missing.",
+    "file": "law/federal/usc/sections/s45P.txt",
+    "quote": "All persons treated as a single employer under subsection (b), (c), (m), or (o) of section 414 shall be treated as a single employer.",
+    "repair": "condition: no bar under section 45P(d), related employers as one and other credits reduced.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "ResearchCredit",
+  "counts": {
+   "C": 4,
+   "D": 2,
+   "M": 18,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Whether spending is qualified research is nowhere tested or stated beyond the word qualified.",
+    "file": "law/federal/usc/sections/s41.txt",
+    "quote": "(A) with respect to which expenditures are treated as domestic research or experimental expenditures under section 174A,",
+    "repair": "condition: research meets the section 41(d) tests, is domestic and unfunded, and excludes post-production, adaptation, surveys, routine testing and most internal-use software.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "What counts as expense and as receipts is not stated.",
+    "file": "law/federal/usc/sections/s41.txt",
+    "quote": "for any taxable year shall be reduced by returns and allowances made during the taxable year. In the case of a foreign corporation, there shall",
+    "repair": "input: wages, supplies, computer use and 65%, 75% or 100% of contract and consortium research, and receipts net of returns.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The historic and start-up fixed-base computations are left to the user.",
+    "file": "law/federal/usc/sections/s41.txt",
+    "quote": "taxpayer for taxable years beginning after December 31, 1983, and before January 1, 1989, is of the aggregate gross receipts of the taxpayer for such",
+    "repair": "new rule: compute the fixed-base percentage, including the start-up schedule after the fifth year and consistent base-period expenses.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Aggregation of a controlled group is missing.",
+    "file": "law/federal/usc/sections/s41.txt",
+    "quote": "(i) all members of the same controlled group of corporations shall be treated as a single taxpayer, and",
+    "repair": "condition: controlled group members count as one taxpayer.",
+    "weight": "low"
+   },
+   {
+    "kind": "D",
+    "what": "The section 280C choice is only in the description.",
+    "file": "law/federal/usc/sections/s280C.txt",
+    "quote": "account as a deduction or charged to capital account under this chapter shall be reduced by the amount of the credit allowed under section 41(a).",
+    "repair": "condition: the deduction is reduced unless the reduced credit is elected.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "ResearchCreditSimplified",
+  "counts": {
+   "C": 3,
+   "D": 1,
+   "M": 18,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Whether spending is qualified research is nowhere tested or stated beyond the word qualified.",
+    "file": "law/federal/usc/sections/s41.txt",
+    "quote": "(A) with respect to which expenditures are treated as domestic research or experimental expenditures under section 174A,",
+    "repair": "condition: research meets the section 41(d) tests, is domestic and unfunded, with the statutory exclusions.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "What counts as expense is not stated.",
+    "file": "law/federal/usc/sections/s41.txt",
+    "quote": "employee,\n(ii) any amount paid or incurred for supplies used in the conduct of qualified research, and\n(iii) under regulations prescribed by the Secretary, any",
+    "repair": "input: wages, supplies, computer use and 65%, 75% or 100% of contract and consortium research.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The election, consistency, short-year and group rules are missing.",
+    "file": "law/federal/usc/sections/s41.txt",
+    "quote": "under this paragraph shall apply to the taxable year for which made and all succeeding taxable years unless revoked with the consent of the Secretary.",
+    "repair": "condition: election in force, consistent definition and annualizing of prior and short years, controlled group and designated member.",
+    "weight": "low"
+   },
+   {
+    "kind": "D",
+    "what": "The section 280C choice is only in the description.",
+    "file": "law/federal/usc/sections/s280C.txt",
+    "quote": "account as a deduction or charged to capital account under this chapter shall be reduced by the amount of the credit allowed under section 41(a).",
+    "repair": "condition: the deduction is reduced unless the reduced credit is elected.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "CharitableDeductionAfterFloor",
+  "counts": {
+   "C": 2,
+   "D": 3,
+   "M": 1,
+   "W": 0,
+   "O": 6
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Itemizing, qualification and the written acknowledgment are only in descriptions or missing.",
+    "file": "law/federal/usc/sections/s170.txt",
+    "quote": "In the case of an individual, the deduction provided in subsection (a) shall be limited as provided in the succeeding subparagraphs.",
+    "repair": "condition: the taxpayer is an individual who itemizes and the gifts are qualified and substantiated.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The effect of the floor on carryovers is not handled.",
+    "file": "law/federal/usc/sections/s170.txt",
+    "quote": "any taxable year from which an excess is carried forward (determined without regard to this subparagraph) under any carryover rule, the applicable carryover rule shall",
+    "repair": "new rule: carryover of floor-disallowed gifts in a year with an excess over the percentage limits.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "AviationFuelTax",
+  "counts": {
+   "C": 6,
+   "D": 3,
+   "M": 9,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "There is no choice for ordinary kerosene not fueled directly from a terminal, so the reduced rate is applied without the delivery test.",
+    "file": "law/federal/usc/sections/s4081.txt",
+    "quote": "(iii) in the case of diesel fuel or kerosene, 24.3 cents per gallon.",
+    "repair": "input: add kerosene not delivered directly into the aircraft tank at 24.4 cents, with the direct-delivery conditions for the reduced rates.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The tests and exclusions of the fractional surtax are missing.",
+    "file": "law/federal/usc/sections/s4043.txt",
+    "quote": "the Federal Aviation Administration under subpart K of part 91 of title 14, Code of Federal Regulations, and\n(B) is registered in the United States.",
+    "repair": "condition: the fractional program tests (qualified owner, listed U.S. aircraft, minimum share) and the excluded flights.",
+    "weight": "low"
+   },
+   {
+    "kind": "D",
+    "what": "The taxable event and exempt transfers are not stated.",
+    "file": "law/federal/usc/sections/s4081.txt",
+    "quote": "removal of a taxable fuel from any terminal,\n(iii) the entry into the United States of any taxable fuel for consumption, use, or warehousing, and",
+    "repair": "condition: a taxable removal or sale, not an exempt registered transfer.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "AlternativeFuelEquivalents",
+  "counts": {
+   "C": 10,
+   "D": 0,
+   "M": 0,
+   "W": 0,
+   "O": 0
+  },
+  "open": []
+ },
+ {
+  "id": "AlternativeFuelTax",
+  "counts": {
+   "C": 12,
+   "D": 2,
+   "M": 5,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "The taxable use and the no-prior-tax test are only in the description or missing.",
+    "file": "law/federal/usc/sections/s4041.txt",
+    "quote": "any person to an owner, lessee, or other operator of a motor vehicle or motorboat for use as a fuel in such motor vehicle or",
+    "repair": "condition: sold or used as propulsion fuel in a motor vehicle or motorboat, and not already taxed.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Exempt uses are charged the full tax.",
+    "file": "law/federal/usc/sections/s4041.txt",
+    "quote": "gas oil, fuel oil, or any product taxable under section 4081 (other than such tax at the Leaking Underground Storage Tank Trust Fund financing rate))—",
+    "repair": "input: ask for exempt use (school or intracity bus, off-highway business, farm), which removes the base tax but not the tank fund charge.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The 9.15 and 11.3 cent partially exempt fuels are missing.",
+    "file": "law/federal/usc/sections/s4041.txt",
+    "quote": "(i) in the case of fuel none of the alcohol in which consists of ethanol, 9.15 cents per gallon, and\n(ii) in any other case,",
+    "repair": "input: add partially exempt natural-gas alcohol fuels.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "InlandWaterwayFuelTax",
+  "counts": {
+   "C": 3,
+   "D": 5,
+   "M": 5,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The statutory exemptions are missing.",
+    "file": "law/federal/usc/sections/s4042.txt",
+    "quote": "shall not apply with respect to any vessel designed primarily for use on the high seas which has a draft of more than 12 feet.",
+    "repair": "condition: none of the exempt movements (deep-draft, passenger, government, LASH/SEABEE, own fish catch).",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "The listed-waterway and commercial-use tests are only in the description.",
+    "file": "law/federal/cfr/t26/part48.txt",
+    "quote": "on the use of liquid fuel in the propulsion system of commercial transportation vessels while traveling on certain inland and intracoastal waterways (see § 48.4042-1",
+    "repair": "condition: fuel consumed in propelling a commercial vessel on a listed waterway, including empty positioning voyages.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "HeavyVehicleAnnualTax",
+  "counts": {
+   "C": 3,
+   "D": 2,
+   "M": 11,
+   "W": 0,
+   "O": 6
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Suspended and exempt vehicles are charged the full tax with no warning.",
+    "file": "law/federal/usc/sections/s4483.txt",
+    "quote": "tax shall be imposed by section 4481 on the use of any highway motor vehicle by any State or any political subdivision of a State.",
+    "repair": "condition: the vehicle is not suspended (5,000 miles or less, 7,500 for farm vehicles) and not government or otherwise exempt.",
+    "weight": "high"
+   },
+   {
+    "kind": "D",
+    "what": "Public-highway use and weight definition are only in descriptions.",
+    "file": "law/federal/usc/sections/s4482.txt",
+    "quote": "motor vehicle, and\n(2) the weight of the maximum load customarily carried on highway motor vehicles of the same type as such highway motor vehicle",
+    "repair": "condition: a highway vehicle used on public highways, weighed with customary trailers and load.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Weight registration, prior payment and shortened periods are missing.",
+    "file": "law/federal/pubs/i2290.raw.txt",
+    "quote": "fees or taxes,\nthen the vehicle’s taxable gross weight must be no less than\nthe highest gross weight declared for the vehicle in any state.",
+    "repair": "condition: state specific-weight registration floor, mileage by all owners, July first use, tax already paid and short periods.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "HeavyVehicleUseTax",
+  "counts": {
+   "C": 9,
+   "D": 4,
+   "M": 13,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Suspension is only in the description, so a suspended vehicle is taxed.",
+    "file": "law/federal/usc/sections/s4483.txt",
+    "quote": "during any taxable period will be less than 5,000 miles, and\n(ii) the owner of such vehicle furnishes such information as the Secretary may by",
+    "repair": "input: ask expected highway miles and farm use and give zero for a suspended vehicle, with the loss of suspension when the limit is passed.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "Exempt vehicles are charged.",
+    "file": "law/federal/usc/sections/s4483.txt",
+    "quote": "tax shall be imposed by section 4481 on the use of any highway motor vehicle by any State or any political subdivision of a State.",
+    "repair": "condition: the vehicle is not government-used, mobile machinery, a blood collection vehicle or a qualifying transit bus.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Shortened periods and tax already paid are not handled.",
+    "file": "law/federal/usc/sections/s4481.txt",
+    "quote": "that the tax imposed by this section is paid with respect to any highway motor vehicle for any taxable period, no further tax shall be",
+    "repair": "input: sale, destruction or theft, and used-vehicle proration from the next month with credit for tax paid.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Weight increases and loss of suspension are not computed.",
+    "file": "law/federal/cfr/t26/part41.txt",
+    "quote": "period is computed on the basis of the increased weight. If the taxable gross weight of a vehicle increases after the month in which the",
+    "repair": "new rule: additional tax for a weight increase, and tax from the first-use month after the mileage limit is passed.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Weight registration, farm tests and mileage of prior owners are missing.",
+    "file": "law/federal/pubs/i2290.raw.txt",
+    "quote": "fees or taxes,\nthen the vehicle’s taxable gross weight must be no less than\nthe highest gross weight declared for the vehicle in any state.",
+    "repair": "condition: state specific-weight floor, farm registration and mileage by all owners.",
+    "weight": "low"
+   },
+   {
+    "kind": "D",
+    "what": "Public-highway use is only in the description.",
+    "file": "law/federal/usc/sections/s4482.txt",
+    "quote": "The term “use” means use in the United States on the public highways.",
+    "repair": "condition: a highway vehicle used on public highways.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "HeavyTruckRetailTax",
+  "counts": {
+   "C": 2,
+   "D": 4,
+   "M": 10,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Lighter vehicles are excluded only in the description and are taxed if entered.",
+    "file": "law/federal/usc/sections/s4051.txt",
+    "quote": "semitrailer chassis.\n(D) Truck trailer and semitrailer bodies.\n(E) Tractors of the kind chiefly used for highway transportation in combination with a trailer or semitrailer.",
+    "repair": "condition: the article exceeds the weight limits (33,000 lb truck, 26,000 lb trailer; tractor test) before the 12% applies.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Exempt articles and the tractor weight test are missing.",
+    "file": "law/federal/usc/sections/s4051.txt",
+    "quote": "(B) such tractor, in combination with a trailer or semitrailer, has a gross combined weight of 33,000 pounds or less (as determined by the Secretary).",
+    "repair": "condition: the tractor weight test and the exempt articles (house trailers, ambulances, hearses, concrete mixers, mobile machinery).",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The price definition and presumed markup are missing.",
+    "file": "law/federal/usc/sections/s4052.txt",
+    "quote": "(A) there shall be included any charge incident to placing the article in condition ready for use,",
+    "repair": "input: what the price includes (parts and make-ready yes, federal and retail taxes no, trade-in not deducted) and the 4% presumed markup.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Deemed sales and the repair safe harbour are missing.",
+    "file": "law/federal/usc/sections/s4052.txt",
+    "quote": "“first retail sale” means the first sale, for a purpose other than for resale or leasing in a long-term lease, after production, manufacture, or importation.",
+    "repair": "condition: first retail sale not for resale, taxable use and long-term lease rules, repairs under 75% of new price.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "HeavyTruckPartsTax",
+  "counts": {
+   "C": 4,
+   "D": 4,
+   "M": 5,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "The six-month window, vehicle test and replacement-part exception are only in the description.",
+    "file": "law/federal/usc/sections/s4051.txt",
+    "quote": "operator of any vehicle which contains an article taxable under subsection (a) installs (or causes to be installed) any part or accessory on such vehicle,",
+    "repair": "condition: installed within six months of first service on a taxable vehicle, by the owner, lessee or operator, and not a replacement part.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "The weight limits and exempt articles are not stated for parts.",
+    "file": "law/federal/usc/sections/s4051.txt",
+    "quote": "suitable for use with a vehicle which has a gross vehicle weight of 33,000 pounds or less (as determined under regulations prescribed by the Secretary).",
+    "repair": "condition: the vehicle is not below the weight limits or among the exempt articles.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "When the six months start is not stated.",
+    "file": "law/federal/pubs/p510.raw.txt",
+    "quote": "A vehicle is placed in service on the date the\nowner takes actual possession of the vehicle.",
+    "repair": "condition: first service starts when the owner takes possession.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "HighwayTireTax",
+  "counts": {
+   "C": 5,
+   "D": 3,
+   "M": 4,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "The tire definitions are only in the description and choice labels.",
+    "file": "law/federal/usc/sections/s4072.txt",
+    "quote": "of the type used on highway vehicles if wholly or in part made of rubber and if marked pursuant to Federal regulations for highway use.",
+    "repair": "condition: a highway tire; bias ply and super single as defined (over 13 inches and replacing a dual pair).",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Exemptions and deemed sales are missing.",
+    "file": "law/federal/usc/sections/s4071.txt",
+    "quote": "had been sold at the time it was delivered to such retail store or outlet. This subsection shall not apply to an article in respect",
+    "repair": "condition: none of the exemptions (mobile machinery, Defense or Coast Guard) and deemed sales and tires on imported articles count.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "GasGuzzlerTax",
+  "counts": {
+   "C": 13,
+   "D": 4,
+   "M": 2,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Which vehicles are covered is only in the description.",
+    "file": "law/federal/usc/sections/s4064.txt",
+    "quote": "There is hereby imposed on the sale by the manufacturer of each automobile a tax determined in accordance with the following table:",
+    "repair": "condition: a four-wheeled passenger automobile of 6,000 pounds or less sold by the manufacturer or importer, not a nonpassenger vehicle.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The emergency vehicle exemption and lengthening rule are missing.",
+    "file": "law/federal/usc/sections/s4064.txt",
+    "quote": "sold for use and used—\n(i) as an ambulance or combination ambulance-hearse,\n(ii) by the United States or by a State or local government for",
+    "repair": "condition: not an ambulance, law enforcement or emergency vehicle; lengthening a car is manufacture.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "AirTicketTax",
+  "counts": {
+   "C": 2,
+   "D": 6,
+   "M": 18,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The 2027 segment charge is missing.",
+    "file": "law/federal/pubs/rp-26-35.txt",
+    "quote": "§ 4261(b)(1) on the amount paid for each domestic segment of taxable air\n\ntransportation is $5.50. For calendar year 2027, the tax under § 4261(c)(1)",
+    "repair": "input: add the year, with the $5.50 segment charge for 2027 and the payment-year rule.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Small charter and other exempt flights are taxed.",
+    "file": "law/federal/usc/sections/s4281.txt",
+    "quote": "aircraft having a maximum certificated takeoff weight of 6,000 pounds or less, except when such aircraft is operated on an established line or when such",
+    "repair": "condition: none of the exemptions of sections 4281, 4282 and 4261 (small aircraft, affiliated group, fractional fuel, management, skydiving, seaplane, medical).",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "Partly foreign or over-ocean flights cannot be computed correctly.",
+    "file": "law/federal/pubs/p510.raw.txt",
+    "quote": "on the part of the trip in U.S. airspace, the domestic-segment tax for each domestic segment, and the tax on the use of international air",
+    "repair": "new rule: Alaska or Hawaii and other partly U.S. flights tax only the U.S. airspace part, with the uninterrupted international and paid-abroad limits.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "The rural airport test is only mentioned in the description.",
+    "file": "law/federal/usc/sections/s4261.txt",
+    "quote": "or ending at an airport which is a rural airport for the calendar year in which such segment begins or ends (as the case may",
+    "repair": "condition: leave rural-airport segments out as defined.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "What is domestic is only in the description and input label.",
+    "file": "law/federal/usc/sections/s4262.txt",
+    "quote": "by air which begins in the United States or in the 225–mile zone and ends in the United States or in the 225–mile zone; and",
+    "repair": "condition: domestic transportation including the 225-mile zone, counted by takeoff and landing.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "What goes into the fare and segment count is not stated.",
+    "file": "law/federal/pubs/i720.raw.txt",
+    "quote": "segment tax for each segment of taxable transportation is\nfigured by multiplying the tax by the number of passengers\ntransported on the aircraft.",
+    "repair": "input: charges included in the fare (seats, booking, waiting, mileage awards), charters, round trips and rerouting.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "InternationalAirTax",
+  "counts": {
+   "C": 3,
+   "D": 3,
+   "M": 10,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The 2027 charges are missing.",
+    "file": "law/federal/pubs/rp-26-35.txt",
+    "quote": "transportation, if the transportation begins or ends in the United States, generally is\n\n$24.10. Under § 4261(c)(3), however, a lower rate of tax applies under",
+    "repair": "input: add the year, with $24.10 and $12.10 for 2027.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Exempt flights are charged.",
+    "file": "law/federal/usc/sections/s4281.txt",
+    "quote": "aircraft having a maximum certificated takeoff weight of 6,000 pounds or less, except when such aircraft is operated on an established line or when such",
+    "repair": "condition: none of the exemptions (small aircraft, affiliated group, fractional fuel, management, skydiving, seaplane, medical).",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "Scope is only partly in the description.",
+    "file": "law/federal/usc/sections/s4261.txt",
+    "quote": "(whether within or without the United States) for any transportation of any person by air, if such transportation begins or ends in the United States.",
+    "repair": "condition: paid transportation beginning or ending in the United States and not wholly taxable as domestic, each direction separately, journeys split as in section 4263(f).",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "AirCargoTax",
+  "counts": {
+   "C": 1,
+   "D": 2,
+   "M": 13,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "No exemption or exclusion is stated.",
+    "file": "law/federal/usc/sections/s4272.txt",
+    "quote": "(1) that portion of any transportation which meets the requirements of paragraphs (1), (2), (3), and (4) of section 4262(b), or",
+    "repair": "condition: exclude outside-U.S. portions, export movements, passenger excess baggage and the section 4281/4282/4261 exemptions.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "What goes into the amount paid is not stated.",
+    "file": "law/federal/pubs/p510.raw.txt",
+    "quote": "on\ntransportation of persons and the amount subject to the tax on transportation of property. The\nallocation must be reasonable and supported\nby adequate records.",
+    "repair": "input: the property share of combined charges, joint-service expenses and waiting charges.",
+    "weight": "low"
+   },
+   {
+    "kind": "D",
+    "what": "Scope is only in the description.",
+    "file": "law/federal/usc/sections/s4271.txt",
+    "quote": "tax imposed by this subsection shall apply only to amounts paid to a person engaged in the business of transporting property by air for hire.",
+    "repair": "condition: paid to a carrier for hire for transportation beginning and ending in the United States.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "LocalTelephoneTax",
+  "counts": {
+   "C": 1,
+   "D": 4,
+   "M": 10,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "The service definition is only in the description and input label.",
+    "file": "law/federal/usc/sections/s4252.txt",
+    "quote": "and the privilege of telephonic quality communication with substantially all persons having telephone or radio telephone stations constituting a part of such local telephone system,",
+    "repair": "condition: local-only access service with its connected facilities, not bundled or toll service.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Exempt customers and excluded charges are missing.",
+    "file": "law/federal/usc/sections/s4252.txt",
+    "quote": "telephone service” does not include any service which is a “toll telephone service” or a “private communication service” as defined in subsections (b) and (d).",
+    "repair": "condition: none of the exempt customers or calls (coin phones, nonprofit hospitals and schools, listed institutions) and exclude state taxes and installation.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Grouping and prepaid cards are not handled.",
+    "file": "law/federal/usc/sections/s4254.txt",
+    "quote": "tax with respect to such services shall be based shall be the sum of all charges for such services included in the bill; except that",
+    "repair": "input: billing groups and prepaid card face value.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "IndoorTanningTax",
+  "counts": {
+   "C": 3,
+   "D": 7,
+   "M": 7,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Gyms with included tanning are exempt and nothing says so.",
+    "file": "law/federal/cfr/t26/part49.txt",
+    "quote": "(4) Exemption; qualified physical fitness facilities. No portion of a payment to a qualified physical fitness facility (within the meaning of paragraph (c)(5) of this",
+    "repair": "condition: the club is not a qualified physical fitness facility that includes tanning in membership (exercise predominates, no public tanning sales or price difference).",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "The service definition and medical exclusion are not stated.",
+    "file": "law/federal/cfr/t26/part49.txt",
+    "quote": "services. P advertises a price of $15.00 (exclusive of the tax imposed by section 5000B) for one 10-minute indoor tanning service. During a period when",
+    "repair": "condition: an ultraviolet tanning service paid for, not medical phototherapy.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Membership fees and bundle allocation are missing.",
+    "file": "law/federal/cfr/t26/part49.txt",
+    "quote": "paid for indoor tanning services. Similarly, amounts paid to a provider that temporarily suspend a periodic membership program are amounts paid for indoor tanning services.",
+    "repair": "input: memberships and fees count, and the tanning share of bundles; exclude separable goods.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Free services, rewards and gift cards are not stated.",
+    "file": "law/federal/cfr/t26/part49.txt",
+    "quote": "(ii) Free services and reduced rates. The tax does not apply to indoor tanning services that are provided free of charge. Indoor tanning services are",
+    "repair": "condition: free services and loyalty redemptions are not taxed and a gift card is taxed on redemption.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "IndoorTanningTaxIncluded",
+  "counts": {
+   "C": 3,
+   "D": 6,
+   "M": 7,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Gyms with included tanning are exempt and nothing says so.",
+    "file": "law/federal/cfr/t26/part49.txt",
+    "quote": "(4) Exemption; qualified physical fitness facilities. No portion of a payment to a qualified physical fitness facility (within the meaning of paragraph (c)(5) of this",
+    "repair": "condition: not a qualified fitness facility with included access.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "The service definition and medical exclusion are not stated.",
+    "file": "law/federal/cfr/t26/part49.txt",
+    "quote": "(b) Imposition of tax—(1) General rule. Tax is imposed by section 5000B at the time of payment for any indoor tanning service.",
+    "repair": "condition: a paid ultraviolet tanning service, not medical phototherapy.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Membership fees and bundle allocation are missing.",
+    "file": "law/federal/cfr/t26/part49.txt",
+    "quote": "paid for indoor tanning services. Similarly, amounts paid to a provider that temporarily suspend a periodic membership program are amounts paid for indoor tanning services.",
+    "repair": "input: the tanning share of memberships and bundles.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Free services, rewards and gift cards are not stated.",
+    "file": "law/federal/cfr/t26/part49.txt",
+    "quote": "(ii) Free services and reduced rates. The tax does not apply to indoor tanning services that are provided free of charge. Indoor tanning services are",
+    "repair": "condition: free services, rewards and gift cards.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "CoalTax",
+  "counts": {
+   "C": 5,
+   "D": 6,
+   "M": 8,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Lignite is excluded only in the description and is taxed if entered.",
+    "file": "law/federal/usc/sections/s4121.txt",
+    "quote": "The tax imposed by subsection (a) shall not apply in the case of lignite.",
+    "repair": "condition: the coal is not lignite (or add lignite to the mine choices with zero).",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Exempt exports and uses and blend rules are missing.",
+    "file": "law/federal/pubs/p510.raw.txt",
+    "quote": "Exported. The tax doesn't apply to the sale\nof coal if the coal is in the stream of export when\nsold by the producer and",
+    "repair": "condition: exports in process, mining use, constructive price for own use, dredged coal already taxed, and blends computed by type.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The weight and price adjustments are not stated.",
+    "file": "law/federal/pubs/p510.raw.txt",
+    "quote": "point of sale is f.o.b. (free on board)\nmine or f.o.b. cleaning plant if you clean the coal\nbefore selling it. This applies even if",
+    "repair": "input: weight net of excess moisture and price at the mine including freeze charges, without the tax.",
+    "weight": "low"
+   },
+   {
+    "kind": "D",
+    "what": "Producer and mine definitions are only in the description.",
+    "file": "law/federal/pubs/p510.raw.txt",
+    "quote": "the person who has vested ownership of the\ncoal under state law immediately after the coal\nis severed from the ground. Determine vested",
+    "repair": "condition: the payer is the producer of U.S. coal; auger coal is surface coal.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "VaccineTax",
+  "counts": {
+   "C": 3,
+   "D": 6,
+   "M": 7,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Which vaccines are taxable is not stated beyond the word taxable.",
+    "file": "law/federal/usc/sections/s4132.txt",
+    "quote": "The term “vaccine” means any substance designed to be administered to a human being for the prevention of 1 or more diseases.",
+    "repair": "condition: a vaccine for humans in a listed category, made in or entered into the United States.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Own use and prior tax are missing.",
+    "file": "law/federal/usc/sections/s4132.txt",
+    "quote": "manufacturer, producer, or importer of a vaccine which uses such vaccine before it is sold shall be liable for the tax imposed by section 4131",
+    "repair": "condition: own use counts as a sale, previously taxed doses are not taxed again, possession shipments are not exempt.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Returns, refunds and fractional doses are not handled.",
+    "file": "law/federal/usc/sections/s4132.txt",
+    "quote": "the person who paid such tax, or\n(B) destroyed,\nthe Secretary shall abate such tax or allow a credit, or pay a refund (without interest),",
+    "repair": "new rule: credit or refund for returned or destroyed doses, and fractional doses.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "SuperfundPetroleumTax",
+  "counts": {
+   "C": 5,
+   "D": 5,
+   "M": 4,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Prior tax and on-premises use, which remove the charge, are missing.",
+    "file": "law/federal/usc/sections/s4611.txt",
+    "quote": "(1) shall not apply to any use of crude oil for extracting oil or natural gas on the premises where such crude oil was produced.",
+    "repair": "condition: not previously taxed under section 4611 and not used on the premises for extraction; returns to a pipeline give a credit.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "Events and definitions are only partly in the description.",
+    "file": "law/federal/usc/sections/s4611.txt",
+    "quote": "(1) crude oil received at a United States refinery, and\n(2) petroleum products entered into the United States for consumption, use, or warehousing.",
+    "repair": "condition: the taxable events and what counts as crude oil, including condensates, natural gasoline and foreign trade zones.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "SuperfundChemicalTax",
+  "counts": {
+   "C": 44,
+   "D": 4,
+   "M": 11,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "The fuel, fertilizer and export exemptions are only in the description, animal feed is missing.",
+    "file": "law/federal/usc/sections/s4662.txt",
+    "quote": "In the case of nitric acid, sulfuric acid, ammonia, or methane used to produce ammonia which is a qualified fertilizer substance, no tax shall be",
+    "repair": "input: ask the use (fuel, fertilizer, animal feed, export, recycled metal) and give zero when exempt.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Most exemptions, deferrals and deemed sales are missing.",
+    "file": "law/federal/usc/sections/s4662.txt",
+    "quote": "manufactures, produces, or imports any taxable chemical and uses such chemical, then such person shall be liable for tax under section 4661 in the same",
+    "repair": "condition: the other exemptions and deferrals of section 4662(b) and (c) and the nonfuel-use rule for methane and butane.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "Who pays is only in the description.",
+    "file": "law/federal/usc/sections/s4662.txt",
+    "quote": "(A) which is listed in the table under section 4661(b), and\n(B) which is manufactured or produced in the United States or entered into the",
+    "repair": "condition: a sale or use by the manufacturer, producer or importer.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "OzoneChemicalTax",
+  "counts": {
+   "C": 24,
+   "D": 4,
+   "M": 4,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Recycled and feedstock exemptions are only in the description.",
+    "file": "law/federal/usc/sections/s4682.txt",
+    "quote": "in the United States as part of a recycling process (and not as part of the original manufacturing or production process), or on any recycled",
+    "repair": "condition: not recycled and not used up as feedstock.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The other exemptions and the mixture rule are missing.",
+    "file": "law/federal/pubs/i6627.raw.txt",
+    "quote": "as the use of the ODC in the mixture.\nHowever, the manufacturer or importer may elect to treat the sale\nor use of the mixture",
+    "repair": "condition: mixtures count as use, recycled halon imports, limited export relief and metered-dose inhalers.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "Who pays is only in the description.",
+    "file": "law/federal/usc/sections/s4682.txt",
+    "quote": "use by the manufacturer, producer, or importer, is listed as an ozone-depleting chemical in the table contained in paragraph (2), and\n(B) which is manufactured",
+    "repair": "condition: a listed chemical sold or used by its manufacturer or importer.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "OzoneImportedProductTax",
+  "counts": {
+   "C": 2,
+   "D": 7,
+   "M": 7,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "The 1% fallback is only allowed without weights, and the table-weight condition is missing from the text.",
+    "file": "law/federal/cfr/t26/part52.txt",
+    "quote": "weight of an imported taxable product under the exact method described in paragraph (e)(2) of this section and the Table ODC weight of the product",
+    "repair": "condition: the exact weight cannot be determined and the Imported Products Table gives none.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "The scope is only in the description.",
+    "file": "law/federal/cfr/t26/part52.txt",
+    "quote": "taxable product is imposed when the product is first sold or used (as defined in § 52.4681-1(c) (6) and (7)) by its importer. Thus, for",
+    "repair": "condition: a product on the table made with a covered chemical, on first sale or use by the importer.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Reliefs, value exclusions and elections are missing.",
+    "file": "law/federal/cfr/t26/part52.txt",
+    "quote": "its manufacture, the product's ODC weight (or value) attributable to manufacture within the United States or to taxed components or taxed chemicals shall be disregarded",
+    "repair": "condition: de minimis and refrigeration or aerosol relief, U.S.-made and already taxed value, mixtures and entry-as-use or assembly elections.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "SportFishingArcheryTax",
+  "counts": {
+   "C": 6,
+   "D": 3,
+   "M": 7,
+   "W": 0,
+   "O": 7
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The general manufacturers' excise exemptions are missing.",
+    "file": "law/federal/usc/sections/s4221.txt",
+    "quote": "purchaser for use by such second purchaser in further manufacture,\n(2) for export, or for resale by the purchaser to a second purchaser for export,",
+    "repair": "condition: not a sale for further manufacture or export, nor to state or local government or a nonprofit school.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Related-person rules, exclusions and included parts are missing.",
+    "file": "law/federal/usc/sections/s4162.txt",
+    "quote": "any other person) sells such article to a related person with respect to the manufacturer, producer, or importer,\nthen such related person shall be liable",
+    "repair": "condition: related-person resale tax and credit, excluded bait and tackle, no double tax on fishing and archery.",
+    "weight": "low"
+   },
+   {
+    "kind": "D",
+    "what": "Scope is only in the description and choice labels.",
+    "file": "law/federal/usc/sections/s4161.txt",
+    "quote": "any article of sport fishing equipment by the manufacturer, producer, or importer a tax equal to 10 percent of the price for which so sold.",
+    "repair": "condition: a sale by the maker or importer of a listed article that suits a taxable bow.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FishingRodTax",
+  "counts": {
+   "C": 2,
+   "D": 2,
+   "M": 7,
+   "W": 0,
+   "O": 2
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The general manufacturers' excise exemptions are missing.",
+    "file": "law/federal/usc/sections/s4221.txt",
+    "quote": "purchaser for use by such second purchaser in further manufacture,\n(2) for export, or for resale by the purchaser to a second purchaser for export,",
+    "repair": "condition: not a sale for further manufacture or export, nor to state or local government or a nonprofit school.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Accessories in the price and component parts are not stated.",
+    "file": "law/federal/usc/sections/s4161.txt",
+    "quote": "such article shall be treated as including any parts or accessories of such article sold on or in connection therewith or with the sale thereof.",
+    "repair": "input: the price includes parts sold with the rod, and component parts share the $10 limit.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "The related-person rules are missing.",
+    "file": "law/federal/usc/sections/s4162.txt",
+    "quote": "any other person) sells such article to a related person with respect to the manufacturer, producer, or importer,\nthen such related person shall be liable",
+    "repair": "condition: related-person resales and credit.",
+    "weight": "low"
+   },
+   {
+    "kind": "D",
+    "what": "Who pays is only in the description.",
+    "file": "law/federal/usc/sections/s4161.txt",
+    "quote": "any article of sport fishing equipment by the manufacturer, producer, or importer a tax equal to 10 percent of the price for which so sold.",
+    "repair": "condition: a sale by the manufacturer or importer of a rod or pole.",
+    "weight": "low"
+   }
+  ]
+ }
+]

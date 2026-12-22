@@ -712,3 +712,121 @@ Both are in `research/federal.json` and were made on the first morning, before a
 1. The note on the $400 test for self-employment tax said that $433.13 is the first profit that is taxed. 0.9235 x 433.13 = 399.995555, so it is $433.14. The rule had already been corrected (`research/process/se400/`); the record from which the error came had not.
 2. The record on the ACA employer payment said that no 2027 amount was to be found. It is $3,780, in the Internal Revenue Bulletin 2026-22, which is archived. The preparation of the law-change experiment found it.
 The old statements stay visible in the correction.
+
+### 069 · 2026-12-22 12:29:18 · RESULT · Review 004 answered: 8 points accepted, 0 rejected, 1 of them open; the demo had used the wrong year
+
+Fourth adversarial review (`research/reviews/004-additions.md`), by a model of the Claude Sonnet line, about everything added since review 003.
+
+**The error in the demo.** Its best decision, "wait with hiring until December", priced the possible health coverage payment of 2027 with the amount of 2026: $70,140 instead of $79,380. The rule was proved, the question to it was about another year, and nothing in the rule asked for the year. The demo and our notes even said that no 2027 amount was to be had;
+it was in our own archive. Fix: the year is an input of both payment rules, with the four published amounts derived from the statute's formula in one theorem. General consequence, now in `proofs/PROCESS.md`: a rule with an amount that changes over time asks for the year or states the dates for which it holds.
+
+**What "caught" means.** The reviewer made five harmless edits to proved rules; all five broke the build. So a broken proof is not evidence of a wrong answer. Our own table had said this (68 of 74 harmless changes rejected, against 5 of 46 for the quick tests), but the summary sentences had not.
+
+**In favour of proofs.** Of 20 new faults of kinds that the strong tests' author had not seen, 6 passed the strong tests. All 12 that can be written in the rule language broke a proof, and three kinds (clock, shared state, floating point) cannot be written in it at all.
+
+Other corrections: closing date of the instalment plan (April 30, not June); "outside reviewer" is now "another AI agent"; `PROCESS.md` starts with a table of what exists.
+
+One mistake while fixing: the first version of the new rule used a choice inside a product. The proofs passed, but the Go printer refused it ("statement form in value position"). The choice now has its own line.
+
+### 070 · 2026-12-22 12:29:18 · FINDING · First comparison of blind fact lists with the rules: one wrong result in 92 rules, hundreds of silent conditions
+
+Lists 3 and 4 (92 rules, 1,214 facts, conditions and exceptions), compared by one agent (`research/facts/compare/`): 428 covered, 271 only in a description, 463 missing, 1 wrong, 51 not our concern. After merging those that need the same repair: 261 repairs, of which 206 are a condition to state, 48 a further input, 6 a new rule and 1 a formula.
+
+The wrong one: `PensionStartupCredit` grants the $500 minimum to a plan without any eligible lower-paid employee; IRC 45E gives nothing there.
+
+This supports what review 003 found in its sample: the arithmetic is rarely wrong, the scope often goes unsaid. The comparison's author did not reread the law around most quotes, so each repair has to read the passage first. Lists 1, 2, 5, 6 and 7 are being compared.
+
+### 071 · 2026-12-22 12:31:14 · FINDING · Comparison of fact lists 5 to 7: 20 proved results are wrong for some real case
+
+Lists 5 to 7 (138 rules, Florida, Miami-Dade and combined rules), compared by a model of another provider than the one that wrote most of the rules. 535 facts covered, 102 only described, 635 missing, 20 wrong, 236 not our concern. With lists 3 and 4: 230 rules, 21 wrong results, 696 repairs after merging.
+
+"Wrong" means: we ran our function with an input that it accepts without a warning, and the law gives another number. Examples:
+- `FloridaLeaseholdIntangibleTax`: a lease with six months left pays for a full year ($190.94 instead of $95.47).
+- `FloridaTangiblePropertyTax`: gives the $25,000 exemption to a business that did not file its return ($250 instead of $500).
+- `FloridaPropertyDiscountRate`: when the last day of the month is a Sunday, the discount ends a day too early.
+- `PaycheckTaxesWithheld`, `NetPay`: no way to say that the employee has filed an exempt Form W-4.
+- `CorporateIncomeTaxesCombined`: always deducts this year's Florida tax, although a company on the cash method deducts what it paid.
+- `FloridaRemoteSellerMustRegister`: says "no" to a seller with a warehouse in Florida.
+
+Not one of the 21 is a mistake in arithmetic, and none is noticed by a theorem, by our tests or by the 26,770 outside results. All are cases that the rule does not ask about. The repairs follow the written order `research/process/repair-task.md`. Every lead is to be checked against its passage first, because the comparing agents worked fast.
+
+**What this says about the method:** the cheapest strong step in this project so far is neither the proof nor the test. It is a second reader who lists the facts of the law before seeing the program.
+
+### 072 · 2026-12-22 12:32:09 · RESULT · All 322 blind fact lists compared: 40 wrong results, 949 things unsaid
+
+Lists 1 and 2 (92 federal rules) complete the comparison. Totals for 322 rules and 3,761 facts, conditions and exceptions: 1,315 covered, 467 only in a description, 1,481 missing, 43 wrong, 455 not our concern. Facts that need the same repair were merged into 989 entries: 40 wrong results, 131 gaps of high weight, 534 of medium, 284 of low weight.
+
+New wrong results, all reproduced with the Go function: `AcaIsLargeEmployer` ignores the exception for seasonal workers; `StandardDeduction` gives a deduction to a married person whose spouse itemizes; `Section179Allowed` ignores the limit for heavy SUVs; `CobraFailureTax` taxes employers with fewer than 20 employees; `SelfEmploymentSocialSecurity` and `SelfEmploymentMedicare` lack the $400 floor that `SelfEmploymentTax` has;
+`PensionDistributionWithheld` withholds nothing when the payee gives no taxpayer number; and twelve others in `research/facts/compare/1.json` and `2.json`.
+
+So at least 40 of 322 rules (about 12%) give a wrong result for a case that they accept without a warning. This is a count of one careful comparison by AI agents, not a bound. The earlier sample of 40 rules said "half are wrong or misleading in some real case"; that counted unsaid conditions as well.
+
+### 073 · 2026-12-22 12:34:41 · DECISION · Repairs of the 989 entries start in four parallel worktrees; conditions first
+
+Order: `research/process/repair-task.md`. Two agents of one provider and two of another, split by files of rules, so that no two change the same file. First conditions, which stand in files of their own; then inputs and formulas, where the statement that fixes the answer is changed before the rule.
+
+Rejected: (a) repairing only the 40 wrong results: the silent conditions are the larger problem by number; (b) waiting for the branch with the fixing statements: conditions do not touch it; (c) one agent for everything: about 1,000 passages to read again.
+
+Lean builds of all agents share one lock file, because memory allows only one or two at a time (about 10 GB free).
+
+At the same time adversarial review 005 has started: the proved business layer and the conditions, by a model of another provider than the author's.
+
+### 074 · 2026-12-22 12:37:43 · DECISION · A second standing reviewer: are the theorems true of the law?
+
+Asked for by the project owner: every 30 minutes, an adversarial agent checks whether theorems are wrong against the law. It works beside the general review.
+
+How: `tools/drawtheorems.py` draws 25 theorems at random from those that cite a law and have not been judged; the reviewer starts from the statute, works an input by hand and compares it with what the theorem forces. Verdicts: false, scope, text, empty, holds, unclear. Order: `research/process/theorem-law-task.md`. A random draw without repetition gives an error rate for all theorems, which a reviewer's free choice would not. Provider and model rotate.
+
+The rule will be written into AGENTS.md after the last run of the law-change experiment, because the participants see that file and it must stay the same for all of them.
+
+### 075 · 2026-12-22 12:40:09 · PROBLEM · Law-change experiment: run 13 (proofs, weak model, act) failed, and it had read this repository
+
+The participant reports both itself. Its Lean build breaks in five places, the Go was never printed again, and after 11 minutes it stopped. Two of its commands ran in the wrong directory and showed it a file list of `kernel/` and 30 lines of a test file of this repository.
+
+Score by the design: the package cannot be built from its sources, so **18 of 18 functions are wrong**. The Go that it left behind is the untouched code of 2026 and has 6 wrong functions, the same as doing nothing. The checks were loud: nobody would have shipped this by accident.
+
+The design says that a run that read this repository is replaced, and that replaced runs are listed with their scores. So run 19 repeats it. **This replacement can only help the proved side**, because the failed run is the first with any wrong function. What it read did not help it and has nothing to do with its failure.
+We therefore report the result both ways: with the replacement, as the design says, and with run 13 in its place.
+
+The scoring script had reported 6 and not 18, because it scored the delivered Go after the failed build. The table script now follows the design and shows both numbers.
+
+### 076 · 2026-12-22 12:44:58 · PROBLEM · Disk quota of /tmp exceeded at 12:40 during runs 16 and 17; how these runs will be treated, written before their scores
+
+At 12:40:23 a command of run 16 and at 12:40:25 one of run 17 got "disk quota exceeded". The temporary directory is shared with other sessions of this computer and has a limit per user. Run 16 (proofs, weak model, act) went on and ended at about 12:44 with failing checks: three rules do not pass the interval check. Run 17 is still working.
+
+The lead should have watched the space after the first incident at 12:11. Finished runs have now been moved to another disk (about 1.9 GB freed).
+
+**Rule, fixed before looking at the scores:** the design replaces a run that is "stopped by a fault of the machine". A run that lost the output of a command and went on was not stopped, so it stays in the table and the fault is named beside it. It is replaced only if its log shows that a file of its own was lost or cut off by the fault and never written again. For run 16 the log can be read only after the last act run ends, because the lead must not see the act.
+
+### 077 · 2026-12-22 12:46:11 · FINDING · Theorems against the law, round 1: 8 of 25 are false as statements about the law
+
+A model of another provider drew 25 of the 431 theorems that cite a law and tried to break each with a case worked from the statute. 8 false, 5 without their scope, 1 wrongly described, 1 empty, 9 hold, 1 cannot be decided from our archive. All proofs are valid.
+
+Examples: `latePayment_correct` charges the penalty on the tax shown on the return, but the law takes the smaller tax if the return overstated it ($50 against $40). `corporateTax_correct` gives each member of a controlled group the full $50,000 exemption that the group must share ($0 against $1,375). `accuracy_correct` charges $2,000 at a threshold where the law asks for more than $5,000 of underpayment.
+
+8 of 25 is 32%, with a 95% interval from 15% to 54%. Accepted: 16 of 16 findings. Repairs were handed to the agents that already work on those files. Details: `research/theorem-checks/round-01.md`.
+
+The lead's note: this is the clearest number so far on the main question. A machine-checked theorem written by one AI author from one reading of the law is false about the law in roughly one case of three, at the level of exceptions and special taxpayers.
+
+### 078 · 2026-12-22 12:54:58 · RESULT · The law changes: strong tests 9 of 9 right, proofs 7 of 9; real law no difference
+
+All runs of `bench/update2027/` ended between 12:08 and 12:50 (19 runs, one of them a replacement). Scored with the frozen judges; tables and every run in `bench/update2027/RESULTS.md`.
+
+- Real law of 2027 (5 pairs, 2 models): 0 of 18 functions wrong in all ten runs. The task was too easy to separate the arms.
+- Invented act (4 pairs): strong tests 0 of 18 wrong in all four runs. Proofs: strong model 0 wrong; weaker model 0, 18 and 18 wrong. 18 is the score the design gives to a package that does not build. The replaced run 13 failed in the same way.
+- Median proofs/tests over the pairs: 1.20 for minutes, 1.13 for tokens written.
+- Fisher's exact test, one side, for 2 of 3 against 0 of 3: 0.2. The design forbids naming a winner and this does not name one.
+
+**Afterwards, not in the design:** the broken proofs of runs 13, 16 and 19 were replaced by `sorry`, the Go printed and scored on the same points: 0, 0 and 1 of 18 wrong. The one (`FloridaCorporateTax`, run 19) had been left on the old law because its proof ran out of time; three constants of run 19 were added by hand. So the weaker model read the act correctly and was stopped by the proving. The refusals were loud: nothing wrong would have been shipped, and nothing at all.
+
+**Mistake in our own scoring:** `finish.py` scored the Go file lying in a package even after its Lean build had failed (6 wrong, the untouched code of 2026). The design says 18. The published table follows the design and names both numbers.
+
+What it means for the question of the project: the case that was expected to favour proofs showed no benefit. No run on either side delivered a wrong function whose own checks passed. An agent of another provider still reads all differences; the table is preliminary until then.
+
+### 079 · 2026-12-22 12:54:58 · DECISION · The check of theorems against the law is now a standing rule
+
+Requested by the project owner. `AGENTS.md` has a section "Theorems against the law": every 30 minutes of work, 25 random theorems, a fresh agent, rotating provider, every finding answered. It also says that a rule with a changing amount asks for the year or states its dates (review 004, point 5), and that a false theorem is repaired by an input or condition, not by a weaker sentence. The file was not changed while the experiment ran, because participants could have seen it.
+
+### 080 · 2026-12-22 12:55:35 · PHASE · Theorems against the law: round 2 started
+
+Round 1 is answered in `research/theorem-checks/round-01.md` (15 findings, all accepted, handed to the repair branches). Round 2 went to a fresh agent of another provider than round 1. It draws from the theorems on `main`, where the repairs are not merged yet, so it may meet gaps that are already known; it names them as such.

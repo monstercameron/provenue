@@ -1,0 +1,1441 @@
+[
+ {
+  "id": "ArrowShaftTax",
+  "counts": {
+   "C": 1,
+   "D": 3,
+   "M": 1,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The 2027 rate of 67 cents is missing.",
+    "file": "law/federal/pubs/rp-26-35.raw.txt",
+    "quote": "is $0.67 per shaft.",
+    "repair": "input: add the year, with 67 cents for 2027.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "Which shafts are taxable, including the wood-shaft exemption, is not stated.",
+    "file": "law/federal/usc/sections/s4161.txt",
+    "quote": "measures 5⁄16 of an inch or less in diameter, and\n(ii) is not suitable for use with a bow described in paragraph (1)(A).",
+    "repair": "condition: first sale of a shaft for a taxable arrow, not an exempt natural wood shaft.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "FirearmsAmmunitionTax",
+  "counts": {
+   "C": 2,
+   "D": 2,
+   "M": 3,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "NFA firearms such as short-barreled rifles and suppressors are exempt and the rule charges them.",
+    "file": "law/federal/usc/sections/s4182.txt",
+    "quote": "shall be deemed to be a firearm on which the tax provided by section 5811 has been paid.",
+    "repair": "condition: the firearm is not one covered by the National Firearms Act (taxed or zero-rated under section 5811).",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "The 50-firearm and military exemptions are only in the description.",
+    "file": "law/federal/usc/sections/s4182.txt",
+    "quote": "less than an aggregate of 50 of such articles during the calendar year.",
+    "repair": "input: ask annual production and sales to the military and give zero when exempt.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The constructive price rule is missing.",
+    "file": "law/federal/cfr/t27/part53.txt",
+    "quote": "the conditions that require the Secretary to construct a sale price",
+    "repair": "condition: constructive sale price for retail and non-arm's-length sales by the manufacturer.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "NfaTransferMakingTax",
+  "counts": {
+   "C": 2,
+   "D": 2,
+   "M": 4,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Exempt makings and transfers of machine guns are charged $200.",
+    "file": "law/federal/usc/sections/s5852.txt",
+    "quote": "the type of firearm which he is qualified to manufacture without payment of the making tax",
+    "repair": "condition: none of the exemptions of sections 5852 and 5853 (qualified maker or dealer, government, unserviceable).",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "The definitions are only in the description.",
+    "file": "law/federal/usc/sections/s5845.txt",
+    "quote": "The term “firearm” shall not include an antique firearm",
+    "repair": "condition: an NFA firearm (not an antique); a lease or gift is a transfer.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "NfaOccupationalTax",
+  "counts": {
+   "C": 3,
+   "D": 2,
+   "M": 5,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "The receipts test and who is liable are only partly in labels.",
+    "file": "law/federal/cfr/t27/part479.txt",
+    "quote": "All gross receipts of the taxpayer shall be included",
+    "repair": "condition: the reduced rate counts group receipts annualized, and the person is in the business.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Exemptions and place-counting rules are missing.",
+    "file": "law/federal/cfr/t27/part479.txt",
+    "quote": "proprietors of existing businesses that have not yet ended a taxable year",
+    "repair": "condition: government-only business, storage-only places, contiguous premises, several businesses at one place and new businesses.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "ShipPassengerTax",
+  "counts": {
+   "C": 1,
+   "D": 5,
+   "M": 2,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Excluded voyages are charged.",
+    "file": "law/federal/usc/sections/s4472.txt",
+    "quote": "owned or operated by the United States, a State, or any agency or subdivision thereof.",
+    "repair": "condition: not a government vessel and not a voyage under 12 hours between U.S. ports.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "The tests are only in the description.",
+    "file": "law/federal/usc/sections/s4472.txt",
+    "quote": "during which passengers embark or disembark the vessel in the United States.",
+    "repair": "condition: the overnight or gambling voyage tests with a U.S. embarkation.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "Who is counted is not stated.",
+    "file": "law/federal/pubs/p510.raw.txt",
+    "quote": "other than the master or a\ncrew member or other individual engaged in the\nbusiness",
+    "repair": "condition: count passengers, not crew, and casual games do not make a gambling voyage.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "HarborMaintenanceTax",
+  "counts": {
+   "C": 2,
+   "D": 2,
+   "M": 7,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Small shipments are charged.",
+    "file": "law/federal/cfr/t19/part24.txt",
+    "quote": "For domestic cargo: The value of the shipment does not exceed $1,000.",
+    "repair": "condition: imports eligible for informal entry and domestic shipments of $1,000 or less are not assessed.",
+    "weight": "high"
+   },
+   {
+    "kind": "M",
+    "what": "Covered port and several exemptions are missing.",
+    "file": "law/federal/cfr/t19/part24.txt",
+    "quote": "is open to public navigation and at which Federal funds have been used since 1977",
+    "repair": "condition: the port is a covered harbor, and the inland fuel tax, possession, Alaska, Hawaii, ferry, supplies and fish exemptions.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The quarterly floor is missing.",
+    "file": "law/federal/cfr/t19/part24.txt",
+    "quote": "Quarterly payment is not required if the total value of all shipments for which a fee was assessed for the quarter does not exceed $10,000.",
+    "repair": "condition: no quarterly payment when assessed shipments total $10,000 or less.",
+    "weight": "low"
+   },
+   {
+    "kind": "D",
+    "what": "Exports are mentioned only in the description.",
+    "file": "law/federal/usc/sections/s4462.txt",
+    "quote": "commercial cargo to be exported from the United States.",
+    "repair": "condition: exports and within-port movements are exempt and formal imports use appraised value.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "ForeignInsuranceTax",
+  "counts": {
+   "C": 2,
+   "D": 4,
+   "M": 3,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Scope and treaty relief are only in the description.",
+    "file": "law/federal/usc/sections/s4372.txt",
+    "quote": "a nonresident alien individual, or a foreign partnership, or a foreign corporation.",
+    "repair": "condition: a foreign insurer, a U.S. risk or insured, and no treaty waiver.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The exemptions are missing.",
+    "file": "law/federal/usc/sections/s4373.txt",
+    "quote": "unless such amount is exempt from the application of section 882(a) pursuant to a treaty obligation of the United States.",
+    "repair": "condition: not effectively connected income, not an exempt government-payment bond, not foreign-to-foreign reinsurance.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The premium definition is missing.",
+    "file": "law/federal/cfr/t26/part46.xml",
+    "quote": "includes any additional assessment or charge paid under the contract, whether payable in one sum or installments.",
+    "repair": "input: premium includes additional charges under the contract.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "UnregisteredObligationTax",
+  "counts": {
+   "C": 1,
+   "D": 1,
+   "M": 4,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The exclusions from the registration requirement are not stated.",
+    "file": "law/federal/usc/sections/s163.txt",
+    "quote": "is not of a type offered to the public",
+    "repair": "condition: registration was required: not a natural person's debt, offered to the public, maturity over one year, not under section 149(a) or a foreign-targeted offering.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "This premise is only in the description.",
+    "file": "law/federal/usc/sections/s4701.txt",
+    "quote": "issues a registration-required obligation which is not in registered form",
+    "repair": "condition: a registration-required obligation issued in bearer form.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "RemittanceTransferTax",
+  "counts": {
+   "C": 1,
+   "D": 4,
+   "M": 0,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "The funding test is only in the description, so an exempt transfer is taxed.",
+    "file": "law/federal/usc/sections/s4475.txt",
+    "quote": "cash, a money order, a cashier’s check, or any other similar physical instrument",
+    "repair": "input: ask how the transfer was paid and give zero for a U.S. bank account or U.S.-issued card.",
+    "weight": "high"
+   },
+   {
+    "kind": "D",
+    "what": "The definition is only in the description.",
+    "file": "law/federal/usc/sections/s4475.txt",
+    "quote": "shall each have the respective meanings given such terms by section 919(g)",
+    "repair": "condition: a remittance transfer as defined by the Electronic Fund Transfer Act.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "WageringTax",
+  "counts": {
+   "C": 2,
+   "D": 3,
+   "M": 2,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "The exemptions are only in the description.",
+    "file": "law/federal/usc/sections/s4402.txt",
+    "quote": "a parimutuel wagering enterprise licensed under State law",
+    "repair": "condition: not licensed parimutuel, state lottery or coin-operated device wagering.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "These exclusions are missing.",
+    "file": "law/federal/usc/sections/s4421.txt",
+    "quote": "in the presence of all persons placing wagers in such game",
+    "repair": "condition: games and exempt-organization drawings outside the lottery definition.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "What counts in the amount wagered is not stated.",
+    "file": "law/federal/usc/sections/s4401.txt",
+    "quote": "all charges incident to the placing of such wager shall be included",
+    "repair": "input: wagers include charges incident to placing them.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "Scope is only in the description.",
+    "file": "law/federal/usc/sections/s4421.txt",
+    "quote": "any wager placed in a lottery conducted for profit.",
+    "repair": "condition: a sports or for-profit pool or lottery wager.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "WageringOccupationalTax",
+  "counts": {
+   "C": 4,
+   "D": 1,
+   "M": 0,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Liability is only in the description.",
+    "file": "law/federal/usc/sections/s4411.txt",
+    "quote": "who is engaged in receiving wagers for or on behalf of any person so liable.",
+    "repair": "condition: the person owes the wagering tax or takes bets for one who does.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "WineTax",
+  "counts": {
+   "C": 6,
+   "D": 2,
+   "M": 3,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Class requirements beyond the labels are only partly stated.",
+    "file": "law/federal/cfr/t27/part24.txt",
+    "quote": "less than one-half of one percent alcohol by volume is not taxable as wine",
+    "repair": "condition: 0.5% to 24% alcohol and the hard cider definition.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The carbon dioxide limits and unbonded production rule are missing.",
+    "file": "law/federal/usc/sections/s5041.txt",
+    "quote": "not more than 0.392 gram of carbon dioxide per hundred milliliters of wine",
+    "repair": "condition: carbonation limits including mead and low-strength wine, and tax at production outside bond.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "BeerTax",
+  "counts": {
+   "C": 3,
+   "D": 3,
+   "M": 5,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Pooling of the reduced-rate limits is missing.",
+    "file": "law/federal/usc/sections/s5051.txt",
+    "quote": "produce beer under a license, franchise, or other arrangement shall be treated as a single taxpayer",
+    "repair": "condition: controlled groups and licensing arrangements share the reduced-rate quantities and only own-produced beer qualifies.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Tax-free removals are not mentioned.",
+    "file": "law/federal/usc/sections/s5053.txt",
+    "quote": "without payment of tax",
+    "repair": "condition: removals in bond, for export and other tax-free removals are left out of the barrels.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Keg tolerance, assignment refunds and unbonded production are missing.",
+    "file": "law/federal/usc/sections/s5051.txt",
+    "quote": "a barrel shall contain not more than 31 gallons of beer",
+    "repair": "input: actual volume of kegs over tolerance, the foreign producer assignment and production outside a brewery.",
+    "weight": "low"
+   },
+   {
+    "kind": "D",
+    "what": "The beer definition is not stated.",
+    "file": "law/federal/usc/sections/s5051.txt",
+    "quote": "removed for consumption or sale, within the United States, or imported into the United States.",
+    "repair": "condition: beer of at least 0.5% brewed or imported and removed for sale.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "SmallCigarCigaretteTax",
+  "counts": {
+   "C": 2,
+   "D": 3,
+   "M": 3,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Long cigarettes entered as large are taxed at the wrong rate unless the user reads the description.",
+    "file": "law/federal/usc/sections/s5701.txt",
+    "quote": "counting each 2¾ inches, or fraction thereof, of the length of each as one cigarette.",
+    "repair": "input: ask the length of large cigarettes and count pieces at the small rate above 6 1/2 inches.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Tax-free removals are missing.",
+    "file": "law/federal/usc/sections/s5704.txt",
+    "quote": "may transfer tobacco products and cigarette papers and tubes, without payment of tax",
+    "repair": "condition: in-bond, export, employee-use and experimental removals are tax free.",
+    "weight": "low"
+   },
+   {
+    "kind": "D",
+    "what": "Classification is only in the labels.",
+    "file": "law/federal/usc/sections/s5702.txt",
+    "quote": "likely to be offered to, or purchased by, consumers as a cigarette",
+    "repair": "condition: cigarette or cigar classification and domestic manufacture or import.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "LargeCigarTax",
+  "counts": {
+   "C": 2,
+   "D": 1,
+   "M": 7,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The taxable price rules are missing.",
+    "file": "law/federal/usc/sections/s5702.txt",
+    "quote": "there shall be included any charge incident to placing the article in condition ready for use",
+    "repair": "condition: price is the manufacturer's price including charges and barter, without the tax, or the constructive or comparable price.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Tax-free removals are missing.",
+    "file": "law/federal/usc/sections/s5704.txt",
+    "quote": "may transfer tobacco products and cigarette papers and tubes, without payment of tax",
+    "repair": "condition: in-bond, export, employee-use and experimental removals are tax free.",
+    "weight": "low"
+   },
+   {
+    "kind": "D",
+    "what": "The definition is only in the description.",
+    "file": "law/federal/usc/sections/s5701.txt",
+    "quote": "On cigars weighing more than 3 pounds per thousand",
+    "repair": "condition: a cigar over 3 pounds per thousand made in or imported into the United States.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "CigarettePaperTubeTax",
+  "counts": {
+   "C": 2,
+   "D": 3,
+   "M": 1,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Long papers are handled only in the description.",
+    "file": "law/federal/usc/sections/s5701.txt",
+    "quote": "each 2¾ inches, or fraction thereof, of the length of each as one cigarette paper.",
+    "repair": "input: ask the length and count each started 2 3/4 inches above 6 1/2 inches.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Tax-free removals are missing.",
+    "file": "law/federal/usc/sections/s5704.txt",
+    "quote": "may transfer tobacco products and cigarette papers and tubes, without payment of tax",
+    "repair": "condition: in-bond and export removals are tax free.",
+    "weight": "low"
+   },
+   {
+    "kind": "D",
+    "what": "Definitions are not stated.",
+    "file": "law/federal/usc/sections/s5702.txt",
+    "quote": "cigarette paper made into a hollow cylinder for use in making cigarettes.",
+    "repair": "condition: paper or tube as defined, removed subject to tax.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "TobaccoByWeightTax",
+  "counts": {
+   "C": 4,
+   "D": 5,
+   "M": 2,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Classification rules are not stated.",
+    "file": "law/federal/usc/sections/s5702.txt",
+    "quote": "finely cut, ground, or powdered tobacco that is not intended to be smoked.",
+    "repair": "condition: classify by the statutory definitions and notices, with the roll-your-own default.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Tax-free removals are missing.",
+    "file": "law/federal/usc/sections/s5704.txt",
+    "quote": "may transfer tobacco products and cigarette papers and tubes, without payment of tax",
+    "repair": "condition: in-bond, export, employee-use and experimental removals are tax free.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "TobaccoOccupationalTax",
+  "counts": {
+   "C": 2,
+   "D": 2,
+   "M": 3,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Who is liable is only in the description.",
+    "file": "law/federal/usc/sections/s5731.txt",
+    "quote": "a manufacturer of cigarette papers and tubes, or\n(3) an export warehouse proprietor",
+    "repair": "condition: the business makes tobacco products, papers or tubes or runs an export warehouse; personal producers are not covered.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The receipts, new-business and premises rules are missing.",
+    "file": "law/federal/cfr/t27/part40.txt",
+    "quote": "All gross receipts of the taxpayer shall be included",
+    "repair": "condition: receipts net of returns, annualized and grouped; new businesses take the reduced rate and contiguous places count once.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaSalesTax",
+  "counts": {
+   "C": 6,
+   "D": 2,
+   "M": 2,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "No condition states that resales and exempt sales bear no tax.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "when sold at retail in this state",
+    "repair": "condition: the sale is taxable and not for resale or otherwise exempt.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "Sourcing is not stated.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "is delivered within the county.",
+    "repair": "condition: surtax rate of the county of delivery.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Prepaid calling arrangements are not excluded from the cap.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "charges for prepaid calling arrangements, as defined in s. 212.05(1)(e)1.a., shall be subject to the surtax.",
+    "repair": "condition: prepaid calling arrangements are surtaxed on the whole price.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaSalesTaxStatePart",
+  "counts": {
+   "C": 4,
+   "D": 0,
+   "M": 0,
+   "W": 0,
+   "O": 1
+  },
+  "open": []
+ },
+ {
+  "id": "FloridaSalesTaxCountyPart",
+  "counts": {
+   "C": 4,
+   "D": 2,
+   "M": 2,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "No condition states that resales bear no tax.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "when sold at retail in this state",
+    "repair": "condition: the sale is taxable and not for resale.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "Sourcing is not stated.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "is delivered within the county.",
+    "repair": "condition: surtax rate of the county of delivery.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Prepaid calling arrangements are not excluded from the cap.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "charges for prepaid calling arrangements, as defined in s. 212.05(1)(e)1.a., shall be subject to the surtax.",
+    "repair": "condition: prepaid calling arrangements are surtaxed on the whole price.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaApportionmentFraction",
+  "counts": {
+   "C": 5,
+   "D": 1,
+   "M": 4,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Businesses on a special method get the general fraction.",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "Except as provided in ss. 220.151, 220.152, and 220.153",
+    "repair": "condition: the general three-factor method does not apply to insurers, transportation, single-sales-factor and other special industries.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "This is only in the description.",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "taxpayers doing business within and without this state",
+    "repair": "condition: applies to a business taxable in and outside Florida.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Property valuation and exclusions are not stated.",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "valued at 8 times the net annual rental rate paid by the taxpayer less any annual rental rate received from subrentals.",
+    "repair": "input: owned property at original cost, rent net of subrentals, and exclusions for nonbusiness income and sponsored research property.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaCorporateIncomeTax",
+  "counts": {
+   "C": 2,
+   "D": 1,
+   "M": 5,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Related corporations each receive the exemption.",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "Only one exemption shall be allowed to taxpayers filing a consolidated return",
+    "repair": "condition: a controlled group or consolidated return shares one $50,000 exemption.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Nonbusiness income and short-year proration of the exemption are missing.",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "plus nonbusiness income allocated to this state pursuant to s. 220.16, less the exemption allowed by s. 220.14.",
+    "repair": "input: allocated Florida nonbusiness income and the days of a short year.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The alternative minimum tax comparison is absent.",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "the greater of the tax determined under subsection (2)",
+    "repair": "condition: no Florida alternative minimum tax is due.",
+    "weight": "low"
+   },
+   {
+    "kind": "D",
+    "what": "Jurisdiction is not stated.",
+    "file": "law/florida/statutes/txt/ch220.txt",
+    "quote": "conducting business, earning or receiving income in this state, or being a resident or citizen of this state.",
+    "repair": "condition: the corporation is subject to the Florida income tax.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaReemploymentTax",
+  "counts": {
+   "C": 6,
+   "D": 0,
+   "M": 5,
+   "W": 0,
+   "O": 2
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Liability and the reimbursement option are not tested.",
+    "file": "law/florida/pubs/page_reemployment.txt",
+    "quote": "At least one quarterly payroll totaling $1,500 or more",
+    "repair": "condition: the employer is liable ($1,500 quarter or 20 weeks, covered employment) and pays contributions rather than reimbursing.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Excluded benefits are taxed and predecessor wages are not credited.",
+    "file": "law/florida/statutes/txt/ch443.txt",
+    "quote": "only those payments received under a workers’ compensation law.",
+    "repair": "input: wages net of excluded payments, plus predecessor wages toward the $7,000 base.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "FloridaReemploymentTaxNewEmployer",
+  "counts": {
+   "C": 2,
+   "D": 1,
+   "M": 6,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Liability and reimbursement are not tested.",
+    "file": "law/florida/pubs/page_reemployment.txt",
+    "quote": "At least one quarterly payroll totaling $1,500 or more",
+    "repair": "condition: the employer is liable and pays contributions rather than reimbursing.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "A successor business is given the 2.7% initial rate.",
+    "file": "law/florida/statutes/txt/ch443.txt",
+    "quote": "recompute a benefit ratio for the successor employer based on the combined employment records",
+    "repair": "condition: not a successor that inherited a rate.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Excluded benefits and predecessor wages are not handled.",
+    "file": "law/florida/statutes/txt/ch443.txt",
+    "quote": "only those payments received under a workers’ compensation law.",
+    "repair": "input: wages net of excluded payments, plus predecessor wages.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "The limit is only in the description.",
+    "file": "law/florida/statutes/txt/ch443.txt",
+    "quote": "whose employment record is chargeable with benefits for less than 8 calendar quarters",
+    "repair": "condition: fewer than eight chargeable quarters.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaDeedTax",
+  "counts": {
+   "C": 2,
+   "D": 2,
+   "M": 3,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The fair market value presumption for noncash transfers is missing.",
+    "file": "law/florida/statutes/txt/ch201.txt",
+    "quote": "it is presumed that the consideration is equal to the fair market value",
+    "repair": "input: for noncash consideration use fair market value, with debts included.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The exemption and conduit rule are missing.",
+    "file": "law/florida/statutes/txt/ch201.txt",
+    "quote": "marital home",
+    "repair": "condition: spouse transfers can be exempt and conduit entity transfers within three years are taxable.",
+    "weight": "low"
+   },
+   {
+    "kind": "D",
+    "what": "Scope is only in the description.",
+    "file": "law/florida/statutes/txt/ch201.txt",
+    "quote": "any lands, tenements, or other real property, or any interest therein",
+    "repair": "condition: property in Florida outside Miami-Dade.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaMortgageStampTax",
+  "counts": {
+   "C": 3,
+   "D": 0,
+   "M": 5,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Tax already paid and renewals are not credited, so debt can be taxed twice.",
+    "file": "law/florida/statutes/txt/ch201.txt",
+    "quote": "exceeds the aggregate amount upon which tax was previously paid",
+    "repair": "input: stamp tax already paid on the note and prior debt renewed, taxing only the excess.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Future advances and reverse mortgages are not stated.",
+    "file": "law/florida/statutes/txt/ch201.txt",
+    "quote": "on the initial debt or obligation secured, excluding future advances",
+    "repair": "condition: future advances are taxed when made and reverse mortgages use the principal limit.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaNoteStampTax",
+  "counts": {
+   "C": 2,
+   "D": 2,
+   "M": 3,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Scope is only partly in the description.",
+    "file": "law/florida/statutes/txt/ch201.txt",
+    "quote": "made, executed, delivered, sold, transferred, or assigned in the state",
+    "repair": "condition: the note is executed or delivered in Florida and not secured by a recorded mortgage.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "The renewal and card exemptions are missing.",
+    "file": "law/florida/statutes/txt/ch201.txt",
+    "quote": "credit card, charge card, or debit card shall be exempt",
+    "repair": "condition: qualifying renewals without enlargement and card transaction records are exempt.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "FloridaIntangibleTax",
+  "counts": {
+   "C": 2,
+   "D": 2,
+   "M": 5,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The fair-market-value limit and allocation for out-of-state security are missing.",
+    "file": "law/florida/statutes/txt/ch199.txt",
+    "quote": "as the value of the real property situated in this state bears to the value of all of the security",
+    "repair": "input: value of the Florida and other collateral, limiting and apportioning the base.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Refinancing with the same lender is taxed in full.",
+    "file": "law/florida/statutes/txt/ch199.txt",
+    "quote": "No additional nonrecurring tax shall be due upon the assignment by the obligee",
+    "repair": "condition: assumption, assignment and same-lender refinancing tax only the excess.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Future advances are not stated.",
+    "file": "law/florida/statutes/txt/ch199.txt",
+    "quote": "Each time a future advance is made, additional nonrecurring tax shall be paid on the amount of the advance.",
+    "repair": "condition: future advances are taxed as made.",
+    "weight": "low"
+   },
+   {
+    "kind": "D",
+    "what": "Scope is only in the description.",
+    "file": "law/florida/statutes/txt/ch199.txt",
+    "quote": "mortgage, deed of trust, or other lien upon real property situated in this state.",
+    "repair": "condition: an obligation to pay secured by Florida real property.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaTangibleTaxableValue",
+  "counts": {
+   "C": 1,
+   "D": 2,
+   "M": 3,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "The exemption is subtracted even for a late filer; the requirement is only in the description.",
+    "file": "law/florida/statutes/txt/ch196.txt",
+    "quote": "does not apply in any year a taxpayer fails to timely file a return that is not waived",
+    "repair": "condition: the return was filed on time or the filing waiver applies.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Mobile homes and one-per-county rules are missing.",
+    "file": "law/florida/statutes/txt/ch196.txt",
+    "quote": "Owners of freestanding property placed at multiple sites, other than sites where the owner transacts business, must file a single return",
+    "repair": "condition: mobile homes are excluded, central assessment and scattered equipment share one exemption.",
+    "weight": "low"
+   },
+   {
+    "kind": "D",
+    "what": "Scope is only in the description.",
+    "file": "law/florida/statutes/txt/ch196.txt",
+    "quote": "each site in the county where the owner of tangible personal property transacts business",
+    "repair": "condition: taxable business tangible property.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaUseTax",
+  "counts": {
+   "C": 5,
+   "D": 1,
+   "M": 3,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Long prior use out of state is still taxed.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "for 6 months or longer before being imported into this state",
+    "repair": "condition: property used outside Florida for six months or more is presumed not taxable.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "These rules are missing.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "after it has come to rest in this state",
+    "repair": "condition: property has come to rest in Florida; converted rental inventory may use market value.",
+    "weight": "low"
+   },
+   {
+    "kind": "D",
+    "what": "Scope is only in the description.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "used, consumed, distributed, or stored for use or consumption in this state",
+    "repair": "condition: bought for use or storage in Florida.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaServiceAndRentalTax",
+  "counts": {
+   "C": 10,
+   "D": 2,
+   "M": 6,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Exempt occupancy and storage are taxed.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "military personnel currently on active duty who reside in the facilities described in subsection (1)",
+    "repair": "condition: none of the lodging exemptions (long written lease, permanent residence, students, military) or impoundment storage.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "Exempt admissions, warranties and services are not stated.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "performed in this state but used outside this state are exempt from taxation.",
+    "repair": "condition: admission exemptions, warranty on real or exempt property, out-of-state protection services, and bundled charges.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "Situs and definition are not stated.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "The event for which an admission is charged is located in the county.",
+    "repair": "condition: county of the event or delivery, and a warranty as defined.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaCashTotal",
+  "counts": {
+   "C": 2,
+   "D": 3,
+   "M": 0,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Cash-only use is stated only in the description.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "If the 1-cent piece is no longer in production",
+    "repair": "condition: an in-person cash payment or cash change, with the penny out of production.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "FloridaSalesTaxLatePenalty",
+  "counts": {
+   "C": 4,
+   "D": 0,
+   "M": 1,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Compromise of the penalty is not mentioned.",
+    "file": "law/florida/statutes/txt/ch213.txt",
+    "quote": "has no noncompliant filing event in the immediately preceding 12-month period and no unresolved liability",
+    "repair": "condition: before any compromise or waiver under s. 213.21.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaUndisclosedSalesTaxPenalty",
+  "counts": {
+   "C": 2,
+   "D": 2,
+   "M": 2,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Scope is only in the description.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "fails to disclose the tax or fee on the return within the time required",
+    "repair": "condition: tax left off a return, outside the late-return penalty.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "The 100% fraud penalty and compromise are not mentioned.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "a specific penalty of 100 percent of any unreported tax or fee.",
+    "repair": "condition: no fraud penalty or good-faith compromise applies.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaAmusementMachineTax",
+  "counts": {
+   "C": 3,
+   "D": 1,
+   "M": 2,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "The base before location rent is not stated.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "without any deduction for rent or a license fee paid to a location owner",
+    "repair": "condition: the owner-operator or agreed operator pays and cannot deduct location rent.",
+    "weight": "low"
+   },
+   {
+    "kind": "D",
+    "what": "The machine definition is only in the description.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "operated by coin, slug, token, coupon, or similar device for the purposes of entertainment or amusement.",
+    "repair": "condition: receipts of coin or token operated amusement machines.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Lease receipts are not mentioned.",
+    "file": "law/florida/rules/12A-15.011.txt",
+    "quote": "the rate imposed in the county where the machine is located and operated by the lessee.",
+    "repair": "condition: machine lease receipts follow other rules.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaVendingFoodTax",
+  "counts": {
+   "C": 3,
+   "D": 1,
+   "M": 2,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Mixed machines without separate records need the higher divisor.",
+    "file": "law/florida/rules/12A-15.011.txt",
+    "quote": "the highest divisor rate must be used",
+    "repair": "input: say whether product types are separable and use the higher divisor if not.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "This exemption is missing.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "food or drinks for human consumption sold for 25 cents or less",
+    "repair": "condition: nonprofit vending of items at 25 cents or less is exempt.",
+    "weight": "low"
+   },
+   {
+    "kind": "D",
+    "what": "Scope is only in the description.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "operated by coin, currency, credit card, slug, token, coupon, or similar device",
+    "repair": "condition: food or beverages sold by vending machine.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaConcessionStandTax",
+  "counts": {
+   "C": 2,
+   "D": 3,
+   "M": 1,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "The conditions are only in the description.",
+    "file": "law/florida/rules/12A-15.010.txt",
+    "quote": "Concessionaires at arenas, auditoriums, carnivals, fairs, stadiums, theaters, and similar places of business",
+    "repair": "condition: a concessionaire at a listed venue where tax cannot be stated on each sale.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "The prize election is not mentioned.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "in lieu of paying tax on the cost price of such property, pay tax on 25 percent of the gross receipts",
+    "repair": "condition: prize operators follow a separate rule.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaPackageStoreTaxIncluded",
+  "counts": {
+   "C": 3,
+   "D": 6,
+   "M": 0,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "The conditions that choose this method are only in the description.",
+    "file": "law/florida/rules/12A-15.012.txt",
+    "quote": "who sells package goods but does not sell mixed drinks",
+    "repair": "condition: no mixed drinks, posted notice that tax is included, and tax not separately stated.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "FloridaMixedDrinksTaxIncluded",
+  "counts": {
+   "C": 4,
+   "D": 5,
+   "M": 0,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "The conditions that choose this method are only in the description.",
+    "file": "law/florida/rules/12A-15.012.txt",
+    "quote": "sells mixed drinks or both mixed drinks and package goods",
+    "repair": "condition: posted notice that tax is included and tax not separately stated.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "FloridaPackageStoreTax",
+  "counts": {
+   "C": 3,
+   "D": 6,
+   "M": 0,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "The conditions that choose this method are only in the description.",
+    "file": "law/florida/rules/12A-15.012.txt",
+    "quote": "who sells package goods but does not sell mixed drinks",
+    "repair": "condition: no mixed drinks, no notice that tax is included, and tax not separately stated.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "FloridaMixedDrinksTax",
+  "counts": {
+   "C": 4,
+   "D": 5,
+   "M": 0,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "The conditions that choose this method are only in the description.",
+    "file": "law/florida/rules/12A-15.012.txt",
+    "quote": "sells mixed drinks or both mixed drinks and package goods",
+    "repair": "condition: no notice that tax is included and tax not separately stated.",
+    "weight": "medium"
+   }
+  ]
+ },
+ {
+  "id": "FloridaCommercialElectricityTax",
+  "counts": {
+   "C": 7,
+   "D": 2,
+   "M": 2,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "Exempt industrial and agricultural electricity is taxed.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "sales of utilities to residential households or owners of residential models",
+    "repair": "condition: the power is not exempt household, agricultural or industrial use.",
+    "weight": "medium"
+   },
+   {
+    "kind": "D",
+    "what": "Scope and situs are only partly in the input text.",
+    "file": "law/florida/statutes/txt/ch203.txt",
+    "quote": "The tax shall be applied to the same transactions or uses as are subject to taxation",
+    "repair": "condition: a taxable charge, county of the consumer.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "This is not stated.",
+    "file": "law/florida/statutes/txt/ch203.txt",
+    "quote": "the transaction or use is also exempt from the tax imposed under this subparagraph.",
+    "repair": "condition: the gross receipts component falls away with a sales tax exemption.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaNewMobileHomeTax",
+  "counts": {
+   "C": 4,
+   "D": 3,
+   "M": 1,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "Scope is only in the description.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "the term “new mobile home” has the same meaning as in s. 319.001.",
+    "repair": "condition: a new mobile home as defined, county of the buyer's registration.",
+    "weight": "low"
+   },
+   {
+    "kind": "M",
+    "what": "Resale is not mentioned.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "for any purpose other than for resale",
+    "repair": "condition: not bought for resale.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaBoatTax",
+  "counts": {
+   "C": 6,
+   "D": 2,
+   "M": 3,
+   "W": 0,
+   "O": 0
+  },
+  "open": [
+   {
+    "kind": "M",
+    "what": "A qualifying nonresident sale is taxed.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "the nonresident purchaser removes a nonqualifying boat or an aircraft from this state within 10 days",
+    "repair": "condition: a nonresident who removes the boat in time under s. 212.05(1)(a)2. is exempt.",
+    "weight": "medium"
+   },
+   {
+    "kind": "M",
+    "what": "These use tax exceptions are missing.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "a boat upon which the state sales or use tax has not been paid is exempt from the use tax",
+    "repair": "condition: temporary docking and out-of-state use exceptions.",
+    "weight": "low"
+   },
+   {
+    "kind": "D",
+    "what": "Scope and situs are not stated.",
+    "file": "law/florida/statutes/txt/ch212.txt",
+    "quote": "Each occasional or isolated sale of an aircraft, boat, mobile home, or motor vehicle",
+    "repair": "condition: a taxable Florida transaction, county of delivery.",
+    "weight": "low"
+   }
+  ]
+ },
+ {
+  "id": "FloridaCommercialRentTax",
+  "counts": {
+   "C": 4,
+   "D": 1,
+   "M": 0,
+   "W": 0,
+   "O": 1
+  },
+  "open": [
+   {
+    "kind": "D",
+    "what": "What counts as commercial rent is only in the description.",
+    "file": "law/florida/pubs/TIP_25A01-04.txt",
+    "quote": "include rentals of commercial office or retail space, warehouses, and self-storage units.",
+    "repair": "condition: rent for commercial space formerly taxed under s. 212.031.",
+    "weight": "low"
+   }
+  ]
+ }
+]

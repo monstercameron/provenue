@@ -1,0 +1,1621 @@
+[
+  {
+    "id": "OwesBaseErosionTax",
+    "counts": {
+      "C": 2,
+      "D": 1,
+      "M": 8,
+      "W": 0,
+      "O": 0
+    },
+    "open": [
+      {
+        "kind": "D",
+        "what": "The excluded corporation types appear only in prose.",
+        "file": "law/federal/usc/sections/s59A.txt",
+        "quote": "other than a regulated investment company, a real estate investment trust, or an S corporation",
+        "repair": "condition: Require an eligible corporate taxpayer.",
+        "weight": "low"
+      },
+      {
+        "kind": "M",
+        "what": "The group receipts total lacks foreign, predecessor and short-history rules.",
+        "file": "law/federal/usc/sections/s59A.txt",
+        "quote": "All persons treated as a single employer under subsection (a) of section 52 shall be treated as 1 person",
+        "repair": "input: Collect aggregated qualifying receipts and the applicable averaging period.",
+        "weight": "low"
+      },
+      {
+        "kind": "M",
+        "what": "The ratio prompts omit special benefits and the service, withholding and deduction adjustments.",
+        "file": "law/federal/usc/sections/s59A.txt",
+        "quote": "the aggregate amount of base erosion tax benefits of the taxpayer for the taxable year",
+        "repair": "input: Collect adjusted statutory numerator and denominator.",
+        "weight": "low"
+      }
+    ]
+  },
+  {
+    "id": "BaseErosionTax",
+    "counts": {
+      "C": 5,
+      "D": 0,
+      "M": 4,
+      "W": 0,
+      "O": 0
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "Adding back related payments alone misses the loss share, interest allocation and derivative exclusions.",
+        "file": "law/federal/usc/sections/s59A.txt",
+        "quote": "the base erosion percentage of any net operating loss deduction allowed under section 172 for the taxable year",
+        "repair": "input: Collect modified income after all section 59A adjustments.",
+        "weight": "low"
+      },
+      {
+        "kind": "M",
+        "what": "The amount rule is independent of the taxpayer test.",
+        "file": "law/federal/usc/sections/s59A.txt",
+        "quote": "on each applicable taxpayer for any taxable year",
+        "repair": "condition: Require a positive applicable taxpayer determination.",
+        "weight": "low"
+      }
+    ]
+  },
+  {
+    "id": "ExcessBusinessLoss",
+    "counts": {
+      "C": 3,
+      "D": 1,
+      "M": 3,
+      "W": 0,
+      "O": 1
+    },
+    "open": [
+      {
+        "kind": "D",
+        "what": "The plan describes loss carryforward without carrying the disallowed amount into a later year.",
+        "file": "law/federal/usc/sections/s461.txt",
+        "quote": "shall be treated as a net operating loss for the taxable year",
+        "repair": "new rule: Track the amount as a future operating loss.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "Deductions and income are unrestricted despite passive loss ordering, employee exclusions and capital limits.",
+        "file": "law/federal/usc/sections/s461.txt",
+        "quote": "This subsection shall be applied after the application of section 469.",
+        "repair": "input: Collect eligible nonemployee items after passive loss and capital adjustments without sections 172 and 199A.",
+        "weight": "high"
+      }
+    ]
+  },
+  {
+    "id": "UnrelatedBusinessIncomeTax",
+    "counts": {
+      "C": 4,
+      "D": 1,
+      "M": 2,
+      "W": 0,
+      "O": 1
+    },
+    "open": [
+      {
+        "kind": "D",
+        "what": "The description presumes an eligible nonprofit corporation.",
+        "file": "law/federal/usc/sections/s511.txt",
+        "quote": "which is exempt, except as provided in this part or part II",
+        "repair": "condition: Require a covered corporate-rate organization.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "Regular operation and exceptions for volunteers, convenience activities and donated goods are unchecked.",
+        "file": "law/federal/usc/sections/s512.txt",
+        "quote": "from any unrelated trade or business (as defined in section 513) regularly carried on by it",
+        "repair": "condition: Confirm a regularly carried unrelated business after statutory exclusions.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "HealthPlanResearchFee",
+    "counts": {
+      "C": 3,
+      "D": 2,
+      "M": 5,
+      "W": 0,
+      "O": 0
+    },
+    "open": [
+      {
+        "kind": "D",
+        "what": "The counting method is left to the caller.",
+        "file": "law/federal/cfr/t26/part46.txt",
+        "quote": "a plan sponsor must use one of the following methods",
+        "repair": "condition: Require a permitted method for the relevant sponsor or issuer.",
+        "weight": "medium"
+      },
+      {
+        "kind": "D",
+        "what": "The plan sponsor and self-insurance requirements are only described.",
+        "file": "law/federal/usc/sections/s4376.txt",
+        "quote": "any portion of such coverage is provided other than through an insurance policy",
+        "repair": "condition: Confirm an applicable sponsor and plan or a covered issuer.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "Residence, excepted benefits and exempt government programs can remove coverage.",
+        "file": "law/federal/usc/sections/s4375.txt",
+        "quote": "issued with respect to individuals residing in the United States",
+        "repair": "condition: Require qualifying coverage after statutory exclusions.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "Mixed plans and spending or reimbursement arrangements can change the count.",
+        "file": "law/federal/cfr/t26/part46.txt",
+        "quote": "lives covered solely by the fully-insured options",
+        "repair": "input: Collect covered lives after insured-only and participant-count adjustments.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "MisclassifiedWorkerTax",
+    "counts": {
+      "C": 3,
+      "D": 2,
+      "M": 2,
+      "W": 1,
+      "O": 0
+    },
+    "open": [
+      {
+        "kind": "W",
+        "what": "The higher rates apply even when reasonable cause excuses the reporting failure.",
+        "file": "law/federal/usc/sections/s3509.txt",
+        "quote": "unless such failure is due to reasonable cause and not willful neglect",
+        "repair": "input: Ask whether the failure was excused before increasing both rates.",
+        "weight": "high",
+        "input": "MisclassifiedWorkerTax(1000000,0), ordinary wages and excused reporting failure",
+        "ours": "137100 cents",
+        "right": "106800 cents"
+      },
+      {
+        "kind": "D",
+        "what": "Only the description requires mistaken classification without intentional disregard.",
+        "file": "law/federal/usc/sections/s3509.txt",
+        "quote": "by reason of treating such employee as not being an employee",
+        "repair": "condition: Confirm the cause and absence of intentional disregard.",
+        "weight": "high"
+      },
+      {
+        "kind": "M",
+        "what": "Prior income withholding and statutory employee status can bar reduced liability.",
+        "file": "law/federal/usc/sections/s3509.txt",
+        "quote": "the employer deducted and withheld any amount of the tax imposed by chapter 24 on such wages",
+        "repair": "condition: Check prior withholding and statutory employee classification.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "NonresidentAlienAddOn",
+    "counts": {
+      "C": 2,
+      "D": 2,
+      "M": 5,
+      "W": 0,
+      "O": 2
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The add-on requires taxable domestic service and excludes flat supplemental pay.",
+        "file": "law/federal/pubs/p15t-2026.raw.txt",
+        "quote": "who have wages subject to income tax withholding",
+        "repair": "condition: Require eligible regular withholding wages.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "Form vintage alone does not distinguish first payment date and converted certificates.",
+        "file": "law/federal/pubs/p15t-2026.raw.txt",
+        "quote": "before 2020 and has not submitted a Form W-4 for 2020 or later",
+        "repair": "input: Collect first payment year and bridge use to choose the table.",
+        "weight": "medium"
+      },
+      {
+        "kind": "D",
+        "what": "The Indian student and apprentice exception is only described.",
+        "file": "law/federal/pubs/p15t-2026.raw.txt",
+        "quote": "Nonresident alien students from India and business apprentices from India aren’t subject to this procedure.",
+        "repair": "condition: Test the exception before adding wages.",
+        "weight": "medium"
+      },
+      {
+        "kind": "D",
+        "what": "The use restriction appears only in prose.",
+        "file": "law/federal/pubs/p15t-2026.raw.txt",
+        "quote": "solely for calculating income tax withholding on the wages of the nonresident alien employee",
+        "repair": "condition: Restrict the adjustment to the income withholding base.",
+        "weight": "low"
+      }
+    ]
+  },
+  {
+    "id": "FutaCreditAdjustment",
+    "counts": {
+      "C": 3,
+      "D": 1,
+      "M": 4,
+      "W": 0,
+      "O": 1
+    },
+    "open": [
+      {
+        "kind": "D",
+        "what": "The description limits this calculation to excluded wages or late contributions.",
+        "file": "law/federal/pubs/i940-2026.raw.txt",
+        "quote": "Some of the taxable FUTA wages you paid were excluded from state unemployment tax",
+        "repair": "condition: Require a reason to use line 10.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "The worksheet does not apply when all wages are excluded.",
+        "file": "law/federal/pubs/i940-2026.raw.txt",
+        "quote": "If line 9 applies to you, lines 10 and 11 don’t apply to you.",
+        "repair": "condition: Rule out line 9.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "Payment inputs lack deemed dates and excluded charges.",
+        "file": "law/federal/usc/sections/s3302.txt",
+        "quote": "shall, for purposes of credit against the tax, be deemed to have been made at the time of the erroneous payment",
+        "repair": "input: Collect eligible contributions by effective payment date.",
+        "weight": "low"
+      },
+      {
+        "kind": "M",
+        "what": "The highest applicable state rate can limit additional credit.",
+        "file": "law/federal/usc/sections/s3302.txt",
+        "quote": "or to a rate of 5.4 percent, whichever rate is lower.",
+        "repair": "input: Ask for the statutory state comparison rate.",
+        "weight": "low"
+      }
+    ]
+  },
+  {
+    "id": "FutaTaxForYear",
+    "counts": {
+      "C": 3,
+      "D": 4,
+      "M": 3,
+      "W": 0,
+      "O": 1
+    },
+    "open": [
+      {
+        "kind": "D",
+        "what": "The annual formula omits line 11 and leaves the single-state, no-reduction restriction in the description.",
+        "file": "law/federal/pubs/f940sa-2026.raw.txt",
+        "quote": "California is 0.015 (1.5%).",
+        "repair": "condition: Require that scope or route to Schedule A.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "The amount rule lacks employer coverage tests.",
+        "file": "law/federal/usc/sections/s3306.txt",
+        "quote": "during any calendar quarter in the calendar year or the preceding calendar year paid wages of $1,500 or more",
+        "repair": "condition: Confirm general or agricultural coverage and exclude exempt organizations.",
+        "weight": "high"
+      }
+    ]
+  },
+  {
+    "id": "FarmWagesTaxable",
+    "counts": {
+      "C": 4,
+      "D": 0,
+      "M": 2,
+      "W": 1,
+      "O": 1
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The harvest flag does not test regional custom or commuting from a permanent residence.",
+        "file": "law/federal/usc/sections/s3121.txt",
+        "quote": "customarily and generally recognized as having been, paid on a piece rate basis in the region of employment",
+        "repair": "input: Require all hand-harvest conditions.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "Certain temporary foreign agricultural workers are excluded.",
+        "file": "law/federal/usc/sections/s3121.txt",
+        "quote": "on a temporary basis to perform agricultural labor",
+        "repair": "condition: Check admission and service status.",
+        "weight": "medium"
+      },
+      {
+        "kind": "W",
+        "what": "A minor child employed on a parent's own farm passes the cash test despite the family exclusion.",
+        "file": "law/federal/pubs/p15-2026.raw.txt",
+        "quote": "Wages paid to a child under 18 working on a farm that is a sole proprietorship or a partnership in which each partner is a parent of a child aren’t subject to social security and Medicare taxes.",
+        "repair": "input: Exclude this child's wages for personal coverage while retaining them for the employer test.",
+        "weight": "high",
+        "input": "FarmWagesTaxable(20000,20000,0), age 16 working for a sole proprietor parent",
+        "ours": "1",
+        "right": "0"
+      }
+    ]
+  },
+  {
+    "id": "IsSemiweeklyDepositor",
+    "counts": {
+      "C": 2,
+      "D": 1,
+      "M": 2,
+      "W": 0,
+      "O": 0
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The lookback prompt does not distinguish original liabilities from later amendments.",
+        "file": "law/federal/cfr/t26/part31.txt",
+        "quote": "The employment tax liability reported on the original return",
+        "repair": "input: Use originally reported liabilities subject to the filing deadline rule.",
+        "weight": "medium"
+      },
+      {
+        "kind": "D",
+        "what": "A new employer's zero history is only described.",
+        "file": "law/federal/cfr/t26/part31.txt",
+        "quote": "New employers shall be treated as having employment tax liabilities of zero",
+        "repair": "condition: Require zero for the period before starting or acquiring the business.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "A recent annual filer may use a different lookback even on Form 941.",
+        "file": "law/federal/cfr/t26/part31.txt",
+        "quote": "the second calendar year preceding the current calendar year",
+        "repair": "input: Ask about prior annual filings and select the applicable period.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "IsNextDayDepositDue",
+    "counts": {
+      "C": 2,
+      "D": 0,
+      "M": 1,
+      "W": 0,
+      "O": 1
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "After a trigger the accumulation must restart even within a normal deposit period.",
+        "file": "law/federal/pubs/p15-2026.raw.txt",
+        "quote": "stop accumulating at the end of that day and begin to accumulate anew on the next day.",
+        "repair": "input: Collect liability since the latest applicable reset.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "MayPayWithForm941",
+    "counts": {
+      "C": 3,
+      "D": 1,
+      "M": 0,
+      "W": 0,
+      "O": 0
+    },
+    "open": [
+      {
+        "kind": "D",
+        "what": "Timely remittance appears only in the description.",
+        "file": "law/federal/cfr/t26/part31.txt",
+        "quote": "fully deposited or remitted with a timely filed return for the return period",
+        "repair": "condition: Require timely full payment.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "DepositShortfallAllowed",
+    "counts": {
+      "C": 1,
+      "D": 1,
+      "M": 2,
+      "W": 0,
+      "O": 1
+    },
+    "open": [
+      {
+        "kind": "D",
+        "what": "The description assumes a timely cure.",
+        "file": "law/federal/cfr/t26/part31.txt",
+        "quote": "on or before the shortfall make-up date",
+        "repair": "condition: Require payment by the applicable make-up date.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "The cure deadline depends on the deposit schedule.",
+        "file": "law/federal/cfr/t26/part31.txt",
+        "quote": "no later than the due date for the quarterly return",
+        "repair": "input: Collect schedule and payment date and test the applicable deadline.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "ForeignSellerWithholding",
+    "counts": {
+      "C": 4,
+      "D": 1,
+      "M": 4,
+      "W": 0,
+      "O": 1
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The closing plan price can omit noncash consideration and assumed liabilities.",
+        "file": "law/federal/pubs/p515-2026.raw.txt",
+        "quote": "liability assumed by the transferee",
+        "repair": "input: Collect the entire amount realized.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "Intended residence alone does not establish the required occupancy in both years.",
+        "file": "law/federal/cfr/t26/part1.txt",
+        "quote": "at least 50 percent of the number of days that the property is used by any person",
+        "repair": "input: Ask whether the individual or family meets the two-period occupancy test.",
+        "weight": "high"
+      },
+      {
+        "kind": "D",
+        "what": "A nonforeign certificate is mentioned without testing validity.",
+        "file": "law/federal/usc/sections/s1445.txt",
+        "quote": "the transferor’s United States taxpayer identification number and that the transferor is not a foreign person.",
+        "repair": "condition: Require a valid certificate without disqualifying knowledge before relying on it.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "IRS determinations and qualifying nonrecognition notices can reduce or remove withholding.",
+        "file": "law/federal/usc/sections/s1445.txt",
+        "quote": "as the transferor’s maximum tax liability",
+        "repair": "input: Collect the permitted withholding amount after determinations and valid notices.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "LateReturnPenalty",
+    "counts": {
+      "C": 3,
+      "D": 3,
+      "M": 1,
+      "W": 0,
+      "O": 1
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The late filing base omits allowable credits in its explanation.",
+        "file": "law/federal/usc/sections/s6651.txt",
+        "quote": "by the amount of any credit against the tax which may be claimed",
+        "repair": "input: Ask for required tax after timely payments and credits.",
+        "weight": "medium"
+      },
+      {
+        "kind": "D",
+        "what": "The proof assumes the ordinary overlapping payment penalty rate.",
+        "file": "law/federal/usc/sections/s6651.txt",
+        "quote": "shall be reduced by the amount of the addition under paragraph (2) of subsection (a)",
+        "repair": "input: Collect actual overlapping payment penalties.",
+        "weight": "medium"
+      },
+      {
+        "kind": "D",
+        "what": "The proof excludes reasonable cause and fraud.",
+        "file": "law/federal/usc/sections/s6651.txt",
+        "quote": "reasonable cause and not due to willful neglect",
+        "repair": "condition: Require an unexcused nonfraudulent failure.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "LatePaymentPenalty",
+    "counts": {
+      "C": 3,
+      "D": 0,
+      "M": 3,
+      "W": 0,
+      "O": 1
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The base can change with payments, credits and a lower required tax.",
+        "file": "law/federal/usc/sections/s6651.txt",
+        "quote": "paid on or before the beginning of such month",
+        "repair": "input: Collect the corrected unpaid balance by month.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "The higher rate can start upon immediate demand.",
+        "file": "law/federal/usc/sections/s6651.txt",
+        "quote": "the day on which notice and demand for immediate payment is given under the last sentence of section 6331(a).",
+        "repair": "input: Collect the controlling notice or demand date.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "The rule does not check reasonable cause.",
+        "file": "law/federal/usc/sections/s6651.txt",
+        "quote": "unless it is shown that such failure is due to reasonable cause and not due to willful neglect",
+        "repair": "condition: Require an unexcused balance other than estimated tax.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "CorporateEstimatedInstallment",
+    "counts": {
+      "C": 4,
+      "D": 2,
+      "M": 1,
+      "W": 0,
+      "O": 1
+    },
+    "open": [
+      {
+        "kind": "D",
+        "what": "Group aggregation is left to the caller and predecessor and carryover adjustments are unspecified.",
+        "file": "law/federal/usc/sections/s6655.txt",
+        "quote": "had taxable income of $1,000,000 or more for any taxable year during the testing period",
+        "repair": "input: Collect adjusted group and predecessor income for the large corporation test.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "Expected tax does not specify covered taxes and credit reductions.",
+        "file": "law/federal/usc/sections/s6655.txt",
+        "quote": "the credits against tax provided by part IV of subchapter A of chapter 1.",
+        "repair": "input: Collect the statutory net installment tax base.",
+        "weight": "medium"
+      },
+      {
+        "kind": "D",
+        "what": "Annualized or seasonal methods are excluded only in proof notes.",
+        "file": "law/federal/usc/sections/s6655.txt",
+        "quote": "the annualized income installment (or, if lesser, the adjusted seasonal installment)",
+        "repair": "condition: Confirm the ordinary method.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "OwnerEstimatedTaxRequired",
+    "counts": {
+      "C": 3,
+      "D": 1,
+      "M": 0,
+      "W": 1,
+      "O": 1
+    },
+    "open": [
+      {
+        "kind": "W",
+        "what": "A zero-liability prior year without a filed return does not trigger the exception.",
+        "file": "law/federal/usc/sections/s6654.txt",
+        "quote": "the preceding taxable year was a taxable year of 12 months, (B) the individual did not have any liability for tax for the preceding taxable year, and (C) the individual was a citizen or resident of the United States throughout the preceding taxable year.",
+        "repair": "input: Ask separately about a full prior year, residence and absence of liability.",
+        "weight": "high",
+        "input": "OwnerEstimatedTaxRequired(500000,0,0,0,0,0), citizen throughout a full prior year with no liability or return",
+        "ours": "450000 cents",
+        "right": "0 cents required to avoid the addition"
+      },
+      {
+        "kind": "D",
+        "what": "The special agricultural and fishing rule appears only in prose.",
+        "file": "law/federal/usc/sections/s6654.txt",
+        "quote": "by substituting “66⅔ percent” for “90 percent”",
+        "repair": "condition: Require the ordinary method.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "OwnerEstimatedInstallment",
+    "counts": {
+      "C": 2,
+      "D": 2,
+      "M": 1,
+      "W": 0,
+      "O": 1
+    },
+    "open": [
+      {
+        "kind": "D",
+        "what": "Proof comments exclude annualization and qualifying farm or fishing cases.",
+        "file": "law/federal/usc/sections/s6654.txt",
+        "quote": "the amount of such required installment shall be the annualized income installment",
+        "repair": "condition: Require the ordinary four-installment method.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "Some nonresident individuals have a different payment schedule.",
+        "file": "law/federal/usc/sections/s6654.txt",
+        "quote": "There shall be 3 required installments for the taxable year.",
+        "repair": "condition: Exclude the statutory three-installment schedule.",
+        "weight": "low"
+      }
+    ]
+  },
+  {
+    "id": "IrsInterestRate",
+    "counts": {
+      "C": 6,
+      "D": 0,
+      "M": 3,
+      "W": 0,
+      "O": 1
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The large underpayment choice omits the C corporation, trigger date and disregarded notice tests.",
+        "file": "law/federal/usc/sections/s6621.txt",
+        "quote": "if the amount of such underpayment for such period exceeds $100,000",
+        "repair": "input: Ask for qualifying principal and effective notice dates after cure.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "LatePassThroughReturn",
+    "counts": {
+      "C": 4,
+      "D": 2,
+      "M": 1,
+      "W": 0,
+      "O": 2
+    },
+    "open": [
+      {
+        "kind": "D",
+        "what": "Only the description specifies a late or incomplete required return.",
+        "file": "law/federal/usc/sections/s6698.txt",
+        "quote": "or a partnership adjustment tracking report under section 6226(b)(4)(A)",
+        "repair": "condition: Require a covered failure after extensions.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "Reasonable cause removes liability.",
+        "file": "law/federal/usc/sections/s6698.txt",
+        "quote": "unless it is shown that such failure is due to reasonable cause",
+        "repair": "condition: Require an unexcused failure.",
+        "weight": "high"
+      }
+    ]
+  },
+  {
+    "id": "InformationReturnPenalty",
+    "counts": {
+      "C": 4,
+      "D": 1,
+      "M": 2,
+      "W": 1,
+      "O": 1
+    },
+    "open": [
+      {
+        "kind": "D",
+        "what": "Separate payee statement liability appears only in prose.",
+        "file": "law/federal/usc/sections/s6722.txt",
+        "quote": "any failure to include all of the information required to be shown on a payee statement or the inclusion of incorrect information",
+        "repair": "condition: Require separate counts for government filings and payee statements.",
+        "weight": "medium"
+      },
+      {
+        "kind": "W",
+        "what": "The rule charges an eligible timely original corrected within the annual small-error allowance.",
+        "file": "law/federal/usc/sections/s6721.txt",
+        "quote": "such failure is corrected on or before August 1 of the calendar year in which the required filing date occurs, for purposes of this section, such return shall be treated as having been filed with all of the correct required information.",
+        "repair": "input: Remove eligible corrected originals within the numerical allowance.",
+        "weight": "high",
+        "input": "InformationReturnPenalty(0,1,0,1), one timely filed incorrect return corrected on day 40 before August 1 and no other failures",
+        "ours": "13000 cents",
+        "right": "0 cents"
+      },
+      {
+        "kind": "M",
+        "what": "Dollar-error safe harbors can remove failures from the count.",
+        "file": "law/federal/usc/sections/s6722.txt",
+        "quote": "no single amount reported for tax withheld on the payee statement differs from the correct amount by more than $25",
+        "repair": "input: Collect eligible error amounts and payee elections.",
+        "weight": "high"
+      },
+      {
+        "kind": "M",
+        "what": "Excused failures remain in the counts.",
+        "file": "law/federal/usc/sections/s6724.txt",
+        "quote": "such failure is due to reasonable cause and not to willful neglect",
+        "repair": "condition: Exclude reasonable cause without willful neglect.",
+        "weight": "high"
+      }
+    ]
+  },
+  {
+    "id": "IntentionalInformationReturnPenalty",
+    "counts": {
+      "C": 2,
+      "D": 1,
+      "M": 0,
+      "W": 0,
+      "O": 4
+    },
+    "open": [
+      {
+        "kind": "D",
+        "what": "Intentional disregard is assumed in the description.",
+        "file": "law/federal/usc/sections/s6721.txt",
+        "quote": "due to intentional disregard of the filing requirement (or the correct information reporting requirement)",
+        "repair": "condition: Require intentional disregard of an ordinary filing or reporting duty.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "TrustFundRecoveryPenalty",
+    "counts": {
+      "C": 3,
+      "D": 0,
+      "M": 1,
+      "W": 0,
+      "O": 2
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The responsibility flag does not test the honorary nonprofit board exception.",
+        "file": "law/federal/usc/sections/s6672.txt",
+        "quote": "is solely serving in an honorary capacity",
+        "repair": "condition: Check honorary status, participation, knowledge and other liable persons.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "AccuracyOrFraudPenalty",
+    "counts": {
+      "C": 5,
+      "D": 0,
+      "M": 4,
+      "W": 0,
+      "O": 0
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The fraud selection omits the rebuttable whole-underpayment presumption and spouse limitation.",
+        "file": "law/federal/usc/sections/s6663.txt",
+        "quote": "If the Secretary establishes that any portion of an underpayment is attributable to fraud, the entire underpayment shall be treated as attributable to fraud",
+        "repair": "condition: Collect each spouse's attributable amount after rebuttal.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "One selected rate does not rule out a conflicting reportable transaction penalty.",
+        "file": "law/federal/usc/sections/s6662.txt",
+        "quote": "shall not apply to any portion of an underpayment on which a penalty is imposed under section 6663",
+        "repair": "condition: Check section 6662A overlap before applying an accuracy rate.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "Eligible reasonable cause and good faith can remove accuracy liability.",
+        "file": "law/federal/usc/sections/s6664.txt",
+        "quote": "reasonable cause for such portion and that the taxpayer acted in good faith",
+        "repair": "condition: Check available defenses and their statutory exclusions.",
+        "weight": "high"
+      }
+    ]
+  },
+  {
+    "id": "IsSubstantialUnderstatement",
+    "counts": {
+      "C": 2,
+      "D": 1,
+      "M": 2,
+      "W": 1,
+      "O": 0
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The subtraction prompt ignores rebates and reportable transaction items.",
+        "file": "law/federal/usc/sections/s6662.txt",
+        "quote": "reduced by any rebate (within the meaning of section 6211(b)(2))",
+        "repair": "input: Collect an understatement adjusted for rebates and section 6662A.",
+        "weight": "medium"
+      },
+      {
+        "kind": "W",
+        "what": "The C corporation choice applies the corporate floor to a personal holding company.",
+        "file": "law/federal/usc/sections/s6662.txt",
+        "quote": "In the case of a corporation other than an S corporation or a personal holding company (as defined in section 542)",
+        "repair": "input: Use the general threshold for personal holding companies.",
+        "weight": "medium",
+        "input": "IsSubstantialUnderstatement(750000,3000000,2), C corporation that is a personal holding company",
+        "ours": "0",
+        "right": "1"
+      },
+      {
+        "kind": "D",
+        "what": "The special energy credit percentage appears only in a proof comment.",
+        "file": "law/federal/usc/sections/s6662.txt",
+        "quote": "by substituting “1 percent” for “10 percent” each place it appears",
+        "repair": "input: Identify qualifying disallowances and substitute the special percentage.",
+        "weight": "low"
+      },
+      {
+        "kind": "M",
+        "what": "Disclosure alone does not qualify an item for exclusion.",
+        "file": "law/federal/usc/sections/s6662.txt",
+        "quote": "there is a reasonable basis for the tax treatment of such item by the taxpayer.",
+        "repair": "condition: Require reasonable basis and check shelter and financing restrictions.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "BadCheckPenalty",
+    "counts": {
+      "C": 3,
+      "D": 1,
+      "M": 0,
+      "W": 0,
+      "O": 0
+    },
+    "open": [
+      {
+        "kind": "D",
+        "what": "Only the description mentions reasonable belief that the payment would clear.",
+        "file": "law/federal/usc/sections/s6657.txt",
+        "quote": "in good faith and with reasonable cause to believe that it would be duly paid.",
+        "repair": "condition: Require the absence of good faith with reasonable cause.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "ExcessiveRefundClaimPenalty",
+    "counts": {
+      "C": 1,
+      "D": 1,
+      "M": 2,
+      "W": 0,
+      "O": 0
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The scope omits employment tax and credit claims.",
+        "file": "law/federal/usc/sections/s6676.txt",
+        "quote": "a claim for refund or credit with respect to income or employment tax",
+        "repair": "condition: Require a covered income or employment tax refund or credit claim.",
+        "weight": "medium"
+      },
+      {
+        "kind": "D",
+        "what": "The overlap exclusion appears only in prose.",
+        "file": "law/federal/usc/sections/s6676.txt",
+        "quote": "which is subject to a penalty imposed under part II of subchapter A of chapter 68",
+        "repair": "condition: Remove amounts already subject to the specified penalties.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "The reasonable cause explanation omits the economic substance exception.",
+        "file": "law/federal/usc/sections/s6676.txt",
+        "quote": "attributable to any transaction described in section 6662(b)(6) shall not be treated as due to reasonable cause.",
+        "repair": "condition: Test reasonable cause after excluding ineligible transactions.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "RetirementPlanExciseTax",
+    "counts": {
+      "C": 4,
+      "D": 1,
+      "M": 7,
+      "W": 0,
+      "O": 0
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The year-end figure omits the carryover, return and defined-benefit election rules.",
+        "file": "law/federal/usc/sections/s4972.txt",
+        "quote": "10 percent of the nondeductible contributions under the plan",
+        "repair": "input: Collect net nondeductible contributions after statutory adjustments.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "The failure labels do not establish qualified plan status, funding coverage or a qualifying reversion.",
+        "file": "law/federal/usc/sections/s4971.txt",
+        "quote": "an employer maintains a plan to which section 412 applies",
+        "repair": "condition: Require eligibility for the selected plan and failure.",
+        "weight": "medium"
+      },
+      {
+        "kind": "D",
+        "what": "The proof alone states the correction deadlines.",
+        "file": "law/federal/usc/sections/s4979.txt",
+        "quote": "before the close of the first 2½ months (6 months",
+        "repair": "condition: Require a remaining excess after permitted timely correction including earnings.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "The reversion choices miss bankruptcy liquidation and replacement plan qualification.",
+        "file": "law/federal/usc/sections/s4980.txt",
+        "quote": "is in bankruptcy liquidation under chapter 7 of title 11",
+        "repair": "condition: Verify participation and liquidation relief before applying the higher rate.",
+        "weight": "low"
+      }
+    ]
+  },
+  {
+    "id": "ExcessParachutePayment",
+    "counts": {
+      "C": 1,
+      "D": 3,
+      "M": 6,
+      "W": 0,
+      "O": 0
+    },
+    "open": [
+      {
+        "kind": "D",
+        "what": "The proof assumes aggregated payments suffice even when base allocations or reasonable compensation differ by payment.",
+        "file": "law/federal/usc/sections/s280G.txt",
+        "quote": "the individual’s annualized includible compensation for the base period.",
+        "repair": "input: Allocate annualized base by relative present value and apply proven offsets per payment.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "The present value prompt omits property valuation and discount conventions.",
+        "file": "law/federal/usc/sections/s280G.txt",
+        "quote": "discount rate equal to 120 percent of the applicable Federal rate",
+        "repair": "input: Require statutory fair values and discounting.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "The rule lacks disqualified person, securities violation and recent agreement tests.",
+        "file": "law/federal/usc/sections/s280G.txt",
+        "quote": "in the ownership of a substantial portion of the assets of the corporation",
+        "repair": "condition: Confirm the recipient and covered change or independent trigger after applying presumptions.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "Qualifying future services and qualified retirement payments may be included.",
+        "file": "law/federal/usc/sections/s280G.txt",
+        "quote": "reasonable compensation for personal services to be rendered on or after the date of the change",
+        "repair": "condition: Remove exempt payments before the threshold test.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "A private shareholder vote is insufficient without adequate disclosure.",
+        "file": "law/federal/usc/sections/s280G.txt",
+        "quote": "more than 75 percent of the voting power of all outstanding stock of the corporation, and (ii) there was adequate disclosure",
+        "repair": "condition: Require disclosure and a qualifying approval.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "GoldenParachuteTax",
+    "counts": {
+      "C": 1,
+      "D": 1,
+      "M": 3,
+      "W": 0,
+      "O": 0
+    },
+    "open": [
+      {
+        "kind": "D",
+        "what": "The shared calculation aggregates payments without checking allocation.",
+        "file": "law/federal/usc/sections/s280G.txt",
+        "quote": "the excess of any parachute payment over the portion of the base amount allocated to such payment",
+        "repair": "input: Allocate the base to individual payments by present value.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "Eligibility and exclusions for covered change payments are incomplete.",
+        "file": "law/federal/usc/sections/s4999.txt",
+        "quote": "any person who receives an excess parachute payment",
+        "repair": "condition: Require covered payments after compensation, approval and qualified plan exclusions.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "The description says to withhold without a wage test.",
+        "file": "law/federal/usc/sections/s4999.txt",
+        "quote": "any excess parachute payment which is wages (within the meaning of section 3401)",
+        "repair": "condition: Require wage status before adding the excise to withholding.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "FoundationInvestmentIncomeTax",
+    "counts": {
+      "C": 3,
+      "D": 0,
+      "M": 3,
+      "W": 0,
+      "O": 0
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The rate can reach exempt operating foundations that owe nothing.",
+        "file": "law/federal/usc/sections/s4940.txt",
+        "quote": "No tax shall be imposed by this section on any private foundation which is an exempt operating foundation for the taxable year.",
+        "repair": "condition: Require an exempt private foundation outside the operating exception.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "Taxable foundations need a comparison with income tax.",
+        "file": "law/federal/usc/sections/s4940.txt",
+        "quote": "the amount of the tax which would have been imposed under section 511",
+        "repair": "new rule: Compute the statutory excess for taxable foundations separately.",
+        "weight": "low"
+      }
+    ]
+  },
+  {
+    "id": "SelfDealingTax",
+    "counts": {
+      "C": 6,
+      "D": 0,
+      "M": 1,
+      "W": 0,
+      "O": 1
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The participant condition omits the knowledge requirement for government officials.",
+        "file": "law/federal/usc/sections/s4941.txt",
+        "quote": "In the case of a government official (as defined in section 4946(c)), a tax shall be imposed by this paragraph only if such disqualified person participates in the act of self-dealing knowing that it is such an act.",
+        "repair": "condition: Require actual knowledge when the participant is an official.",
+        "weight": "low"
+      }
+    ]
+  },
+  {
+    "id": "ExcessBenefitTax",
+    "counts": {
+      "C": 2,
+      "D": 0,
+      "M": 4,
+      "W": 0,
+      "O": 0
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "A simple value difference overlooks compensation intent and full-payment cases.",
+        "file": "law/federal/usc/sections/s4958.txt",
+        "quote": "unless such organization clearly indicated its intent to so treat such benefit",
+        "repair": "input: Collect statutory excess after intent and special grant or loan rules.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "The charity and insider description omits the statutory lookback and private foundation exclusion.",
+        "file": "law/federal/usc/sections/s4958.txt",
+        "quote": "in a position to exercise substantial influence over the affairs of the organization",
+        "repair": "condition: Verify organization and recipient status over the statutory period.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "ExcessBenefitManagerTax",
+    "counts": {
+      "C": 2,
+      "D": 1,
+      "M": 1,
+      "W": 1,
+      "O": 0
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "Manager liability requires first-tier tax on a disqualified person.",
+        "file": "law/federal/usc/sections/s4958.txt",
+        "quote": "In any case in which a tax is imposed by paragraph (1)",
+        "repair": "condition: Confirm the underlying tax was imposed.",
+        "weight": "medium"
+      },
+      {
+        "kind": "D",
+        "what": "Knowing participation appears only in the description.",
+        "file": "law/federal/usc/sections/s4958.txt",
+        "quote": "knowing that it is such a transaction",
+        "repair": "condition: Require a knowing manager participant.",
+        "weight": "medium"
+      },
+      {
+        "kind": "W",
+        "what": "The manager tax survives a nonwillful failure with reasonable cause.",
+        "file": "law/federal/usc/sections/s4958.txt",
+        "quote": "unless such participation is not willful and is due to reasonable cause",
+        "repair": "input: Test the participation defense before imposing tax.",
+        "weight": "medium",
+        "input": "ExcessBenefitManagerTax(100000), first-tier tax imposed and knowing but nonwillful participation with reasonable cause",
+        "ours": "10000 cents",
+        "right": "0 cents"
+      }
+    ]
+  },
+  {
+    "id": "ExemptOrganizationExecutivePayTax",
+    "counts": {
+      "C": 3,
+      "D": 2,
+      "M": 3,
+      "W": 0,
+      "O": 0
+    },
+    "open": [
+      {
+        "kind": "D",
+        "what": "Vesting is mentioned only in proof notes and the pay input omits related employers.",
+        "file": "law/federal/usc/sections/s4960.txt",
+        "quote": "remuneration shall be treated as paid when there is no substantial risk of forfeiture",
+        "repair": "input: Collect aggregated vested pay and the employer's share.",
+        "weight": "medium"
+      },
+      {
+        "kind": "D",
+        "what": "Covered employer and employee status appear only in prose.",
+        "file": "law/federal/usc/sections/s4960.txt",
+        "quote": "any employee of an applicable tax-exempt organization (or any predecessor of such an organization)",
+        "repair": "condition: Confirm applicable organization and current or former employee status including predecessor service.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "The pay input does not remove medical, veterinary, Roth and deduction-barred amounts or excluded separation payments.",
+        "file": "law/federal/usc/sections/s4960.txt",
+        "quote": "for the performance of medical or veterinary services by such professional",
+        "repair": "input: Collect eligible remuneration and separation amounts after exclusions.",
+        "weight": "medium"
+      }
+    ]
+  },
+  {
+    "id": "ExemptOrganizationExciseTax",
+    "counts": {
+      "C": 6,
+      "D": 0,
+      "M": 12,
+      "W": 0,
+      "O": 0
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The amount input omits both lobbying limits and the greater excess test.",
+        "file": "law/federal/usc/sections/s4911.txt",
+        "quote": "the term “excess lobbying expenditures” means, for a taxable year, the greater of—",
+        "repair": "input: Compute the larger excess from exempt-purpose and lobbying expenditures.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "The undistributed income choice omits measurement timing, operating status and corrected error relief.",
+        "file": "law/federal/usc/sections/s4942.txt",
+        "quote": "30 percent of the amount of such income remaining undistributed",
+        "repair": "input: Collect taxable undistributed income at the applicable year opening after exceptions.",
+        "weight": "low"
+      },
+      {
+        "kind": "M",
+        "what": "The holdings choice omits maximum holdings, ownership limits and disposal relief.",
+        "file": "law/federal/usc/sections/s4943.txt",
+        "quote": "when the foundation’s excess holdings in such enterprise were the greatest",
+        "repair": "input: Collect the greatest taxable excess after safe harbors and disposal periods.",
+        "weight": "low"
+      },
+      {
+        "kind": "M",
+        "what": "Any donor benefit can be selected without the incidental benefit and prior-tax checks.",
+        "file": "law/federal/usc/sections/s4967.txt",
+        "quote": "more than incidental benefit as a result of such distribution, a tax equal to 125 percent of such benefit.",
+        "repair": "condition: Require more than incidental benefit and no section 4958 tax.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "Loss of exemption does not establish eligibility for the lobbying tax.",
+        "file": "law/federal/usc/sections/s4912.txt",
+        "quote": "not described in section 501(c)(3) for any taxable year by reason of making lobbying expenditures",
+        "repair": "condition: Check the statutory excluded organizations.",
+        "weight": "low"
+      },
+      {
+        "kind": "M",
+        "what": "Program-related investments can escape the jeopardy tax.",
+        "file": "law/federal/usc/sections/s4944.txt",
+        "quote": "no significant purpose of which is the production of income or the appreciation of property",
+        "repair": "condition: Require a nonexempt investment.",
+        "weight": "low"
+      },
+      {
+        "kind": "M",
+        "what": "Qualifying grants may escape the expenditure tax.",
+        "file": "law/federal/usc/sections/s4945.txt",
+        "quote": "the private foundation exercises expenditure responsibility with respect to such grant",
+        "repair": "condition: Check grantee status and expenditure responsibility.",
+        "weight": "low"
+      },
+      {
+        "kind": "M",
+        "what": "Political spending can be counted again as a taxable expenditure or excess benefit.",
+        "file": "law/federal/usc/sections/s4955.txt",
+        "quote": "such expenditure shall not be treated as a taxable expenditure for purposes of section 4945 or an excess benefit for purposes of section 4958.",
+        "repair": "condition: Prevent overlap with section 4955.",
+        "weight": "low"
+      },
+      {
+        "kind": "M",
+        "what": "Donor-advised distributions depend on the recipient.",
+        "file": "law/federal/usc/sections/s4966.txt",
+        "quote": "the sponsoring organization of such donor advised fund, or (C) to any other donor advised fund.",
+        "repair": "condition: Require a taxable recipient and check permitted distributions.",
+        "weight": "low"
+      }
+    ]
+  },
+  {
+    "id": "InsiderStockCompensationTax",
+    "counts": {
+      "C": 1,
+      "D": 2,
+      "M": 5,
+      "W": 0,
+      "O": 0
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The compensation value lacks option valuation, reimbursement and restriction rules.",
+        "file": "law/federal/usc/sections/s4985.txt",
+        "quote": "in any other case, the fair market value of such compensation.",
+        "repair": "input: Collect statutory values including reimbursements and ignoring lapsing restrictions.",
+        "weight": "low"
+      },
+      {
+        "kind": "D",
+        "what": "Insider and shareholder gain tests appear only in the description.",
+        "file": "law/federal/usc/sections/s4985.txt",
+        "quote": "would be subject to such requirements if such corporation or member were an issuer of equity securities",
+        "repair": "condition: Require qualifying insider status and the statutory shareholder recognition event.",
+        "weight": "low"
+      },
+      {
+        "kind": "M",
+        "what": "The input omits family holdings, timing and recognized disposition or plan exclusions.",
+        "file": "law/federal/usc/sections/s4985.txt",
+        "quote": "at any time during the 12-month period beginning on the date which is 6 months before the expatriation date",
+        "repair": "input: Collect qualifying holdings within the statutory period after exclusions.",
+        "weight": "low"
+      }
+    ]
+  },
+  {
+    "id": "StructuredSettlementFactoringTax",
+    "counts": {
+      "C": 3,
+      "D": 1,
+      "M": 2,
+      "W": 0,
+      "O": 0
+    },
+    "open": [
+      {
+        "kind": "D",
+        "what": "The description presumes qualifying structured settlement rights.",
+        "file": "law/federal/usc/sections/s5891.txt",
+        "quote": "a transfer of structured settlement payment rights (including portions of structured settlement payments) made for consideration",
+        "repair": "condition: Require a qualifying damages or compensation transfer for consideration.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "Certain security interests and subsequent transfers are excluded.",
+        "file": "law/federal/usc/sections/s5891.txt",
+        "quote": "in the absence of any action to redirect the structured settlement payments",
+        "repair": "condition: Require an initial covered transfer outside the security-interest exception.",
+        "weight": "low"
+      }
+    ]
+  },
+  {
+    "id": "CobraFailureTax",
+    "counts": {
+      "C": 1,
+      "D": 0,
+      "M": 5,
+      "W": 2,
+      "O": 1
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The examination flag omits the period under examination.",
+        "file": "law/federal/usc/sections/s4980B.txt",
+        "quote": "which occurred or continued during the period under examination",
+        "repair": "condition: Require a failure during the examined period before applying a minimum.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "Loss of coverage alone does not establish a qualified beneficiary or event.",
+        "file": "law/federal/usc/sections/s4980B.txt",
+        "quote": "who would lose coverage under the plan as a result of a qualifying event",
+        "repair": "condition: Check eligibility, prior coverage, new child exceptions and gross misconduct.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "The cure prompt omits nonwillfulness and the constructive discovery date.",
+        "file": "law/federal/usc/sections/s4980B.txt",
+        "quote": "corrected during the 30-day period beginning on the 1st date",
+        "repair": "condition: Require an eligible cure within the discovery-based period.",
+        "weight": "medium"
+      },
+      {
+        "kind": "W",
+        "what": "The calculation charges a small employer even for a new event outside federal continuation coverage.",
+        "file": "law/federal/usc/sections/s4980B.txt",
+        "quote": "during the calendar year immediately following a calendar year during which all employers maintaining such plan normally employed fewer than 20 employees on a typical business day",
+        "repair": "input: Test prior-year workforce, plan exemptions and surviving rights.",
+        "weight": "high",
+        "input": "CobraFailureTax(1,30,0,0), new event for a sole employer with ten workers every prior-year business day",
+        "ours": "300000 cents",
+        "right": "0 cents"
+      }
+    ]
+  },
+  {
+    "id": "HealthPlanFailureTax",
+    "counts": {
+      "C": 1,
+      "D": 2,
+      "M": 4,
+      "W": 1,
+      "O": 0
+    },
+    "open": [
+      {
+        "kind": "W",
+        "what": "The examination minimum applies to an excused church plan failure.",
+        "file": "law/federal/usc/sections/s4980D.txt",
+        "quote": "This paragraph shall not apply to any failure under a church plan (as defined in section 414(e)).",
+        "repair": "input: Check plan type and examination period before imposing the minimum.",
+        "weight": "medium",
+        "input": "HealthPlanFailureTax(1,30,30,1), church plan with all days excused because reasonable diligence would not have revealed the failure",
+        "ours": "250000 cents",
+        "right": "0 cents"
+      },
+      {
+        "kind": "D",
+        "what": "The description assumes a covered plan violation.",
+        "file": "law/federal/usc/sections/s4980D.txt",
+        "quote": "failure of a group health plan to meet the requirements of chapter 100",
+        "repair": "condition: Require a chapter 100 failure.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "The cure prompt lacks retroactive restoration, discovery timing and the church correction period.",
+        "file": "law/federal/usc/sections/s4980D.txt",
+        "quote": "the person to whom the failure relates is placed in a financial position which is as good",
+        "repair": "condition: Verify effective correction and excusable days under the applicable plan rules.",
+        "weight": "medium"
+      },
+      {
+        "kind": "D",
+        "what": "The proof mentions insured small employer exceptions without testing them.",
+        "file": "law/federal/usc/sections/s4980D.txt",
+        "quote": "solely because of the health insurance coverage offered by such issuer",
+        "repair": "condition: Check employer size, issuer responsibility and the specific requirement.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "A discretionary waiver can reduce the tax.",
+        "file": "law/federal/usc/sections/s4980D.txt",
+        "quote": "to the extent that the payment of such tax would be excessive relative to the failure involved",
+        "repair": "input: Collect the waiver granted.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "Small plans and excepted benefits can be outside chapter 100.",
+        "file": "law/federal/cfr/t26/part54.txt",
+        "quote": "fewer than two participants who are current employees",
+        "repair": "condition: Verify covered participant count and benefit status.",
+        "weight": "high"
+      }
+    ]
+  },
+  {
+    "id": "HealthPlanFailureYearLimit",
+    "counts": {
+      "C": 0,
+      "D": 2,
+      "M": 2,
+      "W": 0,
+      "O": 3
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The cost prompt omits predecessor costs and amounts incurred.",
+        "file": "law/federal/usc/sections/s4980B.txt",
+        "quote": "amount paid or incurred by the employer (or predecessor employer) during the preceding taxable year for group health plans",
+        "repair": "input: Collect prior qualifying costs paid or incurred by the employer or predecessor.",
+        "weight": "medium"
+      },
+      {
+        "kind": "D",
+        "what": "Only prose restricts the cap to reasonable cause without willful neglect.",
+        "file": "law/federal/usc/sections/s4980B.txt",
+        "quote": "In the case of failures which are due to reasonable cause and not to willful neglect",
+        "repair": "condition: Require eligible failures under the selected law.",
+        "weight": "high"
+      }
+    ]
+  },
+  {
+    "id": "PensionDistributionWithheld",
+    "counts": {
+      "C": 3,
+      "D": 2,
+      "M": 2,
+      "W": 1,
+      "O": 1
+    },
+    "open": [
+      {
+        "kind": "M",
+        "what": "The choices do not establish a designated distribution.",
+        "file": "law/federal/usc/sections/s3405.txt",
+        "quote": "any distribution or payment from or under",
+        "repair": "condition: Confirm plan or annuity coverage.",
+        "weight": "medium"
+      },
+      {
+        "kind": "D",
+        "what": "The description and proof discuss elections beyond the available payout choices.",
+        "file": "law/federal/pubs/p15a-2026.txt",
+        "quote": "by entering a rate between 0% and 100%",
+        "repair": "input: Collect a valid requested rate and enforce the applicable rollover minimum.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "The taxable amount alone omits foreign withholding and the property limit.",
+        "file": "law/federal/usc/sections/s3405.txt",
+        "quote": "the portion of a distribution or payment which it is reasonable to believe is not includible in gross income",
+        "repair": "input: Check foreign coverage, taxable presumptions and available cash or qualifying property.",
+        "weight": "medium"
+      },
+      {
+        "kind": "W",
+        "what": "The no-withholding choice still works without a taxpayer identification number.",
+        "file": "law/federal/usc/sections/s3405.txt",
+        "quote": "no election under subsection (a)(2) or (b)(2) shall be treated as in effect and subsection (a)(4) shall not apply to such payee.",
+        "repair": "input: Check identification and foreign delivery restrictions before honoring the election.",
+        "weight": "medium",
+        "input": "PensionDistributionWithheld(100000,1), domestic nonperiodic distribution, no taxpayer number supplied",
+        "ours": "0 cents",
+        "right": "10000 cents"
+      }
+    ]
+  },
+  {
+    "id": "RailroadTier1Employee",
+    "counts": {
+      "C": 5,
+      "D": 1,
+      "M": 1,
+      "W": 0,
+      "O": 2
+    },
+    "open": [
+      {
+        "kind": "D",
+        "what": "The proof distinguishes railroad compensation but the inputs ask for Social Security wages.",
+        "file": "law/federal/usc/sections/s3201.txt",
+        "quote": "by such employee for services rendered by such employee",
+        "repair": "input: Ask for covered railroad compensation.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "The history omits qualifying predecessors and common paymasters.",
+        "file": "law/federal/usc/usc26.zip",
+        "quote": "compensate such individual through a common paymaster",
+        "repair": "input: Collect combined statutory compensation history.",
+        "weight": "low"
+      }
+    ]
+  },
+  {
+    "id": "RailroadTier1Employer",
+    "counts": {
+      "C": 4,
+      "D": 1,
+      "M": 1,
+      "W": 0,
+      "O": 1
+    },
+    "open": [
+      {
+        "kind": "D",
+        "what": "The proof distinguishes railroad compensation but the inputs ask for Social Security wages.",
+        "file": "law/federal/usc/sections/s3221.txt",
+        "quote": "paid during any calendar year by such employer for services rendered to such employer",
+        "repair": "input: Ask for covered railroad compensation.",
+        "weight": "medium"
+      },
+      {
+        "kind": "M",
+        "what": "The history omits qualifying predecessors and common paymasters.",
+        "file": "law/federal/usc/usc26.zip",
+        "quote": "compensate such individual through a common paymaster",
+        "repair": "input: Collect combined statutory compensation history.",
+        "weight": "low"
+      }
+    ]
+  }
+]

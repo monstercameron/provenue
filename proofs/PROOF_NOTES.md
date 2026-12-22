@@ -1639,14 +1639,15 @@ theorem qbi_correct (q t g : Int) :
       qbi.run [q, t, g] = if 100000 ≤ q then max (min a b) 40000 else min a b
 ```
 
-### The 2026 ACA amounts follow from the statute's formula
+### The ACA amounts of 2026 and 2027 follow from the statute's formula
 
-- **Law:** IRC 4980H(c)(5): amounts grow by the premium adjustment percentage and are rounded down to a multiple of $10; Rev. Proc. 2025-26: factor 1.6726771319.
-- **Says:** $2,000 and $3,000 times 1.6726771319, rounded down to a multiple of $10, are $3,340 and $5,010.
-- **Why:** checks the two published amounts against their legal derivation.
+- **Law:** IRC 4980H(c)(5): amounts grow by the premium adjustment percentage and are rounded down to a multiple of $10; Rev. Proc. 2025-26: factor 1.6726771319; Rev. Proc. 2026-22: factor 1.8916224814.
+- **Says:** $2,000 and $3,000 times the factor of the year, rounded down to a multiple of $10, are $3,340 and $5,010 for 2026, $3,780 and $5,670 for 2027.
+- **Why:** checks the four published amounts against their legal derivation.
 
 ```lean
-theorem aca_amounts : 2000 * 16726771319 / 10000000000 / 10 * 10 = (3340 : Int) ∧ 3000 * 16726771319 / 10000000000 / 10 * 10 = (5010 : Int)
+theorem aca_amounts : 2000 * 16726771319 / 10000000000 / 10 * 10 = (3340 : Int) ∧ 3000 * 16726771319 / 10000000000 / 10 * 10 = (5010 : Int) ∧
+    2000 * 18916224814 / 10000000000 / 10 * 10 = (3780 : Int) ∧ 3000 * 18916224814 / 10000000000 / 10 * 10 = (5670 : Int)
 ```
 
 ### An employer is "large" exactly when the 12-month average reaches 50
@@ -1660,17 +1661,17 @@ theorem aca_amounts : 2000 * 16726771319 / 10000000000 / 10 * 10 = (3340 : Int) 
 theorem ale_cliff (ft h : Int) : 50 ≤ aleSize.run [ft, h] ↔ 72000 ≤ ft * 120 + h
 ```
 
-### ACA payments: the first 30 employees are free, and partial coverage never costs more than none
+### ACA payments: the first 30 employees are free, each year has its own amount, and partial coverage never costs more than none
 
-- **Law:** IRC 4980H(a), (b)(1), (b)(2), (c)(2)(D).
-- **Says:** the no-coverage payment is one-twelfth of $3,340 for each full-time employee above 30, to the nearest cent, and zero at 30 or fewer. The other payment is one-twelfth of $5,010 per credited employee and is never larger.
-- **Why:** the overall limit in (b)(2) is what makes offering some coverage never worse than offering none; the proof confirms the rule respects it for every headcount.
+- **Law:** IRC 4980H(a), (b)(1), (b)(2), (c)(2)(D); Rev. Proc. 2025-26 (2026) and 2026-22 (2027).
+- **Says:** the no-coverage payment is one-twelfth of $3,340 (2026) or $3,780 (2027) for each full-time employee above 30, to the nearest cent, and zero at 30 or fewer. The other payment is one-twelfth of $5,010 or $5,670 per credited employee and is never larger.
+- **Why:** the overall limit in (b)(2) is what makes offering some coverage never worse than offering none; the proof confirms the rule respects it for every headcount. The year is an input because a caller once asked this rule, then fixed to 2026, about 2027 and got an answer that was $9,240 too low.
 
 ```lean
-theorem aca_correct (n c : Int) :
-    Nearest (acaNoOffer.run [n]) (max 0 (n - 30) * 334000) 12 ∧ (n ≤ 30 → acaNoOffer.run [n] = 0) ∧
-    acaOffer.run [n, c] ≤ acaNoOffer.run [n] ∧
-    ∃ b, Nearest b (c * 501000) 12 ∧ acaOffer.run [n, c] = min b (acaNoOffer.run [n])
+theorem aca_correct (n c y : Int) :
+    Nearest (acaNoOffer.run [n, y]) (max 0 (n - 30) * (if y = 1 then 378000 else 334000)) 12 ∧ (n ≤ 30 → acaNoOffer.run [n, y] = 0) ∧
+    acaOffer.run [n, c, y] ≤ acaNoOffer.run [n, y] ∧
+    ∃ b, Nearest b (c * (if y = 1 then 567000 else 501000)) 12 ∧ acaOffer.run [n, c, y] = min b (acaNoOffer.run [n, y])
 ```
 
 ### Late deposit penalty: 2%, 5% or 10%, by days late
@@ -5617,10 +5618,11 @@ theorem headcount_counterexample :
 - **Law:** IRC 4980H(a), (c)(1), (c)(2)(A), (c)(2)(D).
 - **Says:** with n full-time employees in every month, nothing is due below 50; from 50 on it is twelve times the monthly payment, each month rounded to the cent.
 - **Why:** the size test looks at last year and the payment at each month of this year. This states the simple case where both are the same.
+- **Limits:** the amounts of 2026.
 
 ```lean
 theorem acaYear_correct (n : Int) :
-    (n < 50 → acaYear.run [n] = 0) ∧ (50 ≤ n → acaYear.run [n] = 12 * acaNoOffer.run [n])
+    (n < 50 → acaYear.run [n] = 0) ∧ (50 ≤ n → acaYear.run [n] = 12 * acaNoOffer.run [n, 0])
 ```
 
 Supporting lemmas: `paid_eval`, `pay_eval`, `before_eval`, `split_facts`, `paid_eq`, `pay_eq`, `paid_mono`, `paid_ends`, `sumTo_telescope`, `quarter_eval`, `quarterSs_eval`, `quarterRt_eval`, `paidBy_facts`, `taxable_adds_up`, `sumTo_drift`, `yearSs_eval`, `yearMedicare_eval`, `yearAdditional_eval`.

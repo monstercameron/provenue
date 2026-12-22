@@ -1025,44 +1025,64 @@ func acaIsLargeEmployer(fullTimeMonths, partTimeHours int64) int64 {
 
 // AcaPaymentNoCoverage computes the payment for one month in which a large employer did not offer
 // coverage to at least 95% of full-time employees and at least one of them got a premium tax credit:
-// one-twelfth of $3,340 for each full-time employee after the first 30.
+// one-twelfth of $3,340 (2026) or $3,780 (2027) for each full-time employee after the first 30.
 //
-// Law: IRC 4980H(a), (c)(1), (c)(2)(D); Rev. Proc. 2025-26
+// Law: IRC 4980H(a), (c)(1), (c)(2)(D); Rev. Proc. 2025-26; Rev. Proc. 2026-22
 //
 // Arguments:
 //   - fullTime: Full-time employees in the month (whole number)
-func AcaPaymentNoCoverage(fullTime int64) (int64, error) {
+//   - year: Calendar year of the month without coverage (0 2026, 1 2027)
+func AcaPaymentNoCoverage(fullTime, year int64) (int64, error) {
 	if fullTime < 0 || fullTime > 5_000_000 {
 		return 0, &RangeError{"AcaPaymentNoCoverage", "fullTime", fullTime, 0, 5_000_000}
 	}
-	return acaPaymentNoCoverage(fullTime), nil
+	if year < 0 || year > 1 {
+		return 0, &RangeError{"AcaPaymentNoCoverage", "year", year, 0, 1}
+	}
+	return acaPaymentNoCoverage(fullTime, year), nil
 }
 
-func acaPaymentNoCoverage(fullTime int64) int64 {
-	return halfUp(max(0, fullTime-acaFreeEmployees)*acaPaymentA, 12)
+func acaPaymentNoCoverage(fullTime, year int64) int64 {
+	var yearAmount int64
+	if year == 1 {
+		yearAmount = acaPaymentA2027
+	} else {
+		yearAmount = acaPaymentA
+	}
+	return halfUp(max(0, fullTime-acaFreeEmployees)*yearAmount, 12)
 }
 
 // AcaPaymentInadequateCoverage computes the payment for one month in which a large employer offered
-// coverage but some full-time employees got a premium tax credit instead: one-twelfth of $5,010 for
-// each of them, never more than the payment for offering no coverage at all.
+// coverage but some full-time employees got a premium tax credit instead: one-twelfth of $5,010 (2026)
+// or $5,670 (2027) for each of them, never more than the payment for offering no coverage at all.
 //
-// Law: IRC 4980H(b); Rev. Proc. 2025-26
+// Law: IRC 4980H(b); Rev. Proc. 2025-26; Rev. Proc. 2026-22
 //
 // Arguments:
 //   - fullTime: Full-time employees in the month (whole number)
 //   - credited: Full-time employees who received a premium tax credit that month (whole number)
-func AcaPaymentInadequateCoverage(fullTime, credited int64) (int64, error) {
+//   - year: Calendar year of the month without coverage (0 2026, 1 2027)
+func AcaPaymentInadequateCoverage(fullTime, credited, year int64) (int64, error) {
 	if fullTime < 0 || fullTime > 5_000_000 {
 		return 0, &RangeError{"AcaPaymentInadequateCoverage", "fullTime", fullTime, 0, 5_000_000}
 	}
 	if credited < 0 || credited > 5_000_000 {
 		return 0, &RangeError{"AcaPaymentInadequateCoverage", "credited", credited, 0, 5_000_000}
 	}
-	return acaPaymentInadequateCoverage(fullTime, credited), nil
+	if year < 0 || year > 1 {
+		return 0, &RangeError{"AcaPaymentInadequateCoverage", "year", year, 0, 1}
+	}
+	return acaPaymentInadequateCoverage(fullTime, credited, year), nil
 }
 
-func acaPaymentInadequateCoverage(fullTime, credited int64) int64 {
-	return min(halfUp(credited*acaPaymentB, 12), acaPaymentNoCoverage(fullTime))
+func acaPaymentInadequateCoverage(fullTime, credited, year int64) int64 {
+	var yearAmount int64
+	if year == 1 {
+		yearAmount = acaPaymentB2027
+	} else {
+		yearAmount = acaPaymentB
+	}
+	return min(halfUp(credited*yearAmount, 12), acaPaymentNoCoverage(fullTime, year))
 }
 
 // LateDepositPenalty computes the penalty for depositing payroll taxes late: 2% up to 5 days, 5% up to
@@ -6624,10 +6644,10 @@ func yearIncomeTaxWithheld(annualWages, periods, status, box, otherIncome, deduc
 }
 
 // AcaPaymentNoCoverageYear computes twelve monthly payments for not offering health coverage, for an
-// employer with the same number of full-time employees in every month of this year and last year; zero
-// below 50 employees.
+// employer with the same number of full-time employees in every month of 2025 and 2026; zero below 50
+// employees.
 //
-// Law: IRC 4980H(a), (c)(1), (c)(2)(D); Rev. Proc. 2025-26
+// Law: IRC 4980H(a), (c)(1), (c)(2)(D); Rev. Proc. 2025-26; Rev. Proc. 2026-22
 //
 // Arguments:
 //   - fullTime: Full-time employees, the same number in every month (whole number)
@@ -6640,7 +6660,7 @@ func AcaPaymentNoCoverageYear(fullTime int64) (int64, error) {
 
 func acaPaymentNoCoverageYear(fullTime int64) int64 {
 	if acaIsLargeEmployer(fullTime*12, 0) == 1 {
-		return acaPaymentNoCoverage(fullTime) * 12
+		return acaPaymentNoCoverage(fullTime, 0) * 12
 	}
 	return 0
 }

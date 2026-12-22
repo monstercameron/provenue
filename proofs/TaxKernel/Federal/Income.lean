@@ -175,6 +175,12 @@ def qbiThreshold : Rule :=
 def rp2526 : String := "federal/pubs/rp-25-26.txt"
 def acaA : Param := ⟨"acaPaymentA", 334000, "cents", "$3,340", "Rev. Proc. 2025-26, sec. 2; IRC 4980H(c)(1)", rp2526, "the adjusted $2,000 amount under § 4980H(c)(1) is $3,340"⟩
 def acaB : Param := ⟨"acaPaymentB", 501000, "cents", "$5,010", "Rev. Proc. 2025-26, sec. 2; IRC 4980H(b)(1)", rp2526, "the adjusted $3,000 amount under § 4980H(b)(1) is $5,010"⟩
+/-- Bulletin 2026-22 with Rev. Proc. 2026-22: the amounts for 2027. -/
+def bulletin2622 : String := "federal/pubs/irb-2026-22.txt"
+def acaA27 : Param := ⟨"acaPaymentA2027", 378000, "cents", "$3,780", "Rev. Proc. 2026-22, sec. 2; IRC 4980H(c)(1)", bulletin2622, "For calendar year 2027, the adjusted $2,000 amount under § 4980H(c)(1) is $3,780"⟩
+def acaB27 : Param := ⟨"acaPaymentB2027", 567000, "cents", "$5,670", "Rev. Proc. 2026-22, sec. 2; IRC 4980H(b)(1)", bulletin2622, "the adjusted $3,000 amount under § 4980H(b)(1) is $5,670"⟩
+/-- The amounts change every year, so the year is a question and not a silent assumption (review 004, point 1). -/
+def acaYearInput : Input := ⟨"year", "choice:2026,2027", 0, 1, "Calendar year of the month without coverage"⟩
 def acaFree : Param := ⟨"acaFreeEmployees", 30, "count", "30", "IRC 4980H(c)(2)(D)(i)", usc "4980H", "full-time employees during any month shall be reduced by 30 solely for purposes of calculating"⟩
 def acaSize : Param := ⟨"acaLargeEmployerSize", 50, "count", "50", "IRC 4980H(c)(2)(A)", usc "4980H", "employed an average of at least 50 full-time employees on business days during the preceding calendar year"⟩
 def acaHours : Param := ⟨"acaHoursPerFte", 120, "count", "120", "IRC 4980H(c)(2)(E)", usc "4980H", "the aggregate number of hours of service of employees who are not full-time employees for the month by 120"⟩
@@ -192,15 +198,15 @@ def aleTest : Rule :=
     inputs := aleSize.inputs
     body := .ifLe acaSize (aleSize.app [v 0, v 1]) 1 0 }
 def acaNoOffer : Rule :=
-  { fn := "AcaPaymentNoCoverage", title := "ACA payment for not offering coverage", jur := "federal", cat := "payroll", records := ["fed-aca-4980h-a"], cite := "IRC 4980H(a), (c)(1), (c)(2)(D); Rev. Proc. 2025-26"
-    doc := "the payment for one month in which a large employer did not offer coverage to at least 95% of full-time employees and at least one of them got a premium tax credit: one-twelfth of $3,340 for each full-time employee after the first 30."
-    inputs := [headcount "fullTime" "Full-time employees in the month"]
-    body := halfUp.app [.max 0 (v 0 - acaFree) * acaA, 12] }
+  { fn := "AcaPaymentNoCoverage", title := "ACA payment for not offering coverage", jur := "federal", cat := "payroll", records := ["fed-aca-4980h-a"], cite := "IRC 4980H(a), (c)(1), (c)(2)(D); Rev. Proc. 2025-26; Rev. Proc. 2026-22"
+    doc := "the payment for one month in which a large employer did not offer coverage to at least 95% of full-time employees and at least one of them got a premium tax credit: one-twelfth of $3,340 (2026) or $3,780 (2027) for each full-time employee after the first 30."
+    inputs := [headcount "fullTime" "Full-time employees in the month", acaYearInput]
+    body := .letE "yearAmount" (.ifEq (v 1) 1 acaA27 acaA) (halfUp.app [.max 0 (v 0 - acaFree) * v 2, 12]) }
 def acaOffer : Rule :=
-  { fn := "AcaPaymentInadequateCoverage", title := "ACA payment for unaffordable or inadequate coverage", jur := "federal", cat := "payroll", records := ["fed-aca-4980h-b"], cite := "IRC 4980H(b); Rev. Proc. 2025-26"
-    doc := "the payment for one month in which a large employer offered coverage but some full-time employees got a premium tax credit instead: one-twelfth of $5,010 for each of them, never more than the payment for offering no coverage at all."
-    inputs := [headcount "fullTime" "Full-time employees in the month", headcount "credited" "Full-time employees who received a premium tax credit that month"]
-    body := .min (halfUp.app [v 1 * acaB, 12]) (acaNoOffer.app [v 0]) }
+  { fn := "AcaPaymentInadequateCoverage", title := "ACA payment for unaffordable or inadequate coverage", jur := "federal", cat := "payroll", records := ["fed-aca-4980h-b"], cite := "IRC 4980H(b); Rev. Proc. 2025-26; Rev. Proc. 2026-22"
+    doc := "the payment for one month in which a large employer offered coverage but some full-time employees got a premium tax credit instead: one-twelfth of $5,010 (2026) or $5,670 (2027) for each of them, never more than the payment for offering no coverage at all."
+    inputs := [headcount "fullTime" "Full-time employees in the month", headcount "credited" "Full-time employees who received a premium tax credit that month", acaYearInput]
+    body := .letE "yearAmount" (.ifEq (v 2) 1 acaB27 acaB) (.min (halfUp.app [v 1 * v 3, 12]) (acaNoOffer.app [v 0, v 2])) }
 
 /-! ## Late payroll tax deposits -/
 
@@ -350,11 +356,12 @@ theorem qbi_correct (q t g : Int) :
       qbi.run [q, t, g] = if 100000 ≤ q then max (min a b) 40000 else min a b :=
   ⟨(q * 20000 + 100000/2) / 100000, (max 0 (t - g) * 20000 + 100000/2) / 100000, by unfold Nearest; omega, by unfold Nearest; omega, rfl⟩
 
-/-- **The 2026 ACA amounts follow from the statute's formula.**
-Law: IRC 4980H(c)(5): amounts grow by the premium adjustment percentage and are rounded down to a multiple of $10; Rev. Proc. 2025-26: factor 1.6726771319.
-Says: $2,000 and $3,000 times 1.6726771319, rounded down to a multiple of $10, are $3,340 and $5,010.
-Why: checks the two published amounts against their legal derivation. -/
-theorem aca_amounts : 2000 * 16726771319 / 10000000000 / 10 * 10 = (3340 : Int) ∧ 3000 * 16726771319 / 10000000000 / 10 * 10 = (5010 : Int) := by decide
+/-- **The ACA amounts of 2026 and 2027 follow from the statute's formula.**
+Law: IRC 4980H(c)(5): amounts grow by the premium adjustment percentage and are rounded down to a multiple of $10; Rev. Proc. 2025-26: factor 1.6726771319; Rev. Proc. 2026-22: factor 1.8916224814.
+Says: $2,000 and $3,000 times the factor of the year, rounded down to a multiple of $10, are $3,340 and $5,010 for 2026, $3,780 and $5,670 for 2027.
+Why: checks the four published amounts against their legal derivation. -/
+theorem aca_amounts : 2000 * 16726771319 / 10000000000 / 10 * 10 = (3340 : Int) ∧ 3000 * 16726771319 / 10000000000 / 10 * 10 = (5010 : Int) ∧
+    2000 * 18916224814 / 10000000000 / 10 * 10 = (3780 : Int) ∧ 3000 * 18916224814 / 10000000000 / 10 * 10 = (5670 : Int) := by decide
 
 /-- **An employer is "large" exactly when the 12-month average reaches 50.**
 Law: IRC 4980H(c)(2)(A) and (E); 26 CFR 54.4980H-2(b)(1): "rounded to the next lowest whole number".
@@ -365,17 +372,22 @@ theorem ale_cliff (ft h : Int) : 50 ≤ aleSize.run [ft, h] ↔ 72000 ≤ ft * 1
   show 50 ≤ (ft * 120 + h) / (120 * 12) ↔ _
   omega
 
-/-- **ACA payments: the first 30 employees are free, and partial coverage never costs more than none.**
-Law: IRC 4980H(a), (b)(1), (b)(2), (c)(2)(D).
-Says: the no-coverage payment is one-twelfth of $3,340 for each full-time employee above 30, to the nearest cent, and zero at 30 or fewer. The other payment is one-twelfth of $5,010 per credited employee and is never larger.
-Why: the overall limit in (b)(2) is what makes offering some coverage never worse than offering none; the proof confirms the rule respects it for every headcount. -/
-theorem aca_correct (n c : Int) :
-    Nearest (acaNoOffer.run [n]) (max 0 (n - 30) * 334000) 12 ∧ (n ≤ 30 → acaNoOffer.run [n] = 0) ∧
-    acaOffer.run [n, c] ≤ acaNoOffer.run [n] ∧
-    ∃ b, Nearest b (c * 501000) 12 ∧ acaOffer.run [n, c] = min b (acaNoOffer.run [n]) := by
-  refine ⟨halfUp_nearest (max 0 (n - 30) * 334000) 12 (by decide), ?_, ?_, ⟨halfUp.run [c * 501000, 12], halfUp_nearest (c * 501000) 12 (by decide), rfl⟩⟩
-  · show n ≤ 30 → (max 0 (n - 30) * 334000 + 12 / 2) / 12 = 0; omega
-  · show min _ ((max 0 (n - 30) * 334000 + 12 / 2) / 12) ≤ (max 0 (n - 30) * 334000 + 12 / 2) / 12; omega
+/-- **ACA payments: the first 30 employees are free, each year has its own amount, and partial coverage never costs more than none.**
+Law: IRC 4980H(a), (b)(1), (b)(2), (c)(2)(D); Rev. Proc. 2025-26 (2026) and 2026-22 (2027).
+Says: the no-coverage payment is one-twelfth of $3,340 (2026) or $3,780 (2027) for each full-time employee above 30, to the nearest cent, and zero at 30 or fewer. The other payment is one-twelfth of $5,010 or $5,670 per
+credited employee and is never larger.
+Why: the overall limit in (b)(2) is what makes offering some coverage never worse than offering none; the proof confirms the rule respects it for every headcount. The year is an input because a caller once asked
+this rule, then fixed to 2026, about 2027 and got an answer that was $9,240 too low. -/
+theorem aca_correct (n c y : Int) :
+    Nearest (acaNoOffer.run [n, y]) (max 0 (n - 30) * (if y = 1 then 378000 else 334000)) 12 ∧ (n ≤ 30 → acaNoOffer.run [n, y] = 0) ∧
+    acaOffer.run [n, c, y] ≤ acaNoOffer.run [n, y] ∧
+    ∃ b, Nearest b (c * (if y = 1 then 567000 else 501000)) 12 ∧ acaOffer.run [n, c, y] = min b (acaNoOffer.run [n, y]) := by
+  refine ⟨halfUp_nearest (max 0 (n - 30) * (if y = 1 then 378000 else 334000)) 12 (by decide), ?_, ?_,
+    ⟨halfUp.run [c * (if y = 1 then 567000 else 501000), 12], halfUp_nearest (c * (if y = 1 then 567000 else 501000)) 12 (by decide), rfl⟩⟩
+  · intro h
+    show (max 0 (n - 30) * (if y = 1 then 378000 else 334000) + 12 / 2) / 12 = 0
+    rw [show max 0 (n - 30) = 0 by omega]; simp
+  · exact Int.min_le_right _ _
 
 /-- **Late deposit penalty: 2%, 5% or 10%, by days late.**
 Law: IRC 6656(b)(1)(A)(i) to (iii).
@@ -405,7 +417,7 @@ def incomeRules : List Rule :=
    standardDeduction, qbi, qbiThreshold, aleSize, aleTest, acaNoOffer, acaOffer, lateDeposit]
 def incomeParams : List Param :=
   [zeroFrom, corpRate, buybackRate, accumRate, phcRate, nolPercent, interestPercent, giftFloor, giftCap, s179Max, s179From, sdMfj, sdHoh, sdSingle, sdMfs,
-   qbiRate, qbiMin, qbiMinFrom, qtMfj, qtMfs, qtOther, acaA, acaB, acaFree, acaSize, acaHours, late1, late2, late3] ++
+   qbiRate, qbiMin, qbiMinFrom, qtMfj, qtMfs, qtOther, acaA, acaB, acaA27, acaB27, acaFree, acaSize, acaHours, late1, late2, late3] ++
   ((inMfj ++ inHoh ++ inSingle ++ inMfs).flatMap fun r => [r.lo, r.base, r.rate]).filter (·.shown ≠ "")
 
 end TaxKernel.Federal
