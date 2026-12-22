@@ -106,6 +106,11 @@ Law we rely on: IRC 3306(a)(3); IRS Pub. 15 (2026), sec. 14
 
 - $1,000: "cash wages of $1,000 or more to household employees in any calendar quarter in 2025 or 2026." (IRC 3306(a)(3); IRS Pub. 15 (2026), sec. 14)
 
+The rule does not test these facts. Its result is the tax only if all of them are true:
+
+- Exclude wages paid to a parent, spouse or child under 21.: "of his son, daughter, or spouse, and service performed by a child under the age of 21 in the employ of his father or mother;" (IRC 3306)
+- Count only cash domestic wages in private homes, local college clubs or local fraternity or sorority chapters.: "(2) domestic service in a private home, local college club, or local chapter of a college fraternity or sorority unless performed for a person who" (IRC 3306)
+
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
 | Highest total of cash wages in one quarter of 2026 | $1,250.00 | $87,654.32 | $2,400,000.00 |
@@ -151,6 +156,13 @@ Law we rely on: IRC 5000B(a); 26 CFR 49.5000B-1(d)(1)(i), (g) Example 1
 
 - 10 percent: "on any indoor tanning service a tax equal to 10 percent of the amount paid for such service" (IRC 5000B(a))
 
+The rule does not test these facts. Its result is the tax only if all of them are true:
+
+- The price excludes tanning included at no extra charge in a qualifying fitness club membership.: "(4) Exemption; qualified physical fitness facilities. No portion of a payment to a qualified physical fitness facility (within the meaning of paragraph (c)(5) of this" (26 CFR part 49)
+- This is paid ultraviolet tanning, excluding medical phototherapy.: "The term indoor tanning service means a service employing any electronic product designed to incorporate one or more ultraviolet lamps" (26 CFR part 49)
+- Include membership and suspension fees and the tanning share of bundles. Exclude separately priced goods.: "paid for indoor tanning services. Similarly, amounts paid to a provider that temporarily suspend a periodic membership program are amounts paid for indoor tanning services." (26 CFR part 49)
+- Exclude free services and free rewards. Count undesignated gift cards when redeemed for tanning.: "(ii) Free services and reduced rates. The tax does not apply to indoor tanning services that are provided free of charge. Indoor tanning services are" (26 CFR part 49)
+
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
 | Total charged | $1,250.00 | $87,654.32 | $2,400,000.00 |
@@ -163,18 +175,21 @@ Law we rely on: IRC 5000B(a); 26 CFR 49.5000B-1(d)(1)(i), (g) Example 1
 
 ## 8. ACA payment for unaffordable or inadequate coverage
 
-Our description: the payment for one month in which a large employer offered coverage but some full-time employees got a premium tax credit instead: one-twelfth of $5,010 for each of them, never more than the payment for offering no coverage at all.
+Our description: the payment for one month in which a large employer offered coverage but some full-time employees got a premium tax credit instead: one-twelfth of $5,010 (2026) or $5,670 (2027) for each of them, never more than the payment for offering no coverage at all.
 
-Law we rely on: IRC 4980H(b); Rev. Proc. 2025-26
+Law we rely on: IRC 4980H(b); Rev. Proc. 2025-26; Rev. Proc. 2026-22
 
+- $5,670: "the adjusted $3,000 amount under § 4980H(b)(1) is $5,670" (Rev. Proc. 2026-22, sec. 2; IRC 4980H(b)(1))
 - $5,010: "the adjusted $3,000 amount under § 4980H(b)(1) is $5,010" (Rev. Proc. 2025-26, sec. 2; IRC 4980H(b)(1))
-- 30: "full-time employees during any month shall be reduced by 30 solely for purposes of calculating" (IRC 4980H(c)(2)(D)(i))
+- $3,780: "For calendar year 2027, the adjusted $2,000 amount under § 4980H(c)(1) is $3,780" (Rev. Proc. 2026-22, sec. 2; IRC 4980H(c)(1))
 - $3,340: "the adjusted $2,000 amount under § 4980H(c)(1) is $3,340" (Rev. Proc. 2025-26, sec. 2; IRC 4980H(c)(1))
+- 30: "full-time employees during any month shall be reduced by 30 solely for purposes of calculating" (IRC 4980H(c)(2)(D)(i))
 
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
 | Full-time employees in the month | 1 | 12 | 60 |
 | Full-time employees who received a premium tax credit that month | 1 | 12 | 60 |
+| Calendar year of the month without coverage | 2026 | 2026 | 2027 |
 | **Your result** | | | |
 
 1. Is the description right for an ordinary business? 
@@ -252,6 +267,11 @@ Law we rely on: IRC 4042(b)(1)-(3)
 - 29 cents: "The Inland Waterways Trust Fund financing rate is 29 cents per gallon." (IRC 4042(b)(2)(A))
 - 0.1 cent: "The Leaking Underground Storage Tank Trust Fund financing rate is 0.1 cent per gallon." (IRC 4042(b)(2)(B))
 
+The rule does not test these facts. Its result is the tax only if all of them are true:
+
+- No deep-draft, passenger, government, cargo carrier vessel, own catch or other section 4042 exemption applies.: "shall not apply with respect to any vessel designed primarily for use on the high seas which has a draft of more than 12 feet." (IRC 4042)
+- Fuel propels a commercial vessel on a listed waterway, including empty positioning trips.: "on the use of liquid fuel in the propulsion system of commercial transportation vessels while traveling on certain inland and intracoastal waterways (see § 48.4042-1" (26 CFR part 48)
+
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
 | Gallons used on the listed waterways | 1 | 12 | 60 |
@@ -301,7 +321,7 @@ Law we rely on: s. 373.41492(2), Fla. Stat. (2026); Form DR-146
 
 ## 15. Tax on foreign insurance premiums
 
-Our description: the tax on one premium paid to a foreign insurer or reinsurer for a U.S. risk: 4 cents for casualty insurance, or 1 cent for life, health, annuities and reinsurance, on each dollar or part of a dollar. Many tax treaties waive it.
+Our description: the tax on one premium paid to a foreign insurer or reinsurer for a U.S. risk: 4 cents for casualty insurance, or 1 cent for life, health, annuities and reinsurance, on each dollar or part of a dollar.
 
 Law we rely on: IRC 4371; 26 CFR 46.4371-3(a)
 
@@ -309,9 +329,14 @@ Law we rely on: IRC 4371; 26 CFR 46.4371-3(a)
 - 1 cent: "1 cent on each dollar, or fractional part thereof, of the premium paid on the policy of life, sickness, or accident insurance, or annuity contract" (IRC 4371(2))
 - 1 cent: "1 cent on each dollar, or fractional part thereof, of the premium paid on the policy of reinsurance" (IRC 4371(3))
 
+The rule does not test these facts. Its result is the tax only if all of them are true:
+
+- A foreign insurer covers a qualifying U.S. risk or insured person without treaty relief.: "a nonresident alien individual, or a foreign partnership, or a foreign corporation." (IRC 4372)
+- Exclude exempt effectively connected income, qualifying government payment bonds and foreign-to-foreign reinsurance.: "unless such amount is exempt from the application of section 882(a) pursuant to a treaty obligation of the United States." (IRC 4373)
+
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
-| Premium payment | $1,250.00 | $87,654.32 | $2,400,000.00 |
+| Premium including assessments and additional contract charges | $1,250.00 | $87,654.32 | $2,400,000.00 |
 | Kind of policy | Casualty insurance or indemnity bond | Life or sickness or accident insurance or annuity | Reinsurance |
 | **Your result** | | | |
 
@@ -380,6 +405,11 @@ Law we rely on: IRC 5801; 27 CFR 479.31, 479.32, 479.32a
 - $1,000: "Importers and manufacturers: $1,000 a year or fraction thereof." (IRC 5801(a)(1))
 - $500: "Paragraph (1) of subsection (a) shall be applied by substituting “$500” for “$1,000”" (IRC 5801(b)(1))
 - $500: "Dealers: $500 a year or fraction thereof." (IRC 5801(a)(2))
+
+The rule does not test these facts. Its result is the tax only if all of them are true:
+
+- The taxpayer is in business and tests reduced rate eligibility using annualized group receipts from all sources.: "All gross receipts of the taxpayer shall be included" (27 CFR part 479)
+- Exclude government-only and storage-only operations where exempt. Count contiguous premises once and apply new business and multiple activity rules.: "proprietors of existing businesses that have not yet ended a taxable year" (27 CFR part 479)
 
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
