@@ -1,4 +1,4 @@
-.PHONY: proofs generate lawcheck notes test compare portal demo site verify
+.PHONY: proofs generate agreement lawcheck notes test compare portal demo site verify
 LAKE = cd proofs && lake
 proofs:            ## check every proof
 	$(LAKE) build
@@ -11,6 +11,10 @@ lawcheck:          ## compare every constant, and every quote in the blind fact 
 audit: proofs      ## fail on sorry, axioms or native_decide
 	! grep -rnE '\b(sorry|native_decide|unsafe|axiom)\b' proofs/TaxKernel proofs/TaxKernel.lean
 	$(LAKE) env lean Audit.lean
+agreement: generate ## fail if a theorem that fixes an answer leans on the rule itself, and write explain/status.json
+	! grep -rnE '\b(sorry|native_decide|unsafe|axiom)\b' proofs/Spec proofs/Spec.lean proofs/Agreement proofs/Agreement.lean --include='*.lean' --exclude=Audit.lean
+	$(LAKE) env lean AuditTest.lean
+	$(LAKE) env lean Status.lean
 test:              ## Go tests, including the printer check
 	go vet ./...
 	go test ./...
@@ -34,4 +38,4 @@ demo:               ## build the business demo as static files into demo/dist, f
 	go run github.com/monstercameron/GoWebFrameWerks/cmd/fw@v1.20.0 build --config demo/fw.json --profile release --out demo/build
 	go run github.com/monstercameron/GoWebFrameWerks/cmd/fw@v1.20.0 export --config demo/fw.json --target static --ssr --out demo/dist
 	go run ./demo/pack -dir demo/dist
-verify: generate audit lawcheck notes test compare portal   ## everything
+verify: generate audit agreement lawcheck notes test compare portal   ## everything

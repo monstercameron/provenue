@@ -12,14 +12,14 @@ This page describes the process we want. Step by step, on 2026-12-22:
 |---|---|
 | 1 Blind lists of facts | written for 322 rules; the comparison with our rules is under way |
 | 2 Inputs and conditions | 62 conditions with passages, asked by the portal; most rules have none yet |
-| 3 Second specifications | twenty hard rules by an earlier method, one rule by this one; `proofs/Spec/` is being built on a branch |
-| 4 Theorem that fixes the answer | being written on the same branch |
+| 3 Second specifications | twenty hard rules by an earlier method. By this one: the self-employment tax, proved equal only with five exceptions switched off, so no rule has the mark yet. [Instructions for authors](Spec/README.md) |
+| 4 Theorem that fixes the answer | 378 of 380 rules, by our own restatement in `proofs/Agreement/`; the other two are in [notes-fixing](../research/notes-fixing.md) |
 | 5 Official answers held back | done for the outside comparison; it reaches 59 rules |
 | 6 Way to the rule | proved plans for city, period and totals; the calendar of due dates is ordinary code |
 | 7 Ambiguities | started |
 | 8 Professional review | nobody yet |
 
-The marks below are shown nowhere yet.
+The marks below are shown for each rule in [EVIDENCE.md](../research/EVIDENCE.md). The portal does not show them yet.
 
 ## What went wrong under version 1
 
