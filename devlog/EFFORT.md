@@ -8,7 +8,7 @@ language model use is billed; "read again" is earlier context sent along with ea
 
 | Agent | Start | End | Minutes | Model requests | Tool calls | Tokens written | New tokens read | Tokens read again |
 |---|---|---|---:|---:|---:|---:|---:|---:|
-| Lead | 09:03 | 16:13 | 430 | 1018 | 2035 | 1,320,279 | 4,691,211 | 229,578,174 |
+| Lead | 09:03 | 16:27 | 444 | 1056 | 2114 | 1,363,896 | 4,881,685 | 239,817,748 |
 | Research: federal | 09:05 | 09:30 | 24 | 64 | 237 | 144,866 | 848,870 | 10,977,559 |
 | Research: Florida | 09:06 | 09:29 | 24 | 68 | 238 | 122,434 | 979,012 | 14,126,429 |
 | Research: Miami-Dade | 09:06 | 09:28 | 22 | 49 | 218 | 87,812 | 560,614 | 9,177,431 |
@@ -53,9 +53,9 @@ language model use is billed; "read again" is earlier context sent along with ea
 | Other | 13:07 | 13:16 | 10 | 23 | 78 | 46,883 | 221,104 | 4,279,264 |
 | Experiment participant, judge or other agent | 14:35 | 14:37 | 2 | 8 | 7 | 18,681 | 66,662 | 466,333 |
 | Experiment participant, judge or other agent | 16:00 | 16:03 | 2 | 5 | 10 | 23,770 | 88,455 | 323,068 |
-| **Sum** | | | 949 | 2424 | 5375 | 4,974,559 | 18,202,425 | 484,421,290 |
+| **Sum** | | | 962 | 2462 | 5454 | 5,018,176 | 18,392,899 | 494,660,864 |
 
-From first message to the last measurement: 430 minutes. Agents worked in parallel, so the sum is larger.
+From first message to the last measurement: 444 minutes. Agents worked in parallel, so the sum is larger.
 
 ## Everything, by model
 
@@ -63,37 +63,37 @@ The agents that worked in a checkout of their own, or for another provider, are 
 
 | Model | Sessions | Hours | Model requests | Tool calls | Tokens written | New tokens read | Tokens read again |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| lead and its direct agents | 45 | 15.8 | 2,424 | 5,375 | 4,974,559 | 18,202,425 | 484,421,290 |
-| claude-opus-5-6 | 17 | 17.9 | 1,744 | 4,704 | 3,027,182 | 16,876,320 | 366,936,665 |
+| lead and its direct agents | 45 | 16.0 | 2,462 | 5,454 | 5,018,176 | 18,392,899 | 494,660,864 |
+| claude-opus-5-6 | 17 | 18.1 | 1,757 | 4,714 | 3,034,924 | 16,893,201 | 370,909,248 |
 | gpt-6.3-astra | 25 | 7.2 | 1,999 | 1,953 | 846,764 | 5,125,991 | 235,530,296 |
-| gpt-6.2-sol | 21 | 5.1 | 941 | 916 | 585,488 | 3,333,227 | 136,247,337 |
+| gpt-6.2-sol | 22 | 5.2 | 985 | 958 | 609,277 | 3,526,093 | 142,104,281 |
 | claude-sonnet-5-6 | 4 | 0.6 | 208 | 351 | 241,582 | 1,316,271 | 44,846,509 |
-| **All** | 112 | 46.6 | 7,316 | 13,299 | 9,675,575 | 44,854,234 | 1,267,982,097 |
+| **All** | 113 | 47.1 | 7,411 | 13,430 | 9,750,723 | 45,254,455 | 1,288,051,198 |
 
 ## Size
 
 | Part | Files | Lines |
 |---|---:|---:|
-| Lean: rules, constants and theorems | 54 | 19,098 |
-| Lean: language, soundness, printer, checks | 14 | 1,352 |
-| Go printed from Lean | 10 | 28,516 |
-| Go by hand: kernel support | 5 | 1,147 |
-| Go by hand: business layer | 7 | 945 |
-| Go by hand: API and server | 10 | 1,224 |
-| Go by hand: portal | 24 | 3,839 |
+| Lean: rules, constants and theorems | 62 | 21,486 |
+| Lean: language, soundness, printer, checks | 14 | 1,384 |
+| Go printed from Lean | 11 | 30,749 |
+| Go by hand: kernel support | 7 | 1,253 |
+| Go by hand: business layer | 12 | 1,978 |
+| Go by hand: API and server | 10 | 1,304 |
+| Go by hand: portal | 26 | 4,447 |
 | Go by hand: benchmarks | 38 | 6,205 |
-| Python tools | 41 | 3,563 |
+| Python tools | 41 | 3,576 |
 
-The generated Go holds 394 rules. Without range checks, comments and the registry it is 8,602 lines of formulas and constants, against 20,450 lines of Lean: about 2.4 lines of Lean for each line of logic.
+The generated Go holds 400 rules. Without range checks, comments and the registry it is 8,646 lines of formulas and constants, against 22,870 lines of Lean: about 2.6 lines of Lean for each line of logic.
 
 ## Devlog
 
 | Entry type | Entries |
 |---|---:|
-| RESULT | 65 |
+| RESULT | 66 |
 | DECISION | 26 |
 | PROBLEM | 18 |
-| FINDING | 16 |
+| FINDING | 18 |
 | PHASE | 12 |
 
 ### Every problem, in order
@@ -216,11 +216,14 @@ The generated Go holds 394 rules. Without range checks, comments and the registr
 - 12:59: Apply federal penalty, benefit and credit limits and allocate parachute payments separately
 - 12:59: Check excise exclusions, mileage suspension, annual rates and prior petroleum tax
 - 12:59: Review 005: test the business plans and rule conditions
+- 13:04: Plans: deferrals, new restaurants, several items, separate note, minimum tax question, predecessor's wages (Lean part)
+- 13:04: Merge main
 - 13:05: Theorem review round 2: 25 theorems judged against the archived law
 - 13:06: Rules whose restatement repeats a mistake lose the mark: 365 of 380 fixed
 - 13:10: Report malformed recipes and compare shared cases
 - 13:13: Keep the indexed health benchmark untyped in Go and verify the enlarged rule library
 - 13:13: Regenerate the verified federal kernel, evidence and review materials
+- 13:14: Plans: new restaurants, several items, separate note, 401(k) deferral, minimum tax question, predecessor's wages
 - 13:20: Freelancer return for 2026: proved plan, whole-dollar form lines, one versioned call; equal to the IRS table and three outside calculators
 - 13:20: Demo: saved games, undo, no stale price after a wrong entry, orders not yet invoiced, years named
 - 13:20: Merge branches 't3/review-theorem-round-02' and 't3/review-proved-business-layer'
@@ -241,6 +244,7 @@ The generated Go holds 394 rules. Without range checks, comments and the registr
 - 13:26: Merge branch 't3/repair-florida-rules'
 - 13:27: Merge branch 't3/repair-miami-florida-rules'
 - 13:27: Merge branch 't3/repair-federal-d-excise-alcohol'
+- 13:28: Estimated income tax payments based on last year are a plan with a theorem; the demo no longer chooses the year
 - 13:31: Regenerate after merging repairs A, B and D: 391 rules, 711 conditions
 - 13:31: Merge branch 'main' into the agreement branch (agreements follow)
 - 13:32: Choices need their label at the API: a place number means another city in another rule
@@ -252,6 +256,7 @@ The generated Go holds 394 rules. Without range checks, comments and the registr
 - 13:37: Law and facts for the health insurance and SEP deductions of a freelancer
 - 13:40: Second hidden test of the freelancer return: 178 of 180 refused, 2 got a result
 - 13:41: Agreement: federal special rules restated after the repair
+- 13:41: Due dates come from Lean: days, weekdays, holidays and the move off weekends, with the passage for each return
 - 13:43: Review 006: test the freelancer return, shared proof errors and choices across cities
 - 13:43: Merge commit '3577d0c'
 - 13:43: Review 25 theorems against the law in round 03
@@ -280,6 +285,8 @@ The generated Go holds 394 rules. Without range checks, comments and the registr
 - 13:59: Merge branch 't3/tax-round-three-repairs'
 - 14:00: Review merged tax-rule repairs and public evidence
 - 14:01: Merge branch 't3/review-repairs-and-claims'
+- 14:01: Merge main: seventh plan, repaired rules and conditions, with this branch's sale, estimates and calendar
+- 14:01: Merge main: review 006 answered, theorem round 3
 - 14:02: Agreement: 382 of 391 rules fixed after repairs A, B and D; make verify passes
 - 14:03: Freelancer return v3: health insurance and SEP in the engine, the page and the comparisons
 - 14:03: Merge branch 'main' into t3/freelancer-health-sep-deductions
@@ -296,6 +303,7 @@ The generated Go holds 394 rules. Without range checks, comments and the registr
 - 14:06: Merge branch 'main' into t3/repair-tax-conditions-api
 - 14:06: Record hand cases and refusals for 66 rules before repairing their questions
 - 14:07: Theorem round 5 answered: 5 of 25 false; round 4 judged again
+- 14:07: Merge main: review 007 answered, repair E, law-change experiment part two
 - 14:08: Compute the outside rental presumption and separate car providers and service questions
 - 14:08: Regenerate status and evidence: 382 of 391 rules fixed, make verify passes
 - 14:08: Merge branch 't3/independent-rule-agreement-audit': 382 of 391 rules have one theorem that fixes the answer
@@ -317,6 +325,7 @@ The generated Go holds 394 rules. Without range checks, comments and the registr
 - 14:14: Merge branch 'main' into t3/freelancer-health-sep-deductions, with agreement theorems for the three new rules
 - 14:14: Separate passenger voyage routes and document waterway, air, ozone and chemical exceptions
 - 14:14: Merge branch 'main' into t3/repair-tax-conditions-api
+- 14:14: Merge main: agreement theorems, theorem round 5
 - 14:15: Restate capped interest, rental, voyage, understatement and plan branches for agreement checks
 - 14:15: Share the editable paycheck example and encode three fixture quantities in hundredths
 - 14:18: Review 008: law archive and constants, 80 constants checked
@@ -394,6 +403,7 @@ The generated Go holds 394 rules. Without range checks, comments and the registr
 - 14:44: Apply both first-year tests and the two-year growth period in the retirement credits
 - 14:44: Ask what the receipt covers under the delivery exception
 - 14:45: Merge branch 'main' into t3/repair-tax-conditions-api
+- 14:45: Plans ask the conditions of their rules, two taxable values, exact coverage payment
 - 14:45: Prove the initial over-100 exclusion as the right conjunct
 - 14:47: Record the condition audit, worked differences, checks and evidence limits
 - 14:47: Align public scope counts with the condition registry used by the site
@@ -406,6 +416,7 @@ The generated Go holds 394 rules. Without range checks, comments and the registr
 - 14:50: Record the final emitted counts and verification results
 - 14:53: Restate the law again for the repaired federal rules; round 6 conditions; merge main
 - 14:54: Repair F merged: rewritten conditions, no amount without answers; the site says when a condition counts
+- 14:55: Merge main: freelancer return v3, repair E, review 009
 - 14:56: Regenerate after review 008 and round 6: go test, lawcheck and proofnotes pass
 - 14:58: Devlog: fourth group of people, digests published
 - 15:00: Merge main into t3/source-year-check; receipt steps compared with the print for the new inputs, year tables updated
@@ -445,6 +456,7 @@ The generated Go holds 394 rules. Without range checks, comments and the registr
 - 15:22: Merge main with review 010 and the Florida ledgers before the shared build
 - 15:22: Cite the municipal sourcing paragraph for the private line allocation
 - 15:22: Devlog: theorem round 8 and review 011 started
+- 15:23: Merge main with repairs E and F; plans follow the branches of conditions
 - 15:23: Bind rule answers to question text and report condition status
 - 15:23: Merge main (repair C) into t3/source-year-check: 24 rules leave the list of rules without a year, two findings with an effect are closed
 - 15:24: Document the rule condition API and review results
@@ -483,6 +495,7 @@ The generated Go holds 394 rules. Without range checks, comments and the registr
 - 15:37: Regenerate the proved kernel, 1,228 tax conditions, explanations and evidence
 - 15:38: Record second-pass counts, the open ledger case and the portal build fix
 - 15:38: Regenerate kernel, notes and evidence
+- 15:38: Merge main (repair C) into the business plans; list the W-4 exemption of yearly payroll as open; group open conditions by tax
 - 15:39: Review 013, step 0: known open gaps of the federal sections, written before the ledgers were opened
 - 15:39: Record successful merged verification and source-period caveats
 - 15:39: Merge repair F, second order
@@ -496,7 +509,9 @@ The generated Go holds 394 rules. Without range checks, comments and the registr
 - 15:48: Merge review 013: the federal ledgers
 - 15:48: Review 013 answered: the ledger order defines each fate by a test
 - 15:49: Merge main into the freelancer branch; tests around the Social Security wage base
+- 15:51: Merge main (ledgers, answers by identifier, year check) into the business plans
 - 15:52: Devlog: theorem round 9 started
+- 15:54: Repair I: foreclosure, built-in gain, wet marine credit, monthly rounding, conditions for line 16 and business losses
 - 15:56: Merge branch 'main' into t3/freelancer-health-sep-deductions
 - 15:56: Merge freelancer return, version 4
 - 16:00: Freelancer return version 4 rebuilt and verified; round 4 of the reader test starts
@@ -505,7 +520,20 @@ The generated Go holds 394 rules. Without range checks, comments and the registr
 - 16:04: Merge theorem round 09
 - 16:05: Theorem round 09 answered: 54 of 225 false in nine rounds
 - 16:05: Repair outside comparison and year checks from review 012
+- 16:05: Merge main into repair I (generated files follow)
+- 16:05: Merge main with the answer to round 09 into repair I
+- 16:05: Merge main (repair F, second order; reviews 012 and 013) into the business plans; the sale and the purchase ask for the new conditions
 - 16:08: Work on the rules ends; effort of all agents by model
 - 16:08: Merge the repaired outside comparison (review 012)
 - 16:09: Review freelancer v4 against archived law and ten returns
 - 16:09: Merge branch 't3/review-freelancer-v4'
+- 16:13: Repair I: generated files, counts, and the notes
+- 16:13: Draft of the report; review 014 answered; statistics script
+- 16:14: Merge repair I: foreclosure, built-in gain, wet marine credit, monthly rounding
+- 16:14: Merge main (freelancer version 4, theorem round 09) into the business plans; counts, open points and their tests
+- 16:14: Report: who wrote the critiques
+- 16:15: Workflows as diagrams; README leads to the report
+- 16:18: Say in the business year which ordinary facts about the owner it assumes
+- 16:23: Review the proof-backed coding report
+- 16:26: Merge the last hand-in of the business layer; counts in the texts
+- 16:26: Merge branch 't3/review-proof-backed-coding-report'

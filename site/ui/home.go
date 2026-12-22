@@ -53,7 +53,7 @@ func (s *Site) home(context.Context) h.Node {
 		section("law-change", "When the law changes: no benefit seen", s.updated(),
 			s.md("%s [The experiment](page:evidence/#law-change)", s.experiment().long)),
 
-		section("faults", "Planted faults: good tests did as well", s.faultSummary(),
+		section("faults", "Planted faults: strong tests caught theirs too", s.faultSummary(),
 			s.md("[Results by kind of fault](page:evidence/#faults)")),
 
 		section("errors", "What went wrong",

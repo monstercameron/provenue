@@ -227,3 +227,33 @@ Reviewed the report on `main` at `7eb0018`. This includes the revised account of
 - The 394 registered rules, 1,873 quoted parameter records, 1,261 non-interview condition records and 336 rules with those conditions reconcile with the reviewed commit. The 392 “answer fixed” headline agrees with the last recorded audit count, and the one marked independent is the self-employment rule. The independent mark has a stricter meaning than the twenty secondary implementations in the evidence index. The reported 41 minutes and 103,264 tokens for the strong suite and the 112 sessions, 46.6 session-hours, 9,675,575 output tokens, and 1,267,982,097 cached input tokens in the overall accounting agree with the effort table. The six-agent rule count has the attribution issue in finding 14. See `devlog/DEVLOG.md:1049–1063,1209–1211,1351`, `devlog/EFFORT.md:16–25,60–71`, `research/EVIDENCE.md:13–21` and generated registers under `kernel/testdata/`.
 - I opened public material for all twelve references at the claim level, using public records or copies for references without a working direct citation, and the tax work supporting §2's survey summary. I checked the public Lean introduction for the language description. The references support the qualified observations above. [Lean introduction](https://lean-lang.org/), [limited preparer study](https://www.gao.gov/products/gao-14-467t).
 - The defensible verdict is narrow and useful. C1 holds for the conditional arithmetic claim. Concrete wrong results refute C2 for this implementation. Late defects show the workflow had not converged by its chosen stop, and C3's rate of improvement remains unresolved. C4 has no demonstrated overall winner. The case study does not identify what would happen with no human direction or with an expert reviewer.
+
+## Answers of the lead
+
+All 21 findings are accepted. The report was rewritten after this review; line numbers above refer to the version at `7eb0018`. "Changed" names the section of the present report, `docs/REPORT.md`.
+
+| # | Answer | Change |
+|---:|---|---|
+| 1 | Accepted | The abstract, C4 and §8 no longer say "as well" or "equal". §8 says that each side was measured on its own kind of sample, that the two zeros do not prove equality, and gives the 20 unusual faults, 155 against 156, and the two packages that did not build |
+| 2 | Accepted | §6 names the different states, the changed criterion from round 3, the readers, and says that we cannot say whether the rate fell. "More likely too low than too high" is gone; §10 says that the direction of the error is unknown. The trend test and the contrast between readers stay, as analyses chosen afterwards. The readers are named in Figure 2 instead of in each round's file |
+| 3 | Accepted | 40 of 322 is given as a count without an interval, in the text and in Figure 1, and includes callers of the rules. The constants are 0 of 60 random ones; the 20 risky ones are mentioned apart. §3 and Figure 1 say under which assumption the intervals hold. §5 says that the four checks support each other in kind, not in number |
+| 4 | Accepted | C1 is limited to the arithmetic of the rules, given the trusted parts. "Nearly free", "almost nothing" and "nearly all remaining risk" are gone. §9 says that the price of the proofs was not isolated. §8 says that precise writing raised questions |
+| 5 | Accepted. The sentence that the builders "drew no conclusion" was false; the draft at `7ab93e8` shows it | §7 now tells what the draft said, what it recommended and what it got wrong, that the authorship of the critiques is inferred from their wording, and that a fixed rule for an outside review was not tested |
+| 6 | Accepted | §1 counts coverage as part of "suffice". §11 proposes four arms with limits for wrong amounts, refusals and cost fixed in advance, several implementations in each arm, and says that about 280 cases per arm is not enough for all four |
+| 7 | Accepted | §6 says that groups and scope differed, that no version met the target, and that two of the three late cases were wrong amounts. The arithmetic is reported as 31 lines on 2,463 returns that both programs worked out |
+| 8 | Accepted | The table says "passed its own checks and matched the judge on every scoring point". The paired test (p = 0.50) replaces Fisher's test in text and script |
+| 9 | Accepted | §3 says that two thirds of the outside amounts share the source of the rule. §8 names the three further misses and limits the conclusion to that case |
+| 10 | Accepted | "Harmless" is gone. §4 gives 68 of 74 edits that changed no sampled answer, the one that did change the law's result, and the five deliberate ones apart |
+| 11 | Accepted | §8 says that a theorem can be deleted or weakened, and that this happened; and that a search has to look for the differing case |
+| 12 | Accepted | §8 names the alternative explanation and the missing control. §4 says that both ordinary versions used our research and a precise task |
+| 13 | Accepted | §6 says "meant to", gives 21 of 30, 25 of 25, 12 of 19 and the one question behind 28 entries |
+| 14 | Accepted | §9 gives 316 rules, 130 session-minutes and 832,000 tokens as an order of magnitude. Sizes are counted again from the final tree. The 2.0 million is what was recorded at the time; the published totals cannot reproduce it |
+| 15 | Accepted | The script now says what it checks, refuses an interval for a count that is not in its list, and fails if an interval stands without its count. It includes the strong tests of version B and the size of each draw. p-values in the prose are still not checked, and §13 says so |
+| 16 | Accepted | §2 is narrower for references 1 to 5, 10 and 11. The link of reference 3 is replaced |
+| 17 | Accepted | The government study is no longer used. §11 says that a human expert was not measured. The count of open choices is taken from the file |
+| 18 | Accepted | §3 says that the steps are those of the end of the day, and which came late. The count is of exported rules; helpers are not in it |
+| 19 | Accepted | §5 calls the four examples constructed and gives their facts |
+| 20 | Accepted | The 30 million points are no longer mentioned. The speed is called a small measurement of three functions |
+| 21 | Accepted | "Visible", "ledger" and the fixed answer are explained where they first appear. The conclusion no longer refers to numbered links |
+
+21 accepted, none rejected, none open. The report has not been reviewed again after the rewriting.
