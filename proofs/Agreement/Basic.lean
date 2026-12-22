@@ -115,6 +115,12 @@ theorem round_scale {n d n' d' : Int} (h : 0 < d) (h' : 0 < d') (e : n * d' = n'
     rw [e]
     constructor <;> grind
 
+/-- The rule keeps a rate `k` times finer than the restatement. -/
+theorem finer {x r q d d' : Int} (k : Int) (hk : 0 < k := by decide) (hd : 0 < d' := by decide) (e : d = k * d' := by decide) (h : r = k * q) :
+    Spec.roundHalfUp (x * r) d = Spec.roundHalfUp (x * q) d' := by
+  subst e h
+  exact round_scale (Int.mul_pos hk hd) hd (by grind)
+
 /-! ## The tactic `inputs`
 
 `inputs a b c` turns the goal `Fixes r f` into an equation between numbers. It introduces one variable for each input with its accepted range, and writes out what the
@@ -270,7 +276,7 @@ elab "known" hs:(ppSpace colGt term:max)+ : tactic => do
 
 /-- Work out choices whose value is known: `if 2 = 1 then ..`, line 2 of a table. -/
 macro "settle" : tactic => `(tactic| simp only [Spec.line, Spec.Yes, ↓reduceIte, Int.reduceEq, Int.reduceSub, Int.reduceLE, Int.reduceLT, Int.reduceNe, ite_true, ite_false,
-  decide_true, decide_false, Bool.cond_true, Bool.cond_false, not_true, not_false_eq_true])
+  decide_true, decide_false, Bool.cond_true, Bool.cond_false, not_true, not_false_eq_true, true_and, and_true, false_and, and_false, true_or, or_true, false_or, or_false])
 
 /-- Finish an equation between the rule and its restatement by unfolding the given definitions, for rules that are linear apart from choices. -/
 syntax "law" ("[" ident,* "]")? : tactic
