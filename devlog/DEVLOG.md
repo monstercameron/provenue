@@ -1010,3 +1010,12 @@ The rounds before had 8, 6 and 8 false ones. This one was done by a smaller mode
 - Several public sentences said more than the data, in both directions. For example, the failures in the law-change experiment were not both "could not get the proofs through": one was our own check, which is too strict.
 
 Repair F starts: branches for conditions, every condition of the finished files read again with four tests, cases from the law for 60 rules, and an API that gives no tax without the answers.
+
+### 096 · 2026-12-22 14:03:46 · RESULT · Third hidden set of 240 people is finished before freelancer version 3
+
+180 out of scope, 60 in scope; 120 with insurance premiums, 80 with a SEP. The files stay out of the repository until version 3 is delivered; the lead has not read them. SHA-256 now:
+
+```
+a415761541ea73f62c894c5419f2a3c00615b2c6ecc331f3dfb491e8b660816e  people.json
+148e36f0ba813d2fb3add967eaee68405c21809a482da335fe5b63b906bc9d9c  check.md
+```
