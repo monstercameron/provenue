@@ -645,3 +645,9 @@ Five agents (GPT-6.3 Astra, GPT-6.2 Sol, Claude Sonnet 5.6, Claude Opus 5.6, Cla
 Changes: `proofs/PROCESS.md` now compares the lists of doubtful points and asks for two second authors from two providers where there is a threshold or a rounding step. Two entries in `proofs/AMBIGUITIES.md`.
 
 Weakness: the lead knew the error when writing the task, and the task asks about rounding and for the threshold to the cent. This shows that the process can work, not how often it does.
+
+### 061 · 2026-12-22 11:58:50 · RESULT · 396 new visible faults in the proved rules, none missed
+
+`python3 bench/mutation/lean.py -j 4 -max 60 -unseen lean.json lean-first-run.json`: 456 faults that are in neither earlier run, 45 did not compile, 15 changed no probed answer, 396 were visible, 396 were rejected by a theorem. First run on the unrepaired theorems: 17 of 1,323 missed. With no miss in 396, the true share of missed faults of these kinds is below about 0.8% with 95% confidence, if the sample is seen as random (it is capped at 60 per file, so small files weigh more).
+
+This measures whether the theorems pin down the rules. It says nothing about whether the rules are the law: review 003 found problems in 20 of 40 random rules that all pass this check.

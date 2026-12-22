@@ -3,11 +3,12 @@
 
 One small fault at a time is put into the code; then the checks run. A fault is **visible** if it changes at least one answer on our probe inputs (600 per Lean rule, 100,000 per Go function). A visible fault that no check rejects is **missed**.
 
-**The rows do not compare proofs with tests.** The Lean faults are a sample from the whole library, the Go faults are all we could generate for 18 functions, and the kinds of fault differ. The Go tests took about four minutes to write, the proofs far longer. After the first run ([`lean-first-run.json`](lean-first-run.json)) we added theorems for faults that had been missed, so a later run of the same faults checks those repairs and is not a new measurement.
+**The rows do not compare proofs with tests.** The Lean faults are a sample from the whole library, the Go faults are all we could generate for 18 functions, and the kinds of fault differ. The Go tests took about four minutes to write, the proofs far longer. After the first run ([`lean-first-run.json`](lean-first-run.json)) we added theorems for faults that had been missed, so a later run of the same faults checks those repairs and is not a new measurement. The row "faults not planted before" is a new measurement of the repaired theorems: its faults are in neither earlier run ([`lean-unseen.json`](lean-unseen.json)).
 
 | Code | Faults planted | Not compiled | No difference seen: accepted | No difference seen: rejected | Visible | Caught | Missed | Missed, share |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Proved rules: checked by their theorems | 1,712 | 103 | 6 | 68 | 1,535 | 1,535 | 0 | 0.0% |
+| Proved rules, faults not planted before | 456 | 45 | 3 | 12 | 396 | 396 | 0 | 0.0% |
 | Conventional version A: checked by its tests | 435 | 4 | 21 | 4 | 406 | 379 | 27 | 6.7% |
 | Conventional version B: checked by its tests | 481 | 5 | 20 | 1 | 455 | 419 | 36 | 7.9% |
 
