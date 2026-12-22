@@ -1291,3 +1291,13 @@ Positive results of the same round: the reader wrote the withholding method agai
 Reviewer: claude-sonnet-5-6 in its own checkout, wrote nothing here. No earlier review looked at the comparison with outside results, although the README leads with its numbers.
 It asks how independent the 26,770 results are, how wide "within the rounding of their source" is (by planting errors in a copy of the kernel), how many cases are repetitions, why cases were left out, and whether the official examples were fitted.
 All earlier reviews (001 to 011) and theorem rounds (1 to 8) are answered. Running: repair F second order, repair I, business layer, freelancer version 4, federal ledger.
+
+### 125 · 2026-12-22 15:35:46 · RESULT · Federal ledgers: 63 gaps in four sections, and two authors who do not mean the same by "input"
+
+Author: gpt-6.3-astra, told not to look at known gaps. IRC 1402, 3102, 3306, 3402: 652 lines, 301 entries and 253 references: 250 input, 88 condition, 63 gap, 60 unclear, 51 without effect, 36 formula, 6 other rule.
+All 63 cases run in the kernel as stated (`bench/ledger`: 229 open cases with Florida). Amounts of the law: one reader. Examples: self-employment tax with a loss on property that does not count $1,412.96 instead of $2,825.91;
+limited partner, tribal fishing: $1,412.96 instead of $0; unpaid state contributions $42 instead of $420; stock withholding $2,200 instead of $3,700.
+`YearFutaWages` has no condition at all and accounts for most of the 29 gaps of section 3306.
+Checked with the new tool: 5 quotes were too short to prove anything (one word or one number); the lead lengthened them. The bounds of the sections were set by the lead from the archived files.
+Doubt: 250 of 554 entries say `input`, in Florida 19 of 378. The federal author counts "FUTA wages in this paycheck" as asked, although the owner would have to know the 21 exceptions in 3306(c) and more in (b). Florida's author called such
+places gaps. So the number of gaps depends on the author, and 63 against 160 must not be compared. Review 013 (claude-opus-5-6) draws 40 of the `input` entries, and writes the list of known gaps before it opens the ledgers.
