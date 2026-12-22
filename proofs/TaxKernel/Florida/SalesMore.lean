@@ -485,7 +485,7 @@ def boatRepairCap : Param := ⟨"flBoatRepairCap", 6000000, "cents", "$60,000", 
 def boatTax : Rule :=
   { fn := "FloridaBoatTax", title := "Sales tax on a boat or a boat repair", jur := "florida", cat := "sales"
     records := ["fl-sales-boats"], cite := "ss. 212.05(5), 212.05(1)(a), 212.054(2)(b)1., Fla. Stat. (2026)"
-    doc := "sales or use tax on one boat with no credit for prior sales or use tax paid elsewhere, or on one boat repair, with the county surtax on the first $5,000. The total is limited to $18,000 for a sale or use and to $60,000 for a repair."
+    doc := "sales or use tax on one boat without carrier mileage proration or credit for prior sales or use tax paid elsewhere, or on one boat repair, with the county surtax on the first $5,000. The total is limited to $18,000 for a sale or use and to $60,000 for a repair."
     inputs := [amt "price" "Price of the boat (with a trailer on the same invoice) or of the repair", surtaxInput, choice "kind" "Sale or use of a boat, or repair" ["Sale or use", "Repair"]]
     body := .letE "limit" (.ifEq (v 2) 0 boatSaleCap boatRepairCap) <| .min (salesTax.app [v 0, v 1, 1]) (v 3) }
 
@@ -502,9 +502,9 @@ theorem boatTax_correct (p q r k : Int) (hr : 0 ≤ r) (h : p ≤ q) :
   refine ⟨⟨salesTax.run [p, r, 1], salesTax_correct p r 1, rfl⟩, ?_⟩
   rw [boatTax_eval, boatTax_eval]; split <;> omega
 
-/-- **Exactly where the boat limits start: $299,166.59 in Miami-Dade, $299,999.92 without surtax.**
+/-- **Where the boat limits start for a full-price base: $299,166.59 in Miami-Dade, $299,999.92 without surtax.**
 Law: same.
-Says: with a 1% surtax the sale limit is reached at a price of $299,166.59 and the repair limit at $999,166.59; with no surtax the sale limit is reached at $299,999.92.
+Says: on sales and repairs without mileage proration, with a 1% surtax the sale limit is reached at a price of $299,166.59 and the repair limit at $999,166.59; with no surtax the sale limit is reached at $299,999.92.
 Why: the often quoted "$300,000" is right only where there is no surtax. In Miami-Dade the $50 of surtax uses up part of the limit, so it binds $833.33 earlier. -/
 theorem boatTax_binds (p : Int) :
     (boatTax.run [p, 1000, 0] = 1800000 ↔ 29916659 ≤ p) ∧ (boatTax.run [p, 1000, 1] = 6000000 ↔ 99916659 ≤ p) ∧ (boatTax.run [p, 0, 0] = 1800000 ↔ 29999992 ≤ p) := by
@@ -626,9 +626,9 @@ theorem carSurcharge_member (m : Int) (hm : 1 ≤ m) :
   · rw [e, e1]; split <;> omega
   · decide +kernel
 
-/-- **A car-sharing member pays no surcharge at an airport; everybody else does.**
+/-- **Airport pickup cancels the member surcharge and leaves the other two schedules unchanged.**
 Law: s. 212.0606(4): "The surcharge imposed under this subsection does not apply to the lease, rental, or use of a motor vehicle from a location owned, operated, or leased by or for the benefit of an airport or airport authority."
-Says: for a member the surcharge at an airport location is zero for every length of use, for example two hours. The surcharge of a rental company and of a peer-to-peer program is the same at an airport as elsewhere.
+Says: for a member the surcharge at an airport location is zero for every length of use, for example two hours. For in-state rentals with consideration, airport pickup leaves the rental-company and peer-to-peer calculations unchanged.
 Why: the exception says "under this subsection", which is the one about car-sharing members. The earlier version charged the member $1.00. -/
 theorem carSurcharge_airport (m a : Int) : carSurcharge.run [m, 2, 1, 0, 0, 0, 0] = 0 ∧ carSurcharge.run [120, 2, 1, 0, 0, 0, 0] = 0 ∧ carSurcharge.run [m, 0, a, 0, 0, 0, 0] = carSurcharge.run [m, 0, 0, 0, 0, 0, 0] ∧
     carSurcharge.run [m, 1, a, 0, 0, 0, 0] = carSurcharge.run [m, 1, 0, 0, 0, 0, 0] := ⟨rfl, by decide +kernel, rfl, rfl⟩
