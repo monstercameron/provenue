@@ -1,0 +1,960 @@
+{
+ "section": "s. 212.05, Fla. Stat.",
+ "source": "florida/statutes/txt/ch212.txt",
+ "first": 361,
+ "last": 444,
+ "rules": [
+  "FloridaSalesTax",
+  "FloridaSalesTaxStatePart",
+  "FloridaSalesTaxCountyPart",
+  "MiamiDadeSalesTax",
+  "MiamiDadeSalesTaxCountyPart",
+  "FloridaUseTax",
+  "FloridaBoatTax",
+  "MiamiDadeBoatTax",
+  "FloridaNewMobileHomeTax",
+  "FloridaAmusementMachineTax",
+  "FloridaConcessionStandTax",
+  "FloridaCommercialElectricityTax",
+  "FloridaServiceAndRentalTax"
+ ],
+ "entries": [
+  {
+   "lines": [
+    361,
+    361
+   ],
+   "what": "legislative intent: who exercises a taxable privilege",
+   "fate": "no effect",
+   "where": "",
+   "note": "Names the persons who are taxed; the rate and the base are in subsection (1), which has its own entries."
+  },
+  {
+   "lines": [
+    362,
+    362
+   ],
+   "what": "tax levied on each taxable transaction",
+   "fate": "formula",
+   "where": "FloridaSalesTax",
+   "note": ""
+  },
+  {
+   "lines": [
+    363,
+    363
+   ],
+   "what": "6 percent of the sales price of goods sold at retail",
+   "fate": "formula",
+   "where": "FloridaSalesTax",
+   "note": "Resale is asked by FloridaSalesTax but not by FloridaBoatTax: see the outside entry for s. 212.02(14)(a). The Miami-Dade sales rules ask for a general-rate retail sale."
+  },
+  {
+   "lines": [
+    364,
+    364
+   ],
+   "what": "isolated sale of an aircraft, boat, mobile home or motor vehicle; a used vehicle sold below 80 percent of the average loan price is taxed on that price",
+   "fate": "gap",
+   "where": "FloridaSalesTax",
+   "note": "The input asks for the taxable sales price; neither it nor a condition mentions the reference price list. The penalty of twice the additional tax for a false price is computed by no rule.",
+   "case": {
+    "facts": "A business sells one used van to a private buyer for $5,000 and reports that price. The reference list gives an average loan price of $10,000 for the model and year. The parties give no affidavit or other proof of the price. The buyer's address is in a county without surtax.",
+    "rule": "FloridaSalesTax",
+    "args": [
+     500000,
+     0,
+     1
+    ],
+    "gives": "$300.00",
+    "law": "$600.00",
+    "quote": "the tax levied under this paragraph shall be computed by the department on such average loan price unless the parties to the sale have provided to the tax collector an affidavit"
+   }
+  },
+  {
+   "lines": [
+    365,
+    365
+   ],
+   "what": "sale of a boat or aircraft through a registered dealer to a nonresident; for a boat MiamiDadeBoatTax asks the same, for an aircraft only the general ledger condition of FloridaSalesTax remains",
+   "fate": "condition",
+   "where": "FloridaBoatTax",
+   "note": "The buyer is not a nonresident who takes the boat out of Florida within the time allowed"
+  },
+  {
+   "lines": [
+    366,
+    366
+   ],
+   "what": "time to remove the boat or aircraft: 90 days with decal, 10 days, or 20 days after repairs",
+   "fate": "condition",
+   "where": "FloridaBoatTax",
+   "note": "The buyer is not a nonresident who takes the boat out of Florida within the time allowed, usually 10 days"
+  },
+  {
+   "lines": [
+    367,
+    370
+   ],
+   "what": "aircraft to be registered abroad: application, removal within 10 days of registration, no other use (this condition relies on the owner's own classification: it asks how the ledger lists the sale, not what is sold or to whom)",
+   "fate": "condition",
+   "where": "FloridaSalesTax",
+   "note": "The sales ledger lists this transaction under Florida general-rate sales",
+   "basis": "owner's own classification"
+  },
+  {
+   "lines": [
+    371,
+    374
+   ],
+   "what": "proof of registration and removal, invoice and affidavit",
+   "fate": "no effect",
+   "where": "",
+   "note": "Papers that prove the exemption of line 365; an owner who claims the exemption already stops at the nonresident condition, and missing papers lead to line 384."
+  },
+  {
+   "lines": [
+    375,
+    375
+   ],
+   "what": "decal for 90 days and its extension to 180 days",
+   "fate": "no effect",
+   "where": "",
+   "note": "Lengthens the time of line 366, which the condition calls the time allowed; it sets no amount of tax."
+  },
+  {
+   "lines": [
+    376,
+    379
+   ],
+   "what": "fee for decals, their proceeds, text and reports",
+   "fate": "no effect",
+   "where": "",
+   "note": "The decal fee of $425 is a charge for the sticker, not sales tax, and no rule of the registry claims to compute it."
+  },
+  {
+   "lines": [
+    380,
+    381
+   ],
+   "what": "decal fraud: tax plus a penalty of 200 percent",
+   "fate": "no effect",
+   "where": "",
+   "note": "Adds a fraud penalty to a tax that is itself unchanged; no rule of the registry computes this penalty or claims to."
+  },
+  {
+   "lines": [
+    382,
+    383
+   ],
+   "what": "power to adopt rules and emergency rules",
+   "fate": "no effect",
+   "where": "",
+   "note": "Gives the department power to make rules and forms; it sets no rate, base or exemption."
+  },
+  {
+   "lines": [
+    384,
+    384
+   ],
+   "what": "boat or aircraft not removed in time, or brought back within 6 months: use tax on the cost price plus a penalty equal to the tax",
+   "fate": "gap",
+   "where": "FloridaSalesTaxLatePenalty",
+   "note": "FloridaBoatTax gives the $18,000 of tax correctly. The penalty rule asks only for tax paid late and does not mention that this penalty replaces the one it computes.",
+   "case": {
+    "facts": "A nonresident buys a boat for $300,000 tax-free from a registered dealer, does not remove it in time and owes $18,000 of use tax. The state has not reduced the penalty.",
+    "rule": "FloridaSalesTaxLatePenalty",
+    "args": [
+     1800000
+    ],
+    "gives": "$1,800.00",
+    "law": "$18,000.00",
+    "quote": "payment of a penalty to the Department of Revenue equal to the tax payable. This penalty is in lieu of the penalty imposed by s. 212.12(2)."
+   }
+  },
+  {
+   "lines": [
+    385,
+    385
+   ],
+   "what": "use tax of 6 percent of the cost price; goods bought exempt for lease and converted to own use are taxed on their value at conversion",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "The first half of the paragraph is the formula of FloridaUseTax. The input asks for the cost price only. The minimum at the end of the paragraph is met: $900 + $480 is more than $1,200.",
+   "case": {
+    "facts": "A rental business bought a machine tax-free for $20,000 to lease it out in Florida, collected $900 of sales tax on the rents, and now takes it for its own use when it is worth $8,000. The county has no surtax.",
+    "rule": "FloridaUseTax",
+    "args": [
+     2000000,
+     0,
+     0,
+     0
+    ],
+    "gives": "$1,200.00",
+    "law": "$480.00",
+    "quote": "tax may be paid on the fair market value of the property at the time of conversion"
+   }
+  },
+  {
+   "lines": [
+    386,
+    386
+   ],
+   "what": "6 percent of the proceeds of the rental of goods",
+   "fate": "formula",
+   "where": "FloridaSalesTax",
+   "note": "The input names a rental; MiamiDadeSalesTax asks for one payment for one item."
+  },
+  {
+   "lines": [
+    387,
+    388
+   ],
+   "what": "motor vehicle rented in Florida for less than 12 months: the whole rent is taxed",
+   "fate": "formula",
+   "where": "FloridaSalesTax",
+   "note": ""
+  },
+  {
+   "lines": [
+    389,
+    389
+   ],
+   "what": "motor vehicle rented in another state and dropped off in Florida: exempt (this condition relies on the owner's own classification: it asks how the ledger lists the sale, not what is sold or to whom)",
+   "fate": "condition",
+   "where": "FloridaSalesTax",
+   "note": "The sales ledger lists this transaction under Florida general-rate sales",
+   "basis": "owner's own classification"
+  },
+  {
+   "lines": [
+    390,
+    390
+   ],
+   "what": "peer-to-peer car-sharing programme collects the tax",
+   "fate": "no effect",
+   "where": "",
+   "note": "Says who collects; the tax on the same rental is the same amount."
+  },
+  {
+   "lines": [
+    391,
+    391
+   ],
+   "what": "lease of a motor vehicle for 12 months or more: taxed if registered here, not if used elsewhere and taxed there (this condition relies on the owner's own classification: it asks how the ledger lists the sale, not what is sold or to whom)",
+   "fate": "condition",
+   "where": "FloridaSalesTax",
+   "note": "The sales ledger lists this transaction under Florida general-rate sales",
+   "basis": "owner's own classification"
+  },
+  {
+   "lines": [
+    392,
+    392
+   ],
+   "what": "long lease of a commercial or business vehicle on which the lessor paid tax at purchase: not taxed (this condition relies on the owner's own classification: it asks how the ledger lists the sale, not what is sold or to whom)",
+   "fate": "condition",
+   "where": "FloridaSalesTax",
+   "note": "The sales ledger lists this transaction under Florida general-rate sales",
+   "basis": "owner's own classification"
+  },
+  {
+   "lines": [
+    393,
+    393
+   ],
+   "what": "6 percent of the lease price paid by the lessee",
+   "fate": "formula",
+   "where": "FloridaSalesTax",
+   "note": ""
+  },
+  {
+   "lines": [
+    394,
+    395
+   ],
+   "what": "prepaid calling arrangements: 6 percent, and the $5,000 limit of the surtax does not apply",
+   "fate": "condition",
+   "where": "FloridaSalesTax",
+   "note": "The invoice contains no prepaid calling cards or minutes"
+  },
+  {
+   "lines": [
+    396,
+    396
+   ],
+   "what": "meaning of prepaid calling arrangement",
+   "fate": "no effect",
+   "where": "",
+   "note": "Takes the definition of s. 202.11 for the arrangements of line 395, which the condition on prepaid cards excludes from the $5,000 limit."
+  },
+  {
+   "lines": [
+    397,
+    397
+   ],
+   "what": "place of a sale of prepaid minutes made away from the shop",
+   "fate": "input",
+   "where": "FloridaSalesTax.surtaxRate",
+   "note": "The rule asks for the rate of the county but does not say that for prepaid minutes sold online it is that of the customer's address."
+  },
+  {
+   "lines": [
+    398,
+    398
+   ],
+   "what": "prepaid arrangement treated as a sale of goods in Florida",
+   "fate": "formula",
+   "where": "FloridaSalesTax",
+   "note": ""
+  },
+  {
+   "lines": [
+    399,
+    399
+   ],
+   "what": "no second tax when prepaid units are used to obtain services or products (this condition relies on the owner's own classification: it asks how the ledger lists the sale, not what is sold or to whom)",
+   "fate": "condition",
+   "where": "FloridaSalesTax",
+   "note": "The sales ledger lists this transaction under Florida general-rate sales",
+   "basis": "owner's own classification"
+  },
+  {
+   "lines": [
+    400,
+    400
+   ],
+   "what": "installation of telecommunication and telegraphic equipment, 6 percent",
+   "fate": "formula",
+   "where": "FloridaSalesTax",
+   "note": ""
+  },
+  {
+   "lines": [
+    401,
+    401
+   ],
+   "what": "electric power at 4.35 percent",
+   "fate": "gap",
+   "where": "FloridaSalesTaxStatePart",
+   "note": "FloridaCommercialElectricityTax computes this rate. FloridaSalesTaxStatePart has no condition at all and applies 6 percent to any taxable price; FloridaSalesTax asks for a general-rate sale and the Miami-Dade rules name electricity.",
+   "case": {
+    "facts": "A utility bills a shop $1,000.00 for electric power, a taxable charge.",
+    "rule": "FloridaSalesTaxStatePart",
+    "args": [
+     100000
+    ],
+    "gives": "$60.00",
+    "law": "$43.50",
+    "quote": "the tax rate for charges for electrical power or energy is 4.35 percent"
+   }
+  },
+  {
+   "lines": [
+    402,
+    402
+   ],
+   "what": "credit for bad debts; charges do not include other taxes on the bill",
+   "fate": "no effect",
+   "where": "",
+   "note": "The credit is taken on a later return when a bill proves uncollectible, and the tax on the bill itself stays as computed; the taxable charge asked for by the electricity rule already leaves out other taxes."
+  },
+  {
+   "lines": [
+    403,
+    403
+   ],
+   "what": "6 percent on machines and equipment for manufacturing",
+   "fate": "formula",
+   "where": "FloridaSalesTax",
+   "note": "Most of these machines are exempt under s. 212.08(7)(iii), see that ledger."
+  },
+  {
+   "lines": [
+    404,
+    404
+   ],
+   "what": "6 percent on newspapers and magazines",
+   "fate": "formula",
+   "where": "FloridaSalesTax",
+   "note": ""
+  },
+  {
+   "lines": [
+    405,
+    408
+   ],
+   "what": "printed inserts distributed with a newspaper or magazine: neither sale nor use is taxed",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaSalesTax stops at its condition on resale, because the publisher presents a resale certificate. FloridaUseTax has no such condition.",
+   "case": {
+    "facts": "A newspaper publisher in Miami-Dade buys $4,000 of printed inserts from a printer in Georgia, who delivers them to the publisher. The inserts are labelled as part of the newspaper and the publisher gave the printer a resale certificate. No tax was charged.",
+    "rule": "FloridaUseTax",
+    "args": [
+     400000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$280.00",
+    "law": "$0.00",
+    "quote": "neither the sale nor use of such inserts is subject to tax"
+   }
+  },
+  {
+   "lines": [
+    409,
+    409
+   ],
+   "what": "4 percent on the receipts of coin-operated amusement machines, by divisor",
+   "fate": "formula",
+   "where": "FloridaAmusementMachineTax",
+   "note": ""
+  },
+  {
+   "lines": [
+    410,
+    410
+   ],
+   "what": "meaning of operator",
+   "fate": "no effect",
+   "where": "",
+   "note": "Names the person who removes the receipts; the tax in those receipts does not depend on it."
+  },
+  {
+   "lines": [
+    411,
+    411
+   ],
+   "what": "owner who is the operator pays without deduction for rent",
+   "fate": "input",
+   "where": "FloridaAmusementMachineTax.receipts",
+   "note": "The input asks for receipts before any rent or share for the owner of the place."
+  },
+  {
+   "lines": [
+    412,
+    412
+   ],
+   "what": "operator also pays tax on the purchase or lease of the machine",
+   "fate": "other",
+   "where": "FloridaSalesTax",
+   "note": "An ordinary purchase or rental of goods."
+  },
+  {
+   "lines": [
+    413,
+    413
+   ],
+   "what": "owner of the place is deemed the operator",
+   "fate": "no effect",
+   "where": "",
+   "note": "Settles which of two businesses pays; the tax contained in the receipts is the same."
+  },
+  {
+   "lines": [
+    414,
+    417
+   ],
+   "what": "registration, certificate, yearly fee of $30 a machine and penalties",
+   "fate": "no effect",
+   "where": "",
+   "note": "The certificate fee and the $250 penalties are separate from the tax on receipts, and no rule of the registry claims to compute them."
+  },
+  {
+   "lines": [
+    418,
+    418
+   ],
+   "what": "machines owned and operated by churches or synagogues",
+   "fate": "gap",
+   "where": "FloridaAmusementMachineTax",
+   "note": "Both conditions hold: customers pay by coin, and the receipts are not rent for a machine.",
+   "case": {
+    "facts": "A church in Miami-Dade owns and operates coin-operated games in its youth centre. The coins of the month are $1,050.00.",
+    "rule": "FloridaAmusementMachineTax",
+    "args": [
+     105000,
+     4
+    ],
+    "gives": "$50.00",
+    "law": "$0.00",
+    "quote": "do not apply to coin-operated amusement machines owned and operated by churches or synagogues"
+   }
+  },
+  {
+   "lines": [
+    419,
+    420
+   ],
+   "what": "criminal penalty and power to adopt rules",
+   "fate": "no effect",
+   "where": "",
+   "note": "A misdemeanour and a power to make rules; neither changes the 4 percent tax on receipts."
+  },
+  {
+   "lines": [
+    421,
+    421
+   ],
+   "what": "6 percent on charges for the services that follow",
+   "fate": "formula",
+   "where": "FloridaServiceAndRentalTax",
+   "note": ""
+  },
+  {
+   "lines": [
+    422,
+    422
+   ],
+   "what": "detective and protection services; fingerprints and police officers on approved duty are not taxed",
+   "fate": "input",
+   "where": "FloridaServiceAndRentalTax.charge",
+   "note": "The input asks for the taxable charge, so the exclusion relies on the owner's own classification. A business that pays an off-duty officer is not told that the charge is not taxable.",
+   "basis": "owner's own classification"
+  },
+  {
+   "lines": [
+    423,
+    423
+   ],
+   "what": "nonresidential cleaning and pest control; the inside of vehicles is excluded",
+   "fate": "input",
+   "where": "FloridaServiceAndRentalTax.kind",
+   "note": "The choice says commercial cleaning or pest control, which leaves out homes. That cleaning the inside of transport equipment is not taxed relies on the owner's own classification through the taxable charge.",
+   "basis": "owner's own classification"
+  },
+  {
+   "lines": [
+    424,
+    424
+   ],
+   "what": "meaning of NAICS",
+   "fate": "no effect",
+   "where": "",
+   "note": "Names the 2007 edition of the classification used in lines 422 and 423."
+  },
+  {
+   "lines": [
+    425,
+    425
+   ],
+   "what": "services performed here and used outside Florida are exempt",
+   "fate": "condition",
+   "where": "FloridaServiceAndRentalTax",
+   "note": "The customer uses the service in Florida"
+  },
+  {
+   "lines": [
+    426,
+    426
+   ],
+   "what": "mixed invoice: without separate amounts the whole is presumed taxable",
+   "fate": "input",
+   "where": "FloridaServiceAndRentalTax.charge",
+   "note": "The input asks for the taxable charge. That an undivided invoice counts in full relies on the owner's own classification.",
+   "basis": "owner's own classification"
+  },
+  {
+   "lines": [
+    427,
+    427
+   ],
+   "what": "monthly log of services sold for use outside Florida",
+   "fate": "no effect",
+   "where": "",
+   "note": "A record that proves the exemption of line 425; it sets no amount."
+  },
+  {
+   "lines": [
+    428,
+    431
+   ],
+   "what": "tax on coins and currency that are not legal tender or are sold above face value or by metal content",
+   "fate": "formula",
+   "where": "FloridaSalesTax",
+   "note": ""
+  },
+  {
+   "lines": [
+    432,
+    432
+   ],
+   "what": "6 percent of the price; no tax on legal tender of the United States and recognised gold and silver coins",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaSalesTax asks only how the ledger lists the sale, which relies on the owner's own classification. FloridaUseTax asks nothing.",
+   "case": {
+    "facts": "A shop in Miami-Dade buys United States silver dollars, legal tender, for $3,000 from a dealer in Texas for its display. No tax was charged.",
+    "rule": "FloridaUseTax",
+    "args": [
+     300000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$210.00",
+    "law": "$0.00",
+    "quote": "with respect to a coin or currency that is legal tender of the United States"
+   }
+  },
+  {
+   "lines": [
+    433,
+    434
+   ],
+   "what": "presumption of purity for gold and silver coins",
+   "fate": "no effect",
+   "where": "",
+   "note": "A rule of evidence for the exemption of line 432, which has its own entry."
+  },
+  {
+   "lines": [
+    435,
+    435
+   ],
+   "what": "exchange of circulating currencies of two nations (this condition relies on the owner's own classification: it asks how the ledger lists the sale, not what is sold or to whom)",
+   "fate": "condition",
+   "where": "FloridaSalesTax",
+   "note": "The sales ledger lists this transaction under Florida general-rate sales",
+   "basis": "owner's own classification"
+  },
+  {
+   "lines": [
+    436,
+    436
+   ],
+   "what": "a sale of coins or currency of more than $500 is wholly exempt",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "FloridaSalesTax asks only how the ledger lists the sale. A threshold above which a sale becomes exempt is easily missed.",
+   "case": {
+    "facts": "A business in Miami-Dade buys old foreign coins that are no longer legal tender for $2,000 from a dealer in New York for its lobby. No tax was charged.",
+    "rule": "FloridaUseTax",
+    "args": [
+     200000,
+     1000,
+     1,
+     0
+    ],
+    "gives": "$140.00",
+    "law": "$0.00",
+    "quote": "exceeds $500, the entire amount represented by the sale of such coins or currency is exempt"
+   }
+  },
+  {
+   "lines": [
+    437,
+    437
+   ],
+   "what": "6 percent on diesel fuel for a vessel not taxed under chapter 206",
+   "fate": "formula",
+   "where": "FloridaSalesTax",
+   "note": "Dyed diesel for commercial fishing: see s. 212.08(4)(a)4."
+  },
+  {
+   "lines": [
+    438,
+    438
+   ],
+   "what": "Florida florists collect tax on every retail sale, wherever the flowers are delivered; not on orders from other florists",
+   "fate": "gap",
+   "where": "FloridaSalesTax",
+   "note": "The condition on the county demands the county of delivery, but s. 212.054(3)(l) places the sale in the county of the florist who takes the order (outside entry). The answer that the condition asks for is the wrong one.",
+   "case": {
+    "facts": "A florist in Miami-Dade (surtax 1 percent) takes an order for $100.00 of flowers and has them delivered in Orange County, whose rate is 0.5 percent. The delivery receipt shows Orange County, and that county is used in the rate table.",
+    "rule": "FloridaSalesTax",
+    "args": [
+     10000,
+     500,
+     1
+    ],
+    "gives": "$6.50",
+    "law": "$7.00",
+    "quote": "Florists located in this state are liable for sales tax on sales to retail customers regardless of where or by whom the items sold are to be delivered"
+   }
+  },
+  {
+   "lines": [
+    439,
+    439
+   ],
+   "what": "game operators may pay tax on 25 percent of receipts instead of on the cost of the prizes",
+   "fate": "gap",
+   "where": "FloridaUseTax",
+   "note": "A condition of FloridaConcessionStandTax excludes these receipts, but no rule computes the tax on 25 percent of them ($150.00 here), and FloridaUseTax still taxes the prizes.",
+   "case": {
+    "facts": "The operator of a game stand buys $4,000 of prizes from a seller in Georgia without tax and elects to pay on receipts. The month's receipts are $10,000. The county has no surtax.",
+    "rule": "FloridaUseTax",
+    "args": [
+     400000,
+     0,
+     1,
+     0
+    ],
+    "gives": "$240.00",
+    "law": "$0.00",
+    "quote": "in lieu of paying tax on the cost price of such property, pay tax on 25 percent of the gross receipts"
+   }
+  },
+  {
+   "lines": [
+    440,
+    440
+   ],
+   "what": "new mobile home at 3 percent",
+   "fate": "gap",
+   "where": "FloridaSalesTaxStatePart",
+   "note": "FloridaNewMobileHomeTax computes this rate and the Miami-Dade rules exclude it by a condition. FloridaSalesTaxStatePart has no condition and applies 6 percent. FloridaSalesTax asks for a general-rate sale, yet one of its conditions speaks of a mobile home.",
+   "case": {
+    "facts": "A dealer sells a new mobile home for $100,000.00, a taxable retail sale.",
+    "rule": "FloridaSalesTaxStatePart",
+    "args": [
+     10000000
+    ],
+    "gives": "$6,000.00",
+    "law": "$3,000.00",
+    "quote": "At the rate of 3 percent of the sales price on the retail sale of a new mobile home"
+   }
+  },
+  {
+   "lines": [
+    441,
+    441
+   ],
+   "what": "dealer collects and remits the tax",
+   "fate": "no effect",
+   "where": "",
+   "note": "Says who hands the tax to the state; the amount per sale is set in subsection (1)."
+  },
+  {
+   "lines": [
+    442,
+    442
+   ],
+   "what": "tax is in addition to other taxes",
+   "fate": "no effect",
+   "where": "",
+   "note": "Keeps other taxes alive beside this one; it does not change what this tax is."
+  },
+  {
+   "lines": [
+    443,
+    443
+   ],
+   "what": "rounding by the algorithm of s. 212.12",
+   "fate": "formula",
+   "where": "FloridaSalesTax",
+   "note": ""
+  },
+  {
+   "lines": [
+    444,
+    444
+   ],
+   "what": "maximum tax of $18,000 on each sale or use of a boat and $60,000 on each repair",
+   "fate": "gap",
+   "where": "MiamiDadeSalesTax",
+   "note": "FloridaBoatTax and MiamiDadeBoatTax compute the maximum. A boat is a general-rate retail sale, and the condition of MiamiDadeSalesTax excludes electricity, new mobile homes and amusement machines but not boats; only the description says that a boat has a rule of its own. FloridaSalesTax and FloridaUseTax do not mention boats.",
+   "case": {
+    "facts": "A dealer sells a boat for $500,000.00, delivered in Miami-Dade to a buyer who lives and keeps it there.",
+    "rule": "MiamiDadeSalesTax",
+    "args": [
+     50000000,
+     1
+    ],
+    "gives": "$30,050.00",
+    "law": "$18,000.00",
+    "quote": "the maximum amount of tax imposed under this chapter and collected on each sale or use of a boat in this state may not exceed $18,000"
+   },
+   "more_cases": [
+    {
+     "facts": "The same sale, with the rule for all counties.",
+     "rule": "FloridaSalesTax",
+     "args": [
+      50000000,
+      1000,
+      1
+     ],
+     "gives": "$30,050.00",
+     "law": "$18,000.00",
+     "quote": "may not exceed $18,000"
+    },
+    {
+     "facts": "The state's part of the same sale.",
+     "rule": "FloridaSalesTaxStatePart",
+     "args": [
+      50000000
+     ],
+     "gives": "$30,000.00",
+     "law": "at most $18,000.00",
+     "quote": "may not exceed $18,000"
+    },
+    {
+     "facts": "A business brings in for its own use a boat bought for $500,000 in another state without tax.",
+     "rule": "FloridaUseTax",
+     "args": [
+      50000000,
+      1000,
+      1,
+      0
+     ],
+     "gives": "$30,050.00",
+     "law": "$18,000.00",
+     "quote": "may not exceed $18,000"
+    }
+   ]
+  }
+ ],
+ "outside": [
+  {
+   "cite": "s. 212.02(14)(a), Fla. Stat.",
+   "source": "florida/statutes/txt/ch212.txt",
+   "quote": "for any purpose other than for resale",
+   "fate": "gap",
+   "where": "FloridaBoatTax",
+   "note": "MiamiDadeBoatTax, FloridaSalesTax and FloridaNewMobileHomeTax ask whether the buyer buys for resale; FloridaBoatTax does not.",
+   "case": {
+    "facts": "A boat maker in Florida sells a boat for $200,000 to a registered Florida dealer who buys it for resale. No tax was paid elsewhere.",
+    "rule": "FloridaBoatTax",
+    "args": [
+     20000000,
+     1000,
+     0
+    ],
+    "gives": "$12,050.00",
+    "law": "$0.00",
+    "quote": "for any purpose other than for resale"
+   }
+  },
+  {
+   "cite": "s. 212.02(16), Fla. Stat., trade-in",
+   "source": "florida/statutes/txt/ch212.txt",
+   "quote": "Trade-ins or discounts allowed and taken at the time of sale shall not be included within the purview of this subsection.",
+   "fate": "gap",
+   "where": "FloridaBoatTax",
+   "note": "The input asks for the price of the boat. The sales rules ask for the taxable sales price, which relies on the owner's own classification.",
+   "case": {
+    "facts": "A dealer sells a boat with a price of $100,000 and takes the buyer's old boat in trade for $40,000. The county has no surtax.",
+    "rule": "FloridaBoatTax",
+    "args": [
+     10000000,
+     0,
+     0
+    ],
+    "gives": "$6,000.00",
+    "law": "$3,600.00",
+    "quote": "Trade-ins or discounts allowed and taken at the time of sale shall not be included"
+   }
+  },
+  {
+   "cite": "s. 212.02(16), Fla. Stat., repair",
+   "source": "florida/statutes/txt/ch212.txt",
+   "quote": "the consideration for a transaction which requires both labor and material to alter, remodel, maintain, adjust, or repair tangible personal property",
+   "fate": "gap",
+   "where": "FloridaBoatTax",
+   "note": "A repair is a taxed sale only when it needs both labour and material. The rule asks only for the price of the repair.",
+   "case": {
+    "facts": "A mechanic adjusts a boat engine in Florida for $2,000 of labour and supplies no part or material. The county has no surtax.",
+    "rule": "FloridaBoatTax",
+    "args": [
+     200000,
+     0,
+     1
+    ],
+    "gives": "$120.00",
+    "law": "$0.00",
+    "quote": "requires both labor and material"
+   }
+  },
+  {
+   "cite": "s. 212.054(2)(b)1., Fla. Stat.",
+   "source": "florida/statutes/txt/ch212.txt",
+   "quote": "The sales amount above $5,000 on any item of tangible personal property shall not be subject to the surtax.",
+   "fate": "input",
+   "where": "FloridaSalesTax.singleItem",
+   "note": "Also for MiamiDadeSalesTax and FloridaUseTax."
+  },
+  {
+   "cite": "s. 212.054(3)(l), Fla. Stat.",
+   "source": "florida/statutes/txt/ch212.txt",
+   "quote": "The florist taking the original order to sell tangible personal property is located in the county, notwithstanding any other provision of this section.",
+   "fate": "gap",
+   "where": "FloridaSalesTax",
+   "note": "Same case as line 438 of the section.",
+   "case": {
+    "facts": "A florist in Miami-Dade takes an order for $100.00 of flowers and has them delivered in Orange County, whose rate is 0.5 percent.",
+    "rule": "FloridaSalesTax",
+    "args": [
+     10000,
+     500,
+     1
+    ],
+    "gives": "$6.50",
+    "law": "$7.00",
+    "quote": "The florist taking the original order"
+   }
+  },
+  {
+   "cite": "s. 212.055, Fla. Stat.",
+   "source": "florida/statutes/txt/ch212.txt",
+   "quote": "212.055 Discretionary sales surtaxes; legislative intent; authorization and use of proceeds.",
+   "fate": "input",
+   "where": "FloridaSalesTax.surtaxRate",
+   "note": "The county's rate is an input; the Miami-Dade rules fix it at 1 percent."
+  },
+  {
+   "cite": "s. 212.06(5)(a)1., Fla. Stat.",
+   "source": "florida/statutes/txt/ch212.txt",
+   "quote": "it is not the intention of this chapter to levy a tax upon tangible personal property imported, produced, or manufactured in this state for export",
+   "fate": "condition",
+   "where": "FloridaSalesTax",
+   "note": "For ordinary goods, the county on the delivery receipt is the county used"
+  },
+  {
+   "cite": "s. 212.06(1)(e)1., Fla. Stat.",
+   "source": "florida/statutes/txt/ch212.txt",
+   "quote": "tax shall not be imposed on any vessel registered under s. 328.52 by a vessel dealer or vessel manufacturer with respect to a vessel used solely for demonstration, sales promotional, or testing purposes",
+   "fate": "gap",
+   "where": "FloridaBoatTax",
+   "note": "The rule covers the use of a boat and does not ask who uses it for what.",
+   "case": {
+    "facts": "A registered boat dealer in Florida uses a boat that cost $200,000 only to show it to customers. No tax was paid on it elsewhere.",
+    "rule": "FloridaBoatTax",
+    "args": [
+     20000000,
+     1000,
+     0
+    ],
+    "gives": "$12,050.00",
+    "law": "$0.00",
+    "quote": "used solely for demonstration, sales promotional, or testing purposes"
+   }
+  },
+  {
+   "cite": "s. 212.06(7), Fla. Stat.",
+   "source": "florida/statutes/txt/ch212.txt",
+   "quote": "upon which a like tax equal to or greater than the amount imposed by this chapter has been lawfully imposed and paid in another state",
+   "fate": "input",
+   "where": "FloridaUseTax.paidElsewhere",
+   "note": "FloridaBoatTax excludes this case by its first condition."
+  },
+  {
+   "cite": "s. 212.12(10)(a), Fla. Stat.",
+   "source": "florida/statutes/txt/ch212.txt",
+   "quote": "based on a rounding algorithm that meets the following criteria",
+   "fate": "formula",
+   "where": "FloridaSalesTax",
+   "note": ""
+  },
+  {
+   "cite": "s. 212.17(3), Fla. Stat.",
+   "source": "florida/statutes/txt/ch212.txt",
+   "quote": "212.17",
+   "fate": "no effect",
+   "where": "",
+   "note": "The credit for bad debts is taken on a later return and leaves the tax on the sale itself as it was."
+  }
+ ]
+}
