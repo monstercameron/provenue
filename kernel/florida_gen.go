@@ -13,7 +13,7 @@ package kernel
 // Arguments:
 //   - price: Taxable sales price of the item, service or rental (cents)
 //   - surtaxRate: County surtax rate per 100,000 (Miami-Dade in 2026: 1000, which is 1%) (per 100,000: 1% is 1000)
-//   - singleItem: 1 if this is a single item of tangible personal property, so the surtax stops at $5,000; 0 for services, rentals and admissions (0 no, 1 yes)
+//   - singleItem: 1 if this is a single item of tangible personal property, or items normally sold in bulk or as one working unit, so the surtax stops at $5,000; 0 for services, rentals and admissions (0 no, 1 yes)
 func FloridaSalesTax(price, surtaxRate, singleItem int64) (int64, error) {
 	if price < 0 || price > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaSalesTax", "price", price, 0, 1_000_000_000_000}
@@ -63,7 +63,7 @@ func floridaSalesTaxStatePart(price int64) int64 {
 // Arguments:
 //   - price: Taxable sales price of the item, service or rental (cents)
 //   - surtaxRate: County surtax rate per 100,000 (Miami-Dade in 2026: 1000, which is 1%) (per 100,000: 1% is 1000)
-//   - singleItem: 1 if this is a single item of tangible personal property, so the surtax stops at $5,000; 0 for services, rentals and admissions (0 no, 1 yes)
+//   - singleItem: 1 if this is a single item of tangible personal property, or items normally sold in bulk or as one working unit, so the surtax stops at $5,000; 0 for services, rentals and admissions (0 no, 1 yes)
 func FloridaSalesTaxCountyPart(price, surtaxRate, singleItem int64) (int64, error) {
 	if price < 0 || price > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaSalesTaxCountyPart", "price", price, 0, 1_000_000_000_000}
@@ -345,7 +345,7 @@ func floridaTangibleTaxableValue(assessed int64) int64 {
 // Arguments:
 //   - cost: Cost price of the item (cents)
 //   - surtaxRate: County surtax rate per 100,000 (Miami-Dade in 2026: 1000, which is 1%) (per 100,000: 1% is 1000)
-//   - singleItem: 1 if this is a single item of tangible personal property, so the surtax stops at $5,000; 0 for services (0 no, 1 yes)
+//   - singleItem: 1 if this is a single item of tangible personal property, or items normally sold in bulk or as one working unit, so the surtax stops at $5,000; 0 for services (0 no, 1 yes)
 //   - paidElsewhere: Like tax lawfully imposed by and paid to another state, a territory or the District of Columbia (cents)
 func FloridaUseTax(cost, surtaxRate, singleItem, paidElsewhere int64) (int64, error) {
 	if cost < 0 || cost > 1_000_000_000_000 {
@@ -1586,15 +1586,20 @@ func floridaLeaseholdTaxPayment(tax, month int64) int64 {
 	return tax - halfUp(tax*discount, rateScale)
 }
 
-// FloridaCommunicationsTax computes the state's tax on phone, mobile, video and satellite service,
-// including the gross receipts tax: 7.44% in general, 2.37% on a home landline, 11.44% on satellite.
-// The local tax is separate.
+// FloridaCommunicationsTax computes the state's tax on an ordinary bill for phone, mobile, video or
+// satellite service, including the gross receipts tax: 7.44% in general, 2.37% on a landline in a
+// private home, 11.44% on satellite. Hotels and other lodging for guests do not count as a home. The
+// local tax is separate.
 //
-// Law: ss. 202.12(1), 202.125(1), 202.16(3), 203.01(1)(b)2. and 3., Fla. Stat. (2026)
+// Law: ss. 202.12(1), (3), 202.125, 202.16(3), 203.01(1)(b)2. and 3., Fla. Stat. (2026)
 //
 // Arguments:
 //   - charge: Sales price of the service, without internet access (cents)
-//   - service: Kind of service (0 Most services, 1 Home landline phone, 2 Direct-to-home satellite)
+//   - service: Kind of service (0 Most services, 1 Landline phone in a private home, 2 Direct-to-home satellite)
+//
+// Applies only if:
+//   - The customer is not a government body, an exempt religious or educational institution or an exempt home for the aged (s. 202.125(2) to (4), Fla. Stat. (2026))
+//   - The customer does not pay the tax directly to the state with a direct-pay permit for calls from other states, for which the yearly tax is limited (s. 202.12(3), Fla. Stat. (2026))
 func FloridaCommunicationsTax(charge, service int64) (int64, error) {
 	if charge < 0 || charge > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaCommunicationsTax", "charge", charge, 0, 1_000_000_000_000}
@@ -1627,6 +1632,9 @@ func floridaCommunicationsTax(charge, service int64) int64 {
 // Arguments:
 //   - charge: Sales price of the service (cents)
 //   - localRate: Total local rate per 100,000 from the Department of Revenue's address table (5.72% is 5720) (per 100,000: 1% is 1000)
+//
+// Applies only if:
+//   - The customer is not a government body, an exempt religious or educational institution or an exempt home for the aged (s. 202.125(2) to (4), Fla. Stat. (2026))
 func FloridaLocalCommunicationsTax(charge, localRate int64) (int64, error) {
 	if charge < 0 || charge > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaLocalCommunicationsTax", "charge", charge, 0, 1_000_000_000_000}
@@ -1867,30 +1875,57 @@ func floridaCollectionFee(unpaid int64) int64 {
 	return max(flCollectionFeeMinimum, halfUp(unpaid*flCollectionFeeRate, rateScale))
 }
 
-// FloridaCorporateInstallment computes one of the four equal instalments of estimated Florida
-// corporate income tax; zero if the estimate is $2,500 or less. Odd cents are spread so that the four
-// instalments add up to the estimate.
+// FloridaCorporateInstallment computes one of the equal instalments of estimated Florida corporate
+// income tax: four if the company could expect to owe more than $2,500 in the first three months of
+// its tax year, three if first in month 4 or 5, two if first in month 6 to 8, and one if later. Zero
+// if the estimate is $2,500 or less, and for an instalment that does not exist. Odd cents are spread
+// so that the instalments add up to the estimate.
 //
-// Law: ss. 220.24(1), 220.33(1), Fla. Stat. (2026)
+// Law: ss. 220.24(1), 220.241(1), 220.33(1) to (4), Fla. Stat. (2026)
 //
 // Arguments:
 //   - estimate: Estimated Florida tax for the year (cents)
 //   - number: Which instalment, 1 to 4 (whole number)
-func FloridaCorporateInstallment(estimate, number int64) (int64, error) {
+//   - firstExpected: Month of the tax year in which the company could first expect to owe more than $2,500 (0 Month 1 to 3, 1 Month 4 or 5, 2 Month 6 to 8, 3 Month 9 to 11)
+//
+// Applies only if:
+//   - The company has not changed its declaration of estimated tax during the year (s. 220.33(6), Fla. Stat. (2026))
+//   - The tax year has 12 months (s. 220.33(8), Fla. Stat. (2026))
+func FloridaCorporateInstallment(estimate, number, firstExpected int64) (int64, error) {
 	if estimate < 0 || estimate > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaCorporateInstallment", "estimate", estimate, 0, 1_000_000_000_000}
 	}
 	if number < 1 || number > 4 {
 		return 0, &RangeError{"FloridaCorporateInstallment", "number", number, 1, 4}
 	}
-	return floridaCorporateInstallment(estimate, number), nil
+	if firstExpected < 0 || firstExpected > 3 {
+		return 0, &RangeError{"FloridaCorporateInstallment", "firstExpected", firstExpected, 0, 3}
+	}
+	return floridaCorporateInstallment(estimate, number, firstExpected), nil
 }
 
-func floridaCorporateInstallment(estimate, number int64) int64 {
+func floridaCorporateInstallment(estimate, number, firstExpected int64) int64 {
+	var parts int64
+	if firstExpected == 0 {
+		parts = flEstimatedTaxInstallments
+	} else {
+		if firstExpected == 1 {
+			parts = flEstimatedTaxInstallmentsMonth4
+		} else {
+			if firstExpected == 2 {
+				parts = flEstimatedTaxInstallmentsMonth6
+			} else {
+				parts = 1
+			}
+		}
+	}
 	if estimate <= flEstimatedTaxThreshold {
 		return 0
 	}
-	return halfUp(estimate*number, flEstimatedTaxInstallments) - halfUp(estimate*(number-1), flEstimatedTaxInstallments)
+	if number <= parts {
+		return halfUp(estimate*number, parts) - halfUp(estimate*(number-1), parts)
+	}
+	return 0
 }
 
 // FloridaCorporateUnderpayment computes how much one of four instalments fell short: a quarter of 90%
@@ -2837,8 +2872,9 @@ func floridaBasinFarmTax(acres int64) int64 {
 }
 
 // FloridaCitrusAssessment computes the assessment on Florida citrus fruit first handled in the season
-// from August 2026 to July 2027, per standard box of 1 3/5 bushels. The rates of the season before
-// were the same.
+// from August 2026 to July 2027, per standard box of 1 3/5 bushels. The rates are those that the
+// Department of Citrus proposed in its approved preliminary budget; the order of the Citrus Commission
+// that sets them was not found. The rates of the season before were the same.
 //
 // Law: s. 601.15(3), Fla. Stat. (2026); Department of Citrus, 2026-27 operating budget, Schedule of
 // Tax Rates
@@ -2847,6 +2883,9 @@ func floridaBasinFarmTax(acres int64) int64 {
 //   - boxes: Standard-packed boxes, in hundredths (in hundredths: 12.5 is 1250)
 //   - fruit: Kind of fruit (0 Oranges, 1 Grapefruit, 2 Tangerines, 3 Citrus hybrids)
 //   - use: How the fruit enters the trade (0 Fresh, 1 Processed)
+//
+// Applies only if:
+//   - The Florida Citrus Commission has set the 2026-27 assessment at the rates proposed in its budget, or has set none, so that the equal rates of 2025-26 continue (s. 601.15(3)(e), Fla. Stat. (2026))
 func FloridaCitrusAssessment(boxes, fruit, use int64) (int64, error) {
 	if boxes < 0 || boxes > 100_000_000_000 {
 		return 0, &RangeError{"FloridaCitrusAssessment", "boxes", boxes, 0, 100_000_000_000}
@@ -2900,7 +2939,8 @@ func floridaCitrusAssessment(boxes, fruit, use int64) int64 {
 
 // FloridaCitrusAssessmentByWeight computes the citrus assessment when fruit is bought or handled by
 // weight. The law counts 90 pounds of oranges or hybrids, 85 of grapefruit and 95 of tangerines as one
-// box.
+// box. The rates per box are those proposed in the 2026-27 budget of the Department of Citrus, equal
+// to the rates of the season before.
 //
 // Law: s. 601.15(3), Fla. Stat. (2026); Department of Citrus, 2026-27 operating budget, Schedule of
 // Tax Rates
@@ -2909,6 +2949,9 @@ func floridaCitrusAssessment(boxes, fruit, use int64) int64 {
 //   - pounds: Pounds of fruit (whole number)
 //   - fruit: Kind of fruit (0 Oranges, 1 Grapefruit, 2 Tangerines, 3 Citrus hybrids)
 //   - use: How the fruit enters the trade (0 Fresh, 1 Processed)
+//
+// Applies only if:
+//   - The Florida Citrus Commission has set the 2026-27 assessment at the rates proposed in its budget, or has set none, so that the equal rates of 2025-26 continue (s. 601.15(3)(e), Fla. Stat. (2026))
 func FloridaCitrusAssessmentByWeight(pounds, fruit, use int64) (int64, error) {
 	if pounds < 0 || pounds > 100_000_000_000 {
 		return 0, &RangeError{"FloridaCitrusAssessmentByWeight", "pounds", pounds, 0, 100_000_000_000}
@@ -3738,12 +3781,14 @@ func floridaCardroomTableFee(tables int64) int64 {
 }
 
 // FloridaVehicleWarrantyFee computes the $2 fee a dealer or leasing company collects from the consumer
-// on each motor vehicle sold or leased.
+// on each new motor vehicle sold or leased. Demonstrators and leased vehicles count if a
+// manufacturer's warranty came with the sale or the customer pays for repairs. Used vehicles, trucks
+// over 10,000 pounds, motorcycles, mopeds, off-road vehicles and electric bicycles do not count.
 //
-// Law: s. 681.117(1), Fla. Stat. (2026)
+// Law: s. 681.102(14), 681.117(1), Fla. Stat. (2026)
 //
 // Arguments:
-//   - vehicles: Vehicles sold or leased to consumers (whole number)
+//   - vehicles: New cars, light trucks and motor homes sold or leased to consumers (whole number)
 func FloridaVehicleWarrantyFee(vehicles int64) (int64, error) {
 	if vehicles < 0 || vehicles > 1_000_000_000 {
 		return 0, &RangeError{"FloridaVehicleWarrantyFee", "vehicles", vehicles, 0, 1_000_000_000}

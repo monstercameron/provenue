@@ -95,10 +95,10 @@ func (s *Site) sample() h.Node {
 	r := s.Repo
 	r.Rests(source.Readme, "almost always because our rule or its description leaves out a condition")
 	r.Rests(source.Readme, "All of these rules have valid proofs.")
-	r.Rests(source.Readme, "Repairs are under way; until they are done, expect the same rate in rules that nobody has checked.")
+	r.Rests(source.Readme, "The 20 rules are repaired; expect the same rate in the rules that nobody has read again.")
 	v := r.Sample()
 	return s.md("An outside reviewer, also an AI model, drew %s rules at random from those that nothing else had checked, and worked them by hand from the law. **%s were right. %s are wrong or misleading in some real case**, almost always because the rule or its description leaves out a condition. %s could not be settled.\n\n"+
-		"All of these rules have valid proofs. A theorem says nothing about a condition that nobody wrote down. Repairs are under way. Until they are done, expect the same in the rules that nobody has checked.",
+		"All of these rules have valid proofs. A theorem says nothing about a condition that nobody wrote down. These rules are repaired. Expect the same rate in the rules that nobody has read again.",
 		source.Count(v.Checked), source.Count(v.Right), source.Count(v.Wrong), capital(words(v.Unclear)))
 }
 

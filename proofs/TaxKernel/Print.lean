@@ -113,6 +113,8 @@ def Rule.go (r : Rule) : P String := do
   let sig := if r.inputs.isEmpty then "" else ps ++ " int64"
   let docs := comment "" (s!"{r.fn} computes {r.doc}" ++ (if r.cite = "" then "" else s!"\n\nLaw: {r.cite}")) ++
     (if r.inputs.isEmpty then "" else "//\n// Arguments:\n" ++ String.join (r.inputs.map fun i => s!"//   - {i.name}: {i.doc} ({unitWords i.unit})\n"))
+  let conds := if r.conditions.isEmpty then "" else
+    "//\n// Applies only if:\n" ++ String.join (r.conditions.map fun c => s!"//   - {c.text} ({c.cite})\n")
   let checks := String.join (r.inputs.map fun i =>
     s!"\tif {i.name} < {goInt i.lo} || {i.name} > {goInt i.hi} \{\n\t\treturn 0, &RangeError\{\"{r.fn}\", \"{i.name}\", {i.name}, {goInt i.lo}, {goInt i.hi}}\n\t}\n")
   let inner ← goStmt r.names none "\t" r.body
@@ -120,7 +122,7 @@ def Rule.go (r : Rule) : P String := do
   if r.cat = "helper" then
     pure s!"{comment "" s!"{lf} computes {r.doc}"}func {lf}({sig}) int64 \{\n{inner}}\n"
   else
-    pure s!"{docs}func {r.fn}({sig}) (int64, error) \{\n{checks}\treturn {lf}({ps}), nil\n}\n\nfunc {lf}({sig}) int64 \{\n{inner}}\n"
+    pure s!"{docs}{conds}func {r.fn}({sig}) (int64, error) \{\n{checks}\treturn {lf}({ps}), nil\n}\n\nfunc {lf}({sig}) int64 \{\n{inner}}\n"
 
 /-- One line per rule: `name|helper or rule|input:lo:hi,...|body`. -/
 def Rule.sexpLine (r : Rule) : String :=

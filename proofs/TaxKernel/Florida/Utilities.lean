@@ -22,17 +22,23 @@ def cstPrinted : Param := ⟨"flCstPrintedTotal", 7440, "rate", "7.44%", "GT-300
   "communications services tax rate is 7.44%, which includes the state tax rate and gross receipts tax rate"⟩
 def cstSatellitePrinted : Param := ⟨"flCstSatellitePrintedTotal", 11440, "rate", "11.44 percent", "Form DR-700019", "florida/pubs/dr700019.raw.txt", "services are taxed at 11.44 percent (.1144)."⟩
 
+def exemptCallerIf : Condition :=
+  ⟨"The customer is not a government body, an exempt religious or educational institution or an exempt home for the aged", "s. 202.125(2) to (4), Fla. Stat. (2026)", ch202,
+    "any entity that is exempt from state taxes under federal law is exempt from the taxes imposed or administered pursuant to ss. 202.12 and 202.19."⟩
 def communications : Rated :=
   { fn := "FloridaCommunicationsTax", title := "Communications services tax, state part", jur := "florida", cat := "excise"
-    records := ["fl-communications-services-tax-state", "fl-communications-services-tax-satellite"], cite := "ss. 202.12(1), 202.125(1), 202.16(3), 203.01(1)(b)2. and 3., Fla. Stat. (2026)"
-    doc := "the state's tax on phone, mobile, video and satellite service, including the gross receipts tax: 7.44% in general, 2.37% on a home landline, 11.44% on satellite. The local tax is separate."
+    records := ["fl-communications-services-tax-state", "fl-communications-services-tax-satellite"], cite := "ss. 202.12(1), (3), 202.125, 202.16(3), 203.01(1)(b)2. and 3., Fla. Stat. (2026)"
+    doc := "the state's tax on an ordinary bill for phone, mobile, video or satellite service, including the gross receipts tax: 7.44% in general, 2.37% on a landline in a private home, 11.44% on satellite. Hotels and other lodging for guests do not count as a home. The local tax is separate."
+    conditions := [exemptCallerIf, ⟨"The customer does not pay the tax directly to the state with a direct-pay permit for calls from other states, for which the yearly tax is limited", "s. 202.12(3), Fla. Stat. (2026)", ch202,
+      "shall not exceed $100,000 per calendar year on charges to any person for interstate communications services that originate outside this state and terminate within this state. This subsection applies only to holders of a direct-pay permit issued under this subsection."⟩]
     input := amt "charge" "Sales price of the service, without internet access", kind := ("service", "Kind of service")
-    first := ⟨"Most services", cstState, [cstExtra, cstGross]⟩, rest := [⟨"Home landline phone", cstGross, []⟩, ⟨"Direct-to-home satellite", cstSatellite, [cstGross]⟩], per := rateScale }
+    first := ⟨"Most services", cstState, [cstExtra, cstGross]⟩, rest := [⟨"Landline phone in a private home", cstGross, []⟩, ⟨"Direct-to-home satellite", cstSatellite, [cstGross]⟩], per := rateScale }
 
 def localCommunications : Rule :=
   { fn := "FloridaLocalCommunicationsTax", title := "Communications services tax, local part", jur := "florida", cat := "excise"
     records := ["fl-communications-services-tax-local"], cite := "ss. 202.19, 202.16(3)(b), Fla. Stat. (2026)"
     doc := "the city or county communications services tax on one charge, always rounded on its own. Satellite service bears no local tax."
+    conditions := [exemptCallerIf]
     inputs := [amt "charge" "Sales price of the service", ⟨"localRate", "rate", 0, 10000, "Total local rate per 100,000 from the Department of Revenue's address table (5.72% is 5720)"⟩], body := atRate (v 0) (v 1) }
 
 /-- **The published communications rates, 7.44% and 11.44%, are the sums of their statutory parts.**

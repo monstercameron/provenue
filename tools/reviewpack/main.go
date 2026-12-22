@@ -117,6 +117,12 @@ func main() {
 				fmt.Fprintf(&q, "- %s: \"%s\" (%s)\n", c.Shown, c.Quote, c.Cite)
 			}
 		}
+		if len(r.Conditions) > 0 {
+			fmt.Fprintf(&q, "\nThe rule does not test these facts. Its result is the tax only if all of them are true:\n\n")
+		}
+		for _, c := range r.Conditions {
+			fmt.Fprintf(&q, "- %s: \"%s\" (%s)\n", c.Text, c.Quote, c.Cite)
+		}
 		fmt.Fprintf(&q, "\n| Input |")
 		for n := range 3 {
 			fmt.Fprintf(&q, " Case %c |", 'a'+n)

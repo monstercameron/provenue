@@ -6,6 +6,7 @@ For each constant exported from Lean (kernel/testdata/params.json):
   2. the quote occurs in that file, word for word (whitespace, and hyphenation at line breaks, are ignored);
   3. the human form of the number ("6.2 percent", "$184,500") occurs in the quote as a whole number, not as part of a longer one;
   4. converting that human form gives exactly the integer used in the proofs and in the Go code.
+For each condition of a rule (kernel/testdata/conditions.json), checks 1 and 2 are made for its quote.
 Exit status 1 if anything fails.
 """
 import json, re, sys, hashlib, pathlib
@@ -50,14 +51,20 @@ def stands_in(shown, quote):
     before, after = r"(?<![\d.,$])" if shown[:1].isdigit() or shown[:1] == "." else r"(?<![\w])", r"(?![\d]|[.,]\d)"
     return re.search((before if shown[:1] != "$" else "") + re.escape(shown) + (after if shown[-1:].isdigit() else r"(?!\w)"), quote) is not None
 
-def check(p, texts):
-    """The reasons why one constant does not match its source; empty if it does. `texts` caches the archived files."""
-    f, bad = ROOT / "law" / p["source"], []
+def quoted(p, texts):
+    """The reasons why the quote of a constant or condition is not in its source; empty if it is. `texts` caches the archived files."""
     if p["source"] not in texts:
+        f = ROOT / "law" / p["source"]
         if not f.is_file(): return [f"missing file {p['source']}"]
         texts[p["source"]] = norm(f.read_text(errors="replace"))
     q = norm(p["quote"])
-    if q not in texts[p["source"]]: bad.append(f"quote not found in {p['source']}: {q[:90]!r}")
+    if not q: return ["empty quote"]
+    return [] if q in texts[p["source"]] else [f"quote not found in {p['source']}: {q[:90]!r}"]
+
+def check(p, texts):
+    """The reasons why one constant does not match its source; empty if it does."""
+    bad, q = quoted(p, texts), norm(p["quote"])
+    if p["source"] not in texts: return bad
     if not stands_in(norm(p["shown"]), q): bad.append(f"{p['shown']!r} is not in the quote")
     try:
         got = convert(p["shown"], p["unit"])
@@ -67,18 +74,22 @@ def check(p, texts):
 
 def main():
     params = json.loads((ROOT / "kernel/testdata/params.json").read_text())
+    conditions = json.loads((ROOT / "kernel/testdata/conditions.json").read_text())
     manifest = {}
     for line in (ROOT / "law/MANIFEST.tsv").read_text().splitlines()[1:]:
         st, path, _, sha, *_ = line.split("\t")
         if st == "OK": manifest[path] = sha
     texts, bad = {}, []
     for p in params: bad += [f"{p['name']}: {why}" for why in check(p, texts)]
+    for c in conditions:
+        bad += [f"condition of {c['rule']}: {why}" for why in quoted(c, texts)]
+        if not c["text"].strip() or not c["cite"].strip(): bad.append(f"condition of {c['rule']}: no text or no citation")
     for path in sorted(manifest):
         f = ROOT / "law" / path
         if not f.is_file(): bad.append(f"archive: {path} is in the manifest but missing")
         elif hashlib.sha256(f.read_bytes()).hexdigest() != manifest[path]: bad.append(f"archive: {path} changed since download")
     print("\n".join(bad))
-    print(f"lawcheck: {len(params)} constants, {len(texts)} source files, {len(manifest)} archived downloads, {len(bad)} problems")
+    print(f"lawcheck: {len(params)} constants, {len(conditions)} conditions, {len(texts)} source files, {len(manifest)} archived downloads, {len(bad)} problems")
     return 1 if bad else 0
 
 if __name__ == "__main__": sys.exit(main())

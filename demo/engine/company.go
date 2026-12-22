@@ -386,7 +386,7 @@ func (c *Company) incomeTaxes(profit Money) [2]incomeTax {
 	flLast := d.ask("Last year's income", "corporateTax_correct", "FloridaCorporateIncomeTax", last, wholeYear)
 	fourth := "The fourth estimated payment"
 	fedPart := d.ask(fourth, "corpInstallment_sum", "CorporateEstimatedInstallment", max(fed.Value, fedLast.Value), fedLast.Value, 1, max(int64(profit), last), 4)
-	flPart := d.ask(fourth, "installment_sum", "FloridaCorporateInstallment", flLast.Value, 4)
+	flPart := d.ask(fourth, "installment_sum", "FloridaCorporateInstallment", flLast.Value, 4, 0) // 0: a profit was expected from the start of the year
 	at := func(id, name string, g tax.Government, form string, why ...Ask) Due {
 		return Due{ID: id, Name: name, Gov: g, Account: IncomeTaxOwed, Date: c.date(form, g, december), Why: why}
 	}

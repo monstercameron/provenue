@@ -175,10 +175,19 @@ func (s *Site) rulePage(r source.Rule, problem string) Page {
 		body := []h.Item{cls("page"), h.P(cls("back"), h.A(h.Href(s.url("proofs/rules/")), h.T("All rules"))),
 			h.Div(cls("lead"), h.P(h.T(gov+": "+r.Doc))), h.P(cls("cite"), h.T("Legal basis: "+r.Law))}
 		if problem != "" {
-			body = append(body, h.P(cls("status alarm"), h.Strong(h.T("An outside review found a problem with this rule. ")), s.note(problem), h.T(" "), h.A(h.Href(s.Repo.Link(source.Reading)), h.T("Review, with the case and our answer if there is one"))))
+			body = append(body, h.P(cls("status"), h.Strong(h.T("An outside review found a problem with this rule. It has been repaired since. ")), h.T("The finding was: "), s.note(problem), h.T(" "), h.A(h.Href(s.Repo.Link(source.Reading)), h.T("Review, with the case and our answer"))))
 		}
 		if len(r.Inputs) > 0 {
 			body = append(body, section("inputs", "What the rule needs to know", h.Ul(inputs...)))
+		}
+		if len(r.Conditions) > 0 {
+			conditions := []h.Item{cls("inputs")}
+			for _, c := range r.Conditions {
+				conditions = append(conditions, h.Li(h.P(h.T(c.Text)), h.Blockquote(h.T("“"+c.Quote+"”")), h.P(cls("cite"), h.T(c.Cite))))
+			}
+			body = append(body, section("conditions", "Only if all of this is true", s.md("The rule does not test these conditions, and no theorem speaks about them."), h.Ul(conditions...)))
+		} else {
+			body = append(body, section("conditions", "Conditions", s.md("None are recorded for this rule. That does not mean that the law has none.")))
 		}
 		if len(r.Why.Constants) > 0 {
 			body = append(body, section("law", "The numbers and the words of the law", h.Ul(laws...)))

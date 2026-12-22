@@ -675,3 +675,17 @@ Decided before the first run: at most four runs at a time, in the drawn order; p
 Seven agents that had not seen our rules listed what the law makes each of 322 rules depend on. Saved in `research/facts/`. `python3 tools/factcheck.py`: 322 rules, 3,761 quotes, 0 not found (three quotes are inside the zipped U.S. Code; the checker was extended for that). Four authors had left out the leading `law/` in paths; added by script.
 
 For scale: our 363 rules had no field for a condition at all until today. The lists name 766 conditions and 1,632 exceptions. Many will be out of scope or already in an input's description; the comparison will tell. It starts when the typed conditions are merged.
+
+### 065 · 2026-12-22 12:13:39 · RESULT · The 20 rules of review 003 are repaired; conditions are data with a quote, and the portal asks them
+
+Merged from an agent that worked 11:49 to 12:09. Every point was checked against the archived law; none was rejected (19 accepted, one in part; points 20 to 23 about scenarios stay open). `make verify` exits 0: 364 rules, 416 headline theorems, 0 lawcheck problems, 62 quoted conditions. The agent altered all 62 quotes as a test; the checker reported all 62.
+
+The portal now asks each condition as a yes/no question with no preset answer and shows an amount only if all are yes. The pages of the site list the conditions, or say that none are recorded and that this does not mean that there are none.
+
+Found while repairing, not in the review: two more rules used one value where the law uses two (`SelfDealingTax`, `SelfDealingManagerTax`), and a 14% line was missing in `ForeignPersonWithholding`.
+
+Cost for callers: `FloridaCorporateInstallment` got a third input. The demo calls rules by name with a list of numbers, so the compiler did not notice; 13 of its tests failed at once with "got 2 arguments, want 3". The calculator is safe because it reads the list of inputs.
+
+### 066 · 2026-12-22 12:13:39 · PROBLEM · The temporary disk of the machine reached its quota during the first experiment runs
+
+At 12:11 a Go build of the lead failed with `disk quota exceeded` on `/tmp`. The four running participants work on the same disk. Their logs contain no such message up to 12:12, so they were not hit. The lead deleted its own old experiment copies and the not yet started run directories (they are made again from the frozen packages before each start), and moved its own builds to another disk. Every run's log is searched for this error before it is scored; a run that was hit counts as a machine fault and is replaced, as the design says.

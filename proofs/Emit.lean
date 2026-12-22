@@ -27,8 +27,10 @@ def goRegistry : String := Id.run do
     if r.cat = "helper" then continue
     let ins := String.join (r.inputs.map fun i =>
       s!"\t\t\t\{Name: {goStr i.name}, Unit: {goStr i.unit}, Min: {goInt i.lo}, Max: {goInt i.hi}, Doc: {goStr i.doc}},\n")
+    let conds := if r.conditions.isEmpty then "" else "\t\tConditions: []Condition{\n" ++ String.join (r.conditions.map fun c =>
+      s!"\t\t\t\{Text: {goStr c.text}, Cite: {goStr c.cite},\n\t\t\t\tSource: {goStr c.source}, Quote: {goStr c.quote}},\n") ++ "\t\t},\n"
     let args := ", ".intercalate ((List.range r.inputs.length).map fun i => s!"a[{i}]")
-    out := out ++ s!"\t\{\n\t\tName: {goStr r.fn}, Title: {goStr r.title}, Jurisdiction: {goStr r.jur}, Category: {goStr r.cat},\n\t\tUnit: {goStr r.unit}, Doc: {goStr r.doc},\n\t\tLaw: {goStr r.cite},\n\t\tRecords: []string\{{", ".intercalate (r.records.map goStr)}},\n\t\tInputs: []Input\{\n{ins}\t\t},\n\t\tcall: func(a []int64) (int64, error) \{ return {r.fn}({args}) },\n\t},\n"
+    out := out ++ s!"\t\{\n\t\tName: {goStr r.fn}, Title: {goStr r.title}, Jurisdiction: {goStr r.jur}, Category: {goStr r.cat},\n\t\tUnit: {goStr r.unit}, Doc: {goStr r.doc},\n\t\tLaw: {goStr r.cite},\n\t\tRecords: []string\{{", ".intercalate (r.records.map goStr)}},\n\t\tInputs: []Input\{\n{ins}\t\t},\n{conds}\t\tcall: func(a []int64) (int64, error) \{ return {r.fn}({args}) },\n\t},\n"
   return out ++ "}\n"
 
 def json (s : String) : String := "\"" ++ String.join (s.toList.map fun c =>
@@ -37,6 +39,11 @@ def json (s : String) : String := "\"" ++ String.join (s.toList.map fun c =>
 def paramsJson : String :=
   "[\n" ++ ",\n".intercalate (((Params ++ CrossChecks).filter (·.shown ≠ "")).map fun p =>
     s!"\{\"name\":{json p.name},\"value\":{p.value},\"unit\":{json p.unit},\"shown\":{json p.shown},\"cite\":{json p.cite},\"source\":{json p.source},\"quote\":{json p.quote}}") ++ "\n]\n"
+
+/-- Every condition with its rule, so that `tools/lawcheck.py` can compare the quotes with the archived law. -/
+def conditionsJson : String :=
+  "[\n" ++ ",\n".intercalate (Rules.flatMap fun r => r.conditions.map fun c =>
+    s!"\{\"rule\":{json r.fn},\"text\":{json c.text},\"cite\":{json c.cite},\"source\":{json c.source},\"quote\":{json c.quote}}") ++ "\n]\n"
 
 /-- Values worth trying for one input: ends of the range and both sides of every constant in the rule. -/
 def probes (r : Rule) (i : Input) : List Int :=
@@ -82,6 +89,7 @@ def main (args : List String) : IO Unit := do
   IO.FS.writeFile s!"{out}/registry_gen.go" goRegistry
   IO.FS.writeFile s!"{out}/testdata/rules.sexp" (String.join (Rules.map (·.sexpLine ++ "\n")))
   IO.FS.writeFile s!"{out}/testdata/params.json" paramsJson
+  IO.FS.writeFile s!"{out}/testdata/conditions.json" conditionsJson
   let h ← IO.FS.Handle.mk s!"{out}/testdata/vectors.txt" .write
   let mut n := 0
   for r in Rules.filter (·.cat ≠ "helper") do

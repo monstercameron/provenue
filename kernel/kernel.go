@@ -28,6 +28,14 @@ type Input struct {
 	Doc      string
 }
 
+// Condition is a fact that decides whether a rule applies at all and that the rule does not test.
+type Condition struct {
+	// Text is a statement that is true when the rule applies.
+	Text string
+	// Cite names the passage, Source the archived file that holds it, and Quote gives its words.
+	Cite, Source, Quote string
+}
+
 // Rule describes one exported rule so that callers can list and evaluate rules by name.
 type Rule struct {
 	Name, Title, Jurisdiction, Category string
@@ -36,7 +44,9 @@ type Rule struct {
 	// Records are the ids of the research records behind the rule.
 	Records []string
 	Inputs  []Input
-	call    func([]int64) (int64, error)
+	// Conditions must all be true for the result to be the tax. Eval does not check them.
+	Conditions []Condition
+	call       func([]int64) (int64, error)
 }
 
 // Eval applies the rule to arguments in the order of Inputs.

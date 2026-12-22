@@ -21,7 +21,7 @@ def allowanceLimit : Param := ⟨"flCollectionAllowanceLimit", 120000, "cents", 
 def salesInputs : List Input :=
   [ amt "price" "Taxable sales price of the item, service or rental",
     ⟨"surtaxRate", "rate", 0, 2500, "County surtax rate per 100,000 (Miami-Dade in 2026: 1000, which is 1%)"⟩,
-    ⟨"singleItem", "flag", 0, 1, "1 if this is a single item of tangible personal property, so the surtax stops at $5,000; 0 for services, rentals and admissions"⟩ ]
+    ⟨"singleItem", "flag", 0, 1, "1 if this is a single item of tangible personal property, or items normally sold in bulk or as one working unit, so the surtax stops at $5,000; 0 for services, rentals and admissions"⟩ ]
 
 /-- State tax and surtax are added before rounding, because the dealer applies the algorithm to the tax due, not to each rate. -/
 def salesTax : Rule :=

@@ -851,6 +851,11 @@ func propertyTaxBill2025(schoolValue, value, area int64) int64 {
 // Arguments:
 //   - rent: Charge for the room or other lodging rented for six months or less, before taxes (cents)
 //   - place: Where the property is (0 Elsewhere in the county, 1 Miami Beach, 2 Bal Harbour, 3 Surfside)
+//
+// Applies only if:
+//   - The guest is not a full-time college student or on active duty in the military (s. 212.03(7)(a), Fla. Stat. (2026))
+//   - The building mainly serves guests who stay for a short time, and is not meant as a permanent home for its tenants (s. 212.03(7)(a), (c), Fla. Stat. (2026))
+//   - The guest has no written lease for more than 6 months and has not already lived there, and paid the tax, for 6 months (s. 212.03(4), Fla. Stat. (2026))
 func TouristDevelopmentTax(rent, place int64) (int64, error) {
 	if rent < 0 || rent > 1_000_000_000_000 {
 		return 0, &RangeError{"TouristDevelopmentTax", "rent", rent, 0, 1_000_000_000_000}
@@ -876,6 +881,11 @@ func touristDevelopmentTax(rent, place int64) int64 {
 // Arguments:
 //   - rent: Charge for the room or other lodging rented for six months or less, before taxes (cents)
 //   - place: Where the property is (0 Elsewhere in the county, 1 Miami Beach, 2 Bal Harbour, 3 Surfside)
+//
+// Applies only if:
+//   - The guest is not a full-time college student or on active duty in the military (s. 212.03(7)(a), Fla. Stat. (2026))
+//   - The building mainly serves guests who stay for a short time, and is not meant as a permanent home for its tenants (s. 212.03(7)(a), (c), Fla. Stat. (2026))
+//   - The guest has no written lease for more than 6 months and has not already lived there, and paid the tax, for 6 months (s. 212.03(4), Fla. Stat. (2026))
 func ProfessionalSportsTax(rent, place int64) (int64, error) {
 	if rent < 0 || rent > 1_000_000_000_000 {
 		return 0, &RangeError{"ProfessionalSportsTax", "rent", rent, 0, 1_000_000_000_000}
@@ -901,6 +911,11 @@ func professionalSportsTax(rent, place int64) int64 {
 // Arguments:
 //   - rent: Charge for the room or other lodging rented for six months or less, before taxes (cents)
 //   - place: Where the property is (0 Elsewhere in the county, 1 Miami Beach, 2 Bal Harbour, 3 Surfside)
+//
+// Applies only if:
+//   - The guest is not a full-time college student or on active duty in the military (s. 212.03(7)(a), Fla. Stat. (2026))
+//   - The building mainly serves guests who stay for a short time, and is not meant as a permanent home for its tenants (s. 212.03(7)(a), (c), Fla. Stat. (2026))
+//   - The guest has no written lease for more than 6 months and has not already lived there, and paid the tax, for 6 months (s. 212.03(4), Fla. Stat. (2026))
 func ConventionDevelopmentTax(rent, place int64) (int64, error) {
 	if rent < 0 || rent > 1_000_000_000_000 {
 		return 0, &RangeError{"ConventionDevelopmentTax", "rent", rent, 0, 1_000_000_000_000}
@@ -978,6 +993,9 @@ func balHarbourResortTaxRooms(rent int64) int64 {
 //
 // Arguments:
 //   - sales: Price of the food and drink sold, before taxes (cents)
+//
+// Applies only if:
+//   - The law requires this place of business to have a license from the Florida Department of Business and Professional Regulation (Bal Harbour Village Code s. 18-29; Village schedule of fees, fiscal year 2027)
 func BalHarbourResortTaxFood(sales int64) (int64, error) {
 	if sales < 0 || sales > 1_000_000_000_000 {
 		return 0, &RangeError{"BalHarbourResortTaxFood", "sales", sales, 0, 1_000_000_000_000}
@@ -1024,15 +1042,20 @@ func surfsideResortTaxFood(sales int64) int64 {
 	return halfUp(sales*mdcSurfsideFoodRate, rateScale)
 }
 
-// LocalRoomTaxes computes the local taxes on lodging at one place: tourist development, professional
-// sports and convention development taxes or the city resort tax, each rounded to the cent. State
-// sales tax is separate.
+// LocalRoomTaxes computes the local taxes on an ordinary taxable stay at one place: tourist
+// development, professional sports and convention development taxes or the city resort tax, each
+// rounded to the cent. State sales tax is separate.
 //
 // Law: ss. 125.0104, 212.0305(4)(b), Fla. Stat. (2026); municipal resort tax codes
 //
 // Arguments:
 //   - rent: Charge for the room or other lodging rented for six months or less, before taxes (cents)
 //   - place: Where the property is (0 Elsewhere in the county, 1 Miami Beach, 2 Bal Harbour, 3 Surfside)
+//
+// Applies only if:
+//   - The guest is not a full-time college student or on active duty in the military (s. 212.03(7)(a), Fla. Stat. (2026))
+//   - The building mainly serves guests who stay for a short time, and is not meant as a permanent home for its tenants (s. 212.03(7)(a), (c), Fla. Stat. (2026))
+//   - The guest has no written lease for more than 6 months and has not already lived there, and paid the tax, for 6 months (s. 212.03(4), Fla. Stat. (2026))
 func LocalRoomTaxes(rent, place int64) (int64, error) {
 	if rent < 0 || rent > 1_000_000_000_000 {
 		return 0, &RangeError{"LocalRoomTaxes", "rent", rent, 0, 1_000_000_000_000}
@@ -1061,14 +1084,19 @@ func localRoomTaxes(rent, place int64) int64 {
 	return touristDevelopmentTax(rent, place) + professionalSportsTax(rent, place) + conventionDevelopmentTax(rent, place) + resort
 }
 
-// MiamiDadeSalesTax computes state sales tax of 6% plus Miami-Dade's 1% surtax on one sale. On a
-// single item of tangible property the surtax stops at $5,000.
+// MiamiDadeSalesTax computes state sales tax of 6% plus Miami-Dade's 1% surtax on one sale that is
+// taxed at the general rate. On a single item of tangible property the surtax stops at $5,000. Items
+// sold together to one buyer count as a single item if they are normally sold in bulk or make up a
+// working unit. A boat has a rule of its own.
 //
 // Law: ss. 212.05, 212.054, 212.055, 212.12(10), Fla. Stat. (2026); Form DR-15DSS (2026)
 //
 // Arguments:
 //   - price: Taxable sales price of the item, service or rental (cents)
-//   - singleItem: Is this one item of tangible personal property? (0 No, 1 Yes)
+//   - singleItem: Is this a single item of tangible property, or items sold together that are normally sold in bulk or form one working unit? (0 No, 1 Yes)
+//
+// Applies only if:
+//   - The state taxes this sale at its general rate of 6%: it is not electricity, a new mobile home or the use of a coin-operated amusement machine (s. 212.05(1)(e)1.c., (h), (n), Fla. Stat. (2026))
 func MiamiDadeSalesTax(price, singleItem int64) (int64, error) {
 	if price < 0 || price > 1_000_000_000_000 {
 		return 0, &RangeError{"MiamiDadeSalesTax", "price", price, 0, 1_000_000_000_000}
@@ -1083,15 +1111,20 @@ func miamiDadeSalesTax(price, singleItem int64) int64 {
 	return floridaSalesTax(price, mdcSalesSurtaxRate, singleItem)
 }
 
-// AllRoomTaxes computes every tax a guest pays on lodging: state sales tax with the county surtax
-// (rounded together), plus each local lodging tax rounded separately. No tax is charged on another
-// tax.
+// AllRoomTaxes computes the taxes on an ordinary taxable stay of six months or less: state sales tax
+// with the county surtax (rounded together), plus each local lodging tax rounded separately. No tax is
+// charged on another tax.
 //
 // Law: ss. 125.0104, 212.03, 212.0305, 212.054, Fla. Stat. (2026); municipal resort tax codes
 //
 // Arguments:
 //   - rent: Charge for the room or other lodging rented for six months or less, before taxes (cents)
 //   - place: Where the property is (0 Elsewhere in the county, 1 Miami Beach, 2 Bal Harbour, 3 Surfside)
+//
+// Applies only if:
+//   - The guest is not a full-time college student or on active duty in the military (s. 212.03(7)(a), Fla. Stat. (2026))
+//   - The building mainly serves guests who stay for a short time, and is not meant as a permanent home for its tenants (s. 212.03(7)(a), (c), Fla. Stat. (2026))
+//   - The guest has no written lease for more than 6 months and has not already lived there, and paid the tax, for 6 months (s. 212.03(4), Fla. Stat. (2026))
 func AllRoomTaxes(rent, place int64) (int64, error) {
 	if rent < 0 || rent > 1_000_000_000_000 {
 		return 0, &RangeError{"AllRoomTaxes", "rent", rent, 0, 1_000_000_000_000}
@@ -1206,13 +1239,18 @@ func countyTouristTaxDealerCredit(taxDue int64) int64 {
 	return halfUp(min(taxDue, mdcDealerCreditLimit)*(mdcDealerCreditFirstPercent*(rateScale/100))+max(0, taxDue-mdcDealerCreditLimit)*mdcDealerCreditSecondRate, rateScale)
 }
 
-// SurfsideResortTaxCredit computes the part of the resort tax a Surfside operator may keep for filing
-// on time: 2% of the tax, at most $50 a month for each business. Nothing if the payment is late.
+// SurfsideResortTaxCredit computes the part of the resort tax a Surfside operator may keep for
+// collecting, recording and paying it on time: 2% of the tax, at most $50 a month for each registered
+// business.
 //
 // Law: Surfside Town Code s. 70-115
 //
 // Arguments:
 //   - taxDue: Resort tax due for the month (cents)
+//
+// Applies only if:
+//   - The tax for the month is filed and paid on time (Surfside Town Code ss. 70-115, 70-116)
+//   - The business keeps the records and files the reports that the town requires (Surfside Town Code s. 70-115)
 func SurfsideResortTaxCredit(taxDue int64) (int64, error) {
 	if taxDue < 0 || taxDue > 1_000_000_000_000 {
 		return 0, &RangeError{"SurfsideResortTaxCredit", "taxDue", taxDue, 0, 1_000_000_000_000}
@@ -3150,13 +3188,17 @@ func localBusinessTaxTransferFee(tax int64) int64 {
 }
 
 // MiamiDadeSalesTaxCountyPart computes the county's 1% surtax in the tax on one sale: tax collected
-// less the state's 6% part. On a single item of tangible property it stops at $5,000 of the price.
+// less the state's 6% part. On a single item of tangible property, or items sold in bulk or as one
+// working unit, it stops at $5,000 of the price.
 //
 // Law: ss. 212.05, 212.054, 212.055, 212.12(10), Fla. Stat. (2026); Form DR-15DSS (2026)
 //
 // Arguments:
 //   - price: Taxable sales price of the item, service or rental (cents)
-//   - singleItem: Is this one item of tangible personal property? (0 No, 1 Yes)
+//   - singleItem: Is this a single item of tangible property, or items sold together that are normally sold in bulk or form one working unit? (0 No, 1 Yes)
+//
+// Applies only if:
+//   - The state taxes this sale at its general rate of 6%: it is not electricity, a new mobile home or the use of a coin-operated amusement machine (s. 212.05(1)(e)1.c., (h), (n), Fla. Stat. (2026))
 func MiamiDadeSalesTaxCountyPart(price, singleItem int64) (int64, error) {
 	if price < 0 || price > 1_000_000_000_000 {
 		return 0, &RangeError{"MiamiDadeSalesTaxCountyPart", "price", price, 0, 1_000_000_000_000}

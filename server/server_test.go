@@ -110,10 +110,19 @@ func TestBusinessProcedures(t *testing.T) {
 	if code, _ := call("rules.list", api.Empty{}, &rules); code != http.StatusOK || len(rules.Rules) != len(kernel.Rules) {
 		t.Errorf("rules.list: %d with %d rules", code, len(rules.Rules))
 	}
-	var why api.ExplainResponse
 	for _, r := range kernel.Rules {
+		var why api.ExplainResponse
 		if code, raw := call("rules.explain", api.ExplainRequest{Rule: r.Name}, &why); code != http.StatusOK || len(why.Why.Theorems) == 0 {
 			t.Errorf("rules.explain %s: %d %.200s: a rule without a theorem", r.Name, code, raw)
+		}
+		if len(why.Rule.Conditions) != len(r.Conditions) {
+			t.Errorf("rules.explain %s: %d conditions, want %d", r.Name, len(why.Rule.Conditions), len(r.Conditions))
+			continue
+		}
+		for i, c := range r.Conditions {
+			if why.Rule.Conditions[i] != api.Condition(c) {
+				t.Errorf("rules.explain %s: condition %+v, want %+v", r.Name, why.Rule.Conditions[i], c)
+			}
 		}
 	}
 	var areas api.AreaList

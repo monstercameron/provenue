@@ -143,11 +143,18 @@ def estimateInterestRate : Param := ⟨"flEstimatedTaxInterestRate", 12000, "rat
 def estimatePenaltyRate : Param := ⟨"flEstimatedTaxPenaltyRate", 12000, "rate", "12 percent", fs "s. 220.34(2)(a)", ch220,
   "for a penalty in an amount determined at the rate of 12 percent per year upon the amount of any underpayment of estimated tax"⟩
 
+def estimateThree : Param := ⟨"flEstimatedTaxInstallmentsMonth4", 3, "count", "three", fs "s. 220.33(2)", ch220, "the estimated tax shall be paid in three equal installments"⟩
+def estimateTwo : Param := ⟨"flEstimatedTaxInstallmentsMonth6", 2, "count", "two", fs "s. 220.33(3)", ch220, "the estimated tax shall be paid in two equal installments"⟩
+def estimateStart : Input := choice "firstExpected" "Month of the tax year in which the company could first expect to owe more than $2,500" ["Month 1 to 3", "Month 4 or 5", "Month 6 to 8", "Month 9 to 11"]
 def installment : Rule :=
-  { fn := "FloridaCorporateInstallment", title := "Florida corporate estimated tax instalment", jur := "florida", cat := "income", records := ["fl-corporate-estimated-tax"], cite := fs "ss. 220.24(1), 220.33(1)"
-    doc := "one of the four equal instalments of estimated Florida corporate income tax; zero if the estimate is $2,500 or less. Odd cents are spread so that the four instalments add up to the estimate."
-    inputs := [amt "estimate" "Estimated Florida tax for the year", ⟨"number", "count", 1, 4, "Which instalment, 1 to 4"⟩]
-    body := .ifLe (v 0) estimateThreshold 0 (halfUp.app [v 0 * v 1, estimateParts] - halfUp.app [v 0 * (v 1 - 1), estimateParts]) }
+  { fn := "FloridaCorporateInstallment", title := "Florida corporate estimated tax instalment", jur := "florida", cat := "income", records := ["fl-corporate-estimated-tax"], cite := fs "ss. 220.24(1), 220.241(1), 220.33(1) to (4)"
+    doc := "one of the equal instalments of estimated Florida corporate income tax: four if the company could expect to owe more than $2,500 in the first three months of its tax year, three if first in month 4 or 5, two if first in month 6 to 8, and one if later. Zero if the estimate is $2,500 or less, and for an instalment that does not exist. Odd cents are spread so that the instalments add up to the estimate."
+    conditions :=
+      [⟨"The company has not changed its declaration of estimated tax during the year", fs "s. 220.33(6)", ch220, "If an amended declaration is filed, the remaining installments, if any, shall be ratably increased or decreased"⟩,
+       ⟨"The tax year has 12 months", fs "s. 220.33(8)", ch220, "The application of this section to taxable years of less than 12 months shall be in accordance with regulations prescribed by the department."⟩]
+    inputs := [amt "estimate" "Estimated Florida tax for the year", ⟨"number", "count", 1, 4, "Which instalment, 1 to 4"⟩, estimateStart]
+    body := .letE "parts" (.ifEq (v 2) 0 estimateParts (.ifEq (v 2) 1 estimateThree (.ifEq (v 2) 2 estimateTwo 1))) <|
+      .ifLe (v 0) estimateThreshold 0 (.ifLe (v 1) (v 3) (halfUp.app [v 0 * v 1, v 3] - halfUp.app [v 0 * (v 1 - 1), v 3]) 0) }
 def underpayment : Rule :=
   { fn := "FloridaCorporateUnderpayment", title := "Underpaid Florida corporate instalment", jur := "florida", cat := "income", records := ["fl-corporate-estimated-tax"], cite := fs "s. 220.34(2)(b)"
     doc := "how much one of four instalments fell short: a quarter of 90% of the tax on the return, less what was paid by the due date. Ignores the prior-year exception."
@@ -163,20 +170,31 @@ def estimateInterest : Rule :=
     doc := "interest on an underpaid instalment of Florida corporate income tax at the 12% a year written in the statute. Form F-2220 uses the floating rate instead: see FloridaInterest.", inputs := estimateInputs
     body := halfUp.app [v 0 * v 1 * estimateInterestRate, rateScale * interestYear] }
 
-/-- **Four instalments that add up to the estimate, equal to within a cent.**
-Law: s. 220.33(1): "the estimated tax shall be paid in four equal installments"; s. 220.24(1): only if "more than $2,500".
-Says: above $2,500 the four instalments sum to the estimate exactly, and each is within one cent of a quarter of it. At $2,500.00 or below, all four are zero.
-Why: rounding a quarter four times can miss the total by up to two cents, which leaves an instalment account open.
-Limits: covers a declaration due by the 6th month. Later starts have three, two or one instalment. -/
-theorem installment_sum (x : Int) :
-    (250000 < x → installment.run [x, 1] + installment.run [x, 2] + installment.run [x, 3] + installment.run [x, 4] = x ∧
-      ∀ n ∈ [(1 : Int), 2, 3, 4], x - 4 ≤ 4 * installment.run [x, n] ∧ 4 * installment.run [x, n] ≤ x + 4) ∧ (x ≤ 250000 → ∀ n, installment.run [x, n] = 0) := by
-  have e (n : Int) : installment.run [x, n] = if x ≤ 250000 then 0 else (x * n + 4 / 2) / 4 - (x * (n - 1) + 4 / 2) / 4 := rfl
-  refine ⟨fun h => ⟨?_, fun n hn => ?_⟩, fun h n => by rw [e, ite_eq_left h]⟩
-  · simp only [e, ite_eq_right (show ¬ x ≤ 250000 by omega), show (1 : Int) - 1 = 0 from rfl, show (2 : Int) - 1 = 1 from rfl, show (3 : Int) - 1 = 2 from rfl, show (4 : Int) - 1 = 3 from rfl]; omega
-  · rw [e, ite_eq_right (by omega)]
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hn
-    rcases hn with rfl | rfl | rfl | rfl <;> omega
+/-- Number of instalments for each answer: month 1 to 3, 4 or 5, 6 to 8, 9 to 11. -/
+def partsFrom (k : Int) : Int := if k = 0 then 4 else if k = 1 then 3 else if k = 2 then 2 else 1
+/-- **Four, three, two or one instalment, equal to within a cent, that add up to the estimate.**
+Law: s. 220.33(1) to (4): "four equal installments", "three equal installments", "two equal installments", "paid in full"; s. 220.241(1): the filing date depends on when the requirement "is first met": after the 3rd and before the 6th month, after the 5th and
+before the 9th, after the 8th and before the 12th; s. 220.24(1): only if "more than $2,500".
+Says: above $2,500 the instalments that exist sum to the estimate exactly, each is within one cent of its equal share, and an instalment beyond the last is zero. At $2,500.00 or below, all are zero.
+Why: a company whose profit comes late in the year pays larger instalments, not more of them; four quarters would leave it short on the first date. Rounding each share by itself can also miss the total by a cent or two.
+Limits: the law gives no date if the requirement is first met in the 12th month. -/
+theorem installment_sum (x k : Int) :
+    (250000 < x → installment.run [x, 1, k] + installment.run [x, 2, k] + installment.run [x, 3, k] + installment.run [x, 4, k] = x ∧
+      (∀ n ∈ [(1 : Int), 2, 3, 4], (n ≤ partsFrom k → x - partsFrom k ≤ partsFrom k * installment.run [x, n, k] ∧ partsFrom k * installment.run [x, n, k] ≤ x + partsFrom k) ∧
+        (partsFrom k < n → installment.run [x, n, k] = 0))) ∧ (x ≤ 250000 → ∀ n, installment.run [x, n, k] = 0) := by
+  have e (n : Int) : installment.run [x, n, k] = if x ≤ 250000 then 0 else if n ≤ partsFrom k then (x * n + partsFrom k / 2) / partsFrom k - (x * (n - 1) + partsFrom k / 2) / partsFrom k else 0 := rfl
+  have p : partsFrom k = 4 ∨ partsFrom k = 3 ∨ partsFrom k = 2 ∨ partsFrom k = 1 := by unfold partsFrom; omega
+  refine ⟨fun h => ?_, fun h n => by rw [e, ite_eq_left h]⟩
+  simp only [e, ite_eq_right (show ¬ x ≤ 250000 by omega), List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq, show (1 : Int) - 1 = 0 from rfl, show (2 : Int) - 1 = 1 from rfl,
+    show (3 : Int) - 1 = 2 from rfl, show (4 : Int) - 1 = 3 from rfl]
+  rcases p with p | p | p | p <;> rw [p] <;> simp <;> omega
+
+/-- **An estimate of $3,600 is $900, $1,200, $1,800 or $3,600 a time.**
+Law: ss. 220.241(1), 220.33(1) to (4).
+Says: the first instalment for each of the four starting periods, and no third instalment for a company that starts in month 6 to 8.
+Why: figures that can be checked in the head. With a calendar year, a company that first expects the tax in August pays $1,800 before October 1 and $1,800 before January 1. -/
+theorem installment_starts : ([0, 1, 2, 3].map fun k => installment.run [360000, 1, k]) = [90000, 120000, 180000, 360000] ∧ installment.run [360000, 2, 2] = 180000 ∧ installment.run [360000, 3, 2] = 0 ∧
+    installment.run [360000, 2, 3] = 0 := by decide +kernel
 
 /-- **Paying 22.5% of the final tax by each date is always enough.**
 Law: s. 220.34(2)(b)1. and (d)2.: the test uses "90 percent" of the tax for the year.
@@ -668,7 +686,7 @@ def LateLeast.params (f : LateLeast) : List Param := [f.rate, f.ceiling, f.least
 /-- `nineDecimals` and `millageScale` are scales, not law; they are listed because the generated Go code names them. -/
 def filingParams : List Param :=
   [nineDecimals, millageScale, interestYear] ++ (interestFirst :: interestRest).flatMap Item.params ++
-  [feeRate, feeLeast, estimateThreshold, estimateParts, estimateShare, estimateInterestRate, estimatePenaltyRate, corpLateRate, corpLateCeiling, corpNoTaxMonthly, corpNoTaxCeiling, rtLateAmount, rtLateDays,
+  [feeRate, feeLeast, estimateThreshold, estimateParts, estimateThree, estimateTwo, estimateShare, estimateInterestRate, estimatePenaltyRate, corpLateRate, corpLateCeiling, corpNoTaxMonthly, corpNoTaxCeiling, rtLateAmount, rtLateDays,
    leasingInitial] ++ stampLate.params ++ grossLate.params ++
   [cap26, cap27, tppNoReturnRate, tppLateRate, tppLateCeiling, tppOmittedRate, discNov, discDec, discJan, discFeb, discMar, discDays, planFirst, planSecond, planThird, lateReal, lateRealLeast,
    lateTangible, reportLlc, reportCorp, reportLp, reportNonprofit, reportSupplement, reportLate, printedLlc, printedLlcLate, printedCorp, printedCorpLate, printedLp, printedLpLate, printedNonprofit]
