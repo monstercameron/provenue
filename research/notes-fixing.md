@@ -4,15 +4,14 @@ While writing `proofs/Agreement` (one restatement of the law for each rule, and 
 here: neither the rule nor the restatement was adapted. Each needs a decision by a person who reads the law. The restatements were written by an agent that had read the rules, so
 this list is no substitute for a specification written from the law alone.
 
-Three repairs of rules (A, B and D) were merged on 2026-12-22, together with eleven new rules for the lines of a return. The restatements of the changed rules were then read again from the passages and not
-from the repaired rules. These five rules still differ. For them the restatement follows the law, has no theorem, and `proofs/Agreement/Open.lean` holds the input: the audit fails as soon as the rule gives the amount
+Four repairs of rules (A, B, D and E) were merged on 2026-12-22, together with eleven new rules for the lines of a return. The restatements of the changed rules were then read again from the passages and not
+from the repaired rules. These four rules still differ. For them the restatement follows the law, has no theorem, and `proofs/Agreement/Open.lean` holds the input: the audit fails as soon as the rule gives the amount
 of the law.
 
 | Rule | Input | Our reading of the law | The rule |
 |---|---|---:|---:|
 | `PensionContributionCredit` | $2,000 contribution, third year, 50 employees | $1,000 | $750 |
 | `FloridaIntangibleTax` | $100,000,000 of new debt, security of $1 billion in Florida and $2 billion elsewhere | $66,666.67 | $66,666.60 |
-| `FishingRodTax` | 100 rods at $90.04 | $900.40 | $900.00 |
 | `ScheduleSeSocialSecurity` | net earnings $399 | $0 | $49 |
 | `ScheduleSeMedicare` | net earnings $399 | $0 | $12 |
 
@@ -34,11 +33,6 @@ of the law.
 - **Worked case.** $100,000,000 of new debt, $1 billion of security in Florida and $2 billion elsewhere. One third of the debt is $33,333,333.33 and the tax **$66,666.67**. The rule: ratio 0.333333, portion
   $33,333,300, tax **$66,666.60**. For ordinary mortgages the difference is below a cent.
 - **Two ways out.** Compute the exact fraction as `ExcessParachutePayment` does, or say where the Department prescribes six decimals. We found no such place in the archive.
-
-## `FishingRodTax` (IRC 4161(a)(1)(B)), `proofs/TaxKernel/Federal/Excise.lean`
-
-- **The law.** 10 percent of the price, at most $10 for each rod. 26 CFR 301.6313-1: "Fractional parts of a cent shall not be disregarded in the computation of taxes."
-- **The rule** rounds the tax of each rod to the cent and multiplies. So did our restatement, until [theorem check 3](theorem-checks/round-03.md) found it. The restatement is corrected, the rule is in the hands of a later repair.
 
 ## `ScheduleSeSocialSecurity` and `ScheduleSeMedicare` (IRC 1402(b)(2)), `proofs/TaxKernel/Federal/Return.lean`
 
@@ -68,6 +62,7 @@ Here the theorem holds, but only because both sides read the law the same way. A
 | `FloridaIntangibleTax` | If a loan replaces an older one and the Florida property is worth less than the debt, the value limits the new part of the debt. | The value limits the whole note first. With $100,000 of debt, $60,000 of it old, and property of $50,000 the tax base is $40,000 or $0. |
 | `FloridaEstimatedTaxInterest` | The rate is an input, as on the form. | s. 220.34(2)(a) prints 12 percent a year. |
 | `ExcessParachutePayment` | The share of the base amount that belongs to one payment is rounded to the cent. | 26 CFR 1.280G-1, A-38, names no rounding. The result differs only when the share ends in exactly half a cent. |
+| `FloridaCardroomAdmissionTax` | The tax of a month is rounded once. | s. 849.086(13)(b) imposes 15 percent "on each person" and names no rounding. 100 admissions at $1.50: $22.50 or, with each person rounded to 23 cents, $23.00. |
 | `SuperfundChemicalTax`, `AlternativeFuelTax` | The user says that a use "qualifies". The rule does not check that the exemption exists for this chemical or fuel. | IRC 4662(b) lists the chemicals for each exemption: cadmium cannot qualify as a fuel. |
 | `HeavyVehicleUseTax` | The tax is suspended for an expected use of exactly 5,000 miles, as 26 CFR 41.4483-3(a) says ("5,000 or fewer miles"). | IRC 4483(d)(1)(A)(i) says "less than 5,000 miles". |
 | `FloridaRentalCarSurcharge` | A member of a car-sharing service who keeps a car for more than 30 days still pays the surcharge. Rule 12A-16.002(4)(b) names no limit. | s. 212.0606(4) says "as provided in subsection (2)", and subsection (2) limits the surcharge to the first 30 days. |
@@ -98,7 +93,7 @@ definition: `BuiltInGainCarriedForward` follows the statute where a regulation a
 
 # What to conclude
 
-- The restatements were written by an agent that had read the rules, and that shows. It found two rules that differ from the law and four categories of one schedule without a printed answer. It repeated at least 14 mistakes that readers of the law without our rules then found. Only an independent specification can earn trust in the reading.
+- The restatements were written by an agent that had read the rules, and that shows. It found two rules that differ from the law and four categories of one schedule without a printed answer. It repeated at least 15 mistakes that readers of the law without our rules then found. Only an independent specification can earn trust in the reading.
 - What the theorems do give: a wrong step in the arithmetic is excluded, and a change to a rule breaks the build until somebody writes down what the law says. That already happened once, when the health coverage payments got the year as an input.
-- The 382 rules with the mark have not been shown to be right. Of 75 theorems drawn at random in [three rounds](theorem-checks), 22 were false as statements about the law, most often because the rule does not ask for a fact that matters. No restatement of a rule can show that.
-- The third round drew after the repairs and found one more mistake that rule and restatement shared (`FishingRodTax`).
+- The 382 rules with the mark have not been shown to be right. Of 100 theorems drawn at random in [four rounds](theorem-checks), 24 were false as statements about the law, most often because the rule does not ask for a fact that matters. No restatement of a rule can show that.
+- Rounds three and four found two more mistakes that rule and restatement shared. `FishingRodTax`, 100 rods at $90.04: $900.40 and not $900.00; both are corrected. `AdditionalMedicareLiability`, $300,000 of wages and net earnings of $399.99 from self-employment: $900.00 and not $903.60; it is in `Open.lean` until repair C.

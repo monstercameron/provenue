@@ -27,11 +27,11 @@ def disputed : List Dispute := [
   ⟨"FederalIncomeTaxWithheldWholeDollars", [0, 52, 0, 0, 0, 0, 0, 10050], 10100, "Pub. 15-T rounds the withheld amount to whole dollars, the rule rounds before it adds the extra amount of Form W-4 line 4(c)"⟩,
   ⟨"SelfEmploymentSocialSecurity", [39999, 0], 0, "IRC 1402(b)(2) leaves out net earnings of less than $400; only SelfEmploymentTax applies this limit"⟩,
   ⟨"SelfEmploymentMedicare", [39999], 0, "IRC 1402(b)(2) leaves out net earnings of less than $400; only SelfEmploymentTax applies this limit"⟩,
+  ⟨"AdditionalMedicareLiability", [30000000, 39999, 0], 90000, "IRC 1402(b)(2) leaves out net earnings of less than $400, and 1401(b)(2) taxes only self-employment income"⟩,
   -- The restatement follows the law and has no theorem.
   ⟨"ScheduleSeSocialSecurity", [39900, 0], 0, "IRC 1402(b)(2) leaves out net earnings of less than $400; ScheduleSeNetEarnings never passes such an amount on, but this rule accepts it"⟩,
   ⟨"ScheduleSeMedicare", [39900], 0, "IRC 1402(b)(2) leaves out net earnings of less than $400; ScheduleSeNetEarnings never passes such an amount on, but this rule accepts it"⟩,
   ⟨"PensionContributionCredit", [200000, 3, 50, 0], 100000, "IRC 45E(f)(2)(A) limits the percentage of the contributions to $1,000, the rule limits the contributions first"⟩,
-  ⟨"FloridaIntangibleTax", [10000000000, 0, 100000000000, 200000000000], 6666667, "s. 199.133(2) taxes the portion that bears the same ratio to the whole as the value in Florida; the rule rounds the ratio to six decimals"⟩,
-  ⟨"FishingRodTax", [9004, 100], 90040, "the tax on a sale of 100 rods is computed with fractions of a cent (26 CFR 301.6313-1) and rounded once, the rule rounds the tax of each rod"⟩]
+  ⟨"FloridaIntangibleTax", [10000000000, 0, 100000000000, 200000000000], 6666667, "s. 199.133(2) taxes the portion that bears the same ratio to the whole as the value in Florida; the rule rounds the ratio to six decimals"⟩]
 
 end Agreement

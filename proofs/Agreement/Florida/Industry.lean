@@ -114,8 +114,9 @@ def Own.slotFees (exempt : Int) : Int := (if Yes exempt then 0 else 200000000) +
 def Own.slotShare (baseTax yearTax facilities : Int) : Int := roundHalfUp (excess baseTax yearTax) facilities
 /-- s. 849.086(13)(a): 5 percent; before July 1, 2026 8 percent. -/
 def Own.cardroomTax (receipts period : Int) : Int := roundHalfUp (receipts * line period [5, 8]) 100
-/-- s. 849.086(13)(b): "15 percent of the admission charge ..., or 10 cents, whichever is greater" for each person; nothing if no admission is charged. -/
-def Own.cardroomAdmission (people charge : Int) : Int := if charge = 0 then 0 else people * atLeast (roundHalfUp (15 * charge) 100) 10
+/-- s. 849.086(13)(b): "15 percent of the admission charge ... or 10 cents, whichever is greater, is imposed on each person"; "only if a separate admission fee is charged". The law rounds nothing, so the
+month is rounded once. In 1/100 cent. -/
+def Own.cardroomAdmission (people charge : Int) : Int := if charge = 0 then 0 else roundHalfUp (people * atLeast (15 * charge) (10 * 100)) 100
 /-- s. 849.086(5)(e): "$1,000 for each table". -/
 def Own.cardroomTables (tables : Int) : Int := 100000 * tables
 
@@ -197,10 +198,7 @@ theorem slotShare_fixed : Fixes slotShare Own.slotShare := by
 theorem cardroomTax_fixed : Fixes cardroomTax.rule Own.cardroomTax := by inputs r p; each_choice p <;> law [Own.cardroomTax]
 theorem cardroomAdmission_fixed : Fixes cardroomAdmission Own.cardroomAdmission := by
   inputs n c; plain [Own.cardroomAdmission]
-  rw [round_scale (n := c * 15000) (n' := 15 * c) (d' := 100) (by decide) (by decide) (by omega)]
-  split
-  · exact Int.mul_zero n
-  · rfl
+  rw [show c * (15000 * 100 / 100000) = 15 * c by omega]
 theorem cardroomTables_fixed : Fixes cardroomTables Own.cardroomTables := by inputs n; law [Own.cardroomTables]
 
 theorem vehicleWarranty_fixed : Fixes vehicleWarranty Own.vehicleWarranty := by inputs n; law [Own.vehicleWarranty]

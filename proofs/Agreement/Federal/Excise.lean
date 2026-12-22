@@ -47,8 +47,11 @@ def Own.gasGuzzler (mpgTenths : Int) : Int :=
 
 /-! ## Air travel and services -/
 
-/-- IRC 4261(a): "7.5 percent of the amount so paid"; (b): $5.30 for each domestic segment in 2026, $5.50 in 2027 (Rev. Proc. 2026-35 sec. 3.48). -/
-def Own.airTicket (fare segments year : Int) : Int := roundHalfUp (75 * fare) 1000 + line year [530, 550] * segments
+/-- IRC 4261(a): "7.5 percent of the amount so paid"; (b): $5.30 for each domestic segment in 2026, $5.50 in 2027 (Rev. Proc. 2026-35 sec. 3.48). (e)(4)(C): "the beginning of the domestic segment"
+decides the year; (D): if the amount is paid "during a calendar year for a domestic segment beginning in a later calendar year", the rate is that of the year of payment. -/
+def Own.airTicket (fare segments paidIn beginsIn : Int) : Int :=
+  let year := if beginsIn > paidIn then paidIn else beginsIn
+  roundHalfUp (75 * fare) 1000 + line year [530, 550] * segments
 /-- IRC 4261(c), Rev. Proc. 2025-32 sec. 4.44: $23.40; departures to and from Alaska and Hawaii $11.70. For 2027 Rev. Proc. 2026-35 sec. 3.48: $24.10 and $12.10. -/
 def Own.airInternational (trips route year : Int) : Int := trips * if year = 0 then line route [2340, 1170] else line route [2410, 1210]
 /-- IRC 4271(a): "6.25 percent". -/
@@ -80,10 +83,9 @@ def Own.ozone (poundHundredths chemical year : Int) : Int :=
 def Own.ozoneProduct (value : Int) : Int := roundHalfUp value 100
 /-- IRC 4161(a)(1) fishing equipment 10 percent, (a)(2) electric motors 3, (a)(3) tackle boxes 3, (b)(1) bows, their parts, quivers and points 11. -/
 def Own.sport (price article : Int) : Int := roundHalfUp (price * line article [10, 3, 3, 11, 11]) 100
-/-- IRC 4161(a)(1)(B): on one rod or pole the 10 percent "shall not exceed $10". 26 CFR 301.6313-1: fractions of a cent count while the tax is computed, so the sale is rounded once. The rule rounds
-the tax of each rod, see `Open.lean`: this one has no theorem. -/
+/-- IRC 4161(a)(1)(B): on one rod or pole the 10 percent "shall not exceed $10". 26 CFR 301.6313-1: "Fractional parts of a cent shall not be disregarded in the computation of taxes", so the sale is
+rounded once. -/
 def Own.fishingRods (price rods : Int) : Int := roundHalfUp (rods * upTo price 10000) 10
-example : Own.fishingRods 9004 100 = 90040 ∧ rod.run [9004, 100] = 90000 := by decide
 /-- Rev. Proc. 2025-32 sec. 4.43: "$0.65 per shaft" for 2026; Rev. Proc. 2026-35 sec. 3.47: "$0.67 per shaft" for 2027. -/
 def Own.arrowShafts (shafts year : Int) : Int := line year [65, 67] * shafts
 /-- IRC 4181: pistols and revolvers 10 percent; other firearms, shells and cartridges 11 percent. 4182(b): none if "purchased with funds appropriated for the military department"; (c): none on a
@@ -142,7 +144,7 @@ theorem truckParts_fixed : Fixes truckParts Own.truckParts := by inputs t; law [
 theorem tires_fixed : Fixes tires Own.tires := by inputs n r k; each_choice k <;> fraction [Own.tires]
 theorem guzzler_fixed : Fixes guzzler Own.gasGuzzler := by inputs m; law [Own.gasGuzzler]
 
-theorem airTicket_fixed : Fixes airTicket Own.airTicket := by inputs f s y; each_choice y <;> law [Own.airTicket]
+theorem airTicket_fixed : Fixes airTicket Own.airTicket := by inputs f s y z; each_choice y <;> each_choice z <;> law [Own.airTicket]
 theorem airInternational_fixed : Fixes airInternational Own.airInternational := by inputs t r y; each_choice y <;> each_choice r <;> law [Own.airInternational]
 theorem airCargo_fixed : Fixes airCargo.rule Own.airCargo := by inputs x; law [Own.airCargo]
 theorem phone_fixed : Fixes phone.rule Own.telephone := by inputs x; law [Own.telephone]
@@ -159,6 +161,9 @@ theorem chemicals_fixed : Fixes chemicalTax Own.chemicals := by
 theorem ozone_fixed : Fixes ozone Own.ozone := by inputs p c y; each_choice c <;> fraction [Own.ozone]
 theorem ozoneProduct_fixed : Fixes ozoneProduct.rule Own.ozoneProduct := by inputs x; law [Own.ozoneProduct]
 theorem sport_fixed : Fixes sport.rule Own.sport := by inputs p a; each_choice a <;> law [Own.sport]
+theorem rod_fixed : Fixes rod Own.fishingRods := by
+  inputs p n; rounding; refine round_scale (by decide) (by decide) ?_
+  rw [show min (p * 10000) (1000 * 100000) = 10000 * upTo p 10000 by unfold upTo; omega]; grind
 theorem arrowShaft_fixed : Fixes arrowShaft Own.arrowShafts := by inputs n y; each_choice y <;> law [Own.arrowShafts]
 theorem guns_fixed : Fixes guns Own.guns := by inputs p a n m; each_choice m <;> each_choice a <;> law [Own.guns]
 theorem nfa_fixed : Fixes nfa.rule Own.nfa := by inputs n e; each_choice e <;> law [Own.nfa]
