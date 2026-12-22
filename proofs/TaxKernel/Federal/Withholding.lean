@@ -325,9 +325,11 @@ theorem boxSingle_not_mono : whBoxSingle.run [10893800] < whBoxSingle.run [10893
 
 /-- **Single, Step 2 checkbox: the drop is never more than 12 cents a year.**
 Law: same schedule.
-Says: if annual wages rise, annual tentative withholding falls by at most 12 cents.
-Why: bounds the practical effect of the irregularity: under one cent on a biweekly paycheck. -/
-theorem boxSingle_almost_mono (x y : Int) (h : x ≤ y) : whBoxSingle.run [x] ≤ whBoxSingle.run [y] + 12 * 100000 := by
+Says: if annual wages rise, annual tentative withholding falls by at most 12 cents. The second part shows a biweekly paycheck: with the box checked and $11 of other yearly income, pay of $4,189.49 has $788.93 withheld and pay of $4,189.50 has $788.92.
+Why: bounds the practical effect of the irregularity. Before rounding, 12 cents a year are under half a cent on a biweekly paycheck. After rounding to the cent this can still show as one whole cent less, as in the example. -/
+theorem boxSingle_almost_mono (x y : Int) (h : x ≤ y) : whBoxSingle.run [x] ≤ whBoxSingle.run [y] + 12 * 100000 ∧
+    federalWithholding.run [418949, 26, 0, 1, 1100, 0, 0, 0] = 78893 ∧ federalWithholding.run [418950, 26, 0, 1, 1100, 0, 0, 0] = 78892 := by
+  refine ⟨?_, by decide +kernel, by decide +kernel⟩
   rw [whBoxSingle, run_schedule, run_schedule]
   simp only [boxSingle, row, List.map, Row.nums, pay]
   omega

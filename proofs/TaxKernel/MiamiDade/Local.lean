@@ -781,15 +781,15 @@ theorem dealerCredit_correct (t : Int) (ht : 0 ≤ t) :
 
 /-- **Surfside caps the operator's 2% at $50 a month; Bal Harbour does not.**
 Law: Surfside Town Code s. 70-115 ("not to exceed $50.00 per monthly remittance per registered business"); Bal Harbour resort tax packet, item 5 (no maximum).
-Says: Surfside's credit is the smaller of $50 and the nearest cent to 2% of the tax, and reaches $50 from $2,499.75 of monthly tax. Bal Harbour's is the same 2%, so the two are equal up to that point and Bal Harbour's
-is never smaller.
-Why: the two codes share most of their wording. Copying one city's rule to the other is wrong for every operator with more than $2,500 of tax a month. -/
+Says: Surfside's credit is the smaller of $50 and the nearest cent to 2% of the tax, and is $50 from $2,499.75 of monthly tax on. Bal Harbour's is the same 2% without the cap. It is larger than Surfside's exactly from $2,500.25 on; up to $2,500.24 both round to the same amount.
+Why: the two codes share most of their wording. Copying one city's rule to the other gives a wrong credit to every operator with at least $2,500.25 of tax a month.
+Limits: the return is filed and paid on time, and the credit is computed on one amount for the month. -/
 theorem operator_credits (t : Int) :
     (∃ k, Nearest k (t * 2000) 100000 ∧ surfCredit.run [t] = min k 5000 ∧ balCredit.rule.run [t] = k) ∧ (surfCredit.run [t] = 5000 ↔ 249975 ≤ t) ∧
-    surfCredit.run [t] ≤ balCredit.rule.run [t] := by
+    (surfCredit.run [t] < balCredit.rule.run [t] ↔ 250025 ≤ t) ∧ surfCredit.run [t] ≤ balCredit.rule.run [t] := by
   have a : surfCredit.run [t] = min ((t * 2000 + 100000 / 2) / 100000) 5000 := rfl
   have b : balCredit.rule.run [t] = (t * 2000 + 100000 / 2) / 100000 := rfl
-  exact ⟨⟨_, halfUp_nearest (t * 2000) 100000 (by decide), a, b⟩, by rw [a]; omega, by rw [a, b]; omega⟩
+  exact ⟨⟨_, halfUp_nearest (t * 2000) 100000 (by decide), a, b⟩, by rw [a]; omega, by rw [a, b]; omega, by rw [a, b]; omega⟩
 
 /-- **Late resort tax: 10%, then another 10% of the tax itself.**
 Law: Surfside Town Code s. 70-117(a), (b): the second penalty applies to an operator who fails to pay "on or before the 30th day following the date on which the tax first became delinquent"; Bal Harbour packet, item

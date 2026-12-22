@@ -380,14 +380,20 @@ def truckParts : Rule :=
     inputs := [amt "partsAndLabor" "Total price of parts and installation in the six months"]
     body := .ifLe (v 0) truckPartsFrom 0 (atRate (v 0) truckPartsRate) }
 
-/-- **Heavy truck tax: 12% of the price to the nearest cent, less the tire tax, never below zero.**
-Law: IRC 4051(a)(1): "12 percent of the amount for which the article is so sold"; 4051(d): the tire tax is "allowed as a credit".
-Says: with t the nearest cent to 12% of the price, the tax is t minus the tire tax, or zero if the tire tax is larger; a dollar of tire tax never saves more than a dollar.
-Why: the credit is taken off the tax, not off the price. Deducting it from the price would lose 88% of it. -/
+/-- **Heavy truck tax: 12% of the price, or of the price plus 4%, less the tire tax, never below zero.**
+Law: IRC 4051(a)(1): "12 percent of the amount for which the article is so sold"; 4051(d): the tire tax is "allowed as a credit". IRC 4052(b) and Publication 510, Presumptive retail sales price: "The presumed markup percentage to be used for trucks and truck-tractors is 4%."
+Says: let t be the nearest cent to 12% of the price, and m the nearest cent to 12.48%, which is 12% of the price plus 4%. Without the markup the tax is t minus the tire tax, with the markup m minus the tire tax, or zero if the tire tax is larger. In both cases a dollar of tire tax never saves more than a dollar.
+A price of $100,000 with the markup and no tire tax costs $12,480.
+Why: the credit is taken off the tax, not off the price. Deducting it from the price would lose 88% of it. The markup applies to some sales by a maker or importer and is easy to forget; without it the example would come out at $12,000.
+Limits: whether the markup applies is an input. -/
 theorem truckSale_correct (p c : Int) (hp : 0 ≤ p) (hc : 0 ≤ c) :
-    ∃ t, Nearest t (p * 12000) 100000 ∧ truckSale.run [p, c, 0] = max 0 (t - c) ∧ truckSale.run [p, 0, 0] = t ∧ truckSale.run [p, 0, 0] - c ≤ truckSale.run [p, c, 0] := by
+    ∃ t m, Nearest t (p * 12000) 100000 ∧ Nearest m (p * 12480) 100000 ∧ truckSale.run [p, c, 0] = max 0 (t - c) ∧ truckSale.run [p, c, 1] = max 0 (m - c) ∧
+      truckSale.run [p, 0, 0] = t ∧ truckSale.run [p, 0, 1] = m ∧ truckSale.run [p, 0, 0] - c ≤ truckSale.run [p, c, 0] ∧ truckSale.run [p, 0, 1] - c ≤ truckSale.run [p, c, 1] ∧
+      truckSale.run [10000000, 0, 1] = 1248000 := by
   have e : ∀ c, truckSale.run [p, c, 0] = max 0 ((p * 12000 + 100000 / 2) / 100000 - c) := fun _ => rfl
-  refine ⟨(p * 12000 + 100000 / 2) / 100000, halfUp_nearest _ 100000 (by decide), e c, ?_, ?_⟩ <;> simp only [e] <;> omega
+  have f : ∀ c, truckSale.run [p, c, 1] = max 0 ((p * 12480 + 100000 / 2) / 100000 - c) := fun _ => rfl
+  refine ⟨(p * 12000 + 100000 / 2) / 100000, (p * 12480 + 100000 / 2) / 100000, halfUp_nearest _ 100000 (by decide), halfUp_nearest _ 100000 (by decide), e c, f c, ?_, ?_, ?_, ?_, by decide +kernel⟩ <;>
+    simp only [e, f] <;> omega
 
 /-- **Truck parts: the $1,000 allowance is a cliff, not a deduction.**
 Law: IRC 4051(b)(2)(B): no tax if the total "does not exceed $1,000"; Publication 510 example: $850 and $300 of parts, "Tax of $138 (12% of $1,150)".

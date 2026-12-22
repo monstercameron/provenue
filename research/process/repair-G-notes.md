@@ -111,3 +111,17 @@ A script looked up all 77 quoted passages in the named files; none is missing. *
 - Already used by the comparison or by older theorems: Publications 15, 15-A, 505, 510 and 542, the instructions of Forms 8959 and 940, DR-15N, DR-145, the GT-8000 series.
 
 **Limits.** The search was done by one reader with text searches; an example that uses neither the word nor a table heading can have been missed. An example checks one point of a rule, not the rule.
+
+## 3. The five small findings of theorem round 5
+
+No rule changed; the theorems and their texts did.
+
+| Theorem | Finding | Repair |
+|---|---|---|
+| `receipt_steps` | said nothing: the step came from the rule's own table, so a wrong tariff would have passed | the size column of the schedule of 2012 is copied into `printedSteps`, by the name of the category, and all 91 categories are compared with it. A contractor's eleventh employee costs $3.00 in a city, not the $4.50 of an office |
+| `operator_credits` | the text gave the wrong edge | the two credits differ exactly from $2,500.25 of monthly tax on; this is now proved, not only said |
+| `citrus_correct` | said "any other fruit" but covered some combinations | all eight combinations of fruit and use, by box and by weight |
+| `truckSale_correct` | the 4% markup was not covered | both cases are proved; $100,000 with the markup costs $12,480 |
+| `boxSingle_almost_mono` | "under one cent" is true only before rounding | the text says so, and an example is proved: pay of $4,189.49 has $788.93 withheld, pay of $4,189.50 has $788.92 |
+
+`printedSteps` was copied by the same reader who wrote the theorem. The amounts were read from the archived text with a script; names that the print breaks over two lines were completed by hand. No second person has checked it.
