@@ -34,6 +34,10 @@ negative; the floor stands on line 13. The amount was right for line 13 and no t
 dollar above the limit: they compared in cents and refused, we compared in the whole dollars of the form and answered. Review 009 found that they were right, because the money above the limit is real. Version 4 compares in cents and
 refuses all 11. One case is left. It has a profit of one cent: they work out a return of zeros, we refuse because there is no profit. Its author got the IRS forms, some of them drafts, and a brief ([brief](blind3/BRIEF.md), [notes](blind3/notes.md)).
 
+**Correction ([review 014](../../research/reviews/014-freelancer-v4.md)).** "In cents" holds for the money paid in and for the limit of $72,000. The limit by earned income is still worked out from earnings in whole dollars, so an excess of a few cents can
+pass and a contribution at the exact limit can be refused. The review names two more people with a wrong tax and no question that stops them: work for a company related to a former employer ($3,377 too low), and a plan whose own ceiling is below the legal one.
+It also found that a stepsibling who is a qualifying child can be missed. These points are open.
+
 **What is compared.** In `blind/`, two of the 22 comparisons look at the same row (the business deduction stands on two forms), so 21 of the 30 rows are covered by the blind calculator. The amounts typed in, one sum and the
 rows of the two new deductions are not; `blind3/` covers them. The program that drew the 3,000 cases was not kept, only the cases. The first author got a brief that named most of the method, so the calculators are separate, but not
 independent in every choice.

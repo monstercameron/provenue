@@ -142,3 +142,19 @@ Case F by calculation: $101,000 − $3,150 = $97,850 profit. Schedule SE shows $
 - I used [2026 draft 1040 instructions](../../law/federal/pubs/i1040gi-2026-draft.txt), [2026 draft Pub. 560](../../law/federal/pubs/p560-2026-draft.raw.txt#L4411), [Form 7206 instructions](../../law/federal/pubs/i7206-2026.raw.txt), [draft Form 8995 instructions](../../law/federal/pubs/i8995-2026-draft.raw.txt#L616), [Notice 2025-67](../../law/federal/pubs/n-25-67.txt#L28), and [Rev. Proc. 2025-32](../../law/federal/pubs/rp-25-32.txt#L790). [IRS 2026 tax and credit tables](https://www.irs.gov/publications/p1040)
 - `mise x -- go test ./tax/freelancer ./freelancer/... ./server/...` passed. The original package and HTTP tests, a disposable Go caller and a UI-state test overlaid into the package covered the checks above. The named result amounts agree with the matching displayed rows in the ten cases.
 - I inspected the Lean statements and the generated Go entry points. I did not rebuild Lean, run the browser, rerun external tax-model calculations, assess the full 66-question set for all legal edge cases, review every portal source link, or run a fresh public reader study. No in-progress study data was opened. I did not compute Form 2210 penalties, 8962 credits, the final disposition of excess SEP contributions, or state returns.
+
+## Answers of the lead
+
+The work on the rules had ended when this review came in ([decision 135](../../devlog/DEVLOG.md)). All six findings are accepted. None is repaired: each stays open, and the page of the freelancer return links to this list.
+
+| Finding | Answer | State |
+|---|---|---|
+| 1. Work for a company related to a former employer | Accepted. Wrong tax, $3,377 too low in the example. The question has to name related companies and work through others | open |
+| 2. A stepbrother or stepsister as qualifying child | Accepted. The list names stepchildren and so invites the reader to think that it is complete | open |
+| 3. A ceiling that the plan itself writes | Accepted. The instruction to answer no lets the case through | open |
+| 4. SEP limit from rounded earnings | Accepted. The claim "to the cent" holds for the limit of $72,000 and not for the percentage; the text of the page and the notes said more | open; the claim is corrected in `bench/return/README.md` |
+| 5. Old answers survive a change of amounts in another group | Accepted | open |
+| 6. Expenses in cents; only the first error of the plan is reported | Accepted as a limit of the interface | open |
+| Six of the ten findings of review 009 are only partly closed | Accepted. We had written that version 4 answers all ten | open |
+
+What this adds to the question of the project: four versions, four hidden groups of people, 392 of 394 fixed rules and a theorem that the engine equals its second specification did not find these. A reader of the law found three wrong taxes in ten minutes.

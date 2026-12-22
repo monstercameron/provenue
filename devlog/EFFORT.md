@@ -8,7 +8,7 @@ language model use is billed; "read again" is earlier context sent along with ea
 
 | Agent | Start | End | Minutes | Model requests | Tool calls | Tokens written | New tokens read | Tokens read again |
 |---|---|---|---:|---:|---:|---:|---:|---:|
-| Lead | 09:03 | 16:07 | 424 | 996 | 1980 | 1,279,259 | 4,553,579 | 225,078,519 |
+| Lead | 09:03 | 16:13 | 430 | 1018 | 2035 | 1,320,279 | 4,691,211 | 229,578,174 |
 | Research: federal | 09:05 | 09:30 | 24 | 64 | 237 | 144,866 | 848,870 | 10,977,559 |
 | Research: Florida | 09:06 | 09:29 | 24 | 68 | 238 | 122,434 | 979,012 | 14,126,429 |
 | Research: Miami-Dade | 09:06 | 09:28 | 22 | 49 | 218 | 87,812 | 560,614 | 9,177,431 |
@@ -29,33 +29,33 @@ language model use is billed; "read again" is earlier context sent along with ea
 | Other | 11:49 | 11:51 | 1 | 5 | 10 | 13,266 | 72,941 | 333,350 |
 | Other | 11:49 | 11:52 | 3 | 10 | 17 | 20,380 | 90,078 | 859,146 |
 | Other | 11:49 | 11:53 | 4 | 18 | 23 | 52,553 | 152,554 | 2,345,859 |
-| Lead | 12:08 | 12:15 | 8 | 45 | 44 | 95,108 | 231,954 | 7,649,316 |
-| Lead | 12:08 | 12:14 | 6 | 45 | 47 | 79,692 | 195,163 | 6,712,584 |
-| Lead | 12:08 | 12:14 | 6 | 13 | 28 | 38,830 | 147,542 | 1,637,009 |
-| Lead | 12:08 | 12:14 | 6 | 9 | 26 | 39,392 | 151,430 | 1,063,965 |
-| Lead | 12:14 | 12:19 | 5 | 20 | 70 | 36,006 | 276,544 | 4,299,896 |
-| Lead | 12:14 | 12:18 | 4 | 15 | 76 | 23,851 | 262,022 | 2,828,176 |
-| Lead | 12:15 | 12:19 | 3 | 13 | 57 | 21,596 | 266,182 | 2,427,430 |
-| Lead | 12:16 | 12:22 | 6 | 19 | 89 | 35,491 | 291,811 | 4,054,421 |
-| Lead | 12:19 | 12:27 | 8 | 65 | 132 | 101,327 | 247,120 | 12,199,472 |
-| Lead | 12:19 | 12:26 | 7 | 34 | 33 | 89,764 | 212,638 | 5,341,549 |
-| Lead | 12:19 | 12:28 | 9 | 29 | 31 | 115,033 | 222,203 | 5,176,719 |
+| Experiment participant, judge or other agent | 12:08 | 12:15 | 8 | 45 | 44 | 95,108 | 231,954 | 7,649,316 |
+| Experiment participant, judge or other agent | 12:08 | 12:14 | 6 | 45 | 47 | 79,692 | 195,163 | 6,712,584 |
+| Experiment participant, judge or other agent | 12:08 | 12:14 | 6 | 13 | 28 | 38,830 | 147,542 | 1,637,009 |
+| Experiment participant, judge or other agent | 12:08 | 12:14 | 6 | 9 | 26 | 39,392 | 151,430 | 1,063,965 |
+| Experiment participant, judge or other agent | 12:14 | 12:19 | 5 | 20 | 70 | 36,006 | 276,544 | 4,299,896 |
+| Experiment participant, judge or other agent | 12:14 | 12:18 | 4 | 15 | 76 | 23,851 | 262,022 | 2,828,176 |
+| Experiment participant, judge or other agent | 12:15 | 12:19 | 3 | 13 | 57 | 21,596 | 266,182 | 2,427,430 |
+| Experiment participant, judge or other agent | 12:16 | 12:22 | 6 | 19 | 89 | 35,491 | 291,811 | 4,054,421 |
+| Experiment participant, judge or other agent | 12:19 | 12:27 | 8 | 65 | 132 | 101,327 | 247,120 | 12,199,472 |
+| Experiment participant, judge or other agent | 12:19 | 12:26 | 7 | 34 | 33 | 89,764 | 212,638 | 5,341,549 |
+| Experiment participant, judge or other agent | 12:19 | 12:28 | 9 | 29 | 31 | 115,033 | 222,203 | 5,176,719 |
 | Other | 12:20 | 12:25 | 6 | 25 | 46 | 52,055 | 232,620 | 3,613,137 |
-| Lead | 12:22 | 12:36 | 13 | 48 | 47 | 129,481 | 226,151 | 9,350,139 |
-| Lead | 12:26 | 12:37 | 11 | 24 | 23 | 147,014 | 243,444 | 4,187,492 |
-| Lead | 12:27 | 12:35 | 7 | 31 | 59 | 92,515 | 192,804 | 4,631,384 |
-| Lead | 12:29 | 12:36 | 8 | 35 | 48 | 96,042 | 198,943 | 5,438,505 |
-| Lead | 12:35 | 12:44 | 9 | 35 | 38 | 112,600 | 223,327 | 6,593,033 |
-| Lead | 12:36 | 12:46 | 10 | 53 | 53 | 130,230 | 287,295 | 10,193,399 |
-| Lead | 12:36 | 12:44 | 7 | 46 | 48 | 94,788 | 225,502 | 7,444,261 |
-| Lead | 12:38 | 12:48 | 10 | 30 | 29 | 120,087 | 210,376 | 5,394,486 |
+| Experiment participant, judge or other agent | 12:22 | 12:36 | 13 | 48 | 47 | 129,481 | 226,151 | 9,350,139 |
+| Experiment participant, judge or other agent | 12:26 | 12:37 | 11 | 24 | 23 | 147,014 | 243,444 | 4,187,492 |
+| Experiment participant, judge or other agent | 12:27 | 12:35 | 7 | 31 | 59 | 92,515 | 192,804 | 4,631,384 |
+| Experiment participant, judge or other agent | 12:29 | 12:36 | 8 | 35 | 48 | 96,042 | 198,943 | 5,438,505 |
+| Experiment participant, judge or other agent | 12:35 | 12:44 | 9 | 35 | 38 | 112,600 | 223,327 | 6,593,033 |
+| Experiment participant, judge or other agent | 12:36 | 12:46 | 10 | 53 | 53 | 130,230 | 287,295 | 10,193,399 |
+| Experiment participant, judge or other agent | 12:36 | 12:44 | 7 | 46 | 48 | 94,788 | 225,502 | 7,444,261 |
+| Experiment participant, judge or other agent | 12:38 | 12:48 | 10 | 30 | 29 | 120,087 | 210,376 | 5,394,486 |
 | Other | 13:04 | 13:19 | 14 | 34 | 93 | 62,303 | 229,742 | 6,567,971 |
 | Other | 13:07 | 13:16 | 10 | 23 | 78 | 46,883 | 221,104 | 4,279,264 |
-| Lead | 14:35 | 14:37 | 2 | 8 | 7 | 18,681 | 66,662 | 466,333 |
-| Lead | 16:00 | 16:03 | 2 | 5 | 10 | 23,770 | 88,455 | 323,068 |
-| **Sum** | | | 943 | 2402 | 5320 | 4,933,539 | 18,064,793 | 479,921,635 |
+| Experiment participant, judge or other agent | 14:35 | 14:37 | 2 | 8 | 7 | 18,681 | 66,662 | 466,333 |
+| Experiment participant, judge or other agent | 16:00 | 16:03 | 2 | 5 | 10 | 23,770 | 88,455 | 323,068 |
+| **Sum** | | | 949 | 2424 | 5375 | 4,974,559 | 18,202,425 | 484,421,290 |
 
-From first message to the last measurement: 424 minutes. Agents worked in parallel, so the sum is larger.
+From first message to the last measurement: 430 minutes. Agents worked in parallel, so the sum is larger.
 
 ## Everything, by model
 
@@ -63,34 +63,34 @@ The agents that worked in a checkout of their own, or for another provider, are 
 
 | Model | Sessions | Hours | Model requests | Tool calls | Tokens written | New tokens read | Tokens read again |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| lead and its direct agents | 45 | 15.7 | 2,402 | 5,320 | 4,933,539 | 18,064,793 | 479,921,635 |
-| claude-opus-5-6 | 17 | 17.7 | 1,735 | 4,692 | 3,023,077 | 16,862,173 | 364,429,507 |
+| lead and its direct agents | 45 | 15.8 | 2,424 | 5,375 | 4,974,559 | 18,202,425 | 484,421,290 |
+| claude-opus-5-6 | 17 | 17.9 | 1,744 | 4,704 | 3,027,182 | 16,876,320 | 366,936,665 |
 | gpt-6.3-astra | 25 | 7.2 | 1,999 | 1,953 | 846,764 | 5,125,991 | 235,530,296 |
-| gpt-6.2-sol | 21 | 5.0 | 930 | 908 | 573,972 | 3,316,984 | 134,168,226 |
+| gpt-6.2-sol | 21 | 5.1 | 941 | 916 | 585,488 | 3,333,227 | 136,247,337 |
 | claude-sonnet-5-6 | 4 | 0.6 | 208 | 351 | 241,582 | 1,316,271 | 44,846,509 |
-| **All** | 112 | 46.3 | 7,274 | 13,224 | 9,618,934 | 44,686,212 | 1,258,896,173 |
+| **All** | 112 | 46.6 | 7,316 | 13,299 | 9,675,575 | 44,854,234 | 1,267,982,097 |
 
 ## Size
 
 | Part | Files | Lines |
 |---|---:|---:|
-| Lean: rules, constants and theorems | 54 | 19,097 |
+| Lean: rules, constants and theorems | 54 | 19,098 |
 | Lean: language, soundness, printer, checks | 14 | 1,352 |
 | Go printed from Lean | 10 | 28,516 |
 | Go by hand: kernel support | 5 | 1,147 |
 | Go by hand: business layer | 7 | 945 |
 | Go by hand: API and server | 10 | 1,224 |
 | Go by hand: portal | 24 | 3,839 |
-| Go by hand: benchmarks | 37 | 5,885 |
-| Python tools | 37 | 3,043 |
+| Go by hand: benchmarks | 38 | 6,205 |
+| Python tools | 41 | 3,563 |
 
-The generated Go holds 394 rules. Without range checks, comments and the registry it is 8,602 lines of formulas and constants, against 20,449 lines of Lean: about 2.4 lines of Lean for each line of logic.
+The generated Go holds 394 rules. Without range checks, comments and the registry it is 8,602 lines of formulas and constants, against 20,450 lines of Lean: about 2.4 lines of Lean for each line of logic.
 
 ## Devlog
 
 | Entry type | Entries |
 |---|---:|
-| RESULT | 63 |
+| RESULT | 65 |
 | DECISION | 26 |
 | PROBLEM | 18 |
 | FINDING | 16 |
@@ -504,3 +504,8 @@ The generated Go holds 394 rules. Without range checks, comments and the registr
 - 16:04: Theorem check round 09: 3 false, 1 scope, 1 text, 1 empty, 19 hold
 - 16:04: Merge theorem round 09
 - 16:05: Theorem round 09 answered: 54 of 225 false in nine rounds
+- 16:05: Repair outside comparison and year checks from review 012
+- 16:08: Work on the rules ends; effort of all agents by model
+- 16:08: Merge the repaired outside comparison (review 012)
+- 16:09: Review freelancer v4 against archived law and ten returns
+- 16:09: Merge branch 't3/review-freelancer-v4'

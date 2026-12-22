@@ -1383,3 +1383,17 @@ Stopped before a result: repair H (160 gaps of the Florida ledger), repair K (fe
 Mistake: the lead cancelled the second order of repair I and with it the first, which was in its last merge. Restarted for the hand-in.
 Finished and merged before the report: repair I (first order), business layer (current hand-in), repair J (outside comparison), review 014 (freelancer version 4).
 What stays open is known and listed: the gaps in `research/ledger/`, the findings of round 9, the ten repairs of review 013. They are results of the experiment and stay visible.
+
+### 136 · 2026-12-22 16:10:19 · RESULT · Review 014 (freelancer version 4): six findings, all accepted, none repaired
+
+Reviewer: gpt-6.2-sol, about ten minutes. Four of the ten findings of review 009 are closed, six only partly; we had written that version 4 answers all ten.
+New: work for a company related to a former employer gives $22,366 of tax instead of $25,743; a stepsibling as qualifying child can be missed (credit of $2,600); a plan with a lower ceiling of its own is let through;
+the SEP limit by percentage is worked out from whole-dollar earnings, so "to the cent" was only half true. 300 amounts of ten returns worked out by hand agree with the page.
+Not repaired, because the work on the rules has ended. The page names the open points and links to the review; bench/return/README.md has a correction.
+
+### 137 · 2026-12-22 16:10:19 · RESULT · Repair J merged: the outside comparison notices 62 of 75 planted errors, before 48
+
+Author: gpt-6.2-sol, on the findings of review 012. The report now separates rows from a rule's own source (18,394 of 26,845): 8,283 independent and undisputed rows reach 58 rules, 32 of them with three rows or fewer.
+Noticed plants: 48 with the old adapters, 50 after their repair, 52 with new edge cases, 62 with a check on the exact number of matches. The author had the 75 plants in view, so 62 is not a new measurement.
+The $7.69 is settled in our favour by s. 212.05(1)(h)1: the tax of an amusement machine is taken out of the receipts. The expected value of the other project stays as it is and counts as a difference.
+Three of the reviewer's own rows were sorted wrongly (Form 2290, Form 720, tiered oil); corrected by the author and accepted.

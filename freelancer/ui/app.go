@@ -75,7 +75,8 @@ func about() h.Node {
 			part("Tested, not proved", "This page: how it reads your amounts, which answers it sends to the engine, and how it shows the result. This is ordinary Go code, written by hand, with tests.",
 				"The engine also relies on your amounts and answers. It cannot see whether they are true. In a test with 240 invented people, 3 of the 180 people that it should refuse got a result. For one of them the result was right. For the other two it was wrong, because no question made them mention the fact that mattered."),
 			part("Not done", "No tax professional has reviewed the rules or this page. Two parts of the return follow drafts of the IRS that are marked “not for filing”, because nothing final exists for 2026 yet: the business income deduction (Form 8995) and the worksheet for the SEP limit (Publication 560). Their amounts come from final sources.",
-				"State and local taxes are left out.")),
+				"A last review found wrong amounts that are not repaired: work for a company that is related to a former employer, a retirement plan with a lower limit of its own, and a contribution a few cents above the limit. It also found that a stepbrother or stepsister who counts as a qualifying child can be missed. State and local taxes are left out.")),
 		h.P(small, h.T("Everything runs in your browser. The page stores nothing and sends nothing. "),
-			h.A(textLink, h.Href(repository+"/tree/main/freelancer"), h.T("How this page is built")), h.T(".")))
+			h.A(textLink, h.Href(repository+"/tree/main/freelancer"), h.T("How this page is built")), h.T(". "),
+			h.A(textLink, h.Href(repository+"/blob/main/research/reviews/014-freelancer-v4.md"), h.T("What the last review found")), h.T(".")))
 }
