@@ -770,3 +770,11 @@ Rejected: (a) repairing only the 40 wrong results: the silent conditions are the
 Lean builds of all agents share one lock file, because memory allows only one or two at a time (about 10 GB free).
 
 At the same time adversarial review 005 has started: the proved business layer and the conditions, by a model of another provider than the author's.
+
+### 074 · 2026-12-22 12:37:43 · DECISION · A second standing reviewer: are the theorems true of the law?
+
+Asked for by the project owner: every 30 minutes, an adversarial agent checks whether theorems are wrong against the law. It works beside the general review.
+
+How: `tools/drawtheorems.py` draws 25 theorems at random from those that cite a law and have not been judged; the reviewer starts from the statute, works an input by hand and compares it with what the theorem forces. Verdicts: false, scope, text, empty, holds, unclear. Order: `research/process/theorem-law-task.md`. A random draw without repetition gives an error rate for all theorems, which a reviewer's free choice would not. Provider and model rotate.
+
+The rule will be written into AGENTS.md after the last run of the law-change experiment, because the participants see that file and it must stay the same for all of them.
