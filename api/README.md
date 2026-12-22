@@ -38,7 +38,7 @@ flag, a `conditionStatus` and a notice in plain words.
 | `conditionStatus` | `notice` |
 |---|---|
 | `conditions_satisfied` | All applicable recorded conditions were satisfied. |
-| `no_conditions_recorded` | No conditions recorded for this rule. |
+| `no_conditions_recorded` | We have not recorded any condition for this rule. It can still have exceptions that nobody asks about here. |
 | `formula_only` | Formula value only. This does not establish the tax. |
 
 Example using the current question IDs for the $100,000 boat sale from review 010.

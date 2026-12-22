@@ -84,7 +84,7 @@ func TestRulePages(t *testing.T) {
 			t.Errorf("%s: status %d", r.Name, code)
 		}
 		asks := len(r.Conditions) > 0
-		for text, want := range map[string]bool{"Result: ": false, `"example":`: false, "Does this rule apply?</h2>": asks, "No conditions recorded for this rule.": !asks, "Answer the questions first": hasOpen(r)} {
+		for text, want := range map[string]bool{"Result: ": false, `"example":`: false, "Does this rule apply?</h2>": asks, "We have not recorded any condition for this rule. It can still have exceptions that nobody asks about here.": !asks, "Answer the questions first": hasOpen(r)} {
 			if strings.Contains(body, text) != want {
 				t.Errorf("%s has %d conditions: the page contains %q: %v, want %v", r.Name, len(r.Conditions), text, !want, want)
 			}

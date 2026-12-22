@@ -67,7 +67,7 @@ func (l *conditionList) bind(r api.Rule, f *ruleInputs) {
 
 func (l *conditionList) node(ctx context.Context) h.Node {
 	if len(l.conditions) == 0 {
-		return h.P(small, h.T("No conditions recorded for this rule."))
+		return h.P(small, h.T("We have not recorded any condition for this rule. It can still have exceptions that nobody asks about here."))
 	}
 	items := []h.Item{formStyle, h.Aria("label", "Does this rule apply?"), h.H2(h2Style, h.T("Does this rule apply?")),
 		h.P(small, h.T("Answer each question for the choices above. A no means this rule cannot give your tax."))}

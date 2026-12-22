@@ -97,7 +97,7 @@ func TestConditionIDsAcrossRegistryEdits(t *testing.T) {
 func TestReviewNoConditionsRecorded(t *testing.T) {
 	call := start(t)
 	in := api.EvalRequest{Rule: "FutaTaxYear", Args: []int64{100_000, 0}}
-	if code, raw := call("rules.eval", in, nil); code != 200 || !strings.Contains(raw, "No conditions recorded for this rule.") {
+	if code, raw := call("rules.eval", in, nil); code != 200 || !strings.Contains(raw, "We have not recorded any condition for this rule. It can still have exceptions that nobody asks about here.") {
 		t.Errorf("got %d %s, want a result with no recorded conditions", code, raw)
 	}
 }

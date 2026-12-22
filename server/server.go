@@ -142,7 +142,7 @@ func evalRule(_ context.Context, in api.EvalRequest) (api.EvalResponse, error) {
 		out.Notice = "Formula value only. This does not establish the tax."
 	case len(rule.Conditions) == 0:
 		out.ConditionStatus = api.NoConditionsRecorded
-		out.Notice = "No conditions recorded for this rule."
+		out.Notice = "We have not recorded any condition for this rule. It can still have exceptions that nobody asks about here."
 	default:
 		if err := checkConditions(rule, in); err != nil {
 			return api.EvalResponse{}, err
