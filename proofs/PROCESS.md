@@ -10,12 +10,12 @@ This page describes the process we want. Step by step, on 2026-12-22:
 
 | Step | State |
 |---|---|
-| 1 Blind lists of facts | written for 322 rules; the comparison with our rules is under way |
-| 2 Inputs and conditions | 62 conditions with passages, asked by the portal; most rules have none yet |
-| 3 Second specifications | twenty hard rules by an earlier method. By this one: the self-employment tax, proved equal only with five exceptions switched off, so no rule has the mark yet. [Instructions for authors](Spec/README.md) |
-| 4 Theorem that fixes the answer | 365 of 380 rules, by our own restatement in `proofs/Agreement/`. In 13 others rule and restatement share a mistake that somebody else found, and two have no theorem ([notes](../research/notes-fixing.md)) |
+| 1 Blind lists of facts | written for 322 rules and compared: at least 40 rules gave a wrong amount for some real case. Three of four parts of the repairs are done |
+| 2 Inputs and conditions | 711 conditions with passages on 246 of 391 rules. The page of a rule asks them. The business pages and the API still give amounts without them (review 005); the freelancer return refuses without its answers |
+| 3 Second specifications | twenty hard rules by an earlier method, and the freelancer return by somebody who had not seen ours. By the method of this page: the self-employment tax, proved equal only with five exceptions switched off, so no rule has the mark yet ([instructions for authors](Spec/README.md)). The restatements of the next step are by the same project and do not count here |
+| 4 Theorem that fixes the answer | 382 of 391 rules, by our own restatement in `proofs/Agreement/`. In eight others we know an input for which rule and law differ, and one answers where the law prints no amount ([notes](../research/notes-fixing.md)) |
 | 5 Official answers held back | done for the outside comparison; it reaches 59 rules |
-| 6 Way to the rule | proved plans for city, period and totals; the calendar of due dates is ordinary code |
+| 6 Way to the rule | proved plans for city, period and totals. They left out questions too (review 005). The calendar of due dates is ordinary code |
 | 7 Ambiguities | started |
 | 8 Professional review | nobody yet |
 

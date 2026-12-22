@@ -4,9 +4,9 @@ package server
 import (
 	"context"
 	"errors"
+	"fmt"
 	"log/slog"
 	"net/http"
-	"strings"
 	"time"
 
 	"github.com/monstercameron/GoWebFrameWerks/rpc"
@@ -82,8 +82,8 @@ func describe(r kernel.Rule) api.Rule {
 	out := api.Rule{Name: r.Name, Title: r.Title, Jurisdiction: r.Jurisdiction, Category: r.Category, Unit: r.Unit, Doc: r.Doc, Law: r.Law}
 	for _, in := range r.Inputs {
 		ri := api.RuleInput{Name: in.Name, Unit: in.Unit, Min: in.Min, Max: in.Max, Doc: in.Doc}
-		if labels, ok := strings.CutPrefix(in.Unit, "choice:"); ok {
-			ri.Unit, ri.Choices = "choice", strings.Split(labels, ",")
+		if labels := in.Options(); labels != nil {
+			ri.Unit, ri.Choices = "choice", labels
 		}
 		out.Inputs = append(out.Inputs, ri)
 	}
@@ -114,8 +114,40 @@ func evalRule(_ context.Context, in api.EvalRequest) (api.EvalResponse, error) {
 	if err != nil {
 		return api.EvalResponse{}, err
 	}
+	if err := checkChoices(r, in); err != nil {
+		return api.EvalResponse{}, err
+	}
 	v, err := r.Eval(in.Args...)
 	return api.EvalResponse{Value: v, Unit: r.Unit}, asStatus(err)
+}
+
+// checkChoices refuses a choice that comes as a bare number or whose label means another number in this rule.
+func checkChoices(r kernel.Rule, in api.EvalRequest) error {
+	bad := func(code, text string, args ...any) error {
+		return rpc.Error(http.StatusUnprocessableEntity, code, fmt.Sprintf(text, args...))
+	}
+	named := 0
+	for i, input := range r.Inputs {
+		if input.Options() == nil || i >= len(in.Args) {
+			continue
+		}
+		label, ok := in.Choices[input.Name]
+		if !ok {
+			return bad("choice_missing", "%s: name the choice %q in choices; its number has another meaning in other rules", r.Name, input.Name)
+		}
+		named++
+		n, err := input.Option(label)
+		if err != nil {
+			return bad("choice_unknown", "%s: %v", r.Name, err)
+		}
+		if n != in.Args[i] {
+			return bad("choice_mismatch", "%s: %s %q has the number %d here, not %d", r.Name, input.Name, label, n, in.Args[i])
+		}
+	}
+	if named != len(in.Choices) {
+		return bad("choice_unknown", "%s: choices holds a name that is not a choice of this rule", r.Name)
+	}
+	return nil
 }
 
 func explainRule(_ context.Context, in api.ExplainRequest) (api.ExplainResponse, error) {

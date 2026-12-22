@@ -3,6 +3,9 @@
 package api
 
 import (
+	"fmt"
+	"slices"
+
 	"github.com/monstercameron/GoWebFrameWerks/rpc"
 	"github.com/monstercameron/provenue/explain"
 	"github.com/monstercameron/provenue/tax"
@@ -60,6 +63,38 @@ type RuleList struct {
 type EvalRequest struct {
 	Rule string  `json:"rule"`
 	Args []int64 `json:"args"`
+	// Choices repeats every choice input by the label that Args means. The same number can stand for another city in another rule, so a number alone is
+	// refused.
+	Choices map[string]string `json:"choices,omitempty"`
+}
+
+// Choose returns the number of a label in one choice input of this rule. A program that carries a choice from one rule to another carries the label and asks
+// each rule for its own number.
+func (r Rule) Choose(input, label string) (int64, error) {
+	for _, in := range r.Inputs {
+		if in.Name == input && len(in.Choices) > 0 {
+			if i := slices.Index(in.Choices, label); i >= 0 {
+				return int64(i), nil
+			}
+			return 0, fmt.Errorf("%s: %s has no choice %q", r.Name, input, label)
+		}
+	}
+	return 0, fmt.Errorf("%s has no choice input %q", r.Name, input)
+}
+
+// Eval builds the request for a rule at one point, with the labels of its choices. The numbers in args must come from this rule's own lists, as those of a form
+// built from r do, or from Choose: a number taken from another rule would get this rule's label and pass the check of the server.
+func Eval(r Rule, args []int64) EvalRequest {
+	in := EvalRequest{Rule: r.Name, Args: args}
+	for i, ri := range r.Inputs {
+		if i < len(args) && len(ri.Choices) > 0 && args[i] >= 0 && args[i] < int64(len(ri.Choices)) {
+			if in.Choices == nil {
+				in.Choices = map[string]string{}
+			}
+			in.Choices[ri.Name] = ri.Choices[args[i]]
+		}
+	}
+	return in
 }
 
 // EvalResponse is the exact result, in the rule's unit.

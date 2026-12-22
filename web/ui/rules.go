@@ -97,7 +97,7 @@ func loadRule(ctx context.Context, rc *router.Context) (ruleData, error) {
 		return ruleData{Problem: explainProblem(ctx, err)}, nil
 	}
 	args := exampleArgs(why.Rule.Inputs)
-	return ruleData{Why: why, Example: load(ctx, api.EvalRule, api.EvalRequest{Rule: name, Args: args})}, nil
+	return ruleData{Why: why, Example: load(ctx, api.EvalRule, api.Eval(why.Rule, args))}, nil
 }
 
 // exampleArgs are small round numbers in the range of each input, so that the page of a rule starts with an answer. The first amount is $1,000 and the
@@ -154,7 +154,7 @@ func rulePage(ctx context.Context, _ *router.Context, data rx.Read[ruleData]) h.
 	submit := func() {
 		args, ok := in.read()
 		if answered := conds.read(); ok && answered {
-			c.run(ctx, api.EvalRequest{Rule: r.Name, Args: args}, c.reveal)
+			c.run(ctx, api.Eval(r, args), c.reveal)
 		}
 	}
 	return page(r.Title, govTitle(r.Jurisdiction)+": "+ruleDoc(r), back,

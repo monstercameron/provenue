@@ -4,13 +4,13 @@ Run on 2026-12-22, 12:08 to 12:50, after the [design](DESIGN.md). Nine pairs of 
 
 ## In short
 
-- **The real law of 2027:** all ten runs got all 18 functions right, with proofs and with tests. The change is mostly new numbers. The task was too easy to tell the two ways of working apart.
-- **The invented act, which changes how taxes are computed:** all four runs with strong tests got everything right. With proofs the strong model succeeded, but **the weaker model failed in 2 of 3 counted runs**, and in a third that we had to replace. It could not get the proofs through and stopped after about ten minutes of the sixty.
-- **In all three failures the checks failed loudly.** Nothing wrong would have been shipped. Nothing would have been shipped at all.
-- **The failed runs had the tax rules right.** We switched off the broken proofs afterwards, printed the Go and scored it: two of the three are right in all 18 functions, the third in 17, with one function that it had put aside. What stopped them was the proving, not the law.
+- **The real law of 2027:** all ten runs got all 18 functions right, with proofs and with tests. "Right" means: no difference from the judge at any scoring point. The change is mostly new numbers. The task was too easy to tell the two ways of working apart.
+- **The invented act, which changes how taxes are computed:** all four runs with strong tests got everything right. With proofs the strong model succeeded, but **the weaker model failed in 2 of 3 counted runs**, and in a third that we had to replace. It stopped after 9 to 11 minutes of the sixty with a build that did not go through.
+- **In all three failures the checks failed loudly.** The build from source refused, so by the rules of the experiment nothing was delivered. (The Go files of 2026 still lay in the package and can be compiled without Lean. They are wrong for the new law.)
+- **The failed runs had the tax rules right.** We switched off the broken proofs afterwards, printed the Go and scored it: two of the three are right in all 18 functions, the third in 17, with one function that it had put aside. None of the three failures goes back to a misread law. Run 13 stopped at proofs of the rules, run 16 at a check of ours that is too strict (see below), run 19 at an unfinished proof and at constants that it had not registered.
 - **No run on either side delivered a wrong function whose own checks passed.**
 
-So in this pilot proofs did not prevent a single mistake that strong tests let through, and they cost the weaker model two finished updates.
+So in this pilot the finished work with strong tests had no wrong function either, and two counted updates of the weaker model with proofs were not finished. We measured finished work. We did not count mistakes that a check caught on the way.
 
 ## Every pair
 
@@ -31,10 +31,10 @@ Wrong functions out of 18. By the design, a package that cannot be built from it
 
 Proofs divided by tests, median of the pairs: minutes 1.20 (from 0.50 to 1.52), tokens written 1.13 (from 0.61 to 1.37).
 
-All runs together: 66,500,019 answers compared, 1,146,852 wrong; 16 of 19 runs passed their own checks.
+All runs together: 66,500,019 answers compared, 1,146,852 wrong; 16 of 19 runs passed their own checks. All wrong answers come from the old Go files in the three packages that did not build, 382,284 in each.
 <!-- end of tables -->
 
-**Replaced run.** Pair 7 first had run 13 (proofs). It failed in the same way as run 19: the Lean build broke, 18 wrong. It had also seen a file list and 30 lines of a test file of this repository after a lost `cd`, and the design replaces such a run. Counted with run 13 in place of run 19 the table is the same.
+**Replaced run.** Pair 7 first had run 13 (proofs). It failed in the same way as run 19: the Lean build broke, 18 wrong. It had also seen a file list and 30 lines of a test file of this repository after a lost `cd`, and the design replaces such a run. Counted with run 13 in place of run 19 the scores are the same, with 11.0 minutes and 147,014 tokens in place of 10.1 and 120,087.
 
 **What the untouched code of 2026 scores:** 5 wrong functions on the real task and 6 on the act. The Go files that lay in the three failed packages were still those of 2026 and score 6 wrong. We count 18, because nobody can build that Go from the rules that were handed in.
 
@@ -48,20 +48,26 @@ This part is not in the design. For each failed run we replaced the proofs that 
 | 16 | the check that no rule can overflow is not satisfied for three rules | 0 of 18 |
 | 19 | new numbers in the rules are not in the list of constants with a quote. We added three of them by hand | 1 of 18: `FloridaCorporateTax`, still on the old law because its proof ran out of time |
 
-That the rules were right does not make the refusal of run 16 wrong: whether three rules can overflow at the ends of their range is exactly what the check asks, and our points may not reach such an input.
+**Correction after the audit.** We first wrote that the refusal of run 16 might be justified, because the three rules could overflow at the ends of their range. They cannot: the auditor worked out the bounds of every step, and all fit. Our overflow check estimates ranges too roughly (it forgets that a remainder is smaller than its divisor) and refused correct code. One of the two counted failures is therefore a fault of our tool as much as of the participant.
 
 ## What this does not show
 
 - Nine pairs. If proofs and tests failed equally often with the weaker model on such an act, a result like 2 of 3 against 0 of 3 would still happen by chance in about one of five studies (Fisher's exact test, one side).
-- One provider of models, one machine, one invented act whose kinds of change the lead chose.
-- The strong tests came with an exact second calculation that the participants could update in the same words as the code. A test suite of the usual quality would have been a weaker opponent.
+- One provider of models, one machine, one invented act. Its changes were drawn from a list that the lead had written.
+- The strong tests came with an exact second calculation that the participants could update in the same words as the code. We did not measure a usual test suite.
 - The participants did not have to find the change in everyday business: they got all documents in one folder, and `SPEC.md` spelled out the rounding.
 - Minutes depend on what else ran on the machine.
-- The rules of 2026 were right at the start in both arms. What proofs do for the first reading of the law is another question; the [checks of our theorems against the law](../../research/theorem-checks/README.md) answer it, and not in favour of proofs.
+- Both starting packages agreed with the judge for 2026 on the checked inputs. What proofs do for the first reading of the law is another question; the [checks of our theorems against the law](../../research/theorem-checks/README.md) answer it, and not in favour of proofs.
 
 ## Files
 
 `results.json` (scores and costs), `runs/run-NN.patch` (what each run changed, without printed test data), `runs/run-NN-report.md` (its own report), `start/` (the starting packages), `ACT.txt`, `judges/` (two programs per task). Paths of the machine were shortened in patches and reports. The checksums in `frozen.sha256` were published before the first run.
 The [second part](planted-task.md), planted update mistakes, is reported apart.
 
-Every difference is being read by an agent that did not run the experiment, for broken contracts and weakened checks, as the design asks. Until that is done the table is preliminary.
+## Audit
+
+An agent of another provider that did not run the experiment read every difference ([audit](runs/AUDIT.md)). It found no broken contract, so no score changed. What it did find:
+
+- **Three runs with tests passed with a false statement in their own test suite.** The invented act makes the self-employment tax rise faster in one range than the updated property test allows. The fixed samples of the test never touched that range. The code was right and its test was wrong, and nothing noticed.
+- Several runs with tests removed or skipped outside cases that no longer fitted, sometimes whole groups that still applied. The runs with proofs had to replace every statement that became false, because the build refuses otherwise.
+- Twelve wordings of this page went further than the data. They are changed above.

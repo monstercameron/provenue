@@ -908,3 +908,77 @@ None of these was found by a proof. All came from comparing a list of facts, wri
 Repairer A reports a slip against its order: it ran one of its own helper scripts from the session's scratchpad. It read no experiment files.
 
 Not merged yet: the statements that fix the answer of each rule (`proofs/Agreement/`), because the repairs changed the inputs of many rules. Their author brings them up to date.
+
+### 087 · 2026-12-22 13:32:16 · FINDING · An outside check of the kernel, passed on by the owner: five findings, what is true and what is done
+
+The owner had another assistant test the public kernel and build its own freelancer demo from it. It re-ran the 380 rules of that time at 30 million points with unlimited integers and found no overflow and no difference, and reports five things that are about meaning. Each was checked here before anything was changed:
+
+1. **The simple business income deduction accepts incomes above its limit.** True. $200,000 of business income with $300,000 of taxable income gives $40,000; the full rule gives $400 without wages or property. The limit stood in the description. The published freelancer return is not affected: it refuses above the limit. Handed to repair C: the rule has to test the limit itself.
+2. **The number of a place means different cities in different rules.** True, and dangerous: 16 is Miami for the utility tax on electricity and Miami Gardens for the one on water, because each list holds only the places with that tax. Done: `rules.eval` refuses a choice that comes as a bare number, asks for its label, and refuses when label and number do not match; `kernel.Input.Option` looks a number up by its label. `tools/choicecheck.py` compares the lists wherever one rule hands a choice to another: 30 places, no mismatch. A Go program that calls a rule directly with a number from another rule's list is still not stopped.
+3. **No rule for the Tax Table.** True of the version it tested. `Form1040Tax` was added today and agrees with all 2,059 rows of the printed table that the test can read, in four columns.
+4. **No earned income credit.** Still true. The freelancer return refuses below $19,540 of adjusted gross income, the same limit the other assistant chose.
+5. **351 of 380 rules record no conditions.** True of that version. Today 246 of 391 rules have conditions, 711 in all. That is not the same as having all of them.
+
+It also advises to add the self-employed health insurance and retirement deductions first. That is the next step for the freelancer return. Its package is not on this machine, so its 766 comparisons were not repeated here.
+
+### 088 · 2026-12-22 13:33:41 · RESULT · Audit of the law-change experiment: scores stand, twelve sentences corrected, one failure was partly our tool's fault
+
+An agent of another provider that had not run the experiment read all 19 differences (`bench/update2027/runs/AUDIT.md`). No contract was broken and no score changed.
+
+Corrections in `bench/update2027/RESULTS.md`:
+- Run 16 (proofs, weaker model, counted as failed) was refused by our overflow check. We had written that the refusal might be right. It is not: all steps of the three rules fit in int64 over their whole ranges. The check forgets that a remainder is smaller than its divisor. So one of the two counted failures is partly a fault of the tool that we gave the participant.
+- Three runs with tests (11, 14, 15) passed with a property test that states a wrong bound for the self-employment tax under the act. The code was right, the test was wrong, and the fixed samples did not reach the range.
+- Runs with tests dropped outside cases that still applied. With proofs that is not possible without a trace, since a false statement stops the build.
+- Twelve wordings claimed more than was measured, for example "nothing wrong would have been shipped" (there was no shipping) and "proofs did not prevent a single mistake" (we did not count mistakes on the way).
+
+The word "preliminary" is removed from README and results.
+
+### 089 · 2026-12-22 13:34:28 · DECISION · Theorem round 3 started; no new general review while review 006 runs
+
+Round 3 of the theorems against the law draws from the repaired state (repairs A, B and D merged) and is done by a model of another provider than round 2. Recorded conditions now count: a case that a condition excludes is not a counterexample. The share of false theorems is therefore not directly comparable with rounds 1 and 2 without this remark.
+
+Review 006 (the freelancer return) is still running, so the standing reviewer is not started again.
+
+### 090 · 2026-12-22 13:40:41 · RESULT · Second hidden test of the freelancer questions: 178 of 180 out-of-scope people refused, 2 got a result
+
+Version 2 (38 questions) against 240 new people written by a model that had not seen the questions, answered by a fresh reader without the labels, scored by the engine itself (`go test -v -run People ./tax/freelancer`). Out of scope: 178 of 180 refused, 2 got a result (round 1: 33 of 200). In scope: 44 of 60 got a result, 16 were refused although their fact changes nothing.
+
+The two misses: a penalty for underpaid estimates that the person wants to include, and a K-1 from a closed estate, which our question names in the middle of a long list. Both wordings go into version 3, which is being written.
+
+The owner's test "every out-of-scope case is refused" is therefore still not passed, only nearly. The set is spent once more: version 3 needs a third one.
+
+### 091 · 2026-12-22 13:48:02 · RESULT · Review 006 answered (9 of 9 accepted) and theorem round 3: 8 of 25 false
+
+**Review 006, the freelancer return.** Accepted 9, rejected 0. Repaired today: findings 2 and 9, and most of 6, 7 and 8. Open for version 3: 1, 3, 4, 5.
+
+- The most serious finding is not repaired yet: with all 38 questions honestly answered no, a divorce during the year in a community property state, or a spouse who died in June, gives a wrong tax without a warning. Our two hidden sets of invented people did not contain these cases.
+- JSON: a request without `estimatedPaymentsCents` was read as zero and moved the balance by $20,000. Go's decoder does that silently, and we had not thought of it. `tax/freelancer/decode.go` now refuses what is missing, null, repeated, misspelled or not a whole number (13 cases as raw bytes in `TestFreelancerJSON`).
+- Four planted faults of the page had passed all tests (a ticked wage box sent as no, payments taken from the expenses field, the total shown as the balance, the warning deleted). Two new tests catch all four, tried again one by one. The old tests asked the page to agree with itself. A swap of "overpaid" and "balance due", and "overpaid" always zero, are caught now too.
+- "50,540 lines equal" counted one row twice. It is now 22 comparisons on each of 2,527 returns, 55,594, with 21 different rows. The program that drew the 3,000 cases was not kept: our mistake, now said in `bench/return/README.md`.
+- `tools/choicecheck.py` read only half of what it claimed to. It now follows aliases, conditions and plans: 58 handovers, no problem, and six planted faults in itself.
+
+**Theorem round 3** (`research/theorem-checks/round-03.md`): 8 false, 5 scope, 2 text, 1 empty, 7 hold, 2 unclear. All 18 accepted. Six of the false ones are in files whose repair is still being written. Two, `delinquency_correct` and `rod_correct`, are in rules that had just been repaired: the repair followed a list of missing facts, and what is not on the list stays wrong. All three rounds: 22 of 75 false (29%; 95% interval 19% to 41%).
+
+### 092 · 2026-12-22 13:49:28 · DECISION · Version 3 of the freelancer return gets its outside checks before it is finished
+
+Two participants without any view of the repository start now, while version 3 (own health insurance, own SEP) is still being written, so that neither side can adapt to the other. The briefs are in `bench/return/blind3/BRIEF.md` and `bench/return/reader/round3/BRIEF-author.md`.
+
+- **A calculator** for five amounts in cents. The last set was in whole dollars, so nothing outside had ever checked the rounding of cents. This time the program that draws the cases has to be kept.
+- **240 new people**, the third hidden set: 180 out of scope, at least 40 of them because of the insurance or the SEP, at least 15 because something changed in the middle of the year. Review 006 found two such cases (divorce, death of a spouse) that our earlier sets did not contain. A set of invented people only finds what its author thinks of; that limit stays.
+
+Also started: repair E (findings of theorem round 3 in the Florida and excise files), theorem round 4, general review 007 (merged repairs, visibility of conditions, public claims, tools).
+
+### 093 · 2026-12-22 13:54:19 · RESULT · Independent calculator for freelancer version 3 is finished before the version
+
+A participant that saw no part of the repository wrote `calc3.py` for five amounts in cents, the program that draws the cases (running it again gives the same file, byte for byte) and 3,000 cases: 2,464 with 33 amounts each and 536 to be refused (383 above the limit of Form 8995, 132 with a possible earned income credit, 33 above the most for a SEP; some for two reasons).
+
+The files are held back until version 3 is delivered, so that its author cannot adapt to them. Their SHA-256 values now, to be compared with the files when they are added in `bench/return/blind3/`:
+
+```
+fcfe6664fb80ca10f740978d915566e204c0f9c7776dd1adfbbdc345bc700bc9  calc3.py
+88fbda1918ef350858031b524e18d8bc3f988aec45d7344cfd267d663e10423d  cases.py
+aa8bd5a3522df3b0431af3d5770cf3613567fccac85c050f90eebd9a0f761dec  cases.json
+28cb2cf52c8d1dc378f884550b7ee50aa4ddf25cd99508c56888d58071ceeadb  notes.md
+```
+
+It names one choice that can make a difference to us: the most for a SEP is compared in cents there, and in whole dollars in the draft of version 3.

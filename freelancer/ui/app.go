@@ -44,14 +44,14 @@ func page(ctx context.Context, f *form) h.Node {
 	mode := widgets.NewModeToggle(ctx, widgets.ModeToggleOpts{Common: kit.Common{Size: kit.SizeSm}, Modes: []string{"light", "dark"}, Bar: true})
 	return mode.Root(shell,
 		head.Title("A freelancer's federal tax for 2026 | Provenue"),
-		head.Meta("description", "An engine demo: it works out the 2026 federal tax of a US freelancer line by line, shows the reasons, and refuses a case that it does not cover."),
+		head.Meta("description", "An engine demo: it works out the 2026 federal tax of a US freelancer line by line, shows the reasons, and refuses the cases that it asks about and does not cover."),
 		h.OnMount(func(context.Context, *h.ElRef) { f.ready.Set(true) }),
 		h.Header(
 			h.Div(topBar, h.P(brand, h.T("Provenue engine demo")), h.Div(topRight, h.A(textLink, h.Href(repository), h.T("Source")), mode.Node(ctx))),
 			h.P(notice, h.Strong(h.T("An engine demo, not tax advice.")), h.T(" Do not use it for a real return. No tax professional has reviewed it. Nothing you type leaves this browser."))),
 		h.Main(content,
 			h.Header(stack, h.H1(h1Style, h.T("A freelancer's federal tax for 2026")),
-				h.P(lead, h.T("Enter three amounts and say what applies to you. The engine works out the return line by line and gives the reason for every number. If your case needs a rule that it does not have, it refuses and says why."))),
+				h.P(lead, h.T("Enter three amounts and say what applies to you. The engine works out the return line by line and gives the reason for every number. It refuses the cases that it asks about and does not cover. A case that no question asks about can still get a wrong amount."))),
 			f.examples(ctx),
 			h.Div(columns, f.questions(ctx), f.result(ctx)),
 			f.developers(ctx),

@@ -18,7 +18,7 @@ const (
 
 // Run works out one return. It always gives a Response: a case that is not supported, incomplete or malformed is refused with every reason found.
 func Run(in Request) Response {
-	out := Response{Version: Version, TaxYear: TaxYear, Status: Refused, Refusals: refusals(in)}
+	out := Response{Version: Version, TaxYear: TaxYear, Status: Refused, Refusals: append(slices.Clone(in.problems), refusals(in)...)}
 	// The plan is asked in every case. It refuses the same answers on its own, which is proved; the list above only finds words for it.
 	answer, err := plan(in).Run()
 	if err != nil {
