@@ -75,7 +75,7 @@ def floridaIndustry : List (String × List Condition) :=
     [⟨"I counted Florida gas sold or used by the producer during the month.", "s. 211.025, Fla. Stat.", "florida/statutes/txt/ch211.txt", "gas produced and sold or used by a producer during the month"⟩,
      ⟨"I excluded exempt onshore gas used on the producing lease, returned underground in the field, or vented or flared without sale.", "s. 211.027, Fla. Stat.", "florida/statutes/txt/ch211.txt", "lease operations on the lease or unit where produced"⟩]),
    ("FloridaSulfurProductionTax",
-    [⟨"I am using the published DR-144 ton and rate, despite the conflict with the statutory 2,240-pound long ton and base rate.", "s. 211.026(2), Fla. Stat.", "florida/statutes/txt/ch211.txt", "The sulfur base rate shall be $2.71 per long ton."⟩,
+    [⟨"I am using the Department of Revenue’s published sulfur rate despite the difference between its base rate and the statutory $2.71 per long ton.", "s. 211.026(2), Fla. Stat.", "florida/statutes/txt/ch211.txt", "The sulfur base rate shall be $2.71 per long ton."⟩,
      ⟨"I recovered sulfur from hydrogen sulfide in Florida oil or gas well production.", "s. 211.026, Fla. Stat.", "florida/statutes/txt/ch211.txt", "from the hydrogen sulfide gas contained in oil or gas production from a well"⟩,
      ⟨"I measured marketable molten elemental sulfur and used the tax period when the source gas was severed.", "s. 211.026, Fla. Stat.", "florida/statutes/txt/ch211.txt", "in its molten, elemental state"⟩]),
    ("FloridaSolidMineralsTax",
