@@ -1,0 +1,132 @@
+                                                             TIP
+                                                                                 Number:
+                                                                                 26C01-01
+                 Tax Information Publication
+                                                                                 Date Issued:
+                                                                                 July 7, 2026
+
+
+
+
+                         Florida Corporate Income Tax
+               Adoption of 2026 Internal Revenue Code
+Each year, the Florida Legislature must consider adopting the current Internal Revenue Code
+(IRC) (Title 26, United States Code) to ensure that certain tax definitions and the calculation of
+adjusted federal income will be consistent between the Internal Revenue Code and the Florida
+Income Tax Code (chapter 220, Florida Statutes [F.S.]). The Florida corporate income tax
+“piggybacks” federal income tax determinations and uses adjusted federal income as the
+starting point for computing Florida net income.
+
+This year, sections 1 and 3 of ch. 2026-137, Laws of Florida (L.O.F.), amend the definition of
+“Internal Revenue Code” provided in s. 220.03(1)(n) of the Florida Income Tax Code to adopt
+the IRC retroactively to January 1, 2026. This means Florida will follow the computation of
+federal taxable income except for several sections from which Florida is specifically
+decoupling.
+
+The following sections of the IRC are included in the definition of “Internal Revenue Code” as
+amended and in effect on January 1, 2025 (i.e., without taking into consideration any
+amendments made to these sections by the One Big Beautiful Bill Act (Public Law 119-21)):
+   •   Section 168(k) (Special allowance for certain property (bonus depreciation));
+   •   Section 174(a) (Amortization of research and experimental expenditures);
+   •   Section 163(j) (Limitation on business interest);
+   •   Section 274 (Disallowance of certain entertainment, etc., expenses); and
+   •   Section 179 (Election to expense certain depreciable business assets).
+
+These sections of the IRC are not included in the definition of “Internal Revenue Code”:
+   •   Section 168(n) (Special allowance for qualified production property) and
+    •   Section 174A (Domestic research or experimental expenditures).
+
+A taxpayer whose federal taxable income is affected by the sections listed above will need to
+recompute its federal taxable income for purposes of Line 1 of the Florida Corporate
+Income/Franchise Tax Return (Form F-1120). When filing Form F-1120, the taxpayer should
+attach a pro forma federal return with the recomputed federal taxable income, in addition to
+attaching pages 1-6 of its federal income tax return.
+
+Taxpayers should retain documentation that substantiates and supports the recomputed
+federal taxable income calculation until tax imposed by chapter 220, F.S., may no longer be
+determined and assessed under ss. 95.091(3) or 220.23, F.S.
+
+Section 220.13(1)(e), F.S., continues to require certain modifications to federal taxable income,
+including:
+•   Bonus depreciation – An addition is required equal to the amount deducted as bonus
+    depreciation under s. 168(k), IRC (the “addback”), for assets placed in service before
+    January 1, 2027. Amounts required to be added to federal taxable income for bonus
+    depreciation are provided back to a taxpayer through an annual subtraction over a seven-
+    year period, equal to one-seventh of the amount of the addition, beginning with the taxable
+    year of the addition.
+•   Qualified improvement property placed in service on or after January 1, 2018 – An
+    addition is required equal to the amount of federally deducted depreciation of qualified
+    improvement property, as defined in s. 168(e)(6), IRC, whether depreciated under s.
+    167(a), IRC, or bonus depreciated under s. 167 or s. 168(k), IRC. There is a corresponding
+    Florida subtraction for the depreciation that would have been allowed under the IRC in
+    effect on January 1, 2020, without the retroactive change made by the Coronavirus Aid,
+    Relief, and Economic Security (CARES) Act, and without taking into account any sale or
+    other disposition of the property.
+
+
+Amended Return May Be Required
+Based on the date this Tax Information Publication is issued, some taxpayers may have
+already filed a Florida corporate income/franchise tax return under a different basis than what
+is explained above. If so, taxpayers should file Amended Florida Corporate Income/Franchise
+Tax Return(s) (Form F-1120X) and explain the reason for the amendment. The Department will
+work with affected taxpayers to resolve any penalty imposed on such amended return(s) that
+are a direct result of these items.
+
+Federal Credits
+Florida does not allow any adjustment to federal taxable income for federal credits unless
+specifically stated in the Florida Statutes. Section 220.13(1)(b)3., F.S., allows a deduction for
+wages and salaries paid in Florida when a federal deduction is not allowed pursuant to s.
+280C(a), IRC. However, for other federal credits, a Florida deduction is not included in the
+Florida Statutes and therefore not allowed.
+
+Florida Credits
+Visit the Department of Revenue’s Florida Tax Incentives for Businesses webpage for more
+information on credits that may be applied against Florida corporate income tax.
+   •   Child Care Tax Credits Program – The program has been extended, and allocations
+       of credit are available for an additional year through state fiscal year 2027-28 for
+       taxpayers that:
+       ▪   Establish an eligible child care facility for employees;
+       ▪   Operate an eligible child care facility for employees; or
+       ▪   Pay an eligible child care facility in the name and for the benefit of an employee.
+
+       See TIP #26ADM-04 for more information.
+
+   •   Strong Families Tax Credit – The program cap is increased from $40 million to $53.1
+       million for state fiscal years 2026-27 and 2027-28. Certain limitations on tax credit
+       allocations will begin with the allocations for state fiscal year 2027-28.
+
+       See TIP #26ADM-05 for more information.
+
+June 30 Year Ends
+For tax years beginning on or after January 1, 2026 (generally, the tax year beginning July 1,
+2026), a declaration of estimated tax (and first payment of estimated tax for a taxable year) is
+due before the 1st day of the 6th month of the taxable year (on or before November 30, 2026)
+if tax due for the year is reasonably expected to be more than $2,500 before the 3rd month of
+the tax year.
+The corresponding due date for Form F-1120 is the 1st day of the 5th month after the close of
+the taxable year. For example, Form F-1120 is due by November 1, 2027, for a corporation
+with a taxable year end of June 30, 2027. The return may be extended to the 1st day of the
+11th month after the close of the taxable year (May 1, 2028).
+
+References: Sections 1 and 3, chapter 2026-137, L.O.F.; Sections 95.091(3), 220.03,
+220.13, 220.1877, 220.19, 220.23, 220.33, 402.261, and 402.62, F.S.
+
+
+                                   For More Information
+This document is intended to alert you to the requirements contained in Florida laws and
+administrative rules. It does not by its own effect create rights or require compliance.
+
+For forms and other information, visit the Department’s website at floridarevenue.com or call
+Taxpayer Services at (850) 488-6800, Monday through Friday (excluding holidays).
+
+For a written reply to tax questions, email fdortaxpayerservices@floridarevenue.com.
+
+                            Want the latest tax information?
+             ✓ Subscribe to our tax publications or sign up for due date reminders at
+                                 floridarevenue.com/dor/subscribe
+
+       ✓ Visit our website at floridarevenue.com/taxes/education for online guides and
+                                                tutorials
+
+               ✓ Follow us on Facebook, Instagram, LinkedIn, X, and YouTube
+

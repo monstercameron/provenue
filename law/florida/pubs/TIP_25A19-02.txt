@@ -1,0 +1,711 @@
+                                                          TIP
+                                                                                Number: 25A19-02
+
+              Tax Information Publication                                       Date Issued:
+                                                                                November 25, 2025
+
+
+
+
+  Changes in Local Communications Services Tax Rates
+               Effective January 1, 2026
+Effective January 1, 2026, some local communications services tax (CST) rates in Florida will
+change. Total local CST rates include: the local rate imposed under the CST statute, and any
+discretionary sales surtax that may be imposed under the sales and use tax statute.
+
+The new rates below are effective for all bills issued on or after January 1, 2026, regardless
+of the date the service is rendered, or the transaction occurs. These rates will stay in effect
+until further notice by the Florida Department of Revenue (Department).
+
+The following local CST rate changes are due to changes in the county discretionary sales
+surtax in which the jurisdiction is located. Pursuant to section 202.19(2), Florida Statutes,
+only rate decreases are allowed until January 1, 2031.
+
+
+    January 2026 – CST Rate        New Total            January 2026 – CST Rate        New Total
+   Changes Due to Change in          Local             Changes Due to Change in          Local
+   Discretionary Sales Surtax        Rate              Discretionary Sales Surtax        Rate
+              Rate                                                Rate
+ MARTIN                                              PALM BEACH continued
+ MARTIN Unincorporated Area          1.840%          GLEN RIDGE                          5.220%
+ JUPITER ISLAND                      5.220%          GOLF                                5.220%
+ OCEAN BREEZE                        2.200%          GREENACRES                          6.440%
+ SEWALL'S POINT                      3.120%          GULF STREAM                         5.220%
+ STUART                              5.220%          HAVERHILL                           2.600%
+ VILLAGE OF INDIANTOWN               5.220%          HIGHLAND BEACH                      5.220%
+ PALM BEACH                                          HYPOLUXO                            5.920%
+ PALM BEACH Unincorporated Area      5.720%          JUNO BEACH                          5.220%
+ ATLANTIS                            5.100%          JUPITER                             5.220%
+ BELLE GLADE                         5.120%          JUPITER INLET COLONY                5.220%
+ BOCA RATON                          5.420%          LAKE CLARKE SHORES                  5.220%
+ BOYNTON BEACH                       5.220%          LAKE PARK                           5.320%
+ BRINY BREEZES                       5.220%          LAKE WORTH BEACH                    5.220%
+ CLOUD LAKE                          2.320%          LANTANA                             5.420%
+ DELRAY BEACH                        5.220%          LOXAHATCHEE GROVES                  5.220%
+                                                     MANALAPAN                           1.600%
+    January 2026 – CST Rate        New Total           January 2026 – CST Rate        New Total
+   Changes Due to Change in          Local            Changes Due to Change in          Local
+   Discretionary Sales Surtax        Rate             Discretionary Sales Surtax        Rate
+              Rate                                               Rate
+ PALM BEACH continued                               PALM BEACH continued
+ MANGONIA PARK                      5.620%          RIVIERA BEACH                       5.220%
+ NORTH PALM BEACH                   5.220%          ROYAL PALM BEACH                    5.220%
+ OCEAN RIDGE                        2.000%          SOUTH BAY                           5.100%
+ PAHOKEE                            5.220%          SOUTH PALM BEACH                    5.600%
+ PALM BEACH                         5.220%          TEQUESTA                            5.220%
+ PALM BEACH GARDENS                 3.500%          WELLINGTON                          5.220%
+ PALM BEACH SHORES                  5.520%          WEST PALM BEACH                    5.420%
+ PALM SPRINGS                       5.320%          WESTLAKE                            5.220%
+
+A rate schedule containing all local CST rates, including the new rates effective January 1,
+2026, is available with the online version of this Tax Information Publication (TIP). Local CST
+rates may be downloaded from the Department’s website at
+floridarevenue.com/taxes/rates.
+
+
+References: Sections 202.19, 202.20, 202.21, and 212.055, Florida Statutes; Chapter
+2020-196, Laws of Florida
+
+
+                                    For More Information
+
+This document is intended to alert you to the requirements contained in Florida laws and
+administrative rules. It does not by its own effect create rights or require compliance.
+
+For forms and other information, visit the Department’s website at floridarevenue.com or
+call Taxpayer Services at (850) 488-6800, Monday through Friday (excluding holidays).
+
+For a written reply to tax questions, email fdortaxpayerservices@floridarevenue.com.
+
+
+
+                           Want the latest tax information?
+
+            ✓ Subscribe to our tax publications or sign up for due date reminders at
+                              floridarevenue.com/dor/subscribe
+
+       ✓ Visit our website at floridarevenue.com/taxes/education for online guides and
+                                             tutorials
+
+              ✓ Follow us on Facebook, Instagram, LinkedIn, X, and YouTube
+Department of Revenue                                                             RED = DISCRETIONARY RATE CHANGE
+Local Communications Services Tax                                                 BOLD RED = JURISDICTION RATE CHANGE
+Rate Table Jan 2026                                                               BLACK = NO CHANGE
+
+ Business               County
+            Condition          City FIPS                                           Adopted      County Surtax    Total Local
+  Partner                FIPS                 Jurisdiction in County/City Order                                                  Effective  Expiration
+              Type              CODE                                                Rate       Conversion Rate      Rate
+ Number                 CODE                                                                                                   (MMDDYYYY) (MMDDYYYY)
+DS110000     ZCAL        001     00000     ALACHUA
+DS111000     ZUAL        001     00000     Unincorporated ALACHUA                     6.900%          0.800%        7.700%      01012024      NONE
+DS110001     ZALA        001     00375     ALACHUA                                    5.220%          0.800%        6.020%      01012024      NONE
+DS110002     ZARC        001     01775     ARCHER                                     5.220%          0.800%        6.020%      01012024      NONE
+DS110003      ZGAI       001     25175     GAINESVILLE                                5.570%          0.800%        6.370%      01012024      NONE
+DS110004     ZHAW        001     29275     HAWTHORNE                                  5.220%          0.800%        6.020%      01012024      NONE
+DS110005     ZHIG        001     30525     HIGH SPRINGS                               5.220%          0.800%        6.020%      01012024      NONE
+DS110006     ZLAC        001     37300     LA CROSSE                                  3.420%          0.800%        4.220%      01012024      NONE
+DS110007     ZMIC        001     45225     MICANOPY                                   5.100%          0.800%        5.900%      01012024      NONE
+DS110008     ZNEW        001     48200     NEWBERRY                                   5.220%          0.800%        6.020%      01012024      NONE
+DS110009     ZWAL        001     74925     WALDO                                      5.220%          0.800%        6.020%      01012024      NONE
+DS120000     ZCBA        003     00000     BAKER
+DS121000     ZUBA        003     00000     Unincorporated BAKER                       1.840%          0.500%        2.340%      01012024      NONE
+DS120001     ZGSM        003     26075     GLEN ST MARY                               5.300%          0.500%        5.800%      01012024      NONE
+DS120002     ZMAC        003     41950     MACCLENNY                                  6.020%          0.500%        6.520%      01012024      NONE
+DS130000     ZCBY        005     00000     BAY
+DS131000     ZUBY        005     00000     Unincorporated BAY                         1.840%          0.500%        2.340%      01012024      NONE
+DS130001     ZCLL        005     09725     CALLAWAY                                   5.220%          0.500%        5.720%      01012024      NONE
+DS130003     ZLYN        005     41825     LYNN HAVEN                                 5.220%          0.500%        5.720%      01012024      NONE
+DS130004     ZMEX        005     44300     MEXICO BEACH                               2.880%          0.500%        3.380%      01012024      NONE
+DS130005     ZPAN        005     54700     PANAMA CITY                                5.220%          0.500%        5.720%      01012024      NONE
+DS130006     ZPCB        005     54725     PANAMA CITY BEACH                          5.220%          0.500%        5.720%      01012024      NONE
+DS130007     ZPAR        005     55075     PARKER                                     5.220%          0.500%        5.720%      01012024      NONE
+DS130008     ZSPR        005     68275     SPRINGFIELD                                5.220%          0.500%        5.720%      01012024      NONE
+DS140000     ZCBR        007     00000     BRADFORD
+DS141000     ZUBR        007     00000     Unincorporated BRADFORD                    0.640%          0.600%        1.240%      01012024      NONE
+DS140001     ZBRO        007     08725     BROOKER                                    3.000%          0.600%        3.600%      01012024      NONE
+DS140002     ZHAM        007     28575     HAMPTON                                    2.200%          0.600%        2.800%      01012024      NONE
+DS140003     ZLAW        007     39700     LAWTEY                                     1.100%          0.600%        1.700%      01012024      NONE
+DS140004     ZSTA        007     68525     STARKE                                     5.220%          0.600%        5.820%      01012024      NONE
+DS150000     ZCBE        009     00000     BREVARD
+DS151000     ZUBE        009     00000     Unincorporated BREVARD                     5.220%          0.600%        5.820%      01012024      NONE
+DS150001     ZCAP        009     10250     CAPE CANAVERAL                             5.220%          0.600%        5.820%      01012024      NONE
+DS150002     ZCOC        009     13150     COCOA                                      5.220%          0.600%        5.820%      01012024      NONE
+DS150003     ZCOB        009     13175     COCOA BEACH                                5.220%          0.600%        5.820%      01012024      NONE
+DS150016     ZGVK        009     27256     GRANT-VALKARIA                             5.220%          0.600%        5.820%      01012024      NONE
+DS150004      ZIND       009     33375     INDIALANTIC                                5.800%          0.600%        6.400%      01012024      NONE
+DS150005      ZIHB       009     33450     INDIAN HARBOUR BEACH                       5.220%          0.600%        5.820%      01012024      NONE
+DS150006     ZMAL        009     42625     MALABAR                                    5.220%          0.600%        5.820%      01012024      NONE
+DS150007     ZMEL        009     43975     MELBOURNE                                  5.930%          0.600%        6.530%      01012024      NONE
+DS150008     ZMEB        009     44000     MELBOURNE BEACH                            5.220%          0.600%        5.820%      01012024      NONE
+DS150009     ZMEV        009     44075     MELBOURNE VILLAGE                          5.220%          0.600%        5.820%      01012024      NONE
+DS150010     ZPAB        009     54000     PALM BAY                                   5.220%          0.600%        5.820%      01012024      NONE
+DS150011     ZPAS        009     54425     PALM SHORES                                5.220%          0.600%        5.820%      01012024      NONE
+DS150012     ZROC        009     61500     ROCKLEDGE                                  5.220%          0.600%        5.820%      01012024      NONE
+DS150013     ZSAT        009     64400     SATELLITE BEACH                            5.220%          0.600%        5.820%      01012024      NONE
+DS150014      ZTIT       009     71900     TITUSVILLE                                 5.220%          0.600%        5.820%      01012024      NONE
+DS150015     ZWEB        009     76500     WEST MELBOURNE                             5.520%          0.600%        6.120%      01012024      NONE
+DS160000     ZCBO        011     00000     BROWARD
+DS161000     ZUBO        011     00000     Unincorporated BROWARD                     5.220%          0.500%        5.720%      01012024      NONE
+DS160001     ZCCK        011     13275     COCONUT CREEK                              5.220%          0.500%        5.720%      01012024      NONE
+DS160002     ZCOO        011     14125     COOPER CITY                                5.220%          0.500%        5.720%      01012024      NONE
+DS160003     ZCSP        011     14400     CORAL SPRINGS                              5.220%          0.500%        5.720%      01012024      NONE
+DS160004     ZDAN        011     16335     DANIA BEACH                                5.320%          0.500%        5.820%      01012024      NONE
+DS160005     ZDAV        011     16475     DAVIE                                      5.200%          0.500%        5.700%      01012024      NONE
+DS160006     ZDEE        011     16725     DEERFIELD BEACH                            5.220%          0.500%        5.720%      01012024      NONE
+DS160007     ZFTL        011     24000     FORT LAUDERDALE                            5.220%          0.500%        5.720%      01012024      NONE
+DS160008     ZHAL        011     28450     HALLANDALE BEACH                           5.220%          0.500%        5.720%      01012024      NONE
+DS160009      ZHIB       011     30850     HILLSBORO BEACH                            1.200%          0.500%        1.700%      01012024      NONE
+DS160010     ZHOL        011     32000     HOLLYWOOD                                  5.220%          0.500%        5.720%      01012024      NONE
+DS160011     ZLAL        011     39525     LAUDERDALE LAKES                           5.320%          0.500%        5.820%      01012024      NONE
+DS160012     ZLBS        011     39475     LAUDERDALE-BY-THE-SEA                      5.220%          0.500%        5.720%      01012024      NONE
+DS160013     ZLAU        011     39550     LAUDERHILL                                 5.220%          0.500%        5.720%      01012024      NONE
+DS160014     ZLLV        011     39750     LAZY LAKE                                  0.600%          0.500%        1.100%      01012024      NONE
+DS160015      ZLIG       011     40450     LIGHTHOUSE POINT                           6.220%          0.500%        6.720%      01012024      NONE
+DS160016     ZMAR        011     43125     MARGATE                                    5.320%          0.500%        5.820%      01012024      NONE
+DS160017     ZMIR        011     45975     MIRAMAR                                    5.220%          0.500%        5.720%      01012024      NONE
+DS160018     ZNOL        011     49425     NORTH LAUDERDALE                           5.220%          0.500%        5.720%      01012024      NONE
+DS160019     ZOAK        011     50575     OAKLAND PARK                               5.420%          0.500%        5.920%      01012024      NONE
+DS160020     ZPAK        011     55125     PARKLAND                                   5.220%          0.500%        5.720%      01012024      NONE
+DS160021     ZPEM        011     55750     PEMBROKE PARK                              5.220%          0.500%        5.720%      01012024      NONE
+Department of Revenue                                                             RED = DISCRETIONARY RATE CHANGE
+Local Communications Services Tax                                                 BOLD RED = JURISDICTION RATE CHANGE
+Rate Table Jan 2026                                                               BLACK = NO CHANGE
+
+ Business               County
+            Condition          City FIPS                                           Adopted      County Surtax    Total Local
+  Partner                FIPS                 Jurisdiction in County/City Order                                                  Effective  Expiration
+              Type              CODE                                                Rate       Conversion Rate      Rate
+ Number                 CODE                                                                                                   (MMDDYYYY) (MMDDYYYY)
+DS160022     ZPBP        011     55775     PEMBROKE PINES                             5.420%          0.500%        5.920%      01012024      NONE
+DS160023     ZPLA        011     57425     PLANTATION                                 5.220%          0.500%        5.720%      01012024      NONE
+DS160024     ZPOM        011     58050     POMPANO BEACH                              5.220%          0.500%        5.720%      01012024      NONE
+DS160025     ZSRL        011     64725     SEA RANCH LAKES                            5.220%          0.500%        5.720%      01012024      NONE
+DS160026     ZSWR        011     68135     SOUTHWEST RANCHES                          5.220%          0.500%        5.720%      01012024      NONE
+DS160027     ZSUN        011     69700     SUNRISE                                    5.220%          0.500%        5.720%      01012024      NONE
+DS160028     ZTAM        011     70675     TAMARAC                                    5.220%          0.500%        5.720%      01012024      NONE
+DS160031     ZWPK        011     76658     WEST PARK                                  5.220%          0.500%        5.720%      01012024      NONE
+DS160029     ZWES        011     76582     WESTON                                     5.220%          0.500%        5.720%      01012024      NONE
+DS160030     ZWIM        011     78000     WILTON MANORS                              5.620%          0.500%        6.120%      01012024      NONE
+DS170000     ZCCA        013     00000     CALHOUN
+DS171000     ZUCA        013     00000     Unincorporated CALHOUN                     1.840%          0.800%        2.640%      01012024      NONE
+DS170001     ZALT        013     01000     ALTHA                                      5.220%          0.800%        6.020%      01012024      NONE
+DS170002     ZBLO        013     06925     BLOUNTSTOWN                                5.220%          0.800%        6.020%      01012024      NONE
+DS180000     ZCCH        015     00000     CHARLOTTE
+DS181000     ZUCH        015     00000     Unincorporated CHARLOTTE                   5.220%          0.600%        5.820%      01012024      NONE
+DS180001     ZPUG        015     59200     PUNTA GORDA                                5.220%          0.600%        5.820%      01012024      NONE
+DS190000      ZCCI       017     00000     CITRUS
+DS191000      ZUCI       017     00000     Unincorporated CITRUS                      2.240%          0.000%        2.240%      01012024      NONE
+DS190001     ZCRR        017     15775     CRYSTAL RIVER                              5.220%          0.000%        5.220%      01012024      NONE
+DS190002      ZINV       017     33950     INVERNESS                                  5.320%          0.000%        5.320%      01012024      NONE
+DS200000     ZCCL        019     00000     CLAY
+DS201000     ZUCL        019     00000     Unincorporated CLAY                        5.920%          0.800%        6.720%      01012024      NONE
+DS200001     ZGCS        019     27400     GREEN COVE SPRINGS                         5.220%          0.800%        6.020%      01012024      NONE
+DS200002     ZKEH        019     36475     KEYSTONE HEIGHTS                           5.220%          0.800%        6.020%      01012024      NONE
+DS200003     ZORP        019     52125     ORANGE PARK                                5.220%          0.800%        6.020%      01012024      NONE
+DS200004     ZPEF        019     55875     PENNEY FARMS                               5.220%          0.800%        6.020%      01012024      NONE
+DS210000     ZCCO        021     00000     COLLIER
+DS211000     ZUCO        021     00000     Unincorporated COLLIER                     2.100%          0.000%        2.100%      01012024      NONE
+DS210001     ZEVE        021     21425     EVERGLADES CITY                            3.900%          0.000%        3.900%      01012024      NONE
+DS210002     ZMAI        021     43083     MARCO ISLAND                               2.100%          0.000%        2.100%      01012024      NONE
+DS210003     ZNAP        021     47625     NAPLES                                     5.220%          0.000%        5.220%      01012024      NONE
+DS220000     ZCCU        023     00000     COLUMBIA
+DS221000     ZUCU        023     00000     Unincorporated COLUMBIA                    5.220%          0.900%        6.120%      01012024      NONE
+DS220001     ZFTW        023     24500     FORT WHITE                                 0.600%          0.900%        1.500%      01012024      NONE
+DS220002     ZLAK        023     37775     LAKE CITY                                  5.220%          0.900%        6.120%      01012024      NONE
+DS230000     ZCDE        027     00000     DESOTO
+DS231000     ZUDE        027     00000     Unincorporated DESOTO                      2.340%          0.800%        3.140%      01012024      NONE
+DS230001     ZARA        027     01750     ARCADIA                                    5.220%          0.800%        6.020%      01012024      NONE
+DS240000      ZCDI       029     00000     DIXIE
+DS241000      ZUDI       029     00000     Unincorporated DIXIE                       1.840%          0.500%        2.340%      01012024      NONE
+DS240001     ZCRC        029     15575     CROSS CITY                                 2.500%          0.500%        3.000%      01012024      NONE
+DS240002     ZHOB        029     32650     HORSESHOE BEACH                            6.200%          0.500%        6.700%      01012024      NONE
+DS250000     ZCDU        031     00000     DUVAL
+DS250001     ZATB        031     02400     ATLANTIC BEACH                             5.220%          0.800%        6.020%      01012024      NONE
+DS250002     ZBAD        031     03250     BALDWIN                                    6.220%          0.800%        7.020%      01012024      NONE
+DS250003     ZJAB        031     35050     JACKSONVILLE BEACH                         5.220%          0.800%        6.020%      01012024      NONE
+DS251000     ZJAD        031     35000     JACKSONVILLE                               5.220%          0.800%        6.020%      01012024      NONE
+DS250004     ZNEB        031     48100     NEPTUNE BEACH                              5.220%          0.800%        6.020%      01012024      NONE
+DS260000     ZCES        033     00000     ESCAMBIA
+DS261000     ZUES        033     00000     Unincorporated ESCAMBIA                    1.840%          0.900%        2.740%      01012024      NONE
+DS260001     ZCEN        033     11362     CENTURY                                    2.100%          0.900%        3.000%      01012024      NONE
+DS260002     ZPEN        033     55925     PENSACOLA                                  5.220%          0.900%        6.120%      01012024      NONE
+DS270000     ZCFL        035     00000     FLAGLER
+DS271000     ZUFL        035     00000     Unincorporated FLAGLER                     1.840%          0.700%        2.540%      01012024      NONE
+DS270001     ZBEB        035     06100     BEVERLY BEACH                              5.100%          0.700%        5.800%      01012024      NONE
+DS270002     ZBUN        035     09550     BUNNELL                                    5.750%          0.700%        6.450%      01012024      NONE
+DS270003     ZFB1        035     22550     FLAGLER BEACH                              5.100%          0.700%        5.800%      01012024      NONE
+DS270004     ZMA1        035     43250     MARINELAND                                 0.400%          0.700%        1.100%      01012024      NONE
+DS270005     ZPAC        035     54200     PALM COAST                                 5.220%          0.700%        5.920%      01012024      NONE
+DS280000     ZCFR        037     00000     FRANKLIN
+DS281000     ZUFR        037     00000     Unincorporated FRANKLIN                    0.900%          0.900%        1.800%      01012024      NONE
+DS280001     ZAPA        037     01625     APALACHICOLA                               3.600%          0.900%        4.500%      01012024      NONE
+DS280002     ZCAR        037     10725     CARRABELLE                                 5.820%          0.900%        6.720%      01012024      NONE
+DS290000     ZCGA        039     00000     GADSDEN
+DS291000     ZUGA        039     00000     Unincorporated GADSDEN                     1.840%          0.800%        2.640%      01012024      NONE
+DS290001     ZCHT        039     11800     CHATTAHOOCHEE                              5.220%          0.800%        6.020%      01012024      NONE
+DS290002     ZGRE        039     27550     GREENSBORO                                 5.120%          0.800%        5.920%      01012024      NONE
+DS290003     ZGRT        039     27650     GRETNA                                     4.020%          0.800%        4.820%      01012024      NONE
+DS290004     ZHAV        039     29150     HAVANA                                     5.220%          0.800%        6.020%      01012024      NONE
+Department of Revenue                                                             RED = DISCRETIONARY RATE CHANGE
+Local Communications Services Tax                                                 BOLD RED = JURISDICTION RATE CHANGE
+Rate Table Jan 2026                                                               BLACK = NO CHANGE
+
+ Business               County
+            Condition          City FIPS                                           Adopted      County Surtax    Total Local
+  Partner                FIPS                 Jurisdiction in County/City Order                                                  Effective  Expiration
+              Type              CODE                                                Rate       Conversion Rate      Rate
+ Number                 CODE                                                                                                   (MMDDYYYY) (MMDDYYYY)
+DS290005      ZMID       039     45425     MIDWAY                                     3.700%          0.800%        4.500%      01012024      NONE
+DS290006      ZQUI       039     59325     QUINCY                                     5.220%          0.800%        6.020%      01012024      NONE
+DS300000      ZCGI       041     00000     GILCHRIST
+DS301000      ZUGI       041     00000     Unincorporated GILCHRIST                   1.840%          0.500%        2.340%      01012024      NONE
+DS300001      ZBEL       041     04975     BELL                                       4.500%          0.500%        5.000%      01012024      NONE
+DS300002      ZFS1       041     21850     FANNING SPRINGS                            5.620%          0.500%        6.120%      01012024      NONE
+DS300003      ZTRE       041     72350     TRENTON                                    5.220%          0.500%        5.720%      01012024      NONE
+DS310000     ZCGL        043     00000     GLADES
+DS311000     ZUGL        043     00000     Unincorporated GLADES                      1.840%          0.600%        2.440%      01012024      NONE
+DS310001     ZMOH        043     46550     MOORE HAVEN                                1.200%          0.600%        1.800%      01012024      NONE
+DS320000     ZCGU        045     00000     GULF
+DS321000     ZUGU        045     00000     Unincorporated GULF                        1.840%          0.500%        2.340%      01012024      NONE
+DS320001      ZPSJ       045     58675     PORT ST JOE                                5.220%          0.500%        5.720%      01012024      NONE
+DS320002     ZWEW        045     77100     WEWAHITCHKA                                5.220%          0.500%        5.720%      01012024      NONE
+DS330000     ZCHA        047     00000     HAMILTON
+DS331000     ZUHA        047     00000     Unincorporated HAMILTON                    0.300%          0.600%        0.900%      01012024      NONE
+DS330001      ZJAS       047     35375     JASPER                                     4.800%          0.600%        5.400%      01012024      NONE
+DS330002      ZJEN       047     35525     JENNINGS                                   5.100%          0.600%        5.700%      01012024      NONE
+DS330003     ZWHS        047     77400     WHITE SPRINGS                              5.000%          0.600%        5.600%      01012024      NONE
+DS340000     ZCHR        049     00000     HARDEE
+DS341000     ZUHR        049     00000     Unincorporated HARDEE                      1.340%          0.500%        1.840%      01012024      NONE
+DS340001     ZBOW        049     07775     BOWLING GREEN                              5.100%          0.500%        5.600%      01012024      NONE
+DS340002     ZWAU        049     75375     WAUCHULA                                   5.100%          0.500%        5.600%      01012024      NONE
+DS340003      ZZOL       049     79250     ZOLFO SPRINGS                              2.320%          0.500%        2.820%      01012024      NONE
+DS350000     ZCHE        051     00000     HENDRY
+DS351000     ZUHE        051     00000     Unincorporated HENDRY                      1.840%          0.900%        2.740%      01012024      NONE
+DS350001     ZCLW        051     13000     CLEWISTON                                  5.220%          0.900%        6.120%      01012024      NONE
+DS350002      ZLAB       051     37225     LABELLE                                    4.220%          0.900%        5.120%      01012024      NONE
+DS360000     ZCHN        053     00000     HERNANDO
+DS361000     ZUHN        053     00000     Unincorporated HERNANDO                    1.840%          0.300%        2.140%      01012024      NONE
+DS360001     ZBRK        053     08800     BROOKSVILLE                                5.220%          0.300%        5.520%      01012024      NONE
+DS370000      ZCHI       055     00000     HIGHLANDS
+DS371000      ZUHI       055     00000     Unincorporated HIGHLANDS                   1.840%          0.900%        2.740%      01012024      NONE
+DS370001      ZAVP       055     02750     AVON PARK                                  5.220%          0.900%        6.120%      01012024      NONE
+DS370002      ZLAP       055     38625     LAKE PLACID                                5.220%          0.900%        6.120%      01012024      NONE
+DS370003      ZSEB       055     64875     SEBRING                                    5.220%          0.900%        6.120%      01012024      NONE
+DS380000     ZCHL        057     00000     HILLSBOROUGH
+DS381000      ZUHL       057     00000     Unincorporated HILLSBOROUGH                4.000%          0.800%        4.800%      01012024      NONE
+DS380001      ZPLC       057     57550     PLANT CITY                                 5.720%          0.800%        6.520%      01012024      NONE
+DS380002      ZTAP       057     71000     TAMPA                                      5.220%          0.800%        6.020%      01012024      NONE
+DS380003      ZTET       057     71400     TEMPLE TERRACE                             5.400%          0.800%        6.200%      01012024      NONE
+DS390000     ZCHO        059     00000     HOLMES
+DS391000     ZUHO        059     00000     Unincorporated HOLMES                      1.840%          0.800%        2.640%      01012024      NONE
+DS390001     ZBON        059     07450     BONIFAY                                    5.820%          0.800%        6.620%      01012024      NONE
+DS390002      ZEST       059     21250     ESTO                                       0.800%          0.800%        1.600%      01012024      NONE
+DS390003     ZNOA        059     48900     NOMA                                       0.100%          0.800%        0.900%      01012024      NONE
+DS390004      ZPDL       059     58175     PONCE DE LEON                              2.700%          0.800%        3.500%      01012024      NONE
+DS390005     ZWET        059     76975     WESTVILLE                                  0.900%          0.800%        1.700%      01012024      NONE
+DS400000      ZCIN       061     00000     INDIAN RIVER
+DS401000      ZUIN       061     00000     Unincorporated INDIAN RIVER                1.840%          0.600%        2.440%      01012024      NONE
+DS400001      ZFEL       061     22100     FELLSMERE                                  5.220%          0.600%        5.820%      01012024      NONE
+DS400002      ZIRS       061     33600     INDIAN RIVER SHORES                        5.220%          0.600%        5.820%      01012024      NONE
+DS400003     ZORC        061     52175     ORCHID                                     2.100%          0.600%        2.700%      01012024      NONE
+DS400004      ZSEA       061     64825     SEBASTIAN                                  5.220%          0.600%        5.820%      01012024      NONE
+DS400005      ZVEB       061     74150     VERO BEACH                                 5.120%          0.600%        5.720%      01012024      NONE
+DS410000      ZCJA       063     00000     JACKSON
+DS411000      ZUJA       063     00000     Unincorporated JACKSON                     1.840%          0.700%        2.540%      01012024      NONE
+DS410001      ZALF       063     00625     ALFORD                                     1.500%          0.700%        2.200%      01012024      NONE
+DS410002      ZBAS       063     03725     BASCOM                                     1.320%          0.700%        2.020%      01012024      NONE
+DS410003     ZCAM        063     09900     CAMPBELLTON                                5.220%          0.700%        5.920%      01012024      NONE
+DS410004     ZCOT        063     14850     COTTONDALE                                 5.220%          0.700%        5.920%      01012024      NONE
+DS410005     ZGRA        063     27000     GRACEVILLE                                 5.220%          0.700%        5.920%      01012024      NONE
+DS410006     ZGRR        063     27175     GRAND RIDGE                                5.220%          0.700%        5.920%      01012024      NONE
+DS410007     ZGRN        063     27600     GREENWOOD                                  5.220%          0.700%        5.920%      01012024      NONE
+DS410008      ZJAO       063     35200     JACOB CITY                                 5.220%          0.700%        5.920%      01012024      NONE
+DS410009     ZMAO        063     42650     MALONE                                     5.220%          0.700%        5.920%      01012024      NONE
+DS410010     ZMAN        063     43175     MARIANNA                                   5.220%          0.700%        5.920%      01012024      NONE
+DS410011     ZSNE        063     66725     SNEADS                                     5.220%          0.700%        5.920%      01012024      NONE
+DS420000      ZCJE       065     00000     JEFFERSON
+DS421000      ZUJE       065     00000     Unincorporated JEFFERSON                   1.140%          0.500%        1.640%      01012024      NONE
+DS420001     ZMON        065     46500     MONTICELLO                                 4.500%          0.500%        5.000%      01012024      NONE
+Department of Revenue                                                             RED = DISCRETIONARY RATE CHANGE
+Local Communications Services Tax                                                 BOLD RED = JURISDICTION RATE CHANGE
+Rate Table Jan 2026                                                               BLACK = NO CHANGE
+
+ Business               County
+            Condition          City FIPS                                           Adopted      County Surtax    Total Local
+  Partner                FIPS                 Jurisdiction in County/City Order                                                  Effective  Expiration
+              Type              CODE                                                Rate       Conversion Rate      Rate
+ Number                 CODE                                                                                                   (MMDDYYYY) (MMDDYYYY)
+DS430000     ZCLA        067     00000     LAFAYETTE
+DS431000     ZULA        067     00000     Unincorporated LAFAYETTE                   1.840%          0.500%        2.340%      01012024      NONE
+DS430001     ZMAY        067     43575     MAYO                                       2.000%          0.500%        2.500%      01012024      NONE
+DS440000     ZCLK        069     00000     LAKE
+DS441000     ZULK        069     00000     Unincorporated LAKE                        1.940%          0.600%        2.540%      01012024      NONE
+DS440001     ZAST        069     02250     ASTATULA                                   5.220%          0.600%        5.820%      01012024      NONE
+DS440002     ZCLR        069     12925     CLERMONT                                   5.220%          0.600%        5.820%      01012024      NONE
+DS440003     ZEUS        069     21350     EUSTIS                                     5.220%          0.600%        5.820%      01012024      NONE
+DS440004     ZFRP        069     24975     FRUITLAND PARK                             5.220%          0.600%        5.820%      01012024      NONE
+DS440005     ZGRO        069     27800     GROVELAND                                  5.220%          0.600%        5.820%      01012024      NONE
+DS440006     ZHIH        069     32775     HOWEY-IN-THE-HILLS                         5.220%          0.600%        5.820%      01012024      NONE
+DS440007     ZLAD        069     37375     LADY LAKE                                  5.220%          0.600%        5.820%      01012024      NONE
+DS440008     ZLES        069     39875     LEESBURG                                   5.220%          0.600%        5.820%      01012024      NONE
+DS440009     ZMAS        069     43425     MASCOTTE                                   5.220%          0.600%        5.820%      01012024      NONE
+DS440010     ZMIN        069     45900     MINNEOLA                                   5.220%          0.600%        5.820%      01012024      NONE
+DS440011     ZMOT        069     46525     MONTVERDE                                  5.100%          0.600%        5.700%      01012024      NONE
+DS440012     ZMDT        069     47050     MOUNT DORA                                 5.220%          0.600%        5.820%      01012024      NONE
+DS440013     ZTAV        069     71225     TAVARES                                    5.320%          0.600%        5.920%      01012024      NONE
+DS440014     ZMAT        069     73025     UMATILLA                                   5.220%          0.600%        5.820%      01012024      NONE
+DS450000     ZCLE        071     00000     LEE
+DS451000     ZULE        071     00000     Unincorporated LEE                         3.610%          0.300%        3.910%      01012024      NONE
+DS450001     ZBOS        071     07525     BONITA SPRINGS                             3.610%          0.300%        3.910%      01012024      NONE
+DS450002     ZCAC        071     10275     CAPE CORAL                                 5.220%          0.300%        5.520%      01012024      NONE
+DS450006     ZESO        071               ESTERO                                     3.610%          0.300%        3.910%      01012024      NONE
+DS450003     ZFTM        071     24125     FORT MYERS                                 5.220%          0.300%        5.520%      01012024      NONE
+DS450004     ZFMB        071     24150     FORT MYERS BEACH                           5.220%          0.300%        5.520%      01012024      NONE
+DS450005     ZSAN        071     63700     SANIBEL                                    5.220%          0.300%        5.520%      01012024      NONE
+DS460000     ZCLO        073     00000     LEON
+DS461000     ZULO        073     00000     Unincorporated LEON                        5.220%          0.800%        6.020%      01012024      NONE
+DS460001     ZTAL        073     70600     TALLAHASSEE                                6.100%          0.800%        6.900%      01012024      NONE
+DS470000     ZCLV        075     00000     LEVY
+DS471000     ZULV        075     00000     Unincorporated LEVY                        1.840%          0.500%        2.340%      01012024      NONE
+DS470001     ZBRN        075     08700     BRONSON                                    2.500%          0.500%        3.000%      01012024      NONE
+DS470002     ZCEK        075     11225     CEDAR KEY                                  2.100%          0.500%        2.600%      01012024      NONE
+DS470003     ZCHF        075     11925     CHIEFLAND                                  5.220%          0.500%        5.720%      01012024      NONE
+DS470004     ZFS2        075     21850     FANNING SPRINGS                            5.620%          0.500%        6.120%      01012024      NONE
+DS470005     ZING        075     33800     INGLIS                                     5.220%          0.500%        5.720%      01012024      NONE
+DS470006     ZOTT        075     53500     OTTER CREEK                                0.700%          0.500%        1.200%      01012024      NONE
+DS470007     ZWIL        075     77825     WILLISTON                                  5.220%          0.500%        5.720%      01012024      NONE
+DS470008     ZYAN        075     78925     YANKEETOWN                                 5.720%          0.500%        6.220%      01012024      NONE
+DS480000      ZCLI       077     00000     LIBERTY
+DS481000      ZULI       077     00000     Unincorporated LIBERTY                     0.600%          0.800%        1.400%      01012024      NONE
+DS480001      ZBRI       077     08600     BRISTOL                                    5.220%          0.800%        6.020%      01012024      NONE
+DS490000     ZCMA        079     00000     MADISON
+DS491000     ZUMA        079     00000     Unincorporated MADISON                     1.840%          0.800%        2.640%      01012024      NONE
+DS490001     ZGRV        079     27575     GREENVILLE                                 4.620%          0.800%        5.420%      01012024      NONE
+DS490002     ZLEE        079     39850     LEE                                        5.220%          0.800%        6.020%      01012024      NONE
+DS490003     ZMAD        079     42425     MADISON                                    5.220%          0.800%        6.020%      01012024      NONE
+DS500000     ZCMN        081     00000     MANATEE
+DS501000     ZUMN        081     00000     Unincorporated MANATEE                     1.840%          0.600%        2.440%      01012024      NONE
+DS500001     ZANM        081     01475     ANNA MARIA                                 5.220%          0.600%        5.820%      01012024      NONE
+DS500002     ZBRB        081     07975     BRADENTON BEACH                            5.720%          0.600%        6.320%      01012024      NONE
+DS500003     ZBRA        081     07950     BRADENTON                                  5.720%          0.600%        6.320%      01012024      NONE
+DS500004     ZHBH        081     32150     HOLMES BEACH                               5.220%          0.600%        5.820%      01012024      NONE
+DS500005     ZLK1        081     41150     LONGBOAT KEY                               5.220%          0.600%        5.820%      01012024      NONE
+DS500006     ZPAL        081     54250     PALMETTO                                   5.420%          0.600%        6.020%      01012024      NONE
+DS510000     ZCMR        083     00000     MARION
+DS511000     ZUMR        083     00000     Unincorporated MARION                      1.735%          0.500%        2.235%      01012024      NONE
+DS510001     ZBEE        083     05375     BELLEVIEW                                  5.120%          0.500%        5.620%      01012024      NONE
+DS510002     ZDUN        083     18675     DUNNELLON                                  5.220%          0.500%        5.720%      01012024      NONE
+DS510003     ZMCI        083     42150     MCINTOSH                                   5.220%          0.500%        5.720%      01012024      NONE
+DS510004     ZOCA        083     50750     OCALA                                      5.220%          0.500%        5.720%      01012024      NONE
+DS510005     ZRED        083     59675     REDDICK                                    1.300%          0.500%        1.800%      01012024      NONE
+DS520000     ZCMT        085     00000     MARTIN
+DS521000     ZUMT        085     00000     Unincorporated MARTIN                      1.840%          0.000%        1.840%      01012026      NONE
+DS520005      ZIDT       085               INDIANTOWN                                 5.220%          0.000%        5.220%      01012026      NONE
+DS520001     ZJUP        085     35925     JUPITER ISLAND                             5.220%          0.000%        5.220%      01012026      NONE
+DS520002     ZOBP        085     50900     OCEAN BREEZE                               2.200%          0.000%        2.200%      01012026      NONE
+DS520003     ZSEP        085     65225     SEWALLS POINT                              3.120%          0.000%        3.120%      01012026      NONE
+DS520004     ZSTU        085     68875     STUART                                     5.220%          0.000%        5.220%      01012026      NONE
+DS530000     ZCMD        086     00000     MIAMI-DADE
+Department of Revenue                                                             RED = DISCRETIONARY RATE CHANGE
+Local Communications Services Tax                                                 BOLD RED = JURISDICTION RATE CHANGE
+Rate Table Jan 2026                                                               BLACK = NO CHANGE
+
+ Business               County
+            Condition          City FIPS                                           Adopted      County Surtax    Total Local
+  Partner                FIPS                 Jurisdiction in County/City Order                                                  Effective  Expiration
+              Type              CODE                                                Rate       Conversion Rate      Rate
+ Number                 CODE                                                                                                   (MMDDYYYY) (MMDDYYYY)
+DS531000     ZUMD        086     00000     UNINCORPORATED MIAMI-DADE                  5.220%          0.500%        5.720%      01012024      NONE
+DS530001     ZAVE        086     02681     AVENTURA                                   5.200%          0.500%        5.700%      01012024      NONE
+DS530002     ZBAH        086     03275     BAL HARBOUR                                5.220%          0.500%        5.720%      01012024      NONE
+DS530003      ZBHI       086     03975     BAY HARBOR ISLANDS                         5.220%          0.500%        5.720%      01012024      NONE
+DS530004      ZBIS       086     06600     BISCAYNE PARK                              5.220%          0.500%        5.720%      01012024      NONE
+DS530005     ZCOG        086     14250     CORAL GABLES                               5.220%          0.500%        5.720%      01012024      NONE
+DS530035     ZCUT        086     15968     CUTLER BAY                                 5.220%          0.500%        5.720%      01012024      NONE
+DS530032     ZDOR        086     17935     DORAL                                      5.220%          0.500%        5.720%      01012024      NONE
+DS530006     ZELP        086     20650     EL PORTAL                                  5.600%          0.500%        6.100%      01012024      NONE
+DS530007     ZFLC        086     22975     FLORIDA CITY                               5.420%          0.500%        5.920%      01012024      NONE
+DS530008     ZGOB        086     26250     GOLDEN BEACH                               2.120%          0.500%        2.620%      01012024      NONE
+DS530009      ZHIA       086     30000     HIALEAH                                    5.870%          0.500%        6.370%      01012024      NONE
+DS530010     ZHGN        086     30025     HIALEAH GARDENS                            5.220%          0.500%        5.720%      01012024      NONE
+DS530011     ZHOM        086     32275     HOMESTEAD                                  5.420%          0.500%        5.920%      01012024      NONE
+DS530012      ZICV       086     33425     INDIAN CREEK                               0.700%          0.500%        1.200%      01012024      NONE
+DS530014     ZKEB        086     36300     KEY BISCAYNE                               5.220%          0.500%        5.720%      01012024      NONE
+DS530015     ZMED        086     43900     MEDLEY                                     6.220%          0.500%        6.720%      01012024      NONE
+DS530016      ZMIA       086     45000     MIAMI                                      5.220%          0.500%        5.720%      01012024      NONE
+DS530017      ZMIB       086     45025     MIAMI BEACH                                5.220%          0.500%        5.720%      01012024      NONE
+DS530033     ZMIG        086     45060     MIAMI GARDENS                              5.220%          0.500%        5.720%      01012024      NONE
+DS530018     ZMLK        086     45100     MIAMI LAKES                                5.220%          0.500%        5.720%      01012024      NONE
+DS530019      ZMIS       086     45175     MIAMI SHORES                               5.720%          0.500%        6.220%      01012024      NONE
+DS530020     ZMSP        086     45200     MIAMI SPRINGS                              5.220%          0.500%        5.720%      01012024      NONE
+DS530021     ZNOB        086     49225     NORTH BAY VILLAGE                          4.900%          0.500%        5.400%      01012024      NONE
+DS530022     ZNOM        086     49450     NORTH MIAMI                                5.220%          0.500%        5.720%      01012024      NONE
+DS530023     ZNMB        086     49475     NORTH MIAMI BEACH                          5.220%          0.500%        5.720%      01012024      NONE
+DS530024     ZOPA        086     51650     OPA-LOCKA                                  5.220%          0.500%        5.720%      01012024      NONE
+DS530034     ZPAM        086     54275     PALMETTO BAY                               5.220%          0.500%        5.720%      01012024      NONE
+DS530025      ZPIN       086     56560     PINECREST                                  5.520%          0.500%        6.020%      01012024      NONE
+DS530026     ZSOM        086     67550     SOUTH MIAMI                                5.220%          0.500%        5.720%      01012024      NONE
+DS530027      ZSIB       086     69555     SUNNY ISLES BEACH                          5.220%          0.500%        5.720%      01012024      NONE
+DS530028     ZSUR        086     70075     SURFSIDE                                   5.220%          0.500%        5.720%      01012024      NONE
+DS530029     ZSWE        086     70275     SWEETWATER                                 5.220%          0.500%        5.720%      01012024      NONE
+DS530030      ZVIG       086     74575     VIRGINIA GARDENS                           5.220%          0.500%        5.720%      01012024      NONE
+DS530031     ZWEM        086     76525     WEST MIAMI                                 5.220%          0.500%        5.720%      01012024      NONE
+DS540000     ZCMO        087     00000     MONROE
+DS541000     ZUMO        087     00000     Unincorporated MONROE                      1.640%          0.900%        2.540%      01012024      NONE
+DS540001      ZISA       087     34132     ISLAMORADA                                 5.220%          0.900%        6.120%      01012024      NONE
+DS540002     ZKCB        087     36325     KEY COLONY BEACH                           5.100%          0.900%        6.000%      01012024      NONE
+DS540003     ZKEW        087     36550     KEY WEST                                   5.220%          0.900%        6.120%      01012024      NONE
+DS540004     ZLAY        087     39725     LAYTON                                     0.000%          0.900%        0.900%      01012024      NONE
+DS540005     ZMAA        087     43000     MARATHON                                   5.220%          0.900%        6.120%      01012024      NONE
+DS550000     ZCNA        089     00000     NASSAU
+DS551000     ZUNA        089     00000     Unincorporated NASSAU                      1.840%          0.600%        2.440%      01012024      NONE
+DS550001     ZCAA        089     09700     CALLAHAN                                   4.500%          0.600%        5.100%      01012024      NONE
+DS550002     ZFER        089     22175     FERNANDINA BEACH                           5.120%          0.600%        5.720%      01012024      NONE
+DS550003      ZHII       089     30750     HILLIARD                                   5.220%          0.600%        5.820%      01012024      NONE
+DS560000     ZCOK        091     00000     OKALOOSA
+DS561000     ZUOK        091     00000     Unincorporated OKALOOSA                    2.300%          0.600%        2.900%      01012024      NONE
+DS560001      ZCIB       091     12325     CINCO BAYOU                                5.120%          0.600%        5.720%      01012024      NONE
+DS560002     ZCRE        091     15475     CRESTVIEW                                  5.220%          0.600%        5.820%      01012024      NONE
+DS560003     ZDES        091     17325     DESTIN                                     5.220%          0.600%        5.820%      01012024      NONE
+DS560004     ZFWB        091     24475     FORT WALTON BEACH                          5.620%          0.600%        6.220%      01012024      NONE
+DS560005     ZLAH        091     39650     LAUREL HILL                                2.800%          0.600%        3.400%      01012024      NONE
+DS560006     ZMAE        091     43375     MARY ESTHER                                5.020%          0.600%        5.620%      01012024      NONE
+DS560007      ZNIC       091     48750     NICEVILLE                                  5.500%          0.600%        6.100%      01012024      NONE
+DS560008     ZSHA        091     65425     SHALIMAR                                   5.000%          0.600%        5.600%      01012024      NONE
+DS560009     ZVAL        091     73675     VALPARAISO                                 5.220%          0.600%        5.820%      01012024      NONE
+DS570000     ZCOE        093     00000     OKEECHOBEE
+DS571000     ZUOE        093     00000     Unincorporated OKEECHOBEE                  0.800%          0.600%        1.400%      01012024      NONE
+DS570001     ZOKE        093     51200     OKEECHOBEE                                 5.100%          0.600%        5.700%      01012024      NONE
+DS580000     ZCOR        095     00000     ORANGE
+DS581000     ZUOR        095     00000     Unincorporated ORANGE                      4.980%          0.300%        5.280%      01012024      NONE
+DS580001     ZAPO        095     01700     APOPKA                                     6.120%          0.300%        6.420%      01012024      NONE
+DS580002     ZBAY        095     04150     BAY LAKE                                   0.000%          0.300%        0.300%      01012024      NONE
+DS580003      ZBEI       095     05300     BELLE ISLE                                 5.220%          0.300%        5.520%      01012024      NONE
+DS580004     ZEAT        095     19650     EATONVILLE                                 5.220%          0.300%        5.520%      01012024      NONE
+DS580005     ZEDG        095     19900     EDGEWOOD                                   5.220%          0.300%        5.520%      01012024      NONE
+DS580006     ZLBV        095     37625     LAKE BUENA VISTA                           0.000%          0.300%        0.300%      01012024      NONE
+DS580007     ZMLD        095     42575     MAITLAND                                   5.220%          0.300%        5.520%      01012024      NONE
+Department of Revenue                                                             RED = DISCRETIONARY RATE CHANGE
+Local Communications Services Tax                                                 BOLD RED = JURISDICTION RATE CHANGE
+Rate Table Jan 2026                                                               BLACK = NO CHANGE
+
+ Business               County
+            Condition          City FIPS                                           Adopted      County Surtax    Total Local
+  Partner                FIPS                 Jurisdiction in County/City Order                                                  Effective  Expiration
+              Type              CODE                                                Rate       Conversion Rate      Rate
+ Number                 CODE                                                                                                   (MMDDYYYY) (MMDDYYYY)
+DS580008     ZOAL        095     50525     OAKLAND                                    5.220%          0.300%        5.520%      01012024      NONE
+DS580009     ZOCO        095     51075     OCOEE                                      5.220%          0.300%        5.520%      01012024      NONE
+DS580010     ZORL        095     53000     ORLANDO                                    5.220%          0.300%        5.520%      01012024      NONE
+DS580011     ZWIN        095     78050     WINDERMERE                                 5.220%          0.300%        5.520%      01012024      NONE
+DS580012     ZWIG        095     78250     WINTER GARDEN                              5.220%          0.300%        5.520%      01012024      NONE
+DS580013     ZWIP        095     78300     WINTER PARK                                5.720%          0.300%        6.020%      01012024      NONE
+DS590000     ZCOS        097     00000     OSCEOLA
+DS591000     ZUOS        097     00000     Unincorporated OSCEOLA                     5.220%          0.800%        6.020%      01012024      NONE
+DS590001      ZKIS       097     36950     KISSIMMEE                                  5.220%          0.800%        6.020%      01012024      NONE
+DS590002     ZSTC        097     62625     ST CLOUD                                   5.100%          0.800%        5.900%      01012024      NONE
+DS600000     ZCPA        099     00000     PALM BEACH
+DS601000     ZUPA        099     00000     Unincorporated PALM BEACH                  5.720%          0.000%        5.720%      01012026      NONE
+DS600001     ZATL        099     02500     ATLANTIS                                   5.100%          0.000%        5.100%      01012026      NONE
+DS600002     ZBEG        099     05200     BELLE GLADE                                5.120%          0.000%        5.120%      01012026      NONE
+DS600003     ZBOC        099     07300     BOCA RATON                                 5.420%          0.000%        5.420%      01012026      NONE
+DS600004     ZBOY        099     07875     BOYNTON BEACH                              5.220%          0.000%        5.220%      01012026      NONE
+DS600005     ZBRY        099     08575     BRINY BREEZES                              5.220%          0.000%        5.220%      01012026      NONE
+DS600006     ZCLU        099     13050     CLOUD LAKE                                 2.320%          0.000%        2.320%      01012026      NONE
+DS600007     ZDEB        099     17100     DELRAY BEACH                               5.220%          0.000%        5.220%      01012026      NONE
+DS600008     ZGLR        099     26050     GLEN RIDGE                                 5.220%          0.000%        5.220%      01012026      NONE
+DS600009     ZGOV        099     26550     GOLF                                       5.220%          0.000%        5.220%      01012026      NONE
+DS600010     ZGRC        099     27322     GREENACRES                                 6.440%          0.000%        6.440%      01012026      NONE
+DS600011     ZGUS        099     28275     GULF STREAM                                5.220%          0.000%        5.220%      01012026      NONE
+DS600012     ZHAE        099     29200     HAVERHILL                                  2.600%          0.000%        2.600%      01012026      NONE
+DS600013     ZHLD        099     30200     HIGHLAND BEACH                             5.220%          0.000%        5.220%      01012026      NONE
+DS600014     ZHYP        099     33150     HYPOLUXO                                   5.920%          0.000%        5.920%      01012026      NONE
+DS600015     ZJUB        099     35850     JUNO BEACH                                 5.220%          0.000%        5.220%      01012026      NONE
+DS600016      ZJUI       099     35875     JUPITER                                    5.220%          0.000%        5.220%      01012026      NONE
+DS600017      ZJIC       099     35900     JUPITER INLET COLONY                       5.220%          0.000%        5.220%      01012026      NONE
+DS600018     ZLCS        099     37800     LAKE CLARKE SHORES                         5.220%          0.000%        5.220%      01012026      NONE
+DS600019     ZLPK        099     38600     LAKE PARK                                  5.320%          0.000%        5.320%      01012026      NONE
+DS600020     ZLWH        099     39075     LAKE WORTH                                 5.220%          0.000%        5.220%      01012026      NONE
+DS600021     ZLAN        099     39375     LANTANA                                    5.420%          0.000%        5.420%      01012026      NONE
+DS600038     ZLOX        099     41577     LOXAHATCHEE GROVES                         5.220%          0.000%        5.220%      01012026      NONE
+DS600022     ZMLP        099     42700     MANALAPAN                                  1.600%          0.000%        1.600%      01012026      NONE
+DS600023     ZMAP        099     42900     MANGONIA PARK                              5.620%          0.000%        5.620%      01012026      NONE
+DS600024     ZNPB        099     49600     NORTH PALM BEACH                           5.220%          0.000%        5.220%      01012026      NONE
+DS600025     ZOCR        099     50950     OCEAN RIDGE                                2.000%          0.000%        2.000%      01012026      NONE
+DS600026     ZPAH        099     53800     PAHOKEE                                    5.220%          0.000%        5.220%      01012026      NONE
+DS600027     ZPBC        099     54025     PALM BEACH                                 5.220%          0.000%        5.220%      01012026      NONE
+DS600028     ZPBG        099     54075     PALM BEACH GARDENS                         3.500%          0.000%        3.500%      01012026      NONE
+DS600029     ZPBS        099     54150     PALM BEACH SHORES                          5.520%          0.000%        5.520%      01012026      NONE
+DS600030     ZPSG        099     54450     PALM SPRINGS                               5.320%          0.000%        5.320%      01012026      NONE
+DS600031      ZRIB       099     60975     RIVIERA BEACH                              5.220%          0.000%        5.220%      01012026      NONE
+DS600032     ZRPS        099     62100     ROYAL PALM BEACH                           5.220%          0.000%        5.220%      01012026      NONE
+DS600033     ZSOB        099     67175     SOUTH BAY                                  5.100%          0.000%        5.100%      01012026      NONE
+DS600034     ZSPB        099     67650     SOUTH PALM BEACH                           5.600%          0.000%        5.600%      01012026      NONE
+DS600035     ZTEQ        099     71525     TEQUESTA                                   5.220%          0.000%        5.220%      01012026      NONE
+DS600036     ZWEL        099     75812     WELLINGTON                                 5.220%          0.000%        5.220%      01012026      NONE
+DS600037     ZWPB        099     76600     WEST PALM BEACH                            5.420%          0.000%        5.420%      01012026      NONE
+DS600039     ZWLK        099               WESTLAKE                                   5.220%          0.000%        5.220%      01012026      NONE
+DS610000     ZCPS        101     00000     PASCO
+DS611000     ZUPS        101     00000     Unincorporated PASCO                       1.840%          0.600%        2.440%      01012024      NONE
+DS610001     ZDAC        101     16125     DADE CITY                                  5.220%          0.600%        5.820%      01012024      NONE
+DS610002     ZNPR        101     48500     NEW PORT RICHEY                            5.620%          0.600%        6.220%      01012024      NONE
+DS610003     ZPOR        101     58600     PORT RICHEY                                5.100%          0.600%        5.700%      01012024      NONE
+DS610004     ZSAA        101     63375     SAN ANTONIO                                0.800%          0.600%        1.400%      01012024      NONE
+DS610005     ZSAL        101     62775     ST LEO                                     5.220%          0.600%        5.820%      01012024      NONE
+DS610006     ZZEP        101     79225     ZEPHYRHILLS                                5.520%          0.600%        6.120%      01012024      NONE
+DS620000      ZCPI       103     00000     PINELLAS
+DS621000      ZUPI       103     00000     Unincorporated PINELLAS                    5.220%          0.600%        5.820%      01012024      NONE
+DS620001     ZBEA        103     05075     BELLEAIR                                   5.220%          0.600%        5.820%      01012024      NONE
+DS620002     ZBBH        103     05100     BELLEAIR BEACH                             6.000%          0.600%        6.600%      01012024      NONE
+DS620003     ZBBF        103     05125     BELLEAIR BLUFFS                            5.220%          0.600%        5.820%      01012024      NONE
+DS620004     ZBES        103     05150     BELLEAIR SHORE                             2.400%          0.600%        3.000%      01012024      NONE
+DS620005     ZCWR        103     12875     CLEARWATER                                 5.120%          0.600%        5.720%      01012024      NONE
+DS620006     ZDUE        103     18575     DUNEDIN                                    5.320%          0.600%        5.920%      01012024      NONE
+DS620007     ZGUL        103     28175     GULFPORT                                   6.120%          0.600%        6.720%      01012024      NONE
+DS620008      ZIRB       103     33625     INDIAN ROCKS BEACH                         2.300%          0.600%        2.900%      01012024      NONE
+DS620009      ZINS       103     33675     INDIAN SHORES                              5.220%          0.600%        5.820%      01012024      NONE
+DS620010     ZKEC        103     36175     KENNETH CITY                               5.100%          0.600%        5.700%      01012024      NONE
+Department of Revenue                                                             RED = DISCRETIONARY RATE CHANGE
+Local Communications Services Tax                                                 BOLD RED = JURISDICTION RATE CHANGE
+Rate Table Jan 2026                                                               BLACK = NO CHANGE
+
+ Business               County
+            Condition          City FIPS                                           Adopted      County Surtax    Total Local
+  Partner                FIPS                 Jurisdiction in County/City Order                                                  Effective  Expiration
+              Type              CODE                                                Rate       Conversion Rate      Rate
+ Number                 CODE                                                                                                   (MMDDYYYY) (MMDDYYYY)
+DS620011     ZLAR        103     39425     LARGO                                      5.620%          0.600%        6.220%      01012024      NONE
+DS620012     ZMAB        103     42400     MADEIRA BEACH                              5.720%          0.600%        6.320%      01012024      NONE
+DS620013     ZNRB        103     49725     NORTH REDINGTON BEACH                      5.120%          0.600%        5.720%      01012024      NONE
+DS620014     ZOLD        103     51350     OLDSMAR                                    5.820%          0.600%        6.420%      01012024      NONE
+DS620015      ZPIP       103     56975     PINELLAS PARK                              5.400%          0.600%        6.000%      01012024      NONE
+DS620016     ZREB        103     59725     REDINGTON BEACH                            5.400%          0.600%        6.000%      01012024      NONE
+DS620017     ZRES        103     59750     REDINGTON SHORES                           5.220%          0.600%        5.820%      01012024      NONE
+DS620018     ZSAH        103     62425     SAFETY HARBOR                              6.520%          0.600%        7.120%      01012024      NONE
+DS620021     ZSEM        103     64975     SEMINOLE                                   5.220%          0.600%        5.820%      01012024      NONE
+DS620022     ZSOP        103     67675     SOUTH PASADENA                             5.720%          0.600%        6.320%      01012024      NONE
+DS620019     ZSTP        103     63000     ST PETERSBURG                              5.620%          0.600%        6.220%      01012024      NONE
+DS620020     ZSPT        103     62885     ST PETE BEACH                              5.700%          0.600%        6.300%      01012024      NONE
+DS620023     ZTAS        103     71150     TARPON SPRINGS                             5.720%          0.600%        6.320%      01012024      NONE
+DS620024      ZTRI       103     72325     TREASURE ISLAND                            5.220%          0.600%        5.820%      01012024      NONE
+DS630000     ZCPO        105     00000     POLK
+DS631000     ZUPO        105     00000     Unincorporated POLK                        5.220%          0.600%        5.820%      01012024      NONE
+DS630001     ZAUB        105     02550     AUBURNDALE                                 5.220%          0.600%        5.820%      01012024      NONE
+DS630002     ZBAT        105     03675     BARTOW                                     6.120%          0.600%        6.720%      01012024      NONE
+DS630003     ZDAE        105     16450     DAVENPORT                                  3.520%          0.600%        4.120%      01012024      NONE
+DS630004     ZDUD        105     18550     DUNDEE                                     5.720%          0.600%        6.320%      01012024      NONE
+DS630005     ZEAL        105     18875     EAGLE LAKE                                 5.420%          0.600%        6.020%      01012024      NONE
+DS630006     ZFMD        105     24100     FORT MEADE                                 5.320%          0.600%        5.920%      01012024      NONE
+DS630007     ZFRO        105     24900     FROSTPROOF                                 5.320%          0.600%        5.920%      01012024      NONE
+DS630008     ZHAC        105     28400     HAINES CITY                                5.220%          0.600%        5.820%      01012024      NONE
+DS630009      ZHIP       105     30325     HIGHLAND PARK                              0.000%          0.600%        0.600%      01012024      NONE
+DS630010      ZHIC       105     30700     HILLCREST HEIGHTS                          1.100%          0.600%        1.700%      01012024      NONE
+DS630011     ZLAA        105     37525     LAKE ALFRED                                5.220%          0.600%        5.820%      01012024      NONE
+DS630012     ZLHM        105     37975     LAKE HAMILTON                              3.720%          0.600%        4.320%      01012024      NONE
+DS630013     ZLWS        105     38950     LAKE WALES                                 5.220%          0.600%        5.820%      01012024      NONE
+DS630014     ZLAE        105     38250     LAKELAND                                   6.430%          0.600%        7.030%      01012024      NONE
+DS630015     ZMUL        105     47200     MULBERRY                                   5.220%          0.600%        5.820%      01012024      NONE
+DS630016     ZPOC        105     57950     POLK CITY                                  5.220%          0.600%        5.820%      01012024      NONE
+DS630017     ZWIH        105     78275     WINTER HAVEN                               6.320%          0.600%        6.920%      01012024      NONE
+DS640000     ZCPU        107     00000     PUTNAM
+DS641000     ZUPU        107     00000     Unincorporated PUTNAM                      1.840%          0.600%        2.440%      01012024      NONE
+DS640001     ZCRS        107     15375     CRESCENT CITY                              5.100%          0.600%        5.700%      01012024      NONE
+DS640002      ZINT       107     33900     INTERLACHEN                                5.220%          0.600%        5.820%      01012024      NONE
+DS640003     ZPAA        107     53875     PALATKA                                    5.220%          0.600%        5.820%      01012024      NONE
+DS640004     ZPOP        107     58025     POMONA PARK                                5.220%          0.600%        5.820%      01012024      NONE
+DS640005     ZWEA        107     75750     WELAKA                                     5.220%          0.600%        5.820%      01012024      NONE
+DS650000     ZCST        109     00000     ST JOHNS
+DS651000     ZUST        109     00000     Unincorporated ST JOHNS                    1.840%          0.300%        2.140%      01012024      NONE
+DS650002     ZMA2        109     43250     MARINELAND                                 0.400%          0.300%        0.700%      01012024      NONE
+DS650003     ZSAG        109     62500     ST AUGUSTINE                               5.220%          0.300%        5.520%      01012024      NONE
+DS650004     ZSAB        109     62525     ST AUGUSTINE BEACH                         5.220%          0.300%        5.520%      01012024      NONE
+DS660000     ZCSL        111     00000     ST LUCIE
+DS661000     ZUSL        111     00000     Unincorporated ST LUCIE                    1.840%          0.600%        2.440%      01012024      NONE
+DS660001     ZFTP        111     24300     FORT PIERCE                                5.220%          0.600%        5.820%      01012024      NONE
+DS660002     ZPSL        111     58715     PORT ST LUCIE                              5.220%          0.600%        5.820%      01012024      NONE
+DS660003     ZSLV        111     62800     ST LUCIE                                   1.600%          0.600%        2.200%      01012024      NONE
+DS670000     ZCSA        113     00000     SANTA ROSA
+DS671000     ZUSA        113     00000     Unincorporated SANTA ROSA                  1.580%          0.600%        2.180%      01012024      NONE
+DS670001     ZGUB        113     28000     GULF BREEZE                                5.220%          0.600%        5.820%      01012024      NONE
+DS670002     ZJAY        113     35425     JAY                                        5.100%          0.600%        5.700%      01012024      NONE
+DS670003      ZMIL       113     45750     MILTON                                     5.820%          0.600%        6.420%      01012024      NONE
+DS680000     ZCSR        115     00000     SARASOTA
+DS681000     ZUSR        115     00000     Unincorporated SARASOTA                    4.820%          0.600%        5.420%      01012024      NONE
+DS680001     ZLK2        115     41150     LONGBOAT KEY                               5.220%          0.600%        5.820%      01012024      NONE
+DS680002     ZNOP        115     49675     NORTH PORT                                 5.720%          0.600%        6.320%      01012024      NONE
+DS680003     ZSAR        115     64175     SARASOTA                                   5.320%          0.600%        5.920%      01012024      NONE
+DS680004     ZVEN        115     73900     VENICE                                     5.220%          0.600%        5.820%      01012024      NONE
+DS690000     ZCSE        117     00000     SEMINOLE
+DS691000     ZUSE        117     00000     Unincorporated SEMINOLE                    5.120%          0.600%        5.720%      01012024      NONE
+DS690001     ZALM        117     00950     ALTAMONTE SPRINGS                          5.940%          0.600%        6.540%      01012024      NONE
+DS690002     ZCAS        117     11050     CASSELBERRY                                5.420%          0.600%        6.020%      01012024      NONE
+DS690003     ZLAM        117     38425     LAKE MARY                                  5.220%          0.600%        5.820%      01012024      NONE
+DS690004     ZLON        117     41250     LONGWOOD                                   5.520%          0.600%        6.120%      01012024      NONE
+DS690005      ZOVI       117     53575     OVIEDO                                     5.560%          0.600%        6.160%      01012024      NONE
+DS690006     ZSAF        117     63650     SANFORD                                    7.000%          0.600%        7.600%      01012024      NONE
+DS690007     ZWIS        117     78325     WINTER SPRINGS                             5.920%          0.600%        6.520%      01012024      NONE
+DS700000     ZCSU        119     00000     SUMTER
+Department of Revenue                                                             RED = DISCRETIONARY RATE CHANGE
+Local Communications Services Tax                                                 BOLD RED = JURISDICTION RATE CHANGE
+Rate Table Jan 2026                                                               BLACK = NO CHANGE
+
+ Business               County
+            Condition          City FIPS                                           Adopted      County Surtax    Total Local
+  Partner                FIPS                 Jurisdiction in County/City Order                                                  Effective  Expiration
+              Type              CODE                                                Rate       Conversion Rate      Rate
+ Number                 CODE                                                                                                   (MMDDYYYY) (MMDDYYYY)
+DS701000     ZUSU        119     00000     Unincorporated SUMTER                      1.840%          0.500%        2.340%      01012024      NONE
+DS700001     ZBUS        119     09625     BUSHNELL                                   5.120%          0.500%        5.620%      01012024      NONE
+DS700002     ZCEH        119     11325     CENTER HILL                                5.220%          0.500%        5.720%      01012024      NONE
+DS700003     ZCOL        119     13400     COLEMAN                                    5.220%          0.500%        5.720%      01012024      NONE
+DS700004     ZWBS        119     75600     WEBSTER                                    5.220%          0.500%        5.720%      01012024      NONE
+DS700005     ZWID        119     77675     WILDWOOD                                   5.220%          0.500%        5.720%      01012024      NONE
+DS710000     ZCSW        121     00000     SUWANNEE
+DS711000     ZUSW        121     00000     Unincorporated SUWANNEE                    1.840%          0.600%        2.440%      01012024      NONE
+DS710001     ZBRF        121     08175     BRANFORD                                   4.600%          0.600%        5.200%      01012024      NONE
+DS710002      ZLIV       121     40875     LIVE OAK                                   5.600%          0.600%        6.200%      01012024      NONE
+DS720000     ZCTA        123     00000     TAYLOR
+DS721000     ZUTA        123     00000     Unincorporated TAYLOR                      1.840%          0.600%        2.440%      01012024      NONE
+DS720001     ZPER        123     56150     PERRY                                      5.620%          0.600%        6.220%      01012024      NONE
+DS730000     ZCUN        125     00000     UNION
+DS731000     ZUUN        125     00000     Unincorporated UNION                       1.840%          0.500%        2.340%      01012024      NONE
+DS730001     ZLBU        125     37650     LAKE BUTLER                                5.100%          0.500%        5.600%      01012024      NONE
+DS730002      ZRAI       125     59400     RAIFORD                                    5.220%          0.500%        5.720%      01012024      NONE
+DS730003     ZWOS        125     78775     WORTHINGTON SPRINGS                        5.000%          0.500%        5.500%      01012024      NONE
+DS740000     ZCVO        127     00000     VOLUSIA
+DS741000     ZUVO        127     00000     Unincorporated VOLUSIA                     0.000%          0.300%        0.300%      01012024      NONE
+DS740001     ZDAB        127     16525     DAYTONA BEACH                              5.220%          0.300%        5.520%      01012024      NONE
+DS740002     ZDBS        127     16550     DAYTONA BEACH SHORES                       5.220%          0.300%        5.520%      01012024      NONE
+DS740003     ZDBA        127     16675     DEBARY                                     5.220%          0.300%        5.520%      01012024      NONE
+DS740004     ZDLA        127     16875     DELAND                                     5.220%          0.300%        5.520%      01012024      NONE
+DS740005     ZDET        127     17200     DELTONA                                    6.220%          0.300%        6.520%      01012024      NONE
+DS740006     ZEDW        127     19825     EDGEWATER                                  5.220%          0.300%        5.520%      01012024      NONE
+DS740007     ZFB2        127     22550     FLAGLER BEACH                              5.100%          0.300%        5.400%      01012024      NONE
+DS740008     ZHOH        127     31350     HOLLY HILL                                 5.220%          0.300%        5.520%      01012024      NONE
+DS740009     ZLHN        127     38025     LAKE HELEN                                 5.220%          0.300%        5.520%      01012024      NONE
+DS740010     ZNSB        127     48625     NEW SMYRNA BEACH                           5.220%          0.300%        5.520%      01012024      NONE
+DS740011     ZOAH        127     50450     OAK HILL                                   5.220%          0.300%        5.520%      01012024      NONE
+DS740012     ZORG        127     51825     ORANGE CITY                                5.220%          0.300%        5.520%      01012024      NONE
+DS740013     ZORB        127     53150     ORMOND BEACH                               5.220%          0.300%        5.520%      01012024      NONE
+DS740014      ZPIE       127     56425     PIERSON                                    5.100%          0.300%        5.400%      01012024      NONE
+DS740015      ZPOI       127     58200     PONCE INLET                                5.420%          0.300%        5.720%      01012024      NONE
+DS740016     ZPOO        127     58575     PORT ORANGE                                5.220%          0.300%        5.520%      01012024      NONE
+DS740017     ZSOD        127     67325     SOUTH DAYTONA                              5.720%          0.300%        6.020%      01012024      NONE
+DS750000     ZCWA        129     00000     WAKULLA
+DS751000     ZUWA        129     00000     Unincorporated WAKULLA                     5.220%          0.900%        6.120%      01012024      NONE
+DS750002     ZSOC        129     66925     SOPCHOPPY                                  1.200%          0.900%        2.100%      01012024      NONE
+DS750001     ZSTM        129     62825     ST MARKS                                   5.100%          0.900%        6.000%      01012024      NONE
+DS760000     ZCWL        131     00000     WALTON
+DS761000     ZUWL        131     00000     Unincorporated WALTON                      0.700%          0.600%        1.300%      01012024      NONE
+DS760001     ZDEF        131     16800     DEFUNIAK SPRINGS                           4.820%          0.600%        5.420%      01012024      NONE
+DS760002     ZFPT        131     24825     FREEPORT                                   1.300%          0.600%        1.900%      01012024      NONE
+DS760003     ZPAX        131     55475     PAXTON                                     2.600%          0.600%        3.200%      01012024      NONE
+DS770000     ZCWS        133     00000     WASHINGTON
+DS771000     ZUWS        133     00000     Unincorporated WASHINGTON                  1.840%          0.800%        2.640%      01012024      NONE
+DS770001     ZCAY        133     10975     CARYVILLE                                  5.220%          0.800%        6.020%      01012024      NONE
+DS770002     ZCHP        133     11975     CHIPLEY                                    5.420%          0.800%        6.220%      01012024      NONE
+DS770003     ZEBR        133     19725     EBRO                                       0.600%          0.800%        1.400%      01012024      NONE
+DS770004     ZVER        133     74125     VERNON                                     5.400%          0.800%        6.200%      01012024      NONE
+DS770005     ZWAS        133     75450     WAUSAU                                     5.220%          0.800%        6.020%      01012024      NONE
+

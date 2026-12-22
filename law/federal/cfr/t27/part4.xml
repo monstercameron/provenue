@@ -1,0 +1,1813 @@
+<?xml version="1.0"?>
+<DIV5 N="4" TYPE="PART" VOLUME="1" hierarchy_metadata="{&amp;quot;path&amp;quot;:&amp;quot;/on/_SUBSTITUTE_DATE_/title-27/part-4&amp;quot;,&amp;quot;citation&amp;quot;:&amp;quot;27 CFR Part 4&amp;quot;}">
+<HEAD>PART 4&#x2014;LABELING AND ADVERTISING OF WINE
+</HEAD>
+<AUTH>
+<HED>Authority:</HED><PSPACE>27 U.S.C. 205, unless otherwise noted.
+</PSPACE></AUTH>
+<SOURCE>
+<HED>Source:</HED><PSPACE>T.D. 6521, 25 FR 13835, Dec. 29, 1960, unless otherwise noted.
+</PSPACE></SOURCE>
+<EDNOTE>
+<HED>Editorial Note:</HED><PSPACE>Nomenclature changes to part 4 appear by T.D. ATF-425, 65 FR 11890, Mar. 7, 2000.</PSPACE></EDNOTE>
+<DIV6 N="A" TYPE="SUBPART" VOLUME="1" hierarchy_metadata="{&amp;quot;path&amp;quot;:&amp;quot;/on/_SUBSTITUTE_DATE_/title-27/part-4/subpart-A&amp;quot;,&amp;quot;citation&amp;quot;:&amp;quot;27 CFR Part 4 Subpart A&amp;quot;}">
+<HEAD>Subpart A&#x2014;Scope</HEAD>
+<DIV8 N="4.1" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.1&quot;,&quot;citation&quot;:&quot;27 CFR 4.1&quot;}">
+<HEAD>&#xA7; 4.1 General.</HEAD>
+<P>The regulations in this part relate to the labeling and advertising of wine.</P>
+</DIV8>
+
+<DIV8 N="4.2" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.2&quot;,&quot;citation&quot;:&quot;27 CFR 4.2&quot;}">
+<HEAD>&#xA7; 4.2 Territorial extent.</HEAD>
+<P>This part applies to the several States of the United States, the District of Columbia, and Puerto Rico.</P>
+</DIV8>
+
+<DIV8 N="4.3" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.3&quot;,&quot;citation&quot;:&quot;27 CFR 4.3&quot;}">
+<HEAD>&#xA7; 4.3 Forms prescribed.</HEAD>
+<P>(a) The appropriate TTB officer is authorized to prescribe all forms required by this part. All of the information called for in each form shall be furnished as indicated by the headings on the form and the instructions on or pertaining to the form. In addition, information called for in each form shall be furnished as required by this part. The form will be filed in accordance with the instructions for the form.</P>
+<P>(b) Forms prescribed by this part are available for printing through the TTB Web site (<I>https://www.ttb.gov</I>) or by mailing a request to the Alcohol and Tobacco Tax and Trade Bureau, National Revenue Center, 550 Main Street, Room 8970, Cincinnati, OH 45202.</P>
+<CITA TYPE="N">[T.D. ATF-92, 46 FR 46911, Sept. 23, 1981, as amended by T.D. ATF-249, 52 FR 5955, Feb. 27, 1987; T.D. 372, 61 FR 20723, May 8, 1996; T.D. ATF-425, 65 FR 11890, Mar. 7, 2000; T.D. TTB-44, 71 FR 16920, Apr. 4, 2006; T.D. TTB-196, 89 FR 87935, Nov. 6, 2024]
+</CITA>
+</DIV8>
+
+<DIV8 N="4.4" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.4&quot;,&quot;citation&quot;:&quot;27 CFR 4.4&quot;}">
+<HEAD>&#xA7; 4.4 Delegations of the Administrator.</HEAD>
+<P>Most of the regulatory authorities of the Administrator contained in this part are delegated to appropriate TTB officers. These TTB officers are specified in TTB Order 1135.4, Delegation of the Administrator's Authorities in 27 CFR Part 4, Labeling and Advertising of Wine. You may obtain a copy of this order by accessing the TTB Web site (<I>https://www.ttb.gov</I>) or by mailing a request to the Alcohol and Tobacco Tax and Trade Bureau, National Revenue Center, 550 Main Street, Room 8970, Cincinnati, OH 45202.</P>
+<CITA TYPE="N">[T.D. TTB-44, 71 FR 16920, Apr. 4, 2006, as amended by T.D. TTB-196, 89 FR 87935, Nov. 6, 2024]
+</CITA>
+</DIV8>
+
+<DIV8 N="4.5" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.5&quot;,&quot;citation&quot;:&quot;27 CFR 4.5&quot;}">
+<HEAD>&#xA7; 4.5 Related regulations.</HEAD>
+<P>The following regulations also relate to this part:</P>
+<EXTRACT>
+<FP-1>7 CFR Part 205&#x2014;National Organic Program
+</FP-1>
+<FP-1>27 CFR Part 1&#x2014;Basic Permit Requirements Under the Federal Alcohol Administration Act, Nonindustrial Use of Distilled Spirits and Wine, Bulk Sales and Bottling of Distilled Spirits
+</FP-1>
+<FP-1>27 CFR Part 5&#x2014;Labeling and Advertising of Distilled Spirits
+</FP-1>
+<FP-1>27 CFR Part 7&#x2014;Labeling and Advertising of Malt Beverages
+</FP-1>
+<FP-1>27 CFR Part 9&#x2014;American Viticultural Areas
+</FP-1>
+<FP-1>27 CFR Part 12&#x2014;Foreign Nongeneric Names of Geographic Significance Used in the Designation of Wines
+</FP-1>
+<FP-1>27 CFR Part 13&#x2014;Labeling Proceedings
+</FP-1>
+<FP-1>27 CFR Part 16&#x2014;Alcoholic Beverage Health Warning Statement
+</FP-1>
+<FP-1>27 CFR Part 24&#x2014;Wine
+</FP-1>
+<FP-1>27 CFR Part 26&#x2014;Liquors and Articles From Puerto Rico and the Virgin Islands
+</FP-1>
+<FP-1>27 CFR Part 27&#x2014;Importation of Distilled Spirits, Wines, and Beer
+</FP-1>
+<FP-1>27 CFR Part 28&#x2014;Exportation of Alcohol
+</FP-1>
+<FP-1>27 CFR Part 71&#x2014;Rules of Practice in Permit Proceedings</FP-1></EXTRACT>
+<CITA TYPE="N">[T.D. ATF-483, 67 FR 62857, Oct. 8, 2002, as amended by T.D. TTB-8, 69 FR 3829, Jan. 27, 2004; T.D. TTB-91, 76 FR 5476, Feb. 1, 2011]
+</CITA>
+</DIV8>
+
+<DIV8 N="4.6" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.6&quot;,&quot;citation&quot;:&quot;27 CFR 4.6&quot;}">
+<HEAD>&#xA7; 4.6 Wines covered by this part.</HEAD>
+<P>The regulations in this part apply to wine containing not less than 7 percent and not more than 24 percent alcohol by volume.</P>
+<CITA TYPE="N">[T.D. TTB-158, 85 FR 18721, Apr. 2, 2020]
+</CITA>
+</DIV8>
+
+<DIV8 N="4.7" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.7&quot;,&quot;citation&quot;:&quot;27 CFR 4.7&quot;}">
+<HEAD>&#xA7; 4.7 Products produced as wine that are not covered by this part.</HEAD>
+<P>Certain wine products do not fall within the definition of a &#x201C;wine&#x201D; under the Federal Alcohol Administration Act (FAA Act) and are thus not subject to this part. They may, however, also be subject to other labeling requirements. See 27 CFR parts 24 and 27 for labeling requirements applicable to &#x201C;wine&#x201D; as defined by the IRC. See 27 CFR part 16 for health warning statement requirements applicable to &#x201C;alcoholic beverages&#x201D; as defined by the Alcoholic Beverage Labeling Act.</P>
+<P>(a) <I>Products containing less than 7 percent alcohol by volume.</I> The regulations in this part do not cover products that would otherwise meet the definition of wine except that they contain less than 7 percent alcohol by volume. Bottlers and importers of alcohol beverages that do not fall within the definition of malt beverages, wine, or distilled spirits under the FAA Act should refer to the applicable labeling regulations for foods issued by the U.S. Food and Drug Administration. See 21 CFR part 101.</P>
+<P>(b) <I>Products containing more than 24 percent alcohol by volume.</I> Products that would otherwise meet the definition of wine except that they contain more than 24 percent alcohol by volume are classified as distilled spirits and must be labeled in accordance with part 5 of this chapter.</P>
+<CITA TYPE="N">[T.D. TTB-158, 85 FR 18721, Apr. 2, 2020, as amended by T.D. TTB-196, 89 FR 87935, Nov. 6, 2024]
+</CITA>
+</DIV8>
+
+</DIV6>
+<DIV6 N="B" TYPE="SUBPART" VOLUME="1" hierarchy_metadata="{&amp;quot;path&amp;quot;:&amp;quot;/on/_SUBSTITUTE_DATE_/title-27/part-4/subpart-B&amp;quot;,&amp;quot;citation&amp;quot;:&amp;quot;27 CFR Part 4 Subpart B&amp;quot;}">
+<HEAD>Subpart B&#x2014;Definitions</HEAD>
+<DIV8 N="4.10" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.10&quot;,&quot;citation&quot;:&quot;27 CFR 4.10&quot;}">
+<HEAD>&#xA7; 4.10 Meaning of terms.</HEAD>
+<P>As used in this part, unless the context otherwise requires, terms shall have the meaning ascribed in this part.</P>
+<P><I>Added brandy.</I> Brandy or wine spirits for use in fortification of wine as permitted by internal revenue law.</P>
+<P><I>Administrator.</I> The Administrator, Alcohol and Tobacco Tax and Trade Bureau, Department of the Treasury, Washington, DC.</P>
+<P><I>Advertisement.</I> See &#xA7; 4.61 for meaning of term as used in subpart G of this part.</P>
+<P><I>Alcohol.</I> Ethyl alcohol distilled at or above 190&#xB0; proof.</P>
+<P><I>American.</I> The several States, the District of Columbia, and Puerto Rico; &#x201C;State&#x201D; includes the District of Columbia and Puerto Rico.</P>
+<P><I>Appropriate TTB officer.</I> An officer or employee of the Alcohol and Tobacco Tax and Trade Bureau (TTB) authorized to perform any functions relating to the administration or enforcement of this part by TTB Order 1135.4, Delegation of the Administrator's Authorities in 27 CFR Part 4, Labeling and Advertising of Wine.</P>
+<P><I>Bottler.</I> Any person who places wine in containers of four liters or less. (See meaning for &#x201C;containers&#x201D; and &#x201C;packer&#x201D;.)</P>
+<P><I>Brand label.</I> The label carrying, in the usual distinctive design, the brand name of the wine.</P>
+<P><I>Certificate of label approval (COLA).</I> A certificate issued on form TTB F 5100.31 that authorizes the bottling of wine, distilled spirits, or malt beverages, or the removal of bottled wine, distilled spirits, or malt beverages from customs custody for introduction into commerce, as long as the product bears labels identical to the labels appearing on the face of the certificate, or labels with changes authorized by TTB on the certificate or otherwise (such as through the issuance of public guidance available on the TTB website at <I>www.ttb.gov</I>).</P>
+<P><I>Container.</I> Any bottle, barrel, cask, or other closed receptacle irrespective of size or of the material from which made for use for the sale of wine at retail. (See meaning for &#x201C;bottler&#x201D; and &#x201C;packer&#x201D;.)</P>
+<P><I>Customs officer.</I> An officer of U.S. Customs and Border Protection (CBP) or any agent or other person authorized by law to perform the duties of such an officer.</P>
+<P><I>Gallon.</I> A U.S. gallon of 231 cubic inches of alcoholic beverages at 60 &#xB0;F.</P>
+<P><I>Interstate or foreign commerce.</I> Commerce between any State and any place outside thereof, or commerce within any Territory or the District of Columbia, or between points within the same State but through any place outside thereof.</P>
+<P><I>Liter or litre.</I> (a) A metric unit of capacity equal to 1,000 cubic centimeters and equivalent to 33.814 U.S. fluid ounces. For purposes of this part, a liter is subdivided into 1,000 milliliters (ml).</P>
+<P>(b) For purposes of regulation, one liter of wine is defined as that quantity (mass) of wine occupying a one-liter volume at 20 &#xB0;Celsius (68 &#xB0;F).</P>
+<P><I>Packer.</I> Any person who places wine in containers in excess of four liters. (See meaning for &#x201C;container&#x201D; and &#x201C;bottler&#x201D;.)</P>
+<P><I>Percent or percentage.</I> Percent by volume.</P>
+<P><I>Permittee.</I> Any person holding a basic permit under the Federal Alcohol Administration Act.</P>
+<P><I>Person.</I> Any individual, partnership, joint-stock company, business trust, association, corporation, or other form of business enterprise, including a receiver, trustee, or liquidating agent, and including an officer or employee of any agency of a State or political subdivision thereof.</P>
+<P><I>Pure condensed must.</I> The dehydrated juice or must of sound, ripe grapes, or other fruit or agricultural products, concentrated to not more than 80&#xB0; (Balling), the composition thereof remaining unaltered except for removal of water.</P>
+<P><I>Restored pure condensed must.</I> Pure condensed must to which has been added an amount of water not exceeding the amount removed in the dehydration process.</P>
+<P><I>Sugar.</I> Pure cane, beet, or dextrose sugar containing, respectively, not less than 95 percent of actual sugar calculated on a dry basis.</P>
+<P><I>Total solids.</I> The degrees Brix of the dealcoholized wine restored to its original volume.</P>
+<P><I>Trade buyer.</I> Any person who is a wholesaler or retailer.</P>
+<P><I>United States.</I> The several States, the District of Columbia, and Puerto Rico; the term &#x201C;State&#x201D; includes the District of Columbia and Puerto Rico.</P>
+<P><I>Use of other terms.</I> Any other term defined in the Federal Alcohol Administration Act and used in this part shall have the same meaning assigned to it by the Act.</P>
+<P><I>Wine.</I> (1) Wine as defined in section 610 and section 617 of the Revenue Act of 1918 (26 U.S.C. 5381-5392), only if for nonindustrial use and containing not less than 7 percent and not more than 24 percent of alcohol by volume; and</P>
+<P>(2) Other alcoholic beverages not so defined, but made in the manner of wine, including sparkling and carbonated wine, wine made from condensed grape must, wine made from other agricultural products than the juice of sound, ripe grapes, imitation wine, compounds sold as wine, vermouth, cider, perry, and sake, only if for nonindustrial use and containing not less than 7 percent and not more than 24 percent of alcohol by volume.</P>
+<CITA TYPE="N">[T.D. ATF-48, 43 FR 13532, Mar. 31, 1978, as amended by T.D. ATF-49, 43 FR 19848, May 9, 1978; T.D. ATF-53, 43 FR 37675, Aug. 23, 1978; 44 FR 55838, Sept. 29, 1979; T.D. ATF-66, 45 FR 40544, June 13, 1980; T.D. ATF-94, 46 FR 55095, Nov. 6, 1981; T.D. ATF-299, 55 FR 24988, June 19, 1990; T.D. ATF-425, 65 FR 11891, Mar. 7, 2000; T.D. TTB-44, 71 FR 16921, Apr. 4, 2006; T.D. TTB-91, 76 FR 5476, Feb. 1, 2011; T.D. TTB-145, 81 FR 94196, Dec. 22, 2016; T.D. TTB-158, 85 FR 18721, Apr. 2, 2020; T.D. TTB-196, 89 FR 87935, Nov. 6, 2024]
+</CITA>
+</DIV8>
+
+</DIV6>
+<DIV6 N="C" TYPE="SUBPART" VOLUME="1" hierarchy_metadata="{&amp;quot;path&amp;quot;:&amp;quot;/on/_SUBSTITUTE_DATE_/title-27/part-4/subpart-C&amp;quot;,&amp;quot;citation&amp;quot;:&amp;quot;27 CFR Part 4 Subpart C&amp;quot;}">
+<HEAD>Subpart C&#x2014;Standards of Identity for Wine</HEAD>
+<DIV8 N="4.20" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.20&quot;,&quot;citation&quot;:&quot;27 CFR 4.20&quot;}">
+<HEAD>&#xA7; 4.20 Application of standards.</HEAD>
+<P>The standards of identity for the several classes and types of wine set forth herein shall be applicable to all regulations and permits issued under the Federal Alcohol Administration Act. Whenever any term for which a standard of identity has been established herein is used in any such regulation or permit, such term shall have the meaning assigned to it by such standard of identity.</P>
+<CITA TYPE="N">[T.D. 6521, 25 FR 13835, Dec. 29, 1960, as amended by T.D. TTB-196, 89 FR 87935, Nov. 6, 2024]
+</CITA>
+</DIV8>
+
+<DIV8 N="4.21" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.21&quot;,&quot;citation&quot;:&quot;27 CFR 4.21&quot;}">
+<HEAD>&#xA7; 4.21 The standards of identity.</HEAD>
+<P>Standards of identity for the several classes and types of wine set forth in this part shall be as follows:</P>
+<P>(a) <I>Class 1; grape wine</I>&#x2014; (1) <I>Grape wine</I> is wine produced by the normal alcoholic fermentation of the juice of sound, ripe grapes (including restored or unrestored pure condensed grape must), with or without the addition, after fermentation, of pure condensed grape must and with or without added spirits of the type authorized for natural wine under 26 U.S.C. 5382, but without other addition or abstraction except as may occur in cellar treatment of the type authorized for natural wine under 26 U.S.C. 5382.</P>
+<P>(2) Still grape wine may be ameliorated, or sweetened, before, during, or after fermentation, in a way that is consistent with the limits set forth in 26 U.S.C. 5383 for natural grape wine.</P>
+<P>(3) The maximum volatile acidity, calculated as acetic acid and exclusive of sulfur dioxide is 0.14 gram per 100 mL (20 degrees Celsius) for red wine and 0.12 gram per 100 mL (20 degrees Celsius) for other grape wine, provided that the maximum volatile acidity for wine produced from unameliorated juice of 28 or more degrees Brix is 0.17 gram per 100 mL for red wine and 0.15 gram per 100 mL for white wine.</P>
+<P>(4) Grape wine deriving its characteristic color or lack of color from the presence or absence of the red coloring matter of the skins, juice, or pulp of grapes may be designated as &#x201C;red wine,&#x201D; &#x201C;pink (or rose) wine,&#x201D; &#x201C;amber wine,&#x201D; or &#x201C;white wine&#x201D; as the case may be. Any grape wine containing no added grape brandy or alcohol may be further designated as &#x201C;natural.&#x201D;</P>
+<P>(5) <I>Table wine</I> is grape wine having an alcoholic content not in excess of 14 percent by volume. Such wine may also be designated as &#x201C;light wine,&#x201D; &#x201C;red table wine,&#x201D; &#x201C;light white wine,&#x201D; &#x201C;sweet table wine,&#x201D; etc., as the case may be.</P>
+<P>(6) <I>Dessert wine</I> is grape wine having an alcoholic content in excess of 14 percent but not in excess of 24 percent by volume. Dessert wine having the taste, aroma and characteristics generally attributed to sherry and an alcoholic content, derived in part from added grape brandy or alcohol, of not less than 17 percent by volume, may be designated as &#x201C;sherry&#x201D;. Dessert wines having the taste, aroma and characteristics generally attributed to angelica, madeira, muscatel and port and an alcoholic content, derived in part from added grape brandy or alcohol, of not less than 18 percent by volume, may be designated as &#x201C;angelica,&#x201D; &#x201C;madeira,&#x201D; &#x201C;muscatel,&#x201D; or &#x201C;port&#x201D; respectively. Dessert wines having the taste, aroma, and characteristics generally attributed to any of the above products and an alcoholic content, derived in part from added grape brandy or alcohol, in excess of 14 percent by volume but, in the case of sherry, less than 17 percent, or, in other cases, less than 18 percent by volume, may be designated as &#x201C;light sherry,&#x201D; &#x201C;light angelica,&#x201D; &#x201C;light madeira,&#x201D; &#x201C;light muscatel&#x201D; or &#x201C;light port,&#x201D; respectively.</P>
+<P>(b) <I>Class 2; sparkling grape wine.</I> (1) <I>Sparkling grape wine</I> (including &#x201C;sparkling wine,&#x201D; &#x201C;sparkling red wine&#x201D; and &#x201C;sparkling white wine&#x201D;) is grape wine made effervescent with carbon dioxide resulting solely from the fermentation of the wine within a closed container, tank or bottle.</P>
+<P>(2) <I>Champagne</I> is a type of sparkling light wine which derives its effervescence solely from the secondary fermentation of the wine within glass containers of not greater than one gallon capacity, and which possesses the taste, aroma, and other characteristics attributed to champagne as made in the champagne district of France.</P>
+<P>(3)(i) A sparkling light wine having the taste, aroma, and characteristics generally attributed to champagne but not otherwise conforming to the standard for &#x201C;champagne&#x201D; may, in addition to but not in lieu of the class designation &#x201C;sparkling wine,&#x201D; be further designated as:</P>
+<P>(A) &#x201C;Champagne style;&#x201D; or</P>
+<P>(B) &#x201C;Champagne type;&#x201D; or</P>
+<P>(C) &#x201C;American (or New York State, Napa Valley, etc.) champagne,&#x201D; along with one of the following terms: &#x201C;Bulk process,&#x201D; &#x201C;fermented outside the bottle,&#x201D; &#x201C;secondary fermentation outside the bottle,&#x201D; &#x201C;secondary fermentation before bottling,&#x201D; &#x201C;not fermented in the bottle,&#x201D; or &#x201C;not bottle fermented.&#x201D; The term &#x201C;charmat method&#x201D; or &#x201C;charmat process&#x201D; may be used as additional information.</P>
+<P>(ii) Labels shall be so designed that all the words in such further designation are readily legible under ordinary conditions and are on a contrasting background. In the case of paragraph (b)(3)(i)(C) of this section, TTB will consider whether the label as a whole provides the consumer with adequate information about the method of production and origin of the wine. TTB will evaluate each label for legibility and clarity, based on such factors as type size and style for all components of the further designation and the optional term &#x201C;charmat method&#x201D; or &#x201C;charmat process,&#x201D; as well as the contrast between the lettering and its background, and the placement of information on the label.</P>
+<P>(iii) Notwithstanding the provisions of paragraphs (b)(3)(i)(A), (B) and (C) of this section, the appropriate TTB officer may authorize the use of a term on sparkling wine labels, as an alternative to those terms authorized in paragraph (b)(3)(i) of this section, but not in lieu of the required class designation &#x201C;sparkling wine,&#x201D; upon a finding that such term adequately informs the consumer about the method of production of the sparkling wine.</P>
+<P>(4) <I>Crackling wine, petillant wine, frizzante wine</I> (including cremant, perlant, reciotto, and other similar wine) is sparkling light wine normally less effervescent than champagne or other similar sparkling wine, but containing sufficient carbon dioxide in solution to produce, upon pouring under normal conditions, after the disappearance of air bubbles, a slow and steady effervescence evidenced by the formation of gas bubbles flowing through the wine. Crackling wine which derives its effervescence from secondary fermentation in containers greater than 1-gallon capacity shall be designated &#x201C;crackling wine&#x2014;bulk process,&#x201D; and the words &#x201C;bulk process&#x201D; shall appear in lettering of substantially the same size as the words &#x201C;crackling wine.&#x201D;</P>
+<P>(c) <I>Class 3; carbonated grape wine. &#x201C;Carbonated grape wine&#x201D;</I> (including <I>&#x201C;carbonated wine,&#x201D; &#x201C;carbonated red wine,&#x201D;</I> and <I>&#x201C;carbonated white wine&#x201D;</I>) is grape wine made effervescent with carbon dioxide other than that resulting solely from the secondary fermentation of the wine within a closed container, tank or bottle.</P>
+<P>(d) [Reserved]</P>
+<P>(e) <I>Class 5; fruit wine.</I></P>
+<P>(1) Fruit wine is wine produced by the normal alcoholic fermentation of the juice of sound, ripe fruit (including restored or unrestored pure condensed fruit must) other than grapes, with or without the addition, after fermentation, of pure condensed fruit must and, with or without added spirits of the type authorized for natural wine under 26 U.S.C. 5382, but without other addition or abstraction except as may occur in cellar treatment of the type authorized for natural wine under 26 U.S.C. 5382.</P>
+<P>(2) Fruit wine may be ameliorated, or sweetened, before, during, or after fermentation, in a way that is consistent with the limits set forth in 26 U.S.C. 5384 for natural fruit wine.</P>
+<P>(3) The maximum volatile acidity, calculated as acetic acid and exclusive of sulfur dioxide, shall not be, for fruit wine that does not contain added brandy or wine spirits, more than 0.14 gram, and for other fruit wine, more than 0.12 gram, per 100 milliliters (20 degrees Celsius).</P>
+<P>(4) Any fruit wine containing no added grape brandy or alcohol may be further designated as &#x201C;natural.&#x201D;</P>
+<P>(5) <I>Berry wine</I> is fruit wine produced from berries.</P>
+<P>(6) <I>Fruit table wine</I> or <I>berry table wine</I> is fruit or berry wine having an alcoholic content not in excess of 14 percent by volume. Such wine may also be designated &#x201C;light fruit wine,&#x201D; or &#x201C;light berry wine.&#x201D;</P>
+<P>(7) <I>Fruit dessert wine</I> or <I>berry dessert wine</I> is fruit or berry wine having an alcoholic content in excess of 14 percent but not in excess of 24 percent by volume.</P>
+<P>(8) Fruit wine derived wholly (except for sugar, water, or added alcohol) from one kind of fruit shall be designated by the word &#x201C;wine&#x201D; qualified by the name of such fruit, <I>e.g.,</I> &#x201C;peach wine,&#x201D; &#x201C;blackberry wine,&#x201D; &#x201C;orange wine.&#x201D; Fruit wine not derived wholly from one kind of fruit shall be designated as &#x201C;fruit wine&#x201D; or &#x201C;berry wine,&#x201D; as the case may be, qualified by a truthful and adequate statement of composition appearing in direct conjunction therewith. If the fruit wine is derived wholly (except for sugar, water, or added alcohol) from more than one citrus fruit, the designation &#x201C;citrus wine&#x201D; or &#x201C;citrus fruit wine&#x201D; may, but is not required to, be used instead of &#x201C;fruit wine,&#x201D; and the designation must also be qualified by a truthful and adequate statement of composition appearing in direct conjunction therewith. Fruit wines which are derived wholly (except for sugar, water, or added alcohol) from apples or pears may be designated &#x201C;cider&#x201D; and &#x201C;perry,&#x201D; respectively, and shall be so designated if lacking in vinous taste, aroma, and characteristics. Fruit wine rendered effervescent by carbon dioxide resulting solely from the secondary fermentation of the wine within a closed container, tank, or bottle shall be further designated as &#x201C;sparkling&#x201D;; and fruit wine rendered effervescent by carbon dioxide otherwise derived shall be further designated as &#x201C;carbonated.&#x201D;</P>
+<P>(f) <I>Class 6; wine from other agricultural products.</I> (1)(i) Wine of this class is wine (other than grape wine, citrus wine, or fruit wine) made by the normal alcoholic fermentation of sound fermentable agricultural products, either fresh or dried, or of the restored or unrestored pure condensed must thereof, with the addition before or during fermentation of a volume of water not greater than the minimum necessary to correct natural moisture deficiencies in such products, with or without the addition, after fermentation, of pure condensed must, and with or without added alcohol or such other spirits as will not alter the character of the product, but without other addition or abstraction except as may occur in cellar treatment: <I>Provided,</I> That a domestic product may be ameliorated or sweetened in accordance with part 24, of this chapter, and any product other than domestic may be ameliorated before, during, or after fermentation by adding, separately or in combination, dry sugar or such an amount of sugar and water solution as will not increase the volume of the resulting product more than 35 percent, but in no event shall any product so ameliorated have an alcoholic content, derived by fermentation of more than 14 percent by volume, or a natural acid content, if water has been added, of less than 5 parts per thousand, or a total solids content of more than 22 grams per 100 cubic centimeters.</P>
+<P>(ii) The maximum volatile acidity, calculated as acetic acid and exclusive of sulfur dioxide, shall not be, for natural wine of this class, more than 0.14 gram, and for other wine of this class, more than 0.12 gram, per 100 milliliters (20 &#xB0;C.).</P>
+<P>(iii) Wine of this class containing no added alcohol or other spirits may be further designated as &#x201C;natural&#x201D;.</P>
+<P>(2) <I>Table wine</I> of this class is wine having an alcoholic content not in excess of 14 percent by volume. Such wine may also be designated as &#x201C;light&#x201D;.</P>
+<P>(3) <I>Dessert wine</I> of this class is wine having an alcoholic content in excess of 14 percent but not in excess of 24 percent by volume.</P>
+<P>(4) <I>Raisin wine</I> is wine of this class made from dried grapes.</P>
+<P>(5) <I>Sake</I> is wine of this class produced from rice in accordance with the commonly accepted method of manufacture of such product.</P>
+<P>(6) Wine of this class derived wholly (except for sugar, water, or added alcohol) from one kind of agricultural product shall except in the case of &#x201C;sake,&#x201D; be designated by the word &#x201C;wine&#x201D; qualified by the name of such agricultural product, e.g., &#x201C;honey wine,&#x201D; &#x201C;raisin wine,&#x201D; &#x201C;dried blackberry wine.&#x201D; Wine of this class not derived wholly from one kind of agricultural product shall be designated as &#x201C;wine&#x201D; qualified by a truthful and adequate statement of composition appearing in direct conjunction therewith. Wine of this class rendered effervescent by carbon dioxide resulting solely from the secondary fermentation of wine within a closed container, tank, or bottle shall be further designated as &#x201C;sparkling&#x201D;; and wine of this class rendered effervescent by carbon dioxide otherwise derived shall be further designated as &#x201C;carbonated.&#x201D;</P>
+<P>(g) <I>Class 7; aperitif wine.</I> (1) <I>Aperitif wine</I> is wine having an alcoholic content of not less than 15 percent by volume, compounded from grape wine containing added brandy or alcohol, flavored with herbs and other natural aromatic flavoring materials, with or without the addition of caramel for coloring purposes, and possessing the taste, aroma, and characteristics generally attributed to aperitif wine and shall be so designated unless designated as &#x201C;vermouth&#x201D; under paragraph (g)(2) of this section.</P>
+<P>(2) <I>Vermouth</I> is a type of aperitif wine compounded from grape wine, having the taste, aroma, and characteristics generally attributed to vermouth, and shall be so designated.</P>
+<P>(h) <I>Class 8; imitation and substandard or other than standard wine.</I> (1) &#x201C;Imitation wine&#x201D; shall bear as a part of its designation the word &#x201C;imitation,&#x201D; and shall include:</P>
+<P>(i) Any wine containing synthetic materials.</P>
+<P>(ii) Any wine made from a mixture of water with residue remaining after thorough pressing of grapes, fruit, or other agricultural products.</P>
+<P>(iii) Any class or type of wine the taste, aroma, color, or other characteristics of which have been acquired in whole or in part, by treatment with methods or materials of any kind (except as permitted in &#xA7; 4.22(c)(6)), if the taste, aroma, color, or other characteristics of normal wines of such class or type are acquired without such treatment.</P>
+<P>(iv) Any wine made from must concentrated at any time to more than 80&#xB0; (Balling).</P>
+<P>(2) &#x201C;Substandard wine&#x201D; or &#x201C;other than standard wine&#x201D; shall bear as a part of its designation the words &#x201C;substandard&#x201D; or &#x201C;other than standard,&#x201D; and shall include:</P>
+<P>(i) Any wine having a volatile acidity in excess of the maximum prescribed therefor in &#xA7;&#xA7; 4.20 to 4.25.</P>
+<P>(ii) Any wine for which no maximum volatile acidity is prescribed in &#xA7;&#xA7; 4.20 to 4.25, inclusive, having a volatile acidity, calculated as acetic acid and exclusive of sulfur dioxide, in excess of 0.14 gram per 100 milliliters (20 &#xB0;C.).</P>
+<P>(iii) Any wine for which a standard of identity is prescribed in this &#xA7;&#xA7; 4.20 to 4.25, inclusive, which, through disease, decomposition, or otherwise, fails to have the composition, color, and clean vinous taste and aroma of normal wines conforming to such standard.</P>
+<P>(iv) Any &#x201C;grape wine&#x201D; &#x201C;citrus wine,&#x201D; &#x201C;fruit wine,&#x201D; or &#x201C;wine from other agricultural products&#x201D; to which has been added sugar and water solution in an amount which is in excess of the limitations prescribed in the standards of identity for these products, unless, in the case of &#x201C;citrus wine,&#x201D; &#x201C;fruit wine&#x201D; and &#x201C;wine from other agricultural products&#x201D; the normal acidity of the material from which such wine is produced is 20 parts or more per thousand and the volume of the resulting product has not been increased more than 60 percent by such addition.</P>
+<P>(i) <I>Class 9; retsina wine.</I> &#x201C;Retsina wine&#x201D; is grape table wine fermented or flavored with resin.</P>
+<CROSSREF>
+<HED>Cross Reference:</HED>
+<P>For regulations relating to the use of spirits in wine, see part 24 of this chapter.</P></CROSSREF>
+<CITA TYPE="N">[T.D. 6521, 25 FR 13835, Dec. 29, 1960]]
+</CITA>
+<EDNOTE>
+<HED>Editorial Note:</HED><PSPACE>For <E T="04">Federal Register</E> citations affecting &#xA7; 4.21, see the List of CFR Sections Affected, which appears in the Finding Aids section of the printed volume and at <I>www.govinfo.gov.</I></PSPACE></EDNOTE>
+</DIV8>
+
+<DIV8 N="4.22" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.22&quot;,&quot;citation&quot;:&quot;27 CFR 4.22&quot;}">
+<HEAD>&#xA7; 4.22 Blends, cellar treatment, alteration of class or type.</HEAD>
+<P>(a) If the class or type of any wine shall be altered, and if the product as so altered does not fall within any other class or type either specified in &#xA7;&#xA7; 4.20 through 4.25 or known to the trade, then such wine shall, unless otherwise specified in this section, be designated with a truthful and adequate statement of composition in accordance with &#xA7; 4.34.</P>
+<P>(b) Alteration of class or type shall be deemed to result from any of the following occurring before, during, or after production.</P>
+<P>(1) Treatment of any class or type of wine with substances foreign to such wine which remain therein: <I>Provided,</I> That the presence in finished wine of not more than 350 parts per million of total sulfur dioxide, or sulphites expressed as sulfur dioxide, shall not be precluded under this paragraph.</P>
+<P>(2) Treatment of any class or type of wine with substances not foreign to such wine but which remain therein in larger quantities than are naturally and normally present in other wines of the same class or type not so treated.</P>
+<P>(3) Treatment of any class or type of wine with methods or materials of any kind to such an extent or in such manner as to affect the basic composition of the wine so treated by altering any of its characteristic elements.</P>
+<P>(4) Blending of wine of one class with wine of another class or the blending of wines of different types within the same class.</P>
+<P>(5) Treatment of any class or type of wine for which a standard of identity is prescribed in this subpart with sugar or water in excess of the quantities specifically authorized by such standards:</P>
+<P><I>Provided, That</I> the class or type thereof shall not be deemed to be altered:</P>
+<P>(i) Where such wine (other than grape wine) is derived from fruit or other agricultural products having a high normal acidity, if the total solids content is not more than 22 grams per 100 cubic centimeters and the content of natural acid is not less than 7.69 grams per liter, and</P>
+<P>(ii) Where such wine is derived exclusively from fruit or other agricultural products the normal acidity of which is 20 parts or more per thousand, if the volume of the resulting product has been increased not more than 60 percent by the addition of sugar and water solution for the sole purpose of correcting natural deficiencies due to such acidity and (except in the case of such wine when produced from fruit or berries other than grapes) there is stated as part of the class and type designation the phrase &#x201C;Made with over 35 percent sugar solution.&#x201D;</P>
+<P>(c) Nothing in this section shall preclude the treatment of wine of any class or type in the manner hereinafter specified, provided such treatment does not result in the alteration of the class or type of the wine under the provisions of paragraph (b) of this section.</P>
+<P>(1) Treatment with filtering equipment, and with fining or sterilizing agents.</P>
+<P>(2) Treatment with pasteurization as necessary to perfect the wines to commercial standards in accordance with acceptable cellar practice but only in such a manner and to such an extent as not to change the basic composition of the wine nor to eliminate any of its characteristic elements.</P>
+<P>(3) Treatment with refrigeration as necessary to perfect the wine to commercial standards in accordance with acceptable cellar practice but only in such a manner and to such an extent as not to change the basic composition of the wine nor to eliminate any of its characteristic elements.</P>
+<P>(4) Treatment with methods and materials to the minimum extent necessary to correct cloudiness, precipitation, or abnormal color, odor, or flavor developing in wine.</P>
+<P>(5) Treatment with constituents naturally present in the kind of fruit or other agricultural product from which the wine is produced for the purpose of correcting deficiencies of these constituents, but only to the extent that such constituents would be present in normal wines of the same class or type not so treated.</P>
+<P>(6) Treatment of any class or type of wine involving the use of volatile fruit-flavor concentrates in the manner provided in section 5382 of the Internal Revenue Code.</P>
+<P>(7) Notwithstanding the provisions of &#xA7; 4.21(b) (1), (2) and (4), (c), (d)(4), (e)(5), and (f)(6) carbon dioxide may be used to maintain counterpressure during the transfer of finished sparkling wines from (i) bulk processing tanks to bottles, or (ii) bottle to bottle: <I>Provided,</I> That the carbon dioxide content of the wine shall not be increased by more than 0.009 gm. per 100 ml. during the transfer operation.</P>
+<CITA TYPE="N">[T.D. 6521, 25 FR 13835, Dec. 29, 1960, as amended by T.D. 6776, 29 FR 16985, Dec. 11, 1964; T.D. 7185, 37 FR 7976, Apr. 22, 1972; T.D. ATF-403, 64 FR 50253, Sept. 16, 1999; T.D. ATF-458, 66 FR 37578, July 19, 2001; T.D. ATF-953, 68 FR 39455, July 2, 2003]
+</CITA>
+</DIV8>
+
+<DIV8 N="4.23" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.23&quot;,&quot;citation&quot;:&quot;27 CFR 4.23&quot;}">
+<HEAD>&#xA7; 4.23 Varietal (grape type) labeling.</HEAD>
+<P>(a) <I>General.</I> The names of one or more grape varieties may be used as the type designation of a grape wine only if the wine is also labeled with an appellation of origin as defined in &#xA7; 4.25.</P>
+<P>(b) <I>One variety.</I> Except as provided in paragraph (c) of this section, the name of a single grape variety may be used as the type designation if not less than 75 percent of the wine is derived from grapes of that variety, the entire 75 percent of which was grown in the labeled appellation of origin area.</P>
+<P>(c) <I>Exceptions.</I> (1) Wine made from any <I>Vitis labrusca</I> variety (exclusive of hybrids with <I>Vitis labrusca</I> parentage) may be labeled with the variety name if:</P>
+<P>(i) Not less than 51 percent of the wine is derived from grapes of the named variety;</P>
+<P>(ii) The statement &#x201C;contains not less than 51 percent (name of variety)&#x201D; is shown on the brand label, back label, or a separate strip label, (except that this statement need not appear if 75 percent or more of the wine is derived from grapes of the named variety); and</P>
+<P>(iii) The entire qualifying percentage of the named variety was grown in the labeled appellation of origin area.</P>
+<P>(2) Wine made from any variety of any species found by the appropriate TTB officer upon appropriate application to be too strongly flavored at 75 percent minimum varietal content may be labeled with the varietal name if:</P>
+<P>(i) Not less than 51 percent of the wine is derived from grapes of that variety;</P>
+<P>(ii) The statement &#x201C;contains not less than 51 percent (name of variety)&#x201D; is shown on the brand label, back label, or a separate strip label (except that this statement need not appear if 75 percent or more of the wine is derived from grapes of the named variety); and</P>
+<P>(iii) The entire qualifying percentage of the named variety was grown in the labeled appellation of origin area.</P>
+<P>(d) <I>Two or more varieties.</I> The names of two or more grape varieties may be used as the type designation if:</P>
+<P>(1) All of the grapes used to make the wine are of the labeled varieties;</P>
+<P>(2) The percentage of the wine derived from each variety is shown on the label (with a tolerance of plus or minus 2 percent); and</P>
+<P>(3)(i) If labeled with a multicounty appellation of origin, the percentage of the wine derived from each variety from each county is shown on the label; or</P>
+<P>(ii) If labeled with a multistate appellation of origin, the percentage of the wine derived from each variety from each state is shown on the label.</P>
+<P>(e) <I>List of approved variety names.</I> Effective February 7, 1996, the name of a grape variety may be used as a type designation for an American wine only if that name has been approved by the Administrator. A list of approved grape variety names appears in subpart J of this part.</P>
+<CITA TYPE="N">[T.D. ATF-370, 61 FR 538, Jan. 8, 1996, as amended by T.D. TTB-91, 76 FR 5476, Feb. 1, 2011]
+</CITA>
+</DIV8>
+
+<DIV8 N="4.24" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.24&quot;,&quot;citation&quot;:&quot;27 CFR 4.24&quot;}">
+<HEAD>&#xA7; 4.24 Generic, semi-generic, and non-generic designations of geographic significance.</HEAD>
+<P>(a)(1) A name of geographic significance which is also the designation of a class or type of wine, shall be deemed to have become generic only if so found by the Administrator.</P>
+<P>(2) Examples of generic names, originally having geographic significance, which are designations for a class or type of wine are: Vermouth, Sake.</P>
+<P>(b)(1) A name of geographic significance, which is also the designation of a class or type of wine, shall be deemed to have become semi-generic only if so found by the Administrator. Semi-generic designations may be used to designate wines of an origin other than that indicated by such name only if there appears in direct conjunction therewith an appropriate appellation of origin disclosing the true place of origin of the wine, and if the wine so designated conforms to the standard of identity, if any, for such wine contained in the regulations in this part or, if there be no such standard, to the trade understanding of such class or type. See &#xA7; 24.257(c) of this chapter for exceptions to the Administrator's authority to remove names from paragraph (b)(2) of this section.</P>
+<P>(2) Examples of semi-generic names which are also type designations for grape wines are Angelica, Burgundy, Claret, Chablis, Champagne, Chianti, Malaga, Marsala, Madeira, Moselle, Port, Rhine Wine (syn. Hock), Sauterne, Haut Sauterne, Sherry, Tokay.</P>
+<P>(c)(1) A name of geographic significance, which has not been found by the Administrator to be generic or semi-generic may be used only to designate wines of the origin indicated by such name, but such name shall not be deemed to be the distinctive designation of a wine unless the Administrator finds that it is known to the consumer and to the trade as the designation of a specific wine of a particular place or region, distinguishable from all other wines.</P>
+<P>(2) Examples of nongeneric names which are not distinctive designations of specific grape wines are: American, California, Lake Erie, Napa Valley, New York State, French, Spanish. Additional examples of foreign nongeneric names are listed in subpart C of part 12 of this chapter.</P>
+<P>(3) Examples of nongeneric names which are also distinctive designations of specific grape wines are: Bordeaux Blanc, Bordeaux Rouge, Graves, Medoc, Saint-Julien, Chateau Yquem, Chateau Margaux, Chateau Lafite, Pommard, Chambertin, Montrachet, Rhone, Liebfraumilch, Rudesheimer, Forster, Deidesheimer, Schloss Johannisberger, Lagrima, and Lacryma Christi. A list of foreign distinctive designations, as determined by the Administrator, appears in subpart D of part 12 of this chapter.</P>
+<CITA TYPE="N">[T.D. 6521, 25 FR 13835, Dec. 29, 1960, as amended by T.D. ATF-296, 55 FR 17967, Apr. 30, 1990; T.D. ATF-398, 63 FR 44783, Aug. 21, 1998; T.D. ATF-425, 65 FR 11890, 11891, Mar. 7, 2000]
+</CITA>
+</DIV8>
+
+<DIV8 N="4.25" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.25&quot;,&quot;citation&quot;:&quot;27 CFR 4.25&quot;}">
+<HEAD>&#xA7; 4.25 Appellations of origin.</HEAD>
+<P>(a) <I>Definition</I>&#x2014;(1) <I>American wine.</I> An American appellation of origin is: (i) The United States; (ii) a State; (iii) two or no more than three States which are all contiguous; (iv) a county (which must be identified with the word &#x201C;county&#x201D;, in the same size of type, and in letters as conspicuous as the name of the county); (v) two or no more than three counties in the same State; or (vi) a viticultural area (as defined in paragraph (e) of this section).</P>
+<P>(2) <I>Imported wine.</I> An appellation of origin for imported wine is:</P>
+<P>(i) A country;</P>
+<P>(ii) A state, province, territory, or similar political subdivision of a country equivalent to a state or county;</P>
+<P>(iii) Two or no more than three states, provinces, territories, or similar political subdivisions of a country equivalent to a state which are all contiguous; or</P>
+<P>(iv) A viticultural area (as defined in paragraph (e) of this section).</P>
+<P>(b) <I>Qualification</I>&#x2014;(1) <I>American wine.</I> An American wine is entitled to an appellation of origin other than a multicounty or multistate appellation, or a viticultural area, if:</P>
+<P>(i) At least 75 percent of the wine is derived from fruit or agricultural products grown in the appellation area indicated; (ii) it has been fully finished (except for cellar treatment pursuant to &#xA7; 4.22(c), and blending which does not result in an alteration of class or type under &#xA7; 4.22(b)) in the United States, if labeled &#x201C;American&#x201D;; or, if labeled with a State appellation, within the labeled State or an adjacent State; or if labeled with a county appellation, within the State in which the labeled county is located; and (iii) it conforms to the laws and regulations of the named appellation area governing the composition, method of manufacture, and designation of wines made in such place.</P>
+<P>(2) <I>Imported wine.</I> An imported wine is entitled to an appellation of origin other than a multistate appellation, or a viticultural area, if:</P>
+<P>(i) At least 75 percent of the wine is derived from fruit or agricultural products grown in the area indicated by the appellation of origin; and (ii) The wine conforms to the requirements of the foreign laws and regulations governing the composition, method of production, and designation of wines available for consumption within the country of origin.</P>
+<P>(c) <I>Multicounty appellations.</I> An appellation of origin comprising two or no more than three counties in the same State may be used if all of the fruit or other agricultural products were grown in the counties indicated, and the percentage of the wine derived from fruit or other agricultural products grown in each county is shown on the label with a tolerance of plus or minus two percent.</P>
+<P>(d) <I>Multistate appellations.</I> (1) <I>American wine.</I> An appellation of origin comprising two or no more than three States which are all contiguous may be used, if:</P>
+<P>(i) All of the fruit or other agricultural products were grown in the States indicated, and the percentage of the wine derived from fruit or other agricultural products grown in each State is shown on the label with a tolerance of plus or minus 2 percent;</P>
+<P>(ii) The wine has been fully finished (except for cellar treatment pursuant to &#xA7; 4.22(c), and blending that does not result in an alteration of class or type under &#xA7; 4.22(b)) in one of the labeled appellation States; and</P>
+<P>(iii) The wine conforms to the laws and regulations governing the composition, method of manufacture, and designation of wines in all of the States listed in the appellation.</P>
+<P>(2) <I>Imported wine.</I> An appellation of origin comprising two or no more than three states, provinces, territories, or similar political subdivisions of a country equivalent to a state which are all contiguous may be used if:</P>
+<P>(i) All of the fruit or other agricultural products were grown in the states, provinces, territories, or similar political subdivisions of a country equivalent to a state indicated, and the percentage of the wine derived from fruit or other agricultural products grown in each state, province, territory, or political subdivision equivalent to a state is shown on the label with a tolerance of plus or minus 2 percent; and</P>
+<P>(ii) The wine conforms to the requirements of the foreign laws and regulations governing the composition, method of production, and designation of wines available for consumption within the country of origin.</P>
+<P>(e) <I>Viticultural area</I>&#x2014;(1) <I>Definition</I>&#x2014;(i) <I>American wine.</I> A delimited grape-growing region having distinguishing features as described in part 9 of this chapter and a name and a delineated boundary as established in part 9 of this chapter.</P>
+<P>(ii) <I>Imported wine.</I> A delimited place or region (other than an appellation defined in paragraph (a)(2)(i), (a)(2)(ii), or (a)(2)(iii)) the boundaries of which have been recognized and defined by the country of origin for use on labels of wine available for consumption within the country of origin.</P>
+<P>(2) <I>Establishment of American viticultural areas.</I> A petition for the establishment of an American viticultural area may be made to the Administrator by any interested party, pursuant to part 9 and &#xA7; 70.701(c) of this chapter. The petition must be made in written form and must contain the information specified in &#xA7; 9.12 of this chapter.</P>
+<P>(3) <I>Requirements for use.</I> A wine may be labeled with a viticultural area appellation if:</P>
+<P>(i) The appellation has been approved under part 9 of this chapter or by the appropriate foreign government;</P>
+<P>(ii) Not less than 85 percent of the wine is derived from grapes grown within the boundaries of the viticultural area;</P>
+<P>(iii) In the case of foreign wine, it conforms to the requirements of the foreign laws and regulations governing the composition, method of production, and designation of wines available for consumption within the country of origin; and</P>
+<P>(iv) In the case of American wine, it has been fully finished within the State, or one of the States, within which the labeled viticultural area is located (except for cellar treatment pursuant to &#xA7; 4.22(c), and blending which does not result in an alteration of class and type under &#xA7; 4.22(b)).</P>
+<P>(4) <I>Overlap viticultural area appellations.</I> An appellation of origin comprised of more than one viticultural area may be used in the case of overlapping viticultural areas if not less than 85 percent of the volume of the wine is derived from grapes grown in the overlapping area.</P>
+<CITA TYPE="N">[T.D. ATF-53, 43 FR 37675, Aug. 23, 1978]
+</CITA>
+<EDNOTE>
+<HED>Editorial Note:</HED><PSPACE>For <E T="04">Federal Register</E> citations affecting &#xA7; 4.25, see the List of CFR Sections Affected, which appears in the Finding Aids section of the printed volume and at <I>www.govinfo.gov.</I></PSPACE></EDNOTE>
+</DIV8>
+
+<DIV8 N="4.26" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.26&quot;,&quot;citation&quot;:&quot;27 CFR 4.26&quot;}">
+<HEAD>&#xA7; 4.26 Estate bottled.</HEAD>
+<P>(a) <I>Conditions for use.</I> The term <I>Estate bottled</I> may be used by a bottling winery on a wine label only if the wine is labeled with a viticultural area appellation of origin and the bottling winery:</P>
+<P>(1) Is located in the labeled viticultural area; (2) grew all of the grapes used to make the wine on land owned or controlled by the winery within the boundaries of the labeled viticultural area; (3) crushed the grapes, fermented the resulting must, and finished, aged, and bottled the wine in a continuous process (the wine at no time having left the premises of the bottling winery).</P>
+<P>(b) <I>Special rule for cooperatives.</I> Grapes grown by members of a cooperative bottling winery are considered grown by the bottling winery.</P>
+<P>(c) <I>Definition of &#x201C;Controlled&#x201D;.</I> For purposes of this section, <I>Controlled by</I> refers to property on which the bottling winery has the legal right to perform, and does perform, all of the acts common to viticulture under the terms of a lease or similar agreement of at least 3 years duration.</P>
+<P>(d) <I>Use of other terms.</I> No term other than <I>Estate bottled</I> may be used on a label to indicate combined growing and bottling conditions.</P>
+<CITA TYPE="N">[T.D. ATF-53, 43 FR 37676, Aug. 23, 1978, as amended by T.D. ATF-201, 50 FR 12533, Mar. 29, 1985]
+</CITA>
+</DIV8>
+
+<DIV8 N="4.27" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.27&quot;,&quot;citation&quot;:&quot;27 CFR 4.27&quot;}">
+<HEAD>&#xA7; 4.27 Vintage wine.</HEAD>
+<P>(a) <I>General.</I> Vintage wine is wine labeled with the year of harvest of the grapes and made in accordance with the standards prescribed in classes 1, 2, or 3 of &#xA7; 4.21. The wine must be labeled with an appellation of origin. The appellation must be shown in direct conjunction with the designation required by &#xA7; 4.32(a)(2), in lettering substantially as conspicuous as that designation. In no event may the quantity of wine removed from the producing winery, under labels bearing a vintage date, exceed the volume of vintage wine produced in that winery during the year indicated by the vintage date. The following additional rules apply to vintage labeling:</P>
+<P>(1) If an American or imported wine is labeled with a viticultural area appellation of origin (or its foreign equivalent), at least 95 percent of the wine must have been derived from grapes harvested in the labeled calendar year; or</P>
+<P>(2) If an American or imported wine is labeled with an appellation of origin other than a viticultural area (or its foreign equivalent), at least 85 percent of the wine must have been derived from grapes harvested in the labeled calendar year.</P>
+<P>(b) <I>American wine.</I> A permittee who produced and bottled or packed the wine, or a person other than the producer who repackaged the wine may show the year of vintage upon the label if the person possesses appropriate records from the producer substantiating the year of vintage and the appellation of origin; and if the wine is made in compliance with the provisions of paragraph (a) of this section.</P>
+<P>(c) <I>Imported wine.</I> Imported wine may bear a vintage date if all of the following conditions are met:</P>
+<P>(1) It is made in compliance with the provisions of paragraph (a) of this section; and</P>
+<P>(2) The wine is of the vintage shown, the laws of the country of origin regulate the appearance of vintage dates upon the labels of wine produced for consumption within the country of origin, the wine has been produced in conformity with those laws, and the wine would be entitled to bear the vintage date if it had been sold within the country of origin. The importer of the wine imported in bottles or the domestic bottler of wine imported in bulk and bottled in the United States must be able to demonstrate, upon request by the appropriate TTB officer or a customs officer, that the wine is entitled to be labeled with the vintage date.</P>
+<CITA TYPE="N">[T.D. ATF-53, 43 FR 37676, Aug. 23, 1978, as amended by T.D. ATF-195, 50 FR 763, Jan. 7, 1985; T.D. TTB-45, 71 FR 25752, May 2, 2006; T.D. TTB-105, 77 FR 56541, Sept. 13, 2012; T.D. TTB-145, 81 FR 94196, Dec. 22, 2016; T.D. TTB-158, 85 FR 18722, Apr. 2, 2020]
+</CITA>
+</DIV8>
+
+<DIV8 N="4.28" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.28&quot;,&quot;citation&quot;:&quot;27 CFR 4.28&quot;}">
+<HEAD>&#xA7; 4.28 Type designations of varietal significance.</HEAD>
+<P>The following are type designations of varietal significance for American wine. These names may be used as type designations for American wines only if the wine is labeled with an appellation of origin as defined in &#xA7; 4.25.</P>
+<P>(a) <I>Muscadine.</I> An American wine which derives at least 75 percent of its volume from <I>Muscadinia rotundifolia</I> grapes.</P>
+<P>(b) <I>Muscatel.</I> An American wine which derives its predominant taste, aroma, characteristics and at least 75 percent of its volume from any Muscat grape source, and which meets the requirements of &#xA7; 4.21(a)(3).</P>
+<P>(c) <I>Muscat or Moscato.</I> An American wine which derives at least 75 percent of its volume from any Muscat grape source.</P>
+<P>(d) <I>Scuppernong.</I> An American wine which derives at least 75 percent of its volume from bronze <I>Muscadinia rotundifolia</I> grapes.</P>
+<P>(e)(1) <I>Gamay Beaujolais.</I> An American wine which derives at least 75 percent of its volume from Pinot noir grapes, Valdigui&#xE9; grapes, or a combination of both.</P>
+<P>(2) For wines bottled on or after January 1, 1999, and prior to April 9, 2007, the name &#x201C;Gamay Beaujolais&#x201D; may be used as a type designation only if there appears in direct conjunction therewith, but on a separate line and separated by the required appellation of origin, the name(s) of the grape variety or varieties used to satisfy the requirements of paragraph (e)(1) of this section. Where two varietal names are listed, they shall appear on the same line, in order of predominance. The appellation of origin shall appear either on a separate line between the name &#x201C;Gamay Beaujolais&#x201D; and the grape variety name(s) or on the same line as the grape variety name(s) in a manner that qualifies the grape variety name(s). The following statement shall also appear on the brand or back label: &#x201C;Gamay Beaujolais is made from at least 75 percent Pinot noir and/or Valdigui&#xE9; grapes.&#x201D;</P>
+<P>(3) The designation &#x201C;Gamay Beaujolais&#x201D; may not be used on labels of American wines bottled on or after April 9, 2007.</P>
+<CITA TYPE="N">[T.D. ATF-370, 61 FR 539, Jan. 8, 1996, as amended by T.D. ATF-388, 62 FR 16490, Apr. 7, 1997; T.D. ATF-388a, 62 FR 33747, June 23, 1997; T.D. TTB-91, 76 FR 5476, Feb. 1, 2011]
+</CITA>
+</DIV8>
+
+</DIV6>
+<DIV6 N="D" TYPE="SUBPART" VOLUME="1" hierarchy_metadata="{&amp;quot;path&amp;quot;:&amp;quot;/on/_SUBSTITUTE_DATE_/title-27/part-4/subpart-D&amp;quot;,&amp;quot;citation&amp;quot;:&amp;quot;27 CFR Part 4 Subpart D&amp;quot;}">
+<HEAD>Subpart D&#x2014;Labeling Requirements for Wine</HEAD>
+<DIV8 N="4.30" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.30&quot;,&quot;citation&quot;:&quot;27 CFR 4.30&quot;}">
+<HEAD>&#xA7; 4.30 General.</HEAD>
+<P>(a) <I>Application.</I> No person engaged in business as a producer, rectifier, blender, importer, or wholesaler, directly or indirectly or through an affiliate, shall sell or ship or deliver for sale or shipment, or otherwise introduce in interstate or foreign commerce, or receive therein, or remove from customs custody, any wine in containers unless such wine is packaged, and such packages are marked, branded, and labeled in conformity with this subpart. Wine domestically bottled or packed prior to Dec. 15, 1936, and imported wine entered in customs bond in containers prior to that date shall be regarded as being packaged, marked, branded and labeled in accordance with this subpart, if the labels on such wine (1) bear all the mandatory label information required by &#xA7; 4.32, even though such information is not set forth in the manner and form as required by &#xA7; 4.32 and other sections of this title referred to therein, and (2) bear no statements, designs, or devices which are false or misleading.</P>
+<P>(b) <I>Alteration of labels.</I> (1) It shall be unlawful for any person to alter, mutilate, destroy, obliterate or remove any mark, brand, or label upon wine held for sale in interstate or foreign commerce or after shipment therein, except as authorized by Federal law, or except as provided in paragraph (b)(2) of this section: <I>Provided,</I> That the appropriate TTB officer may, upon written application, permit additional labeling or relabeling of wine for purposes of compliance with the requirements of this part or of State law.</P>
+<P>(2) No application for permission to relabel wine need be made in any case where there is added to the container, after removal from customs custody or from the premises where bottled or packed, a label identifying the wholesale or retail distributor thereof, and containing no reference whatever to the characteristics of the product.</P>
+<CITA TYPE="N">[T.D. 6521, 25 FR 13835, Dec. 29, 1960, as amended by T.D. ATF-425, 65 FR 11891, Mar. 7, 2000; T.D. ATF-953, 68 FR 39455, July 2, 2003]
+</CITA>
+<CROSSREF>
+<HED>Cross Reference:
+</HED>
+<P>For customs warehouses and control of merchandise therein, see 19 CFR part 19.</P></CROSSREF>
+</DIV8>
+
+<DIV8 N="4.32" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.32&quot;,&quot;citation&quot;:&quot;27 CFR 4.32&quot;}">
+<HEAD>&#xA7; 4.32 Mandatory label information.</HEAD>
+<P>(a) There shall be stated on the brand label:</P>
+<P>(1) Brand name, in accordance with &#xA7; 4.33.</P>
+<P>(2) Class, type, or other designation, in accordance with &#xA7; 4.34.</P>
+<P>(3) [Reserved]</P>
+<P>(4) On blends consisting of American and foreign wines, if any reference is made to the presence of foreign wine, the exact percentage by volume.</P>
+<P>(b) There shall be stated on any label affixed to the container:</P>
+<P>(1) Name and address, in accordance with &#xA7; 4.35.</P>
+<P>(2) Net contents, in accordance with &#xA7; 4.37. If the net contents is a standard of fill other than an authorized metric standard of fill as prescribed in &#xA7; 4.72, the net contents statement shall appear on a label affixed to the front of the bottle.</P>
+<P>(3) Alcohol content, in accordance with &#xA7; 4.36.</P>
+<P>(c) There shall be stated on the brand label or on a back label a statement that the product contains FD&amp;C Yellow No. 5, where that coloring material is used in a product bottled on or after October 6, 1984.</P>
+<P>(d) <I>Declaration of cochineal extract or carmine.</I> There shall be stated on a front label, back label, strip label, or neck label a statement that the product contains the color additive cochineal extract or the color additive carmine, prominently and conspicuously, using the respective common or usual name (&#x201C;cochineal extract&#x201D; or &#x201C;carmine&#x201D;), where either of the coloring materials is used in a product that is removed on or after April 16, 2013. (For example: &#x201C;Contains Cochineal Extract&#x201D; or &#x201C;Contains Carmine&#x201D; or, if applicable, &#x201C;Contains Cochineal Extract and Carmine&#x201D;).</P>
+<P>(e) <I>Declaration of sulfites.</I> There shall be stated on a front label, back label, strip label or neck label, the statement &#x201C;Contains sulfites&#x201D; or &#x201C;Contains (a) sulfiting agent(s)&#x201D; or a statement identifying the specific sulfiting agent where sulfur dioxide or a sulfiting agent is detected at a level of 10 or more parts per million, measured as total sulfur dioxide. The provisions of this paragraph shall apply to:</P>
+<P>(1) Any certificate of label approval issued on or after January 9, 1987;</P>
+<P>(2) Any wine bottled on or after July 9, 1987, regardless of the date of issuance of the certificate of label approval; and,</P>
+<P>(3) Any wine removed on or after January 9, 1988.</P>
+<APPRO TYPE="N">(Paragraph (e) approved by the Office of Management and Budget under Control Number 1512-0469)
+</APPRO>
+<CITA TYPE="N">[T.D. 6521, 25 FR 13835, Dec. 29, 1960]
+</CITA>
+<EDNOTE>
+<HED>Editorial Note:</HED><PSPACE>For <E T="04">Federal Register</E> citations affecting &#xA7; 4.32, see the List of CFR Sections Affected, which appears in the Finding Aids section of the printed volume and at <I>www.govinfo.gov.</I></PSPACE></EDNOTE>
+</DIV8>
+
+<DIV8 N="4.32a" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.32a&quot;,&quot;citation&quot;:&quot;27 CFR 4.32a&quot;}">
+<HEAD>&#xA7; 4.32a Voluntary disclosure of major food allergens.</HEAD>
+<P>(a) <I>Definitions.</I> For purposes of this section the following terms have the meanings indicated.</P>
+<P>(1) <I>Major food allergen.</I> <I>Major food allergen</I> means any of the following:</P>
+<P>(i) Milk, egg, fish (for example, bass, flounder, or cod), Crustacean shellfish (for example, crab, lobster, or shrimp), tree nuts (for example, almonds, pecans, or walnuts), wheat, peanuts, and soybeans; or</P>
+<P>(ii) A food ingredient that contains protein derived from a food specified in paragraph (a)(1)(i) of this section, except:</P>
+<P>(A) Any highly refined oil derived from a food specified in paragraph (a)(1)(i) of this section and any ingredient derived from such highly refined oil; or</P>
+<P>(B) A food ingredient that is exempt from major food allergen labeling requirements pursuant to a petition for exemption approved by the Food and Drug Administration (FDA) under 21 U.S.C. 343(w)(6) or pursuant to a notice submitted to FDA under 21 U.S.C. 343(w)(7), provided that the food ingredient meets the terms or conditions, if any, specified for that exemption.</P>
+<P>(2) <I>Name of the food source from which each major food allergen is derived. Name of the food source from which each major food allergen is derived</I> means the name of the food as listed in paragraph (a)(1)(i) of this section, except that:</P>
+<P>(i) In the case of a tree nut, it means the name of the specific type of nut (for example, almonds, pecans, or walnuts);</P>
+<P>(ii) In the case of Crustacean shellfish, it means the name of the species of Crustacean shellfish (for example, crab, lobster, or shrimp); and</P>
+<P>(iii) The names &#x201C;egg&#x201D; and &#x201C;peanuts&#x201D;, as well as the names of the different types of tree nuts, may be expressed in either the singular or plural form, and the term &#x201C;soy&#x201D;, soybean&#x201D;, or &#x201C;soya&#x201D; may be used instead of &#x201C;soybeans&#x201D;.</P>
+<P>(b) <I>Voluntary labeling standards.</I> Major food allergens (defined in paragraph (a)(1) of this section) used in the production of a wine may, on a voluntary basis, be declared on any label affixed to the container. However, if any one major food allergen is voluntarily declared, all major food allergens used in production of the wine, including major food allergens used as fining or processing agents, must be declared, except when covered by a petition for exemption approved by the appropriate TTB officer under &#xA7; 4.32b. The major food allergens declaration must consist of the word &#x201C;Contains&#x201D; followed by a colon and the name of the food source from which each major food allergen is derived (for example, &#x201C;Contains: egg&#x201D;).</P>
+<P>(c) <I>Cross reference.</I> For mandatory labeling requirements applicable to wines containing FD&amp;C Yellow No. 5 and sulfites, see &#xA7;&#xA7; 4.32(c) and (e).</P>
+<CITA TYPE="N">[T.D. TTB-53, 71 FR 42267, July 26, 2006]
+</CITA>
+</DIV8>
+
+<DIV8 N="4.32b" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.32b&quot;,&quot;citation&quot;:&quot;27 CFR 4.32b&quot;}">
+<HEAD>&#xA7; 4.32b Petitions for exemption from major food allergen labeling.</HEAD>
+<P>(a) <I>Submission of petition.</I> Any person may petition the appropriate TTB officer to exempt a particular product or class of products from the labeling requirements of &#xA7; 4.32a. The burden is on the petitioner to provide scientific evidence (including the analytical method used to produce the evidence) that demonstrates that the finished product or class of products, as derived by the method specified in the petition, either:</P>
+<P>(1) Does not cause an allergic response that poses a risk to human health; or</P>
+<P>(2) Does not contain allergenic protein derived from one of the foods identified in &#xA7; 4.32a(a)(1)(i), even though a major food allergen was used in production.</P>
+<P>(b) <I>Decision on petition.</I> TTB will approve or deny a petition for exemption submitted under paragraph (a) of this section in writing within 180 days of receipt of the petition. If TTB does not provide a written response to the petitioner within that 180-day period, the petition will be deemed denied, unless an extension of time for decision is mutually agreed upon by the appropriate TTB officer and the petitioner. TTB may confer with the Food and Drug Administration (FDA) on petitions for exemption, as appropriate and as FDA resources permit. TTB may require the submission of product samples and other additional information in support of a petition; however, unless required by TTB, the submission of samples or additional information by the petitioner after submission of the petition will be treated as the withdrawal of the initial petition and the submission of a new petition. An approval or denial under this section will constitute a final agency action.</P>
+<P>(c) <I>Resubmission of a petition.</I> After a petition for exemption is denied under this section, the petitioner may resubmit the petition along with supporting materials for reconsideration at any time. TTB will treat this submission as a new petition for purposes of the time frames for decision set forth in paragraph (b) of this section.</P>
+<P>(d) <I>Availability of information</I>&#x2014;(1) <I>General.</I> TTB will promptly post to its public Web site, <I>https://www.ttb.gov,</I> all petitions received under this section as well as TTB's responses to those petitions. Any information submitted in support of the petition that is not posted to the TTB Web site will be available to the public pursuant to 5 U.S.C. 552, except where a request for confidential treatment is granted under paragraph (d)(2) of this section.</P>
+<P>(2) <I>Requests for confidential treatment of business information.</I> A person who provides trade secrets or other commercial or financial information in connection with a petition for exemption under this section may request that TTB give confidential treatment to that information. A failure to request confidential treatment at the time the information in question is submitted to TTB will constitute a waiver of confidential treatment. A request for confidential treatment of information under this section must conform to the following standards:</P>
+<P>(i) The request must be in writing;</P>
+<P>(ii) The request must clearly identify the information to be kept confidential;</P>
+<P>(iii) The request must relate to information that constitutes trade secrets or other confidential commercial or financial information regarding the business transactions of an interested person, the disclosure of which would cause substantial harm to the competitive position of that person;</P>
+<P>(iv) The request must set forth the reasons why the information should not be disclosed, including the reasons the disclosure of the information would prejudice the competitive position of the interested person; and</P>
+<P>(v) The request must be supported by a signed statement by the interested person, or by an authorized officer or employee of that person, certifying that the information in question is a trade secret or other confidential commercial or financial information and that the information is not already in the public domain.</P>
+<CITA TYPE="N">[T.D. TTB-53, 71 FR 42267, July 26, 2006, as amended by T.D. TTB-196, 89 FR 87935, Nov. 6, 2024]
+</CITA>
+</DIV8>
+
+<DIV8 N="4.33" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.33&quot;,&quot;citation&quot;:&quot;27 CFR 4.33&quot;}">
+<HEAD>&#xA7; 4.33 Brand names.</HEAD>
+<P>(a) <I>General.</I> The product shall bear a brand name, except that if not sold under a brand name, then the name of the person required to appear on the brand label shall be deemed a brand name for the purpose of this part.</P>
+<P>(b) <I>Misleading brand names.</I> No label shall contain any brand name, which, standing alone, or in association with other printed or graphic matter creates any impression or inference as to the age, origin, identity, or other characteristics of the product unless the appropriate TTB officer finds that such brand name, either when qualified by the word &#x201C;brand&#x201D; or when not so qualified, conveys no erroneous impressions as to the age, origin, identity, or other characteristics of the product.</P>
+<P>(c) <I>Trade name of foreign origin.</I> This section shall not operate to prohibit the use by any person of any trade name or brand of foreign origin not effectively registered in the United States Patent Office on August 29, 1935, which has been used by such person or their predecessors in the United States for a period of at least five years immediately preceding August 29, 1935: <I>Provided,</I> That if such trade name or brand is used, the designation of the product shall be qualified by the name of the locality in the United States in which produced, and such qualifications shall be in script, type, or printing as conspicuous as the trade name or brand.</P>
+<CITA TYPE="N">[T.D. 6521, 25 FR 13835, Dec. 29, 1960, as amended by T.D. TTB-196, 89 FR 87935, Nov. 6, 2024]
+</CITA>
+</DIV8>
+
+<DIV8 N="4.34" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.34&quot;,&quot;citation&quot;:&quot;27 CFR 4.34&quot;}">
+<HEAD>&#xA7; 4.34 Class and type.</HEAD>
+<P>(a) The class of the wine shall be stated in conformity with subpart C of this part if the wine is defined therein, except that &#x201C;table&#x201D; (&#x201C;light&#x201D;) and &#x201C;dessert&#x201D; wines need not be designated as such. In the case of still grape wine there may appear, in lieu of the class designation, any varietal (grape type) designation, type designation of varietal significance, semigeneric geographic type designation, or geographic distinctive designation, to which the wine may be entitled. In the case of champagne, or crackling wines, the type designation &#x201C;champagne&#x201D; or &#x201C;crackling wine&#x201D; (&#x201C;petillant wine&#x201D;, &#x201C;frizzante wine&#x201D;) may appear in lieu of the class designation &#x201C;sparkling wine&#x201D;. In the case of wine which has a total solids content of more than 17 grams per 100 cubic centimeters the words &#x201C;extra sweet&#x201D;, &#x201C;specially sweetened&#x201D;, &#x201C;specially sweet&#x201D; or &#x201C;sweetened with excess sugar&#x201D; shall be stated as a part of the class and type designation. The last of these quoted phrases shall appear where required by part 24 of this chapter, on wines sweetened with sugar in excess of the maximum quantities specified in such regulations. If the class of the wine is not defined in subpart C, a truthful and adequate statement of composition shall appear upon the brand label of the product in lieu of a class designation. In addition to the mandatory designation for the wine, there may be stated a distinctive or fanciful name, or a designation in accordance with trade understanding. The statement of composition will not include any reference to a varietal (grape type) designation, type designation of varietal significance, semi-generic geographic type designation, or geographic distinctive designation. All parts of the designation of the wine, whether mandatory or optional, shall be in direct conjunction and in lettering substantially of the same size and kind.</P>
+<P>(b) An appellation of origin such as &#x201C;American,&#x201D; &#x201C;New York,&#x201D; &#x201C;Napa Valley,&#x201D; or &#x201C;Chilean,&#x201D; disclosing the true place of origin of the wine, shall appear in direct conjunction with and in lettering substantially as conspicuous as the class and type designation if:</P>
+<P>(1) A varietal (grape type) designation is used under the provisions of &#xA7; 4.23;</P>
+<P>(2) A type designation of varietal significance is used under the provisions of &#xA7; 4.28;</P>
+<P>(3) A semi-generic type designation is employed as the class and type designation of the wine pursuant to &#xA7; 4.24(b);</P>
+<P>(4) A product name is qualified with the word &#x201C;Brand&#x201D; under the requirements of &#xA7; 4.39 (j); or</P>
+<P>(5) The wine is labeled with the year of harvest of the grapes, and otherwise conforms with the provisions of &#xA7; 4.27.</P>
+<CITA TYPE="N">[T.D. ATF-53, 43 FR 37677, Aug. 23, 1978; T.D. ATF-48, 44 FR 55839, Sept. 28, 1979, as amended by T.D. ATF-195, 50 FR 763, Jan. 7, 1985; T.D. ATF-229, 51 FR 20482, June 5, 1986; T.D. ATF-312, 56 FR 31077, July 9, 1991; T.D. ATF-370, 61 FR 539, Jan. 8, 1996; T.D. ATF-431, 65 FR 59724, Oct. 6, 2000; T.D. TTB-105, 77 FR 56541, Sept. 13, 2012]
+</CITA>
+</DIV8>
+
+<DIV8 N="4.35" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.35&quot;,&quot;citation&quot;:&quot;27 CFR 4.35&quot;}">
+<HEAD>&#xA7; 4.35 Name and address.</HEAD>
+<P>(a) <I>American wine</I>&#x2014;(1) <I>Mandatory statement.</I> A label on each container of American wine shall state either &#x201C;bottled by&#x201D; or &#x201C;packed by&#x201D; followed by the name of the bottler or packer and the address (in accordance with paragraph (c)) of the place where the wine was bottled or packed. Other words may also be stated in addition to the required words &#x201C;bottled by&#x201D; or &#x201C;packed by&#x201D; and the required name and address if the use of such words is in accordance with paragraph (a)(2) of this section.</P>
+<P>(2) <I>Optional statements.</I> (i) In addition to the statement required by paragraph (a)(1), the label may also state the name and address of any other person for whom the wine was bottled or packed, immediately preceded by the words &#x201C;bottled for&#x201D; or &#x201C;packed for&#x201D; or &#x201C;distributed by.&#x201D;</P>
+<P>(ii) The words defined in paragraphs (a)(2)(iii)-(a)(2)(vi) may be used, in accordance with the definitions given, in addition to the name and address statement required by paragraph (a)(1). Use of these words may be conjoined, using the word &#x201C;and&#x201D;, and with the words &#x201C;bottled by&#x201D; or &#x201C;packed by&#x201D; only if the same person performed the defined operation at the same address. More than one name is necessary if the defined operation was performed by a person other than the bottler or packer and more than one address statement is necessary if the defined operation was performed at a different address.</P>
+<P>(iii) <I>Produced</I> or <I>Made</I> means that the named winery:</P>
+<P>(A) Fermented not less than 75% of such wine at the stated address, or</P>
+<P>(B) Changed the class or type of the wine by addition of alcohol, brandy, flavors, colors, or artificial carbonation at the stated address, or</P>
+<P>(C) Produced sparkling wine by secondary fermentation at the stated address.</P>
+<P>(iv) <I>Blended</I> means that the named winery mixed the wine with other wines of the same class and type at the stated address.</P>
+<P>(v) <I>Cellared, Vinted</I> or <I>Prepared</I> means that the named winery, at the stated address, subjected the wine to cellar treatment in accordance with &#xA7; 4.22(c).</P>
+<P>(b) <I>Imported wine</I>&#x2014;(1) <I>Mandatory statements.</I> (i) A label on each container of imported wine shall state &#x201C;imported by&#x201D; or a similar appropriate phrase, followed immediately by the name of the importer, agent, sole distributor, or other person responsible for the importation, followed immediately by the address of the principal place of business in the United States of the named person.</P>
+<P>(ii) If the wine was bottled or packed in the United States, the label shall also state one of the following:</P>
+<P>(A) &#x201C;Bottled by&#x201D; or &#x201C;packed by&#x201D; followed by the name of the bottler or packer and the address (in accordance with paragraph (c)) of the place where the wine was bottled or packed; or</P>
+<P>(B) If the wine was bottled or packed for the person responsible for the importation, the words &#x201C;imported by and bottled (packed) in the United States for&#x201D; (or a similar appropriate phrase) followed by the name and address of the principal place of business in the United States of the person responsible for the importation; or</P>
+<P>(C) If the wine was bottled or packed by the person responsible for the importation, the words &#x201C;imported and bottled (packed) by&#x201D; followed by the name and address of the principal place of business in the United States of the person responsible for the importation.</P>
+<P>(iii) If the wine was blended, bottled or packed in a foreign country other than the country of origin, and the label identifies the country of origin, the label shall state &#x201C;blended by,&#x201D; &#x201C;bottled by,&#x201D; or &#x201C;packed by,&#x201D; or other appropriate statement, followed by the name of the blender, bottler or packer and the place where the wine was blended, bottled or packed.</P>
+<P>(2) <I>Optional statements.</I> In addition to the statements required by paragraph (b) (1), the label may also state the name and address of the principal place of business of the foreign producer. Other words, or their English-language equivalents, denoting winemaking operations may be used in accordance with the requirements of the country of origin, for wines sold within the country of origin.</P>
+<P>(c) <I>Form of address.</I> The &#x201C;place&#x201D; stated shall be the post office address shown on the basic permit or other qualifying document of the premises at which the operations took place; and there shall be shown the address for each operation which is designated on the label. An example of such use would be &#x201C;Produced at Gilroy, California, and bottled at San Mateo, California, by XYZ Winery,&#x201D; except that the street address may be omitted. No additional places or addresses shall be stated for the same person unless:</P>
+<P>(1) Such person is actively engaged in the conduct of an additional bona fide and actual alcoholic beverage business at such additional place or address, and</P>
+<P>(2) The label also contains in direct conjunction therewith, appropriate descriptive material indicating the function occurring at such additional place or address in connection with the particular product.</P>
+<P>(d) <I>Trade or operating names.</I> The trade or operating name of any person appearing upon any label shall be identical with a name appearing on the basic permit or other qualifying document.</P>
+<P>(e) <I>Cross reference&#x2014;country of origin statement.</I> For U.S. Customs and Border Protection (CBP) rules regarding country of origin marking requirements, see the CBP regulations at 19 CFR parts 102 and 134.</P>
+<CITA TYPE="N">[T.D. ATF-328, 57 FR 33114, July 27, 1992; 57 FR 37591, Aug. 19, 1992. Redesignated by T.D. ATF-953, 68 FR 39455, July 2, 2003; T.D. TTB-158, 85 FR 18722, Apr. 2, 2020]
+</CITA>
+</DIV8>
+
+<DIV8 N="4.36" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.36&quot;,&quot;citation&quot;:&quot;27 CFR 4.36&quot;}">
+<HEAD>&#xA7; 4.36 Alcoholic content.</HEAD>
+<P>(a) Alcoholic content shall be stated in the case of wines containing more than 14 percent of alcohol by volume. In the case of wine containing 14 percent or less of alcohol by volume, the alcohol content may be stated, but need not be stated if the type designation &#x201C;table&#x201D; wine (or &#x201C;light&#x201D; wine) appears on the brand label as prescribed in &#xA7; 4.32(a)(2). Any statement of alcoholic content shall be made as prescribed in paragraph (b) of this section.</P>
+<P>(b) Alcoholic content shall be stated in terms of percentage of alcohol by volume, and not otherwise, as provided in either paragraph (b)(1) or (2) of this section:</P>
+<P>(1) &#x201C;Alcohol __ % by volume,&#x201D; or similar appropriate phrase; <I>Provided,</I> that if the word &#x201C;alcohol&#x201D; and/or &#x201C;volume&#x201D; are abbreviated, they shall be shown as &#x201C;alc.&#x201D; (alc) and/or &#x201C;vol.&#x201D; (vol), respectively. Except as provided in paragraph (c) of this section, a tolerance of 1 percent, in the case of wines containing more than 14 percent of alcohol by volume, and of 1.5 percent, in the case of wines containing 14 percent or less of alcohol by volume, will be permitted either above or below the stated percentage.</P>
+<P>(2) &#x201C;Alcohol __ % to __ % by volume,&#x201D; or similar appropriate phrase; <I>Provided,</I> that if the word &#x201C;alcohol&#x201D; and/or &#x201C;volume&#x201D; are abbreviated, they shall be shown as &#x201C;alc.&#x201D; (alc) and/or &#x201C;vol.&#x201D; (vol), respectively. Except as provided in paragraph (c) of this section, a range of not more than 2 percent, in the case of wines containing more than 14 percent of alcohol by volume, and of not more than 3 percent, in the case of wines containing 14 percent or less of alcohol by volume, will be permitted between the minimum and maximum percentages stated, and no tolerances will be permitted either below such minimum or above such maximum.</P>
+<P>(c) Regardless of the type of statement used and regardless of tolerances normally permitted in direct statements and ranges normally permitted in maximum and minimum statements, alcoholic content statements, whether required or optional, shall definitely and correctly indicate the class, type and taxable grade of the wine so labeled and nothing in this section shall be construed as authorizing the appearance upon the labels of any wine of an alcoholic content statement in terms of maximum and minimum percentages which overlaps a prescribed limitation on the alcoholic content of any class, type, or taxable grade of wine, or a direct statement of alcoholic content which indicates that the alcoholic content of the wine is within such a limitation when in fact it is not.</P>
+<CITA TYPE="N">[T.D. 6521, 25 FR 13835, Dec. 29, 1960, as amended by T.D. ATF-275, 53 FR 27046, July 18, 1988; T.D. TTB-114, 78 FR 34568, June 10, 2013]
+</CITA>
+</DIV8>
+
+<DIV8 N="4.37" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.37&quot;,&quot;citation&quot;:&quot;27 CFR 4.37&quot;}">
+<HEAD>&#xA7; 4.37 Net contents.</HEAD>
+<P>(a) <I>Statement of net contents.</I> The net contents of wine for which a standard of fill is prescribed in &#xA7; 4.72 shall be stated in the same manner and form as set forth in the standard of fill. The net content of wine for which no standard of fill is prescribed in &#xA7; 4.72 shall be stated in the metric system of measure as follows:</P>
+<P>(1) If more than one liter, net contents shall be stated in liters and in decimal portions of a liter accurate to the nearest one-hundredth of a liter.</P>
+<P>(2) If less than one liter, net contents shall be stated in milliliters (ml).</P>
+<P>(b) <I>Statement of U.S. equivalent net contents.</I> When net contents of wine are stated in metric measure, the equivalent volume in U.S. measure may also be shown. If shown, the U.S. equivalent volume will be shown as follows:</P>
+<P>(1) For the metric standards of fill shown in table 1 to paragraph (b)(1), the equivalent U.S. measures are:</P>
+<DIV width="100%"><DIV class="gpotbl_div">
+<TABLE border="1" cellpadding="1" cellspacing="1" class="gpo_table" frame="void" width="100%" data-point-width="97">
+<CAPTION><P class="title">Table 1 to Paragraph (<E T="01">b</E>)(1)</P></CAPTION>
+<THEAD>
+<TR>
+<TH class="center border-top-single border-bottom-single border-right-single">Metric measure</TH>
+<TH class="center border-top-single border-bottom-single">Equivalent
+<br/>U.S. measure</TH>
+</TR>
+</THEAD>
+<TBODY>
+<TR>
+<TD class="left border-right-single">3 liters (L)</TD>
+<TD class="left">101 fluid ounces (fl. oz.).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single">2.25 L</TD>
+<TD class="left">76.1 fl. oz.</TD>
+</TR>
+<TR>
+<TD class="left border-right-single">1.8 L</TD>
+<TD class="left">60.9 fl. oz.</TD>
+</TR>
+<TR>
+<TD class="left border-right-single">1.5 L</TD>
+<TD class="left">50.7 fl. oz.</TD>
+</TR>
+<TR>
+<TD class="left border-right-single">1 L</TD>
+<TD class="left">33.8 fl. oz.</TD>
+</TR>
+<TR>
+<TD class="left border-right-single">750 milliliters (mL)</TD>
+<TD class="left">25.4 fl. oz.</TD>
+</TR>
+<TR>
+<TD class="left border-right-single">720 mL</TD>
+<TD class="left">24.3 fl. oz.</TD>
+</TR>
+<TR>
+<TD class="left border-right-single">700 mL</TD>
+<TD class="left">23.7 fl. oz.</TD>
+</TR>
+<TR>
+<TD class="left border-right-single">620 mL</TD>
+<TD class="left">21.0 fl. oz.</TD>
+</TR>
+<TR>
+<TD class="left border-right-single">600 mL</TD>
+<TD class="left">20.3 fl. oz.</TD>
+</TR>
+<TR>
+<TD class="left border-right-single">568 mL</TD>
+<TD class="left">19.2 fl. oz.</TD>
+</TR>
+<TR>
+<TD class="left border-right-single">550 mL</TD>
+<TD class="left">18.6 fl. oz.</TD>
+</TR>
+<TR>
+<TD class="left border-right-single">500 mL</TD>
+<TD class="left">16.9 fl. oz.</TD>
+</TR>
+<TR>
+<TD class="left border-right-single">473 mL</TD>
+<TD class="left">16 fl. oz.</TD>
+</TR>
+<TR>
+<TD class="left border-right-single">375 mL</TD>
+<TD class="left">12.7 fl. oz.</TD>
+</TR>
+<TR>
+<TD class="left border-right-single">360 mL</TD>
+<TD class="left">12.2 fl. oz.</TD>
+</TR>
+<TR>
+<TD class="left border-right-single">355 mL</TD>
+<TD class="left">12.0 fl. oz.</TD>
+</TR>
+<TR>
+<TD class="left border-right-single">330 mL</TD>
+<TD class="left">11.2 fl. oz.</TD>
+</TR>
+<TR>
+<TD class="left border-right-single">300 mL</TD>
+<TD class="left">10.1 fl. oz.</TD>
+</TR>
+<TR>
+<TD class="left border-right-single">250 mL</TD>
+<TD class="left">8.5 fl. oz.</TD>
+</TR>
+<TR>
+<TD class="left border-right-single">200 mL</TD>
+<TD class="left">6.8 fl. oz.</TD>
+</TR>
+<TR>
+<TD class="left border-right-single">187 mL</TD>
+<TD class="left">6.3 fl. oz.</TD>
+</TR>
+<TR>
+<TD class="left border-right-single">180 mL</TD>
+<TD class="left">6.1 fl. oz.</TD>
+</TR>
+<TR>
+<TD class="left border-right-single">100 mL</TD>
+<TD class="left">3.4 fl. oz.</TD>
+</TR>
+<TR>
+<TD class="left border-bottom-single border-right-single">50 mL</TD>
+<TD class="left border-bottom-single">1.7 fl. oz.</TD>
+</TR>
+</TBODY>
+</TABLE>
+</DIV></DIV>
+<P>(2) Equivalent volumes of less than 100 fluid ounces will be stated in fluid ounces only, accurate to the nearest one-tenth of a fluid ounce; for example, 700 ml (23.7 fl. oz.).</P>
+<P>(3) Equivalent volumes of 100 fluid ounces or more will be stated in fluid ounces only, accurate to the nearest whole fluid ounce; for example, 6 liters (203 fl. oz.).</P>
+<P>(c) <I>Net contents marked in bottle.</I> The net contents need not be stated on any label if the net contents are displayed by having the same blown, etched, sand-blasted, marked by underglaze coloring, or otherwise permanently marked by any method approved by the appropriate TTB officer, in the sides, front, or back of the bottle, in letters and figures in such manner as to be plainly legible under ordinary circumstances, and such statement is not obscured in any manner in whole or in part.</P>
+<P>(d) <I>Tolerances.</I> Statement of net contents shall indicate exactly the volume of wine within the container, except that the following tolerances shall be allowed:</P>
+<P>(1) Discrepancies due exclusively to errors in measuring which occur in filling conducted in compliance with good commercial practice.</P>
+<P>(2) Discrepancies due exclusively to differences in the capacity of containers, resulting solely from unavoidable difficulties in manufacturing such containers so as to be of uniform capacity: <I>Provided,</I> That no greater tolerance shall be allowed in case of containers which, because of their design, cannot be made of approximately uniform capacity than is allowed in case of containers which can be manufactured so as to be of approximately uniform capacity.</P>
+<P>(3) Discrepancies in measure due to differences in atmospheric conditions in various places and which unavoidably result from the ordinary and customary exposure of alcoholic beverages in containers to evaporation. The reasonableness to discrepancies under this paragraph shall be determined on the facts in each case.</P>
+<P>(e) <I>Unreasonable shortages.</I> Unreasonable shortages in certain of the containers in any shipment shall not be compensated by overages in other containers in the same shipment.</P>
+<CITA TYPE="N">[T.D. ATF-12, 39 FR 45222, Dec. 31, 1974, as amended by T.D. ATF-49, 43 FR 19848, May 9, 1978; T.D. ATF-76, 46 FR 1727, Jan. 7, 1981; T.D. ATF-303, 55 FR 42713, Oct. 23, 1990; T.D. TTB-91, 76 FR 5476, Feb. 1, 2011; T.D. TTB-200, 90 FR 1875, Jan. 10, 2025]
+</CITA>
+</DIV8>
+
+<DIV8 N="4.38" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.38&quot;,&quot;citation&quot;:&quot;27 CFR 4.38&quot;}">
+<HEAD>&#xA7; 4.38 General requirements.</HEAD>
+<P>(a) <I>Legibility.</I> All labels shall be so designed that all the statements thereon required by &#xA7;&#xA7; 4.30 through 4.39 are readily legible under ordinary conditions, and all such statement shall be on a contrasting background.</P>
+<P>(b) <I>Size of type.</I> (1) Containers of more than 187 milliliters. All mandatory information required on labels by this part, except the alcoholic content statement, shall be in script, type, or printing not smaller than 2 millimeters; except that if contained among other descriptive or explanatory information, the script, type, or printing of the mandatory information shall be of a size substantially more conspicuous than that of the descriptive or explanatory information.</P>
+<P>(2) Containers of 187 milliliters or less. All mandatory information required on labels by this part, except the alcoholic content statement, shall not be smaller than 1 millimeter, except that if contained among other descriptive or explanatory information, the script, type, or printing of the mandatory information shall be of a size substantially more conspicuous than that of the descriptive or explanatory information.</P>
+<P>(3) Alcoholic content statements shall not appear in script, type, or printing larger or more conspicuous than 3 millimeters nor smaller than 1 millimeter on labels of containers having a capacity of 5 liters or less and shall not be set off with a border or otherwise accentuated.</P>
+<P>(c) <I>English language.</I> All mandatory label information shall be stated on labels in the English language, except that the brand name, the place of production, and the name of the manufacturer, producer, blender, bottler, packer, or shipper appearing on the label need not be in the English language if the words &#x201C;product of&#x201D; immediately precede the name of the country of origin stated in accordance with customs requirements. Additional statements in foreign languages may be made on labels, if they do not in any way conflict with, or contradict the requirements of &#xA7;&#xA7; 4.30 through 4.39.</P>
+<P>(d) <I>Location of label.</I> Labels shall not obscure Government stamps nor be obscured thereby.</P>
+<P>(e) <I>Labels firmly affixed.</I> All labels shall be affixed to containers of wine in such manner that they cannot be removed without thorough application of water or other solvents.</P>
+<P>(f) <I>Additional information on labels.</I> Labels may contain information other than the mandatory label information required by &#xA7;&#xA7; 4.30 through 4.39, if such information complies with the requirements of such sections and does not conflict with, nor in any manner qualify statements required by this part. In addition, information which is truthful, accurate, and specific, and which is neither disparaging nor misleading may appear on wine labels.</P>
+<P>(g) <I>Representations as to materials.</I> If any representation (other than representations or information required by &#xA7;&#xA7; 4.30 through 4.39 or percentage statements required or permitted by this part) is made as to the presence, excellence, or other characteristic of any ingredient in any wine, or used in its production, the label containing such representation shall state, in print, type, or script, substantially as conspicuous as such representation, the name and amount in percent by volume of each such ingredient.</P>
+<P>(h) <I>Statement of contents of containers.</I> Upon request of the appropriate TTB officer, there shall be submitted a full and accurate statement of the contents of the containers to which labels are to be or have been affixed.</P>
+<CITA TYPE="N">[T.D. ATF-53, 43 FR 37677, Aug. 23, 1978, as amended by T.D. ATF-66, 45 FR 40544, June 13, 1980; T.D. ATF-94, 46 FR 55095, Nov. 6, 1981; T.D. ATF-249, 52 FR 5955, Feb. 27, 1987; T.D. ATF-275, 53 FR 27046, July 18, 1988; T.D. ATF-312, 56 FR 31077, July 9, 1991]
+</CITA>
+</DIV8>
+
+<DIV8 N="4.38a" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.38a&quot;,&quot;citation&quot;:&quot;27 CFR 4.38a&quot;}">
+<HEAD>&#xA7; 4.38a Bottle cartons, booklets and leaflets.</HEAD>
+<P>(a) <I>General.</I> An individual covering, carton, or other container of the bottle used for sale at retail (other than a shipping container), or any written, printed, graphic, or other matter accompanying the bottle to the consumer buyer shall not contain any statement, design, device, or graphic, pictorial, or emblematic representation that is prohibited by &#xA7;&#xA7; 4.30 through 4.39 on labels.</P>
+<P>(b) <I>Sealed cartons.</I> If bottles are enclosed in sealed opaque coverings, cartons, or other containers used for sale at retail (other than a shipping container), such coverings, cartons, or other containers must bear all mandatory label information.</P>
+<P>(c) <I>Other cartons.</I> (1) If an individual covering, carton, or other container of the bottle used for sale at retail (other than a shipping container) is so designed that the bottle is readily removable, it may display any information which is not in conflict with the label on the bottle contained therein.</P>
+<P>(2) Cartons displaying brand names and/or designations must display such names and designations in their entirety&#x2014;brand names required to be modified, e.g. by &#x201C;Brand&#x201D; or &#x201C;Product of U.S.A.&#x201D;, must also display such modification.</P>
+<P>(3) Wines for which a truthful and adequate statement of composition is required must display such statement.</P>
+<CITA TYPE="N">[T.D. ATF-36, 41 FR 47425, Oct. 29, 1976]
+</CITA>
+</DIV8>
+
+<DIV8 N="4.39" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.39&quot;,&quot;citation&quot;:&quot;27 CFR 4.39&quot;}">
+<HEAD>&#xA7; 4.39 Prohibited practices.</HEAD>
+<P>(a) <I>Statements on labels.</I> Containers of wine, or any label on such containers, or any individual covering, carton, or other wrapper of such container, or any written, printed, graphic, or other matter accompanying such container to the consumer shall not contain:</P>
+<P>(1) Any statement that is false or untrue in any particular, or that, irrespective of falsity, directly, or by ambiguity, omission, or inference, or by the addition of irrelevant, scientific or technical matter, tends to create a misleading impression.</P>
+<P>(2) Any statement that is disparaging of a competitor's products.</P>
+<P>(3) Any statement, design, device, or representation which is obscene or indecent.</P>
+<P>(4) Any statement, design, device, or representation of or relating to analyses, standards, or tests, irrespective of falsity, which the appropriate TTB officer finds to be likely to mislead the consumer.</P>
+<P>(5) Any statement, design, device or representation of or relating to any guarantee, irrespective of falsity, which the appropriate TTB officer finds to be likely to mislead the consumer. Money-back guarantees are not prohibited.</P>
+<P>(6) A trade or brand name that is the name of any living individual of public prominence, or existing private or public organization, or is a name that is in simulation or is an abbreviation thereof, or any graphic, pictorial, or emblematic representation of any such individual or organization, if the use of such name or representation is likely falsely to lead the consumer to believe that the product has been endorsed, made, or used by, or produced for, or under the supervision of, or in accordance with the specifications of, such individual or organization; <I>Provided,</I> That this paragraph shall not apply to the use of the name of any person engaged in business as a producer, blender, rectifier, importer, wholesaler, retailer, bottler, or warehouseman of wine, nor to the use by any person of a trade or brand name that is the name of any living individual of public prominence or existing private or public organization, provided such trade or brand name was used by that person or their predecessors in interest prior to August 29, 1935.</P>
+<P>(7) Any statement, design, device, or representation (other than a statement of alcohol content in conformity with &#xA7; 4.36), which tends to create the impression that a wine:</P>
+<P>(i) Contains distilled spirits;</P>
+<P>(ii) Is comparable to a distilled spirit; or</P>
+<P>(iii) Has intoxicating qualities.</P>
+<FP>However, if a statement of composition is required to appear as the designation of a product not defined in these regulations, such statement of composition may include a reference to the type of distilled spirits contained therein.
+</FP>
+<P>(8) Any coined word or name in the brand name or class and type designation which simulates, imitates, or which tends to create the impression that the wine so labeled is entitled to bear, any class, type, or permitted designation recognized by the regulations in this part unless such wine conforms to the requirements prescribed with respect to such designation and is in fact so designated on its labels.</P>
+<P>(9) Any word in the brand name or class and type designation which is the name of a distilled spirits product or which simulates, imitates, or created the impression that the wine so labeled is, or is similar to, any product customarily made with a distilled spirits base. Examples of such words are: &#x201C;Manhattan,&#x201D; &#x201C;Martini,&#x201D; and &#x201C;Daquiri&#x201D; in a class and type designation or brand name of a wine cocktail; &#x201C;Cuba Libre,&#x201D; &#x201C;Zombie,&#x201D; and &#x201C;Collins&#x201D; in a class and type designation or brand name of a wine specialty or wine highball; &#x201C;creme,&#x201D; &#x201C;cream,&#x201D; &#x201C;de,&#x201D; or &#x201C;of&#x201D; when used in conjunction with &#x201C;menthe,&#x201D; &#x201C;mint,&#x201D; or &#x201C;cacao&#x201D; in a class and type designation or a brand name of a mint or chocolate flavored wine specialty.</P>
+<P>(b) <I>Statement of age.</I> No statement of age or representation relative to age (including words or devices in any brand name or mark) shall be made, except (1) for vintage wine, in accordance with the provisions of &#xA7; 4.27; (2) references relating to methods of wine production involving storage or aging in accordance with &#xA7; 4.38(f); or (3) use of the word &#x201C;old&#x201D; as part of a brand name.</P>
+<P>(c) <I>Statement of bottling dates.</I> The statement of any bottling date shall not be deemed to be a representation relative to age, if such statement appears in lettering not greater than 8-point Gothic caps and in the following form: &#x201C;Bottled in __&#x201D; (inserting the year in which the wine was bottled).</P>
+<P>(d) <I>Statement of miscellaneous dates.</I> No date, except as provided in paragraphs (b) and (c) of this section with respect to statement of vintage year and bottling date, shall be stated on any label unless in addition thereto and in direct conjunction therewith in the same size and kind of printing, there shall be stated an explanation of the significance thereof such as &#x201C;established&#x201D; or &#x201C;founded in&#x201D;. If any such date refers to the date of establishment of any business or brand name, it shall not be stated, in the case of containers of a capacity of 5 liters or less, in any script, type, or printing larger than 2 millimeters, and shall be stated in direct conjunction with the name of the person, company, or brand name to which it refers if the appropriate TTB officer finds that this is necessary in order to prevent confusion as to the person, company, or brand name to which the establishment date is applicable.</P>
+<P>(e) <I>Simulation of Government stamps.</I> (1) No labels shall be of such design as to resemble or simulate a stamp of the United States Government or any State or foreign government. No label, other than stamps authorized or required by the United States Government or any State or foreign government, shall state or indicate that the wine contained in the labeled container is produced, blended, bottled, packed, or sold under, or in accordance with, any municipal, State or Federal Government authorization, law, or regulation, unless such statement is required or specifically authorized by Federal, State or municipal law or regulation, or is required or specifically authorized by the laws or regulations of a foreign country. If the municipal, State, or Federal Government permit number is stated upon a label, it shall not be accompanied by any additional statement relating thereto.</P>
+<P>(2) Bonded wine cellar and bonded winery numbers may be stated but only in direct conjunction with the name and address of the person operating such wine cellar or winery. Statement of bonded wine cellar or winery numbers may be made in the following form: &#x201C;Bonded Wine Cellar No. __&#x201D;, &#x201C;Bonded Winery No. __&#x201D;, &#x201C;B. W. C. No. __&#x201D;, &#x201C;B. W. No. __&#x201D;. No additional reference thereto shall be made, nor shall any use be made of such statement that may convey the impression that the wine has been made or matured under Government supervision or in accordance with Government specifications or standards.</P>
+<P>(3) If imported wines are covered by a certificate of origin and/or a certificate of vintage date issued by a duly authorized official of the appropriate foreign government, the label, except where prohibited by the foreign government, may refer to such certificate or the fact of such certification, but shall not be accompanied by any additional statements relating thereto. The reference to such certificate or certification shall be substantially in the following form:</P>
+<EXTRACT>
+<P>This product accompanied at the time of the importation by a certificate issued by the</P>
+<FP-DASH>
+</FP-DASH>
+<HD3>(Name of government)
+</HD3>
+<P>government indicating that the product is</P>
+<FP-DASH>
+</FP-DASH>
+<HD3>(Class and type as stated on the label)
+</HD3>
+<P>and (if label bears a statement of vintage date) that the wine is of the vintage of</P>
+<FP-DASH>
+</FP-DASH>
+<HD3>(Year of vintage stated on the label)</HD3></EXTRACT>
+<P>(f) <I>Use of the word &#x201C;Importer&#x201D;, or similar words.</I> The word <I>Importer,</I> or similar words, shall not be stated on labels on containers of domestic wine except as part of the bona fide name of a permittee for or by whom, or of a retailer for whom, such wine is bottled, packed or distributed: <I>Provided,</I> That in all cases where such words are used as part of such name, there shall be stated on the same label the words &#x201C;Product of the United States&#x201D;, or similar words to negative any impression that the product is imported, and such negative statement shall appear in the same size and kind of printing as such name.</P>
+<P>(g) <I>Flags, seals, coats of arms, crests, and other insignia.</I> Labels shall not contain, in the brand name or otherwise, any statement, design, device, or pictorial representation which the appropriate TTB officer finds relates to, or is capable of being construed as relating to, the armed forces of the United States, or the American flag, or any emblem, seal, insignia, or decoration associated with such flag or armed forces; nor shall any label contain any statement, design, device, or pictorial representation of or concerning any flag, seal, coat of arms, crest or other insignia, likely to mislead the consumer to believe that the product has been endorsed, made, or used by, or produced for, or under the supervision of, or in accordance with the specifications of the government, organization, family, or individual with whom such flag, seal, coat of arms, crest, or insignia is associated.</P>
+<P>(h) <I>Health-related statements</I>&#x2014;(1) <I>Definitions.</I> When used in this paragraph (h), terms are defined as follows:</P>
+<P>(i) <I>Health-related statement</I> means any statement related to health (other than the warning statement required by &#xA7; 16.21 of this chapter) and includes statements of a curative or therapeutic nature that, expressly or by implication, suggest a relationship between the consumption of alcohol, wine, or any substance found within the wine, and health benefits or effects on health. The term includes both specific health claims and general references to alleged health benefits or effects on health associated with the consumption of alcohol, wine, or any substance found within the wine, as well as health-related directional statements. The term also includes statements and claims that imply that a physical or psychological sensation results from consuming the wine, as well as statements and claims of nutritional value (e.g., statements of vitamin content). Statements concerning caloric, carbohydrate, protein, and fat content do not constitute nutritional claims about the product.</P>
+<P>(ii) <I>Specific health claim</I> is a type of health-related statement that, expressly or by implication, characterizes the relationship of the wine, alcohol, or any substance found within the wine, to a disease or health-related condition. Implied specific health claims include statements, symbols, vignettes, or other forms of communication that suggest, within the context in which they are presented, that a relationship exists between wine, alcohol, or any substance found within the wine, and a disease or health-related condition.</P>
+<P>(iii) <I>Health-related directional statement</I> is a type of health-related statement that directs or refers consumers to a third party or other source for information regarding the effects on health of wine or alcohol consumption.</P>
+<P>(2) <I>Rules for labeling</I>&#x2014;(i) <I>Health-related statements.</I> In general, labels may not contain any health-related statement that is untrue in any particular or tends to create a misleading impression as to the effects on health of alcohol consumption. TTB will evaluate such statements on a case-by-case basis and may require as part of the health-related statement a disclaimer or some other qualifying statement to dispel any misleading impression conveyed by the health-related statement.</P>
+<P>(ii) <I>Specific health claims.</I> (A) TTB will consult with the Food and Drug Administration (FDA), as needed, on the use of a specific health claim on a wine label. If FDA determines that the use of such a labeling claim is a drug claim that is not in compliance with the requirements of the Federal Food, Drug, and Cosmetic Act, TTB will not approve the use of that specific health claim on a wine label.</P>
+<P>(B) TTB will approve the use of a specific health claim on a wine label only if the claim is truthful and adequately substantiated by scientific or medical evidence; sufficiently detailed and qualified with respect to the categories of individuals to whom the claim applies; adequately discloses the health risks associated with both moderate and heavier levels of alcohol consumption; and outlines the categories of individuals for whom any levels of alcohol consumption may cause health risks. This information must appear as part of the specific health claim.</P>
+<P>(iii) <I>Health-related directional statements.</I> A statement that directs consumers to a third party or other source for information regarding the effects on health of wine or alcohol consumption is presumed misleading unless it&#x2014;</P>
+<P>(A) Directs consumers in a neutral or other non-misleading manner to a third party or other source for balanced information regarding the effects on health of wine or alcohol consumption; and</P>
+<P>(B)(<I>1</I>) Includes as part of the health-related directional statement the following disclaimer: &#x201C;This statement should not encourage you to drink or to increase your alcohol consumption for health reasons;&#x201D; or</P>
+<P>(<I>2</I>) Includes as part of the health-related directional statement some other qualifying statement that the appropriate TTB officer finds is sufficient to dispel any misleading impression conveyed by the health-related directional statement.</P>
+<P>(i) <I>Geographic brand names.</I> (1) Except as provided in subparagraph 2, a brand name of viticultural significance may not be used unless the wine meets the appellation of origin requirements for the geographic area named.</P>
+<P>(2) For brand names used in existing certificates of label approval issued prior to July 7, 1986:</P>
+<P>(i) The wine shall meet the appellation of origin requirements for the geographic area named; or</P>
+<P>(ii) The wine shall be labeled with an appellation of origin in accordance with &#xA7; 4.34(b) as to location and size of type of either:</P>
+<P>(A) A county or a viticultural area, if the brand name bears the name of a geographic area smaller than a state, or;</P>
+<P>(B) A state, county or a viticultural area, if the brand name bears a state name; or</P>
+<P>(iii) The wine shall be labeled with some other statement which the appropriate TTB officer finds to be sufficient to dispel the impression that the geographic area suggested by the brand name is indicative of the origin of the wine.</P>
+<P>(3) A name has viticultural significance when it is the name of a state or county (or the foreign equivalents), when approved as a viticultural area in part 9 of this chapter, or by a foreign government, or when found to have viticultural significance by the appropriate TTB officer.</P>
+<P>(j) <I>Product names of geographical significance (not mandatory before January 1, 1983).</I> The use of product names with specific geographical significance is prohibited unless the appropriate TTB officer finds that because of their long usage, such names are recognized by consumers as fanciful product names and not representations as to origin. In such cases the product names shall be qualified with the word &#x201C;brand&#x201D; immediately following the product name, in the same size of type, and as conspicuous as the product name itself. In addition, the label shall bear an appellation of origin under the provisions of &#xA7; 4.34(b), and, if required by the appropriate TTB officer, a statement disclaiming the geographical reference as a representation as to the origin of the wine.</P>
+<P>(k) <I>Other indications of origin.</I> Other statements, designs, devices or representations which indicate or infer an origin other than the true place of origin of the wine are prohibited.</P>
+<P>(l) <I>Foreign terms.</I> Foreign terms which: (1) Describe a particular condition of the grapes at the time of harvest (such as &#x201C;Auslese,&#x201D; &#x201C;Eiswein,&#x201D; and &#x201C;Trockenbeerenauslese&#x201D;); or (2) denote quality under foreign law (such as &#x201C;Qualitatswein&#x201D; and &#x201C;Kabinett&#x201D;) may not be used on the labels of American wine.</P>
+<P>(m) <I>Use of a vineyard, orchard, farm or ranch name.</I> When used in a brand name, a vineyard, orchard, farm or ranch name having geographical or viticultural significance is subject to the requirements of &#xA7;&#xA7; 4.33(b) and 4.39(i) of this part. Additionally, the name of a vineyard, orchard, farm or ranch shall not be used on a wine label, unless 95 percent of the wine in the container was produced from primary winemaking material grown on the named vineyard, orchard, farm or ranch.</P>
+<P>(n) <I>Use of a varietal name, type designation of varietal significance, semi-generic name, or geographic distinctive designation.</I> Labels that contain in the brand name, product name, or distinctive or fanciful name, any varietal (grape type) designation, type designation of varietal significance, semi-generic geographic type designation, or geographic distinctive designation, are misleading unless the wine is made in accordance with the standards prescribed in classes 1, 2, or 3 of &#xA7; 4.21. Any other use of such a designation on other than a class 1, 2, or 3 wine is presumed misleading.</P>
+<CITA TYPE="N">[T.D. 6521, 25 FR 13841, Dec. 29, 1960]
+</CITA>
+<EDNOTE>
+<HED>Editorial Note:</HED><PSPACE>For <E T="04">Federal Register</E> citations affecting &#xA7; 4.39, see the List of CFR Sections Affected, which appears in the Finding Aids section of the printed volume and at <I>www.govinfo.gov.</I></PSPACE></EDNOTE>
+</DIV8>
+
+</DIV6>
+<DIV6 N="E" TYPE="SUBPART" VOLUME="1" hierarchy_metadata="{&amp;quot;path&amp;quot;:&amp;quot;/on/_SUBSTITUTE_DATE_/title-27/part-4/subpart-E&amp;quot;,&amp;quot;citation&amp;quot;:&amp;quot;27 CFR Part 4 Subpart E&amp;quot;}">
+<HEAD>Subpart E&#x2014;Requirements for Withdrawal of Wine From Customs Custody</HEAD>
+<DIV8 N="4.40" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.40&quot;,&quot;citation&quot;:&quot;27 CFR 4.40&quot;}">
+<HEAD>&#xA7; 4.40 Label approval and release.</HEAD>
+<P>(a) <I>Certificate of label approval.</I> Wine, imported in containers, is not eligible for release from customs custody for consumption, and no person may remove such wine from customs custody for consumption, unless the person removing the wine has obtained and is in possession of a certificate of label approval (COLA) and the containers bear labels identical to the labels appearing on the face of the certificate, or labels with changes authorized by the form. Any person removing wine in containers from customs custody for consumption must first apply for and obtain a COLA covering the wine from the appropriate TTB officer, or obtain authorization to use the COLA from the person to whom the COLA is issued. Products imported under another person's COLA are eligible for release only if each bottle or individual container to be imported bears the name (or trade name) and address of the person to whom the COLA was issued by TTB, and only if the importer using the COLA to obtain release of a shipment can substantiate that the person to whom the COLA was issued has authorized its use by the importer. If filing electronically, the importer must file with U.S. Customs and Border Protection (CBP), at the time of filing the customs entry, the TTB-assigned number of the valid COLA that corresponds to the label on the brand or lot of wine to be imported. If the importer is not filing electronically, the importer must provide a copy of the COLA to CBP at time of entry. In addition, the importer must provide a copy of the applicable COLA, and proof of the COLA holder's authorization if applicable, upon request by the appropriate TTB officer or a customs officer. The COLA requirement imposed by this section applies only to wine that is removed for sale or any other commercial purpose. See 27 CFR 27.49, 27.74 and 27.75 for labeling exemptions applicable to certain imported samples of wine.</P>
+<P>(b) [Reserved]</P>
+<P>(c) <I>Relabeling.</I> Imported wine in U.S. Customs custody which is not labeled in conformity with certificates of label approval issued by the appropriate TTB officer must be relabeled prior to release under the supervision and direction of customs officers of the port at which the wine is located.</P>
+<P>(d) <I>Cross reference.</I> For procedures regarding the issuance, denial, and revocation of certificates of label approval, as well as appeal procedures, see part 13 of this chapter.</P>
+<APPRO TYPE="N">(Approved by the Office of Management and Budget under control numbers 1513-0020 and 1513-0064)
+</APPRO>
+<CITA TYPE="N">[T.D. ATF-66, 45 FR 40546, June 13, 1980, as amended by T.D. ATF-94, 46 FR 55095, Nov. 6, 1981; T.D. ATF-242, 51 FR 39525, Oct. 29, 1986; T.D. ATF-359, 59 FR 42160, Aug. 17, 1994; T.D. ATF-406, 64 FR 2128, Jan. 13, 1999; T.D. TTB-145, 81 FR 94197, Dec. 22, 2016]
+</CITA>
+</DIV8>
+
+<DIV8 N="4.45" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.45&quot;,&quot;citation&quot;:&quot;27 CFR 4.45&quot;}">
+<HEAD>&#xA7; 4.45 Certificates of origin, identity and proper cellar treatment.</HEAD>
+<P>(a) <I>Certificate of origin and identity.</I> Wine imported in containers is not eligible for release from customs custody for consumption, and no person may remove such wine from customs custody for consumption, unless that person has obtained, and is in possession of an invoice accompanied by a certificate of origin issued by the appropriate foreign government if that country requires the issuance of such a certificate for wine exported from that country. The certificate must have been issued by an official duly authorized by the foreign government, and it must certify as to the identity of the wine and that the wine has been produced in compliance with the laws of the foreign country regulating the production of the wine for home consumption.</P>
+<P>(b) <I>Certification of proper cellar treatment of natural wine</I>&#x2014;(1) <I>General.</I> An importer of wine may be required to have in his or her possession at the time of release of the wine from customs custody a certification or may have to comply with other conditions prescribed in &#xA7; 27.140 of this chapter regarding proper cellar treatment. If imported wine requires a certification under &#xA7; 27.140, the importer must provide a copy of that certification to TTB as follows:</P>
+<P>(i) The importer must attach a copy of the certification to the application for a certificate of label approval for the wine in question submitted under &#xA7; 13.21 of this chapter; or</P>
+<P>(ii) If a certification for the wine in question was not available when the importer submitted the application for label approval, the importer must submit a copy of the certification to the appropriate TTB officer prior to release from customs custody of the first shipment of the wine.</P>
+<P>(2) <I>Validity of certification.</I> A certification submitted under paragraph (b)(1) of this section is valid as long as the wine is of the same brand and class or type, was made by the same producer, was subjected to the same cellar treatment, and conforms to the statements made on the certification. Accordingly, if the cellar treatment of the wine changes and a new certification under &#xA7; 27.140 is required, an importer is required to submit a new certification for the wine even though it is subject to the same label approval.</P>
+<P>(3) <I>Use of certification.</I> TTB may use the information from a certification for purposes of verifying the appropriate class and type designation of the wine under the labeling provisions of this part. TTB will make certifications submitted under paragraph (b)(1) of this section available to the public on the TTB Internet Web site at <I>www.ttb.gov.</I></P>
+<P>(c) <I>Retention of certificates.</I> The importer of wine imported in containers must retain for five years following the date of the removal of the bottled wine from customs custody copies of the certificates (and accompanying invoices, if required) required by paragraphs (a) and (b) of this section, and must provide them upon request of the appropriate TTB officer or a customs officer.</P>
+<APPRO TYPE="N">(Approved by the Office of Management and Budget under control numbers 1513-0064 and 1513-0119)
+</APPRO>
+<CITA TYPE="N">[T.D. 6521, 25 FR 13835, Dec. 29, 1960, as amended by T.D. TTB-31, 70 FR 49482, Aug. 24, 2005; T.D. TTB-145, 81 FR 94197, Dec. 22, 2016]
+</CITA>
+</DIV8>
+
+</DIV6>
+<DIV6 N="F" TYPE="SUBPART" VOLUME="1" hierarchy_metadata="{&amp;quot;path&amp;quot;:&amp;quot;/on/_SUBSTITUTE_DATE_/title-27/part-4/subpart-F&amp;quot;,&amp;quot;citation&amp;quot;:&amp;quot;27 CFR Part 4 Subpart F&amp;quot;}">
+<HEAD>Subpart F&#x2014;Requirements for Approval of Labels of Wine Domestically Bottled or Packed</HEAD>
+<DIV8 N="4.50" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.50&quot;,&quot;citation&quot;:&quot;27 CFR 4.50&quot;}">
+<HEAD>&#xA7; 4.50 Certificates of label approval.</HEAD>
+<P>(a) No person shall bottle or pack wine, other than wine bottled or packed in U.S. Customs custody, or remove such wine from the plant where bottled or packed, unless an approved certificate of label approval, TTB Form 5100.31, is issued by the appropriate TTB officer.</P>
+<P>(b) Any bottler or packer of wine shall be exempt from the requirements of this section if upon application the bottler or packer shows to the satisfaction of the appropriate TTB officer that the wine to be bottled or packed is not to be sold, offered for sale, or shipped or delivered for shipment, or otherwise introduced in interstate or foreign commerce. Application for exemption shall be made on TTB Form 5100.31 in accordance with instructions on the form. If the application is approved, a certificate of exemption will be issued on the same form.</P>
+<P>(c) <I>Cross reference.</I> For procedures regarding the issuance, denial, and revocation of certificates of label approval, and certificates of exemption from label approval, as well as appeal procedures, see part 13 of this chapter.</P>
+<CITA TYPE="N">[T.D. ATF-66, 45 FR 40546, June 13, 1980, as amended by T.D. ATF-94, 46 FR 55095, Nov. 6, 1981; T.D. ATF-242, 51 FR 39525, Oct. 29, 1986; T.D. ATF-344, 58 FR 40354, July 28, 1993; T.D. ATF-406, 64 FR 2128, Jan. 13, 1999; T.D. ATF-425, 65 FR 11891, Mar. 7, 2000]
+</CITA>
+</DIV8>
+
+<DIV8 N="4.51" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.51&quot;,&quot;citation&quot;:&quot;27 CFR 4.51&quot;}">
+<HEAD>&#xA7; 4.51 Exhibiting certificates to Government officials.</HEAD>
+<P>Any bottler or packer holding an original or duplicate original of a certificate of label approval or a certificate of exemption shall, upon demand, exhibit such certificate to a duly authorized representative of the United States Government.</P>
+</DIV8>
+
+<DIV8 N="4.52" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.52&quot;,&quot;citation&quot;:&quot;27 CFR 4.52&quot;}">
+<HEAD>&#xA7; 4.52 Photoprints.</HEAD>
+<P>Photoprints or other reproductions of certificates of label approval or certificates of exemption are not acceptable, for the purposes of &#xA7;&#xA7; 4.50 through 4.52, as substitutes for an original or duplicate original of a certificate of label approval, or a certificate of exemption. The appropriate TTB officer will, upon the request of the bottler or packer, issue duplicate originals of certificates of label approval or of certificates of exemption if wine under the same brand is bottled or packed at more than one plant by the same person, and if the necessity for the duplicate originals is shown and there is listed with the appropriate TTB officer the name and address of the additional bottling or packing plant where the particular label is to be used.</P>
+</DIV8>
+
+<DIV8 N="4.53" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.53&quot;,&quot;citation&quot;:&quot;27 CFR 4.53&quot;}">
+<HEAD>&#xA7; 4.53 Retention of certificates.</HEAD>
+<P>Wine that would be required under &#xA7; 4.45 to be covered by a certificate of origin and identity and/or a certification of proper cellar treatment and that is imported in bulk for bottling in the United States may be removed for consumption from the premises where bottled only if the bottler possesses a certificate of origin and identity and/or a certification of proper cellar treatment of natural wine applicable to the wine, issued by the appropriate entity as set forth in &#xA7;&#xA7; 4.45 and 27.140 of this chapter respectively, that provides the same information as a certificate required under &#xA7; 4.45(a) and (b) would provide for like wine imported in bottles. The bottler of wine imported in bulk must retain for five years following the removal of such wine from the bonded wine cellar where bottled copies of the certificates required by &#xA7; 4.45(a) and (b), and must provide them upon request of the appropriate TTB officer.</P>
+<APPRO TYPE="N">(Approved by the Office of Management and Budget under control number 1513-0064)
+</APPRO>
+<CITA TYPE="N">[T.D. TTB-145, 81 FR 94197, Dec. 22, 2016]
+</CITA>
+</DIV8>
+
+<DIV8 N="4.54" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.54&quot;,&quot;citation&quot;:&quot;27 CFR 4.54&quot;}">
+<HEAD>&#xA7; 4.54 Personalized labels.</HEAD>
+<P>(a) <I>General.</I> Applicants for label approval may obtain permission from TTB to make certain changes in order to personalize labels without having to resubmit labels for TTB approval. A personalized label is an alcohol beverage label that meets the minimum mandatory label requirements and is customized for customers. Personalized labels may contain a personal message, picture, or other artwork that is specific to the consumer who is purchasing the product. For example, a winery may offer individual or corporate customers labels that commemorate an event such as a wedding or grand opening.</P>
+<P>(b) <I>Application.</I> Any person who intends to offer personalized labels must submit a template for the personalized label as part of the application for label approval required under &#xA7;&#xA7; 4.40 or 4.50 of this part, and must note on the application a description of the specific personalized information that may change.</P>
+<P>(c) <I>Approval of personalized label.</I> If the application complies with the regulations, TTB will issue a certificate of label approval (COLA) with a qualification allowing the personalization of labels. The qualification will allow the certificate holder to add or change items on the personalized label such as salutations, names, graphics, artwork, congratulatory dates and names, or event dates without applying for a new COLA. All of these items on personalized labels must comply with the regulations of this part.</P>
+<P>(d) <I>Changes not allowed to personalized labels.</I> Approval of an application to personalize labels does not authorize the addition of any information that discusses either the alcohol beverage or characteristics of the alcohol beverage or that is inconsistent with or in violation of the provisions of this part or any other applicable provision of law or regulations.</P>
+<CITA TYPE="N">[T.D. TTB-158, 85 FR 18722, Apr. 2, 2020]
+</CITA>
+</DIV8>
+
+</DIV6>
+<DIV6 N="G" TYPE="SUBPART" VOLUME="1" hierarchy_metadata="{&amp;quot;path&amp;quot;:&amp;quot;/on/_SUBSTITUTE_DATE_/title-27/part-4/subpart-G&amp;quot;,&amp;quot;citation&amp;quot;:&amp;quot;27 CFR Part 4 Subpart G&amp;quot;}">
+<HEAD>Subpart G&#x2014;Advertising of Wine</HEAD>
+<DIV8 N="4.60" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.60&quot;,&quot;citation&quot;:&quot;27 CFR 4.60&quot;}">
+<HEAD>&#xA7; 4.60 Application.</HEAD>
+<P>No person engaged in the business as a producer, rectifier, blender, importer, or wholesaler of wine, directly or indirectly or through an affiliate, shall publish or disseminate or cause to be published or disseminated by radio or television broadcast, or in any newspaper, periodical, or any publication, by any sign or outdoor advertisement, or any other printed or graphic matter, any advertisement of wine, if such advertising is in, or is calculated to induce sale in, interstate or foreign commerce, or is disseminated by mail, unless such advertisement is in conformity with &#xA7;&#xA7; 4.60-4.65 of this part. Provided, that such sections shall not apply to outdoor advertising in place on September 7, 1984, but shall apply upon replacement, restoration, or renovation of any such advertising; and provided further, that such sections shall not apply to a retailer or the publisher of any newspaper, periodical, or other publication, or radio or television broadcast, unless such retailer or publisher or radio or television broadcaster is engaged in business as a producer, rectifier, blender, importer, or wholesaler of wine, directly or indirectly, or through an affiliate.</P>
+<CITA TYPE="N">[T.D. ATF-180, 49 FR 31672, Aug. 8, 1984]
+</CITA>
+</DIV8>
+
+<DIV8 N="4.61" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.61&quot;,&quot;citation&quot;:&quot;27 CFR 4.61&quot;}">
+<HEAD>&#xA7; 4.61 Definitions.</HEAD>
+<P>As used in &#xA7;&#xA7; 4.60 through 4.65 of this part, the term <I>advertisement</I> includes any written or verbal statement, illustration, or depiction which is in, or calculated to induce sales in, interstate or foreign commerce, or is disseminated by mail, whether it appears in a newspaper, magazine, trade booklet, menu, wine card, leaflet, circular, mailer, book insert, catalog, promotional material, sales pamphlet, or any written, printed, graphic, or other matter accompanying the container, representations made on cases, billboard, sign, or other outdoor display, public transit card, other periodical literature, publication, or in a radio or television broadcast, or in any other media; except that such term shall not include:</P>
+<P>(a) Any label affixed to any container of wine, or any individual covering, carton, or other wrapper of such container which constitute a part of the labeling under provisions of &#xA7;&#xA7; 4.30-4.39 of this part.</P>
+<P>(b) Any editorial or other reading material (<I>i.e.,</I> news release) in any periodical or publication or newspaper for the publication of which no money or valuable consideration is paid or promised, directly or indirectly, by any permittee, and which is not written by or at the direction of the permittee.</P>
+<CITA TYPE="N">[T.D. ATF-180, 49 FR 31672, Aug. 8, 1984, as amended by T.D. TTB-91, 76 FR 5477, Feb. 1, 2011]
+</CITA>
+</DIV8>
+
+<DIV8 N="4.62" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.62&quot;,&quot;citation&quot;:&quot;27 CFR 4.62&quot;}">
+<HEAD>&#xA7; 4.62 Mandatory statements.</HEAD>
+<P>(a) <I>Responsible advertiser.</I> The advertisement must display the responsible advertiser's name, city, and State or the name and other contact information (such as telephone number, website, or email address) where the responsible advertiser may be contacted.</P>
+<P>(b) <I>Class, type, and distinctive designation.</I> The advertisement shall contain a conspicuous statement of the class, type, or distinctive designation to which the product belongs, corresponding with the statement of class, type, or distinctive designation which is required to appear on the label of the product.</P>
+<P>(c) <I>Exception.</I> (1) If an advertisement refers to a general wine line or all of the wine products of one company, whether by the company name or by the brand name common to all the wine in the line, the only mandatory information necessary is the name and address of the responsible advertiser. This exception does not apply where only one type of wine is marketed under the specific brand name advertised.</P>
+<P>(2) On consumer specialty items, the only information necessary is the company name or brand name of the product.</P>
+<CITA TYPE="N">[T.D. 6521, 25 FR 13835, Dec. 29, 1960, as amended by T.D. ATF-180, 49 FR 31672, Aug. 8, 1984; T.D. TTB-158, 85 FR 18722, Apr. 2, 2020]
+</CITA>
+</DIV8>
+
+<DIV8 N="4.63" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.63&quot;,&quot;citation&quot;:&quot;27 CFR 4.63&quot;}">
+<HEAD>&#xA7; 4.63 Legibility of mandatory information.</HEAD>
+<P>(a) Statements required under &#xA7;&#xA7; 4.60 through 4.65 of this part to appear in any written, printed, or graphic advertisement shall be in lettering or type size sufficient to be conspicuous and readily legible.</P>
+<P>(b) In the case of signs, billboards, and displays the name and address of the permittee responsible for the advertisement may appear in type size of lettering smaller than the other mandatory information, provided such information can be ascertained upon closer examination of the sign or billboard.</P>
+<P>(c) Mandatory information shall be so stated as to be clearly a part of the advertisement and shall not be separated in any manner from the remainder of the advertisement.</P>
+<P>(d) Mandatory information for two or more products shall not be stated unless clearly separated.</P>
+<P>(e) Mandatory information shall be so stated in both the print and audio-visual media that it will be readily apparent to the persons viewing the advertisement.</P>
+<CITA TYPE="N">[T.D. ATF-180, 49 FR 31672, Aug. 8, 1984]
+</CITA>
+</DIV8>
+
+<DIV8 N="4.64" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.64&quot;,&quot;citation&quot;:&quot;27 CFR 4.64&quot;}">
+<HEAD>&#xA7; 4.64 Prohibited practices.</HEAD>
+<P>(a) <I>Restrictions.</I> The advertisement of wine shall not contain:</P>
+<P>(1) Any statement that is false or untrue in any material particular, or that, irrespective of falsity, directly, or by ambiguity, omission, or inference, or by the addition of irrelevant, scientific or technical matter tends to create a misleading impression.</P>
+<P>(2) Any statement that is disparaging of a competitor's products.</P>
+<P>(3) Any statement, design, device, or representation which is obscene or indecent.</P>
+<P>(4) Any statement, design, device, or representation of or relating to analyses, standards, or tests, irrespective of falsity, which the appropriate TTB officer finds to be likely to mislead the consumer.</P>
+<P>(5) Any statement, design, device, or representation of or relating to any guarantee, irrespective of falsity, which the appropriate TTB officer finds to be likely to mislead the consumer. Money-back guarantees are not prohibited.</P>
+<P>(6) Any statement that the wine is produced, blended, bottled, packed, or sold under, or in accordance with, any municipal, State, or Federal Government authorization, law, or regulations; and if a municipal, State, or Federal permit number is stated, the permit number shall not be accompanied by any additional statement relating thereto.</P>
+<P>(7) Any statement of bonded winecellar and bonded winery numbers unless stated in direct conjunction with the name and address of the person operating such winery or storeroom. Statement of bonded winecellar and bonded winery numbers may be made in the following form: &#x201C;Bonded Winecellar No. __,&#x201D; &#x201C;Bonded Winery No. __,&#x201D; &#x201C;B. W. C. No. __,&#x201D; &#x201C;B. W. No. __.&#x201D; No additional reference thereto shall be made, nor shall any use be made of such statement that may convey the impression that the wine has been made or matured under Government supervision or in accordance with Government specifications or standards.</P>
+<P>(8) Any statement, design, device, or representation which relates to alcohol content or which tends to create the impression that a wine:</P>
+<P>(i) Contains distilled spirits; or</P>
+<P>(ii) Is comparable to a distilled spirit; or</P>
+<P>(iii) Has intoxicating qualities.</P>
+<FP>However, if a statement of composition is required to appear as the designation of a product not defined in these regulations, such statement of composition may include a reference to the type of distilled spirits contained therein. Further, an approved wine label, which bears the statement of alcohol content may be depicted in any advertising media, or an actual wine bottle showing the approved label bearing the statement of alcoholic content may be displayed in any advertising media.
+</FP>
+<P>(9) Any word in the brand name or class and type designation which is the name of a distilled spirits product or which simulates, imitates, or creates the impression that the wine so labeled is, or is similar to, any product customarily made with a distilled spirits base.</P>
+<P>(b) <I>Statements inconsistent with labeling.</I> (1) Advertisements shall not contain any statement concerning a brand or lot of wine that is inconsistent with any statement on the labeling thereof.</P>
+<P>(2) Any label depicted on a bottle in an advertisement shall be a reproduction of an approved label.</P>
+<P>(c) <I>Statement of age.</I> No statement of age or representation relative to age (including words or devices in any brand name or mark) shall be made, except (1) for vintage wine, in accordance with the provisions of &#xA7; 4.27; (2) references in accordance with &#xA7; 4.38(f); or (3) use of the word &#x201C;old&#x201D; as part of a brand name.</P>
+<P>(d) <I>Statement of bottling dates.</I> The statement of any bottling date shall not be deemed to be a representation relative to age, if such statement appears without undue emphasis in the following form: &#x201C;Bottled in __&#x201D; (inserting the year in which the wine was bottled).</P>
+<P>(e) <I>Statement of miscellaneous dates.</I> No date, except as provided in paragraphs (c) and (d) of this section, with respect to statement of vintage year and bottling date, shall be stated unless, in addition thereto, and in direct conjunction therewith, in the same size and kind of printing there shall be stated an explanation of the significance of such date: <I>Provided,</I> That if any date refers to the date of establishment of any business, such date shall be stated without undue emphasis and in direct conjunction with the name of the person to whom it refers.</P>
+<P>(f) <I>Flags, seals, coats of arms, crests, and other insignia.</I> No advertisement shall contain any statement, design, device, or pictorial representation of or relating to, or capable of being construed as relating to, the armed forces of the United States, or of the American flag, or of any emblem, seal, insignia, or decoration associated with such flag or armed forces; nor shall any advertisement contain any statement, device, design, or pictorial representation of or concerning any flag, seal, coat of arms, crest, or other insignia likely to mislead the consumer to believe that the product has been endorsed, made, or used by, or produced for, or under the supervision of, or in accordance with the specifications of the government, organization, family, or individual with whom such flag, seal, coat of arms, crests, or insignia is associated.</P>
+<P>(g) <I>Statements indicative of origin.</I> No statement, design, device, or representation which tends to create the impression that the wine originated in a particular place or region, shall appear in any advertisement unless the label of the advertised product bears an appellation of origin, and such appellation of origin appears in the advertisement in direct conjunction with the class and type designation.</P>
+<P>(h) <I>Use of the word &#x201C;importer&#x201D; or similar words.</I> The word <I>importer</I> or similar words shall not appear in advertisements of domestic wine except as part of the bona fide name of the permittee by or for whom, or of a retailer for whom, such wine is bottled, packed or distributed: <I>Provided,</I> That in all cases where such words are used as part of such name, there shall be stated the words &#x201C;Product of the United States&#x201D; or similar words to negate any impression that the product is imported, and such negating statements shall appear in the same size and kind of printing as such name.</P>
+<P>(i) <I>Health-related statements</I>&#x2014;(1) <I>Definitions.</I> When used in this paragraph (i), terms are defined as follows:</P>
+<P>(i) <I>Health-related statement</I> means any statement related to health and includes statements of a curative or therapeutic nature that, expressly or by implication, suggest a relationship between the consumption of alcohol, wine, or any substance found within the wine, and health benefits or effects on health. The term includes both specific health claims and general references to alleged health benefits or effects on health associated with the consumption of alcohol, wine, or any substance found within the wine, as well as health-related directional statements. The term also includes statements and claims that imply that a physical or psychological sensation results from consuming the wine, as well as statements and claims of nutritional value (e.g., statements of vitamin content). Statements concerning caloric, carbohydrate, protein, and fat content do not constitute nutritional claims about the product.</P>
+<P>(ii) <I>Specific health claim</I> is a type of health-related statement that, expressly or by implication, characterizes the relationship of the wine, alcohol, or any substance found within the wine, to a disease or health-related condition. Implied specific health claims include statements, symbols, vignettes, or other forms of communication that suggest, within the context in which they are presented, that a relationship exists between wine, alcohol, or any substance found within the wine, and a disease or health-related condition.</P>
+<P>(iii) <I>Health-related directional statement</I> is a type of health-related statement that directs or refers consumers to a third party or other source for information regarding the effects on health of wine or alcohol consumption.</P>
+<P>(2) <I>Rules for advertising</I>&#x2014;(i) <I>Health-related statements.</I> In general, advertisements may not contain any health-related statement that is untrue in any particular or tends to create a misleading impression as to the effects on health of alcohol consumption. TTB will evaluate such statements on a case-by-case basis and may require as part of the health-related statement a disclaimer or some other qualifying statement to dispel any misleading impression conveyed by the health-related statement. Such disclaimer or other qualifying statement must appear as prominent as the health-related statement.</P>
+<P>(ii) <I>Specific health claims.</I> A specific health claim will not be considered misleading if it is truthful and adequately substantiated by scientific or medical evidence; sufficiently detailed and qualified with respect to the categories of individuals to whom the claim applies; adequately discloses the health risks associated with both moderate and heavier levels of alcohol consumption; and outlines the categories of individuals for whom any levels of alcohol consumption may cause health risks. This information must appear as part of the specific health claim and in a manner as prominent as the specific health claim.</P>
+<P>(iii) <I>Health-related directional statements.</I> A statement that directs consumers to a third party or other source for information regarding the effects on health of wine or alcohol consumption is presumed misleading unless it&#x2014;</P>
+<P>(A) Directs consumers in a neutral or other non-misleading manner to a third party or other source for balanced information regarding the effects on health of wine or alcohol consumption; and</P>
+<P>(B)(<I>1</I>) Includes as part of the health-related directional statement, and in a manner as prominent as the health-related directional statement, the following disclaimer: &#x201C;This statement should not encourage you to drink or increase your alcohol consumption for health reasons;&#x201D; or</P>
+<P>(<I>2</I>) Includes as part of the health-related directional statement, and in a manner as prominent as the health-related directional statement, some other qualifying statement that the appropriate TTB officer finds is sufficient to dispel any misleading impression conveyed by the health-related directional statement.</P>
+<P>(j) <I>Confusion of brands.</I> Two or more different brands or lots of wine shall not be advertised in one advertisement (or in two or more advertisements in one issue of a periodical or newspaper, or in one piece of other written, printed, or graphic matter) if the advertisement tends to create the impression that representations made as to one brand or lot apply to the other or others, and if as to such latter the representations contravene any provision of &#xA7;&#xA7; 4.60 through 4.64 or are in any respect untrue.</P>
+<P>(k) <I>Deceptive advertising techniques.</I> Subliminal or similar techniques are prohibited. &#x201C;Subliminal or similar techniques,&#x201D; as used in this part, refers to any device or technique that is used to convey, or attempts to convey, a message to a person by means of images or sounds of a very brief nature that cannot be perceived at a normal level of awareness.</P>
+<CITA TYPE="N">[T.D. 6521, 25 FR 13843, Dec. 29, 1960, as amended by T.D. 6976, 33 FR 15025, Oct. 8, 1968; T.D. ATF-53, 43 FR 37678, Aug. 23, 1978; T.D. ATF-180, 49 FR 31672, Aug. 8, 1984; TTB T.D.-1, 68 FR 10103, Mar. 3, 2003]
+</CITA>
+</DIV8>
+
+<DIV8 N="4.65" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.65&quot;,&quot;citation&quot;:&quot;27 CFR 4.65&quot;}">
+<HEAD>&#xA7; 4.65 Comparative advertising.</HEAD>
+<P>(a) <I>General.</I> Comparative advertising shall not be disparaging of a competitor's product.</P>
+<P>(b) <I>Taste tests.</I> (1) Taste test results may be used in advertisements comparing competitors' products unless they are disparaging, deceptive, or likely to mislead the consumer.</P>
+<P>(2) The taste test procedure used shall meet scientifically accepted procedures. An example of a scientifically accepted procedure is outlined in the <I>Manual on Sensory Testing Methods,</I> ASTM Special Technical Publication 434, published by the American Society for Testing and Materials, 1916 Race Street, Philadelphia, Pennsylvania 19103, ASTM, 1968, Library of Congress Catalog Card Number 68-15545.</P>
+<P>(3) A statement shall appear in the advertisement providing the name and address of the testing administrator.</P>
+<CITA TYPE="N">[T.D. ATF-180, 49 FR 31673, Aug. 8, 1984, as amended by T.D. TTB-91, 76 FR 5477, Feb. 1, 2011]
+</CITA>
+</DIV8>
+
+</DIV6>
+<DIV6 N="H" TYPE="SUBPART" VOLUME="1" hierarchy_metadata="{&amp;quot;path&amp;quot;:&amp;quot;/on/_SUBSTITUTE_DATE_/title-27/part-4/subpart-H&amp;quot;,&amp;quot;citation&amp;quot;:&amp;quot;27 CFR Part 4 Subpart H&amp;quot;}">
+<HEAD>Subpart H&#x2014;Standards of Fill for Wine</HEAD>
+<DIV8 N="4.70" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.70&quot;,&quot;citation&quot;:&quot;27 CFR 4.70&quot;}">
+<HEAD>&#xA7; 4.70 Application.</HEAD>
+<P>(a) Except as provided in paragraph (b) of this section, no person engaged in business as a producer, rectifier, blender, importer, or wholesaler of wine, directly or indirectly or through an affiliate, shall sell or ship or deliver for sale or shipment, or otherwise introduce in interstate or foreign commerce, or receive therein, or remove from customs custody, any wine unless such wine is bottled or packed in the standard wine containers herein prescribed.</P>
+<P>(b) Sections 4.71 and 4.72 of this part do not apply to:</P>
+<P>(1) Sake;</P>
+<P>(2) Wine packed in containers of 18 liters or more;</P>
+<P>(3) Imported wine in the original containers in which entered customs custody if the wine was bottled or packed before January 1, 1979;</P>
+<P>(4) Imported wine bottled or packed before January 1, 1979, and certified as to such in a statement, available to the appropriate TTB officer upon request, signed by an official duly authorized by the appropriate foreign government; or</P>
+<P>(5) Wine domestically bottled or packed, either in or out of customs custody, before October 24, 1943, if the container, or the label on the container, bears a conspicuous statement of the net contents, and if the actual capacity of the container is not substantially less than the apparent capacity upon visual examination under ordinary conditions of purchase or use.</P>
+<P>(c) Section 4.72 of this part does not apply to wine domestically bottled or packed, either in or out of customs custody, before January 1, 1979, if the wine was bottled or packed according to the standards of fill (listed in ounces, quarts, and gallons) prescribed by regulation before that date.</P>
+<APPRO TYPE="N">(Approved by the Office of Management and Budget under control number 1513-0064)
+</APPRO>
+<CITA TYPE="N">[T.D. ATF-12, 39 FR 45222, Dec. 31, 1974, as amended by T.D. ATF-49, 43 FR 19848, May 9, 1978; T.D. ATF-76, 46 FR 1727, Jan. 7, 1981; T.D. TTB-91, 76 FR 5477, Feb. 1, 2011; T.D. TTB-145, 81 FR 94197, Dec. 22, 2016]
+</CITA>
+</DIV8>
+
+<DIV8 N="4.71" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.71&quot;,&quot;citation&quot;:&quot;27 CFR 4.71&quot;}">
+<HEAD>&#xA7; 4.71 Standard wine containers.</HEAD>
+<P>(a) A standard wine container shall be made, formed and filled to meet the following specifications:</P>
+<P>(1) <I>Design.</I> It shall be so made and formed as not to mislead the purchaser. Wine containers shall be held (irrespective of the correctness of the net contents specified on the label) to be so made and formed as to mislead the purchaser if the actual capacity is substantially less than the apparent capacity upon visual examination under ordinary conditions of purchase or use; and</P>
+<P>(2) <I>Fill.</I> It shall be so filled as to contain the quantity of wine specified in one of the standards of fill prescribed in &#xA7; 4.72; and</P>
+<P>(3) <I>Headspace.</I> It must be designed and filled so that the headspace, or empty space between the top of the wine and the top of the container, meets the following specifications:</P>
+<P>(i) <I>187 mL or more.</I> If the net contents stated on the label are 187 milliliters or more, the headspace must not exceed 6 percent of the container's total capacity after closure.</P>
+<P>(ii) <I>Less than 187 mL.</I> If the net contents stated on the label are less than 187 milliliters, except as described in (a)(3)(iii) of this section, the headspace must not exceed 10 percent of the container's total capacity after closure.</P>
+<P>(iii) <I>Exception.</I> Wine bottled in clear containers with the contents clearly visible, with a net content stated on the label of 100 milliliters or less, may have a headspace that does not exceed 30 percent of the container's total capacity after closure.</P>
+<CITA TYPE="N">[T.D. ATF-12, 39 FR 45222, Dec. 31, 1974, as amended by T.D. TTB-91, 76 FR 5477, Feb. 1, 2011; T.D. TTB-165, 85 FR 85520, Dec. 29, 2020]
+</CITA>
+</DIV8>
+
+<DIV8 N="4.72" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.72&quot;,&quot;citation&quot;:&quot;27 CFR 4.72&quot;}">
+<HEAD>&#xA7; 4.72 Metric standards of fill.</HEAD>
+<P>(a) <I>Authorized standards of fill.</I> The standards of fill for wine are the following:</P>
+<P>(1) 3 liters.</P>
+<P>(2) 2.25 liters.</P>
+<P>(3) 1.8 liters.</P>
+<P>(4) 1.5 liters.</P>
+<P>(5) 1 liter.</P>
+<P>(6) 750 milliliters.</P>
+<P>(7) 720 milliliters.</P>
+<P>(8) 700 milliliters.</P>
+<P>(9) 620 milliliters.</P>
+<P>(10) 600 milliliters.</P>
+<P>(11) 568 milliliters.</P>
+<P>(12) 550 milliliters.</P>
+<P>(13) 500 milliliters.</P>
+<P>(14) 473 milliliters.</P>
+<P>(15) 375 milliliters.</P>
+<P>(16) 360 milliliters.</P>
+<P>(17) 355 milliliters.</P>
+<P>(18) 330 milliliters.</P>
+<P>(19) 300 milliliters.</P>
+<P>(20) 250 milliliters.</P>
+<P>(21) 200 milliliters.</P>
+<P>(22) 187 milliliters.</P>
+<P>(23) 180 milliliters.</P>
+<P>(24) 100 milliliters.</P>
+<P>(25) 50 milliliters.</P>
+<P>(b) <I>Sizes larger than 3 liters.</I> Wine may be bottled or packed in containers of 4 liters or larger if the containers are filled and labeled in quantities of even liters (4 liters, 5 liters, 6 liters, etc.).</P>
+<P>(c) <I>Tolerances.</I> The tolerances in fill are the same as are allowed by &#xA7; 4.37 in respect to statement of net contents on labels.</P>
+<CITA TYPE="N">[T.D. ATF-12, 39 FR 45223, Dec. 31, 1974, as amended by T.D. ATF-49, 43 FR 19848, May 9, 1978; T.D. ATF-76, 46 FR 1727, Jan. 7, 1981; T.D. ATF-303, 55 FR 42713, Oct. 23, 1990. Redesignated by T.D. ATF-953, 68 FR 39455, July 2, 2003; T.D. TTB-165, 85 FR 85520, Dec. 29, 2020; T.D. TTB-200, 90 FR 1875, Jan. 20, 2025]
+</CITA>
+</DIV8>
+
+</DIV6>
+<DIV6 N="I" TYPE="SUBPART" VOLUME="1" hierarchy_metadata="{&amp;quot;path&amp;quot;:&amp;quot;/on/_SUBSTITUTE_DATE_/title-27/part-4/subpart-I&amp;quot;,&amp;quot;citation&amp;quot;:&amp;quot;27 CFR Part 4 Subpart I&amp;quot;}">
+<HEAD>Subpart I&#x2014;General Provisions</HEAD>
+<DIV8 N="4.80" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.80&quot;,&quot;citation&quot;:&quot;27 CFR 4.80&quot;}">
+<HEAD>&#xA7; 4.80 Exports.</HEAD>
+<P>The regulations in this part shall not apply to wine exported in bond.</P>
+</DIV8>
+
+</DIV6>
+<DIV6 N="J" TYPE="SUBPART" VOLUME="1" hierarchy_metadata="{&amp;quot;path&amp;quot;:&amp;quot;/on/_SUBSTITUTE_DATE_/title-27/part-4/subpart-J&amp;quot;,&amp;quot;citation&amp;quot;:&amp;quot;27 CFR Part 4 Subpart J&amp;quot;}">
+<HEAD>Subpart J&#x2014;American Grape Variety Names</HEAD>
+<SOURCE>
+<HED>Source:</HED><PSPACE>T.D. ATF-370, 61 FR 539, Jan. 8, 1996, unless otherwise noted.
+</PSPACE></SOURCE>
+<DIV8 N="4.91" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.91&quot;,&quot;citation&quot;:&quot;27 CFR 4.91&quot;}">
+<HEAD>&#xA7; 4.91 List of approved names.</HEAD>
+<P>The following grape variety names have been approved by the Administrator for use as type designations for American wines. When more than one name may be used to identify a single variety of grape, the synonym is shown in parentheses following the grape variety names. Grape variety names may appear on labels of wine in upper or in lower case, and may be spelled with or without the hyphens or diacritic marks indicated in the following list.</P>
+<EXTRACT>
+<FP-1><I>Aglianico</I>
+</FP-1>
+<FP-1><I>Agawam</I>
+</FP-1>
+<FP-1><I>Albari&#xF1;o (Alvarinho)</I>
+</FP-1>
+<FP-1><I>Albemarle</I>
+</FP-1>
+<FP-1><I>Aleatico</I>
+</FP-1>
+<FP-1><I>Alicante Bouschet</I>
+</FP-1>
+<FP-1><I>Aligot&#xE9;</I>
+</FP-1>
+<FP-1><I>Alvarelh&#xE3;o</I>
+</FP-1>
+<FP-1><I>Alvarinho (Albari&#xF1;o)</I>
+</FP-1>
+<FP-1><I>Arneis</I>
+</FP-1>
+<FP-1><I>Aurore</I>
+</FP-1>
+<FP-1><I>Auxerrois</I>
+</FP-1>
+<FP-1><I>Bacchus</I>
+</FP-1>
+<FP-1><I>Baco blanc</I>
+</FP-1>
+<FP-1><I>Baco noir</I>
+</FP-1>
+<FP-1><I>Barbera</I>
+</FP-1>
+<FP-1><I>Beacon</I>
+</FP-1>
+<FP-1><I>Beclan</I>
+</FP-1>
+<FP-1><I>Bellandais</I>
+</FP-1>
+<FP-1><I>Beta</I>
+</FP-1>
+<FP-1><I>Biancolella</I>
+</FP-1>
+<FP-1><I>Black Corinth</I>
+</FP-1>
+<FP-1><I>Black Malvoisie (Cinsaut)</I>
+</FP-1>
+<FP-1><I>Black Monukka</I>
+</FP-1>
+<FP-1><I>Black Muscat (Muscat Hamburg)</I>
+</FP-1>
+<FP-1><I>Black Pearl</I>
+</FP-1>
+<FP-1><I>Blanc Du Bois</I>
+</FP-1>
+<FP-1><I>Blaufr&#xE4;nkish (Lemberger, Limberger)</I>
+</FP-1>
+<FP-1><I>Blue Eye</I>
+</FP-1>
+<FP-1><I>Bonarda</I>
+</FP-1>
+<FP-1><I>Bountiful</I>
+</FP-1>
+<FP-1><I>Brianna</I>
+</FP-1>
+<FP-1><I>Burdin 4672</I>
+</FP-1>
+<FP-1><I>Burdin 5201</I>
+</FP-1>
+<FP-1><I>Burdin 11042</I>
+</FP-1>
+<FP-1><I>Burgaw</I>
+</FP-1>
+<FP-1><I>Burger</I>
+</FP-1>
+<FP-1><I>Cabernet Diane</I>
+</FP-1>
+<FP-1><I>Cabernet Dor&#xE9;</I>
+</FP-1>
+<FP-1><I>Cabernet franc</I>
+</FP-1>
+<FP-1><I>Cabernet Pfeffer</I>
+</FP-1>
+<FP-1><I>Cabernet Sauvignon</I>
+</FP-1>
+<FP-1><I>Calzin</I>
+</FP-1>
+<FP-1><I>Campbell Early</I> (<I>Island Belle</I>)
+</FP-1>
+<FP-1><I>Canada Muscat</I>
+</FP-1>
+<FP-1><I>Canaiolo (Canaiolo Nero)</I>
+</FP-1>
+<FP-1><I>Canaiolo Nero (Canaiolo)</I>
+</FP-1>
+<FP-1><I>Captivator</I>
+</FP-1>
+<FP-1><I>Carignan (Carignane)</I>
+</FP-1>
+<FP-1><I>Carignane (Carignan)</I>
+</FP-1>
+<FP-1><I>Carlos</I>
+</FP-1>
+<FP-1><I>Carmen&#xE8;re</I>
+</FP-1>
+<FP-1><I>Carmine</I>
+</FP-1>
+<FP-1><I>Carnelian</I>
+</FP-1>
+<FP-1><I>Cascade</I>
+</FP-1>
+<FP-1><I>Castel 19-637</I>
+</FP-1>
+<FP-1><I>Catawba</I>
+</FP-1>
+<FP-1><I>Cayuga White</I>
+</FP-1>
+<FP-1><I>Centurion</I>
+</FP-1>
+<FP-1><I>Chambourcin</I>
+</FP-1>
+<FP-1><I>Chancellor</I>
+</FP-1>
+<FP-1><I>Charbono</I>
+</FP-1>
+<FP-1><I>Chardonel</I>
+</FP-1>
+<FP-1><I>Chardonnay</I>
+</FP-1>
+<FP-1><I>Chasselas dor&#xE9;</I>
+</FP-1>
+<FP-1><I>Chelois</I>
+</FP-1>
+<FP-1><I>Chenin blanc</I>
+</FP-1>
+<FP-1><I>Chief</I>
+</FP-1>
+<FP-1><I>Chowan</I>
+</FP-1>
+<FP-1><I>Cinsaut</I> (<I>Black Malvoisie</I>)
+</FP-1>
+<FP-1><I>Clairette blanche</I>
+</FP-1>
+<FP-1><I>Clinton</I>
+</FP-1>
+<FP-1><I>Colombard</I> (<I>French Colombard</I>)
+</FP-1>
+<FP-1><I>Colobel</I>
+</FP-1>
+<FP-1><I>Corot noir</I>
+</FP-1>
+<FP-1><I>Cortese</I>
+</FP-1>
+<FP-1><I>Corvina</I>
+</FP-1>
+<FP-1><I>Concord</I>
+</FP-1>
+<FP-1><I>Conquistador</I>
+</FP-1>
+<FP-1><I>Couderc noir</I>
+</FP-1>
+<FP-1><I>Counoise</I>
+</FP-1>
+<FP-1><I>Cowart</I>
+</FP-1>
+<FP-1><I>Creek</I>
+</FP-1>
+<FP-1><I>Crimson Cabernet</I>
+</FP-1>
+<FP-1><I>Cynthiana</I> (<I>Norton</I>)
+</FP-1>
+<FP-1><I>Dearing</I>
+</FP-1>
+<FP-1><I>De Chaunac</I>
+</FP-1>
+<FP-1><I>Delaware</I>
+</FP-1>
+<FP-1><I>Diamond</I>
+</FP-1>
+<FP-1><I>Dixie</I>
+</FP-1>
+<FP-1><I>Dolcetto</I>
+</FP-1>
+<FP-1><I>Doreen</I>
+</FP-1>
+<FP-1><I>Dornfelder</I>
+</FP-1>
+<FP-1><I>Dulcet</I>
+</FP-1>
+<FP-1><I>Durif (Petite Sirah)</I>
+</FP-1>
+<FP-1><I>Dutchess</I>
+</FP-1>
+<FP-1><I>Early Burgundy</I>
+</FP-1>
+<FP-1><I>Early Muscat</I>
+</FP-1>
+<FP-1><I>Edelweiss</I>
+</FP-1>
+<FP-1><I>Eden</I>
+</FP-1>
+<FP-1><I>Ehrenfelser</I>
+</FP-1>
+<FP-1><I>Ellen Scott</I>
+</FP-1>
+<FP-1><I>Elvira</I>
+</FP-1>
+<FP-1><I>Emerald Riesling</I>
+</FP-1>
+<FP-1><I>Erbaluce</I>
+</FP-1>
+<FP-1><I>Favorite</I>
+</FP-1>
+<FP-1><I>Feher Szagos</I>
+</FP-1>
+<FP-1><I>Fern&#xE3;o Pires</I>
+</FP-1>
+<FP-1><I>Fern Munson</I>
+</FP-1>
+<FP-1><I>Fiano</I>
+</FP-1>
+<FP-1><I>Flame Tokay</I>
+</FP-1>
+<FP-1><I>Flora</I>
+</FP-1>
+<FP-1><I>Florental</I>
+</FP-1>
+<FP-1><I>Folle blanche</I>
+</FP-1>
+<FP-1><I>Forastera</I>
+</FP-1>
+<FP-1><I>Fredonia</I>
+</FP-1>
+<FP-1><I>Freedom</I>
+</FP-1>
+<FP-1><I>Freisa</I>
+</FP-1>
+<FP-1><I>French Colombard (Colombard)</I>
+</FP-1>
+<FP-1><I>Frontenac</I>
+</FP-1>
+<FP-1><I>Frontenac gris</I>
+</FP-1>
+<FP-1><I>Fry</I>
+</FP-1>
+<FP-1><I>Fum&#xE9; blanc (Sauvignon blanc)</I>
+</FP-1>
+<FP-1><I>Furmint</I>
+</FP-1>
+<FP-1><I>Gamay noir</I>
+</FP-1>
+<FP-1><I>Garnacha (Grenache, Grenache noir)</I>
+</FP-1>
+<FP-1><I>Garnacha blanca (Grenache blanc)</I>
+</FP-1>
+<FP-1><I>Garronet</I>
+</FP-1>
+<FP-1><I>Geneva Red 7</I>
+</FP-1>
+<FP-1><I>Gew&#xFC;rztraminer</I>
+</FP-1>
+<FP-1><I>Gladwin 113</I>
+</FP-1>
+<FP-1><I>Glennel</I>
+</FP-1>
+<FP-1><I>Gold</I>
+</FP-1>
+<FP-1><I>Golden Isles</I>
+</FP-1>
+<FP-1><I>Golden Muscat</I>
+</FP-1>
+<FP-1><I>Graciano</I>
+</FP-1>
+<FP-1><I>Grand Noir</I>
+</FP-1>
+<FP-1><I>Green Hungarian</I>
+</FP-1>
+<FP-1><I>Grenache (Garnacha, Grenache noir)</I>
+</FP-1>
+<FP-1><I>Grenache blanc (Garnacha blanca)</I>
+</FP-1>
+<FP-1><I>Grenache noir (Garnacha, Grenache)</I>
+</FP-1>
+<FP-1><I>Grignolino</I>
+</FP-1>
+<FP-1><I>Grillo</I>
+</FP-1>
+<FP-1><I>Gros Verdot</I>
+</FP-1>
+<FP-1><I>Gr&#xFC;ner Veltliner</I>
+</FP-1>
+<FP-1><I>Helena</I>
+</FP-1>
+<FP-1><I>Herbemont</I>
+</FP-1>
+<FP-1><I>Higgins</I>
+</FP-1>
+<FP-1><I>Horizon</I>
+</FP-1>
+<FP-1><I>Hunt</I>
+</FP-1>
+<FP-1><I>Iona</I>
+</FP-1>
+<FP-1><I>Interlaken</I>
+</FP-1>
+<FP-1><I>Isabella</I>
+</FP-1>
+<FP-1><I>Island Belle (Campbell Early)</I>
+</FP-1>
+<FP-1><I>Ives</I>
+</FP-1>
+<FP-1><I>James</I>
+</FP-1>
+<FP-1><I>Jewell</I>
+</FP-1>
+<FP-1><I>Joannes Seyve 12-428</I>
+</FP-1>
+<FP-1><I>Joannes Seyve 23-416</I>
+</FP-1>
+<FP-1><I>Kerner</I>
+</FP-1>
+<FP-1><I>Kay Gray</I>
+</FP-1>
+<FP-1><I>Kleinberger</I>
+</FP-1>
+<FP-1><I>La Crescent</I>
+</FP-1>
+<FP-1><I>LaCrosse</I>
+</FP-1>
+<FP-1><I>Lagrein</I>
+</FP-1>
+<FP-1><I>Lake Emerald</I>
+</FP-1>
+<FP-1><I>Lambrusco</I>
+</FP-1>
+<FP-1><I>Landal</I>
+</FP-1>
+<FP-1><I>Landot noir</I>
+</FP-1>
+<FP-1><I>Lenoir</I>
+</FP-1>
+<FP-1><I>L&#xE9;on Millot</I>
+</FP-1>
+<FP-1><I>Lemberger (Blaufr&#xE4;nkish, Limberger)</I>
+</FP-1>
+<FP-1><I>Limberger (Blaufr&#xE4;nkisch, Lemberger)</I>
+</FP-1>
+<FP-1><I>Louise Swenson</I>
+</FP-1>
+<FP-1><I>Lucie Kuhlmann</I>
+</FP-1>
+<FP-1><I>Madeline Angevine</I>
+</FP-1>
+<FP-1><I>Magnolia</I>
+</FP-1>
+<FP-1><I>Magoon</I>
+</FP-1>
+<FP-1><I>Malbec</I>
+</FP-1>
+<FP-1><I>Malvasia bianca (Moscato greco)</I>
+</FP-1>
+<FP-1><I>Mammolo</I>
+</FP-1>
+<FP-1><I>Mar&#xE9;chal Foch</I>
+</FP-1>
+<FP-1><I>Marquette</I>
+</FP-1>
+<FP-1><I>Marsanne</I>
+</FP-1>
+<FP-1><I>Mataro (Monastrell, Mourv&#xE8;dre)</I>
+</FP-1>
+<FP-1><I>Melody</I>
+</FP-1>
+<FP-1><I>Melon (Melon de Bourgogne)</I>
+</FP-1>
+<FP-1><I>Melon de Bourgogne (Melon)</I>
+</FP-1>
+<FP-1><I>Merlot</I>
+</FP-1>
+<FP-1><I>Meunier (Pinot Meunier)</I>
+</FP-1>
+<FP-1><I>Mish</I>
+</FP-1>
+<FP-1><I>Mission</I>
+</FP-1>
+<FP-1><I>Missouri Riesling</I>
+</FP-1>
+<FP-1><I>Monastrell (Mataro, Mourv&#xE8;dre)</I>
+</FP-1>
+<FP-1><I>Mondeuse (Refosco)</I>
+</FP-1>
+<FP-1><I>Montefiore</I>
+</FP-1>
+<FP-1><I>Montepulciano</I>
+</FP-1>
+<FP-1><I>Moore Early</I>
+</FP-1>
+<FP-1><I>Morio-Muskat</I>
+</FP-1>
+<FP-1><I>Moscato greco (Malvasia bianca)</I>
+</FP-1>
+<FP-1><I>Mourv&#xE8;dre (Mataro)</I>
+</FP-1>
+<FP-1><I>Mourv&#xE8;dre (Mataro, Monastrell)</I>
+</FP-1>
+<FP-1><I>M&#xFC;ller-Thurgau</I>
+</FP-1>
+<FP-1><I>M&#xFC;nch</I>
+</FP-1>
+<FP-1><I>Muscadelle</I>
+</FP-1>
+<FP-1><I>Muscat blanc (Muscat Canelli)</I>
+</FP-1>
+<FP-1><I>Muscat Canelli (Muscat blanc)</I>
+</FP-1>
+<FP-1><I>Muscat du Moulin</I>
+</FP-1>
+<FP-1><I>Muscat Hamburg (Black Muscat)</I>
+</FP-1>
+<FP-1><I>Muscat of Alexandria</I>
+</FP-1>
+<FP-1><I>Muscat Ottonel</I>
+</FP-1>
+<FP-1><I>Naples</I>
+</FP-1>
+<FP-1><I>Nebbiolo</I>
+</FP-1>
+<FP-1><I>N&#xE9;grette</I>
+</FP-1>
+<FP-1><I>Negrara</I>
+</FP-1>
+<FP-1><I>Negro Amaro</I>
+</FP-1>
+<FP-1><I>Nero d'Avola</I>
+</FP-1>
+<FP-1><I>New York Muscat</I>
+</FP-1>
+<FP-1><I>Niagara</I>
+</FP-1>
+<FP-1><I>Noah</I>
+</FP-1>
+<FP-1><I>Noble</I>
+</FP-1>
+<FP-1><I>Noiret</I>
+</FP-1>
+<FP-1><I>Norton (Cynthiana)</I>
+</FP-1>
+<FP-1><I>Ontario</I>
+</FP-1>
+<FP-1><I>Orange Muscat</I>
+</FP-1>
+<FP-1><I>Palomino</I>
+</FP-1>
+<FP-1><I>Pamlico</I>
+</FP-1>
+<FP-1><I>Pedro Ximenes</I>
+</FP-1>
+<FP-1><I>Peloursin</I>
+</FP-1>
+<FP-1><I>Petit Bouschet</I>
+</FP-1>
+<FP-1><I>Petit Manseng</I>
+</FP-1>
+<FP-1><I>Petit Verdot</I>
+</FP-1>
+<FP-1><I>Petite Sirah (Durif)</I>
+</FP-1>
+<FP-1><I>Peverella</I>
+</FP-1>
+<FP-1><I>Picpoul (Piquepoul blanc)</I>
+</FP-1>
+<FP-1><I>Pinotage</I>
+</FP-1>
+<FP-1><I>Pinot blanc</I>
+</FP-1>
+<FP-1><I>Pinot Grigio (Pinot gris)</I>
+</FP-1>
+<FP-1><I>Pinot gris (Pinot Grigio)</I>
+</FP-1>
+<FP-1><I>Pinot Meunier (Meunier)</I>
+</FP-1>
+<FP-1><I>Pinot noir</I>
+</FP-1>
+<FP-1><I>Piquepoul blanc (Picpoul)</I>
+</FP-1>
+<FP-1><I>Prairie Star</I>
+</FP-1>
+<FP-1><I>Precoce de Malingre</I>
+</FP-1>
+<FP-1><I>Pride</I>
+</FP-1>
+<FP-1><I>Primitivo</I>
+</FP-1>
+<FP-1><I>Princess</I>
+</FP-1>
+<FP-1><I>Rayon d'Or</I>
+</FP-1>
+<FP-1><I>Ravat 34</I>
+</FP-1>
+<FP-1><I>Ravat 51 (Vignoles)</I>
+</FP-1>
+<FP-1><I>Ravat noir</I>
+</FP-1>
+<FP-1><I>Redgate</I>
+</FP-1>
+<FP-1><I>Refosco (Mondeuse)</I>
+</FP-1>
+<FP-1><I>Regale</I>
+</FP-1>
+<FP-1><I>Reliance</I>
+</FP-1>
+<FP-1><I>Riesling (White Riesling)</I>
+</FP-1>
+<FP-1><I>Rkatsiteli (Rkatziteli)</I>
+</FP-1>
+<FP-1><I>Rkatziteli (Rkatsiteli)</I>
+</FP-1>
+<FP-1><I>Roanoke</I>
+</FP-1>
+<FP-1><I>Rondinella</I>
+</FP-1>
+<FP-1><I>Rosette</I>
+</FP-1>
+<FP-1><I>Roucaneuf</I>
+</FP-1>
+<FP-1><I>Rougeon</I>
+</FP-1>
+<FP-1><I>Roussanne</I>
+</FP-1>
+<FP-1><I>Royalty</I>
+</FP-1>
+<FP-1><I>Rubired</I>
+</FP-1>
+<FP-1><I>Ruby Cabernet</I>
+</FP-1>
+<FP-1><I>St. Croix</I>
+</FP-1>
+<FP-1><I>St. Laurent</I>
+</FP-1>
+<FP-1><I>St. Pepin</I>
+</FP-1>
+<FP-1><I>St. Vincent</I>
+</FP-1>
+<FP-1><I>Sabrevois</I>
+</FP-1>
+<FP-1><I>Sagrantino</I>
+</FP-1>
+<FP-1><I>Saint Macaire</I>
+</FP-1>
+<FP-1><I>Salem</I>
+</FP-1>
+<FP-1><I>Salvador</I>
+</FP-1>
+<FP-1><I>Sangiovese</I>
+</FP-1>
+<FP-1><I>Sauvignon blanc (Fum&#xE9; blanc)</I>
+</FP-1>
+<FP-1><I>Sauvignon gris</I>
+</FP-1>
+<FP-1><I>Scarlet</I>
+</FP-1>
+<FP-1><I>Scheurebe</I>
+</FP-1>
+<FP-1><I>S&#xE9;millon</I>
+</FP-1>
+<FP-1><I>Sereksiya</I>
+</FP-1>
+<FP-1><I>Seyval</I> (<I>Seyval blanc</I>)
+</FP-1>
+<FP-1><I>Seyval blanc (Seyval)</I>
+</FP-1>
+<FP-1><I>Shiraz (Syrah)</I>
+</FP-1>
+<FP-1><I>Siegerrebe</I>
+</FP-1>
+<FP-1><I>Siegfried</I>
+</FP-1>
+<FP-1><I>Southland</I>
+</FP-1>
+<FP-1><I>Souz&#xE3;o</I>
+</FP-1>
+<FP-1><I>Steuben</I>
+</FP-1>
+<FP-1><I>Stover</I>
+</FP-1>
+<FP-1><I>Sugargate</I>
+</FP-1>
+<FP-1><I>Sultanina</I> (<I>Thomspon Seedless</I>)
+</FP-1>
+<FP-1><I>Summit</I>
+</FP-1>
+<FP-1><I>Suwannee</I>
+</FP-1>
+<FP-1><I>Sylvaner</I>
+</FP-1>
+<FP-1><I>Symphony</I>
+</FP-1>
+<FP-1><I>Syrah</I> (<I>Shiraz</I>)
+</FP-1>
+<FP-1><I>Swenson Red</I>
+</FP-1>
+<FP-1><I>Tannat</I>
+</FP-1>
+<FP-1><I>Tarheel</I>
+</FP-1>
+<FP-1><I>Taylor</I>
+</FP-1>
+<FP-1><I>Tempranillo</I> (<I>Valdepe&#xF1;as</I>)
+</FP-1>
+<FP-1><I>Teroldego</I>
+</FP-1>
+<FP-1><I>Thomas</I>
+</FP-1>
+<FP-1><I>Thompson Seedless</I> (<I>Sultanina</I>)
+</FP-1>
+<FP-1><I>Tinta Madeira</I>
+</FP-1>
+<FP-1><I>Tinto c&#xE3;o</I>
+</FP-1>
+<FP-1><I>Tocai Friulano</I>
+</FP-1>
+<FP-1><I>Topsail</I>
+</FP-1>
+<FP-1><I>Touriga</I>
+</FP-1>
+<FP-1><I>Traminer</I>
+</FP-1>
+<FP-1><I>Traminette</I>
+</FP-1>
+<FP-1><I>Trebbiano (Ugni blanc)</I>
+</FP-1>
+<FP-1><I>Trousseau</I>
+</FP-1>
+<FP-1><I>Trousseau gris</I>
+</FP-1>
+<FP-1><I>Ugni blanc</I> (<I>Trebbiano</I>)
+</FP-1>
+<FP-1><I>Valdepe&#xF1;as (Tempranillo)</I>
+</FP-1>
+<FP-1><I>Valdigui&#xE9;</I>
+</FP-1>
+<FP-1><I>Valerien</I>
+</FP-1>
+<FP-1><I>Valiant</I>
+</FP-1>
+<FP-1><I>Valvin Muscat</I>
+</FP-1>
+<FP-1><I>Van Buren</I>
+</FP-1>
+<FP-1><I>Veeblanc</I>
+</FP-1>
+<FP-1><I>Veltliner</I>
+</FP-1>
+<FP-1><I>Ventura</I>
+</FP-1>
+<FP-1><I>Verdelet</I>
+</FP-1>
+<FP-1><I>Verdelho</I>
+</FP-1>
+<FP-1><I>Vergennes</I>
+</FP-1>
+<FP-1><I>Vermentino</I>
+</FP-1>
+<FP-1><I>Vidal blanc</I>
+</FP-1>
+<FP-1><I>Vignoles (Ravat 51)</I>
+</FP-1>
+<FP-1><I>Villard blanc</I>
+</FP-1>
+<FP-1><I>Villard noir</I>
+</FP-1>
+<FP-1><I>Vincent</I>
+</FP-1>
+<FP-1><I>Viognier</I>
+</FP-1>
+<FP-1><I>Vivant</I>
+</FP-1>
+<FP-1><I>Welsch Rizling</I>
+</FP-1>
+<FP-1><I>Watergate</I>
+</FP-1>
+<FP-1><I>Welder</I>
+</FP-1>
+<FP-1><I>White Riesling (Riesling)</I>
+</FP-1>
+<FP-1><I>Wine King</I>
+</FP-1>
+<FP-1><I>Yuga</I>
+</FP-1>
+<FP-1><I>Zinfandel</I>
+</FP-1>
+<FP-1><I>Zinthiana</I>
+</FP-1>
+<FP-1><I>Zweigelt</I></FP-1></EXTRACT>
+<CITA TYPE="N">[T.D. ATF-370, 61 FR 539, Jan. 8, 1996, as amended by T.D. ATF-417, 64 FR 49388, Sept. 13, 1999; T.D. ATF-433, 65 FR 78096, Dec. 14, 2000; T.D. ATF-466, 66 FR 49280, Sept. 27, 2001; T.D. ATF-475, 67 FR 11918, Mar. 18, 2002; T.D. ATF-481, 67 FR 56481, Sept. 4, 2002; T.D. TTB-95, 76 FR 66628, Oct. 25, 2011]
+</CITA>
+</DIV8>
+
+<DIV8 N="4.92" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.92&quot;,&quot;citation&quot;:&quot;27 CFR 4.92&quot;}">
+<HEAD>&#xA7; 4.92 Alternative names permitted for temporary use.</HEAD>
+<P>The following alternative names shown in the left column may be used as the type designation for American wine in lieu of the name of the grape variety shown in the right column. Alternative names listed in the left column may only be used for wine bottled prior to the date indicated.</P>
+<P>(a) <I>Wines bottled prior to January 1, 1997.</I></P>
+<EXTRACT>
+<HD2>Alternative Name/Name
+</HD2>
+<FP-1><I>Baco 1&#x2014;Baco noir</I>
+</FP-1>
+<FP-1><I>Baco 22A&#x2014;Baco blanc</I>
+</FP-1>
+<FP-1><I>Bastardo&#x2014;Trousseau</I>
+</FP-1>
+<FP-1><I>Black Spanish&#x2014;Lenoir</I>
+</FP-1>
+<FP-1><I>Burdin 7705&#x2014;Florental</I>
+</FP-1>
+<FP-1><I>Cayuga&#x2014;Cayuga White</I>
+</FP-1>
+<FP-1><I>Chancellor noir&#x2014;Chancellor</I>
+</FP-1>
+<FP-1><I>Chasselas&#x2014;Chasselas dor&#xE9;</I>
+</FP-1>
+<FP-1><I>Chevrier&#x2014;S&#xE9;millon</I>
+</FP-1>
+<FP-1><I>Chelois noir&#x2014;Chelois</I>
+</FP-1>
+<FP-1><I>Couderc 71-20&#x2014;Couderc noir</I>
+</FP-1>
+<FP-1><I>Couderc 299-35&#x2014;Muscat du Moulin</I>
+</FP-1>
+<FP-1><I>Foch&#x2014;Mar&#xE9;chal Foch</I>
+</FP-1>
+<FP-1><I>Franken Riesling&#x2014;Sylvaner</I>
+</FP-1>
+<FP-1><I>Gutedel&#x2014;Chasselas dor&#xE9;</I>
+</FP-1>
+<FP-1><I>Ives Seedling&#x2014;Ives</I>
+</FP-1>
+<FP-1><I>Jacquez&#x2014;Lenoir</I>
+</FP-1>
+<FP-1><I>Joannes Seyve 26-205&#x2014;Chambourcin</I>
+</FP-1>
+<FP-1><I>Landot 244&#x2014;Landal</I>
+</FP-1>
+<FP-1><I>Landot 4511&#x2014;Landot noir</I>
+</FP-1>
+<FP-1><I>Millot&#x2014;Leon Millot</I>
+</FP-1>
+<FP-1><I>Moore's Diamond&#x2014;Diamond</I>
+</FP-1>
+<FP-1><I>Norton Seedling&#x2014;Norton</I>
+</FP-1>
+<FP-1><I>Pfeffer Cabernet&#x2014;Cabernet Pfeffer</I>
+</FP-1>
+<FP-1><I>Pineau de la Loire&#x2014;Chenin blanc</I>
+</FP-1>
+<FP-1><I>Pinot Chardonnay&#x2014;Chardonnay</I>
+</FP-1>
+<FP-1><I>Ravat 262&#x2014;Ravat noir</I>
+</FP-1>
+<FP-1><I>Rul&#xE4;nder&#x2014;Pinot gris</I>
+</FP-1>
+<FP-1><I>Seibel 128&#x2014;Salvador</I>
+</FP-1>
+<FP-1><I>Seibel 1000&#x2014;Rosette</I>
+</FP-1>
+<FP-1><I>Seibel 4986&#x2014;Rayon d'Or</I>
+</FP-1>
+<FP-1><I>Seibel 5279&#x2014;Aurore</I>
+</FP-1>
+<FP-1><I>Seibel 5898&#x2014;Rougeon</I>
+</FP-1>
+<FP-1><I>Seibel 7053&#x2014;Chancellor</I>
+</FP-1>
+<FP-1><I>Seibel 8357&#x2014;Colobel</I>
+</FP-1>
+<FP-1><I>Seibel 9110&#x2014;Verdelet</I>
+</FP-1>
+<FP-1><I>Seibel 9549&#x2014;De Chaunac</I>
+</FP-1>
+<FP-1><I>Seibel 10878&#x2014;Chelois</I>
+</FP-1>
+<FP-1><I>Seibel 13053&#x2014;Cascade</I>
+</FP-1>
+<FP-1><I>Seibel 14596&#x2014;Bellandais</I>
+</FP-1>
+<FP-1><I>Seyve-Villard 5-276&#x2014;Seyval</I>
+</FP-1>
+<FP-1><I>Seyve-Villard 12-309&#x2014;Roucaneuf</I>
+</FP-1>
+<FP-1><I>Seyve-Villard 12-375&#x2014;Villard blanc</I>
+</FP-1>
+<FP-1><I>Seyve-Villard 18-283&#x2014;Garronet</I>
+</FP-1>
+<FP-1><I>Seyve-Villard 18-315&#x2014;Villard noir</I>
+</FP-1>
+<FP-1><I>Seyve-Villard 23-410&#x2014;Valerien</I>
+</FP-1>
+<FP-1><I>Sweetwater&#x2014;Chasselas dor&#xE9;</I>
+</FP-1>
+<FP-1><I>Verdelet blanc&#x2014;Verdelet</I>
+</FP-1>
+<FP-1><I>Vidal 256&#x2014;Vidal blanc</I>
+</FP-1>
+<FP-1><I>Virginia Seedling&#x2014;Norton</I>
+</FP-1>
+<FP-1><I>W&#xE4;lschriesling&#x2014;Welsch Rizling</I>
+</FP-1>
+<FP-1><I>Welschriesling&#x2014;Welsch Rizling</I></FP-1></EXTRACT>
+<P>(b) <I>Wines bottled prior to January 1, 1999.</I></P>
+<EXTRACT>
+<HD2>Alternative Name/Name
+</HD2>
+<FP-1><I>Cabernet&#x2014;Cabernet Sauvignon</I>
+</FP-1>
+<FP-1><I>Grey Riesling&#x2014;Trousseau gris</I>
+</FP-1>
+<FP-1><I>Muscat Frontignan&#x2014;Muscat blanc</I>
+</FP-1>
+<FP-1><I>Muscat Pantelleria&#x2014;Muscat of Alexandria</I>
+</FP-1>
+<FP-1><I>Napa Gamay&#x2014;Valdiqui&#xE9;</I>
+</FP-1>
+<FP-1><I>Pinot Saint George&#x2014;N&#xE9;grette</I>
+</FP-1>
+<FP-1><I>Sauvignon vert&#x2014;Muscadelle</I></FP-1></EXTRACT>
+<P>(c) <I>Wines bottled prior to January 1, 2006.</I></P>
+<EXTRACT>
+<HD2>Alternative Name/Name
+</HD2>
+<FP-1><I>Johannisberg Riesling&#x2014;Riesling</I></FP-1></EXTRACT>
+<P>(d) <I>Wines bottled prior to</I> October 29, 2012.</P>
+<EXTRACT>
+<HD2>Alternative Name/Name
+</HD2>
+<FP-1><I>Agwam&#x2014;Agawam</I></FP-1></EXTRACT>
+<CITA TYPE="N">[T.D. ATF-370, 61 FR 539, Jan. 8, 1996, as amended by T.D. ATF-417, 64 FR 49388, Sept. 13, 1999; T.D. TTB-95, 76 FR 66629, Oct. 27, 2011]
+</CITA>
+</DIV8>
+
+<DIV8 N="4.93" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.93&quot;,&quot;citation&quot;:&quot;27 CFR 4.93&quot;}">
+<HEAD>&#xA7; 4.93 Approval of grape variety names.</HEAD>
+<P>(a) Any interested person may petition the Administrator for the approval of a grape variety name. The petition may be in the form of a letter and should provide evidence of the following&#x2014;</P>
+<P>(1) Acceptance of the new grape variety,</P>
+<P>(2) The validity of the name for identifying the grape variety,</P>
+<P>(3) That the variety is used or will be used in winemaking, and</P>
+<P>(4) That the variety is grown and used in the United States.</P>
+<P>(b) For the approval of names of new grape varieties, documentation submitted with the petition to establish the items in paragraph (a) of this section may include&#x2014;</P>
+<P>(1) reference to the publication of the name of the variety in a scientific or professional journal of horticulture or a published report by a professional, scientific or winegrowers' organization,</P>
+<P>(2) reference to a plant patent, if so patented, and</P>
+<P>(3) information pertaining to the commercial potential of the variety, such as the acreage planted and its location or market studies.</P>
+<P>(c) The Administrator will not approve a grape variety name if:</P>
+<P>(1) The name has previously been used for a different grape variety;</P>
+<P>(2) The name contains a term or name found to be misleading under &#xA7; 4.39; or</P>
+<P>(3) The name of a new grape variety contains the term &#x201C;Riesling.&#x201D;</P>
+<P>(d) For new grape varieties developed in the United States, the Administrator may determine if the use of names which contain words of geographical significance, place names, or foreign words are misleading under &#xA7; 4.39. The Administrator will not approve the use of a grape variety name found to be misleading.</P>
+<P>(e) The Administrator shall publish the list of approved grape variety names at least annually in the <E T="04">Federal Register.</E></P>
+<APPRO TYPE="N">(Approved by the Office of Management and Budget under Control Number 1512-0513)
+</APPRO>
+</DIV8>
+
+</DIV6>
+<DIV6 N="K" TYPE="SUBPART" VOLUME="1" hierarchy_metadata="{&amp;quot;path&amp;quot;:&amp;quot;/on/_SUBSTITUTE_DATE_/title-27/part-4/subpart-K&amp;quot;,&amp;quot;citation&amp;quot;:&amp;quot;27 CFR Part 4 Subpart K&amp;quot;}">
+<HEAD>Subpart K&#x2014;Use of the Term &#x201C;Organic&#x201D;</HEAD>
+<DIV8 N="4.101" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-27/section-4.101&quot;,&quot;citation&quot;:&quot;27 CFR 4.101&quot;}">
+<HEAD>&#xA7; 4.101 Use of the term &#x201C;organic.&#x201D;</HEAD>
+<P>(a) Use of the term &#x201C;organic&#x201D; is optional and is treated as &#x201C;additional information on labels&#x201D; under &#xA7; 4.38(f).</P>
+<P>(b) Any use of the term &#x201C;organic&#x201D; on a wine label or in advertising of wine must comply with the United States Department of Agriculture's (USDA) National Organic Program rules (7 CFR part 205) as interpreted by the USDA.</P>
+<P>(c) This section applies to labels and advertising that use the term &#x201C;organic&#x201D; on and after October 21, 2002.</P>
+<CITA TYPE="N">[T.D. ATF-483, 67 FR 62858, Oct. 8, 2002]
+</CITA>
+</DIV8>
+
+</DIV6>
+</DIV5>

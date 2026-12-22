@@ -1,0 +1,86 @@
+                                                                 TIP
+                                                                                       Number:
+                                                                                       26A01-03
+                  Tax Information Publication
+                                                                                       Date Issued:
+                                                                                       June 10, 2026
+
+
+
+
+This TIP replaces TIP #25A01-18.
+
+
+ Cash Transactions: Rounding to the Nearest Nickel
+Senate Bill 1074, signed into law by Governor Ron DeSantis on May 11, 2026, allows
+businesses to round in-person cash transactions to the nearest nickel, as the penny is no
+longer in production. The United States Treasury ended production of the penny in November
+2025.
+
+
+Rounding Method
+
+In-person cash transactions may be rounded to the nearest nickel using the method provided
+below. The combined state sales tax and discretionary sales surtax (sales tax) must still be
+calculated pursuant to current law prior to applying the rounding method.
+
+If the final digit of a cash transaction (total sales price plus sales tax) ends in:
+
+   •    1 or 2 cents – round down to zero
+                  Example: $10.51 → round down to $10.50
+
+   •    3 or 4 cents – round up to 5 cents
+                  Example: $10.53 → round up to $10.55
+
+   •    6 or 7 cents – round down to 5 cents
+                  Example: $10.56 → round down to $10.55
+
+   •    8 or 9 cents – round up to 10 cents
+                  Example: $10.58 → round up to $10.60
+
+   •    0 or 5 cents – do not round
+                  Example: $10.50 → do not round
+Rounding to the nickel does not:
+
+   •   Apply to non-cash methods of payment, including electronic funds transfer; check; gift
+       card; money order; credit card; or mixed tender, except to the extent that cash is
+       disbursed to the purchaser
+
+   •   Increase or decrease the sales price, sales tax, surtax, surcharge, assessment, or fees
+       imposed on the sale. Sales tax remains due on the actual sales price prior to the dealer
+       applying rounding
+
+Example 1: A business sells a taxable item with a sales price of $9.84 to a customer paying in
+cash. The combined state sales tax and discretionary sales surtax rate is 7%. The total is
+$10.53 ($9.84 + $0.69 sales tax). With the penny no longer in production, the business rounds
+the transaction up to $10.55. Rounding does not increase the sales price of $9.84 or total
+sales tax due by the business for this sale, which is $0.69.
+
+
+Example 2: A business sells a taxable item with a sales price of $7.55 to a customer paying in
+cash. The combined state sales tax and discretionary sales surtax rate is 7.5%. The total is
+$8.12 ($7.55 + $0.57 sales tax). With the penny no longer in production, the business rounds
+the transaction down to $8.10. Rounding does not decrease the sales price of $7.55 or the
+total sales tax due by the business for this sale, which is $0.57.
+
+
+References: Section 212.12 (10)(c), Florida Statutes; Chapter 2026-68, Laws of Florida
+                                   For More Information
+
+This document is intended to alert you to the requirements contained in Florida laws and
+administrative rules. It does not by its own effect create rights or require compliance.
+For forms and other information, visit the Department’s website at floridarevenue.com or call
+Taxpayer Services at (850) 488-6800, Monday through Friday (excluding holidays).
+For a written reply to tax questions, email fdortaxpayerservices@floridarevenue.com.
+
+
+                            Want the latest tax information?
+
+             ✓ Subscribe to our tax publications or sign up for due date reminders at
+                                  floridarevenue.com/dor/subscribe
+
+       ✓ Visit our website at floridarevenue.com/taxes/education for online guides and
+                                                tutorials
+
+               ✓ Follow us on Facebook, Instagram, LinkedIn, X, and YouTube
+

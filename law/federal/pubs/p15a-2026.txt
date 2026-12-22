@@ -1,0 +1,1972 @@
+                                                                          Contents
+                                                                          What’s New . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+Publication 15-A                                                          Reminders . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+                                                                          Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+Employer’s                                                                1. Who Are Employees? . . . . . . . . . . . . . . . . . . . . . 4
+
+
+Supplemental                                                              2. Employee or Independent Contractor? . . . . . . . 6
+                                                                          3. Employees of Exempt Organizations . . . . . . . . . 9
+
+Tax Guide                                                                 4. Religious Exemptions and Special Rules for
+                                                                              Ministers . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+                                                                          5. Wages and Other Compensation . . . . . . . . . . . 11
+(Supplement to Pub. 15,                                                   6. Sick Pay Reporting . . . . . . . . . . . . . . . . . . . . . . 15
+Employer’s Tax Guide)                                                     7. Special Rules for Paying Taxes . . . . . . . . . . . . . 21
+
+
+For use in         2026                                                   8. Federal Income Tax Withholding on
+                                                                              Retirement Payments and Annuities . . . . . . . 23
+                                                                          How To Get Tax Help . . . . . . . . . . . . . . . . . . . . . . . 25
+                                                                          Index . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+
+
+
+                                                                          Future Developments
+                                                                          For the latest information about developments related to
+                                                                          Pub. 15-A, such as legislation enacted after it was
+                                                                          published, go to IRS.gov/Pub15A.
+
+
+
+                                                                          What’s New
+                                                                          Social security and Medicare taxes for 2026. The so-
+                                                                          cial security tax rate is 6.2% each for the employee and
+                                                                          employer. The social security wage base limit is $184,500.
+                                                                             The Medicare tax rate is 1.45% each for the employee
+                                                                          and employer, unchanged from 2025. There is no wage
+                                                                          base limit for Medicare tax.
+                                                                             Social security and Medicare taxes apply to the wages
+                                                                          of household workers you pay $3,000 or more in cash wa-
+                                                                          ges in 2026. Social security and Medicare taxes apply to
+                                                                          election workers who are paid $2,500 or more in cash or
+                                                                          an equivalent form of compensation in 2026.
+                                                                          Moving expense reimbursement. P.L. 119-21, com-
+                                                                          monly known as the One Big Beautiful Bill Act, perma-
+                                                                          nently eliminates the exclusion for qualified moving ex-
+                                                                          pense reimbursements from your employee’s income.
+                                                                          However, the exclusion is available in the case of a mem-
+                                                                          ber of the U.S. Armed Forces on active duty who moves
+                                                                          because of a permanent change of station due to a mili-
+                                                                          tary order. The exclusion applies only to reimbursement of
+                                                                          moving expenses that the member could deduct if they
+                                                                          had paid or incurred them without reimbursement. See
+ Get forms and other information faster and easier at:                    Moving Expenses in Pub. 3, Armed Forces’ Tax Guide, for
+ • IRS.gov (English)         • IRS.gov/Korean (한국어)                       the definition of what constitutes a permanent change of
+ • IRS.gov/Spanish (Español) • IRS.gov/Russian (Pусский)
+ • IRS.gov/Chinese (中文)
+                                                                          station and to learn which moving expenses are
+                             • IRS.gov/Vietnamese (Tiếng Việt)
+                                                                          deductible.
+                                                 Publication 15-A (2026) Catalog Number 21453T
+Dec 15, 2025                             Department of the Treasury Internal Revenue Service www.irs.gov
+   P.L. 119-21 also makes the exclusion available to an           Disaster tax relief. Disaster tax relief is available for
+employee or new appointee of the intelligence community           those impacted by disasters. For more information about
+(as defined in section 3 of the National Security Act of          disaster tax relief, go to IRS.gov/DisasterTaxRelief.
+1947 (50 U.S.C. 3003)) (other than a member of the
+                                                                  No federal income tax withholding on disability pay-
+Armed Forces of the United States) who moves pursuant
+                                                                  ments for injuries incurred as a direct result of a ter-
+to a change in assignment which requires relocation. The
+                                                                  rorist attack directed against the United States. Disa-
+exclusion applies only to reimbursement of moving expen-
+                                                                  bility payments (including Social Security Disability
+ses that an intelligence community employee or appointee
+                                                                  Insurance (SSDI) payments) for injuries incurred as a di-
+could deduct if they had paid or incurred them without re-
+                                                                  rect result of a terrorist attack directed against the United
+imbursement.
+                                                                  States (or its allies) aren’t included in income. Because
+Employer contributions to Trump accounts. P.L.                    federal income tax withholding is only required when a
+119-21 allows for a new type of traditional individual retire-    payment is includible in income, no federal income tax
+ment account to be established for a child who has not at-        should be withheld from these payments. See Pub. 907,
+tained age 18 at the end of the year the account is estab-        Tax Highlights for Persons With Disabilities; and Pub.
+lished, known as a Trump account. This account has an             3920, Tax Relief for Victims of Terrorist Attacks.
+annual contribution limit of $5,000 (other than exempt con-
+                                                                  Federal tax deposits must be made by electronic
+tributions), which will be indexed for inflation after tax year
+                                                                  funds transfer (EFT). You must use EFT to make all fed-
+2027. Beginning July 4, 2026, employers may contribute
+                                                                  eral tax deposits. An EFT can be made using the Elec-
+up to $2,500 a year, which will be indexed for inflation after
+                                                                  tronic Federal Tax Payment System (EFTPS), IRS Direct
+tax year 2027, toward the $5,000 contribution limit to the
+                                                                  Pay, or your business tax account. If you don’t want to use
+Trump account of an employee or of a dependent of an
+                                                                  one of these methods, you can arrange for your tax pro-
+employee, and the amount will be excluded from the gross
+                                                                  fessional, financial institution, payroll service, or other
+income of the employee if paid pursuant to a Trump ac-
+                                                                  trusted third party to make electronic deposits on your be-
+count contribution program. For more information, see
+                                                                  half. Also, you may arrange for your financial institution to
+Employer Contributions to Trump Accounts in section 5.
+                                                                  initiate a same-day wire payment on your behalf. EFTPS is
+                                                                  a free service provided by the Department of the Treasury.
+                                                                  Payments made using IRS Direct Pay or through your IRS
+Reminders                                                         business tax account are also free. Services provided by
+                                                                  your tax professional, financial institution, payroll service,
+Form W-4P and Form W-4R. Form W-4P, Withholding                   or other third party may have a fee.
+Certificate for Periodic Pension or Annuity Payments (pre-            For more information on depositing taxes, see How To
+viously titled Withholding Certificate for Pension or Annuity     Deposit in Pub. 15. For more information about IRS Direct
+Payments), was redesigned for 2022. Form W-4P is now              Pay, go to IRS.gov/DirectPay. For more information about
+used only to make withholding elections for periodic pen-         making a payment through your IRS business tax account,
+sion or annuity payments. Previously, Form W-4P was also          go to IRS.gov/BusinessAccount. To get more information
+used to make withholding elections for nonperiodic pay-           about EFTPS or to enroll in EFTPS, go to EFTPS.gov or
+ments and eligible rollover distributions. Withholding elec-      call 800-555-4477. To contact EFTPS using Telecommuni-
+tions for nonperiodic payments and eligible rollover distri-      cations Relay Services (TRS) for people who are deaf,
+butions are now made on Form W-4R, Withholding                    hard of hearing, or have a speech disability, dial 711 and
+Certificate for Nonperiodic Payments and Eligible Rollover        then provide the TRS assistant the 800-555-4477 number
+Distributions. See section 8 for more information about           above or 800-733-4829. Additional information about
+withholding on retirement payments and annuities. See             EFTPS is also available in Pub. 966.
+Pub. 15-T to figure withholding on periodic pension and
+annuity payments.                                                 Electronic filing and payment. Businesses can enjoy
+                                                                  the benefits of filing and paying their federal taxes elec-
+2026 withholding tables. The discussion on the alterna-           tronically. Whether you rely on a tax professional or handle
+tive methods for figuring federal income tax withholding          your own taxes, the IRS offers you convenient and secure
+and the Tables for Withholding on Distributions of Indian         programs to make filing and payment easier.
+Gaming Profits to Tribal Members are no longer included
+                                                                     Spend less time worrying about taxes and more time
+in Pub.15-A. This information is now included in Pub. 15-T
+                                                                  running your business. Use e-file and electronic payment
+with the Percentage Method and Wage Bracket Method
+                                                                  options to your benefit.
+withholding tables. However, the IRS is no longer provid-
+ing the Formula Tables for Percentage Method Withhold-             • For e-file, go to IRS.gov/EmploymentEfile for addi-
+ing (for Automated Payroll Systems); Wage Bracket Per-                tional information. A fee may be charged to file elec-
+centage Method Tables (for Automated Payroll Systems);                tronically.
+or the Combined Federal Income Tax, Employee Social
+                                                                   • For electronic payment options, go to IRS.gov/Pay.
+Security Tax, and Employee Medicare Tax Withholding Ta-
+bles.                                                              • For electronic filing of Forms W-2, Wage and Tax
+                                                                      Statement, go to SSA.gov/employer. You may be re-
+Form 1099-NEC. Use Form 1099-NEC to report nonem-                     quired to file Forms W-2 electronically. For details, see
+ployee compensation paid in 2025.                                     the General Instructions for Forms W-2 and W-3.
+
+2                                                                                                   Publication 15-A (2026)
+Electronic submission of Forms W-4 and W-4P. You              of hearing, or have a speech disability) with any employ-
+may also set up a system to electronically receive Forms      ment tax questions. You may also use this number for as-
+W-4 and W-4P from an employee or payee. See Pub. 15-T         sistance with unresolved tax problems.
+for electronic submission requirements for Forms W-4 and      Furnishing Form W-2 to employees electronically.
+W-4P.                                                         You may set up a system to furnish Form W-2 electroni-
+Electronic submission of Forms W-4R, W-4S, and                cally to employees. Each employee participating must
+W-4V. You may also set up a system to electronically re-      consent (either electronically or by paper document) to re-
+ceive any or all of the following forms (and their Spanish    ceive their Form W-2 electronically, and you must notify
+versions, if available) from an employee or payee.            the employee of all hardware and software requirements
+ • Form W-4R, Withholding Certificate for Nonperiodic         to receive the form. You may not send a Form W-2 elec-
+   Payments and Eligible Rollover Distributions.              tronically to any employee who doesn’t consent or who
+                                                              has revoked consent previously provided.
+ • Form W-4S, Request for Federal Income Tax With-                To furnish Forms W-2 electronically, you must meet the
+   holding From Sick Pay.
+                                                              following disclosure requirements and provide a clear and
+ • Form W-4V, Voluntary Withholding Request.                  conspicuous statement of each requirement to your em-
+   For each form that you establish an electronic submis-     ployees.
+sion system for, you must meet each of the following five      • The employee must be informed that they will receive
+requirements.                                                    a paper Form W-2 if consent isn’t given to receive it
+ 1. The electronic system must ensure that the informa-          electronically.
+    tion received by you is the information sent by the em-    • The employee must be informed of the scope and du-
+    ployee or payee. The system must document all occa-          ration of the consent.
+    sions of user access that result in a submission. In
+    addition, the design and operation of the electronic
+                                                               • The employee must be informed of any procedure for
+                                                                 obtaining a paper copy of their Form W-2 and whether
+    system, including access procedures, must make it
+                                                                 or not the request for a paper statement is treated as a
+    reasonably certain that the person accessing the sys-
+                                                                 withdrawal of their consent to receiving their Form W-2
+    tem and submitting the form is the person identified
+                                                                 electronically.
+    on the form.
+ 2. The electronic system must provide exactly the same
+                                                               • The employee must be notified about how to withdraw
+                                                                 a consent and the effective date and manner by which
+    information as the paper form.
+                                                                 the employer will confirm the withdrawn consent. The
+ 3. The electronic submission must be signed with an             employee must also be notified that the withdrawn
+    e-signature by the employee or payee whose name is           consent doesn’t apply to the previously issued Forms
+    on the form. The e-signature must be the final entry in      W-2.
+    the submission.                                            • The employee must be informed about any conditions
+ 4. Upon request, you must furnish a hard copy of any            under which electronic Forms W-2 will no longer be
+    completed electronic form to the IRS and a statement         furnished (for example, termination of employment).
+    that, to the best of your knowledge, the electronic        • The employee must be informed of any procedures for
+    form was submitted by the named employee or payee.           updating their contact information that enable the em-
+    The hard copy of the electronic form must provide ex-        ployer to provide electronic Forms W-2.
+    actly the same information as, but need not be a fac-
+    simile of, the paper form.                                 • The employer must notify the employee of any
+                                                                 changes to the employer’s contact information.
+ 5. You must also meet all recordkeeping requirements
+    that apply to the paper forms.                              You must furnish electronic Forms W-2 by the same
+                                                              due date as the paper Forms W-2. For more information
+   See Substitute Submissions of Form W-4R in section 8       on furnishing Form W-2 to employees electronically, see
+for the specific requirements for Form W-4R.                  Regulations section 31.6051-1(j).
+More information on electronic submissions. For               Pub. 5146 explains employment tax examinations
+more information on electronic submissions for Forms          and appeal rights. Pub. 5146 provides employers with
+W-4S and W-4V, see Announcement 99-6 on page 24 of            information on how the IRS selects employment tax re-
+Internal Revenue Bulletin 1999-4 at IRS.gov/pub/irs-irbs/     turns to be examined, what happens during an exam, and
+irb99-04.pdf.                                                 what options an employer has in responding to the results
+Additional employment tax information. Go to                  of an exam, including how to appeal the results. Pub. 5146
+IRS.gov/EmploymentTaxes for additional employment tax         also includes information on worker classification issues
+information.                                                  and tip exams.
+Telephone help. You can call the IRS Business and Spe-        Photographs of missing children. The IRS is a proud
+cialty Tax Line with your employment tax questions at         partner with the National Center for Missing & Exploited
+800-829-4933.                                                 Children® (NCMEC). Photographs of missing children se-
+Help for people with disabilities. You may call               lected by the Center may appear in this publication on pa-
+800-829-4059 (TDD/TTY for persons who are deaf, hard          ges that would otherwise be blank. You can help bring
+
+Publication 15-A (2026)                                                                                                  3
+these children home by looking at the photographs and              505 Tax Withholding and Estimated Tax
+calling 1-800-THE-LOST (1-800-843-5678) if you recog-
+                                                                        505
+
+
+
+
+                                                                   515 Withholding of Tax on Nonresident Aliens and
+nize a child.
+                                                                       Foreign Entities
+                                                                        515
+
+
+
+
+                                                                   583 Starting a Business and Keeping Records
+Introduction
+                                                                        583
+
+
+
+
+                                                                   1635 Employer Identification Number:
+                                                                       Understanding Your EIN
+                                                                              1635
+
+
+
+
+This publication supplements Pub.15. It contains special-
+ized and detailed employment tax information supple-
+menting the basic information provided in Pub.15. Pub.
+15-B contains information about the employment tax treat-     1. Who Are Employees?
+ment of various types of noncash compensation. Pub.
+15-T contains the Percentage Method and Wage Bracket          Before you can know how to treat payments that you make
+Method withholding tables, including information on how       to workers for services, you must first know the business
+to withhold on periodic pension or annuity payments; Ta-      relationship that exists between you and the person per-
+bles for Withholding on Distributions of Indian Gaming        forming the services. The person performing the services
+Profits to Tribal Members; and a discussion on the alterna-   may be:
+tive methods for figuring federal income tax withholding.      • An independent contractor,
+Comments and suggestions. We welcome your com-                 • A common-law employee,
+ments about this publication and suggestions for future        • A statutory employee, or
+editions.
+  You can send us comments through IRS.gov/                    • A statutory nonemployee.
+FormComments.                                                    This discussion explains these four categories. A later
+  Or, you can write to:                                       discussion, Employee or Independent Contractor in sec-
+                                                              tion 2, points out the differences between an independent
+      Internal Revenue Service
+                                                              contractor and an employee and gives examples from var-
+      Tax Forms and Publications
+                                                              ious types of occupations.
+      1111 Constitution Ave. NW, IR-6526
+      Washington, DC 20224                                       If an individual who works for you isn’t an employee un-
+                                                              der the common-law rules (see section 2), you generally
+   Although we can’t respond individually to each com-        don’t have to withhold federal income tax from that individ-
+ment received, we do appreciate your feedback and will        ual’s pay. However, in some cases, you may be required to
+consider your comments and suggestions as we revise           withhold under the backup withholding requirements on
+our tax forms, instructions, and publications. Don’t send     these payments. See Pub. 15 for information on backup
+tax questions, tax returns, or payments to the above ad-      withholding.
+dress.
+   Getting answers to your tax questions. If you have         Independent Contractors
+a tax question not answered by this publication, check
+IRS.gov and How To Get Tax Help at the end of this publi-     People such as doctors, veterinarians, and auctioneers
+cation.                                                       who work in an independent trade, business, or profession
+                                                              in which they offer their services to the public are gener-
+   Getting tax forms, instructions, and publications.         ally not employees. However, whether such people are
+Go to IRS.gov/Forms to download current and prior-year        employees or independent contractors depends on the
+forms, instructions, and publications.                        facts in each case. The general rule is that an individual is
+   Ordering tax forms, instructions, and publications.        an independent contractor if you, the person for whom the
+Go to IRS.gov/OrderForms to order current forms, instruc-     services are performed, have the right to control or direct
+tions, and publications; call 800-829-3676 to order           only the result of the work and not the means and meth-
+prior-year forms and instructions. The IRS will process       ods of accomplishing the result.
+your order for forms and publications as soon as possible.
+Don’t resubmit requests you’ve already sent us. You can       Common-Law Employees
+get forms and publications faster online.
+                                                              Under common-law rules, anyone who performs services
+Useful Items                                                  for you is generally your employee if you have the right to
+You may want to see:                                          control what will be done and how it will be done. This is
+                                                              so even when you give the employee freedom of action.
+    Publication                                               What matters is that you have the right to control the de-
+                                                              tails of how the services are performed. For a discussion
+      15-B Employer’s Tax Guide to Fringe Benefits
+                   15-B
+
+
+
+
+                                                              of facts that indicate whether an individual providing serv-
+                                                              ices is an independent contractor or employee, see sec-
+      15-T Federal Income Tax Withholding Methods
+                                                              tion 2.
+            15-T
+
+
+
+
+4                                                                                               Publication 15-A (2026)
+   If you have an employer-employee relationship, it            utory employees if all three of the following conditions ap-
+makes no difference how it is labeled. The substance of         ply.
+the relationship, not the label, governs the worker’s status.
+                                                                 • The service contract states or implies that substan-
+It doesn’t matter whether the individual is employed full
+                                                                    tially all the services are to be performed personally by
+time or part time.
+                                                                    them.
+   For employment tax purposes, no distinction is made
+between classes of employees. Superintendents, manag-
+                                                                 • They don’t have a substantial investment in the equip-
+                                                                    ment and property used to perform the services (other
+ers, and other supervisory personnel are all employees.
+                                                                    than an investment in facilities for transportation, such
+An officer of a corporation is generally an employee; how-
+                                                                    as a car or truck).
+ever, an officer who performs no services or only minor
+services, and neither receives nor is entitled to receive        • The services are performed on a continuing basis for
+any pay, isn’t considered an employee. A director of a cor-         the same payer.
+poration isn’t an employee with respect to services per-
+formed as a director.                                           Federal unemployment (FUTA) tax. For FUTA tax (the
+                                                                unemployment tax paid under the Federal Unemployment
+   You generally have to withhold and pay income, social        Tax Act), the term “employee” means the same as it does
+security, and Medicare taxes on wages that you pay to           for social security and Medicare taxes, except that it
+common-law employees. However, the wages of certain             doesn’t include statutory employees defined in categories
+employees may be exempt from one or more of these               2 and 3 above. Any individual who is a statutory employee
+taxes. See Employees of Exempt Organizations (section           described under category 1 or 4 above is also an em-
+3) and Religious Exemptions and Special Rules for Minis-        ployee for FUTA tax purposes and subject to FUTA tax.
+ters (section 4).
+                                                                Income tax. Don’t withhold federal income tax from the
+Additional information. For more information about the          wages of statutory employees.
+treatment of special types of employment, the treatment of
+special types of payments, and similar subjects, see Pub.       Reporting payments to statutory employees. Furnish
+15.                                                             Form W-2 to a statutory employee, and check “Statutory
+                                                                employee” in box 13. Show your payments to the em-
+Statutory Employees                                             ployee as “other compensation” in box 1. Also, show so-
+                                                                cial security wages in box 3, social security tax withheld in
+If workers are independent contractors under the                box 4, Medicare wages in box 5, and Medicare tax with-
+common-law rules, such workers may nevertheless be              held in box 6. The statutory employee can deduct their
+treated as employees by statute (also known as statutory        trade or business expenses from the payments shown on
+employees) for certain employment tax purposes. This            Form W-2. The statutory employee reports earnings on
+would happen if they fall within any one of the following       line 1 of Schedule C (Form 1040), Profit or Loss From
+four categories and meet the three conditions described         Business, and also deducts business expenses on
+next under Social security and Medicare taxes.                  Schedule C (Form 1040).
+ 1. A driver who distributes beverages (other than milk) or     H-2A agricultural workers. On Form W-2, don’t check
+    meat, vegetables, fruit, or bakery products; or who         box 13 (Statutory employee), as H-2A workers aren’t stat-
+    picks up and delivers laundry or dry cleaning, if the       utory employees.
+    driver is your agent or is paid on commission.
+ 2. A full-time life insurance sales agent whose principal      Statutory Nonemployees
+    business activity is selling life insurance or annuity
+    contracts, or both, primarily for one life insurance        There are three categories of statutory nonemployees: di-
+    company.                                                    rect sellers, licensed real estate agents, and certain com-
+                                                                panion sitters. Direct sellers and licensed real estate
+ 3. An individual who works at home on materials or             agents are treated as self-employed for all federal tax pur-
+    goods that you supply and that must be returned to          poses, including income and employment taxes, if:
+    you or to a person you name, if you also furnish speci-
+    fications for the work to be done.                           • Substantially all payments for their services as direct
+                                                                    sellers or real estate agents are directly related to
+ 4. A full-time traveling or city salesperson who works on          sales or other output, rather than to the number of
+    your behalf and turns in orders to you from wholesal-           hours worked; and
+    ers; retailers; contractors; or operators of hotels, res-
+    taurants, or other similar establishments. The goods         • Their services are performed under a written contract
+    sold must be merchandise for resale or supplies for             providing that they won’t be treated as employees for
+    use in the buyer’s business operation. The work per-            federal tax purposes.
+    formed for you must be the salesperson’s principal
+                                                                Direct sellers. Direct sellers include persons falling
+    business activity. See Salesperson in section 2.
+                                                                within any of the following three groups.
+Social security and Medicare taxes. You must withhold
+social security and Medicare taxes from the wages of stat-
+
+Publication 15-A (2026)                                                                                                      5
+ 1. Persons engaged in selling (or soliciting the sale of)        to another business under an arrangement between you
+    consumer products in the home or place of business            and the other business. A technical service specialist is an
+    other than in a permanent retail establishment.               engineer, designer, drafter, computer programmer, sys-
+                                                                  tems analyst, or other similarly skilled worker engaged in a
+ 2. Persons engaged in selling (or soliciting the sale of)
+                                                                  similar line of work.
+    consumer products to any buyer on a buy-sell basis, a
+                                                                     This limit on the application of the rule doesn’t affect the
+    deposit-commission basis, or any similar basis pre-
+                                                                  determination of whether such workers are employees un-
+    scribed by regulations, for resale in the home or at a
+                                                                  der the common-law rules. The common-law rules control
+    place of business other than in a permanent retail es-
+                                                                  whether the specialist is treated as an employee or an in-
+    tablishment.
+                                                                  dependent contractor. However, if you directly contract
+ 3. Persons engaged in the trade or business of deliver-          with a technical service specialist to provide services for
+    ing or distributing newspapers or shopping news (in-          your business and not for another business, you may still
+    cluding any services directly related to such delivery        be entitled to the relief provision.
+    or distribution).
+                                                                     Test proctors and room supervisors. The consis-
+   Direct selling includes activities of individuals who at-      tent treatment requirement doesn’t apply to services per-
+tempt to increase direct sales activities of their direct sell-   formed after 2006 by an individual as a test proctor or
+ers and who earn income based on the productivity of              room supervisor assisting in the administration of college
+their direct sellers. Such activities include providing moti-     entrance or placement examinations if the individual:
+vation and encouragement; imparting skills, knowledge, or          • Is performing the services for a section 501(c) organi-
+experience; and recruiting.                                           zation exempt from tax under section 501(a) of the
+Licensed real estate agents. This category includes in-               Code, and
+dividuals engaged in appraisal activities for real estate          • Isn’t otherwise treated as an employee of the organi-
+sales if they earn income based on sales or other output.             zation for employment taxes.
+
+Companion sitters. Companion sitters are individuals              Voluntary Classification Settlement Program (VCSP).
+who furnish personal attendance, companionship, or                Employers who are currently treating their workers (or a
+household care services to children or to individuals who         class or group of workers) as independent contractors or
+are elderly or disabled. A person engaged in the trade or         other nonemployees and want to voluntarily reclassify
+business of putting the sitters in touch with individuals who     their workers as employees for future tax periods may be
+wish to employ them (that is, a companion sitting place-          eligible to participate in the VCSP if certain requirements
+ment service) won’t be treated as the employer of the sit-        are met. File Form 8952 to apply for the VCSP. For more
+ters if that person doesn’t receive or pay the salary or wa-      information, go to IRS.gov/VCSP.
+ges of the sitters and is compensated by the sitters or the
+persons who employ them on a fee basis. Companion sit-
+ters who aren’t employees of a companion sitting place-
+ment service are generally treated as self-employed for all
+                                                                  2. Employee or Independent
+federal tax purposes. However, the companion sitter may           Contractor?
+be an employee of the individual for whom the sitting serv-
+ices are performed; see Pub. 926, Household Employer’s            An employer must generally withhold federal income
+Tax Guide.                                                        taxes, withhold and pay over social security and Medicare
+                                                                  taxes, and pay unemployment tax on wages paid to an
+Misclassification of Employees                                    employee. An employer doesn’t generally have to withhold
+                                                                  or pay over any federal taxes on payments to independent
+Consequences of treating an employee as an inde-                  contractors.
+pendent contractor. If you classify an employee as an
+independent contractor and you have no reasonable basis           Common-Law Rules
+for doing so, you’re liable for employment taxes for that
+worker, and the relief provision, discussed next, won’t ap-       To determine whether an individual is an employee or an
+ply. See section 2 of Pub. 15 for more information.               independent contractor under the common-law rules, the
+                                                                  relationship of the worker and the business must be exam-
+Relief provision. If you have a reasonable basis for not
+                                                                  ined. In any employee-independent contractor determina-
+treating a worker as an employee, you may be relieved
+                                                                  tion, all information that provides evidence of the degree
+from having to pay employment taxes for that worker. To
+                                                                  of control and the degree of independence must be con-
+get this relief, you must file all required federal information
+                                                                  sidered.
+returns on a basis consistent with your treatment of the
+worker. You (or your predecessor) must not have treated             Facts that provide evidence of the degree of control
+any worker holding a substantially similar position as an         and independence fall into three categories: behavioral
+employee for any periods beginning after 1977.                    control, financial control, and the type of relationship of the
+                                                                  parties. These facts are discussed next.
+  Technical service specialists. This relief provision
+doesn’t apply to a technical service specialist you provide
+
+6                                                                                                    Publication 15-A (2026)
+Behavioral control. Facts that show whether the busi-           a worker is an employee, even when the wage or salary is
+ness has a right to direct and control how the worker does      supplemented by a commission. An independent contrac-
+the task for which the worker is hired include the type and     tor is often paid a flat fee or on a time and materials basis
+degree of the following.                                        for the job. However, it is common in some professions,
+                                                                such as law, to pay independent contractors hourly.
+   Instructions that the business gives to the worker.
+An employee is generally subject to the business’ instruc-         The extent to which the worker can realize a profit
+tions about when, where, and how to work. All of the fol-       or loss. An independent contractor can make a profit or
+lowing are examples of types of instructions about how to       loss.
+do work.
+                                                                Type of relationship. Facts that show the parties’ type of
+ • When and where to do the work.                               relationship include the following.
+ • What tools or equipment to use.                               • Written contracts describing the relationship the par-
+ • What workers to hire or to assist with the work.                 ties intended to create.
+ • Where to purchase supplies and services.                      • Whether or not the business provides the worker with
+                                                                    employee-type benefits, such as insurance, a pension
+ • What work must be performed by a specified                       plan, vacation pay, or sick pay.
+    individual.
+                                                                 • The permanency of the relationship. If you engage
+ • What order or sequence to follow.                                a worker with the expectation that the relationship will
+   The amount of instruction needed varies among differ-            continue indefinitely, rather than for a specific project
+ent jobs. Even if no instructions are given, sufficient be-         or period, this is generally considered evidence that
+havioral control may exist if the employer has the right to         your intent was to create an employer-employee rela-
+control how the work results are achieved. A business               tionship.
+may lack the knowledge to instruct some highly special-
+ized professionals; in other cases, the task may require lit-    • The extent to which services performed by the
+                                                                    worker are a key aspect of the regular business
+tle or no instruction. The key consideration is whether the
+                                                                    of the company. If a worker provides services that
+business has retained the right to control the details of a
+                                                                    are a key aspect of your regular business activity, it is
+worker’s performance or has instead given up that right.
+                                                                    more likely that you’ll have the right to direct and con-
+   Training that the business gives to the worker. An               trol their activities. For example, if a law firm hires an
+employee may be trained to perform services in a particu-           attorney, it is likely that it will present the attorney’s
+lar manner. Independent contractors ordinarily use their            work as its own and would have the right to control or
+own methods.                                                        direct that work. This would indicate an employer-em-
+                                                                    ployee relationship.
+Financial control. Facts that show whether the business
+has a right to control the business aspects of the worker’s     IRS help. If you want the IRS to determine whether or not
+job include the following.                                      a worker is an employee, file Form SS-8 with the IRS.
+    The extent to which the worker has unreimbursed
+business expenses. Independent contractors are more             Industry Examples
+likely to have unreimbursed expenses than are employ-
+ees. Fixed ongoing costs that are incurred regardless of        The following examples may help you properly classify
+whether work is currently being performed are especially        your workers.
+important. However, employees may also incur unreim-
+bursed expenses in connection with the services that they       Building and Construction Industry
+perform for their employer.
+                                                                   Example 1. Jerry Jones has an agreement with Wilma
+   The extent of the worker’s investment. An inde-              White to supervise the remodeling of a house. Wilma
+pendent contractor often has a significant investment in        didn’t advance funds to help Jerry carry on the work.
+the facilities or tools they use in performing services for     Wilma makes direct payments to the suppliers for all nec-
+someone else. However, a significant investment isn’t nec-      essary materials. Wilma carries liability and workers’ com-
+essary for independent contractor status.                       pensation insurance covering Jerry and others that Jerry
+                                                                engaged to assist on the remodel. Wilma pays them an
+    The extent to which the worker makes their serv-
+                                                                hourly rate and exercises almost constant supervision
+ices available to the relevant market. An independent
+                                                                over the work. Jerry isn’t free to transfer the assistants to
+contractor is generally free to seek out business opportu-
+                                                                other jobs. Jerry may not work on other jobs while working
+nities. Independent contractors often advertise, maintain a
+                                                                for Wilma. Jerry assumes no responsibility to complete
+visible business location, and are available to work in the
+                                                                the work and will incur no contractual liability if the work
+relevant market.
+                                                                isn’t completed. Jerry and the assistants perform personal
+  How the business pays the worker. An employee is              services for hourly wages. Jerry Jones and the assistants
+generally guaranteed a regular wage amount for an hourly,       are employees of Wilma White.
+weekly, or other period of time. This usually indicates that
+
+
+Publication 15-A (2026)                                                                                                         7
+   Example 2. Milton Manning, an experienced tile setter,        operating expenses, including insurance coverage, are
+orally agreed with a corporation to perform full-time serv-      paid by Jan Rose. All equipment is owned or rented by
+ices at construction sites. Milton uses personally owned         Jan and Jan is responsible for all maintenance. None of
+tools and performs services in the order designated by the       the drivers are provided by Forest, Inc. Jan Rose, operat-
+corporation and according to its specifications. The corpo-      ing as Rose Trucking, is an independent contractor.
+ration supplies all materials, makes frequent inspections
+of Milton’s work, pays Milton on a piecework basis, and          Computer Industry
+carries workers’ compensation insurance on Milton. Milton
+doesn’t have a place of business or seek to perform simi-           Example. Steve Smith, a computer programmer, is
+lar services for others. Either party can end the services at    laid off when Megabyte, Inc., downsizes. Megabyte
+any time. Milton Manning is an employee of the corpora-          agrees to pay Steve a flat amount to complete a one-time
+tion.                                                            project to create a certain product. It isn’t clear how long it
+                                                                 will take to complete the project, and Steve isn’t guaran-
+   Example 3. Wallace Black agreed with Sawdust Co. to           teed any minimum payment for the hours spent on the
+supply the construction labor for a group of houses. The         program. Megabyte provides Steve with no instructions
+company agreed to pay all construction costs. However,           beyond the specifications for the product itself. Steve and
+Wallace supplies all the tools and equipment. Wallace            Megabyte have a written contract, which provides that
+performs personal services as a carpenter and mechanic           Steve is considered to be an independent contractor, is re-
+for an hourly wage. Wallace also acts as superintendent          quired to pay federal and state taxes, and receives no
+and foreman and engages other individuals to assist with         benefits from Megabyte. Megabyte will file Form
+construction. The company has the right to select, ap-           1099-NEC to report the amount paid to Steve. Steve
+prove, or discharge any helper. A company representative         works at home and isn’t expected or allowed to attend
+makes frequent inspections of the construction site. When        meetings of the software development group. Steve is an
+a house is finished, Wallace is paid a certain percentage        independent contractor.
+of its costs. Wallace isn’t responsible for faults, defects of
+construction, or wasteful operation. At the end of each          Automobile Industry
+week, Wallace presents the company with a statement of
+the amount that was spent, including the payroll. The com-          Example 1. Donna Lee is a salesperson employed on
+pany gives Wallace a check for that amount from which            a full-time basis by Bob Blue, an auto dealer. Donna works
+Wallace pays the assistants, although Wallace isn’t per-         6 days a week and is on duty in Bob’s showroom on cer-
+sonally liable for their wages. Wallace Black and the assis-     tain assigned days and times. Donna appraises trade-ins,
+tants are employees of Sawdust Co.                               but the appraisals are subject to the sales manager’s ap-
+                                                                 proval. Lists of prospective customers belong to the
+   Example 4. Bill Plum contracted with Elm Corporation          dealer. Donna is required to develop leads and report re-
+to complete the roofing on a housing complex. A signed           sults to the sales manager. Due to experience, Donna re-
+contract established a flat amount for the services ren-         quires only minimal assistance in closing and financing
+dered by Bill Plum. Bill is a licensed roofer and carries        sales and in other phases of work. Donna is paid a com-
+workers’ compensation and liability insurance under the          mission and is eligible for prizes and bonuses offered by
+business name, Plum Roofing. Bill hires roofers for Plum         Bob. Bob also pays the cost of health insurance and
+Roofing who are treated as employees for federal employ-         group-term life insurance for Donna. Donna is an em-
+ment tax purposes. If there is a problem with the roofing        ployee of Bob Blue.
+work, Plum Roofing is responsible for paying for any re-
+pairs. Bill Plum, doing business as Plum Roofing, is an in-         Example 2. Sam Sparks performs auto repair services
+dependent contractor.                                            in the repair department of an auto sales company. Sam
+                                                                 works regular hours and is paid on a percentage basis.
+   Example 5. Vera Elm, an electrician, submitted a job          Sam has no investment in the repair department. The
+estimate to a housing complex for electrical work at $16         sales company supplies all facilities, repair parts, and sup-
+per hour for 400 hours. Vera is to receive $1,280 every 2        plies; issues instructions on the amounts to be charged,
+weeks for the next 10 weeks. This isn’t considered pay-          parts to be used, and the time for completion of each job;
+ment by the hour. Even if Vera works more or less than           and checks all estimates and repair orders. Sam is an em-
+400 hours to complete the work, Vera will receive $6,400.        ployee of the sales company.
+Vera also performs additional electrical installations under
+contracts with other companies that are obtained through            Example 3. An auto sales agency furnishes space for
+advertisements. Vera is an independent contractor.               Helen Bach to perform auto repair services. Helen pro-
+                                                                 vides personally owned tools, equipment, and supplies.
+Trucking Industry                                                Helen seeks out business from insurance adjusters and
+                                                                 other individuals and does all of the body and paint work
+   Example. Rose Trucking contracts to deliver material          that comes to the agency. Helen hires and discharges
+for Forest, Inc., at $140 per ton. Rose Trucking isn’t paid      helpers; determines working hours; quotes prices for re-
+for any articles that aren’t delivered. At times, Jan Rose,      pair work; makes all necessary adjustments; assumes all
+who operates as Rose Trucking, may also lease another            losses from uncollectible accounts; and receives, as com-
+truck and engage a driver to complete the contract. All          pensation for services, a large percentage of the gross
+
+8                                                                                                   Publication 15-A (2026)
+collections from the auto repair shop. Helen is an inde-           4. Sell merchandise for resale, or supplies for use in the
+pendent contractor and the helpers are Helen’s employ-                customer’s business;
+ees.
+                                                                   5. Agree to do substantially all of this work personally;
+Attorney                                                           6. Have no substantial investment in the facilities used to
+                                                                      do the work, other than in facilities for transportation;
+   Example. Donna Yuma is a sole practitioner who rents
+office space and pays for the following items: telephone,          7. Maintain a continuing relationship with the person or
+computer, online legal research linkup, fax machine, and              company for which they work; and
+photocopier. Donna buys office supplies and pays bar               8. Aren’t an employee under common-law rules.
+dues and membership dues for three other professional
+organizations. Donna has a part-time receptionist who
+also does the bookkeeping. Donna pays the receptionist,
+withholds and pays federal and state employment taxes,
+                                                                  3. Employees of Exempt
+and files a Form W-2 each year. For the past 2 years,
+Donna has had only three clients, corporations with which
+                                                                  Organizations
+there have been long-standing relationships. Donna                Many nonprofit organizations are exempt from federal in-
+charges the corporations an hourly rate for services, send-       come tax. Although they don’t have to pay federal income
+ing monthly bills detailing the work performed for the prior      tax themselves, they must still withhold federal income tax
+month. The bills include charges for long-distance calls,         from the pay of their employees. However, there are spe-
+online research time, fax charges, photocopies, postage,          cial social security, Medicare, and FUTA tax rules that ap-
+and travel, costs for which the corporations have agreed to       ply to the wages that they pay their employees.
+reimburse Donna. Donna is an independent contractor.
+                                                                  Section 501(c)(3) organizations. Nonprofit organiza-
+Taxicab Driver                                                    tions that are exempt from federal income tax under sec-
+                                                                  tion 501(c)(3) of the Internal Revenue Code include any
+   Example. Tom Spruce rents a cab from Taft Cab Co.              community chest, fund, or foundation organized and oper-
+for $150 per day. Tom pays the costs of maintaining and           ated exclusively for religious, charitable, scientific, testing
+operating the cab. Tom keeps all fares received from cus-         for public safety, or literary or educational purposes; fos-
+tomers. Although Tom receives the benefit of Taft’s               tering national or international amateur sports competi-
+two-way radio communication equipment, dispatcher, and            tion; or the prevention of cruelty to children or animals.
+advertising, these items benefit both Taft and Tom Spruce.        These organizations are usually corporations and are ex-
+Tom is an independent contractor.                                 empt from federal income tax under section 501(a).
+                                                                      Social security and Medicare taxes. Wages paid to
+Salesperson
+                                                                  employees of section 501(c)(3) organizations are subject
+To determine whether salespersons are employees under             to social security and Medicare taxes unless one of the
+the usual common-law rules, you must evaluate each indi-          following situations applies.
+vidual case. If a salesperson who works for you doesn’t            • The organization pays an employee less than $100 in
+meet the tests for a common-law employee, discussed                   a calendar year.
+earlier in this section, you don’t have to withhold federal in-
+come tax from their pay (see Statutory Employees in sec-           • The organization is a church or church-controlled or-
+tion 1). However, even if a salesperson isn’t an employee             ganization opposed for religious reasons to the pay-
+under the usual common-law rules for income tax with-                 ment of social security and Medicare taxes and has
+holding, their pay may still be subject to social security,           filed Form 8274 to elect exemption from social security
+Medicare, and FUTA taxes as a statutory employee.                     and Medicare taxes. The organization must have filed
+                                                                      for exemption before the first date on which a quarterly
+   To determine whether a salesperson is an employee for              employment tax return (Form 941) or annual employ-
+social security, Medicare, and FUTA tax purposes, the                 ment tax return (Form 944) would otherwise be due.
+salesperson must meet all eight elements of the statutory            An employee of a church or church-controlled organiza-
+employee test. A salesperson is a statutory employee for          tion that is exempt from social security and Medicare
+social security, Medicare, and FUTA tax purposes if they:         taxes must pay self-employment tax if the employee is
+ 1. Work full time for one person or company except, pos-         paid $108.28 or more in a year. However, an employee
+    sibly, for sideline sales activities on behalf of some        who is a member of a qualified religious sect can apply for
+    other person;                                                 an exemption from the self-employment tax by filing Form
+                                                                  4029. See Members of recognized religious sects op-
+ 2. Sell on behalf of, and turn their orders over to, the per-    posed to insurance in section 4.
+    son or company for which they work;
+                                                                     FUTA tax. An organization that is exempt from federal
+ 3. Sell to wholesalers, retailers, contractors, or operators     income tax under section 501(c)(3) of the Internal Reve-
+    of hotels, restaurants, or similar establishments;            nue Code is also exempt from FUTA tax. This exemption
+                                                                  can’t be waived. However, a section 501(c)(3)
+
+Publication 15-A (2026)                                                                                                        9
+organization is subject to FUTA tax when paying wages to             Ministers are employees if they perform services in the
+employees on behalf of a non-section 501(c)(3) organiza-         exercise of ministry and are subject to your will and con-
+tion (for example, a section 501(c)(3) organization paying       trol. The common-law rules discussed in section 1 and
+wages to employees of a related non-section 501(c)(3) or-        section 2 should be applied to determine whether a minis-
+ganization, a section 501(c)(3) organization that is a sec-      ter is your employee or is self-employed. Whether the min-
+tion 3504 agent paying wages on behalf of a non-section          ister is an employee or self-employed, the earnings of a
+501(c)(3) organization, a section 501(c)(3) organization         minister aren’t subject to federal income, social security,
+that is a common paymaster paying wages on behalf of a           and Medicare tax withholding. However, even if the minis-
+non-section 501(c)(3) organization, etc.).                       ter is a common-law employee, the earnings as reported
+                                                                 on the minister’s Form 1040 or 1040-SR are subject to
+     Tip: An organization wholly owned by a state or its po-     self-employment tax and federal income tax. You don’t
+litical subdivision should contact the appropriate state offi-   withhold these taxes from wages earned by a minister, but
+cial for information about reporting and getting social se-      if the minister is your employee, you may agree with the
+curity and Medicare coverage for its employees.                  minister to voluntarily withhold tax to cover the minister’s
+                                                                 liability for self-employment tax and federal income tax.
+Other than section 501(c)(3) organizations. Nonprofit            For more information, see Pub. 517.
+organizations that aren’t section 501(c)(3) organizations
+may also be exempt from federal income tax under section            Form W-2. If your minister is an employee, report all
+501(a) or section 521. However, these organizations aren’t       taxable compensation as wages in box 1 of Form W-2. In-
+exempt from withholding federal income, social security, or      clude in this amount expense allowances or reimburse-
+Medicare tax from their employees’ pay, or from paying           ments paid under a nonaccountable plan, discussed in
+FUTA tax. Two special rules for social security, Medicare,       section 5 of Pub. 15. Don’t include a parsonage allowance
+and FUTA taxes apply.                                            (excludable housing allowance) in this amount. You may
+                                                                 report a designated parsonage or rental allowance (hous-
+ 1. If an employee is paid less than $100 during a calen-        ing allowance) and a utilities allowance, or the rental value
+    dar year, their wages aren’t subject to social security      of housing provided in a separate statement or in box 14
+    and Medicare taxes.                                          of Form W-2. Don’t show on Form W-2, Form 941, or Form
+ 2. If an employee is paid less than $50 in a calendar           944 any amount as social security or Medicare wages, or
+    quarter, their wages aren’t subject to FUTA tax for the      any withholding for social security or Medicare tax. If you
+    quarter.                                                     withheld federal income tax from the minister under a vol-
+                                                                 untary agreement, this amount should be shown in box 2
+The above rules don’t apply to employees who work for            of Form W-2 as federal income tax withheld. For more in-
+pension plans and other similar organizations described in       formation on ministers, see Pub. 517.
+section 401(a).
+                                                                 Exemptions for ministers and others. Certain or-
+Excise tax on excess executive compensation. Cer-                dained ministers, Christian Science practitioners, and
+tain tax-exempt organizations may be subject to an excise        members of religious orders who haven’t taken a vow of
+tax on excess executive compensation. For more informa-          poverty may apply to exempt their earnings from self-em-
+tion, see the Instructions for Form 4720, Return of Certain      ployment tax on religious grounds. The application must
+Excise Taxes Under Chapters 41 and 42 of the Internal            be based on conscientious opposition because of per-
+Revenue Code.                                                    sonal considerations to public insurance that makes pay-
+                                                                 ments in the event of death, disability, old age, or retire-
+                                                                 ment, or that makes payments toward the cost of, or
+4. Religious Exemptions and                                      provides services for, medical care, including social secur-
+                                                                 ity and Medicare benefits. The exemption applies only to
+Special Rules for Ministers                                      qualified services performed for the religious organization.
+                                                                 See Revenue Procedure 91-20, 1991-1 C.B. 524, for
+Special rules apply to the treatment of ministers for social     guidelines to determine whether an organization is a reli-
+security and Medicare tax purposes. An exemption from            gious order or whether an individual is a member of a reli-
+social security and Medicare taxes is available for minis-       gious order.
+ters and certain other religious workers and members of              To apply for the exemption, the employee should file
+certain recognized religious sects. For more information         Form 4361. See Pub. 517 for more information about
+on getting an exemption, see Pub. 517.                           claiming an exemption from self-employment tax using
+                                                                 Form 4361.
+Ministers. Ministers are individuals who are duly or-
+dained, commissioned, or licensed by a religious body            Members of recognized religious sects opposed to
+constituting a church or church denomination. They are           insurance. If you belong to a recognized religious sect or
+given the authority to conduct religious worship, perform        to a division of such sect that is opposed to insurance, you
+sacerdotal functions, and administer ordinances and sac-         may qualify for an exemption from the self-employment
+raments according to the prescribed tenets and practices         tax. To qualify, you must be conscientiously opposed to
+of that religious organization.                                  accepting the benefits of any public or private insurance
+                                                                 that makes payments because of death, disability, old
+
+10                                                                                                 Publication 15-A (2026)
+age, or retirement, or makes payments toward the cost of,        relocation) must be included in the employee’s wages as
+or provides services for, medical care (including social se-     compensation. For the travel expenses to be excludable:
+curity and Medicare benefits). If you buy a retirement an-
+                                                                  • The new work location must be outside of the city or
+nuity from an insurance company, you won’t be eligible for
+                                                                     general area of the employee’s regular workplace or
+this exemption. Religious opposition based on the teach-
+                                                                     post of duty,
+ings of the sect is the only legal basis for the exemption. In
+addition, your religious sect (or division) must have existed     • The travel expenses must otherwise be allowed as a
+since December 31, 1950.                                             deduction by the employee, and
+   Self-employed. If you’re self-employed and a member            • The expenses must be for the period during which the
+of a recognized religious sect opposed to insurance, you             employee is at the temporary work location.
+can apply for exemption by filing Form 4029 to waive all            If you reimburse or pay any personal expenses of an
+social security and Medicare benefits.                           employee during their temporary work assignment, such
+   Employees. The social security and Medicare tax ex-           as expenses for home leave for family members or for va-
+emption available to the self-employed who are members           cations, these amounts must be included in the employ-
+of a recognized religious sect opposed to insurance is           ee’s wages. See chapter 1 of Pub. 463, Travel, Gift, and
+also available to their employees who are members of             Car Expenses, and section 5 of Pub. 15 for more informa-
+such a sect. This applies to partnerships only if each part-     tion. These rules generally apply to temporary work as-
+ner is a member of the sect. This exemption for employ-          signments both inside and outside the United States.
+ees applies only if both the employee and the employer
+are members of such a sect, and the employer has an ex-          Employee Achievement Awards
+emption. To get the exemption, the employee must file
+Form 4029.                                                       Don’t withhold federal income, social security, or Medicare
+   An employee of a church or church-controlled organiza-        tax on the fair market value of an employee achievement
+tion that is exempt from social security and Medicare            award if it is excludable from your employee’s gross in-
+taxes can also apply for an exemption on Form 4029.              come. To be excludable from your employee’s gross in-
+                                                                 come, the award must be tangible personal property given
+                                                                 to an employee for length of service or safety achieve-
+5. Wages and Other                                               ment, awarded as part of a meaningful presentation, and
+                                                                 awarded under circumstances that don’t indicate that the
+Compensation                                                     payment is disguised compensation. Excludable em-
+                                                                 ployee achievement awards also aren’t subject to FUTA
+Pub. 15 provides a general discussion of taxable wages.          tax.
+Pub. 15-B discusses fringe benefits. The following topics           The exclusion doesn’t apply to awards of cash, cash
+supplement those discussions.                                    equivalents, gift cards, gift coupons, or gift certificates
+                                                                 (other than arrangements granting only the right to select
+Relocating for Temporary Work                                    and receive tangible personal property from a limited as-
+Assignments                                                      sortment of items preselected or preapproved by you).
+                                                                 The exclusion also doesn’t apply to vacations, meals,
+If an employee is given a temporary work assignment              lodging, tickets to theater or sporting events, stocks,
+away from their regular place of work, certain travel expen-     bonds, other securities, and other similar items.
+ses reimbursed or paid directly by the employer in accord-
+                                                                 Limits. The most that you can exclude for the cost of all
+ance with an accountable plan (see section 5 of Pub. 15)
+                                                                 employee achievement awards to the same employee for
+may be excludable from the employee’s wages. Generally,
+                                                                 the year is $400. A higher limit of $1,600 applies to quali-
+a temporary work assignment in a single location is one
+                                                                 fied plan awards. Qualified plan awards are employee
+that is realistically expected to last (and does in fact last)
+                                                                 achievement awards under a written plan that doesn’t dis-
+for 1 year or less. If the employee’s new work assignment
+                                                                 criminate in favor of highly compensated employees. An
+is indefinite, any living expenses reimbursed or paid by the
+                                                                 award can’t be treated as a qualified plan award if the
+employer (other than qualified moving expenses paid to a
+                                                                 average cost per recipient of all awards under all of your
+member of the U.S. Armed Forces on active duty who
+                                                                 qualified plans is more than $400.
+moves because of a permanent change of station due to a
+                                                                    If during the year an employee receives awards not
+military order, or an employee or new appointee of the in-
+                                                                 made under a qualified plan and also receives awards un-
+telligence community (as defined in section 3 of the Na-
+                                                                 der a qualified plan, the exclusion for the total cost of all
+tional Security Act of 1947 (50 U.S.C. 3003) (other than a
+                                                                 awards to that employee can’t be more than $1,600. The
+member of the Armed Forces of the United States) who
+                                                                 $400 and $1,600 limits can’t be added together to exclude
+moves pursuant to a change in assignment which requires
+                                                                 more than $1,600 for the cost of awards to any one em-
+                                                                 ployee during the year.
+
+
+
+
+Publication 15-A (2026)                                                                                                    11
+Scholarship and Fellowship Payments                           Withholding for Idle Time
+Only amounts that you pay as a qualified scholarship to a     Payments made under a voluntary guarantee to employ-
+candidate for a degree may be excluded from the recipi-       ees for idle time (any time during which an employee per-
+ent’s gross income. A qualified scholarship is any amount     forms no services) are wages for the purposes of social
+granted as a scholarship or fellowship that is used for:      security, Medicare, and FUTA taxes, and federal income
+ • Tuition and fees required to enroll in, or to attend, an   tax withholding.
+     educational institution; or
+ • Fees, books, supplies, and equipment that are re-          Back Pay
+     quired for courses at the educational institution.
+                                                              Treat back pay as wages in the year paid and withhold and
+   The exclusion from income doesn’t apply to the portion     pay employment taxes as required. If back pay was awar-
+of any amount received that represents payment for teach-     ded by a court or government agency to enforce a federal
+ing, research, or other services required as a condition of   or state statute protecting an employee’s right to employ-
+receiving the scholarship or tuition reduction. These         ment or wages, special rules apply for reporting those wa-
+amounts are reportable on Form W-2. However, the exclu-       ges to the Social Security Administration. These rules also
+sion will still apply for any amount, despite any service     apply to litigation actions and settlement agreements or
+condition attached to the amount, received under the Na-      agency directives that are resolved out of court and not
+tional Health Service Corps Scholarship Program; the          under a court decree or order. Examples of pertinent stat-
+Armed Forces Health Professions Scholarship and Finan-        utes include, but aren’t limited to, the National Labor Rela-
+cial Assistance Program; and a comprehensive student          tions Act, Fair Labor Standards Act, Equal Pay Act, and
+work-learning-service program operated by a work col-         Age Discrimination in Employment Act. See Pub. 957, Re-
+lege, as defined in section 448(e) of the Higher Education    porting Back Pay and Special Wage Payments to the So-
+Act of 1965.                                                  cial Security Administration; and Form SSA-131, Em-
+   Any amounts that you pay for room and board aren’t ex-     ployer Report of Special Wage Payments, for details.
+cludable from the recipient’s gross income. A qualified
+scholarship isn’t subject to social security, Medicare, and   Supplemental Unemployment
+FUTA taxes, or federal income tax withholding. For more       Compensation Benefits
+information, see Pub. 970, Tax Benefits for Education.
+                                                              If you pay, under a plan, supplemental unemployment
+Outplacement Services                                         compensation benefits to a former employee, all or part of
+                                                              the payments may be taxable and subject to federal in-
+If you provide outplacement services to your employees to     come tax withholding, depending on how the plan is fun-
+help them find new employment (such as career counsel-        ded. Amounts that represent a return to the employee of
+ing, resume assistance, or skills assessment), the value of   amounts previously subject to tax aren’t taxable and aren’t
+these benefits may be income to them and subject to all       subject to withholding. You should withhold federal in-
+withholding taxes. However, the value of these services       come tax on the taxable part of the payments made, under
+won’t be subject to any employment taxes if:                  a plan, to an employee who is involuntarily separated be-
+ • You derive a substantial business benefit from provid-     cause of a reduction in force, discontinuance of a plant or
+     ing the services (such as improved employee morale       operation, or other similar condition. It doesn’t matter
+     or business image) separate from the benefit that you    whether the separation is temporary or permanent.
+     would receive from the mere payment of additional
+     compensation, and                                            There are special rules that apply in determining
+                                                              whether supplemental unemployment compensation ben-
+ • The employee would be able to deduct the cost of the       efits are excluded from wages for social security, Medi-
+     services as employee business expenses if they had       care, and FUTA tax purposes. To be excluded from wages
+     paid for them.                                           for such purposes, the benefits must meet the following
+   However, if you receive no additional benefit from pro-    requirements.
+viding the services, or if the services aren’t provided on     • Benefits are paid only to unemployed former employ-
+the basis of employee need, then the value of the services        ees who are laid off by the employer.
+is treated as wages and is subject to federal income tax
+withholding and social security and Medicare taxes. Simi-      • Eligibility for benefits depends on meeting prescribed
+                                                                  conditions after termination.
+larly, if an employee receives the outplacement services in
+exchange for reduced severance pay (or other taxable           • The amount of weekly benefits payable is based upon
+compensation), then the amount the severance pay is re-           state unemployment benefits, other compensation al-
+duced is treated as wages for employment tax purposes.            lowable under state law, and the amount of regular
+                                                                  weekly pay.
+                                                               • The right to benefits doesn’t accrue until a prescribed
+                                                                  period after termination.
+
+
+12                                                                                                Publication 15-A (2026)
+ • Benefits aren’t attributable to the performance of par-      parachute payment is $300,000 ($400,000 minus
+   ticular services.                                            $100,000). The corporation can’t deduct the $300,000
+                                                                and must withhold the excise tax of $60,000 (20% of
+ • No employee has any right to the benefits until quali-
+   fied and eligible to receive benefits.                       $300,000).
+
+ • Benefits may not be paid in a lump sum.                      Reporting golden parachute payments. Golden para-
+                                                                chute payments to employees must be reported on Form
+  Withholding on taxable supplemental unemployment
+                                                                W-2. See the General Instructions for Forms W-2 and W-3
+compensation benefits must be based on the withholding
+                                                                for details. For nonemployee reporting of these payments,
+certificate (Form W-4) that the employee gave to you.
+                                                                see the Instructions for Forms 1099-MISC and 1099-NEC.
+  For more information, see Revenue Ruling 90-72,
+1990-36 I.R.B. 13.                                              Exempt payments. Payments by most small business
+                                                                corporations and payments under certain qualified plans
+Golden Parachute Payments                                       are exempt from the golden parachute rules. See sections
+                                                                280G(b)(5) and (6) for more information.
+A golden parachute payment, in general, is a payment
+made under a contract entered into by a corporation and         Interest-Free and
+key personnel. Under the agreement, the corporation             Below-Market-Interest-Rate Loans
+agrees to pay certain amounts to its key personnel in the
+event of a change in ownership or control of the corpora-       In general, if an employer lends an employee more than
+tion. Payments to employees under golden parachute              $10,000 at an interest rate less than the current applicable
+contracts are subject to social security, Medicare, and         federal rate (AFR), the difference between the interest
+FUTA taxes, and federal income tax withholding. See Reg-        paid and the interest that would be paid under the AFR is
+ulations section 1.280G-1 for more information.                 considered additional compensation to the employee.
+   No deduction is allowed to the corporation for any ex-       This rule applies to a loan of $10,000 or less if one of its
+cess parachute payment. To determine the amount of the          principal purposes is the avoidance of federal tax.
+excess parachute payment, you must first determine if
+                                                                    This additional compensation to the employee is sub-
+there is a parachute payment for purposes of section
+                                                                ject to social security, Medicare, and FUTA taxes, but not
+280G. A parachute payment for purposes of section 280G
+                                                                to federal income tax withholding. Include it in compensa-
+is any payment that meets all of the following.
+                                                                tion on Form W-2 (or Form 1099-NEC for an independent
+ 1. The payment is in the nature of compensation.               contractor). The AFR is established monthly and pub-
+                                                                lished by the IRS each month in the Internal Revenue Bul-
+ 2. The payment is to, or for the benefit of, a disqualified
+                                                                letin. You can get these rates by going to IRS.gov/AFR.
+    individual. A disqualified individual is anyone who at
+                                                                For more information, see section 7872 and its related
+    any time during the 12-month period prior to, and end-
+                                                                regulations.
+    ing on, the date of the change in ownership or control
+    of the corporation (the disqualified individual determi-
+    nation period) was an employee or independent con-          Leave-Sharing Plans
+    tractor and was, in regard to that corporation, a share-
+    holder, an officer, or a highly compensated individual.     If you establish a leave-sharing plan for your employees
+                                                                that allows them to transfer leave to other employees for
+ 3. The payment is contingent on a change in ownership          medical emergencies, the amounts paid to the recipients
+    of the corporation, the effective control of the corpora-   of the leave are considered wages. These amounts are in-
+    tion, or the ownership of a substantial portion of the      cludible in the gross income of the recipients and are sub-
+    assets of the corporation.                                  ject to social security, Medicare, and FUTA taxes, and fed-
+ 4. The payment has an aggregate present value of at            eral income tax withholding. Don’t include these amounts
+    least three times the individual’s base amount. The         in the wages of the transferors. These rules apply only to
+    base amount is the average annual compensation for          leave-sharing plans that permit employees to transfer
+    service includible in the individual’s gross income over    leave to other employees for medical emergencies.
+    the most recent 5 tax years.                                   In addition, you may establish a leave-sharing plan that
+   An excess parachute payment amount is the excess of          allows your employees to deposit leave in an em-
+any parachute payment over the base amount. For more            ployer-sponsored leave bank for use by other employees
+information, see Regulations section 1.280G-1. The recip-       who have been adversely affected by a major disaster.
+ient of an excess parachute payment is subject to a 20%         Under such programs, the IRS won’t assert that a leave
+nondeductible excise tax. If the recipient is an employee,      donor who deposits leave in the employer-sponsored
+the 20% excise tax is to be withheld by the corporation.        leave bank under a major disaster leave-sharing program
+                                                                has income, wages, compensation, or rail wages for the
+   Example. An officer of a corporation receives a golden       deposited leave if the plan treats the employer’s payments
+parachute payment of $400,000. This is more than three          to the leave recipient as wages or compensation for pur-
+times greater than their average compensation of                poses of the Federal Insurance Contributions Act (FICA),
+$100,000 over the previous 5-year period. The excess            the Federal Unemployment Tax Act (FUTA), the Railroad
+
+Publication 15-A (2026)                                                                                                  13
+Retirement Tax Act (RRTA), the Railroad Unemployment            forfeiting the right to the deferred compensation, which-
+Repayment Tax (RURT), and federal income tax withhold-          ever is later.
+ing, unless excluded by another provision of law. See No-           Amounts deferred are subject to social security, Medi-
+tice 2006-59, 2006-28 I.R.B. 60, available at IRS.gov/irb/      care, and FUTA taxes at that time unless the amount that
+2006-28_IRB#NOT-2006-59, for what constitutes a major           is deferred can’t be reasonably ascertained, for example,
+disaster and other rules.                                       if benefits are based on final pay. If the value of the future
+                                                                benefit is based on any factors that aren’t yet reasonably
+Nonqualified Deferred Compensation                              ascertainable, you may choose to estimate the value of
+                                                                the future benefit and withhold and pay social security,
+Plans                                                           Medicare, and FUTA taxes on that amount. You’ll have to
+                                                                determine later, when the amount is reasonably ascertain-
+Income Tax and Reporting                                        able, whether any additional taxes are required. If taxes
+                                                                aren’t paid before the amounts become reasonably ascer-
+Section 409A provides that all amounts deferred under a         tainable, when the amounts become reasonably ascer-
+nonqualified deferred compensation (NQDC) plan for all          tainable, they are subject to social security, Medicare, and
+tax years are currently includible in gross income (to the      FUTA taxes on the amounts deferred plus the income at-
+extent the amounts deferred are not subject to a substan-       tributable to those amounts deferred. For more informa-
+tial risk of forfeiture and not previously included in gross    tion, see Regulations sections 31.3121(v)(2)-1 and
+income) and subject to additional taxes, unless certain re-     31.3306(r)(2)-1.
+quirements are met pertaining to, among other things,
+elections to defer compensation and distributions under         Section 83(i) election to defer income on equity
+an NQDC plan. Section 409A also includes rules that ap-         grants (qualified stock). An arrangement under which
+ply to certain trusts or similar arrangements associated        an employee may receive qualified stock (as defined in
+with NQDC plans if the trusts or arrangements are located       section 83(i)(2)) isn’t treated as an NQDC plan with re-
+outside the United States or are restricted to the provision    spect to such employee solely because of such employ-
+of benefits in connection with a decline in the financial       ee’s election, or ability to make an election, to defer recog-
+health of the plan sponsor, or contributions are made to        nition of income under section 83(i).
+the trust during certain periods such as when a qualified
+plan of the service recipient is underfunded. Employers         Tax-Sheltered Annuities
+must withhold federal income tax (but not the additional
+section 409A taxes) on any amount includible in gross in-       Employer payments made by a public educational institu-
+come under section 409A. Income included under section          tion or a tax-exempt organization to purchase a tax-shel-
+409A from an NQDC plan must be reported on Form W-2             tered annuity for an employee (annual deferrals) are inclu-
+or Form 1099-MISC, whichever applies. Amounts deferred          ded in the employee’s social security and Medicare wages
+during the year under an NQDC plan subject to section           if the payments are made because of a salary reduction
+409A may also be reported on the Form W-2 or Form               agreement. However, they aren’t included in box 1 of Form
+1099-MISC, but this isn’t required. For more information,       W-2 in the year the deferrals are made and aren’t subject
+see the General Instructions for Forms W-2 and W-3 and          to federal income tax withholding. See Regulations sec-
+the Instructions for Forms 1099-MISC and 1099-NEC.              tion 31.3121(a)(5)-2 for the definition of a salary reduction
+These reporting rules don’t affect the application or report-   agreement.
+ing of social security, Medicare, or FUTA tax.
+
+   The provisions don’t prevent the inclusion of amounts in
+                                                                Contributions to a Simplified
+income or wages under other provisions of the Internal          Employee Pension (SEP)
+Revenue Code or common-law principles, such as when
+                                                                An employer’s SEP contributions to an employee’s individ-
+amounts are actually or constructively received or irrevo-
+                                                                ual retirement arrangement (IRA) are excluded from the
+cably contributed to a separate fund. For more information
+                                                                employee’s gross income. These excluded amounts aren’t
+about NQDC plans, see Regulations sections 1.409A-1
+                                                                subject to social security, Medicare, or FUTA tax, or fed-
+through 1.409A-6. Notice 2008-113 provides guidance on
+                                                                eral income tax withholding. However, any SEP contribu-
+the correction of certain operation failures of an NQDC
+                                                                tions paid under a salary reduction agreement (SARSEP)
+plan. Notice 2008-113, 2008-51 I.R.B. 1305, is available
+                                                                are included in wages for purposes of social security,
+at IRS.gov/irb/2008-51_IRB#NOT-2008-113. Also, see
+                                                                Medicare, and FUTA taxes. See Pub. 560 for more infor-
+Notice 2010-6, 2010-3 I.R.B. 275, available at IRS.gov/irb/
+                                                                mation about SEPs.
+2010-03_IRB#NOT-2010-6; and Notice 2010-80, 2010-51
+I.R.B.      853,        available      at       IRS.gov/irb/       Salary reduction simplified employee pensions
+2010-51_IRB#NOT-2010-80.                                        (SARSEPs) repealed. You may not establish a SARSEP
+                                                                after 1996. However, SARSEPs established before Janu-
+Social security, Medicare, and FUTA taxes. Employer             ary 1, 1997, may continue to receive contributions.
+contributions to NQDC plans, as defined in the applicable
+regulations, are treated as wages subject to social secur-
+ity, Medicare, and FUTA taxes when the services are per-
+formed or the employee no longer has a substantial risk of
+
+14                                                                                                Publication 15-A (2026)
+SIMPLE Retirement Plans                                         Payments That Aren’t Sick Pay
+Employer and employee contributions to a savings incen-         Sick pay doesn’t include the following payments.
+tive match plan for employees (SIMPLE) retirement ac-
+                                                                 1. Disability retirement payments. Disability retire-
+count (subject to limitations) are excludable from the em-
+                                                                    ment payments aren’t sick pay and aren’t discussed in
+ployee’s income and are exempt from federal income tax
+                                                                    this section. Those payments are subject to the rules
+withholding. An employer’s nonelective (2%) or matching
+                                                                    for federal income tax withholding from pensions and
+contributions are exempt from social security, Medicare,
+                                                                    annuities. See section 8.
+and FUTA taxes. However, an employee’s salary reduction
+contributions to a SIMPLE retirement plan are subject to         2. Workers’ compensation. Payments because of a
+social security, Medicare, and FUTA taxes. For more infor-          work-related injury or sickness that are made under a
+mation about SIMPLE retirement plans, see Pub. 560.                 workers’ compensation law aren’t sick pay and aren’t
+                                                                    subject to employment taxes. But see Payments in the
+Employer Contributions to Trump                                     nature of workers’ compensation—public employees
+                                                                    next.
+Accounts
+                                                                 3. Payments in the nature of workers’ compensa-
+P.L. 119-21 allows for a new type of traditional individual         tion—public employees. State and local govern-
+retirement account to be established for a child who has            ment employees, such as police officers and firefight-
+not attained age 18 at the end of the year the account is           ers, sometimes receive payments due to an injury in
+established, known as a Trump account. This account has             the line of duty under a statute that isn’t the general
+an annual contribution limit of $5,000 (other than exempt           workers’ compensation law of a state. If the statute
+contributions), which will be indexed for inflation after tax       limits benefits to work-related injuries or sickness and
+year 2027. Beginning July 4, 2026, employers may con-               doesn’t base payments on the employee’s age, length
+tribute up to $2,500 a year, which will be indexed for infla-       of service, or prior contributions, the statute is “in the
+tion after tax year 2027, toward the $5,000 contribution            nature of” a workers’ compensation law. Payments
+limit.                                                              under a statute in the nature of a workers’ compensa-
+                                                                    tion law aren’t sick pay and aren’t subject to employ-
+   The employer contribution must be made through a
+                                                                    ment taxes. For more information, see Regulations
+separate written plan of the employer for the exclusive
+                                                                    section 31.3121(a)(2)-1.
+benefit of its employees to provide contributions to the
+Trump accounts of such employees or dependents of                4. Medical expense payments. Payments under a defi-
+such employees which meets requirements similar to the              nite plan or system for medical and hospitalization ex-
+requirements of paragraphs (2), (3), (6), (7), and (8) of           penses, or for insurance covering these expenses,
+section 129(d) of the Internal Revenue Code.                        aren’t sick pay and aren’t subject to employment
+                                                                    taxes.
+  Monitor IRS.gov for more information about employer
+contributions to Trump accounts.                                 5. Payments unrelated to absence from work. Acci-
+                                                                    dent or health insurance payments unrelated to ab-
+                                                                    sence from work aren’t sick pay and aren’t subject to
+6. Sick Pay Reporting                                               employment taxes. These include payments for:
+                                                                    a. Permanent loss of a member or function of the
+Special rules apply to the reporting of sick pay payments              body,
+to employees. How these payments are reported depends
+                                                                    b. Permanent loss of the use of a member or function
+on whether the payments are made by the employer or a
+                                                                       of the body, or
+third party, such as an insurance company.
+                                                                    c. Permanent disfigurement of the body.
+   Sick pay is usually subject to social security, Medicare,
+and FUTA taxes. For exceptions, see Social Security,                   Example. Donald was injured in a car accident and
+Medicare, and FUTA Taxes on Sick Pay, later in this sec-            lost an eye. Under a policy paid for by Donald’s em-
+tion. Sick pay may also be subject to either mandatory or           ployer, Delta Insurance Co. paid Donald $20,000 as
+voluntary federal income tax withholding, depending on              compensation for the loss of the eye. Because the
+who pays it.                                                        payment was determined by the type of injury and
+                                                                    was unrelated to Donald’s absence from work, it isn’t
+Sick Pay                                                            sick pay and isn’t subject to federal employment
+                                                                    taxes.
+Sick pay generally means any amount paid under a plan
+because of an employee’s temporary absence from work            Sick Pay Plan
+due to injury, sickness, or disability. It may be paid by ei-
+ther the employer or a third party, such as an insurance        A sick pay plan is a plan or system established by an em-
+company. Sick pay includes both short- and long-term            ployer under which sick pay is available to employees
+benefits. It is often expressed as a percentage of the          generally or to a class or classes of employees. This
+employee’s regular wages.                                       doesn’t include a situation in which benefits are provided
+
+Publication 15-A (2026)                                                                                                    15
+on a discretionary or occasional basis with merely an in-          2. Makes timely deposits of the employee part of social
+tention to aid particular employees in time of need.                  security and Medicare taxes.
+    You have a sick pay plan or system if the plan is in writ-     3. Notifies the employer for whom the employee nor-
+ing or is otherwise made known to employees, such as by               mally works of the payments on which employee
+a bulletin board notice or your long and established prac-            taxes were withheld and deposited. The third party
+tice. Some indications that you have a sick pay plan or               must notify the employer within the time required for
+system include references to the plan or system in the                the third party’s deposit of the employee part of the
+contract of employment, employer contributions to a plan,             social security and Medicare taxes. For instance, if
+or segregated accounts for the payment of benefits. Con-              the third party is a monthly schedule depositor, it must
+tributions to a sick pay plan through a cafeteria plan (by di-        notify the employer by the 15th day of the month fol-
+rect employer contributions or salary reduction) are em-              lowing the month in which the sick pay payment is
+ployer contributions unless they are after-tax employee               made because that is the day by which the deposit is
+contributions (that is, included in taxable wages).                   required to be made. The third party should notify the
+                                                                      employer as soon as information on payments is avail-
+Definition of “employer.” The “employer” for whom the                 able so that an employer can make electronic depos-
+employee normally works, a term used in the following dis-            its timely. For multiemployer plans, see the special
+cussion, is either the employer for whom the employee                 rule discussed next.
+was working at the time that the employee became sick or
+disabled or the last employer for whom the employee                  Multiemployer plan timing rule. A special rule ap-
+worked before becoming sick or disabled, if that employer         plies to sick pay payments made to employees by a
+made contributions to the sick pay plan on behalf of the          third-party insurer under an insurance contract with a mul-
+sick or disabled employee.                                        tiemployer plan established under a collectively bargained
+                                                                  agreement. If the third-party insurer making the payments
+                                                                  complies with steps 1 and 2, earlier, and gives the plan
+Third-Party Payers of Sick Pay                                    (rather than the employer) the required timely notice de-
+Employer’s agent. An employer’s agent is a third party            scribed in step 3, earlier, then the plan (not the third-party
+that bears no insurance risk and is reimbursed on a               insurer) must pay the employer part of the social security
+cost-plus-fee basis for payment of sick pay and similar           and Medicare taxes, and the FUTA tax. Similarly, if within
+amounts. A third party may be your agent even if the third        6 business days of the plan’s receipt of notification, the
+party is responsible for determining which employees are          plan gives notice to the employer for whom the employee
+eligible to receive payments. For example, if a third party       normally works, the employer (not the plan) must pay the
+provides administrative services only, the third party is         employer part of the social security and Medicare taxes,
+your agent. If the third party is paid an insurance premium       and the FUTA tax.
+and isn’t reimbursed on a cost-plus-fee basis, the third          Reliance on information supplied by the employer. A
+party isn’t your agent. Whether an insurance company or           third party that pays sick pay should request information
+other third party is your agent depends on the terms of           from the employer to determine amounts that aren’t sub-
+their agreement with you.                                         ject to employment taxes. Unless the third party has rea-
+   A third party that makes payments of sick pay as your          son not to believe the information, it may rely on that infor-
+agent isn’t considered the employer and generally has no          mation for the following items.
+responsibility for employment taxes. This responsibility re-
+mains with you. However, under an exception to this rule,          • The total wages paid to the employee during the cal-
+the parties may enter into an agreement that makes the                endar year.
+third-party agent responsible for employment taxes. In this        • The last month in which the employee worked for the
+situation, the third-party agent should use its own name              employer.
+and employer identification number (EIN) (rather than your
+name and EIN) for the responsibilities that it has assumed.        • The employee contributions to the sick pay plan made
+                                                                      with after-tax dollars.
+Third party not employer’s agent. A third party that                 The third party shouldn’t rely on statements regarding
+makes payments of sick pay other than as an agent of the          these items made by the employee.
+employer is liable for federal income tax withholding (if re-
+quested by the employee) and the employee part of the
+social security and Medicare taxes.
+                                                                  Social Security, Medicare, and FUTA
+   The third party is also liable for the employer part of        Taxes on Sick Pay
+the social security and Medicare taxes, and the FUTA tax,
+unless the third party transfers this liability to the employer   Employer. If you pay sick pay to your employee, you
+for whom the employee normally works. This liability is           must generally withhold employee social security and
+transferred if the third party takes the following steps.         Medicare taxes from the sick pay. You must timely deposit
+                                                                  employee and employer social security and Medicare
+ 1. Withholds the employee part of social security and            taxes, and FUTA tax. There are no special deposit rules
+    Medicare taxes from the sick pay payments.                    for sick pay. See section 11 of Pub. 15 for more informa-
+                                                                  tion on the deposit rules.
+
+
+16                                                                                                  Publication 15-A (2026)
+Amounts not subject to social security, Medicare, or             • Payments after 6 months absence from work. So-
+FUTA tax. The following payments, whether made by the              cial security, Medicare, and FUTA taxes don’t apply to
+employer or a third party, aren’t subject to social security,      sick pay paid more than 6 calendar months after the
+Medicare, or FUTA tax (different rules apply to federal in-        last calendar month in which the employee worked.
+come tax withholding).                                                Example 1. Ralph’s last day of work before becom-
+ • Payments after an employee’s death or disability                ing entitled to receive sick pay was December 5, 2025.
+    retirement. Social security, Medicare, and FUTA                Ralph was paid sick pay for 9 months before returning
+    taxes don’t apply to amounts paid under a definite             to work on September 11, 2026. Sick pay paid to
+    plan or system, as defined under Sick Pay Plan, earlier        Ralph after June 30, 2026, isn’t subject to social se-
+    in this section, on or after the termination of the em-        curity, Medicare, or FUTA tax.
+    ployment relationship because of death or disability              Example 2. The facts are the same as in Exam-
+    retirement. However, even if there is a definite plan or       ple 1, except that Ralph worked 1 day during the
+    system, amounts paid to a former employee are sub-             9-month period on February 6, 2026. Because the
+    ject to social security, Medicare, and FUTA taxes if           6-month period begins again in March, only the sick
+    they would have been paid even if the employment re-           pay paid to Ralph after August 31, 2026, is exempt
+    lationship hadn’t terminated because of death or disa-         from social security, Medicare, and FUTA taxes.
+    bility retirement. For example, a payment to a disabled      • Payments attributable to employee contributions.
+    former employee for unused vacation time would have            Social security, Medicare, and FUTA taxes don’t apply
+    been made whether or not the employee retired on               to payments, or parts of payments, attributable to em-
+    disability. Therefore, the payment is wages and is sub-        ployee contributions to a sick pay plan made with af-
+    ject to social security, Medicare, and FUTA taxes.             ter-tax dollars. Contributions to a sick pay plan made
+ • Payments after calendar year of employee’s                      on behalf of employees with employees’ pre-tax dol-
+    death. Sick pay paid to the employee’s estate or sur-          lars under a cafeteria plan are employer contribu-
+    vivor after the calendar year of the employee’s death          tions.
+    isn’t subject to social security, Medicare, or FUTA tax.          Group policy. If both the employer and the em-
+    Also, see Amounts not subject to federal income tax            ployee contributed to the sick pay plan under a group
+    withholding, later in this section.                            insurance policy, figure the taxable sick pay by multi-
+       Example. Sandra became entitled to sick pay on              plying total sick pay by the percentage of the policy’s
+    November 17, 2025, and died on December 31, 2025.              cost that was contributed by the employer for the 3
+    On January 2, 2026, Sandra’s sick pay for the period           policy years before the calendar year in which the sick
+    from December 24 through December 31, 2025, was                pay is paid. If the policy has been in effect fewer than 3
+    paid to Sandra’s surviving spouse. The payment isn’t           years, use the cost for the policy years in effect or, if in
+    subject to social security, Medicare, or FUTA tax.             effect less than 1 year, a reasonable estimate of the
+                                                                   cost for the first policy year.
+ • Payments to an employee entitled to disability in-                 Example. Alan is employed by Edgewood Corpora-
+    surance benefits. Payments to an employee when                 tion. Because of an illness, Alan was absent from work
+    the employee is entitled to disability insurance benefits      for 3 months during 2026. Key Insurance Company
+    under section 223(a) of the Social Security Act aren’t         paid Alan $2,000 sick pay for each month of absence
+    subject to social security and Medicare taxes. This            under a policy paid for by contributions from both
+    rule applies only if the employee became entitled to           Edgewood and its employees. All of the employees’
+    the Social Security Act benefits before the calendar           contributions were paid with after-tax dollars. For the 3
+    year in which the payments are made and the em-                policy years before 2026, Edgewood paid 70% of the
+    ployee performs no services for the employer during            policy’s cost and its employees paid 30%. Because
+    the period for which the payments are made. However,           70% of the sick pay paid under the policy is due to
+    these payments are subject to FUTA tax.                        Edgewood’s contributions, $1,400 ($2,000 × 70%) of
+ • Payments that exceed the applicable wage base                   each payment made to Alan is taxable sick pay. The
+    limits. Social security and FUTA taxes don’t apply to          remaining $600 of each payment that is due to em-
+    payments of sick pay that, when combined with the              ployee contributions isn’t taxable sick pay and isn’t
+    regular wages and sick pay previously paid to the em-          subject to employment taxes. Also, see Example of
+    ployee during the year, exceed the applicable wage             Figuring and Reporting Sick Pay, later in this section.
+    base limits. Because there is no Medicare tax wage
+    base limit, this exception doesn’t apply to Medicare        Income Tax Withholding on Sick Pay
+    tax. For 2026, the social security tax wage base limit is
+    $184,500 and the FUTA tax wage base limit is $7,000.        The requirements for federal income tax withholding on
+       Example. If an employee receives $177,500 in wa-         sick pay and the methods for figuring it differ depending
+    ges from an employer in 2026 and also receives              on whether the sick pay is paid by:
+    $10,000 of sick pay, only the first $7,000 ($184,500 –
+                                                                 • The employer,
+    $177,500) of the sick pay is subject to social security
+    tax. All of the sick pay is subject to Medicare tax. None    • An agent of the employer (defined earlier in this sec-
+    of the sick pay is subject to FUTA tax. See Example of         tion), or
+    Figuring and Reporting Sick Pay, later in this section.
+
+Publication 15-A (2026)                                                                                                     17
+ • A third party that isn’t the employer’s agent.                 Depositing and Reporting
+Employer or employer’s agent. Sick pay paid by you or
+your agent is subject to mandatory federal income tax             This section discusses who is liable for depositing social
+withholding. An employer or agent paying sick pay gener-          security, Medicare, FUTA, and withheld federal income
+ally determines the federal income tax to be withheld             taxes on sick pay. These taxes must be deposited under
+based on the employee’s Form W-4. The employee can’t              the same rules that apply to deposits of taxes on regular
+choose how much federal income tax will be withheld by            wage payments. See Pub. 15 for information on the de-
+giving you or your agent a Form W-4S, Request for Fed-            posit rules.
+eral Income Tax Withholding From Sick Pay. Sick pay paid            This section also explains how sick pay should be re-
+by an agent is treated as supplemental wages. If the agent        ported on Forms W-2, W-3, 940, and 941 (or Form 944).
+doesn’t pay regular wages to the employee, the agent may
+choose to withhold federal income tax at a flat 22% rate,
+rather than at the wage withholding rate. See section 7 of
+                                                                  Sick Pay Paid by Employer or Agent
+Pub. 15 for guidance on withholding employment taxes
+from supplemental wages, including the rules for withhold-        If you or your agent (defined earlier in this section) makes
+ing federal income tax when wages to an individual ex-            sick pay payments, you deposit taxes and file Forms W-2,
+ceed $1 million during the year.                                  W-3, 940, and 941 (or Form 944) under the same rules
+                                                                  that apply to regular wage payments.
+Third party not an agent. Sick pay paid by a third party
+that isn’t your agent isn’t subject to mandatory federal in-        However, any agreement between the parties may re-
+come tax withholding. However, an employee may elect to           quire your agent to carry out responsibilities that would
+have federal income tax withheld by submitting Form               have otherwise been borne by you. In this situation, your
+W-4S to the third party.                                          agent should use its own name and EIN (rather than
+    If Form W-4S has been submitted, the third party              yours) for the responsibilities that it has assumed.
+should withhold federal income tax on all payments of sick
+pay made 8 or more days after receiving the form. The             Reporting sick pay on Form W-2. You may either com-
+third party may, at its option, withhold federal income tax       bine the sick pay with other wages and prepare a single
+before 8 days have passed.                                        Form W-2 for each employee, or you may prepare sepa-
+    The employee may request on Form W-4S to have a               rate Forms W-2 for each employee, one reporting sick pay
+specific whole dollar amount withheld. However, if the re-        and the other reporting regular wages. A Form W-2 must
+quested withholding would reduce any net payment below            be prepared even if all of the sick pay is nontaxable (see
+$10, the third party shouldn’t withhold any federal income        Box 12 below). All Forms W-2 must be given to the em-
+tax from that payment. The minimum amount of withhold-            ployees by January 31.
+ing that the employee can specify is $4 per day, $20 per             The Form W-2 filed for the sick pay must include the
+week, or $88 per month based on the payroll period.               employer’s name, address, and EIN; the employee’s
+    Withhold from all payments at the same rate whether           name, address, and social security number (SSN); and
+full or partial payments. For example, if $25 is withheld         the following information.
+from a regular full payment of $100, then $20 (25%)                  Box 1—The amount of sick pay the employee must in-
+should be withheld from a partial payment of $80.                    clude in income.
+
+Amounts not subject to federal income tax withhold-                  Box 2—The amount of any federal income tax withheld
+ing. The following amounts, whether paid by you or a                 from the sick pay.
+third party, aren’t wages and aren’t subject to federal in-          Box 3—The amount of sick pay subject to employee
+come tax withholding.                                                social security tax.
+ • Payments after the employee’s death. Sick pay                     Box 4—The amount of employee social security tax
+     paid to the employee’s estate or survivor at any time           withheld from the sick pay.
+     after the employee’s death isn’t subject to federal in-
+                                                                     Box 5—The amount of sick pay subject to employee
+     come tax withholding, regardless of who pays it.
+                                                                     Medicare tax.
+ • Payments attributable to employee contributions.
+                                                                     Box 6—The amount of employee Medicare tax (includ-
+     Payments, or parts of payments, attributable to em-
+                                                                     ing Additional Medicare Tax, if applicable) withheld
+     ployee contributions made to a sick pay plan with af-
+                                                                     from the sick pay.
+     ter-tax dollars aren’t subject to federal income tax
+     withholding. For more information, see the corre-               Box 12 (code J)—Any sick pay that was paid by a third
+     sponding discussion under Amounts not subject to so-            party and wasn’t includible in income (and not shown
+     cial security, Medicare, or FUTA tax, earlier in this sec-      in boxes 1, 3, and 5) because the employee contrib-
+     tion.                                                           uted to the sick pay plan. Don’t include nontaxable dis-
+                                                                     ability payments made directly to a state.
+                                                                     Box 13—Check the “Third-party sick pay” box only if
+                                                                     the amounts were paid by a third party.
+
+
+18                                                                                                 Publication 15-A (2026)
+Sick Pay Paid by Third Party                                         • Third party. The third party must include on Form 941
+                                                                        the employee part of the social security and Medicare
+The depositing and reporting rules for a third party that               taxes (and federal income tax, if any) it withheld. The
+isn’t your agent depend on whether liability has been                   third party doesn’t include on line 2 any sick pay paid
+transferred as discussed under Third party not employer’s               as a third party but does include on line 3 any federal
+agent, earlier in this section.                                         income tax withheld. In column 1 of line 5a, the third
+                                                                        party enters the total amount it paid subject to social
+  To figure the due dates and amounts of its deposits of                security taxes. This amount includes both wages paid
+employment taxes, a third party should combine:                         to its own employees and sick pay paid as a third
+                                                                        party. The third party completes column 1 of lines 5c
+ • The liability for the wages paid to its own employees,               and 5d (if applicable) in a similar manner. On line 8,
+    and                                                                 the third party subtracts the employer part of the so-
+ • The liability for payments it made to all employees of               cial security and Medicare taxes that you must pay.
+    all its clients. This doesn’t include any liability transfer-     Form 940. You, not the third party, must prepare Form
+    red to the employer.                                            940 for sick pay.
+Liability not transferred to the employer. If the third                 Form 8922, Third-Party Sick Pay Recap. The third
+party doesn’t satisfy the requirements for transferring lia-        party (or in certain cases, the employer) must file Form
+bility for FUTA tax and the employer part of the social se-         8922 to report sick pay paid by a third party for or on be-
+curity and Medicare taxes, the third party reports the sick         half of employers for whom services are normally per-
+pay on its own Form 940 and Form 941 (or Form 944). In              formed. Form 8922 doesn’t show the names of individuals
+this situation, the employer has no tax responsibilities for        who received the third-party sick pay but the total amounts
+sick pay.                                                           paid in the calendar year to all employees whose sick pay
+    The third party must deposit social security, Medicare,         wages are required to be reported on Form 8922.
+FUTA, and withheld federal income taxes using its own                   Third-party sick pay is reported on Form 8922 if the lia-
+name and EIN. The third party must give each employee               bility for the employer part of social security tax and Med-
+to whom it paid sick pay a Form W-2 by January 31 of the            icare tax has been shifted by the third party or insurer pay-
+following year. The Form W-2 must include the third par-            ing the sick pay to the employer for whom services are
+ty’s name, address, and EIN instead of the employer infor-          normally rendered. Whether the third party or employer re-
+mation.                                                             ports the sick pay on Form 8922 depends on which entity
+                                                                    is filing Forms W-2 reporting the sick pay paid to individual
+Liability transferred to the employer. Generally, if a              employees receiving the sick pay. The third party reports
+third party satisfies the requirements for transferring liabil-     the sick pay on Form 8922 if the employer is filing Forms
+ity for the employer part of the social security and Medi-          W-2 reporting the third-party sick pay under the name and
+care taxes and for the FUTA tax, the following rules apply.         EIN of the employer. However, if the third party is filing
+    Deposits. The third party must make deposits of with-           Forms W-2 with respect to the sick pay under the name
+held employee social security and Medicare taxes and                and EIN of the third party, the employer files Form 8922 re-
+withheld federal income tax using its own name and EIN.             porting the sick pay.
+You must make deposits of the employer part of the so-                  If the third party is paying all employment taxes, includ-
+cial security and Medicare taxes and the FUTA tax using             ing the employer part of social security tax and Medicare
+your name and EIN. In applying the deposit rules, your lia-         tax, with respect to the sick pay, the third party files Forms
+bility for these taxes begins when you receive the third            W-2 using its name and EIN as employer with respect to
+party’s notice of sick pay payments.                                the sick pay for each employee receiving sick pay and re-
+                                                                    ports social security and Medicare taxes and federal in-
+   Form 941 or Form 944. The third party and you must               come tax withholding on its Form 941. Neither the third
+each file Form 941 or Form 944. The discussion that fol-            party nor the employer reports the sick pay on Form 8922.
+lows only explains how to report sick pay on Form 941. If               Third parties that are agents with respect to the pay-
+you file Form 944, use the lines on that form that corre-           ment of sick pay (because they have no insurance risk)
+spond to the lines on Form 941 that are discussed here.             are required to report sick pay on Form 8922 only if the
+   Form 941, line 8, must contain a special adjusting entry         agency agreement between the employer and the agent
+for social security and Medicare taxes. These entries are           imposes the following requirements.
+required because the total tax liability for social security            The agreement must require the agent to:
+and Medicare taxes (employee and employer parts) is
+split between you and the third party.                               • Withhold and pay the employee part of social security
+                                                                        tax and Medicare tax and income tax withholding on
+ • Employer. You must include third-party sick pay on                   the sick pay, and
+    Form 941, lines 2, 5a, 5c, and 5d (if applicable). There
+    should be no sick pay entry on line 3 because the third          • Report the withheld amounts on Form 941 using the
+    party withheld federal income tax, if any. After com-               agent’s name and EIN.
+    pleting line 6, subtract on line 8 the employee part of
+    social security and Medicare taxes withheld and de-
+    posited by the third party.
+
+Publication 15-A (2026)                                                                                                        19
+     The agreement must require the employer to:              total of the net premiums for its employees’ insurance cov-
+                                                              erage, and its employees paid 30%.
+ • Pay and report the employer part of social security
+      tax and Medicare tax on a Form 941 using the em-           Social security and Medicare taxes. For social se-
+      ployer’s name and EIN and report the sick pay on        curity and Medicare tax purposes, taxable sick pay was
+      Form W-2.                                               $8,400 ($2,000 per month × 70% (0.70) = $1,400 taxable
+   Optional rule for Form W-2. You and the third party        portion per payment; $1,400 × 6 months = $8,400 total
+may choose to enter into a legally binding agreement des-     taxable sick pay). Only the six $2,000 checks received by
+ignating the third party to be your agent for purposes of     Dave from January through June are included in the cal-
+preparing Forms W-2 reporting sick pay. The agreement         culation. The check received by Dave in July (the seventh
+must specify what part, if any, of the payments under the     check) was received more than 6 months after the month
+sick pay plan is excludable from the employees’ gross in-     in which Dave last worked.
+comes because it is attributable to their contributions to       Of each $2,000 payment Dave received, 30% ($600)
+the plan. If you enter into an agreement, the third party     isn’t subject to social security and Medicare taxes be-
+prepares the actual Forms W-2, not Form 8922 as dis-          cause the plan is contributory and Dave’s after-tax contri-
+cussed above, for each employee who receives sick pay         bution is considered to be 30% of the premiums during the
+from the third party. If the optional rule is used:           3 policy years before the calendar year of the accident.
+
+ • The third party doesn’t provide you with the sick pay        FUTA tax. Of the $8,400 taxable sick pay (figured the
+      statement described next, and                           same as for social security and Medicare taxes), only
+                                                              $7,000 is subject to the FUTA tax because the FUTA tax
+ • You (not the third party) file Form 8922. Form 8922 is     contribution base limit is $7,000.
+      needed to reconcile the sick pay shown on your Forms
+      941 or Form 944.                                          Federal income tax withholding. Of each $2,000
+                                                              payment, $1,400 ($2,000 × 70% (0.70)) is subject to vol-
+   Sick pay statement. The third party must furnish you       untary federal income tax withholding. In accordance with
+with a sick pay statement by January 15 of the year follow-   Dave’s Form W-4S, $210 was withheld from each pay-
+ing the year in which the sick pay was paid. The statement    ment.
+must show the following information about each employee
+who was paid sick pay.                                           Liability transferred. For the first 6 months following
+                                                              the last month in which Dave worked, Key was liable for
+ • The employee’s name.                                       social security, Medicare, and FUTA taxes on any pay-
+ • The employee’s SSN (if social security, Medicare, or       ments that constituted taxable wages. However, Key could
+      income tax was withheld).                               have shifted the liability for the employer part of the social
+                                                              security and Medicare taxes (and for the FUTA tax) during
+ • The sick pay paid to the employee.                         the first 6 months by withholding Dave’s part of the social
+ • Any federal income tax withheld.                           security and Medicare taxes, timely depositing the taxes,
+                                                              and notifying Edgewood of the payments.
+ • Any employee part of social security tax withheld.
+                                                                 If Key shifted liability for the employer part of the social
+ • Any employee part of Medicare tax withheld.                security and Medicare taxes to Edgewood and provided
+                                                              Edgewood with a sick pay statement, Key wouldn’t pre-
+Example of Figuring and Reporting                             pare a Form W-2 for Dave. However, Key would file Form
+                                                              8922. Key and Edgewood must each prepare Forms 941.
+Sick Pay                                                      Edgewood must also report the sick pay and withholding
+                                                              for Dave on Forms W-2, W-3, and 940.
+Note: The following example is for wages paid in 2025.
+                                                                 As an alternative, the parties could have followed the
+   Dave, an employee of Edgewood Corporation, was se-         optional rule described under Optional rule for Form W-2,
+riously injured in a car accident on January 1, 2025. Da-     earlier in this section. Under this rule, Key would prepare
+ve’s last day of work was December 31, 2024. The acci-        Form W-2 even though liability for the employer part of
+dent wasn’t job related.                                      the social security and Medicare taxes had been shifted to
+                                                              Edgewood. Also, Key wouldn’t prepare a sick pay state-
+  Key, an insurance company that wasn’t an agent of the       ment, and Edgewood, not Key, would file Form 8922 re-
+employer, paid Dave $2,000 sick pay each month for 10         flecting the sick pay shown on Edgewood’s Forms 941.
+months, beginning in January 2025. Dave submitted a
+Form W-4S to Key, requesting $210 be withheld from each          Liability not transferred. If Key didn’t shift liability for
+payment for federal income tax. Dave received no pay-         the employer part of the social security and Medicare
+ments from Edgewood from January 2025 through Octo-           taxes to Edgewood, Key would prepare Forms W-2 and
+ber 2025. Dave returned to work on November 1, 2025.          W-3 as well as Forms 941 and 940. In this situation, Edge-
+                                                              wood wouldn’t report the sick pay.
+   For the policy year in which the car accident occurred,
+                                                                 Payments received after 6 months. The payments
+Dave paid a part of the premiums for coverage, and Edge-
+                                                              received by Dave in July through October aren’t subject to
+wood paid the remaining part. The plan was, therefore, a
+                                                              social security, Medicare, or FUTA tax because they were
+“contributory plan.” During the 3 policy years before the
+                                                              received more than 6 months after the last month in which
+calendar year of the accident, Edgewood paid 70% of the
+
+20                                                                                               Publication 15-A (2026)
+Dave worked (December 2024). However, Key must con-                                                  Edgewood with a sick pay statement. If the sick pay state-
+tinue to withhold federal income tax from each payment                                               ment was furnished, then Edgewood must prepare Forms
+because Dave furnished Key with a Form W-4S. Also, Key                                               W-2 and W-3.
+must prepare Forms W-2 and W-3, unless it has furnished
+                               THIRD-PARTY SICK PAY—NOT AS AN AGENT AND LIABILITY TRANSFERRED TO EMPLOYER
+                                                                                  Employer responsibilities                                           Third-party responsibilities
+ Withhold employee taxes
+        Income                                                      No                                                                    Yes, if Form W-4S is submitted
+        Social security                                             No                                                                    Yes
+        Medicare                                                    No                                                                    Yes
+ Deposit employee taxes
+         Income                                                     No                                                                    Yes—using third party EIN
+         Social security                                            No                                                                    Yes—using third party EIN
+         Medicare                                                   No                                                                    Yes—using third party EIN
+ Deposit employer taxes
+         Social security                                            Yes—using employer EIN                                                No
+         Medicare                                                   Yes—using employer EIN                                                No
+         FUTA                                                       Yes—using employer EIN                                                No
+ Report employee wages and taxes on Form 941
+         Income                                                     Report taxable wages                                                  Report tax withheld
+         Social security                                            Report taxable wages*                                                 Report taxable wages*
+         Medicare                                                   Report taxable wages*                                                 Report taxable wages*
+                                                                    * Adjustment on line 8 for employee taxes deposited by third party.   * Adjustment on line 8 for employer taxes deposited by employer.
+
+
+ Report employee wages and taxes on Form W-21
+         Income                                                     Yes                                                                   No—file Form 8922
+         Social security                                            Yes                                                                   No—file Form 8922
+         Medicare                                                   Yes                                                                   No—file Form 8922
+ 1
+     See the instructions earlier if operating under the optional rule for form W-2.
+
+                                                                                                     available at IRS.gov/irb/2013-52_IRB#RP-2013-39; Reve-
+7. Special Rules for Paying                                                                          nue Procedure 84-33, 1984-1 C.B. 502; and the General
+                                                                                                     Instructions for Forms W-2 and W-3 for procedures and
+Taxes                                                                                                reporting requirements. Form 2678 doesn’t apply to FUTA
+                                                                                                     tax reportable on Form 940 unless the employer is a home
+                                                                                                     care service recipient receiving home care services
+Common Paymaster                                                                                     through a program administered by a federal, state, or lo-
+                                                                                                     cal government agency.
+If two or more related corporations employ the same indi-
+vidual at the same time and pay this individual through a                                               Agents filing an aggregate Form 940 must file Sched-
+common paymaster that is one of the corporations, the                                                ule R (Form 940). Agents filing an aggregate Form 941
+corporations are considered to be a single employer. They                                            must file Schedule R (Form 941).
+have to pay, in total, no more in social security tax than a
+single employer would pay.                                                                           Reporting Agents
+   Each corporation must pay its own part of the employ-                                             Electronic filing of Forms 940, 941, and 944. Report-
+ment taxes and may deduct only its own part of the wa-                                               ing agents may file Forms 940, 941, and 944 electroni-
+ges. The deductions won’t be allowed unless the corpora-                                             cally. For details, see Pub. 3112, IRS e-file Application &
+tion reimburses the common paymaster for the wage and                                                Participation. For information on electronic filing of Forms
+tax payments. See Regulations section 31.3121(s)-1 for                                               940, 941, and 944, see Revenue Procedure 2007-40,
+more information. The common paymaster is responsible                                                2007-26 I.R.B. 1488, available at IRS.gov/irb/
+for filing information and tax returns and issuing Forms                                             2007-26_IRB#RP-2007-40. For more information on elec-
+W-2 with respect to wages it is considered to have paid as                                           tronic filing, go to IRS.gov/EmploymentEfile or call
+a common paymaster.                                                                                  866-255-0654.
+
+Agent With an Approved Form 2678                                                                        For more information on third-party payer arrange-
+                                                                                                     ments, including agents with an approved Form 2678, re-
+Employers and payers must use Form 2678 to request ap-                                               porting agents, and certified professional employer organi-
+proval for an agent to file returns and make deposits or                                             zations, see section 16 of Pub. 15.
+payments of their employment or other withholding taxes.
+See Revenue Procedure 2013-39, 2013-52 I.R.B. 830,
+
+Publication 15-A (2026)                                                                                                                                                                                      21
+Employee’s Portion of Taxes Paid by                            Stated pay of more than $170,385.75 in 2026. For an
+                                                               employee with stated pay of more than $170,385.75 in
+Employer                                                       2026, the portion of stated wages subject to social secur-
+   Caution: The information provided in this section           ity tax is $170,385.75 (the first $184,500 of wages ×
+doesn’t take into account an employer that chooses to pay      0.9235). The stated pay in excess of $170,385.75 isn’t
+the Additional Medicare Tax on behalf of the employee.         subject to social security tax because the tax only applies
+                                                               to the first $184,500 of wages (stated pay plus em-
+   If you pay your employee’s social security and Medi-        ployer-paid employee taxes). Enter $184,500 in box 3 of
+care taxes without deducting them from the employee’s          Form W-2. The social security tax to enter in box 4 is
+pay, you must include the amount of the payments in the        $11,439.00 ($184,500 x 0.062).
+employee’s wages for federal income tax withholding and           To figure the correct Medicare wages to enter in box 5
+social security, Medicare, and FUTA taxes. This increase       of Form W-2, subtract $170,385.75 from the stated pay.
+in the employee’s wages for your payment of the employ-        Divide the result by 0.9855 (1.0 − 0.0145) and add
+ee’s social security and Medicare taxes is also subject to     $184,500.
+employee social security and Medicare taxes. This again           For example, if stated pay is $180,000, the correct
+increases the amount of the additional taxes you must          Medicare wages are figured as follows.
+pay.                                                              $180,000 – $170,385.75 = $9,614.25
+   To figure the employee’s increased wages in this situa-        $9,614.25 ÷ 0.9855 = $9,755.71
+tion, divide the stated pay (the amount that you pay with-         $9,755.71 + $184,500 = $194,255.71
+out taking into account your payment of employee social
+                                                                  The Medicare wages are $194,255.71. Enter this
+security and Medicare taxes) by a factor for that year. This
+                                                               amount in box 5 of Form W-2. The Medicare tax to enter in
+factor is determined by subtracting from 1.0 the combined
+                                                               box 6 is $2,816.71 ($194,255.71 × 0.0145).
+employee social security and Medicare tax rate for the
+                                                                  Although these employment tax amounts aren’t actually
+year that the wages are paid. For 2026, the factor is
+                                                               withheld from the employee’s pay, report them as withheld
+0.9235 (1.0 − 0.0765). If the stated pay is more than
+                                                               on Forms 941, and pay this amount as the employer’s
+$170,385.75 (2026 social security wage base limit
+                                                               share of the social security and Medicare taxes. If the wa-
+$184,500 × 0.9235), follow the procedure described under
+                                                               ges for federal income tax withholding purposes in the
+Stated pay of more than $170,385.75 in 2026, later.
+                                                               preceding example are the same as for social security and
+Stated pay of $170,385.75 or less in 2026. For an em-          Medicare tax purposes, the correct wage amount for fed-
+ployee with stated pay of $170,385.75 or less in 2026, fig-    eral income tax withholding is $194,255.71 ($180,000 +
+ure the correct wages (wages plus employer-paid em-            $11,439.00 + $2,816.71), which is included in box 1 of
+ployee taxes) to report by dividing the stated pay by          Form W-2.
+0.9235. This will give you the wages to report in box 1 and
+                                                               Household and agricultural employees. The discus-
+the social security and Medicare wages to report in boxes
+                                                               sion above doesn’t apply to household and agricultural
+3 and 5 of Form W-2.
+                                                               employers. If you pay a household or agricultural employ-
+   On Form W-2, to figure the correct social security tax to
+                                                               ee’s social security and Medicare taxes, these payments
+enter in box 4, multiply the amount in box 3 by the social
+                                                               must be included in the employee’s wages. However, this
+security withholding rate of 6.2% and enter the result in
+                                                               wage increase due to the tax payments made for the em-
+box 4. To figure the correct Medicare tax to enter in box 6,
+                                                               ployee isn’t subject to social security or Medicare tax as
+multiply the amount in box 5 by the Medicare withholding
+                                                               discussed in this section.
+rate of 1.45% and enter the result in box 6.
+                                                               Tax deposits and Form 941 or Form 944. If you pay
+    Example. Donald Devon hires Lydia Lone for only 1
+                                                               your employee’s portion of their social security and Medi-
+week during 2026. Donald pays Lydia $500 for that week.
+                                                               care taxes rather than deducting them from their pay,
+Donald agrees to pay Lydia’s part of the social security
+                                                               you’re liable for timely depositing or paying the increased
+and Medicare taxes. To figure Lydia’s reportable wages,
+                                                               taxes associated with the wage increase. Also, report the
+Donald divides $500 by 0.9235. The result, $541.42, is
+                                                               increased wages on the appropriate lines of Form 941 for
+the amount that is reported as wages in boxes 1, 3, and 5
+                                                               the quarter during which the wages were paid or on Form
+of Form W-2. To figure the amount to report as social se-
+                                                               944 for the year during which the wages were paid.
+curity tax, Donald multiplies $541.42 by the social security
+tax rate of 6.2% (0.062). The result, $33.57, is entered in
+box 4 of Form W-2. To figure the amount to report as Med-      International Social Security
+icare tax, Donald multiplies $541.42 by the Medicare tax       Agreements
+rate of 1.45% (0.0145). The result, $7.85, is entered in
+box 6 of Form W-2. Although Donald didn’t actually with-       The United States has social security agreements, also
+hold the amounts from Lydia, Donald will report these          known as totalization agreements, with many countries
+amounts as taxes withheld on Form 941 or Form 944 and          that eliminate dual social security coverage and taxation.
+is responsible for the employer share of these taxes.          Under these agreements, employees must generally pay
+    For FUTA tax and federal income tax withholding, Ly-       social security taxes only to the country where they work.
+dia’s weekly wages are $541.42.                                Employees and employers who are subject to foreign
+
+22                                                                                              Publication 15-A (2026)
+social security taxes under these agreements are poten-              The payee’s Form W-4P stays in effect until they
+tially exempt from U.S. social security taxes, including the      change or revoke it. You must notify payees each year of
+Medicare portion. For more information, go to SSA.gov/            their right to choose not to have federal income tax with-
+international or see Pub. 519, U.S. Tax Guide for Aliens.         held or to change their previous choice.
+
+                                                                  Nonperiodic Payments—10% Default
+8. Federal Income Tax                                             Withholding Rate
+Withholding on Retirement                                         Form W-4R is used to request withholding on nonperiodic
+Payments and Annuities                                            payments. Distributions from an IRA that are payable on
+                                                                  demand are treated as nonperiodic payments.
+Generally, federal income tax withholding applies to the          Withholding on nonperiodic payments using a 2021
+taxable part of payments made from pension plans,                 or earlier Form W-4P. You must withhold at a flat 10%
+profit-sharing plans, stock bonus plans, annuity plans, cer-      rate from nonperiodic payments (but see Eligible Rollover
+tain deferred compensation plans, IRAs, and commercial            Distribution—20% Default Withholding Rate, later) unless
+annuities. Don’t withhold income taxes from amounts to-           the payee chose not to have income tax withheld (if per-
+tally exempt from tax. If part of a distribution is taxable and   mitted). A payee could’ve chosen not to have income tax
+part is nontaxable, withhold income taxes only on the part        withheld from a nonperiodic payment by submitting a
+subject to tax when known. The method and rate of with-           2021 or earlier Form W-4P (containing their correct SSN)
+holding depends on (a) the kind of payment; (b) whether           and checking the box on line 1. Generally, the choice not
+the payments are to be delivered outside the United               to have federal income tax withheld applies to any later
+States and its territories; and (c) whether the payee is a        payment from the same plan. A payee couldn’t use line 2
+nonresident alien individual, a nonresident alien benefi-         for nonperiodic payments; they may have used line 3 to
+ciary, or a foreign estate. Qualified distributions from Roth     specify an additional amount that they wanted withheld.
+IRAs and Roth 401(k) plans are nontaxable and, therefore,            If a payee submitted a Form W-4P that didn’t contain
+not subject to withholding. See Payments Outside the Uni-         their correct SSN, you can’t honor their request not to
+ted States and Payments to Foreign Persons, later in this         have income tax withheld and you must withhold 10% of
+section, for special withholding rules that apply to pay-         the payment for federal income tax
+ments outside the United States and payments to foreign
+persons.                                                          Withholding on nonperiodic payments using a 2022
+                                                                  or later Form W-4R. The default withholding rate is 10%,
+  Federal income tax must be withheld from eligible roll-         but Form W-4R allows a payee to choose a different rate
+over distributions. See Eligible Rollover Distribution—20%        of withholding by entering a rate between 0% and 100%
+Default Withholding Rate, later in this section.                  on Form W-4R, line 2. However, the payee can’t choose a
+                                                                  rate of less than 10% for payments to be delivered outside
+Periodic Payments                                                 the United States and its territories. If a payee submits a
+                                                                  Form W-4R that doesn’t contain their correct SSN, you
+Periodic payments are those made in installments at regu-         can’t honor their request to have income tax withheld at a
+lar intervals over a period of more than 1 year. They may         rate of less than 10% and you must withhold 10% of the
+be paid annually, quarterly, monthly, etc. Withholding from       payment for federal income tax.
+periodic payments of a pension or annuity is generally fig-
+ured in the same manner as withholding from wages.                Eligible Rollover Distribution—20%
+Form W-4P is used to request withholding on periodic
+payments. See Pub. 15-T for more information on how to
+                                                                  Default Withholding Rate
+withhold on periodic payments.                                    Form W-4R is used to request withholding on eligible roll-
+    Tip: Consider advising payees to use the IRS Tax              over distributions. Eligible rollover distributions include
+Withholding Estimator, available at IRS.gov/W4App, when           distributions from eligible retirement plans (other than
+completing Form W-4P if they have social security, divi-          IRAs), such as qualified plans, section 401(k) plans, sec-
+dend, capital gain, or business income; are subject to Ad-        tion 457(b) plans maintained by a governmental employer,
+ditional Medicare Tax or Net Investment Income Tax; or re-        section 403(a) annuity plans, or section 403(b) tax-shel-
+ceive these payments or pension and annuity payments              tered annuities that are eligible to be rolled over tax free to
+for only part of the year.                                        an IRA or another eligible retirement plan.
+
+   There are some kinds of periodic payments for which            Withholding on eligible rollover distributions using a
+the payee can’t use Form W-4P because they are already            2021 or earlier Form W-4P. Eligible rollover distributions
+defined as wages subject to federal income tax withhold-          are subject to a flat 20% withholding rate. The 20% with-
+ing. These include retirement pay for service in the U.S.         holding rate is required and a payee can’t choose to have
+Armed Forces and payments from certain NQDC plans
+and deferred compensation plans of exempt organizations
+described in section 457.
+
+Publication 15-A (2026)                                                                                                       23
+less federal income tax withheld from eligible rollover dis-       Statement of Income Tax Withheld
+tributions. A payee that wanted an additional amount with-
+held would’ve requested the additional amount on line 3 of         By January 31 of the next year, you must furnish a state-
+a 2021 or earlier Form W-4P.                                       ment on Form 1099-R, Distributions From Pensions, An-
+                                                                   nuities, Retirement or Profit-Sharing Plans, IRAs, Insur-
+Withholding on eligible rollover distributions using a
+                                                                   ance Contracts, etc., showing the total amount of the
+2022 or later Form W-4R. The default withholding rate is
+                                                                   payee’s pension or annuity payments and the total federal
+20%, but Form W-4R allows a payee to choose a rate of
+                                                                   income tax you withheld during the prior year. Report in-
+withholding that is greater than 20% on Form W-4R, line 2.
+                                                                   come tax withheld on Form 945, Annual Return of With-
+However, the payee can’t choose a rate of less than 20%.
+                                                                   held Federal Income Tax, not on Forms 941 or Form 944.
+Exceptions. Distributions that are (a) qualifying “hard-              If the payee is a foreign person who has provided you
+ship” distributions; and (b) distributions required by federal     with Form W-8BEN, you must instead furnish a statement
+law, such as required minimum distributions, aren’t subject        to the payee on Form 1042-S, Foreign Person’s U.S.
+to the mandatory 20% federal income tax withholding.               Source Income Subject to Withholding, by March 15 for
+See Pub. 505 for details. Also, see Nonperiodic Pay-               the prior year. Report federal income tax withheld on Form
+ments—10% Default Withholding Rate, earlier. You                   1042, Annual Withholding Tax Return for U.S. Source In-
+shouldn’t withhold federal income tax if the entire distribu-      come of Foreign Persons.
+tion is transferred in a direct rollover to a traditional IRA or
+another eligible retirement plan.
+                                                                   Substitute Submissions of Form
+Payments Outside the United States                                 W-4R
+and Payments to Foreign Persons                                    General requirements for any system set up to electroni-
+                                                                   cally receive a Form W-4R are discussed earlier under
+Generally, if a payee is a U.S. citizen or a resident alien,
+                                                                   Electronic submission of Forms W-4R, W-4S, and W-4V.
+the payee can’t choose not to have federal income tax
+                                                                   This section provides specific requirements for substitute
+withheld on periodic payments (or choose a rate of less
+                                                                   submissions of Form W-4R. For payers using electronic or
+than 10% for nonperiodic payments) to be delivered out-
+                                                                   paper substitutes for Form W-4R, substitute forms for the
+side the United States and its territories.
+                                                                   2026 Form W-4R incorporating all changes made to the
+   Don’t use Form W-4P or Form W-4R for payments to                2026 Form W-4R and complying with the guidelines provi-
+nonresident aliens, nonresident alien beneficiaries, or for-       ded here must be in use by the later of January 1, 2026, or
+eign estates. In the absence of a treaty exemption, non-           30 days after the IRS releases the final version of the 2026
+resident aliens, nonresident alien beneficiaries, and for-         Form W-4R.
+eign estates are generally subject to a 30% withholding
+tax under section 1441 on the taxable portion of a periodic        Electronic Substitute to Form W-4R
+or nonperiodic pension or annuity payment that is from
+U.S. sources. However, many tax treaties provide that pri-         There are several specific requirements for electronic sys-
+vate pensions and annuities are exempt from withholding            tems set up as a substitute to paper Forms W-4R that are
+and tax. Also, payments from certain pension plans are             in addition to those described earlier under Electronic
+exempt from withholding even if no tax treaty applies. See         submission of Forms W-4R, W-4S, and W-4V. Electronic
+Pub. 515 and Pub. 519. A foreign person should submit              systems must exactly replicate the text from the face of the
+Form W-8BEN, Certificate of Foreign Status of Beneficial           paper Form W-4R between lines 1 and 2, with the excep-
+Owner for United States Tax Withholding and Reporting              tion that electronic systems that are being used exclu-
+(Individuals), to you before receiving any payments. The           sively for nonperiodic payments may omit the second bul-
+Form W-8BEN must contain the foreign person’s taxpayer             let, and systems that are being used exclusively for
+identification number (TIN) to support a withholding ex-           eligible rollover distributions may omit the first bullet. Elec-
+emption. A TIN for this purpose means a U.S. TIN (SSN or           tronic systems must also exactly replicate the text on line 2
+individual taxpayer identification number (ITIN)). However,        and the 2026 Marginal Rate Tables (inclusive of all related
+for a claim based on a tax treaty, a foreign TIN may be            text above and within the tables) as they appear after the
+substituted for a U.S. TIN.                                        paper Form W-4R. An electronic substitute to Form W-4R
+                                                                   can provide a link to a web page with the 2026 Marginal
+   Special rules may apply to nonresident aliens who relin-
+                                                                   Rate Tables, inclusive of all related text on the first page of
+quished U.S. citizenship or ceased to be long-term resi-
+                                                                   the W-4R starting with the text “2026 Marginal Rate Ta-
+dents of the United States after June 16, 2008. For more
+                                                                   bles,” as well as the applicable Specific Instructions, start-
+information, see section 5 of Notice 2009-85, 2009-45
+                                                                   ing with “Suggestion for determining withholding,” rather
+I.R.B.      598,        available       at      IRS.gov/irb/
+                                                                   than providing the tables (and related first page text)
+2009-45_IRB#NOT-2009-85. Also, see Form W-8CE, No-
+                                                                   themselves, but the link must be immediately below line 2
+tice of Expatriation and Waiver of Treaty Benefits.
+                                                                   on the electronic substitute form and be preceded by the
+                                                                   following text: “The link below will take you to the 2026
+                                                                   Marginal Rate Tables. You may use these tables to help
+                                                                   you select the appropriate withholding rate for this
+
+24                                                                                                    Publication 15-A (2026)
+payment or distribution. Instructions on how to best use          to electronic substitutes to Form W-4R, except where
+them are included.”                                               those guidelines apply only in the context of electronic
+                                                                  substitutes (for example, instructions concerning pop-ups
+    No pop-ups or hoverboxes are permitted, and if the            and hoverboxes). Paper substitute forms must include the
+electronic system has toggles for those steps that limit the      instructions for Form W-4R and the 2026 Marginal Rate
+amount of text that is viewable, the toggles must be off as       Tables rather than providing a web address to the instruc-
+the default. If the electronic system places steps on differ-     tions on IRS.gov.
+ent pages, users must be required to go to each page be-
+fore they may electronically sign the form. The electronic
+system must also include a hyperlink to Form W-4R on
+IRS.gov or include the general and specific instructions in
+                                                                  How To Get Tax Help
+their entirety in the electronic system interface itself (that    If you have questions about a tax issue; need help prepar-
+is, inclusion of only some of this information requires a link    ing your tax return; or want to download free publications,
+to the form). Specific references on Form W-4R to                 forms, or instructions, go to IRS.gov to find resources that
+“page 2” of Form W-4R should be linked to where the in-           can help you right away.
+formation is located.
+                                                                  Tax reform. Tax reform legislation impacting federal
+Requiring an SSN and other personal information al-               taxes, credits, and deductions was enacted in P.L. 119-21.
+ready stored in payer’s electronic system. If you elec-           Go to IRS.gov/OBBB for more information and updates on
+tronically store payee personal information, including            how this legislation affects your taxes.
+name, address, and SSN, and accept withholding elec-
+tions through an account specifically tied to the payee, you      Preparing and filing your tax return. Go to IRS.gov/
+need not require the payee to submit this personal infor-         EmploymentEfile for more information on filing your em-
+mation again when completing an electronic substitute, as         ployment tax returns electronically.
+long as the account where the election is being made is
+directly or indirectly linked to the electronically stored per-   Getting answers to your tax questions. On IRS.gov,
+sonal information.                                                you can get up-to-date information on current events and
+                                                                  changes in tax law.
+Telephonic submissions of Form W-4R. Payers may
+provide for telephonic submissions of Form W-4R. Use               • IRS.gov/Help: A variety of tools to help you get an-
+                                                                      swers to some of the most common tax questions.
+one of the following three scripts below depending on the
+situation of the payee.                                            • IRS.gov/Forms: Find forms, instructions, and publica-
+                                                                      tions. You will find details on the most recent tax
+    Nonperiodic distributions to be made to payees                    changes and interactive links to help you find answers
+within the United States and its territories. "The de-                to your questions.
+fault withholding rate is 10%. You can choose to have a
+different rate—including any rate from zero to 100%. You           • You may also be able to access tax information in your
+can also go to Form W-4R, found online at IRS.gov/                    e-filing software.
+FormW4R, for further instructions and a rate table that
+helps you choose a rate that is appropriate for your tax sit-     Need someone to prepare your tax return? There are
+uation."                                                          various types of tax return preparers, including enrolled
+                                                                  agents, certified public accountants (CPAs), accountants,
+    Nonperiodic distributions to be made to payees                and many others who don’t have professional credentials.
+outside the United States and its territories. "The de-           If you choose to have someone prepare your tax return,
+fault withholding rate is 10%. You can choose to have a           choose that preparer wisely. A paid tax preparer is:
+different rate, but you generally can’t choose a rate of less
+than 10% for payments to be delivered outside the United
+                                                                   • Primarily responsible for the overall substantive accu-
+                                                                      racy of your return,
+States and its territories. You can also go to Form W-4R,
+found online at IRS.gov/FormW4R, for further instructions          • Required to sign the return, and
+and a rate table that helps you choose a rate that is appro-       • Required to include their preparer tax identification
+priate for your tax situation."                                       number (PTIN).
+   Eligible rollover distributions. "The default with-
+holding rate is 20%. You can choose a rate greater than              Caution: Although the tax preparer always signs the
+20%, but you may not choose a lower rate. You can also            return, you’re ultimately responsible for providing all the in-
+go to Form W-4R, found online at IRS.gov/FormW4R, for             formation required for the preparer to accurately prepare
+further instructions and a rate table that helps you choose       your return and for the accuracy of every item reported on
+a rate that is appropriate for your tax situation."               the return. Anyone paid to prepare tax returns for others
+                                                                  should have a thorough understanding of tax matters. For
+                                                                  more information on how to choose a tax preparer, go to
+Paper Substitute to Form W-4R                                     Tips for Choosing a Tax Preparer on IRS.gov.
+When providing paper substitute forms for Form W-4R,              Employers can register to use Business Services On-
+you should generally follow the same guidelines that apply        line. The SSA offers online service at SSA.gov/employer
+
+Publication 15-A (2026)                                                                                                       25
+for fast, free, and secure W-2 filing options to CPAs, ac-     structions (including the Pub. 15-A) on mobile devices as
+countants, enrolled agents, and individuals who process        eBooks at IRS.gov/eBooks.
+Form W-2, Wage and Tax Statement; and Form W-2c,                  IRS eBooks have been tested using Apple’s iBooks for
+Corrected Wage and Tax Statement.                              iPad. Our eBooks haven’t been tested on other dedicated
+                                                               eBook readers, and eBook functionality may not operate
+Business tax account. If you are a sole proprietor, a          as intended.
+partnership, an S corporation, a C corporation, or a sin-
+gle-member limited liability company (LLC), you can view       Get a transcript of your return. You can now access
+your tax information on record with the IRS and do more        Form 940, Form 941, Form 943, Form 944, and Form 945
+with a business tax account. Go to IRS.gov/                    return transcripts for tax years 2023 and later using your
+BusinessAccount for more information.                          IRS business tax account. For more information, go to
+                                                               IRS.gov/BusinessTranscript. To access your IRS business
+IRS social media. Go to IRS.gov/SocialMedia to see the         tax account, go to IRS.gov/BusinessAccount.
+various social media tools the IRS uses to share the latest
+information on tax changes, scam alerts, initiatives, prod-    Using direct deposit. The safest and easiest way to re-
+ucts, and services. At the IRS, privacy and security are our   ceive a tax refund is to e-file and choose direct deposit,
+highest priority. We use these tools to share public infor-    which securely and electronically transfers your refund di-
+mation with you. Don’t post your identification number         rectly into your financial account. Direct deposit also
+(EIN or SSN) or other confidential information on social       avoids the possibility that your check could be lost, stolen,
+media sites. Always protect your identity when using any       destroyed, or returned undeliverable to the IRS. If you
+social networking site.                                        don’t have a bank account, go to IRS.gov/DirectDeposit
+   The following IRS YouTube channels provide short, in-       for more information on where to find a bank or credit un-
+formative videos on various tax-related topics in English,     ion that can open an account online.
+Spanish, and ASL.
+                                                               Reporting and resolving your tax-related identity
+ • Youtube.com/irsvideos.                                      theft issues.
+ • Youtube.com/irsvideosmultilingua.                            • Tax-related identity theft happens when someone
+ • Youtube.com/irsvideosASL.                                       steals your personal information to commit tax fraud.
+                                                                   Your taxes can be affected if your EIN is used to file a
+Online tax information in other languages. You can                 fraudulent return or to claim a refund or credit.
+find information on IRS.gov/MyLanguage if English isn’t
+your native language.                                           • The IRS doesn’t initiate contact with taxpayers by
+                                                                   email, text messages (including shortened links), tele-
+Over-the-Phone Interpreter (OPI) Service. The IRS of-              phone calls, or social media channels to request or
+fers the OPI Service to taxpayers needing language inter-          verify personal or financial information. This includes
+pretation. The OPI Service is available at Taxpayer Assis-         requests for personal identification numbers (PINs),
+tance Centers (TACs), most IRS offices, and every                  passwords, or similar information for credit cards,
+Volunteer Income Tax Assistance (VITA) and Tax Counsel-            banks, or other financial accounts.
+ing for the Elderly (TCE) tax return site. This service is      • Go to IRS.gov/IdentityTheft, the IRS Identity Theft
+available in Spanish, Mandarin, Cantonese, Korean, Viet-           Central webpage, for information on identity theft and
+namese, Russian, and Haitian Creole.                               data security protection for taxpayers, tax professio-
+                                                                   nals, and businesses. If your EIN has been lost or sto-
+Accessibility Helpline available for taxpayers with                len or you suspect you’re a victim of tax-related iden-
+disabilities. Taxpayers who need information about ac-             tity theft, you can learn what steps you should take.
+cessibility services can call 833-690-0598. The Accessi-
+bility Helpline can answer questions related to current and    Making a tax payment. The IRS recommends paying
+future accessibility products and services available in al-    electronically whenever possible. Options to pay electroni-
+ternative media formats (for example, braille-ready, large     cally are included in the list below. Payments of U.S. tax
+print, audio, etc.). The Accessibility Helpline doesn’t have   must be remitted to the IRS in U.S. dollars. Digital assets
+access to your IRS account. For help with tax law, refunds,    are not accepted. Go to IRS.gov/Pay for information on
+or account-related issues, go to IRS.gov/LetUsHelp.            how to make a payment using any of the following options.
+Disasters. Go to IRS.gov/DisasterRelief to review the           • IRS Direct Pay: Pay taxes from your bank account. It’s
+available disaster tax relief.                                     free and secure, and no sign-in is required. You can
+                                                                   change or cancel within 2 days of scheduled payment.
+Getting tax forms and publications. Go to IRS.gov/
+Forms to view, download, or print most of the forms, in-
+                                                                • Debit Card, Credit Card, or Digital Wallet: Choose an
+                                                                   approved payment processor to pay online or by
+structions, and publications you may need. Or you can go
+                                                                   phone.
+to IRS.gov/OrderForms to place an order.
+                                                                • Electronic Funds Withdrawal: Schedule a payment
+Getting tax publications and instructions in eBook                 when filing your federal taxes using tax return prepara-
+format. Download and view most tax publications and in-            tion software or through a tax professional.
+
+
+26                                                                                               Publication 15-A (2026)
+ • Electronic Federal Tax Payment System: This is the          The Taxpayer Advocate Service (TAS)
+   best option for businesses. Enrollment is required.
+                                                               Is Here To Help You
+ • Check or Money Order: Mail your payment to the ad-
+   dress listed on the notice or instructions.                 What Is the Taxpayer Advocate Service?
+ • Cash: You may be able to pay your taxes with cash at        The Taxpayer Advocate Service (TAS) is an independent
+   a participating retail store.                               organization within the Internal Revenue Service (IRS).
+ • Same-Day Wire: You may be able to do same-day               TAS helps taxpayers resolve problems with the IRS,
+   wire from your financial institution. Contact your finan-   makes administrative and legislative recommendations to
+   cial institution for availability, cost, and time frames.   prevent or correct the problems, and protects taxpayer
+                                                               rights. We work to ensure that every taxpayer is treated
+   Note: The IRS uses the latest encryption technology to      fairly and that you know and understand your rights under
+ensure that the electronic payments you make online, by        the Taxpayer Bill of Rights. We are Your Voice at the IRS.
+phone, or from a mobile device using the IRS2Go app are
+safe and secure. Paying electronically is quick and easy.      How Can TAS Help Me?
+What if I can’t pay now? Go to IRS.gov/Pay for more in-        TAS can help you resolve problems that you haven’t been
+formation about your options.                                  able to resolve with the IRS on your own. Always try to re-
+ • Apply for an online payment agreement (IRS.gov/             solve your problem with the IRS first, but if you can’t, then
+   OPA) to meet your tax obligation in monthly install-        come to TAS. Our services are free.
+   ments if you can’t pay your taxes in full today. Once        • TAS helps all taxpayers (and their representatives), in-
+   you complete the online process, you will receive im-           cluding individuals, businesses, and exempt organiza-
+   mediate notification of whether your agreement has              tions. You may be eligible for TAS help if your IRS
+   been approved.                                                  problem is causing financial difficulty, if you’ve tried
+ • Use the Offer in Compromise Pre-Qualifier to see if             and been unable to resolve your issue with the IRS, or
+   you can settle your tax debt for less than the full             if you believe an IRS system, process, or procedure
+   amount you owe. For more information on the Offer in            just isn’t working as it should.
+   Compromise program, go to IRS.gov/OIC.                       • To get help any time with general tax topics, visit
+                                                                   www.TaxpayerAdvocate.IRS.gov. The site can help
+Understanding an IRS notice or letter you’ve re-                   you with common tax issues and situations, such as
+ceived. Go to IRS.gov/Notices to find additional informa-          what to do if you make a mistake on your return or if
+tion about responding to an IRS notice or letter.                  you get a notice from the IRS.
+IRS Document Upload Tool. You may be able to use                • TAS works to resolve large-scale (systemic) problems
+the Document Upload Tool to respond digitally to eligible          that affect many taxpayers. You can report systemic is-
+IRS notices and letters by securely uploading required             sues at www.IRS.gov/SAMS. (Be sure not to include
+documents online through IRS.gov. For more information,            any personal identifiable information.)
+go to IRS.gov/DUT.
+                                                               How Do I Contact TAS?
+Contacting your local TAC. Keep in mind, many ques-
+tions can be answered on IRS.gov without visiting a TAC.       TAS has offices in every state, the District of Columbia,
+Go to IRS.gov/LetUsHelp for the topics people ask about        and Puerto Rico. To find your local advocate’s number:
+most. If you still need help, TACs provide tax help when a
+tax issue can’t be handled online or by phone. All TACs         • Go to www.TaxpayerAdvocate.IRS.gov/Contact-Us,
+now provide service by appointment, so you’ll know in ad-       • Check your local directory, or
+vance that you can get the service you need without long
+                                                                • Call TAS toll free at 877-777-4778.
+wait times. Before you visit, go to IRS.gov/TAC to find the
+nearest TAC and to check hours, available services, and
+appointment options. Or, on the IRS2Go app, under the
+                                                               What Are My Rights as a Taxpayer?
+Stay Connected tab, choose the Contact Us option and           The Taxpayer Bill of Rights describes ten basic rights that
+click on “Local Offices.”                                      all taxpayers have when dealing with the IRS. Go to
+  ————————————————————————                                     www.TaxpayerAdvocate.IRS.gov/Taxpayer-Rights              for
+                                                               more information about the rights, what they mean to you,
+   Below is a message to you from the Taxpayer Advocate        and how they apply to specific situations you may encoun-
+Service, an independent organization established by Con-       ter with the IRS. TAS strives to protect taxpayer rights and
+gress.                                                         ensure the IRS is administering the tax law in a fair and
+                                                               equitable way.
+
+
+
+
+Publication 15-A (2026)                                                                                                    27
+                     To help us develop a more useful index, please let us know if you have ideas for index entries.
+Index                See “Comments and Suggestions” in the “Introduction” for the ways you can reach us.
+
+                                         Employee's taxes paid by employer 22      Nonqualified plans 14
+A                                        Employees:
+Additional Medicare Tax 18                 Common-law rules 6                      O
+Agents, reporting 21                       Industry examples 7                     Officer of corporation 5
+Agricultural workers 5                     Statutory 5                             Outplacement services 12
+Annuity payments 23                      Employees defined 4
+Assistance (See Tax help)                Employees misclassification 6             P
+Awards, employee achievement 11          Excessive termination payments (golden
+                                           parachute) 13                           Pension payments 23
+                                         Exempt organizations 9                    Periodic payments 23
+B                                                                                  Publications (See Tax help)
+Back pay 12                              F
+Below-market rate loans 13
+                                         Fellowship payments 12
+                                                                                   R
+                                         Form 8922 19                              Real estate agents 6
+C                                        Form W-2, electronic filing 3             Religious exemptions 10
+Common paymaster 21                      Form W-4P 2, 23                           Reporting agents 21
+Common-law employees 4                   Form W-4R 2, 23
+Common-law rules 6                                                                 S
+Corporate officers 5                     G                                         Scholarship payments 12
+                                         Golden parachute 13                       Sick pay 15
+D                                                                                  SIMPLE retirement plans 15
+Deferred compensation plans,             I                                         Simplified employee pension 14
+   nonqualified 14                                                                 Statutory employees 5
+Direct sellers 5                         Idle time 12
+                                                                                   Statutory nonemployees 5
+Director of corporation 5                Independent contractors 4
+                                                                                   Substitute Form W-4R 24
+                                         Interest-free loans 13
+                                                                                   Supplemental unemployment benefits 12
+E                                        International social security
+                                            agreements 22
+Electronic Form W-2 3                                                              T
+Electronic Forms W-4 and W-4P 3          L                                         Tax help 25
+Electronic Forms W-4R, W-4S, and                                                   Tax-exempt organizations 9
+   W-4V 3                                Leave sharing plans 13
+                                         Loans, interest-free or below-market      Tax-sheltered annuities 14
+Eligible rollover distributions 23                                                 Technical service specialists 6
+                                           rate 13
+Employee achievement awards 11                                                     Third-party sick pay 19
+Employee or contractor:                                                            Third-party sick pay recap 19
+   Attorney 9
+                                         M
+                                                                                   Trump accounts 2, 15
+   Automobile industry 8                 Ministers 10
+   Building industry 7                   Misclassification of employees 6
+                                                                                   W
+   Computer industry 8                   Moving expense reimbursement 1
+   Salesperson 9                                                                   Withholding:
+   Taxicab driver 9                      N                                           Idle time payments 12
+   Trucking industry 8                                                               Sick pay 17
+                                         Nonperiodic payments 23
+
+
+
+
+28                                                                                               Publication 15-A (2026)
+

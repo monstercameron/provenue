@@ -1,0 +1,540 @@
+                                              67380                          Federal Register / Vol. 91, No. 205 / Monday, October 26, 2026 / Notices
+
+                                                                                                                                                                                                           Average
+                                                                                                                                                                                Average                 wait time in
+                                                                                                                                Average                    Estimated                                                             Total annual
+                                                                                                                                                                              theoretical                field office
+                                                                              Number of             Frequency of              burden per                  total annual                                                           opportunity
+                                              Method of completion                                                                                                            hourly cost                     or
+                                                                             respondents              response                 response                      burden                                                                  cost
+                                                                                                                                                                                amount                   teleservice
+                                                                                                                               (minutes)                     (hours)                                                             (dollars) ***
+                                                                                                                                                                               (dollars) *                  center
+                                                                                                                                                                                                        (minutes) **
+
+                                              REDE Field Office
+                                               Interview ...............               31,915                        1                        18                   9,575                * 33.54                       ** 11          *** 517,388
+                                              SCE Field Office
+                                               Interview ...............                1,531                        1                        18                    459                 * 33.54                       ** 11           *** 24,820
+
+                                                   Totals ................            179,473   ........................   ........................               53,701   ........................   ........................     *** 1,986,709
+                                                 * We based this figure on an average U.S. citizen’s hourly salary ($33.54), as reported by Bureau of Labor Statistics data (Occupational Em-
+                                              ployment and Wage Statistics).
+                                                 ** We based this 11-minute figure on average October 2026 wait times (specifically, the arithmetic mean of a 20-minute field-office wait time
+                                              and a 1-minute wait time for a call to be picked up automatically by our systems and then routed to an SSA technician. Both the 20-minute and
+                                              1-minute figures are themselves averages captured by management information data and posted on our public-facing website, Social Security
+                                              performance | SSA). As the figures fluctuate, the actual wait times may differ slightly from the averages reported here. We will update these fig-
+                                              ures periodically to reflect the most accurate available data. We did not include an in-office wait time for the paper form, as respondents only
+                                              mail it in; therefore, they do not experience any wait time.
+                                                 *** This figure does not represent actual costs that SSA is imposing on individuals; rather, these are theoretical opportunity costs for the addi-
+                                              tional time respondents will spend to complete the information collection. There is no actual charge to respondents to complete the information
+                                              collection.
+
+
+                                              Mark Steffensen,                                              under title XVI of the Act will be $1,029                              below) after 2027 and $5,660 for those
+                                              General Counsel, Chief of Law, Policy and                     for an eligible individual; $1,544 for an                              who attain NRA in 2027.
+                                              Legislative Affairs, Social Security                          eligible individual with an eligible                                      (3) The dollar amounts (bend points)
+                                              Administration.                                               spouse; and $516 for an essential                                      used in the primary insurance amount
+                                              [FR Doc. 2026–21797 Filed 10–23–26; 8:45 am]                  person.                                                                (PIA) formula for workers who become
+                                              BILLING CODE 4191–02–P                                           (2) The special benefit amount under                                eligible for benefits or who die before
+                                                                                                            title VIII of the Act for certain World                                becoming eligible, in 2027, will be
+                                                                                                            War II (WWII) veterans will be $771.75                                 $1,340 and $8,077.
+                                              SOCIAL SECURITY ADMINISTRATION                                for 2027.                                                                 (4) The bend points used in the
+                                              [Docket No. SSA–2026–1024]                                       (3) The student earned income                                       formula for computing maximum family
+                                                                                                            exclusion under title XVI of the Act will                              benefits for workers who become
+                                              Cost-of-Living Increase and Other                             be $2,500 per month in 2027, but not                                   eligible for retirement benefits, or who
+                                              Determinations for 2027                                       more than $10,080 for all of 2027.                                     die before becoming eligible, in 2027,
+                                                                                                               (4) The dollar fee limit for services                               will be $1,712, $2,471, and $3,223.
+                                              AGENCY: Social Security Administration                                                                                                  (5) The taxable earnings a person
+                                              (SSA).                                                        performed as a representative payee will
+                                                                                                            be $59 per month ($110 per month in                                    must have in 2027 to be credited with
+                                              ACTION: Notice.                                                                                                                      a quarter of coverage will be $1,970.
+                                                                                                            the case of a beneficiary who is
+                                                                                                            determined to be disabled, has an                                         (6) The ‘‘old-law’’ contribution and
+                                              SUMMARY: Under title II of the Social
+                                                                                                            alcoholism or drug addiction condition,                                benefit base under title II of the Act will
+                                              Security Act (Act), there will be a 3.6                                                                                              be $142,800 for 2027.
+                                              percent cost-of-living increase in Social                     and is incapable of managing benefits)
+                                                                                                                                                                                      (7) The monthly amount of earnings
+                                              Security benefits effective December                          in 2027.
+                                                                                                                                                                                   deemed to constitute substantial gainful
+                                              2026. In addition, the national average                          (5) The assessment (or ‘‘user fee’’)                                activity (SGA) for statutorily blind
+                                              wage index for 2025 is $72,800.33. The                        dollar limit on the administrative cost                                people under title II of the Act will be
+                                              cost-of-living increase and national                          charged when the agency pays                                           $2,950 in 2027. The corresponding
+                                              average wage index affect other program                       authorized representative fees and                                     amount of earnings for non-blind people
+                                              parameters as described below.                                court-awarded attorney fees directly out                               with a determined disability under titles
+                                              FOR FURTHER INFORMATION CONTACT:                              of a claimant’s past due benefits will be                              II and XVI of the Act will be $1,770.
+                                              Kathleen K. Sutton, Actuarial Services,                       $128, beginning in December 2026.                                         (8) The earnings threshold
+                                              Social Security Administration, 6401                             The national average wage index for                                 establishing a month as a part of a trial
+                                              Security Boulevard, Baltimore, MD                             2025 is $72,800.33. This index affects                                 work period will be $1,270 for 2027.
+                                              21235, (410) 965–3000. Information                            the following amounts:                                                    (9) Coverage thresholds for 2027 will
+                                              relating to this announcement is                                 (1) The Old-Age, Survivors, and                                     be $3,100 for domestic workers and
+                                              available at www.ssa.gov/oact/cola/                           Disability Insurance (OASDI)                                           $2,700 for election officials and election
+                                              index.html. For information on                                contribution and benefit base will be                                  workers.
+                                              eligibility or claiming benefits, visit                       $192,300 for remuneration paid in 2027                                    According to section 215(i)(2)(D) of
+                                              www.ssa.gov or call 1–800–772–1213                            and self-employment income earned in                                   the Act, we must publish the benefit
+                                              (TTY 1–800–325–0778).                                         tax years beginning in 2027.                                           increase percentage and the revised
+
+
+
+
+khammond on DSK9W7S144PROD with NOTICE
+                                              SUPPLEMENTARY INFORMATION: Because of                            (2) The monthly exempt amounts                                      table of ‘‘special minimum’’ benefits
+                                              the 3.6 percent cost-of-living increase,                      under the OASDI retirement earnings                                    within 45 days after the close of the
+                                              the following items will increase for                         test for tax years ending in calendar year                             third calendar quarter of 2026.
+                                              2027:                                                         2027 will be $2,130 for beneficiaries                                     We must also publish the following
+                                                 (1) The maximum Federal                                    who will attain their Normal Retirement                                by November 1: the national average
+                                              Supplemental Security Income (SSI)                            Age (NRA) (defined in the Retirement                                   wage index for 2025 (215(a)(1)(D)), the
+                                              monthly payment amounts for 2027                              Earnings Test Exempt Amounts section                                   OASDI fund ratio for 2026 (section
+
+
+                                         VerDate Sep<11>2014     18:19 Oct 23, 2026    Jkt 271001    PO 00000      Frm 00119       Fmt 4703           Sfmt 4703   E:\FR\FM\26OCN1.SGM          26OCN1
+                                                                           Federal Register / Vol. 91, No. 205 / Monday, October 26, 2026 / Notices                                                 67381
+
+                                              215(i)(2)(C)(ii)), the OASDI contribution               Therefore, we compute the increase in                 age 62) occurred before 2027, benefits
+                                              and benefit base for 2027 (section                      the CPI from the third quarter of 2025                will increase by 3.6 percent beginning
+                                              230(a)), the earnings required to be                    to the third quarter of 2026.                         with benefits for December 2026, which
+                                              credited with a quarter of coverage in                     Section 215(i)(1) of the Act states that           are payable in January 2027. For those
+                                              2027 (section 213(d)(2)), the monthly                   the CPI for a cost-of-living computation              first eligible after 2026, the 3.6 percent
+                                              exempt amounts under the Social                         quarter is the arithmetic mean of this                increase will not apply.
+                                              Security retirement earnings test for                   index for the 3 months in that quarter.                  For eligibility after 1978, we
+                                              2027 (section 203(f)(8)(A)), the formula                In accordance with 20 CFR 404.275, we                 determine benefits using a formula
+                                              for computing a PIA for workers who                     round the arithmetic mean, if necessary,              provided by the Social Security
+                                              first become eligible for benefits or die               to the nearest 0.001. The CPI for each                Amendments of 1977 (Pub. L. 95–216),
+                                              in 2027 (section 215(a)(1)(D)), and the                 month in the quarter ending September                 as described later in this notice.
+                                              formula for computing the maximum                       30, 2025, the last computation quarter,                  For eligibility before 1979, we
+                                              benefits payable to the family of a                     is: for July 2025, 316.349; for August                determine benefits by using a benefit
+                                              worker who first becomes eligible for                   2025, 317.306; and for September 2025,                table. The table is available at
+                                              old-age benefits or dies in 2027 (section               318.139. The arithmetic mean for the                  www.ssa.gov/oact/ProgData/
+                                              203(a)(2)(C)).                                          calendar quarter ending September 30,                 tableForm.html or by writing to: Social
+                                                                                                      2025, is 317.265. The CPI for each                    Security Administration, Congressional
+                                              Cost-of-Living Increases                                month in the quarter ending September                 and Public Inquiries, 6401 Security
+                                              General                                                 30, 2026, is: for July 2026, 327.104; for             Boulevard, Baltimore, MD 21235.
+                                                                                                      August 2026, 328.481; and for                            Section 215(i)(2)(D) of the Act
+                                                 The cost-of-living increase is 3.6                   September 2026, 330.654. The                          requires that, when we determine an
+                                              percent for monthly benefits under title                arithmetic mean for the calendar quarter              increase in Social Security benefits, we
+                                              II and for monthly payments under title                 ending September 30, 2026, is 328.746.                will publish in the Federal Register a
+                                              XVI of the Act. Under title II, OASDI                   The CPI for the calendar quarter ending               revision of the range of the PIAs and
+                                              monthly benefits will increase by 3.6                   September 30, 2026, exceeds that for the              maximum family benefits based on the
+                                              percent for individuals eligible for                    calendar quarter ending September 30,                 dollar amount and other provisions
+                                              December 2026 benefits, payable in                      2025, by 3.6 percent (rounded to the                  described in section 215(a)(1)(C)(i). We
+                                              January 2027 and thereafter. We base                    nearest 0.1). Therefore, beginning                    refer to these benefits as ‘‘special
+                                              this increase on the authority contained                December 2026, a cost-of-living benefit               minimum’’ benefits. These benefits are
+                                              in section 215(i) of the Act.                           increase of 3.6 percent is effective for              payable to certain individuals with long
+                                                 Pursuant to section 1617 of the Act,                 benefits under title II of the Act.                   periods of low earnings. To qualify for
+                                              Federal SSI benefit rates will also                        Section 215(i) also specifies that a               these benefits, an individual must have
+                                              increase by 3.6 percent effective for                   benefit increase under title II, effective            at least 11 years of coverage. To earn a
+                                              payments made for January 2027 but                      for December of any year, will be                     year of coverage for purposes of the
+                                              paid on December 31, 2026.                              limited to the increase in the national               special minimum benefit, a person must
+                                              Computation                                             average wage index for the prior year if              earn at least a certain proportion of the
+                                                                                                      the OASDI fund ratio for that year is                 old-law contribution and benefit base
+                                                 Computation of the cost-of-living                    below 20.0 percent. The OASDI fund                    (described later in this notice). For years
+                                              increase is based on an increase in a                   ratio for a year is the ratio of the                  before 1991, the proportion is 25
+                                              Consumer Price Index (CPI) produced                     combined asset reserves of the OASI                   percent; for years after 1990, it is 15
+                                              by the Bureau of Labor Statistics. At the               and DI Trust Funds at the beginning of                percent. In accordance with section
+                                              time the Act was amended to provide                     that year to the combined cost of the                 215(a)(1)(C)(i), the table below shows
+                                              automatic cost-of-living increases                      programs during that year. For 2026, the              the revised range of PIAs and maximum
+                                              starting in 1975, only one CPI existed,                 OASDI fund ratio is reserves of                       family benefit amounts after the 3.6
+                                              namely the index now referred to as CPI                 $2,561,306 million divided by estimated               percent benefit increase.
+                                              for Urban Wage Earners and Clerical                     cost of $1,693,169 million, or 151.3
+                                              Workers (CPI–W). Although the Bureau                    percent. Because the 151.3 percent                     SPECIAL MINIMUM PIAS AND MAXIMUM
+                                              of Labor Statistics has since developed                 OASDI fund ratio exceeds 20.0 percent,
+                                              other CPIs, we follow precedent by
+                                                                                                                                                                FAMILY BENEFITS PAYABLE FOR
+                                                                                                      the benefit increase for December 2026                          DECEMBER 2026
+                                              continuing to use the CPI–W. We refer                   is not limited to the increase in the
+                                              to this index in the following                          national average wage index.                                                                Maximum
+                                              paragraphs as the CPI.                                                                                        Number of years             PIA        family
+                                                 Section 215(i)(1)(B) of the Act defines              Program Amounts That Change Based                       of coverage                          benefit
+                                              a ‘‘computation quarter’’ to be a third                 on the Cost-of-Living Increase
+                                              calendar quarter in which the average                     The following program amounts                       11 ......................    $55.40       $84.80
+                                              CPI exceeded the average CPI in the                                                                           12 ......................    113.70       172.50
+                                                                                                      change based on the cost-of-living                    13 ......................    172.20       260.40
+                                              previous computation quarter. The last                  increase: (1) title II benefits; (2) title XVI        14 ......................    230.30       347.50
+                                              cost-of-living increase, effective for                  payments; (3) title VIII benefits; (4) the            15 ......................    288.20       434.60
+                                              those eligible to receive title II benefits             student earned income exclusion; (5)                  16 ......................    347.00       522.40
+                                              for December 2025, was based on the                     the fee for services performed by a                   17 ......................    405.30       610.50
+                                              CPI increase from the third quarter of                  representative payee; and (6) the                     18 ......................    463.60       697.60
+                                              2024 to the third quarter of 2025.                                                                            19 ......................    521.90       785.30
+
+
+
+
+khammond on DSK9W7S144PROD with NOTICE
+                                                                                                      assessment for direct payment of fees.
+                                              Therefore, the last computation quarter                                                                       20 ......................    580.40       872.10
+                                              is the third quarter of 2025. The law                   Title II Benefit Amounts                              21 ......................    639.00       960.60
+                                                                                                                                                            22 ......................    696.80     1,047.60
+                                              states that a cost-of-living increase for                 In accordance with section 215(i) of                23 ......................    756.10     1,136.60
+                                              benefits is determined based on the                     the Act, for workers and family                       24 ......................    814.30     1,223.40
+                                              percentage increase, if any, in the CPI                 members for whom eligibility for                      25 ......................    872.10     1,310.40
+                                              from the last computation quarter to the                benefits (that is, the worker’s attainment            26 ......................    931.40     1,399.10
+                                              third quarter of the current year.                      of age 62, or disability or death before              27 ......................    989.00     1,486.50
+
+
+
+                                         VerDate Sep<11>2014   20:13 Oct 23, 2026   Jkt 271001   PO 00000   Frm 00120   Fmt 4703   Sfmt 4703   E:\FR\FM\26OCN1.SGM    26OCN1
+                                              67382                             Federal Register / Vol. 91, No. 205 / Monday, October 26, 2026 / Notices
+
+                                               SPECIAL MINIMUM PIAS AND MAXIMUM amount of such income that we may                                                National Average Wage Index for 2025
+                                                FAMILY BENEFITS PAYABLE FOR DE- exclude in 2026 is $2,410 per month,                                             Computation
+                                                CEMBER 2026—Continued           but not more than $9,730 in all of 2026.
+                                                                                                           These amounts increase based on a                       We determined the national average
+                                                                                            Maximum        formula set forth in regulation 20 CFR                wage index for calendar year 2025. It is
+                                              Number of years                                                                                                    based on the 2024 national average wage
+                                                of coverage                  PIA             family        416.1112.
+                                                                                             benefit         To compute each of the monthly and                  index of $69,846.57, which was
+                                                                                                           yearly maximum amounts for 2027, we                   published in the Federal Register on
+                                              28 ......................      1,047.30          1,573.60                                                          November 03, 2025 (90 FR 49047), and
+                                              29 ......................      1,105.90          1,661.80    increase the unrounded amount for
+                                                                                                           2026 by the latest cost-of-living                     on the percentage increase in average
+                                              30 ......................      1,164.10          1,748.30
+                                                                                                           increase. If the calculated amount is not             wages from 2024 to 2025, as measured
+                                                                                                           a multiple of $10, we round it to the                 by annual wage data. We tabulate the
+                                              Title XVI Payment Amounts                                                                                          annual wage data, including
+                                                                                                           nearest multiple of $10. The unrounded
+                                                 In accordance with section 1617 of                                                                              contributions to deferred compensation
+                                                                                                           monthly amount for 2026 is $2,413.64.
+                                              the Act, the Federal benefit rates used                                                                            plans, as required by section 209(k) of
+                                                                                                           We increase this amount by 3.6 percent
+                                              in computing Federal SSI payments for                                                                              the Act. The average amounts of wages
+                                                                                                           to $2,500.53, which we then round to
+                                              the aged, blind, and disabled will                                                                                 calculated from these data were
+                                              increase by 3.6 percent effective January                    $2,500. Similarly, we increase the
+                                                                                                                                                                 $67,027.24 for 2024 and $69,861.77 for
+                                              2027. For 2026, we determined the                            unrounded yearly amount for 2026,
+                                                                                                                                                                 2025. To determine the national average
+                                              monthly payment amounts to be —$994                          $9,729.33, by 3.6 percent to $10,079.59
+                                                                                                                                                                 wage index for 2025 at a level consistent
+                                              for an eligible individual, $1,491 for an                    and round this to $10,080. Therefore,
+                                                                                                                                                                 with the national average wage indexing
+                                              eligible individual with an eligible                         the maximum amount of the income
+                                                                                                                                                                 series for 1951 through 1977 (published
+                                              spouse, and $498 for an essential                            exclusion applicable to a student in
+                                                                                                                                                                 December 29, 1978, at 43 FR 61016), we
+                                              person. These amounts were derived                           2027 is $2,500 per month, but not more
+                                                                                                                                                                 multiply the 2024 national average wage
+                                              from yearly, unrounded Federal SSI                           than $10,080 in all of 2027.
+                                                                                                                                                                 index of $69,846.57 by the percentage
+                                              payment amounts of $11,929.46,                               Fee for Services Performed as a                       increase in average wages from 2024 to
+                                              $17,892.21, and $5,978.41, respectively.                     Representative Payee                                  2025 (based on SSA-tabulated wage
+                                              For 2027, these yearly unrounded                                                                                   data) as follows. We round the result to
+                                              amounts increase by 3.6 percent to                              Sections 205(j)(4)(A)(i) and
+                                                                                                                                                                 the nearest cent.
+                                              $12,358.92, $18,536.33, and $6,193.63,                       1631(a)(2)(D)(i) of the Act permit a
+                                              respectively. We must round each of                          qualified organization to collect a                   National Average Wage Index Amount
+                                              these resulting amounts, when not a                          monthly fee from a beneficiary for                      Multiplying the national average wage
+                                              multiple of $12, to the next lower                           expenses incurred in providing services               index for 2024 ($69,846.57) by the ratio
+                                              multiple of $12. Therefore, the annual                       as the beneficiary’s representative                   of the average wage for 2025
+                                              amounts, effective for 2027, are $12,348,                    payee. In 2026, the fee is limited to the             ($69,861.77) to that for 2024
+                                              $18,528, and $6,192. Dividing the yearly                     lesser of: (1) 10 percent of the monthly              ($67,027.24) produces the 2025 index,
+                                              amounts by 12 gives the respective                           benefit involved; or (2) $57 each month               $72,800.33. The national average wage
+                                              monthly amounts for 2027—$1,029,                             ($106 each month when the beneficiary                 index for calendar year 2025 is about
+                                              $1,544, and $516. For an eligible                            is entitled to disability benefits, has an            4.23 percent higher than the 2024 index.
+                                              individual with an eligible spouse, we                       alcoholism or drug addiction condition,
+                                                                                                           and is incapable of managing such                     Program Amounts That Change Based
+                                              equally divide the amount payable                                                                                  on the National Average Wage Index
+                                              between the two spouses.                                     benefits). The dollar fee limits are
+                                                                                                           subject to increase by the cost-of-living               Under the Act, the following amounts
+                                              Title VIII Benefit Amount                                    increase, with the resulting amounts                  change with annual changes in the
+                                                 Title VIII of the Act provides for                        rounded to the nearest whole dollar                   national average wage index: (1) the
+                                              special benefits to certain WWII                             amount. Therefore, we increase the                    OASDI contribution and benefit base;
+                                              veterans who reside outside the United                       current amounts by 3.6 percent to $59                 (2) the exempt amounts under the
+                                              States. Section 805 of the Act provides                      and $110 for 2027.                                    retirement earnings test; (3) the dollar
+                                              that ‘‘[t]he benefit under this title                        Assessment for Direct Payment of Fees                 amounts, or bend points, in the PIA
+                                              payable to a qualified individual for any                                                                          formula; (4) the bend points in the
+                                              month shall be in an amount equal to                            Under sections 206(d) and 1631(d) of               maximum family benefit formula; (5)
+                                              75 percent of the Federal benefit rate                       the Act, whenever the agency pays                     the earnings required to credit a worker
+                                              [the maximum amount for an eligible                          authorized representative fees or court-              with a quarter of coverage; (6) the old-
+                                              individual] under title XVI for the                          awarded fees directly out of a claimant’s             law contribution and benefit base (as
+                                              month, reduced by the amount of the                          past due benefits, we must impose an                  determined under section 230 of the Act
+                                              qualified individual’s benefit income for                    assessment (or ‘‘user fee’’) to cover                 as in effect before the 1977
+                                              the month.’’ Therefore, the maximum                          administrative costs. The user fee                    amendments); (7) the SGA amount
+                                              monthly benefit for 2027 under this                          applied is the lesser amount of 6.3                   applicable to statutorily blind
+                                              provision is 75 percent of $1,029, or                        percent of the representative’s                       individuals; and (8) the coverage
+                                              $771.75.                                                     authorized or awarded fee or a dollar                 threshold for election officials and
+                                                                                                           amount that is subject to the cost-of-                election workers. Additionally, under
+                                              Student Earned Income Exclusion                              living increase. We derive the dollar                 section 3121(x) of the Internal Revenue
+
+
+
+
+khammond on DSK9W7S144PROD with NOTICE
+                                                Children who are blind or have a                           limit for December 2026, by increasing                Code, the domestic employee coverage
+                                              determined disability can have limited                       the unrounded limit for December 2025,                threshold is based on changes in the
+                                              earnings that do not count against their                     $123.56, by 3.6 percent, which is                     national average wage index.
+                                              SSI payments if they are students                            $128.01. We then round $128.01 to the                   Two amounts also increase under
+                                              regularly attending school, college,                         next lowest multiple of $1. The dollar                regulatory requirements—the SGA
+                                              university, or a course of vocational or                     limit effective for December 2026 is,                 amount applicable to non-blind
+                                              technical training. The maximum                              therefore, $128.                                      individuals with a determined
+
+
+                                         VerDate Sep<11>2014        18:19 Oct 23, 2026   Jkt 271001   PO 00000   Frm 00121   Fmt 4703   Sfmt 4703   E:\FR\FM\26OCN1.SGM   26OCN1
+                                                                           Federal Register / Vol. 91, No. 205 / Monday, October 26, 2026 / Notices                                            67383
+
+                                              disability, and the monthly earnings                      For beneficiaries who attain NRA in                 worker’s average indexed monthly
+                                              threshold that establishes a month as                   the year, we withhold $1 in benefits for              earnings (AIME) to compute the PIA.
+                                              part of a trial work period for                         every $3 of earnings over the annual                  We adjust the formula each year to
+                                              beneficiaries with a determined                         exempt amount for months before NRA.                  reflect changes in general wage levels,
+                                              disability.                                             For all other beneficiaries under NRA,                as measured by the national average
+                                                                                                      we withhold $1 in benefits for every $2               wage index.
+                                              OASDI Contribution and Benefit Base
+                                                                                                      of earnings over the annual exempt                      We also adjust, or index, a worker’s
+                                              General                                                 amount..                                              earnings to reflect the change in the
+                                                The OASDI contribution and benefit                    Computation                                           general wage levels that occurred during
+                                              base is $192,300 for remuneration paid                                                                        the worker’s years of employment. Such
+                                                                                                         Under the formula that applies to                  indexing ensures that a worker’s future
+                                              in 2027 and self-employment income                      beneficiaries attaining NRA after 2027,
+                                              earned in tax years beginning in 2027.                                                                        benefit level will reflect the general rise
+                                                                                                      the lower monthly exempt amount for                   in the standard of living that will occur
+                                              The OASDI contribution and benefit                      2027 is the larger of: (1) the 1994
+                                              base serves as the maximum annual                                                                             during their working lifetime. To
+                                                                                                      monthly exempt amount multiplied by                   compute the AIME, we first determine
+                                              earnings on which OASDI taxes are                       the ratio of the national average wage
+                                              paid. It is also the maximum annual                                                                           the required number of years of
+                                                                                                      index for 2025 to that for 1992; or (2) the           earnings. We then select the number of
+                                              earnings used in determining a person’s                 2026 monthly exempt amount ($2,040).
+                                              OASDI benefits.                                                                                               years with the highest indexed earnings,
+                                                                                                      If the resulting amount is not a multiple             add the indexed earnings for those
+                                              Computation                                             of $10, we round it to the nearest                    years, and divide the total amount by
+                                                                                                      multiple of $10.                                      the total number of months in those
+                                                 Section 230(b) of the Act provides the
+                                                                                                         Under the formula that applies to
+                                              formula used to determine the OASDI                                                                           years. We then round the resulting
+                                                                                                      beneficiaries attaining NRA in 2027, the
+                                              contribution and benefit base. Under the                                                                      average amount down to the next lower
+                                                                                                      higher monthly exempt amount for 2027
+                                              formula, the base for 2027 is the larger                                                                      dollar amount. The result is the AIME.
+                                                                                                      is the larger of: (1) the 2002 monthly
+                                              of: (1) the 1994 base of $60,600                        exempt amount multiplied by the ratio                 Computing the PIA
+                                              multiplied by the ratio of the national                 of the national average wage index for
+                                              average wage index for 2025 to that for                                                                          The PIA is the sum of three separate
+                                                                                                      2025 to that for 2000; or (2) the 2026
+                                              1992; or (2) the current base ($184,500).                                                                     percentages of portions of the AIME. In
+                                                                                                      monthly exempt amount ($5,430). If the
+                                              If the resulting amount is not a multiple                                                                     1979 (the first year the formula was in
+                                                                                                      resulting amount is not a multiple of
+                                              of $300, we round it to the nearest                                                                           effect), these portions were the first
+                                                                                                      $10, we round it to the nearest multiple
+                                              multiple of $300.                                                                                             $180, the amount between $180 and
+                                                                                                      of $10.
+                                                                                                                                                            $1,085, and the amount above $1,085.
+                                              OASDI Contribution and Benefit Base                     Lower Exempt Amount                                   We call the dollar amounts in the
+                                              Amount                                                                                                        formula governing the portions of the
+                                                                                                        Multiplying the 1994 retirement
+                                                Multiplying the 1994 OASDI                            earnings test monthly exempt amount of                AIME the bend points of the formula.
+                                              contribution and benefit base ($60,600)                 $670 by the ratio of the national average             Therefore, the bend points for 1979
+                                              by the ratio of the national average wage               wage index for 2025 ($72,800.33) to that              were $180 and $1,085.
+                                              index for 2025 ($72,800.33 as                           for 1992 ($22,935.42) produces                           To obtain the bend points for 2027,
+                                              determined above) to that for 1992                      $2,126.68. We round this to $2,130.                   we multiply each of the 1979 bend-
+                                              ($22,935.42) produces $192,353.14. We                   Because $2,130 exceeds the current                    point amounts by the ratio of the
+                                              round this amount to $192,300. Because                  exempt amount of $2,040, the lower                    national average wage index for 2025 to
+                                              $192,300 exceeds the current base                       retirement earnings test monthly exempt               that average for 1977. We then round
+                                              amount of $184,500, the OASDI                           amount is $2,130 for 2027. The lower                  these results to the nearest dollar.
+                                              contribution and benefit base is                        annual exempt amount is $25,560 under                 Multiplying the 1979 amounts of $180
+                                              $192,300 for 2027.                                      the retirement earnings test.                         and $1,085 by the ratio of the national
+                                              Retirement Earnings Test Exempt                                                                               average wage index for 2025
+                                                                                                      Higher Exempt Amount                                  ($72,800.33) to that for 1977 ($9,779.44)
+                                              Amounts
+                                                                                                        Multiplying the 2002 retirement                     produces the amounts of $1,339.96 and
+                                              General                                                 earnings test monthly exempt amount of                $8,076.98. We round these to $1,340
+                                                 We withhold Social Security benefits                 $2,500 by the ratio of the national                   and $8,077. Therefore, the portions of
+                                              when a beneficiary under the NRA has                    average wage index for 2025                           the AIME to be used in 2027 are the first
+                                              earnings more than the applicable                       ($72,800.33) to that for 2000                         $1,340, the amount between $1,340 and
+                                              retirement earnings test exempt amount.                 ($32,154.82) produces $5,660.14. We                   $8,077, and the amount above $8,077.
+                                              The NRA is the age when retirement                      round this to $5,660. Because $5,660                     Therefore, for individuals who first
+                                              benefits (before rounding) are equal to                 exceeds the current exempt amount of                  become eligible for old-age insurance
+                                              the PIA. The NRA is age 66 for those                    $5,430, the higher retirement earnings                benefits or disability insurance benefits
+                                              born in 1943–54. It gradually increases                 test monthly exempt amount is $5,660                  in 2027, or who die in 2027 before
+                                              to age 67 for those born in 1960 or later.              for 2027. The higher annual exempt                    becoming eligible for benefits, their PIA
+                                              A higher exempt amount applies in the                   amount is $67,920 under the retirement                will be the sum of:
+                                              year in which a person attains NRA, but                 earnings test.                                           (a) 90 percent of the first $1,340 of
+                                              only for earnings in months before such                                                                       their AIME, plus
+
+
+
+
+khammond on DSK9W7S144PROD with NOTICE
+                                                                                                      Primary Insurance Amount Formula
+                                              attainment. A lower exempt amount                                                                                (b) 32 percent of their AIME between
+                                              applies at all other ages below NRA.                    General                                               $1,340 and $8,077, plus
+                                              Section 203(f)(8)(B) of the Act provides                   The Social Security Amendments of                     (c) 15 percent of their AIME above
+                                              formulas for determining the monthly                    1977 provided a method for computing                  $8,077.
+                                              exempt amounts. The annual exempt                       benefits that generally applies when a                   We round this amount to the next
+                                              amounts are exactly 12 times the                        worker first becomes eligible for benefits            lower multiple of $0.10 if it is not
+                                              monthly amounts.                                        after 1978. This method uses the                      already a multiple of $0.10. This
+
+
+                                         VerDate Sep<11>2014   18:19 Oct 23, 2026   Jkt 271001   PO 00000   Frm 00122   Fmt 4703   Sfmt 4703   E:\FR\FM\26OCN1.SGM   26OCN1
+                                              67384                        Federal Register / Vol. 91, No. 205 / Monday, October 26, 2026 / Notices
+
+                                              formula and the rounding adjustment                     payable to them so that it does not                   Old-Law Contribution and Benefit Base
+                                              are stated in section 215(a) of the Act.                exceed:
+                                                                                                                                                            General
+                                              Maximum Benefits Payable to a Family                      (a) 150 percent of the first $1,712 of
+                                                                                                                                                               The old-law contribution and benefit
+                                                                                                      the worker’s PIA, plus
+                                              General                                                                                                       base for 2027 is $142,800. This base
+                                                                                                        (b) 272 percent of the worker’s PIA                 would have been effective under the Act
+                                                 The 1977 amendments continued the                    between $1,712 and $2,471, plus                       without the enactment of the 1977
+                                              policy of limiting the total monthly                      (c) 134 percent of the worker’s PIA                 amendments.
+                                              benefits that a worker’s family may                     between $2,471 and $3,223, plus                          The old-law contribution and benefit
+                                              receive based on the worker’s PIA.                        (d) 175 percent of the worker’s PIA                 base is used by:
+                                              Those amendments also continued the                     above $3,223.                                            (a) the Railroad Retirement program to
+                                              relationship between maximum family                                                                           determine certain tax liabilities and tier
+                                              benefits and PIAs but changed the                         We then round this amount to the                    II benefits payable under that program
+                                              method of computing the maximum                         next lower multiple of $0.10 if it is not             to supplement the tier I payments that
+                                              benefits that may be paid to a worker’s                 already a multiple of $0.10. This                     correspond to basic Social Security
+                                              family. The Social Security Disability                  formula and the rounding adjustment                   benefits,
+                                              Amendments of 1980 (Pub. L. 96–265)                     are stated in section 203(a) of the Act.                 (b) the Pension Benefit Guaranty
+                                              established a formula for computing the                 Quarter of Coverage Amount                            Corporation to determine the maximum
+                                              maximum benefits payable to the family                                                                        amount of pension guaranteed under the
+                                              of a worker with a determined                           General                                               Employee Retirement Income Security
+                                              disability. This formula applies to the                                                                       Act (section 230(d) of the Act), and
+                                                                                                        The earnings required for a quarter of                 (c) Social Security to determine a year
+                                              family benefits of workers who first                    coverage in 2027 is $1,970. A quarter of
+                                              become entitled to disability insurance                                                                       of coverage in computing the special
+                                                                                                      coverage is the basic unit for                        minimum benefit, as described earlier.
+                                              benefits after June 30, 1980, and who                   determining if a worker is insured under
+                                              first become eligible for these benefits                the Social Security program. For years                Computation
+                                              after 1978. For workers with determined                 before 1978, we generally credited an                   The old-law contribution and benefit
+                                              disabilities who are initially entitled to              individual with (1) a quarter of coverage             base is the larger of: (1) the 1994 old-law
+                                              disability benefits before July 1980 or                 for each quarter in which they were                   base ($45,000) multiplied by the ratio of
+                                              whose disability began before 1979, we                  paid wages of $50 or more or (2) four                 the national average wage index for
+                                              compute the family maximum payable                      quarters of coverage for every tax year               2025 to that for 1992; or (2) the current
+                                              the same as the old-age and survivor                    in which they earned $400 or more of                  old-law base ($137,100). If the resulting
+                                              family maximum.                                         self-employment income. Beginning in                  amount is not a multiple of $300, we
+                                              Computing the Old-Age and Survivor                      1978, employers generally report wages                round it to the nearest multiple of $300.
+                                              Family Maximum                                          annually instead of quarterly. With the
+                                                                                                      change to yearly reporting, section                   Old-Law Contribution and Benefit Base
+                                                 The formula used to compute the                      352(b) of the Social Security                         Amount
+                                              family maximum is similar to that used                  Amendments of 1977 amended section                      Multiplying the 1994 old-law
+                                              to compute the PIA. It involves                         213(d) of the Act to provide that a                   contribution and benefit base ($45,000)
+                                              computing the sum of four separate                      quarter of coverage would be credited                 by the ratio of the national average wage
+                                              percentages of portions of the worker’s                 for each $250 of an individual’s total                index for 2025 ($72,800.33) to that for
+                                              PIA. In 1979, these portions were the                   wages and self-employment income for                  1992 ($22,935.42) produces
+                                              first $230, the amount between $230                     calendar year 1978 up to a maximum of                 $142,836.49. We round this amount to
+                                              and $332, the amount between $332 and                   four quarters of coverage for the year.               $142,800. Because $142,800 exceeds the
+                                              $433, and the amount above $433. We                     The amendment also provided a                         current amount of $137,100, the old-law
+                                              refer to such dollar amounts in the                     formula for years after 1978.                         contribution and benefit base is
+                                              formula as the bend points of the                                                                             $142,800 for 2027.
+                                              family-maximum formula.                                 Computation
+                                                                                                                                                            Substantial Gainful Activity Amounts
+                                                 To obtain the bend points for 2027,                    Under the prescribed formula, the
+                                              we multiply each of the 1979 bend-                      quarter of coverage amount for 2027 is                General
+                                              point amounts by the ratio of the                       the larger of: (1) the 1978 amount of                    A finding of disability under titles II
+                                              national average wage index for 2025 to                 $250 multiplied by the ratio of the                   and XVI of the Act requires that a
+                                              that average for 1977. Then we round                    national average wage index for 2025 to               person be unable to engage in SGA, or
+                                              this amount to the nearest dollar.                      that for 1976; or (2) the current amount              for a child with disability determined
+                                              Multiplying the amounts of $230, $332,                  ($1,890). Section 213(d) provides that if             under title XVI, not engaging in SGA. A
+                                              and $433 by the ratio of the national                   the resulting amount is not a multiple                person who is earning more than a
+                                              average wage index for 2025                             of $10, we round it to the nearest                    certain monthly amount is ordinarily
+                                              ($72,800.33) to that for 1977 ($9,779.44)               multiple of $10.                                      considered to be engaging in SGA. The
+                                              produces the amounts of $1,712.17,                                                                            monthly earnings considered as SGA
+                                              $2,471.48, and $3,223.35. We round                      Quarter of Coverage Amount
+                                                                                                                                                            depends on the nature of a person’s
+                                              these amounts to $1,712, $2,471, and                      Multiplying the 1978 quarter of                     disability. Section 223(d)(4)(A) of the
+                                              $3,223. Therefore, the portions of the                  coverage amount ($250) by the ratio of                Act specifies the formula for
+
+
+
+
+khammond on DSK9W7S144PROD with NOTICE
+                                              PIAs to be used in 2027 are the first                   the national average wage index for                   determining the SGA amount for
+                                              $1,712, the amount between $1,712 and                   2025 ($72,800.33) to that for 1976                    statutorily blind individuals under title
+                                              $2,471, the amount between $2,471 and                   ($9,226.48) produces $1,972.59. We                    II while our regulations (20 CFR
+                                              $3,223, and the amount above $3,223.                    then round this amount to $1,970.                     404.1574 and 416.974) specify the
+                                                 So, for the family of a worker who                   Because $1,970 exceeds the current                    formula for determining the SGA
+                                              becomes age 62 or dies in 2027 before                   amount of $1,890, the quarter of                      amount for non-blind individuals with
+                                              age 62, we compute the total benefits                   coverage amount is $1,970 for 2027.                   a determined disability.
+
+
+                                         VerDate Sep<11>2014   18:19 Oct 23, 2026   Jkt 271001   PO 00000   Frm 00123   Fmt 4703   Sfmt 4703   E:\FR\FM\26OCN1.SGM   26OCN1
+                                                                           Federal Register / Vol. 91, No. 205 / Monday, October 26, 2026 / Notices                                                67385
+
+                                              Computation                                             amount for 2001 ($530) multiplied by                  Computation
+                                                 The monthly SGA amount for                           the ratio of the national average wage                  Under the formula, the election
+                                              statutorily blind individuals under title               index for 2025 to that for 1999; or (2) the           official and election worker coverage
+                                              II for 2027 is the larger of: (1) the                   amount for 2026. If the resulting amount              threshold for 2027 is equal to the 1999
+                                              amount for 1994 multiplied by the ratio                 is not a multiple of $10, we round it to              amount of $1,000 multiplied by the ratio
+                                              of the national average wage index for                  the nearest multiple of $10.                          of the national average wage index for
+                                              2025 to that for 1992; or (2) the amount                Trial Work Period Earnings Threshold                  2025 to that for 1997. If the amount we
+                                              for 2026. The monthly SGA amount for                    Amount                                                determine is not a multiple of $100, we
+                                              non-blind individuals with a                                                                                  round it to the nearest multiple of $100.
+                                              determined disability for 2027 is the                     Multiplying the 2001 monthly
+                                                                                                                                                            Election Official and Election Worker
+                                              larger of: (1) the amount for 2000                      earnings threshold ($530) by the ratio of
+                                                                                                                                                            Coverage Threshold Amount
+                                              multiplied by the ratio of the national                 the national average wage index for
+                                              average wage index for 2025 to that for                 2025 ($72,800.33) to that for 1999                      Multiplying the 1999 coverage
+                                              1998; or (2) the amount for 2026. In                    ($30,469.84) produces $1,266.31. We                   threshold amount ($1,000) by the ratio
+                                              either case, if the resulting amount is                 then round this amount to $1,270.                     of the national average wage index for
+                                              not a multiple of $10, we round it to the               Because $1,270 exceeds the current                    2025 ($72,800.33) to that for 1997
+                                              nearest multiple of $10.                                amount of $1,210, the monthly earnings                ($27,426.00) produces $2,654.43. We
+                                                                                                      threshold is $1,270 for 2027.                         then round this amount to $2,700.
+                                              SGA Amount for Statutorily Blind                                                                              Therefore, the election official and
+                                              Individuals                                             Domestic Employee Coverage                            election worker coverage threshold
+                                                 Multiplying the 1994 monthly SGA                     Threshold                                             amount is $2,700 for 2027.
+                                              amount for statutorily blind individuals
+                                                                                                      General                                               (Catalog of Federal Domestic Assistance:
+                                              ($930) by the ratio of the national                                                                           Program Nos. 96.001 Social Security-
+                                              average wage index for 2025                               The minimum amount a domestic                       Disability Insurance; 96.002 Social Security-
+                                              ($72,800.33) to that for 1992                           worker must earn so that such earnings                Retirement Insurance; 96.004 Social Security-
+                                              ($22,935.42) produces $2,951.95. We                     are covered under Social Security or                  Survivors Insurance; 96.006 Supplemental
+                                              then round this amount to $2,950.                       Medicare is the domestic employee                     Security Income)
+                                              Because $2,950 exceeds the current                      coverage threshold. For 2027, this                    Mark Steffensen,
+                                              amount of $2,830, the monthly SGA                       threshold is $3,100. Section 3121(x) of               Chief of Law, Policy & Legislative Affairs,
+                                              amount for statutorily blind individuals                the Internal Revenue Code provides the                General Counsel, Social Security
+                                              is $2,950 for 2027.                                     formula for increasing the threshold.                 Administration.
+                                              SGA Amount for Non-Blind Individuals                    Computation                                           [FR Doc. 2026–21796 Filed 10–23–26; 8:45 am]
+                                              Who Have a Determined Disability                                                                              BILLING CODE 4191–02–P
+
+                                                Multiplying the 2000 monthly SGA                        Under the formula, the domestic
+                                              amount for non-blind individuals with                   employee coverage threshold for 2027 is
+                                              a determined disability ($700) by the                   equal to the 1995 amount of $1,000                    DEPARTMENT OF STATE
+                                              ratio of the national average wage index                multiplied by the ratio of the national
+                                                                                                      average wage index for 2025 to that for               [Public Notice: 13155]
+                                              for 2025 ($72,800.33) to that for 1998
+                                              ($28,861.44) produces $1,765.69. We                     1993. If the resulting amount is not a
+                                                                                                                                                            30-Day Notice of Proposed Information
+                                              then round this amount to $1,770.                       multiple of $100, we round it to the next             Collection: Foreign Assistance
+                                              Because $1,770 exceeds the current                      lower multiple of $100.                               Requirements
+                                              amount of $1,690, the monthly SGA                       Domestic Employee Coverage Threshold
+                                              amount for non-blind individuals with                   Amount                                                ACTION: Notice of request for public
+                                              a determined disability is $1,770 for                                                                         comment and submission to OMB of
+                                              2027.                                                     Multiplying the 1995 domestic                       proposed collection of information.
+                                              Trial Work Period Earnings Threshold                    employee coverage threshold ($1,000)
+                                                                                                      by the ratio of the national average wage             SUMMARY: The Department of State has
+                                              General                                                 index for 2025 ($72,800.33) to that for               submitted the information collection
+                                                                                                      1993 ($23,132.67) produces $3,147.08.                 described below to the Office of
+                                                 During a trial work period of 9                                                                            Management and Budget (OMB) for
+                                              months in a rolling 60-month period, a                  We then round this amount to $3,100.
+                                                                                                      Therefore, the domestic employee                      approval. In accordance with the
+                                              beneficiary receiving Social Security                                                                         Paperwork Reduction Act of 1995 we
+                                              disability benefits may test their ability              coverage threshold amount is $3,100 for
+                                                                                                      2027.                                                 are requesting comments on this
+                                              to work and still receive monthly                                                                             collection from all interested
+                                              benefit payments. To be considered a                    Election Official and Election Worker                 individuals and organizations. The
+                                              trial work period month, earnings must                                                                        purpose of this Notice is to allow 30
+                                                                                                      Coverage Threshold
+                                              be over a certain level. In 2027, any                                                                         days for public comment.
+                                              month in which earnings exceed $1,270                   General
+                                              is considered a month of services for an                                                                      DATES: Submit comments up to
+                                              individual’s trial work period.                           The minimum amount an election                      November 25, 2026.
+                                                                                                      official and election worker must earn                ADDRESSES: Written comments and
+
+
+
+
+khammond on DSK9W7S144PROD with NOTICE
+                                              Computation                                             so the earnings are covered under Social              recommendations for the proposed
+                                                 The method used to determine the                     Security or Medicare is the election                  information collection should be sent
+                                              new amount is set forth in our                          official and election worker coverage                 within 30 days of publication of this
+                                              regulations at 20 CFR 404.1592(b).                      threshold. For 2027, this threshold is                notice to www.reginfo.gov/public/do/
+                                              Monthly earnings in 2027, used to                       $2,700. Section 218(c)(8)(B) of the Act               PRAMain. Find this particular
+                                              determine whether a month is part of a                  provides the formula for increasing the               information collection by selecting
+                                              trial work period, is the larger of: (1) the            threshold.                                            ‘‘Currently under 30-day Review—Open
+
+
+                                         VerDate Sep<11>2014   18:19 Oct 23, 2026   Jkt 271001   PO 00000   Frm 00124   Fmt 4703   Sfmt 4703   E:\FR\FM\26OCN1.SGM   26OCN1
+

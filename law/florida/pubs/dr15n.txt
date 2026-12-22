@@ -1,0 +1,573 @@
+                                                                                                                                                                                                                                                    DR-15N
+                                                                                                                                                                                                                                                    R. 10/25
+                                    Instructions for                                                                                                                                                                                     Rule 12A-1.097, F.A.C.
+
+
+
+
+                                  DR-15
+                                                                                                                                                                                                                                                Effective 12/25
+                                                                                                                                                                                                                                                    Page 1 of 8
+
+
+
+
+                                  Sales and Use Tax Returns
+
+
+Sales Tax on Commercial Rentals
+Repealed Effective October 1, 2025.
+See TIP 25A01-04.
+
+
+      Lawful deductions (Line 6) cannot                                                                                           Department (DOR) credit memos and estimated tax
+      be more than tax due (Line 5).                                                                                              (Line 8) cannot be more than net tax due (Line 7).
+
+             Certificate Number:                              Sales and Use Tax Return                                                HD/PM Date:                       /              /                    DR-15
+                    Florida                         1. Gross Sales       2. Exempt Sales                                                       3. Taxable Amount                                        4. Tax Due
+           A. Sales/Services/Electricity                         .                     .                                                                        .                                               .
+           B. Taxable Purchases               Include use tax on Internet / out-of-state untaxed purchases                                                      .                                               .
+           C. Commercial Rentals                                            .                                             .                                     .                                               .
+           D. Transient Rentals                                             .                                             .                                     .                                               .
+           E. Food & Beverage Vending                                       .                                             .                                     .                                               .
+                                                                                        Reporting Period                                    5. Total Amount of Tax Due                                          .
+                                                    Surtax Rate:
+                                                                                                                                            6. Less Lawful Deductions                                           .
+                                                                                                                                            7. Net Tax Due                                                      .
+Be sure to use the correct tax                                                                                                              8. Less Est Tax Pd / DOR Cr Memo                                    .
+                                                                                                                                            9. Plus Est Tax Due Current Month                                   .
+return for each reporting period.                                                                                                         10. Amount Due                                                        .
+                                                                                                                                          11. Less Collection Allowance                          E-file/E-pay Only
+                        FLORIDA DEPARTMENT OF REVENUE
+                        5050 W TENNESSEE ST                                                                                               12. Plus Penalty                                                      .
+                        TALLAHASSEE FL 32399-0120                                                                                         13. Plus Interest                                                     .
+                                                                                                                                          14. Amount Due with Return                                            .
+                        Due:
+                        Late After:
+
+
+
+                                                                           File and pay electronically and on time
+                                                                           to receive a collection allowance.
+
+
+
+                                                        Under penalties of perjury, I declare that I have read this return and the facts stated in it are true.
+
+
+                                   Signature of Taxpayer                                               Date                                        Signature of Preparer                                           Date
+
+
+
+                                                                                                                                                                                                                  Be sure to complete Lines
+                  ( ___________ ) _____________________________________		                                                     ( ___________ ) ______________________________________
+                                           Telephone Number                                                                                                 Telephone Number
+                                                                                                                                                                                                                  15(a) through 15(d).
+
+                        Discretionary Sales Surtax - Lines 15(a) through 15(d)
+                  15(a). Exempt Amount of Items Over $5,000 (included in Column 3) ....................................................................................15(a). _ __________________________
+                  15(b). Other Taxable Amounts NOT Subject to Surtax (included in Column 3). .....................................................................15(b). _ __________________________
+                  15(c). Amounts Subject to Surtax at a Rate Different Than Your County Surtax Rate (included in Column 3). .....................15(c). _ __________________________
+                  15(d). Total Amount of Discretionary Sales Surtax Due (included in Column 4)...............................................................15(d). _ __________________________
+                  16.      Florida Tax Credit Scholarship Program Motor Vehicle Sales Tax Credits (included in Line 6)................................ 16. ___________________________
+                  17.      Taxable Sales/Untaxed Purchases or Uses of Electricity (included in Line A)................................................................ 17. _ __________________________
+                  18.      Taxable Sales/Untaxed Purchases of Dyed Diesel Fuel (included in Line A).................................................................. 18. _ __________________________
+                  19.      Taxable Sales from Amusement Machines (included in Line A) .................................................................................... 19. _ __________________________
+                  20.      Rural or Urban High Crime Area Job Tax Credits............................................................................................................. 20. ___________________________
+                  21.      Other Authorized Credits. ................................................................................................................................................. 21. ___________________________
+                                                                                                                             DR-15N
+    Due Dates, Electronic Filing and Payment, and Other Filing Information                                                  R. 10/25
+                                                                                                                          Page 2 of 8
+
+
+Due Dates: Tax returns and payments are due on the 1st and          return will replace any return you previously filed for the
+late after the 20th day of the month following each reporting       same reporting period. It is important that you complete the
+period. If the 20th falls on a Saturday, Sunday, or a state or      amended return as it should have been originally filed rather
+federal holiday, your tax return must be received electronically,   than entering only additional or corrected information.
+postmarked, or hand delivered on the first business day
+following the 20th.                                                 The quickest way to file an amended return is online.
+                                                                    Visit floridarevenue.com to submit your amended return
+Due Dates for Electronic Payments: To avoid penalty and             electronically and pay any additional tax due or report an
+interest, you must initiate your electronic payment and             overpayment.
+receive a confirmation number no later than 5 p.m. ET on
+the business day prior to the 20th. Keep the confirmation           If you choose to file an amended return by mail, you will
+number in your records. For a list of deadlines for initiating      need a blank return from the Department. To download a blank
+electronic payments on time, visit floridarevenue.com/forms,        return, visit floridarevenue.com/forms, select the Sales and
+select the eServices section, and then select the current year      Use Tax section, and then select the return that you need.
+Florida eServices Calendar of Electronic Payment Deadlines          Write your certificate number, reporting period, business
+(Form DR-659).                                                      name, and address on the return.
+                                                                    • Write “Amended replacement” on the return you use
+Due Date Reminders: If you file your paper returns monthly or          (see example below).
+quarterly, you can sign up to receive an email every reporting      • Enter the correct information on the return.
+period, reminding you of the due date. Visit
+floridarevenue.com/dor/subscribe.
+No Tax Due? Telefile at 800-550-6713 - You must file a tax
+return for each reporting period, even if no tax is due. You
+can telefile using the toll-free number to conveniently file your
+returns when no tax is due and you are not claiming deductions
+or credits. When you telefile your return instead of mailing it,
+                                                                      Amended replacement
+you will receive a confirmation number for your records. If you
+telefile, remember:
+• to have your certificate number handy - it’s printed on
+   your returns; and
+• do not mail your return to the Department - keep it with
+   your confirmation number.                                        Your amended return may result in an overpayment or an
+Electronic Filing and Payment: You can file returns and pay         additional amount due. If you overpaid the amount due with
+sales and use tax using the Department’s website or you may         your original return or you owe an additional amount, the
+purchase software from a software vendor. You may voluntarily       amount reported on Line 14 of the amended return will not
+file returns and pay tax electronically; however, taxpayers who     match any overpayment or any additional amount due. You
+paid $5,000 or more in sales and use tax during the State of        must pay any additional amount due with the amended return.
+Florida’s prior fiscal year (July 1 through June 30) are required   If you have overpaid, a credit for the amount overpaid will be
+to file returns and pay tax electronically during the next          issued.
+calendar year (January through December).                           Checks or Money Orders (NO Cash): Tax payments must
+Enroll to file and pay electronically: Visit                        be in U.S. funds only. Make checks or money orders payable
+floridarevenue.com/taxes/eEnroll to enroll. After you               to the Florida Department of Revenue. Write your certificate
+complete your electronic enrollment, additional information         number on your check or money order. Mail your check or
+about electronic filing will be sent to you.                        money order with your return.
+
+Vendor software: You may purchase software from a software          Keep records that support all transactions for at least
+vendor to file and pay sales and use tax electronically. While      three years from the date you file your return or the date it is
+you may use purchased software to file your sales and use           required to be filed, whichever is later.
+tax electronically, you may not use software to create paper        Mailing Your Returns and Payments: If you received window-
+(alternative or substitute) returns to file with the Department.    style envelopes from the Department, be sure to place your
+If you use vendor software to prepare a “tax calculation            return in the envelope so the Department’s mailing address can
+worksheet,” do not file the worksheet with the Department as a      be seen in the window of the envelope. If you use a return
+tax return. To ensure proper credit to your account, be sure to     without your business information printed on it, write your
+transfer information from the worksheet to your personalized        business name, address, certificate number, and reporting
+return.                                                             period in the spaces provided. If you do not have a window-
+Amended replacement returns: If you discover that your              style return envelope, mail your return and payment to:
+original return was incorrect, you must complete an amended                   Florida Department of Revenue
+return and submit it electronically or by mail. Your amended                  5050 W Tennessee St
+                                                                              Tallahassee FL 32399-0120
+  Due Dates, Electronic Filing and Payment, and Other Filing Information continued                                              DR-15N
+                                                                                                                               R. 10/25
+                                                                                                                             Page 3 of 8
+
+                      Account Changes                                  •   For each tax-exempt customer, use your customer’s Florida
+If you change your business name, mailing address,                         sales tax certificate number to obtain a vendor authorization
+location address within the same county, or close or sell                  number.
+your business, immediately notify the Department. You can
+                                                                       Sellers may verify a Florida Annual Resale Certificate number
+also notify the Department when you temporarily suspend or
+                                                                       and obtain an authorization number:
+resume your business operations. The quickest way to notify the
+Department is by visiting                                              • Online: Visit floridarevenue.com/taxes/certificates
+floridarevenue.com/taxes/updateaccount.                                • Phone: 877-357-3725
+                                                                       • Mobile app: Available for iPhone, iPad, and Android devices
+To notify us in writing, mail a letter to:
+     Account Management - MS 1-5730                                                Proper Collection of Tax
+     Florida Department of Revenue                                     Collecting the right amount of tax is important because
+     5050 W Tennessee St                                               mistakes will cost you money. Florida’s general state sales tax
+     Tallahassee, FL 32399-0160                                        rate is 6%. Additionally, most counties also have a local option
+                                                                       discretionary sales surtax. Surtax rates are published in the
+Be sure to include your business partner number and your
+                                                                       Discretionary Sales Surtax Information (Form DR-15DSS) each
+certificate number in any written correspondence sent to the
+                                                                       year and available online at floridarevenue.com/forms under
+Department.
+                                                                       the Discretionary Sales Surtax and Tourist Development Tax
+If you cancel your account or sell your business, you must file        Rates section.
+a final return and pay all applicable taxes due within 15              [State Sales and Use Tax Rate] + [Surtax Rate] = [Total Tax Rate]
+days after closing or selling the business. Your final return
+must cover the period from your most recent return filing to the       Dealers must calculate the total tax due on each sale. The
+closing date.                                                          tax must be shown separately on each invoice and may be
+                                                                       calculated on either the combined taxable amount or the
+If you have previously submitted a Florida Business Tax                individual taxable amounts on an invoice.
+Application (Form DR-1) and you have an active Certificate
+of Registration or reemployment tax account issued by the              Dealers must calculate the total tax due by multiplying the
+Department, you can use the online or paper Application for            taxable sale by the total tax rate to determine the amount of tax
+                                                                       due.
+Registered Businesses to Add a New Florida Location
+(Form DR-1A) to:                                                           [Sale Amount] x [Total Tax Rate] = [Tax Due on Sale]
+• register additional business locations or rental properties in       The tax computation must be carried to the third decimal place
+   Florida, or                                                         and rounded up to the next whole cent when the third decimal
+• reregister a business location that has moved to a different         place is greater than 4.
+   county.
+However, you must submit, either online or paper, a new                Example: A customer purchases one taxable item and takes
+                                                                       delivery in a county that does not impose a discretionary sales
+Florida Business Tax Application (Form DR-1) if you:
+                                                                       surtax. The dealer’s taxable selling price for the item is $50.45.
+• change your legal entity; or
+                                                                       To calculate the tax due, multiply the taxable selling price by
+• change the ownership of your business.
+                                                                       the tax rate of 6% and carry to the third decimal place.
+
+          Florida Annual Resale Certificate                                             $50.45 x 6% (or .06) = $3.027
+Registered sales and use tax dealers are provided a Florida            Since the third decimal place is greater than 4, the tax due
+Annual Resale Certificate to make tax-exempt purchases or              must be rounded up to the next whole cent. The total tax due
+rentals of property or services for resale. You may provide a          on the sale is $3.03.
+paper or electronic copy of your current Florida Annual Resale
+Certificate or the certificate number to any seller when making
+purchases or rentals of property or services that you intend to                      Line-by-Line Instructions
+resell or re-rent as part of your business. If you purchase or rent
+property or services that will be used in your business, your                    Line A. Sales/Services/Electricity
+Florida Annual Resale Certificate should not be used.                  Line A is used to report the total of all wholesale and retail
+                                                                       sales transactions and certain untaxed purchases or uses as
+As a dealer, you have an obligation to collect the applicable          follows:
+amount of sales and use tax and discretionary sales surtax             • Sales, leases, or licenses to use certain property or
+when you resell or re-rent the property or service at retail. If you      goods (tangible personal property).
+need help determining what you may buy or rent tax exempt              • Sales and rentals, admissions, amusement machine
+for resale, the Florida Annual Resale Certificate for Sales Tax           receipts, and vending machine receipts (except food and
+brochure (Form GT-800060) is available at                                 beverage sales reported on Line E). The amount of taxable
+floridarevenue.com/forms in the Sales and Use Tax section.                sales from amusement machines are also separately
+Sellers who make tax-exempt sales or rentals for purposes of              reported on Line 19.
+resale or re-rental must document the exemption using any one          • Sales of services including nonresidential interior pest
+of these methods:                                                         control, nonresidential interior janitorial and cleaning
+• Obtain a paper or electronic copy of your customer’s current            services, residential and nonresidential burglar and other
+    Florida Annual Resale Certificate.                                    protection services, and detective services.
+• For each tax-exempt sale, use your customer’s Florida sales          • Sales and untaxed purchases or uses of electricity taxed at
+    tax certificate number to obtain a transaction authorization          the rate of 6.95% (2.6% imposed under Chapter 203, Florida
+    number.                                                               Statutes [F.S.], and 4.35% imposed under Chapter 212, F.S.),
+                                                                                                                           DR-15N
+                                           Line-by-Line Instructions continued                                            R. 10/25
+                                                                                                                        Page 4 of 8
+  plus surtax. You must also report this amount on                   • If you operate amusement machines, include receipts in
+  Line 17.                                                             Line A and also complete Line 19.
+• Sales and untaxed purchases of dyed diesel fuel used in
+  vessels or off-road equipment taxed at the rate of 6% sales         Sales/Surtax          Amusement              Other Vended Items
+  tax, plus surtax. You must also report this amount on                   Rate                Divisor                    Divisor
+  Line 18.                                                                6.0%                  1.040                     1.0659
+                                                                          6.5%                  1.045                     1.0707
+NOTE: Registered Florida motor vehicle dealers may use the
+                                                                          7.0%                  1.050                     1.0749
+method described in Sales and Use Tax on Motor Vehicles
+                                                                          7.5%                  1.055                     1.0791
+(Brochure GT-800030) to report tax on sales of motor vehicles
+                                                                          8.0%                  1.060                     1.0833
+to out-of-state residents.                                                8.5%                  1.065                     1.0875
+Column 1. Gross Sales - Enter the total amount of gross
+sales. Do not include:                                               Example: The total receipts from an amusement
+• tax collected;                                                     machine(s) in a county with a combined sales and surtax
+• fuel sales reported on a Florida fuel tax return; or               rate of 6.5% total $100.00. Total receipts divided by the
+• lottery ticket sales.                                              amusement machine divisor for the 6.5% rate equals
+                                                                     gross sales. Total receipts minus gross sales equals tax
+Column 2. Exempt Sales - Enter the total amount of tax-              due, including discretionary sales surtax due. Gross sales
+exempt sales included in Line A, Column 1. Enter “0” if none.        multiplied by the surtax rate equals discretionary sales
+Some examples of tax-exempt sales are sales for resale, sales        surtax due.
+of items specifically exempt, and sales to organizations that
+hold a Florida Consumer’s Certificate of Exemption                   $100 ÷ 1.045 = $95.69 (gross sales)
+(Form DR-14).                                                        $100 - $95.69 = $4.31 (tax due, including surtax due)
+                                                                     $95.69 x .005 = $.48 [surtax portion to be reported on Line
+Column 3. Taxable Amount - Subtract total exempt sales               15(d)]
+from gross sales and enter the taxable amount. You must also
+report the total amount of sales that are subject to sales tax but        Line B. Taxable Purchases - Use Tax
+are exempt from discretionary sales surtax, on Line 15(a) or         You owe “use tax” on taxable purchases of goods or
+Line 15(b). You must report on Line 15(c), the total amount of       services you have used or consumed that were:
+sales for which you collected discretionary sales surtax at a rate   • Internet and out-of-state purchases not taxed by the
+different than the rate of the county in which you are located.        seller and NOT purchased for resale.
+                                                                     • Out-of-state or local purchases not taxed by a supplier
+In addition to reporting the Taxable Amount on the front of your       and NOT purchased for resale whether ordered online,
+return, remember to complete the back of the return for the            from a catalog, or by telephone.
+following:                                                           • Taxable items, originally purchased untaxed for resale,
+l Taxable sales and untaxed purchases or uses of electricity           which you, your business, or employees used or
+   on Line 17.                                                         consumed.
+    Taxable sales and untaxed purchases of dyed diesel fuel
+                                                                     Include use tax and discretionary sales surtax on the return
+   used in vessels or off-road equipment on Line 18.
+                                                                     for the reporting period during which you purchased, used,
+l Taxable sales from amusement machines on Line 19.
+                                                                     or consumed the item(s).
+Column 4. Tax Due - Enter the total amount of tax due,               Column 1. Gross Sales - Not Applicable
+including discretionary sales surtax due. You must also report
+the total amount of discretionary sales surtax due on                Column 2. Exempt Sales - Not Applicable
+Line 15(d).
+                                                                     Column 3. Taxable Amount - Enter the total amount
+Amusement and Vending Machine Sales                                  of purchases used or consumed that were not taxed by
+You must be registered in each county where you operate              suppliers and were not for resale. If you report purchases
+vending or amusement machines. For each county in which              exempt from discretionary sales surtax, also complete
+you operate machines, you must report the gross sales and            Line 15(a) or Line 15(b).
+the tax due from amusement machines and from vending
+                                                                     Column 4. Tax Due - Enter the total amount of use tax
+machines dispensing items other than food and beverages.
+                                                                     due, including discretionary sales surtax due.
+Use the gross receipts from each type of machine that you
+                                                                     • You must also report all discretionary sales surtax
+operate and the tax rate divisor for the county where the
+                                                                       due on Line 15(d).
+machine is located to compute the amount of gross sales and
+                                                                     • If you paid sales tax to another state at a rate less
+tax due.
+                                                                       than 6%, enter the total amount of Florida use tax, plus
+Total machine receipts ÷ Tax Rate Divisor = Gross Sales.               any applicable discretionary sales surtax on Line B,
+                                                                       Column 4, and claim a credit for the tax paid to the other
+Total machine receipts - Gross Sales = Tax Due, including              state on Line 6. When claiming a credit for sales tax paid
+discretionary sales surtax.                                            to another state, make sure it is legally imposed. When
+                                                                       in doubt, contact the tax agency in the state where the
+Gross Sales x Surtax Rate = Discretionary Sales Surtax due.            tax was paid.
+• If you operate vending machines containing food or beverage
+  items, complete Line E.
+                                                                                                                                  DR-15N
+                                           Line-by-Line Instructions continued                                                   R. 10/25
+                                                                                                                               Page 5 of 8
+
+          Line C. Commercial Rentals                                  Column 4. Tax Due - Enter the total amount of tax due,
+Sales Tax on Commercial Rentals Repealed                              including discretionary sales surtax due. You must also report
+Effective October 1, 2025. See TIP 25A01-04.                          all discretionary sales surtax due on Line 15(d).
+
+               Line D. Transient Rentals                                   Sales/Surtax Rate             Food and Beverage Divisor
+Transient rentals are leases or rentals of living, sleeping, or
+housekeeping accommodations, such as hotels, motels,                               6.0%                               1.0645
+single-family dwellings, multi-unit dwellings, apartments,                         6.5%                               1.0686
+rooming houses, condominiums, timeshare resorts, vacation                          7.0%                               1.0726
+houses, beach houses, mobile homes, or any other living,                           7.5%                               1.0767
+sleeping, or housekeeping accommodations. Transient                                8.0%                               1.0808
+rental taxes must be collected and paid on all rental charges,
+                                                                                   8.5%                               1.0849
+including any rental charges that are required to be paid by the
+guest as a condition of the use of the accommodation, unless
+the rental charge is specifically exempt. See Rule 12A-1.061,         Example: The total receipts from a soft drink machine in a
+F.A.C., for more information on what constitutes a “rental            county with a combined sales and surtax rate of 6.5% total
+charge” and which rental charges are specifically exempt.             $100. Total receipts divided by the food and beverage divisor
+                                                                      for the 6.5% rate equals gross sales. Total receipts minus
+Some counties impose one or more local option taxes                   gross sales equals tax due, including discretionary sales
+on transient rentals. Many counties self-administer these             surtax due. Gross sales multiplied by the surtax rate equals
+local option taxes. Contact your county taxing agency                 discretionary sales surtax due.
+to determine whether your county imposes one of these
+taxes and if you are required to report and pay the taxes             $100 ÷ 1.0686 = $93.58 (gross sales)
+directly to your county taxing agency or to the Department            $100 - $93.58 = $6.42 (tax due, including surtax due)
+of Revenue.                                                           $93.58 x .005 = $.47 [surtax portion to be reported on Line 15(d)]
+Form DR-15TDT (Local Option Transient Rental Tax                                 Line 5. Total Amount of Tax Due
+Rates [Tourist Development Tax Rates]) is available at                Add the amounts in Column 4, Lines A, B, C, D, and E.
+floridarevenue.com/forms in the Sales and Use Tax section.            Subtract the amount on Line C(a), Column 4, from the total and
+It provides a listing of county local option transient rental rates   enter the result on Line 5.
+and whether the local option tax is collected by the county or by
+the Department of Revenue.                                                       Line 6. Less Lawful Deductions
+Column 1. Gross Sales - Enter the total gross amounts (rental         Enter the total amount of all allowable tax deductions, except
+charges) charged for transient rentals only. Do not include tax       sales tax credit memos issued by the Department (reported
+collected in gross sales.                                             on Line 8). Lawful deductions include tax refunded by you to
+                                                                      your customers for returned goods or allowances for damaged
+Column 2. Exempt Sales - Enter the total amount of tax-               merchandise, tax paid by you on purchases of goods intended for
+exempt transient rentals included in Line D, Column 1. Enter          use or consumption but sold by you instead, Florida Tax Credit
+“0” if none.                                                          Scholarship Program Motor Vehicle Sales Tax Credits, and any
+                                                                      other deductions allowed by law.
+Column 3. Taxable Amount - Subtract total exempt transient            • If you are claiming any approved Florida Tax Credit Scholarship
+rentals (Column 2) from total gross transient rentals (Column 1)        Program Motor Vehicle Sales Tax Credits, report the amount of
+and enter the difference (the taxable amount).                          the credits on Line 6 and on Line 16.
+Column 4. Tax Due - Enter the total amount of tax due,                • Do not include documentation with your return.
+including any discretionary sales surtax due and any local option     You will not receive a credit if the amount of lawful deductions
+tax (for example, tourist development tax) administered by the        (Line 6) is greater than the total amount of tax due (Line 5) on your
+Department of Revenue. You must also report all discretionary         return. If the amount of your lawful deductions is more than the
+sales surtax due on Line 15(d). The $5,000 limitation for             total amount of tax due, reduce the amount of lawful deductions
+discretionary sales surtax does not apply to transient rentals.       claimed to equal the total amount of tax due. You may report the
+                                                                      remaining amount of lawful deductions (not to exceed the total
+         Line E. Food & Beverage Vending                              amount of tax due) on your next return.
+If you operate food and beverage vending machines, compute
+your gross sales by dividing the total receipts from the                                  Line 7. Net Tax Due
+machine(s) by the appropriate food and beverage divisor for           Subtract Line 6 from Line 5 and enter the amount on Line 7.
+the county where the machine(s) is located.
+                                                                                      Lines 8 - 9. Estimated Tax
+Column 1. Gross Sales - Enter the total amount of gross sales         If you paid $200,000 or more in state sales and use tax on
+computed from food and beverage vending machines receipts.            returns you filed during the state of Florida’s prior fiscal year
+Do not include tax collected in gross sales.                          (July 1 through June 30), you must make an estimated sales
+                                                                      tax payment every month, starting with the December return,
+Column 2. Exempt Sales - Enter the total amount of tax-               due January 1. Before you file your FINAL return or if you have
+exempt sales included in Line E, Column 1. Enter “0” if none.         questions about estimated tax, call Taxpayer Services.
+Column 3. Taxable Amount - Subtract total exempt sales from
+total gross sales and enter the taxable amount.
+                                          Line-by-Line Instructions continued                                                DR-15N
+                                                                                                                            R. 10/25
+                                                                                                                          Page 6 of 8
+
+Line 8. Less Estimated Tax Paid/Department of                       the amount on Line 7 of your January return for the same
+Revenue (DOR) Credit Memo                                           calendar year (minus any local option discretionary sales surtax
+Enter the total amount of estimated tax you paid last month,        and any local option transient rental tax) by 60%. Enter that
+the amount of any sales tax credit memo(s) issued by the            amount on Line 9.
+Department, and the amount of any specifically authorized tax
+credits for which you have received a letter of approval from       Method 3 – Current Month
+the Department. Follow the instructions sent to you by the
+Department.                                                         Calculate 60% of the state sales tax due for the next month’s
+                                                                    return.
+You will not receive a credit if the amount of credit (Line 8) is
+greater than the net amount of tax due (Line 7). If the amount      Example: When completing your December return, your
+of your credit is greater than the net amount of tax due, reduce    estimated tax due is 60% of what you will report (minus any
+the amount of credits claimed to equal the net amount of tax        local option discretionary sales surtax and any local option
+due. You may report the remaining amount of credit (not to          transient rental tax) on your January return. Enter that amount
+exceed the net amount of tax due) on your next return. When         on Line 9.
+you file your FINAL return, complete an Application for Refund      Penalty for Underpayment of Estimated Tax – If you fail
+– Sales and Use Tax (Form DR-26S) to obtain a refund of the         to report and pay the minimum amount of estimated tax due
+credit balance.                                                     each reporting period, you are subject to a loss of collection
+Line 9. Plus Estimated Tax Due Current Month                        allowance and a 10% penalty on any underpayment of
+Enter the total amount of estimated tax due, if applicable, using   estimated tax due, and must pay interest on the amount
+one of the following three computation methods. You are NOT         underpaid.
+required to use only one method and may choose to use any           You cannot amend your return to increase your estimated tax
+one of these methods throughout the year.                           payment after the due date of the return.
+Three Methods for Computing Estimated Tax                                             Line 10. Amount Due
+The percentage for calculating estimated tax is 60%. Your           Subtract the amount on Line 8 from Line 7. Add the amount on
+estimated tax liability is based only on Florida sales and use      Line 9. Enter the result on Line 10. The amount entered on
+tax due (Form DR-15, Line 7, Net Tax Due minus any local            Line 10 cannot be negative.
+option discretionary sales surtax and any local option transient
+rental tax). Compute your estimated tax liability by one of the             Line 11. Less Collection Allowance
+following methods:                                                                    E-file/E-pay Only
+                                                                    When you file and pay electronically and on time, you are
+                                                                    entitled to deduct a collection allowance of 2.5% (.025) of the
+Method 1 – Average Tax Liability
+                                                                    first $1,200 of the Amount Due (Line 10), not to exceed $30.
+Calculate 60% of your average state sales tax due for the months
+you reported taxable transactions during the calendar year.         You are not entitled to a collection allowance if you file your
+                                                                    return or make your payment by a method other than electronic
+Example: When completing your December return (due                  means. More information on filing and paying electronically is
+January 1 of the following year), calculate your average state      available at floridarevenue.com/taxes/eServices.
+sales tax due during the calendar year. To calculate your average
+state sales tax due, complete the following steps:                  If you are entitled to a collection allowance, you may choose
+                                                                    to donate the allowance to the Educational Enhancement Trust
+Step 1. Review all of your sales tax returns filed for the          Fund. This fund is used to purchase up-to-date technology for
+calendar year.                                                      classrooms in local school districts in Florida. If you are eligible
+                                                                    and choose to donate your collection allowance to education,
+Step 2. Add together the amounts on Line 7 from each return.
+                                                                    check the “donate to education” box and leave Line 11 blank.
+Subtract any local option discretionary sales surtax and any
+                                                                    The Department will calculate the collection allowance and
+local option transient rental tax included in Line 7.
+                                                                    transfer that amount to the Educational Enhancement Trust
+Step 3. To calculate the monthly average state sales tax due,       Fund. You must make this choice on each original and timely
+divide the total calculated in Step 2 by the number of returns      filed electronic return. You cannot make this choice after your
+that were filed with tax due on Line 7.                             electronic return is filed.
+Step 4. Multiply your monthly average state sales tax due by                          Line 12. Plus Penalty
+60%.                                                                For late returns and payments, the penalty is either:
+                                                                    • A minimum of $50 if 10% of Line 10 is less than $50, or
+Step 5. Enter the result from Step 4 on Line 9 of each return
+                                                                    • 10% of the amount due on Line 10.
+the following year, beginning with your December return due
+January 1.                                                          If your return or payment is late, the minimum penalty is $50
+The amount calculated in Step 4 can be used on each of your         even if you file a late return with no tax due.
+returns for the following year through the November reporting                         Line 13. Plus Interest
+period.                                                             If your payment is late, you owe interest on the Amount Due
+                                                                    (Line 10). Florida law provides a floating rate of interest for
+Method 2 – Current Month/Previous Year
+                                                                    late payments of taxes and fees due, including discretionary
+Calculate 60% of your state sales tax due for the same month        sales surtax. Interest rates, including daily rates, are updated
+of the previous calendar year.                                      semiannually on January 1 and July 1 each year and available
+                                                                    at floridarevenue.com/taxes/rates.
+Example: When completing your December return, multiply
+                                                                                                                                       DR-15N
+                                             Line-by-Line Instructions continued                                                      R. 10/25
+                                                                                                                                    Page 7 of 8
+
+          Line 14. Amount Due with Return                                   Include discretionary sales surtax with tax reported on
+You may receive a collection allowance when you file and pay                Lines A through E in Column 4 of your DR-15 return. Do
+electronically and on time. Subtract Line 11 from Line 10 and               not send discretionary sales surtax collections to the
+enter the amount due on Line 14. If you choose to donate                    county tax collector’s office.
+your collection allowance to education, check the “donate to
+                                                                            Use the Department’s Address/Jurisdiction database to
+education” box and leave Line 11 blank.
+                                                                            determine which county an address is located in. Visit
+All dealers: If your return or payment is late, add Lines 12 and            floridarevenue.com/taxes/pointmatch.
+13 to Line 10 and enter the amount due on Line 14. Line 14 is
+the amount you owe.
+                                                                                      Line 15(a). Exempt Amount of Items
+                                                                                                   Over $5,000
+                   Lines 15(a) - 15(d).                                     Enter the amount in excess of $5,000 on each single sale of
+               Discretionary Sales Surtax                                   taxable tangible personal property (reported on Line A) and the
+If you sell, rent, deliver, or receive taxable merchandise or               amount in excess of $5,000 for each single purchase for which
+services in or at a location within a county imposing a                     sales tax and discretionary sales surtax is due (reported on Line
+discretionary sales surtax, you are required to collect surtax at           B). Example: If you sold a single item for $7,000, include $2,000
+the rate imposed in the county where the merchandise or                     (the amount over $5,000) on Line 15(a). Do NOT include exempt
+service is delivered. The discretionary sales surtax also applies           sales reported in Column 2.
+to transient rentals and is collected at the county rate where the
+property is located.
+                                                                                   Line 15(b). Other Taxable Amounts NOT
+                                                                                               Subject to Surtax
+Most counties impose a local option discretionary sales surtax              Enter the amount of taxable sales and purchases included in
+that must be collected on taxable transactions. You must                    Line A, Column 3, that are not subject to discretionary sales
+collect discretionary sales surtax along with the 6% state                  surtax. This includes services and tangible personal property
+sales tax and send both taxes to the Department. Current                    delivered into a non-surtax county subject to sales tax, but not
+discretionary sales surtax rates for all counties are listed on Form        subject to discretionary sales surtax. Do NOT include exempt
+DR-15DSS, Discretionary Sales Surtax Information, available at              sales reported in Line A, Column 2.
+floridarevenue.com/forms in the Discretionary Sales Surtax
+and Tourist Development Tax Rates section.                                        Line 15(c). Amounts Subject to Surtax at a
+                                                                                 Rate Different Than Your County Surtax Rate
+If your business location is in Florida, the discretionary sales            On Line 15(c) you must report the total amount of taxable
+surtax rate printed on your tax returns is the rate in effect for           sales and purchases for which discretionary sales surtax is
+the county where your business is located. If your business                 due at a rate different than the rate of the county in which you
+is located outside of Florida, no discretionary sales surtax                are located. Enter the taxable amounts from Line A,
+rate is printed on your returns. However, all dealers must                  Column 3, and Line B, Column 3, for which discretionary sales
+collect discretionary sales surtax on taxable sales when the                surtax is due at a rate different than the county in which you
+transaction occurs in, or delivery is into, a county that imposes           are located.
+a surtax. Use the chart below to help you determine when and
+at what rate to collect discretionary sales surtax.
+                                                                            Example: A business located in a county with a 1%
+For motor vehicle and mobile home sales, use the surtax                     discretionary sales surtax rate sells a single taxable item for
+rate of the county identified as the residence address of the               $3,000 and delivers the merchandise into a county with a
+purchaser on the registration or title document for the motor               1.5% discretionary sales surtax rate. The discretionary sales
+vehicle or mobile home. The surtax applies to the first $5,000              surtax is to be collected at 1.5%. The business will report the
+of the sales amount on any item of tangible personal property.              $3,000 on Line 15(c), since this is the taxable amount that
+The $5,000 limitation does not apply to transient rentals or                was subject to a different county discretionary sales surtax
+services.                                                                   rate. The business will report the surtax collected at 1.5% on
+                                                                            Line 15(d).
+
+
+  When and at What Rate to Collect Discretionary Sales Surtax (Local Option County Tax) on Taxable Sales
+                                                                                                                  surtax is collected at the
+                                                                                  into the county where the
+                            with a discretionary surtax                                                           county rate where the
+                                                                                  selling dealer is located
+                                                                                                                  delivery is made
+If a selling dealer located                                          sells and                                    surtax is collected at the
+                                                                                  into counties with different
+in any Florida county       with or without a discretionary surtax    delivers                                    county rate where the
+                                                                                  discretionary surtax rates
+                                                                                                                  delivery is made
+                                                                                  into counties without a
+                            with or without a discretionary surtax                                                surtax is not collected
+                                                                                  discretionary surtax
+                                                                                                                  surtax is collected at the
+                                                                                  into a Florida county with a
+                                                                                                                  county rate where the
+                                                                     sells and    discretionary surtax
+If an out-of-state selling dealer                                                                                 delivery is made
+                                                                      delivers
+                                                                                  into a Florida county without a
+                                                                                                                  surtax is not collected
+                                                                                  discretionary surtax
+                                                                                                                            DR-15N
+                                            Line-by-Line Instructions continued                                            R. 10/25
+                                                                                                                         Page 8 of 8
+
+    Line 15(d). Total Amount of Discretionary                                 Line 21. Other Authorized Credits
+                 Sales Surtax Due                                    Enter only credits specifically authorized by the Department.
+Enter the total amount of discretionary sales surtax due on          Follow the instructions sent to you from the Department in the
+Line 15(d). Do not include state sales tax in this amount.           Credit Memo.
+
+     Line 16. Florida Tax Credit Scholarship                                                 Signature(s)
+    Program Motor Vehicle Sales Tax Credits                          Sign and date your return. For corporations, an authorized
+Enter the total Florida Tax Credit Scholarship Program Motor         corporate officer must sign. If someone else prepared the
+Vehicle Sales Tax Credits on Line 16 and include the total           return, the preparer must also sign and date the return. Please
+amount of credits in the amount entered on Line 6. For more          provide the telephone number of each person signing the return.
+information on the Florida Tax Credit Scholarship Program
+Motor Vehicle Sales Tax Credits, visit                                                        Contact Us
+floridarevenue.com/taxes/sfo.                                        Information and tutorials are available at
+                                                                     floridarevenue.com/taxes/education.
+  Line 17. Taxable Sales/Untaxed Purchases
+             or Uses of Electricity                                  Forms are available at floridarevenue.com/forms.
+        (6.95% Plus County Surtax Rate)
+Enter the taxable amount of sales and untaxed purchases or           If you have questions, need assistance, or need to replace
+uses of electricity subject to the 6.95% tax rate (2.6% imposed      a lost or damaged return or coupon book, call Taxpayer
+under Chapter 203, F.S., and 4.35% imposed under Chapter             Services at 850-488-6800, Monday through Friday, excluding
+212, F.S.), plus surtax. The sale or use of electricity is subject   holidays.
+to discretionary sales surtax at the rate imposed by the county
+where the consumer of the electricity is located.
+                                                                     For a written reply to tax questions, email Taxpayer Services at
+                                                                     fdortaxpayerservices@floridarevenue.com.
+ Line 18. Taxable Sales/Untaxed Purchases of
+               Dyed Diesel Fuel                                      Subscribe to Receive Updates by Email from the
+Enter the total amount of taxable sales and untaxed purchases
+of dyed diesel fuel used in vessels or off-road equipment. If the    Department. Subscribe to receive an email for filing due date
+sale or purchase of dyed diesel fuel occurred in a county that       reminders, Tax Information Publications, or proposed rules.
+imposes discretionary sales surtax, sales tax plus the applicable    Subscribe today at floridarevenue.com/dor/subscribe.
+discretionary sales surtax is due.
+
+    Line 19. Taxable Sales from Amusement
+                   Machines                                                                   References
+Enter the amount of taxable sales from amusement machines.
+                                                                     The following documents were mentioned in this form and are
+    Line 20. Rural or Urban High Crime Area                          incorporated by reference in the rules indicated below. The
+                                                                     forms are available online at floridarevenue.com/forms.
+                Job Tax Credits
+Enter the amount of rural or urban high crime area job tax             Form DR-15               Sales and Use Tax Return
+credits for which you have received a letter of approval from the                               Rule 12A-1.097, F.A.C.
+Department on Line 20 and on Line 8. Follow the instructions
+sent to you from the Department.                                       Form DR-26S              Application for Refund –
+                                                                                                Sales and Use Tax
+                                                                                                Rule 12-26.008, F.A.C.
+

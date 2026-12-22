@@ -1,0 +1,10 @@
+name = "taxkernel"
+version = "0.1.0"
+defaultTargets = ["TaxKernel", "emit"]
+
+[[lean_lib]]
+name = "TaxKernel"
+
+[[lean_exe]]
+name = "emit"
+root = "Emit"

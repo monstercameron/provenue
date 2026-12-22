@@ -1,0 +1,1470 @@
+Instructions for Form 720
+(Rev. June 2026)
+Quarterly Federal Excise Tax Return
+Section references are to the Internal Revenue Code            Caution: Don't enter the expired taxes on the lines for
+unless otherwise noted.                                        IRS Nos. 18 and 21 unless Congress extends the taxes.
+                                                               To find out if legislation extends the taxes so that you
+Future Developments                                            can report them on your 2026 tax return, go to IRS.gov/
+For the latest information about developments related to       Form6627.
+Form 720 and its instructions, such as legislation enacted
+after they were published, go to IRS.gov/Form720.              The One Big Beautiful Bill Act (the Act) of 2025
+                                                               made the following changes for 2026.
+What's New
+Sections 4375 and 4376 patient-centered outcomes               Excise tax on remittance transfers. The Act created
+research fee increase. The fee for policy and plan years       new section 4475, which imposes a 1% excise tax on
+ending on or after October 1, 2025, but before October         certain remittance transfers that occur after 2025.See
+1, 2026, is increased to the applicable rate of $3.84,         Excise tax on remittance transfers (IRS No. 155). Limited
+multiplied by the average number of lives covered under        penalty relief related to remittance transfer tax deposits for
+the policy or plan. The fee for policy and plan years          the first, second, and third calendar quarters of 2026 has
+ending on or after October 1, 2024, but before October         been provided, go to IRS.gov/RemittanceTaxPenaltyRelief
+1, 2025, remains at the applicable rate of $3.47, multiplied   for more information.
+by the average number of lives covered under the policy
+or plan. See Patient-centered outcomes research (PCOR)         General Instructions
+fee (IRS No. 133), later, and Notice 2025-61.
+                                                               Purpose of Form
+Inflation Adjustments for 2026                                 Use Form 720 and attachments to report your liability by
+                                                               IRS No. and pay the excise taxes listed on the form. If you
+Arrow shafts (IRS No. 106). The section 4161 tax on            report a liability in Part I or II, you may be eligible to use
+arrow shafts is increased to $0.65 per arrow shaft.            Schedule C to claim a credit.
+Transportation of persons by air (IRS No. 26). The             Who Must File
+section 4261 tax on the amount paid for each domestic
+segment of taxable air transportation is increased to          Caution: See Patient-centered outcomes research
+$5.30.                                                         (PCOR) fee (IRS No. 133), later, under Part II for special
+                                                               rules about who must file to report the PCOR fee.
+Use of international air travel facilities (IRS No. 27).
+The section 4261 tax on the amount paid for international         You must file Form 720 if:
+flights is increased to $23.40 per person for flights that     • You were liable for, or responsible for collecting, any of
+begin or end in the United States. The section 4261 tax        the federal excise taxes listed in Form 720, Parts I and II,
+per person for domestic segments beginning or ending in        for a prior quarter and you haven’t filed a final return; or
+Alaska or Hawaii is increased to $11.70 (applies only to       • You are liable for, or responsible for collecting, any of
+departures).                                                   the federal excise taxes listed in Form 720, Parts I and II,
+                                                               for the current quarter.
+Reminders                                                         See How To File, later, for more information.
+Direct deposits—Part III, line 11. If you have access          When To File
+to U.S. banking services or electronic payment systems,
+                                                               You must file a return for each quarter of the calendar year
+you should use direct deposit for any refunds. To directly
+                                                               as follows.
+deposit the amount shown on line 11a to your checking or
+savings account, complete lines 11c through 11f.
+                                                                       Quarter covered                    Due by
+Electronic payments. The IRS also recommends
+                                                                        Jan., Feb., Mar.                  April 30
+paying electronically whenever possible. Options to pay
+electronically include using your bank account with Direct              Apr., May, June                    July 31
+Pay, your debit or credit card, your digital wallet, or your            July, Aug., Sept.                October 31
+IRS Online Account. See Making a Payment, later, or go to               Oct., Nov., Dec.                 January 31
+IRS.gov/Payments to see all your payment options.
+Expiration of oil spill liability taxes (IRS Nos. 18 and
+21). The section 4611 tax on crude oil received (domestic        If any due date for filing a return falls on a Saturday,
+petroleum oil spill tax) or petroleum products entered         Sunday, or legal holiday, you may file the return on the
+(imported petroleum oil spill tax) expired after 2025.         next business day.
+
+                               Instructions for Form 720 (Rev. 6-2026) Catalog Number 64240C
+Jul 1, 2026                   Department of the Treasury Internal Revenue Service www.irs.gov
+   Send your return to the IRS using the U.S. Postal               Same-day wire. You may be able to do a same-day
+Service (USPS) or a designated private delivery service to         wire payment from your financial institution. Contact your
+meet the “timely mailing as timely filing/paying” rule. See        financial institution for availability, cost, and cut-off times.
+Private Delivery Services (PDSs), later.
+                                                                   Paying by cash. You may be able to pay your balance
+Floor stocks tax. Report the floor stocks tax on                   due with cash at a participating retail store. Go to IRS.gov/
+ozone-depleting chemicals (ODCs), IRS No. 20, on the               PayWithCash.
+return due by July 31 of each year. The tax payment is due
+by June 30. See Floor Stocks Tax, later.                           Final Return
+Where To File                                                      File a final return if you have been filing Form 720 and you:
+Send Form 720 to:                                                     1. Go out of business, or
+                                                                      2. Won't owe excise taxes that are reportable on Form
+    Department of the Treasury                                     720 in future quarters.
+    Internal Revenue Service
+    Ogden, UT 84201-0009                                           Tip: If you are only filing to report zero tax and you won't
+                                                                   owe excise tax in future quarters, check the “Final” return
+                                                                   box above Part I of Form 720.
+How To File
+If you aren't reporting a tax that you normally report, enter      Recordkeeping
+a zero on the appropriate line in Form 720, Part I or II.          Keep copies of your tax return, records, and accounts of
+Also, if you have no tax to report, enter “None” on Form           all transactions to show that the correct tax has been paid.
+720, Part III, line 3; and sign and date the return. If you file   Keep records to support all claims and all exemptions at
+the second-quarter Form 720 only to report the PCOR fee,           least 4 years from the latest of the date:
+no filing is required in other quarters unless you have to         • The tax became due,
+report other fees or taxes.                                        • You paid the tax, or
+  If you have adjustments to liabilities reported for prior        • You filed a claim.
+quarters, see Form 720-X, Amended Quarterly Federal                Penalties and Interest
+Excise Tax Return. Don't enter adjustments on Form 720.
+                                                                   If you receive a notice about a penalty after you file this
+  If you attach additional sheets, enter your name and             return, reply to the notice with an explanation and we
+employer identification number (EIN) on each sheet.                will determine if you meet reasonable-cause criteria. Don't
+Electronic filing. You can electronically file Form 720            include an explanation when you file your return.
+through any electronic return originator (ERO), transmitter,       Trust fund recovery penalty. If communications, air
+and/or intermediate service provider (ISP) participating           transportation, and indoor tanning services taxes are
+in the IRS e-file program for excise taxes. For more               collected but not paid to the U.S. Treasury or are willfully
+information on e-file, go to irs.gov/ETEC.                         not collected, the trust fund recovery penalty may apply.
+                                                                   The penalty is the full amount of the unpaid tax.
+Making a Payment
+                                                                      The trust fund recovery penalty may be imposed on all
+The IRS recommends paying electronically whenever                  persons who are determined by the IRS to be responsible
+possible. Options to pay electronically include any of the         for collecting, accounting for, and paying over these taxes,
+payment options below. Go to IRS.gov/Payments to see               and who acted willfully in not doing so.
+all your payment options.
+                                                                      A responsible person can be an officer or employee
+IRS Direct Pay. For online transfers directly from your            of a corporation, a partner or employee of a partnership,
+checking or savings account at no cost to you, go to               an employee of a sole proprietorship, an accountant, or
+IRS.gov/DirectPay.                                                 a volunteer director/trustee. A responsible person may
+Debit card, credit card, or digital wallet. To pay by              also include one who signs checks for the business or
+debit or credit card, or digital wallet, go to IRS.gov/            otherwise has authority to cause the spending of business
+PayByCard. A fee is charged by these service providers.            funds.
+You can also pay by phone with a debit or credit card.                “Willfully” means voluntarily, consciously, and
+                                                                   intentionally. A responsible person acts willfully if they
+Electronic Funds Withdrawal (EFW). EFW is an
+                                                                   know the required actions aren't taking place.
+integrated e-file/e-pay option offered when filing your
+federal taxes electronically using tax return preparation          Additional Information
+software, through a tax professional or the IRS at IRS.gov/        You may find the following products helpful when
+EFW.                                                               preparing Form 720 and any attachments.
+Electronic Federal Tax Payment System (EFTPS).                     • Pub. 510, Excise Taxes, contains definitions and
+Allows you to pay your taxes online or by phone directly           examples that will help you prepare Form 720. Pub. 510
+from your checking or savings account. There is no fee for         also contains information on fuel tax credits and refunds.
+this service. You must be enrolled either online or have an        • Pub. 509, Tax Calendars, has deposit and payment due
+enrollment form mailed to you.                                     dates for federal excise taxes listed in this publication.
+                                                                   • Notice 2005-4 (fuel tax guidance), 2005-2 I.R.B. 289, at
+                                                                   IRS.gov/IRB/2005-02_IRB#NOT-2005-4.
+
+2                                                                                       Instructions for Form 720 (Rev. 06-2026)
+• Notice 2005-24 (sales of gasoline on oil company credit      Private Delivery Services (PDSs)
+cards), 2005-12 I.R.B. 757, at
+IRS.gov/IRB/2005-12_IRB#NOT-2005-24.                           You can use PDSs designated by the IRS to meet the
+• Notice 2005-62 (biodiesel and aviation-grade                 “timely mailing as timely filing/paying” rule for tax returns
+kerosene), 2005-35 I.R.B. 443, at                              and payments. Go to IRS.gov/PDS for the current list
+IRS.gov/IRB/2005-35_IRB#NOT-2005-62.                           of designated services. The PDS can tell you how to
+• Notice 2005-80 (LUST, kerosene, claims by credit card        get written proof of the mail date. For the IRS mailing
+issuers, and mechanical dye injection), 2005-46 I.R.B.         address to use if you are using a PDS, go to IRS.gov/
+953, at IRS.gov/IRB/2005-46_IRB#NOT-2005-80.                   PDSStreetAddresses.
+• Notice 2006-92 (alternative fuels and mixtures),             Caution: PDSs can’t deliver items to P.O. boxes. You
+2006-43 I.R.B. 774, at                                         must use the USPS to mail any item to an IRS P.O. box
+IRS.gov/IRB/2006-43_IRB#NOT-2006-92.                           address.
+• Notice 2007-97 (alternative fuel and alternative fuel
+mixtures), 2007-49 I.R.B. 1092, at                             Photographs of Missing Children
+IRS.gov/IRB/2007-49_IRB#NOT-2007-97.                           The IRS is a proud partner with the National Center for
+• Notice 2008-110 (biodiesel and cellulosic biofuel),          Missing & Exploited Children® (NCMEC). Photographs
+2008-51 I.R.B. 1298, at                                        of missing children selected by the Center may appear
+IRS.gov/IRB/2008-51_IRB#NOT-2008-110.                          in instructions on pages that would otherwise be
+• Notice 2010-68 (Alaska dyed diesel                           blank. You can help bring these children home by
+exemption), 2010-44 I.R.B. 576, at IRS.gov/IRB/                looking at the photographs and calling 1-800-THE-LOST
+2010-44_IRB#NOT-2010-68.                                       (1-800-843-5678) if you recognize a child.
+• Notice 2012-27 (fractional aircraft), 2012-17 I.R.B. 849,
+at IRS.gov/IRB/2012-17_IRB#NOT-2012-27.
+• T.D. 9670 (tanning tax), 2014-29 I.R.B. 121, at              Specific Instructions
+IRS.gov/IRB/2014-29_IRB#TD-9670.
+• T.D. 9621 (indoor tanning), 2013-28 I.R.B. 49, at
+                                                               Name and Address
+IRS.gov/IRB/2013-28_IRB#TD-9621.                               Enter your name, your address, and the quarter ending
+• Rev. Rul. 2016-03 (foreign reinsurance), 2016-3 I.R.B.       date (month and year). If your address changes, check the
+282, at IRS.gov/IRB/2016-03_IRB#RR-2016-03.                    “Address change” box above Form 720, Part I.
+• Rev. Rul. 2018-02 (butane mixture) at IRS.gov/IRB/           P.O. box. If the post office doesn't deliver mail to the
+2018-02_IRB#RR-2018-02.                                        street address and you have a P.O. box, show the box
+• Rev. Proc. 2025-32 (inflation adjustments),                  number instead of the street address.
+2025-45 I.R.B. 695, at IRS.gov/IRB/2025-45_IRB#REV-
+PROC-2025-32.                                                  Foreign address. Follow the country's practice for
+• Notice 2025-61 (patient-centered outcomes research           entering the postal code. Don't abbreviate the country
+(PCOR) fee), 2025-45 I.R.B. 693, at IRS.gov/                   name.
+2025-45_IRB#NOT-2025-61.                                       Employer Identification Number (EIN)
+• T.D. 9948 (exemption for amounts paid for
+certain aircraft management services) at IRS.gov/IRB/          Enter the correct EIN. If you are a one-time filer, you may
+2021-06_IRB#TD-9948.                                           not need an EIN. See Gas guzzler tax (IRS No. 40), later.
+• Notice 2023-52 (sales of a designated                        If you don't have an EIN, you may apply for one online
+drug during statutory period) at IRS.gov/IRB/                  by going to IRS.gov/EIN. You may also apply for an EIN
+2023-35_IRB#NOT-2023-52.                                       by faxing or mailing Form SS-4, Application for Employer
+• Notice 2023-28 (reinstatement of the Superfund excise        Identification Number, to the IRS.
+taxes) at IRS.gov/IRB/2023-15_IRB#NOT-2023-28.                 Disregarded entities and qualified subchapter S sub­
+• Rev. Proc. 2022-26 (request a determination that a           sidiaries (QSubs). QSubs and eligible single-owner
+substance be added to or removed from the list of              disregarded entities are treated as separate entities
+taxable substances) at IRS.gov/IRB/2022-29_IRB#REV-            for excise tax and reporting purposes. QSubs and
+PROC-2022-26.                                                  eligible single-owner disregarded entities must pay and
+• Rev. Proc. 2023-20 (modifies the effective date of           report excise taxes (other than IRS Nos. 31, 51, and
+additions to the list of taxable substances) at IRS.gov/IRB/   117); register for most excise tax activities; and claim
+2023-15_IRB#REV-PROC-2023-20.                                  any refunds, credits, and payments under their EINs.
+• T.D. 10002, Excise Tax on Repurchase of Corporate            These actions can't take place under the owner's
+Stock at IRS.gov/IRB/2024-29_IRB#TD-10002.                     taxpayer identification number (TIN). Some QSubs and
+• T.D. 10003, Excise Tax on Designated                         disregarded entities may already have EINs. However,
+Drugs; Procedural Requirements at IRS.gov/IRB/                 if you are unsure, please call the IRS Business and
+2024-32_IRB#TD-10003.                                          Specialty Tax Line at 800-829-4933.
+• Notice 2025-55 (relief from penalty for failure                  Generally, QSubs and eligible single-owner
+to deposit remittance excise tax) at IRS.gov/IRB/              disregarded entities will continue to be treated as
+2025-43_IRB#NOT-2025-55.                                       disregarded entities for other federal tax purposes (other
+• REG 114499-25 (excise tax on remittance transfers) at        than employment taxes). Thus, taxpayers filing Form
+IRS.gov/IRB/2026-18_IRB#REG-114499-25.                         4136, Credit for Federal Tax Paid on Fuels, with Form
+                                                               1040, U.S. Individual Income Tax Return, or Form
+
+Instructions for Form 720 (Rev. 06-2026)                                                                                       3
+1040-SR, U.S Tax Return for Seniors, can use the owner's        • Domestic petroleum Superfund tax, IRS No. 53.
+TIN. For more information, see Regulations section              • Chemicals (other than ODCs), IRS No. 54.
+301.7701-2(c)(2).                                               • Imported chemical substances, IRS No. 17.
+                                                                • Imported petroleum products Superfund tax, IRS No.
+Signature                                                       16.
+Form 720 must be signed by a person authorized by the           • Ozone-depleting chemicals (ODCs), IRS No. 98.
+entity to sign this return.                                     • Imported products that used ODCs as materials in the
+                                                                manufacture or production of the product, IRS No. 19.
+Third Party Designee                                            • The floor stocks tax on ODCs, IRS No. 20 (reported in
+If you want to allow an employee of your business, a return     Form 720, Part II).
+preparer, or another third party to discuss your Form 720
+with the IRS, check the “Yes” box on Form 720 under                Attach Form 6627 to Form 720. The tax rates for these
+Third Party Designee. Also, enter the designee's name           taxes are shown on Form 6627.
+and phone number and any 5 digits that person chooses           Communications Taxes
+as their personal identification number (PIN).
+                                                                Communications Services (IRS No. 22)
+   By checking the “Yes” box, you are authorizing the
+IRS to speak with the designee to answer any questions          The tax is 3% of amounts paid for local telephone service
+relating to the processing of, or the information reported      and teletypewriter exchange service.
+on,
+Form 720. You are also authorizing the designee to:
+                                                                Who Must File
+• Exchange information concerning Form 720 with the
+IRS, and                                                        The person receiving the payment for communications
+• Respond to certain IRS notices that you have shared           services must collect and submit the tax and file the
+with your designee relating to Form 720. The IRS won't          return. Enter the amount of tax collected or considered
+send notices to your designee.                                  collected for the quarter.
+    You aren't authorizing the designee to receive any
+refund check, bind you to anything (including additional        Credits or Refunds
+tax liability), or otherwise represent you before the IRS.
+If you want to expand the designee's authority, see Pub.        If tax is collected and paid over for nontaxable services
+947, Practice Before the IRS and Power of Attorney.             from the communications tax, the collector may request a
+   The authorization will automatically expire 1 year from      credit or refund as described below.
+the due date (without regard to extensions) for filing your     Collectors. The collector may request a credit or refund
+Form 720. If you or your designee wants to revoke this          only if it has repaid the tax to the person from whom
+authorization, send a written statement of revocation to:       the tax was collected, or obtained the consent of that
+                                                                person to the allowance of the credit or refund. These
+    Department of the Treasury                                  requirements also apply to nontaxable service refunds.
+    Internal Revenue Service                                      Collectors using the regular method for deposits.
+    Cincinnati, OH 45999                                        Collectors using the regular method for deposits must use
+                                                                Form 720-X to request a credit or refund.
+See Pub. 947 for more information.                                Collectors using the alternative method for
+Paid Preparer Use Only                                          deposits. Collectors using the alternative method for
+                                                                deposits must adjust their separate accounts for the credit
+A paid preparer must sign Form 720 and provide the              or refund. For more information, see Alternative method
+information in the Paid Preparer Use Only section at the        (IRS Nos. 22, 26, 27, and 28), later.
+end of the form if the preparer was paid to prepare the
+form and isn't an employee of the filing entity. The preparer   Air Transportation Taxes
+must give you a copy of the form in addition to the copy to
+be filed with the IRS. If you are a paid preparer, enter your   Transportation of Persons by Air (IRS No. 26)
+Preparer Tax Identification Number (PTIN) in the space
+                                                                The taxes on transportation of persons by air are the
+provided. Include your complete address. If you work for
+                                                                percentage tax and the domestic segment tax. Add the
+a firm, you must also enter the firm’s name and the EIN
+                                                                percentage tax and the domestic segment tax to get the
+of the firm. However, you can't use the EIN of the tax
+                                                                total tax on transportation of persons by air.
+preparation firm in place of your PTIN. You can apply for a
+PTIN online or by filing Form W-12, IRS Paid Preparer Tax       Note: The percentage and domestic segment taxes
+Identification Number (PTIN) Application and Renewal.           don't apply on a flight if the surtax on fuel used in a
+For more information about applying for a PTIN online, go       fractional ownership program aircraft is imposed. For more
+to IRS.gov/PTIN.                                                information, see Surtax on any liquid used in a fractional
+Part I                                                          ownership program aircraft as fuel (IRS No. 13), later.
+
+Environmental Taxes
+Use Form 6627, Environmental Taxes, to figure the
+environmental taxes on the following.
+
+4                                                                                  Instructions for Form 720 (Rev. 06-2026)
+Who Must File                                                    Communications and Air Transportation
+                                                                 Taxes—Uncollected Tax Report
+The person receiving the payment for air transportation
+                                                                 A separate report is required to be filed by
+services must do all of the following.
+                                                                 collecting agents of communications services (local and
+• Collect the tax.                                               teletypewriter services) and air transportation taxes if the
+• Submit the tax.                                                person from whom the facilities or services tax (the tax) is
+• File Form 720 to report the amount of the tax collected,       required to be collected (the taxpayer) refuses to pay the
+or considered collected, for the quarter.
+                                                                 tax, or it's impossible for the collecting agent to collect the
+Exemption for amounts paid for aircraft manage­                  tax. The report must contain the name and address of the
+ment services. Effective December 23, 2017, certain              taxpayer, the type of facility provided or service rendered,
+payments related to the management of private aircraft           the amount paid for the facility or service (the amount on
+are exempt from the excise taxes imposed on taxable              which the tax is based), and the date paid.
+transportation by air. See Pub. 510.
+                                                                 Regular method taxpayers. For regular method
+Percentage tax. The percentage tax is 7.5% of amounts            taxpayers, the report must be filed by the due date of the
+paid for taxable transportation of persons by air.               Form 720 on which the tax would have been reported.
+Domestic segment tax. For calendar year 2026, the tax            Alternative method taxpayers. For alternative method
+on the amount paid for each domestic segment of taxable          taxpayers, the report must be filed by the due date of
+transportation is $5.30.                                         the Form 720 that includes an adjustment to the separate
+   Example. In January 2026, Frank Jones pays $268.60            account for the uncollected tax. See Alternative method
+to a commercial airline for a flight in January from             (IRS Nos. 22, 26, 27, and 28), later.
+Washington to Chicago with a stopover in Cleveland. The
+                                                                 Where to file your uncollected tax report. Don't file
+flight has two segments. The price includes the $240 fare
+                                                                 the uncollected tax report with Form 720. Instead, mail
+and $28.60 excise tax [($240 × 7.5%) + (2 × $5.30)] for
+                                                                 the report to:
+which Frank is liable. The airline collects the tax from
+Frank and submits it to the government.                              Department of the Treasury
+   Charter flights. If an aircraft is chartered and the              Internal Revenue Service
+flight isn't one where the tax on fuel used in a fractional          Cincinnati, OH 45999
+ownership program aircraft is imposed, the domestic
+segment tax for each segment of taxable transportation is        Fuel Taxes
+figured by multiplying the tax by the number of passengers
+transported on the aircraft.                                     First taxpayer's report. If you are reporting gallons
+   Example. In March 2026, Tim Clark pays $1,149.20              of taxable fuel that may again be subject to tax, you
+to an air charter service to carry seven employees from          may need to file a first taxpayer's report. The report
+Washington to Detroit with a stopover in Pittsburgh. The         must contain all the information as shown in the Model
+flight has two segments. The price includes the $1,000           Certificate B in the Appendix of Pub. 510.
+charter payment and $149.20 excise tax [($1,000 × 7.5%)              The person who paid the first tax must do all of the
++ (2 × $5.30 × 7 passengers)] for which Tim is liable. The       following.
+charter service collects the tax from Tim and submits it to      • Give a copy of the first taxpayer's report to the buyer.
+the government.                                                  • File the first taxpayer's report with Form 720 for the
+   Rural airports. If a segment is to or from a rural airport,   quarter for which the report relates.
+the domestic segment tax doesn't apply.                          • Enter “EXCISE—FIRST TAXPAYER'S REPORT” across
+                                                                 the top of a separate copy of the report and, by the due
+Transportation of Property by Air (IRS No. 28)                   date of Form 720, send the copy to:
+
+The tax is 6.25% of amounts paid for transportation of               Department of the Treasury
+property by air. The tax doesn't apply if the surtax on              Internal Revenue Service
+fuel used in a fractional ownership program aircraft is              Cincinnati, OH 45999-0555
+imposed. See Surtax on any liquid used in a fractional           Diesel (IRS No. 60). If you are liable for the diesel
+ownership program aircraft as fuel (IRS No. 13), later.          fuel tax on removal at the terminal rack, report these
+                                                                 gallons on line 60(a). If you are liable for the diesel fuel
+Use of International Air Travel Facilities                       tax on events other than removal at the terminal rack,
+(IRS No. 27)                                                     report these gallons on line 60(b). If you are liable for
+                                                                 the diesel fuel tax because you have produced diesel by
+For calendar year 2026, the section 4261 excise tax on           blending biodiesel with taxed diesel outside of the bulk
+any amount paid for international air transportation, if the     transfer/terminal system, report these gallons of biodiesel
+transportation begins or ends in the United States, is           on line 60(c). If you report gallons on line 60(c), don't
+generally $23.40. However, a lower rate of tax applies           report those gallons on line 60(b).
+to a domestic segment beginning or ending in Alaska                  Multiply the total number of gallons subject to tax on
+or Hawaii, and that tax applies only to departures. For          lines 60(a), 60(b), and 60(c) by $.244 and make one entry
+calendar year 2026, the rate of tax is $11.70.                   in the “Tax” column.
+                                                                     See Schedule T, later, if applicable.
+
+Instructions for Form 720 (Rev. 06-2026)                                                                                       5
+Diesel-water emulsion (IRS No. 104). If you are liable          Note: Fuel used in a fractional ownership program aircraft
+for the reduced rate (see below) of tax on a diesel-water       is also subject to a surtax of $.141 per gallon. For more
+emulsion removal at the terminal rack or other taxable          information, see Surtax on any liquid used in a fractional
+event, report these gallons on the line for IRS No. 104.        ownership program aircraft as fuel (IRS No. 13), later.
+  Requirements. All of the following requirements must          Other fuels (IRS No. 79). You are liable for the tax on
+be met to be eligible for the reduced rate: (a) the             the fuels listed below when they are delivered into the
+diesel-water emulsion must contain at least 14% water;          fuel supply tank of a motor vehicle or motorboat. Use the
+(b) the emulsion additive must be registered by a U.S.          following table to determine the tax for each gallon. Fill
+manufacturer with the Environmental Protection Agency           in the number of gallons and the appropriate rate in the
+(EPA) under the Clean Air Act, section 211 (as in effect on     “Rate” column on the line for IRS No. 79. If more than one
+March 31, 2003); and (c) the taxpayer must be registered        rate applies, leave the “Rate” column blank and attach a
+by the IRS. If these requirements aren't met, you must          schedule showing the rates and number of gallons taxed
+report the sale, removal, or use of a diesel-water emulsion     at each rate.
+as diesel.
+                                                                Fuel                                                                    Tax rate
+IRS Nos. 105, 107, and 119. Tax is imposed at $.001                                                                                   per gallon
+per gallon on removals, entries, and sales of gasoline,
+                                                                Qualified—
+diesel, and kerosene described as exempt transactions.            Ethanol produced from coal . . . . . . . . . . . . . . . . .            $.184
+Multiply the total number of gallons subject to tax for each      Methanol produced from coal . . . . . . . . . . . . . . . .              .184
+fuel by $.001 and enter the amount in the “Tax” column for      Partially exempt—
+the following IRS Nos.                                            Ethanol produced from natural gas . . . . . . . . . . . . .               .114
+• IRS No. 105, dyed diesel, LUST tax.                             Methanol produced from natural gas . . . . . . . . . . . .              .0925
+• IRS No. 107, dyed kerosene, LUST tax.                         B-100 (100% biodiesel) . . . . . . . . . . . . . . . . . . . . . .          .244
+• IRS No. 119, LUST tax, other exempt removals; report          Liquefied gas derived from biomass . . . . . . . . . . . . . .              .184
+gasoline blendstocks, kerosene used for a feedstock             Other fuels not shown . . . . . . . . . . . . . . . . . . . . . . .         .184
+purpose, and diesel or kerosene sold or used in Alaska.
+Kerosene (IRS No. 35). If you are liable for the kerosene       Gasoline (IRS No. 62). If you are liable for the gasoline
+tax on removal at the terminal rack (not located at an          tax on removal at the terminal rack, report these gallons
+airport), report these gallons on line 35(a). If you are        on line 62(a). If you are liable for the gasoline tax on
+liable for the kerosene tax on events other than removal        events other than removal at the terminal rack, report
+at the terminal rack, report these gallons of kerosene on       these gallons on line 62(b). If you are liable for the
+line 35(b).                                                     gasoline tax because you have blended alcohol with taxed
+   Multiply the total number of gallons subject to tax on       gasoline outside of the bulk transfer/terminal system,
+lines 35(a) and 35(b) by $.244 and make one entry in the        report these gallons of alcohol on line 62(b).
+“Tax” column.                                                      Multiply the total number of gallons subject to tax on
+   See Schedule T, later, if applicable.                        lines 62(a) and 62(b) by $.184. Combine the tax for lines
+Kerosene for use in aviation (IRS Nos. 69, 77, and              62(a) and 62(b) and make one entry in the “Tax” column.
+111). Generally, kerosene is taxed at $.244 per gallon             See Schedule T, later, if applicable.
+unless a reduced rate applies. See Kerosene for Use in          Surtax on any liquid used in a fractional ownership
+Aviation in Pub. 510 for more details about these reduced       program aircraft as fuel (IRS No. 13). Fuel used in a
+rates.                                                          fractional ownership program aircraft, as defined below,
+• If you’re liable for kerosene tax on removal directly         after March 31, 2012, is subject to a surtax of $.141
+from a terminal into the fuel tank of an aircraft for use in    per gallon. The fractional ownership program manager is
+aviation, the tax rate is $.219 per gallon. This rate applies   liable for the surtax. If you are liable, report these gallons
+to kerosene used in noncommercial aviation. This rate can       on the line for IRS No. 13.
+also apply to kerosene used in commercial aviation or for
+                                                                   The surtax applies in addition to any other taxes
+nontaxable aviation uses if the requirements for a further
+                                                                imposed on the removal, entry, use, or sale of the
+reduced rate aren't met. Report these gallons on the line
+                                                                fuel. If the surtax is imposed, the flight isn't considered
+for IRS No. 69.
+                                                                commercial aviation. Instead, the tax on the fuel used in
+• If you're liable for kerosene tax on removal directly         the flight is imposed at the noncommercial aviation rate of
+from a terminal into the fuel tank of an aircraft for use
+                                                                $.219 per gallon (IRS No. 69).
+in commercial aviation (other than foreign trade), the tax
+rate is $.044 per gallon. Report these gallons on the line         If the surtax is imposed, the following taxes don't apply.
+for IRS No. 77. The line for IRS No. 77 is only applicable      • Transportation of persons by air (IRS No. 26).
+to registered commercial aviation operators (Form 637 “Y”       • Transportation of property by air (IRS No. 28).
+Registrant).                                                    • Use of international air travel facilities (IRS No. 27).
+• If you’re liable for kerosene tax on removal directly from       Fractional ownership aircraft program is a program
+a terminal into the fuel tank of an aircraft for nontaxable     under which:
+uses, the tax rate is $.001. Report these gallons on the        • A single fractional ownership program manager
+line for IRS No. 111.                                           provides fractional ownership program management
+                                                                services on behalf of the fractional owners;
+   See Pub. 510 for foreign trade rules.
+
+
+6                                                                                        Instructions for Form 720 (Rev. 06-2026)
+• There are one or more fractional owners per fractional                          Alternative fuel                 IRS No.
+program aircraft, with at least one fractional program
+aircraft having more than one owner;                               Liquefied petroleum gas (LPG)                    112
+
+• For at least two fractional program aircraft, none of            “P Series” fuels                                 118
+the ownership interests in the aircraft are less than the          Compressed natural gas (CNG)                     120
+minimum fractional ownership interest or held by the               Liquefied hydrogen                               121
+program manager;
+• There exists a dry-lease aircraft exchange arrangement           Fischer-Tropsch process liquid fuel from coal
+                                                                   (including peat)
+                                                                                                                    122
+among all of the fractional owners; and
+• There are multi-year program agreements covering                 Liquid fuel derived from biomass                 123
+the fractional ownership, fractional ownership program             Liquefied natural gas (LNG)                      124
+management services, and dry-lease aircraft exchange
+aspects of the program.
+                                                                    For sales or uses after 2015, the following gasoline
+Fractional program aircraft. Any aircraft that, in                gallon equivalent (GGE) or diesel gallon equivalent (DGE)
+any fractional ownership aircraft program, is listed              applies.
+as a fractional program aircraft in the management
+                                                                  • LPG (includes propane, pentane, or mixtures of those
+specifications issued to the manager of such program              gases), taxed at $.183 per GGE, has a GGE of 5.75
+by the Federal Aviation Administration under subpart K            pounds or 1.353 gallons of LPG.
+of part 91, title 14, Code of Federal Regulations, and is
+                                                                  • LNG, taxed at $.243 per DGE, has a DGE of 6.06
+registered in the United States.                                  pounds or 1.71 gallons of LNG.
+   Fractional program aircraft aren't considered used             • CNG, taxed at $.183 per GGE, has a GGE of 5.66
+for transportation of a qualified fractional owner, or on         pounds or 123.57 cubic feet of CNG.
+account of such qualified fractional owner, when they
+                                                                     Example. 10,000 gallons of LNG ÷ 1.71 = 5,848 DGE
+are used for flight demonstration, maintenance, or crew
+                                                                  x $.243 = $1,421.06 tax.
+training. In such situations, the flight isn't commercial
+aviation. Instead, the tax on the fuel used in the flight is      Retail Tax
+imposed at the noncommercial aviation rate.
+                                                                  Truck, Trailer, and Semitrailer Chassis and Bodies,
+Fractional owner. Any person owning any interest
+                                                                  and Tractors (IRS No. 33)
+(including the entire interest) in a fractional program
+aircraft.                                                         The tax is 12% of the sales price on the first retail sale of
+Dry-lease aircraft exchange. An agreement,                        each unit. The tax applies to:
+documented by the written program agreements, under               • Truck chassis and bodies, except truck chassis and
+which the fractional program aircraft are available, on an        bodies suitable for use with a vehicle with a gross vehicle
+as-needed basis without crew, to each fractional owner.           weight (GVW) of 33,000 pounds or less;
+Special rule relating to deadhead service. A
+                                                                  • Trailer and semitrailer chassis and bodies, except trailer
+                                                                  and semitrailer chassis and bodies suitable for use with a
+fractional program aircraft won't be considered to be used        vehicle with a GVW of 26,000 pounds or less; and
+on account of a qualified fractional owner when it's used
+in deadhead service and a person other than a qualified
+                                                                  • Tractors of the kind chiefly used for highway
+                                                                  transportation in combination with a trailer or semitrailer,
+fractional owner is separately charged for such service.          except tractors that have a GVW of 19,500 pounds or less
+More information. See section 4043 for more                       and a gross combined weight of 33,000 pounds or less.
+information on the surtax.
+                                                                     Generally, “gross combined weight” means the weight
+Aviation gasoline (IRS No. 14). Aviation gasoline is              of a tractor and the weight of its trailer(s).
+taxed at the rate shown on Form 720.
+   Also, a surtax of $.141 per gallon applies on fuel                 The tax imposed on parts and accessories sold on
+used in an aircraft which is part of a fractional ownership       or in connection with the units listed above and the
+program.                                                          tax imposed on the separate purchase of parts and
+   For further information on fractional ownership program        accessories for the units listed above don't apply to an
+aircraft, see Surtax on any liquid used in a fractional           idling reduction device, described next, or to insulation
+ownership program aircraft as fuel (IRS No. 13), earlier.         that has an R value of at least R35 per inch.
+                                                                     Idling reduction device. Any device or system of
+Alternative fuel (IRS Nos. 112, 118, and 120–124).                devices that provides the tractor with services, such as
+Alternative fuel is any liquid other than gas oil, fuel oil, or   heat, air conditioning, and electricity, without the use of
+any product taxable under section 4081. You are liable for        the main drive engine while the tractor is temporarily
+tax on alternative fuel delivered into the fuel supply tank       parked or stationary. The device must be affixed to the
+of a motor vehicle or motorboat, or on certain bulk sales.        tractor and determined by the Administrator of the EPA,
+Report the tax on the line for the IRS No. listed in the          in consultation with the Secretary of Energy and the
+following table.                                                  Secretary of Transportation, to reduce idling while parked
+                                                                  or stationary.
+
+
+
+
+Instructions for Form 720 (Rev. 06-2026)                                                                                      7
+   Figure the tax for each vehicle sold and enter the total        transaction with cash, a money order, a cashier’s check,
+for the quarter on the line for IRS No. 33.                        or a similar physical instrument.
+Gross vehicle weight (GVW). “GVW” means the                           Limited penalty relief related to remittance transfer
+maximum total weight of a loaded vehicle. Generally,               tax deposits for the first, second, and third calendar
+this maximum total weight is the GVW rating provided               quarters of 2026 has been provided; go to IRS.gov/
+by the manufacturer or determined by the seller of                 RemittanceTaxPenaltyRelief for more information.
+the completed article. The seller's GVW rating must be
+determined for excise tax purposes on the basis of the             Foreign Insurance Taxes
+strength of the chassis frame and the axle capacity                Policies issued by foreign insurers (IRS No. 30).
+and placement. The seller may not take into account                Enter the amount of premiums paid during the quarter on
+any readily attachable components (such as tires or rim            policies issued by foreign insurers. Multiply the premiums
+assemblies) in determining the GVW. See Regulations                paid by the rates listed on Form 720 and enter the total for
+section 145.4051-1(e)(3) for more information.                     the three types of insurance on the line for IRS No. 30.
+   The following four classifications of truck body types          Section 4371(3) tax on foreign reinsurance premi­
+meet the suitable-for-use standard and will be excluded            ums no longer applies. The 1% tax doesn’t apply to
+from the retail excise tax.                                        premiums paid on a policy of reinsurance issued by one
+• Platform truck bodies 21 feet or less in length.                 foreign reinsurer to another foreign insurer or reinsurer,
+• Dry freight and refrigerated truck van bodies 24 feet or         under the situations described in Rev. Rul. 2008-15,
+less in length.                                                    2008-12 I.R.B. 633. See Rev. Rul. 2016-03, 2016-3 I.R.B.
+• Dump truck bodies with load capacities of 8 cubic yards          282, available at IRS.gov/IRB/2016-03_IRB#RR-2016-03.
+or less.                                                             Who must file. The person who pays the premium to
+• Refuse packer truck bodies with load capacities of 20            the foreign insurer (or to any nonresident person such
+cubic yards or less.                                               as a foreign broker) must pay the tax and file the return.
+                                                                   Otherwise, any person who issued or sold the policy, or
+                                                                   who is insured under the policy, is required to pay the tax
+Section 4051(d) tire credit. A tax credit may be claimed           and file the return.
+equal to the amount of tax that has been imposed on each
+                                                                     Treaty-based return positions under section 6114.
+tire that is sold on or in connection with the first retail sale
+                                                                   Foreign insurers and reinsurers who take the position
+of a taxable vehicle reported on IRS No. 33. Claim the
+                                                                   that a treaty of the United States overrules, or otherwise
+section 4051(d) tire credit on Schedule C, line 14a.
+                                                                   modifies, an Internal Revenue law of the United States
+Ship Passenger Tax                                                 must disclose such position. This disclosure must be
+                                                                   made once a year on a statement which must report the
+Transportation by water (IRS No. 29). A tax is imposed             payments of premiums that are exempt from the excise
+on the operator of commercial ships. The tax is $3 for             tax on policies issued by foreign insurers for the previous
+each passenger on a commercial passenger ship that                 calendar year. This statement is filed with the first-quarter
+has berth or stateroom accommodations for at least 17              Form 720, which is due before May 1 of each year.
+passengers if the trip is over 1 or more nights. A voyage             You may be able to use Form 8833, Treaty-Based
+extends “over 1 or more nights” if it lasts longer than            Return Position Disclosure Under Section 6114 or
+24 hours. The tax also applies to passengers on any                7701(b), as a disclosure statement.
+commercial ship that transports passengers engaged in
+gambling aboard the ship beyond the territorial waters of             At the top of Form 720, enter “Section 6114 Treaty.” If
+the United States. Enter the number of passengers for the          you have no other transactions reportable on Form 720,
+quarter on the line for IRS No. 29.                                complete Form 720 as follows.
+                                                                      1. If this is your final return, check the “Final” return
+Other Excise Tax                                                   box.
+Obligations not in registered form (IRS No. 31). For                  2. Enter “None” on lines 1 and 3.
+obligations issued during the quarter, enter the principal            3. Sign the return.
+amount of the obligation multiplied by the number of
+calendar years (or portion thereof) during the period                 You need an EIN to file Form 720. If you don't have an
+beginning on the issue date and ending on the maturity             EIN, see Employer Identification Number (EIN), earlier.
+date on the line for IRS No. 31.                                     Where to file your treaty-based return positions
+                                                                   under section 6114. All filers should mail Form 720
+Excise tax on remittance transfers (IRS No. 155). An               with the attached Form 8833 or disclosure statement to
+excise tax on remittance transfers under section 4475              the address listed under Where To File, earlier. See the
+imposes a 1% tax on the amount of certain remittance               Caution under Private Delivery Services (PDSs), earlier.
+transfers that occur after 2025. Remittance transfer
+providers are required to collect the remittance transfer          Manufacturers Taxes
+tax from certain senders, make semimonthly deposits,
+and file quarterly returns. The first semimonthly deposit          Caution: Don't include the excise tax on coal in the sales
+is due January 29, 2026. The 1% remittance transfer tax            price when determining which tax rate to use for IRS Nos.
+applies to certain remittances when the sender makes the           36, 37, 38, and 39.
+
+
+
+8                                                                                     Instructions for Form 720 (Rev. 06-2026)
+Underground mined coal (IRS Nos. 36 and 37). The                        Follow the steps below to make a one-time filing.
+tax on underground mined coal is the lower of $1.10 per                 1. File Form 720 for the quarter in which you incur
+ton or 4.4% of the sales price. Enter on the line for IRS No.        liability for the tax. See When To File, earlier.
+36 the number of tons of underground mined coal sold at                 2. Pay the tax with Form 720. No deposits are
+$25 or more per ton. Enter on the line for IRS No. 37 the            required.
+total sales price for all sales of underground mined coal
+                                                                        3. If you are an individual and don't have an EIN, enter
+sold at a selling price of less than $25 per ton.
+                                                                     your social security number (SSN) or individual taxpayer
+Surface mined coal (IRS Nos. 38 and 39). The tax on                  identification number (ITIN) on Form 720 and Form 720-V,
+surface mined coal is the lower of $.55 per ton or 4.4%              Payment Voucher, in the space for the EIN.
+of the sales price. Enter on the line for IRS No. 38 the                4. Check the “one-time” filing box on the line for the
+number of tons of surface mined coal sold at $12.50 or               gas guzzler tax.
+more per ton. Enter on the line for IRS No. 39 the total
+sales price for all sales of surface mined coal sold at a            Vaccine taxes (IRS No. 97). A tax is imposed on the
+selling price of less than $12.50 per ton.                           sale or use of a vaccine manufactured, produced, or
+Taxable tires (IRS Nos. 108, 109, and 113). A tax                    entered into the United States at $.75 per dose if it:
+is imposed on taxable tires sold by the manufacturer,                • Contains diptheria toxoid, tetanus toxoid, pertussis
+producer, or importer at the rate of $.0945 ($.04725 in              bacteria, extracted or partial cell bacteria, specific
+the case of a bias ply tire or super single tire) for each 10        pertussis antigens, or polio virus;
+pounds of the maximum rated load capacity over 3,500                 • Is against measles, mumps, rubella, hepatitis A,
+pounds. Figure the tax for each tire sold in each category,          hepatitis B, chicken pox, rotavirus gastroenteritis, or
+as shown in the following chart, and enter the total for the         human papillomavirus;
+quarter on the line for IRS No. 108, 109, or 113. Enter the          • Is any HIB (haemophilus influenza type B) vaccine;
+number of tires for each IRS No.                                     • Is any meningococcal vaccine;
+                                                                     • Is any conjugate vaccine against streptococcus
+                                                 Rate (for each
+                                                                     pneumonia; or
+                                                10 pounds of the     • Any trivalent vaccine against seasonal influenza or any
+     IRS No.       Taxable tire category       maximum rated load    other vaccine against seasonal influenza.
+                                               capacity over 3,500
+                                                                        The effective date for the tax on any other vaccine
+                                                    pounds)
+                                                                     against seasonal influenza is the later of August 1,
+                  Taxable tires other than                           2013, or the date the Secretary of the Department
+       108        bias ply or super single           $.0945          of Health and Human Services lists a vaccine against
+                  tires
+                                                                     seasonal influenza for purposes of compensation for any
+                  Taxable tires, bias ply or                         vaccine-related injury or death through the Vaccine Injury
+                  super single tires (other                          Compensation Trust Fund.
+       109                                           .04725
+                  than super single tires
+                  designed for steering)                                If any taxable vaccine is combined with one or more
+                  Taxable tires, super
+                                                                     additional taxable vaccines, then the tax is imposed on
+       113        single tires designed for           .0945          each vaccine included in the combination.
+                  steering                                              Example. MMR contains three taxable vaccines:
+                                                                     measles, mumps, and rubella. The tax per dose on MMR
+                                                                     is $2.25 (3 x $.75).
+    A taxable tire is any tire of the type used on highway
+vehicles if wholly or partially made of rubber and if                   Add the tax for each taxable vaccine and enter the total
+marked according to federal regulations for highway use.             tax on the line for IRS No. 97.
+A bias ply tire is a pneumatic tire on which the ply cords           Part II
+that extend to the beads are laid at alternate angles
+substantially less than 90 degrees to the centerline of the          Patient-centered outcomes research (PCOR) fee (IRS
+tread. A super single tire is a tire greater than 13 inches in       No. 133). The PCOR fee is imposed on issuers of
+cross section width designed to replace two tires in a dual          specified health insurance policies (section 4375) and
+fitment but doesn't include any tire designed for steering.          plan sponsors of applicable self-insured health plans
+                                                                     (section 4376) for policy and plan years ending on or after
+Gas guzzler tax (IRS No. 40). Use Form 6197, Gas
+                                                                     October 1, 2012. Generally, references to taxes on Form
+Guzzler Tax, to figure the liability for this tax. Attach
+                                                                     720 include this fee.
+Form 6197 to Form 720. The tax rates for the gas guzzler
+tax are shown on Form 6197.                                            Specified health insurance policies. For issuers of
+                                                                     specified health insurance policies, the fee for a policy
+  One-time filing. If you import a gas guzzling
+                                                                     year ending on or after October 1, 2025, but before
+automobile, you may be eligible to make a one-time filing
+                                                                     October 1, 2026, is $3.84 (line 133(b)) ($3.47 for a
+of Form 720 and Form 6197 if you meet all of the following
+                                                                     policy year ending on or after October 1, 2024, but
+conditions.
+                                                                     before October 1, 2025 (line 133(a)), multiplied by the
+• You don't import gas guzzling automobiles in the course            average number of lives covered under the policy for
+of your trade or business.
+                                                                     that policy year. Generally, issuers of specified health
+• You aren't required to file Form 720 reporting excise              insurance policies must use one of the following four
+taxes for the calendar quarter, except for a one-time filing.
+
+
+Instructions for Form 720 (Rev. 06-2026)                                                                                          9
+alternative methods to determine the average number of             articles. Add the tax on each sale during the quarter and
+lives covered under a policy for the policy year.                  enter the total on the line for IRS No. 41.
+    1. The actual count method.                                    Fishing rods and fishing poles (IRS No. 110). The tax
+    2. The snapshot method.                                        on fishing rods and fishing poles (and component parts)
+    3. The member months method.                                   taxed at a rate of 10% will have a maximum tax of $10 per
+                                                                   article. The tax is paid by the manufacturer, producer, or
+    4. The state form method.                                      importer. Add the tax on each sale during the quarter and
+  Applicable self-insured health plans. For plan                   enter the total on the line for IRS No. 110.
+sponsors of applicable self-insured health plans, the fee          Electric outboard motors (IRS No. 42). The tax on an
+for a plan year ending on or after October 1, 2025, but            electric outboard motor is 3% of the sales price. The tax
+before October 1, 2026, is $3.84 (line 133(d)) ($3.47 for a        is paid by the manufacturer, producer, or importer. Add the
+policy year ending on or after October 1, 2024, but before         tax on each sale during the quarter and enter the total on
+October 1, 2025 (line 133(c)), multiplied by the average           the line for IRS No. 42.
+number of lives covered under the plan for that plan year.
+                                                                   Fishing tackle boxes (IRS No. 114). The tax on fishing
+Generally, plan sponsors of applicable self-insured health
+                                                                   tackle boxes is 3% of the sales price. The tax is paid by
+plans must use one of the following three alternative
+                                                                   the manufacturer, producer, or importer. Add the tax on
+methods to determine the average number of lives
+                                                                   each sale during the quarter and enter the total on the line
+covered under a plan for the plan year.
+                                                                   for IRS No. 114.
+   1. Actual count method.
+                                                                   Bows, quivers, broadheads, and points (IRS No. 44).
+   2. Snapshot method.                                             The tax on bows is 11% of the sales price. The tax is
+   3. Form 5500 method.                                            paid by the manufacturer, producer, or importer. It applies
+                                                                   to bows having a peak draw weight of 30 pounds or
+Reporting and paying the fee. File Form 720 annually               more. The tax is also imposed on the sale of any part
+to report and pay the fee on the second-quarter Form 720           or accessory suitable for inclusion in or attachment to a
+no later than July 31 of the calendar year immediately             taxable bow and any quiver, broadhead, or point suitable
+following the last day of the policy year or plan year to          for use with arrows described below. Add the tax on each
+which the fee applies. Because the rate used to determine          sale during the quarter and enter the total on the line for
+the fee varies from year to year, you should determine             IRS No. 44.
+the fee using the instructions for the second-quarter Form
+720. If you file Form 720 only to report the fee, don't file       Arrow shafts (IRS No. 106). The tax on arrow shafts
+Form 720 for the first, third, or fourth quarter of the year. If   is increased to $0.65 per arrow shaft. The tax is paid
+you file Form 720 to report quarterly excise tax liability for     by the manufacturer, producer, or importer of any arrow
+the first, third, or fourth quarter of the year (for example,      shaft (whether sold separately or incorporated as part of
+filers reporting the foreign insurance tax (IRS No. 30),           a finished or unfinished product) of a type used in the
+don't make an entry on the line for IRS No. 133 on those           manufacture of any arrow which after its assembly meets
+filings).                                                          either of the following conditions.
+    Deposits aren't required for this fee, so issuers and
+                                                                   • It measures 18 inches or more in overall length.
+plan sponsors aren't required to pay the fee using EFTPS.
+                                                                   • It measures less than 18 inches in overall length but is
+                                                                   suitable for use with a taxable bow, described earlier.
+However, if the fee is paid using EFTPS, the payment
+should be applied to the second quarter. See Electronic               Exemption for certain wooden arrows. The tax
+deposit requirement under Payment of Taxes, later.                 doesn't apply to any shaft made of all natural wood with
+                                                                   no laminations or artificial means of enhancing the spine
+    Report the average number of lives covered in column           of such shaft (whether sold separately or incorporated as
+(a). Apply the applicable rate (column (b)) and enter the          part of a finished or unfinished product) and used in the
+fee in column (c).                                                 manufacture of any arrow which after its assembly meets
+    Combine the fees for specified health insurance                both of the following conditions.
+policies and applicable self-insured health plans and enter        • It measures 5/16 of an inch or less in diameter.
+the total in the “Tax” column on the line for IRS No. 133.         • It isn't suitable for use with a taxable bow, described
+More information. For more information, including                  earlier.
+methods for calculating the average number of lives                    Add the tax on each sale during the quarter and enter
+covered, see sections 4375, 4376, and 4377.                        the total on the line for IRS No. 106.
+Sport fishing equipment (other than fishing rods and               Indoor Tanning Services Tax
+fishing poles) (IRS No. 41). The tax on sport fishing
+equipment is 10% of the sales price. The tax is paid by            Indoor tanning services (IRS No. 140). The tax on
+the manufacturer, producer, or importer. Taxable articles          indoor tanning service is 10% of the amount paid for
+include reels, fly fishing lines (and other lines not over         that service. The tax is paid by the person paying for
+130 pounds test), fishing spears, spear guns, spear tips,          the indoor tanning service and is collected by the person
+terminal tackle, fishing supplies and accessories, and             receiving payment for the indoor tanning services.
+any parts or accessories sold on or in connection with             Who must file. The person receiving the payment for
+these articles. See Pub. 510 for a complete list of taxable        indoor tanning services (collector) must collect and remit
+
+
+10                                                                                    Instructions for Form 720 (Rev. 06-2026)
+the tax and file the return. If the tax isn't collected for any   rate applies, leave the “Rate” column blank and attach a
+reason, the collector is liable for the tax.                      schedule showing the rates and number of gallons taxed
+                                                                  at each rate.
+Definition of indoor tanning services. “Indoor tanning
+services” means a service employing any electronic                Floor Stocks Tax
+product designed to incorporate one or more ultraviolet
+lamps and intended for the irradiation of an individual by        Ozone-depleting chemicals floor stocks tax (IRS No.
+ultraviolet radiation, with wavelengths in air between 200        20). Use Form 6627 to figure the liability for this tax. Enter
+and 400 nanometers, to induce skin tanning. The term              the amount from column (d) of Form 6627, Part IV, line 4,
+doesn't include phototherapy service performed by, and            on the line for IRS No. 20. Attach Form 6627 to the Form
+on the premises of, a licensed medical professional (such         720 that is due July 31 of each year.
+as a dermatologist, psychologist, or registered nurse).
+See Regulations section 49.5000B-1 for more information           Excise Tax on Repurchase of Corporate Stock
+and special rules for qualified physical fitness facilities,      IRS No. 150. Use Form 7208 to figure the liability for this
+undesignated payment cards, and bundled payments.                 tax. Enter the amount from Form 7208, Part V, line 11.
+   Enter the amount of indoor tanning services tax                Attach your Form 7208 to your Form 720, due for the first
+collected (or due for failing to collect the tax) for the         full quarter after the close of your tax year.
+quarter on the line for IRS No. 140.
+                                                                  Sales of Designated Drugs During Statutory
+Other Part II Taxes                                               Periods
+Inland waterways fuel use tax (IRS No. 64). If you are            IRS No. 142. Section 5000D imposes an excise tax on
+liable for the inland waterways fuel use tax, report the          the sale by the manufacturer, producer, or importer of any
+number of gallons subject to tax on the line for IRS No.          designated drug during a day that falls within a period
+64. Certain fuels must also be reported under IRS No. 125         described in section 5000D(b). Under Regulations section
+(discussed next).                                                 40.6011(a)-1, taxpayers are required to report any section
+Caution: The inland waterways fuel use tax applies at the         5000D drug tax liability on Form 720. This regulation
+rate listed on Form 720. This is in addition to all other         applies to calendar quarters beginning on or after October
+taxes imposed on the sale or use of the fuel.                     1, 2023. You may be required to file Form 720-X to report
+                                                                  revisions to previously reported section 5000D liabilities.
+Leaking underground storage tank (LUST) tax on in­
+land waterways fuel use (IRS No. 125). The LUST tax               Part III
+must be paid on any liquid fuel used on inland waterways
+that isn't subject to LUST tax under section 4041(d) or           Line 4. Report on Form 720, line 4, the total claims from
+4081. For example, gallons of Bunker C residual fuel oil          Schedule C, line 15. See Schedule C, later.
+must be reported under both IRS Nos. 64 and 125.                  Line 6. Include on line 6 the amount from line 11 of your
+Section 40 fuels (IRS No. 51). An excise tax is imposed           previous return that you applied to this return and the
+(recaptured) if you claim the second generation biofuel           amount from Form 720-X, line 5b.
+producer credit and you don't use the fuel for the purposes
+                                                                  Note: Include on line 6 of your next return the amount
+described under Qualified Second Generation Biofuel
+                                                                  from line 11 you want to have applied to that return.
+Production in the Instructions for Form 6478, Biofuel
+Producer Credit. When recapturing, you must pay a tax             Caution: If you owe other federal tax, interest, or penalty,
+on each gallon of second generation biofuel at the rate           the overpayment on line 11 and line 7 will first be applied
+you used to figure the credit.                                    to the unpaid amounts.
+   The tax rate for second generation biofuel is $1.01 per        Line 10. If line 3 is more than line 9, enter the difference
+gallon. Fill in the number of gallons and the appropriate         on line 10. You don't have to pay if line 10 is under $1.00.
+rate in the “Rate” column on the line for IRS No. 51.                You may pay the amount shown on line 10 by IRS
+Biodiesel sold as, but not used as, fuel (IRS No. 117).           Direct Pay, EFTPS, check or money order, or, if filing
+You must pay a tax (recapture) on each gallon of biodiesel        electronically, EFW (direct debit). If you pay by IRS Direct
+or renewable diesel on which a credit was claimed at the          Pay, EFTPS, or direct debit, don't file Form 720-V.
+rate used to figure the credit if you:                            Caution: If you don't deposit as required and instead pay
+• Use it (including a mixture) other than as a fuel;              the taxes with Form 720, you may be subject to a penalty.
+• Buy it at retail and use it to create a mixture;
+• Separate it from a mixture; or                                  Payment of Taxes
+• Use agri-biodiesel on which the small agri-biodiesel            Generally, semimonthly deposits of excise taxes are
+producer credit was claimed for a use not described under         required. A semimonthly period is the first 15 days of
+Qualified Agri-Biodiesel Production in the Instructions for       a month (the first semimonthly period) or the 16th through
+Form 8864, Biodiesel, Renewable Diesel, or Sustainable            the last day of a month (the second semimonthly period).
+Aviation Fuels Credit.
+   The rate of tax depends on the applicable rate used              However, no deposit is required for the situations listed
+to figure the credit. No deposits are required. Fill in the       below. The taxes are payable with the return.
+number of gallons and the appropriate rate in the “Rate”          • The net liability for taxes listed in Form 720, Part I,
+column on the line for IRS No. 117. If more than one              doesn't exceed $2,500 for the quarter.
+
+
+Instructions for Form 720 (Rev. 06-2026)                                                                                     11
+• The gas guzzler tax is being paid on a one-time filing.            the information you will need to provide your financial
+See Gas guzzler tax (IRS No. 40), earlier.                           institution to make a same-day wire payment, go to
+• The PCOR fee is being paid with a second-quarter                   IRS.gov/SameDayWire.
+Form 720. See Patient-centered outcomes research                     Tip: You will automatically be enrolled in EFTPS when
+(PCOR) fee (IRS No. 133), earlier.
+                                                                     you apply for an EIN. You will receive a separate
+• The liability is for taxes listed in Form 720, Part II, except     mailing containing instructions for activating your EFTPS
+the floor stocks tax, which generally requires a single
+                                                                     enrollment after you receive your EIN.
+deposit.
+Special rule for deposits of taxes in September 2026.                When To Make Deposits
+If you are required to make deposits, see the chart later.           There are two methods for determining deposits: the
+The special rule doesn't apply to taxes not required                 regular method and the alternative method.
+to be deposited (see Payment of Taxes, earlier). See                    The regular method applies to all taxes in Form 720,
+Regulations sections 40.6302(c)-2 and 40.6302(c)-3 for               Part I, except for communications and air transportation
+rules to figure the net tax liability for the deposits due in        taxes if deposits are based on amounts billed or tickets
+September.                                                           sold, rather than on amounts actually collected. See
+                                                                     Alternative method (IRS Nos. 22, 26, 27, and 28), later.
+               Additional Deposit of Taxes in September 2026
+                             For the period
+                                                                       If you are depositing more than one tax under a
+                                                                     method, combine all the taxes under the method and
+ Type of tax         Beginning on      Ending on         Due date
+                                                                     make one deposit for the semimonthly period.
+ Regular                Sept. 16         Sept. 26         Sept. 29
+ method taxes                                                        Regular method. The deposit of tax for a semimonthly
+ Alternative                                                         period is due by the 14th day following that period.
+ method taxes                                                        Generally, this is the 29th day of a month for the first
+ (IRS Nos. 22,
+                        Sept. 1          Sept. 11         Sept. 29
+                                                                     semimonthly period and the 14th day of the following
+ 26, 27, and 28)                                                     month for the second semimonthly period. If the 14th
+ (based on
+                                                                     or the 29th day falls on a Saturday, Sunday, or legal
+ amounts billed)
+                                                                     holiday, you must make the deposit by the immediately
+                                                                     preceding day that isn't a Saturday, Sunday, or legal
+                                                                     holiday.
+Caution: Using the regular method: For the remaining
+days in September (27–30), make your deposits by the                 Alternative method (IRS Nos. 22, 26, 27, and 28).
+10th day of October. Because October 11 is a Saturday,               Deposits of communications and air transportation taxes
+you must deposit the day before. Using the alternative               may be based on taxes included in amounts billed or
+method: For the remaining days in September (12–30),                 tickets sold during a semimonthly period instead of on
+see Pub. 509 for deposit dates.                                      taxes actually collected during the period. Under the
+                                                                     alternative method, the tax included in amounts billed or
+How To Make Deposits                                                 tickets sold during a semimonthly period is considered
+To avoid a penalty, make your deposits timely and don't              collected during the first 7 days of the second following
+mail your deposits directly to the IRS. Records of your              semimonthly period. The deposit of tax is due by the third
+deposits will be sent to the IRS for crediting to your               business day after the seventh day of that period.
+accounts.                                                               Example. The tax included in amounts billed or tickets
+                                                                     sold for the period June 16–30, 2026, is considered
+Electronic deposit requirement. You must deposit all
+                                                                     collected from July 16–22, 2026, and must be deposited
+depository taxes (such as excise tax, employment tax, or
+                                                                     by July 25, 2026.
+corporate income tax) by electronic funds transfer.
+  Depositing on time. For EFTPS deposits to be on                       To use the alternative method, you must keep separate
+time, you must initiate the transaction at least 1 day before        accounts of the tax included in amounts billed or tickets
+the date the deposit is due (before 8:00 p.m. Eastern                sold during the month and report on Form 720 the tax
+time).                                                               included in amounts billed or tickets sold and not the
+                                                                     amount of tax that is actually collected. For example,
+   If a deposit is due on a day that isn't a business day or
+                                                                     amounts billed in December, January, and February are
+that is a legal holiday, see When To Make Deposits, later.
+                                                                     considered collected during January, February, and March
+The term “legal holiday” means any legal holiday in the
+                                                                     and are reported on Form 720 as the tax for the first
+District of Columbia.
+                                                                     quarter of the calendar year.
+Same-day wire payment option. If you fail to submit                     The separate account for each month must reflect:
+a deposit transaction on EFTPS by 8:00 p.m. Eastern
+                                                                        1. All items of tax included in amounts billed or tickets
+time the day before the date a deposit is due, you can
+                                                                     sold during the month, and
+still make your deposit on time by using the Federal Tax
+Collection Service (FTCS). To use the same-day wire                     2. Other items of adjustment relating to tax for prior
+payment method, you will need to make arrangements                   months (within the statute of limitations on credits or
+with your financial institution ahead of time. Check with            refunds).
+your financial institution regarding availability, deadlines,           The separate account for any month can't include an
+and costs. Your financial institution may charge you a               adjustment resulting from a refusal to pay or inability
+fee for payments made this way. To learn more about                  to collect unless the refusal has been reported to
+
+12                                                                                      Instructions for Form 720 (Rev. 06-2026)
+the IRS. See Communications and Air Transportation              Caution: The IRS may withdraw the right to make
+Taxes—Uncollected Tax Report, earlier.                          deposits of tax using the safe harbor rule from any person
+   The net tax liability that is considered collected during    not complying with these rules.
+the semimonthly period must be either:
+• The net amount of tax reflected in the separate               Online Payment Agreement
+account for the corresponding semimonthly period of the         If you can't pay the full amount of tax owed, you can
+preceding month, or                                             apply for an installment agreement online. You can apply
+• One-half of the net amount of tax reflected in the            for an installment agreement online if the total amount
+separate account for the preceding month.                       you owe in combined tax, penalties, and interest is
+                                                                $25,000 ($50,000 for individuals) or less, and you've filed
+Amount To Deposit                                               all required returns. To apply using the Online Payment
+Deposits of taxes for a semimonthly period must be at           Agreement Application, go to IRS.gov/OPA.
+least 95% of the amount of net tax liability for that period,
+unless the safe harbor rule applies. See Safe Harbor Rule,      Schedule A. Excise Tax Liability
+later.
+                                                                How to complete. Complete Schedule A to record
+   The net tax liability for a semimonthly period is the        net tax liabilities for Form 720, Part I, taxes for each
+total liability for the period minus any claims allowed         semimonthly period in a quarter even if your net liability
+on Schedule C for the period. Net tax liability for a           is under $2,500.
+semimonthly period may be figured by dividing the net
+                                                                   The following table will help you determine which boxes
+tax liability for the month by 2, provided this method of
+                                                                to complete on Schedule A.
+computation is used for all semimonthly periods in the
+calendar quarter.                                               IF you are reporting       THEN you report        AND enter the
+                                                                under the...               on line...             net tax liability in
+Caution: The net tax liability for a semimonthly period
+                                                                                                                  boxes...
+isn't reduced by any amounts from Form 720-X.
+                                                                regular method                       1                     A–G.
+                                                                alternative method                   2                     M–S.
+Safe Harbor Rule
+The safe harbor rule applies separately to deposits under          If you are reporting more than one type of tax on
+the regular method and the alternative method. Persons          lines 1 and 2:
+who filed Form 720 for the lookback quarter (the second
+calendar quarter preceding the current quarter) are                1. Add the net tax liability for each tax for each
+considered to meet the semimonthly deposit requirement          semimonthly period, and
+if the deposit for each semimonthly period in the current          2. Enter the total in the applicable box.
+quarter is at least 1/6 (16.67%) of the net tax liability          Additional rules. Report communications and air
+reported for the lookback quarter.                              transportation taxes based on:
+     For the semimonthly period for which the additional        • Actual collections on line 1, or
+deposit is required (September 1–11 and 16–26), the             • Amounts billed or tickets sold on line 2. The amount of
+additional deposit must be at least 11/90 (12.23%) of the       tax to report for a semimonthly period is the net amount
+net tax liability reported for the lookback quarter. Also,      that is considered collected during that period.
+the total deposit for that semimonthly period must be at           Example. Under the alternative method, the amounts
+least 1/6 (16.67%) of the net tax liability reported for the    billed for communications services from June 1–15, 2026,
+lookback quarter.                                               are considered collected during the period July 1–7,
+    Exceptions. The safe harbor rule doesn't apply to the       2026, and are reported for the third quarter of 2026 on
+following quarters.                                             Schedule A in box M, not the second quarter of 2026.
+• The first and second quarters beginning on or after the       Reporting tax liability under the special September
+effective date of an increase in the rate of tax unless         rule. An additional reporting is required under the special
+the deposit of taxes for each semimonthly period in             September rule as follows.
+the calendar quarter is at least 1/6 (16.67%) of the tax
+liability you would have had for the lookback quarter if the    Regular method taxes       Enter the liability for the period beginning
+increased rate of tax had been in effect for that lookback                                 September 26/27 and ending September 30
+quarter.                                                                                   in box F.
+• Any quarter if liability includes any tax not in effect       Alternative method taxes   Enter the tax included in the amounts billed
+throughout the lookback quarter.                                                           or tickets sold for the period beginning
+• For deposits under the alternative method, any quarter                                   September 11/12 and ending September 15
+if liability includes any tax not in effect throughout the                                 in box M of the fourth quarter return. Enter
+                                                                                           the tax included in amounts billed or tickets
+lookback quarter and the month preceding the lookback                                      sold during the period beginning September
+quarter.                                                                                   16 and ending September 30 in box N of the
+                                                                                           fourth quarter return.
+Requirements to be met. For the safe harbor rule to
+apply, you must pay any underpayment for the current
+quarter by the due date of the return and check the box on
+line 5 of Form 720.
+
+Instructions for Form 720 (Rev. 06-2026)                                                                                                 13
+                                                                   section 6404(f) (due to erroneous IRS written advice).
+Schedule T. Two-Party Exchange                                     Instead, use Form 843, Claim for Refund and Request for
+                                                                   Abatement. Also, use Form 843 to request a refund of the
+Information Reporting                                              penalty under section 6715 for misuse of dyed fuel.
+In a two-party exchange, the receiving person, not the
+delivering person, is liable for the tax imposed on the            Type of Use Table
+removal of taxable fuel from the terminal at the terminal          The following table lists the nontaxable uses of fuels. You
+rack. A “two-party exchange” means a transaction (other            must enter the number from the table in the “Type of use”
+than a sale) where the delivering person and receiving             column as required.
+person are both taxable fuel registrants and all of the
+following occur.                                                        No.                                Type of use
+• The transaction includes a transfer from the delivering
+person, who holds the inventory position for the taxable                 1      On a farm for farming purposes
+fuel in the terminal as reflected in the records of the                  2      Off-highway business use (for business use other than in a
+terminal operator.                                                              highway vehicle registered or required to be registered for
+• The exchange transaction occurs before or at the same                         highway use) (other than use in mobile machinery)
+time as completion of removal across the rack by the                     3      Export
+receiving person.                                                        4      In a boat engaged in commercial fishing
+• The terminal operator in its records treats the receiving              5      In certain intercity and local buses
+person as the person that removes the product across the
+terminal rack for purposes of reporting the transaction on               6      In a qualified local bus
+Form 720-TO, Terminal Operator Report.                                   7      In a bus transporting students and employees of schools
+• The transaction is the subject of a written contract.                         (school buses)
+                                                                         8      For diesel and kerosene (other than kerosene used in
+Information reporting. Schedule T is used to report
+                                                                                aviation) used other than as a fuel in the propulsion engine
+gallons of taxable fuel:                                                        of a train or diesel-powered highway vehicle (but not
+• Received in a two-party exchange within a                                     off-highway business use)
+terminal—these gallons must also be included on the
+                                                                         9      In foreign trade
+appropriate line on Form 720, page 1; or
+• Delivered in a two-party exchange with a removal                      10      Certain helicopter and fixed-wing aircraft uses
+across the rack.                                                        11      Exclusive use by a qualified blood collector organization
+   Enter all gallons of fuel received or delivered in a                 12      In a highway vehicle owned by the United States that isn't
+two-party exchange within a terminal for the applicable                         used on a highway
+fuel.                                                                   13      Exclusive use by a nonprofit educational organization
+                                                                        14      Exclusive use by a state, a political subdivision of a state,
+Schedule C. Claims                                                              or the District of Columbia
+
+Complete all information requested for each line, including             15      In an aircraft or a vehicle owned by an aircraft museum
+“Month your income tax year ends” and “Period of                        16      In military aircraft
+claim.” Enter the month as “MM.” Enter the period of
+claim as “MM/DD/YYYY–MM/DD/YYYY.” Your claim will
+be disallowed if you don't follow the required procedures
+or don't provide all the required information. Also, you           Claim requirements for lines 1–6 and lines 14b–14d.
+are certifying the applicable statement(s) on Schedule C           The following requirements must be met.
+when you make a claim. See Pub. 510 for more                            1. The amount of the claim must be at least $750
+information.                                                       (combining amounts on lines 1, 2, 3, 4, 5, 6, 14b, 14c,
+Caution: You must include in gross income (income tax              and 14d). This amount may be met by:
+return) the amount from line 4 of Form 720, Part III, if you            a. Making a claim for fuel used during any quarter of a
+took a deduction on the income tax return that included            claimant's income tax year, or
+the amount of the taxes and that deduction reduced the                  b. Aggregating amounts from any quarters of the
+income tax liability. See Pub. 510 for more information.           claimant's income tax year for which no other claim has
+     Don't use Schedule C:                                         been made.
+• If you aren't reporting a liability in Form 720, Part I or II;        2. Claims must be filed during the first quarter
+• For amounts you will claim or have claimed on Form               following the last quarter of the claimant's income tax
+4136, or as a refund on Form 8849, Claim for Refund of             year included in the claim. For example, a calendar-year
+Excise Taxes, and its separate schedules;                          income taxpayer's claim for the first quarter is due June 30
+• To make adjustments to liability reported on Forms 720           if filed on Form 8849. However, Form 720 must be filed by
+filed for prior quarters (instead, use Form 720-X);                April 30.
+• If you are seeking a refund of the surtax on any liquid               3. Only one claim may be filed for any quarter.
+used in a fractional ownership program aircraft as fuel
+(IRS No. 13) (instead, use Form 720-X); or                              4. The fuel must have been used for a nontaxable use
+• To request an abatement or a refund of interest under            during the period of claim.
+section 6404(e) (due to IRS errors or delays) or an
+abatement or a refund of a penalty or addition to tax under
+
+14                                                                                       Instructions for Form 720 (Rev. 06-2026)
+  5. The ultimate purchaser is the only person eligible to      5c, 5d, and 5e, the ultimate purchaser of kerosene
+make the claim.                                                 used in noncommercial aviation (except for nonexempt,
+                                                                noncommercial aviation and exclusive use by a state, a
+   If requirements 1–3 above aren't met, see Annual
+                                                                political subdivision of a state, or the District of Columbia)
+Claims, later.
+                                                                is eligible to make this claim. Claimant certifies that the
+  Exported taxable fuel. The claim rates for exported           right to make the claim hasn't been waived.
+taxable fuel are listed on lines 1b, 2c, 3e, and 4d and in
+the instructions for lines 14b and 14c. Taxpayers making        Allowable uses. For lines 5a and 5b, the kerosene must
+a claim for exported taxable fuel must include with their       have been used during the period of claim in commercial
+records proof of exportation. Proof of exportation includes:    aviation. If the claimant buys kerosene partly for use in
+• A copy of the export bill of lading issued by the             commercial aviation and partly for use in noncommercial
+delivering carrier,                                             aviation, see the rules in Notice 2005-80, section 3(e)(3).
+• A certificate by the agent or representative of the export       For lines 5c and 5d, the kerosene must have been used
+carrier showing actual exportation of the fuel,                 during the period of claim for type of use 1, 9, 10, 11, 13,
+• A certificate of lading signed by a customs officer of the    15, or 16.
+foreign country to which the fuel is exported, or                  For line 5e, the kerosene must have been used during
+• A statement of the foreign consignee showing receipt of       the period of claim for type of use 9. This claim is made in
+the fuel.                                                       addition to the claim made on lines 5c and 5d for type of
+                                                                use 9.
+Line 1. Nontaxable Use of Gasoline
+                                                                Line 6. Nontaxable Use of Alternative Fuel
+Allowable uses. The gasoline must have been used
+during the period of claim for type of use 2, 4, 5, 7, or 12.   Claimant. The ultimate purchaser of the taxed alternative
+For exported gasoline, see Exported taxable fuel, earlier.      fuel is the only person eligible to make this claim.
+Type of use 2 doesn't include any personal use or use in a      Allowable uses. The alternative fuel must have been
+motorboat.                                                      used during the period of claim for type of use 1, 2, 4,
+                                                                5, 6, 7, 11, 13, 14, or 15.
+Line 2. Nontaxable Use of Aviation Gasoline
+                                                                   Type of use 5. Enter “Bus” in the space to the left of
+Allowable uses. For line 2b, the aviation gasoline must         the “Type of use” column. Enter the correct claim rate in
+have been used during the period of claim for type of use       the “Rate” column. The claim rates for type of use 5 are
+9, 10, or 16. For exported aviation gasoline, see Exported      listed below.
+taxable fuel, earlier.
+   For line 2d, the aviation gasoline must have been used                    Line number                        Claim rate: Type of use 5
+during the period of claim for type of use 9. This claim is                         6a                                      $.109*
+made in addition to the claim made on line 2b for type of
+                                                                                    6b                                       .110
+use 9.
+                                                                                    6c                                      .109**
+Line 3. Nontaxable Use of Undyed Diesel                                             6d                                       .110
+Caution: Ultimate purchasers use line 3d to make claims                             6e                                        .17
+for diesel used on a farm for farming purposes.                                     6f                                        .17
+Allowable uses. For line 3a, the diesel must have been                              6g                                      .169***
+used during the period of claim for type of use 2, 6, 7, 8,                         6h                                       .110
+or 12. For exported undyed diesel, see Exported taxable
+                                                                 * This is the claim rate per GGE (5.75 pounds or 1.353 gallons of LPG).
+fuel, earlier. Type of use 2 doesn't include any personal        ** This is the claim rate per GGE (5.66 pounds or 123.57 cubic feet of CNG).
+use or use in a motorboat. Type of use 8 includes use as         *** This is the claim rate per DGE (6.06 pounds or 1.71 gallons of LNG).
+heating oil and use in a motorboat.
+
+Line 4. Nontaxable Use of Undyed Kerosene
+                                                                   Type of use 5 example. 10,000 gallons of LPG ÷
+(Other Than Kerosene Used in Aviation)
+                                                                1.353 = 7,391 GGE x $.109 = $805.62 claim amount.
+Allowable uses. For line 4a, the kerosene must have
+been used during the period of claim for type of use 2, 6,      Information for Claims on Lines 7–11
+7, 8, or 12. For exported undyed kerosene, see Exported         Registration number. To make an ultimate vendor claim
+taxable fuel, earlier. Type of use 2 doesn't include any        on lines 7–11, you must be registered. Enter your
+personal use or use in a motorboat. Type of use 8 includes      registration number, including the prefix (for prefixes, see
+use as heating oil and use in a motorboat.                      the instructions for Form 637, Application for Registration),
+   For lines 4e and 4f, the kerosene must have been used        on the applicable line for your claim. If you aren't
+during the period of claim for type of use 2.                   registered, use Form 637 to apply for a registration
+                                                                number.
+Line 5. Kerosene Used in Aviation
+                                                                Required certificates or waivers. The required
+Claimant. For lines 5a and 5b, the ultimate purchaser           certificates or waivers for lines 7–11 are listed in the line
+of kerosene used in commercial aviation (other than             instructions and are available in Pub. 510.
+foreign trade) is eligible to make this claim. For lines
+
+Instructions for Form 720 (Rev. 06-2026)                                                                                                        15
+Line 7a. Sales by Registered Ultimate Vendors                   If requirements 1–3 above aren't met, see Annual
+of Undyed Diesel                                              Claims, later.
+Claimant. For line 7a, the registered ultimate vendor of      Registration number. Enter your UB registration number
+the diesel is the only person eligible to make this claim     in the space provided.
+and has obtained the required certificate from the buyer
+                                                              Lines 8a and 8b. Sales by Registered Ultimate
+and has no reason to believe any information in the
+certificate is false. See Model Certificate P in Pub. 510.    Vendors of Undyed Kerosene (Other Than
+Only one claim may be filed for any gallon of diesel.         Kerosene Sold for Use in Aviation)
+Allowable sales. The fuel must have been sold during          Claimant. For line 8a, the registered ultimate vendor of
+the period of claim for the exclusive use by a state or       the kerosene is the only person eligible to make this
+local government (including essential government use by       claim and has obtained the required certificate from the
+an Indian tribal government).                                 buyer and has no reason to believe any information in the
+                                                              certificate is false. See Model Certificate P in Pub. 510.
+Claim requirements. The following requirements must           For line 8b, claimant has a statement, if required, that
+be met.                                                       contains the date of sale, the name and address of the
+   1. The claim must be for diesel sold during a period       buyer, and the number of gallons of kerosene sold to the
+that is at least 1 week. This requirement will generally be   buyer. For lines 8a and 8b, only one claim may be filed for
+met for quarterly claims filed on Form 720.                   any gallon of kerosene.
+   2. The amount of the claim must be at least $200. To       Allowable sales. The fuel must have been sold during
+meet this minimum requirement, amounts from lines 7, 8,       the period of claim:
+and 9 may be combined.                                        • For line 8a, use by a state or local government
+   3. Claims must be filed by the last day of the first       (including essential government use by an Indian tribal
+quarter following the earliest quarter of the claimant's      government); or
+income tax year included in the claim. For example, a         • For line 8b, from a blocked pump.
+calendar-year income taxpayer's claim for the first quarter
+                                                              Claim requirements. The following requirements must
+is due June 30 if filed on Form 8849. However, Form 720
+                                                              be met.
+must be filed by April 30.
+                                                                 1. The claim must be for kerosene sold during a period
+  If requirements 1–3 above aren't met, see Annual            that is at least 1 week. This requirement will generally be
+Claims, later.                                                met for quarterly claims filed on Form 720.
+Registration number. Enter your UV registration number           2. The amount of the claim must be at least $100. To
+in the space provided.                                        meet this minimum, amounts from lines 8 and 9 may be
+Information to be submitted. For claims on line 7a,           combined.
+attach a separate sheet with the name and TIN of each            3. Claims must be filed by the last day of the first
+governmental unit to whom the diesel was sold and the         quarter following the earliest quarter of the claimant's
+number of gallons sold to each.                               income tax year included in the claim. For example, a
+                                                              calendar-year income taxpayer's claim for the first quarter
+Line 7b. Sales by Registered Ultimate Vendors                 is due June 30 if filed on Form 8849. However, Form 720
+of Undyed Diesel for Use in Certain Intercity and             must be filed by April 30.
+Local Buses                                                     If requirements 1–3 above aren't met, see Annual
+Claimant. For line 7b, the registered ultimate vendor of      Claims, later.
+the diesel is eligible to make a claim only if the buyer      Registration number. Enter your UV or UP registration
+waives their right to make the claim by providing the         number in the space provided.
+registered ultimate vendor with an unexpired waiver. See
+Model Waiver N in Pub. 510. Only one claim may be filed       Information to be submitted. For claims on line 8a,
+for any gallon of diesel.                                     attach a separate sheet with the name and TIN of each
+                                                              governmental unit to whom the kerosene was sold and the
+Claim requirements. The following requirements must           number of gallons sold to each.
+be met.
+   1. The claim must be for diesel sold during a period       Line 8c. Sales by Registered Ultimate Vendors
+that is at least 1 week. This requirement will generally be   of Undyed Kerosene for Use in Certain Intercity
+met for quarterly claims filed on Form 720.                   and Local Buses
+   2. The amount of the claim must be at least $200. To       Claimant. For line 8c, the registered ultimate vendor of
+meet this minimum requirement, amounts from lines 7, 8,       the kerosene is eligible to make a claim only if the buyer
+and 9 may be combined.                                        waives their right to make the claim by providing the
+   3. Claims must be filed by the last day of the first       registered ultimate vendor with an unexpired waiver. See
+quarter following the earliest quarter of the claimant's      Model Waiver N in Pub. 510. Only one claim may be filed
+income tax year included in the claim. For example, a         for any gallon of kerosene.
+calendar-year income taxpayer's claim for the first quarter
+                                                              Claim requirements. The following requirements must
+is due June 30 if filed on Form 8849. However, Form 720
+                                                              be met.
+must be filed by April 30.
+
+16                                                                               Instructions for Form 720 (Rev. 06-2026)
+   1. The claim must be for kerosene sold during a period      required certificate from the ultimate purchaser. See
+that is at least 1 week. This requirement will generally be    Model Certificate Q in Pub. 510. For lines 9d, 9e, and
+met for quarterly claims filed on Form 720.                    9f, the registered ultimate vendor of the kerosene sold
+   2. The amount of the claim must be at least $100. To        for nontaxable use in noncommercial aviation (foreign
+meet this minimum, amounts from lines 8 and 9 may be           trade for line 9f) is eligible to make this claim only if the
+combined.                                                      buyer waives their right to make the claim by providing
+                                                               the registered ultimate vendor with an unexpired waiver.
+   3. Claims must be filed by the last day of the first
+                                                               See Model Waiver L in Pub. 510. For type of use 14,
+quarter following the earliest quarter of the claimant's
+                                                               see Model Certificate P in Pub. 510. Only one claim
+income tax year included in the claim. For example, a
+                                                               may be filed for any gallon of kerosene sold for use in
+calendar-year income taxpayer's claim for the first quarter
+                                                               noncommercial aviation.
+is due June 30 if filed on Form 8849. However, Form 720
+must be filed by April 30.                                     Allowable sales. For line 9c, the kerosene must have
+                                                               been sold for a nonexempt use in noncommercial aviation.
+  If requirements 1–3 above aren't met, see Annual             For lines 9d and 9e, the kerosene sold for use in
+Claims, later.                                                 noncommercial aviation must have been sold during the
+Registration number. Enter your UB registration number         period of claim for type of use 1, 9, 10, 11, 13, 14, 15, or
+in the space provided.                                         16.
+                                                                  For line 9f, the kerosene sold for use in noncommercial
+Lines 9a and 9b. Sales by Registered Ultimate                  aviation must have been sold during the period of claim for
+Vendors of Kerosene for Use in Commercial                      type of use 9. This claim is made in addition to the claim
+Aviation (Other Than Foreign Trade)                            made on lines 9d and 9e for type of use 9.
+Claimant. The registered ultimate vendor of the kerosene       Claim requirements. The following requirements must
+sold for use in commercial aviation is eligible to make        be met.
+this claim only if the buyer waives their right by providing      1. The claim must be for kerosene sold for use in
+the registered ultimate vendor with an unexpired waiver.       noncommercial aviation during a period that is at least 1
+See Model Waiver L in Pub. 510. Only one claim may be          week. This requirement will generally be met for quarterly
+filed for any gallon of kerosene sold for use in commercial    claims filed on Form 720.
+aviation.
+                                                                  2. The amount of the claim must be at least $100. To
+Allowable sales. The kerosene sold for use in                  meet this minimum, amounts from lines 8 and 9 may be
+commercial aviation must have been sold during the             combined.
+period of claim for use in commercial aviation (other than        3. Claims must be filed by the last day of the first
+foreign trade).                                                quarter following the earliest quarter of the claimant's
+Claim requirements. The following requirements must            income tax year included in the claim. For example, a
+be met.                                                        calendar-year income taxpayer's claim for the first quarter
+   1. The claim must be for kerosene sold for use in           is due June 30 if filed on Form 8849. However, Form 720
+commercial aviation during a period that is at least 1         must be filed by April 30.
+week. This requirement will generally be met for quarterly       If requirements 1–3 above aren't met, see Annual
+claims filed on Form 720.                                      Claims, later.
+   2. The amount of the claim must be at least $100. To        Registration number. Enter your UA (UV if type of use
+meet this minimum, amounts from lines 8 and 9 may be           14) registration number in the space provided.
+combined.
+                                                               Information to be submitted. For claims on lines 9d
+   3. Claims must be filed by the last day of the first
+                                                               and 9e (type of use 14), attach a separate sheet with
+quarter following the earliest quarter of the claimant's
+                                                               the name and TIN of each governmental unit to whom
+income tax year included in the claim. For example, a
+                                                               the kerosene was sold and the number of gallons sold to
+calendar-year income taxpayer's claim for the first quarter
+                                                               each.
+is due June 30 if filed on Form 8849. However, Form 720
+must be filed by April 30.                                     Lines 10 and 11. Sales by Registered Ultimate
+  If requirements 1–3 above aren't met, see Annual             Vendors of Gasoline and Aviation Gasoline
+Claims, later.
+                                                               Claimant. The registered ultimate vendor of the gasoline
+Registration number. Enter your UA registration number         or aviation gasoline is eligible to make a claim on lines 10
+in the space provided.                                         and 11 if the buyer waives their right to make the claim by
+                                                               providing the registered ultimate vendor with an unexpired
+Lines 9c, 9d, 9e, and 9f. Sales by Registered                  certificate. See Model Certificate M in Pub. 510. Only one
+Ultimate Vendors of Kerosene Sold for Use in                   claim may be filed for any gallon of gasoline or aviation
+Noncommercial Aviation                                         gasoline.
+Claimant. For line 9c, the registered ultimate vendor of       Allowable sales. The gasoline or aviation gasoline must
+the kerosene sold for use in nonexempt, noncommercial          have been sold during the period of claim for:
+aviation is the only person eligible to make this claim,       • Use by a nonprofit educational organization, or
+and the registered ultimate vendor has obtained the
+
+Instructions for Form 720 (Rev. 06-2026)                                                                                       17
+• Use by a state or local government (including essential      number (CRN) 309) is $.197. The fuel must have been
+government use by an Indian tribal government).                used during the period of claim for type of use 1, 2, 3, 5, 6,
+                                                               7, 8, or 12. For type of use 5, the claim rate is $.124 (CRN
+Claim requirements. The following requirements must
+                                                               309). For type of use 3 (exported), the claim rate is $.198
+be met.
+                                                               (CRN 306) and is reported on line 14d.
+   1. The claim must be for gasoline or aviation gasoline
+sold or used during a period that is at least 1 week. This        The claim rate for undyed diesel taxed at $.244 (CRN
+requirement will generally be met for quarterly claims filed   310) and used to produce a diesel-water emulsion is
+on Form 720.                                                   $.046 per gallon of diesel so used (blender claims). The
+   2. The amount of the claim must be at least $200. To        claimant must attach a statement certifying that (a) the
+meet this minimum, amounts from lines 10 and 11 may be         claimant produced a diesel-water emulsion containing at
+combined.                                                      least 14% water; (b) the emulsion additive is registered
+   3. Claims must be filed by the last day of the first        by a U.S. manufacturer with the EPA under the Clean Air
+quarter following the earliest quarter of the claimant's       Act, section 211 (as in effect on March 31, 2003); (c) the
+income tax year included in the claim. For example, a          claimant used undyed diesel taxed at $.244 to produce
+calendar-year income taxpayer's claim for January and          the diesel-water emulsion; and (d) the claimant sold or
+February is due June 30 if filed on Form 8849. However,        used the diesel-water emulsion in the blender's trade or
+Form 720 must be filed by April 30.                            business. The blender claimant must be registered by the
+                                                               IRS and must enter their registration number on line 14d
+Registration number. Enter your UV registration number         and enter the applicable CRN.
+in the space provided.                                         Claim requirements. See Claim requirements for lines
+Information to be submitted. For claims on lines 10            1–6 and lines 14b–14d, earlier.
+and 11, attach a separate sheet with the name and TIN of
+each nonprofit educational organization or governmental        Line 14e. Registered Credit Card Issuers
+unit to whom the gasoline or aviation gasoline was sold
+and the number of gallons sold to each.                        Allowable sales. The gasoline (CRN 362), aviation
+                                                               gasoline (CRN 324), diesel (CRN 360), kerosene (CRN
+Line 12. Reserved for Future Use                               346), or kerosene for use in aviation (CRN 369) must have
+                                                               been purchased with a credit card issued to the ultimate
+Line 13. Reserved for Future Use                               purchaser during the period of claim:
+                                                               • For gasoline or aviation gasoline, for the exclusive
+Line 14. Other Claims                                          use by a state or local government (including essential
+                                                               government use by an Indian tribal government) or for the
+For claims under section 6416(b)(2) relating to certain        exclusive use of a nonprofit educational organization; or
+uses and resales of certain articles subject to
+                                                               • For diesel, kerosene, or kerosene for use in aviation, for
+manufacturer or retailer excise taxes, claimant certifies      the exclusive use by a state or local government (including
+that it sold the article at a tax-excluded price, repaid the   essential government use by an Indian tribal government).
+amount of tax to the ultimate vendor, or has obtained the
+written consent of the ultimate vendor to make the claim;      Claimant. The registered credit card issuer is the only
+and has the required supporting information.                   person eligible to make this claim if the credit card issuer:
+                                                                   1. Is registered by the IRS;
+Lines 14b and 14c. Exported Dyed Diesel,                           2. Hasn't collected the amount of tax from the ultimate
+Exported Dyed Kerosene, and Exported Gasoline                  purchaser or has obtained the written consent of the
+Blendstocks Taxed at $.001                                     ultimate purchaser to make the claim;
+                                                                   3. Certifies that it has repaid or agreed to repay the
+Caution: Claimant is required to have the name and
+                                                               amount of tax to the ultimate vendor, has obtained the
+address of the person(s) who sold the fuel to the claimant,
+                                                               written consent of the ultimate vendor to make the claim,
+the dates of purchase, and, if exported, the required proof
+                                                               or has otherwise made arrangements which directly or
+of export.
+                                                               indirectly provide the ultimate vendor with reimbursement
+                                                               of the tax; and
+   A claim may be made for dyed diesel or dyed kerosene
+exported in a trade or business during the period of claim.        4. Has in its possession an unexpired certificate from
+Claims for exported gasoline blendstocks taxed at $.001        the ultimate purchaser and has no reason to believe any
+per gallon are made on line 14b. See Exported taxable          of the information in the certificate is false. See Model
+fuel, earlier. The claim rate for each fuel is $.001 per       Certificate R in Pub. 510.
+gallon.                                                           If any one of these conditions isn't met, the credit card
+Caution: Claims for exported gasoline blendstocks taxed        issuer must collect the tax from the ultimate purchaser and
+at $.184 per gallon are made on line 1b.                       only the ultimate purchaser can make the claim.
+                                                               Claim requirements. The following requirements must
+Line 14d. Diesel-Water Emulsion                                be met.
+                                                                  1. The claim must be for gasoline, aviation gasoline,
+Generally, the claim rate for the nontaxable use of a          diesel, kerosene, or kerosene for use in aviation sold
+diesel-water emulsion taxed at $.198 (credit reference         during a period that is at least 1 week. This requirement
+
+18                                                                                 Instructions for Form 720 (Rev. 06-2026)
+will generally be met for quarterly claims filed on Form             The person who paid the tax is eligible to make the
+720.                                                              claim and must include:
+   2. The amount of the claim must be at least $200               • A detailed description of the claim,
+($100 for kerosene or kerosene for use in aviation).              • Any additional information required by the regulations,
+   3. Claims must be filed by the last day of the first
+                                                                  • How the claim amount was figured,
+quarter following the earliest quarter of the claimant's
+                                                                  • Any other information to support the claim, and
+income tax year included in the claim. For example, a
+                                                                  • The number of tires claimed for each CRN.
+calendar-year income taxpayer's claim for the first quarter       Claim requirement. Generally, the claim must be filed
+is due June 30 if filed on Form 8849. However, Form 720           within 3 years from the time the return was filed or 2 years
+must be filed by April 30.                                        from the time the tax was paid, whichever is later.
+   4. The claimant must enter its registration number on
+line 14e, the amount of the claim, and the applicable CRN         Lines 14i–14k. Other Claims
+(see Allowable sales, earlier). If the claim is for more than     Caution: Don't use lines 14i–14k to make
+one fuel, use the blank lines 14i–14k, or attach a separate       communications tax claims for nontaxable services. See
+sheet listing the fuels, amounts, and CRNs.                       Communications Taxes, earlier.
+  If requirements 1–3 above aren't met, see Annual
+Claims, later. However, annual claims can't be made for               Use lines 14i–14k for claims relating to taxes listed in
+gasoline and aviation gasoline.                                   the table under Claim requirement below. See Pub. 510
+                                                                  for information on allowable claims relating to these taxes.
+Claim rates. The claim rates are shown below.
+                                                                  If you need additional space, attach another sheet(s). You
+                                                                  must include the following information for each claim.
+              CRN                         Claim rate
+                                                                  • A detailed description of the claim.
+              324                           $.193                 • Any additional information required by the regulations.
+              346                            .243                 • The amount of the claim.
+              360                            .243
+                                                                  • How you figured the claim amount.
+                                                                  • Any other information to support the claim.
+              362                            .183
+              369                            .218
+                                                                  Claim requirement. Generally, the claim must be filed
+                                                                  within 3 years from the time the return was filed or 2 years
+                                                                  from the time the tax was paid, whichever is later.
+Annual Claims
+                                                                                               Tax                           CRN
+
+If a claim on lines 1–9 or 14b–14e wasn’t made for                 Ozone-depleting chemicals (ODCs)                          398
+any gallons, an annual claim may be made (exception:               Chemicals (other than ODCs)                               454
+alternative fuel mixtures produced after 2011). Generally,
+                                                                   Imported chemical substances                              317
+an annual claim is made on Form 4136 for the income
+tax year during which the fuel was used by the ultimate            ODC tax on imported products                              349
+purchaser, sold by the registered ultimate vendor, used            Truck, trailer, and semitrailer chassis and bodies, and   383
+to produce a mixture, or used in mobile machinery. See             tractors
+Form 4136 for more information.                                    Gas guzzler automobiles                                   340
+                                                                   Vaccines                                                  397
+Lines 14f–14h. Tire Credits
+                                                                   Sport fishing equipment                                   341
+                                                                   Fishing rods and fishing poles                            308
+A credit or refund (without interest) is allowable on
+tax-paid tires if the tires have been:                             Fishing tackle boxes                                      387
+• Exported;                                                        Electric outboard motors                                  342
+• Sold to a state or local government for its exclusive use;       Bows, quivers, broadheads, and points                     344
+• Sold to a nonprofit educational organization for its
+                                                                   Arrow shafts                                              389
+exclusive use;
+• Sold to a qualified blood collector organization for its
+exclusive use in connection with a vehicle the organization
+certifies will be primarily used in the collection, storage, or   The Taxpayer Advocate Service (TAS) Is Here To
+transportation of blood;
+                                                                  Help You
+• Used or sold for use as supplies for vessels; or
+• Sold in connection with qualified intercity, local, or          What Is the Taxpayer Advocate Service?
+school buses.
+                                                                  The Taxpayer Advocate Service (TAS) is an independent
+   Also, a credit or refund (without interest) is allowable on    organization within the Internal Revenue Service (IRS).
+tax-paid tires sold by any person on, or in connection with,      TAS helps taxpayers resolve problems with the IRS,
+any other article that is sold or used in an activity listed      makes administrative and legislative recommendations to
+above.                                                            prevent or correct the problems, and protects taxpayer
+
+Instructions for Form 720 (Rev. 06-2026)                                                                                           19
+rights. We work to ensure that every taxpayer is treated       6011 requires you to provide the requested information.
+fairly and that you know and understand your rights under      Section 6109 requires you to provide your identifying
+the Taxpayer Bill of Rights. We are Your Voice at the IRS.     number. Routine uses of this information include giving it
+                                                               to the Department of Justice for civil and criminal litigation,
+How Can TAS Help Me?                                           and to cities, states, the District of Columbia, and U.S.
+                                                               commonwealths and territories for use in administering
+TAS can help you resolve problems that you haven’t been        their tax laws. We may also disclose this information to
+able to resolve with the IRS on your own. Always try to        other countries under a tax treaty, to federal and state
+resolve your problem with the IRS first, but if you can’t,     agencies to enforce federal nontax criminal laws, or to
+then come to TAS. Our services are free.                       federal law enforcement and intelligence agencies to
+• TAS helps all taxpayers (and their representatives),         combat terrorism. Failure to provide this information in a
+including individuals, businesses, and exempt                  timely manner or providing false or fraudulent information
+organizations. You may be eligible for TAS help if your        may subject you to penalties.
+IRS problem is causing financial difficulty, if you’ve tried
+and been unable to resolve your issue with the IRS, or if         You aren't required to provide the information requested
+you believe an IRS system, process, or procedure just isn’t    on a form that is subject to the Paperwork Reduction Act
+working as it should.                                          unless the form displays a valid OMB control number.
+• To get help any time with general tax topics, visit          Books or records relating to a form or its instructions
+www.TaxpayerAdvocate.IRS.gov. The site can help you            must be retained as long as their contents may become
+with common tax issues and situations, such as what to         material in the administration of any Internal Revenue
+do if you make a mistake on your return or if you get a        law. Generally, tax returns and return information are
+notice from the IRS.                                           confidential, as required by section 6103.
+• TAS works to resolve large-scale (systemic) problems            The time needed to complete and file these forms
+that affect many taxpayers. You can report systemic
+issues at www.IRS.gov/SAMS. (Be sure not to include any        and related schedules will vary depending on individual
+personal identifiable information.)                            circumstances. The estimated average times are:
+                                                                                                                       Preparing,
+How Do I Contact TAS?                                                                                                   copying,
+                                                                                                  Learning about    assembling, and
+TAS has offices in every state, the District of Columbia,                                           the law or         sending the
+                                                               Form           Recordkeeping          the form        form to the IRS
+and Puerto Rico. To find your local advocate’s number:
+• Go to www.TaxpayerAdvocate.IRS.gov/Contact-Us,               720               8 hr., 48 min.    5 hr., 27 min.       1 hr., 53 min.
+• Check your local directory, or                               720-X             6 hr., 13 min.    0 hr., 18 min.       0 hr., 24 min.
+• Call TAS toll free at 877-777-4778.
+                                                               Comments and suggestions. We welcome your
+What Are My Rights as a Taxpayer?                              comments about this publication and your suggestions
+                                                               for future editions. You can send us comments through
+The Taxpayer Bill of Rights describes ten basic rights         IRS.gov/FormComments. Or you can write to:
+that all taxpayers have when dealing with the IRS. Go
+to www.TaxpayerAdvocate.IRS.gov/Taxpayer-Rights for                  Internal Revenue Service
+more information about the rights, what they mean to                 Tax Forms and Publications
+you, and how they apply to specific situations you may               1111 Constitution Ave. NW
+encounter with the IRS. TAS strives to protect taxpayer              IR-6526
+rights and ensure the IRS is administering the tax law in a          Washington, DC 20224
+fair and equitable way.
+                                                               Although we can’t respond individually to each comment
+Privacy Act and Paperwork Reduction Act Notice. We             received, we do appreciate your feedback and will
+ask for the information on these forms in order to carry       consider your comments and suggestions as we revise
+out the Internal Revenue laws of the United States. We         our tax forms, instructions, and publications. Don’t send
+need it to figure and collect the right amount of tax.         tax questions, tax returns, or payments to the above
+Miscellaneous excise taxes are imposed under subtitle          address.
+D of the Internal Revenue Code. These forms are used
+to determine the amount of tax that you owe. Section
+
+
+
+
+20                                                                                 Instructions for Form 720 (Rev. 06-2026)
+Index
+
+                                    Form 6627 4                        Payment voucher 11
+A                                   Form 720-V 11                      Penalties and interest 2
+Address, Name and 3                 Fuel taxes 5
+Air transportation:                                                    R
+  Uncollected tax report 5          G                                  Recordkeeping 2
+Air transportation taxes 4          Gas guzzler automobiles:           Retail tax 7
+Alternative fuel 7                    One-time filing 9
+Amount to deposit 13                Gasoline 6                         S
+Arrow shafts 10                                                        Schedule A (Excise Tax
+                                    H                                    Liability) 13
+B                                   Help, additional 2                 Schedule C (Claims) 14-19
+Biodiesel sold as but not used as   How to file:                       Schedule T (Two-Party Exchange
+  fuel 11                             Zero tax 2                         Information Reporting) 14
+Bows, quivers, broadheads, and                                         Section 40 fuels 11
+  points 10                         I                                  Ship passenger tax 8
+                                    Indoor tanning services 10         Sport fishing equipment 10
+C                                   Inland waterways fuel use tax 11
+Claims (Schedule C) 14              Interest, Penalties and 2
+                                                                       T
+Coal 9                                                                 Tanning services, Indoor 10
+Communications:                     K                                  Taxable tires 9
+  Uncollected tax report 5          Kerosene 6                         Taxes, Payment of 11
+Communications taxes 4              Kerosene for use in aviation 6     Third Party Designee 4
+                                                                       Tire credit, Section 4051(d) 8
+D                                   M                                  Tires, taxable 9
+Deposits, How to make 12            Manufacturers taxes 8              Transportation by water 8
+Diesel 5                                                               Trucks, trailers, tractors 7
+Diesel-water emulsion 6             N                                  Two-Party Exchange Information
+                                                                          Reporting 14
+                                    Name and address 3
+E
+                                                                       U
+Electric outboard motors 10         O
+Employer identification number 3                                       Uncollected tax report 5
+                                    Obligations not in registered
+Environmental taxes 4                 form 8
+Exported taxable fuel 15                                               V
+                                    ODCs 11
+                                    One-time filing 9                  Vaccines 9
+F                                   Other fuels, tax rates 6
+Final return 2                                                         W
+Fishing rods and fishing poles 10   P                                  When to deposit 12
+Fishing tackle boxes 10             Patient-centered outcomes          When to file 1
+Floor stocks 11                       research fee 9                   Where to file 2
+Foreign insurance policies 8        Payment of taxes 11
+Form 6197 9
+
+
+
+
+                                                                                                    21
+

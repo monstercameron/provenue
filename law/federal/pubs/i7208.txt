@@ -1,0 +1,307 @@
+Instructions for Form 7208
+(Rev. December 2025)
+Excise Tax on Repurchase of Corporate Stock
+Section references are to the Internal Revenue Code unless        place it appears) the stock of which is traded on an
+otherwise noted.                                                  established securities market, including any successor to the
+                                                                  surrogate foreign corporation (as determined under
+Future Developments                                               Regulations section 1.7874-12(a)(10)), but only for tax years
+                                                                  that include any portion of the applicable period for such
+For the latest information about developments related to          corporation under section 7874(d)(1).
+Form 7208 and its instructions, such as legislation enacted       Employer-sponsored retirement plan. An
+after they were published, go to IRS.gov/Form7208.                employer-sponsored retirement plan is a retirement plan
+                                                                  maintained by a covered corporation or a specified affiliate of
+General Instructions                                              the covered corporation that is qualified under section 401(a),
+                                                                  including an employee stock ownership plan described in
+Purpose of Form                                                   section 4975(e)(7).
+The Inflation Reduction Act of 2022 established a stock           Established securities market. An established securities
+repurchase excise tax under section 4501 equal to 1% of the       market has the meaning given the term in Regulations
+fair market value (FMV) of stock repurchased during the tax       section 1.7704-1(b).
+year by certain publicly traded corporations or their specified   Expatriated entity. An expatriated entity is an entity defined
+affiliates, effective for repurchases occurring after 2022.       in section 7874(a)(2)(A).
+   Use Form 7208 to figure the excise tax on stock                Repurchase. A repurchase is a redemption within the
+repurchases. If you need more lines for any part of the form,     meaning of section 317(b) with regard to the stock of a
+prepare a continuation sheet using the same format as the         covered corporation (except as otherwise provided in
+form. Attach your Form 7208 and any continuation sheets to        Regulations section 58.4501-2(e)(3)), and any transaction
+your Form 720, Quarterly Federal Excise Tax Return. The           determined by the Secretary to be economically similar to
+Form 720 to which this form is attached must be signed            such a redemption (as provided in Regulations section
+under penalties of perjury. See Regulations section               58.4501-2(e)(4)). An economically similar transaction is one
+58.6061-1.                                                        of the following transactions.
+   You must keep complete and detailed records that are
+                                                                  • Certain transactions qualifying as a reorganization under
+                                                                  section 368(a)(1)(E) in which shareholders receive property
+sufficient to establish the amounts you report on this form.
+                                                                  other than property permitted to be received under section
+See Regulations section 58.6001-1.
+                                                                  354 without the recognition of gain or loss.
+   See Regulations sections 58.4501-1 through 58.4501-7           • Certain distributions under section 355.
+for more information on figuring the stock repurchase excise      • Certain forfeitures and clawbacks of stock of a covered
+tax.                                                              corporation.
+                                                                      See Regulations section 58.4501-2(e) for more
+Definitions                                                       information on transactions treated as repurchases.
+Applicable foreign corporation. An applicable foreign             Specified affiliate. For any corporation, a specified affiliate
+corporation is any foreign corporation the stock of which is      is:
+traded on an established securities market.                       • Any corporation more than 50% of the stock of which is
+Applicable specified affiliate. An applicable specified           owned (by vote or by value), directly or indirectly, by such
+affiliate is a specified affiliate of an applicable foreign       corporation.
+corporation, other than a foreign corporation or a foreign        • Any partnership more than 50% of the capital interests or
+partnership (unless the partnership has a domestic entity as      profits interests of which is held, directly or indirectly, by such
+a direct or indirect partner). However, a foreign partnership     corporation.
+that has one or more domestic entities as direct or indirect      Stock. Stock is any instrument issued by a corporation that
+partners is not considered an applicable specified affiliate if   is stock (including treasury stock) or that is treated as stock
+the domestic entities hold, directly or indirectly, in the        for federal tax purposes, regardless of whether the
+aggregate, less than 10% in each of the capital interests and     instrument is traded on an established securities market.
+profits interests in the foreign partnership. See Regulations     However, preferred stock that qualifies as additional tier 1
+section 58.4501-7(g).                                             capital (see Regulations section 58.4501-1(b)(34)(ii)) or
+Covered corporation. A covered corporation is any                 preferred stock described in section 1504(a)(4) (see
+domestic corporation the stock of which is traded on an           Regulations section 58.4501-1(b)(34)(iii)) is not considered
+established securities market.                                    stock for purposes of the stock repurchase excise tax.
+                                                                  Whether an instrument is stock is determined at the time of
+Covered surrogate foreign corporation. A covered                  issuance (for example, upon a significant modification of a
+surrogate foreign corporation is any surrogate foreign            debt instrument pursuant to Regulations section 1.1001-3).
+corporation (as determined under section 7874(a)(2)(B) by
+substituting “September 20, 2021” for “March 4, 2003” each
+
+                                 Instructions for Form 7208 (Rev. 12-2025) Catalog Number 93562X
+Dec 9, 2025                      Department of the Treasury Internal Revenue Service www.irs.gov
+Who Must File                                                                  Late payment of tax. If you don’t pay the tax when due, you
+You must file Form 7208 if you're:                                             may be charged a penalty for the failure to pay tax. The
+                                                                               amount of the penalty is ½ of 1% of the unpaid tax for each
+• A covered corporation whose stock is repurchased or
+acquired during its tax year by such corporation or by a                       month or part of the month the tax isn't paid, up to a
+specified affiliate of such corporation from a person who isn't                maximum of 25% of the unpaid tax. This penalty won’t be
+the corporation or a specified affiliate of such corporation.                  imposed if you can show that the failure to pay on time was
+                                                                               due to reasonable cause.
+• An applicable specified affiliate of an applicable foreign
+corporation whose stock is acquired during the tax year of                     Other penalties. Other penalties may be imposed for
+such applicable specified affiliate by such applicable                         negligence and fraud. See sections 6662 and 6663.
+specified affiliate, including a foreign partnership that is an
+applicable specified affiliate, from a person who is not the                   Amended Return
+applicable foreign corporation, or a specified affiliate of such               To amend your previously filed Form 7208, you must file a
+applicable foreign corporation.                                                corrected Form 7208 (enter “Amended” at the top of it) and
+• An expatriated entity with respect to a covered surrogate                    attach it to your Form 720-X, Amended Quarterly Federal
+foreign corporation whose stock is repurchased or acquired                     Excise Tax Return, for the quarter to which your previously
+during the tax year of such expatriated entity by such covered                 filed Form 7208 was attached.
+surrogate foreign corporation or a specified affiliate of such
+covered surrogate foreign corporation.                                            Caution: If you previously submitted two Forms 7208
+                                                                               attached to a single Form 720 for tax years ending before
+   Caution: A covered corporation that is a regulated
+                                                                               publication of final regulations under subpart B of part 58,
+investment company (RIC), as defined in section 851, a real
+                                                                               and you are filing two amended Forms 7208, you must attach
+estate investment trust (REIT), as defined in section 856(a),
+                                                                               both of them to a single Form 720-X for the quarter to which
+or a non-RIC '40 Act fund (as described in Regulations
+                                                                               your previously filed Forms 7208 were attached.
+section 58.4501-3(h)), does not need to file Form 7208.
+When To File                                                                   Specific Instructions
+File Form 7208 annually to report and pay the excise tax.
+Attach your Form 7208 to the Form 720, due for the first full                  Period Covered
+quarter after the close of your tax year. Report the stock                     Enter your tax year for which you’re filing Form 7208.
+repurchase excise tax from your Form 7208 on your Form
+720, IRS No. 150.                                                              Name and EIN
+  Caution: Form 7208 is an annual return. Form 720 is a                        Enter your name and EIN. If you don't have an EIN, you may
+quarterly return. Use the following table to determine the                     apply for one online by visiting IRS.gov/EIN. You may also
+appropriate period to attach Form 7208 to Form 720.                            apply for an EIN by faxing or mailing Form SS-4, Application
+                                                                               for Employer Identification Number, to the IRS.
+      Corporation or
+    partnership tax year
+                           Attach Form 7208 to:            Due by:
+                                                                               Part I. Total Stock Repurchases
+          ends in:                                                             Follow these steps to compute the total FMV of stock
+       Jan., Feb., Mar.    2nd Quarter, Form 720     July 31 (same year)       repurchased in your tax year.
+       Apr., May, June     3rd Quarter, Form 720 October 31 (same year)        Line 1. Fill in the table with information regarding the
+                                                                               following stock (depending on whether you're a covered
+      July, Aug., Sept.    4th Quarter, Form 720   January 31 (following
+                                                                               corporation, an applicable specified affiliate, or an
+                                                           year)
+                                                                               expatriated entity).
+       Oct., Nov., Dec.    1st Quarter, Form 720   April 30 (following year)   • In the case of a covered corporation, the covered
+                                                                               corporation’s stock that, during the covered corporation’s tax
+                                                                               year, is either (i) repurchased by the covered corporation, or
+                                                                               (ii) acquired by a specified affiliate of such corporation from a
+Where To File                                                                  person who isn't the corporation or a specified affiliate of
+                                                                               such corporation.
+See the Instructions for Form 720 for information on where to                  • In the case of an applicable specified affiliate, the
+file your Form 720 and your attached Form 7208.                                applicable foreign corporation’s stock acquired during the
+                                                                               applicable specified affiliate’s tax year by the applicable
+Interest and Penalties                                                         specified affiliate from a person who isn't the applicable
+Interest. Interest is charged at a rate determined under                       foreign corporation or a specified affiliate of such applicable
+section 6621 on taxes paid late, and on penalties imposed for                  foreign corporation.
+failure to file, negligence, and fraud from the due date to the                • In the case of an expatriated entity, the covered surrogate
+date of payment.                                                               foreign corporation’s stock that, during the expatriated entity’s
+                                                                               tax year, is either (i) repurchased by such covered surrogate
+Late filing of return. If you don’t file a return by the due                   foreign corporation, or (ii) acquired by a specified affiliate of
+date, you may be penalized 5% of the unpaid tax for each                       such covered surrogate foreign corporation.
+month or part of a month the return is late, up to a maximum
+of 25% of the unpaid tax. The penalty won’t be imposed if you                       In completing Form 7208, acquisitions of stock by a
+can show that the failure to file on time was due to reasonable                specified affiliate or applicable specified affiliate are
+cause. You should send an explanation of reasonable cause                      “repurchases.”
+after receiving a notice from the IRS. Don’t attach an                              Use a separate line on the table for each transaction in
+explanation when the return is filed.                                          which stock was repurchased. If stock was repurchased in
+
+2                                                                                              Instructions for Form 7208 (December 2025)
+multiple transactions according to a single plan, include all       Line 3. Add the amounts on line 1, column (h), and line 2.
+repurchases according to such plan on a single line. For
+example, for stock repurchases within the tax year that would       Line 4. If any of the stock repurchases reported on lines 1 or
+be reported on line 1, column (c), as an open-market                2 were with respect to stock of an applicable foreign
+repurchase, aggregate all such repurchases of stock of the          corporation or a covered surrogate foreign corporation, check
+same class and by the same entity onto a single line.               “Yes.” Otherwise, check “No.”
+   If stock was repurchased in a single transaction by                  If the amount on line 3 is $1 million or less, complete Part I
+multiple entities (for instance, a covered corporation and its      and then attach the form to Form 720. If the amount on line 3
+specified affiliate), enter the information regarding the stock     is more than $1 million, continue to Part II. For an applicable
+repurchased by each of those entities in the transaction on         specified affiliate, the $1 million threshold must be calculated
+separate lines. Similarly, if multiple classes of stock were        by aggregating all repurchases by all applicable specified
+repurchased in a single transaction, enter the information          affiliates with respect to an applicable foreign corporation.
+regarding each class of stock repurchased on separate lines.        For an applicable specified affiliate for which the amount on
+                                                                    line 3 would otherwise be $1 million or less, include a
+Line 1, column (a). If stock that is treated as repurchased         separate attachment reporting the information required by the
+was repurchased or acquired by an entity other than the             table in line 1 for all other applicable specified affiliates of the
+covered corporation, applicable specified affiliate, or             applicable foreign corporation. (The amounts with respect to
+expatriated entity, enter the name of the entity.                   other applicable specified affiliates in this separate
+Line 1, column (b). If stock that is treated as repurchased         attachment are not included in the amount on line 3.) You
+was repurchased or acquired by an entity other than the             must complete this entire form if the aggregate amount of
+covered corporation, applicable specified affiliate, or             repurchases by all applicable specified affiliates with respect
+expatriated entity, enter the EIN of the entity. In the case of a   to the applicable foreign corporation exceeds $1 million.
+taxpayer that is an applicable specified affiliate or expatriated
+entity, if the repurchasing or acquiring entity does not have an    Part II. Exceptions
+EIN, do not make an entry on line 1, column (b).                    See Regulations sections 58.4501-3 and 58.4501-7(l) for
+                                                                    more detailed information regarding the application of each of
+Line 1, column (c). Enter the type of transaction in which          the following exceptions.
+the stock was repurchased.
+• Enter “OMR” if the stock was repurchased through an               Line 5a. Enter the FMV of any stock repurchased from a
+open-market repurchase (for instance, according to a share          shareholder in a split-off in exchange for property permitted
+buyback plan).                                                      by section 355 to be received without the recognition of gain
+• Enter “Tender Offer” if the stock was repurchased                 or loss.
+according to a tender offer.                                        Line 5b. Enter the FMV of any stock repurchased in a
+• Enter “ASR” if the stock was repurchased according to an          transaction treated as a distribution of a dividend under
+accelerated share repurchase agreement. See Regulations             section 301(c)(1) or section 356(a)(2), provided that you have
+section 58.4501-5(b)(15).                                           established with sufficient evidence that the shareholder
+• Enter “Reorganization” if the stock was repurchased in a          treats the repurchase as a dividend on the shareholder’s
+reorganization under section 368(a)(1)(E). See Regulations          federal income tax return. For more information on the
+sections 58.4501-2(e)(4)(i) and 58.4501-7(h)(4)(i).                 sufficient evidence requirement, see Regulations sections
+• Enter “Split-Off” if the stock was repurchased in a split-off.    58.4501-3(g) and 58.4501-7(l)(6). Don’t attach to the Form
+See Regulations sections 58.4501-2(e)(4)(ii) and                    7208 the evidence establishing that the shareholder treats
+58.4501-7(h)(4)(ii).                                                the repurchase as a dividend.
+• Enter “NLF” if the repurchase was of a covered non-stock
+instrument or a section 4501(d) covered non-stock                   Line 5c. Reserved for future use.
+instrument. See Regulations sections 58.4501-4(f)(13)(ii)(B)        Line 5d. Enter the FMV of any stock repurchased by a
+and 58.4501-7(m)(7)(v)(B)(2).                                       covered corporation, a specified affiliate of a covered
+• Enter “Other” if the stock was repurchased in a type of           corporation, a specified affiliate of an applicable foreign
+transaction not listed above.                                       corporation, a specified affiliate of a covered surrogate
+Line 1, column (d). Enter the stock symbol (or ISIN/CUSIP)          foreign corporation, or a covered surrogate foreign
+of the stock repurchased.                                           corporation that is a dealer in securities in the ordinary
+                                                                    course of business.
+Line 1, column (e). Enter the class of stock to which the
+repurchased stock belongs.                                          Line 5e. Enter the total of the amounts reported on lines 5a
+                                                                    through 5d.
+Line 1, column (f). Enter the established securities market
+(if any) on which the repurchased stock trades.                     Part III. Contributions to
+Line 1, column (g). Enter the total number of shares                Employer-Sponsored Retirement
+repurchased in the transaction.
+Line 1, column (h). Enter the total FMV of the shares
+                                                                    Plans
+repurchased in the transaction. See Regulations sections            Use the table on line 6 to calculate the FMV of stock
+58.4501-2(h) and 58.4501-7(k) for guidance on determining           contributed to an employer-sponsored retirement plan. See
+FMV.                                                                Regulations sections 58.4501-3(d) and 58.4501-7(l)(3)
+                                                                    regarding the treatment of stock contributed to an
+Line 2. If you prepared any continuation sheets for line 1,         employer-sponsored retirement plan.
+enter the total FMV of the repurchased shares reported on
+the continuation sheets.                                              Stock contributions may be made to an
+                                                                    employer-sponsored retirement plan for the tax year covered
+
+Instructions for Form 7208 (December 2025)                                                                                            3
+by the Form 7208 if contributed by the filing deadline for the   • If the filer is an applicable specified affiliate, the applicable
+Form 720 to which the Form 7208 must be attached.                foreign corporation’s stock issued or provided by such
+                                                                 applicable specified affiliate during its tax year to employees
+Line 6, column (a). On separate lines, enter each class of
+                                                                 of the applicable specified affiliate in connection with the
+stock repurchased that is listed on lines 1 and 2. Fill in the
+                                                                 performance of services for such applicable specified affiliate
+following columns for the class listed in column (a).
+                                                                 by an employee of the applicable specified affiliate.
+Line 6, column (b). Enter the net number of repurchased          • If the filer is an expatriated entity, the covered surrogate
+shares belonging to the repurchased class, which equals the      foreign corporation’s stock issued or provided by such
+number of repurchased shares belonging to the repurchased        expatriated entity during its tax year to employees of the
+class, as reported on lines 1 and 2, minus the number of the     expatriated entity in connection with the performance of
+repurchased shares belonging to the repurchased class that       services for such expatriated entity by an employee of the
+were taken into account in calculating the amounts on lines      expatriated entity.
+5a through 5d.                                                       Such amount of stock issued or provided to employees of
+Line 6, column (c). Enter the net aggregate FMV of               the covered corporation, employees of the applicable
+repurchased shares belonging to the repurchased class,           specified affiliate, and employees of the expatriated entity
+which equals the aggregate FMV of repurchased shares             includes the FMV of stock issued or provided according to
+belonging to the repurchased class, as reported on lines 1       the exercise of an option to purchase such stock.
+and 2, minus the FMV of the repurchased shares belonging             Don't include the FMV of stock contributed to an
+to the repurchased class that were taken into account in         employer-sponsored retirement plan and included on line 6
+calculating the amounts on lines 5a through 5d.                  or line 7.
+Line 6, column (d). Calculate the repurchased class’s            Line 9b. If the filer is a covered corporation, enter the
+average price per share by dividing column (c) by column (b).    aggregate FMV, at the time provided, of the covered
+Line 6, column (e). Enter the number of shares in the            corporation’s stock provided during its tax year to an
+repurchased class that are contributed to an                     employee or other service provider of a specified affiliate of
+employer-sponsored retirement plan.                              such covered corporation in connection with the performance
+                                                                 of services for such entity. Such amount includes the FMV of
+Line 6, column (f). Calculate the aggregate FMV of shares        stock provided pursuant to the exercise of an option to
+in the repurchased class contributed to an                       purchase such stock. See Regulations section 58.4501-4(f)
+employer-sponsored retirement plan by multiplying column         (2)(iv) regarding the treatment of transfers of stock described
+(d) by column (e).                                               in Regulations section 1.83-6(d) to an employee of a
+Line 6, column (g). Enter the number of shares belonging         specified affiliate as a provision, rather than an issuance, of
+to a class other than the repurchased class that are             stock.
+contributed to an employer-sponsored retirement plan.                Don't include the FMV of stock contributed to an
+Line 6, column (h). Enter the aggregate FMV of shares            employer-sponsored retirement plan and included on line 6
+belonging to a class other than the repurchased class that       or line 7.
+are contributed to an employer-sponsored retirement plan.            Enter -0- on line 9b in the case of a Form 7208 filed by an
+The aggregate FMV equals the sum of the FMVs of the              applicable specified affiliate or an expatriated entity.
+shares at the time the shares are contributed to an              Line 9c. If the filer is a covered corporation, enter the
+employer-sponsored retirement plan.                              aggregate FMV of the covered corporation’s stock issued by
+Line 6, column (i). Enter the sum of column (f) and column       such covered corporation during its tax year other than in
+(h). This amount may not exceed the amount reported in           connection with the performance of services for such
+column (c).                                                      corporation by an employee or other service provider of such
+                                                                 corporation. If the issuance was of a covered non-stock
+Line 7. If you prepared any continuation sheets for line 6,      instrument described in Regulations section 58.4501-4(f)(13)
+enter the total FMV of contributions reported on the             (ii)(B) (or of a section 4501(d) covered non-stock instrument
+continuation sheets.                                             described in Regulations section 58.4501-7(m)(7)(v)(B)(2)),
+Line 8. Enter the sum of the amounts in line 6, column (i),      the aggregate FMV at the time of issuance should be entered
+and line 7.                                                      only if such instrument is repurchased, and only for the tax
+                                                                 year in which that repurchase occurs. See Regulations
+Part IV. Stock Issued or Provided                                sections 58.4501-4(f)(13)(iii) and 58.4501-7(m)(7)(v)(C).
+See Regulations sections 58.4501-4 and 58.4501-7(m) for              Enter -0- on line 9c in the case of a Form 7208 filed by an
+rules regarding the timing and amount of stock issued or         applicable specified affiliate or an expatriated entity.
+provided under section 4501(c)(3). See Regulations sections
+58.4501-4(f) and 58.4501-7(m) for a list of circumstances in     Part V. Tax and Payments
+which an issuance of stock is disregarded for purposes of
+lines 9a, 9b, or 9c.                                             Line 10. Subtract lines 5e, 8, and 9d from line 3. If the
+                                                                 resulting amount is zero or less, enter -0- and attach the Form
+Line 9a. Enter the aggregate FMV, at the time issued or          7208 to Form 720. If the resulting amount is more than zero,
+provided, of the following.                                      continue to line 11.
+• If the filer is a covered corporation, the covered             Line 11. Multiply line 10 by 1% (0.01). Enter the resulting
+corporation’s stock issued or provided by the covered
+corporation during its tax year in connection with the           amount on line 11 and on Form 720 on the line for IRS No.
+performance of services for such corporation by an employee      150.
+or other service provider of such corporation.
+
+
+4                                                                                 Instructions for Form 7208 (December 2025)
+                                                                  The time needed to complete and file this form and related
+Paperwork Reduction Act Notice. The information                 schedules will vary depending on individual circumstances.
+collected will be used by the Internal Revenue Service to       The estimated average times are:
+carry out the Internal Revenue laws of the United States. You
+are required to give us the information. We need it to ensure
+                                                                Recordkeeping . . . . . . . . . . . . . . . . . . . . . .   2hr., 37min.
+that you are complying with these laws and to allow us to
+                                                                Learning about the law or the form . . . . . . . . .        1hr., 52min.
+figure and collect the right amount of tax.
+                                                                Preparing and sending the form to the IRS . . . .           2hr., 00min.
+   You aren't required to provide the information requested
+on a form that is subject to the Paperwork Reduction Act
+unless the form displays a valid OMB control number. The           If you have comments concerning the accuracy of these
+valid OMB control number for this information collection is     time estimates or suggestions for making this form simpler,
+1545-2323. Books or records relating to a form or its           we would be happy to hear from you. You can send
+instructions must be retained as long as their contents may     comments from IRS.gov/FormComments. Or you can write to
+become material in the administration of any Internal           the Internal Revenue Service, Tax Forms and Publications,
+Revenue law. Generally, tax returns and return information      1111 Constitution Ave. NW, IR-6526, Washington, DC 20224.
+are confidential, as required by section 6103.
+
+
+
+
+Instructions for Form 7208 (December 2025)                                                                                             5
+

@@ -1,0 +1,151 @@
+                                                             TIP
+                                                                                Number:
+                                                                                26ADM-06
+                 Tax Information Publication
+                                                                                Date Issued:
+                                                                                October 21, 2026
+
+
+
+
+         Floating Rate of Interest Is 11% for the
+     Period January 1, 2027, Through June 30, 2027
+Florida law provides for a floating rate of interest on deficiencies (underpayments), late
+payments, and overpayments of most taxes and fees based on the adjusted prime interest rate
+charged by banks. The taxes and fees to which the floating rate of interest applies are listed at
+the end of this document.
+
+
+Interest Rates
+The rate of interest for the period January 1, 2027, through June 30, 2027, is 11%. The daily
+interest rate factor to be used for this period is 0.000301370. The daily interest rate is
+considered a factor because it is not expressed as a percentage. This rate is subject to
+change effective July 1, 2027.
+
+
+Rates for Deficiencies (Underpayments) and Late Payments
+The rates of interest for deficiencies (underpayments) and late payments of tax are:
+
+                                       Rates on Deficiencies
+                                                                        Daily Interest Rate
+          Interest Periods           (Underpayments) and Late
+                                                                               Factor
+                                            Payments*
+        01/01/26 – 06/30/27                      11%                       0.000301370
+        01/01/25 – 12/31/25                      12%                       0.000328767
+        01/01/24 – 12/31/24                      12%                       0.000327869
+        07/01/23 – 12/31/23                      11%                       0.000301370
+        01/01/23 – 06/30/23                       9%                       0.000246575
+        01/01/21 – 12/31/22                       7%                       0.000191781
+        01/01/20 – 12/31/20                       9%                       0.000245902
+                                         Rates on Deficiencies
+                                                                          Daily Interest Rate
+           Interest Periods            (Underpayments) and Late
+                                                                                 Factor
+                                              Payments*
+        01/01/10 – 12/31/19                           Review TIP #19ADM-01
+        01/01/06 – 12/31/09                           Review TIP #09ADM-01
+        01/01/00 – 12/31/05                           Review TIP #06ADM-03
+   On or before 12/31/99, except
+                                                   12%
+      Corporate Income Tax
+       On or before 12/31/99,
+                                       Contact Taxpayer Services
+       Corporate Income Tax
+
+*NOTE: Rates may not exceed 12%.
+
+To calculate interest due with your tax return:
+   1. Get the daily interest rate factor(s) for the applicable filing period(s).
+   2. Calculate the number of days your return is late by counting the number of days from
+      the “late after” date on the return through the date the return and payment are
+      postmarked by the U.S. Postal Service or hand-delivered to the Florida Department of
+      Revenue. Include the day the return and payment are postmarked or hand-delivered to
+      the Department when calculating the number of days late.
+   3. Multiply the amount of tax due by the number of days late and then by the appropriate
+      daily interest rate factor(s).
+
+Example 1: A taxpayer owed $2,000 with the July 2026 Florida Sales and Use Tax Return
+(late after August 20, 2026). The taxpayer filed the return and paid the tax due on September
+10, 2026. The return and payment are 21 days late, and the daily interest rate factor for
+August 2026 to September 2026 is used. The interest amount due is computed as follows:
+
+                                                                                   Interest
+ Tax Due        Number of Days Late             Daily Interest Rate Factor
+                                                                                     Due
+  $2,000       x 21 (8/21/26 to 9/10/26)               x 0.000301370               = $12.66
+
+Example 2: A taxpayer owed $4,000 with the November 2025 Florida Sales and Use Tax
+Return (late after December 20, 2025). The taxpayer filed the return and paid the tax due on
+April 7, 2026. The return and payment are 108 days late. Two different daily interest rate
+factors must be used in the calculation because the daily interest rate factor changed on
+January 1, 2026. For the period December 21, 2025, to December 31, 2025, the daily interest
+rate factor is 0.000328767, and for the period January 1, 2026, to April 7, 2026, the daily
+interest rate factor is 0.000301370. The interest amount due is computed as follows:
+
+                                                     Daily Interest Rate        Interest
+ Tax Due             Number of Days Late
+                                                            Factor                Due
+  $4,000     x 11 (12/21/25 to 12/31/25)               x 0.000328767         = $14.47
+  $4,000     x 97 (1/1/26 to 4/7/26)                   x 0.000301370         = $116.93
+                                                         Total Interest Due: $131.40
+
+Rates for Overpayments
+The rates of interest for overpayments of tax are:
+
+        Interest Periods         Rates on Overpayments**           Daily Interest Rate Factor
+       01/01/25 – 06/30/27                  11%                          0.000301370
+       01/01/24 – 12/31/24                  11%                          0.000300546
+       07/01/23 – 12/31/23                  11%                          0.000301370
+       01/01/23 – 06/30/23                   9%                          0.000246575
+       01/01/21 – 12/31/22                   7%                          0.000191781
+       01/01/20 – 12/31/20                   9%                          0.000245902
+       01/01/19 – 12/31/19                   9%                          0.000246575
+       07/01/17 – 12/31/18                   8%                          0.000219178
+       01/01/17 – 06/30/17                   7%                          0.000191781
+       01/01/16 – 12/31/16                   7%                          0.000191257
+       01/01/13 – 12/31/15                   7%                          0.000191781
+
+**NOTE: Interest may not exceed 11%, except for corporate income tax. The rate of interest
+on overpayments of corporate income tax is 12% for the period January 1, 2025, through
+December 31, 2025. Interest on overpayments of tax is not applicable to reemployment tax.
+
+Interest applies to the following taxes and fees:
+   •    Aviation fuel taxes                            •   Gross receipts tax on dry-cleaning
+   •    Communications services tax                        facilities
+   •    Corporate income tax                           •   Gross receipts tax on utility services
+   •    Documentary stamp tax (including               •   Insurance premium tax and related
+        surtaxes)                                          taxes and levies
+   •    Estate tax                                     •   Intangible personal property taxes
+                                                       •   Lead-acid battery and waste tire fees
+   •   Local option convention                          •   Motor vehicle warranty fees
+       development taxes                                •   Prepaid wireless fee
+   •   Local option food and beverage                   •   Pollutants taxes
+       taxes                                            •   Reemployment tax
+   •   Local option tourist development and             •   Rental car surcharge
+       tourist impact taxes                             •   Sales and use tax (including
+   •   Miami-Dade County Lake Belt Area                     discretionary sales surtax)
+       fees                                             •   Severance taxes
+   •   Motor fuel and diesel fuel taxes
+
+References: Sections 213.235, 213.255, 220.807, and 443.141, Florida Statutes; Rules 12-
+3.0015 and 12C-1.343, Florida Administrative Code
+
+                                    For More Information
+This document is intended to alert you to the requirements contained in Florida laws and
+administrative rules. It does not by its own effect create rights or require compliance.
+
+For a written reply to tax questions, email fdortaxpayerservices@floridarevenue.com.
+
+For forms and other information, visit the Department’s website at floridarevenue.com or call
+Taxpayer Services at (850) 488-6800, Monday through Friday (excluding holidays).
+
+                              Want the latest tax information?
+               ✓ Subscribe to our tax publications or sign up for due date reminders at
+                                  floridarevenue.com/dor/subscribe
+
+       ✓ Visit our website at floridarevenue.com/taxes/education for online guides and
+                                                tutorials
+
+                 ✓ Follow us on Facebook, Instagram, LinkedIn, X, and YouTube
+

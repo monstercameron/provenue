@@ -1,0 +1,1047 @@
+   Note: The form, instructions, or publication you are looking
+                for begins after this coversheet.
+                      Please review the information below.
+This July 2026 revision is for the tax period beginning on July 1, 2026, and ending on June
+30, 2027. Don’t use this revision if you need to file a return for a tax period that began on or
+before June 30, 2026. To obtain a prior revision of Form 2290 and its separate instructions,
+visit www.irs.gov/Form2290.
+
+    Nota: El formulario, las instrucciones o la publicación que
+            busca se encuentra luego de esta portada.
+                 Por favor lea la información a continuación.
+Esta revisión de julio de 2026 es para el período tributario que comienza el 1 de julio de
+2026 y termina el 30 de junio de 2027. No use esta revisión si necesita presentar una
+declaración para un período tributario que haya comenzado en o antes del 30 de junio de
+2026. Para obtener una revisión anterior del Formulario 2290 (sp) y sus instrucciones por
+separado, visite www.irs.gov/Form2290SP.
+THIS PAGE INTENTIONALLY LEFT BLANK
+Instructions for Form 2290
+(Rev. July 2026)
+Heavy Highway Vehicle Use Tax Return
+Section references are to the Internal Revenue Code unless                     Schedule 1. You should complete and file both copies of
+otherwise noted.                                                               Schedule 1. The second copy will be stamped and returned
+Contents                                                             Page      to you for use as proof of payment.
+Purpose of Form . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1      Electronic filing. Electronic filing is required for each return
+Who Must File . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2      reporting and paying tax on 25 or more vehicles that you file
+Taxable Vehicles . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2     during the tax period. Tax-suspended vehicles (designated
+                                                                               by category W) aren’t included in the electronic filing
+When To File . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+                                                                               requirement for 25 or more vehicles since you aren’t paying
+How To File . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3    tax on them. However, you are encouraged to file
+Where To File . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4    electronically regardless of the number of vehicles being
+Form 2290 Call Site . . . . . . . . . . . . . . . . . . . . . . . . . 4        reported. File Form 2290 electronically through a provider
+Penalties and Interest . . . . . . . . . . . . . . . . . . . . . . . . 4       participating in the IRS e-file program for excise taxes. Once
+                                                                               your return is accepted by the IRS, your stamped Schedule 1
+Getting Started . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4    can be available within minutes. For more information on
+    Employer Identification Number (EIN) . . . . . . . . . . 4                 e-file, visit IRS.gov/e-File-Providers/e-File-Form-2290 or visit
+    Vehicle Identification Number (VIN) . . . . . . . . . . . 4                IRS.gov/Trucker.
+    Taxable Gross Weight . . . . . . . . . . . . . . . . . . . . . 4
+Name and Address . . . . . . . . . . . . . . . . . . . . . . . . . . 5         General Instructions
+Part I. Figuring the Tax . . . . . . . . . . . . . . . . . . . . . . . . 5
+    Line 2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5   Purpose of Form
+How To Pay the Tax . . . . . . . . . . . . . . . . . . . . . . . . . . 8       Use Form 2290 for the following actions.
+Schedule 1 (Form 2290) . . . . . . . . . . . . . . . . . . . . . . 9           • Figure and pay the tax due on highway motor vehicles
+    Schedule 1 (Form 2290), Consent to                                         used during the period with a taxable gross weight of 55,000
+        Disclosure of Tax Information . . . . . . . . . . . . . . 9            pounds or more.
+Third Party Designee . . . . . . . . . . . . . . . . . . . . . . . . 9         • Figure and pay the tax due on a vehicle for which you
+Signature . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10   completed the suspension statement on another Form 2290
+                                                                               if that vehicle later exceeded the mileage use limit during the
+Recordkeeping . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+                                                                               period. See Suspended vehicles exceeding the mileage use
+How To Get Tax Help . . . . . . . . . . . . . . . . . . . . . . . 10           limit, later.
+Partial-Period Tax Tables (for vehicles first used                             • Figure and pay the tax due if, during the period, the taxable
+    after July of the period) . . . . . . . . . . . . . . . . . . . 14         gross weight of a vehicle increases and the vehicle falls into a
+                                                                               new category. See Line 3, later.
+Future Developments                                                            • Claim suspension from the tax when a vehicle is expected
+                                                                               to be used 5,000 miles or less (7,500 miles or less for
+For the latest information about developments related to                       agricultural vehicles) during the period.
+Form 2290 and its instructions, such as legislation enacted                    • Claim a credit for tax paid on vehicles that were destroyed,
+after they were published, go to IRS.gov/Form2290.                             stolen, sold, or used 5,000 miles or less (7,500 miles or less
+                                                                               for agricultural vehicles).
+Reminders                                                                      • Report acquisition of a used taxable vehicle for which the
+                                                                               tax has been suspended.
+Payment through credit or debit card. Form 2290 filers                         • Figure and pay the tax due on a used taxable vehicle
+are able to pay their Form 2290 tax liability with either a credit             acquired and used during the period. See Used vehicle, later.
+or debit card. See Credit or debit card under How To Pay the
+Tax, later, for more information.                                                 Use Schedule 1 (Form 2290) for the following actions.
+Schedule 1 (Form 2290)—month of first use. Form 2290                           • To report all vehicles for which you are reporting tax
+filers must enter the month of first use in Schedule 1 to                      (including an increase in taxable gross weight) and those that
+indicate when the vehicles included in Schedule 1 were first                   you are reporting suspension of the tax by category and
+used during the tax period. See Month of first use under                       vehicle identification number (VIN).
+Schedule 1 (Form 2290), later, for more information.                           • As proof of payment to register your vehicle(s) (unless
+U.S. Customs and Border Protection. U.S. Customs and                           specifically exempted) in any state. Use the copy of Schedule
+Border Protection requires proof of payment for entering a                     1 stamped and returned to you by the IRS for this purpose.
+Canadian or Mexican vehicle into the United States. See
+                                                                                    Use Form 2290-V, Payment Voucher, to accompany your
+Proof of payment for state registration and entry into the
+                                                                               check or money order. Form 2290-V is used to credit your
+United States under Schedule 1 (Form 2290), later.
+                                                                               heavy highway vehicle use tax payment to your account. If
+                                                                               filing electronically, see How To Pay the Tax, later.
+
+                                         Instructions for Form 2290 (Rev. 7-2026) Catalog Number 27231L
+Apr 15, 2026                            Department of the Treasury Internal Revenue Service www.irs.gov
+Who Must File                                                        Tip: Logging vehicles are taxed at reduced rates. See Table
+                                                                     II, later.
+You must file Form 2290 and Schedule 1 for the tax period
+beginning on July 1, 2026, and ending on June 30, 2027, if a         Taxable Vehicles
+taxable highway motor vehicle (defined later) is registered, or
+                                                                     Highway motor vehicles that have a taxable gross weight of
+required to be registered, in your name under state, District of
+                                                                     55,000 pounds or more are taxable.
+Columbia, Canadian, or Mexican law at the time of its first
+use during the tax period and the vehicle has a taxable gross           A highway motor vehicle includes any self-propelled
+weight of 55,000 pounds or more. See the examples under              vehicle designed to carry a load over public highways,
+When To File, later.                                                 whether or not also designed to perform other functions.
+                                                                     Examples of vehicles that are designed to carry a load over
+   You may be an individual, limited liability company (LLC),
+                                                                     public highways include trucks, truck tractors, and buses.
+corporation, partnership, or any other type of organization
+                                                                     Generally, vans, pickup trucks, panel trucks, and similar
+(including nonprofit, charitable, educational, etc.).
+                                                                     trucks aren’t subject to this tax because they have a taxable
+Disregarded entities and qualified subchapter S subsid-              gross weight less than 55,000 pounds.
+iaries. Qualified subchapter S subsidiaries (QSubs) and
+eligible single-owner disregarded entities are treated as                A vehicle consists of a chassis, or a chassis and body, but
+separate entities for most excise tax and reporting purposes.        doesn’t include the load. It doesn’t matter if the vehicle is
+QSubs and eligible single-owner disregarded entities must            designed to perform a highway transportation function for
+pay and report excise taxes; register for excise tax activities;     only a particular type of load, such as passengers,
+and claim any refunds, credits, and payments under the               furnishings, and personal effects (as in a house, office, or
+entity’s employer identification number (EIN). These actions         utility trailer), or a special kind of cargo, goods, supplies, or
+can’t take place under the owner’s taxpayer identification           materials. It doesn’t matter if machinery or equipment is
+number (TIN). Some QSubs and disregarded entities may                specially designed (and permanently mounted) to perform
+already have an EIN. However, if you are unsure, please call         some off-highway task unrelated to highway transportation
+the IRS Business and Specialty Tax line at 800-829-4933. For         except to the extent discussed later under Vehicles not
+more information on applying for an EIN, see Employer                considered highway motor vehicles.
+Identification Number (EIN), later.                                    Use means the use of a vehicle with power from its own
+   Generally, QSubs and eligible single-owner disregarded            motor on any public highway in the United States.
+entities will continue to be treated as disregarded entities for
+other federal tax purposes (other than employment taxes).               A public highway is any road in the United States that
+For more information, see Regulations section 301.7701-2(c)          isn’t a private roadway. This includes federal, state, county,
+(2)(v).                                                              and city roads.
+                                                                       Example. You purchased your heavy truck from the
+Dual registration. If a taxable vehicle is registered in the
+                                                                     dealer and drove it over the public highways to your home.
+name of both the owner and another person, the owner is
+                                                                     The drive home was your first taxable use of the vehicle.
+liable for the tax. This rule also applies to dual registration of
+a leased vehicle.                                                    Exemptions. The use of certain highway motor vehicles is
+                                                                     exempt from the tax (and thus not required to be reported on
+Dealers. Any vehicle operated under a dealer’s tag, license,
+                                                                     a Form 2290) if certain requirements are met. The use of a
+or permit is considered registered in the name of the dealer.
+                                                                     highway motor vehicle isn’t subject to the tax if it is used and
+Used vehicle. See Used vehicles and Tax computation for              actually operated by:
+privately purchased used vehicles and required claim                 • The federal government;
+information for sold used vehicles, later.                           • The District of Columbia;
+Logging vehicles. A vehicle qualifies as a logging vehicle if:       • A state or local government;
+                                                                     • The American National Red Cross;
+    1. It is used exclusively for the transportation of products     • A nonprofit volunteer fire department, ambulance
+harvested from the forested site, or it exclusively transports       association, or rescue squad;
+the products harvested from the forested site to and from            • An Indian tribal government but only if the vehicle’s use
+locations on a forested site (public highways may be used            involves the exercise of an essential tribal government
+between the forested site locations); and                            function; or
+    2. It is registered (under the laws of the state or states in    • A mass transportation authority if it is created under a
+which the vehicle is required to be registered) as a highway         statute that gives it certain powers normally exercised by the
+motor vehicle used exclusively in the transportation of              state.
+harvested forest products. A vehicle will be considered to be           Also exempt from tax (and thus not required to be reported
+registered under the laws of a state as a highway motor              on a Form 2290) is the use of:
+vehicle used exclusively in the transportation of harvested          • Qualified blood collector vehicles (see below) used by
+forest products if the vehicle is so registered under a state        qualified blood collector organizations; and
+statute or legally valid regulations. In addition, no special tag    • Mobile machinery that meets the specifications for a
+or license plate identifying a vehicle as being used in the          chassis as described under Specially designed mobile
+transportation of harvested forest products is required.             machinery for nontransportation functions, later.
+   Products harvested from the forested site may include                Qualified blood collector vehicle. A qualified blood
+timber that has been processed for commercial use by                 collector vehicle is a vehicle at least 80% of the use of which
+sawing into lumber, chipping, or other milling operations if the     during the prior tax period was by a qualified blood collector
+processing occurs before transportation from the forested            organization for the collection, storage, or transportation of
+site.                                                                blood. A vehicle first placed in service in a tax period will be
+                                                                     treated as a qualified blood collector vehicle for the tax period
+
+2                                                                                         Instructions for Form 2290 (Rev. 7-2026)
+if the qualified blood collector organization certifies that the   after purchasing it in November. Trucker A must file another
+organization reasonably expects at least 80% of the use of         Form 2290 reporting the new vehicle by December 31, 2026,
+the vehicle by the organization during the tax period will be in   for the period beginning November 1, 2026, through June 30,
+the collection, storage, or transportation of blood.               2027. To figure the tax, Trucker A would use Table I.
+Vehicles not considered highway motor vehicles.                       Example 3. Trucker A first uses vehicles on the public
+Generally, the following kinds of vehicles aren’t considered       highway in July and August. The vehicles are required to be
+highway vehicles.                                                  registered in Trucker A’s name. Trucker A must report the
+    1. Specially designed mobile machinery for                     vehicles first used in July by August 31, 2026, and the
+nontransportation functions. A self-propelled vehicle isn’t        vehicles first used in August on a separate return filed by
+a highway vehicle if all the following apply.                      September 30, 2026.
+    a. The chassis has permanently mounted to it machinery
+                                                                                                                                             and enter
+or equipment used to perform certain operations
+                                                                        IF, in this period, the                                             this date on
+(construction, manufacturing, drilling, mining, timbering,               vehicle is first used         THEN, file Form 2290 and             Form 2290,
+processing, farming, or similar operations) if the operation of                 during...              make your payment by...*                line 1**
+the machinery or equipment is unrelated to transportation on
+or off the public highways.                                         July 2026                          August 31, 2026                         202607
+    b. The chassis has been specially designed to serve only        August 2026                        September 30, 2026                      202608
+as a mobile carriage and mount (and power source, if                September 2026                     November 2, 2026                        202609
+applicable) for the machinery or equipment, whether or not
+                                                                    October 2026                       November 30, 2026                       202610
+the machinery or equipment is in operation.
+    c. The chassis couldn’t, because of its special design          November 2026                      December 31, 2026                       202611
+and without substantial structural modification, be used as         December 2026                      February 1, 2027                        202612
+part of a vehicle designed to carry any other load.                 January 2027                       March 1, 2027                           202701
+    2. Vehicles specially designed for off-highway                  February 2027                      March 31, 2027                          202702
+transportation. A vehicle isn’t treated as a highway vehicle if
+the vehicle is specially designed for the primary function of       March 2027                         April 30, 2027                          202703
+transporting a particular type of load other than over the          April 2027                         June1, 2027                             202704
+public highway and because of this special design, the
+                                                                    May 2027                           June 30, 2027                           202705
+vehicle’s capability to transport a load over a public highway
+is substantially limited or impaired.                               June 2027                          August 2, 2027                          202706
+
+    To make this determination, you can take into account the       *
+                                                                      File by this date regardless of when the state registration for the vehicle is due. If
+vehicle’s size; whether the vehicle is subject to licensing,        any due date falls on a Saturday, Sunday, or legal holiday, file by the next business
+                                                                    day.
+safety, or other requirements; and whether the vehicle can          **
+                                                                       This date may not apply for privately purchased used vehicles. See Tax
+transport a load at a sustained speed of at least 25 miles per
+                                                                    computation for privately purchased used vehicles and required claim information
+hour. It doesn’t matter that the vehicle can carry heavier loads    for sold used vehicles, later.
+off highway than it is allowed to carry over the highway.
+
+When To File
+Form 2290 must be filed for the month the taxable vehicle is       Caution: The filing deadline isn’t tied to the vehicle
+first used on public highways during the current period. The       registration date. Regardless of the vehicle’s registration
+current period begins July 1, 2026, and ends June 30, 2027.        renewal date, you must file Form 2290 by the last day of the
+Form 2290 must be filed by the last day of the month               month following the month in which you first use the vehicle
+following the month of first use (as shown in the chart, later).   on a public highway during the tax period.
+Note: If any due date falls on a Saturday, Sunday, or legal        Extension of time to file. Before the due date of the return,
+holiday, file by the next business day.                            you may request an extension of time to file your return by
+                                                                   writing to:
+   If you first use multiple vehicles in more than 1 month, then
+a separate Form 2290 must be filed for each month, as                    Internal Revenue Service
+shown in Example 3, later.                                               7940 Kentucky Drive
+   The filing rules apply whether you are paying the tax or              Florence, KY 41042-2915
+reporting suspension of the tax. The following examples
+demonstrate these rules.                                              In your letter, you must fully explain the cause of the delay.
+   Example 1. Trucker A uses a taxable vehicle on a public         Except for taxpayers abroad, the extension may be for no
+highway by driving it home from the dealership on July 2,          more than 6 months. An extension of time to file doesn’t
+2026, after purchasing it. The vehicle is required to be           extend the time to pay the tax. If you want an extension of
+registered in Trucker A’s name. Trucker A must file Form 2290      time to pay, you must request that separately.
+by August 31, 2026, for the period beginning July 1, 2026,
+through June 30, 2027. To figure the tax, Trucker A would use
+                                                                   How To File
+the amounts on Form 2290, page 2, column (1).                      Caution: Electronic filing is required for each return reporting
+                                                                   and paying tax on 25 or more vehicles. Tax-suspended
+   Example 2. Trucker A purchases a new taxable vehicle            vehicles (designated by category W) aren’t included in the
+on November 3, 2026. The vehicle is required to be                 electronic filing requirement for 25 or more vehicles because
+registered in Trucker A’s name. The vehicle is first used on       you aren’t paying tax on them. However, all taxpayers are
+the public highway by driving it home from the dealership
+
+Instructions for Form 2290 (Rev. 7-2026)                                                                                                                       3
+encouraged to file electronically. Electronic filing generally                  The assistor will have access to your Form 2290 account
+allows for quicker processing of your return. A stamped                      information. Spanish-speaking assistors are available. Have
+Schedule 1 can be available within minutes after filing and                  your Form 2290 and information about your filing available
+acceptance by the IRS.                                                       when you call. For help with other returns filed, taxes paid,
+                                                                             etc., visit IRS.gov/Help/Tax-Law-Questions for individual
+Electronically. File Form 2290 electronically through any
+                                                                             returns or call 800-829-4933 for business returns.
+electronic return originator (ERO), transmitter, and/or
+intermediate service provider (ISP) participating in the IRS                 Penalties and Interest
+e-file program for excise taxes. For more information on e-file,
+visit the IRS website at IRS.gov/e-File-Providers/e-File-                    If you receive a penalty for filing your return late or paying
+Form-2290 or visit IRS.gov/Trucker.                                          your tax late and believe you have reasonable cause for
+                                                                             doing so, send a letter to the IRS explaining why you believe
+Paper. Mail Form 2290 to the address shown under Where                       you have reasonable cause for filing late or paying late.
+To File next. If you didn’t pay the tax using the Electronic                 Alternatively, you may visit IRS.gov/PenaltyRelief for more
+Federal Tax Payment System (EFTPS) or using a credit or                      information on how to request penalty relief, or call the
+debit card, mail Form 2290-V and your check or money order                   number on the notice you received from the IRS informing
+with Form 2290. For more information on payments, see How                    you of the penalty and/or interest assessed. Don’t attach an
+To Pay the Tax, later.                                                       explanation when you file your return.
+Where To File
+If you are filing a paper return, mail Form 2290 to:                         Specific Instructions
+ Form 2290 with full payment and                 Internal Revenue Service
+                                                                             Getting Started
+ that payment is not drawn from an                        P.O. Box 932500    To complete Form 2290, have the following information
+ international financial institution            Louisville, KY 40293-2500    available.
+                                                                                 1. Your employer identification number (EIN). You must
+ Form 2290 without payment due                 Department of the Treasury    have an EIN to file Form 2290. You can’t use your social
+ or if payment is made through                  Internal Revenue Service     security number (SSN).
+ EFTPS or by credit/debit card                    Ogden, UT 84201-0031
+                                                                                 2. The vehicle identification number (VIN) of each
+ Form 2290 with a check or                       Internal Revenue Service    vehicle.
+ money order drawn from an                          International Accounts       3. The taxable gross weight of each vehicle to determine
+ international financial institution               1973 Rulon White Blvd.    its category.
+                                                   Ogden, UT 84201-0038
+                                                                             Employer Identification Number (EIN)
+See When To File, earlier, to determine the due date of your                 Enter the correct EIN. If you don’t have an EIN, apply for one
+return.                                                                      online at IRS.gov/EIN. Only persons with an address in a
+                                                                             foreign country, for example, Canada, may apply for an EIN
+Caution: If you are using or sending a payment that is drawn                 by calling 267-941-1099 (not a toll-free call). You may also
+from an international financial institution, see International               apply for an EIN by faxing or mailing Form SS-4, Application
+payments, later.                                                             for Employer Identification Number, to the IRS.
+
+Private Delivery Services                                                    Vehicle Identification Number (VIN)
+You can use certain private delivery services (PDSs)                         The VIN of your vehicle can be obtained from the registration,
+designated by the IRS to meet the “timely mailing as timely                  title, or actual vehicle. Generally, the VIN is 17 characters
+filing/paying” rule for tax returns and payments. Go to                      made up of numbers and letters. Be sure to use the VIN for
+IRS.gov/PDS for the current list of designated services. If you              the vehicle and not from the trailer.
+are using a PDS, use the address for the Ogden Processing
+Center found at IRS.gov/PDSstreetAddresses.                                  Taxable Gross Weight
+                                                                             The taxable gross weight of a vehicle (other than a bus) is the
+  The PDS can tell you how to get written proof of the                       total of:
+mailing date.
+                                                                                1. The actual unloaded weight of the vehicle fully
+Caution: PDSs can’t deliver items to P.O. boxes. You must                    equipped for service,
+use the U.S. Postal Service to mail any item to an IRS P.O.                     2. The actual unloaded weight of any trailers or
+box address.                                                                 semitrailers fully equipped for service customarily used in
+                                                                             combination with the vehicle, and
+Form 2290 Call Site                                                             3. The weight of the maximum load customarily carried
+You can get immediate help with your Form 2290 questions                     on the vehicle and on any trailers or semitrailers customarily
+by calling the Form 2290 call site. The hours of operation are               used in combination with the vehicle.
+Monday–Friday, 8:00 a.m. to 6:00 p.m., Eastern time.
+                                                                               Actual unloaded weight of a vehicle is the empty (tare)
+ IF you are calling from...            THEN use...
+                                                                             weight of the vehicle fully equipped for service.
+
+ the United States                     866-699-4096 (toll free).
+                                                                                 A trailer or semitrailer is treated as customarily used in
+                                                                             connection with a vehicle if the vehicle is equipped to tow the
+ Canada or Mexico                      859-320-3581 (not toll free).         trailer or semitrailer.
+
+
+4                                                                                                Instructions for Form 2290 (Rev. 7-2026)
+    Fully equipped for service includes the body (whether           spaces. If your address has changed, check the Address
+or not designed for transporting cargo, such as a concrete          Change box on Form 2290.
+mixer); all accessories; all equipment attached to or carried
+                                                                    P.O. box. If the post office doesn’t deliver mail to the street
+on the vehicle for use in its operation or maintenance; and a
+                                                                    address and you have a P.O. box, show the box number
+full supply of fuel, oil, and water. For buses, this includes
+                                                                    instead of the street address.
+equipment for the accommodation of passengers or others
+(such as air conditioning equipment and sanitation facilities,      Canadian or Mexican address. Follow the country’s
+etc.). The term doesn’t include the driver; any equipment (not      practice for entering the postal code. Don’t abbreviate the
+including the body) mounted on, or attached to, the vehicle,        country name.
+for use in handling, protecting, or preserving cargo; or any        Final return. If you no longer have vehicles to report, file a
+special equipment (such as an air compressor, crane, or             final return. Check the Final Return box on Form 2290, sign
+specialized oilfield equipment).                                    the return, and mail it to the IRS.
+
+Buses                                                               Amended return. Check the Amended Return box only if
+                                                                    reporting (a) additional tax from an increase in taxable gross
+The taxable gross weight of a bus is its actual unloaded            vehicle weight, or (b) suspended vehicles exceeding the
+weight fully equipped for service plus 150 pounds for each          mileage use limit. Don’t check the box for any other reason.
+seat provided for passengers and driver.                            For more information, see Line 3 or Suspended vehicles
+                                                                    exceeding the mileage use limit, later.
+Determining Taxable Gross Weight                                    VIN correction. Check the VIN Correction box if you are
+                                                                    correcting a VIN listed on a previously filed Schedule 1 (Form
+Caution: The weight declared for registering a vehicle in a
+                                                                    2290). List the corrected VIN or VINs on Schedule 1. Be sure
+state may affect the taxable gross weight used to figure the
+                                                                    to use the Form 2290 for the tax period you are correcting.
+tax.
+                                                                    Attach a statement with an explanation for the VIN
+State registration by specific gross weight. If the vehicle         correction. Don’t check this box for any other reason.
+is registered in any state that requires a declaration of gross
+weight in a specific amount, including proportional or              Part I. Figuring the Tax
+prorated registration or payment of any other fees or taxes,
+then the vehicle’s taxable gross weight must be no less than        Line 1
+the highest gross weight declared for the vehicle in any state.     Enter the date for the month of first use during the tax period.
+If the vehicle is a tractor-trailer or truck-trailer combination,   See the chart under When To File, earlier, for the
+the taxable gross weight must be no less than the highest           corresponding date and format.
+combined gross weight declared.
+                                                                       For used vehicles purchased from a private seller during
+State registration by gross weight category. If the                 the period, see Used vehicles, later.
+vehicle is registered in any state that requires vehicles to be
+registered on the basis of gross weight, and the vehicle isn’t      Line 2
+registered in any state that requires a declaration of specific     To figure the tax on line 2, complete the Tax Computation
+gross weight, then the vehicle’s taxable gross weight must fall     table on Form 2290, page 2. Don’t use line 2 to report
+within the highest gross weight category for which the vehicle      additional tax from an increase in taxable gross weight.
+is registered in that state.                                        Instead, report the additional tax on line 3.
+State registration by actual unloaded weight. If the                Column (1)—annual tax. Use the tax amounts listed in
+vehicle is registered only in a state or states that base           column (1)(a) for a vehicle used during July.
+registration on actual unloaded weight, then the taxable gross
+                                                                       Logging vehicles. Use the tax amounts listed in column
+weight is the total of the three items listed under Taxable
+                                                                    (1)(b) for logging vehicles used in July. For more information
+Gross Weight, earlier.
+                                                                    on these vehicles, see Logging vehicles under Who Must
+Special permits. In determining a vehicle’s taxable gross           File, earlier.
+weight, don’t consider weights declared to obtain special
+                                                                    Column (2)—partial-period tax. For used vehicles
+temporary travel permits. These are permits that allow a
+                                                                    purchased from a private seller during the period, see Used
+vehicle to operate:
+                                                                    vehicles, later. For all other vehicles, if the vehicle is first used
+   1. In a state in which it isn’t registered,                      after July, the tax is based on the number of months
+   2. At more than a state’s maximum weight limit, or               remaining in the period. See Table I (Table II for logging
+   3. At more than the weight at which it is registered in the      vehicles) for the partial-period tax table. Enter the tax in
+state.                                                              column (2)(a) for the applicable category; use column (2)(b)
+                                                                    for logging vehicles.
+   However, special temporary travel permits don’t include            Used vehicles. If you acquire and register or are required
+permits that are issued for your vehicle if the total amount of     to register a used taxable vehicle in your name during the tax
+time covered by those permits is more than 60 days or (if           period, you must keep as part of your records proof showing
+issued on a monthly basis) more than 2 months during a tax          whether there was a use of the vehicle or a suspension of the
+year.                                                               tax during the period before the vehicle was registered in your
+                                                                    name. The evidence may be a written statement signed and
+Name and Address                                                    dated by the person (or dealer) from whom you purchased
+Enter your name and address. Include the suite, room, or            the vehicle.
+other unit number and street address in the appropriate entry
+
+
+
+Instructions for Form 2290 (Rev. 7-2026)                                                                                               5
+   Tax computation for privately purchased used                            Full tax period tax: $550
+vehicles and required claim information for sold used
+vehicles.                                                                  Numerator: 9 (number of months from October through
+                                                                           June)
+    1. For vehicles purchased from a seller who has paid the
+tax for the current period: If a vehicle is purchased on or after          Denominator: 12 (full 12-month tax period, July through
+July 1, 2026, but before June 1, 2027, and the buyer’s first               June)
+use (such as driving it from the purchase location to the                  Prorated tax: 9/12 of $550 = $412.50
+buyer’s home or business location) is in the month of sale,                John should enter “202610” on line 1 and $412.50 in
+the buyer’s total tax for the tax period doesn’t include the tax           column (2)(a) on the category V line.
+for the month of sale.
+Note: The due date of Form 2290 doesn’t change. The
+buyer should enter the month after the sale on Form 2290,
+                                                                            Logging vehicles. For logging vehicles, see Table II for
+line 1 (Example: November 2026 is entered as “202611”).
+                                                                          the partial-period tax table. Enter the tax in column (2)(b) for
+    2. If a vehicle is sold, the name and address of the                  the applicable category.
+purchaser (along with previously required information) must
+be included with the seller’s claim for a credit or refund of tax         Column (3)—Number of vehicles. Enter the number of
+paid for the remaining months of the current period.                      vehicles for categories A–V in the applicable column. Add the
+                                                                          number of vehicles in columns (3)(a) and (3)(b), categories
+   For vehicle purchases from a seller who has paid the                   A–V, and enter the combined number on the total line in
+tax for the current period: Buyer’s tax computation for a                 column (3). For category W, enter the number of suspended
+used vehicle privately purchased on or after July 1,                      vehicles in the applicable column.
+2026, but before June 1, 2027, when the buyer’s first
+use is in the month of sale. The tax on the buyer’s use of a              Column (4)—Amount of tax. Multiply the applicable tax
+vehicle after the purchase is prorated by multiplying a full tax          amount times the number of vehicles. Add all amounts in a
+period’s tax by a fraction.                                               category and enter the result in column (4). Then, add the tax
+                                                                          amounts in column (4) for categories A–V, and enter the total
+    1. The numerator is the number of months in the period                tax amount.
+from the first day of the month after the month of sale through
+the end of the tax period.                                                Line 3
+    2. The denominator is the number of months in the entire              Complete line 3 only if the taxable gross weight of a vehicle
+tax period.                                                               increases during the period and the vehicle falls in a new
+                                                                          category. For instance, an increase in maximum load
+ The buyer MUST also do the following.                                    customarily carried may change the taxable gross weight.
+ • Determine that the seller has paid the tax for the current period. A      Report the additional tax for the remainder of the period on
+ copy of the seller’s stamped Schedule 1 is one way to make this          Form 2290, line 3. Don’t report any tax on line 2 unless other
+ determination.
+                                                                          taxable vehicles are being reported in addition to the
+ • Enter the month after the sale on line 1.
+                                                                          vehicle(s) with the increased taxable gross weight. Check the
+ • Enter the prorated tax in column (2) of page 2.
+                                                                          Amended Return box and to the right of “Amended Return”
+                                                                          write the month the taxable gross weight increased. File Form
+                                                                          2290 and Schedule 1 by the last day of the month following
+    Example. On July 2, 2026, Linda paid the full tax period              the month in which the taxable gross weight increased.
+tax of $550 for the use of her 80,000-pound taxable gross
+weight vehicle. John purchased the used truck from Linda on                  Figure the additional tax using the following worksheet.
+September 9, 2026, and drove it on the public highway from                Attach a copy of the worksheet for each vehicle.
+Linda’s home to his own home the next day. Linda, the seller,
+can claim a credit or refund of the tax she paid for the 9                 1.   Enter the month the taxable gross weight increased.
+months after the sale. Because of that, and that John’s first                   Enter the month here and in the space next to the
+taxable use was to drive the truck to his home in the month of                  Amended Return box on Form 2290, page 1 . . . .
+sale (September), his prorated tax is figured from the first day           2.   From Form 2290, page 2, determine the new taxable
+of the next month (October) through the end of the tax period,                  gross weight category. Next, go to the Partial-Period
+June 30, 2027. The due date of John’s Form 2290 doesn’t                         Tax Tables, later. Find the month entered on line 1
+change, so he must file by October 31, 2026. Because                            above. Read down the column to the new category;
+                                                                                this is the new tax. Enter the amount here . . . . . .      $
+October 31, 2026, falls on a Saturday, John doesn’t have to
+file until the next business day, November 2, 2026.                        3.   On the Partial-Period Tax Tables, later, find the tax
+                                                                                under that month for the previous category reported.
+                                                                                Enter the amount here . . . . . . . . . . . . . . . . . .   $
+                                                                           4.   Additional tax. Subtract line 3 from line 2. Enter the
+                                                                                additional tax here and on Form 2290, line 3 . . . .        $
+
+
+
+
+                                                                          Caution: If the increase in taxable gross weight occurs in
+                                                                          July after you have filed your return, use the amounts on
+                                                                          Form 2290, page 2, for the new category instead of the
+                                                                          Partial-Period Tax Tables.
+
+
+
+
+6                                                                                                  Instructions for Form 2290 (Rev. 7-2026)
+Line 5                                                                       For a vehicle that was used 5,000 miles or less (7,500
+Complete line 5 only if you are claiming a credit for tax paid           miles or less for agricultural vehicles) during the period, a
+on a vehicle that was:                                                   credit for tax paid can be claimed on the first Form 2290 filed
+                                                                         for the next period. Likewise, a refund for tax paid can’t be
+• Sold before June 1 and not used during the remainder of
+the period,                                                              claimed on Form 8849 until the end of the Form 2290 tax
+                                                                         period. For example, if the tax was paid for the period July 1,
+• Destroyed (so damaged by accident or other casualty it
+isn’t economical to rebuild it) or stolen before June 1 and not          2026, through June 30, 2027, for a vehicle used 5,000 miles
+used during the remainder of the period, or                              or less during the period, a credit on Form 2290 (or refund on
+                                                                         Form 8849) can’t be claimed until after June 30, 2027.
+• Used during the prior period 5,000 miles or less (7,500
+miles or less for agricultural vehicles).                                Part II. Statement in Support of
+   A credit, lower tax, exemption, or refund isn’t allowed for
+an occasional light or decreased load or a discontinued or               Suspension
+changed use of the vehicle.
+                                                                         Caution: Electronic filing is required for each return reporting
+   The amount claimed on line 5 can’t exceed the tax                     and paying tax on 25 or more vehicles that you file during the
+reported on line 4. Any excess credit must be claimed as a               tax period. Tax-suspended vehicles (designated by category
+refund using Form 8849, Claim for Refund of Excise Taxes,                W) aren’t included in the electronic filing requirement for 25
+and Schedule 6 (Form 8849), Other Claims. Also, use                      or more vehicles because you aren’t paying tax on them.
+Schedule 6 (Form 8849) to make a claim for an overpayment                However, you are encouraged to file electronically regardless
+due to a mistake in tax liability previously reported on Form            of the number of vehicles being reported. File Form 2290
+2290. See When to make a claim, later.                                   electronically through a provider participating in the IRS e-file
+Information to be submitted. On a separate sheet of                      program for excise taxes. Once your return is accepted by the
+paper, provide an explanation detailing the facts for each               IRS, your stamped Schedule 1 can be available within
+credit.                                                                  minutes.
+   For vehicles destroyed, stolen, or sold, include:
+                                                                         Line 7
+   1. The VIN;
+                                                                         Complete line 7 to suspend the tax on vehicles expected to
+   2. The taxable gross weight category;                                 be used less than the mileage use limit during a period.
+   3. The date of destruction, theft, or sale;
+                                                                            You must also:
+   4. A copy of the worksheet under Figuring the credit                  • List the vehicles on which the tax is suspended on
+below; and                                                               Schedule 1 (see Schedule 1 (Form 2290), later); and
+   5. If the vehicle was sold on or after July 1, 2015, the              • Count the number of tax-suspended vehicles (designated
+name and address of the purchaser of the vehicle.                        by category W) listed on Schedule 1, Part II, and enter the
+                                                                         number on Schedule 1, Part I, line b.
+Caution: Your claim for credit may be disallowed if you don’t
+provide all of the required information.                                 Line 8
+  Figuring the credit. Figure the number of months of use                You must verify that vehicles listed as suspended on the
+and find the taxable gross weight category of the vehicle                Form 2290 for the prior tax period and used 5,000 miles or
+before you complete the worksheet below. To figure the                   less (7,500 miles or less for agricultural vehicles) were not
+number of months of use, start counting from the first day of            subject to the tax for that period. To verify that vehicles listed
+the month in the period in which the vehicle was first used to           as suspended in the prior period did not exceed the mileage
+the last day of the month in which it was destroyed, stolen, or          use limit, except for any vehicles listed on line 8b, check
+sold. Find the number of months of use in the Partial-Period             box 8a.
+Tax Tables, later (the number of months is shown in
+parentheses at the top of the table next to each month).                     If you checked box 8a and vehicles that you previously
+                                                                         listed as suspended on the prior tax period’s Form 2290
+ 1. For the vehicle that was destroyed, stolen, or sold,                 exceeded the mileage use limit, you must list on line 8b the
+    enter the tax previously reported on Form 2290,                      VINs of the vehicles listed as suspended in the prior period
+    line 4 . . . . . . . . . . . . . . . . . . . . . . . . . . . .   $   and then used for 5,000 miles or more during the period
+ 2. Partial-period tax. On the Partial-Period Tax Tables,                (7,500 miles or more for agricultural vehicles). You must
+    later, find where the taxable gross weight category                  report the tax for these vehicles on a separate Form 2290 for
+    and months of use meet and enter the tax here . .                $   the prior tax period and pay the tax. For more information,
+ 3. Credit. Subtract line 2 from line 1. Enter here and on               see Suspended vehicles exceeding the mileage use limit,
+    Form 2290, line 5 . . . . . . . . . . . . . . . . . . . . .      $
+                                                                         later. Attach a separate sheet if needed to list the VINs for
+                                                                         line 8b.
+   The credit for each vehicle must be calculated separately.            Line 9
+Vehicle used less than the mileage use limit. If the tax                 If in the prior period, Form 2290, line 7, was completed and
+has been paid for a period on a vehicle that is used 5,000               the tax-suspended vehicles were sold or otherwise
+miles or less (7,500 miles or less for agricultural vehicles), the       transferred, complete line 9.
+person who paid the tax may make a claim for the credit.
+                                                                         Sales. If you sell a vehicle while under suspension, a
+When to make a claim. For a vehicle that was destroyed,                  statement must be given to the buyer and must show:
+stolen, or sold before June 1, a credit for tax paid can be              • The seller’s name, address, and EIN;
+claimed on the next Form 2290 filed or a refund of tax paid              • VIN;
+can be claimed on Form 8849.                                             • Date of the sale;
+Instructions for Form 2290 (Rev. 7-2026)                                                                                                      7
+• Odometer reading at the beginning of the period;                  production or in any way to the conduct of a farm. Activities
+• Odometer reading at the time of sale; and                         that qualify include cultivating the soil, raising or harvesting
+• The buyer’s name, address, and EIN.                               any agricultural or horticultural commodity, clearing land,
+The buyer must attach this statement to Form 2290 and file          repairing fences and farm buildings, building terraces or
+the return by the date shown in the table under When To File,       irrigation ditches, cleaning tools or farm machinery, and
+earlier.                                                            painting. But a vehicle will not be considered used for farming
+   If, after the sale, the use of the vehicle exceeds the           purposes if used in connection with operations such as
+mileage use limit (including the highway mileage recorded on        canning, freezing, packaging, or other processing operations.
+the vehicle by the former owner) for the period, and the
+former owner has provided the required statement, the new           How To Pay the Tax
+owner is liable for the tax on the vehicle. If the former owner     There are four methods to pay the tax.
+hasn’t furnished the required statement to the new owner, the
+former owner is also liable for the tax for that period. See
+                                                                    • Electronic funds withdrawal (direct debit) if filing
+                                                                    electronically.
+Suspended vehicles exceeding the mileage use limit below.
+Also, see Used vehicles, earlier.
+                                                                    • Electronic Federal Tax Payment System (EFTPS).
+                                                                    • Credit or debit card payment.
+Suspended vehicles exceeding the mileage use limit.                 • Check or money order using the payment voucher.
+Once a suspended vehicle exceeds the mileage use limit, the
+                                                                       You must pay the tax in full with your Form 2290.
+tax becomes due. Mileage use limit means the use of a
+vehicle on public highways 5,000 miles or less (7,500 miles         Electronic funds withdrawal (direct debit). If you are
+or less for agricultural vehicles). The mileage use limit applies   filing Form 2290 electronically, you can authorize a direct
+to the total mileage a vehicle is used during a period,             debit to make your payment. For more information on e-file,
+regardless of the number of owners.                                 visit the IRS website at IRS.gov/e-File-Providers/e-File-
+    Figure the tax on Form 2290, page 2, based on the month         Form-2290.
+the vehicle was first used in the tax period. Report the tax on          If you make your payment using direct debit, don’t include
+Form 2290, line 2. Check the Amended Return box on page 1           the payment voucher.
+and to the right of “Amended Return” write the month in which
+                                                                    Electronic Federal Tax Payment System (EFTPS). Using
+the mileage use limit was exceeded. Don’t complete Form
+                                                                    EFTPS is voluntary, but you must enroll in EFTPS before you
+2290, Part II, unless you are reporting other tax-suspended
+                                                                    can use it. To get more information or to enroll in EFTPS, visit
+vehicles (designated by category W) in addition to the
+                                                                    the EFTPS website at EFTPS.gov or call 800-555-4477 (24
+previously tax-suspended vehicle(s) that exceeded the
+                                                                    hours a day, 7 days a week).
+mileage use limit. File the amended Form 2290 and Schedule
+1 by the last day of the month following the month in which             If you make your payment using EFTPS, don’t include the
+the mileage use limit was exceeded.                                 payment voucher and make sure to check the EFTPS box on
+                                                                    line 6 of Form 2290. If filing a paper Form 2290, mail Form
+Agricultural vehicles. An agricultural vehicle is any               2290 to the address for filing returns without payment due
+highway motor vehicle that is:                                      under Where To File, earlier.
+   1. Used (or expected to be used) primarily for farming              Caution: EFTPS does not process payments from
+purposes, and                                                       international financial institutions. For checks or money
+   2. Registered (under state laws) as a highway motor              orders drawn from an international financial institution, see
+vehicle used for farming purposes for the entire period. A          International payments under Check or money order, later.
+special tag or license plate identifying the vehicle as used for       Paying on time. For EFTPS payments to be on time, you
+farming isn’t required for it to be considered an agricultural      must submit the payment by 8:00 p.m. Eastern time the day
+vehicle.                                                            before the date the payment is due.
+   A vehicle is used primarily for farming purposes if more         Credit or debit card. To pay with a credit or debit card, go
+than half of the vehicle’s use (based on mileage) during the        to IRS.gov/PayByCard. A convenience fee is charged by
+period is for farming purposes (defined below).                     these service providers.
+   Don’t take into account the number of miles the vehicle is           If you make your payment using a credit or debit card,
+used on the farm when determining if the 7,500-mile limit on        don’t include the payment voucher and make sure to check
+the public highways has been exceeded. Keep accurate                the Credit or debit card box on line 6 of Form 2290. If filing a
+records of the miles that a vehicle is used on a farm.              paper Form 2290, mail Form 2290 to the address for filing
+                                                                    returns without payment due under Where To File, earlier.
+   Farming purposes means the transporting of any farm
+commodity to or from a farm, or the use directly in agricultural    Check or money order. If you use this method, you must
+production.                                                         also complete the payment voucher. See Payment voucher,
+   Farm commodity means any agricultural or horticultural           later.
+commodity, feed, seed, fertilizer, livestock, bees, poultry,        • Don’t send cash. Make your check or money order payable
+fur-bearing animals, or wildlife. A farm commodity doesn’t          to “United States Treasury.” Write your name, address, EIN,
+include a commodity that has been changed by a processing           “Form 2290,” and the date (as entered in box 3 of the
+operation from its raw or natural state.                            payment voucher) on your payment.
+                                                                    • Detach the voucher and send it with Form 2290, both
+   Example. Juice extracted from fruits or vegetables isn’t a       copies of Schedule 1, and your payment. If you filed
+farm commodity for purposes of the suspension of tax on             electronically, don’t send Form 2290 and Schedule 1 with the
+agricultural vehicles.                                              payment voucher. See Where To File, earlier.
+   A vehicle is considered used for farming purposes if it is       • Don’t staple your payment to the voucher or Form 2290.
+used in an activity that contributes to direct agricultural
+
+8                                                                                        Instructions for Form 2290 (Rev. 7-2026)
+  International payments. If you are sending a check or          Note: If the state receives your application for registration of
+money order drawn from an international financial institution,   your highway motor vehicle during the months of July,
+see Where To File, earlier.                                      August, or September, you may provide the immediately
+  Caution: If you are using a PDS, use the address of the        previous tax period’s approved Schedule 1 that was returned
+Ogden Processing Center found at IRS.gov/                        to you by the IRS as proof of payment. Remember to file
+PDSstreetAddresses.                                              Form 2290 for the current period by the due date of the
+  Payment voucher. Complete Form 2290-V, Payment                 return. See Regulations section 41.6001-2(b)(4).
+Voucher. If you have your Form 2290 prepared by a third             No proof of payment is required for a recently purchased
+party, provide this payment voucher to the return preparer.      new or used vehicle if you present the state a copy of the bill
+Box 1. Enter your EIN. If you don’t have an EIN, see             of sale showing that the vehicle was purchased within the last
+Employer Identification Number (EIN), earlier.                   60 days. However, you must file a return and pay any tax due.
+                                                                 See When To File, earlier.
+Box 2. Enter the amount you are paying with Form 2290.
+Box 3. Enter the same date that you entered on Form 2290,            A limited number of states have agreed to participate in an
+Part I, line 1.                                                  alternate proof of payment program with the IRS. In those
+                                                                 states, the Department of Motor Vehicles (DMV) may forward
+Box 4. Enter your name and address exactly as shown on           your return to the IRS if certain requirements are met. If you
+Form 2290. Print your name clearly.                              give your Form 2290 (with voucher and payment) to your
+                                                                 DMV to be forwarded to the IRS, no further proof of payment
+Schedule 1 (Form 2290)                                           is needed to register your vehicle. Contact your local DMV to
+                                                                 see if your state participates in this program.
+Complete and file both copies of Schedule 1. The second
+copy will be stamped and returned to you for use as proof of        If you give the DMV your Form 2290 to forward, your return
+payment. Your return may be rejected if Schedule 1 isn’t         isn’t considered filed until the IRS receives it. You are
+attached to Form 2290.                                           responsible for any penalties or interest if the return is filed
+   E-file. If Form 2290 is filed electronically, a copy of       late or lost by the DMV.
+Schedule 1 with an IRS watermark will be sent to the ERO,
+                                                                 Part II. Enter by category the VIN of each vehicle for which
+transmitter, and/or ISP electronically. Ask the ERO,
+                                                                 you are reporting tax. Failure to include the full VIN may
+transmitter, and/or ISP for the original electronic copy of
+                                                                 prevent you from registering your vehicle with the state.
+Schedule 1.
+
+Note: If you want a copy of a prior-period Schedule 1            Schedule 1 (Form 2290), Consent to Disclosure
+returned, you must send a written request to:                    of Tax Information
+                                                                 The IRS will share information reported on Form 2290 and
+    Internal Revenue Service                                     Schedule 1. The information shared includes the VINs for all
+    7940 Kentucky Drive                                          vehicles reported on Schedule 1 and verification that you
+    Florence, KY 41042-2915                                      paid the tax reported on Form 2290, line 6. This information
+                                                                 will be shared with the Department of Transportation, U.S.
+Name and address. Enter your name and address on                 Customs and Border Protection, and state DMVs. The IRS
+Schedule 1 exactly as shown on Form 2290. See Name and           needs your consent to release this information. If you agree
+Address, earlier. Make sure the EIN is also the same as that     to have the information released, please sign and date the
+entered on page 1 of Form 2290.                                  consent.
+  Month of first use. Enter the same date as that entered
+on Form 2290, Part I, line 1, in the space for Month of first    Third Party Designee
+use.                                                             If you want to allow an employee of your business, a return
+Part I. Complete as follows.                                     preparer, or other third party to discuss your Form 2290 with
+• Enter on line a the total number of vehicles reported on       the IRS, check the Yes box in the Third Party Designee
+Form 2290, page 2.                                               section of Form 2290. Also, enter the designee’s name,
+• Enter on line b the total number of taxable vehicles on        phone number, and any five digits that person chooses as
+which the tax is suspended, reported on Form 2290, page 2,       their personal identification number (PIN). The authorization
+column (3), category W.                                          applies only to the tax return on which it appears.
+• Enter on line c the total number of taxable vehicles
+(subtract line b from line a).                                      By checking the Yes box, you are authorizing the IRS to
+                                                                 speak with the designee to answer any questions relating to
+Proof of payment for state registration and entry into           the information reported on Form 2290. You are also
+the United States. Generally, states will require verification   authorizing the designee to:
+of payment of the tax for any taxable vehicle before they will   • Exchange information concerning Form 2290 with the IRS;
+register the vehicle. Use the stamped copy of Schedule 1 as      and
+proof of payment when registering vehicles with the state.       • Request and receive written tax return information relating
+    U.S. Customs and Border Protection also requires this        to Form 2290, including copies of notices, correspondence,
+proof of payment for entering a Canadian or Mexican vehicle      and account transcripts.
+into the United States.
+                                                                    You aren’t authorizing the designee to bind you to anything
+    If you don’t have the stamped copy, you may use a            (including additional tax liability) or otherwise represent you
+photocopy of the Form 2290 (with the Schedule 1 attached)        before the IRS. If you want to expand the designee’s
+filed with the IRS and a photocopy of both sides of the          authority, see Pub. 947, Practice Before the IRS and Power of
+canceled check as proof of payment.                              Attorney.
+
+Instructions for Form 2290 (Rev. 7-2026)                                                                                         9
+   The authorization will automatically expire 1 year from the      accurate records of the number of miles it is driven on a farm.
+due date (without regard to extensions) for filing your Form        See Part II, earlier.
+2290. If you or your designee wants to revoke this
+authorization, send a written statement of revocation to:
+                                                                    How To Get Tax Help
+     Internal Revenue Service                                       If you have questions about a tax issue, need help preparing
+     7940 Kentucky Drive                                            your tax return, or want to download free publications, forms,
+     Florence, KY 41042-2915                                        or instructions, go to IRS.gov to find resources that can help
+                                                                    you right away. Please note that the information below is
+See Pub. 947 for more information.                                  general tax information and doesn’t necessarily apply to
+                                                                    Form 2290 but may still be helpful to you. If you need
+Signature                                                           additional information, go to Trucking Tax Center at IRS.gov.
+Sign the return. Returns filed without a signature will be sent     Tax reform. Tax reform legislation impacting federal taxes,
+back to you for signing. An unsigned return isn’t considered        credits, and deductions was enacted in P.L. 119-21,
+filed.                                                              commonly known as the One Big Beautiful Bill Act, on July 4,
+Paid Preparer Use Only                                              2025. Go to IRS.gov/OBBB for more information and updates
+                                                                    on how this legislation affects your taxes.
+A paid preparer must sign Form 2290 and provide the
+information in the Paid Preparer Use Only section at the end        Preparing and filing your tax return. After receiving all
+of the form if the preparer was paid to prepare the form and        your wage and earnings statements (Forms W-2, W-2G,
+isn’t an employee of the filing entity. The preparer must give      1099-R, 1099-MISC, 1099-NEC, etc.); unemployment
+you a copy of the form in addition to the copy to be filed with     compensation statements (by mail or in a digital format) or
+the IRS. If you are a paid preparer, enter your preparer tax        other government payment statements (Form 1099-G); and
+identification number (PTIN) in the space provided. Include         interest, dividend, and retirement statements from banks and
+your complete address. If you work for a firm, you must also        investment firms (Forms 1099), you have several options to
+enter the firm’s name and the EIN of the firm. However, you         choose from to prepare and file your tax return. You can
+can’t use the PTIN of the tax preparation firm in place of your     prepare the tax return yourself, see if you qualify for free tax
+PTIN. You can apply for a PTIN online or by filing Form W-12,       preparation, or hire a tax professional to prepare your return.
+IRS Paid Preparer Tax Identification Number (PTIN)                  Free options for tax preparation. Your options for
+Application and Renewal. For more information about                 preparing and filing your return online or in your local
+applying for a PTIN online, visit the IRS website at IRS.gov/       community, if you qualify, include the following.
+PTIN.
+                                                                    • Free File. This program lets you prepare and file your
+Recordkeeping                                                       federal individual income tax return for free using
+                                                                    brand-name tax-preparation-and-filing software or Free File
+Keep records for all taxable highway vehicles registered in
+                                                                    fillable forms. However, state tax preparation may not be
+your name for at least 3 years after the date the tax is due or
+                                                                    available through Free File. Go to IRS.gov/FreeFile to see if
+paid, whichever is later. They must be available at all times
+                                                                    you qualify for free online federal tax preparation, e-filing, and
+for inspection by the IRS. Also, keep copies of all returns and
+                                                                    direct deposit or payment options.
+schedules you have filed. Keep your records even if a vehicle
+is registered in your name for only a portion of a period. If the
+                                                                    • VITA. The Volunteer Income Tax Assistance (VITA)
+                                                                    program offers free tax help to people with low-to-moderate
+tax is suspended on a highway motor vehicle for a period
+                                                                    incomes, persons with disabilities, and
+because its use on public highways during the period didn’t
+                                                                    limited-English-speaking taxpayers who need help preparing
+exceed 5,000 miles (7,500 miles for agricultural vehicles), the
+                                                                    their own tax returns. Go to IRS.gov/VITA, download the free
+registrant must keep the records at least 3 years after the end
+                                                                    IRS2Go app, or call 800-906-9887 for information on free tax
+of the period to which the suspension applies.
+                                                                    return preparation.
+    Records for each vehicle should show all of the following       • TCE. The Tax Counseling for the Elderly (TCE) program
+information.                                                        offers free tax help for all taxpayers, particularly those who
+    1. A detailed description of the vehicle, including the VIN.    are 60 years of age and older. TCE volunteers specialize in
+                                                                    answering questions about pensions and retirement-related
+    2. The weight of loads carried by the vehicle in the same       issues unique to seniors. Go to IRS.gov/TCE, or download
+form as required by any state in which the vehicle is               the free IRS2Go app for information on free tax return
+registered or required to be registered.                            preparation.
+    3. The date you acquired the vehicle and the name and           • MilTax. Members of the U.S. Armed Forces and qualified
+address of the person from whom you acquired it.                    veterans may use MilTax, a free tax service offered by the
+    4. The first month of each period in which a taxable use        Department of Defense through Military OneSource. For
+occurred and any prior month in which the vehicle was used          more information, go to MilitaryOneSource
+in the period while registered in your name, with proof that the    (MilitaryOneSource.mil/MilTax).
+prior use wasn’t a taxable use.                                          Also, the IRS offers Free File Fillable Forms, which can be
+    5. The date the vehicle was sold or transferred and the         completed online and then filed electronically regardless of
+name and address of the purchaser or transferee. If it wasn’t       income.
+sold, the records must show how and when you disposed of            Using online tools to help prepare your return. Go to
+it.                                                                 IRS.gov/Tools for the following.
+    6. If the tax is suspended for a vehicle, keep a record of      • The Earned Income Tax Credit Assistant (IRS.gov/
+actual highway mileage. For an agricultural vehicle, keep           EITCAssistant) determines if you’re eligible for the earned
+                                                                    income credit (EITC).
+
+10                                                                                       Instructions for Form 2290 (Rev. 7-2026)
+• The Online EIN Application (IRS.gov/EIN) helps you get an          The following IRS YouTube channels provide short,
+employer identification number (EIN) at no cost.                  informative videos on various tax-related topics in English
+• The Tax Withholding Estimator (IRS.gov/W4App) makes it          and ASL.
+easier for you to estimate the federal income tax you want        • Youtube.com/irsvideos.
+your employer to withhold from your paycheck. This is tax         • Youtube.com/irsvideosASL.
+withholding. See how your withholding affects your refund,
+                                                                  Over-the-Phone Interpreter (OPI) Service. The IRS offers
+take-home pay, or tax due.
+                                                                  the OPI Service to taxpayers needing language
+• The Sales Tax Deduction Calculator (IRS.gov/SalesTax)           interpretation. The OPI Service is available at Taxpayer
+figures the amount you can claim if you itemize deductions on
+                                                                  Assistance Centers (TACs), most IRS offices, and every
+Schedule A (Form 1040).
+                                                                  VITA/TCE return site. This service is available in Spanish,
+        Getting answers to your tax questions. On                 Mandarin, Cantonese, Korean, Vietnamese, Russian, and
+        IRS.gov, you can get up-to-date information on            Haitian Creole.
+        current events and changes in tax law.
+                                                                  Accessibility Helpline available for taxpayers with disa-
+• IRS.gov/Help: A variety of tools to help you get answers to     bilities. Taxpayers who need information about accessibility
+some of the most common tax questions.                            services can call 833-690-0598. The Accessibility Helpline
+• IRS.gov/ITA: The Interactive Tax Assistant, a tool that will    can answer questions related to current and future
+ask you questions and, based on your input, provide answers       accessibility products and services available in alternative
+on a number of tax law topics.                                    media formats (for example, braille-ready, large print, audio,
+• IRS.gov/Forms: Find forms, instructions, and publications.      etc.). The Accesibility Helpline does not have access to your
+You will find details on the most recent tax changes and          IRS account. For help with tax law, refunds, or
+interactive links to help you find answers to your questions.     account-related issues, go to IRS.gov/LetUsHelp.
+• You may also be able to access tax law information in your      Alternative media preference. Form 9000, Alternative
+e-filing software.
+                                                                  Media Preference, or Form 9000(SP) allows you to elect to
+                                                                  receive certain types of written correspondence in the
+Need someone to prepare your tax return? There are
+                                                                  following formats.
+various types of tax return preparers, including enrolled
+agents, certified public accountants (CPAs), accountants,         • Standard Print.
+and many others who don’t have professional credentials. If       • Large Print.
+you choose to have someone prepare your tax return, choose        • Braille.
+that preparer wisely. A paid tax preparer is:                     • Audio (MP3).
+• Primarily responsible for the overall substantive accuracy      • Plain Text File (TXT).
+of your return,                                                   • Braille-Ready File (BRF).
+• Required to sign the return, and                                Disasters. Go to Disaster Assistance and Emergency Relief
+• Required to include their preparer tax identification number    for Individuals and Businesses to review the available
+(PTIN).                                                           disaster tax relief.
+         Although the tax preparer always signs the return,       Getting tax forms and publications. Go to IRS.gov/Forms
+  !      you’re ultimately responsible for providing all the      to view, download, or print all of the forms, instructions, and
+CAUTION information required for the preparer to accurately       publications you may need. Or you can go to IRS.gov/
+prepare your return. Anyone paid to prepare tax returns for       OrderForms to place an order.
+others should have a thorough understanding of tax matters.
+                                                                  Mobile-friendly forms. You’ll need an IRS Online Account
+For more information on how to choose a tax preparer, go to
+                                                                  (OLA) to complete mobile-friendly forms that require
+Tips for Choosing a Tax Preparer on IRS.gov.
+                                                                  signatures. You’ll have the option to submit your form(s)
+Employers can register to use Business Services On-               online or download a copy for mailing. You’ll need scans of
+line. The Social Security Administration (SSA) offers online      your documents to support your submission. Go to IRS.gov/
+service at SSA.gov/employer for fast, free, and secure online     MobileFriendlyForms for more information.
+W-2 filing options to CPAs, accountants, enrolled agents, and     Getting tax publications and instructions in eBook for-
+individuals who process Forms W-2, Wage and Tax                   mat. You can also download and view popular tax
+Statement; and Forms W-2c, Corrected Wage and Tax                 publications and instructions (including the Instructions for
+Statement.                                                        Form 1040) on mobile devices as eBooks at IRS.gov/eBooks.
+Business tax account. If you are a sole proprietor, a                IRS eBooks have been tested using Apple’s iBooks for
+partnership, an S corporation, a C corporation, or a              iPad. Our eBooks haven’t been tested on other dedicated
+single-member limited liability company (LLC), you can view       eBook readers, and eBook functionality may not operate as
+your tax information on record with the IRS and do more with      intended.
+a business tax account. Go to IRS.gov/BusinessAccount for         Access your online account (individual taxpayers only).
+more information.                                                 Go to IRS.gov/Account to securely access information about
+IRS social media. Go to IRS.gov/SocialMedia to see the            your federal tax account.
+various social media tools the IRS uses to share the latest       • View the amount you owe and a breakdown by tax year.
+information on tax changes, scam alerts, initiatives, products,   • See payment plan details or apply for a new payment plan.
+and services. At the IRS, privacy and security are our highest    • Make a payment or view 5 years of payment history and
+priority. We use these tools to share public information with     any pending or scheduled payments.
+you. Don’t post your social security number (SSN) or other        • Access your tax records including key data from your most
+confidential information on social media sites. Always protect    recent tax return, and transcripts.
+your identity when using any social networking site.              • View digital copies of select notices from the IRS.
+
+Instructions for Form 2290 (Rev. 7-2026)                                                                                        11
+• Approve or reject authorization requests from tax                 • IRS Direct Pay: Pay taxes from your bank account. It’s free
+professionals.                                                      and secure, and no sign-in is required. You can change or
+                                                                    cancel within two days of the scheduled payment.
+Get a transcript of your tax return. With an online
+account, you can access a variety of information to help you        • Debit or Credit Card or Digital Wallet: Choose an approved
+                                                                    payment processor to pay online or by phone.
+during the filing season. You can get a transcript, review your
+most recently filed tax return, and get your adjusted gross         • Electronic Funds Withdrawal: Schedule a payment when
+                                                                    filing your federal taxes using tax return preparation software
+income. Create or access your online account at IRS.gov/
+                                                                    or through a tax professional.
+Account.
+                                                                    • Electronic Federal Tax Payment System: This is the best
+Tax Pro Account. This tool lets your tax professional submit        option for businesses. Enrollment is required.
+an authorization request to access your individual taxpayer         • Check or Money Order: Mail your payment to the address
+IRS OLA. For more information, go to IRS.gov/                       listed on the notice or instructions.
+TaxProAccount.                                                      • Cash: You may be able to pay your taxes with cash at a
+Using direct deposit. The safest and easiest way to receive         participating retail store.
+a tax refund is to e-file and choose direct deposit, which          • Same-Day Wire: You may be able to do same-day wire
+securely and electronically transfers your refund directly into     from your financial institution. Contact your financial
+your financial account. Direct deposit also avoids the              institution for availability, cost, and time frames.
+possibility that your check could be lost, stolen, destroyed, or    Note: The IRS uses the latest encryption technology to
+returned undeliverable to the IRS. Eight in 10 taxpayers use        ensure that the electronic payments you make online, by
+direct deposit to receive their refunds. If you don’t have a        phone, or from a mobile device using the IRS2Go app are
+bank account, go to IRS.gov/DirectDeposit for more                  safe and secure. Paying electronically is quick and easy.
+information on where to find a bank or credit union that can
+open an account online.                                             What if I can’t pay now? Go to IRS.gov/Payments for more
+                                                                    information about your options.
+Reporting and resolving tax-related identity theft is-
+sues.
+                                                                    • Apply for an online payment agreement (IRS.gov/OPA) to
+                                                                    meet your tax obligation in monthly installments if you can’t
+• Tax-related identity theft happens when someone steals            pay your taxes in full today. Once you complete the online
+your personal information to commit tax fraud. Your taxes can       process, you will receive immediate notification of whether
+be affected if your SSN is used to file a fraudulent return or to   your agreement has been approved.
+claim a refund or credit.
+                                                                    • Use the Offer in Compromise Pre-Qualifier to see if you
+• The IRS doesn’t initiate contact with taxpayers by email,         can settle your tax debt for less than the full amount you owe.
+text messages (including shortened links), telephone calls, or      For more information on the Offer in Compromise program,
+social media channels to request or verify personal or              go to IRS.gov/OIC.
+financial information. This includes requests for personal
+identification numbers (PINs), passwords, or similar                Filing an amended return. Go to IRS.gov/Form1040X for
+information for credit cards, banks, or other financial             information and updates.
+accounts.                                                           Checking the status of your amended return. Go to
+• Go to IRS.gov/IdentityTheft, the IRS Identity Theft Central       IRS.gov/WMAR to track the status of Form 1040-X amended
+webpage, for information on identity theft and data security        returns.
+protection for taxpayers, tax professionals, and businesses. If
+your SSN has been lost or stolen or you suspect you’re a                    It can take up to 3 weeks from the date you filed your
+victim of tax-related identity theft, you can learn what steps        !     amended return for it to show up in our system, and
+                                                                    CAUTION processing it can take up to 16 weeks.
+you should take.
+• Get an Identity Protection PIN (IP PIN). IP PINs are
+six-digit numbers assigned to taxpayers to help prevent the         Understanding an IRS notice or letter you’ve received.
+misuse of their SSNs on fraudulent federal income tax               Go to IRS.gov/Notices to find additional information about
+returns. When you have an IP PIN, it prevents someone else          responding to an IRS notice or letter.
+from filing a tax return with your SSN. To learn more, go to        IRS Document Upload Tool. You may be able to use the
+IRS.gov/IPPIN.                                                      Document Upload Tool to respond digitally to eligible IRS
+Ways to check on the status of your refund.                         notices and letters by securely uploading required
+• Go to IRS.gov/Refunds.                                            documents online through IRS.gov. For more information, go
+• Download the official IRS2Go app to your mobile device to         to IRS.gov/DUT.
+check your refund status.                                           Schedule LEP. You can use Schedule LEP (Form 1040),
+• Call the automated refund hotline at 800-829-1954.                Request for Change in Language Preference, to state a
+         The IRS can’t issue refunds before mid-February for        preference to receive notices, letters, or other written
+         returns that claimed the EITC or the additional child      communications from the IRS in an alternative language. You
+     !
+CAUTION tax credit (ACTC). This applies to the entire refund,       may not immediately receive written communications in the
+not just the portion associated with these credits.                 requested language. The IRS’s commitment to LEP
+                                                                    taxpayers is part of a multi-year timeline that began providing
+Making a tax payment. The IRS recommends paying                     translations in 2023. You will continue to receive
+electronically whenever possible. Options to pay                    communications, including notices and letters in English until
+electronically are included in the list below. Payments of U.S.     they are translated to your preferred language.
+tax must be remitted to the IRS in U.S. dollars. Digital assets     Contacting your local IRS office. Keep in mind, many
+are not accepted. Go to IRS.gov/Payments to make a                  questions can be answered on IRS.gov without visiting a
+payment using any of the following options.                         TAC. Go to IRS.gov/LetUsHelp for the topics people ask
+
+
+12                                                                                      Instructions for Form 2290 (Rev. 7-2026)
+about most. If you still need help, TACs provide tax help when     www.TaxpayerAdvocate.IRS.gov/Taxpayer-Rights for more
+a tax issue can’t be handled online or by phone. All TACs          information about the rights, what they mean to you, and how
+now provide service by appointment so you’ll know in               they apply to specific situations you may encounter with the
+advance that you can get the service you need without long         IRS. TAS strives to protect taxpayer rights and ensure the IRS
+wait times. Before you visit, go to IRS.gov/TACLocator to find     is administering the tax law in a fair and equitable way.
+the nearest TAC and to check hours, available services, and
+appointment options. Or, on the IRS2Go app, under the Stay         Privacy Act and Paperwork Reduction Act Notice. We
+Connected tab, choose the Contact Us option and click on           ask for the information on this form to carry out the Internal
+“Local Offices.”                                                   Revenue laws of the United States. Section 4481 requires
+   ————————————————————————                                        that the use of certain types of highway motor vehicles be
+                                                                   taxed. Form 2290 is used to determine the amount of tax you
+   Below is a message from the Taxpayer Advocate Service,          owe. Sections 6011 and 6109 require you to provide the
+an independent organization established by Congress.               requested information, including your identifying number.
+                                                                   Routine uses of this information include giving it to the
+The Taxpayer Advocate Service (TAS) Is Here To                     Department of Justice for civil and criminal litigation, and to
+Help You                                                           cities, states, the District of Columbia, and U.S.
+What Is the Taxpayer Advocate Service?                             commonwealths and territories for use in administering their
+                                                                   tax laws. We may also disclose this information to other
+The Taxpayer Advocate Service (TAS) is an independent              countries under a tax treaty, to federal and state agencies to
+organization within the Internal Revenue Service (IRS). TAS        enforce federal nontax criminal laws, or to federal law
+helps taxpayers resolve problems with the IRS, makes               enforcement and intelligence agencies to combat terrorism.
+administrative and legislative recommendations to prevent or       Failure to provide this information in a timely manner, or
+correct the problems, and protects taxpayer rights. We work        providing false information, may subject you to penalties.
+to ensure that every taxpayer is treated fairly and that you          You aren’t required to provide the information requested
+know and understand your rights under the Taxpayer Bill of         on a form that is subject to the Paperwork Reduction Act
+Rights. We are Your Voice at the IRS.                              unless the form displays a valid OMB control number. Books
+                                                                   or records relating to a form or its instructions must be
+How Can TAS Help Me?                                               retained as long as their contents may become material in the
+                                                                   administration of any Internal Revenue law. Generally, tax
+TAS can help you resolve problems that you haven’t been            returns and return information are confidential, as required by
+able to resolve with the IRS on your own. Always try to            section 6103.
+resolve your problem with the IRS first, but if you can’t, then
+come to TAS. Our services are free.                                   The time needed to complete and file Form 2290 and
+• TAS helps all taxpayers (and their representatives),             Schedule 1 will vary depending on individual circumstances.
+including individuals, businesses, and exempt organizations.       The estimated average time is Recordkeeping, 9 hr., 19
+You may be eligible for TAS help if your IRS problem is            min.; Learning about the law or the form, 1 hr., 42 min.;
+causing financial difficulty, if you’ve tried and been unable to   Preparing, copying, assembling, and sending the form
+resolve your issue with the IRS, or if you believe an IRS          to the IRS, 5hr., 31 min.
+system, process, or procedure just isn’t working as it should.       We welcome your comments and suggestions. You can
+• To get help any time with general tax topics, visit              send us comments through IRS.gov/FormComments. Or you
+www.TaxpayerAdvocate.IRS.gov. The site can help you with           can write to:
+common tax issues and situations, such as what to do if you
+make a mistake on your return or if you get a notice from the          Internal Revenue Service
+IRS.                                                                   Tax Forms and Publications
+• TAS works to resolve large-scale (systemic) problems that            1111 Constitution Ave. NW, IR-6526
+affect many taxpayers. You can report systemic issues at               Washington, DC 20224
+www.IRS.gov/SAMS. (Be sure not to include any personal
+identifiable information.)                                         Don’t send Form 2290 to this address. Instead, see Where To
+                                                                   File, earlier.
+How Do I Contact TAS?
+                                                                      Although we can’t respond individually to each comment
+TAS has offices in every state, the District of Columbia, and      received, we do appreciate your feedback and will consider
+Puerto Rico. To find your local advocate’s number:                 your comments as we revise our tax forms, instructions, and
+• Go to www.TaxpayerAdvocate.IRS.gov/Contact-Us.                   publications.
+• Check your local directory, or
+• Call TAS toll free at 877-777-4778.
+
+What Are My Rights as a Taxpayer?
+The Taxpayer Bill of Rights describes ten basic rights that all
+taxpayers have when dealing with the IRS. Go to
+
+
+
+
+Instructions for Form 2290 (Rev. 7-2026)                                                                                        13
+                              Partial-Period Tax Tables (for vehicles first used after July of the period)
+
+• Find the category line for the vehicle in Table I or Table II. The categories are listed in the Tax Computation table on Form
+2290, page 2.
+• Find the month the vehicle was first used on public highways.
+• Read down the column. The amount where the category line and the month column meet is the tax due.
+• Enter the amount on Form 2290, page 2, column (2).
+   Table I    Vehicles Except Logging (enter in column (2)(a))
+ CATEGORY      AUG (11)      SEP (10)     OCT (9)     NOV (8)       DEC (7)   JAN (6)   FEB (5)   MAR (4)   APR (3)   MAY (2)   JUNE (1)
+     A             $ 91.67    $ 83.33     $ 75.00         $ 66.67   $ 58.33   $ 50.00   $ 41.67   $ 33.33   $ 25.00   $ 16.67     $ 8.33
+     B             111.83     101.67        91.50           81.33     71.17     61.00     50.83     40.67     30.50     20.33     10.17
+     C             132.00     120.00      108.00            96.00     84.00     72.00     60.00     48.00     36.00     24.00     12.00
+     D             152.17     138.33      124.50          110.67      96.83     83.00     69.17     55.33     41.50     27.67     13.83
+     E             172.33     156.67      141.00          125.33    109.67      94.00     78.33     62.67     47.00     31.33     15.67
+     F             192.50     175.00      157.50          140.00    122.50    105.00      87.50     70.00     52.50     35.00     17.50
+     G             212.67     193.33      174.00          154.67    135.33    116.00      96.67     77.33     58.00     38.67     19.33
+     H             232.83     211.67      190.50          169.33    148.17    127.00    105.83      84.67     63.50     42.33     21.17
+     I             253.00     230.00      207.00          184.00    161.00    138.00    115.00      92.00     69.00     46.00     23.00
+     J             273.17     248.33      223.50          198.67    173.83    149.00    124.17      99.33     74.50     49.67     24.83
+     K             293.33     266.67      240.00          213.33    186.67    160.00    133.33    106.67      80.00     53.33     26.67
+     L             313.50     285.00      256.50          228.00    199.50    171.00    142.50    114.00      85.50     57.00     28.50
+     M             333.67     303.33      273.00          242.67    212.33    182.00    151.67    121.33      91.00     60.67     30.33
+     N             353.83     321.67      289.50          257.33    225.17    193.00    160.83    128.67      96.50     64.33     32.17
+     O             374.00     340.00      306.00          272.00    238.00    204.00    170.00    136.00    102.00      68.00     34.00
+     P             394.17     358.33      322.50          286.67    250.83    215.00    179.17    143.33    107.50      71.67     35.83
+     Q             414.33     376.67      339.00          301.33    263.67    226.00    188.33    150.67    113.00      75.33     37.67
+     R             434.50     395.00      355.50          316.00    276.50    237.00    197.50    158.00    118.50      79.00     39.50
+     S             454.67     413.33      372.00          330.67    289.33    248.00    206.67    165.33    124.00      82.67     41.33
+     T             474.83     431.67      388.50          345.33    302.17    259.00    215.83    172.67    129.50      86.33     43.17
+     U             495.00     450.00      405.00          360.00    315.00    270.00    225.00    180.00    135.00      90.00     45.00
+     V             504.17     458.33      412.50          366.67    320.83    275.00    229.17    183.33    137.50      91.67     45.83
+
+
+   Table II   Logging Vehicles (enter in column (2)(b))
+
+     A             $ 68.75    $ 62.49     $ 56.25         $ 50.00   $ 43.74   $ 37.50   $ 31.25   $ 24.99   $ 18.75   $ 12.50     $ 6.24
+     B               83.87      76.25       68.62           60.99     53.37     45.75     38.12     30.50     22.87     15.24       7.62
+     C               99.00      90.00       81.00           72.00     63.00     54.00     45.00     36.00     27.00     18.00       9.00
+     D             114.12     103.74        93.37           83.00     72.62     62.25     51.87     41.49     31.12     20.75     10.37
+     E             129.24     117.50      105.75            93.99     82.25     70.50     58.74     47.00     35.25     23.49     11.75
+     F             144.37     131.25      118.12          105.00      91.87     78.75     65.62     52.50     39.37     26.25     13.12
+     G             159.50     144.99      130.50          116.00    101.49      87.00     72.50     57.99     43.50     29.00     14.49
+     H             174.62     158.75      142.87          126.99    111.12      95.25     79.37     63.50     47.62     31.74     15.87
+     I             189.75     172.50      155.25          138.00    120.75    103.50      86.25     69.00     51.75     34.50     17.25
+     J             204.87     186.24      167.62          149.00    130.37    111.75      93.12     74.49     55.87     37.25     18.62
+     K             219.99     200.00      180.00          159.99    140.00    120.00      99.99     80.00     60.00     39.99     20.00
+     L             235.12     213.75      192.37          171.00    149.62    128.25    106.87      85.50     64.12     42.75     21.37
+     M             250.25     227.49      204.75          182.00    159.24    136.50    113.75      90.99     68.25     45.50     22.74
+     N             265.37     241.25      217.12          192.99    168.87    144.75    120.62      96.50     72.37     48.24     24.12
+     O             280.50     255.00      229.50          204.00    178.50    153.00    127.50    102.00      76.50     51.00     25.50
+     P             295.62     268.74      241.87          215.00    188.12    161.25    134.37    107.49      80.62     53.75     26.87
+     Q             310.74     282.50      254.25          225.99    197.75    169.50    141.24    113.00      84.75     56.49     28.25
+     R             325.87     296.25      266.62          237.00    207.37    177.75    148.12    118.50      88.87     59.25     29.62
+     S             341.00     309.99      279.00          248.00    216.99    186.00    155.00    123.99      93.00     62.00     30.99
+     T             356.12     323.75      291.37          258.99    226.62    194.25    161.87    129.50      97.12     64.74     32.37
+     U             371.25     337.50      303.75          270.00    236.25    202.50    168.75    135.00    101.25      67.50     33.75
+     V             378.12     343.74      309.37          275.00    240.62    206.25    171.87    137.49    103.12      68.75     34.37
+
+
+
+
+              14
+

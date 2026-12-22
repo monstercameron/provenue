@@ -1,0 +1,132 @@
+                                                                                                                                                  RT-6N
+                                                                                                                                                R. 10/26
+                                      Employer’s Quarterly Report Instructions                                                      Rule 73B-10.037, F.A.C.
+                                                                                                                                           Effective XX/XX
+                                                                                                                                               Page 1 of 2
+                                                                                                                                               Provisional
+
+
+Registration – If you do not have a reemployment tax account                 for help with correcting errors on quarterly reemployment reports.
+number, you are required to register to report and pay tax in Florida
+before filing the Employer’s Quarterly Report (RT-6). To register            Certification/Signature/Paid Preparer – The report must be
+online, go to floridarevenue.com/taxes/registration.                         signed by (1) the individual owner, (2) the corporate president,
+                                                                             treasurer, or other principal officer, (3) partner or
+Filing Reports – Every employer who is liable for filing quarterly           member/managing member, and/or (4) a responsible and duly
+under the Florida reemployment assistance program law must                   authorized agent of the employer. Complete the paid preparer
+complete and file the Employer’s Quarterly Report (RT-6). The                information, if applicable.
+report should cover only employment for the employer during a
+single calendar quarter. If wages are paid but no tax is due, an             Line 1 – Enter the total number of full-time and part-time employees
+Employer’s Quarterly Report (RT-6) still must be completed and               subject to this chapter who worked during or received pay for the
+filed timely.                                                                payroll period including the 12th of each month.
+
+No Employment – A registered employer who had no employees                   Line 2 – Enter the total gross wages paid (before deductions),
+or paid no wages during the quarter must still complete, sign, and           including salaries, commissions, bonuses, vacation and sick pay,
+return the Employer’s Quarterly Report (RT-6). If you need to                back pay awards, and the cash value of all remuneration paid in any
+cancel your registration, contact us.                                        medium other than cash. Tips and gratuities are wages when
+                                                                             included by the employer to meet minimum wage requirements
+Electronic Filing and Paying – The Department of Revenue                     and/or when the employee receives and reports in writing to the
+offers the convenience of using a free and secure website to file            employer $20 or more per month. Gross wages should not include
+and pay reemployment tax. If you employed 10 or more                         wage items specifically exempt per section 443.1217(2)(b)-(g),
+employees in any quarter during the State of Florida’s prior fiscal          Florida Statutes. Note that Line 2, Gross Wages, appears on both the
+year (July 1 through June 30), you are required to electronically            report and the payment coupon.
+file and pay. To enroll or get more information, go to
+floridarevenue.com/taxes/eEnroll. After you complete your                    Line 3 – Enter the amount of excess wages for this quarter. Excess
+electronic enrollment, we will send you a User ID, PIN/Password,             wages are wages exceeding $7,000 paid to each employee in a
+and instructions based on the filing/payment method you choose.              calendar year. The following should be considered when
+Once you are set up to file/pay electronically, you will not receive         determining excess wages: (1) wages reported to another state by
+paper reports from the Department. Please do not mail a paper                the same employer for an employee. See Employer’s Quarterly
+report if you file electronically.                                           Report for Out-of-State Taxable Wages (RT-6NF); (2) wages paid
+                                                                             by your predecessor during the calendar year, if you are the legal
+Due Dates – The original report must be filed and the tax due paid,          successor.
+if applicable, no later than the last day of the month following the end
+of the quarter (Penalty After Date): April 30, July 31, October 31,          Line 4 – Enter the taxable wages paid this quarter (Line 2 minus Line
+and January 31. If the last day of the month falls on a Saturday,            3), which should equal the total of all Line 13b entries.
+Sunday, or state or federal holiday, your report must be filed and the       Line 5 – Enter tax due. Multiply Line 4 by tax rate.
+tax due paid on the next business day. If you are paying
+electronically, you must initiate the payment by 5 p.m. ET and               Line 6 – If this report is past due, compute penalty of $25 for each 30
+receive a confirmation number on the business day prior to the due           days or fraction thereof that the report is delinquent (see Due Dates).
+date for your payment to be considered timely. Reports must be               Line 7 – If tax due from Line 5 is not paid by the end of the month
+electronically date stamped (submission or transmission date) on or          following the report quarter, interest is owed on tax due. Florida law
+before the “Penalty After Date” of any given quarter. Keep the               provides a floating rate of interest for late payments of taxes and
+confirmation/trace number or acknowledgement in your records. The            fees due. Interest rates, including daily rates, are updated
+Calendar of Electronic Payment Deadlines (Form DR-659) provides              semiannually on January 1 and July 1 each year and posted online
+all the payment deadlines at floridarevenue.com/forms in the                 at floridarevenue.com/taxes/rates.
+eServices section.
+                                                                             Line 8 – Enter $5 if you file and pay on time and choose to pay your
+Correcting Reports/Other Changes – Do not make corrections on                quarterly tax due in installments. This $5 fee is payable only with the
+your current Employer’s Quarterly Report (RT-6) for prior quarters.          first installment; one time per calendar year. You do not owe this fee
+Corrections to prior quarters must be done online using the eFile            if you are paying 100% of the Total Amount Due (Line 9a) now.
+and Pay website at floridarevenue.com/taxes/filepay. When you
+get to the website, select Reemployment Tax – Agent, Employer, or            Line 9a – Enter the sum of Lines 5, 6, 7, and 8. If the total is less than
+Employee Leasing and then you will log into the webpage using                $1, send the report with no payment.
+your credentials.                                                            Line 9b – Enter the total due from Line 9a on Line 9b unless you choose
+Once there, you will find the option of electronically filing an RT-8A. If   to make installment payments. If you choose installments, enter the
+you are not required to file reports electronically, corrections may be      installment amount due for this quarterly report only on Line 9b. The
+made by completing a paper Correction to Employer’s Quarterly or             following chart identifies when each installment payment is due and
+Annual Domestic Report (RT-8A), which can be downloaded at                   how each installment is calculated. The first column represents the
+floridarevenue.com/forms.                                                    filing period, the second column defines how the tax amount due
+                                                                             should be prorated for each quarter, and Column 3 identifies the
+Review the Guide to Correction to Employer’s Quarterly Report                due date for each prorated portion of the installment amount due.
+(Form RT-8A) in the eFile and Pay Information Center. Select
+“Help Guides and Videos” and scroll down to Reemployment Tax
+                                                                                                                                                             RT-6N
+                                                                                                                                                           R. 10/26
+                                                                                                                                                          Page 2 of 2
+
+                                                                                        In the absence of a written agreement or understanding with a client
+ Quarter Ending   Installment Amount On Tax Due (Line 5)    Installment Due Date(s)
+                                                                                        company, an employee leasing company must certify use of the E-
+     03/31                   1/4 of Tax Due                04/30, 07/31, 10/31, 12/31   Verify system on the first return or report filed within a calendar year.
+     06/30                   1/3 of Tax Due                07/31, 10/31, 12/31          The following definitions apply to the certification requirement:
+     09/30                   1/2 of Tax Due                10/31, 12/31                 Public Agency – Any office, department, agency, division,
+                                                                                        subdivision, political subdivision, board, bureau, commission,
+Installment payments for quarters other than this quarter must be                       authority, district, public body, body politic, state, county, city, town,
+made on an Employer’s Reemployment Tax Installment Coupon (RT-                          village, municipality, or any other separate unit of government
+6INST).                                                                                 created or established pursuant to law, and any other public or
+Line 10 – Enter each employee’s Social Security Number (nine digits                     private agency, person, partnership, corporation, or business entity
+– do not suppress the leading zeros). Every employee, regardless of                     acting on behalf of any public agency.
+age, is required to have a Social Security Number. If the employee’s                    Employees – Individuals filling a permanent position who perform
+valid Social Security Number is not included, no credit will be given                   labor or services under the control or direction of an employer that
+for previously reported taxable wages, and the first (up to) $7,000 of                  has the power or right to control and direct the employee in the
+wages on this quarterly report will be taxed at your tax rate.                          material details of how the work is to be performed in exchange for
+Line 11 – Enter each employee’s last name, first name, and middle                       salary, wages, or other remuneration. The term “employee” does
+initial.                                                                                not include an individual hired for casual labor which is to be
+                                                                                        performed entirely within a private residence, or an independent
+Line 12a – Enter each employee’s gross wages paid this quarter as                       contractor, as defined in federal laws or regulations, hired to
+defined in Line 2.                                                                      perform a specified portion of labor or services.
+Line 12b – Enter each employee’s taxable wages paid this                                Employers or employee leasing companies required to certify use of E-
+quarter as defined in Line 4. Only the first $7,000 paid to each                        Verify must sign, date, and enter their title on the first Reemployment
+employee per calendar year is subject to the Florida                                    Tax report or return filed each calendar year if the entity he or she
+reemployment tax.                                                                       represents utilizes the E-Verify system or Form USCIS I-9, if E-Verify is
+Line 13a – Enter total gross wages (add Lines 12a only). Total this                     not available within three days of the new hire, to verify employment
+page only. Include this and totals from additional pages in Line 2 on                   eligibility. Entities required to verify employment who don’t do so are
+page 1 of RT-6.                                                                         subject to a fine.
+Line 13b – Enter total taxable wages (add Lines 12b only). Total this                   RT-6 reports filed with missing or invalid Social Security
+page only. Include this and totals from additional pages in Line 4 on                   Numbers, or illegible entries are subject to an
+page 1 of RT-6.                                                                         Incomplete/Erroneous penalty. Social Security Numbers (SSNs)
+                                                                                        are used by the Florida Department of Revenue as unique
+E-Verify Certification                                                                  identifiers for the administration of Florida’s taxes. SSNs obtained
+Florida law requires all public agencies and private employers that                     for tax administration purposes are confidential under sections
+employ 25 or more employees to certify on their first reemployment                      213.053 and 119.071, Florida Statutes, and not subject to
+tax report or return filed each calendar year that they use the E-                      disclosure as public records. Collection of your SSN is authorized
+Verify system.                                                                          under state and federal law. Visit floridarevenue.com/privacy
+                                                                                        for more information regarding the state and federal law
+E-Verify is an internet-based system operated by the U.S.                               governing the collection, use, or release of SSNs, including
+Department of Homeland Security that allows participating employers                     authorized exceptions.
+to electronically verify employment eligibility of all newly hired
+employees. Additional information on the free E-Verify system may
+be found at e-verify.gov/employers.
+If the E-Verify system is unavailable for three business days after the
+first day that the new employee begins working for pay, an employer
+must use the Employment Eligibility Verification (Form USCIS I-9) to
+verify employment eligibility.
+
+                                                                            Contact Us
+
+Forms are available at floridarevenue.com/forms.
+Information and tutorials are available at floridarevenue.com/taxes/education.
+To speak with a Department of Revenue representative, call Taxpayer Services at 850-488-6800, Monday through Friday, excluding holidays.
+Subscribe to receive email alerts from the Department.
+Subscribe to receive an email for filing due date reminders, Tax Information Publications (TIPs), or proposed rules. Subscribe today at
+floridarevenue.com/dor/subscribe.
+

@@ -1,0 +1,477 @@
+Instructions for Form 6627
+(Rev. January 2026)
+Environmental Taxes
+Section references are to the Internal Revenue Code unless                 Notice 2023-34, available at IRS.gov/irb/
+otherwise noted.                                                           2023-48_IRB#NOT-2023-34.
+
+Future Developments                                                        Caution: Due to the IRS’s acquiescence in a recent court case,
+For the latest information about developments related to Form              the section 4611 tax on exported crude oil currently doesn’t
+6627 and its instructions, such as legislation enacted after they          apply. See AOD 2023-01, at IRS.gov/actions-on-decisions.
+were published, go to IRS.gov/Form6627.                                         The Infrastructure Investment and Jobs Act reinstated the
+                                                                           section 4661 excise tax on chemicals (other than ODCs) and the
+What’s New                                                                 section 4671 tax on imported chemical substances, effective
+Section 4611 financing rate. For 2026, the section 4611                    July 1, 2022, (they previously expired on December 31,1995).
+Hazardous Substance Superfund financing rate is adjusted for                • The tax rates for chemicals (other than ODCs) are listed on
+inflation and increased to $0.18 per barrel. See Part I, later, and        Form 6627, Part II.
+Rev. Proc. 2025-32, available at IRS.gov/irb/2025-45_IRB#REV-               • See Table of Taxable Imported Chemical Substances for a
+PROC-2025-32. Filers should use the Form 6627 (January                     listing of taxable imported chemical substances and the
+2026) revision to report their tax.                                        IRS-provided tax rates for most of the substances. Any
+                                                                           additional tax rates the IRS provides will be available either
+Expiration of oil spill liability taxes (IRS Nos. 18 and 21).              online or in the Table of Taxable Imported Chemical Substances
+The section 4611 tax on crude oil received (domestic petroleum             when they become available. Taxpayers are reminded that they
+oil spill tax), or petroleum products entered (imported petroleum          may calculate their own tax rates for imported chemical
+oil spill tax) expired after December 31, 2025.                            substances, regardless of whether the IRS has provided a tax
+                                                                           rate.
+Caution: Don't enter the expired taxes on the lines for IRS Nos.            • Rev. Proc. 2022-26 provides procedures for requesting a
+18 and 21 unless Congress extends the taxes. To find out if                determination that a substance be added or removed. Rev. Proc.
+legislation extends the taxes so that you can report them on your          2023-20 modifies Rev. Proc. 2022-26 for the date on which a
+2026 tax return, go to IRS.gov/Form6627.                                   taxable substance is added to the list of taxable substances for
+Section 4671 taxable substances. The list of taxable                       purposes of refund claims under section 4662(e).
+imported chemical substances has been updated and 60                        • For updates, such as the not yet shown tax rates for taxable
+substances have been added. The effective date for addition is             imported chemical substances, or substances recently added or
+January 1, 2026. See Table of Taxable Imported Chemical                    removed, go to IRS.gov/Form6627. Also, see frequently asked
+Substances, later. For the updated list of taxable substances and          questions and answers at IRS.gov/scetfaqs.
+the effective date for purposes of refund claims under section
+4662(e), see Notice 2025-41, 2025-34 I.R.B. 325, available at
+IRS.gov/irb/2025-34_IRB#NOT-2025-41 and Notice 2025-51,
+                                                                           General Instructions
+2025-41 I.R.B. 448, available at IRS.gov/irb/
+2025-41_IRB#NOT-2025-51.                                                   Purpose of Form
+                                                                           Use this form to figure the environmental taxes on domestic
+Tax on ODCs. The section 4681 tax rates for ozone-depleting                crude oil and imported petroleum products, chemicals (other
+chemicals (ODCs) are increased by statute for 2026. See Part               than ozone-depleting chemicals (ODCs)), imported chemical
+IV, later.                                                                 substances, ODCs, imported products that used ODCs as
+                                                                           materials in the manufacture or production of the product, and
+Reminders                                                                  the floor stocks tax on ODCs. If you need more lines for any part
+Taxable substance polyoxymethylene. Polyoxymethylene                       of the form, prepare a continuation sheet using the same format
+was added to the list of taxable substances. For purposes of the           as the part. Attach the continuation sheet with Form 6627 to
+section 4671 tax, the effective date for addition is October 1,            Form 720, Quarterly Federal Excise Tax Return. See Pub. 510,
+2024. The effective date for purposes of refund claims under               Excise Taxes, for more information on environmental taxes. See
+section 4662(e) is July 1, 2022. See Table of Taxable Imported             the Instructions for Form 720 for information on when and where
+Chemical Substances, later, and Notice 2024-50, availabe at                to file Form 6627.
+IRS.gov/irb/2024-26_IRB#NOT2024-50.
+    The Inflation Reduction Act of 2022 reinstated the section             Who Must File
+4611 Hazardous Substance Superfund financing rate (petroleum
+Superfund tax rate) on domestic crude oil and imported                     For Petroleum
+petroleum products, effective January 1, 2023, and stated that               1. The operator of the refinery that receives crude oil;
+the tax will be indexed for inflation beginning in 2024. Until
+December 31, 2025, the financing rate was two taxes: the                     2. The user of crude oil before tax is imposed; and
+Hazardous Substance Superfund rate that’s annually adjusted                  3. The person entering the petroleum products for
+for inflation, on lines 3a, 4a, and 7; and the $0.09 per barrel Oil        consumption, use, or warehousing.
+Spill Liability Trust Fund financing rate. The Oil Spill Liability Trust
+Fund financing rate expires on December 31, 2025. For 2024,                For Chemicals (Other Than ODCs)
+the Hazardous Substance Superfund rate was adjusted for                    The manufacturer, producer, or importer of chemicals who sells
+inflation and increased to $0.17 per barrel. See Part I, later, and        or uses those chemicals.
+
+
+                                         Instructions for Form 6627 (Rev. 1-2026) Catalog Number 11548F
+Dec 18, 2025                            Department of the Treasury Internal Revenue Service www.irs.gov
+For Imported Chemical Substances                                        Part III. Tax on Imported Chemical Substances,
+The importer of substances who sells or uses those substances.          IRS No. 17
+                                                                        The imported chemical substance tax is equal to the chemical
+For ODCs                                                                tax that would have been imposed on the taxable chemicals
+   1. The manufacturer or importer of ODCs who sells or uses            (listed in Part II of Form 6627) used as materials in the
+those ODCs;                                                             manufacture of the substance if such substance had been
+   2. The importer of taxable products who sells or uses those          manufactured in the United States. See Table of Taxable
+products; and                                                           Imported Chemical Substances for the substances to which the
+                                                                        imported substance tax applies.
+   3. For 2026. The person other than the manufacturer or
+importer of ODCs who holds ODCs for sale or use in                          To figure the tax, you’ll generally need to know the ratio of the
+manufacturing on January 1, 2026.                                       weight of each taxable chemical used to make the substance to
+                                                                        the total weight of the substance (the conversion factor). If you
+                                                                        don’t have enough information to determine the conversion
+Specific Instructions                                                   factor and the IRS has provided a tax rate for the substance,
+                                                                        either online or in Table of Taxable Imported Chemical
+Part I. Tax on Petroleum (IRS Nos. 16 and 53)                           Substances, then that tax rate applies. If you don’t have enough
+The tax rate on domestic crude oil and imported petroleum               information to determine the conversion factor and the IRS
+products is the Hazardous Substance Superfund financing rate            hasn’t provided a tax rate for the substance, then the tax is 10%
+(petroleum Superfund tax rate). The petroleum oil spill tax rate        of the appraised entry value of the substance.
+expired December 31, 2025. For 2026, the petroleum Superfund               Follow the steps, next, to figure the tax for Part III, lines 1
+tax rate is $0.18 per barrel.                                           through 3.
+   Although the domestic crude oil or imported petroleum
+                                                                        Column (a). Enter the imported chemical substance subject to
+products are reported separately, there is no difference in tax
+                                                                        tax.
+rates. For domestic crude oil, report the petroleum Superfund tax
+rate on IRS No. 53. For imported petroleum products, report the         Column (b). Enter the number of tons of the substance
+petroleum Superfund tax rate on IRS No. 16.                             imported and sold or used.
+Crude oil. Tax is imposed on domestic crude oil when it is              Column (c). Enter each taxable chemical (listed in Part II of
+received at a U.S. refinery. Crude oil includes crude oil               Form 6627) used in the manufacture of the substance. If using
+condensates and natural gasoline. The operator of the refinery is       an IRS-provided tax rate or a tax rate based on 10% of the
+liable for the tax. Tax is imposed on imported crude oil received       appraised entry value of the substance, there’s no need to enter
+at a U.S. refinery unless the imported petroleum products tax           information in column (c).
+was imposed when the imported crude oil was entered into the
+                                                                        Column (d). Enter the conversion factor for each taxable
+United States. The operator of a U.S. refinery that receives
+                                                                        chemical or the appraised entry value of the total amount of the
+imported crude oil must establish that tax was previously
+                                                                        substance. If using an IRS-provided tax rate, there’s no need to
+imposed on the imported crude oil.
+                                                                        enter information in column (d).
+User of crude oil. Tax is imposed on domestic crude oil that’s
+                                                                        Column (e). Enter the tax rate of each taxable chemical from
+used before it is received at a U.S. refinery. The user is liable for
+                                                                        Part II of Form 6627. If you don’t have enough information to
+the tax. Crude oil used for extracting oil or natural gas on the
+                                                                        determine the conversion factor and are using an IRS-provided
+premises where the crude oil is produced is not taxable.
+                                                                        tax rate, enter that tax rate here. If you don’t have enough
+Imported petroleum products. Tax is imposed on imported                 information to determine the conversion factor and you’re figuring
+petroleum products when they are entered into the United States         the tax based on the appraised entry value, enter 10% here.
+for use, consumption, or warehousing. Petroleum products
+                                                                        Column (f). Multiply the number of tons in column (b) by the
+include crude oil, refined and residual oil, and other liquid
+                                                                        conversion factor in column (d) by the rate in column (e) for each
+hydrocarbon refinery products. The person entering the
+                                                                        taxable chemical listed. If you don’t have enough information to
+petroleum product into the country is liable for the tax.
+                                                                        determine the conversion factor and the IRS has provided a tax
+    The tax on petroleum is imposed only once on any imported           rate, multiply column (b) by column (e). If you don’t have enough
+petroleum product. The enterer must provide documentation of            information to determine the conversion factor and the IRS
+the tax imposed on imported crude oil to the refinery operator if       hasn’t provided a tax rate, you must use the appraised entry
+requested by the refinery operator.                                     value to figure the tax. To figure the tax using the appraised entry
+Fractional barrels. Fractional barrels are taxed at a                   value, multiply the appraised entry value in column (d) by the
+proportionate rate using the fraction produced by the number of         rate (10%) in column (e).
+gallons in the barrel over 42 gallons. Multiply the resulting
+fraction by $0.18 per barrel petroleum Superfund tax rate.
+
+
+
+
+2                                                                                              Instructions for Form 6627 (Rev. 1-2026)
+Part IV. Tax on Ozone-Depleting Chemicals                                      under the exact method or table method (see below), the tax is
+                                                                               1% of the entry value of the product (value method).
+(ODCs), IRS No. 98
+Caution: For section 4681, these instructions are to be used for               Importer election. Generally, an imported taxable product is
+tax year 2026.                                                                 taxed when sold or used by the importer. However, an importer
+                                                                               may elect to treat the entry of products into the United States as
+ODCs for 2026. The following ODCs are taxed for 2026 as                        the use of such products. This election applies to all products
+follows.                                                                       held by the importer when the election becomes effective, and all
+                                                                               products the importer enters into the United States after the
+                                                                               election becomes effective. If an election applies to an imported
+                                                                               taxable product, tax is imposed on the product on the date of
+                                                                               entry. To make the election, check the box in Part V, under
+ Post-1989 ODCs                                                     Tax per    Elections. This election may be revoked only with the consent of
+                                                              pound in 2026    the IRS.
+ CFC-11 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    $19.3
+                                                                               Figure the ODC Weight of the Product as Follows
+ CFC-12 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     19.3
+                                                                                  Exact method. If you determine the weight of each ODC
+ CFC-113 . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     15.44   used as a material in the manufacture of the product and you can
+ CFC-114 . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      19.3   support this determination, the ODC weight is the weight you
+                                                                               determine.
+ CFC-115 . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     11.58
+                                                                                  Table method. If you don’t use the exact method and the
+ Halon-1211 . . . . . . . . . . . . . . . . . . . . . . . . . . .       57.9   ODC weight is listed in the imported products table, use the
+                                                                               ODC weight listed to figure the tax. See Pub. 510 for more
+ Halon-1301 . . . . . . . . . . . . . . . . . . . . . . . . . . .       193
+                                                                               information.
+ Halon-2402 . . . . . . . . . . . . . . . . . . . . . . . . . . .      115.8       Follow the steps, next, to figure the tax for Part V, lines 1
+ Post-1990 ODCs                                                     Tax per    through 3.
+                                                              pound in 2026    Column (a). Enter the imported product and the applicable
+ Carbon tetrachloride . . . . . . . . . . . . . . . . . . . . .       21.225   ODC. Use additional lines if there is more than one ODC.
+
+ Methyl chloroform . . . . . . . . . . . . . . . . . . . . . . .       1.925   Column (b). Enter the number of taxable products imported.
+
+ CFC-13, CFC-111, CFC-112, and CFC-211 through                                 Column (c). Enter the ODC weight of the product in pounds. If
+ CFC-217 . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      19.3   you are using the value method, don’t complete this column.
+                                                                               Column (d). Enter the tax per pound from the chart in the
+                                                                               instructions for Part IV, earlier. If you are using the value method,
+Caution: The tax per pound rates above are figured using the                   enter 1% (0.01).
+ozone-depletion factor. Do not multiply the tax per pound by the
+ozone-depletion factor.                                                        Column (e). If you are using the value method to figure the tax,
+                                                                               enter the entry value of the total number of imported products.
+Mixture elections. Generally, the creation of a mixture
+containing one or more ODCs by the manufacturer or importer of                 Column (f). Figure the tax due by multiplying the number of
+an ODC is treated as the use of the ODC in the mixture.                        products in column (b) by the ODC weight in column (c) by the
+However, the manufacturer or importer may elect to treat the sale              tax per pound in column (d). If you are using the value method,
+or use of the mixture as the first sale or use of the ODC in the               multiply the 1% (0.01) rate in column (d) by the entry value in
+mixture.                                                                       column (e).
+   Post-1989 ODCs (the 1990 election). If this election is
+made, the tax on the post-1989 ODCs (listed earlier) contained
+                                                                               Part VI. Tax on Floor Stocks of ODCs
+in the mixture is imposed on the date of sale or use of the                    Tax on floor stocks. The floor stocks tax is imposed on the
+mixture. To make the election, check the first box in Part IV,                 following ODCs.
+under Elections. This election may be revoked only with the
+consent of the IRS.
+   Post-1990 ODCs (the 1991 election). If this election is                      ODCs                                                               Tax per
+made, the tax on the post-1990 ODCs (listed earlier) contained                                                                               pound in 2026
+in the mixture is imposed on the date of sale or use of the
+mixture. To make the election, check the second box in Part IV,                 CFC-11 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   $0.45
+under Elections. This election may be revoked only with the                     CFC-12 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    0.45
+consent of the IRS.                                                             CFC-113 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     0.36
+Column (c). Enter the tax per pound using the chart earlier.                    CFC-114 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     0.45
+                                                                                CFC-115 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     0.27
+Part V. ODC Tax on Imported Products, IRS No.                                   Halon-1211 . . . . . . . . . . . . . . . . . . . . . . . . . . . .      1.35
+19                                                                              Halon-1301 . . . . . . . . . . . . . . . . . . . . . . . . . . . .      4.50
+An imported taxable product is any product entered into the                     Halon-2402 . . . . . . . . . . . . . . . . . . . . . . . . . . . .      2.70
+United States for consumption, use, or warehousing if any ODC                   Carbon tetrachloride . . . . . . . . . . . . . . . . . . . . . .       0.495
+was used as a material in the manufacture or production of the
+                                                                                Methyl chloroform . . . . . . . . . . . . . . . . . . . . . . . .      0.045
+product. The product must also be listed in the imported
+products table issued by the IRS. See Regulations section                       CFC-13, CFC-111, CFC-112, and CFC-211 through
+52.4682-3(f)(6). The tax is based on the weight of ODCs used in                 CFC-217 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     0.45
+the manufacture of the product. If the weight can’t be determined
+
+
+Instructions for Form 6627 (Rev. 1-2026)                                                                                                                   3
+Caution: The tax per pound rates above are figured using the              2. At least 50 pounds of halons.
+ozone-depletion factor. Do not multiply the tax per pound by the          3. At least 1,000 pounds of methyl chloroform.
+ozone-depletion factor.
+                                                                        Report the tax on Form 6627 and Form 720 for the second
+For 2026. You’re liable for the floor stocks tax if, on January 1,   calendar quarter of 2026. Payment of the tax is due by June 30,
+you hold any of the following.                                       2026.
+   1. At least 400 pounds of ODCs, other than halons or methyl
+chloroform, subject to the floor stocks tax.                         Column (c). Enter the tax per pound using the chart above.
+
+
+                                      Table of Taxable Imported Chemical Substances
+
+* Tax rates per ton (Rate/Ton) may be determined at a later date. The information will be published on IRS.gov/Form6627 as soon as it
+becomes available.
+
+                          Imported chemical substance                                   Rate/Ton ($)            Effective tax date
+
+ 1,3-butylene glycol                                                                        7.28                     7/1/2022
+ 1,4 butanediol                                                                             4.68                     7/1/2022
+ 1,5,9-cyclododecatriene                                                                    9.74                     7/1/2022
+ 2,2,4-trimethyl-1,3-pentanediol diisobutyrate                                                *                      7/1/2022
+ 2,2,4-trimethyl-1,3-pentanediol monoisobutyrate                                              *                      7/1/2022
+ 2-ethyl hexanol                                                                            7.16                     7/1/2022
+ 2-ethylhexyl acrylate                                                                      7.34                     7/1/2022
+ 4,4’-isopropylidenediphenol-epichlorohydrin copolymer                                      14.13                    1/1/2026
+ acetic acid                                                                                  *                      7/1/2022
+ acetone                                                                                    20.06                    7/1/2022
+ acetylene black                                                                            10.52                    7/1/2022
+ acrylic acid resins                                                                        5.65                     7/1/2022
+ methacrylic acid resins                                                                    14.94                    7/1/2022
+ acrylonitrile                                                                              9.38                     7/1/2022
+ acrylonitrile-butadiene rubber ((C4H6)n-(C3H3N)m; n=13.44, m=25.54)                        9.58                     1/1/2026
+ acrylonitrile butadiene styrene ((C3H3N)a-(C4H6)b-(C8H8)s; a=0.16, b=0.10,                 9.90                     1/1/2026
+ s=0.74)
+ adipic acid                                                                                6.13                     7/1/2022
+ adiponitrile                                                                               8.57                     7/1/2022
+ allyl chloride                                                                             10.38                    7/1/2022
+ alpha-methylstyrene                                                                        9.93                     7/1/2022
+ ammonium nitrate                                                                           1.49                     7/1/2022
+ aniline                                                                                    9.40                     7/1/2022
+ benzaldehyde                                                                               8.47                     7/1/2022
+ benzoic acid                                                                               7.31                     7/1/2022
+ bisphenol-A                                                                                10.23                    7/1/2022
+ bromo-isobutene-isoprene rubber ((C4H8)n-(C5H7.5Br0.5)m; n=98.20, m=1.80)                  9.72                     1/1/2026
+ bromobutyl isobutylene isoprene rubber ((C4H8)x(C5H8)y(Br2)z); x=7071,                     9.63                     1/1/2026
+ y=59, z=50)
+ butanol                                                                                    6.31                     7/1/2022
+ butyl acrylate                                                                             6.84                     7/1/2022
+ butyl benzyl phthalate                                                                     12.15                    7/1/2022
+ carbon tetrachloride                                                                       10.62                    7/1/2022
+ caprolactam                                                                                14.77                    1/1/2026
+ cellulose acetate (degree of substitution = 1.5–2.0)                                       1.65                     1/1/2026
+
+
+4                                                                                          Instructions for Form 6627 (Rev. 1-2026)
+                         Imported chemical substance                      Rate/Ton ($)   Effective tax date
+chlorinated polyethylene                                                     10.25           7/1/2022
+chlorobutyl isobutylene isoprene rubber ((C4H8)x(C5H8)y(Cl2)z); x=7036,      9.50            1/1/2026
+y=88, z=70)
+chloroform                                                                   10.51           7/1/2022
+chloroprene rubber                                                           10.51           1/1/2026
+chromic acid                                                                 4.37            7/1/2022
+cumene                                                                       9.74            7/1/2022
+cyanuric acid                                                                2.11            1/1/2026
+cyclododecanol                                                               9.05            7/1/2022
+cyclohexane                                                                  10.02           7/1/2022
+decabromodiphenyl oxide                                                      17.99           7/1/2022
+di-2 ethyl hexyl phthalate                                                   7.37            7/1/2022
+diethanolamine                                                               6.01            7/1/2022
+diethylene glycol monomethyl ether                                           5.47            1/1/2026
+diglycidyl ether of bisphenol-A                                              13.86           7/1/2022
+diisopropanolamine                                                           12.76           7/1/2022
+dimethyl terephthalate                                                       5.91            7/1/2022
+dimethyl-2, 6-naphthalene dicarboxylate                                      6.81            7/1/2022
+DIPE-di-isopropyl ether                                                      7.99            1/1/2026
+di-isobutyl carbinol                                                         8.57            1/1/2026
+di-isobutyl ketone                                                           8.67            1/1/2026
+di-isobutylene                                                               9.74            1/1/2026
+di-isodecyl phthalate                                                        7.31            1/1/2026
+di-isononyl adipate                                                          7.07            1/1/2026
+di-isononyl phthalate                                                        7.11            1/1/2026
+di-tridecyl phthalate                                                        7.50            1/1/2026
+di-n-hexyl adipate                                                           8.23            7/1/2022
+diphenyl oxide                                                               13.73           7/1/2022
+diphenylamine                                                                10.28           7/1/2022
+emulsion styrene butadiene rubber ((C4H6)m-(C8H8)n; m=14.14, n=2.26)         9.74            1/1/2026
+emulsion styrene-butadiene rubber ((C4H6)m-(C8H8)n; m=15.83, n=2.53)         9.74            1/1/2026
+epichlorohydrin                                                              12.89           7/1/2022
+ethyl acetate                                                                  *             7/1/2022
+ethyl acrylate                                                               4.09            7/1/2022
+ethyl alcohol for nonbeverage use                                            5.94            7/1/2022
+ethyl chloride                                                               4.52            7/1/2022
+ethyl methyl ketone                                                          7.60            7/1/2022
+ethyl benzene                                                                9.74            7/1/2022
+ethylene dibromide                                                           9.03            7/1/2022
+ethylene dichloride                                                          6.62            7/1/2022
+ethylene glycol                                                              4.38            7/1/2022
+ethylene glycol phenyl ether                                                 10.42           1/1/2026
+ethylene oxide                                                               6.23            7/1/2022
+ethylene bistetrabromophthalimide                                              *             7/1/2022
+
+
+Instructions for Form 6627 (Rev. 1-2026)                                                                      5
+                         Imported chemical substance                         Rate/Ton ($)         Effective tax date
+ethylene propylene diene (EPDM) rubber ((C2H4)x(C3H6)y(C9H12)z; x=5134,         9.45                   1/1/2026
+y=2250, z=98)
+ethylene-propylene-ethylidene norbornene rubber ((C2H4)m-(C3H6)n(C9H12)o;       9.25                   1/1/2026
+m=56.82, n=40.46, o=2.71)
+ethylene vinyl acetate (VA < 50%) ((C2H4)n-(C4H6O2)m; n=78.95, m=21.05)         7.09                   1/1/2026
+ethylene vinyl acetate (VA ≥ 50%) ((C2H4)n-(C4H6O2)m; n=75.42, m=24.58)         6.77                   1/1/2026
+ferrochrome ov 3 pct. carbon                                                    4.83                   7/1/2022
+ferrochromium nov 3 pct.                                                        4.83                   7/1/2022
+ferronickel                                                                       *                    7/1/2022
+formaldehyde                                                                      *                    7/1/2022
+formic acid                                                                       *                    7/1/2022
+glycerine                                                                         *                    7/1/2022
+hexabromocyclododecane                                                          9.11                   7/1/2022
+hexamethylenediamine                                                            8.93                   7/1/2022
+hydrogen peroxide                                                                 *                    7/1/2022
+hydrogenated acrylonitrile-butadiene rubber ((C4H8)n-(C3H3N)m; n=22.28, m=      9.54                   1/1/2026
+38.86)
+hydrogenated acrylonitrile-butadiene rubber ((C4H8)x-(C3H3N)y- (C15H24O)a;      10.02                  1/1/2026
+x=2,783.05, y=1,907.27, a=5.74)
+iso-butanol                                                                     7.07                   1/1/2026
+isobutene-isoprene rubber ((C4H8)n-(C5H8)m; n=99.10, m=0.90)                    9.64                   1/1/2026
+isobutyl acetate                                                                4.47                   7/1/2022
+isodecyl alcohol                                                                7.01                   1/1/2026
+isodecyl benzoate                                                               7.60                   1/1/2026
+isooctyl alcohol                                                                6.62                   1/1/2026
+isophthalic acid                                                                6.23                   7/1/2022
+isopropyl acetate                                                               4.54                   7/1/2022
+isopropyl alcohol                                                               6.82                   7/1/2022
+linear alpha olefins                                                            9.74                   7/1/2022
+linear nonyl phthalate                                                          7.69                   1/1/2026
+linear nonyl undecyl phthalate                                                  7.89                   1/1/2026
+linear nonyl tri-mellitate                                                      5.55                   1/1/2026
+linear undecyl phthalate                                                        7.89                   1/1/2026
+maleic anhydride                                                                5.75                   7/1/2022
+melamine                                                                        4.28                   7/1/2022
+methanol                                                                          *                    7/1/2022
+methoxytriglycol                                                                5.66                   1/1/2026
+methyl acrylate                                                                 5.39                   7/1/2022
+methyl chloroform                                                               6.37                   7/1/2022
+methyl ethyl ketoxime                                                           11.41                  1/1/2026
+methyl isobutyl carbinol                                                        7.99                   1/1/2026
+methyl isobutyl ketone                                                          23.65                  7/1/2022
+methyl methacrylate                                                             14.75                  7/1/2022
+methylene chloride                                                              10.33                  7/1/2022
+monochlorobenzene                                                               10.12                  7/1/2022
+
+6                                                                              Instructions for Form 6627 (Rev. 1-2026)
+                        Imported chemical substance                   Rate/Ton ($)   Effective tax date
+monoethanolamine                                                         5.96            7/1/2022
+monoisopropanolamine                                                     11.74           7/1/2022
+neo decanoic acid                                                        6.43            1/1/2026
+neo pentanoic acid                                                       5.36            1/1/2026
+nickel oxide                                                             7.03            7/1/2022
+nickel powders                                                             *             7/1/2022
+nickel waste and scrap                                                     *             7/1/2022
+nonene                                                                   8.77            1/1/2026
+normal butyl acetate                                                     4.47            7/1/2022
+normal propyl acetate                                                    3.73            7/1/2022
+nylon 6                                                                  14.77           1/1/2026
+nylon 6/6                                                                8.67            7/1/2022
+ortho-dichlorobenzene                                                    10.35           7/1/2022
+ortho-nitrochlorobenzene                                                 7.49            7/1/2022
+para-dichlorobenzene                                                     10.35           7/1/2022
+paraformaldehyde                                                           *             7/1/2022
+para-nitrochlorobenzene                                                  7.49            7/1/2022
+para-nitrophenol                                                         8.59            7/1/2022
+pentaerythritol                                                          3.86            7/1/2022
+perchloroethylene                                                        10.89           7/1/2022
+phenol                                                                   12.47           7/1/2022
+phenolic resins                                                          9.86            7/1/2022
+phosphorous pentasulfide                                                 2.49            7/1/2022
+phosphorous trichloride                                                  6.21            7/1/2022
+phthalic anhydride                                                       7.01            7/1/2022
+poly(ethylene-propylene) rubber ((C2H4)m-(C3H6)n; m=59.04, n=40.96)      9.74            1/1/2026
+poly (69/31 ethylene/cyclohexylenedimethylene terephthalate)               *             7/1/2022
+poly (96.5/3.5 ethylene/cyclohexylenedimethylene terephthalate)            *             7/1/2022
+poly (98.5/1.5 ethylene/cyclohexylenedimethylene terephthalate)            *             7/1/2022
+poly 1,4 butyleneterephthalate                                           7.21            7/1/2022
+poly(ethyleneoxy)glycerol                                                  *             7/1/2022
+poly(propylene)glycol                                                    10.38           7/1/2022
+poly(propylene/ethylene)glycol                                           8.84            7/1/2022
+poly(propyleneoxy)glycerol                                                 *             7/1/2022
+poly(propyleneoxy)sucrose                                                2.04            7/1/2022
+poly(propyleneoxy/ethyleneoxy)benzenediamine                               *             7/1/2022
+poly(propyleneoxy/ethyleneoxy)diamine                                      *             7/1/2022
+poly(propyleneoxy/ethyleneoxy)glycerol                                     *             7/1/2022
+poly(propyleneoxy/ethyleneoxy)sucrose                                    2.57            7/1/2022
+polyalphaolefins                                                         11.37           7/1/2022
+polybutadiene                                                            9.74            7/1/2022
+polybutene                                                               9.74            7/1/2022
+polybutylene                                                             9.74            7/1/2022
+polybutylene/ethylene                                                    9.74            7/1/2022
+
+Instructions for Form 6627 (Rev. 1-2026)                                                                  7
+                        Imported chemical substance                     Rate/Ton ($)         Effective tax date
+polycarbonate                                                              10.84                  7/1/2022
+polyethylene resins (total)                                                9.74                   7/1/2022
+polyethylene terephthalate pellets                                         6.82                   7/1/2022
+polyisobutylene                                                            9.74                   1/1/2026
+polyoxymethylene                                                           3.65                  10/1/2024
+polyphenylene sulfide                                                      14.50                  1/1/2026
+polypropylene                                                              9.74                   7/1/2022
+polypropylene resins                                                       9.74                   7/1/2022
+polystyrene homopolymer resins                                             9.93                   7/1/2022
+polystyrene resins and copolymers                                            *                    7/1/2022
+polyvinylchloride resins                                                   7.46                   7/1/2022
+potassium bicarbonate                                                      0.25                   1/1/2026
+potassium carbonate                                                        0.36                   1/1/2026
+propanol                                                                   5.47                   7/1/2022
+propylene glycol                                                           10.38                  7/1/2022
+propylene glycol methyl ether acetate                                      8.85                   1/1/2026
+propylene glycol methyl ether                                              10.58                  1/1/2026
+propylene glycol n-propyl ether                                            10.43                  1/1/2026
+propylene glycol phenyl ether                                              13.16                  1/1/2026
+propylene oxide                                                            13.60                  7/1/2022
+regular butyl rubber ((C4H8)x(C5H8)y; x=7036, y=88)                        9.64                   1/1/2026
+sodium chlorite                                                            2.35                   1/1/2026
+sodium nitrilotriacetate monohydrate                                       3.97                   7/1/2022
+solution styrene-butadiene rubber ((C4H6)m-(C8H8)n; m=13.31, n=2.50)       9.74                   1/1/2026
+solution styrene-butadiene rubber ((C4H6)m-(C8H8)n; m=67.16, n=32.85)      9.74                   1/1/2026
+styrene                                                                    9.93                   7/1/2022
+styrene-acrylonitrile ((C3H3N)a-(C8H8)s; a=0.26, s=0.74)                   9.91                   1/1/2026
+styrene-butadiene (latex)                                                  9.84                   7/1/2022
+styrene-butadiene (snpf)                                                     *                    7/1/2022
+synthetic linear fatty alcohol ethoxylates                                 7.12                   7/1/2022
+synthetic linear fatty alcohols                                            9.29                   7/1/2022
+synthetic rubber (not containing fillers)                                    *                    7/1/2022
+terephthalic acid                                                          6.23                   7/1/2022
+tetrabromobisphenol-A                                                      14.79                  7/1/2022
+tetrachlorophthalic anhydride                                              8.95                   7/1/2022
+tetrahydrofuran                                                            5.78                   7/1/2022
+texanol benzyl phthalate                                                     *                    7/1/2022
+toluene diisocyanate                                                       10.85                  7/1/2022
+toluenediamine                                                             9.18                   7/1/2022
+trichloroethylene                                                          10.79                  7/1/2022
+tridecyl alcohol                                                           7.40                   1/1/2026
+triethanolamine                                                            6.04                   7/1/2022
+triisopropanolamine                                                        12.84                  7/1/2022
+trimethylolpropane                                                         4.63                   7/1/2022
+
+8                                                                         Instructions for Form 6627 (Rev. 1-2026)
+                         Imported chemical substance   Rate/Ton ($)   Effective tax date
+tri-isononyl tri-mellitate                                5.06            1/1/2026
+unwrought nickel                                            *             7/1/2022
+urea                                                      3.01            7/1/2022
+vinyl acetate                                             3.83            7/1/2022
+vinyl chloride                                            7.46            7/1/2022
+vinyl resins (nspf)                                         *             7/1/2022
+vinyl resins                                                *             7/1/2022
+wrought nickel rods and wire                                *             7/1/2022
+
+
+
+
+Instructions for Form 6627 (Rev. 1-2026)                                                   9
+
