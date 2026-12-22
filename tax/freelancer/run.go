@@ -30,7 +30,7 @@ func Run(in Request) Response {
 		return out
 	}
 	out.Status = Calculated
-	out.TotalTax, out.BalanceDue, out.Overpaid = answer.TotalTax, answer.BalanceDue, answer.Overpaid
+	out.Result = &Result{TotalTax: answer.TotalTax, BalanceDue: answer.BalanceDue, Overpaid: answer.Overpaid}
 	out.Assumptions = answer.Assumptions
 	for _, l := range answer.Income {
 		out.Lines = append(out.Lines, Line{ID: l.ID, Form: l.Form, Label: l.Label, Amount: l.Amount, How: l.Note, From: from[l.ID], Rule: l.Rule, Law: l.Law})

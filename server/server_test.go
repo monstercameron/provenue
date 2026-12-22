@@ -145,7 +145,7 @@ func TestFreelancerReturn(t *testing.T) {
 	}
 	var out freelancer.Response
 	code, first := call("freelancer.return.v1", in, &out)
-	if code != http.StatusOK || out.Status != freelancer.Calculated || out.TotalTax != freelancer.Run(in).TotalTax || len(out.Lines) == 0 {
+	if code != http.StatusOK || out.Status != freelancer.Calculated || *out.Result != *freelancer.Run(in).Result || len(out.Lines) == 0 {
 		t.Errorf("%d %.300s", code, first)
 	}
 	if _, again := call("freelancer.return.v1", in, nil); again != first {
@@ -153,7 +153,7 @@ func TestFreelancerReturn(t *testing.T) {
 	}
 	in.Answers["spouseItemizes"] = true
 	out = freelancer.Response{}
-	if code, raw := call("freelancer.return.v1", in, &out); code != http.StatusOK || out.Status != freelancer.Refused || out.Lines != nil || len(out.Refusals) != 1 {
+	if code, raw := call("freelancer.return.v1", in, &out); code != http.StatusOK || out.Status != freelancer.Refused || out.Lines != nil || out.Result != nil || len(out.Refusals) != 1 {
 		t.Errorf("a refusal: %d %.300s", code, raw)
 	}
 }

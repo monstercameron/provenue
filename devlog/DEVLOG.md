@@ -857,3 +857,15 @@ closed an equation between two forms of the rate schedule by `rfl`, so that the 
 branches with `ite_eq_right (by decide)` solved it. Time lost: about an hour, most of it because build output was filtered with grep and the line number of
 the error was not looked at first. Also found by the first test run: the vectors for this plan accepted 0 of 400 random points, since random answers to 33
 questions are never all "no". Every second point now answers no.
+
+### 083 · 2026-12-22 13:22:21 · RESULT · Page for a freelancer's return is built; the home page now leads with the wrong rules
+
+`freelancer/` (written by one agent against the contract of `tax/freelancer` before the engine existed) works with the real engine. Published at `/provenue/freelancer/` by the pages workflow; the site's Demos page leads to it and to the company game.
+
+Changed after its author's report: a refusal used to carry `totalTaxCents: 0` in the JSON, which a careless caller could read as a tax of zero. The three totals now stand in `result`, which is absent in a refusal.
+
+Following the owner's review of the site: the home page and README now say first that at least 40 of 322 proved rules gave a wrong amount for some real case, and that 14 of 50 randomly drawn theorems (two rounds) are false as statements about the law. Before, the home page showed the older sample of 40 rules, and the stronger finding stood only in the devlog.
+
+The five findings of the owner's play-through of the company demo are fixed (`research/notes-demo.md`): stale price after a wrong entry, no saved game, no undo, the profit that seems to collapse on payday, and the year of the health coverage amount.
+
+Not done: review by a tax professional; Firefox, Safari and a real phone; the test whether the 33 questions catch 200 out-of-scope people is running.

@@ -156,7 +156,7 @@ func TestQuestions(t *testing.T) {
 			if out.Status != Refused || len(out.Refusals) != 1 || out.Refusals[0].Code != code || out.Refusals[0].Question != q.ID || out.Refusals[0].Reason == "" {
 				t.Errorf("%s, %s: %+v", q.ID, code, out)
 			}
-			if out.Lines != nil || out.TotalTax != 0 || out.BalanceDue != 0 || out.Overpaid != 0 {
+			if out.Lines != nil || out.Result != nil {
 				t.Errorf("%s: a refusal with amounts", q.ID)
 			}
 			// The plan refuses on its own, at the step for this question.
@@ -326,7 +326,7 @@ func ExampleRun() {
 		in.Answers[q.ID] = false
 	}
 	out := Run(in)
-	fmt.Println(out.Status, out.TotalTax/100, out.BalanceDue/100, out.Overpaid/100)
+	fmt.Println(out.Status, out.Result.TotalTax/100, out.Result.BalanceDue/100, out.Result.Overpaid/100)
 	in.Answers["spouseItemizes"] = true
 	out = Run(in)
 	fmt.Println(out.Status, out.Refusals[0].Reason)

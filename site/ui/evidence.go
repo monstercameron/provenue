@@ -199,7 +199,7 @@ func (s *Site) reading() h.Node {
 		}
 	}
 	e := r.Entry("Outside review of 40 random rules")
-	return h.Div(cls("stack"), s.sample(),
+	return h.Div(cls("stack"), s.misread(), s.sample(),
 		h.Figure(cls("chart"), h.Figcaption(h.T("Rules in the random sample")), h.Ul(cls("bars"),
 			line("Right in the cases that were worked out", "proved", v.Right), line("Wrong in some real case, or described so that it misleads", "wrong", v.Wrong), line("Not settled", "other", v.Unclear))),
 		s.md("The sample is small. The share among all %s rules of this group lies between about %s and %s, with %s confidence. The reviewer named no wrong rate and no wrong rounding; what was wrong is when a rule applies.",

@@ -43,14 +43,20 @@ type Response struct {
 	Status  Status `json:"status"`
 	// Lines are the lines of the return in the order in which they are worked out. Every amount is a whole-dollar amount in cents.
 	Lines []Line `json:"lines,omitempty"`
+	// Result is nil in a refusal, so that nobody can read a refusal as a tax of zero.
+	Result *Result `json:"result,omitempty"`
+	// Refusals are all reasons found in the answers. The limits on the amounts are looked at once every answer is no.
+	Refusals []Refusal `json:"refusals,omitempty"`
+	// Assumptions are sentences that must be true for the amounts to be right and that nobody asked about.
+	Assumptions []string `json:"assumptions,omitempty"`
+}
+
+// Result holds the three amounts most callers want. They are also among the Lines.
+type Result struct {
 	// TotalTax is Form 1040, line 24a. One of BalanceDue (line 37) and Overpaid (line 34) is zero.
 	TotalTax   int64 `json:"totalTaxCents"`
 	BalanceDue int64 `json:"balanceDueCents"`
 	Overpaid   int64 `json:"overpaidCents"`
-	// Refusals are all reasons found, not only the first.
-	Refusals []Refusal `json:"refusals,omitempty"`
-	// Assumptions are sentences that must be true for the amounts to be right and that nobody asked about.
-	Assumptions []string `json:"assumptions,omitempty"`
 }
 
 // Line is one line of the return.
