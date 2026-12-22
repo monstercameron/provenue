@@ -3,6 +3,7 @@ package ui
 import (
 	"context"
 	"maps"
+	"time"
 
 	"github.com/monstercameron/GoWebFrameWerks/app"
 	"github.com/monstercameron/GoWebFrameWerks/h"
@@ -75,9 +76,24 @@ func layout(ctx context.Context, rc *router.Context, outlet h.Node) h.Node {
 func footer(ctx context.Context) h.Node {
 	return widgets.Container(ctx, widgets.ContainerOpts{Tag: "footer", Body: func(ctx context.Context) h.Node {
 		return h.Div(footerStyle,
-			h.P(small, h.T("Rules for calendar year 2026: the United States, Florida and Miami-Dade County. The numbers you type are used to compute the answer and are not stored by this program.")),
+			h.P(small, h.T("Rules for calendar year 2026: the United States, Florida and Miami-Dade County, from the law as downloaded "+lawDays()+". Later changes are not included. The numbers you type are used to compute the answer and are not stored by this program.")),
 			h.P(small, kit.Link(ctx, kit.LinkOpts{Label: kit.Lit("Source code and proofs"), Href: "https://github.com/monstercameron/provenue", External: true, Inherit: true})))
 	}})
+}
+
+// lawDays says when the law was downloaded, in words.
+func lawDays() string {
+	day := func(s string) string {
+		t, err := time.Parse(time.DateOnly, s)
+		if err != nil {
+			return s
+		}
+		return t.Format("January 2, 2006")
+	}
+	if lawFrom == lawTo {
+		return "on " + day(lawTo)
+	}
+	return "between " + day(lawFrom) + " and " + day(lawTo)
 }
 
 // page is the frame of every page: its title, its heading and an introduction.

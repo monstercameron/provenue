@@ -5,10 +5,10 @@ Not all proved rules are equally well supported. A theorem always gives three th
 
 | Shape | Rules | with a theorem about this rule or at most two others | reached by outside cases | second specification from the law | none of the last two |
 |---|---:|---:|---:|---:|---:|
-| compound | 223 | 197 | 35 | 18 | 170 |
-| table | 83 | 53 | 13 | 2 | 68 |
+| compound | 226 | 200 | 35 | 18 | 173 |
+| table | 83 | 54 | 13 | 2 | 68 |
 | rate | 85 | 68 | 11 | 0 | 74 |
-| **All** | 391 | 318 | 59 | 20 | 312 |
+| **All** | 394 | 322 | 59 | 20 | 315 |
 
 The shape is read from the printed rule by a script (`tools/evidence.py`). "Second specification" means a program written from the law by an agent of another provider that saw our list of inputs, but neither the rule nor our research (`bench/hard20/`). Because of the inputs these twenty do not count as "independently specified" below.
 
@@ -18,11 +18,11 @@ They are defined in [PROCESS.md](../proofs/PROCESS.md). They are separate facts 
 
 | Mark | compound | table | rate | All rules |
 |---|---:|---:|---:|---:|
-| Go matches the rule | 223 | 83 | 85 | 391 of 391 |
-| Answer fixed | 215 | 83 | 84 | 382 of 391 |
-| Independently specified | 0 | 0 | 0 | 0 of 391 |
-| Checked against official results | 27 | 11 | 9 | 47 of 391 |
-| Professionally reviewed | 0 | 0 | 0 | 0 of 391 |
+| Go matches the rule | 226 | 83 | 85 | 394 of 394 |
+| Answer fixed | 221 | 83 | 84 | 388 of 394 |
+| Independently specified | 0 | 0 | 0 | 0 of 394 |
+| Checked against official results | 27 | 11 | 9 | 47 of 394 |
+| Professionally reviewed | 0 | 0 | 0 | 0 of 394 |
 
 - **Go matches the rule**: `make verify` checks it for every rule.
 - **Answer fixed**: a theorem in `proofs/Agreement/` says that the rule equals a second definition for every accepted input, and Lean checks that this definition does not reach the rule or its constants. The definitions were written by the agent that had read the rules. So the mark finds a wrong step in a calculation; it does not find a fact that the rule forgot to ask for or a passage that was misread. A rule for which somebody else found such a misreading loses the mark (`proofs/Agreement/Open.lean`).
@@ -37,12 +37,9 @@ They are defined in [PROCESS.md](../proofs/PROCESS.md). They are separate facts 
 - `FederalIncomeTaxWithheldWholeDollars`: rule and restatement differ from the law as we read it: for [0, 52, 0, 0, 0, 0, 0, 10050] the law gives 10100, the rule 10050. Pub. 15-T rounds the withheld amount to whole dollars, the rule rounds before it adds the extra amount of Form W-4 line 4(c)
 - `SelfEmploymentSocialSecurity`: rule and restatement differ from the law as we read it: for [39999, 0] the law gives 0, the rule 4960. IRC 1402(b)(2) leaves out net earnings of less than $400; only SelfEmploymentTax applies this limit
 - `SelfEmploymentMedicare`: rule and restatement differ from the law as we read it: for [39999] the law gives 0, the rule 1160. IRC 1402(b)(2) leaves out net earnings of less than $400; only SelfEmploymentTax applies this limit
-- `FloridaIntangibleTax`: the rule differs from the law as we read it: for [10000000000, 0, 100000000000, 200000000000] the law gives 6666667, the rule 6666660. s. 199.133(2) taxes the portion that bears the same ratio to the whole as the value in Florida; the rule rounds the ratio to six decimals
 - `AdditionalMedicareLiability`: rule and restatement differ from the law as we read it: for [30000000, 39999, 0] the law gives 90000, the rule 90360. IRC 1402(b)(2) leaves out net earnings of less than $400, and 1401(b)(2) taxes only self-employment income
 - `ScheduleSeSocialSecurity`: the rule differs from the law as we read it: for [39900, 0] the law gives 0, the rule 4900. IRC 1402(b)(2) leaves out net earnings of less than $400; ScheduleSeNetEarnings never passes such an amount on, but this rule accepts it
 - `ScheduleSeMedicare`: the rule differs from the law as we read it: for [39900] the law gives 0, the rule 1200. IRC 1402(b)(2) leaves out net earnings of less than $400; ScheduleSeNetEarnings never passes such an amount on, but this rule accepts it
-- `PensionContributionCredit`: the rule differs from the law as we read it: for [200000, 3, 50, 0] the law gives 100000, the rule 75000. IRC 45E(f)(2)(A) limits the percentage of the contributions to $1,000, the rule limits the contributions first
-- `LocalBusinessTax`: the 2012 schedule prints no price for fewer than 5 rooms or spaces (3 categories) and no number of included employees for dealers in intangible property; the rule answers there too; see research/notes-fixing.md
 
 | Rule | Shape | Go matches the rule | Answer fixed | Independently specified | Checked against official results | Professionally reviewed | Open leads | Own theorems | Outside cases | Second specification with our inputs |
 |---|---|---|---|---|---|---|---|---:|---:|---|
@@ -88,7 +85,7 @@ They are defined in [PROCESS.md](../proofs/PROCESS.md). They are separate facts 
 | `FloridaDeedTax` | rate | yes | yes, [`deed_fixed`](../proofs/Agreement/Florida/Documents.lean) | no | yes, 7 | no | none | 3 | 8 |  |
 | `FloridaMortgageStampTax` | rate | yes | yes, [`mortgage_fixed`](../proofs/Agreement/Florida/Documents.lean) | no | no | no | none | 3 | 2 |  |
 | `FloridaNoteStampTax` | rate | yes | yes, [`note_fixed`](../proofs/Agreement/Florida/Documents.lean) | no | yes, 2 | no | none | 2 | 4 |  |
-| `FloridaIntangibleTax` | compound | yes | **no** | no | yes, 1 | no | none | 2 | 1 |  |
+| `FloridaIntangibleTax` | compound | yes | yes, [`intangible_fixed`](../proofs/Agreement/Florida/Documents.lean) | no | yes, 1 | no | none | 2 | 1 |  |
 | `PaycheckTaxesWithheld` | compound | yes | yes, [`withheld_fixed`](../proofs/Agreement/Composite.lean) | no | no | no | **1 wrong**, 8 gaps | 3 | 0 |  |
 | `NetPay` | compound | yes | yes, [`netPay_fixed`](../proofs/Agreement/Composite.lean) | no | no | no | **1 wrong**, 6 gaps | 1 | 0 |  |
 | `EmployerPayrollTaxes` | compound | yes | yes, [`employerTaxes_fixed`](../proofs/Agreement/Composite.lean) | no | no | no | 7 gaps | 2 | 0 |  |
@@ -137,6 +134,9 @@ They are defined in [PROCESS.md](../proofs/PROCESS.md). They are separate facts 
 | `ScheduleSeMedicare` | compound | yes | **no** | no | no | no | no list | 0 | 0 |  |
 | `ScheduleSeDeduction` | rate | yes | yes, [`lineSeHalf_fixed`](../proofs/Agreement/Federal/Return.lean) | no | no | no | no list | 0 | 0 |  |
 | `Form8959SelfEmployment` | compound | yes | yes, [`lineAddMed_fixed`](../proofs/Agreement/Federal/Return.lean) | no | no | no | no list | 1 | 0 |  |
+| `SepDeductionLimit` | compound | yes | yes, [`lineSepLimit_fixed`](../proofs/Agreement/Federal/Return.lean) | no | no | no | no list | 1 | 0 |  |
+| `Form7206Deduction` | compound | yes | yes, [`lineHealth_fixed`](../proofs/Agreement/Federal/Return.lean) | no | no | no | no list | 1 | 0 |  |
+| `Form8995BusinessIncome` | compound | yes | yes, [`lineQbiIncome_fixed`](../proofs/Agreement/Federal/Return.lean) | no | no | no | no list | 1 | 0 |  |
 | `Form8995TwentyPercent` | compound | yes | yes, [`lineTwenty_fixed`](../proofs/Agreement/Federal/Return.lean) | no | no | no | no list | 1 | 0 |  |
 | `Form8995Minimum` | compound | yes | yes, [`lineQbiMin_fixed`](../proofs/Agreement/Federal/Return.lean) | no | no | no | no list | 1 | 0 |  |
 | `Form8995Allowed` | compound | yes | yes, [`lineQbiSimple_fixed`](../proofs/Agreement/Federal/Return.lean) | no | no | no | no list | 1 | 0 |  |
@@ -196,7 +196,7 @@ They are defined in [PROCESS.md](../proofs/PROCESS.md). They are separate facts 
 | `InformalEntryFee` | compound | yes | yes, [`informal_fixed`](../proofs/Agreement/Federal/Special.lean) | no | no | no | none | 2 | 0 |  |
 | `SmallEmployerHealthCredit` | compound | yes | yes, [`healthCredit_fixed`](../proofs/Agreement/Federal/Special.lean) | no | no | no | none | 3 | 0 | agrees |
 | `PensionStartupCredit` | compound | yes | yes, [`startupCredit_fixed`](../proofs/Agreement/Federal/Special.lean) | no | no | no | none | 1 | 0 |  |
-| `PensionContributionCredit` | compound | yes | **no** | no | no | no | none | 1 | 0 |  |
+| `PensionContributionCredit` | compound | yes | yes, [`contributionCredit_fixed`](../proofs/Agreement/Federal/Special.lean) | no | no | no | none | 1 | 0 |  |
 | `PaidLeaveCredit` | compound | yes | yes, [`leaveCredit_fixed`](../proofs/Agreement/Federal/Special.lean) | no | no | no | none | 2 | 0 |  |
 | `ChildCareCredit` | compound | yes | yes, [`careCredit_fixed`](../proofs/Agreement/Federal/Special.lean) | no | no | no | none | 1 | 0 |  |
 | `MilitaryDifferentialPayCredit` | rate | yes | yes, [`dutyCredit_fixed`](../proofs/Agreement/Federal/Special.lean) | no | no | no | none | 1 | 0 |  |
@@ -284,7 +284,7 @@ They are defined in [PROCESS.md](../proofs/PROCESS.md). They are separate facts 
 | `FloridaSurplusLinesTax` | rate | yes | yes, [`surplusLines_fixed`](../proofs/Agreement/Florida/Utilities.lean) | no | no | no | none | 2 | 0 |  |
 | `FloridaSurplusLinesServiceFee` | rate | yes | yes, [`surplusFee_fixed`](../proofs/Agreement/Florida/Utilities.lean) | no | no | no | none | 1 | 0 |  |
 | `FloridaDailyInterestFactor` | rate | yes | yes, [`interestFactor_fixed`](../proofs/Agreement/Florida/Filing.lean) | no | no | no | none | 2 | 0 |  |
-| `FloridaInterest` | compound | yes | yes, [`interest_fixed`](../proofs/Agreement/Florida/Filing.lean) | no | no | no | none | 4 | 0 |  |
+| `FloridaInterest` | compound | yes | yes, [`interest_fixed`](../proofs/Agreement/Florida/Filing.lean) | no | no | no | none | 3 | 0 |  |
 | `FloridaCollectionFee` | rate | yes | yes, [`collectionFee_fixed`](../proofs/Agreement/Florida/Filing.lean) | no | no | no | none | 1 | 0 |  |
 | `FloridaCorporateInstallment` | compound | yes | yes, [`installment_fixed`](../proofs/Agreement/Florida/Filing.lean) | no | no | no | no list | 2 | 0 |  |
 | `FloridaCorporateUnderpayment` | table | yes | yes, [`underpayment_fixed`](../proofs/Agreement/Florida/Filing.lean) | no | no | no | none | 1 | 0 |  |
@@ -402,17 +402,17 @@ They are defined in [PROCESS.md](../proofs/PROCESS.md). They are separate facts 
 | `MiamiDadeDeedSurtax` | rate | yes | yes, [`deedSurtax_fixed`](../proofs/Agreement/MiamiDade/Local.lean) | no | yes, 1 | no | none | 3 | 1 |  |
 | `MiamiDadeDeedTax` | compound | yes | yes, [`deedTotal_fixed`](../proofs/Agreement/MiamiDade/Local.lean) | no | yes, 2 | no | none | 3 | 3 |  |
 | `MiamiDadeLocalFuelTax` | table | yes | yes, [`localFuel_fixed`](../proofs/Agreement/MiamiDade/Local.lean) | no | no | no | none | 1 | 0 |  |
-| `MiamiDadeUtilityTaxElectricity` | table | yes | yes, [`electricTax_fixed`](../proofs/Agreement/MiamiDade/Local.lean) | no | no | no | none | 0 | 0 |  |
+| `MiamiDadeUtilityTaxElectricity` | table | yes | yes, [`electricTax_fixed`](../proofs/Agreement/MiamiDade/Local.lean) | no | no | no | none | 1 | 0 |  |
 | `MiamiDadeUtilityTaxWater` | table | yes | yes, [`waterTax_fixed`](../proofs/Agreement/MiamiDade/Local.lean) | no | no | no | none | 0 | 0 |  |
 | `MiamiDadeUtilityTaxNaturalGas` | table | yes | yes, [`naturalGasTax_fixed`](../proofs/Agreement/MiamiDade/Local.lean) | no | no | no | none | 0 | 0 |  |
 | `MiamiDadeUtilityTaxPropane` | table | yes | yes, [`lpGasTax_fixed`](../proofs/Agreement/MiamiDade/Local.lean) | no | no | no | none | 0 | 0 |  |
 | `MiamiDadeUtilityTaxManufacturedGas` | table | yes | yes, [`madeGasTax_fixed`](../proofs/Agreement/MiamiDade/Local.lean) | no | no | no | none | 0 | 0 |  |
-| `MiamiDadeUtilityTaxFuelOil` | compound | yes | yes, [`fuelOilTax_fixed`](../proofs/Agreement/MiamiDade/Local.lean) | no | no | no | none | 3 | 0 | agrees |
-| `MiamiDadeUtilityTaxFuelOilPerGallon` | table | yes | yes, [`fuelOilGallons_fixed`](../proofs/Agreement/MiamiDade/Local.lean) | no | no | no | no list | 1 | 0 |  |
+| `MiamiDadeUtilityTaxFuelOil` | compound | yes | yes, [`fuelOilTax_fixed`](../proofs/Agreement/MiamiDade/Local.lean) | no | no | no | none | 4 | 0 | agrees |
+| `MiamiDadeUtilityTaxFuelOilPerGallon` | table | yes | yes, [`fuelOilGallons_fixed`](../proofs/Agreement/MiamiDade/Local.lean) | no | no | no | no list | 2 | 0 |  |
 | `MiamiDadeLocalCommunicationsTax` | table | yes | yes, [`communications_fixed`](../proofs/Agreement/MiamiDade/Local.lean) | no | no | no | none | 1 | 0 | agrees |
 | `MiamiDadeStormwaterFee` | rate | yes | yes, [`stormwater_fixed`](../proofs/Agreement/MiamiDade/Local.lean) | no | no | no | none | 1 | 0 |  |
 | `MiamiDadeWaterSewerConnectionCharge` | table | yes | yes, [`connection_fixed`](../proofs/Agreement/MiamiDade/Local.lean) | no | no | no | none | 1 | 0 |  |
-| `LocalBusinessTax` | compound | yes | **no** | no | no | no | none | 5 | 0 |  |
+| `LocalBusinessTax` | compound | yes | yes, [`receipt_fixed`](../proofs/Agreement/MiamiDade/BusinessTax.lean) | no | no | no | none | 5 | 0 |  |
 | `LocalBusinessTaxEatingPlace` | compound | yes | yes, [`eatingReceipt_fixed`](../proofs/Agreement/MiamiDade/BusinessTax.lean) | no | no | no | none | 1 | 0 |  |
 | `LocalBusinessTaxParking` | compound | yes | yes, [`parkingReceipt_fixed`](../proofs/Agreement/MiamiDade/BusinessTax.lean) | no | no | no | none | 1 | 0 |  |
 | `LocalBusinessTaxOfficeSpace` | compound | yes | yes, [`officeReceipt_fixed`](../proofs/Agreement/MiamiDade/BusinessTax.lean) | no | no | no | none | 1 | 0 |  |

@@ -12,7 +12,7 @@ import (
 	"github.com/monstercameron/provenue/tax/freelancer"
 )
 
-// amount is one of the three amounts. The text is what the visitor typed; value counts only when known is true.
+// amount is one of the five amounts. The text is what the visitor typed; value counts only when known is true.
 type amount struct {
 	label, help   string
 	text, problem *rx.Signal[string]
@@ -69,8 +69,8 @@ func (g *group) answered() bool { return g.none.Peek() || g.ticked() > 0 }
 
 // form is the case on the page and what the page remembers about it.
 type form struct {
-	receipts, expenses, payments *amount
-	groups                       []*group
+	receipts, expenses, payments, premiums, sep *amount
+	groups                                      []*group
 	// version grows with every change of the case, and everything that shows the result is drawn again.
 	version *rx.Signal[int]
 	ready   *rx.Signal[bool]
@@ -84,9 +84,11 @@ type form struct {
 
 func newForm(context.Context) *form {
 	f := &form{
-		receipts: newAmount("Gross receipts", "Everything your customers paid you in 2026, less what you gave back to them, before expenses."),
-		expenses: newAmount("Expenses", "All deductible costs of the business in 2026. Type 0 if there were none."),
+		receipts: newAmount("Gross receipts", "Everything your customers paid you in 2026, before expenses."),
+		expenses: newAmount("Expenses", "All deductible costs of the business in 2026, without your own health insurance and retirement savings. Type 0 if there were none."),
 		payments: newAmount("Estimated tax paid", "What you paid for 2026 with Form 1040-ES, and any overpayment from 2025 that was applied to 2026. Type 0 if there was nothing."),
+		premiums: newAmount("Health insurance premiums", "What you paid in 2026 for your own medical, dental and vision insurance. Leave out months in which you could have joined a plan that an employer helps to pay for. Type 0 if there was nothing."),
+		sep:      newAmount("SEP contribution", "What you pay into your own SEP for 2026, until your return is due. The most is 20% of your net profit less half of your self-employment tax. Type 0 if you have no SEP."),
 		version:  rx.New(0), ready: rx.New(false), open: map[string]*rx.Signal[bool]{}, lines: map[string]*h.ElRef{}, resultRef: &h.ElRef{}, copied: rx.New("")}
 	at := map[string]*group{}
 	for _, q := range freelancer.Questions() {
@@ -103,7 +105,9 @@ func newForm(context.Context) *form {
 	return f
 }
 
-func (f *form) amounts() []*amount { return []*amount{f.receipts, f.expenses, f.payments} }
+func (f *form) amounts() []*amount {
+	return []*amount{f.receipts, f.expenses, f.payments, f.premiums, f.sep}
+}
 
 // changed works out the case again and draws the result.
 func (f *form) changed() {
@@ -150,17 +154,18 @@ func (f *form) clear() {
 
 // example is an invented person. Yes lists the IDs of the questions that apply to them.
 type example struct {
-	label, who                   string
-	receipts, expenses, payments int64
-	yes                          []string
+	label, who                                  string
+	receipts, expenses, payments, premiums, sep int64
+	yes                                         []string
 }
 
-// examples are invented people: the first one is in scope, the others are refused.
+// examples are invented people: the first two are in scope, the others are refused.
 var examples = []example{
-	{"Web designer, in scope", "A web designer, single, with no other income.", 90_000_00, 10_000_00, 12_000_00, nil},
-	{"Spouse itemizes", "A translator whose spouse files a separate return and itemizes.", 72_000_00, 6_500_00, 9_000_00, []string{"married", "spouseItemizes"}},
-	{"Own health insurance", "A photographer who pays for their own health insurance.", 64_000_00, 14_000_00, 6_000_00, []string{"healthInsurance"}},
-	{"High income", "A consultant with a profit of $380,000.", 400_000_00, 20_000_00, 90_000_00, nil},
+	{"Web designer, in scope", "A web designer, single, with no other income.", 90_000_00, 10_000_00, 12_000_00, 0, 0, nil},
+	{"With health insurance and a SEP", "A photographer who pays for their own health insurance and puts $10,000 into a SEP.", 90_000_00, 10_000_00, 8_000_00, 7_200_00, 10_000_00, nil},
+	{"Married", "A translator who is married and files a separate return.", 72_000_00, 6_500_00, 9_000_00, 0, 0, []string{"married", "otherStatus"}},
+	{"Solo 401(k)", "A programmer who saves in a solo 401(k) instead of a SEP.", 64_000_00, 14_000_00, 6_000_00, 0, 0, []string{"retirement"}},
+	{"High income", "A consultant with a profit of $380,000.", 400_000_00, 20_000_00, 90_000_00, 0, 0, nil},
 }
 
 // fill puts an example into the form.
@@ -172,6 +177,8 @@ func (f *form) fill(e example) {
 	f.receipts.set(e.receipts)
 	f.expenses.set(e.expenses)
 	f.payments.set(e.payments)
+	f.premiums.set(e.premiums)
+	f.sep.set(e.sep)
 	for _, g := range f.groups {
 		for i, q := range g.questions {
 			g.ticks[i].Set(yes[q.ID])
@@ -205,7 +212,7 @@ func (f *form) examples(ctx context.Context) h.Node {
 	}
 	return h.Section(panel, h.Aria("labelledby", "examples"),
 		h.H2(h2Style, h.ID("examples"), h.T("Start with an example")),
-		h.P(para, h.T("These people are invented. The first one gets a result, the other three are refused. You can change everything afterwards.")),
+		h.P(para, h.T("These people are invented. The first two get a result, the other three are refused. You can change everything afterwards.")),
 		h.Ul(list...),
 		h.If(func(t *rx.Track) bool { return !f.ready.Get(t) }, func(context.Context) h.Node {
 			return h.P(small, h.T("The program is loading. Buttons and fields work in a moment."))
@@ -280,7 +287,7 @@ type outcome struct {
 	reasons []freelancer.Refusal
 }
 
-// work calls the engine as soon as all three amounts can be read. A group without an answer is left out of the request.
+// work calls the engine as soon as all five amounts can be read. A group without an answer is left out of the request.
 func (f *form) work() outcome {
 	var o outcome
 	for _, a := range f.amounts() {
@@ -302,7 +309,8 @@ func (f *form) work() outcome {
 		return o
 	}
 	o.asked = true
-	o.request = freelancer.Request{Version: freelancer.Version, TaxYear: freelancer.TaxYear, GrossReceipts: f.receipts.value, Expenses: f.expenses.value, EstimatedPayments: f.payments.value, Answers: answers}
+	o.request = freelancer.Request{Version: freelancer.Version, TaxYear: freelancer.TaxYear, GrossReceipts: f.receipts.value, Expenses: f.expenses.value, EstimatedPayments: f.payments.value,
+		HealthPremiums: f.premiums.value, SepContribution: f.sep.value, Answers: answers}
 	o.answer = freelancer.Run(o.request)
 	for _, r := range o.answer.Refusals {
 		if r.Code != "not_answered" {

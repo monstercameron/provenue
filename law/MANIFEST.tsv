@@ -181,25 +181,25 @@ OK	federal/pubs/p15t-2026.pdf	2480887	31b3e2428628e8d2e40f6266c2c8f1b9b0b6ccd246
 OK	federal/pubs/p15-2026.pdf	1713916	b46c3622439d8521e3a0faca4cd5b5ece3451b526f65f06a5e38d5c9f804c88b	2026-12-22T14:09:07Z	https://www.irs.gov/pub/irs-prior/p15--2026.pdf
 OK	federal/pubs/p15a-2026.pdf	1364431	3486cf0ad83401494aa57c688ffb411346ef399bd8202317c1eb3e6d41575c2e	2026-12-22T14:09:07Z	https://www.irs.gov/pub/irs-prior/p15a--2026.pdf
 OK	federal/pubs/p15b-2026.pdf	1343521	a0af8513d6f45e65620bfd3eaa564cde7a6912781b9cb1c5b03dcd77b639ec46	2026-12-22T14:09:08Z	https://www.irs.gov/pub/irs-prior/p15b--2026.pdf
-BLOCKED	federal/pubs/i1120-2026.pdf	0	-	2026-12-22T14:09:08Z	https://www.irs.gov/pub/irs-prior/i1120--2026.pdf
-BLOCKED	federal/pubs/i1120s-2026.pdf	0	-	2026-12-22T14:09:09Z	https://www.irs.gov/pub/irs-prior/i1120s--2026.pdf
+NOT PUBLISHED	federal/pubs/i1120-2026.pdf	0	-	2026-12-22T14:09:08Z	https://www.irs.gov/pub/irs-prior/i1120--2026.pdf
+NOT PUBLISHED	federal/pubs/i1120s-2026.pdf	0	-	2026-12-22T14:09:09Z	https://www.irs.gov/pub/irs-prior/i1120s--2026.pdf
 OK	federal/pubs/p505-2026.pdf	1776844	c69e87caa93cdefa4493f0ec1d8478b1ff9ec1329ee18c7b9d442f2dcb79c621	2026-12-22T14:09:10Z	https://www.irs.gov/pub/irs-prior/p505--2026.pdf
 OK	federal/cfr/t27/part28.xml	240755	99c893d2433191be88f764c221bcf9ef80c6e75ba12740e146e78eb732da627e	2026-12-22T14:09:04Z	https://www.ecfr.gov/api/versioner/v1/full/2026-12-18/title-27.xml?part=28
 OK	federal/pubs/p515-2026.pdf	1965855	5b8ecb50ba25aaa07da88e2b3d949f4b416bcb0a50d78bd8999bd27a50cbba78	2026-12-22T14:09:10Z	https://www.irs.gov/pub/irs-prior/p515--2026.pdf
-BLOCKED	federal/pubs/p946-2026.pdf	0	-	2026-12-22T14:09:11Z	https://www.irs.gov/pub/irs-prior/p946--2026.pdf
+NOT PUBLISHED	federal/pubs/p946-2026.pdf	0	-	2026-12-22T14:09:11Z	https://www.irs.gov/pub/irs-prior/p946--2026.pdf
 OK	federal/pubs/i941-2026.pdf	284629	f4a13d6cab661428e1109f83df14400f80e33accd984b4fde47feb5f68068e77	2026-12-22T14:09:11Z	https://www.irs.gov/pub/irs-prior/i941--2026.pdf
-BLOCKED	federal/pubs/i1120w-2026.pdf	0	-	2026-12-22T14:09:12Z	https://www.irs.gov/pub/irs-prior/i1120w--2026.pdf
+NOT PUBLISHED	federal/pubs/i1120w-2026.pdf	0	-	2026-12-22T14:09:12Z	https://www.irs.gov/pub/irs-prior/i1120w--2026.pdf
 OK	federal/pubs/f1040es-2026.pdf	331490	396ffad25baa737b33a67d27624f7444be3ac4e7245d287aebe5f89864f90b54	2026-12-22T14:09:13Z	https://www.irs.gov/pub/irs-prior/f1040es--2026.pdf
 OK	federal/cfr/t27/part40.xml	312009	4d274d66c721a2224bb8312229c7f87ccc047d65a6954884f95fc3346618d15e	2026-12-22T14:09:11Z	https://www.ecfr.gov/api/versioner/v1/full/2026-12-18/title-27.xml?part=40
-BLOCKED	federal/pubs/i8995-2026.pdf	0	-	2026-12-22T14:09:13Z	https://www.irs.gov/pub/irs-prior/i8995--2026.pdf
-BLOCKED	federal/pubs/i8995a-2026.pdf	0	-	2026-12-22T14:09:13Z	https://www.irs.gov/pub/irs-prior/i8995a--2026.pdf
+NOT PUBLISHED	federal/pubs/i8995-2026.pdf	0	-	2026-12-22T14:09:13Z	https://www.irs.gov/pub/irs-prior/i8995--2026.pdf
+NOT PUBLISHED	federal/pubs/i8995a-2026.pdf	0	-	2026-12-22T14:09:13Z	https://www.irs.gov/pub/irs-prior/i8995a--2026.pdf
 OK	federal/pubs/i940-2026.pdf	353712	d95b177c39b98075de9e2814ebf44a1958140f31ff8a5a1961a266848cdddd49	2026-12-22T14:09:14Z	https://www.irs.gov/pub/irs-prior/i940--2026.pdf
 OK	federal/pubs/f940sa-2026.pdf	219303	0aa690d3d5f71fa17f7847f15a4d1b328d8c284dcde9438080e515dc19504fd5	2026-12-22T14:09:14Z	https://www.irs.gov/pub/irs-prior/f940sa--2026.pdf
 OK	federal/cfr/t27/part41.xml	229960	6b7e4e66d4f412bc8369dacd6b9b093ed08ee3c2b7b3cad3a068298f601c15c0	2026-12-22T14:09:13Z	https://www.ecfr.gov/api/versioner/v1/full/2026-12-18/title-27.xml?part=41
-BLOCKED	federal/pubs/i4562-2026.pdf	0	-	2026-12-22T14:09:15Z	https://www.irs.gov/pub/irs-prior/i4562--2026.pdf
-BLOCKED	federal/pubs/i6251-2026.pdf	0	-	2026-12-22T14:09:15Z	https://www.irs.gov/pub/irs-prior/i6251--2026.pdf
+NOT PUBLISHED	federal/pubs/i4562-2026.pdf	0	-	2026-12-22T14:09:15Z	https://www.irs.gov/pub/irs-prior/i4562--2026.pdf
+NOT PUBLISHED	federal/pubs/i6251-2026.pdf	0	-	2026-12-22T14:09:15Z	https://www.irs.gov/pub/irs-prior/i6251--2026.pdf
 OK	federal/cfr/t27/part53.xml	297967	6f2ffdd8682425c85e7e0341fa3c816677ffa8c27d915196c3cd7785dd220697	2026-12-22T14:09:15Z	https://www.ecfr.gov/api/versioner/v1/full/2026-12-18/title-27.xml?part=53
-BLOCKED	federal/pubs/i8960-2026.pdf	0	-	2026-12-22T14:09:16Z	https://www.irs.gov/pub/irs-prior/i8960--2026.pdf
+NOT PUBLISHED	federal/pubs/i8960-2026.pdf	0	-	2026-12-22T14:09:16Z	https://www.irs.gov/pub/irs-prior/i8960--2026.pdf
 OK	federal/pubs/i8959-2026.pdf	151698	552f796206d50dde3b974753a9ed53c010c211b1a705f38005371eeaac4f301c	2026-12-22T14:09:16Z	https://www.irs.gov/pub/irs-prior/i8959--2026.pdf
 OK	federal/pubs/f8959-2026.pdf	69095	ee48624dcd7a58e11f907e6c9ff832df605a536d6f286724683467f9bc6717fe	2026-12-22T14:09:17Z	https://www.irs.gov/pub/irs-prior/f8959--2026.pdf
 OK	federal/pubs/f8960-2026.pdf	197426	1f830ecfc27b7500bb3057fd9a8836f521f27532d9d5d2e3a0360cc801b2c42b	2026-12-22T14:09:17Z	https://www.irs.gov/pub/irs-prior/f8960--2026.pdf
@@ -400,7 +400,7 @@ BLOCKED	miami-dade/ordinances/lbt-details-820.html	0	-	2026-12-22T14:12:57Z	http
 BLOCKED	miami-dade/ordinances/063152-matter.html	0	-	2026-12-22T14:12:57Z	https://www.miamidade.gov/govaction/matter.asp?matter=063152&file=true&yearFolder=Y2009
 BLOCKED	miami-dade/ordinances/110613-matter.html	0	-	2026-12-22T14:12:57Z	https://www.miamidade.gov/govaction/matter.asp?file=true&fileAnalysis=false&matter=110613&yearFolder=Y2011
 BLOCKED	miami-dade/ordinances/063152-ch8a-rewrite.pdf	0	-	2026-12-22T14:12:57Z	https://www.miamidade.gov/govaction/legistarfiles/Matters/Y2009/063152.pdf
-OK	miami-dade/ordinances/110613.pdf	813211	0ca56a940454f6afe6446158a20ffa07b0392c28ece37c7dfac1f2fc1c181046	2026-12-22T14:12:57Z	https://www.miamidade.gov/govaction/legistarfiles/Matters/Y2011/110613.pdf
+REMOVED	miami-dade/ordinances/110613.pdf	813211	0ca56a940454f6afe6446158a20ffa07b0392c28ece37c7dfac1f2fc1c181046	2026-12-22T14:12:57Z	https://www.miamidade.gov/govaction/legistarfiles/Matters/Y2011/110613.pdf
 OK	miami-dade/pubs/beacon-council-eight-percent.pdf	2084364	b010f1977041fa47dcf655c60f4844dd5f703089a49f6ec74193ff44962394b0	2026-12-22T14:12:57Z	https://www.miamidade.gov/auditor/library/beacon-council-use-of-eight-percent.pdf
 OK	florida/rules/12A-1.004.doc	19968	ea4c164e65b1f5fc9beef6cd79dda9d76cb8ad8b1c72ce9f12ca1ab56cf36bae	2026-12-22T14:13:01Z	https://flrules.org/gateway/readFile.asp?sid=0&tid=25922006&type=1&file=12A-1.004.doc
 OK	florida/rules/12A-1.005.doc	59392	9089ba8b8879b9ca5adb951ff1a2762a76d8c322d06c0eaff896a4196a5be02b	2026-12-22T14:13:02Z	https://flrules.org/gateway/readFile.asp?sid=0&tid=30312614&type=1&file=12A-1.005.doc
@@ -429,10 +429,10 @@ BLOCKED	miami-dade/pubs/gonightly-tourist.html	0	-	2026-12-22T14:13:36Z	http://g
 OK	miami-dade/ordinances/fy2024-25-agenda-item-h.pdf	1518883	b55a88904305a76d247c910ea934465dbb38fd9d943c0e7f2b152431302c53a9	2026-12-22T14:13:36Z	https://www.miamidade.gov/resources/budget/adopted/fy2024-25/agenda-item-h.pdf
 OK	miami-dade/ordinances/fy2026-27-agenda-item-h.pdf	1152343	05bfdd3b6905f7ec6bc868ebf72e9eb3fef19537fd805ce352c99ea7a4b71e0b	2026-12-22T14:13:36Z	https://www.miamidade.gov/resources/budget/fy-26-27/adopted/agenda-item-h.pdf
 OK	miami-dade/ordinances/fy2025-26-agenda-item-h.pdf	1764794	56d33083b5561970c4075ecd5ebb7a0f1524f4b147e0397925e5a1cc5dcbf0ce	2026-12-22T14:13:36Z	https://www.miamidade.gov/resources/budget/adopted/fy2025-26/agenda-item-h.pdf
-OK	miami-dade/ordinances/130845-withdrawn-tdt.pdf	697775	45bf29d0e8fd3e920982caec638ecd01f53fb8929a2db8a1816553ce02ee5906	2026-12-22T14:13:36Z	https://www.miamidade.gov/govaction/legistarfiles/Matters/Y2013/130845.pdf
-OK	miami-dade/ordinances/252320.pdf	4474158	73b23b921d88844ea45028708fb1190666f30fb26a27cd3692332e9fc55cb399	2026-12-22T14:13:36Z	https://www.miamidade.gov/govaction/legistarfiles/Matters/Y2025/252320.pdf
-OK	miami-dade/ordinances/192262.pdf	5569604	bd019a0d89695b68780834699c9108761dc9a2fcb16968426bee5aa63226d601	2026-12-22T14:13:36Z	https://www.miamidade.gov/govaction/legistarfiles/Matters/Y2019/192262.pdf
-OK	miami-dade/ordinances/110856-utility-tax.pdf	222420	dd245a1ce453f39784b6eec1d6240654d83f6accb3e5451ae67e99253a8cb2c5	2026-12-22T14:13:36Z	https://www.miamidade.gov/govaction/legistarfiles/Matters/Y2011/110856.pdf
+REMOVED	miami-dade/ordinances/130845-withdrawn-tdt.pdf	697775	45bf29d0e8fd3e920982caec638ecd01f53fb8929a2db8a1816553ce02ee5906	2026-12-22T14:13:36Z	https://www.miamidade.gov/govaction/legistarfiles/Matters/Y2013/130845.pdf
+REMOVED	miami-dade/ordinances/252320.pdf	4474158	73b23b921d88844ea45028708fb1190666f30fb26a27cd3692332e9fc55cb399	2026-12-22T14:13:36Z	https://www.miamidade.gov/govaction/legistarfiles/Matters/Y2025/252320.pdf
+REMOVED	miami-dade/ordinances/192262.pdf	5569604	bd019a0d89695b68780834699c9108761dc9a2fcb16968426bee5aa63226d601	2026-12-22T14:13:36Z	https://www.miamidade.gov/govaction/legistarfiles/Matters/Y2019/192262.pdf
+REMOVED	miami-dade/ordinances/110856-utility-tax.pdf	222420	dd245a1ce453f39784b6eec1d6240654d83f6accb3e5451ae67e99253a8cb2c5	2026-12-22T14:13:36Z	https://www.miamidade.gov/govaction/legistarfiles/Matters/Y2011/110856.pdf
 OK	miami-dade/pubs/strive305-business-guide-2024.pdf	7526739	b2380bf9101703974dc41ed7373d01f37315f10b1b178633faa0536998221fb6	2026-12-22T14:13:36Z	https://www.miamidade.gov/resources/mayor/documents/2024-strive305-business-resource-guide.pdf
 OK	miami-dade/ordinances/fy2026-27-agenda-item-a.pdf	1025999	f41971964fbbdb8d88f74bd01ade98bc41aa31f757d2c8dc569adf6dd8233055	2026-12-22T14:13:37Z	https://www.miamidade.gov/resources/budget/fy-26-27/adopted/agenda-item-a.pdf
 OK	miami-dade/ordinances/fy2026-27-agenda-item-c.pdf	1136064	6aca358f61f10f19d7cccac2ec8a0e2d8c06c02e536ecf286bd6fdd74d3740b3	2026-12-22T14:13:37Z	https://www.miamidade.gov/resources/budget/fy-26-27/adopted/agenda-item-c.pdf
@@ -486,7 +486,7 @@ OK	miami-dade/pubs/miamibeach-resort-tax-2024.pdf	31612	81ec970f7eb24d97c7852f00
 BLOCKED	miami-dade/pubs/non-ad-valorem.html	0	-	2026-12-22T14:14:16Z	https://www.miamidadepa.gov/pa/property-assessments/non-ad-valorem-assessments.page
 BLOCKED	miami-dade/pubs/paying-taxes.html	0	-	2026-12-22T14:14:16Z	https://www.miamidadepa.gov/pa/property-assessments/paying-real-estate-taxes.page
 OK	federal/pubs/irb-2025-45.html	305016	a995b82f6e4d6c4303ebf137f76e87ba52b3ec4ee21ea921e2bb0c662de0eb0b	2026-12-22T14:14:16Z	https://www.irs.gov/irb/2025-45_IRB
-OK	miami-dade/ordinances/261538.pdf	9467957	30240d0f6e51dc555a0c757187653160336598f3fd9a982226b3edefd0ff3e60	2026-12-22T14:14:14Z	https://www.miamidade.gov/govaction/legistarfiles/Matters/Y2026/261538.pdf
+REMOVED	miami-dade/ordinances/261538.pdf	9467957	30240d0f6e51dc555a0c757187653160336598f3fd9a982226b3edefd0ff3e60	2026-12-22T14:14:14Z	https://www.miamidade.gov/govaction/legistarfiles/Matters/Y2026/261538.pdf
 OK	florida/rules/12B-7.004.doc	22528	3caa830fed29aa20741561816d45eac92abbcbae94356f5be5e87159ce4ead9f	2026-12-22T14:14:16Z	https://flrules.org/gateway/readFile.asp?sid=0&tid=12923327&type=1&file=12B-7.004.doc
 OK	federal/pubs/irb-2025-32.html	284551	a231abffe63467164c92be26058a606bd41a9f23c50a83c0d4eb938f70108e8b	2026-12-22T14:14:16Z	https://www.irs.gov/irb/2025-32_IRB
 BLOCKED	miami-dade/pubs/tpp-filing.html	0	-	2026-12-22T14:14:16Z	https://www.miamidadepa.gov/pa/tangible-personal-property/filing-return.page
@@ -673,22 +673,22 @@ BLOCKED	miami-dade/pubs/mdpa-trim-notice-guide-tpp.pdf	0	-	2026-12-22T14:18:41Z	
 OK	miami-dade/pubs/IO-04-87-stormwater.pdf	22165	9d7ba077a6cde38740fe5bac891ff232eef84e05195d83be5713e10d49733e9b	2026-12-22T14:19:08Z	https://documents.miamidade.gov/ao-io/IO/IO-04-87.pdf
 BLOCKED	miami-dade/pubs/cdt-bond-os.pdf	0	-	2026-12-22T14:19:08Z	https://www.miamidade.gov/finance/library/convtax.pdf
 OK	miami-dade/pubs/property-taxes-pay.html	69112	99fba7b8558d11ac8e4e4ed214ba43fcd0d1ca39b656ac10cbd330e095f88e65	2026-12-22T14:19:08Z	https://www.miamidadepa.gov/pa/property-assessments/property-taxes-pay.page
-OK	miami-dade/pubs/ethics-21-51.pdf	222211	57b3a514a824c746df3f2342a1546900a4bb8d3c772ff6b14e02debd0c84af72	2026-12-22T14:19:08Z	https://ethics.miamidade.gov/library/inquiry-2021/21-51-holder.pdf
+REMOVED	miami-dade/pubs/ethics-21-51.pdf	222211	57b3a514a824c746df3f2342a1546900a4bb8d3c772ff6b14e02debd0c84af72	2026-12-22T14:19:08Z	https://ethics.miamidade.gov/library/inquiry-2021/21-51-holder.pdf
 OK	miami-dade/pubs/miamibeach-legal-ad-2024-12.pdf	198393	155e147fe66f696691e8e31eeed2733a1a31e97946846cef7f868a96ff655e86	2026-12-22T14:19:08Z	https://www.miamidade.gov/resources/legal-ads/municipalities/miami-beach/05-12112024-03-Long-Ordinances.pdf
 OK	miami-dade/pubs/impact-fee-rates.pdf	280830	2c2a01e10e44a7775b0269299af59ff4ec3667723f544b99a9cfc46ab98c5275	2026-12-22T14:19:08Z	https://www.miamidade.gov/resources/economy/zoning/documents/impact-fee-rates.pdf
 OK	miami-dade/pubs/IO-04-133.pdf	234970	922980a90e39929d77da0def835264fa928d0994344bb082f95f4b8e2cea1740	2026-12-22T14:19:08Z	https://documents.miamidade.gov/ao-io/IO/IO-04-133.pdf
-OK	miami-dade/ordinances/261685.pdf	1011154	0b444c3c3f9f275c6c1d931d6879895e56b7cab86827f862b4e335e72aff2f91	2026-12-22T14:19:08Z	https://www.miamidade.gov/govaction/legistarfiles/Matters/Y2026/261685.pdf
+REMOVED	miami-dade/ordinances/261685.pdf	1011154	0b444c3c3f9f275c6c1d931d6879895e56b7cab86827f862b4e335e72aff2f91	2026-12-22T14:19:08Z	https://www.miamidade.gov/govaction/legistarfiles/Matters/Y2026/261685.pdf
 OK	federal/pubs/irs-4980h-qa.html	218182	e9925fa06f3ac58bf2245532138c41d468b86846283926ef16f4453b6832987d	2026-12-22T14:19:11Z	https://www.irs.gov/affordable-care-act/employers/questions-and-answers-on-employer-shared-responsibility-provisions-under-the-affordable-care-act
 OK	federal/pubs/irs-4980h-payment-types.html	126135	0f37e31ca06e6fc88d8af28c2d6b0c3d706d78acc248687e8d359ab745ae9637	2026-12-22T14:19:18Z	https://www.irs.gov/affordable-care-act/employers/types-of-employer-payments-and-how-theyre-calculated
 OK	miami-dade/pubs/dor-surtax-rates-pointmatch.html	29022	c54b25453ff4e0360dfcf18efd35d14b0826f8b56903e2ba24f6bee61470381f	2026-12-22T14:19:39Z	https://pointmatch.floridarevenue.com/General/DiscretionarySalesSurtaxRates.aspx
 OK	miami-dade/pubs/dor-mpst.html	55666	a2b0bc4d7fc56a6877c415748717cb1fea9559519aefadb372af6fe79e0073f4	2026-12-22T14:19:39Z	https://floridarevenue.com/taxes/governments/Pages/mpst.aspx
 OK	miami-dade/pubs/budget-fy2025-26-revenue-forecast.pdf	1191233	1d9a15581ff1307b3748d813c5c7322d7890ff61647076233f5945cad3c1c499	2026-12-22T14:19:39Z	https://www.miamidade.gov/resources/budget/adopted/fy2025-26/revenue-forecast.pdf
 OK	miami-dade/pubs/budget-fy2026-27-proposed-revenue.pdf	803217	ac5e5478dc2f7ce8b4591a4338edf860494ff8057567a458969fe8cb62a66fb8	2026-12-22T14:19:39Z	https://www.miamidade.gov/resources/budget/fy-26-27/proposed/revenue.pdf
-OK	miami-dade/ordinances/252456.pdf	13117667	2a0a54618a326798cf574a17e9f2887d56653927049fe992ccb8cfc0e8e6d427	2026-12-22T14:19:39Z	https://www.miamidade.gov/govaction/legistarfiles/Matters/Y2025/252456.pdf
-OK	miami-dade/ordinances/261581.pdf	4616225	2db4a68332ceefaa59dfb1c6645545af1b9e7daf50a35f0d384f8c52544222d8	2026-12-22T14:19:39Z	https://www.miamidade.gov/govaction/legistarfiles/Matters/Y2026/261581.pdf
-OK	miami-dade/ordinances/261748.pdf	5210770	ba782f279220d79523e3926c8133b6a017bb0666d80b3659ec9063b2304c10d2	2026-12-22T14:19:39Z	https://www.miamidade.gov/govaction/legistarfiles/Matters/Y2026/261748.pdf
+REMOVED	miami-dade/ordinances/252456.pdf	13117667	2a0a54618a326798cf574a17e9f2887d56653927049fe992ccb8cfc0e8e6d427	2026-12-22T14:19:39Z	https://www.miamidade.gov/govaction/legistarfiles/Matters/Y2025/252456.pdf
+REMOVED	miami-dade/ordinances/261581.pdf	4616225	2db4a68332ceefaa59dfb1c6645545af1b9e7daf50a35f0d384f8c52544222d8	2026-12-22T14:19:39Z	https://www.miamidade.gov/govaction/legistarfiles/Matters/Y2026/261581.pdf
+REMOVED	miami-dade/ordinances/261748.pdf	5210770	ba782f279220d79523e3926c8133b6a017bb0666d80b3659ec9063b2304c10d2	2026-12-22T14:19:39Z	https://www.miamidade.gov/govaction/legistarfiles/Matters/Y2026/261748.pdf
 REMOVED	miami-dade/pubs/dor-mpst.xlsx	235906	4e997035a736ca57fae8dc8fbb97d22276fbfc6cc81488128b76f90172c6c43e	2026-12-22T14:19:50Z	https://floridarevenue.com/taxes/Documents/mpst.xlsx
-OK	miami-dade/pubs/dor-mpst-newlevy.xlsx	27496	a2756b41dc8546ed477ef429162614891548e686bb36c819ee092ba6d8101148	2026-12-22T14:19:51Z	https://floridarevenue.com/taxes/Documents/newlevy.xlsx
+REMOVED	miami-dade/pubs/dor-mpst-newlevy.xlsx	27496	a2756b41dc8546ed477ef429162614891548e686bb36c819ee092ba6d8101148	2026-12-22T14:19:51Z	https://floridarevenue.com/taxes/Documents/newlevy.xlsx
 OK	florida/rules/12A-15.0035.doc	32256	3e33af0dcb4bba275c677b0300c90885fa7a3d2633e033d679190f09c6a49522	2026-12-22T14:23:11Z	https://flrules.org/gateway/readFile.asp?sid=0&tid=29220006&type=1&file=12A-15.0035.doc
 OK	federal/cfr/t26/part51.xml	53246	3346f4de766256c43654845b00441af6a0afb25cb73bd81ce21f8fba44f8f818	2026-12-22T14:25:42Z	https://www.ecfr.gov/api/versioner/v1/full/2026-12-18/title-26.xml?part=51
 BLOCKED	federal/pubs/ssa-05-10022.pdf	0	-	2026-12-22T14:34:50Z	https://www.ssa.gov/pubs/EN-05-10022.pdf
@@ -717,3 +717,13 @@ OK	federal/pubs/f1040sse-2026.pdf	77739	a42f5a19c0e84a966a49b5f4ca021d3f49c4fda2
 OK	federal/pubs/f1040sc-2026.pdf	119172	cc44e7d1150e54d991835814c1191f60a32617730ca9e50e6f532b51293a86b4	2026-12-22T17:59:06Z	https://www.irs.gov/pub/irs-pdf/f1040sc.pdf
 OK	federal/pubs/i1040gi-2026-draft.pdf	7648888	d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f	2026-12-22T17:59:06Z	https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf
 OK	federal/pubs/f8995-2026-draft.pdf	237458	d698390e2990de21b8df9ccb485f9309b817707d4871581118337bf7c1b14fd8	2026-12-22T17:59:06Z	https://www.irs.gov/pub/irs-dft/f8995--dft.pdf
+OK	federal/pubs/n1392.pdf	99847	06f5a942f0497be9930d8ffc84d1ba9641cc21a56ffed60c0cccdf59a00ed61f	2026-12-22T19:31:07Z	https://www.irs.gov/pub/irs-pdf/n1392.pdf
+OK	federal/pubs/f7206-2026.pdf	63429	863c82bd31b674d693653546a6479c34b8fa0b2e8a2a97a7a11d0d4f5030c9bb	2026-12-22T18:33:38Z	https://www.irs.gov/pub/irs-pdf/f7206.pdf
+OK	federal/pubs/i7206-2026.pdf	135415	db62a53a54bd570d2aed76d9946e6ef885072503e952d93d7306db5db88bd9fd	2026-12-22T18:33:38Z	https://www.irs.gov/pub/irs-pdf/i7206.pdf
+OK	federal/pubs/p560-2026-draft.pdf	1722615	35acacfd5929e0ed06788ca623452b27da26a916b99be63eea07f46638bec4d5	2026-12-22T18:33:39Z	https://www.irs.gov/pub/irs-dft/p560--dft.pdf
+OK	federal/pubs/i8995-2026-draft.pdf	391811	08734962e67437d741b4d3f234a10296f230ac161058f01b2185d4c7e07125c4	2026-12-22T18:33:40Z	https://www.irs.gov/pub/irs-dft/i8995--dft.pdf
+OK	federal/pubs/p974.pdf	1861233	e17265a7ff82e0b2541dbf7bd90797bdaa1eb5678c3d23d059f42939274f0845	2026-12-22T18:33:41Z	https://www.irs.gov/pub/irs-pdf/p974.pdf
+OK	federal/pubs/f8881.pdf	69342	2c0eb13f68f1d09cf4f66772635653b94952357d74943d688940d773fd7ec5ee	2026-12-22T19:09:10Z	https://www.irs.gov/pub/irs-pdf/f8881.pdf
+OK	federal/pubs/i8881.pdf	140087	2e2d285cc9877411cd8c406284949f82ab105a5de0a9f4287fa627fbc1bef6da	2026-12-22T19:09:10Z	https://www.irs.gov/pub/irs-pdf/i8881.pdf
+OK	federal/pubs/n-24-02.pdf	338432	4f1e3dde1415ab7d2ecf404faf9750a9e0ab349be160b1cf34253d98c6d36d91	2026-12-22T19:09:58Z	https://www.irs.gov/pub/irs-drop/n-24-02.pdf
+OK	florida/rules/12C-1.343.doc	21504	7ebdc1cb45e36704bd36ea3550778deae050ba5ce3b00feda44aa104aed29959	2026-12-22T19:16:49Z	https://flrules.org/gateway/readFile.asp?sid=0&tid=10925321&type=1&file=12C-1.343.doc

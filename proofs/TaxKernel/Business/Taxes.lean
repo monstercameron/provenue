@@ -134,6 +134,9 @@ def tSeSs := exactly lineSeSs .year perSelfEmployed
 def tSeMed := exactly lineSeMed .year perSelfEmployed
 def tSeHalf := exactly lineSeHalf .year perIncome
 def tAddMedLine := exactly lineAddMed .year perIncome
+def tSepLimit := exactly lineSepLimit .year perIncome
+def tHealth := exactly lineHealth .year perIncome
+def tBusinessIncome := exactly lineQbiIncome .year perIncome
 def tTwenty := exactly lineTwenty .year perIncome
 def tQbiMin := exactly lineQbiMin .year perIncome
 def tQbiSimple := exactly lineQbiSimple .year perIncome
@@ -145,7 +148,7 @@ def Taxes : List Tax :=
   [tFitw, tSsEmployee, tMedEmployee, tAddMed, tSsEmployer, tMedEmployer, tFuta, tRt, tYearFitw, tYearSs, tYearMed, tYearAddMed, tSsQuarter, tMedQuarter, tRtQuarter, tSsYear, tMedYear, tRtYear,
    tFutaYear, tAcaMonth, tAcaYear, tSalesState, tSalesCounty, tSurtaxed, tBoat, tCash, tTourist, tSports, tConvention, tHotelFood, tHomeless, tBeachRooms, tBalRooms, tSurfRooms, tBeachFood, tBalFood, tSurfFood,
    tDeedState, tDeedSurtax, tNote, tMortgage, tIntangible, tFirpta, tSchools, tCounty, tCity, tRegional, tTangible, tFraction, tFloridaCorporate, tFederalCorporate, tFederalInstallment, tFloridaInstallment, tSelfEmployment, tNetEarnings, tAddMedOwed,
-   tQbiIncome, tExcessLoss, tTaxable, tQbi, tIndividual, tMinimumTax, tStandard, tWhole, tSeNet, tSeSs, tSeMed, tSeHalf, tAddMedLine, tTwenty, tQbiMin, tQbiSimple, tEic, tTaxLine]
+   tQbiIncome, tExcessLoss, tTaxable, tQbi, tIndividual, tMinimumTax, tStandard, tWhole, tSeNet, tSeSs, tSeMed, tSeHalf, tAddMedLine, tSepLimit, tHealth, tBusinessIncome, tTwenty, tQbiMin, tQbiSimple, tEic, tTaxLine]
 /-- Rules that only measure one employee's wages for a period. They round nothing, so their results may be added up (`quarters_add_up`). -/
 def Measures : List Rule := [quarterWages, quarterSsWages, quarterRtWages, futaWages]
 

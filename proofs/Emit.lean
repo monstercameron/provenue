@@ -99,6 +99,8 @@ def planPoint (p : Plan) : StateM Nat (List Int × List (List Int)) := do
     return ((p.inputs.zip ρ).map fun (i, v) => 
       if freelancerScope.any (·.id = i.name) then 0
       else if i.name = "grossReceipts" then 2000000 + v % 24000000
+      -- mostly below the limit for a SEP, or few points would be accepted
+      else if i.name = "sepContribution" then v % 1000000
       else v % 2000000, [])
   -- The same for the sale and the purchase, but with no answer left open and with both answers to a question that switches a line on or off.
   let questions := if p.name = salePlan.name then saleQuestions else if p.name = closingPlan.name then closingQuestions else []

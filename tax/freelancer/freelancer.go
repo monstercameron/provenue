@@ -9,7 +9,7 @@ package freelancer
 import "github.com/monstercameron/provenue/kernel"
 
 // Version names the meaning of requests and answers. It changes when a question is added or an amount can come out differently.
-const Version = "us-freelancer-2026.v2"
+const Version = "us-freelancer-2026.v3"
 
 // TaxYear is the only year supported.
 const TaxYear = 2026
@@ -19,10 +19,15 @@ type Request struct {
 	// Version may be empty. If given, it must be the Version of this package.
 	Version string `json:"version,omitempty"`
 	TaxYear int    `json:"taxYear"`
-	// GrossReceipts and Expenses are the year's totals for the business, EstimatedPayments what was paid for 2026 on Form 1040-ES.
+	// GrossReceipts and Expenses are the year's totals for the business. EstimatedPayments is what was paid for 2026 on Form 1040-ES and what was left with
+	// the IRS from 2025.
 	GrossReceipts     int64 `json:"grossReceiptsCents"`
 	Expenses          int64 `json:"expensesCents"`
 	EstimatedPayments int64 `json:"estimatedPaymentsCents"`
+	// HealthPremiums is what the owner paid for their own medical, dental and vision insurance, SepContribution what goes into their own SEP for 2026.
+	// Neither belongs in Expenses.
+	HealthPremiums  int64 `json:"healthPremiumsCents"`
+	SepContribution int64 `json:"sepContributionCents"`
 	// Answers holds yes or no for every question of Questions, by its ID. A question without an answer is a reason to refuse, never a guess.
 	Answers map[string]bool `json:"answers"`
 

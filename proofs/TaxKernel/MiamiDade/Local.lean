@@ -10,7 +10,7 @@ stormwater fee and the water and sewer connection charge.
 Three points of law decide most of these numbers:
 * s. 125.0104(3)(b) and s. 212.0306(2)(d), Fla. Stat.: the county's tourist and food taxes do not apply in the cities with their own resort tax (Miami Beach, Bal Harbour, Surfside), while the 3%
   convention tax does apply in Miami Beach;
-* s. 166.231(2): fuel oil is never taxed at more than 4 cents a gallon, whatever percentage a city has adopted;
+* s. 166.231(2): the 4-cent fuel oil ceiling falls proportionately when the electricity rate is below 10%;
 * s. 202.16(3)(b): the local communications tax is rounded on its own.
 
 The county code itself is behind a bot challenge and was not read, except where budget ordinances reprint it. Rates come from the statutes, the adopted 2026-27 budget and state rate tables.
@@ -330,7 +330,7 @@ def balCommission : Param := ⟨"mdcBalHarbourCommissionRate", 2000, "rate", "2%
   "Each operator shall deduct two percent (2%) of the amount of tax collected and/or due"⟩
 def balLateFirst : Param := ⟨"mdcBalHarbourLateFirst", 10000, "rate", "10%", "Bal Harbour Village Fee Schedule FY 2027 (Code s. 18-38)", balFees,
   "Resort Tax Late Fee 10% Of the amount due"⟩
-def balLateSecond : Param := ⟨"mdcBalHarbourLateSecond", 10000, "rate", "10%", "Bal Harbour Village resort tax packet (2023), item 7(b)", balForm,
+def balLateSecond : Param := ⟨"mdcBalHarbourLateSecond", 10000, "rate", "10%", "Bal Harbour Village resort tax packet (2023), item 7(b), and FY 2027 Fee Schedule, s. 18-38 (ambiguous base)", balForm,
   "shall pay a second delinquency of 10% of the amount of the tax in addition to the full amount of the tax and the 10% penalty first imposed"⟩
 def balFraud : Param := ⟨"mdcBalHarbourFraudRate", 25000, "rate", "25%", "Bal Harbour Village resort tax packet (2023), item 7(c)", balForm,
   "a penalty of 25% of the amount of the tax shall be added thereto"⟩
@@ -498,7 +498,7 @@ def surfCredit : Rule :=
     inputs := [amt "taxDue" "Resort tax due for the month"], body := .min (atRate (v 0) surfCreditRate) surfCreditCap }
 def balCredit : Flat :=
   { fn := "BalHarbourResortTaxCommission", title := "Bal Harbour resort tax: operator's commission", jur := "miami-dade", cat := "excise", records := ["mdc-bal-harbour-resort-tax"]
-    cite := "Bal Harbour Village resort tax packet (2023), item 5", doc := "the Bal Harbour commission of 2% per tax column, with no maximum."
+    cite := "Bal Harbour Village resort tax packet (2023), item 5", doc := "the Bal Harbour commission of 2% per tax column, with no maximum. Only the 2023 packet supports this rate."
     input := amt "taxDue" "Monthly tax from one Line D column only, rooms or food and drink", rate := balCommission }
 
 /-- 0 on time, 1 late, 2 later than the 30th day after the tax became delinquent. -/
@@ -509,20 +509,25 @@ def resortPenalty (fn city record cite : String) (first second : Param) : Rule :
     inputs := [amt "tax" "Resort tax that was not paid on time", latenessInput]
     body := .ifEq (v 1) 0 0 (.ifEq (v 1) 1 (atRate (v 0) first) (atRate (v 0) first + atRate (v 0) second)) }
 def surfPenalty : Rule := resortPenalty "SurfsideResortTaxLatePenalty" "Surfside" "mdc-surfside-resort-tax" "Surfside Town Code s. 70-117(a), (b)" surfLateFirst surfLateSecond
-def balPenalty : Rule := resortPenalty "BalHarbourResortTaxLatePenalty" "Bal Harbour" "mdc-bal-harbour-resort-tax" "Bal Harbour Village Code s. 18-38; resort tax packet (2023), item 7" balLateFirst balLateSecond
+def balPenalty : Rule :=
+  let r := resortPenalty "BalHarbourResortTaxLatePenalty" "Bal Harbour" "mdc-bal-harbour-resort-tax"
+    "Bal Harbour Village resort tax packet (2023), item 7(a)–(b), and FY 2027 Fee Schedule, s. 18-38" balLateFirst balLateSecond
+  { r with doc := r.doc ++ " The 2023 packet bases both penalties on tax alone ($200 total on $1,000). The FY 2027 fee schedule could include the first penalty in the second base ($210 total). Confirm with the village." }
 def resortInterest (fn city record cite : String) (rate : Param) : Rule :=
   { fn := fn, title := city ++ " resort tax: interest", jur := "miami-dade", cat := "penalty", records := [record], cite := cite
     doc := s!"{city} interest on late resort tax: 1% of the tax for each month or part of a month since it became delinquent. Rounded once."
     inputs := [amt "tax" "Unpaid resort tax excluding penalties", ⟨"months", "count", 0, 600, "Months of delinquency; a started month counts in full"⟩]
     body := atRate (v 0) (v 1 * rate) }
 def surfInterestRule : Rule := resortInterest "SurfsideResortTaxInterest" "Surfside" "mdc-surfside-resort-tax" "Surfside Town Code s. 70-117(d)" surfInterest
-def balInterestRule : Rule := resortInterest "BalHarbourResortTaxInterest" "Bal Harbour" "mdc-bal-harbour-resort-tax" "Bal Harbour Village resort tax packet (2023), item 7(d)" balInterest
+def balInterestRule : Rule :=
+  let r := resortInterest "BalHarbourResortTaxInterest" "Bal Harbour" "mdc-bal-harbour-resort-tax" "Bal Harbour Village resort tax packet (2023), item 7(d)" balInterest
+  { r with doc := r.doc ++ " Only the 2023 packet supports this rate." }
 def surfFraudRule : Flat :=
   { fn := "SurfsideResortTaxFraudPenalty", title := "Surfside resort tax: fraud penalty", jur := "miami-dade", cat := "penalty", records := ["mdc-surfside-resort-tax"], cite := "Surfside Town Code s. 70-117(c)"
     doc := "the extra 25% of the tax charged in Surfside when nonpayment is due to fraud, on top of the late penalties.", input := amt "tax" "Resort tax not paid because of fraud", rate := surfFraud }
 def balFraudRule : Flat :=
   { fn := "BalHarbourResortTaxFraudPenalty", title := "Bal Harbour resort tax: fraud penalty", jur := "miami-dade", cat := "penalty", records := ["mdc-bal-harbour-resort-tax"], cite := "Bal Harbour Village resort tax packet (2023), item 7(c)"
-    doc := "the extra 25% of the tax charged in Bal Harbour when nonpayment is due to fraud, on top of the late penalties.", input := amt "tax" "Resort tax not paid because of fraud", rate := balFraud }
+    doc := "the extra 25% of the tax charged in Bal Harbour when nonpayment is due to fraud, on top of the late penalties. Only the 2023 packet supports this rate.", input := amt "tax" "Resort tax not paid because of fraud", rate := balFraud }
 
 /-! ## Rules: deeds, fuel, utilities, communications, fees -/
 
@@ -796,7 +801,8 @@ Law: Surfside Town Code s. 70-117(a), (b): the second penalty applies to an oper
 7(a), (b), in nearly the same words.
 Says: nothing on time; the nearest cent to 10% when late; exactly twice that amount after the 30th day. Both municipalities give the same result.
 Why: the second 10% is on the tax, not on tax plus the first penalty, and paying on the 30th day itself still avoids it.
-Limits: rounding each penalty separately is an assumption (the codes are silent). Interest and the fraud penalty are separate rules. -/
+Limits: rounding each penalty separately is an assumption (the codes are silent). Interest and the fraud penalty are separate rules.
+Covers: BalHarbourResortTaxLatePenalty -/
 theorem resort_penalty_correct (t : Int) :
     surfPenalty.run [t, 0] = 0 ∧ Nearest (surfPenalty.run [t, 1]) (t * 10000) 100000 ∧ surfPenalty.run [t, 2] = 2 * surfPenalty.run [t, 1] ∧ ∀ l, balPenalty.run [t, l] = surfPenalty.run [t, l] := by
   refine ⟨rfl, halfUp_nearest (t * 10000) 100000 (by decide), ?_, fun _ => rfl⟩
@@ -808,7 +814,8 @@ theorem resort_penalty_correct (t : Int) :
 Law: Bal Harbour Fee Schedule FY 2027: "10% Of amount due plus the first 10% Penalty imposed"; the 2023 packet: "10% of the amount of the tax in addition to the full amount of the tax and the 10% penalty first imposed".
 Says: if the second fee were 10% of (tax + first penalty), it would exceed the amount used here by 1% of the tax, to within one cent; on $10,000 of tax, $1,100 instead of $1,000.
 Why: puts a price on an ambiguous line. The rule follows the longer 2023 text, which matches Surfside's code.
-Limits: the village code itself could not be read. -/
+Limits: the village code itself could not be read.
+Covers: BalHarbourResortTaxLatePenalty -/
 theorem balHarbour_second_fee (t : Int) :
     let first := balPenalty.run [t, 1]
     let second := balPenalty.run [t, 2] - first
@@ -823,7 +830,8 @@ theorem balHarbour_second_fee (t : Int) :
 Law: Surfside Town Code s. 70-117(d): "one percent per month or fraction thereof, on the amount of the tax, exclusive of penalties"; Bal Harbour packet, item 7(d): "1% per month or portion thereof".
 Says: interest is the nearest cent to tax x months / 100, zero for no months, never falls with time, and is the same in both municipalities.
 Why: charging interest on penalties, or compounding it, overstates the debt.
-Limits: the number of started months is counted by the caller. -/
+Limits: the number of started months is counted by the caller.
+Covers: BalHarbourResortTaxInterest -/
 theorem resort_interest_correct (t m k : Int) (ht : 0 ≤ t) (h : m ≤ k) :
     Nearest (surfInterestRule.run [t, m]) (t * m) 100 ∧ surfInterestRule.run [t, 0] = 0 ∧ surfInterestRule.run [t, m] ≤ surfInterestRule.run [t, k] ∧
     ∀ n, balInterestRule.run [t, n] = surfInterestRule.run [t, n] := by
@@ -885,13 +893,22 @@ theorem utility_rates_legal :
     (∀ f ∈ [electricTax, waterTax, naturalGasTax, lpGasTax, madeGasTax], ∀ i ∈ f.items, 0 ≤ i.value ∧ i.value ≤ utilityLimit.value) ∧
     (∀ i ∈ fuelOilRows.1 :: fuelOilRows.2, 0 ≤ i.value ∧ i.value ≤ utilityLimit.value) ∧ (∀ i ∈ fuelOilGallons.items, 0 ≤ i.value ∧ i.value ≤ fuelOilCap.value) := by decide +kernel
 
+/-- **The full four-cent ceiling applies wherever the table charges for fuel oil.**
+Law: s. 166.231(1)(a) and (2) scale the ceiling by the ratio of the local electricity rate to 10 percent.
+Says: every nonzero fuel oil entry in either table has an electricity entry for that place at the statutory maximum.
+Why: a future cut in electricity tax must trigger review of the ceiling. Surfside’s 5% is its fuel oil rate.
+Covers: MiamiDadeUtilityTaxFuelOil MiamiDadeUtilityTaxFuelOilPerGallon -/
+theorem fuelOil_electricity :
+    ((fuelOilRows.1 :: fuelOilRows.2) ++ fuelOilGallons.items).all (fun oil =>
+      oil.value == 0 || electricTax.items.any (fun power => power.label == oil.label && power.value == 10000)) = true := by decide +kernel
+
 theorem fuelOil_eval (c g s : Int) : fuelOilTax.run [c, g, s, 0] =
     min (halfUp.run [c * pickV s 0 fuelOilRows.1 fuelOilRows.2, 100000]) (halfUp.run [g * 40000, 1000000]) := by
   have h := eval_pick [c, g, s, 0] (v 2) fuelOilRows.2 0 fuelOilRows.1
   show min (halfUp.run [c * TaxKernel.eval [c, g, s, 0] (pickE (v 2) 0 fuelOilRows.1 fuelOilRows.2), 100000]) _ = _
   rw [h]; rfl
 
-/-- **Fuel oil above 40 cents a gallon: the 10% rate never matters, the tax is 4 cents a gallon.**
+/-- **In the unincorporated area the fuel oil ceiling binds at 40 cents a gallon.**
 Law: s. 166.231(2): "fuel oil shall be taxed at a rate not to exceed 4 cents per gallon".
 Says: for non-engine use the tax is the smaller of the reported percentage of the price and 4 cents a gallon, each to the nearest cent. In the unincorporated area (10%), once the price is at least 40 cents a gallon, it equals the 4-cent amount, the
 same as in the cities that reported "$.04/gal".

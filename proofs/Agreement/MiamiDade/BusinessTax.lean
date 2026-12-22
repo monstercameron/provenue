@@ -103,8 +103,9 @@ def Own.schedule : List (List Int) :=
 def Own.cell (category column : Int) : Int := line column (Own.schedule.getD category.toNat [])
 
 /-- The printed price, and the printed step for each unit beyond those included. -/
-def Own.receipt (category area units : Int) : Int :=
-  Own.cell category area + excess units (Own.cell category 2) * Own.cell category (3 + area)
+def Own.receipt (category area units rooms extra : Int) : Int :=
+  let count := if category ∈ [4, 58, 85] then rooms else if category = 33 then extra else units
+  Own.cell category area + excess count (Own.cell category 2) * Own.cell category (3 + area)
 
 /-- "1 to 30 seats", "31 to 74 seats", "75 to 149 seats", "150 & over": $45, $90, $135, $180 in a city and $75, $150, $225, $300 elsewhere. The schedule has the same steps for parking spaces. -/
 def Own.seats (n area : Int) : Int :=
@@ -123,19 +124,29 @@ def Own.noReceipt (tax : Int) : Int := percentOf tax 25000
 def Own.transferFee (tax localFee : Int) : Int := atLeast (upTo localFee (upTo (percentOf tax 10000) 2500)) 300
 
 /-- Row by row, the rule's tariffs give the numbers of the print. -/
-theorem schedule_rows : ∀ k ∈ List.range 91, k ≠ 33 → ∀ a ∈ [(0 : Int), 1],
+theorem schedule_rows : ∀ k ∈ List.range 91, ∀ a ∈ [(0 : Int), 1],
     lbtBase.run [lbtTariff.run [Int.ofNat k], a] = Own.cell (Int.ofNat k) a ∧ lbtIncluded.run [lbtTariff.run [Int.ofNat k]] = Own.cell (Int.ofNat k) 2 ∧
     lbtExtra.run [lbtTariff.run [Int.ofNat k], a] = Own.cell (Int.ofNat k) (3 + a) := by decide +kernel
 
-/-- **The receipt is the printed price, where the schedule prints one.** The rule itself is not counted as fixed (see `Agreement/Open.lean`): for apartments and hotels (4), mobile home parks (58) and time shares
-(85) the print starts at 5 units, and for dealers in intangible property (33) it does not say how many employees are included. The rule answers in these cases too; the schedule does not. -/
-theorem receipt_printed (c a u : Int) (h0 : 0 ≤ c) (h1 : c ≤ 90) (ha : 0 ≤ a) (ha' : a ≤ 1)
-    (_ : c ≠ 33) (_ : c = 4 ∨ c = 58 ∨ c = 85 → 5 ≤ u) : receipt.run [c, a, u] = Own.receipt c a u := by
-  obtain ⟨b, i, e⟩ := schedule_rows c.toNat (List.mem_range.2 (by omega)) (by omega) a (by
+/-- The rooms and spaces input starts at five. For row 33 the count is already the number of
+chargeable additional employees, so there is no allowance left to subtract. -/
+theorem receipt_fixed : Fixes receipt Own.receipt := by
+  apply fixes
+  intro c hc hc' a ha ha' u _ _ rooms _ _ extra _ _
+  change receipt.run [c, a, u, rooms, extra] = Own.receipt c a u rooms extra
+  change 0 ≤ c at hc
+  change c ≤ 90 at hc'
+  change 0 ≤ a at ha
+  change a ≤ 1 at ha'
+  obtain ⟨b, i, e⟩ := schedule_rows c.toNat (List.mem_range.2 (by omega)) a (by
     have h : a = 0 ∨ a = 1 := by omega
     rcases h with h | h <;> rw [h] <;> decide)
   rw [show Int.ofNat c.toNat = c by simp; omega] at b i e
-  rw [receipt_eval, b, i, e, Own.receipt, excess_eq]
+  have size : receiptSize c u rooms extra = if c ∈ [4, 58, 85] then rooms else if c = 33 then extra else u := by
+    simp only [receiptSize, List.mem_cons, List.not_mem_nil, or_false]
+    grind
+  rw [receipt_run, receipt_eval, b, i, e, size]
+  simp only [Own.receipt, excess_eq]
 
 theorem eatingReceipt_fixed : Fixes eatingReceipt Own.seats := by inputs n a; each_choice a <;> law [Own.seats]
 theorem parkingReceipt_fixed : Fixes parkingReceipt Own.seats := by inputs n a; each_choice a <;> law [Own.seats]

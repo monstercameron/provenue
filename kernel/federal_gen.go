@@ -2577,14 +2577,19 @@ func wholeDollars(amount int64) int64 {
 	return halfUp(amount, wholeDollar) * wholeDollar
 }
 
-// ScheduleSeNetEarnings computes 92.35% of the profit in whole dollars, or zero if the exact amount is
-// under $400. A profit of $433 gives $399.88 before rounding, so no tax is due, although the rounded
-// line shows $400.
+// ScheduleSeNetEarnings computes 92.35% of the profit of all businesses and farms in whole dollars, or
+// zero if the exact amount is under $400. A profit of $433 gives $399.88 before rounding, so no tax is
+// due, although the rounded line shows $400.
 //
 // Law: IRC 1402(a)(12), (b)(2); Schedule SE (2026), lines 4a to 6
 //
 // Arguments:
-//   - profit: Net profit from Schedule C, line 31 (cents)
+//   - profit: Net profit of all businesses and farms together, Schedule SE, line 3 (cents)
+//
+// Applies only if:
+//   - Every source of self-employment income is in the amount: Schedule C, Schedule F and partnerships, losses included. (Schedule SE (2026), line 3)
+//   - No optional method is used. (Schedule SE (2026), line 4b)
+//   - There is no church employee income. (Schedule SE (2026), line 4c)
 func ScheduleSeNetEarnings(profit int64) (int64, error) {
 	if profit < 0 || profit > 10_000_000_000 {
 		return 0, &RangeError{"ScheduleSeNetEarnings", "profit", profit, 0, 10_000_000_000}
@@ -2600,14 +2605,17 @@ func scheduleSeNetEarnings(profit int64) int64 {
 	return 0
 }
 
-// ScheduleSeSocialSecurity computes 12.4% of net earnings up to $184,500 less wages that already bore
-// Social Security tax, in whole dollars.
+// ScheduleSeSocialSecurity computes 12.4% of net earnings for 2026 up to $184,500 less wages that
+// already bore Social Security tax, in whole dollars.
 //
 // Law: IRC 1401(a), 1402(b)(1); Schedule SE (2026), lines 7 to 10
 //
 // Arguments:
 //   - netEarnings: Net earnings, Schedule SE, line 6 (cents)
-//   - ssWages: Social Security wages received as an employee this year (cents)
+//   - ssWages: Social Security wages received as an employee in 2026 (cents)
+//
+// Applies only if:
+//   - The year is 2026. (Social Security Act 230; SSA notice for 2026)
 func ScheduleSeSocialSecurity(netEarnings, ssWages int64) (int64, error) {
 	if netEarnings < 0 || netEarnings > 10_000_000_000 {
 		return 0, &RangeError{"ScheduleSeSocialSecurity", "netEarnings", netEarnings, 0, 10_000_000_000}
@@ -2664,6 +2672,10 @@ func scheduleSeDeduction(seTax int64) int64 {
 //
 // Arguments:
 //   - netEarnings: Net earnings, Schedule SE, line 6 (cents)
+//
+// Applies only if:
+//   - The person is not married. (IRC 1401(b)(2)(A))
+//   - The person has no wages. Wages use up part of the $200,000. (IRC 1401(b)(2)(B))
 func Form8959SelfEmployment(netEarnings int64) (int64, error) {
 	if netEarnings < 0 || netEarnings > 10_000_000_000 {
 		return 0, &RangeError{"Form8959SelfEmployment", "netEarnings", netEarnings, 0, 10_000_000_000}
@@ -2673,6 +2685,99 @@ func Form8959SelfEmployment(netEarnings int64) (int64, error) {
 
 func form8959SelfEmployment(netEarnings int64) int64 {
 	return halfUp(max(0, netEarnings-additionalMedicareFromOther)*additionalMedicareRate, rateScale*wholeDollar) * wholeDollar
+}
+
+// SepDeductionLimit computes 20% of the net profit less half of self-employment tax, at most $72,000
+// for 2026, in whole dollars. The law says 25% of earned income after the contribution itself, which
+// is the same as 20% before it.
+//
+// Law: IRC 404(h)(1)(C), 404(a)(8)(D), 401(c)(2)(A)(v), 415(c)(1)(A); Pub. 560 (2026), ch. 5,
+// Deduction Worksheet for Self-Employed; Notice 2025-67
+//
+// Arguments:
+//   - earnedIncome: Net profit less the deductible half of self-employment tax, before the contribution (cents)
+//
+// Applies only if:
+//   - The contribution is for 2026. (Notice 2025-67)
+//   - The SEP is the owner's only retirement plan with this business. (Pub. 560 (2026), ch. 2, More than one plan)
+//   - The SEP agreement allows a contribution of 25% of compensation, or the contribution keeps to a lower rate that the agreement sets. (IRC 408(k)(5))
+//   - The owner's own work is a material source of the income of the business. (IRC 401(c)(2)(A)(i))
+func SepDeductionLimit(earnedIncome int64) (int64, error) {
+	if earnedIncome < 0 || earnedIncome > 10_000_000_000 {
+		return 0, &RangeError{"SepDeductionLimit", "earnedIncome", earnedIncome, 0, 10_000_000_000}
+	}
+	return sepDeductionLimit(earnedIncome), nil
+}
+
+func sepDeductionLimit(earnedIncome int64) int64 {
+	return min(halfUp(earnedIncome*sepOwnerRate, rateScale*wholeDollar)*wholeDollar, min(halfUp(sepPayLimit*sepRate, rateScale*wholeDollar)*wholeDollar, sepDollarLimit))
+}
+
+// Form7206Deduction computes the premiums paid, but not more than the net profit less half of
+// self-employment tax and less the deduction for the owner's SEP.
+//
+// Law: IRC 162(l)(1), (2)(A), 401(c)(2)(A); Form 7206 (2026), lines 3, 13 and 14; Schedule 1 (2026),
+// line 17
+//
+// Arguments:
+//   - premiums: Premiums paid for medical, dental and vision insurance, Form 7206, line 3 (cents)
+//   - earnedIncome: Net profit less the deductible half of self-employment tax, Form 7206, line 8 (cents)
+//   - sepDeduction: Deduction for the owner's SEP, Form 7206, line 9 (cents)
+//
+// Applies only if:
+//   - The premiums leave out every month in which the owner could have joined a health plan that an employer helps to pay for. (IRC 162(l)(2)(B))
+//   - The policy is in the name of the owner or of the business. (Instructions for Form 7206 (2026))
+//   - No premium for long-term care insurance is included. (IRC 162(l)(2)(C))
+//   - No premium tax credit was paid in advance or is claimed for the policy. (Instructions for Form 7206 (2026))
+//   - The owner's own work is a material source of the income of the business. (IRC 401(c)(2)(A)(i))
+func Form7206Deduction(premiums, earnedIncome, sepDeduction int64) (int64, error) {
+	if premiums < 0 || premiums > 1_000_000_000_000 {
+		return 0, &RangeError{"Form7206Deduction", "premiums", premiums, 0, 1_000_000_000_000}
+	}
+	if earnedIncome < 0 || earnedIncome > 10_000_000_000 {
+		return 0, &RangeError{"Form7206Deduction", "earnedIncome", earnedIncome, 0, 10_000_000_000}
+	}
+	if sepDeduction < 0 || sepDeduction > 1_000_000_000_000 {
+		return 0, &RangeError{"Form7206Deduction", "sepDeduction", sepDeduction, 0, 1_000_000_000_000}
+	}
+	return form7206Deduction(premiums, earnedIncome, sepDeduction), nil
+}
+
+func form7206Deduction(premiums, earnedIncome, sepDeduction int64) int64 {
+	return min(premiums, max(0, earnedIncome-sepDeduction))
+}
+
+// Form8995BusinessIncome computes the net profit less the deductible half of self-employment tax, the
+// deduction for the owner's SEP and the self-employed health insurance deduction, not below zero.
+//
+// Law: 26 CFR 1.199A-3(b)(1)(vi); IRC 199A(c)(1); Form 8995 (2026), lines 1 to 4
+//
+// Arguments:
+//   - profit: Net profit from Schedule C, line 31 (cents)
+//   - halfSeTax: Deductible half of self-employment tax, Schedule 1, line 15 (cents)
+//   - sepDeduction: Deduction for the owner's SEP, Schedule 1, line 16 (cents)
+//   - healthDeduction: Self-employed health insurance deduction, Schedule 1, line 17 (cents)
+//
+// Applies only if:
+//   - All three deductions belong to this one business. (26 CFR 1.199A-3(b)(1)(vi))
+func Form8995BusinessIncome(profit, halfSeTax, sepDeduction, healthDeduction int64) (int64, error) {
+	if profit < 0 || profit > 10_000_000_000 {
+		return 0, &RangeError{"Form8995BusinessIncome", "profit", profit, 0, 10_000_000_000}
+	}
+	if halfSeTax < 0 || halfSeTax > 1_000_000_000_000 {
+		return 0, &RangeError{"Form8995BusinessIncome", "halfSeTax", halfSeTax, 0, 1_000_000_000_000}
+	}
+	if sepDeduction < 0 || sepDeduction > 1_000_000_000_000 {
+		return 0, &RangeError{"Form8995BusinessIncome", "sepDeduction", sepDeduction, 0, 1_000_000_000_000}
+	}
+	if healthDeduction < 0 || healthDeduction > 1_000_000_000_000 {
+		return 0, &RangeError{"Form8995BusinessIncome", "healthDeduction", healthDeduction, 0, 1_000_000_000_000}
+	}
+	return form8995BusinessIncome(profit, halfSeTax, sepDeduction, healthDeduction), nil
+}
+
+func form8995BusinessIncome(profit, halfSeTax, sepDeduction, healthDeduction int64) int64 {
+	return max(0, profit-halfSeTax-sepDeduction-healthDeduction)
 }
 
 // Form8995TwentyPercent computes 20% of an amount, in whole dollars. Form 8995 takes it once of
@@ -2700,6 +2805,9 @@ func form8995TwentyPercent(amount int64) int64 {
 //
 // Arguments:
 //   - businessIncome: Qualified business income, Form 8995, line 4 (cents)
+//
+// Applies only if:
+//   - The person materially participates in the business. Income of other businesses is left out of the amount. (IRC 199A(i)(2)(B))
 func Form8995Minimum(businessIncome int64) (int64, error) {
 	if businessIncome < 0 || businessIncome > 1_000_000_000_000 {
 		return 0, &RangeError{"Form8995Minimum", "businessIncome", businessIncome, 0, 1_000_000_000_000}
@@ -2722,6 +2830,10 @@ func form8995Minimum(businessIncome int64) int64 {
 // Arguments:
 //   - taxableIncome: Taxable income before this deduction, Form 8995, line 11 (cents)
 //   - status: Filing status (0 Single, 1 Married filing jointly, 2 Head of household, 3 Married filing separately)
+//
+// Applies only if:
+//   - The year is 2026. (Rev. Proc. 2025-32, sec. 4.26)
+//   - The person is not a patron of an agricultural or horticultural cooperative. (IRC 199A(b)(7), (g); Form 8995 (2026))
 func Form8995Allowed(taxableIncome, status int64) (int64, error) {
 	if taxableIncome < 0 || taxableIncome > 1_000_000_000_000 {
 		return 0, &RangeError{"Form8995Allowed", "taxableIncome", taxableIncome, 0, 1_000_000_000_000}
@@ -2739,23 +2851,33 @@ func form8995Allowed(taxableIncome, status int64) int64 {
 	return 0
 }
 
-// EarnedIncomeCreditPossible computes 1 if adjusted gross income is below the amount at which the
-// credit for a person without children ends (not a joint return), otherwise 0. It does not look at age
-// or residence: 1 means that somebody has to check.
+// EarnedIncomeCreditPossible computes 1 if, for 2026, both adjusted gross income and earned income are
+// below the amount at which the credit for a person without children ends (not a joint return),
+// otherwise 0. The law looks at the larger of the two. It does not look at age or residence: 1 means
+// that somebody has to check.
 //
-// Law: IRC 32(a), (b); Rev. Proc. 2025-32, sec. 4.06
+// Law: IRC 32(a)(2)(B), (b); Rev. Proc. 2025-32, sec. 4.06
 //
 // Arguments:
-//   - adjustedIncome: Adjusted gross income; for a business owner without other income also the earned income (cents)
-func EarnedIncomeCreditPossible(adjustedIncome int64) (int64, error) {
+//   - adjustedIncome: Adjusted gross income (cents)
+//   - earnedIncome: Earned income; for a business owner without wages the net profit less half of self-employment tax (cents)
+//
+// Applies only if:
+//   - The year is 2026. (Rev. Proc. 2025-32, sec. 4.06)
+//   - The person has no qualifying child. With one, the credit ends at a much higher income. (IRC 32(b)(1))
+//   - The return is not a joint return. (IRC 32(b)(2)(B))
+func EarnedIncomeCreditPossible(adjustedIncome, earnedIncome int64) (int64, error) {
 	if adjustedIncome < 0 || adjustedIncome > 1_000_000_000_000 {
 		return 0, &RangeError{"EarnedIncomeCreditPossible", "adjustedIncome", adjustedIncome, 0, 1_000_000_000_000}
 	}
-	return earnedIncomeCreditPossible(adjustedIncome), nil
+	if earnedIncome < 0 || earnedIncome > 1_000_000_000_000 {
+		return 0, &RangeError{"EarnedIncomeCreditPossible", "earnedIncome", earnedIncome, 0, 1_000_000_000_000}
+	}
+	return earnedIncomeCreditPossible(adjustedIncome, earnedIncome), nil
 }
 
-func earnedIncomeCreditPossible(adjustedIncome int64) int64 {
-	if earnedIncomeCreditNoChildLimit <= adjustedIncome {
+func earnedIncomeCreditPossible(adjustedIncome, earnedIncome int64) int64 {
+	if earnedIncomeCreditNoChildLimit <= max(adjustedIncome, earnedIncome) {
 		return 0
 	}
 	return 1
@@ -4990,15 +5112,16 @@ func pensionStartupCredit(startupCosts, employees, eligibleLowerPaid int64) int6
 	return min(halfUp(startupCosts*rate, rateScale), max(planStartupCreditFloor, min(eligibleLowerPaid*planStartupCreditPerEmployee, planStartupCreditMost)))
 }
 
-// PensionContributionCredit computes the employer contribution credit for one eligible employee in the
-// first five plan years.
+// PensionContributionCredit computes the credit on one employee’s contributions for an employer
+// eligible in both the first plan year and the current year. Apply the annual percentage, cap at
+// $1,000, then reduce for headcount.
 //
-// Law: IRC 45E(f)
+// Law: IRC 45E(f), Form 8881 lines 6a–6g, Notice 2024-2 B-2, B-3 and B-7
 //
 // Arguments:
-//   - contribution: Employer contribution for this employee, without the employee's own deferrals (cents)
-//   - planYear: Year of the plan: 1 for the year it was set up (whole number)
-//   - employees: Employees paid at least $5,000 last year (whole number)
+//   - contribution: Employer contributions deductible for this employee for this tax year under section 404(a), before the credit adjustment and excluding elective deferrals (cents)
+//   - planYear: Tax year of the plan, counting from 1 in the year it became effective for this employer (whole number)
+//   - employees: All employees during the preceding tax year (Form 8881 line 6a). The $5,000 test concerns employer eligibility (whole number)
 //   - wages: Employee’s section 3121(a) wages for the tax year (cents)
 func PensionContributionCredit(contribution, planYear, employees, wages int64) (int64, error) {
 	if contribution < 0 || contribution > 1_000_000_000_000 {
@@ -5036,9 +5159,9 @@ func pensionContributionCredit(contribution, planYear, employees, wages int64) i
 				}
 			}
 		}
-		left := max(0, rateScale-max(0, employees-planStartupSmallEmployees)*planContributionCutPerEmployee)
-		rate := share * left / rateScale
-		return halfUp(min(contribution, planContributionMostPerEmployee)*rate, rateScale)
+		capped := min(contribution*(share/1_000), planContributionMostPerEmployee*100)
+		left := max(0, 100-max(0, employees-planContributionReductionAbove)*(planContributionCutPerEmployee/1_000))
+		return halfUp(capped*left, 10_000)
 	}
 	return 0
 }
@@ -5377,12 +5500,12 @@ func alternativeFuelEquivalents(quantity, measure int64) int64 {
 // AlternativeFuelTax computes the federal tax on alternative fuel put into a highway vehicle or
 // motorboat. For LPG, CNG and LNG first convert the quantity with AlternativeFuelEquivalents.
 //
-// Law: IRC 4041(a)(2), (a)(3), (d)(1)
+// Law: IRC 4041(a)(2)–(3), (b), (d), (f)–(g), (m)
 //
 // Arguments:
 //   - equivalents: Gallon equivalents (LPG, CNG, LNG) or gallons (other fuels) (whole number)
-//   - fuel: Kind of fuel (0 LPG (propane): gasoline gallon equivalents, 1 Compressed natural gas: gasoline gallon equivalents, 2 Liquefied natural gas: diesel gallon equivalents, 3 P-series fuel or liquefied hydrogen, 4 Liquid fuel from coal or biomass, 5 Qualifying natural gas alcohol fuel without ethanol, 6 Qualifying natural gas alcohol fuel containing ethanol)
-//   - use: Use under section 4041 (0 Taxable, 1 Farm or off-highway business or other base exemption, 2 Qualifying CNG school or intracity bus or full exemption)
+//   - fuel: Kind of fuel (0 LPG (propane): gasoline gallon equivalents, 1 Compressed natural gas: gasoline gallon equivalents, 2 Liquefied natural gas: diesel gallon equivalents, 3 P-series fuel or liquefied hydrogen, 4 Coal liquid other than ethanol or methanol or liquid hydrocarbons from biomass, 5 Qualifying natural gas alcohol fuel without ethanol, 6 Qualifying natural gas alcohol fuel containing ethanol)
+//   - use: Use under section 4041 (0 Taxable, 1 Farm or off-highway business or other base exemption, 2 School or intracity bus under 6427(b)(2)(B) or (C) with no other exemption (CNG only), 3 Qualifying export or vessel in foreign or possession trade)
 func AlternativeFuelTax(equivalents, fuel, use int64) (int64, error) {
 	if equivalents < 0 || equivalents > 1_000_000_000_000 {
 		return 0, &RangeError{"AlternativeFuelTax", "equivalents", equivalents, 0, 1_000_000_000_000}
@@ -5390,49 +5513,81 @@ func AlternativeFuelTax(equivalents, fuel, use int64) (int64, error) {
 	if fuel < 0 || fuel > 6 {
 		return 0, &RangeError{"AlternativeFuelTax", "fuel", fuel, 0, 6}
 	}
-	if use < 0 || use > 2 {
-		return 0, &RangeError{"AlternativeFuelTax", "use", use, 0, 2}
+	if use < 0 || use > 3 {
+		return 0, &RangeError{"AlternativeFuelTax", "use", use, 0, 3}
 	}
 	return alternativeFuelTax(equivalents, fuel, use), nil
 }
 
 func alternativeFuelTax(equivalents, fuel, use int64) int64 {
 	var rate int64
-	if use == 0 {
-		if fuel == 0 {
-			rate = fuelLpgRate
+	if use == 1 {
+		if fuel <= 2 {
+			rate = 0
 		} else {
-			if fuel == 1 {
-				rate = fuelCngRate
-			} else {
-				if fuel == 2 {
-					rate = fuelLngRate
+			rate = fuelLustRate
+		}
+	} else {
+		if use == 3 {
+			rate = 0
+		} else {
+			if use == 2 {
+				if fuel == 1 {
+					rate = 0
 				} else {
-					if fuel == 3 {
-						rate = fuelGasolineRate + fuelLustRate
+					if fuel == 0 {
+						rate = fuelLpgRate
 					} else {
-						if fuel == 4 {
-							rate = fuelCoalOrBiomassLiquidRate + fuelLustRate
+						if fuel == 1 {
+							rate = fuelCngRate
 						} else {
-							if fuel == 5 {
-								rate = naturalMethanolRate + fuelLustRate
+							if fuel == 2 {
+								rate = fuelLngRate
 							} else {
-								rate = naturalEthanolRate + fuelLustRate
+								if fuel == 3 {
+									rate = fuelGasolineRate + fuelLustRate
+								} else {
+									if fuel == 4 {
+										rate = fuelCoalOrBiomassLiquidRate + fuelLustRate
+									} else {
+										if fuel == 5 {
+											rate = naturalMethanolRate + fuelLustRate
+										} else {
+											rate = naturalEthanolRate + fuelLustRate
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			} else {
+				if fuel == 0 {
+					rate = fuelLpgRate
+				} else {
+					if fuel == 1 {
+						rate = fuelCngRate
+					} else {
+						if fuel == 2 {
+							rate = fuelLngRate
+						} else {
+							if fuel == 3 {
+								rate = fuelGasolineRate + fuelLustRate
+							} else {
+								if fuel == 4 {
+									rate = fuelCoalOrBiomassLiquidRate + fuelLustRate
+								} else {
+									if fuel == 5 {
+										rate = naturalMethanolRate + fuelLustRate
+									} else {
+										rate = naturalEthanolRate + fuelLustRate
+									}
+								}
 							}
 						}
 					}
 				}
 			}
-		}
-	} else {
-		if use == 1 {
-			if fuel <= 2 {
-				rate = 0
-			} else {
-				rate = fuelLustRate
-			}
-		} else {
-			rate = 0
 		}
 	}
 	return halfUp(equivalents*rate, microsPerCent)
@@ -5916,13 +6071,15 @@ func vaccineTax(doses, vaccines int64) int64 {
 // SuperfundPetroleumTax computes the Superfund tax per barrel of petroleum, including fractional
 // barrels.
 //
-// Law: IRC 4611(a)-(c), 4612(a)(8), (9), (b); Instructions for Form 6627 (Rev. January 2026)
+// Law: IRC 4611(a)-(c), 4612(a)(8), (9), (b); Instructions for Form 6627 (Rev. January 2026), Rev.
+// Proc. 2026-35, sec. 3.49
 //
 // Arguments:
 //   - barrels: Whole barrels of 42 gallons (whole number)
 //   - gallons: Gallons beyond the whole barrels (whole number)
 //   - priorTax: Can you establish that section 4611 tax was already imposed on this product? (0 No, 1 Yes)
-func SuperfundPetroleumTax(barrels, gallons, priorTax int64) (int64, error) {
+//   - year: Calendar year of the taxable event (0 2026, 1 2027)
+func SuperfundPetroleumTax(barrels, gallons, priorTax, year int64) (int64, error) {
 	if barrels < 0 || barrels > 10_000_000_000 {
 		return 0, &RangeError{"SuperfundPetroleumTax", "barrels", barrels, 0, 10_000_000_000}
 	}
@@ -5932,25 +6089,34 @@ func SuperfundPetroleumTax(barrels, gallons, priorTax int64) (int64, error) {
 	if priorTax < 0 || priorTax > 1 {
 		return 0, &RangeError{"SuperfundPetroleumTax", "priorTax", priorTax, 0, 1}
 	}
-	return superfundPetroleumTax(barrels, gallons, priorTax), nil
+	if year < 0 || year > 1 {
+		return 0, &RangeError{"SuperfundPetroleumTax", "year", year, 0, 1}
+	}
+	return superfundPetroleumTax(barrels, gallons, priorTax, year), nil
 }
 
-func superfundPetroleumTax(barrels, gallons, priorTax int64) int64 {
+func superfundPetroleumTax(barrels, gallons, priorTax, year int64) int64 {
 	if priorTax == 1 {
 		return 0
 	}
-	return halfUp((barrels*gallonsPerOilBarrel+gallons)*petroleumSuperfundRate, gallonsPerOilBarrel*microsPerCent)
+	var rate int64
+	if year == 0 {
+		rate = petroleumSuperfundRate
+	} else {
+		rate = petroleumSuperfundRate2027
+	}
+	return halfUp((barrels*gallonsPerOilBarrel+gallons)*rate, gallonsPerOilBarrel*microsPerCent)
 }
 
 // SuperfundChemicalTax computes the manufacturer's or importer's tax on one of the 42 listed
 // chemicals, per ton of 2,000 pounds, part tons in proportion.
 //
-// Law: IRC 4661(b), 4662(a)(4), (5)
+// Law: IRC 4661(b), 4662(a)–(c), (e)
 //
 // Arguments:
 //   - tons: Tons of 2,000 pounds (gases: the equivalent volume), in hundredths (in hundredths: 12.5 is 1250)
 //   - chemical: Chemical (0 Acetylene, 1 Benzene, 2 Butane, 3 Butylene, 4 Butadiene, 5 Ethylene, 6 Methane, 7 Naphthalene, 8 Propylene, 9 Toluene, 10 Xylene, 11 Ammonia, 12 Antimony, 13 Antimony trioxide, 14 Arsenic, 15 Arsenic trioxide, 16 Barium sulfide, 17 Bromine, 18 Cadmium, 19 Chlorine, 20 Chromium, 21 Chromite, 22 Potassium dichromate, 23 Sodium dichromate, 24 Cobalt, 25 Cupric sulfate, 26 Cupric oxide, 27 Cuprous oxide, 28 Hydrochloric acid, 29 Hydrogen fluoride, 30 Lead oxide, 31 Mercury, 32 Nickel, 33 Phosphorus, 34 Stannous chloride, 35 Stannic chloride, 36 Zinc chloride, 37 Zinc sulfate, 38 Potassium hydroxide, 39 Sodium hydroxide, 40 Sulfuric acid, 41 Nitric acid)
-//   - use: Does this chemical qualify for an exemption under section 4662? (0 Taxable, 1 Qualifying fuel, 2 Qualifying fertilizer, 3 Qualifying feed, 4 Exempt export, 5 Qualifying recycled metal, 6 Other exemption or deferral)
+//   - use: Which section 4662 use applies? A use outside its listed chemicals gets the regular rate (0 Taxable, 1 Motor or diesel or aviation or jet fuel or its production, 2 Qualified fertilizer (methane only to make ammonia), 3 Qualified animal feed (methane only to make ammonia), 4 Manufacturer or producer sale for export with proof, 5 Qualifying US recycling of chromium or cobalt or nickel, 6 Portion derived from coal, 7 Registered inventory exchange with notice, 8 Sulfuric acid solely from on-site air pollution control, 9 Transitory presence in qualifying extraction without removal, 10 Separated xylene isomer neither imported nor exported, 11 Registered intermediate hydrocarbon stream before separation, 12 Other fuel use (methane or butane only))
 func SuperfundChemicalTax(tons, chemical, use int64) (int64, error) {
 	if tons < 0 || tons > 100_000_000_000 {
 		return 0, &RangeError{"SuperfundChemicalTax", "tons", tons, 0, 100_000_000_000}
@@ -5958,140 +6124,287 @@ func SuperfundChemicalTax(tons, chemical, use int64) (int64, error) {
 	if chemical < 0 || chemical > 41 {
 		return 0, &RangeError{"SuperfundChemicalTax", "chemical", chemical, 0, 41}
 	}
-	if use < 0 || use > 6 {
-		return 0, &RangeError{"SuperfundChemicalTax", "use", use, 0, 6}
+	if use < 0 || use > 12 {
+		return 0, &RangeError{"SuperfundChemicalTax", "use", use, 0, 12}
 	}
 	return superfundChemicalTax(tons, chemical, use), nil
 }
 
 func superfundChemicalTax(tons, chemical, use int64) int64 {
-	if use == 0 {
-		var unitRate int64
-		if chemical == 0 {
-			unitRate = chemAcetylene
+	var relief int64
+	if use == 1 {
+		if chemical <= 10 {
+			relief = 1
 		} else {
-			if chemical == 1 {
-				unitRate = chemBenzene
+			relief = 0
+		}
+	} else {
+		if use == 2 {
+			if chemical == 6 {
+				relief = 1
 			} else {
-				if chemical == 2 {
-					unitRate = chemButane
+				if chemical == 11 {
+					relief = 1
 				} else {
-					if chemical == 3 {
-						unitRate = chemButylene
+					if chemical == 40 {
+						relief = 1
 					} else {
-						if chemical == 4 {
-							unitRate = chemButadiene
+						if chemical == 41 {
+							relief = 1
 						} else {
-							if chemical == 5 {
-								unitRate = chemEthylene
+							relief = 0
+						}
+					}
+				}
+			}
+		} else {
+			if use == 3 {
+				if chemical == 6 {
+					relief = 1
+				} else {
+					if chemical == 11 {
+						relief = 1
+					} else {
+						if chemical == 40 {
+							relief = 1
+						} else {
+							if chemical == 41 {
+								relief = 1
 							} else {
-								if chemical == 6 {
-									unitRate = chemMethane
+								relief = 0
+							}
+						}
+					}
+				}
+			} else {
+				if use == 4 {
+					relief = 1
+				} else {
+					if use == 5 {
+						if chemical == 20 {
+							relief = 1
+						} else {
+							if chemical == 24 {
+								relief = 1
+							} else {
+								if chemical == 32 {
+									relief = 1
 								} else {
-									if chemical == 7 {
-										unitRate = chemNaphthalene
+									relief = 0
+								}
+							}
+						}
+					} else {
+						if use == 6 {
+							relief = 1
+						} else {
+							if use == 7 {
+								relief = 1
+							} else {
+								if use == 8 {
+									if chemical == 40 {
+										relief = 1
 									} else {
-										if chemical == 8 {
-											unitRate = chemPropylene
+										relief = 0
+									}
+								} else {
+									if use == 9 {
+										if chemical == 16 {
+											relief = 1
 										} else {
-											if chemical == 9 {
-												unitRate = chemToluene
+											if chemical == 25 {
+												relief = 1
 											} else {
-												if chemical == 10 {
-													unitRate = chemXylene
+												if chemical == 26 {
+													relief = 1
 												} else {
-													if chemical == 11 {
-														unitRate = chemAmmonia
+													if chemical == 27 {
+														relief = 1
 													} else {
-														if chemical == 12 {
-															unitRate = chemAntimony
+														if chemical == 30 {
+															relief = 1
 														} else {
-															if chemical == 13 {
-																unitRate = chemAntimonyTrioxide
+															if chemical == 36 {
+																relief = 1
 															} else {
-																if chemical == 14 {
-																	unitRate = chemArsenic
+																if chemical == 37 {
+																	relief = 1
 																} else {
-																	if chemical == 15 {
-																		unitRate = chemArsenicTrioxide
+																	relief = 0
+																}
+															}
+														}
+													}
+												}
+											}
+										}
+									} else {
+										if use == 10 {
+											if chemical == 10 {
+												relief = 1
+											} else {
+												relief = 0
+											}
+										} else {
+											if use == 11 {
+												if chemical <= 10 {
+													relief = 1
+												} else {
+													relief = 0
+												}
+											} else {
+												if use == 12 {
+													if chemical == 2 {
+														relief = 1
+													} else {
+														if chemical == 6 {
+															relief = 1
+														} else {
+															relief = 0
+														}
+													}
+												} else {
+													relief = 0
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	if relief == 1 {
+		return 0
+	}
+	var unitRate int64
+	if chemical == 0 {
+		unitRate = chemAcetylene
+	} else {
+		if chemical == 1 {
+			unitRate = chemBenzene
+		} else {
+			if chemical == 2 {
+				unitRate = chemButane
+			} else {
+				if chemical == 3 {
+					unitRate = chemButylene
+				} else {
+					if chemical == 4 {
+						unitRate = chemButadiene
+					} else {
+						if chemical == 5 {
+							unitRate = chemEthylene
+						} else {
+							if chemical == 6 {
+								unitRate = chemMethane
+							} else {
+								if chemical == 7 {
+									unitRate = chemNaphthalene
+								} else {
+									if chemical == 8 {
+										unitRate = chemPropylene
+									} else {
+										if chemical == 9 {
+											unitRate = chemToluene
+										} else {
+											if chemical == 10 {
+												unitRate = chemXylene
+											} else {
+												if chemical == 11 {
+													unitRate = chemAmmonia
+												} else {
+													if chemical == 12 {
+														unitRate = chemAntimony
+													} else {
+														if chemical == 13 {
+															unitRate = chemAntimonyTrioxide
+														} else {
+															if chemical == 14 {
+																unitRate = chemArsenic
+															} else {
+																if chemical == 15 {
+																	unitRate = chemArsenicTrioxide
+																} else {
+																	if chemical == 16 {
+																		unitRate = chemBariumSulfide
 																	} else {
-																		if chemical == 16 {
-																			unitRate = chemBariumSulfide
+																		if chemical == 17 {
+																			unitRate = chemBromine
 																		} else {
-																			if chemical == 17 {
-																				unitRate = chemBromine
+																			if chemical == 18 {
+																				unitRate = chemCadmium
 																			} else {
-																				if chemical == 18 {
-																					unitRate = chemCadmium
+																				if chemical == 19 {
+																					unitRate = chemChlorine
 																				} else {
-																					if chemical == 19 {
-																						unitRate = chemChlorine
+																					if chemical == 20 {
+																						unitRate = chemChromium
 																					} else {
-																						if chemical == 20 {
-																							unitRate = chemChromium
+																						if chemical == 21 {
+																							unitRate = chemChromite
 																						} else {
-																							if chemical == 21 {
-																								unitRate = chemChromite
+																							if chemical == 22 {
+																								unitRate = chemPotassiumDichromate
 																							} else {
-																								if chemical == 22 {
-																									unitRate = chemPotassiumDichromate
+																								if chemical == 23 {
+																									unitRate = chemSodiumDichromate
 																								} else {
-																									if chemical == 23 {
-																										unitRate = chemSodiumDichromate
+																									if chemical == 24 {
+																										unitRate = chemCobalt
 																									} else {
-																										if chemical == 24 {
-																											unitRate = chemCobalt
+																										if chemical == 25 {
+																											unitRate = chemCupricSulfate
 																										} else {
-																											if chemical == 25 {
-																												unitRate = chemCupricSulfate
+																											if chemical == 26 {
+																												unitRate = chemCupricOxide
 																											} else {
-																												if chemical == 26 {
-																													unitRate = chemCupricOxide
+																												if chemical == 27 {
+																													unitRate = chemCuprousOxide
 																												} else {
-																													if chemical == 27 {
-																														unitRate = chemCuprousOxide
+																													if chemical == 28 {
+																														unitRate = chemHydrochloricAcid
 																													} else {
-																														if chemical == 28 {
-																															unitRate = chemHydrochloricAcid
+																														if chemical == 29 {
+																															unitRate = chemHydrogenFluoride
 																														} else {
-																															if chemical == 29 {
-																																unitRate = chemHydrogenFluoride
+																															if chemical == 30 {
+																																unitRate = chemLeadOxide
 																															} else {
-																																if chemical == 30 {
-																																	unitRate = chemLeadOxide
+																																if chemical == 31 {
+																																	unitRate = chemMercury
 																																} else {
-																																	if chemical == 31 {
-																																		unitRate = chemMercury
+																																	if chemical == 32 {
+																																		unitRate = chemNickel
 																																	} else {
-																																		if chemical == 32 {
-																																			unitRate = chemNickel
+																																		if chemical == 33 {
+																																			unitRate = chemPhosphorus
 																																		} else {
-																																			if chemical == 33 {
-																																				unitRate = chemPhosphorus
+																																			if chemical == 34 {
+																																				unitRate = chemStannousChloride
 																																			} else {
-																																				if chemical == 34 {
-																																					unitRate = chemStannousChloride
+																																				if chemical == 35 {
+																																					unitRate = chemStannicChloride
 																																				} else {
-																																					if chemical == 35 {
-																																						unitRate = chemStannicChloride
+																																					if chemical == 36 {
+																																						unitRate = chemZincChloride
 																																					} else {
-																																						if chemical == 36 {
-																																							unitRate = chemZincChloride
+																																						if chemical == 37 {
+																																							unitRate = chemZincSulfate
 																																						} else {
-																																							if chemical == 37 {
-																																								unitRate = chemZincSulfate
+																																							if chemical == 38 {
+																																								unitRate = chemPotassiumHydroxide
 																																							} else {
-																																								if chemical == 38 {
-																																									unitRate = chemPotassiumHydroxide
+																																								if chemical == 39 {
+																																									unitRate = chemSodiumHydroxide
 																																								} else {
-																																									if chemical == 39 {
-																																										unitRate = chemSodiumHydroxide
+																																									if chemical == 40 {
+																																										unitRate = chemSulfuricAcid
 																																									} else {
-																																										if chemical == 40 {
-																																											unitRate = chemSulfuricAcid
-																																										} else {
-																																											unitRate = chemNitricAcid
-																																										}
+																																										unitRate = chemNitricAcid
 																																									}
 																																								}
 																																							}
@@ -6132,9 +6445,8 @@ func superfundChemicalTax(tons, chemical, use int64) int64 {
 				}
 			}
 		}
-		return halfUp(tons*unitRate, microsPerCentHundredths)
 	}
-	return 0
+	return halfUp(tons*unitRate, microsPerCentHundredths)
 }
 
 // OzoneChemicalTax computes the manufacturer's or importer's tax on ozone-depleting chemicals: pounds

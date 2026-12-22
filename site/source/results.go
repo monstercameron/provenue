@@ -30,6 +30,8 @@ const (
 	Notes        = "proofs/PROOF_NOTES.md"
 	Explain      = "explain/explain.json"
 	Params       = "kernel/testdata/params.json"
+	Conditions   = "kernel/testdata/conditions.json"
+	Manifest     = "law/MANIFEST.tsv"
 	Report       = "docs/REPORT.md"
 )
 
@@ -193,10 +195,40 @@ func (r *Repo) Law() Law {
 	if said := r.Find(Notes, `([\d,]+) shipped rules`); said != Count(l.Rules) {
 		r.problem("%s: says %s shipped rules, but the kernel has %d; run `make generate notes`", Notes, said, l.Rules)
 	}
+	var cs []struct{ Rule string }
+	if err := json.Unmarshal([]byte(r.Text(Conditions)), &cs); err != nil {
+		r.problem("%s: %v", Conditions, err)
+	}
+	conditions, bare := 0, map[string]bool{}
+	for _, c := range cs {
+		// The questions of the freelancer's return are told apart in the README.
+		if c.Rule != "FreelancerReturn" {
+			conditions, bare[c.Rule] = conditions+1, true
+		}
+	}
+	r.Rests(Readme, fmt.Sprintf("%s tax rules, %s legal constants and %s conditions", Count(l.Rules), Count(l.Constants), Count(conditions)))
+	r.Rests(Readme, fmt.Sprintf("%d rules have no condition yet", l.Rules-len(bare)))
 	if said := r.Find(Notes, `([\d,]+) headline theorems`); said != Count(l.Theorems) {
 		r.problem("%s: says %s headline theorems, but the site found %d in it", Notes, said, l.Theorems)
 	}
 	return l
+}
+
+// LawRead is the day of the last download in the archive of the law, in words. The README has to say the same day.
+func (r *Repo) LawRead() string {
+	last := ""
+	for line := range strings.Lines(r.Text(Manifest)) {
+		if f := strings.Split(line, "\t"); f[0] == "OK" {
+			last = max(last, f[4][:10])
+		}
+	}
+	t, err := time.Parse(time.DateOnly, last)
+	if err != nil {
+		r.problem("%s: no day of download: %v", Manifest, err)
+	}
+	day := t.Format("January 2, 2006")
+	r.Rests(Readme, "The law is the law as downloaded on "+day)
+	return day
 }
 
 // Support counts what stands behind the rules apart from their theorems.

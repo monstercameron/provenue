@@ -87,7 +87,7 @@ def Own.propane (charges place : Int) : Int := percent charges (line place
 def Own.madeGas (charges place : Int) : Int := percent charges (line place
    [10, 10, 10, 10, 10, 10, 10, 0, 10, 8, 10, 10, 10, 0, 10, 10, 10, 10, 10, 10, 10, 10, 0, 10, 10, 10, 10, 10, 10, 10, 0, 10])
 
-/-- The rows for fuel oil or kerosene that print a percentage, and s. 166.231(2): "fuel oil shall be taxed at a rate not to exceed 4 cents per gallon". (4)(a): none on "fuel oil or
+/-- Section 166.231(2) scales the 4-cent cap by the electricity rate divided by 10%. Every positive oil row here has 10% electricity (fuelOil_electricity). (4)(a): none on "fuel oil or
 kerosene for use as an aircraft engine fuel or propellant or for use in internal combustion engines". Order: Unincorporated Miami-Dade, Aventura, Bal Harbour, Bay Harbor Islands, Biscayne Park, Coral Gables, El Portal, Florida City, Golden Beach, Hialeah, Homestead, Indian Creek, Key Biscayne, Medley, Miami, Miami Gardens, Miami Shores, Miami Springs, North Miami, North Miami Beach, Palmetto Bay, Pinecrest, Sunny Isles Beach, Surfside, Virginia Gardens, West Miami. -/
 def Own.fuelOil (charges hundredthGallons place engineUse : Int) : Int :=
   if Yes engineUse then 0
