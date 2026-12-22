@@ -7,6 +7,7 @@ comparison runs in `go test ./tax/freelancer`.
 |---|---|---|
 | The Tax Table that the IRS printed for 2026 (Pub. 1040), all four filing statuses, both ends of each row | all 2,062 rows; the first three are set in another layout and were typed into the test by hand | every amount equal |
 | `blind/`: a calculator written from the forms by another model, which saw nothing of this repository | 3,000 returns | 2,527 returns calculated, 22 comparisons on each, all 55,594 equal. 473 refused (see below) |
+| `blind3/`: a second calculator by another model, with health insurance and a SEP, amounts in cents. Its files were finished and their digests published before version 3 was delivered | 3,000 returns | 2,463 returns calculated by both, 31 comparisons on each, all 76,353 equal after one wrong line number of ours was repaired. 525 refused by both, 12 by one (see below) |
 | `software/`: Tax-Calculator 6.8.5 | six amounts on each of the same 2,527 returns | no amount outside the allowed difference |
 | `software/`: PolicyEngine-US 2.239.25 | the same | no amount outside the allowed difference |
 | Version 2 of this engine, without premiums and without a SEP | the same 3,000 returns, all 24 rows of version 2 | every status and amount equal (a digest of version 2 is in the test) |
@@ -22,14 +23,19 @@ work out. The brief for the blind calculator had left the credit out. PolicyEngi
 ([review 006](../../research/reviews/006-freelancer-return.md)).
 
 **The two new deductions (version 3).** Self-employed health insurance and a SEP came in after the blind calculator above was written, so none of its rows checks them, and no second
-author listed the facts that change them before we wrote the questions. A separate outside check of version 3 was in preparation when this was written; its result is not in this table yet. What stands behind them is our own second specification in Lean, which is proved equal to the engine, and the two models. PolicyEngine applies the limit by
+author listed the facts that change them before we wrote the questions. What stands behind them is our own second specification in Lean, which is proved equal to the engine, the second calculator in `blind3/`, and the two models. PolicyEngine applies the limit by
 earned income and the limit of the contribution itself. Its contribution limit is meant for a solo 401(k), so our first run showed limits far above ours; `run.py` now sets the room for elective deferrals to zero, which leaves the
 limit of a SEP by the model's own description. The allowed differences were not changed. 100 of the compared returns have premiums above earned income. Tax-Calculator takes both deductions as they are given, so it confirms only what follows
 from them: business income, taxable income and tax. It got only returns that are clearly below both limits. Neither model rounds to dollars, neither can see who is covered by a policy or in which months, and the largest differences are $0.86 on
 the health insurance deduction and $0.56 on the SEP limit. No comparison reaches the $72,000 limit in a calculated return: a profit that high is refused because of its taxable income.
 
-**What is compared.** Two of the 22 comparisons look at the same row (the business deduction stands on two forms), so 21 of the 30 rows are covered by the blind calculator. The amounts typed in, one sum and the
-rows of the two new deductions are not. The program that drew the 3,000 cases was not kept, only the cases. The first author got a brief that named most of the method, so the calculators are separate, but not
+**The second calculator (`blind3/`).** In the first comparison 115 of the amounts differed, all on one row. We had named it "Form 8995, line 11" and floored it at zero. Line 11 can be
+negative; the floor stands on line 13. The amount was right for line 13 and no tax changed, but the line number was wrong. It is now line 13. The two programs still decide differently in 12 cases. In 11 the SEP is less than a
+dollar above the limit: they compare in cents and refuse, we compare in the whole dollars of the form and answer, with the same amounts on the return. One has a profit of one cent: they work out a
+return of zeros, we refuse because there is no profit. Its author got the IRS forms, some of them drafts, and a brief ([brief](blind3/BRIEF.md), [notes](blind3/notes.md)).
+
+**What is compared.** In `blind/`, two of the 22 comparisons look at the same row (the business deduction stands on two forms), so 21 of the 30 rows are covered by the blind calculator. The amounts typed in, one sum and the
+rows of the two new deductions are not; `blind3/` covers them. The program that drew the 3,000 cases was not kept, only the cases. The first author got a brief that named most of the method, so the calculators are separate, but not
 independent in every choice.
 
 **What this does not show.** None of the three reads the law with the eyes of a professional. The authors of the models and the author of the blind

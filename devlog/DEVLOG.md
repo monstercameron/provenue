@@ -1097,3 +1097,25 @@ storageTanks_correct (yearly maximum of $2,500 for hazardous substance tanks: $3
 I fetched Notice 1392, which the reader said might settle withheld_bounds. It confirms the finding: a nonresident alien with two jobs may check the box.
 Six rounds: 8, 6, 8, 2, 5, 6 false of 25 each = 35 of 150, 23%, exact 95% interval 17% to 31%. No improvement can be seen. One reason: most ordered repairs are not merged,
 because five agents share one Lean lock. Three of the six gaps were already recorded in our own lists of facts.
+
+### 103 · 2026-12-22 14:35:37 · RESULT · Freelancer v3 merged; the held-back calculator agrees on 76,353 amounts after one wrong line number of ours
+
+Version 3 of the freelancer return is merged (health insurance and SEP; 56 questions; 30 rows). Then the files that had been held back were opened and compared for the first time.
+All four digests equal those published before version 3 was delivered.
+
+bench/return/blind3, 3,000 returns with five amounts in cents, calculator by another model that saw nothing of this repository:
+- 2,463 returns calculated by both, 31 amounts each: 76,353 amounts, 0 differ at the end. In the first run 115 differed, all on one row: we called the row "Form 8995, line 11" and
+  showed 0, but line 11 can be negative (adjusted gross income of $10,000 less $16,100 is -$6,100). The floor at zero stands on line 13. Our amount was the one of line 13 under the wrong
+  line number. No tax changes. Repaired in the plan by naming line 13. No earlier comparison could see it: without the new deductions the income was never below $16,100.
+- 525 refused by both, each time for a reason they name too.
+- 11 with a SEP less than a dollar above the limit: they compare in cents and refuse, we compare in the whole dollars of the form and answer. The amounts on the return would be the same.
+- 1 with a profit of one cent: they work out a return with zero, we refuse for lack of a profit.
+
+The third test of the questions has started: 240 new people, five amounts each, told in their own words by one model; a fresh session of another model answers our 56 questions without seeing the
+labels. The questions will not be changed before the answers are scored. Digest of the labelled list:
+a415761541ea73f62c894c5419f2a3c00615b2c6ecc331f3dfb491e8b660816e    people.json
+
+### 104 · 2026-12-22 14:36:11 · PHASE · Adversarial review 009 started: freelancer return v3
+
+Reviewer: gpt-6.3-astra (codex), its own checkout, wrote none of the engine. Focus: the law of the two new deductions, the 56 questions, what the theorems leave out, odd requests, texts that promise too much.
+It is told not to open the material of the reader test that is running. Review 008 is answered; no other review waits.

@@ -487,7 +487,7 @@ def freelancerPlan : Plan := B.plan "FreelancerReturn" "the 2026 federal return 
   step_ (hidden "creditPossible" .year (.tax tEic [agi, earned]) [] (some ⟨0, 0⟩))
   let std ← step (formLine "standardAmount" "Standard deduction" "Form 1040, line 12e" "The amount for a single person under 65." (.tax tStandard [zero]))
   -- Form 8995
-  let before ← step (formLine "taxableBefore" "Taxable income before the business income deduction" "Form 8995, line 11" "Adjusted gross income less the standard deduction, not below zero." (.amount (.max 0 (agi - std))))
+  let before ← step (formLine "taxableBefore" "Taxable income before the business income deduction" "Form 8995, line 13" "Adjusted gross income less the standard deduction (line 11, which can be negative), less net capital gain (line 12, zero here), not below zero." (.amount (.max 0 (agi - std))))
   step_ (hidden "simpleForm" .year (.tax tQbiSimple [before, zero]) [] (some ⟨1, 1⟩))
   let business ← step (formLine "businessIncome" "Qualified business income" "Form 8995, lines 2 and 4" "Net profit less the deductible half of self-employment tax, the SEP contribution and the health insurance deduction. All three belong to the business." (.tax tBusinessIncome [profit, half, sep, health]))
   let fifth ← step (formLine "fifthOfBusiness" "20% of business income" "Form 8995, line 5" "A fifth of qualified business income." (.tax tTwenty [business]))

@@ -129,7 +129,7 @@ structure FormLines where
   q4 : Int
   q5 : Int
   standard : Int
-  q11 : Int
+  q13 : Int
   q14 : Int
   q16 : Int
   q17 : Int
@@ -170,8 +170,9 @@ def returnByForms (receipts costs paid premiums contribution : Int) : FormLines 
   let q5 := nearestDollar q4 5
   -- Form 1040, line 12e: "Single or Married filing separately, $16,100"
   let standard := 16100
-  let q11 := max 0 (agi - standard)
-  let q14 := nearestDollar q11 5
+  -- Form 8995, line 11: line 11a less line 12e, which can be negative; line 12: no net capital gain; line 13: "Subtract line 12 from line 11. If zero or less, enter -0-"
+  let q13 := max 0 (agi - standard)
+  let q14 := nearestDollar q13 5
   let q16 := if 1000 ≤ q4 then 400 else 0
   let q17 := max (min q5 q14) q16
   let taxable := max 0 (agi - (standard + q17))
@@ -180,14 +181,14 @@ def returnByForms (receipts costs paid premiums contribution : Int) : FormLines 
   -- Schedule 2, line 21; Form 1040, line 23
   let others := se12 + medicare
   let total := tax + others
-  ⟨c1, c28, c31, se6, se10, se11, se12, se13, p3, p21, s16, h3, h13, s17, s26, agi, q4, q5, standard, q11, q14, q16, q17, taxable, tax, medicare, others, total, paid, max 0 (paid - total), max 0 (total - paid)⟩
+  ⟨c1, c28, c31, se6, se10, se11, se12, se13, p3, p21, s16, h3, h13, s17, s26, agi, q4, q5, standard, q13, q14, q16, q17, taxable, tax, medicare, others, total, paid, max 0 (paid - total), max 0 (total - paid)⟩
 
 /-- The lines of `returnByForms`, each from the ones before. -/
 theorem forms_lines (r c p m k : Int) (f : FormLines) (h : f = returnByForms r c p m k) :
     f.c1 = r ∧ f.c28 = c ∧ f.standard = 16100 ∧ f.others = f.se12 + f.medicare ∧ f.c31 = f.c1 - f.c28 ∧ f.se6 = (if f.c31 * 9235 < 400 * 10000 then 0 else nearestDollar (f.c31 * 9235) 10000) ∧ f.se10 = nearestDollar (min f.se6 184500 * 124) 1000 ∧
     f.se11 = nearestDollar (f.se6 * 29) 1000 ∧ f.se12 = f.se10 + f.se11 ∧ f.se13 = nearestDollar f.se12 2 ∧ f.p3 = f.c31 - f.se13 ∧ f.p21 = min (min (nearestDollar f.p3 5) (360000 * 25 / 100)) 72000 ∧
     f.s16 = k ∧ f.h3 = m ∧ f.h13 = f.p3 - f.s16 ∧ f.s17 = min f.h3 f.h13 ∧ f.s26 = f.se13 + f.s16 + f.s17 ∧ f.agi = f.c31 - f.s26 ∧ f.q4 = max 0 (f.c31 - f.se13 - f.s17 - f.s16) ∧ f.q5 = nearestDollar f.q4 5 ∧
-    f.q11 = max 0 (f.agi - f.standard) ∧ f.q14 = nearestDollar f.q11 5 ∧ f.q16 = (if 1000 ≤ f.q4 then 400 else 0) ∧ f.q17 = max (min f.q5 f.q14) f.q16 ∧
+    f.q13 = max 0 (f.agi - f.standard) ∧ f.q14 = nearestDollar f.q13 5 ∧ f.q16 = (if 1000 ≤ f.q4 then 400 else 0) ∧ f.q17 = max (min f.q5 f.q14) f.q16 ∧
     f.taxable = max 0 (f.agi - (f.standard + f.q17)) ∧ f.tax = taxSingle f.taxable ∧ f.medicare = nearestDollar (max 0 (f.se6 - 200000) * 9) 1000 ∧ f.total = f.tax + f.others ∧
     f.paid = p ∧ f.over = max 0 (f.paid - f.total) ∧ f.owe = max 0 (f.total - f.paid) := by
   subst h
@@ -289,7 +290,7 @@ theorem forms_follow (receiptsLine grossReceipts expensesLine expenses netProfit
     (f : FormLines) (hf : f = returnByForms (nearestDollar grossReceipts 100) (nearestDollar expenses 100) (nearestDollar estimatedPayments 100) (nearestDollar healthPremiums 100) (nearestDollar sepContribution 100)) :
     receiptsLine = 100 * f.c1 ∧ expensesLine = 100 * f.c28 ∧ standardAmount = 100 * f.standard ∧ otherTaxesLine = 100 * f.others ∧ netProfit = 100 * f.c31 ∧ netEarnings = 100 * f.se6 ∧ socialSecurityPart = 100 * f.se10 ∧ medicarePart = 100 * f.se11 ∧ selfEmployment = 100 * f.se12 ∧
     halfSelfEmployment = 100 * f.se13 ∧ earnedIncome = 100 * f.p3 ∧ sepLimit = 100 * f.p21 ∧ sepLine = 100 * f.s16 ∧ premiumsLine = 100 * f.h3 ∧ healthLine = 100 * f.s17 ∧ adjustments = 100 * f.s26 ∧
-    adjustedIncome = 100 * f.agi ∧ businessIncome = 100 * f.q4 ∧ fifthOfBusiness = 100 * f.q5 ∧ taxableBefore = 100 * f.q11 ∧ fifthOfTaxable = 100 * f.q14 ∧
+    adjustedIncome = 100 * f.agi ∧ businessIncome = 100 * f.q4 ∧ fifthOfBusiness = 100 * f.q5 ∧ taxableBefore = 100 * f.q13 ∧ fifthOfTaxable = 100 * f.q14 ∧
     smallestDeduction = 100 * f.q16 ∧ businessDeduction = 100 * f.q17 ∧ taxableAmount = 100 * f.taxable ∧ taxLine = 100 * f.tax ∧ additionalMedicare = 100 * f.medicare ∧
     totalTax = 100 * f.total ∧ paymentsLine = 100 * f.paid ∧ overpaid = 100 * f.over ∧ balanceDue = 100 * f.owe := by
   obtain ⟨h1, h2, h3, h4, g3, g4, g5, g6, g7, g8, k1, k2, k3, k4, k5, k6, k7, g9, g12, g13, g11, g14, g15, g16, g17, g18, g19, g21, g22, g23, g24⟩ :=
@@ -312,7 +313,7 @@ theorem forms_follow (receiptsLine grossReceipts expensesLine expenses netProfit
   have a5 : healthLine = 100 * f.s17 := by rw [w5, a4, a1, a3, fl_health _ _ _ fits, k6, k5]
   have a6 : adjustments = 100 * f.s26 := by rw [w6, e8, a3, a5, k7]; omega
   have e9 : adjustedIncome = 100 * f.agi := by rw [v9, e3, a6, g9]; omega
-  have e11 : taxableBefore = 100 * f.q11 := by rw [v11, e9, x3, g11]; omega
+  have e11 : taxableBefore = 100 * f.q13 := by rw [v11, e9, x3, g11]; omega
   have e12 : businessIncome = 100 * f.q4 := by rw [v12, e3, e8, a3, a5, fl_business, g12]
   have e13 : fifthOfBusiness = 100 * f.q5 := by rw [v13, e12, fl_twenty, g13]
   have e14 : fifthOfTaxable = 100 * f.q14 := by rw [v14, e11, fl_twenty, g14]
@@ -367,7 +368,7 @@ theorem freelancer_correct (ρ : Env) (rows : List Env) (out : Env) (h : freelan
       (nearestDollar (get "healthPremiums") 100) (nearestDollar (get "sepContribution") 100)
     get "receiptsLine" = 100 * f.c1 ∧ get "expensesLine" = 100 * f.c28 ∧ get "standardAmount" = 100 * f.standard ∧ get "otherTaxesLine" = 100 * f.others ∧ get "netProfit" = 100 * f.c31 ∧ get "netEarnings" = 100 * f.se6 ∧ get "socialSecurityPart" = 100 * f.se10 ∧ get "medicarePart" = 100 * f.se11 ∧ get "selfEmployment" = 100 * f.se12 ∧
     get "halfSelfEmployment" = 100 * f.se13 ∧ get "earnedIncome" = 100 * f.p3 ∧ get "sepLimit" = 100 * f.p21 ∧ get "sepLine" = 100 * f.s16 ∧ get "premiumsLine" = 100 * f.h3 ∧ get "healthLine" = 100 * f.s17 ∧
-    get "adjustments" = 100 * f.s26 ∧ get "adjustedIncome" = 100 * f.agi ∧ get "businessIncome" = 100 * f.q4 ∧ get "fifthOfBusiness" = 100 * f.q5 ∧ get "taxableBefore" = 100 * f.q11 ∧ get "fifthOfTaxable" = 100 * f.q14 ∧
+    get "adjustments" = 100 * f.s26 ∧ get "adjustedIncome" = 100 * f.agi ∧ get "businessIncome" = 100 * f.q4 ∧ get "fifthOfBusiness" = 100 * f.q5 ∧ get "taxableBefore" = 100 * f.q13 ∧ get "fifthOfTaxable" = 100 * f.q14 ∧
     get "smallestDeduction" = 100 * f.q16 ∧ get "businessDeduction" = 100 * f.q17 ∧ get "taxableAmount" = 100 * f.taxable ∧ get "taxLine" = 100 * f.tax ∧ get "additionalMedicare" = 100 * f.medicare ∧
     get "totalTax" = 100 * f.total ∧ get "paymentsLine" = 100 * f.paid ∧ get "overpaid" = 100 * f.over ∧ get "balanceDue" = 100 * f.owe :=
   forms_follow _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
