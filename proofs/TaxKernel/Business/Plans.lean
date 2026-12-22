@@ -61,12 +61,14 @@ def paycheckPlan : Plan := B.plan "Paycheck" "what happens to one paycheck: the 
   let y ← input (amt "ytdWages" "Wages already paid to this employee this year by this employer, or by the previous owner of the business")
   let r ← input (Florida.reemployment.inputs[2]?.getD default)
   let k ← input ⟨"deferral", "cents", 0, deferralLimit.value, "Part of this pay that the employee puts into a 401(k) plan before tax (a traditional elective deferral)"⟩
+  -- IRC 3402(n): "an employer shall not be required to deduct and withhold any tax under this chapter upon a payment of wages to an employee if there is in effect with respect to such payment a withholding exemption certificate".
+  let free ← input (yesNo "claimsExempt" "Does the employee claim exemption from withholding on this year's Form W-4?")
   let fromPay := fun id label t args => line id label .federal .employee form941 due941 .paycheck t args
   let onTop := fun id label gov form due t args note => line id label gov .business form due .paycheck t args [] note
   let early := "An estimate: this tax is settled on the quarterly return, for all employees together."
   -- Pub. 15 (2026), sec. 15, table 3: elective deferrals to a 401(k) plan are exempt from income tax withholding and taxable for Social Security, Medicare and FUTA. Florida: s. 443.1217(1).
   let taxed ← step (hidden "incomeTaxWages" .paycheck (.amount (w - k)) [] (some ⟨0, maxPay⟩))
-  step_ (fromPay "incomeTax" "Federal income tax" tFitw [taxed, p, st, bx, o, d, c, x])
+  step_ { fromPay "incomeTax" "Federal income tax" tFitw [taxed, p, st, bx, o, d, c, x] with conds := [is free 0] }
   step_ (fromPay "socialSecurity" "Social Security" tSsEmployee [w, y])
   step_ (fromPay "medicare" "Medicare" tMedEmployee [w])
   step_ (fromPay "additionalMedicare" "Additional Medicare Tax" tAddMed [w, y])
@@ -417,7 +419,7 @@ def yearPlan : Plan := B.plan "BusinessYear" "the taxes of a business in Miami-D
   -- Payroll
   payrollSteps t rate
   let employerTax ← step (hidden "employerTax" .year (.amount (← linesSoFar fun s => byPayer .business s && isPayrollForm s)))
-  assume_ "samePay" "Pay is the same on every payday, and each employee works for you all year. Overtime, tips, benefits and employer contributions to retirement plans are not included." [atLeast t.people 1]
+  assume_ "samePay" "Pay is the same on every payday, and each employee works for you all year. Overtime, tips, benefits and employer contributions to retirement plans are not included. Nobody claims on Form W-4 to be exempt from income tax withholding." [atLeast t.people 1]
   assume_ "deferrals" "Pay that employees put into a 401(k) plan before tax lowers only the income tax withheld. It stays in the wages for all other payroll taxes and in your deductible wages. Catch-up contributions from age 50 and Roth contributions are not included." [isNot t.deferred 0]
   -- Health coverage: an amount only from stated facts. `possible` is the payment for one month if all employees were full-time, so the sentences leave out employers that are too small for any payment.
   let noOffer := is covered 0

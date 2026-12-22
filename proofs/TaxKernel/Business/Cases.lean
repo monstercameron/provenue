@@ -7,33 +7,40 @@ open TaxKernel TaxKernel.Federal
 
 /-! ## One paycheck -/
 
-/-- **A paycheck adds up, and a 401(k) deferral lowers the income tax base and nothing else.**
-Law: IRC 3102, 3402, 3403 (withholding); 3111, 3301, s. 443.131, Fla. Stat. (the employer's taxes); IRS Pub. 15 (2026), section 15, table 3: elective deferrals to a 401(k) plan are "Generally exempt" from income tax withholding
+/-- **A paycheck adds up. A 401(k) deferral lowers the income tax base, an exempt Form W-4 ends income tax withholding, and neither touches the other taxes.**
+Law: IRC 3102, 3402, 3403 (withholding); 3402(n): an employer "shall not be required to deduct and withhold any tax under this chapter upon a payment of wages to an employee if there is in effect with respect to such payment a withholding
+exemption certificate"; 3111, 3301, s. 443.131, Fla. Stat. (the employer's taxes); IRS Pub. 15 (2026), section 15, table 3: elective deferrals to a 401(k) plan are "Generally exempt" from income tax withholding
 and "Taxable" for Social Security, Medicare and FUTA; s. 443.1217(1), Fla. Stat. (all remuneration for employment).
-Says: for every accepted paycheck with gross pay w and deferral k, the income tax withheld is the one for a paycheck of w - k; the Social Security, Medicare and Additional Medicare lines and all four employer taxes are those for w, so
-the employer's total is EmployerPayrollTaxes of the gross pay and does not depend on k. Take-home pay is gross pay less the deferral less the tax withheld, or zero if the taxes are higher. Without a deferral, "withheld" is
-PaycheckTaxesWithheld and take-home pay is NetPay.
-Why: one number used to serve as gross pay and as the base of every tax. With a deferral either the income tax was too high or the Social Security tax too low (review 003, point 23).
-Limits: traditional deferrals up to the yearly limit of $24,500. Catch-up and Roth contributions, and other benefits taken from pay, are not modelled. -/
-theorem paycheck_adds_up (w p st bx o d c x y r k : Int) (out : Env) (h : paycheckPlan.run [w, p, st, bx, o, d, c, x, y, r, k] [] = some out) :
-    paycheckPlan.get out "incomeTax" = federalWithholding.run [w - k, p, st, bx, o, d, c, x] ∧
-    paycheckPlan.get out "withheld" = federalWithholding.run [w - k, p, st, bx, o, d, c, x] + ssEmployee.run [w, y] + medicareEmployee.run [w] + additionalMedicare.run [w, y] ∧
+Says: for every accepted paycheck with gross pay w and deferral k, the income tax withheld is the one for a paycheck of w - k, or zero if the employee claims exemption (e is not 0); the Social Security, Medicare and Additional Medicare lines
+and all four employer taxes are those for w, so the employer's total is EmployerPayrollTaxes of the gross pay and depends neither on k nor on e. Take-home pay is gross pay less the deferral less the tax withheld, or zero if the taxes are higher.
+Without a deferral and an exemption, "withheld" is PaycheckTaxesWithheld and take-home pay is NetPay.
+Why: one number used to serve as gross pay and as the base of every tax. With a deferral either the income tax was too high or the Social Security tax too low (review 003, point 23). An earlier version of this theorem was false: the plan
+had no place for an employee who claims exemption and withheld $154.58 instead of $76.50 from $1,000 a week (theorem round 7).
+Limits: traditional deferrals up to the yearly limit of $24,500. Catch-up and Roth contributions, and other benefits taken from pay, are not modelled. Whether the employee may claim exemption is the employee's statement. -/
+theorem paycheck_adds_up (w p st bx o d c x y r k e : Int) (out : Env) (h : paycheckPlan.run [w, p, st, bx, o, d, c, x, y, r, k, e] [] = some out) :
+    paycheckPlan.get out "incomeTax" = (if e = 0 then federalWithholding.run [w - k, p, st, bx, o, d, c, x] else 0) ∧
+    paycheckPlan.get out "withheld" = paycheckPlan.get out "incomeTax" + ssEmployee.run [w, y] + medicareEmployee.run [w] + additionalMedicare.run [w, y] ∧
     paycheckPlan.get out "employerTax" = Composite.employerTaxes.run [w, y, 0, r] ∧
     paycheckPlan.get out "net" = max 0 (w - k - paycheckPlan.get out "withheld") ∧
     paycheckPlan.get out "employerCost" = w + paycheckPlan.get out "employerTax" ∧
-    (k = 0 → paycheckPlan.get out "withheld" = Composite.withheld.run [w, p, st, bx, o, d, c, x, y] ∧ paycheckPlan.get out "net" = Composite.netPay.run [w, p, st, bx, o, d, c, x, y]) := by
-  have e := run_vals _ _ _ h
-  have i : paycheckPlan.get out "incomeTax" = federalWithholding.run [w - k, p, st, bx, o, d, c, x] := by rw [e]; kernel_rfl
-  have a : paycheckPlan.get out "withheld" = federalWithholding.run [w - k, p, st, bx, o, d, c, x] + ssEmployee.run [w, y] + medicareEmployee.run [w] + additionalMedicare.run [w, y] := by rw [e]; kernel_rfl
-  have b : paycheckPlan.get out "employerTax" = Composite.employerTaxes.run [w, y, 0, r] := by rw [e]; kernel_rfl
-  have n : paycheckPlan.get out "net" = max 0 (w - k - (federalWithholding.run [w - k, p, st, bx, o, d, c, x] + ssEmployee.run [w, y] + medicareEmployee.run [w] + additionalMedicare.run [w, y])) := by rw [e]; kernel_rfl
-  have m : paycheckPlan.get out "employerCost" = w + Composite.employerTaxes.run [w, y, 0, r] := by rw [e]; kernel_rfl
-  refine ⟨i, a, b, by rw [n, a], by rw [m, b], fun z => ?_⟩
+    (k = 0 → e = 0 → paycheckPlan.get out "withheld" = Composite.withheld.run [w, p, st, bx, o, d, c, x, y] ∧ paycheckPlan.get out "net" = Composite.netPay.run [w, p, st, bx, o, d, c, x, y]) := by
+  have g := run_vals _ _ _ h
+  have i : paycheckPlan.get out "incomeTax" = (if (decide (e = 0) && true) = true then federalWithholding.run [w - k, p, st, bx, o, d, c, x] else 0) := by rw [g]; kernel_rfl
+  have a : paycheckPlan.get out "withheld" = (if (decide (e = 0) && true) = true then federalWithholding.run [w - k, p, st, bx, o, d, c, x] else 0) + ssEmployee.run [w, y] + medicareEmployee.run [w] + additionalMedicare.run [w, y] := by rw [g]; kernel_rfl
+  have b : paycheckPlan.get out "employerTax" = Composite.employerTaxes.run [w, y, 0, r] := by rw [g]; kernel_rfl
+  have n : paycheckPlan.get out "net" = max 0 (w - k - ((if (decide (e = 0) && true) = true then federalWithholding.run [w - k, p, st, bx, o, d, c, x] else 0) + ssEmployee.run [w, y] + medicareEmployee.run [w] + additionalMedicare.run [w, y])) := by rw [g]; kernel_rfl
+  have m : paycheckPlan.get out "employerCost" = w + Composite.employerTaxes.run [w, y, 0, r] := by rw [g]; kernel_rfl
+  rw [← a] at n
+  rw [← i] at a
+  rw [← b] at m
+  have i' : paycheckPlan.get out "incomeTax" = if e = 0 then federalWithholding.run [w - k, p, st, bx, o, d, c, x] else 0 := by rw [i]; simp only [Bool.and_true, decide_eq_true_eq]
+  refine ⟨i', a, b, n, m, fun z z' => ?_⟩
   have t : Composite.withheld.run [w, p, st, bx, o, d, c, x, y] = federalWithholding.run [w, p, st, bx, o, d, c, x] + ssEmployee.run [w, y] + medicareEmployee.run [w] + additionalMedicare.run [w, y] := rfl
   have u : Composite.netPay.run [w, p, st, bx, o, d, c, x, y] = w - min w (Composite.withheld.run [w, p, st, bx, o, d, c, x, y]) := rfl
-  subst z
-  rw [Int.sub_zero] at a n
-  exact ⟨by rw [a, t], by rw [n, u, t]; omega⟩
+  subst z z'
+  rw [ite_eq_left rfl, Int.sub_zero] at i'
+  have v : paycheckPlan.get out "withheld" = Composite.withheld.run [w, p, st, bx, o, d, c, x, y] := by rw [a, i', t]
+  exact ⟨v, by rw [n, u, v]; omega⟩
 
 /-- **The reviewer's paycheck: $1,000 a week with $100 for the 401(k) plan.**
 Law: as above; IRS Pub. 15-T (2026) for the income tax.
@@ -41,9 +48,16 @@ Says: single, no year-to-date pay, a Florida rate of 2.7%: $66.08 income tax, $6
 gross pay is refused.
 Why: these amounts were worked out by the reviewer from the archived publications and not by this program (research/reviews/003-reading-of-the-law.md, point 23). -/
 theorem deferral_example :
-    (paycheckPlan.run [100000, 52, 0, 0, 0, 0, 0, 0, 0, 2700, 10000] []).map (fun o => ["incomeTax", "socialSecurity", "medicare", "net", "employerSocialSecurity", "employerMedicare", "futa", "reemployment"].map (paycheckPlan.get o)) =
+    (paycheckPlan.run [100000, 52, 0, 0, 0, 0, 0, 0, 0, 2700, 10000, 0] []).map (fun o => ["incomeTax", "socialSecurity", "medicare", "net", "employerSocialSecurity", "employerMedicare", "futa", "reemployment"].map (paycheckPlan.get o)) =
       some [6608, 6200, 1450, 75742, 6200, 1450, 600, 2700] ∧
-    paycheckPlan.run [100000, 52, 0, 0, 0, 0, 0, 0, 0, 2700, 100001] [] = none := by decide +kernel
+    paycheckPlan.run [100000, 52, 0, 0, 0, 0, 0, 0, 0, 2700, 100001, 0] [] = none := by decide +kernel
+
+/-- **An employee who claims exemption on Form W-4: $76.50 is withheld from $1,000 a week, not $154.58.**
+Law: IRC 3402(n) for the exemption; 3101 for Social Security and Medicare, which have none for such an employee.
+Says: single, weekly pay of $1,000, no pay earlier in the year. With the exemption no income tax is withheld, $76.50 of Social Security and Medicare is, and $923.50 is paid out. Without it $154.58 is withheld.
+Why: both amounts are those of theorem round 7, whose author worked them out from the statute (research/theorem-checks/round-07.md). -/
+theorem exempt_example : ([1, 0].map fun e => (paycheckPlan.run [100000, 52, 0, 0, 0, 0, 0, 0, 0, 2700, 0, e] []).map fun o => ["incomeTax", "withheld", "net"].map (paycheckPlan.get o)) =
+    [some [0, 7650, 92350], some [7808, 15458, 84542]] := by decide +kernel
 
 /-! ## One sale -/
 
@@ -238,7 +252,8 @@ Law: as for the lines; s. 212.12(10), Fla. Stat., for one rounding of the sales 
 Says: for every accepted sale that is not exempt, the total tax is: on one item, MiamiDadeSalesTax for a single item; on a service, the same without the $5,000 limit; on a room, AllRoomTaxes for that place; on food,
 MiamiDadeSalesTax plus the hotel tax or the homeless tax of that place plus the city's own food tax; on a boat, MiamiDadeBoatTax. Where the user has said that the city does not tax this kind of place, the city's tax is left out and nothing
 else changes. The total price is the price plus this tax.
-Why: AllRoomTaxes was proved against the published total rates (13%, 14% and 11%) before plans existed. Agreement ties the list of lines to those totals. -/
+Why: AllRoomTaxes was proved against the published total rates (13%, 14% and 11%) before plans existed. Agreement ties the list of lines to those totals.
+Limits: the questions of `sale_asks_first` come first. A new mobile home, electricity and amusement machines have rates of their own; they have no answer here, because the question `otherRate` must be answered no (theorem round 7). -/
 theorem sale_total_is_right (place : Fin 4) (hotel alcohol : Bool) (kind : Fin 5) (f : SaleFacts) (l r c : Int) (out : Env)
     (h : salePlan.run (saleInputs (kind : Nat) (place : Nat) 0 (bit01 hotel) (bit01 alcohol) f l r c) [] = some out) :
     salePlan.get out "tax" = saleTotal kind place hotel alcohol (decide (l = 1)) (decide (r = 1)) (decide (c = 1)) f.price f.opened f.lastYear f.first45 f.veterans ∧
@@ -274,7 +289,7 @@ Says: in every answer of the plan, whatever the inputs, take a question at the m
 counties; and so on). If a yes would put the sale outside the calculator, the answer was no. If the question decides whether a city's tax is due, it was yes or no. "Not stated" is never accepted.
 Why: the conditions of a rule used to end at the page of that rule. A sale in Bal Harbour got the village's tax without a word about the licence, and a room its tourist taxes without asking about a student or a lease of a year (review 005,
 finding 2). Now the refusal is part of the plan, so neither the portal nor the API can leave it out.
-Limits: the answers are taken as given. Conditions that nobody asks about are listed in `saleNotAsked` (Asked.lean). -/
+Limits: the answers are taken as given. Conditions that are not asked are in `saleSettled` (Asked.lean) with the reason, and those that nothing decides are in the answer. -/
 theorem sale_asks_first (ρ : Env) (rows : List Env) (out : Env) (h : salePlan.run ρ rows = some out) :
     saleAsks.map (·.1) = saleQuestions.map (·.id) ∧
     ∀ q ∈ saleQuestions, ∀ a ∈ saleAsks, a.1 = q.id → (∀ c ∈ a.2, c.holds salePlan out) →

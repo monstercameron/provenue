@@ -5,12 +5,12 @@ open TaxKernel
 /-- A condition quoted from a chapter of the Florida Statutes. -/
 private def fla (chapter text cite quote : String) : Condition := ⟨text, cite ++ ", Fla. Stat. (2026)", "florida/statutes/txt/ch" ++ chapter ++ ".txt", quote⟩
 private def liable : List Condition :=
-  [⟨"The employer must pay Florida reemployment tax, for example after paying wages of $1,500 in a quarter or having an employee in 20 weeks of a year", "Department of Revenue, Reemployment Tax; s. 443.1215, Fla. Stat. (2026)",
-     "florida/pubs/page_reemployment.txt", "At least one quarterly payroll totaling $1,500 or more"⟩,
-   fla "443" "The employer pays contributions and has not chosen to reimburse the state for benefits, as some nonprofit and public employers do" "s. 443.036(39)" "in lieu of contributions"]
+  [⟨"Florida Revenue opened a reemployment account for this employer, or its ordinary business payroll reached $1,500 in a quarter or employed someone in 20 weeks this year", "Florida Revenue, Reemployment Tax",
+     "florida/pubs/page_reemployment.txt", "At least one quarterly payroll totaling $1,500 or more (including wages for both full and part-time employees) in a calendar year. One or more employees for a day (or portion of a day) during any 20 weeks in a calendar year."⟩,
+   ⟨"The employer did not elect to reimburse benefit payments directly", "Florida Revenue, Reemployment Tax", "florida/pubs/page_reemployment.txt", "The reimbursing employer must repay benefits paid to former employees on a dollar-for-dollar basis."⟩]
 def floridaEmployment : List (String × List Condition) :=
   [("FloridaReemploymentTax", liable),
    ("FloridaReemploymentTaxNewEmployer", liable ++
-     [fla "443" "The employer's record could be charged with benefits for fewer than eight calendar quarters" "s. 443.131(2)(a)" "whose employment record is chargeable with benefits for less than 8 calendar quarters",
+     [fla "443" "Florida Revenue’s account record or Form RT-20 shows the initial 2.7% rate before eight quarters of possible benefit charges" "s. 443.131(2)(a)" "whose employment record is chargeable with benefits for less than 8 calendar quarters shall pay contributions at the initial rate of 2.7 percent",
       fla "443" "The employer did not take over a business together with its reemployment tax record" "s. 443.131(3)(g)" "recompute a benefit ratio for the successor employer based on the combined employment records"])]
 end TaxKernel.Scope

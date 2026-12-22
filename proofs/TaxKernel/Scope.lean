@@ -15,6 +15,7 @@ import TaxKernel.Scope.FloridaIndustry
 import TaxKernel.Scope.FederalSpecial
 import TaxKernel.Scope.FederalExcise
 import TaxKernel.Scope.FederalAlcohol
+import TaxKernel.Scope.Business
 /-!
 # When a rule applies: conditions added after the proofs
 
@@ -26,7 +27,8 @@ A condition is not proved and changes no amount. The portal asks it before it sh
 namespace TaxKernel
 open Scope
 
-def scopes : List (String × List Condition) := federalPayroll ++ floridaFiling ++ floridaSalesMore ++ floridaSales ++ floridaCorporate ++ floridaDocuments ++ floridaEmployment ++ floridaUtilities ++ miamiDadeProperty ++ miamiDadeBusinessTax ++ miamiDadeCombined ++ miamiDadeLocal ++ floridaIndustry ++ federalSpecial ++ federalExcise ++ federalAlcohol
+private def listed : List (String × List Condition) := federalPayroll ++ floridaFiling ++ floridaSalesMore ++ floridaSales ++ floridaCorporate ++ floridaDocuments ++ floridaEmployment ++ floridaUtilities ++ miamiDadeProperty ++ miamiDadeBusinessTax ++ miamiDadeCombined ++ miamiDadeLocal ++ floridaIndustry ++ federalSpecial ++ federalExcise ++ federalAlcohol
+def scopes : List (String × List Condition) := listed ++ business listed
 
 /-- All conditions of a rule: its own, then those listed here. -/
 def Rule.allConditions (r : Rule) : List Condition := r.conditions ++ (scopes.filter (·.1 = r.fn)).flatMap (·.2)
@@ -35,6 +37,21 @@ def Rule.allConditions (r : Rule) : List Condition := r.conditions ++ (scopes.fi
 def scopeProblems : List String :=
   let names := Rules.map (·.fn)
   (scopes.filter fun s => !names.contains s.1).map (s!"{·.1}: no such rule") ++
+  -- Go splits choice labels on commas. A stray comma shifts later questions
+  -- onto the wrong display labels even if the branch numbers are in range.
+  (Rules.flatMap fun r => r.inputs.filterMap fun i =>
+    if i.unit.startsWith "choice:" && (i.lo != 0 || i.hi + 1 != Int.ofNat (i.unit.splitOn ",").length)
+    then some s!"{r.fn}: choice labels disagree with the range of {i.name}"
+    else none) ++
+  (Rules.flatMap fun r => r.allConditions.filterMap fun c =>
+    match c.branch with
+    | .always => none
+    | .on name vs =>
+      if !vs.isEmpty && r.inputs.any (fun i =>
+          i.name == name && (i.unit == "flag" || i.unit.startsWith "choice:") &&
+          vs.all (fun v => i.lo ≤ v && v ≤ i.hi &&
+            (i.unit == "flag" || v < (i.unit.splitOn ",").length))) then none
+      else some s!"{r.fn}: invalid branch {name} {vs}") ++
   (Rules.filter fun r => let ts := r.allConditions.map (·.text); ts.eraseDups.length ≠ ts.length).map (s!"{·.fn}: the same condition twice")
 
 end TaxKernel

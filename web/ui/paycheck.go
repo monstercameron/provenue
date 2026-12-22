@@ -51,11 +51,11 @@ func paycheckPage(ctx context.Context, _ *router.Context, data rx.Read[paycheckR
 	c := newCalc(api.Paycheck, first)
 	wages, ytd, deferral := moneyField(int64(in.Wages)), moneyField(int64(in.YTDWages)), moneyField(int64(in.Deferral))
 	payday, status := rx.New("26"), newChoiceField(filingStatuses, int64(in.W4.Status))
-	twoJobs := rx.New(in.W4.TwoJobs)
+	twoJobs, exempt := rx.New(in.W4.TwoJobs), rx.New(in.ClaimsExempt)
 	credits, other, deductions, extra := moneyField(0), moneyField(0), moneyField(0), moneyField(0)
 	rate := reemploymentField(in.ReemploymentRate)
 	more := rx.New(false)
-	c.watch(ctx, func(t *rx.Track) { twoJobs.Get(t) })
+	c.watch(ctx, func(t *rx.Track) { twoJobs.Get(t); exempt.Get(t) })
 
 	submit := func() {
 		if !readAll(wages, deferral, ytd, credits, other, deductions, extra, rate) {
@@ -66,7 +66,7 @@ func paycheckPage(ctx context.Context, _ *router.Context, data rx.Read[paycheckR
 		}
 		c.run(ctx, tax.PaycheckInput{Wages: tax.Money(wages.value()), Deferral: tax.Money(deferral.value()), YTDWages: tax.Money(ytd.value()), Frequency: paydayCount(payday.Peek()),
 			W4: tax.W4{Status: tax.WithholdingStatus(status.value()), TwoJobs: twoJobs.Peek(), Credits: tax.Money(credits.value()), OtherIncome: tax.Money(other.value()),
-				Deductions: tax.Money(deductions.value()), Extra: tax.Money(extra.value())}, ReemploymentRate: rate.value()}, c.reveal)
+				Deductions: tax.Money(deductions.value()), Extra: tax.Money(extra.value())}, ClaimsExempt: exempt.Peek(), ReemploymentRate: rate.value()}, c.reveal)
 	}
 	return page("One paycheck", "See what is taken out of an employee's pay, what the employee receives, and what the paycheck costs you.",
 		h.Div(columns,
@@ -82,7 +82,8 @@ func paycheckPage(ctx context.Context, _ *router.Context, data rx.Read[paycheckR
 						credits.node(ctx, "Credits for children and other dependents", "Step 3, for the whole year."),
 						other.node(ctx, "Other income", "Step 4(a), for the whole year."),
 						deductions.node(ctx, "Deductions", "Step 4(b), for the whole year."),
-						extra.node(ctx, "Extra tax to take out", "Step 4(c), for each paycheck."))
+						extra.node(ctx, "Extra tax to take out", "Step 4(c), for each paycheck."),
+						check(ctx, "Exempt from withholding", "The employee claims exemption for this year. No income tax is taken out then.", exempt))
 				}}),
 				rate.node(ctx, "Your Florida reemployment tax rate", reemploymentHelp),
 				submitButton(ctx, "Work out this paycheck", c.busy)),

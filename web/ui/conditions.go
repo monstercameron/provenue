@@ -22,39 +22,87 @@ const (
 // an amount as the tax when it is not.
 type conditionList struct {
 	conditions []api.Condition
+	open       func(*rx.Track, int) bool
 	answers    []*rx.Signal[string]
 	problems   []*rx.Signal[string]
 }
 
 func newConditionList(cs []api.Condition) *conditionList {
-	l := &conditionList{conditions: cs}
+	l := &conditionList{conditions: cs, open: func(*rx.Track, int) bool { return true }}
 	for range cs {
 		l.answers, l.problems = append(l.answers, rx.New("")), append(l.problems, rx.New(""))
 	}
 	return l
 }
 
-// node is the list of questions. It stands outside the form of the numbers: an answer changes what the result means, not the numbers sent.
+// bind uses the same branch selection as the server, before reading any numbers.
+func (l *conditionList) bind(r api.Rule, f *ruleInputs) {
+	l.open = func(t *rx.Track, i int) bool {
+		c := l.conditions[i]
+		if c.Branch == nil {
+			return true
+		}
+		args := make([]int64, len(r.Inputs))
+		for j, x := range r.Inputs {
+			if x.Name != c.Branch.Input {
+				continue
+			}
+			if p := f.picks[j]; p != nil {
+				if t != nil {
+					p.pick.Get(t)
+				}
+				args[j] = p.value()
+			} else if b := f.flags[j]; b != nil {
+				if t != nil {
+					b.Get(t)
+				}
+				if b.Peek() {
+					args[j] = 1
+				}
+			}
+		}
+		return r.Applies(c, args)
+	}
+}
+
 func (l *conditionList) node(ctx context.Context) h.Node {
 	if len(l.conditions) == 0 {
 		return h.Fragment()
 	}
 	items := []h.Item{formStyle, h.Aria("label", "Does this rule apply?"), h.H2(h2Style, h.T("Does this rule apply?")),
-		h.P(small, h.T("The rule cannot check these facts. Its result is the tax only if every answer is yes."))}
+		h.P(small, h.T("Answer each question for the choices above. A no means this rule cannot give your tax."))}
 	for i, c := range l.conditions {
-		answer, wrong := l.answers[i], l.problems[i]
-		items = append(items, kit.RadioGroup(ctx, kit.RadioGroupOpts{Common: kit.Common{Description: kit.Lit(sentence(c.Cite))}, Legend: kit.Lit(sentence(c.Text)),
-			Value: answer, Layout: kit.RadioInline, Options: []kit.Option{option(answerYes, "Yes"), option(answerNo, "No")},
-			Invalid: func(t *rx.Track) bool { return wrong.Get(t) != "" }, Error: kit.Fn(wrong.Get), OnChange: func(string) { wrong.Set("") }}))
+		items = append(items, h.If(func(t *rx.Track) bool { return l.open(t, i) }, func(ctx context.Context) h.Node {
+			answer, wrong := l.answers[i], l.problems[i]
+			return h.Div(stackTight, kit.RadioGroup(ctx, kit.RadioGroupOpts{Common: kit.Common{Description: kit.Lit(sentence(c.Cite))}, Legend: kit.Lit(sentence(c.Text)),
+				Value: answer, Layout: kit.RadioInline, Options: []kit.Option{option(answerYes, "Yes"), option(answerNo, "No")},
+				Invalid: func(t *rx.Track) bool { return wrong.Get(t) != "" }, Error: kit.Fn(wrong.Get), OnChange: func(string) { wrong.Set("") }}), conditionQuote(c))
+		}))
 	}
 	return h.Section(items...)
+}
+
+func (l *conditionList) responses() map[int]bool {
+	out := map[int]bool{}
+	for i, a := range l.answers {
+		if l.open(nil, i) && a.Peek() != "" {
+			out[i] = a.Peek() == answerYes
+		}
+	}
+	return out
 }
 
 // read reports whether every question is answered, and says so beside each one that is not.
 func (l *conditionList) read() bool {
 	ok := true
 	for i, a := range l.answers {
+		if !l.open(nil, i) {
+			continue
+		}
 		wrong := ""
+		if a.Peek() == answerNo {
+			ok = false
+		}
 		if a.Peek() == "" {
 			wrong, ok = "Answer yes or no.", false
 		}
@@ -70,7 +118,11 @@ func (l *conditionList) guard(heading *h.ElRef, amount func() h.Node) h.Node {
 	}
 	return h.Div(h.Role("status"), h.Key(func(t *rx.Track) string {
 		var all []string
-		for _, a := range l.answers {
+		for i, a := range l.answers {
+			if !l.open(t, i) {
+				all = append(all, "-")
+				continue
+			}
 			all = append(all, a.Get(t))
 		}
 		return strings.Join(all, ",")
@@ -79,7 +131,7 @@ func (l *conditionList) guard(heading *h.ElRef, amount func() h.Node) h.Node {
 		waits := false
 		for i, a := range strings.Split(all, ",") {
 			switch a {
-			case answerYes:
+			case answerYes, "-":
 			case answerNo:
 				no = append(no, h.Div(quoteItem, h.P(para, h.T("You said no to: "+sentence(l.conditions[i].Text))), conditionQuote(l.conditions[i])))
 			default:
@@ -92,7 +144,7 @@ func (l *conditionList) guard(heading *h.ElRef, amount func() h.Node) h.Node {
 				h.P(para, h.T("The law makes it depend on a fact that you say is not true. We show no amount, because it would not be the tax.")), h.Div(no...))
 		case waits:
 			return h.Div(stack, resultHeading(heading, "Answer the questions first"),
-				h.P(para, h.T("The amount appears here when you have answered yes to every question under “Does this rule apply?”.")))
+				h.P(para, h.T("Answer every question, then choose “Work it out”.")))
 		}
 		return amount()
 	}))

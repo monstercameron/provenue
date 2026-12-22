@@ -151,13 +151,13 @@
 - Proved: A pack of 11 is taxed like a pack of 20, and "other" sizes are taxed less than ordinary ones.
 - Proved: The stamp discount is 0.48 cents a pack, not 2% of the stamp.
 
-## 17. Storage tank registration fees (`FloridaStorageTankFee`)
+## 17. Petroleum storage tank registration fees (`FloridaStorageTankFee`)
 
 | Case a | Case b | Case c |
 |---:|---:|---:|
 | $120.00 | $1,440.00 | $7,200.00 |
 
-- Proved: Storage tanks: $50 new, $25 replaced, $25 a year and $20 more when late.
+- Proved: Petroleum storage tanks: $50 new, $25 replaced, $25 a year and $20 more when late. Limits: petroleum only. The facility ceilings in ss. 376.303(1)(c) and 376.323 concern separate schedules.
 
 ## 18. National Firearms Act occupational tax (`NfaOccupationalTax`)
 

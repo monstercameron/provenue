@@ -2,10 +2,12 @@ package ui
 
 import (
 	"context"
+	"strconv"
 	"strings"
 
 	"github.com/monstercameron/GoWebFrameWerks/h"
 
+	"github.com/monstercameron/provenue/kernel"
 	"github.com/monstercameron/provenue/site/source"
 )
 
@@ -184,7 +186,7 @@ func (s *Site) rulePage(r source.Rule, problem string) Page {
 		if len(r.Conditions) > 0 {
 			conditions := []h.Item{cls("inputs")}
 			for _, c := range r.Conditions {
-				conditions = append(conditions, h.Li(h.P(h.T(c.Text)), h.Blockquote(h.T("“"+c.Quote+"”")), h.P(cls("cite"), h.T(c.Cite))))
+				conditions = append(conditions, h.Li(h.WhenItem(c.Branch != nil, h.P(cls("cite"), h.T(branch(r.Rule, c.Branch)))), h.P(h.T(c.Text)), h.Blockquote(h.T("“"+c.Quote+"”")), h.P(cls("cite"), h.T(c.Cite))))
 			}
 			body = append(body, section("conditions", "Only if all of this is true", s.md("The rule does not test these conditions, and no theorem speaks about them."), h.Ul(conditions...)))
 		} else {
@@ -235,4 +237,29 @@ func shorten(t string) string {
 		return t
 	}
 	return strings.TrimRight(t[:strings.LastIndex(t[:most], " ")], " ,;:") + "…"
+}
+
+// branch says for which answers a condition counts.
+func branch(r kernel.Rule, b *kernel.Branch) string {
+	if b == nil {
+		return ""
+	}
+	for _, in := range r.Inputs {
+		if in.Name != b.Input {
+			continue
+		}
+		var values []string
+		for _, v := range b.Values {
+			switch o := in.Options(); {
+			case int(v) < len(o):
+				values = append(values, "“"+strings.TrimSpace(o[v])+"”")
+			case in.Unit == "flag":
+				values = append(values, map[int64]string{0: "no", 1: "yes"}[v])
+			default:
+				values = append(values, strconv.FormatInt(v, 10))
+			}
+		}
+		return "Counts only if the answer to “" + in.Doc + "” is " + strings.Join(values, " or ") + ":"
+	}
+	return "Counts only for some values of " + b.Input + ":"
 }

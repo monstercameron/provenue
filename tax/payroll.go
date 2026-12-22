@@ -49,6 +49,9 @@ type PaycheckInput struct {
 	YTDWages  Money        `json:"ytdWages"`
 	Frequency PayFrequency `json:"frequency"`
 	W4        W4           `json:"w4"`
+	// ClaimsExempt is true when the employee claims exemption from withholding on this year's Form W-4. No income tax is withheld then (IRC 3402(n)). The yearly
+	// calculators have no such field; they take income tax from everybody's pay.
+	ClaimsExempt bool `json:"claimsExempt,omitempty"`
 	// ReemploymentRate is the employer's assigned Florida rate per 100,000; 2700 (2.7%) for a new employer.
 	ReemploymentRate int64 `json:"reemploymentRate"`
 }
@@ -74,7 +77,7 @@ type Paycheck struct {
 func ComputePaycheck(in PaycheckInput) (Paycheck, error) {
 	a, err := kernel.PaycheckPlan{Wages: int64(in.Wages), Periods: int64(in.Frequency), Status: int64(in.W4.Status), Box: flag(in.W4.TwoJobs),
 		OtherIncome: int64(in.W4.OtherIncome), Deductions: int64(in.W4.Deductions), Credits: int64(in.W4.Credits), Extra: int64(in.W4.Extra),
-		YtdWages: int64(in.YTDWages), Rate: in.ReemploymentRate, Deferral: int64(in.Deferral)}.Run()
+		YtdWages: int64(in.YTDWages), Rate: in.ReemploymentRate, Deferral: int64(in.Deferral), ClaimsExempt: flag(in.ClaimsExempt)}.Run()
 	if err != nil {
 		return Paycheck{}, readable(err)
 	}

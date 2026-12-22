@@ -109,7 +109,7 @@ def Own.nfaYear (places business : Int) : Int := places * line business [100000,
 /-! ## Transport, insurance, money, wagers -/
 
 /-- IRC 4471(a): "$3 per passenger". -/
-def Own.shipPassengers (passengers : Int) : Int := 300 * passengers
+def Own.shipPassengers (passengers _voyage : Int) : Int := 300 * passengers
 /-- IRC 4461(b): "0.125 percent of the value". -/
 def Own.harbor (value : Int) : Int := roundHalfUp value 800
 /-- IRC 4371: 4 cents (casualty), 1 cent (life, sickness, accident, annuity), 1 cent (reinsurance) "on each dollar, or fractional part thereof, of the premium". -/
@@ -200,7 +200,7 @@ theorem guns_fixed : Fixes guns Own.guns := by inputs p a n m; each_choice m <;>
 theorem nfa_fixed : Fixes nfa.rule Own.nfa := by inputs n e; each_choice e <;> law [Own.nfa]
 theorem nfaYear_fixed : Fixes nfaYear.rule Own.nfaYear := by inputs n b; each_choice b <;> law [Own.nfaYear]
 
-theorem ship_fixed : Fixes ship.rule Own.shipPassengers := by inputs n; law [Own.shipPassengers]
+theorem ship_fixed : Fixes ship Own.shipPassengers := by inputs n v; law [Own.shipPassengers]
 theorem harbor_fixed : Fixes harbor.rule Own.harbor := by inputs x; law [Own.harbor]
 theorem foreignInsurance_fixed : Fixes foreignInsurance Own.foreignInsurance := by inputs p k; each_choice k <;> law [Own.foreignInsurance]
 theorem bearer_fixed : Fixes bearer Own.bearerBond := by inputs p y; law [Own.bearerBond]

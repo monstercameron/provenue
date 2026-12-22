@@ -3528,11 +3528,13 @@ func accuracyOrFraudPenalty(underpayment, cause, annualValuation, corporation in
 // Law: IRC 6662(d)(1)
 //
 // Arguments:
-//   - understatement: Correct tax less tax shown net of rebates, excluding section 6662A items and permitted reductions (cents)
+//   - understatement: Correct tax less tax shown net of rebates before reductions, without section 6662A items (cents)
 //   - correctTax: Tax required to be shown on the return (cents)
 //   - taxpayer: Who filed the return (0 Individual or other, 1 Claims the QBI deduction, 2 C corporation other than a personal holding company, 3 Personal holding company)
 //   - energyDisallowed: Was a 45X, 45Y or 48E credit disallowed for overstating the material assistance cost ratio? (0 No, 1 Yes)
-func IsSubstantialUnderstatement(understatement, correctTax, taxpayer, energyDisallowed int64) (int64, error) {
+//   - reduction: Portion supported by the penalty worksheet, counted once (cents)
+//   - basis: Ground for the reduction on the penalty worksheet (0 No reduction, 1 Substantial authority, 2 Disclosure with reasonable basis, 3 Both on separate items)
+func IsSubstantialUnderstatement(understatement, correctTax, taxpayer, energyDisallowed, reduction, basis int64) (int64, error) {
 	if understatement < 0 || understatement > 1_000_000_000_000 {
 		return 0, &RangeError{"IsSubstantialUnderstatement", "understatement", understatement, 0, 1_000_000_000_000}
 	}
@@ -3545,10 +3547,16 @@ func IsSubstantialUnderstatement(understatement, correctTax, taxpayer, energyDis
 	if energyDisallowed < 0 || energyDisallowed > 1 {
 		return 0, &RangeError{"IsSubstantialUnderstatement", "energyDisallowed", energyDisallowed, 0, 1}
 	}
-	return isSubstantialUnderstatement(understatement, correctTax, taxpayer, energyDisallowed), nil
+	if reduction < 0 || reduction > 1_000_000_000_000 {
+		return 0, &RangeError{"IsSubstantialUnderstatement", "reduction", reduction, 0, 1_000_000_000_000}
+	}
+	if basis < 0 || basis > 3 {
+		return 0, &RangeError{"IsSubstantialUnderstatement", "basis", basis, 0, 3}
+	}
+	return isSubstantialUnderstatement(understatement, correctTax, taxpayer, energyDisallowed, reduction, basis), nil
 }
 
-func isSubstantialUnderstatement(understatement, correctTax, taxpayer, energyDisallowed int64) int64 {
+func isSubstantialUnderstatement(understatement, correctTax, taxpayer, energyDisallowed, reduction, basis int64) int64 {
 	var share int64
 	if energyDisallowed == 1 {
 		share = understatementEnergyShare
@@ -3572,7 +3580,13 @@ func isSubstantialUnderstatement(understatement, correctTax, taxpayer, energyDis
 	} else {
 		limit = general
 	}
-	if understatement*rateScale <= limit {
+	var adjusted int64
+	if basis == 0 {
+		adjusted = understatement
+	} else {
+		adjusted = understatement - reduction
+	}
+	if adjusted*rateScale <= limit {
 		return 0
 	}
 	return 1
@@ -3633,8 +3647,11 @@ func excessiveRefundClaimPenalty(excessiveAmount int64) int64 {
 //   - highestValue: Highest value of the amount involved at any time in the taxable period (only counts if left uncorrected) (cents)
 //
 // Applies only if:
-//   - The person took part as a disqualified person, and not only as a fiduciary of the plan (IRC 4975(a))
-//   - No exemption covers the transaction (IRC 4975(d))
+//   - The plan’s Form 5330 worksheet names this participant in the transaction beyond acting solely as a fiduciary. (IRC 4975)
+//   - The transaction schedule lists a sale, lease, loan, goods, services, personal benefit from plan assets or fiduciary payment. (IRC 4975)
+//   - The plan file contains no individual or class exemption covering this transaction. (IRC 4975)
+//   - This is not an ordinary secured participant loan made under plan terms on equal terms at reasonable interest. (IRC 4975)
+//   - The charge is not reasonable pay for necessary office space or plan services. (IRC 4975)
 func ProhibitedTransactionTax(amountInvolved, years, notCorrected, highestValue int64) (int64, error) {
 	if amountInvolved < 0 || amountInvolved > 1_000_000_000_000 {
 		return 0, &RangeError{"ProhibitedTransactionTax", "amountInvolved", amountInvolved, 0, 1_000_000_000_000}
@@ -3838,8 +3855,12 @@ func foundationInvestmentIncomeTax(netInvestmentIncome int64) int64 {
 //   - highestValue: Highest value of the amount involved at any time in the taxable period (only counts if left uncorrected) (cents)
 //
 // Applies only if:
-//   - The act is self-dealing as the law defines it, and none of its exceptions applies (IRC 4941(d)(1), (2))
-//   - The person took part as a disqualified person, and not only as a manager of the foundation (IRC 4941(a)(1))
+//   - The foundation’s Form 4720 transaction schedule identifies a property deal, credit, goods, services, compensation, use of assets or payment agreement with a government official. (IRC 4941)
+//   - This was not free credit, goods, services or space provided to the foundation solely for its charitable work. (IRC 4941)
+//   - The foundation did not offer the same goods, services or facilities to the public on equal terms. (IRC 4941)
+//   - The payment is not ordinary compensation or reimbursement to a nonofficial for necessary personal services at reasonable rates. (IRC 4941)
+//   - This was not an equal-terms corporate reorganization or redemption at fair market value. (IRC 4941)
+//   - The Form 4720 schedule names this person as participating beyond managing the foundation (IRC 4941(a)(1))
 func SelfDealingTax(amountInvolved, years, notCorrected, highestValue int64) (int64, error) {
 	if amountInvolved < 0 || amountInvolved > 1_000_000_000_000 {
 		return 0, &RangeError{"SelfDealingTax", "amountInvolved", amountInvolved, 0, 1_000_000_000_000}
@@ -3882,8 +3903,12 @@ func selfDealingTax(amountInvolved, years, notCorrected, highestValue int64) int
 //   - highestValue: Highest value of the amount involved at any time in the taxable period (only counts if left uncorrected) (cents)
 //
 // Applies only if:
-//   - The act is self-dealing as the law defines it, and none of its exceptions applies (IRC 4941(d)(1), (2))
-//   - The manager took part knowing that it was self-dealing (IRC 4941(a)(2))
+//   - The foundation’s Form 4720 transaction schedule identifies a property deal, credit, goods, services, compensation, use of assets or payment agreement with a government official. (IRC 4941)
+//   - This was not free credit, goods, services or space provided to the foundation solely for its charitable work. (IRC 4941)
+//   - The foundation did not offer the same goods, services or facilities to the public on equal terms. (IRC 4941)
+//   - The payment is not ordinary compensation or reimbursement to a nonofficial for necessary personal services at reasonable rates. (IRC 4941)
+//   - This was not an equal-terms corporate reorganization or redemption at fair market value. (IRC 4941)
+//   - The manager knew about and participated in the transaction identified as self-dealing on Form 4720 (IRC 4941(a)(2))
 func SelfDealingManagerTax(amountInvolved, years, excused, refused, highestValue int64) (int64, error) {
 	if amountInvolved < 0 || amountInvolved > 1_000_000_000_000 {
 		return 0, &RangeError{"SelfDealingManagerTax", "amountInvolved", amountInvolved, 0, 1_000_000_000_000}
@@ -4219,8 +4244,8 @@ func cobraFailureTax(beneficiaries, days, excusedDays, foundByIrs, smallAtEvent,
 	return max(counted, min(beneficiaries*least, full))
 }
 
-// HealthPlanFailureTax computes the daily group health plan tax after excused days, any applicable
-// examination minimum and IRS waiver.
+// HealthPlanFailureTax computes the daily plan tax after excused days, examination minimum, waiver and
+// the insured small employer exception under IRC 4980D(d).
 //
 // Law: IRC 4980D(b), (c)(1), (c)(2)
 //
@@ -4231,7 +4256,11 @@ func cobraFailureTax(beneficiaries, days, excusedDays, foundByIrs, smallAtEvent,
 //   - foundByIrs: Did the failure occur or continue during the examined period and remain uncorrected when notice was sent? (0 No, 1 Yes and minor, 2 Yes and more than minor)
 //   - churchPlan: Is this a church plan under section 414(e)? (0 No, 1 Yes)
 //   - waiver: Amount the IRS waived for this failure for reasonable cause without willful neglect (cents)
-func HealthPlanFailureTax(individuals, days, excusedDays, foundByIrs, churchPlan, waiver int64) (int64, error) {
+//   - insured: Does one insurer contract provide all plan coverage? (0 No, 1 Yes)
+//   - issuer: Did only the insurer’s coverage cause the failure? (0 No, 1 Yes)
+//   - staff: Counting related employers together, was the prior business-day average 2 to 50 employees with at least two on plan day one? New employers use this year’s expected average. (0 No, 1 Yes)
+//   - newborn: Does the failure concern childbirth hospital stays under section 9811? (0 No, 1 Yes)
+func HealthPlanFailureTax(individuals, days, excusedDays, foundByIrs, churchPlan, waiver, insured, issuer, staff, newborn int64) (int64, error) {
 	if individuals < 0 || individuals > 5_000_000 {
 		return 0, &RangeError{"HealthPlanFailureTax", "individuals", individuals, 0, 5_000_000}
 	}
@@ -4250,10 +4279,22 @@ func HealthPlanFailureTax(individuals, days, excusedDays, foundByIrs, churchPlan
 	if waiver < 0 || waiver > 1_000_000_000_000 {
 		return 0, &RangeError{"HealthPlanFailureTax", "waiver", waiver, 0, 1_000_000_000_000}
 	}
-	return healthPlanFailureTax(individuals, days, excusedDays, foundByIrs, churchPlan, waiver), nil
+	if insured < 0 || insured > 1 {
+		return 0, &RangeError{"HealthPlanFailureTax", "insured", insured, 0, 1}
+	}
+	if issuer < 0 || issuer > 1 {
+		return 0, &RangeError{"HealthPlanFailureTax", "issuer", issuer, 0, 1}
+	}
+	if staff < 0 || staff > 1 {
+		return 0, &RangeError{"HealthPlanFailureTax", "staff", staff, 0, 1}
+	}
+	if newborn < 0 || newborn > 1 {
+		return 0, &RangeError{"HealthPlanFailureTax", "newborn", newborn, 0, 1}
+	}
+	return healthPlanFailureTax(individuals, days, excusedDays, foundByIrs, churchPlan, waiver, insured, issuer, staff, newborn), nil
 }
 
-func healthPlanFailureTax(individuals, days, excusedDays, foundByIrs, churchPlan, waiver int64) int64 {
+func healthPlanFailureTax(individuals, days, excusedDays, foundByIrs, churchPlan, waiver, insured, issuer, staff, newborn int64) int64 {
 	perDay := individuals * healthPlanFailurePerDay
 	full := days * perDay
 	counted := max(0, days-excusedDays) * perDay
@@ -4272,10 +4313,25 @@ func healthPlanFailureTax(individuals, days, excusedDays, foundByIrs, churchPlan
 		}
 	}
 	charge := max(counted, min(individuals*least, full))
+	var net int64
 	if waiver == 0 {
-		return charge
+		net = charge
+	} else {
+		net = max(0, charge-waiver)
 	}
-	return max(0, charge-waiver)
+	if insured == 1 {
+		if issuer == 1 {
+			if staff == 1 {
+				if newborn == 1 {
+					return net
+				}
+				return 0
+			}
+			return net
+		}
+		return net
+	}
+	return net
 }
 
 // HealthPlanFailureYearLimit computes the annual cap on a single employer’s eligible health plan
@@ -4449,7 +4505,7 @@ func railroadTier1Employer(wages, ytdWages, year int64) int64 {
 
 // RailroadTier2 computes tier 2 tax on railroad compensation up to the annual old-law base.
 //
-// Law: IRC 3201(b), 3211(b), 3221(b), 3241; 90 FR 53444
+// Law: IRC 3201(b), 3211(b), 3221(b), 3241; 90 FR 53444 (2026), 91 FR 73872 (2027)
 //
 // Arguments:
 //   - wages: Covered railroad compensation in this paycheck (cents)
@@ -4878,12 +4934,13 @@ func importedSubstanceFallbackTax(entryValue int64) int64 {
 	return halfUp(entryValue*importedSubstanceFallbackRate, rateScale)
 }
 
-// ForeignProcurementTax computes the 2% withholding on a covered procurement payment.
+// ForeignProcurementTax computes 2% withholding on the prepared share of a federal procurement
+// payment.
 //
 // Law: IRC 5000C(a)
 //
 // Arguments:
-//   - payment: Nonexempt portion after origin allocation and contractor certification (cents)
+//   - payment: Payment share from the agency worksheet after applying the Section 5000C Certificate ratio or identified contract lines (cents)
 func ForeignProcurementTax(payment int64) (int64, error) {
 	if payment < 0 || payment > 1_000_000_000_000 {
 		return 0, &RangeError{"ForeignProcurementTax", "payment", payment, 0, 1_000_000_000_000}
@@ -5073,16 +5130,19 @@ func smallEmployerHealthCredit(premiumsPaid, premiumLimit, fullTimeEmployees, av
 	return min(gross, cap)
 }
 
-// PensionStartupCredit computes the annual credit for qualified plan startup costs, with a cap based
-// on eligible lower-paid employees.
+// PensionStartupCredit computes the annual plan startup credit in the first three credit years. The
+// first-year headcount sets the rate during the two-year growth period unless a business transaction
+// caused the increase.
 //
-// Law: IRC 45E(a), (b), (c), (e)(4)
+// Law: IRC 45E(a), (b), (c), (e)(4), Notice 2024-2 B-4 and footnote 1
 //
 // Arguments:
 //   - startupCosts: Ordinary costs to set up and run the plan this year (cents)
 //   - employees: Employees paid at least $5,000 last year (whole number)
 //   - eligibleLowerPaid: Employees who may join the plan and are not highly compensated (whole number)
-func PensionStartupCredit(startupCosts, employees, eligibleLowerPaid int64) (int64, error) {
+//   - initial: Employees paid at least $5,000 in the year before the first startup credit year (whole number)
+//   - transaction: Did an acquisition, disposition or similar transaction cause the increase in that count since the first credit year? (0 No, 1 Yes)
+func PensionStartupCredit(startupCosts, employees, eligibleLowerPaid, initial, transaction int64) (int64, error) {
 	if startupCosts < 0 || startupCosts > 1_000_000_000_000 {
 		return 0, &RangeError{"PensionStartupCredit", "startupCosts", startupCosts, 0, 1_000_000_000_000}
 	}
@@ -5092,18 +5152,30 @@ func PensionStartupCredit(startupCosts, employees, eligibleLowerPaid int64) (int
 	if eligibleLowerPaid < 0 || eligibleLowerPaid > 5_000_000 {
 		return 0, &RangeError{"PensionStartupCredit", "eligibleLowerPaid", eligibleLowerPaid, 0, 5_000_000}
 	}
-	return pensionStartupCredit(startupCosts, employees, eligibleLowerPaid), nil
+	if initial < 0 || initial > 5_000_000 {
+		return 0, &RangeError{"PensionStartupCredit", "initial", initial, 0, 5_000_000}
+	}
+	if transaction < 0 || transaction > 1 {
+		return 0, &RangeError{"PensionStartupCredit", "transaction", transaction, 0, 1}
+	}
+	return pensionStartupCredit(startupCosts, employees, eligibleLowerPaid, initial, transaction), nil
 }
 
-func pensionStartupCredit(startupCosts, employees, eligibleLowerPaid int64) int64 {
+func pensionStartupCredit(startupCosts, employees, eligibleLowerPaid, initial, transaction int64) int64 {
+	var size int64
+	if transaction == 1 {
+		size = max(employees, initial)
+	} else {
+		size = initial
+	}
 	if eligibleLowerPaid == 0 {
 		return 0
 	}
 	var rate int64
-	if employees <= planStartupSmallEmployees {
+	if size <= planStartupSmallEmployees {
 		rate = planStartupCreditRateSmall
 	} else {
-		if employees <= planStartupMostEmployees {
+		if size <= planStartupMostEmployees {
 			rate = planStartupCreditRate
 		} else {
 			rate = 0
@@ -5112,9 +5184,9 @@ func pensionStartupCredit(startupCosts, employees, eligibleLowerPaid int64) int6
 	return min(halfUp(startupCosts*rate, rateScale), max(planStartupCreditFloor, min(eligibleLowerPaid*planStartupCreditPerEmployee, planStartupCreditMost)))
 }
 
-// PensionContributionCredit computes the credit on one employee’s contributions for an employer
-// eligible in both the first plan year and the current year. Apply the annual percentage, cap at
-// $1,000, then reduce for headcount.
+// PensionContributionCredit computes the credit on one employee’s contributions. More than 100
+// employees paid at least $5,000 before the first plan year rule out the credit. Apply the annual
+// percentage, cap at $1,000, then reduce for headcount.
 //
 // Law: IRC 45E(f), Form 8881 lines 6a–6g, Notice 2024-2 B-2, B-3 and B-7
 //
@@ -5123,7 +5195,8 @@ func pensionStartupCredit(startupCosts, employees, eligibleLowerPaid int64) int6
 //   - planYear: Tax year of the plan, counting from 1 in the year it became effective for this employer (whole number)
 //   - employees: All employees during the preceding tax year (Form 8881 line 6a). The $5,000 test concerns employer eligibility (whole number)
 //   - wages: Employee’s section 3121(a) wages for the tax year (cents)
-func PensionContributionCredit(contribution, planYear, employees, wages int64) (int64, error) {
+//   - initial: Employees paid at least $5,000 in the year before the first plan year (whole number)
+func PensionContributionCredit(contribution, planYear, employees, wages, initial int64) (int64, error) {
 	if contribution < 0 || contribution > 1_000_000_000_000 {
 		return 0, &RangeError{"PensionContributionCredit", "contribution", contribution, 0, 1_000_000_000_000}
 	}
@@ -5136,32 +5209,38 @@ func PensionContributionCredit(contribution, planYear, employees, wages int64) (
 	if wages < 0 || wages > 1_000_000_000_000 {
 		return 0, &RangeError{"PensionContributionCredit", "wages", wages, 0, 1_000_000_000_000}
 	}
-	return pensionContributionCredit(contribution, planYear, employees, wages), nil
+	if initial < 0 || initial > 5_000_000 {
+		return 0, &RangeError{"PensionContributionCredit", "initial", initial, 0, 5_000_000}
+	}
+	return pensionContributionCredit(contribution, planYear, employees, wages, initial), nil
 }
 
-func pensionContributionCredit(contribution, planYear, employees, wages int64) int64 {
-	if wages <= planContributionWageLimit {
-		var share int64
-		if planYear <= 2 {
-			share = planContributionShareFirst
-		} else {
-			if planYear == 3 {
-				share = planContributionShareYear3
+func pensionContributionCredit(contribution, planYear, employees, wages, initial int64) int64 {
+	if initial <= planStartupMostEmployees {
+		if wages <= planContributionWageLimit {
+			var share int64
+			if planYear <= 2 {
+				share = planContributionShareFirst
 			} else {
-				if planYear == 4 {
-					share = planContributionShareYear4
+				if planYear == 3 {
+					share = planContributionShareYear3
 				} else {
-					if planYear == 5 {
-						share = planContributionShareYear5
+					if planYear == 4 {
+						share = planContributionShareYear4
 					} else {
-						share = 0
+						if planYear == 5 {
+							share = planContributionShareYear5
+						} else {
+							share = 0
+						}
 					}
 				}
 			}
+			capped := min(contribution*(share/1_000), planContributionMostPerEmployee*100)
+			left := max(0, 100-max(0, employees-planContributionReductionAbove)*(planContributionCutPerEmployee/1_000))
+			return halfUp(capped*left, 10_000)
 		}
-		capped := min(contribution*(share/1_000), planContributionMostPerEmployee*100)
-		left := max(0, 100-max(0, employees-planContributionReductionAbove)*(planContributionCutPerEmployee/1_000))
-		return halfUp(capped*left, 10_000)
+		return 0
 	}
 	return 0
 }
@@ -5290,7 +5369,7 @@ func militaryDifferentialPayCredit(differentialPay int64) int64 {
 //
 // Arguments:
 //   - researchExpenses: Qualified research expenses this year (cents)
-//   - fixedBase: Fixed-base percentage, at most 16% (per 100,000: 1% is 1000)
+//   - fixedBase: Prepared research credit worksheet fixed-base percentage under section 41(c)(3), at most 16% (per 100,000: 1% is 1000)
 //   - averageReceipts: Average gross receipts of the last four years (cents)
 func ResearchCredit(researchExpenses, fixedBase, averageReceipts int64) (int64, error) {
 	if researchExpenses < 0 || researchExpenses > 1_000_000_000_000 {
@@ -5345,9 +5424,9 @@ func researchCreditSimplified(researchExpenses, oneYearAgo, twoYearsAgo, threeYe
 	return simplified
 }
 
-// CharitableDeductionAfterFloor computes the part of an individual's itemized charitable gifts that
-// can be deducted from 2026: only what exceeds half a percent of adjusted gross income. Gifts made by
-// a partnership or S corporation count at the owner's level.
+// CharitableDeductionAfterFloor computes the current-year itemized gift amount above the floor before
+// other limits and carryovers from 2026: only what exceeds half a percent of adjusted gross income.
+// Gifts made by a partnership or S corporation count at the owner's level.
 //
 // Law: IRC 170(b)(1)(H), (I)
 //
@@ -5505,7 +5584,7 @@ func alternativeFuelEquivalents(quantity, measure int64) int64 {
 // Arguments:
 //   - equivalents: Gallon equivalents (LPG, CNG, LNG) or gallons (other fuels) (whole number)
 //   - fuel: Kind of fuel (0 LPG (propane): gasoline gallon equivalents, 1 Compressed natural gas: gasoline gallon equivalents, 2 Liquefied natural gas: diesel gallon equivalents, 3 P-series fuel or liquefied hydrogen, 4 Coal liquid other than ethanol or methanol or liquid hydrocarbons from biomass, 5 Qualifying natural gas alcohol fuel without ethanol, 6 Qualifying natural gas alcohol fuel containing ethanol)
-//   - use: Use under section 4041 (0 Taxable, 1 Farm or off-highway business or other base exemption, 2 School or intracity bus under 6427(b)(2)(B) or (C) with no other exemption (CNG only), 3 Qualifying export or vessel in foreign or possession trade)
+//   - use: Use on the order or trip log (0 Ordinary road or motorboat use, 1 Farm or off-highway business or other listed customer or use, 2 School or intracity bus with no other listed use (only CNG gets a reduction), 3 Export or vessel in foreign or possession trade)
 func AlternativeFuelTax(equivalents, fuel, use int64) (int64, error) {
 	if equivalents < 0 || equivalents > 1_000_000_000_000 {
 		return 0, &RangeError{"AlternativeFuelTax", "equivalents", equivalents, 0, 1_000_000_000_000}
@@ -5646,8 +5725,9 @@ func heavyVehicleAnnualTax(weight int64) int64 {
 	return 0
 }
 
-// HeavyVehicleUseTax computes the unpaid use tax for one vehicle in the July-to-June tax period. A
-// negative balance requires a separate refund claim.
+// HeavyVehicleUseTax computes the first-use amount for one vehicle in a July-to-June period, before
+// any later increase in weight. If mileage suspension ends, use the original first-use month. A refund
+// needs a separate claim.
 //
 // Law: IRC 4481(a), (c), 4483(d), (e); 26 CFR 41.4481-1(c); Instructions for Form 2290 (Rev. July
 // 2026), Tables I and II
@@ -5783,7 +5863,8 @@ func heavyTruckPartsTax(partsAndLabor int64) int64 {
 
 // HighwayTireTax computes the manufacturer's or importer's tax on highway tires rated for more than
 // 3,500 pounds: 9.45 cents for each 10 pounds of rated load above that, or half for bias ply and most
-// super single tires. This estimate assumes proportional tax on partial ten-pound units.
+// super single tires. The sources do not settle partial ten-pound units. We prorate them. At 3,501
+// pounds one standard tire costs 1 cent here and zero counting only full units.
 //
 // Law: IRC 4071(a); Instructions for Form 720, IRS Nos. 108, 109, 113
 //
@@ -6046,13 +6127,13 @@ func coalTax(tons, price, mine int64) int64 {
 	return min(halfUp(tons*unitRate, microsPerCentHundredths), halfUp(price*coalPriceCapRate, rateScale))
 }
 
-// VaccineTax computes the manufacturer's or importer's tax of 75 cents a dose for each taxable vaccine
-// contained in the dose (MMR contains three).
+// VaccineTax computes the gross tax before credits, at 75 cents per whole dose for each listed vaccine
+// in it (MMR contains three).
 //
 // Law: IRC 4131(b)
 //
 // Arguments:
-//   - doses: Doses sold (whole number)
+//   - doses: Whole doses sold or used before returns or destruction credits (whole number)
 //   - vaccines: Taxable vaccines combined in one dose (whole number)
 func VaccineTax(doses, vaccines int64) (int64, error) {
 	if doses < 0 || doses > 10_000_000_000 {
@@ -6116,7 +6197,7 @@ func superfundPetroleumTax(barrels, gallons, priorTax, year int64) int64 {
 // Arguments:
 //   - tons: Tons of 2,000 pounds (gases: the equivalent volume), in hundredths (in hundredths: 12.5 is 1250)
 //   - chemical: Chemical (0 Acetylene, 1 Benzene, 2 Butane, 3 Butylene, 4 Butadiene, 5 Ethylene, 6 Methane, 7 Naphthalene, 8 Propylene, 9 Toluene, 10 Xylene, 11 Ammonia, 12 Antimony, 13 Antimony trioxide, 14 Arsenic, 15 Arsenic trioxide, 16 Barium sulfide, 17 Bromine, 18 Cadmium, 19 Chlorine, 20 Chromium, 21 Chromite, 22 Potassium dichromate, 23 Sodium dichromate, 24 Cobalt, 25 Cupric sulfate, 26 Cupric oxide, 27 Cuprous oxide, 28 Hydrochloric acid, 29 Hydrogen fluoride, 30 Lead oxide, 31 Mercury, 32 Nickel, 33 Phosphorus, 34 Stannous chloride, 35 Stannic chloride, 36 Zinc chloride, 37 Zinc sulfate, 38 Potassium hydroxide, 39 Sodium hydroxide, 40 Sulfuric acid, 41 Nitric acid)
-//   - use: Which section 4662 use applies? A use outside its listed chemicals gets the regular rate (0 Taxable, 1 Motor or diesel or aviation or jet fuel or its production, 2 Qualified fertilizer (methane only to make ammonia), 3 Qualified animal feed (methane only to make ammonia), 4 Manufacturer or producer sale for export with proof, 5 Qualifying US recycling of chromium or cobalt or nickel, 6 Portion derived from coal, 7 Registered inventory exchange with notice, 8 Sulfuric acid solely from on-site air pollution control, 9 Transitory presence in qualifying extraction without removal, 10 Separated xylene isomer neither imported nor exported, 11 Registered intermediate hydrocarbon stream before separation, 12 Other fuel use (methane or butane only))
+//   - use: Use or origin in the order, production log or shipping record (choose a listed special case before ordinary sale) (0 Ordinary domestic sale or use, 1 Motor or diesel or aviation or jet fuel or its production, 2 Fertilizer (methane only to make ammonia), 3 Animal feed (methane only to make ammonia), 4 Manufacturer or producer sale for export with proof, 5 US metal recovery from solid waste, 6 Portion derived from coal, 7 Registered inventory exchange with notice, 8 Sulfuric acid solely from on-site air pollution control, 9 Temporary presence in extraction without removal, 10 Separated xylene isomer neither imported nor exported, 11 Registered intermediate hydrocarbon stream before separation, 12 Other fuel use (methane or butane only))
 func SuperfundChemicalTax(tons, chemical, use int64) (int64, error) {
 	if tons < 0 || tons > 100_000_000_000 {
 		return 0, &RangeError{"SuperfundChemicalTax", "tons", tons, 0, 100_000_000_000}
@@ -6740,21 +6821,25 @@ func nfaOccupationalTax(places, business int64) int64 {
 	return halfUp(places*unitRate, microsPerCent)
 }
 
-// ShipPassengerTax computes the $3 tax for each passenger, once per voyage, on ships with more than 16
-// berths that sail over one or more nights or offer gambling beyond U.S. waters.
+// ShipPassengerTax computes the $3 tax for each passenger, once per voyage, on overnight passenger
+// voyages or commercial voyages with offshore gambling.
 //
 // Law: IRC 4471, 4472
 //
 // Arguments:
-//   - passengers: Passengers on covered voyages (whole number)
-func ShipPassengerTax(passengers int64) (int64, error) {
+//   - passengers: Passengers counted once at first US embarkation or disembarkation (whole number)
+//   - voyage: Voyage and sleeping capacity (0 Overnight passenger service, 1 Offshore gambling with sleeping space for at most 16, 2 Offshore gambling with sleeping space for more than 16)
+func ShipPassengerTax(passengers, voyage int64) (int64, error) {
 	if passengers < 0 || passengers > 1_000_000_000 {
 		return 0, &RangeError{"ShipPassengerTax", "passengers", passengers, 0, 1_000_000_000}
 	}
-	return shipPassengerTax(passengers), nil
+	if voyage < 0 || voyage > 2 {
+		return 0, &RangeError{"ShipPassengerTax", "voyage", voyage, 0, 2}
+	}
+	return shipPassengerTax(passengers, voyage), nil
 }
 
-func shipPassengerTax(passengers int64) int64 {
+func shipPassengerTax(passengers, voyage int64) int64 {
 	return halfUp(passengers*shipPassengerRate, microsPerCent)
 }
 

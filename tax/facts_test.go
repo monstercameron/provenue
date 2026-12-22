@@ -355,6 +355,11 @@ func TestEachFieldOfFormW4(t *testing.T) {
 			t.Errorf("%s, for a year: line %d, want %v", c.name, i, 52*c.want)
 		}
 	}
+	// An employee who claims exemption (IRC 3402(n)): only $62.00 and $14.50 are taken out of $1,000, no matter what else the form says (round 7 of the theorem checks).
+	x, err := ComputePaycheck(PaycheckInput{Wages: 1_000_00, Frequency: Weekly, W4: W4{Extra: 7_00}, ClaimsExempt: true, ReemploymentRate: 2700})
+	if err != nil || x.Withheld != 76_50 || x.Net != 923_50 || slices.ContainsFunc(x.Lines, func(l Line) bool { return l.Rule == "FederalIncomeTaxWithheld" }) {
+		t.Errorf("exempt: %v withheld, %v paid out, %v", x.Withheld, x.Net, err)
+	}
 	// The case that a planted swap of credits and other income passed (round 2 of the theorem checks): $200 a day, credits of $1,000.
 	p, err := ComputePaycheck(PaycheckInput{Wages: 200_00, Frequency: 260, W4: W4{Credits: 1_000_00}, ReemploymentRate: 2700})
 	if err != nil || p.Lines[0].Amount != 11_77 {
@@ -390,9 +395,9 @@ func TestOpenConditions(t *testing.T) {
 		want  bool
 	}{
 		{"rooms of a year", y.OpenConditions, "BalHarbourResortTaxRooms", "hotel, motel, or apartment house", true},
-		{"food of a year", y.OpenConditions, "BalHarbourResortTaxFood", "required by law to be licensed", true},
+		{"food of a year", y.OpenConditions, "BalHarbourResortTaxFood", "to have a license", true},
 		{"a city that is not in the answer", y.OpenConditions, "SurfsideResortTaxFood", "", false},
-		{"one meal, where the licence was asked", s.OpenConditions, "BalHarbourResortTaxFood", "required by law to be licensed", false},
+		{"one meal, where the licence was asked", s.OpenConditions, "BalHarbourResortTaxFood", "to have a license", false},
 		{"a paycheck", p.OpenConditions, "FloridaReemploymentTax", "At least one quarterly payroll", true},
 	} {
 		if got := open(c.in, c.rule, c.words); got != c.want {
@@ -410,5 +415,51 @@ func TestOpenConditions(t *testing.T) {
 				}
 			}
 		}
+	}
+}
+
+// The cases of review 010: a rule refuses them, and the answer for a whole sale or purchase must not give an amount for them either.
+func TestExcludedCases(t *testing.T) {
+	sale := func(id string, in SaleInput) error {
+		in = ordinarySale(in)
+		if in.Answers[id] != No {
+			t.Errorf("%s is not among the answers", id)
+		}
+		in.Answers[id] = Yes
+		_, err := ComputeSale(in)
+		return err
+	}
+	closing := func(id string, in ClosingInput) error {
+		in = ordinaryClosing(in)
+		if in.Answers[id] != No {
+			t.Errorf("%s is not among the answers", id)
+		}
+		in.Answers[id] = Yes
+		_, err := ComputeClosing(in)
+		return err
+	}
+	for _, c := range []struct {
+		name, id string
+		err      error
+	}{
+		{"a construction loan of $300,000 with $200,000 not yet drawn", "futureAdvances", closing("futureAdvances", ClosingInput{Price: 300_000_00, Mortgage: 300_000_00})},
+		{"a marital home in a divorce", "exemptDeed", closing("exemptDeed", ClosingInput{Price: 500_000_00, SingleFamily: true})},
+		{"a boat delivered in Collier County", "elsewhere", sale("elsewhere", SaleInput{Kind: Boat, Price: 10_000_00})},
+		{"a boat that a nonresident takes away", "boatLeaves", sale("boatLeaves", SaleInput{Kind: Boat, Price: 100_000_00})},
+		{"prepaid minutes", "prepaid", sale("prepaid", SaleInput{Kind: Goods, Price: 6_000_00})},
+		{"goods delivered in Collier County", "elsewhere", sale("elsewhere", SaleInput{Kind: Goods, Price: 6_000_00})},
+		{"a room for a soldier on active duty", "exemptGuest", sale("exemptGuest", SaleInput{Kind: Room, Price: 100_00, Place: Elsewhere})},
+	} {
+		var q *QuestionsError
+		if !errors.As(c.err, &q) || len(q.Refusals) != 1 || q.Refusals[0].Code != OutOfScope || q.Refusals[0].Question.ID != c.id {
+			t.Errorf("%s: %v, want a refusal by %s", c.name, c.err, c.id)
+		}
+	}
+	// An employer that pays the state back for benefits owes no reemployment tax. A paycheck does not ask, so the answer says that nobody checked it.
+	p, err := ComputePaycheck(PaycheckInput{Wages: 1_000_00, Frequency: Weekly, ReemploymentRate: 2700})
+	if err != nil || !slices.ContainsFunc(p.OpenConditions, func(c OpenCondition) bool {
+		return slices.Contains(c.Rules, "FloridaReemploymentTax") && strings.Contains(c.Quote, "reimbursing employer")
+	}) {
+		t.Errorf("a reimbursing employer: %v, %v", p.OpenConditions, err)
 	}
 }

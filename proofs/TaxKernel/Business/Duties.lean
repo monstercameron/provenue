@@ -119,7 +119,7 @@ structure Duty where
 
 /-- One payment of wages. IRC 3101 to 3403 and s. 443.131, Fla. Stat., know no wages without these taxes; the amount may be zero. -/
 def paycheckDuties : List Duty :=
-  [⟨"FederalIncomeTaxWithheld", .federal, .employee, "incomeTaxWages", [], "IRC 3402(a)"⟩,
+  [⟨"FederalIncomeTaxWithheld", .federal, .employee, "incomeTaxWages", [on "claimsExempt" .eq 0], "IRC 3402(a), (n)"⟩,
    ⟨"SocialSecurityEmployee", .federal, .employee, "wages", [], "IRC 3101(a), 3102(a)"⟩,
    ⟨"MedicareEmployee", .federal, .employee, "wages", [], "IRC 3101(b)(1), 3102(a)"⟩,
    ⟨"AdditionalMedicareWithheld", .federal, .employee, "wages", [], "IRC 3101(b)(2), 3102(f)"⟩,

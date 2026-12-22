@@ -5,17 +5,18 @@ package kernel
 // PaycheckPlan holds the inputs of the plan for what happens to one paycheck: the taxes withheld from
 // it, take-home pay, and what the employer's own taxes on it come to.
 type PaycheckPlan struct {
-	Wages       int64 // Gross pay of this paycheck
-	Periods     int64 // Pay periods per year (line 1b): 52 weekly, 26 biweekly, 24 semimonthly, 12 monthly
-	Status      int64 // Filing status, Form W-4 Step 1(c): 0 Single or married filing separately, 1 Married filing jointly, 2 Head of household
-	Box         int64 // 1 if the box in Form W-4 Step 2 is checked
-	OtherIncome int64 // Form W-4 Step 4(a), other income, per year
-	Deductions  int64 // Form W-4 Step 4(b), deductions, per year
-	Credits     int64 // Form W-4 Step 3, dependents and credits, per year
-	Extra       int64 // Form W-4 Step 4(c), extra withholding each pay period
-	YtdWages    int64 // Wages already paid to this employee this year by this employer, or by the previous owner of the business
-	Rate        int64 // Assigned tax rate per 100,000: 2700 (2.7%) for a new employer, otherwise from the yearly rate notice (0.1% to 5.4%, or 6.4% with a short-time compensation plan)
-	Deferral    int64 // Part of this pay that the employee puts into a 401(k) plan before tax (a traditional elective deferral)
+	Wages        int64 // Gross pay of this paycheck
+	Periods      int64 // Pay periods per year (line 1b): 52 weekly, 26 biweekly, 24 semimonthly, 12 monthly
+	Status       int64 // Filing status, Form W-4 Step 1(c): 0 Single or married filing separately, 1 Married filing jointly, 2 Head of household
+	Box          int64 // 1 if the box in Form W-4 Step 2 is checked
+	OtherIncome  int64 // Form W-4 Step 4(a), other income, per year
+	Deductions   int64 // Form W-4 Step 4(b), deductions, per year
+	Credits      int64 // Form W-4 Step 3, dependents and credits, per year
+	Extra        int64 // Form W-4 Step 4(c), extra withholding each pay period
+	YtdWages     int64 // Wages already paid to this employee this year by this employer, or by the previous owner of the business
+	Rate         int64 // Assigned tax rate per 100,000: 2700 (2.7%) for a new employer, otherwise from the yearly rate notice (0.1% to 5.4%, or 6.4% with a short-time compensation plan)
+	Deferral     int64 // Part of this pay that the employee puts into a 401(k) plan before tax (a traditional elective deferral)
+	ClaimsExempt int64 // Does the employee claim exemption from withholding on this year's Form W-4?: 0 No, 1 Yes
 }
 
 // PaycheckAnswer holds the named results of PaycheckPlan.
@@ -40,6 +41,7 @@ func (p PaycheckPlan) Run() (*PaycheckAnswer, error) {
 	ytdWages := p.YtdWages
 	rate := p.Rate
 	deferral := p.Deferral
+	claimsExempt := p.ClaimsExempt
 	if wages < 0 || wages > 10_000_000_000 {
 		return nil, &RangeError{"Paycheck", "wages", wages, 0, 10_000_000_000}
 	}
@@ -73,13 +75,19 @@ func (p PaycheckPlan) Run() (*PaycheckAnswer, error) {
 	if deferral < 0 || deferral > 2_450_000 {
 		return nil, &RangeError{"Paycheck", "deferral", deferral, 0, 2_450_000}
 	}
+	if claimsExempt < 0 || claimsExempt > 1 {
+		return nil, &RangeError{"Paycheck", "claimsExempt", claimsExempt, 0, 1}
+	}
 	a := Answer{plan: paycheckSteps}
 	var incomeTaxWages int64 = wages - deferral
 	if incomeTaxWages < 0 || incomeTaxWages > 10_000_000_000 {
 		return nil, &RangeError{"Paycheck", "incomeTaxWages", incomeTaxWages, 0, 10_000_000_000}
 	}
-	var incomeTax int64 = federalIncomeTaxWithheld(incomeTaxWages, periods, status, box, otherIncome, deductions, credits, extra)
-	a.tax(1, incomeTax, incomeTaxWages, incomeTaxWages, periods, status, box, otherIncome, deductions, credits, extra)
+	var incomeTax int64
+	if claimsExempt == 0 {
+		incomeTax = federalIncomeTaxWithheld(incomeTaxWages, periods, status, box, otherIncome, deductions, credits, extra)
+		a.tax(1, incomeTax, incomeTaxWages, incomeTaxWages, periods, status, box, otherIncome, deductions, credits, extra)
+	}
 	var socialSecurity int64 = socialSecurityEmployee(wages, ytdWages)
 	a.tax(2, socialSecurity, wages, wages, ytdWages)
 	var medicare int64 = medicareEmployee(wages)
@@ -98,7 +106,7 @@ func (p PaycheckPlan) Run() (*PaycheckAnswer, error) {
 	var net int64 = max(0, wages-deferral-withheld)
 	var employerTax int64 = employerSocialSecurity + employerMedicare + futa + reemployment
 	var employerCost int64 = wages + employerTax
-	a.Values = []int64{wages, periods, status, box, otherIncome, deductions, credits, extra, ytdWages, rate, deferral, incomeTaxWages, incomeTax, socialSecurity, medicare, additionalMedicare, employerSocialSecurity, employerMedicare, futa, reemployment, withheld, net, employerTax, employerCost}
+	a.Values = []int64{wages, periods, status, box, otherIncome, deductions, credits, extra, ytdWages, rate, deferral, claimsExempt, incomeTaxWages, incomeTax, socialSecurity, medicare, additionalMedicare, employerSocialSecurity, employerMedicare, futa, reemployment, withheld, net, employerTax, employerCost}
 	return &PaycheckAnswer{a, withheld, net, employerTax, employerCost}, nil
 }
 
@@ -203,18 +211,18 @@ type SalePlan struct {
 	RevenueLastYear int64 // Gross revenue of the establishment in the previous calendar year. For January: of the year before that, because a new status starts on February 1
 	First45Days     int64 // Gross revenue of the first 45 days of business, for a new place that is past them
 	Veterans        int64 // Is the seller a veterans' organization?: 0 No, 1 Yes
-	OtherRate       int64 // Is any of it electricity, a new mobile home, or money paid to use a coin-operated amusement machine?: 0 No, 1 Yes, 2 Not stated
+	OtherRate       int64 // Is any of it electricity, a new mobile home, or money paid to use a coin-operated amusement machine? Or does the customer run ships, trains or trucks between states and pay tax only for the miles in Florida?: 0 No, 1 Yes, 2 Not stated
 	Elsewhere       int64 // Do you deliver any of it, or do the work, outside Miami-Dade County? Or is it a car, a mobile home, or a boat with a trailer, and the buyer's address on the title is in another county?: 0 No, 1 Yes, 2 Not stated
-	ItemsWrong      int64 // Is one of the prices the price of several separate things together? Or are two of the entries things that are normally sold in bulk, or that work only together?: 0 No, 1 Yes, 2 Not stated
+	ItemsWrong      int64 // Is one of the prices the price of several separate things together? Or are two of the entries things that are normally sold in bulk, or that work only together? Or does one of the prices cover several payments of a rental?: 0 No, 1 Yes, 2 Not stated
 	Prepaid         int64 // Is the item for more than $5,000 a prepaid calling card or prepaid minutes?: 0 No, 1 Yes, 2 Not stated
 	ExemptGuest     int64 // Is the guest a full-time college student, a soldier on active duty, or somebody who lives there as their permanent home? Or is the place a camp for migrant workers or run by a housing authority?: 0 No, 1 Yes, 2 Not stated
-	PublicBuyer     int64 // Does a federal, state or city agency or a nonprofit organization pay? Or is it a meal for patients of a hospital or pupils of a school?: 0 No, 1 Yes, 2 Not stated
+	PublicBuyer     int64 // Does a federal, state or city agency or a nonprofit organization pay? Or is it a room or a meal for patients of a hospital, or a meal for the pupils or teachers of a school?: 0 No, 1 Yes, 2 Not stated
 	LongStay        int64 // Does the guest have a written lease for more than 6 months, or have they already lived there for 6 months? Or does a company rent a number of rooms from you all the time for more than 6 months?: 0 No, 1 Yes, 2 Not stated
 	Timeshare       int64 // Is it a timeshare?: 0 No, 1 Yes, 2 Not stated
 	RentWrong       int64 // Does the price leave out a fee that every guest must pay, such as a cleaning or resort fee? Or does it include a deposit that the guest gets back?: 0 No, 1 Yes, 2 Not stated
 	Packaged        int64 // Is any of it alcohol in a closed package, to be drunk somewhere else?: 0 No, 1 Yes, 2 Not stated
 	BalExempt       int64 // Is any of it alcohol to be drunk somewhere else, or a meal for less than $10 that you deliver to a home on a regular schedule?: 0 No, 1 Yes, 2 Not stated
-	BoatLeaves      int64 // Does the buyer live outside Florida and take the boat out of Florida? Or is the boat not sold but only docked here for a short time?: 0 No, 1 Yes, 2 Not stated
+	BoatLeaves      int64 // Is one of these true? The seller is a private owner and not a registered boat dealer. The buyer lives outside Florida and takes the boat out of the state. The boat is not sold but only docked here for a short time. A sales tax on it was already paid in another state.: 0 No, 1 Yes, 2 Not stated
 	Trailer         int64 // Does the price include a trailer that is not made for this boat, or that is on another invoice?: 0 No, 1 Yes, 2 Not stated
 	CityLodging     int64 // Is the room in a hotel, a motel or an apartment house? In Miami Beach a rooming house counts too.: 0 No, 1 Yes, 2 Not stated
 	BeachRestaurant int64 // Is it sold in a restaurant, a bar or a nightclub?: 0 No, 1 Yes, 2 Not stated
@@ -2289,7 +2297,7 @@ var businessYearSteps = []planStep{
 	{ID: "yearReemployment", Shown: "tax", Label: "Florida reemployment tax", Government: "florida", PaidBy: "business", Form: "Form RT-6", Due: "The last day of the month after each quarter", Note: "Four quarterly returns, each computed once on the wages of all employees.", Period: "year", Rule: "FloridaReemploymentTaxYear", Settles: "quarter", PeriodLaw: "s. 443.131(1), Fla. Stat. (2026)"},
 	{ID: "quarterlyForms", Shown: "assumption", Label: "You file Form 941 every quarter. If the IRS has told you in writing to file Form 944 once a year, your own share of Social Security and Medicare is rounded once instead of four times, which can change each by up to two cents.", Period: "year"},
 	{ID: "employerTax", Shown: "hidden", Period: "year"},
-	{ID: "samePay", Shown: "assumption", Label: "Pay is the same on every payday, and each employee works for you all year. Overtime, tips, benefits and employer contributions to retirement plans are not included.", Period: "year"},
+	{ID: "samePay", Shown: "assumption", Label: "Pay is the same on every payday, and each employee works for you all year. Overtime, tips, benefits and employer contributions to retirement plans are not included. Nobody claims on Form W-4 to be exempt from income tax withholding.", Period: "year"},
 	{ID: "deferrals", Shown: "assumption", Label: "Pay that employees put into a 401(k) plan before tax lowers only the income tax withheld. It stays in the wages for all other payroll taxes and in your deductible wages. Catch-up contributions from age 50 and Roth contributions are not included.", Period: "year"},
 	{ID: "coveragePossible", Shown: "hidden", Period: "month", Rule: "AcaPaymentNoCoverage", Settles: "month", PeriodLaw: "IRC 4980H(c)(1)"},
 	{ID: "coveragePayment", Shown: "taxIfDue", Label: "Payment for not offering health coverage", Government: "federal", PaidBy: "business", Form: "Letter 226-J", Due: "When the IRS sends a bill", Note: "One payment for each month in which a full-time employee was certified as having a subsidized health plan. It cannot be deducted.", Period: "year", Rule: "AcaPaymentNoCoverageYear", Settles: "month", PeriodLaw: "IRC 4980H(c)(1)"},
