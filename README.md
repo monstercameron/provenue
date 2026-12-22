@@ -10,6 +10,8 @@ An [HTTP API](api/README.md) and a small tax portal sit on top.
 
 The question behind it: if AI agents can now write proofs, should ordinary business software be backed by them?
 
+**[The final report](docs/REPORT.md): do proofs suffice without a human, and are they better?** In short: no, and not shown. Proofs made the program equal to what the agents had written down. They did not make what was written down equal to the law, and strong tests did as well wherever we could compare.
+
 **[Project site](https://monstercameron.github.io/provenue/)** · **[Demo in the browser](https://monstercameron.github.io/provenue/demo/)**: run an invented company whose software asks the proved rules before it hires, buys or pays ([how it works](demo/README.md))
 **[A freelancer's federal return for 2026](https://monstercameron.github.io/provenue/freelancer/)**: five amounts and 66 questions in, the calculation row by row with its reasons out, or a refusal for the exclusions it asks about ([how it was checked](bench/return/README.md))
 
@@ -101,6 +103,7 @@ mathematics therefore also holds for the Go code, *if* the model of Go, the prin
 
 | | |
 |---|---|
+| [docs/REPORT.md](docs/REPORT.md), [docs/WORKFLOWS.md](docs/WORKFLOWS.md) | The final report, and the workflows as pictures |
 | [bench/update2027/RESULTS.md](bench/update2027/RESULTS.md) | The law-change experiment: results, every run, and the design written before it |
 | [proofs/STRATEGY.md](proofs/STRATEGY.md) | Which properties were proved, and why these |
 | [proofs/PROOF_NOTES.md](proofs/PROOF_NOTES.md) | The main theorems: the law, the meaning, the reason, the limits; and a list of the lemmas behind them |
