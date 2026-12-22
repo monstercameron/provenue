@@ -79,7 +79,7 @@
    "what": "sale of a boat or aircraft through a registered dealer to a nonresident; for a boat MiamiDadeBoatTax asks the same, for an aircraft only the general ledger condition of FloridaSalesTax remains",
    "fate": "condition",
    "where": "FloridaBoatTax",
-   "note": "The buyer is not a nonresident who takes the boat out of Florida within the time allowed"
+   "note": "No registered dealer or broker is processing a nonresident removal affidavit for the sale, including a decal extension or removal after repairs."
   },
   {
    "lines": [
@@ -89,7 +89,7 @@
    "what": "time to remove the boat or aircraft: 90 days with decal, 10 days, or 20 days after repairs",
    "fate": "condition",
    "where": "FloridaBoatTax",
-   "note": "The buyer is not a nonresident who takes the boat out of Florida within the time allowed, usually 10 days"
+   "note": "No registered dealer or broker is processing a nonresident removal affidavit for the sale, including a decal extension or removal after repairs."
   },
   {
    "lines": [
@@ -160,12 +160,13 @@
    "what": "boat or aircraft not removed in time, or brought back within 6 months: use tax on the cost price plus a penalty equal to the tax",
    "fate": "gap",
    "where": "FloridaSalesTaxLatePenalty",
-   "note": "FloridaBoatTax gives the $18,000 of tax correctly. The penalty rule asks only for tax paid late and does not mention that this penalty replaces the one it computes.",
+   "note": "FloridaBoatTax gives the $18,000 of tax correctly. For a repeat late filer the ordinary sales penalty does not account for the special penalty that replaces it here.",
    "case": {
-    "facts": "A nonresident buys a boat for $300,000 tax-free from a registered dealer, does not remove it in time and owes $18,000 of use tax. The state has not reduced the penalty.",
+    "facts": "A nonresident buys a boat for $300,000 tax-free from a registered dealer, does not remove it in time and owes $18,000 of use tax. The buyer files quarterly and had one previous late filing in the last twelve months. The state has not reduced the penalty.",
     "rule": "FloridaSalesTaxLatePenalty",
     "args": [
-     1800000
+     1800000,
+     3
     ],
     "gives": "$1,800.00",
     "law": "$18,000.00",

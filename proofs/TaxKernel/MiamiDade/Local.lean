@@ -378,7 +378,7 @@ def sewerGrayCharge : Param := ⟨"mdcSewerGraywaterConnectionRate", 2800000, "u
 
 /-- 0 elsewhere, 1 Miami Beach, 2 Bal Harbour, 3 Surfside. -/
 def placeInput : Input := choice "place" "Where the property is" ["Elsewhere in the county", "Miami Beach", "Bal Harbour", "Surfside"]
-def rentInput : Input := amt "rent" "Rent for one stay of up to six months before taxes, including the fair market value of noncash payments, credits, property and services"
+def rentInput : Input := amt "rent" "Guest ledger total for one stay of up to six months before taxes, with mandatory fees, occupancy deposits and fair value of noncash payment, without unused refundable security deposits."
 
 /-- Who is exempt from the state's tax on lodging is exempt from the county's three taxes too: ss. 125.0104(3)(a)1. and 212.0305 refer to chapter 212. -/
 def lodgingIf (cite quote text : String) : Condition := ⟨text, s!"s. {cite}, Fla. Stat. (2026)", "florida/statutes/txt/ch212.txt", quote⟩
@@ -530,18 +530,22 @@ def balFraudRule : Flat :=
 
 /-! ## Rules: deeds, fuel, utilities, communications, fees -/
 
+-- The base belongs to the closing statement, not the eligibility questionnaire.
+-- Rule 12B-4.013(1), (3) and s. 201.02(9), Fla. Stat.
+private def considerationInput := amt "consideration" "Closing statement total including promises, debt discharged or assumed and fair market value for exchanges, counting each once. For a judicial foreclosure certificate, the winning bid alone."
+
 def deedState : PerHundred :=
   { fn := "MiamiDadeDeedStateTax", title := "Miami-Dade deed: state documentary stamp tax", jur := "miami-dade", cat := "transfer", records := ["mdc-documentary-surtax"], cite := "s. 201.02, Fla. Stat. (2026); Rule 12B-4.012, Fla. Admin. Code"
     doc := "the state documentary stamp tax on a deed to Miami-Dade property: 60 cents for each $100 of consideration or fraction of it (70 cents in every other county)."
-    input := amt "consideration" "Total consideration including promised payments, discharged obligations and encumbering debt, without double counting", rate := deedStateRate }
+    input := considerationInput, rate := deedStateRate }
 def deedSurtax : PerHundred :=
   { fn := "MiamiDadeDeedSurtax", title := "Miami-Dade deed: county surtax", jur := "miami-dade", cat := "transfer", records := ["mdc-documentary-surtax", "fl-doc-stamp-miami-dade-surtax"], cite := "ss. 125.0167(1), 201.031(1), Fla. Stat. (2026)"
     doc := "the county surtax of 45 cents per $100 of consideration or fraction thereof."
-    input := amt "consideration" "Total consideration including promised payments, discharged obligations and encumbering debt, without double counting", rate := deedSurtaxRate }
+    input := considerationInput, rate := deedSurtaxRate }
 def deedTotal : Rule :=
   { fn := "MiamiDadeDeedTax", title := "All stamp taxes on a Miami-Dade deed", jur := "miami-dade", cat := "transfer", records := ["mdc-documentary-surtax", "fl-doc-stamp-miami-dade-surtax"], cite := "ss. 125.0167(1), 201.02, 201.031(1), Fla. Stat. (2026); Rule 12B-4.012, Fla. Admin. Code"
     doc := "state stamp tax plus county surtax on a deed to Miami-Dade property: $1.05 for each $100 or fraction, or 60 cents if the deed transfers only a single-family residence (house, condominium or co-op unit)."
-    inputs := [amt "consideration" "Total consideration including promised payments, discharged obligations and encumbering debt, without double counting", ⟨"onlyHome", "choice:No,Yes", 0, 1, "Does the deed transfer only a single-family residence?"⟩]
+    inputs := [considerationInput, ⟨"onlyHome", "choice:No,Yes", 0, 1, "Does the deed transfer only a single-family residence?"⟩]
     body := .ifEq (v 1) 1 (deedState.rule.app [v 0]) (deedState.rule.app [v 0] + deedSurtax.rule.app [v 0]) }
 
 def localFuel : Rated :=
@@ -581,7 +585,13 @@ def communications : Rated :=
   { fn := "MiamiDadeLocalCommunicationsTax", title := "Local communications services tax", jur := "miami-dade", cat := "excise", records := ["mdc-local-communications-services-tax"]
     cite := "ss. 202.16(3), 202.19, Fla. Stat. (2026); Dept. of Revenue, TIP 25A19-02"
     doc := "the local part of the tax on telephone, cable and streaming video service for a service address in the county: the municipality's rate plus the 0.5% that replaces the sales surtax. It is rounded separately from the state communications tax."
-    input := amt "sales" "Taxable communications services", kind := ("place", "Municipality of the service address"), first := cstItem (cstRows.headD ("", cstConversion, cstConversion)), rest := cstRows.tail.map cstItem, per := rateScale }
+    input := amt "sales" "Communications charges assigned to the service address, before tax", kind := ("place", "Municipality of the service address"), first := cstItem (cstRows.headD ("", cstConversion, cstConversion)), rest := cstRows.tail.map cstItem, per := rateScale }
+
+def communicationsBill : Rule :=
+  { communications.rule with
+    inputs := communications.rule.inputs ++ [choice "service" "Cross-boundary private circuit or inbound interstate calls at an address listed on a direct-pay permit?"
+      ["Neither", "Private circuit", "Inbound calls on permit", "Both"]]
+    body := .letE "unitRate" (pickE (v 1) 0 communications.first communications.rest) (halfUp.app [v 0 * v 3, rateScale]) }
 
 def stormwater : Rule :=
   { fn := "MiamiDadeStormwaterFee", title := "Stormwater utility fee", jur := "miami-dade", cat := "fee", records := ["mdc-stormwater-utility-fee"], cite := "Miami-Dade County Implementing Order 4-87 (effective October 1, 2025)"
@@ -1020,7 +1030,7 @@ def localRules : List Rule :=
   [touristTax, sportsTax, conventionTax, beachRooms.rule, beachFood.rule, balRooms.rule, balFood.rule, surfRooms.rule, surfFood.rule, roomTaxesLocal, salesTaxHere, roomTaxesAll,
    homelessTax, homelessStart, hotelFoodTax, dealerCredit, surfCredit, balCredit.rule, surfPenalty, balPenalty, surfInterestRule, balInterestRule, surfFraudRule.rule, balFraudRule.rule,
    deedState.rule, deedSurtax.rule, deedTotal, localFuel.rule, electricTax.rule, waterTax.rule, naturalGasTax.rule, lpGasTax.rule, madeGasTax.rule, fuelOilTax, fuelOilGallons.rule,
-   communications.rule, stormwater, connection.rule]
+   communicationsBill, stormwater, connection.rule]
 def localParams : List Param :=
   [resortMinimum, salesSurtax, touristRate, sportsRate, conventionRate, homelessRate, homelessLimit, startDays, yearDays, hotelFoodRate, beachRoomRate, beachFoodRate, balRoomRate, balFoodRate, surfRoomRate, surfFoodRate,
    surfCreditRate, surfCreditCap, surfLateFirst, surfLateSecond, surfFraud, surfInterest, balCommission, balLateFirst, balLateSecond, balFraud, balInterest, dealerFirst, dealerLimit, dealerRest,

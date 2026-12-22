@@ -89,6 +89,19 @@ func TestBranchAnswers(t *testing.T) {
 		open []int
 		want int64
 	}{
+		{"SmallInsuranceCompanyTax", []int64{50000000, 5000000, 180000000, 0, 0}, []int{0, 1}, 10500000},
+		{"SmallInsuranceCompanyTax", []int64{50000000, 5000000, 180000000, 1, 0}, []int{0, 1, 2, 3, 4}, 1050000},
+		{"PensionStartupCredit", []int64{100000, 101, 4, 50, 0, 0, 0}, []int{0, 1, 2, 3, 4, 5}, 0},
+		{"PensionStartupCredit", []int64{100000, 101, 4, 50, 0, 1, 50}, []int{0, 1, 2, 3, 4, 5, 6}, 100000},
+		{"FloridaSalesTaxLatePenalty", []int64{100000, 0}, []int{0, 1, 4}, 10000},
+		{"FloridaSalesTaxLatePenalty", []int64{100000, 1}, []int{0, 2, 4}, 10000},
+		{"FloridaSalesTaxLatePenalty", []int64{100000, 2}, []int{0, 3, 4}, 10000},
+		{"FloridaSalesTaxLatePenalty", []int64{100000, 3}, []int{0, 4}, 10000},
+		{"FloridaSalesTaxLatePenalty", []int64{100000, 4}, []int{0, 4}, 10000},
+		{"MiamiDadeLocalCommunicationsTax", []int64{10000, 17, 0}, []int{0, 1, 2, 5, 6, 7}, 572},
+		{"MiamiDadeLocalCommunicationsTax", []int64{10000, 17, 1}, []int{0, 1, 3, 5, 6, 7}, 572},
+		{"MiamiDadeLocalCommunicationsTax", []int64{10000, 17, 2}, []int{0, 1, 2, 4, 5, 6, 7}, 572},
+		{"MiamiDadeLocalCommunicationsTax", []int64{10000, 17, 3}, []int{0, 1, 3, 4, 5, 6, 7}, 572},
 		{"FloridaRentalCarSurcharge", []int64{120, 0, 0, 0, 0, 0, 0}, []int{0, 1, 2, 3}, 200},
 		{"FloridaRentalCarSurcharge", []int64{120, 1, 0, 0, 0, 0, 0}, []int{0, 1, 4, 5}, 100},
 		{"FloridaRentalCarSurcharge", []int64{120, 2, 0, 0, 0, 0, 0}, []int{0, 1, 2, 3, 6, 7}, 100},

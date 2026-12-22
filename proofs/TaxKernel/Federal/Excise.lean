@@ -388,7 +388,7 @@ def truckSale : Rule :=
   { fn := "HeavyTruckRetailTax", title := "Heavy truck and trailer retail tax", jur := "federal", cat := "excise"
     records := ["fed-heavy-truck-retail"], cite := "IRC 4051(a)(1), (d)"
     doc := "the 12% retail tax after any required markup, less eligible tire tax."
-    inputs := [amt "price" "Taxable price including parts and preparation before trade-in, excluding federal excise and qualifying retail taxes", amt "tireTax" "Federal tire tax (IRC 4071) already paid on its tires", exciseFlag "markup" "Does the 4% manufacturer markup apply to this truck or tractor (exclude trailers and remanufactured vehicles)?"]
+    inputs := [amt "price" "Invoice price including parts and preparation before trade-in, without federal excise or separately stated state or local retail tax", amt "tireTax" "Federal tire tax (IRC 4071) already paid on its tires", exciseFlag "markup" "Does the 4% manufacturer markup apply to this truck or tractor (exclude trailers and remanufactured vehicles)?"]
     body := .letE "rate" (.ifEq (v 2) 1 (truckRate.e * (rateScale + truckMarkup) / rateScale) truckRate) <|
       .max 0 (atRate (v 0) (v 3) - v 1) }
 def truckParts : Rule :=
@@ -954,7 +954,7 @@ def guns : Rule :=
   { fn := "FirearmsAmmunitionTax", title := "Firearms and ammunition tax", jur := "federal", cat := "excise"
     records := ["fed-firearms-ammunition"], cite := "IRC 4181"
     doc := "the federal manufacturers’ tax on firearms or ammunition."
-    inputs := [amt "price" "Taxable sale price", choice "article" "Kind of article" ["Pistol or revolver", "Other firearm", "Shells or cartridges"],
+    inputs := [amt "price" "Manufacturer or importer sale price with packing, before federal excise, using wholesale comparison for retail or related sales", choice "article" "Kind of article" ["Pistol or revolver", "Other firearm", "Shells or cartridges"],
       whole "produced" "Firearms made or imported by the entire controlled group this calendar year",
       exciseFlag "military" "Purchased with funds appropriated for a military department?"]
     body := .ifEq (v 3) 1 0 <| .ifEq (v 1) 2 (atRate (v 0) gunRate) <|
