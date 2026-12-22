@@ -849,7 +849,7 @@ func propertyTaxBill2025(schoolValue, value, area int64) int64 {
 // Law: s. 125.0104(3)(c), Fla. Stat. (2026); Miami-Dade County Code s. 29-51
 //
 // Arguments:
-//   - rent: Charge for the room or other lodging rented for six months or less, before taxes (cents)
+//   - rent: Rent for one stay of up to six months before taxes, including the fair market value of noncash payments, credits, property and services (cents)
 //   - place: Where the property is (0 Elsewhere in the county, 1 Miami Beach, 2 Bal Harbour, 3 Surfside)
 //
 // Applies only if:
@@ -879,7 +879,7 @@ func touristDevelopmentTax(rent, place int64) int64 {
 // Law: s. 125.0104(3)(l), Fla. Stat. (2026); Miami-Dade County Code ss. 29-51, 29-54
 //
 // Arguments:
-//   - rent: Charge for the room or other lodging rented for six months or less, before taxes (cents)
+//   - rent: Rent for one stay of up to six months before taxes, including the fair market value of noncash payments, credits, property and services (cents)
 //   - place: Where the property is (0 Elsewhere in the county, 1 Miami Beach, 2 Bal Harbour, 3 Surfside)
 //
 // Applies only if:
@@ -909,7 +909,7 @@ func professionalSportsTax(rent, place int64) int64 {
 // Law: s. 212.0305(4)(b), Fla. Stat. (2026); Miami-Dade County Code s. 29-60
 //
 // Arguments:
-//   - rent: Charge for the room or other lodging rented for six months or less, before taxes (cents)
+//   - rent: Rent for one stay of up to six months before taxes, including the fair market value of noncash payments, credits, property and services (cents)
 //   - place: Where the property is (0 Elsewhere in the county, 1 Miami Beach, 2 Bal Harbour, 3 Surfside)
 //
 // Applies only if:
@@ -939,7 +939,7 @@ func conventionDevelopmentTax(rent, place int64) int64 {
 // Law: Miami Beach City Code ch. 102, art. IV
 //
 // Arguments:
-//   - rent: Charge for the room or other lodging rented for six months or less, before taxes (cents)
+//   - rent: Rent for one stay of up to six months before taxes, including the fair market value of noncash payments, credits, property and services (cents)
 func MiamiBeachResortTaxRooms(rent int64) (int64, error) {
 	if rent < 0 || rent > 1_000_000_000_000 {
 		return 0, &RangeError{"MiamiBeachResortTaxRooms", "rent", rent, 0, 1_000_000_000_000}
@@ -948,16 +948,18 @@ func MiamiBeachResortTaxRooms(rent int64) (int64, error) {
 }
 
 func miamiBeachResortTaxRooms(rent int64) int64 {
-	return halfUp(rent*mdcMiamiBeachRoomRate, rateScale)
+	if mdcResortMinimum <= rent {
+		return halfUp(rent*mdcMiamiBeachRoomRate, rateScale)
+	}
+	return 0
 }
 
-// MiamiBeachResortTaxFood computes the City of Miami Beach's 2% resort tax on food and drink sold in
-// restaurants, bars and nightclubs.
+// MiamiBeachResortTaxFood computes the City of Miami Beach's 2% resort tax on food and drink.
 //
 // Law: Miami Beach City Code ch. 102, art. IV
 //
 // Arguments:
-//   - sales: Price of the food and drink sold, before taxes (cents)
+//   - sales: Price of one food and drink transaction before taxes (cents)
 func MiamiBeachResortTaxFood(sales int64) (int64, error) {
 	if sales < 0 || sales > 1_000_000_000_000 {
 		return 0, &RangeError{"MiamiBeachResortTaxFood", "sales", sales, 0, 1_000_000_000_000}
@@ -966,7 +968,10 @@ func MiamiBeachResortTaxFood(sales int64) (int64, error) {
 }
 
 func miamiBeachResortTaxFood(sales int64) int64 {
-	return halfUp(sales*mdcMiamiBeachFoodRate, rateScale)
+	if mdcResortMinimum <= sales {
+		return halfUp(sales*mdcMiamiBeachFoodRate, rateScale)
+	}
+	return 0
 }
 
 // BalHarbourResortTaxRooms computes the Village of Bal Harbour's 4% resort tax on room rent.
@@ -974,7 +979,7 @@ func miamiBeachResortTaxFood(sales int64) int64 {
 // Law: Bal Harbour Village Code s. 18-29
 //
 // Arguments:
-//   - rent: Charge for the room or other lodging rented for six months or less, before taxes (cents)
+//   - rent: Rent for one stay of up to six months before taxes, including the fair market value of noncash payments, credits, property and services (cents)
 func BalHarbourResortTaxRooms(rent int64) (int64, error) {
 	if rent < 0 || rent > 1_000_000_000_000 {
 		return 0, &RangeError{"BalHarbourResortTaxRooms", "rent", rent, 0, 1_000_000_000_000}
@@ -983,16 +988,19 @@ func BalHarbourResortTaxRooms(rent int64) (int64, error) {
 }
 
 func balHarbourResortTaxRooms(rent int64) int64 {
-	return halfUp(rent*mdcBalHarbourRoomRate, rateScale)
+	if mdcResortMinimum <= rent {
+		return halfUp(rent*mdcBalHarbourRoomRate, rateScale)
+	}
+	return 0
 }
 
-// BalHarbourResortTaxFood computes the Village of Bal Harbour's 2% resort tax on food and drink sold
-// at retail. Alcohol sold for consumption elsewhere is not taxed.
+// BalHarbourResortTaxFood computes the Village of Bal Harbour's 2% resort tax on retail food and
+// drink.
 //
 // Law: Bal Harbour Village Code s. 18-29
 //
 // Arguments:
-//   - sales: Price of the food and drink sold, before taxes (cents)
+//   - sales: Price of one food and drink transaction before taxes (cents)
 //
 // Applies only if:
 //   - The law requires this place of business to have a license from the Florida Department of Business and Professional Regulation (Bal Harbour Village Code s. 18-29; Village schedule of fees, fiscal year 2027)
@@ -1004,7 +1012,10 @@ func BalHarbourResortTaxFood(sales int64) (int64, error) {
 }
 
 func balHarbourResortTaxFood(sales int64) int64 {
-	return halfUp(sales*mdcBalHarbourFoodRate, rateScale)
+	if mdcResortMinimum <= sales {
+		return halfUp(sales*mdcBalHarbourFoodRate, rateScale)
+	}
+	return 0
 }
 
 // SurfsideResortTaxRooms computes the Town of Surfside's 4% resort tax on room rent.
@@ -1012,7 +1023,7 @@ func balHarbourResortTaxFood(sales int64) int64 {
 // Law: Surfside Town Code s. 70-109
 //
 // Arguments:
-//   - rent: Charge for the room or other lodging rented for six months or less, before taxes (cents)
+//   - rent: Rent for one stay of up to six months before taxes, including the fair market value of noncash payments, credits, property and services (cents)
 func SurfsideResortTaxRooms(rent int64) (int64, error) {
 	if rent < 0 || rent > 1_000_000_000_000 {
 		return 0, &RangeError{"SurfsideResortTaxRooms", "rent", rent, 0, 1_000_000_000_000}
@@ -1021,16 +1032,18 @@ func SurfsideResortTaxRooms(rent int64) (int64, error) {
 }
 
 func surfsideResortTaxRooms(rent int64) int64 {
-	return halfUp(rent*mdcSurfsideRoomRate, rateScale)
+	if mdcResortMinimum <= rent {
+		return halfUp(rent*mdcSurfsideRoomRate, rateScale)
+	}
+	return 0
 }
 
-// SurfsideResortTaxFood computes the Town of Surfside's 2% resort tax on food and drink sold at
-// retail, including alcohol to take away.
+// SurfsideResortTaxFood computes the Town of Surfside's 2% resort tax on retail food and drink.
 //
 // Law: Surfside Town Code s. 70-109
 //
 // Arguments:
-//   - sales: Price of the food and drink sold, before taxes (cents)
+//   - sales: Price of one food and drink transaction before taxes (cents)
 func SurfsideResortTaxFood(sales int64) (int64, error) {
 	if sales < 0 || sales > 1_000_000_000_000 {
 		return 0, &RangeError{"SurfsideResortTaxFood", "sales", sales, 0, 1_000_000_000_000}
@@ -1039,7 +1052,10 @@ func SurfsideResortTaxFood(sales int64) (int64, error) {
 }
 
 func surfsideResortTaxFood(sales int64) int64 {
-	return halfUp(sales*mdcSurfsideFoodRate, rateScale)
+	if mdcResortMinimum <= sales {
+		return halfUp(sales*mdcSurfsideFoodRate, rateScale)
+	}
+	return 0
 }
 
 // LocalRoomTaxes computes the local taxes on an ordinary taxable stay at one place: tourist
@@ -1049,7 +1065,7 @@ func surfsideResortTaxFood(sales int64) int64 {
 // Law: ss. 125.0104, 212.0305(4)(b), Fla. Stat. (2026); municipal resort tax codes
 //
 // Arguments:
-//   - rent: Charge for the room or other lodging rented for six months or less, before taxes (cents)
+//   - rent: Rent for one stay of up to six months before taxes, including the fair market value of noncash payments, credits, property and services (cents)
 //   - place: Where the property is (0 Elsewhere in the county, 1 Miami Beach, 2 Bal Harbour, 3 Surfside)
 //
 // Applies only if:
@@ -1085,9 +1101,8 @@ func localRoomTaxes(rent, place int64) int64 {
 }
 
 // MiamiDadeSalesTax computes state sales tax of 6% plus Miami-Dade's 1% surtax on one sale that is
-// taxed at the general rate. On a single item of tangible property the surtax stops at $5,000. Items
-// sold together to one buyer count as a single item if they are normally sold in bulk or make up a
-// working unit. A boat has a rule of its own.
+// taxed at the general rate. On a single item of tangible property the surtax stops at $5,000. A boat
+// has a rule of its own.
 //
 // Law: ss. 212.05, 212.054, 212.055, 212.12(10), Fla. Stat. (2026); Form DR-15DSS (2026)
 //
@@ -1111,14 +1126,14 @@ func miamiDadeSalesTax(price, singleItem int64) int64 {
 	return floridaSalesTax(price, mdcSalesSurtaxRate, singleItem)
 }
 
-// AllRoomTaxes computes the taxes on an ordinary taxable stay of six months or less: state sales tax
-// with the county surtax (rounded together), plus each local lodging tax rounded separately. No tax is
-// charged on another tax.
+// AllRoomTaxes computes the taxes on an ordinary taxable stay: state sales tax with the county surtax
+// (rounded together), plus each local lodging tax rounded separately. No tax is charged on another
+// tax.
 //
 // Law: ss. 125.0104, 212.03, 212.0305, 212.054, Fla. Stat. (2026); municipal resort tax codes
 //
 // Arguments:
-//   - rent: Charge for the room or other lodging rented for six months or less, before taxes (cents)
+//   - rent: Rent for one stay of up to six months before taxes, including the fair market value of noncash payments, credits, property and services (cents)
 //   - place: Where the property is (0 Elsewhere in the county, 1 Miami Beach, 2 Bal Harbour, 3 Surfside)
 //
 // Applies only if:
@@ -1139,17 +1154,17 @@ func allRoomTaxes(rent, place int64) int64 {
 	return miamiDadeSalesTax(rent, 0) + localRoomTaxes(rent, place)
 }
 
-// HomelessDomesticViolenceTax computes the county's 1% tax on all food and drink sold by a place
-// licensed to serve alcohol on the premises, other than a hotel or motel. Nothing is due if last
-// calendar year's gross revenue was $400,000 or less, or in a resort-tax city.
+// HomelessDomesticViolenceTax computes the county’s 1% food and drink tax. For the period after day 45
+// and before the first annual review, use the new business projection test.
 //
 // Law: s. 212.0306(1)(b), (2), Fla. Stat. (2026)
 //
 // Arguments:
-//   - sales: Taxable sales of food and drink, before taxes (cents)
-//   - lastYearRevenue: Gross revenue of the establishment in the previous calendar year (cents)
+//   - sales: Taxable food and drink sales excluding packaged alcohol for off-premises consumption and sales exempt from state tax (cents)
+//   - lastYearRevenue: Previous calendar year gross revenue for the annual test (cents)
 //   - place: Where the property is (0 Elsewhere in the county, 1 Miami Beach, 2 Bal Harbour, 3 Surfside)
-func HomelessDomesticViolenceTax(sales, lastYearRevenue, place int64) (int64, error) {
+//   - foodPeriod: Which collection period applies to this sale? Annual changes take effect February 1. Skip the first review if open fewer than 45 days at year-end. (0 Annual test in force from February 1, 1 January with prior exemption, 2 January with prior collection, 3 First 45 days of business, 4 After day 45 and exempt under the projection, 5 After day 45 and continuing collection)
+func HomelessDomesticViolenceTax(sales, lastYearRevenue, place, foodPeriod int64) (int64, error) {
 	if sales < 0 || sales > 1_000_000_000_000 {
 		return 0, &RangeError{"HomelessDomesticViolenceTax", "sales", sales, 0, 1_000_000_000_000}
 	}
@@ -1159,22 +1174,34 @@ func HomelessDomesticViolenceTax(sales, lastYearRevenue, place int64) (int64, er
 	if place < 0 || place > 3 {
 		return 0, &RangeError{"HomelessDomesticViolenceTax", "place", place, 0, 3}
 	}
-	return homelessDomesticViolenceTax(sales, lastYearRevenue, place), nil
+	if foodPeriod < 0 || foodPeriod > 5 {
+		return 0, &RangeError{"HomelessDomesticViolenceTax", "foodPeriod", foodPeriod, 0, 5}
+	}
+	return homelessDomesticViolenceTax(sales, lastYearRevenue, place, foodPeriod), nil
 }
 
-func homelessDomesticViolenceTax(sales, lastYearRevenue, place int64) int64 {
+func homelessDomesticViolenceTax(sales, lastYearRevenue, place, foodPeriod int64) int64 {
 	if place == 0 {
-		if lastYearRevenue <= mdcHomelessTaxRevenueLimit {
+		tax := halfUp(sales*mdcHomelessTaxRate, rateScale)
+		if foodPeriod == 0 {
+			if lastYearRevenue <= mdcHomelessTaxRevenueLimit {
+				return 0
+			}
+			return tax
+		}
+		if foodPeriod == 1 {
 			return 0
 		}
-		return halfUp(sales*mdcHomelessTaxRate, rateScale)
+		if foodPeriod == 4 {
+			return 0
+		}
+		return tax
 	}
 	return 0
 }
 
-// HomelessTaxNewBusinessMustContinue computes the start-up test for the 1% tax: 1 if a new
-// establishment must keep collecting after its first 45 days, 0 if it may stop because its projected
-// yearly revenue (45-day revenue / 45 x 365) is $400,000 or less.
+// HomelessTaxNewBusinessMustContinue computes the 1% startup projection. A result of 1 means continue
+// collecting and 0 means collection may stop.
 //
 // Law: s. 212.0306(2)(a)3., Fla. Stat. (2026)
 //
@@ -1194,8 +1221,7 @@ func homelessTaxNewBusinessMustContinue(first45Days int64) int64 {
 	return 1
 }
 
-// HotelFoodBeverageTax computes the county's 2% tax on food and drink sold in a hotel or motel, with
-// no revenue threshold. Not due in a resort-tax city.
+// HotelFoodBeverageTax computes the county’s 2% hotel food tax with no revenue threshold.
 //
 // Law: s. 212.0306(1)(a), (2)(d), Fla. Stat. (2026)
 //
@@ -1219,10 +1245,10 @@ func hotelFoodBeverageTax(sales, place int64) int64 {
 	return 0
 }
 
-// CountyTouristTaxDealerCredit computes the amount a dealer may keep for filing the county tourist tax
-// return on time: 3% of the first $1,000 of tax and 1% of the rest. LOW CONFIDENCE: this is the code
-// text printed in a 2024 ordinance; a county page that could not be opened is reported to apply the
-// state rule instead (2.5% of the first $1,200). Confirm before relying on it.
+// CountyTouristTaxDealerCredit computes the county dealer allowance of 3% of the first $1,000 of tax
+// and 1% of the rest. LOW CONFIDENCE: this is the code text printed in a 2024 ordinance; a county page
+// that could not be opened is reported to apply the state rule instead (2.5% of the first $1,200).
+// Confirm before relying on it.
 //
 // Law: Miami-Dade County Code s. 29-51.4, as shown in the FY 2024-25 budget ordinance, item H
 //
@@ -1262,13 +1288,13 @@ func surfsideResortTaxCredit(taxDue int64) int64 {
 	return min(halfUp(taxDue*mdcSurfsideCreditRate, rateScale), mdcSurfsideCreditCap)
 }
 
-// BalHarbourResortTaxCommission computes the 2% of resort tax a Bal Harbour operator may keep for
-// paying by the 20th, with no maximum. Nothing if the payment is late.
+// BalHarbourResortTaxCommission computes the Bal Harbour commission of 2% per tax column, with no
+// maximum.
 //
 // Law: Bal Harbour Village resort tax packet (2023), item 5
 //
 // Arguments:
-//   - taxDue: Resort tax due for the month (cents)
+//   - taxDue: Monthly tax from one Line D column only, rooms or food and drink (cents)
 func BalHarbourResortTaxCommission(taxDue int64) (int64, error) {
 	if taxDue < 0 || taxDue > 1_000_000_000_000 {
 		return 0, &RangeError{"BalHarbourResortTaxCommission", "taxDue", taxDue, 0, 1_000_000_000_000}
@@ -1338,13 +1364,13 @@ func balHarbourResortTaxLatePenalty(tax, lateness int64) int64 {
 	return halfUp(tax*mdcBalHarbourLateFirst, rateScale) + halfUp(tax*mdcBalHarbourLateSecond, rateScale)
 }
 
-// SurfsideResortTaxInterest computes Surfside interest on late resort tax: 1% of the tax, without
-// penalties, for each month or part of a month since it became delinquent. Rounded once.
+// SurfsideResortTaxInterest computes Surfside interest on late resort tax: 1% of the tax for each
+// month or part of a month since it became delinquent. Rounded once.
 //
 // Law: Surfside Town Code s. 70-117(d)
 //
 // Arguments:
-//   - tax: Resort tax that was not paid on time (cents)
+//   - tax: Unpaid resort tax excluding penalties (cents)
 //   - months: Months of delinquency; a started month counts in full (whole number)
 func SurfsideResortTaxInterest(tax, months int64) (int64, error) {
 	if tax < 0 || tax > 1_000_000_000_000 {
@@ -1360,13 +1386,13 @@ func surfsideResortTaxInterest(tax, months int64) int64 {
 	return halfUp(tax*(months*mdcSurfsideInterestRate), rateScale)
 }
 
-// BalHarbourResortTaxInterest computes Bal Harbour interest on late resort tax: 1% of the tax, without
-// penalties, for each month or part of a month since it became delinquent. Rounded once.
+// BalHarbourResortTaxInterest computes Bal Harbour interest on late resort tax: 1% of the tax for each
+// month or part of a month since it became delinquent. Rounded once.
 //
 // Law: Bal Harbour Village resort tax packet (2023), item 7(d)
 //
 // Arguments:
-//   - tax: Resort tax that was not paid on time (cents)
+//   - tax: Unpaid resort tax excluding penalties (cents)
 //   - months: Months of delinquency; a started month counts in full (whole number)
 func BalHarbourResortTaxInterest(tax, months int64) (int64, error) {
 	if tax < 0 || tax > 1_000_000_000_000 {
@@ -1424,7 +1450,7 @@ func balHarbourResortTaxFraudPenalty(tax int64) int64 {
 // Law: s. 201.02, Fla. Stat. (2026); Rule 12B-4.012, Fla. Admin. Code
 //
 // Arguments:
-//   - consideration: Price paid, including any mortgage on the property (cents)
+//   - consideration: Total consideration including promised payments, discharged obligations and encumbering debt, without double counting (cents)
 func MiamiDadeDeedStateTax(consideration int64) (int64, error) {
 	if consideration < 0 || consideration > 1_000_000_000_000 {
 		return 0, &RangeError{"MiamiDadeDeedStateTax", "consideration", consideration, 0, 1_000_000_000_000}
@@ -1436,14 +1462,13 @@ func miamiDadeDeedStateTax(consideration int64) int64 {
 	return ceilDiv(consideration, hundredDollars) * mdcDeedStateRate
 }
 
-// MiamiDadeDeedSurtax computes the county surtax on a deed to Miami-Dade property: 45 cents for each
-// $100 of consideration or fraction of it. Not due if the deed transfers only a single-family
-// residence. The surtax law is repealed from October 1, 2031.
+// MiamiDadeDeedSurtax computes the county surtax of 45 cents per $100 of consideration or fraction
+// thereof.
 //
 // Law: ss. 125.0167(1), 201.031(1), Fla. Stat. (2026)
 //
 // Arguments:
-//   - consideration: Price paid, including any mortgage on the property (cents)
+//   - consideration: Total consideration including promised payments, discharged obligations and encumbering debt, without double counting (cents)
 func MiamiDadeDeedSurtax(consideration int64) (int64, error) {
 	if consideration < 0 || consideration > 1_000_000_000_000 {
 		return 0, &RangeError{"MiamiDadeDeedSurtax", "consideration", consideration, 0, 1_000_000_000_000}
@@ -1462,7 +1487,7 @@ func miamiDadeDeedSurtax(consideration int64) int64 {
 // Law: ss. 125.0167(1), 201.02, 201.031(1), Fla. Stat. (2026); Rule 12B-4.012, Fla. Admin. Code
 //
 // Arguments:
-//   - consideration: Price paid, including any mortgage on the property (cents)
+//   - consideration: Total consideration including promised payments, discharged obligations and encumbering debt, without double counting (cents)
 //   - onlyHome: Does the deed transfer only a single-family residence? (0 No, 1 Yes)
 func MiamiDadeDeedTax(consideration, onlyHome int64) (int64, error) {
 	if consideration < 0 || consideration > 1_000_000_000_000 {
@@ -1488,7 +1513,7 @@ func miamiDadeDeedTax(consideration, onlyHome int64) int64 {
 // Law: ss. 206.41, 206.87, 336.021, 336.025, Fla. Stat. (2026); Dept. of Revenue, 2026 Fuel Tax Rates
 //
 // Arguments:
-//   - gallons: Gallons sold in the county, in hundredths of a gallon (in hundredths: 12.5 is 1250)
+//   - gallons: Net gallons for Miami-Dade delivery in hundredths of a gallon (in hundredths: 12.5 is 1250)
 //   - fuel: Kind of fuel (0 Gasoline, 1 Undyed diesel)
 func MiamiDadeLocalFuelTax(gallons, fuel int64) (int64, error) {
 	if gallons < 0 || gallons > 1_000_000_000_000 {
@@ -1518,7 +1543,7 @@ func miamiDadeLocalFuelTax(gallons, fuel int64) int64 {
 // (November 24, 2026)
 //
 // Arguments:
-//   - charges: Charges for the service on the bill, without the separately stated fuel adjustment charge (cents)
+//   - charges: Taxable payments received by the seller, excluding separately stated fuel adjustment charges (cents)
 //   - place: Municipality where the service is used (0 Unincorporated Miami-Dade, 1 Aventura, 2 Bal Harbour, 3 Bay Harbor Islands, 4 Biscayne Park, 5 Coral Gables, 6 Doral, 7 El Portal, 8 Florida City, 9 Golden Beach, 10 Hialeah, 11 Hialeah Gardens, 12 Homestead, 13 Indian Creek, 14 Key Biscayne, 15 Medley, 16 Miami, 17 Miami Beach, 18 Miami Gardens, 19 Miami Lakes, 20 Miami Shores, 21 Miami Springs, 22 North Bay Village, 23 North Miami, 24 North Miami Beach, 25 Opa-Locka, 26 Palmetto Bay, 27 Pinecrest, 28 South Miami, 29 Sunny Isles Beach, 30 Surfside, 31 Sweetwater, 32 Virginia Gardens, 33 West Miami)
 func MiamiDadeUtilityTaxElectricity(charges, place int64) (int64, error) {
 	if charges < 0 || charges > 1_000_000_000_000 {
@@ -1676,7 +1701,7 @@ func miamiDadeUtilityTaxElectricity(charges, place int64) int64 {
 // (November 24, 2026)
 //
 // Arguments:
-//   - charges: Charges for the service on the bill, without the separately stated fuel adjustment charge (cents)
+//   - charges: Taxable payments received by the seller, excluding separately stated fuel adjustment charges (cents)
 //   - place: Municipality where the service is used (0 Unincorporated Miami-Dade, 1 Aventura, 2 Bal Harbour, 3 Bay Harbor Islands, 4 Biscayne Park, 5 Coral Gables, 6 Doral, 7 El Portal, 8 Florida City, 9 Golden Beach, 10 Hialeah, 11 Hialeah Gardens, 12 Homestead, 13 Key Biscayne, 14 Miami, 15 Miami Beach, 16 Miami Gardens, 17 Miami Lakes, 18 Miami Shores, 19 Miami Springs, 20 North Miami, 21 North Miami Beach, 22 Opa-Locka, 23 Palmetto Bay, 24 Pinecrest, 25 South Miami, 26 Sunny Isles Beach, 27 Sweetwater, 28 Virginia Gardens)
 func MiamiDadeUtilityTaxWater(charges, place int64) (int64, error) {
 	if charges < 0 || charges > 1_000_000_000_000 {
@@ -1814,7 +1839,7 @@ func miamiDadeUtilityTaxWater(charges, place int64) int64 {
 // (November 24, 2026)
 //
 // Arguments:
-//   - charges: Charges for the service on the bill, without the separately stated fuel adjustment charge (cents)
+//   - charges: Taxable payments received by the seller, excluding separately stated fuel adjustment charges (cents)
 //   - place: Municipality where the service is used (0 Unincorporated Miami-Dade, 1 Aventura, 2 Bal Harbour, 3 Bay Harbor Islands, 4 Biscayne Park, 5 Coral Gables, 6 Doral, 7 El Portal, 8 Florida City, 9 Golden Beach, 10 Hialeah, 11 Hialeah Gardens, 12 Homestead, 13 Indian Creek, 14 Key Biscayne, 15 Medley, 16 Miami, 17 Miami Beach, 18 Miami Gardens, 19 Miami Lakes, 20 Miami Shores, 21 Miami Springs, 22 North Bay Village, 23 North Miami, 24 North Miami Beach, 25 Opa-Locka, 26 Palmetto Bay, 27 Pinecrest, 28 South Miami, 29 Sunny Isles Beach, 30 Surfside, 31 Sweetwater, 32 Virginia Gardens, 33 West Miami)
 func MiamiDadeUtilityTaxNaturalGas(charges, place int64) (int64, error) {
 	if charges < 0 || charges > 1_000_000_000_000 {
@@ -1972,7 +1997,7 @@ func miamiDadeUtilityTaxNaturalGas(charges, place int64) int64 {
 // (November 24, 2026)
 //
 // Arguments:
-//   - charges: Charges for the service on the bill, without the separately stated fuel adjustment charge (cents)
+//   - charges: Taxable payments received by the seller, excluding separately stated fuel adjustment charges (cents)
 //   - place: Municipality where the service is used (0 Unincorporated Miami-Dade, 1 Aventura, 2 Bal Harbour, 3 Bay Harbor Islands, 4 Biscayne Park, 5 Coral Gables, 6 Doral, 7 El Portal, 8 Florida City, 9 Golden Beach, 10 Hialeah, 11 Hialeah Gardens, 12 Homestead, 13 Indian Creek, 14 Key Biscayne, 15 Medley, 16 Miami Beach, 17 Miami Gardens, 18 Miami Lakes, 19 Miami Shores, 20 Miami Springs, 21 North Bay Village, 22 North Miami, 23 North Miami Beach, 24 Opa-Locka, 25 Palmetto Bay, 26 Pinecrest, 27 South Miami, 28 Sunny Isles Beach, 29 Surfside, 30 Sweetwater, 31 Virginia Gardens, 32 West Miami)
 func MiamiDadeUtilityTaxPropane(charges, place int64) (int64, error) {
 	if charges < 0 || charges > 1_000_000_000_000 {
@@ -2126,7 +2151,7 @@ func miamiDadeUtilityTaxPropane(charges, place int64) int64 {
 // (November 24, 2026)
 //
 // Arguments:
-//   - charges: Charges for the service on the bill, without the separately stated fuel adjustment charge (cents)
+//   - charges: Taxable payments received by the seller, excluding separately stated fuel adjustment charges (cents)
 //   - place: Municipality where the service is used (0 Unincorporated Miami-Dade, 1 Aventura, 2 Bal Harbour, 3 Bay Harbor Islands, 4 Biscayne Park, 5 Coral Gables, 6 Doral, 7 El Portal, 8 Florida City, 9 Golden Beach, 10 Hialeah, 11 Hialeah Gardens, 12 Homestead, 13 Indian Creek, 14 Key Biscayne, 15 Miami, 16 Miami Beach, 17 Miami Gardens, 18 Miami Lakes, 19 Miami Shores, 20 Miami Springs, 21 North Miami, 22 North Miami Beach, 23 Opa-Locka, 24 Palmetto Bay, 25 Pinecrest, 26 South Miami, 27 Sunny Isles Beach, 28 Surfside, 29 Sweetwater, 30 Virginia Gardens, 31 West Miami)
 func MiamiDadeUtilityTaxManufacturedGas(charges, place int64) (int64, error) {
 	if charges < 0 || charges > 1_000_000_000_000 {
@@ -2276,10 +2301,11 @@ func miamiDadeUtilityTaxManufacturedGas(charges, place int64) int64 {
 // (November 24, 2026)
 //
 // Arguments:
-//   - charges: Price of the fuel oil (cents)
+//   - charges: Taxable payments received for fuel oil or kerosene (cents)
 //   - gallons: Gallons bought, in hundredths of a gallon (in hundredths: 12.5 is 1250)
 //   - place: Municipality where the fuel oil is used (0 Unincorporated Miami-Dade, 1 Aventura, 2 Bal Harbour, 3 Bay Harbor Islands, 4 Biscayne Park, 5 Coral Gables, 6 El Portal, 7 Florida City, 8 Golden Beach, 9 Hialeah, 10 Homestead, 11 Indian Creek, 12 Key Biscayne, 13 Medley, 14 Miami, 15 Miami Gardens, 16 Miami Shores, 17 Miami Springs, 18 North Miami, 19 North Miami Beach, 20 Palmetto Bay, 21 Pinecrest, 22 Sunny Isles Beach, 23 Surfside, 24 Virginia Gardens, 25 West Miami)
-func MiamiDadeUtilityTaxFuelOil(charges, gallons, place int64) (int64, error) {
+//   - engineUse: Is this fuel oil or kerosene for an aircraft engine, aircraft propulsion or an internal combustion engine? (0 No, 1 Yes)
+func MiamiDadeUtilityTaxFuelOil(charges, gallons, place, engineUse int64) (int64, error) {
 	if charges < 0 || charges > 1_000_000_000_000 {
 		return 0, &RangeError{"MiamiDadeUtilityTaxFuelOil", "charges", charges, 0, 1_000_000_000_000}
 	}
@@ -2289,10 +2315,16 @@ func MiamiDadeUtilityTaxFuelOil(charges, gallons, place int64) (int64, error) {
 	if place < 0 || place > 25 {
 		return 0, &RangeError{"MiamiDadeUtilityTaxFuelOil", "place", place, 0, 25}
 	}
-	return miamiDadeUtilityTaxFuelOil(charges, gallons, place), nil
+	if engineUse < 0 || engineUse > 1 {
+		return 0, &RangeError{"MiamiDadeUtilityTaxFuelOil", "engineUse", engineUse, 0, 1}
+	}
+	return miamiDadeUtilityTaxFuelOil(charges, gallons, place, engineUse), nil
 }
 
-func miamiDadeUtilityTaxFuelOil(charges, gallons, place int64) int64 {
+func miamiDadeUtilityTaxFuelOil(charges, gallons, place, engineUse int64) int64 {
+	if engineUse == 1 {
+		return 0
+	}
 	var unitRate int64
 	if place == 0 {
 		unitRate = mdcFuelOilUnincorporated
@@ -2604,9 +2636,9 @@ func miamiDadeLocalCommunicationsTax(sales, place int64) int64 {
 	return halfUp(sales*unitRate, rateScale)
 }
 
-// MiamiDadeStormwaterFee computes the county stormwater fee in the unincorporated area and El Portal:
-// $7.50 a month for each equivalent residential unit (ERU). Take the number of units from the bill;
-// the county's rule for fractions could not be read.
+// MiamiDadeStormwaterFee computes the county stormwater fee of $7.50 a month for each equivalent
+// residential unit (ERU). Take the number of units from the bill; the county's rule for fractions
+// could not be read.
 //
 // Law: Miami-Dade County Implementing Order 4-87 (effective October 1, 2025)
 //
@@ -2627,8 +2659,8 @@ func miamiDadeStormwaterFee(units, months int64) int64 {
 	return halfUp(units*months*mdcStormwaterRate, 100)
 }
 
-// MiamiDadeWaterSewerConnectionCharge computes the one-time county charge for new or increased water
-// and sewer use, for each gallon of average daily use added. The county's table of gallons per day for
+// MiamiDadeWaterSewerConnectionCharge computes the one-time charge for new or increased water and
+// sewer use, for each gallon of average daily use added. The county's table of gallons per day for
 // each kind of building is not included.
 //
 // Law: Miami-Dade County Implementing Order 4-110 (effective October 1, 2026)
@@ -2972,10 +3004,9 @@ func localBusinessTaxIncluded(tariff int64) int64 {
 	return 0
 }
 
-// LocalBusinessTax computes the yearly county business tax for one category at one location: a first
-// amount, plus an amount for each employee, room or unit beyond those included. The additional 50% tax
-// is already in the amounts. The only complete published schedule that could be opened is from 2012:
-// confirm the amount.
+// LocalBusinessTax computes the yearly county business tax, with a supplement for each unit beyond
+// those included. The only complete published schedule that could be opened is from 2012: confirm the
+// amount.
 //
 // Law: Miami-Dade CITT, Operating Revenue Enhancement study (February 2012), Appendix E: Current
 // Business Fees; Miami-Dade County Code ch. 8A
@@ -2983,7 +3014,7 @@ func localBusinessTaxIncluded(tariff int64) int64 {
 // Arguments:
 //   - category: Business category (0 Administrative Office/Operation Center, 1 Adult Day Care Facility, 2 Advertising Space Rental, 3 Amusement Facility / Device (non coin), 4 Apartments / Hotel / Motel / Boarding Home, 5 Assisted Living Facility, 6 Attorney, 7 Attorney Branch Office, 8 Auctioneering Service, 9 Auditorium / Playhouse / Stadium, 10 Auto / Truck / Van Sales, 11 Auto / Truck / Van Service, 12 Auto Tag Branch, 13 Bail Bonds Business, 14 Automated Teller Machine, 15 Bank/Savings/Trust Co., 16 Banking Facility, 17 Barber / Beauty Shop / Service, 18 Blood Bank, 19 Body / Paint / Repair Shop, 20 Cable TV Franchise, 21 Carnival / Circus (sponsored), 22 Carnival / Circus (not sponsored) - per day, 23 Catering Service, 24 Cemetery / Crematories, 25 Child Day Care Facility, 26 Cleaner / Laundry / Alterations, 27 Clinic / Medical Center / Dialysis, 28 Collection / Credit Service, 29 Contractors / Construction Industry, 30 Consultant, 31 Courier Drop Box, 32 Cruise Line / Dinner Cruise - per ship, 33 Dealer in Intangible Personal Property (10 employees assumed included), 34 Dealer Used Motor Vehicle Parts, 35 Educational / Training Institution, 36 Electrolysis Service, 37 Employee Leasing Service, 38 Farmers Market, 39 Film Industry, 40 Flea Market, 41 Fortune Teller, 42 Funeral Home, 43 Guard Patrol Agency, 44 Hall for Hire, 45 Health / Dental (Prepaid) Maintenance Organization, 46 Health Testing - Invasive, 47 Health Testing - Non Invasive, 48 Home Health Care Agency, 49 Home Health Care Provider, 50 Hospital / Emergency Room, 51 Ice Cream Vendor, 52 Insurance Adjuster, 53 Junk Dealer / Junk Yard, 54 Locksmith Service, 55 Lunch Wagon / Truck, 56 Manufacturing, 57 Massage Establishment, 58 Mobile Home Park, 59 Moving / Storage (Local), 60 Multiple Service Business, 61 Nursing / Convalescent Home, 62 Packing / Processing (Farm Products), 63 Pari-Mutuel Wagering, 64 Passenger Transportation Service, 65 Pawnbroker, 66 Peddler, 67 Permanent Exhibit / Admission Facility, 68 Pest Control Service, 69 Pharmacy Retail, 70 Physical / Occupational Therapy Ctr, 71 Prescription Drug Wholesaler, 72 Private Investigative Agency, 73 Professional Assn./ Branch Office, 74 Repossessing Service, 75 Sales (Non-Retail), 76 Sales (Retail), 77 Satellite TV, 78 Scrap Metal Processing, 79 Self Storage, 80 Service Industry, 81 Slaughter House, 82 Tangible Property Dealer, 83 Tattoo Studio, 84 Temporary Employment Agency, 85 Time Share Property, 86 Title Insurance / Abstract Co., 87 Towing Truck, 88 Traveling Junk Dealer, 89 Used Motor Vehicle Parts Dealer, 90 Veterinary Clinic)
 //   - area: Where the business is (0 Inside a municipality, 1 Unincorporated area)
-//   - units: Employees, rooms, spaces, trucks, days or ships, whichever the category counts; ignored for categories with one amount (whole number)
+//   - units: Peak employees at any time during the tax year, rooms, spaces, trucks, days or ships, whichever the category counts; ignored for categories with one amount (whole number)
 func LocalBusinessTax(category, area, units int64) (int64, error) {
 	if category < 0 || category > 90 {
 		return 0, &RangeError{"LocalBusinessTax", "category", category, 0, 90}
@@ -3131,8 +3162,8 @@ func localBusinessTaxOfficeSpace(squareFeet, area int64) int64 {
 // Law: s. 205.053(1), Fla. Stat. (2026)
 //
 // Arguments:
-//   - tax: Business tax that was due by September 30 (cents)
-//   - month: 0 if paid by September 30, 1 if paid in October, 2 in November, and so on (whole number)
+//   - tax: Business tax due for renewal (cents)
+//   - month: 0 if on time (September 30 or the next working day after a weekend or holiday), otherwise 1 for October, 2 for November and so on (whole number)
 func LocalBusinessTaxLatePenalty(tax, month int64) (int64, error) {
 	if tax < 0 || tax > 1_000_000_000_000 {
 		return 0, &RangeError{"LocalBusinessTaxLatePenalty", "tax", tax, 0, 1_000_000_000_000}
@@ -3151,7 +3182,6 @@ func localBusinessTaxLatePenalty(tax, month int64) int64 {
 }
 
 // LocalBusinessTaxNoReceiptPenalty computes the 25% penalty for starting business without a receipt.
-// After 150 days a court may add costs and up to $250.
 //
 // Law: s. 205.053(2), Fla. Stat. (2026)
 //
@@ -3168,28 +3198,30 @@ func localBusinessTaxNoReceiptPenalty(tax int64) int64 {
 	return halfUp(tax*mdcLbtNoReceiptRate, rateScale)
 }
 
-// LocalBusinessTaxTransferFee computes the fee to move a county receipt to a new owner or a new
-// address in the county: 10% of the yearly tax, at least $3 and at most $25. The statute says up to
-// 10%, so the county may charge less.
+// LocalBusinessTaxTransferFee computes the county transfer charge subject to the statutory minimum and
+// maximum.
 //
 // Law: s. 205.033(2), (3), Fla. Stat. (2026)
 //
 // Arguments:
 //   - tax: Annual business tax on the receipt (cents)
-func LocalBusinessTaxTransferFee(tax int64) (int64, error) {
+//   - localFee: Locally authorized fee before statutory limits (cents)
+func LocalBusinessTaxTransferFee(tax, localFee int64) (int64, error) {
 	if tax < 0 || tax > 1_000_000_000_000 {
 		return 0, &RangeError{"LocalBusinessTaxTransferFee", "tax", tax, 0, 1_000_000_000_000}
 	}
-	return localBusinessTaxTransferFee(tax), nil
+	if localFee < 0 || localFee > 1_000_000_000_000 {
+		return 0, &RangeError{"LocalBusinessTaxTransferFee", "localFee", localFee, 0, 1_000_000_000_000}
+	}
+	return localBusinessTaxTransferFee(tax, localFee), nil
 }
 
-func localBusinessTaxTransferFee(tax int64) int64 {
-	return min(max(halfUp(tax*mdcLbtTransferRate, rateScale), mdcLbtTransferLeast), mdcLbtTransferMost)
+func localBusinessTaxTransferFee(tax, localFee int64) int64 {
+	return max(mdcLbtTransferLeast, min(localFee, min(mdcLbtTransferMost, halfUp(tax*mdcLbtTransferRate, rateScale))))
 }
 
 // MiamiDadeSalesTaxCountyPart computes the county's 1% surtax in the tax on one sale: tax collected
-// less the state's 6% part. On a single item of tangible property, or items sold in bulk or as one
-// working unit, it stops at $5,000 of the price.
+// less the state's 6% part. The single-item limit caps the surtax base at $5,000.
 //
 // Law: ss. 212.05, 212.054, 212.055, 212.12(10), Fla. Stat. (2026); Form DR-15DSS (2026)
 //
@@ -3219,7 +3251,7 @@ func miamiDadeSalesTaxCountyPart(price, singleItem int64) int64 {
 // Law: ss. 212.05(5), 212.05(1)(a), 212.054(2)(b)1., Fla. Stat. (2026)
 //
 // Arguments:
-//   - price: Price of the boat, with a trailer on the same invoice (cents)
+//   - price: Taxable price including any qualifying trailer (cents)
 func MiamiDadeBoatTax(price int64) (int64, error) {
 	if price < 0 || price > 1_000_000_000_000 {
 		return 0, &RangeError{"MiamiDadeBoatTax", "price", price, 0, 1_000_000_000_000}
@@ -3277,7 +3309,7 @@ func homelessTaxOnSale(sales, opened, lastYearRevenue, first45Days, veterans, pl
 		return 0
 	}
 	if opened == 0 {
-		return homelessDomesticViolenceTax(sales, lastYearRevenue, place)
+		return homelessDomesticViolenceTax(sales, lastYearRevenue, place, 0)
 	}
 	if place == 0 {
 		if opened == 1 {

@@ -33,8 +33,8 @@ type Site struct {
 	Repo *source.Repo
 	// Base is the path under which the site is served, with a slash at both ends.
 	Base string
-	// Demo reports whether the demo is published beside the site.
-	Demo bool
+	// Built tells which programs, "demo" and "freelancer", are published beside the site.
+	Built map[string]bool
 	// Media collects the files of the repository that pages show: published name to repository path.
 	Media map[string]string
 
@@ -43,8 +43,8 @@ type Site struct {
 }
 
 // New prepares the pages.
-func New(repo *source.Repo, base string, demo bool) *Site {
-	s := &Site{Repo: repo, Base: base, Demo: demo, Media: map[string]string{}, sources: repo.PublicSources()}
+func New(repo *source.Repo, base string, built map[string]bool) *Site {
+	s := &Site{Repo: repo, Base: base, Built: built, Media: map[string]string{}, sources: repo.PublicSources()}
 	s.pages = []Page{
 		{"", "Should business software be backed by proofs?", "An experiment with the taxes of one business: what proofs cost, what they bought so far, and what went wrong.", s.home},
 		{"how/", "How it works", "How a number gets from the law into the program, what stops each kind of mistake, and which mistakes nothing stops.", s.how},
@@ -52,7 +52,7 @@ func New(repo *source.Repo, base string, demo bool) *Site {
 		{"proofs/", "Proofs", "What is proved about the tax rules and why, how much a theorem says, and findings in the law.", s.proofs},
 		{"proofs/theorems/", "All theorems", "Every headline theorem in plain words: the law, what it says, why it was chosen and what it leaves open.", s.theorems},
 		{"proofs/rules/", "All rules", "Every tax rule of the kernel, with the words of the law behind it and what is proved about it.", s.rules},
-		{"try/", "Demo", "Run an invented company whose software asks proved tax rules before each decision.", s.demo},
+		{"try/", "Demos", "Work out a freelancer's federal return line by line, or run an invented company whose software asks proved tax rules before each decision.", s.demo},
 		{"devlog/", "Devlog and effort", "The work as it happened, with times, decisions and mistakes, and what each agent took.", s.devlog},
 		{"devlog/reviews/", "Reviews", "What reviewers objected to, and the answer to every point.", s.reviews},
 		{"report/", "Report", "The final report of the project.", s.report},
@@ -112,7 +112,7 @@ func (s *Site) document(_ context.Context, d app.DocumentSlots) h.Node {
 
 // nav lists the main pages in the order in which a reader needs them. The report is last.
 var nav = []struct{ label, path string }{
-	{"How it works", "how/"}, {"Evidence", "evidence/"}, {"Proofs", "proofs/"}, {"Demo", "try/"}, {"Devlog", "devlog/"}, {"Report", "report/"},
+	{"How it works", "how/"}, {"Evidence", "evidence/"}, {"Proofs", "proofs/"}, {"Demos", "try/"}, {"Devlog", "devlog/"}, {"Report", "report/"},
 }
 
 func (s *Site) frame(ctx context.Context, p Page) h.Node {

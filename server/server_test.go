@@ -15,6 +15,7 @@ import (
 	"github.com/monstercameron/provenue/api"
 	"github.com/monstercameron/provenue/kernel"
 	"github.com/monstercameron/provenue/tax"
+	"github.com/monstercameron/provenue/tax/freelancer"
 )
 
 // start serves the real routes. call posts one request the way a client outside Go would.
@@ -64,7 +65,7 @@ func TestEvalEqualsKernel(t *testing.T) {
 			t.Fatal(err)
 		}
 		var got api.EvalResponse
-		if code, raw := call("rules.eval", api.EvalRequest{Rule: r.Name, Args: args}, &got); code != http.StatusOK || got.Value != want || got.Unit != r.Unit {
+		if code, raw := call("rules.eval", api.Eval(describe(r), args), &got); code != http.StatusOK || got.Value != want || got.Unit != r.Unit {
 			t.Errorf("%s%v: got %d %.200s, want %d %s", r.Name, args, code, raw, want, r.Unit)
 		}
 	}
@@ -86,6 +87,9 @@ func TestRejects(t *testing.T) {
 		{"number too large for int64", "rules.eval", []byte(`{"rule":"MedicareEmployee","args":[9223372036854775808]}`), 400, ""},
 		{"not JSON", "rules.eval", []byte(`{`), 400, ""},
 		{"negative wages", "tax.paycheck", tax.PaycheckInput{Wages: -5, Frequency: tax.Biweekly}, 422, ""},
+		{"a city as a bare number", "rules.eval", api.EvalRequest{Rule: "MiamiDadeUtilityTaxWater", Args: []int64{100_00, 16}}, 422, "choice_missing"},
+		{"a number that is another city", "rules.eval", api.EvalRequest{Rule: "MiamiDadeUtilityTaxWater", Args: []int64{100_00, 16}, Choices: map[string]string{"place": "Miami"}}, 422, "choice_mismatch"},
+		{"a city without this tax", "rules.eval", api.EvalRequest{Rule: "MiamiDadeUtilityTaxWater", Args: []int64{100_00, 16}, Choices: map[string]string{"place": "Medley"}}, 422, "choice_unknown"},
 		{"unknown procedure", "rules.nothing", api.Empty{}, 404, ""},
 	} {
 		code, raw := call(c.proc, c.in, nil)
@@ -128,6 +132,32 @@ func TestBusinessProcedures(t *testing.T) {
 	var areas api.AreaList
 	if code, _ := call("areas.list", api.Empty{}, &areas); code != http.StatusOK || len(areas.Areas) != 38 {
 		t.Errorf("areas.list: %d with %d areas", code, len(areas.Areas))
+	}
+}
+
+// TestFreelancerReturn makes the whole journey of a client: read the questions, answer them, get amounts; then change one answer and get a refusal.
+func TestFreelancerReturn(t *testing.T) {
+	call := start(t)
+	var list api.QuestionList
+	if code, raw := call("freelancer.questions.v2", api.Empty{}, &list); code != http.StatusOK || len(list.Questions) == 0 {
+		t.Fatalf("questions: %d %.200s", code, raw)
+	}
+	in := freelancer.Request{Version: list.Version, TaxYear: 2026, GrossReceipts: 12_000_000, Expenses: 2_000_000, Answers: map[string]bool{}}
+	for _, q := range list.Questions {
+		in.Answers[q.ID] = false
+	}
+	var out freelancer.Response
+	code, first := call("freelancer.return.v2", in, &out)
+	if code != http.StatusOK || out.Status != freelancer.Calculated || *out.Result != *freelancer.Run(in).Result || len(out.Lines) == 0 {
+		t.Errorf("%d %.300s", code, first)
+	}
+	if _, again := call("freelancer.return.v2", in, nil); again != first {
+		t.Error("the same request gave two answers")
+	}
+	in.Answers["spouseItemizes"] = true
+	out = freelancer.Response{}
+	if code, raw := call("freelancer.return.v2", in, &out); code != http.StatusOK || out.Status != freelancer.Refused || out.Lines != nil || out.Result != nil || len(out.Refusals) != 1 {
+		t.Errorf("a refusal: %d %.300s", code, raw)
 	}
 }
 

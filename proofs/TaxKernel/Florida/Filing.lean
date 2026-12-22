@@ -44,7 +44,7 @@ def interest : Rule :=
   { fn := "FloridaInterest", title := "Interest on late Florida tax", jur := "florida", cat := "penalty"
     records := ["fl-dor-interest"], cite := "s. 213.235, Fla. Stat. (2026); Rule 12-3.0015, F.A.C.; TIP 26ADM-06"
     doc := "interest the Department of Revenue charges on late tax within one rate period: tax times days late times the daily factor, to the nearest cent. If the lateness spans several periods, call once per period and add."
-    inputs := [amt "tax" "Tax paid late (at most $100 million)" 10000000000, ⟨"days", "count", 0, 366, "Days late inside the period: from the day after the late-after date to the day of payment, both included"⟩,
+    inputs := [amt "tax" "Tax paid late (at most $100 million)" 10000000000, ⟨"days", "count", 0, 366, "Days late inside the period: from the day after the late-after date to the day of payment, both included. If the Department sent a bill and it is paid within 30 days of its date, count only to the date of the bill"⟩,
       choice "period" "When those days fall" ((interestFirst :: interestRest).map (·.label))]
     body := .letE "annualRate" (pickE (v 2) 0 interestFirst interestRest) <| halfUp.app [v 0 * v 1 * interestFactor.app [v 3, interestYear], nineDecimals] }
 
@@ -122,7 +122,7 @@ def feeLeast : Param := ⟨"flCollectionFeeMinimum", 1000, "cents", "$10", fs "s
 def collectionFee : AtLeast :=
   { fn := "FloridaCollectionFee", title := "Collection processing fee on old unpaid tax", jur := "florida", cat := "fee", records := ["fl-dor-collection-fee"], cite := fs "s. 213.24(3)"
     doc := "the fee added when a tax bill is still unpaid 90 days after the first notice: 10% of the tax, penalty and interest still owed, at least $10."
-    input := amt "unpaid" "Tax, penalty and interest still unpaid after 90 days", rate := feeRate, least := feeLeast }
+    input := amt "unpaid" "Tax, penalty and interest of one unpaid return, payment or audit result, as still unpaid after 90 days; each one has its own fee", rate := feeRate, least := feeLeast }
 
 /-- **The collection fee is $10 up to a debt of $100.04 and 10% above.**
 Law: s. 213.24(3)(c): "10 percent ... or $10 for each collection event, whichever is greater".
@@ -157,18 +157,23 @@ def installment : Rule :=
       .ifLe (v 0) estimateThreshold 0 (.ifLe (v 1) (v 3) (halfUp.app [v 0 * v 1, v 3] - halfUp.app [v 0 * (v 1 - 1), v 3]) 0) }
 def underpayment : Rule :=
   { fn := "FloridaCorporateUnderpayment", title := "Underpaid Florida corporate instalment", jur := "florida", cat := "income", records := ["fl-corporate-estimated-tax"], cite := fs "s. 220.34(2)(b)"
-    doc := "how much one of four instalments fell short: a quarter of 90% of the tax on the return, less what was paid by the due date. Ignores the prior-year exception."
-    inputs := [amt "finalTax" "Tax shown on the return for the year", amt "paid" "Paid on time for this instalment, with any overpayment carried forward"]
-    body := .max 0 (halfUp.app [v 0 * estimateShare, estimateParts * rateScale] - v 1) }
-def estimateInputs : List Input := [amt "underpayment" "Amount underpaid", ⟨"days", "count", 0, 500, "Days from the instalment date to payment or to the 1st day of the 5th month after the year, whichever is earlier"⟩]
+    doc := "how much one instalment fell short: an equal part of 90% of the tax for the year, less what was paid by the due date. The parts are four, three, two or one, depending on when the company could first expect to owe more than $2,500."
+    inputs := [amt "finalTax" "Tax for the year after credits: as shown on the return, or the tax actually owed if no return was filed",
+      amt "paid" "Paid on time for this instalment, with any overpayment carried forward. If the last day of June is a Saturday or Sunday, a June instalment is on time only by the last Friday", estimateStart]
+    body := .letE "parts" (.ifEq (v 2) 0 estimateParts (.ifEq (v 2) 1 estimateThree (.ifEq (v 2) 2 estimateTwo 1))) <|
+      .max 0 (halfUp.app [v 0 * estimateShare, v 3 * rateScale] - v 1) }
+def estimateInputs : List Input :=
+  [amt "underpayment" "Amount underpaid during these days. A later payment first covers its own instalment; only the rest of it reduces this amount, and then the days before and after it are calculated separately",
+   ⟨"days", "count", 0, 500, "Days from the instalment date to payment or to the 1st day of the 5th month after the year, whichever is earlier. For a year that ends on June 30 and began before 2026, it is the 4th month"⟩]
 def estimatePenalty : Rule :=
   { fn := "FloridaEstimatedTaxPenalty", title := "Penalty on underpaid Florida corporate estimates", jur := "florida", cat := "penalty", records := ["fl-corporate-estimated-tax"], cite := fs "s. 220.34(2)(a)"
     doc := "the penalty on an underpaid instalment of Florida corporate income tax: 12% a year for the days it was short. Interest comes on top.", inputs := estimateInputs
     body := halfUp.app [v 0 * v 1 * estimatePenaltyRate, rateScale * interestYear] }
 def estimateInterest : Rule :=
   { fn := "FloridaEstimatedTaxInterest", title := "Interest on underpaid Florida corporate estimates", jur := "florida", cat := "penalty", records := ["fl-corporate-estimated-tax"], cite := fs "s. 220.34(2)(a)"
-    doc := "interest on an underpaid instalment of Florida corporate income tax at the 12% a year written in the statute. Form F-2220 uses the floating rate instead: see FloridaInterest.", inputs := estimateInputs
-    body := halfUp.app [v 0 * v 1 * estimateInterestRate, rateScale * interestYear] }
+    doc := "interest on an underpaid instalment of Florida corporate income tax. The statute says 12% a year; the Department's Form F-2220 uses its floating rate, which changes in January and July. With the floating rate, calculate the days of each period separately and add."
+    inputs := estimateInputs ++ [choice "basis" "Which rate to use: the statute's, or the form's for the period in which the days fall" ("12% a year (statute)" :: (interestFirst :: interestRest).map fun i => "Form F-2220: " ++ i.label)]
+    body := .letE "annualRate" (.ifEq (v 2) 0 estimateInterestRate (pickE (v 2) 1 interestFirst interestRest)) <| halfUp.app [v 0 * v 1 * v 3, rateScale * interestYear] }
 
 /-- Number of instalments for each answer: month 1 to 3, 4 or 5, 6 to 8, 9 to 11. -/
 def partsFrom (k : Int) : Int := if k = 0 then 4 else if k = 1 then 3 else if k = 2 then 2 else 1
@@ -196,26 +201,33 @@ Why: figures that can be checked in the head. With a calendar year, a company th
 theorem installment_starts : ([0, 1, 2, 3].map fun k => installment.run [360000, 1, k]) = [90000, 120000, 180000, 360000] ∧ installment.run [360000, 2, 2] = 180000 ∧ installment.run [360000, 3, 2] = 0 ∧
     installment.run [360000, 2, 3] = 0 := by decide +kernel
 
-/-- **Paying 22.5% of the final tax by each date is always enough.**
-Law: s. 220.34(2)(b)1. and (d)2.: the test uses "90 percent" of the tax for the year.
-Says: the shortfall is zero exactly when the payment reaches the nearest cent to a quarter of 90% of the tax, and otherwise payment plus shortfall equals that amount.
-Why: the safe share is 90%, not 100%, so a business that estimates 10% too low owes nothing extra.
-Limits: the other escape, paying what last year's income would give at this year's rates, is not modelled. -/
-theorem underpayment_correct (x p : Int) : ∃ q, Nearest q (x * 90000) 400000 ∧ underpayment.run [x, p] = max 0 (q - p) ∧ (underpayment.run [x, p] = 0 ↔ q ≤ p) := by
-  refine ⟨halfUp.run [x * 90000, 400000], halfUp_nearest _ _ (by decide), rfl, ?_⟩
-  show max 0 (halfUp.run [x * 90000, 400000] - p) = 0 ↔ _
-  omega
+/-- **Paying an equal part of 90% of the final tax by each date is always enough.**
+Law: s. 220.34(2)(b)1.: "the amount of the installment which would be required to be paid if the estimated tax were equal to 90 percent of the tax shown on the return ... or, if no return were filed, 90 percent of the tax for such year"; s. 220.33(1) to
+(4): four, three, two or one instalment.
+Says: the shortfall is zero exactly when the payment reaches the nearest cent to 90% of the tax divided by the number of instalments, and otherwise payment plus shortfall equals that amount. On $10,000 of tax an instalment must reach $2,250, $3,000,
+$4,500 or $9,000 for a company that first expects the tax in month 1 to 3, 4 or 5, 6 to 8, or later.
+Why: the safe share is 90%, not 100%, so a business that estimates 10% too low owes nothing extra. An earlier version always divided by four and found no shortfall where a company that started late had paid too little.
+Limits: the other escape, paying what last year's income would give at this year's rates, is a condition of the penalty and interest rules. -/
+theorem underpayment_correct (x p k : Int) : (∃ q, Nearest q (x * 90000) (partsFrom k * 100000) ∧ underpayment.run [x, p, k] = max 0 (q - p) ∧ (underpayment.run [x, p, k] = 0 ↔ q ≤ p)) ∧
+    ([0, 1, 2, 3].map fun k => underpayment.run [1000000, 0, k]) = [225000, 300000, 450000, 900000] := by
+  have e : underpayment.run [x, p, k] = max 0 (halfUp.run [x * 90000, partsFrom k * 100000] - p) := rfl
+  refine ⟨⟨halfUp.run [x * 90000, partsFrom k * 100000], halfUp_nearest _ _ (by unfold partsFrom; omega), e, ?_⟩, by decide +kernel⟩
+  rw [e]; omega
 
 /-- **Short estimates cost 24% a year under the statute; the Department's form charges less.**
 Law: s. 220.34(2)(a): "interest at the rate of 12 percent per year and for a penalty in an amount determined at the rate of 12 percent per year"; Form F-2220, line 13: "A floating rate of interest applies".
 Says: penalty and interest are each the nearest cent to 12% × underpayment × days / 365. On $10,000 short for 335 days each is $1,101.37, while interest at the floating 2026 rate is $1,009.59: $91.78 less.
-Why: a finding. Statute and form disagree about the interest rate, and s. 220.807 also points to a floating rate "applicable to this chapter" of at most 12%. The kernel offers both and shows the price of the
+With the form's rate the interest is the nearest cent to 12% (days in 2025) or 11% (days from January 2026 to June 2027) × underpayment × days / 365.
+Why: a finding. Statute and form disagree about the interest rate, and s. 220.807 also points to a floating rate "applicable to this chapter" of at most 12%. The kernel asks which one to use and shows the price of the
 question.
-Limits: neither source says whether to divide by 365 or 366 days; 2026 and 2027 have 365. -/
+Limits: neither source says whether to divide by 365 or 366 days; 2025 to 2027 have 365. The form does not say whether to use the nine-decimal daily factor of `FloridaInterest`, which can differ by a cent on large amounts. -/
 theorem estimate_charges (x d : Int) :
-    Nearest (estimatePenalty.run [x, d]) (x * d * 12000) (100000 * 365) ∧ estimateInterest.run [x, d] = estimatePenalty.run [x, d] ∧
-    estimatePenalty.run [1000000, 335] = 110137 ∧ interest.run [1000000, 335, 1] = 100959 :=
-  ⟨halfUp_nearest (x * d * 12000) 36500000 (by decide), rfl, by decide +kernel, by decide +kernel⟩
+    Nearest (estimatePenalty.run [x, d]) (x * d * 12000) (100000 * 365) ∧ estimateInterest.run [x, d, 0] = estimatePenalty.run [x, d] ∧
+    Nearest (estimateInterest.run [x, d, 1]) (x * d * 12000) (100000 * 365) ∧ (∀ k ∈ [(2 : Int), 3, 4], Nearest (estimateInterest.run [x, d, k]) (x * d * 11000) (100000 * 365)) ∧
+    estimatePenalty.run [1000000, 335] = 110137 ∧ estimateInterest.run [1000000, 335, 2] = 100959 ∧ interest.run [1000000, 335, 1] = 100959 := by
+  refine ⟨halfUp_nearest (x * d * 12000) 36500000 (by decide), rfl, halfUp_nearest (x * d * 12000) 36500000 (by decide), fun k hk => ?_, by decide +kernel, by decide +kernel, by decide +kernel⟩
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hk
+  rcases hk with rfl | rfl | rfl <;> exact halfUp_nearest (x * d * 11000) 36500000 (by decide)
 
 def corpLateRate : Param := ⟨"flCorporateLateRate", 10000, "rate", "10 percent", fs "s. 220.801(1)", ch220, "plus an additional 10 percent for each additional month or fraction thereof during which such failure continues"⟩
 def corpLateCeiling : Param := ⟨"flCorporateLateCeiling", 50000, "rate", "50 percent", fs "s. 220.801(1)", ch220, "during which such failure continues, not exceeding 50 percent in the aggregate."⟩
@@ -226,11 +238,14 @@ def corpLateTax : Late :=
   { fn := "FloridaCorporateLatePenaltyOnTax", title := "Corporate return late, tax due", jur := "florida", records := ["fl-corporate-late-penalty"], cite := fs "s. 220.801(1)"
     doc := "the penalty for a late Florida corporate return on which tax is due: 10% of the unpaid tax for each month or part of a month, at most 50%."
     period := ⟨"months", "count", 0, 1200, "Months late, counting a started month as a whole one"⟩, rate := corpLateRate, ceiling := corpLateCeiling }
+/-- The base of both corporate late penalties. -/
+def corpUnpaid : Input := amt "tax" "Tax due with the return, less payments made by the original due date and less credits that could be claimed on the date the return was due; 0 if none is left"
+def corpLateOnTax : Rule := { corpLateTax.rule with inputs := [corpUnpaid, corpLateTax.period] }
 def corpLate : Rule :=
   { fn := "FloridaCorporateLatePenalty", title := "Florida corporate late return penalty", jur := "florida", cat := "penalty", records := ["fl-corporate-late-penalty"], cite := fs "s. 220.801(1)-(3)"
     doc := "the penalty for filing a Florida corporate income tax return late: 10% of the unpaid tax per started month up to 50%, or, if no tax is due, $50 per started month up to $300."
-    inputs := [amt "tax" "Tax due with the return and not paid on time", ⟨"months", "count", 0, 1200, "Months late, counting a started month as a whole one"⟩]
-    body := .ifEq (v 0) 0 (.min (v 1 * corpNoTaxMonthly) corpNoTaxCeiling) (corpLateTax.rule.app [v 0, v 1]) }
+    inputs := [corpUnpaid, ⟨"months", "count", 0, 1200, "Months late, counting a started month as a whole one"⟩]
+    body := .ifEq (v 0) 0 (.min (v 1 * corpNoTaxMonthly) corpNoTaxCeiling) (corpLateOnTax.app [v 0, v 1]) }
 
 /-- **A late corporate return with $1 of tax due is penalised less than one with none.**
 Law: s. 220.801(1) (percentage of the tax), (2) ("notwithstanding that no tax is shown to be due", $50 a month up to $300), (3) (never both).
@@ -257,7 +272,7 @@ def rtLateDays : Param := ⟨"flReemploymentLateDays", 30, "count", "30 days", f
 def rtLate : Rule :=
   { fn := "FloridaReemploymentLatePenalty", title := "Late reemployment tax report", jur := "florida", cat := "penalty", records := ["fl-reemployment-late-penalty"], cite := fs "s. 443.141(1)(b)1."
     doc := "the penalty for a late quarterly reemployment tax report: $25 for each 30 days or part of 30 days, whatever the tax. Interest on unpaid tax is separate."
-    inputs := [⟨"days", "count", 0, 36500, "Days late"⟩], body := ceilDiv.app [v 0, rtLateDays] * rtLateAmount }
+    inputs := [⟨"days", "count", 0, 36500, "Days from the due date to the day the report was filed. If it is still missing when the state issues its final assessment, count to that day; filing it later adds the rest"⟩], body := ceilDiv.app [v 0, rtLateDays] * rtLateAmount }
 
 /-- **A late reemployment report costs $25 for every started 30 days, with no maximum.**
 Law: s. 443.141(1)(b)1.: "$25 for each 30 days or fraction thereof".
@@ -275,7 +290,7 @@ def leased : Rule :=
   { fn := "FloridaLeasedWorkerReemploymentTax", title := "Reemployment tax on leased workers", jur := "florida", cat := "payroll", records := ["fl-reemployment-employee-leasing"]
     cite := fs "ss. 443.1216(1)(a)2., 443.1217(2), 443.131"
     doc := "the reemployment tax an employee leasing company owes on one paycheck of a leased worker: at its own rate, or at the client's rate if it made the one-time election to report by client."
-    inputs := [amt "wages" "Gross wages in this paycheck" 10000000000, amt "ytdWages" "Wages already paid to this worker this year by the same reporting employer",
+    inputs := [amt "wages" taxableWages 10000000000, amt "ytdWages" "Such wages already paid to this worker this year by the same reporting employer or its predecessor",
       ⟨"ownRate", "rate", 100, 6400, "The leasing company's own rate per 100,000"⟩, ⟨"clientRate", "rate", 100, 6400, "The client's rate per 100,000; 2700 for a client without history"⟩,
       choice "method" "Reporting method" ["Leasing company's rate", "Client method"]]
     body := .letE "rate" (.ifEq (v 4) 0 (v 2) (v 3)) <| reemployment.app [v 0, v 1, v 5] }
@@ -399,49 +414,62 @@ def cap27 : Param := ⟨"flNonHomesteadCap2027", 5000, "rate", "5%", "Art. VII, 
 def nonHomestead : Rule :=
   { fn := "FloridaNonHomesteadAssessedValue", title := "Assessed value of business and rental property", jur := "florida", cat := "property", records := ["fl-property-nonhomestead-cap", "mdc-nonhomestead-assessment-cap"]
     cite := "ss. 193.1554, 193.1555, Fla. Stat. (2026); art. VII, s. 4(g) and (h), Fla. Const. (as amended November 3, 2026)"
-    doc := "the assessed value, for all levies except school levies, of real property that is not a homestead: market value, but at most last year's assessed value plus 10% (2026 roll) or 5% (2027 roll). After a sale or a major improvement the cap does not apply; use market value."
-    inputs := [amt "justValue" "Just (market) value on January 1", amt "priorAssessed" "Last year's assessed value for non-school levies", choice "roll" "Tax roll" ["2026", "2027"]]
-    body := .letE "cap" (.ifEq (v 2) 0 cap26 cap27) <| .min (v 0) (v 1 + atRate (v 1) (v 3)) }
+    doc := "the assessed value, for all levies except school levies, of real property that is not a homestead: market value, but at most last year's assessed value plus 10% (2026 roll) or 5% (2027 roll), plus the full value of what was added. After a change of ownership or, for larger and commercial property, a major improvement it is the market value."
+    inputs := [amt "justValue" "Just (market) value on January 1", amt "priorAssessed" "Last year's assessed value for non-school levies, less the part for anything removed or destroyed since", choice "roll" "Tax roll" ["2026", "2027"],
+      amt "added" "Market value of additions and improvements completed last year, and of the gain from splitting or joining parcels. Leave out rebuilding after a disaster within the size limit of the law",
+      choice "reset" "Did ownership or control change last year (a sale, foreclosure or transfer, or more than 50% of the owning company), or did work on commercial property or on ten or more homes raise its value by at least 25%? Answer No for the correction of an error, a transfer between legal and equitable owner, trading of a public company's shares, or a transfer between spouses of a property with up to nine homes" ["No", "Yes"]]
+    body := .letE "cap" (.ifEq (v 2) 0 cap26 cap27) <| .ifEq (v 4) 1 (v 0) (.min (v 0) (v 1 + atRate (v 1) (v 5) + v 3)) }
 
-theorem nonHomestead_eval (j p k : Int) : nonHomestead.run [j, p, k] = min j (p + (p * (if k = 0 then 10000 else 5000) + 100000 / 2) / 100000) := rfl
+theorem nonHomestead_eval (j p k a r : Int) : nonHomestead.run [j, p, k, a, r] = if r = 1 then j else min j (p + (p * (if k = 0 then 10000 else 5000) + 100000 / 2) / 100000 + a) := rfl
 
 /-- **Business property: assessed value never exceeds market value, nor last year's plus 10% (5% from 2027).**
-Law: s. 193.1555(3) ("may not exceed 10 percent of the assessed value of the property for the prior year"), (4) (never above just value); HJR 1-F: "Beginning January 1, 2027, five percent (5%)".
-Says: for a prior value in whole dollars, the assessed value is exactly the smaller of market value and 110% (2026) or 105% (2027) of the prior value. The 2027 result is never above the 2026 one.
+Law: s. 193.1555(3) ("may not exceed 10 percent of the assessed value of the property for the prior year"), (4) (never above just value), (5) ("shall be assessed at just value" in the year after "a qualifying improvement or change of ownership or control"), (6)(a) ("changes, additions, or improvements ... shall be assessed at just value");
+HJR 1-F: "Beginning January 1, 2027, five percent (5%)".
+Says: for a prior value in whole dollars and no change of ownership, the assessed value is exactly the smaller of market value and 110% (2026) or 105% (2027) of the prior value plus the value of additions. The 2027 result is never above the 2026 one.
+After a change of ownership or control it is the market value.
 Why: the voters halved the cap in November 2026, but the 2026 bills now being paid still use 10%, and the statute book still says 10%. The roll year must be an input.
-Limits: school levies use market value. A change of ownership or control, or an improvement adding 25% or more, removes the cap; that decision is made before calling the rule. A Department bulletin treats the amendment as adopted;
+Limits: school levies use market value. A Department bulletin treats the amendment as adopted;
 certified vote totals were not archived. -/
-theorem nonHomestead_correct (j d k : Int) (hd : 0 ≤ d) :
-    10 * nonHomestead.run [j, 100 * d, 0] = min (10 * j) (11 * (100 * d)) ∧ 20 * nonHomestead.run [j, 100 * d, 1] = min (20 * j) (21 * (100 * d)) ∧
-    nonHomestead.run [j, 100 * d, k] ≤ j ∧ nonHomestead.run [j, 100 * d, 1] ≤ nonHomestead.run [j, 100 * d, 0] := by
+theorem nonHomestead_correct (j d k a r : Int) (hd : 0 ≤ d) :
+    10 * nonHomestead.run [j, 100 * d, 0, a, 0] = min (10 * j) (11 * (100 * d) + 10 * a) ∧ 20 * nonHomestead.run [j, 100 * d, 1, a, 0] = min (20 * j) (21 * (100 * d) + 20 * a) ∧
+    nonHomestead.run [j, 100 * d, k, a, r] ≤ j ∧ nonHomestead.run [j, 100 * d, 1, a, r] ≤ nonHomestead.run [j, 100 * d, 0, a, r] ∧ nonHomestead.run [j, 100 * d, k, a, 1] = j := by
   simp only [nonHomestead_eval]
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp <;> omega
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp <;> omega
 
 /-- **The assessed value can rise in a year when the market value falls.**
 Law: s. 193.1555(3) and (4): the yearly change is limited only by 10 percent and by just value.
 Says: a building assessed at $500,000 last year whose market value drops from $1,000,000 to $900,000 is assessed at $550,000 in 2026. On the 2027 roll it would be $525,000.
 Why: a counterexample to "my value went down, so my tax goes down". The cap defers increases; it does not cancel them. Owners who budget from market trends are caught by this. -/
-theorem nonHomestead_recapture : nonHomestead.run [90000000, 50000000, 0] = 55000000 ∧ nonHomestead.run [90000000, 50000000, 1] = 52500000 := by decide +kernel
+theorem nonHomestead_recapture : nonHomestead.run [90000000, 50000000, 0, 0, 0] = 55000000 ∧ nonHomestead.run [90000000, 50000000, 1, 0, 0] = 52500000 := by decide +kernel
+
+/-- **A sale lifts the cap, and an extension comes on top of it.**
+Law: s. 193.1555(5) and (6)(a).
+Says: a building assessed at $500,000 with a market value of $900,000 is assessed at $900,000 after a sale. If it was not sold and got an extension worth $80,000, it is assessed at $630,000 on the 2026 roll and at $605,000 on the 2027 roll.
+Why: a buyer who budgets with the seller's tax bill is surprised in the next year. Both facts were only sentences in the description of the rule before. -/
+theorem nonHomestead_reset : nonHomestead.run [90000000, 50000000, 0, 0, 1] = 90000000 ∧ nonHomestead.run [90000000, 50000000, 0, 8000000, 0] = 63000000 ∧
+    nonHomestead.run [90000000, 50000000, 1, 8000000, 0] = 60500000 := by decide +kernel
 
 /-! `FloridaTangibleTaxableValue` (assessed value less $25,000) is defined in `Composite.lean`. -/
 
 def tppTax : Rule :=
   { fn := "FloridaTangiblePropertyTax", title := "Tax on business equipment, one authority", jur := "florida", cat := "property", records := ["fl-property-tangible-personal", "fl-property-tax-computation", "mdc-tpp-return-exemption"]
-    cite := fs "ss. 192.001(6), 196.183(1)", doc := "the property tax one authority levies on the business equipment at one site, after the $25,000 exemption."
-    inputs := [amt "assessedValue" "Value set by the property appraiser for the site", ⟨"millage", "mill4", 0, 1000000, "Millage in ten-thousandths of a mill"⟩], body := levy.app [Composite.tangibleTaxable.app [v 0], v 1] }
+    cite := fs "ss. 192.001(6), 196.183(1)", doc := "the property tax one authority levies on the business equipment at one site, after the $25,000 exemption if the return was filed on time or waived."
+    inputs := [amt "assessedValue" "Value set by the property appraiser for one owner's equipment at the site; separate owners who file separate returns are calculated separately", ⟨"millage", "mill4", 0, 1000000, "Millage in ten-thousandths of a mill"⟩,
+      choice "exempt" "Was this year's return filed on time, or did it not have to be filed because an earlier return claimed the exemption and the value has stayed at $25,000 or less, or because the appraiser waived it?" ["No", "Yes"]]
+    body := .letE "taxable" (.ifEq (v 2) 1 (Composite.tangibleTaxable.app [v 0]) (v 0)) <| levy.app [v 3, v 1] }
 
 /-- **Equipment worth $25,000 or less bears no tax, and the exemption counts once per site.**
-Law: s. 196.183(1): "Each tangible personal property tax return is eligible for an exemption ... of up to $25,000"; "A single return must be filed for each site".
-Says: the tax is zero up to $25,000.00 and otherwise is the levy on the excess only. Two sites filed separately never have a larger taxable value than one return for both, and at most $25,000 less.
+Law: s. 196.183(1): "Each tangible personal property tax return is eligible for an exemption ... of up to $25,000"; "A single return must be filed for each site"; (5): the exemption "does not apply in any year a taxpayer fails to timely file a return that is not waived".
+Says: with a return on time or waived, the tax is zero up to $25,000.00 and otherwise is the levy on the excess only. Without it, the tax is the levy on the whole value: at 10 mills, equipment worth $50,000 owes $500.00 instead of $250.00. Two sites filed separately never have a larger taxable value than one return for both, and at most $25,000 less.
 Why: a business with several shops loses up to $25,000 of exemption per shop if it files one return for all of them. The theorem prices the mistake.
-Limits: vending machines, leased equipment and similar items spread over many places share one exemption. An exemption not claimed on the return is waived for the year; the rule assumes
-it was claimed. -/
+Limits: vending machines, leased equipment and similar items spread over many places share one exemption. The rule assumes that the return claimed it. -/
 theorem tpp_exemption (a b m : Int) (ha : 0 ≤ a) (hb : 0 ≤ b) :
-    (a ≤ 2500000 → tppTax.run [a, m] = 0) ∧ (2500000 ≤ a → tppTax.run [a, m] = levy.run [a - 2500000, m]) ∧
+    (a ≤ 2500000 → tppTax.run [a, m, 1] = 0) ∧ (2500000 ≤ a → tppTax.run [a, m, 1] = levy.run [a - 2500000, m]) ∧ tppTax.run [a, m, 0] = levy.run [a, m] ∧
+    tppTax.run [5000000, 100000, 0] = 50000 ∧ tppTax.run [5000000, 100000, 1] = 25000 ∧
     Composite.tangibleTaxable.run [a] + Composite.tangibleTaxable.run [b] ≤ Composite.tangibleTaxable.run [a + b] ∧ Composite.tangibleTaxable.run [a + b] ≤ Composite.tangibleTaxable.run [a] + Composite.tangibleTaxable.run [b] + 2500000 := by
-  have e : tppTax.run [a, m] = levy.run [max 0 (a - 2500000), m] := rfl
+  have e : tppTax.run [a, m, 1] = levy.run [max 0 (a - 2500000), m] := rfl
   have e2 (x : Int) : Composite.tangibleTaxable.run [x] = max 0 (x - 2500000) := rfl
-  refine ⟨fun h => ?_, fun h => ?_, ?_, ?_⟩
+  refine ⟨fun h => ?_, fun h => ?_, rfl, by decide +kernel, by decide +kernel, ?_, ?_⟩
   · rw [e, show max 0 (a - 2500000) = 0 by omega]
     show (0 * m + 10000000 / 2) / 10000000 = 0
     omega
@@ -453,13 +481,16 @@ def tppNoReturnRate : Param := ⟨"flTangibleNoReturnRate", 25000, "rate", "25 p
 def tppLateRate : Param := ⟨"flTangibleLateRate", 5000, "rate", "5 percent", fs "s. 193.072(1)(b)", ch193, "For filing returns after the due date—5 percent of the total tax levied against the property covered by that return for each year"⟩
 def tppLateCeiling : Param := ⟨"flTangibleLateCeiling", 25000, "rate", "25 percent", fs "s. 193.072(1)(b)", ch193, "that a return is filed after the due date, but not to exceed 25 percent of the total tax."⟩
 def tppOmittedRate : Param := ⟨"flTangibleOmittedRate", 15000, "rate", "15 percent", fs "s. 193.072(1)(c)", ch193, "For property unlisted on the return—15 percent of the tax attributable to the omitted property."⟩
+/-- The base of the two penalties on the whole property, s. 193.072(2). -/
+def equipmentCharges : Input := amt "tax" "Total property tax on the equipment for the year, with penalties and interest already charged on it"
 def tppNoReturn : Flat :=
   { fn := "FloridaTangibleNoReturnPenalty", title := "Equipment tax return not filed", jur := "florida", cat := "penalty", records := ["fl-property-tpp-penalties", "mdc-tpp-late-penalties"], cite := fs "s. 193.072(1)(a)"
-    doc := "the penalty for filing no tangible personal property return for a year: 25% of that year's tax.", input := amt "tax" "Total tax levied on the property for the year", rate := tppNoReturnRate }
+    doc := "the penalty for filing no tangible personal property return for a year: 25% of that year's tax.", input := equipmentCharges, rate := tppNoReturnRate }
 def tppLate : Late :=
   { fn := "FloridaTangibleLatePenalty", title := "Equipment tax return filed late", jur := "florida", records := ["fl-property-tpp-penalties", "mdc-tpp-late-penalties"], cite := fs "s. 193.072(1)(b)"
     doc := "the penalty for filing a tangible personal property return late: 5% of the year's tax for each month or part of a month, at most 25%."
     period := ⟨"months", "count", 0, 1200, "Months late, counting a started month as a whole one"⟩, rate := tppLateRate, ceiling := tppLateCeiling }
+def tppLateRule : Rule := { tppLate.rule with inputs := [equipmentCharges, tppLate.period] }
 def tppOmitted : Flat :=
   { fn := "FloridaTangibleOmittedPenalty", title := "Equipment left off the return", jur := "florida", cat := "penalty", records := ["fl-property-tpp-penalties", "mdc-tpp-late-penalties"], cite := fs "s. 193.072(1)(c)"
     doc := "the penalty for leaving property off a tangible personal property return: 15% of the tax on what was left off.", input := amt "tax" "Tax on the omitted property", rate := tppOmittedRate }
@@ -484,24 +515,25 @@ def discFeb : Param := ⟨"flPropertyDiscountFebruary", 1000, "rate", "1 percent
 def discMar : Param := ⟨"flPropertyDiscountMarch", 0, "rate", "zero percent", fs "s. 197.162(1)", ch197, "zero percent in the following month of March"⟩
 def discDays : Param := ⟨"flPropertyDiscountNoticeDays", 30, "count", "30 days", fs "s. 197.162(1)", ch197, "4 percent in the month of November or at any time within 30 days after the sending of the original tax notice"⟩
 def discountInputs : List Input :=
-  [⟨"noticeDay", "count", 1, 121, "Day the tax notice was sent, counted from November 1 as day 1 (use 1 for an earlier day)"⟩,
-   ⟨"payDay", "count", 1, 151, "Day of payment, counted the same way: December 1 is 31, January 1 is 62, February 1 is 93, March 1 is 121, March 31 is 151"⟩]
+  [⟨"noticeDay", "count", 1, 121, "Day the tax notice was sent, counted from November 1 as day 1 (use 1 for an earlier day). After a decision of the value adjustment board, the day the corrected notice was sent"⟩,
+   ⟨"payDay", "count", 1, 156, "Day of payment, counted the same way: December 1 is 31, January 1 is 62, February 1 is 93, March 1 is 121, March 31 is 151. For mail the postmark counts, online the day of submission. If you asked for a correction of the notice and pay within 30 days after the corrected one, the day you asked"⟩,
+   ⟨"daysClosed", "count", 0, 5, "If the last day of a discount period was a Saturday, Sunday or legal holiday and you pay at the collector's office on the next working day: the days from that last day to the payment. Otherwise 0"⟩]
 
 /-- Month ends are calendar facts: November has 30 days, so December ends on day 61, January on 92, February (28 days) on 120. -/
 def discountRate : Rule :=
   { fn := "FloridaPropertyDiscountRate", title := "Property tax discount rate by date", jur := "florida", cat := "property", unit := "rate", records := ["fl-property-early-payment-discount", "mdc-property-early-payment-discount"]
     cite := "s. 197.162(1), Fla. Stat. (2026); Rule 12D-13.002(4), F.A.C."
-    doc := "the discount rate for paying a property tax bill on a given day before delinquency: 4% in November or within 30 days of the notice, then 3% in December, 2% in January, 1% in February and none in March. For a February of 28 days."
+    doc := "the discount rate for paying a property tax bill on a given day before delinquency: 4% in November or within 30 days of the notice, then 3% in December, 2% in January, 1% in February and none in March. A period that ends on a weekend or holiday runs to the next working day for payment at the office. For a February of 28 days."
     inputs := discountInputs
-    body := .ifLe (v 1) (.max 30 (v 0 + (discDays - 1))) discNov <| .ifLe (v 1) 61 discDec <| .ifLe (v 1) 92 discJan <| .ifLe (v 1) 120 discFeb discMar }
+    body := .letE "day" (v 1 - v 2) <| .ifLe (v 3) (.max 30 (v 0 + (discDays - 1))) discNov <| .ifLe (v 3) 61 discDec <| .ifLe (v 3) 92 discJan <| .ifLe (v 3) 120 discFeb discMar }
 def discounted : Rule :=
   { discountRate with
     fn := "FloridaPropertyTaxPayment", title := "Property tax after early payment discount", unit := "cents"
     doc := "what to pay on a property tax bill on a given day from November to March: the tax less the discount for that day, the discount being rounded to the nearest cent."
-    inputs := amt "tax" "Total of the tax notice" :: discountInputs, body := v 0 - atRate (v 0) (discountRate.app [v 1, v 2]) }
+    inputs := amt "tax" "Total of the tax notice" :: discountInputs, body := v 0 - atRate (v 0) (discountRate.app [v 1, v 2, v 3]) }
 
-theorem discountRate_eval (n p : Int) : discountRate.run [n, p] =
-    if p ≤ max 30 (n + (30 - 1)) then 4000 else if p ≤ 61 then 3000 else if p ≤ 92 then 2000 else if p ≤ 120 then 1000 else 0 := rfl
+theorem discountRate_eval (n p c : Int) : discountRate.run [n, p, c] =
+    if p - c ≤ max 30 (n + (30 - 1)) then 4000 else if p - c ≤ 61 then 3000 else if p - c ≤ 92 then 2000 else if p - c ≤ 120 then 1000 else 0 := rfl
 
 /-- **The discount calendar matches both official examples.**
 Law: Rule 12D-13.002(4)(c)1.b.: notices sent November 6 give "a four-percent discount through December 5", then three percent "(December 6 through 31)"; 2.b.: notices sent January 6 give four percent until
@@ -509,25 +541,39 @@ February 4, then "the one-percent discount" for the rest of February.
 Says: with the notice on day 6 the rate is 4% through day 35 and 3% on days 36 to 61; with the notice on day 67 it is 4% through day 96 and 1% on days 97 to 120, never 3% or 2%.
 Why: "within 30 days after the sending" could mean 30 or 31 days. The examples count the day of sending as the first of the thirty, and the rule follows them. -/
 theorem discount_official :
-    (∀ p : Int, p ≤ 35 → discountRate.run [6, p] = 4000) ∧ (∀ p : Int, 36 ≤ p → p ≤ 61 → discountRate.run [6, p] = 3000) ∧
-    (∀ p : Int, p ≤ 96 → discountRate.run [67, p] = 4000) ∧ (∀ p : Int, 97 ≤ p → p ≤ 120 → discountRate.run [67, p] = 1000) := by
+    (∀ p : Int, p ≤ 35 → discountRate.run [6, p, 0] = 4000) ∧ (∀ p : Int, 36 ≤ p → p ≤ 61 → discountRate.run [6, p, 0] = 3000) ∧
+    (∀ p : Int, p ≤ 96 → discountRate.run [67, p, 0] = 4000) ∧ (∀ p : Int, 97 ≤ p → p ≤ 120 → discountRate.run [67, p, 0] = 1000) := by
   refine ⟨fun p h => ?_, fun p h1 h2 => ?_, fun p h => ?_, fun p h1 h2 => ?_⟩ <;> rw [discountRate_eval] <;> (repeat' split) <;> omega
+
+/-- **A discount period that ends on a weekend runs to the next working day.**
+Law: s. 197.162(4): "If the discount period ends on a Saturday, Sunday, or legal holiday, the discount period, including the zero percent period, extends to the next working day, if payment is delivered to the designated collection office of the
+tax collector."
+Says: paying c days after a period that ended on a closed day gives the rate of that last day. January 31, 2027 is a Sunday: on a bill of $1,000.00 the owner who pays at the office on Monday, February 1 (day 93) pays $980.00. By mail on that day it is
+$990.00.
+Why: the earlier version took the discount away a day too early. One day is worth 1% of the bill.
+Limits: whether the last day was a legal holiday, and which day was the next working day, is for the user to say. -/
+theorem discount_weekend (x n p c : Int) : discountRate.run [n, p, c] = discountRate.run [n, p - c, 0] ∧ discounted.run [x, n, p, c] = discounted.run [x, n, p - c, 0] ∧
+    discountRate.run [1, 93, 1] = 2000 ∧ discounted.run [100000, 1, 93, 1] = 98000 ∧ discounted.run [100000, 1, 93, 0] = 99000 := by
+  have h : discountRate.run [n, p, c] = discountRate.run [n, p - c, 0] := by rw [discountRate_eval, discountRate_eval, Int.sub_zero]
+  refine ⟨h, ?_, by decide +kernel, by decide +kernel, by decide +kernel⟩
+  show x - halfUp.run [x * discountRate.run [n, p, c], 100000] = x - halfUp.run [x * discountRate.run [n, p - c, 0], 100000]
+  rw [h]
 
 /-- **Waiting never lowers a property tax bill, and a late notice never costs the taxpayer discount.**
 Law: s. 197.162(1).
 Says: the amount to pay is the tax less the nearest cent to rate × tax; it never falls as the payment day moves later, and never rises when the notice was sent later. With notices sent by November 1 the rates
 at the ends of the five months are 4, 3, 2, 1 and 0 percent.
 Why: lets a cash-flow plan treat the discount as a simple step function: each month of delay from November to March costs 1% of the bill. -/
-theorem discounted_correct (x n m p q : Int) (hx : 0 ≤ x) (hn : n ≤ m) (hp : p ≤ q) :
-    Nearest (x - discounted.run [x, n, p]) (x * discountRate.run [n, p]) 100000 ∧ discounted.run [x, n, p] ≤ discounted.run [x, n, q] ∧ discounted.run [x, m, p] ≤ discounted.run [x, n, p] ∧
-    [30, 61, 92, 120, 151].map (fun d => discountRate.run [1, d]) = [4000, 3000, 2000, 1000, 0] := by
-  have e (n p : Int) : discounted.run [x, n, p] = x - halfUp.run [x * discountRate.run [n, p], 100000] := rfl
-  have h1 : discountRate.run [n, q] ≤ discountRate.run [n, p] := by rw [discountRate_eval, discountRate_eval]; (repeat' split) <;> omega
-  have h2 : discountRate.run [n, p] ≤ discountRate.run [m, p] := by rw [discountRate_eval, discountRate_eval]; (repeat' split) <;> omega
+theorem discounted_correct (x n m p q c : Int) (hx : 0 ≤ x) (hn : n ≤ m) (hp : p ≤ q) :
+    Nearest (x - discounted.run [x, n, p, c]) (x * discountRate.run [n, p, c]) 100000 ∧ discounted.run [x, n, p, c] ≤ discounted.run [x, n, q, c] ∧ discounted.run [x, m, p, c] ≤ discounted.run [x, n, p, c] ∧
+    [30, 61, 92, 120, 151].map (fun d => discountRate.run [1, d, 0]) = [4000, 3000, 2000, 1000, 0] := by
+  have e (n p : Int) : discounted.run [x, n, p, c] = x - halfUp.run [x * discountRate.run [n, p, c], 100000] := rfl
+  have h1 : discountRate.run [n, q, c] ≤ discountRate.run [n, p, c] := by rw [discountRate_eval, discountRate_eval]; (repeat' split) <;> omega
+  have h2 : discountRate.run [n, p, c] ≤ discountRate.run [m, p, c] := by rw [discountRate_eval, discountRate_eval]; (repeat' split) <;> omega
   have h3 := halfUp_mono (d := 100000) (by decide) (Int.mul_le_mul_of_nonneg_left h1 hx)
   have h4 := halfUp_mono (d := 100000) (by decide) (Int.mul_le_mul_of_nonneg_left h2 hx)
   refine ⟨?_, by rw [e, e]; omega, by rw [e, e]; omega, by decide +kernel⟩
-  rw [e, show x - (x - halfUp.run [x * discountRate.run [n, p], 100000]) = halfUp.run [x * discountRate.run [n, p], 100000] by omega]
+  rw [e, show x - (x - halfUp.run [x * discountRate.run [n, p, c], 100000]) = halfUp.run [x * discountRate.run [n, p, c], 100000] by omega]
   exact halfUp_nearest _ _ (by decide)
 
 /-! ### Instalment plan -/
@@ -539,14 +585,28 @@ def planThird : Param := ⟨"flInstallmentDiscountDecember", 3000, "rate", "3 pe
 /-- A quarter of last year's tax plus half of (this year's minus last year's) is a quarter of (2 × this year's minus last year's). -/
 def plan : Rule :=
   { fn := "FloridaPropertyInstallment", title := "Property tax instalment plan", jur := "florida", cat := "property", records := ["fl-property-installment-plan"], cite := fs "s. 197.222(1)"
-    doc := "one payment of the property tax instalment plan: a quarter of last year's tax less 6% in June and 4.5% in September; a quarter plus half of the change in tax, less 3% in December and without discount in March. For taxes estimated above $100."
+    doc := "one payment of the property tax instalment plan: a quarter of last year's tax less 6% in June and 4.5% in September; a quarter plus half of the change in tax, less 3% in December and without discount in March, plus instalments missed before."
     inputs := [amt "priorTax" "Actual tax on the property last year", amt "actualTax" "Actual tax this year, known from November (use last year's for payments 1 and 2)",
-      ⟨"number", "count", 1, 4, "1 for June 30, 2 for September 30, 3 for December 31, 4 for March 31"⟩]
-    body := .ifEq (v 2) 1 (halfUp.app [v 0 * (rateScale - planFirst), 4 * rateScale]) <| .ifEq (v 2) 2 (halfUp.app [v 0 * (rateScale - planSecond), 4 * rateScale]) <|
-      .ifEq (v 2) 3 (halfUp.app [.max 0 (2 * v 1 - v 0) * (rateScale - planThird), 4 * rateScale]) (halfUp.app [.max 0 (2 * v 1 - v 0), 4]) }
+      ⟨"number", "count", 1, 4, "1 for June 30, 2 for September 30, 3 for December 31, 4 for March 31. If that day is a Saturday, Sunday or legal holiday, payment at the office on the next working day is on time"⟩,
+      amt "arrears" "Earlier instalments that were not paid, each at its full amount without discount; 0 if none"]
+    body := .letE "current" (.ifEq (v 2) 1 (halfUp.app [v 0 * (rateScale - planFirst), 4 * rateScale]) <| .ifEq (v 2) 2 (halfUp.app [v 0 * (rateScale - planSecond), 4 * rateScale]) <|
+      .ifEq (v 2) 3 (halfUp.app [.max 0 (2 * v 1 - v 0) * (rateScale - planThird), 4 * rateScale]) (halfUp.app [.max 0 (2 * v 1 - v 0), 4])) <| v 3 + v 4 }
 
-def planTotal (p a : Int) : Int := plan.run [p, a, 1] + plan.run [p, a, 2] + plan.run [p, a, 3] + plan.run [p, a, 4]
-theorem planTotal_eval (p a : Int) : planTotal p a = (p * 94000 + 400000 / 2) / 400000 + (p * 95500 + 400000 / 2) / 400000 + (max 0 (2 * a - p) * 97000 + 400000 / 2) / 400000 + (max 0 (2 * a - p) + 4 / 2) / 4 := rfl
+def planTotal (p a : Int) : Int := plan.run [p, a, 1, 0] + plan.run [p, a, 2, 0] + plan.run [p, a, 3, 0] + plan.run [p, a, 4, 0]
+/-- Without arrears. -/
+theorem plan_now (p a n : Int) : plan.run [p, a, n, 0] = if n = 1 then (p * 94000 + 400000 / 2) / 400000 else if n = 2 then (p * 95500 + 400000 / 2) / 400000 else
+    if n = 3 then (max 0 (2 * a - p) * 97000 + 400000 / 2) / 400000 else (max 0 (2 * a - p) + 4 / 2) / 4 := Int.zero_add _
+theorem planTotal_eval (p a : Int) : planTotal p a = (p * 94000 + 400000 / 2) / 400000 + (p * 95500 + 400000 / 2) / 400000 + (max 0 (2 * a - p) * 97000 + 400000 / 2) / 400000 + (max 0 (2 * a - p) + 4 / 2) / 4 := by
+  simp [planTotal, plan_now]
+
+/-- **A missed instalment is added to the next one at its full amount.**
+Law: s. 197.222(2): "an amount equal to the current installment amount plus any installment amount due but unpaid. Delinquent payments shall be computed without allowance for any discount."
+Says: for every payment, what is due is the ordinary instalment plus the arrears, unchanged. If last year's and this year's tax are $4,000 and the September payment was missed, December costs $970.00 + $1,000.00 = $1,970.00.
+Why: the discount of the missed payment is lost, but no interest is added before April 1. -/
+theorem plan_arrears (p a n r : Int) : plan.run [p, a, n, r] = plan.run [p, a, n, 0] + r ∧ plan.run [400000, 400000, 3, 100000] = 197000 := by
+  have e (r : Int) : plan.run [p, a, n, r] = r + (if n = 1 then (p * 94000 + 400000 / 2) / 400000 else if n = 2 then (p * 95500 + 400000 / 2) / 400000 else
+    if n = 3 then (max 0 (2 * a - p) * 97000 + 400000 / 2) / 400000 else (max 0 (2 * a - p) + 4 / 2) / 4) := rfl
+  exact ⟨by rw [e, e]; omega, by decide +kernel⟩
 
 /-- **The four instalments of the plan add up to 98.5% of this year's tax less 1.875% of last year's.**
 Law: s. 197.222(1)(a)-(d): quarters of the prior year's tax, "one-half of any adjustment" in the third and fourth payments, discounts of 6, 4.5, 3 and no percent.
@@ -555,12 +615,14 @@ the tax did not change, that is 96.625%, a saving of 3.375%.
 Why: the statute gives four formulas and no total. The total is what a business compares with paying once.
 Limits: if this year's tax is below half of last year's, the last two formulas turn negative; the rule returns zero and a refund is due, which is not modelled. -/
 theorem plan_total (p a : Int) (h : p ≤ 2 * a) :
-    Nearest (plan.run [p, a, 1]) (p * 94000) 400000 ∧ Nearest (plan.run [p, a, 2]) (p * 95500) 400000 ∧ Nearest (plan.run [p, a, 3]) ((p + 2 * (a - p)) * 97000) 400000 ∧
-    Nearest (plan.run [p, a, 4]) (p + 2 * (a - p)) 4 ∧
+    Nearest (plan.run [p, a, 1, 0]) (p * 94000) 400000 ∧ Nearest (plan.run [p, a, 2, 0]) (p * 95500) 400000 ∧ Nearest (plan.run [p, a, 3, 0]) ((p + 2 * (a - p)) * 97000) 400000 ∧
+    Nearest (plan.run [p, a, 4, 0]) (p + 2 * (a - p)) 4 ∧
     394000 * a - 7500 * p - 800000 ≤ 400000 * planTotal p a ∧ 400000 * planTotal p a ≤ 394000 * a - 7500 * p + 800000 := by
-  have e3 : plan.run [p, a, 3] = (max 0 (2 * a - p) * 97000 + 400000 / 2) / 400000 := rfl
-  have e4 : plan.run [p, a, 4] = (max 0 (2 * a - p) + 4 / 2) / 4 := rfl
-  refine ⟨halfUp_nearest (p * 94000) 400000 (by decide), halfUp_nearest (p * 95500) 400000 (by decide), ?_, ?_, ?_, ?_⟩
+  have e1 : plan.run [p, a, 1, 0] = (p * 94000 + 400000 / 2) / 400000 := by simp [plan_now]
+  have e2 : plan.run [p, a, 2, 0] = (p * 95500 + 400000 / 2) / 400000 := by simp [plan_now]
+  have e3 : plan.run [p, a, 3, 0] = (max 0 (2 * a - p) * 97000 + 400000 / 2) / 400000 := by simp [plan_now]
+  have e4 : plan.run [p, a, 4, 0] = (max 0 (2 * a - p) + 4 / 2) / 4 := by simp [plan_now]
+  refine ⟨by rw [e1]; exact halfUp_nearest (p * 94000) 400000 (by decide), by rw [e2]; exact halfUp_nearest (p * 95500) 400000 (by decide), ?_, ?_, ?_, ?_⟩
   · rw [e3]; unfold Nearest; omega
   · rw [e4]; unfold Nearest; omega
   · rw [planTotal_eval]; omega
@@ -574,10 +636,10 @@ Why: a finding. The plan advertises discounts of up to 6%, but half of the money
 due before November. It helps cash flow only through the December and March payments.
 Limits: compares amounts, not the time value of money. A taxpayer in the plan cannot use the November discount. -/
 theorem plan_vs_november (p a : Int) (h0 : 0 ≤ a) (h : 3 * p ≤ 4 * a) :
-    discounted.run [a, 1, 30] ≤ planTotal p a + 2 ∧ planTotal 400000 400000 = 386500 ∧ discounted.run [400000, 1, 30] = 384000 ∧
-    planTotal 400000 200000 = 189500 ∧ discounted.run [200000, 1, 30] = 192000 := by
+    discounted.run [a, 1, 30, 0] ≤ planTotal p a + 2 ∧ planTotal 400000 400000 = 386500 ∧ discounted.run [400000, 1, 30, 0] = 384000 ∧
+    planTotal 400000 200000 = 189500 ∧ discounted.run [200000, 1, 30, 0] = 192000 := by
   refine ⟨?_, by decide +kernel⟩
-  have e : discounted.run [a, 1, 30] = a - (a * 4000 + 100000 / 2) / 100000 := rfl
+  have e : discounted.run [a, 1, 30, 0] = a - (a * 4000 + 100000 / 2) / 100000 := rfl
   rw [planTotal_eval, e]
   omega
 
@@ -589,7 +651,7 @@ def lateTangible : Param := ⟨"flTangibleInterestRate", 18000, "rate", "18 perc
 def delinquency : Rule :=
   { fn := "FloridaPropertyDelinquencyInterest", title := "Interest on delinquent property tax", jur := "florida", cat := "penalty", records := ["fl-property-delinquency-interest"], cite := fs "s. 197.172(1), (3) and (4)"
     doc := "interest on property tax still unpaid on April 1: 18% a year, counted by calendar months from the first day of each month. For real property, before a tax certificate is sold, at least 3% of the tax."
-    inputs := [amt "tax" "Unpaid property tax", ⟨"months", "count", 0, 240, "Calendar months started since April 1, counting the current one: 1 in April, 2 in May"⟩, choice "kind" "Kind of property" ["Real property", "Tangible personal property"]]
+    inputs := [amt "tax" "Unpaid property tax", ⟨"months", "count", 0, 240, "Calendar months started since April 1, counting the current one: 1 in April, 2 in May. If the tax notice was mailed so late that 60 days from the mailing end after April 1, count from the day after those 60 days"⟩, choice "kind" "Kind of property" ["Real property", "Tangible personal property"]]
     body := .ifEq (v 1) 0 0 <| .ifEq (v 2) 0 (.max (halfUp.app [v 0 * v 1 * lateReal, 12 * rateScale]) (atRate (v 0) lateRealLeast)) (halfUp.app [v 0 * v 1 * lateTangible, 12 * rateScale]) }
 
 /-- **Late property tax costs 1.5% a month; the 3% minimum matters only in April.**
@@ -636,19 +698,26 @@ def annualReport : Rule :=
   { fn := "FloridaAnnualReportFee", title := "Annual report fee", jur := "florida", cat := "fee"
     records := ["fl-annual-report-llc", "fl-annual-report-corporation", "fl-annual-report-limited-partnership", "fl-annual-report-nonprofit"]
     cite := fs "ss. 605.0213(5), 607.0122(17), 607.193, 617.0122(17), 620.1109(7)"
-    doc := "the yearly fee a registered business pays the Division of Corporations with its annual report, including the supplemental fee, and the $400 late charge after May 1. Nonprofit corporations owe neither of the last two."
-    inputs := [choice "entity" "Kind of business" ["Limited liability company", "Profit corporation", "Limited partnership", "Nonprofit corporation"], choice "late" "When the report and fee are received" ["By May 1", "After May 1"]]
+    doc := "the yearly fee a registered business pays the Division of Corporations with its annual report, including the supplemental fee, and the $400 late charge after May 1. A check that arrives counts from its postmark. Nonprofit corporations owe neither of the last two."
+    inputs := [choice "entity" "Kind of business" ["Limited liability company", "Profit corporation", "Limited partnership", "Nonprofit corporation"], choice "late" "When the report and fee are received" ["By May 1", "After May 1", "A check that arrived after May 1 in an envelope postmarked by May 1"]]
     body := .letE "filing" (.ifEq (v 0) 0 reportLlc (.ifEq (v 0) 1 reportCorp (.ifEq (v 0) 2 reportLp reportNonprofit))) <|
-      .ifEq (v 0) 3 (v 2) (v 2 + reportSupplement + v 1 * reportLate) }
+      .letE "lateCharge" (.ifEq (v 1) 1 reportLate 0) <| .ifEq (v 0) 3 (v 2) (v 2 + reportSupplement + v 3) }
 
 /-- **Annual report fees: seven totals on the state's price list equal the sums of the statutory parts.**
 Law: s. 605.0213(5) $50, s. 607.0122(17) $61.25, s. 620.1109(7) $411.25, s. 617.0122(17) $61.25, s. 607.193(1) $88.75, s. 607.193(2)(b) $400; the Division of Corporations fee schedule.
-Says: on time $138.75 (LLC), $150.00 (corporation), $500.00 (limited partnership), $61.25 (nonprofit); after May 1 $538.75, $550.00 and $900.00, and still $61.25 for a nonprofit.
+Says: on time $138.75 (LLC), $150.00 (corporation), $500.00 (limited partnership), $61.25 (nonprofit); received after May 1, and not by a check with a postmark of May 1 or earlier, $538.75, $550.00 and $900.00, and still $61.25 for a nonprofit.
 Why: the late charge is about three times the fee and falls on every LLC that forgets, with or without income. The parts come from four chapters; the printed totals confirm that they were combined correctly.
-Limits: the statute excuses the late charge for an entity that was dissolved for not filing and is being reinstated; reinstatement fees are not covered. -/
+Limits: reinstatement is excluded by a condition of the rule; its fees are not covered. -/
 theorem annualReport_printed :
     [0, 1, 2, 3].map (fun k => annualReport.run [k, 0]) = [printedLlc.value, printedCorp.value, printedLp.value, printedNonprofit.value] ∧
     [0, 1, 2, 3].map (fun k => annualReport.run [k, 1]) = [printedLlcLate.value, printedCorpLate.value, printedLpLate.value, printedNonprofit.value] := by decide +kernel
+
+/-- **A check posted by May 1 is on time, even if it arrives later.**
+Law: ss. 605.0118(3) and 607.05032(3): "the check shall be deemed to have been received by the department as of the postmark date appearing on the envelope or package transmitting the check".
+Says: for each kind of business the fee with such a check equals the fee by May 1: $138.75 for a limited liability company, not $538.75.
+Why: the earlier version looked only at the day of arrival, which costs $400.
+Limits: the envelope must arrive; the rule is only for checks. -/
+theorem annualReport_postmark : (∀ k : Int, annualReport.run [k, 2] = annualReport.run [k, 0]) ∧ annualReport.run [0, 2] = 13875 := ⟨fun _ => rfl, by decide +kernel⟩
 
 /-! ## Official worked examples for the rules in the other Florida files -/
 
@@ -660,9 +729,9 @@ employees paid $3,000 four times, or $9,000, $9,000 and $6,000, have taxable wag
 Why: checks rules proved in other files against numbers computed by the state. The proofs show that code and formula agree; examples like these are evidence that the formula is the law's. -/
 theorem florida_official_examples :
     [18000000, 4067500, 500000, 250000000].map (fun x => deedOther.rule.run [x]) = [126000, 28490, 3500, 1750000] ∧
-    intangible.rule.run [15125000] = 30250 ∧ intangible.rule.run [min 15125000 15000000] = 30000 ∧ intangible.rule.run [15125000 * 100 / 200] = 15125 ∧
+    intangible.run [15125000, 0, 15125000, 0] = 30250 ∧ intangible.run [15125000, 0, 15000000, 0] = 30000 ∧ intangible.run [15125000, 0, 15125000, 15125000] = 15125 ∧
     salesTaxState.run [5045] = 303 ∧ 700000 - min 700000 surtaxItemLimit.value = 200000 ∧ 1200000 - min 1200000 surtaxItemLimit.value = 700000 ∧
-    apportionment.run [500000000, 800000000, 0, 27500000, 7500000, 12500000] = 462500 ∧
+    apportionment.run [500000000, 800000000, 0, 27500000, 7500000, 12500000, 0, 0, 0] = 462500 ∧
     [0, 300000, 600000, 900000].map (fun y => reemployment.run [300000, y, 2700]) = [300000, 300000, 100000, 0].map (fun w => halfUp.run [w * 2700, 100000]) ∧
     [reemployment.run [900000, 0, 2700], reemployment.run [900000, 900000, 2700], reemployment.run [600000, 1800000, 2700]] = [halfUp.run [700000 * 2700, 100000], 0, 0] := by decide +kernel
 
@@ -680,8 +749,8 @@ theorem filing_rates :
     tppNoReturn.rule.run [100000] = 25000 ∧ ([1, 7].map fun m => tppLate.rule.run [100000, m]) = [5000, 25000] ∧ tppOmitted.rule.run [100000] = 15000 := by decide +kernel
 
 def filingRules : List Rule :=
-  [interestFactor, interest, collectionFee.rule, installment, underpayment, estimatePenalty, estimateInterest, corpLateTax.rule, corpLate, rtLate, leased, stampLate.rule, grossLate.rule, levy, nonHomestead,
-   tppTax, tppNoReturn.rule, tppLate.rule, tppOmitted.rule, discountRate, discounted, plan, delinquency, annualReport]
+  [interestFactor, interest, collectionFee.rule, installment, underpayment, estimatePenalty, estimateInterest, corpLateOnTax, corpLate, rtLate, leased, stampLate.rule, grossLate.rule, levy, nonHomestead,
+   tppTax, tppNoReturn.rule, tppLateRule, tppOmitted.rule, discountRate, discounted, plan, delinquency, annualReport]
 def LateLeast.params (f : LateLeast) : List Param := [f.rate, f.ceiling, f.least, f.periodDays]
 /-- `nineDecimals` and `millageScale` are scales, not law; they are listed because the generated Go code names them. -/
 def filingParams : List Param :=

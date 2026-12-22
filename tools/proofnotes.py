@@ -15,7 +15,7 @@ EXPLAIN = ROOT / "explain/explain.json"
 PARTS = ("Law", "Says", "Why", "Limits", "Covers")
 FAMILIES = ("Flat", "PerUnit", "PerHundred", "Rated", "Late", "Included", "AtLeast", "IncludedBy", "LateLeast")
 ORDER = ["Lang", "Sound", "Rule", "Common", "Families", "Tables", "Library", "Federal/", "Florida/", "MiamiDade/", "Composite",
-         "Business/Sales", "Business/Estimates", "Business/Taxes", "Business/Payroll", "Business/Places", "Business/Plan", "Business/Correct", "Business/Cases", "Business/Days", "Business/Calendar"]
+         "Business/Sales", "Business/Estimates", "Business/Taxes", "Business/Payroll", "Business/Places", "Business/Plan", "Business/Correct", "Business/Cases", "Business/Freelancer", "Business/Days", "Business/Calendar"]
 
 def key(p):
     r = str(p.relative_to(SRC)).removesuffix(".lean")

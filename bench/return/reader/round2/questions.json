@@ -1,0 +1,192 @@
+[
+{
+"id": "otherPeriod",
+"group": "You",
+"question": "Is the return for anything other than the calendar year 2026?"
+},
+{
+"id": "notUsResident",
+"group": "You",
+"question": "Were you a nonresident or dual-status alien, or a resident of a US territory, at any time in 2026, or did any of your income come from a territory?"
+},
+{
+"id": "married",
+"group": "You",
+"question": "Were you married or in a registered domestic partnership on December 31, 2026?"
+},
+{
+"id": "spouseItemizes",
+"group": "You",
+"question": "Does your spouse itemize deductions on a separate return?"
+},
+{
+"id": "otherStatus",
+"group": "You",
+"question": "Do you file as head of household or as a qualifying surviving spouse?"
+},
+{
+"id": "dependent",
+"group": "You",
+"question": "Can someone else claim you as a dependent?"
+},
+{
+"id": "ownDependents",
+"group": "You",
+"question": "Do you have a child or another dependent?"
+},
+{
+"id": "senior",
+"group": "You",
+"question": "Were you born before January 2, 1962?"
+},
+{
+"id": "blind",
+"group": "You",
+"question": "Are you blind?"
+},
+{
+"id": "notSoleOwner",
+"group": "Your business",
+"question": "Is the business a partnership or a corporation, or is it taxed as one?"
+},
+{
+"id": "otherBusiness",
+"group": "Your business",
+"question": "Do you have a second business, a farm, or a share in a partnership or S corporation?"
+},
+{
+"id": "notActive",
+"group": "Your business",
+"question": "Is it a hobby, or a business in which you do not materially participate?"
+},
+{
+"id": "specialWork",
+"group": "Your business",
+"question": "Are you a minister, a member of a religious order, a church or statutory employee, a notary public or a public official, or is part of your pay exempt from self-employment tax, or do you use an optional method for it?"
+},
+{
+"id": "formerEmployer",
+"group": "Your business",
+"question": "Do you do the same work for a company that employed you in the last three years?"
+},
+{
+"id": "cooperative",
+"group": "Your business",
+"question": "Are you a patron of an agricultural or horticultural cooperative?"
+},
+{
+"id": "lossesCarried",
+"group": "Your business",
+"question": "Do you carry a loss from an earlier year into 2026?"
+},
+{
+"id": "foreign",
+"group": "Your business",
+"question": "Did you earn any of the income outside the United States, or pay foreign tax?"
+},
+{
+"id": "inventory",
+"group": "Your business",
+"question": "Do you make or resell goods and keep a stock of them?"
+},
+{
+"id": "specialIncome",
+"group": "Your business",
+"question": "Does a special tax rule apply to some of the income: tribal fishing rights, a long-term contract, gains on foreign currency, or averaging for farming and fishing?"
+},
+{
+"id": "receiptsWrong",
+"group": "Your totals",
+"question": "Does your total of gross receipts leave out anything you earned in 2026 (cash, crypto, work without a Form 1099), or include refunds to customers or money that belongs to another year?"
+},
+{
+"id": "expensesWrong",
+"group": "Your totals",
+"question": "Does your total of expenses include personal costs, private or commuting miles, meals in full, equipment that has to be depreciated, or anything twice? Or is a cost missing that you want to deduct, such as a home office?"
+},
+{
+"id": "paymentsWrong",
+"group": "Your totals",
+"question": "Does your total of estimated tax include state tax or payments made together with a former spouse? Or did you pay in another way that is missing, such as with a request for more time, or by leaving a refund from 2025 with the IRS?"
+},
+{
+"id": "wages",
+"group": "Other income",
+"question": "Did you have wages, tips or other pay from a job in 2026?"
+},
+{
+"id": "investments",
+"group": "Other income",
+"question": "Did you have interest, dividends, or gains or losses from selling anything, digital assets included?"
+},
+{
+"id": "otherIncome",
+"group": "Other income",
+"question": "Did you have any other income, taxed or not: rent, a pension, a withdrawal or rollover from a retirement account, Social Security, unemployment pay, alimony, prizes, cancelled debt?"
+},
+{
+"id": "itemizes",
+"group": "Deductions and credits",
+"question": "Do you want to itemize deductions (mortgage interest, state taxes, medical costs) or claim a disaster loss?"
+},
+{
+"id": "charity",
+"group": "Deductions and credits",
+"question": "Did you give money to charity that you want to deduct?"
+},
+{
+"id": "healthInsurance",
+"group": "Deductions and credits",
+"question": "Did you pay for your own health insurance?"
+},
+{
+"id": "marketplace",
+"group": "Deductions and credits",
+"question": "Did you have health insurance from the Marketplace (HealthCare.gov or a state exchange)?"
+},
+{
+"id": "retirement",
+"group": "Deductions and credits",
+"question": "Did you pay, or will you pay, into a retirement plan or an IRA for 2026?"
+},
+{
+"id": "otherAdjustments",
+"group": "Deductions and credits",
+"question": "Do you want to deduct anything else: a health savings account, student loan interest, alimony paid, an early withdrawal penalty, teaching supplies, a military move, travel as a reservist, repaid benefits, costs from an estate or trust, or anything else on Schedule 1?"
+},
+{
+"id": "tips",
+"group": "Deductions and credits",
+"question": "Did your customers pay you tips?"
+},
+{
+"id": "overtime",
+"group": "Deductions and credits",
+"question": "Was any overtime pay reported to you on a Form 1099?"
+},
+{
+"id": "carLoan",
+"group": "Deductions and credits",
+"question": "Did you pay interest on a loan for a new car?"
+},
+{
+"id": "credits",
+"group": "Deductions and credits",
+"question": "Do you want to claim another credit: education, child care, energy, electric vehicle, adoption, retirement savings, business credits?"
+},
+{
+"id": "otherTaxes",
+"group": "Other taxes and payments",
+"question": "Do you owe another tax: for a household employee, an early withdrawal from a retirement or health account, the repayment of a credit, interest on a long-term contract, or anything else on Schedule 2?"
+},
+{
+"id": "minimumTaxItems",
+"group": "Other taxes and payments",
+"question": "Did you exercise incentive stock options, or have other items for the alternative minimum tax?"
+},
+{
+"id": "withheld",
+"group": "Other taxes and payments",
+"question": "Did anyone withhold federal income tax from a payment to you?"
+}
+]

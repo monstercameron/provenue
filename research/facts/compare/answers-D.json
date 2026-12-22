@@ -1,0 +1,1364 @@
+[
+  {
+    "id": "TrustFundRecoveryPenalty",
+    "what": "The responsibility flag does not test the honorary nonprofit board exception.",
+    "done": "condition"
+  },
+  {
+    "id": "AccuracyOrFraudPenalty",
+    "what": "The fraud selection omits the rebuttable whole-underpayment presumption and spouse limitation.",
+    "done": "condition"
+  },
+  {
+    "id": "AccuracyOrFraudPenalty",
+    "what": "One selected rate does not rule out a conflicting reportable transaction penalty.",
+    "done": "condition"
+  },
+  {
+    "id": "AccuracyOrFraudPenalty",
+    "what": "Eligible reasonable cause and good faith can remove accuracy liability.",
+    "done": "condition"
+  },
+  {
+    "id": "IsSubstantialUnderstatement",
+    "what": "The subtraction prompt ignores rebates and reportable transaction items.",
+    "done": "input"
+  },
+  {
+    "id": "IsSubstantialUnderstatement",
+    "what": "The C corporation choice applies the corporate floor to a personal holding company.",
+    "done": "input"
+  },
+  {
+    "id": "IsSubstantialUnderstatement",
+    "what": "The special energy credit percentage appears only in a proof comment.",
+    "done": "input"
+  },
+  {
+    "id": "IsSubstantialUnderstatement",
+    "what": "Disclosure alone does not qualify an item for exclusion.",
+    "done": "condition"
+  },
+  {
+    "id": "BadCheckPenalty",
+    "what": "Only the description mentions reasonable belief that the payment would clear.",
+    "done": "condition"
+  },
+  {
+    "id": "ExcessiveRefundClaimPenalty",
+    "what": "The scope omits employment tax and credit claims.",
+    "done": "condition"
+  },
+  {
+    "id": "ExcessiveRefundClaimPenalty",
+    "what": "The overlap exclusion appears only in prose.",
+    "done": "condition"
+  },
+  {
+    "id": "ExcessiveRefundClaimPenalty",
+    "what": "The reasonable cause explanation omits the economic substance exception.",
+    "done": "condition"
+  },
+  {
+    "id": "RetirementPlanExciseTax",
+    "what": "The year-end figure omits the carryover, return and defined-benefit election rules.",
+    "done": "condition"
+  },
+  {
+    "id": "RetirementPlanExciseTax",
+    "what": "The failure labels do not establish qualified plan status, funding coverage or a qualifying reversion.",
+    "done": "condition"
+  },
+  {
+    "id": "RetirementPlanExciseTax",
+    "what": "The proof alone states the correction deadlines.",
+    "done": "condition"
+  },
+  {
+    "id": "RetirementPlanExciseTax",
+    "what": "The reversion choices miss bankruptcy liquidation and replacement plan qualification.",
+    "done": "condition"
+  },
+  {
+    "id": "ExcessParachutePayment",
+    "what": "The proof assumes aggregated payments suffice even when base allocations or reasonable compensation differ by payment.",
+    "done": "input"
+  },
+  {
+    "id": "ExcessParachutePayment",
+    "what": "The present value prompt omits property valuation and discount conventions.",
+    "done": "condition"
+  },
+  {
+    "id": "ExcessParachutePayment",
+    "what": "The rule lacks disqualified person, securities violation and recent agreement tests.",
+    "done": "condition"
+  },
+  {
+    "id": "ExcessParachutePayment",
+    "what": "Qualifying future services and qualified retirement payments may be included.",
+    "done": "condition"
+  },
+  {
+    "id": "ExcessParachutePayment",
+    "what": "A private shareholder vote is insufficient without adequate disclosure.",
+    "done": "condition"
+  },
+  {
+    "id": "GoldenParachuteTax",
+    "what": "The shared calculation aggregates payments without checking allocation.",
+    "done": "input"
+  },
+  {
+    "id": "GoldenParachuteTax",
+    "what": "Eligibility and exclusions for covered change payments are incomplete.",
+    "done": "condition"
+  },
+  {
+    "id": "GoldenParachuteTax",
+    "what": "The description says to withhold without a wage test.",
+    "done": "condition"
+  },
+  {
+    "id": "FoundationInvestmentIncomeTax",
+    "what": "The rate can reach exempt operating foundations that owe nothing.",
+    "done": "condition"
+  },
+  {
+    "id": "FoundationInvestmentIncomeTax",
+    "what": "Taxable foundations need a comparison with income tax.",
+    "done": "none",
+    "why": "Taxable foundations need a separate section 4940(b) calculation including hypothetical section 511 tax, outside the exempt foundation rule and uncommon for ordinary employers."
+  },
+  {
+    "id": "SelfDealingTax",
+    "what": "The participant condition omits the knowledge requirement for government officials.",
+    "done": "condition"
+  },
+  {
+    "id": "ExcessBenefitTax",
+    "what": "A simple value difference overlooks compensation intent and full-payment cases.",
+    "done": "condition"
+  },
+  {
+    "id": "ExcessBenefitTax",
+    "what": "The charity and insider description omits the statutory lookback and private foundation exclusion.",
+    "done": "condition"
+  },
+  {
+    "id": "ExcessBenefitManagerTax",
+    "what": "Manager liability requires first-tier tax on a disqualified person.",
+    "done": "condition"
+  },
+  {
+    "id": "ExcessBenefitManagerTax",
+    "what": "Knowing participation appears only in the description.",
+    "done": "condition"
+  },
+  {
+    "id": "ExcessBenefitManagerTax",
+    "what": "The manager tax survives a nonwillful failure with reasonable cause.",
+    "done": "input"
+  },
+  {
+    "id": "ExemptOrganizationExecutivePayTax",
+    "what": "Vesting is mentioned only in proof notes and the pay input omits related employers.",
+    "done": "condition"
+  },
+  {
+    "id": "ExemptOrganizationExecutivePayTax",
+    "what": "Covered employer and employee status appear only in prose.",
+    "done": "condition"
+  },
+  {
+    "id": "ExemptOrganizationExecutivePayTax",
+    "what": "The pay input does not remove medical, veterinary, Roth and deduction-barred amounts or excluded separation payments.",
+    "done": "condition"
+  },
+  {
+    "id": "ExemptOrganizationExciseTax",
+    "what": "The amount input omits both lobbying limits and the greater excess test.",
+    "done": "condition"
+  },
+  {
+    "id": "ExemptOrganizationExciseTax",
+    "what": "The undistributed income choice omits measurement timing, operating status and corrected error relief.",
+    "done": "condition"
+  },
+  {
+    "id": "ExemptOrganizationExciseTax",
+    "what": "The holdings choice omits maximum holdings, ownership limits and disposal relief.",
+    "done": "condition"
+  },
+  {
+    "id": "ExemptOrganizationExciseTax",
+    "what": "Any donor benefit can be selected without the incidental benefit and prior-tax checks.",
+    "done": "condition"
+  },
+  {
+    "id": "ExemptOrganizationExciseTax",
+    "what": "Loss of exemption does not establish eligibility for the lobbying tax.",
+    "done": "condition"
+  },
+  {
+    "id": "ExemptOrganizationExciseTax",
+    "what": "Program-related investments can escape the jeopardy tax.",
+    "done": "condition"
+  },
+  {
+    "id": "ExemptOrganizationExciseTax",
+    "what": "Qualifying grants may escape the expenditure tax.",
+    "done": "condition"
+  },
+  {
+    "id": "ExemptOrganizationExciseTax",
+    "what": "Political spending can be counted again as a taxable expenditure or excess benefit.",
+    "done": "condition"
+  },
+  {
+    "id": "ExemptOrganizationExciseTax",
+    "what": "Donor-advised distributions depend on the recipient.",
+    "done": "condition"
+  },
+  {
+    "id": "InsiderStockCompensationTax",
+    "what": "The compensation value lacks option valuation, reimbursement and restriction rules.",
+    "done": "condition"
+  },
+  {
+    "id": "InsiderStockCompensationTax",
+    "what": "Insider and shareholder gain tests appear only in the description.",
+    "done": "condition"
+  },
+  {
+    "id": "InsiderStockCompensationTax",
+    "what": "The input omits family holdings, timing and recognized disposition or plan exclusions.",
+    "done": "condition"
+  },
+  {
+    "id": "StructuredSettlementFactoringTax",
+    "what": "The description presumes qualifying structured settlement rights.",
+    "done": "condition"
+  },
+  {
+    "id": "StructuredSettlementFactoringTax",
+    "what": "Certain security interests and subsequent transfers are excluded.",
+    "done": "condition"
+  },
+  {
+    "id": "CobraFailureTax",
+    "what": "The examination flag omits the period under examination.",
+    "done": "condition"
+  },
+  {
+    "id": "CobraFailureTax",
+    "what": "Loss of coverage alone does not establish a qualified beneficiary or event.",
+    "done": "condition"
+  },
+  {
+    "id": "CobraFailureTax",
+    "what": "The cure prompt omits nonwillfulness and the constructive discovery date.",
+    "done": "condition"
+  },
+  {
+    "id": "CobraFailureTax",
+    "what": "The calculation charges a small employer even for a new event outside federal continuation coverage.",
+    "done": "input"
+  },
+  {
+    "id": "HealthPlanFailureTax",
+    "what": "The examination minimum applies to an excused church plan failure.",
+    "done": "input"
+  },
+  {
+    "id": "HealthPlanFailureTax",
+    "what": "The description assumes a covered plan violation.",
+    "done": "condition"
+  },
+  {
+    "id": "HealthPlanFailureTax",
+    "what": "The cure prompt lacks retroactive restoration, discovery timing and the church correction period.",
+    "done": "condition"
+  },
+  {
+    "id": "HealthPlanFailureTax",
+    "what": "The proof mentions insured small employer exceptions without testing them.",
+    "done": "condition"
+  },
+  {
+    "id": "HealthPlanFailureTax",
+    "what": "A discretionary waiver can reduce the tax.",
+    "done": "input"
+  },
+  {
+    "id": "HealthPlanFailureTax",
+    "what": "Small plans and excepted benefits can be outside chapter 100.",
+    "done": "condition"
+  },
+  {
+    "id": "HealthPlanFailureYearLimit",
+    "what": "The cost prompt omits predecessor costs and amounts incurred.",
+    "done": "input"
+  },
+  {
+    "id": "HealthPlanFailureYearLimit",
+    "what": "Only prose restricts the cap to reasonable cause without willful neglect.",
+    "done": "condition"
+  },
+  {
+    "id": "PensionDistributionWithheld",
+    "what": "The choices do not establish a designated distribution.",
+    "done": "condition"
+  },
+  {
+    "id": "PensionDistributionWithheld",
+    "what": "The description and proof discuss elections beyond the available payout choices.",
+    "done": "input"
+  },
+  {
+    "id": "PensionDistributionWithheld",
+    "what": "The taxable amount alone omits foreign withholding and the property limit.",
+    "done": "condition"
+  },
+  {
+    "id": "PensionDistributionWithheld",
+    "what": "The no-withholding choice still works without a taxpayer identification number.",
+    "done": "input"
+  },
+  {
+    "id": "RailroadTier1Employee",
+    "what": "The proof distinguishes railroad compensation but the inputs ask for Social Security wages.",
+    "done": "input"
+  },
+  {
+    "id": "RailroadTier1Employee",
+    "what": "The history omits qualifying predecessors and common paymasters.",
+    "done": "input"
+  },
+  {
+    "id": "RailroadTier1Employer",
+    "what": "The proof distinguishes railroad compensation but the inputs ask for Social Security wages.",
+    "done": "input"
+  },
+  {
+    "id": "RailroadTier1Employer",
+    "what": "The history omits qualifying predecessors and common paymasters.",
+    "done": "input"
+  },
+  {
+    "id": "RailroadTier2",
+    "what": "The rule has no year input and applies the 2026 base and rates to any paycheck, although the 2027 base is $142,800.",
+    "done": "input"
+  },
+  {
+    "id": "RailroadTier2",
+    "what": "Nothing says that stock options are outside railroad compensation or that related railroads under a common paymaster share the base.",
+    "done": "condition"
+  },
+  {
+    "id": "HouseholdWagesTaxable",
+    "what": "Family members and under-18 student workers are excluded from Social Security and Medicare, and the rule returns their wages as taxable.",
+    "done": "condition"
+  },
+  {
+    "id": "HouseholdWagesTaxable",
+    "what": "The 2027 threshold of $3,100 is absent, so wages of $3,000 to $3,099 paid in 2027 are wrongly reported as taxable.",
+    "done": "input"
+  },
+  {
+    "id": "HouseholdWagesTaxable",
+    "what": "Noncash pay is excluded and the nearest-dollar election is nowhere in the rule.",
+    "done": "condition"
+  },
+  {
+    "id": "HouseholdWagesTaxable",
+    "what": "That the worker is a household employee doing domestic work in a private home is only in the description.",
+    "done": "condition"
+  },
+  {
+    "id": "HouseholdOwesFuta",
+    "what": "Wages of family members do not count for FUTA and nothing tells the user to leave them out of the quarterly total.",
+    "done": "condition"
+  },
+  {
+    "id": "HouseholdOwesFuta",
+    "what": "The kind of service and the fact that household status does not cover other workers are stated only in part or in the description.",
+    "done": "condition"
+  },
+  {
+    "id": "SmallInsuranceCompanyTax",
+    "what": "There is no year input, so a 2027 insurer with premiums between $2,900,000 and $3,000,000 is taxed on all taxable income instead of investment income.",
+    "done": "input"
+  },
+  {
+    "id": "SmallInsuranceCompanyTax",
+    "what": "The diversification test is one yes/no question and its terms, including the controlled-group premium pooling, are not stated.",
+    "done": "condition"
+  },
+  {
+    "id": "SmallInsuranceCompanyTax",
+    "what": "The continuing election and the bar on loss carryovers appear nowhere.",
+    "done": "condition"
+  },
+  {
+    "id": "ImputedUnderpayment",
+    "what": "A partnership that elected out or pushed the adjustments out owes nothing, and the rule computes a payment without saying so.",
+    "done": "condition"
+  },
+  {
+    "id": "ImputedUnderpayment",
+    "what": "The netting limits and modifications that change the inputs are not stated.",
+    "done": "condition"
+  },
+  {
+    "id": "ImputedUnderpayment",
+    "what": "That this applies to a centralized-regime audit is only in the title and description.",
+    "done": "condition"
+  },
+  {
+    "id": "NetBaseYearIncome",
+    "what": "The section 444 election and the definition of applicable payments are only in descriptions.",
+    "done": "condition"
+  },
+  {
+    "id": "NetBaseYearIncome",
+    "what": "Guaranteed payments, dividends and sale gains are not excluded from the owner payments, and credits and tax-exempt income are not excluded from net income.",
+    "done": "condition"
+  },
+  {
+    "id": "NetBaseYearIncome",
+    "what": "Short base years, a new S corporation that was a C corporation, and ignoring owner-level limits are not handled.",
+    "done": "none",
+    "why": "Short years and conversions from C corporations require separate base-year preparation. This calculation takes prepared full-year amounts."
+  },
+  {
+    "id": "BranchProfitsTax",
+    "what": "The treaty rate is accepted without any qualified-residence test.",
+    "done": "condition"
+  },
+  {
+    "id": "BranchProfitsTax",
+    "what": "The excluded classes of earnings and international organizations are not mentioned.",
+    "done": "condition"
+  },
+  {
+    "id": "BranchProfitsTax",
+    "what": "Foreign status and treaty qualification are only in the description and input text.",
+    "done": "condition"
+  },
+  {
+    "id": "ForeignTransportationIncomeTax",
+    "what": "The reciprocal exemption and the effectively-connected exclusion are only in the description.",
+    "done": "condition"
+  },
+  {
+    "id": "ForeignTransportationIncomeTax",
+    "what": "The conditions that decide the exemption and effective connection are not stated.",
+    "done": "condition"
+  },
+  {
+    "id": "ForeignTransportationIncomeTax",
+    "what": "Who pays is only in the description.",
+    "done": "condition"
+  },
+  {
+    "id": "ReitDistributionTax",
+    "what": "The ordinary-loss reduction of capital gain, the excluded part of ordinary income, deficiency dividends and the prior-year excess are missing.",
+    "done": "input"
+  },
+  {
+    "id": "ReitDistributionTax",
+    "what": "What counts as distributed and as ordinary income is only loosely described.",
+    "done": "condition"
+  },
+  {
+    "id": "FundDistributionTax",
+    "what": "A fund exempt because of who holds its shares is still charged.",
+    "done": "condition"
+  },
+  {
+    "id": "FundDistributionTax",
+    "what": "The capital gain period, loss offset, elections and carryover of excess distributions are missing.",
+    "done": "input"
+  },
+  {
+    "id": "FundDistributionTax",
+    "what": "What counts as distributed and as ordinary income is only loosely described.",
+    "done": "condition"
+  },
+  {
+    "id": "ForeignProcurementTax",
+    "what": "The tests that make a payment taxable are only in the description.",
+    "done": "condition"
+  },
+  {
+    "id": "ForeignProcurementTax",
+    "what": "The common exemptions, above all simplified purchases, are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "ForeignProcurementTax",
+    "what": "Allocating a mixed contract and the rules for where goods and services come from are not stated.",
+    "done": "input"
+  },
+  {
+    "id": "MerchandiseProcessingFee",
+    "what": "Goods exempt from the fee (USMCA, listed beneficiary countries, de minimis and most mail) are charged, at least the minimum fee.",
+    "done": "input"
+  },
+  {
+    "id": "MerchandiseProcessingFee",
+    "what": "The special cases of value, manual filing, express hubs and monthly entries are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "MerchandiseProcessingFee",
+    "what": "That this is for formal entries is only in the title and description.",
+    "done": "condition"
+  },
+  {
+    "id": "InformalEntryFee",
+    "what": "Goods exempt from the fee are charged the flat fee.",
+    "done": "input"
+  },
+  {
+    "id": "InformalEntryFee",
+    "what": "The manual-category and chapter 98 rules are not stated.",
+    "done": "condition"
+  },
+  {
+    "id": "InformalEntryFee",
+    "what": "That this is for informal entries is only in the title and description.",
+    "done": "condition"
+  },
+  {
+    "id": "SmallEmployerHealthCredit",
+    "what": "A tax-exempt employer's credit is not capped at its payroll taxes, so it can be overstated.",
+    "done": "input"
+  },
+  {
+    "id": "SmallEmployerHealthCredit",
+    "what": "The 2027 wage benchmark is missing.",
+    "done": "input"
+  },
+  {
+    "id": "SmallEmployerHealthCredit",
+    "what": "The contribution, marketplace and two-year conditions are only in the description.",
+    "done": "condition"
+  },
+  {
+    "id": "SmallEmployerHealthCredit",
+    "what": "How to count employees and wages is only partly described.",
+    "done": "condition"
+  },
+  {
+    "id": "SmallEmployerHealthCredit",
+    "what": "The net-of-subsidy limit and the exclusion of cafeteria-plan salary reductions are missing.",
+    "done": "input"
+  },
+  {
+    "id": "PensionStartupCredit",
+    "what": "With no eligible non-highly-compensated employee the rule still grants the $500 floor.",
+    "done": "formula"
+  },
+  {
+    "id": "PensionStartupCredit",
+    "what": "A business that replaces an existing plan, or uses an arrangement that does not qualify, is still given the credit.",
+    "done": "condition"
+  },
+  {
+    "id": "PensionStartupCredit",
+    "what": "The three-year limit and what counts as a cost are only in descriptions.",
+    "done": "condition"
+  },
+  {
+    "id": "PensionStartupCredit",
+    "what": "The size conditions are only in the description, although the formula gives zero above 100.",
+    "done": "condition"
+  },
+  {
+    "id": "PensionStartupCredit",
+    "what": "Aggregation, the lost deduction and the election out are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "PensionContributionCredit",
+    "what": "The wage cutoff is only a sentence, with the outdated $100,000, so a contribution for a highly paid employee earns a credit.",
+    "done": "input"
+  },
+  {
+    "id": "PensionContributionCredit",
+    "what": "A successor or replaced plan is still given the credit.",
+    "done": "condition"
+  },
+  {
+    "id": "PensionContributionCredit",
+    "what": "The type of plan and contribution and the wage definition are only in descriptions or missing.",
+    "done": "condition"
+  },
+  {
+    "id": "PensionContributionCredit",
+    "what": "Aggregation, the lost deduction and the election out are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "PaidLeaveCredit",
+    "what": "The policy and employee eligibility rules are missing or only in the description, so a credit is computed for ineligible employers and employees.",
+    "done": "condition"
+  },
+  {
+    "id": "PaidLeaveCredit",
+    "what": "The leave limits and purposes are only in the description or missing.",
+    "done": "condition"
+  },
+  {
+    "id": "PaidLeaveCredit",
+    "what": "Mandated leave and double-credit exclusions are not enforced.",
+    "done": "condition"
+  },
+  {
+    "id": "PaidLeaveCredit",
+    "what": "Terms of the insurance alternative, aggregation and noninterference are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "PaidLeaveCredit",
+    "what": "The two-week minimum and its part-time proration are not stated.",
+    "done": "condition"
+  },
+  {
+    "id": "ChildCareCredit",
+    "what": "The smallBusiness answer is not defined: the receipts ceiling and five-year test are absent.",
+    "done": "condition"
+  },
+  {
+    "id": "ChildCareCredit",
+    "what": "The 2027 caps of $515,943.67 and $619,132.40 and the $33 million ceiling are missing.",
+    "done": "input"
+  },
+  {
+    "id": "ChildCareCredit",
+    "what": "The facility and referral qualification tests are not stated.",
+    "done": "condition"
+  },
+  {
+    "id": "ChildCareCredit",
+    "what": "Limits, recapture, double-benefit and aggregation rules are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "MilitaryDifferentialPayCredit",
+    "what": "A recently hired employee's differential pay is given the credit.",
+    "done": "condition"
+  },
+  {
+    "id": "MilitaryDifferentialPayCredit",
+    "what": "What a differential payment is appears only in the description.",
+    "done": "condition"
+  },
+  {
+    "id": "MilitaryDifferentialPayCredit",
+    "what": "The disqualification for violating service members' rights, aggregation and coordination are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "ResearchCredit",
+    "what": "Whether spending is qualified research is nowhere tested or stated beyond the word qualified.",
+    "done": "condition"
+  },
+  {
+    "id": "ResearchCredit",
+    "what": "What counts as expense and as receipts is not stated.",
+    "done": "condition"
+  },
+  {
+    "id": "ResearchCredit",
+    "what": "The historic and start-up fixed-base computations are left to the user.",
+    "done": "none",
+    "why": "The fixed-base percentage remains a prepared input. Reconstructing historic receipts and the startup schedule requires a separate multiyear calculation."
+  },
+  {
+    "id": "ResearchCredit",
+    "what": "Aggregation of a controlled group is missing.",
+    "done": "condition"
+  },
+  {
+    "id": "ResearchCredit",
+    "what": "The section 280C choice is only in the description.",
+    "done": "condition"
+  },
+  {
+    "id": "ResearchCreditSimplified",
+    "what": "Whether spending is qualified research is nowhere tested or stated beyond the word qualified.",
+    "done": "condition"
+  },
+  {
+    "id": "ResearchCreditSimplified",
+    "what": "What counts as expense is not stated.",
+    "done": "condition"
+  },
+  {
+    "id": "ResearchCreditSimplified",
+    "what": "The election, consistency, short-year and group rules are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "ResearchCreditSimplified",
+    "what": "The section 280C choice is only in the description.",
+    "done": "condition"
+  },
+  {
+    "id": "CharitableDeductionAfterFloor",
+    "what": "Itemizing, qualification and the written acknowledgment are only in descriptions or missing.",
+    "done": "condition"
+  },
+  {
+    "id": "CharitableDeductionAfterFloor",
+    "what": "The effect of the floor on carryovers is not handled.",
+    "done": "none",
+    "why": "Carryovers when percentage limits also bind need a separate multiyear gift calculation. This rule computes only the current floor."
+  },
+  {
+    "id": "AviationFuelTax",
+    "what": "There is no choice for ordinary kerosene not fueled directly from a terminal, so the reduced rate is applied without the delivery test.",
+    "done": "input"
+  },
+  {
+    "id": "AviationFuelTax",
+    "what": "The tests and exclusions of the fractional surtax are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "AviationFuelTax",
+    "what": "The taxable event and exempt transfers are not stated.",
+    "done": "condition"
+  },
+  {
+    "id": "AlternativeFuelTax",
+    "what": "The taxable use and the no-prior-tax test are only in the description or missing.",
+    "done": "condition"
+  },
+  {
+    "id": "AlternativeFuelTax",
+    "what": "Exempt uses are charged the full tax.",
+    "done": "input"
+  },
+  {
+    "id": "AlternativeFuelTax",
+    "what": "The 9.15 and 11.3 cent partially exempt fuels are missing.",
+    "done": "input"
+  },
+  {
+    "id": "InlandWaterwayFuelTax",
+    "what": "The statutory exemptions are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "InlandWaterwayFuelTax",
+    "what": "The listed-waterway and commercial-use tests are only in the description.",
+    "done": "condition"
+  },
+  {
+    "id": "HeavyVehicleAnnualTax",
+    "what": "Suspended and exempt vehicles are charged the full tax with no warning.",
+    "done": "condition"
+  },
+  {
+    "id": "HeavyVehicleAnnualTax",
+    "what": "Public-highway use and weight definition are only in descriptions.",
+    "done": "condition"
+  },
+  {
+    "id": "HeavyVehicleAnnualTax",
+    "what": "Weight registration, prior payment and shortened periods are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "HeavyVehicleUseTax",
+    "what": "Suspension is only in the description, so a suspended vehicle is taxed.",
+    "done": "input"
+  },
+  {
+    "id": "HeavyVehicleUseTax",
+    "what": "Exempt vehicles are charged.",
+    "done": "condition"
+  },
+  {
+    "id": "HeavyVehicleUseTax",
+    "what": "Shortened periods and tax already paid are not handled.",
+    "done": "input"
+  },
+  {
+    "id": "HeavyVehicleUseTax",
+    "what": "Weight increases and loss of suspension are not computed.",
+    "done": "none",
+    "why": "A midperiod weight increase needs a separate incremental calculation. Loss of suspension uses the existing first-use period, now with actual mileage."
+  },
+  {
+    "id": "HeavyVehicleUseTax",
+    "what": "Weight registration, farm tests and mileage of prior owners are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "HeavyVehicleUseTax",
+    "what": "Public-highway use is only in the description.",
+    "done": "condition"
+  },
+  {
+    "id": "HeavyTruckRetailTax",
+    "what": "Lighter vehicles are excluded only in the description and are taxed if entered.",
+    "done": "condition"
+  },
+  {
+    "id": "HeavyTruckRetailTax",
+    "what": "Exempt articles and the tractor weight test are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "HeavyTruckRetailTax",
+    "what": "The price definition and presumed markup are missing.",
+    "done": "input"
+  },
+  {
+    "id": "HeavyTruckRetailTax",
+    "what": "Deemed sales and the repair safe harbour are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "HeavyTruckPartsTax",
+    "what": "The six-month window, vehicle test and replacement-part exception are only in the description.",
+    "done": "condition"
+  },
+  {
+    "id": "HeavyTruckPartsTax",
+    "what": "The weight limits and exempt articles are not stated for parts.",
+    "done": "condition"
+  },
+  {
+    "id": "HeavyTruckPartsTax",
+    "what": "When the six months start is not stated.",
+    "done": "condition"
+  },
+  {
+    "id": "HighwayTireTax",
+    "what": "The tire definitions are only in the description and choice labels.",
+    "done": "condition"
+  },
+  {
+    "id": "HighwayTireTax",
+    "what": "Exemptions and deemed sales are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "GasGuzzlerTax",
+    "what": "Which vehicles are covered is only in the description.",
+    "done": "condition"
+  },
+  {
+    "id": "GasGuzzlerTax",
+    "what": "The emergency vehicle exemption and lengthening rule are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "AirTicketTax",
+    "what": "The 2027 segment charge is missing.",
+    "done": "input"
+  },
+  {
+    "id": "AirTicketTax",
+    "what": "Small charter and other exempt flights are taxed.",
+    "done": "condition"
+  },
+  {
+    "id": "AirTicketTax",
+    "what": "Partly foreign or over-ocean flights cannot be computed correctly.",
+    "done": "condition"
+  },
+  {
+    "id": "AirTicketTax",
+    "what": "The rural airport test is only mentioned in the description.",
+    "done": "condition"
+  },
+  {
+    "id": "AirTicketTax",
+    "what": "What is domestic is only in the description and input label.",
+    "done": "condition"
+  },
+  {
+    "id": "AirTicketTax",
+    "what": "What goes into the fare and segment count is not stated.",
+    "done": "condition"
+  },
+  {
+    "id": "InternationalAirTax",
+    "what": "The 2027 charges are missing.",
+    "done": "input"
+  },
+  {
+    "id": "InternationalAirTax",
+    "what": "Exempt flights are charged.",
+    "done": "condition"
+  },
+  {
+    "id": "InternationalAirTax",
+    "what": "Scope is only partly in the description.",
+    "done": "condition"
+  },
+  {
+    "id": "AirCargoTax",
+    "what": "No exemption or exclusion is stated.",
+    "done": "condition"
+  },
+  {
+    "id": "AirCargoTax",
+    "what": "What goes into the amount paid is not stated.",
+    "done": "condition"
+  },
+  {
+    "id": "AirCargoTax",
+    "what": "Scope is only in the description.",
+    "done": "condition"
+  },
+  {
+    "id": "LocalTelephoneTax",
+    "what": "The service definition is only in the description and input label.",
+    "done": "condition"
+  },
+  {
+    "id": "LocalTelephoneTax",
+    "what": "Exempt customers and excluded charges are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "LocalTelephoneTax",
+    "what": "Grouping and prepaid cards are not handled.",
+    "done": "input"
+  },
+  {
+    "id": "IndoorTanningTax",
+    "what": "Gyms with included tanning are exempt and nothing says so.",
+    "done": "condition"
+  },
+  {
+    "id": "IndoorTanningTax",
+    "what": "The service definition and medical exclusion are not stated.",
+    "done": "condition"
+  },
+  {
+    "id": "IndoorTanningTax",
+    "what": "Membership fees and bundle allocation are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "IndoorTanningTax",
+    "what": "Free services, rewards and gift cards are not stated.",
+    "done": "condition"
+  },
+  {
+    "id": "IndoorTanningTaxIncluded",
+    "what": "Gyms with included tanning are exempt and nothing says so.",
+    "done": "condition"
+  },
+  {
+    "id": "IndoorTanningTaxIncluded",
+    "what": "The service definition and medical exclusion are not stated.",
+    "done": "condition"
+  },
+  {
+    "id": "IndoorTanningTaxIncluded",
+    "what": "Membership fees and bundle allocation are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "IndoorTanningTaxIncluded",
+    "what": "Free services, rewards and gift cards are not stated.",
+    "done": "condition"
+  },
+  {
+    "id": "CoalTax",
+    "what": "Lignite is excluded only in the description and is taxed if entered.",
+    "done": "condition"
+  },
+  {
+    "id": "CoalTax",
+    "what": "Exempt exports and uses and blend rules are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "CoalTax",
+    "what": "The weight and price adjustments are not stated.",
+    "done": "condition"
+  },
+  {
+    "id": "CoalTax",
+    "what": "Producer and mine definitions are only in the description.",
+    "done": "condition"
+  },
+  {
+    "id": "VaccineTax",
+    "what": "Which vaccines are taxable is not stated beyond the word taxable.",
+    "done": "condition"
+  },
+  {
+    "id": "VaccineTax",
+    "what": "Own use and prior tax are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "VaccineTax",
+    "what": "Returns, refunds and fractional doses are not handled.",
+    "done": "none",
+    "why": "Return and destruction relief is a separate abatement, credit or refund. The sale rule does not handle fractional-dose adjustments."
+  },
+  {
+    "id": "SuperfundPetroleumTax",
+    "what": "Prior tax and on-premises use, which remove the charge, are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "SuperfundPetroleumTax",
+    "what": "Events and definitions are only partly in the description.",
+    "done": "condition"
+  },
+  {
+    "id": "SuperfundChemicalTax",
+    "what": "The fuel, fertilizer and export exemptions are only in the description, animal feed is missing.",
+    "done": "input"
+  },
+  {
+    "id": "SuperfundChemicalTax",
+    "what": "Most exemptions, deferrals and deemed sales are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "SuperfundChemicalTax",
+    "what": "Who pays is only in the description.",
+    "done": "condition"
+  },
+  {
+    "id": "OzoneChemicalTax",
+    "what": "Recycled and feedstock exemptions are only in the description.",
+    "done": "condition"
+  },
+  {
+    "id": "OzoneChemicalTax",
+    "what": "The other exemptions and the mixture rule are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "OzoneChemicalTax",
+    "what": "Who pays is only in the description.",
+    "done": "condition"
+  },
+  {
+    "id": "OzoneImportedProductTax",
+    "what": "The 1% fallback is only allowed without weights, and the table-weight condition is missing from the text.",
+    "done": "condition"
+  },
+  {
+    "id": "OzoneImportedProductTax",
+    "what": "The scope is only in the description.",
+    "done": "condition"
+  },
+  {
+    "id": "OzoneImportedProductTax",
+    "what": "Reliefs, value exclusions and elections are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "SportFishingArcheryTax",
+    "what": "The general manufacturers' excise exemptions are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "SportFishingArcheryTax",
+    "what": "Related-person rules, exclusions and included parts are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "SportFishingArcheryTax",
+    "what": "Scope is only in the description and choice labels.",
+    "done": "condition"
+  },
+  {
+    "id": "FishingRodTax",
+    "what": "The general manufacturers' excise exemptions are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "FishingRodTax",
+    "what": "Accessories in the price and component parts are not stated.",
+    "done": "condition"
+  },
+  {
+    "id": "FishingRodTax",
+    "what": "The related-person rules are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "FishingRodTax",
+    "what": "Who pays is only in the description.",
+    "done": "condition"
+  },
+  {
+    "id": "ArrowShaftTax",
+    "what": "The 2027 rate of 67 cents is missing.",
+    "done": "input"
+  },
+  {
+    "id": "ArrowShaftTax",
+    "what": "Which shafts are taxable, including the wood-shaft exemption, is not stated.",
+    "done": "condition"
+  },
+  {
+    "id": "FirearmsAmmunitionTax",
+    "what": "NFA firearms such as short-barreled rifles and suppressors are exempt and the rule charges them.",
+    "done": "condition"
+  },
+  {
+    "id": "FirearmsAmmunitionTax",
+    "what": "The 50-firearm and military exemptions are only in the description.",
+    "done": "input"
+  },
+  {
+    "id": "FirearmsAmmunitionTax",
+    "what": "The constructive price rule is missing.",
+    "done": "condition"
+  },
+  {
+    "id": "NfaTransferMakingTax",
+    "what": "Exempt makings and transfers of machine guns are charged $200.",
+    "done": "condition"
+  },
+  {
+    "id": "NfaTransferMakingTax",
+    "what": "The definitions are only in the description.",
+    "done": "condition"
+  },
+  {
+    "id": "NfaOccupationalTax",
+    "what": "The receipts test and who is liable are only partly in labels.",
+    "done": "condition"
+  },
+  {
+    "id": "NfaOccupationalTax",
+    "what": "Exemptions and place-counting rules are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "ShipPassengerTax",
+    "what": "Excluded voyages are charged.",
+    "done": "condition"
+  },
+  {
+    "id": "ShipPassengerTax",
+    "what": "The tests are only in the description.",
+    "done": "condition"
+  },
+  {
+    "id": "ShipPassengerTax",
+    "what": "Who is counted is not stated.",
+    "done": "condition"
+  },
+  {
+    "id": "HarborMaintenanceTax",
+    "what": "Small shipments are charged.",
+    "done": "condition"
+  },
+  {
+    "id": "HarborMaintenanceTax",
+    "what": "Covered port and several exemptions are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "HarborMaintenanceTax",
+    "what": "The quarterly floor is missing.",
+    "done": "condition"
+  },
+  {
+    "id": "HarborMaintenanceTax",
+    "what": "Exports are mentioned only in the description.",
+    "done": "condition"
+  },
+  {
+    "id": "ForeignInsuranceTax",
+    "what": "Scope and treaty relief are only in the description.",
+    "done": "condition"
+  },
+  {
+    "id": "ForeignInsuranceTax",
+    "what": "The exemptions are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "ForeignInsuranceTax",
+    "what": "The premium definition is missing.",
+    "done": "input"
+  },
+  {
+    "id": "UnregisteredObligationTax",
+    "what": "The exclusions from the registration requirement are not stated.",
+    "done": "condition"
+  },
+  {
+    "id": "UnregisteredObligationTax",
+    "what": "This premise is only in the description.",
+    "done": "condition"
+  },
+  {
+    "id": "RemittanceTransferTax",
+    "what": "The funding test is only in the description, so an exempt transfer is taxed.",
+    "done": "input"
+  },
+  {
+    "id": "RemittanceTransferTax",
+    "what": "The definition is only in the description.",
+    "done": "condition"
+  },
+  {
+    "id": "WageringTax",
+    "what": "The exemptions are only in the description.",
+    "done": "condition"
+  },
+  {
+    "id": "WageringTax",
+    "what": "These exclusions are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "WageringTax",
+    "what": "What counts in the amount wagered is not stated.",
+    "done": "input"
+  },
+  {
+    "id": "WageringTax",
+    "what": "Scope is only in the description.",
+    "done": "condition"
+  },
+  {
+    "id": "WageringOccupationalTax",
+    "what": "Liability is only in the description.",
+    "done": "condition"
+  },
+  {
+    "id": "WineTax",
+    "what": "Class requirements beyond the labels are only partly stated.",
+    "done": "condition"
+  },
+  {
+    "id": "WineTax",
+    "what": "The carbon dioxide limits and unbonded production rule are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "BeerTax",
+    "what": "Pooling of the reduced-rate limits is missing.",
+    "done": "condition"
+  },
+  {
+    "id": "BeerTax",
+    "what": "Tax-free removals are not mentioned.",
+    "done": "condition"
+  },
+  {
+    "id": "BeerTax",
+    "what": "Keg tolerance, assignment refunds and unbonded production are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "BeerTax",
+    "what": "The beer definition is not stated.",
+    "done": "condition"
+  },
+  {
+    "id": "SmallCigarCigaretteTax",
+    "what": "Long cigarettes entered as large are taxed at the wrong rate unless the user reads the description.",
+    "done": "input"
+  },
+  {
+    "id": "SmallCigarCigaretteTax",
+    "what": "Tax-free removals are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "SmallCigarCigaretteTax",
+    "what": "Classification is only in the labels.",
+    "done": "condition"
+  },
+  {
+    "id": "LargeCigarTax",
+    "what": "The taxable price rules are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "LargeCigarTax",
+    "what": "Tax-free removals are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "LargeCigarTax",
+    "what": "The definition is only in the description.",
+    "done": "condition"
+  },
+  {
+    "id": "CigarettePaperTubeTax",
+    "what": "Long papers are handled only in the description.",
+    "done": "input"
+  },
+  {
+    "id": "CigarettePaperTubeTax",
+    "what": "Tax-free removals are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "CigarettePaperTubeTax",
+    "what": "Definitions are not stated.",
+    "done": "condition"
+  },
+  {
+    "id": "TobaccoByWeightTax",
+    "what": "Classification rules are not stated.",
+    "done": "condition"
+  },
+  {
+    "id": "TobaccoByWeightTax",
+    "what": "Tax-free removals are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "TobaccoOccupationalTax",
+    "what": "Who is liable is only in the description.",
+    "done": "condition"
+  },
+  {
+    "id": "TobaccoOccupationalTax",
+    "what": "The receipts, new-business and premises rules are missing.",
+    "done": "condition"
+  },
+  {
+    "id": "AccuracyOrFraudPenalty",
+    "what": "accuracy_correct omitted the strict annual dollar threshold for gross income tax valuation misstatements.",
+    "done": "input"
+  },
+  {
+    "id": "GoldenParachuteTax",
+    "what": "golden_correct improperly pooled reasonable compensation across payments after testing the combined present value.",
+    "done": "input"
+  },
+  {
+    "id": "PaidLeaveCredit",
+    "what": "leaveCredit_correct capped the rate without capping leave wages at normal pay for those hours.",
+    "done": "input"
+  },
+  {
+    "id": "SuperfundPetroleumTax",
+    "what": "petroleum_correct needed to distinguish a documented prior imposition from the first taxable event.",
+    "done": "input"
+  },
+  {
+    "id": "HighwayTireTax",
+    "what": "tires_correct assumed proportional taxation of partial ten-pound units.",
+    "done": "none",
+    "why": "Section 4071 and the archived instructions leave a partial ten unresolved. Recorded the proportional assumption in proofs/AMBIGUITIES.md and added the 3,501-pound test."
+  }
+]

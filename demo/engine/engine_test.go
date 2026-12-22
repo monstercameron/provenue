@@ -328,7 +328,7 @@ func TestJobPrice(t *testing.T) {
 			}
 			return after(x) - after(base.Profit())
 		}
-		for _, wanted := range []Money{0, 1, 99, 1_000_00, 2_000_00, 33_333_33, maxWanted} {
+		for _, wanted := range []Money{0, 1, 99, 1_000_00, 2_000_00, 33_333_33, MaxWanted} {
 			q, err := c.ConsiderJob(wanted)
 			must(t, err)
 			if q.Left != left(q, q.Piece) || q.Left < wanted {
@@ -346,7 +346,7 @@ func TestJobPrice(t *testing.T) {
 				t.Errorf("month %d, wanted %s: the parts do not add up", month, wanted)
 			}
 		}
-		for _, wanted := range []Money{-1, maxWanted + 1} {
+		for _, wanted := range []Money{-1, MaxWanted + 1} {
 			if _, err := c.ConsiderJob(wanted); err == nil {
 				t.Errorf("an amount of %s was accepted", wanted)
 			}

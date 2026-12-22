@@ -34,11 +34,15 @@ Money for taxes goes into a reserve when the tax arises. When a bill falls due, 
 
 | Folder | Content |
 |---|---|
-| `engine/` | The company, its ledger and the decisions. Plain Go. It has no tax formula and no number from the law. `ask.go` is the only door to the kernel: it accepts the 26 rules in its list and records every question with its answer |
+| `engine/` | The company, its ledger, the decisions and the list of moves (`replay.go`). Plain Go. It has no tax formula and no number from the law. `ask.go` is the only door to the kernel: it accepts the 26 rules in its list and records every question with its answer |
 | `reasons/` | The words of the law and the explanations of the theorems for those 26 rules, taken from `explain/` by `gen/` |
 | `ui/` | The page, made with GoWebFrameWerks and GoWebFrameWidgets. It shows what the engine returns |
 | `client/`, `server/` | The program for the browser, and a server that is used only while building, to write the first page |
 | `pack/` | Makes the exported files work in any folder of a site and prints their sizes |
+
+The browser keeps the game in its local storage, under `provenue.demo.game`. Only the moves are saved, for example `{"version":1,"moves":[{"do":"hire","month":2}]}`, never an amount that a
+rule gave. Loading a game and undoing a move both start a new company and make the moves again, so every rule is asked again. A saved game with another version, or with a move that is now
+refused, is dropped, and the page says so. If the browser blocks storage, the page says that the game will be lost.
 
 A method whose name starts with `Consider` only looks. The method beside it (`Hire`, `TakeJob`, `BuyVan`, ...) acts, and it checks again before it does.
 
@@ -52,11 +56,14 @@ mise x -- go test ./demo/...
 The finished files are in `demo/dist/` (not in git). Copy them to any folder of a static site, for example `/provenue/demo/`. There is no server and the program makes no request of its own;
 the browser only loads the page's own files. They must come over HTTP: opening `index.html` directly from the disk does not work, because browsers do not load WebAssembly that way.
 
-The download is about 9.8 MB, or 2.4 MB with gzip. Nearly all of it is the Go program. The text can be read before the program has arrived; the buttons work after that.
+The download is about 10.1 MB, or 2.5 MB with gzip. Nearly all of it is the Go program. The text can be read before the program has arrived; the buttons work after that.
 
 ## Limits
 
-- Three months of one year, one company, one new employee at a time. Rules for 2026 only.
+- Three months of one year, one company, one new employee at a time.
+- Rules of 2026, with two exceptions. The possible payment for health coverage uses the amount for 2027, the year in which it would be due. The property tax put aside before November, and the
+  first two payments of the instalment plan, follow the bill of 2025. What would happen in 2027 (a late return, a late property tax payment) is worked out with the law as it stood in 2026.
+- If a rule is corrected later, a saved game shows the corrected amounts, without a notice.
 - Everyone works full time, and nobody leaves. No customer refuses an offer or pays late.
 - The company's facts do not say whether it offers health coverage. The possible payment for 2027 is due only if it does not, and only if an employee gets subsidised insurance.
 - The profit is the taxable income. The van does not lower this year's tax, although in reality it could. The kernel has rules for deducting equipment, but the demo does not use them.

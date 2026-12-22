@@ -2,8 +2,9 @@ import TaxKernel.MiamiDade.Combined
 /-!
 # Rules for a whole sale: several items, and restaurants of any age
 
-The rules of `MiamiDade/Local.lean` take one price and last year's revenue. A sale can have more than that: an invoice with several items, each with its own $5,000 limit for the county surtax (s. 212.054(2)(b)1., Fla. Stat.), and a
-restaurant that has no last year (s. 212.0306(2)(a)3.). The plans use these rules.
+The sales tax rule of `MiamiDade/Local.lean` takes one price. An invoice can have several items, each with its own $5,000 limit for the county surtax (s. 212.054(2)(b)1., Fla. Stat.).
+The rule for the 1% tax there asks for the collection period, so its user has to know the result of the projection for a new restaurant (s. 212.0306(2)(a)3.). The rule here asks for the age of the place and its revenue, and
+works the period out (`homelessSale_period`). The plans use these rules.
 -/
 namespace TaxKernel.Business
 open TaxKernel TaxKernel.MiamiDade
@@ -27,7 +28,7 @@ def homelessSale : Rule :=
     conditions := homelessConditions
     inputs := [foodInput, openedInput, amt "lastYearRevenue" "Gross revenue of the establishment in the previous calendar year, for a place open since then",
       amt "first45Days" "Gross revenue of the first 45 days of business, for a new place that is past them", ⟨"veterans", "choice:No,Yes", 0, 1, "Is the seller a veterans' organization?"⟩, placeInput]
-    body := .ifEq (v 4) 1 0 (.ifEq (v 1) 0 (homelessTax.app [v 0, v 2, v 5])
+    body := .ifEq (v 4) 1 0 (.ifEq (v 1) 0 (homelessTax.app [v 0, v 2, v 5, 0])
       (.ifEq (v 5) 0 (.ifEq (v 1) 1 (atRate (v 0) homelessRate) (.ifEq (homelessStart.app [v 3]) 1 (atRate (v 0) homelessRate) 0)) 0)) }
 
 /-- **The 1% tax on a new restaurant: always for 45 days, then by its own projection, and last year's revenue only once there is a last year.**
@@ -38,7 +39,7 @@ exactly if the revenue of the first 45 days, times 365 and divided by 45 without
 Why: a new restaurant has no revenue last year. The earlier question about last year's revenue alone made every new restaurant exempt, although it owes the tax from the first day (review 003, point 20).
 Limits: a new place may stop collecting, it need not; the rule takes it that it does. The notices to the tax collector are not checked. -/
 theorem homelessSale_correct (x r g : Int) :
-    homelessSale.run [x, 0, r, g, 0, 0] = homelessTax.run [x, r, 0] ∧ Nearest (homelessSale.run [x, 1, r, g, 0, 0]) (x * 1000) 100000 ∧
+    homelessSale.run [x, 0, r, g, 0, 0] = homelessTax.run [x, r, 0, 0] ∧ Nearest (homelessSale.run [x, 1, r, g, 0, 0]) (x * 1000) 100000 ∧
     (40000000 * 45 < g * 365 → Nearest (homelessSale.run [x, 2, r, g, 0, 0]) (x * 1000) 100000) ∧ (g * 365 ≤ 40000000 * 45 → homelessSale.run [x, 2, r, g, 0, 0] = 0) ∧
     (∀ k p, homelessSale.run [x, k, r, g, 1, p] = 0) ∧ (∀ k w p, p ≠ 0 → homelessSale.run [x, k, r, g, w, p] = 0) := by
   have two : homelessSale.run [x, 2, r, g, 0, 0] = if homelessStart.run [g] = 1 then (x * 1000 + 100000 / 2) / 100000 else 0 := rfl
@@ -46,8 +47,26 @@ theorem homelessSale_correct (x r g : Int) :
   refine ⟨rfl, halfUp_nearest (x * 1000) 100000 (by decide), fun h => ?_, fun h => ?_, fun _ _ => rfl, fun k w p h => ?_⟩
   · rw [two, ite_eq_left (s.2 h)]; exact halfUp_nearest (x * 1000) 100000 (by decide)
   · rw [two, ite_eq_right (fun c => by have := s.1 c; omega)]
-  · have e : homelessSale.run [x, k, r, g, w, p] = if w = 1 then 0 else if k = 0 then homelessTax.run [x, r, p] else if p = 0 then _ else 0 := rfl
+  · have e : homelessSale.run [x, k, r, g, w, p] = if w = 1 then 0 else if k = 0 then homelessTax.run [x, r, p, 0] else if p = 0 then _ else 0 := rfl
     rw [e, ite_eq_right h, (homelessTax_correct x r).2.2 p h]; split <;> (try split) <;> rfl
+
+/-- **The two rules for the 1% tax agree, whichever way the age of a restaurant is asked.**
+Law: s. 212.0306(2)(a)1. and 3., Fla. Stat.
+Says: for a seller that is no veterans' organization, HomelessTaxOnSale is HomelessDomesticViolenceTax for the collection period that follows from the age: the annual test for an older place, "first 45 days" for a new one, and later "continuing
+collection" or "exempt under the projection", as HomelessTaxNewBusinessMustContinue decides.
+Why: the two rules were written by different authors at the same time, one from the age and the revenue, the other from the period. Agreement in every case is a check on both.
+Limits: January has periods of its own in the other rule. Here the user enters the revenue of the year before last, which gives the status that is still in force. -/
+theorem homelessSale_period (x r g p : Int) :
+    homelessSale.run [x, 0, r, g, 0, p] = homelessTax.run [x, r, p, 0] ∧ homelessSale.run [x, 1, r, g, 0, p] = homelessTax.run [x, r, p, 3] ∧
+    homelessSale.run [x, 2, r, g, 0, p] = homelessTax.run [x, r, p, if homelessStart.run [g] = 1 then 5 else 4] := by
+  refine ⟨rfl, rfl, ?_⟩
+  by_cases h : homelessStart.run [g] = 1
+  · rw [ite_eq_left h]
+    show (if p = 0 then (if homelessStart.run [g] = 1 then _ else (0 : Int)) else 0) = _
+    rw [ite_eq_left h]; rfl
+  · rw [ite_eq_right h]
+    show (if p = 0 then (if homelessStart.run [g] = 1 then _ else (0 : Int)) else 0) = _
+    rw [ite_eq_right h]; rfl
 
 /-! ## An invoice with several items -/
 

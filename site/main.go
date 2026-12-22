@@ -31,8 +31,8 @@ import (
 //go:embed assets
 var assets embed.FS
 
-// demoDist is where another part of the repository puts the built demo.
-const demoDist = "demo/dist"
+// programs are the built pages that other parts of the repository put into <name>/dist. They are copied to <name>/ and make their own links.
+var programs = []string{"demo", "freelancer"}
 
 func main() {
 	root := flag.String("root", ".", "the repository")
@@ -66,8 +66,11 @@ func build(root, out, base string) (pages int, size int64, err error) {
 		return 0, 0, errors.New("-base must start and end with a slash")
 	}
 	repo := source.Open(root)
-	demo := repo.Has(demoDist + "/index.html")
-	site := ui.New(repo, base, demo)
+	built := map[string]bool{}
+	for _, p := range programs {
+		built[p] = repo.Has(p + "/dist/index.html")
+	}
+	site := ui.New(repo, base, built)
 	handler := site.App().Handler()
 	o := output{files: map[string][]byte{}, base: base}
 	get := func(url string, status int) (string, error) {
@@ -117,12 +120,15 @@ func build(root, out, base string) (pages int, size int64, err error) {
 	if err := o.copy("assets", assets, "assets"); err != nil {
 		return 0, 0, err
 	}
-	if demo {
-		if err := o.copy("demo", os.DirFS(filepath.Join(root, filepath.FromSlash(demoDist))), "."); err != nil {
+	for _, p := range programs {
+		if !built[p] {
+			continue
+		}
+		if err := o.copy(p, os.DirFS(filepath.Join(root, p, "dist")), "."); err != nil {
 			return 0, 0, err
 		}
 	}
-	if err := errors.Join(linkcheck.Check(o.files, base, "demo/")...); err != nil {
+	if err := errors.Join(linkcheck.Check(o.files, base, "demo/", "freelancer/")...); err != nil {
 		return 0, 0, err
 	}
 	size, err = o.write(out)

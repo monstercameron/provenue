@@ -209,9 +209,9 @@ def lbtAreaInput : Input := choice "area" "Where the business is" ["Inside a mun
 def lbtWarning : String := "The only complete published schedule that could be opened is from 2012: confirm the amount."
 def receipt : Rule :=
   { fn := "LocalBusinessTax", title := "County Local Business Tax receipt", jur := "miami-dade", cat := "fee", records := ["mdc-local-business-tax-county"], cite := lbtCite ++ "; Miami-Dade County Code ch. 8A"
-    doc := "the yearly county business tax for one category at one location: a first amount, plus an amount for each employee, room or unit beyond those included. The additional 50% tax is already in the amounts. " ++ lbtWarning
+    doc := "the yearly county business tax, with a supplement for each unit beyond those included. " ++ lbtWarning
     inputs := [choice "category" "Business category" (categories.map (·.1)), lbtAreaInput,
-      ⟨"units", "count", 1, 1000000, "Employees, rooms, spaces, trucks, days or ships, whichever the category counts; ignored for categories with one amount"⟩]
+      ⟨"units", "count", 1, 1000000, "Peak employees at any time during the tax year, rooms, spaces, trucks, days or ships, whichever the category counts; ignored for categories with one amount"⟩]
     body := .letE "tariff" (lbtTariff.app [v 0]) (lbtBase.app [v 3, v 1] + .max 0 (v 2 - lbtIncluded.app [v 3]) * lbtExtra.app [v 3, v 1]) }
 
 def bandE (x : Expr) (price : Band → Param) (first : Param) : List Band → Expr
@@ -228,15 +228,16 @@ def officeReceipt : Rule := bandRule "LocalBusinessTaxOfficeSpace" "County busin
 def lbtLate : Rule :=
   { fn := "LocalBusinessTaxLatePenalty", title := "Local business tax: late renewal penalty", jur := "miami-dade", cat := "penalty", records := ["mdc-local-business-tax-penalties"], cite := "s. 205.053(1), Fla. Stat. (2026)"
     doc := "the penalty for renewing a business tax receipt late: 10% of the tax in October and 5% more for each later month, at most 25%. It applies to county and municipal receipts."
-    inputs := [amt "tax" "Business tax that was due by September 30", ⟨"month", "count", 0, 120, "0 if paid by September 30, 1 if paid in October, 2 in November, and so on"⟩]
+    inputs := [amt "tax" "Business tax due for renewal", ⟨"month", "count", 0, 120, "0 if on time (September 30 or the next working day after a weekend or holiday), otherwise 1 for October, 2 for November and so on"⟩]
     body := .ifEq (v 1) 0 0 (atRate (v 0) (.min (lateOctober + .max 0 (v 1 - 1) * lateMonthly) lateCeiling)) }
 def lbtNoReceipt : Flat :=
   { fn := "LocalBusinessTaxNoReceiptPenalty", title := "Local business tax: operating without a receipt", jur := "miami-dade", cat := "penalty", records := ["mdc-local-business-tax-penalties"], cite := "s. 205.053(2), Fla. Stat. (2026)"
-    doc := "the 25% penalty for starting business without a receipt. After 150 days a court may add costs and up to $250.", input := amt "tax" "Business tax due", rate := noReceiptRate }
+    doc := "the 25% penalty for starting business without a receipt.", input := amt "tax" "Business tax due", rate := noReceiptRate }
 def lbtTransfer : Rule :=
   { fn := "LocalBusinessTaxTransferFee", title := "Local business tax: transfer fee", jur := "miami-dade", cat := "fee", records := ["mdc-local-business-tax-transfer"], cite := "s. 205.033(2), (3), Fla. Stat. (2026)"
-    doc := "the fee to move a county receipt to a new owner or a new address in the county: 10% of the yearly tax, at least $3 and at most $25. The statute says up to 10%, so the county may charge less."
-    inputs := [amt "tax" "Annual business tax on the receipt"], body := .min (.max (atRate (v 0) transferRate) transferLeast) transferMost }
+    doc := "the county transfer charge subject to the statutory minimum and maximum."
+    inputs := [amt "tax" "Annual business tax on the receipt", amt "localFee" "Locally authorized fee before statutory limits"]
+    body := .max transferLeast (.min (v 1) (.min transferMost (atRate (v 0) transferRate))) }
 
 /-! ## Theorems -/
 
@@ -366,27 +367,36 @@ theorem lbtLate_correct (t m : Int) :
     rw [ite_eq_right (by omega), show min (10000 + max 0 (m - 1) * 5000) 25000 = 25000 by omega]
   exact ⟨e ▸ lbtNoReceipt.correct t, e⟩
 
-/-- **Transfer fee: 10% of the tax, held between $3 and $25.**
+/-- **A lower local transfer fee applies within the statutory bounds.**
+Law: s. 205.033(2)–(3), “up to 10 percent” with a $3 minimum and $25 maximum.
+Says: the local charge is bounded below by $3 and above by the greater of $3 and the lesser of $25 and a tenth of the tax rounded to cents.
+Why: applying the maximum automatically would overcharge a transfer where the county sets a smaller fee. The next two theorems cover the maximum. -/
+theorem transfer_amount (t fee : Int) :
+    lbtTransfer.run [t, fee] = max 300 (min fee (min 2500 ((t + 5) / 10))) := by
+  show max 300 (min fee (min 2500 ((t * 10000 + 100000 / 2) / 100000))) = _
+  omega
+
+/-- **Maximum transfer fee: 10% of the tax, held between $3 and $25.**
 Law: s. 205.033(2), (3): "up to 10 percent of the annual business tax, but not less than $3 nor more than $25".
 Says: the fee is the nearest cent to 10% of the tax, raised to $3 or cut to $25. The minimum matters only for a tax below $29.95 and the maximum from $249.95 on. A $20 tax still pays $3, which is 15% of it.
 Why: the minimum overrides the 10% limit in the same sentence of the statute; the reading matters only for very small municipal receipts.
 Limits: the county may charge less than 10%. -/
 theorem transfer_correct (t : Int) :
-    (∃ k, Nearest k (t * 10000) 100000 ∧ lbtTransfer.run [t] = min (max k 300) 2500) ∧ 300 ≤ lbtTransfer.run [t] ∧ (2995 ≤ t → t < 24995 → lbtTransfer.run [t] = (t + 5) / 10) ∧
-    (lbtTransfer.run [t] = 2500 ↔ 24995 ≤ t) ∧ lbtTransfer.run [2000] = 300 := by
-  have e : lbtTransfer.run [t] = min (max ((t * 10000 + 100000 / 2) / 100000) 300) 2500 := rfl
+    (∃ k, Nearest k (t * 10000) 100000 ∧ lbtTransfer.run [t, 2500] = min (max k 300) 2500) ∧ 300 ≤ lbtTransfer.run [t, 2500] ∧ (2995 ≤ t → t < 24995 → lbtTransfer.run [t, 2500] = (t + 5) / 10) ∧
+    (lbtTransfer.run [t, 2500] = 2500 ↔ 24995 ≤ t) ∧ lbtTransfer.run [2000, 2500] = 300 := by
+  have e : lbtTransfer.run [t, 2500] = min (max ((t * 10000 + 100000 / 2) / 100000) 300) 2500 := by rw [transfer_amount]; omega
   exact ⟨⟨_, halfUp_nearest (t * 10000) 100000 (by decide), e⟩, by rw [e]; omega, by rw [e]; omega, by rw [e]; omega, by decide +kernel⟩
 
-/-- **For county receipts the $3 minimum never applies.**
+/-- **The maximum county transfer fee clears the $3 floor.**
 Law: s. 205.033(2) against the county schedule.
-Says: for every category, area and size in the schedule, the transfer fee is above the $3 minimum: the smaller of $25 and 10% of the tax.
-Why: connects two rules. It shows that one branch of the transfer fee is dead for the county and exists only for other governments' receipts.
+Says: for every category, area and size in the schedule, the maximum transfer fee is the smaller of $25 and 10% of the tax rounded to cents.
+Why: the county schedule already puts the maximum charge above the floor. A lower local charge can still trigger the floor.
 Limits: relies on the 2012 amounts. -/
 theorem transfer_county (c : Fin 91) (u : Int) (hu : 1 ≤ u) :
-    lbtTransfer.run [receipt.run [(c.val : Int), 0, u]] = min ((receipt.run [(c.val : Int), 0, u] + 5) / 10) 2500 ∧
-    lbtTransfer.run [receipt.run [(c.val : Int), 1, u]] = min ((receipt.run [(c.val : Int), 1, u] + 5) / 10) 2500 := by
+    lbtTransfer.run [receipt.run [(c.val : Int), 0, u], 2500] = min ((receipt.run [(c.val : Int), 0, u] + 5) / 10) 2500 ∧
+    lbtTransfer.run [receipt.run [(c.val : Int), 1, u], 2500] = min ((receipt.run [(c.val : Int), 1, u] + 5) / 10) 2500 := by
   obtain ⟨a, b, _⟩ := receipt_bounds c u u hu (Int.le_refl u)
-  have e : ∀ t : Int, lbtTransfer.run [t] = min (max ((t * 10000 + 100000 / 2) / 100000) 300) 2500 := fun _ => rfl
+  have e : ∀ t : Int, lbtTransfer.run [t, 2500] = min (max ((t * 10000 + 100000 / 2) / 100000) 300) 2500 := by intro t; rw [transfer_amount]; omega
   rw [e, e]; omega
 
 /-- **Starting business without a receipt costs 25% of the tax.**

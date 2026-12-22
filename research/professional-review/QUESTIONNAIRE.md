@@ -12,6 +12,11 @@ Law we rely on: s. 212.12(2)(b), Fla. Stat. (2026)
 - 10 percent: "with an additional 10 percent of any such unpaid tax or fee for each additional 30 days, or fraction thereof, while the failure continues" (s. 212.12(2)(b), Fla. Stat. (2026))
 - 50 percent: "not to exceed a total penalty of 50 percent, in the aggregate, of any unpaid tax or fee" (s. 212.12(2)(b), Fla. Stat. (2026))
 
+The rule does not test these facts. Its result is the tax only if all of them are true:
+
+- Tax was left off a return, or no return showed it, by the due date: "fails to disclose the tax or fee on the return within the time required" (s. 212.12(2)(b), Fla. Stat. (2026))
+- The tax was not left off by fraud, and the state has not reduced the penalty: "a specific penalty of 100 percent of any unreported tax or fee." (s. 212.12(2)(d), Fla. Stat. (2026))
+
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
 | Tax that was due and not paid on time | $1,250.00 | $87,654.32 | $2,400,000.00 |
@@ -31,6 +36,12 @@ Law we rely on: ss. 202.22(6)(b) and 202.28(1), Fla. Stat. (2026)
 
 - 0.75 percent: "shall be allowed to deduct 0.75 percent of the amount of the tax due and accounted for and remitted to the department." (s. 202.28(1), Fla. Stat. (2026))
 - 0.25 percent: "shall be 0.25 percent of that portion of the tax due and accounted for and remitted to the department" (s. 202.22(6)(b)1., Fla. Stat. (2026))
+
+The rule does not test these facts. Its result is the tax only if all of them are true:
+
+- I chose the full allowance only for a department database, a certified dealer or vendor database, or compliant enhanced ZIP code assignment.: "as set forth in paragraph (1)(a), paragraph (1)(b), or paragraph (1)(c)" (s. 202.22(1), (6), Fla. Stat.)
+- I filed on time and paid the tax included here on time.: "if the required tax return or tax is delinquent at the time of payment" (s. 202.28(1), Fla. Stat.)
+- I excluded the delinquent share and the department has not denied the allowance for an incomplete return.: "limited to the percentage of the total tax due which was delinquent" (s. 202.28, Fla. Stat.)
 
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
@@ -87,6 +98,11 @@ Law we rely on: Rule 12A-15.012(3)(a), F.A.C.
 - .0795: "1 1/2% .0795" (Rule 12A-15.012(3)(a)1., F.A.C.)
 - .0817: "1 3/4% .0817" (Rule 12A-15.012(3)(a)1., F.A.C.)
 
+The rule does not test these facts. Its result is the tax only if all of them are true:
+
+- The dealer sells mixed drinks, with or without packaged alcohol: "sells mixed drinks or both mixed drinks and package goods" (Rule 12A-15.012(3), F.A.C.)
+- Customers are not told that prices include the tax, and the tax is not shown separately on receipts: "does not put the public on notice that tax is included in the total charge" (Rule 12A-15.012(2)(a) and (3)(a), F.A.C.)
+
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
 | Total gross receipts from mixed drinks and package goods | $1,250.00 | $87,654.32 | $2,400,000.00 |
@@ -105,6 +121,11 @@ Our description: 1 if cash wages to all household workers together reached $1,00
 Law we rely on: IRC 3306(a)(3); IRS Pub. 15 (2026), sec. 14
 
 - $1,000: "cash wages of $1,000 or more to household employees in any calendar quarter in 2025 or 2026." (IRC 3306(a)(3); IRS Pub. 15 (2026), sec. 14)
+
+The rule does not test these facts. Its result is the tax only if all of them are true:
+
+- Exclude wages paid to a parent, spouse or child under 21.: "of his son, daughter, or spouse, and service performed by a child under the age of 21 in the employ of his father or mother;" (IRC 3306)
+- Count only cash domestic wages in private homes, local college clubs or local fraternity or sorority chapters.: "(2) domestic service in a private home, local college club, or local chapter of a college fraternity or sorority unless performed for a person who" (IRC 3306)
 
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
@@ -132,9 +153,16 @@ Law we rely on: s. 166.231(1), Fla. Stat. (2026); Dept. of Revenue, Municipal Pu
 - 0.1: "DORAL | MIAMI-DADE | WATER | 0.1 | 37987" (Fla. Dept. of Revenue, Municipal Public Service Tax Database as of 11/24/2026)
 - 0.1: "EL PORTAL VILLAGE | MIAMI-DADE | WATER | 0.1 | 35340" (Fla. Dept. of Revenue, Municipal Public Service Tax Database as of 11/24/2026)
 
+The rule does not test these facts. Its result is the tax only if all of them are true:
+
+- I confirmed that the November 24, 2026 state table rate was in force locally on the purchase date.: "Public Service Taxed | Tax Rate | Effective Date | Repeal Date" (Florida Department of Revenue, Municipal Public Service Tax Database)
+- No government, exclusive church use or other public body exemption applies.: "this state, and all counties, school districts, and municipalities of the state" (s. 166.231(5), Fla. Stat.)
+- I selected the taxing jurisdiction after checking any pre-March 31, 2000 written agreement covering a regional development outside city limits.: "if agreed to in writing by the developer of such property and the municipality prior to March 31, 2000" (s. 166.231(1)(c), Fla. Stat.)
+- No consular exemption applies to this county water purchase.: "governmental agencies, houses of public worship and certain consulates" (Miami-Dade Implementing Order 4-110)
+
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
-| Charges for the service on the bill, without the separately stated fuel adjustment charge | $1,250.00 | $87,654.32 | $2,400,000.00 |
+| Taxable payments received by the seller, excluding separately stated fuel adjustment charges | $1,250.00 | $87,654.32 | $2,400,000.00 |
 | Municipality where the service is used | Unincorporated Miami-Dade | Miami | Virginia Gardens |
 | **Your result** | | | |
 
@@ -151,6 +179,13 @@ Law we rely on: IRC 5000B(a); 26 CFR 49.5000B-1(d)(1)(i), (g) Example 1
 
 - 10 percent: "on any indoor tanning service a tax equal to 10 percent of the amount paid for such service" (IRC 5000B(a))
 
+The rule does not test these facts. Its result is the tax only if all of them are true:
+
+- The price excludes tanning included at no extra charge in a qualifying fitness club membership.: "(4) Exemption; qualified physical fitness facilities. No portion of a payment to a qualified physical fitness facility (within the meaning of paragraph (c)(5) of this" (26 CFR part 49)
+- This is paid ultraviolet tanning, excluding medical phototherapy.: "The term indoor tanning service means a service employing any electronic product designed to incorporate one or more ultraviolet lamps" (26 CFR part 49)
+- Include membership and suspension fees and the tanning share of bundles. Exclude separately priced goods.: "paid for indoor tanning services. Similarly, amounts paid to a provider that temporarily suspend a periodic membership program are amounts paid for indoor tanning services." (26 CFR part 49)
+- Exclude free services and free rewards. Count undesignated gift cards when redeemed for tanning.: "(ii) Free services and reduced rates. The tax does not apply to indoor tanning services that are provided free of charge. Indoor tanning services are" (26 CFR part 49)
+
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
 | Total charged | $1,250.00 | $87,654.32 | $2,400,000.00 |
@@ -163,18 +198,21 @@ Law we rely on: IRC 5000B(a); 26 CFR 49.5000B-1(d)(1)(i), (g) Example 1
 
 ## 8. ACA payment for unaffordable or inadequate coverage
 
-Our description: the payment for one month in which a large employer offered coverage but some full-time employees got a premium tax credit instead: one-twelfth of $5,010 for each of them, never more than the payment for offering no coverage at all.
+Our description: the payment for one month in which a large employer offered coverage but some full-time employees got a premium tax credit instead: one-twelfth of $5,010 (2026) or $5,670 (2027) for each of them, never more than the payment for offering no coverage at all.
 
-Law we rely on: IRC 4980H(b); Rev. Proc. 2025-26
+Law we rely on: IRC 4980H(b); Rev. Proc. 2025-26; Rev. Proc. 2026-22
 
+- $5,670: "the adjusted $3,000 amount under § 4980H(b)(1) is $5,670" (Rev. Proc. 2026-22, sec. 2; IRC 4980H(b)(1))
 - $5,010: "the adjusted $3,000 amount under § 4980H(b)(1) is $5,010" (Rev. Proc. 2025-26, sec. 2; IRC 4980H(b)(1))
-- 30: "full-time employees during any month shall be reduced by 30 solely for purposes of calculating" (IRC 4980H(c)(2)(D)(i))
+- $3,780: "For calendar year 2027, the adjusted $2,000 amount under § 4980H(c)(1) is $3,780" (Rev. Proc. 2026-22, sec. 2; IRC 4980H(c)(1))
 - $3,340: "the adjusted $2,000 amount under § 4980H(c)(1) is $3,340" (Rev. Proc. 2025-26, sec. 2; IRC 4980H(c)(1))
+- 30: "full-time employees during any month shall be reduced by 30 solely for purposes of calculating" (IRC 4980H(c)(2)(D)(i))
 
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
 | Full-time employees in the month | 1 | 12 | 60 |
 | Full-time employees who received a premium tax credit that month | 1 | 12 | 60 |
+| Calendar year of the month without coverage | 2026 | 2026 | 2027 |
 | **Your result** | | | |
 
 1. Is the description right for an ordinary business? 
@@ -252,6 +290,11 @@ Law we rely on: IRC 4042(b)(1)-(3)
 - 29 cents: "The Inland Waterways Trust Fund financing rate is 29 cents per gallon." (IRC 4042(b)(2)(A))
 - 0.1 cent: "The Leaking Underground Storage Tank Trust Fund financing rate is 0.1 cent per gallon." (IRC 4042(b)(2)(B))
 
+The rule does not test these facts. Its result is the tax only if all of them are true:
+
+- No deep-draft, passenger, government, cargo carrier vessel, own catch or other section 4042 exemption applies.: "shall not apply with respect to any vessel designed primarily for use on the high seas which has a draft of more than 12 feet." (IRC 4042)
+- Fuel propels a commercial vessel on a listed waterway, including empty positioning trips.: "on the use of liquid fuel in the propulsion system of commercial transportation vessels while traveling on certain inland and intracoastal waterways (see § 48.4042-1" (26 CFR part 48)
+
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
 | Gallons used on the listed waterways | 1 | 12 | 60 |
@@ -283,15 +326,20 @@ Law we rely on: IRC 5000(a)
 
 ## 14. Lake Belt mitigation fee
 
-Our description: the fee on limerock and sand mined in the Miami-Dade County Lake Belt area and sold, 5 cents a ton. Material used inside the same mine is exempt.
+Our description: the fee on limerock and sand mined in the Miami-Dade County Lake Belt area and sold, 5 cents a ton.
 
 Law we rely on: s. 373.41492(2), Fla. Stat. (2026); Form DR-146
 
 - 5 cents: "and 5 cents per ton beginning on January 1, 2018, and thereafter." (s. 373.41492(2), Fla. Stat. (2026))
 
+The rule does not test these facts. Its result is the tax only if all of them are true:
+
+- My business extracts this limerock or sand within the statutory Miami-Dade Lake Belt boundaries.: "east one-half of sections 24 and 25 and all of sections 35 and 36, Township 53 South, Range 39 East" (s. 373.41492, Fla. Stat.)
+- I excluded material used within the mine where it was extracted.: "used within the mine from which the limerock or sand is extracted" (s. 373.41492, Fla. Stat.)
+
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
-| Tons of limerock and sand sold, in hundredths | 100.00 | 2345.67 | 90000.00 |
+| Tons of limerock and sand sold raw, processed or manufactured, in hundredths | 100.00 | 2345.67 | 90000.00 |
 | **Your result** | | | |
 
 1. Is the description right for an ordinary business? 
@@ -301,7 +349,7 @@ Law we rely on: s. 373.41492(2), Fla. Stat. (2026); Form DR-146
 
 ## 15. Tax on foreign insurance premiums
 
-Our description: the tax on one premium paid to a foreign insurer or reinsurer for a U.S. risk: 4 cents for casualty insurance, or 1 cent for life, health, annuities and reinsurance, on each dollar or part of a dollar. Many tax treaties waive it.
+Our description: the tax on one premium paid to a foreign insurer or reinsurer for a U.S. risk: 4 cents for casualty insurance, or 1 cent for life, health, annuities and reinsurance, on each dollar or part of a dollar.
 
 Law we rely on: IRC 4371; 26 CFR 46.4371-3(a)
 
@@ -309,9 +357,14 @@ Law we rely on: IRC 4371; 26 CFR 46.4371-3(a)
 - 1 cent: "1 cent on each dollar, or fractional part thereof, of the premium paid on the policy of life, sickness, or accident insurance, or annuity contract" (IRC 4371(2))
 - 1 cent: "1 cent on each dollar, or fractional part thereof, of the premium paid on the policy of reinsurance" (IRC 4371(3))
 
+The rule does not test these facts. Its result is the tax only if all of them are true:
+
+- A foreign insurer covers a qualifying U.S. risk or insured person without treaty relief.: "a nonresident alien individual, or a foreign partnership, or a foreign corporation." (IRC 4372)
+- Exclude exempt effectively connected income, qualifying government payment bonds and foreign-to-foreign reinsurance.: "unless such amount is exempt from the application of section 882(a) pursuant to a treaty obligation of the United States." (IRC 4373)
+
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
-| Premium payment | $1,250.00 | $87,654.32 | $2,400,000.00 |
+| Premium including assessments and additional contract charges | $1,250.00 | $87,654.32 | $2,400,000.00 |
 | Kind of policy | Casualty insurance or indemnity bond | Life or sickness or accident insurance or annuity | Reinsurance |
 | **Your result** | | | |
 
@@ -335,6 +388,12 @@ Law we rely on: ss. 210.011 and 210.02, Fla. Stat. (2026)
 - 5 cents: "Upon all cigarettes weighing not more than 3 pounds per thousand, 5 cents on each cigarette." (s. 210.011(1)(a), Fla. Stat. (2026))
 - 10 cents: "Upon all cigarettes weighing more than 3 pounds per thousand and not more than 6 inches long, 10 cents on each cigarette." (s. 210.011(1)(b), Fla. Stat. (2026))
 
+The rule does not test these facts. Its result is the tax only if all of them are true:
+
+- This is a taxable Florida cigarette transaction.: "sale, receipt, purchase, possession, consumption, handling, distribution, and use of cigarettes in this state" (s. 210.02, Fla. Stat.)
+- I excluded authorized manufacturer sample packages taxed by the unit.: "The surcharge and tax on cigarettes in sample packages shall be based on a unit" (s. 210.04(9), Fla. Stat.)
+- I excluded exempt military distributions, qualifying charity distributions to veterans’ hospital patients and other exempt cigarettes.: "to bona fide patients in regularly established government veterans’ hospitals in Florida" (s. 210.04, Fla. Stat.)
+
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
 | Number of packs of this size | 1 | 12 | 60 |
@@ -349,7 +408,7 @@ Law we rely on: ss. 210.011 and 210.02, Fla. Stat. (2026)
 
 ## 17. Storage tank registration fees
 
-Our description: state registration fees for petroleum and chemical storage tanks. Tanks of 110 gallons or less away from homes and farm tanks of 550 gallons or less owe no renewal fee. Bulk product facilities have their own fee and are not covered.
+Our description: state registration fees for petroleum and chemical storage tanks.
 
 Law we rely on: s. 376.303(1)(b)2., Fla. Stat. (2026)
 
@@ -357,6 +416,12 @@ Law we rely on: s. 376.303(1)(b)2., Fla. Stat. (2026)
 - $25: "a tank replacement fee of $25 per tank is due and payable within 30 days after receipt of notification by the department." (s. 376.303(1)(b)2.b., Fla. Stat. (2026))
 - $25: "An annual renewal fee of $25 per tank is due and payable by July 1 of each year" (s. 376.303(1)(b)2.c., Fla. Stat. (2026))
 - $20: "the registrant must pay an additional fee of $20 for each tank with respect to which any payment is delinquent." (s. 376.303(1)(b)2.d., Fla. Stat. (2026))
+
+The rule does not test these facts. Its result is the tax only if all of them are true:
+
+- This is not a bulk product facility.: "not to exceed $1,000 per tank" (s. 376.303, Fla. Stat.)
+- I counted regulated tanks only, using 30 days from department notice for initial and replacement fees and July 1 for renewals.: "for all storage systems regulated under this act" (s. 376.303, Fla. Stat.)
+- I excluded from renewals nonresidential stationary tanks up to 110 gallons and agricultural tanks up to 550 gallons.: "stationary tanks of 110 gallons or less at nonresidential locations and agricultural tanks of 550 gallons or less" (s. 376.303, Fla. Stat.)
 
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
@@ -381,6 +446,11 @@ Law we rely on: IRC 5801; 27 CFR 479.31, 479.32, 479.32a
 - $500: "Paragraph (1) of subsection (a) shall be applied by substituting “$500” for “$1,000”" (IRC 5801(b)(1))
 - $500: "Dealers: $500 a year or fraction thereof." (IRC 5801(a)(2))
 
+The rule does not test these facts. Its result is the tax only if all of them are true:
+
+- The taxpayer is in business and tests reduced rate eligibility using annualized group receipts from all sources.: "All gross receipts of the taxpayer shall be included" (27 CFR part 479)
+- Exclude government-only and storage-only operations where exempt. Count contiguous premises once and apply new business and multiple activity rules.: "proprietors of existing businesses that have not yet ended a taxable year" (27 CFR part 479)
+
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
 | Places of business | 1 | 12 | 60 |
@@ -401,9 +471,15 @@ Law we rely on: s. 213.24(3), Fla. Stat. (2026)
 - $10: "or $10 for each collection event, whichever is greater." (s. 213.24(3)(c), Fla. Stat. (2026))
 - 10 percent: "The fee is equal to 10 percent of the total amount of tax, penalty, and interest which remains unpaid after 90 days" (s. 213.24(3)(c), Fla. Stat. (2026))
 
+The rule does not test these facts. Its result is the tax only if all of them are true:
+
+- The debt comes from a return not filed on time, or from reported or audited tax not paid on time, for a tax the Department of Revenue administers: "Timely file a complete return" (s. 213.24(3)(a), Fla. Stat. (2026))
+- The full amount was not paid within 90 days after the first notice: "within 90 days following initial notification of the collection event" (s. 213.24(3)(b), Fla. Stat. (2026))
+- The department has not waived or reduced the fee because of extraordinary circumstances: "may waive or reduce the fee" (s. 213.24(3)(b), Fla. Stat. (2026))
+
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
-| Tax, penalty and interest still unpaid after 90 days | $1,250.00 | $87,654.32 | $2,400,000.00 |
+| Tax, penalty and interest of one unpaid return, payment or audit result, as still unpaid after 90 days; each one has its own fee | $1,250.00 | $87,654.32 | $2,400,000.00 |
 | **Your result** | | | |
 
 1. Is the description right for an ordinary business? 
@@ -420,9 +496,13 @@ Law we rely on: s. 551.106(2)(a), Fla. Stat. (2026); ch. 2026-239, s. 36, Laws o
 - 34 percent: "The tax rate on slot machine revenues at each facility shall be 34 percent." (s. 551.106(2)(a), Fla. Stat. (2026))
 - 35 percent: "The tax rate on slot machine revenues at each facility shall be 34 35 percent." (s. 551.106(2)(a), Fla. Stat. (2025); ch. 2026-239, s. 36, Laws of Fla. (35 struck out))
 
+The rule does not test these facts. Its result is the tax only if all of them are true:
+
+- I am a licensed Florida pari-mutuel slot machine operator.: "a pari-mutuel permitholder who holds a license issued by the commission pursuant to this chapter" (s. 551.102, Fla. Stat.)
+
 | Input | Case a | Case b | Case c |
 |---|---:|---:|---:|
-| Slot machine revenue of the facility | $1,250.00 | $87,654.32 | $2,400,000.00 |
+| Cash and property received excluding nonredeemable credits, less cash, cash equivalents, credits and prizes paid to winners | $1,250.00 | $87,654.32 | $2,400,000.00 |
 | When the revenue was earned | From July 1 2026 | From July 1 2026 | Before July 1 2026 |
 | **Your result** | | | |
 

@@ -1,5 +1,20 @@
 import TaxKernel.Library
 import TaxKernel.Scope.FederalPayroll
+import TaxKernel.Scope.FloridaFiling
+import TaxKernel.Scope.FloridaSalesMore
+import TaxKernel.Scope.FloridaSales
+import TaxKernel.Scope.FloridaCorporate
+import TaxKernel.Scope.FloridaDocuments
+import TaxKernel.Scope.FloridaEmployment
+import TaxKernel.Scope.FloridaUtilities
+import TaxKernel.Scope.MiamiDadeProperty
+import TaxKernel.Scope.MiamiDadeBusinessTax
+import TaxKernel.Scope.MiamiDadeCombined
+import TaxKernel.Scope.MiamiDadeLocal
+import TaxKernel.Scope.FloridaIndustry
+import TaxKernel.Scope.FederalSpecial
+import TaxKernel.Scope.FederalExcise
+import TaxKernel.Scope.FederalAlcohol
 /-!
 # When a rule applies: conditions added after the proofs
 
@@ -11,7 +26,7 @@ A condition is not proved and changes no amount. The portal asks it before it sh
 namespace TaxKernel
 open Scope
 
-def scopes : List (String × List Condition) := federalPayroll
+def scopes : List (String × List Condition) := federalPayroll ++ floridaFiling ++ floridaSalesMore ++ floridaSales ++ floridaCorporate ++ floridaDocuments ++ floridaEmployment ++ floridaUtilities ++ miamiDadeProperty ++ miamiDadeBusinessTax ++ miamiDadeCombined ++ miamiDadeLocal ++ floridaIndustry ++ federalSpecial ++ federalExcise ++ federalAlcohol
 
 /-- All conditions of a rule: its own, then those listed here. -/
 def Rule.allConditions (r : Rule) : List Condition := r.conditions ++ (scopes.filter (·.1 = r.fn)).flatMap (·.2)

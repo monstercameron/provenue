@@ -99,6 +99,11 @@ def Plan.goTable (p : Plan) : String :=
   s!"var {lowerFirst p.name}Steps = []planStep\{\n" ++ String.join (p.steps.zipIdx.map fun (s, k) =>
     s!"\t\{{", ".intercalate ((s.fields p k).map fun (f, v) => s!"{f}: {if f = "Estimate" then v else goStr v}")}},\n") ++ "}\n"
 
+/-- The questions behind a refusal, for the user interface. -/
+def goScope (plan : String) (qs : List ScopeQuestion) : String :=
+  s!"// {plan}Scope lists the questions that {plan}Plan asks before it answers. Yes, and no answer, are refused.\nvar {plan}Scope = []ScopeQuestion\{\n" ++
+  String.join (qs.map fun q => s!"\t\{ID: {goStr q.id}, Group: {goStr q.group},\n\t\tQuestion: {goStr q.question},\n\t\tRefusal: {goStr q.refusal},\n\t\tCite: {goStr q.cite},\n\t\tSource: {goStr q.source}, Quote: {goStr q.quote}},\n") ++ "}\n"
+
 /-! ## The second text, for the comparison -/
 
 def bar (fs : List String) : String := "|".intercalate fs ++ "\n"

@@ -153,9 +153,9 @@ theorem sale_composite (k p : Nat) (hk : k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 ∨
     have t : ∀ p : Int, p ≠ 0 → MiamiDade.touristTax.run [x, p] = 0 ∧ MiamiDade.sportsTax.run [x, p] = 0 := fun p h => ⟨by rw [MiamiDade.touristTax_eval, ite_eq_right h], by rw [MiamiDade.sportsTax_eval, ite_eq_right h]⟩
     have c : ∀ p : Int, 1 < p → MiamiDade.conventionTax.run [x, p] = 0 := fun p h => by rw [MiamiDade.conventionTax_eval, ite_eq_right (by omega)]
     have t1 := t 1 (by decide); have t2 := t 2 (by decide); have t3 := t 3 (by decide); have c2 := c 2 (by decide); have c3 := c 3 (by decide)
-    have m : MiamiDade.beachRooms.rule.run [x] = (x * 4000 + 100000 / 2) / 100000 := rfl
-    have n : MiamiDade.balRooms.rule.run [x] = (x * 4000 + 100000 / 2) / 100000 := rfl
-    have o : MiamiDade.surfRooms.rule.run [x] = (x * 4000 + 100000 / 2) / 100000 := rfl
+    have m : MiamiDade.beachRooms.rule.run [x] = (if 50 ≤ x then (x * 4000 + 100000 / 2) / 100000 else 0) := rfl
+    have n : MiamiDade.balRooms.rule.run [x] = (if 50 ≤ x then (x * 4000 + 100000 / 2) / 100000 else 0) := rfl
+    have o : MiamiDade.surfRooms.rule.run [x] = (if 50 ≤ x then (x * 4000 + 100000 / 2) / 100000 else 0) := rfl
     simp only [show (0 : Int) = 1 ↔ False by decide, show (0 : Int) = 2 ↔ False by decide, show (0 : Int) = 3 ↔ False by decide, show (2 : Int) = 1 ↔ False by decide, show (3 : Int) = 1 ↔ False by decide,
       show (3 : Int) = 2 ↔ False by decide, ite_true, ite_false] at r0 r1 r2 r3
     rcases hp with rfl | rfl | rfl | rfl
@@ -279,15 +279,15 @@ Why: MiamiDadeDeedTax was proved on the county's official examples with and with
 Limits: every party to the documents can be made to pay the stamp taxes; the plan shows them as the buyer's. One note only: the limit of $2,450 counts for each document. -/
 theorem closing_total (price debt home foreign_ lives note : Int) (hh : home = 0 ∨ home = 1) (hf : foreign_ = 0 ∨ foreign_ = 1) (out : Env)
     (h : closingPlan.run [price, debt, home, foreign_, lives, note] [] = some out) :
-    closingPlan.get out "total" = MiamiDade.deedTotal.run [price, home] + Florida.mortgage.rule.run [debt] + Florida.intangible.rule.run [debt] + Florida.note.run [note] ∧
+    closingPlan.get out "total" = MiamiDade.deedTotal.run [price, home] + Florida.mortgage.run [debt, 0] + Florida.intangible.run [debt, 0, debt, 0] + Florida.note.run [note] ∧
     closingPlan.get out "withheld" = if foreign_ = 1 then firpta.run [price, lives] else 0 := by
   have e := run_vals _ _ _ h
-  have m0 : Florida.mortgage.rule.run [0] = 0 := by decide +kernel
-  have i0 : Florida.intangible.rule.run [0] = 0 := by decide +kernel
+  have m0 : Florida.mortgage.run [0, 0] = 0 := by decide +kernel
+  have i0 : Florida.intangible.run [0, 0, 0, 0] = 0 := by decide +kernel
   have n0 : Florida.note.run [0] = 0 := by decide +kernel
   have t : ∀ d f l, closingPlan.get (vals ([price, debt, d, f, l, note] ++ closingPlan.start) closingPlan.steps) "total" =
       MiamiDade.deedState.rule.run [price] + (if ((decide (d = 0)) && true) = true then MiamiDade.deedSurtax.rule.run [price] else 0) +
-      (if ((!decide (debt = 0)) && true) = true then Florida.mortgage.rule.run [debt] else 0) + (if ((!decide (debt = 0)) && true) = true then Florida.intangible.rule.run [debt] else 0) +
+      (if ((!decide (debt = 0)) && true) = true then Florida.mortgage.run [debt, 0] else 0) + (if ((!decide (debt = 0)) && true) = true then Florida.intangible.run [debt, 0, debt, 0] else 0) +
       (if ((!decide (note = 0)) && true) = true then Florida.note.run [note] else 0) := by
     intro d f l; kernel_rfl
   have d0 : MiamiDade.deedTotal.run [price, 0] = MiamiDade.deedState.rule.run [price] + MiamiDade.deedSurtax.rule.run [price] := rfl
@@ -473,14 +473,14 @@ Says: for a C corporation, whatever its other inputs, the plan's Florida tax is 
 a loss); and the line "Federal taxable income" shows exactly this difference.
 Why: `corporate_order` proves this for the rules. This theorem says that the plan passes them the same profit and the same fraction, so that the lines on the screen belong together. -/
 theorem corporation_order (ρ : Env) (rows : List Env) (out : Env) (h : yearPlan.run ρ rows = some out) (hc : isCorporation out) :
-    yearPlan.get out "floridaCorporate" = Florida.corporateTax.run [yearPlan.get out "profit", yearPlan.get out "fraction"] ∧
+    yearPlan.get out "floridaCorporate" = Florida.corporateTax.run [yearPlan.get out "profit", yearPlan.get out "fraction", 0, 0, 0] ∧
     Nearest (yearPlan.get out "federalCorporate") (max 0 (yearPlan.get out "profit" - yearPlan.get out "floridaCorporate") * 21000) 100000 ∧
     yearPlan.get out "federalTaxable" = yearPlan.get out "profit" - yearPlan.get out "floridaCorporate" := by
   have a := year_value h "floridaCorporate" (by decide +kernel)
   have b := year_value h "federalCorporate" (by decide +kernel)
   have c := year_value h "federalTaxable" (by decide +kernel)
   rw [show (yearPlan.stepOf "floridaCorporate").value out = if (decide (yearPlan.get out "entity" = 2) && true) = true then
-    Florida.corporateTax.run [yearPlan.get out "profit", yearPlan.get out "fraction"] else 0 by kernel_rfl] at a
+    Florida.corporateTax.run [yearPlan.get out "profit", yearPlan.get out "fraction", 0, 0, 0] else 0 by kernel_rfl] at a
   rw [show (yearPlan.stepOf "federalCorporate").value out = if (decide (yearPlan.get out "entity" = 2) && true) = true then
     Composite.corporateFederal.run [yearPlan.get out "profit", yearPlan.get out "fraction"] else 0 by kernel_rfl] at b
   rw [show (yearPlan.stepOf "federalTaxable").value out = if (decide (yearPlan.get out "entity" = 2) && true) = true then
@@ -542,7 +542,7 @@ Limits: a large corporation needs an estimate of this year's tax (`corpInstallme
 theorem estimates_safe (p x f w g : Int) (out : Env) (h : estimatePlan.run [p, x, f, w, g] [] = some out) (c t : Int) :
     (w = 1 ∧ 0 < p ∧ g < 100000000) ∧
     (∀ k ∈ ["federal1", "federal2", "federal3", "federal4"], min c p ≤ 4 * estimatePlan.get out k ∧ 4 * estimatePlan.get out k < p + 4) ∧
-    (let y := Florida.corporateTax.run [x, f]; let paid := fun n => floridaPaid y n
+    (let y := Florida.corporateTax.run [x, f, 0, 0, 0]; let paid := fun n => floridaPaid y n
       (∀ n ≤ 4, 10 * y ≤ 9 * t → n * (10 * y) ≤ 40 * paid n) ∧ (0 ≤ y → ∀ n ≤ 4, 9 * t ≤ 10 * y → n * (9 * t) ≤ 40 * paid n) ∧
       estimatePlan.get out "florida1" = paid 1 ∧ estimatePlan.get out "florida1" + estimatePlan.get out "florida2" = paid 2 ∧
       estimatePlan.get out "florida1" + estimatePlan.get out "florida2" + estimatePlan.get out "florida3" = paid 3 ∧ estimatePlan.get out "floridaTotal" = y) := by
@@ -561,13 +561,13 @@ theorem estimates_safe (p x f w g : Int) (out : Env) (h : estimatePlan.run [p, x
     rcases hk with rfl | rfl | rfl | rfl <;> rw [e] <;> kernel_rfl
   have enough := safeInstallment_enough p c 0 1 (by omega) (by decide)
   refine ⟨⟨by omega, by omega, by omega⟩, fun k hk => by rw [fed k hk]; exact ⟨enough.1, enough.2.1⟩, ?_⟩
-  have f1 : estimatePlan.get out "florida1" = floridaSafeInstallment.run [Florida.corporateTax.run [x, f], 1] := by rw [e]; kernel_rfl
-  have f2 : estimatePlan.get out "florida2" = floridaSafeInstallment.run [Florida.corporateTax.run [x, f], 2] := by rw [e]; kernel_rfl
-  have f3 : estimatePlan.get out "florida3" = floridaSafeInstallment.run [Florida.corporateTax.run [x, f], 3] := by rw [e]; kernel_rfl
-  have ft : estimatePlan.get out "floridaTotal" = floridaSafeInstallment.run [Florida.corporateTax.run [x, f], 1] + floridaSafeInstallment.run [Florida.corporateTax.run [x, f], 2] +
-      floridaSafeInstallment.run [Florida.corporateTax.run [x, f], 3] + floridaSafeInstallment.run [Florida.corporateTax.run [x, f], 4] := by rw [e]; kernel_rfl
+  have f1 : estimatePlan.get out "florida1" = floridaSafeInstallment.run [Florida.corporateTax.run [x, f, 0, 0, 0], 1] := by rw [e]; kernel_rfl
+  have f2 : estimatePlan.get out "florida2" = floridaSafeInstallment.run [Florida.corporateTax.run [x, f, 0, 0, 0], 2] := by rw [e]; kernel_rfl
+  have f3 : estimatePlan.get out "florida3" = floridaSafeInstallment.run [Florida.corporateTax.run [x, f, 0, 0, 0], 3] := by rw [e]; kernel_rfl
+  have ft : estimatePlan.get out "floridaTotal" = floridaSafeInstallment.run [Florida.corporateTax.run [x, f, 0, 0, 0], 1] + floridaSafeInstallment.run [Florida.corporateTax.run [x, f, 0, 0, 0], 2] +
+      floridaSafeInstallment.run [Florida.corporateTax.run [x, f, 0, 0, 0], 3] + floridaSafeInstallment.run [Florida.corporateTax.run [x, f, 0, 0, 0], 4] := by rw [e]; kernel_rfl
   rw [f1, f2, f3, ft]
-  generalize Florida.corporateTax.run [x, f] = y
+  generalize Florida.corporateTax.run [x, f, 0, 0, 0] = y
   have z : ∀ n ≤ 4, _ := fun n hn => floridaSafe_enough y t n hn
   have total := (z 0 (by decide)).2.2.2
   have u : floridaPaid y 4 = 0 + floridaSafeInstallment.run [y, 1] + floridaSafeInstallment.run [y, 2] + floridaSafeInstallment.run [y, 3] + floridaSafeInstallment.run [y, 4] := rfl

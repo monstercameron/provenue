@@ -7,6 +7,7 @@ import (
 
 	"github.com/monstercameron/GoWebFrameWerks/h"
 	"github.com/monstercameron/GoWebFrameWerks/rx"
+	"github.com/monstercameron/GoWebFrameWidgets/kit"
 	"github.com/monstercameron/GoWebFrameWidgets/widgets"
 
 	"github.com/monstercameron/provenue/demo/engine"
@@ -19,7 +20,37 @@ func (g *game) books(context.Context) h.Node {
 		h.P(newsBox, h.Ref(g.newsRef), h.TabIndex(-1), h.Role("status"), h.Text(g.news.Get)),
 		h.If(func(t *rx.Track) bool { return !g.ready.Get(t) }, func(context.Context) h.Node {
 			return h.P(small, h.T("The program is loading. The buttons work in a moment."))
-		}))
+		}),
+		g.live(g.controls))
+}
+
+// controls undoes the last decision or starts over. Starting over is asked again in the page, because it cannot be undone.
+func (g *game) controls(ctx context.Context) h.Node {
+	last, ok := g.play.Last()
+	kept := h.P(small, h.Text(func(t *rx.Track) string {
+		if g.ready.Get(t) && g.stored.Err(t) != nil {
+			return "This browser does not let the page save anything. The game works, but it is lost when you leave or reload the page."
+		}
+		return "Your decisions are saved in this browser only, so you can leave and come back. They are not sent anywhere, and another browser or device does not have them."
+	}))
+	if !ok {
+		return kept
+	}
+	name := moveName(last, g.company)
+	return h.Div(stackTight,
+		h.If(func(t *rx.Track) bool { return !g.asking.Get(t) }, func(ctx context.Context) h.Node {
+			return h.Div(row, g.button(ctx, "Undo "+name, kit.Outline, false, g.undo),
+				g.button(ctx, "Start over", kit.Ghost, false, func() { g.asking.Set(true) }))
+		}),
+		h.If(g.asking.Get, func(ctx context.Context) h.Node {
+			return h.Div(finding, h.Role("group"), h.Aria("label", "Start over?"),
+				h.P(para, h.ID("start-over"), h.TabIndex(-1), h.OnMount(func(_ context.Context, el *h.ElRef) { g.look(el) }), h.T(fmt.Sprintf("Start over in October? This deletes the saved game with your decisions so far (%d). It cannot be undone.", g.play.Moves()))),
+				h.Div(row, g.button(ctx, "Keep this game", kit.Primary, false, func() {
+					g.asking.Set(false)
+					g.look(g.newsRef)
+				}), g.button(ctx, "Delete it and start over", kit.Outline, false, g.startOver)))
+		}),
+		kept)
 }
 
 func (g *game) balance(context.Context) h.Node {
@@ -62,7 +93,18 @@ func (g *game) balance(context.Context) h.Node {
 		h.Div(booksHead, h.H2(h2Style, h.T("Whose money is in the bank?")), h.Ol(months...)),
 		h.Dl(figures, one("In the bank", c.InBank()), one("Put aside for taxes", c.Aside()), one("Free to spend", c.Free())),
 		h.Div(parts...), h.Ul(keys...),
-		h.P(small, h.T(fmt.Sprintf("%d employees. %s of profit this year before income taxes.", c.People(), c.Profit()))))
+		h.P(small, h.T(fmt.Sprintf("%d employees. %s of profit this year before income taxes.", c.People(), c.Profit()))),
+		notYet(c))
+}
+
+// notYet explains the low profit between the payroll and the end of the month.
+func notYet(c *engine.Company) h.Node {
+	if !c.PayrollDone || c.Month >= engine.Settled {
+		return h.Fragment()
+	}
+	orders, costs := c.ToCome()
+	month := monthOnly(c.Month)
+	return h.P(para, h.T(fmt.Sprintf("The profit looks low because the wages of %s are booked and its orders are not. When you finish %s, orders of %s are invoiced, and %s for materials, rent, power and insurance is taken off.", month, month, orders, costs)))
 }
 
 // side lists the bills to come and the ledger.
@@ -74,8 +116,12 @@ func (g *game) bills(context.Context) h.Node {
 	c := g.company
 	items := []h.Item{plainList}
 	for _, d := range c.Dues {
+		about := govTitle(d.Gov) + " · by " + day(d.Date)
+		if d.ID == "property" && c.Month == 0 {
+			about += " · an estimate from the bill of 2025, because the bill for 2026 comes in November"
+		}
 		items = append(items, h.Li(billRow, h.Span(term, h.T(d.Name)), h.Span(figure, h.T(d.Amount.String())),
-			h.P(billGov, h.T(govTitle(d.Gov)+" · by "+day(d.Date))),
+			h.P(billGov, h.T(about)),
 			h.Span(style("grid-column: 1"), g.why.link("Why this number?", d.Name+", "+d.Amount.String(), engine.Finding{Text: d.Name + ": " + d.Amount.String() + " put aside.", Asks: d.Why}))))
 	}
 	if len(c.Dues) == 0 {

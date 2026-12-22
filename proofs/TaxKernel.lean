@@ -6,3 +6,4 @@ import TaxKernel.Business.Cases
 import TaxKernel.Business.Places
 import TaxKernel.Business.Days
 import TaxKernel.Business.Calendar
+import TaxKernel.Business.Freelancer

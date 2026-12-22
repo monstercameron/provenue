@@ -6,6 +6,7 @@ import (
 	"github.com/monstercameron/GoWebFrameWerks/rpc"
 	"github.com/monstercameron/provenue/explain"
 	"github.com/monstercameron/provenue/tax"
+	"github.com/monstercameron/provenue/tax/freelancer"
 )
 
 // RuleInput describes one argument of a kernel rule.
@@ -59,12 +60,35 @@ type RuleList struct {
 type EvalRequest struct {
 	Rule string  `json:"rule"`
 	Args []int64 `json:"args"`
+	// Choices repeats every choice input by the label that Args means. The same number can stand for another city in another rule, so a number alone is
+	// refused.
+	Choices map[string]string `json:"choices,omitempty"`
+}
+
+// Eval builds the request for a rule at one point, with the labels of its choices.
+func Eval(r Rule, args []int64) EvalRequest {
+	in := EvalRequest{Rule: r.Name, Args: args}
+	for i, ri := range r.Inputs {
+		if i < len(args) && len(ri.Choices) > 0 && args[i] >= 0 && args[i] < int64(len(ri.Choices)) {
+			if in.Choices == nil {
+				in.Choices = map[string]string{}
+			}
+			in.Choices[ri.Name] = ri.Choices[args[i]]
+		}
+	}
+	return in
 }
 
 // EvalResponse is the exact result, in the rule's unit.
 type EvalResponse struct {
 	Value int64  `json:"value"`
 	Unit  string `json:"unit"`
+}
+
+// QuestionList is the questions of the freelancer return in the order in which they should be asked.
+type QuestionList struct {
+	Version   string                `json:"version"`
+	Questions []freelancer.Question `json:"questions"`
 }
 
 // ExplainRequest asks why a rule is right.
@@ -91,4 +115,8 @@ var (
 	Sale         = rpc.Query[tax.SaleInput, tax.Sale](Registry, "tax.sale")
 	Closing      = rpc.Query[tax.ClosingInput, tax.Closing](Registry, "tax.closing")
 	BusinessYear = rpc.Query[tax.YearInput, tax.Year](Registry, "tax.year")
+	// FreelancerReturn answers for one kind of taxpayer and refuses everyone else with reasons. A new version gets a new procedure name.
+	FreelancerReturn = rpc.Query[freelancer.Request, freelancer.Response](Registry, "freelancer.return.v2")
+	// FreelancerQuestions lists what FreelancerReturn must be told.
+	FreelancerQuestions = rpc.Query[Empty, QuestionList](Registry, "freelancer.questions.v2")
 )
