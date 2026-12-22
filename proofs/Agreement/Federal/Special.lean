@@ -195,7 +195,10 @@ def Own.healthCredit (premiumsPaid premiumLimit employees wageThousands taxExemp
   upTo credit (if Yes taxExempt then upTo netPremiums payrollTaxes else netPremiums)
 /-- IRC 45E(a): 50 percent of the startup costs of an employer with no more than 100 employees, (e)(4): 100 percent with no more than 50. (b)(1): not more than the greater of $500 or the lesser
 of $250 for each eligible lower-paid employee and $5,000. (d)(1)(B): only for a plan with "at least 1 employee eligible to participate who is not a highly compensated employee". -/
-def Own.startupCredit (costs employees lowerPaid : Int) : Int :=
+-- Notice 2024-2 B-4 and n.1. The first year controls both bands through
+-- the two following years except for transaction-driven growth.
+def Own.startupCredit (costs current lowerPaid initial transaction : Int) : Int :=
+  let employees := if transaction = 1 then max current initial else initial
   let percent := if employees ≤ 50 then 100 else if employees ≤ 100 then 50 else 0
   if lowerPaid = 0 then 0 else upTo (roundHalfUp (percent * costs) 100) (atLeast (upTo (25000 * lowerPaid) 500000) 50000)
 /-- IRC 45S(a)(2): "12.5 percent increased (but not above 25 percent) by 0.25 percentage points for each percentage point by which the rate of payment ... exceeds 50 percent";
@@ -212,10 +215,13 @@ def Own.childCareCredit (care referral averageReceipts year : Int) : Int :=
 /-- IRC 45E(f)(1), (3): "the applicable percentage of employer contributions", 100, 100, 75, 50 and 25 percent in the first five years; (2)(A): "The amount determined under paragraph (1) (before the
 application of subparagraph (B)) with respect to any employee ... shall not exceed $1,000"; (B): 2 percentage points less for each employee above 50; (C) and Notice 2025-67: nothing for an
 employee who receives more than $110,000. Form 8881 instructions, lines 6a and 6c, count preceding-year employees and apply the limit after the percentage. -/
-def Own.contributionCredit (contribution planYear employees wages : Int) : Int :=
-  if wages > 11000000 ∨ planYear > 5 ∨ employees > 100 then 0
-  else roundHalfUp (upTo (contribution * line (planYear - 1) [100, 100, 75, 50, 25]) (100 * 100000) * excess 100 (2 * excess employees 50)) (100 * 100)
-example : Own.contributionCredit 200000 3 50 0 = 100000 := by decide
+-- Notice 2024-2 B-3. Later shrinkage cannot cure failure in year one.
+def Own.contributionCredit (contribution planYear employees wages initial : Int) : Int :=
+  if initial ≤ 100 then
+    if wages > 11000000 ∨ planYear > 5 ∨ employees > 100 then 0
+    else roundHalfUp (upTo (contribution * line (planYear - 1) [100, 100, 75, 50, 25]) (100 * 100000) * excess 100 (2 * excess employees 50)) (100 * 100)
+  else 0
+example : Own.contributionCredit 200000 3 50 0 50 = 100000 := by decide
 /-- IRC 45P(a), (b)(1): 20 percent of the differential pay that "does not exceed $20,000". -/
 def Own.dutyCredit (pay : Int) : Int := roundHalfUp (upTo pay 2000000) 5
 /-- IRC 41(a)(1): 20 percent of research expenses over the base amount; (c)(1): the fixed-base percentage of average gross receipts; (c)(2): not "less than 50 percent of the qualified
@@ -383,7 +389,9 @@ theorem healthCredit_fixed : Fixes healthCredit Own.healthCredit := by
   each_choice y <;> each_choice x <;> settle <;>
     first | rw [hundreds (r' := 50) (by decide) n_lo] | rw [hundreds (r' := 35) (by decide) n_lo]
           | rw [fourCentUnits (r' := 50) (by decide) (by decide) n_lo w_lo] | rw [fourCentUnits (r' := 35) (by decide) (by decide) n_lo w_lo]
-theorem startupCredit_fixed : Fixes startupCredit Own.startupCredit := by inputs c n l; law [Own.startupCredit]
+theorem startupCredit_fixed : Fixes startupCredit Own.startupCredit := by
+  inputs c n l b t
+  law [Own.startupCredit]
 theorem leaveCredit_fixed : Fixes leaveCredit Own.leaveCredit := by
   inputs w p n x
   unfold Own.leaveCredit; rw [halfUp_eq (by decide), upTo_eq, upTo_eq]
@@ -395,8 +403,11 @@ theorem leaveCredit_fixed : Fixes leaveCredit Own.leaveCredit := by
   · rw [if_neg h, if_pos (by omega), Int.mul_zero]; rfl
 theorem careCredit_fixed : Fixes careCredit Own.childCareCredit := by inputs c r a y; each_choice y <;> law [Own.childCareCredit]
 theorem contributionCredit_fixed : Fixes contribCredit Own.contributionCredit := by
-  inputs c y n w
+  inputs c y n w b
   unfold Own.contributionCredit
+  by_cases hb : b ≤ 100
+  case neg => simp only [if_neg hb]
+  simp only [if_pos hb]
   simp only [excess_eq, upTo_eq]
   by_cases hw : w ≤ 11000000
   · rw [ite_eq_left hw, halfUp_eq (by decide)]
