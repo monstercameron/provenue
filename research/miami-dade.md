@@ -93,7 +93,8 @@ No challenge was bypassed. `law/MANIFEST.tsv` has a BLOCKED row for each address
 
 ## Dead ends in the archive
 
-These files under `law/miami-dade/` support no record: `pubs/ethics-21-51`, `ordinances/110613`, `110856-utility-tax` and `130845-withdrawn-tdt` (scanned
+These files were downloaded to `law/miami-dade/`, read, and support no record. They were removed again after [review 008](reviews/008-law-archive-and-constants.md): some contain
+laboratory reports of a private company, signatures or contact details of private persons. Address and checksum are still in `law/MANIFEST.tsv` with the status REMOVED: `pubs/ethics-21-51`, `ordinances/110613`, `110856-utility-tax` and `130845-withdrawn-tdt` (scanned
 images; the last is a withdrawn 2013 proposal for an extra 1% lodging tax), `252320`, `192262`, `261538`, `261581`, `261685`, `261748`, `252456`.
 `pubs/dor-mpst-table.txt` was made from the state spreadsheet `dor-mpst.xlsx`; the columns with city contact names were left out of the text.
 

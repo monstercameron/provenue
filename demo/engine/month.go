@@ -175,7 +175,7 @@ func (c *Company) advisePayroll(d *desk, p *Payroll) {
 
 	steps := d.steps("LateDepositPenalty", "lateDeposit_correct", []int64{int64(p.Deposit), 0, 0, 0}, 1, 0, 40, func(v int64) string { return fmt.Sprintf("Deposited %d days late", v) })
 	if len(steps) > 1 {
-		p.find(fmt.Sprintf("One day late would already cost %s. The software asked about 40 days, one by one: the penalty jumps %d times and reaches %s on day %d.",
+		p.find(fmt.Sprintf("One day late could already cost %s. The software asked about 40 days, one by one: the penalty jumps %d times and reaches %s on day %d. The IRS drops such a penalty for a business that has filed and paid on time for three years; the software does not count on that.",
 			steps[1].Money(), len(steps)-1, steps[len(steps)-1].Money(), steps[len(steps)-1].Args[1]), steps...)
 	}
 	person := d.ask("Nothing of the withheld tax is paid over, and the owner is responsible", "trustFund_correct", "TrustFundRecoveryPenalty", int64(p.withheldIncomeTaxes), int64(p.employeeShare), 0, 1)
