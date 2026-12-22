@@ -1,4 +1,4 @@
-.PHONY: proofs generate lawcheck notes test compare portal verify
+.PHONY: proofs generate lawcheck notes test compare portal site verify
 LAKE = cd proofs && lake
 proofs:            ## check every proof
 	$(LAKE) build
@@ -25,4 +25,6 @@ portal:             ## build the browser program and the server into bin/provenu
 	rm -f web/dist/*.wasm* web/dist/*.js* web/dist/fw-manifest.json
 	go run github.com/monstercameron/GoWebFrameWerks/cmd/fw@v1.20.0 build --config web/fw.json --profile release --out web/dist
 	go build -tags production -trimpath -o bin/provenue ./cmd/provenue
+site:               ## write the public site into site/dist, with the demo if demo/dist exists
+	go run ./site
 verify: generate audit lawcheck notes test compare portal   ## everything

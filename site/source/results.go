@@ -1,0 +1,252 @@
+package source
+
+import (
+	"encoding/json"
+	"fmt"
+	"regexp"
+	"strconv"
+	"strings"
+	"time"
+)
+
+// The files the results come from.
+const (
+	Readme       = "README.md"
+	Effort       = "devlog/EFFORT.md"
+	Devlog       = "devlog/DEVLOG.md"
+	Mutation     = "bench/mutation/RESULTS.md"
+	MutationOld  = "bench/mutation/RESULTS-first-run.md"
+	Compare      = "bench/compare/REPORT.md"
+	Differential = "bench/differential/RESULTS.md"
+	Bench        = "bench/README.md"
+	External     = "bench/external/README.md"
+	Design       = "bench/update2027/DESIGN.md"
+	Hard         = "bench/hard20/README.md"
+	Evidence     = "research/EVIDENCE.md"
+	Reading      = "research/reviews/003-reading-of-the-law.md"
+	Coverage     = "research/COVERAGE.md"
+	Strategy     = "proofs/STRATEGY.md"
+	Notes        = "proofs/PROOF_NOTES.md"
+	Explain      = "explain/explain.json"
+	Params       = "kernel/testdata/params.json"
+	Report       = "docs/REPORT.md"
+)
+
+// Command returns a command that a file of the repository gives for a result. The words must stand in that file, so a renamed command stops the build.
+func (r *Repo) Command(p, words string) string {
+	r.Rests(p, words)
+	return words
+}
+
+// Make returns "make target" for a target that the Makefile has.
+func (r *Repo) Make(target string) string {
+	if !regexp.MustCompile(`(?m)^` + regexp.QuoteMeta(target) + `:`).MatchString(r.Text("Makefile")) {
+		r.problem("Makefile: has no target %q", target)
+	}
+	return "make " + target
+}
+
+// Cost is what the work took.
+type Cost struct {
+	Agents []Agent
+	// Minutes is the time from start to end; AgentMinutes adds up the working time of all agents.
+	Minutes, AgentMinutes int
+	Tokens                int
+	LeanLines, GoLogic    string
+}
+
+// Agent is one line of the table of agents.
+type Agent struct {
+	Name       string
+	Start, End string
+	// From and To are minutes after midnight of the first day.
+	From, To        int
+	Minutes, Tokens int
+}
+
+// Cost reads devlog/EFFORT.md.
+func (r *Repo) Cost() Cost {
+	t := r.Table(Effort, "Agent", "Start", "End")
+	var c Cost
+	for _, row := range t.Rows {
+		name := strings.Trim(row[0], "* ")
+		if name == "Sum" {
+			c.Tokens, c.AgentMinutes = t.Num(row, "Tokens written"), t.Num(row, "Minutes")
+			continue
+		}
+		a := Agent{Name: name, Start: t.Col(row, "Start"), End: t.Col(row, "End"), Minutes: t.Num(row, "Minutes"), Tokens: t.Num(row, "Tokens written")}
+		a.From, a.To = r.clock(a.Start), r.clock(a.End)
+		if a.To < a.From {
+			a.To += 24 * 60
+		}
+		c.Agents = append(c.Agents, a)
+	}
+	if c.Tokens == 0 {
+		r.problem("%s: the table of agents has no sum", Effort)
+	}
+	c.Minutes, _ = strconv.Atoi(r.Find(Effort, `From first message to the last measurement: (\d+) minutes`))
+	c.GoLogic = r.Find(Effort, `it is ([\d,]+) lines of formulas and constants`)
+	c.LeanLines = r.Find(Effort, `against ([\d,]+) lines of Lean`)
+	return c
+}
+
+func (r *Repo) clock(s string) int {
+	t, err := time.Parse("15:04", s)
+	if err != nil {
+		r.problem("%s: %q is not a time", Effort, s)
+	}
+	return t.Hour()*60 + t.Minute()
+}
+
+// Faults is one line of a planted-fault table. Visible faults change at least one answer.
+type Faults struct {
+	Code, Check   string
+	Proved        bool
+	Visible, Miss int
+	Share         string
+}
+
+// FaultKind counts missed and visible faults of one kind, in the order of the lines of Faults.
+type FaultKind struct {
+	Name  string
+	Cells []string
+}
+
+// Faults reads the two tables of the latest run of the planted faults.
+func (r *Repo) Faults() (lines []Faults, kinds []FaultKind) { return r.faults(Mutation, "Visible") }
+
+// FirstFaults reads the first run. Its table called the visible faults "real". For the proved rules it is the only measurement: afterwards theorems were added
+// for the faults that it found.
+func (r *Repo) FirstFaults() (lines []Faults, kinds []FaultKind) {
+	return r.faults(MutationOld, "Real")
+}
+
+func (r *Repo) faults(file, visible string) (lines []Faults, kinds []FaultKind) {
+	t := r.Table(file, "Code", "Faults planted")
+	for _, row := range t.Rows {
+		code, check, _ := strings.Cut(row[0], ":")
+		lines = append(lines, Faults{Code: code, Check: strings.TrimSpace(check), Proved: strings.HasPrefix(code, "Proved"),
+			Visible: t.Num(row, visible), Miss: t.Num(row, "Missed"), Share: t.Col(row, "Missed, share")})
+	}
+	k := r.Table(file, "Fault", "Proved rules")
+	if len(k.Head) != len(lines)+1 {
+		r.problem("%s: the table by kind of fault and the first table do not have the same columns", file)
+	}
+	for _, row := range k.Rows {
+		kinds = append(kinds, FaultKind{row[0], row[1:]})
+	}
+	return lines, kinds
+}
+
+// FaultCell reads "16 / 190".
+func FaultCell(s string) (miss, visible int, ok bool) {
+	n, err := fmt.Sscanf(s, "%d / %d", &miss, &visible)
+	return miss, visible, n == 2 && err == nil
+}
+
+// Ordinary summarises the comparison with conventional code.
+type Ordinary struct {
+	Functions, Same int
+	Points          int
+	// Differ names the functions on which a version differs, and Where says which version.
+	Differ []Difference
+}
+
+// Difference is one function on which a conventional version and the kernel do not agree.
+type Difference struct {
+	Function, Version string
+	Points            int
+}
+
+// Ordinary reads bench/differential/RESULTS.md.
+func (r *Repo) Ordinary() Ordinary {
+	t := r.Table(Differential, "Function", "Points")
+	var o Ordinary
+	for _, row := range t.Rows {
+		o.Functions++
+		o.Points = t.Num(row, "Points")
+		same := true
+		for _, team := range []string{"A", "B"} {
+			if n := t.Num(row, "Differs from team "+team); n > 0 {
+				same = false
+				o.Differ = append(o.Differ, Difference{row[0], team, n})
+			}
+		}
+		if same {
+			o.Same++
+		}
+	}
+	return o
+}
+
+// Law describes the rules and constants.
+type Law struct{ Rules, Constants, Theorems int }
+
+// Law counts the rules, the constants and the headline theorems.
+func (r *Repo) Law() Law {
+	var ps []json.RawMessage
+	if err := json.Unmarshal([]byte(r.Text(Params)), &ps); err != nil {
+		r.problem("%s: %v", Params, err)
+	}
+	l := Law{Rules: len(r.Rules()), Constants: len(ps), Theorems: len(r.Theorems())}
+	if said := r.Find(Notes, `([\d,]+) shipped rules`); said != Count(l.Rules) {
+		r.problem("%s: says %s shipped rules, but the kernel has %d; run `make generate notes`", Notes, said, l.Rules)
+	}
+	if said := r.Find(Notes, `([\d,]+) headline theorems`); said != Count(l.Theorems) {
+		r.problem("%s: says %s headline theorems, but the site found %d in it", Notes, said, l.Theorems)
+	}
+	return l
+}
+
+// Support counts what stands behind the rules apart from their theorems.
+type Support struct {
+	// Rate, Table and Compound count the shapes of the rules.
+	Rate, Table, Compound int
+	// Outside rules are reached by outside cases, Second ones were written again from the law by somebody else, and Neither has neither.
+	Outside, Second, Neither int
+}
+
+// Support reads research/EVIDENCE.md.
+func (r *Repo) Support() Support {
+	t := r.Table(Evidence, "Shape", "Rules")
+	all := t.Row("All")
+	return Support{Rate: t.Num(t.Row("rate"), "Rules"), Table: t.Num(t.Row("table"), "Rules"), Compound: t.Num(t.Row("compound"), "Rules"),
+		Outside: t.Num(all, "reached by outside cases"), Second: t.Num(all, "second specification from the law"), Neither: t.Num(all, "none of the last two")}
+}
+
+// Sample is the outside review of rules drawn at random from those that nothing else had checked.
+type Sample struct {
+	Checked, Right, Wrong, Unclear int
+	// Findings gives the reviewer's sentence for each rule with a problem.
+	Findings map[string]string
+}
+
+var (
+	finding  = regexp.MustCompile(`(?m)^\d+\. \*\*(.+?)\*\*`)
+	ruleName = regexp.MustCompile(`[A-Z]\w+`)
+)
+
+// Sample reads the review of the reading of the law.
+func (r *Repo) Sample() Sample {
+	n := func(what string) int {
+		v, _ := strconv.Atoi(r.Find(Reading, what))
+		return v
+	}
+	s := Sample{Checked: n(`(\d+) rules checked`), Right: n(`(\d+) right on the cases and stated conditions`), Wrong: n(`(\d+) wrong as calculated or described`), Unclear: n(`(\d+) unclear\.`),
+		Findings: map[string]string{}}
+	rules := map[string]bool{}
+	for _, x := range r.Rules() {
+		rules[x.Name] = true
+	}
+	for _, m := range finding.FindAllStringSubmatch(r.Section(Reading, "Findings in the sample, in order of severity"), -1) {
+		for _, w := range ruleName.FindAllString(m[1], -1) {
+			if rules[w] {
+				s.Findings[w] = m[1]
+			}
+		}
+	}
+	if s.Right+s.Wrong+s.Unclear != s.Checked || len(s.Findings) != s.Wrong {
+		r.problem("%s: %d right, %d wrong and %d unclear rules do not fit %d checked ones and %d named ones", Reading, s.Right, s.Wrong, s.Unclear, s.Checked, len(s.Findings))
+	}
+	return s
+}
