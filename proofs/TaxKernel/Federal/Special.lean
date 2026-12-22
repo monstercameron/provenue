@@ -285,14 +285,17 @@ def excusedDays : Input := ⟨"excusedDays", "count", 0, 3660, "Days excused by 
 def noticeInput : Input := choice "foundByIrs" "Did the failure occur or continue during the examined period and remain uncorrected when notice was sent?" ["No", "Yes and minor", "Yes and more than minor"]
 def cobra : Rule :=
   { fn := "CobraFailureTax", title := "Tax for not offering COBRA coverage", jur := "federal", cat := "excise", records := ["fed-health-plan-penalties"], cite := "IRC 4980B(b), (c)(1) to (c)(3)"
-    doc := "the daily COBRA tax for one qualifying event, subject to the family cap and examination minimum."
-    inputs := [⟨"beneficiaries", "count", 0, 100, "People who lost coverage through the same event"⟩, failureDays, excusedDays, noticeInput, bizYesNo "smallAtEvent" "Did all plan employers normally have fewer than 20 employees on a typical business day in the calendar year before the qualifying event?", bizYesNo "exemptPlan" "Is this a government or church plan?"]
+    doc := "the COBRA charge for one event before annual limits or waivers. Count through the earlier of correction and six months after required coverage ends, disregarding nonpayment of premiums. Both periods start on the failure date."
+    inputs := [⟨"beneficiaries", "count", 0, 100, "People who lost coverage through the same event"⟩, ⟨"days", "count", 0, 3660, "Days from the first failure through retroactive correction or the calculation date, inclusive"⟩,
+      ⟨"excusedDays", "count", 0, 3660, "Days excused within the shorter period on the COBRA correction log"⟩, noticeInput, bizYesNo "smallAtEvent" "Did all plan employers normally have fewer than 20 employees on a typical business day in the calendar year before the qualifying event?", bizYesNo "exemptPlan" "Is this a government or church plan?",
+      ⟨"deadlineDays", "count", 0, 3660, "Days from that same failure through six months after the required coverage end on the administrator’s schedule, inclusive. Ignore any earlier cutoff for unpaid premiums. Enter zero if already past that date."⟩]
     body := .ifEq (v 4) 1 0 <| .ifEq (v 5) 1 0 <|
+      .letE "period" (.min (v 1) (v 6)) <|
       .letE "perDay" (.min (v 0 * cobraDay) cobraFamily) <|
-      .letE "full" (v 1 * v 6) <|
-      .letE "counted" (.max 0 (v 1 - v 2) * v 6) <|
+      .letE "full" (v 7 * v 8) <|
+      .letE "counted" (.max 0 (v 7 - v 2) * v 8) <|
       .letE "least" (.ifEq (v 3) 0 0 (.ifEq (v 3) 1 cobraLeast cobraLeastMore)) <|
-      .max (v 8) (.min (v 0 * v 9) (v 7)) }
+      .max (v 10) (.min (v 0 * v 11) (v 9)) }
 def planFailure : Rule :=
   { fn := "HealthPlanFailureTax", title := "Tax for a group health plan that breaks federal rules", jur := "federal", cat := "excise", records := ["fed-health-plan-penalties"], cite := "IRC 4980D(b), (c)(1), (c)(2)"
     doc := "the daily plan tax after excused days, examination minimum, waiver and the insured small employer exception under IRC 4980D(d)."
@@ -425,7 +428,10 @@ def electPay : Rule :=
 
 def branchRate := pct "branchProfitsRate" 30000 "30 percent" "884" "884(a)" "a tax equal to 30 percent of the dividend equivalent amount for the taxable year."
 def branchIf : List Condition :=
-  [⟨"The company did not end all of its U.S. business completely in this year", "26 CFR 1.884-2T(a)(1)", "federal/cfr/t26/part1.txt", "A foreign corporation shall not be subject to the branch profits tax for the taxable year in which it completely terminates all of its U.S. trade or business within the meaning of paragraph (a)(2) of this section."⟩]
+  [⟨"The company did not end all of its U.S. business completely in this year", "26 CFR 1.884-2T(a)(1)", "federal/cfr/t26/part1.txt", "A foreign corporation shall not be subject to the branch profits tax for the taxable year in which it completely terminates all of its U.S. trade or business within the meaning of paragraph (a)(2) of this section."⟩,
+   ⟨"The corporation did not transfer part or all of its US assets to a US corporation it controlled in exchange for stock or securities under section 351.", "26 CFR 1.884-2T(d)(1)–(3)", "federal/cfr/t26/part1.txt", "(d) Incorporation under section 351—(1) In general. The following rules apply to the transfer by a foreign corporation engaged (or deemed engaged) in the conduct of a U.S. trade or business (the “transferor”) of part or all of its U.S. assets to a U.S. corporation (the “transferee”) in exchange for stock or securities in the transferee in a transaction that qualifies under section 351(a) (a “section 351 transaction”), provided that immediately after the transaction, the transferor is in control (as defined in section 368(c)) of the transferee, without regard to other transferors. (2) Inapplicability of paragraph (a)(1) of this section to section 351 transactions. Paragraph (a)(1) of this section does not apply to exempt the transferor from branch profits tax liability for the taxable year in which a section 351 transaction described in paragraph (d)(1) of this section occurs and shall not apply for any subsequent taxable year of the transferor in which it, or a successor-in-interest, owns stock or securities of a transferee as of the close of the transferor's taxable year. (3) Transferor's dividend equivalent amount for the taxable year in which a section 351 transaction occurs. The dividend equivalent amount of the transferor for the taxable year in which a section 351 transaction described in paragraph (d)(1) of this section occurs shall be determined under the provisions of § 1.884-1, as modified by the provisions of this paragraph (d)(3) provided that the transferee elects under paragraph (d)(4) of this section to be allocated a proportionate amount of the transferor's effectively connected earnings and profits and non-previously taxed accumulated effectively connected earnings and profits and the foreign corporation files a statement as provided in paragraph (d)(5)(i) of this section and complies with the agreement included in such statement with respect to a subsequent disposition of the transferee's stock. (i) U.S. net equity. The transferor's U.S. net equity as of the close of the taxable year shall be determined without regard to any transfer in that taxable year of U.S. assets to or from the transferee pursuant to a section 351 transaction, and without regard to any U.S. liabilities assumed or acquired by the transferee from the transferor in that taxable year pursuant to a section 351 transaction. The transferor's adjusted basis for earnings and profits purposes in U.S. assets transferred to the transferee pursuant to a section 351 transaction shall be the adjusted basis of those assets for earnings and profits purposes immediately prior to the section 351 transaction, increased by the amount of any gain recognized by the transferor on the transfer of such assets in the section 351 transaction to the extent taken into account for earnings and profits purposes. (ii) Effectively connected earnings and profits. Subject to the limitation in paragraph (d)(3)(iii) of this section, the calculation of the transferor's dividend equivalent amount shall take into account the transferor's effectively connected earnings and profits for the taxable year in which a section 351 transaction occurs (including any amount of gain recognized to the transferor pursuant to the section 351 transaction to the extent the gain is taken into account for earnings and profits purposes) and, for purposes of applying the limitation of § 1.884-1(b)(3)(ii), its non-previously taxed accumulated effectively connected earnings and profits, determined without regard to the allocation to the transferee of the transferor's effectively connected earnings and profits and non-previously taxed accumulated effectively connected earnings and profits pursuant to the election under paragraph (d)(4)(i) of this section. (iii) Limitation on dividend equivalent amount. The dividend equivalent amount determined under this paragraph (d)(3) shall not exceed the sum of the transferor's effectively connected earnings and profits and non-previously taxed accumulated effectively connected earnings and profits determined after taking into account the allocation to the transferee of the transferor's earnings pursuant to an election under paragraph (d)(4)(i) of this section."⟩,
+   ⟨"The corporate tax return shows no transfer of US assets in a section 381 liquidation or reorganization.", "26 CFR 1.884-2T(c)(1)–(2)", "federal/cfr/t26/part1.txt", "(c) Liquidation, reorganization, etc. of a foreign corporation. The following rules apply to the transfer by a foreign corporation engaged (or deemed engaged) in the conduct of a U.S. trade or business (the “transferor”) of its U.S. assets to another corporation (the “transferee”) in a complete liquidation or reorganization described in section 381(a) (a “section 381(a) transaction”) if the transferor is engaged (or deemed engaged) in the conduct of a U.S. trade or business immediately prior to the section 381(a) transaction. For purposes of this paragraph (c), a section 381(a) transaction is considered to occur in the taxable year that ends on the date of distribution or transfer (as defined in § 1.381(b)-1(b)) pursuant to the section 381(a) transaction. (1) Inapplicability of paragraph (a)(1) of this section to section 381(a) transactions. Paragraph (a)(1) of this section (relating to the complete termination of a U.S. trade or business of a foreign corporation) does not apply to exempt the transferor from branch profits tax liability for the taxable year in which the section 381(a) transaction occurs or in any succeeding taxable year. (2) Transferor's dividend equivalent amount for the taxable year in which a section 381(a) transaction occurs. The dividend equivalent amount for the taxable year, including a short taxable year, in which a section 381(a) transaction occurs shall be determined under the provisions of § 1.884-1, as modified under the provisions of this paragraph (c)(2)."⟩,
+   ⟨"The US earnings schedule and related asset and liability figures exclude the special shipping, export, real property stock, insurance and election items listed in section 884(d)(2).", "IRC 884", "federal/usc/sections/s884.txt", "(2) Exception for certain income The term “effectively connected earnings and profits” shall not include any earnings and profits attributable to— (A) income not includible in gross income under paragraph (1) or (2) of section 883(a), (B) income treated as effectively connected with the conduct of a trade or business within the United States under section 921(d) or 926(b) (as in effect before their repeal by the FSC Repeal and Extraterritorial Income Exclusion Act of 2000), (C) gain on the disposition of a United States real property interest described in section 897(c)(1)(A)(ii), (D) income treated as effectively connected with the conduct of a trade or business within the United States under section 953(c)(3)(C), or (E) income treated as effectively connected with the conduct of a trade or business within the United States under section 882(e). Property and liabilities of the foreign corporation treated as connected with such income under regulations prescribed by the Secretary shall not be taken into account in determining the U.S. assets or U.S. liabilities of the foreign corporation."⟩]
 def branchAmount : Rule :=
   { fn := "DividendEquivalentAmount", title := "Profit a foreign company takes out of its U.S. branch", jur := "federal", cat := "income", records := ["fed-branch-profits-tax"], cite := "IRC 884(b); 26 CFR 1.884-1(b)"
     conditions := branchIf
@@ -438,7 +444,7 @@ def branchAmount : Rule :=
 def branch : Rule :=
   { fn := "BranchProfitsTax", title := "Branch profits tax", jur := "federal", cat := "income", records := ["fed-branch-profits-tax"], cite := "IRC 884(a), (e)"
     conditions := branchIf
-    doc := "the 30% tax on profit that a foreign company takes out of its U.S. branch, on top of the 21% corporate tax. A treaty may set a lower rate."
+    doc := "the 30% tax on profit that a foreign company takes out of its continuing U.S. branch outside incorporation, liquidation or reorganization, on top of the 21% corporate tax. A treaty may set a lower rate."
     inputs := branchAmount.inputs ++ [⟨"treatyRate", "rate", 0, 100000, "Rate in a treaty the company qualifies for (100,000 if none)"⟩]
     body := atRate (branchAmount.app [v 0, v 1, v 2, v 3]) (.min (v 4) branchRate) }
 
@@ -553,13 +559,15 @@ def startEach := usd "planStartupCreditPerEmployee" 25000 "$250" "45E" "45E(b)(1
 def startCap := usd "planStartupCreditMost" 500000 "$5,000" "45E" "45E(b)(1)(B)(ii)" "to participate in the eligible employer plan maintained by the eligible employer, or (ii) $5,000, and"
 def startupCredit : Rule :=
   { fn := "PensionStartupCredit", title := "Credit for starting a retirement plan", jur := "federal", cat := "income", records := ["fed-employer-credits"], cite := "IRC 45E(a), (b), (c), (e)(4), Notice 2024-2 B-4 and footnote 1"
-    doc := "the annual plan startup credit in the first three credit years. The first-year headcount sets the rate during the two-year growth period unless a business transaction caused the increase."
+    doc := "the annual plan startup credit in the first three credit years. The first credit year can precede the plan. Growth relief requires an earlier year with the plan in place."
     inputs := [amt "startupCosts" "Ordinary costs to set up and run the plan this year", headcount "employees" "Employees paid at least $5,000 last year", headcount "eligibleLowerPaid" "Employees who may join the plan and are not highly compensated",
       headcount "initial" "Employees paid at least $5,000 in the year before the first startup credit year",
-      bizYesNo "transaction" "Did an acquisition, disposition or similar transaction cause the increase in that count since the first credit year?"]
-    body := .letE "size" (.ifEq (v 4) 1 (.max (v 1) (v 3)) (v 3)) <|
-      .ifEq (v 2) 0 0 (.letE "rate" (.ifLe (v 5) startSmall startRateSmall (.ifLe (v 5) startMost startRate 0)) <|
-      .min (atRate (v 0) (v 6)) (.max startLeast (.min (v 2 * startEach) startCap))) }
+      bizYesNo "transaction" "Did an acquisition, disposition or similar transaction cause the payroll count to cross the 50 or 100 employee threshold?",
+      bizYesNo "maintained" "Before this claim year, did the employer establish and keep the plan for at least one year?",
+      headcount "prior" "Lowest count paid at least $5,000 in the year preceding any earlier year with this plan in place during the credit period. Enter zero if there was no such year."]
+    body := .letE "size" (.max (v 3) (.ifEq (v 4) 1 (v 1) (.ifEq (v 5) 1 (.min (v 1) (v 6)) (v 1)))) <|
+      .ifEq (v 2) 0 0 (.letE "rate" (.ifLe (v 7) startSmall startRateSmall (.ifLe (v 7) startMost startRate 0)) <|
+      .min (atRate (v 0) (v 8)) (.max startLeast (.min (v 2 * startEach) startCap))) }
 
 def contribQuote : String := "1st | 100% | 2nd | 75% | 3rd | 50% | 4th | 25% |"
 def contribFull := pct "planContributionShareFirst" 100000 "100%" "45E" "45E(f)(3)" contribQuote
@@ -897,20 +905,24 @@ theorem factoring_correct (a p : Int) :
 
 /-- Minimum for each person when the IRS announced an examination first. -/
 def noticeLeast (k : Int) : Int := if k = 0 then 0 else if k = 1 then 250000 else 1500000
-theorem cobra_eval (n d x k : Int) : cobra.run [n, d, x, k, 0, 0] = max (max 0 (d - x) * min (n * 10000) 20000) (min (n * noticeLeast k) (d * min (n * 10000) 20000)) := rfl
+theorem cobra_period (n days x k deadline : Int) :
+    let d := min days deadline
+    cobra.run [n, days, x, k, 0, 0, deadline] = max (max 0 (d - x) * min (n * 10000) 20000) (min (n * noticeLeast k) (d * min (n * 10000) 20000)) := rfl
+theorem cobra_eval (n d x k : Int) : cobra.run [n, d, x, k, 0, 0, d] = max (max 0 (d - x) * min (n * 10000) 20000) (min (n * noticeLeast k) (d * min (n * 10000) 20000)) := by
+  simpa only [min_self] using cobra_period n d x k d
 theorem planFailure_eval (n d x k : Int) : planFailure.run [n, d, x, k, 0, 0,0,0,0,0] = max (max 0 (d - x) * (n * 10000)) (min (n * noticeLeast k) (d * (n * 10000))) := rfl
 
 /-- **COBRA and group health plan failures: $100 a day, a family limit for COBRA only, and a minimum once the IRS has called.**
-Law: IRC 4980B(b)(1), (b)(3), (c)(1) to (c)(3); 4980D(b)(1), (b)(3), (c)(1), (c)(2).
-Says: with no excused days the tax is $100 for each person and day; for COBRA $100 a day for one person and $200 a day for two or more from the same event. Excused days lower it, but never below zero, and if the IRS announced an examination first not below
+Law: IRC 4980B(b)(1)–(3), (c)(1) to (c)(3); 4980D(b)(1), (b)(3), (c)(1), (c)(2).
+Says: for COBRA the day count already stops at the statutory cutoff. With no excused days the tax is $100 for each person and day; for COBRA $100 a day for one person and $200 a day for two or more from the same event. Excused days lower it, but never below zero, and if the IRS announced an examination first not below
 the smaller of the full amount and $2,500 ($15,000) for each person. It is never above the full amount.
 Why: the per-person tax of 4980D has no family limit, so a plan defect that touches 50 people for 30 days costs $150,000, where one missed COBRA notice for a family costs $6,000.
 Limits: the yearly limits for honest mistakes are in `failureCap`. The statute states the minimum for each person; for a COBRA family the $200 a day is shared equally here to apply it. Church plans and insured small employers have exceptions. -/
 theorem healthFailure_correct (n d x k : Int) (hn : 0 ≤ n) (hd : 0 ≤ d) (hx : 0 ≤ x) :
-    planFailure.run [n, d, 0, k, 0, 0,0,0,0,0] = d * (n * 10000) ∧ cobra.run [1, d, 0, k, 0, 0] = d * 10000 ∧ (2 ≤ n → cobra.run [n, d, 0, k, 0, 0] = d * 20000) ∧
-    planFailure.run [n, d, x, 0, 0, 0,0,0,0,0] = max 0 (d - x) * (n * 10000) ∧ planFailure.run [n, d, x, k, 0, 0,0,0,0,0] ≤ d * (n * 10000) ∧ cobra.run [n, d, x, k, 0, 0] ≤ d * min (n * 10000) 20000 ∧
+    planFailure.run [n, d, 0, k, 0, 0,0,0,0,0] = d * (n * 10000) ∧ cobra.run [1, d, 0, k, 0, 0, d] = d * 10000 ∧ (2 ≤ n → cobra.run [n, d, 0, k, 0, 0, d] = d * 20000) ∧
+    planFailure.run [n, d, x, 0, 0, 0,0,0,0,0] = max 0 (d - x) * (n * 10000) ∧ planFailure.run [n, d, x, k, 0, 0,0,0,0,0] ≤ d * (n * 10000) ∧ cobra.run [n, d, x, k, 0, 0, d] ≤ d * min (n * 10000) 20000 ∧
     (d ≤ x → planFailure.run [n, d, x, 1, 0, 0,0,0,0,0] = min (n * 250000) (d * (n * 10000)) ∧ planFailure.run [n, d, x, 2, 0, 0,0,0,0,0] = min (n * 1500000) (d * (n * 10000))) ∧
-    planFailure.run [50, 30, 0, 0, 0, 0,0,0,0,0] = 15000000 ∧ cobra.run [4, 30, 0, 0, 0, 0] = 600000 := by
+    planFailure.run [50, 30, 0, 0, 0, 0,0,0,0,0] = 15000000 ∧ cobra.run [4, 30, 0, 0, 0, 0, 30] = 600000 := by
   have p1 : 0 ≤ d * (n * 10000) := Int.mul_nonneg hd (by omega)
   have p2 : max 0 (d - x) * (n * 10000) ≤ d * (n * 10000) := Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
   have p3 : 0 ≤ max 0 (d - x) * (n * 10000) := Int.mul_nonneg (by omega) (by omega)
@@ -1113,7 +1125,7 @@ Law: IRC 884(a) "30 percent of the dividend equivalent amount"; (b)(1), (b)(2); 
 Says: the tax is the nearest cent to the amount times the smaller of 30% and the treaty rate; the amount is never negative. If a branch earns E and leaves g of it in the business (0 up to E), and takes g out in a later year without earnings, the two amounts add
 up to E exactly.
 Why: the tax stands in for the 30% on dividends that a subsidiary would pay. Together with the 21% corporate tax it takes 44.7% of profit that is taken out at once.
-Limits: net equity and earnings and profits are for the caller, as is the treaty test for qualified residents. -/
+Limits: ordinary continuing branches only. Section 351 transfers of part or all of a branch, section 381 transfers and complete termination require separate computations. Use the corporate return for equity, earnings and any treaty rate. -/
 theorem branch_correct (e s t a r g : Int) (hg : 0 ≤ g) (hge : g ≤ e) :
     Nearest (branch.run [e, s, t, a, r]) (branchAmount.run [e, s, t, a] * min r 30000) 100000 ∧ 0 ≤ branchAmount.run [e, s, t, a] ∧
     branchAmount.run [e, s, s + g, 0] + branchAmount.run [0, s + g, s, e - branchAmount.run [e, s, s + g, 0]] = e ∧ 21000 + (100000 - 21000) * 30000 / 100000 = (44700 : Int) := by
@@ -1199,14 +1211,15 @@ theorem substantial_reduction_example :
 theorem holdingCompany_example : substantial.run [750000,3000000,3,0,0,0] = 1 := by decide +kernel
 
 /-- **Defenses and exceptions to manager and health plan taxes.**
-Law: IRC 4958(a)(2), 4980B(d), 4980D(b)(3)(C), (c)(4), (d).
-Says: the manager defense and the COBRA exclusions cancel the tax. Church plans keep the daily charge but have no examination minimum. A fully insured small employer owes nothing for insurer-only failures outside section 9811. Deduct only the waiver granted.
+Law: IRC 4958(a)(2), 4980B(b)(2), (d), 4980D(b)(3)(C), (c)(4), (d).
+Says: COBRA days stop at correction or six months after required continuation ends, whichever comes first, ignoring premium default. The same cutoff limits the examination minimum. The manager defense and COBRA exclusions cancel the tax. Church plans keep the daily charge but have no examination minimum. A fully insured small employer owes nothing for insurer-only failures outside section 9811. Deduct only the waiver granted.
 Why: the minimum otherwise reinstates $2,500 even where every day was excused.
 Limits: the workforce test is for the event year, preserving earlier rights. A waiver here is the amount allocated to this failure. -/
-theorem special_defenses (a n d x k defense small exempt church waiver insured issuer staff newborn : Int) :
+theorem special_defenses (a n d x k deadline defense small exempt church waiver insured issuer staff newborn : Int) :
     excessBenefitManager.run [a,defense] = (if defense = 1 then 0 else min ((a * 10000 + 50000) / 100000) 2000000) ∧
-    cobra.run [n,d,x,k,small,exempt] =
-      (if small = 1 then 0 else if exempt = 1 then 0 else
+    cobra.run [n,d,x,k,small,exempt,deadline] =
+      (let d := min d deadline
+       if small = 1 then 0 else if exempt = 1 then 0 else
        max (max 0 (d - x) * min (n * 10000) 20000)
          (min (n * (if k = 0 then 0 else if k = 1 then 250000 else 1500000)) (d * min (n * 10000) 20000))) ∧
     planFailure.run [n,d,x,k,church,waiver,insured,issuer,staff,newborn] =
@@ -1219,7 +1232,9 @@ theorem planFailure_insurer_example :
     planFailure.run [1,1,0,0,0,0,1,1,1,0] = 0 ∧ planFailure.run [1,1,0,0,0,0,1,1,1,1] = 10000 := by decide +kernel
 
 theorem managerDefense_example : excessBenefitManager.run [100000,1] = 0 := by decide +kernel
-theorem smallEmployerCobra_example : cobra.run [1,30,0,0,1,0] = 0 := by decide +kernel
+theorem cobraCutoff_example :
+    cobra.run [1,300,0,0,0,0,213] = 2130000 ∧ cobra.run [2,300,300,2,0,0,10] = 200000 := by decide +kernel
+theorem smallEmployerCobra_example : cobra.run [1,30,0,0,1,0,30] = 0 := by decide +kernel
 theorem churchPlan_example : planFailure.run [1,30,30,1,1,0,0,0,0,0] = 0 := by decide +kernel
 
 /-- **Nonperiodic withholding elections and identification.**
@@ -1252,7 +1267,7 @@ theorem special_years (x y k yr i j p e c r n : Int) :
       (let threshold := if yr = 0 then 3200000000 else 3300000000
        min ((c * (if k ≤ threshold then 50000 else 40000) + r * 10000 + 50000) / 100000)
          (if yr = 0 then (if k ≤ threshold then 60000000 else 50000000) else if k ≤ threshold then 61913240 else 51594367)) ∧
-    startupCredit.run [c,e,n,e,0] = (if n = 0 then 0 else min ((c * (if e ≤ 50 then 100000 else if e ≤ 100 then 50000 else 0) + 50000) / 100000) (max 50000 (min (n * 25000) 500000))) ∧
+    startupCredit.run [c,e,n,e,0,0,0] = (if n = 0 then 0 else min ((c * (if max e e ≤ 50 then 100000 else if max e e ≤ 100 then 50000 else 0) + 50000) / 100000) (max 50000 (min (n * 25000) 500000))) ∧
     contribCredit.run [x,y,e,p,50] =
       (if p ≤ 11000000 then
          (let rate := if y ≤ 2 then 100000 else if y = 3 then 75000 else if y = 4 then 50000 else if y = 5 then 25000 else 0
@@ -1264,7 +1279,7 @@ theorem careReceipt_limit :
     careCredit.run [150000000,0,3300000000,1] = 61913240 ∧
     careCredit.run [150000000,0,3300000001,1] = 51594367 := by decide +kernel
 
-theorem noParticipant_example : startupCredit.run [100000, 10, 0, 10, 0] = 0 := by decide +kernel
+theorem noParticipant_example : startupCredit.run [100000, 10, 0, 10, 0, 0, 0] = 0 := by decide +kernel
 
 /-- **Customs exemptions remove the minimum and any manual surcharge too.**
 Law: 19 CFR 24.23(b), (c) and the fiscal year fee notices.
@@ -1335,14 +1350,19 @@ theorem healthCredit_examples : halfUp.run [healthCreditScaled 7200000 50000 250
 
 /-- **Credit for starting a retirement plan: all of the cost up to 50 employees, half up to 100, within a band.**
 Law: IRC 45E(a), (b)(1), (e)(4), 408(p)(2)(C)(i) and Notice 2024-2 B-4.
-Says: use the initial count, or the higher of the initial and current counts for transaction-driven growth. With no eligible lower-paid employee the credit is zero. Otherwise the credit is the smaller of the cost share (100%, 50% or nothing, to the nearest cent) and a limit that is $250 for each eligible lower-paid employee, but at least $500 and at most $5,000. The limit is $500 up to two such employees and $5,000 from twenty.
+Says: the first and current credit years must both meet each size test. Within the three credit years, an earlier year with the plan established and maintained can preserve its size band for organic growth. An election to start the credit early does not by itself preserve that band. With no eligible lower-paid employee the credit is zero. Otherwise the credit is the smaller of the cost share (100%, 50% or nothing, to the nearest cent) and a limit that is $250 for each eligible lower-paid employee, but at least $500 and at most $5,000. The limit is $500 up to two such employees and $5,000 from twenty.
 Why: the band has a floor and a ceiling for the limit, not for the credit: costs of $300 give $300, not $500.
 Limits: first credit year and the two after it. An owner alone, without other employees, does not qualify. -/
-theorem startupCredit_correct (c current n initial transaction : Int) :
-    let e := if transaction = 1 then max current initial else initial
-    (∃ s, Nearest s (c * (if e ≤ 50 then 100000 else if e ≤ 100 then 50000 else 0)) 100000 ∧ startupCredit.run [c, current, n, initial, transaction] = (if n = 0 then 0 else min s (max 50000 (min (n * 25000) 500000)))) ∧
-    (n ≤ 2 → max 50000 (min (n * 25000) 500000) = 50000) ∧ (20 ≤ n → max 50000 (min (n * 25000) 500000) = 500000) ∧ startupCredit.run [30000, 5, 1, 5, 0] = 30000 ∧ startupCredit.run [1000000, 51, 30, 51, 0] = 500000 ∧ startupCredit.run [600000, 51, 30, 51, 0] = 300000 :=
+theorem startupCredit_correct (c current n initial transaction maintained prior : Int) :
+    let e := max initial (if transaction = 1 then current else if maintained = 1 then min current prior else current)
+    (∃ s, Nearest s (c * (if e ≤ 50 then 100000 else if e ≤ 100 then 50000 else 0)) 100000 ∧ startupCredit.run [c, current, n, initial, transaction, maintained, prior] = (if n = 0 then 0 else min s (max 50000 (min (n * 25000) 500000)))) ∧
+    (n ≤ 2 → max 50000 (min (n * 25000) 500000) = 50000) ∧ (20 ≤ n → max 50000 (min (n * 25000) 500000) = 500000) ∧ startupCredit.run [30000, 5, 1, 5, 0, 0, 0] = 30000 ∧ startupCredit.run [1000000, 51, 30, 51, 0, 0, 0] = 500000 ∧ startupCredit.run [600000, 51, 30, 51, 0, 0, 0] = 300000 :=
   ⟨⟨_, nearCent rfl, rfl⟩, fun h => by omega, fun h => by omega, by decide +kernel, by decide +kernel, by decide +kernel⟩
+
+theorem startupGrace_example :
+    startupCredit.run [100000,101,4,50,0,0,0] = 0 ∧
+    startupCredit.run [100000,101,4,50,0,1,50] = 100000 ∧
+    startupCredit.run [100000,101,4,50,0,1,51] = 50000 := by decide +kernel
 
 /-- The share of section 45E(f)(3) for each year of the plan. -/
 def contribShare (y : Int) : Int := if y ≤ 2 then 100000 else if y = 3 then 75000 else if y = 4 then 50000 else if y = 5 then 25000 else 0
