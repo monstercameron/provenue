@@ -57,7 +57,8 @@ def interest : Rule :=
       choice "taxKind" "Tax on the late return or notice" ["Sales or use", "Reemployment", "Documentary stamp", "Fuel", "Other tax or fee listed in TIP 26ADM-06"]]
     body := .letE "annualRate" (pickE (v 2) 0 interestFirst interestRest) <|
       .letE "factor" (v 1 * interestFactor.app [v 4, interestYear]) <|
-      halfUp.app [v 0 * (.ifEq (v 3) 1 (.min (v 5) (.div (reemploymentCap * nineDecimals) rateScale)) (v 5)), nineDecimals] }
+      .letE "limited" (.ifEq (v 3) 1 (.min (v 5) (.div (reemploymentCap * nineDecimals) rateScale)) (v 5)) <|
+      halfUp.app [v 0 * v 6, nineDecimals] }
 
 /-- **Reemployment interest cannot exceed one percent for a calendar month.**
 Law: s. 443.141(1)(a), TIP 26ADM-06.
@@ -72,8 +73,8 @@ theorem interest_by_tax (x d k t : Int) :
   rw [h, show (if k = 1 then (11000 : Int) else if k = 2 then 11000 else 11000) = 11000 by split <;> (try split) <;> rfl]
   unfold lateFactor
   by_cases hk : k = 0
-  · simp only [hk, if_true, show interestFactor.run [12000, 365] = 328767 by decide +kernel]
-  · simp only [hk, if_false, show interestFactor.run [11000, 365] = 301370 by decide +kernel]
+  · simp only [hk, ite_true, show interestFactor.run [12000, 365] = 328767 by decide +kernel]
+  · simp only [hk, ite_false, show interestFactor.run [11000, 365] = 301370 by decide +kernel]
 
 theorem interest_reemployment_boundary :
     interest.run [10000000,31,0,1] = 100000 ∧ interest.run [10000000,31,1,1] = 93425 := by decide +kernel
