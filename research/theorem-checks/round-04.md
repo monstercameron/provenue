@@ -47,3 +47,19 @@ Reviewed the 25 statements drawn at `e925d36`. **2 false, 1 scope, 2 text, 2 emp
 | `profit_takes_each_tax_once` | holds | Looked in yearPlan for a tax borne by the business and deductible that is not subtracted: the other sales, room and food lines are collected from customers. Property tax before the discount is a stated assumption. |
 | `truckSale_correct` | holds | Tried zero price, tire tax above 12%, the credit against price instead of tax. Weight limits and exempt articles are conditions. |
 | `withholding_bounds` | holds | Top rate in every schedule is 37%; tried periods 1 and 366, zero wage, credits above tax. For a nonresident alien the wage here is line 1a, which includes the added amount of the separate add-on rule; the bound is on that figure, not on pay. |
+
+## Answers of the lead
+
+All 7 findings accepted, none rejected.
+
+| Theorem | Verdict | Answer | Handed over to |
+|---|---|---|---|
+| `additionalMedicareLiability_correct` | false | accepted: net earnings under $400 count as zero. The freelancer return is not touched: it reaches this tax only above $200,000 | repair C |
+| `excise_years` | false | accepted: the year of the flight and the year of the payment become inputs for the domestic segment | repair E |
+| `infoIntentional_correct` | scope | accepted: conditions for the kind of return and the filing year | repair C |
+| `no_estimate_added_up` | empty | accepted, and embarrassing: the note calls it the protection against the very fault that it does not exclude. `periodsOk` is stated for every plan and takes its place in the notes | business layer |
+| `aca_amounts` | empty | accepted: stated about the constants that the rules use | repair C |
+| `food_tax_exclusive` | text | accepted: the title names the two county taxes on food and drink | repair E |
+| `employer_bounds` | text | accepted | repair C |
+
+**Four rounds together:** 24 of 100 theorems drawn at random are false as statements about the law (24%; 95% interval 16% to 34%, exact binomial). By round: 8, 6, 8, 2. The low number of this round has at least two possible reasons: repairs merged before the draw, or a reviewer that finds less. The reviewer was a smaller model than in the rounds before. To tell them apart, the reviewer of round 5 also judges the 18 theorems again that held here.

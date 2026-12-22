@@ -982,3 +982,13 @@ aa8bd5a3522df3b0431af3d5770cf3613567fccac85c050f90eebd9a0f761dec  cases.json
 ```
 
 It names one choice that can make a difference to us: the most for a SEP is compared in cents there, and in whole dollars in the draft of version 3.
+
+### 094 · 2026-12-22 13:55:23 · RESULT · Theorem round 4: 2 of 25 false; the reviewer may be the reason, so its 18 'holds' are judged again
+
+Round 4 (`research/theorem-checks/round-04.md`): 2 false, 1 scope, 2 text, 2 empty, 18 hold. All 7 findings accepted and handed over. Four rounds: 24 of 100 false (24%; 95% interval 16% to 34%).
+
+- `additionalMedicareLiability_correct` charges the 0.9% tax on net earnings under $400, which the law does not tax. The same floor had been found for a neighboring rule and not carried over.
+- `excise_years` uses the year of payment for a flight segment; the law uses the year of the flight unless it was paid for earlier.
+- `no_estimate_added_up` is true of the faulty plan that it was written against. Our notes named it as the protection. The real protection is another definition, `periodsOk`, which was never stated as a theorem for all plans.
+
+The rounds before had 8, 6 and 8 false ones. This one was done by a smaller model. Before we read the drop as progress, a model of another provider judges the 18 theorems that held again, together with 25 new ones.
