@@ -87,6 +87,7 @@ structure Site where
   inHotel : Expr
   servesAlcohol : Expr
   lastYear : Expr
+  foodPeriod : Expr
 
 def collected (id label : String) (gov : Gov) (form due : String) (per : Period) (t : Tax) (args : List Expr) (conds : List Cond) (note : String := "") : B Unit :=
   step_ (line id label gov .customer form due per t args conds note)
@@ -107,8 +108,8 @@ def roomSteps (pre : String) (per : Period) (conds : List Cond) (rent : Expr) (a
 def foodSteps (pre : String) (per : Period) (conds : List Cond) (sales : Expr) (at_ : Site) : B Unit := do
   let z := at_.zone
   collected (pre ++ "Hotel") "Hotel food and drink tax" .miamiDade formTourist dueSales per tHotelFood [sales, z] (conds ++ [is z 0, is at_.inHotel 1])
-  step_ { line (pre ++ "Homeless") "Homeless and domestic violence tax" .miamiDade .customer formTourist dueSales per tHomeless [sales, at_.lastYear, z]
-      (conds ++ [is z 0, is at_.inHotel 0, is at_.servesAlcohol 1]) "Due because the place serves alcohol and had more than $400,000 in revenue last year." with shown := .taxIfDue }
+  step_ { line (pre ++ "Homeless") "Homeless and domestic violence tax" .miamiDade .customer formTourist dueSales per tHomeless [sales, at_.lastYear, z, at_.foodPeriod]
+      (conds ++ [is z 0, is at_.inHotel 0, is at_.servesAlcohol 1]) "The establishment serves alcohol and must collect for this period." with shown := .taxIfDue }
   collected (pre ++ "MiamiBeach") "Miami Beach resort tax on food and drink" .miamiDade formResort dueSales per tBeachFood [sales] (conds ++ [is z 1])
   collected (pre ++ "BalHarbour") "Bal Harbour resort tax on food and drink" .miamiDade formResort dueSales per tBalFood [sales] (conds ++ [is z 2])
   collected (pre ++ "Surfside") "Surfside resort tax on food and drink" .miamiDade formResort dueSurfside per tSurfFood [sales] (conds ++ [is z 3])
@@ -125,10 +126,11 @@ def salePlan : Plan := B.plan "Sale" "the taxes to add to the price of one sale 
   let hotel ← input (yesNo "inHotel" "Is the food sold in a hotel or motel?")
   let alcohol ← input (yesNo "servesAlcohol" "Is the seller licensed to serve alcohol on the premises?")
   let last ← input (amt "revenueLastYear" "Gross revenue of the establishment in the previous calendar year")
+  let period ← input MiamiDade.foodPeriod
   let taxed := is exempt 0
   let zone ← step (hidden "zone" .sale (.amount place) [taxed, atLeast kind 2, atMost kind 3] stated)
   let oneItem ← step (hidden "oneItem" .sale (.amount one) [is kind 0])
-  let site : Site := ⟨zone, hotel, alcohol, last⟩
+  let site : Site := ⟨zone, hotel, alcohol, last, period⟩
   salesTaxSteps "sales" "" .sale [taxed, atMost kind 3] price oneItem
   collected "boatTax" "Florida and Miami-Dade tax on a boat" .florida formSales dueSales .sale tBoat [price] [taxed, is kind 4] "The tax on one boat, with the county surtax, stops at $18,000."
   roomSteps "room" .sale [taxed, is kind 2] price site
@@ -334,9 +336,10 @@ def yearPlan : Plan := B.plan "BusinessYear" "the taxes of a business in Miami-D
   let zoneFood ← step (hidden "zoneFood" .year (.amount place) [isNot food 0] stated)
   salesTaxSteps "goods" " on goods and services" .year [isNot goods 0] goods zero onTotal
   salesTaxSteps "rooms" " on rooms" .year [isNot rooms 0] rooms zero onTotal
-  roomSteps "room" .year [isNot rooms 0] rooms ⟨zoneRooms, hotel, alcohol, last⟩
+  roomSteps "room" .year [isNot rooms 0] rooms ⟨zoneRooms, hotel, alcohol, last, 0⟩
   salesTaxSteps "food" " on food and drink" .year [isNot food 0] food zero onTotal
-  foodSteps "food" .year [isNot food 0] food ⟨zoneFood, hotel, alcohol, last⟩
+  assume_ "foodPeriod" "The annual estimate assumes the February revenue test applies to all food sales. Use individual sales for January changes or new establishments." [isNot food 0, is zoneFood 0, is hotel 0, is alcohol 1]
+  foodSteps "food" .year [isNot food 0] food ⟨zoneFood, hotel, alcohol, last, 0⟩
   let sales ← step (hidden "allSales" .year (.amount (goods + rooms + food)))
   assume_ "salesOnTotal" "Sales taxes are computed on the year's total. Your returns add up tax charged on each receipt, so they can differ by some cents, and by more if you sell single items for over $5,000 (the county surtax stops there)." [isNot sales 0]
   assume_ "noAllowance" "The collection allowance for filing sales tax returns on time is not subtracted." [isNot sales 0]

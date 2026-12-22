@@ -68,8 +68,8 @@ READINGS = {
     "BaseErosionTax": ("80% of the protected credits rounded to the cent", beat),
 }
 
-# Inputs that a rule got after the task was written, with the value that gives the task's question: no wine earlier in the year.
-LATER = {"WineProducerCredit": [0]}
+# Inputs that a rule got after the task was written, with the value that gives the task's question: no wine earlier in the year and fuel oil for non-engine use.
+LATER = {"WineProducerCredit": [0], "MiamiDadeUtilityTaxFuelOil": [0]}
 
 rnd = random.Random(20261222)
 rows, lines = [], []

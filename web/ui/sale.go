@@ -31,6 +31,7 @@ func salePage(ctx context.Context, _ *router.Context, data rx.Read[saleResult]) 
 	c := newCalc(api.Sale, data.Peek())
 	kind, price, place := rx.New(string(in.Kind)), moneyField(int64(in.Price)), rx.New(string(in.Place))
 	exempt, inHotel, alcohol, lastYear := rx.New(in.Exempt), rx.New(in.InHotel), rx.New(in.ServesAlcohol), moneyField(int64(in.RevenueLastYear))
+	period := newChoiceField([]string{"Annual test from February 1", "January, previously exempt", "January, previously collecting", "First 45 days", "After day 45, exempt under the projection", "After day 45, continuing collection"}, in.FoodPeriod)
 	isKind := func(ks ...tax.SaleKind) rx.Getter[bool] {
 		return func(t *rx.Track) bool {
 			now := kind.Get(t)
@@ -45,13 +46,13 @@ func salePage(ctx context.Context, _ *router.Context, data rx.Read[saleResult]) 
 	food := isKind(tax.Food)
 	needsRevenue := func(t *rx.Track) bool { return food(t) && alcohol.Get(t) && !inHotel.Get(t) }
 
-	c.watch(ctx, func(t *rx.Track) { exempt.Get(t); inHotel.Get(t); alcohol.Get(t) })
+	c.watch(ctx, func(t *rx.Track) { exempt.Get(t); inHotel.Get(t); alcohol.Get(t); period.pick.Get(t) })
 	submit := func() {
-		if !readAll(price, lastYear) {
+		if !readAll(price, lastYear) || !period.read() {
 			return
 		}
 		c.run(ctx, tax.SaleInput{Kind: tax.SaleKind(kind.Peek()), Price: tax.Money(price.value()), Place: tax.Place(place.Peek()), Exempt: exempt.Peek(),
-			InHotel: inHotel.Peek(), ServesAlcohol: alcohol.Peek(), RevenueLastYear: tax.Money(lastYear.value())}, c.reveal)
+			InHotel: inHotel.Peek(), ServesAlcohol: alcohol.Peek(), RevenueLastYear: tax.Money(lastYear.value()), FoodPeriod: period.value()}, c.reveal)
 	}
 	return page("One sale", "See which taxes to add to a sale in Miami-Dade County, and what to put on the receipt.",
 		h.Div(columns,
@@ -69,7 +70,9 @@ func salePage(ctx context.Context, _ *router.Context, data rx.Read[saleResult]) 
 						check(ctx, "The place serves alcohol", "It has a state licence for alcohol that is drunk there.", alcohol))
 				}),
 				h.If(needsRevenue, func(ctx context.Context) h.Node {
-					return lastYear.node(ctx, "The place's revenue last year", "One county tax starts only above a yearly revenue.")
+					return h.Div(formStyle,
+						period.node(ctx, "Which collection period applies?", "In January keep the previous status. New businesses collect for 45 days, then use the revenue projection. Skip the first year-end review if open fewer than 45 days."),
+						lastYear.node(ctx, "The place's revenue last year", "Used only for the annual test from February 1."))
 				}),
 				check(ctx, "The sale is exempt", "The buyer gave you a resale or exemption certificate, or the law exempts the item.", exempt),
 				submitButton(ctx, "Work out the tax", c.busy)),
