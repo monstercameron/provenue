@@ -13,7 +13,6 @@ open TaxKernel
 
 /-- $100 million, the largest profit for which every product stays inside 64 bits. -/
 def maxProfit : Int := 10000000000
-def i1040gi : String := "federal/pubs/i1040gi-2026-draft.txt"
 def taxTable26 : String := "federal/pubs/i1040tt-2026.raw.txt"
 
 def wholeDollar : Param := ⟨"wholeDollar", 100, "cents", "$1", "IRC 6102(a)(2)", "federal/usc/sections/s6102.txt",
@@ -27,8 +26,8 @@ def row15 := tableRow "taxTableRow15" 1500 "15" "15 25 2 2 2 2"
 def row25 := tableRow "taxTableRow25" 2500 "25" "25 50 4 4 4 4"
 def row50 := tableRow "taxTableRow50" 5000 "50" "25 50 4 4 4 4"
 def rowWide := tableRow "taxTableWideRowsFrom" 300000 "3,000" "3,000 3,050 303 303 303 303"
-def tableTop : Param := ⟨"taxTableBelow", 10000000, "cents", "$100,000", "Instructions for Form 1040 (2026), line 16; IRC 3(a)(2)", i1040gi,
-  "If the amount on line 5 is less than $100,000, use the Tax Table"⟩
+def tableTop : Param := ⟨"taxTableBelow", 10000000, "cents", "100,000", "Final 2026 Tax Table, last row, IRC 3(a)(2)", taxTable26,
+  "99,950 100,000 16,707 11,501 16,707 14,896"⟩
 def eicLimit : Param := ⟨"earnedIncomeCreditNoChildLimit", 1954000, "cents", "$19,540", "Rev. Proc. 2025-32, sec. 4.06; IRC 32(b)", rp2532, "Completed Phaseout $51,593 $58,629 $62,974 $19,540"⟩
 
 def returnRule (fn title cite doc : String) (inputs : List Input) (body : Expr) (records : List String) (unit : String := "cents") : Rule :=
