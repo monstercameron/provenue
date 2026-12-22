@@ -967,3 +967,18 @@ Two participants without any view of the repository start now, while version 3 (
 - **240 new people**, the third hidden set: 180 out of scope, at least 40 of them because of the insurance or the SEP, at least 15 because something changed in the middle of the year. Review 006 found two such cases (divorce, death of a spouse) that our earlier sets did not contain. A set of invented people only finds what its author thinks of; that limit stays.
 
 Also started: repair E (findings of theorem round 3 in the Florida and excise files), theorem round 4, general review 007 (merged repairs, visibility of conditions, public claims, tools).
+
+### 093 · 2026-12-22 13:54:19 · RESULT · Independent calculator for freelancer version 3 is finished before the version
+
+A participant that saw no part of the repository wrote `calc3.py` for five amounts in cents, the program that draws the cases (running it again gives the same file, byte for byte) and 3,000 cases: 2,464 with 33 amounts each and 536 to be refused (383 above the limit of Form 8995, 132 with a possible earned income credit, 33 above the most for a SEP; some for two reasons).
+
+The files are held back until version 3 is delivered, so that its author cannot adapt to them. Their SHA-256 values now, to be compared with the files when they are added in `bench/return/blind3/`:
+
+```
+fcfe6664fb80ca10f740978d915566e204c0f9c7776dd1adfbbdc345bc700bc9  calc3.py
+88fbda1918ef350858031b524e18d8bc3f988aec45d7344cfd267d663e10423d  cases.py
+aa8bd5a3522df3b0431af3d5770cf3613567fccac85c050f90eebd9a0f761dec  cases.json
+28cb2cf52c8d1dc378f884550b7ee50aa4ddf25cd99508c56888d58071ceeadb  notes.md
+```
+
+It names one choice that can make a difference to us: the most for a SEP is compared in cents there, and in whole dollars in the draft of version 3.
