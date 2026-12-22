@@ -10,7 +10,7 @@ md = ["<!-- Written by bench/mutation/table.py. Do not edit. -->", "# Planted fa
       "One small fault at a time is put into the code; then the checks run. A fault is **visible** if it changes at least one answer on our probe inputs (600 per Lean rule, 100,000 per Go function). A visible fault that no check "
       "rejects is **missed**.", "",
       "**The rows do not compare proofs with tests.** The Lean faults are a sample from the whole library, the Go faults are all we could generate for 18 functions, and the kinds of fault differ. The Go tests took about four minutes to write, the proofs far longer. "
-      "After the first run ([`lean-first-run.json`](lean-first-run.json)) we added theorems for faults that had been missed, so a later run of the same faults checks those repairs and is not a new measurement. The row \"faults not planted before\" is a new measurement of the repaired theorems: its faults are in neither earlier run ([`lean-unseen.json`](lean-unseen.json)).", "",
+      "After the first run ([`lean-first-run.json`](lean-first-run.json)) we added theorems for faults that had been missed, so a later run of the same faults checks those repairs and is not a new measurement.", "",
       "| Code | Faults planted | Not compiled | No difference seen: accepted | No difference seen: rejected | Visible | Caught | Missed | Missed, share |", "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
 
 
@@ -32,11 +32,13 @@ def row(name, ms, caught):
 
 PROOF, TESTS = {"proof", "safety"}, {"tests", "timeout"}
 row("Proved rules: checked by their theorems", lean, PROOF)
-row("Proved rules, faults not planted before", unseen, PROOF)
 row("Conventional version A: checked by its tests", a, TESTS)
 row("Conventional version B: checked by its tests", b, TESTS)
 alarms = [m for m in lean if m["outcome"] == "proof" and not m["changed"]]
 shaky = [m for m in lean if m["outcome"] in ("timeout", "killed")]
+new = split(unseen, PROOF)
+md += ["", f"**New faults after the repairs.** {len(unseen)} further faults that are in neither earlier run ([`lean-unseen.json`](lean-unseen.json)): {new['invalid']} did not compile, {new['harmless'] + new['rejected']} changed no probed answer, "
+       f"{new['real']} were visible and {new['missed']} of them were missed. This is a new measurement of the repaired theorems."]
 md += ["", f"Of the faults in the proved rules, {sum(m['outcome'] == 'safety' for m in lean)} passed the theorems of their file but failed the overflow and range check. {len(alarms)} changes were "
        f"rejected although no probe showed a different answer. **Some of these are real faults that the probes missed**, others change nothing: we did not sort them. An example of the first kind raises the limit for a large employer from 50 to 51 "
        f"employees, which matters only at an average of exactly 50. An example of the second lengthens a table by an entry that is never read. {len(shaky)} checks gave no verdict (time or memory) and count as missed.", "",

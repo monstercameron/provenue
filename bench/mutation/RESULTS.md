@@ -3,14 +3,15 @@
 
 One small fault at a time is put into the code; then the checks run. A fault is **visible** if it changes at least one answer on our probe inputs (600 per Lean rule, 100,000 per Go function). A visible fault that no check rejects is **missed**.
 
-**The rows do not compare proofs with tests.** The Lean faults are a sample from the whole library, the Go faults are all we could generate for 18 functions, and the kinds of fault differ. The Go tests took about four minutes to write, the proofs far longer. After the first run ([`lean-first-run.json`](lean-first-run.json)) we added theorems for faults that had been missed, so a later run of the same faults checks those repairs and is not a new measurement. The row "faults not planted before" is a new measurement of the repaired theorems: its faults are in neither earlier run ([`lean-unseen.json`](lean-unseen.json)).
+**The rows do not compare proofs with tests.** The Lean faults are a sample from the whole library, the Go faults are all we could generate for 18 functions, and the kinds of fault differ. The Go tests took about four minutes to write, the proofs far longer. After the first run ([`lean-first-run.json`](lean-first-run.json)) we added theorems for faults that had been missed, so a later run of the same faults checks those repairs and is not a new measurement.
 
 | Code | Faults planted | Not compiled | No difference seen: accepted | No difference seen: rejected | Visible | Caught | Missed | Missed, share |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Proved rules: checked by their theorems | 1,712 | 103 | 6 | 68 | 1,535 | 1,535 | 0 | 0.0% |
-| Proved rules, faults not planted before | 456 | 45 | 3 | 12 | 396 | 396 | 0 | 0.0% |
 | Conventional version A: checked by its tests | 435 | 4 | 21 | 4 | 406 | 379 | 27 | 6.7% |
 | Conventional version B: checked by its tests | 481 | 5 | 20 | 1 | 455 | 419 | 36 | 7.9% |
+
+**New faults after the repairs.** 456 further faults that are in neither earlier run ([`lean-unseen.json`](lean-unseen.json)): 45 did not compile, 15 changed no probed answer, 396 were visible and 0 of them were missed. This is a new measurement of the repaired theorems.
 
 Of the faults in the proved rules, 0 passed the theorems of their file but failed the overflow and range check. 68 changes were rejected although no probe showed a different answer. **Some of these are real faults that the probes missed**, others change nothing: we did not sort them. An example of the first kind raises the limit for a large employer from 50 to 51 employees, which matters only at an average of exactly 50. An example of the second lengthens a table by an entry that is never read. 0 checks gave no verdict (time or memory) and count as missed.
 
