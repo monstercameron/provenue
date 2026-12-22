@@ -19,7 +19,9 @@ def Own.accuracy (underpayment cause allMisstatements corporation : Int) : Int :
 /-- IRC 6662(d)(1)(A): substantial if it exceeds "the greater of" 10 percent of the correct tax or $5,000. (C): 5 percent for a taxpayer who claims the 199A deduction.
 (B) for a corporation "other than an S corporation or a personal holding company": if it exceeds "the lesser of" 10 percent of the correct tax (or, if greater, $10,000) or $10,000,000.
 (m): if an energy credit is disallowed, "1 percent" for "10 percent" in (A) and (B), "without regard to subparagraph (C)". -/
-def Own.substantial (understatement correctTax taxpayer energy : Int) : Int :=
+def Own.substantial (gross correctTax taxpayer energy reduction basis : Int) : Int :=
+  -- IRC 6662(d)(2)(B)-(C), once per supported portion outside shelters.
+  let understatement := if basis = 0 then gross else gross - reduction
   let exceeds (percent least : Int) : Bool := 100 * understatement > percent * correctTax ∧ understatement > least
   let ten := if Yes energy then 1 else 10
   if taxpayer = 2 then if exceeds ten 1000000 ∨ understatement > 1000000000 then 1 else 0
@@ -94,7 +96,9 @@ def Own.cobra (beneficiaries days excusedDays foundByIrs small exemptPlan : Int)
   else atLeast tax (upTo (beneficiaries * if foundByIrs = 1 then 250000 else 1500000) (days * perDay))
 /-- IRC 4980D(b)(1): $100 a day for each individual, with no family limit; (c)(1), (2) and (b)(3) as for COBRA; (b)(3)(C): "This paragraph shall not apply to any failure under a church plan";
 (c)(4): the Secretary "may waive part or all of the tax". -/
-def Own.healthPlanFailure (individuals days excusedDays foundByIrs churchPlan waived : Int) : Int :=
+def Own.healthPlanFailure (individuals days excusedDays foundByIrs churchPlan waived insured issuer staff newborn : Int) : Int :=
+  -- IRC 4980D(d) preserves the section 9811 charge.
+  if Yes insured ∧ Yes issuer ∧ Yes staff ∧ ¬ Yes newborn then 0 else
   let perDay := 10000 * individuals
   let tax := excess days excusedDays * perDay
   let least := if foundByIrs = 0 ∨ Yes churchPlan then 0 else upTo (individuals * if foundByIrs = 1 then 250000 else 1500000) (days * perDay)
@@ -230,8 +234,9 @@ def Own.giftAfterFloor (gifts base : Int) : Int := roundHalfUp (excess (1000 * g
 
 theorem trustFund_fixed : Fixes trustFund Own.trustFund := by inputs i e p r; each_choice r <;> law [Own.trustFund]
 theorem accuracy_fixed : Fixes accuracy Own.accuracy := by inputs u c v k; each_choice c <;> each_choice k <;> law [Own.accuracy]
+set_option maxHeartbeats 1600000 in
 theorem substantial_fixed : Fixes substantial Own.substantial := by
-  inputs u c t e; each_choice t <;> each_choice e <;> simp only [Own.substantial, decide_eq_true_eq] <;> settle <;> omega
+  inputs u c t e r b; by_cases hb : b = 0 <;> simp only [hb, ↓reduceIte] <;> each_choice t <;> each_choice e <;> simp only [Own.substantial, decide_eq_true_eq, hb, ↓reduceIte] <;> settle <;> omega
 theorem badCheck_fixed : Fixes badCheck Own.badCheck := by inputs p; law [Own.badCheck]
 theorem excessRefund_fixed : Fixes excessRefund.rule Own.excessRefund := by inputs x; law [Own.excessRefund]
 theorem prohibited_fixed : Fixes prohibited Own.prohibited := by 
@@ -297,13 +302,19 @@ theorem cobra_fixed : Fixes cobra Own.cobra := by
   generalize d * min (10000 * n) 20000 = b at *
   each_choice m <;> each_choice g <;> each_choice f <;> settle <;> omega
 theorem planFailure_fixed : Fixes planFailure Own.healthPlanFailure := by
-  inputs n d x f c w
+  inputs n d x f c w i r s z
   plain [Own.healthPlanFailure]
   rw [Int.mul_comm n 10000]
   have h1 : 0 ≤ max 0 (d - x) * (10000 * n) := Int.mul_nonneg (by omega) (by omega)
   have h2 : 0 ≤ d * (10000 * n) := Int.mul_nonneg (by omega) (by omega)
   generalize max 0 (d - x) * (10000 * n) = a at *
   generalize d * (10000 * n) = b at *
+  have cancel (u v : Int) (h : u = v) :
+      (if i = 1 then (if r = 1 then (if s = 1 then (if z = 1 then u else 0) else u) else u) else u) =
+      (if Yes i ∧ Yes r ∧ Yes s ∧ ¬ Yes z then 0 else v) := by
+    unfold Yes
+    grind
+  apply cancel
   each_choice c <;> each_choice f <;> settle <;> omega
 theorem failureCap_fixed : Fixes failureCap Own.failureLimit := by inputs t p l; each_choice l <;> law [Own.failureLimit]
 theorem nonconform_fixed : Fixes nonconform.rule Own.nonconforming := by inputs x; law [Own.nonconforming]

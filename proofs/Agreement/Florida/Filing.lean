@@ -9,7 +9,10 @@ open TaxKernel TaxKernel.Florida Spec
 /-- Rule 12-3.0015(3): the yearly rate divided by the days of the year, to nine decimal places. Rate in 1/1000 percent, result in billionths. -/
 def Own.dailyFactor (annualRate daysInYear : Int) : Int := roundHalfUp (10000 * annualRate) daysInYear
 /-- s. 213.235; TIP 26ADM-06 prints the daily factors: 12 percent in 2025, 0.000328767; 11 percent from January 2026 to June 2027, 0.000301370. -/
-def Own.interest (tax days period : Int) : Int := roundHalfUp (tax * days * line period [328767, 301370, 301370, 301370]) 1000000000
+def Own.interest (tax days period taxKind : Int) : Int :=
+  let factor := days * line period [328767, 301370, 301370, 301370]
+  -- Section 443.141(1)(a) limits reemployment to 1% in one month.
+  roundHalfUp (tax * (if taxKind = 1 then upTo factor 10000000 else factor)) 1000000000
 /-- s. 213.24(3)(c): "10 percent of the total amount of tax, penalty, and interest which remains unpaid ... or $10 ..., whichever is greater". -/
 def Own.collectionFee (unpaid : Int) : Int := atLeast (roundHalfUp unpaid 10) 1000
 /-- s. 220.24(1): only if the tax is expected "to be more than $2,500". s. 220.33(1) to (4): four equal installments if this is first so in the first three months, three before the sixth
@@ -91,7 +94,7 @@ theorem interestFactor_fixed : Fixes interestFactor Own.dailyFactor := by
   obtain rfl | rfl : d = 365 ∨ d = 366 := by omega
   all_goals law [Own.dailyFactor]
 theorem interest_fixed : Fixes interest Own.interest := by
-  inputs x d p; each_choice p <;> plain [Own.interest] <;> rfl
+  inputs x d p k; each_choice p <;> plain [Own.interest] <;> rfl
 theorem collectionFee_fixed : Fixes collectionFee.rule Own.collectionFee := by inputs x; law [Own.collectionFee]
 theorem installment_fixed : Fixes installment Own.installment := by
   inputs e n f; each_choice f <;> each_choice n <;> law [Own.installment]
