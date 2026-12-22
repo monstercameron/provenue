@@ -37,8 +37,8 @@ def Own.corporateLate (tax months : Int) : Int := if tax = 0 then upTo (5000 * m
 def Own.reemploymentLate (days : Int) : Int := 2500 * roundUp days 30
 /-- s. 443.1216(1)(a)2.: a leasing company pays at its own rate, or with the client method at the client's rate. -/
 def Own.leased (wages ytdWages ownRate clientRate method : Int) : Int := FloridaEmployment.Own.reemployment wages ytdWages (if method = 0 then ownRate else clientRate)
-/-- s. 201.17(2)(b): 10 percent for each 30 days or fraction, not more than 50 percent "in the aggregate", and "In no event shall the penalty be less than $10". -/
-def Own.stampLate (tax days : Int) : Int := if days = 0 then 0 else atLeast (roundHalfUp (tax * upTo (10 * roundUp days 30) 50) 100) 1000
+/-- s. 201.17(2)(b): 10 percent for each 30 days or fraction, not more than 50 percent "in the aggregate", and a $10 minimum only "for failure to timely file a tax return required". -/
+def Own.stampLate (tax days lateReturn : Int) : Int := if days = 0 then 0 else atLeast (roundHalfUp (tax * upTo (10 * roundUp days 30) 50) 100) (if lateReturn = 1 then 1000 else 0)
 /-- s. 203.01(2)(a): 10 percent for each 30 days or fraction, not "less than $10 or exceed a total of 50 percent in the aggregate". -/
 def Own.grossLate (tax days : Int) : Int := if days = 0 then 0 else atLeast (roundHalfUp (tax * upTo (10 * roundUp days 30) 50) 100) 1000
 
@@ -117,8 +117,8 @@ theorem rtLate_fixed : Fixes rtLate Own.reemploymentLate := by inputs d; law [Ow
 theorem leased_fixed : Fixes leased Own.leased := by
   inputs w y a b m keeping reemployment
   each_choice m <;> settle <;> known FloridaEmployment.reemployment_fixed <;> rfl
-theorem stampLate_fixed : Fixes stampLate.rule Own.stampLate := by
-  inputs t d; plain [Own.stampLate]
+theorem stampLate_fixed : Fixes stampPenalty Own.stampLate := by
+  inputs t d f; plain [Own.stampLate]
   simp only [show max 1 30 = (30 : Int) from rfl, late_eq t (min (roundUp d 30 * 10000) 50000) (min (10 * roundUp d 30) 50) (by omega)]
   split <;> omega
 theorem grossLate_fixed : Fixes grossLate.rule Own.grossLate := by

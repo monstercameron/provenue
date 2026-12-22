@@ -88,7 +88,10 @@ def Own.factoring (payments price courtApproved : Int) : Int := if Yes courtAppr
 /-- IRC 4980B(b)(1): $100 a day for each beneficiary, (c)(3)(B): for more than one from the same event $200 a day in all. (c)(1), (2): excused days are left out. (b)(3): if the IRS sent a notice
 of examination first, not less than "the lesser of $2,500 or the amount of tax" without the excuses, for each beneficiary; $15,000 if the violations are more than de minimis.
 (d): "This section shall not apply to" a plan of employers with fewer than 20 employees, a governmental plan or a church plan. -/
-def Own.cobra (beneficiaries days excusedDays foundByIrs small exemptPlan : Int) : Int :=
+-- Section 4980B(b)(2) limits both the daily amount and the amount used
+-- for the minimum. The two periods begin on the same day.
+def Own.cobra (beneficiaries toCorrection excusedDays foundByIrs small exemptPlan toDeadline : Int) : Int :=
+  let days := min toCorrection toDeadline
   let perDay := upTo (10000 * beneficiaries) 20000
   let tax := excess days excusedDays * perDay
   if Yes small ∨ Yes exemptPlan then 0
@@ -195,10 +198,11 @@ def Own.healthCredit (premiumsPaid premiumLimit employees wageThousands taxExemp
   upTo credit (if Yes taxExempt then upTo netPremiums payrollTaxes else netPremiums)
 /-- IRC 45E(a): 50 percent of the startup costs of an employer with no more than 100 employees, (e)(4): 100 percent with no more than 50. (b)(1): not more than the greater of $500 or the lesser
 of $250 for each eligible lower-paid employee and $5,000. (d)(1)(B): only for a plan with "at least 1 employee eligible to participate who is not a highly compensated employee". -/
--- Notice 2024-2 B-4 and n.1. The first year controls both bands through
--- the two following years except for transaction-driven growth.
-def Own.startupCredit (costs current lowerPaid initial transaction : Int) : Int :=
-  let employees := if transaction = 1 then max current initial else initial
+-- Notice 2024-2 B-4 and IRC 408(p)(2)(C)(i)(II). Both thresholds need
+-- the first-year test. A prior year of maintaining the plan can protect
+-- the current test at that year's size, unless a transaction caused growth.
+def Own.startupCredit (costs current lowerPaid initial transaction maintained prior : Int) : Int :=
+  let employees := max initial (if transaction = 1 then current else if maintained = 1 then min current prior else current)
   let percent := if employees ≤ 50 then 100 else if employees ≤ 100 then 50 else 0
   if lowerPaid = 0 then 0 else upTo (roundHalfUp (percent * costs) 100) (atLeast (upTo (25000 * lowerPaid) 500000) 50000)
 /-- IRC 45S(a)(2): "12.5 percent increased (but not above 25 percent) by 0.25 percentage points for each percentage point by which the rate of payment ... exceeds 50 percent";
@@ -299,8 +303,10 @@ theorem insider_fixed : Fixes insider.rule Own.insiderStock := by inputs v; law 
 theorem factoring_fixed : Fixes factoring Own.factoring := by inputs p q c; each_choice c <;> law [Own.factoring]
 
 theorem cobra_fixed : Fixes cobra Own.cobra := by
-  inputs n d x f m g
+  inputs n actual x f m g limit
   plain [Own.cobra]
+  have hd : 0 ≤ min actual limit := by omega
+  generalize min actual limit = d at *
   rw [Int.mul_comm n 10000]
   have h1 : 0 ≤ max 0 (d - x) * min (10000 * n) 20000 := Int.mul_nonneg (by omega) (by omega)
   have h2 : 0 ≤ d * min (10000 * n) 20000 := Int.mul_nonneg (by omega) (by omega)
@@ -390,8 +396,10 @@ theorem healthCredit_fixed : Fixes healthCredit Own.healthCredit := by
     first | rw [hundreds (r' := 50) (by decide) n_lo] | rw [hundreds (r' := 35) (by decide) n_lo]
           | rw [fourCentUnits (r' := 50) (by decide) (by decide) n_lo w_lo] | rw [fourCentUnits (r' := 35) (by decide) (by decide) n_lo w_lo]
 theorem startupCredit_fixed : Fixes startupCredit Own.startupCredit := by
-  inputs c n l b t
-  law [Own.startupCredit]
+  inputs c n l b t m p
+  unfold Own.startupCredit
+  generalize max b (if t = 1 then n else if m = 1 then min n p else n) = size
+  law
 theorem leaveCredit_fixed : Fixes leaveCredit Own.leaveCredit := by
   inputs w p n x
   unfold Own.leaveCredit; rw [halfUp_eq (by decide), upTo_eq, upTo_eq]

@@ -461,7 +461,7 @@ theorem one_le (r : Int) : (if r = 0 then 0 else 1 : Int) ≤ 1 := by split <;> 
 Law: the adopted charts; rounding by authority is an assumption (the statutes searched are silent).
 Says: for any chart, any school value, any other value and any area, the sum of separately rounded levies differs from (school value x school rates + other value x other rates) by at most half a cent
 for each levy that exists in that area.
-Why: the most a business can gain or lose from the unsettled rounding question is about seven cents a year. It also proves that no levy is left out or counted twice.
+Why: thirteen separate roundings allow up to 6.5 cents of error against the unrounded chart total. This tolerance alone cannot detect a missing or duplicated small levy.
 Limits: city and county levies share one taxable value here. That is right for ordinary business property; a few exemptions differ between city and county.
 Covers: PropertyTaxCity2026, PropertyTaxSchools2026, PropertyTaxRegional2026, PropertyTaxCounty2026, PropertyTaxBill2026, PropertyTaxCity2025, PropertyTaxSchools2025, PropertyTaxRegional2025, PropertyTaxCounty2025, PropertyTaxBill2025 -/
 theorem bill_near_exact (c : Chart) (s x n : Int) :

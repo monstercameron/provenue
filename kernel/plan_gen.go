@@ -215,14 +215,14 @@ type SalePlan struct {
 	Elsewhere       int64 // Do you deliver any of it, or do the work, outside Miami-Dade County? Or is it a car, a mobile home, or a boat with a trailer, and the buyer's address on the title is in another county?: 0 No, 1 Yes, 2 Not stated
 	ItemsWrong      int64 // Is one of the prices the price of several separate things together? Or are two of the entries things that are normally sold in bulk, or that work only together? Or does one of the prices cover several payments of a rental?: 0 No, 1 Yes, 2 Not stated
 	Prepaid         int64 // Is the item for more than $5,000 a prepaid calling card or prepaid minutes?: 0 No, 1 Yes, 2 Not stated
-	ExemptGuest     int64 // Is the guest a full-time college student, a soldier on active duty, or somebody who lives there as their permanent home? Or is the place a camp for migrant workers or run by a housing authority?: 0 No, 1 Yes, 2 Not stated
+	ExemptGuest     int64 // Is the guest a full-time college student, a soldier on active duty, or somebody who lives there as their permanent home? Or is the place a camp for migrant workers or run by a housing authority? Or is it an official stay that a government or a charity with a Florida exemption certificate pays, or that the federal government repays to its employee?: 0 No, 1 Yes, 2 Not stated
 	PublicBuyer     int64 // Does a federal, state or city agency or a nonprofit organization pay? Or is it a room or a meal for patients of a hospital, or a meal for the pupils or teachers of a school?: 0 No, 1 Yes, 2 Not stated
 	LongStay        int64 // Does the guest have a written lease for more than 6 months, or have they already lived there for 6 months? Or does a company rent a number of rooms from you all the time for more than 6 months?: 0 No, 1 Yes, 2 Not stated
 	Timeshare       int64 // Is it a timeshare?: 0 No, 1 Yes, 2 Not stated
 	RentWrong       int64 // Does the price leave out a fee that every guest must pay, such as a cleaning or resort fee? Or does it include a deposit that the guest gets back?: 0 No, 1 Yes, 2 Not stated
 	Packaged        int64 // Is any of it alcohol in a closed package, to be drunk somewhere else?: 0 No, 1 Yes, 2 Not stated
 	BalExempt       int64 // Is any of it alcohol to be drunk somewhere else, or a meal for less than $10 that you deliver to a home on a regular schedule?: 0 No, 1 Yes, 2 Not stated
-	BoatLeaves      int64 // Is one of these true? The seller is a private owner and not a registered boat dealer. The buyer lives outside Florida and takes the boat out of the state. The boat is not sold but only docked here for a short time. A sales tax on it was already paid in another state.: 0 No, 1 Yes, 2 Not stated
+	BoatLeaves      int64 // Is one of these true? The seller is a private owner and not a registered boat dealer. The buyer lives outside Florida and takes the boat out of the state. The boat is not sold but only docked here, brought in for use, or shown to customers. The buyer carries people or goods with it between states or fishes commercially, and signs an affidavit about the miles. A sales tax on it was already paid in another state.: 0 No, 1 Yes, 2 Not stated
 	Trailer         int64 // Does the price include a trailer that is not made for this boat, or that is on another invoice?: 0 No, 1 Yes, 2 Not stated
 	CityLodging     int64 // Is the room in a hotel, a motel or an apartment house? In Miami Beach a rooming house counts too.: 0 No, 1 Yes, 2 Not stated
 	BeachRestaurant int64 // Is it sold in a restaurant, a bar or a nightclub?: 0 No, 1 Yes, 2 Not stated
@@ -721,6 +721,10 @@ const ClosingOldNoteNotStated = 2
 // plan refuses it if a tax depends on the answer.
 const ClosingLessWithheldNotStated = 2
 
+// ClosingSpecialLoanNotStated is the value of ClosingPlan.SpecialLoan when the user did not say. The
+// plan refuses it if a tax depends on the answer.
+const ClosingSpecialLoanNotStated = 2
+
 // ClosingPlan holds the inputs of the plan for the taxes when real property in Miami-Dade County
 // changes hands, with or without a loan.
 type ClosingPlan struct {
@@ -732,12 +736,13 @@ type ClosingPlan struct {
 	UnsecuredNote      int64 // A separate promissory note for part of the price that is not secured by the property, signed or delivered in Florida
 	Elsewhere          int64 // Is any part of the property outside Miami-Dade County?: 0 No, 1 Yes, 2 Not stated
 	PriceWrong         int64 // Does the price you entered leave out something that the seller gets, such as a thing given in exchange or a debt that the buyer takes over? Is it only a token price from the deed? Or, at a foreclosure sale, is it not the winning bid?: 0 No, 1 Yes, 2 Not stated
-	ExemptDeed         int64 // Is it the home of a married couple that one gives to the other, or that a divorce divides? Or does a nature conservation organization give the land to the state or a local government?: 0 No, 1 Yes, 2 Not stated
+	ExemptDeed         int64 // Is one of these true? The property is the home of a married couple, and one gives it to the other or a divorce divides it. A nature conservation organization gives the land to the state or a local government. A government takes the property or threatened in writing to take it. One government agency gives it to another. A bank hands it to the federal agency that guaranteed the loan. A Chapter 11 bankruptcy plan that a court confirmed orders the transfer.: 0 No, 1 Yes, 2 Not stated
 	LeasedLand         int64 // Is it a cooperative apartment, and does the cooperative neither own the land nor have a lease that was made for more than 98 years?: 0 No, 1 Yes, 2 Not stated
-	FutureAdvances     int64 // Does the loan amount include money that the lender will pay out only later?: 0 No, 1 Yes, 2 Not stated
-	OldLoan            int64 // Is it a loan that was already on the property and that the buyer takes over, or that only moves from one lender to another?: 0 No, 1 Yes, 2 Not stated
-	OldNote            int64 // Does the separate note only renew an older note without new money, or is it the slip of a payment by card?: 0 No, 1 Yes, 2 Not stated
+	FutureAdvances     int64 // Does the loan amount include money that the lender will pay out only later? Or is it a reverse mortgage, and the amount is not the most that you can draw at closing?: 0 No, 1 Yes, 2 Not stated
+	OldLoan            int64 // Is it a loan that was already on the property and that the buyer takes over, or that only moves from one lender to another, or does the document only change or renew an older loan?: 0 No, 1 Yes, 2 Not stated
+	OldNote            int64 // Does the separate note only renew an older note without new money, or is it the slip of a payment by card, or a student loan?: 0 No, 1 Yes, 2 Not stated
 	LessWithheld       int64 // Do you have a letter from the IRS that allows you to withhold less from the foreign seller, or a signed notice from the seller that the gain is not taxed now?: 0 No, 1 Yes, 2 Not stated
+	SpecialLoan        int64 // Is one of these true of the loan? It is a federal loan or a loan of the state after a disaster for which the Governor declared an emergency. A city, a county or a state agency borrows the money. A lender borrows it and pledges notes of its own customers. Another state already took a tax on the same document.: 0 No, 1 Yes, 2 Not stated
 }
 
 // ClosingAnswer holds the named results of ClosingPlan.
@@ -763,6 +768,7 @@ func (p ClosingPlan) Run() (*ClosingAnswer, error) {
 	oldLoan := p.OldLoan
 	oldNote := p.OldNote
 	lessWithheld := p.LessWithheld
+	specialLoan := p.SpecialLoan
 	if price < 0 || price > 1_000_000_000_000 {
 		return nil, &RangeError{"Closing", "price", price, 0, 1_000_000_000_000}
 	}
@@ -804,6 +810,9 @@ func (p ClosingPlan) Run() (*ClosingAnswer, error) {
 	}
 	if lessWithheld < 0 || lessWithheld > 2 {
 		return nil, &RangeError{"Closing", "lessWithheld", lessWithheld, 0, 2}
+	}
+	if specialLoan < 0 || specialLoan > 2 {
+		return nil, &RangeError{"Closing", "specialLoan", specialLoan, 0, 2}
 	}
 	a := Answer{plan: closingSteps}
 	var askElsewhere int64 = elsewhere
@@ -853,36 +862,43 @@ func (p ClosingPlan) Run() (*ClosingAnswer, error) {
 			return nil, &RangeError{"Closing", "askLessWithheld", askLessWithheld, 0, 0}
 		}
 	}
+	var askSpecialLoan int64
+	if mortgage != 0 {
+		askSpecialLoan = specialLoan
+		if askSpecialLoan < 0 || askSpecialLoan > 0 {
+			return nil, &RangeError{"Closing", "askSpecialLoan", askSpecialLoan, 0, 0}
+		}
+	}
 	var deedTax int64 = miamiDadeDeedStateTax(price)
-	a.tax(8, deedTax, price, price)
+	a.tax(9, deedTax, price, price)
 	var deedSurtax int64
 	if singleFamily == 0 {
 		deedSurtax = miamiDadeDeedSurtax(price)
-		a.tax(9, deedSurtax, price, price)
+		a.tax(10, deedSurtax, price, price)
 	}
 	var mortgageTax int64
 	if mortgage != 0 {
 		mortgageTax = floridaMortgageStampTax(mortgage, 0)
-		a.tax(10, mortgageTax, mortgage, mortgage, 0)
+		a.tax(11, mortgageTax, mortgage, mortgage, 0)
 	}
 	var intangibleTax int64
 	if mortgage != 0 {
 		intangibleTax = floridaIntangibleTax(mortgage, 0, mortgage, 0)
-		a.tax(11, intangibleTax, mortgage, mortgage, 0, mortgage, 0)
+		a.tax(12, intangibleTax, mortgage, mortgage, 0, mortgage, 0)
 	}
 	var noteTax int64
 	if unsecuredNote != 0 {
 		noteTax = floridaNoteStampTax(unsecuredNote)
-		a.tax(12, noteTax, unsecuredNote, unsecuredNote)
+		a.tax(13, noteTax, unsecuredNote, unsecuredNote)
 	}
 	var sellerTax int64
 	if foreignSeller == 1 {
 		sellerTax = foreignSellerWithholding(price, buyerWillLiveThere)
-		a.tax(13, sellerTax, price, price, buyerWillLiveThere)
+		a.tax(14, sellerTax, price, price, buyerWillLiveThere)
 	}
 	var total int64 = deedTax + deedSurtax + mortgageTax + intangibleTax + noteTax
 	var withheld int64 = sellerTax
-	a.Values = []int64{price, mortgage, singleFamily, foreignSeller, buyerWillLiveThere, unsecuredNote, elsewhere, priceWrong, exemptDeed, leasedLand, futureAdvances, oldLoan, oldNote, lessWithheld, askElsewhere, askPriceWrong, askExemptDeed, askLeasedLand, askFutureAdvances, askOldLoan, askOldNote, askLessWithheld, deedTax, deedSurtax, mortgageTax, intangibleTax, noteTax, sellerTax, total, withheld}
+	a.Values = []int64{price, mortgage, singleFamily, foreignSeller, buyerWillLiveThere, unsecuredNote, elsewhere, priceWrong, exemptDeed, leasedLand, futureAdvances, oldLoan, oldNote, lessWithheld, specialLoan, askElsewhere, askPriceWrong, askExemptDeed, askLeasedLand, askFutureAdvances, askOldLoan, askOldNote, askLessWithheld, askSpecialLoan, deedTax, deedSurtax, mortgageTax, intangibleTax, noteTax, sellerTax, total, withheld}
 	return &ClosingAnswer{a, total, withheld}, nil
 }
 
@@ -895,6 +911,7 @@ var closingSteps = []planStep{
 	{ID: "askOldLoan", Shown: "hidden", Period: "document"},
 	{ID: "askOldNote", Shown: "hidden", Period: "document"},
 	{ID: "askLessWithheld", Shown: "hidden", Period: "document"},
+	{ID: "askSpecialLoan", Shown: "hidden", Period: "document"},
 	{ID: "deedTax", Shown: "tax", Label: "State stamp tax on the deed", Government: "florida", PaidBy: "business", Form: "Form DR-219", Due: "When the document is recorded", Period: "document", Rule: "MiamiDadeDeedStateTax", Settles: "document", PeriodLaw: "s. 201.02(1)(a), Fla. Stat. (2026)"},
 	{ID: "deedSurtax", Shown: "tax", Label: "County surtax on the deed", Government: "miami-dade", PaidBy: "business", Form: "Form DR-219", Due: "When the document is recorded", Period: "document", Rule: "MiamiDadeDeedSurtax", Settles: "document", PeriodLaw: "s. 201.02(1)(a), Fla. Stat. (2026)"},
 	{ID: "mortgageTax", Shown: "tax", Label: "Stamp tax on the mortgage", Government: "florida", PaidBy: "business", Form: "None; the county clerk collects it", Due: "When the document is recorded", Period: "document", Rule: "FloridaMortgageStampTax", Settles: "document", PeriodLaw: "s. 201.08(1)(b), Fla. Stat. (2026)"},

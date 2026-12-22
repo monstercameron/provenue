@@ -1,3 +1,7 @@
+//go:build !js || goexperiment.jsonv2
+
+// The portal sends requests and decodes responses. Its size-optimized JS
+// build omits JSON v2. The native server always requires strict decoding.
 package api
 
 import "encoding/json/v2"

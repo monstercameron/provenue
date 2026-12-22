@@ -210,7 +210,7 @@ def lbtWarning : String := "The fees come from Appendix E of a February 2012 dra
 def receipt : Rule :=
   { fn := "LocalBusinessTax", title := "County Local Business Tax receipt", jur := "miami-dade", cat := "fee", records := ["mdc-local-business-tax-county"], cite := lbtCite ++ "; Miami-Dade County Code ch. 8A"
     doc := "the yearly county business tax, with a supplement for each unit beyond those included. " ++ lbtWarning
-    inputs := [choice "category" "Business category" (categories.map (·.1)), lbtAreaInput,
+    inputs := [choice "category" "One business classification at one Miami-Dade location" (categories.map (·.1)), lbtAreaInput,
       ⟨"units", "count", 1, 1000000, "Peak employees during the tax year, trucks, days or ships. Enter 1 for flat fees, lodging, mobile home parks and dealers in intangible property"⟩,
       ⟨"roomsOrSpaces", "count", 5, 1000000, "Apartments, hotels, motels, boarding homes, mobile home parks or time shares only. The schedule starts at 5 units or spaces. Enter 5 for other categories"⟩,
       ⟨"additionalEmployees", "count", 0, 1000000, "Dealers in intangible property only. How many additional employees did the county confirm are chargeable? The schedule gives no threshold. Enter 0 for other categories"⟩]

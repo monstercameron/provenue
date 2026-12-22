@@ -24,7 +24,7 @@ def Own.toNickel (total : Int) : Int :=
 def Own.change (total tendered : Int) : Int := if tendered ≤ total then 0 else Own.toNickel (tendered - total)
 
 /-- s. 212.12(2)(a): "10 percent of either the tax or fee shown on the return"; "may not be less than $50". -/
-def Own.latePenalty (tax : Int) : Int := atLeast (percentOf tax 10000) 5000
+def Own.latePenalty (tax _history : Int) : Int := atLeast (percentOf tax 10000) 5000
 
 /-- s. 212.12(2)(b): 10 percent for the first 30 days and "an additional 10 percent ... for each additional 30 days, or fraction thereof", "not to exceed a total penalty of 50 percent". -/
 def Own.hiddenPenalty (tax periods : Int) : Int := percentOf tax (upTo (10000 * periods) 50000)
@@ -116,7 +116,7 @@ theorem useTax_fixed : Fixes useTax Own.useTax := by
 theorem serviceTax_fixed : Fixes serviceTax Own.serviceTax := by inputs c r k; each_choice k <;> law [Own.serviceTax]
 theorem cashTotal_fixed : Fixes cashTotal Own.toNickel := by inputs t; law [Own.toNickel]
 theorem cashChange_fixed : Fixes cashChange Own.change := by inputs t g; law [Own.change, Own.toNickel]
-theorem salesLate_fixed : Fixes salesLate.rule Own.latePenalty := by inputs t; law [Own.latePenalty]
+theorem salesLate_fixed : Fixes lateSalesPenalty Own.latePenalty := by inputs t h; law [Own.latePenalty]
 theorem salesHidden_fixed : Fixes salesHidden.rule Own.hiddenPenalty := by inputs t p; plain [Own.hiddenPenalty]; rw [Int.mul_comm p]
 
 /-- Taking out the tax never gives more than the receipts, so the rule's own limit changes nothing. -/

@@ -121,6 +121,7 @@ input|futureAdvances|0|2
 input|oldLoan|0|2
 input|oldNote|0|2
 input|lessWithheld|0|2
+input|specialLoan|0|2
 step|askElsewhere||elsewhere|0:0|||Shown=hidden|Period=document
 step|askPriceWrong||priceWrong|0:0|||Shown=hidden|Period=document
 step|askExemptDeed||exemptDeed|0:0|||Shown=hidden|Period=document
@@ -129,6 +130,7 @@ step|askFutureAdvances|mortgage != 0|futureAdvances|0:0|||Shown=hidden|Period=do
 step|askOldLoan|mortgage != 0|oldLoan|0:0|||Shown=hidden|Period=document
 step|askOldNote|unsecuredNote != 0|oldNote|0:0|||Shown=hidden|Period=document
 step|askLessWithheld|foreignSeller == 1|lessWithheld|0:0|||Shown=hidden|Period=document
+step|askSpecialLoan|mortgage != 0|specialLoan|0:0|||Shown=hidden|Period=document
 step|deedTax||(call MiamiDadeDeedStateTax price)||price||Shown=tax|Label=State stamp tax on the deed|Government=florida|PaidBy=business|Form=Form DR-219|Due=When the document is recorded|Period=document|Rule=MiamiDadeDeedStateTax|Settles=document|PeriodLaw=s. 201.02(1)(a), Fla. Stat. (2026)
 step|deedSurtax|singleFamily == 0|(call MiamiDadeDeedSurtax price)||price||Shown=tax|Label=County surtax on the deed|Government=miami-dade|PaidBy=business|Form=Form DR-219|Due=When the document is recorded|Period=document|Rule=MiamiDadeDeedSurtax|Settles=document|PeriodLaw=s. 201.02(1)(a), Fla. Stat. (2026)
 step|mortgageTax|mortgage != 0|(call FloridaMortgageStampTax mortgage 0)||mortgage||Shown=tax|Label=Stamp tax on the mortgage|Government=florida|PaidBy=business|Form=None; the county clerk collects it|Due=When the document is recorded|Period=document|Rule=FloridaMortgageStampTax|Settles=document|PeriodLaw=s. 201.08(1)(b), Fla. Stat. (2026)

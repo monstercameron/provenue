@@ -35,6 +35,8 @@ def ScopeQuestion.switches (q : ScopeQuestion) : Bool := q.refusal.isEmpty
 structure Question extends ScopeQuestion where
   /-- Further conditions of rules that this question stands for, each by its quote or by its text. The text is needed where a rule has two conditions with the same quote. -/
   covers : List String := []
+  /-- The question checks a number that the user entered. No condition stands behind it, because the rule says the same in the text of its input. -/
+  aboutInput : Bool := false
   deriving Repr, Inhabited
 
 /-- Asks one question where `conds` hold. The value of the step is the answer, or 0 where the question does not matter. An unknown name gives a condition out of scope, which `wellFormed` rejects. -/
@@ -73,13 +75,14 @@ def saleQuestions : List Question :=
    { id := "prepaid", group := "What you sell", question := "Is the item for more than $5,000 a prepaid calling card or prepaid minutes?"
      refusal := "Prepaid calling cards and minutes bear the county surtax on the whole price, also above $5,000."
      cite := "s. 212.054(2)(b)1., Fla. Stat. (2026)", source := fs212, quote := "However, charges for prepaid calling arrangements, as defined in s. 212.05(1)(e)1.a., shall be subject to the surtax." },
-   { id := "exemptGuest", group := "The stay", question := "Is the guest a full-time college student, a soldier on active duty, or somebody who lives there as their permanent home? Or is the place a camp for migrant workers or run by a housing authority?"
+   { id := "exemptGuest", group := "The stay", question := "Is the guest a full-time college student, a soldier on active duty, or somebody who lives there as their permanent home? Or is the place a camp for migrant workers or run by a housing authority? Or is it an official stay that a government or a charity with a Florida exemption certificate pays, or that the federal government repays to its employee?"
      refusal := "Some or all taxes on rooms are not due for such a guest or place. Keep the guest's proof. If none is due, mark the sale as exempt."
      cite := "s. 212.03(7)(a), Fla. Stat. (2026)", source := fs212
      quote := "Full-time students enrolled in an institution offering postsecondary education and military personnel currently on active duty who reside in the facilities described in subsection (1) shall be exempt from the tax imposed by this section."
      covers := ["Full-time students enrolled in an institution offering postsecondary education and military personnel currently on active duty who reside in the facilities described in subsection (1) shall be exempt from the tax imposed by this section.",
        "any person who resides in any building or group of buildings intended primarily for lease or rent to persons as their permanent or principal place of residence.",
-       "The operator is neither a migrant labor camp nor a public housing authority"] },
+       "The operator is neither a migrant labor camp nor a public housing authority",
+       "The guest file shows no documented official stay paid directly by government or billed directly to and paid by a charity or other organization with a Florida exemption certificate. This includes actual room costs reimbursed to federal employees, but excludes personal stays and personal payments later reimbursed by other employers."] },
    { id := "publicBuyer", group := "The customer", question := "Does a federal, state or city agency or a nonprofit organization pay? Or is it a room or a meal for patients of a hospital, or a meal for the pupils or teachers of a school?"
      refusal := "The city's resort tax is not due on such a sale. This calculator does not handle a sale that is exempt from the city's tax alone. If the customer's certificate frees the whole sale, mark it as exempt."
      cite := "Miami Beach resort tax guide (2024)", source := "miami-dade/pubs/miamibeach-resort-tax-2024.txt", quote := "Federal, state or city governments, or any agency thereof"
@@ -101,7 +104,8 @@ def saleQuestions : List Question :=
      covers := ["Consideration paid for the purchase of a timeshare license"] },
    { id := "rentWrong", group := "The stay", question := "Does the price leave out a fee that every guest must pay, such as a cleaning or resort fee? Or does it include a deposit that the guest gets back?"
      refusal := "Correct the price first: fees that every guest must pay are part of the rent, and a deposit that you give back is not."
-     cite := "Fla. Admin. Code 12A-1.061", source := rule061, quote := "any charge or surcharge to guests or tenants for the use of items or services that is required to be paid" },
+     cite := "Fla. Admin. Code 12A-1.061", source := rule061, quote := "any charge or surcharge to guests or tenants for the use of items or services that is required to be paid"
+     aboutInput := true },
    { id := "packaged", group := "The food", question := "Is any of it alcohol in a closed package, to be drunk somewhere else?"
      refusal := "The 1% homeless and domestic violence tax is not due on packaged alcohol. Enter the packages as goods and the rest as food, each as a sale of its own."
      cite := "s. 212.0306(1)(b), Fla. Stat. (2026)", source := fs212, quote := "however, the tax shall not apply to any alcoholic beverage sold by the package for off-premises consumption." },
@@ -110,13 +114,17 @@ def saleQuestions : List Question :=
      cite := "Bal Harbour resort tax packet (2023)", source := balPacket, quote := "Sale of alcoholic beverages for consumption off the premises."
      covers := ["The sale includes neither takeout alcohol nor home meals under $10 on a regular delivery contract"] },
    { id := "boatLeaves", group := "The boat"
-     question := "Is one of these true? The seller is a private owner and not a registered boat dealer. The buyer lives outside Florida and takes the boat out of the state. The boat is not sold but only docked here for a short time. A sales tax on it was already paid in another state."
-     refusal := "This calculator has the tax on a boat that a registered dealer sells to somebody who keeps it in Florida. Private sales, buyers who take the boat away in time, short stays at a dock and tax paid in another state have rules of their own."
+     question := "Is one of these true? The seller is a private owner and not a registered boat dealer. The buyer lives outside Florida and takes the boat out of the state. The boat is not sold but only docked here, brought in for use, or shown to customers. The buyer carries people or goods with it between states or fishes commercially, and signs an affidavit about the miles. A sales tax on it was already paid in another state."
+     refusal := "This calculator has the tax on a boat that a registered dealer sells to somebody who keeps it in Florida. Private sales, buyers who take the boat away in time, boats that are not sold, trade between states and tax paid in another state have rules of their own."
      cite := "s. 212.05(1)(a)2., Fla. Stat. (2026)", source := fs212, quote := "the nonresident purchaser removes a nonqualifying boat or an aircraft from this state within 10 days"
      covers := ["A registered boat dealer is selling the boat, not a private owner or an owner bringing in a boat for use",
        "This paragraph does not apply to the sale of a boat or aircraft by or through a registered dealer under this chapter to a purchaser who, at the time of taking delivery, is a nonresident of this state",
        "No purchase or use receipt shows a sales or use tax due and paid on this boat in another state, a US territory or DC.",
-       "a boat upon which the state sales or use tax has not been paid is exempt from the use tax"] },
+       "No registered dealer or broker is processing a nonresident removal affidavit for the sale, including a decal extension or removal after repairs.",
+       "The purchaser has not signed a mileage affidavit for this vessel or its parts in interstate or foreign transport, including commercial fishing.",
+       "For use of a visiting boat, dockage records show over 20 days in Florida this calendar year after documented repair holds. This limit does not exclude a Florida sale.",
+       "The boat is not held solely for a dealer’s demonstration, testing or promotion, or imported solely for sale under a registered yacht broker’s or dealer’s control without personal use.",
+       "For a boat brought in for use, records show less than six months of prior use in another US jurisdiction, or a boat requiring a saltwater fishing license first licensed within one year of purchase."] },
    { id := "trailer", group := "The boat", question := "Does the price include a trailer that is not made for this boat, or that is on another invoice?"
      refusal := "The limit of the county surtax counts once for a boat and its own trailer on one invoice. Enter another trailer as an item of its own."
      cite := "s. 212.054(2)(b)1., Fla. Stat. (2026)", source := fs212, quote := "must be taxed as a single item when sold to the same purchaser, at the same time, and included in the same invoice"
@@ -143,29 +151,41 @@ def closingQuestions : List Question :=
    { id := "priceWrong", group := "The price", question := "Does the price you entered leave out something that the seller gets, such as a thing given in exchange or a debt that the buyer takes over? Is it only a token price from the deed? Or, at a foreclosure sale, is it not the winning bid?"
      refusal := "Correct the price first: money, debts and the market value of what is given in exchange all count. At a foreclosure sale the winning bid alone counts."
      cite := "Fla. Admin. Code 12B-4.012", source := "florida/rules/12B-4.012.txt", quote := "consideration is equal to the fair market value of the real property interest being transferred"
-     covers := ["based solely on the amount of the highest and best bid", "liability assumed by the transferee"] },
-   { id := "exemptDeed", group := "The property", question := "Is it the home of a married couple that one gives to the other, or that a divorce divides? Or does a nature conservation organization give the land to the state or a local government?"
+     covers := ["liability assumed by the transferee"] },
+   { id := "exemptDeed", group := "The property", question := "Is one of these true? The property is the home of a married couple, and one gives it to the other or a divorce divides it. A nature conservation organization gives the land to the state or a local government. A government takes the property or threatened in writing to take it. One government agency gives it to another. A bank hands it to the federal agency that guaranteed the loan. A Chapter 11 bankruptcy plan that a court confirmed orders the transfer."
      refusal := "Florida does not tax some of these deeds. This calculator does not check which."
      cite := "s. 201.02(6), (7), Fla. Stat. (2026)", source := fs201, quote := "only consideration for the transfer or conveyance is the amount of a mortgage or other lien"
      covers := ["This is neither a divorce transfer of the marital home nor a homestead transfer between spouses solely for existing liens",
-       "Such surtax shall apply only to those documents taxable under s. 201.02"] },
+       "There is neither an eminent domain judgment nor a government transfer after a written threat of condemnation or a settlement of those proceedings.",
+       "The deed is outside government-to-government transfers and transfers by a mortgage lender under a federal guaranty.",
+       "No confirmed Chapter 11 plan directs this transfer."] },
    { id := "leasedLand", group := "The property", question := "Is it a cooperative apartment, and does the cooperative neither own the land nor have a lease that was made for more than 98 years?"
      refusal := "Such a unit does not count as a single-family home for the county surtax. Say that it is not a single-family home."
-     cite := "s. 201.031(1), Fla. Stat. (2026)", source := fs201, quote := "proprietary interest in a corporation owning a fee or a leasehold initially in excess of 98 years" },
-   { id := "futureAdvances", group := "The loan", question := "Does the loan amount include money that the lender will pay out only later?"
-     refusal := "Enter only the money that is lent now. What is paid out later is taxed when it is paid out."
+     cite := "s. 201.031(1), Fla. Stat. (2026)", source := fs201, quote := "proprietary interest in a corporation owning a fee or a leasehold initially in excess of 98 years"
+     covers := ["The deed is not limited to one detached home, condominium or cooperative unit. A cooperative counts as a home if the corporation owns the land or holds a lease originally longer than 98 years."] },
+   { id := "futureAdvances", group := "The loan", question := "Does the loan amount include money that the lender will pay out only later? Or is it a reverse mortgage, and the amount is not the most that you can draw at closing?"
+     refusal := "Enter only the money that is lent now. What is paid out later is taxed when it is paid out. For a reverse mortgage enter the principal limit at closing."
      cite := "s. 201.08(1)(b), Fla. Stat. (2026)", source := fs201, quote := "on the initial debt or obligation secured, excluding future advances"
-     covers := ["Each time a future advance is made, additional nonrecurring tax shall be paid on the amount of the advance."] },
-   { id := "oldLoan", group := "The loan", question := "Is it a loan that was already on the property and that the buyer takes over, or that only moves from one lender to another?"
-     refusal := "The tax on a loan is not due a second time when a buyer takes it over with the same balance or a lender passes it on. Enter only new money as the loan."
-     cite := "s. 199.145(2) and (3), Fla. Stat. (2026)", source := "florida/statutes/txt/ch199.txt", quote := "No additional nonrecurring tax shall be due upon the assignment by the obligee" },
-   { id := "oldNote", group := "The loan", question := "Does the separate note only renew an older note without new money, or is it the slip of a payment by card?"
+     covers := ["Each time a future advance is made, additional nonrecurring tax shall be paid on the amount of the advance.",
+       "This is a Florida recording for a new debt or an actual advance, with no undrawn amount. For a home equity conversion mortgage the figure is the principal limit at closing."] },
+   { id := "oldLoan", group := "The loan", question := "Is it a loan that was already on the property and that the buyer takes over, or that only moves from one lender to another, or does the document only change or renew an older loan?"
+     refusal := "The tax on a loan is not due a second time when a buyer takes it over with the same balance, a lender passes it on or its terms change. Enter only new money as the loan."
+     cite := "s. 199.145(2) and (3), Fla. Stat. (2026)", source := "florida/statutes/txt/ch199.txt", quote := "No additional nonrecurring tax shall be due upon the assignment by the obligee"
+     covers := ["No additional nonrecurring tax shall be due upon the assignment by the obligee",
+       "The document is not a modification or renewal, except an increase for the same borrower with the original stamped note attached and only the increase counted as new debt."] },
+   { id := "oldNote", group := "The loan", question := "Does the separate note only renew an older note without new money, or is it the slip of a payment by card, or a student loan?"
      refusal := "The stamp tax on notes is not due on these. Enter 0 for the separate note."
      cite := "ss. 201.08(2)(b), 201.09(1), Fla. Stat. (2026)", source := fs201, quote := "credit card, charge card, or debit card shall be exempt"
-     covers := ["credit card, charge card, or debit card shall be exempt",
-       "only extends or continues the identical contractual obligations of the original promissory note"] },
+     covers := ["The note was made, signed, delivered, sold, transferred or assigned in Florida. It is a new unsecured promissory note, separate from any card transaction or student aid loan."] },
    { id := "lessWithheld", group := "The seller", question := "Do you have a letter from the IRS that allows you to withhold less from the foreign seller, or a signed notice from the seller that the gain is not taxed now?"
      refusal := "Then the amount to withhold is the one in the letter, or perhaps none. This calculator has only the ordinary 10% or 15% of the price."
-     cite := "IRC 1445(b)(4), (c)(1); 26 CFR 1.1445-2(d)(2)", source := "federal/usc/sections/s1445.txt", quote := "as the transferor’s maximum tax liability" }]
+     cite := "IRC 1445(b)(4), (c)(1); 26 CFR 1.1445-2(d)(2)", source := "federal/usc/sections/s1445.txt", quote := "as the transferor’s maximum tax liability" },
+   { id := "specialLoan", group := "The loan", question := "Is one of these true of the loan? It is a federal loan or a loan of the state after a disaster for which the Governor declared an emergency. A city, a county or a state agency borrows the money. A lender borrows it and pledges notes of its own customers. Another state already took a tax on the same document."
+     refusal := "Florida takes no stamp tax on some of these loans and less on others. This calculator does not have these rules."
+     cite := "ss. 201.165(1), 201.21(1), 201.24, 201.25, Fla. Stat. (2026)", source := fs201, quote := "Any federal loan that is related to a state of emergency declared by executive order or proclamation of the Governor"
+     covers := ["The loan papers name neither a federal loan tied to a Florida Governor’s emergency declaration, a Florida Small Business Emergency Bridge Loan for that disaster, nor an Agriculture and Aquaculture Producers Emergency Recovery Loan.",
+       "No municipality, political subdivision or state agency issued the obligation, and the papers do not concern a school property lease under section 1013.15(2) or (4).",
+       "This is not a wholesale warehouse loan secured by pledged debt instruments on which stamp tax was paid.",
+       "No receipt shows a matching document tax due and paid on the same document in another state, US territory or DC."] }]
 
 end TaxKernel.Business

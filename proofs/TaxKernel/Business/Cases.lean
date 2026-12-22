@@ -405,15 +405,15 @@ Says: for every accepted purchase the buyer's total is MiamiDadeDeedTax for that
 seller is a foreign person, otherwise zero.
 Why: MiamiDadeDeedTax was proved on the county's official examples with and without the surtax. The plan must agree with it. A note beside the mortgage was left out before (review 003, point 22).
 Limits: every party to the documents can be made to pay the stamp taxes; the plan shows them as the buyer's. One note only: the limit of $2,450 counts for each document. -/
-theorem closing_total (price debt home foreign_ lives note a1 a2 a3 a4 a5 a6 a7 a8 : Int) (hh : home = 0 ∨ home = 1) (hf : foreign_ = 0 ∨ foreign_ = 1) (out : Env)
-    (h : closingPlan.run [price, debt, home, foreign_, lives, note, a1, a2, a3, a4, a5, a6, a7, a8] [] = some out) :
+theorem closing_total (price debt home foreign_ lives note a1 a2 a3 a4 a5 a6 a7 a8 a9 : Int) (hh : home = 0 ∨ home = 1) (hf : foreign_ = 0 ∨ foreign_ = 1) (out : Env)
+    (h : closingPlan.run [price, debt, home, foreign_, lives, note, a1, a2, a3, a4, a5, a6, a7, a8, a9] [] = some out) :
     closingPlan.get out "total" = MiamiDade.deedTotal.run [price, home] + Florida.mortgage.run [debt, 0] + Florida.intangible.run [debt, 0, debt, 0] + Florida.note.run [note] ∧
     closingPlan.get out "withheld" = if foreign_ = 1 then firpta.run [price, lives] else 0 := by
   have e := run_vals _ _ _ h
   have m0 : Florida.mortgage.run [0, 0] = 0 := by decide +kernel
   have i0 : Florida.intangible.run [0, 0, 0, 0] = 0 := by decide +kernel
   have n0 : Florida.note.run [0] = 0 := by decide +kernel
-  have t : ∀ d f l, closingPlan.get (vals ([price, debt, d, f, l, note, a1, a2, a3, a4, a5, a6, a7, a8] ++ closingPlan.start) closingPlan.steps) "total" =
+  have t : ∀ d f l, closingPlan.get (vals ([price, debt, d, f, l, note, a1, a2, a3, a4, a5, a6, a7, a8, a9] ++ closingPlan.start) closingPlan.steps) "total" =
       MiamiDade.deedState.rule.run [price] + (if ((decide (d = 0)) && true) = true then MiamiDade.deedSurtax.rule.run [price] else 0) +
       (if ((!decide (debt = 0)) && true) = true then Florida.mortgage.run [debt, 0] else 0) + (if ((!decide (debt = 0)) && true) = true then Florida.intangible.run [debt, 0, debt, 0] else 0) +
       (if ((!decide (note = 0)) && true) = true then Florida.note.run [note] else 0) := by
@@ -427,11 +427,11 @@ theorem closing_total (price debt home foreign_ lives note a1 a2 a3 a4 a5 a6 a7 
 
 /-- When each question about a purchase is asked. -/
 def closingAsks : List (String × List Fact) :=
-  [("elsewhere", []), ("priceWrong", []), ("exemptDeed", []), ("leasedLand", [on "singleFamily" .eq 1]), ("futureAdvances", [on "mortgage" .ne 0]), ("oldLoan", [on "mortgage" .ne 0]), ("oldNote", [on "unsecuredNote" .ne 0]), ("lessWithheld", [on "foreignSeller" .eq 1])]
+  [("elsewhere", []), ("priceWrong", []), ("exemptDeed", []), ("leasedLand", [on "singleFamily" .eq 1]), ("futureAdvances", [on "mortgage" .ne 0]), ("oldLoan", [on "mortgage" .ne 0]), ("oldNote", [on "unsecuredNote" .ne 0]), ("lessWithheld", [on "foreignSeller" .eq 1]), ("specialLoan", [on "mortgage" .ne 0])]
 
 /-- **A purchase gets no amount before the conditions of its taxes are answered.**
 Law: each question quotes its passage, for example s. 201.02(9), Fla. Stat., for the winning bid.
-Says: in every answer of the plan, the questions about the place, the price and exempt deeds were answered with no; so was the one about the land under a cooperative if the unit counts as a single-family home; so were the two about the loan if
+Says: in every answer of the plan, the questions about the place, the price and exempt deeds were answered with no; so was the one about the land under a cooperative if the unit counts as a single-family home; so were the three about the loan if
 there is one, the one about the note if there is one, and the one about a letter from the IRS if the seller is a foreign person.
 Why: as for a sale. A deed that names $10 as its price would otherwise get a tax on $10.
 Limits: the answers are taken as given. The end of the county surtax on October 1, 2031 is not asked; the rates are those of 2026. -/

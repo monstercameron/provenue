@@ -314,15 +314,15 @@ func floridaDeedTax(consideration int64) int64 {
 	return ceilDiv(consideration, hundredDollars) * flDeedRate
 }
 
-// FloridaMortgageStampTax computes documentary stamp tax on a mortgage or other recorded lien: 35
-// cents for each $100 of debt or fraction of it, with no maximum. Only debt on which the tax was not
-// paid before is taxed.
+// FloridaMortgageStampTax computes documentary stamp tax on ordinary debt recorded in Florida, at 35
+// cents for each started $100 of previously untaxed debt. Special loans, including disaster relief,
+// require separate treatment.
 //
 // Law: s. 201.08(1)(b), Fla. Stat. (2026)
 //
 // Arguments:
-//   - debt: Amount secured (cents)
-//   - alreadyTaxed: Part of it on which stamp tax was already paid, for example on the note or on the debt that this mortgage renews; 0 if none (cents)
+//   - debt: Debt actually secured now, or the closing principal limit for a reverse mortgage (cents)
+//   - alreadyTaxed: Principal already covered by Florida stamps on the same debt, including any earlier note or lien. For an increase on a renewal use the unpaid term balance or original revolving limit. Enter zero if none. (cents)
 func FloridaMortgageStampTax(debt, alreadyTaxed int64) (int64, error) {
 	if debt < 0 || debt > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaMortgageStampTax", "debt", debt, 0, 1_000_000_000_000}
@@ -539,14 +539,18 @@ func floridaCashChange(total, tendered int64) int64 {
 //
 // Arguments:
 //   - tax: Tax shown on the late return, or paid late (cents)
-func FloridaSalesTaxLatePenalty(tax int64) (int64, error) {
+//   - history: Sales and tourist tax returns in the preceding 12 months. Count late payments and late, incomplete or inaccurate returns. (0 Monthly or quarterly with none, 1 Monthly with one, 2 Monthly with two or more, 3 Quarterly with one or more, 4 Other filing frequency)
+func FloridaSalesTaxLatePenalty(tax, history int64) (int64, error) {
 	if tax < 0 || tax > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaSalesTaxLatePenalty", "tax", tax, 0, 1_000_000_000_000}
 	}
-	return floridaSalesTaxLatePenalty(tax), nil
+	if history < 0 || history > 4 {
+		return 0, &RangeError{"FloridaSalesTaxLatePenalty", "history", history, 0, 4}
+	}
+	return floridaSalesTaxLatePenalty(tax, history), nil
 }
 
-func floridaSalesTaxLatePenalty(tax int64) int64 {
+func floridaSalesTaxLatePenalty(tax, history int64) int64 {
 	return max(flSalesLatePenaltyMinimum, halfUp(tax*flSalesLatePenaltyRate, rateScale))
 }
 
@@ -1079,9 +1083,9 @@ func floridaNewMobileHomeTax(price, surtaxRate int64) int64 {
 	return halfUp(price*flNewMobileHomeRate+min(price, flSurtaxItemLimit)*surtaxRate, rateScale)
 }
 
-// FloridaBoatTax computes sales or use tax on one boat with no credit for prior sales or use tax paid
-// elsewhere, or on one boat repair, with the county surtax on the first $5,000. The total is limited
-// to $18,000 for a sale or use and to $60,000 for a repair.
+// FloridaBoatTax computes sales or use tax on one boat without carrier mileage proration or credit for
+// prior sales or use tax paid elsewhere, or on one boat repair, with the county surtax on the first
+// $5,000. The total is limited to $18,000 for a sale or use and to $60,000 for a repair.
 //
 // Law: ss. 212.05(5), 212.05(1)(a), 212.054(2)(b)1., Fla. Stat. (2026)
 //
@@ -2307,28 +2311,39 @@ func floridaLeasedWorkerReemploymentTax(wages, ytdWages, ownRate, clientRate, me
 }
 
 // FloridaStampTaxLatePenalty computes the penalty on documentary stamp tax paid late: 10% for each 30
-// days or part of 30 days, at most 50%, and at least $10. Interest is separate.
+// days or part of 30 days, at most 50%, and at least $10 only for a late required return. Interest is
+// separate.
 //
 // Law: s. 201.17(2)(b), Fla. Stat. (2026)
 //
 // Arguments:
 //   - tax: Tax not paid on time (cents)
 //   - days: Days late (whole number)
-func FloridaStampTaxLatePenalty(tax, days int64) (int64, error) {
+//   - lateReturn: Was a required stamp tax return late or still missing after its due date? (0 No, 1 Yes)
+func FloridaStampTaxLatePenalty(tax, days, lateReturn int64) (int64, error) {
 	if tax < 0 || tax > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaStampTaxLatePenalty", "tax", tax, 0, 1_000_000_000_000}
 	}
 	if days < 0 || days > 36_500 {
 		return 0, &RangeError{"FloridaStampTaxLatePenalty", "days", days, 0, 36_500}
 	}
-	return floridaStampTaxLatePenalty(tax, days), nil
+	if lateReturn < 0 || lateReturn > 1 {
+		return 0, &RangeError{"FloridaStampTaxLatePenalty", "lateReturn", lateReturn, 0, 1}
+	}
+	return floridaStampTaxLatePenalty(tax, days, lateReturn), nil
 }
 
-func floridaStampTaxLatePenalty(tax, days int64) int64 {
+func floridaStampTaxLatePenalty(tax, days, lateReturn int64) int64 {
 	if days <= 0 {
 		return 0
 	}
-	return max(flStampLateMinimum, halfUp(tax*min(ceilDiv(days, max(1, flStampLateDays))*flStampLateRate, flStampLateCeiling), rateScale))
+	var minimum int64
+	if lateReturn == 1 {
+		minimum = flStampLateMinimum
+	} else {
+		minimum = 0
+	}
+	return max(minimum, halfUp(tax*min(ceilDiv(days, max(1, flStampLateDays))*flStampLateRate, flStampLateCeiling), rateScale))
 }
 
 // FloridaGrossReceiptsLatePenalty computes the penalty on utility gross receipts tax reported and paid

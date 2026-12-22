@@ -28,6 +28,7 @@ def noticeRate : String := "the rate is that of the archive of December 22, 2026
 def saleSettled : List Settled :=
   [⟨"At the rate of 6 percent of the sales price of each item or article of tangible personal property when sold at retail in this state", true, "input exempt"⟩,
    ⟨"for any purpose other than for resale", true, "input exempt"⟩,
+   ⟨"The buyer is the final customer and is not purchasing the boat for resale.", true, "input exempt"⟩,
    ⟨"licensed by the state to sell alcoholic beverages for consumption on the premises, except for hotels and motels", true, "inputs servesAlcohol, inHotel, veterans and place"⟩,
    ⟨"for 45 days commencing with its first day of business", true, "input opened"⟩,
    ⟨"less than 45 days as of the end of its first calendar year is exempt", true, "input opened"⟩,
@@ -43,7 +44,8 @@ def saleSettled : List Settled :=
    ⟨"consumption away from and/or within the environs of the business (take out)", false, "says that Surfside taxes more than one might think; nothing is left out"⟩]
 
 def closingSettled : List Settled :=
-  [⟨"made, executed, delivered, sold, transferred, or assigned in the state", true, "the text of input unsecuredNote"⟩,
+  [⟨"The loan is a recorded lien for a Florida real estate purchase or transfer, or domestic financing without foreign borrowers, imported mortgage pools or international bank financing.", true, "the loan is secured by the property that changes hands"⟩,
+   ⟨"This is not an interest-free alarm system obligation of $3,500 or less given to the contractor.", true, "the text of input unsecuredNote: a note for part of the price of real property"⟩,
    ⟨"mortgage, deed of trust, or other lien upon real property situated in this state.", true, "input mortgage and question elsewhere"⟩,
    ⟨"the transferor’s United States taxpayer identification number and that the transferor is not a foreign person.", true, "input foreignSeller: a buyer who says yes knows that such a statement is false"⟩,
    ⟨"Repealed October 1, 2031", false, "the plan is for 2026"⟩]
@@ -183,7 +185,7 @@ def askedProblems (p : Plan) (qs : List Question) (settled : List Settled) : Lis
   let have_ := p.reached.flatMap (·.ruled)
   let entries := (qs.flatMap fun q => q.quote :: q.covers) ++ settled.map (·.quote)
   -- A question that covers named conditions may quote another passage of its own, so its quote need not belong to a condition.
-  let needed := (qs.flatMap fun q => if q.covers.isEmpty then [q.quote] else q.covers) ++ settled.map (·.quote)
+  let needed := (qs.flatMap fun q => if q.aboutInput then [] else if q.covers.isEmpty then [q.quote] else q.covers) ++ settled.map (·.quote)
   let asked := qs.flatMap fun q => q.quote :: q.covers
   ((have_.filter fun (r, c) => !entries.any (isEntry r c)).map fun (r, c) => s!"{p.name}: nobody asks about a condition of {r.fn}: {c.text} ({c.quote})").eraseDups ++
   (needed.filter fun t => !have_.any fun (r, c) => isEntry r c t).map (fun t => s!"{p.name}: no called rule has exactly one condition with this text or quote: {t}") ++

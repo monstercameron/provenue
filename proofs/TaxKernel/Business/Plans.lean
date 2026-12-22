@@ -208,6 +208,7 @@ def closingPlan : Plan := B.plan "Closing" "the taxes when real property in Miam
   for id in ["futureAdvances", "oldLoan"] do ask_ id [isNot debt 0]
   ask_ "oldNote" [isNot note 0]
   ask_ "lessWithheld" [is foreign_ 1]
+  ask_ "specialLoan" [isNot debt 0]
   let recorded := "When the document is recorded"
   let clerk := "None; the county clerk collects it"
   let onDeed := fun id label gov form t args conds => line id label gov .business form recorded .document t args conds
