@@ -43,8 +43,8 @@ The question behind it: if AI agents can now write proofs, should ordinary busin
 - An invented act that changes how taxes are computed: all four runs with strong tests got everything right. With proofs the stronger model did too, but **the weaker one failed to finish in two of three runs**. Its rules were almost all right; it could not get the proofs through.
 - No run on either side delivered a wrong function whose own checks passed. In this pilot proofs prevented no mistake that strong tests let through. Nine pairs are too few to name a winner.
 
-**Scope.** 380 tax rules and 1,809 legal constants, each constant with a quote that a script finds in the archived law. 219 of 260 researched taxes, fees and penalties have at least one rule ([list](research/COVERAGE.md)); many rules share a few simple
-shapes. Of 26,770 outside results, 13,843 are equal to the cent, 12,758 lie within the rounding of their source, one differs, and on 168 the two outside programs contradict each other ([report](bench/compare/REPORT.md)). They reach 59 of the rules. For 301 rules there is neither an outside result nor a second reading of the law by somebody else ([evidence for each rule](research/EVIDENCE.md)). This is not the first tax law in Lean ([prior work](research/prior-work.md)).
+**Scope.** 391 tax rules, 1,844 legal constants and 711 conditions under which a rule applies, each constant and condition with a quote that a script finds in the archived law. 145 rules have no condition yet. 219 of 260 researched taxes, fees and penalties have at least one rule ([list](research/COVERAGE.md)); many rules share a few simple
+shapes. Of 26,770 outside results, 13,843 are equal to the cent, 12,745 lie within the rounding of their source, 13 are derived from a printed tax base, one differs, and on 168 the two outside programs contradict each other ([report](bench/compare/REPORT.md)). They reach 59 of the rules. For 312 rules there is neither an outside result nor a second reading of the law by somebody else ([evidence for each rule](research/EVIDENCE.md)). This is not the first tax law in Lean ([prior work](research/prior-work.md)).
 
 ## Try it
 
