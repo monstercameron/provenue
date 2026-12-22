@@ -1819,14 +1819,23 @@ func baseErosionTax(modifiedIncome, regularTax, credits, researchCredit, otherCr
 	return max(0, floor-max(0, regularTax-max(0, credits-(researchCredit+spared))))
 }
 
-// BonusDepreciation computes the first-year deduction for equipment and similar property acquired
-// after January 19, 2025: 100% of the cost that was not already deducted under section 179.
+// BonusDepreciation computes the first-year deduction for equipment and similar property placed in
+// service in the year and acquired after January 19, 2025: 100% of its adjusted basis, which is the
+// cost less any part already deducted under section 179. Property counts as acquired no later than the
+// day of a written binding contract to buy it.
 //
-// Law: IRC 168(k)(1)
+// Law: IRC 168(k)(1), (2), (7)
 //
 // Arguments:
-//   - cost: Cost of the property (cents)
-//   - section179: Part of that cost deducted under section 179 (cents)
+//   - cost: Basis of the property placed in service this year, before any section 179 deduction (usually its cost) (cents)
+//   - section179: Part of that basis deducted under section 179 (cents)
+//
+// Applies only if:
+//   - The property was placed in service in this tax year (IRC 168(k)(1)(A))
+//   - The property was acquired after January 19, 2025, with no written binding contract to buy it on or before that day (Pub. L. 119-21, sec. 70301(c)(1), (4), note to IRC 168)
+//   - The property is qualified property, for example with a recovery period of 20 years or less, and is not excluded by its use (IRC 168(k)(2)(A), (D), (9))
+//   - The property is new, or it is used property that the business never used before and bought from an unrelated seller (IRC 168(k)(2)(A)(ii), (E)(i))
+//   - The business did not elect out of bonus depreciation for this class of property (IRC 168(k)(7))
 func BonusDepreciation(cost, section179 int64) (int64, error) {
 	if cost < 0 || cost > 1_000_000_000_000 {
 		return 0, &RangeError{"BonusDepreciation", "cost", cost, 0, 1_000_000_000_000}
@@ -1901,19 +1910,25 @@ func unrelatedBusinessIncomeTax(income1, income2, income3 int64) int64 {
 	return federalCorporateIncomeTax(max(0, income1) + max(0, income2) + max(0, income3) - unrelatedIncomeDeduction)
 }
 
-// TipCredit computes the income tax credit for one employee and one month: the employer's 7.65% Social
-// Security and Medicare tax on tips above what was needed to bring pay up to the federal minimum wage
-// ($5.15 an hour for food and drink, $7.25 for hair, nail, skin and body care).
+// TipCredit computes the income tax credit for one employee and one month: the employer's Social
+// Security tax (6.2%) and Medicare tax (1.45%) on tips above what was needed to bring pay up to the
+// federal minimum wage ($5.15 an hour for food and drink, $7.25 for hair, nail, skin and body care).
+// Tips over the yearly Social Security wage base earn only the 1.45%.
 //
 // Law: IRC 45B(a), (b); 3111; Form 8846
 //
 // Arguments:
-//   - tips: Tips the employee reported for the month (cents)
+//   - tips: Tips of the month on which the employer paid Medicare tax, whether or not the employee reported them (cents)
 //   - wages: Wages paid for the month, without tips (cents)
 //   - hours: Hours worked in the month, in hundredths of an hour (in hundredths: 12.5 is 1250)
 //   - service: Kind of business (0 Food or drink, 1 Hair nail skin or body care)
-//   - aboveWageBase: Were the tips paid after the employee passed the yearly Social Security wage base? (0 No, 1 Yes)
-func TipCredit(tips, wages, hours, service, aboveWageBase int64) (int64, error) {
+//   - tipsUnderWageBase: Part of these tips on which the employer also paid Social Security tax (all of them until the employee passes the yearly wage base) (cents)
+//
+// Applies only if:
+//   - Customers customarily tip the employees who provide this service (IRC 45B(b)(2))
+//   - The employer does not also deduct the tax for which it claims the credit (IRC 45B(c))
+//   - The employer has not elected to go without this credit for the year (IRC 45B(d))
+func TipCredit(tips, wages, hours, service, tipsUnderWageBase int64) (int64, error) {
 	if tips < 0 || tips > 10_000_000_000 {
 		return 0, &RangeError{"TipCredit", "tips", tips, 0, 10_000_000_000}
 	}
@@ -1926,26 +1941,21 @@ func TipCredit(tips, wages, hours, service, aboveWageBase int64) (int64, error) 
 	if service < 0 || service > 1 {
 		return 0, &RangeError{"TipCredit", "service", service, 0, 1}
 	}
-	if aboveWageBase < 0 || aboveWageBase > 1 {
-		return 0, &RangeError{"TipCredit", "aboveWageBase", aboveWageBase, 0, 1}
+	if tipsUnderWageBase < 0 || tipsUnderWageBase > 10_000_000_000 {
+		return 0, &RangeError{"TipCredit", "tipsUnderWageBase", tipsUnderWageBase, 0, 10_000_000_000}
 	}
-	return tipCredit(tips, wages, hours, service, aboveWageBase), nil
+	return tipCredit(tips, wages, hours, service, tipsUnderWageBase), nil
 }
 
-func tipCredit(tips, wages, hours, service, aboveWageBase int64) int64 {
+func tipCredit(tips, wages, hours, service, tipsUnderWageBase int64) int64 {
 	var minimumWage int64
 	if service == 0 {
 		minimumWage = tipCreditFoodMinimumWage
 	} else {
 		minimumWage = tipCreditBeautyMinimumWage
 	}
-	var rate int64
-	if aboveWageBase == 1 {
-		rate = medicareRateEmployer
-	} else {
-		rate = ssRateEmployer + medicareRateEmployer
-	}
-	return halfUp(max(0, tips*100-max(0, minimumWage*hours-wages*100))*rate, rateScale*100)
+	creditable := max(0, tips*100-max(0, minimumWage*hours-wages*100))
+	return halfUp(creditable*medicareRateEmployer+min(creditable, tipsUnderWageBase*100)*ssRateEmployer, rateScale*100)
 }
 
 // HealthPlanResearchFee computes the yearly fee an employer with a self-insured health plan (or an
@@ -2116,14 +2126,21 @@ func nonresidentAlienAddOn(payPeriod, formW4, days int64) int64 {
 
 // GamblingWinningsWithheld computes the 24% income tax withheld from winnings of more than $5,000
 // after subtracting the bet. Bets other than lotteries, sweepstakes and pools count only when the
-// winnings are at least 300 times the bet. Slot machines, bingo and keno are exempt.
+// winnings are at least 300 times the bet. Identical bets, placed with the same payer on the same
+// event, count as one: add their winnings and add the bets. A prize that is not money counts at its
+// fair market value, and winnings paid in installments count with all payments together. Backup
+// withholding is a different rule.
 //
-// Law: IRC 3402(q); IRC 1(j)(2)(F)
+// Law: IRC 3402(q); IRC 1(j)(2)(F); 26 CFR 31.3402(q)-1
 //
 // Arguments:
-//   - winnings: Amount paid to the winner (cents)
-//   - bet: Amount of the bet (cents)
+//   - winnings: Amount paid to the winner on all identical bets together, prizes at fair market value (cents)
+//   - bet: Amount of all these identical bets together (cents)
 //   - kind: Kind of bet (0 Lottery or sweepstakes or wagering pool, 1 Other bet including horse and dog races and jai alai)
+//
+// Applies only if:
+//   - The winnings are not from a slot machine, keno or bingo (IRC 3402(q)(5))
+//   - The winner is not a foreign person whose winnings bear the 30% withholding tax (IRC 3402(q)(2))
 func GamblingWinningsWithheld(winnings, bet, kind int64) (int64, error) {
 	if winnings < 0 || winnings > 1_000_000_000_000 {
 		return 0, &RangeError{"GamblingWinningsWithheld", "winnings", winnings, 0, 1_000_000_000_000}
@@ -2381,21 +2398,28 @@ func depositShortfallAllowed(depositDue int64) int64 {
 
 // ForeignPersonWithholding computes the tax withheld from U.S.-source interest, dividends, rents,
 // royalties, service fees and similar income paid to a foreign person: 30%, a lower treaty rate if the
-// payee claims one, or 4% for a foreign private foundation. Pay for services performed outside the
+// payee claims one, 14% of a taxable scholarship for a student or scholar on an F, J, M or Q visa, or
+// 4% of investment income of a foreign private foundation. Pay for services performed outside the
 // United States is not U.S.-source income.
 //
-// Law: IRC 1441(a), 1442(a), 1443(b)
+// Law: IRC 1441(a), (b), (c), 1442(a), 1443(b)
 //
 // Arguments:
 //   - payment: Gross amount of the payment (cents)
-//   - payee: Which rate applies (0 No treaty claim, 1 Treaty claim on file, 2 Foreign private foundation)
+//   - payee: Which rate applies (0 No treaty claim, 1 Treaty claim on file, 2 Foreign private foundation with tax on its investment income, 3 Taxable scholarship of a person on an F or J or M or Q visa)
 //   - treatyRate: Only with a treaty claim: the treaty rate per 100,000 (15% is 15000) (per 100,000: 1% is 1000)
+//
+// Applies only if:
+//   - The payment is income from sources within the United States (IRC 1441(a))
+//   - The income does not belong to a U.S. business of the payee, or it is pay for personal services (IRC 1441(c)(1))
+//   - If the payment is interest, it is not portfolio interest or interest on a bank deposit (IRC 1441(c)(9), (10))
+//   - No other exception applies, such as those for certain annuities, fund dividends, table game winnings and employee pay (IRC 1441(a), (c)(4) to (12))
 func ForeignPersonWithholding(payment, payee, treatyRate int64) (int64, error) {
 	if payment < 0 || payment > 1_000_000_000_000 {
 		return 0, &RangeError{"ForeignPersonWithholding", "payment", payment, 0, 1_000_000_000_000}
 	}
-	if payee < 0 || payee > 2 {
-		return 0, &RangeError{"ForeignPersonWithholding", "payee", payee, 0, 2}
+	if payee < 0 || payee > 3 {
+		return 0, &RangeError{"ForeignPersonWithholding", "payee", payee, 0, 3}
 	}
 	if treatyRate < 0 || treatyRate > 100_000 {
 		return 0, &RangeError{"ForeignPersonWithholding", "treatyRate", treatyRate, 0, 100_000}
@@ -2411,7 +2435,11 @@ func foreignPersonWithholding(payment, payee, treatyRate int64) int64 {
 		if payee == 2 {
 			rate = foreignFoundationRate
 		} else {
-			rate = foreignPersonRate
+			if payee == 3 {
+				rate = foreignScholarRate
+			} else {
+				rate = foreignPersonRate
+			}
 		}
 	}
 	return halfUp(payment*rate, rateScale)
@@ -2454,21 +2482,25 @@ func foreignSellerWithholding(amountRealized, buyerHome int64) int64 {
 	return halfUp(amountRealized*rate, rateScale)
 }
 
-// ForeignPartnerWithholding computes the tax a partnership pays on a foreign partner's share of U.S.
-// business income (37% for persons and trusts, 21% for corporations), or the 10% a buyer withholds
-// from the price of a foreign partner's interest.
+// ForeignPartnerWithholding computes the tax a partnership pays on a foreign partner's share of its
+// U.S. business income: 37% for persons and trusts, 21% for corporations. These are the highest rates
+// of the law, which apply unless the partner has documented income of a type that is taxed less. The
+// sale of an interest in a partnership has its own rule.
 //
-// Law: IRC 1446(a), (b), (f)(1)
+// Law: IRC 1446(a), (b); IRS Pub. 515 (2026)
 //
 // Arguments:
-//   - amount: Partner's share of effectively connected taxable income; or, for a sale, the amount realized (cents)
-//   - payee: What is taxed (0 Income of a person or trust, 1 Income of a corporation, 2 Sale of a partnership interest)
+//   - amount: Partner's share of the partnership's effectively connected taxable income (cents)
+//   - payee: Who the partner is (0 Person or trust or estate, 1 Corporation)
+//
+// Applies only if:
+//   - The partnership does not use a lower rate for a particular type of income, such as long-term capital gain, that the partner has documented (IRS Pub. 515 (2026); 26 CFR 1.1446-3(a)(2)(ii))
 func ForeignPartnerWithholding(amount, payee int64) (int64, error) {
 	if amount < 0 || amount > 1_000_000_000_000 {
 		return 0, &RangeError{"ForeignPartnerWithholding", "amount", amount, 0, 1_000_000_000_000}
 	}
-	if payee < 0 || payee > 2 {
-		return 0, &RangeError{"ForeignPartnerWithholding", "payee", payee, 0, 2}
+	if payee < 0 || payee > 1 {
+		return 0, &RangeError{"ForeignPartnerWithholding", "payee", payee, 0, 1}
 	}
 	return foreignPartnerWithholding(amount, payee), nil
 }
@@ -2478,13 +2510,33 @@ func foreignPartnerWithholding(amount, payee int64) int64 {
 	if payee == 0 {
 		unitRate = foreignPartnerRate
 	} else {
-		if payee == 1 {
-			unitRate = corporateRate
-		} else {
-			unitRate = foreignPartnerSaleRate
-		}
+		unitRate = corporateRate
 	}
 	return halfUp(amount*unitRate, rateScale)
+}
+
+// PartnershipInterestSaleWithholding computes the 10% a buyer withholds from the price of an interest
+// in a partnership when a foreign person sells it and some of the gain, if there is one, belongs to a
+// U.S. business.
+//
+// Law: IRC 1446(f)(1), (2), (3)
+//
+// Arguments:
+//   - amountRealized: Amount the seller realized: money and property received, plus the share of partnership debts passed on (cents)
+//
+// Applies only if:
+//   - Some part of the seller's gain would be taxed as income of a U.S. business (IRC 1446(f)(1))
+//   - The seller gave no affidavit that they are not a foreign person (IRC 1446(f)(2)(A))
+//   - The IRS has not set a reduced amount for this sale (IRC 1446(f)(3))
+func PartnershipInterestSaleWithholding(amountRealized int64) (int64, error) {
+	if amountRealized < 0 || amountRealized > 1_000_000_000_000 {
+		return 0, &RangeError{"PartnershipInterestSaleWithholding", "amountRealized", amountRealized, 0, 1_000_000_000_000}
+	}
+	return partnershipInterestSaleWithholding(amountRealized), nil
+}
+
+func partnershipInterestSaleWithholding(amountRealized int64) int64 {
+	return halfUp(amountRealized*foreignPartnerSaleRate, rateScale)
 }
 
 // LateReturnPenalty computes the penalty for filing an income, payroll or excise tax return late: 5%
@@ -2786,21 +2838,35 @@ func irsInterestRate(quarter, kind int64) int64 {
 	return published - irsRateAddUnderpayment + points
 }
 
-// EstimatedTaxAddition computes the addition to tax on one installment for 2026 that was short or
-// late: the shortfall times the IRS underpayment rate of each quarter, by days, without compounding.
-// Count days from the due date to the day of payment, at the latest April 15, 2027.
+// EstimatedTaxAddition computes the addition to tax on one installment for calendar year 2026 that was
+// short or late: the shortfall times the IRS underpayment rate of each quarter, by days, without
+// compounding. Days count from the due date to the day of payment, but not after April 15, 2027 for
+// persons and C corporations, March 15, 2027 for S corporations and May 15, 2027 for tax-exempt
+// organizations and private foundations; later days are ignored. If the shortfall was paid in parts,
+// compute each part by itself.
 //
-// Law: IRC 6654(a), (b), 6655(a), (b), 6621, 6622(b); Rev. Ruls. 2026-5, 2026-10, 2026-15 and 2026-25
+// Law: IRC 6654(a), (b), 6655(a), (b), (g)(3), (g)(4)(E), 6621(a), (b)(2)(B), 6622(b); Rev. Ruls.
+// 2026-5, 2026-10, 2026-15 and 2026-25
 //
 // Arguments:
 //   - shortfall: Installment due less what was paid by the due date (cents)
+//   - payer: Who owes the installment (0 Person or estate or trust, 1 C corporation, 2 S corporation, 3 Tax-exempt organization or private foundation)
 //   - daysAprToJun: Days unpaid in April to June 2026 (whole number)
 //   - daysJulToSep: Days unpaid in July to September 2026 (whole number)
 //   - daysOctToDec: Days unpaid in October to December 2026 (whole number)
-//   - daysJanToApr15: Days unpaid in January 2027 to April 15, 2027 (corporations: to March 31) (whole number)
-func EstimatedTaxAddition(shortfall, daysAprToJun, daysJulToSep, daysOctToDec, daysJanToApr15 int64) (int64, error) {
+//   - daysJanToMar: Days unpaid in January to March 2027 (whole number)
+//   - daysFromApril: Days unpaid from April 1 to May 15, 2027 (whole number)
+//   - rateFromApril: IRS underpayment rate for April to June 2027, once published (not used for persons, estates, trusts and S corporations) (per 100,000: 1% is 1000)
+//
+// Applies only if:
+//   - The tax year is the calendar year 2026 (IRC 6654(k)(1), 6655(i)(1))
+//   - The tax for the year is at least $1,000 after withholding, or at least $500 for a corporation, S corporation or exempt organization (IRC 6654(e)(1), 6655(f))
+func EstimatedTaxAddition(shortfall, payer, daysAprToJun, daysJulToSep, daysOctToDec, daysJanToMar, daysFromApril, rateFromApril int64) (int64, error) {
 	if shortfall < 0 || shortfall > 1_000_000_000_000 {
 		return 0, &RangeError{"EstimatedTaxAddition", "shortfall", shortfall, 0, 1_000_000_000_000}
+	}
+	if payer < 0 || payer > 3 {
+		return 0, &RangeError{"EstimatedTaxAddition", "payer", payer, 0, 3}
 	}
 	if daysAprToJun < 0 || daysAprToJun > 91 {
 		return 0, &RangeError{"EstimatedTaxAddition", "daysAprToJun", daysAprToJun, 0, 91}
@@ -2811,14 +2877,42 @@ func EstimatedTaxAddition(shortfall, daysAprToJun, daysJulToSep, daysOctToDec, d
 	if daysOctToDec < 0 || daysOctToDec > 92 {
 		return 0, &RangeError{"EstimatedTaxAddition", "daysOctToDec", daysOctToDec, 0, 92}
 	}
-	if daysJanToApr15 < 0 || daysJanToApr15 > 105 {
-		return 0, &RangeError{"EstimatedTaxAddition", "daysJanToApr15", daysJanToApr15, 0, 105}
+	if daysJanToMar < 0 || daysJanToMar > 90 {
+		return 0, &RangeError{"EstimatedTaxAddition", "daysJanToMar", daysJanToMar, 0, 90}
 	}
-	return estimatedTaxAddition(shortfall, daysAprToJun, daysJulToSep, daysOctToDec, daysJanToApr15), nil
+	if daysFromApril < 0 || daysFromApril > 45 {
+		return 0, &RangeError{"EstimatedTaxAddition", "daysFromApril", daysFromApril, 0, 45}
+	}
+	if rateFromApril < 0 || rateFromApril > 100_000 {
+		return 0, &RangeError{"EstimatedTaxAddition", "rateFromApril", rateFromApril, 0, 100_000}
+	}
+	return estimatedTaxAddition(shortfall, payer, daysAprToJun, daysJulToSep, daysOctToDec, daysJanToMar, daysFromApril, rateFromApril), nil
 }
 
-func estimatedTaxAddition(shortfall, daysAprToJun, daysJulToSep, daysOctToDec, daysJanToApr15 int64) int64 {
-	return halfUp(shortfall*(daysAprToJun*irsRateQ2of2026+daysJulToSep*irsRateQ3of2026+daysOctToDec*irsRateQ4of2026+daysJanToApr15*irsRateQ1of2027), interestDaysInYear*rateScale)
+func estimatedTaxAddition(shortfall, payer, daysAprToJun, daysJulToSep, daysOctToDec, daysJanToMar, daysFromApril, rateFromApril int64) int64 {
+	var winterDays int64
+	if payer == 2 {
+		winterDays = min(daysJanToMar, 59+estimatedTaxLastDay)
+	} else {
+		winterDays = daysJanToMar
+	}
+	var springLimit int64
+	if payer == 2 {
+		springLimit = 0
+	} else {
+		if payer == 3 {
+			springLimit = 30 + estimatedTaxLastDay
+		} else {
+			springLimit = estimatedTaxLastDay
+		}
+	}
+	var springRate int64
+	if payer == 0 {
+		springRate = irsRateQ1of2027
+	} else {
+		springRate = rateFromApril
+	}
+	return halfUp(shortfall*(daysAprToJun*irsRateQ2of2026+daysJulToSep*irsRateQ3of2026+daysOctToDec*irsRateQ4of2026+winterDays*irsRateQ1of2027+min(daysFromApril, springLimit)*springRate), interestDaysInYear*rateScale)
 }
 
 // LatePassThroughReturn computes the penalty when Form 1065 or Form 1120-S due in 2027 is late or
@@ -3097,15 +3191,21 @@ func excessiveRefundClaimPenalty(excessiveAmount int64) int64 {
 
 // ProhibitedTransactionTax computes the tax when a retirement plan lends to, buys from or otherwise
 // deals with its sponsor or another insider, or when employee deferrals are deposited late: 15% of the
-// amount involved for each year or part of a year, plus 100% if it is not corrected in time.
+// amount involved, valued on the day of the transaction, for each year or part of a year; plus 100% of
+// its highest value in the period if it is not corrected in time.
 //
-// Law: IRC 4975(a), (b)
+// Law: IRC 4975(a), (b), (f)(4)
 //
 // Arguments:
-//   - amountInvolved: Amount involved in the transaction (for a loan, the interest) (cents)
+//   - amountInvolved: Amount involved on the day of the transaction (for a loan, the interest) (cents)
 //   - years: Years or parts of years in the taxable period (whole number)
 //   - notCorrected: Was it left uncorrected at the end of the taxable period? (0 No, 1 Yes)
-func ProhibitedTransactionTax(amountInvolved, years, notCorrected int64) (int64, error) {
+//   - highestValue: Highest value of the amount involved at any time in the taxable period (only counts if left uncorrected) (cents)
+//
+// Applies only if:
+//   - The person took part as a disqualified person, and not only as a fiduciary of the plan (IRC 4975(a))
+//   - No exemption covers the transaction (IRC 4975(d))
+func ProhibitedTransactionTax(amountInvolved, years, notCorrected, highestValue int64) (int64, error) {
 	if amountInvolved < 0 || amountInvolved > 1_000_000_000_000 {
 		return 0, &RangeError{"ProhibitedTransactionTax", "amountInvolved", amountInvolved, 0, 1_000_000_000_000}
 	}
@@ -3115,17 +3215,20 @@ func ProhibitedTransactionTax(amountInvolved, years, notCorrected int64) (int64,
 	if notCorrected < 0 || notCorrected > 1 {
 		return 0, &RangeError{"ProhibitedTransactionTax", "notCorrected", notCorrected, 0, 1}
 	}
-	return prohibitedTransactionTax(amountInvolved, years, notCorrected), nil
+	if highestValue < 0 || highestValue > 1_000_000_000_000 {
+		return 0, &RangeError{"ProhibitedTransactionTax", "highestValue", highestValue, 0, 1_000_000_000_000}
+	}
+	return prohibitedTransactionTax(amountInvolved, years, notCorrected, highestValue), nil
 }
 
-func prohibitedTransactionTax(amountInvolved, years, notCorrected int64) int64 {
+func prohibitedTransactionTax(amountInvolved, years, notCorrected, highestValue int64) int64 {
 	var second int64
 	if notCorrected == 1 {
-		second = prohibitedTransactionRateUncorrected
+		second = max(amountInvolved, highestValue) * prohibitedTransactionRateUncorrected
 	} else {
 		second = 0
 	}
-	return halfUp(amountInvolved*(years*prohibitedTransactionRate+second), rateScale)
+	return halfUp(amountInvolved*(years*prohibitedTransactionRate)+second, rateScale)
 }
 
 // RetirementPlanExciseTax computes one year's excise tax on an employer whose retirement plan has too
@@ -3276,16 +3379,22 @@ func foundationInvestmentIncomeTax(netInvestmentIncome int64) int64 {
 }
 
 // SelfDealingTax computes the tax on a founder, relative or business that deals with a private
-// foundation it is connected to: 10% of the amount involved for each year or part of a year, plus 200%
-// if the act is not undone in time.
+// foundation it is connected to: 10% of the amount involved, valued on the day of the act, for each
+// year or part of a year; plus 200% of its highest value in the period if the act is not undone in
+// time.
 //
-// Law: IRC 4941(a)(1), (b)(1)
+// Law: IRC 4941(a)(1), (b)(1), (e)(2)
 //
 // Arguments:
-//   - amountInvolved: Amount involved in the act (cents)
+//   - amountInvolved: Amount involved on the day of the act (cents)
 //   - years: Years or parts of years in the taxable period (whole number)
 //   - notCorrected: Was it left uncorrected at the end of the taxable period? (0 No, 1 Yes)
-func SelfDealingTax(amountInvolved, years, notCorrected int64) (int64, error) {
+//   - highestValue: Highest value of the amount involved at any time in the taxable period (only counts if left uncorrected) (cents)
+//
+// Applies only if:
+//   - The act is self-dealing as the law defines it, and none of its exceptions applies (IRC 4941(d)(1), (2))
+//   - The person took part as a disqualified person, and not only as a manager of the foundation (IRC 4941(a)(1))
+func SelfDealingTax(amountInvolved, years, notCorrected, highestValue int64) (int64, error) {
 	if amountInvolved < 0 || amountInvolved > 1_000_000_000_000 {
 		return 0, &RangeError{"SelfDealingTax", "amountInvolved", amountInvolved, 0, 1_000_000_000_000}
 	}
@@ -3295,50 +3404,73 @@ func SelfDealingTax(amountInvolved, years, notCorrected int64) (int64, error) {
 	if notCorrected < 0 || notCorrected > 1 {
 		return 0, &RangeError{"SelfDealingTax", "notCorrected", notCorrected, 0, 1}
 	}
-	return selfDealingTax(amountInvolved, years, notCorrected), nil
+	if highestValue < 0 || highestValue > 1_000_000_000_000 {
+		return 0, &RangeError{"SelfDealingTax", "highestValue", highestValue, 0, 1_000_000_000_000}
+	}
+	return selfDealingTax(amountInvolved, years, notCorrected, highestValue), nil
 }
 
-func selfDealingTax(amountInvolved, years, notCorrected int64) int64 {
+func selfDealingTax(amountInvolved, years, notCorrected, highestValue int64) int64 {
 	var second int64
 	if notCorrected == 1 {
-		second = selfDealingRateUncorrected
+		second = max(amountInvolved, highestValue) * selfDealingRateUncorrected
 	} else {
 		second = 0
 	}
-	return halfUp(amountInvolved*(years*selfDealingRate+second), rateScale)
+	return halfUp(amountInvolved*(years*selfDealingRate)+second, rateScale)
 }
 
-// SelfDealingManagerTax computes the tax on a manager who knowingly took part: 5% of the amount
-// involved for each year or part of a year, at most $20,000 for each act, plus 50%, again at most
-// $20,000, for refusing to undo it.
+// SelfDealingManagerTax computes the tax on the managers who took part, for one act: 5% of the amount
+// involved for each year or part of a year, at most $20,000, unless the participation was not willful
+// and had reasonable cause; plus 50% of its highest value in the period, again at most $20,000, for
+// refusing to undo the act. Managers who are liable for the same act owe this amount together, not
+// each.
 //
-// Law: IRC 4941(a)(2), (b)(2), (c)(2)
+// Law: IRC 4941(a)(2), (b)(2), (c), (e)(2)
 //
 // Arguments:
-//   - amountInvolved: Amount involved in the act (cents)
+//   - amountInvolved: Amount involved on the day of the act (cents)
 //   - years: Years or parts of years in the taxable period (whole number)
-//   - refused: Did the manager refuse to agree to the correction? (0 No, 1 Yes)
-func SelfDealingManagerTax(amountInvolved, years, refused int64) (int64, error) {
+//   - excused: Was the participation not willful and due to reasonable cause? (0 No, 1 Yes)
+//   - refused: Was the act left uncorrected and did the manager refuse to agree to all or part of the correction? (0 No, 1 Yes)
+//   - highestValue: Highest value of the amount involved at any time in the taxable period (only counts if left uncorrected) (cents)
+//
+// Applies only if:
+//   - The act is self-dealing as the law defines it, and none of its exceptions applies (IRC 4941(d)(1), (2))
+//   - The manager took part knowing that it was self-dealing (IRC 4941(a)(2))
+func SelfDealingManagerTax(amountInvolved, years, excused, refused, highestValue int64) (int64, error) {
 	if amountInvolved < 0 || amountInvolved > 1_000_000_000_000 {
 		return 0, &RangeError{"SelfDealingManagerTax", "amountInvolved", amountInvolved, 0, 1_000_000_000_000}
 	}
 	if years < 0 || years > 100 {
 		return 0, &RangeError{"SelfDealingManagerTax", "years", years, 0, 100}
 	}
+	if excused < 0 || excused > 1 {
+		return 0, &RangeError{"SelfDealingManagerTax", "excused", excused, 0, 1}
+	}
 	if refused < 0 || refused > 1 {
 		return 0, &RangeError{"SelfDealingManagerTax", "refused", refused, 0, 1}
 	}
-	return selfDealingManagerTax(amountInvolved, years, refused), nil
+	if highestValue < 0 || highestValue > 1_000_000_000_000 {
+		return 0, &RangeError{"SelfDealingManagerTax", "highestValue", highestValue, 0, 1_000_000_000_000}
+	}
+	return selfDealingManagerTax(amountInvolved, years, excused, refused, highestValue), nil
 }
 
-func selfDealingManagerTax(amountInvolved, years, refused int64) int64 {
+func selfDealingManagerTax(amountInvolved, years, excused, refused, highestValue int64) int64 {
+	var first int64
+	if excused == 1 {
+		first = 0
+	} else {
+		first = min(halfUp(amountInvolved*(years*selfDealingManagerRate), rateScale), selfDealingManagerMost)
+	}
 	var second int64
 	if refused == 1 {
-		second = min(halfUp(amountInvolved*selfDealingManagerRateRefusal, rateScale), selfDealingManagerMost)
+		second = min(halfUp(max(amountInvolved, highestValue)*selfDealingManagerRateRefusal, rateScale), selfDealingManagerMost)
 	} else {
 		second = 0
 	}
-	return min(halfUp(amountInvolved*(years*selfDealingManagerRate), rateScale), selfDealingManagerMost) + second
+	return first + second
 }
 
 // ExcessBenefitTax computes the tax on an insider of a public charity who got more than fair value:
@@ -3412,16 +3544,23 @@ func exemptOrganizationExecutivePayTax(pay, excessParachute int64) int64 {
 // UniversityEndowmentTax computes the yearly tax on the net investment income of a private university
 // with at least 3,000 tuition-paying students, more than half of them in the United States. The rate
 // depends on endowment per student: 1.4% from $500,000, 4% above $750,000, 8% above $2,000,000, each
-// on all of the income.
+// on all of the income. Students are counted as a daily average, with part-time students as fractions
+// of a full-time one.
 //
-// Law: IRC 4968(a) to (d)
+// Law: IRC 4968(a) to (e)
 //
 // Arguments:
 //   - netInvestmentIncome: Net investment income for the year (cents)
 //   - endowment: Value of assets not used directly for education, at the end of last year (cents)
 //   - students: Students, full-time equivalent (whole number)
-//   - tuitionPayingStudents: Tuition-paying students last year (whole number)
-func UniversityEndowmentTax(netInvestmentIncome, endowment, students, tuitionPayingStudents int64) (int64, error) {
+//   - tuitionPayingStudents: Tuition-paying students last year, full-time equivalent (whole number)
+//   - tuitionPayingInUnitedStates: How many of these tuition-paying students are located in the United States (whole number)
+//
+// Applies only if:
+//   - The institution is a college or university that may take part in federal student aid programs (IRC 4968(c); 25A(f)(2))
+//   - It is not a State college or university (IRC 4968(c)(4))
+//   - The taxable year of the institution begins after December 31, 2025 (Pub. L. 119-21, sec. 70415(c), note to IRC 4968)
+func UniversityEndowmentTax(netInvestmentIncome, endowment, students, tuitionPayingStudents, tuitionPayingInUnitedStates int64) (int64, error) {
 	if netInvestmentIncome < 0 || netInvestmentIncome > 100_000_000_000_000 {
 		return 0, &RangeError{"UniversityEndowmentTax", "netInvestmentIncome", netInvestmentIncome, 0, 100_000_000_000_000}
 	}
@@ -3434,24 +3573,31 @@ func UniversityEndowmentTax(netInvestmentIncome, endowment, students, tuitionPay
 	if tuitionPayingStudents < 0 || tuitionPayingStudents > 5_000_000 {
 		return 0, &RangeError{"UniversityEndowmentTax", "tuitionPayingStudents", tuitionPayingStudents, 0, 5_000_000}
 	}
-	return universityEndowmentTax(netInvestmentIncome, endowment, students, tuitionPayingStudents), nil
+	if tuitionPayingInUnitedStates < 0 || tuitionPayingInUnitedStates > 5_000_000 {
+		return 0, &RangeError{"UniversityEndowmentTax", "tuitionPayingInUnitedStates", tuitionPayingInUnitedStates, 0, 5_000_000}
+	}
+	return universityEndowmentTax(netInvestmentIncome, endowment, students, tuitionPayingStudents, tuitionPayingInUnitedStates), nil
 }
 
-func universityEndowmentTax(netInvestmentIncome, endowment, students, tuitionPayingStudents int64) int64 {
+func universityEndowmentTax(netInvestmentIncome, endowment, students, tuitionPayingStudents, tuitionPayingInUnitedStates int64) int64 {
 	var rate int64
 	if endowmentStudentsFrom <= tuitionPayingStudents {
-		if students*endowmentLowFrom <= endowment {
-			if endowment <= students*endowmentMiddleAbove {
-				rate = endowmentRateLow
-			} else {
-				if endowment <= students*endowmentHighAbove {
-					rate = endowmentRateMiddle
-				} else {
-					rate = endowmentRateHigh
-				}
-			}
-		} else {
+		if tuitionPayingInUnitedStates*rateScale <= tuitionPayingStudents*endowmentUnitedStatesShare {
 			rate = 0
+		} else {
+			if students*endowmentLowFrom <= endowment {
+				if endowment <= students*endowmentMiddleAbove {
+					rate = endowmentRateLow
+				} else {
+					if endowment <= students*endowmentHighAbove {
+						rate = endowmentRateMiddle
+					} else {
+						rate = endowmentRateHigh
+					}
+				}
+			} else {
+				rate = 0
+			}
 		}
 	} else {
 		rate = 0
@@ -4001,7 +4147,8 @@ func fiscalYearRequiredPayment(netBaseYearIncome, onDeposit, exceededBefore int6
 
 // DividendEquivalentAmount computes U.S. business profits after tax, less any growth of the branch's
 // net equity (profit left in the business), plus any fall in it (earlier profit taken out), the latter
-// up to earlier profits not yet taxed.
+// up to earlier profits not yet taxed. If earlier years ended in a net loss, a fall in equity adds
+// nothing, but the profit of the year itself still counts.
 //
 // Law: IRC 884(b); 26 CFR 1.884-1(b)
 //
@@ -4009,7 +4156,10 @@ func fiscalYearRequiredPayment(netBaseYearIncome, onDeposit, exceededBefore int6
 //   - earnings: Effectively connected earnings and profits of the year (cents)
 //   - equityStart: U.S. net equity at the end of last year (cents)
 //   - equityEnd: U.S. net equity at the end of this year (cents)
-//   - accumulated: Earlier effectively connected earnings and profits not yet counted as taken out (cents)
+//   - accumulated: Earlier effectively connected earnings and profits less the amounts already counted as taken out (negative after net losses) (cents)
+//
+// Applies only if:
+//   - The company did not end all of its U.S. business completely in this year (26 CFR 1.884-2T(a)(1))
 func DividendEquivalentAmount(earnings, equityStart, equityEnd, accumulated int64) (int64, error) {
 	if earnings < -1_000_000_000_000 || earnings > 1_000_000_000_000 {
 		return 0, &RangeError{"DividendEquivalentAmount", "earnings", earnings, -1_000_000_000_000, 1_000_000_000_000}
@@ -4020,8 +4170,8 @@ func DividendEquivalentAmount(earnings, equityStart, equityEnd, accumulated int6
 	if equityEnd < -1_000_000_000_000 || equityEnd > 1_000_000_000_000 {
 		return 0, &RangeError{"DividendEquivalentAmount", "equityEnd", equityEnd, -1_000_000_000_000, 1_000_000_000_000}
 	}
-	if accumulated < 0 || accumulated > 1_000_000_000_000 {
-		return 0, &RangeError{"DividendEquivalentAmount", "accumulated", accumulated, 0, 1_000_000_000_000}
+	if accumulated < -1_000_000_000_000 || accumulated > 1_000_000_000_000 {
+		return 0, &RangeError{"DividendEquivalentAmount", "accumulated", accumulated, -1_000_000_000_000, 1_000_000_000_000}
 	}
 	return dividendEquivalentAmount(earnings, equityStart, equityEnd, accumulated), nil
 }
@@ -4031,7 +4181,7 @@ func dividendEquivalentAmount(earnings, equityStart, equityEnd, accumulated int6
 	if 0 <= growth {
 		return max(0, earnings-growth)
 	}
-	return max(0, earnings+min(0-growth, accumulated))
+	return max(0, earnings+min(0-growth, max(0, accumulated)))
 }
 
 // BranchProfitsTax computes the 30% tax on profit that a foreign company takes out of its U.S. branch,
@@ -4043,8 +4193,11 @@ func dividendEquivalentAmount(earnings, equityStart, equityEnd, accumulated int6
 //   - earnings: Effectively connected earnings and profits of the year (cents)
 //   - equityStart: U.S. net equity at the end of last year (cents)
 //   - equityEnd: U.S. net equity at the end of this year (cents)
-//   - accumulated: Earlier effectively connected earnings and profits not yet counted as taken out (cents)
+//   - accumulated: Earlier effectively connected earnings and profits less the amounts already counted as taken out (negative after net losses) (cents)
 //   - treatyRate: Rate in a treaty the company qualifies for (100,000 if none) (per 100,000: 1% is 1000)
+//
+// Applies only if:
+//   - The company did not end all of its U.S. business completely in this year (26 CFR 1.884-2T(a)(1))
 func BranchProfitsTax(earnings, equityStart, equityEnd, accumulated, treatyRate int64) (int64, error) {
 	if earnings < -1_000_000_000_000 || earnings > 1_000_000_000_000 {
 		return 0, &RangeError{"BranchProfitsTax", "earnings", earnings, -1_000_000_000_000, 1_000_000_000_000}
@@ -4055,8 +4208,8 @@ func BranchProfitsTax(earnings, equityStart, equityEnd, accumulated, treatyRate 
 	if equityEnd < -1_000_000_000_000 || equityEnd > 1_000_000_000_000 {
 		return 0, &RangeError{"BranchProfitsTax", "equityEnd", equityEnd, -1_000_000_000_000, 1_000_000_000_000}
 	}
-	if accumulated < 0 || accumulated > 1_000_000_000_000 {
-		return 0, &RangeError{"BranchProfitsTax", "accumulated", accumulated, 0, 1_000_000_000_000}
+	if accumulated < -1_000_000_000_000 || accumulated > 1_000_000_000_000 {
+		return 0, &RangeError{"BranchProfitsTax", "accumulated", accumulated, -1_000_000_000_000, 1_000_000_000_000}
 	}
 	if treatyRate < 0 || treatyRate > 100_000 {
 		return 0, &RangeError{"BranchProfitsTax", "treatyRate", treatyRate, 0, 100_000}
@@ -5793,29 +5946,39 @@ func wageringOccupationalTax(persons, months, legality int64) int64 {
 }
 
 // DistilledSpiritsTax computes the tax on spirits removed for sale in a calendar year, per proof
-// gallon (gallons × proof ÷ 100). A distiller or processor pays $2.70 on the first 100,000 proof
-// gallons, $13.34 on the next 22,130,000 and $13.50 above. An importer pays the full rate at entry and
-// claims the difference back.
+// gallon (gallons × proof ÷ 100). The business that distilled them, or processed them in another way
+// than bottling, pays $2.70 on the first 100,000 proof gallons, $13.34 on the next 22,130,000 and
+// $13.50 above. Businesses under common control share these two quantities. Spirits that the business
+// only bottled bear the full rate, and so do imported spirits, for which the importer may claim the
+// difference back.
 //
 // Law: IRC 5001(a)(1), (c)
 //
 // Arguments:
 //   - proofGallons: Proof gallons removed in the calendar year, in hundredths (in hundredths: 12.5 is 1250)
-//   - rates: Which rates apply (0 Reduced rates (domestic distiller or processor), 1 Full rate (importer at entry))
-func DistilledSpiritsTax(proofGallons, rates int64) (int64, error) {
+//   - origin: What the business did with the spirits (0 Distilled them or processed them other than by bottling, 1 Only bottled them, 2 Imported them)
+//   - shareFirst: Proof gallons at $2.70 that this business may use: 100,000 or its share in a group under common control (whole number)
+//   - shareNext: Proof gallons at $13.34 that this business may use: 22,130,000 or its share in a group under common control (whole number)
+func DistilledSpiritsTax(proofGallons, origin, shareFirst, shareNext int64) (int64, error) {
 	if proofGallons < 0 || proofGallons > 100_000_000_000 {
 		return 0, &RangeError{"DistilledSpiritsTax", "proofGallons", proofGallons, 0, 100_000_000_000}
 	}
-	if rates < 0 || rates > 1 {
-		return 0, &RangeError{"DistilledSpiritsTax", "rates", rates, 0, 1}
+	if origin < 0 || origin > 2 {
+		return 0, &RangeError{"DistilledSpiritsTax", "origin", origin, 0, 2}
 	}
-	return distilledSpiritsTax(proofGallons, rates), nil
+	if shareFirst < 0 || shareFirst > 100_000 {
+		return 0, &RangeError{"DistilledSpiritsTax", "shareFirst", shareFirst, 0, 100_000}
+	}
+	if shareNext < 0 || shareNext > 22_130_000 {
+		return 0, &RangeError{"DistilledSpiritsTax", "shareNext", shareNext, 0, 22_130_000}
+	}
+	return distilledSpiritsTax(proofGallons, origin, shareFirst, shareNext), nil
 }
 
-func distilledSpiritsTax(proofGallons, rates int64) int64 {
+func distilledSpiritsTax(proofGallons, origin, shareFirst, shareNext int64) int64 {
 	var scaled int64
-	if rates == 0 {
-		scaled = min(proofGallons, 100*spiritsFirstGallons)*spiritsFirstRate + min(max(0, proofGallons-100*spiritsFirstGallons), 100*spiritsNextGallons)*spiritsNextRate + max(0, proofGallons-100*spiritsFirstGallons-100*spiritsNextGallons)*spiritsRate
+	if origin == 0 {
+		scaled = min(proofGallons, 100*shareFirst)*spiritsFirstRate + min(max(0, proofGallons-100*shareFirst), 100*shareNext)*spiritsNextRate + max(0, proofGallons-100*shareFirst-100*shareNext)*spiritsRate
 	} else {
 		scaled = proofGallons * spiritsRate
 	}
@@ -5869,25 +6032,36 @@ func wineTax(gallons, class int64) int64 {
 
 // WineProducerCredit computes the credit for wine a producer made and removed in the calendar year:
 // $1.00 a gallon on the first 30,000 gallons, 90 cents on the next 100,000 and 53.5 cents on the next
-// 620,000 (hard cider: 6.2, 5.6 and 3.3 cents). An importer claims it as a refund.
+// 620,000 (hard cider: 6.2, 5.6 and 3.3 cents). All wine and cider of the year counts in one order for
+// these limits, so gallons of any kind that came earlier use them up. The credit for imported wine is
+// a refund and is not computed here.
 //
-// Law: IRC 5041(c)(1)
+// Law: IRC 5041(c)(1), (3), (7)
 //
 // Arguments:
-//   - gallons: Wine gallons produced and removed in the calendar year, in hundredths (in hundredths: 12.5 is 1250)
+//   - gallons: Wine gallons of this kind produced and removed now, in hundredths (in hundredths: 12.5 is 1250)
 //   - kind: Kind of wine (0 Wine other than hard cider, 1 Hard cider)
-func WineProducerCredit(gallons, kind int64) (int64, error) {
+//   - earlierGallons: Wine gallons of all classes and cider already counted for the credit this year, in hundredths (in hundredths: 12.5 is 1250)
+//
+// Applies only if:
+//   - The wine was produced in the United States by the business that claims the credit, or that business still owned it when another removed it (IRC 5041(c)(1)(A), (5), (7))
+//   - No other business under common control, or producing wine under the same license or franchise, uses part of the same yearly limits (IRC 5041(c)(3), 5051(a)(5))
+func WineProducerCredit(gallons, kind, earlierGallons int64) (int64, error) {
 	if gallons < 0 || gallons > 100_000_000_000 {
 		return 0, &RangeError{"WineProducerCredit", "gallons", gallons, 0, 100_000_000_000}
 	}
 	if kind < 0 || kind > 1 {
 		return 0, &RangeError{"WineProducerCredit", "kind", kind, 0, 1}
 	}
-	return wineProducerCredit(gallons, kind), nil
+	if earlierGallons < 0 || earlierGallons > 100_000_000_000 {
+		return 0, &RangeError{"WineProducerCredit", "earlierGallons", earlierGallons, 0, 100_000_000_000}
+	}
+	return wineProducerCredit(gallons, kind, earlierGallons), nil
 }
 
-func wineProducerCredit(gallons, kind int64) int64 {
+func wineProducerCredit(gallons, kind, earlierGallons int64) int64 {
 	tenths := halfUp(gallons, 10)
+	earlier := halfUp(earlierGallons, 10)
 	var first int64
 	if kind == 0 {
 		first = wineCreditFirstRate
@@ -5906,36 +6080,46 @@ func wineProducerCredit(gallons, kind int64) int64 {
 	} else {
 		third = ciderCreditThirdRate
 	}
-	return halfUp(min(tenths, 10*wineCreditFirstGallons)*first+min(max(0, tenths-10*wineCreditFirstGallons), 10*wineCreditSecondGallons)*second+min(max(0, tenths-10*wineCreditFirstGallons-10*wineCreditSecondGallons), 10*wineCreditThirdGallons)*third, 10*microsPerCent)
+	withThis := min(earlier+tenths, 10*wineCreditFirstGallons)*first + min(max(0, earlier+tenths-10*wineCreditFirstGallons), 10*wineCreditSecondGallons)*second + min(max(0, earlier+tenths-10*wineCreditFirstGallons-10*wineCreditSecondGallons), 10*wineCreditThirdGallons)*third
+	before := min(earlier, 10*wineCreditFirstGallons)*first + min(max(0, earlier-10*wineCreditFirstGallons), 10*wineCreditSecondGallons)*second + min(max(0, earlier-10*wineCreditFirstGallons-10*wineCreditSecondGallons), 10*wineCreditThirdGallons)*third
+	return halfUp(max(0, withThis-before), 10*microsPerCent)
 }
 
-// WineTaxAfterCredit computes the year's tax on wine of one class for a producer who makes only that
-// class, after the credit. With several classes, compute the tax of each class and the credit on the
-// year's gallons separately.
+// WineTaxAfterCredit computes the tax on wine of one class for the producer, after the credit. A
+// producer with several classes computes them one after the other in the order of removal, and enters
+// for each the gallons of all classes that came before it in the year.
 //
 // Law: IRC 5041(b), (c), (d)
 //
 // Arguments:
-//   - gallons: Wine gallons produced and removed in the calendar year, in hundredths (in hundredths: 12.5 is 1250)
+//   - gallons: Wine gallons of this class produced and removed now, in hundredths (in hundredths: 12.5 is 1250)
 //   - class: Tax class (0 Still wine up to 16% alcohol, 1 Still wine over 16% up to 21%, 2 Still wine over 21% up to 24%, 3 Champagne and other sparkling wine, 4 Artificially carbonated wine, 5 Hard cider)
-func WineTaxAfterCredit(gallons, class int64) (int64, error) {
+//   - earlierGallons: Wine gallons of all classes and cider already counted for the credit this year, in hundredths (in hundredths: 12.5 is 1250)
+//
+// Applies only if:
+//   - The wine was produced in the United States by the business that claims the credit, or that business still owned it when another removed it (IRC 5041(c)(1)(A), (5), (7))
+//   - No other business under common control, or producing wine under the same license or franchise, uses part of the same yearly limits (IRC 5041(c)(3), 5051(a)(5))
+func WineTaxAfterCredit(gallons, class, earlierGallons int64) (int64, error) {
 	if gallons < 0 || gallons > 100_000_000_000 {
 		return 0, &RangeError{"WineTaxAfterCredit", "gallons", gallons, 0, 100_000_000_000}
 	}
 	if class < 0 || class > 5 {
 		return 0, &RangeError{"WineTaxAfterCredit", "class", class, 0, 5}
 	}
-	return wineTaxAfterCredit(gallons, class), nil
+	if earlierGallons < 0 || earlierGallons > 100_000_000_000 {
+		return 0, &RangeError{"WineTaxAfterCredit", "earlierGallons", earlierGallons, 0, 100_000_000_000}
+	}
+	return wineTaxAfterCredit(gallons, class, earlierGallons), nil
 }
 
-func wineTaxAfterCredit(gallons, class int64) int64 {
+func wineTaxAfterCredit(gallons, class, earlierGallons int64) int64 {
 	var kind int64
 	if class == 5 {
 		kind = 1
 	} else {
 		kind = 0
 	}
-	return wineTax(gallons, class) - wineProducerCredit(gallons, kind)
+	return wineTax(gallons, class) - wineProducerCredit(gallons, kind, earlierGallons)
 }
 
 // BeerTax computes the tax on beer removed for sale in a calendar year, per barrel of 31 gallons. A

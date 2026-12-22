@@ -114,8 +114,11 @@ func exampleArgs(ins []api.RuleInput) []int64 {
 			}
 		case "count":
 			v = 1
-			if in.Name == "periods" {
+			switch {
+			case in.Name == "periods":
 				v = int64(tax.Biweekly)
+			case strings.HasPrefix(in.Name, "share"): // a business that shares a yearly limit with nobody has all of it
+				v = in.Max
 			}
 		case "rate":
 			switch {
@@ -147,16 +150,20 @@ func rulePage(ctx context.Context, _ *router.Context, data rx.Read[ruleData]) h.
 	c := newCalc(api.EvalRule, d.Example)
 	in := newRuleInputs(r, d.Example.In.Args)
 	c.watch(ctx, in.track)
+	conds := newConditionList(r.Conditions)
 	submit := func() {
-		if args, ok := in.read(); ok {
+		args, ok := in.read()
+		if answered := conds.read(); ok && answered {
 			c.run(ctx, api.EvalRequest{Rule: r.Name, Args: args}, c.reveal)
 		}
 	}
 	return page(r.Title, govTitle(r.Jurisdiction)+": "+ruleDoc(r), back,
 		h.Div(columns,
-			c.form("Try this rule", submit, h.H2(h2Style, h.T("Try this rule")), in.node(ctx), submitButton(ctx, "Work it out", c.busy)),
+			h.Div(stackWide, conds.node(ctx), c.form("Try this rule", submit, h.H2(h2Style, h.T("Try this rule")), in.node(ctx), submitButton(ctx, "Work it out", c.busy))),
 			c.result(ctx, "Result", func(_ context.Context, in api.EvalRequest, out api.EvalResponse) h.Node {
-				return h.Div(stack, resultHeading(c.heading, "Result: "+formatResult(out.Unit, out.Value)), argsNode(r, in.Args, out))
+				return conds.guard(c.heading, func() h.Node {
+					return h.Div(stack, resultHeading(c.heading, "Result: "+formatResult(out.Unit, out.Value)), argsNode(r, in.Args, out))
+				})
 			})),
 		h.H2(h2Style, h.T("The law and the proof")), h.Div(readingWidth, reasons(ctx, d.Why)))
 }

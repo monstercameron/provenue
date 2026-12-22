@@ -227,9 +227,15 @@ def beat : Rule :=
 
 def bonusRate : Param := ⟨"bonusDepreciationRate", 100000, "rate", "100 percent", "IRC 168(k)(1)(A)", usc "168", "shall include an allowance equal to 100 percent of the adjusted basis of the qualified property"⟩
 def bonus : Rule :=
-  { fn := "BonusDepreciation", title := "Bonus depreciation", jur := "federal", cat := "income", records := ["fed-bonus-depreciation"], cite := "IRC 168(k)(1)"
-    doc := "the first-year deduction for equipment and similar property acquired after January 19, 2025: 100% of the cost that was not already deducted under section 179."
-    inputs := [amt "cost" "Cost of the property", amt "section179" "Part of that cost deducted under section 179"]
+  { fn := "BonusDepreciation", title := "Bonus depreciation", jur := "federal", cat := "income", records := ["fed-bonus-depreciation"], cite := "IRC 168(k)(1), (2), (7)"
+    doc := "the first-year deduction for equipment and similar property placed in service in the year and acquired after January 19, 2025: 100% of its adjusted basis, which is the cost less any part already deducted under section 179. Property counts as acquired no later than the day of a written binding contract to buy it."
+    conditions :=
+      [ircIf "The property was placed in service in this tax year" "168" "168(k)(1)(A)" "the depreciation deduction provided by section 167(a) for the taxable year in which such property is placed in service shall include an allowance",
+       ⟨"The property was acquired after January 19, 2025, with no written binding contract to buy it on or before that day", "Pub. L. 119-21, sec. 70301(c)(1), (4), note to IRC 168", usc "168", "property shall not be treated as acquired after the date on which a written binding contract is entered into for such acquisition."⟩,
+       ircIf "The property is qualified property, for example with a recovery period of 20 years or less, and is not excluded by its use" "168" "168(k)(2)(A), (D), (9)" "(I) to which this section applies which has a recovery period of 20 years or less,",
+       ircIf "The property is new, or it is used property that the business never used before and bought from an unrelated seller" "168" "168(k)(2)(A)(ii), (E)(i)" "(ii) the original use of which begins with the taxpayer or the acquisition of which by the taxpayer meets the requirements of clause (i) of subparagraph (E).",
+       ircIf "The business did not elect out of bonus depreciation for this class of property" "168" "168(k)(7)" "paragraphs (1) and (2)(F) shall not apply to any qualified property in such class placed in service during such taxable year."]
+    inputs := [amt "cost" "Basis of the property placed in service this year, before any section 179 deduction (usually its cost)", amt "section179" "Part of that basis deducted under section 179"]
     body := atRate (.max 0 (v 0 - v 1)) bonusRate }
 def ebl (name : String) (val : Int) (shown : String) : Param := ⟨name, val, "cents", shown, "Rev. Proc. 2025-32, sec. 4.31; IRC 461(l)(3)(A)(ii)(II)", rp2532, "the amount under § 461(l)(3)(A)(ii)(II) is $256,000 ($512,000 for joint returns)."⟩
 def eblOther := ebl "excessLossFrom" 25600000 "$256,000"
@@ -252,13 +258,18 @@ def tipWageFood : Param := ⟨"tipCreditFoodMinimumWage", 515, "cents", "$5.15",
 def tipWageBeauty : Param := ⟨"tipCreditBeautyMinimumWage", 725, "cents", "$7.25", "IRC 45B(b)(1)(B); 29 USC 206(a)(1)(C)", "federal/usc/sections29/s206.txt", "(C) $7.25 an hour, beginning 24 months after that 60th day;"⟩
 def tipCredit : Rule :=
   { fn := "TipCredit", title := "Credit for employer taxes on tips", jur := "federal", cat := "income", records := ["fed-credit-tip-45b"], cite := "IRC 45B(a), (b); 3111; Form 8846"
-    doc := "the income tax credit for one employee and one month: the employer's 7.65% Social Security and Medicare tax on tips above what was needed to bring pay up to the federal minimum wage ($5.15 an hour for food and drink, $7.25 for hair, nail, skin and body care)."
-    inputs := [amt "tips" "Tips the employee reported for the month" 10000000000, amt "wages" "Wages paid for the month, without tips" 10000000000, ⟨"hours", "hundredths", 0, 74400, "Hours worked in the month, in hundredths of an hour"⟩,
-      choice "service" "Kind of business" ["Food or drink", "Hair nail skin or body care"], bizYesNo "aboveWageBase" "Were the tips paid after the employee passed the yearly Social Security wage base?"]
+    doc := "the income tax credit for one employee and one month: the employer's Social Security tax (6.2%) and Medicare tax (1.45%) on tips above what was needed to bring pay up to the federal minimum wage ($5.15 an hour for food and drink, $7.25 for hair, nail, skin and body care). Tips over the yearly Social Security wage base earn only the 1.45%."
+    conditions :=
+      [ircIf "Customers customarily tip the employees who provide this service" "45B" "45B(b)(2)" "if the tipping of employees delivering or serving food or beverages by customers is customary.",
+       ircIf "The employer does not also deduct the tax for which it claims the credit" "45B" "45B(c)" "No deduction shall be allowed under this chapter for any amount taken into account in determining the credit under this section.",
+       ircIf "The employer has not elected to go without this credit for the year" "45B" "45B(d)" "This section shall not apply to a taxpayer for any taxable year if such taxpayer elects to have this section not apply for such taxable year."]
+    inputs := [amt "tips" "Tips of the month on which the employer paid Medicare tax, whether or not the employee reported them" 10000000000, amt "wages" "Wages paid for the month, without tips" 10000000000, ⟨"hours", "hundredths", 0, 74400, "Hours worked in the month, in hundredths of an hour"⟩,
+      choice "service" "Kind of business" ["Food or drink", "Hair nail skin or body care"],
+      amt "tipsUnderWageBase" "Part of these tips on which the employer also paid Social Security tax (all of them until the employee passes the yearly wage base)" 10000000000]
     body :=
       .letE "minimumWage" (.ifEq (v 3) 0 tipWageFood tipWageBeauty) <|
-      .letE "rate" (.ifEq (v 4) 1 medRateEmployer (ssRateEmployer + medRateEmployer)) <|
-      halfUp.app [.max 0 (v 0 * 100 - .max 0 (v 5 * v 2 - v 1 * 100)) * v 6, rateScale * 100] }
+      .letE "creditable" (.max 0 (v 0 * 100 - .max 0 (v 5 * v 2 - v 1 * 100))) <|
+      halfUp.app [v 6 * medRateEmployer + .min (v 6) (v 4 * 100) * ssRateEmployer, rateScale * 100] }
 
 def pcori (name : String) (val : Int) (shown file quote : String) : Param := ⟨name, val, "ucents", shown, "Notice 2025-61 and its 2026 successor; IRC 4375, 4376", file, quote⟩
 def pcoriFee : Rated :=
@@ -315,9 +326,13 @@ def gambRate : Param := ⟨"gamblingWithholdingRate", 24000, "rate", "24%", "IRC
 def gambFrom : Param := ⟨"gamblingWithholdingFrom", 500000, "cents", "$5,000", "IRC 3402(q)(3)", usc "3402", "proceeds of more than $5,000 from a wagering transaction"⟩
 def gambTimes : Param := ⟨"gamblingWithholdingOdds", 300, "count", "300", "IRC 3402(q)(3)(A)", usc "3402", "if the amount of such proceeds is at least 300 times as large as the amount wagered."⟩
 def gambling : Rule :=
-  { fn := "GamblingWinningsWithheld", title := "Income tax withheld from gambling winnings", jur := "federal", cat := "withholding", records := ["fed-gambling-winnings-withholding"], cite := "IRC 3402(q); IRC 1(j)(2)(F)"
-    doc := "the 24% income tax withheld from winnings of more than $5,000 after subtracting the bet. Bets other than lotteries, sweepstakes and pools count only when the winnings are at least 300 times the bet. Slot machines, bingo and keno are exempt."
-    inputs := [amt "winnings" "Amount paid to the winner", amt "bet" "Amount of the bet" 10000000000, choice "kind" "Kind of bet" ["Lottery or sweepstakes or wagering pool", "Other bet including horse and dog races and jai alai"]]
+  { fn := "GamblingWinningsWithheld", title := "Regular income tax withheld from gambling winnings", jur := "federal", cat := "withholding", records := ["fed-gambling-winnings-withholding"], cite := "IRC 3402(q); IRC 1(j)(2)(F); 26 CFR 31.3402(q)-1"
+    doc := "the 24% income tax withheld from winnings of more than $5,000 after subtracting the bet. Bets other than lotteries, sweepstakes and pools count only when the winnings are at least 300 times the bet. Identical bets, placed with the same payer on the same event, count as one: add their winnings and add the bets. A prize that is not money counts at its fair market value, and winnings paid in installments count with all payments together. Backup withholding is a different rule."
+    conditions :=
+      [ircIf "The winnings are not from a slot machine, keno or bingo" "3402" "3402(q)(5)" "The tax imposed under paragraph (1) shall not apply to winnings from a slot machine, keno, and bingo.",
+       ircIf "The winner is not a foreign person whose winnings bear the 30% withholding tax" "3402" "3402(q)(2)" "the tax imposed under paragraph (1) shall not apply to any such payment subject to tax under section 1441(a) (relating to withholding on nonresident aliens) or tax under section 1442(a) (relating to withholding on foreign corporations)."]
+    inputs := [amt "winnings" "Amount paid to the winner on all identical bets together, prizes at fair market value", amt "bet" "Amount of all these identical bets together" 10000000000,
+      choice "kind" "Kind of bet" ["Lottery or sweepstakes or wagering pool", "Other bet including horse and dog races and jai alai"]]
     body :=
       .letE "proceeds" (.max 0 (v 0 - v 1)) <|
       .letE "odds" (.ifEq (v 2) 0 0 gambTimes) <|
@@ -384,11 +399,18 @@ def shortfall : AtLeast :=
 
 def fdapRate : Param := ⟨"foreignPersonRate", 30000, "rate", "30 percent", "IRC 1441(a), 1442(a)", usc "1441", "deduct and withhold from such items a tax equal to 30 percent thereof"⟩
 def fdapCharity : Param := ⟨"foreignFoundationRate", 4000, "rate", "4 percent", "IRC 1443(b)", usc "1443", "the deduction and withholding shall be at the rate of 4 percent"⟩
+def fdapScholar : Param := ⟨"foreignScholarRate", 14000, "rate", "14 percent", "IRC 1441(a), (b)", usc "1441", "in the case of any item of income specified in the second sentence of subsection (b), the tax shall be equal to 14 percent of such item."⟩
 def fdap : Rule :=
-  { fn := "ForeignPersonWithholding", title := "Tax withheld from payments to a foreign person", jur := "federal", cat := "withholding", records := ["fed-foreign-withholding-fdap"], cite := "IRC 1441(a), 1442(a), 1443(b)"
-    doc := "the tax withheld from U.S.-source interest, dividends, rents, royalties, service fees and similar income paid to a foreign person: 30%, a lower treaty rate if the payee claims one, or 4% for a foreign private foundation. Pay for services performed outside the United States is not U.S.-source income."
-    inputs := [amt "payment" "Gross amount of the payment", choice "payee" "Which rate applies" ["No treaty claim", "Treaty claim on file", "Foreign private foundation"], ⟨"treatyRate", "rate", 0, 100000, "Only with a treaty claim: the treaty rate per 100,000 (15% is 15000)"⟩]
-    body := .letE "rate" (.ifEq (v 1) 1 (.min (v 2) fdapRate) (.ifEq (v 1) 2 fdapCharity fdapRate)) <| atRate (v 0) (v 3) }
+  { fn := "ForeignPersonWithholding", title := "Tax withheld from payments to a foreign person", jur := "federal", cat := "withholding", records := ["fed-foreign-withholding-fdap"], cite := "IRC 1441(a), (b), (c), 1442(a), 1443(b)"
+    doc := "the tax withheld from U.S.-source interest, dividends, rents, royalties, service fees and similar income paid to a foreign person: 30%, a lower treaty rate if the payee claims one, 14% of a taxable scholarship for a student or scholar on an F, J, M or Q visa, or 4% of investment income of a foreign private foundation. Pay for services performed outside the United States is not U.S.-source income."
+    conditions :=
+      [ircIf "The payment is income from sources within the United States" "1441" "1441(a)" "(to the extent that any of such items constitutes gross income from sources within the United States)",
+       ircIf "The income does not belong to a U.S. business of the payee, or it is pay for personal services" "1441" "1441(c)(1)" "No deduction or withholding under subsection (a) shall be required in the case of any item of income (other than compensation for personal services) which is effectively connected with the conduct of a trade or business within the United States",
+       ircIf "If the payment is interest, it is not portfolio interest or interest on a bank deposit" "1441" "1441(c)(9), (10)" "In the case of portfolio interest (within the meaning of section 871(h)), no tax shall be required to be deducted and withheld from such interest",
+       ircIf "No other exception applies, such as those for certain annuities, fund dividends, table game winnings and employee pay" "1441" "1441(a), (c)(4) to (12)" "Except as otherwise provided in subsection (c), all persons, in whatever capacity acting"]
+    inputs := [amt "payment" "Gross amount of the payment", choice "payee" "Which rate applies" ["No treaty claim", "Treaty claim on file", "Foreign private foundation with tax on its investment income", "Taxable scholarship of a person on an F or J or M or Q visa"],
+      ⟨"treatyRate", "rate", 0, 100000, "Only with a treaty claim: the treaty rate per 100,000 (15% is 15000)"⟩]
+    body := .letE "rate" (.ifEq (v 1) 1 (.min (v 2) fdapRate) (.ifEq (v 1) 2 fdapCharity (.ifEq (v 1) 3 fdapScholar fdapRate))) <| atRate (v 0) (v 3) }
 
 def firptaRate : Param := ⟨"foreignSellerRate", 15000, "rate", "15 percent", "IRC 1445(a)", usc "1445", "deduct and withhold a tax equal to 15 percent of the amount realized on the disposition."⟩
 def firptaHome : Param := ⟨"foreignSellerHomeRate", 10000, "rate", "10 percent", "IRC 1445(c)(4)", usc "1445", "by substituting “10 percent” for “15 percent”."⟩
@@ -403,12 +425,22 @@ def firpta : Rule :=
 def partnerHigh : Param := ⟨"foreignPartnerRate", 37000, "rate", "37%", "IRC 1446(b)(2)(A); IRS Pub. 515 (2026)", "federal/pubs/p515-2026.raw.txt", "ECTI is 37% for noncorporate partners and 21% for corporate partners."⟩
 def partnerSale : Param := ⟨"foreignPartnerSaleRate", 10000, "rate", "10 percent", "IRC 1446(f)(1)", usc "1446", "a tax equal to 10 percent of the amount realized on the disposition."⟩
 def partner : Rated :=
-  { fn := "ForeignPartnerWithholding", title := "Tax withheld for a foreign partner", jur := "federal", cat := "withholding", records := ["fed-partnership-foreign-partner-withholding"], cite := "IRC 1446(a), (b), (f)(1)"
-    doc := "the tax a partnership pays on a foreign partner's share of U.S. business income (37% for persons and trusts, 21% for corporations), or the 10% a buyer withholds from the price of a foreign partner's interest."
-    input := amt "amount" "Partner's share of effectively connected taxable income; or, for a sale, the amount realized"
-    kind := ("payee", "What is taxed")
-    first := { label := "Income of a person or trust", first := partnerHigh }, rest := [{ label := "Income of a corporation", first := corpRate }, { label := "Sale of a partnership interest", first := partnerSale }]
+  { fn := "ForeignPartnerWithholding", title := "Tax a partnership withholds on a foreign partner's share of income", jur := "federal", cat := "withholding", records := ["fed-partnership-foreign-partner-withholding"], cite := "IRC 1446(a), (b); IRS Pub. 515 (2026)"
+    doc := "the tax a partnership pays on a foreign partner's share of its U.S. business income: 37% for persons and trusts, 21% for corporations. These are the highest rates of the law, which apply unless the partner has documented income of a type that is taxed less. The sale of an interest in a partnership has its own rule."
+    conditions := [⟨"The partnership does not use a lower rate for a particular type of income, such as long-term capital gain, that the partner has documented", "IRS Pub. 515 (2026); 26 CFR 1.1446-3(a)(2)(ii)", "federal/pubs/p515-2026.raw.txt",
+      "However, the partnership may withhold at the highest rate applicable to a particular type of income allocated to a partner provided the partnership received the appropriate documentation."⟩]
+    input := amt "amount" "Partner's share of the partnership's effectively connected taxable income"
+    kind := ("payee", "Who the partner is")
+    first := { label := "Person or trust or estate", first := partnerHigh }, rest := [{ label := "Corporation", first := corpRate }]
     per := rateScale }
+def interestSale : Flat :=
+  { fn := "PartnershipInterestSaleWithholding", title := "Tax withheld when a foreign partner sells an interest in a partnership", jur := "federal", cat := "withholding", records := ["fed-partnership-foreign-partner-withholding"], cite := "IRC 1446(f)(1), (2), (3)"
+    doc := "the 10% a buyer withholds from the price of an interest in a partnership when a foreign person sells it and some of the gain, if there is one, belongs to a U.S. business."
+    conditions :=
+      [ircIf "Some part of the seller's gain would be taxed as income of a U.S. business" "1446" "1446(f)(1)" "if any portion of the gain (if any) on any disposition of an interest in a partnership would be treated under section 864(c)(8) as effectively connected with the conduct of a trade or business within the United States",
+       ircIf "The seller gave no affidavit that they are not a foreign person" "1446" "1446(f)(2)(A)" "if the transferor furnishes to the transferee an affidavit by the transferor stating, under penalty of perjury, the transferor’s United States taxpayer identification number and that the transferor is not a foreign person.",
+       ircIf "The IRS has not set a reduced amount for this sale" "1446" "1446(f)(3)" "At the request of the transferor or transferee, the Secretary may prescribe a reduced amount to be withheld under this section"]
+    input := amt "amountRealized" "Amount the seller realized: money and property received, plus the share of partnership debts passed on", rate := partnerSale }
 
 /-! ## Theorems: Additional Medicare Tax and net investment income tax -/
 
@@ -875,11 +907,11 @@ theorem beat_zero_when (m i : Int) (h : m ≤ 2 * i) : beat.run [m, corporate.ru
 
 /-! ## Theorems: deductions and losses -/
 
-/-- **Bonus depreciation at 100%: section 179 and bonus together are exactly the cost.**
-Law: IRC 168(k)(1)(A), (k)(6) as amended in 2025.
-Says: the bonus deduction plus the section 179 part equals the cost, so nothing is left to depreciate and nothing is deducted twice.
+/-- **Bonus depreciation at 100%: section 179 and bonus together are exactly the basis.**
+Law: IRC 168(k)(1)(A) "100 percent of the adjusted basis of the qualified property" for "the taxable year in which such property is placed in service"; (k)(7); Pub. L. 119-21, sec. 70301(c).
+Says: the bonus deduction plus the section 179 part equals the basis placed in service, so nothing is left to depreciate and nothing is deducted twice.
 Why: the basis must be reduced by section 179 first. Taking both on the full cost deducts up to twice the price.
-Limits: property acquired after January 19, 2025. The 40% election for the first year ending after that date cannot apply to calendar 2026 and is left out. -/
+Limits: the year in service, the date of the contract, the kind of property and an election out are conditions of the rule. The 40% election for the first year ending after January 19, 2025 cannot apply to calendar 2026 and is left out. -/
 theorem bonus_correct (c s : Int) (h : s ≤ c) : bonus.run [c, s] + s = c := by
   show (max 0 (c - s) * 100000 + 100000 / 2) / 100000 + s = c; omega
 
@@ -913,23 +945,33 @@ theorem ubit_silo : ubit.run [5000000, -5000000, 0] = 1029000 := by decide +kern
 
 /-! ## Theorems: employer credit, fee and payroll rules -/
 
-/-- **Tip credit: 7.65% of the tips that were not needed to reach the old minimum wage.**
-Law: IRC 45B(b)(1): tips count "to the extent such tips exceed the amount by which the wages paid ... are less than" pay at $5.15 an hour (food and drink) or the rate in force on the first of the year (beauty: $7.25); IRC 3111.
-Says: the credit is the nearest cent to the employer tax rate (7.65%, or 1.45% above the wage base) times tips less the shortfall of wages against that hourly rate. If wages alone reach the rate, all tips count.
-Why: two rates that look wrong are right: food service uses the 2007 minimum wage by statute, and 7.65% is the line printed on Form 8846. Using $7.25 for a restaurant loses credit.
-Limits: one employee and one month, tips on which the employer paid tax. The deduction for the same tax must be given up (45B(c)). -/
-theorem tipCredit_correct (t w h s b : Int) :
-    Nearest (tipCredit.run [t, w, h, s, b]) (max 0 (t * 100 - max 0 ((if s = 0 then 515 else 725) * h - w * 100)) * (if b = 1 then 1450 else 7650)) 10000000 ∧
-    ((if s = 0 then 515 else 725) * h ≤ w * 100 → 0 ≤ t → Nearest (tipCredit.run [t, w, h, s, b]) (t * (if b = 1 then 1450 else 7650)) 100000) := by
-  have e : tipCredit.run [t, w, h, s, b] = halfUp.run [max 0 (t * 100 - max 0 ((if s = 0 then 515 else 725) * h - w * 100)) * (if b = 1 then 1450 else 7650), 10000000] := rfl
-  rw [e]
-  refine ⟨halfUp_nearest _ _ (by decide), fun h1 h2 => ?_⟩
-  rw [show max 0 (t * 100 - max 0 ((if s = 0 then 515 else 725) * h - w * 100)) = t * 100 by omega]
-  have := halfUp_nearest (t * 100 * (if b = 1 then 1450 else 7650)) 10000000 (by decide)
-  by_cases hb : b = 1 <;> simp only [hb, reduceIte] at this ⊢ <;> unfold Nearest at * <;> omega
+/-- Tips above the wage gap, in hundredths of a cent. -/
+def creditableTips (t w h s : Int) : Int := max 0 (t * 100 - max 0 ((if s = 0 then 515 else 725) * h - w * 100))
+/-- **Tip credit: 1.45% of the tips that were not needed to reach the minimum wage, and 6.2% of the part under the wage base.**
+Law: IRC 45B(b)(1): "any tax paid by an employer under section 3111 with respect to tips", "without regard to whether such tips are reported under section 6053", to the extent the tips exceed the shortfall of wages against pay at $5.15 an hour (food and drink)
+or the rate in force (beauty: $7.25); IRC 3111(a), (b).
+Says: let C be the tips less the shortfall of wages against that hourly rate, not below zero. The credit is the nearest cent to 1.45% of C plus 6.2% of the smaller of C and u, the tips under the wage base. If all tips are under it, this is 7.65% of C. If none
+are, it is 1.45% of C. If wages alone reach the hourly rate, C is all the tips.
+Why: two rates that look wrong are right: food service uses the 2007 minimum wage by statute, and 7.65% is the line printed on Form 8846. The month in which an employee crosses the wage base needs both rates, which a yes or no question cannot give.
+Limits: one employee and one month. If wages are short of the hourly rate in the very month in which the wage base is crossed, the law does not say which tips fill the gap; the rule fills it with tips over the base first, so the credit is the larger of the
+possible readings. -/
+theorem tipCredit_correct (t w h s u : Int) :
+    Nearest (tipCredit.run [t, w, h, s, u]) (creditableTips t w h s * 1450 + min (creditableTips t w h s) (u * 100) * 6200) 10000000 ∧
+    (creditableTips t w h s ≤ u * 100 → Nearest (tipCredit.run [t, w, h, s, u]) (creditableTips t w h s * 7650) 10000000) ∧
+    Nearest (tipCredit.run [t, w, h, s, 0]) (creditableTips t w h s * 1450) 10000000 ∧
+    ((if s = 0 then 515 else 725) * h ≤ w * 100 → 0 ≤ t → creditableTips t w h s = t * 100) := by
+  have e : ∀ u, tipCredit.run [t, w, h, s, u] = halfUp.run [creditableTips t w h s * 1450 + min (creditableTips t w h s) (u * 100) * 6200, 10000000] := fun _ => rfl
+  have c0 : 0 ≤ creditableTips t w h s := by unfold creditableTips; omega
+  refine ⟨by rw [e]; exact halfUp_nearest _ _ (by decide), fun hu => ?_, ?_, fun h1 h2 => by unfold creditableTips; omega⟩
+  · rw [e, show creditableTips t w h s * 1450 + min (creditableTips t w h s) (u * 100) * 6200 = creditableTips t w h s * 7650 by omega]; exact halfUp_nearest _ _ (by decide)
+  · rw [e, show creditableTips t w h s * 1450 + min (creditableTips t w h s) (0 * 100) * 6200 = creditableTips t w h s * 1450 by omega]; exact halfUp_nearest _ _ (by decide)
 
-/-- A server with 100 hours at $2.13, $500 in tips: $302 of tips fill the gap to $5.15, 7.65% of the other $198 is $15.15. -/
-example : tipCredit.run [50000, 21300, 10000, 0, 0] = 1515 := by decide +kernel
+/-- **The month in which the wage base is crossed: $3.93 on $100 of tips.**
+Law: IRC 45B(b)(1), 3111(a), (b).
+Says: an employee with 100 hours at $5.15 and $100 of tips earns the employer $7.65 if all tips are under the wage base, $3.93 if $40 are, and $1.45 if none are. With 100 hours at $2.13 and $500 of tips, $302 of tips fill the gap and the credit is $15.15.
+Why: the middle case can only be right if both rates are used, each on its own part. -/
+theorem tipCredit_split : tipCredit.run [10000, 51500, 10000, 0, 10000] = 765 ∧ tipCredit.run [10000, 51500, 10000, 0, 4000] = 393 ∧ tipCredit.run [10000, 51500, 10000, 0, 0] = 145 ∧
+    tipCredit.run [50000, 21300, 10000, 0, 50000] = 1515 := by decide +kernel
 
 /-- **Health plan fee: average lives times the dollar rate of the plan year's end date.**
 Law: IRC 4376; Notice 2025-61 ($3.47, $3.84) and the notice in Internal Revenue Bulletin 2026-48 ($4.05).
@@ -987,7 +1029,7 @@ theorem alien_days (p f d d' : Int) : (p ≠ 7 → alienAddOn.run [p, f, d] = al
 Law: IRC 3402(q)(1), (q)(3): "proceeds of more than $5,000"; 1(j)(2)(F).
 Says: for a lottery ticket, the tax is the nearest cent to 24% of winnings less the bet if that is above $5,000, else zero. Any other bet also needs winnings of at least 300 times the bet.
 Why: this is a cliff, not a bracket: one cent above $5,000 costs $1,200 of withholding on the whole amount.
-Limits: slot machines, keno and bingo are exempt and must not be entered. Whether backup withholding applies instead is not decided here. -/
+Limits: slot machines, keno, bingo and winners under the withholding tax for foreign persons are conditions of the rule. Whether backup withholding applies instead is not decided here. -/
 theorem gambling_correct (w b k : Int) (_ : 0 ≤ b) :
     Nearest (gambling.run [w, b, k]) (if 500000 < w - b ∧ (k = 0 ∨ 300 * b ≤ w - b) then (w - b) * 24000 else 0) 100000 := by
   show Nearest (if max 0 (w - b) ≤ 500000 then 0 else if b * (if k = 0 then 0 else 300) ≤ max 0 (w - b) then (max 0 (w - b) * 24000 + 100000 / 2) / 100000 else 0) _ _
@@ -995,6 +1037,12 @@ theorem gambling_correct (w b k : Int) (_ : 0 ≤ b) :
   by_cases h : k = 0
   · subst h; simp only [reduceIte, true_or, and_true]; split <;> (try split) <;> (try split) <;> omega
   · simp only [h, reduceIte, false_or]; split <;> (try split) <;> (try split) <;> omega
+
+/-- **Identical bets are one bet: two tickets for $3,000 each are withheld on, two bets at 100 to 1 are not.**
+Law: IRC 3402(q)(3); 26 CFR 31.3402(q)-1(c)(1)(iii)(A) "Amounts paid with respect to identical wagers are treated as paid with respect to a single wager"; example 10 of that regulation.
+Says: two identical $10 lottery tickets that pay $3,000.01 each give $1,435.20 of withholding, and none if each is entered alone. The regulation's $15 and $40 bets on one horse, which pay $5,500 together, give none: $5,445 is less than 300 times $55.
+Why: the two directions of the same trap. Entering one ticket at a time hides the first case; the second shows that adding bets also raises the odds test. -/
+theorem gambling_identical : gambling.run [600002, 2000, 0] = 143520 ∧ gambling.run [300001, 1000, 0] = 0 ∧ gambling.run [550000, 5500, 1] = 0 := by decide +kernel
 
 /-- **The gambling cliff at $5,000, and the bet rate is the fourth lowest rate in the tables.**
 Law: IRC 3402(q)(3)(A); 1(j)(2)(F): "the fourth lowest rate of tax" is read into 3402(q)(1) in place of the third.
@@ -1083,17 +1131,17 @@ theorem shortfall_correct (d : Int) : (∃ t, Nearest t (d * 2000) 100000 ∧ sh
 
 /-! ## Theorems: payments to foreign persons -/
 
-/-- **Payments abroad: 30%, or the treaty rate if lower, or 4% for a foreign foundation.**
-Law: IRC 1441(a), 1442(a), 1443(b).
+/-- **Payments abroad: 30%, or the treaty rate if lower, 14% of a scholarship, or 4% for a foreign foundation.**
+Law: IRC 1441(a), (b), 1442(a), 1443(b).
 Says: the tax is the nearest cent to the payment times the rate that applies, and never more than 30%; a treaty rate typed too high has no effect, and a treaty rate has no effect unless a claim is on file.
 Why: the payer is liable for tax not withheld, so the default must be the full 30%.
-Limits: whether income is U.S.-source and whether a treaty claim is valid are decided outside the kernel. -/
+Limits: the source of the income and the exceptions of 1441(c), such as portfolio interest and income of a U.S. business, are conditions of the rule. Whether a treaty claim is valid is decided outside the kernel. -/
 theorem fdap_correct (p k r : Int) (hp : 0 ≤ p) :
-    Nearest (fdap.run [p, k, r]) (p * (if k = 1 then min r 30000 else if k = 2 then 4000 else 30000)) 100000 ∧ 100000 * fdap.run [p, k, r] ≤ p * 30000 + 50000 := by
-  have e : fdap.run [p, k, r] = halfUp.run [p * (if k = 1 then min r 30000 else if k = 2 then 4000 else 30000), 100000] := rfl
-  have h := Int.mul_le_mul_of_nonneg_left (show (if k = 1 then min r 30000 else if k = 2 then 4000 else 30000) ≤ (30000 : Int) by omega) hp
+    Nearest (fdap.run [p, k, r]) (p * (if k = 1 then min r 30000 else if k = 2 then 4000 else if k = 3 then 14000 else 30000)) 100000 ∧ 100000 * fdap.run [p, k, r] ≤ p * 30000 + 50000 := by
+  have e : fdap.run [p, k, r] = halfUp.run [p * (if k = 1 then min r 30000 else if k = 2 then 4000 else if k = 3 then 14000 else 30000), 100000] := rfl
+  have h := Int.mul_le_mul_of_nonneg_left (show (if k = 1 then min r 30000 else if k = 2 then 4000 else if k = 3 then 14000 else 30000) ≤ (30000 : Int) by omega) hp
   rw [e]; refine ⟨halfUp_nearest _ _ (by decide), ?_⟩
-  generalize p * (if k = 1 then min r 30000 else if k = 2 then 4000 else 30000) = x at *
+  generalize p * (if k = 1 then min r 30000 else if k = 2 then 4000 else if k = 3 then 14000 else 30000) = x at *
   show 100000 * ((x + 100000 / 2) / 100000) ≤ _; omega
 
 /-- **Real estate bought from a foreign seller: 15%, with two cliffs for a home.**
@@ -1107,22 +1155,23 @@ theorem firpta_correct (p h : Int) :
 
 /-- **Foreign partners: 37% or 21% of income, 10% of a sale price, and the 37% is the top rate of the tables.**
 Law: IRC 1446(b)(2) ("the highest rate of tax specified in section 1" or in section 11), 1446(f)(1); Pub. 515 (2026).
-Says: the tax is the nearest cent to the amount times the rate of the chosen line; the published 37% equals the first (highest) row of all four 2026 rate tables, and the corporate rate is the constant used for corporations themselves.
-Why: the statute names a rate only by reference, so the proof connects the publication to the tables.
-Limits: the partner's share of income, and exceptions for a sale of a partnership interest, are inputs. -/
+Says: the tax on income is the nearest cent to the partner's share times the rate for the kind of partner, and the tax on a sale the nearest cent to 10% of the amount realized. The published 37% equals the first (highest) row of all four 2026 rate tables, and
+the corporate rate is the constant used for corporations themselves.
+Why: the statute names a rate only by reference, so the proof connects the publication to the tables. Income and a sale are two rules because different people withhold, on different amounts, under different conditions.
+Limits: a lower rate for documented types of income, and the exceptions for a sale (affidavit, no U.S. business gain, reduced amount), are conditions of the two rules. -/
 theorem partner_correct (x : Int) (n : Nat) (h : n < partner.items.length) :
-    Nearest (partner.rule.run [x, n]) (x * (partner.items[n]).value) 100000 ∧ partner.items.map Item.value = [37000, 21000, 10000] ∧
+    Nearest (partner.rule.run [x, n]) (x * (partner.items[n]).value) 100000 ∧ partner.items.map Item.value = [37000, 21000] ∧ Nearest (interestSale.rule.run [x]) (x * 10000) 100000 ∧
     ([inSingle, inMfj, inHoh, inMfs].all fun t => (t.map (·.rate.value)).foldl max 0 = partnerHigh.value) = true :=
-  ⟨Rated.correct partner (by decide) x n h, by decide +kernel, by decide +kernel⟩
+  ⟨Rated.correct partner (by decide) x n h, by decide +kernel, Flat.correct interestSale x, by decide +kernel⟩
 
 def businessRules : List Rule :=
   [additionalMedicareLiability, netInvestment, ordinaryScaled, withGains, amtExcess, individualAmt, qbiFull, builtInRecognized, builtInCarry, builtInTax, excessPassive, passiveTax, camtTest, camt, beatTest, beat,
-   bonus, excessLoss, ubit, tipCredit, pcoriFee.rule, misclassified, alienAddOn, gambling, futaAdjust, futaYear, farmTest, semiweekly, nextDay, withReturn, shortfall.rule, fdap, firpta, partner.rule]
+   bonus, excessLoss, ubit, tipCredit, pcoriFee.rule, misclassified, alienAddOn, gambling, futaAdjust, futaYear, farmTest, semiweekly, nextDay, withReturn, shortfall.rule, fdap, firpta, partner.rule, interestSale.rule]
 def businessParams : List Param :=
   [addMedJoint, addMedOther, niitRate, niitJoint, niitOther, niitEstate, gainRate15, gainRate20, zeroMfj, midMfj, zeroMfs, midMfs, zeroHoh, midHoh, zeroSingle, midSingle,
    amtExMfj, amtExSingle, amtExMfs, amtHighMfs, amtHighOther, amtOutMfj, amtOutSingle, amtOutMfs, amtLow, amtHigh, amtPhase, qbiWage50, qbiWage25, qbiProperty, qbiWidth, qbiWidthJoint,
    passiveShare, camtRate, camtFrom, camtForeign, beatRate, beatBank, beatCredits, beatReceipts, beatShare, beatShareBank, bonusRate, eblOther, eblJoint, ubitFree, tipWageFood, tipWageBeauty,
-   misIncome, misShare, misIncomeHigh, misShareHigh, gambRate, gambFrom, gambTimes, futaLate, farmWorker, farmGroup, lookback, nextDayFrom, smallQuarter, shortRate, shortLeast, fdapRate, fdapCharity,
+   misIncome, misShare, misIncomeHigh, misShareHigh, gambRate, gambFrom, gambTimes, futaLate, farmWorker, farmGroup, lookback, nextDayFrom, smallQuarter, shortRate, shortLeast, fdapRate, fdapCharity, fdapScholar,
    firptaRate, firptaHome, firptaFree, firptaMid, partnerHigh, partnerSale] ++
   (pcoriFee.items ++ (nraOldFirst :: nraOldRest) ++ (nraNewFirst :: nraNewRest)).flatMap Item.params
 

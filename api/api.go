@@ -20,6 +20,15 @@ type RuleInput struct {
 	Doc     string   `json:"doc"`
 }
 
+// Condition is a fact that must be true for the result of a rule to be the tax. The rule does not test it, so the user must be asked.
+type Condition struct {
+	Text string `json:"text"`
+	Cite string `json:"cite"`
+	// Source is the archived file and Quote its words.
+	Source string `json:"source"`
+	Quote  string `json:"quote"`
+}
+
 // Rule describes one kernel rule.
 type Rule struct {
 	Name         string      `json:"name"`
@@ -30,6 +39,7 @@ type Rule struct {
 	Doc          string      `json:"doc"`
 	Law          string      `json:"law"`
 	Inputs       []RuleInput `json:"inputs"`
+	Conditions   []Condition `json:"conditions,omitempty"`
 }
 
 // AreaList names the places in the property tax chart, in the order of tax.YearInput.Area.

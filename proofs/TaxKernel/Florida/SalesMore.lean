@@ -76,7 +76,7 @@ def useTax : Rule :=
     records := ["fl-use-tax-general"], cite := "ss. 212.05(1)(b), 212.06(7), 212.12(10), Fla. Stat. (2026)"
     doc := "use tax a business owes on a purchase on which no Florida tax was charged: the tax a Florida sale would have borne, less like tax lawfully paid to another state, never below zero."
     inputs := [amt "cost" "Cost price of the item", surtaxInput,
-      ⟨"singleItem", "flag", 0, 1, "1 if this is a single item of tangible personal property, so the surtax stops at $5,000; 0 for services"⟩,
+      ⟨"singleItem", "flag", 0, 1, "1 if this is a single item of tangible personal property, or items normally sold in bulk or as one working unit, so the surtax stops at $5,000; 0 for services"⟩,
       amt "paidElsewhere" "Like tax lawfully imposed by and paid to another state, a territory or the District of Columbia"]
     body := .max 0 (salesTax.app [v 0, v 1, v 2] - v 3) }
 

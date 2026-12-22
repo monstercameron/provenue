@@ -14,7 +14,7 @@ open TaxKernel
 def salesTaxCountyPart : Rule :=
   { salesTaxHere with
     fn := "MiamiDadeSalesTaxCountyPart", title := "County part of the sales tax in Miami-Dade"
-    doc := "the county's 1% surtax in the tax on one sale: tax collected less the state's 6% part. On a single item of tangible property it stops at $5,000 of the price."
+    doc := "the county's 1% surtax in the tax on one sale: tax collected less the state's 6% part. On a single item of tangible property, or items sold in bulk or as one working unit, it stops at $5,000 of the price."
     body := salesTaxHere.app [v 0, v 1] - Florida.salesTaxState.app [v 0] }
 
 def boatHere : Rule :=

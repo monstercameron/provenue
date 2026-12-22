@@ -6,7 +6,8 @@ Law: IRC 5001 (distilled spirits), 5041 (wine and hard cider), 5051 (beer), 5701
 
 Spirits, beer and the wine credit have rates that depend on how much was already removed in the calendar year. The rules take the whole year's quantity. The tax for one return period is the
 rule at the year-to-date quantity after the period minus the rule at the quantity before it, so that the returns of a year add up to the year's tax exactly.
-The limits belong to a controlled group as a whole and must be divided among its members.
+The limits belong to a controlled group as a whole and must be divided among its members. For spirits the member's share is an input. The wine credit has one progression for all wine of the
+producer, cider included, so the gallons removed earlier in the year are an input.
 -/
 namespace TaxKernel.Federal
 open TaxKernel
@@ -27,50 +28,64 @@ def spiritsNext : Param := ⟨"spiritsNextGallons", 22130000, "count", "22,130,0
 def spirits : Rule :=
   { fn := "DistilledSpiritsTax", title := "Distilled spirits tax", jur := "federal", cat := "excise"
     records := ["fed-distilled-spirits"], cite := "IRC 5001(a)(1), (c)"
-    doc := "the tax on spirits removed for sale in a calendar year, per proof gallon (gallons × proof ÷ 100). A distiller or processor pays $2.70 on the first 100,000 proof gallons, $13.34 on the next 22,130,000 and $13.50 above. An importer pays the full rate at entry and claims the difference back."
-    inputs := [hundredths "proofGallons" "Proof gallons removed in the calendar year", choice "rates" "Which rates apply" ["Reduced rates (domestic distiller or processor)", "Full rate (importer at entry)"]]
+    doc := "the tax on spirits removed for sale in a calendar year, per proof gallon (gallons × proof ÷ 100). The business that distilled them, or processed them in another way than bottling, pays $2.70 on the first 100,000 proof gallons, $13.34 on the next 22,130,000 and $13.50 above. Businesses under common control share these two quantities. Spirits that the business only bottled bear the full rate, and so do imported spirits, for which the importer may claim the difference back."
+    inputs := [hundredths "proofGallons" "Proof gallons removed in the calendar year",
+      choice "origin" "What the business did with the spirits" ["Distilled them or processed them other than by bottling", "Only bottled them", "Imported them"],
+      ⟨"shareFirst", "count", 0, spiritsLow.value, "Proof gallons at $2.70 that this business may use: 100,000 or its share in a group under common control"⟩,
+      ⟨"shareNext", "count", 0, spiritsNext.value, "Proof gallons at $13.34 that this business may use: 22,130,000 or its share in a group under common control"⟩]
     body := .letE "scaled" (.ifEq (v 1) 0
-      (.min (v 0) (100 * spiritsLow.e) * spiritsLowRate + .min (.max 0 (v 0 - 100 * spiritsLow.e)) (100 * spiritsNext.e) * spiritsNextRate +
-        .max 0 (v 0 - 100 * spiritsLow.e - 100 * spiritsNext.e) * spiritsFull)
-      (v 0 * spiritsFull)) <| halfUp.app [v 2, ucentsPerCentHundredths] }
+      (.min (v 0) (100 * v 2) * spiritsLowRate + .min (.max 0 (v 0 - 100 * v 2)) (100 * v 3) * spiritsNextRate +
+        .max 0 (v 0 - 100 * v 2 - 100 * v 3) * spiritsFull)
+      (v 0 * spiritsFull)) <| halfUp.app [v 4, ucentsPerCentHundredths] }
 
-/-- Rate on hundredth-gallon number `k` of the year, in millionths of a dollar per proof gallon. -/
-def spiritsRateAt (k : Nat) : Int := if k < 100 * 100000 then 2700000 else if k < 100 * (100000 + 22130000) then 13340000 else 13500000
+/-- Rate on hundredth-gallon number `k` of the year, in millionths of a dollar per proof gallon, for a business that may use `a` proof gallons at $2.70 and `b` at $13.34. -/
+def spiritsRateAt (a b k : Nat) : Int := if k < 100 * a then 2700000 else if k < 100 * (a + b) then 13340000 else 13500000
 
-theorem spirits_eval (q : Int) : spirits.run [q, 0] =
-      halfUp.run [min q 10000000 * 2700000 + min (max 0 (q - 10000000)) 2213000000 * 13340000 + max 0 (q - 10000000 - 2213000000) * 13500000, 1000000] ∧
-    spirits.run [q, 1] = halfUp.run [q * 13500000, 1000000] := ⟨rfl, rfl⟩
-theorem spirits_pile (q : Nat) :
-    min (q : Int) 10000000 * 2700000 + min (max 0 ((q : Int) - 10000000)) 2213000000 * 13340000 + max 0 ((q : Int) - 10000000 - 2213000000) * 13500000 = pile spiritsRateAt q := by
+theorem spirits_eval (q a b : Int) : spirits.run [q, 0, a, b] =
+      halfUp.run [min q (100 * a) * 2700000 + min (max 0 (q - 100 * a)) (100 * b) * 13340000 + max 0 (q - 100 * a - 100 * b) * 13500000, 1000000] ∧
+    (∀ k, k ≠ 0 → spirits.run [q, k, a, b] = halfUp.run [q * 13500000, 1000000]) := by
+  refine ⟨rfl, fun k hk => ?_⟩
+  show halfUp.run [if k = 0 then _ else q * 13500000, 1000000] = _
+  rw [ite_eq_right hk]
+theorem spirits_pile (q a b : Nat) :
+    min (q : Int) (100 * a) * 2700000 + min (max 0 ((q : Int) - 100 * a)) (100 * b) * 13340000 + max 0 ((q : Int) - 100 * a - 100 * b) * 13500000 = pile (spiritsRateAt a b) q := by
   induction q with
   | zero => unfold pile; omega
   | succ n ih => unfold pile; rw [← ih]; unfold spiritsRateAt; (repeat' split) <;> omega
 
-/-- **Spirits: every proof gallon bears the rate of its place in the year.**
-Law: IRC 5001(c)(1): "$2.70 per proof gallon on the first 100,000 proof gallons", "$13.34 per proof gallon on the first 22,130,000 of" (the next words are garbled in the Code itself) "proof gallons of distilled spirits to which subparagraph (A) does not apply".
-Says: the tax is the nearest cent to the sum over all hundredths of a proof gallon, each charged $2.70, $13.34 or $13.50 a gallon according to its number; at the full rate it is the nearest cent to $13.50 × quantity.
-Why: the sum is a literal reading of "on the first"; the formula with minimums and maximums in the program is proved equal to it for every quantity. -/
-theorem spirits_correct (q : Nat) : Nearest (spirits.run [q, 0]) (pile spiritsRateAt q) 1000000 ∧ Nearest (spirits.run [q, 1]) (q * 13500000) 1000000 := by
-  rw [(spirits_eval q).1, (spirits_eval q).2, spirits_pile]
-  exact ⟨halfUp_nearest _ _ (by decide), halfUp_nearest _ _ (by decide)⟩
+/-- **Spirits: every proof gallon bears the rate of its place in the year, and bottling alone earns no reduced rate.**
+Law: IRC 5001(c)(1): "$2.70 per proof gallon on the first 100,000 proof gallons", "$13.34 per proof gallon on the first 22,130,000 of" (the next words are garbled in the Code itself) "proof gallons of distilled spirits to which subparagraph (A) does not apply",
+"which have been distilled or processed by such operation"; (c)(2) controlled groups; (c)(4) imports; (c)(5) spirits are not treated as processed "unless a process described in section 5002(a)(5)(A) (other than bottling) is performed".
+Says: for a business that may use a proof gallons at $2.70 and b at $13.34, the tax is the nearest cent to the sum over all hundredths of a proof gallon, each charged $2.70, $13.34 or $13.50 a gallon according to its number. For spirits that were only
+bottled or were imported it is the nearest cent to $13.50 × quantity, whatever the shares.
+Why: the sum is a literal reading of "on the first"; the formula with minimums and maximums in the program is proved equal to it for every quantity and every division of the limits in a group.
+Limits: how a group divides the limits, and an importer's refund, are outside the rule. -/
+theorem spirits_correct (q a b : Nat) : Nearest (spirits.run [q, 0, a, b]) (pile (spiritsRateAt a b) q) 1000000 ∧
+    (∀ k, k ≠ 0 → Nearest (spirits.run [q, k, a, b]) (q * 13500000) 1000000) := by
+  rw [(spirits_eval q a b).1, spirits_pile]
+  exact ⟨halfUp_nearest _ _ (by decide), fun k hk => by rw [(spirits_eval q a b).2 k hk]; exact halfUp_nearest _ _ (by decide)⟩
 
 /-- **Spirits thresholds: no jump at 100,000 or 22,230,000 proof gallons, only a new rate for the next gallon.**
-Law: IRC 5001(c)(1).
-Says: 100,000 proof gallons cost $270,000.00 and the next one $13.34; 22,230,000 cost $295,484,200.00 and the next one $13.50.
-Why: a program that applies the new rate to the whole quantity would raise the bill by about a million dollars at the first threshold. -/
+Law: IRC 5001(c)(1), (2), (5).
+Says: with the whole limits, 100,000 proof gallons cost $270,000.00 and the next one $13.34; 22,230,000 cost $295,484,200.00 and the next one $13.50. 10,000 proof gallons cost $27,000 if distilled, $135,000 if only bottled, and $133,400 for a member of a
+group that has used up the lowest rate elsewhere.
+Why: a program that applies the new rate to the whole quantity would raise the bill by about a million dollars at the first threshold, and one that gives a mere bottler the low rate collects a fifth of the tax. -/
 theorem spirits_edges :
-    spirits.run [10000000, 0] = 27000000 ∧ spirits.run [10000100, 0] = 27000000 + 1334 ∧ spirits.run [2223000000, 0] = 29548420000 ∧ spirits.run [2223000100, 0] = 29548420000 + 1350 := by
+    spirits.run [10000000, 0, 100000, 22130000] = 27000000 ∧ spirits.run [10000100, 0, 100000, 22130000] = 27000000 + 1334 ∧ spirits.run [2223000000, 0, 100000, 22130000] = 29548420000 ∧
+    spirits.run [2223000100, 0, 100000, 22130000] = 29548420000 + 1350 ∧
+    spirits.run [1000000, 0, 100000, 22130000] = 2700000 ∧ spirits.run [1000000, 1, 100000, 22130000] = 13500000 ∧ spirits.run [1000000, 0, 0, 22130000] = 13340000 := by
   decide +kernel
 
 /-- **Spirits: more is never cheaper, and the reduced rates save at most $4,620,800 a year.**
 Law: IRC 5001(c); the amount follows from it.
-Says: the tax is never negative and never falls as quantity grows; the reduced schedule never costs more than the full rate; the saving never exceeds $4,620,800.00 and is exactly that from 22,230,000 proof gallons on.
+Says: for every permitted share of the limits, the tax is never negative and never falls as quantity grows; the reduced schedule never costs more than the full rate; the saving never exceeds $4,620,800.00 and is exactly that from 22,230,000 proof gallons on
+for a business with the whole limits.
 Why: the maximum saving is what is at stake when a controlled group divides the limits, or an importer is assigned part of them. -/
-theorem spirits_bounds (q r : Int) (h0 : 0 ≤ q) (h : q ≤ r) :
-    0 ≤ spirits.run [q, 0] ∧ spirits.run [q, 0] ≤ spirits.run [r, 0] ∧ spirits.run [q, 1] ≤ spirits.run [r, 1] ∧ spirits.run [q, 0] ≤ spirits.run [q, 1] ∧
-    spirits.run [q, 1] - spirits.run [q, 0] ≤ 462080000 ∧ (2223000000 ≤ q → spirits.run [q, 1] - spirits.run [q, 0] = 462080000) := by
+theorem spirits_bounds (q r a b : Int) (h0 : 0 ≤ q) (h : q ≤ r) (ha : 0 ≤ a ∧ a ≤ 100000) (hb : 0 ≤ b ∧ b ≤ 22130000) :
+    0 ≤ spirits.run [q, 0, a, b] ∧ spirits.run [q, 0, a, b] ≤ spirits.run [r, 0, a, b] ∧ spirits.run [q, 1, a, b] ≤ spirits.run [r, 1, a, b] ∧ spirits.run [q, 0, a, b] ≤ spirits.run [q, 1, a, b] ∧
+    spirits.run [q, 1, a, b] - spirits.run [q, 0, a, b] ≤ 462080000 ∧ (2223000000 ≤ q → spirits.run [q, 1, 100000, 22130000] - spirits.run [q, 0, 100000, 22130000] = 462080000) := by
   have e : ∀ n d, halfUp.run [n, d] = (n + d / 2) / d := fun _ _ => rfl
-  simp only [(spirits_eval q).1, (spirits_eval q).2, (spirits_eval r).1, (spirits_eval r).2, e]
+  simp only [(spirits_eval q a b).1, (spirits_eval q a b).2 1 (by decide), (spirits_eval r a b).1, (spirits_eval r a b).2 1 (by decide), (spirits_eval q 100000 22130000).1, (spirits_eval q 100000 22130000).2 1 (by decide), e]
   refine ⟨?_, ?_, ?_, ?_, ?_, fun h' => ?_⟩ <;> omega
 
 /-! ## Wine -/
@@ -102,21 +117,30 @@ def wine : Rule :=
     doc := "the tax on wine or hard cider removed for sale, before the producer's credit. The quantity is first rounded to a tenth of a gallon, five hundredths going up, as the law requires. Wine over 24% alcohol is taxed as spirits."
     inputs := [wineGallons "Wine gallons (231 cubic inches) of this class removed", choice "class" "Tax class" (wineItems.map (·.label))]
     body := .letE "unitRate" (pickE (v 1) 0 wineFirst wineRest) <| halfUp.app [halfUp.app [v 0, 10] * v 2, 10 * ucentsPerCent.e] }
+def earlierWine : Input := hundredths "earlierGallons" "Wine gallons of all classes and cider already counted for the credit this year"
+def wineCreditIf : List Condition :=
+  [ircIf "The wine was produced in the United States by the business that claims the credit, or that business still owned it when another removed it" "5041" "5041(c)(1)(A), (5), (7)" "which are produced by the producer and removed during the calendar year for consumption or sale",
+   ircIf "No other business under common control, or producing wine under the same license or franchise, uses part of the same yearly limits" "5041" "5041(c)(3), 5051(a)(5)" "Rules similar to rules of section 5051(a)(5) shall apply for purposes of this subsection."]
+/-- The credit in millionths of a dollar for `t` tenths of a gallon counted from the start of the year, times ten, at the rates `a`, `b` and `c`. -/
+def creditE (t a b c : Expr) : Expr :=
+  .min t (10 * creditA.e) * a + .min (.max 0 (t - 10 * creditA.e)) (10 * creditB.e) * b + .min (.max 0 (t - 10 * creditA.e - 10 * creditB.e)) (10 * creditC.e) * c
 def wineCredit : Rule :=
   { fn := "WineProducerCredit", title := "Wine producer's credit", jur := "federal", cat := "excise"
-    records := ["fed-wine"], cite := "IRC 5041(c)(1)"
-    doc := "the credit for wine a producer made and removed in the calendar year: $1.00 a gallon on the first 30,000 gallons, 90 cents on the next 100,000 and 53.5 cents on the next 620,000 (hard cider: 6.2, 5.6 and 3.3 cents). An importer claims it as a refund."
-    inputs := [wineGallons "Wine gallons produced and removed in the calendar year", choice "kind" "Kind of wine" ["Wine other than hard cider", "Hard cider"]]
-    body := .letE "tenths" (halfUp.app [v 0, 10]) <|
+    records := ["fed-wine"], cite := "IRC 5041(c)(1), (3), (7)"
+    doc := "the credit for wine a producer made and removed in the calendar year: $1.00 a gallon on the first 30,000 gallons, 90 cents on the next 100,000 and 53.5 cents on the next 620,000 (hard cider: 6.2, 5.6 and 3.3 cents). All wine and cider of the year counts in one order for these limits, so gallons of any kind that came earlier use them up. The credit for imported wine is a refund and is not computed here."
+    conditions := wineCreditIf
+    inputs := [wineGallons "Wine gallons of this kind produced and removed now", choice "kind" "Kind of wine" ["Wine other than hard cider", "Hard cider"], earlierWine]
+    body := .letE "tenths" (halfUp.app [v 0, 10]) <| .letE "earlier" (halfUp.app [v 2, 10]) <|
       .letE "first" (.ifEq (v 1) 0 creditFirst ciderFirst) <| .letE "second" (.ifEq (v 1) 0 creditSecond ciderSecond) <| .letE "third" (.ifEq (v 1) 0 creditThird ciderThird) <|
-      halfUp.app [.min (v 2) (10 * creditA.e) * v 3 + .min (.max 0 (v 2 - 10 * creditA.e)) (10 * creditB.e) * v 4 +
-      .min (.max 0 (v 2 - 10 * creditA.e - 10 * creditB.e)) (10 * creditC.e) * v 5, 10 * ucentsPerCent.e] }
+      .letE "withThis" (creditE (v 4 + v 3) (v 5) (v 6) (v 7)) <| .letE "before" (creditE (v 4) (v 5) (v 6) (v 7)) <|
+      halfUp.app [.max 0 (v 8 - v 9), 10 * ucentsPerCent.e] }
 def wineAfter : Rule :=
   { fn := "WineTaxAfterCredit", title := "Wine tax after the producer's credit", jur := "federal", cat := "excise"
     records := ["fed-wine"], cite := "IRC 5041(b), (c), (d)"
-    doc := "the year's tax on wine of one class for a producer who makes only that class, after the credit. With several classes, compute the tax of each class and the credit on the year's gallons separately."
-    inputs := [wineGallons "Wine gallons produced and removed in the calendar year", choice "class" "Tax class" (wineItems.map (·.label))]
-    body := .letE "kind" (.ifEq (v 1) 5 1 0) <| wine.app [v 0, v 1] - wineCredit.app [v 0, v 2] }
+    doc := "the tax on wine of one class for the producer, after the credit. A producer with several classes computes them one after the other in the order of removal, and enters for each the gallons of all classes that came before it in the year."
+    conditions := wineCreditIf
+    inputs := [wineGallons "Wine gallons of this class produced and removed now", choice "class" "Tax class" (wineItems.map (·.label)), earlierWine]
+    body := .letE "kind" (.ifEq (v 1) 5 1 0) <| wine.app [v 0, v 1] - wineCredit.app [v 0, v 3, v 2] }
 
 /-- Credit on tenth-gallon number `k` of the year, in millionths of a dollar per gallon. -/
 def wineCreditAt (k : Nat) : Int := if k < 10 * 30000 then 1000000 else if k < 10 * (30000 + 100000) then 900000 else if k < 10 * (30000 + 100000 + 620000) then 535000 else 0
@@ -129,8 +153,10 @@ theorem wine_eval (g : Int) (n : Nat) (h : n < wineItems.length) : wine.run [g, 
   rw [pick_line _ _ n h]; rfl
 /-- The credit in millionths of a dollar for `t` tenths of a gallon, times ten. -/
 def creditSum (t a b c : Int) : Int := min t 300000 * a + min (max 0 (t - 300000)) 1000000 * b + min (max 0 (t - 300000 - 1000000)) 6200000 * c
-theorem wineCredit_eval (g : Int) : wineCredit.run [g, 0] = halfUp.run [creditSum (halfUp.run [g, 10]) 1000000 900000 535000, 100000] ∧
-    wineCredit.run [g, 1] = halfUp.run [creditSum (halfUp.run [g, 10]) 62000 56000 33000, 100000] := ⟨rfl, rfl⟩
+/-- The credit for `t` tenths of a gallon that follow `e` earlier ones. -/
+def creditPart (e t a b c : Int) : Int := max 0 (creditSum (e + t) a b c - creditSum e a b c)
+theorem wineCredit_eval (g e : Int) : wineCredit.run [g, 0, e] = halfUp.run [creditPart (halfUp.run [e, 10]) (halfUp.run [g, 10]) 1000000 900000 535000, 100000] ∧
+    wineCredit.run [g, 1, e] = halfUp.run [creditPart (halfUp.run [e, 10]) (halfUp.run [g, 10]) 62000 56000 33000, 100000] := ⟨rfl, rfl⟩
 theorem wineCredit_pile (t : Nat) : creditSum t 1000000 900000 535000 = pile wineCreditAt t ∧ creditSum t 62000 56000 33000 = pile ciderCreditAt t := by
   unfold creditSum
   induction t with
@@ -150,38 +176,79 @@ theorem wine_correct (g : Int) (n : Nat) (h : n < wineItems.length) :
   · rw [wine_eval _ n h, wine_eval _ n h]; rfl
   · rw [wine_eval _ n h, wine_eval _ n h]; rfl
 
-/-- **Wine credit: every tenth of a gallon earns the credit of its place in the year.**
-Law: IRC 5041(c)(1)(A) and, for hard cider, (B).
-Says: the credit is the nearest cent to the sum over all tenths of a gallon, each earning $1.00, 90 cents, 53.5 cents or nothing (cider: 6.2, 5.6, 3.3 cents or nothing) according to its number.
-Why: the literal reading of "on the first", proved equal to the program's formula for every quantity. -/
-theorem wineCredit_correct (g : Nat) :
-    ∃ T : Nat, Nearest T g 10 ∧ Nearest (wineCredit.run [g, 0]) (pile wineCreditAt T) 100000 ∧ Nearest (wineCredit.run [g, 1]) (pile ciderCreditAt T) 100000 := by
-  have e : halfUp.run [(g : Int), 10] = (((g + 5) / 10 : Nat) : Int) := by show ((g : Int) + 10 / 2) / 10 = _; omega
-  refine ⟨(g + 5) / 10, ?_, ?_, ?_⟩
+/-- **Wine credit: every tenth of a gallon earns the credit of its place in the year, whatever kind of wine came before it.**
+Law: IRC 5041(c)(1)(A): "on the first 30,000 wine gallons of wine", which are all "produced by the producer and removed during the calendar year"; (B) replaces only the three amounts for hard cider, not the quantities.
+Says: let E be the tenths of a gallon already counted this year and T the tenths now, both rounded as the law requires. The credit is the nearest cent to the sum over the tenths number E to E + T - 1, each earning $1.00, 90 cents, 53.5 cents or nothing (cider:
+6.2, 5.6, 3.3 cents or nothing) according to its number.
+Why: the literal reading of "on the first", proved equal to the program's formula for every quantity. A producer of wine and cider has one set of limits, not two. -/
+theorem wineCredit_correct (g y : Nat) :
+    ∃ T E : Nat, Nearest T g 10 ∧ Nearest E y 10 ∧ Nearest (wineCredit.run [g, 0, y]) (pile wineCreditAt (E + T) - pile wineCreditAt E) 100000 ∧
+      Nearest (wineCredit.run [g, 1, y]) (pile ciderCreditAt (E + T) - pile ciderCreditAt E) 100000 := by
+  have e : ∀ x : Nat, halfUp.run [(x : Int), 10] = (((x + 5) / 10 : Nat) : Int) := by intro x; show ((x : Int) + 10 / 2) / 10 = _; omega
+  have p : ∀ E T : Nat, creditPart E T 1000000 900000 535000 = pile wineCreditAt (E + T) - pile wineCreditAt E ∧ creditPart E T 62000 56000 33000 = pile ciderCreditAt (E + T) - pile ciderCreditAt E := by
+    intro E T
+    rw [← (wineCredit_pile (E + T)).1, ← (wineCredit_pile (E + T)).2, ← (wineCredit_pile E).1, ← (wineCredit_pile E).2, Int.natCast_add]
+    unfold creditPart creditSum; omega
+  refine ⟨(g + 5) / 10, (y + 5) / 10, ?_, ?_, ?_, ?_⟩
   · rw [← e]; exact halfUp_nearest _ _ (by decide)
-  · rw [(wineCredit_eval g).1, e, (wineCredit_pile _).1]; exact halfUp_nearest _ _ (by decide)
-  · rw [(wineCredit_eval g).2, e, (wineCredit_pile _).2]; exact halfUp_nearest _ _ (by decide)
+  · rw [← e]; exact halfUp_nearest _ _ (by decide)
+  · rw [(wineCredit_eval g y).1, e, e, (p _ _).1]; exact halfUp_nearest _ _ (by decide)
+  · rw [(wineCredit_eval g y).2, e, e, (p _ _).2]; exact halfUp_nearest _ _ (by decide)
+
+/-- The credit written with the ends of the three bands counted from the start of the year. -/
+theorem creditSum_caps (t : Int) (h : 0 ≤ t) :
+    creditSum t 1000000 900000 535000 = min t 300000 * 100000 + min t 1300000 * 365000 + min t 7500000 * 535000 ∧
+    creditSum t 62000 56000 33000 = min t 300000 * 6000 + min t 1300000 * 23000 + min t 7500000 * 33000 := by unfold creditSum; omega
+theorem cap_less (k y z t : Int) (ht : 0 ≤ t) (h : y ≤ z) : min (z + t) k - min z k ≤ min (y + t) k - min y k := by omega
+theorem cap_mono (k y t u : Int) (h : t ≤ u) : min (y + t) k ≤ min (y + u) k := by omega
+/-- The credit never falls with the gallons now, and never grows with the gallons before. -/
+theorem creditPart_order (y z t u : Int) (hy : 0 ≤ y) (hz : y ≤ z) (ht : 0 ≤ t) (hu : t ≤ u) :
+    creditPart y t 1000000 900000 535000 ≤ creditPart y u 1000000 900000 535000 ∧ creditPart y t 62000 56000 33000 ≤ creditPart y u 62000 56000 33000 ∧
+    creditPart z t 1000000 900000 535000 ≤ creditPart y t 1000000 900000 535000 ∧ creditPart z t 62000 56000 33000 ≤ creditPart y t 62000 56000 33000 := by
+  have a := creditSum_caps y hy; have b := creditSum_caps z (by omega); have c := creditSum_caps (y + t) (by omega)
+  have d := creditSum_caps (y + u) (by omega); have e := creditSum_caps (z + t) (by omega)
+  have m1 := cap_mono 300000 y t u hu; have m2 := cap_mono 1300000 y t u hu; have m3 := cap_mono 7500000 y t u hu
+  have l1 := cap_less 300000 y z t ht hz; have l2 := cap_less 1300000 y z t ht hz; have l3 := cap_less 7500000 y z t ht hz
+  unfold creditPart
+  rw [a.1, a.2, b.1, b.2, c.1, c.2, d.1, d.2, e.1, e.2]
+  clear a b c d e
+  generalize min (y + t) 300000 = p1 at *; generalize min (y + t) 1300000 = p2 at *; generalize min (y + t) 7500000 = p3 at *
+  generalize min (y + u) 300000 = q1 at *; generalize min (y + u) 1300000 = q2 at *; generalize min (y + u) 7500000 = q3 at *
+  generalize min (z + t) 300000 = r1 at *; generalize min (z + t) 1300000 = r2 at *; generalize min (z + t) 7500000 = r3 at *
+  generalize min y 300000 = s1 at *; generalize min y 1300000 = s2 at *; generalize min y 7500000 = s3 at *
+  generalize min z 300000 = t1 at *; generalize min z 1300000 = t2 at *; generalize min z 7500000 = t3 at *
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> omega
 
 /-- **Wine credit thresholds: $30,000, $120,000, and a maximum of $451,700 a year.**
 Law: IRC 5041(c)(1); the totals follow from it.
-Says: the credit is $30,000 at 30,000 gallons, $120,000 at 130,000, $451,700 at 750,000 and stays there; for hard cider $1,860, $7,460 and $27,920. It never falls as quantity grows.
-Why: these are the largest amounts a winery can claim, so they catch a credit that keeps growing. -/
+Says: at the start of the year the credit is $30,000 at 30,000 gallons, $120,000 at 130,000, $451,700 at 750,000 and stays there; for hard cider $1,860, $7,460 and $27,920. It never falls as quantity grows, never grows with the gallons that came before, and
+is zero once 750,000 gallons came before.
+Why: these are the largest amounts a winery can claim, so they catch a credit that keeps growing, or one that starts again for each class of wine. -/
 theorem wineCredit_edges :
-    wineCredit.run [3000000, 0] = 3000000 ∧ wineCredit.run [13000000, 0] = 12000000 ∧ wineCredit.run [3000000, 1] = 186000 ∧ wineCredit.run [13000000, 1] = 746000 ∧
-    (∀ g : Int, 75000000 ≤ g → wineCredit.run [g, 0] = 45170000 ∧ wineCredit.run [g, 1] = 2792000) ∧
-    (∀ g j : Int, 0 ≤ g → g ≤ j → 0 ≤ wineCredit.run [g, 0] ∧ wineCredit.run [g, 0] ≤ wineCredit.run [j, 0] ∧ 0 ≤ wineCredit.run [g, 1] ∧ wineCredit.run [g, 1] ≤ wineCredit.run [j, 1]) := by
+    wineCredit.run [3000000, 0, 0] = 3000000 ∧ wineCredit.run [13000000, 0, 0] = 12000000 ∧ wineCredit.run [3000000, 1, 0] = 186000 ∧ wineCredit.run [13000000, 1, 0] = 746000 ∧
+    (∀ g : Int, 75000000 ≤ g → wineCredit.run [g, 0, 0] = 45170000 ∧ wineCredit.run [g, 1, 0] = 2792000) ∧
+    (∀ g y : Int, 0 ≤ g → 75000000 ≤ y → wineCredit.run [g, 0, y] = 0 ∧ wineCredit.run [g, 1, y] = 0) ∧
+    (∀ g j y : Int, 0 ≤ g → g ≤ j → 0 ≤ y → 0 ≤ wineCredit.run [g, 0, y] ∧ wineCredit.run [g, 0, y] ≤ wineCredit.run [j, 0, y] ∧ 0 ≤ wineCredit.run [g, 1, y] ∧ wineCredit.run [g, 1, y] ≤ wineCredit.run [j, 1, y]) ∧
+    (∀ g y z : Int, 0 ≤ g → 0 ≤ y → y ≤ z → wineCredit.run [g, 0, z] ≤ wineCredit.run [g, 0, y] ∧ wineCredit.run [g, 1, z] ≤ wineCredit.run [g, 1, y]) := by
   have e : ∀ n d, halfUp.run [n, d] = (n + d / 2) / d := fun _ _ => rfl
-  refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, fun g h => ?_, fun g j h0 h => ?_⟩
-  · simp only [(wineCredit_eval g).1, (wineCredit_eval g).2, e, creditSum]; omega
-  · simp only [(wineCredit_eval g).1, (wineCredit_eval g).2, (wineCredit_eval j).1, (wineCredit_eval j).2, e, creditSum]; omega
+  have t0 : ∀ g : Int, 0 ≤ g → 0 ≤ halfUp.run [g, 10] := fun g h => by rw [e]; omega
+  have p0 : ∀ y t a b c, 0 ≤ halfUp.run [creditPart y t a b c, 100000] := fun y t a b c => by rw [e]; unfold creditPart; omega
+  refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, fun g h => ?_, fun g y h h' => ?_, fun g j y h0 h h' => ?_, fun g y z h0 h h' => ?_⟩ <;>
+    simp only [(wineCredit_eval _ _).1, (wineCredit_eval _ _).2]
+  · simp only [e, creditPart, creditSum]; omega
+  · simp only [e, creditPart, creditSum]; omega
+  · have o := creditPart_order (halfUp.run [y, 10]) _ _ _ (t0 y h') (Int.le_refl _) (t0 g h0) (halfUp_mono (d := 10) (by decide) h)
+    exact ⟨p0 _ _ _ _ _, halfUp_mono (by decide) o.1, p0 _ _ _ _ _, halfUp_mono (by decide) o.2.1⟩
+  · have o := creditPart_order _ _ _ _ (t0 y h) (halfUp_mono (d := 10) (by decide) h') (t0 g h0) (Int.le_refl _)
+    exact ⟨halfUp_mono (by decide) o.2.2.1, halfUp_mono (by decide) o.2.2.2⟩
 
-/-- Tax minus credit, each rounded, for `t` tenths of a gallon at rate `r` and credit rates `a`, `b`, `c`. -/
-def netWine (t r a b c : Int) : Int := halfUp.run [t * r, 100000] - halfUp.run [creditSum t a b c, 100000]
+/-- Tax minus credit, each rounded, for `t` tenths of a gallon after `e` earlier ones, at rate `r` and credit rates `a`, `b`, `c`. -/
+def netWine (e t r a b c : Int) : Int := halfUp.run [t * r, 100000] - halfUp.run [creditPart e t a b c, 100000]
 theorem round_bounds (n : Int) : 2 * n - 100000 < 200000 * halfUp.run [n, 100000] ∧ 200000 * halfUp.run [n, 100000] ≤ 2 * n + 100000 := by
   show _ < 200000 * ((n + 100000 / 2) / 100000) ∧ 200000 * ((n + 100000 / 2) / 100000) ≤ _; omega
-/-- The credit grows by at most `a`, hence at most the rate, per unit. -/
+/-- The credit never falls, and grows by at most `a`, hence at most the rate, per unit. -/
 theorem creditSum_step (t u r a b c : Int) (ht : 0 ≤ t) (hu : t ≤ u) (h1 : a ≤ r) (h2 : b ≤ a) (h3 : c ≤ b) (h4 : 0 ≤ c) :
-    creditSum u a b c - creditSum t a b c ≤ u * r - t * r := by
+    0 ≤ creditSum u a b c - creditSum t a b c ∧ creditSum u a b c - creditSum t a b c ≤ u * r - t * r := by
   unfold creditSum
   generalize hx : min u 300000 - min t 300000 = x
   generalize hy : min (max 0 (u - 300000)) 1000000 - min (max 0 (t - 300000)) 1000000 = y
@@ -198,60 +265,64 @@ theorem creditSum_step (t u r a b c : Int) (ht : 0 ≤ t) (hu : t ≤ u) (h1 : a
   have p2 := Int.mul_le_mul_of_nonneg_left (show b ≤ r by omega) y0
   have p3 := Int.mul_le_mul_of_nonneg_left (show c ≤ r by omega) w0
   have p4 := Int.mul_le_mul_of_nonneg_right s (show 0 ≤ r by omega)
+  have q1 := Int.mul_nonneg x0 (show 0 ≤ a by omega)
+  have q2 := Int.mul_nonneg y0 (show 0 ≤ b by omega)
+  have q3 := Int.mul_nonneg w0 h4
   rw [Int.add_mul, Int.add_mul] at p4; omega
-theorem netWine_bounds (t u r a b c : Int) (ht : 0 ≤ t) (hu : t ≤ u) (h1 : a ≤ r) (h2 : b ≤ a) (h3 : c ≤ b) (h4 : 0 ≤ c) :
-    0 ≤ netWine t r a b c ∧ netWine t r a b c ≤ netWine u r a b c + 1 ∧
-    t * r - creditSum t a b c - 100000 ≤ 100000 * netWine t r a b c ∧ 100000 * netWine t r a b c ≤ t * r - creditSum t a b c + 100000 := by
-  have k0 := creditSum_step 0 t r a b c (by omega) ht h1 h2 h3 h4
-  have z : creditSum 0 a b c = 0 := by
-    unfold creditSum
-    rw [show min (0 : Int) 300000 = 0 by decide, show min (max 0 ((0 : Int) - 300000)) 1000000 = 0 by decide, show min (max 0 ((0 : Int) - 300000 - 1000000)) 6200000 = 0 by decide]
-    omega
-  have k := creditSum_step t u r a b c ht hu h1 h2 h3 h4
-  have b1 := round_bounds (t * r); have b2 := round_bounds (creditSum t a b c)
-  have b3 := round_bounds (u * r); have b4 := round_bounds (creditSum u a b c)
+theorem netWine_bounds (e t u r a b c : Int) (he : 0 ≤ e) (ht : 0 ≤ t) (hu : t ≤ u) (h1 : a ≤ r) (h2 : b ≤ a) (h3 : c ≤ b) (h4 : 0 ≤ c) :
+    0 ≤ netWine e t r a b c ∧ netWine e t r a b c ≤ netWine e u r a b c + 1 ∧
+    t * r - creditPart e t a b c - 100000 ≤ 100000 * netWine e t r a b c ∧ 100000 * netWine e t r a b c ≤ t * r - creditPart e t a b c + 100000 := by
+  have k0 := creditSum_step e (e + t) r a b c he (by omega) h1 h2 h3 h4
+  have k := creditSum_step (e + t) (e + u) r a b c (by omega) (by omega) h1 h2 h3 h4
+  rw [Int.add_mul] at k0; rw [Int.add_mul, Int.add_mul] at k
+  have b1 := round_bounds (t * r); have b2 := round_bounds (creditPart e t a b c)
+  have b3 := round_bounds (u * r); have b4 := round_bounds (creditPart e u a b c)
+  have p1 : creditPart e t a b c = creditSum (e + t) a b c - creditSum e a b c := by unfold creditPart; omega
+  have p2 : creditPart e u a b c = creditSum (e + u) a b c - creditSum e a b c := by unfold creditPart; omega
+  have o : halfUp.run [creditPart e t a b c, 100000] ≤ halfUp.run [t * r, 100000] := by
+    show (creditPart e t a b c + 100000 / 2) / 100000 ≤ (t * r + 100000 / 2) / 100000; omega
   unfold netWine
-  rw [z, Int.zero_mul] at k0
-  have o : halfUp.run [creditSum t a b c, 100000] ≤ halfUp.run [t * r, 100000] := by
-    show (creditSum t a b c + 100000 / 2) / 100000 ≤ (t * r + 100000 / 2) / 100000; omega
   refine ⟨?_, ?_, ?_, ?_⟩ <;> omega
 
 /-- **Wine after credit is never negative, never falls with quantity by more than a cent, and rounding twice costs at most a cent.**
 Law: IRC 5041(c)(2)(B): the credit works "as if the credit allowable by this subsection constituted a reduction in the rate of such tax".
 Says: for every class, the credit is at most the tax; the net amount is within one cent of the exact net (tax minus credit before rounding); a larger quantity costs at least as much, less one cent.
 Why: the tax and the credit are separate entries on the return, each rounded. This shows that the two roundings cannot turn a small tax into a refund and cannot drift. -/
-theorem wineAfter_bounds (g j : Int) (n : Nat) (h : n < wineItems.length) (h0 : 0 ≤ g) (hj : g ≤ j) :
-    0 ≤ wineAfter.run [g, n] ∧ wineAfter.run [g, n] ≤ wineAfter.run [j, n] + 1 ∧
+theorem wineAfter_bounds (g j y : Int) (n : Nat) (h : n < wineItems.length) (h0 : 0 ≤ g) (hj : g ≤ j) (hy : 0 ≤ y) :
+    0 ≤ wineAfter.run [g, n, y] ∧ wineAfter.run [g, n, y] ≤ wineAfter.run [j, n, y] + 1 ∧
     ∃ a b c : Int, (n < 5 → (a, b, c) = (1000000, 900000, 535000)) ∧ (n = 5 → (a, b, c) = (62000, 56000, 33000)) ∧
-      let exact := halfUp.run [g, 10] * (wineItems[n]).value - creditSum (halfUp.run [g, 10]) a b c
-      exact - 100000 ≤ 100000 * wineAfter.run [g, n] ∧ 100000 * wineAfter.run [g, n] ≤ exact + 100000 := by
-  have st : ∀ k, k < 5 → (hk : k < wineItems.length) → ∀ x : Int, wineAfter.run [x, k] = netWine (halfUp.run [x, 10]) (wineItems[k]).value 1000000 900000 535000 := by
+      let exact := halfUp.run [g, 10] * (wineItems[n]).value - creditPart (halfUp.run [y, 10]) (halfUp.run [g, 10]) a b c
+      exact - 100000 ≤ 100000 * wineAfter.run [g, n, y] ∧ 100000 * wineAfter.run [g, n, y] ≤ exact + 100000 := by
+  have st : ∀ k, k < 5 → (hk : k < wineItems.length) → ∀ x : Int, wineAfter.run [x, k, y] = netWine (halfUp.run [y, 10]) (halfUp.run [x, 10]) (wineItems[k]).value 1000000 900000 535000 := by
     intro k k5 hk x
-    have a : wineAfter.run [x, k] = wine.run [x, k] - wineCredit.run [x, if (k : Int) = 5 then 1 else 0] := rfl
-    rw [a, ite_eq_right (by omega), wine_eval x k hk, (wineCredit_eval x).1]; rfl
-  have ci : ∀ x : Int, wineAfter.run [x, (5 : Nat)] = netWine (halfUp.run [x, 10]) 226000 62000 56000 33000 := by
+    have a : wineAfter.run [x, k, y] = wine.run [x, k] - wineCredit.run [x, if (k : Int) = 5 then 1 else 0, y] := rfl
+    rw [a, ite_eq_right (by omega), wine_eval x k hk, (wineCredit_eval x y).1]; rfl
+  have ci : ∀ x : Int, wineAfter.run [x, (5 : Nat), y] = netWine (halfUp.run [y, 10]) (halfUp.run [x, 10]) 226000 62000 56000 33000 := by
     intro x
-    have a : wineAfter.run [x, (5 : Nat)] = wine.run [x, (5 : Nat)] - wineCredit.run [x, 1] := rfl
-    rw [a, wine_eval x 5 (by decide), (wineCredit_eval x).2]; rfl
+    have a : wineAfter.run [x, (5 : Nat), y] = wine.run [x, (5 : Nat)] - wineCredit.run [x, 1, y] := rfl
+    rw [a, wine_eval x 5 (by decide), (wineCredit_eval x y).2]; rfl
+  have z0 : 0 ≤ halfUp.run [y, 10] := by show 0 ≤ (y + 10 / 2) / 10; omega
   have z : 0 ≤ halfUp.run [g, 10] := by show 0 ≤ (g + 10 / 2) / 10; omega
   have m : halfUp.run [g, 10] ≤ halfUp.run [j, 10] := by show (g + 10 / 2) / 10 ≤ (j + 10 / 2) / 10; omega
   by_cases k5 : n < 5
   · have r : 1000000 ≤ (wineItems[n]).value :=
       (by decide : ∀ k : Fin 5, 1000000 ≤ (wineItems[k.val]'(Nat.lt_trans k.isLt (by decide))).value) ⟨n, k5⟩
     rw [st n k5 h, st n k5 h]
-    have b := netWine_bounds _ _ (wineItems[n]).value 1000000 900000 535000 z m r (by omega) (by omega) (by omega)
+    have b := netWine_bounds _ _ _ (wineItems[n]).value 1000000 900000 535000 z0 z m r (by omega) (by omega) (by omega)
     exact ⟨b.1, b.2.1, 1000000, 900000, 535000, fun _ => rfl, fun h => absurd h (by omega), b.2.2⟩
   · have n5 : n = 5 := by have : wineItems.length = 6 := rfl; omega
     subst n5
     rw [ci, ci]
-    have b := netWine_bounds _ _ 226000 62000 56000 33000 z m (by omega) (by omega) (by omega) (by omega)
+    have b := netWine_bounds _ _ _ 226000 62000 56000 33000 z0 z m (by omega) (by omega) (by omega) (by omega)
     exact ⟨b.1, b.2.1, 62000, 56000, 33000, fun h => absurd h (by omega), fun _ => rfl, b.2.2⟩
 
-/-- **What a small winery really pays: 7 cents a gallon on ordinary table wine.**
+/-- **What a small winery really pays: 7 cents a gallon on ordinary table wine, but only once for all its wine.**
 Law: IRC 5041(b)(1), (6) and (c)(1).
-Says: 30,000 gallons of still wine up to 16% cost $2,100.00 after the credit (7 cents a gallon), 30,000 gallons of hard cider $4,920.00 (16.4 cents); without the credit they cost $32,100 and $6,780.
-Why: a sense check of size. The credit is 93% of the tax on table wine, so forgetting it is by far the largest possible error here. -/
-theorem wineAfter_small : wineAfter.run [3000000, 0] = 210000 ∧ wineAfter.run [3000000, 5] = 492000 ∧ wine.run [3000000, 0] = 3210000 ∧ wine.run [3000000, 5] = 678000 := by decide +kernel
+Says: 30,000 gallons of still wine up to 16% cost $2,100.00 after the credit (7 cents a gallon), 30,000 gallons of hard cider $4,920.00 (16.4 cents); without the credit they cost $32,100 and $6,780. A producer that removed the cider first pays $5,100 on the
+still wine, because the cider has used up the first 30,000 gallons.
+Why: a sense check of size. The credit is 93% of the tax on table wine, so forgetting it is by far the largest possible error here. The last case shows what is lost if each class is given its own limits: $3,000. -/
+theorem wineAfter_small : wineAfter.run [3000000, 0, 0] = 210000 ∧ wineAfter.run [3000000, 5, 0] = 492000 ∧ wine.run [3000000, 0] = 3210000 ∧ wine.run [3000000, 5] = 678000 ∧
+    wineAfter.run [3000000, 0, 3000000] = 510000 := by decide +kernel
 
 /-! ## Beer -/
 

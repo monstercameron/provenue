@@ -68,13 +68,16 @@ READINGS = {
     "BaseErosionTax": ("80% of the protected credits rounded to the cent", beat),
 }
 
+# Inputs that a rule got after the task was written, with the value that gives the task's question: no wine earlier in the year.
+LATER = {"WineProducerCredit": [0]}
+
 rnd = random.Random(20261222)
 rows, lines = [], []
 for t in json.loads((HERE / "TASK.json").read_text()):
     es = sorted(edges(t["name"]))
     for _ in range(N):
         rows.append((t["name"], [draw(rnd, i, es) for i in t["inputs"]]))
-got = subprocess.run(["go", "run", "./bench/hard20/eval"], cwd=HERE.parent.parent, input="\n".join(f"{n} {' '.join(map(str, a))}" for n, a in rows), text=True, capture_output=True, check=True).stdout.split()
+got = subprocess.run(["go", "run", "./bench/hard20/eval"], cwd=HERE.parent.parent, input="\n".join(f"{n} {' '.join(map(str, a + LATER.get(n, [])))}" for n, a in rows), text=True, capture_output=True, check=True).stdout.split()
 stats = {}
 for (n, a), g in zip(rows, got, strict=True):
     s = stats.setdefault(n, {"points": 0, "refused": 0, "outside": 0, "differ": 0, "largest": 0, "examples": []})
